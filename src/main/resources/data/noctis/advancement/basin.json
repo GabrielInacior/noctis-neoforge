@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:codex",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:blood_basin"
+    },
+    "title": {
+      "text": "Harvest of the Dead"
+    },
+    "description": {
+      "text": "Bottle blood from a Blood Basin"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

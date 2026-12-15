@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:penitent_monastery",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 9,
+    "salt": 30340005
+  }
+}

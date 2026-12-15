@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:red_sand",
+        "minecraft:red_sandstone",
+        "minecraft:red_terracotta",
+        "minecraft:magma_block",
+        "minecraft:crimson_nylium"
+      ]
+    },
+    "state": {
+      "Name": "noctis:bloodcoral_rock"
+    }
+  }
+}

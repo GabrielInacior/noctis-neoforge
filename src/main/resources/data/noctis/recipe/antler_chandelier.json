@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_chain",
+    "noctis:rimewood_planks",
+    "noctis:rimewood_planks",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:candle",
+    "minecraft:candle"
+  ],
+  "result": {
+    "id": "noctis:antler_chandelier",
+    "count": 1
+  }
+}

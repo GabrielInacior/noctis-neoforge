@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "noctis:gehenite_ingot",
+    "R": "noctis:sanguine_scythe",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " G ",
+    "GRG",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:gehenite_reaper"
+  }
+}

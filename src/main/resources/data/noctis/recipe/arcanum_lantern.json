@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:lapis_lazuli",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:arcanum_lantern",
+    "count": 1
+  }
+}

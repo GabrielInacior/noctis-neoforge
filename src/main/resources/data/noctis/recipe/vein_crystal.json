@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:hemolite",
+    "noctis:hemolite",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:vein_crystal",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "noctis:block/moonhowl_bricks",
+    "side": "noctis:block/moonhowl_bricks",
+    "top": "noctis:block/moonhowl_bricks"
+  }
+}

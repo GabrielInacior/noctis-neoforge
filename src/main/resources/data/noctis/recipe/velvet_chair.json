@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:oxblood_velvet",
+    "minecraft:dark_oak_planks",
+    "minecraft:dark_oak_planks",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:velvet_chair",
+    "count": 1
+  }
+}

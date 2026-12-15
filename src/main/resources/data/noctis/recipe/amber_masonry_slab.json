@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:amber_masonry",
+    "noctis:amber_masonry",
+    "noctis:amber_masonry"
+  ],
+  "result": {
+    "id": "noctis:amber_masonry_slab",
+    "count": 6
+  }
+}

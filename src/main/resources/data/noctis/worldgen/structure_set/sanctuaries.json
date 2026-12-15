@@ -1,0 +1,34 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:capela",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:circulo",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:winter_lodge",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:scarlet_belfry",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:ember_bastion",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "salt": 824413,
+    "exclusion_zone": {
+      "other_set": "noctis:citadels",
+      "chunk_count": 5
+    }
+  }
+}

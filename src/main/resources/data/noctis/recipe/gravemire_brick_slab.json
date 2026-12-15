@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:gravemire_bricks",
+    "noctis:gravemire_bricks",
+    "noctis:gravemire_bricks"
+  ],
+  "result": {
+    "id": "noctis:gravemire_brick_slab",
+    "count": 6
+  }
+}

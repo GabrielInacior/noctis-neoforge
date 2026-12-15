@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_planks",
+    "noctis:mournwood_planks",
+    "noctis:bonewood_planks",
+    "noctis:glasswillow_planks",
+    "noctis:cinderwood_planks",
+    "noctis:frostpine_planks",
+    "noctis:dunecypress_planks"
+  ]
+}

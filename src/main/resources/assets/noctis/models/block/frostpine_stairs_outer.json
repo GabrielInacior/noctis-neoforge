@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "noctis:block/frostpine_planks",
+    "side": "noctis:block/frostpine_planks",
+    "top": "noctis:block/frostpine_planks"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:gloom_brick_wall",
+    "noctis:frost_tile_wall",
+    "noctis:amber_masonry_wall",
+    "noctis:sun_tile_wall"
+  ]
+}

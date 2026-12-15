@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "noctis:bloodstone",
+    "R": "noctis:reaper_scythe",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " B ",
+    "BRB",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:sanguine_scythe"
+  }
+}

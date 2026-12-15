@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "minecraft:hanging_roots",
+    "W": "noctis:wolfsbane",
+    "M": "minecraft:moss_block",
+    "C": "minecraft:cauldron",
+    "S": "minecraft:mossy_cobblestone"
+  },
+  "pattern": [
+    "RWR",
+    "MCM",
+    "SSS"
+  ],
+  "result": {
+    "id": "noctis:druids_cauldron"
+  }
+}

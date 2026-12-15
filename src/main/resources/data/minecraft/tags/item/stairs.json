@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:rosestone_brick_stairs",
+    "noctis:gravemire_brick_stairs",
+    "noctis:ivorite_brick_stairs",
+    "noctis:bloodcoral_rock_brick_stairs",
+    "noctis:mirrorstone_brick_stairs",
+    "noctis:cinderslate_brick_stairs",
+    "noctis:spirestone_brick_stairs",
+    "noctis:rimeslate_brick_stairs",
+    "noctis:saltstone_brick_stairs",
+    "noctis:dunesandstone_brick_stairs",
+    "noctis:veinrock_brick_stairs",
+    "noctis:hollowstone_brick_stairs",
+    "noctis:catacomb_slate_brick_stairs"
+  ]
+}

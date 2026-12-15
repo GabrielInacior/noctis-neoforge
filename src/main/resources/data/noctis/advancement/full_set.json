@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:rune",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:vesper_chestplate"
+    },
+    "title": {
+      "text": "Clan Regalia"
+    },
+    "description": {
+      "text": "Wear a full set of your clan's gear"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

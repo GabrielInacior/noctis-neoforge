@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "noctis:block/spirestone_bricks",
+    "side": "noctis:block/spirestone_bricks",
+    "top": "noctis:block/spirestone_bricks"
+  }
+}

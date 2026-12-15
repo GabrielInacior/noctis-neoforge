@@ -1,0 +1,426 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:condition",
+     "on_false": {
+      "type": "minecraft:composite",
+      "models": [
+       {
+        "type": "minecraft:model",
+        "model": "noctis:item/gehenite_warbow"
+       },
+       {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 0,
+        "on_true": {
+         "type": "minecraft:model",
+         "model": "noctis:item/socket_gehenite_warbow_0",
+         "tints": [
+          {
+           "type": "minecraft:custom_model_data",
+           "index": 0,
+           "default": -1
+          }
+         ]
+        },
+        "on_false": {
+         "type": "minecraft:empty"
+        }
+       },
+       {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 1,
+        "on_true": {
+         "type": "minecraft:model",
+         "model": "noctis:item/socket_gehenite_warbow_1",
+         "tints": [
+          {
+           "type": "minecraft:custom_model_data",
+           "index": 1,
+           "default": -1
+          }
+         ]
+        },
+        "on_false": {
+         "type": "minecraft:empty"
+        }
+       }
+      ]
+     },
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "entries": [
+       {
+        "model": {
+         "type": "minecraft:composite",
+         "models": [
+          {
+           "type": "minecraft:model",
+           "model": "noctis:item/gehenite_warbow_pulling_1"
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 0,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_gehenite_warbow_0",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 1,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_gehenite_warbow_1",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          }
+         ]
+        },
+        "threshold": 0.65
+       },
+       {
+        "model": {
+         "type": "minecraft:composite",
+         "models": [
+          {
+           "type": "minecraft:model",
+           "model": "noctis:item/gehenite_warbow_pulling_2"
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 0,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_gehenite_warbow_0",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 1,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_gehenite_warbow_1",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          }
+         ]
+        },
+        "threshold": 0.9
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "noctis:item/gehenite_warbow_pulling_0"
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/socket_gehenite_warbow_0",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/socket_gehenite_warbow_1",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 1,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      },
+      "property": "minecraft:use_duration",
+      "scale": 0.05
+     },
+     "property": "minecraft:using_item"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "on_false": {
+    "type": "minecraft:composite",
+    "models": [
+     {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/gehenite_warbow"
+     },
+     {
+      "type": "minecraft:condition",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "on_true": {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/gehenite_warbow_socket_0",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "index": 0,
+         "default": -1
+        }
+       ]
+      },
+      "on_false": {
+       "type": "minecraft:empty"
+      }
+     },
+     {
+      "type": "minecraft:condition",
+      "property": "minecraft:custom_model_data",
+      "index": 1,
+      "on_true": {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/gehenite_warbow_socket_1",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "index": 1,
+         "default": -1
+        }
+       ]
+      },
+      "on_false": {
+       "type": "minecraft:empty"
+      }
+     }
+    ]
+   },
+   "on_true": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+     {
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "noctis:item/held/gehenite_warbow_pulling_1"
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/gehenite_warbow_socket_0",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/gehenite_warbow_socket_1",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 1,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      },
+      "threshold": 0.65
+     },
+     {
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "noctis:item/held/gehenite_warbow_pulling_2"
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/gehenite_warbow_socket_0",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/gehenite_warbow_socket_1",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 1,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      },
+      "threshold": 0.9
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/gehenite_warbow_pulling_0"
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/held/gehenite_warbow_socket_0",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/held/gehenite_warbow_socket_1",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 1,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    },
+    "property": "minecraft:use_duration",
+    "scale": 0.05
+   },
+   "property": "minecraft:using_item"
+  }
+ }
+}

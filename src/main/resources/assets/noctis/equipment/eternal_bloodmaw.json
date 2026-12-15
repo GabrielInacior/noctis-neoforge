@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:eternal_bloodmaw"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:eternal_bloodmaw"
+      }
+    ]
+  }
+}

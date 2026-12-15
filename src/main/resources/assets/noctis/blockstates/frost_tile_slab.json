@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/frost_tile_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/frost_tiles"
+    },
+    "type=top": {
+      "model": "noctis:block/frost_tile_slab_top"
+    }
+  }
+}

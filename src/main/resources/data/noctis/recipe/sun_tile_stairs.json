@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:sun_tiles",
+    "noctis:sun_tiles",
+    "noctis:sun_tiles",
+    "noctis:sun_tiles",
+    "noctis:sun_tiles",
+    "noctis:sun_tiles"
+  ],
+  "result": {
+    "id": "noctis:sun_tile_stairs",
+    "count": 4
+  }
+}

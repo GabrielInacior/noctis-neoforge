@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:thorn_diadem",
+    "noctis:hollow_eye",
+    "noctis:ashen_halo",
+    "minecraft:nether_star"
+  ],
+  "result": {
+    "id": "noctis:eternal_crown"
+  }
+}

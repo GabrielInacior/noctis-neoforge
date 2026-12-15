@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "noctis:block/wine_leaves"
+  },
+  "render_type": "minecraft:cutout"
+}

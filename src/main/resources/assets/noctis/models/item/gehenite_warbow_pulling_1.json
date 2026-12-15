@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/gehenite_warbow",
+  "textures": {
+    "layer0": "noctis:item/gehenite_warbow_pulling_1"
+  }
+}

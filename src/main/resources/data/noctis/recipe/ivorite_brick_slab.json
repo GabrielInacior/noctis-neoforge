@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:ivorite_bricks",
+    "noctis:ivorite_bricks",
+    "noctis:ivorite_bricks"
+  ],
+  "result": {
+    "id": "noctis:ivorite_brick_slab",
+    "count": 6
+  }
+}

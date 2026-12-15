@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:obsidian",
+    "noctis:blood_vial",
+    "noctis:blood_vial",
+    "#noctis:profane_catalysts"
+  ],
+  "result": {
+    "id": "noctis:profane_obsidian",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#noctis:cinderwood_logs"
+  ],
+  "result": {
+    "id": "noctis:cinderwood_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:smooth_stone",
+    "minecraft:amethyst_shard",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:blank_rune",
+    "count": 4
+  }
+}

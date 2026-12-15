@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:glass",
+    "minecraft:bone",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:reliquary",
+    "count": 1
+  }
+}

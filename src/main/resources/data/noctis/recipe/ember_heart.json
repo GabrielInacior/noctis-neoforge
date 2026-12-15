@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ember_core",
+    "noctis:ember_core",
+    "minecraft:blaze_powder",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:ember_heart"
+  }
+}

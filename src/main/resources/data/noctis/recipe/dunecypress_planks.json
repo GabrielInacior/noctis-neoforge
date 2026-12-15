@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#noctis:dunecypress_logs"
+  ],
+  "result": {
+    "id": "noctis:dunecypress_planks",
+    "count": 4
+  }
+}

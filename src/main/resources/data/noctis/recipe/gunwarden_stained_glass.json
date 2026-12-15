@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "noctis:sunstone",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "id": "noctis:gunwarden_stained_glass",
+    "count": 8
+  }
+}

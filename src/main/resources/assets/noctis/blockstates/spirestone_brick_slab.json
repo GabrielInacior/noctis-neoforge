@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/spirestone_brick_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/spirestone_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/spirestone_brick_slab_top"
+    }
+  }
+}

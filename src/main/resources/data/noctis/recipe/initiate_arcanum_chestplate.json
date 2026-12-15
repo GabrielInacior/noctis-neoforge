@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone",
+    "minecraft:iron_chestplate",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "noctis:initiate_arcanum_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "oak": "noctis:block/decor_oak",
+    "boards": "noctis:block/decor_oak_boards",
+    "end": "noctis:block/chapel_pew_end",
+    "velvet": "noctis:block/decor_velvet",
+    "gold": "noctis:block/decor_gold",
+    "particle": "noctis:block/decor_oak"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        1.5,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak"
+        },
+        "south": {
+          "texture": "#oak"
+        },
+        "east": {
+          "texture": "#end",
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#end",
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#oak"
+        },
+        "down": {
+          "texture": "#oak"
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        0,
+        2
+      ],
+      "to": [
+        16.0,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak"
+        },
+        "south": {
+          "texture": "#oak"
+        },
+        "east": {
+          "texture": "#end",
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#end",
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#oak"
+        },
+        "down": {
+          "texture": "#oak"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        6,
+        3
+      ],
+      "to": [
+        14.5,
+        7.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak"
+        },
+        "south": {
+          "texture": "#oak"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        7.5,
+        11
+      ],
+      "to": [
+        14.5,
+        14,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#oak"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        14,
+        10.5
+      ],
+      "to": [
+        14.5,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak"
+        },
+        "south": {
+          "texture": "#oak"
+        },
+        "up": {
+          "texture": "#oak"
+        },
+        "down": {
+          "texture": "#oak"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        3,
+        10.5
+      ],
+      "to": [
+        14.5,
+        6,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak"
+        },
+        "south": {
+          "texture": "#oak"
+        },
+        "down": {
+          "texture": "#oak"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        1,
+        2.5
+      ],
+      "to": [
+        14.5,
+        2.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#velvet"
+        },
+        "south": {
+          "texture": "#velvet"
+        },
+        "up": {
+          "texture": "#velvet"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        13.5,
+        11
+      ],
+      "to": [
+        14.5,
+        14,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

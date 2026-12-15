@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:dawn_helmet",
+    "count": 1
+  }
+}

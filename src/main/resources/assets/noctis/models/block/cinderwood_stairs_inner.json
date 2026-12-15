@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "noctis:block/cinderwood_planks",
+    "side": "noctis:block/cinderwood_planks",
+    "top": "noctis:block/cinderwood_planks"
+  }
+}

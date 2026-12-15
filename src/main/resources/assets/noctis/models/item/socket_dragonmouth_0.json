@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/dragonmouth",
+  "textures": {
+    "layer0": "noctis:item/socket_dragonmouth_0"
+  }
+}

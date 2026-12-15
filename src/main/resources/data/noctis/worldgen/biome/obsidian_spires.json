@@ -1,0 +1,158 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.nether_wastes.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "noctis:ambient.ember",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.nether_wastes.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "noctis:music.gehena"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:falling_obsidian_tear"
+        },
+        "probability": 0.004
+      },
+      {
+        "particle": {
+          "type": "minecraft:flame"
+        },
+        "probability": 0.0015
+      }
+    ],
+    "minecraft:visual/fog_color": "#7f392e",
+    "minecraft:visual/sky_color": "#3e1a1e",
+    "minecraft:visual/water_fog_color": "#4d221e"
+  },
+  "carvers": [
+    "noctis:gehena/cavern",
+    "noctis:gehena/canyon"
+  ],
+  "downfall": 0.0,
+  "effects": {
+    "foliage_color": "#924442",
+    "grass_color": "#753d3d",
+    "water_color": "#6a3232"
+  },
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [
+      "noctis:gehena/obsidian_spike",
+      "noctis:gehena/spire_shard"
+    ],
+    [],
+    [
+      "minecraft:ore_gravel",
+      "minecraft:ore_tuff",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_lapis",
+      "minecraft:ore_diamond",
+      "minecraft:ore_copper",
+      "noctis:cinder_opal_ore",
+      "noctis:gehena/umbral_quartz_ore",
+      "noctis:gehena/umbral_quartz_spires"
+    ],
+    [
+      "noctis:gehena/obsidian_stalactites",
+      "noctis:gehena/void_crystals_hanging"
+    ],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "noctis:gehena/spire_flora",
+      "noctis:gehena/void_crystals",
+      "noctis:gehena/ember_crystals"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "noctis:spire_gargoyle",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "minecraft:wither_skeleton",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 25
+      },
+      {
+        "type": "minecraft:blaze",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "minecraft:enderman",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "minecraft:skeleton",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:ghast",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 2
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 1.2
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:rune_lupus",
+    "count": 1
+  }
+}

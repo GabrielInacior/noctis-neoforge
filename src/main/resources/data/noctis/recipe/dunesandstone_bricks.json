@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:dunesandstone",
+    "noctis:dunesandstone",
+    "noctis:dunesandstone",
+    "noctis:dunesandstone"
+  ],
+  "result": {
+    "id": "noctis:dunesandstone_bricks",
+    "count": 4
+  }
+}

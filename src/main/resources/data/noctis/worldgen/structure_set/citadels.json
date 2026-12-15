@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:blood_cathedral",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:vesper_city",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:hunter_village",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:fang_hold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 9,
+    "salt": 691214
+  }
+}

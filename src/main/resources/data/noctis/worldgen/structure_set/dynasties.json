@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:thorn_court",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:ivory_keep",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:cinder_palace",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 9,
+    "salt": 71148
+  }
+}

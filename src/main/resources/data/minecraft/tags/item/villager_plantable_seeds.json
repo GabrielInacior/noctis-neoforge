@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:garlic",
+    "noctis:wolfsbane_seeds",
+    "noctis:nightshade_seeds",
+    "noctis:mandrake_seeds",
+    "noctis:moonpetal_seeds"
+  ]
+}

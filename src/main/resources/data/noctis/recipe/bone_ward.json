@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:cursed_bone",
+    "noctis:cursed_bone",
+    "noctis:cursed_bone",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:bone_ward"
+  }
+}

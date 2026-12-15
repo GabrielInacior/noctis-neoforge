@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:strigoi_bricks",
+    "noctis:strigoi_bricks",
+    "noctis:strigoi_bricks"
+  ],
+  "result": {
+    "id": "noctis:strigoi_brick_slab",
+    "count": 6
+  }
+}

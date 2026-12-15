@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bone_block",
+    "M": "noctis:moonsteel",
+    "Y": "noctis:yew_longbow",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " B ",
+    "MYM",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:bone_recurve"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "noctis:bloodstone",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "noctis:lilin_stained_glass",
+    "count": 8
+  }
+}

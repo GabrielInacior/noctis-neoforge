@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:oxblood_velvet",
+    "noctis:oxblood_velvet",
+    "minecraft:dark_oak_planks",
+    "minecraft:dark_oak_planks",
+    "minecraft:dark_oak_planks",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:velvet_throne",
+    "count": 1
+  }
+}

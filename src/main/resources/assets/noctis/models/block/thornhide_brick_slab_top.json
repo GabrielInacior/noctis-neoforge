@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "noctis:block/thornhide_bricks",
+    "side": "noctis:block/thornhide_bricks",
+    "top": "noctis:block/thornhide_bricks"
+  }
+}

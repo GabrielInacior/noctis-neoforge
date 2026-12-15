@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:trial",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:elder_heart"
+    },
+    "title": {
+      "text": "Elder Slayer"
+    },
+    "description": {
+      "text": "Defeat the elder of a clan"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

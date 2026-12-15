@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:grove",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes"
+  ],
+  "spawners": {
+    "type": "noctis:wendigo",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

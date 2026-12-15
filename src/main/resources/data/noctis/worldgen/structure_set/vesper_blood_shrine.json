@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:vesper_blood_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 26,
+    "separation": 8,
+    "salt": 30320002
+  }
+}

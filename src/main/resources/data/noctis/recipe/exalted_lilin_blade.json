@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_lilin_blade",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:royal_garnet"
+  ],
+  "result": {
+    "id": "noctis:exalted_lilin_blade",
+    "count": 1
+  }
+}

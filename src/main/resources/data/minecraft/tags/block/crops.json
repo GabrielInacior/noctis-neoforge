@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:garlic_crop",
+    "noctis:wolfsbane_crop",
+    "noctis:nightshade_crop",
+    "noctis:mandrake_crop",
+    "noctis:moonpetal_crop"
+  ]
+}

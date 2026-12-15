@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "noctis:block/bonewood_planks",
+    "side": "noctis:block/bonewood_planks",
+    "top": "noctis:block/bonewood_planks"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "U": "noctis:sunstone",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:shield",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " U ",
+    "GSG",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:dawn_pavise"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_stairs",
+    "noctis:mournwood_stairs",
+    "noctis:bonewood_stairs",
+    "noctis:glasswillow_stairs",
+    "noctis:cinderwood_stairs",
+    "noctis:frostpine_stairs",
+    "noctis:dunecypress_stairs"
+  ]
+}

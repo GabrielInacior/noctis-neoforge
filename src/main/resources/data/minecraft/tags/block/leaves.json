@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:garnet_leaves",
+    "noctis:wine_leaves",
+    "noctis:pale_leaves",
+    "noctis:thornwood_leaves",
+    "noctis:mournwood_leaves",
+    "noctis:bonewood_leaves",
+    "noctis:glasswillow_leaves",
+    "noctis:cinderwood_leaves",
+    "noctis:frostpine_leaves",
+    "noctis:dunecypress_leaves"
+  ]
+}

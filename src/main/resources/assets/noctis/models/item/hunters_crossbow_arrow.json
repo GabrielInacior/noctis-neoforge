@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/hunters_crossbow",
+  "textures": {
+    "layer0": "noctis:item/hunters_crossbow_arrow"
+  }
+}

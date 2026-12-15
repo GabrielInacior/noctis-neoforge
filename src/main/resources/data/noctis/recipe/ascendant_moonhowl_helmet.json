@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonhowl_helmet",
+    "noctis:ichor",
+    "noctis:moonsteel",
+    "minecraft:diamond",
+    "noctis:fang_crown"
+  ],
+  "result": {
+    "id": "noctis:ascendant_moonhowl_helmet",
+    "count": 1
+  }
+}

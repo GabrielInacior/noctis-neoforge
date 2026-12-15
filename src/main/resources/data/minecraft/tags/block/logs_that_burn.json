@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_log",
+    "noctis:stripped_thornwood_log",
+    "noctis:mournwood_log",
+    "noctis:stripped_mournwood_log",
+    "noctis:bonewood_log",
+    "noctis:stripped_bonewood_log",
+    "noctis:glasswillow_log",
+    "noctis:stripped_glasswillow_log",
+    "noctis:cinderwood_log",
+    "noctis:stripped_cinderwood_log",
+    "noctis:frostpine_log",
+    "noctis:stripped_frostpine_log",
+    "noctis:dunecypress_log",
+    "noctis:stripped_dunecypress_log"
+  ]
+}

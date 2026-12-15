@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:dawn_bricks",
+    "noctis:dawn_bricks",
+    "noctis:dawn_bricks",
+    "noctis:dawn_bricks",
+    "noctis:dawn_bricks",
+    "noctis:dawn_bricks"
+  ],
+  "result": {
+    "id": "noctis:dawn_brick_stairs",
+    "count": 4
+  }
+}

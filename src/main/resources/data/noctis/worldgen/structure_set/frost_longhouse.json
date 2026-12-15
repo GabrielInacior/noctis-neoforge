@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:frost_longhouse",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 30310005
+  }
+}

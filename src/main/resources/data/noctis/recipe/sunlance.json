@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:dawn_blade",
+    "noctis:dawn_sigil",
+    "noctis:ichor",
+    "noctis:sunstone",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:sunlance",
+    "count": 1
+  }
+}

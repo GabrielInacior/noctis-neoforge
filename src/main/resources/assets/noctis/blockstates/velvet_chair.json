@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/velvet_chair"
+    },
+    "facing=east": {
+      "model": "noctis:block/velvet_chair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/velvet_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/velvet_chair",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_strigoi_chestplate",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:strigoi_chestplate",
+    "count": 1
+  }
+}

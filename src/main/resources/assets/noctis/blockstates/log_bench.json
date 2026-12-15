@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/log_bench"
+    },
+    "facing=east": {
+      "model": "noctis:block/log_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/log_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/log_bench",
+      "y": 270
+    }
+  }
+}

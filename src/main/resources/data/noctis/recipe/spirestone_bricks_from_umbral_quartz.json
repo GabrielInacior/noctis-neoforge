@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:spirestone",
+    "noctis:umbral_quartz"
+  ],
+  "result": {
+    "id": "noctis:spirestone_bricks",
+    "count": 12
+  }
+}

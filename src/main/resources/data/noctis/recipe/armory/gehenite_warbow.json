@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "noctis:gehenite_ingot",
+    "Y": "noctis:bone_recurve",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " G ",
+    "XYX",
+    " G "
+  ],
+  "result": {
+    "id": "noctis:gehenite_warbow"
+  }
+}

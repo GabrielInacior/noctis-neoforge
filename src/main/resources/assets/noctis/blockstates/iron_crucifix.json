@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/iron_crucifix"
+    },
+    "facing=east": {
+      "model": "noctis:block/iron_crucifix",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/iron_crucifix",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/iron_crucifix",
+      "y": 270
+    }
+  }
+}

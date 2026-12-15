@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bone",
+    "minecraft:leather",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:presa"
+  }
+}

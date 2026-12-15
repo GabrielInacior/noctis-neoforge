@@ -1,0 +1,148 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "noctis:item/ripper_cleaver"
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_ripper_cleaver_0_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_ripper_cleaver_1_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 1,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 2,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_ripper_cleaver_2_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 2,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:composite",
+   "models": [
+    {
+     "type": "minecraft:model",
+     "model": "noctis:item/held/ripper_cleaver"
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 0,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/ripper_cleaver_socket_0",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 1,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/ripper_cleaver_socket_1",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 1,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 2,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/ripper_cleaver_socket_2",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 2,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    }
+   ]
+  }
+ }
+}

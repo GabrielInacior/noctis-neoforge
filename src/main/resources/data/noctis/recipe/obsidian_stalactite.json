@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:umbral_quartz",
+    "minecraft:pointed_dripstone"
+  ],
+  "result": {
+    "id": "noctis:obsidian_stalactite",
+    "count": 1
+  }
+}

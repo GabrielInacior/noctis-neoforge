@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:zealot_sigil",
+    "noctis:ectoplasm",
+    "noctis:dawn_sigil",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:inquisitor_rosary"
+  }
+}

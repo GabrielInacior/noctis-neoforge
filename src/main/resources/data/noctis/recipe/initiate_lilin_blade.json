@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "minecraft:iron_sword",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:initiate_lilin_blade",
+    "count": 1
+  }
+}

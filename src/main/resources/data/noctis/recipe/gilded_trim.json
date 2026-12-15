@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:smooth_quartz",
+    "minecraft:smooth_quartz",
+    "minecraft:smooth_quartz",
+    "minecraft:smooth_quartz",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:gilded_trim",
+    "count": 4
+  }
+}

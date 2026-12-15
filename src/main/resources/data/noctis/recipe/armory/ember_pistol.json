@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:blaze_powder",
+    "G": "noctis:gehenite_ingot",
+    "F": "noctis:flintlock_pistol",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " B ",
+    "GFG",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:ember_pistol"
+  }
+}

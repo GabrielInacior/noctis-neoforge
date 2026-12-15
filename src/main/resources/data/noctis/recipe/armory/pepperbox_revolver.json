@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "X": "noctis:ichor",
+    "F": "noctis:flintlock_pistol",
+    "U": "noctis:sunstone"
+  },
+  "pattern": [
+    "IXI",
+    "IFI",
+    " U "
+  ],
+  "result": {
+    "id": "noctis:pepperbox_revolver"
+  }
+}

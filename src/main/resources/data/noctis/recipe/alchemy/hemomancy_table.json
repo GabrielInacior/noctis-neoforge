@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:candle",
+    "V": "noctis:blood_vial",
+    "P": "minecraft:dark_oak_planks",
+    "B": "minecraft:polished_blackstone"
+  },
+  "pattern": [
+    "CVC",
+    "PPP",
+    "B B"
+  ],
+  "result": {
+    "id": "noctis:hemomancy_table"
+  }
+}

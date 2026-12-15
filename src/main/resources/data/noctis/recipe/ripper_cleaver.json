@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:bloodmaw_blade",
+    "noctis:fang_crown",
+    "noctis:ichor",
+    "noctis:moonsteel",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:ripper_cleaver",
+    "count": 1
+  }
+}

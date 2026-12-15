@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/reaper_scythe",
+  "textures": {
+    "layer0": "noctis:item/socket_reaper_scythe_0"
+  }
+}

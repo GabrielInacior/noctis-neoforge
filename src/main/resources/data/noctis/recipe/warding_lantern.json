@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:lantern",
+    "noctis:sunstone",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:warding_lantern",
+    "count": 1
+  }
+}

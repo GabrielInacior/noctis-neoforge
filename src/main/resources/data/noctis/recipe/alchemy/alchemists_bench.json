@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass_bottle",
+    "B": "minecraft:brewing_stand",
+    "P": "minecraft:spruce_planks",
+    "L": "minecraft:spruce_log"
+  },
+  "pattern": [
+    "GBG",
+    "PPP",
+    "L L"
+  ],
+  "result": {
+    "id": "noctis:alchemists_bench"
+  }
+}

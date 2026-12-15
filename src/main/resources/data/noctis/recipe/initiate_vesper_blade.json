@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "minecraft:iron_sword"
+  ],
+  "result": {
+    "id": "noctis:initiate_vesper_blade",
+    "count": 1
+  }
+}

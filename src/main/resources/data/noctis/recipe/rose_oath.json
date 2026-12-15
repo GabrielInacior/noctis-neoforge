@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:royal_garnet",
+    "noctis:ichor",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:rose_oath"
+  }
+}

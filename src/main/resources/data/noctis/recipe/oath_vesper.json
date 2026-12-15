@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:bloodstone",
+    "minecraft:wither_rose"
+  ],
+  "result": {
+    "id": "noctis:oath_vesper",
+    "count": 1
+  }
+}

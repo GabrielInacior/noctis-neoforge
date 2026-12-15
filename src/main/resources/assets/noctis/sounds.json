@@ -1,0 +1,316 @@
+{
+  "art.blood_cast": {
+    "subtitle": "subtitles.noctis.art.blood_cast",
+    "sounds": [
+      "noctis:art/blood_cast_1",
+      "noctis:art/blood_cast_2",
+      "noctis:art/blood_cast_3"
+    ]
+  },
+  "art.blood_impact": {
+    "subtitle": "subtitles.noctis.art.blood_impact",
+    "sounds": [
+      "noctis:art/blood_impact_1",
+      "noctis:art/blood_impact_2",
+      "noctis:art/blood_impact_3"
+    ]
+  },
+  "art.bat_swarm": {
+    "subtitle": "subtitles.noctis.art.bat_swarm",
+    "sounds": [
+      "noctis:art/bat_swarm_1",
+      "noctis:art/bat_swarm_2"
+    ]
+  },
+  "art.mist": {
+    "subtitle": "subtitles.noctis.art.mist",
+    "sounds": [
+      "noctis:art/mist_1",
+      "noctis:art/mist_2"
+    ]
+  },
+  "art.howl": {
+    "subtitle": "subtitles.noctis.art.howl",
+    "sounds": [
+      "noctis:art/howl_1",
+      "noctis:art/howl_2"
+    ]
+  },
+  "art.roots": {
+    "subtitle": "subtitles.noctis.art.roots",
+    "sounds": [
+      "noctis:art/roots_1",
+      "noctis:art/roots_2"
+    ]
+  },
+  "art.holy_beam": {
+    "subtitle": "subtitles.noctis.art.holy_beam",
+    "sounds": [
+      "noctis:art/holy_beam_1",
+      "noctis:art/holy_beam_2"
+    ]
+  },
+  "art.arcane": {
+    "subtitle": "subtitles.noctis.art.arcane",
+    "sounds": [
+      "noctis:art/arcane_1",
+      "noctis:art/arcane_2",
+      "noctis:art/arcane_3"
+    ]
+  },
+  "art.shadowstep": {
+    "subtitle": "subtitles.noctis.art.shadowstep",
+    "sounds": [
+      "noctis:art/shadowstep_1",
+      "noctis:art/shadowstep_2",
+      "noctis:art/shadowstep_3"
+    ]
+  },
+  "art.scythe": {
+    "subtitle": "subtitles.noctis.art.scythe",
+    "sounds": [
+      "noctis:art/scythe_1",
+      "noctis:art/scythe_2",
+      "noctis:art/scythe_3",
+      "noctis:art/scythe_4"
+    ]
+  },
+  "art.gunshot": {
+    "subtitle": "subtitles.noctis.art.gunshot",
+    "sounds": [
+      "noctis:art/gunshot_1",
+      "noctis:art/gunshot_2",
+      "noctis:art/gunshot_3",
+      "noctis:art/gunshot_4"
+    ]
+  },
+  "art.shotgun": {
+    "subtitle": "subtitles.noctis.art.shotgun",
+    "sounds": [
+      "noctis:art/shotgun_1",
+      "noctis:art/shotgun_2",
+      "noctis:art/shotgun_3"
+    ]
+  },
+  "art.reload": {
+    "subtitle": "subtitles.noctis.art.reload",
+    "sounds": [
+      "noctis:art/reload_1",
+      "noctis:art/reload_2",
+      "noctis:art/reload_3"
+    ]
+  },
+  "art.trap": {
+    "subtitle": "subtitles.noctis.art.trap",
+    "sounds": [
+      "noctis:art/trap_1",
+      "noctis:art/trap_2"
+    ]
+  },
+  "art.bomb": {
+    "subtitle": "subtitles.noctis.art.bomb",
+    "sounds": [
+      "noctis:art/bomb_1",
+      "noctis:art/bomb_2"
+    ]
+  },
+  "art.transform_vampire": {
+    "subtitle": "subtitles.noctis.art.transform_vampire",
+    "sounds": [
+      "noctis:art/transform_vampire_1"
+    ]
+  },
+  "art.transform_wolf": {
+    "subtitle": "subtitles.noctis.art.transform_wolf",
+    "sounds": [
+      "noctis:art/transform_wolf_1"
+    ]
+  },
+  "art.transform_hunter": {
+    "subtitle": "subtitles.noctis.art.transform_hunter",
+    "sounds": [
+      "noctis:art/transform_hunter_1"
+    ]
+  },
+  "boss.spawn": {
+    "subtitle": "subtitles.noctis.boss.spawn",
+    "sounds": [
+      "noctis:boss/spawn_1"
+    ]
+  },
+  "boss.telegraph": {
+    "subtitle": "subtitles.noctis.boss.telegraph",
+    "sounds": [
+      "noctis:boss/telegraph_1"
+    ]
+  },
+  "boss.slam": {
+    "subtitle": "subtitles.noctis.boss.slam",
+    "sounds": [
+      "noctis:boss/slam_1",
+      "noctis:boss/slam_2",
+      "noctis:boss/slam_3"
+    ]
+  },
+  "boss.roar": {
+    "subtitle": "subtitles.noctis.boss.roar",
+    "sounds": [
+      "noctis:boss/roar_1",
+      "noctis:boss/roar_2"
+    ]
+  },
+  "boss.hurt": {
+    "subtitle": "subtitles.noctis.boss.hurt",
+    "sounds": [
+      "noctis:boss/hurt_1",
+      "noctis:boss/hurt_2",
+      "noctis:boss/hurt_3"
+    ]
+  },
+  "boss.death": {
+    "subtitle": "subtitles.noctis.boss.death",
+    "sounds": [
+      "noctis:boss/death_1"
+    ]
+  },
+  "boss.seraph_choir": {
+    "subtitle": "subtitles.noctis.boss.seraph_choir",
+    "sounds": [
+      "noctis:boss/seraph_choir_1",
+      "noctis:boss/seraph_choir_2"
+    ]
+  },
+  "boss.ward_break": {
+    "subtitle": "subtitles.noctis.boss.ward_break",
+    "sounds": [
+      "noctis:boss/ward_break_1",
+      "noctis:boss/ward_break_2"
+    ]
+  },
+  "boss.drain": {
+    "subtitle": "subtitles.noctis.boss.drain",
+    "sounds": [
+      "noctis:boss/drain_1"
+    ]
+  },
+  "gate.open": {
+    "subtitle": "subtitles.noctis.gate.open",
+    "sounds": [
+      "noctis:gate/open_1"
+    ]
+  },
+  "gate.heartbeat": {
+    "subtitle": "subtitles.noctis.gate.heartbeat",
+    "sounds": [
+      "noctis:gate/heartbeat_1",
+      "noctis:gate/heartbeat_2"
+    ]
+  },
+  "gate.ambient": {
+    "subtitle": "subtitles.noctis.gate.ambient",
+    "sounds": [
+      "noctis:gate/ambient_1"
+    ]
+  },
+  "gate.travel": {
+    "subtitle": "subtitles.noctis.gate.travel",
+    "sounds": [
+      "noctis:gate/travel_1",
+      "noctis:gate/travel_2"
+    ]
+  },
+  "rite.chant": {
+    "subtitle": "subtitles.noctis.rite.chant",
+    "sounds": [
+      "noctis:rite/chant_1",
+      "noctis:rite/chant_2"
+    ]
+  },
+  "rite.complete": {
+    "subtitle": "subtitles.noctis.rite.complete",
+    "sounds": [
+      "noctis:rite/complete_1"
+    ]
+  },
+  "alchemy.brew": {
+    "subtitle": "subtitles.noctis.alchemy.brew",
+    "sounds": [
+      "noctis:alchemy/brew_1",
+      "noctis:alchemy/brew_2"
+    ]
+  },
+  "alchemy.bubble": {
+    "subtitle": "subtitles.noctis.alchemy.bubble",
+    "sounds": [
+      "noctis:alchemy/bubble_1",
+      "noctis:alchemy/bubble_2",
+      "noctis:alchemy/bubble_3",
+      "noctis:alchemy/bubble_4"
+    ]
+  },
+  "basin.fill": {
+    "subtitle": "subtitles.noctis.basin.fill",
+    "sounds": [
+      "noctis:basin/fill_1",
+      "noctis:basin/fill_2"
+    ]
+  },
+  "level.up": {
+    "subtitle": "subtitles.noctis.level.up",
+    "sounds": [
+      "noctis:level/up_1"
+    ]
+  },
+  "ambient.gehena": {
+    "sounds": [
+      {
+        "name": "noctis:ambient/gehena_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blood_sea": {
+    "sounds": [
+      {
+        "name": "noctis:ambient/blood_sea_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.frost": {
+    "sounds": [
+      {
+        "name": "noctis:ambient/frost_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.ember": {
+    "sounds": [
+      {
+        "name": "noctis:ambient/ember_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.caverns": {
+    "sounds": [
+      {
+        "name": "noctis:ambient/caverns_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.gehena": {
+    "sounds": [
+      {
+        "name": "noctis:music/gehena_1",
+        "stream": true
+      },
+      {
+        "name": "noctis:music/gehena_2",
+        "stream": true
+      }
+    ]
+  }
+}

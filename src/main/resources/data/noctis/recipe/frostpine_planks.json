@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#noctis:frostpine_logs"
+  ],
+  "result": {
+    "id": "noctis:frostpine_planks",
+    "count": 4
+  }
+}

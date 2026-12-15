@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:bloodmaw_stained_glass",
+    "noctis:bloodmaw_stained_glass",
+    "noctis:bloodmaw_stained_glass",
+    "noctis:bloodmaw_stained_glass",
+    "noctis:bloodmaw_stained_glass",
+    "noctis:bloodmaw_stained_glass"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_stained_glass_pane",
+    "count": 16
+  }
+}

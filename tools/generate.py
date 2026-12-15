@@ -1,0 +1,29 @@
+"""Rebuild authored resources using a locally installed Minecraft 26.1 client."""
+from pathlib import Path
+import argparse,sys,os,zipfile,subprocess
+root=Path(__file__).resolve().parents[1]
+os.chdir(root)
+parser=argparse.ArgumentParser()
+parser.add_argument("client",type=Path,help="Minecraft 26.1 client JAR")
+parser.add_argument("--recreate-models",action="store_true",help="Overwrite all generated .bbmodel originals")
+args=parser.parse_args()
+with zipfile.ZipFile(args.client) as jar:
+ for kind,names in {
+  "biome":["dark_forest","snowy_taiga","lush_caves","dripstone_caves"],
+  "configured_carver":["cave"],"world_preset":["flat"],
+  "placed_feature":["ore_diamond"],"configured_feature":["ore_diamond_small"]
+ }.items():
+  for name in names:
+   k=f"data/minecraft/worldgen/{kind}/{name}.json"
+   p=Path("build/baseline")/k
+   p.parent.mkdir(parents=True,exist_ok=True)
+   p.write_bytes(jar.read(k))
+# Order matters: the 0.3 generators run last and own gear, estate, decor, bloodline, world and boss art.
+scripts=["tools/assets.py","tools/world2.py","tools/paint.py","tools/polish.py","tools/trophy.py","tools/twilight.py","tools/gehena.py",
+ "tools/sprites.py","tools/arsenal.py","tools/estate.py","tools/decor.py","tools/lineage.py","tools/flora.py","tools/gehena_world.py","tools/bosses.py","tools/structures.py","tools/held.py"]
+if args.recreate_models:scripts.append("tools/forge_art2.py")
+for script in scripts+["blockbench/export.py"]:
+ if Path(script).exists():subprocess.run([sys.executable,script],check=True)
+
+
+

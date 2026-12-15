@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "noctis:block/rimeslate_bricks",
+    "side": "noctis:block/rimeslate_bricks",
+    "top": "noctis:block/rimeslate_bricks"
+  }
+}

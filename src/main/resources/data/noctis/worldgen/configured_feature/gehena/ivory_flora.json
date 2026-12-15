@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:bone_reed"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:pale_thistle"
+          },
+          "weight": 2
+        }
+      ]
+    }
+  }
+}

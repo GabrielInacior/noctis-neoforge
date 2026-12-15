@@ -1,0 +1,602 @@
+package br.noctis;
+
+import static br.noctis.Noctis.*;
+import static br.noctis.NoctisClient.command;
+
+import java.util.*;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.*;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+
+final class Grimoire extends Screen {
+  static final int GOLD = 0xffe3ad66,
+      PALE = 0xffffe5b4,
+      TEXT = 0xffd3c1bf,
+      MUTED = 0xffac91a2,
+      LINE = 0xff694657,
+      DARK = 0xff120f1c,
+      GREEN = 0xff9cdeb2;
+  static final int[] HUE = {0xffc88cfb, 0xffff6578, 0xff72dafa, 0xffffbe5b};
+  static final int[][] PASS = {
+    {0, 68, 167},
+    {2, 130, 167},
+    {1, 47, 133},
+    {3, 151, 133},
+    {6, 99, 138},
+    {4, 68, 101},
+    {5, 130, 101},
+    {7, 99, 71},
+    {12, 24, 103},
+    {13, 174, 103},
+    {14, 42, 69},
+    {15, 156, 69}
+  };
+  static final int[][] ARTS = {
+    {-1, 99, 119},
+    {8, 64, 93},
+    {9, 134, 93},
+    {10, 64, 146},
+    {11, 134, 146},
+    {16, 31, 68},
+    {17, 167, 68},
+    {18, 31, 171},
+    {19, 167, 171}
+  };
+  static final String[] TABS = {"Pact", "Passives", "Arts", "Clans", "Journey"};
+  static final String[] RECIPE = {
+    "",
+    "Bowl, redstone dust, spider eye.",
+    "Bone, leather, amethyst shard.",
+    "Iron ingot, gold ingot, coal."
+  };
+  static final String[] RELIC = {"", "Crimson Chalice", "Moon Fang", "Dawn Medallion"};
+  static final String[] GUIDE = {
+    "",
+    "Sneak and use an empty hand on animals to feed. Wear a helmet in sunlight.",
+    "Hunt monsters to build Fury. Darkness gives you speed.",
+    "Focus returns over time and on kills. Reveal foes with Oracle."
+  };
+  static final String[] STRONG = {"", "Scarlet Belfry", "Winter Lodge", "Ember Bastion"};
+  static final String[] STATUS = {"Unbound", "Crimson", "Lunar"};
+  static final int[] WX = {158, 208, 189, 127, 108},
+      WY = {44, 81, 140, 140, 81},
+      ICONS = {20, 21, 22, 23, 24};
+  Ledger l;
+  final boolean wheel;
+  int page, selected, clan, hover = -1, ticks;
+  boolean confirm;
+  int left, top;
+
+  Grimoire(Ledger ledger) {
+    super(Component.literal("Noctis • Grimoire"));
+    wheel = ledger.entity() == -2;
+    update(ledger);
+    page = l.path() == 0 ? 0 : 1;
+    clan = Math.max(1, l.path());
+  }
+
+  void update(Ledger next) {
+    l = next;
+    ticks = 0;
+    confirm = false;
+  }
+
+  protected void init() {
+    left = (width - 316) / 2;
+    top = (height - 226) / 2;
+  }
+
+  public boolean isPauseScreen() {
+    return false;
+  }
+
+  public void tick() {
+    ticks++;
+  }
+
+  int f() {
+    return l.path();
+  }
+
+  int hue() {
+    return HUE[f()];
+  }
+
+  int[][] nodes() {
+    return page == 1 ? PASS : ARTS;
+  }
+
+  boolean learned(int i) {
+    return Powers.has(l.tree(), i);
+  }
+
+  boolean ready(int i) {
+    return i >= 0 && (l.tree() & NEED[i]) == NEED[i];
+  }
+
+  int stage() {
+    return l.stage();
+  }
+
+  int cost() {
+    return learned(6) ? 20 : 30;
+  }
+
+  int cooldown(int i) {
+    return Math.max(0, ((int) (l.timers() >>> (10 * i) & 1023) - ticks + 19) / 20);
+  }
+
+  void tex(GuiGraphicsExtractor g, String id, int x, int y, int w, int h) {
+    g.blit(
+        RenderPipelines.GUI_TEXTURED,
+        Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + id + ".png"),
+        x,
+        y,
+        0,
+        0,
+        w,
+        h,
+        w,
+        h);
+  }
+
+  void icon(GuiGraphicsExtractor g, int x, int y, int n) {
+    g.blit(
+        RenderPipelines.GUI_TEXTURED,
+        Identifier.fromNamespaceAndPath("noctis", "textures/gui/sigils" + f() + ".png"),
+        x - 8,
+        y - 8,
+        n * 16,
+        0,
+        16,
+        16,
+        400,
+        16);
+  }
+
+  void center(GuiGraphicsExtractor g, String text, int x, int y, int color) {
+    g.centeredText(font, text, x, y, color);
+  }
+
+  void label(GuiGraphicsExtractor g, String text, int x, int y, int color) {
+    g.text(font, text, x, y, color, false);
+  }
+
+  int paragraph(GuiGraphicsExtractor g, String text, int x, int y, int w, int col) {
+    for (var line : font.split(Component.literal(text), w)) {
+      g.text(font, line, x, y, col, false);
+      y += 10;
+    }
+    return y;
+  }
+
+  boolean within(int x, int y, int a, int b, int w, int h) {
+    return x >= a && x < a + w && y >= b && y < b + h;
+  }
+
+  void button(
+      GuiGraphicsExtractor g, String text, int x, int y, int w, boolean lit, boolean enabled) {
+    int c = !enabled ? LINE : lit ? GOLD : 0xff935c4c;
+    g.fill(x, y, x + w, y + 16, c);
+    g.fill(x + 1, y + 1, x + w - 1, y + 15, lit && enabled ? 0xff51263a : 0xff271a29);
+    center(g, text, x + w / 2, y + 4, !enabled ? MUTED : lit ? PALE : TEXT);
+  }
+
+  void line(GuiGraphicsExtractor g, int x, int y, int a, int b, int color) {
+    int steps = Math.max(Math.abs(x - a), Math.abs(y - b));
+    for (int i = 0; i <= steps; i++) {
+      int u = x + (a - x) * i / steps, v = y + (b - y) * i / steps;
+      g.fill(u, v, u + 2, v + 2, color);
+    }
+  }
+
+  void node(GuiGraphicsExtractor g, int x, int y, int icon, int color, boolean glow) {
+    for (int j = -11; j <= 11; j++) {
+      int w = Math.min(11, 17 - Math.abs(j));
+      g.fill(x - w, y + j, x + w + 1, y + j + 1, color);
+      if (Math.abs(j) < 10)
+        g.fill(x - w + 2, y + j, x + w - 1, y + j + 1, glow ? 0xff493042 : DARK);
+    }
+    icon(g, x, y, icon);
+  }
+
+  int hot(int x, int y) {
+    if (wheel) {
+      for (int i = 0; i < 5; i++) if (Math.hypot(x - WX[i], y - WY[i]) < 20) return i;
+      return -1;
+    }
+    if (page == 1 || page == 2)
+      for (var n : nodes()) if (within(x, y, n[1] - 12, n[2] - 12, 25, 25)) return n[0];
+    return -2;
+  }
+
+  public void extractBackground(GuiGraphicsExtractor g, int x, int y, float a) {
+    g.fill(0, 0, width, height, wheel ? 0x80090514 : 0xbd090512);
+  }
+
+  public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    g.pose().pushMatrix();
+    g.pose().translate(left, top);
+    int x = mx - left, y = my - top;
+    hover = hot(x, y);
+    if (wheel) dial(g);
+    else book(g, x, y);
+    g.pose().popMatrix();
+  }
+
+  void dial(GuiGraphicsExtractor g) {
+    tex(g, "dial" + f(), 76, 15, 164, 164);
+    tex(g, "face" + f(), 138, 77, 40, 40);
+    for (int i = 0; i < 5; i++) {
+      boolean open = learned(Powers.ACTIVE[i]) || ArtScreen.art(i) != null;
+      int cd = cooldown(i);
+      node(g, WX[i], WY[i], ICONS[i], hover == i ? PALE : open ? hue() : LINE, hover == i);
+      var lib = ArtScreen.art(i);
+      if (lib != null) UiKit.art(g, Arts.ALL.indexOf(lib), WX[i] - 8, WY[i] - 8, hue());
+      if (!open || cd > 0) {
+        g.fill(WX[i] - 10, WY[i] - 9, WX[i] + 11, WY[i] + 10, 0xcf100c18);
+        center(g, !open ? "X" : cd + "s", WX[i], WY[i] - 4, PALE);
+      }
+      center(g, "" + (i + 1), WX[i], WY[i] + 10, GOLD);
+    }
+    g.fill(15, 182, 301, 224, 0xe3110c19);
+    if (hover < 0) {
+      center(g, "QUICK ARTS   /   " + ENERGY[f()] + " " + l.energy(), 158, 188, hue());
+      center(g, "Choose an art or press 1 - 5", 158, 201, PALE);
+      center(g, "V   " + FORM[f()] + "    /    K   Grimoire", 158, 212, MUTED);
+    } else {
+      int slot = Powers.ACTIVE[hover];
+      var lib = ArtScreen.art(hover);
+      if (lib != null) {
+        center(g, lib.name() + "   /   " + lib.cost() + " " + ENERGY[f()] + "   " + lib.cooldown() + "s", 158, 186, hue());
+        int yy = 198;
+        for (var s : font.split(Component.literal(lib.info()), 274)) {
+          g.centeredText(font, s, 158, yy, TEXT);
+          yy += 10;
+        }
+        return;
+      }
+      center(
+          g,
+          Powers.NAMES[f()][hover]
+              + "   /   "
+              + (learned(slot)
+                  ? Powers.cost(l.tree(), hover)
+                      + " "
+                      + ENERGY[f()]
+                      + "   "
+                      + Powers.cooldown(l.tree(), hover)
+                      + "s"
+                  : "Locked"),
+          158,
+          186,
+          hue());
+      int y = 198;
+      for (var s : font.split(Component.literal(Powers.INFO[f()][hover]), 274)) {
+        g.centeredText(font, s, 158, y, TEXT);
+        y += 10;
+      }
+    }
+  }
+
+  void book(GuiGraphicsExtractor g, int x, int y) {
+    tex(g, bookArt(), 0, 0, 316, 226);
+    label(g, "N O C T I S", 43, 13, PALE);
+    center(
+        g,
+        NAME[f()] + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]),
+        145,
+        13,
+        hue());
+    label(g, "Renown " + l.xp(), 188, 13, TEXT);
+    label(g, l.points() + " SP", 257, 13, GOLD);
+    label(g, "x", 298, 13, GOLD);
+    for (int i = 0; i < 5; i++)
+      button(
+          g,
+          TABS[i],
+          11 + i * 59,
+          30,
+          58,
+          i == page || within(x, y, 11 + i * 59, 30, 58, 16),
+          f() != 0 || i == 0 || i >= 3);
+    if (page == 0 || page == 3) chapter(g, x, y);
+    else if (page == 4) journey(g);
+    else tree(g, x, y);
+    if (f() != 0) {
+      int cd = Math.max(0, (l.cooldown() - ticks + 19) / 20);
+      label(g, ENERGY[f()] + "  " + l.energy(), 14, 196, hue());
+      g.fill(14, 208, 92, 212, LINE);
+      g.fill(
+          14,
+          208,
+          14 + Math.min(78, 78 * l.energy() / l.cap()),
+          212,
+          hue());
+      button(
+          g,
+          cd > 0 ? "Ready in " + cd + "s" : FORM[f()] + "  " + cost(),
+          100,
+          196,
+          91,
+          within(x, y, 100, 196, 91, 16),
+          cd == 0 && l.energy() >= cost());
+      button(g, "Quick Arts", 196, 196, 109, within(x, y, 196, 196, 109, 16), true);
+    } else center(g, "Craft a relic, then use it to bind your soul.", 158, 201, GOLD);
+  }
+
+  /** Each sworn bloodline brings its own book art; unsworn players see the pact's. */
+  String bookArt() {
+    int line = l.line();
+    if (line >= 0) {
+      String id = "book_" + Bloodline.LINES[line].id();
+      var key = Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + id + ".png");
+      if (net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(key).isPresent())
+        return id;
+    }
+    return "book" + f();
+  }
+
+  int chapterIndex = 0;
+  boolean lands;
+
+  void journey(GuiGraphicsExtractor g) {
+    int wins = l.rep() >> 24 & 7;
+    int stage = (int) (l.timers() >> 50 & 3), royals = (int) (l.timers() >> 52 & 7);
+    String[] names = {
+      "Bind a pact",
+      "First hunt",
+      "Cross the veil",
+      "Blood alchemy",
+      "Awakening II",
+      "The Sovereigns",
+      "Ascension III"
+    };
+    boolean[] done = {
+      f() != 0,
+      l.xp() >= 5,
+      l.blessing() != 0,
+      (l.timers() >> 55 & 1) != 0,
+      l.stage() >= 2,
+      wins == 7,
+      l.stage() >= 3
+    };
+    String[] story = {
+      "Craft and use a relic listed in Pact. Sneak with an Elixir of Oblivion to erase your pact.",
+      "Kill monsters. Every 5 renown earns 1 SP, up to 16. Pick a node, then Learn. Respec refunds"
+          + " all points.",
+      "Mirror: glass, ender pearl, amethyst shard. At 5 renown, use the book on the chapel or stone"
+          + " circle altar.",
+      "Power a Blood Press with redstone. Insert a Blood Vial. Offer Ichor at a Pact Altar to"
+          + " restore energy.",
+      "Reach 20 renown and defeat one Trial boss, called by rite at a Pact Altar. Your Codex lists"
+          + " the offerings. Capacity rises to 120 and your form resists damage.",
+      "At 20 renown, use an Eye of Ender on a Pact Altar in the Threshold. Offhand: Bloodstone,"
+          + " Moonsteel or Sunstone.",
+      "At 50 renown and with all three Sovereigns defeated, ascend to 140 capacity, +20 from the"
+          + " crown, and healing in form."
+    };
+    if (lands) {
+      names =
+          new String[] {
+            "I   Overworld",
+            "II  Nether",
+            "III The End",
+            "IV  Gehena",
+            "Dynasties",
+            "Royal trials",
+            "Eternal Crown"
+          };
+      done =
+          new boolean[] {
+            stage >= 1,
+            stage >= 2,
+            stage >= 3,
+            stage == 3 && l.xp() >= 20,
+            royals != 0,
+            royals == 7,
+            royals == 7
+          };
+      story =
+          new String[] {
+            "Pilgrim Key: obsidian, gold ingot, ender pearl and amethyst shard. Use at 5 renown.",
+            "Use the Pilgrim Key in the Nether with Blaze Powder in your offhand.",
+            "Use the key in the End with Chorus Fruit in your offhand.",
+            "Use your bound key in the Overworld at 20 renown. Use it in Gehena to return.",
+            "Natives guard three nations. Hunters receive Ichor for each native guard they defeat.",
+            "At 50 renown, use an Eye of Ender on a Pact Altar. Hold the local gem in your"
+                + " offhand.",
+            "Combine the three royal relics with a Nether Star for the Eternal Crown."
+          };
+    }
+    for (int i = 0; i < 7; i++) {
+      int y = 53 + i * 16;
+      g.fill(16, y, 182, y + 15, i == chapterIndex ? 0xff502939 : 0xd2120e1b);
+      label(g, done[i] ? "+" : "0" + (i + 1), 22, y + 5, done[i] ? GREEN : GOLD);
+      label(g, names[i], 43, y + 5, i == chapterIndex ? PALE : TEXT);
+    }
+    button(g, lands ? "Pact journey" : "Road to Gehena", 18, 168, 162, true, true);
+    center(g, names[chapterIndex], 250, 57, GOLD);
+    int y = paragraph(g, story[chapterIndex], 201, 73, 99, TEXT);
+    if (chapterIndex == 5)
+      center(g, Integer.bitCount(lands ? royals : wins) + " / 3", 250, 175, hue());
+  }
+
+  void chapter(GuiGraphicsExtractor g, int x, int y) {
+    for (int i = 1; i <= 3; i++) {
+      int yy = 55 + (i - 1) * 44;
+      g.fill(18, yy, 180, yy + 41, i == clan ? 0xe249283d : 0xd5140d1d);
+      tex(g, "face" + i, 20, yy, 40, 40);
+      label(g, page == 3 ? Clans.NAMES[i] : NAME[i], 66, yy + 6, HUE[i]);
+      int r = (l.rep() >> ((i - 1) * 8) & 255) - 100;
+      label(
+          g,
+          page == 3 ? (r >= 25 ? "Allied" : r >= 0 ? "Neutral" : "Hostile") + "  " + r : FORM[i],
+          66,
+          yy + 18,
+          TEXT);
+      g.fill(66, yy + 31, 169, yy + 33, LINE);
+      g.fill(66, yy + 31, 66 + (page == 3 ? (100 + r) / 2 : i == f() ? 103 : 10), yy + 33, HUE[i]);
+    }
+    if (page == 3) {
+      center(g, STRONG[clan], 250, 58, GOLD);
+      paragraph(
+          g,
+          "Outposts in the Threshold face raids at night. Defeat a guard for -15 standing and +4"
+              + " with each rival.",
+          201,
+          76,
+          99,
+          TEXT);
+      paragraph(g, "At +25, nearby clan mages heal you.", 201, 152, 99, HUE[clan]);
+    } else {
+      center(g, RELIC[clan], 250, 58, HUE[clan]);
+      int yy = paragraph(g, RECIPE[clan], 201, 75, 99, PALE);
+      paragraph(g, GUIDE[clan], 201, yy + 6, 99, TEXT);
+      center(g, "Seal: " + STATUS[l.blessing()], 250, 174, GOLD);
+      if (clan == f() && l.line() >= 0)
+        center(g, Bloodline.LINES[l.line()].name(), 250, 162, Bloodline.LINES[l.line()].hue() | 0xff000000);
+    }
+  }
+
+  void tree(GuiGraphicsExtractor g, int x, int y) {
+    for (var a : nodes())
+      if (a[0] >= 0)
+        for (var b : nodes()) {
+          int n = a[0], k = b[0];
+          if ((k < 0 && NEED[n] == 0) || (k >= 0 && (NEED[n] & (1 << k)) != 0))
+            line(g, a[1], a[2], b[1], b[2], learned(n) ? GOLD : learned(k) ? hue() : LINE);
+        }
+    g.nextStratum();
+    for (var a : nodes()) {
+      int n = a[0];
+      boolean lit = hover == n || selected == n;
+      node(
+          g,
+          a[1],
+          a[2],
+          n < 0 ? 20 : n >= 8 && n <= 11 ? n + 13 : n,
+          lit ? PALE : learned(n) ? GOLD : ready(n) ? hue() : LINE,
+          lit);
+      if (!learned(n) && !ready(n) && !lit)
+        g.fill(a[1] - 8, a[2] - 8, a[1] + 9, a[2] + 9, 0x850d0817);
+      if (learned(n)) label(g, "+", a[1] + 7, a[2] + 5, GREEN);
+    }
+    int n = hover >= -1 ? hover : selected;
+    String name = n < 0 ? Powers.NAMES[f()][0] : Noctis.title(f(), n);
+    String desc = n < 0 ? Powers.INFO[f()][0] : description(f(), n);
+    center(g, name, 250, 57, hue());
+    center(
+        g,
+        learned(n) ? "Learned" : ready(n) ? "Cost: 1 SP" : "Locked",
+        250,
+        70,
+        learned(n) ? GREEN : GOLD);
+    int yy = paragraph(g, desc, 201, 85, 99, TEXT);
+    if (!ready(n) && n >= 0) {
+      String need = "Needs";
+      for (int i = 0; i < 20; i++)
+        if ((NEED[n] & (1 << i)) != 0 && !learned(i)) need += " " + Noctis.title(f(), i);
+      paragraph(g, need, 201, yy + 3, 99, MUTED);
+    } else if (n < 0 || n >= 8 && n <= 11) {
+      int i = n < 0 ? 0 : n - 7;
+      label(
+          g,
+          Powers.cost(l.tree(), i) + " " + ENERGY[f()] + " / " + Powers.cooldown(l.tree(), i) + "s",
+          201,
+          yy + 3,
+          GOLD);
+    }
+    button(
+        g,
+        learned(selected) ? "Learned" : "Learn",
+        201,
+        149,
+        98,
+        within(x, y, 201, 149, 98, 16),
+        ready(selected) && !learned(selected) && l.points() > 0);
+    button(
+        g,
+        confirm ? "Confirm reset" : "Respec",
+        201,
+        168,
+        98,
+        confirm || within(x, y, 201, 168, 98, 16),
+        l.tree() != 0);
+  }
+
+  void cast(int i) {
+    if (!learned(Powers.ACTIVE[i]) && ArtScreen.art(i) == null || cooldown(i) > 0) return;
+    onClose();
+    command("cast" + (1 + i));
+  }
+
+  public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+    int x = (int) event.x() - left, y = (int) event.y() - top;
+    if (event.button() != 0) {
+      onClose();
+      return true;
+    }
+    int n = hot(x, y);
+    if (wheel) {
+      if (n >= 0) cast(n);
+      else onClose();
+      return true;
+    }
+    if (within(x, y, 289, 6, 20, 19)) {
+      onClose();
+      return true;
+    }
+    if (within(x, y, 11, 30, 296, 16)) {
+      int next = Math.min(4, (x - 11) / 59);
+      if (f() != 0 || next == 0 || next >= 3) {
+        page = next;
+        selected = page == 2 ? 8 : 0;
+        confirm = false;
+      }
+    } else if (f() != 0 && within(x, y, 100, 196, 91, 16)) {
+      onClose();
+      command("form");
+    } else if (f() != 0 && within(x, y, 196, 196, 109, 16)) command("wheel");
+    else if (page == 0 || page == 3) {
+      if (within(x, y, 18, 55, 162, 132)) clan = 1 + (y - 55) / 44;
+    } else if (page == 4) {
+      if (within(x, y, 15, 168, 168, 17)) {
+        lands = !lands;
+        chapterIndex = 0;
+      } else if (within(x, y, 15, 53, 168, 112)) chapterIndex = Math.min(6, (y - 53) / 16);
+    } else if (n >= -1) {
+      selected = n;
+      confirm = false;
+    } else if (within(x, y, 201, 149, 98, 16)
+        && ready(selected)
+        && !learned(selected)
+        && l.points() > 0) command("skill" + (selected + 1));
+    else if (within(x, y, 201, 168, 98, 16) && l.tree() != 0) {
+      if (confirm) command("respec");
+      confirm = !confirm;
+    }
+    return true;
+  }
+
+  public boolean keyPressed(KeyEvent e) {
+    if (wheel && e.key() >= 49 && e.key() <= 53) {
+      cast(e.key() - 49);
+      return true;
+    }
+    if (NoctisClient.BOOK.matches(e) || NoctisClient.WHEEL.matches(e)) {
+      if (wheel == NoctisClient.WHEEL.matches(e)) onClose();
+      else command(wheel ? "" : "wheel");
+      return true;
+    }
+    if (NoctisClient.FORM.matches(e)) {
+      onClose();
+      command("form");
+      return true;
+    }
+    return super.keyPressed(e);
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:feather",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "noctis:rune_gale",
+    "count": 1
+  }
+}

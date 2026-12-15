@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "noctis:item/socket_bloodmaw_blade_0"
+  }
+}

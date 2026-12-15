@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_moonhowl_boots",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:veil_silver"
+  ],
+  "result": {
+    "id": "noctis:exalted_moonhowl_boots",
+    "count": 1
+  }
+}

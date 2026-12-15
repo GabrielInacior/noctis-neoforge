@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/bloodmaw_brick_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/bloodmaw_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/bloodmaw_brick_slab_top"
+    }
+  }
+}

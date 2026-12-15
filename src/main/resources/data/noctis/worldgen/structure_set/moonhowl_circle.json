@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:moonhowl_circle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 34,
+    "separation": 12,
+    "salt": 30310006
+  }
+}

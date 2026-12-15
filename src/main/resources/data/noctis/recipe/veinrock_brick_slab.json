@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:veinrock_bricks",
+    "noctis:veinrock_bricks",
+    "noctis:veinrock_bricks"
+  ],
+  "result": {
+    "id": "noctis:veinrock_brick_slab",
+    "count": 6
+  }
+}

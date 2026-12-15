@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:oak_slab",
+    "minecraft:oak_slab",
+    "minecraft:red_carpet"
+  ],
+  "result": {
+    "id": "noctis:chapel_pew",
+    "count": 1
+  }
+}

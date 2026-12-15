@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/amber_masonry_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/amber_masonry"
+    },
+    "type=top": {
+      "model": "noctis:block/amber_masonry_slab_top"
+    }
+  }
+}

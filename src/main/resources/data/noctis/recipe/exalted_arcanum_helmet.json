@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_arcanum_helmet",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:cinder_opal"
+  ],
+  "result": {
+    "id": "noctis:exalted_arcanum_helmet",
+    "count": 1
+  }
+}

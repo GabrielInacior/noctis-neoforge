@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:candle",
+    "minecraft:candle",
+    "minecraft:candle",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:gothic_candelabra",
+    "count": 1
+  }
+}

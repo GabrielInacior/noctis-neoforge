@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:arcanum_bricks",
+    "noctis:arcanum_bricks",
+    "noctis:arcanum_bricks"
+  ],
+  "result": {
+    "id": "noctis:arcanum_brick_slab",
+    "count": 6
+  }
+}

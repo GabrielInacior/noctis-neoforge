@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/ember_pistol",
+  "textures": {
+    "layer0": "noctis:item/socket_ember_pistol_0"
+  }
+}

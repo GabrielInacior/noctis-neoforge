@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone",
+    "minecraft:stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:amber_masonry",
+    "count": 16
+  }
+}

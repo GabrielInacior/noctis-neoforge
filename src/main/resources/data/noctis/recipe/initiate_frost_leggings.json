@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonsteel",
+    "minecraft:iron_leggings"
+  ],
+  "result": {
+    "id": "noctis:initiate_frost_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/sanguine_scythe",
+  "textures": {
+    "layer0": "noctis:item/socket_sanguine_scythe_0"
+  }
+}

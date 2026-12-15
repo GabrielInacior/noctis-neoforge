@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:feed",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:veil_charm"
+    },
+    "title": {
+      "text": "The Veil Thins"
+    },
+    "description": {
+      "text": "Let your Exposure reach 60"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

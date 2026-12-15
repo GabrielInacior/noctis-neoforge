@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:codex",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:bounty_board"
+    },
+    "title": {
+      "text": "Paid in Silver"
+    },
+    "description": {
+      "text": "Complete a contract from a Bounty Board"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

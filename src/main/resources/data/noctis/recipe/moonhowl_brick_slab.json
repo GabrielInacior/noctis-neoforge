@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:moonhowl_bricks",
+    "noctis:moonhowl_bricks",
+    "noctis:moonhowl_bricks"
+  ],
+  "result": {
+    "id": "noctis:moonhowl_brick_slab",
+    "count": 6
+  }
+}

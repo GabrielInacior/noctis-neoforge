@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:spruce_log",
+    "minecraft:spruce_log",
+    "minecraft:spruce_log",
+    "minecraft:spruce_log",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:rimewood_log",
+    "count": 4
+  }
+}

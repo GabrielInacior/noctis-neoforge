@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:golden_apple",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "noctis:elixir"
+  }
+}

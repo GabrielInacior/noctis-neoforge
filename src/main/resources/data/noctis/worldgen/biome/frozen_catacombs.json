@@ -1,0 +1,166 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "noctis:ambient.frost",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "noctis:music.gehena"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.01
+      },
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.006
+      }
+    ],
+    "minecraft:visual/fog_color": "#4a5668",
+    "minecraft:visual/sky_color": "#212736",
+    "minecraft:visual/water_fog_color": "#2a374a"
+  },
+  "carvers": [
+    "noctis:gehena/cavern",
+    "noctis:gehena/grotto",
+    "noctis:gehena/canyon",
+    "noctis:gehena/rift"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": "#808c9a",
+    "grass_color": "#74808e",
+    "water_color": "#475f83"
+  },
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground",
+      "noctis:gehena/ice_lake"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep",
+      "minecraft:fossil_lower"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_gravel",
+      "minecraft:ore_tuff",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_lapis",
+      "minecraft:ore_diamond",
+      "minecraft:ore_copper",
+      "noctis:veil_silver_ore"
+    ],
+    [
+      "noctis:gehena/ice_stalagmite",
+      "noctis:gehena/icicle",
+      "noctis:gehena/crypt_pillar",
+      "noctis:gehena/snow_cover",
+      "noctis:gehena/bone_pile",
+      "noctis:gehena/bone_stalactites",
+      "noctis:gehena/ice_stalactites",
+      "noctis:gehena/rime_crystals",
+      "noctis:gehena/rime_crystals_hanging",
+      "noctis:gehena/rime_vine_ceiling",
+      "noctis:gehena/catacomb_lichen",
+      "noctis:gehena/frost_lamps_deep"
+    ],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "noctis:frost_wight",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "minecraft:stray",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 40
+      },
+      {
+        "type": "minecraft:skeleton",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 30
+      },
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:spider",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "minecraft:cave_spider",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 15
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 10
+      }
+    ],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": -0.5
+}

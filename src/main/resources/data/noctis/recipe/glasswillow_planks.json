@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#noctis:glasswillow_logs"
+  ],
+  "result": {
+    "id": "noctis:glasswillow_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:reaper_scythe",
+    "noctis:sanguine_scythe",
+    "noctis:gehenite_reaper",
+    "noctis:last_night",
+    "noctis:yew_longbow",
+    "noctis:bone_recurve",
+    "noctis:gehenite_warbow",
+    "noctis:starfall_bow",
+    "noctis:hunters_crossbow",
+    "noctis:gehenite_arbalest",
+    "noctis:repeating_crossbow",
+    "noctis:double_barrel",
+    "noctis:dragonmouth",
+    "noctis:flintlock_pistol",
+    "noctis:pepperbox_revolver",
+    "noctis:ember_pistol",
+    "noctis:eclipse_handcannon",
+    "noctis:vesper_aegis",
+    "noctis:wolfhide_buckler",
+    "noctis:dawn_pavise",
+    "noctis:gehenite_bulwark",
+    "noctis:eclipse_ward"
+  ]
+}

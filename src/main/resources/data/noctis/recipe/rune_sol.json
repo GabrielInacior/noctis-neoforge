@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:rune_sol",
+    "count": 1
+  }
+}

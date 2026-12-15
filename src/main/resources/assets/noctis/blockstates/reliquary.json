@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/reliquary"
+    },
+    "facing=east": {
+      "model": "noctis:block/reliquary",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/reliquary",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/reliquary",
+      "y": 270
+    }
+  }
+}

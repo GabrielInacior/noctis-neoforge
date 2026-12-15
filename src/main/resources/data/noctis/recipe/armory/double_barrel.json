@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "U": "noctis:sunstone",
+    "F": "noctis:flintlock_pistol",
+    "N": "noctis:silver_shot",
+    "X": "noctis:ichor",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "pattern": [
+    "II ",
+    "UFN",
+    " XP"
+  ],
+  "result": {
+    "id": "noctis:double_barrel"
+  }
+}

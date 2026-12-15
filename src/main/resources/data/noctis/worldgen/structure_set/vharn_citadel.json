@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:vharn_citadel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 34,
+    "separation": 14,
+    "salt": 30320001
+  }
+}

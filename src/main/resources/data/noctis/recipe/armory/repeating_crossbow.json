@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "U": "noctis:sunstone",
+    "I": "minecraft:iron_ingot",
+    "H": "noctis:hunters_crossbow",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " U ",
+    "IHI",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:repeating_crossbow"
+  }
+}

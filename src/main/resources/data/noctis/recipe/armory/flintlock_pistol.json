@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:flint",
+    "I": "minecraft:iron_ingot",
+    "N": "noctis:silver_shot",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "pattern": [
+    "FII",
+    "NP "
+  ],
+  "result": {
+    "id": "noctis:flintlock_pistol"
+  }
+}

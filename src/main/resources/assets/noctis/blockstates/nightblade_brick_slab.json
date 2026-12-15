@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/nightblade_brick_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/nightblade_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/nightblade_brick_slab_top"
+    }
+  }
+}

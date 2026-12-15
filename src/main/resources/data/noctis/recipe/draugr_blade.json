@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_draugr_blade",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:draugr_blade",
+    "count": 1
+  }
+}

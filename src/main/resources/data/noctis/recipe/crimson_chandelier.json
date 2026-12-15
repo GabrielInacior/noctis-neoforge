@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_chain",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:candle",
+    "minecraft:candle",
+    "minecraft:candle",
+    "minecraft:candle",
+    "minecraft:red_stained_glass_pane",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:crimson_chandelier",
+    "count": 1
+  }
+}

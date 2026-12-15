@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "noctis:eclipse_shard",
+    "Y": "noctis:gehenite_warbow",
+    "P": "noctis:primordial_core"
+  },
+  "pattern": [
+    " E ",
+    "EYE",
+    " P "
+  ],
+  "result": {
+    "id": "noctis:starfall_bow"
+  }
+}

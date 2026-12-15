@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:ink_sac",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:nightblade_lantern",
+    "count": 1
+  }
+}

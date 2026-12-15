@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:rosestone",
+    "noctis:rosestone",
+    "noctis:rosestone",
+    "noctis:rosestone"
+  ],
+  "result": {
+    "id": "noctis:rosestone_bricks",
+    "count": 4
+  }
+}

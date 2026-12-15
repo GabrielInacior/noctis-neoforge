@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:dirt",
+    "minecraft:netherrack",
+    "minecraft:red_terracotta",
+    "minecraft:dripstone_block",
+    "minecraft:calcite",
+    "minecraft:blackstone",
+    "minecraft:smooth_basalt",
+    "minecraft:packed_ice",
+    "minecraft:snow_block",
+    "minecraft:bone_block",
+    "minecraft:gravel",
+    "minecraft:crimson_nylium",
+    "noctis:rosestone",
+    "noctis:gravemire",
+    "noctis:bloodcoral_rock",
+    "noctis:ivorite",
+    "noctis:mirrorstone",
+    "noctis:cinderslate",
+    "noctis:spirestone",
+    "noctis:rimeslate",
+    "noctis:saltstone",
+    "noctis:dunesandstone",
+    "noctis:veinrock",
+    "noctis:hollowstone",
+    "noctis:catacomb_slate"
+  ]
+}

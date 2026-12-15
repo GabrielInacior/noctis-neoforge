@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/starfall_bow",
+  "textures": {
+    "layer0": "noctis:item/socket_starfall_bow_1"
+  }
+}

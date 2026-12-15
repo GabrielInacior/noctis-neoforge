@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "noctis:block/glasswillow_log_top",
+    "side": "noctis:block/glasswillow_log"
+  }
+}

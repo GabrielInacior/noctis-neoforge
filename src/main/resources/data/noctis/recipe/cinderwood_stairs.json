@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:cinderwood_planks",
+    "noctis:cinderwood_planks",
+    "noctis:cinderwood_planks",
+    "noctis:cinderwood_planks",
+    "noctis:cinderwood_planks",
+    "noctis:cinderwood_planks"
+  ],
+  "result": {
+    "id": "noctis:cinderwood_stairs",
+    "count": 4
+  }
+}

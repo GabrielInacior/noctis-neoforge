@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:codex",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:rune_vitae"
+    },
+    "title": {
+      "text": "Etched in Blood"
+    },
+    "description": {
+      "text": "Set a rune into socketed gear at the Runeforge"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "noctis:block/veinrock_bricks",
+    "side": "noctis:block/veinrock_bricks",
+    "top": "noctis:block/veinrock_bricks"
+  }
+}

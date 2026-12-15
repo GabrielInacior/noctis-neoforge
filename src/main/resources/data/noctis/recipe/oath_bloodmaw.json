@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:moonsteel",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "noctis:oath_bloodmaw",
+    "count": 1
+  }
+}

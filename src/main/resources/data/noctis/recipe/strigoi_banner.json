@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:stick",
+    "noctis:bloodstone",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "noctis:strigoi_banner",
+    "count": 1
+  }
+}

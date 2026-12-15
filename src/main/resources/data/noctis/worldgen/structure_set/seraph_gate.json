@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:seraph_gate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 20,
+    "salt": 30340007
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:exalted_dawn"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:exalted_dawn"
+      }
+    ]
+  }
+}

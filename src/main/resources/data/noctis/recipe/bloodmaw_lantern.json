@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:bone",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_lantern",
+    "count": 1
+  }
+}

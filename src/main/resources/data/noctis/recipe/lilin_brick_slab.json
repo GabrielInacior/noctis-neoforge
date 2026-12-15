@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:lilin_bricks",
+    "noctis:lilin_bricks",
+    "noctis:lilin_bricks"
+  ],
+  "result": {
+    "id": "noctis:lilin_brick_slab",
+    "count": 6
+  }
+}

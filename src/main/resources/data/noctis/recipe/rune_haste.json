@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:sugar",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "noctis:rune_haste",
+    "count": 1
+  }
+}

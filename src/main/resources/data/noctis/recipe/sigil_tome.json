@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:arcanum_blade",
+    "noctis:dawn_sigil",
+    "noctis:ichor",
+    "noctis:sunstone",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:sigil_tome",
+    "count": 1
+  }
+}

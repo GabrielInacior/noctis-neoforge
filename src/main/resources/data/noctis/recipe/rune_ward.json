@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:obsidian",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "noctis:rune_ward",
+    "count": 1
+  }
+}

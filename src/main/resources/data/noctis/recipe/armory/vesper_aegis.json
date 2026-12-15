@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "noctis:bloodstone",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:shield",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " B ",
+    "ISI",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:vesper_aegis"
+  }
+}

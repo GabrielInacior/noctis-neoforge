@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:zealot_sigil",
+    "noctis:zealot_sigil",
+    "noctis:sunstone",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "noctis:zealots_seal"
+  }
+}

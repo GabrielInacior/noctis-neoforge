@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:obsidian",
+    "minecraft:obsidian",
+    "minecraft:amethyst_block",
+    "minecraft:smithing_table",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:runeforge",
+    "count": 1
+  }
+}

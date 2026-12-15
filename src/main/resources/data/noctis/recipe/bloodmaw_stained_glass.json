@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "noctis:moonsteel",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_stained_glass",
+    "count": 8
+  }
+}

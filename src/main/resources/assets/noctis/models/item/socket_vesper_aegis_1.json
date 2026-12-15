@@ -1,0 +1,73 @@
+{
+  "parent": "noctis:item/vesper_aegis",
+  "textures": {
+    "gem": "noctis:item/shield/socket_gem",
+    "particle": "noctis:item/shield/vesper_aegis"
+  },
+  "elements": [
+    {
+      "from": [
+        -4.0,
+        8,
+        2
+      ],
+      "to": [
+        -2.0,
+        10,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

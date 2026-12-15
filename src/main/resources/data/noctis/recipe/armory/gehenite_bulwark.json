@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "noctis:gehenite_ingot",
+    "S": "minecraft:shield",
+    "O": "minecraft:crying_obsidian"
+  },
+  "pattern": [
+    " G ",
+    "GSG",
+    " O "
+  ],
+  "result": {
+    "id": "noctis:gehenite_bulwark"
+  }
+}

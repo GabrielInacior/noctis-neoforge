@@ -1,0 +1,181 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.crimson_forest.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "noctis:ambient.caverns",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.crimson_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "noctis:music.gehena"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.02
+      },
+      {
+        "particle": {
+          "type": "minecraft:falling_dripstone_lava"
+        },
+        "probability": 0.003
+      }
+    ],
+    "minecraft:visual/default_dripstone_particle": {
+      "type": "minecraft:dripping_dripstone_lava"
+    },
+    "minecraft:visual/fog_color": "#730d23",
+    "minecraft:visual/sky_color": "#300613",
+    "minecraft:visual/water_fog_color": "#580615",
+    "minecraft:visual/water_fog_end_distance": 20.0
+  },
+  "carvers": [
+    "noctis:gehena/cavern",
+    "noctis:gehena/grotto",
+    "noctis:gehena/canyon",
+    "noctis:gehena/rift"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": "#7c0e28",
+    "grass_color": "#741128",
+    "water_color": "#7f0c20"
+  },
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground",
+      "noctis:gehena/blood_lake"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_gravel",
+      "minecraft:ore_tuff",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_lapis",
+      "minecraft:ore_diamond",
+      "minecraft:ore_copper",
+      "noctis:royal_garnet_ore",
+      "noctis:gehena/veinrock_seams",
+      "noctis:gehena/hemolite_ore_rich"
+    ],
+    [
+      "noctis:gehena/dripstone_cluster",
+      "noctis:gehena/crimson_patch",
+      "noctis:gehena/wart_ceiling",
+      "noctis:gehena/blood_stalactites",
+      "noctis:gehena/vein_crystals",
+      "noctis:gehena/vein_crystals_hanging",
+      "noctis:gehena/blood_vine_ceiling",
+      "noctis:gehena/vein_floor_flora"
+    ],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "noctis:gehena/red_mushrooms",
+      "noctis:gehena/huge_red_mushrooms",
+      "noctis:gehena/heart_blooms"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "noctis:blood_leech",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "minecraft:spider",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 30
+      },
+      {
+        "type": "minecraft:cave_spider",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 30
+      },
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:skeleton",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:creeper",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "minecraft:slime",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 10
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 10
+      }
+    ],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.9
+}

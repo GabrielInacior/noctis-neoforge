@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:eternal_gunwarden"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:eternal_gunwarden"
+      }
+    ]
+  }
+}

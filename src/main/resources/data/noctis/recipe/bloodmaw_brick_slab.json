@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:bloodmaw_bricks",
+    "noctis:bloodmaw_bricks",
+    "noctis:bloodmaw_bricks"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_brick_slab",
+    "count": 6
+  }
+}

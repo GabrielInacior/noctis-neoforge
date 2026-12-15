@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "noctis:thornlands",
+      "required": false
+    },
+    {
+      "id": "noctis:weeping_grove",
+      "required": false
+    },
+    {
+      "id": "noctis:sanguine_sea",
+      "required": false
+    },
+    {
+      "id": "noctis:vein_caverns",
+      "required": false
+    },
+    {
+      "id": "noctis:ivory_wastes",
+      "required": false
+    },
+    {
+      "id": "noctis:hollow_deeps",
+      "required": false
+    },
+    {
+      "id": "noctis:mirror_lakes",
+      "required": false
+    },
+    {
+      "id": "noctis:ember_fen",
+      "required": false
+    },
+    {
+      "id": "noctis:obsidian_spires",
+      "required": false
+    },
+    {
+      "id": "noctis:glacier_of_sorrow",
+      "required": false
+    },
+    {
+      "id": "noctis:frozen_catacombs",
+      "required": false
+    },
+    {
+      "id": "noctis:salt_of_ashes",
+      "required": false
+    },
+    {
+      "id": "noctis:penitent_dunes",
+      "required": false
+    }
+  ]
+}

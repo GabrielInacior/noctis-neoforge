@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "noctis:ivory_wastes",
+      "required": false
+    },
+    {
+      "id": "noctis:mirror_lakes",
+      "required": false
+    }
+  ]
+}

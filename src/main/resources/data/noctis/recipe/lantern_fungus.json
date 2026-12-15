@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:gravecap",
+    "noctis:gravecap",
+    "noctis:pale_crystal",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "noctis:lantern_fungus",
+    "count": 1
+  }
+}

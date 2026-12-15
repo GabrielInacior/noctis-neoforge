@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:gunpowder",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "noctis:silver_shot",
+    "count": 8
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:rite",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:blank_rune"
+    },
+    "title": {
+      "text": "Proven"
+    },
+    "description": {
+      "text": "Defeat the creature of a Trial"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

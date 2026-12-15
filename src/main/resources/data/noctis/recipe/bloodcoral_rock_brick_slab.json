@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:bloodcoral_rock_bricks",
+    "noctis:bloodcoral_rock_bricks",
+    "noctis:bloodcoral_rock_bricks"
+  ],
+  "result": {
+    "id": "noctis:bloodcoral_rock_brick_slab",
+    "count": 6
+  }
+}

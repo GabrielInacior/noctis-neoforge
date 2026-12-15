@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_vesper_helmet",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:royal_garnet"
+  ],
+  "result": {
+    "id": "noctis:exalted_vesper_helmet",
+    "count": 1
+  }
+}

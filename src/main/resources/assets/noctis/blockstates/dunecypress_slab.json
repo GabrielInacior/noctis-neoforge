@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/dunecypress_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/dunecypress_planks"
+    },
+    "type=top": {
+      "model": "noctis:block/dunecypress_slab_top"
+    }
+  }
+}

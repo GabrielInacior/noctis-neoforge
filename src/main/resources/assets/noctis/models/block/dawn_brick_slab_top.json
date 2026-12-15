@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "noctis:block/dawn_bricks",
+    "side": "noctis:block/dawn_bricks",
+    "top": "noctis:block/dawn_bricks"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/gehenite_arbalest",
+  "textures": {
+    "layer0": "noctis:item/gehenite_arbalest_pulling_0"
+  }
+}

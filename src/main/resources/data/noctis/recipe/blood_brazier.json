@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_bars",
+    "minecraft:iron_bars",
+    "minecraft:netherrack",
+    "noctis:blood_vial",
+    "noctis:bloodstone",
+    "noctis:hemolite"
+  ],
+  "result": {
+    "id": "noctis:blood_brazier",
+    "count": 1
+  }
+}

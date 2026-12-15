@@ -1,0 +1,73 @@
+{
+  "parent": "noctis:item/eclipse_ward_blocking",
+  "textures": {
+    "gem": "noctis:item/shield/socket_gem",
+    "particle": "noctis:item/shield/eclipse_ward"
+  },
+  "elements": [
+    {
+      "from": [
+        -4.0,
+        -4,
+        2
+      ],
+      "to": [
+        -2.0,
+        -2,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

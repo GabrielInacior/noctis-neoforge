@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:hollowstone_bricks",
+    "noctis:hollowstone_bricks",
+    "noctis:hollowstone_bricks",
+    "noctis:hollowstone_bricks",
+    "noctis:hollowstone_bricks",
+    "noctis:hollowstone_bricks"
+  ],
+  "result": {
+    "id": "noctis:hollowstone_brick_stairs",
+    "count": 4
+  }
+}

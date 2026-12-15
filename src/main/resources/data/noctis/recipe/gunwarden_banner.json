@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:stick",
+    "noctis:sunstone",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "id": "noctis:gunwarden_banner",
+    "count": 1
+  }
+}

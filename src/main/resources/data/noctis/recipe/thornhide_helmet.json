@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_thornhide_helmet",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:thornhide_helmet",
+    "count": 1
+  }
+}

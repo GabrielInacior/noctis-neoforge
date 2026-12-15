@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:wither_rose",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:vesper_lantern",
+    "count": 1
+  }
+}

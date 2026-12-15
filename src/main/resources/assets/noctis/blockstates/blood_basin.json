@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "blood=0,powered=false": {
+      "model": "noctis:block/blood_basin_0"
+    },
+    "blood=0,powered=true": {
+      "model": "noctis:block/blood_basin_0"
+    },
+    "blood=1,powered=false": {
+      "model": "noctis:block/blood_basin_1"
+    },
+    "blood=1,powered=true": {
+      "model": "noctis:block/blood_basin_1"
+    },
+    "blood=2,powered=false": {
+      "model": "noctis:block/blood_basin_2"
+    },
+    "blood=2,powered=true": {
+      "model": "noctis:block/blood_basin_2"
+    },
+    "blood=3,powered=false": {
+      "model": "noctis:block/blood_basin_3"
+    },
+    "blood=3,powered=true": {
+      "model": "noctis:block/blood_basin_3"
+    },
+    "blood=4,powered=false": {
+      "model": "noctis:block/blood_basin_4"
+    },
+    "blood=4,powered=true": {
+      "model": "noctis:block/blood_basin_4"
+    }
+  }
+}

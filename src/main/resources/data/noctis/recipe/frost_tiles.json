@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonsteel",
+    "minecraft:stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:frost_tiles",
+    "count": 16
+  }
+}

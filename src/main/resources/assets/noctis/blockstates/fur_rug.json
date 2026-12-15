@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/fur_rug"
+    },
+    "facing=east": {
+      "model": "noctis:block/fur_rug",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/fur_rug",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/fur_rug",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:snow_block",
+        "noctis:ivorite",
+        "minecraft:grass_block",
+        "minecraft:bone_block"
+      ]
+    },
+    "state": {
+      "Name": "noctis:ivorite"
+    }
+  }
+}

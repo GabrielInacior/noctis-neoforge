@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:mirrorstone_bricks",
+    "noctis:mirrorstone_bricks",
+    "noctis:mirrorstone_bricks"
+  ],
+  "result": {
+    "id": "noctis:mirrorstone_brick_slab",
+    "count": 6
+  }
+}

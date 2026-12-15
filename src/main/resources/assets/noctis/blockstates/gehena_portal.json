@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "noctis:block/gehena_portal_ns"
+    },
+    "axis=z": {
+      "model": "noctis:block/gehena_portal_ew"
+    }
+  }
+}

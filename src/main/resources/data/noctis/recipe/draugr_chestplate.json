@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_draugr_chestplate",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:draugr_chestplate",
+    "count": 1
+  }
+}

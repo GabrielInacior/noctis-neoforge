@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:ghostroot",
+    "noctis:ghostroot",
+    "noctis:umbral_quartz",
+    "minecraft:glass"
+  ],
+  "result": {
+    "id": "noctis:spiritwisp_block",
+    "count": 1
+  }
+}

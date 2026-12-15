@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/wolf_skull_trophy"
+    },
+    "facing=east": {
+      "model": "noctis:block/wolf_skull_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/wolf_skull_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/wolf_skull_trophy",
+      "y": 270
+    }
+  }
+}

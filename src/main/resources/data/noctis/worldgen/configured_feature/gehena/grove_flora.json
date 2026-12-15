@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:mourning_lily"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:gravecap"
+          },
+          "weight": 2
+        }
+      ]
+    }
+  }
+}

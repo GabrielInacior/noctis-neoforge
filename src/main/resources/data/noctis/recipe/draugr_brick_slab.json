@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:draugr_bricks",
+    "noctis:draugr_bricks",
+    "noctis:draugr_bricks"
+  ],
+  "result": {
+    "id": "noctis:draugr_brick_slab",
+    "count": 6
+  }
+}

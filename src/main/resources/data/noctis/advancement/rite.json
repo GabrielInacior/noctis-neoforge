@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:codex",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:pact_altar"
+    },
+    "title": {
+      "text": "Candle and Chalk"
+    },
+    "description": {
+      "text": "Perform a rite at a Pact Altar"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

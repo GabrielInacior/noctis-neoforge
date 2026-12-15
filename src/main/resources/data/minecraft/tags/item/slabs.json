@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:rosestone_brick_slab",
+    "noctis:gravemire_brick_slab",
+    "noctis:ivorite_brick_slab",
+    "noctis:bloodcoral_rock_brick_slab",
+    "noctis:mirrorstone_brick_slab",
+    "noctis:cinderslate_brick_slab",
+    "noctis:spirestone_brick_slab",
+    "noctis:rimeslate_brick_slab",
+    "noctis:saltstone_brick_slab",
+    "noctis:dunesandstone_brick_slab",
+    "noctis:veinrock_brick_slab",
+    "noctis:hollowstone_brick_slab",
+    "noctis:catacomb_slate_brick_slab"
+  ]
+}

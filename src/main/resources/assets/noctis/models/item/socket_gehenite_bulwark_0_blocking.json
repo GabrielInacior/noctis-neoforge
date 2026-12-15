@@ -1,0 +1,73 @@
+{
+  "parent": "noctis:item/gehenite_bulwark_blocking",
+  "textures": {
+    "gem": "noctis:item/shield/socket_gem",
+    "particle": "noctis:item/shield/gehenite_bulwark"
+  },
+  "elements": [
+    {
+      "from": [
+        -5.0,
+        7,
+        2
+      ],
+      "to": [
+        -3.0,
+        9,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gem",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

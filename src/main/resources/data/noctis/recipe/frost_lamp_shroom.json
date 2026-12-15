@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:frost_lichen",
+    "noctis:frost_lichen",
+    "noctis:rime_crystal",
+    "minecraft:snowball"
+  ],
+  "result": {
+    "id": "noctis:frost_lamp_shroom",
+    "count": 1
+  }
+}

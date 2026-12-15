@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:grimorio"
+    },
+    "title": {
+      "text": "Noctis"
+    },
+    "description": {
+      "text": "Open a Codex and bind your soul to the night"
+    },
+    "frame": "task",
+    "background": "minecraft:block/blackstone",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

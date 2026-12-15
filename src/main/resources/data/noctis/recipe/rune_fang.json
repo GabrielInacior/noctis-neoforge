@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:flint",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "noctis:rune_fang",
+    "count": 1
+  }
+}

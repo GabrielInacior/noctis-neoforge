@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "noctis:gehenite_ingot",
+    "H": "noctis:hunters_crossbow",
+    "X": "noctis:ichor"
+  },
+  "pattern": [
+    " G ",
+    "GHG",
+    " X "
+  ],
+  "result": {
+    "id": "noctis:gehenite_arbalest"
+  }
+}

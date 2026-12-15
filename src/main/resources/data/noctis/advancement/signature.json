@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:full_set",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:crimson_scythe"
+    },
+    "title": {
+      "text": "Signature Steel"
+    },
+    "description": {
+      "text": "Use the power of your signature weapon"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

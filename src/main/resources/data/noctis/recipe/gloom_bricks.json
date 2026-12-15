@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "minecraft:stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:gloom_bricks",
+    "count": 16
+  }
+}

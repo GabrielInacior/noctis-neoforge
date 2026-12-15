@@ -1,0 +1,72 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "noctis:item/strigoi_blade"
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_strigoi_blade_0_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:composite",
+   "models": [
+    {
+     "type": "minecraft:model",
+     "model": "noctis:item/held/strigoi_blade"
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 0,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/strigoi_blade_socket_0",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    }
+   ]
+  }
+ }
+}

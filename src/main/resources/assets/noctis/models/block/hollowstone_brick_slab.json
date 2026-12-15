@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "noctis:block/hollowstone_bricks",
+    "side": "noctis:block/hollowstone_bricks",
+    "top": "noctis:block/hollowstone_bricks"
+  }
+}

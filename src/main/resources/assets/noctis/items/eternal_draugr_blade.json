@@ -1,0 +1,148 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "noctis:item/eternal_draugr_blade"
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_draugr_blade_0_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_draugr_blade_1_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 1,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 2,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/socket_draugr_blade_2_held",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 2,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:composite",
+   "models": [
+    {
+     "type": "minecraft:model",
+     "model": "noctis:item/held/eternal_draugr_blade"
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 0,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/eternal_draugr_blade_socket_0",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 1,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/eternal_draugr_blade_socket_1",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 1,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 2,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/eternal_draugr_blade_socket_2",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 2,
+        "default": -1
+       }
+      ]
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    }
+   ]
+  }
+ }
+}

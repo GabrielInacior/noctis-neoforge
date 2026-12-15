@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:lilin_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 12,
+    "salt": 30310003
+  }
+}

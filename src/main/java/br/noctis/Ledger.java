@@ -1,0 +1,128 @@
+package br.noctis;
+
+import static br.noctis.Noctis.*;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+record Ledger(
+    int entity, int path, int tree, int xp, int energy, int seal, int delay, long timers, int rep)
+    implements CustomPacketPayload {
+  static final Type<Ledger> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "ledger"));
+  static final StreamCodec<FriendlyByteBuf, Ledger> CODEC =
+      StreamCodec.of(
+          (b, l) -> {
+            b.writeVarInt(l.entity);
+            b.writeVarInt(l.path);
+            b.writeVarInt(l.tree);
+            b.writeVarInt(l.xp);
+            b.writeVarInt(l.energy);
+            b.writeVarInt(l.seal);
+            b.writeVarInt(l.delay);
+            b.writeLong(l.timers);
+            b.writeInt(l.rep);
+          },
+          b ->
+              new Ledger(
+                  b.readVarInt(),
+                  b.readVarInt(),
+                  b.readVarInt(),
+                  b.readVarInt(),
+                  b.readVarInt(),
+                  b.readVarInt(),
+                  b.readVarInt(),
+                  b.readLong(),
+                  b.readInt()));
+
+  public Type<Ledger> type() {
+    return TYPE;
+  }
+
+  static void register(RegisterPayloadHandlersEvent e) {
+    e.registrar("3").playToClient(TYPE, CODEC).playToClient(Web.Sync.TYPE, Web.Sync.CODEC).playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC);
+  }
+
+  static void open(ServerPlayer p) {
+    screen(p, -1);
+  }
+
+  static void wheel(ServerPlayer p) {
+    screen(p, get(p, "path") == 0 ? -1 : -2);
+  }
+
+  static void screen(ServerPlayer p, int mode) {
+    if (p.connection != null && p.connection.hasChannel(TYPE))
+      PacketDistributor.sendToPlayer(
+          p,
+          new Ledger(
+              mode,
+              get(p, "path"),
+              get(p, "tree"),
+              get(p, "xp"),
+              get(p, "power"),
+              get(p, "seal") | Noctis.cap(p) << 8 | Noctis.stage(p) << 20,
+              (int) Math.max(0, data(p).getLongOr("cool", 0) - now(p)) | Veil.exposure(p) << 16,
+              Powers.delays(p)
+                  | ((long) get(p, "gateStage") << 50)
+                  | ((long) get(p, "royals") << 52)
+                  | ((long) get(p, "alchemy") << 55),
+              Clans.standings(p) | (get(p, "wins") << 24) | (active(p, "end") ? 1 << 27 : 0)
+                  | (Veil.bloodMoon(p.level()) ? 1 << 28 : 0)
+                  | (Bloodline.line(p) < 0 ? 0 : Bloodline.line(p) % 4 + 1) << 29));
+  }
+
+  static void form(ServerPlayer p, int path) {
+    if (p.connection != null && p.connection.hasChannel(TYPE))
+      PacketDistributor.sendToPlayersTrackingEntityAndSelf(
+          p,
+          new Ledger(
+              p.getId(), get(p, "path"), 0, Noctis.stage(p), path, Bloodline.line(p) + 1, 0, 0, 0));
+  }
+
+  static void fx(ServerPlayer p, int index) {
+    if (p.connection != null && p.connection.hasChannel(TYPE))
+      PacketDistributor.sendToPlayersTrackingEntityAndSelf(
+          p, new Ledger(p.getId(), get(p, "path"), index + 1, 0, 0, 0, 0, 0, 0));
+  }
+
+  /** Energy capacity computed by the server. The low byte of the field is the seal. */
+  int cap() {
+    return Math.max(1, seal >> 8 & 0xfff);
+  }
+
+  /** Form cooldown in ticks. The upper half of the field carries Exposure. */
+  int cooldown() {
+    return delay & 0xffff;
+  }
+
+  int exposure() {
+    return delay >> 16 & 127;
+  }
+
+  /** Sworn bloodline index, or -1. */
+  int line() {
+    int v = rep >>> 29 & 7;
+    return v == 0 || path == 0 ? -1 : (path - 1) * 4 + v - 1;
+  }
+
+  boolean bloodMoon() {
+    return (rep & 1 << 28) != 0;
+  }
+
+  int stage() {
+    return Math.max(1, seal >> 20 & 3);
+  }
+
+  int blessing() {
+    return seal & 255;
+  }
+
+  int points() {
+    return Math.min(16, xp / 5) - Integer.bitCount(tree);
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodrose_petal",
+    "noctis:bloodrose_petal",
+    "noctis:bloodrose_petal",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "noctis:blood_vial",
+    "count": 1
+  }
+}

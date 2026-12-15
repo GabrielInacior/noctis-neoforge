@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:frostpine_planks",
+    "noctis:frostpine_planks",
+    "noctis:frostpine_planks",
+    "noctis:frostpine_planks",
+    "noctis:frostpine_planks",
+    "noctis:frostpine_planks"
+  ],
+  "result": {
+    "id": "noctis:frostpine_stairs",
+    "count": 4
+  }
+}

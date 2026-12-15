@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:red_wool",
+    "minecraft:black_dye",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:oxblood_velvet",
+    "count": 2
+  }
+}

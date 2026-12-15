@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:vesper_blade",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:vesper_stained_glass",
+    "noctis:vesper_stained_glass",
+    "noctis:vesper_stained_glass",
+    "noctis:vesper_stained_glass",
+    "noctis:vesper_stained_glass",
+    "noctis:vesper_stained_glass"
+  ],
+  "result": {
+    "id": "noctis:vesper_stained_glass_pane",
+    "count": 16
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/glasswillow_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/glasswillow_planks"
+    },
+    "type=top": {
+      "model": "noctis:block/glasswillow_slab_top"
+    }
+  }
+}

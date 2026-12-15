@@ -1,0 +1,103 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "noctis:post/grade",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "GradeConfig": [
+          {
+            "name": "Lift",
+            "type": "vec3",
+            "value": [
+              0.05,
+              0.02,
+              0.0
+            ]
+          },
+          {
+            "name": "Gain",
+            "type": "vec3",
+            "value": [
+              1.12,
+              0.98,
+              0.85
+            ]
+          },
+          {
+            "name": "ShadowTint",
+            "type": "vec3",
+            "value": [
+              0.08,
+              0.02,
+              -0.04
+            ]
+          },
+          {
+            "name": "HighlightTint",
+            "type": "vec3",
+            "value": [
+              0.12,
+              0.06,
+              -0.03
+            ]
+          },
+          {
+            "name": "Contrast",
+            "type": "float",
+            "value": 1.12
+          },
+          {
+            "name": "Saturation",
+            "type": "float",
+            "value": 1.2
+          },
+          {
+            "name": "Vignette",
+            "type": "float",
+            "value": 0.55
+          },
+          {
+            "name": "Bloom",
+            "type": "float",
+            "value": 1.3
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

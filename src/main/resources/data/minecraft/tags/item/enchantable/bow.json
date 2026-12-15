@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:yew_longbow",
+    "noctis:bone_recurve",
+    "noctis:gehenite_warbow",
+    "noctis:starfall_bow"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "noctis:block/dunecypress_planks",
+    "side": "noctis:block/dunecypress_planks",
+    "top": "noctis:block/dunecypress_planks"
+  }
+}

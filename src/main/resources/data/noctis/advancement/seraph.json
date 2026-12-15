@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:elder",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:primordial_core"
+    },
+    "title": {
+      "text": "Unmade the Seraph"
+    },
+    "description": {
+      "text": "Defeat the Hollow Seraph in Gehena"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

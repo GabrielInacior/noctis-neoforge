@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:vesper_bricks",
+    "noctis:vesper_bricks",
+    "noctis:vesper_bricks",
+    "noctis:vesper_bricks",
+    "noctis:vesper_bricks",
+    "noctis:vesper_bricks"
+  ],
+  "result": {
+    "id": "noctis:vesper_brick_stairs",
+    "count": 4
+  }
+}

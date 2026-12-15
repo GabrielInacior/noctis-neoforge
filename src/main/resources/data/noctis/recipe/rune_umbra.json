@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "noctis:rune_umbra",
+    "count": 1
+  }
+}

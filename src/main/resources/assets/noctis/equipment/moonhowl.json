@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:moonhowl"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:moonhowl"
+      }
+    ]
+  }
+}

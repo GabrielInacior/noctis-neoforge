@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/lilin_lantern"
+    },
+    "facing=east": {
+      "model": "noctis:block/lilin_lantern",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/lilin_lantern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/lilin_lantern",
+      "y": 270
+    }
+  }
+}

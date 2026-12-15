@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:glistering_melon_slice"
+  ],
+  "result": {
+    "id": "noctis:rune_vitae",
+    "count": 1
+  }
+}

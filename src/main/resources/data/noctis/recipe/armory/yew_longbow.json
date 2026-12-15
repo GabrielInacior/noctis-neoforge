@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:spruce_log",
+    "S": "minecraft:leather",
+    "X": "minecraft:string"
+  },
+  "pattern": [
+    " LX",
+    "S X",
+    " LX"
+  ],
+  "result": {
+    "id": "noctis:yew_longbow"
+  }
+}

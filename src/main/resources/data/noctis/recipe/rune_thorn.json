@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:cactus",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "noctis:rune_thorn",
+    "count": 1
+  }
+}

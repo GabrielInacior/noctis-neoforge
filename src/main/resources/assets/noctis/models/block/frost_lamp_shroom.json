@@ -1,0 +1,53 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "noctis:block/frost_lamp_shroom",
+    "f_down": "noctis:block/frost_lamp_shroom",
+    "f_up": "noctis:block/frost_lamp_shroom",
+    "f_north": "noctis:block/frost_lamp_shroom",
+    "f_south": "noctis:block/frost_lamp_shroom",
+    "f_west": "noctis:block/frost_lamp_shroom",
+    "f_east": "noctis:block/frost_lamp_shroom"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#f_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#f_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#f_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#f_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#f_east",
+          "cullface": "east"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

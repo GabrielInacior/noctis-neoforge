@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "noctis:block/runeforge_top",
+    "side": "noctis:block/runeforge_side",
+    "bottom": "noctis:block/gloom_bricks"
+  }
+}

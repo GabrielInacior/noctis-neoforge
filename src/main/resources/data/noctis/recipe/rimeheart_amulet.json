@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:rime_heart",
+    "minecraft:packed_ice",
+    "minecraft:string",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:rimeheart_amulet"
+  }
+}

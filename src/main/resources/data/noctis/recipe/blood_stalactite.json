@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:hemolite",
+    "minecraft:pointed_dripstone"
+  ],
+  "result": {
+    "id": "noctis:blood_stalactite",
+    "count": 1
+  }
+}

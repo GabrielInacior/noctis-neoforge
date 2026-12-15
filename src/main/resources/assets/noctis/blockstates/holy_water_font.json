@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/holy_water_font"
+    },
+    "facing=east": {
+      "model": "noctis:block/holy_water_font",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/holy_water_font",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/holy_water_font",
+      "y": 270
+    }
+  }
+}

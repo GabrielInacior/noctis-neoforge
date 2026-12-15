@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/thornwood_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/thornwood_planks"
+    },
+    "type=top": {
+      "model": "noctis:block/thornwood_slab_top"
+    }
+  }
+}

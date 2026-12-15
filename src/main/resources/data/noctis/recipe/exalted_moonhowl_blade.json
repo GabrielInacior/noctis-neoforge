@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_moonhowl_blade",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:veil_silver"
+  ],
+  "result": {
+    "id": "noctis:exalted_moonhowl_blade",
+    "count": 1
+  }
+}

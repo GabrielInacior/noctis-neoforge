@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:frost_bricks",
+    "noctis:frost_bricks",
+    "noctis:frost_bricks",
+    "noctis:frost_bricks",
+    "noctis:frost_bricks",
+    "noctis:frost_bricks"
+  ],
+  "result": {
+    "id": "noctis:frost_brick_stairs",
+    "count": 4
+  }
+}

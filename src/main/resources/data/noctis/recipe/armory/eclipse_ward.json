@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "noctis:eclipse_shard",
+    "S": "noctis:gehenite_bulwark",
+    "P": "noctis:primordial_core"
+  },
+  "pattern": [
+    " E ",
+    "ESE",
+    " P "
+  ],
+  "result": {
+    "id": "noctis:eclipse_ward"
+  }
+}

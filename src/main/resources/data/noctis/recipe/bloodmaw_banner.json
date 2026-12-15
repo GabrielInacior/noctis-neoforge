@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:stick",
+    "noctis:moonsteel",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_banner",
+    "count": 1
+  }
+}

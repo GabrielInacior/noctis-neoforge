@@ -1,0 +1,222 @@
+{
+ "textures": {
+  "gem": "noctis:item/held/socket_gem",
+  "particle": "noctis:item/held/socket_gem"
+ },
+ "gui_light": "front",
+ "elements": [
+  {
+   "from": [
+    15.15,
+    26.15,
+    6.82
+   ],
+   "to": [
+    16.85,
+    27.85,
+    9.18
+   ],
+   "light_emission": 6,
+   "faces": {
+    "down": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#gem",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#gem",
+     "tintindex": 0
+    },
+    "north": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#gem",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#gem",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#gem",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#gem",
+     "tintindex": 0
+    }
+   }
+  }
+ ],
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    37.196,
+    90.0,
+    0.0
+   ],
+   "translation": [
+    0.0,
+    0.404,
+    10.213
+   ],
+   "scale": [
+    0.68,
+    0.68,
+    0.68
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    37.196,
+    -90.0,
+    0.0
+   ],
+   "translation": [
+    0.0,
+    0.404,
+    10.213
+   ],
+   "scale": [
+    0.68,
+    0.68,
+    0.68
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    -15.865,
+    -4.688,
+    21.879
+   ],
+   "translation": [
+    -3.634,
+    1.257,
+    -1.687
+   ],
+   "scale": [
+    0.422,
+    0.422,
+    0.422
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    164.135,
+    4.688,
+    158.121
+   ],
+   "translation": [
+    -3.634,
+    1.257,
+    -1.687
+   ],
+   "scale": [
+    0.422,
+    0.422,
+    0.422
+   ]
+  },
+  "head": {
+   "rotation": [
+    -180.0,
+    0.0,
+    135.0
+   ],
+   "translation": [
+    3.292,
+    21.011,
+    7.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "translation": [
+    -3.292,
+    8.011,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "translation": [
+    -1.646,
+    6.006,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    -180.0,
+    0.0,
+    135.0
+   ],
+   "translation": [
+    3.292,
+    8.011,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

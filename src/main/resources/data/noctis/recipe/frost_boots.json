@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:frost_boots",
+    "count": 1
+  }
+}

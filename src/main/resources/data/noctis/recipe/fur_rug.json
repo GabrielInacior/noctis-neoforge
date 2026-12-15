@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:fur_block",
+    "noctis:fur_block"
+  ],
+  "result": {
+    "id": "noctis:fur_rug",
+    "count": 3
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/bone_recurve",
+  "textures": {
+    "layer0": "noctis:item/bone_recurve_pulling_1"
+  }
+}

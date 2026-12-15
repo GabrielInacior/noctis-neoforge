@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_log",
+    "noctis:mournwood_log",
+    "noctis:bonewood_log",
+    "noctis:glasswillow_log",
+    "noctis:cinderwood_log",
+    "noctis:frostpine_log",
+    "noctis:dunecypress_log"
+  ]
+}

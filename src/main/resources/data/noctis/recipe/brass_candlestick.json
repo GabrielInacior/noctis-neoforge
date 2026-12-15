@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:candle"
+  ],
+  "result": {
+    "id": "noctis:brass_candlestick",
+    "count": 1
+  }
+}

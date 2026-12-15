@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/gothic_candelabra"
+    },
+    "facing=east": {
+      "model": "noctis:block/gothic_candelabra",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/gothic_candelabra",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/gothic_candelabra",
+      "y": 270
+    }
+  }
+}

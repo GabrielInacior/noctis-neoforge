@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:rimeslate_bricks",
+    "noctis:rimeslate_bricks",
+    "noctis:rimeslate_bricks"
+  ],
+  "result": {
+    "id": "noctis:rimeslate_brick_slab",
+    "count": 6
+  }
+}

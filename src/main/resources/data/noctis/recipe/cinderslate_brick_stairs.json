@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:cinderslate_bricks",
+    "noctis:cinderslate_bricks",
+    "noctis:cinderslate_bricks",
+    "noctis:cinderslate_bricks",
+    "noctis:cinderslate_bricks",
+    "noctis:cinderslate_bricks"
+  ],
+  "result": {
+    "id": "noctis:cinderslate_brick_stairs",
+    "count": 4
+  }
+}

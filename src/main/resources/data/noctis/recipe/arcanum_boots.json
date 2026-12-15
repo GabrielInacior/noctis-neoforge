@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_arcanum_boots",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:arcanum_boots",
+    "count": 1
+  }
+}

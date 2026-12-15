@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/last_night",
+  "textures": {
+    "layer0": "noctis:item/socket_last_night_0"
+  }
+}

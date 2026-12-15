@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:smooth_quartz",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:iron_crucifix",
+    "count": 1
+  }
+}

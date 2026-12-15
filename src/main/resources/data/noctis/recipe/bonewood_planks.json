@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#noctis:bonewood_logs"
+  ],
+  "result": {
+    "id": "noctis:bonewood_planks",
+    "count": 4
+  }
+}

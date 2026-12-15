@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string",
+    "C": "minecraft:crossbow",
+    "N": "noctis:silver_shot"
+  },
+  "pattern": [
+    " I ",
+    "SCS",
+    " N "
+  ],
+  "result": {
+    "id": "noctis:hunters_crossbow"
+  }
+}

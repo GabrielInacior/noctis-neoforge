@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:beast_pelt",
+    "noctis:beast_pelt",
+    "minecraft:bone",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:pelt_totem"
+  }
+}

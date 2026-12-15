@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "noctis:block/frost_tiles",
+    "side": "noctis:block/frost_tiles",
+    "top": "noctis:block/frost_tiles"
+  }
+}

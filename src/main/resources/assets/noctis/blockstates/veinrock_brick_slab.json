@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/veinrock_brick_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/veinrock_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/veinrock_brick_slab_top"
+    }
+  }
+}

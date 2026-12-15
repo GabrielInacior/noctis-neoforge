@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "noctis:block/stripped_dunecypress_log_top",
+    "side": "noctis:block/stripped_dunecypress_log"
+  }
+}

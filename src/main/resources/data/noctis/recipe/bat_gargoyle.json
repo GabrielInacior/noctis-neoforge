@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks",
+    "minecraft:phantom_membrane",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:bat_gargoyle",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/yew_longbow",
+  "textures": {
+    "layer0": "noctis:item/yew_longbow_pulling_2"
+  }
+}

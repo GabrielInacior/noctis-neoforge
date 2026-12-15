@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:iron_ingot",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:draugr_lantern",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/hunting_spoils"
+    },
+    "facing=east": {
+      "model": "noctis:block/hunting_spoils",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/hunting_spoils",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/hunting_spoils",
+      "y": 270
+    }
+  }
+}

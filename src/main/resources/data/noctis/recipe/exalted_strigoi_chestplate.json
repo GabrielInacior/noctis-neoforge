@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_strigoi_chestplate",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:royal_garnet"
+  ],
+  "result": {
+    "id": "noctis:exalted_strigoi_chestplate",
+    "count": 1
+  }
+}

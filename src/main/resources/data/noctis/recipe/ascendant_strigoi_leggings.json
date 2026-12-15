@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:strigoi_leggings",
+    "noctis:ichor",
+    "noctis:bloodstone",
+    "minecraft:diamond",
+    "noctis:vesper_heart"
+  ],
+  "result": {
+    "id": "noctis:ascendant_strigoi_leggings",
+    "count": 1
+  }
+}

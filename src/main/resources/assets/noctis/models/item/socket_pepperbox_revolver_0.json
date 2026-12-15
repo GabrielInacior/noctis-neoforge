@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/pepperbox_revolver",
+  "textures": {
+    "layer0": "noctis:item/socket_pepperbox_revolver_0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_slab",
+    "noctis:mournwood_slab",
+    "noctis:bonewood_slab",
+    "noctis:glasswillow_slab",
+    "noctis:cinderwood_slab",
+    "noctis:frostpine_slab",
+    "noctis:dunecypress_slab"
+  ]
+}

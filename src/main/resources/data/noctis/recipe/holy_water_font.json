@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:smooth_quartz",
+    "minecraft:smooth_quartz",
+    "minecraft:smooth_quartz",
+    "minecraft:water_bucket",
+    "minecraft:gold_ingot",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:holy_water_font",
+    "count": 1
+  }
+}

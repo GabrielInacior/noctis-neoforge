@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/eclipse_handcannon",
+  "textures": {
+    "layer0": "noctis:item/socket_eclipse_handcannon_0"
+  }
+}

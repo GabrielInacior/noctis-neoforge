@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/gehenite_reaper",
+  "textures": {
+    "layer0": "noctis:item/socket_gehenite_reaper_0"
+  }
+}

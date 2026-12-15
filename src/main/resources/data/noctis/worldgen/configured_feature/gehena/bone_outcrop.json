@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:snow_block",
+        "minecraft:calcite",
+        "minecraft:grass_block",
+        "minecraft:light_gray_concrete_powder",
+        "minecraft:light_gray_terracotta",
+        "minecraft:soul_soil",
+        "minecraft:smooth_sandstone",
+        "minecraft:bone_block"
+      ]
+    },
+    "state": {
+      "Name": "minecraft:bone_block",
+      "Properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

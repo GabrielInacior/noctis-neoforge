@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone",
+    "minecraft:iron_leggings",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "noctis:initiate_gunwarden_leggings",
+    "count": 1
+  }
+}

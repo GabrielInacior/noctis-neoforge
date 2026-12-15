@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:nightblade_bricks",
+    "noctis:nightblade_bricks",
+    "noctis:nightblade_bricks"
+  ],
+  "result": {
+    "id": "noctis:nightblade_brick_slab",
+    "count": 6
+  }
+}

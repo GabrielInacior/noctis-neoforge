@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:cinder_opal"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ichor"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blood_vial"
+        }
+      ]
+    }
+  ]
+}

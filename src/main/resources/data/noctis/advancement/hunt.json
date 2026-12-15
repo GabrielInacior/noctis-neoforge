@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:form",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:howl_stone"
+    },
+    "title": {
+      "text": "Call of the Hunt"
+    },
+    "description": {
+      "text": "Call a hunt at a Howl Stone"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

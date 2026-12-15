@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:thorn_bramble",
+    "noctis:thorn_bramble",
+    "noctis:hemolite",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "noctis:thornglow_bulb",
+    "count": 1
+  }
+}

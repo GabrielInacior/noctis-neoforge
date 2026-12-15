@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks"
+  ],
+  "result": {
+    "id": "noctis:gloom_brick_slab",
+    "count": 6
+  }
+}

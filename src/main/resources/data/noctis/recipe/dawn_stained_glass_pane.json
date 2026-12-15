@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:dawn_stained_glass",
+    "noctis:dawn_stained_glass",
+    "noctis:dawn_stained_glass",
+    "noctis:dawn_stained_glass",
+    "noctis:dawn_stained_glass",
+    "noctis:dawn_stained_glass"
+  ],
+  "result": {
+    "id": "noctis:dawn_stained_glass_pane",
+    "count": 16
+  }
+}

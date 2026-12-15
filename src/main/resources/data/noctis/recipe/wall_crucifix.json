@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:gold_nugget",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:wall_crucifix",
+    "count": 1
+  }
+}

@@ -1,0 +1,578 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:condition",
+     "on_false": {
+      "type": "minecraft:composite",
+      "models": [
+       {
+        "type": "minecraft:model",
+        "model": "noctis:item/starfall_bow"
+       },
+       {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 0,
+        "on_true": {
+         "type": "minecraft:model",
+         "model": "noctis:item/socket_starfall_bow_0",
+         "tints": [
+          {
+           "type": "minecraft:custom_model_data",
+           "index": 0,
+           "default": -1
+          }
+         ]
+        },
+        "on_false": {
+         "type": "minecraft:empty"
+        }
+       },
+       {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 1,
+        "on_true": {
+         "type": "minecraft:model",
+         "model": "noctis:item/socket_starfall_bow_1",
+         "tints": [
+          {
+           "type": "minecraft:custom_model_data",
+           "index": 1,
+           "default": -1
+          }
+         ]
+        },
+        "on_false": {
+         "type": "minecraft:empty"
+        }
+       },
+       {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 2,
+        "on_true": {
+         "type": "minecraft:model",
+         "model": "noctis:item/socket_starfall_bow_2",
+         "tints": [
+          {
+           "type": "minecraft:custom_model_data",
+           "index": 2,
+           "default": -1
+          }
+         ]
+        },
+        "on_false": {
+         "type": "minecraft:empty"
+        }
+       }
+      ]
+     },
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "entries": [
+       {
+        "model": {
+         "type": "minecraft:composite",
+         "models": [
+          {
+           "type": "minecraft:model",
+           "model": "noctis:item/starfall_bow_pulling_1"
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 0,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_starfall_bow_0",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 1,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_starfall_bow_1",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 2,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_starfall_bow_2",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 2,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          }
+         ]
+        },
+        "threshold": 0.65
+       },
+       {
+        "model": {
+         "type": "minecraft:composite",
+         "models": [
+          {
+           "type": "minecraft:model",
+           "model": "noctis:item/starfall_bow_pulling_2"
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 0,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_starfall_bow_0",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 1,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_starfall_bow_1",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          },
+          {
+           "type": "minecraft:condition",
+           "property": "minecraft:custom_model_data",
+           "index": 2,
+           "on_true": {
+            "type": "minecraft:model",
+            "model": "noctis:item/socket_starfall_bow_2",
+            "tints": [
+             {
+              "type": "minecraft:custom_model_data",
+              "index": 2,
+              "default": -1
+             }
+            ]
+           },
+           "on_false": {
+            "type": "minecraft:empty"
+           }
+          }
+         ]
+        },
+        "threshold": 0.9
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "noctis:item/starfall_bow_pulling_0"
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/socket_starfall_bow_0",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/socket_starfall_bow_1",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 1,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 2,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/socket_starfall_bow_2",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 2,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      },
+      "property": "minecraft:use_duration",
+      "scale": 0.05
+     },
+     "property": "minecraft:using_item"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "on_false": {
+    "type": "minecraft:composite",
+    "models": [
+     {
+      "type": "minecraft:model",
+      "model": "noctis:item/held/starfall_bow"
+     },
+     {
+      "type": "minecraft:condition",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "on_true": {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/starfall_bow_socket_0",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "index": 0,
+         "default": -1
+        }
+       ]
+      },
+      "on_false": {
+       "type": "minecraft:empty"
+      }
+     },
+     {
+      "type": "minecraft:condition",
+      "property": "minecraft:custom_model_data",
+      "index": 1,
+      "on_true": {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/starfall_bow_socket_1",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "index": 1,
+         "default": -1
+        }
+       ]
+      },
+      "on_false": {
+       "type": "minecraft:empty"
+      }
+     },
+     {
+      "type": "minecraft:condition",
+      "property": "minecraft:custom_model_data",
+      "index": 2,
+      "on_true": {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/starfall_bow_socket_2",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "index": 2,
+         "default": -1
+        }
+       ]
+      },
+      "on_false": {
+       "type": "minecraft:empty"
+      }
+     }
+    ]
+   },
+   "on_true": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+     {
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "noctis:item/held/starfall_bow_pulling_1"
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/starfall_bow_socket_0",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/starfall_bow_socket_1",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 1,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 2,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/starfall_bow_socket_2",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 2,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      },
+      "threshold": 0.65
+     },
+     {
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "noctis:item/held/starfall_bow_pulling_2"
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/starfall_bow_socket_0",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/starfall_bow_socket_1",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 1,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "property": "minecraft:custom_model_data",
+         "index": 2,
+         "on_true": {
+          "type": "minecraft:model",
+          "model": "noctis:item/held/starfall_bow_socket_2",
+          "tints": [
+           {
+            "type": "minecraft:custom_model_data",
+            "index": 2,
+            "default": -1
+           }
+          ]
+         },
+         "on_false": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      },
+      "threshold": 0.9
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "noctis:item/held/starfall_bow_pulling_0"
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/held/starfall_bow_socket_0",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/held/starfall_bow_socket_1",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 1,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "property": "minecraft:custom_model_data",
+       "index": 2,
+       "on_true": {
+        "type": "minecraft:model",
+        "model": "noctis:item/held/starfall_bow_socket_2",
+        "tints": [
+         {
+          "type": "minecraft:custom_model_data",
+          "index": 2,
+          "default": -1
+         }
+        ]
+       },
+       "on_false": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    },
+    "property": "minecraft:use_duration",
+    "scale": 0.05
+   },
+   "property": "minecraft:using_item"
+  }
+ }
+}

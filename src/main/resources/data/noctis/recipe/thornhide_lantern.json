@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:moss_block",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:thornhide_lantern",
+    "count": 1
+  }
+}

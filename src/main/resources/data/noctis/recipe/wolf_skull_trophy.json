@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:bone",
+    "noctis:rimewood_planks",
+    "noctis:rimewood_planks"
+  ],
+  "result": {
+    "id": "noctis:wolf_skull_trophy",
+    "count": 1
+  }
+}

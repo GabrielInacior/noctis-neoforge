@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:rimeslate",
+    "noctis:rimeslate",
+    "noctis:rimeslate",
+    "noctis:rimeslate"
+  ],
+  "result": {
+    "id": "noctis:rimeslate_bricks",
+    "count": 4
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:strigoi_blade",
+    "noctis:vesper_heart",
+    "noctis:ichor",
+    "noctis:bloodstone",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:carrion_sickle",
+    "count": 1
+  }
+}

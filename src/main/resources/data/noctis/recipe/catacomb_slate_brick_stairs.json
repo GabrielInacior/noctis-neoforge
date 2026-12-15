@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:catacomb_slate_bricks",
+    "noctis:catacomb_slate_bricks",
+    "noctis:catacomb_slate_bricks",
+    "noctis:catacomb_slate_bricks",
+    "noctis:catacomb_slate_bricks",
+    "noctis:catacomb_slate_bricks"
+  ],
+  "result": {
+    "id": "noctis:catacomb_slate_brick_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:feed",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:blood_vial"
+    },
+    "title": {
+      "text": "Willing Servant"
+    },
+    "description": {
+      "text": "Bind a villager as your Thrall"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

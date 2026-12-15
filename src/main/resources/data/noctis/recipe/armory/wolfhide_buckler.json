@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bone",
+    "L": "minecraft:leather",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    " B ",
+    "LPL",
+    " L "
+  ],
+  "result": {
+    "id": "noctis:wolfhide_buckler"
+  }
+}

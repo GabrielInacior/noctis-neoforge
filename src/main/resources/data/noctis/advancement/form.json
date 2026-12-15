@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:codex",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:presa"
+    },
+    "title": {
+      "text": "The Beast Within"
+    },
+    "description": {
+      "text": "Take the form of your pact"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

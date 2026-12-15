@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:vesper_stained_glass",
+    "noctis:frost_stained_glass",
+    "noctis:dawn_stained_glass",
+    "noctis:strigoi_stained_glass",
+    "noctis:lilin_stained_glass",
+    "noctis:draugr_stained_glass",
+    "noctis:moonhowl_stained_glass",
+    "noctis:bloodmaw_stained_glass",
+    "noctis:thornhide_stained_glass",
+    "noctis:gunwarden_stained_glass",
+    "noctis:arcanum_stained_glass",
+    "noctis:nightblade_stained_glass"
+  ]
+}

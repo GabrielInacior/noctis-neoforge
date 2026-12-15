@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_sword",
+    "minecraft:quartz",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:silver_brand",
+    "count": 1
+  }
+}

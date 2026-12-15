@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "noctis:block/rimewood_log_top",
+    "side": "noctis:block/rimewood_log"
+  }
+}

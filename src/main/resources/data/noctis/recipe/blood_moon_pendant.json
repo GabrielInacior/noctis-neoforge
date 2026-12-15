@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:vampire_fang",
+    "noctis:eclipse_shard",
+    "noctis:blood_vial",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:blood_moon_pendant"
+  }
+}

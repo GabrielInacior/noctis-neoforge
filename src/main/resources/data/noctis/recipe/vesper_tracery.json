@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks",
+    "noctis:gloom_bricks",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:vesper_tracery",
+    "count": 4
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/flintlock_pistol",
+  "textures": {
+    "layer0": "noctis:item/socket_flintlock_pistol_0"
+  }
+}

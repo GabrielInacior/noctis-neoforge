@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ectoplasm",
+    "noctis:ectoplasm",
+    "minecraft:glass_pane",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:ghostlight_locket"
+  }
+}

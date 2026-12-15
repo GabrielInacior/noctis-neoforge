@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:sunstone",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "noctis:oath_arcanum",
+    "count": 1
+  }
+}

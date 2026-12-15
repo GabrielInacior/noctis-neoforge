@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/bone_totem"
+    },
+    "facing=east": {
+      "model": "noctis:block/bone_totem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/bone_totem",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/bone_totem",
+      "y": 270
+    }
+  }
+}

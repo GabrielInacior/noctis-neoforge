@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:cinder_opal",
+    "noctis:ichor",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:ember_pact"
+  }
+}

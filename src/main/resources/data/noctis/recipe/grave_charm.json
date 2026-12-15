@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:grave_dust",
+    "noctis:grave_dust",
+    "noctis:cursed_bone",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:grave_charm"
+  }
+}

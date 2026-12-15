@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/double_barrel",
+  "textures": {
+    "layer0": "noctis:item/socket_double_barrel_0"
+  }
+}

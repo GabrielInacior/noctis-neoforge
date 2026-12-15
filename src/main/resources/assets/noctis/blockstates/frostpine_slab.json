@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/frostpine_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/frostpine_planks"
+    },
+    "type=top": {
+      "model": "noctis:block/frostpine_slab_top"
+    }
+  }
+}

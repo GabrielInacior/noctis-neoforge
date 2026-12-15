@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:initiate_draugr_chestplate",
+    "count": 1
+  }
+}

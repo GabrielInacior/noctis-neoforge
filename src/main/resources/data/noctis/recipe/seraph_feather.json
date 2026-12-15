@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:primordial_core",
+    "noctis:ectoplasm",
+    "noctis:ectoplasm",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "noctis:seraph_feather"
+  }
+}

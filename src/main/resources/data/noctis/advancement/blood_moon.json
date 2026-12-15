@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:rite",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:eclipse_shard"
+    },
+    "title": {
+      "text": "Under the Red Moon"
+    },
+    "description": {
+      "text": "Raise a Blood Moon"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

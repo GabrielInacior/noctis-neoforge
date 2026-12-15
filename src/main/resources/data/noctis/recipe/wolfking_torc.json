@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:beast_pelt",
+    "noctis:rime_heart",
+    "noctis:fang_crown",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:wolfking_torc"
+  }
+}

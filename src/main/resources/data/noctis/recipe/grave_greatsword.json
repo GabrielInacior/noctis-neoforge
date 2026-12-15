@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:draugr_blade",
+    "noctis:vesper_heart",
+    "noctis:ichor",
+    "noctis:bloodstone",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:grave_greatsword",
+    "count": 1
+  }
+}

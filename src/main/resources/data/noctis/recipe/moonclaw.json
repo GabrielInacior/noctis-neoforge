@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:frost_blade",
+    "noctis:fang_crown",
+    "noctis:ichor",
+    "noctis:moonsteel",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:moonclaw",
+    "count": 1
+  }
+}

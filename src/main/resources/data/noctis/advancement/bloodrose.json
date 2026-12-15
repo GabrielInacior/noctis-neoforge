@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:basin",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:bloodrose_petal"
+    },
+    "title": {
+      "text": "Gardener of Night"
+    },
+    "description": {
+      "text": "Pick a blooming Bloodrose"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

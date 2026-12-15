@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "noctis:block/glasswillow_leaves",
+    "f_down": "noctis:block/glasswillow_leaves",
+    "f_up": "noctis:block/glasswillow_leaves",
+    "f_north": "noctis:block/glasswillow_leaves",
+    "f_south": "noctis:block/glasswillow_leaves",
+    "f_west": "noctis:block/glasswillow_leaves",
+    "f_east": "noctis:block/glasswillow_leaves"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#f_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#f_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#f_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#f_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#f_east",
+          "cullface": "east"
+        }
+      },
+      "light_emission": 9
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

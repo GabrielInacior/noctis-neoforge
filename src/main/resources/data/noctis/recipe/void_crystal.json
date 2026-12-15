@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:umbral_quartz",
+    "noctis:umbral_quartz",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:void_crystal",
+    "count": 1
+  }
+}

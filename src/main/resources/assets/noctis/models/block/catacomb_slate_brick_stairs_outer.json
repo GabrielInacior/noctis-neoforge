@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "noctis:block/catacomb_slate_bricks",
+    "side": "noctis:block/catacomb_slate_bricks",
+    "top": "noctis:block/catacomb_slate_bricks"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:rune_sanguis",
+    "count": 1
+  }
+}

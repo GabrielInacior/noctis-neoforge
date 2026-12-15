@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:exalted_thornhide_blade",
+    "noctis:primordial_core",
+    "noctis:eclipse_shard",
+    "noctis:eclipse_shard"
+  ],
+  "result": {
+    "id": "noctis:eternal_thornhide_blade",
+    "count": 1
+  }
+}

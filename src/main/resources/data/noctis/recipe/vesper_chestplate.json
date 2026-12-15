@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:vesper_chestplate",
+    "count": 1
+  }
+}

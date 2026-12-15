@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:coal",
+    "minecraft:coal",
+    "minecraft:coal",
+    "minecraft:coal",
+    "noctis:ember_bloom",
+    "noctis:ember_crystal"
+  ],
+  "result": {
+    "id": "noctis:ember_coal_block",
+    "count": 1
+  }
+}

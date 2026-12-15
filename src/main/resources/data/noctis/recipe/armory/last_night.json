@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "noctis:primordial_core",
+    "E": "noctis:eclipse_shard",
+    "R": "noctis:gehenite_reaper"
+  },
+  "pattern": [
+    " P ",
+    "ERE",
+    " E "
+  ],
+  "result": {
+    "id": "noctis:last_night"
+  }
+}

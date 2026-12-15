@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:thornhide_chestplate",
+    "noctis:ichor",
+    "noctis:moonsteel",
+    "minecraft:diamond",
+    "noctis:fang_crown"
+  ],
+  "result": {
+    "id": "noctis:ascendant_thornhide_chestplate",
+    "count": 1
+  }
+}

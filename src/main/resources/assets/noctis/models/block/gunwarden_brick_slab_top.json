@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "noctis:block/gunwarden_bricks",
+    "side": "noctis:block/gunwarden_bricks",
+    "top": "noctis:block/gunwarden_bricks"
+  }
+}

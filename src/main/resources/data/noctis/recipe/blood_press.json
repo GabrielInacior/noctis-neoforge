@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:piston",
+    "minecraft:redstone",
+    "minecraft:glass",
+    "minecraft:iron_ingot",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:blood_press",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_bloodmaw_leggings",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_leggings",
+    "count": 1
+  }
+}

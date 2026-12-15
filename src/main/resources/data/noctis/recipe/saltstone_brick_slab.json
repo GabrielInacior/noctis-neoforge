@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:saltstone_bricks",
+    "noctis:saltstone_bricks",
+    "noctis:saltstone_bricks"
+  ],
+  "result": {
+    "id": "noctis:saltstone_brick_slab",
+    "count": 6
+  }
+}

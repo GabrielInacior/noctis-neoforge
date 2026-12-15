@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:sunstone",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "noctis:oath_gunwarden",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:nightblade"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:nightblade"
+      }
+    ]
+  }
+}

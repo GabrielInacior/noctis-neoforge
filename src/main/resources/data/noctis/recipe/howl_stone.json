@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:stone",
+    "minecraft:bone",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:howl_stone",
+    "count": 1
+  }
+}

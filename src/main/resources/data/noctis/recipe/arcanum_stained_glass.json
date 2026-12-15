@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "minecraft:glass",
+    "noctis:sunstone",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "noctis:arcanum_stained_glass",
+    "count": 8
+  }
+}

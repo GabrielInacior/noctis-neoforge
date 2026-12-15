@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:exalted_lilin_boots",
+    "noctis:primordial_core",
+    "noctis:eclipse_shard",
+    "noctis:eclipse_shard"
+  ],
+  "result": {
+    "id": "noctis:eternal_lilin_boots",
+    "count": 1
+  }
+}

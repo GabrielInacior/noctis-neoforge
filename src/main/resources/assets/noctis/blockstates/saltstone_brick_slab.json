@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/saltstone_brick_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/saltstone_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/saltstone_brick_slab_top"
+    }
+  }
+}

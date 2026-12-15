@@ -1,0 +1,678 @@
+package br.noctis;
+
+import static br.noctis.Noctis.*;
+import static net.minecraft.world.effect.MobEffects.*;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Bloodline arts: twelve per bloodline, built from a small grammar so 144 arts stay consistent.
+ * A spell is a shape (where it lands), numbers (damage, size, count, duration) and effects (what
+ * it does to what it touches, and what it does to the caster). Every spell offers three
+ * modifiers; the player picks one in the Art Library.
+ */
+final class Spellcraft {
+  enum Shape { BOLT, LANCE, CONE, NOVA, BURST, CHAIN, DASH, BLINK, TARGET, SELF, ZONE, SUMMON, TRAP, FORM }
+
+  enum Mod {
+    POTENCY("Potency", "+40% damage"), EXPANSE("Expanse", "+50% size and range"), ECHO("Echo", "+1 bolt, wave, bounce or summon"),
+    SWIFT("Swift", "-35% cooldown"), FRUGAL("Frugal", "-40% energy cost"), LEECH("Leech", "Heal 25% of damage dealt"),
+    LINGER("Linger", "+60% duration"), BLEED("Hemorrhage", "Adds bleeding"), FROST("Frostbite", "Adds a deep chill"),
+    SEAR("Searing", "Sets foes ablaze"), VENOM("Venom", "Adds poison and wither"), SHATTER("Shatter", "+60% damage to slowed or rooted foes");
+
+    final String name, info;
+
+    Mod(String name, String info) {
+      this.name = name;
+      this.info = info;
+    }
+  }
+
+  /** fx: effects on foes; self: effects on the caster; summon: entity kind for SUMMON. */
+  record Spell(int line, String id, String name, String kind, Shape shape, float dmg, float size, int count, int dur, int cost, int cd, int level, int color, String sound, String[] fx, String[] self, String summon, Mod[] mods, String info) {}
+
+  static final List<Spell> ALL = new ArrayList<>();
+
+  static void s(int line, String id, String name, String kind, Shape shape, float dmg, float size, int count, int dur, int cost, int cd, int level, int color, String sound, String fx, String self, String summon, String mods, String info) {
+    Mod[] m = Arrays.stream(mods.split(",")).map(Mod::valueOf).toArray(Mod[]::new);
+    ALL.add(new Spell(line, id, name, kind, shape, dmg, size, count, dur, cost, cd, level, color, sound,
+        fx.isEmpty() ? new String[0] : fx.split(" "), self.isEmpty() ? new String[0] : self.split(" "), summon, m, info));
+  }
+
+  static {
+    // ===== VAMPIRES =====
+    // House Vesper: duelists and blood nobility.
+    int L = 0, C = 0xc0182f;
+    s(L, "riposte", "Riposte", "Duelist", Shape.TARGET, 9, 4, 1, 0, 10, 5, 3, C, "art.scythe", "bleed", "resist:1:40", "", "POTENCY,LEECH,SWIFT", "A perfect counter-thrust on the foe before you, then a moment of guard.");
+    s(L, "crimson_waltz", "Crimson Waltz", "Duelist", Shape.DASH, 7, 8, 1, 0, 14, 8, 6, C, "art.shadowstep", "bleed", "speed:1:60", "", "ECHO,POTENCY,LEECH", "Glide through enemies in a line, cutting each one.");
+    s(L, "sanguine_thrust", "Sanguine Thrust", "Duelist", Shape.LANCE, 10, 9, 1, 0, 12, 7, 10, C, "art.blood_impact", "bleed", "", "", "POTENCY,EXPANSE,SHATTER", "A lunge of blood that pierces a whole line.");
+    s(L, "noble_blood", "Noble Blood", "Aristocrat", Shape.SELF, 0, 0, 0, 200, 16, 30, 14, C, "art.blood_cast", "", "strength:1:200 regen:0:200", "", "LINGER,FRUGAL,SWIFT", "Your old blood answers: Strength II and regeneration.");
+    s(L, "masquerade", "Masquerade", "Aristocrat", Shape.SELF, 0, 0, 0, 160, 14, 30, 18, C, "art.mist", "", "invis:0:160 speed:1:160", "", "LINGER,SWIFT,FRUGAL", "Vanish among mortals: invisibility and haste.");
+    s(L, "blood_rapier", "Blood Rapier", "Duelist", Shape.BOLT, 8, 18, 3, 0, 14, 6, 22, C, "art.blood_cast", "bleed", "", "", "ECHO,POTENCY,BLEED", "Three thin blades of blood fly at whatever you face.");
+    s(L, "court_of_knives", "Court of Knives", "Duelist", Shape.NOVA, 6, 5, 2, 0, 18, 12, 26, C, "art.scythe", "bleed", "", "", "ECHO,EXPANSE,LEECH", "Blades of blood whirl twice around you.");
+    s(L, "dominate", "Dominate", "Aristocrat", Shape.TARGET, 0, 16, 1, 300, 20, 24, 30, C, "art.blood_cast", "charm", "", "", "LINGER,SWIFT,FRUGAL", "Bend a creature's will: it fights for you.");
+    s(L, "exsanguine_kiss", "Exsanguine Kiss", "Aristocrat", Shape.TARGET, 14, 4, 1, 0, 16, 12, 35, C, "boss.drain", "lifesteal:60", "", "", "POTENCY,LEECH,SWIFT", "Drink deep from the foe before you, healing most of it.");
+    s(L, "scarlet_ballroom", "Scarlet Ballroom", "Aristocrat", Shape.ZONE, 3, 5, 1, 160, 26, 30, 40, C, "art.blood_cast", "slow:1", "", "", "LINGER,EXPANSE,LEECH", "A floor of blood where foes slow and bleed for 8 seconds.");
+    s(L, "vesper_guard", "Vesper Guard", "Aristocrat", Shape.SUMMON, 0, 0, 2, 600, 30, 45, 50, C, "art.blood_cast", "", "", "vindicator", "ECHO,LINGER,FRUGAL", "Two crimson knights rise to serve for 30 seconds.");
+    s(L, "endless_night", "Endless Night", "Aristocrat", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_vampire", "", "strength:2:300 resist:1:300 regen:1:300 scale:0.25", "", "LINGER,SWIFT,FRUGAL", "Become the Lord of the House: great, strong and enduring.");
+    // Strigoi Brood: assassins of plague and wing.
+    L = 1; C = 0x6f9a3a;
+    s(L, "plague_claw", "Plague Claw", "Assassin", Shape.CONE, 7, 4, 1, 0, 10, 5, 3, C, "art.scythe", "poison wither", "", "", "VENOM,POTENCY,EXPANSE", "Rake everything in front of you with rotting claws.");
+    s(L, "swarm_burst", "Swarm Burst", "Plaguebringer", Shape.BURST, 6, 4, 1, 0, 14, 9, 6, C, "art.bat_swarm", "blind poison", "", "", "ECHO,EXPANSE,VENOM", "Bats burst where you look, blinding and infecting.");
+    s(L, "grave_step", "Grave Step", "Assassin", Shape.BLINK, 6, 3, 1, 0, 12, 7, 10, C, "art.shadowstep", "wither", "invis:0:40", "", "SWIFT,POTENCY,VENOM", "Vanish and reappear where you look, withering those nearby.");
+    s(L, "rot_cloud", "Rot Cloud", "Plaguebringer", Shape.ZONE, 2, 4, 1, 200, 18, 24, 14, C, "art.mist", "poison wither", "", "", "LINGER,EXPANSE,VENOM", "A miasma that poisons all inside for 10 seconds.");
+    s(L, "ambush", "Ambush", "Assassin", Shape.SELF, 0, 0, 0, 100, 12, 20, 18, C, "art.mist", "", "invis:0:100 ambush", "", "SWIFT,FRUGAL,LINGER", "Melt into darkness; your next strike deals double.");
+    s(L, "bat_storm", "Grave Horde", "Necromancer", Shape.SUMMON, 0, 0, 4, 400, 22, 35, 22, C, "boss.spawn", "", "", "zombie", "ECHO,LINGER,FRUGAL", "Four plague-dead rise from the soil and hunt for you.");
+    s(L, "contagion", "Contagion", "Plaguebringer", Shape.CHAIN, 6, 7, 4, 0, 16, 10, 26, C, "art.blood_impact", "poison", "", "", "ECHO,VENOM,EXPANSE", "A sickness that leaps from foe to foe.");
+    s(L, "night_feast", "Night Feast", "Assassin", Shape.TARGET, 12, 4, 1, 0, 14, 10, 30, C, "boss.drain", "lifesteal:40 wither", "", "", "LEECH,POTENCY,SWIFT", "Tear into the throat before you.");
+    s(L, "catacomb_shroud", "Catacomb Shroud", "Assassin", Shape.NOVA, 0, 8, 1, 0, 16, 25, 35, C, "art.mist", "blind fear", "", "", "EXPANSE,LINGER,SWIFT", "A burst of grave-dark: foes flee blind.");
+    s(L, "carrion_rain", "Carrion Rain", "Plaguebringer", Shape.BURST, 5, 5, 4, 0, 24, 18, 40, C, "art.bat_swarm", "poison", "", "", "ECHO,EXPANSE,VENOM", "Plague falls four times on the place you look.");
+    s(L, "deathless_sleep", "Deathless Sleep", "Assassin", Shape.SELF, 0, 0, 0, 80, 20, 60, 50, C, "art.mist", "", "resist:4:60 regen:2:80", "", "LINGER,SWIFT,FRUGAL", "Feign death: nearly untouchable while you mend.");
+    s(L, "nosferatu", "Nosferatu", "Plaguebringer", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_vampire", "", "flight invis:0:300 speed:2:300 strength:1:300", "", "LINGER,SWIFT,FRUGAL", "Your true face: winged, invisible and swift.");
+    // Lilin Coven: blood mages.
+    L = 2; C = 0x8a3ff0;
+    s(L, "blood_bolt", "Blood Bolt", "Hemomancer", Shape.BOLT, 8, 22, 1, 0, 8, 3, 3, C, "art.blood_cast", "", "", "", "ECHO,POTENCY,LEECH", "A fast bolt of shaped blood.");
+    s(L, "hex_of_frailty", "Hex of Frailty", "Witch", Shape.TARGET, 0, 20, 1, 240, 12, 14, 6, C, "art.arcane", "weak:2 mark", "", "", "LINGER,EXPANSE,SWIFT", "Curse a creature: weakened, marked, it takes more damage.");
+    s(L, "crimson_chain", "Crimson Chain", "Hemomancer", Shape.CHAIN, 7, 8, 5, 0, 16, 9, 10, C, "art.blood_cast", "bleed", "", "", "ECHO,POTENCY,BLEED", "Blood arcs between five foes.");
+    s(L, "sigil_ward", "Sigil Ward", "Witch", Shape.SELF, 0, 0, 0, 0, 14, 20, 14, C, "art.arcane", "", "absorb:12", "", "POTENCY,SWIFT,FRUGAL", "A sigil of blood absorbs the next 12 damage.");
+    s(L, "boiling_blood", "Boiling Blood", "Hemomancer", Shape.BURST, 9, 3.5f, 1, 0, 18, 10, 18, C, "art.blood_impact", "burn", "", "", "POTENCY,EXPANSE,SEAR", "Make a creature's blood boil; it bursts on everything nearby.");
+    s(L, "coven_circle", "Coven Circle", "Witch", Shape.ZONE, 2, 5, 1, 200, 22, 30, 22, C, "rite.chant", "slow:2 weak:0", "", "", "LINGER,EXPANSE,SHATTER", "A ritual circle that binds and drains all foes within.");
+    s(L, "sanguine_volley", "Sanguine Volley", "Hemomancer", Shape.BOLT, 6, 22, 5, 0, 20, 10, 26, C, "art.blood_cast", "bleed", "", "", "ECHO,POTENCY,BLEED", "Five bolts at once.");
+    s(L, "puppet_strings", "Puppet Strings", "Witch", Shape.TARGET, 0, 16, 1, 300, 20, 26, 30, C, "art.arcane", "charm", "", "", "LINGER,SWIFT,FRUGAL", "Seize a creature's blood and make it fight its kin.");
+    s(L, "moon_eclipse", "Moon Eclipse", "Witch", Shape.NOVA, 8, 7, 1, 0, 24, 18, 35, C, "art.arcane", "blind slow:1", "", "", "EXPANSE,POTENCY,SHATTER", "Darken the moon: a ring of violet night.");
+    s(L, "hemorrhage_storm", "Hemorrhage Storm", "Hemomancer", Shape.BURST, 6, 5, 5, 0, 30, 20, 40, C, "art.blood_impact", "bleed", "", "", "ECHO,EXPANSE,BLEED", "Blood falls five times on one place.");
+    s(L, "familiar", "Raise the Drowned Choir", "Necromancer", Shape.SUMMON, 0, 0, 3, 600, 24, 40, 50, C, "boss.spawn", "", "", "zombie", "ECHO,LINGER,FRUGAL", "Three risen dead claw their way up to serve you for 30 seconds.");
+    s(L, "lilith_ascendant", "Lilith Ascendant", "Hemomancer", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_vampire", "", "flight regen:1:300 resist:0:300 artpower", "", "LINGER,SWIFT,FRUGAL", "Rise as the mother of the coven: flight, mending and deadlier arts.");
+    // Draugr Host: undead warriors.
+    L = 3; C = 0xa8321e;
+    s(L, "grave_cleave", "Grave Cleave", "Warrior", Shape.CONE, 9, 4.5f, 1, 0, 10, 5, 3, C, "art.scythe", "knockup", "", "", "POTENCY,EXPANSE,SHATTER", "A great sweeping cut that throws foes up.");
+    s(L, "war_cry", "War Cry", "Warlord", Shape.SELF, 0, 0, 0, 200, 14, 25, 6, C, "boss.roar", "", "strength:1:200 resist:0:200", "", "LINGER,FRUGAL,SWIFT", "A cry from the barrow: Strength II and resistance.");
+    s(L, "barrow_charge", "Barrow Charge", "Warrior", Shape.DASH, 8, 9, 1, 0, 14, 9, 10, C, "boss.slam", "knockup", "resist:1:40", "", "POTENCY,EXPANSE,SWIFT", "Charge through everything in a line.");
+    s(L, "iron_will", "Iron Will", "Warlord", Shape.SELF, 0, 0, 0, 200, 16, 30, 14, C, "art.transform_hunter", "", "resist:2:200 absorb:8", "", "LINGER,SWIFT,FRUGAL", "Death did not take you; neither will this.");
+    s(L, "earthsplitter", "Earthsplitter", "Warrior", Shape.LANCE, 10, 10, 1, 0, 18, 10, 18, C, "boss.slam", "knockup slow:1", "", "", "POTENCY,EXPANSE,SHATTER", "Split the ground ahead in a straight line.");
+    s(L, "taunt", "Taunt of the Dead", "Warlord", Shape.NOVA, 0, 10, 1, 0, 10, 15, 22, C, "boss.roar", "taunt weak:0", "resist:1:100", "", "EXPANSE,SWIFT,LINGER", "Every monster nearby turns on you, weakened.");
+    s(L, "grave_slam", "Grave Slam", "Warrior", Shape.NOVA, 11, 5, 1, 0, 20, 12, 26, C, "boss.slam", "knockup", "", "", "POTENCY,EXPANSE,ECHO", "Bring both fists down: a ring of broken earth.");
+    s(L, "deathless_legion", "Deathless Legion", "Warlord", Shape.SUMMON, 0, 0, 3, 600, 28, 45, 30, C, "boss.spawn", "", "", "skeleton", "ECHO,LINGER,FRUGAL", "Three draugr archers rise from the earth.");
+    s(L, "blood_axe", "Blood Axe", "Warrior", Shape.BOLT, 12, 16, 1, 0, 14, 8, 35, C, "art.scythe", "bleed", "", "", "POTENCY,ECHO,BLEED", "Hurl a spinning axe of hardened blood.");
+    s(L, "unbroken_line", "Unbroken Line", "Warlord", Shape.ZONE, 0, 5, 1, 200, 22, 35, 40, C, "rite.chant", "slow:1", "resist:1:200", "", "LINGER,EXPANSE,FRUGAL", "Plant your banner: foes slow and you stand firm within.");
+    s(L, "reaping_whirl", "Reaping Whirl", "Warrior", Shape.NOVA, 8, 4.5f, 3, 0, 24, 14, 50, C, "art.scythe", "bleed", "", "", "ECHO,POTENCY,LEECH", "Spin three times with your blade.");
+    s(L, "revenant_king", "Revenant King", "Warlord", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_vampire", "", "strength:2:300 resist:2:300 scale:0.45 slow:0:300", "", "LINGER,SWIFT,FRUGAL", "Wear the crown of the barrow: titanic and almost unkillable.");
+    // ===== WEREWOLVES =====
+    // Frostfang: winter warriors.
+    L = 4; C = 0x5fc6ff;
+    s(L, "rime_claw", "Rime Claw", "Warrior", Shape.CONE, 8, 4, 1, 0, 10, 5, 3, C, "art.scythe", "slow:1", "", "", "POTENCY,FROST,SHATTER", "Freezing claws rake everything ahead.");
+    s(L, "glacial_roar", "Glacial Roar", "Warrior", Shape.NOVA, 5, 6, 1, 0, 14, 12, 6, C, "art.howl", "slow:3 fear", "", "", "EXPANSE,FROST,LINGER", "A roar of winter: foes freeze and flee.");
+    s(L, "frost_lunge", "Frost Lunge", "Warrior", Shape.DASH, 8, 9, 1, 0, 12, 7, 10, C, "art.shadowstep", "slow:2", "", "", "POTENCY,FROST,SWIFT", "Charge across the snow, chilling all you pass.");
+    s(L, "ice_hide", "Ice Hide", "Guardian", Shape.SELF, 0, 0, 0, 200, 14, 25, 14, C, "art.transform_wolf", "", "resist:1:200 absorb:6", "", "LINGER,FRUGAL,SWIFT", "Your fur turns to ice.");
+    s(L, "shatter_strike", "Shatter Strike", "Warrior", Shape.TARGET, 12, 4, 1, 0, 14, 8, 18, C, "boss.ward_break", "", "", "", "POTENCY,SHATTER,LEECH", "A blow that shatters frozen foes for great damage.");
+    s(L, "blizzard", "Blizzard", "Stormcaller", Shape.ZONE, 3, 6, 1, 200, 24, 30, 22, C, "ambient.frost", "slow:2", "", "", "LINGER,EXPANSE,FROST", "A snowstorm rages where you look.");
+    s(L, "icicle_lance", "Icicle Lance", "Stormcaller", Shape.LANCE, 10, 14, 1, 0, 14, 8, 26, C, "boss.ward_break", "slow:2", "", "", "POTENCY,FROST,EXPANSE", "An icicle pierces a whole line.");
+    s(L, "winter_pack", "Winter Pack", "Guardian", Shape.SUMMON, 0, 0, 2, 600, 24, 40, 30, C, "art.howl", "", "", "wolf", "ECHO,LINGER,FRUGAL", "Two white wolves join you.");
+    s(L, "avalanche", "Avalanche", "Warrior", Shape.BURST, 12, 5, 1, 0, 22, 14, 35, C, "boss.slam", "slow:3 knockup", "", "", "POTENCY,EXPANSE,SHATTER", "Snow crashes down where you look.");
+    s(L, "frozen_tomb", "Frozen Tomb", "Stormcaller", Shape.TARGET, 0, 16, 1, 100, 18, 20, 40, C, "boss.ward_break", "root", "", "", "LINGER,SWIFT,EXPANSE", "Encase a creature in ice.");
+    s(L, "polar_vortex", "Polar Vortex", "Stormcaller", Shape.NOVA, 6, 6, 3, 0, 26, 18, 50, C, "ambient.frost", "slow:2 pull", "", "", "ECHO,EXPANSE,FROST", "Three waves of cold pull foes inward.");
+    s(L, "winter_king", "Winter King", "Guardian", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_wolf", "", "strength:2:300 resist:1:300 scale:0.35 frostaura", "", "LINGER,SWIFT,FRUGAL", "Become the beast of winter: everything near you freezes.");
+    // Moonhowl Pack: pack hunters and moon callers.
+    L = 5; C = 0xb9c8ff;
+    s(L, "moon_fang", "Moon Fang", "Hunter", Shape.TARGET, 9, 4, 1, 0, 10, 4, 3, C, "art.howl", "bleed", "", "", "POTENCY,BLEED,SWIFT", "Bite the creature before you.");
+    s(L, "pack_call", "Pack Call", "Packmaster", Shape.SUMMON, 0, 0, 2, 500, 18, 30, 6, C, "art.howl", "", "", "wolf", "ECHO,LINGER,FRUGAL", "Two spirit wolves answer your call.");
+    s(L, "lunar_beam", "Lunar Beam", "Moonseer", Shape.LANCE, 9, 20, 1, 0, 14, 8, 10, C, "art.holy_beam", "blind", "", "", "POTENCY,EXPANSE,SHATTER", "A beam of moonlight lances through a line.");
+    s(L, "hunters_pace", "Hunter's Pace", "Hunter", Shape.SELF, 0, 0, 0, 300, 12, 25, 14, C, "art.howl", "", "speed:2:300 jump:1:300", "", "LINGER,FRUGAL,SWIFT", "Run with the pack: great speed and leaps.");
+    s(L, "pounce", "Pounce", "Hunter", Shape.BLINK, 10, 3, 1, 0, 12, 7, 18, C, "boss.slam", "slow:1", "", "", "POTENCY,EXPANSE,SWIFT", "Leap to where you look and crash into everything there.");
+    s(L, "moonlight_pool", "Moonlight Pool", "Moonseer", Shape.ZONE, 0, 5, 1, 160, 20, 30, 22, C, "art.holy_beam", "", "heal:2", "", "LINGER,EXPANSE,FRUGAL", "A pool of moonlight heals you and allies within.");
+    s(L, "star_shards", "Star Shards", "Moonseer", Shape.BOLT, 6, 22, 4, 0, 16, 9, 26, C, "art.arcane", "", "", "", "ECHO,POTENCY,SHATTER", "Four shards of starlight.");
+    s(L, "alpha_mark", "Alpha's Mark", "Packmaster", Shape.TARGET, 0, 24, 1, 300, 10, 14, 30, C, "art.howl", "mark sic", "", "", "LINGER,SWIFT,EXPANSE", "Mark a creature: your pack hunts it and it takes more damage.");
+    s(L, "howl_of_the_moon", "Howl of the Moon", "Packmaster", Shape.NOVA, 0, 12, 1, 0, 20, 30, 35, C, "art.howl", "fear", "strength:1:240 speed:1:240 packbuff", "", "EXPANSE,LINGER,SWIFT", "Your howl empowers your pack and terrifies your prey.");
+    s(L, "eclipse_bite", "Eclipse Bite", "Hunter", Shape.CHAIN, 8, 8, 3, 0, 18, 10, 40, C, "art.howl", "bleed", "", "", "ECHO,BLEED,POTENCY", "Dart between three foes, biting each.");
+    s(L, "full_pack", "The Full Pack", "Packmaster", Shape.SUMMON, 0, 0, 4, 600, 32, 50, 50, C, "art.howl", "", "", "wolf", "ECHO,LINGER,FRUGAL", "Four spirit wolves hunt for 30 seconds.");
+    s(L, "moonwolf", "Moonwolf", "Hunter", Shape.FORM, 0, 0, 0, 300, 36, 60, 60, C, "art.transform_wolf", "", "speed:3:300 jump:2:300 strength:1:300 scale:-0.25 nightsight", "", "LINGER,SWIFT,FRUGAL", "Become a great silver wolf: fastest of all forms.");
+    // Bloodmaw Ravagers: berserkers.
+    L = 6; C = 0xd0561c;
+    s(L, "gore", "Gore", "Berserker", Shape.TARGET, 11, 4, 1, 0, 10, 4, 3, C, "boss.roar", "bleed knockup", "", "", "POTENCY,BLEED,LEECH", "Gore the creature before you.");
+    s(L, "frenzy", "Frenzy", "Berserker", Shape.SELF, 0, 0, 0, 200, 14, 24, 6, C, "boss.roar", "", "haste:2:200 strength:0:200", "", "LINGER,FRUGAL,SWIFT", "Swing faster and harder.");
+    s(L, "bone_crusher", "Bone Crusher", "Berserker", Shape.NOVA, 9, 4, 1, 0, 14, 9, 10, C, "boss.slam", "slow:1 weak:0", "", "", "POTENCY,EXPANSE,SHATTER", "Smash the ground; bones break around you.");
+    s(L, "blood_frenzy", "Blood Frenzy", "Berserker", Shape.SELF, 0, 0, 0, 160, 10, 30, 14, C, "boss.roar", "", "lifesteal strength:1:160", "", "LINGER,SWIFT,FRUGAL", "Every blow heals you for a while.");
+    s(L, "ravage", "Ravage", "Berserker", Shape.DASH, 9, 8, 1, 0, 14, 8, 18, C, "boss.roar", "bleed", "", "", "POTENCY,BLEED,LEECH", "Tear through a line of enemies.");
+    s(L, "skull_toss", "Skull Toss", "Savage", Shape.BURST, 10, 3, 1, 0, 12, 7, 22, C, "boss.slam", "stun", "", "", "POTENCY,EXPANSE,ECHO", "Hurl a trophy skull; it bursts where it lands.");
+    s(L, "chains_of_war", "Chains of War", "Savage", Shape.TARGET, 6, 16, 1, 0, 12, 10, 26, C, "art.reload", "pull slow:2", "", "", "POTENCY,EXPANSE,SWIFT", "Drag a creature to your feet with a chain.");
+    s(L, "bloodbath", "Bloodbath", "Berserker", Shape.NOVA, 7, 5, 3, 0, 24, 15, 30, C, "art.blood_impact", "bleed", "", "", "ECHO,LEECH,BLEED", "Three spinning waves of claws and gore.");
+    s(L, "trophy_totem", "Trophy Totem", "Savage", Shape.TRAP, 12, 4, 1, 1200, 18, 15, 35, C, "art.trap", "fear", "", "", "POTENCY,EXPANSE,LINGER", "Plant a bone totem that bursts and terrifies the first foe near it.");
+    s(L, "unstoppable", "Unstoppable", "Berserker", Shape.SELF, 0, 0, 0, 160, 20, 40, 40, C, "boss.roar", "", "resist:2:160 knockres strength:1:160", "", "LINGER,SWIFT,FRUGAL", "Nothing can stop you.");
+    s(L, "warband", "Warband", "Savage", Shape.SUMMON, 0, 0, 3, 600, 28, 45, 50, C, "boss.roar", "", "", "wolf", "ECHO,LINGER,FRUGAL", "Three ravager wolves join the slaughter.");
+    s(L, "maw_of_the_world", "Maw of the World", "Berserker", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_wolf", "", "strength:3:300 resist:1:300 scale:0.55 lifesteal", "", "LINGER,SWIFT,FRUGAL", "The hunger made flesh: colossal, savage and self-healing.");
+    // Thornhide Circle: druids.
+    L = 7; C = 0x4f9a2e;
+    s(L, "thorn_bolt", "Thorn Bolt", "Druid", Shape.BOLT, 7, 20, 2, 0, 8, 3, 3, C, "art.roots", "poison", "", "", "ECHO,VENOM,POTENCY", "Two thorns shot from your palm.");
+    s(L, "rejuvenate", "Rejuvenate", "Druid", Shape.SELF, 0, 0, 0, 200, 14, 20, 6, C, "art.roots", "", "regen:2:200 cleanse", "", "LINGER,FRUGAL,SWIFT", "Strong regeneration; poisons and wither fall away.");
+    s(L, "grasping_roots", "Grasping Roots", "Druid", Shape.BURST, 4, 4, 1, 0, 14, 12, 10, C, "art.roots", "root", "", "", "EXPANSE,LINGER,SHATTER", "Roots seize everything where you look.");
+    s(L, "swarm_of_wasps", "Hive Call", "Shaman", Shape.SUMMON, 0, 0, 4, 400, 18, 24, 14, C, "art.bat_swarm", "", "", "bee", "ECHO,LINGER,FRUGAL", "Four furious bees sting your foes for 20 seconds.");
+    s(L, "barkskin", "Barkskin", "Guardian", Shape.SELF, 0, 0, 0, 300, 14, 30, 18, C, "art.roots", "", "resist:1:300 absorb:8 thorns", "", "LINGER,FRUGAL,SWIFT", "Your skin becomes bark: tough and thorned.");
+    s(L, "wildfire_seed", "Wildfire Seed", "Shaman", Shape.TRAP, 10, 4, 1, 1200, 14, 12, 22, C, "art.trap", "burn", "", "", "POTENCY,EXPANSE,SEAR", "Plant a seed that bursts into flame when foes come close.");
+    s(L, "stag_spirit", "Call of the Wild", "Shaman", Shape.SUMMON, 0, 0, 1, 600, 22, 40, 26, C, "art.roots", "", "", "polar_bear", "ECHO,LINGER,FRUGAL", "A great bear of the grove fights beside you.");
+    s(L, "thornwall", "Thornwall", "Guardian", Shape.ZONE, 3, 3, 1, 240, 18, 25, 30, C, "art.roots", "slow:3", "", "", "LINGER,EXPANSE,VENOM", "A barrier of brambles that tangles anything crossing it.");
+    s(L, "storm_of_leaves", "Storm of Leaves", "Druid", Shape.CONE, 8, 7, 1, 0, 18, 10, 35, C, "art.roots", "blind", "", "", "POTENCY,EXPANSE,ECHO", "A cutting gale of leaves.");
+    s(L, "lifebloom", "Lifebloom", "Druid", Shape.NOVA, 0, 8, 1, 0, 22, 25, 40, C, "art.roots", "", "heal:10 healallies", "", "POTENCY,EXPANSE,SWIFT", "Flowers burst open: you and allies heal greatly.");
+    s(L, "earthquake", "Earthquake", "Shaman", Shape.NOVA, 7, 7, 3, 0, 28, 20, 50, C, "boss.slam", "knockup slow:1", "", "", "ECHO,EXPANSE,POTENCY", "The earth shakes three times around you.");
+    s(L, "elder_stag", "Elder Stag", "Guardian", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_wolf", "", "regen:2:300 resist:1:300 strength:1:300 scale:0.3 healaura", "", "LINGER,SWIFT,FRUGAL", "Become the antlered guardian: mending everyone near you.");
+    // ===== HUNTERS =====
+    // Dawn Order: paladins.
+    L = 8; C = 0xf5c542;
+    s(L, "smite", "Smite", "Paladin", Shape.TARGET, 10, 5, 1, 0, 10, 5, 3, C, "art.holy_beam", "holy burn", "", "", "POTENCY,SEAR,SWIFT", "Strike with holy force; double against the undead.");
+    s(L, "consecrate", "Consecrate", "Paladin", Shape.ZONE, 3, 5, 1, 200, 18, 24, 6, C, "art.holy_beam", "holy burn", "", "", "LINGER,EXPANSE,SEAR", "Hallow the ground: the unholy burn within.");
+    s(L, "shield_of_dawn", "Shield of Dawn", "Templar", Shape.SELF, 0, 0, 0, 200, 14, 25, 10, C, "art.holy_beam", "", "absorb:10 resist:0:200", "", "POTENCY,LINGER,FRUGAL", "A shell of light.");
+    s(L, "radiant_charge", "Radiant Charge", "Templar", Shape.DASH, 8, 9, 1, 0, 14, 8, 14, C, "art.holy_beam", "holy blind", "", "", "POTENCY,EXPANSE,SWIFT", "Charge in a burst of light.");
+    s(L, "judgment", "Judgment", "Paladin", Shape.BURST, 12, 3.5f, 1, 0, 20, 14, 18, C, "boss.slam", "holy", "", "", "POTENCY,EXPANSE,SEAR", "A pillar of light falls where you look.");
+    s(L, "aura_of_valor", "Aura of Valor", "Templar", Shape.SELF, 0, 0, 0, 300, 16, 35, 22, C, "rite.complete", "", "strength:0:300 resist:0:300 regen:0:300 healallies", "", "LINGER,FRUGAL,SWIFT", "You and allies near you fight with valor.");
+    s(L, "holy_lance", "Holy Lance", "Paladin", Shape.LANCE, 11, 16, 1, 0, 16, 9, 26, C, "art.holy_beam", "holy", "", "", "POTENCY,EXPANSE,SHATTER", "A lance of light through a whole line.");
+    s(L, "sanctuary_bell", "Sanctuary Bell", "Templar", Shape.NOVA, 0, 10, 1, 0, 18, 30, 30, C, "rite.complete", "fear holy", "heal:8", "", "EXPANSE,SWIFT,POTENCY", "Ring the bell: the unholy flee and you heal.");
+    s(L, "sunfire", "Sunfire", "Paladin", Shape.CONE, 9, 6, 1, 0, 18, 10, 35, C, "art.holy_beam", "holy burn", "", "", "POTENCY,SEAR,EXPANSE", "A cone of sunlight.");
+    s(L, "angel_ward", "Angel's Ward", "Templar", Shape.SUMMON, 0, 0, 1, 600, 26, 45, 40, C, "rite.complete", "", "", "iron_golem", "ECHO,LINGER,FRUGAL", "A shining guardian stands with you.");
+    s(L, "dawnbreak", "Dawnbreak", "Paladin", Shape.NOVA, 10, 9, 2, 0, 30, 25, 50, C, "art.holy_beam", "holy burn blind", "", "", "ECHO,EXPANSE,SEAR", "Two waves of dawn break around you.");
+    s(L, "seraphic_form", "Seraphic Form", "Templar", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_hunter", "", "flight strength:1:300 resist:1:300 regen:1:300", "", "LINGER,SWIFT,FRUGAL", "Wings of light: flight and holy might.");
+    // Gunwardens: gunslingers and engineers.
+    L = 9; C = 0xc98a3a;
+    s(L, "quickdraw", "Quickdraw", "Gunslinger", Shape.BOLT, 10, 30, 1, 0, 6, 2, 3, C, "art.gunshot", "silver", "", "", "POTENCY,SWIFT,ECHO", "Draw and fire in one motion.");
+    s(L, "fan_the_hammer", "Fan the Hammer", "Gunslinger", Shape.BOLT, 6, 24, 5, 0, 14, 8, 6, C, "art.gunshot", "silver", "", "", "ECHO,POTENCY,SHATTER", "Five shots in a blur.");
+    s(L, "explosive_round", "Explosive Round", "Gunslinger", Shape.BURST, 11, 3, 1, 0, 14, 9, 10, C, "art.bomb", "knockup burn", "", "", "POTENCY,EXPANSE,SEAR", "A round that bursts on impact.");
+    s(L, "steady_aim", "Steady Aim", "Marksman", Shape.SELF, 0, 0, 0, 300, 12, 30, 14, C, "art.reload", "", "deadeye nightsight", "", "LINGER,FRUGAL,SWIFT", "Your shots crit for a while.");
+    s(L, "piercing_shot", "Piercing Shot", "Marksman", Shape.LANCE, 14, 40, 1, 0, 14, 8, 18, C, "art.gunshot", "silver", "", "", "POTENCY,EXPANSE,SHATTER", "A silver ball through everything in a line.");
+    s(L, "caltrops", "Caltrops", "Engineer", Shape.ZONE, 2, 4, 1, 300, 10, 18, 22, C, "art.trap", "slow:2 bleed", "", "", "LINGER,EXPANSE,BLEED", "Scatter iron spikes where you look.");
+    s(L, "turret", "Brass Turret", "Engineer", Shape.SUMMON, 0, 0, 1, 400, 22, 30, 26, C, "art.reload", "", "", "sentry", "ECHO,LINGER,FRUGAL", "Deploy a brass turret that shoots nearby monsters.");
+    s(L, "ricochet", "Ricochet", "Gunslinger", Shape.CHAIN, 9, 10, 4, 0, 16, 9, 30, C, "art.gunshot", "silver", "", "", "ECHO,POTENCY,SHATTER", "A shot that bounces between four foes.");
+    s(L, "smoke_and_powder", "Smoke and Powder", "Engineer", Shape.NOVA, 6, 5, 1, 0, 14, 16, 35, C, "art.bomb", "blind", "invis:0:80", "", "EXPANSE,SWIFT,POTENCY", "Blow a cloud of black powder and vanish.");
+    s(L, "deadeye", "Deadeye", "Marksman", Shape.TARGET, 30, 40, 1, 0, 24, 20, 40, C, "art.shotgun", "silver", "", "", "POTENCY,SWIFT,SHATTER", "One perfect shot at the creature you look at.");
+    s(L, "powder_keg", "Powder Keg", "Engineer", Shape.TRAP, 20, 5, 1, 1200, 22, 20, 50, C, "art.bomb", "knockup burn", "", "", "POTENCY,EXPANSE,SEAR", "Roll out a keg that explodes when monsters come near.");
+    s(L, "high_noon", "High Noon", "Gunslinger", Shape.FORM, 0, 0, 0, 300, 36, 60, 60, C, "art.transform_hunter", "", "deadeye haste:2:300 speed:1:300 strength:1:300", "", "LINGER,SWIFT,FRUGAL", "Time slows for you: every shot counts.");
+    // Arcanum: hermetic mages and alchemists.
+    L = 10; C = 0x22c3b5;
+    s(L, "arcane_missile", "Arcane Missile", "Magus", Shape.BOLT, 7, 22, 3, 0, 10, 4, 3, C, "art.arcane", "", "", "", "ECHO,POTENCY,SHATTER", "Three seeking bolts of force.");
+    s(L, "glyph_of_binding", "Glyph of Binding", "Magus", Shape.TRAP, 4, 4, 1, 1200, 12, 12, 6, C, "art.arcane", "root", "", "", "LINGER,EXPANSE,SHATTER", "A glyph that binds whatever steps on it.");
+    s(L, "transmute_blood", "Transmute", "Alchemist", Shape.TARGET, 8, 16, 1, 0, 12, 8, 10, C, "alchemy.brew", "poison weak:1", "", "", "POTENCY,VENOM,SWIFT", "Turn a creature's blood to lead.");
+    s(L, "mirror_image", "Mirror Image", "Magus", Shape.SELF, 0, 0, 0, 160, 14, 30, 14, C, "art.arcane", "", "invis:0:160 resist:1:160 decoy", "", "LINGER,SWIFT,FRUGAL", "Split into illusions; monsters lose you.");
+    s(L, "alchemical_flask", "Alchemical Flask", "Alchemist", Shape.BURST, 8, 3.5f, 1, 0, 12, 7, 18, C, "art.bomb", "burn poison", "", "", "POTENCY,EXPANSE,VENOM", "Throw a volatile flask.");
+    s(L, "time_glyph", "Time Glyph", "Magus", Shape.ZONE, 0, 6, 1, 200, 20, 30, 22, C, "art.arcane", "slow:3", "haste:1:200", "", "LINGER,EXPANSE,SHATTER", "Inside the glyph, foes crawl and you quicken.");
+    s(L, "chain_lightning", "Chain Lightning", "Magus", Shape.CHAIN, 9, 9, 5, 0, 18, 10, 26, C, "art.arcane", "stun", "", "", "ECHO,POTENCY,SHATTER", "Lightning arcs between five foes.");
+    s(L, "homunculus", "Homunculus", "Alchemist", Shape.SUMMON, 0, 0, 2, 600, 22, 40, 30, C, "alchemy.brew", "", "", "vex", "ECHO,LINGER,FRUGAL", "Two homunculi of brass and glass fight for you.");
+    s(L, "philosophers_ward", "Philosopher's Ward", "Alchemist", Shape.SELF, 0, 0, 0, 0, 16, 25, 35, C, "art.arcane", "", "absorb:16 cleanse", "", "POTENCY,SWIFT,FRUGAL", "A golden ward and a cure for every poison.");
+    s(L, "starfall", "Starfall", "Magus", Shape.BURST, 7, 5, 5, 0, 30, 22, 40, C, "art.arcane", "", "", "", "ECHO,EXPANSE,POTENCY", "Stars fall five times where you look.");
+    s(L, "elemental_vial", "Elemental Vial", "Alchemist", Shape.CONE, 9, 6, 1, 0, 18, 10, 50, C, "art.bomb", "burn slow:2", "", "", "POTENCY,SEAR,FROST", "Spray fire and frost from a vial.");
+    s(L, "magnum_opus", "Magnum Opus", "Magus", Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_hunter", "", "flight artpower regen:1:300 resist:0:300", "", "LINGER,SWIFT,FRUGAL", "The great work complete: levitation and overwhelming arts.");
+    // Nightblades: assassins.
+    L = 11; C = 0x6a5cff;
+    s(L, "backstab", "Backstab", "Assassin", Shape.TARGET, 12, 4, 1, 0, 10, 5, 3, C, "art.shadowstep", "bleed", "", "", "POTENCY,BLEED,SWIFT", "A blade in the back; deadly from behind.");
+    s(L, "shadow_dash", "Shadow Dash", "Assassin", Shape.DASH, 7, 9, 1, 0, 10, 6, 6, C, "art.shadowstep", "bleed", "invis:0:30", "", "POTENCY,SWIFT,BLEED", "Dash through shadow, cutting everything you pass.");
+    s(L, "poison_kiss", "Poison Kiss", "Poisoner", Shape.BOLT, 5, 18, 2, 0, 8, 4, 10, C, "art.shadowstep", "poison wither", "", "", "ECHO,VENOM,POTENCY", "Two envenomed darts.");
+    s(L, "vanish", "Vanish", "Assassin", Shape.SELF, 0, 0, 0, 120, 12, 20, 14, C, "art.mist", "", "invis:0:120 speed:1:120 ambush", "", "LINGER,SWIFT,FRUGAL", "Disappear; your next strike is double.");
+    s(L, "blade_flurry", "Blade Flurry", "Assassin", Shape.NOVA, 5, 4, 3, 0, 16, 10, 18, C, "art.scythe", "bleed", "", "", "ECHO,BLEED,LEECH", "Three whirling flurries of knives.");
+    s(L, "garrote", "Garrote", "Assassin", Shape.TARGET, 8, 4, 1, 0, 12, 12, 22, C, "art.shadowstep", "root bleed", "", "", "LINGER,BLEED,POTENCY", "Hold a creature still and bleed it.");
+    s(L, "shadow_clone", "Shadow Clone", "Trickster", Shape.SUMMON, 0, 0, 2, 400, 20, 35, 26, C, "art.mist", "", "", "vex", "ECHO,LINGER,FRUGAL", "Two shadows fight beside you.");
+    s(L, "smoke_veil", "Smoke Veil", "Trickster", Shape.ZONE, 0, 5, 1, 200, 14, 25, 30, C, "art.bomb", "blind", "invis:0:100", "", "LINGER,EXPANSE,SWIFT", "A smoke cloud: foes inside are blind.");
+    s(L, "throat_slit", "Throat Slit", "Assassin", Shape.BLINK, 16, 2, 1, 0, 18, 14, 35, C, "art.shadowstep", "bleed", "", "", "POTENCY,BLEED,SWIFT", "Appear where you look and cut everything there.");
+    s(L, "deadly_poison", "Deadly Poison", "Poisoner", Shape.SELF, 0, 0, 0, 300, 12, 30, 40, C, "alchemy.brew", "", "venomblade", "", "LINGER,FRUGAL,SWIFT", "Your blades drip poison and wither for 15 seconds.");
+    s(L, "death_mark", "Death Mark", "Assassin", Shape.TARGET, 0, 30, 1, 300, 14, 24, 50, C, "art.shadowstep", "mark mark2", "", "", "LINGER,SWIFT,EXPANSE", "Mark a creature for death: it takes 60% more damage.");
+    s(L, "phantom", "Phantom", "Trickster", Shape.FORM, 0, 0, 0, 300, 36, 60, 60, C, "art.transform_hunter", "", "invis:0:300 speed:2:300 ambushall", "", "LINGER,SWIFT,FRUGAL", "Become a phantom: invisible and every strike from behind.");
+  }
+
+  static Spell of(String id) {
+    for (var s : ALL) if (s.id.equals(id)) return s;
+    return null;
+  }
+
+  // ------------------------------------------------------------------ casting
+
+  static float mul(Mod m, Mod want, float v) {
+    return m == want ? v : 1;
+  }
+
+  /** Casts a spell. Returns false when it found nothing to hit, so nothing is spent. */
+  static boolean cast(ServerPlayer p, Spell s, Mod mod) {
+    var l = p.level();
+    float dmg = s.dmg * mul(mod, Mod.POTENCY, 1.4f);
+    float size = s.size * mul(mod, Mod.EXPANSE, 1.5f);
+    int count = s.count + (mod == Mod.ECHO ? 1 : 0);
+    int dur = Math.round(s.dur * mul(mod, Mod.LINGER, 1.6f));
+    var dust = new DustParticleOptions(s.color, 1.4f);
+    var hits = new ArrayList<LivingEntity>();
+    var look = p.getLookAngle();
+    switch (s.shape) {
+      case BOLT -> {
+        for (int i = 0; i < count; i++) {
+          var dir = look.yRot((i - (count - 1) / 2f) * .07f);
+          var m = trace(p, dir, size, dust, false, hits);
+          if (m != null) hits.add(m);
+        }
+      }
+      case LANCE -> trace(p, look, size, dust, true, hits);
+      case CONE -> {
+        hits.addAll(Bloodline.ahead(p, size, .5));
+        for (int i = -5; i <= 5; i++) {
+          var v = look.yRot(i * .1f).scale(size * .7);
+          l.sendParticles(dust, p.getX() + v.x, p.getEyeY() - .3 + v.y, p.getZ() + v.z, 3, .2, .2, .2, 0);
+        }
+      }
+      case NOVA -> {
+        for (int w = 0; w < count; w++) waves.add(new Wave(p, s, mod, p.position(), size, l.getGameTime() + w * 10L));
+        return true;
+      }
+      case BURST -> {
+        var at = Arts.aim(p, 26);
+        for (int w = 0; w < count; w++) waves.add(new Wave(p, s, mod, at, size, l.getGameTime() + w * 8L));
+        return true;
+      }
+      case CHAIN -> {
+        var first = Arts.target(p, 20);
+        if (first == null) return false;
+        LivingEntity cur = first;
+        var from = p.getEyePosition();
+        for (int i = 0; i < count && cur != null; i++) {
+          line(l, from, cur.getEyePosition(), dust);
+          hits.add(cur);
+          from = cur.getEyePosition();
+          LivingEntity next = null;
+          for (var m : Arts.around(p, cur.position(), size)) if (!hits.contains(m) && (next == null || m.distanceToSqr(cur) < next.distanceToSqr(cur))) next = m;
+          cur = next;
+        }
+      }
+      case DASH -> {
+        var flat = new Vec3(look.x, 0, look.z).normalize();
+        var start = p.position();
+        for (double d = .5; d <= size; d += .5) {
+          var v = start.add(flat.scale(d));
+          if (!l.isEmptyBlock(BlockPos.containing(v.add(0, .5, 0))) || !l.isEmptyBlock(BlockPos.containing(v.add(0, 1.5, 0)))) break;
+          p.teleportTo(v.x, v.y, v.z);
+          l.sendParticles(dust, v.x, v.y + 1, v.z, 3, .2, .4, .2, 0);
+          for (var m : Arts.around(p, v, 1.5)) if (!hits.contains(m)) hits.add(m);
+        }
+      }
+      case BLINK -> {
+        var at = Arts.aim(p, 16);
+        var back = look.scale(-.6);
+        l.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
+        p.teleportTo(at.x + back.x, at.y, at.z + back.z);
+        l.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
+        hits.addAll(Arts.around(p, p.position(), size));
+      }
+      case TARGET -> {
+        var m = Arts.target(p, size);
+        if (m == null) return false;
+        line(l, p.getEyePosition(), m.getEyePosition(), dust);
+        hits.add(m);
+      }
+      case SELF, FORM -> {}
+      case ZONE -> {
+        var at = Arts.aim(p, 20);
+        Arts.device(p, at, "zone", dur);
+        last.put(p.getUUID(), new Object[] {s, mod});
+        zones.add(new Zone(p.getUUID(), s, mod, at, size, l.getGameTime() + dur));
+      }
+      case SUMMON -> summon(p, s, count, dur);
+      case TRAP -> traps.add(new Zone(p.getUUID(), s, mod, p.position(), size, l.getGameTime() + dur));
+    }
+    if (s.shape == Shape.ZONE || s.shape == Shape.TRAP || s.shape == Shape.SUMMON) {
+      self(p, s, mod, dur);
+      sound(p, s);
+      return true;
+    }
+    if (dmg > 0 && hits.isEmpty() && s.shape != Shape.DASH && s.shape != Shape.BLINK && s.shape != Shape.CONE) return false;
+    for (var m : hits) strike(p, s, mod, m, dmg);
+    self(p, s, mod, dur);
+    sound(p, s);
+    return true;
+  }
+
+  static void sound(ServerPlayer p, Spell s) {
+    p.level().playSound(null, p.blockPosition(), Sounds.get(s.sound), SoundSource.PLAYERS, 1.2f, .9f + p.getRandom().nextFloat() * .2f);
+  }
+
+  static void line(ServerLevel l, Vec3 a, Vec3 b, ParticleOptions o) {
+    int n = (int) Math.max(4, a.distanceTo(b) * 2);
+    for (int i = 1; i <= n; i++) {
+      var v = a.lerp(b, i / (double) n);
+      l.sendParticles(o, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+    }
+  }
+
+  static LivingEntity trace(ServerPlayer p, Vec3 dir, double range, ParticleOptions o, boolean pierce, List<LivingEntity> into) {
+    var l = p.level();
+    var from = p.getEyePosition();
+    for (double d = 1; d <= range; d += .5) {
+      var v = from.add(dir.scale(d));
+      if (!l.getBlockState(BlockPos.containing(v)).getCollisionShape(l, BlockPos.containing(v)).isEmpty()) return null;
+      l.sendParticles(o, v.x, v.y, v.z, 1, .03, .03, .03, 0);
+      for (var m : Arts.around(p, v, pierce ? 1 : .6)) {
+        if (into.contains(m)) continue;
+        if (!pierce) return m;
+        into.add(m);
+      }
+    }
+    return null;
+  }
+
+  static boolean slowed(LivingEntity m) {
+    return m.hasEffect(SLOWNESS);
+  }
+
+  /** Damage and on-hit effects for one creature. */
+  static void strike(ServerPlayer p, Spell s, Mod mod, LivingEntity m, float dmg) {
+    var l = p.level();
+    float amount = dmg;
+    if (mod == Mod.SHATTER && slowed(m)) amount *= 1.6f;
+    for (String fx : s.fx) {
+      if (fx.equals("holy") && (m.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || Alchemy.vampire(m))) amount *= 2;
+      if (fx.equals("silver") && Bloodline.silverFoe(m)) amount *= 1.5f;
+    }
+    if (amount > 0) {
+      Arts.hurt(p, m, amount);
+      int steal = 0;
+      for (String fx : s.fx) if (fx.startsWith("lifesteal:")) steal = Integer.parseInt(fx.substring(10));
+      if (mod == Mod.LEECH) steal += 25;
+      if (steal > 0) p.heal(amount * steal / 100f);
+    }
+    int ticks = Math.round(80 * mul(mod, Mod.LINGER, 1.5f));
+    for (String fx : s.fx) apply(p, m, fx, ticks, s.dur > 0 ? s.dur : 200);
+    if (mod != null) switch (mod) {
+      case BLEED -> apply(p, m, "bleed", ticks, 0);
+      case FROST -> apply(p, m, "slow:3", ticks, 0);
+      case SEAR -> apply(p, m, "burn", ticks, 0);
+      case VENOM -> {
+        apply(p, m, "poison", ticks, 0);
+        apply(p, m, "wither", ticks, 0);
+      }
+      default -> {}
+    }
+    l.sendParticles(new DustParticleOptions(s.color, 1.6f), m.getX(), m.getEyeY(), m.getZ(), 8, .25, .3, .25, 0);
+  }
+
+  static void apply(ServerPlayer p, LivingEntity m, String fx, int ticks, int dur) {
+    String[] k = fx.split(":");
+    int amp = k.length > 1 && !k[0].equals("lifesteal") ? Integer.parseInt(k[1]) : 0;
+    switch (k[0]) {
+      case "bleed" -> {
+        m.getPersistentData().putLong("noctisBleed", m.level().getGameTime() + ticks);
+        m.getPersistentData().putString("noctisBleedBy", p.getStringUUID());
+      }
+      case "burn" -> m.igniteForSeconds(ticks / 20f);
+      case "slow" -> buff(m, SLOWNESS, ticks, amp);
+      case "weak" -> buff(m, WEAKNESS, ticks, amp);
+      case "poison" -> buff(m, POISON, ticks, amp);
+      case "wither" -> buff(m, WITHER, ticks, amp);
+      case "blind" -> buff(m, BLINDNESS, ticks, 0);
+      case "root" -> buff(m, SLOWNESS, Math.max(60, ticks), 9);
+      case "stun" -> {
+        buff(m, SLOWNESS, 40, 9);
+        buff(m, WEAKNESS, 40, 4);
+      }
+      case "knockup" -> {
+        m.push(0, .7, 0);
+        m.hurtMarked = true;
+      }
+      case "pull" -> {
+        var to = p.position().subtract(m.position()).normalize();
+        m.push(to.x * 1.2, .3, to.z * 1.2);
+        m.hurtMarked = true;
+      }
+      case "fear" -> {
+        var away = m.position().subtract(p.position()).normalize();
+        m.push(away.x * 1.3, .3, away.z * 1.3);
+        m.hurtMarked = true;
+        if (m instanceof Mob mob) mob.setTarget(null);
+      }
+      case "taunt" -> {
+        if (m instanceof Mob mob) mob.setTarget(p);
+      }
+      case "mark", "mark2" -> {
+        m.getPersistentData().putLong("noctisMarked", m.level().getGameTime() + Math.max(dur, 200));
+        if (k[0].equals("mark2")) m.getPersistentData().putLong("noctisDoomed", m.level().getGameTime() + Math.max(dur, 200));
+        buff(m, GLOWING, Math.max(dur, 200), 0);
+      }
+      case "sic" -> {
+        for (var w : m.level().getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class, p.getBoundingBox().inflate(24), w -> w.isOwnedBy(p))) w.setTarget(m);
+      }
+      case "charm" -> {
+        if (m instanceof Mob mob) {
+          mob.getPersistentData().putLong("noctisPuppet", m.level().getGameTime() + Math.max(dur, 200));
+          mob.getPersistentData().putString("noctisPuppetOwner", p.getStringUUID());
+          mob.setTarget(null);
+          buff(mob, GLOWING, Math.max(dur, 200), 0);
+        }
+      }
+      default -> {}
+    }
+  }
+
+  static Holder<MobEffect> effect(String id) {
+    return switch (id) {
+      case "strength" -> STRENGTH;
+      case "resist" -> RESISTANCE;
+      case "regen" -> REGENERATION;
+      case "speed" -> SPEED;
+      case "haste" -> HASTE;
+      case "jump" -> JUMP_BOOST;
+      case "invis" -> INVISIBILITY;
+      case "slow" -> SLOWNESS;
+      default -> null;
+    };
+  }
+
+  /** Effects on the caster. */
+  static void self(ServerPlayer p, Spell s, Mod mod, int dur) {
+    int time = dur > 0 ? dur : 200;
+    for (String fx : s.self) {
+      String[] k = fx.split(":");
+      var e = effect(k[0]);
+      if (e != null) {
+        int ticks = k.length > 2 ? Math.round(Integer.parseInt(k[2]) * mul(mod, Mod.LINGER, 1.6f)) : time;
+        buff(p, e, ticks, Integer.parseInt(k[1]));
+        continue;
+      }
+      switch (k[0]) {
+        case "absorb" -> p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), Float.parseFloat(k[1]) * mul(mod, Mod.POTENCY, 1.4f)));
+        case "heal" -> p.heal(Float.parseFloat(k[1]) * mul(mod, Mod.POTENCY, 1.4f));
+        case "healallies" -> {
+          for (var pl : p.level().getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, p.getBoundingBox().inflate(8))) pl.heal(6);
+        }
+        case "cleanse" -> {
+          p.removeEffect(POISON);
+          p.removeEffect(WITHER);
+          p.removeEffect(WEAKNESS);
+          p.removeEffect(SLOWNESS);
+        }
+        case "flight" -> {
+          data(p).putLong("spellflight", now(p) + time);
+          p.getAbilities().mayfly = true;
+          p.onUpdateAbilities();
+        }
+        case "scale" -> {
+          data(p).putLong("spellscale", now(p) + time);
+          data(p).putDouble("spellscaleV", Double.parseDouble(k[1]));
+        }
+        case "ambush" -> data(p).putLong("ambush", now(p) + 100);
+        case "ambushall", "lifesteal", "artpower", "frostaura", "healaura", "deadeye", "venomblade", "thorns", "packbuff", "decoy", "nightsight", "knockres" ->
+            data(p).putLong("sp_" + k[0], now(p) + time);
+        default -> {}
+      }
+    }
+    if (s.shape == Shape.FORM) {
+      p.level().sendParticles(new DustParticleOptions(s.color, 2f), p.getX(), p.getY() + 1.2, p.getZ(), 120, .7, 1.2, .7, 0);
+      data(p).putInt("spellform", s.line + 1);
+    }
+  }
+
+  // ------------------------------------------------------------------ waves, zones, traps, summons
+
+  record Wave(ServerPlayer p, Spell s, Mod mod, Vec3 at, float size, long when) {}
+
+  record Zone(UUID owner, Spell s, Mod mod, Vec3 at, float size, long until) {}
+
+  static final List<Wave> waves = new ArrayList<>();
+  static final List<Zone> zones = new ArrayList<>();
+  static final List<Zone> traps = new ArrayList<>();
+  static final Map<UUID, Object[]> last = new HashMap<>();
+
+  static void summon(ServerPlayer p, Spell s, int count, int dur) {
+    var l = p.level();
+    for (int i = 0; i < count; i++) {
+      if (s.summon.equals("sentry")) {
+        Arts.device(p, p.position().add(p.getLookAngle().x * 1.5 + i, 0, p.getLookAngle().z * 1.5), "sentry", dur);
+        continue;
+      }
+      if (s.summon.equals("wolf")) {
+        var wolf = EntityType.WOLF.create(l, EntitySpawnReason.MOB_SUMMONED);
+        if (wolf == null) continue;
+        wolf.snapTo(p.getX() + (i - count / 2.0) * 1.5, p.getY(), p.getZ() + 1.5, p.getYRot(), 0);
+        wolf.tame(p);
+        wolf.getPersistentData().putLong("noctisSpirit", l.getGameTime() + dur);
+        wolf.setCustomName(net.minecraft.network.chat.Component.literal("§bSpirit Wolf"));
+        wolf.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(30);
+        wolf.setHealth(30);
+        wolf.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(7);
+        l.addFreshEntity(wolf);
+        continue;
+      }
+      EntityType<? extends Mob> type = switch (s.summon) {
+        case "vindicator" -> EntityType.VINDICATOR;
+        case "skeleton" -> EntityType.SKELETON;
+        case "iron_golem" -> EntityType.IRON_GOLEM;
+        case "zombie" -> EntityType.ZOMBIE;
+        case "polar_bear" -> EntityType.POLAR_BEAR;
+        case "bee" -> EntityType.BEE;
+        default -> EntityType.VEX;
+      };
+      var m = type.create(l, EntitySpawnReason.MOB_SUMMONED);
+      if (m == null) continue;
+      m.snapTo(p.getX() + (i - count / 2.0) * 1.5, p.getY() + (type == EntityType.VEX || type == EntityType.BEE ? 1 : 0), p.getZ() + 1.5, p.getYRot(), 0);
+      if (type == EntityType.ZOMBIE) {
+        m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER_HELMET));
+        buff(m, FIRE_RESISTANCE, dur, 0);
+      }
+      m.getPersistentData().putLong("noctisPuppet", l.getGameTime() + dur);
+      m.getPersistentData().putString("noctisPuppetOwner", p.getStringUUID());
+      m.getPersistentData().putBoolean("noctisSummon", true);
+      m.setCustomName(net.minecraft.network.chat.Component.literal("§7" + s.name));
+      if (m instanceof net.minecraft.world.entity.raid.Raider r) r.setCanJoinRaid(false);
+      l.addFreshEntity(m);
+      l.sendParticles(new DustParticleOptions(s.color, 1.5f), m.getX(), m.getY() + 1, m.getZ(), 30, .3, .6, .3, 0);
+    }
+  }
+
+  static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) {
+    if (waves.isEmpty() && zones.isEmpty() && traps.isEmpty()) return;
+    var server = e.getServer();
+    waves.removeIf(w -> {
+      var l = w.p.level();
+      if (w.p.isRemoved() || l.getGameTime() < w.when) return w.p.isRemoved();
+      float dmg = w.s.dmg * mul(w.mod, Mod.POTENCY, 1.4f);
+      var dust = new DustParticleOptions(w.s.color, 1.5f);
+      for (int r = 1; r <= Math.max(1, (int) w.size); r++) Arts.ring(l, w.at, r, dust, 10 * r);
+      l.sendParticles(dust, w.at.x, w.at.y + .5, w.at.z, 30, w.size * .4, .3, w.size * .4, 0);
+      for (var m : Arts.around(w.p, w.at, w.size)) strike(w.p, w.s, w.mod, m, dmg);
+      if (w.s.shape == Shape.NOVA && w.s.self.length > 0 && w.when == l.getGameTime()) {}
+      return true;
+    });
+    for (var list : List.of(zones, traps))
+      list.removeIf(z -> {
+        var p = server.getPlayerList().getPlayer(z.owner);
+        if (p == null) return true;
+        var l = p.level();
+        if (l.getGameTime() > z.until) return true;
+        var dust = new DustParticleOptions(z.s.color, 1.2f);
+        if (list == traps) {
+          if (l.getGameTime() % 10 == 0) l.sendParticles(dust, z.at.x, z.at.y + .1, z.at.z, 3, .25, 0, .25, 0);
+          var prey = Arts.around(p, z.at, 1.4);
+          if (prey.isEmpty()) return false;
+          float dmg = z.s.dmg * mul(z.mod, Mod.POTENCY, 1.4f);
+          for (var m : Arts.around(p, z.at, z.size)) strike(p, z.s, z.mod, m, dmg);
+          l.sendParticles(ParticleTypes.EXPLOSION, z.at.x, z.at.y + .5, z.at.z, 2, .3, .3, .3, 0);
+          l.playSound(null, BlockPos.containing(z.at), Sounds.get(z.s.sound), SoundSource.PLAYERS, 1.2f, 1);
+          return true;
+        }
+        if (l.getGameTime() % 5 == 0) Arts.ring(l, z.at, z.size, dust, (int) (z.size * 10));
+        if (l.getGameTime() % 20 == 0) {
+          float dmg = z.s.dmg * mul(z.mod, Mod.POTENCY, 1.4f);
+          for (var m : Arts.around(p, z.at, z.size)) strike(p, z.s, z.mod, m, dmg);
+          for (String fx : z.s.self)
+            if (p.distanceToSqr(z.at) <= z.size * z.size) {
+              if (fx.startsWith("heal:")) {
+                p.heal(Float.parseFloat(fx.substring(5)));
+                for (var pl : l.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, new AABB(z.at, z.at).inflate(z.size))) pl.heal(Float.parseFloat(fx.substring(5)));
+              } else if (effect(fx.split(":")[0]) != null) buff(p, effect(fx.split(":")[0]), 30, Integer.parseInt(fx.split(":")[1]));
+            }
+        }
+        return false;
+      });
+  }
+
+  /** Lasting self effects of spells and forms. */
+  static void player(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+    if (!(e.getEntity() instanceof ServerPlayer p)) return;
+    if (data(p).contains("spellflight") && !active(p, "spellflight")) {
+      data(p).remove("spellflight");
+      if (!p.isCreative() && !p.isSpectator() && !active(p, "batform")) {
+        p.getAbilities().mayfly = false;
+        p.getAbilities().flying = false;
+        p.onUpdateAbilities();
+        buff(p, SLOW_FALLING, 100, 0);
+      }
+    }
+    double scale = active(p, "spellscale") ? data(p).getDoubleOr("spellscaleV", 0) : 0;
+    Bloodline.modifier(p, net.minecraft.world.entity.ai.attributes.Attributes.SCALE, "spell_form", scale,
+        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    if (p.tickCount % 20 != 0) return;
+    var l = p.level();
+    if (active(p, "sp_frostaura")) for (var m : Arts.around(p, p.position(), 5)) buff(m, SLOWNESS, 30, 2);
+    if (active(p, "sp_healaura")) for (var pl : l.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, p.getBoundingBox().inflate(6))) pl.heal(1);
+    if (active(p, "sp_nightsight")) buff(p, NIGHT_VISION, 260, 0);
+    if (active(p, "sp_knockres")) buff(p, RESISTANCE, 30, 0);
+    if (active(p, "sp_decoy")) for (var m : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), x -> x.getTarget() == p)) m.setTarget(null);
+  }
+
+  /** Damage riders from lasting spells. */
+  static void outgoing(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+    var t = e.getEntity();
+    if (t.getPersistentData().getLongOr("noctisDoomed", 0) > t.level().getGameTime()) e.setAmount(e.getAmount() * 1.3f);
+    if (e.getSource().getEntity() instanceof ServerPlayer p) {
+      float amount = e.getAmount();
+      if (active(p, "sp_artpower") && data(p).getLongOr("artcast", -1) == now(p)) amount *= 1.4f;
+      if (active(p, "sp_deadeye") && e.getSource().getDirectEntity() != p) amount *= 1.5f;
+      if (active(p, "sp_ambushall") && e.getSource().getDirectEntity() == p) amount *= 1.6f;
+      if (active(p, "sp_venomblade") && e.getSource().getDirectEntity() == p) {
+        buff(t, POISON, 80, 1);
+        buff(t, WITHER, 80, 0);
+      }
+      if (active(p, "sp_lifesteal")) p.heal(amount * .15f);
+      e.setAmount(amount);
+    }
+    if (t instanceof ServerPlayer p && active(p, "sp_thorns") && e.getSource().getEntity() instanceof LivingEntity a && a != p)
+      a.hurtServer(p.level(), p.damageSources().thorns(p), 3);
+  }
+
+  static void init() {
+    var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+    bus.addListener(Spellcraft::tick);
+    bus.addListener(Spellcraft::player);
+    bus.addListener(Spellcraft::outgoing);
+  }
+
+  // ------------------------------------------------------------------ player choices
+
+  static Mod mod(ServerPlayer p, Spell s) {
+    int i = data(p).getIntOr("mod." + s.id, -1);
+    return i >= 0 && i < s.mods.length ? s.mods[i] : null;
+  }
+}

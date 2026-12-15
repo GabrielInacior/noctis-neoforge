@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ascendant_gunwarden_leggings",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:cinder_opal"
+  ],
+  "result": {
+    "id": "noctis:exalted_gunwarden_leggings",
+    "count": 1
+  }
+}

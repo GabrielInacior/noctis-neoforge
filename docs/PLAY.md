@@ -1,0 +1,82 @@
+# Field guide • Noctis 0.2.0
+
+## First night
+
+Your first login grants a Grimoire of Pacts. Replace it with a book and black dye. Right-click it in the air or press K. Select a pact portrait to inspect its recipe. Craft the relic and use it. A character may hold one pact at a time. Sneak and use the Elixir of Oblivion to clear your pact, renown, skills, seal, victories and key attunement. Clan standing adjustments persist.
+
+Your resource starts at 60. The cap grows from 100 to 120 at 20 renown and to 140 at 50. The corresponding forms have three visual stages. A mark overlays the normal player skin while the pact is active. The base skin file is never edited. F5 shows the full model. First-person hands use the normal renderer.
+
+| Pact | Resource and survival | Form |
+|---|---|---|
+| Vampire | Sneak and interact with an animal or villager with empty main hand. Gain 20 Blood and heal 2 HP every 5s at most. A glass bottle in the offhand collects a Blood Vial instead of the resource. Biting a villager reveals you for 30s. | Nightwing gains speed and slow falling. The wings are animated. They do not grant creative flight. |
+| Werewolf | Monster kills give 15 Fury. Food is still consumed. Darkness grants speed. | Direwolf increases size and strength. Transform in open spaces. |
+| Hunter | Monster kills give 15 Focus and another point returns every 10s. Hearts and hunger use the vanilla display. | Dawnwarden grants speed and resistance. |
+
+An unprotected vampire in the bright Overworld ignites under open sky outside rain. A helmet, shelter or Nightwing provides protection. Blood decreases by one every 30s and also replenishes food when it falls below 18. Empty Blood causes weakness and restricts hunger. The Silver Brand applies weakness and a 1.5× damage modifier to vampires or 1.8× to werewolves on direct hits.
+
+## Skills and quick arts
+
+Each monster grants 1 renown. Every fifth point of renown awards 1 SP up to 16. Each tree has 12 passive nodes and 8 art nodes. Select a node, check its prerequisites and press Learn. Respec needs two clicks, clears the build and preserves renown. Its cooldown is 60 seconds. Wait until form cooldown ends first.
+
+Open R and click a slot or press its number. The first art is innate. Learn slots 2 and 3 independently. Slots 4 and 5 branch from 2 and 3 respectively. Four mastery nodes shorten their individual cooldowns. Area arts look for up to 16 monsters with line of sight and exclude friendly guards. They do not target other players.
+
+| Slot | Vampire | Werewolf | Hunter | Base cost | Cooldown |
+|---|---|---|---|---:|---:|
+| 1 | Blood Tide | Rending Howl | Sunburst | 10 | 5s |
+| 2 | Night Rush | Pounce | Wind Step | 12 | 7s |
+| 3 | Gloom | Frost Roar | Inquest | 15 | 13s |
+| 4 | Crimson Ward | Iron Hide | Sanctuary | 20 | 22s |
+| 5 | Soul Harvest | Moonquake | Judgment | 32 | 30s |
+
+Transform with V or sneak and use the book. A form costs 30 energy, lasts 12 seconds and has a 35-second cooldown from activation. Talents can reduce cost to 20, increase duration to 20s or heal on activation. Stage II adds resistance and stage III heals 1 HP every two seconds while transformed.
+
+## The Threshold
+
+Combine glass, an ender pearl and an amethyst shard. Use the Threshold Mirror in the Overworld and again to return. The game looks for surface space near the original X/Z and grants temporary water breathing over water. The cooldown is 5 seconds. If you lose a travel item, use `/noctis return` in either mod dimension.
+
+The Crimson Grove, Ashen Moor, Moonlit Vale and Gilded Hollow occupy the surface. Vein Hollows and Moon Grotto are underground. Watch for branching Sable trees, hanging lamps, dark sod and winding roads. Roads follow a coordinate-based grid and do not guarantee a route between buildings.
+
+- House Vesper controls the Scarlet Belfry, Vesper City and Blood Cathedral.
+- Frostfang holds Winter Lodge and Fang Hold.
+- The Dawn Order maintains Ember Bastion and Hunter Village.
+- At 5 renown use the Grimoire on the redstone block over crying obsidian in the chapel for the Crimson Seal, or the amethyst block over a lodestone in the circle for the Lunar Seal. Crimson heals 4 HP per transformed kill. Lunar reduces form cooldown to 26s. Only one seal is active.
+
+Your starting standing is +40 with your own clan and −20 with rivals. Neutral standing is 0. At +25 nearby allied Hexweavers can heal and restore energy. Killing a guard changes that clan by −15 and the others by +4. Local marker entities spawn Vanguards, Ember Shots and Hexweavers around occupied settlements. Raids happen near players under dark conditions and have a 12,000-tick local cooldown. There is no global conquest simulation.
+
+## Crafting and encounters
+
+Use an iron-tier or better pickaxe. Bloodstone, Moonsteel and Sunstone correspond to Vesper, Frost and Dawn. Initiate gear combines the corresponding mineral with iron equipment. Standard gear uses the mineral and an iron ingot or stick. Ascendant upgrades consume the matching standard piece, Ichor, a mineral, a diamond and a boss trophy. A matching blade grants 2, 4 or 6 energy on a monster kill. Wearing all four matching pieces of the same tier grants temporary resistance on kills. See [the recipe list](RECIPES.md).
+
+A monster kill has a 20% Blood Vial drop chance for bound characters. Vampires may drink one to recover 25 Blood. Supply a Blood Press with redstone power and use a vial on it to receive Ichor. Offer Ichor to a Pact Altar for +60 energy and regeneration. Carry a clan mineral in your offhand for a +15 standing ritual instead. These offerings share a 60s cooldown.
+
+At 20 renown, use an Eye of Ender on a Pact Altar in the Threshold with a clan mineral in the offhand. Clear three blocks above the altar. Peaceful mode disables encounters. Step outside the particle ring before the pulse. The attack cadence increases below 55% and 25% health.
+
+| Mineral | Sovereign | Trophy |
+|---|---|---|
+| Bloodstone | Lysenne, Red Abbess | Vesper Heart |
+| Moonsteel | Skoll, Winter King | Fang Crown |
+| Sunstone | Morrow, the Last Dawn | Dawn Sigil |
+
+Each first victory gives 10 renown to nearby bound players. All three together add 20 capacity. Each kill drops one physical trophy, so a complete ascendant set needs repeat victories.
+
+## The road to Gehena
+
+1. Craft a Pilgrim Key from obsidian, gold ingot, ender pearl and amethyst shard. Use it in the Overworld with 5 renown.
+2. In the Nether use the key with Blaze Powder in the offhand.
+3. In the End repeat with Chorus Fruit. Attunement is stored on the player.
+4. Return to the Overworld. At 20 renown use the key to enter Gehena. Use it again to return. The Journey page has a Road to Gehena switch.
+
+The vampire nations share House Vesper standings. Hunters earn Ichor for native guard kills and hunter raiders attack occupied posts. At 50 renown offer an Eye of Ender at a Pact Altar with the local gem. The three rulers use stronger variants of the Threshold encounters with court reinforcements.
+
+| Territory | Nation | Gem | Ruler | Relic |
+|---|---|---|---|---|
+| Thornlands | Court of Thorns | Royal Garnet | Ilyra the First | Thorn Diadem |
+| Ivory Wastes and Hollow Deeps | Pale Dynasty | Veil Silver | Vael of the Hollow | Hollow Eye |
+| Ember Fen | Cinder Pact | Cinder Opal | Sareth the Unburnt | Ashen Halo |
+
+Each first royal defeat grants 15 renown. Craft lesser charms from local gems, Ichor and gold. Rose Oath heals, Veil Charm grants night vision and Ember Pact grants fire resistance. The three royal relics provide defensive, tracking and offensive effects. Combine them with a Nether Star to craft the Eternal Crown. Activating a charm or relic costs 10 energy with a shared 20s cooldown.
+
+## Commands
+
+Use `/noctis`, `/noctis wheel`, `/noctis form`, `/noctis cast1` through `cast5`, `/noctis skill1` through `skill20`, `/noctis respec` or `/noctis return`. The respec command executes immediately. Administrative testing can use `/locate structure noctis:blood_cathedral` in the Threshold or `/locate structure noctis:thorn_court` in Gehena.
+

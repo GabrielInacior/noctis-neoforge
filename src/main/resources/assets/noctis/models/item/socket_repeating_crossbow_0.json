@@ -1,0 +1,6 @@
+{
+  "parent": "noctis:item/repeating_crossbow",
+  "textures": {
+    "layer0": "noctis:item/socket_repeating_crossbow_0"
+  }
+}

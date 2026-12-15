@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:amethyst_shard",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:lilin_lantern",
+    "count": 1
+  }
+}

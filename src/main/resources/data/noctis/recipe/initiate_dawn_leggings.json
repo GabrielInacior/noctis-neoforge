@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone",
+    "minecraft:iron_leggings"
+  ],
+  "result": {
+    "id": "noctis:initiate_dawn_leggings",
+    "count": 1
+  }
+}

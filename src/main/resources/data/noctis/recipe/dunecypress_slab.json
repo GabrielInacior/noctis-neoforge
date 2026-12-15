@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:dunecypress_planks",
+    "noctis:dunecypress_planks",
+    "noctis:dunecypress_planks"
+  ],
+  "result": {
+    "id": "noctis:dunecypress_slab",
+    "count": 6
+  }
+}

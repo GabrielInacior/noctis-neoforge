@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bloodstone",
+    "minecraft:iron_helmet",
+    "minecraft:rotten_flesh"
+  ],
+  "result": {
+    "id": "noctis:initiate_strigoi_helmet",
+    "count": 1
+  }
+}

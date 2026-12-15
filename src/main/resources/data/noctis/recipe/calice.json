@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:redstone",
+    "minecraft:spider_eye"
+  ],
+  "result": {
+    "id": "noctis:calice"
+  }
+}

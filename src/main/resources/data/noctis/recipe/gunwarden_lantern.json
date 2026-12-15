@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:copper_ingot",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:gunwarden_lantern",
+    "count": 1
+  }
+}

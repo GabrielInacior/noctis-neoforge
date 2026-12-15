@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:thornhide_bricks",
+    "noctis:thornhide_bricks",
+    "noctis:thornhide_bricks",
+    "noctis:thornhide_bricks",
+    "noctis:thornhide_bricks",
+    "noctis:thornhide_bricks"
+  ],
+  "result": {
+    "id": "noctis:thornhide_brick_stairs",
+    "count": 4
+  }
+}

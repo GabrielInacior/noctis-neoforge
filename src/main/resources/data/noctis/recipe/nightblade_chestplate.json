@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:initiate_nightblade_chestplate",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "noctis:nightblade_chestplate",
+    "count": 1
+  }
+}

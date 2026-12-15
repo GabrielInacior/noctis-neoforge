@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/bloodmaw_lantern"
+    },
+    "facing=east": {
+      "model": "noctis:block/bloodmaw_lantern",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/bloodmaw_lantern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/bloodmaw_lantern",
+      "y": 270
+    }
+  }
+}

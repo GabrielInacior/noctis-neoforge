@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/cinderwood_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/cinderwood_planks"
+    },
+    "type=top": {
+      "model": "noctis:block/cinderwood_slab_top"
+    }
+  }
+}

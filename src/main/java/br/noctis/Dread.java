@@ -1,0 +1,809 @@
+package br.noctis;
+
+import static br.noctis.Noctis.*;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Boss encounters. One entity type carries every custom boss: its kind selects the rig, the
+ * numbers and the pool of attacks for each health phase. Every attack is telegraphed with
+ * particles before it lands so a fight can be read and learned.
+ *
+ * <p>Kinds 4-6 are the Trials that gate stage II, kinds 1-3 are the clan elders that hunt a
+ * player whose standing has collapsed, and kind 0 is the Hollow Seraph of Gehena.
+ */
+final class Dread {
+  record Kind(
+      String name, String rig, int hp, int armor, double speed, double scale, boolean flying,
+      int hue, BossEvent.BossBarColor bar, int[][] pools) {}
+
+  static final int LANCES = 1, RAIN = 2, ECLIPSE = 3, RING = 4, DIVE = 5, DRAIN = 6, SUMMON = 7,
+      LEAP = 8, HOWL = 9, VOLLEY = 10;
+  /** Animation clip played for each attack, indexed by the attack constants. */
+  static final String[] CLIPS = {
+    "", "cast", "rain", "eclipse", "slam", "dash", "drain", "summon", "leap", "howl", "volley"
+  };
+  static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50};
+  static final Kind[] KINDS = {
+    new Kind("The Hollow Seraph", "boss_seraph", 2400, 18, .3, 1.5, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
+        new int[][] {{LANCES, RAIN}, {LANCES, RAIN, RING}, {LANCES, RAIN, RING, DIVE, DIVE}}),
+    new Kind("Countess Maren, Elder of Vesper", "boss_maren", 320, 8, .30, 1.35, false, 0xe0354f, BossEvent.BossBarColor.RED,
+        new int[][] {{DRAIN, RAIN, DIVE}, {DRAIN, RAIN, DIVE, SUMMON}, {DRAIN, RAIN, DIVE, RING, DIVE}}),
+    new Kind("Hrodulf, Alpha of Frostfang", "boss_hrodulf", 380, 10, .34, 1.5, false, 0x7fd4ff, BossEvent.BossBarColor.BLUE,
+        new int[][] {{LEAP, DIVE, HOWL}, {LEAP, DIVE, HOWL, SUMMON}, {LEAP, LEAP, DIVE, RING}}),
+    new Kind("Grandmaster Aldric", "boss_aldric", 300, 12, .28, 1.25, false, 0xffd84a, BossEvent.BossBarColor.YELLOW,
+        new int[][] {{VOLLEY, RAIN, LANCES}, {VOLLEY, RAIN, LANCES, SUMMON}, {VOLLEY, VOLLEY, LANCES, RING}}),
+    new Kind("The Gorged One", "boss_gorged", 220, 6, .22, 1.7, false, 0xa01a5c, BossEvent.BossBarColor.RED,
+        new int[][] {{DRAIN, RING}, {DRAIN, RING, SUMMON}, {DRAIN, RING, SUMMON, RAIN}}),
+    new Kind("Fenrath the Feral", "boss_fenrath", 200, 4, .38, 1.3, false, 0x9adfff, BossEvent.BossBarColor.BLUE,
+        new int[][] {{LEAP, DIVE}, {LEAP, DIVE, HOWL}, {LEAP, DIVE, HOWL, LEAP}}),
+    new Kind("Witchfinder Kael", "boss_kael", 180, 8, .30, 1.15, false, 0xff8a1e, BossEvent.BossBarColor.YELLOW,
+        new int[][] {{VOLLEY, RAIN}, {VOLLEY, RAIN, SUMMON}, {VOLLEY, RAIN, LANCES, VOLLEY}}),
+    new Kind("Vharn, the Cinder Tyrant", "boss_vharn", 900, 14, .30, 1.6, false, 0xff6a1e, BossEvent.BossBarColor.RED,
+        new int[][] {{RAIN, LEAP, VOLLEY}, {RAIN, LEAP, VOLLEY, RING, SUMMON}, {RAIN, RAIN, LEAP, RING, DIVE}}),
+    new Kind("Nyx, Shepherd of the Void", "boss_nyx", 1300, 14, .32, 1.4, true, 0x9b7bff, BossEvent.BossBarColor.PURPLE,
+        new int[][] {{LANCES, DIVE}, {LANCES, DIVE, RING, DRAIN}, {LANCES, DIVE, DIVE, RING, RAIN}}),
+  };
+  /** Damage multiplier of every attack, by kind. */
+  static final float[] DAMAGE = {2.6f, 1f, 1.1f, 1f, .7f, .75f, .7f, 1.5f, 1.9f};
+  static final DeferredRegister<EntityType<?>> TYPES =
+      DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
+  static final DeferredHolder<EntityType<?>, EntityType<Boss>> BOSS =
+      TYPES.register(
+          "dread",
+          () ->
+              EntityType.Builder.of(Boss::new, MobCategory.MONSTER)
+                  .sized(.9f, 2.4f)
+                  .eyeHeight(2f)
+                  .fireImmune()
+                  .clientTrackingRange(12)
+                  .build(
+                      ResourceKey.create(
+                          Registries.ENTITY_TYPE,
+                          Identifier.fromNamespaceAndPath("noctis", "dread"))));
+
+  static void init(IEventBus bus) {
+    TYPES.register(bus);
+    Foundry.items.put("elder_heart", ITEMS.registerItem("elder_heart", p -> new Heart(p.stacksTo(1))));
+    for (String id : new String[] {"cinder_heart", "void_eye"})
+      Foundry.items.put(id, ITEMS.registerSimpleItem(id, p -> p.stacksTo(16).fireResistant()));
+    bus.addListener(
+        (EntityAttributeCreationEvent e) ->
+            e.put(
+                BOSS.get(),
+                Monster.createMonsterAttributes()
+                    .add(Attributes.MAX_HEALTH, 200)
+                    .add(Attributes.ARMOR, 8)
+                    .add(Attributes.ATTACK_DAMAGE, 9)
+                    .add(Attributes.FOLLOW_RANGE, 64)
+                    .add(Attributes.MOVEMENT_SPEED, .3)
+                    .add(Attributes.STEP_HEIGHT, 1.1)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, .9)
+                    .build()));
+    NeoForge.EVENT_BUS.addListener(Dread::hunt);
+    NeoForge.EVENT_BUS.addListener(Dread::lair);
+  }
+
+  /** Permanent vitality taken from a fallen elder. Each player can absorb three. */
+  static class Heart extends net.minecraft.world.item.Item {
+    Heart(Properties p) {
+      super(p);
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult use(
+        Level l, net.minecraft.world.entity.player.Player user, net.minecraft.world.InteractionHand hand) {
+      if (user instanceof ServerPlayer p) {
+        if (get(p, "path") == 0 || get(p, "hearts") >= 3) {
+          say(p, "§7A bound soul can absorb three Elder Hearts.");
+          return net.minecraft.world.InteractionResult.FAIL;
+        }
+        put(p, "hearts", get(p, "hearts") + 1);
+        Foundry.consume(p, p.getItemInHand(hand));
+        p.heal(20);
+        say(p, "§cElder Heart • +1 permanent heart (" + get(p, "hearts") + " / 3)");
+        p.level().sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.4, p.getZ(), 12, .4, .5, .4, 0);
+      }
+      return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+  }
+
+  static Boss spawn(ServerLevel l, BlockPos pos, int kind, LivingEntity target) {
+    var boss = BOSS.get().create(l, EntitySpawnReason.EVENT);
+    if (boss == null) return null;
+    boss.setKind(kind);
+    boss.home = pos;
+    boss.snapTo(pos.getX() + .5, pos.getY() + (KINDS[kind].flying ? 4 : 0), pos.getZ() + .5, 0, 0);
+    l.addFreshEntity(boss);
+    boss.setTarget(target);
+    l.playSound(null, pos, Sounds.get("boss.spawn"), SoundSource.HOSTILE, 3, 1);
+    l.sendParticles(new DustParticleOptions(KINDS[kind].hue, 1.6f), pos.getX() + .5, pos.getY() + 1.5, pos.getZ() + .5, 80, .8, 1.4, .8, 0);
+    return boss;
+  }
+
+  static boolean summon(ServerPlayer p, BlockPos altar, int kind) {
+    var l = p.level();
+    if (l.getDifficulty() == Difficulty.PEACEFUL) {
+      say(p, "§7Peaceful mode silences the altar.");
+      return false;
+    }
+    if (!l.getEntitiesOfClass(Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) {
+      say(p, "§7Another terror is already awake.");
+      return false;
+    }
+    if (spawn(l, altar.above(), kind, p) == null) return false;
+    for (var other : l.players())
+      if (other.distanceToSqr(altar.getCenter()) < 4096)
+        say(other, "§5" + KINDS[kind].name + " answers. Watch the ground and move before the light lands.");
+    return true;
+  }
+
+  static boolean summon(ServerPlayer p, BlockPos altar) {
+    return summon(p, altar, 0);
+  }
+
+  /**
+   * Boss lairs placed by structures: an invisible marker armour stand tagged {@code noctis_lair}
+   * and {@code noctis_lair_<kind>} wakes its boss once a bound player comes within 14 blocks.
+   */
+  static void lair(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
+    if (!(e.getEntity() instanceof net.minecraft.world.entity.decoration.ArmorStand a)
+        || a.tickCount % 20 != 0
+        || !a.entityTags().contains("noctis_lair")
+        || !(a.level() instanceof ServerLevel l)
+        || l.getDifficulty() == Difficulty.PEACEFUL) return;
+    var p = l.getNearestPlayer(a, 14);
+    if (!(p instanceof ServerPlayer sp) || sp.isCreative() || sp.isSpectator() || get(sp, "path") == 0) return;
+    int kind = -1;
+    for (String tag : a.entityTags())
+      if (tag.startsWith("noctis_lair_")) kind = Integer.parseInt(tag.substring(12));
+    if (kind < 0 || kind >= KINDS.length) return;
+    if (!l.getEntitiesOfClass(Boss.class, a.getBoundingBox().inflate(64)).isEmpty()) return;
+    var boss = spawn(l, a.blockPosition(), kind, sp);
+    if (boss == null) return;
+    for (var other : l.players())
+      if (other.distanceToSqr(a) < 4096) say(other, "§5" + KINDS[kind].name + " wakes in its lair.");
+    a.discard();
+  }
+
+  /** A clan whose patience is spent sends its elder after the offender at night. */
+  static void hunt(PlayerTickEvent.Post e) {
+    if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 400 != 11) return;
+    var l = p.level();
+    if (get(p, "path") == 0
+        || p.isCreative()
+        || p.isSpectator()
+        || l.getDifficulty() == Difficulty.PEACEFUL
+        || l.isBrightOutside()
+        || l.dimension() != Level.OVERWORLD && l.dimension() != REALM) return;
+    for (int f = 1; f <= 3; f++) {
+      if (Clans.rep(p, f) > -60 || active(p, "elder" + f)) continue;
+      if (!l.getEntitiesOfClass(Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) return;
+      var pos = Veil.near(l, p, 10, 6);
+      if (pos == null) return;
+      data(p).putLong("elder" + f, now(p) + 24000);
+      spawn(l, pos, f, p);
+      say(p, Clans.COLORS[f] + Clans.NAMES[f] + " §7has marked you for death. §f" + KINDS[f].name + " §7is here.");
+      return;
+    }
+  }
+
+  static class Boss extends Monster {
+    static final EntityDataAccessor<Integer> ATTACK =
+        SynchedEntityData.defineId(Boss.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> KIND =
+        SynchedEntityData.defineId(Boss.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Boolean> SHIELD =
+        SynchedEntityData.defineId(Boss.class, EntityDataSerializers.BOOLEAN);
+    ServerBossEvent bar;
+    BlockPos home;
+    int attack, clock, rest = 40, eclipses;
+    double orbit;
+    final List<Vec3> marks = new ArrayList<>();
+    Vec3 dive = Vec3.ZERO;
+    /** Client side: tick at which the current clip began. */
+    int clipStart;
+
+    Boss(EntityType<? extends Boss> type, Level level) {
+      super(type, level);
+      setPersistenceRequired();
+      xpReward = 150;
+    }
+
+    @Override
+    public int getCurrentSwingDuration() {
+      return 12;
+    }
+
+    @Override
+    protected void registerGoals() {
+      goalSelector.addGoal(0, new FloatGoal(this));
+      goalSelector.addGoal(2, new MeleeAttackGoal(this, 1, true));
+      goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+      super.defineSynchedData(b);
+      b.define(ATTACK, 0);
+      b.define(KIND, 0);
+      b.define(SHIELD, false);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+      super.onSyncedDataUpdated(key);
+      if (ATTACK.equals(key)) clipStart = tickCount;
+      if (KIND.equals(key)) refreshDimensions();
+    }
+
+    int kind() {
+      return Math.clamp(entityData.get(KIND), 0, KINDS.length - 1);
+    }
+
+    Kind kindData() {
+      return KINDS[kind()];
+    }
+
+    void setKind(int kind) {
+      entityData.set(KIND, kind);
+      var k = KINDS[kind];
+      // Max health caps at 1024; tougher bosses shrug off damage instead.
+      getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.min(k.hp, 1024));
+      getAttribute(Attributes.ARMOR).setBaseValue(k.armor);
+      getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(k.speed);
+      getAttribute(Attributes.SCALE).setBaseValue(k.scale);
+      setHealth(Math.min(k.hp, 1024));
+      setNoGravity(k.flying);
+      setCustomName(Component.literal(k.name));
+      xpReward = kind == 0 ? 400 : kind < 4 ? 220 : 120;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+      super.addAdditionalSaveData(out);
+      out.putInt("DreadKind", kind());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+      super.readAdditionalSaveData(in);
+      int kind = in.getIntOr("DreadKind", 0);
+      entityData.set(KIND, kind);
+      setNoGravity(KINDS[kind].flying);
+    }
+
+    int clip() {
+      return entityData.get(ATTACK);
+    }
+
+    boolean shielded() {
+      return entityData.get(SHIELD);
+    }
+
+    int phase() {
+      float hp = getHealth() / getMaxHealth();
+      return hp > .66f ? 1 : hp > .33f ? 2 : 3;
+    }
+
+    ServerBossEvent bar() {
+      if (bar == null)
+        bar =
+            new ServerBossEvent(
+                UUID.randomUUID(),
+                Component.literal(kindData().name),
+                kindData().bar,
+                BossEvent.BossBarOverlay.NOTCHED_6);
+      return bar;
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double d) {
+      return false;
+    }
+
+    @Override
+    public void checkDespawn() {}
+
+    @Override
+    public boolean canUsePortal(boolean ignorePassenger) {
+      return false;
+    }
+
+    @Override
+    public void startSeenByPlayer(ServerPlayer p) {
+      super.startSeenByPlayer(p);
+      bar().addPlayer(p);
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer p) {
+      super.stopSeenByPlayer(p);
+      bar().removePlayer(p);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+      if (shielded() && !source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) {
+        level.sendParticles(ParticleTypes.ENCHANTED_HIT, getX(), getY() + 2, getZ(), 12, .6, 1, .6, .2);
+        level.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1, .6f);
+        return false;
+      }
+      boolean kill = source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL);
+      float resolve = Math.min(1, 1024f / kindData().hp());
+      return super.hurtServer(level, source, kill ? damage : Math.min(damage, 80) * resolve);
+    }
+
+    List<ServerPlayer> foes(ServerLevel l) {
+      var list = new ArrayList<ServerPlayer>();
+      for (var p : l.players())
+        if (p.isAlive() && !p.isSpectator() && !p.isCreative() && p.distanceToSqr(this) < 3600) list.add(p);
+      return list;
+    }
+
+    Vec3 ground(ServerLevel l, double x, double z, double near) {
+      var pos = BlockPos.containing(x, near, z);
+      for (int i = 0; i < 12 && l.isEmptyBlock(pos.below()); i++) pos = pos.below();
+      for (int i = 0; i < 6 && !l.isEmptyBlock(pos); i++) pos = pos.above();
+      return new Vec3(x, pos.getY() + .1, z);
+    }
+
+    void ring(ServerLevel l, Vec3 c, double r, int color, int points) {
+      var dust = new DustParticleOptions(color, 1.4f);
+      for (int i = 0; i < points; i++) {
+        double a = i * Math.PI * 2 / points + tickCount * .05;
+        l.sendParticles(dust, c.x + Math.cos(a) * r, c.y + .15, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
+      }
+    }
+
+    void line(ServerLevel l, Vec3 from, Vec3 to, int color, int points) {
+      var dust = new DustParticleOptions(color, 1.2f);
+      for (int i = 1; i <= points; i++) {
+        var v = from.lerp(to, i / (double) points);
+        l.sendParticles(dust, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+      }
+    }
+
+    void strike(ServerLevel l, ServerPlayer p, float amount) {
+      // Fixed difficulty per boss: trials are the first wall, the Seraph is the last.
+      float scale = DAMAGE[kind()] * (phase() == 3 ? 1.2f : 1);
+      p.hurtServer(l, damageSources().indirectMagic(this, this), amount * scale);
+    }
+
+    void minion(ServerLevel l, Vec3 spot, int index, List<ServerPlayer> foes, boolean choir) {
+      int kind = kind();
+      LivingEntity add;
+      var at = BlockPos.containing(spot);
+      if (!choir && (kind == 2 || kind == 3 || kind == 6)) add = Clans.spawn(l, at, kind == 2 ? 2 : 3, index % 3);
+      else {
+        EntityType<? extends Monster> type =
+            choir
+                ? (index % 2 == 0 ? EntityType.STRAY : EntityType.HUSK)
+                : kind == 1 ? EntityType.VEX : kind == 5 ? EntityType.STRAY : EntityType.ZOMBIE;
+        add = type.spawn(l, at, EntitySpawnReason.EVENT);
+      }
+      if (add == null) return;
+      add.getPersistentData().putInt("noctisChoir", getId());
+      if (choir) {
+        add.getPersistentData().putInt("noctisEclipsed", 1);
+        add.setCustomName(Component.literal("§5Hollow Choir"));
+        add.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+        add.setHealth(40);
+        buff(add, MobEffects.GLOWING, 6000, 0);
+      }
+      buff(add, MobEffects.FIRE_RESISTANCE, 6000, 0);
+      if (add instanceof net.minecraft.world.entity.Mob mob && !foes.isEmpty()) mob.setTarget(foes.get(index % foes.size()));
+      l.sendParticles(ParticleTypes.SOUL, add.getX(), add.getY() + 1, add.getZ(), 10, .3, .5, .3, .02);
+    }
+
+    void begin(ServerLevel l, int kind) {
+      attack = kind;
+      clock = 0;
+      marks.clear();
+      entityData.set(ATTACK, kind);
+      l.playSound(null, blockPosition(), Sounds.get("boss.telegraph"), SoundSource.HOSTILE, 1.6f, .8f + getRandom().nextFloat() * .4f);
+      var foes = foes(l);
+      var rng = getRandom();
+      var target = getTarget();
+      if (kind != DIVE && kind != LEAP) getNavigation().stop();
+      switch (kind) {
+        case LANCES -> {
+          for (var p : foes) {
+            marks.add(ground(l, p.getX(), p.getZ(), p.getY()));
+            var lead = p.getDeltaMovement().scale(18);
+            marks.add(ground(l, p.getX() + lead.x, p.getZ() + lead.z, p.getY()));
+          }
+          if (!foes.isEmpty()) {
+            var p = foes.get(rng.nextInt(foes.size()));
+            marks.add(ground(l, p.getX() + rng.nextInt(9) - 4, p.getZ() + rng.nextInt(9) - 4, p.getY()));
+          }
+        }
+        case RAIN -> {
+          for (var p : foes)
+            for (int i = 0; i < 5 + 2 * phase(); i++)
+              marks.add(ground(l, p.getX() + rng.nextInt(19) - 9, p.getZ() + rng.nextInt(19) - 9, p.getY()));
+        }
+        case ECLIPSE -> {
+          entityData.set(SHIELD, true);
+          eclipses++;
+          for (var p : foes) {
+            buff(p, MobEffects.DARKNESS, 160, 0);
+            say(p, "§5Eclipse • Slay the Hollow Choir to break the ward.");
+          }
+          for (int i = 0; i < 3 + eclipses; i++) {
+            double a = i * Math.PI * 2 / (3 + eclipses);
+            minion(l, ground(l, getX() + Math.cos(a) * 5, getZ() + Math.sin(a) * 5, getY()), i, foes, true);
+          }
+          l.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2, .6f);
+        }
+        case RING -> marks.add(ground(l, getX(), getZ(), getY()));
+        case DIVE -> {
+          if (target != null) dive = target.position().add(0, 1, 0);
+        }
+        case LEAP -> {
+          if (target != null) marks.add(ground(l, target.getX(), target.getZ(), target.getY()));
+        }
+        case VOLLEY -> {
+          var from = position().add(0, 1.6, 0);
+          for (var p : foes) {
+            var to = p.position().add(0, 1, 0).subtract(from).normalize();
+            for (int i = -1; i <= 1; i++) marks.add(from.add(to.yRot(i * .26f).scale(18)));
+          }
+        }
+        case HOWL -> l.playSound(null, blockPosition(), Sounds.get("boss.roar"), SoundSource.HOSTILE, 3, 1);
+        default -> {}
+      }
+    }
+
+    /** One tick of the running attack. Returns false when it is finished. */
+    boolean act(ServerLevel l) {
+      clock++;
+      var foes = foes(l);
+      int hue = kindData().hue;
+      switch (attack) {
+        case LANCES -> {
+          if (clock < 30) {
+            if (clock % 3 == 0)
+              for (var m : marks) {
+                ring(l, m, 2.5, hue, 14);
+                var from = position().add(0, 2.4, 0);
+                for (int i = 1; i <= 6; i++) {
+                  var v = from.lerp(m, i / 6.);
+                  l.sendParticles(ParticleTypes.END_ROD, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+                }
+              }
+          } else if (clock == 30) {
+            for (var m : marks) {
+              l.sendParticles(ParticleTypes.SONIC_BOOM, m.x, m.y + 1, m.z, 1, 0, 0, 0, 0);
+              l.sendParticles(ParticleTypes.END_ROD, m.x, m.y + 1, m.z, 30, .8, 1.5, .8, .1);
+              for (var p : foes) if (p.distanceToSqr(m) < 7.3) strike(l, p, 10);
+            }
+            l.playSound(null, blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 1.5f, 1.5f);
+          }
+        }
+        case RAIN -> {
+          if (clock < 36) {
+            if (clock % 4 == 0) for (var m : marks) ring(l, m, 2, hue, 10);
+          } else {
+            int i = (clock - 36) / 2;
+            if ((clock - 36) % 2 == 0 && i < marks.size()) {
+              var m = marks.get(i);
+              l.sendParticles(ParticleTypes.EXPLOSION, m.x, m.y + .5, m.z, 2, .5, .2, .5, 0);
+              l.sendParticles(kind() == 3 || kind() == 6 ? ParticleTypes.FLAME : ParticleTypes.SOUL_FIRE_FLAME, m.x, m.y + .3, m.z, 24, .7, .3, .7, .05);
+              l.playSound(null, BlockPos.containing(m), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, .7f, 1.4f);
+              for (var p : foes)
+                if (p.distanceToSqr(m) < 4.8) {
+                  strike(l, p, 8);
+                  if (kind() == 3 || kind() == 6) p.igniteForSeconds(4);
+                  else buff(p, MobEffects.WITHER, 60, 0);
+                }
+            }
+          }
+        }
+        case ECLIPSE -> {
+          if (clock % 10 == 0) ring(l, position(), 2.2, hue, 20);
+        }
+        case RING -> {
+          var c = marks.getFirst();
+          if (clock < 15) ring(l, c, 1.5, hue, 24);
+          else {
+            double r = (clock - 15) * .42;
+            ring(l, c, r, hue, (int) (20 + r * 8));
+            ring(l, c.add(0, .5, 0), r, 0xfff5b4, (int) (10 + r * 4));
+            for (var p : foes) {
+              double d = Math.sqrt(p.distanceToSqr(c.x, p.getY(), c.z));
+              if (p.onGround() && Math.abs(d - r) < 1.1 && Math.abs(p.getY() - c.y) < 4 && p.invulnerableTime == 0) {
+                strike(l, p, 9);
+                p.push(0, .6, 0);
+                p.hurtMarked = true;
+              }
+            }
+            if (clock == 15) l.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.5f, .8f);
+          }
+        }
+        case DIVE -> {
+          if (clock < 16) {
+            getNavigation().stop();
+            if (clock % 2 == 0) line(l, position().add(0, 1.8, 0), dive, 0xff2c50, 10);
+          } else if (clock < 26) {
+            var to = dive.subtract(position().add(0, 1, 0));
+            if (!kindData().flying) to = new Vec3(to.x, 0, to.z);
+            if (to.lengthSqr() > 1) setDeltaMovement(to.normalize().scale(kindData().flying ? 1.5 : 1.25).add(0, kindData().flying ? 0 : getDeltaMovement().y, 0));
+            l.sendParticles(ParticleTypes.SOUL, getX(), getY() + 1.5, getZ(), 6, .5, .8, .5, .02);
+            for (var p : foes)
+              if (p.distanceToSqr(position().add(0, 1.5, 0)) < 9 && p.invulnerableTime == 0) {
+                strike(l, p, 12);
+                var away = p.position().subtract(position()).normalize();
+                p.push(away.x * 1.2, .5, away.z * 1.2);
+                p.hurtMarked = true;
+              }
+          }
+        }
+        case DRAIN -> {
+          var target = getTarget();
+          if (target == null) return false;
+          var from = position().add(0, getBbHeight() * .7, 0);
+          if (clock % 2 == 0) line(l, from, target.position().add(0, 1, 0), clock < 15 ? 0x6a1a2a : hue, 12);
+          if (clock >= 15 && clock % 10 == 5 && target instanceof ServerPlayer p && hasLineOfSight(p) && distanceToSqr(p) < 196) {
+            strike(l, p, 4);
+            heal(8);
+            l.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 2, .3, .2, .3, 0);
+          }
+        }
+        case SUMMON -> {
+          if (clock == 20)
+            for (int i = 0; i < 2 + phase(); i++) {
+              double a = i * Math.PI * 2 / (2 + phase());
+              minion(l, ground(l, getX() + Math.cos(a) * 3, getZ() + Math.sin(a) * 3, getY()), i, foes, false);
+            }
+          if (clock < 20 && clock % 4 == 0) ring(l, position(), 3, hue, 18);
+        }
+        case LEAP -> {
+          if (marks.isEmpty()) return false;
+          var m = marks.getFirst();
+          if (clock < 28 && clock % 3 == 0) ring(l, m, 3.5, hue, 22);
+          if (clock == 12) {
+            var to = m.subtract(position());
+            setDeltaMovement(to.x / 14, .95, to.z / 14);
+            hurtMarked = true;
+          }
+          if (clock == 30) {
+            l.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + .3, getZ(), 6, 1.5, .2, 1.5, 0);
+            l.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, .7f);
+            for (var p : foes)
+              if (p.distanceToSqr(this) < 14) {
+                strike(l, p, 10);
+                p.push(0, .7, 0);
+                p.hurtMarked = true;
+              }
+          }
+        }
+        case HOWL -> {
+          if (clock < 15 && clock % 3 == 0) ring(l, position(), clock * .8, hue, 26);
+          if (clock == 15) {
+            for (var p : foes)
+              if (p.distanceToSqr(this) < 144) {
+                buff(p, MobEffects.SLOWNESS, 80, 1);
+                buff(p, MobEffects.WEAKNESS, 80, 0);
+              }
+            buff(this, MobEffects.SPEED, 160, 1);
+            buff(this, MobEffects.STRENGTH, 160, 0);
+          }
+        }
+        case VOLLEY -> {
+          var from = position().add(0, 1.6, 0);
+          if (clock < 25) {
+            if (clock % 3 == 0) for (var m : marks) line(l, from, m, 0x6a4a1a, 14);
+          } else if (clock == 25) {
+            l.playSound(null, blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1.5f, .8f);
+            for (var m : marks) {
+              line(l, from, m, hue, 30);
+              var dir = m.subtract(from);
+              double len = dir.length();
+              for (var p : foes) {
+                var rel = p.position().add(0, 1, 0).subtract(from);
+                double t = Math.clamp(rel.dot(dir) / (len * len), 0, 1);
+                if (rel.subtract(dir.scale(t)).lengthSqr() < 1.2 && p.invulnerableTime == 0) {
+                  strike(l, p, 8);
+                  p.igniteForSeconds(3);
+                }
+              }
+            }
+          }
+        }
+        default -> {}
+      }
+      return clock < LENGTH[attack];
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel l) {
+      super.customServerAiStep(l);
+      bar().setProgress(getHealth() / getMaxHealth());
+      var foes = foes(l);
+      if (getTarget() == null || !getTarget().isAlive() || tickCount % 100 == 0)
+        setTarget(foes.isEmpty() ? null : foes.get(getRandom().nextInt(foes.size())));
+      var target = getTarget();
+      // The ward falls when the choir is dead, or after thirty seconds.
+      if (shielded()
+          && (attack != ECLIPSE || clock > 40)
+          && (rest > 600
+              || l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(48), m -> m.getPersistentData().getIntOr("noctisChoir", -1) == getId() && m.getPersistentData().contains("noctisEclipsed")).isEmpty())) {
+        entityData.set(SHIELD, false);
+        for (var p : foes) say(p, "§dThe ward breaks.");
+        l.playSound(null, blockPosition(), Sounds.get("boss.ward_break"), SoundSource.HOSTILE, 2, 1);
+      }
+      if (attack != 0) {
+        if (!act(l)) {
+          attack = 0;
+          entityData.set(ATTACK, 0);
+          rest = 0;
+        }
+      } else {
+        rest++;
+        int phase = phase();
+        int wait = shielded() ? 70 : phase == 1 ? 70 : phase == 2 ? 55 : 40;
+        if (target != null && rest >= wait) {
+          if ((kind() == 0 || kind() == 8) && !shielded() && eclipses < phase - 1) begin(l, ECLIPSE);
+          else {
+            int[] pool = kindData().pools[phase - 1];
+            begin(l, pool[getRandom().nextInt(pool.length)]);
+          }
+        }
+      }
+      if (shielded()) rest++;
+      if (target == null && tickCount % 20 == 0) heal(4);
+      if (!kindData().flying) return;
+      // Hover: orbit the target, or return home when nobody is left.
+      if (attack == DIVE && clock >= 16) return;
+      Vec3 want;
+      if (target != null) {
+        orbit += .012 * (phase() == 3 ? 1.6 : 1);
+        double radius = attack == RING ? 0 : 7;
+        var g = ground(l, target.getX(), target.getZ(), target.getY());
+        want = new Vec3(target.getX() + Math.cos(orbit) * radius, g.y + (attack == RING ? 1.2 : 4), target.getZ() + Math.sin(orbit) * radius);
+        if (attack == RING && !marks.isEmpty()) want = marks.getFirst().add(0, 1.2, 0);
+        getLookControl().setLookAt(target, 30, 30);
+        double dx = target.getX() - getX(), dz = target.getZ() - getZ();
+        setYRot((float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90);
+        yBodyRot = getYRot();
+      } else want = home == null ? position() : home.getCenter().add(0, 4, 0);
+      var step = want.subtract(position());
+      double speed = Math.min(.5, step.length() * .08);
+      setDeltaMovement(step.lengthSqr() < .01 ? Vec3.ZERO : step.normalize().scale(speed));
+    }
+
+    /**
+     * Gear and rare drops. The armour set follows the killer's bloodline when they have one;
+     * tier follows the boss: trials drop Adept, elders Ascendant, Vharn and Nyx Exalted, the
+     * Seraph Eternal. Gear may arrive with a rune already set.
+     */
+    void treasure(ServerLevel l, int kind, ServerPlayer killer) {
+      var r = getRandom();
+      int line = killer == null ? -1 : Bloodline.line(killer);
+      int pact = kind >= 1 && kind <= 3 ? kind : kind >= 4 && kind <= 6 ? kind - 3 : killer != null && Noctis.get(killer, "path") > 0 ? Noctis.get(killer, "path") : 1 + r.nextInt(3);
+      if (line < 0 || Bloodline.pact(line) != pact) line = (pact - 1) * 4 + r.nextInt(4);
+      int tier = kind == 0 ? 4 : kind == 7 || kind == 8 ? 3 : kind <= 3 ? 2 : 1;
+      int gearChance = kind == 0 ? 100 : kind <= 3 ? 55 : kind >= 7 ? 45 : 35;
+      if (r.nextInt(100) < gearChance) {
+        String[] parts = {"helmet", "chestplate", "leggings", "boots", "blade"};
+        var stack = new ItemStack(Foundry.item(Foundry.TIERS[tier] + Bloodline.LINES[line].id() + "_" + parts[r.nextInt(parts.length)]));
+        if (r.nextInt(3) == 0) Runes.set(stack, java.util.List.of(r.nextInt(12)));
+        spawnAtLocation(l, stack);
+      }
+      String[] weapons = switch (kind) {
+        case 0 -> new String[] {"last_night", "eclipse_handcannon", "starfall_bow", "eclipse_ward"};
+        case 7 -> new String[] {"gehenite_reaper", "ember_pistol", "dragonmouth", "gehenite_bulwark"};
+        case 8 -> new String[] {"starfall_bow", "eclipse_handcannon", "gehenite_arbalest", "eclipse_ward"};
+        case 1, 2, 3 -> new String[] {Bloodline.LINES[line].weapon()};
+        default -> new String[] {"sanguine_scythe", "bone_recurve", "pepperbox_revolver", "vesper_aegis", "dawn_pavise", "repeating_crossbow"};
+      };
+      if (r.nextInt(100) < (kind == 0 ? 40 : kind <= 3 ? 30 : 25)) spawnAtLocation(l, new ItemStack(Foundry.item(weapons[r.nextInt(weapons.length)])));
+      String[] rare = switch (kind) {
+        case 0 -> new String[] {"seraph_feather", "inquisitor_rosary", "primordial_core"};
+        case 1 -> new String[] {"fang_pendant", "blood_moon_pendant"};
+        case 2 -> new String[] {"wolfking_torc", "pelt_totem"};
+        case 3 -> new String[] {"zealots_seal", "inquisitor_rosary"};
+        case 7 -> new String[] {"ember_heart", "bone_ward"};
+        case 8 -> new String[] {"ghostlight_locket", "blood_moon_pendant"};
+        default -> new String[] {"oath_" + Bloodline.LINES[line].id(), "grave_charm"};
+      };
+      if (r.nextInt(100) < (kind == 0 ? 25 : 12)) spawnAtLocation(l, new ItemStack(Foundry.item(rare[r.nextInt(rare.length)])));
+    }
+
+    void drop(ServerLevel l, String id, int count) {
+      spawnAtLocation(l, new ItemStack(Foundry.item(id), count));
+    }
+
+    @Override
+    public void die(DamageSource source) {
+      super.die(source);
+      if (bar != null) bar.removeAllPlayers();
+      if (!(level() instanceof ServerLevel l)) return;
+      int kind = kind();
+      if (kind == 0) {
+        drop(l, "primordial_core", 3);
+        drop(l, "eclipse_shard", 4);
+      } else if (kind == 7) {
+        drop(l, "cinder_heart", 1);
+        drop(l, "ember_core", 4);
+        drop(l, "ichor", 4);
+        drop(l, "blank_rune", 2);
+      } else if (kind == 8) {
+        drop(l, "void_eye", 1);
+        drop(l, "ectoplasm", 4);
+        drop(l, "eclipse_shard", 2);
+        drop(l, "blank_rune", 2);
+      } else if (kind < 4) {
+        drop(l, new String[] {"", "vampire_fang", "beast_pelt", "zealot_sigil"}[kind], 4);
+        drop(l, "elder_heart", 1);
+        drop(l, "gehenite_ingot", 2);
+        drop(l, "eclipse_shard", 1);
+        drop(l, "rune_" + new String[] {"", "sanguis", "lupus", "sol"}[kind], 1);
+      } else {
+        drop(l, "ichor", 3);
+        drop(l, "blank_rune", 2);
+        drop(l, Foundry.METALS[kind - 4], 4);
+        drop(l, new String[] {"vampire_fang", "beast_pelt", "zealot_sigil"}[kind - 4], 2);
+      }
+      treasure(l, kind, source.getEntity() instanceof ServerPlayer killer ? killer : null);
+      l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 120, 1.2, 1.6, 1.2, .2);
+      l.playSound(null, blockPosition(), Sounds.get("boss.death"), SoundSource.HOSTILE, 3, 1);
+      for (var m : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(64), m -> m.getPersistentData().getIntOr("noctisChoir", -1) == getId())) m.discard();
+      for (var p : l.players()) {
+        if (p.distanceToSqr(this) > 4096 || Noctis.get(p, "path") == 0) continue;
+        String flag = kind == 0 ? "seraph" : kind < 4 ? "elders" : kind < 7 ? "trials" : "realms";
+        int bit = kind == 0 ? 1 : 1 << (kind < 4 ? kind - 1 : kind < 7 ? kind - 4 : kind - 7);
+        boolean first = (Noctis.get(p, flag) & bit) == 0;
+        if (first) {
+          put(p, flag, Noctis.get(p, flag) | bit);
+          put(p, "xp", Noctis.get(p, "xp") + (kind == 0 ? 25 : kind < 4 ? 12 : kind < 7 ? 6 : 15));
+        }
+        if (kind == 0) say(p, "§5The Hollow Seraph is unmade. Primordial Cores forge Eternal gear.");
+        else if (kind < 4) {
+          put(p, "rep" + kind, Noctis.get(p, "rep" + kind) + 60);
+          say(p, "§6" + kindData().name + " falls. " + Clans.NAMES[kind] + " will think twice before hunting you.");
+        } else if (kind >= 7)
+          say(p, "§6" + kindData().name + " falls. Its " + (kind == 7 ? "Cinder Heart" : "Void Eye") + " will attune the Pilgrim Key.");
+        else say(p, "§6Trial complete • " + kindData().name + " is slain." + (first ? " Your blood may now awaken at 20 renown." : ""));
+        Deeds.award(p, kind == 0 ? "seraph" : kind < 4 ? "elder" : kind < 7 ? "trial" : kind == 7 ? "vharn" : "nyx");
+      }
+    }
+  }
+}

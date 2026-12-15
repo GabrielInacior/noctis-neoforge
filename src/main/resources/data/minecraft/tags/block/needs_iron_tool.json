@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:bloodstone_ore",
+    "noctis:moonsteel_ore",
+    "noctis:sunstone_ore",
+    "noctis:gloom_bricks",
+    "noctis:frost_tiles",
+    "noctis:amber_masonry",
+    "noctis:blood_press",
+    "noctis:pact_altar",
+    "noctis:royal_garnet_ore",
+    "noctis:veil_silver_ore",
+    "noctis:cinder_opal_ore",
+    "noctis:runeforge",
+    "noctis:hemolite_ore",
+    "noctis:umbral_quartz_ore"
+  ]
+}

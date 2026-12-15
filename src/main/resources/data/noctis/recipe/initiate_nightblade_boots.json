@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone",
+    "minecraft:iron_boots",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "noctis:initiate_nightblade_boots",
+    "count": 1
+  }
+}

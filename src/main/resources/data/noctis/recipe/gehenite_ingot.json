@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:royal_garnet",
+    "noctis:veil_silver",
+    "noctis:cinder_opal",
+    "minecraft:netherite_scrap",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:gehenite_ingot",
+    "count": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "noctis:feed",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "noctis:coffin"
+    },
+    "title": {
+      "text": "Torpor"
+    },
+    "description": {
+      "text": "Rest in a Coffin and wake restored"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

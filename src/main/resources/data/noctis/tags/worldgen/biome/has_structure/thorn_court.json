@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "noctis:thornlands",
+      "required": false
+    },
+    {
+      "id": "noctis:weeping_grove",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:bloodstone",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:oath_lilin",
+    "count": 1
+  }
+}

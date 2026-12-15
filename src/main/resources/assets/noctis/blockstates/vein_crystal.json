@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "noctis:block/vein_crystal",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "noctis:block/vein_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "noctis:block/vein_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/vein_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "noctis:block/vein_crystal"
+    },
+    "facing=west": {
+      "model": "noctis:block/vein_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

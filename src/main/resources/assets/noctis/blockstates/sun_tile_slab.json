@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/sun_tile_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/sun_tiles"
+    },
+    "type=top": {
+      "model": "noctis:block/sun_tile_slab_top"
+    }
+  }
+}

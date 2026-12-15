@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:rimewood_log",
+    "noctis:rimewood_log",
+    "noctis:rimewood_log",
+    "noctis:fur_block"
+  ],
+  "result": {
+    "id": "noctis:log_bench",
+    "count": 2
+  }
+}

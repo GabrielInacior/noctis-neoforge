@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "noctis:gehenite_ingot",
+    "B": "minecraft:blaze_rod",
+    "D": "noctis:double_barrel",
+    "X": "minecraft:fire_charge"
+  },
+  "pattern": [
+    " GB",
+    "GDG",
+    "X  "
+  ],
+  "result": {
+    "id": "noctis:dragonmouth"
+  }
+}

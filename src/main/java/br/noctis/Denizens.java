@@ -1,0 +1,450 @@
+package br.noctis;
+
+import static br.noctis.Noctis.*;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.RandomSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The people of each faction: merchants, smiths, alchemists, scholars and the nobles who give
+ * contracts. Every denizen has a faction, a role and a rank. What they sell depends on your
+ * standing with their clan; nobles hand out quests whose rewards raise that standing.
+ * Structures place them with armour-stand markers tagged {@code noctis_npc_<faction>_<role>}.
+ */
+final class Denizens {
+  /** Factions: three overworld clans and the five houses of Gehena. clan = whose standing counts. */
+  record Faction(String id, String name, int clan, String color, String gem) {}
+
+  static final Faction[] FACTIONS = {
+    new Faction("vesper", "House Vesper", 1, "§c", "bloodstone"),
+    new Faction("frostfang", "Frostfang", 2, "§b", "moonsteel"),
+    new Faction("dawn", "Dawn Order", 3, "§6", "sunstone"),
+    new Faction("thorns", "Court of Thorns", 1, "§5", "royal_garnet"),
+    new Faction("pale", "Pale Dynasty", 1, "§9", "veil_silver"),
+    new Faction("cinder", "Cinder Pact", 1, "§6", "cinder_opal"),
+    new Faction("ashen", "Ashen Pack", 2, "§7", "veil_silver"),
+    new Faction("penitent", "Penitent Order", 3, "§e", "cinder_opal"),
+  };
+  static final String[] ROLES = {"merchant", "smith", "alchemist", "scholar", "noble"};
+  static final String[][] ROLE_TITLE = {
+    {"Blood Merchant", "Bladewright", "Hemomancer", "Archivist", "Noble"},
+    {"Trader", "Bonesmith", "Herbalist", "Seer", "Packlord"},
+    {"Quartermaster", "Armorer", "Apothecary", "Chronicler", "Captain"},
+  };
+  static final String[][] RANK = {
+    {"Thrall", "Sworn", "Courtier", "Lord", "Elder"},
+    {"Pup", "Hunter", "Fang", "Alpha", "Elder"},
+    {"Novice", "Warden", "Knight", "Commander", "Grandmaster"},
+  };
+
+  static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
+  static final DeferredHolder<EntityType<?>, EntityType<Denizen>> DENIZEN =
+      TYPES.register("denizen", () -> EntityType.Builder.of(Denizen::new, MobCategory.CREATURE).sized(.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10)
+          .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("noctis", "denizen"))));
+
+  static void init(IEventBus bus) {
+    TYPES.register(bus);
+    bus.addListener((EntityAttributeCreationEvent e) -> e.put(DENIZEN.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+        .add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, .45).add(Attributes.FOLLOW_RANGE, 16).build()));
+    NeoForge.EVENT_BUS.addListener(Denizens::markers);
+    NeoForge.EVENT_BUS.addListener(Denizens::progress);
+  }
+
+  static int body(int faction) {
+    return FACTIONS[faction].clan;
+  }
+
+  // ------------------------------------------------------------------ spawning
+
+  static Denizen spawn(ServerLevel l, BlockPos pos, int faction, int role, int rank) {
+    var d = DENIZEN.get().create(l, EntitySpawnReason.STRUCTURE);
+    if (d == null) return null;
+    d.snapTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, l.getRandom().nextFloat() * 360, 0);
+    d.setup(faction, role, rank);
+    l.addFreshEntity(d);
+    return d;
+  }
+
+  /** Structure markers: `noctis_npc` plus `noctis_npc_<faction>_<role>[_<rank>]` spawn once. */
+  static void markers(EntityTickEvent.Post e) {
+    if (!(e.getEntity() instanceof ArmorStand a) || a.tickCount % 20 != 1 || !a.entityTags().contains("noctis_npc") || !(a.level() instanceof ServerLevel l)) return;
+    for (String tag : a.entityTags()) {
+      if (!tag.startsWith("noctis_npc_")) continue;
+      String[] k = tag.substring(11).split("_");
+      int faction = -1, role = 0, rank = 1;
+      for (int i = 0; i < FACTIONS.length; i++) if (FACTIONS[i].id.equals(k[0])) faction = i;
+      if (k.length > 1) role = Math.max(0, Arrays.asList(ROLES).indexOf(k[1]));
+      if (k.length > 2) rank = Math.clamp(Integer.parseInt(k[2]), 1, 5);
+      else rank = role == 4 ? 4 : 1 + l.getRandom().nextInt(3);
+      if (faction >= 0) spawn(l, a.blockPosition(), faction, role, rank);
+    }
+    a.discard();
+  }
+
+  // ------------------------------------------------------------------ trades
+
+  static Item it(String id) {
+    return id.contains(":") ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse(id)) : Foundry.item(id);
+  }
+
+  record Trade(int tier, String buy, int buyCount, String buy2, int buy2Count, String sell, int sellCount, int uses) {}
+
+  static List<Trade> trades(int faction, int role) {
+    var f = FACTIONS[faction];
+    int c = f.clan;
+    String gem = f.gem, mineral = Foundry.METALS[c - 1];
+    String set = Foundry.SETS[(c - 1) * 4];
+    var t = new ArrayList<Trade>();
+    switch (role) {
+      case 0 -> { // merchant: staples and local goods
+        t.add(new Trade(1, "minecraft:emerald", 1, null, 0, "blood_vial", 2, 12));
+        t.add(new Trade(1, mineral, 4, null, 0, "minecraft:emerald", 1, 16));
+        t.add(new Trade(1, "minecraft:emerald", 2, null, 0, c == 1 ? "nightshade_seeds" : c == 2 ? "wolfsbane_seeds" : "garlic", 3, 12));
+        t.add(new Trade(2, "minecraft:emerald", 3, null, 0, "ichor", 2, 8));
+        t.add(new Trade(2, "minecraft:emerald", 6, null, 0, gem, 2, 8));
+        t.add(new Trade(3, "minecraft:emerald", 12, null, 0, "gehenite_ingot", 1, 4));
+        t.add(new Trade(4, "minecraft:emerald", 24, "eclipse_shard", 1, "primordial_core", 1, 2));
+      }
+      case 1 -> { // smith: gear of the faction
+        t.add(new Trade(1, "minecraft:emerald", 4, mineral, 2, "initiate_" + set + "_blade", 1, 3));
+        t.add(new Trade(1, "minecraft:emerald", 3, null, 0, c == 3 ? "silver_shot" : "blank_rune", c == 3 ? 16 : 2, 12));
+        t.add(new Trade(2, "minecraft:emerald", 10, mineral, 4, set + "_chestplate", 1, 2));
+        t.add(new Trade(2, "minecraft:emerald", 8, null, 0, c == 1 ? "sanguine_scythe" : c == 2 ? "bone_recurve" : "pepperbox_revolver", 1, 2));
+        t.add(new Trade(3, "minecraft:emerald", 20, "gehenite_ingot", 2, c == 1 ? "gehenite_reaper" : c == 2 ? "gehenite_warbow" : "ember_pistol", 1, 1));
+        t.add(new Trade(4, "minecraft:emerald", 32, "primordial_core", 1, c == 1 ? "last_night" : c == 2 ? "starfall_bow" : "eclipse_handcannon", 1, 1));
+      }
+      case 2 -> { // alchemist: their tradition's products
+        String[] mine = c == 1 ? new String[] {"vintage_noble", "vintage_eclipse", "vintage_mist", "sigil_mist"}
+            : c == 2 ? new String[] {"beast_draught", "moon_draught", "barkskin_salve", "rootstone"}
+            : new String[] {"mender_decoction", "vampire_oil", "beast_oil", "silver_dust_bomb"};
+        t.add(new Trade(1, "minecraft:emerald", 2, null, 0, "moonpetal_seeds", 2, 12));
+        t.add(new Trade(1, "minecraft:emerald", 3, null, 0, "mandrake_seeds", 2, 12));
+        for (int i = 0; i < mine.length; i++) t.add(new Trade(1 + i, "minecraft:emerald", 4 + 3 * i, null, 0, mine[i], 1, 6));
+      }
+      case 3 -> { // scholar: runes, oaths and the guide
+        t.add(new Trade(1, "minecraft:emerald", 1, "minecraft:book", 1, Codex.BOOKS[c], 1, 4));
+        t.add(new Trade(1, "minecraft:emerald", 4, null, 0, "blank_rune", 2, 12));
+        for (int i = 0; i < 4; i++) t.add(new Trade(2, "minecraft:emerald", 6, null, 0, "oath_" + Bloodline.LINES[(c - 1) * 4 + i].id(), 1, 1));
+        String[] runes = {"vitae", "fang", "aegis", "gale", "leech", "ember", "rime", "thorn", "umbra", "haste", "ward", "fortune"};
+        for (int i = 0; i < runes.length; i += 3) t.add(new Trade(2 + i / 4, "minecraft:emerald", 8 + i, "blank_rune", 1, "rune_" + runes[i], 1, 3));
+        t.add(new Trade(4, "minecraft:emerald", 20, "ichor", 4, "rune_" + new String[] {"", "sanguis", "lupus", "sol"}[c], 1, 2));
+      }
+      default -> { // noble: rare goods at high standing
+        t.add(new Trade(2, "minecraft:emerald", 16, null, 0, new String[] {"", "vesper_heart", "fang_crown", "dawn_sigil"}[c], 1, 1));
+        t.add(new Trade(3, "minecraft:emerald", 24, null, 0, "elder_heart", 1, 1));
+        t.add(new Trade(4, "minecraft:emerald", 40, "eclipse_shard", 2, "eternal_" + set + "_blade", 1, 1));
+      }
+    }
+    return t;
+  }
+
+  /** Standing tier with the denizen's clan: -1 hostile, 1..4 by standing. */
+  static int tier(ServerPlayer p, int faction) {
+    int rep = Clans.rep(p, body(faction));
+    return rep < 0 ? -1 : rep >= 75 ? 4 : rep >= 50 ? 3 : rep >= 25 ? 2 : 1;
+  }
+
+  // ------------------------------------------------------------------ quests
+
+  record Quest(int type, String target, int need, String title) {}
+
+  static final String[] KILL = {"minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:creeper", "minecraft:witch", "minecraft:enderman", "minecraft:phantom", "minecraft:drowned"};
+
+  static Quest roll(ServerLevel l, int faction, int rank, RandomSource r) {
+    int type = r.nextInt(rank >= 4 ? 4 : 3);
+    var f = FACTIONS[faction];
+    return switch (type) {
+      case 0 -> {
+        boolean gehena = l.dimension() == Gehena.KEY;
+        String mob = gehena ? "noctis:" + Fiends.KINDS[r.nextInt(Fiends.KINDS.length)].id() : KILL[r.nextInt(KILL.length)];
+        int n = 6 + r.nextInt(6) + rank * 2;
+        yield new Quest(0, mob, n, "Slay " + n);
+      }
+      case 1 -> {
+        int rival = f.clan % 3 + 1;
+        int n = 3 + rank;
+        yield new Quest(1, "" + rival, n, "Kill " + n + " guards of " + Clans.NAMES[rival]);
+      }
+      case 2 -> {
+        String[] wants = {"blood_vial", "ichor", f.gem, "garlic", "wolfsbane", "moonpetal", "hemolite", "bloodrose_petal",
+            "vampire_fang", "beast_pelt", "grave_dust", "ectoplasm", "cursed_bone", "ember_core", "rime_heart", "zealot_sigil"};
+        String want = wants[r.nextInt(wants.length)];
+        int n = 4 + r.nextInt(6) + rank;
+        yield new Quest(2, want, n, "Bring " + n + " " + Foundry.item(want).getDefaultInstance().getHoverName().getString());
+      }
+      default -> {
+        int boss = 4 + r.nextInt(3);
+        yield new Quest(3, "" + boss, 1, "Slay " + Dread.KINDS[boss].name());
+      }
+    };
+  }
+
+  static String questKey(int faction) {
+    return "quest." + FACTIONS[faction].id;
+  }
+
+  static net.minecraft.nbt.CompoundTag quest(ServerPlayer p, int faction) {
+    return data(p).getCompound(questKey(faction)).orElse(null);
+  }
+
+  static void talk(ServerPlayer p, Denizen d) {
+    int faction = d.faction();
+    var q = quest(p, faction);
+    var f = FACTIONS[faction];
+    if (q == null) {
+      var roll = roll(p.level(), faction, d.rank(), p.getRandom());
+      var tag = new net.minecraft.nbt.CompoundTag();
+      tag.putInt("type", roll.type);
+      tag.putString("target", roll.target);
+      tag.putInt("need", roll.need);
+      tag.putInt("have", 0);
+      tag.putInt("rank", d.rank());
+      String title = roll.type == 0 ? "Slay " + roll.need + " " + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(roll.target)).getDescription().getString() : roll.title;
+      tag.putString("title", title);
+      data(p).put(questKey(faction), tag);
+      say(p, f.color + d.getName().getString() + " §7• Contract: §f" + title + "§7. Return to any noble of " + f.name + ".");
+      return;
+    }
+    int type = q.getIntOr("type", 0), need = q.getIntOr("need", 1), have = q.getIntOr("have", 0);
+    if (type == 2) {
+      var want = Foundry.item(q.getStringOr("target", "blood_vial"));
+      int count = p.getInventory().countItem(want);
+      if (count >= need) {
+        int left = need;
+        for (int i = 0; i < p.getInventory().getContainerSize() && left > 0; i++) {
+          var s = p.getInventory().getItem(i);
+          if (s.is(want)) {
+            int take = Math.min(left, s.getCount());
+            s.shrink(take);
+            left -= take;
+          }
+        }
+        have = need;
+      } else {
+        say(p, "§7Contract: " + q.getStringOr("title", "") + " (" + count + " / " + need + ")");
+        return;
+      }
+    }
+    if (have < need) {
+      say(p, "§7Contract: " + q.getStringOr("title", "") + " (" + have + " / " + need + ")");
+      return;
+    }
+    // Reward scales with the rank of the noble who issued it.
+    int rank = q.getIntOr("rank", 1);
+    data(p).remove(questKey(faction));
+    put(p, "rep" + f.clan, Math.min(120, get(p, "rep" + f.clan) + 8 + 3 * rank));
+    put(p, "xp", get(p, "xp") + 1 + rank);
+    Web.gainXp(p, 60 * rank);
+    Foundry.reward(p, Items.EMERALD);
+    for (int i = 0; i < 2 + rank * 2; i++) Foundry.reward(p, Items.EMERALD);
+    if (p.getRandom().nextInt(4) < rank) Foundry.reward(p, Foundry.item(rank >= 4 ? "eclipse_shard" : rank >= 3 ? "gehenite_ingot" : "blank_rune"));
+    put(p, "contracts", get(p, "contracts") + 1);
+    p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.2f);
+    say(p, f.color + f.name + " §7• Contract fulfilled. Standing +" + (8 + 3 * rank) + ", emeralds and renown.");
+    Deeds.award(p, "contract");
+  }
+
+  /** Kills count toward contracts. */
+  static void progress(LivingDeathEvent e) {
+    if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+    var dead = e.getEntity();
+    for (int f = 0; f < FACTIONS.length; f++) {
+      var q = quest(p, f);
+      if (q == null) continue;
+      int type = q.getIntOr("type", 0);
+      String target = q.getStringOr("target", "");
+      boolean hit = switch (type) {
+        case 0 -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).toString().equals(target);
+        case 1 -> String.valueOf(Clans.faction(dead)).equals(target);
+        case 3 -> dead instanceof Dread.Boss b && String.valueOf(b.kind()).equals(target);
+        default -> false;
+      };
+      if (!hit) continue;
+      int have = q.getIntOr("have", 0) + 1;
+      q.putInt("have", have);
+      if (have == q.getIntOr("need", 1)) say(p, FACTIONS[f].color + FACTIONS[f].name + " §7• Contract ready to turn in.");
+    }
+  }
+
+  // ------------------------------------------------------------------ the entity
+
+  static class Denizen extends AbstractVillager {
+    static final EntityDataAccessor<Integer> FACTION = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> RANK = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
+    int offeredTier = 0;
+
+    Denizen(EntityType<? extends AbstractVillager> type, Level level) {
+      super(type, level);
+      setPersistenceRequired();
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+      super.defineSynchedData(b);
+      b.define(FACTION, 0);
+      b.define(ROLE, 0);
+      b.define(RANK, 1);
+    }
+
+    int faction() {
+      return Math.clamp(entityData.get(FACTION), 0, FACTIONS.length - 1);
+    }
+
+    int role() {
+      return Math.clamp(entityData.get(ROLE), 0, ROLES.length - 1);
+    }
+
+    int rank() {
+      return Math.clamp(entityData.get(RANK), 1, 5);
+    }
+
+    void setup(int faction, int role, int rank) {
+      entityData.set(FACTION, faction);
+      entityData.set(ROLE, role);
+      entityData.set(RANK, rank);
+      var f = FACTIONS[faction];
+      setCustomName(Component.literal(f.color + Denizens.RANK[f.clan - 1][rank - 1] + " " + ROLE_TITLE[f.clan - 1][role]));
+      setCustomNameVisible(false);
+    }
+
+    @Override
+    protected void registerGoals() {
+      goalSelector.addGoal(0, new FloatGoal(this));
+      goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8, .6, .7));
+      goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, .35));
+      goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));
+      goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double d) {
+      return false;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+      super.addAdditionalSaveData(out);
+      out.putInt("Faction", faction());
+      out.putInt("Role", role());
+      out.putInt("Rank", rank());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+      super.readAdditionalSaveData(in);
+      entityData.set(FACTION, in.getIntOr("Faction", 0));
+      entityData.set(ROLE, in.getIntOr("Role", 0));
+      entityData.set(RANK, in.getIntOr("Rank", 1));
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+      if (hand != InteractionHand.MAIN_HAND || isTrading() || !isAlive()) return super.mobInteract(player, hand);
+      if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+      var f = FACTIONS[faction()];
+      int tier = tier(p, faction());
+      if (tier < 0) {
+        say(p, f.color + getName().getString() + " §7turns away. " + f.name + " does not deal with its enemies.");
+        level().playSound(null, blockPosition(), SoundEvents.VILLAGER_NO, net.minecraft.sounds.SoundSource.NEUTRAL, 1, .8f);
+        return InteractionResult.SUCCESS;
+      }
+      // Nobles give contracts; sneak to see their wares instead.
+      if (role() == 4 && !p.isShiftKeyDown()) {
+        talk(p, this);
+        return InteractionResult.SUCCESS;
+      }
+      if (tier != offeredTier) {
+        getOffers().clear();
+        offeredTier = tier;
+        updateTrades((ServerLevel) level());
+      }
+      if (getOffers().isEmpty()) {
+        say(p, "§7Earn more standing with " + f.name + " to trade here.");
+        return InteractionResult.SUCCESS;
+      }
+      setTradingPlayer(p);
+      openTradingScreen(p, getDisplayName(), Math.min(5, tier + 1));
+      return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void updateTrades(ServerLevel level) {
+      var offers = getOffers();
+      for (var t : trades(faction(), role())) {
+        if (t.tier > Math.max(1, offeredTier) || t.tier > rank() + 1) continue;
+        var sell = new ItemStack(it(t.sell), t.sellCount);
+        if (sell.isEmpty()) continue;
+        var cost = new ItemCost(it(t.buy), t.buyCount);
+        Optional<ItemCost> second = t.buy2 == null ? Optional.empty() : Optional.of(new ItemCost(it(t.buy2), t.buy2Count));
+        offers.add(new MerchantOffer(cost, second, sell, t.uses, 2 + t.tier * 3, .05f));
+      }
+    }
+
+    @Override
+    protected void rewardTradeXp(MerchantOffer offer) {
+      if (getTradingPlayer() instanceof ServerPlayer p) {
+        int c = FACTIONS[faction()].clan;
+        if (p.getRandom().nextInt(4) == 0) put(p, "rep" + c, Math.min(120, Noctis.get(p, "rep" + c) + 1));
+      }
+      level().addFreshEntity(new ExperienceOrb(level(), getX(), getY() + .5, getZ(), 2 + offer.getXp()));
+    }
+
+    @Override
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob other) {
+      return null;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+      return isTrading() ? SoundEvents.WANDERING_TRADER_TRADE : SoundEvents.WANDERING_TRADER_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getTradeUpdatedSound(boolean valid) {
+      return valid ? SoundEvents.VILLAGER_YES : SoundEvents.VILLAGER_NO;
+    }
+
+    @Override
+    public SoundEvent getNotifyTradeSound() {
+      return SoundEvents.VILLAGER_YES;
+    }
+  }
+}

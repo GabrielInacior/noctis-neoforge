@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:moonsteel",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "noctis:oath_moonhowl",
+    "count": 1
+  }
+}
