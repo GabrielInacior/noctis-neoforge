@@ -29,9 +29,13 @@ final class CodexScreen extends Screen {
     Minecraft.getInstance().setScreen(new CodexScreen(clan));
   }
 
+  float scale;
+
   protected void init() {
-    left = (width - W) / 2;
-    top = (height - H) / 2;
+    scale = Math.min((width - 12) / 292f, (height - 12) / 190f);
+
+    left = Math.round((width - 292 * scale) / 2);
+    top = Math.round((height - 190 * scale) / 2);
   }
 
   public boolean isPauseScreen() {
@@ -39,12 +43,13 @@ final class CodexScreen extends Screen {
   }
 
   static ItemStack stack(String id) {
-    var key = id.contains(":") ? Identifier.parse(id) : Identifier.fromNamespaceAndPath("noctis", id);
+    var key =
+        id.contains(":") ? Identifier.parse(id) : Identifier.fromNamespaceAndPath("noctis", id);
     return new ItemStack(BuiltInRegistries.ITEM.getValue(key));
   }
 
   public void extractBackground(GuiGraphicsExtractor g, int x, int y, float a) {
-    g.fill(0, 0, width, height, 0xb0090512);
+    NightFrame.draw(g, width, height, clan);
   }
 
   int rows() {
@@ -54,12 +59,25 @@ final class CodexScreen extends Screen {
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     g.pose().pushMatrix();
     g.pose().translate(left, top);
-    int x = mx - left, y = my - top;
+    g.pose().scale(scale, scale);
+    int x = local(mx, left), y = local(my, top);
     g.blit(
         RenderPipelines.GUI_TEXTURED,
         Identifier.fromNamespaceAndPath("noctis", "textures/gui/codex" + clan + ".png"),
-        0, 0, 0, 0, W, H, W, H);
-    g.centeredText(font, Component.literal(chapter < 0 ? Codex.TITLES[clan] : chapters.get(chapter).title()), 76, 14, RED);
+        0,
+        0,
+        0,
+        0,
+        W,
+        H,
+        W,
+        H);
+    g.centeredText(
+        font,
+        Component.literal(chapter < 0 ? Codex.TITLES[clan] : chapters.get(chapter).title()),
+        76,
+        14,
+        RED);
     hover = -1;
     first = Math.clamp(first, 0, Math.max(0, rows() - VISIBLE));
     for (int i = first; i < Math.min(rows(), first + VISIBLE); i++) {
@@ -68,8 +86,10 @@ final class CodexScreen extends Screen {
       if (hot) hover = i;
       boolean open = chapter >= 0 && i == entry;
       if (hot || open) g.fill(16, yy, 136, yy + 13, open ? 0x40803020 : 0x28603020);
-      String icon = chapter < 0 ? chapters.get(i).icon() : chapters.get(chapter).entries().get(i).icon();
-      String name = chapter < 0 ? chapters.get(i).title() : chapters.get(chapter).entries().get(i).title();
+      String icon =
+          chapter < 0 ? chapters.get(i).icon() : chapters.get(chapter).entries().get(i).icon();
+      String name =
+          chapter < 0 ? chapters.get(i).title() : chapters.get(chapter).entries().get(i).title();
       g.pose().pushMatrix();
       g.pose().translate(18, yy - 1);
       g.pose().scale(.75f, .75f);
@@ -77,12 +97,31 @@ final class CodexScreen extends Screen {
       g.pose().popMatrix();
       g.text(font, font.plainSubstrByWidth(name, 100), 34, yy + 3, open ? RED : INK, false);
     }
-    if (rows() > VISIBLE) g.text(font, (first > 0 ? "▲ " : "  ") + (first + VISIBLE < rows() ? "▼" : ""), 120, 158, FAINT, false);
-    if (chapter >= 0) g.text(font, "< Contents", 18, 170, x >= 16 && x < 80 && y >= 168 && y < 180 ? RED : FAINT, false);
+    if (rows() > VISIBLE)
+      g.text(
+          font,
+          (first > 0 ? "▲ " : "  ") + (first + VISIBLE < rows() ? "▼" : ""),
+          120,
+          158,
+          FAINT,
+          false);
+    if (chapter >= 0)
+      g.text(
+          font,
+          "< Contents",
+          18,
+          170,
+          x >= 16 && x < 80 && y >= 168 && y < 180 ? RED : FAINT,
+          false);
     if (chapter < 0) {
-      g.centeredText(font, Component.literal("N O C T I S"), 216, 40, RED);
+      g.centeredText(font, Component.literal("Contents"), 216, 40, RED);
       int yy = 60;
-      for (var line : font.split(Component.literal("Choose a chapter. Every recipe, rite and boss in these pages is written from what the blood remembers."), 112)) {
+      for (var line :
+          font.split(
+              Component.literal(
+                  "Choose a chapter. Every recipe, rite and boss in these pages is written from"
+                      + " what the blood remembers."),
+              112)) {
         g.text(font, line, 160, yy, INK, false);
         yy += 10;
       }
@@ -90,10 +129,21 @@ final class CodexScreen extends Screen {
       var e = chapters.get(chapter).entries().get(entry);
       g.centeredText(font, Component.literal(e.title()), 216, 14, RED);
       int yy = 30;
-      for (var line : font.split(Component.literal(e.text()), 116)) {
+      var lines = font.split(Component.literal(e.text()), 116);
+      int limit = e.recipe().length > 1 ? 11 : 14;
+      int start = Math.clamp(offset, 0, Math.max(0, lines.size() - limit));
+      for (var line : lines.subList(start, Math.min(start + limit, lines.size()))) {
         g.text(font, line, 158, yy, INK, false);
         yy += 10;
       }
+      if (lines.size() > limit)
+        g.text(
+            font,
+            (start > 0 ? "▲" : " ") + (start + limit < lines.size() ? "▼" : " "),
+            250,
+            170,
+            RED,
+            false);
       if (e.recipe().length > 1) {
         int n = e.recipe().length - 1, x0 = 216 - (n * 18 + 30) / 2;
         yy = Math.max(yy + 6, 148);
@@ -114,23 +164,41 @@ final class CodexScreen extends Screen {
     g.pose().popMatrix();
   }
 
+  int offset;
+
   public boolean mouseScrolled(double x, double y, double sx, double sy) {
-    first -= (int) Math.signum(sy);
+    if (chapter >= 0 && local(x, left) >= 146) {
+      var e = chapters.get(chapter).entries().get(entry);
+      offset =
+          Math.clamp(
+              offset - (int) Math.signum(sy),
+              0,
+              Math.max(
+                  0,
+                  font.split(Component.literal(e.text()), 116).size()
+                      - (e.recipe().length > 1 ? 11 : 14)));
+    } else first -= (int) Math.signum(sy);
     return true;
   }
 
+  int local(double pos, int origin) {
+    return (int) Math.floor((pos - origin) / scale);
+  }
+
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
-    int x = (int) event.x() - left, y = (int) event.y() - top;
+    int x = local(event.x(), left), y = local(event.y(), top);
     if (event.button() != 0 || x < 0 || y < 0 || x >= W || y >= H) {
-      if (chapter >= 0 && event.button() != 0) chapter = -1;
-      else onClose();
+      if (chapter >= 0 && event.button() != 0) {
+        chapter = -1;
+        first = 0;
+      } else onClose();
       return true;
     }
     if (chapter >= 0 && x >= 16 && x < 80 && y >= 168 && y < 180) {
       chapter = -1;
       first = 0;
-    }
-    else if (hover >= 0) {
+    } else if (hover >= 0) {
+      offset = 0;
       if (chapter < 0) {
         chapter = hover;
         entry = 0;

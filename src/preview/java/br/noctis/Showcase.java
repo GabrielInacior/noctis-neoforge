@@ -180,6 +180,12 @@ final class Showcase {
     if (time == w + 20) shot(mc, "web");
     if (time == w + 24) mc.setScreen(new ArtScreen(1));
     if (time == w + 34) shot(mc, "arts");
-    if (time == w + 40) mc.stop();
+    if(time==w+38){var map=new WebScreen();mc.setScreen(map);map.fitMap();}
+    if(time==w+46)shot(mc,"overview");
+    if(time==w+50 && mc.screen instanceof WebScreen map)map.zoom=.65;
+    if(time==w+56)shot(mc,"midzoom");
+    if(time==w+60 && mc.screen instanceof WebScreen map)map.zoom=2.2;
+    if(time==w+66)shot(mc,"closeup");
+    if(time==w+72)mc.stop();
   }
 }

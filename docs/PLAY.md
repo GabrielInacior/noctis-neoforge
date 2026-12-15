@@ -1,10 +1,12 @@
-# Field guide • Noctis 0.2.0
+# Field guide • Noctis 0.3.0
 
 ## First night
 
+Press J to open the Blood Web after binding a pact. Drag to pan, scroll to zoom, press F to see every branch or R to return to the origin. Blood Level and its passive points are separate from Grimoire renown. Press L to inspect arts and assign them to five slots. Swear an Oath to add a bloodline. Equipment progresses through Initiate, Adept, Ascendant, Exalted and Eternal.
+
 Your first login grants a Grimoire of Pacts. Replace it with a book and black dye. Right-click it in the air or press K. Select a pact portrait to inspect its recipe. Craft the relic and use it. A character may hold one pact at a time. Sneak and use the Elixir of Oblivion to clear your pact, renown, skills, seal, victories and key attunement. Clan standing adjustments persist.
 
-Your resource starts at 60. The cap grows from 100 to 120 at 20 renown and to 140 at 50. The corresponding forms have three visual stages. A mark overlays the normal player skin while the pact is active. The base skin file is never edited. F5 shows the full model. First-person hands use the normal renderer.
+Your resource starts at 60. Stage II requires 20 renown and a Trial victory for 120 capacity. Stage III requires 50 and all three Sovereigns for 140. The corresponding forms have three visual stages. A mark overlays the normal player skin while the pact is active. The base skin file is never edited. F5 shows the full model. First-person hands use the normal renderer.
 
 | Pact | Resource and survival | Form |
 |---|---|---|
@@ -62,9 +64,9 @@ Each first victory gives 10 renown to nearby bound players. All three together a
 ## The road to Gehena
 
 1. Craft a Pilgrim Key from obsidian, gold ingot, ender pearl and amethyst shard. Use it in the Overworld with 5 renown.
-2. In the Nether use the key with Blaze Powder in the offhand.
-3. In the End repeat with Chorus Fruit. Attunement is stored on the player.
-4. Return to the Overworld. At 20 renown use the key to enter Gehena. Use it again to return. The Journey page has a Road to Gehena switch.
+2. In the Nether use the key with Vharn's Cinder Heart in the offhand.
+3. In the End repeat with Nyx's Void Eye. Attunement is stored on the player.
+4. Return to the Overworld. At 20 renown use the attuned key on a Profane Obsidian frame with a 2 by 3 opening. Wait six seconds and stand in the gate for three. Cross the gate in Gehena to return. The Journey page has a Road to Gehena switch.
 
 The vampire nations share House Vesper standings. Hunters earn Ichor for native guard kills and hunter raiders attack occupied posts. At 50 renown offer an Eye of Ender at a Pact Altar with the local gem. The three rulers use stronger variants of the Threshold encounters with court reinforcements.
 

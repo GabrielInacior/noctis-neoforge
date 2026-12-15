@@ -1,5 +1,11 @@
 # Noctis • Guia para continuar o projeto
 
+## Claude, leia antes de retomar • 15/12/2026
+
+Codex trabalhou na mesma pasta `C:\Project\Noctis`. Você estava inativo durante a integração. A base local recebida foi preservada em `31614e2`. Compare com `git diff --stat 31614e2 HEAD` e confira também `git status --short` antes de editar. O registro em [docs/COORDENACAO.md](docs/COORDENACAO.md) explica por que cada arquivo mudou, como reproduzir e onde continuar. Acrescente sua própria entrada ao assumir ou concluir uma tarefa. Não restaure a árvore inteira sobre trabalho paralelo.
+
+**Atenção aos geradores** — `tools/world2.py` recria quatro NBT retocados. Reaplique `python tools/finish_landmarks.py` depois de regenerá-los. Os fundos vampíricos são independentes em `tools/vistas.py`. Para refazer os vitrais da Blood Web use `tools/web_windows.py`. Os limites de tamanho vêm de `WebLayout.java`, inclusive no zoom distante. Preserve a ordem de Web.NODES porque ela indexa os saves.
+
 ## Acordos do projeto
 
 O usuário conversa em português brasileiro. Todo texto visível no jogo deve permanecer em inglês. A inspiração é um RPG gótico de progressão em Minecraft, com identidade visual própria, três pactos, sociedades rivais e dimensões conectadas. Priorize legibilidade em escala de 16 pixels, silhuetas reconhecíveis e efeitos que comuniquem o que vai acontecer. Use arte original e evite copiar modelos, personagens ou arquivos de outros mods.
@@ -46,7 +52,7 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 - Os talentos originais ocupam bits 0–3. Não reordene os 20 índices. NEED contém máscaras de pré-requisitos, 8–11 liberam poderes e 16–19 os melhoram. A primeira ativa é gratuita para quem tem pacto. O teto de pontos é 16. Teste os dois lados do protocolo, inclusive jogador sem pacto, morte e troca de dimensão.
 - IDs históricos como grimorio, calice, presa, medalha, elixir, espelho, limiar, bosque_rubro, vale_lunar, capela e circulo são intencionais. Traduza o nome exibido e preserve a chave.
 - As estruturas precisam de jigsaw size maior que zero nesta versão. O GameTest padrão desliga geração de estruturas. Para validar worldgen real use o cliente de captura natural e procure NOCTIS GENERATED, BOUNDS e FLOOR. Um template carregado sozinho não prova geração.
-- Os 18 projetos Blockbench usam caixas UV, ossos e quatro clipes. O exportador não interpreta malhas, variáveis Molang, curvas Bézier ou transformações complexas de cubos. Use rotação linear dos ossos. Exporte, confira as texturas e teste em F5. A opção --recreate-models recria as fontes e pode sobrescrever ajustes manuais.
+- Os 288 projetos Blockbench usam caixas UV, ossos e quatro clipes. O exportador não interpreta malhas, variáveis Molang, curvas Bézier ou transformações complexas de cubos. Use rotação linear dos ossos. Exporte, confira as texturas e teste em F5. A opção --recreate-models recria as fontes e pode sobrescrever ajustes manuais.
 
 ## Prioridades para a próxima sessão
 

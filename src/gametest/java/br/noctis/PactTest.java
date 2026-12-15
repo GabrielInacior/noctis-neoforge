@@ -50,6 +50,17 @@ public final class PactTest {
     var seen = new java.util.HashSet<Integer>(java.util.List.of(0));
     var queue = new java.util.ArrayDeque<Integer>(java.util.List.of(0));
     while (!queue.isEmpty()) for (int n : Web.LINKS.get(queue.poll())) if (seen.add(n)) queue.add(n);
+    // A common translation followed by rounding can reduce separation to floor(delta).
+    int[] diameters=new int[Web.NODES.size()];
+    for(int step=20;step<=220;step++){
+      double zoom=step/100.0;
+      for(var node:Web.NODES) diameters[node.id()]=WebLayout.diameter(node,zoom);
+      for(var a:Web.NODES)for(var b:Web.NODES)if(a.id()<b.id()){
+        double distance=Math.max(Math.abs((double)a.x()-b.x()),Math.abs((double)a.y()-b.y()));
+        double gap=Math.floor(distance*zoom)-(diameters[a.id()]+diameters[b.id()])/2.0;
+        if(gap<2) test.assertTrue(false,"Web frame gap "+gap+" at zoom "+zoom+" nodes "+a.id()+","+b.id());
+      }
+    }
     test.assertTrue(seen.size() == Web.NODES.size() && Web.NODES.size() > 150, "Web connected " + Web.NODES.size());
     for (int i = 0; i < 20; i++)
       test.assertTrue((NEED[i] & ~((1 << i) - 1)) == 0, "Skill cycle " + i);

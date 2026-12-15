@@ -23,11 +23,23 @@ for key in items:
   m=read(a/'models'/(model.split(':')[1]+'.json'))
   for v in m.get('textures',{}).values():
    if v.startswith('noctis:'):assert (a/'textures'/(v.split(':')[1]+'.png')).exists(),v
-for p in files(d/'recipe'):
+recipes=sorted((d/'recipe').rglob('*.json'))
+for pact in (1,2,3):
+ assert (a/f'textures/gui/web/chapel_{pact}.png').is_file()
+for line in ['vesper','strigoi','lilin','draugr']:
+ assert (a/'textures/gui'/('vista_'+line+'.png')).is_file()
+for p in recipes:
  recipe=read(p)
  assert recipe['result']['id'].split(':')[1] in items
- assert 1<=len(recipe['ingredients'])<=9
- for k in recipe['ingredients']:
+ if 'pattern' in recipe:
+  pattern=recipe['pattern']
+  assert 1<=len(pattern)<=3 and all(1<=len(row)==len(pattern[0])<=3 for row in pattern)
+  assert set(''.join(pattern))-{' '}==set(recipe['key']),p
+  keys=recipe['key'].values()
+ else:
+  keys=recipe['ingredients']
+  assert 1<=len(keys)<=9
+ for k in keys:
   if k.startswith('noctis:'):assert k[7:] in items,(p,k)
 for p in files(root/'blockbench','bbmodel'):
  bb=read(p);rig=read(a/'rigs'/(p.stem+'.json'))
@@ -51,5 +63,5 @@ if len(sys.argv)>1:
   assert 'br/noctis/Noctis.class' in jar.namelist()
   assert not any('Preview' in x or 'world_preset/flat.json' in x for x in jar.namelist())
   assert all(p.relative_to(res).as_posix() in jar.namelist() for p in res.rglob('*') if p.is_file() and 'test_instance' not in p.parts)
-print(f"{len(items)} item definitions, {len(files(d/'recipe'))} recipes, {len(names)} structures, {len(files(world/'biome'))} biomes, {len(files(root/'blockbench','bbmodel'))} rigs. OK")
+print(f"{len(items)} item definitions, {len(recipes)} recipes, {len(names)} structures, {len(files(world/'biome'))} biomes, {len(files(root/'blockbench','bbmodel'))} rigs. OK")
 

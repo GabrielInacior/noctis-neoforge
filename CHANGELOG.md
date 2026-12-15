@@ -2,12 +2,20 @@
 
 Entries mark each change as **implemented** (code and data exist), **verified** (covered by the GameTest or seen in a client capture) or **pending** (designed, not yet done).
 
-## 0.3.0 (in progress)
+## 0.3.0 (alpha)
+
+### Presentation and integration
+
+- Responsive Grimoire and Codex with a shared dusk frame, lateral shortcuts, arrow navigation, independent reading scroll and four original vampire landscapes. Journey now describes the current key and gate requirements.
+- Replaced the Grimoire wordmark with the sworn house name. Fixed stained glass behind each pact’s Blood Web keeps movable links distinct. The web enforces frame clearance through zoom and switches to dots in the overview.
+- Smaller talent icons, separated Blood Web forks, compact distant nodes, F overview and R reset. Save IDs and prerequisites are unchanged.
+- Art Library now measures its scroll range and clears stale selections. Blood Cathedral, Vesper City, Hunter Village and Fang Hold received new detailing. See [handoff](docs/COORDENACAO.md) and [screenshots](docs/GALLERY.md).
+- The following sections record earlier development milestones. The current pack has 19 biome definitions and 34 structure templates. See TESTING for remaining validation.
 
 ### Progression
 - Implemented, verified by GameTest: stage II now needs 20 renown and one Trial boss; stage III needs 50 renown and the three Sovereigns. Characters created before 0.3 keep the stage their renown had earned (`legacy`).
 - Implemented, verified by GameTest: the Pilgrim Key attunes with Vharn's Cinder Heart in the Nether and Nyx's Void Eye in the End instead of Blaze Powder and Chorus Fruit.
-- Implemented, verified by GameTest: Blood Level 1–100 from kills (experience scales with the victim's health) and the Blood Web, a 157-node passive constellation in six spokes with six keystones. Key J.
+- Implemented, verified by GameTest: Blood Level 1–100 from kills (experience scales with the victim's health) and the Blood Web, a 169-node passive constellation in six spokes with six keystones. Key J.
 
 ### Bloodlines
 - Implemented, verified by GameTest: twelve bloodlines, four per pact, sworn with an Oath item after binding a pact. Each has a passive kit, a set bonus, an armour set in five tiers and a signature weapon with an art.
@@ -29,4 +37,4 @@ Entries mark each change as **implemented** (code and data exist), **verified** 
 - Implemented, verified by GameTest: Blood Basin, Blood Press automation into a container, Bloodrose farming, Howl Stone, Bounty Board, Warding Lantern, Coffin.
 - Implemented: three faction guide books (Codex) with chapters, recipes and rites; eighteen advancements.
 - Implemented: decoration blocks for every bloodline (glass, panes, lanterns, banners, masonry, stairs, slabs, walls, furniture with seats). Pending: art and recipes in progress.
-- Pending: Gehena world generation with thirteen biomes, structures for every bloodline across the Overworld, Nether, End and Gehena.
+- Gehena biome definitions and bloodline templates are present. Natural placement still needs wider sampling.

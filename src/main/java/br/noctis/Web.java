@@ -142,8 +142,10 @@ final class Web {
         int side = f == 5 ? -1 : 1;
         int last = path[s][f];
         for (int k = 1; k <= 3; k++) {
-          double a = angle + side * Math.toRadians(17 + 4 * k);
-          double rr = (f + k * .7) * 34;
+          // Stay between the connector rings. Preserve node IDs and all save bits.
+          double offset = f == 2 ? 8 + 11*k : f == 5 ? 10*k : 1 + 8*k;
+          double a = angle + side * Math.toRadians(offset);
+          double rr = (f == 2 ? (k==2 ? 1.25 : 2.09) : f == 5 ? 5.25-.38*k : 7.05+.3*k) * 34;
           float x = (float) (Math.cos(a) * rr), y = (float) (Math.sin(a) * rr);
           int id;
           if (k == 3) {

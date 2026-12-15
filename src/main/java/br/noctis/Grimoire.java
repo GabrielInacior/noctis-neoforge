@@ -84,9 +84,14 @@ final class Grimoire extends Screen {
     confirm = false;
   }
 
+  float scale;
+
   protected void init() {
-    left = (width - 316) / 2;
-    top = (height - 226) / 2;
+    scale = Math.min(wheel ? 1f : (width - 12) / 316f, (height - 12) / 226f);
+    if (wheel) scale = Math.min(scale, (width - 12) / 316f);
+    if (!wheel && f() != 0 && width >= 1.55 * height) scale = Math.min(scale, (width - 10) / 418f);
+    left = Math.round((width - 316 * scale) / 2);
+    top = Math.round((height - 226 * scale) / 2);
   }
 
   public boolean isPauseScreen() {
@@ -102,6 +107,10 @@ final class Grimoire extends Screen {
   }
 
   int hue() {
+    if (l.line() >= 0) {
+      int c = Bloodline.LINES[l.line()].hue();
+      return 0xff000000 | ((c & 0xfcfcfc) >>> 2) * 3 + 0x3f3f3f;
+    }
     return HUE[f()];
   }
 
@@ -194,6 +203,12 @@ final class Grimoire extends Screen {
   }
 
   void node(GuiGraphicsExtractor g, int x, int y, int icon, int color, boolean glow) {
+    g.pose().pushMatrix();
+    g.pose().translate(x, y);
+    float factor = wheel ? 1f : .75f;
+    g.pose().scale(factor, factor);
+    x = 0;
+    y = 0;
     for (int j = -11; j <= 11; j++) {
       int w = Math.min(11, 17 - Math.abs(j));
       g.fill(x - w, y + j, x + w + 1, y + j + 1, color);
@@ -201,6 +216,7 @@ final class Grimoire extends Screen {
         g.fill(x - w + 2, y + j, x + w - 1, y + j + 1, glow ? 0xff493042 : DARK);
     }
     icon(g, x, y, icon);
+    g.pose().popMatrix();
   }
 
   int hot(int x, int y) {
@@ -209,21 +225,39 @@ final class Grimoire extends Screen {
       return -1;
     }
     if (page == 1 || page == 2)
-      for (var n : nodes()) if (within(x, y, n[1] - 12, n[2] - 12, 25, 25)) return n[0];
+      for (var n : nodes()) if (within(x, y, n[1] - 10, n[2] - 10, 21, 21)) return n[0];
     return -2;
   }
 
   public void extractBackground(GuiGraphicsExtractor g, int x, int y, float a) {
-    g.fill(0, 0, width, height, wheel ? 0x80090514 : 0xbd090512);
+    if (wheel) g.fill(0, 0, width, height, 0x80090514);
+    else NightFrame.draw(g, width, height, f());
   }
 
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     g.pose().pushMatrix();
     g.pose().translate(left, top);
-    int x = mx - left, y = my - top;
+    g.pose().scale(scale, scale);
+    int x = local(mx, left), y = local(my, top);
     hover = hot(x, y);
     if (wheel) dial(g);
-    else book(g, x, y);
+    else {
+      book(g, x, y);
+      if (rails()) {
+        for (int i = 0; i < 2; i++) {
+          int xx = i == 0 ? -44 : 320;
+          boolean over = within(x, y, xx, 84, 40, 56);
+          UiKit.panel(g, f(), over ? 1 : 0, xx, 84, 40, 56);
+          center(g, i == 0 ? "Blood" : "Art", xx + 20, 95, over ? PALE : GOLD);
+          center(g, i == 0 ? "Web" : "Library", xx + 20, 106, over ? PALE : GOLD);
+          var key =
+              (i == 0 ? NoctisClient.WEB : NoctisClient.LIBRARY)
+                  .getTranslatedKeyMessage()
+                  .getString();
+          center(g, font.plainSubstrByWidth(key, 34), xx + 20, 124, hue());
+        }
+      }
+    }
     g.pose().popMatrix();
   }
 
@@ -251,7 +285,12 @@ final class Grimoire extends Screen {
       int slot = Powers.ACTIVE[hover];
       var lib = ArtScreen.art(hover);
       if (lib != null) {
-        center(g, lib.name() + "   /   " + lib.cost() + " " + ENERGY[f()] + "   " + lib.cooldown() + "s", 158, 186, hue());
+        center(
+            g,
+            lib.name() + "   /   " + lib.cost() + " " + ENERGY[f()] + "   " + lib.cooldown() + "s",
+            158,
+            186,
+            hue());
         int yy = 198;
         for (var s : font.split(Component.literal(lib.info()), 274)) {
           g.centeredText(font, s, 158, yy, TEXT);
@@ -284,11 +323,19 @@ final class Grimoire extends Screen {
 
   void book(GuiGraphicsExtractor g, int x, int y) {
     tex(g, bookArt(), 0, 0, 316, 226);
-    label(g, "N O C T I S", 43, 13, PALE);
+    if (l.line() >= 0) {
+      String house = Bloodline.LINES[l.line()].name();
+      float k = Math.min(1f, 72f / font.width(house));
+      g.pose().pushMatrix();
+      g.pose().translate(39, 13 + (1 - k) * 4);
+      g.pose().scale(k, k);
+      label(g, house, 0, 0, PALE);
+      g.pose().popMatrix();
+    }
     center(
         g,
         NAME[f()] + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]),
-        145,
+        149,
         13,
         hue());
     label(g, "Renown " + l.xp(), 188, 13, TEXT);
@@ -310,12 +357,7 @@ final class Grimoire extends Screen {
       int cd = Math.max(0, (l.cooldown() - ticks + 19) / 20);
       label(g, ENERGY[f()] + "  " + l.energy(), 14, 196, hue());
       g.fill(14, 208, 92, 212, LINE);
-      g.fill(
-          14,
-          208,
-          14 + Math.min(78, 78 * l.energy() / l.cap()),
-          212,
-          hue());
+      g.fill(14, 208, 14 + Math.min(78, 78 * l.energy() / l.cap()), 212, hue());
       button(
           g,
           cd > 0 ? "Ready in " + cd + "s" : FORM[f()] + "  " + cost(),
@@ -334,8 +376,10 @@ final class Grimoire extends Screen {
     if (line >= 0) {
       String id = "book_" + Bloodline.LINES[line].id();
       var key = Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + id + ".png");
-      if (net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(key).isPresent())
-        return id;
+      if (net.minecraft.client.Minecraft.getInstance()
+          .getResourceManager()
+          .getResource(key)
+          .isPresent()) return id;
     }
     return "book" + f();
   }
@@ -403,9 +447,10 @@ final class Grimoire extends Screen {
       story =
           new String[] {
             "Pilgrim Key: obsidian, gold ingot, ender pearl and amethyst shard. Use at 5 renown.",
-            "Use the Pilgrim Key in the Nether with Blaze Powder in your offhand.",
-            "Use the key in the End with Chorus Fruit in your offhand.",
-            "Use your bound key in the Overworld at 20 renown. Use it in Gehena to return.",
+            "Perform the Rite of Cinders in the Nether. Attune the key with Vharn's Cinder Heart.",
+            "Perform the Rite of the Void in the End. Attune the key with Nyx's Void Eye.",
+            "At 20 renown, use the key on a Profane Obsidian frame. Leave a 2 x 3 opening. Stand in"
+                + " the gate for 3s.",
             "Natives guard three nations. Hunters receive Ichor for each native guard they defeat.",
             "At 50 renown, use an Eye of Ender on a Pact Altar. Hold the local gem in your"
                 + " offhand.",
@@ -458,11 +503,21 @@ final class Grimoire extends Screen {
       paragraph(g, GUIDE[clan], 201, yy + 6, 99, TEXT);
       center(g, "Seal: " + STATUS[l.blessing()], 250, 174, GOLD);
       if (clan == f() && l.line() >= 0)
-        center(g, Bloodline.LINES[l.line()].name(), 250, 162, Bloodline.LINES[l.line()].hue() | 0xff000000);
+        center(
+            g,
+            Bloodline.LINES[l.line()].name(),
+            250,
+            162,
+            Bloodline.LINES[l.line()].hue() | 0xff000000);
     }
   }
 
   void tree(GuiGraphicsExtractor g, int x, int y) {
+    if (f() == 1) {
+      String line = l.line() < 0 ? "vesper" : Bloodline.LINES[l.line()].id();
+      tex(g, "vista_" + line, 12, 51, 174, 136);
+      g.nextStratum();
+    }
     for (var a : nodes())
       if (a[0] >= 0)
         for (var b : nodes()) {
@@ -482,8 +537,13 @@ final class Grimoire extends Screen {
           lit ? PALE : learned(n) ? GOLD : ready(n) ? hue() : LINE,
           lit);
       if (!learned(n) && !ready(n) && !lit)
-        g.fill(a[1] - 8, a[2] - 8, a[1] + 9, a[2] + 9, 0x850d0817);
-      if (learned(n)) label(g, "+", a[1] + 7, a[2] + 5, GREEN);
+        g.fill(a[1] - 6, a[2] - 6, a[1] + 6, a[2] + 6, 0x850d0817);
+      if (learned(n)) {
+        int px = a[1] + 6, py = a[2] + 6;
+        g.fill(px - 1, py - 1, px + 4, py + 4, DARK);
+        g.fill(px, py + 1, px + 3, py + 2, GREEN);
+        g.fill(px + 1, py, px + 2, py + 3, GREEN);
+      }
     }
     int n = hover >= -1 ? hover : selected;
     String name = n < 0 ? Powers.NAMES[f()][0] : Noctis.title(f(), n);
@@ -534,10 +594,30 @@ final class Grimoire extends Screen {
     command("cast" + (1 + i));
   }
 
+  boolean rails() {
+    return !wheel && f() != 0 && left >= 51 * scale + 3;
+  }
+
+  boolean ready() {
+    return f() != 0 && ticks >= l.cooldown() && l.energy() >= cost();
+  }
+
+  void library(boolean web) {
+    minecraft.setScreen(web ? new WebScreen() : new ArtScreen(f()));
+  }
+
+  int local(double pos, int origin) {
+    return (int) Math.floor((pos - origin) / scale);
+  }
+
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
-    int x = (int) event.x() - left, y = (int) event.y() - top;
+    int x = local(event.x(), left), y = local(event.y(), top);
     if (event.button() != 0) {
       onClose();
+      return true;
+    }
+    if (rails() && (within(x, y, -44, 84, 40, 56) || within(x, y, 320, 84, 40, 56))) {
+      library(x < 0);
       return true;
     }
     int n = hot(x, y);
@@ -558,8 +638,10 @@ final class Grimoire extends Screen {
         confirm = false;
       }
     } else if (f() != 0 && within(x, y, 100, 196, 91, 16)) {
-      onClose();
-      command("form");
+      if (ready()) {
+        onClose();
+        command("form");
+      }
     } else if (f() != 0 && within(x, y, 196, 196, 109, 16)) command("wheel");
     else if (page == 0 || page == 3) {
       if (within(x, y, 18, 55, 162, 132)) clan = 1 + (y - 55) / 44;
@@ -583,6 +665,18 @@ final class Grimoire extends Screen {
   }
 
   public boolean keyPressed(KeyEvent e) {
+    if (!wheel && (e.key() == 262 || e.key() == 263)) {
+      do {
+        page = Math.floorMod(page + (e.key() == 262 ? 1 : -1), 5);
+      } while (f() == 0 && (page == 1 || page == 2));
+      selected = page == 2 ? 8 : 0;
+      confirm = false;
+      return true;
+    }
+    if (!wheel && f() != 0 && (NoctisClient.WEB.matches(e) || NoctisClient.LIBRARY.matches(e))) {
+      library(NoctisClient.WEB.matches(e));
+      return true;
+    }
     if (wheel && e.key() >= 49 && e.key() <= 53) {
       cast(e.key() - 49);
       return true;
@@ -593,8 +687,10 @@ final class Grimoire extends Screen {
       return true;
     }
     if (NoctisClient.FORM.matches(e)) {
-      onClose();
-      command("form");
+      if (ready()) {
+        onClose();
+        command("form");
+      }
       return true;
     }
     return super.keyPressed(e);
