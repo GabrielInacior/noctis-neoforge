@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:vein_crystal",
+    "noctis:vein_crystal",
+    "noctis:vein_crystal",
+    "noctis:vein_crystal"
+  ],
+  "result": {
+    "id": "noctis:vein_crystal_block",
+    "count": 1
+  }
+}

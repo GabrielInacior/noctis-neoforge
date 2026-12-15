@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_inlay",
+    "minecraft:white_wool",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:vesper_tent_roof",
+    "count": 6
+  }
+}

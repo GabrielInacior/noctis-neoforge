@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:bloodstone_ore",
+    "noctis:moonsteel_ore",
+    "noctis:sunstone_ore",
+    "noctis:silver_ore"
+  ]
+}

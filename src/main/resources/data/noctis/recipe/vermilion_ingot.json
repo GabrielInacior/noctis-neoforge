@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:cinnabar",
+    "noctis:cinnabar",
+    "noctis:cinnabar",
+    "noctis:cinnabar",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:vermilion_ingot",
+    "count": 1
+  }
+}

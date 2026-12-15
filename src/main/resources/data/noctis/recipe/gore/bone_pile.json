@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "noctis:bone_pile",
+    "count": 2
+  }
+}

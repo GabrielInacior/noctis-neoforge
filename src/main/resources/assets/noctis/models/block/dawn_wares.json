@@ -1,0 +1,205 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "binding": "noctis:block/dawn_hall_binding",
+    "parchment": "noctis:block/dawn_hall_parchment",
+    "trim": "noctis:block/dawn_court_metal",
+    "wood": "minecraft:block/stripped_oak_log",
+    "particle": "minecraft:block/stripped_oak_log"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        4,
+        4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parchment"
+        },
+        "east": {
+          "texture": "#parchment"
+        },
+        "south": {
+          "texture": "#parchment"
+        },
+        "west": {
+          "texture": "#parchment"
+        },
+        "up": {
+          "texture": "#parchment"
+        },
+        "down": {
+          "texture": "#parchment"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1,
+        2
+      ],
+      "to": [
+        8,
+        4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parchment"
+        },
+        "east": {
+          "texture": "#parchment"
+        },
+        "south": {
+          "texture": "#parchment"
+        },
+        "west": {
+          "texture": "#parchment"
+        },
+        "up": {
+          "texture": "#parchment"
+        },
+        "down": {
+          "texture": "#parchment"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        1,
+        2
+      ],
+      "to": [
+        12,
+        4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parchment"
+        },
+        "east": {
+          "texture": "#parchment"
+        },
+        "south": {
+          "texture": "#parchment"
+        },
+        "west": {
+          "texture": "#parchment"
+        },
+        "up": {
+          "texture": "#parchment"
+        },
+        "down": {
+          "texture": "#parchment"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        3
+      ],
+      "to": [
+        10,
+        6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding"
+        },
+        "east": {
+          "texture": "#binding"
+        },
+        "south": {
+          "texture": "#binding"
+        },
+        "west": {
+          "texture": "#binding"
+        },
+        "up": {
+          "texture": "#binding"
+        },
+        "down": {
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        1,
+        5
+      ],
+      "to": [
+        15,
+        7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    }
+  ]
+}

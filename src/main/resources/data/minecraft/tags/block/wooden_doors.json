@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_door",
+    "noctis:mournwood_door",
+    "noctis:bonewood_door",
+    "noctis:glasswillow_door",
+    "noctis:cinderwood_door",
+    "noctis:frostpine_door",
+    "noctis:dunecypress_door"
+  ]
+}

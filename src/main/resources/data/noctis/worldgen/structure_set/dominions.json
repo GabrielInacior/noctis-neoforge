@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:vesper_town",
+      "weight": 3
+    },
+    {
+      "structure": "noctis:frostfang_lodge",
+      "weight": 3
+    },
+    {
+      "structure": "noctis:dawn_bastion",
+      "weight": 3
+    },
+    {
+      "structure": "noctis:vesper_castle",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 83,
+    "separation": 38,
+    "salt": 51740001
+  }
+}

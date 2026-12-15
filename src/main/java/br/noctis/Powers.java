@@ -64,6 +64,11 @@ final class Powers {
 
   static void cast(ServerPlayer p, int i) {
     int f = get(p, "path"), t = get(p, "tree");
+    // Without a bloodline the blood has no school: no powers and no arts until an Oath is sworn.
+    if (f != 0 && Bloodline.line(p) < 0) {
+      Noctis.schoolless(p);
+      return;
+    }
     int lib = Arts.slot(p, i);
     if (lib >= 0 && f != 0 && !p.isSpectator() && p.isAlive()) {
       var art = Arts.ALL.get(lib);
@@ -79,7 +84,7 @@ final class Powers {
       gain(p, -price);
       data(p).putLong("lock", now(p) + 10);
       data(p).putLong("cast" + i, now(p) + Math.round(20 * Arts.cooldown(p, art) * Web.cooldown(p)));
-      Ledger.fx(p, i);
+      // Equipped arts already dispatch their own shape. Do not overlay the innate slot effect.
       say(p, "§6✦ " + art.name());
       return;
     }
@@ -176,6 +181,7 @@ final class Powers {
       }
       if (f == 1 && hits > 0) p.heal(Math.min(i == 0 ? 6 : 10, hits * (i == 0 ? 2 : 4)));
     }
+    SpellCue.pact(p,f,i==4?SpellCue.Style.CROWN:SpellCue.Style.SIGIL);
     say(p, "§6✦ " + NAMES[f][i]);
   }
 }

@@ -1,0 +1,24 @@
+{
+  "name": "noctis:towns/ashen_warcamp/ward_w",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:towns/ashen_warcamp/ward_tents_w",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:towns/ashen_warcamp/ward_camp_w",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

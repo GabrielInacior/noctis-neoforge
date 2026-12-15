@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "C#C",
+    "MLM",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:candle",
+    "#": "minecraft:iron_chain",
+    "M": "minecraft:iron_ingot",
+    "L": "noctis:lilin_lantern"
+  },
+  "result": {
+    "id": "noctis:lilin_grand_chandelier",
+    "count": 1
+  }
+}

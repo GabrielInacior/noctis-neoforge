@@ -6,7 +6,16 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "noctis:fang_hold",
+        "location": "noctis:wards/frost_square0",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:wards/frost_square1",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

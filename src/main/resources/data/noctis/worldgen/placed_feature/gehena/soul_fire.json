@@ -1,6 +1,9 @@
 {
-  "feature": "minecraft:patch_soul_fire",
+  "feature": "noctis:gehena/soul_fire",
   "placement": [
+    {
+      "type": "noctis:outside_structure"
+    },
     {
       "type": "minecraft:rarity_filter",
       "chance": 4
@@ -46,8 +49,7 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:soul_soil",
-              "minecraft:soul_sand"
+              "noctis:ash_sand"
             ],
             "offset": [
               0,

@@ -22,9 +22,9 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 10,
-    "separation": 5,
+    "type": "noctis:spread",
+    "spacing": 16,
+    "separation": 8,
     "salt": 824413,
     "exclusion_zone": {
       "other_set": "noctis:citadels",

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/dawn_wares",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "noctis:block/dawn_wares",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/dawn_wares",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/dawn_wares",
+      "y": 270
+    }
+  }
+}

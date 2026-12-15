@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/void_crystals",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },
@@ -31,11 +34,11 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:obsidian",
-              "minecraft:crying_obsidian",
-              "minecraft:blackstone",
+              "noctis:gloomglass",
+              "noctis:weeping_gloomglass",
+              "noctis:nightstone",
               "noctis:spirestone",
-              "minecraft:basalt"
+              "noctis:ashen_basalt"
             ],
             "offset": [
               0,

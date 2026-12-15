@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 2.0,
+  "group": "gehenite_ingot",
+  "ingredient": "noctis:raw_gehenite",
+  "result": {
+    "id": "noctis:gehenite_ingot"
+  }
+}

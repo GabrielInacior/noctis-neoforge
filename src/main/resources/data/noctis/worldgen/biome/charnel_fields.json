@@ -1,0 +1,190 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "noctis:ambient.gehena",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "noctis:music.gehena"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.01
+      },
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.008
+      },
+      {
+        "particle": {
+          "type": "minecraft:sculk_soul"
+        },
+        "probability": 0.0006
+      }
+    ],
+    "minecraft:visual/fog_color": "#6d5254",
+    "minecraft:visual/fog_end_distance": 112.0,
+    "minecraft:visual/fog_start_distance": 0.0,
+    "minecraft:visual/sky_color": "#3b2227",
+    "minecraft:visual/water_fog_color": "#42272c"
+  },
+  "carvers": [
+    "noctis:gehena/cavern",
+    "noctis:gehena/canyon"
+  ],
+  "downfall": 0.4,
+  "effects": {
+    "foliage_color": "#804c50",
+    "grass_color": "#74484b",
+    "water_color": "#68323c"
+  },
+  "features": [
+    [],
+    [
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/blood_pools"
+    ],
+    [
+      "noctis:gehena/bone_outcrop",
+      "noctis:gehena/flesh_mounds",
+      "noctis:gehena/pustule_mounds"
+    ],
+    [],
+    [
+      "noctis:gehena/ribcages",
+      "noctis:gehena/fallen_bones",
+      "noctis:gehena/floating_isles",
+      "noctis:gehena/blood_falls",
+      "noctis:gehena/bone_rib"
+    ],
+    [],
+    [
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:veil_silver_ore",
+      "noctis:gehena/bone_seams",
+      "noctis:gehena/flesh_seams",
+      "noctis:gehena/hemolite_ore",
+      "noctis:gehena/gehenite_ore"
+    ],
+    [],
+    [
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
+    ],
+    [
+      "noctis:gehena/charnel_flora",
+      "noctis:gehena/marrowlights",
+      "noctis:gehena/eyestalk_patches",
+      "noctis:gehena/gore_litter_heavy",
+      "noctis:gehena/bone_litter",
+      "noctis:gehena/skull_spikes_common",
+      "noctis:gehena/bone_spikes"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "minecraft:wolf",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 6
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "noctis:ivory_ghoul",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "noctis:thorn_stalker",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "noctis:charnel_crow",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 60
+      },
+      {
+        "type": "noctis:pit_butcher",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 35
+      },
+      {
+        "type": "minecraft:skeleton",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 35
+      },
+      {
+        "type": "minecraft:husk",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:spider",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:witch",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 2
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.9
+}

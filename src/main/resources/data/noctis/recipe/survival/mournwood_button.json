@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "noctis:mournwood_planks"
+  ],
+  "result": {
+    "id": "noctis:mournwood_button"
+  }
+}

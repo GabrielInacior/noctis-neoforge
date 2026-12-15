@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "noctis:bloodstone_ore",
-    "noctis:moonsteel_ore",
     "noctis:sunstone_ore",
     "noctis:gloom_bricks",
     "noctis:frost_tiles",
@@ -14,6 +13,14 @@
     "noctis:cinder_opal_ore",
     "noctis:runeforge",
     "noctis:hemolite_ore",
-    "noctis:umbral_quartz_ore"
+    "noctis:umbral_quartz_ore",
+    "noctis:abyssal_gold_ore",
+    "noctis:abyssal_diamond_ore",
+    "noctis:deepslate_bloodstone_ore",
+    "noctis:deepslate_sunstone_ore",
+    "noctis:iolite_ore",
+    "noctis:bloodstone_block",
+    "noctis:sunstone_block",
+    "noctis:vermilion_block"
   ]
 }

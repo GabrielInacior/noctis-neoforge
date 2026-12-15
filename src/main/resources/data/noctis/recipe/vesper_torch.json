@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_inlay",
+    "minecraft:torch",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:vesper_torch",
+    "count": 4
+  }
+}

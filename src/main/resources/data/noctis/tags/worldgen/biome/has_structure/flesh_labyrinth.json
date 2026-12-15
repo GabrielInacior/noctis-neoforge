@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "noctis:flesh_maw",
+      "required": false
+    },
+    {
+      "id": "noctis:vein_caverns",
+      "required": false
+    },
+    {
+      "id": "noctis:hollow_deeps",
+      "required": false
+    }
+  ]
+}

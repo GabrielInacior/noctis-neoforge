@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "noctis:block/cinderwood_planks"
+  }
+}

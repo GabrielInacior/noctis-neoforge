@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:old_growth_pine_taiga",
+  "spawners": {
+    "type": "noctis:packlord_werewolf",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

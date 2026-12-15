@@ -4,13 +4,13 @@
     "barrier": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:packed_ice"
+        "Name": "noctis:packed_sorrow_ice"
       }
     },
     "fluid": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:ice"
+        "Name": "noctis:sorrow_ice"
       }
     }
   }

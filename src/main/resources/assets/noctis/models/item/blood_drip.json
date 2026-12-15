@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "noctis:block/gore_blood_drip_0"
+  }
+}

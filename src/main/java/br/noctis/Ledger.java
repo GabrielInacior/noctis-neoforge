@@ -44,7 +44,7 @@ record Ledger(
   }
 
   static void register(RegisterPayloadHandlersEvent e) {
-    e.registrar("3").playToClient(TYPE, CODEC).playToClient(Web.Sync.TYPE, Web.Sync.CODEC).playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC);
+    e.registrar("4").playToClient(SpellCue.TYPE, SpellCue.CODEC).playToClient(TYPE, CODEC).playToClient(Web.Sync.TYPE, Web.Sync.CODEC).playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC).playToClient(Hall.Open.TYPE, Hall.Open.CODEC);
   }
 
   static void open(ServerPlayer p) {

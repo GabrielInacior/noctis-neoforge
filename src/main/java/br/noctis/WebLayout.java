@@ -21,6 +21,8 @@ final class WebLayout {
           case NOTABLE, BOON -> 16;
           case KEYSTONE -> 22;
           case ORIGIN -> 20;
+          case TALENT -> 16;
+          case ACTIVE, ART -> 26;
         };
     int limit = Math.max(1, (int) Math.floor(clearance[n.id()] * zoom) - 2);
     int size = Math.min(limit, (int) Math.round(base * Math.min(1.33, zoom)));

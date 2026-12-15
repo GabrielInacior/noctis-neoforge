@@ -18,13 +18,13 @@
           "entries": [
             {
               "data": {
-                "Name": "minecraft:blackstone"
+                "Name": "noctis:nightstone"
               },
               "weight": 5
             },
             {
               "data": {
-                "Name": "minecraft:basalt",
+                "Name": "noctis:ashen_basalt",
                 "Properties": {
                   "axis": "y"
                 }
@@ -33,7 +33,7 @@
             },
             {
               "data": {
-                "Name": "minecraft:gilded_blackstone"
+                "Name": "noctis:gilded_nightstone"
               },
               "weight": 1
             }

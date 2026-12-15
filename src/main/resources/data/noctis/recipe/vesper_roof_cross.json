@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_inlay",
+    "minecraft:gold_ingot",
+    "minecraft:iron_bars"
+  ],
+  "result": {
+    "id": "noctis:vesper_roof_cross",
+    "count": 2
+  }
+}

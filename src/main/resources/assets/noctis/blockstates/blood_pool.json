@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "noctis:block/blood_pool_0"
+      },
+      {
+        "model": "noctis:block/blood_pool_0",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/blood_pool_0",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/blood_pool_0",
+        "y": 270
+      },
+      {
+        "model": "noctis:block/blood_pool_1"
+      },
+      {
+        "model": "noctis:block/blood_pool_1",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/blood_pool_1",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/blood_pool_1",
+        "y": 270
+      }
+    ]
+  }
+}

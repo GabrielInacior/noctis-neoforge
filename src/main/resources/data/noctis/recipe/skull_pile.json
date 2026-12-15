@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:bone_mass",
+    "minecraft:skeleton_skull"
+  ],
+  "result": {
+    "id": "noctis:skull_pile",
+    "count": 2
+  }
+}

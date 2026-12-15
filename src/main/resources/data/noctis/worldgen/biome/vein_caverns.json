@@ -45,6 +45,7 @@
   "carvers": [
     "noctis:gehena/cavern",
     "noctis:gehena/grotto",
+    "noctis:gehena/cathedral",
     "noctis:gehena/canyon",
     "noctis:gehena/rift"
   ],
@@ -57,56 +58,49 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
+      "noctis:gehena/deep_lava_lake",
       "noctis:gehena/blood_lake"
     ],
     [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "noctis:gehena/vein_geode"
     ],
     [],
     [],
+    [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
       "noctis:royal_garnet_ore",
       "noctis:gehena/veinrock_seams",
-      "noctis:gehena/hemolite_ore_rich"
+      "noctis:gehena/hemolite_ore_rich",
+      "noctis:gehena/gehenite_ore"
     ],
     [
-      "noctis:gehena/dripstone_cluster",
-      "noctis:gehena/crimson_patch",
-      "noctis:gehena/wart_ceiling",
+      "noctis:gehena/lumen_caps_cave",
+      "noctis:gehena/flesh_pillars_rare",
+      "noctis:gehena/vein_floor_patch",
+      "noctis:gehena/flesh_ceiling",
       "noctis:gehena/blood_stalactites",
+      "noctis:gehena/blood_stalagmites",
       "noctis:gehena/vein_crystals",
       "noctis:gehena/vein_crystals_hanging",
       "noctis:gehena/blood_vine_ceiling",
-      "noctis:gehena/vein_floor_flora"
+      "noctis:gehena/vein_floor_flora",
+      "noctis:gehena/clotblooms_deep",
+      "noctis:gehena/cave_gore"
     ],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:gehena/red_mushrooms",
-      "noctis:gehena/huge_red_mushrooms",
       "noctis:gehena/heart_blooms"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -128,6 +122,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:vein_spinner",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 55
+      },
+      {
+        "type": "noctis:clot_golem",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 20
       },
       {
         "type": "minecraft:spider",

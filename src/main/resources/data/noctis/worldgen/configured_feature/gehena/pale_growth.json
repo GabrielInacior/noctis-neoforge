@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:pale_crystal",
+            "Properties": {
+              "facing": "up",
+              "waterlogged": "false"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:ghost_bloom"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:wisp_lily"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

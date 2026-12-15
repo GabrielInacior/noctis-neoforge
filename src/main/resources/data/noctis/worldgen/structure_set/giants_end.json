@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:void_cathedral",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:astral_observatory",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:end_ossuary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 48,
+    "separation": 24,
+    "salt": 50260004,
+    "exclusion_zone": {
+      "other_set": "noctis:nyx_sanctum",
+      "chunk_count": 5
+    }
+  }
+}

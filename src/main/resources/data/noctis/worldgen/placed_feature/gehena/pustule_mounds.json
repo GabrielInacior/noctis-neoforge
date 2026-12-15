@@ -1,0 +1,22 @@
+{
+  "feature": "noctis:gehena/pustule_mounds",
+  "placement": [
+    {
+      "type": "noctis:outside_structure"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 5
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

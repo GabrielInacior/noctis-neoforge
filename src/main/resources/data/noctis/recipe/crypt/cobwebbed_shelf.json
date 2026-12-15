@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:bookshelf",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:cobwebbed_shelf",
+    "count": 1
+  }
+}

@@ -6,7 +6,16 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "noctis:hunter_village",
+        "location": "noctis:wards/dawn_square0",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:wards/dawn_square1",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

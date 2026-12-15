@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:pact_upgrade_template",
+  "base": "noctis:initiate_strigoi_blade",
+  "addition": "noctis:bloodstone",
+  "result": {
+    "id": "noctis:strigoi_blade"
+  }
+}

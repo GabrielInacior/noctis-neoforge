@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "noctis:sunstone_ore"
+          "Name": "noctis:deepslate_sunstone_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

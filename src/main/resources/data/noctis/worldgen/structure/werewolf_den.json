@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#noctis:has_structure/werewolf_den",
+  "max_distance_from_center": {
+    "horizontal": 67,
+    "vertical": 84
+  },
+  "size": 3,
+  "spawn_overrides": {},
+  "start_pool": "noctis:werewolf_den",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "use_expansion_hack": false,
+  "start_height": {
+    "absolute": -53
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

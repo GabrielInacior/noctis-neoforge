@@ -37,7 +37,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "minecraft:chiseled_sandstone"
+            "Name": "noctis:dunesandstone_bricks"
           }
         }
       }

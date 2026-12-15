@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "noctis:silver_nugget"
+  ],
+  "result": {
+    "id": "noctis:silver_ingot",
+    "count": 1
+  }
+}

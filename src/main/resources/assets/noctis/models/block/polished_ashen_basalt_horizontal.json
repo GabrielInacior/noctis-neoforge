@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "noctis:block/polished_ashen_basalt_top",
+    "side": "noctis:block/polished_ashen_basalt"
+  }
+}

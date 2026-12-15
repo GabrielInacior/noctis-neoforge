@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/thornhide_brazier",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "noctis:block/thornhide_brazier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/thornhide_brazier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/thornhide_brazier",
+      "y": 270
+    }
+  }
+}

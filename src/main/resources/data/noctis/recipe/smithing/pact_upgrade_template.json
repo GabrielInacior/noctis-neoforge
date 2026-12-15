@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "#noctis:pact_minerals",
+    "D": "minecraft:diamond",
+    "C": "minecraft:cobbled_deepslate"
+  },
+  "pattern": [
+    "MDM",
+    "MCM",
+    "MMM"
+  ],
+  "result": {
+    "id": "noctis:pact_upgrade_template",
+    "count": 1
+  }
+}

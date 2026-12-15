@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#noctis:has_ore/bloodstone",
+  "features": "noctis:ore_bloodstone",
+  "step": "underground_ores"
+}

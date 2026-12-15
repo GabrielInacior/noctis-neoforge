@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:rime_snow",
+            "Properties": {
+              "layers": "1"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "noctis:rime_snow",
+            "Properties": {
+              "layers": "2"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:rime_snow",
+            "Properties": {
+              "layers": "3"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "bottom": "noctis:block/frostpine_door_bottom",
+    "top": "noctis:block/frostpine_door_top"
+  }
+}

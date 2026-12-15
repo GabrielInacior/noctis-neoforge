@@ -112,8 +112,12 @@ final class Codex {
             "runeforge",
             List.of(
                 e("Five Tiers", set + "_chestplate", "Initiate, Adept, Ascendant, Exalted and Eternal. Only your own clan's gear answers you: its blade restores energy on kills and a full set grants your clan's set bonus."),
-                e("Adept Gear", set + "_blade", "Clan mineral with an iron ingot or a stick. Mine " + metal.replace('_', ' ') + " in the Threshold with an iron pickaxe."),
-                e("Exalted", "gehenite_ingot", "Gehenite is alloyed from the three gems of Gehena. An Ascendant piece, two ingots and your clan's gem make it Exalted.", "noctis:royal_garnet", "noctis:veil_silver", "noctis:cinder_opal", "minecraft:netherite_scrap", "noctis:ichor", "noctis:gehenite_ingot"),
+                e("Initiate Gear", "initiate_" + set + "_chestplate", "Crafted at the table from iron and your pact's mineral: bloodstone, moonsteel or sunstone, mined in the Overworld (dark forests and swamps, mountains and taiga, plains and deserts)."),
+                e("Smithing Ladder", "pact_upgrade_template", "Every later tier is a smithing-table upgrade that keeps runes and enchantments: template, the previous piece and one material. Templates are found in chests and dropped by bosses, and can be copied like netherite templates."),
+                e("Adept", "pact_upgrade_template", "Pact Upgrade Template and your pact's mineral."),
+                e("Ascendant", "ascendant_upgrade_template", "Ascendant Template and a Vermilion Ingot: four cinnabar from the Nether and a gold ingot."),
+                e("Exalted", "exalted_upgrade_template", "Exalted Template and a Gehenite Ingot, smelted from raw gehenite deep in Gehena's abyssal slate."),
+                e("Eternal", "eternal_upgrade_template", "Eternal Template and a Primordial Core of the Hollow Seraph."),
                 e("The Runeforge", "runeforge", "Hold socketed gear, a rune in your offhand, and use the forge. Flint in the offhand pries the last rune loose. Sockets: 1, 1, 2, 2, 3 by tier. Signature weapons hold 3.", "minecraft:obsidian", "minecraft:obsidian", "minecraft:amethyst_block", "minecraft:smithing_table", "noctis:ichor", "noctis:runeforge"),
                 e("Blank Runes", "blank_rune", "Each rune is a Blank Rune and a reagent. Set gems glow on the item. The Rite of Inscription carves one at random.", "minecraft:smooth_stone", "minecraft:amethyst_shard", "noctis:ichor", "noctis:blank_rune"),
                 e("Rune Table", "rune_vitae", "Vitae: melon slice. Fang: flint, bone. Aegis: iron block. Gale: feather, sugar. Leech: Blood Vial, spider eye. Ember: blaze powder. Rime: packed ice. Thorn: cactus, berries. Umbra: ender pearl. Haste: sugar, redstone. Ward: obsidian, lapis. Fortune: emerald."))),
@@ -136,10 +140,17 @@ final class Codex {
                 e("Blood Level", "blood_vial", "Every kill feeds your Blood Level, up to 100. Tougher creatures teach more. Each level is one point for the Blood Web."),
                 e("The Blood Web", "primordial_core", "Press J. Take nodes that touch what you already own. Six spokes: Vitality, Might, Precision, Arcana, Guard and Shadow, each ending in a keystone that changes how you fight."))),
         new Chapter(
+            "Sacred Architecture",
+            "vesper_chalice",
+            List.of(
+                e("Lancets", "vesper_chalice", "Set fifteen matching panes in a flat window, three across and five high. The full scene appears as the last piece clicks into place."),
+                e("Rose Windows", "vesper_moon", "Nine matching panes in a square form a rose. Lay a single row or column for a continuous border. Separate scenes with stone mullions."),
+                e("Choir Stalls", "vesper_pew_middle", "Face the altar when laying out the choir. Use the pew to take a seat. Sneak to stand again."))),
+        new Chapter(
             "The Crimson Gate",
             "profane_obsidian",
             List.of(
-                e("Profane Obsidian", "profane_obsidian", "Obsidian fused with blood. Build an upright frame around an empty space at least 2 wide and 3 tall.", "minecraft:obsidian", "noctis:blood_vial", "noctis:blood_vial", "noctis:ichor", "noctis:profane_obsidian"),
+                e("Profane Obsidian", "profane_obsidian", "Combine obsidian, two blood vials and either ichor or hemolite. Build an upright frame around an empty space at least 2 wide and 3 tall.", "minecraft:obsidian", "noctis:blood_vial", "noctis:blood_vial", "noctis:ichor", "noctis:profane_obsidian"),
                 e("Opening the Gate", "pilgrim_key", "With the Pilgrim Key attuned by the Cinder Heart and the Void Eye, and 20 renown, use the key on the frame. Blood rises for six seconds and the gate opens. Stand in it for three seconds to cross."),
                 e("The Return", "blood_brazier", "Arriving in Gehena raises a gate beside you with two Blood Braziers. Walk back through it to return to where you left."))),
         new Chapter(
@@ -221,6 +232,10 @@ final class Codex {
         case BLINK -> "Blinks beside you.";
         case SHOOT -> "Looses arrows, some of them burning.";
         case BURST -> "Bursts into a cloud of rot when it dies.";
+        case SUMMON -> "Calls its kin to its side.";
+        case WARD -> "Heals and shields the creatures around it.";
+        case LASH -> "Drags you closer on a chain or a thread.";
+        case MIASMA -> "Fouls the air with a poison cloud.";
       } + " " + k.hp() / 2 + " hearts."));
     return list;
   }

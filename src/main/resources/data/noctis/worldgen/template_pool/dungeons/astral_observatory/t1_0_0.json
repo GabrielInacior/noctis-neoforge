@@ -1,0 +1,15 @@
+{
+  "name": "noctis:dungeons/astral_observatory/t1_0_0",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:dungeons/astral_observatory/t1_0_0",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

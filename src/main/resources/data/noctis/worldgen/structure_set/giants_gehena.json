@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:flesh_labyrinth",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:ivory_colossus",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:glacial_catacombs",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 51,
+    "separation": 26,
+    "salt": 50260005,
+    "exclusion_zone": {
+      "other_set": "noctis:gehena_cities",
+      "chunk_count": 10
+    }
+  }
+}

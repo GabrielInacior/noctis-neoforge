@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:add_table",
+  "table": "noctis:templates/exalted_template_25",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/nyx_sanctum"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/void_observatory"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/end_city_treasure"
+        }
+      ]
+    }
+  ]
+}

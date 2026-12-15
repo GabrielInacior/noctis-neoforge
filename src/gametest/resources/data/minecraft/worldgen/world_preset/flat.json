@@ -158,7 +158,7 @@
                   1.2
                 ],
                 "erosion": [
-                  -0.3,
+                  0.45,
                   1.0
                 ],
                 "weirdness": [
@@ -185,7 +185,7 @@
                   1.2
                 ],
                 "erosion": [
-                  -0.3,
+                  0.45,
                   1.0
                 ],
                 "weirdness": [
@@ -212,7 +212,7 @@
                   1.2
                 ],
                 "erosion": [
-                  -0.3,
+                  0.45,
                   1.0
                 ],
                 "weirdness": [
@@ -282,10 +282,10 @@
               "parameters": {
                 "temperature": [
                   -0.2,
-                  0.45
+                  0.15
                 ],
                 "humidity": [
-                  -0.25,
+                  -1.0,
                   0.3
                 ],
                 "continentalness": [
@@ -309,10 +309,10 @@
               "parameters": {
                 "temperature": [
                   -0.2,
-                  0.45
+                  0.15
                 ],
                 "humidity": [
-                  -0.25,
+                  -1.0,
                   0.3
                 ],
                 "continentalness": [
@@ -336,10 +336,10 @@
               "parameters": {
                 "temperature": [
                   -0.2,
-                  0.45
+                  0.15
                 ],
                 "humidity": [
-                  -0.25,
+                  -1.0,
                   0.3
                 ],
                 "continentalness": [
@@ -548,6 +548,87 @@
               }
             },
             {
+              "biome": "noctis:charnel_fields",
+              "parameters": {
+                "temperature": [
+                  0.15,
+                  0.45
+                ],
+                "humidity": [
+                  -0.25,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.3,
+                  0.45
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:charnel_fields",
+              "parameters": {
+                "temperature": [
+                  0.15,
+                  0.45
+                ],
+                "humidity": [
+                  -0.25,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.3,
+                  0.45
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:charnel_fields",
+              "parameters": {
+                "temperature": [
+                  0.15,
+                  0.45
+                ],
+                "humidity": [
+                  -0.25,
+                  0.3
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -0.3,
+                  0.45
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
               "biome": "noctis:ivory_wastes",
               "parameters": {
                 "temperature": [
@@ -1794,7 +1875,7 @@
               "parameters": {
                 "temperature": [
                   -0.2,
-                  1.0
+                  0.45
                 ],
                 "humidity": [
                   -1.0,
@@ -1823,12 +1904,72 @@
               "biome": "noctis:vein_caverns",
               "parameters": {
                 "temperature": [
-                  0.15,
+                  0.45,
                   1.0
                 ],
                 "humidity": [
                   -0.25,
                   0.3
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:flesh_maw",
+              "parameters": {
+                "temperature": [
+                  0.15,
+                  0.45
+                ],
+                "humidity": [
+                  -0.25,
+                  0.3
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:flesh_maw",
+              "parameters": {
+                "temperature": [
+                  0.45,
+                  1.0
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.25
                 ],
                 "continentalness": [
                   -1.2,
@@ -1940,6 +2081,19 @@
               }
             }
           ]
+        }
+      }
+    },
+    "noctis:hall": {
+      "type": "noctis:hall",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "noctis:hall",
+          "features": false,
+          "lakes": false,
+          "layers": [],
+          "structure_overrides": []
         }
       }
     }

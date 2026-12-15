@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:flesh_growth"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "noctis:eyestalk"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:clotbloom"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "noctis:rib_bones"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

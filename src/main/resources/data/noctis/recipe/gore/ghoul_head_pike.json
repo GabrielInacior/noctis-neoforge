@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:sharpened_stake",
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "noctis:grave_dust"
+  ],
+  "result": {
+    "id": "noctis:ghoul_head_pike",
+    "count": 1
+  }
+}

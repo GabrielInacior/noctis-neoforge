@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:ascendant_upgrade_template",
+  "base": "noctis:draugr_blade",
+  "addition": "noctis:vermilion_ingot",
+  "result": {
+    "id": "noctis:ascendant_draugr_blade"
+  }
+}

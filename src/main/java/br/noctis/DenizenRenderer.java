@@ -23,7 +23,10 @@ final class DenizenRenderer extends MobRenderer<Denizens.Denizen, DenizenRendere
   public void extractRenderState(Denizens.Denizen d, State state, float partial) {
     super.extractRenderState(d, state, partial);
     var f = Denizens.FACTIONS[d.faction()];
-    String rig = "npc_" + f.id() + "_" + Denizens.ROLES[d.role()];
+    String base = "npc_" + f.id() + "_" + Denizens.ROLES[d.role()];
+    int var = d.variant();
+    String rig = var > 0 ? base + "_" + var : base;
+    if (PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") == null) rig = base;
     if (PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") == null) rig = "npc_" + f.id();
     if (PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") == null)
       rig = PactModel.IDS[f.clan()] + "_guard" + Math.min(2, d.role() % 3);

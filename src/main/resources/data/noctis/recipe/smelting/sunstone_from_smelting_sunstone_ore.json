@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "sunstone",
+  "ingredient": "noctis:sunstone_ore",
+  "result": {
+    "id": "noctis:sunstone"
+  }
+}

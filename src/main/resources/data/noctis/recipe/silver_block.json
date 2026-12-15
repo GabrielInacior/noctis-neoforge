@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot"
+  ],
+  "result": {
+    "id": "noctis:silver_block",
+    "count": 1
+  }
+}

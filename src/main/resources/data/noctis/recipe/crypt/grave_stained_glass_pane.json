@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": "noctis:grave_stained_glass"
+  },
+  "result": {
+    "id": "noctis:grave_stained_glass_pane",
+    "count": 16
+  }
+}

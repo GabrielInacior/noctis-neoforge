@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:pact_upgrade_template",
+  "base": "noctis:initiate_thornhide_blade",
+  "addition": "noctis:moonsteel",
+  "result": {
+    "id": "noctis:thornhide_blade"
+  }
+}

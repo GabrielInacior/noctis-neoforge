@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:delta",
+  "feature": "noctis:gehena/fen_delta",
   "placement": [
     {
       "type": "minecraft:count_on_every_layer",

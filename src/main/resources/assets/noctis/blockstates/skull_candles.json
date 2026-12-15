@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/skull_candles"
+    },
+    "facing=east": {
+      "model": "noctis:block/skull_candles",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/skull_candles",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/skull_candles",
+      "y": 270
+    }
+  }
+}

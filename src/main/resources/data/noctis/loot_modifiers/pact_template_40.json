@@ -1,0 +1,123 @@
+{
+  "type": "neoforge:add_table",
+  "table": "noctis:templates/pact_template_40",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/arcanum_observatory"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/bloodmaw_camp"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dawn_chapel"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dawn_undercroft"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/draugr_barrow"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/frost_lair"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/frost_longhouse"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/gunwarden_armory"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/lantern_hospice"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/lilin_spire"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/moonhowl_den"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/nightblade_hideout"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/strigoi_crypt"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/thornhide_grove"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/velvet_caravan"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/vesper_crypt"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/vesper_manor"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/witchfinder_pyre"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/winter_moot"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:blood_cathedral"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:capela"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:circulo"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:ember_bastion"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:fang_hold"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:hunter_village"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:scarlet_belfry"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:vesper_city"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:winter_lodge"
+        }
+      ]
+    }
+  ]
+}

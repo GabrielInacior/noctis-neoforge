@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/frostpine_giant",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 5
     },
@@ -35,11 +38,10 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:snow_block",
-              "minecraft:grass_block",
+              "noctis:rime_snow_block",
               "noctis:rimeslate",
-              "minecraft:dirt",
-              "minecraft:podzol"
+              "noctis:packed_sorrow_ice",
+              "noctis:pale_loam"
             ],
             "offset": [
               0,

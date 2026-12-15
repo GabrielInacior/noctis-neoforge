@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "noctis:block/polished_ashen_basalt_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "noctis:block/polished_ashen_basalt"
+    },
+    "axis=z": {
+      "model": "noctis:block/polished_ashen_basalt_horizontal",
+      "x": 90
+    }
+  }
+}

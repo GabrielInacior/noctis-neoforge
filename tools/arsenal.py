@@ -488,14 +488,7 @@ for s in SETS_ALL:
             iron = 'iron_sword' if part == 'blade' else 'iron_' + part
             if tier == 0 and s not in CLANS:
                 recipe(id, [mineral, iron, REAGENT[s]])
-            if tier == 1 and s not in CLANS:
-                recipe(id, [no(lower), mineral, mineral, 'diamond'])
-            if tier == 2 and s not in CLANS:
-                recipe(id, [no(lower), no('ichor'), mineral, 'diamond', no(TROPHY[lead])])
-            if tier == 3:
-                recipe(id, [no(lower), no('gehenite_ingot'), no('gehenite_ingot'), no(ROYAL[lead])])
-            if tier == 4:
-                recipe(id, [no(lower), no('primordial_core'), no('eclipse_shard'), no('eclipse_shard')])
+            # Adept to Eternal are smithing-table upgrades written by tools/ores.py (recipe/smithing/).
 for clan in CLANS:
     id, title = SIGNATURE[clan]
     item(id, title, id, True, 3)

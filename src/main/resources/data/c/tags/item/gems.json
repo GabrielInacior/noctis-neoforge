@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:gems/bloodstone",
+    "#c:gems/sunstone",
+    "#c:gems/cinnabar",
+    "#c:gems/iolite"
+  ]
+}

@@ -1,0 +1,1554 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "0"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "0"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "1"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "1"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "2"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "2"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "3"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "3"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "4"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "4"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "5"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "5"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "6"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "6"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "7"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "7"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "8"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "8"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "9"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "9"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "10"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_10",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "10"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "11"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_11",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "11"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "12"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_12",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "12"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "13"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_13",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "13"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "14"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_14",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "14"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "15"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_15",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "15"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "16"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_16",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "16"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_16",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "17"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_17",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "17"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_17",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "18"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_18",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "18"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_18",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "19"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_19",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "19"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_19",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "20"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_20",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "20"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_20",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "21"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_21",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "21"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_21",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "22"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_22",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "22"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_22",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "23"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_23",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "23"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_23",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "24"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_24",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "24"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_24",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "25"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_25",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "25"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_25",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "26"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_26",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "26"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_26",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "27"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_27",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "27"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_27",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "28"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_28",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "28"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_28",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "29"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_29",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "29"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_29",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "30"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              },
+              {
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_30",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "part": "30"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "noctis:block/dawn_sun_30",
+        "y": 90
+      }
+    }
+  ]
+}

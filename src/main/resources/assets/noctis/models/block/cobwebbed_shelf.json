@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "front": "noctis:block/crypt_shelf_front",
+    "side": "noctis:block/crypt_wood",
+    "web": "minecraft:block/cobweb",
+    "particle": "noctis:block/crypt_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        -0.01
+      ],
+      "to": [
+        8,
+        16,
+        -0.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#web",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.01,
+        0,
+        0
+      ],
+      "to": [
+        -0.01,
+        10,
+        10
+      ],
+      "faces": {
+        "west": {
+          "texture": "#web",
+          "uv": [
+            6,
+            6,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

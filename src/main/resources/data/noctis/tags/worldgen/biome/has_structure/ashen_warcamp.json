@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "noctis:glacier_of_sorrow",
+      "required": false
+    },
+    {
+      "id": "noctis:frozen_catacombs",
+      "required": false
+    },
+    {
+      "id": "noctis:charnel_fields",
+      "required": false
+    }
+  ]
+}

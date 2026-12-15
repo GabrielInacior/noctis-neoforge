@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:bone_block",
+    "minecraft:candle",
+    "minecraft:candle"
+  ],
+  "result": {
+    "id": "noctis:skull_candles",
+    "count": 1
+  }
+}

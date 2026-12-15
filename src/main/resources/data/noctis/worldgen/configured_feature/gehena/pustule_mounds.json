@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "noctis:gore_sod",
+        "noctis:flesh_block",
+        "noctis:veined_flesh"
+      ]
+    },
+    "state": {
+      "Name": "noctis:pustule_block"
+    }
+  }
+}

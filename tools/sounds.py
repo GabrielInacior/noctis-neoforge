@@ -1078,6 +1078,283 @@ def music(v):
     st *= env(L, [(0, 0), (6, 1), (L - 10, 1), (L, 0)])[:, None]
     return st
 
+
+# ================================================================ creatures, the Hall of Oaths and the interface
+# Six voices cover every Gehena and Overworld creature: beast growl, undead moan, bone rattle,
+# vampire hiss, ghost wail and bat screech. Each has an ambient call, a hurt cry and a death.
+
+def _vb(f0, d, vowel, **k):
+    return voice(f0, d, vowel, **k)
+
+
+def growl_amb(v):
+    d = [1.1, 1.4][v % 2]; t = tt(d)
+    f0 = np.interp(t, [0, d * .5, d], [62 + 9 * v, 78, 52])
+    g = growl(f0, d, [(0, 'o'), (d * .5, 'a'), (d, 'u')], rough=.8) * env(d, [(0, 0), (.2, 1), (d - .35, .7), (d, 0)])
+    return reverb(lp(g, 3600), .5, .12, .3)
+
+
+def growl_hurt(v):
+    d = .5; t = tt(d)
+    f0 = np.interp(t, [0, .08, d], [130 + 12 * v, 210, 90])
+    g = shape(growl(f0, d, [(0, 'a'), (d, 'o')], rough=.6), 2.5) * env(d, [(0, 0), (.015, 1), (.2, .7), (d, 0)], 1.4)
+    return lp(g, 4800)
+
+
+def growl_death(v):
+    d = 1.5; t = tt(d)
+    f0 = np.interp(t, [0, .25, 1.0, d], [150, 175, 80, 34])
+    g = growl(f0, d, [(0, 'a'), (.6, 'aw'), (d, 'u')], rough=.9)
+    g = vfilt(g, np.interp(t, [0, d], [4500, 500]), 'low', block=512) * env(d, [(0, 0), (.04, 1), (1.1, .5), (d, 0)])
+    return reverb(g, .7, .15, .3)
+
+
+def moan_amb(v):
+    d = [1.6, 2.0][v % 2]; t = tt(d)
+    f0 = np.interp(t, [0, d * .6, d], [96 + 8 * v, 118, 84])
+    m = _vb(f0, d, [(0, 'u'), (d * .5, 'o'), (d, 'u')], vib=.03, vrate=3.5, jitter=.03, breath=.55, shift=.85, sub=.3, rough=.25) * env(d, [(0, 0), (.4, 1), (d - .5, .8), (d, 0)])
+    return reverb(lp(m, 2600), .8, .15, .3)
+
+
+def moan_hurt(v):
+    d = .6; t = tt(d)
+    m = _vb(np.interp(t, [0, .1, d], [125, 170, 100]), d, [(0, 'a'), (d, 'o')], vib=.04, jitter=.04, breath=.4, shift=.9, rough=.3) * env(d, [(0, 0), (.02, 1), (.25, .6), (d, 0)])
+    return lp(m, 3000)
+
+
+def moan_death(v):
+    d = 1.8; t = tt(d)
+    m = _vb(np.interp(t, [0, .5, d], [120, 96, 50]), d, [(0, 'a'), (.9, 'o'), (d, 'u')], vib=.04, jitter=.04, breath=.6, shift=.85, sub=.3) * env(d, [(0, 0), (.1, 1), (1.2, .5), (d, 0)])
+    gurgle = zeros(d); [place(gurgle, nz(bubble(rng.uniform(150, 320), rng.uniform(.04, .09))), rng.uniform(.5, 1.6), .5) for _ in range(5)]
+    return reverb(mix(d, (lp(m, 2600), .8), (gurgle, .5)), 1.0, .2, .3)
+
+
+def rattle_amb(v):
+    d = 1.0 + .3 * (v % 2)
+    return lp(mix(d, (bone_cracks(d, 6 + v, .05, d - .2, 1.0), .8), (lp(noise(d), 500) * env(d, [(0, 0), (.3, .12), (d, 0)]), .3)), 6000)
+
+
+def rattle_hurt(v):
+    d = .45
+    x = bone_cracks(d, 5, .01, .3, .6)
+    hit = zeros(d); place(hit, nz(crack(.03, 2200)), .0, 1); place(hit, nz(thump(160, 70, .15, .05)), .0, .5)
+    return mix(d, (x, .9), (hit, .8))
+
+
+def rattle_death(v):
+    d = 1.3
+    x = bone_cracks(d, 22, .02, 1.1, .5)
+    low = zeros(d); place(low, nz(thump(110, 40, .6, .22)), .02, .8)
+    return reverb(mix(d, (x, .9), (low, .6)), .8, .2, .4)
+
+
+def hiss_amb(v):
+    d = [1.2, 1.6][v % 2]; t = tt(d)
+    h = (bp(noise(d), 5200, 1.4) + .6 * formant(noise(d), 'a', 1.15)) * env(d, [(0, 0), (.4, 1), (d - .4, .6), (d, 0)])
+    h *= 1 + .25 * np.sin(2 * np.pi * (6 + 2 * v) * t)
+    return reverb(h, .6, .15, .5)
+
+
+def hiss_hurt(v):
+    d = .5; t = tt(d)
+    sc = _vb(np.interp(t, [0, .06, d], [300, 520, 260]), d, 'e', vib=.02, jitter=.03, breath=.6, shift=1.15, rough=.5)
+    h = (sc + .6 * bp(noise(d), 6000, 1.2)) * env(d, [(0, 0), (.015, 1), (.2, .6), (d, 0)])
+    return lp(h, 7000)
+
+
+def hiss_death(v):
+    d = 1.5; t = tt(d)
+    sc = _vb(np.interp(t, [0, .3, d], [320, 420, 160]), d, [(0, 'e'), (.8, 'a'), (d, 'o')], vib=.03, jitter=.04, breath=.7, shift=1.1, rough=.5)
+    h = (sc + .8 * vfilt(noise(d), np.interp(t, [0, d], [6500, 2000]), 'band', 1.2)) * env(d, [(0, 0), (.05, 1), (1.0, .5), (d, 0)])
+    return reverb(lp(h, 6500), .8, .2, .5)
+
+
+def wail_amb(v):
+    d = [2.0, 2.6][v % 2]; t = tt(d)
+    f0 = np.interp(t, [0, d * .5, d], [330 + 20 * v, 392, 310])
+    w = _vb(f0, d, [(0, 'u'), (d * .5, 'o'), (d, 'u')], vib=.025, vrate=4.5, breath=.3, shift=1.1) * env(d, [(0, 0), (.6, 1), (d - .7, .7), (d, 0)])
+    return reverb(lp(w, 3200), 2.2, .45, .4)
+
+
+def wail_hurt(v):
+    d = .8; t = tt(d)
+    w = _vb(np.interp(t, [0, .15, d], [380, 620, 340]), d, [(0, 'a'), (d, 'o')], vib=.03, breath=.4, shift=1.12) * env(d, [(0, 0), (.03, 1), (.4, .6), (d, 0)])
+    return reverb(lp(w, 4200), 1.4, .4, .4)
+
+
+def wail_death(v):
+    d = 2.4; t = tt(d)
+    w = _vb(np.interp(t, [0, .4, d], [420, 560, 180]), d, [(0, 'a'), (1.0, 'o'), (d, 'u')], vib=.03, vrate=4.5, breath=.4, shift=1.1) * env(d, [(0, 0), (.1, 1), (1.5, .6), (d, 0)])
+    return reverb(lp(w, 3600), 3.0, .55, .4)
+
+
+def screech_chirp(f0, f1, d):
+    t = tt(d)
+    f = np.interp(t, [0, d], [f0, f1])
+    x = glottal(f, d, 9000, .7) * env(d, [(0, 0), (.004, 1), (d * .6, .6), (d, 0)])
+    return hp(x, 1200)
+
+
+def screech_amb(v):
+    d = 1.0; out = zeros(d); tk = .05
+    while tk < d - .2:
+        place(out, nz(screech_chirp(rng.uniform(2200, 3000), rng.uniform(3600, 5200), rng.uniform(.05, .09))), tk, rng.uniform(.5, 1))
+        tk += rng.uniform(.12, .25)
+    return out
+
+
+def screech_hurt(v):
+    d = .3
+    return nz(screech_chirp(2400 + 200 * v, 4200, d)) * env(d, [(0, 0), (.01, 1), (d - .02, 0), (d, 0)])
+
+
+def screech_death(v):
+    d = 1.0; t = tt(d)
+    x = fit(screech_chirp(4600, 900, 0.8), d) * env(d, [(0, 0), (.01, 1), (.7, .4), (d, 0)])
+    return reverb(x, .8, .2, .6)
+
+
+def hall_enter(v):
+    d = 3.6
+    ch = lp(choir([hz(n) for n in ['D3', 'A3', 'D4', 'F4']], d, [(0, 'o'), (2.0, 'a')], per=2, att=1.6, rel=1.4), 3200) * env(d, [(0, 0), (1.5, 1), (d, 0)], 1.4)
+    out = zeros(d); place(out, nz(bell(hz('D5'), 3.0, 3.0)), .35, .5); place(out, nz(bell(hz('A4'), 3.0, 3.0)), .9, .3)
+    sw = lp(noise(d), 1800) * env(d, [(0, 0), (1.2, .4), (2.2, 0), (d, 0)], 1.5)
+    return reverb(mix(d, (ch, .7), (out, .6), (sw, .25)), 3.2, .5, .35)
+
+
+def hall_swear(v):
+    d = 3.4
+    out = zeros(d); place(out, nz(bell(hz('D4'), 3.4, 3.2)), 0, .9); place(out, nz(bell(hz('A4'), 3.0, 2.8)), .12, .5)
+    place(out, nz(thump(70, 28, .8, .3)), 0, .9)
+    ch = lp(choir([hz(n) for n in ['D3', 'F#3', 'A3', 'D4']], d, 'a', per=2, att=.12, rel=1.4), 3400) * env(d, [(0, 0), (.15, 1), (d, 0)], 1.2)
+    return reverb(mix(d, (out, .9), (ch, .6)), 3.0, .5, .4)
+
+
+def hall_altar(v):
+    d = 1.5; t = tt(d)
+    hum = sum(a * np.sin(phase(hz(n) * (1 + .001 * drift(d, 2)), d)) for n, a in [('D2', 1), ('A2', .6), ('D3', .4)]) * env(d, [(0, 0), (.3, 1), (d - .5, .7), (d, 0)])
+    out = zeros(d); place(out, nz(chime(hz('D5'), 1.2, .9)), .05, .5)
+    return reverb(mix(d, (hum, .5), (out, .6)), 1.6, .3, .4)
+
+
+def hall_return(v):
+    d = 1.9; t = tt(d)
+    sw = vfilt(noise(d), np.interp(t, [0, d], [300, 3600]), 'low', block=512) * env(d, [(0, 0), (1.4, 1), (1.5, .2), (d, 0)], 2)
+    out = zeros(d); place(out, nz(thump(95, 40, .5, .18)), 1.45, .8); place(out, nz(chime(hz('A5'), .6, .4)), 1.46, .4)
+    return reverb(mix(d, (sw, .5), (out, .8)), 1.4, .3, .4)
+
+
+def ui_take(v):
+    d = .7
+    out = zeros(d); place(out, nz(chime(hz('A5'), .6, .5)), 0, .8); place(out, nz(chime(hz('E6'), .45, .3)), .07, .45); place(out, nz(thump(180, 80, .12, .04)), 0, .4)
+    return out
+
+
+def ui_equip(v):
+    d = .45
+    out = zeros(d); place(out, nz(click(3200, .003, .4)), 0, .8); place(out, nz(metal(1700, .25, .15)), .01, .5); place(out, nz(chime(hz('C6'), .3, .2)), .06, .3)
+    return out
+
+
+def ui_refuse(v):
+    d = .4; t = tt(d)
+    buzz = sum(np.sin(phase(f, d)) for f in (96, 97.5, 192)) * env(d, [(0, 0), (.01, 1), (.25, .6), (d, 0)])
+    out = zeros(d); place(out, nz(thump(130, 55, .2, .06)), 0, .9)
+    return mix(d, (buzz, .5), (out, .9))
+
+
+
+# ---- the voices of people: three faction voices for the townsfolk (ambient murmur, hurt, death,
+# a yes and a no) and three for the clan guards (a bark, a hurt shout, a death groan).
+NPC = {  # name: (f0, vowels, rough, breath, shift, vib)
+    'vampire': (118, ('o', 'e'), .08, .45, .96, .018),
+    'wolf': (78, ('a', 'o'), .6, .3, .8, .025),
+    'hunter': (104, ('a', 'e'), .12, .12, 1.0, .01),
+}
+
+
+def _npc(kind, f0m, d, vowels, rough_k=1.0, breath_k=1.0):
+    f0, vw, rough, breath, shift, vib = NPC[kind]
+    t = tt(d)
+    return _vb(np.interp(t, [0, d * .35, d], [f0 * f0m, f0 * f0m * 1.12, f0 * f0m * .88]), d, vowels, vib=vib, jitter=.02, breath=breath * breath_k, shift=shift,
+               rough=rough * rough_k, rough_rate=26, sub=.2 if kind == 'wolf' else 0)
+
+
+def npc_amb(kind):
+    def f(v):
+        d = [.9, 1.2][v % 2]
+        x = _npc(kind, 1 + .06 * v, d, [(0, NPC[kind][1][0]), (d * .5, NPC[kind][1][1]), (d, 'u')], .6, .8) * env(d, [(0, 0), (.15, 1), (d * .6, .6), (d * .8, .9), (d, 0)])
+        return reverb(lp(x, 3800), .5, .1, .3)
+    return f
+
+
+def npc_hurt(kind):
+    def f(v):
+        d = .45
+        x = shape(_npc(kind, 1.3 + .05 * v, d, [(0, 'a'), (d, 'o')], 1.2, .8), 2) * env(d, [(0, 0), (.015, 1), (.2, .55), (d, 0)])
+        return lp(x, 4600)
+    return f
+
+
+def npc_death(kind):
+    def f(v):
+        d = 1.3; t = tt(d)
+        x = _npc(kind, .9, d, [(0, 'a'), (.6, 'o'), (d, 'u')], 1.3, 1.2)
+        x = vfilt(x, np.interp(t, [0, d], [4200, 600]), 'low', block=512) * env(d, [(0, 0), (.04, 1), (.8, .5), (d, 0)])
+        return reverb(x, .7, .15, .3)
+    return f
+
+
+def npc_yes(kind):
+    def f(v):
+        d = .55; t = tt(d)
+        a = _npc(kind, 1.0 + .03 * v, .22, 'a', .5, .8) * env(.22, [(0, 0), (.02, 1), (.2, 0)])
+        b = _npc(kind, 1.18 + .03 * v, .26, 'e', .5, .8) * env(.26, [(0, 0), (.02, 1), (.22, 0)])
+        out = zeros(d); place(out, a, 0, 1); place(out, b, .2, 1)
+        return lp(out, 4200)
+    return f
+
+
+def npc_no(kind):
+    def f(v):
+        d = .6
+        a = _npc(kind, .94 + .02 * v, .24, 'u', .8, 1.0) * env(.24, [(0, 0), (.02, 1), (.22, 0)])
+        b = _npc(kind, .82 + .02 * v, .3, 'o', .8, 1.0) * env(.3, [(0, 0), (.02, 1), (.26, 0)])
+        out = zeros(d); place(out, a, 0, 1); place(out, b, .26, 1)
+        return lp(out, 3600)
+    return f
+
+
+def guard_amb(kind):
+    def f(v):
+        d = [.7, .9][v % 2]
+        x = _npc(kind, 1.0 + .05 * v, d, [(0, 'a'), (d, 'o')], 1.5, .5) * env(d, [(0, 0), (.04, 1), (d * .6, .6), (d, 0)])
+        if kind == 'hunter':
+            x = x + .5 * fit(nz(metal(900, .2, .12)), d) * env(d, [(0, 0), (.02, 1), (.2, 0), (d, 0)])
+        return reverb(lp(x, 4200), .5, .12, .3)
+    return f
+
+
+def guard_hurt(kind):
+    def f(v):
+        d = .5
+        x = shape(_npc(kind, 1.45 + .05 * v, d, [(0, 'a'), (d, 'o')], 1.6, .7), 2.2) * env(d, [(0, 0), (.012, 1), (.2, .6), (d, 0)])
+        return lp(x, 5000)
+    return f
+
+
+def guard_death(kind):
+    def f(v):
+        d = 1.4; t = tt(d)
+        x = _npc(kind, 1.0, d, [(0, 'a'), (.5, 'o'), (d, 'u')], 1.6, 1.0)
+        x = vfilt(x, np.interp(t, [0, d], [4600, 500]), 'low', block=512) * env(d, [(0, 0), (.03, 1), (.9, .5), (d, 0)])
+        if kind == 'hunter':
+            fall = zeros(d); place(fall, nz(metal(300, .5, .2)), .7, .7); place(fall, nz(thump(100, 45, .4, .15)), .75, .7)
+            x = x + .7 * fall
+        return reverb(x, .8, .18, .3)
+    return f
+
+
 # ================================================================ table
 
 
@@ -1100,6 +1377,38 @@ SOUNDS = {
     'ambient.gehena': (amb_gehena, 1, 'ambient'), 'ambient.blood_sea': (amb_blood_sea, 1, 'ambient'),
     'ambient.frost': (amb_frost, 1, 'ambient'), 'ambient.ember': (amb_ember, 1, 'ambient'), 'ambient.caverns': (amb_caverns, 1, 'ambient'),
     'music.gehena': (music, 2, 'music'),
+    'fiend.growl.ambient': (growl_amb, 2, 'shot'), 'fiend.growl.hurt': (growl_hurt, 3, 'shot'), 'fiend.growl.death': (growl_death, 2, 'shot'),
+    'fiend.moan.ambient': (moan_amb, 2, 'shot'), 'fiend.moan.hurt': (moan_hurt, 3, 'shot'), 'fiend.moan.death': (moan_death, 2, 'shot'),
+    'fiend.rattle.ambient': (rattle_amb, 3, 'shot'), 'fiend.rattle.hurt': (rattle_hurt, 3, 'shot'), 'fiend.rattle.death': (rattle_death, 2, 'shot'),
+    'fiend.hiss.ambient': (hiss_amb, 2, 'shot'), 'fiend.hiss.hurt': (hiss_hurt, 3, 'shot'), 'fiend.hiss.death': (hiss_death, 2, 'shot'),
+    'fiend.wail.ambient': (wail_amb, 2, 'shot'), 'fiend.wail.hurt': (wail_hurt, 2, 'shot'), 'fiend.wail.death': (wail_death, 1, 'shot'),
+    'fiend.screech.ambient': (screech_amb, 3, 'shot'), 'fiend.screech.hurt': (screech_hurt, 3, 'shot'), 'fiend.screech.death': (screech_death, 2, 'shot'),
+    'hall.enter': (hall_enter, 1, 'shot'), 'hall.swear': (hall_swear, 1, 'shot'), 'hall.altar': (hall_altar, 2, 'shot'), 'hall.return': (hall_return, 1, 'shot'),
+    'ui.web_take': (ui_take, 2, 'shot'), 'ui.art_equip': (ui_equip, 2, 'shot'), 'ui.refuse': (ui_refuse, 2, 'shot'),
+    'npc.vampire.ambient': (npc_amb('vampire'), 2, 'shot'),
+    'npc.vampire.hurt': (npc_hurt('vampire'), 2, 'shot'),
+    'npc.vampire.death': (npc_death('vampire'), 1, 'shot'),
+    'npc.vampire.yes': (npc_yes('vampire'), 2, 'shot'),
+    'npc.vampire.no': (npc_no('vampire'), 2, 'shot'),
+    'guard.vampire.ambient': (guard_amb('vampire'), 2, 'shot'),
+    'guard.vampire.hurt': (guard_hurt('vampire'), 3, 'shot'),
+    'guard.vampire.death': (guard_death('vampire'), 2, 'shot'),
+    'npc.wolf.ambient': (npc_amb('wolf'), 2, 'shot'),
+    'npc.wolf.hurt': (npc_hurt('wolf'), 2, 'shot'),
+    'npc.wolf.death': (npc_death('wolf'), 1, 'shot'),
+    'npc.wolf.yes': (npc_yes('wolf'), 2, 'shot'),
+    'npc.wolf.no': (npc_no('wolf'), 2, 'shot'),
+    'guard.wolf.ambient': (guard_amb('wolf'), 2, 'shot'),
+    'guard.wolf.hurt': (guard_hurt('wolf'), 3, 'shot'),
+    'guard.wolf.death': (guard_death('wolf'), 2, 'shot'),
+    'npc.hunter.ambient': (npc_amb('hunter'), 2, 'shot'),
+    'npc.hunter.hurt': (npc_hurt('hunter'), 2, 'shot'),
+    'npc.hunter.death': (npc_death('hunter'), 1, 'shot'),
+    'npc.hunter.yes': (npc_yes('hunter'), 2, 'shot'),
+    'npc.hunter.no': (npc_no('hunter'), 2, 'shot'),
+    'guard.hunter.ambient': (guard_amb('hunter'), 2, 'shot'),
+    'guard.hunter.hurt': (guard_hurt('hunter'), 3, 'shot'),
+    'guard.hunter.death': (guard_death('hunter'), 2, 'shot'),
 }
 
 SUBTITLES = {
@@ -1117,8 +1426,40 @@ SUBTITLES = {
     'basin.fill': 'Basin fills', 'level.up': 'Renown rises',
     'ambient.gehena': 'Gehena groans', 'ambient.blood_sea': 'Blood sea churns', 'ambient.frost': 'Icy wind howls',
     'ambient.ember': 'Embers crackle', 'ambient.caverns': 'Water drips', 'music.gehena': 'Music plays',
+    'fiend.growl.ambient': 'Beast growls', 'fiend.growl.hurt': 'Beast snarls', 'fiend.growl.death': 'Beast dies',
+    'fiend.moan.ambient': 'Corpse moans', 'fiend.moan.hurt': 'Corpse groans', 'fiend.moan.death': 'Corpse collapses',
+    'fiend.rattle.ambient': 'Bones rattle', 'fiend.rattle.hurt': 'Bones crack', 'fiend.rattle.death': 'Skeleton collapses',
+    'fiend.hiss.ambient': 'Vampire hisses', 'fiend.hiss.hurt': 'Vampire shrieks', 'fiend.hiss.death': 'Vampire dies',
+    'fiend.wail.ambient': 'Spirit wails', 'fiend.wail.hurt': 'Spirit cries', 'fiend.wail.death': 'Spirit fades',
+    'fiend.screech.ambient': 'Bat screeches', 'fiend.screech.hurt': 'Bat shrieks', 'fiend.screech.death': 'Bat dies',
+    'hall.enter': 'Hall of Oaths opens', 'hall.swear': 'Oath is sworn', 'hall.altar': 'Altar hums', 'hall.return': 'Stone carries you back',
+    'ui.web_take': 'Node taken', 'ui.art_equip': 'Art equipped', 'ui.refuse': 'Refused',
+    'npc.vampire.ambient': 'Vampire murmurs',
+    'npc.vampire.hurt': 'Vampire grunts',
+    'npc.vampire.death': 'Vampire falls',
+    'npc.vampire.yes': 'Vampire agrees',
+    'npc.vampire.no': 'Vampire refuses',
+    'guard.vampire.ambient': 'Vampire guard barks',
+    'guard.vampire.hurt': 'Vampire guard shouts',
+    'guard.vampire.death': 'Vampire guard falls',
+    'npc.wolf.ambient': 'Werewolf murmurs',
+    'npc.wolf.hurt': 'Werewolf grunts',
+    'npc.wolf.death': 'Werewolf falls',
+    'npc.wolf.yes': 'Werewolf agrees',
+    'npc.wolf.no': 'Werewolf refuses',
+    'guard.wolf.ambient': 'Werewolf guard barks',
+    'guard.wolf.hurt': 'Werewolf guard shouts',
+    'guard.wolf.death': 'Werewolf guard falls',
+    'npc.hunter.ambient': 'Hunter murmurs',
+    'npc.hunter.hurt': 'Hunter grunts',
+    'npc.hunter.death': 'Hunter falls',
+    'npc.hunter.yes': 'Hunter agrees',
+    'npc.hunter.no': 'Hunter refuses',
+    'guard.hunter.ambient': 'Hunter guard barks',
+    'guard.hunter.hurt': 'Hunter guard shouts',
+    'guard.hunter.death': 'Hunter guard falls',
 }
-NO_SUBTITLE = {'music', 'ambient'}  # looping beds would pin a subtitle on screen forever
+NO_SUBTITLE = {'music', 'ambient', 'ui'}  # looping beds would pin a subtitle on screen forever
 
 # ---------------------------------------------------------------- mastering and output
 

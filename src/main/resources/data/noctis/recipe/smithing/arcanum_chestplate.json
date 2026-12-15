@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:pact_upgrade_template",
+  "base": "noctis:initiate_arcanum_chestplate",
+  "addition": "noctis:sunstone",
+  "result": {
+    "id": "noctis:arcanum_chestplate"
+  }
+}

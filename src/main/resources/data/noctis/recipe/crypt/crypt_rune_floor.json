@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:polished_blackstone",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:crypt_rune_floor",
+    "count": 1
+  }
+}

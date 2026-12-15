@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#noctis:has_ore/moonsteel",
+  "features": "noctis:ore_moonsteel",
+  "step": "underground_ores"
+}

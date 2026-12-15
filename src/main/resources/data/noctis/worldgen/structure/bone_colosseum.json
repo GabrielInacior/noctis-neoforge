@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#noctis:has_structure/bone_colosseum",
+  "max_distance_from_center": {
+    "horizontal": 67,
+    "vertical": 59
+  },
+  "size": 2,
+  "spawn_overrides": {},
+  "start_pool": "noctis:bone_colosseum",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": false,
+  "start_height": {
+    "absolute": -15
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

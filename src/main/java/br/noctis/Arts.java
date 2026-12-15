@@ -137,7 +137,8 @@ final class Arts {
   }
 
   static boolean unlocked(ServerPlayer p, Art a) {
-    return a.pact == get(p, "path") && Web.level(p) >= a.level && (a.line < 0 || a.line == Bloodline.line(p));
+    // Arts are learned by taking their node in the Blood Web.
+    return a.pact == get(p, "path") && (a.line < 0 || a.line == Bloodline.line(p)) && Web.knows(p, ALL.indexOf(a));
   }
 
   static void equip(ServerPlayer p, int slot, int art) {
@@ -146,11 +147,12 @@ final class Arts {
     else {
       var a = ALL.get(art);
       if (!unlocked(p, a)) {
-        say(p, "§7" + a.name + " needs Blood Level " + a.level + ".");
+        say(p, "§7Learn " + a.name + " in the Blood Web (J) first.");
         return;
       }
       for (int i = 0; i < 5; i++) if (slot(p, i) == art) data(p).remove("loadout" + i);
       data(p).putInt("loadout" + slot, art);
+      p.level().playSound(null, p.blockPosition(), Sounds.get("ui.art_equip"), SoundSource.PLAYERS, .7f, 1);
     }
     sync(p);
   }
@@ -236,7 +238,7 @@ final class Arts {
         var foes = around(p, p.position(), 6);
         for (var m : foes) hurt(p, m, 7);
         p.heal(2 * foes.size());
-        for (int r = 1; r <= 6; r++) ring(l, p.position(), r, blood, 12 * r);
+        SpellCue.send(p,new SpellCue(SpellCue.Style.WAVE,0xe51839,0,p.position(),p.position(),6));
         sound(p, "art.blood_impact");
       }
       case "bat_form" -> {
@@ -525,6 +527,12 @@ final class Arts {
         return false;
       }
     }
+    if(!a.id.equals("crimson_nova")) SpellCue.pact(p,a.pact,switch(a.kind){
+      case BUFF,FORM -> SpellCue.Style.CROWN;
+      case SUMMON -> SpellCue.Style.GATE;
+      case ATTACK -> SpellCue.Style.WAVE;
+      default -> SpellCue.Style.SIGIL;
+    });
     return true;
   }
 

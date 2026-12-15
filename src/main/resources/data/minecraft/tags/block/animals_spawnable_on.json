@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thorn_sod",
+    "noctis:gravemoss_sod",
+    "noctis:pale_sod",
+    "noctis:glimmer_sod",
+    "noctis:cinder_sod",
+    "noctis:gore_sod"
+  ]
+}

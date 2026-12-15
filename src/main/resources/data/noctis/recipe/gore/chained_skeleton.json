@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:bone_block",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:iron_chain",
+    "minecraft:iron_chain"
+  ],
+  "result": {
+    "id": "noctis:chained_skeleton",
+    "count": 1
+  }
+}

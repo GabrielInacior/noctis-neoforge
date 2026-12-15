@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "K K",
+    " R ",
+    "K K"
+  ],
+  "key": {
+    "K": "noctis:sharpened_stake",
+    "R": "minecraft:string"
+  },
+  "result": {
+    "id": "noctis:stake_bundle",
+    "count": 1
+  }
+}

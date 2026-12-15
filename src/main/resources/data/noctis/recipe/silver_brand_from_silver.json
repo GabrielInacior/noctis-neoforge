@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_sword",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot"
+  ],
+  "result": {
+    "id": "noctis:silver_brand",
+    "count": 1
+  }
+}

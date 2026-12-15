@@ -17,6 +17,11 @@
     "noctis:ghostroot",
     "noctis:thornglow_bulb",
     "noctis:lantern_fungus",
-    "noctis:frost_lamp_shroom"
+    "noctis:frost_lamp_shroom",
+    "noctis:flesh_block",
+    "noctis:veined_flesh",
+    "noctis:pustule_block",
+    "noctis:sinew_block",
+    "noctis:sinew_vine"
   ]
 }

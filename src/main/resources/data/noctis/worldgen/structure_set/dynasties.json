@@ -14,9 +14,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 16,
-    "separation": 9,
-    "salt": 71148
+    "type": "noctis:spread",
+    "spacing": 26,
+    "separation": 14,
+    "salt": 71148,
+    "exclusion_zone": {
+      "other_set": "noctis:gehena_cities",
+      "chunk_count": 10
+    }
   }
 }

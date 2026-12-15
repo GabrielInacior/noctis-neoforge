@@ -29,9 +29,9 @@
       },
       {
         "particle": {
-          "type": "minecraft:crimson_spore"
+          "type": "minecraft:firefly"
         },
-        "probability": 0.003
+        "probability": 0.004
       }
     ],
     "minecraft:visual/fog_color": "#691e35",
@@ -54,50 +54,41 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
-    ],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "noctis:gehena/deep_lava_lake"
     ],
     [],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
+      "noctis:gehena/colossus_trees"
+    ],
+    [],
+    [
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
       "noctis:royal_garnet_ore",
-      "noctis:gehena/hemolite_ore"
+      "noctis:gehena/hemolite_ore",
+      "noctis:gehena/gehenite_ore"
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:evershade",
+      "noctis:gehena/lumen_caps_grove",
       "noctis:gehena/mournwood_giants",
       "noctis:gehena/mournwood_trees",
       "noctis:gehena/grave_moss_curtain",
-      "minecraft:patch_waterlily",
-      "minecraft:brown_mushroom_swamp",
       "noctis:gehena/grove_flora",
-      "noctis:gehena/lantern_fungi"
+      "noctis:gehena/wisp_lilies",
+      "noctis:gehena/lantern_fungi",
+      "noctis:gehena/bone_litter_rare"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": true,
   "spawn_costs": {},
@@ -126,6 +117,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:willow_wretch",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 30
+      },
+      {
+        "type": "noctis:tear_moth",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 60
       },
       {
         "type": "minecraft:bogged",

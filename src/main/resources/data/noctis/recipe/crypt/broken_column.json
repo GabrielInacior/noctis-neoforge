@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:quartz_pillar",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "noctis:broken_column",
+    "count": 1
+  }
+}

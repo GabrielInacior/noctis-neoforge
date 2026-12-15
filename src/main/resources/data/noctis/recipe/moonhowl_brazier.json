@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:moonhowl_bricks",
+    "minecraft:blaze_powder",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:moonhowl_brazier",
+    "count": 1
+  }
+}

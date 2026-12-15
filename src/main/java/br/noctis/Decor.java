@@ -87,11 +87,17 @@ final class Decor {
         add(new Piece(line + "_stained_glass_pane", clan, Shape.PANE, 0, 0, null, line + "_stained_glass"));
       }
       cube(line + "_bricks", clan);
+      // tools/court.py supplies animated crest and votive textures.
+      cube(line + "_inlay", clan);
+      add(new Piece(line + "_crest", clan, Shape.CUBE, 7, 0, null, null));
+      prop(line + "_brazier", clan, 14, 0, 1, 0, 1, 15, 16, 15);
+      prop(line + "_pinnacle", clan, 0, 0, 1, 0, 1, 15, 16, 15);
       add(new Piece(line + "_brick_stairs", clan, Shape.STAIRS, 0, 0, null, line + "_bricks"));
       add(new Piece(line + "_brick_slab", clan, Shape.SLAB, 0, 0, null, line + "_bricks"));
       prop(line + "_lantern", clan, 15, 0, 5, 0, 5, 11, 10, 11);
       prop(line + "_banner", clan, 0, 0, 2, 0, 14, 14, 16, 16);
     }
+    HallPieces.register();
     // House Vesper: a Victorian manor.
     prop("velvet_chair", 1, 0, .45, 3, 0, 3, 13, 16, 13);
     prop("velvet_throne", 1, 0, .45, 1, 0, 2, 15, 16, 15);
@@ -133,7 +139,7 @@ final class Decor {
                   b = b.sound(SoundType.GLASS).isRedstoneConductor((s, l, q) -> false);
                 if (p.id.contains("rimewood") || p.id.contains("bench") || p.id.contains("pew") || p.id.contains("rack") || p.id.contains("chair") || p.id.contains("table") || p.id.contains("throne"))
                   b = b.sound(SoundType.WOOD);
-                if (p.id.contains("fur") || p.id.contains("velvet")) b = b.sound(SoundType.WOOL);
+                if (p.id.matches(".*_(runner|valance|tent_roof|tent_ridge|curtain|settle)") || p.id.contains("fur") || p.id.contains("velvet")) b = b.sound(SoundType.WOOL);
                 return b;
               };
       var holder =

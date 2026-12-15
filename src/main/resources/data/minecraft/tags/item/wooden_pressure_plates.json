@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_pressure_plate",
+    "noctis:mournwood_pressure_plate",
+    "noctis:bonewood_pressure_plate",
+    "noctis:glasswillow_pressure_plate",
+    "noctis:cinderwood_pressure_plate",
+    "noctis:frostpine_pressure_plate",
+    "noctis:dunecypress_pressure_plate"
+  ]
+}

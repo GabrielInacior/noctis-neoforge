@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/frost_pew_middle",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "noctis:block/frost_pew_middle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/frost_pew_middle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/frost_pew_middle",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:pale_crystal",
+    "noctis:pale_crystal",
+    "noctis:pale_crystal",
+    "noctis:pale_crystal"
+  ],
+  "result": {
+    "id": "noctis:pale_crystal_block",
+    "count": 1
+  }
+}

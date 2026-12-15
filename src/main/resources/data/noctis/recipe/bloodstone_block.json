@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone",
+    "noctis:bloodstone"
+  ],
+  "result": {
+    "id": "noctis:bloodstone_block",
+    "count": 1
+  }
+}

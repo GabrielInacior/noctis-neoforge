@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/crypt_urn"
+    },
+    "facing=east": {
+      "model": "noctis:block/crypt_urn",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/crypt_urn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/crypt_urn",
+      "y": 270
+    }
+  }
+}

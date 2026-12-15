@@ -1,0 +1,15 @@
+{
+  "name": "noctis:dungeons/silver_mine/t0_0_1",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:dungeons/silver_mine/t0_0_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

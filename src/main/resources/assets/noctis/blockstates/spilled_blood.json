@@ -1,0 +1,66 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "noctis:block/spilled_blood_0"
+      },
+      {
+        "model": "noctis:block/spilled_blood_0",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/spilled_blood_0",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/spilled_blood_0",
+        "y": 270
+      },
+      {
+        "model": "noctis:block/spilled_blood_1"
+      },
+      {
+        "model": "noctis:block/spilled_blood_1",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/spilled_blood_1",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/spilled_blood_1",
+        "y": 270
+      },
+      {
+        "model": "noctis:block/spilled_blood_2"
+      },
+      {
+        "model": "noctis:block/spilled_blood_2",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/spilled_blood_2",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/spilled_blood_2",
+        "y": 270
+      },
+      {
+        "model": "noctis:block/spilled_blood_3"
+      },
+      {
+        "model": "noctis:block/spilled_blood_3",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/spilled_blood_3",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/spilled_blood_3",
+        "y": 270
+      }
+    ]
+  }
+}

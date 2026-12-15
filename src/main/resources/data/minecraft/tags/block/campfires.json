@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:pyre",
+    "noctis:bone_campfire",
+    "noctis:bloodfire_brazier",
+    "noctis:moonfire_brazier",
+    "noctis:hunter_brazier"
+  ]
+}

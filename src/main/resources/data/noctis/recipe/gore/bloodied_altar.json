@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "KVK",
+    "SSS"
+  ],
+  "key": {
+    "K": "minecraft:red_candle",
+    "V": "noctis:blood_vial",
+    "S": "minecraft:polished_blackstone_slab"
+  },
+  "result": {
+    "id": "noctis:bloodied_altar",
+    "count": 1
+  }
+}

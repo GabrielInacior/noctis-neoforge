@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:rime_crystal",
+            "Properties": {
+              "facing": "up",
+              "waterlogged": "false"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:frost_lichen"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:rime_bloom"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/snow_height12",
+  "textures": {
+    "particle": "noctis:block/rime_snow_block",
+    "texture": "noctis:block/rime_snow_block"
+  }
+}

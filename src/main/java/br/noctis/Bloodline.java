@@ -246,6 +246,8 @@ final class Bloodline {
     var add = AttributeModifier.Operation.ADD_VALUE;
     var mul = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
     float before = p.getMaxHealth();
+    // The vampire's gift: sight in the dark, always on, without the swirl of particles.
+    if (f == 1 && line >= 0) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 300, 0, true, false, true));
     // Pact growth: vampires gain vitality, werewolves strength, hunters discipline.
     modifier(p, Attributes.MAX_HEALTH, "blood_health",
         (f == 1 ? 2 * s : f == 2 && s == 3 ? 4 : 0) + (f == 0 ? 0 : 2 * get(p, "hearts")), add);
@@ -396,26 +398,39 @@ final class Bloodline {
     @Override
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
       if (!(user instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
-      var l = LINES[line];
-      if (get(p, "path") != pact(line)) {
-        say(p, "§7Only a " + NAME[pact(line)].toLowerCase() + " can swear to " + l.name + ".");
-        return InteractionResult.FAIL;
-      }
-      if (line(p) >= 0) {
-        say(p, "§7You are sworn to " + LINES[line(p)].name + ". The Elixir of Oblivion breaks an oath.");
-        return InteractionResult.FAIL;
-      }
-      put(p, "line", line + 1);
+      if (!swear(p, line)) return InteractionResult.FAIL;
       Foundry.consume(p, p.getItemInHand(hand));
-      var lvl = p.level();
-      lvl.sendParticles(new DustParticleOptions(l.hue, 1.6f), p.getX(), p.getY() + 1, p.getZ(), 60, .6, .9, .6, 0);
-      lvl.playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 1, .8f);
-      say(p, "§d✦ " + l.name + " §7• " + l.motto);
-      say(p, "§7" + l.passive);
-      Deeds.award(p, "oath");
       menu(p);
       return InteractionResult.SUCCESS;
     }
+  }
+
+  /**
+   * Swears a player to a bloodline (from an Oath item or from the Hall of Oaths). Returns false,
+   * with a message, when the pact does not match or an oath is already sworn.
+   */
+  static boolean swear(ServerPlayer p, int line) {
+    var l = LINES[line];
+    if (get(p, "path") != pact(line)) {
+      say(p, "§7Only a " + NAME[pact(line)].toLowerCase() + " can swear to " + l.name + ".");
+      return false;
+    }
+    if (line(p) >= 0) {
+      say(p, "§7You are sworn to " + LINES[line(p)].name + ". The Elixir of Oblivion breaks an oath.");
+      return false;
+    }
+    put(p, "line", line + 1);
+    var lvl = p.level();
+    lvl.sendParticles(new DustParticleOptions(l.hue, 1.6f), p.getX(), p.getY() + 1, p.getZ(), 60, .6, .9, .6, 0);
+    lvl.playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 1, .8f);
+    say(p, "§d✦ " + l.name + " §7• " + l.motto);
+    say(p, "§7" + l.passive);
+    Deeds.award(p, "oath");
+    // The book, the web and the arts all change with the bloodline: tell the client now.
+    Web.sync(p);
+    Arts.sync(p);
+    Ledger.screen(p, -3);
+    return true;
   }
 
   // ------------------------------------------------------------------ signature arts

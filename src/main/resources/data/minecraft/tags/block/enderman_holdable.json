@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:blood_sand",
+    "noctis:bone_sand",
+    "noctis:ash_sand",
+    "noctis:salt_sand",
+    "noctis:dune_sand",
+    "noctis:ember_gravel"
+  ]
+}

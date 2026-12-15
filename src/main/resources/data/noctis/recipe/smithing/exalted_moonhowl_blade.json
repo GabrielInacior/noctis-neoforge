@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:exalted_upgrade_template",
+  "base": "noctis:ascendant_moonhowl_blade",
+  "addition": "noctis:gehenite_ingot",
+  "result": {
+    "id": "noctis:exalted_moonhowl_blade"
+  }
+}

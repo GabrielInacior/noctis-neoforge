@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:dawn_inlay",
+    "minecraft:oak_stairs",
+    "minecraft:oak_slab"
+  ],
+  "result": {
+    "id": "noctis:dawn_pew_middle",
+    "count": 3
+  }
+}

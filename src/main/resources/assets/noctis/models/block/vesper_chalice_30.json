@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "art": "noctis:block/vesper_chalice",
+    "edge": "noctis:block/decor_iron",
+    "particle": "noctis:block/vesper_stained_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        7
+      ],
+      "to": [
+        16,
+        16,
+        9
+      ],
+      "light_emission": 3,
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#edge",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#edge",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#edge",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#edge",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#art",
+          "uv": [
+            12,
+            12,
+            16,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#art",
+          "uv": [
+            16,
+            12,
+            12,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

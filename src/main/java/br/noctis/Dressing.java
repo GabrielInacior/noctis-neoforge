@@ -53,20 +53,65 @@ final class Dressing extends RenderLayer<AvatarRenderState, PlayerModel> {
     };
   }
 
+  /**
+   * Bloodline traits: wolf ears and a tail, pointed ears and fangs, horns, a halo, goggles or a
+   * mask, and eyes that glow in the clan's colour, worn all the time once an Oath is sworn. Ears
+   * and eyes hide under a helmet; the tail follows the walk.
+   */
+  void traits(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState s) {
+    var mark = NoctisClient.mark(s.id);
+    if (mark == null || mark.line() < 0 || mark.active()) return;
+    String id = "trait_" + Bloodline.LINES[mark.line()].id();
+    if (PactModel.class.getResource("/assets/noctis/rigs/" + id + ".json") == null) return;
+    var model = PactModel.CACHE.computeIfAbsent(id, PactModel::load);
+    boolean helmet = !s.headEquipment.isEmpty();
+    var ears = model.bones.get("ears");
+    var eyes = model.bones.get("eyes");
+    if (ears != null) ears.visible = !helmet;
+    if (eyes != null) eyes.visible = !helmet;
+    var tail = model.bones.get("tail");
+    if (tail != null) {
+      float sway = (float) Math.sin(s.ageInTicks * .09f) * .16f + (float) Math.sin(s.walkAnimationPos * .6f) * .25f * Math.min(1, s.walkAnimationSpeed * 2);
+      tail.yRot = sway;
+      tail.xRot = s.isCrouching ? .5f : -.05f + .15f * Math.min(1, s.walkAnimationSpeed * 2);
+    }
+    var glow = RigGlow.FOUND.computeIfAbsent(id, r -> {
+      var tex = net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", "textures/entity/" + r + "_glow.png");
+      return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(tex).isPresent() ? tex : null;
+    });
+    for (String name : new String[] {"head", "body"}) {
+      var bone = model.bones.get(name);
+      if (bone == null) continue;
+      bone.loadPose(part(name).storePose());
+      bone.visible = part(name).visible || name.equals("head");
+      collector.submitModelPart(bone, pose, RenderTypes.entityCutout(model.skin), light, OverlayTexture.NO_OVERLAY, null, false, false, -1, null, s.outlineColor);
+      if (glow != null && !helmet)
+        collector.submitModelPart(bone, pose, RenderTypes.eyes(glow), 0xF000F0, OverlayTexture.NO_OVERLAY, null, false, false, -1, null, s.outlineColor);
+    }
+  }
+
   @Override
   public void submit(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState s, float yRot, float xRot) {
     if (s.isInvisible) return;
+    traits(pose, collector, light, s);
     for (var stack : new ItemStack[] {s.headEquipment, s.chestEquipment, s.legsEquipment, s.feetEquipment}) {
       String id = rig(stack);
       if (id == null || id.isEmpty()) continue;
       var model = PactModel.CACHE.computeIfAbsent(id, PactModel::load);
       var type = RenderTypes.entityCutout(model.skin);
+      // Gems, runes and embers in <rig>_glow.png render again at full brightness.
+      var glow = RigGlow.FOUND.computeIfAbsent(id, r -> {
+        var tex = net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", "textures/entity/" + r + "_glow.png");
+        return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(tex).isPresent() ? tex : null;
+      });
       for (String name : PARTS) {
         var bone = model.bones.get(name);
         if (bone == null) continue;
         bone.loadPose(part(name).storePose());
         bone.visible = part(name).visible || name.equals("head");
         collector.submitModelPart(bone, pose, type, light, OverlayTexture.NO_OVERLAY, null, false, stack.hasFoil(), -1, null, s.outlineColor);
+        if (glow != null)
+          collector.submitModelPart(bone, pose, RenderTypes.eyes(glow), 0xF000F0, OverlayTexture.NO_OVERLAY, null, false, false, -1, null, s.outlineColor);
       }
     }
   }

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "noctis:profane_obsidian"
+    "noctis:profane_obsidian",
+    "noctis:gloomglass",
+    "noctis:weeping_gloomglass"
   ]
 }

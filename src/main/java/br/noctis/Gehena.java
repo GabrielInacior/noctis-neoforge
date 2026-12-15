@@ -33,6 +33,8 @@ final class Gehena {
           Map.entry("weeping_grove", 0),
           Map.entry("sanguine_sea", 0),
           Map.entry("vein_caverns", 0),
+          Map.entry("flesh_maw", 0),
+          Map.entry("charnel_fields", 3),
           Map.entry("ivory_wastes", 1),
           Map.entry("hollow_deeps", 1),
           Map.entry("mirror_lakes", 1),

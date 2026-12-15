@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    " K ",
+    "SCS",
+    "LHL"
+  ],
+  "key": {
+    "K": "noctis:sharpened_stake",
+    "S": "minecraft:stick",
+    "C": "#minecraft:coals",
+    "L": "#minecraft:logs",
+    "H": "minecraft:hay_block"
+  },
+  "result": {
+    "id": "noctis:pyre",
+    "count": 1
+  }
+}

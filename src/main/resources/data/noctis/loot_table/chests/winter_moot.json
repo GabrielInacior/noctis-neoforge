@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_wares"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_votives"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_sconce"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_inlay"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_runner"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_tent_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_curtain"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:frost_crest"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot",
+    "noctis:vermilion_ingot"
+  ],
+  "result": {
+    "id": "noctis:vermilion_block",
+    "count": 1
+  }
+}

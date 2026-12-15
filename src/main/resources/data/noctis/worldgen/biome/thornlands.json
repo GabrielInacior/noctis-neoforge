@@ -26,6 +26,12 @@
           "type": "minecraft:crimson_spore"
         },
         "probability": 0.012
+      },
+      {
+        "particle": {
+          "type": "minecraft:cherry_leaves"
+        },
+        "probability": 0.0015
       }
     ],
     "minecraft:visual/fog_color": "#88183c",
@@ -45,48 +51,44 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
-    ],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/blood_pools"
     ],
     [],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
+      "noctis:gehena/floating_isles",
+      "noctis:gehena/blood_falls",
+      "noctis:gehena/colossus_trees_rare",
+      "noctis:gehena/thorn_arches"
+    ],
+    [],
+    [
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
       "noctis:royal_garnet_ore",
-      "noctis:gehena/hemolite_ore"
+      "noctis:gehena/hemolite_ore",
+      "noctis:gehena/gehenite_ore"
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:gehena/rose_field",
-      "minecraft:patch_berry_common",
-      "minecraft:patch_dead_bush",
-      "noctis:evershade",
+      "noctis:gehena/thorn_meadow",
       "noctis:gehena/thornwood_trees",
-      "noctis:gehena/thorn_flora"
+      "noctis:gehena/thorn_flora",
+      "noctis:gehena/bloodbells",
+      "noctis:gehena/thornglow_lamps",
+      "noctis:gehena/gore_litter",
+      "noctis:gehena/skull_spikes"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": true,
   "spawn_costs": {},
@@ -121,6 +123,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:briar_hound",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 70
+      },
+      {
+        "type": "noctis:rose_widow",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 35
       },
       {
         "type": "minecraft:spider",

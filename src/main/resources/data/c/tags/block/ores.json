@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores/bloodstone",
+    "#c:ores/moonsteel",
+    "#c:ores/sunstone",
+    "#c:ores/silver",
+    "#c:ores/cinnabar",
+    "#c:ores/gehenite",
+    "#c:ores/iolite",
+    "#c:ores/saltpetre",
+    "#c:ores/garnet",
+    "#c:ores/veil_silver",
+    "#c:ores/opal"
+  ]
+}

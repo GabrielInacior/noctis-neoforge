@@ -13,8 +13,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -49,6 +52,37 @@ final class Flora {
   /** Glowing blocks: biome light sources. */
   static final String[] LIGHTS = {"thornglow_bulb", "lantern_fungus", "frost_lamp_shroom", "ember_coal_block", "spiritwisp_block"};
 
+  // ---- Ground pass (0.3): Gehena carries no vanilla terrain. The arrays above keep their order.
+  /** Turf with a grass-like top for the surface biomes; LOAMS[i] is the soil under SODS[i]. */
+  static final String[] SODS = {"thorn_sod", "gravemoss_sod", "pale_sod", "glimmer_sod", "cinder_sod", "gore_sod"};
+  static final String[] LOAMS = {"rose_loam", "grave_loam", "pale_loam", "silver_loam", "char_loam", "charnel_loam"};
+  /** Loose ground that falls like sand or gravel; SAND_DUST holds the falling-dust colours. */
+  static final String[] SANDS = {"blood_sand", "bone_sand", "ash_sand", "salt_sand", "dune_sand", "ember_gravel"};
+  static final int[] SAND_DUST = {0x7a1420, 0xd8cfb4, 0x4a4444, 0xe4e0d8, 0xc89a4a, 0x3a2622};
+  /** Snow and ice of the Glacier of Sorrow and the Frozen Catacombs. */
+  static final String[] FROST = {"rime_snow_block", "rime_snow", "sorrow_ice", "packed_sorrow_ice", "wailing_ice"};
+  /** Rock that replaces deepslate, obsidian, basalt, blackstone, magma, mud and mushroom stems. */
+  static final String[] ROCKS = {
+    "abyssal_slate", "cobbled_abyssal_slate", "gloomglass", "weeping_gloomglass", "ashen_basalt", "polished_ashen_basalt",
+    "smooth_ashen_basalt", "nightstone", "polished_nightstone", "gilded_nightstone", "ember_magma", "blood_mud", "lumen_stem"
+  };
+  /** Solid glowing crystal, one per cave crystal. */
+  static final String[] CRYSTAL_BLOCKS = {"vein_crystal_block", "pale_crystal_block", "rime_crystal_block", "ember_crystal_block", "void_crystal_block"};
+  /** Flesh and bone: full blocks of the gore biomes and caves. */
+  static final String[] FLESH = {"flesh_block", "veined_flesh", "pustule_block", "marrow_block", "skull_pile", "sinew_block", "bone_mass", "vertebra_block"};
+  static final String[] GORE_PLANTS = {"flesh_growth", "eyestalk", "rib_bones", "skull_spike"};
+  static final String[] GORE_VINES = {"sinew_vine"};
+  static final String[] GORE_CLUSTERS = {"fang_cluster"};
+  /** Thin ground cover: blood on the ground, scattered bones and whole skeletons. */
+  static final String[] CARPETS = {"blood_splatter", "scattered_bones", "skeleton_remains"};
+  /** One luminous plant for every biome that lacked one. */
+  static final String[] GLOW_PLANTS = {"bloodbell", "wisp_lily", "marrowlight", "rime_bloom", "void_orchid", "salt_lantern", "clotbloom"};
+  /** Rising spikes, the floor twins of SPIKES. */
+  static final String[] STALAGMITES = {"blood_stalagmite", "bone_stalagmite", "ice_stalagmite", "obsidian_stalagmite", "flesh_stalagmite"};
+  /** Vanilla resources in Gehena rock: DEEP_ORE_DROPS[i] (minecraft ids) drop from DEEP_ORES[i]. */
+  static final String[] DEEP_ORES = {"abyssal_coal_ore", "abyssal_iron_ore", "abyssal_gold_ore", "abyssal_diamond_ore"};
+  static final String[] DEEP_ORE_DROPS = {"coal", "raw_iron", "raw_gold", "diamond"};
+
   static void reg(String id, java.util.function.Function<BlockBehaviour.Properties, ? extends Block> f, UnaryOperator<BlockBehaviour.Properties> p) {
     var holder = Foundry.BLOCKS.registerBlock(id, f, p);
     Foundry.items.put(id, ITEMS.registerSimpleBlockItem(id, holder));
@@ -57,6 +91,32 @@ final class Flora {
   static Block block(String id) {
     return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
         net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", id));
+  }
+
+  /** Every stone family that gets a brick wall, so Gehena masonry builds like vanilla stone. */
+  static final String[] WALLED = {
+    "rosestone", "gravemire", "ivorite", "bloodcoral_rock", "mirrorstone", "cinderslate", "spirestone",
+    "rimeslate", "saltstone", "dunesandstone", "veinrock", "hollowstone", "catacomb_slate"
+  };
+
+  /**
+   * The survival kit of each Gehena wood (fence, gate, door, trapdoor, button, pressure plate)
+   * and a brick wall for each biome stone. Tags put the woods, stones, soils and sands into the
+   * vanilla families, so crafting tables, sticks, chests, furnaces, stone tools and glass work
+   * with what Gehena offers.
+   */
+  static void survival() {
+    for (String w : WOODS) {
+      UnaryOperator<BlockBehaviour.Properties> wood = p -> p.strength(2, 3).sound(SoundType.WOOD);
+      reg(w + "_fence", FenceBlock::new, wood);
+      reg(w + "_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p), p -> p.strength(2, 3).sound(SoundType.WOOD).forceSolidOn());
+      reg(w + "_door", p -> new DoorBlock(BlockSetType.OAK, p), p -> p.strength(3).sound(SoundType.WOOD).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+      reg(w + "_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p), p -> p.strength(3).sound(SoundType.WOOD).noOcclusion().isValidSpawn((st, l, q, e) -> false));
+      reg(w + "_button", p -> new ButtonBlock(BlockSetType.OAK, 30, p), p -> p.noCollision().strength(.5f).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+      reg(w + "_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p), p -> p.forceSolidOn().noCollision().strength(.5f).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+    }
+    for (String s : WALLED)
+      reg(s + "_brick_wall", WallBlock::new, p -> p.strength(1.8f, 6).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS).forceSolidOn());
   }
 
   static void init() {
@@ -71,6 +131,7 @@ final class Flora {
       reg(w + "_stairs", p -> new StairBlock(block(w + "_planks").defaultBlockState(), p), wood);
       reg(w + "_slab", SlabBlock::new, wood);
     }
+    survival();
     for (String s : STONES) {
       boolean coral = s.startsWith("bloodcoral"), vein = s.startsWith("vein");
       UnaryOperator<BlockBehaviour.Properties> stone = p -> p.strength(1.8f, 6).requiresCorrectToolForDrops().lightLevel(x -> vein ? 4 : 0).sound(coral ? SoundType.CORAL_BLOCK : SoundType.DEEPSLATE);
@@ -99,6 +160,100 @@ final class Flora {
     }
     for (String id : LIGHTS)
       reg(id, Block::new, p -> p.strength(1).lightLevel(s -> 15).sound(id.contains("fungus") || id.contains("shroom") ? SoundType.SHROOMLIGHT : id.contains("coal") ? SoundType.STONE : SoundType.GLASS));
+    ground();
+  }
+
+  static final net.minecraft.world.level.material.PushReaction DESTROY = net.minecraft.world.level.material.PushReaction.DESTROY;
+
+  /** The ground pass: soils, sands, frost, rock, crystal blocks, flesh and bone, gore dressing, glowing plants and ores. */
+  static void ground() {
+    for (int i = 0; i < SODS.length; i++) {
+      String id = SODS[i];
+      boolean gore = id.startsWith("gore"), glow = id.startsWith("glimmer") || id.startsWith("cinder");
+      MapColor c = new MapColor[] {MapColor.CRIMSON_NYLIUM, MapColor.COLOR_GRAY, MapColor.TERRACOTTA_WHITE, MapColor.COLOR_LIGHT_BLUE, MapColor.COLOR_BLACK, MapColor.CRIMSON_HYPHAE}[i];
+      reg(id, Block::new, p -> p.mapColor(c).strength(.6f).sound(gore ? SoundType.SCULK : SoundType.GRASS).lightLevel(s -> glow ? 3 : 0));
+    }
+    for (int i = 0; i < LOAMS.length; i++) {
+      MapColor c = new MapColor[] {MapColor.TERRACOTTA_RED, MapColor.TERRACOTTA_BLACK, MapColor.TERRACOTTA_LIGHT_GRAY, MapColor.TERRACOTTA_CYAN, MapColor.TERRACOTTA_GRAY, MapColor.TERRACOTTA_BROWN}[i];
+      reg(LOAMS[i], Block::new, p -> p.mapColor(c).strength(.5f).sound(SoundType.ROOTED_DIRT));
+    }
+    for (int i = 0; i < SANDS.length; i++) {
+      var dust = new net.minecraft.util.ColorRGBA(SAND_DUST[i]);
+      boolean gravel = SANDS[i].endsWith("gravel"), ash = SANDS[i].startsWith("ash");
+      MapColor c = new MapColor[] {MapColor.COLOR_RED, MapColor.SAND, MapColor.COLOR_GRAY, MapColor.SNOW, MapColor.COLOR_ORANGE, MapColor.COLOR_BLACK}[i];
+      reg(SANDS[i], p -> new ColoredFallingBlock(dust, p), p -> p.mapColor(c).strength(gravel ? .6f : .5f)
+          .sound(gravel ? SoundType.GRAVEL : ash ? SoundType.SOUL_SAND : SoundType.SAND));
+    }
+    reg("rime_snow_block", Block::new, p -> p.mapColor(MapColor.SNOW).strength(.2f).sound(SoundType.SNOW));
+    reg("rime_snow", SnowLayerBlock::new, p -> p.mapColor(MapColor.SNOW).replaceable().forceSolidOff().randomTicks().strength(.1f)
+        .sound(SoundType.SNOW).isViewBlocking((s, l, q) -> s.getValue(SnowLayerBlock.LAYERS) >= 8).pushReaction(DESTROY));
+    reg("sorrow_ice", HalfTransparentBlock::new, p -> p.mapColor(MapColor.ICE).friction(.98f).strength(.5f).sound(SoundType.GLASS).noOcclusion()
+        .isRedstoneConductor((s, l, q) -> false).isValidSpawn((s, l, q, e) -> false));
+    reg("packed_sorrow_ice", Block::new, p -> p.mapColor(MapColor.ICE).friction(.98f).strength(.5f).sound(SoundType.GLASS));
+    reg("wailing_ice", Block::new, p -> p.mapColor(MapColor.COLOR_PURPLE).friction(.989f).strength(2.8f).sound(SoundType.GLASS).lightLevel(s -> 4));
+    for (String id : ROCKS) {
+      switch (id) {
+        case "abyssal_slate" -> reg(id, RotatedPillarBlock::new, p -> p.mapColor(MapColor.DEEPSLATE).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+        case "cobbled_abyssal_slate" -> reg(id, Block::new, p -> p.mapColor(MapColor.DEEPSLATE).strength(3.5f, 6).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+        case "gloomglass" -> reg(id, Block::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(50, 1200).requiresCorrectToolForDrops().sound(SoundType.STONE));
+        case "weeping_gloomglass" -> reg(id, Block::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(50, 1200).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(s -> 10));
+        case "ashen_basalt", "polished_ashen_basalt" -> reg(id, RotatedPillarBlock::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.25f, 4.2f).requiresCorrectToolForDrops().sound(SoundType.BASALT));
+        case "smooth_ashen_basalt" -> reg(id, Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.25f, 4.2f).requiresCorrectToolForDrops().sound(SoundType.BASALT));
+        case "nightstone", "polished_nightstone" -> reg(id, Block::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.5f, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
+        case "gilded_nightstone" -> reg(id, Block::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.5f, 6).requiresCorrectToolForDrops().sound(SoundType.GILDED_BLACKSTONE));
+        case "ember_magma" -> reg(id, MagmaBlock::new, p -> p.mapColor(MapColor.NETHER).strength(.5f).requiresCorrectToolForDrops().lightLevel(s -> 4)
+            .isValidSpawn((s, l, q, e) -> e.fireImmune()).emissiveRendering((s, l, q) -> true));
+        case "blood_mud" -> reg(id, MudBlock::new, p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(.5f).sound(SoundType.MUD)
+            .isValidSpawn((s, l, q, e) -> true).isRedstoneConductor((s, l, q) -> true).isViewBlocking((s, l, q) -> true).isSuffocating((s, l, q) -> true));
+        case "lumen_stem" -> reg(id, RotatedPillarBlock::new, p -> p.mapColor(MapColor.WOOL).strength(.2f).sound(SoundType.STEM).lightLevel(s -> 6));
+        default -> throw new IllegalStateException(id);
+      }
+    }
+    for (String id : CRYSTAL_BLOCKS)
+      reg(id, Block::new, p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> 10));
+    for (String id : FLESH) {
+      boolean bone = id.startsWith("bone") || id.startsWith("vertebra") || id.startsWith("skull") || id.startsWith("marrow");
+      int light = id.equals("pustule_block") ? 13 : id.equals("veined_flesh") ? 5 : id.equals("marrow_block") ? 3 : 0;
+      UnaryOperator<BlockBehaviour.Properties> props = p -> (bone ? p.mapColor(MapColor.SAND).strength(2).requiresCorrectToolForDrops().sound(SoundType.BONE_BLOCK)
+          : p.mapColor(MapColor.CRIMSON_HYPHAE).strength(.8f).sound(id.equals("pustule_block") ? SoundType.SHROOMLIGHT : SoundType.SCULK)).lightLevel(s -> light);
+      reg(id, id.equals("sinew_block") || id.equals("bone_mass") || id.equals("vertebra_block") ? RotatedPillarBlock::new : Block::new, props);
+    }
+    for (String id : GORE_PLANTS) {
+      boolean bone = id.startsWith("rib") || id.startsWith("skull");
+      reg(id, Plant::new, p -> p.noCollision().strength(bone ? .4f : 0).sound(bone ? SoundType.BONE_BLOCK : SoundType.SCULK).offsetType(BlockBehaviour.OffsetType.XZ)
+          .lightLevel(s -> id.equals("eyestalk") ? 10 : 0).pushReaction(DESTROY));
+    }
+    for (String id : GORE_VINES)
+      reg(id, Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.SCULK_VEIN).lightLevel(s -> 4).pushReaction(DESTROY));
+    for (String id : GORE_CLUSTERS)
+      reg(id, q -> new AmethystClusterBlock(7, 3, q), p -> p.strength(1.5f).noOcclusion().sound(SoundType.BONE_BLOCK).pushReaction(DESTROY));
+    for (String id : CARPETS)
+      reg(id, CarpetBlock::new, p -> p.mapColor(id.startsWith("blood") ? MapColor.COLOR_RED : MapColor.SAND).strength(.1f).noOcclusion()
+          .sound(id.startsWith("blood") ? SoundType.HONEY_BLOCK : SoundType.BONE_BLOCK).pushReaction(DESTROY));
+    for (String id : GLOW_PLANTS)
+      reg(id, Plant::new, p -> p.noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)
+          .lightLevel(s -> id.equals("clotbloom") || id.equals("marrowlight") ? 9 : 11).pushReaction(DESTROY));
+    for (String id : STALAGMITES)
+      reg(id, Rooted::new, p -> p.strength(1.2f).noOcclusion().sound(id.startsWith("ice") ? SoundType.GLASS : id.startsWith("flesh") ? SoundType.SCULK
+          : id.startsWith("bone") ? SoundType.BONE_BLOCK : SoundType.POINTED_DRIPSTONE).lightLevel(s -> id.startsWith("blood") ? 5 : 0).pushReaction(DESTROY));
+    int[][] xp = {{0, 2}, {0, 0}, {0, 0}, {3, 7}};
+    for (int i = 0; i < DEEP_ORES.length; i++) {
+      var drops = net.minecraft.util.valueproviders.UniformInt.of(xp[i][0], xp[i][1]);
+      reg(DEEP_ORES[i], p -> new DropExperienceBlock(drops, p), p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 3).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+    }
+  }
+
+  /** A spike that rises from the block below: stalagmites. */
+  static class Rooted extends Hanging {
+    Rooted(BlockBehaviour.Properties p) {
+      super(p);
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+      var below = level.getBlockState(pos.below());
+      return below.is(this) || below.isFaceSturdy(level, pos.below(), Direction.UP);
+    }
   }
 
   /** A small plant that sits on any solid ground block. */

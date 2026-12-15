@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_fence",
+    "noctis:mournwood_fence",
+    "noctis:bonewood_fence",
+    "noctis:glasswillow_fence",
+    "noctis:cinderwood_fence",
+    "noctis:frostpine_fence",
+    "noctis:dunecypress_fence"
+  ]
+}

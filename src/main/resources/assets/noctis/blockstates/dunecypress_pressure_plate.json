@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "noctis:block/dunecypress_pressure_plate"
+    },
+    "powered=true": {
+      "model": "noctis:block/dunecypress_pressure_plate_down"
+    }
+  }
+}

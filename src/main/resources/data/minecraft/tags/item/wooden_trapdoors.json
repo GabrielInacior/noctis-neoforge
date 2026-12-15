@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_trapdoor",
+    "noctis:mournwood_trapdoor",
+    "noctis:bonewood_trapdoor",
+    "noctis:glasswillow_trapdoor",
+    "noctis:cinderwood_trapdoor",
+    "noctis:frostpine_trapdoor",
+    "noctis:dunecypress_trapdoor"
+  ]
+}

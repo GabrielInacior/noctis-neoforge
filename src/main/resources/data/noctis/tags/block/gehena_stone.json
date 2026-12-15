@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:abyssal_slate",
+    "noctis:ashen_basalt",
+    "noctis:bloodcoral_rock",
+    "noctis:catacomb_slate",
+    "noctis:cinderslate",
+    "noctis:dunesandstone",
+    "noctis:gloomglass",
+    "noctis:gravemire",
+    "noctis:hollowstone",
+    "noctis:ivorite",
+    "noctis:mirrorstone",
+    "noctis:nightstone",
+    "noctis:rimeslate",
+    "noctis:rosestone",
+    "noctis:saltstone",
+    "noctis:spirestone",
+    "noctis:veinrock",
+    "noctis:rime_snow_block",
+    "noctis:packed_sorrow_ice"
+  ]
+}

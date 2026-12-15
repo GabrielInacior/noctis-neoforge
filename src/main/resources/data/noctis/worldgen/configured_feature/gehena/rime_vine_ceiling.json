@@ -9,9 +9,9 @@
     "layers": [
       {
         "height": {
-          "type": "minecraft:uniform",
+          "type": "minecraft:biased_to_bottom",
           "min_inclusive": 1,
-          "max_inclusive": 4
+          "max_inclusive": 5
         },
         "provider": {
           "type": "minecraft:simple_state_provider",

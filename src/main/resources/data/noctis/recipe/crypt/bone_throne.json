@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B  ",
+    "BWB",
+    "B B"
+  ],
+  "key": {
+    "B": "minecraft:bone_block",
+    "W": "minecraft:red_wool"
+  },
+  "result": {
+    "id": "noctis:bone_throne",
+    "count": 1
+  }
+}

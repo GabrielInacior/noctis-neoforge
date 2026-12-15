@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "bottom": "noctis:block/glasswillow_door_bottom",
+    "top": "noctis:block/glasswillow_door_top"
+  }
+}

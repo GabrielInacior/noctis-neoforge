@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:stone_bricks",
+    "minecraft:bone_block"
+  ],
+  "result": {
+    "id": "noctis:ossuary_wall",
+    "count": 2
+  }
+}

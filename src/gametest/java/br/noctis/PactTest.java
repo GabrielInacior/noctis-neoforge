@@ -5,6 +5,15 @@ import static br.noctis.Noctis.*;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.levelgen.structure.*;
+import net.minecraft.world.level.levelgen.structure.pools.*;
+import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.core.BlockPos;
+import java.util.Optional;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid = "noctis")
 public final class PactTest {
@@ -22,6 +31,7 @@ public final class PactTest {
     test.assertTrue(realm != null, "Threshold missing");
     for (String site :
         new String[] {
+          "velvet_caravan","winter_moot","lantern_hospice",
           "capela",
           "circulo",
           "blood_cathedral",
@@ -45,6 +55,61 @@ public final class PactTest {
               .orElseThrow();
       test.assertTrue(structure.getSize().getX() >= 11, site);
     }
+    for(String site:new String[]{"vesper_city","fang_hold","hunter_village"}){
+      var gen=level.getChunkSource().getGenerator();
+      var pool=level.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL).getOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL,Identifier.fromNamespaceAndPath("noctis",site)));
+      var layouts=new java.util.HashSet<String>();
+      for(int i=0;i<12;i++){
+        var pos=new BlockPos(128*i,80,0);
+        var ctx=new Structure.GenerationContext(level.registryAccess(),gen,gen.getBiomeSource(),level.getChunkSource().randomState(),level.getStructureManager(),12345L,ChunkPos.containing(pos),level,b->true);
+        var stub=JigsawPlacement.addPieces(ctx,pool,Optional.empty(),1,pos,false,Optional.empty(),new JigsawStructure.MaxDistance(80),PoolAliasLookup.EMPTY,JigsawStructure.DEFAULT_DIMENSION_PADDING,JigsawStructure.DEFAULT_LIQUID_SETTINGS).orElseThrow();
+        var pieces=stub.getPiecesBuilder().build().pieces();
+        var paths=new java.util.ArrayList<String>();
+        for(var part:pieces)if(part instanceof PoolElementStructurePiece piece)paths.add(piece.getElement().toString());
+        if(pieces.size()!=11){
+          var first=(PoolElementStructurePiece)pieces.getFirst();
+          System.out.println("WARD SOCKET "+first.getElement().getShuffledJigsawBlocks(level.getStructureManager(),BlockPos.ZERO,first.getRotation(),level.getRandom()));
+        }
+        test.assertTrue(pieces.size()==11,"Missing lots "+site+" "+paths);
+        java.util.Collections.sort(paths);
+        layouts.add(paths.toString());
+      }
+      test.assertTrue(layouts.size()>3,"District diversity "+site);
+      System.out.println("WARD VERIFIED "+site+" "+layouts.size()+" distinct building mixes");
+    }
+    // Repaint after shrinking the same wall. Exercise both axes for every design.
+    var anchor = test.absolutePos(new BlockPos(2, 65, 2));
+    for (var id : Lancet.IDS) {
+      var glass = (Lancet) Decor.base(id);
+      for (var axis : new net.minecraft.core.Direction[] {
+          net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.WEST}) {
+        var state = glass.defaultBlockState();
+        var saved = new java.util.ArrayList<net.minecraft.world.level.block.state.BlockState>();
+        for (int k=0;k<15;k++) {
+          var at=anchor.relative(axis,k%3).above(k/3);
+          saved.add(level.getBlockState(at));
+          level.setBlock(at,state,18);
+        }
+        try {
+          for (int cells : new int[]{15,9,3,1}) {
+            for(int k=cells;k<15;k++)
+              level.setBlock(anchor.relative(axis,k%3).above(k/3),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),18);
+            glass.tick(state,level,anchor,level.getRandom());
+            int first=switch(cells){case 15 -> 0;case 9 -> 16;case 3 -> 25;default -> 15;};
+            for(int k=0;k<cells;k++)
+              test.assertTrue(level.getBlockState(anchor.relative(axis,k%3).above(k/3)).getValue(Lancet.PART)==first+k,
+                  "Glass "+id+" "+axis+" size "+cells+" tile "+k);
+          }
+          for(int k=0;k<3;k++)level.setBlock(anchor.above(k),state,18);
+          glass.tick(state,level,anchor,level.getRandom());
+          for(int k=0;k<3;k++)
+            test.assertTrue(level.getBlockState(anchor.above(k)).getValue(Lancet.PART)==28+k,"Vertical glass "+id);
+        } finally {
+          for (int k=0;k<15;k++)level.setBlock(anchor.relative(axis,k%3).above(k/3),saved.get(k),18);
+        }
+      }
+    }
+    System.out.println("GLASS VERIFIED 4 designs, 2 axes, 5 configurations");
     var p = test.makeMockServerPlayerInLevel();
     // The Blood Web is one connected graph with six keystones on its rim.
     var seen = new java.util.HashSet<Integer>(java.util.List.of(0));
@@ -84,8 +149,34 @@ public final class PactTest {
     for (int i = 1; i <= 3; i++) {
       var item = relics.get(i).get();
       p.setItemInHand(InteractionHand.MAIN_HAND, item.getDefaultInstance());
+      put(p, "nohall", 1);
       item.use(level, p, InteractionHand.MAIN_HAND);
       test.assertTrue(get(p, "path") == i, "Pact " + i);
+      // The Hall of Oaths: a schoolless player goes in, cannot swear to another pact's line, and
+      // swearing returns them to the exact place and dimension they left.
+      {
+        var home = p.level().dimension();
+        double hx = p.getX(), hy = p.getY(), hz = p.getZ();
+        test.assertTrue(Hall.enter(p) && p.level().dimension() == Hall.KEY, "Enter the hall");
+        test.assertTrue(!Hall.enter(p), "No second entry from inside the hall");
+        int foreign = i == 1 ? 4 : 0;
+        Hall.choose(p, foreign);
+        test.assertTrue(Bloodline.line(p) < 0 && p.level().dimension() == Hall.KEY, "A foreign pact's altar refuses");
+        Hall.choose(p, (i - 1) * 4 + 1);
+        test.assertTrue(Bloodline.line(p) == (i - 1) * 4 + 1, "Sworn in the hall");
+        test.assertTrue(p.level().dimension() == home && Math.abs(p.getX() - hx) < 1 && Math.abs(p.getZ() - hz) < 1 && Math.abs(p.getY() - hy) < 3, "Returned to the same place");
+        test.assertTrue(!Hall.enter(p), "A sworn player has no business in the hall");
+        data(p).remove("line");
+        put(p, "line", 0);
+        // Leaving by the stone keeps the pact schoolless and still returns the player.
+        test.assertTrue(Hall.enter(p), "Enter again");
+        Hall.leave(p);
+        test.assertTrue(p.level().dimension() == home && Bloodline.line(p) < 0, "Left without an oath");
+      }
+      // A pact without a bloodline has no school: no form, no powers, no web.
+      transform(p);
+      test.assertTrue(!active(p, "end") && get(p, "power") == 60, "No form before an Oath " + get(p, "power"));
+      put(p, "line", (i - 1) * 4 + 1);
       transform(p);
       test.assertTrue(active(p, "end") && get(p, "power") == 30, "Form");
       transform(p);
@@ -122,8 +213,26 @@ public final class PactTest {
         test.assertTrue(Bloodline.signature(Foundry.item(line.weapon()).getDefaultInstance()), "Signature " + line.id());
       }
       // Blood Level and the Web
+      Web.reset(p);
       Web.gainXp(p, 1000000);
-      test.assertTrue(Web.level(p) == Web.MAX_LEVEL && Web.points(p) == Web.MAX_LEVEL, "Blood Level cap");
+      test.assertTrue(Web.level(p) == Web.MAX_LEVEL && Web.points(p) == Web.earned(Web.MAX_LEVEL), "Blood Level cap");
+      // The pact core: talents set their "tree" bit, powers need Blood Level, arts sit in the spokes.
+      int talent = -1, power = -1;
+      for (var t : Web.TALENT_OF.entrySet()) {
+        if (t.getValue() == 0) talent = t.getKey();
+        if (t.getValue() == 8) power = t.getKey();
+      }
+      test.assertTrue(Web.take(p, talent) && skill(p, 0), "Talent node sets the talent");
+      test.assertTrue(Web.NODES.get(power).kind() == Web.Kind.ACTIVE && Web.gate(p, power) > 1, "Power node gated");
+      int[] slots = Web.arts(i, -1);
+      int filled = 0;
+      for (int k = 0; k < 24; k++) if (slots[k] >= 0) filled++;
+      test.assertTrue(filled == 12, "Pact arts fill twelve seals " + filled);
+      int[] sworn24 = Web.arts(i, (i - 1) * 4);
+      filled = 0;
+      for (int k = 0; k < 24; k++) if (sworn24[k] >= 0) filled++;
+      test.assertTrue(filled == 24, "Bloodline arts fill the rest " + filled);
+      Web.reset(p);
       int first = Web.LINKS.get(0).iterator().next();
       double hp = p.getMaxHealth();
       test.assertTrue(Web.take(p, first) && !Web.take(p, first), "Take node once");
@@ -149,13 +258,17 @@ public final class PactTest {
       var boonFx = Web.effect(Web.boonEffect(Web.BOONS.get(boon), i));
       test.assertTrue(boonFx != null && p.hasEffect(boonFx), "Boon effect applied");
       Web.reset(p);
-      test.assertTrue(Web.points(p) == Web.MAX_LEVEL, "Web reset");
+      test.assertTrue(Web.points(p) == Web.earned(Web.MAX_LEVEL) && get(p, "tree") == 0, "Web reset");
       // Every library art of this pact casts without error, with a target in front.
       var dummy = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
       dummy.snapTo(p.getX() + p.getLookAngle().x * 2.5, p.getY(), p.getZ() + p.getLookAngle().z * 2.5, 0, 0);
       dummy.setNoAi(true);
       level.addFreshEntity(dummy);
       int artsCast = 0;
+      var firstArt = Arts.of(i).stream().filter(x -> x.line() < 0).findFirst().get();
+      Arts.equip(p, 0, Arts.index(firstArt.id()));
+      test.assertTrue(Arts.slot(p, 0) < 0, "An art must be learned in the web first");
+      for (int k = 0; k < 24; k++) if (Web.arts(i, -1)[k] >= 0) Web.grant(p, Web.SLOT_NODE[k]);
       for (var art : Arts.of(i).stream().filter(x -> x.line() < 0).toList()) {
         Arts.equip(p, 0, Arts.index(art.id()));
         test.assertTrue(Arts.slot(p, 0) == Arts.index(art.id()), "Equip " + art.id());
@@ -173,6 +286,7 @@ public final class PactTest {
       dummy.discard();
       level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(30), e -> !(e instanceof net.minecraft.server.level.ServerPlayer)).forEach(e -> e.discard());
       p.getAbilities().mayfly = false;
+      data(p).remove("line");
       int sworn = (i - 1) * 4 + 1;
       var oath = Foundry.item("oath_" + Bloodline.LINES[sworn].id());
       p.setItemInHand(InteractionHand.MAIN_HAND, oath.getDefaultInstance());

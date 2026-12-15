@@ -50,6 +50,53 @@ final class Spoils {
     t("frost_wight", "rime_heart:40", "veil_silver:30");
     t("ash_revenant", "ember_core:35", "cinder_opal:35", "eclipse_shard:6");
     t("dune_flagellant", "zealot_sigil:40", "cinder_opal:30");
+    // Second roster. Gehena creatures pay in house gems, the Overworld variants in rarer versions of the family drops.
+    t("briar_hound", "royal_garnet:30", "beast_pelt:35", "hemolite:15");
+    t("rose_widow", "royal_garnet:35", "vampire_fang:25", "blood_vial:30");
+    t("willow_wretch", "ectoplasm:40", "royal_garnet:30", "nightshade_seeds:20");
+    t("tear_moth", "ectoplasm:35", "royal_garnet:15");
+    t("drowned_sailor", "cursed_bone:40", "blood_vial:35", "hemolite:25");
+    t("gore_manta", "blood_vial:50", "hemolite:30");
+    t("ossuary_brute", "cursed_bone:70", "veil_silver:30", "bloodstone:15");
+    t("bone_chorister", "cursed_bone:50", "veil_silver:35", "ectoplasm:30");
+    t("shard_dancer", "veil_silver:40", "umbral_quartz:20");
+    t("glass_heron", "veil_silver:35", "umbral_quartz:15", "ectoplasm:20");
+    t("ember_toad", "ember_core:50", "cinder_opal:30");
+    t("fen_wisp", "ember_core:40", "cinder_opal:25", "ectoplasm:20");
+    t("obsidian_sentinel", "umbral_quartz:40", "cinder_opal:35", "eclipse_shard:10");
+    t("spire_harpy", "umbral_quartz:25", "ember_core:30", "eclipse_shard:6");
+    t("rime_wraith", "rime_heart:45", "ectoplasm:35", "veil_silver:25");
+    t("winter_hound", "rime_heart:30", "beast_pelt:50");
+    t("ice_ghoul", "rime_heart:35", "grave_dust:40", "veil_silver:25");
+    t("frozen_knight", "rime_heart:40", "cursed_bone:40", "veil_silver:30", "eclipse_shard:6");
+    t("salt_husk", "grave_dust:45", "cinder_opal:30", "zealot_sigil:20");
+    t("crystal_scorpion", "umbral_quartz:30", "cinder_opal:30", "eclipse_shard:5");
+    t("dune_scarab", "zealot_sigil:30", "cinder_opal:35", "ember_core:25");
+    t("censer_monk", "zealot_sigil:50", "sunstone:20", "cinder_opal:30");
+    t("charnel_crow", "cursed_bone:30", "vampire_fang:15", "grave_dust:25");
+    t("pit_butcher", "cursed_bone:55", "blood_vial:35", "bloodstone:25", "hemolite:15");
+    t("gore_crawler", "blood_vial:45", "hemolite:30");
+    t("sinew_flayer", "blood_vial:40", "vampire_fang:30", "hemolite:30");
+    t("vein_spinner", "blood_vial:45", "hemolite:35");
+    t("clot_golem", "blood_vial:60", "bloodstone:30", "hemolite:30", "eclipse_shard:5");
+    t("lantern_angler", "ectoplasm:40", "veil_silver:30", "umbral_quartz:25");
+    t("echo_wretch", "ectoplasm:30", "beast_pelt:25", "veil_silver:35", "umbral_quartz:20");
+    t("feral_scout", "vampire_fang:35", "blood_vial:25");
+    t("feral_brute", "vampire_fang:55", "blood_vial:40", "bloodstone:15");
+    t("vampire_matriarch", "vampire_fang:80", "blood_vial:60", "bloodstone:35", "blank_rune:20");
+    t("young_werewolf", "beast_pelt:40");
+    t("scarred_werewolf", "beast_pelt:60", "moonsteel:30");
+    t("packlord_werewolf", "beast_pelt:90", "moonsteel:50", "blank_rune:20");
+    t("gravedigger", "grave_dust:55", "cursed_bone:25", "nightshade_seeds:20");
+    t("swamp_ghoul", "grave_dust:50", "nightshade_seeds:20", "blood_vial:15");
+    t("plague_doctor", "grave_dust:50", "blank_rune:25", "nightshade_seeds:30");
+    t("plague_hulk", "grave_dust:75", "blood_vial:25", "cursed_bone:25");
+    t("zealot_marksman", "zealot_sigil:45", "silver_shot:55");
+    t("zealot_pyrebearer", "zealot_sigil:55", "ember_core:35", "sunstone:25");
+    t("crypt_arbalist", "cursed_bone:45", "silver_shot:35");
+    t("pyre_archer", "cursed_bone:40", "ember_core:30", "silver_shot:25");
+    t("grave_champion", "cursed_bone:60", "bloodstone:35", "blank_rune:20", "moonsteel:20");
+    t("grave_herald", "cursed_bone:50", "blank_rune:30", "ectoplasm:30");
   }
 
   static void t(String creature, String... drops) {

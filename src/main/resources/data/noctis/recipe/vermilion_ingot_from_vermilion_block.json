@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:vermilion_block"
+  ],
+  "result": {
+    "id": "noctis:vermilion_ingot",
+    "count": 9
+  }
+}

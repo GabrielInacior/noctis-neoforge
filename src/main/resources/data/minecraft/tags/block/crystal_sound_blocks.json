@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:vein_crystal_block",
+    "noctis:pale_crystal_block",
+    "noctis:rime_crystal_block",
+    "noctis:ember_crystal_block",
+    "noctis:void_crystal_block"
+  ]
+}

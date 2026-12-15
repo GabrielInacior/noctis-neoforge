@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/nightblade_brazier",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "noctis:block/nightblade_brazier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/nightblade_brazier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/nightblade_brazier",
+      "y": 270
+    }
+  }
+}

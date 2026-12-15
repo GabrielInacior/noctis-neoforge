@@ -53,51 +53,42 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
+      "noctis:gehena/deep_lava_lake",
       "noctis:gehena/fen_lava_lake"
     ],
     [
-      "minecraft:amethyst_geode",
       "noctis:gehena/fen_magma_disk"
     ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
-    [],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
-      "noctis:cinder_opal_ore"
+      "noctis:gehena/crystal_spires",
+      "noctis:gehena/ashen_columns"
+    ],
+    [],
+    [
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:cinder_opal_ore",
+      "noctis:gehena/gehenite_ore"
     ],
     [
-      "noctis:gehena/fen_delta",
-      "noctis:gehena/fen_basalt_columns"
+      "noctis:gehena/fen_delta"
     ],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "minecraft:patch_dead_bush",
       "noctis:gehena/cinderwood_trees",
       "noctis:gehena/fen_flora",
       "noctis:gehena/ember_coals",
       "noctis:gehena/ember_crystals"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -126,6 +117,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:ember_toad",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 60
+      },
+      {
+        "type": "noctis:fen_wisp",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 50
       },
       {
         "type": "minecraft:magma_cube",

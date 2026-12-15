@@ -383,7 +383,7 @@ final class Denizens {
       int tier = tier(p, faction());
       if (tier < 0) {
         say(p, f.color + getName().getString() + " §7turns away. " + f.name + " does not deal with its enemies.");
-        level().playSound(null, blockPosition(), SoundEvents.VILLAGER_NO, net.minecraft.sounds.SoundSource.NEUTRAL, 1, .8f);
+        level().playSound(null, blockPosition(), Sounds.get("npc." + voice() + ".no"), net.minecraft.sounds.SoundSource.NEUTRAL, 1, .9f);
         return InteractionResult.SUCCESS;
       }
       // Nobles give contracts; sneak to see their wares instead.
@@ -432,19 +432,39 @@ final class Denizens {
       return null;
     }
 
+    /** The voice of this person's pact: vampire, werewolf or hunter. */
+    String voice() {
+      return Voices.PACT[FACTIONS[faction()].clan()];
+    }
+
+    /** One of three looks for every trade; the same person always looks the same. */
+    int variant() {
+      return Math.floorMod(getUUID().hashCode(), 3);
+    }
+
     @Override
     protected SoundEvent getAmbientSound() {
-      return isTrading() ? SoundEvents.WANDERING_TRADER_TRADE : SoundEvents.WANDERING_TRADER_AMBIENT;
+      return Sounds.get("npc." + voice() + ".ambient");
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+      return Sounds.get("npc." + voice() + ".hurt");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+      return Sounds.get("npc." + voice() + ".death");
     }
 
     @Override
     protected SoundEvent getTradeUpdatedSound(boolean valid) {
-      return valid ? SoundEvents.VILLAGER_YES : SoundEvents.VILLAGER_NO;
+      return Sounds.get("npc." + voice() + (valid ? ".yes" : ".no"));
     }
 
     @Override
     public SoundEvent getNotifyTradeSound() {
-      return SoundEvents.VILLAGER_YES;
+      return Sounds.get("npc." + voice() + ".yes");
     }
   }
 }

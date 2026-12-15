@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:frost_inlay",
+    "minecraft:lantern",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:frost_pendant",
+    "count": 2
+  }
+}

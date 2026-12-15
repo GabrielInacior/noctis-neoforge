@@ -39,12 +39,26 @@ public class NoctisClient {
     NeoForge.EVENT_BUS.addListener(Appearance::npc);
     bus.addListener(this::packets);
     bus.addListener(Handling::register);
+    // Faction gear names its pact in the tooltip, red when it is not yours.
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) -> {
+      int pact = Exclusive.pactOf(e.getItemStack());
+      if (pact == 0) return;
+      var mine = current != null && current.path() == pact;
+      e.getToolTip().add(1, net.minecraft.network.chat.Component.literal(Exclusive.NAMES[pact] + " pact only").withColor(mine ? 0x9cdeb2 : 0xe0354f));
+    });
+    // Hellfire flows with its own crimson-violet textures.
+    bus.addListener((net.neoforged.neoforge.client.event.RegisterFluidModelsEvent e) ->
+        e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+            new net.minecraft.client.resources.model.sprite.Material(Identifier.fromNamespaceAndPath("noctis", "block/hellfire_still")),
+            new net.minecraft.client.resources.model.sprite.Material(Identifier.fromNamespaceAndPath("noctis", "block/hellfire_flow")), null, null),
+            Hellfire.SOURCE, Hellfire.FLOWING));
     bus.addListener(
         (EntityRenderersEvent.RegisterRenderers e) ->
             {
               e.registerEntityRenderer(Dread.BOSS.get(), DreadRenderer::new);
               for (var h : Fiends.HOLDERS) e.registerEntityRenderer(h.get(), FiendRenderer::new);
               e.registerEntityRenderer(Denizens.DENIZEN.get(), DenizenRenderer::new);
+              e.registerEntityRenderer(Hall.MANIFEST.get(), ManifestRenderer::new);
             });
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(this::tick);
@@ -114,9 +128,11 @@ public class NoctisClient {
   }
 
   void packets(RegisterClientPayloadHandlersEvent e) {
+    e.register(SpellCue.TYPE, (msg, ctx) -> SpellLight.accept(msg));
     e.register(Ledger.TYPE, (msg, ctx) -> receive(msg));
     e.register(Web.Sync.TYPE, (msg, ctx) -> WebScreen.web = msg);
     e.register(Arts.Sync.TYPE, (msg, ctx) -> ArtScreen.sync = msg);
+    e.register(Hall.Open.TYPE, (msg, ctx) -> Minecraft.getInstance().setScreen(new HallScreen(msg.line())));
   }
 
   static void receive(Ledger msg) {
@@ -178,6 +194,7 @@ public class NoctisClient {
   }
 
   void tick(ClientTickEvent.Post e) {
+    SpellLight.tick(Minecraft.getInstance());
     var mc = Minecraft.getInstance();
     if (mc.player == null) {
       grading = null;

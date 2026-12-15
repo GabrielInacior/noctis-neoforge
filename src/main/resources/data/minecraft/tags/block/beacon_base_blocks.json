@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:bloodstone_block",
+    "noctis:sunstone_block",
+    "noctis:moonsteel_block",
+    "noctis:silver_block",
+    "noctis:vermilion_block",
+    "noctis:gehenite_block"
+  ]
+}

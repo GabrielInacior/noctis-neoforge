@@ -30,15 +30,20 @@ for line in ['vesper','strigoi','lilin','draugr']:
  assert (a/'textures/gui'/('vista_'+line+'.png')).is_file()
 for p in recipes:
  recipe=read(p)
- assert recipe['result']['id'].split(':')[1] in items
+ ns,rid=recipe['result']['id'].split(':')
+ assert ns!='noctis' or rid in items,p
  if 'pattern' in recipe:
   pattern=recipe['pattern']
   assert 1<=len(pattern)<=3 and all(1<=len(row)==len(pattern[0])<=3 for row in pattern)
   assert set(''.join(pattern))-{' '}==set(recipe['key']),p
   keys=recipe['key'].values()
- else:
+ elif 'ingredients' in recipe:
   keys=recipe['ingredients']
   assert 1<=len(keys)<=9
+ else:  # smithing (template, base, addition) and cooking (ingredient)
+  keys=[recipe[k] for k in ('template','base','addition','ingredient') if k in recipe]
+  assert keys,p
+  assert p.parent.name!='recipe',('smithing and cooking recipes live in subfolders',p)
  for k in keys:
   if k.startswith('noctis:'):assert k[7:] in items,(p,k)
 for p in files(root/'blockbench','bbmodel'):
@@ -53,15 +58,32 @@ for k in names:
  assert (d/'structure'/(k+'.nbt')).is_file()
  assert (world/'template_pool'/(k+'.json')).is_file()
  assert read(world/'structure'/(k+'.json'))['size']>0
+ # 26.1: horizontal jigsaw reach plus the terrain adaptation padding (12 for beard and bury) must not exceed 128
+ sj=read(world/'structure'/(k+'.json'));md=sj.get('max_distance_from_center',80)
+ md=md['horizontal'] if isinstance(md,dict) else md
+ assert md+(12 if sj.get('terrain_adaptation','none')!='none' else 0)<=128,(k,md)
 for p in files(d/'dimension'):
  dim=read(p)
  assert (d/'dimension_type'/(dim['type'][7:]+'.json')).exists()
- for b in dim['generator']['biome_source']['biomes']:assert (world/'biome'/(b['biome'][7:]+'.json')).exists()
+ if 'biome_source' in dim['generator']:
+  for b in dim['generator']['biome_source']['biomes']:assert (world/'biome'/(b['biome'][7:]+'.json')).exists()
+ else:assert (world/'biome'/(dim['generator']['settings']['biome'][7:]+'.json')).exists()
+for pool in (world/'template_pool').rglob('*.json'):
+ for part in read(pool)['elements']:
+  loc=part['element'].get('location','')
+  if loc.startswith('noctis:'):assert (d/'structure'/(loc[7:]+'.nbt')).is_file(),loc
+for glass in ('vesper_chalice','vesper_moon','frost_moon','dawn_sun'):
+ pieces=read(a/f'blockstates/{glass}.json')['multipart']
+ assert len(pieces)==62
+ for piece in pieces:
+  model=read(a/'models'/(piece['apply']['model'][7:]+'.json'))
+  assert model['render_type']=='minecraft:translucent'
+  assert model['elements'][0]['from'][2:]==[7] and model['elements'][0]['to'][2:]==[9]
 if len(sys.argv)>1:
  with zipfile.ZipFile(sys.argv[1]) as jar:
   assert not jar.testzip()
   assert 'br/noctis/Noctis.class' in jar.namelist()
-  assert not any('Preview' in x or 'world_preset/flat.json' in x for x in jar.namelist())
+  assert not any('Preview' in x or 'Showcase' in x or 'world_preset/flat.json' in x for x in jar.namelist())
   assert all(p.relative_to(res).as_posix() in jar.namelist() for p in res.rglob('*') if p.is_file() and 'test_instance' not in p.parts)
 print(f"{len(items)} item definitions, {len(recipes)} recipes, {len(names)} structures, {len(files(world/'biome'))} biomes, {len(files(root/'blockbench','bbmodel'))} rigs. OK")
 

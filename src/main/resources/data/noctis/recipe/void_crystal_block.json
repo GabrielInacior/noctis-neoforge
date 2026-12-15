@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:void_crystal",
+    "noctis:void_crystal",
+    "noctis:void_crystal",
+    "noctis:void_crystal"
+  ],
+  "result": {
+    "id": "noctis:void_crystal_block",
+    "count": 1
+  }
+}

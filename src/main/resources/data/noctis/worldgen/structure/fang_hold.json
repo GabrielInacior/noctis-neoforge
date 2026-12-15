@@ -9,7 +9,7 @@
   "size": 1,
   "spawn_overrides": {},
   "start_height": {
-    "absolute": -1
+    "absolute": 0
   },
   "start_pool": "noctis:fang_hold",
   "step": "surface_structures",

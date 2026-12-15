@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:scattered_bones"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "noctis:skeleton_remains"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:rib_bones"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:blood_splatter"
+          },
+          "weight": 3
+        }
+      ]
+    }
+  }
+}

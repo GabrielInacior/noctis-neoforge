@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone",
+    "noctis:sunstone"
+  ],
+  "result": {
+    "id": "noctis:sunstone_block",
+    "count": 1
+  }
+}

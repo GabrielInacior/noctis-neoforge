@@ -86,3 +86,11 @@ Pacts, bloodlines and secrets of the night.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
 
+
+# Just Enough Items shows the Noctis alchemy, rites and Blood Press when it is installed.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[29.2,)"
+    ordering="NONE"
+    side="BOTH"

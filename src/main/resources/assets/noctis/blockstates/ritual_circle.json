@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/ritual_circle"
+    },
+    "facing=east": {
+      "model": "noctis:block/ritual_circle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/ritual_circle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/ritual_circle",
+      "y": 270
+    }
+  }
+}

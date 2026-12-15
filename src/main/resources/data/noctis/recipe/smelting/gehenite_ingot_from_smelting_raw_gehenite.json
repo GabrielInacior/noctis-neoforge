@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "group": "gehenite_ingot",
+  "ingredient": "noctis:raw_gehenite",
+  "result": {
+    "id": "noctis:gehenite_ingot"
+  }
+}

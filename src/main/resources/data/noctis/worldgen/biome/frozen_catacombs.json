@@ -37,6 +37,7 @@
   "carvers": [
     "noctis:gehena/cavern",
     "noctis:gehena/grotto",
+    "noctis:gehena/cathedral",
     "noctis:gehena/canyon",
     "noctis:gehena/rift"
   ],
@@ -49,34 +50,26 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
+      "noctis:gehena/deep_lava_lake",
       "noctis:gehena/ice_lake"
     ],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep",
-      "minecraft:fossil_lower"
-    ],
+    [],
+    [],
     [],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
-      "noctis:veil_silver_ore"
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:veil_silver_ore",
+      "noctis:gehena/gehenite_ore"
     ],
     [
+      "noctis:gehena/ice_columns",
+      "noctis:gehena/rime_crystal_field",
       "noctis:gehena/ice_stalagmite",
       "noctis:gehena/icicle",
       "noctis:gehena/crypt_pillar",
@@ -84,20 +77,20 @@
       "noctis:gehena/bone_pile",
       "noctis:gehena/bone_stalactites",
       "noctis:gehena/ice_stalactites",
+      "noctis:gehena/ice_spikes_floor",
       "noctis:gehena/rime_crystals",
       "noctis:gehena/rime_crystals_hanging",
       "noctis:gehena/rime_vine_ceiling",
       "noctis:gehena/catacomb_lichen",
+      "noctis:gehena/cave_bones",
       "noctis:gehena/frost_lamps_deep"
     ],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -119,6 +112,24 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:rime_wraith",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 45
+      },
+      {
+        "type": "noctis:ice_ghoul",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 50
+      },
+      {
+        "type": "noctis:frozen_knight",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 25
       },
       {
         "type": "minecraft:stray",
@@ -162,5 +173,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.5
+  "temperature": 0.2
 }

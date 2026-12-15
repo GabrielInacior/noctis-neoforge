@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "noctis:block/bloodstone_ore"
+    "all": "noctis:block/veil_silver_ore"
   }
 }

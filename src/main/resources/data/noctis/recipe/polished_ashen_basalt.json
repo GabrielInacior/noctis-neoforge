@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:ashen_basalt",
+    "noctis:ashen_basalt",
+    "noctis:ashen_basalt",
+    "noctis:ashen_basalt"
+  ],
+  "result": {
+    "id": "noctis:polished_ashen_basalt",
+    "count": 4
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:sarcophagus"
+  ],
+  "result": {
+    "id": "noctis:open_sarcophagus",
+    "count": 1
+  }
+}

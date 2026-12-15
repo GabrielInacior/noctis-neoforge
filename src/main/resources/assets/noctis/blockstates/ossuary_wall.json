@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "noctis:block/ossuary_wall"
+      },
+      {
+        "model": "noctis:block/ossuary_wall",
+        "y": 180
+      }
+    ]
+  }
+}

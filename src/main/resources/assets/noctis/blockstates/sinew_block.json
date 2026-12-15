@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "noctis:block/sinew_block_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "noctis:block/sinew_block"
+    },
+    "axis=z": {
+      "model": "noctis:block/sinew_block_horizontal",
+      "x": 90
+    }
+  }
+}

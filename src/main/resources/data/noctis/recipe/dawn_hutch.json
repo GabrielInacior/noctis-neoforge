@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:dawn_inlay",
+    "minecraft:barrel",
+    "minecraft:bookshelf"
+  ],
+  "result": {
+    "id": "noctis:dawn_hutch",
+    "count": 1
+  }
+}

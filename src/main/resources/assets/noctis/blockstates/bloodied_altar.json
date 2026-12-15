@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/bloodied_altar"
+    },
+    "facing=east": {
+      "model": "noctis:block/bloodied_altar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/bloodied_altar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/bloodied_altar",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thornwood_button",
+    "noctis:mournwood_button",
+    "noctis:bonewood_button",
+    "noctis:glasswillow_button",
+    "noctis:cinderwood_button",
+    "noctis:frostpine_button",
+    "noctis:dunecypress_button"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/open_sarcophagus"
+    },
+    "facing=east": {
+      "model": "noctis:block/open_sarcophagus",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/open_sarcophagus",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/open_sarcophagus",
+      "y": 270
+    }
+  }
+}

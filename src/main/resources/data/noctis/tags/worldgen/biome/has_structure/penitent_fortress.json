@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "noctis:salt_of_ashes",
+      "required": false
+    },
+    {
+      "id": "noctis:penitent_dunes",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.crimson_forest.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "noctis:ambient.caverns",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.crimson_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "noctis:music.gehena"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.015
+      },
+      {
+        "particle": {
+          "type": "minecraft:falling_honey"
+        },
+        "probability": 0.002
+      },
+      {
+        "particle": {
+          "type": "minecraft:sculk_charge_pop"
+        },
+        "probability": 0.002
+      }
+    ],
+    "minecraft:visual/default_dripstone_particle": {
+      "type": "minecraft:dripping_honey"
+    },
+    "minecraft:visual/fog_color": "#7c0f26",
+    "minecraft:visual/fog_end_distance": 64.0,
+    "minecraft:visual/fog_start_distance": 0.0,
+    "minecraft:visual/sky_color": "#350711",
+    "minecraft:visual/water_fog_color": "#64061b",
+    "minecraft:visual/water_fog_end_distance": 16.0
+  },
+  "carvers": [
+    "noctis:gehena/cavern",
+    "noctis:gehena/grotto",
+    "noctis:gehena/cathedral",
+    "noctis:gehena/canyon",
+    "noctis:gehena/rift"
+  ],
+  "downfall": 0.8,
+  "effects": {
+    "foliage_color": "#99142f",
+    "grass_color": "#8a172e",
+    "water_color": "#8a0d23"
+  },
+  "features": [
+    [],
+    [
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/maw_blood_lake"
+    ],
+    [
+      "noctis:gehena/fang_geode"
+    ],
+    [],
+    [],
+    [],
+    [
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:royal_garnet_ore",
+      "noctis:gehena/hemolite_ore_rich",
+      "noctis:gehena/gehenite_ore"
+    ],
+    [
+      "noctis:gehena/flesh_pillars",
+      "noctis:gehena/maw_floor_patch",
+      "noctis:gehena/pustule_ceiling",
+      "noctis:gehena/bone_field",
+      "noctis:gehena/bone_stalactites",
+      "noctis:gehena/flesh_stalagmites",
+      "noctis:gehena/fangs_floor",
+      "noctis:gehena/fangs_ceiling",
+      "noctis:gehena/sinew_curtains",
+      "noctis:gehena/clotblooms_deep",
+      "noctis:gehena/cave_bones",
+      "noctis:gehena/cave_gore"
+    ],
+    [
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
+    ],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "noctis:blood_leech",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "noctis:gore_crawler",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 65
+      },
+      {
+        "type": "noctis:sinew_flayer",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 40
+      },
+      {
+        "type": "minecraft:spider",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:cave_spider",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 25
+      },
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:slime",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:witch",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 2
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 10
+      }
+    ],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 1.0
+}

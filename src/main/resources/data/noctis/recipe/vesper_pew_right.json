@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_inlay",
+    "minecraft:stick",
+    "minecraft:oak_stairs",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:vesper_pew_right",
+    "count": 3
+  }
+}

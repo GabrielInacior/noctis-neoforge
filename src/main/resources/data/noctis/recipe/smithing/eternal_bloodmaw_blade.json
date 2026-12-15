@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:eternal_upgrade_template",
+  "base": "noctis:exalted_bloodmaw_blade",
+  "addition": "noctis:primordial_core",
+  "result": {
+    "id": "noctis:eternal_bloodmaw_blade"
+  }
+}

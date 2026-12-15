@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:dawn_inlay",
+    "minecraft:stick",
+    "minecraft:oak_stairs",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:dawn_pew_right",
+    "count": 3
+  }
+}

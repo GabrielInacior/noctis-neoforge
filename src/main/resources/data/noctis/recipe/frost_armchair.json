@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:frost_inlay",
+    "minecraft:oak_stairs",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "noctis:frost_armchair",
+    "count": 1
+  }
+}

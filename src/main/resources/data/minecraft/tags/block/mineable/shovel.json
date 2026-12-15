@@ -1,6 +1,27 @@
 {
   "replace": false,
   "values": [
-    "noctis:dusk_sod"
+    "noctis:dusk_sod",
+    "noctis:thorn_sod",
+    "noctis:rose_loam",
+    "noctis:gravemoss_sod",
+    "noctis:grave_loam",
+    "noctis:pale_sod",
+    "noctis:pale_loam",
+    "noctis:glimmer_sod",
+    "noctis:silver_loam",
+    "noctis:cinder_sod",
+    "noctis:char_loam",
+    "noctis:gore_sod",
+    "noctis:charnel_loam",
+    "noctis:blood_sand",
+    "noctis:bone_sand",
+    "noctis:ash_sand",
+    "noctis:salt_sand",
+    "noctis:dune_sand",
+    "noctis:ember_gravel",
+    "noctis:rime_snow_block",
+    "noctis:rime_snow",
+    "noctis:blood_mud"
   ]
 }

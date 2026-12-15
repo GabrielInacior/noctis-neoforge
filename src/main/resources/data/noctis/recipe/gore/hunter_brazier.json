@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "ICI",
+    " X ",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "#minecraft:coals",
+    "X": "noctis:sunstone"
+  },
+  "result": {
+    "id": "noctis:hunter_brazier",
+    "count": 1
+  }
+}

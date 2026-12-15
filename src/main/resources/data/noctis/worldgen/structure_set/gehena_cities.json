@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:thorn_capital",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:pale_necropolis",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:cinder_forge_city",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:ashen_warcamp",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:penitent_fortress",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 102,
+    "separation": 51,
+    "salt": 51740002
+  }
+}

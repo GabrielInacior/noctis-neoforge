@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "noctis:bloodstone_ore"
+          "Name": "noctis:deepslate_bloodstone_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

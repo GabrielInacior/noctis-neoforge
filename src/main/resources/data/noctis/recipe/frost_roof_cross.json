@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:frost_inlay",
+    "minecraft:gold_ingot",
+    "minecraft:iron_bars"
+  ],
+  "result": {
+    "id": "noctis:frost_roof_cross",
+    "count": 2
+  }
+}

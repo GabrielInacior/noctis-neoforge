@@ -6,9 +6,9 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 28,
-    "separation": 12,
+    "type": "noctis:spread",
+    "spacing": 45,
+    "separation": 19,
     "salt": 30330001
   }
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:silver_nugget",
+    "noctis:silver_nugget",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "noctis:silver_shot",
+    "count": 8
+  }
+}

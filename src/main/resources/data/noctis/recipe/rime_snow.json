@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:rime_snow_block",
+    "noctis:rime_snow_block",
+    "noctis:rime_snow_block"
+  ],
+  "result": {
+    "id": "noctis:rime_snow",
+    "count": 6
+  }
+}

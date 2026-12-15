@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/dunecypress",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 4
     },
@@ -49,9 +52,8 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:sand",
-              "noctis:dunesandstone",
-              "minecraft:red_sand"
+              "noctis:dune_sand",
+              "noctis:dunesandstone"
             ],
             "offset": [
               0,

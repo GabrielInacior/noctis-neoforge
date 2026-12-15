@@ -56,6 +56,75 @@ final class UiKit {
     }
   }
 
+  static final String[] NAV = {"Grimoire", "Blood Web", "Arts"};
+
+  static net.minecraft.client.KeyMapping navKey(int i) {
+    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : NoctisClient.LIBRARY;
+  }
+
+  /** Width of the shared navigation bar, for layouts that need to leave room for it. */
+  static int navWidth(net.minecraft.client.gui.Font font) {
+    int w = 0;
+    for (int i = 0; i < NAV.length; i++) w += tabWidth(font, i) + 3;
+    return w - 3;
+  }
+
+  static int tabWidth(net.minecraft.client.gui.Font font, int i) {
+    return font.width(NAV[i]) + 14 + keyWidth(font, i) + 6;
+  }
+
+  static int keyWidth(net.minecraft.client.gui.Font font, int i) {
+    return Math.max(9, font.width(navKey(i).getTranslatedKeyMessage().getString()) + 4);
+  }
+
+  /**
+   * The bar of shortcuts shared by the Grimoire, Blood Web and Art Library: one tab per screen,
+   * each with its key on a keycap. Returns the tab under the mouse, or -1.
+   */
+  static int nav(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, int current, int mx, int my, int x, int y) {
+    int hot = -1;
+    for (int i = 0; i < NAV.length; i++) {
+      int w = tabWidth(font, i);
+      boolean over = mx >= x && mx < x + w && my >= y && my < y + 16;
+      if (over) hot = i;
+      panel(g, pact, i == current ? 1 : over ? 0 : 2, x, y, w, 16);
+      g.text(font, NAV[i], x + 7, y + 4, i == current ? 0xffffe5b4 : over ? 0xffffe5b4 : 0xffac91a2, false);
+      String key = navKey(i).getTranslatedKeyMessage().getString();
+      int kw = keyWidth(font, i), kx = x + w - kw - 6;
+      g.fill(kx, y + 3, kx + kw, y + 13, 0xff2a1d2c);
+      g.fill(kx, y + 12, kx + kw, y + 13, 0xff120c16);
+      g.centeredText(font, net.minecraft.network.chat.Component.literal(key), kx + kw / 2, y + 4, i == current ? 0xffe3ad66 : 0xff8a7a8a);
+      x += w + 3;
+    }
+    return hot;
+  }
+
+  /** Opens one of the three pact screens. */
+  static void go(int target, int pact) {
+    var mc = Minecraft.getInstance();
+    if (target == 0) {
+      mc.setScreen(null);
+      NoctisClient.command("");
+    } else if (target == 1) mc.setScreen(new WebScreen());
+    else mc.setScreen(new ArtScreen(pact));
+  }
+
+  /** Switches screens when one of the three shortcut keys is pressed; true if handled. */
+  static boolean navKey(net.minecraft.client.input.KeyEvent e, int current, int pact) {
+    for (int i = 0; i < NAV.length; i++)
+      if (navKey(i).matches(e)) {
+        if (i == current) Minecraft.getInstance().setScreen(null);
+        else go(i, pact);
+        return true;
+      }
+    if (e.key() == 258) {
+      // Tab cycles the three screens.
+      go((current + 1) % NAV.length, pact);
+      return true;
+    }
+    return false;
+  }
+
   /** The 16x16 icon of an art, or a coloured mark when the sheet is missing. */
   static void art(GuiGraphicsExtractor g, int artIndex, int x, int y, int fallback) {
     if (artIndex >= 0 && has("arts")) {

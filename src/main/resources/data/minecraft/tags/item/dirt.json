@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:thorn_sod",
+    "noctis:rose_loam",
+    "noctis:gravemoss_sod",
+    "noctis:grave_loam",
+    "noctis:pale_sod",
+    "noctis:pale_loam",
+    "noctis:glimmer_sod",
+    "noctis:silver_loam",
+    "noctis:cinder_sod",
+    "noctis:char_loam",
+    "noctis:gore_sod",
+    "noctis:charnel_loam"
+  ]
+}

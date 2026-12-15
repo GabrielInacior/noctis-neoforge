@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:redstone",
+    "minecraft:bone_meal",
+    "noctis:blood_vial"
+  ],
+  "result": {
+    "id": "noctis:ritual_circle",
+    "count": 4
+  }
+}

@@ -6,9 +6,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 40,
-    "separation": 16,
-    "salt": 30310002
+    "type": "noctis:spread",
+    "spacing": 64,
+    "separation": 26,
+    "salt": 30310002,
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
   }
 }

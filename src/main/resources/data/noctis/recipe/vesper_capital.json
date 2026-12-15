@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_inlay",
+    "minecraft:chiseled_stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:vesper_capital",
+    "count": 4
+  }
+}

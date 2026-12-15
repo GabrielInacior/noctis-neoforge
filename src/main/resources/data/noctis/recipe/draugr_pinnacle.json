@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:draugr_bricks",
+    "minecraft:iron_nugget",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:draugr_pinnacle",
+    "count": 2
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:sunken_catacombs",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:silver_mine",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:werewolf_den",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 83,
+    "separation": 42,
+    "salt": 50260002,
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 8
+    }
+  }
+}

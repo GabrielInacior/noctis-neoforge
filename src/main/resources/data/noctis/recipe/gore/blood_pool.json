@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:blood_vial",
+    "noctis:blood_vial"
+  ],
+  "result": {
+    "id": "noctis:blood_pool",
+    "count": 3
+  }
+}

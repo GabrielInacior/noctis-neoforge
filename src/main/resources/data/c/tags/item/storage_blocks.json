@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#c:storage_blocks/bloodstone",
+    "#c:storage_blocks/sunstone",
+    "#c:storage_blocks/moonsteel",
+    "#c:storage_blocks/raw_moonsteel",
+    "#c:storage_blocks/silver",
+    "#c:storage_blocks/raw_silver",
+    "#c:storage_blocks/vermilion",
+    "#c:storage_blocks/gehenite"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:dawn_inlay",
+    "minecraft:barrel",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "noctis:dawn_wares",
+    "count": 1
+  }
+}

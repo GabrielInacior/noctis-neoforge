@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    "SSS",
+    " S "
+  ],
+  "key": {
+    "S": "minecraft:mossy_stone_bricks"
+  },
+  "result": {
+    "id": "noctis:grotesque_statue",
+    "count": 1
+  }
+}

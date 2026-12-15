@@ -93,7 +93,9 @@ public class Noctis {
   static final ResourceKey<Level> REALM =
       ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("noctis", "limiar"));
 
-  public Noctis(IEventBus bus) {
+  public Noctis(IEventBus bus, net.neoforged.fml.ModContainer container) {
+    container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Config.SPEC);
+    Spread.init(bus);
     for (int i = 0; i < IDS.length; i++) {
       int id = i;
       relics.add(ITEMS.registerItem(IDS[i], p -> new Ritual(p.stacksTo(1), id)));
@@ -118,8 +120,19 @@ public class Noctis {
     Denizens.init(bus);
     Foundry.register(bus);
     Decor.init();
+    Crypt.init();
+    Gore.init(bus);
+    Chandeliers.init();
+    Hall.init(bus);
+    StructureFree.init(bus);
+    Hellfire.init(bus);
+    Eggs.init(bus);
+    Exclusive.init();
+    Voices.init();
+    Lancet.init();
     Veil.init();
     Rites.init();
+    Ores.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);
     registerTab(bus);
@@ -149,6 +162,13 @@ public class Noctis {
                       Foundry.items.values().forEach(r -> out.accept(r.get()));
                     })
                 .build());
+    tabs.register("architecture", () -> CreativeModeTab.builder()
+        .title(Component.literal("Noctis • Architecture"))
+        .icon(() -> Foundry.item("vesper_chalice").getDefaultInstance())
+        .displayItems((params, out) -> {
+          for (String id : Lancet.IDS) out.accept(Foundry.item(id));
+          for (var piece : Decor.ALL) out.accept(Foundry.item(piece.id()));
+        }).build());
     tabs.register(bus);
   }
 
@@ -247,11 +267,11 @@ public class Noctis {
               .executes(
                   c -> {
                     var p = c.getSource().getPlayerOrException();
-                    if (get(p, "path") > 0
-                        && !skill(p, s)
-                        && (get(p, "tree") & NEED[s]) == NEED[s]
-                        && points(p) > 0) put(p, "tree", get(p, "tree") | (1 << s));
-                    else say(p, "§cCheck your points and prerequisites.");
+                    // Talents now live in the Blood Web; the old command takes the matching node.
+                    int node = -1;
+                    for (var t : Web.TALENT_OF.entrySet()) if (t.getValue() == s) node = t.getKey();
+                    if (get(p, "path") == 0 || skill(p, s) || !Web.take(p, node))
+                      say(p, "§cTake it in the Blood Web (J): it needs points, Blood Level and a path.");
                     menu(p);
                     return 1;
                   }));
@@ -335,6 +355,24 @@ public class Noctis {
                   }));
     }
     cmd.then(
+        literal("hall")
+            .executes(
+                c -> {
+                  var p = c.getSource().getPlayerOrException();
+                  if (!Hall.enter(p)) say(p, "§7The Hall of Oaths opens to a bound player who has not sworn a bloodline yet.");
+                  return 1;
+                })
+            .then(
+                net.minecraft.commands.Commands.argument(
+                        "line", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 11))
+                    .executes(
+                        c -> {
+                          Hall.choose(
+                              c.getSource().getPlayerOrException(),
+                              com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "line"));
+                          return 1;
+                        })));
+    cmd.then(
         literal("respec")
             .executes(
                 c -> {
@@ -343,7 +381,7 @@ public class Noctis {
                       && !active(p, "cool")
                       && !active(p, "reset")
                       && !active(p, "end")) {
-                    put(p, "tree", 0);
+                    Web.reset(p);
                     data(p).putLong("reset", now(p) + 1200);
                   } else say(p, "§7Wait for form and respec cooldowns.");
                   menu(p);
@@ -465,6 +503,11 @@ public class Noctis {
           p.level()
               .sendParticles(
                   ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 35, .4, .6, .4, .03);
+          Web.sync(p);
+          Arts.sync(p);
+          Ledger.screen(p, -3);
+          // A new pact has no school yet: the Hall of Oaths is where a bloodline is chosen.
+          if (id != 4 && get(p, "nohall") == 0 && Hall.enter(p)) return InteractionResult.SUCCESS;
           menu(p);
         }
       }
@@ -518,8 +561,19 @@ public class Noctis {
     say(p, "§7No safe passage. Try again on solid ground.");
   }
 
+  /** A pact without a bloodline has no school yet: the player is told how to find one. */
+  static void schoolless(ServerPlayer p) {
+    if (active(p, "schoolWarn")) return;
+    data(p).putLong("schoolWarn", now(p) + 60);
+    say(p, "§7Your blood has no school yet. §fSwear the Oath of a bloodline §7to awaken your form, powers, arts and the Blood Web.");
+  }
+
   static void transform(ServerPlayer p) {
     int f = get(p, "path");
+    if (f != 0 && Bloodline.line(p) < 0) {
+      schoolless(p);
+      return;
+    }
     if (p.isSpectator()
         || !p.isAlive()
         || f == 0
@@ -533,10 +587,32 @@ public class Noctis {
     data(p).putLong("end", now(p) + (skill(p, 2) ? 400 : 240));
     data(p).putLong("cool", now(p) + (get(p, "seal") == 2 ? 520 : 700));
     Ledger.form(p, f);
+    if (winged(f, Bloodline.line(p), stage(p))) {
+      // Winged forms fly; Arts' bat-form tick takes flight away again when the form ends.
+      data(p).putLong("batform", data(p).getLongOr("end", 0));
+      p.getAbilities().mayfly = true;
+      p.onUpdateAbilities();
+    }
     Veil.transformed(p);
     p.level().playSound(null, p.blockPosition(), Sounds.get(f == 1 ? "art.transform_vampire" : f == 2 ? "art.transform_wolf" : "art.transform_hunter"), net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 1);
     Deeds.award(p, "form");
     say(p, "§d◆ " + FORM[f]);
+  }
+
+  /**
+   * Size of the form by pact, bloodline and stage. A vampire's first form is a bat; a
+   * werewolf's first form is a wolf; later stages grow. Moonhowl stays low on four legs.
+   */
+  static double formScale(int f, int line, int stage) {
+    if (f == 1) return stage <= 1 ? -.55 : stage == 2 ? 0 : line == Bloodline.DRAUGR || line == Bloodline.VESPER ? .3 : .2;
+    if (f == 2) return stage <= 1 ? -.15 : stage == 2 ? .15 : line == Bloodline.MOONHOWL ? .1 : .3;
+    return stage >= 3 ? .15 : 0;
+  }
+
+  /** Forms with wings fly: every vampire bat, the winged lords of House Vesper and the Strigoi, and the Dawn seraph. */
+  static boolean winged(int f, int line, int stage) {
+    return f == 1 && (stage <= 1 || stage >= 3 && (line == Bloodline.VESPER || line == Bloodline.STRIGOI))
+        || f == 3 && stage >= 3 && line == Bloodline.DAWN;
   }
 
   static void scale(ServerPlayer p, double value) {
@@ -576,15 +652,7 @@ public class Noctis {
     if (p.tickCount % 20 == 0) Ledger.form(p, on ? f : 0);
     if (p.tickCount % 10 == 0) Ledger.screen(p, -3);
     int line = Bloodline.line(p);
-    scale(
-        p,
-        on
-            ? line == Bloodline.MOONHOWL
-                ? -.1
-                : line == Bloodline.BLOODMAW || line == Bloodline.DRAUGR
-                    ? .3
-                    : f == 1 ? -.25 : f == 2 ? .18 : 0
-            : 0);
+    scale(p, on ? formScale(f, line, stage(p)) : 0);
     if (on) {
       if (stage(p) >= 2) buff(p, RESISTANCE, 25, 0);
       if (stage(p) >= 3 && p.tickCount % 40 == 0) p.heal(1);

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "noctis:block/gore_sod",
+    "bottom": "noctis:block/charnel_loam",
+    "side": "noctis:block/gore_sod_side"
+  }
+}

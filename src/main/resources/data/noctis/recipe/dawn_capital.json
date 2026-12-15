@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:dawn_inlay",
+    "minecraft:chiseled_stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:dawn_capital",
+    "count": 4
+  }
+}

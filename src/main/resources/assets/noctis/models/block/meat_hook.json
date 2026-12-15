@@ -1,0 +1,530 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "meat": "noctis:block/gore_carcass",
+    "iron": "noctis:block/gore_iron",
+    "chain": "minecraft:block/iron_chain",
+    "blood": "noctis:block/gore_blood",
+    "particle": "noctis:block/gore_carcass"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        12,
+        8
+      ],
+      "to": [
+        9.5,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chain",
+          "uv": [
+            0,
+            12,
+            3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#chain",
+          "uv": [
+            0,
+            12,
+            3,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          12,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        8,
+        12,
+        6.5
+      ],
+      "to": [
+        8,
+        16,
+        9.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#chain",
+          "uv": [
+            3,
+            12,
+            6,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#chain",
+          "uv": [
+            3,
+            12,
+            6,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          12,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        7.5,
+        9,
+        7.5
+      ],
+      "to": [
+        8.5,
+        12,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        8,
+        7.5
+      ],
+      "to": [
+        8.5,
+        9,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        9,
+        9.5
+      ],
+      "to": [
+        8.5,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        7,
+        8.5
+      ],
+      "to": [
+        6.5,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#meat",
+          "uv": [
+            10.5,
+            2.0,
+            11.0,
+            2.5
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "from": [
+        9.5,
+        7,
+        8.5
+      ],
+      "to": [
+        10.5,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#meat",
+          "uv": [
+            10.0,
+            2.0,
+            10.5,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#meat",
+          "uv": [
+            10.5,
+            2.0,
+            11.0,
+            2.5
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          10,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        6.5
+      ],
+      "to": [
+        11,
+        8,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#meat",
+          "uv": [
+            3.0,
+            0.0,
+            6.0,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#meat",
+          "uv": [
+            6.0,
+            0.0,
+            8.0,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#meat",
+          "uv": [
+            8.0,
+            0.0,
+            6.0,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#meat",
+          "uv": [
+            8.0,
+            0.0,
+            11.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        1,
+        6.5
+      ],
+      "to": [
+        10.5,
+        5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat",
+          "uv": [
+            11.0,
+            0.0,
+            13.5,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#meat",
+          "uv": [
+            13.5,
+            0.0,
+            16.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#meat",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#meat",
+          "uv": [
+            2.0,
+            2.0,
+            0.0,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": "#meat",
+          "uv": [
+            2.0,
+            2.0,
+            4.5,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        -1,
+        7
+      ],
+      "to": [
+        10,
+        1,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat",
+          "uv": [
+            4.5,
+            2.0,
+            6.5,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#meat",
+          "uv": [
+            4.5,
+            2.0,
+            6.5,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#meat",
+          "uv": [
+            6.5,
+            2.0,
+            8.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#meat",
+          "uv": [
+            8.0,
+            2.0,
+            6.5,
+            3.0
+          ]
+        },
+        "down": {
+          "texture": "#meat",
+          "uv": [
+            8.0,
+            2.0,
+            10.0,
+            3.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.75,
+        -3,
+        8.25
+      ],
+      "to": [
+        8.25,
+        -1,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blood"
+        },
+        "south": {
+          "texture": "#blood"
+        },
+        "east": {
+          "texture": "#blood"
+        },
+        "west": {
+          "texture": "#blood"
+        },
+        "down": {
+          "texture": "#blood"
+        }
+      }
+    }
+  ]
+}

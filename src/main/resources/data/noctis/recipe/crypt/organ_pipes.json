@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "G G",
+    "GGG",
+    "PPP"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "noctis:organ_pipes",
+    "count": 1
+  }
+}

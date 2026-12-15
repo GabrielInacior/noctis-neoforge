@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "noctis:ember_fen",
+      "required": false
+    },
+    {
+      "id": "noctis:obsidian_spires",
+      "required": false
+    }
+  ]
+}

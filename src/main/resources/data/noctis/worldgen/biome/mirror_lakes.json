@@ -42,49 +42,42 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "noctis:gehena/deep_lava_lake"
     ],
     [
-      "minecraft:amethyst_geode",
       "noctis:gehena/mirror_geode",
-      "noctis:gehena/calcite_boulder"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
-    [],
-    [],
-    [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
-      "noctis:veil_silver_ore"
+      "noctis:gehena/mirror_boulder"
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/floating_isles",
+      "noctis:gehena/crystal_spires",
+      "noctis:gehena/colossus_trees_rare"
+    ],
+    [],
+    [
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:veil_silver_ore",
+      "noctis:gehena/gehenite_ore"
+    ],
+    [],
+    [
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
       "noctis:gehena/glasswillow_trees",
-      "minecraft:pale_moss_patch",
       "noctis:gehena/ghostroot_strands",
-      "minecraft:patch_waterlily",
       "noctis:gehena/mirror_flora",
-      "noctis:gehena/spirit_wisps"
+      "noctis:gehena/spirit_wisps",
+      "noctis:gehena/mirror_crystals"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": true,
   "spawn_costs": {
@@ -111,6 +104,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:shard_dancer",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 45
+      },
+      {
+        "type": "noctis:glass_heron",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 35
       },
       {
         "type": "minecraft:enderman",

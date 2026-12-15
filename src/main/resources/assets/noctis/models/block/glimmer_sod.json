@@ -1,0 +1,94 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "noctis:block/glimmer_sod_side",
+    "f_down": "noctis:block/silver_loam",
+    "f_up": "noctis:block/glimmer_sod",
+    "f_north": "noctis:block/glimmer_sod_side",
+    "f_south": "noctis:block/glimmer_sod_side",
+    "f_west": "noctis:block/glimmer_sod_side",
+    "f_east": "noctis:block/glimmer_sod_side",
+    "g_up": "noctis:block/glimmer_sod_glow",
+    "g_north": "noctis:block/glimmer_sod_side_glow",
+    "g_south": "noctis:block/glimmer_sod_side_glow",
+    "g_west": "noctis:block/glimmer_sod_side_glow",
+    "g_east": "noctis:block/glimmer_sod_side_glow"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#f_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#f_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#f_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#f_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#f_east",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "texture": "#g_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#g_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#g_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#g_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#g_east",
+          "cullface": "east"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/broken_column"
+    },
+    "facing=east": {
+      "model": "noctis:block/broken_column",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/broken_column",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/broken_column",
+      "y": 270
+    }
+  }
+}

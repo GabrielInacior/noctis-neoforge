@@ -1880,6 +1880,7 @@ def main(only=None):
                 print(f'{p.name}: {n} cubes, texture rows {rows}')
     for w in warn: print('warning:', w)
     subprocess.run([sys.executable, str(BB / 'export.py')], check=True)
+    if not only: icons()
 
 
 # ---------------------------------------------------------------- review renderer
@@ -2042,9 +2043,369 @@ def review(out, sets=SETS_ALL):
         print('review', s)
 
 
+def gallery():
+    """docs/gallery/armor-3d-0.3.png: every set at every tier, three-quarter front and back."""
+    rows = []
+    for s in SETS_ALL:
+        row = []
+        for t in range(5):
+            bx = dressed(s, t)
+            pair = grid_sheet([[cell(render(bx, -38, 12, 4), f'{s} {TIER_NAME[t]}'), cell(render(bx, 150, 10, 4), 'back')]], 0)
+            row.append(pair)
+        rows.append(row)
+    out = ROOT / 'docs/gallery/armor-3d-0.3.png'
+    grid_sheet(rows, 6).convert('RGB').save(out)
+    print('gallery', out)
+
+
+# ---------------------------------------------------------------- inventory icons
+# Every tiered blade and armour icon is redrawn inside vanilla's own footprint: the blade on
+# iron_sword's silhouette (diagonal, 2-3 px blade, compact guard), the armour on the iron
+# helmet, chestplate, leggings and boots masks, so nothing looks bigger than vanilla gear in a
+# slot. Sets differ by palette and motif, tiers by fittings: Initiate plain dark iron, Adept the set
+# trim, Ascendant gilt and a cut gem, Exalted a glowing fuller and gem light, Eternal white gold
+# over void. Socket overlays are re-placed on the new drawings.
+
+ITEM = ASSETS / 'textures/item'
+HEADS = {'vesper': 'crest', 'strigoi': 'ears', 'lilin': 'circlet', 'draugr': 'greathelm', 'frost': 'wolf', 'moonhowl': 'ears',
+         'bloodmaw': 'horns', 'thornhide': 'antlers', 'dawn': 'hat', 'gunwarden': 'tricorn', 'arcanum': 'hood', 'nightblade': 'mask'}
+CLOTH_BODY = {'strigoi', 'lilin', 'dawn', 'gunwarden', 'arcanum'}
+CHEST = {'vesper': 'collar', 'strigoi': 'ribs', 'lilin': 'stripe', 'draugr': 'stripe', 'frost': 'collar', 'moonhowl': 'gem',
+         'bloodmaw': 'cross', 'thornhide': 'ribs', 'dawn': 'gem', 'gunwarden': 'diag', 'arcanum': 'diag', 'nightblade': 'cross'}
+_jar = {}
+
+
+def vanilla(name):
+    if name not in _jar:
+        with zipfile.ZipFile(JAR) as z:
+            _jar[name] = Image.open(io.BytesIO(z.read(f'assets/minecraft/textures/item/{name}.png'))).convert('RGBA')
+    return _jar[name]
+
+
+def levels(im):
+    """Vanilla pixels as ramp levels 0..5 by brightness rank (outline 0, highlight 5)."""
+    lum = lambda p: .3 * p[0] + .59 * p[1] + .11 * p[2]
+    vals = sorted({round(lum(im.getpixel((x, y)))) for x in range(16) for y in range(16) if im.getpixel((x, y))[3]})
+    out = {}
+    for x in range(16):
+        for y in range(16):
+            p = im.getpixel((x, y))
+            if p[3]:
+                k = vals.index(round(lum(p)))
+                out[(x, y)] = 0 if k == 0 else 1 + round(4 * (k - 1) / max(1, len(vals) - 2))
+    return out
+
+
+def paint_icon(cells):
+    im = Image.new('RGBA', (16, 16))
+    for (x, y), (r, lv) in cells.items():
+        if 0 <= x < 16 and 0 <= y < 16:
+            im.putpixel((x, y), rgb(ramp(r)[max(0, min(5, lv))]) + (255,))
+    return im
+
+
+def blade_icon(s, t):
+    _, (steel, guard, grip, stone) = kit(s, t)
+    base = vanilla('iron_sword')
+    lv = levels(base)
+    cells = {}
+    for (x, y), l in lv.items():
+        p = base.getpixel((x, y))
+        brown = p[0] - p[2] > 25
+        if brown: cells[(x, y)] = (grip, min(5, l + 1) if l else 0)
+        elif x <= 2 and y >= 13: cells[(x, y)] = (guard, l)
+        elif x - y <= -3: cells[(x, y)] = (guard, l)
+        else: cells[(x, y)] = (steel, l)
+    if t >= 2:
+        for x, y in ((2, 6), (9, 13), (1, 14)): cells[(x, y)] = (stone, 4)
+    if t >= 3:   # the fuller burns with the pact gem
+        for (x, y), (r, l) in list(cells.items()):
+            if r == steel and l == 4 and x - y > -2: cells[(x, y)] = (stone, 4 if t == 3 else 5)
+    if t >= 4:
+        cells[(15, 0)] = (stone, 5); cells[(14, 0)] = ('parch', 5)
+    return paint_icon(cells)
+
+
+def armor_icon(s, piece, t):
+    (plate, cloth, trim, stone), _ = kit(s, t)
+    body = cloth if s in CLOTH_BODY and piece != 'boots' else plate
+    if piece == 'helmet' and HEADS[s] in ('ears', 'hood', 'mask', 'wolf'): body = cloth if s != 'frost' else plate
+    base = vanilla('iron_' + piece)
+    lv = levels(base)
+    cells = {k: (body, l) for k, l in lv.items()}
+    inner = {k for k, l in lv.items() if l > 0}
+    xs = [x for x, _ in lv]; ys = [y for _, y in lv]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    tr = lambda k, l=3: (trim, l) if t else (plate, l + 1)
+
+    def put(x, y, r, l):
+        if x0 <= x <= x1 and y0 <= y <= y1: cells[(x, y)] = (r, l)
+    if piece == 'helmet':
+        kind = HEADS[s]
+        if kind in ('hat', 'tricorn'):
+            cells = {}
+            for y in range(3, 8):
+                for x in range(5 - (y > 5), 11 + (y > 5)):
+                    edge = x in (5 - (y > 5), 10 + (y > 5)) or y == 3
+                    cells[(x, y)] = (cloth, 0 if edge else 4 if x < 7 else 3)
+            for x in range(3, 13):
+                cells[(x, 8)] = (cloth, 2); cells[(x, 9)] = (cloth, 0)
+            cells[(3, 8)] = cells[(12, 8)] = (cloth, 0)
+            if kind == 'tricorn':
+                for x, y in ((3, 7), (12, 7), (3, 6), (12, 6)): cells[(x, y)] = (cloth, 0 if y == 6 else 3)
+                for x in (6, 9): cells[(x, 7)] = (stone if t else plate, 4)
+                cells[(7, 7)] = cells[(8, 7)] = (plate, 3)
+            else:
+                for x in range(5, 11): cells[(x, 6)] = (trim if t else plate, 3 + (x < 7))
+                cells[(7, 6)] = cells[(8, 6)] = (stone, 4)
+            if t >= 2:
+                for x in range(4, 12): cells[(x, 8)] = (trim, 4 if x < 8 else 3)
+            if t >= 3:
+                cells[(10, 3)] = (stone, 5); cells[(11, 4)] = (trim, 4); cells[(10, 4)] = (trim, 3)
+        else:
+            if kind in ('greathelm', 'mask'):   # closed face
+                for x in range(4, 12):
+                    for y in (9, 10):
+                        if (x, y) not in cells: cells[(x, y)] = (plate, 3 if kind == 'greathelm' else 2)
+                for x in range(4, 12): cells[(x, 11)] = (plate, 0)
+                if kind == 'greathelm':
+                    for x in range(5, 11): cells[(x, 8)] = (plate, 0)
+                    cells[(7, 9)] = cells[(8, 9)] = (plate, 0)
+            if kind == 'crest':
+                for y in range(3, 8): cells[(7, y)] = tr(0, 4); cells[(8, y)] = tr(0, 3)
+            if kind == 'circlet':
+                for x in range(4, 12): cells[(x, 6)] = tr(0, 4 if x < 8 else 3)
+                cells[(7, 6)] = cells[(8, 6)] = (stone, 4)
+            if kind in ('ears', 'wolf'):
+                for x, y in ((4, 3), (11, 3), (4, 4), (11, 4), (3, 3), (12, 3)): cells[(x, y)] = (body if kind == 'ears' else cloth, 0 if (x in (3, 12)) else 3)
+            if kind in ('horns', 'antlers') and t:
+                hm = 'bone' if t < 4 else 'ivory'
+                for x, y in ((3, 3), (3, 4), (4, 5), (12, 3), (12, 4), (11, 5)): cells[(x, y)] = (hm, 4 if x < 8 else 3)
+                if kind == 'antlers':
+                    for x, y in ((5, 3), (10, 3)): cells[(x, y)] = (hm, 4)
+            if kind == 'wolf':
+                for y in range(5, 9): cells[(7, y)] = ('bone', 4); cells[(8, y)] = ('bone', 3)
+            if s == 'moonhowl':
+                for x, y in ((7, 5), (6, 6), (6, 7), (7, 8)): cells[(x, y)] = tr(0, 4)
+            if kind == 'hood' and (5, 8) in cells or kind == 'hood':
+                cells[(5, 9)] = (trim if t else plate, 4); cells[(5, 8)] = (trim if t else plate, 3)
+            if t >= 2:
+                cells[(7, 4)] = (stone, 4); cells[(8, 4)] = (stone, 3)
+            if t >= 3:
+                for x, y in ((3, 3), (12, 3)):
+                    if (x, y) in cells: cells[(x, y)] = (stone, 5)
+                if kind == 'greathelm' or kind == 'mask':
+                    for x in (5, 6, 9, 10): cells[(x, 9)] = (stone, 5)
+            if t >= 4:
+                for x in range(5, 11): cells[(x, 3)] = ('parch', 5 if x < 8 else 4)
+    elif piece == 'chestplate':
+        motif = CHEST[s]
+        if t:
+            if motif == 'collar':
+                for (x, y) in list(inner):
+                    if y <= 3: put(x, y, ('fur' if s == 'frost' else trim), 4 if x < 8 else 3)
+            if motif == 'stripe':
+                for y in range(3, 14):
+                    if (7, y) in inner: put(7, y, trim if s != 'draugr' else cloth, 4); put(8, y, trim if s != 'draugr' else cloth, 3)
+            if motif == 'ribs':
+                for y in (5, 7, 9):
+                    for x in range(4, 12):
+                        if (x, y) in inner and x not in (7, 8): put(x, y, 'bone' if s == 'strigoi' else trim, 4 if x < 8 else 3)
+            if motif in ('cross', 'diag'):
+                for k in range(9):
+                    for x, y in ((3 + k, 4 + k),) + (((12 - k, 4 + k),) if motif == 'cross' else ()):
+                        if (x, y) in inner: put(x, y, trim if s != 'nightblade' else 'leather', 3)
+        if motif in ('gem', 'collar') or t >= 2:
+            put(7, 6, stone, 5 if t >= 3 else 4); put(8, 6, stone, 3); put(7, 7, stone, 3); put(8, 7, stone, 2)
+        if t >= 4:
+            for (x, y) in inner:
+                if (x, y + 1) not in lv or (x - 1, y) not in lv: cells[(x, y)] = ('parch', 4)
+    elif piece == 'leggings':
+        if t:
+            for (x, y) in inner:
+                if y <= y0 + 1: cells[(x, y)] = (trim, 4 if x < 8 else 3)
+        if t >= 2:
+            put(5, 8, stone, 4); put(10, 8, stone, 4)
+        if t >= 3:
+            put(7, 3, stone, 5); put(8, 3, stone, 4)
+        if t >= 4:
+            for (x, y) in inner:
+                if (x - 1, y) not in lv or (x + 1, y) not in lv: cells[(x, y)] = ('parch', 4)
+    else:
+        if t:
+            ys_ = sorted({y for _, y in inner})
+            for (x, y) in inner:
+                if y in ys_[:2]: cells[(x, y)] = ('fur' if s == 'frost' else trim, 4 if x < 8 else 3)
+        if t >= 2:
+            for (x, y) in inner:
+                if y == y1 - 1 and lv[(x, y)] >= 3: cells[(x, y)] = (stone, 4)
+        if t >= 4:
+            for (x, y) in inner:
+                if y == y1 - 2: cells[(x, y)] = ('parch', 4)
+    return paint_icon(cells)
+
+
+def socket_spots(images):
+    """Three socket spots whose 2x2 corner is opaque and not outline in every tier's drawing."""
+    def solid(im, x, y):
+        p = im.getpixel((x, y))
+        return p[3] and sum(p[:3]) > 90
+    spots = []
+    for y in range(15):
+        for x in range(15):
+            if all(solid(im, i, j) for im in images for i, j in ((x, y), (x + 1, y), (x, y + 1))):
+                spots.append((abs(x - 7.5) + abs(y - 7.5), x, y))
+    for gap in (4, 3, 2, 1):
+        chosen = []
+        for _, x, y in sorted(spots):
+            if all(abs(x - a) + abs(y - b) >= gap for a, b in chosen): chosen.append((x, y))
+            if len(chosen) == 3: return chosen
+    raise ValueError('no socket room')
+
+
+VANILLA_BOX = {'helmet': (3, 3, 13, 12), 'chestplate': (1, 2, 15, 15), 'leggings': (3, 2, 13, 14), 'boots': (1, 3, 15, 13)}
+
+
+def fit_boots(src):
+    """Boots are two shapes: each boot is fitted on its own into one half of vanilla's box, so
+    the gap between them survives."""
+    a = src.getchannel('A')
+    cols = [any(a.getpixel((x, y)) for y in range(16)) for x in range(16)]
+    runs, x = [], 0
+    while x < 16:
+        if cols[x]:
+            start = x
+            while x < 16 and cols[x]:
+                x += 1
+            runs.append((start, x))
+        x += 1
+    if len(runs) != 2:
+        box = a.getbbox()
+        mid = (box[0] + box[2]) // 2
+        runs = [(box[0], mid), (mid, box[2])]
+    out = Image.new('RGBA', (16, 16))
+    for (x0, x1), half in zip(runs, ((1, 3, 7, 13), (9, 3, 15, 13))):
+        piece = Image.new('RGBA', (16, 16))
+        piece.paste(src.crop((x0, 0, x1, 16)), (x0, 0))
+        VANILLA_BOX['_half'] = half
+        fitted = fit_icon(piece, '_half')
+        out.alpha_composite(fitted)
+    return out
+
+
+def fit_icon(src, part):
+    """Shrinks a 16x16 icon into vanilla's box for the piece, keeping it pixel art: every target
+    pixel takes the most common opaque colour of the source pixels it covers, the shape comes from
+    an alpha majority, and the outline is redrawn in the icon's own darkest edge colour."""
+    from collections import Counter
+    box = src.getchannel('A').getbbox()
+    if box is None:
+        return src
+    x0, y0, x1, y1 = box
+    bx0, by0, bx1, by1 = VANILLA_BOX[part]
+    tw, th = bx1 - bx0, by1 - by0
+    sw, sh = x1 - x0, y1 - y0
+    if sw <= tw and sh <= th:
+        out = Image.new('RGBA', (16, 16))
+        out.paste(src.crop(box), (bx0 + (tw - sw) // 2, by0 + (th - sh) // 2))
+        return out
+    px = src.load()
+    edge = Counter()
+    for y in range(16):
+        for x in range(16):
+            if px[x, y][3] and any(not (0 <= x + dx < 16 and 0 <= y + dy < 16) or not px[x + dx, y + dy][3]
+                                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                edge[px[x, y][:3]] += 1
+    outline = min(edge, key=lambda c: sum(c)) if edge else (20, 14, 20)
+    out = Image.new('RGBA', (16, 16))
+    op = out.load()
+    for ty in range(th):
+        for tx in range(tw):
+            ax, bx = x0 + tx * sw / tw, x0 + (tx + 1) * sw / tw
+            ay, by = y0 + ty * sh / th, y0 + (ty + 1) * sh / th
+            colours, filled, total = Counter(), 0, 0
+            for sy in range(int(ay), max(int(ay) + 1, int(by + .999))):
+                for sx in range(int(ax), max(int(ax) + 1, int(bx + .999))):
+                    if sx >= 16 or sy >= 16:
+                        continue
+                    total += 1
+                    c = px[sx, sy]
+                    if c[3]:
+                        filled += 1
+                        # Interior colours count double so the outline does not swallow details.
+                        colours[c[:3]] += 1 if c[:3] == outline else 2
+            if total and filled * 2 >= total:
+                op[bx0 + tx, by0 + ty] = colours.most_common(1)[0][0] + (255,)
+    for y in range(16):
+        for x in range(16):
+            if op[x, y][3] and any(not (0 <= x + dx < 16 and 0 <= y + dy < 16) or not op[x + dx, y + dy][3]
+                                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                op[x, y] = outline + (255,)
+    return out
+
+
+# The unique armour drawings sprites.py makes, kept aside so fitting never compounds.
+ORIG = Path(__file__).resolve().parent / 'icon_sources'
+
+
+def icons():
+    ORIG.mkdir(exist_ok=True)
+    for f in ITEM.glob('*.png'):
+        part = next((p for p in VANILLA_BOX if f.stem.endswith('_' + p)), None)
+        if part is None or f.stem.startswith('socket_'):
+            continue
+        # A drawing that overflows vanilla's box is a fresh one from sprites.py: keep it as the source.
+        box, (bx0, by0, bx1, by1) = Image.open(f).getchannel('A').getbbox(), VANILLA_BOX[part]
+        if box and (box[0] < bx0 or box[1] < by0 or box[2] > bx1 or box[3] > by1):
+            (ORIG / f.name).write_bytes(f.read_bytes())
+    if not JAR.is_file():
+        print('regalia: client jar missing, icons left as drawn by sprites.py'); return
+    for s in SETS_ALL:
+        for part in ['blade'] + PIECES:
+            # Blades are redrawn on vanilla's sword; armour keeps the unique drawing from
+            # sprites.py, only fitted into vanilla's footprint for that piece.
+            ims = [blade_icon(s, t) if part == 'blade' else (fit_boots if part == 'boots' else lambda im: fit_icon(im, part))(Image.open(ORIG / f'{TIERS[t]}{s}_{part}.png').convert('RGBA')) for t in range(5)]
+            for t, im in enumerate(ims): im.save(ITEM / f'{TIERS[t]}{s}_{part}.png')
+            for i, (x, y) in enumerate(socket_spots(ims)):
+                m = Image.new('RGBA', (16, 16))
+                m.putpixel((x, y), (255, 255, 255, 255)); m.putpixel((x + 1, y), (190, 190, 190, 255)); m.putpixel((x, y + 1), (150, 150, 150, 255))
+                m.save(ITEM / f'socket_{s}_{part}_{i}.png')
+    print('regalia: 300 icons redrawn on vanilla footprints')
+
+
+def gear_sheet():
+    """docs/gallery/gear-0.3.png: per set, each piece as vanilla iron, diamond, netherite, then the five tiers, at 6x and 1x."""
+    S, gap = 6, 4
+    parts = ['blade'] + PIECES
+    van = {'blade': 'sword', 'helmet': 'helmet', 'chestplate': 'chestplate', 'leggings': 'leggings', 'boots': 'boots'}
+    cols = len(parts) * 8
+    W = 90 + cols * (16 * S + gap) + 20 + len(parts) * 8 * 18
+    out = Image.new('RGBA', (W, 24 + len(SETS_ALL) * (16 * S + 10)), (139, 139, 139, 255))
+    d = ImageDraw.Draw(out)
+    f = ImageFont.load_default(size=12)
+    for k, p in enumerate(parts):
+        d.text((90 + k * 8 * (16 * S + gap), 4), p + ':  iron  diamond  netherite | Init  Adept  Asc  Exal  Eter', fill=(20, 20, 20, 255), font=f)
+    for r, s in enumerate(SETS_ALL):
+        y = 24 + r * (16 * S + 10)
+        d.text((6, y + 40), s, fill=(20, 20, 20, 255), font=f)
+        x, small = 90, 90 + cols * (16 * S + gap) + 20
+        for p in parts:
+            ims = [vanilla(m + '_' + van[p]) for m in ('iron', 'diamond', 'netherite')] + \
+                  [Image.open(ITEM / f'{TIERS[t]}{s}_{p}.png').convert('RGBA') for t in range(5)]
+            for im in ims:
+                out.alpha_composite(im.resize((16 * S, 16 * S), Image.NEAREST), (x, y)); x += 16 * S + gap
+                out.alpha_composite(im, (small, y + 40)); small += 18
+            x += 0
+    out.convert('RGB').save(ROOT / 'docs/gallery/gear-0.3.png')
+    print('gear sheet written')
+
+
 if __name__ == '__main__':
     if '--review' in sys.argv:
         k = sys.argv.index('--review')
         review(sys.argv[k + 1], sys.argv[k + 2:] or SETS_ALL)
+    elif '--gallery' in sys.argv:
+        gallery()
+        gear_sheet()
     else:
         main(sys.argv[1:])

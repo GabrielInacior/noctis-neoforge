@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/cobwebbed_shelf"
+    },
+    "facing=east": {
+      "model": "noctis:block/cobwebbed_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/cobwebbed_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/cobwebbed_shelf",
+      "y": 270
+    }
+  }
+}

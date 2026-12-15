@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "noctis:block/bone_mass_top",
+    "side": "noctis:block/bone_mass"
+  }
+}

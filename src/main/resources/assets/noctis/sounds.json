@@ -312,5 +312,348 @@
         "stream": true
       }
     ]
+  },
+  "fiend.growl.ambient": {
+    "subtitle": "subtitles.noctis.fiend.growl.ambient",
+    "sounds": [
+      "noctis:fiend/growl.ambient_1",
+      "noctis:fiend/growl.ambient_2"
+    ]
+  },
+  "fiend.growl.hurt": {
+    "subtitle": "subtitles.noctis.fiend.growl.hurt",
+    "sounds": [
+      "noctis:fiend/growl.hurt_1",
+      "noctis:fiend/growl.hurt_2",
+      "noctis:fiend/growl.hurt_3"
+    ]
+  },
+  "fiend.growl.death": {
+    "subtitle": "subtitles.noctis.fiend.growl.death",
+    "sounds": [
+      "noctis:fiend/growl.death_1",
+      "noctis:fiend/growl.death_2"
+    ]
+  },
+  "fiend.moan.ambient": {
+    "subtitle": "subtitles.noctis.fiend.moan.ambient",
+    "sounds": [
+      "noctis:fiend/moan.ambient_1",
+      "noctis:fiend/moan.ambient_2"
+    ]
+  },
+  "fiend.moan.hurt": {
+    "subtitle": "subtitles.noctis.fiend.moan.hurt",
+    "sounds": [
+      "noctis:fiend/moan.hurt_1",
+      "noctis:fiend/moan.hurt_2",
+      "noctis:fiend/moan.hurt_3"
+    ]
+  },
+  "fiend.moan.death": {
+    "subtitle": "subtitles.noctis.fiend.moan.death",
+    "sounds": [
+      "noctis:fiend/moan.death_1",
+      "noctis:fiend/moan.death_2"
+    ]
+  },
+  "fiend.rattle.ambient": {
+    "subtitle": "subtitles.noctis.fiend.rattle.ambient",
+    "sounds": [
+      "noctis:fiend/rattle.ambient_1",
+      "noctis:fiend/rattle.ambient_2",
+      "noctis:fiend/rattle.ambient_3"
+    ]
+  },
+  "fiend.rattle.hurt": {
+    "subtitle": "subtitles.noctis.fiend.rattle.hurt",
+    "sounds": [
+      "noctis:fiend/rattle.hurt_1",
+      "noctis:fiend/rattle.hurt_2",
+      "noctis:fiend/rattle.hurt_3"
+    ]
+  },
+  "fiend.rattle.death": {
+    "subtitle": "subtitles.noctis.fiend.rattle.death",
+    "sounds": [
+      "noctis:fiend/rattle.death_1",
+      "noctis:fiend/rattle.death_2"
+    ]
+  },
+  "fiend.hiss.ambient": {
+    "subtitle": "subtitles.noctis.fiend.hiss.ambient",
+    "sounds": [
+      "noctis:fiend/hiss.ambient_1",
+      "noctis:fiend/hiss.ambient_2"
+    ]
+  },
+  "fiend.hiss.hurt": {
+    "subtitle": "subtitles.noctis.fiend.hiss.hurt",
+    "sounds": [
+      "noctis:fiend/hiss.hurt_1",
+      "noctis:fiend/hiss.hurt_2",
+      "noctis:fiend/hiss.hurt_3"
+    ]
+  },
+  "fiend.hiss.death": {
+    "subtitle": "subtitles.noctis.fiend.hiss.death",
+    "sounds": [
+      "noctis:fiend/hiss.death_1",
+      "noctis:fiend/hiss.death_2"
+    ]
+  },
+  "fiend.wail.ambient": {
+    "subtitle": "subtitles.noctis.fiend.wail.ambient",
+    "sounds": [
+      "noctis:fiend/wail.ambient_1",
+      "noctis:fiend/wail.ambient_2"
+    ]
+  },
+  "fiend.wail.hurt": {
+    "subtitle": "subtitles.noctis.fiend.wail.hurt",
+    "sounds": [
+      "noctis:fiend/wail.hurt_1",
+      "noctis:fiend/wail.hurt_2"
+    ]
+  },
+  "fiend.wail.death": {
+    "subtitle": "subtitles.noctis.fiend.wail.death",
+    "sounds": [
+      "noctis:fiend/wail.death_1"
+    ]
+  },
+  "fiend.screech.ambient": {
+    "subtitle": "subtitles.noctis.fiend.screech.ambient",
+    "sounds": [
+      "noctis:fiend/screech.ambient_1",
+      "noctis:fiend/screech.ambient_2",
+      "noctis:fiend/screech.ambient_3"
+    ]
+  },
+  "fiend.screech.hurt": {
+    "subtitle": "subtitles.noctis.fiend.screech.hurt",
+    "sounds": [
+      "noctis:fiend/screech.hurt_1",
+      "noctis:fiend/screech.hurt_2",
+      "noctis:fiend/screech.hurt_3"
+    ]
+  },
+  "fiend.screech.death": {
+    "subtitle": "subtitles.noctis.fiend.screech.death",
+    "sounds": [
+      "noctis:fiend/screech.death_1",
+      "noctis:fiend/screech.death_2"
+    ]
+  },
+  "npc.vampire.ambient": {
+    "subtitle": "subtitles.noctis.npc.vampire.ambient",
+    "sounds": [
+      "noctis:npc/vampire.ambient_1",
+      "noctis:npc/vampire.ambient_2"
+    ]
+  },
+  "npc.vampire.hurt": {
+    "subtitle": "subtitles.noctis.npc.vampire.hurt",
+    "sounds": [
+      "noctis:npc/vampire.hurt_1",
+      "noctis:npc/vampire.hurt_2"
+    ]
+  },
+  "npc.vampire.death": {
+    "subtitle": "subtitles.noctis.npc.vampire.death",
+    "sounds": [
+      "noctis:npc/vampire.death_1"
+    ]
+  },
+  "npc.vampire.yes": {
+    "subtitle": "subtitles.noctis.npc.vampire.yes",
+    "sounds": [
+      "noctis:npc/vampire.yes_1",
+      "noctis:npc/vampire.yes_2"
+    ]
+  },
+  "npc.vampire.no": {
+    "subtitle": "subtitles.noctis.npc.vampire.no",
+    "sounds": [
+      "noctis:npc/vampire.no_1",
+      "noctis:npc/vampire.no_2"
+    ]
+  },
+  "guard.vampire.ambient": {
+    "subtitle": "subtitles.noctis.guard.vampire.ambient",
+    "sounds": [
+      "noctis:guard/vampire.ambient_1",
+      "noctis:guard/vampire.ambient_2"
+    ]
+  },
+  "guard.vampire.hurt": {
+    "subtitle": "subtitles.noctis.guard.vampire.hurt",
+    "sounds": [
+      "noctis:guard/vampire.hurt_1",
+      "noctis:guard/vampire.hurt_2",
+      "noctis:guard/vampire.hurt_3"
+    ]
+  },
+  "guard.vampire.death": {
+    "subtitle": "subtitles.noctis.guard.vampire.death",
+    "sounds": [
+      "noctis:guard/vampire.death_1",
+      "noctis:guard/vampire.death_2"
+    ]
+  },
+  "npc.wolf.ambient": {
+    "subtitle": "subtitles.noctis.npc.wolf.ambient",
+    "sounds": [
+      "noctis:npc/wolf.ambient_1",
+      "noctis:npc/wolf.ambient_2"
+    ]
+  },
+  "npc.wolf.hurt": {
+    "subtitle": "subtitles.noctis.npc.wolf.hurt",
+    "sounds": [
+      "noctis:npc/wolf.hurt_1",
+      "noctis:npc/wolf.hurt_2"
+    ]
+  },
+  "npc.wolf.death": {
+    "subtitle": "subtitles.noctis.npc.wolf.death",
+    "sounds": [
+      "noctis:npc/wolf.death_1"
+    ]
+  },
+  "npc.wolf.yes": {
+    "subtitle": "subtitles.noctis.npc.wolf.yes",
+    "sounds": [
+      "noctis:npc/wolf.yes_1",
+      "noctis:npc/wolf.yes_2"
+    ]
+  },
+  "npc.wolf.no": {
+    "subtitle": "subtitles.noctis.npc.wolf.no",
+    "sounds": [
+      "noctis:npc/wolf.no_1",
+      "noctis:npc/wolf.no_2"
+    ]
+  },
+  "guard.wolf.ambient": {
+    "subtitle": "subtitles.noctis.guard.wolf.ambient",
+    "sounds": [
+      "noctis:guard/wolf.ambient_1",
+      "noctis:guard/wolf.ambient_2"
+    ]
+  },
+  "guard.wolf.hurt": {
+    "subtitle": "subtitles.noctis.guard.wolf.hurt",
+    "sounds": [
+      "noctis:guard/wolf.hurt_1",
+      "noctis:guard/wolf.hurt_2",
+      "noctis:guard/wolf.hurt_3"
+    ]
+  },
+  "guard.wolf.death": {
+    "subtitle": "subtitles.noctis.guard.wolf.death",
+    "sounds": [
+      "noctis:guard/wolf.death_1",
+      "noctis:guard/wolf.death_2"
+    ]
+  },
+  "npc.hunter.ambient": {
+    "subtitle": "subtitles.noctis.npc.hunter.ambient",
+    "sounds": [
+      "noctis:npc/hunter.ambient_1",
+      "noctis:npc/hunter.ambient_2"
+    ]
+  },
+  "npc.hunter.hurt": {
+    "subtitle": "subtitles.noctis.npc.hunter.hurt",
+    "sounds": [
+      "noctis:npc/hunter.hurt_1",
+      "noctis:npc/hunter.hurt_2"
+    ]
+  },
+  "npc.hunter.death": {
+    "subtitle": "subtitles.noctis.npc.hunter.death",
+    "sounds": [
+      "noctis:npc/hunter.death_1"
+    ]
+  },
+  "npc.hunter.yes": {
+    "subtitle": "subtitles.noctis.npc.hunter.yes",
+    "sounds": [
+      "noctis:npc/hunter.yes_1",
+      "noctis:npc/hunter.yes_2"
+    ]
+  },
+  "npc.hunter.no": {
+    "subtitle": "subtitles.noctis.npc.hunter.no",
+    "sounds": [
+      "noctis:npc/hunter.no_1",
+      "noctis:npc/hunter.no_2"
+    ]
+  },
+  "guard.hunter.ambient": {
+    "subtitle": "subtitles.noctis.guard.hunter.ambient",
+    "sounds": [
+      "noctis:guard/hunter.ambient_1",
+      "noctis:guard/hunter.ambient_2"
+    ]
+  },
+  "guard.hunter.hurt": {
+    "subtitle": "subtitles.noctis.guard.hunter.hurt",
+    "sounds": [
+      "noctis:guard/hunter.hurt_1",
+      "noctis:guard/hunter.hurt_2",
+      "noctis:guard/hunter.hurt_3"
+    ]
+  },
+  "guard.hunter.death": {
+    "subtitle": "subtitles.noctis.guard.hunter.death",
+    "sounds": [
+      "noctis:guard/hunter.death_1",
+      "noctis:guard/hunter.death_2"
+    ]
+  },
+  "hall.enter": {
+    "subtitle": "subtitles.noctis.hall.enter",
+    "sounds": [
+      "noctis:hall/enter_1"
+    ]
+  },
+  "hall.swear": {
+    "subtitle": "subtitles.noctis.hall.swear",
+    "sounds": [
+      "noctis:hall/swear_1"
+    ]
+  },
+  "hall.altar": {
+    "subtitle": "subtitles.noctis.hall.altar",
+    "sounds": [
+      "noctis:hall/altar_1",
+      "noctis:hall/altar_2"
+    ]
+  },
+  "hall.return": {
+    "subtitle": "subtitles.noctis.hall.return",
+    "sounds": [
+      "noctis:hall/return_1"
+    ]
+  },
+  "ui.web_take": {
+    "sounds": [
+      "noctis:ui/web_take_1",
+      "noctis:ui/web_take_2"
+    ]
+  },
+  "ui.art_equip": {
+    "sounds": [
+      "noctis:ui/art_equip_1",
+      "noctis:ui/art_equip_2"
+    ]
+  },
+  "ui.refuse": {
+    "sounds": [
+      "noctis:ui/refuse_1",
+      "noctis:ui/refuse_2"
+    ]
   }
 }

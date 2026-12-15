@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:exalted_upgrade_template",
+  "base": "noctis:ascendant_frost_boots",
+  "addition": "noctis:gehenite_ingot",
+  "result": {
+    "id": "noctis:exalted_frost_boots"
+  }
+}

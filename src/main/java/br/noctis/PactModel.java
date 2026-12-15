@@ -81,22 +81,35 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
     float speed = Math.min(1, state.walkAnimationSpeed * 2);
     var mark = state instanceof AvatarRenderState a0 ? NoctisClient.mark(a0.id) : null;
     float age = state instanceof RigState ? state.ageInTicks : mark == null ? 20 : state.ageInTicks - mark.start();
+    // Movement mode decided by the renderer: swimming and flying replace idle and walk, and
+    // breaking blocks plays the dig clip instead of the strike when the rig has one.
+    int mode = state instanceof AvatarRenderState a1 ? MODE.getOrDefault(a1.id, 0) : 0;
+    boolean swim = (mode & SWIM) != 0 && has("swim"), fly = !swim && (mode & FLY) != 0 && has("fly");
+    String hit = (mode & MINE) != 0 && has("mine") ? "mine" : "strike";
     for (var t : tracks) {
       float u, weight = 1;
       switch (t.clip) {
         case "walk" -> {
+          if (swim || fly) continue;
           u = (state.walkAnimationPos * .12f) % 1;
           weight = speed;
         }
-        case "strike" -> {
+        case "idle" -> {
+          if (swim || fly) continue;
+          u = (state.ageInTicks / (20 * t.duration)) % 1;
+        }
+        case "swim", "fly" -> {
+          if (!(t.clip.equals("swim") ? swim : fly)) continue;
+          u = (state.ageInTicks / (20 * t.duration)) % 1;
+        }
+        case "strike", "mine" -> {
           u = state.attackTime;
-          if (u <= 0) continue;
+          if (u <= 0 || !t.clip.equals(hit)) continue;
         }
         case "awaken" -> {
           u = Math.max(0, age / 14);
           if (u >= 1) continue;
         }
-        case "idle" -> u = (state.ageInTicks / (20 * t.duration)) % 1;
         default -> {
           // Boss clips play once, driven by the renderer.
           if (!(state instanceof DreadRenderer.State boss) || !t.clip.equals(boss.clip)) continue;
@@ -123,6 +136,27 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
     }
   }
 
+  static final int FLY = 1, SWIM = 2, MINE = 4;
+  static final java.util.Map<Integer, Integer> MODE = new java.util.HashMap<>();
+  static final java.util.Map<String, Boolean> FOUND = new java.util.HashMap<>();
+
+  static boolean exists(String rig) {
+    return FOUND.computeIfAbsent(rig, r -> PactModel.class.getResource("/assets/noctis/rigs/" + r + ".json") != null);
+  }
+
+  /** Reads what the player is doing: flying, swimming, or breaking a block rather than fighting. */
+  static int mode(net.minecraft.client.renderer.entity.state.AvatarRenderState s) {
+    var mc = net.minecraft.client.Minecraft.getInstance();
+    if (mc.level == null || !(mc.level.getEntity(s.id) instanceof net.minecraft.world.entity.player.Player p)) return 0;
+    int m = 0;
+    if (p.isInWater() || s.isVisuallySwimming) m |= SWIM;
+    if (p.getAbilities().flying || s.isFallFlying || !p.onGround() && !p.isInWater() && p.getDeltaMovement().y > -.6 && p.fallDistance < 3 && !p.onClimbable()) m |= FLY;
+    boolean digging = p == mc.player && mc.gameMode != null && mc.gameMode.isDestroying();
+    var held = p.getMainHandItem();
+    if (digging || s.attackTime > 0 && held.has(net.minecraft.core.component.DataComponents.TOOL) && !held.has(net.minecraft.core.component.DataComponents.WEAPON)) m |= MINE;
+    return m;
+  }
+
   static void render(RenderPlayerEvent.Pre<?> event) {
     var s = event.getRenderState();
     var mark = NoctisClient.mark(s.id);
@@ -133,17 +167,23 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
         || s.deathTime > 0
         || s.hasPose(net.minecraft.world.entity.Pose.SLEEPING)) return;
     int f = mark.path();
-    // A sworn bloodline may bring its own form rig, e.g. the Moonhowl wolf on four legs.
+    // A sworn bloodline brings its own form for each stage (a bat, then a half-form, then the
+    // full clan monster); older packs fall back to one form per bloodline, then per pact.
     String id = IDS[f] + (mark.stage() == 1 ? "" : mark.stage());
     if (mark.line() >= 0) {
       String line = "form_" + Bloodline.LINES[mark.line()].id();
-      if (PactModel.class.getResource("/assets/noctis/rigs/" + line + ".json") != null) id = line;
+      if (exists(line + "_" + Math.max(1, Math.min(3, mark.stage())))) id = line + "_" + Math.max(1, Math.min(3, mark.stage()));
+      else if (exists(line)) id = line;
     }
     var model = CACHE.computeIfAbsent(id, PactModel::load);
+    MODE.put(s.id, mode(s));
     var stack = event.getPoseStack();
     stack.pushPose();
     stack.mulPose(Axis.YP.rotationDegrees(180 - s.bodyRot));
-    if (s.isVisuallySwimming || s.isFallFlying) {
+    // Rigs lie down by themselves in their swim clip. Gliding on an elytra tilts every form that
+    // has no wings of its own.
+    boolean ownWings = Noctis.winged(f, mark.line(), mark.stage());
+    if ((s.isVisuallySwimming && !model.has("swim")) || (s.isFallFlying && !(ownWings && model.has("fly")))) {
       stack.mulPose(Axis.XP.rotationDegrees(-90 - s.xRot));
       stack.translate(0, -.95f, 0);
     }
@@ -163,6 +203,13 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
             null,
             s.outlineColor,
             null);
+    // Eyes, runes and embers of the form glow in the dark.
+    var glow = RigGlow.FOUND.computeIfAbsent(id, r -> {
+      var tex = Identifier.fromNamespaceAndPath("noctis", "textures/entity/" + r + "_glow.png");
+      return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(tex).isPresent() ? tex : null;
+    });
+    if (glow != null)
+      event.getSubmitNodeCollector().submitModel(model, s, stack, RenderTypes.eyes(glow), 0xF000F0, LivingEntityRenderer.getOverlayCoords(s, 0), -1, null, s.outlineColor, null);
     stack.popPose();
     event.setCanceled(true);
   }

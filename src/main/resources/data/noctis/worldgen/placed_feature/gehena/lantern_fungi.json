@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/lantern_fungi",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 6
     },
@@ -45,9 +48,9 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:grass_block",
-              "minecraft:mud",
-              "minecraft:podzol",
+              "noctis:gravemoss_sod",
+              "noctis:grave_loam",
+              "noctis:blood_mud",
               "noctis:gravemire"
             ],
             "offset": [

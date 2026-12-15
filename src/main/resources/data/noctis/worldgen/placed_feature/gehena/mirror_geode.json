@@ -1,9 +1,9 @@
 {
-  "feature": "minecraft:amethyst_geode",
+  "feature": "noctis:gehena/mirror_geode",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 6
+      "chance": 14
     },
     {
       "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": 20
+          "above_bottom": 6
         },
         "max_inclusive": {
-          "absolute": 58
+          "absolute": 40
         }
       }
     },

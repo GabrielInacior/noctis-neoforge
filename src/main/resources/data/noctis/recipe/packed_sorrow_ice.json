@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice",
+    "noctis:sorrow_ice"
+  ],
+  "result": {
+    "id": "noctis:packed_sorrow_ice",
+    "count": 1
+  }
+}

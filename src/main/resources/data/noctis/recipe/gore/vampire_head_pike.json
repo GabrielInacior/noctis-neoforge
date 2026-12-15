@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:sharpened_stake",
+    "noctis:vampire_fang",
+    "minecraft:bone",
+    "noctis:blood_vial"
+  ],
+  "result": {
+    "id": "noctis:vampire_head_pike",
+    "count": 1
+  }
+}

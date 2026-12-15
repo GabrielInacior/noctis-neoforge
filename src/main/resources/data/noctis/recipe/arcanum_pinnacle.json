@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:arcanum_bricks",
+    "minecraft:iron_nugget",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:arcanum_pinnacle",
+    "count": 2
+  }
+}

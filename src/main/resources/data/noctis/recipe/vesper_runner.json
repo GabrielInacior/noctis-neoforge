@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_inlay",
+    "minecraft:white_carpet",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:vesper_runner",
+    "count": 6
+  }
+}

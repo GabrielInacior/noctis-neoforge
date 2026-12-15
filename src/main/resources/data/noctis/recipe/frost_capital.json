@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:frost_inlay",
+    "minecraft:chiseled_stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:frost_capital",
+    "count": 4
+  }
+}

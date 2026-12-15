@@ -48,7 +48,12 @@ final class Web {
     }
   }
 
-  enum Kind { ORIGIN, MINOR, NOTABLE, KEYSTONE, BOON }
+  /**
+   * TALENT: a pact talent (the old Passives tab, bit n of "tree"). ACTIVE: one of the four
+   * innate powers a pact unlocks. ART: a slot for one of the player's library arts; which art
+   * it holds depends on the pact and the sworn bloodline (see {@link #arts}).
+   */
+  enum Kind { ORIGIN, MINOR, NOTABLE, KEYSTONE, BOON, TALENT, ACTIVE, ART }
 
   /**
    * Boon nodes grant a permanent effect. effects[0] applies to every pact unless the pact's own
@@ -109,6 +114,18 @@ final class Web {
     "Take 25% less damage. 10% slower.",
     "Kills grant Speed II and 15% lifesteal for 4 seconds."
   };
+  /** Radius added to every outer node so the pact core fits around the Origin. */
+  static final int CORE = 130;
+  /** Talent index (0..19, a bit of "tree") of each TALENT or ACTIVE node. */
+  static final java.util.Map<Integer, Integer> TALENT_OF = new java.util.HashMap<>();
+  /** Art slot (0..23) of each ART node; SLOT_NODE is the reverse. */
+  static final java.util.Map<Integer, Integer> SLOT_OF = new java.util.HashMap<>();
+  static final int[] SLOT_NODE = new int[24];
+  /** Blood Level each core node needs. Art nodes need the art's own level. */
+  static final java.util.Map<Integer, Integer> GATE = new java.util.HashMap<>();
+  /** Art slots per spoke, from shallow to deep: radius in rings and angle from the spoke. */
+  static final double[][] ART_SPOTS = {{3.2, -10}, {4.8, 13}, {7.5, -12}, {9.8, -28}};
+
   static final int MAX_LEVEL = 100;
   static int[] KEY = new int[6];
 
@@ -191,6 +208,182 @@ final class Web {
         link(last, path[n][r]);
       }
     }
+    core(path);
+  }
+
+  // ------------------------------------------------------------------ the pact core and arts
+
+  static void core(int[][] path) {
+    // 1. Push the constellation outward: every outer node keeps its angle and gains CORE.
+    for (int i = 1; i < NODES.size(); i++) {
+      var n = NODES.get(i);
+      double r = Math.hypot(n.x, n.y), k = (r + CORE) / r;
+      NODES.set(i, new Node(n.id, n.kind, n.name, (float) (n.x * k), (float) (n.y * k), n.stats, n.values, n.spoke, n.info));
+    }
+    // 2. The Origin no longer touches the spokes directly; the core sits between them.
+    for (int s = 0; s < 6; s++) unlink(0, path[s][1]);
+    // 3. Inner ring: the eight pact talents.
+    int[] inner = new int[8];
+    for (int i = 0; i < 8; i++) {
+      double a = Math.toRadians(-90 + 22.5 + 45 * i);
+      inner[i] = add(Kind.TALENT, null, (float) (Math.cos(a) * 48), (float) (Math.sin(a) * 48), new Stat[0], new double[0], -1, null);
+      TALENT_OF.put(inner[i], i);
+      GATE.put(inner[i], 1);
+      link(0, inner[i]);
+    }
+    // 4. Outer core ring: the four innate powers, each followed by its upgrade, and four general talents.
+    int[] ring = new int[12];
+    for (int j = 0; j < 12; j++) {
+      double deg = -90 + 15 + 30 * j, a = Math.toRadians(deg);
+      int q = j / 3, role = j % 3, talent = role == 0 ? 8 + q : role == 1 ? 16 + q : 12 + q;
+      ring[j] = add(role == 0 ? Kind.ACTIVE : Kind.TALENT, null, (float) (Math.cos(a) * 96), (float) (Math.sin(a) * 96), new Stat[0], new double[0], -1, null);
+      TALENT_OF.put(ring[j], talent);
+      GATE.put(ring[j], role == 0 ? new int[] {3, 8, 14, 20}[q] : role == 1 ? 25 : 10);
+      if (role == 1) link(ring[j - 1], ring[j]);
+      else link(inner[(int) Math.floorMod(Math.round((deg + 90 - 22.5) / 45), 8)], ring[j]);
+    }
+    // 5. Each spoke starts from the two core nodes beside it.
+    for (int s = 0; s < 6; s++) {
+      double deg = -90 + s * 60;
+      for (int j = 0; j < 12; j++) {
+        double d = Math.abs(((-90 + 15 + 30 * j) - deg + 540) % 360 - 180);
+        if (d < 16) link(ring[j], path[s][1]);
+      }
+    }
+    // 6. Art slots: four per spoke, deeper ones further out, each tied to its nearest node.
+    int outer = NODES.size();
+    for (int s = 0; s < 6; s++)
+      for (int d = 0; d < 4; d++) {
+        double a = Math.toRadians(-90 + s * 60 + ART_SPOTS[d][1]), r = ART_SPOTS[d][0] * 34 + CORE;
+        float x = (float) (Math.cos(a) * r), y = (float) (Math.sin(a) * r);
+        int best = -1;
+        double dist = Double.MAX_VALUE;
+        for (int i = 1; i < outer; i++) {
+          var n = NODES.get(i);
+          if (n.kind == Kind.TALENT || n.kind == Kind.ACTIVE) continue;
+          double dd = Math.hypot(n.x - x, n.y - y);
+          if (dd < dist) {
+            dist = dd;
+            best = i;
+          }
+        }
+        int id = add(Kind.ART, null, x, y, new Stat[0], new double[0], s, null);
+        SLOT_OF.put(id, s * 4 + d);
+        SLOT_NODE[s * 4 + d] = id;
+        link(best, id);
+      }
+  }
+
+  /** The playstyle spoke an art belongs to: Vitality, Might, Precision, Arcana, Guard or Shadow. */
+  static int style(Arts.Art a) {
+    var spell = a.line() < 0 ? null : Spellcraft.of(a.id());
+    return switch (a.kind()) {
+      case BUFF -> 0;
+      case TRAP -> 2;
+      case SUMMON -> 3;
+      case CONTROL -> 4;
+      case FORM -> 5;
+      case ATTACK -> {
+        if (spell != null)
+          yield switch (spell.shape()) {
+            case DASH, BLINK, CONE, BURST -> 1;
+            case BOLT, LANCE, CHAIN, TARGET -> a.pact() == 3 ? 2 : 3;
+            default -> 3;
+          };
+        String info = a.info().toLowerCase();
+        yield info.contains("heal") ? 0 : info.contains("bolt") || info.contains("arrow") || info.contains("thorn") ? 2
+            : a.pact() == 2 ? 1 : a.pact() == 3 ? 2 : 3;
+      }
+    };
+  }
+
+  static final java.util.Map<Integer, int[]> ASSIGN = new java.util.HashMap<>();
+
+  /**
+   * Which art each of the 24 slots holds for a pact and bloodline: every art goes to the spoke of
+   * its playstyle (overflowing to the nearest spoke with room), cheaper arts nearer the core.
+   * Slots stay -1 when the player has not sworn a bloodline.
+   */
+  static int[] arts(int pact, int line) {
+    return ASSIGN.computeIfAbsent(pact * 32 + line + 1, key -> {
+      int[] out = new int[24];
+      java.util.Arrays.fill(out, -1);
+      if (pact <= 0) return out;
+      // Pact arts always sit at depths 0 and 2 of a spoke and bloodline arts at 1 and 3, so an art
+      // learned before the Oath keeps its seal afterwards.
+      place(out, Arts.of(pact).stream().filter(a -> a.line() < 0).toList(), new int[] {0, 2});
+      if (line >= 0) place(out, Arts.of(pact, line).stream().filter(a -> a.line() >= 0).toList(), new int[] {1, 3});
+      return out;
+    });
+  }
+
+  static void place(int[] out, List<Arts.Art> arts, int[] depths) {
+    var list = new ArrayList<>(arts);
+    list.sort(java.util.Comparator.comparingInt(Arts.Art::level).thenComparing(Arts.Art::id));
+    var bySpoke = new ArrayList<List<Arts.Art>>();
+    for (int s = 0; s < 6; s++) bySpoke.add(new ArrayList<>());
+    for (var art : list) {
+      int want = style(art);
+      for (int step = 0; step < 6; step++) {
+        int s = Math.floorMod(want + (step % 2 == 0 ? step / 2 : -(step + 1) / 2), 6);
+        if (bySpoke.get(s).size() < depths.length) {
+          bySpoke.get(s).add(art);
+          break;
+        }
+      }
+    }
+    for (int s = 0; s < 6; s++) {
+      var here = bySpoke.get(s);
+      here.sort(java.util.Comparator.comparingInt(Arts.Art::level));
+      for (int d = 0; d < here.size(); d++) out[s * 4 + depths[d]] = Arts.ALL.indexOf(here.get(d));
+    }
+  }
+
+  /** The art (index into Arts.ALL) an ART node holds for this player, or -1. */
+  static int artOf(int node, int pact, int line) {
+    Integer slot = SLOT_OF.get(node);
+    return slot == null ? -1 : arts(pact, line)[slot];
+  }
+
+  /** Whether the player has taken the node that holds this art. */
+  static boolean knows(Player p, int art) {
+    int[] a = arts(get(p, "path"), Bloodline.line(p));
+    long[] bits = bits(p);
+    for (int k = 0; k < 24; k++) if (a[k] == art && has(bits, SLOT_NODE[k])) return true;
+    return false;
+  }
+
+  /** Blood Level needed to take a node. */
+  static int gate(Player p, int node) {
+    if (SLOT_OF.containsKey(node)) {
+      int art = artOf(node, get(p, "path"), Bloodline.line(p));
+      return art < 0 ? Integer.MAX_VALUE : Arts.ALL.get(art).level();
+    }
+    return GATE.getOrDefault(node, 1);
+  }
+
+  /** The talent bits implied by the taken core nodes. */
+  static int talents(long[] bits) {
+    int t = 0;
+    for (var e : TALENT_OF.entrySet()) if (has(bits, e.getKey())) t |= 1 << e.getValue();
+    return t;
+  }
+
+  /** Characters from before the unified web keep the talents they bought with renown. */
+  static void migrate(Player p) {
+    if (data(p).getBooleanOr("webcore", false)) return;
+    data(p).putBoolean("webcore", true);
+    int tree = get(p, "tree");
+    if (tree == 0) return;
+    long[] bits = bits(p);
+    for (var e : TALENT_OF.entrySet()) if ((tree & (1 << e.getValue())) != 0) bits[e.getKey() >> 6] |= 1L << (e.getKey() & 63);
+    data(p).putLongArray("web", bits);
+  }
+
+  static void unlink(int a, int b) {
+    EDGES.removeIf(e -> e[0] == a && e[1] == b || e[0] == b && e[1] == a);
+    LINKS.get(a).remove(b);
+    LINKS.get(b).remove(a);
   }
 
   static int add(Kind kind, String name, float x, float y, Stat[] stats, double[] values, int spoke, String info) {
@@ -234,8 +427,16 @@ final class Web {
     return n - 1;
   }
 
+  /** Points to spend: one per Blood Level and one more every second level. */
+  static int earned(int level) {
+    return START_POINTS + level + level / 2;
+  }
+
+  /** A bound player begins with a few points already, so the web is open from the first minute. */
+  static final int START_POINTS = 3;
+
   static int points(Player p) {
-    return level(p) - spent(bits(p));
+    return earned(level(p)) - spent(bits(p));
   }
 
   static void gainXp(ServerPlayer p, int xp) {
@@ -269,21 +470,40 @@ final class Web {
 
   static boolean take(ServerPlayer p, int id) {
     if (id <= 0 || id >= NODES.size() || get(p, "path") == 0) return false;
+    if (Bloodline.line(p) < 0) {
+      Noctis.schoolless(p);
+      return false;
+    }
     long[] bits = bits(p);
     if (has(bits, id) || points(p) <= 0) return false;
     boolean touches = false;
     for (int n : LINKS.get(id)) touches |= has(bits, n);
-    if (!touches) return false;
+    if (!touches || level(p) < gate(p, id)) return false;
     bits[id >> 6] |= 1L << (id & 63);
     data(p).putLongArray("web", bits);
+    if (TALENT_OF.containsKey(id)) put(p, "tree", talents(bits));
+    if (SLOT_OF.containsKey(id)) Arts.sync(p);
+    p.level().playSound(null, p.blockPosition(), Sounds.get("ui.web_take"), SoundSource.PLAYERS, .7f, 1);
     if (NODES.get(id).kind == Kind.KEYSTONE) Deeds.award(p, "keystone");
     apply(p);
     sync(p);
     return true;
   }
 
+  /** Sets a node without paying or walking a path (tests and operators). */
+  static void grant(ServerPlayer p, int id) {
+    long[] bits = bits(p);
+    bits[id >> 6] |= 1L << (id & 63);
+    data(p).putLongArray("web", bits);
+    put(p, "tree", talents(bits));
+    Arts.sync(p);
+  }
+
   static void reset(ServerPlayer p) {
     data(p).putLongArray("web", new long[] {1});
+    put(p, "tree", 0);
+    data(p).putBoolean("webcore", true);
+    Arts.sync(p);
     apply(p);
     sync(p);
   }
@@ -304,6 +524,7 @@ final class Web {
   }
 
   static void apply(ServerPlayer p) {
+    migrate(p);
     var add = AttributeModifier.Operation.ADD_VALUE;
     var mul = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
     boolean bound = get(p, "path") != 0;

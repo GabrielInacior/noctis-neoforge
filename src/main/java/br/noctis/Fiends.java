@@ -37,7 +37,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * signature trick, run from a shared class. Biome spawners in tools/gehena_world.py place them.
  */
 final class Fiends {
-  enum Trick { LEAP, BURN, FREEZE, FLY, SHRIEK, BURROW, DRAIN, SPLIT, CHARGE, BLINK, SHOOT, BURST }
+  /**
+   * SUMMON calls up to three small allies (MINION), WARD heals and shields nearby fiends, LASH drags its prey
+   * closer, MIASMA fouls the air around it with a poison cloud.
+   */
+  enum Trick { LEAP, BURN, FREEZE, FLY, SHRIEK, BURROW, DRAIN, SPLIT, CHARGE, BLINK, SHOOT, BURST, SUMMON, WARD, LASH, MIASMA }
+
+  /** Summoners and the kind they call. */
+  static final Map<String, String> MINION = Map.of("willow_wretch", "tear_moth", "vampire_matriarch", "vampire_bat", "packlord_werewolf", "young_werewolf");
 
   record Kind(String id, String name, String rig, int hp, int dmg, double speed, double scale, boolean flying, int color, Trick trick, String biomes) {
     /** Hitbox width and height before scale, fitted to each rig. */
@@ -56,10 +63,10 @@ final class Fiends {
   }
 
   static final Kind[] KINDS = {
-    new Kind("thorn_stalker", "Thorn Stalker", "fiend_thorn_stalker", 30, 6, .34, 1.0, false, 0xb0143c, Trick.LEAP, "thornlands"),
+    new Kind("thorn_stalker", "Thorn Stalker", "fiend_thorn_stalker", 30, 6, .34, 1.0, false, 0xb0143c, Trick.LEAP, "thornlands charnel_fields"),
     new Kind("mourner", "Mourner", "fiend_mourner", 26, 5, .24, 1.0, false, 0x5a4a6a, Trick.SHRIEK, "weeping_grove"),
-    new Kind("blood_leech", "Blood Leech", "fiend_blood_leech", 22, 4, .3, .9, false, 0x8a0018, Trick.DRAIN, "sanguine_sea vein_caverns"),
-    new Kind("ivory_ghoul", "Ivory Ghoul", "fiend_ivory_ghoul", 34, 6, .28, 1.05, false, 0xe8e0c8, Trick.CHARGE, "ivory_wastes"),
+    new Kind("blood_leech", "Blood Leech", "fiend_blood_leech", 22, 4, .3, .9, false, 0x8a0018, Trick.DRAIN, "sanguine_sea vein_caverns flesh_maw"),
+    new Kind("ivory_ghoul", "Ivory Ghoul", "fiend_ivory_ghoul", 34, 6, .28, 1.05, false, 0xe8e0c8, Trick.CHARGE, "ivory_wastes charnel_fields"),
     new Kind("glass_wraith", "Glass Wraith", "fiend_glass_wraith", 24, 5, .3, 1.0, true, 0x9fb7ff, Trick.BLINK, "mirror_lakes hollow_deeps"),
     new Kind("cinder_imp", "Cinder Imp", "fiend_cinder_imp", 18, 4, .36, .8, false, 0xff6a1e, Trick.BURN, "ember_fen"),
     new Kind("spire_gargoyle", "Spire Gargoyle", "fiend_spire_gargoyle", 40, 7, .3, 1.1, true, 0x4a3a6a, Trick.FLY, "obsidian_spires"),
@@ -77,8 +84,66 @@ final class Fiends {
     new Kind("plague_zombie", "Plague Zombie", "fiend_plague_zombie", 26, 5, .25, 1.0, false, 0x7a8a4a, Trick.DRAIN, "overworld:#minecraft:is_overworld"),
     new Kind("bloated_corpse", "Bloated Corpse", "fiend_bloated_corpse", 30, 4, .2, 1.15, false, 0x8a9a5a, Trick.BURST, "overworld:minecraft:swamp"),
     new Kind("grave_knight", "Grave Knight", "fiend_grave_knight", 44, 8, .27, 1.1, false, 0x5a5a6a, Trick.CHARGE, "overworld:#minecraft:is_overworld"),
-    new Kind("crypt_archer", "Crypt Archer", "fiend_crypt_archer", 22, 3, .3, 1.0, false, 0xd8d0b8, Trick.SHOOT, "overworld:#minecraft:is_overworld")
+    new Kind("crypt_archer", "Crypt Archer", "fiend_crypt_archer", 22, 3, .3, 1.0, false, 0xd8d0b8, Trick.SHOOT, "overworld:#minecraft:is_overworld"),
+    // Second roster: three or more natives for every Gehena region.
+    new Kind("briar_hound", "Briar Hound", "fiend_briar_hound", 22, 5, .38, 1.0, false, 0x9a1838, Trick.LEAP, "thornlands"),
+    new Kind("rose_widow", "Rose Widow", "fiend_rose_widow", 24, 4, .26, 1.0, false, 0xd23a5a, Trick.SHOOT, "thornlands"),
+    new Kind("willow_wretch", "Willow Wretch", "fiend_willow_wretch", 46, 7, .2, 1.0, false, 0x6a5a7a, Trick.SUMMON, "weeping_grove"),
+    new Kind("tear_moth", "Tear Moth", "fiend_tear_moth", 12, 3, .3, 1.0, true, 0xb8a8e8, Trick.DRAIN, "weeping_grove"),
+    new Kind("drowned_sailor", "Drowned Sailor", "fiend_drowned_sailor", 38, 7, .22, 1.0, false, 0x4a6a6a, Trick.LASH, "sanguine_sea"),
+    new Kind("gore_manta", "Gore Manta", "fiend_gore_manta", 30, 6, .3, 1.0, true, 0xa01830, Trick.FLY, "sanguine_sea"),
+    new Kind("ossuary_brute", "Ossuary Brute", "fiend_ossuary_brute", 56, 9, .2, 1.0, false, 0xd8d0b8, Trick.CHARGE, "ivory_wastes"),
+    new Kind("bone_chorister", "Bone Chorister", "fiend_bone_chorister", 20, 3, .22, 1.0, false, 0xf0ead0, Trick.WARD, "ivory_wastes"),
+    new Kind("shard_dancer", "Shard Dancer", "fiend_shard_dancer", 22, 6, .34, 1.0, false, 0xc8d8ff, Trick.BLINK, "mirror_lakes"),
+    new Kind("glass_heron", "Glass Heron", "fiend_glass_heron", 18, 5, .28, 1.0, true, 0xdfe9ff, Trick.SHOOT, "mirror_lakes"),
+    new Kind("ember_toad", "Ember Toad", "fiend_ember_toad", 30, 5, .26, 1.0, false, 0xe8742a, Trick.LEAP, "ember_fen"),
+    new Kind("fen_wisp", "Fen Wisp", "fiend_fen_wisp", 10, 4, .34, 1.0, true, 0xffb04a, Trick.BURN, "ember_fen"),
+    new Kind("obsidian_sentinel", "Obsidian Sentinel", "fiend_obsidian_sentinel", 70, 10, .18, 1.0, false, 0x3a2a5a, Trick.CHARGE, "obsidian_spires"),
+    new Kind("spire_harpy", "Spire Harpy", "fiend_spire_harpy", 24, 5, .3, 1.0, true, 0x8a4aa0, Trick.SHRIEK, "obsidian_spires"),
+    new Kind("rime_wraith", "Rime Wraith", "fiend_rime_wraith", 22, 5, .28, 1.0, true, 0xc8f0ff, Trick.FREEZE, "glacier_of_sorrow frozen_catacombs"),
+    new Kind("winter_hound", "Winter Hound", "fiend_winter_hound", 24, 6, .38, 1.0, false, 0xd8ecff, Trick.LEAP, "glacier_of_sorrow"),
+    new Kind("ice_ghoul", "Ice Ghoul", "fiend_ice_ghoul", 36, 6, .27, 1.0, false, 0x7ab0c8, Trick.DRAIN, "frozen_catacombs"),
+    new Kind("frozen_knight", "Frozen Knight", "fiend_frozen_knight", 52, 9, .2, 1.0, false, 0xa8d0f0, Trick.CHARGE, "frozen_catacombs"),
+    new Kind("salt_husk", "Salt Husk", "fiend_salt_husk", 34, 6, .22, 1.0, false, 0xe8e4e0, Trick.BURST, "salt_of_ashes"),
+    new Kind("crystal_scorpion", "Crystal Scorpion", "fiend_crystal_scorpion", 28, 7, .32, 1.0, false, 0xd8d0f0, Trick.SHOOT, "salt_of_ashes"),
+    new Kind("dune_scarab", "Dune Scarab", "fiend_dune_scarab", 26, 5, .3, 1.0, false, 0xd8a828, Trick.CHARGE, "penitent_dunes"),
+    new Kind("censer_monk", "Censer Monk", "fiend_censer_monk", 30, 5, .24, 1.0, false, 0xe0b040, Trick.WARD, "penitent_dunes"),
+    new Kind("charnel_crow", "Charnel Crow", "fiend_charnel_crow", 14, 4, .34, 1.0, true, 0x6a6a74, Trick.FLY, "charnel_fields"),
+    new Kind("pit_butcher", "Pit Butcher", "fiend_pit_butcher", 60, 10, .2, 1.0, false, 0x8a8f99, Trick.CHARGE, "charnel_fields"),
+    new Kind("gore_crawler", "Gore Crawler", "fiend_gore_crawler", 30, 6, .3, 1.0, false, 0xb02838, Trick.LEAP, "flesh_maw"),
+    new Kind("sinew_flayer", "Sinew Flayer", "fiend_sinew_flayer", 34, 6, .28, 1.0, false, 0xc04050, Trick.DRAIN, "flesh_maw"),
+    new Kind("vein_spinner", "Vein Spinner", "fiend_vein_spinner", 26, 5, .3, 1.0, false, 0x9a1030, Trick.LASH, "vein_caverns"),
+    new Kind("clot_golem", "Clot Golem", "fiend_clot_golem", 64, 8, .18, 1.0, false, 0x6a0a1a, Trick.SPLIT, "vein_caverns"),
+    new Kind("lantern_angler", "Lantern Angler", "fiend_lantern_angler", 24, 6, .28, 1.0, true, 0x8ab8ff, Trick.BLINK, "hollow_deeps"),
+    new Kind("echo_wretch", "Echo Wretch", "fiend_echo_wretch", 32, 8, .3, 1.0, false, 0xa8b8d8, Trick.CHARGE, "hollow_deeps"),
+    // Variants of the Overworld families: rarer and deeper in their biome lists.
+    new Kind("feral_scout", "Feral Scout", "fiend_feral_scout", 20, 4, .38, 1.0, false, 0xb8a0a8, Trick.LEAP, "overworld:#minecraft:is_forest"),
+    new Kind("feral_brute", "Feral Brute", "fiend_feral_brute", 52, 8, .26, 1.0, false, 0x8a2a30, Trick.CHARGE, "overworld:minecraft:dark_forest"),
+    new Kind("vampire_matriarch", "Vampire Matriarch", "fiend_vampire_matriarch", 60, 7, .28, 1.0, false, 0xc01838, Trick.SUMMON, "overworld:minecraft:dark_forest"),
+    new Kind("young_werewolf", "Young Werewolf", "fiend_young_werewolf", 22, 5, .4, 1.0, false, 0x8a7a66, Trick.LEAP, "overworld:#minecraft:is_taiga"),
+    new Kind("scarred_werewolf", "Scarred Werewolf", "fiend_scarred_werewolf", 48, 9, .32, 1.0, false, 0x5a4a3a, Trick.CHARGE, "overworld:#minecraft:is_taiga"),
+    new Kind("packlord_werewolf", "Packlord", "fiend_packlord_werewolf", 80, 10, .3, 1.0, false, 0xc8b8a0, Trick.SUMMON, "overworld:minecraft:old_growth_pine_taiga"),
+    new Kind("gravedigger", "Gravedigger", "fiend_gravedigger", 34, 6, .26, 1.0, false, 0x6a7a4a, Trick.BURROW, "overworld:#minecraft:is_forest"),
+    new Kind("swamp_ghoul", "Swamp Ghoul", "fiend_swamp_ghoul", 30, 5, .28, 1.0, false, 0x5a8a4a, Trick.DRAIN, "overworld:minecraft:swamp"),
+    new Kind("plague_doctor", "Plague Doctor", "fiend_plague_doctor", 32, 4, .26, 1.0, false, 0x8aa040, Trick.MIASMA, "overworld:#minecraft:is_jungle"),
+    new Kind("plague_hulk", "Plague Hulk", "fiend_plague_hulk", 70, 8, .2, 1.0, false, 0x9aaa50, Trick.CHARGE, "overworld:minecraft:swamp"),
+    new Kind("zealot_marksman", "Zealot Marksman", "fiend_zealot_marksman", 24, 4, .3, 1.0, false, 0xf0c060, Trick.SHOOT, "overworld:minecraft:plains"),
+    new Kind("zealot_pyrebearer", "Zealot Pyre-Bearer", "fiend_zealot_pyrebearer", 46, 7, .24, 1.0, false, 0xff8a30, Trick.BURN, "overworld:#minecraft:is_savanna"),
+    new Kind("crypt_arbalist", "Crypt Arbalist", "fiend_crypt_arbalist", 30, 4, .26, 1.0, false, 0xc8c0a8, Trick.SHOOT, "overworld:#minecraft:is_overworld"),
+    new Kind("pyre_archer", "Pyre Archer", "fiend_pyre_archer", 26, 3, .3, 1.0, false, 0xff7a2a, Trick.SHOOT, "overworld:minecraft:desert"),
+    new Kind("grave_champion", "Grave Champion", "fiend_grave_champion", 70, 10, .25, 1.0, false, 0x6a6a7a, Trick.CHARGE, "overworld:#minecraft:is_overworld"),
+    new Kind("grave_herald", "Grave Herald", "fiend_grave_herald", 40, 5, .24, 1.0, false, 0x7a8ab0, Trick.WARD, "overworld:#minecraft:is_overworld")
   };
+
+  static int indexOf(String id) {
+    for (int i = 0; i < KINDS.length; i++) if (KINDS[i].id().equals(id)) return i;
+    return -1;
+  }
+
+  /** Creatures of the Sanguine Sea and the Mirror Lakes breathe water. */
+  static boolean aquatic(Kind k) {
+    return k.biomes().contains("sanguine_sea") || k.biomes().contains("mirror_lakes");
+  }
 
   static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
   static final List<DeferredHolder<EntityType<?>, EntityType<Fiend>>> HOLDERS = new ArrayList<>();
@@ -108,16 +173,39 @@ final class Fiends {
       }
     });
     bus.addListener((RegisterSpawnPlacementsEvent e) -> {
-      for (var h : HOLDERS)
-        e.register(h.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-            (type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
-            RegisterSpawnPlacementsEvent.Operation.REPLACE);
+      for (int i = 0; i < HOLDERS.size(); i++) {
+        var h = HOLDERS.get(i);
+        // Flyers of the open sea have no floor to stand on: they may appear in the air above the water.
+        if (KINDS[i].flying() && aquatic(KINDS[i]))
+          e.register(h.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+              (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL,
+              RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        else
+          e.register(h.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+              (type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
+              RegisterSpawnPlacementsEvent.Operation.REPLACE);
+      }
     });
   }
 
   static class Fiend extends Monster {
     final int kind;
     int trickClock;
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+      return Sounds.get("fiend." + Voices.family(KINDS[kind].id()) + ".ambient");
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+      return Sounds.get("fiend." + Voices.family(KINDS[kind].id()) + ".hurt");
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+      return Sounds.get("fiend." + Voices.family(KINDS[kind].id()) + ".death");
+    }
 
     Fiend(EntityType<? extends Monster> type, Level level, int kind) {
       super(type, level);
@@ -128,6 +216,11 @@ final class Fiends {
 
     Kind data() {
       return KINDS[kind];
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+      return aquatic(KINDS[kind]);
     }
 
     /** Longer swings so the rig's strike clip plays at its designed pace. */
@@ -268,6 +361,61 @@ final class Fiends {
           }
         }
         case BURST -> {}
+        case SUMMON -> {
+          String minion = MINION.get(k.id());
+          int idx = minion == null ? -1 : indexOf(minion);
+          if (idx >= 0 && dist < 576) {
+            int alive = l.getEntitiesOfClass(Fiend.class, getBoundingBox().inflate(24), f -> f.getPersistentData().getIntOr("noctisChoir", -1) == getId()).size();
+            for (int i = 0; i < 2 && alive + i < 3; i++) {
+              var child = HOLDERS.get(idx).get().create(l, EntitySpawnReason.MOB_SUMMONED);
+              if (child == null) continue;
+              child.snapTo(getX() + (random.nextDouble() - .5) * 3, getY() + (KINDS[idx].flying ? 1 : 0), getZ() + (random.nextDouble() - .5) * 3, getYRot(), 0);
+              child.getPersistentData().putInt("noctisChoir", getId());
+              child.xpReward = 0;
+              child.setTarget(t);
+              l.addFreshEntity(child);
+            }
+            l.sendParticles(new DustParticleOptions(k.color, 1.4f), getX(), getY() + 1.2, getZ(), 24, .6, .6, .6, 0);
+            l.playSound(null, blockPosition(), Sounds.get("boss.seraph_choir"), SoundSource.HOSTILE, .6f, 1.2f);
+            trickClock = -40;
+          }
+        }
+        case WARD -> {
+          boolean any = false;
+          for (var f : l.getEntitiesOfClass(Fiend.class, getBoundingBox().inflate(10), x -> x != this && x.isAlive())) {
+            if (f.getHealth() < f.getMaxHealth()) f.heal(4);
+            buff(f, MobEffects.RESISTANCE, 100, 0);
+            l.sendParticles(new DustParticleOptions(k.color, 1f), f.getX(), f.getY() + f.getBbHeight() + .3, f.getZ(), 6, .3, .3, .3, 0);
+            any = true;
+          }
+          heal(1);
+          l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() + .2, getZ(), 8, .4, .3, .4, .02);
+          trickClock = any ? 20 : 40;
+        }
+        case LASH -> {
+          if (dist < 144 && dist > 9 && hasLineOfSight(t)) {
+            var pull = position().subtract(t.position()).normalize().scale(.9);
+            t.setDeltaMovement(t.getDeltaMovement().add(pull.x, .25, pull.z));
+            t.hurtMarked = true;
+            buff(t, MobEffects.SLOWNESS, 30, 1);
+            for (int i = 1; i <= 12; i++) {
+              var v = getEyePosition().lerp(t.getEyePosition(), i / 12.);
+              l.sendParticles(new DustParticleOptions(k.color, 1f), v.x, v.y, v.z, 1, .03, .03, .03, 0);
+            }
+            l.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.CHAIN_HIT, SoundSource.HOSTILE, 1, .8f);
+            trickClock = 0;
+          }
+        }
+        case MIASMA -> {
+          if (dist < 49) {
+            l.sendParticles(ParticleTypes.SNEEZE, getX(), getY() + 1, getZ(), 40, 1.4, .6, 1.4, .02);
+            for (var p : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(4), x -> x == t || x instanceof Player)) {
+              buff(p, MobEffects.POISON, 80, 0);
+              buff(p, MobEffects.SLOWNESS, 60, 0);
+            }
+            trickClock = 0;
+          }
+        }
         case BLINK -> {
           if (dist < 400) {
             l.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1, getZ(), 20, .3, .6, .3, .05);
@@ -291,6 +439,8 @@ final class Fiends {
           buff(p, MobEffects.NAUSEA, 100, 0);
         }
       }
+      // Summoned allies leave nothing behind, so a summoner is not a farm.
+      if (getPersistentData().contains("noctisChoir")) return;
       Spoils.drop(l, this, data().id(), source.getEntity() instanceof Player);
     }
   }

@@ -107,7 +107,7 @@ public final class Preview {
                   true,
                   WorldDataConfiguration.DEFAULT),
               new WorldOptions(26012026L, Boolean.getBoolean("noctis.natural"), false),
-              WorldPresets::createFlatWorldDimensions,
+              Boolean.getBoolean("noctis.normal") ? WorldPresets::createNormalWorldDimensions : WorldPresets::createFlatWorldDimensions,
               mc.screen);
     }
     if (!opened || mc.player == null || mc.level == null) return;

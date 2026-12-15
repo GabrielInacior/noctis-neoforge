@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/werewolf_head_pike"
+    },
+    "facing=east": {
+      "model": "noctis:block/werewolf_head_pike",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/werewolf_head_pike",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/werewolf_head_pike",
+      "y": 270
+    }
+  }
+}

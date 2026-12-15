@@ -10,16 +10,17 @@
     "state_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:magma_block"
+        "Name": "noctis:ember_magma"
       }
     },
     "target": {
       "type": "minecraft:matching_blocks",
       "blocks": [
-        "minecraft:mud",
-        "minecraft:coarse_dirt",
-        "minecraft:smooth_basalt",
-        "minecraft:basalt"
+        "noctis:char_loam",
+        "noctis:cinder_sod",
+        "noctis:ashen_basalt",
+        "noctis:ember_gravel",
+        "noctis:cinderslate"
       ]
     }
   }

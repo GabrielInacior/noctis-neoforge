@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:bloodmaw_bricks",
+    "minecraft:quartz",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_inlay",
+    "count": 4
+  }
+}

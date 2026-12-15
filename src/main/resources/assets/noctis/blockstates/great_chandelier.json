@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/great_chandelier"
+    },
+    "facing=east": {
+      "model": "noctis:block/great_chandelier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/great_chandelier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/great_chandelier",
+      "y": 270
+    }
+  }
+}

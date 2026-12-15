@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "noctis:block/crypt_rune_floor"
+      },
+      {
+        "model": "noctis:block/crypt_rune_floor",
+        "y": 90
+      },
+      {
+        "model": "noctis:block/crypt_rune_floor",
+        "y": 180
+      },
+      {
+        "model": "noctis:block/crypt_rune_floor",
+        "y": 270
+      }
+    ]
+  }
+}

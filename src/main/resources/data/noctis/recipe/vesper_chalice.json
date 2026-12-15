@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GGG",
+    "GIG",
+    "GGG"
+  ],
+  "key": {
+    "G": "noctis:vesper_stained_glass",
+    "I": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "noctis:vesper_chalice",
+    "count": 16
+  }
+}

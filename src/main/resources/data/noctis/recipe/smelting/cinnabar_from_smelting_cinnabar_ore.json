@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.4,
+  "group": "cinnabar",
+  "ingredient": "noctis:cinnabar_ore",
+  "result": {
+    "id": "noctis:cinnabar"
+  }
+}

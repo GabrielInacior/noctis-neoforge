@@ -1,0 +1,36 @@
+{
+  "ambient_light": 0.35,
+  "default_clock": "minecraft:overworld",
+  "has_ceiling": false,
+  "has_ender_dragon_fight": false,
+  "has_skylight": true,
+  "has_fixed_time": true,
+  "height": 128,
+  "min_y": 0,
+  "logical_height": 128,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "coordinate_scale": 1.0,
+  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 0,
+  "timelines": [],
+  "attributes": {
+    "minecraft:gameplay/sky_light_level": 8.0,
+    "minecraft:gameplay/bed_rule": {
+      "can_sleep": "never",
+      "can_set_spawn": "never"
+    },
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:visual/ambient_light_color": "#4a3d6e",
+    "minecraft:visual/cloud_color": "#00000000",
+    "minecraft:visual/cloud_height": 171.0,
+    "minecraft:visual/fog_color": "#140d26",
+    "minecraft:visual/sky_color": "#080614",
+    "minecraft:visual/sun_angle": 156,
+    "minecraft:visual/moon_angle": 320,
+    "minecraft:visual/star_angle": 42.0,
+    "minecraft:visual/star_brightness": 1.0,
+    "minecraft:visual/sunrise_sunset_color": "#8842042e",
+    "minecraft:visual/sky_light_color": "#ee9caa",
+    "minecraft:visual/sky_light_factor": 0.62
+  }
+}

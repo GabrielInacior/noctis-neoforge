@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:pale_garden"
+  ],
+  "spawners": {
+    "type": "noctis:vampire_matriarch",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

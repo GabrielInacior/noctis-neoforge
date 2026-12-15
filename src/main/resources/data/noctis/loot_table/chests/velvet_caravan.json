@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_wares"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_votives"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_sconce"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_inlay"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_runner"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_tent_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_curtain"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vesper_crest"
+        }
+      ]
+    }
+  ]
+}

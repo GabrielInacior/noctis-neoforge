@@ -47,53 +47,45 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "noctis:gehena/deep_lava_lake"
     ],
     [
-      "minecraft:amethyst_geode",
       "noctis:gehena/bone_outcrop",
       "noctis:gehena/ivorite_boulder"
     ],
+    [],
     [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep",
-      "minecraft:fossil_upper",
-      "noctis:gehena/surface_fossil"
-    ],
-    [
+      "noctis:gehena/ribcages_rare",
+      "noctis:gehena/fallen_bones_rare",
+      "noctis:gehena/floating_isles",
       "noctis:gehena/bone_rib"
     ],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
-      "noctis:veil_silver_ore"
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:veil_silver_ore",
+      "noctis:gehena/gehenite_ore"
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:evershade",
       "noctis:gehena/bonewood_trees",
       "noctis:gehena/ivory_flora",
-      "noctis:gehena/spirit_wisps"
+      "noctis:gehena/marrowlights",
+      "noctis:gehena/spirit_wisps",
+      "noctis:gehena/bone_litter"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
-  "has_precipitation": true,
+  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [
@@ -126,6 +118,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:ossuary_brute",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 25
+      },
+      {
+        "type": "noctis:bone_chorister",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 35
       },
       {
         "type": "minecraft:stray",
@@ -162,5 +166,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.5
+  "temperature": 0.2
 }

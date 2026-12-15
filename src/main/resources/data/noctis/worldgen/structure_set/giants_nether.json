@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:blood_citadel",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:bone_basilica",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:cinder_forge",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:basalt_prison",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 58,
+    "separation": 29,
+    "salt": 50260003,
+    "exclusion_zone": {
+      "other_set": "noctis:vharn_citadel",
+      "chunk_count": 6
+    }
+  }
+}

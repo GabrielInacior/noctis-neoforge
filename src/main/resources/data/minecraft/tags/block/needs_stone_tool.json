@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:abyssal_iron_ore",
+    "noctis:moonsteel_ore",
+    "noctis:deepslate_moonsteel_ore",
+    "noctis:silver_ore",
+    "noctis:deepslate_silver_ore",
+    "noctis:cinnabar_ore",
+    "noctis:blackstone_cinnabar_ore",
+    "noctis:saltpetre_ore",
+    "noctis:moonsteel_block",
+    "noctis:raw_moonsteel_block",
+    "noctis:silver_block",
+    "noctis:raw_silver_block"
+  ]
+}

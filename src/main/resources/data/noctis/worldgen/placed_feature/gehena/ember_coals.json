@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/ember_coals",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },
@@ -44,9 +47,9 @@
         "type": "minecraft:matching_blocks",
         "blocks": [
           "noctis:cinderslate",
-          "minecraft:basalt",
-          "minecraft:coarse_dirt",
-          "minecraft:mud"
+          "noctis:ashen_basalt",
+          "noctis:cinder_sod",
+          "noctis:char_loam"
         ]
       }
     }

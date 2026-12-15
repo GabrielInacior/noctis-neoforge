@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/organ_pipes"
+    },
+    "facing=east": {
+      "model": "noctis:block/organ_pipes",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/organ_pipes",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/organ_pipes",
+      "y": 270
+    }
+  }
+}

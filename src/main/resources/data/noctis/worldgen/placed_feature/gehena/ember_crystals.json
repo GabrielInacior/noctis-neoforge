@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/ember_crystals",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },
@@ -45,12 +48,13 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:basalt",
-              "minecraft:magma_block",
+              "noctis:ashen_basalt",
+              "noctis:ember_magma",
               "noctis:cinderslate",
-              "minecraft:blackstone",
-              "minecraft:obsidian",
-              "noctis:spirestone"
+              "noctis:nightstone",
+              "noctis:gloomglass",
+              "noctis:spirestone",
+              "noctis:cinder_sod"
             ],
             "offset": [
               0,

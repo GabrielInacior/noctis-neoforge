@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GAG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "A": "minecraft:purple_dye"
+  },
+  "result": {
+    "id": "noctis:grave_stained_glass",
+    "count": 8
+  }
+}

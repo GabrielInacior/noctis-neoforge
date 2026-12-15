@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GGG",
+    "GIG",
+    "GGG"
+  ],
+  "key": {
+    "G": "noctis:dawn_stained_glass",
+    "I": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "noctis:dawn_sun",
+    "count": 16
+  }
+}

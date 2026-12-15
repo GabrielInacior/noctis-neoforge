@@ -53,51 +53,43 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "noctis:gehena/deep_lava_lake"
     ],
     [
-      "minecraft:amethyst_geode",
       "noctis:gehena/bone_outcrop"
     ],
+    [],
     [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep",
-      "minecraft:fossil_upper",
-      "minecraft:fossil_lower",
-      "noctis:gehena/surface_fossil"
-    ],
-    [
+      "noctis:gehena/ribcages_rare",
+      "noctis:gehena/fallen_bones_rare",
       "noctis:gehena/bone_rib"
     ],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
-      "noctis:cinder_opal_ore"
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:cinder_opal_ore",
+      "noctis:gehena/gehenite_ore",
+      "noctis:gehena/saltpetre_ore"
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "minecraft:patch_dead_bush",
       "noctis:gehena/bonewood_dead",
       "noctis:gehena/salt_flora",
-      "noctis:gehena/soul_fire"
+      "noctis:gehena/salt_lanterns",
+      "noctis:gehena/soul_fire",
+      "noctis:gehena/bone_litter",
+      "noctis:gehena/bone_spikes"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -119,6 +111,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:salt_husk",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 55
+      },
+      {
+        "type": "noctis:crystal_scorpion",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 45
       },
       {
         "type": "minecraft:husk",

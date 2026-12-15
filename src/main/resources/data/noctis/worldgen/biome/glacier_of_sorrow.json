@@ -42,53 +42,49 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "noctis:gehena/deep_lava_lake"
     ],
     [
-      "minecraft:amethyst_geode",
-      "minecraft:iceberg_packed",
-      "minecraft:iceberg_blue"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
-    [
-      "minecraft:ice_spike",
-      "minecraft:ice_patch",
-      "minecraft:blue_ice"
+      "noctis:gehena/ice_sheet",
+      "noctis:gehena/glacier_ice_patch"
     ],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
-      "noctis:veil_silver_ore"
+      "noctis:gehena/crystal_spires",
+      "noctis:gehena/colossus_trees_rare",
+      "noctis:gehena/rime_spikes"
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
+      "noctis:veil_silver_ore",
+      "noctis:gehena/gehenite_ore",
+      "noctis:gehena/iolite_ore"
+    ],
+    [],
+    [
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
       "noctis:gehena/frostpine_giants",
       "noctis:gehena/frostpine_trees",
       "noctis:gehena/glacier_flora",
-      "noctis:gehena/frost_lamps"
+      "noctis:gehena/rime_blooms",
+      "noctis:gehena/frost_lamps",
+      "noctis:gehena/glacier_crystals",
+      "noctis:gehena/bone_litter_rare"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "noctis:gehena/rime_cover"
     ]
   ],
-  "has_precipitation": true,
+  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [
@@ -141,6 +137,18 @@
         "weight": 80
       },
       {
+        "type": "noctis:rime_wraith",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 45
+      },
+      {
+        "type": "noctis:winter_hound",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 70
+      },
+      {
         "type": "minecraft:stray",
         "maxCount": 4,
         "minCount": 2,
@@ -176,5 +184,5 @@
       }
     ]
   },
-  "temperature": -0.8
+  "temperature": 0.2
 }

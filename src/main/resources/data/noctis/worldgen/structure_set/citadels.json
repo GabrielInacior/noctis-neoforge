@@ -18,9 +18,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 16,
-    "separation": 9,
-    "salt": 691214
+    "type": "noctis:spread",
+    "spacing": 26,
+    "separation": 14,
+    "salt": 691214,
+    "exclusion_zone": {
+      "other_set": "noctis:dominions",
+      "chunk_count": 7
+    }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "noctis:block/bonewood_door_bottom",
+    "top": "noctis:block/bonewood_door_top"
+  }
+}

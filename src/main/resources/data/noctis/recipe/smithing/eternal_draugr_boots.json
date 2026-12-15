@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:eternal_upgrade_template",
+  "base": "noctis:exalted_draugr_boots",
+  "addition": "noctis:primordial_core",
+  "result": {
+    "id": "noctis:eternal_draugr_boots"
+  }
+}

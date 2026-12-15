@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:ember_crystal",
+    "noctis:ember_crystal",
+    "noctis:ember_crystal",
+    "noctis:ember_crystal"
+  ],
+  "result": {
+    "id": "noctis:ember_crystal_block",
+    "count": 1
+  }
+}

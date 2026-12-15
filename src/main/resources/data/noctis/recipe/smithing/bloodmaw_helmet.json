@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:pact_upgrade_template",
+  "base": "noctis:initiate_bloodmaw_helmet",
+  "addition": "noctis:moonsteel",
+  "result": {
+    "id": "noctis:bloodmaw_helmet"
+  }
+}

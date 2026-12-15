@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver",
+    "noctis:raw_silver"
+  ],
+  "result": {
+    "id": "noctis:raw_silver_block",
+    "count": 1
+  }
+}

@@ -29,7 +29,18 @@ final class Sounds {
     "alchemy.brew", "alchemy.bubble", "basin.fill", "level.up",
     // Gehena ambience
     "ambient.gehena", "ambient.blood_sea", "ambient.frost", "ambient.ember", "ambient.caverns",
-    "music.gehena"
+    "music.gehena",
+    // creatures: six voices, each with an ambient call, a hurt cry and a death
+    "fiend.growl.ambient", "fiend.growl.hurt", "fiend.growl.death",
+    "fiend.moan.ambient", "fiend.moan.hurt", "fiend.moan.death",
+    "fiend.rattle.ambient", "fiend.rattle.hurt", "fiend.rattle.death",
+    "fiend.hiss.ambient", "fiend.hiss.hurt", "fiend.hiss.death",
+    "fiend.wail.ambient", "fiend.wail.hurt", "fiend.wail.death",
+    "fiend.screech.ambient", "fiend.screech.hurt", "fiend.screech.death",
+    // the Hall of Oaths and the interface
+    // the people: townsfolk voices and clan guard voices
+    "npc.vampire.ambient", "npc.vampire.hurt", "npc.vampire.death", "npc.vampire.yes", "npc.vampire.no", "guard.vampire.ambient", "guard.vampire.hurt", "guard.vampire.death", "npc.wolf.ambient", "npc.wolf.hurt", "npc.wolf.death", "npc.wolf.yes", "npc.wolf.no", "guard.wolf.ambient", "guard.wolf.hurt", "guard.wolf.death", "npc.hunter.ambient", "npc.hunter.hurt", "npc.hunter.death", "npc.hunter.yes", "npc.hunter.no", "guard.hunter.ambient", "guard.hunter.hurt", "guard.hunter.death",
+    "hall.enter", "hall.swear", "hall.altar", "hall.return", "ui.web_take", "ui.art_equip", "ui.refuse"
   };
 
   static void init(IEventBus bus) {

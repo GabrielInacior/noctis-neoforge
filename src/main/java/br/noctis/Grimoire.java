@@ -45,7 +45,7 @@ final class Grimoire extends Screen {
     {18, 31, 171},
     {19, 167, 171}
   };
-  static final String[] TABS = {"Pact", "Passives", "Arts", "Clans", "Journey"};
+  static final String[] TABS = {"Pact", "Blood Web", "Arts", "Clans", "Journey"};
   static final String[] RECIPE = {
     "",
     "Bowl, redstone dust, spider eye.",
@@ -74,7 +74,8 @@ final class Grimoire extends Screen {
     super(Component.literal("Noctis • Grimoire"));
     wheel = ledger.entity() == -2;
     update(ledger);
-    page = l.path() == 0 ? 0 : 1;
+    // Talents, powers and arts moved into the Blood Web; the book keeps lore, clans and journey.
+    page = 0;
     clan = Math.max(1, l.path());
   }
 
@@ -87,11 +88,12 @@ final class Grimoire extends Screen {
   float scale;
 
   protected void init() {
-    scale = Math.min(wheel ? 1f : (width - 12) / 316f, (height - 12) / 226f);
+    // The book leaves a strip at the top for the shortcut bar shared with the Web and the Library.
+    int bar = nav() ? 24 : 0;
+    scale = Math.min(wheel ? 1f : (width - 12) / 316f, (height - 12 - bar) / 226f);
     if (wheel) scale = Math.min(scale, (width - 12) / 316f);
-    if (!wheel && f() != 0 && width >= 1.55 * height) scale = Math.min(scale, (width - 10) / 418f);
     left = Math.round((width - 316 * scale) / 2);
-    top = Math.round((height - 226 * scale) / 2);
+    top = bar + Math.round((height - bar - 226 * scale) / 2);
   }
 
   public boolean isPauseScreen() {
@@ -152,10 +154,16 @@ final class Grimoire extends Screen {
         h);
   }
 
+  /** Passive icons: the bloodline's own sheet when it exists, else the pact's. */
+  String sigils() {
+    if (l.line() >= 0 && UiKit.has("sigils_" + Bloodline.LINES[l.line()].id())) return "sigils_" + Bloodline.LINES[l.line()].id();
+    return "sigils" + f();
+  }
+
   void icon(GuiGraphicsExtractor g, int x, int y, int n) {
     g.blit(
         RenderPipelines.GUI_TEXTURED,
-        Identifier.fromNamespaceAndPath("noctis", "textures/gui/sigils" + f() + ".png"),
+        Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + sigils() + ".png"),
         x - 8,
         y - 8,
         n * 16,
@@ -243,22 +251,9 @@ final class Grimoire extends Screen {
     if (wheel) dial(g);
     else {
       book(g, x, y);
-      if (rails()) {
-        for (int i = 0; i < 2; i++) {
-          int xx = i == 0 ? -44 : 320;
-          boolean over = within(x, y, xx, 84, 40, 56);
-          UiKit.panel(g, f(), over ? 1 : 0, xx, 84, 40, 56);
-          center(g, i == 0 ? "Blood" : "Art", xx + 20, 95, over ? PALE : GOLD);
-          center(g, i == 0 ? "Web" : "Library", xx + 20, 106, over ? PALE : GOLD);
-          var key =
-              (i == 0 ? NoctisClient.WEB : NoctisClient.LIBRARY)
-                  .getTranslatedKeyMessage()
-                  .getString();
-          center(g, font.plainSubstrByWidth(key, 34), xx + 20, 124, hue());
-        }
-      }
     }
     g.pose().popMatrix();
+    hoverNav = nav() ? UiKit.nav(g, font, f(), 0, mx, my, 6, 5) : -1;
   }
 
   void dial(GuiGraphicsExtractor g) {
@@ -339,17 +334,41 @@ final class Grimoire extends Screen {
         13,
         hue());
     label(g, "Renown " + l.xp(), 188, 13, TEXT);
-    label(g, l.points() + " SP", 257, 13, GOLD);
+    label(g, "Lv " + (WebScreen.web == null ? 1 : WebScreen.web.level()), 257, 13, GOLD);
     label(g, "x", 298, 13, GOLD);
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < 5; i++) {
+      boolean link = i == 1 || i == 2;
       button(
           g,
-          TABS[i],
+          link ? "" : TABS[i],
           11 + i * 59,
           30,
           58,
           i == page || within(x, y, 11 + i * 59, 30, 58, 16),
           f() != 0 || i == 0 || i >= 3);
+      if (link) {
+        // Doors to the Blood Web and the Art Library: an icon and the name, opening the screen.
+        int bx = 11 + i * 59, tw = font.width(TABS[i]);
+        int ix = bx + (58 - tw - 14) / 2;
+        int col = f() == 0 ? MUTED : within(x, y, bx, 30, 58, 16) ? PALE : GOLD;
+        if (i == 1) {
+          // A tiny constellation: three linked nodes around a centre.
+          int cx = ix + 5, cy = 38;
+          line(g, cx - 4, cy + 3, cx, cy, col);
+          line(g, cx, cy, cx + 4, cy + 3, col);
+          line(g, cx, cy, cx, cy - 4, col);
+          for (int[] n : new int[][] {{cx - 5, cy + 3}, {cx + 4, cy + 3}, {cx, cy - 5}, {cx, cy}}) g.fill(n[0] - 1, n[1] - 1, n[0] + 2, n[1] + 2, col);
+        } else {
+          // A small spark for the arts: a four-point star.
+          int cx = ix + 5, cy = 38;
+          g.fill(cx, cy - 5, cx + 1, cy + 6, col);
+          g.fill(cx - 5, cy, cx + 6, cy + 1, col);
+          g.fill(cx - 2, cy - 2, cx + 3, cy + 3, col);
+          g.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xffffffff);
+        }
+        label(g, TABS[i], ix + 14, 34, col);
+      }
+    }
     if (page == 0 || page == 3) chapter(g, x, y);
     else if (page == 4) journey(g);
     else tree(g, x, y);
@@ -470,7 +489,46 @@ final class Grimoire extends Screen {
       center(g, Integer.bitCount(lands ? royals : wins) + " / 3", 250, 175, hue());
   }
 
+  /**
+   * The Pact page of a bound player: only their own pact and bloodline. The three pacts are listed
+   * only before a pact is chosen, when the choice still matters.
+   */
+  void sworn(GuiGraphicsExtractor g, int mx0, int my0) {
+    int f = f(), hue = l.line() >= 0 ? Bloodline.LINES[l.line()].hue() | 0xff000000 : HUE[f];
+    g.fill(18, 55, 180, 187, 0xd5140d1d);
+    g.fill(18, 55, 180, 56, hue);
+    tex(g, "face" + f, 24, 61, 40, 40);
+    label(g, NAME[f] + " " + new String[] {"", "I", "II", "III"}[stage()], 72, 64, HUE[f]);
+    label(g, l.line() >= 0 ? Bloodline.LINES[l.line()].name() : "No Oath sworn", 72, 76, l.line() >= 0 ? hue : MUTED);
+    label(g, "Renown " + l.xp(), 72, 90, TEXT);
+    int yy = 110;
+    label(g, "Form", 24, yy, MUTED);
+    label(g, FORM[f], 70, yy, PALE);
+    label(g, "Seal", 24, yy + 13, MUTED);
+    label(g, STATUS[l.blessing()], 70, yy + 13, PALE);
+    label(g, ENERGY[f], 24, yy + 26, MUTED);
+    label(g, l.energy() + " / " + l.cap(), 70, yy + 26, PALE);
+    label(g, "Blood Level", 24, yy + 39, MUTED);
+    label(g, String.valueOf(WebScreen.web == null ? 1 : WebScreen.web.level()), 90, yy + 39, PALE);
+    if (l.line() >= 0) {
+      var line = Bloodline.LINES[l.line()];
+      center(g, "\"" + line.motto() + "\"", 250, 58, hue);
+      int py = paragraph(g, line.passive(), 201, 74, 99, TEXT);
+      py = paragraph(g, "Set bonus: " + line.bonus(), 201, py + 4, 99, PALE);
+      paragraph(g, line.weaponName() + " • " + line.art(), 201, py + 4, 99, GOLD);
+    } else {
+      center(g, "No school yet", 250, 58, hue);
+      int py = paragraph(g, "Your blood is bound but untaught. Until you swear a bloodline you have no form, no powers, no arts and no Blood Web.", 201, 74, 99, PALE);
+      paragraph(g, "Choose one in the Hall of Oaths, or craft an Oath item and use it.", 201, py + 6, 99, TEXT);
+      button(g, "Hall of Oaths", 201, 160, 99, within(mx0, my0, 201, 160, 99, 16), true);
+    }
+  }
+
   void chapter(GuiGraphicsExtractor g, int x, int y) {
+    if (page == 0 && f() != 0) {
+      sworn(g, x, y);
+      return;
+    }
     for (int i = 1; i <= 3; i++) {
       int yy = 55 + (i - 1) * 44;
       g.fill(18, yy, 180, yy + 41, i == clan ? 0xe249283d : 0xd5140d1d);
@@ -513,9 +571,10 @@ final class Grimoire extends Screen {
   }
 
   void tree(GuiGraphicsExtractor g, int x, int y) {
-    if (f() == 1) {
-      String line = l.line() < 0 ? "vesper" : Bloodline.LINES[l.line()].id();
-      tex(g, "vista_" + line, 12, 51, 174, 136);
+    // Every bloodline has its own landscape behind the passive tree; unsworn players see the pact's.
+    String vista = "vista_" + (l.line() >= 0 ? Bloodline.LINES[l.line()].id() : new String[] {"vesper", "vesper", "frost", "dawn"}[f()]);
+    if (UiKit.has(vista)) {
+      tex(g, vista, 12, 51, 174, 136);
       g.nextStratum();
     }
     for (var a : nodes())
@@ -594,12 +653,15 @@ final class Grimoire extends Screen {
     command("cast" + (1 + i));
   }
 
-  boolean rails() {
-    return !wheel && f() != 0 && left >= 51 * scale + 3;
+  int hoverNav = -1;
+
+  /** The shortcut bar shows on the book (not the quick wheel) once a pact is bound. */
+  boolean nav() {
+    return !wheel && f() != 0;
   }
 
   boolean ready() {
-    return f() != 0 && ticks >= l.cooldown() && l.energy() >= cost();
+    return f() != 0 && l.line() >= 0 && ticks >= l.cooldown() && l.energy() >= cost();
   }
 
   void library(boolean web) {
@@ -616,8 +678,13 @@ final class Grimoire extends Screen {
       onClose();
       return true;
     }
-    if (rails() && (within(x, y, -44, 84, 40, 56) || within(x, y, 320, 84, 40, 56))) {
-      library(x < 0);
+    if (hoverNav > 0) {
+      library(hoverNav == 1);
+      return true;
+    }
+    if (!wheel && page == 0 && f() != 0 && l.line() < 0 && within(x, y, 201, 160, 99, 16)) {
+      onClose();
+      command("hall");
       return true;
     }
     int n = hot(x, y);
@@ -632,9 +699,11 @@ final class Grimoire extends Screen {
     }
     if (within(x, y, 11, 30, 296, 16)) {
       int next = Math.min(4, (x - 11) / 59);
-      if (f() != 0 || next == 0 || next >= 3) {
+      if (next == 1 || next == 2) {
+        if (f() != 0) library(next == 1);
+      } else {
         page = next;
-        selected = page == 2 ? 8 : 0;
+        selected = 0;
         confirm = false;
       }
     } else if (f() != 0 && within(x, y, 100, 196, 91, 16)) {
@@ -668,13 +737,13 @@ final class Grimoire extends Screen {
     if (!wheel && (e.key() == 262 || e.key() == 263)) {
       do {
         page = Math.floorMod(page + (e.key() == 262 ? 1 : -1), 5);
-      } while (f() == 0 && (page == 1 || page == 2));
-      selected = page == 2 ? 8 : 0;
+      } while (page == 1 || page == 2);
+      selected = 0;
       confirm = false;
       return true;
     }
-    if (!wheel && f() != 0 && (NoctisClient.WEB.matches(e) || NoctisClient.LIBRARY.matches(e))) {
-      library(NoctisClient.WEB.matches(e));
+    if (!wheel && f() != 0 && (NoctisClient.WEB.matches(e) || NoctisClient.LIBRARY.matches(e) || e.key() == 258)) {
+      library(NoctisClient.WEB.matches(e) || e.key() == 258);
       return true;
     }
     if (wheel && e.key() >= 49 && e.key() <= 53) {

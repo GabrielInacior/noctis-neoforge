@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:rime_crystal",
+    "noctis:rime_crystal",
+    "noctis:rime_crystal",
+    "noctis:rime_crystal"
+  ],
+  "result": {
+    "id": "noctis:rime_crystal_block",
+    "count": 1
+  }
+}

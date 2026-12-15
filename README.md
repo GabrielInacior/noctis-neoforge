@@ -29,6 +29,7 @@ Twelve bloodlines share three pacts. The Blood Web adds 169 nodes including twel
 
 - [Player guide](docs/PLAY.md) covers skills, rituals, tiers, bosses and travel.
 - [Complete recipe index](docs/RECIPES.md) lists shaped and shapeless recipes from the actual data pack.
+- [Ores and the gear ladder](docs/PROGRESSION.md) explains where every ore spawns and how gear climbs from Initiate to Eternal at the smithing table.
 - [Screenshot gallery](docs/GALLERY.md) distinguishes terrain generation from staged previews.
 - [Build and authoring tools](docs/TOOLS.md) describes Java, Python, Blockbench and preview runs.
 - [Test evidence and remaining work](docs/TESTING.md) describes the scope of the alpha.

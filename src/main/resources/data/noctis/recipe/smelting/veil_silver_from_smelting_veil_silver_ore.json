@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "veil_silver",
+  "ingredient": "noctis:veil_silver_ore",
+  "result": {
+    "id": "noctis:veil_silver"
+  }
+}

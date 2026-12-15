@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/frost_lamps",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 8
     },
@@ -45,9 +48,9 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:snow_block",
+              "noctis:rime_snow_block",
               "noctis:rimeslate",
-              "minecraft:packed_ice"
+              "noctis:packed_sorrow_ice"
             ],
             "offset": [
               0,

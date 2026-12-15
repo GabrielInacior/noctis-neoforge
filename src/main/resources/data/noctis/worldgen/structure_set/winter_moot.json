@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:winter_moot",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 58,
+    "separation": 24,
+    "salt": 3700802,
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
+  }
+}

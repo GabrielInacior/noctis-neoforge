@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:frost_inlay",
+    "minecraft:stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:frost_plinth",
+    "count": 4
+  }
+}

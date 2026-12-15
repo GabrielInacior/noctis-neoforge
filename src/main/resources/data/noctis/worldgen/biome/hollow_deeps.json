@@ -22,6 +22,12 @@
           "type": "minecraft:glow"
         },
         "probability": 0.006
+      },
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.0008
       }
     ],
     "minecraft:visual/fog_color": "#525991",
@@ -31,6 +37,7 @@
   "carvers": [
     "noctis:gehena/cavern",
     "noctis:gehena/grotto",
+    "noctis:gehena/cathedral",
     "noctis:gehena/canyon",
     "noctis:gehena/rift"
   ],
@@ -43,52 +50,46 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "noctis:gehena/deep_lava_lake"
     ],
     [
-      "minecraft:amethyst_geode",
       "noctis:gehena/hollow_geode"
     ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
+    [],
     [],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_tuff",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_redstone",
-      "minecraft:ore_lapis",
-      "minecraft:ore_diamond",
-      "minecraft:ore_copper",
+      "noctis:gehena/ore_ember_gravel",
+      "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_iron_ore",
+      "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_diamond_ore",
       "noctis:veil_silver_ore",
-      "noctis:gehena/umbral_quartz_ore"
+      "noctis:gehena/umbral_quartz_ore",
+      "noctis:gehena/gehenite_ore"
     ],
     [
-      "noctis:gehena/calcite_spike",
+      "noctis:gehena/lumen_caps_cave",
+      "noctis:gehena/pale_crystal_field",
+      "noctis:gehena/ivorite_spike",
       "noctis:gehena/bone_stalactites",
+      "noctis:gehena/bone_stalagmites",
       "noctis:gehena/pale_crystals",
       "noctis:gehena/pale_crystals_hanging",
       "noctis:gehena/ghostroot_ceiling",
+      "noctis:gehena/wisp_lamps",
+      "noctis:gehena/cave_bones",
       "noctis:gehena/lantern_fungi_deep"
     ],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "noctis:gehena/spring_blood",
+      "noctis:gehena/spring_lava"
     ],
     [
-      "minecraft:glow_lichen",
       "noctis:gehena/ghost_blooms"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -117,6 +118,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 80
+      },
+      {
+        "type": "noctis:lantern_angler",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 40
+      },
+      {
+        "type": "noctis:echo_wretch",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 45
       },
       {
         "type": "minecraft:spider",

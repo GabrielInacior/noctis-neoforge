@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/torture_rack"
+    },
+    "facing=east": {
+      "model": "noctis:block/torture_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/torture_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/torture_rack",
+      "y": 270
+    }
+  }
+}

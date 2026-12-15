@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:ascendant_upgrade_template",
+  "base": "noctis:gunwarden_boots",
+  "addition": "noctis:vermilion_ingot",
+  "result": {
+    "id": "noctis:ascendant_gunwarden_boots"
+  }
+}

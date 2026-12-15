@@ -1,0 +1,528 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skull": "noctis:block/crypt_skull",
+    "bone": "noctis:block/crypt_bone_frame",
+    "wax": "noctis:block/crypt_candle",
+    "flame": "noctis:block/crypt_flame",
+    "blood": "noctis:block/gore_blood",
+    "particle": "noctis:block/crypt_skull"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skull",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        },
+        "down": {
+          "texture": "#bone"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        6
+      ],
+      "to": [
+        14,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skull",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        },
+        "down": {
+          "texture": "#bone"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": -22.5,
+        "origin": [
+          11,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        5
+      ],
+      "to": [
+        10,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skull",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        },
+        "down": {
+          "texture": "#bone"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        10
+      ],
+      "to": [
+        7,
+        1.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bone"
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        10,
+        7.0
+      ],
+      "to": [
+        8.0,
+        13,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wax"
+        },
+        "south": {
+          "texture": "#wax"
+        },
+        "east": {
+          "texture": "#wax"
+        },
+        "west": {
+          "texture": "#wax"
+        },
+        "up": {
+          "texture": "#wax"
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        13,
+        8
+      ],
+      "to": [
+        8.0,
+        15.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          7,
+          13,
+          8
+        ]
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        7,
+        13,
+        7.0
+      ],
+      "to": [
+        7,
+        15.5,
+        9.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          7,
+          13,
+          8
+        ]
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        3.2,
+        5,
+        4.2
+      ],
+      "to": [
+        4.8,
+        8,
+        5.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wax"
+        },
+        "south": {
+          "texture": "#wax"
+        },
+        "east": {
+          "texture": "#wax"
+        },
+        "west": {
+          "texture": "#wax"
+        },
+        "up": {
+          "texture": "#wax"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        8,
+        5
+      ],
+      "to": [
+        5.0,
+        10.5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          4,
+          8,
+          5
+        ]
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        4,
+        8,
+        4.0
+      ],
+      "to": [
+        4,
+        10.5,
+        6.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          4,
+          8,
+          5
+        ]
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        11.2,
+        5,
+        9.2
+      ],
+      "to": [
+        12.8,
+        9,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wax"
+        },
+        "south": {
+          "texture": "#wax"
+        },
+        "east": {
+          "texture": "#wax"
+        },
+        "west": {
+          "texture": "#wax"
+        },
+        "up": {
+          "texture": "#wax"
+        }
+      }
+    },
+    {
+      "from": [
+        11.0,
+        9,
+        10
+      ],
+      "to": [
+        13.0,
+        11.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          12,
+          9,
+          10
+        ]
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        12,
+        9,
+        9.0
+      ],
+      "to": [
+        12,
+        11.5,
+        11.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            1,
+            11,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          12,
+          9,
+          10
+        ]
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        6,
+        10,
+        7
+      ],
+      "to": [
+        8,
+        10.01,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wax"
+        }
+      }
+    }
+  ]
+}

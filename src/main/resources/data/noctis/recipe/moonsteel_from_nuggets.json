@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget",
+    "noctis:moonsteel_nugget"
+  ],
+  "result": {
+    "id": "noctis:moonsteel",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:frost_inlay",
+    "minecraft:torch",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:frost_torch",
+    "count": 4
+  }
+}

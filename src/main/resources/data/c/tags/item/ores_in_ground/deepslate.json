@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:deepslate_bloodstone_ore",
+    "noctis:deepslate_moonsteel_ore",
+    "noctis:deepslate_sunstone_ore",
+    "noctis:deepslate_silver_ore"
+  ]
+}

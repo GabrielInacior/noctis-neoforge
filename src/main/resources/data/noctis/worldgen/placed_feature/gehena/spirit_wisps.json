@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/spirit_wisps",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 7
     },
@@ -45,11 +48,11 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:grass_block",
+              "noctis:glimmer_sod",
               "noctis:mirrorstone",
               "noctis:ivorite",
-              "minecraft:snow_block",
-              "minecraft:pale_moss_block"
+              "noctis:pale_sod",
+              "noctis:bone_sand"
             ],
             "offset": [
               0,

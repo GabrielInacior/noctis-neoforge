@@ -15,6 +15,9 @@ layout(std140) uniform GradeConfig {
     vec3 Gain;
     vec3 ShadowTint;
     vec3 HighlightTint;
+    // Minecraft writes every vec3 as 16 bytes, so the next float starts on a new row; GLSL would
+    // pack it into the vec3's last 4 bytes. This padding keeps both sides aligned.
+    float AlignPad;
     float Contrast;
     float Saturation;
     float Vignette;

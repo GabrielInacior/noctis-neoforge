@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GGG",
+    "GIG",
+    "GGG"
+  ],
+  "key": {
+    "G": "noctis:frost_stained_glass",
+    "I": "minecraft:light_blue_dye"
+  },
+  "result": {
+    "id": "noctis:frost_moon",
+    "count": 16
+  }
+}

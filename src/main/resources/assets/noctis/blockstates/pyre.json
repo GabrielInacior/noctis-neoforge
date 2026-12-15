@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,half=lower,lit=false": {
+      "model": "noctis:block/pyre_lower"
+    },
+    "facing=north,half=lower,lit=true": {
+      "model": "noctis:block/pyre_lower_lit"
+    },
+    "facing=north,half=upper,lit=false": {
+      "model": "noctis:block/pyre_upper"
+    },
+    "facing=north,half=upper,lit=true": {
+      "model": "noctis:block/pyre_upper_lit"
+    },
+    "facing=east,half=lower,lit=false": {
+      "model": "noctis:block/pyre_lower",
+      "y": 90
+    },
+    "facing=east,half=lower,lit=true": {
+      "model": "noctis:block/pyre_lower_lit",
+      "y": 90
+    },
+    "facing=east,half=upper,lit=false": {
+      "model": "noctis:block/pyre_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,lit=true": {
+      "model": "noctis:block/pyre_upper_lit",
+      "y": 90
+    },
+    "facing=south,half=lower,lit=false": {
+      "model": "noctis:block/pyre_lower",
+      "y": 180
+    },
+    "facing=south,half=lower,lit=true": {
+      "model": "noctis:block/pyre_lower_lit",
+      "y": 180
+    },
+    "facing=south,half=upper,lit=false": {
+      "model": "noctis:block/pyre_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,lit=true": {
+      "model": "noctis:block/pyre_upper_lit",
+      "y": 180
+    },
+    "facing=west,half=lower,lit=false": {
+      "model": "noctis:block/pyre_lower",
+      "y": 270
+    },
+    "facing=west,half=lower,lit=true": {
+      "model": "noctis:block/pyre_lower_lit",
+      "y": 270
+    },
+    "facing=west,half=upper,lit=false": {
+      "model": "noctis:block/pyre_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,lit=true": {
+      "model": "noctis:block/pyre_upper_lit",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:iron_chain",
+    "minecraft:iron_ingot",
+    "minecraft:porkchop",
+    "minecraft:beef"
+  ],
+  "result": {
+    "id": "noctis:meat_hook",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/silver",
+    "#c:ingots/moonsteel",
+    "#c:ingots/vermilion",
+    "#c:ingots/gehenite"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stone_bricks",
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "noctis:sarcophagus",
+    "count": 1
+  }
+}

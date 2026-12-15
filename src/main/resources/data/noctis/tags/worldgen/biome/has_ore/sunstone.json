@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:sunflower_plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    },
+    "#minecraft:is_savanna",
+    "#minecraft:is_badlands",
+    {
+      "id": "minecraft:desert",
+      "required": false
+    }
+  ]
+}

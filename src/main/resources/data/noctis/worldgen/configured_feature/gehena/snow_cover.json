@@ -7,7 +7,7 @@
     "ground_state": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:snow_block"
+        "Name": "noctis:rime_snow_block"
       }
     },
     "replaceable": "#noctis:gehena_cave_ground",

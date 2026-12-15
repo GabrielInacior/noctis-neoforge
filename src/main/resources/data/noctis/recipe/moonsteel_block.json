@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:moonsteel_block",
+    "count": 1
+  }
+}

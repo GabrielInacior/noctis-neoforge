@@ -1,9 +1,22 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:stone_ore_replaceables",
-    "#minecraft:deepslate_ore_replaceables",
-    "minecraft:blackstone",
-    "minecraft:basalt"
+    "noctis:abyssal_slate",
+    "noctis:ashen_basalt",
+    "noctis:bloodcoral_rock",
+    "noctis:catacomb_slate",
+    "noctis:cinderslate",
+    "noctis:dunesandstone",
+    "noctis:gloomglass",
+    "noctis:gravemire",
+    "noctis:hollowstone",
+    "noctis:ivorite",
+    "noctis:mirrorstone",
+    "noctis:nightstone",
+    "noctis:rimeslate",
+    "noctis:rosestone",
+    "noctis:saltstone",
+    "noctis:spirestone",
+    "noctis:veinrock"
   ]
 }

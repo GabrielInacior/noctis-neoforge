@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot"
+  ],
+  "result": {
+    "id": "noctis:gehenite_block",
+    "count": 1
+  }
+}

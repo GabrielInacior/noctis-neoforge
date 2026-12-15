@@ -8,6 +8,12 @@
           "data": {
             "Name": "noctis:veinkelp_tuft"
           },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:clotbloom"
+          },
           "weight": 1
         }
       ]

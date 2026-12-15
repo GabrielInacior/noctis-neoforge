@@ -1091,12 +1091,13 @@ _avg = {}
 
 
 def sprite(k, s):
-    """RGBA sprite (2s x 2s) for one block state; anchor = projection of the block's (0,0,0) corner at (s, s)."""
+    """RGBA sprite (2s x 3s) for one block state; anchor = projection of the block's (0,0,0) corner at (s, 2s).
+    The extra s on top keeps models that rise above their block (pikes, pyres, braziers) whole."""
     key = (k, s)
     if key in _sprites:
         return _sprites[key]
     boxes = state_elements(k) if A.jar is not None else None
-    img = Image.new('RGBA', (2 * s, 2 * s), (0, 0, 0, 0))
+    img = Image.new('RGBA', (2 * s, 3 * s), (0, 0, 0, 0))
     if not boxes:
         c = colour(k)
         d = ImageDraw.Draw(img)
@@ -1120,7 +1121,7 @@ def sprite(k, s):
             else:
                 quad = [(t_[0], f[1], f[2]), (t_[0], f[1], t_[2]), (t_[0], t_[1], t_[2]), (t_[0], t_[1], f[2])]
             pts = [_P(x * sc, y * sc, z * sc, 1) for x, y, z in quad]
-            pts = [(p[0] + s, p[1] + s) for p in pts]
+            pts = [(p[0] + s, p[1] + 2 * s) for p in pts]
             if abs((pts[1][0] - pts[0][0]) * (pts[3][1] - pts[0][1]) - (pts[1][1] - pts[0][1]) * (pts[3][0] - pts[0][0])) < 1e-6:
                 # degenerate (zero-thickness plane seen edge-on)
                 continue
@@ -1132,7 +1133,7 @@ def sprite(k, s):
             if u1 == u0 or v1 == v0 or Lu == 0 or Lv == 0:
                 continue
             O = _P(lo[0] * sc, lo[1] * sc, lo[2] * sc, 1)
-            O = (O[0] + s, O[1] + s)
+            O = (O[0] + s, O[1] + 2 * s)
             su = _P(ud[0], ud[1], ud[2], 1)
             sv = _P(vd[0], vd[1], vd[2], 1)
             Au = (su[0] * Lu * sc / (u1 - u0), su[1] * Lu * sc / (u1 - u0))
@@ -1144,7 +1145,7 @@ def sprite(k, s):
             W = tex.width / 16
             data = (m00 * W, m01 * W, (u0 - m00 * O[0] - m01 * O[1]) * W,
                     m10 * W, m11 * W, (v0 - m10 * O[0] - m11 * O[1]) * W)
-            face = tex.transform((2 * s, 2 * s), Image.AFFINE, data, resample=Image.NEAREST)
+            face = tex.transform((2 * s, 3 * s), Image.AFFINE, data, resample=Image.NEAREST)
             sh = SHADE[d]
             if tinted:
                 mul = tuple(int(255 * sh * c / 255) for c in tint)
@@ -1166,7 +1167,7 @@ def _flat_box(d, f, t_, c, s):
     for dname, quad in (('east', [(t_[0], f[1], f[2]), (t_[0], f[1], t_[2]), (t_[0], t_[1], t_[2]), (t_[0], t_[1], f[2])]),
                         ('south', [(f[0], f[1], t_[2]), (t_[0], f[1], t_[2]), (t_[0], t_[1], t_[2]), (f[0], t_[1], t_[2])]),
                         ('up', [(f[0], t_[1], f[2]), (t_[0], t_[1], f[2]), (t_[0], t_[1], t_[2]), (f[0], t_[1], t_[2])])):
-        pts = [(_P(x * sc, y * sc, z * sc, 1)[0] + s, _P(x * sc, y * sc, z * sc, 1)[1] + s) for x, y, z in quad]
+        pts = [(_P(x * sc, y * sc, z * sc, 1)[0] + s, _P(x * sc, y * sc, z * sc, 1)[1] + 2 * s) for x, y, z in quad]
         d.polygon(pts, fill=tuple(int(v * SHADE[dname]) for v in c))
 
 
@@ -1264,10 +1265,10 @@ def render(t, rot=0, ymax=None, ymin=0, scale=None, maxw=900, skip_skirt=True, x
     s -= s % 2
     s = max(2, s)
     w = (sx + sz) * s + 4
-    h = int((sx + sz) * s / 2 + H * s) + 8
+    h = int((sx + sz) * s / 2 + H * s) + 8 + s
     img = Image.new('RGBA', (w, h), bg + (255,))
     ox = sz * s + 2
-    oy = H * s + 4
+    oy = H * s + 4 + s
     order = sorted(blocks, key=lambda p: (p[0] + p[2] + p[1], p[1]))
     for p in order:
         x, y, z = p
@@ -1280,7 +1281,7 @@ def render(t, rot=0, ymax=None, ymin=0, scale=None, maxw=900, skip_skirt=True, x
         sp = sprite(k, s)
         px = ox + (x - z) * s
         py = oy + (x + z) * s // 2 - y * s
-        img.alpha_composite(sp, (int(px - s), int(py - s)))
+        img.alpha_composite(sp, (int(px - s), int(py - 2 * s)))
     return img.convert('RGB')
 
 
@@ -6376,6 +6377,411 @@ for _k in ('thorn_court', 'ivory_keep', 'cinder_palace'):
     REG[_k]['keep_set'] = True
 
 
+# ================================================================ gore pass (blocks from br.noctis.Gore / tools/gore.py)
+# Trophies, remains, blood and working fires laid over finished templates. The same kit dresses the
+# templates built here (hook in main) and, through tools/gore_dressing.py, the checked-in NBT of the
+# four 0.2 landmarks and the seven Gehena templates, which are post-processed by other tools and must
+# not be rebuilt. It only fills free cells (air, absent, grass, ferns, snow layers, Gehena plants),
+# keeps clear of doors, chests, spawners and lair markers, and is deterministic for a given template.
+GORE_IDS = ('werewolf_head_pike', 'vampire_head_pike', 'ghoul_head_pike', 'hunter_head_pike', 'skull_pike', 'sharpened_stake',
+            'stake_bundle', 'slumped_skeleton', 'chained_skeleton', 'bone_pile', 'ribcage', 'gibbet_cage', 'meat_hook',
+            'spilled_blood', 'blood_pool', 'blood_drip', 'bloodied_altar', 'pyre', 'bone_campfire', 'bloodfire_brazier',
+            'moonfire_brazier', 'hunter_brazier')
+GORE_SOFT = {'short_grass', 'fern', 'dead_bush', 'tall_grass', 'large_fern', 'poppy', 'dandelion', 'cornflower', 'azure_bluet',
+             'crimson_fern', 'thorn_bramble', 'mourning_lily', 'gravecap', 'bone_reed', 'pale_thistle', 'ember_bloom', 'ash_fern',
+             'spire_thorn', 'frost_lichen', 'salt_crust_flower', 'penitent_sage', 'dune_candle', 'mourning_grass', 'nether_sprouts',
+             'crimson_roots', 'warped_roots'}
+# Per structure: pikes at the approach (ids cycle), braziers flanking it, then counts of each set piece.
+GORE_PLAN = {
+    # hunters: werewolf and vampire heads at the gates, a lit pyre in the square, gibbets, trophy walls
+    'hunter_village': dict(avenue=(32, 3, 'south', 'north'), pikes=['werewolf_head_pike', 'vampire_head_pike'], gate=10, brazier='hunter_brazier', pyre=1, gibbet=3,
+                           trophy=6, rack=1, stakes=6, splatter=8),
+    'dawn_chapel': dict(pikes=['werewolf_head_pike', 'vampire_head_pike'], gate=6, brazier='hunter_brazier', pyre=1, gibbet=2, trophy=4, stakes=4, splatter=4),
+    'gunwarden_watchtower': dict(pikes=['werewolf_head_pike', 'vampire_head_pike', 'ghoul_head_pike'], gate=6, brazier='hunter_brazier',
+                                 gibbet=1, trophy=3, stakes=8, splatter=3),
+    'arcanum_observatory': dict(pikes=['vampire_head_pike', 'ghoul_head_pike'], gate=4, brazier='hunter_brazier', trophy=2, splatter=2),
+    'nightblade_hideout': dict(pikes=['vampire_head_pike', 'werewolf_head_pike'], gate=4, gibbet=1, trophy=3, inner_blood=5, chained=2),
+    'witchfinder_pyre': dict(pikes=['vampire_head_pike', 'werewolf_head_pike', 'skull_pike'], ring=10, pyre=3, gibbet=2, stakes=6,
+                             splatter=8, bones=4),
+    'hunters_last_stand': dict(pikes=['werewolf_head_pike', 'vampire_head_pike'], ring=5, pyre=1, stakes=6, bones=3, splatter=5),
+    # vampires: blood pools, chained skeletons, meat hooks, hunter heads on pikes, blood braziers
+    'vesper_manor': dict(pikes=['hunter_head_pike'], gate=4, brazier='bloodfire_brazier', inner_blood=10, chained=4, hooks=3, altar=1),
+    'strigoi_crypt': dict(pikes=['hunter_head_pike', 'skull_pike'], gate=4, brazier='bloodfire_brazier', inner_blood=10, chained=5, hooks=3,
+                          slumped=3, bones=4),
+    'lilin_spire': dict(pikes=['hunter_head_pike'], gate=2, brazier='bloodfire_brazier', inner_blood=4, chained=2, altar=1),
+    'draugr_barrow': dict(pikes=['hunter_head_pike', 'skull_pike'], gate=4, brazier='bloodfire_brazier', inner_blood=6, chained=3,
+                          slumped=3, bones=4, ribcage=1),
+    'blood_cathedral': dict(pikes=['hunter_head_pike'], gate=6, brazier='bloodfire_brazier', inner_blood=10, chained=4, hooks=2, altar=1),
+    'vesper_city': dict(avenue=(32, 3, 'south', 'north'), pikes=['hunter_head_pike'], gate=8, brazier='bloodfire_brazier', inner_blood=12, chained=4, hooks=4, gibbet=2,
+                        splatter=6),
+    'vesper_blood_shrine': dict(pikes=['hunter_head_pike'], ring=4, brazier='bloodfire_brazier', splatter=5, chained=1),
+    # werewolves: bone piles, carcasses on hooks, hunter heads on pikes, bone campfires
+    'frost_longhouse': dict(pikes=['hunter_head_pike'], gate=4, brazier='moonfire_brazier', campfire=2, rack=2, bones=6, splatter=4),
+    'moonhowl_circle': dict(pikes=['hunter_head_pike', 'skull_pike'], ring=6, campfire=1, bones=5, ribcage=1, splatter=3),
+    'bloodmaw_camp': dict(pikes=['hunter_head_pike', 'vampire_head_pike', 'skull_pike'], ring=10, campfire=3, rack=3, bones=10, ribcage=2,
+                          splatter=10, stakes=4),
+    'thornhide_grove': dict(pikes=['hunter_head_pike', 'skull_pike'], ring=6, campfire=2, rack=1, bones=6, ribcage=1, splatter=3),
+    'fang_hold': dict(avenue=(32, 3, 'south', 'north'), pikes=['hunter_head_pike', 'vampire_head_pike'], gate=8, brazier='moonfire_brazier', campfire=3, rack=3, bones=10,
+                      ribcage=1, splatter=6),
+    # Gehena: remains and blood
+    'thorn_court': dict(slumped=6, bones=10, ribcage=2, splatter=14, inner_blood=8, chained=4, pikes=['skull_pike'], ring=6),
+    'ivory_keep': dict(slumped=5, bones=12, ribcage=3, splatter=6, inner_blood=4, chained=3),
+    'cinder_palace': dict(slumped=5, bones=8, ribcage=2, splatter=10, inner_blood=8, chained=4, hooks=2),
+    'ashen_warren': dict(slumped=6, bones=14, ribcage=3, splatter=8, inner_blood=6, rack=2, campfire=2),
+    'penitent_monastery': dict(slumped=6, bones=8, splatter=6, inner_blood=6, chained=5, gibbet=2, pyre=1),
+    'sunken_cathedral': dict(slumped=4, bones=6, ribcage=1, splatter=6, inner_blood=6, chained=3),
+    'seraph_gate': dict(slumped=5, bones=8, ribcage=2, splatter=8, pikes=['skull_pike', 'vampire_head_pike', 'werewolf_head_pike'], ring=6),
+}
+
+
+def _gname(k):
+    n_ = k.split('|')[0]
+    return n_[10:] if n_.startswith('minecraft:') else n_
+
+
+class Gore:
+    """Placement state for one template: ground level, footprint, keep-out cells and a seeded RNG."""
+
+    def __init__(s, t, seed):
+        s.t = t
+        s.r = random.Random(seed)
+        s.placed = []
+        s.keep = set()
+        built = [(x, z) for (x, y, z), k in t.b.items() if y > t.G and k not in ('air', 'cave_air') and (x, y, z) not in t.skirt]
+        if built:
+            s.x1, s.x2 = min(p[0] for p in built), max(p[0] for p in built)
+            s.z1, s.z2 = min(p[1] for p in built), max(p[1] for p in built)
+        else:
+            s.x1, s.x2, s.z1, s.z2 = 0, t.sx - 1, 0, t.sz - 1
+        s.cx, s.cz = (s.x1 + s.x2) // 2, (s.z1 + s.z2) // 2
+        for (x, y, z), k in t.b.items():
+            nm = _gname(k)
+            if any(w in nm for w in ('chest', 'barrel', 'spawner', '_door', 'bell', 'lectern', 'bed', 'trapdoor', 'ladder', 'jigsaw')):
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        for dy in (-1, 0, 1):
+                            s.keep.add((x + dx, y + dy, z + dz))
+        for kind, x, y, z in getattr(t, 'lairs', []):
+            for dx in range(-3, 4):
+                for dz in range(-3, 4):
+                    for dy in range(0, 4):
+                        s.keep.add((x + dx, y + dy, z + dz))
+        s.doors = sorted({(x, y, z) for (x, y, z), k in t.b.items() if '_door|' in k and 'half=lower' in k and abs(y - t.G - 1) <= 2})
+
+    # ---- cell tests
+    def free(s, x, y, z):
+        t = s.t
+        if not t.ok(x, y, z) or (x, y, z) in s.keep:
+            return False
+        k = t.at(x, y, z)
+        if k is None or k in ('air', 'cave_air'):
+            return True
+        nm = _gname(k)
+        return nm in GORE_SOFT or nm.split(':')[-1] in GORE_SOFT or (nm == 'snow' and 'layers=1' in k)
+
+    def solid(s, x, y, z):
+        k = s.t.at(x, y, z)
+        return bool(k) and k not in ('air', 'cave_air') and full_cube(k)
+
+    def floor(s, x, y, z, h=2):
+        return s.solid(x, y - 1, z) and all(s.free(x, y + i, z) for i in range(h))
+
+    def sky(s, x, y, z):
+        return all(s.t.at(x, yy, z) in (None, 'air', 'cave_air') or s.free(x, yy, z) for yy in range(y, s.t.sy))
+
+    def roofed(s, x, y, z, h=8):
+        return any(s.solid(x, yy, z) for yy in range(y + 1, min(s.t.sy, y + h)))
+
+    def outdoor(s, x, y, z, h=2):
+        """Free cell on thick ground at the template's ground level, open to the sky."""
+        G = s.t.G
+        return G + 1 <= y <= G + 2 and s.floor(x, y, z, h) and (y - 1 <= 0 or s.solid(x, y - 2, z)) and s.sky(x, y, z)
+
+    def ground(s, x, z, h=2):
+        """Outdoor floor near the template's ground level in a column."""
+        G = s.t.G
+        for y in (G + 1, G + 2):
+            if s.outdoor(x, y, z, h):
+                return y
+        return None
+
+    def clear(s, x, y, z, r=1, h=2):
+        return all(s.floor(x + dx, y, z + dz, h) for dx in range(-r, r + 1) for dz in range(-r, r + 1))
+
+    def near_placed(s, x, z, d):
+        return any(abs(x - a) <= d and abs(z - b) <= d for a, _, b, _ in s.placed)
+
+    def put(s, x, y, z, k, what=''):
+        s.t.put(x, y, z, k)
+        s.placed.append((x, y, z, what or k))
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                s.keep.add((x + dx, y, z + dz))
+
+    def facing_out(s, x, z):
+        dx, dz = x - s.cx, z - s.cz
+        if abs(dx) >= abs(dz):
+            return 'east' if dx > 0 else 'west'
+        return 'south' if dz > 0 else 'north'
+
+    # ---- set pieces
+    def entrance(s):
+        """The main door: the lowest door farthest from the footprint centre, and its outward direction."""
+        if not s.doors:
+            return None
+        x, y, z = max(s.doors, key=lambda p: (-(p[1]), abs(p[0] - s.cx) + abs(p[2] - s.cz)))
+        out = s.facing_out(x, z)
+        return x, y, z, out
+
+    def gate(s, ids, count, brazier=None, avenue=None):
+        """Two rows of pikes along the approach to the main door, braziers at its mouth. avenue
+        (x, z, walk, face) overrides the door search: rows run from (x, z) in direction walk and the
+        heads look toward face."""
+        if avenue:
+            x0, z0, walk, out = avenue
+            ox, oz = DIRS[walk]
+        else:
+            e = s.entrance()
+            if e is None:
+                return s.ring(ids, count)
+            x0, y0, z0, out = e
+            ox, oz = DIRS[out]
+        lx, lz = -oz, ox
+        first = 1 if avenue else 4
+        k = 0
+        if brazier:
+            for side in (-1, 1):
+                for step in (2, 3):
+                    x, z = x0 + ox * step + lx * side * 2, z0 + oz * step + lz * side * 2
+                    y = s.ground(x, z, 1)
+                    if y is not None and s.sky(x, y, z):
+                        s.put(x, y, z, st(n_(brazier), lit='true'), 'brazier')
+                        break
+        for step in range(first, first + 3 * count, 3):
+            for side in (-1, 1):
+                if k >= count:
+                    return
+                for lat in (2, 3, 4):
+                    x, z = x0 + ox * step + lx * side * lat, z0 + oz * step + lz * side * lat
+                    y = s.ground(x, z, 2)
+                    if y is not None and s.sky(x, y, z):
+                        s.put(x, y, z, st(n_(ids[k % len(ids)]), facing=out), 'pike')
+                        k += 1
+                        break
+        if k < count:
+            s.ring(ids[k % len(ids):] + ids[:k % len(ids)], count - k)
+
+    def ring(s, ids, count):
+        """Pikes round the camp, facing outward, at the edge of the built area."""
+        k = 0
+        rx, rz = max(4, (s.x2 - s.x1) // 2 + 1), max(4, (s.z2 - s.z1) // 2 + 1)
+        start = s.r.random() * math.tau
+        for i in range(count * 4):
+            if k >= count:
+                break
+            a = start + i * math.tau / (count * 2)
+            for grow in (0, -1, -2, 1, -3, 2, -4):
+                x = s.cx + round(math.cos(a) * (rx + grow))
+                z = s.cz + round(math.sin(a) * (rz + grow))
+                y = s.ground(x, z, 2)
+                if y is not None and not s.near_placed(x, z, 2):
+                    s.put(x, y, z, st(n_(ids[k % len(ids)]), facing=s.facing_out(x, z)), 'pike')
+                    k += 1
+                    break
+
+    def spots(s, test, n, spread=3, near_centre=False):
+        """Up to n floor cells passing test(x, y, z), spread apart, nearest the centre or random."""
+        cells = []
+        for x in range(1, s.t.sx - 1):
+            for z in range(1, s.t.sz - 1):
+                for y in range(1, s.t.sy - 2):
+                    if s.floor(x, y, z, 1) and test(x, y, z):
+                        cells.append((x, y, z))
+        if near_centre:
+            cells.sort(key=lambda p: (abs(p[0] - s.cx) + abs(p[2] - s.cz), p))
+        else:
+            s.r.shuffle(cells)
+        out = []
+        for x, y, z in cells:
+            if len(out) >= n:
+                break
+            if s.near_placed(x, z, spread) or not s.floor(x, y, z, 1):
+                continue
+            out.append((x, y, z))
+            s.placed.append((x, y, z, '?'))
+        for p in out:
+            s.placed.remove(p + ('?',))
+        return out
+
+    def pyre(s, n):
+        G = s.t.G
+        for x, y, z in s.spots(lambda x, y, z: s.outdoor(x, y, z, 3) and s.clear(x, y, z, 1, 3), n, 6, True):
+            s.put(x, y, z, st(n_('pyre'), half='lower', lit='true'), 'pyre')
+            s.put(x, y + 1, z, st(n_('pyre'), half='upper', lit='true'), 'pyre')
+            for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                if s.r.random() < .5 and s.free(x + dx, y, z + dz):
+                    s.t.put(x + dx, y, z + dz, n_('bone_pile') if s.r.random() < .4 else n_('spilled_blood'))
+
+    def campfire(s, n):
+        G = s.t.G
+        for x, y, z in s.spots(lambda x, y, z: s.outdoor(x, y, z, 2) and s.clear(x, y, z, 1, 2), n, 6, True):
+            s.put(x, y, z, st(n_('bone_campfire'), lit='true'), 'campfire')
+            for dx, dz in s.r.sample([(-1, 0), (1, 0), (0, -1), (0, 1)], 2):
+                if s.free(x + dx, y, z + dz):
+                    s.t.put(x + dx, y, z + dz, st(n_('bone_pile'), facing=s.r.choice(list(DIRS))))
+
+    def gibbet(s, n):
+        """A dark gallows post with an arm; the cage hangs from the arm over a stain."""
+        G = s.t.G
+
+        def ok(x, y, z):
+            if not s.outdoor(x, y, z, 5):
+                return False
+            return any(all(s.floor(x + dx * i, y, z + dz * i, 5) for i in range(2)) for dx, dz in DIRS.values())
+        for x, y, z in s.spots(ok, n, 5):
+            for d, (dx, dz) in DIRS.items():
+                if all(s.floor(x + dx * i, y, z + dz * i, 5) for i in range(2)):
+                    break
+            for h in range(4):
+                s.t.put(x, y + h, z, 'dark_oak_log')
+            s.t.put(x, y + 4, z, 'dark_oak_log')
+            s.t.put(x + dx, y + 4, z + dz, st('dark_oak_log', axis='x' if dx else 'z'))
+            s.put(x + dx, y + 3, z + dz, st(n_('gibbet_cage'), facing=s.r.choice(list(DIRS))), 'gibbet')
+            s.t.put(x + dx, y, z + dz, s.r.choice([n_('bone_pile'), n_('spilled_blood')]))
+            s.keep.update({(x + dx, y + h, z + dz) for h in range(4)})
+
+    def rack(s, n):
+        """Butcher's rack: two posts, a beam and carcasses on hooks dripping onto the ground."""
+        G = s.t.G
+
+        def ok(x, y, z):
+            return all(s.outdoor(x + i, y, z, 4) for i in range(4))
+        for x, y, z in s.spots(ok, n, 5):
+            for h in range(3):
+                s.t.put(x, y + h, z, 'spruce_fence')
+                s.t.put(x + 3, y + h, z, 'spruce_fence')
+            for i in range(4):
+                s.t.put(x + i, y + 3, z, st('stripped_spruce_log', axis='x'))
+            for i in (1, 2):
+                s.put(x + i, y + 2, z, st(n_('meat_hook'), facing=s.r.choice(['north', 'south'])), 'hook')
+                s.t.put(x + i, y, z, n_('spilled_blood'))
+                s.keep.update({(x + i, y + 1, z)})
+
+    def hooks(s, n):
+        """Meat hooks hung from ceilings indoors (larders, crypts)."""
+        G = s.t.G
+
+        def ok(x, y, z):
+            # y is the floor cell; the hook hangs two cells up, under a solid ceiling
+            return s.solid(x, y + 3, z) and all(s.free(x, y + i, z) for i in range(3)) and not s.sky(x, y, z)
+        for x, y, z in s.spots(ok, n, 4):
+            s.put(x, y + 2, z, st(n_('meat_hook'), facing=s.r.choice(list(DIRS))), 'hook')
+            s.t.put(x, y, z, n_('blood_pool') if s.r.random() < .5 else n_('spilled_blood'))
+
+    def walls(s, n, ids, inside, h=1, facing_only=False):
+        """Props hung on a wall face at height h above a floor cell; inside picks rooms or exteriors."""
+        out = 0
+        cands = []
+        for x in range(1, s.t.sx - 1):
+            for z in range(1, s.t.sz - 1):
+                for y in range(1, s.t.sy - 3):
+                    if not s.floor(x, y, z, h + 1):
+                        continue
+                    if inside != (not s.sky(x, y, z)):
+                        continue
+                    for d, (dx, dz) in DIRS.items():
+                        if s.solid(x + dx, y + h, z + dz) and s.solid(x + dx, y, z + dz) and s.solid(x + dx, y + h + 1, z + dz):
+                            cands.append((x, y, z, OPP[d]))
+                            break
+        s.r.shuffle(cands)
+        for x, y, z, face in cands:
+            if out >= n:
+                break
+            if s.near_placed(x, z, 3) or not s.free(x, y + h, z):
+                continue
+            s.put(x, y + h, z, st(n_(ids[out % len(ids)]), facing=face), 'wall')
+            if ids[out % len(ids)] == 'chained_skeleton':
+                s.t.put(x, y, z, n_('bone_pile') if s.r.random() < .5 else n_('spilled_blood'))
+                if s.free(x, y + h + 1, z) and s.r.random() < .5:
+                    s.t.put(x, y + h + 1, z, st(n_('blood_drip'), facing=face))
+            out += 1
+
+    def scatter(s, ids, n, inside=None, spread=2):
+        G = s.t.G
+
+        def ok(x, y, z):
+            if inside is None:
+                return s.outdoor(x, y, z, 1) or (not s.sky(x, y, z) and s.floor(x, y, z, 2))
+            if inside:
+                return not s.sky(x, y, z) and s.floor(x, y, z, 2)
+            return s.outdoor(x, y, z, 1)
+        for x, y, z in s.spots(ok, n, spread):
+            k = s.r.choice(ids)
+            s.put(x, y, z, st(n_(k), facing=s.r.choice(list(DIRS))) if k not in ('spilled_blood', 'blood_pool') else n_(k), k)
+
+    def altar(s, n):
+        for x, y, z in s.spots(lambda x, y, z: not s.sky(x, y, z) and s.clear(x, y, z, 1, 2), n, 6, True):
+            s.put(x, y, z, st(n_('bloodied_altar'), facing=s.facing_out(x, z)), 'altar')
+            for dx, dz in ((-1, 0), (1, 0), (0, 1), (0, -1)):
+                if s.free(x + dx, y, z + dz) and s.r.random() < .6:
+                    s.t.put(x + dx, y, z + dz, n_('blood_pool' if s.r.random() < .5 else 'spilled_blood'))
+
+    def stakes(s, n):
+        """Stake fields across the approaches: bundles and single stakes, outside the walls."""
+        G = s.t.G
+        cells = s.spots(lambda x, y, z: s.outdoor(x, y, z) and (x < s.x1 + 4 or x > s.x2 - 4 or z < s.z1 + 4 or z > s.z2 - 4), n, 2)
+        for i, (x, y, z) in enumerate(cells):
+            s.put(x, y, z, st(n_('stake_bundle' if i % 2 else 'sharpened_stake'), facing=s.facing_out(x, z)), 'stake')
+
+
+def n_(k):
+    return 'noctis:' + k
+
+
+def gore_dress(t, name, seed=None):
+    """Apply GORE_PLAN[name] to template t in place; returns the list of placed set pieces."""
+    plan = GORE_PLAN.get(name)
+    if not plan:
+        return []
+    g = Gore(t, seed if seed is not None else sum(map(ord, name)) * 7919)
+    if 'gate' in plan:
+        g.gate(plan['pikes'], plan['gate'], plan.get('brazier'), plan.get('avenue'))
+    elif 'ring' in plan:
+        g.ring(plan['pikes'], plan['ring'])
+        if plan.get('brazier'):
+            for x, y, z in g.spots(lambda x, y, z: g.outdoor(x, y, z), 2, 6, True):
+                g.put(x, y, z, st(n_(plan['brazier']), lit='true'), 'brazier')
+    if plan.get('pyre'):
+        g.pyre(plan['pyre'])
+    if plan.get('campfire'):
+        g.campfire(plan['campfire'])
+    if plan.get('gibbet'):
+        g.gibbet(plan['gibbet'])
+    if plan.get('rack'):
+        g.rack(plan['rack'])
+    if plan.get('altar'):
+        g.altar(plan['altar'])
+    if plan.get('trophy'):
+        g.walls(plan['trophy'], ['wolf_skull_trophy', 'chained_skeleton', 'wolf_skull_trophy', 'blood_drip'], False)
+    if plan.get('chained'):
+        g.walls(plan['chained'], ['chained_skeleton', 'blood_drip'], True)
+    if plan.get('hooks'):
+        g.hooks(plan['hooks'])
+    if plan.get('stakes'):
+        g.stakes(plan['stakes'])
+    if plan.get('slumped'):
+        g.scatter(['slumped_skeleton'], plan['slumped'], None, 4)
+    if plan.get('ribcage'):
+        g.scatter(['ribcage'], plan['ribcage'], False, 6)
+    if plan.get('bones'):
+        g.scatter(['bone_pile'], plan['bones'], None, 3)
+    if plan.get('inner_blood'):
+        g.scatter(['spilled_blood', 'blood_pool', 'spilled_blood'], plan['inner_blood'], True, 2)
+    if plan.get('splatter'):
+        g.scatter(['spilled_blood', 'spilled_blood', 'blood_pool'], plan['splatter'], False, 2)
+    return g.placed
+
+
 # ================================================================ driver
 def write_data(name, meta, size):
     dim = meta['dim']
@@ -6409,6 +6815,7 @@ def main(only):
             continue
         t = meta['fn']()
         meta['G'] = t.G
+        gore_dress(t, name)
         size, count = t.save()
         errs = validate(t)
         for e in errs[:25]:

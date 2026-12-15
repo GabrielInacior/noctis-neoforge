@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "noctis:block/moonfire_brazier"
+    },
+    "lit=true": {
+      "model": "noctis:block/moonfire_brazier_lit"
+    }
+  }
+}

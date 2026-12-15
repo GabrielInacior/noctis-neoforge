@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:nightstone",
+    "noctis:nightstone",
+    "noctis:nightstone",
+    "noctis:nightstone"
+  ],
+  "result": {
+    "id": "noctis:polished_nightstone",
+    "count": 4
+  }
+}

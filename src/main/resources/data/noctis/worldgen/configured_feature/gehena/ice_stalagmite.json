@@ -16,7 +16,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "minecraft:packed_ice"
+            "Name": "noctis:packed_sorrow_ice"
           }
         }
       },
@@ -37,7 +37,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "minecraft:blue_ice"
+            "Name": "noctis:wailing_ice"
           }
         }
       }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "noctis:glimmer_sod",
+        "noctis:silver_loam",
+        "noctis:mirrorstone"
+      ]
+    },
+    "state": {
+      "Name": "noctis:mirrorstone"
+    }
+  }
+}

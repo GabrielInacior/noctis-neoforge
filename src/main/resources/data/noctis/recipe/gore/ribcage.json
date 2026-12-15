@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:bone_block",
+    "minecraft:bone_block",
+    "minecraft:bone",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "noctis:ribcage",
+    "count": 1
+  }
+}
