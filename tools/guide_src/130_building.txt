@@ -1,0 +1,97 @@
+@page building_overview | cat=building | icon=vesper_brick_stairs | see=stained_glass,furniture,lighting,coffins
+title: Building and Decoration ¦ Construção e decoração
+summary: Every faction has its own architecture kit. Build a home that looks like a house of the night. ¦ Cada facção tem seu próprio kit de arquitetura. Construa um lar com cara de casa da noite.
+img: decor | Furniture and building blocks of the factions. ¦ Móveis e blocos de construção das facções.
+Besides weapons and rites, Noctis gives builders a full set of blocks. Look in the Creative tabs (Noctis • Architecture and the furniture tabs) or in a recipe viewer: nearly every piece is made with ordinary crafting. ¦ Além de armas e ritos, Noctis dá aos construtores um conjunto completo de blocos. Procure nas abas do Criativo (Noctis • Arquitetura e as abas de móveis) ou em um visualizador de receitas: quase toda peça é feita com criação comum.
+- [[stained_glass|Stained glass]]: windows and scenes, one set per faction. ¦ [[stained_glass|Vitrais]]: janelas e cenas, um conjunto por facção.
+- [[furniture|Furniture]]: pews, desks, wardrobes, beds, rugs and more. ¦ [[furniture|Móveis]]: bancos de igreja, escrivaninhas, guarda-roupas, camas, tapetes e mais.
+- [[lighting|Lamps, braziers and banners]]. ¦ [[lighting|Lâmpadas, braseiros e estandartes]].
+- [[coffins|Coffins]]: the vampire bed, which also skips the day. ¦ [[coffins|Caixões]]: a cama do vampiro, que também pula o dia.
+- [[estate_blocks|Estate blocks]]: the Warding Lantern, the Howl Stone and the Bounty Board. ¦ [[estate_blocks|Blocos da propriedade]]: a Lanterna de Proteção, a Pedra do Uivo e o Quadro de Recompensas.
+# Styles ¦ Estilos
+T| Style ¦ Estilo | Look ¦ Aparência
+R| Vesper | Dark brick, red velvet, black iron and candles ¦ Tijolo escuro, veludo vermelho, ferro negro e velas
+R| Frostfang | Slate tiles, furs, bone, rune stones and tents ¦ Telhas de ardósia, peles, osso, pedras rúnicas e tendas
+R| Dawn | White stone, brass, banners and gun racks ¦ Pedra branca, latão, estandartes e suportes de armas
+R| Bjornheim | Heavy timber, hanging signs, antlers and braziers ¦ Madeira pesada, placas penduradas, galhadas e braseiros
+R| Others ¦ Outras | Lilin, Draugr, Strigoi, Arcanum, Bloodmaw, Gunwarden and Moonhowl each have glass, lanterns, braziers, banners and chandeliers ¦ Lilin, Draugr, Strigoi, Arcanum, Bloodmaw, Gunwarden e Moonhowl têm vitrais, lanternas, braseiros, estandartes e lustres
+!tip Most families come in the same pieces: bricks, slab, stairs, pillar, capital, corbel, plinth, finial, shingles with ridge pieces, gutters, eave brackets, curtains, valance and runners. Mix them for roofs and facades that match the towns you saw. ¦ A maioria das famílias vem nas mesmas peças: tijolos, laje, escada, pilar, capitel, mísula, plinto, fecho, telhas com cumeeiras, calhas, suportes de beiral, cortinas, sanefa e passadeiras. Misture-as para telhados e fachadas iguais às das cidades que você viu.
+
+@page stained_glass | cat=building | icon=vesper_stained_glass_pane | see=building_overview,furniture
+title: Stained Glass ¦ Vitrais
+summary: Windows and scenes. Craft the glass, then the panes, and lay them in a flat rectangle. ¦ Janelas e cenas. Faça o vidro, depois os painéis, e disponha-os em um retângulo plano.
+img: art_fx_vesper | The glass of the Vesper windows. ¦ O vidro das janelas de Vesper.
+Each faction has a stained glass block and a matching pane. ¦ Cada facção tem um bloco de vitral e um painel correspondente.
+# Crafting ¦ Criação
+Eight pieces of glass (seven for some styles, which also take a dye or a second mineral) and the mineral of the faction make eight blocks of stained glass. Six blocks make sixteen panes. ¦ Oito peças de vidro (sete em alguns estilos, que também pedem um corante ou um segundo mineral) e o mineral da facção fazem oito blocos de vitral. Seis blocos fazem dezesseis painéis.
+recipe: vesper_stained_glass
+recipe: vesper_stained_glass_pane
+recipe: dawn_stained_glass
+recipe: bjorn_stained_glass
+items: vesper_stained_glass frost_stained_glass dawn_stained_glass bjorn_stained_glass lilin_stained_glass arcanum_stained_glass
+# Laying scenes ¦ Montando cenas
+Build a flat rectangle with one design. A group of three wide and five high forms a scene. A three by three square forms a rose. A single row or column becomes a border. Put ordinary stone between panels to frame individual images. Keep connected groups at or below 256 pieces. ¦ Monte um retângulo plano com um desenho. Um grupo de três de largura e cinco de altura forma uma cena. Um quadrado de três por três forma uma rosa. Uma única fileira ou coluna vira uma borda. Coloque pedra comum entre os painéis para emoldurar imagens individuais. Mantenha grupos conectados com até 256 peças.
+!tip Panes of the same design that touch each other join into one picture; change the style or leave a gap to start a new one. ¦ Painéis do mesmo desenho que se tocam se juntam em uma única imagem; mude o estilo ou deixe um vão para começar outra.
+
+@page furniture | cat=building | icon=vesper_armchair | see=building_overview,lighting
+title: Furniture ¦ Móveis
+summary: Pews, desks, bookcases, beds, rugs and more, in the style of each faction. ¦ Bancos, escrivaninhas, estantes, camas, tapetes e mais, no estilo de cada facção.
+img: interiors | Interiors of the towns, furnished with these blocks. ¦ Interiores das cidades, mobiliados com estes blocos.
+Every furnishing is crafted from common materials. The towns and castles you find are decorated with the same blocks, so what you see in a house is what you can build. ¦ Todo móvel é feito com materiais comuns. As cidades e castelos que você encontra são decorados com os mesmos blocos, então o que você vê em uma casa é o que pode construir.
+# Seating and rooms ¦ Assentos e cômodos
+Pews come in left, middle and right pieces so a row can have arm-ends. ¦ Os bancos vêm em peças esquerda, meio e direita para que a fileira tenha extremidades com apoio.
+recipe: chapel_pew
+recipe: dawn_pew_middle
+items: vesper_armchair vesper_desk vesper_bookcase vesper_wardrobe vesper_hutch vesper_tea_table vesper_canopy_bed vesper_fireplace vesper_grandfather_clock vesper_gramophone vesper_harpsichord vesper_upright_piano
+# Frost and Bjornheim ¦ Frost e Bjornheim
+items: frost_hide_tent frost_fur_pallet frost_pelt_rack frost_drying_rack frost_stew_cauldron frost_totem_pole frost_rune_stone frost_wolf_statue frost_hearth
+# Dawn ¦ Aurora
+items: dawn_bunk_bed dawn_armour_stand dawn_rifle_rack dawn_ammunition_crates dawn_training_dummy dawn_pavise dawn_bastion_cannon dawn_gunsmith_bench
+recipe: dining_table
+# Rugs and market ¦ Tapetes e feira
+Each style has a rug in three pieces (centre, edge and corner) and a runner for corridors, plus market stalls, notice boards and wares. ¦ Cada estilo tem um tapete em três peças (centro, borda e canto) e uma passadeira para corredores, além de barracas, quadros de avisos e mercadorias.
+items: vesper_rug_center vesper_rug_edge vesper_rug_corner vesper_runner vesper_market_stall vesper_notice_board vesper_wares
+
+@page lighting | cat=building | icon=vesper_street_lamp | see=building_overview,stained_glass
+title: Lamps, Braziers and Banners ¦ Lâmpadas, braseiros e estandartes
+summary: Light and heraldry for each house. ¦ Luz e heráldica para cada casa.
+Each faction has a lantern, a brazier, a banner and a grand chandelier; many also have a street lamp and a sconce. Their recipes combine a vanilla lantern or iron with the clan mineral. ¦ Cada facção tem uma lanterna, um braseiro, um estandarte e um grande lustre; muitas também têm um poste de rua e uma arandela. Suas receitas combinam uma lanterna comum ou ferro com o mineral do clã.
+recipe: dawn_lantern
+recipe: crimson_chandelier
+recipe: blood_brazier
+recipe: brass_candlestick
+recipe: antler_chandelier
+items: vesper_lantern frost_lantern dawn_lantern bjorn_lantern lilin_lantern arcanum_lantern vesper_street_lamp dawn_street_lamp ashen_street_lamp cinder_street_lamp
+items: vesper_banner frost_banner dawn_banner bjorn_banner lilin_banner arcanum_banner bloodmaw_banner
+!tip Thorn Rose planters and trellises (see [[farming_overview|Farming]]) soften a Vesper garden. ¦ Os canteiros e treliças de Rosa-espinhosa (veja [[farming_overview|Cultivo]]) suavizam um jardim de Vesper.
+recipe: thorn_rose_planter
+
+@page coffins | cat=building | icon=coffin | see=pact_vampire,building_overview,veil_exposure
+title: Coffins and Skipping the Day ¦ Caixões e pular o dia
+summary: A vampire sleeps by day. The coffin sets your return point and skips the day to dusk. ¦ Um vampiro dorme de dia. O caixão define seu ponto de retorno e pula o dia até o crepúsculo.
+img: coffins | Coffins of the houses. ¦ Caixões das casas.
+recipe: coffin
+# How it works ¦ Como funciona
+- Only the blood-sworn (vampires) may lie in a coffin. Anyone else finds that the lid will not budge. Creative players can always use it. ¦ Só os juramentados de sangue (vampiros) podem se deitar em um caixão. Qualquer outro percebe que a tampa não cede. Jogadores no criativo sempre podem.
+- You rest only by day. At night the coffin answers: the night is for the hunt. ¦ Você descansa apenas de dia. À noite o caixão responde: a noite é para a caça.
+- Monsters within eight blocks stop you from resting, as with a bed. ¦ Monstros a até oito blocos impedem o descanso, como numa cama.
+- When every sleeper is a vampire in a coffin, the day is skipped to dusk, and you wake with the message that the hunt begins. ¦ Quando todos os que dormem são vampiros em caixões, o dia é pulado até o crepúsculo, e você acorda com a mensagem de que a caça começa.
+- In dimensions with no sun (the Nether, the End, the Threshold, Gehena) there is no day to skip: using the coffin sets it as your respawn and that is all. ¦ Em dimensões sem sol (Nether, End, Limiar, Gehena) não há dia para pular: usar o caixão o define como seu ponto de renascimento e só isso.
+- The coffin is also where the Rite of Recall brings you back, as if it were a bed. ¦ O caixão também é para onde o Rito do Retorno traz você de volta, como se fosse uma cama.
+check: coffin
+# Variants ¦ Variantes
+A coffin can be made upright (a standing coffin) and turned back. Houses have their own style: Vesper, Draugr, Lilin, Strigoi and Pine. ¦ Um caixão pode ser feito em pé (caixão em pé) e revertido. As casas têm seu próprio estilo: Vesper, Draugr, Lilin, Strigoi e Pinho.
+items: coffin vesper_coffin vesper_standing_coffin vesper_cross_gravestone
+
+@page estate_blocks | cat=building | icon=warding_lantern | see=estate,npc_contracts,building_overview
+title: Estate Blocks ¦ Blocos da propriedade
+summary: The Warding Lantern, the Howl Stone and the Bounty Board. ¦ A Lanterna de Proteção, a Pedra do Uivo e o Quadro de Recompensas.
+# Warding Lantern ¦ Lanterna de Proteção
+recipe: warding_lantern
+Every two seconds, while a player is within 32 blocks, it strikes the undead and Vesper or Frostfang raiders within 8 blocks: 2 magic damage, two seconds of fire and a brief glow. It leaves bosses alone. ¦ A cada dois segundos, enquanto um jogador estiver a até 32 blocos, ela fere os mortos-vivos e os invasores de Vesper ou Frostfang a até 8 blocos: 2 de dano mágico, dois segundos de fogo e um brilho breve. Ela não afeta chefes.
+# Howl Stone ¦ Pedra do Uivo
+recipe: howl_stone
+Werewolves only. In the dark (or under a roof) and with 20 Fury, using it calls the Hunt: three plus your Stage glowing creatures (zombies, skeletons, spiders or husks, stronger ones at higher Stages) appear around you and come for you, while you gain Strength and Speed for 30 seconds. The stone rests for 90 seconds and does not work in peaceful mode. ¦ Só para lobisomens. No escuro (ou sob um teto) e com 20 de Fúria, usá-la chama a Caçada: três mais o seu Estágio de criaturas brilhantes (zumbis, esqueletos, aranhas ou carcaças, mais fortes em Estágios altos) aparecem ao seu redor e vão atrás de você, enquanto você ganha Força e Velocidade por 30 segundos. A pedra descansa por 90 segundos e não funciona no modo pacífico.
+# Bounty Board ¦ Quadro de Recompensas
+recipe: bounty_board
+Hunters only. See [[npc_contracts|Contracts and the Bounty Board]] for the list of tasks and the rewards. ¦ Só para caçadores. Veja [[npc_contracts|Contratos e o Quadro de Recompensas]] para a lista de tarefas e as recompensas.

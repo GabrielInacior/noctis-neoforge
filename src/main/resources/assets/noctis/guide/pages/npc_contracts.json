@@ -1,0 +1,72 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A noble gives one contract at a time. Talk to any noble of the same faction to turn it in."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Kind",
+    "What it asks"
+   ],
+   "rows": [
+    [
+     "Slay",
+     "6 to 11 creatures, plus 2 per rank, of a kind of the Overworld, or of Gehena when you are there"
+    ],
+    [
+     "Guards",
+     "3 guards, plus 1 per rank, of a rival clan"
+    ],
+    [
+     "Bring",
+     "4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts"
+    ],
+    [
+     "Boss",
+     "Rank 4 and up: one of the three Trial bosses"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The payment is standing (8 plus 3 for each rank), emeralds, Blood XP (at most a third of the level being climbed) and sometimes a Blank Rune, a Gehenite or an Eclipse Shard."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Guard contracts make enemies: killing guards costs standing with their clan.",
+    "Nobles refuse contracts once the grudge reaches rung 1. Sneak while talking to skip the refusal and open the stall."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "contract"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Bounty Board"
+  },
+  {
+   "t": "recipe",
+   "result": "bounty_board"
+  },
+  {
+   "t": "p",
+   "text": "A separate system for hunters: use the board to be given a kind of monster to slay (8 zombies, 8 skeletons, 6 spiders, 4 creepers, 3 endermen, 2 witches, 4 phantoms or 6 drowned). Return it to the board when it is done to be paid 3 Blood XP, 40 Focus, 2 emeralds and an Ichor. Every third bounty adds a Blank Rune."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "bounty"
+    }
+   ]
+  }
+ ]
+}

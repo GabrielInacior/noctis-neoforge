@@ -55,6 +55,7 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 | Clans | Reputação, IA, marcadores de estruturas, reforços e ataques locais. Usa Raiders vanilla com dados persistentes |
 | Foundry / Sovereigns | Registro de materiais e equipamentos, prata, prensa, altar, chefes, recompensas e barras de vida |
 | Evershade | Feature de superfície, árvores, cobertura do solo e rotas calculadas por coordenadas |
+| Guide / GuideBlocks / GuideScreen / GuideState | Enciclopédia em tela cheia (tecla H, Atlas e Códices). Páginas em JSON gerado por `tools/guide_build.py` a partir de `tools/guide_src`; veja [docs/GUIDE.md](docs/GUIDE.md). Texto novo: edite `guide_src`, rode `guide_build.py` e `guide_check.py` |
 | PactTest | Teste integrado com jogador simulado. O preset de GameTest inclui dimensões explicitamente |
 | src/preview | Cliente de captura optativo. Cria mundo de teste e fecha o cliente ao terminar. Nunca deve entrar no JAR distribuído |
 
@@ -68,6 +69,8 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 - Os 288 projetos Blockbench usam caixas UV, ossos e quatro clipes. O exportador não interpreta malhas, variáveis Molang, curvas Bézier ou transformações complexas de cubos. Use rotação linear dos ossos. Exporte, confira as texturas e teste em F5. A opção --recreate-models recria as fontes e pode sobrescrever ajustes manuais.
 
 ## Prioridades para a próxima sessão
+
+**Ordem definida pelo dono do projeto (16/12/2026), um épico por vez, com foco total:** 1) interiores e ruas, estrutura por estrutura e sala por sala; 2) densidade das texturas de todos os blocos; 3) densidade dos ícones de itens. Detalhes em [docs/ROADMAP.md](docs/ROADMAP.md). Regra geral: nada pode ser a mesma coisa com outra cor; cada facção, chefe, arte e criatura precisa de mecânica e visual próprios.
 
 Leia as pendências em docs/TESTING.md e o último CHANGELOG.md. Verifique primeiro bugs de persistência, portais, multiplayer e regressões de geração. Para expandir arte, escolha uma única família de estruturas ou criaturas por branch. A matriz de sementes deve incluir declives, costa, mundos preexistentes e mundos novos. A captura plana comprova composição, a captura natural comprova o encaixe no terreno de uma semente.
 

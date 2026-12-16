@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "noctis:mirror_shallows",
+      "required": false
+    },
+    {
+      "id": "noctis:gloam_marsh",
+      "required": false
+    },
+    {
+      "id": "noctis:spirit_fen",
+      "required": false
+    }
+  ]
+}

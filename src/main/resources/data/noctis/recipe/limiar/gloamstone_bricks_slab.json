@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "noctis:gloamstone_bricks"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "noctis:gloamstone_bricks_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 4
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_gorged_one",
+   "w": 320,
+   "h": 180,
+   "cap": "The Gorged One in his arena."
+  },
+  {
+   "t": "p",
+   "text": "A vampire who fed until there was nothing left of him but appetite. Called by the Trial of Hunger (a Blood Vial, a Vampire Fang and Grave Dust)."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Tendrils** ring the target and drag it in. Run from the ring early.",
+    "**Drain** heals him: stay out of his sight line.",
+    "From phase two he summons minions; kill them before they surround you."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "Ichor (3), Blank Runes (2), Bloodstone (4) and Vampire Fangs (2), two Pact Upgrade Templates and a 35 percent chance of Adept gear. The first victory pays Blood XP."
+  },
+  {
+   "t": "rites",
+   "filter": "trial_gorged"
+  }
+ ]
+}

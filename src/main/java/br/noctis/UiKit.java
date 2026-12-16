@@ -56,10 +56,10 @@ final class UiKit {
     }
   }
 
-  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts")};
+  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Guide")};
 
   static net.minecraft.client.KeyMapping navKey(int i) {
-    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : NoctisClient.LIBRARY;
+    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : NoctisClient.GUIDE;
   }
 
   /** Width of the shared navigation bar, for layouts that need to leave room for it. */
@@ -78,7 +78,7 @@ final class UiKit {
   }
 
   /**
-   * The bar of shortcuts shared by the Grimoire, Blood Web and Art Library: one tab per screen,
+   * The bar of shortcuts shared by the Grimoire, Blood Web, Art Library and Guide: one tab per screen,
    * each with its key on a keycap. Returns the tab under the mouse, or -1.
    */
   static int nav(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, int current, int mx, int my, int x, int y) {
@@ -99,13 +99,14 @@ final class UiKit {
     return hot;
   }
 
-  /** Opens one of the three pact screens. */
+  /** Opens one of the four Noctis screens (the Pact Menu, Blood Web, Art Library and the Guide). */
   static void go(int target, int pact) {
     var mc = Minecraft.getInstance();
     if (target == 0) {
       mc.setScreen(null);
       NoctisClient.command("");
     } else if (target == 1) mc.setScreen(new WebScreen());
+    else if (target == 3) GuideScreen.open(null);
     else mc.setScreen(new ArtScreen(pact));
   }
 
@@ -118,7 +119,7 @@ final class UiKit {
         return true;
       }
     if (NoctisClient.CYCLE.matches(e)) {
-      // The cycle key moves through the three screens.
+      // The cycle key moves through the four screens.
       go((current + 1) % NAV.length, pact);
       return true;
     }
@@ -131,5 +132,78 @@ final class UiKit {
       int rows = (Arts.ALL.size() + 15) / 16;
       blit(g, "arts", x, y, (artIndex % 16) * 16, (artIndex / 16) * 16, 16, 16, 256, rows * 16);
     } else g.fill(x + 4, y + 4, x + 12, y + 12, fallback);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Reusable widgets for the full-screen menus (the Guide uses them first; the other screens follow).
+  // ---------------------------------------------------------------------------------------------
+
+  /** A thin scroll bar: {@code pos} and {@code max} are in pixels of content, {@code view} the visible height. */
+  static void scrollbar(GuiGraphicsExtractor g, int x, int y, int h, int pos, int max, int view) {
+    if (max <= 0) return;
+    g.fill(x, y, x + 3, y + h, 0xff120c16);
+    int knob = Math.max(10, h * view / (view + max));
+    int ky = y + (h - knob) * Math.clamp(pos, 0, max) / max;
+    g.fill(x, ky, x + 3, ky + knob, 0xff8d6146);
+    g.fill(x, ky, x + 2, ky + knob - 1, 0xffdaa968);
+  }
+
+  /** A pact-styled button with a centred label. Returns whether the mouse is over it. */
+  static boolean button(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, String label, int x, int y, int w, int h, int mx, int my, boolean enabled) {
+    boolean over = enabled && mx >= x && mx < x + w && my >= y && my < y + h;
+    panel(g, pact, over ? 1 : enabled ? 0 : 2, x, y, w, h);
+    g.centeredText(font, net.minecraft.network.chat.Component.literal(label), x + w / 2, y + (h - 8) / 2, over ? 0xffffe5b4 : enabled ? 0xffd3c1bf : 0xff7a6a7a);
+    return over;
+  }
+
+  /** A small keycap showing a key name, as in the navigation bar. */
+  static int keycap(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, String key, int x, int y, int color) {
+    int w = Math.max(9, font.width(key) + 4);
+    g.fill(x, y, x + w, y + 10, 0xff2a1d2c);
+    g.fill(x, y + 9, x + w, y + 10, 0xff120c16);
+    g.centeredText(font, net.minecraft.network.chat.Component.literal(key), x + w / 2, y + 1, color);
+    return w;
+  }
+
+  /** Cuts text to a pixel width and marks the cut with an ellipsis, so a long title never just stops mid-word. */
+  static String fit(net.minecraft.client.gui.Font font, String s, int w) {
+    if (font.width(s) <= w) return s;
+    int e = font.width("...");
+    return font.plainSubstrByWidth(s, Math.max(0, w - e)) + "...";
+  }
+
+  /** Frame behind a text box. The box itself is a vanilla EditBox drawn without its own border. */
+  static void searchBox(GuiGraphicsExtractor g, int pact, int x, int y, int w, int h, boolean focused) {
+    panel(g, pact, focused ? 1 : 2, x, y, w, h);
+  }
+
+  /**
+   * A simple table of single-line cells: a header row in gold, zebra rows, columns of the given widths.
+   * Returns the height used. Longer text is cut to fit its column.
+   */
+  static int table(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int x, int y, int[] widths, String[] head, java.util.List<String[]> rows) {
+    int total = 0;
+    for (int w : widths) total += w;
+    int yy = y;
+    if (head != null) {
+      g.fill(x, yy, x + total, yy + 12, 0xff2a1d2c);
+      int cx = x;
+      for (int c = 0; c < widths.length; c++) {
+        g.text(font, fit(font, head[c], widths[c] - 6), cx + 3, yy + 2, 0xffe3ad66, false);
+        cx += widths[c];
+      }
+      yy += 12;
+    }
+    int n = 0;
+    for (var row : rows) {
+      if (n++ % 2 == 0) g.fill(x, yy, x + total, yy + 12, 0x20ffe5b4);
+      int cx = x;
+      for (int c = 0; c < widths.length; c++) {
+        g.text(font, fit(font, row[c], widths[c] - 6), cx + 3, yy + 2, 0xffd3c1bf, false);
+        cx += widths[c];
+      }
+      yy += 12;
+    }
+    return yy - y;
   }
 }

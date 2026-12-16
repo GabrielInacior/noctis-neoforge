@@ -26,7 +26,7 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 /**
- * What Gehena looks like from the client: the permanent blood moon and the Hollow Mist.
+ * What Gehena and the Limiar look like from the client: Gehena's permanent blood moon and the Hollow Mist, the Limiar's pale moon.
  *
  * <p>The vanilla moon is drawn from a shared sprite atlas and cannot be recoloured per dimension, so
  * Gehena parks the vanilla moon underground ({@code moon_angle 180}) and this class draws its own
@@ -40,9 +40,16 @@ final class SkyClient {
   private static final Identifier MOON = Identifier.fromNamespaceAndPath("noctis", "textures/environment/blood_moon.png");
   private static final Identifier HALO = Identifier.fromNamespaceAndPath("noctis", "textures/environment/blood_halo.png");
 
+  /** The Limiar's moon: pale and silver, with a thin ring in its halo (tools/limiar_moon.py). */
+  private static final Identifier PALE_MOON = Identifier.fromNamespaceAndPath("noctis", "textures/environment/pale_moon.png");
+  private static final Identifier PALE_HALO = Identifier.fromNamespaceAndPath("noctis", "textures/environment/pale_halo.png");
+
   /** The moon never moves: a fixed spot about 35 degrees above the horizon. */
   static final float MOON_ANGLE = (float) Math.toRadians(306);
   static final float MOON_SIZE = 20f, HALO_SIZE = 78f;
+  /** The pale moon hangs lower and is half as large again: about 26 degrees above the horizon. */
+  static final float PALE_ANGLE = (float) Math.toRadians(296);
+  static final float PALE_SIZE = 30f, PALE_HALO_SIZE = 112f;
 
   /** Visibility, in blocks, per mist level (the render distance clamps these from above). */
   static final float MEDIUM_END = 58f, MEDIUM_START = 6f, DENSE_END = 20f;
@@ -55,11 +62,17 @@ final class SkyClient {
   static void init() {
     NeoForge.EVENT_BUS.addListener(SkyClient::afterSky);
     NeoForge.EVENT_BUS.addListener(SkyClient::fog);
+    NeoForge.EVENT_BUS.addListener(SkyClient::fogColor);
   }
 
   static boolean inGehena() {
     var mc = Minecraft.getInstance();
     return mc.level != null && mc.level.dimension().equals(Gehena.KEY);
+  }
+
+  static boolean inLimiar() {
+    var mc = Minecraft.getInstance();
+    return mc.level != null && mc.level.dimension().equals(Noctis.REALM);
   }
 
   // ------------------------------------------------------------------ the moon
@@ -82,12 +95,18 @@ final class SkyClient {
   }
 
   static void afterSky(RenderLevelStageEvent.AfterSky e) {
-    if (!inGehena()) return;
+    boolean limiar = inLimiar();
+    if (!limiar && !inGehena()) return;
     float clear = e.getLevelRenderState().skyRenderState.rainBrightness;   // storms dim the moon like the vanilla one
     if (clear <= 0.01f) return;
     var poseStack = new PoseStack();
     poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
-    poseStack.mulPose(Axis.XP.rotation(MOON_ANGLE));
+    poseStack.mulPose(Axis.XP.rotation(limiar ? PALE_ANGLE : MOON_ANGLE));
+    if (limiar) {
+      draw(poseStack, PALE_HALO, PALE_HALO_SIZE, 99.0F, 0.8f * clear);
+      draw(poseStack, PALE_MOON, PALE_SIZE, 100.0F, clear);
+      return;
+    }
     draw(poseStack, HALO, HALO_SIZE, 99.0F, 0.9f * clear);
     draw(poseStack, MOON, MOON_SIZE, 100.0F, clear);
   }
@@ -138,6 +157,43 @@ final class SkyClient {
   static boolean beast(net.minecraft.world.entity.player.Player p) {
     var m = NoctisClient.mark(p.getId());
     return m != null && m.active();
+  }
+
+  /**
+   * Night vision (a vampire's sight in Gehena, a charm, a potion) makes vanilla scale the fog colour until its brightest channel is 1.0
+   * (FogRenderer.computeFogColor): a deep red haze turns into a vivid pink wall and stays that way. Inside the Noctis realms the fog keeps
+   * the colour the biome gives it, whatever the eyes see, so the light is brightened (the lightmap) and the air is not.
+   */
+  private static int dbg;
+
+  static void fogColor(ViewportEvent.ComputeFogColor e) {
+    var mc = Minecraft.getInstance();
+    if (mc.level == null) return;
+    var cam = e.getCamera();
+    if (System.getProperty("noctis.debugfog") != null && (dbg++ % 120) == 0) {
+      var le0 = cam.entity() instanceof net.minecraft.world.entity.LivingEntity x ? x : null;
+      System.out.println("NOCTIS FOGFIX enter entity=" + cam.entity() + " nv=" + (le0 == null ? null : le0.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION)) + " fluid=" + cam.getFluidInCamera() + " event=" + e.getRed() + "," + e.getGreen() + "," + e.getBlue());
+    }
+    if (!(cam.entity() instanceof net.minecraft.world.entity.LivingEntity le)
+        || le.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS)
+        || (cam.getFluidInCamera() != FogType.NONE && cam.getFluidInCamera() != FogType.ATMOSPHERIC)) return;   // air is NONE here; water, lava and snow keep their own fog
+    var nv = le.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+    if (nv == null) return;
+    // the bloodline's own sight is ambient and has no particles: it never washes the fog out, anywhere; a potion or charm only spares the realms
+    if (!(nv.isAmbient() && !nv.isVisible()) && !(inGehena() || inLimiar())) return;
+    float pt = (float) e.getPartialTick();
+    var probe = cam.attributeProbe();
+    int fog = probe.getValue(net.minecraft.world.attribute.EnvironmentAttributes.FOG_COLOR, pt);
+    int sky = probe.getValue(net.minecraft.world.attribute.EnvironmentAttributes.SKY_COLOR, pt);
+    float skyEnd = Math.min(probe.getValue(net.minecraft.world.attribute.EnvironmentAttributes.SKY_FOG_END_DISTANCE, pt) / 16.0F,
+        (float) mc.options.getEffectiveRenderDistance());
+    float mix = net.minecraft.util.Mth.clampedLerp(skyEnd / 32.0F, 0.25F, 1.0F);
+    mix = 1.0F - (float) Math.pow(mix, 0.25);
+    int c = net.minecraft.util.ARGB.srgbLerp(mix, fog, sky);
+    if (System.getProperty("noctis.debugfog") != null) System.out.println("NOCTIS FOGFIX in " + e.getRed() + "," + e.getGreen() + "," + e.getBlue() + " out " + net.minecraft.util.ARGB.redFloat(c) + "," + net.minecraft.util.ARGB.greenFloat(c) + "," + net.minecraft.util.ARGB.blueFloat(c) + " fog " + Integer.toHexString(fog) + " sky " + Integer.toHexString(sky));
+    e.setRed(net.minecraft.util.ARGB.redFloat(c));
+    e.setGreen(net.minecraft.util.ARGB.greenFloat(c));
+    e.setBlue(net.minecraft.util.ARGB.blueFloat(c));
   }
 
   static void fog(ViewportEvent.RenderFog e) {

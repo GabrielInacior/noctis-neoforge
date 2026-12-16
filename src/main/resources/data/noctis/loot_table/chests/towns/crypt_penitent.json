@@ -1,0 +1,477 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 7
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 14
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_golden_apple",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:zealot_sigil",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:sunstone",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:silver_shot",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:garlic",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:moon_dust",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:grave_dust",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blood_vial",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ichor",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:cinder_opal",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ember_core",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_dawn_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_dawn_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_dawn_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_dawn_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_dawn_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_gunwarden_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_gunwarden_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_gunwarden_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_gunwarden_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_gunwarden_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_arcanum_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_arcanum_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_arcanum_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_arcanum_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_arcanum_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_nightblade_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_nightblade_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_nightblade_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_nightblade_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:ascendant_nightblade_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 18
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_sol",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_aegis",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ward",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_haste",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blank_rune",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_dawn",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_gunwarden",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_arcanum",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_nightblade",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:codex_dawn",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_fortune",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_gale",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ember",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_thorn",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "noctis:chests/towns/crypt_penitent"
+}

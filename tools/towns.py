@@ -21,6 +21,7 @@ exclusion zones patched into the older Noctis structure sets, review renders in 
 docs/gallery/towns-0.3.png.
 """
 import json
+import re
 import math
 import os
 import random
@@ -32,10 +33,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import structures as SK  # noqa: E402  (the kit: T, roofs, windows, renderer, validator)
 import gehena_palette as GP  # noqa: E402
+import furnish as FU  # noqa: E402
+import furnish_civic as FC  # noqa: E402  (the furnishing engine: rooms read from the shell, furnished by rules)
+import furnish_yards as FY  # noqa: E402  (yards, squares, tower floors, cellars)
 from structures import (T, st, stairs, slab, prop, n, OPP, DIRS, candle, leaves, stair_base, ring_trim, pilasters,  # noqa: E402
                         buttress, pinnacle, crenel, corbel_ring, chimney, bed, rug, shelves, bush, hedge, scatter, tree2,
                         statue, round_tower, put_json, validate, render, label, rot_state, Image, ImageDraw, D, W, GAL, L)
 from nbtlib import Compound, String, Int, Short, List, Double, Byte  # noqa: E402
+
+_tree2_raw = tree2
+
+
+def tree2(t, x, y, z, h, *a, **k):
+    """A tree only grows on free ground: when the trunk or its first branches would run through a building (a loft, a porch, a fence) it is not planted."""
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            for yy in range(y, y + min(h, 8)):
+                b = t.b.get((x + dx, yy, z + dz))
+                if b and b.split('|')[0].split(':')[-1] not in ('air', 'cave_air') and not re.search(r'(grass|fern|flower|leaves|bush|dandelion|poppy|vine|cornflower)', b):
+                    return None
+    return _tree2_raw(t, x, y, z, h, *a, **k)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCR = Path(os.environ.get('NOCTIS_TOWNS_SCRATCH', str(Path(tempfile.gettempdir()) / 'noctis-scratch' / 'towns')))
@@ -374,7 +391,11 @@ ROLE_TABLE = {'merchant': 'shop', 'smith': 'armoury', 'alchemist': 'apothecary',
 
 
 def lamp(v, x, y, z, S, h=3, head=None):
-    """Street lamp: post of S.lamp_post, a capital and the style's lantern."""
+    """Street lamp: post of S.lamp_post, a capital and the style's lantern. Never in front of a door."""
+    b = v.b
+    if any('_door' in (b.get((x + i, y + k, z + j)) or '') or 'fence_gate' in (b.get((x + i, y + k, z + j)) or '')
+           for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (0, 1)):
+        return
     v.fill(x, y, z, x, y + h - 1, z, S.lamp_post)
     v.put(x, y + h, z, head or S.lan())
 
@@ -482,10 +503,13 @@ def room(v, S, kind, x1, z1, x2, z2, y, rnd):
         v.put(cx, y + 3, cz, S.chandelier if rnd.random() < .5 else S.f('pendant'))
 
 
-def house(v, S, w, d, floors=3, shop=None, rank=2, bay=True, wallmix=None, mirror=None, exposed=(), dormers=True):
+def house(v, S, w, d, floors=3, shop=None, rank=2, bay=True, wallmix=None, mirror=None, exposed=(), dormers=True, kind='row'):
     """Terraced townhouse in a w x d lot. Front on local south: two-row yard (stoop, railing), raised ground
     floor, a two-storey bay, string courses and cornice, gable roof with dormers and a chimney stack.
-    shop: a denizen role for the ground floor (shop front, counter, goods, marker)."""
+    shop: a denizen role for the ground floor (shop front, counter, goods, marker).
+    kind: the house type. 'row' (ridge along the street, dormers, bay), 'gablefront' (the gable faces the street, no overhang at the party
+    walls, a round attic light in the gable), 'hipped' (hip roof, no dormers, a posted porch canopy over the door, trimmed window heads),
+    'steep' (a steep pitch of two blocks per step, windows in the gables, no dormers)."""
     r = v.r
     G = v.G
     y0 = G + 2
@@ -574,27 +598,36 @@ def house(v, S, w, d, floors=3, shop=None, rank=2, bay=True, wallmix=None, mirro
             v.put(u, y0 + 4, e + 1, stairs(S.wood if not S.gehena else S.wood, 'north'))
         sc = M(w - 3)
         v.put(sc, y0 + 3, e + 1, S.ban('south'))
-        shop_interior(v, S, shop, rank, 1, 1, w - 2, e - 1, y0, e)
-    # ---- interior
-    kinds = ['parlour', 'bed', 'study', 'bed']
-    for f in range(floors):
-        yf = y0 + 5 * f
-        if f == 0 and shop:
-            continue
-        room(v, S, kinds[f % 4], 1, 1, w - 2, e - 1, yf, r)
-    lx = M(w - 2)
-    ladder(v, lx, 1, y0, top, 'south')
-    for y in range(y0, top + 1):
-        v.put(lx, y, 1, st('ladder', facing='south'))
+    # ---- interior: stairs first, then every room is read from the shell and furnished for its purpose (tools/furnish.py)
+    info = FU.townhouse(v, S, w, e, y0, floors, top, shop, rank, mirror, du)
     # ---- cornice and roof
     ring_trim(v, 0, 0, w - 1, e, top, S.trim_s, 'top')
     rf, rc = r.choice(S.roofs) if getattr(S, 'roofs', None) else (S.roof, S.roof_core)
-    peak = v.gable(0, 0, w - 1, e, top + 1, 'x', rf, rc, 1, 1, wm, None, S.ridge)
-    room(v, S, 'attic', 1, 2, w - 2, e - 2, top + 1, r)
+    if kind == 'gablefront':
+        peak = v.gable(0, 0, w - 1, e, top + 1, 'z', rf, rc, 1, 0, wm, None, S.ridge)
+        mid = w // 2
+        for y_ in (top + 2,):                                       # a round attic light in the street gable
+            v.put(mid, y_, e, S.pane)
+        dormers = False
+    elif kind == 'hipped':
+        peak = v.hip(0, 0, w - 1, e, top + 1, rf, rc, 1, 0, None, True)
+        dormers = False
+        for xx in (du - 1, du + 1):                                  # a porch canopy on two posts over the stoop
+            v.fill(xx, G + 1, e + 1, xx, y0 + 2, e + 1, S.fence)
+        for xx in range(du - 1, du + 2):
+            v.put(xx, y0 + 3, e + 1, stairs(S.wood, 'north'))
+        v.put(du, y0 + 3, e + 2, stairs(S.wood, 'north'))
+    elif kind == 'steep':
+        peak = v.gable(0, 0, w - 1, e, top + 1, 'x', rf, rc, 2, 1, wm, S.pane, S.ridge)
+        dormers = False
+    else:
+        peak = v.gable(0, 0, w - 1, e, top + 1, 'x', rf, rc, 1, 1, wm, None, S.ridge)
     if dormers and w >= 7:
         for u in cols[::2] if w > 8 else [M(w - 3)]:
             S_dormer(v, u, e, top + 2, S, wm, rf)
-    chimney(v, M(0) if not mirror else w - 2, e // 2, top + 1, peak + 1, S.stone, slab(S.stone_s, 'bottom'))
+    if info['hearth']:
+        chimney(v, info['hearth'][0], info['hearth'][1], top + 1, peak + 1, S.stone, slab(S.stone_s, 'bottom'))
+    FU.attic_room(v, S, w, e, top, info['rk'], rank, info['ladder'])      # last: the loft reads the finished roof, dormers and chimney
     return top
 
 
@@ -623,6 +656,108 @@ def piece(sid, name, S, G, H, seed, ground=True, sz=CELL):
 def is_road(t, x, z):
     k = t.at(x, t.G, z) or ''
     return any(r in k for r, _ in t.style.road)
+
+
+LOOSE = re.compile(r'(^|:)(barrel|bounty_board|[a-z]+_notice_board|crate_stack|barrel_stack|sack_pile|street_signpost|[a-z]+_park_bench|park_bench)(\||$)')
+
+
+def clear_gates(t):
+    """A gate must open onto free ground. Leaves and hay in front of a fence gate are cut away; a tree trunk or log pile there turns the gate
+    into plain fence instead (a field that is closed on that side)."""
+    n_ = 0
+    for (x, y, z), k in list(t.b.items()):
+        if 'fence_gate' not in k:
+            continue
+        m = re.search(r'facing=(\w+)', k)
+        if not m:
+            continue
+        dx, dz = DIRS[m.group(1)]
+        shut = False
+        for sg in (1, -1):
+            for h in (0, 1):
+                q = (x + sg * dx, y + h, z + sg * dz)
+                b = t.b.get(q, 'air')
+                if re.search(r'(_log|_wood)', b):
+                    shut = True
+                elif re.search(r'(_leaves|hay_block)', b):
+                    t.b[q] = 'air'
+                    n_ += 1
+        if shut:
+            t.b[(x, y, z)] = k.split('|')[0].replace('_fence_gate', '_fence')
+            n_ += 1
+    return n_
+
+
+def tidy_chests(t):
+    """A loot chest needs a free block above it (the lid) and a cell to stand in beside it. Roofs, trees and walls built after a room was furnished can
+    close both, so every chest of the piece is checked once at the end: one that cannot be opened is removed, together with its loot table."""
+    gone = 0
+    for pos in list(t.tiles):
+        k = t.b.get(pos)
+        if not k or k.split('|')[0] != 'chest':
+            continue
+        x, y, z = pos
+        def clear(c):
+            b = (t.b.get(c) or 'air').split('|')[0].split(':')[-1]
+            return b in ('air', 'cave_air') or bool(FU.PLANTS.search(b)) or b.endswith('carpet')
+        if clear((x, y + 1, z)) and any(clear((x + dx, y, z + dz)) and clear((x + dx, y + 1, z + dz)) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            continue
+        t.b[pos] = 'air'
+        t.tiles.pop(pos, None)
+        gone += 1
+    return gone
+
+
+def tidy_street(t, S):
+    """Loose street props (barrels, boards, crates, benches) never stand on the carriageway: each one moves to the nearest pavement cell that
+    touches a building front (never in front of a door), or goes away when there is none. Plazas (wide paving) keep their furniture."""
+    G = t.G
+    if not getattr(S, 'road', None):
+        return 0
+    def paved(x, z):
+        return is_road(t, x, z) or (S.kerb and S.kerb.split('|')[0] in (t.at(x, G, z) or ''))
+    def plaza(x, z):
+        n_ = sum(1 for i in range(-4, 5) for j in range(-4, 5) if paved(x + i, z + j))
+        return n_ >= 0.85 * 81
+    def blocked(x, z):
+        k = t.at(x, G + 1, z)
+        return k not in (None, 'air', 'cave_air')
+    def solid_wall(x, z):
+        k = t.at(x, G + 1, z) or ''
+        return k not in ('', 'air', 'cave_air') and not LOOSE.search(k) and not re.search(r'lantern|lamp|fence|wall|pane|bars|door|fern|bush|leaves|flower|grass|candle', k) and 'carpet' not in k
+    def near_door(x, z):
+        return any('_door' in (t.at(x + i, G + 1, z + j) or '') for i in range(-2, 3) for j in range(-2, 3))
+    moved = 0
+    for (x, y, z), k in list(t.b.items()):
+        if y != G + 1 or not LOOSE.search(k) or not is_road(t, x, z) or plaza(x, z):
+            continue
+        t.b.pop((x, y, z), None)
+        best = None
+        for rad in range(1, 7):
+            for dx in range(-rad, rad + 1):
+                for dz in range(-rad, rad + 1):
+                    if max(abs(dx), abs(dz)) != rad:
+                        continue
+                    X, Z = x + dx, z + dz
+                    g = t.at(X, G, Z) or ''
+                    if not g or paved(X, Z) or g in ('air', 'water') or blocked(X, Z) or near_door(X, Z):
+                        continue
+                    walls = [f for f, (ox, oz) in DIRS.items() if solid_wall(X + ox, Z + oz)]
+                    if walls and not blocked(X, Z) and 'water' not in g and 'lava' not in g:
+                        best = (X, Z, walls[0])
+                        break
+                if best:
+                    break
+            if best:
+                break
+        if best:
+            X, Z, wf = best
+            kk = k
+            if 'facing=' in k and 'barrel' not in k:
+                kk = re.sub(r'facing=\w+', 'facing=' + OPP[wf], k)
+            t.b[(X, G + 1, Z)] = kk
+            moved += 1
+    return moved
 
 
 def streets(t, S, walls=(), cross=True, edge=True, wcross=2):
@@ -682,6 +817,28 @@ def toward_cross(q):
     return 'south' if q[0] == 'n' else 'north'
 
 
+HOUSE_KINDS = {     # the house types of each settlement, with weights: the row house stays the commonest, the others give the street its rhythm
+    'vesper': (('row', 4), ('gablefront', 3), ('hipped', 2), ('steep', 2)),
+    'thorns': (('row', 3), ('gablefront', 2), ('hipped', 3), ('steep', 3)),
+    'dawn': (('row', 4), ('hipped', 4), ('gablefront', 2), ('steep', 1)),
+    'pale': (('row', 3), ('steep', 4), ('gablefront', 3), ('hipped', 1)),
+    'cinder': (('row', 3), ('gablefront', 4), ('hipped', 3), ('steep', 1)),
+    'penitent': (('row', 4), ('steep', 3), ('hipped', 3), ('gablefront', 2)),
+    'ashen': (('row', 4), ('hipped', 3), ('gablefront', 2), ('steep', 2)),
+}
+
+
+def house_kind(S, r, i):
+    """The type of the i-th house of a row: seeded by the row, never two gable fronts or hips side by side."""
+    kinds = HOUSE_KINDS.get(S.id, HOUSE_KINDS['vesper'])
+    k = r.choices([a for a, _ in kinds], [w for _, w in kinds])[0]
+    last = getattr(r, '_last_kind', None)
+    if k == last and k != 'row':
+        k = 'row'
+    r._last_kind = k
+    return k
+
+
 def terrace(t, S, x1, z1, x2, z2, face, shops=(), rank=2, floors=(2, 4), exposed=True, r=None):
     """A row of terraced houses filling the rectangle, fronts toward face. shops: roles for the first houses."""
     r = r or t.r
@@ -706,7 +863,19 @@ def terrace(t, S, x1, z1, x2, z2, face, shops=(), rank=2, floors=(2, 4), exposed
         sub = View(v, x, 0, w, v.d)
         ex = (('w',) if i == 0 else ()) + (('e',) if x + w >= Wl else ())
         role = shops.pop(0) if shops else None
-        house(sub, S, w, v.d, r.randint(*floors), role, rank, wallmix=r.choice(S.walls_alt), exposed=ex if exposed else ())
+        # the gable of a house overhangs the party wall by one block and used to spill roof stairs into the rooms of a taller neighbour:
+        # keep a snapshot of the neighbour's last interior column and put it back afterwards
+        keep = {}
+        if i:
+            for xx in range(x - 1, x):
+                for zz in range(1, v.d - 3):
+                    for yy in range(t.G + 2, prev_top + 1):
+                        keep[(xx, yy, zz)] = v.b.get((xx, yy, zz))
+        prev_top = house(sub, S, w, v.d, r.randint(*floors), role, rank, wallmix=r.choice(S.walls_alt), exposed=ex if exposed else (),
+                         kind=house_kind(S, r, i))
+        for k, val in keep.items():
+            if v.b.get(k) != val:
+                v.put(*k, val if val is not None else 'air')
         x += w - 1
     return v
 
@@ -726,8 +895,9 @@ def garden(t, S, x1, z1, x2, z2, fountain=True, statue_mat=None):
             elif x in (x1 + 1, x2 - 1) or z in (z1 + 1, z2 - 1):
                 if not path_:
                     t.put(x, G + 1, z, leaves(S.hedge))
-            elif not path_ and r.random() < .3:
-                t.put(x, G + 1, z, plant(S, r))
+            elif not path_ and (abs(x - cx) % 4 in (2, 3)) and (abs(z - cz) % 4 in (2, 3)):         # parterre: 2 x 2 beds, one flower to a bed
+                kinds = [p_ for p_ in S.plants if not p_.endswith('|upper')]
+                t.put(x, G + 1, z, kinds[(abs(x - cx) // 4 + 2 * (abs(z - cz) // 4) + (x < cx) + 2 * (z < cz)) % len(kinds)])
     for x, z in ((x1, z1), (x2, z1), (x1, z2), (x2, z2)):
         t.put(x, G + 1, z, S.stone)
         t.put(x, G + 2, z, S.light)
@@ -744,15 +914,26 @@ def garden(t, S, x1, z1, x2, z2, fountain=True, statue_mat=None):
         t.put(cx, G + 4, cz, S.light)
     else:
         statue(t, cx, G + 1, cz, 'south', statue_mat or S.trim, S.quoin)
-    for dx, dz, f in ((-4, -1, 'east'), (4, 1, 'west'), (-1, 4, 'north'), (1, -4, 'south')):
-        if t.at(cx + dx, G + 1, cz + dz) in (None, 'air'):
-            t.put(cx + dx, G + 1, cz + dz, prop(S.bench.split('|')[0].split(':')[1], f) if ':' in S.bench else S.bench)
+    if S.id == 'thorns' and x2 - x1 >= 12:                        # rose arches over the four arms of the main path
+        O_ = FY.Out(t, S, ())
+        half = min(x2 - x1, z2 - z1) // 2
+        for kk in range(5, half + 1, 3):                          # every third cell along each arm, from the fountain outward: 5, 8, 11
+            for k in (-kk, kk):
+                for X, Z, ax_ in ((cx + k, cz, 'x'), (cx, cz + k, 'z')):
+                    if x1 + 1 < X < x2 - 1 and z1 + 1 < Z < z2 - 1:
+                        FY.rose_arch(O_, X, Z, ax_)
+    # benches stand beside the paths, never on them, facing the path (or the fountain): one beside each arm of the cross
+    for dx, dz, f in ((-4, -2, 'south'), (4, 2, 'north'), (-2, 4, 'east'), (2, -4, 'west'), (-4, 2, 'north'), (4, -2, 'south')):
+        X, Z = cx + dx, cz + dz
+        on_path = abs(X - cx) <= 1 or abs(Z - cz) <= 1
+        if not on_path and t.at(X, G + 1, Z) in (None, 'air') and not is_road(t, X, Z):
+            t.put(X, G + 1, Z, FY.bench_state(S, f))          # the outdoor seat of the style (park bench, or the log bench in the north)
 
 
 def street_lamps(t, S, every=8):
     """Lamps along the kerbs of the cross street and benches/bins between them."""
     G = t.G
-    for i in range(3, CELL - 3, every):
+    for i in range(7, CELL - 3, 7):                      # one lattice of 7 for every piece (49 = 7 x 7), so lamps pair up across the street and line up from piece to piece
         for X, Z in ((C - 3, i), (C + 3, i), (i, C - 3), (i, C + 3)):
             if abs(X - C) <= 3 and abs(Z - C) <= 3:
                 continue
@@ -789,6 +970,7 @@ def wall_run(t, S, side, kind, gate=False, towers=(), h=None):
             for u in range(C - 2, C + 3):
                 v.put(u, G + 6, 45, S.rail)
             v.put(C, G + 7, 45, S.ban('south'))
+            front_banners(v, S, 45, (G + 4, G + 3), [C - 3, C + 3])
     elif kind == 'norse':
         bj_wall(v, S, gate, towers, h)
     elif kind == 'palisade':
@@ -811,6 +993,7 @@ def wall_run(t, S, side, kind, gate=False, towers=(), h=None):
                 v.put(u, G + H + 2, 45, lg(S.timber, 'x'))
                 v.put(u, G + H + 3, 45, S.fence)
             v.put(C, G + H + 1, 46, S.ban('south'))
+            front_banners(v, S, 45, (G + 4, G + 3), [C - 3, C + 3])
             v.put(C - 2, G + H + 1, 46, n('skull_pike') + '|facing=south') if False else None
     else:
         great = kind == 'great'
@@ -851,6 +1034,7 @@ def wall_run(t, S, side, kind, gate=False, towers=(), h=None):
             # gate towers
             for u in (C - 5, C + 5):
                 gate_tower(v, S, u, (z1 + z2) // 2, G, H + 8, 3.2 if great else 2.6)
+            front_banners(v, S, z2, (G + gh + 3, G + gh + 2, G + gh + 4), [C - 12, C - 10, C + 10, C + 12])        # banners on the wall either side of the gate towers
             v.put(C, G + gh + 2, z2 + 1, S.ban('south'))
             v.put(C - 1, G + gh + 2, z2 + 1, S.lan('south'))
             v.put(C + 1, G + gh + 2, z2 + 1, S.lan('south'))
@@ -1065,6 +1249,30 @@ def porch(v, S, cx, z, y0, w=5, depth=3, h=None):
     v.chandelier(cx, y0 + h - 1, z + 2, S.lan(), 1)
 
 
+def front_banners(v, S, zf, ys, xs, skip=()):
+    """Faction banners hung on the front wall z = zf of a civic building, one per bay: the wall cell behind must be plain wall (not a window, door
+    or trim) and the cell in front free. ys: heights tried from the lowest; xs: the bay centres. Facing is local south: the banner hangs outward."""
+    solid = re.compile(r'(brick|plank|stone|_log|wood|plaster|concrete|terracotta|tile|slate|granite|basalt|deepslate|mud|quoin|loam)')
+    bad = re.compile(r'(stairs|slab|_wall|fence|pane|glass|door|rail|bars|lantern|banner|sconce|trapdoor)')
+
+    def wall(x, y):
+        k = (v.b.get((x, y, zf)) or 'air').split('|')[0].split(':')[-1]
+        return bool(solid.search(k)) and not bad.search(k)
+
+    def free(x, y, z):
+        return (v.b.get((x, y, z)) or 'air').split('|')[0] in ('air', 'cave_air')
+    placed = 0
+    for x in xs:
+        if x in skip:
+            continue
+        for y in ys:
+            if wall(x, y) and wall(x, y + 1) and free(x, y, zf + 1) and free(x, y + 1, zf + 1) and free(x, y - 1, zf + 1):
+                v.put(x, y, zf + 1, S.ban('south'))
+                placed += 1
+                break
+    return placed
+
+
 def manor(v, S, w, d, floors=3, rank=4, extra=('scholar',), tower=True, wallmix=None, lord='noble', treasury='treasury'):
     """The ranking noble's manor: porch, corner tower, steep hipped roof with dormers and chimneys.
     Ground: hall with a grand stair, dining room and library; first floor: the lord's study
@@ -1097,66 +1305,19 @@ def manor(v, S, w, d, floors=3, rank=4, extra=('scholar',), tower=True, wallmix=
     v.put(cx - 1, y0 + 2, e, S.f('capital'))
     v.put(cx + 1, y0 + 2, e, S.f('capital'))
     porch(v, S, cx, e, y0, 7, 3)
-    # entrance hall: grand stair, runner, chandelier
-    for z in range(2, e):
-        v.put(cx, y0, z, S.f('runner', 'north'))
-    v.stair_run(pa + 1, y0, 2, 1, 0, 5, S.wood, 1, S.planks) if pb - pa > 7 else None
-    v.air(pa + 1, y0 + 4, 2, pa + 5, y0 + 4, 2)
-    v.chandelier(cx, y0 + 3, e // 2, S.chandelier, 1)
-    # dining room (left): long table and chairs; library (right)
-    for z in range(2, e - 1):
-        v.put(pa // 2, y0, z, n('dining_table') + '|facing=north' if S.clan == 1 else S.table)
-        v.put(pa // 2 - 1, y0, z, prop(S.chair, 'east'))
-        v.put(pa // 2 + 1, y0, z, prop(S.chair, 'west'))
-        if z % 2:
-            v.put(pa // 2, y0 + 1, z, S.candelabra if S.clan == 1 else candle('', 3, True))
-    fireplace2(v, S, 1, e // 2, y0, 'z', 'east') if e > 6 else None
-    v.chandelier(pa // 2, y0 + 3, e // 2, S.chandelier, 1)
-    shelves(v, 'z', w - 2, 2, e - 2, y0, 3, 'west')
-    shelves(v, 'x', 1, pb + 1, w - 3, y0, 3, 'south')
-    v.put((pb + w) // 2, y0, e // 2, S.f('desk', 'south'))
-    v.put((pb + w) // 2, y0, e // 2 + 1, prop(S.chair, 'north'))
-    v.npc((pb + w) // 2, y0, e // 2 + 2, S.faction, extra[0], max(2, rank - 1)) if extra else None
-    v.chandelier((pb + w) // 2, y0 + 3, e // 2, S.chandelier, 1)
-    # first floor: the lord's study and treasury
-    if floors >= 2:
-        y1 = y0 + 5
-        v.put(cx, y1, 2, prop('velvet_throne', 'south') if S.clan == 1 else S.f('armchair', 'south'))
-        v.put(cx - 2, y1, 2, S.ban('south'))
-        v.put(cx + 2, y1, 2, S.ban('south'))
-        v.put(cx, y1, 4, S.f('desk', 'north'))
-        rug(v, cx - 2, 3, cx + 2, e - 2, y1, S.carpet, S.carpet2)
-        v.npc(cx, y1, 5, S.faction, lord, rank)
-        v.loot(pa + 1, y1, 1, treasury + '_' + S.id, 'south')
-        v.loot(pb - 1, y1, 1, treasury + '_' + S.id, 'south')
-        v.put(cx, y1 + 3, e // 2, S.chandelier)
-        for x in range(1, pa):
-            bed(v, x, y1, 1, 'north', S.bed) if x % 3 == 1 else None
-        v.put(pa // 2, y1 + 3, e // 2, S.f('pendant'))
-        v.put((pb + w) // 2, y1, 2, prop('vanity_mirror', 'south') if S.clan == 1 else S.f('hutch', 'south'))
-        bed(v, (pb + w) // 2, y1, 3, 'north', S.bed)
-        v.put((pb + w) // 2, y1 + 3, e // 2, S.f('pendant'))
-    for f in range(2, floors):
-        yf = y0 + 5 * f
-        for x in range(2, w - 2, 4):
-            v.put(x, yf, 1, S.f('settle', 'south'))
-            v.put(x, yf + 3, e // 2, S.chandelier)
-    for f in range(floors):
-        yf = y0 + 5 * f
-        ladder(v, w - 2, e - 1, yf, yf + 4, 'north') if f < floors - 1 else None
+    # rooms: dining room, entrance hall with the grand stair, library; the lord's chamber above the hall; bedrooms and galleries (tools/furnish.py)
+    info = FU.manor_interior(v, S, w, e, y0, floors, top, pa, pb, cx, rank, lord, treasury, extra)
     peak = v.hip(0, 0, w - 1, e, top + 1, S.roof, S.roof_core, 1, 1)
     for x in range(3, w - 3, 5):
         SK.dormer(v, 'x', 'south', x, e, top + 2, S.roof, wm, S.pane, 2) if abs(x - cx) > 1 else None
-    for x in (2, w - 4):
-        chimney(v, x, e // 2, top + 1, min(peak + 2, top + 9), S.stone, slab(S.stone_s))
-    # ridge cresting
-    for (x, y, z), k in list(v.b.items()) if False else []:
-        pass
+    for hx, hz, hy in info['hearths']:
+        chimney(v, hx, hz, top + 1, min(peak + 2, top + 9), S.stone, slab(S.stone_s))
     if tower:
         tx = w - 2 if r.random() < .5 else 1
         gate_tower(v, S, tx, e, G + 1, 5 * floors + 4, 2.6)
     v.put(cx - 3, y0 + 2, e + 1, S.f('sconce', 'south'))
     v.put(cx + 3, y0 + 2, e + 1, S.f('sconce', 'south'))
+    front_banners(v, S, e, (y0 + 4, y0 + 3), [x for x in range(2, w - 2, 4) if abs(x - cx) >= 3])      # one per bay
     return top
 
 
@@ -1202,89 +1363,10 @@ def hall(v, S, w, d, h, kind, rank=3, roles=(), glass=None, butt=True):
         v.put(x, y0 + 1, d, S.f('sconce', 'south'))
     for x in range(cx - 2, cx + 3):
         v.put(x, G + 1, d, stairs(S.stone_s, 'north'))
-    # interior by kind
-    yi = y0
-    if kind == 'opera':
-        v.fill(1, yi, 1, w - 2, yi + 1, 6, S.planks)
-        for x in range(1, w - 1):
-            v.put(x, yi + 2, 6, S.f('curtain', 'south') if x in (1, 2, w - 3, w - 2) else 'air')
-            v.put(x, yi + 7, 6, S.f('valance', 'south'))
-            v.put(x, yi + 1, 7, stairs(S.wood, 'south') if 2 < x < w - 3 else S.planks)
-        for x in (cx - 2, cx + 2):
-            v.put(x, yi + 2, 3, S.candelabra)
-        v.put(cx, yi + 2, 2, 'note_block')
-        v.npc(cx, yi + 2, 4, S.faction, 'scholar', rank)
-        for z in range(9, d - 3, 2):
-            for x in range(2, w - 2):
-                if x == cx:
-                    continue
-                k = 'pew_left' if x in (2, cx + 1) else 'pew_right' if x in (cx - 1, w - 3) else 'pew_middle'
-                v.put(x, yi, z, S.f(k, 'north'))
-        for z in range(8, d - 2):
-            for x in (1, 2, w - 3, w - 2):
-                v.put(x, yi + 5, z, S.floor)
-            v.put(3, yi + 6, z, S.rail)
-            v.put(w - 4, yi + 6, z, S.rail)
-            if z % 3 == 0:
-                v.put(1, yi + 6, z, S.f('armchair', 'east'))
-                v.put(w - 2, yi + 6, z, S.f('armchair', 'west'))
-        ladder(v, 1, d - 3, yi, yi + 5, 'north')
-        for z in range(10, d - 3, 6):
-            v.chandelier(cx, y0 + h - 1, z, S.chandelier, 2)
-    elif kind == 'chapel':
-        v.fill(1, yi, 1, w - 2, yi, 4, S.stone)
-        v.put(cx, yi + 1, 2, n('pact_altar') if S.clan == 1 else prop('iron_crucifix', 'south') if S.clan == 3 else prop('bone_totem', 'south'))
-        v.put(cx - 2, yi + 1, 2, S.candelabra)
-        v.put(cx + 2, yi + 1, 2, S.candelabra)
-        v.put(cx, yi + 1, 4, prop('sun_lectern', 'south') if S.clan == 3 else st('lectern', facing='south'))
-        for z in range(6, d - 3, 2):
-            for x in range(1, w - 1):
-                if abs(x - cx) <= 0:
-                    continue
-                k = 'pew_left' if x in (1, cx + 1) else 'pew_right' if x in (cx - 1, w - 2) else 'pew_middle'
-                v.put(x, yi, z, S.f(k, 'north'))
-        for z in range(5, d - 1):
-            v.put(cx, yi, z, S.f('runner', 'north'))
-        v.put(cx - 2, yi, d - 3, prop('holy_water_font', 'north')) if S.clan == 3 else None
-        v.npc(cx, yi + 1, 5, S.faction, 'scholar', rank)
-        for z in range(6, d - 2, 6):
-            v.chandelier(cx, y0 + h - 1, z, S.chandelier, 2)
+    front_banners(v, S, d - 1, (y0 + 3, y0 + 2), [cx - 6, cx + 6, cx - 8, cx + 8])      # a second pair on the bays outside the flanking lancets
+    if kind == 'chapel':
         v.rose('x', 0, cx, y0 + h - 2, rr - .4, S.trim, lambda dd, th: glass, S.light)
-    elif kind in ('moot', 'guild', 'salon'):
-        v.fill(1, yi, 1, w - 2, yi, 3, S.planks)
-        v.put(cx, yi + 1, 2, prop('velvet_throne', 'south') if S.clan == 1 else S.f('armchair', 'south'))
-        v.put(cx - 2, yi + 1, 1, S.ban('south'))
-        v.put(cx + 2, yi + 1, 1, S.ban('south'))
-        v.npc(cx, yi + 1, 4, S.faction, 'noble', rank)
-        if kind == 'salon':
-            for z in range(6, d - 3, 4):
-                for x in (3, w - 4):
-                    v.put(x, yi, z, S.f('desk', 'north'))
-                    v.put(x - 1, yi, z, S.f('armchair', 'east'))
-                    v.put(x + 1, yi, z, S.f('armchair', 'west'))
-                    v.put(x, yi + 1, z, candle('red', 3, True))
-            for x in range(1, w - 1):
-                v.put(x, yi, d - 3, S.f('desk', 'north') if x % 2 else st('barrel', facing='up'))
-            v.put(2, yi, 5, 'note_block')
-            v.put(3, yi, 5, 'jukebox')
-        else:
-            for z in range(6, d - 3):
-                for x in (cx - 3, cx + 3):
-                    v.put(x, yi, z, S.table if kind == 'guild' else n('dining_table') + '|facing=north' if S.clan == 1 else S.table)
-                    v.put(x - 1, yi, z, prop(S.chair, 'east') if z % 2 else S.bench.replace('north', 'east'))
-                    v.put(x + 1, yi, z, prop(S.chair, 'west') if z % 2 else S.bench.replace('north', 'west'))
-            if kind == 'guild':
-                v.put(1, yi + 1, d // 2, n('bounty_board'))
-                v.put(w - 2, yi + 1, d // 2, n('bounty_board'))
-            for z in (d // 3, 2 * d // 3):
-                fireplace2(v, S, 1, z, yi, 'z', 'east')
-                fireplace2(v, S, w - 2, z, yi, 'z', 'west')
-        for z in range(6, d - 2, 5):
-            v.chandelier(cx, y0 + h - 1, z, S.chandelier, 2)
-        for role in roles:
-            pass
-    for i, role in enumerate(roles):
-        v.npc(2 + i * 2, yi, d - 3, S.faction, role, rank - 1)
+    FC.hall_interior(v, S, w, d, h, kind, rank, roles, y0)      # stage, pews, tables and light are read from the finished shell
     return peak
 
 
@@ -1349,7 +1431,7 @@ def clocktower(v, S, x, z, G, h=26):
     v.hip(x - 2, z - 2, x + 2, z + 2, G + h + 5, S.roof, S.roof_core, 2, 1)
     v.put(x, G + h + 12, z, S.light)
     v.put(x, G + h + 13, z, 'lightning_rod')
-    ladder(v, x - 1, z - 1, G + 1, G + h, 'south')
+    FC.clocktower_interior(v, S, x, z, G, h)
 
 
 # ================================================================ lot programs shared by every settlement
@@ -1377,21 +1459,46 @@ def terraces(t, S, q, r, shops=(), rank=2, floors=(2, 4), house_fn=None):
 
 
 def tombs(t, S, x1, z1, x2, z2, r):
-    """A railed graveyard: headstones in rows, a mausoleum, yews, candles."""
+    """A graveyard: a fence all round (iron bars between stone posts with a lantern on top in the Pale cities, the style's rail elsewhere), a
+    gate with an arch, a lantern-lit path up the middle, headstones in straight rows either side of it, an ossuary shed in a corner (Pale), a
+    mausoleum and a yew."""
     G = t.G
+    iron = S.id == 'pale'
+    gx = (x1 + x2) // 2
     for x in range(x1, x2 + 1):
         for z in range(z1, z2 + 1):
             edge = x in (x1, x2) or z in (z1, z2)
-            t.put(x, G, z, S.kerb if edge else mixer(S.ground))
-            if edge and (x + z) % 2 == 0:
+            path_ = abs(x - gx) <= 1 and z > z1 + 1
+            t.put(x, G, z, S.kerb if edge else (mixer(S.road) if path_ else mixer(S.ground)))
+            if edge and iron:
+                post = (x - x1) % 4 == 0 or (z - z1) % 4 == 0 and x in (x1, x2)
+                if post:
+                    t.fill(x, G + 1, z, x, G + 3, z, S.stone)
+                    t.put(x, G + 4, z, S.lan())
+                else:
+                    t.put(x, G + 1, z, 'iron_bars')
+                    t.put(x, G + 2, z, 'iron_bars')
+            elif edge and (x + z) % 2 == 0:
                 t.put(x, G + 1, z, S.rail)
-    gate = ((x1 + x2) // 2, z2)
-    t.put(gate[0], G + 1, gate[1], 'air')
-    stone = 'polished_blackstone' if not S.gehena else 'polished_blackstone'
-    for z in range(z1 + 2, z2 - 1, 3):
-        for x in range(x1 + 2, x2 - 1, 2):
-            if r.random() < .8 and abs(x - gate[0]) > 1:
-                SK.tomb(t, x, G, z, 'south', r.randrange(5), stone, r.random() < .3)
+    gate = (gx, z2)
+    t.air(gate[0] - 1, G + 1, gate[1], gate[0] + 1, G + 4, gate[1])
+    if iron:                                                               # the gate: two posts, an arch of bars, lanterns
+        for gxx in (gate[0] - 2, gate[0] + 2):
+            t.fill(gxx, G + 1, gate[1], gxx, G + 4, gate[1], S.stone)
+            t.put(gxx, G + 5, gate[1], S.lan())
+        for gxx in range(gate[0] - 1, gate[0] + 2):
+            t.put(gxx, G + 4, gate[1], 'iron_bars')
+        t.put(gate[0], G + 5, gate[1], S.light)
+    stone = 'polished_blackstone'
+    for z in range(z1 + 3, z2 - 2, 3):                                     # rows: a stone every third cell, a walkway every third row
+        for x in range(x1 + 2, x2 - 1, 3):
+            if abs(x - gx) > 2 and r.random() < .9 and not (iron and x < x1 + 8 and z < z1 + 7):
+                SK.tomb(t, x, G, z, 'south', r.randrange(5), stone, r.random() < .25)
+    if iron or S.id:                                                       # lanterns on posts down the path
+        for z in range(z1 + 3, z2 - 1, 5):
+            for dx in (-2, 2):
+                t.fill(gx + dx, G + 1, z, gx + dx, G + 2, z, S.fence)
+                t.put(gx + dx, G + 3, z, S.lan())
     mx, mz = x2 - 4, z1 + 2
     if x2 - x1 >= 10:
         t.fill(mx - 2, G + 1, mz - 1, mx + 2, G + 4, mz + 2, S.stone)
@@ -1401,6 +1508,18 @@ def tombs(t, S, x1, z1, x2, z2, r):
         t.put(mx, G + 1, mz, n('coffin'))
         t.put(mx, G + 3, mz + 1, S.lan())
         t.gable(mx - 2, mz - 1, mx + 2, mz + 2, G + 5, 'z', S.roof, S.roof_core, 1, 0, None, None, None, finial=[S.light])
+    if iron and x2 - x1 >= 14:                                             # the ossuary shed: a lean-to of stone with shelves of bones along the back wall
+        sx0, sz0 = x1 + 3, z1 + 2
+        t.fill(sx0, G + 1, sz0, sx0 + 6, G + 3, sz0 + 4, S.stone)
+        t.air(sx0 + 1, G + 1, sz0 + 1, sx0 + 5, G + 2, sz0 + 3)
+        t.air(sx0 + 3, G + 1, sz0 + 4, sx0 + 3, G + 2, sz0 + 4)
+        for xx in range(sx0 + 1, sx0 + 6):
+            t.put(xx, G + 1, sz0 + 1, prop('pale_ossuary_shelf', 'south'))
+        t.put(sx0 + 3, G + 2, sz0 + 3, S.lan())
+        for xx in range(sx0 - 1, sx0 + 8):
+            for zz in range(sz0 - 1, sz0 + 6):
+                t.put(xx, G + 4, zz, slab(S.wood))
+        t.put(sx0 + 3, G + 1, sz0 + 5, 'air')
     tree2(t, x1 + 2, G + 1, z2 - 2, 6, S.tree2[0], S.tree2[1], 2.0, r.random() < .4)
 
 
@@ -1496,6 +1615,10 @@ def vt_market(t, S, walls, r, variant):
     t.put(C - 2, G + 1, 4, n('bounty_board'))
     t.put(C + 2, G + 1, 4, n('bounty_board'))
     lamps_round(t, S, 4, 4, 44, 40, 8)
+    if variant == 'a':
+        FY.square_dress(t, S, lamp, C, 18, spots, None, 7, 4)          # benches round the fountain, stock behind the stalls
+    else:
+        FY.square_dress(t, S, lamp, C, 32, spots, 'well', 4, 4)        # a well south of the arcade with benches facing it
     guard_posts(t, S, [(6, 40), (42, 40)])
 
 
@@ -1519,18 +1642,18 @@ def vt_manor(t, S, walls, r, variant):
     for z in range(0, 14):
         for x in range(C - 2, C + 3):
             t.put(x, G, z, path_)
+    # gardens behind (south): hedge parterre, fountain, statues, yews. The yews go in first: the manor is built over any canopy that reaches it
+    for x in (6, 42):
+        tree2(t, x, G + 1, 8, 7, S.tree2[0], S.tree2[1], 2.6)
+        tree2(t, x, G + 1, 30, 7, S.tree[0], S.tree[1], 2.8)
     v = lot(t, 8, 10, 40, 34, 'north')
     manor(v, S, 33, 25, 3 if variant == 'a' else 4, 4, ('scholar',), True)
-    # gardens behind (south): hedge parterre, fountain, statues, yews
     for x in range(6, 43):
         for z in range(35, 41):
             if (x + z) % 4 == 0:
                 t.put(x, G + 1, z, leaves(S.hedge))
             elif (x * 3 + z) % 7 == 0:
                 t.put(x, G + 1, z, plant(S, r))
-    for x in (6, 42):
-        tree2(t, x, G + 1, 8, 7, S.tree2[0], S.tree2[1], 2.6)
-        tree2(t, x, G + 1, 30, 7, S.tree[0], S.tree[1], 2.8)
     for x in (C - 6, C + 6):
         statue(t, x, G + 1, 7, 'north', S.trim, S.quoin, prop('bat_gargoyle', 'north') if False else None)
     guard_posts(t, S, [(C - 4, 4), (C + 4, 4)])
@@ -1625,6 +1748,7 @@ def longhouse(v, S, w, d, role=None, rank=2, moot=False, beds=True, wh=3):
         v.fill(x, G + 1, d, x, G + wh + 1, d, S.fence)
         v.put(x, G + wh + 2, d, S.lan())
     v.put(cx, G + 4, d, S.ban('south'))
+    front_banners(v, S, d - 1, (G + 3, G + 2), [cx - 3, cx + 3])
     # long hearth and smoke
     for z in range(4, d - 4):
         v.put(cx, G, z, S.stone)
@@ -1634,31 +1758,9 @@ def longhouse(v, S, w, d, role=None, rank=2, moot=False, beds=True, wh=3):
             v.put(cx, G + 1, z, slab(S.stone_s))
         for x in (cx - 1, cx + 1):
             v.put(x, G + 1, z, prop('fur_rug', 'north') if z % 2 else 'air')
-    for z in range(3, d - 3, 2):
-        v.put(1, G + 1, z, prop('log_bench', 'east'))
-        v.put(w - 2, G + 1, z, prop('log_bench', 'west'))
-        if z % 4 == 3:
-            v.put(1, G + 3, z, r.choice([prop('wolf_skull_trophy', 'east'), prop('hunting_spoils', 'east'), prop('weapon_rack', 'east')]))
-            v.put(w - 2, G + 3, z, r.choice([prop('wolf_skull_trophy', 'west'), prop('hunting_spoils', 'west'), prop('weapon_rack', 'west')]))
     for z in range(5, d - 4, 6):
         v.chandelier(cx, G + wh + (w // 2) * p - 1, z, S.chandelier, max(1, (w // 2) * p - 4))
-    if moot:
-        v.fill(1, G + 1, 1, w - 2, G + 1, 3, S.planks)
-        v.put(cx, G + 2, 2, S.f('armchair', 'south'))
-        v.put(cx - 1, G + 2, 2, prop('bone_totem', 'south'))
-        v.put(cx + 1, G + 2, 2, prop('bone_totem', 'south'))
-        v.put(cx, G + 4, 1, S.ban('south'))
-        for x in (2, w - 3):
-            v.put(x, G + 2, 1, prop('hide_drum', 'south'))
-        v.npc(cx, G + 2, 3, S.faction, 'noble', rank)
-        v.loot(1, G + 2, 1, 'treasury_' + S.id, 'south')
-        v.loot(w - 2, G + 2, 1, 'treasury_' + S.id, 'south')
-    elif beds:
-        for x in range(1, w - 1, 2):
-            bed(v, x, G + 1, 2, 'north', S.bed)
-        v.loot(w - 2, G + 1, 1, 'house_' + S.id, 'south')
-    if role:
-        shop_interior(View(v, 1, 0, w - 2, 6), S, role, rank, 0, 0, w - 3, 5, G + 1, 5)
+    FC.longhouse_interior(v, S, w, d, G, wh, moot, rank, role, beds=beds)      # benches, bunks, weapon wall and stores are read from the shell
     return peak
 
 
@@ -1692,19 +1794,68 @@ def cabin(v, S, w, d, role=None, rank=2):
         v.fill(x, G + 1, e + 2, x, G + 3, e + 2, S.fence)
     peak = v.gable(0, 0, w - 1, e + 2, G + 5, 'x', S.roof, S.roof_core, 1, 1, S.planks, S.pane, S.ridge)
     v.fill(1, G + 5, 1, w - 2, G + 5, e - 1, S.floor)
-    v.air(1, G + 5, 1, 2, G + 5, 1)
-    ladder(v, 1, 1, G + 1, G + 5, 'south')
     fireplace2(v, S, w - 2, e // 2 + 1, G + 1, 'z', 'west')
     chimney(v, w - 1, e // 2, G + 1, peak + 1, S.stone, slab(S.stone_s))
-    bed(v, 2, G + 6, 2, 'north', S.bed) if e > 4 else None
-    if role:
-        shop_interior(v, S, role, rank, 1, 1, w - 3, e - 1, G + 1, e)
-    else:
-        v.put(2, G + 1, e - 1, prop('fur_rug', 'north') if S.clan == 2 else f'{S.carpet}_carpet')
-        v.put(w // 2, G + 1, 1, S.table)
-        v.loot(1, G + 1, e - 1, 'house_' + S.id, 'east')
+    FU.cabin_interior(v, S, w, e, G, role, rank)      # ladder, ground room and loft are read from the finished shell
     v.put(du - 1, G + 3, e + 1, S.f('sconce', 'south'))
     return peak
+
+
+def smokehouse(v, S, w, d, rank=2):
+    """A Frostfang smokehouse: a log shed on a stone floor with a fire pit under a smoke hole in the ridge, smokers and drying racks along the walls,
+    salt barrels and the winter store chest. The room is furnished from the finished shell."""
+    G = v.G
+    log = S.timber.split('|')[0]
+    e = d - 1
+    v.fill(0, G, 0, w - 1, G, e, S.stone)
+    v.fill(1, G, 1, w - 2, G, e - 1, S.floor)
+    for y in range(G + 1, G + 5):
+        for x in range(w):
+            for z in (0, e):
+                v.put(x, y, z, lg(log, 'x') if x not in (0, w - 1) else lg(log, 'y'))
+        for z in range(1, e):
+            for x in (0, w - 1):
+                v.put(x, y, z, lg(log, 'z'))
+    v.air(1, G + 1, 1, w - 2, G + 4, e - 1)
+    du = w // 2
+    v.air(du, G + 1, e, du, G + 2, e)
+    v.door2(du, G + 1, e, S.door, 'south')
+    for u in (2, w - 3):
+        window(v, S, 'x', e, u, G + 2, 1, 1)
+    peak = v.gable(0, 0, w - 1, e, G + 5, 'x', S.roof, S.roof_core, 1, 1, S.planks, S.pane, S.ridge)
+    cz = e // 2
+    v.fill(du, G + 5, cz, du, peak + 1, cz, 'air')                      # the smoke hole over the fire pit
+    v.fill(du, G + 5, cz - 1, du, G + 5, cz - 1, S.floor)
+    v.put(du, G, cz, S.stone)
+    v.put(du, G + 1, cz, 'campfire|lit=true,signal_fire=false')
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        v.put(du + dx, G, cz + dz, 'cobblestone')
+    FC.smokehouse_interior(v, S, w, e, G, rank)
+    return peak
+
+
+def sled_shed(v, S, w, d):
+    """An open lean-to for the sleds: four posts, a slab roof, a plank floor, and sleds standing side by side (a slab bed, curled prow, a load of hay,
+    barrels or furs) with a walking lane in front."""
+    G = v.G
+    log = S.timber.split('|')[0]
+    v.fill(0, G, 0, w - 1, G, d - 1, S.planks)
+    for x, z in ((0, 0), (w - 1, 0), (0, d - 1), (w - 1, d - 1)):
+        v.fill(x, G + 1, z, x, G + 3, z, lg(log, 'y'))
+    v.fill(0, G + 4, 0, w - 1, G + 4, d - 1, slab(S.wood))
+    v.fill(0, G + 4, 0, w - 1, G + 4, 0, S.planks)
+    k = 0
+    for x in range(1, w - 2, 3):
+        for z in range(1, d - 3):
+            v.put(x, G + 1, z, slab(S.wood))
+            v.put(x + 1, G + 1, z, slab(S.wood))
+        v.put(x, G + 1, d - 3, stairs(S.wood, 'north', 'bottom'))
+        v.put(x + 1, G + 1, d - 3, stairs(S.wood, 'north', 'bottom'))
+        for z in range(1, d - 3):
+            load = ['hay_block|axis=y', st('barrel', facing='up'), 'air', 'white_carpet'][(k + z) % 4]
+            if load != 'air':
+                v.put(x, G + 2, z, load) if load != 'white_carpet' else v.put(x, G + 2, z, load)
+        k += 1
 
 
 def forge_shed(v, S, w, d, rank=2, role='smith'):
@@ -1721,17 +1872,16 @@ def forge_shed(v, S, w, d, rank=2, role='smith'):
     v.put(2, G + 1, 2, 'iron_bars') if False else None
     v.fill(1, G + 4, 0, 3, G + 9, 1, S.stone)
     v.put(2, G + 10, 0, 'campfire|lit=false,signal_fire=false')
-    v.put(5, G + 1, 3, st('anvil', facing='east'))
-    v.put(w - 2, G + 1, 1, st('blast_furnace', facing='south', lit=True))
-    v.put(w - 3, G + 1, 1, 'smithing_table')
-    v.put(w - 2, G + 1, d - 2, 'water_cauldron|level=3')
-    v.put(1, G + 1, d - 2, st('grindstone', face='floor', facing='east'))
-    v.put(w - 1, G + 2, 2, prop('weapon_rack', 'west'))
-    v.put(0, G + 2, d - 3, prop('weapon_rack', 'east'))
-    v.loot(w - 2, G + 1, 2, 'armoury_' + S.id)
+    # half walls of planks with bars above close the back and the sides, the front stays open to the street
+    for x in range(4, w):
+        v.put(x, G + 1, 0, S.planks)
+        v.put(x, G + 2, 0, 'iron_bars') if x % 3 == 1 else v.put(x, G + 2, 0, S.planks)
+    for z in range(2, d - 2):
+        for x in (0, w - 1):
+            v.put(x, G + 1, z, S.planks)
+            v.put(x, G + 2, z, 'iron_bars') if z % 3 == 1 else v.put(x, G + 2, z, S.planks)
     v.chandelier(w // 2, G + 5, d // 2, S.lan(), 0)
-    if role:
-        v.npc(w // 2, G + 1, d // 2, S.faction, role, rank)
+    FC.forge_interior(v, S, 1, 1, w - 2, d - 2, G + 1, rank, role, hearth_front=(2, 4))      # anvil, trough, work run, racks: read from the shell
 
 
 def totem(v, S, x, z, h=4, face='south'):
@@ -1774,6 +1924,9 @@ def ft_core(t, S, walls, r, variant):
         t.put(C, G + 2, C, st(n('pyre'), half='upper', lit='true'))
     for dx, dz, f in ((-7, -2, 'east'), (-7, 2, 'east'), (7, -2, 'west'), (7, 2, 'west')):
         t.put(C + dx, G + 1, C + dz, prop('hide_drum', f))
+    for fx, fz in ((C, 42), (C, 6), (6, C), (42, C)):     # the frozen well and the totem, on the first free ground outside the stone ring
+        if FY.frozen_court(t, S, lamp, fx, fz):
+            break
     for q in lots():
         x1, z1, x2, z2, quad = q
         face = 'south' if quad[0] == 'n' else 'north'
@@ -1796,9 +1949,6 @@ def ft_market(t, S, walls, r, variant):
         stall(t, S, x, z, role, 3 if role == 'noble' else 1 + k % 3)
     v = lot(t, 16, 30, 32, 41, 'north')
     forge_shed(v, S, 17, 12, 3)
-    for x in (C - 6, C + 6):
-        for z in range(6, 28, 6):
-            t.put(x, G + 1, z, st('barrel', facing='up'))
     t.put(C - 2, G + 1, 4, n('bounty_board'))
     rack = lot(t, 18, 6, 30, 8, 'south')
     for x in range(0, 13, 4):
@@ -1809,6 +1959,7 @@ def ft_market(t, S, walls, r, variant):
             rack.put(x, G + 3, 1, prop('meat_hook', 'south'))
             rack.put(x, G + 1, 1, n('spilled_blood'))
     lamps_round(t, S, 4, 4, 44, 40, 10)
+    FY.square_dress(t, S, lamp, C, 20, spots, 'well', 4, 4)       # a well in the middle of the market with log benches facing it, stock behind the stalls
     guard_posts(t, S, [(6, 40), (42, 40)])
 
 
@@ -1844,19 +1995,27 @@ def ft_district(t, S, walls, r, variant):
         elif kind == 'cabins':
             for k, (a, b) in enumerate(((x1, x1 + 8), (x1 + 10, min(x2, x1 + 19)))):
                 if b - a >= 6:
-                    v = lot(t, a, z1 + (0 if face == 'south' else (z2 - z1) // 2), b, z1 + (z2 - z1) // 2 + (0 if face == 'north' else 0) + ((z2 - z1) // 2 if face == 'south' else 0), face)
+                    zz = (z2 - 10, z2) if face == 'south' else (z1, z1 + 10)           # the cabin's front toward the street it faces (the old rectangle collapsed to one row for the southern blocks)
+                    v = lot(t, a, zz[0], b, zz[1], face)
                     cabin(v, S, v.w, min(v.d, 11), r.choice(ROLES) if k == 0 and r.random() < .5 else None, 2)
             tree2(t, (x1 + x2) // 2, G + 1, (z1 + z2) // 2 + (5 if face == 'north' else -5), 8, S.tree[0], S.tree[1], 2.8)
         elif kind == 'smithy':
             v = lot(t, x1 + 1, z1 + 2, x2 - 1, z1 + 11, face)
             forge_shed(v, S, v.w, v.d, 2)
-            for x in range(x1 + 1, x2, 3):
-                t.put(x, G + 1, z2 - 1, st('barrel', facing='up'))
-            t.put(x1 + 2, G + 1, z2 - 2, 'hay_block' if not S.gehena else S.planks)
+            if S.id == 'frostfang' and z2 - z1 >= 19 and x2 - x1 >= 17:       # the smokehouse and the sled shed in the rest of the block
+                sh_x = x1 + 1
+                v2 = lot(t, sh_x, z1 + 13, sh_x + 9, z1 + 20, face)
+                smokehouse(v2, S, v2.w, v2.d, 2)
+                v3 = lot(t, sh_x + 11, z1 + 13, x2 - 1, z1 + 19, face)
+                sled_shed(v3, S, v3.w, v3.d)
+            else:
+                for x in range(x1 + 1, x2, 3):
+                    t.put(x, G + 1, z2 - 1, st('barrel', facing='up'))
+                t.put(x1 + 2, G + 1, z2 - 2, 'hay_block' if not S.gehena else S.planks)
         else:  # kennel: fenced pens, a training ring, gnawed bones
             for x in range(x1, x2 + 1):
                 for z in range(z1, z2 + 1):
-                    if x in (x1, x2) or z in (z1, z2) or x == (x1 + x2) // 2:
+                    if x in (x1, x2) or z in (z1, z2) or (x == (x1 + x2) // 2 and z < z2 - 1):          # the divider stops short of the gate so that it opens into a lane
                         t.put(x, G + 1, z, S.fence)
                     else:
                         t.put(x, G, z, r.choice(['coarse_dirt', 'podzol', 'packed_mud']) if not S.gehena else mixer(S.ground))
@@ -1908,25 +2067,7 @@ def barracks(v, S, w, d, rank=2, floors=2):
     v.put(cx - 1, y0 + 2, d, S.f('sconce', 'south'))
     v.put(cx + 1, y0 + 2, d, S.f('sconce', 'south'))
     v.put(cx, y0 + 3, d, S.ban('south'))
-    for f in range(floors):
-        yf = y0 + 5 * f
-        for z in range(2, d - 3, 2):
-            if f == 0 and z >= d - 5:
-                continue
-            bed(v, 1, yf, z, 'east', S.bed)
-            bed(v, w - 2, yf, z, 'west', S.bed)
-            v.put(3, yf, z, S.f('trunk', 'east')) if w > 8 else None
-            v.put(w - 4, yf, z, S.f('trunk', 'west')) if w > 8 else None
-        for z in range(3, d - 3, 4):
-            v.put(1, yf + 2, z, prop('weapon_rack', 'east'))
-            v.put(w - 2, yf + 2, z, prop('weapon_rack', 'west'))
-            v.put(cx, yf + 3, z, S.chandelier)
-        ladder(v, cx, 1, yf, yf + 4, 'south') if f < floors - 1 else None
-    v.put(cx - 1, y0, d - 3, S.f('desk', 'south'))
-    v.put(cx + 1, y0, d - 3, S.f('desk', 'south'))
-    v.npc(cx, y0, d - 4, S.faction, 'smith', rank)
-    v.loot(1, y0, 1, 'armoury_' + S.id)
-    v.loot(w - 2, y0, 1, 'armoury_' + S.id)
+    FC.barracks_interior(v, S, w, d, y0, floors, rank)      # bunks, racks, mess and armoury are read from the finished shell
     rf = v.gable(0, 0, w - 1, d - 1, top + 1, 'z', S.roof, S.roof_core, 1, 1, wm, S.pane, S.ridge)
     return rf
 
@@ -1972,8 +2113,7 @@ def training_yard(t, S, x1, z1, x2, z2, r):
         t.put(x, G + 2, z2 - 3, 'hay_block' if not S.gehena else S.planks)
         t.put(x, G + 3, z2 - 3, 'carved_pumpkin|facing=south' if not S.gehena else 'target')
     t.ring((x1 + x2) // 2, G, (z1 + z2) // 2, 3, S.stone, 1)
-    t.put(x1 + 1, G + 1, (z1 + z2) // 2, prop('weapon_rack', 'east'))
-    t.put(x2 - 1, G + 1, (z1 + z2) // 2, prop('weapon_rack', 'west'))
+    FY.training_props(t, S, x1, z1, x2, z2, lamp)       # weapon stands on the fence, benches round the ring, a well, a board, corner lamps
 
 
 def dt_core(t, S, walls, r, variant):
@@ -1987,16 +2127,14 @@ def dt_core(t, S, walls, r, variant):
     else:
         v = lot(t, 15, 6, 33, 34, 'south')
         hall(v, S, 19, 29, 13, 'chapel', 4, ())
-        t.disk(C, G, 39, 2.5, S.stone)
-        t.put(C, G, 39, 'water')
-        t.put(C, G + 1, 39, n('warding_lantern')) if False else None
+    for x, z in ((C - 4, 40), (C + 4, 40)):
+        t.put(x, G + 1, z, n('bounty_board'))
+    FY.sun_monument(t, S, lamp, C, 40)                    # the sun obelisk with the drill ground on both sides
     for q in lots():
         x1, z1, x2, z2, quad = q
         xa, xb = (2, 12) if quad[1] == 'w' else (36, 46)
         v = lot(t, xa, z1, xb, z2, 'east' if quad[1] == 'w' else 'west')
         terrace(t, S, xa, z1, xb, z2, 'east' if quad[1] == 'w' else 'west', [r.choice(ROLES)], 2, (2, 3), r=r)
-    for x, z in ((C - 4, 40), (C + 4, 40)):
-        t.put(x, G + 1, z, n('bounty_board'))
     lamps_round(t, S, 14, 6, 34, 42, 7)
     guard_posts(t, S, [(C - 6, 40), (C + 6, 40), (C, 44)])
 
@@ -2018,6 +2156,7 @@ def dt_market(t, S, walls, r, variant):
     t.put(C - 2, G + 1, 4, n('bounty_board'))
     t.put(C + 2, G + 1, 4, n('bounty_board'))
     lamps_round(t, S, 4, 4, 44, 40, 8)
+    FY.square_dress(t, S, lamp, C, 18 if variant != 'a' else 30, spots, None, 7 if variant != 'a' else 4, 4)      # benches round the fountain (or the market side of the gallows), stock behind the stalls
     guard_posts(t, S, [(6, 40), (42, 40)])
 
 
@@ -2096,10 +2235,13 @@ def undercroft(t, S, x1, z1, x2, z2, depth, mobs, table, stair_at=None, h=5):
             for f, (dx, dz) in DIRS.items():
                 t.soft(x + dx, yb + h - 1, z + dz, stairs(S.trim_s, OPP[f], 'top'))
     r = t.r
-    for x in range(x1 + 2, x2 - 1, 3):
-        for z in (z1 + 1, z2 - 1):
-            k = r.random()
-            t.put(x, yb, z, n('skeleton_remains') if k < .3 else n('skull_pile') if k < .45 else candle('black', 2, True) if k < .6 else n('coffin'))
+    keep = set()
+    if stair_at:                                    # the foot of the stair and the cells in front of it stay open
+        sx, sz, dx, dz = stair_at
+        for i in range(depth - 2, depth + 5):
+            for w in range(-2, 3):
+                keep.add((sx + dx * i + (w if dz else 0), sz + dz * i + (0 if dz else w)))
+    FY.cellar_bays(t, S, x1, z1, x2, z2, yb, keep, r)
     cells = [(x, z) for x in range(x1 + 2, x2 - 1, 4) for z in range(z1 + 2, z2 - 1, 4)]
     r.shuffle(cells)
     for i, mob in enumerate(mobs):
@@ -2161,6 +2303,7 @@ def palace(v, S, w, d, rank=5, floors=4, spire=True):
             v.put(x, y0, z, S.candelabra)
     for x in (a + 2, b - 2):
         v.loot(x, y0 + 1, 1, 'treasury_' + S.id, 'south')
+    FY.throne_hall(v, S, y0, a, b, cx, d)       # dais braziers, flanking pillars and the court's benches
     v.air(cx - 2, y0, d - 1, cx + 2, y0 + 4, d - 1)
     for x in range(cx - 2, cx + 3):
         v.put(x, y0 + 4, d - 1, stairs(S.trim_s, 'east' if x < cx else 'west', 'top') if abs(x - cx) == 2 else S.quoin)
@@ -2176,24 +2319,14 @@ def palace(v, S, w, d, rank=5, floors=4, spire=True):
         v.put(x, G + 1, d, stairs(S.stone_s, 'north'))
     v.put(cx - 3, y0 + 11, d, S.lan())
     v.put(cx + 3, y0 + 11, d, S.lan())
-    for f in range(floors):
-        yf = y0 + 5 * f
-        if f >= 2:
-            for x in range(2, a, 3):
-                bed(v, x, yf, 1, 'north', S.bed)
-            shelves(v, 'x', 1, b + 1, w - 2, yf, 3, 'south')
-            v.put(b + 3, yf, d // 2, S.f('desk', 'west'))
-        if f:
-            v.put(a // 2, yf + 3, d // 2, S.chandelier)
-            v.put((b + w) // 2, yf + 3, d // 2, S.chandelier)
-    v.npc(a // 2, y0, d // 2, S.faction, 'merchant', rank - 1)
-    v.npc((b + w) // 2, y0, d // 2, S.faction, 'alchemist', rank - 1)
-    for f in range(floors - 1):
-        ladder(v, 1, d - 2, y0 + 5 * f, y0 + 5 * f + 4, 'north')
-        ladder(v, w - 2, d - 2, y0 + 5 * f, y0 + 5 * f + 4, 'north')
-    rf = v.gable(0, 0, w - 1, d - 1, top + 1, 'z', S.roof, S.roof_core, 1, 1, wm, S.pane, S.ridge, finial=[S.rail, S.light, 'lightning_rod'])
-    for tx, tz in ((0, 0), (w - 1, 0), (0, d - 1), (w - 1, d - 1)):
+    front_banners(v, S, d - 1, (y0 + 4, y0 + 3), [x for x in range(3, w - 3, 4) if abs(x - cx) >= 5])
+    # the wings: suites of rooms entered from a stair hall at the front, flights of stairs between the floors (tools/furnish.py)
+    for tx, tz in ((0, 0), (w - 1, 0), (0, d - 1), (w - 1, d - 1)):          # the towers first: the rooms are read from the finished shell
         gate_tower(v, S, tx, tz, G + 1, 5 * floors + 10, 3.4)
+    winfo = FU.palace_wings(v, S, w, d, y0, floors, top, a, b, rank, wm)
+    rf = v.gable(0, 0, w - 1, d - 1, top + 1, 'z', S.roof, S.roof_core, 1, 1, wm, S.pane, S.ridge, finial=[S.rail, S.light, 'lightning_rod'])
+    for hx, hz, hy in winfo['hearths'][:6]:
+        chimney(v, hx, hz, top + 1, top + 4 + min(hx, w - 1 - hx), S.stone, slab(S.stone_s))
     if spire:
         v.cone(cx, rf + 1, d // 2, 3.6, 18, S.roof_core, [S.light, 'iron_bars', 'lightning_rod'])
     return top
@@ -2222,23 +2355,7 @@ def war_tent(v, S, w, d, role=None, rank=2, chief=False):
     if chief:
         for z in range(4, d - 2, 5):
             v.fill(cx, G + 1, z, cx, G + hw + 1, z, S.f('tent_pole'))
-    v.put(cx, G + 1, d // 2 + (1 if chief else 0), st(S.brazier, lit='true'))
-    for z in range(1, d - 1, 2):
-        v.put(1, G + 1, z, prop('fur_rug', 'north'))
-        v.put(w - 2, G + 1, z, prop('fur_rug', 'north'))
-    v.put(1, G + 1, 1, S.f('trunk', 'east'))
-    v.put(w - 2, G + 1, d - 2, prop('hunting_spoils', 'west'))
-    if chief:
-        v.put(cx, G + 1, 1, S.f('armchair', 'south'))
-        v.put(cx - 1, G + 1, 1, prop('bone_totem', 'south'))
-        v.put(cx + 1, G + 1, 1, prop('bone_totem', 'south'))
-        v.npc(cx, G + 1, 3, S.faction, 'noble', rank)
-        v.loot(w - 2, G + 1, 1, 'treasury_' + S.id, 'west')
-    elif role:
-        v.npc(cx, G + 1, d - 3, S.faction, role, rank)
-        v.loot(w - 2, G + 1, 1, ROLE_TABLE[role] + '_' + S.id, 'west')
-    else:
-        v.loot(w - 2, G + 1, 1, 'house_' + S.id, 'west')
+    FC.tent_interior(v, S, w, d, G, role, rank, chief)      # bedrolls, brazier, table and chests are read from the finished tent
 
 
 def cloister(t, S, x1, z1, x2, z2, r, rank=3):
@@ -2289,21 +2406,15 @@ def cloister(t, S, x1, z1, x2, z2, r, rank=3):
     t.put(cxx, G + 4, czz, S.trim)
     t.put(cxx + 1, G + 4, czz, S.trim)
     t.put(cxx, G + 3, czz, 'iron_chain')
-    for x in range(x1 + 2, x2 - 1, 3):
-        bed(t, x, G + 6, z1 + 1, 'south', S.bed)
-        t.put(x + 1, G + 6, z1 + 1, candle('white', 1, True))
-    shelves(t, 'x', z2 - 1, x1 + 2, x2 - 2, G + 6, 2, 'north')
-    t.put(cxx, G + 6, z2 - 3, S.f('desk', 'north'))
-    t.npc(cxx, G + 6, z2 - 4, S.faction, 'scholar', rank)
-    t.npc(cxx, G + 1, z1 + 2, S.faction, 'alchemist', rank - 1)
-    t.loot(x1 + 1, G + 6, z2 - 1, 'library_' + S.id, 'north')
     ladder(t, x1 + 1, z1 + 1, G + 1, G + 5, 'south')
     t.air(cxx, G + 1, z2, cxx, G + 2, z2)
     t.air(cxx, G + 1, z1, cxx, G + 2, z1)
+    t.npc(cxx, G + 1, z1 + 2, S.faction, 'alchemist', rank - 1)
     for x in range(x1 + 1, x2):
         for z in range(z1 + 1, z2):
             if not (ix1 - 1 <= x <= ix2 + 1 and iz1 - 1 <= z <= iz2 + 1) and (x + z) % 9 == 0:
                 t.put(x, G + 8, z, S.f('pendant'))
+    FC.cloister_interior(t, S, x1, z1, x2, z2, rank)
     for zz in (z1, z2):
         for x in range(x1, x2 + 1):
             t.put(x, G + 10, zz, S.rail if x % 2 else S.quoin)
@@ -2312,6 +2423,8 @@ def cloister(t, S, x1, z1, x2, z2, r, rank=3):
             t.put(xx, G + 10, z, S.rail if z % 2 else S.quoin)
     for xx, zz in ((x1, z1), (x2, z1), (x1, z2), (x2, z2)):
         gate_tower(t, S, xx, zz, G, 16, 2.6)
+    cv = lot(t, x1, z1, x2, z2, 'south')           # banners on the plain bays of the south front, between the gate towers
+    front_banners(cv, S, cv.d - 1, (G + 6, G + 5, G + 4), list(range(6, cv.w - 6, 5)))
 
 
 def foundry(v, S, w, d, rank=3):
@@ -2323,12 +2436,15 @@ def foundry(v, S, w, d, rank=3):
     v.walls(0, y0, 0, w - 1, y0 + 9, d - 1, wm)
     v.air(1, y0, 1, w - 2, y0 + 20, d - 2)
     cx = w // 2
+    bridges = (d // 3, 2 * d // 3)                     # two stone crossings, the channel is railed everywhere else
     for z in range(2, d - 2):
-        v.put(cx, G, z, 'lava')
+        on_bridge = any(b <= z <= b + 1 for b in bridges)
+        v.put(cx, G, z, S.stone if on_bridge else 'lava')
         v.put(cx - 1, G, z, S.trim)
         v.put(cx + 1, G, z, S.trim)
-        if z % 4 == 0:
-            v.put(cx, y0, z, 'iron_bars')
+        if not on_bridge:
+            v.put(cx - 1, y0, z, 'iron_bars')
+            v.put(cx + 1, y0, z, 'iron_bars')
     for z in range(3, d - 3, 5):
         for x in (2, w - 3):
             v.fill(x - 1, y0, z - 1, x + 1, y0 + 2, z + 1, S.stone)
@@ -2353,12 +2469,13 @@ def foundry(v, S, w, d, rank=3):
     v.air(cx - 1, y0, d - 1, cx + 1, y0 + 3, d - 1)
     v.put(cx - 2, y0 + 4, d, S.ban('south'))
     v.put(cx + 2, y0 + 4, d, S.ban('south'))
-    v.npc(cx - 3, y0, d // 2, S.faction, 'smith', rank)
-    v.npc(cx + 3, y0, d // 2 + 2, S.faction, 'smith', max(1, rank - 1))
-    v.loot(1, y0, 1, 'armoury_' + S.id, 'south')
-    v.loot(w - 2, y0, 1, 'armoury_' + S.id, 'south')
     for z in range(4, d - 3, 6):
         v.chandelier(cx, y0 + 9, z, S.lan(), 2)
+    R = FC.foundry_interior(v, S, w, d, y0, rank)       # desk, bins, racks and chests are read from the finished hall
+    for i, (dx, dz) in enumerate(((-3, d // 2), (3, d // 2 + 2))):
+        c = R.npc_spot(near=(cx + dx, dz))
+        if c:
+            v.npc(c[0], y0, c[1], S.faction, 'smith', max(1, rank - i))
 
 
 def mausoleum(v, S, w, d, role=None, rank=2):
@@ -2372,20 +2489,8 @@ def mausoleum(v, S, w, d, role=None, rank=2):
     v.fill(0, G, 0, w - 1, G, e, S.stone)
     porch(v, S, cx, e, y0, 5 if w >= 7 else 3, 2, 4)
     v.air(cx, y0, e, cx, y0 + 2, e)
-    for z in range(2, e - 1, 2):
-        v.put(1, y0, z, n('coffin'))
-        v.put(w - 2, y0, z, n('coffin'))
-        v.put(1, y0 + 1, z, candle('white', 2, True))
-    v.put(cx, y0, 2, S.candelabra)
-    if role:
-        v.npc(cx, y0, e - 2, S.faction, role, rank)
-        v.loot(w - 2, y0 + 5, 1, ROLE_TABLE[role] + '_' + S.id, 'south')
-    else:
-        v.loot(w - 2, y0 + 5, 1, 'house_' + S.id, 'south')
-    bed(v, 2, y0 + 5, 1, 'north', S.bed)
-    v.put(cx, y0 + 8, e // 2, S.f('pendant'))
     v.air(w - 2, y0 + 4, e - 1, w - 2, y0 + 4, e - 1)
-    ladder(v, w - 2, e - 1, y0, y0 + 4, 'north')
+    FC.mausoleum_interior(v, S, w, d, y0, rank, role)      # tomb hall, ladder and keeper's room are read from the shell
     rr = min(w, e + 1) / 2 - .5
     if (w + d) % 2 and rr >= 3:
         v.dome(cx, top + 1, e // 2, rr, S.roof_core, rr * 1.1, None, True, S.trim)
@@ -2497,6 +2602,7 @@ def th_core(t, S, walls, r, variant):
         canal(t, S, 'x', 41, 8, 40, 3, 'water', (C,))
         for x in (6, 42):
             garden(t, S, x - 4, 37, x + 4, 46, False)
+        FY.rose_court(t, S, lamp, C, 41)                  # the rose garden fountain in front of the palace
     else:
         v = lot(t, 8, 6, 40, 30, 'south')
         palace(v, S, 33, 25, 5, 3, True)
@@ -2619,6 +2725,8 @@ def pa_core(t, S, walls, r, variant):
             t.fill(x, G + 1, 43, x, G + 6, 43, S.trim)
             t.put(x, G + 7, 43, S.light)
     lamps_round(t, S, 3, 3, 45, 45, 7)
+    if variant == 'a':
+        FY.forecourt(t, S, lamp, C, 41, 'pale_angel_statue', 5, 4)       # the dynasty's angel on a plinth in front of the palace, benches facing it
     guard_posts(t, S, [(C - 6, 45), (C + 6, 45)])
 
 
@@ -2688,6 +2796,8 @@ def ci_core(t, S, walls, r, variant):
         t.loot(43, G + 1, C - 3, 'treasury_' + S.id)
         t.npc(42, G + 1, C, S.faction, 'noble', 4)
     lamps_round(t, S, 3, 3, 45, 45, 7)
+    if variant == 'a':
+        FY.forecourt(t, S, lamp, C, 35, 'cinder_crucible', 5, 4)         # a crucible on a plinth between the palace and the lava canal, benches facing it
     guard_posts(t, S, [(C - 6, 45), (C + 6, 45)])
 
 
@@ -2753,6 +2863,9 @@ def as_core(t, S, walls, r, variant):
         for x in (6, 42):
             for z in (8, 22, 36):
                 totem(t, S, x, z, 6, 'east' if x < C else 'west')
+        standing_stones(t, S, C, 41, 6, 10, (3, 4))              # the moot ring: stones, the howl stone and log benches facing it
+        t.put(C, G + 1, 41, n('howl_stone'))
+        FY.bench_ring(FY.Out(t, S, ()), C, 41, 3, 4)
     else:
         v = lot(t, C - 7, 8, C + 7, 30, 'south')
         war_tent(v, S, 15, 23, None, 5, True)
@@ -2834,10 +2947,14 @@ def pe_district(t, S, walls, r, variant):
         for q in qs[2:]:
             terraces(t, S, q, r, [r.choice(ROLES)], 3, (2, 3))
     else:
-        for q in qs:
+        for i, q in enumerate(qs):
+            if variant == 'houses' and i == 1:           # the refectory of the order: pulpit, long tables, kitchen
+                v = lot(t, q[0] + 1, q[1], q[2] - 1, q[3], toward_cross(q[4]))
+                hall(v, S, v.w, v.d, 11, 'refectory', 3, ('scholar',))
+                continue
             terraces(t, S, q, r, [r.choice(ROLES)] if r.random() < .6 else [], 3, (2, 3))
         if variant == 'ossuary':
-            undercroft(t, S, 3, 3, 21, 20, 8, ['dune_flagellant', 'ash_revenant'], 'crypt_' + S.id, (C - 4, 18, 0, -1))
+            undercroft(t, S, 3, 3, 21, 20, 8, ['dune_flagellant', 'ash_revenant'], 'crypt_' + S.id, (C - 4, 22, 0, -1))      # the stair starts in the cross street, not inside a house
     street_lamps(t, S, 8)
     guard_posts(t, S, [(C, C + 4)])
 
@@ -2948,7 +3065,7 @@ def boss_arena(t, S, cx, cz, rad, yb, h, kind, mobs, table):
         x, z = cx + round(math.cos(a) * rad * .72), cz + round(math.sin(a) * rad * .72)
         t.fill(x, yb, z, x, yb + h - 3, z, S.trim)
         t.put(x, yb + h - 2, z, S.quoin)
-        t.put(x, yb + 3, z + (1 if z < cz else -1), st(S.brazier, lit='true'))
+        t.put(x, yb, z + (1 if z < cz else -1), st(S.brazier, lit='true'))
     # dais and hoard on the north side
     for x in range(cx - 3, cx + 4):
         for z in range(cz - int(rad) + 1, cz - int(rad) + 4):
@@ -2993,7 +3110,7 @@ def crypt_stair(t, S, x, z, depth, dz=-1):
     return G - depth
 
 
-def guardroom(t, S, x1, z1, x2, z2, y, mob, table):
+def guardroom(t, S, x1, z1, x2, z2, y, mob, table, furnish=True):
     t.fill(x1, y - 1, z1, x2, y + 4, z2, S.stone)
     t.air(x1 + 1, y, z1 + 1, x2 - 1, y + 3, z2 - 1)
     t.spawn((x1 + x2) // 2, y, (z1 + z2) // 2, mob, 2, (250, 600), 6)
@@ -3002,6 +3119,8 @@ def guardroom(t, S, x1, z1, x2, z2, y, mob, table):
     t.put(x1 + 1, y + 2, z2 - 1, S.lan())
     for x in range(x1 + 1, x2):
         t.put(x, y + 3, z1 + 1, 'cobweb') if (x + y) % 3 == 0 and not S.gehena else None
+    if furnish:
+        FY.guard_interior(t, S, x1, z1, x2, z2, y)     # bunks, racks, a table with stools, barrels: the spawner and the loot chest stay
 
 
 def sh_core(t, S, walls, r, variant):
@@ -3019,34 +3138,11 @@ def sh_core(t, S, walls, r, variant):
     v.put(13, G + 3, 26, S.f('pillar'))
     v.put(13, G + 4, 26, S.f('capital'))
     porch(v, S, 13, 26, G + 2, 9, 3, 5)
-    # great hall on the ground floor, the castellan and his table
-    for z in range(4, 24, 3):
-        v.put(8, G + 2, z, S.table)
-        v.put(18, G + 2, z, S.table)
-        v.put(7, G + 2, z, prop(S.chair, 'east'))
-        v.put(19, G + 2, z, prop(S.chair, 'west'))
-    v.fill(9, G + 2, 1, 17, G + 2, 3, S.trim)
-    v.put(13, G + 3, 2, prop('velvet_throne', 'south') if S.clan == 1 else S.f('armchair', 'south'))
-    for x in (10, 16):
-        v.put(x, G + 3, 1, S.ban('south'))
-    v.npc(13, G + 3, 4, S.faction, 'noble', 4)
-    v.npc(9, G + 2, 20, S.faction, 'smith', 3)
-    v.npc(17, G + 2, 20, S.faction, 'scholar', 3)
-    for z in range(5, 24, 6):
-        v.put(13, G + 6, z, S.chandelier)
     fireplace2(v, S, 1, 13, G + 2, 'z', 'east')
     fireplace2(v, S, 25, 13, G + 2, 'z', 'west')
-    for f in range(1, 5):
-        yf = G + 2 + 5 * f
-        for x in range(2, 25, 4):
-            bed(v, x, yf, 1, 'north', S.bed) if f in (2, 3) else None
-        if f == 1:
-            shelves(v, 'x', 1, 2, 24, yf, 3, 'south')
-            v.loot(2, yf, 24, 'treasury_' + S.id, 'north')
-            v.loot(24, yf, 24, 'treasury_' + S.id, 'north')
-        v.put(13, yf + 3, 13, S.chandelier)
     for f in range(4):
         ladder(v, 25, 25, G + 2 + 5 * f, G + 6 + 5 * f, 'north')
+    FC.keep_interior(v, S, G, 4)      # great hall, records, suites and council room are read from the finished donjon
     rf = v.hip(0, 0, 26, 26, top + 1, S.roof, S.roof_core, 1, 1)
     for tx, tz in ((0, 0), (26, 0), (0, 26), (26, 26)):
         gate_tower(v, S, tx, tz, G + 1, 36, 4.2)
@@ -3071,7 +3167,8 @@ def sh_gate(t, S, walls, r, variant):
     """Outer bailey: the barbican yard behind the main gate with the quartermasters' stalls."""
     G = t.G
     plaza(t, S, 3, 3, 45, 41)
-    for k, ((x, z), role) in enumerate(zip(((11, 12), (37, 12), (11, 26), (37, 26)), ('merchant', 'smith', 'alchemist', 'scholar'))):
+    stalls = ((11, 12), (37, 12), (11, 26), (37, 26))
+    for k, ((x, z), role) in enumerate(zip(stalls, ('merchant', 'smith', 'alchemist', 'scholar'))):
         stall(t, S, x, z, role, 2 + k % 2)
     t.put(C - 2, G + 1, 6, n('bounty_board'))
     t.put(C + 2, G + 1, 6, n('bounty_board'))
@@ -3083,6 +3180,7 @@ def sh_gate(t, S, walls, r, variant):
         t.put(C, G + 1, 30, st(n('pyre'), half='lower', lit='true'))
         t.put(C, G + 2, 30, st(n('pyre'), half='upper', lit='true'))
     lamps_round(t, S, 3, 3, 45, 41, 8)
+    FY.square_dress(t, S, lamp, 12, 36, stalls, 'well', 4, 4, keep=[(x, z) for x in range(C - 3, C + 4) for z in range(3, 46)])
     guard_posts(t, S, [(C - 4, 40), (C + 4, 40), (C, 20)])
 
 
@@ -3115,19 +3213,12 @@ def sh_wing(t, S, walls, r, variant):
     else:  # library tower and gardens
         gate_tower(t, S, 12, 12, G, 40, 6.5)
         t.air(12, G + 1, 18, 12, G + 3, 19)
-        for y in range(G + 4, G + 40, 5):
+        for y in range(G + 1, G + 40):                          # the ladder climbs the wall of the shaft; every floor has a hatch for it
+            t.put(7, y, 11, st('ladder', facing='east'))
+        for fl, y in enumerate(range(G + 4, G + 40, 5)):
             t.disk(12, y, 12, 5.2, S.floor)
-            for (x, z) in t.ring_cells(12, 12, 4.3):
-                if (x + z + y) % 3 == 0:
-                    t.put(x, y + 1, z, 'bookshelf')
-                    t.put(x, y + 2, z, 'bookshelf')
-            t.put(12, y + 1, 12, n('runeforge') if y % 2 else st('lectern', facing='south'))
-            t.put(11, y, 11, st('ladder', facing='south')) if False else None
-        for y in range(G + 1, G + 40):
-            t.put(8, y, 12, st('ladder', facing='east'))
-            for yy in (y,):
-                if (yy - G - 4) % 5 == 0:
-                    t.put(8, yy, 12, st('ladder', facing='east'))
+            t.put(7, y, 11, st('ladder', facing='east'))
+            FY.tower_floor(t, S, 12, 12, y, 5.2, 'library', (7, 11), t.r, fl)
         t.npc(12, G + 5, 12, S.faction, 'scholar', 4)
         t.loot(14, G + 5, 12, 'library_' + S.id)
         t.loot(14, G + 20, 12, 'library_' + S.id)
@@ -3152,19 +3243,20 @@ def sh_bastion(t, S, walls, r, variant):
             cx, cz = (q[0] + q[2]) // 2, (q[1] + q[3]) // 2
             gate_tower(t, S, cx, cz, G, 30, 6.4)
             t.air(cx, G + 1, cz - 7, cx, G + 3, cz - 6)
-            for y in range(G + 5, G + 30, 6):
+            for y in range(G + 1, G + 30):                      # the ladder climbs the east wall; every floor has a hatch for it
+                t.put(cx + 5, y, cz - 1, st('ladder', facing='west'))
+            for fl, y in enumerate(range(G + 4, G + 28, 5)):           # the floors gate_tower already built (every 5, from G+4): a second set 1 block above them left crawl spaces
                 t.disk(cx, y, cz, 5.2, S.floor)
-                t.put(cx + 2, y + 1, cz, st('barrel', facing='up'))
-                t.put(cx - 2, y + 1, cz, prop('weapon_rack', 'east'))
-            for y in range(G + 1, G + 30):
-                t.put(cx + 4, y, cz, st('ladder', facing='west'))
+                t.put(cx + 5, y, cz - 1, st('ladder', facing='west'))
+                FY.tower_floor(t, S, cx, cz, y, 5.2, 'armoury', (cx + 5, cz - 1), t.r, fl)
             t.loot(cx - 3, G + 1, cz, 'armoury_' + S.id, 'east')
             undercroft(t, S, q[0], q[1], q[2], q[3], 9, [S.mobs[-1]], 'crypt_' + S.id) if False else None
-            guardroom(t, S, cx - 5, cz - 5, cx + 5, cz + 5, G - 7, S.mobs[0], 'crypt_' + S.id)
+            guardroom(t, S, cx - 5, cz - 5, cx + 5, cz + 5, G - 7, S.mobs[0], 'crypt_' + S.id, furnish=False)
             t.put(cx, G, cz + 3, 'air')
+            t.fill(cx, G - 7, cz + 4, cx, G, cz + 4, S.stone)      # the ladder hangs on a stone column, not on the room's air
             for y in range(G - 7, G + 1):
                 t.put(cx, y, cz + 3, st('ladder', facing='north'))
-            t.put(cx, G - 7, cz + 4, S.stone)
+            FY.guard_interior(t, S, cx - 5, cz - 5, cx + 5, cz + 5, G - 7)      # furnished once the ladder stands, so its foot stays free
         else:
             if variant == 'yard':
                 training_yard(t, S, q[0], q[1], q[2], q[3], r)
@@ -3214,13 +3306,13 @@ HUNTERS.roof, HUNTERS.roof_core = 'deepslate_tile', 'deepslate_tiles'
 HUNTERS.brazier = n('hunter_brazier')
 
 SPECS['vesper_castle'] = stronghold_spec(
-    VESPER_CASTLE, 'House Vesper castle', ['noctis:bosque_rubro', 'noctis:ashen_moor', 'minecraft:dark_forest'], 1,
+    VESPER_CASTLE, 'House Vesper castle', ['minecraft:dark_forest'], 1,
     ['feral_vampire', 'vampire_bat', 'grave_knight'], vt_manor, closeups=[('core_keep', 0, None), ('core_keep', 0, 12), ('wing_library', 0, None)])
 SPECS['frostfang_hold'] = stronghold_spec(
-    FROST_HOLD, 'Frostfang mountain hold', ['noctis:vale_lunar', 'minecraft:grove', 'minecraft:snowy_slopes', 'minecraft:snowy_taiga'], 2,
+    FROST_HOLD, 'Frostfang mountain hold', ['minecraft:grove', 'minecraft:snowy_slopes', 'minecraft:snowy_taiga'], 2,
     ['wild_werewolf', 'wendigo', 'wild_werewolf'], ft_moot, wall='curtain', closeups=[('core_keep', 0, None), ('core_keep', 0, 12), ('wing_hall', 0, None)])
 SPECS['dawn_citadel'] = stronghold_spec(
-    DAWN_CITADEL, 'Dawn Order citadel', ['noctis:gilded_hollow', 'minecraft:plains', 'minecraft:meadow', 'minecraft:windswept_hills'], 3,
+    DAWN_CITADEL, 'Dawn Order citadel', ['minecraft:plains', 'minecraft:meadow', 'minecraft:windswept_hills'], 3,
     ['zealot_hunter', 'grave_knight', 'crypt_archer'], dt_keep, closeups=[('core_keep', 0, None), ('core_keep', 0, 12), ('wing_chapel', 0, None)])
 SPECS['hunters_keep'] = stronghold_spec(
     HUNTERS, "Hunters' keep (Nightblades and Gunwardens)", ['minecraft:forest', 'minecraft:windswept_forest', 'minecraft:savanna_plateau',
@@ -3360,7 +3452,7 @@ def gable_horns(v, S, cx, top, zp, arm=2, head=False):
     """Crossed barge boards on the gable plane zp whose tips rise past the ridge (at height `top`) in a V; head=True adds a king
     post between them with a carved dragon head looking outward."""
     out = 'south' if zp > 0 else 'north'
-    for sgn, f in ((1, 'west'), (-1, 'east')):
+    for sgn, f in ((1, 'east'), (-1, 'west')):                 # a stair faces the way it climbs: the tips rise outward
         for k in range(1, arm + 1):
             v.put(cx + sgn * k, top + k, zp, stairs('dark_oak', f))
             v.put(cx + sgn * k, top + k - 1, zp, stairs('dark_oak', OPP[f], 'top')) if k > 1 else None
@@ -3471,49 +3563,10 @@ def bj_longhouse(v, S, w, d, role=None, rank=2, hall=False, roof='shingle', wh=3
         v.put(cx, G + 1, z, S.fire if z % 3 == 0 else slab('stone_brick', 'bottom'))
         v.put(cx - 1, G + 1, z, 'air')
         v.put(cx + 1, G + 1, z, 'air')
-    v.put(cx + 1, G + 1, zc + 1, S.f('stew_cauldron', 'west'))
     for z in range(5, d - 4, 6):
         v.chandelier(cx, G + wh + (w // 2) - 1, z, S.chandelier, max(1, (w // 2) - 3 + (wh - 3)))
-    bx = (1, w - 2)
-    if hall:
-        # raised dais and high seat at the north end, long tables with benches either side of the fire
-        v.fill(1, G + 1, 1, w - 2, G + 1, 3, 'spruce_planks')
-        v.put(cx, G + 2, 2, S.f('armchair', 'south'))
-        v.put(cx - 1, G + 2, 2, S.f('trunk', 'south'))
-        v.put(cx + 1, G + 2, 2, S.f('votives', 'south'))
-        v.put(cx, G + 4, 1, S.ban('south'))
-        v.put(cx - 2, G + 2, 2, st('barrel', facing='up'))
-        v.put(cx + 2, G + 2, 2, st('barrel', facing='up'))
-        for x in (cx - 3, cx + 3):
-            for z in range(6, d - 4):
-                v.put(x, G + 1, z, 'spruce_slab|type=top')
-            for z in range(7, d - 4, 2):
-                v.put(x - 1 if x < cx else x + 1, G + 1, z, prop('log_bench', 'east' if x < cx else 'west'))
-                v.put(x, G + 2, z, r.choice([candle('', 3, True), 'decorated_pot|facing=south', 'air', 'air']))
-        for z in range(4, d - 3, 4):
-            for x, f in ((1, 'east'), (w - 2, 'west')):
-                v.put(x, G + 3, z, prop('weapon_rack', f))
-        v.npc(cx, G + 2, 4, S.faction, 'noble', rank)
-        v.loot(w - 2, G + 2, 1, 'treasury_' + S.id, 'south')
-        v.loot(1, G + 2, 1, 'treasury_' + S.id, 'south')
-    else:
-        # benches and sleeping platforms along both walls
-        for z in range(4, d - 4, 2):
-            v.put(1, G + 1, z, prop('log_bench', 'east'))
-            v.put(w - 2, G + 1, z, prop('log_bench', 'west'))
-        for z in range(4, d - 4, 4):
-            v.put(2, G + 1, z, prop('fur_rug', 'north')) if w > 8 else None
-            v.put(w - 3, G + 1, z, prop('fur_rug', 'north')) if w > 8 else None
-        if beds:
-            for x in range(1, w - 2, 3):
-                bed(v, x, G + 1, 1, 'south', S.bed)
-            v.put(w - 2, G + 1, 1, S.f('trunk', 'south'))
-            v.put(w - 2, G + 1, 2, st('barrel', facing='up'))
-            v.loot(1, G + 1, d - 4, table + '_' + S.id, 'east')
-        for z in range(5, d - 4, 5):
-            v.put(1, G + 3, z, prop('weapon_rack', 'east'))
-    if role:
-        shop_interior(View(v, 1, 0, w - 2, 6), S, role, rank, 0, 0, w - 3, 5, G + 1, 5)
+    front_banners(v, S, d - 1, (G + 3, G + 2), [cx - 3, cx + 3, cx - 5, cx + 5] if hall else [cx - 3, cx + 3])
+    FC.longhouse_interior(v, S, w, d, G, wh, hall, rank, role, bj=True, beds=beds, table=table)      # read from the finished shell
     return top
 
 
@@ -3560,10 +3613,10 @@ def bj_stave(v, S, rank=4):
         v.put(14, G + 5, z, stairs('dark_oak', 'west')) if z > 5 else None
         v.put(13, G + 6, z, stairs('dark_oak', 'west')) if z > 5 else None
     for x in range(0, 15):
-        v.put(x, G + 5, 21, stairs('dark_oak', 'south'))
-        v.put(x, G + 6, 20, stairs('dark_oak', 'south')) if 1 < x < 13 else None
+        v.put(x, G + 5, 21, stairs('dark_oak', 'north'))               # a stair faces the way it climbs: toward the nave wall
+        v.put(x, G + 6, 20, stairs('dark_oak', 'north')) if 1 < x < 13 else None
     for x, f in ((0, 'east'), (14, 'west')):
-        v.put(x, G + 5, 21, stairs('dark_oak', 'south'))
+        v.put(x, G + 5, 21, stairs('dark_oak', 'north'))
     # gallery floor and benches under it
     v.fill(1, G, 6, 1, G, 21, 'spruce_planks')
     v.fill(13, G, 6, 13, G, 21, 'spruce_planks')
@@ -3682,6 +3735,8 @@ def bj_stave(v, S, rank=4):
     v.put(7, G + 2, 3, st('lectern', facing='south'))
     v.put(6, G + 2, 3, S.f('votives', 'south'))
     v.put(8, G + 2, 3, S.f('votives', 'south'))
+    for x in (6, 7, 8):
+        v.put(x, G + 1, 6, stairs('dark_oak', 'north'))      # the way up to the chancel
     v.put(7, G + 3, 1, S.crest)
     v.put(6, G + 3, 1, S.ban('south'))
     v.put(8, G + 3, 1, S.ban('south'))
@@ -3691,6 +3746,7 @@ def bj_stave(v, S, rank=4):
     v.loot(5, G + 2, 1, 'library_' + S.id, 'south')
     v.loot(9, G + 2, 1, 'library_' + S.id, 'south')
     v.chandelier(7, G + 7, 4, S.lan(), 2)
+    FC.stave_extras(v, S, G, rank)
     return top_n
 
 
@@ -3735,18 +3791,8 @@ def bj_smithy(v, S, w=11, d=13, rank=2, role='smith'):
     v.put(2, top + 4, 1, slab('cobblestone'))
     v.put(3, top + 4, 1, slab('cobblestone'))
     v.put(2, top + 4, 2, 'campfire|lit=false,signal_fire=false')
-    v.put(5, G + 1, 4, st('anvil', facing='east'))
-    v.put(4, G + 1, 6, 'smithing_table')
-    v.put(w - 2, G + 1, 2, 'water_cauldron|level=3')
-    v.put(w - 2, G + 1, 4, st('grindstone', face='floor', facing='west'))
-    v.put(w - 2, G + 1, 6, st('barrel', facing='up'))
-    for z in range(2, d - 3, 3):
-        v.put(w - 2, G + 3, z, prop('weapon_rack', 'west'))
-    v.put(1, G + 3, 6, prop('weapon_rack', 'east'))
-    v.put(1, G + 3, 9, prop('weapon_rack', 'east'))
-    v.loot(w - 2, G + 1, 8, 'armoury_' + S.id, 'west')
     v.chandelier(w // 2, G + 5, d // 2, S.lan(), 0)
-    v.npc(w // 2, G + 1, 7, S.faction, role, rank)
+    FC.forge_interior(v, S, 1, 1, w - 2, d - 2, G + 1, rank, role, hearth_front=(3, 5), big=True)
     # outside: charcoal pile, wood stack, whetstone, a lantern on the beam
     v.put(w // 2 - 1, G + 4, d, S.lan('south'))
     v.put(w // 2 + 1, G + 4, d, S.lan('south'))
@@ -3761,7 +3807,8 @@ def bj_smithy(v, S, w=11, d=13, rank=2, role='smith'):
 
 
 def bj_storehouse(v, S, w=5, d=7):
-    """A stabbur: a granary on stone staddles with a plank floor, shuttered walls, a ladder and a turf roof."""
+    """A stabbur: a granary on stone staddles with a plank floor, shuttered walls, a ladder up the front and a turf roof. The loft is a storeroom
+    (barrels, sacks, crates, a hutch, the stock chest) furnished from the finished shell."""
     G = v.G
     wm = mixer(S.wall)
     v.fill(0, G, 0, w - 1, G, d - 1, 'cobblestone')
@@ -3779,15 +3826,15 @@ def bj_storehouse(v, S, w=5, d=7):
     v.air(1, G + 4, 1, w - 2, G + 6, d - 2)
     v.put(w // 2, G + 5, d - 1, 'air')
     v.door2(w // 2, G + 4, d - 1, 'spruce', 'south')
+    # the ladder stands against a stone block and ends at the plank edge, level with the door sill
+    v.fill(w // 2, G + 1, d - 1, w // 2, G + 2, d - 1, 'cobblestone')
     v.put(w // 2, G + 3, d, 'air')
     for y in range(G + 1, G + 4):
         v.put(w // 2, y, d, st('ladder', facing='south'))
     v.put(0, G + 5, d // 2 - 1, S.pane)
     v.put(w - 1, G + 5, d // 2 - 1, S.pane)
     top = bj_roof(v, S, 0, 0, w - 1, d - 1, G + 7, 'z', 'turf', 1, 1, 'dark_oak_planks', None)
-    v.loot(1, G + 4, 1, 'house_' + S.id, 'east')
-    for z in (3, 4):
-        v.put(w - 2, G + 4, z, st('barrel', facing='up'))
+    FY.storehouse_interior(v, S, w, d, G)
     return top
 
 
@@ -3811,16 +3858,21 @@ def bj_tower(v, S, w=7, rank=3, guards=True):
             for k in range(2, w - 2):
                 for X, Z in ((k, 1), (k, w - 2), (1, k), (w - 2, k)):
                     v.put(X, y, Z, 'spruce_planks' if y % 3 else 'dark_oak_planks')
-    v.fill(2, G + 10, 2, w - 3, G + 10, w - 3, 'spruce_planks')
-    v.put(cx, G + 10, cx, 'air')
-    for y in range(G + 1, G + 11):                              # ladder up the inside of the south face
-        v.put(cx, y, w - 3, st('ladder', facing='north'))
+    # the shaft is closed between the posts up to the platform; the door is the only gap
+    for y in (G + 1, G + 2):
+        for k in range(2, w - 2):
+            for X, Z in ((k, 1), (k, w - 2), (1, k), (w - 2, k)):
+                v.put(X, y, Z, 'dark_oak_planks')
+    v.fill(0, G + 10, 0, w - 1, G + 10, w - 1, 'spruce_planks')
+    for y in range(G + 1, G + 11):                              # ladder up the inside of the east face, through a hatch in the platform
+        v.put(w - 3, y, cx, st('ladder', facing='west'))
     v.air(cx, G + 1, w - 2, cx, G + 2, w - 2)
     v.door2(cx, G + 1, w - 2, 'dark_oak', 'south')
     # fighting platform: slab ring, stave rail, corner lanterns
     for x in range(0, w):
         for z in range(0, w):
             v.put(x, G + 10, z, 'dark_oak_planks') if (x in (0, w - 1) or z in (0, w - 1)) else None
+    v.put(w - 3, G + 10, cx, st('ladder', facing='west'))
     for x in range(0, w):
         for z in range(0, w):
             if x in (0, w - 1) or z in (0, w - 1):
@@ -3832,6 +3884,8 @@ def bj_tower(v, S, w=7, rank=3, guards=True):
         v.put(k, G + 11, w, S.crest)
         v.put(k, G + 11, -1, S.crest)
     v.put(cx, G + 11, 1, st('campfire', lit=True, signal_fire=False))
+    v.put(w - 2, G + 11, cx, st('barrel', facing='up'))       # the barrel the top of the ladder leans on, beside the hatch
+    v.put(w - 3, G + 11, cx, st('ladder', facing='west'))
     # hip roof, finial
     apex = v.hip(0, 0, w - 1, w - 1, G + 14, 'dark_oak', 'dark_oak_planks', 1, 1, None, True, 'bjorn' if S.shingle else None)
     for x, z in ((0, 0), (w - 1, 0), (0, w - 1), (w - 1, w - 1)):
@@ -3840,6 +3894,7 @@ def bj_tower(v, S, w=7, rank=3, guards=True):
     v.put(cx, apex + 1, cx, prop('bjorn_finial', 'north') if bj_has('finial') else 'lightning_rod')
     if guards:
         v.stand(cx, G + 11, cx + 1, ['noctis_post', 'fang'])
+    FY.tower_interior(v, S, w, G)
     return apex
 
 
@@ -3898,6 +3953,12 @@ def bj_stall(v, S, x, z, role=None, rank=2, w=7, stripe=0):
     v.put(x + hw - 2, G + 1, z - 1, S.f('votives', 'south'))
     v.put(x - 2, G + 3, z, 'lantern|hanging=true')
     v.put(x + 2, G + 3, z, 'lantern|hanging=true')
+    # the goods on the counter, by the trade of the stall (baker, fishmonger, potter)
+    goods = (['cake', 'flower_pot', 'cake', 'brown_mushroom'], ['dried_kelp_block', 'dried_kelp_block', 'decorated_pot|facing=south', 'dried_kelp_block'],
+             ['decorated_pot|facing=south', 'flower_pot', 'decorated_pot|facing=south', 'candle'])[stripe % 3]
+    for k, i in enumerate(range(-hw + 1, hw)):
+        if abs(i) != 1:
+            v.put(x + i, G + 2, z + 1, goods[k % len(goods)])
     if role:
         v.npc(x, G + 1, z, S.faction, role, rank)
 
@@ -4091,14 +4152,13 @@ def bj_market(t, S, walls, r, variant):
         fish_rack(wv, S, 3, 6, 5, 'x')
         fish_rack(wv, S, 40, 28, 5, 'x')
         woodpile(wv, S, 3, 13, 4, 2)
-        for x in (C - 6, C + 6):
-            for z in range(6, 28, 7):
-                t.put(x, G + 1, z, st('barrel', facing='up'))
+        FY.square_dress(t, S, lamp, C, 20, spots, 'well', 4, 4)
     else:
         bj_landing(t, S, 4, 28, 28, 41)
         wv = View(t, 0, 0, t.sx, t.sz)
         for k, ((x, z), role) in enumerate((((38, 10), 'merchant'), ((38, 20), 'alchemist'), ((11, 9), 'merchant'))):
             bj_stall(t, S, x, z, role, 1 + k, 7, k)
+        FY.square_dress(t, S, lamp, C, 20, [(38, 10), (38, 20), (11, 9)], None, 4, 0)       # stock behind the stalls
         v = lot(t, 36, 30, 45, 40, 'west')
         bj_longhouse(v, S, v.w, v.d, 'smith', 2, roof='turf')
         fish_rack(wv, S, 31, 33, 5, 'z')
@@ -4163,7 +4223,9 @@ def bj_district(t, S, walls, r, variant):
             bj_longhouse(v, S, 7, 11, None, 2, roof='turf', wh=3) if (v.w, v.d) == (7, 11) else bj_longhouse(v, S, v.w, v.d, None, 2, roof='turf')
             sv = lot(t, x2 - 4, z1 if face == 'north' else z2 - 6, x2, z1 + 6 if face == 'north' else z2, face)
             bj_storehouse(sv, S, sv.w, sv.d)
-            bj_field(t, S, x1 + 9, z1 if face == 'south' else z1 + 12, x2 - 6, z1 + 8 if face == 'south' else z2 - 1, r.choice(['wheat', 'carrots', 'potatoes']))
+            fz = (z1, z1 + 8) if face == 'south' else (z1 + 12, z2 - 1)
+            if fz[1] - fz[0] >= 5:                    # a plot of two rows at the edge of a walled block had no room for its gate
+                bj_field(t, S, x1 + 9, fz[0], x2 - 6, fz[1], r.choice(['wheat', 'carrots', 'potatoes']))
             haystack(wv, S, x2 - 3, z2 - 8 if face == 'south' else z1 + 9)
             tree2(t, x1 + 12, G + 1, (z1 + z2) // 2, 8, S.tree2[0], S.tree2[1], 2.6)
         else:  # smithy yard
@@ -4190,13 +4252,13 @@ def bj_ward(t, S, walls, r, variant):
             bj_barrow(t, S, (x1 + x2) // 2, (z1 + z2) // 2 - 1, 6, 4, ('frost_wight',), 'crypt')
             continue
         if variant == 'tower' and i == (2 if west else 3):
-            tx = x1 + 1 if west else x2 - 7
-            v = lot(t, tx, z2 - 8, tx + 6, z2 - 2, 'south')
+            tx = x1 + 4 if west else x2 - 10                       # clear of the palisade rows and its fighting step on the outer side
+            v = lot(t, tx, z2 - 6, tx + 6, z2, 'south')
             bj_tower(v, S, 7)
             for z in range(z1 + 2, z1 + 14, 4):             # training yard: straw dummies and a shield rack
                 t.fill(x2 - 3 if west else x1 + 3, G + 1, z, x2 - 3 if west else x1 + 3, G + 2, z, 'hay_block')
                 t.put(x2 - 3 if west else x1 + 3, G + 3, z, S.crest)
-            v2 = lot(t, x1 + 2, z1, x1 + 10, z1 + 8, face)
+            v2 = lot(t, x1 + 2, z1, x1 + 10, z1 + 7, face)           # eight deep: its eaves stay clear of the tower shaft (it overlapped it by three rows)
             bj_longhouse(v2, S, v2.w, v2.d, None, 2, roof='shingle')
             continue
         if x2 - x1 >= 14 and z2 - z1 >= 14 and r.random() < .5:
@@ -4417,6 +4479,9 @@ GEHENA_IDS = {'thornlands', 'weeping_grove', 'sanguine_sea', 'vein_caverns', 'fl
               'mirror_lakes', 'ember_fen', 'obsidian_spires', 'glacier_of_sorrow', 'frozen_catacombs', 'salt_of_ashes', 'penitent_dunes'}
 
 
+LIMIAR_IDS = {'pale_heath', 'shrine_downs', 'silverwood', 'gloam_marsh', 'wraith_moors', 'glass_cliffs', 'spirit_fen', 'mirror_shallows', 'gloam_caverns'}
+
+
 def structure_dim(sid):
     """overworld / gehena / other, from the biomes a structure may start in."""
     p = W / 'structure' / (sid + '.json')
@@ -4435,6 +4500,8 @@ def structure_dim(sid):
         return 'other'
     if any(x in GEHENA_IDS for x in names):
         return 'gehena'
+    if any(x in LIMIAR_IDS for x in names):
+        return 'other'                     # the Limiar sets are placed by tools/limiar_structures.py and tools/spacing.py
     if any(x in ('nether_wastes', 'crimson_forest', 'warped_forest', 'soul_sand_valley', 'basalt_deltas', 'end_highlands', 'end_midlands',
                  'small_end_islands', 'end_barrens', 'the_end') for x in names):
         return 'other'
@@ -4522,6 +4589,8 @@ KIND_WALLS = {'core': (), 'district': ('s',), 'annex': ('s',), 'market': ('s',),
 
 
 def build_settlement(sid, spec):
+    import shutil
+    shutil.rmtree(Path(__file__).resolve().parent / 'street_log' / sid, ignore_errors=True)       # the street pass starts again on the new templates
     S = spec['style']
     G, H = spec['G'], spec['H']
     outer = spec.get('outer', False)
@@ -4547,6 +4616,9 @@ def build_settlement(sid, spec):
         if spec.get('streets', True):
             streets(t, S, walls, **spec.get('street_args', {}))
         fn(t, S, walls, r, variant)
+        clear_gates(t)
+        tidy_street(t, S)
+        tidy_chests(t)
         exits = []
         if kind == 'core':
             for side in 'nesw':
@@ -4562,6 +4634,7 @@ def build_settlement(sid, spec):
                 exits += [('s', 'outer'), ('e', 'outer')]
             for side, pool in exits:
                 t.jig(side, n(f'towns/{sid}/{pool}'))
+        jobs_ = []
         for side in walls:
             gate = (side == 's' and kind in ('district', 'annex', 'market')) or any(s_ == side for s_, _ in exits)
             towers = ()
@@ -4571,6 +4644,8 @@ def build_settlement(sid, spec):
                 towers = ('r',)
             if kind in ('district', 'annex', 'market') and spec['wall'] in ('curtain', 'great'):
                 towers = ('l', 'r')
+            jobs_.append((side, gate, towers))
+        for side, gate, towers in (sorted(jobs_, key=lambda j: bool(j[2])) if spec['wall'] == 'norse' else jobs_):          # the run with a corner tower goes last, so the tower clears the other run's stakes inside its footprint
             wall_run(t, S, side, spec['wall'], gate, towers, spec.get('wall_h'))
         if spec.get('after'):
             spec['after'](t, S, walls, r, kind)
@@ -4580,6 +4655,8 @@ def build_settlement(sid, spec):
         pools.setdefault(pool, []).append(name)
         print(f'  {t.id:44s} {kind:10s} size={size} blocks={count} npcs={len(NPCS.get(t.id, []))}', flush=True)
     spec['pools'] = pools
+    FU.dump(sid, {b['t'].id: (sid if b['t'].id == sid else b['t'].id.split('/')[-1]) for b in built.values()},
+            roads={r.split('|')[0].split(':')[-1] for r, _ in S.road}, kerbs={S.kerb.split('|')[0].split(':')[-1]})
     write_pools(sid, spec, built)
     write_structure(sid, spec, G)
     return built
@@ -4606,7 +4683,7 @@ def review_settlement(sid, spec, built, closeups):
 
 SPECS['frostfang_lodge'] = dict(
     style=FROST, dim='overworld', G=4, H=48, wall='palisade', outer=False, title='Frostfang lodge town',
-    biomes=['noctis:vale_lunar', 'minecraft:taiga', 'minecraft:snowy_taiga', 'minecraft:old_growth_spruce_taiga', 'minecraft:old_growth_pine_taiga'],
+    biomes=['minecraft:taiga', 'minecraft:snowy_taiga', 'minecraft:old_growth_spruce_taiga', 'minecraft:old_growth_pine_taiga'],
     core_exits={'n': 'annex', 'e': 'district', 's': 'market', 'w': 'district'},
     pieces=[('core_totems', ft_core, 'a', 'core'), ('core_stones', ft_core, 'b', 'core'),
             ('market', ft_market, 'a', 'market'), ('moot_hall', ft_moot, 'a', 'annex'), ('moot_hall_b', ft_moot, 'b', 'annex'),
@@ -4631,7 +4708,7 @@ SPECS['bjornheim_steading'] = dict(
                                            ('longhouses', 0, 9)])
 SPECS['dawn_bastion'] = dict(
     style=DAWN, dim='overworld', G=4, H=52, wall='curtain', outer=False, title='Dawn bastion',
-    biomes=['noctis:gilded_hollow', 'minecraft:plains', 'minecraft:meadow', 'minecraft:sunflower_plains', 'minecraft:windswept_hills'],
+    biomes=['minecraft:plains', 'minecraft:meadow', 'minecraft:sunflower_plains', 'minecraft:windswept_hills'],
     core_exits={'n': 'annex', 'e': 'district', 's': 'market', 'w': 'district'},
     pieces=[('core_guild', dt_core, 'a', 'core'), ('core_chapel', dt_core, 'b', 'core'),
             ('market_gallows', dt_market, 'a', 'market'), ('market_font', dt_market, 'b', 'market'),
@@ -4644,7 +4721,7 @@ SPECS['dawn_bastion'] = dict(
     closeups=[('core_chapel', 0, None), ('keep', 2, None), ('market_gallows', 0, None), ('barracks', 0, 8)])
 SPECS['vesper_town'] = dict(
     style=VESPER, dim='overworld', G=4, H=56, wall='rail', outer=False, title='Vesper town',
-    biomes=['noctis:bosque_rubro', 'noctis:ashen_moor', 'minecraft:dark_forest', 'minecraft:pale_garden'],
+    biomes=['minecraft:dark_forest', 'minecraft:pale_garden'],
     core_exits={'n': 'annex', 'e': 'district', 's': 'market', 'w': 'district'},
     pieces=[('core_square', vt_core, 'a', 'core'), ('core_salon', vt_core, 'b', 'core'),
             ('market_fountain', vt_market, 'a', 'market'), ('market_arcade', vt_market, 'b', 'market'),

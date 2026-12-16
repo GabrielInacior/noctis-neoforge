@@ -1,0 +1,57 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Night Courts (vampires)"
+  },
+  {
+   "t": "p",
+   "text": "They strike at dusk with few, strong units. Days before, a **Wayfarer** asks for shelter at your gate: at the assault he opens every door and gate within reach from inside and becomes a Feral Vampire. Thralls form the shield wall, bloodbolt thralls shoot, **blood-mist casters** put a cloud over your defenders, blood bats flank, gloom thralls snuff your torches and open your doors, and bursting corpses break walls. The Blood Matriarch dominates a defender. When they lose, the house cools its grudge: it does not forgive a fallen lieutenant."
+  },
+  {
+   "t": "h",
+   "text": "Moon Packs (werewolves)"
+  },
+  {
+   "t": "p",
+   "text": "They hunt at nightfall with many fast units and the most flankers; the full moon makes them stronger. Pack runners come around the weakest side, an **alpha** howls to rally and summons more runners, fence-breakers tear down fences and crops, and frost seers chill a moat. A pack that loses its alpha swears vengeance (the grudge rises); one that merely loses shrugs it off."
+  },
+  {
+   "t": "h",
+   "text": "Hunter Federation"
+  },
+  {
+   "t": "p",
+   "text": "They march at first light as a crusade: shield-bearers and crossbow wardens, arcanists, pyre-bearers who set bounded fires, siege rams against walls and **field priests** who heal. A captain sounds a horn and bell. The Order lays nets and hidden snares on the approach, and its Inquisitor carries silver. Martyrs make the cause stronger: heavy losses raise the grudge."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pact",
+    "Hour",
+    "Size",
+    "Special"
+   ],
+   "rows": [
+    [
+     "Vampires",
+     "Dusk",
+     "Few, strong",
+     "=Wayfarer infiltrator, blood mist"
+    ],
+    [
+     "Werewolves",
+     "Nightfall",
+     "Many, fast",
+     "=Howl rally, moon phase"
+    ],
+    [
+     "Hunters",
+     "First light",
+     "Steady line",
+     "=Nets, snares, priests"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Creatures of the Overworld roster that live in Gehena are scaled to the depth tier of the biome: health times 8, 12 or 16 and damage times 4, 5 or 6 for tier 1, 2 and 3. The natives are built for their tier."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Biome",
+    "House",
+    "Tier",
+    "Ground"
+   ],
+   "rows": [
+    [
+     "Thornlands",
+     "Court of Thorns",
+     "=1",
+     "Thorn sod, rose loam, rosestone"
+    ],
+    [
+     "Weeping Grove",
+     "Court of Thorns",
+     "=1",
+     "Gravemoss sod, grave loam, gravemire"
+    ],
+    [
+     "Sanguine Sea",
+     "Court of Thorns",
+     "=1",
+     "Gore sod, charnel loam, bloodcoral rock"
+    ],
+    [
+     "Ember Fen",
+     "Cinder Pact",
+     "=1",
+     "Cinder sod, char loam, cinderslate"
+    ],
+    [
+     "Mirror Lakes",
+     "Pale Dynasty",
+     "=1",
+     "Glimmer sod, silver loam, mirrorstone"
+    ],
+    [
+     "Ivory Wastes",
+     "Pale Dynasty",
+     "=2",
+     "Pale sod, pale loam, ivorite"
+    ],
+    [
+     "Glacier of Sorrow",
+     "Ashen Pack",
+     "=2",
+     "Rime snow, pale loam, rimeslate"
+    ],
+    [
+     "Obsidian Spires",
+     "Cinder Pact",
+     "=2",
+     "Nightstone, ash sand, spirestone"
+    ],
+    [
+     "Salt of Ashes",
+     "Penitent Order",
+     "=2",
+     "Salt sand, saltstone"
+    ],
+    [
+     "Penitent Dunes",
+     "Penitent Order",
+     "=2",
+     "Pale sod, dune sand, dunesandstone"
+    ],
+    [
+     "Charnel Fields",
+     "Ashen Pack",
+     "=3",
+     "Gore sod, bone sand, abyssal slate"
+    ],
+    [
+     "Vein Caverns",
+     "Court of Thorns",
+     "=3",
+     "Veinrock"
+    ],
+    [
+     "The Maw",
+     "Court of Thorns",
+     "=3",
+     "Flesh blocks"
+    ],
+    [
+     "Hollow Deeps",
+     "Pale Dynasty",
+     "=3",
+     "Hollowstone"
+    ],
+    [
+     "Frozen Catacombs",
+     "Ashen Pack",
+     "=3",
+     "Rime snow, catacomb slate"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The deeper the tier, the stronger every creature. The Charnel Fields and the four caves are the hardest places of the game."
+  },
+  {
+   "t": "img",
+   "src": "guide/gehena_blocks",
+   "w": 480,
+   "h": 329,
+   "cap": "Blocks of Gehena."
+  }
+ ]
+}

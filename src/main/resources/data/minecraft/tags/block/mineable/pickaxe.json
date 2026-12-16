@@ -507,6 +507,23 @@
     "noctis:bjorn_capital",
     "noctis:bjorn_sconce",
     "noctis:bjorn_pendant",
-    "noctis:bjorn_roof_cross"
+    "noctis:bjorn_roof_cross",
+    "noctis:gloamstone",
+    "noctis:cobbled_gloamstone",
+    "noctis:polished_gloamstone",
+    "noctis:gloamstone_bricks",
+    "noctis:chiseled_gloamstone",
+    "noctis:cobbled_gloamstone_stairs",
+    "noctis:cobbled_gloamstone_slab",
+    "noctis:cobbled_gloamstone_wall",
+    "noctis:polished_gloamstone_stairs",
+    "noctis:polished_gloamstone_slab",
+    "noctis:mirror_monolith",
+    "noctis:spirit_lamp",
+    "noctis:spirit_quartz_ore",
+    "noctis:mirror_silver_ore",
+    "noctis:gloamstone_bricks_stairs",
+    "noctis:gloamstone_bricks_slab",
+    "noctis:gloamstone_bricks_wall"
   ]
 }

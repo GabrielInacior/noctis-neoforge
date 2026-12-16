@@ -265,6 +265,7 @@ final class Spellcraft {
 
   /** Casts a spell. Returns false when it found nothing to hit, so nothing is spent. */
   static boolean cast(ServerPlayer p, Spell s, Mod mod) {
+    Fiends.noted(p, s); // the Limiar's Mirror Double replays the last art cast
     var l = p.level();
     float dmg = s.dmg * mul(mod, Mod.POTENCY, 1.4f) * Mastery.dmg(p, s.id);
     float size = s.size * mul(mod, Mod.EXPANSE, 1.5f);
@@ -278,12 +279,17 @@ final class Spellcraft {
         for (int i = 0; i < count; i++) {
           var dir = look.yRot((i - (count - 1) / 2f) * .07f);
           var m = trace(p, dir, size, s, false, hits);
+          ArtFx.shot(p, s, dir, traceEnd, i);
           if (m != null) hits.add(m);
         }
       }
-      case LANCE -> trace(p, look, size, s, true, hits);
+      case LANCE -> {
+        trace(p, look, size, s, true, hits);
+        ArtFx.line(p, s, traceEnd, look, hits);
+      }
       case CONE -> {
         hits.addAll(Bloodline.ahead(p, size, .5));
+        ArtFx.cone(p, s, size, hits);
         SpellCue.send(p,SWEEP,s,p.getEyePosition().add(0,-.4,0),p.getEyePosition().add(look).add(0,-.4,0),size);
         for (int i = -5; i <= 5; i++) {
           var v = look.yRot(i * .1f).scale(size * .7);
@@ -293,6 +299,7 @@ final class Spellcraft {
       case NOVA -> {
         self(p,s,mod,dur);
         sound(p,s);
+        ArtFx.wave(p, s, ArtFx.Phase.WIND, p.position(), size, hits);
         for (int w = 0; w < count; w++) waves.add(new Wave(p, l, s, mod, p.position(), size, l.getGameTime() + w * 10L));
         return true;
       }
@@ -300,6 +307,7 @@ final class Spellcraft {
         var at = Arts.aim(p, 26);
         self(p,s,mod,dur);
         sound(p,s);
+        ArtFx.wave(p, s, ArtFx.Phase.WIND, at, size, hits);
         for (int w = 0; w < count; w++) waves.add(new Wave(p, l, s, mod, at, size, l.getGameTime() + w * 8L));
         return true;
       }
@@ -310,6 +318,7 @@ final class Spellcraft {
         var from = p.getEyePosition();
         for (int i = 0; i < count && cur != null; i++) {
           SpellCue.send(p,ARC,s,from,cur.getEyePosition(),1);
+          ArtFx.link(p, s, from, cur);
           hits.add(cur);
           from = cur.getEyePosition();
           LivingEntity next = null;
@@ -328,32 +337,48 @@ final class Spellcraft {
           for (var m : Arts.around(p, v, 1.5)) if (!hits.contains(m)) hits.add(m);
         }
         SpellCue.send(p,THREAD,s,start.add(0,1,0),p.position().add(0,1,0),1);
+        ArtFx.dash(p, s, start, p.position(), hits);
       }
       case BLINK -> {
         var at = Arts.aim(p, 16);
         var back = look.scale(-.6);
         SpellCue.send(p,GATE,s,p.position(),p.position(),1);
         l.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
+        var origin = p.position();
         p.teleportTo(at.x + back.x, at.y, at.z + back.z);
         l.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
         SpellCue.send(p,GATE,s,p.position(),p.position(),1);
+        ArtFx.blink(p, s, ArtFx.Phase.MAIN, origin, p.position());
         hits.addAll(Arts.around(p, p.position(), size));
       }
       case TARGET -> {
         var m = Arts.target(p, size);
         if (m == null) return false;
         SpellCue.send(p,THREAD,s,p.getEyePosition(),m.getEyePosition(),1);
+        ArtFx.target(p, s, m);
         hits.add(m);
       }
-      case SELF, FORM -> SpellCue.send(p,CROWN,s,p.position(),p.position(),1);
+      case SELF, FORM -> {
+        SpellCue.send(p,CROWN,s,p.position(),p.position(),1);
+        ArtFx.self(p, s, dur);
+      }
       case ZONE -> {
         var at = Arts.aim(p, 20);
         Arts.device(p, at, "zone", dur);
         last.put(p.getUUID(), new Object[] {s, mod});
+        ArtFx.zone(p, s, ArtFx.Phase.MAIN, at, size, dur);
         zones.add(new Zone(p.getUUID(), l, s, mod, at, size, l.getGameTime() + dur));
       }
-      case SUMMON -> {summon(p, s, count, dur); SpellCue.send(p,GATE,s,p.position(),p.position(),1);}
-      case TRAP -> traps.add(new Zone(p.getUUID(), l, s, mod, p.position(), size, l.getGameTime() + dur));
+      case SUMMON -> {
+        summon(p, s, count, dur);
+        SpellCue.send(p,GATE,s,p.position(),p.position(),1);
+        ArtFx.self(p, s, dur);
+      }
+      case TRAP -> {
+        var trap = new Zone(p.getUUID(), l, s, mod, p.position(), size, l.getGameTime() + dur);
+        traps.add(trap);
+        ArtFx.arm(trap, ArtFx.zone(p, s, ArtFx.Phase.MAIN, p.position(), size, dur));
+      }
     }
     if (s.shape == Shape.ZONE || s.shape == Shape.TRAP || s.shape == Shape.SUMMON) {
       self(p, s, mod, dur);
@@ -368,8 +393,11 @@ final class Spellcraft {
   }
 
   static void sound(ServerPlayer p, Spell s) {
-    p.level().playSound(null, p.blockPosition(), Sounds.get("skill."+s.id()), SoundSource.PLAYERS, 1.2f, .9f + p.getRandom().nextFloat() * .2f);
+    p.level().playSound(null, p.blockPosition(), Sounds.get(Sounds.ALL.containsKey("skill."+s.id()) ? "skill."+s.id() : s.sound()), SoundSource.PLAYERS, 1.2f, .9f + p.getRandom().nextFloat() * .2f);
   }
+
+  /** Where the last {@link #trace} stopped, for the art props. */
+  static Vec3 traceEnd = Vec3.ZERO;
 
   static LivingEntity trace(ServerPlayer p, Vec3 dir, double range, Spell spell, boolean pierce, List<LivingEntity> into) {
     var l=p.level();
@@ -388,6 +416,7 @@ final class Spellcraft {
       }
       if(first!=null)break;
     }
+    traceEnd=end;
     if(!end.equals(from))SpellCue.send(p,THREAD,spell,from.add(dir.scale(.7)),end,1);
     return first;
   }
@@ -555,9 +584,18 @@ final class Spellcraft {
 
   static void summon(ServerPlayer p, Spell s, int count, int dur) {
     var l = p.level();
+    String ally = Minions.of(s.id);
+    if (ally != null) {
+      float mastery = Mastery.dmg(p, s.id);
+      // Ghosts and swarms are cheap to call and easy to lose: they come in numbers.
+      for (int i = 0; i < count; i++) Minions.spawn(p, ally, i, count, dur, mastery);
+      return;
+    }
     for (int i = 0; i < count; i++) {
       if (s.summon.equals("sentry")) {
-        Arts.device(p, p.position().add(p.getLookAngle().x * 1.5 + i, 0, p.getLookAngle().z * 1.5), "sentry", dur);
+        var spot = p.position().add(p.getLookAngle().x * 1.5 + i, 0, p.getLookAngle().z * 1.5);
+        Arts.device(p, spot, "sentry", dur);
+        ArtFx.turret(p, spot, dur, Mastery.level(p, s.id));
         continue;
       }
       if (s.summon.equals("wolf")) {
@@ -608,15 +646,23 @@ final class Spellcraft {
       if(l.getGameTime()<w.when)return false;
       float dmg = w.s.dmg * mul(w.mod, Mod.POTENCY, 1.4f) * Mastery.dmg(w.p, w.s.id);
       SpellCue.send(w.p,w.s.shape==Shape.NOVA?WAVE:SHARDS,w.s,w.at,w.at,w.size);
-      for (var m : Arts.around(w.p, w.at, w.size)) strike(w.p, w.s, w.mod, m, dmg);
+      var struck = Arts.around(w.p, w.at, w.size);
+      ArtFx.wave(w.p, w.s, ArtFx.Phase.MAIN, w.at, w.size, struck);
+      for (var m : struck) strike(w.p, w.s, w.mod, m, dmg);
       return true;
     });
     for (var list : List.of(zones, traps))
       list.removeIf(z -> {
         var p = server.getPlayerList().getPlayer(z.owner);
-        if (p == null) return true;
+        if (p == null) {
+          if (list == traps) ArtFx.disarm(z);
+          return true;
+        }
         var l = p.level();
-        if (l!=z.origin || l.getGameTime() > z.until) return true;
+        if (l!=z.origin || l.getGameTime() > z.until) {
+          if (list == traps) ArtFx.disarm(z);
+          return true;
+        }
         var dust = new DustParticleOptions(z.s.color, 1.2f);
         if (list == traps) {
           if (l.getGameTime() % 10 == 0) l.sendParticles(dust, z.at.x, z.at.y + .1, z.at.z, 3, .25, 0, .25, 0);
@@ -625,11 +671,16 @@ final class Spellcraft {
           float dmg = z.s.dmg * mul(z.mod, Mod.POTENCY, 1.4f) * Mastery.dmg(p, z.s.id);
           for (var m : Arts.around(p, z.at, z.size)) strike(p, z.s, z.mod, m, dmg);
           SpellCue.send(p,SHARDS,z.s,z.at,z.at,z.size);
+          ArtFx.disarm(z);
+          ArtFx.zone(p, z.s, ArtFx.Phase.TRIGGER, z.at, z.size, 0);
           l.sendParticles(ParticleTypes.EXPLOSION, z.at.x, z.at.y + .5, z.at.z, 2, .3, .3, .3, 0);
-          l.playSound(null, BlockPos.containing(z.at), Sounds.get("skill."+z.s.id()), SoundSource.PLAYERS, 1.2f, 1);
+          l.playSound(null, BlockPos.containing(z.at), Sounds.get(Sounds.ALL.containsKey("skill."+z.s.id()) ? "skill."+z.s.id() : z.s.sound()), SoundSource.PLAYERS, 1.2f, 1);
           return true;
         }
-        if ((z.until-l.getGameTime())%20==19) SpellCue.send(p,FIELD,z.s,z.at,z.at,z.size);
+        if ((z.until-l.getGameTime())%20==19) {
+          SpellCue.send(p,FIELD,z.s,z.at,z.at,z.size);
+          ArtFx.zone(p, z.s, ArtFx.Phase.PULSE, z.at, z.size, 0);
+        }
         if (l.getGameTime() % 20 == 0) {
           float dmg = z.s.dmg * mul(z.mod, Mod.POTENCY, 1.4f) * Mastery.dmg(p, z.s.id);
           for (var m : Arts.around(p, z.at, z.size)) strike(p, z.s, z.mod, m, dmg);
@@ -690,6 +741,7 @@ final class Spellcraft {
   }
 
   static void init() {
+    ArtFx.init();
     var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
     bus.addListener(Spellcraft::tick);
     bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e)->{

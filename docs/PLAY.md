@@ -48,11 +48,9 @@ Transform with V or sneak and use the book. A form costs 30 energy, lasts 12 sec
 
 Combine glass, an ender pearl and an amethyst shard. Use the Threshold Mirror in the Overworld and again to return. The game looks for surface space near the original X/Z and grants temporary water breathing over water. The cooldown is 5 seconds. If you lose a travel item, use `/noctis return` in either mod dimension.
 
-The Crimson Grove, Ashen Moor, Moonlit Vale and Gilded Hollow occupy the surface. Vein Hollows and Moon Grotto are underground. Watch for branching Sable trees, hanging lamps, dark sod and winding roads. Roads follow a coordinate-based grid and do not guarantee a route between buildings.
+The Threshold is a quiet twilight borderland under a pale moon, built from Pale Heath, Shrine Downs, Silverwood, Gloam Marsh, Wraith Moors, Glass Cliffs, Spirit Fen and Mirror Shallows, with the Gloam Caverns underneath. It has no cities and no clan strongholds. Only spirits live here: Wailing Spirits, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and, rarely, the Silver Stag. Look for chapels, stone circles, ferry landings, mirror shrines, wraith ruins and the Sovereign dais, spaced hundreds of blocks apart. It has its own materials: gloamstone, ghostwood, mirror glass, spirit quartz, mirror silver and spirit pearls. See [the Limiar page](LIMIAR.md).
 
-- House Vesper controls the Scarlet Belfry, Vesper City and Blood Cathedral.
-- Frostfang holds Winter Lodge and Fang Hold.
-- The Dawn Order maintains Ember Bastion and Hunter Village.
+- The clan strongholds (Scarlet Belfry, Vesper City, Blood Cathedral, Winter Lodge, Fang Hold, Ember Bastion, Hunter Village) stand in the Overworld.
 - At Blood Level 2 use the Grimoire on the redstone block over crying obsidian in the chapel for the Crimson Seal, or the amethyst block over a lodestone in the circle for the Lunar Seal. Crimson heals 4 HP per transformed kill. Lunar reduces form cooldown to 26s. Only one seal is active.
 
 Your starting standing is +40 with your own clan and −20 with rivals. Neutral standing is 0. At +25 nearby allied Hexweavers can heal and restore energy. Killing a guard changes that clan by −15 and the others by +4. Local marker entities spawn Vanguards, Ember Shots and Hexweavers around occupied settlements. Raids happen near players under dark conditions and have a 12,000-tick local cooldown. There is no global conquest simulation.
@@ -92,5 +90,5 @@ Each first royal defeat grants 15 Blood XP. Craft lesser charms from local gems,
 
 ## Commands
 
-Use `/noctis`, `/noctis wheel`, `/noctis form`, `/noctis cast1` through `cast5`, `/noctis skill1` through `skill20`, `/noctis respec` or `/noctis return`. The respec command executes immediately. Administrative testing can use `/locate structure noctis:blood_cathedral` in the Threshold or `/locate structure noctis:thorn_court` in Gehena.
+Use `/noctis`, `/noctis wheel`, `/noctis form`, `/noctis cast1` through `cast5`, `/noctis skill1` through `skill20`, `/noctis respec` or `/noctis return`. The respec command executes immediately. Administrative testing can use `/locate structure noctis:capela` in the Threshold or `/locate structure noctis:thorn_court` in Gehena (the cathedral and the cities are in the Overworld).
 

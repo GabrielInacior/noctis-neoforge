@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Moon Packs"
+    ],
+    [
+     "Pact",
+     "Werewolf"
+    ],
+    [
+     "Patron",
+     "=Frostfang"
+    ],
+    [
+     "=Mineral",
+     "Moonsteel"
+    ],
+    [
+     "Places",
+     "[[struct_frostfang|Lodge, Fang Hold, Longhouse, Winter Lodge, Winter Moot, Pack camps]]"
+    ],
+    [
+     "Elder",
+     "[[hrodulf|Hrodulf of Frostfang]]"
+    ],
+    [
+     "Sovereign",
+     "Skoll, the Fang Crown"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The pack gathers at its den every evening. Allied with Bjornheim (+30), at war with House Vesper (-35)."
+  }
+ ]
+}

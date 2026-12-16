@@ -1,0 +1,2293 @@
+{
+ "start": {
+  "0": "welcome",
+  "1": "pact_vampire",
+  "2": "pact_werewolf",
+  "3": "pact_hunter"
+ },
+ "categories": [
+  {
+   "id": "start",
+   "icon": "grimorio",
+   "title": "Getting Started",
+   "summary": "Your first night, the controls and the first relic.",
+   "pages": [
+    {
+     "id": "welcome",
+     "icon": "grimorio",
+     "title": "Welcome to Noctis",
+     "summary": "How this Guide works and the shortest road from your first night to the end of the game.",
+     "see": [
+      "first_night",
+      "pact_choice",
+      "journey"
+     ]
+    },
+    {
+     "id": "first_night",
+     "icon": "clock",
+     "title": "Your First Night",
+     "summary": "What to do from the moment you enter the world until you are bound to a pact.",
+     "see": [
+      "first_relic",
+      "survival_basics",
+      "controls"
+     ]
+    },
+    {
+     "id": "first_relic",
+     "icon": "calice",
+     "title": "The First Relic",
+     "summary": "The three cheap relics that bind you to a pact, and what each one asks for.",
+     "see": [
+      "pact_choice",
+      "oaths"
+     ]
+    },
+    {
+     "id": "pact_choice",
+     "icon": "ichor",
+     "title": "Choosing a Pact",
+     "summary": "The three pacts side by side: resource, how to refill it, form and style.",
+     "see": [
+      "pact_vampire",
+      "pact_werewolf",
+      "pact_hunter"
+     ]
+    },
+    {
+     "id": "oaths",
+     "icon": "oath_vesper",
+     "title": "Hall of Oaths and Choosing an Oath",
+     "summary": "How a bound player picks a bloodline, and what an oath changes.",
+     "see": [
+      "first_relic",
+      "web_overview",
+      "bl_vesper"
+     ]
+    },
+    {
+     "id": "controls",
+     "icon": "codex_frost",
+     "title": "Controls and Key Bindings",
+     "summary": "Every key the mod adds. All of them can be rebound in Controls, category Noctis.",
+     "see": [
+      "hud",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "hud",
+     "icon": "ghostlight_locket",
+     "title": "Reading the Screen",
+     "summary": "The Blood bar, cooldowns, the form counter and the quick wheel.",
+     "see": [
+      "controls",
+      "blood_energy"
+     ]
+    },
+    {
+     "id": "survival_basics",
+     "icon": "silver_brand",
+     "title": "Survival Basics",
+     "summary": "Sunlight, silver, hunger and what the three pacts must watch.",
+     "see": [
+      "pact_vampire",
+      "pact_werewolf",
+      "pact_hunter"
+     ]
+    },
+    {
+     "id": "threshold_mirror",
+     "icon": "espelho",
+     "title": "The Threshold Mirror",
+     "summary": "The item that opens the road to the Threshold dimension and brings you back.",
+     "see": [
+      "limiar_world",
+      "oaths"
+     ]
+    },
+    {
+     "id": "atlas_books",
+     "icon": "codex_vesper",
+     "title": "The Atlas and the Codex Books",
+     "summary": "The books that open this Guide, and how to craft one for each pact.",
+     "see": [
+      "welcome",
+      "controls"
+     ]
+    },
+    {
+     "id": "journey",
+     "icon": "pilgrim_key",
+     "title": "Your Journey",
+     "summary": "A checklist that ticks itself off as you play. The highlighted line is your next step.",
+     "see": [
+      "progress_overview",
+      "welcome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pacts",
+   "icon": "calice",
+   "title": "The Three Pacts",
+   "summary": "Vampire, werewolf or hunter: what each one gives and costs.",
+   "pages": [
+    {
+     "id": "pact_vampire",
+     "icon": "calice",
+     "title": "The Vampire Pact",
+     "summary": "Blood is the resource, night is the ally and the sun is the enemy.",
+     "see": [
+      "bl_vesper",
+      "veil_exposure",
+      "blood_energy"
+     ]
+    },
+    {
+     "id": "pact_werewolf",
+     "icon": "presa",
+     "title": "The Werewolf Pact",
+     "summary": "Fury from every kill, packs, claws and a beast that grows with you.",
+     "see": [
+      "bl_frost",
+      "veil_exposure",
+      "blood_energy"
+     ]
+    },
+    {
+     "id": "pact_hunter",
+     "icon": "medalha",
+     "title": "The Hunter Pact",
+     "summary": "Focus that returns on its own, silver, light and four orders of hunters.",
+     "see": [
+      "bl_dawn",
+      "silver_gear",
+      "blood_energy"
+     ]
+    },
+    {
+     "id": "blood_energy",
+     "icon": "ichor",
+     "title": "Energy: Capacity and Sources",
+     "summary": "How big your Blood, Fury or Focus bar is, and everything that refills it.",
+     "see": [
+      "web_overview",
+      "pact_choice"
+     ]
+    },
+    {
+     "id": "veil_exposure",
+     "icon": "veil_charm",
+     "title": "The Veil: Exposure and the Masquerade",
+     "summary": "Vampires and werewolves must not be seen. How witnesses, Exposure and the hunt work.",
+     "see": [
+      "pact_vampire",
+      "pact_werewolf",
+      "coffins"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bloodlines",
+   "icon": "oath_vesper",
+   "title": "Bloodlines",
+   "summary": "The thirteen bloodlines sworn on top of a pact.",
+   "pages": [
+    {
+     "id": "bloodlines_overview",
+     "icon": "oath_nightblade",
+     "title": "The Thirteen Bloodlines",
+     "summary": "Four for vampires, five for werewolves and four for hunters.",
+     "see": [
+      "oaths",
+      "pact_choice"
+     ]
+    },
+    {
+     "id": "bl_vesper",
+     "icon": "oath_vesper",
+     "title": "House Vesper",
+     "summary": "The aristocrat duelist who heals by hurting.",
+     "see": [
+      "pact_vampire",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_strigoi",
+     "icon": "oath_strigoi",
+     "title": "Strigoi Brood",
+     "summary": "The invisible ambusher of the swamps.",
+     "see": [
+      "pact_vampire",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_lilin",
+     "icon": "oath_lilin",
+     "title": "Lilin Coven",
+     "summary": "The blood sorceress with cheap arts and night sight.",
+     "see": [
+      "pact_vampire",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_draugr",
+     "icon": "oath_draugr",
+     "title": "Draugr Host",
+     "summary": "The living wall that does not stay dead.",
+     "see": [
+      "pact_vampire",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_frost",
+     "icon": "oath_frost",
+     "title": "Frostfang",
+     "summary": "The warrior wolf of the long winter.",
+     "see": [
+      "pact_werewolf",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_moonhowl",
+     "icon": "oath_moonhowl",
+     "title": "Moonhowl Pack",
+     "summary": "The pack runner that fights beside spirit wolves.",
+     "see": [
+      "pact_werewolf",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_bloodmaw",
+     "icon": "oath_bloodmaw",
+     "title": "Bloodmaw Ravagers",
+     "summary": "The berserker that feeds on kills.",
+     "see": [
+      "pact_werewolf",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_thornhide",
+     "icon": "oath_thornhide",
+     "title": "Thornhide Circle",
+     "summary": "The druid who roots and heals.",
+     "see": [
+      "pact_werewolf",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_dawn",
+     "icon": "oath_dawn",
+     "title": "Dawn Order",
+     "summary": "The knight of the sun, hard on the undead.",
+     "see": [
+      "pact_hunter",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_gunwarden",
+     "icon": "oath_gunwarden",
+     "title": "Gunwardens",
+     "summary": "The silver marksman.",
+     "see": [
+      "pact_hunter",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_arcanum",
+     "icon": "oath_arcanum",
+     "title": "Arcanum",
+     "summary": "The hermetic caster with seeking sigils.",
+     "see": [
+      "pact_hunter",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_nightblade",
+     "icon": "oath_nightblade",
+     "title": "Nightblades",
+     "summary": "The assassin who strikes from behind.",
+     "see": [
+      "pact_hunter",
+      "oaths",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "bl_bjorn",
+     "icon": "oath_bjorn",
+     "title": "Bjornheim Hold",
+     "summary": "The Jarl of the hold, a bear among wolves.",
+     "see": [
+      "pact_werewolf",
+      "oaths",
+      "art_casting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "icon": "pilgrim_key",
+   "title": "Progression",
+   "summary": "Blood Levels, stages and the road from the first night to the Seraph.",
+   "pages": [
+    {
+     "id": "progress_overview",
+     "icon": "pilgrim_key",
+     "title": "The Road: Stages and Blood Levels",
+     "summary": "Six stages, from the first night to the Hollow Seraph, and the Blood Level that opens each step.",
+     "see": [
+      "blood_level",
+      "journey",
+      "gear_ladder"
+     ]
+    },
+    {
+     "id": "blood_level",
+     "icon": "blood_vial",
+     "title": "Blood XP and Blood Level",
+     "summary": "Where Blood XP comes from, what a level gives and the rules that stop grinders.",
+     "see": [
+      "progress_overview",
+      "web_overview"
+     ]
+    },
+    {
+     "id": "stage_1",
+     "icon": "initiate_vesper_helmet",
+     "title": "Stage 1: The First Night",
+     "summary": "Blood Level 1 and up. The Overworld, Initiate gear and the first relic.",
+     "see": [
+      "first_night",
+      "first_relic",
+      "ores_overworld"
+     ]
+    },
+    {
+     "id": "stage_2",
+     "icon": "pact_upgrade_template",
+     "title": "Stage 2: Oath, Seal and Trials",
+     "summary": "Blood Levels 2 to 17. Trials, Adept gear and the awakening of Stage II.",
+     "see": [
+      "trials",
+      "gear_ladder",
+      "seals"
+     ]
+    },
+    {
+     "id": "stage_3",
+     "icon": "ascendant_upgrade_template",
+     "title": "Stage 3: Elders, Sovereigns and the Nether",
+     "summary": "Blood Levels 18 to 39. Ascendant gear, the three elders and the Sovereigns of the Threshold.",
+     "see": [
+      "elders",
+      "sovereigns",
+      "nether_end"
+     ]
+    },
+    {
+     "id": "stage_4",
+     "icon": "exalted_upgrade_template",
+     "title": "Stage 4: Vharn, Nyx and Exalted Gear",
+     "summary": "Blood Levels 40 to 54. The Nether tyrant, the Shepherd of the Void and the Exalted tier.",
+     "unlock": 28,
+     "see": [
+      "vharn",
+      "nyx",
+      "crimson_gate"
+     ]
+    },
+    {
+     "id": "stage_5",
+     "icon": "gehenite_ingot",
+     "title": "Stage 5: Gehena",
+     "summary": "Blood Level 55 and up. The Crimson Gate, the realm of the dynasties and Gehenite.",
+     "unlock": 40,
+     "see": [
+      "crimson_gate",
+      "gehena_world",
+      "ores_nether_gehena"
+     ]
+    },
+    {
+     "id": "stage_6",
+     "icon": "primordial_core",
+     "title": "Stage 6: The Kings and the Seraph",
+     "summary": "Blood Levels 70 to 100. The three royal houses, Eternal gear and the Hollow Seraph.",
+     "unlock": 55,
+     "see": [
+      "kings",
+      "seraph"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "icon": "codex_vesper",
+   "title": "The Blood Web",
+   "summary": "Spend points on attributes, passives, arts and forms.",
+   "pages": [
+    {
+     "id": "web_overview",
+     "icon": "codex_vesper",
+     "title": "The Blood Web",
+     "summary": "The constellation where every Blood Level point is spent: attributes, passives, arts and forms.",
+     "see": [
+      "web_nodes",
+      "web_spokes",
+      "web_core"
+     ]
+    },
+    {
+     "id": "web_nodes",
+     "icon": "blank_rune",
+     "title": "Node Kinds",
+     "summary": "Minor, notable, keystone, boon, talent, power and art nodes.",
+     "see": [
+      "web_spokes",
+      "web_core"
+     ]
+    },
+    {
+     "id": "web_spokes",
+     "icon": "bloodstone",
+     "title": "The Six Spokes",
+     "summary": "Vitality, Might, Precision, Arcana, Guard and Shadow: what each one raises and its keystone.",
+     "see": [
+      "web_nodes",
+      "web_overview"
+     ]
+    },
+    {
+     "id": "web_core",
+     "icon": "elder_heart",
+     "title": "The Pact Core: Talents and Powers",
+     "summary": "The inner rings of the Web: eight talents, four innate powers and their upgrades.",
+     "see": [
+      "web_overview",
+      "forms_overview",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "web_respec",
+     "icon": "elixir",
+     "title": "Respec: Rebuilding Your Web",
+     "summary": "How to clear your build without losing your Blood Level.",
+     "see": [
+      "web_overview"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arts",
+   "icon": "oath_lilin",
+   "title": "Arts, Forms and Mastery",
+   "summary": "How arts are cast, the common arts of each pact, forms and mastery.",
+   "pages": [
+    {
+     "id": "art_casting",
+     "icon": "oath_lilin",
+     "title": "Casting Arts",
+     "summary": "Five wheel slots, one form slot and the rules every cast follows.",
+     "see": [
+      "art_library",
+      "mastery",
+      "controls"
+     ]
+    },
+    {
+     "id": "art_library",
+     "icon": "grimorio",
+     "title": "The Art Library",
+     "summary": "Equip arts to the wheel, bind a form and choose the modifiers of bloodline arts.",
+     "see": [
+      "art_casting",
+      "forms_overview"
+     ]
+    },
+    {
+     "id": "arts_vampire",
+     "icon": "calice",
+     "title": "Common Arts of the Vampire",
+     "summary": "The arts every vampire can learn, whatever the bloodline.",
+     "see": [
+      "pact_vampire",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "arts_werewolf",
+     "icon": "presa",
+     "title": "Common Arts of the Werewolf",
+     "summary": "The arts every werewolf can learn, whatever the bloodline.",
+     "see": [
+      "pact_werewolf",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "arts_hunter",
+     "icon": "medalha",
+     "title": "Common Arts of the Hunter",
+     "summary": "The arts every hunter can learn, whatever the bloodline.",
+     "see": [
+      "pact_hunter",
+      "art_casting"
+     ]
+    },
+    {
+     "id": "forms_overview",
+     "icon": "bat_form",
+     "title": "Forms",
+     "summary": "Transform into a bat, a wolf, a warden or the full monster of your bloodline.",
+     "see": [
+      "mastery",
+      "art_library"
+     ]
+    },
+    {
+     "id": "mastery",
+     "icon": "primordial_core",
+     "title": "Mastery",
+     "summary": "Every art grows with use, from Novice to Paragon.",
+     "see": [
+      "art_casting",
+      "forms_overview"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rites",
+   "icon": "ichor",
+   "title": "Rites and Alchemy",
+   "summary": "Pact Altar rites, trials and the three alchemy stations.",
+   "pages": [
+    {
+     "id": "rites_overview",
+     "icon": "pact_altar",
+     "title": "Rites and the Pact Altar",
+     "summary": "How to perform a rite: offerings, candles and the altar.",
+     "see": [
+      "trials",
+      "elders",
+      "rites_utility",
+      "estate"
+     ]
+    },
+    {
+     "id": "rites_utility",
+     "icon": "bloodrose_petal",
+     "title": "Utility Rites",
+     "summary": "Seven rites that heal, teleport, carve runes, shield and bind.",
+     "see": [
+      "rites_overview"
+     ]
+    },
+    {
+     "id": "trials",
+     "icon": "pact_upgrade_template",
+     "title": "The Trials",
+     "summary": "Three rites from Blood Level 6 that call a lesser boss and open Stage II.",
+     "see": [
+      "stage_2",
+      "rites_overview",
+      "gear_ladder"
+     ]
+    },
+    {
+     "id": "elders",
+     "icon": "elder_heart",
+     "title": "Elders and Their Challenges",
+     "summary": "Three clan elders from Blood Level 18, who also come for you when you are hated.",
+     "see": [
+      "stage_3",
+      "maren",
+      "hrodulf",
+      "aldric"
+     ]
+    },
+    {
+     "id": "seals",
+     "icon": "amethyst_shard",
+     "title": "Seals",
+     "summary": "The two blessings you can take at Blood Level 2 in the Threshold.",
+     "see": [
+      "threshold_mirror",
+      "rites_overview"
+     ]
+    },
+    {
+     "id": "estate",
+     "icon": "blood_basin",
+     "title": "The Estate: Basin, Press and Ichor",
+     "summary": "Build a small blood economy that turns kills into Blood Vials and Ichor.",
+     "see": [
+      "pact_vampire",
+      "alchemy_overview"
+     ]
+    },
+    {
+     "id": "alchemy_overview",
+     "icon": "druids_cauldron",
+     "title": "Alchemy Stations",
+     "summary": "One station for each pact, with its own recipes.",
+     "see": [
+      "alch_hemomancy",
+      "alch_cauldron",
+      "alch_bench"
+     ]
+    },
+    {
+     "id": "alch_hemomancy",
+     "icon": "hemomancy_table",
+     "title": "The Hemomancy Table",
+     "summary": "Vampire alchemy: every recipe of the table.",
+     "see": [
+      "alchemy_overview"
+     ]
+    },
+    {
+     "id": "alch_cauldron",
+     "icon": "druids_cauldron",
+     "title": "The Druid's Cauldron",
+     "summary": "Werewolf alchemy: every recipe of the cauldron.",
+     "see": [
+      "alchemy_overview"
+     ]
+    },
+    {
+     "id": "alch_bench",
+     "icon": "alchemists_bench",
+     "title": "The Alchemist's Bench",
+     "summary": "Hunter alchemy: every recipe of the bench.",
+     "see": [
+      "alchemy_overview"
+     ]
+    },
+    {
+     "id": "afflictions",
+     "icon": "antivenom_vial",
+     "title": "Afflictions and Cures",
+     "summary": "Silver Poison, Garlic Burn, Blood Fever, Moon Madness and Bleeding.",
+     "see": [
+      "alchemy_overview",
+      "silver_gear"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "icon": "initiate_vesper_chestplate",
+   "title": "Gear and Smithing",
+   "summary": "Five tiers, smithing, runes, sockets and amulets.",
+   "pages": [
+    {
+     "id": "gear_ladder",
+     "icon": "initiate_vesper_chestplate",
+     "title": "The Gear Ladder",
+     "summary": "Five tiers of armour and blades for every bloodline, from Initiate to Eternal.",
+     "see": [
+      "gear_smithing",
+      "gear_walls",
+      "runes_sockets"
+     ]
+    },
+    {
+     "id": "gear_smithing",
+     "icon": "smithing_table",
+     "title": "Smithing Upgrades",
+     "summary": "How to turn one tier into the next at the smithing table.",
+     "see": [
+      "gear_ladder",
+      "gear_templates"
+     ]
+    },
+    {
+     "id": "gear_templates",
+     "icon": "pact_upgrade_template",
+     "title": "Upgrade Templates",
+     "summary": "Where the first template of each tier comes from, and how to copy it.",
+     "see": [
+      "gear_smithing",
+      "gear_walls"
+     ]
+    },
+    {
+     "id": "gear_walls",
+     "icon": "ghostlight_locket",
+     "title": "Blood Level Walls of Gear",
+     "summary": "Why a piece you found early cannot be worn yet.",
+     "see": [
+      "gear_ladder",
+      "progress_overview"
+     ]
+    },
+    {
+     "id": "armory_weapons",
+     "icon": "gehenite_reaper",
+     "title": "Armory Weapons",
+     "summary": "Scythes, bows, firearms and shields that do not belong to a bloodline.",
+     "see": [
+      "gear_walls",
+      "silver_gear"
+     ]
+    },
+    {
+     "id": "silver_gear",
+     "icon": "silver_brand",
+     "title": "Silver: Brand and Shot",
+     "summary": "The metal that hurts vampires and werewolves.",
+     "see": [
+      "afflictions",
+      "pact_hunter"
+     ]
+    },
+    {
+     "id": "runes_sockets",
+     "icon": "rune_vitae",
+     "title": "Runes and Sockets",
+     "summary": "Rune kinds, quality, merging and how many sockets each tier has.",
+     "see": [
+      "runeforge",
+      "gear_ladder"
+     ]
+    },
+    {
+     "id": "runeforge",
+     "icon": "runeforge",
+     "title": "The Runeforge",
+     "summary": "The block that sockets runes into gear.",
+     "see": [
+      "runes_sockets",
+      "sanguine_anvil"
+     ]
+    },
+    {
+     "id": "sanguine_anvil",
+     "icon": "sanguine_anvil",
+     "title": "The Sanguine Anvil",
+     "summary": "Writes enchantments of blood, wild and hunt onto gear.",
+     "see": [
+      "runeforge",
+      "accessories"
+     ]
+    },
+    {
+     "id": "accessories",
+     "icon": "sanguine_signet",
+     "title": "Accessories and Amulets",
+     "summary": "Nine curio slots, set bonuses and the Accessories screen.",
+     "see": [
+      "blood_energy",
+      "sanguine_anvil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ores",
+   "icon": "bloodstone",
+   "title": "Ores and Materials",
+   "summary": "Where every ore and rare material comes from.",
+   "pages": [
+    {
+     "id": "ores_overview",
+     "icon": "raw_silver",
+     "title": "Ores and Materials",
+     "summary": "Every metal and gem of the road, where to find it and what it makes.",
+     "see": [
+      "ores_overworld",
+      "ores_nether_gehena",
+      "gear_ladder"
+     ]
+    },
+    {
+     "id": "ores_overworld",
+     "icon": "silver_ingot",
+     "title": "Overworld Ores",
+     "summary": "Silver, Bloodstone, Moonsteel and Sunstone: biomes, heights and tools.",
+     "see": [
+      "ores_overview",
+      "gear_ladder",
+      "silver_gear"
+     ]
+    },
+    {
+     "id": "ores_nether_gehena",
+     "icon": "cinnabar",
+     "title": "Nether and Gehena Ores",
+     "summary": "Cinnabar, Gehenite, Iolite, Saltpetre and the house gems.",
+     "see": [
+      "ores_overview",
+      "gear_smithing"
+     ]
+    },
+    {
+     "id": "ores_limiar",
+     "icon": "mirror_silver",
+     "title": "Materials of the Threshold",
+     "summary": "Spirit Quartz, Mirror Silver, Gloamstone and Spirit Pearls.",
+     "see": [
+      "limiar_world",
+      "ores_overview"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "icon": "espelho",
+   "title": "Dimensions",
+   "summary": "The Overworld, the Threshold, the Nether, the End and Gehena.",
+   "pages": [
+    {
+     "id": "world_overview",
+     "icon": "espelho",
+     "title": "The Dimensions at a Glance",
+     "summary": "Overworld, Threshold, Nether, End and Gehena: what each is for and when to go.",
+     "see": [
+      "overworld_additions",
+      "limiar_world",
+      "gehena_world"
+     ]
+    },
+    {
+     "id": "overworld_additions",
+     "icon": "bloodstone",
+     "title": "The Overworld, Changed",
+     "summary": "New ores, settlements, dungeons, creatures and the Blood Moon.",
+     "see": [
+      "world_overview",
+      "structures_overview",
+      "factions_overview"
+     ]
+    },
+    {
+     "id": "limiar_world",
+     "icon": "espelho",
+     "title": "The Threshold",
+     "summary": "A twilight borderland of mirrors, pale moons and spirits, between the mortal world and Gehena.",
+     "see": [
+      "limiar_biomes",
+      "threshold_mirror",
+      "seals",
+      "sovereigns"
+     ]
+    },
+    {
+     "id": "limiar_biomes",
+     "icon": "spirit_pearl",
+     "title": "Biomes of the Threshold",
+     "summary": "Eight surface biomes and the Gloam Caverns beneath.",
+     "see": [
+      "limiar_world"
+     ]
+    },
+    {
+     "id": "nether_end",
+     "icon": "cinder_heart",
+     "title": "The Nether and the End",
+     "summary": "What Noctis adds to the two vanilla dimensions: ore, citadels and the keys of Gehena.",
+     "see": [
+      "vharn",
+      "nyx",
+      "world_overview"
+     ]
+    },
+    {
+     "id": "crimson_gate",
+     "icon": "pilgrim_key",
+     "title": "The Crimson Gate",
+     "summary": "Step by step: attune the Pilgrim Key, build the frame and cross to Gehena at Blood Level 55.",
+     "see": [
+      "stage_5",
+      "gehena_world",
+      "vharn",
+      "nyx"
+     ]
+    },
+    {
+     "id": "gehena_world",
+     "icon": "gehenite_ingot",
+     "title": "Gehena",
+     "summary": "The homeland of vampires and werewolves: blood seas, hellfire, five houses and the hardest creatures.",
+     "see": [
+      "gehena_biomes",
+      "gehena_houses",
+      "crimson_gate"
+     ]
+    },
+    {
+     "id": "gehena_biomes",
+     "icon": "blood_vial",
+     "title": "Biomes of Gehena",
+     "summary": "Eleven surface biomes and four cave biomes, their house, ground and depth tier.",
+     "see": [
+      "gehena_world",
+      "bestiary_gehena_overview"
+     ]
+    },
+    {
+     "id": "gehena_houses",
+     "icon": "thorn_diadem",
+     "title": "The Five Houses of Gehena",
+     "summary": "Court of Thorns, Pale Dynasty, Cinder Pact, Ashen Pack and Penitent Order.",
+     "see": [
+      "gehena_world",
+      "factions_overview",
+      "kings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structures",
+   "icon": "vesper_heart",
+   "title": "Structures",
+   "summary": "Every town, castle, crypt and dungeon worth finding.",
+   "pages": [
+    {
+     "id": "structures_overview",
+     "icon": "hollow_mist",
+     "title": "Structures: A Field Guide",
+     "summary": "Settlements, strongholds and dungeons: how they are placed, what rank means and how to find them.",
+     "see": [
+      "struct_vesper",
+      "dungeons_overworld",
+      "factions_overview"
+     ]
+    },
+    {
+     "id": "struct_vesper",
+     "icon": "bloodstone",
+     "title": "House Vesper",
+     "summary": "Vesper Town, Manor, Castle, City, the Blood Cathedral and their outposts.",
+     "see": [
+      "structures_overview",
+      "pact_vampire"
+     ]
+    },
+    {
+     "id": "struct_frostfang",
+     "icon": "moonsteel",
+     "title": "Frostfang and the Packs",
+     "summary": "Frostfang Lodge, Fang Hold and the camps of the Moonhowl, Bloodmaw and Thornhide packs.",
+     "see": [
+      "structures_overview",
+      "pact_werewolf"
+     ]
+    },
+    {
+     "id": "struct_bjornheim",
+     "icon": "bjorn_blade",
+     "title": "Bjornheim",
+     "summary": "A Norse hold of werewolves: the steading, the longships and the great mead hall.",
+     "see": [
+      "structures_overview",
+      "bjarnulf"
+     ]
+    },
+    {
+     "id": "struct_dawn",
+     "icon": "sunstone",
+     "title": "The Dawn Order and the Hunters",
+     "summary": "Bastions, hospices, watchtowers and the lonely posts of the hunters' schools.",
+     "see": [
+      "structures_overview",
+      "pact_hunter"
+     ]
+    },
+    {
+     "id": "struct_threshold",
+     "icon": "capela",
+     "title": "Sites of the Threshold",
+     "summary": "Chapel, stone circle, dais, ferry landing, mirror shrine and wraith ruin.",
+     "see": [
+      "limiar_world",
+      "seals",
+      "sovereigns"
+     ]
+    },
+    {
+     "id": "struct_gehena",
+     "icon": "thorn_diadem",
+     "title": "Cities and Strongholds of Gehena",
+     "summary": "Courts, keeps, palaces, warrens and monasteries of the five houses.",
+     "see": [
+      "gehena_world",
+      "gehena_houses"
+     ]
+    },
+    {
+     "id": "dungeons_overworld",
+     "icon": "silver_brand",
+     "title": "Dungeons of the Overworld",
+     "summary": "Cathedrals, forts, asylums, catacombs and mines: spawners, chests and gear.",
+     "see": [
+      "structures_overview",
+      "gear_ladder"
+     ]
+    },
+    {
+     "id": "dungeons_nether_end",
+     "icon": "cinder_heart",
+     "title": "Dungeons of the Nether and the End",
+     "summary": "Citadels, basilicas and forges of the Nether; cathedrals and ossuaries of the End.",
+     "see": [
+      "nether_end",
+      "vharn",
+      "nyx"
+     ]
+    },
+    {
+     "id": "dungeons_gehena",
+     "icon": "hollow_eye",
+     "title": "Dungeons of Gehena",
+     "summary": "The Flesh Labyrinth, the Ivory Colossus, the Glacial Catacombs, the Sunken Cathedral.",
+     "see": [
+      "gehena_world",
+      "kings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "factions",
+   "icon": "dawn_sigil",
+   "title": "Factions and Society",
+   "summary": "Nine factions, their people, grudges, bounties and peace.",
+   "pages": [
+    {
+     "id": "factions_overview",
+     "icon": "medalha",
+     "title": "Factions and Society",
+     "summary": "Nine factions in three blocs, with people who work, trade, remember and hold grudges.",
+     "see": [
+      "standing",
+      "npc_roles",
+      "grudge_ladder"
+     ]
+    },
+    {
+     "id": "standing",
+     "icon": "sanguine_signet",
+     "title": "Standing",
+     "summary": "How a faction rates you from -100 to 100, and what each level opens.",
+     "see": [
+      "factions_overview",
+      "npc_trading",
+      "grudge_ladder"
+     ]
+    },
+    {
+     "id": "npc_roles",
+     "icon": "sanguine_signet",
+     "title": "Residents: Roles and Ranks",
+     "summary": "Merchant, smith, alchemist, scholar and noble: who each one is and what each one sells.",
+     "see": [
+      "factions_overview",
+      "npc_trading"
+     ]
+    },
+    {
+     "id": "npc_trading",
+     "icon": "emerald",
+     "title": "Trading",
+     "summary": "What each role sells at each standing tier, in emeralds.",
+     "see": [
+      "standing",
+      "npc_roles"
+     ]
+    },
+    {
+     "id": "npc_contracts",
+     "icon": "paper",
+     "title": "Contracts",
+     "summary": "Jobs from nobles: what they ask and what they pay.",
+     "see": [
+      "standing",
+      "npc_roles"
+     ]
+    },
+    {
+     "id": "npc_schedules",
+     "icon": "clock",
+     "title": "Daily Routines",
+     "summary": "When vampires sleep, wolves gather and hunters keep watch.",
+     "see": [
+      "npc_roles",
+      "guards_alarms"
+     ]
+    },
+    {
+     "id": "guards_alarms",
+     "icon": "warding_lantern",
+     "title": "Guards and Alarms",
+     "summary": "How a settlement defends itself and spreads word of danger.",
+     "see": [
+      "npc_schedules",
+      "grudge_ladder"
+     ]
+    },
+    {
+     "id": "grudge_ladder",
+     "icon": "thorn_diadem",
+     "title": "The Grudge Ladder",
+     "summary": "Seven rungs from prices to bounty hunters: how a faction escalates against you.",
+     "see": [
+      "crimes",
+      "bounties",
+      "making_peace"
+     ]
+    },
+    {
+     "id": "crimes",
+     "icon": "cursed_bone",
+     "title": "Crimes",
+     "summary": "What raises a grudge, and by how much when seen or unseen.",
+     "see": [
+      "grudge_ladder",
+      "veil_exposure"
+     ]
+    },
+    {
+     "id": "bounties",
+     "icon": "silver_brand",
+     "title": "Wanted Notices and Bounty Hunters",
+     "summary": "From rung 4 a faction hires killers: what comes for you and how to survive it.",
+     "see": [
+      "grudge_ladder",
+      "making_peace"
+     ]
+    },
+    {
+     "id": "making_peace",
+     "icon": "rose_oath",
+     "title": "Making Peace",
+     "summary": "Every way a grudge can end, from waiting to a duel.",
+     "see": [
+      "peace_routes",
+      "grudge_ladder",
+      "standing"
+     ]
+    },
+    {
+     "id": "peace_routes",
+     "icon": "rose_oath",
+     "title": "Tribute, Atonement, Truce and Duel",
+     "summary": "The four terms an emissary offers, what each costs and what it does.",
+     "see": [
+      "making_peace",
+      "raids_overview"
+     ]
+    },
+    {
+     "id": "raids_overview",
+     "icon": "silver_brand",
+     "title": "Raids on Your Home",
+     "summary": "When a grudge reaches rung 5, a faction plans a staged raid on your hearth.",
+     "see": [
+      "raid_phases",
+      "raid_pacts",
+      "peace_routes"
+     ]
+    },
+    {
+     "id": "raid_phases",
+     "icon": "cursed_bone",
+     "title": "Scouts, Warning, March and Waves",
+     "summary": "The five phases of a raid and what you can do in each.",
+     "see": [
+      "raids_overview",
+      "raid_pacts"
+     ]
+    },
+    {
+     "id": "raid_pacts",
+     "icon": "hollow_eye",
+     "title": "How Each Pact Raids",
+     "summary": "Houses, packs and the Order raid in different ways, with different units.",
+     "see": [
+      "raid_phases",
+      "raids_overview"
+     ]
+    },
+    {
+     "id": "faction_relations",
+     "icon": "hollow_eye",
+     "title": "How Factions Treat Each Other",
+     "summary": "Wars, tensions, accords and alliances between the nine.",
+     "see": [
+      "factions_overview"
+     ]
+    },
+    {
+     "id": "faction_vesper",
+     "icon": "bloodstone",
+     "title": "House Vesper",
+     "summary": "The old court of the Overworld, wealthy, patient and cruel.",
+     "see": [
+      "struct_vesper",
+      "faction_thorns"
+     ]
+    },
+    {
+     "id": "faction_frostfang",
+     "icon": "moonsteel",
+     "title": "Frostfang",
+     "summary": "The great pack of the cold country, keeper of the moon.",
+     "see": [
+      "struct_frostfang",
+      "faction_bjorn"
+     ]
+    },
+    {
+     "id": "faction_dawn",
+     "icon": "sunstone",
+     "title": "The Dawn Order",
+     "summary": "Disciplined hunters who drill by day and pray at dusk.",
+     "see": [
+      "struct_dawn",
+      "faction_penitent"
+     ]
+    },
+    {
+     "id": "faction_thorns",
+     "icon": "thorn_diadem",
+     "title": "The Court of Thorns",
+     "summary": "A vampire court of Gehena, ruled by Ilyra the First.",
+     "see": [
+      "gehena_houses",
+      "kings"
+     ]
+    },
+    {
+     "id": "faction_pale",
+     "icon": "veil_silver",
+     "title": "The Pale Dynasty",
+     "summary": "An old vampire dynasty of ivory and silver, ruled by Vael of the Hollow.",
+     "see": [
+      "gehena_houses",
+      "kings"
+     ]
+    },
+    {
+     "id": "faction_cinder",
+     "icon": "cinder_opal",
+     "title": "The Cinder Pact",
+     "summary": "Forge-lords of the ember country, ruled by Sareth the Unburnt.",
+     "see": [
+      "gehena_houses",
+      "kings"
+     ]
+    },
+    {
+     "id": "faction_ashen",
+     "icon": "iolite",
+     "title": "The Ashen Pack",
+     "summary": "The werewolves of the Glacier of Sorrow and the Charnel Fields.",
+     "see": [
+      "gehena_houses",
+      "struct_gehena"
+     ]
+    },
+    {
+     "id": "faction_penitent",
+     "icon": "saltpetre",
+     "title": "The Penitent Order",
+     "summary": "Hunters of the salt flats and dunes who walk the desert in penance.",
+     "see": [
+      "gehena_houses",
+      "struct_gehena"
+     ]
+    },
+    {
+     "id": "faction_bjorn",
+     "icon": "bjorn_blade",
+     "title": "Bjornheim Hold",
+     "summary": "A werewolf hold with its own titles, ranks and wares.",
+     "see": [
+      "struct_bjornheim",
+      "faction_frostfang"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosses",
+   "icon": "elder_heart",
+   "title": "Bosses",
+   "summary": "Every boss: where, when, how to win and what it drops.",
+   "pages": [
+    {
+     "id": "bosses_overview",
+     "icon": "elder_heart",
+     "title": "Bosses of the Road",
+     "summary": "Ten great bosses, the Sovereigns and the Kings: who, where, when, and what they drop.",
+     "see": [
+      "progress_overview",
+      "boss_rules"
+     ]
+    },
+    {
+     "id": "boss_rules",
+     "icon": "pact_altar",
+     "title": "How Boss Fights Work",
+     "summary": "Lairs, countdowns, phases, telegraphs and the rules that keep fights fair.",
+     "see": [
+      "bosses_overview",
+      "rites_overview"
+     ]
+    },
+    {
+     "id": "gorged_one",
+     "icon": "vampire_fang",
+     "title": "The Gorged One",
+     "summary": "Trial of Hunger: a vampire lost to thirst. Blood Level 8.",
+     "see": [
+      "trials",
+      "bosses_overview"
+     ]
+    },
+    {
+     "id": "fenrath",
+     "icon": "beast_pelt",
+     "title": "Fenrath the Feral",
+     "summary": "Trial of the Wild: a wolf with no pack. Blood Level 8.",
+     "see": [
+      "trials",
+      "bosses_overview"
+     ]
+    },
+    {
+     "id": "kael",
+     "icon": "zealot_sigil",
+     "title": "Witchfinder Kael",
+     "summary": "Trial of Zeal: a hunter who burns the innocent. Blood Level 8.",
+     "see": [
+      "trials",
+      "bosses_overview"
+     ]
+    },
+    {
+     "id": "maren",
+     "icon": "fang_pendant",
+     "title": "Countess Maren, Elder of Vesper",
+     "summary": "Challenge of Vesper. Blood Level 18.",
+     "see": [
+      "elders",
+      "bosses_overview"
+     ]
+    },
+    {
+     "id": "hrodulf",
+     "icon": "wolfking_torc",
+     "title": "Hrodulf, Alpha of Frostfang",
+     "summary": "Challenge of Frostfang. Blood Level 18.",
+     "see": [
+      "elders",
+      "bosses_overview"
+     ]
+    },
+    {
+     "id": "aldric",
+     "icon": "zealots_seal",
+     "title": "Grandmaster Aldric",
+     "summary": "Challenge of the Dawn. Blood Level 18.",
+     "see": [
+      "elders",
+      "bosses_overview"
+     ]
+    },
+    {
+     "id": "bjarnulf",
+     "icon": "elder_heart",
+     "title": "Jarl Bjarnulf, Elder of Bjornheim",
+     "summary": "A lair boss in the great mead hall of Bjornheim. Blood Level 18.",
+     "see": [
+      "struct_bjornheim",
+      "elders"
+     ]
+    },
+    {
+     "id": "sovereigns",
+     "icon": "vesper_heart",
+     "title": "The Sovereigns of the Threshold",
+     "summary": "Lysenne, Skoll and Morrow: the wall before Stage III. Blood Level 28.",
+     "see": [
+      "stage_3",
+      "limiar_world",
+      "kings"
+     ]
+    },
+    {
+     "id": "kings",
+     "icon": "ashen_halo",
+     "title": "The Kings of Gehena",
+     "summary": "Ilyra, Vael and Sareth: the three royal houses at Blood Level 70.",
+     "see": [
+      "stage_6",
+      "gehena_houses",
+      "sovereigns"
+     ]
+    },
+    {
+     "id": "vharn",
+     "icon": "cinder_heart",
+     "title": "Vharn, the Cinder Tyrant",
+     "summary": "Rite of Cinders in the Nether. Blood Level 40.",
+     "see": [
+      "stage_4",
+      "crimson_gate",
+      "nether_end"
+     ]
+    },
+    {
+     "id": "nyx",
+     "icon": "void_eye",
+     "title": "Nyx, Shepherd of the Void",
+     "summary": "Rite of the Void in the End. Blood Level 50.",
+     "see": [
+      "stage_4",
+      "crimson_gate",
+      "nether_end"
+     ]
+    },
+    {
+     "id": "seraph",
+     "icon": "seraph_feather",
+     "title": "The Hollow Seraph",
+     "summary": "Rite of Ascension at the Seraph Gate. Blood Level 90: the last boss.",
+     "see": [
+      "stage_6",
+      "kings",
+      "boss_rules"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bestiary_ow",
+   "icon": "blood_vial",
+   "title": "Bestiary: Overworld",
+   "summary": "Creatures that stalk the Overworld.",
+   "pages": [
+    {
+     "id": "bestiary_overview",
+     "icon": "ectoplasm",
+     "title": "Bestiary: The Overworld",
+     "summary": "The creatures that stalk the surface, with habitat, tricks and drops.",
+     "see": [
+      "bestiary_limiar_overview",
+      "bestiary_gehena_overview",
+      "survival_basics"
+     ]
+    },
+    {
+     "id": "fiend_feral_vampire",
+     "icon": "blood_vial",
+     "title": "Feral Vampire",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_wild_werewolf",
+     "icon": "blood_vial",
+     "title": "Wild Werewolf",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_ghoul",
+     "icon": "blood_vial",
+     "title": "Ghoul",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_vampire_bat",
+     "icon": "blood_vial",
+     "title": "Vampire Bat",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_zealot_hunter",
+     "icon": "blood_vial",
+     "title": "Zealot Hunter",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_wendigo",
+     "icon": "blood_vial",
+     "title": "Wendigo",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_wailing_spirit",
+     "icon": "blood_vial",
+     "title": "Wailing Spirit",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_plague_zombie",
+     "icon": "blood_vial",
+     "title": "Plague Zombie",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_bloated_corpse",
+     "icon": "blood_vial",
+     "title": "Bloated Corpse",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_grave_knight",
+     "icon": "blood_vial",
+     "title": "Grave Knight",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_crypt_archer",
+     "icon": "blood_vial",
+     "title": "Crypt Archer",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_feral_scout",
+     "icon": "blood_vial",
+     "title": "Feral Scout",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_feral_brute",
+     "icon": "blood_vial",
+     "title": "Feral Brute",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_vampire_matriarch",
+     "icon": "blood_vial",
+     "title": "Vampire Matriarch",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_young_werewolf",
+     "icon": "blood_vial",
+     "title": "Young Werewolf",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_scarred_werewolf",
+     "icon": "blood_vial",
+     "title": "Scarred Werewolf",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_packlord_werewolf",
+     "icon": "blood_vial",
+     "title": "Packlord",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_gravedigger",
+     "icon": "blood_vial",
+     "title": "Gravedigger",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_swamp_ghoul",
+     "icon": "blood_vial",
+     "title": "Swamp Ghoul",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_plague_doctor",
+     "icon": "blood_vial",
+     "title": "Plague Doctor",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_plague_hulk",
+     "icon": "blood_vial",
+     "title": "Plague Hulk",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_zealot_marksman",
+     "icon": "blood_vial",
+     "title": "Zealot Marksman",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_zealot_pyrebearer",
+     "icon": "blood_vial",
+     "title": "Zealot Pyre-Bearer",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_crypt_arbalist",
+     "icon": "blood_vial",
+     "title": "Crypt Arbalist",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_pyre_archer",
+     "icon": "blood_vial",
+     "title": "Pyre Archer",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_grave_champion",
+     "icon": "blood_vial",
+     "title": "Grave Champion",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_grave_herald",
+     "icon": "blood_vial",
+     "title": "Grave Herald",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    }
+   ]
+  },
+  {
+   "id": "bestiary_limiar",
+   "icon": "spirit_pearl",
+   "title": "Bestiary: Threshold",
+   "summary": "Spirits that live only in the Threshold.",
+   "pages": [
+    {
+     "id": "bestiary_limiar_overview",
+     "icon": "spirit_quartz",
+     "title": "Bestiary: The Threshold",
+     "summary": "Spirits that live only in the mirror world.",
+     "see": [
+      "limiar_world",
+      "limiar_biomes",
+      "bestiary_overview"
+     ]
+    },
+    {
+     "id": "fiend_mirror_double",
+     "icon": "blood_vial",
+     "title": "Mirror Double",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_ferryman",
+     "icon": "blood_vial",
+     "title": "Ferryman Wraith",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_mist_weaver",
+     "icon": "blood_vial",
+     "title": "Mist Weaver",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_lantern_moth",
+     "icon": "blood_vial",
+     "title": "Lantern Moth",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    },
+    {
+     "id": "fiend_silver_stag",
+     "icon": "blood_vial",
+     "title": "Silver Stag",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops."
+    }
+   ]
+  },
+  {
+   "id": "bestiary_gehena",
+   "icon": "gehenite_ingot",
+   "title": "Bestiary: Gehena",
+   "summary": "The native horrors of Gehena.",
+   "pages": [
+    {
+     "id": "bestiary_gehena_overview",
+     "icon": "gehenite_ingot",
+     "title": "Bestiary: Gehena",
+     "summary": "The native horrors of Gehena, grouped by biome tier.",
+     "see": [
+      "gehena_world",
+      "gehena_biomes",
+      "bestiary_overview"
+     ]
+    },
+    {
+     "id": "fiend_thorn_stalker",
+     "icon": "blood_vial",
+     "title": "Thorn Stalker",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_mourner",
+     "icon": "blood_vial",
+     "title": "Mourner",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_blood_leech",
+     "icon": "blood_vial",
+     "title": "Blood Leech",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_ivory_ghoul",
+     "icon": "blood_vial",
+     "title": "Ivory Ghoul",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_glass_wraith",
+     "icon": "blood_vial",
+     "title": "Glass Wraith",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_cinder_imp",
+     "icon": "blood_vial",
+     "title": "Cinder Imp",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_spire_gargoyle",
+     "icon": "blood_vial",
+     "title": "Spire Gargoyle",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_frost_wight",
+     "icon": "blood_vial",
+     "title": "Frost Wight",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_ash_revenant",
+     "icon": "blood_vial",
+     "title": "Ash Revenant",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_dune_flagellant",
+     "icon": "blood_vial",
+     "title": "Dune Flagellant",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_briar_hound",
+     "icon": "blood_vial",
+     "title": "Briar Hound",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_rose_widow",
+     "icon": "blood_vial",
+     "title": "Rose Widow",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_willow_wretch",
+     "icon": "blood_vial",
+     "title": "Willow Wretch",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_tear_moth",
+     "icon": "blood_vial",
+     "title": "Tear Moth",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_drowned_sailor",
+     "icon": "blood_vial",
+     "title": "Drowned Sailor",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_gore_manta",
+     "icon": "blood_vial",
+     "title": "Gore Manta",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_ossuary_brute",
+     "icon": "blood_vial",
+     "title": "Ossuary Brute",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_bone_chorister",
+     "icon": "blood_vial",
+     "title": "Bone Chorister",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_shard_dancer",
+     "icon": "blood_vial",
+     "title": "Shard Dancer",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_glass_heron",
+     "icon": "blood_vial",
+     "title": "Glass Heron",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_ember_toad",
+     "icon": "blood_vial",
+     "title": "Ember Toad",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_fen_wisp",
+     "icon": "blood_vial",
+     "title": "Fen Wisp",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_obsidian_sentinel",
+     "icon": "blood_vial",
+     "title": "Obsidian Sentinel",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_spire_harpy",
+     "icon": "blood_vial",
+     "title": "Spire Harpy",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_rime_wraith",
+     "icon": "blood_vial",
+     "title": "Rime Wraith",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_winter_hound",
+     "icon": "blood_vial",
+     "title": "Winter Hound",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_ice_ghoul",
+     "icon": "blood_vial",
+     "title": "Ice Ghoul",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_frozen_knight",
+     "icon": "blood_vial",
+     "title": "Frozen Knight",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_salt_husk",
+     "icon": "blood_vial",
+     "title": "Salt Husk",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_crystal_scorpion",
+     "icon": "blood_vial",
+     "title": "Crystal Scorpion",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_dune_scarab",
+     "icon": "blood_vial",
+     "title": "Dune Scarab",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_censer_monk",
+     "icon": "blood_vial",
+     "title": "Censer Monk",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_charnel_crow",
+     "icon": "blood_vial",
+     "title": "Charnel Crow",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_pit_butcher",
+     "icon": "blood_vial",
+     "title": "Pit Butcher",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_gore_crawler",
+     "icon": "blood_vial",
+     "title": "Gore Crawler",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_sinew_flayer",
+     "icon": "blood_vial",
+     "title": "Sinew Flayer",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_vein_spinner",
+     "icon": "blood_vial",
+     "title": "Vein Spinner",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_clot_golem",
+     "icon": "blood_vial",
+     "title": "Clot Golem",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_lantern_angler",
+     "icon": "blood_vial",
+     "title": "Lantern Angler",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    },
+    {
+     "id": "fiend_echo_wretch",
+     "icon": "blood_vial",
+     "title": "Echo Wretch",
+     "summary": "Where it lives, what it does, how hard it hits and what it drops.",
+     "unlock": 40
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "icon": "chandelier",
+   "title": "Building and Decor",
+   "summary": "Furniture, lamps, stained glass and coffins.",
+   "pages": [
+    {
+     "id": "building_overview",
+     "icon": "vesper_brick_stairs",
+     "title": "Building and Decoration",
+     "summary": "Every faction has its own architecture kit. Build a home that looks like a house of the night.",
+     "see": [
+      "stained_glass",
+      "furniture",
+      "lighting",
+      "coffins"
+     ]
+    },
+    {
+     "id": "stained_glass",
+     "icon": "vesper_stained_glass_pane",
+     "title": "Stained Glass",
+     "summary": "Windows and scenes. Craft the glass, then the panes, and lay them in a flat rectangle.",
+     "see": [
+      "building_overview",
+      "furniture"
+     ]
+    },
+    {
+     "id": "furniture",
+     "icon": "vesper_armchair",
+     "title": "Furniture",
+     "summary": "Pews, desks, bookcases, beds, rugs and more, in the style of each faction.",
+     "see": [
+      "building_overview",
+      "lighting"
+     ]
+    },
+    {
+     "id": "lighting",
+     "icon": "vesper_street_lamp",
+     "title": "Lamps, Braziers and Banners",
+     "summary": "Light and heraldry for each house.",
+     "see": [
+      "building_overview",
+      "stained_glass"
+     ]
+    },
+    {
+     "id": "coffins",
+     "icon": "coffin",
+     "title": "Coffins and Skipping the Day",
+     "summary": "A vampire sleeps by day. The coffin sets your return point and skips the day to dusk.",
+     "see": [
+      "pact_vampire",
+      "building_overview",
+      "veil_exposure"
+     ]
+    },
+    {
+     "id": "estate_blocks",
+     "icon": "warding_lantern",
+     "title": "Estate Blocks",
+     "summary": "The Warding Lantern, the Howl Stone and the Bounty Board.",
+     "see": [
+      "estate",
+      "npc_contracts",
+      "building_overview"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "farming",
+   "icon": "bloodrose_petal",
+   "title": "Farming and Plants",
+   "summary": "Crops, flowers and brewing plants of the night.",
+   "pages": [
+    {
+     "id": "farming_overview",
+     "icon": "bloodrose_seeds",
+     "title": "Farming Overview",
+     "summary": "Where seeds come from, where each plant grows and what you make of them.",
+     "see": [
+      "crops_herbs",
+      "bloodrose",
+      "alchemy_overview"
+     ]
+    },
+    {
+     "id": "crops_herbs",
+     "icon": "wolfsbane",
+     "title": "The Five Herbs",
+     "summary": "Garlic, wolfsbane, nightshade, mandrake and moonpetal.",
+     "see": [
+      "farming_overview",
+      "alchemy_overview"
+     ]
+    },
+    {
+     "id": "bloodrose",
+     "icon": "bloodrose_petal",
+     "title": "The Bloodrose",
+     "summary": "A flower that refuses the sun. Petals feed the rites, vials and many recipes.",
+     "see": [
+      "farming_overview",
+      "estate",
+      "blood_energy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reference",
+   "icon": "codex_frost",
+   "title": "Commands, Controls and FAQ",
+   "summary": "Keys, commands, settings and answers to common questions.",
+   "pages": [
+    {
+     "id": "commands_config",
+     "icon": "codex_vesper",
+     "title": "Commands and Configuration",
+     "summary": "Every /noctis command and the three settings in noctis-common.toml.",
+     "see": [
+      "controls",
+      "faq",
+      "atlas_books"
+     ]
+    },
+    {
+     "id": "glossary",
+     "icon": "calice",
+     "title": "Glossary",
+     "summary": "The words of Noctis in one list.",
+     "see": [
+      "welcome",
+      "faq"
+     ]
+    },
+    {
+     "id": "faq",
+     "icon": "blank_rune",
+     "title": "Questions and Answers",
+     "summary": "The things players ask most, with the page that explains each.",
+     "see": [
+      "glossary",
+      "commands_config",
+      "journey"
+     ]
+    }
+   ]
+  }
+ ],
+ "milestones": {
+  "atlas": {
+   "label": "Open the Noctis Atlas",
+   "hint": "You start with one. Right-click it or press H."
+  },
+  "pact": {
+   "label": "Bind a pact",
+   "hint": "Craft a Crimson Chalice, a Moon Fang or a Dawn Medallion and use it."
+  },
+  "oath": {
+   "label": "Swear a bloodline oath",
+   "hint": "Walk the Hall of Oaths and use an altar, or craft and use an Oath."
+  },
+  "seal": {
+   "label": "Take a Seal (Blood Level 2)",
+   "hint": "Use the Atlas on the pattern at the Threshold chapel or stone circle."
+  },
+  "rite": {
+   "label": "Perform a rite at a Pact Altar",
+   "hint": "Drop the offerings, light the candles and use the Atlas on the altar."
+  },
+  "form": {
+   "label": "Transform for the first time",
+   "hint": "Press V with 30 energy."
+  },
+  "signature": {
+   "label": "Use your bloodline signature art",
+   "hint": "Equip it in the Art Library (L) and cast it from the wheel."
+  },
+  "trial": {
+   "label": "Win a Trial (Blood Level 6)",
+   "hint": "Trial rites call the Gorged One, Fenrath or Kael."
+  },
+  "stage2": {
+   "label": "Reach Stage II (Blood Level 8)",
+   "hint": "Needs Blood Level 8 and one Trial victory."
+  },
+  "elder": {
+   "label": "Defeat an Elder (Blood Level 18)",
+   "hint": "Challenge rites call Maren, Hrodulf or Aldric."
+  },
+  "sovereigns": {
+   "label": "Defeat the three Sovereigns (Blood Level 28)",
+   "hint": "Use an Eye of Ender on a Pact Altar in the Threshold with a clan mineral in your offhand."
+  },
+  "stage3": {
+   "label": "Reach Stage III",
+   "hint": "Needs Blood Level 28 and all three Sovereigns."
+  },
+  "vharn": {
+   "label": "Attune the key in the Nether (Vharn)",
+   "hint": "Defeat Vharn with the Rite of Cinders, then use the Pilgrim Key with the Cinder Heart in your offhand."
+  },
+  "nyx": {
+   "label": "Attune the key in the End (Nyx)",
+   "hint": "Defeat Nyx with the Rite of the Void, then use the key with the Void Eye in your offhand."
+  },
+  "gehena": {
+   "label": "Cross the Crimson Gate (Blood Level 55)",
+   "hint": "Light a Profane Obsidian frame with the attuned key."
+  },
+  "kings": {
+   "label": "Defeat the three Kings of Gehena (Blood Level 70)",
+   "hint": "Offer an Eye of Ender at a Pact Altar in Gehena with the local gem in your offhand."
+  },
+  "seraph": {
+   "label": "Defeat the Hollow Seraph (Blood Level 90)",
+   "hint": "Perform the Rite of Ascension in Gehena."
+  },
+  "feed": {
+   "label": "Feed on a creature",
+   "hint": "Vampires: sneak and use an animal or villager with an empty hand."
+  },
+  "coffin": {
+   "label": "Sleep in a coffin",
+   "hint": "Place a coffin and use it to sleep through the day."
+  },
+  "rune": {
+   "label": "Carve a rune",
+   "hint": "Craft a Blank Rune and socket one into gear."
+  },
+  "alchemy": {
+   "label": "Brew at an alchemy station",
+   "hint": "Try the Blood Press, the cauldron or the bench."
+  },
+  "contract": {
+   "label": "Complete a contract",
+   "hint": "Talk to a faction noble and take a contract."
+  },
+  "bounty": {
+   "label": "Claim a bounty",
+   "hint": "Defeat a bounty hunter or a marked target."
+  },
+  "thrall": {
+   "label": "Bind a Thrall",
+   "hint": "Vampires: the Rite of Binding on a villager."
+  },
+  "anvil": {
+   "label": "Upgrade gear at the smithing table",
+   "hint": "Use an upgrade template, a piece and its material."
+  },
+  "amulet": {
+   "label": "Wear an amulet",
+   "hint": "Equip a charm in a curio slot."
+  },
+  "keystone": {
+   "label": "Learn a keystone in the Blood Web",
+   "hint": "Reach the outer ring of a spoke in the Web (J)."
+  }
+ }
+}

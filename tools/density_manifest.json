@@ -1,0 +1,1142 @@
+{
+"alchemists_bench_copper": {
+"base": "b993d423fbdc3052c655b049c269877710c3545b",
+"out": "ef7e275455933b3510435b77a4a924c65dc7e370"
+},
+"alchemists_bench_side": {
+"base": "d438347b6a59801220983ba97b3f8d95ae6a4dd8",
+"out": "02588820032a6c921fa2be196af1ca316c0ff81a"
+},
+"alchemists_bench_stone": {
+"base": "fa0c174121d8ab3f5cb9b3e9865ae8c521283ae1",
+"out": "4398c9102053d8c9ba15e32003370d7506a13349"
+},
+"alchemists_bench_top": {
+"base": "9c140b79f6afed3847f005938035dbe1ded927be",
+"out": "cdde073d99c278e953dc74d2d2763f39fa3d9519"
+},
+"arcanum_court_inlay": {
+"base": "9b634bf0b00ec4a26c3f57df20e65d197db23b60",
+"out": "fc52d0cd4b8fd33d31f997f8cf4f59886d3ae95f"
+},
+"arcanum_court_metal": {
+"base": "6909293c62dbd7b6b52a6b882aca2bb423e45e95",
+"out": "6909293c62dbd7b6b52a6b882aca2bb423e45e95"
+},
+"bat_gargoyle_face": {
+"base": "58eb58d8ed4f1c598ced78909bfc6cc71834edd0",
+"out": "7f47ad4d6be4c57e55a4b44739694f48955011d8"
+},
+"bjorn_court_inlay": {
+"base": "32522f25fe6a1a474af9a2f8a243d1c5ac91fa59",
+"out": "32522f25fe6a1a474af9a2f8a243d1c5ac91fa59"
+},
+"bjorn_court_metal": {
+"base": "8b17f5f989e79b2543d69746e3c5d7f27f856734",
+"out": "09d3070b4365450907bb37e7c6c87ad91d499b27"
+},
+"bjorn_court_wood": {
+"base": "6f5b83ef1c8c1d3a3c8a499f8e986d0485b33da5",
+"out": "6f5b83ef1c8c1d3a3c8a499f8e986d0485b33da5"
+},
+"bjorn_hall_silk": {
+"base": "4195e6e033f8f85dadce8f7f55acd4dfae22d3f3",
+"out": "4a13685aeb1536db8d0b36a6c8d0a0d8cef1dab7"
+},
+"bjorn_hall_wood": {
+"base": "19f92cd95f1007c0388aba5372090c0b462ed59f",
+"out": "27bec85a12a2915a21ce5e7a4cd52056e4d86b74"
+},
+"blood_basin_bottom": {
+"base": "dd61d8d9225f40f42f57ed2eafaa8f11566d248e",
+"out": "c968a43cd377c2253c71747b9482f1ef5ddd71d3"
+},
+"blood_basin_inner": {
+"base": "9d97f71e200ee55a6e1e3e86d8d70be7129e2b9c",
+"out": "13ce5e1c7f5e59fc6c1a8dcecb6a7b8dba34b3a5"
+},
+"blood_basin_side": {
+"base": "05dab548a2d24e4d8fb6e9157b9ec77660db1bc6",
+"out": "05dab548a2d24e4d8fb6e9157b9ec77660db1bc6"
+},
+"blood_basin_top": {
+"base": "76d3fe06b1bc15bf09c36a21a1039f5daca77f39",
+"out": "a36ad0d561f08c44baa8a1902c771b1d1777c3b4"
+},
+"blood_brazier_iron": {
+"base": "f5ff886f11af26ae588fcf2dddf5b882922671c5",
+"out": "9eb067fcf9fcd11e39ece466fb38c01c909dadbe"
+},
+"blood_cauldron_inner": {
+"base": "d7b6a708d0f23a0fb74419512356b36de897e5b0",
+"out": "a68469bf26eb434d1b486721d301052ba3263908"
+},
+"blood_cauldron_side": {
+"base": "d137bc38aea8b2b6f49d4727a6c4ec22d473914e",
+"out": "4a9dc04227d9c6d78200c5faf237cfe70aa9a4d1"
+},
+"blood_press": {
+"base": "8f4bab606012e4356a79aee4eda1482914465bf0",
+"out": "7dfca1624e70647b1e63be93b7c7a9e8ded4bff6"
+},
+"bloodmaw_court_inlay": {
+"base": "0dc35b2e0ff37420e56627fd884908a04a5614a9",
+"out": "d4710d02cdd43a866b38fac8ce3bd5618d23dd1b"
+},
+"bloodmaw_court_metal": {
+"base": "b41472483255a5940e882ee402c13d993d1bfcdb",
+"out": "b41472483255a5940e882ee402c13d993d1bfcdb"
+},
+"bloodstone_block": {
+"base": "c374d8aa63291ea551beb69d9183c6ac3655d619",
+"out": "875506631ce4631888af945a19320041b906bd2b"
+},
+"bone_totem_pole": {
+"base": "cc58ae610dfaf1c290f5e2c0e76b7464610c102a",
+"out": "832d47342fb86017949aa8a7663c7c9f65f7df33"
+},
+"bonewood_door_bottom": {
+"base": "d6bc21f3cff27750ef3bccf33b62240270722705",
+"out": "f16b29009d493b3e3f40fea6e12fb3ad1b69148e"
+},
+"bonewood_door_top": {
+"base": "d3fabae642cf82fb92e833444d5cb1650d4b7f7a",
+"out": "da44ba9a2994e0137dc92fe100155896b4ceacd6"
+},
+"bonewood_leaves": {
+"base": "cb8fa46cdf6c7c80e419b7359d2a7352fe102b69",
+"out": "cb8fa46cdf6c7c80e419b7359d2a7352fe102b69"
+},
+"bonewood_planks": {
+"base": "ea66859e8adbf27fd7ac911bf35fa483b7ba9603",
+"out": "c2dd53115cf344eb2c0a91ac52d18ee61c2d5eb5"
+},
+"bonewood_trapdoor": {
+"base": "20fa3ffdd33292d727c257ab1e71e3c56832c3ff",
+"out": "35ecf7fea7762aa430381d05e6c9b75aca707028"
+},
+"bounty_board": {
+"base": "cf821ce10a85ee30162d29d4b65500efc0717479",
+"out": "480cf08710df61de0bc3e91ae26d02f10151b818"
+},
+"bounty_board_top": {
+"base": "2345b5e1c274cd15a12e52df4aae250c33baf8d8",
+"out": "e516abaf753eb6beaf022da38b5bf7e4d33415a3"
+},
+"chapel_pew_end": {
+"base": "71fac0084a2e4dd9283e6106fbfbaa6bfcd67f74",
+"out": "2c9637c7bf387b18b99935f352209a75792a142d"
+},
+"cinderwood_door_bottom": {
+"base": "ee5f11067affe615568a6364996c0435ef8fdc2b",
+"out": "b76b7a708d3cdf12438b681d77605f5a54ab139d"
+},
+"cinderwood_door_top": {
+"base": "85bc9cb5930ac563d1762e4d206eb25b7e30220b",
+"out": "aad9a3e95144dd78d86e1ce0bdb563852e5df277"
+},
+"cinderwood_leaves": {
+"base": "066033d0891e7cd990a49ec58c69a07cb7a72619",
+"out": "066033d0891e7cd990a49ec58c69a07cb7a72619"
+},
+"cinderwood_trapdoor": {
+"base": "890028d8ff804b016a2d84131a9e388233c86d70",
+"out": "341dc84eead0b56f24263c524991fd4bdb2a99da"
+},
+"coffin_bottom": {
+"base": "ca3434d5ee8679bf22ba49a026cddd378737107d",
+"out": "c0a1707cc31d301c95e4754ca488dd1522d7be95"
+},
+"coffin_draugr_door_hi": {
+"base": "6939adf55e5ca0d9e311a096ea1042a4b89d7ec7",
+"out": "6939adf55e5ca0d9e311a096ea1042a4b89d7ec7"
+},
+"coffin_draugr_door_lo": {
+"base": "9718bf7281afd0619406bef6c6bcdd1c73a586e5",
+"out": "25d156c3ba8273ea1db06e2adaf2e8222ed23d05"
+},
+"coffin_draugr_lidf": {
+"base": "cd238a097567b7ff48ed577f40215ea4e3dd55e1",
+"out": "e18887590063a5773df114f91cc48b0b5d8169be"
+},
+"coffin_draugr_lidh": {
+"base": "658367a9b0a838f8319c8794892cb419b2ef66fb",
+"out": "658367a9b0a838f8319c8794892cb419b2ef66fb"
+},
+"coffin_draugr_plank": {
+"base": "c2a3bbda4ba4752fabfa24497af1da3efa25ac8b",
+"out": "c2a3bbda4ba4752fabfa24497af1da3efa25ac8b"
+},
+"coffin_draugr_side": {
+"base": "397625d02fddbe77287c642f1e3bb7cd3b2acea4",
+"out": "397625d02fddbe77287c642f1e3bb7cd3b2acea4"
+},
+"coffin_draugr_trim": {
+"base": "6ec289cd84dca2b88522238c9b2feebd0759220a",
+"out": "454e76cae139f49343dabcf56cd3b4301d9161f5"
+},
+"coffin_end": {
+"base": "f7e611aa39061e6df9e74adb8541010257212f48",
+"out": "77ae0d2e7b01f345d1a24cc28c5f03e89aef246b"
+},
+"coffin_lilin_door_hi": {
+"base": "0c43ac9acd48113b2c26de1d50b1fbbbd7768d0e",
+"out": "2bb5c343d231f7bf3cb583a0f081b200e19c488e"
+},
+"coffin_lilin_door_lo": {
+"base": "4eba34afc349256fcacd25c1a8dc8ba8ddbcba3f",
+"out": "13bfd44f559637123d258dfd933ae42736534127"
+},
+"coffin_lilin_lidf": {
+"base": "46047e789c945f9913a05f9a7e6b956e22181a20",
+"out": "b61bfb1d6ae7f830af5449a582c4dd48854be8c1"
+},
+"coffin_lilin_lidh": {
+"base": "83ce751dd8376a10ec541da06c0db0451eede124",
+"out": "d2d96b1cf6fd851b1372156f7cb5e636af639ef1"
+},
+"coffin_lilin_plank": {
+"base": "c655a395641681424e39e9225dd280c38881a4ae",
+"out": "512de95a5a41796e3b26f01508fb7aa11885a705"
+},
+"coffin_lilin_side": {
+"base": "fd0da456ca4550118248a087dcf969c2df8b7065",
+"out": "4b436d537d960c0331c6ebc5738f0963f998d644"
+},
+"coffin_lilin_trim": {
+"base": "b9a2ac8b7c61a6e1b8bd14382272b0e077da463d",
+"out": "344d6285cbf25ae2d182b75e97c1b64c2485a6b6"
+},
+"coffin_pine_door_hi": {
+"base": "85f97f9f0e6cd37716742766633e2b13c5845592",
+"out": "163a343d38e22a94446e0d917d167482e176e405"
+},
+"coffin_pine_door_lo": {
+"base": "3bf542e2402cac476df33e21766668f7396bbffa",
+"out": "c12213aa4f5ca9511992839013a3d09556cfc651"
+},
+"coffin_pine_lidf": {
+"base": "f278c904e82c3b30ff1d8fb6ce0cdac71fc0f09a",
+"out": "300f06253233cdca55af4e78cb088d1784c6af48"
+},
+"coffin_pine_lidh": {
+"base": "3db29934861554abcf1433565fe21c339aa2b500",
+"out": "502aec0c31a05aa508172240b712ffde1c3616f1"
+},
+"coffin_pine_plank": {
+"base": "c5a3d9527312f9e55a8291200568e3cdfbe66838",
+"out": "adfb0972f80aa81a188b9ae50085166099681709"
+},
+"coffin_pine_side": {
+"base": "3253fb7453ec4718918f7d21fd33337c7db89cc0",
+"out": "25755b8d0aae54ed1bdad92d91983e96c820e0de"
+},
+"coffin_pine_trim": {
+"base": "f952024a40ede73ec4cec8cf554cbf662cc70890",
+"out": "0bf606580d4b0fea72826dda1af27456d00f8b7c"
+},
+"coffin_side": {
+"base": "990d91fa6b0d1287785c41cebbb616b7064f2d61",
+"out": "8b279d2117299fc647668eacb1af529a05ab44fa"
+},
+"coffin_strigoi_door_hi": {
+"base": "388f7454738e008a5547a16736355c16c59add74",
+"out": "388f7454738e008a5547a16736355c16c59add74"
+},
+"coffin_strigoi_door_lo": {
+"base": "0878c9ab68aa5cb4917103385ad16c31ca29c718",
+"out": "0878c9ab68aa5cb4917103385ad16c31ca29c718"
+},
+"coffin_strigoi_lidf": {
+"base": "114f6e5ad4133fdd84dedc38efd34dbcf0434db8",
+"out": "1c689f7557af3b3b5a854a5905b55dbb3ac448a0"
+},
+"coffin_strigoi_lidh": {
+"base": "3d73665cc0f20f3d1ba43219c052db79f3d12f61",
+"out": "3d73665cc0f20f3d1ba43219c052db79f3d12f61"
+},
+"coffin_strigoi_plank": {
+"base": "aa47b573b980727ee4670bfb77ad2b0a0c2620fe",
+"out": "aa47b573b980727ee4670bfb77ad2b0a0c2620fe"
+},
+"coffin_strigoi_side": {
+"base": "108f17112194d5990f580c6656fa769e3172bdf2",
+"out": "cf66afe0ca7669aebf7e675c2d848571f56c1600"
+},
+"coffin_strigoi_trim": {
+"base": "94012d9dfe364328c3ebd2c1f16d542e1dff0d79",
+"out": "0ddf20b9e3eb3ccc68fd99572f4556361c665185"
+},
+"coffin_top": {
+"base": "b4f436c16b2c7263560da14d9d31c53f57212243",
+"out": "42ac554fcbf633d83068fbebd7f0931db65dc4df"
+},
+"coffin_vesper_door_hi": {
+"base": "405313f880c97e03141c211fe43f4a33287b61a2",
+"out": "4b37054ceb358f01fbb2717978690635bda30504"
+},
+"coffin_vesper_door_lo": {
+"base": "b7a9b36f7bd74bb7ce34bdd2a4efec11f80b80cb",
+"out": "ae60aaed019ad91bf9d33195bd97a2ac5ef97ae6"
+},
+"coffin_vesper_lidf": {
+"base": "c7ff00cfb599e15a39f9ac0e3047ec1382f2f9b6",
+"out": "d22b375f0eef3439a7cf61534c0453abd7e6373c"
+},
+"coffin_vesper_lidh": {
+"base": "e20c29438da31aae9ee3ec4a2e6cbec9f3c186de",
+"out": "f1046f16bc309829ea00f5c15f8d08bff62316fd"
+},
+"coffin_vesper_plank": {
+"base": "cd77142a1d65a9ccf29c847913c7dc5edd5cfd48",
+"out": "93f137584ee6fa1a0f598ada085242d773c44d7d"
+},
+"coffin_vesper_side": {
+"base": "83cb42feabdf3403a74c115015da16003db54bcb",
+"out": "e7f78ee7be035c93322eb1394c6be0273b93e99c"
+},
+"coffin_vesper_trim": {
+"base": "3d31ba6d24d3ca4f1bb70106a71c590a1bd8b813",
+"out": "9446dc257772e7344f8f967aeca38b36e0ffcfd6"
+},
+"crucifix_boss": {
+"base": "4401b3ee1b76ee9ce07262b8b4569899e441eedc",
+"out": "e6f766e5a420f5c8ff4e19933e12defbac4c39a8"
+},
+"crypt_bone_frame": {
+"base": "54b6cdd27d220fe888a702606c24f12c98b4bbaf",
+"out": "54b6cdd27d220fe888a702606c24f12c98b4bbaf"
+},
+"crypt_bones": {
+"base": "d0a7f2eb0150f2a46892cfe76bdb937da6be7e84",
+"out": "54886fb2a1ae785f06805f5320e96f51b4323855"
+},
+"crypt_column": {
+"base": "1282b315583f60cf4d7357037118f788c4a4c937",
+"out": "42108260ca90cb107839c8ca68581ed2f0955b3f"
+},
+"crypt_effigy": {
+"base": "d905ee6c200cd599c468974f4620276f3dcdb722",
+"out": "d9056247079a7d1b9e7c64fce0c0ff344e1ce2f1"
+},
+"crypt_grotesque": {
+"base": "f65f0eaa4fbcc2d4ee77c3ffcdc12a56a8398a37",
+"out": "f2da96e066d8dca79d53ddaac88de411d98278c3"
+},
+"crypt_grotesque_face": {
+"base": "fce01cc044758ac1d1e3522872208704d6e7be2e",
+"out": "431c25ea7c6d93d61315b7b7213b1e2ce9e38246"
+},
+"crypt_iron": {
+"base": "9b4e63eb6ac09f7f53a7dbf8702e08d001da76f4",
+"out": "b2aeda45f00bac43a2b86dd28f68849b95691cb9"
+},
+"crypt_maiden_face": {
+"base": "158822a19b606f459599f4b773630b9e3168dc61",
+"out": "66b2949f270771ccc39ab75aeee4355fc65914b8"
+},
+"crypt_organ_case": {
+"base": "a31f2a31dadaf97857f63a1bbd77a5aaf9df0c6e",
+"out": "b37ff9718b45814abfb24011c38fa4288616779c"
+},
+"crypt_panel": {
+"base": "9527f1fe87e94bfa8c95e9861bec5dedc1441b0b",
+"out": "ffa6592c93ab5406af583cacf2c3c9a71a7daa8f"
+},
+"crypt_pipe": {
+"base": "f68aeffe7cb1239604830c5c4001260f54bd85a5",
+"out": "f68aeffe7cb1239604830c5c4001260f54bd85a5"
+},
+"crypt_rune_base": {
+"base": "7d84e5a7b2417b1fe266d0d09afb1b991dac6492",
+"out": "6e508c30b13ba12b2832f4ddb6871cfa2e47d681"
+},
+"crypt_spikes": {
+"base": "c5e1e1dc64e570091ad84717a0a885bd3ebbff9a",
+"out": "42cb4d58d4469423716b756a1add8f398fbd67f4"
+},
+"crypt_wood": {
+"base": "a5dca5f42ca0d448fac09a5b4fe49a07d5c3f532",
+"out": "02234deff39f08355ec50cb512a9d1b0ed2bd672"
+},
+"dawn_court_inlay": {
+"base": "3c669abe67e4b8e72143d08e52fd774c57495d9c",
+"out": "7da0cfcfde8a859838e1ec3178a8be02c58ca638"
+},
+"dawn_court_metal": {
+"base": "a5e0e524410ad5fb9bce2417a57a1df84752196e",
+"out": "a5e0e524410ad5fb9bce2417a57a1df84752196e"
+},
+"dawn_hall_silk": {
+"base": "a25f509d06303fd77afb502167cda6e3de087f7b",
+"out": "4f9b70c03963799c1fc5357a323f87c37493d028"
+},
+"dawn_hall_wood": {
+"base": "724ffa3087d9cc498fec1b11f60646a85ed3b0c3",
+"out": "2171c90d6596ea0283a09610a02876a170d9a3da"
+},
+"decor_antler": {
+"base": "0b6a53088240a443721fb0bd6f61d7a37fcac2fb",
+"out": "a75dba65f3cdef7ace2d6fc259f5b47d16f0ee92"
+},
+"decor_ash": {
+"base": "a50f35cfd82eef237e28be55d8dfa643b8f37fa0",
+"out": "a3935922e610e9f43cc1b8fa6f8b0169c3dc7224"
+},
+"decor_bark": {
+"base": "dea73ff88d945526f84804d55d29875cebabb944",
+"out": "b057ae0670a5ec75a2b6cd81c86def5a0335f829"
+},
+"decor_bone": {
+"base": "18d588994823ae3ed608c9c043fd32c110d91a60",
+"out": "7d8b64685fb003e11d6efa8942c0c7896d179a36"
+},
+"decor_brass": {
+"base": "42acd295785b44f4be2d8007f14f0eacea791b80",
+"out": "035d66f8842f3524014b8a885f6230fa00eb6e31"
+},
+"decor_bronze": {
+"base": "888aec7b44c322fa55354007921712e453063505",
+"out": "ae3a504b8bc2a629e39a669b1569ac417bf9b0ce"
+},
+"decor_chain": {
+"base": "2875492c86b28206b15f60d7844dfc0aa3105125",
+"out": "2875492c86b28206b15f60d7844dfc0aa3105125"
+},
+"decor_gloomstone": {
+"base": "ee1cb50b0316fce4cf795e4c6dc4962c987b9529",
+"out": "6227710751156a29e0fee7af327f46ffbef549e2"
+},
+"decor_gold": {
+"base": "68a2a7a21984566c4bc6d8121e4a074a5ee3fb1d",
+"out": "299cfe927a0a7393a74a1ba1bebeb82f3fb37f33"
+},
+"decor_granite": {
+"base": "f8817da50ca8bc3da9dd9d6708f93e8efed94ef5",
+"out": "a52287d62d0f365f7ecd0180077a1e427d72dfbc"
+},
+"decor_hide": {
+"base": "4610db77946f018964e23f878be04d7a8e9d302e",
+"out": "db2bfe727fe9475b1f59edc264833de9553e5f1d"
+},
+"decor_mahogany": {
+"base": "38fc5e57115bf48bff8ae7e76e9494664956cf32",
+"out": "9e101ccda73e34de3b9be07bf81ff88c5c134e93"
+},
+"decor_mahogany_boards": {
+"base": "98de2b386651843636034b214814c10b75400a29",
+"out": "98de2b386651843636034b214814c10b75400a29"
+},
+"decor_marble": {
+"base": "930796172eea978502c572b7c64f1add2ca019b8",
+"out": "81e55d0b3a6b43e690e04c721cda014fd924d31f"
+},
+"decor_oak": {
+"base": "aef33bdee15558c5f49c03e41602d35930194f4f",
+"out": "cad6036fab61214015a6f279bc608af71340e266"
+},
+"decor_oak_boards": {
+"base": "b90e2937a677b3824be14ad2686e4c59894f048e",
+"out": "b90e2937a677b3824be14ad2686e4c59894f048e"
+},
+"decor_silver": {
+"base": "3362b3e5bf52350b716088a14b70cacff635f3fe",
+"out": "a0b4a89ea59d6b5cb19de660b75fce65e6b1d316"
+},
+"decor_steel": {
+"base": "9f4d9de750acb461a1caecf7da89dd51c5d48567",
+"out": "2e9d6f98c40422c2f3d741e9d627f687457b27d3"
+},
+"decor_teal": {
+"base": "b77e44a0f9f277c3deb7b9e82800d9dbfdd77feb",
+"out": "e8465b5a4789672f0ef323d6f111ed9b0f3fda15"
+},
+"decor_velvet": {
+"base": "f7f9a223bf39a15fe2ed376ddb762328d5d75df2",
+"out": "7e7486b4a7295047ab231ebd29ffbdc77e2ae53e"
+},
+"decor_violet": {
+"base": "7f2566ba1e5dfc0724a0e1362b4ebe802c0d2473",
+"out": "12421f3e196ebbe4fbdded3395972dfe154da84d"
+},
+"decor_wax": {
+"base": "bfca59845ad18297e653d7692c98be4b2d859e17",
+"out": "3d38bc468476dc523d2b42cd9ade7488de447d8b"
+},
+"dining_table_top": {
+"base": "6ab475e14c9144cbd260249fe4143dcd1f186af5",
+"out": "12a45e3a22b615f8e00f98a1225db0f5ed42f3d1"
+},
+"draugr_court_inlay": {
+"base": "5ece15863088e5f9a333508294478d4c50f5bea4",
+"out": "d21157da5af69ba37548b53a0ddb0da8cc3aa86f"
+},
+"draugr_court_metal": {
+"base": "17d4c178329baab0cade6a97786579b0c9c2ca5f",
+"out": "17d4c178329baab0cade6a97786579b0c9c2ca5f"
+},
+"druids_cauldron_inner": {
+"base": "afad5df6d64956faa9f17b1d871552dc9c99d0a8",
+"out": "db878dfe1c5ce28e098b018162340d94071fe832"
+},
+"druids_cauldron_root": {
+"base": "8fd4da94954088ca4f4848c71a88da7505e6a74f",
+"out": "71d5fcfb9eacf44c78f9c495b8c25ac9ade5387b"
+},
+"druids_cauldron_side": {
+"base": "12c70247a6d49bbf56d536053c46f7b343c88cc4",
+"out": "6afc13af85815e2544dd2d1e96aa532db21d1b5a"
+},
+"druids_cauldron_top": {
+"base": "0214a9b83032f2d6d67a6ed14fb41d3847855a2b",
+"out": "a18a952d0b35da0bae0ee96a46f67ba73619c057"
+},
+"dunecypress_door_bottom": {
+"base": "9e8c2ebeaede9b3cc36e3590be8a64ddf5478d61",
+"out": "ab52a1d9d17e28df8ffa3b89bee627649cb19fb9"
+},
+"dunecypress_door_top": {
+"base": "035351744c3399f1b53b1bf4b4d9865bea9dcfa5",
+"out": "035351744c3399f1b53b1bf4b4d9865bea9dcfa5"
+},
+"dunecypress_leaves": {
+"base": "4f4da9dbf6c5fd90d6a27ef1bdfef4a157f5ca11",
+"out": "4f4da9dbf6c5fd90d6a27ef1bdfef4a157f5ca11"
+},
+"dunecypress_planks": {
+"base": "d32a8fb9d7cd28767ddc8c81438ab3661b31f088",
+"out": "62c30b5fa437edbe8e29d72c4af74ef3a2bbd684"
+},
+"dunecypress_trapdoor": {
+"base": "b0998c5e54e22025d5772a2582bd0b935f17c766",
+"out": "4314d65636515268069930118d57fcd6a0798585"
+},
+"dunesandstone": {
+"base": "0597515928b463c113f72c01ba2b5c98ba79f41a",
+"out": "0597515928b463c113f72c01ba2b5c98ba79f41a"
+},
+"ember_coal_block": {
+"base": "189a448ca087afd94ae033bfe09bd1ddf69ee12b",
+"out": "ad5ef4dfc71b2ff55ff621de9b1dd499f8c99f97"
+},
+"ember_gravel": {
+"base": "c7956d1252a26488953687da33ada240a2eb9ed9",
+"out": "15c491461c0c1d6bb6c74592350a64a21d758da5"
+},
+"frost_court_inlay": {
+"base": "7db2252848f083bb26db40d31100797b1ae49338",
+"out": "96c9ec7c5d4989ba838e088d4e55d82b40747b0c"
+},
+"frost_court_metal": {
+"base": "f22440c3a89b81d21ed8510674294f08c3427d21",
+"out": "f22440c3a89b81d21ed8510674294f08c3427d21"
+},
+"frost_hall_silk": {
+"base": "968f4a825c8d1f464cc5fefd26d5d4f183af3ae9",
+"out": "4cd7a83ab4e81b47506c0be7ee8e3612e3a686af"
+},
+"frost_hall_wood": {
+"base": "5c90f985eaf8bd30c04ecfad2054fc75d1edb57e",
+"out": "d7289f154a7a69e21d71467a7d5c612fc316c5fb"
+},
+"frostpine_door_bottom": {
+"base": "d68fd614795fa2de52f2e25a38120346b3b487f1",
+"out": "52050f45597b696ca13fd671e52eef99e6a61a68"
+},
+"frostpine_door_top": {
+"base": "340d1a7bce8b6504859b0c60bccbeddc9d5b1e2d",
+"out": "512a8ba9f20d0de33a8ba1c47b7c6a490d46c173"
+},
+"frostpine_leaves": {
+"base": "e8d44e1ac9ce35fbb61af5d73eeb542faf037caa",
+"out": "af1c341b5196629cc657de72ca78a72882a3fbba"
+},
+"frostpine_planks": {
+"base": "ad2a625649a782dfb0b5bb9867c5532ea05807c4",
+"out": "008d732010d9a309ea9bbc1720ea65c8e1e4498b"
+},
+"frostpine_trapdoor": {
+"base": "e255bb13171344d9c0732ed1368147461342589f",
+"out": "e255bb13171344d9c0732ed1368147461342589f"
+},
+"fur_block": {
+"base": "0f1478f37fc4cf0aa00cf2a70e026ac89c890bde",
+"out": "0f1478f37fc4cf0aa00cf2a70e026ac89c890bde"
+},
+"garnet_leaves": {
+"base": "95415bc733870b1e9267868d6a3128a2f2a7664e",
+"out": "5e7b7e0e32225791b224439210c9d4d28ea1d3b3"
+},
+"gehenite_block": {
+"base": "3df99252946a8f7115b6c8db4aa51d6215b78a49",
+"out": "b2648a2539ced6c36a8ca65033e377f91120fa8b"
+},
+"gilded_nightstone": {
+"base": "17ff795d55839b40cdb37372c7860efc44badc07",
+"out": "7efd57df9cb5a795e4f49b34aefbf1e8cf6a1fbe"
+},
+"gilded_trim": {
+"base": "b6ffd3d93831466a6bd8eb61558e7e70dc9fc098",
+"out": "be8a29669ecd1e2c8849fb0681e6445f4e070afb"
+},
+"glasswillow_door_bottom": {
+"base": "a0d886e38ac4f4d696d6cc93943eef336d735705",
+"out": "424677b8ef12039011ba6dc21fb0c5ebe49e29ac"
+},
+"glasswillow_door_top": {
+"base": "22399d183aa7518eb2dca063d8c5a84c0468259a",
+"out": "7fbe2239d3ba056492276d58e6ac3cb7caf6be74"
+},
+"glasswillow_planks": {
+"base": "5b0fd77cc5aac02fd6de243be3043d127e04face",
+"out": "9626a80ff4cb537aaff6f2d8781c1364b3000474"
+},
+"glasswillow_trapdoor": {
+"base": "b569d67a27d95b4c3ecad793a96fc785e803fef4",
+"out": "b569d67a27d95b4c3ecad793a96fc785e803fef4"
+},
+"gore_blood": {
+"base": "c65dd9e3afff0812457d0ed98aec5f11c6b093f3",
+"out": "9eb7eea3e755ca5e9671b3759ab67042c6b8d590"
+},
+"gore_bloodfire_coals": {
+"base": "9d321654f5b42d1be0003a04dee376124199b3c9",
+"out": "9d321654f5b42d1be0003a04dee376124199b3c9"
+},
+"gore_bloodfire_metal": {
+"base": "7cae531ced9c5bcd49805a9339b08d1a3c83eb63",
+"out": "2785c6501aa1656f4122d67fc305ebd3c6b4b633"
+},
+"gore_bone": {
+"base": "a14a092117c637c476a22c4964b67dfa43bc2390",
+"out": "ab72a0c27b40636c1816439ad0b166525c7502c1"
+},
+"gore_bone_charred": {
+"base": "52519fac2a5f73b831f71a502408c5e9046f7842",
+"out": "e202ea8a96fd86fa1c91387ea891bcbdbe8040f8"
+},
+"gore_flesh": {
+"base": "e770e567b92452e79c2544280f065e681cb42e82",
+"out": "55d87cb98fa39b70b88e30d6ba2ee36340163f76"
+},
+"gore_hunter_metal": {
+"base": "f7fa65727bed8944e4a9a08597f5659b6c940c7d",
+"out": "aeee6b0a613cc1a8f0e03d903389c497d7fd863c"
+},
+"gore_iron": {
+"base": "33f9256bc8fa27efc51b860077e2f25fb9583282",
+"out": "c9cbdef4b85cb2f10bdeb11d476b0ab462828b2d"
+},
+"gore_moonfire_coals": {
+"base": "abe6666f4cbaf6d9d74268423d11b2b519572e18",
+"out": "abe6666f4cbaf6d9d74268423d11b2b519572e18"
+},
+"gore_moonfire_metal": {
+"base": "9905a2897d4cb62ea0b118b89656b972c614f23a",
+"out": "f943f368ee8cd8f96cc0073e1a71ac27ec0aa3bc"
+},
+"gore_stake": {
+"base": "80be5f867b58937b8b3c3a7545407a5d5e747586",
+"out": "99a1482160de1e2fc43c65b07f05615736e1d3e8"
+},
+"gore_stake_charred": {
+"base": "094e39941fd3623362d115aa0c408557c05eb868",
+"out": "c0b9cbe4335a159c1d7015ff263226c921df2c3e"
+},
+"gore_wax": {
+"base": "c2f98a7cc5af34aa5fcb2b1b1f5c323077b20297",
+"out": "4208d5b1c8d618e9d556042bf33c886c076dedc3"
+},
+"gore_whittled": {
+"base": "c8f1f14dce761396490947493f62698924e6f2c1",
+"out": "8f771469cc469ac60765b069b6d158cff6b39d68"
+},
+"gore_whittled_bloody": {
+"base": "ee1552d25cd44a4df1bbaf9f0a40753d7dc46e35",
+"out": "ee1552d25cd44a4df1bbaf9f0a40753d7dc46e35"
+},
+"gunwarden_court_inlay": {
+"base": "3da93374b36836a6f6257b5bcc13d031d9181372",
+"out": "e6f743272394581114c5093d1fe2e474fca144a0"
+},
+"gunwarden_court_metal": {
+"base": "e157ebf7606ff2207fb51eb911ae9d6cf3f07aa9",
+"out": "e157ebf7606ff2207fb51eb911ae9d6cf3f07aa9"
+},
+"hemomancy_blood": {
+"base": "33579d927e8d704c8fca4328cb2e5d5a71a6a7e6",
+"out": "889c396e8e9489f549b884fc40a34c0a820f306b"
+},
+"hemomancy_gold": {
+"base": "9e67618fe7dbeb7716d74dee3773467f8494c440",
+"out": "7b4bd336eaf2deaf9166ca7c04342ee3bbe9d761"
+},
+"hemomancy_stone": {
+"base": "0e49eca9411d0a75cac9787bbad0384473771b0c",
+"out": "fb8a689ae6eb1da99a629ca5f1829b2a5da50abe"
+},
+"hemomancy_table_front": {
+"base": "98812567e5c9629ef180dd67aeb4dbccf90952d3",
+"out": "aa2ca852aed906f17c4d6c9569c3947b852a953b"
+},
+"hemomancy_table_side": {
+"base": "50d90f0c5271f12d7c47e47ecfccd77185485a58",
+"out": "f9de6ff41b0c2452f85e393af93529b5937eabd1"
+},
+"hemomancy_table_top": {
+"base": "123881245c72d1c143225277db2f9ace169d598c",
+"out": "09d6ae81981a0ddfa14e16e3de9d0e304ea05350"
+},
+"hide_drum_side": {
+"base": "0927ecbedc94302159813949bccd50cfa6dbbf27",
+"out": "0927ecbedc94302159813949bccd50cfa6dbbf27"
+},
+"hide_drum_top": {
+"base": "d7abb3af49142988c2e35a96754f8a08f738d2d6",
+"out": "947e6ba226ae338c26e1b1204ae21847d8f3c31d"
+},
+"holy_water_font_side": {
+"base": "f2dc3edd590fcce6f0b8fbdebb28eea10bd6f0e7",
+"out": "0fc088fcf3f88aacc05e398c09bd49400e2ea663"
+},
+"howl_stone_bottom": {
+"base": "86405798eafbc3600fa583acce75a8d449eba185",
+"out": "3dbd613d34ddc7ec5cfea7c5f8c3c4ed9b3f88e0"
+},
+"howl_stone_side": {
+"base": "182add72ef6c422e935f22483c398bc0f00d0ad1",
+"out": "504910af0b1d603ead27da1496cba2bf0932c70e"
+},
+"howl_stone_top": {
+"base": "6cc093de550624da0ef76a162c0697d8ffefa9dc",
+"out": "f8ad3ed365228b39199e9d9e13dafa192ccfaa81"
+},
+"hunting_spoils_hide": {
+"base": "001cbae32dc81fb092853cd274f37c3dd8f37749",
+"out": "65c47bcb28164c75c19c36b85552a2ba2be9c4eb"
+},
+"lilin_court_inlay": {
+"base": "dd667a76f62cf276659e151231261a4abce3cff1",
+"out": "ad8157d01d226854a98ebce4e334dea218a89d85"
+},
+"lilin_court_metal": {
+"base": "af72d80d23eb5f7e7bce6163223d857cd3fda5c3",
+"out": "af72d80d23eb5f7e7bce6163223d857cd3fda5c3"
+},
+"log_bench_top": {
+"base": "0a78e54959086fbb8db0a615bc1938455d57a89e",
+"out": "3d5f1b7deb8c6a2ea8682c07773c9611a9f600b4"
+},
+"lumen_stem": {
+"base": "cad1e26352a42b0763807968f73a21959c8df977",
+"out": "e96a753f7989813c4d078a0ecaa8c56446b27161"
+},
+"lumen_stem_top": {
+"base": "7a3c4936a1344a58ed60383030b6ad0a52772b4e",
+"out": "2a48e61ce1b718448d477436a03891755ccd4029"
+},
+"marrow_block": {
+"base": "4b15ad3bda0b468103d9ba6bb56c5a3e5bd65a84",
+"out": "597c3419c4c95bb98322975f28702a7efd4d0321"
+},
+"moonhowl_court_inlay": {
+"base": "62c8bcf700da8afaa649553cb2e4be6aa6cc12c4",
+"out": "6482f1c05b0e0d3f7c7f01055eb8c8aa83c456e8"
+},
+"moonhowl_court_metal": {
+"base": "6160731697bcaa8bbfcf8b681daffa3e49635be9",
+"out": "6160731697bcaa8bbfcf8b681daffa3e49635be9"
+},
+"mournwood_door_bottom": {
+"base": "ecf4c24140ef6af647c0981fee36dc3b70f93229",
+"out": "32e5b8c56271adfe970b16f6b0509d0cf9027d7c"
+},
+"mournwood_door_top": {
+"base": "a6a25d77ff63023cc27bfdf7d81b5d5a1af0e49d",
+"out": "0244b25b9a67237dee46ee4c34908edb8bf73d1b"
+},
+"mournwood_leaves": {
+"base": "c4c577aaefb72b169e56720456beb78595b2db4a",
+"out": "c4c577aaefb72b169e56720456beb78595b2db4a"
+},
+"mournwood_planks": {
+"base": "a684544b3053298b4be8c0b3ad63d5e8a41b59eb",
+"out": "1066e2c8427b9eee523f424bd6457d78f2bddfe4"
+},
+"mournwood_trapdoor": {
+"base": "bababeea41e219727f00dddde6b3ed9e07558385",
+"out": "11013335a4a71f6c8eceeff48c0dff10beaf0003"
+},
+"night_road": {
+"base": "75055aa53e59b48e716dd6f9b9a057090ad3d523",
+"out": "182b7d08bcddc77a7692cac232fce1933ffe7309"
+},
+"nightblade_court_inlay": {
+"base": "6f98d8ac1fa6cde8f544e58d67ea221ea8a218aa",
+"out": "d9092f8f33618c767ac1dee0681c747208182889"
+},
+"nightblade_court_metal": {
+"base": "308b67c59452fc5f203cc67bc24e08cbe410cb10",
+"out": "6c97d499ec864865f889a93017238e55610793f5"
+},
+"ossuary_wall": {
+"base": "64d467bc8732eb09ec85d8bd633b4bf8968cb672",
+"out": "61fbd3aba6d8ad64d2555aeac44b77e45f106ef2"
+},
+"oxblood_velvet": {
+"base": "ff83965fcf09efb98e0ada1ae0e9abda545cdb94",
+"out": "97d509fc05feba017f81fe4dee650f7a0e923d7c"
+},
+"pact_altar": {
+"base": "6bed5c4928f98a58dd7ce298fd2b318a5846b1df",
+"out": "0969dfcad6daf25b41ccaa9552c8707a81983f2c"
+},
+"pale_crystal_block": {
+"base": "d7b54dc27de168f01495e59848637642d0212f81",
+"out": "69c39b87eaa82254a1261b9822ca4fb280b83db7"
+},
+"pale_leaves": {
+"base": "a640dc520f91cf49464f4f01a96bf9152af14354",
+"out": "4709cde1242e14e908e22c789b075c73c5a0ec47"
+},
+"polished_ashen_basalt_top": {
+"base": "50450ef4a35657a954fb6091727229351c87a337",
+"out": "a119dcd54807755a4ec579a313c1400687d0684c"
+},
+"raw_moonsteel_block": {
+"base": "93da6fcebacab283701ef0676b7bd3addad8bf06",
+"out": "09710c148a79bf7ded94b81b5ca38b3c467addb2"
+},
+"raw_silver_block": {
+"base": "b67814c318d11dbba7c8b7ba8ad4ea7e99d98871",
+"out": "54c1148700e7b4f450e39e295f131e795d963e7d"
+},
+"reliquary_side": {
+"base": "f7be3817d1c2a0e06372c56650eba70e594e01e6",
+"out": "f7be3817d1c2a0e06372c56650eba70e594e01e6"
+},
+"rime_crystal_block": {
+"base": "55135e92d5605e3753cab22d1b3eb9066243632a",
+"out": "3aab7e98769a54b9816cebb65ec42d55f967ee13"
+},
+"rimeslate": {
+"base": "58f442fd1e8b3b9186b4aa35923af69fd904964c",
+"out": "58f442fd1e8b3b9186b4aa35923af69fd904964c"
+},
+"rimewood_planks": {
+"base": "00f57080d682c72daa6ff995b26516278ad8eb70",
+"out": "00f57080d682c72daa6ff995b26516278ad8eb70"
+},
+"runeforge_side": {
+"base": "3ec1495e7feeee16d83180c9160cd02d93aad883",
+"out": "8723b5d89d795cb38f9dcda4e7e49b9ca4e125ef"
+},
+"runeforge_top": {
+"base": "10642ba151690b1d1be4f275891ce56ee1d4096f",
+"out": "10642ba151690b1d1be4f275891ce56ee1d4096f"
+},
+"salon_ashen_awning": {
+"base": "fabd7b6318ab327bf91a7511b641b2a3098acaf6",
+"out": "f0d11935ab96f7be10354ac5441ee8c5ee43c0a9"
+},
+"salon_ashen_rug_center": {
+"base": "3b7f046c5e36bc34ef9950ca39f4c6db6e8d5f0a",
+"out": "a08e6b05231a48633ee0ff2f3ef10028a9729bc7"
+},
+"salon_ashen_sign": {
+"base": "07d8ad891c45630b74fbc6140f9c9b6d114097a8",
+"out": "3ab5966a605dd435fa20887459f090ed896214f4"
+},
+"salon_bark": {
+"base": "4a04c0c3d9d83acfe723d4c9f91c2108ba350a01",
+"out": "f40b5d6ec67b2962aba4b49c13fe3a8f680b8286"
+},
+"salon_bloom": {
+"base": "6f6f099e7d5e08714558961b5c9818ecb33c06e3",
+"out": "ccbeb38583fdcd23e6531e6e233aa4a5d00d61d0"
+},
+"salon_cinder_awning": {
+"base": "eb2ed171b6245b76d3e63cda8c907b1506de90e7",
+"out": "aeae145aaf772e24ccf8a2058211cdc0ae2afeb0"
+},
+"salon_cinder_rug_center": {
+"base": "c3e3617fd4cdef146d84c811ae87e40333f631e5",
+"out": "a447d81e271d303dbfdb909bd689deab02067e40"
+},
+"salon_cinder_sign": {
+"base": "b27cfdd86312e0a8930ea2653d63ffdf17b66af5",
+"out": "8c95e93a4ba55571a0c01fc1822223fc848b1dc2"
+},
+"salon_coal": {
+"base": "a3dc8d78f09c5c98758df67a38cf29b8d91b6cdb",
+"out": "780c3ad25d0a65c8ef29f6545c3424340b11e33d"
+},
+"salon_copper": {
+"base": "241ffb095c86d17e8ad601b5d6dbb306032d2c6d",
+"out": "241ffb095c86d17e8ad601b5d6dbb306032d2c6d"
+},
+"salon_cork": {
+"base": "f0fb8e7c21dcc6a8b43fac43ddc4f3184079047f",
+"out": "253a1711861771b7d63e1ab67b671b39f9c43362"
+},
+"salon_dawn_awning": {
+"base": "847dad517d389bc35f2162ea79f7523ff702ba22",
+"out": "e55e99e2f512f0c879a2117984378cda758414e1"
+},
+"salon_dawn_rug_center": {
+"base": "608ffa0e3b74484c41abdfd54f47dbba96d66b28",
+"out": "b3a55b796c45fe99557954c4e53706c31aadc027"
+},
+"salon_dawn_sign": {
+"base": "4b9116f506d0f92d5978f4542667e6abd16380dd",
+"out": "fe0e819916c6d05afa4dfa2b73a421dbadfb2d15"
+},
+"salon_frost_awning": {
+"base": "74dbffad87c9263e82c5f4a39662e627f93e22b8",
+"out": "045a0ab2822e6171eba34a0b291f0c3171957933"
+},
+"salon_frost_rug_center": {
+"base": "d9880615b62e1b8729b3f79d29e0f6d4a734d050",
+"out": "e5cdf0b0d283c57abca0d9cc25737ab73a9d5ae3"
+},
+"salon_frost_sign": {
+"base": "db0118ad0768b2356bcc01ee3a9d9da747409eb7",
+"out": "c49b220f78aef1eef98cc0a9623611908012b582"
+},
+"salon_ingot": {
+"base": "705e4fb0d12415707584f329fb6c345f07ac72ea",
+"out": "e128a77dc5be22b61598e5e457864d419c8b1fa8"
+},
+"salon_meat": {
+"base": "149d9acc89dcb1651d5c78f5290d5d91dfb6947e",
+"out": "fc351ca4e9fa3ef538fecc4dcffd4460e785cbbb"
+},
+"salon_moss": {
+"base": "ccbf43fa4374cc14b172b6ac1f26a1ff55f8bdff",
+"out": "4a665d0f5c68f4d8a4a7116612cb2a79da059ea0"
+},
+"salon_pale_awning": {
+"base": "e8e15aeef7b9893548627efd1a25ef626a88fa95",
+"out": "9c0f1c76fe2a7ac86171397a47511639613da7dc"
+},
+"salon_pale_rug_center": {
+"base": "63f38827d2ebe19c1a6e3d24f6b282ab4ba7dbbd",
+"out": "c702450c1a0144f077d44d86832cf639b6305385"
+},
+"salon_pale_sign": {
+"base": "5ef887452b51a957e666f4de2c782b9225451596",
+"out": "3ed289c9a9edc42749221c6a83919de7dc7d52bf"
+},
+"salon_paper": {
+"base": "df80ffde554625f650738728e3fcf5d4558d0106",
+"out": "8cae31f6c2336ffe8901b823778f84ea033d9c4a"
+},
+"salon_pelt": {
+"base": "9289addb5835cc104f0aff6610d09b5bf72371ef",
+"out": "92124710dbd77abf22f51297c3c8045a2d305282"
+},
+"salon_penitent_awning": {
+"base": "07be4f5470d09b3466062324b6e77ff25086f079",
+"out": "99ead85ed6b5a9a4a1fae757f732ea99733a2661"
+},
+"salon_penitent_rug_center": {
+"base": "42a34ca31598a85f2cd5c8aaa83261048e61bc69",
+"out": "d387955f8291885154ecb9b9b74643b7f35d63ab"
+},
+"salon_penitent_sign": {
+"base": "fee2316c8c2bf2a2da77f97d181e826997a47eb4",
+"out": "deadd216dbf654c2b00b09fb6233a0d9b9c1395c"
+},
+"salon_plank_rough": {
+"base": "679f64d12a55a9df2d6b4a180844a715ed2df7ec",
+"out": "ab1008f567564a2e3e63a549033b0cbbaf2b5500"
+},
+"salon_rune": {
+"base": "08004f3d126a0a4493a6d20c00538778ebd4e5e3",
+"out": "ab2be4cd4626f392692ac8c35b941271f7fdc1bf"
+},
+"salon_stone": {
+"base": "24af3e52e42a281dddcd4ff85a18277c3d7ba50c",
+"out": "299e0271445fb7f0660645c4a12e6817622f5417"
+},
+"salon_straw": {
+"base": "6868d42d6d2a7dc10c554de507b068559b902fff",
+"out": "9692ab4610a703a0a5d2cc253127ca4b1ccfbb7d"
+},
+"salon_thorn_awning": {
+"base": "ad57debe0185920129499429b4268d7cac074e12",
+"out": "13413958499b70b2e60184c0b03f7914fe4f471a"
+},
+"salon_thorn_rug_center": {
+"base": "7d56f9dcf7dd53615e6dff2760591be260db4660",
+"out": "23357ae561977cb94892038ca81baf280cf77676"
+},
+"salon_thorn_sign": {
+"base": "5799fd3c02340518225e125ae73fef850a91851c",
+"out": "ba2b3c72c1f7cb102bab145e2c6b5154fe19f24d"
+},
+"salon_tomb": {
+"base": "5c4c9203768ea3aa67f281fdc0348b8a913477c3",
+"out": "f7af4e0af3745c1e460c7c90bbd995651f451bbe"
+},
+"salon_vesper_awning": {
+"base": "450d3e22107b7e0a8afa01d02a9023360ba44e0f",
+"out": "38f33a3c7d81028303d012922868b787b0b95b94"
+},
+"salon_vesper_rug_center": {
+"base": "1ad6576084c1d73de2c5fa63efa6a9fa8b73f55f",
+"out": "4026bd6bf166799da6715c4d60e54ea6315eec22"
+},
+"salon_vesper_sign": {
+"base": "9e4269df0ef93cf6ac0208006cef051774385e7c",
+"out": "ed7cfb3a1faf652b123ea6c4825940e51c6b1619"
+},
+"salon_vine": {
+"base": "bae3bb29112ee6c97c0a805408537238328a746e",
+"out": "cd0310eb341f36654b90f11ec7c835dbe06f3445"
+},
+"sanguine_anvil_body": {
+"base": "3e62a82ce2d4795840799baf2d4d0658c902fc49",
+"out": "f6ab9db897f70571f8054dac54eab968180a24f9"
+},
+"silver_block": {
+"base": "0b7cca05c16e7283ad938affa721b8e92ba4902f",
+"out": "df2913a17de165da367def305474b560e6f747db"
+},
+"sinew_block_top": {
+"base": "77ab4066f7df80c42613c5a42fe6fa6e70d8e1fe",
+"out": "93d4536cb2b23d26167a0f0ee4be7064b2996cd4"
+},
+"skull_pile": {
+"base": "5a820453c20273bbece5a8914a5643b23708a168",
+"out": "4ce9902087293afe9ed98bcde190b8541fff6628"
+},
+"strigoi_court_inlay": {
+"base": "010c21a5fea244e1f5903dcbf8958c188f1449a0",
+"out": "eb366523759cbd49abc5cacd967149a2bb583248"
+},
+"strigoi_court_metal": {
+"base": "b4f801764744a69329c4416594804e40fddb237a",
+"out": "b4f801764744a69329c4416594804e40fddb237a"
+},
+"sun_lectern_front": {
+"base": "b21f85311bdc03192154c7785e79973c1d04e8b1",
+"out": "7daa3cad4ed5ceed14ccd41edc072352da221769"
+},
+"sunstone_block": {
+"base": "5ff64f2992d4d22c0218be54ce5c1c121be0f8a9",
+"out": "a668785322648ea7c85e54b4581eaf0fcdb3a49c"
+},
+"thornhide_court_inlay": {
+"base": "2363bc153f9794f9463cd54d53b28a6d9015d291",
+"out": "907b3a9e14388c8ce04826b23316da9457ccd9ac"
+},
+"thornhide_court_metal": {
+"base": "7ffce478556fc031d4fefff363431c512e8bd1dc",
+"out": "7ffce478556fc031d4fefff363431c512e8bd1dc"
+},
+"thornwood_door_bottom": {
+"base": "e5fa8131e0ca6c98483b1abcf830fc544ac999b3",
+"out": "e5fa8131e0ca6c98483b1abcf830fc544ac999b3"
+},
+"thornwood_door_top": {
+"base": "599ff39a3251e388236bbcccf375d2ef52430dc2",
+"out": "31cd65e6bd9b52f826ea796525c901f546d2cb28"
+},
+"thornwood_leaves": {
+"base": "784c829ddef74ef5f653f0ccd031dbf653aadef8",
+"out": "784c829ddef74ef5f653f0ccd031dbf653aadef8"
+},
+"thornwood_planks": {
+"base": "d6f95b4a090fec3884b4297fc892955676131117",
+"out": "dfdccfc16aa0e5527ff68027d8d9154f7cc20226"
+},
+"thornwood_trapdoor": {
+"base": "28d4500d271ce619cb9d485b5e07de49cd1f2db9",
+"out": "54311a2ca3fcb30ccb4b0fffdecb02a150599295"
+},
+"vanity_mirror_front": {
+"base": "820f520abdd8da3a3e812b2a8346b45f403978f0",
+"out": "ee4b4b478a9b1238f7fae0aedab66fd097296c5b"
+},
+"vein_crystal_block": {
+"base": "26cb55b09db4711013fa2c5ac01e3eae3feeb70c",
+"out": "bfb4f6db900b064844e6f8464ff678db69da92b0"
+},
+"veined_flesh": {
+"base": "36df67064cbb4657b767b3163dbf3fc1334808c4",
+"out": "b42274607ffa3af1ef6907a23a497e01b3e5a946"
+},
+"velvet_throne_dais": {
+"base": "120e72614a12a1a1153de9e33a75ecda46007dd1",
+"out": "94e33aba8d67059cfc42af2183f45c36cc62685e"
+},
+"vermilion_block": {
+"base": "b469dd78d00539e5fac2d56bb2755e2f23209d29",
+"out": "72c6d13833b00f5c516910841e778d8be1260307"
+},
+"vertebra_block": {
+"base": "c86a83aa25bf781e24e725fd140a811877a2b1de",
+"out": "c86a83aa25bf781e24e725fd140a811877a2b1de"
+},
+"vertebra_block_top": {
+"base": "b1f92105c5f6e0ba460a897bdeda80df06737b1b",
+"out": "1561b8e3100b613bdd59ca30ba0881a9503d3cb5"
+},
+"vesper_court_inlay": {
+"base": "bc511858f7ba3099aea7a0a6058521f87db7e0ac",
+"out": "b90c4e149c34c0b2045d4a1cbed46c9d03480932"
+},
+"vesper_court_metal": {
+"base": "80abf6197cde09c9e693b08ecad6d84b45ef8e2c",
+"out": "80abf6197cde09c9e693b08ecad6d84b45ef8e2c"
+},
+"vesper_hall_silk": {
+"base": "b29489b32ac6a05df395318b1a5ac7f9254bd0c6",
+"out": "b54649ec1f4ce0adbad3f680b331ae8857c7b12a"
+},
+"vesper_hall_wood": {
+"base": "a1276181b745f7e5b06db24e1c51d2579c4a8f15",
+"out": "2ca0092397c231c5d070f2392c4b099f79561da5"
+},
+"vesper_lamp": {
+"base": "74d29ca280cda00a27e99d031cfe63ee498419ab",
+"out": "e248740622151ec892a5e16fe815e20dd1a1088e"
+},
+"vesper_tracery": {
+"base": "0621a49138ffdebf17b56e53b9e24d05a1317756",
+"out": "0621a49138ffdebf17b56e53b9e24d05a1317756"
+},
+"void_crystal_block": {
+"base": "b0c6c660e12fdb0912f99df0635700e313924c29",
+"out": "8328ba3bc0c675728e65e5295b9011f873af8cd1"
+},
+"wailing_ice": {
+"base": "2fa1d56126b184854e8f7cf14c89def1c50136c4",
+"out": "28cc675f8ac630e30b29dd39878aa7efe4e9530f"
+},
+"wine_leaves": {
+"base": "0cb77e0bb399d07f2db5ca642253cc420d91d0fc",
+"out": "8a953519c72b839b1763cd6e4f12b88955e1cdda"
+},
+"wine_rack_front": {
+"base": "1de008fc424868074675b305de9848d1dc2eb7d3",
+"out": "544d14eeb0d32ebde249a3be73177ebed7c1d4ea"
+},
+"wine_rack_side": {
+"base": "b94c9225c51b464c724fce8a11a8e9a3fa116e49",
+"out": "c8cf2e3ccd5d99a002b5df3ed9b876b32041efa7"
+},
+"wolf_skull_front": {
+"base": "d4796ffa35a16b90a7a8faeba730bbec2d21ea0f",
+"out": "f217780f69a3e4023739731c4251b4982fc011b8"
+},
+"wolf_skull_plaque": {
+"base": "c82b990a8efce9d1bf90505e8eb51b967d1d2651",
+"out": "cc356b1e166b9d4956c774f9b9eb87f312338e2c"
+},
+"wolf_skull_snout": {
+"base": "281260e3fdf57953d51fc19d10cb1e5d6d64b673",
+"out": "59dc3c23094b04864896436bf83e4005f5af84ac"
+}
+}

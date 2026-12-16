@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "noctis:ghostwood_planks"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "id": "noctis:ghostwood_stairs",
+    "count": 4
+  },
+  "group": "wooden_stairs"
+}

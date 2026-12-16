@@ -1,0 +1,28 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The Threshold has its own resources, which mid-game recipes ask for:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Gloamstone is the stone of the Threshold. It hosts the vanilla ores and mines like stone, in cobbled, polished, brick and chiseled forms.",
+    "Spirit Quartz and Mirror Silver come from ores in the Threshold; spirits drop Spirit Pearls and Mirror Silver.",
+    "Mirror Glass and Spirit Lamps are made from them."
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "spirit_quartz",
+    "mirror_silver",
+    "spirit_pearl"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The Threshold also carries ordinary coal, copper, iron, gold, lapis, redstone and diamond ores in gloamstone, and bloodstone, moonsteel and sunstone for every pact."
+  }
+ ]
+}

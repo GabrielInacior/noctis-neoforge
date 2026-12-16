@@ -92,16 +92,17 @@ final class Veil {
         n++;
         v.getGossips().add(p.getUUID(), GossipType.MINOR_NEGATIVE, 25);
       }
-    return n;
+    return n + NpcBrain.watchers(p);
   }
 
   /** Called after a vampire bite lands. Returns bonus Blood. */
   static int fed(ServerPlayer p, LivingEntity victim) {
-    if (!(victim instanceof Villager)) return 0;
+    if (!(victim instanceof Villager) && !(victim instanceof Denizens.Denizen)) return 0;
     if (owns(p, victim)) {
       p.level().sendParticles(ParticleTypes.HEART, victim.getX(), victim.getEyeY() + .4, victim.getZ(), 3, .2, .2, .2, 0);
       return 10;
     }
+    Ladder.masquerade(p, true);
     int seen = witnesses(p, victim);
     if (seen > 0) {
       buff(p, MobEffects.GLOWING, 300, 0);
@@ -113,6 +114,7 @@ final class Veil {
 
   static void transformed(ServerPlayer p) {
     if (witnesses(p, null) > 0) expose(p, 12, T.tr("Mortals saw you change."));
+    Ladder.masquerade(p, false);
   }
 
   static void bind(ServerPlayer p, Villager v) {
@@ -167,7 +169,7 @@ final class Veil {
       if (dead instanceof Villager && !isThrall(dead)) expose(p, 25, T.tr("A mortal lies dead."));
       if (eclipsed(dead) && get(p, "path") != 0) {
         put(p, "xp", get(p, "xp") + 1);
-        if (l.getRandom().nextInt(5) < 2) dead.spawnAtLocation(l, Foundry.item("eclipse_shard"));
+        if (l.getRandom().nextInt(100) < 10) dead.spawnAtLocation(l, Foundry.item("eclipse_shard"));
         Deeds.award(p, "blood_moon");
       }
       if (dead.getPersistentData().getIntOr("noctisInquisitor", 0) == 1) {

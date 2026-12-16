@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The werewolf packs live in cold and wild country."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "Rank",
+    "Biomes"
+   ],
+   "rows": [
+    [
+     "Frostfang Lodge",
+     "=3",
+     "Taiga, snowy taiga, old growth"
+    ],
+    [
+     "Fang Hold",
+     "=4",
+     "Taiga, snowy taiga, grove, snowy plains"
+    ],
+    [
+     "Frost Longhouse",
+     "=2",
+     "Snowy taiga, snowy plains, grove, taiga"
+    ],
+    [
+     "Winter Lodge",
+     "=2",
+     "Taiga, snowy taiga, grove, snowy plains"
+    ],
+    [
+     "Winter Moot",
+     "=2",
+     "Taiga, snowy plains"
+    ],
+    [
+     "Moonhowl Circle",
+     "=1",
+     "Plains, meadow, snowy plains"
+    ],
+    [
+     "Bloodmaw Camp",
+     "=1",
+     "Badlands, savanna"
+    ],
+    [
+     "Thornhide Grove",
+     "=1",
+     "Pine and spruce forest, jungle, forest, flower forest"
+    ],
+    [
+     "Werewolf Den",
+     "dungeon",
+     "Taiga, snowy taiga, grove, snowy plains"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Packs gather at their den every evening and hold a moot on full-moon nights. A stranger who lingers on their ground is howled at and then charged with trespass: see [[npc_schedules|Schedules]]."
+  }
+ ]
+}

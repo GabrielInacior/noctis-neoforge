@@ -1,0 +1,75 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Finding the emissary"
+  },
+  {
+   "t": "p",
+   "text": "While your grudge with a faction is between rung 3 and rung 5, an **Emissary** of that faction waits at the edge of its nearest settlement for a day. Guards do not strike you within sixteen blocks of them. Right-click the emissary to hear the terms; each line is a button."
+  },
+  {
+   "t": "h",
+   "text": "The four terms"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Term",
+    "Cost",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Tribute",
+     "4 plus a quarter of the grudge in the pact's goods (blood vials, cooked beef or iron ingots); a quarter more for each purchase in a day",
+     "=Grudge -20, esteem +5"
+    ],
+    [
+     "Atonement",
+     "Depends on your worst deed",
+     "=Clears that cause, grudge -12 to -30, esteem +8"
+    ],
+    [
+     "Truce",
+     "One and a half times the tribute, plus one gem of the faction",
+     "=Three days of peace, grudge -15"
+    ],
+    [
+     "Champion duel",
+     "A wager of 8 emeralds",
+     "=Win: grudge -45, wager doubled"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Atonement"
+  },
+  {
+   "t": "p",
+   "text": "The faction picks the worst cause in your record. Theft and burned stores ask for **restitution**: bring the goods and speak to the emissary again. Killings ask for **blood**: a named champion of a rival faction waits glowing about eighty blocks away, and killing them settles the debt. Feeding in public or showing the beast asks for a **cleansing**: kill a number of monsters near the settlement. You have two days."
+  },
+  {
+   "t": "h",
+   "text": "The truce"
+  },
+  {
+   "t": "p",
+   "text": "For three days guards stand down, no bounty hunters come and no raid is planned; a raid already planned is called off. **Break it** with any crime and the grudge jumps by 25, esteem falls by 25 and the whole faction hears of it. A truce is not sold at rung 6 or 7."
+  },
+  {
+   "t": "h",
+   "text": "The duel"
+  },
+  {
+   "t": "p",
+   "text": "A named champion of the faction fights you inside a ring of fourteen blocks marked in light. Leave it for five seconds and you forfeit. Win and the old blood is washed away. Lose or flee and the champion grows in rank. If it runs out after three minutes nobody wins and the wager comes back."
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "At rung 7 (Extermination) the order has been given and nothing is sold."
+  }
+ ]
+}

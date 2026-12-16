@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Night Courts"
+    ],
+    [
+     "Pact",
+     "Vampire"
+    ],
+    [
+     "Patron",
+     "=Casa Vesper"
+    ],
+    [
+     "=Mineral",
+     "Bloodstone"
+    ],
+    [
+     "Places",
+     "[[struct_vesper|Town, Castle, City, Manor, Cathedral, Belfry, Caravan, Shrine]]"
+    ],
+    [
+     "Elder",
+     "[[maren|Maren of Vesper]]"
+    ],
+    [
+     "Sovereign",
+     "Lysenne, the Vesper Heart"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Its nobles keep the night. The house reacts to a breach of the Masquerade with twice the loss of esteem. At war with Frostfang (-35) and at odds with the Court of Thorns (-25)."
+  }
+ ]
+}

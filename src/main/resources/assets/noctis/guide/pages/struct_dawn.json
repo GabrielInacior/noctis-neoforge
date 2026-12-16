@@ -1,0 +1,77 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The hunters keep order in open country and hold their own schools of the craft."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "Rank",
+    "Biomes"
+   ],
+   "rows": [
+    [
+     "Dawn Bastion",
+     "=3",
+     "Plains, meadow, sunflower plains, hills"
+    ],
+    [
+     "Hunter Village",
+     "=3",
+     "Plains, meadow, sunflower plains, savanna, hills"
+    ],
+    [
+     "Seraph Gate",
+     "=3",
+     "Gehena, every surface biome"
+    ],
+    [
+     "Dawn Chapel",
+     "=2",
+     "Plains, meadow, sunflower plains, forest"
+    ],
+    [
+     "Lantern Hospice",
+     "=2",
+     "Plains, meadow"
+    ],
+    [
+     "Hunters' Last Stand",
+     "=2",
+     "Nether: soul sand valley, basalt deltas, warped forest"
+    ],
+    [
+     "Ember Bastion",
+     "=2",
+     "Plains, meadow, sunflower plains, savanna, hills"
+    ],
+    [
+     "Gunwarden Watchtower",
+     "=1",
+     "Hills, plains, meadow, savanna, stony shore"
+    ],
+    [
+     "Witchfinder Pyre",
+     "=1",
+     "Plains, sunflower plains, meadow, savanna"
+    ],
+    [
+     "Nightblade Hideout",
+     "=1",
+     "Forest, birch forest, taiga, plains, dark forest"
+    ],
+    [
+     "Arcanum Observatory",
+     "=1",
+     "Meadow, cherry grove, windswept hills and forest"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Hunters drill by day, pray at dusk and keep two shifts of watch at night. Their guards strike shapeshifters on sight. Hunters' Last Stand, in the Nether, has a 50 percent chance of an Ascendant template in its treasure chests."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every biome belongs to a house. A house is a faction with its own people, cities, standing and grudge: see [[factions_overview|Factions and Society]]."
+  },
+  {
+   "t": "table",
+   "head": [
+    "House",
+    "Body",
+    "Ruling biomes",
+    "Seat",
+    "King"
+   ],
+   "rows": [
+    [
+     "Court of Thorns",
+     "Vampire",
+     "Thornlands, Weeping Grove, Sanguine Sea, Vein Caverns, The Maw",
+     "Thorn Court, Thorn Capital",
+     "=Ilyra the First"
+    ],
+    [
+     "Pale Dynasty",
+     "Vampire",
+     "Ivory Wastes, Mirror Lakes, Hollow Deeps",
+     "Ivory Keep, Pale Necropolis",
+     "=Vael of the Hollow"
+    ],
+    [
+     "Cinder Pact",
+     "Vampire",
+     "Ember Fen, Obsidian Spires",
+     "Cinder Palace, Forge City",
+     "=Sareth the Unburnt"
+    ],
+    [
+     "Ashen Pack",
+     "Werewolf",
+     "Glacier of Sorrow, Frozen Catacombs, Charnel Fields",
+     "Ashen Warren, Ashen Warcamp",
+     "none"
+    ],
+    [
+     "Penitent Order",
+     "Hunter",
+     "Salt of Ashes, Penitent Dunes",
+     "Penitent Monastery, Penitent Fortress",
+     "none"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The Court of Thorns and the Pale Dynasty spare vampires in good standing. The ruling gem of each house is Royal Garnet, Veil Silver and Cinder Opal; the Ashen Pack and the Penitent Order trade in their neighbours' gems."
+  },
+  {
+   "t": "p",
+   "text": "Each king is challenged at a Pact Altar with a local gem in the offhand. See [[kings|Kings of Gehena]]."
+  }
+ ]
+}

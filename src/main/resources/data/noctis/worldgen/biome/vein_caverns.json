@@ -105,14 +105,7 @@
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
     "creature": [],
     "misc": [],
@@ -136,50 +129,31 @@
         "weight": 20
       },
       {
-        "type": "minecraft:spider",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 30
+        "type": "noctis:vampire_bat",
+        "maxCount": 5,
+        "minCount": 3,
+        "weight": 60
       },
       {
-        "type": "minecraft:cave_spider",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 30
-      },
-      {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:skeleton",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:creeper",
+        "type": "noctis:feral_vampire",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 15
+        "weight": 20
       },
       {
-        "type": "minecraft:slime",
+        "type": "noctis:feral_brute",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 6
+      },
+      {
+        "type": "noctis:plague_zombie",
         "maxCount": 3,
         "minCount": 1,
-        "weight": 10
+        "weight": 15
       }
     ],
-    "underground_water_creature": [
-      {
-        "type": "minecraft:glow_squid",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 10
-      }
-    ],
+    "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },

@@ -1,0 +1,145 @@
+@page gear_ladder | cat=gear | icon=initiate_vesper_chestplate | see=gear_smithing,gear_walls,runes_sockets
+title: The Gear Ladder ¦ A escada de equipamento
+summary: Five tiers of armour and blades for every bloodline, from Initiate to Eternal. ¦ Cinco níveis de armadura e lâminas para toda linhagem, de Iniciado a Eterno.
+img: tiers | Armour of the five tiers for every bloodline. ¦ Armadura dos cinco níveis para toda linhagem.
+Every bloodline has a helmet, a chestplate, leggings, boots and a blade. Only the first tier is crafted. Each later step is a smithing-table upgrade: a template, the previous piece and one material. The smithing table keeps runes, enchantments, names and damage. ¦ Toda linhagem tem elmo, peitoral, calças, botas e uma lâmina. Só o primeiro nível é fabricado. Cada passo seguinte é uma melhoria na mesa de forja: um molde, a peça anterior e um material. A mesa de forja mantém runas, encantamentos, nomes e dano.
+T| Tier ¦ Nível | How ¦ Como | Template ¦ Molde | Material ¦ Material | Where it comes from ¦ De onde vem
+R| Initiate ¦ Iniciado | Crafting table ¦ Mesa de trabalho | none ¦ nenhum | Iron piece and the clan mineral ¦ Peça de ferro e o mineral do clã | Overworld ores ¦ Minérios do Mundo Superior
+R| Adept ¦ Adepto | Smithing ¦ Forja | Pact Upgrade Template ¦ Molde de Melhoria de Pacto | The pact mineral ¦ O mineral do pacto | Overworld ores ¦ Minérios do Mundo Superior
+R| Ascendant ¦ Ascendente | Smithing ¦ Forja | Ascendant Upgrade Template ¦ Molde de Melhoria (Ascendente) | Vermilion Ingot ¦ Lingote de Vermelhão | Nether cinnabar ¦ Cinabre do Nether
+R| Exalted ¦ Exaltado | Smithing ¦ Forja | Exalted Upgrade Template ¦ Molde de Melhoria (Exaltado) | Gehenite Ingot ¦ Lingote de Gehenita | Gehena ¦ Gehena
+R| Eternal ¦ Eterno | Smithing ¦ Forja | Eternal Upgrade Template ¦ Molde de Melhoria (Eterno) | Primordial Core ¦ Núcleo Primordial | Hollow Seraph, Gehena traders ¦ Serafim Oco, mercadores de Gehena
+T| Tier ¦ Nível | Armor points ¦ Pontos de armadura | Total ¦ Total | Toughness ¦ Resistência | Sockets ¦ Encaixes
+R| Initiate ¦ Iniciado | 2 / 6 / 5 / 2 | 15 | 0 | 1
+R| Adept ¦ Adepto | 3 / 8 / 6 / 3 | 20 | 2 | 1
+R| Ascendant ¦ Ascendente | 4 / 9 / 7 / 4 | 24 | 3 | 2
+R| Exalted ¦ Exaltado | 5 / 10 / 8 / 5 | 28 | 4.5 | 2
+R| Eternal ¦ Eterno | 5 / 12 / 9 / 6 | 32 | 6 | 3
+Armour points are in the order helmet, chestplate, leggings, boots. ¦ Os pontos de armadura estão na ordem elmo, peitoral, calças, botas.
+Only the gear of your own bloodline answers you: its blade restores energy on kills and a full set of one tier grants the set bonus of your bloodline (see each [[bloodlines_overview|bloodline]]). ¦ Apenas o equipamento da sua própria linhagem responde a você: a lâmina dela restaura energia nas mortes e um conjunto completo de um nível concede o bônus de conjunto da sua linhagem (veja cada [[bloodlines_overview|linhagem]]).
+check: anvil
+
+@page bloodlines_overview | cat=bloodlines | icon=oath_nightblade | see=oaths,pact_choice
+title: The Thirteen Bloodlines ¦ As treze linhagens
+summary: Four for vampires, five for werewolves and four for hunters. ¦ Quatro para vampiros, cinco para lobisomens e quatro para caçadores.
+img: bloodline_screens | The Arts screen changes with the bloodline. ¦ A tela de Artes muda com a linhagem.
+A pact decides the resource, the first form and the shape of the Web core. A bloodline is sworn on top of it with an Oath and decides the passive kit, the arts, the armour set and the signature weapon. Pick one from the list: ¦ Um pacto decide o recurso, a primeira forma e o formato do núcleo da Teia. Uma linhagem é jurada sobre ele com um Juramento e decide o conjunto de passivas, as artes, o conjunto de armadura e a arma assinatura. Escolha uma na lista:
+index: bloodlines
+
+@page gear_smithing | cat=gear | icon=smithing_table | see=gear_ladder,gear_templates
+title: Smithing Upgrades ¦ Melhorias na forja
+summary: How to turn one tier into the next at the smithing table. ¦ Como transformar um nível no seguinte na mesa de forja.
+Put the template in the first slot, the piece you own in the second and the material in the third. The result keeps everything on the old piece and gains the next tier's stats and sockets. ¦ Coloque o molde no primeiro espaço, a peça que você tem no segundo e o material no terceiro. O resultado mantém tudo da peça antiga e ganha os atributos e encaixes do próximo nível.
+# Materials ¦ Materiais
+recipe: vermilion_ingot 1
+Vermilion Ingot: four cinnabar and a gold ingot. ¦ Lingote de Vermelhão: quatro cinabres e um lingote de ouro.
+recipe: gehenite_ingot 1
+Gehenite Ingot: smelt Raw Gehenite from Gehena's abyssal slate. ¦ Lingote de Gehenita: funda Gehenita Bruta da ardósia abissal de Gehena.
+The Primordial Core drops rarely from the Hollow Seraph and is sold by some Gehena traders once you are strong enough. ¦ O Núcleo Primordial cai raramente do Serafim Oco e é vendido por alguns mercadores de Gehena quando você é forte o bastante.
+# A full set costs five of each ¦ Um conjunto completo custa cinco de cada
+A full set with its blade needs five templates and five materials per step. Templates duplicate the way netherite templates do, so only the first one is a hard find. ¦ Um conjunto completo com a lâmina exige cinco moldes e cinco materiais por passo. Os moldes se duplicam como os moldes de netherite, então só o primeiro é difícil de achar.
+check: anvil
+
+@page gear_templates | cat=gear | icon=pact_upgrade_template | see=gear_smithing,gear_walls
+title: Upgrade Templates ¦ Moldes de melhoria
+summary: Where the first template of each tier comes from, and how to copy it. ¦ De onde vem o primeiro molde de cada nível e como copiá-lo.
+T| Template ¦ Molde | First one ¦ O primeiro | Duplicate (gives 2) ¦ Duplicar (dá 2)
+R| Pact ¦ Pacto | Crafted from scratch: 7 pact minerals, a diamond and cobbled deepslate. 40% in every Overworld and Threshold clan chest. Trials drop 2. ¦ Fabricado do zero: 7 minerais do pacto, um diamante e ardósia lapidada. 40% em todo baú de clã do Mundo Superior e do Limiar. Provações soltam 2. | Template, 3 pact minerals and cobbled deepslate ¦ Molde, 3 minerais do pacto e ardósia lapidada
+R| Ascendant ¦ Ascendente | 50% in Vharn's Citadel, the Vesper Blood Shrine, Hunter's Last Stand and bastion treasure chests; 12% in other bastion chests and Nether fortresses. Elders and the Overworld Sovereigns drop 1, Vharn drops 2. ¦ 50% na Cidadela de Vharn, no Santuário de Sangue Vesper, em Hunter's Last Stand e nos baús de tesouro de bastiões; 12% nos outros baús de bastiões e fortalezas do Nether. Anciãos e os Soberanos do Mundo Superior soltam 1, Vharn solta 2. | Template, 7 cinnabar and blackstone ¦ Molde, 7 cinabres e rocha negra
+R| Exalted ¦ Exaltado | 45% in Gehena chests; 25% in the Nyx Sanctum, Void Observatory and End city treasure. Nyx drops 1, the Gehena kings 2. ¦ 45% em baús de Gehena; 25% no Santuário de Nyx, no Observatório do Vazio e no tesouro de cidades do End. Nyx solta 1, os reis de Gehena 2. | Template, 7 Gehena gems and abyssal slate ¦ Molde, 7 gemas de Gehena e ardósia abissal
+R| Eternal ¦ Eterno | The Hollow Seraph drops 2; 15% in the Seraph Gate. ¦ O Serafim Oco solta 2; 15% no Portão do Serafim. | Template, 7 eclipse shards and a gehenite ingot ¦ Molde, 7 fragmentos do eclipse e um lingote de gehenita
+recipe: pact_upgrade_template 1
+Gehena gems are Royal Garnet, Veil Silver, Cinder Opal, Iolite, Saltpetre, Hemolite and Umbral Quartz. ¦ As gemas de Gehena são Granada Real, Prata do Véu, Opala de Cinzas, Iolita, Salitre, Hemolita e Quartzo Umbral.
+
+@page gear_walls | cat=gear | icon=ghostlight_locket | see=gear_ladder,progress_overview
+title: Blood Level Walls of Gear ¦ Limites de Nível de Sangue do equipamento
+summary: Why a piece you found early cannot be worn yet. ¦ Por que uma peça que você achou cedo ainda não pode ser usada.
+Chests and trades can hold gear above your level. Every tier has a Blood Level wall: the piece is yours but cannot be worn or wielded until you reach it. ¦ Baús e trocas podem ter equipamento acima do seu nível. Cada nível tem um limite de Nível de Sangue: a peça é sua, mas não pode ser usada até você alcançá-lo.
+T| Tier ¦ Nível | Blood Level ¦ Nível de Sangue | First source ¦ Primeira fonte
+R| Initiate ¦ Iniciado | 1 | Crafted from iron and the pact mineral ¦ Fabricado com ferro e o mineral do pacto
+R| Adept ¦ Adepto | 6 | Trial boss drops, smithing with the Pact Template ¦ Drops de chefes de Provação, forja com o Molde de Pacto
+R| Ascendant ¦ Ascendente | 18 | Elders and Sovereigns drop the template; Vermilion Ingot from Nether cinnabar ¦ Anciãos e Soberanos soltam o molde; Lingote de Vermelhão do cinabre do Nether
+R| Exalted ¦ Exaltado | 40 | Nyx drops one Exalted Template and the Kings of Gehena two; upgrades need a Gehenite Ingot ¦ Nyx solta um Molde Exaltado e os Reis de Gehena dois; as melhorias exigem um Lingote de Gehenita
+R| Eternal ¦ Eterno | 70 | The Hollow Seraph drops the template and the Primordial Core ¦ O Serafim Oco solta o molde e o Núcleo Primordial
+R| Gehenite armory ¦ Arsenal de Gehenita | 55 | See [[armory_weapons|armory weapons]] ¦ Veja [[armory_weapons|armas do arsenal]]
+R| Primordial armory ¦ Arsenal primordial | 70 | See [[armory_weapons|armory weapons]] ¦ Veja [[armory_weapons|armas do arsenal]]
+Trade wares follow the same walls: a ware waits for its wear level. The Gehenite Ingot is sold from 55, the Primordial Core from 70 and the Elder Heart from 28. ¦ As mercadorias de troca seguem os mesmos limites: uma mercadoria espera seu nível de uso. O Lingote de Gehenita é vendido a partir do 55, o Núcleo Primordial a partir do 70 e o Coração de Ancião a partir do 28.
+
+@page armory_weapons | cat=gear | icon=gehenite_reaper | see=gear_walls,silver_gear
+title: Armory Weapons ¦ Armas do arsenal
+summary: Scythes, bows, firearms and shields that do not belong to a bloodline. ¦ Gadanhas, arcos, armas de fogo e escudos que não pertencem a uma linhagem.
+img: armory | The armory weapons. ¦ As armas do arsenal.
+Armory weapons keep their crafting recipes and are open to anyone who meets their Blood Level. ¦ As armas do arsenal mantêm suas receitas de fabricação e estão abertas a qualquer um que tenha o Nível de Sangue exigido.
+- Early armory: Sanguine Scythe, Bone Recurve, Pepperbox Revolver (a Trial drop), Blunderbuss. ¦ Arsenal inicial: Gadanha Sanguínea, Arco Recurvo de Osso, Revólver Pepperbox (drop de Provação), Bacamarte.
+items: sanguine_scythe bone_recurve pepperbox_revolver blunderbuss
+- Gehenite tier (Blood Level 55): Dragonmouth, Ember Pistol, Gehenite Arbalest, Gehenite Bulwark, Gehenite Reaper, Gehenite Warbow. ¦ Nível Gehenita (Nível de Sangue 55): Boca de Dragão, Pistola de Brasa, Arbalesta de Gehenita, Baluarte de Gehenita, Ceifador de Gehenita, Arco de Guerra de Gehenita.
+items: dragonmouth ember_pistol gehenite_arbalest gehenite_bulwark gehenite_reaper gehenite_warbow
+- Primordial tier (Blood Level 70): Eclipse Handcannon, Eclipse Ward, Scythe of the Last Night, Starfall Bow. ¦ Nível primordial (Nível de Sangue 70): Canhão de Mão do Eclipse, Resguardo do Eclipse, Gadanha da Última Noite, Arco da Estrela Cadente.
+items: eclipse_handcannon eclipse_ward last_night starfall_bow
+!tip Hover over any slot for the item tooltip. ¦ Passe o mouse sobre qualquer espaço para ver a dica do item.
+
+@page silver_gear | cat=gear | icon=silver_brand | see=afflictions,pact_hunter
+title: Silver: Brand and Shot ¦ Prata: Marca e Bala
+summary: The metal that hurts vampires and werewolves. ¦ O metal que fere vampiros e lobisomens.
+Silver is mined in every Overworld biome and smelted in a furnace or blast furnace. ¦ A prata é minerada em todo bioma do Mundo Superior e fundida em um forno ou alto-forno.
+recipe: silver_brand
+Hits with the Silver Brand deal 1.5x damage to vampires and 1.8x to werewolves, and weaken them. ¦ Golpes com a Marca de Prata causam 1,5x de dano a vampiros e 1,8x a lobisomens, e os enfraquecem.
+recipe: silver_shot
+Silver Shot is the ammunition of firearms: 12 damage from the Gunwarden art, 18 against vampires and werewolves. The Blunderbuss sprays seven pellets at close range, and any hunter can use it. ¦ A Bala de Prata é a munição das armas de fogo: 12 de dano da arte do Gunwarden, 18 contra vampiros e lobisomens. O Bacamarte dispara sete projéteis a curta distância, e qualquer caçador pode usá-lo.
+!warn Silver Poison is an affliction you can get from silver: see [[afflictions|Afflictions]]. ¦ O Veneno de Prata é uma aflição que você pode receber da prata: veja [[afflictions|Aflições]].
+
+@page runes_sockets | cat=gear | icon=rune_vitae | see=runeforge,gear_ladder
+title: Runes and Sockets ¦ Runas e encaixes
+summary: Rune kinds, quality, merging and how many sockets each tier has. ¦ Tipos de runa, qualidade, fusão e quantos encaixes cada nível tem.
+Gear has one to three sockets: 1, 1, 2, 2 and 3 by tier, and signature weapons hold 3. A rune set in a socket glows on the item. ¦ O equipamento tem de um a três encaixes: 1, 1, 2, 2 e 3 por nível, e armas assinatura têm 3. Uma runa encaixada brilha no item.
+# Making runes ¦ Fabricando runas
+recipe: blank_rune
+Each rune is a Blank Rune and a reagent. The Rite of Inscription carves one at random. ¦ Cada runa é uma Runa em Branco e um reagente. O Rito da Inscrição entalha uma ao acaso.
+T| Rune ¦ Runa | Reagent ¦ Reagente
+R| Vitae | Melon slice ¦ Fatia de melancia
+R| Fang | Flint, bone ¦ Sílex, osso
+R| Aegis | Iron block ¦ Bloco de ferro
+R| Gale | Feather, sugar ¦ Pena, açúcar
+R| Leech | Blood Vial, spider eye ¦ Frasco de Sangue, olho de aranha
+R| Ember | Blaze powder ¦ Pó de blaze
+R| Rime | Packed ice ¦ Gelo compactado
+R| Thorn | Cactus, berries ¦ Cacto, frutinhas
+R| Umbra | Ender pearl ¦ Pérola do Ender
+R| Haste | Sugar, redstone ¦ Açúcar, redstone
+R| Ward | Obsidian, lapis ¦ Obsidiana, lápis-lazúli
+R| Fortune | Emerald ¦ Esmeralda
+# Quality and merging ¦ Qualidade e fusão
+Every rune is Cracked (half strength), Plain, Flawless (one and a half) or Radiant (double). Clan runes only fit the gear of their bloodline. ¦ Toda runa é Rachada (metade da força), Simples, Impecável (uma vez e meia) ou Radiante (o dobro). Runas de clã só servem no equipamento da sua linhagem.
+- Three runes of one kind and quality become one of the next. Cracked to Plain is free; Plain to Flawless and Flawless to Radiant cost an Ichor. ¦ Três runas de um tipo e qualidade viram uma da seguinte. De Rachada para Simples é grátis; de Simples para Impecável e de Impecável para Radiante custam um Ícor.
+- Taking a rune back out also costs an Ichor. ¦ Retirar uma runa também custa um Ícor.
+check: rune
+
+@page runeforge | cat=gear | icon=runeforge | see=runes_sockets,sanguine_anvil
+title: The Runeforge ¦ A Forja de Runas
+summary: The block that sockets runes into gear. ¦ O bloco que encaixa runas no equipamento.
+recipe: runeforge
+Hold socketed gear in your main hand, a rune in your offhand, and use the forge. Flint in the offhand pries the last rune loose. See [[runes_sockets|Runes and Sockets]]. ¦ Segure equipamento com encaixe na mão principal, uma runa na mão secundária e use a forja. Sílex na mão secundária solta a última runa. Veja [[runes_sockets|Runas e encaixes]].
+check: rune
+
+@page sanguine_anvil | cat=gear | icon=sanguine_anvil | see=runeforge,accessories
+title: The Sanguine Anvil ¦ A Bigorna Sanguínea
+summary: Writes enchantments of blood, wild and hunt onto gear. ¦ Escreve encantamentos de sangue, selvagem e caça no equipamento.
+recipe: sanguine_anvil
+The anvil pays Blood Vials and Ichor to write enchantments of three schools: blood, wild and hunt. Your own pact's school is stronger. ¦ A bigorna cobra Frascos de Sangue e Ícor para escrever encantamentos de três escolas: sangue, selvagem e caça. A escola do seu próprio pacto é mais forte.
+T| Enchant level ¦ Nível de encantamento | Blood Level needed ¦ Nível de Sangue necessário
+R| I | 8
+R| II | 18
+R| III | 28
+R| IV | 40
+R| V | 50
+
+@page accessories | cat=gear | icon=sanguine_signet | see=blood_energy,sanguine_anvil
+title: Accessories and Amulets ¦ Acessórios e amuletos
+summary: Nine curio slots, set bonuses and the Accessories screen. ¦ Nove espaços de curiosidades, bônus de conjunto e a tela de Acessórios.
+img: curios | Amulets, rings, charms and relics. ¦ Amuletos, anéis, amuletos menores e relíquias.
+Use an accessory to attune it, or sneak and use it (or press `Y`) to open the Accessories screen. There are nine slots: two amulets, two rings, two charms, a belt, a cloak pin and a relic. Four matching pieces of a set add a bonus. ¦ Use um acessório para sintonizá-lo, ou agache e use-o (ou aperte `Y`) para abrir a tela de Acessórios. Há nove espaços: dois amuletos, dois anéis, dois amuletos menores, um cinto, um broche de capa e uma relíquia. Quatro peças iguais de um conjunto somam um bônus.
+- Accessories add energy regeneration, energy on hit, strike and kill, and attributes; the screen shows the total of the worn pieces. ¦ Acessórios somam regeneração de energia, energia por golpe, por dano sofrido e por morte, além de atributos; a tela mostra o total das peças usadas.
+recipe: sanguine_signet
+- The lesser charms of Gehena are made from local gems: Rose Oath heals, Veil Charm grants night vision and Ember Pact grants fire resistance. Activating a charm or relic costs 10 energy with a shared 20 second cooldown. ¦ Os amuletos menores de Gehena são feitos de gemas locais: Juramento da Rosa cura, Amuleto do Véu concede visão noturna e Pacto de Brasa concede resistência ao fogo. Ativar um amuleto ou relíquia custa 10 de energia com recarga compartilhada de 20 segundos.
+- The three royal relics (Thorn Diadem, Hollow Eye, Ashen Halo) give defensive, tracking and offensive effects. With a Nether Star they make the Eternal Crown. ¦ As três relíquias reais (Diadema de Espinhos, Olho Oco, Auréola de Cinzas) dão efeitos defensivos, de rastreio e ofensivos. Com uma Estrela do Nether, formam a Coroa Eterna.
+check: amulet

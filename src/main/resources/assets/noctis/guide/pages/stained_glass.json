@@ -1,0 +1,63 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/art_fx_vesper",
+   "w": 400,
+   "h": 306,
+   "cap": "The glass of the Vesper windows."
+  },
+  {
+   "t": "p",
+   "text": "Each faction has a stained glass block and a matching pane."
+  },
+  {
+   "t": "h",
+   "text": "Crafting"
+  },
+  {
+   "t": "p",
+   "text": "Eight pieces of glass (seven for some styles, which also take a dye or a second mineral) and the mineral of the faction make eight blocks of stained glass. Six blocks make sixteen panes."
+  },
+  {
+   "t": "recipe",
+   "result": "vesper_stained_glass"
+  },
+  {
+   "t": "recipe",
+   "result": "vesper_stained_glass_pane"
+  },
+  {
+   "t": "recipe",
+   "result": "dawn_stained_glass"
+  },
+  {
+   "t": "recipe",
+   "result": "bjorn_stained_glass"
+  },
+  {
+   "t": "items",
+   "ids": [
+    "vesper_stained_glass",
+    "frost_stained_glass",
+    "dawn_stained_glass",
+    "bjorn_stained_glass",
+    "lilin_stained_glass",
+    "arcanum_stained_glass"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Laying scenes"
+  },
+  {
+   "t": "p",
+   "text": "Build a flat rectangle with one design. A group of three wide and five high forms a scene. A three by three square forms a rose. A single row or column becomes a border. Put ordinary stone between panels to frame individual images. Keep connected groups at or below 256 pieces."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Panes of the same design that touch each other join into one picture; change the style or leave a gap to start a new one."
+  }
+ ]
+}

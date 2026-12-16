@@ -1,0 +1,60 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "A gothic road in Minecraft"
+  },
+  {
+   "t": "p",
+   "text": "Noctis adds three pacts (vampire, werewolf and hunter), thirteen bloodlines, a skill web, forms, arts, rites, rival factions with memories, bosses, two new dimensions and a long road of gear. This Guide explains all of it and keeps track of how far you have come."
+  },
+  {
+   "t": "img",
+   "src": "guide/hall",
+   "w": 480,
+   "h": 300,
+   "cap": "The Hall of Oaths, where a bound player chooses a bloodline."
+  },
+  {
+   "t": "h",
+   "text": "The road in six steps"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Bind a pact.** Craft the relic of the pact you want and use it: [[first_relic|the first relic]].",
+    "**Swear an oath.** Binding sends you to the [[oaths|Hall of Oaths]] to choose a bloodline.",
+    "**Grow your Blood Level.** Every kill gives Blood XP; every level gives points for the [[web_overview|Blood Web]].",
+    "**Win your trials.** Trials, Elders and the Sovereigns of the Threshold open at Blood Levels 6, 18 and 28: [[progress_overview|Progression]].",
+    "**Climb the gear ladder.** Initiate, Adept, Ascendant, Exalted, Eternal: [[gear_ladder|the gear ladder]].",
+    "**Cross the Crimson Gate.** At Blood Level 55, with a key attuned in the Nether and the End, Gehena opens: [[crimson_gate|the Crimson Gate]]."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Using this Guide"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Open it with `H`, the Noctis Atlas or any Codex book. It resumes the page you left.",
+    "The tree on the left lists chapters; click a chapter to open it. Type in the search box (or press `/`) to search every page at once.",
+    "Underlined text is a link. The arrows go back and forward, and the star (or `B`) bookmarks a page. You can keep eight bookmarks.",
+    "Pages with a checklist tick off what you have already done and highlight the next step. Late-game chapters stay locked until you reach the Blood Level that opens them."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Hover over an item in a recipe or a list to see its tooltip."
+  },
+  {
+   "t": "link",
+   "page": "first_night"
+  },
+  {
+   "t": "link",
+   "page": "controls"
+  }
+ ]
+}

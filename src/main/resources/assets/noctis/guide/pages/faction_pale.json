@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Night Courts"
+    ],
+    [
+     "Pact",
+     "Vampire"
+    ],
+    [
+     "Patron",
+     "=Ninhada Strigoi"
+    ],
+    [
+     "Gem",
+     "Veil Silver"
+    ],
+    [
+     "Places",
+     "[[struct_gehena|Ivory Keep, Pale Necropolis]]"
+    ],
+    [
+     "King",
+     "=[[kings|Vael of the Hollow]]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rules the Ivory Wastes, the Mirror Lakes and the Hollow Deeps. It spares vampires in good standing."
+  }
+ ]
+}

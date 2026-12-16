@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:mist_moss"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:silverbloom"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

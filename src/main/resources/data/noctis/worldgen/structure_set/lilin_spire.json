@@ -9,10 +9,6 @@
     "type": "noctis:spread",
     "spacing": 58,
     "separation": 19,
-    "salt": 30310003,
-    "exclusion_zone": {
-      "other_set": "noctis:giants_overworld",
-      "chunk_count": 6
-    }
+    "salt": 30310003
   }
 }

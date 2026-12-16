@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "noctis:ghostwood_planks"
+  ],
+  "result": {
+    "id": "noctis:ghostwood_button",
+    "count": 1
+  },
+  "group": "wooden_button"
+}

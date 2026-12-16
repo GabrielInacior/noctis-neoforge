@@ -39,7 +39,7 @@ final class Codex {
 
     @Override
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
-      if (level.isClientSide()) CodexScreen.open(clan);
+      if (level.isClientSide()) GuideScreen.open(clan);
       else if (user instanceof ServerPlayer p) Deeds.award(p, "codex");
       return InteractionResult.SUCCESS;
     }
@@ -260,7 +260,9 @@ final class Codex {
     for (var k : Fiends.KINDS) {
       String where = k.biomes().startsWith("overworld:")
           ? TC.s("Stalks the Overworld: %s", biomeName(k.biomes().substring(10)))
-          : TC.s("Haunts %s", String.join(", ", java.util.Arrays.stream(k.biomes().split(" ")).map(Codex::biomeName).toList()));
+          : k.limiar()
+              ? TC.s("Drifts in the Threshold: %s", String.join(", ", java.util.Arrays.stream(k.biomes().substring(7).split(" ")).map(Codex::biomeName).toList()))
+              : TC.s("Haunts %s", String.join(", ", java.util.Arrays.stream(k.biomes().split(" ")).map(Codex::biomeName).toList()));
       String trick = TC.s(switch (k.trick()) {
         case LEAP -> T.n("Pounces from a distance.");
         case BURN -> T.n("Spits fire.");
@@ -278,6 +280,11 @@ final class Codex {
         case WARD -> T.n("Heals and shields the creatures around it.");
         case LASH -> T.n("Drags you closer on a chain or a thread.");
         case MIASMA -> T.n("Fouls the air with a poison cloud.");
+        case MIRROR -> T.n("Replays the last art you cast, against you.");
+        case FERRY -> T.n("Drags you toward deep water and pulls you under.");
+        case WEAVE -> T.n("Weaves a blinding mist and steps into it.");
+        case SWARM -> T.n("Dives in a flight and dazzles with its light.");
+        case OMEN -> T.n("Shy and silver. Its presence soothes. Do not hunt it.");
       });
       list.add(e(net.minecraft.network.chat.Component.translatable("entity.noctis." + k.id()).getString(), "eclipse_shard",
           TC.s("%s. %s %s hearts.", where, trick, k.hp() / 2)));

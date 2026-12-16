@@ -1,0 +1,45 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "oaths/gunwarden",
+   "w": 480,
+   "h": 270,
+   "cap": "The oath portrait of the Hall of Oaths."
+  },
+  {
+   "t": "bloodline",
+   "line": "gunwarden"
+  },
+  {
+   "t": "h",
+   "text": "How it plays"
+  },
+  {
+   "t": "p",
+   "text": "The marksman. Projectiles deal 30% more damage and crossbows reload faster. Silver Shot fires a silver ball for 12 damage, 18 against vampires and werewolves, and uses Silver Shot ammunition (two silver nuggets and gunpowder make eight). A full set speeds up firearms. The weapon is the Silver Flintlock."
+  },
+  {
+   "t": "h",
+   "text": "Arts of this bloodline"
+  },
+  {
+   "t": "arts",
+   "pact": 3,
+   "line": "gunwarden"
+  },
+  {
+   "t": "h",
+   "text": "Oath, weapon and armour"
+  },
+  {
+   "t": "p",
+   "text": "The Oath is a one-use book: craft it, use it as a bound member of the pact and the bloodline is yours (the Hall of Oaths does the same without the item). The armour set and the signature weapon climb five tiers, from Initiate to Eternal. See [[gear_ladder|the gear ladder]]."
+  },
+  {
+   "t": "recipe",
+   "result": "oath_gunwarden",
+   "max": 1
+  }
+ ]
+}

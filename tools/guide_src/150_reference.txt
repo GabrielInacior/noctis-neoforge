@@ -1,0 +1,76 @@
+@page commands_config | cat=reference | icon=codex_vesper | see=controls,faq,atlas_books
+title: Commands and Configuration ¦ Comandos e configuração
+summary: Every /noctis command and the three settings in noctis-common.toml. ¦ Todos os comandos /noctis e as três opções de noctis-common.toml.
+# Commands ¦ Comandos
+Every command starts with /noctis and works for any player (none needs operator rights). Most are shortcuts for the menus; they exist so that keys can be bound in macros and so that you can play without the menus. ¦ Todo comando começa com /noctis e funciona para qualquer jogador (nenhum exige permissão de operador). A maioria é atalho para os menus; existem para que as teclas possam ser ligadas a macros e para que você possa jogar sem os menus.
+T| Command ¦ Comando | What it does ¦ O que faz
+R| `/noctis` | Opens the Pact menu ¦ Abre o menu do pacto
+R| `/noctis guide` | Opens this Guide ¦ Abre este Guia
+R| `/noctis web` | Opens the Blood Web ¦ Abre a Teia de Sangue
+R| `/noctis web <node>` | Takes the node with that number, if it is linked to your web and you have a point ¦ Pega o nó com esse número, se ele estiver ligado à sua teia e você tiver um ponto
+R| `/noctis skill1` to `skill20` | Takes the matching talent node of the Web core ¦ Pega o nó de talento correspondente do núcleo da Teia
+R| `/noctis equip <slot 1-6> <art>` | Puts an art in an Art Library slot (-1 clears it) ¦ Coloca uma arte em um espaço da Biblioteca de Artes (-1 limpa)
+R| `/noctis modify <art> <mod>` | Chooses the modifier (0 to 2) of an art, or -1 to clear ¦ Escolhe o modificador (0 a 2) de uma arte, ou -1 para limpar
+R| `/noctis wheel` | Opens the quick wheel of equipped arts ¦ Abre a roda rápida das artes equipadas
+R| `/noctis cast1` to `cast5` | Casts the art in that slot ¦ Lança a arte naquele espaço
+R| `/noctis form` | Transforms or returns to the mortal shape ¦ Transforma ou volta à forma mortal
+R| `/noctis return` | In the Threshold or in Gehena, returns you toward the Overworld ¦ No Limiar ou em Gehena, leva você de volta ao Mundo Superior
+R| `/noctis hall [line]` | Enters the Hall of Oaths; with a number from 0 to 11 swears that bloodline ¦ Entra no Salão dos Juramentos; com um número de 0 a 11 jura aquela linhagem
+R| `/noctis respec` | Resets your Web points after the cooldown (see [[web_respec|Respec]]) ¦ Reinicia seus pontos da Teia após a recarga (veja [[web_respec|Reiniciar]])
+!warn The numbers of nodes, arts and modifiers are the internal order of the game and can change between versions: use the menus unless you are scripting. ¦ Os números de nós, artes e modificadores são a ordem interna do jogo e podem mudar entre versões: use os menus, a menos que esteja criando scripts.
+# Configuration ¦ Configuração
+The file is config/noctis-common.toml, created after the first start of a world or server. Changes need a restart. ¦ O arquivo é config/noctis-common.toml, criado após a primeira partida em um mundo ou servidor. Mudanças pedem reinício.
+T| Setting ¦ Opção | Range ¦ Intervalo | Meaning ¦ Significado
+R| `structureSpacing` | 0.25 to 8, default 1 | Multiplies the distance between Noctis structures. 2 puts them twice as far apart, 0.5 packs them closer. Affects only chunks generated after the change. ¦ Multiplica a distância entre as estruturas de Noctis. 2 as põe duas vezes mais distantes, 0,5 as aproxima. Afeta apenas chunks gerados depois da mudança.
+R| `structureChance` | 0 to 1, default 1 | Chance that a chosen spot really generates. Lower it for emptier worlds without changing how far apart the structures that do appear are. ¦ Chance de um ponto escolhido realmente gerar. Reduza para mundos mais vazios sem mudar a distância entre as estruturas que aparecem.
+R| `worldBrain` | true or false, default true | Keeps the record of faction settlements, territories, relations and what each player owes each faction. Off switches it completely. ¦ Mantém o registro de assentamentos, territórios e relações das facções e do que cada jogador deve a cada facção. Desligado, a desativa por completo.
+# Keys and server ¦ Teclas e servidor
+All the keys are in Controls under the Noctis category: see [[controls|Controls]]. The client and the server must use the very same JAR. ¦ Todas as teclas estão em Controles na categoria Noctis: veja [[controls|Controles]]. O cliente e o servidor devem usar exatamente o mesmo JAR.
+
+@page glossary | cat=reference | icon=calice | see=welcome,faq
+title: Glossary ¦ Glossário
+summary: The words of Noctis in one list. ¦ As palavras de Noctis em uma lista.
+K| Pact ¦ Pacto | The oath that makes you a vampire, a werewolf or a hunter. ¦ O juramento que faz de você um vampiro, um lobisomem ou um caçador.
+K| Bloodline ¦ Linhagem | One of thirteen paths inside a pact, with its own arts, forms and gear. ¦ Um dos treze caminhos dentro de um pacto, com artes, formas e equipamento próprios.
+K| Blood XP, Blood Level ¦ XP de Sangue, Nível de Sangue | Your renown. The level opens stages, gear, rites and bosses. ¦ Sua fama. O nível abre estágios, equipamento, ritos e chefes.
+K| Stage ¦ Estágio | A band of Blood Levels, from I to VI. ¦ Uma faixa de Níveis de Sangue, de I a VI.
+K| Blood, Fury, Focus ¦ Sangue, Fúria, Foco | The energy of vampires, werewolves and hunters. ¦ A energia de vampiros, lobisomens e caçadores.
+K| Blood Web ¦ Teia de Sangue | The map of nodes where you spend points. ¦ O mapa de nós onde você gasta pontos.
+K| Art ¦ Arte | A spell or technique, cast from an equipped slot. ¦ Um feitiço ou técnica, lançado de um espaço equipado.
+K| Mastery ¦ Maestria | How well you know an art; it grows with use. ¦ O quanto você conhece uma arte; cresce com o uso.
+K| Form ¦ Forma | A transformation, such as bat, wolf or the hunter stance. ¦ Uma transformação, como morcego, lobo ou a postura do caçador.
+K| Rite ¦ Rito | An offering placed on a Pact Altar. ¦ Uma oferenda posta em um Altar do Pacto.
+K| Ichor ¦ Ícor | Pressed blood, the main offering. ¦ Sangue prensado, a principal oferenda.
+K| Rune, Socket ¦ Runa, Engaste | A carved stone you set into a socket of gear. ¦ Uma pedra entalhada que você engasta em um engaste do equipamento.
+K| Exposure ¦ Exposição | How much mortals have seen of your nature. ¦ O quanto os mortais viram da sua natureza.
+K| Standing ¦ Reputação | What a faction thinks of you, from refusal to honour. ¦ O que uma facção pensa de você, da recusa à honra.
+K| Grudge ¦ Rancor | What a faction holds against you; a ladder of eight rungs. ¦ O que uma facção guarda contra você; uma escada de oito degraus.
+K| Threshold (Limiar) ¦ Limiar | The mirror world reached by the Threshold Mirror. ¦ O mundo-espelho alcançado pelo Espelho do Limiar.
+K| Gehena | The deep realm beyond the Crimson Gate. ¦ O reino profundo além do Portal Carmesim.
+K| Thrall ¦ Servo | A villager bound by a vampire. ¦ Um aldeão vinculado por um vampiro.
+K| Eclipsed ¦ Eclipsado | A monster empowered by the Blood Moon. ¦ Um monstro fortalecido pela Lua de Sangue.
+
+@page faq | cat=reference | icon=blank_rune | see=glossary,commands_config,journey
+title: Questions and Answers ¦ Perguntas e respostas
+summary: The things players ask most, with the page that explains each. ¦ O que os jogadores mais perguntam, com a página que explica cada coisa.
+# Getting started ¦ Primeiros passos
+K| How do I open this Guide? ¦ Como abro este Guia? | Press `H`, use /noctis guide, or use any Codex or the Noctis Atlas in your hand. ¦ Aperte `H`, use /noctis guide, ou use qualquer Códice ou o Atlas de Noctis na mão.
+K| What do I do first? ¦ O que faço primeiro? | Follow the checklist in [[progress_overview|Progress]]; it shows the next step. ¦ Siga a lista em [[progress_overview|Progresso]]; ela mostra o próximo passo.
+K| I have no pact. ¦ Não tenho pacto. | Craft a relic and use it: see [[first_relic|your first relic]]. ¦ Crie uma relíquia e use-a: veja [[first_relic|sua primeira relíquia]].
+# The Web and arts ¦ A Teia e as artes
+K| I cannot take a Web node. ¦ Não consigo pegar um nó da Teia. | It must be linked to your web, you need a point to spend, and the Blood Level it asks for. See [[web_nodes|Nodes]]. ¦ Ele precisa estar ligado à sua teia, você precisa de um ponto e do Nível de Sangue que ele pede. Veja [[web_nodes|Nós]].
+K| My respec does not work. ¦ Meu reinício não funciona. | Wait for the form and respec cooldowns, and do not be transformed. See [[web_respec|Respec]]. ¦ Espere as recargas de forma e de reinício, e não esteja transformado. Veja [[web_respec|Reiniciar]].
+K| An art will not cast. ¦ Uma arte não lança. | Check the cost, the cooldown and the line of sight. [[art_casting|Casting]] lists the rules. ¦ Confira o custo, a recarga e a linha de visão. [[art_casting|Lançamento]] lista as regras.
+# Rites and bosses ¦ Ritos e chefes
+K| The altar does nothing. ¦ O altar não faz nada. | Check the offerings, the candles within 3 blocks and three clear blocks above, and that the game is not in peaceful mode. See [[rites_overview|Rites]]. ¦ Confira as oferendas, as velas a até 3 blocos e três blocos livres acima, e que o jogo não esteja no modo pacífico. Veja [[rites_overview|Ritos]].
+K| I cannot reach Gehena. ¦ Não consigo chegar a Gehena. | See [[crimson_gate|the Crimson Gate]]: it needs Blood Level 55, a frame of Profane Obsidian and the attuned key. ¦ Veja [[crimson_gate|o Portal Carmesim]]: ele exige Nível de Sangue 55, uma moldura de Obsidiana Profana e a chave sintonizada.
+# Society ¦ Sociedade
+K| A noble will not talk to me. ¦ Um nobre não fala comigo. | Their grudge against you reached rung 1. Sneak while talking to skip the refusal. See [[grudge_ladder|the ladder]]. ¦ O rancor deles contra você chegou ao degrau 1. Agache enquanto fala para pular a recusa. Veja [[grudge_ladder|a escada]].
+K| Hunters are chasing me. ¦ Caçadores estão me perseguindo. | See [[veil_exposure|Exposure]] and [[bounties|bounties]]. ¦ Veja [[veil_exposure|Exposição]] e [[bounties|recompensas]].
+K| How do I make peace? ¦ Como faço as pazes? | [[making_peace|Making peace]] explains what the game does and does not do today. ¦ [[making_peace|Fazendo as pazes]] explica o que o jogo faz e não faz hoje.
+# The world ¦ O mundo
+K| There are no structures near me. ¦ Não há estruturas perto de mim. | Spacing may be set high in the config, or the chunks were made before the mod. See [[commands_config|Configuration]]. ¦ O espaçamento pode estar alto na configuração, ou os chunks foram criados antes do mod. Veja [[commands_config|Configuração]].
+K| Can I play without the pact menus? ¦ Posso jogar sem os menus do pacto? | Yes: see [[commands_config|Commands]]. ¦ Sim: veja [[commands_config|Comandos]].
+# This Guide ¦ Este Guia
+K| Where are my bookmarks kept? ¦ Onde ficam meus marcadores? | On your computer, in config/noctis-guide.json. They are not part of the world. ¦ No seu computador, em config/noctis-guide.json. Não fazem parte do mundo.
+K| The pictures are placeholders. ¦ As imagens são provisórias. | Some prints are still to be captured; those pages show a framed card meanwhile. ¦ Algumas imagens ainda serão capturadas; essas páginas mostram um cartão emoldurado enquanto isso.

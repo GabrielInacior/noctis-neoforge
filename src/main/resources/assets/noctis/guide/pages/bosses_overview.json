@@ -1,0 +1,124 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/bosses_sheet",
+   "w": 512,
+   "h": 276,
+   "cap": "The great bosses of Noctis."
+  },
+  {
+   "t": "p",
+   "text": "Every boss is tuned for the Blood Level that opens it. Fight them in order and each is an even match; come far earlier and you will be hit for a large share of your health."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Boss",
+    "Where",
+    "Blood Level",
+    "Calling it"
+   ],
+   "rows": [
+    [
+     "[[gorged_one|The Gorged One]]",
+     "Overworld",
+     "=8",
+     "Trial of Hunger"
+    ],
+    [
+     "=[[fenrath|Fenrath the Feral]]",
+     "Overworld",
+     "=8",
+     "Trial of the Wild"
+    ],
+    [
+     "=[[kael|Witchfinder Kael]]",
+     "Overworld",
+     "=8",
+     "Trial of Zeal"
+    ],
+    [
+     "=[[maren|Countess Maren]]",
+     "Overworld",
+     "=18",
+     "Challenge of Vesper"
+    ],
+    [
+     "=[[hrodulf|Hrodulf]]",
+     "Overworld",
+     "=18",
+     "Challenge of Frostfang"
+    ],
+    [
+     "=[[aldric|Grandmaster Aldric]]",
+     "Overworld",
+     "=18",
+     "Challenge of the Dawn"
+    ],
+    [
+     "=[[bjarnulf|Jarl Bjarnulf]]",
+     "Bjornheim mead hall",
+     "=18",
+     "Enter the lair"
+    ],
+    [
+     "[[sovereigns|The Sovereigns]]",
+     "The Threshold",
+     "=28",
+     "Eye of Ender at a Pact Altar"
+    ],
+    [
+     "=[[vharn|Vharn]]",
+     "=Nether",
+     "=40",
+     "Rite of Cinders"
+    ],
+    [
+     "=[[nyx|Nyx]]",
+     "=End",
+     "=50",
+     "Rite of the Void"
+    ],
+    [
+     "[[kings|The Kings of Gehena]]",
+     "=Gehena",
+     "=70",
+     "Eye of Ender and a local gem"
+    ],
+    [
+     "[[seraph|The Hollow Seraph]]",
+     "=Gehena",
+     "=90",
+     "Rite of Ascension"
+    ]
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "trial"
+    },
+    {
+     "id": "elder"
+    },
+    {
+     "id": "sovereigns"
+    },
+    {
+     "id": "vharn"
+    },
+    {
+     "id": "nyx"
+    },
+    {
+     "id": "kings"
+    },
+    {
+     "id": "seraph"
+    }
+   ]
+  }
+ ]
+}

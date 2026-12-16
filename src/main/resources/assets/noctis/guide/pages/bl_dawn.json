@@ -1,0 +1,45 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "oaths/dawn",
+   "w": 480,
+   "h": 270,
+   "cap": "The oath portrait of the Hall of Oaths."
+  },
+  {
+   "t": "bloodline",
+   "line": "dawn"
+  },
+  {
+   "t": "h",
+   "text": "How it plays"
+  },
+  {
+   "t": "p",
+   "text": "The knight of the sun. +3 damage against the undead and clan guards take 15% more from your blows. Sunbolt fires a ray for 7 damage that ignites and reveals. A full set cuts the damage you take from monsters. The weapon is the Sunlance."
+  },
+  {
+   "t": "h",
+   "text": "Arts of this bloodline"
+  },
+  {
+   "t": "arts",
+   "pact": 3,
+   "line": "dawn"
+  },
+  {
+   "t": "h",
+   "text": "Oath, weapon and armour"
+  },
+  {
+   "t": "p",
+   "text": "The Oath is a one-use book: craft it, use it as a bound member of the pact and the bloodline is yours (the Hall of Oaths does the same without the item). The armour set and the signature weapon climb five tiers, from Initiate to Eternal. See [[gear_ladder|the gear ladder]]."
+  },
+  {
+   "t": "recipe",
+   "result": "oath_dawn",
+   "max": 1
+  }
+ ]
+}

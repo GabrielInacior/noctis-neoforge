@@ -40,12 +40,20 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 
 ## Project index
 
+- [Gehena generation](docs/GEHENA.md): the census, biome climate, ground, spawns and structure spacing of the Gehena dimension.
+- [The Limiar](docs/LIMIAR.md): role, biomes, exclusive blocks, spirits, sparse structures and sky of the Threshold dimension.
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
-- [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores and the gear ladder](docs/PROGRESSION.md).
+- [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
+- [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.
 - [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.
 - [Polish pass](docs/POLISH.md) and the [gaps audit](docs/GAPS.md).
 - [Screenshot gallery](docs/GALLERY.md), which separates natural terrain generation from staged previews.
 - [Build and authoring tools](docs/TOOLS.md): Java, Python, Blockbench and preview runs.
+- [Town interiors](docs/INTERIORS.md): the furnishing engine, its rules, the per-building checklist, stair direction, sealed voids and reachability (`tools/voidfill.py`).
+- [Dungeon and structure interiors](docs/INTERIORS_STRUCTURES.md): the room engine for dungeons, the ranked list of the 59 structures outside the towns, audit before and after, the generator-level rebuilds of seraph_gate, ember_bastion, penitent_monastery, vesper_manor, blood_cathedral and cinder_palace, the eighth batch (reachability audit, cathedral crypt, manor wings, monastery drums, open-air singles) the ninth (thorn_court towers and houses, big timber villages, road camps, ritual pit, loot-tier check) and the tenth (rooms by function in thorn_court, vharn_citadel, fang_hold, hunter_village, vesper_city and the nyx_sanctum nave).
+- [Block texture density](docs/BLOCK_TEXTURES.md): the vanilla-level pixel density pass and its metrics.
+- [Item icon craft](docs/ICON_TEXTURES.md): swords with their own silhouettes, one armour silhouette per line, tier and piece, rings and belts, the icon metric and what is not done.
+- [The Noctis Guide](docs/GUIDE.md): the in-game encyclopedia, its page format, pictures, translation and tests; [pictures still to capture](docs/GUIDE_SHOTS.md).
 - [Test evidence and remaining work](docs/TESTING.md) and the [release history](CHANGELOG.md).
 - [Translations](docs/i18n-report.md) and the shared [glossary](docs/GLOSSARY.md).
 - [Development handoff, in Portuguese](CLAUDE.md) and the [coordination log](docs/COORDENACAO.md).

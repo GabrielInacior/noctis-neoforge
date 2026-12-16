@@ -3,6 +3,7 @@ package br.noctis;
 import static br.noctis.Noctis.*;
 
 import java.util.*;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,10 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
@@ -21,7 +26,9 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -40,8 +47,10 @@ final class Fiends {
   /**
    * SUMMON calls up to three small allies (MINION), WARD heals and shields nearby fiends, LASH drags its prey
    * closer, MIASMA fouls the air around it with a poison cloud.
+   * The Limiar's own tricks: MIRROR replays the last art its prey cast, FERRY drags prey toward deep water, WEAVE lays a
+   * blinding mist and steps into it, SWARM dives in a pack and dazzles, OMEN is no attack at all: a neutral blessing.
    */
-  enum Trick { LEAP, BURN, FREEZE, FLY, SHRIEK, BURROW, DRAIN, SPLIT, CHARGE, BLINK, SHOOT, BURST, SUMMON, WARD, LASH, MIASMA }
+  enum Trick { LEAP, BURN, FREEZE, FLY, SHRIEK, BURROW, DRAIN, SPLIT, CHARGE, BLINK, SHOOT, BURST, SUMMON, WARD, LASH, MIASMA, MIRROR, FERRY, WEAVE, SWARM, OMEN }
 
   /** Summoners and the kind they call. */
   static final Map<String, String> MINION = Map.of("willow_wretch", "tear_moth", "vampire_matriarch", "vampire_bat", "packlord_werewolf", "young_werewolf");
@@ -53,12 +62,12 @@ final class Fiends {
      * base; Gehena multiplies them for players of level 55 to 100 in Exalted and Eternal gear.
      */
     int tier() {
-      if (biomes.contains("overworld")) return 0;
-      for (String deep : new String[] {"charnel_fields", "flesh_maw", "vein_caverns", "hollow_deeps", "frozen_catacombs"})
-        if (biomes.contains(deep)) return 3;
-      for (String far : new String[] {"ivory_wastes", "glacier_of_sorrow", "salt_of_ashes", "penitent_dunes", "obsidian_spires"})
-        if (biomes.contains(far)) return 2;
-      return 1;
+      return biomes.contains("overworld") || limiar() ? 0 : gehenaTier(biomes);
+    }
+
+    /** True for the creatures that live only in the Limiar (habitats written as "limiar:biome biome"). */
+    boolean limiar() {
+      return biomes.startsWith("limiar:");
     }
 
     /** Hit points as spawned. */
@@ -84,9 +93,23 @@ final class Fiends {
         case "spire_gargoyle" -> new float[] {1f, 1.7f};
         case "cinder_imp" -> new float[] {.6f, 1.6f};
         case "ash_revenant" -> new float[] {1.2f, 1.9f};
+        case "mirror_double" -> new float[] {.75f, 2.1f};
+        case "ferryman" -> new float[] {.8f, 2.4f};
+        case "mist_weaver" -> new float[] {1.1f, 2.3f};
+        case "lantern_moth" -> new float[] {.9f, .9f};
+        case "silver_stag" -> new float[] {1.1f, 1.9f};
         default -> new float[] {.7f, 2f};
       };
     }
+  }
+
+  /** Depth tier (1 to 3) of a Gehena biome id, or of a list of them: how hard its natives hit. */
+  static int gehenaTier(String biomes) {
+    for (String deep : new String[] {"charnel_fields", "flesh_maw", "vein_caverns", "hollow_deeps", "frozen_catacombs"})
+      if (biomes.contains(deep)) return 3;
+    for (String far : new String[] {"ivory_wastes", "glacier_of_sorrow", "salt_of_ashes", "penitent_dunes", "obsidian_spires"})
+      if (biomes.contains(far)) return 2;
+    return 1;
   }
 
   static final Kind[] KINDS = {
@@ -159,8 +182,61 @@ final class Fiends {
     new Kind("crypt_arbalist", "Crypt Arbalist", "fiend_crypt_arbalist", 30, 4, .26, 1.0, false, 0xc8c0a8, Trick.SHOOT, "overworld:#minecraft:is_overworld"),
     new Kind("pyre_archer", "Pyre Archer", "fiend_pyre_archer", 26, 3, .3, 1.0, false, 0xff7a2a, Trick.SHOOT, "overworld:minecraft:desert"),
     new Kind("grave_champion", "Grave Champion", "fiend_grave_champion", 70, 10, .25, 1.0, false, 0x6a6a7a, Trick.CHARGE, "overworld:#minecraft:is_overworld"),
-    new Kind("grave_herald", "Grave Herald", "fiend_grave_herald", 40, 5, .24, 1.0, false, 0x7a8ab0, Trick.WARD, "overworld:#minecraft:is_overworld")
+    new Kind("grave_herald", "Grave Herald", "fiend_grave_herald", 40, 5, .24, 1.0, false, 0x7a8ab0, Trick.WARD, "overworld:#minecraft:is_overworld"),
+    // The Limiar's own ecology (docs/LIMIAR.md): spirits of the twilight borderland, no Gehena blood and no Overworld mobs.
+    new Kind("mirror_double", "Mirror Double", "fiend_mirror_double", 38, 6, .3, 1.0, false, 0xcfe0ff, Trick.MIRROR, "limiar:shrine_downs wraith_moors pale_heath"),
+    new Kind("ferryman", "Ferryman Wraith", "fiend_ferryman", 52, 7, .22, 1.0, false, 0x6a7ab0, Trick.FERRY, "limiar:mirror_shallows gloam_marsh spirit_fen"),
+    new Kind("mist_weaver", "Mist Weaver", "fiend_mist_weaver", 34, 5, .26, 1.0, false, 0xb8c4d8, Trick.WEAVE, "limiar:wraith_moors gloam_marsh"),
+    new Kind("lantern_moth", "Lantern Moth", "fiend_lantern_moth", 10, 3, .34, 1.0, true, 0xc8f4d8, Trick.SWARM, "limiar:silverwood spirit_fen"),
+    new Kind("silver_stag", "Silver Stag", "fiend_silver_stag", 30, 0, .38, 1.0, false, 0xdfe9ff, Trick.OMEN, "limiar:silverwood pale_heath shrine_downs")
   };
+
+  /** Fiends a quest may ask for in Gehena: the Limiar's spirits never cross the mirror. */
+  static Kind[] gehenaQuestKinds() {
+    return Arrays.stream(KINDS).filter(k -> !k.limiar()).toArray(Kind[]::new);
+  }
+
+  /** Blocks the Limiar's land creatures stand on when they spawn naturally (data/noctis/tags/block/limiar_ground.json). */
+  static final TagKey<Block> LIMIAR_GROUND = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("noctis", "limiar_ground"));
+
+  /** The call of each Limiar creature is a voice that already exists: no new audio. */
+  static String voice(Kind k) {
+    return switch (k.id()) {
+      case "mirror_double" -> "glass_wraith";
+      case "ferryman" -> "drowned_sailor";
+      case "mist_weaver" -> "mourner";
+      case "lantern_moth" -> "tear_moth";
+      case "silver_stag" -> "bone_chorister";
+      default -> k.id();
+    };
+  }
+
+  /** The last art a player cast and when: the Mirror Double plays it back at them. */
+  record Echo(Spellcraft.Spell spell, long at) {}
+
+  static final Map<UUID, Echo> ECHOES = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Called from Spellcraft.cast: remembers the art. */
+  static void noted(Player p, Spellcraft.Spell s) {
+    ECHOES.put(p.getUUID(), new Echo(s, p.level().getGameTime()));
+  }
+
+  /**
+   * Natural spawn rule of the Limiar's creatures: never in Peaceful, no light rule (the Limiar is a permanent dusk), land
+   * creatures on the Limiar ground blocks only, the ferryman within a few blocks of water, the stag a little rarer. Spawners,
+   * eggs and commands are not restricted.
+   */
+  static boolean limiarSpawn(String id, net.minecraft.world.level.ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, net.minecraft.util.RandomSource random) {
+    if (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL && !id.equals("silver_stag")) return false;
+    if (reason != EntitySpawnReason.NATURAL && reason != EntitySpawnReason.CHUNK_GENERATION) return true;
+    if (!level.getBlockState(pos.below()).is(LIMIAR_GROUND)) return false;
+    if (id.equals("ferryman")) {
+      for (BlockPos q : BlockPos.betweenClosed(pos.offset(-5, -2, -5), pos.offset(5, 0, 5)))
+        if (level.getFluidState(q).is(FluidTags.WATER)) return true;
+      return false;
+    }
+    return !id.equals("silver_stag") || random.nextInt(3) == 0;
+  }
 
   static int indexOf(String id) {
     for (int i = 0; i < KINDS.length; i++) if (KINDS[i].id().equals(id)) return i;
@@ -202,10 +278,22 @@ final class Fiends {
     bus.addListener((RegisterSpawnPlacementsEvent e) -> {
       for (int i = 0; i < HOLDERS.size(); i++) {
         var h = HOLDERS.get(i);
+        if (KINDS[i].limiar()) {
+          String id = KINDS[i].id();
+          e.register(h.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+              (type, level, reason, pos, random) -> limiarSpawn(id, level, reason, pos, random),
+              RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        }
         // Flyers of the open sea have no floor to stand on: they may appear in the air above the water.
-        if (KINDS[i].flying() && aquatic(KINDS[i]))
+        else if (KINDS[i].flying() && aquatic(KINDS[i]))
           e.register(h.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
               (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL,
+              RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // Creatures of the blood seas and lakes spawn in the blood (it is in the water fluid tag) or on dry ground beside it.
+        else if (aquatic(KINDS[i]))
+          e.register(h.get(), (level, pos, type) -> SpawnPlacementTypes.ON_GROUND.isSpawnPositionOk(level, pos, type)
+                  || SpawnPlacementTypes.IN_WATER.isSpawnPositionOk(level, pos, type), Heightmap.Types.OCEAN_FLOOR,
+              (type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
               RegisterSpawnPlacementsEvent.Operation.REPLACE);
         else
           e.register(h.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -218,20 +306,23 @@ final class Fiends {
   static class Fiend extends Monster {
     final int kind;
     int trickClock;
+    /** The Mist Weaver's mist: where it lies and until when (game time). */
+    net.minecraft.world.phys.Vec3 mistAt;
+    long mistEnd;
 
     @Override
     protected net.minecraft.sounds.SoundEvent getAmbientSound() {
-      return Sounds.get("voice." + KINDS[kind].id() + ".ambient");
+      return Sounds.get("voice." + voice(KINDS[kind]) + ".ambient");
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
-      return Sounds.get("voice." + KINDS[kind].id() + ".hurt");
+      return Sounds.get("voice." + voice(KINDS[kind]) + ".hurt");
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getDeathSound() {
-      return Sounds.get("voice." + KINDS[kind].id() + ".death");
+      return Sounds.get("voice." + voice(KINDS[kind]) + ".death");
     }
 
     Fiend(EntityType<? extends Monster> type, Level level, int kind) {
@@ -243,6 +334,31 @@ final class Fiends {
 
     Kind data() {
       return KINDS[kind];
+    }
+
+    /**
+     * The fiends of the Overworld rosters also haunt Gehena (tools/gehena_world.py ECOLOGY). Their table numbers are the
+     * Overworld base, so a natural spawn, egg or spawner in Gehena scales them to the tier of the biome they stand in, as
+     * the registered attributes do for the natives.
+     */
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData group) {
+      var out = super.finalizeSpawn(level, difficulty, reason, group);
+      if (data().tier() == 0 && !data().limiar() && level.getLevel().dimension() == Gehena.KEY) {
+        int tier = gehenaTier(level.getBiome(blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse(""));
+        var id = Identifier.fromNamespaceAndPath("noctis", "gehena_tier");
+        gehenaMod(Attributes.MAX_HEALTH, id, new float[] {1f, 8f, 12f, 16f}[tier] - 1);
+        gehenaMod(Attributes.ATTACK_DAMAGE, id, new float[] {1f, 4f, 5f, 6f}[tier] - 1);
+        gehenaMod(Attributes.ARMOR, id, tier * .7f);
+        setHealth(getMaxHealth());
+      }
+      return out;
+    }
+
+    private void gehenaMod(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, Identifier id, double by) {
+      var instance = getAttribute(attribute);
+      if (instance != null && !instance.hasModifier(id))
+        instance.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, by, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 
     @Override
@@ -258,6 +374,17 @@ final class Fiends {
 
     @Override
     protected void registerGoals() {
+      // registerGoals runs inside the Mob constructor, before `kind` is set: read the kind from the entity type.
+      if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath().equals("silver_stag")) {
+        // The omen is shy: it keeps its distance, bolts when hurt and never hunts.
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new PanicGoal(this, 1.7));
+        goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, 6f, 1.0, 1.4));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, .7));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        return;
+      }
       goalSelector.addGoal(0, new FloatGoal(this));
       goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, false));
       goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, .8));
@@ -278,7 +405,20 @@ final class Fiends {
       var t = getTarget();
       var k = data();
       if (tickCount % 10 == 0) l.sendParticles(new DustParticleOptions(k.color, .9f), getX(), getY() + getBbHeight() * .6, getZ(), 1, .2, .3, .2, 0);
+      if (k.trick == Trick.OMEN) {
+        omen(l);
+        return;
+      }
+      if (mistAt != null) mist(l);
       if (t == null || !t.isAlive()) return;
+      // The ferryman keeps what the water takes: a swimmer in its reach sinks into the dark and cannot kick free.
+      if (k.trick == Trick.FERRY && t.isInWater() && distanceToSqr(t) < 400 && tickCount % 20 == 0) {
+        buff(t, MobEffects.DARKNESS, 100, 0);
+        buff(t, MobEffects.SLOWNESS, 60, 1);
+        t.setDeltaMovement(t.getDeltaMovement().add(0, -.12, 0));
+        t.hurtMarked = true;
+        l.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, t.getX(), t.getY() + .3, t.getZ(), 10, .3, .1, .3, .02);
+      }
       trickClock++;
       double dist = distanceToSqr(t);
       // Flyers hover a little above their prey.
@@ -443,6 +583,51 @@ final class Fiends {
             trickClock = 0;
           }
         }
+        case MIRROR -> mirror(l, t, dist);
+        case FERRY -> {
+          if (dist < 256 && hasLineOfSight(t)) {
+            // Toward the nearest water within 12 blocks of the prey; with none in reach, it simply drags them to its pole.
+            BlockPos water = nearestWater(l, t.blockPosition(), 12);
+            var goal = water == null ? position() : net.minecraft.world.phys.Vec3.atBottomCenterOf(water);
+            var pull = new Vec3(goal.x - t.getX(), 0, goal.z - t.getZ());
+            if (pull.lengthSqr() > .04) pull = pull.normalize().scale(.9);
+            t.setDeltaMovement(t.getDeltaMovement().add(pull.x, .25, pull.z));
+            t.hurtMarked = true;
+            buff(t, MobEffects.SLOWNESS, 40, 1);
+            for (int i = 1; i <= 12; i++) {
+              var v = getEyePosition().lerp(t.getEyePosition(), i / 12.);
+              l.sendParticles(new DustParticleOptions(0xc8e0ff, 1f), v.x, v.y, v.z, 1, .03, .03, .03, 0);
+            }
+            l.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.CHAIN_HIT, SoundSource.HOSTILE, 1, .6f);
+            trickClock = 0;
+          }
+        }
+        case WEAVE -> {
+          if (dist < 576) {
+            mistAt = t.position();
+            mistEnd = l.getGameTime() + 120;
+            mist(l);
+            stepNear(l, t, 4);
+            trickClock = 0;
+          }
+        }
+        case SWARM -> {
+          // A moth dives like any flyer, but a flight strikes together: the closer its kin, the harder each sting.
+          if (dist < 144) {
+            var to = t.position().add(0, t.getBbHeight() * .6, 0).subtract(position()).normalize();
+            setDeltaMovement(to.scale(.9));
+            hurtMarked = true;
+            if (dist < 9) {
+              int flock = Math.min(4, l.getEntitiesOfClass(Fiend.class, getBoundingBox().inflate(6), f -> f != this && f.kind == kind && f.isAlive()).size());
+              buff(t, MobEffects.GLOWING, 100, 0);
+              buff(t, MobEffects.BLINDNESS, 30 + flock * 10, 0);
+              if (flock > 0) t.hurtServer(l, damageSources().mobAttack(this), flock);
+              l.sendParticles(ParticleTypes.GLOW, t.getX(), t.getEyeY(), t.getZ(), 8, .3, .3, .3, .02);
+            }
+            trickClock = 40;
+          }
+        }
+        case OMEN -> {}
         case BLINK -> {
           if (dist < 400) {
             l.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1, getZ(), 20, .3, .6, .3, .05);
@@ -452,6 +637,118 @@ final class Fiends {
           }
         }
       }
+    }
+
+    /** The Mirror Double plays the prey's last art back at them, or, with none to copy, strikes with their own reflection. */
+    private void mirror(ServerLevel l, LivingEntity t, double dist) {
+      if (dist >= 400 || !hasLineOfSight(t)) return;
+      var echo = t instanceof Player pl ? ECHOES.get(pl.getUUID()) : null;
+      var from = getEyePosition();
+      l.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1, getZ(), 16, .3, .6, .3, .04);
+      if (echo != null && l.getGameTime() - echo.at() < 1200) {
+        var s = echo.spell();
+        float dmg = Math.max(2f, Math.min(10f, s.dmg() * .6f));
+        var style = switch (s.shape()) {
+          case BOLT, LANCE -> SpellCue.Style.THREAD;
+          case CONE -> SpellCue.Style.SWEEP;
+          case NOVA, BURST -> SpellCue.Style.WAVE;
+          case ZONE, TRAP -> SpellCue.Style.FIELD;
+          case CHAIN -> SpellCue.Style.ARC;
+          default -> SpellCue.Style.SIGIL;
+        };
+        if (s.shape() == Spellcraft.Shape.DASH || s.shape() == Spellcraft.Shape.BLINK) stepNear(l, t, 2);
+        if (t instanceof ServerPlayer sp) SpellCue.send(sp, style, s, from, t.getEyePosition(), Math.max(1.5, s.size()));
+        l.sendParticles(new DustParticleOptions(s.color(), 1.3f), t.getX(), t.getEyeY(), t.getZ(), 14, .3, .3, .3, 0);
+        t.hurtServer(l, damageSources().magic(), dmg);
+        l.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.2f, .8f);
+      } else {
+        // Nothing to copy: the reflection of their own weapon arm. Weakness, and a small cut.
+        buff(t, MobEffects.WEAKNESS, 60, 0);
+        t.hurtServer(l, damageSources().magic(), 3);
+        l.sendParticles(ParticleTypes.END_ROD, t.getX(), t.getEyeY(), t.getZ(), 10, .3, .3, .3, .02);
+      }
+      trickClock = 0;
+    }
+
+    /** The mist's upkeep: it drifts for six seconds, blinds whoever stands in it and mends the weaver. */
+    private void mist(ServerLevel l) {
+      if (mistAt == null) return;
+      if (l.getGameTime() > mistEnd) {
+        mistAt = null;
+        return;
+      }
+      if (tickCount % 5 == 0) {
+        l.sendParticles(ParticleTypes.CLOUD, mistAt.x, mistAt.y + .6, mistAt.z, 14, 1.8, .5, 1.8, .01);
+        l.sendParticles(new DustParticleOptions(0xdde6f4, 1.8f), mistAt.x, mistAt.y + 1, mistAt.z, 6, 1.6, .6, 1.6, 0);
+      }
+      if (tickCount % 10 == 0) {
+        for (var p : l.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(mistAt, mistAt).inflate(3.5, 2, 3.5))) {
+          buff(p, MobEffects.BLINDNESS, 40, 0);
+          buff(p, MobEffects.DARKNESS, 80, 0);
+        }
+        if (position().distanceToSqr(mistAt) < 25) heal(1);
+      }
+    }
+
+    /** Steps through the mist to a safe standing place about {@code range} blocks from the prey. */
+    private void stepNear(ServerLevel l, LivingEntity t, double range) {
+      for (int tries = 0; tries < 8; tries++) {
+        double a = random.nextDouble() * Math.PI * 2;
+        double x = t.getX() + Math.cos(a) * range, z = t.getZ() + Math.sin(a) * range;
+        var ground = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(x, t.getY(), z));
+        if (Math.abs(ground.getY() - t.getY()) > 3 || !l.getFluidState(ground.below()).isEmpty()) continue;
+        l.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1, getZ(), 14, .3, .6, .3, .04);
+        teleportTo(x, ground.getY(), z);
+        l.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1, getZ(), 14, .3, .6, .3, .04);
+        return;
+      }
+    }
+
+    /** The nearest water surface within {@code r} blocks of {@code c} (a block of water with air above it), or null. */
+    private static BlockPos nearestWater(ServerLevel l, BlockPos c, int r) {
+      BlockPos best = null;
+      double bd = Double.MAX_VALUE;
+      for (BlockPos q : BlockPos.betweenClosed(c.offset(-r, -3, -r), c.offset(r, 2, r))) {
+        if (!l.getFluidState(q).is(FluidTags.WATER) || !l.getFluidState(q.above()).isEmpty() || !l.isEmptyBlock(q.above())) continue;
+        double d = q.distSqr(c);
+        if (d < bd) {
+          bd = d;
+          best = q.immutable();
+        }
+      }
+      return best;
+    }
+
+    /** The Silver Stag: a slow blessing on whoever walks near it, and a silver trail where it goes. */
+    private void omen(ServerLevel l) {
+      if (tickCount % 4 == 0) l.sendParticles(new DustParticleOptions(0xdfe9ff, 1.1f), getX(), getY() + .2, getZ(), 1, .25, .05, .25, 0);
+      if (tickCount % 40 == 0) l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.9, getZ(), 3, .3, .2, .3, .01);
+      if (tickCount % 20 != 0) return;
+      for (var p : l.getEntitiesOfClass(Player.class, getBoundingBox().inflate(10), x -> !x.isSpectator())) {
+        buff(p, MobEffects.REGENERATION, 80, 0);
+        buff(p, MobEffects.NIGHT_VISION, 260, 0);
+        l.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 2, .3, .5, .3, .01);
+      }
+    }
+
+    /** Hurt, the omen blinks 8 to 12 blocks away in a flurry of silver and runs. */
+    @Override
+    public boolean hurtServer(ServerLevel l, DamageSource source, float amount) {
+      boolean hit = super.hurtServer(l, source, amount);
+      if (hit && isAlive() && data().trick() == Trick.OMEN) {
+        l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1, getZ(), 24, .4, .8, .4, .06);
+        for (int tries = 0; tries < 8; tries++) {
+          double a = random.nextDouble() * Math.PI * 2, r = 8 + random.nextDouble() * 4;
+          double x = getX() + Math.cos(a) * r, z = getZ() + Math.sin(a) * r;
+          var ground = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(x, getY(), z));
+          if (Math.abs(ground.getY() - getY()) > 4 || !l.getFluidState(ground.below()).isEmpty()) continue;
+          teleportTo(x, ground.getY(), z);
+          break;
+        }
+        l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1, getZ(), 24, .4, .8, .4, .06);
+        buff(this, MobEffects.SPEED, 80, 1);
+      }
+      return hit;
     }
 
     @Override
@@ -465,6 +762,12 @@ final class Fiends {
           buff(p, MobEffects.POISON, 120, 1);
           buff(p, MobEffects.NAUSEA, 100, 0);
         }
+      }
+      // Killing the omen is a theft: the dusk turns away from its killer for ten seconds.
+      if (data().trick() == Trick.OMEN && source.getEntity() instanceof ServerPlayer killer) {
+        buff(killer, MobEffects.DARKNESS, 200, 0);
+        buff(killer, MobEffects.WEAKNESS, 200, 0);
+        say(killer, T.tr("§7The silver stag falls. The dusk turns away from you."));
       }
       // Summoned allies leave nothing behind, so a summoner is not a farm.
       if (getPersistentData().contains("noctisChoir")) return;

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#noctis:ghostwood_logs"
+  ],
+  "result": {
+    "id": "noctis:ghostwood_planks",
+    "count": 4
+  },
+  "group": "planks"
+}

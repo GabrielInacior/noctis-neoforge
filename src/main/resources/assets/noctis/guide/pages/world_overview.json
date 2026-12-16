@@ -1,0 +1,52 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "Blood Level",
+    "What you do there"
+   ],
+   "rows": [
+    [
+     "Overworld",
+     "=1 to 100",
+     "Ores, clan towns and strongholds, dungeons, factions, the first bosses"
+    ],
+    [
+     "The Threshold",
+     "=2 to 28",
+     "Oaths, Seals, Trials, the three Sovereigns"
+    ],
+    [
+     "=Nether",
+     "=25 to 60",
+     "Cinnabar, Vharn and the key of the Crimson Gate"
+    ],
+    [
+     "=End",
+     "=40 to 75",
+     "Nyx and the second half of the key"
+    ],
+    [
+     "=Gehena",
+     "=55 to 100",
+     "Houses, kings, Gehenite, the Hollow Seraph"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[overworld_additions|What Noctis adds to the Overworld]]",
+    "[[limiar_world|The Threshold]] and [[limiar_biomes|its biomes]]",
+    "[[nether_end|The Nether and the End]]",
+    "[[gehena_world|Gehena]], [[gehena_biomes|its biomes]] and [[crimson_gate|the Crimson Gate]]"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Blood XP pays most inside the window of each dimension: see [[blood_level|Blood XP and Blood Level]]."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:mirror_shallows"
+  ],
+  "spawners": {
+    "type": "noctis:ferryman",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

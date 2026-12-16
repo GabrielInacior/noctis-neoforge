@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "hemomancy_table"
+  },
+  {
+   "t": "alchemy",
+   "station": "HEMOMANCY"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_frost_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_frost_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_frost_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_frost_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_frost_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_moonhowl_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_moonhowl_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_moonhowl_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_moonhowl_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_moonhowl_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_bloodmaw_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_bloodmaw_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_bloodmaw_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_bloodmaw_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_bloodmaw_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_thornhide_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_thornhide_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_thornhide_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_thornhide_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_thornhide_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bone_recurve",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:moonclaw",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:moonhowl_glaive",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:twin_kukris",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8
+        }
+      ]
+    }
+  ],
+  "random_sequence": "noctis:chests/towns/armoury_ashen"
+}

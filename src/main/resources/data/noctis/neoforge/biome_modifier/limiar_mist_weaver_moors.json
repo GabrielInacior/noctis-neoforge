@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:wraith_moors",
+    "noctis:glass_cliffs",
+    "noctis:mirror_shallows"
+  ],
+  "spawners": {
+    "type": "noctis:mist_weaver",
+    "weight": 18,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

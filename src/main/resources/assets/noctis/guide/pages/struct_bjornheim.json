@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Bjornheim is a hold of its own, allied with Frostfang. Its folk speak of axes, mead and sagas."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "Rank",
+    "Biomes"
+   ],
+   "rows": [
+    [
+     "Bjornheim Steading",
+     "=3",
+     "Taiga, snowy taiga, old growth, grove, snowy plains, hills"
+    ],
+    [
+     "Bjorn Longship",
+     "=1",
+     "Beaches, cold oceans, rivers, stony shores"
+    ],
+    [
+     "Bjornheim Mead Hall",
+     "lair",
+     "Taiga, snowy taiga, grove, snowy slopes, hills"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The traders of Bjornheim sell honey and axes; the mead-brewers sell barkskin salves; the Jarl sells an Eternal blade at the top standing. The mead hall holds the lair of [[bjarnulf|Jarl Bjarnulf]]."
+  },
+  {
+   "t": "img",
+   "src": "guide/bjornheim",
+   "w": 400,
+   "h": 296,
+   "cap": "=Bjornheim."
+  }
+ ]
+}

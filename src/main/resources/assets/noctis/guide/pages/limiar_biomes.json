@@ -1,0 +1,77 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each biome has its own ground, relief and signature feature, so you can tell them apart at a glance."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Biome",
+    "Share",
+    "Relief",
+    "Signature"
+   ],
+   "rows": [
+    [
+     "Pale Heath",
+     "=20%",
+     "Flat, open",
+     "Standing stones, mirror pools, sparse trees"
+    ],
+    [
+     "Shrine Downs",
+     "=18%",
+     "Rolling",
+     "Stone gates, lamp posts, polished plinths, monoliths"
+    ],
+    [
+     "Silverwood",
+     "=17%",
+     "Rolling, forested",
+     "Dense ghostwood conifers, glow-cap rings"
+    ],
+    [
+     "Gloam Marsh",
+     "=8%",
+     "Flat, wet",
+     "Willows, fallen logs, peat pools"
+    ],
+    [
+     "Wraith Moors",
+     "=9%",
+     "Rugged",
+     "Dead snags, cairns, boulders"
+    ],
+    [
+     "Glass Cliffs",
+     "=9%",
+     "Ranges",
+     "Veins of mirror glass in the cliff faces"
+    ],
+    [
+     "Spirit Fen",
+     "=6%",
+     "Flat with many pools",
+     "Lanterns on fence stalks, wisp reeds"
+    ],
+    [
+     "Mirror Shallows",
+     "=14%",
+     "Lakes and sand islands",
+     "Glass shards, silver-violet water"
+    ],
+    [
+     "Gloam Caverns",
+     "below",
+     "Caves",
+     "Glow-caps, lanterns, moss"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The shares are those of the world generator's climate."
+  }
+ ]
+}

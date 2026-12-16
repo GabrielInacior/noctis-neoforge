@@ -1,0 +1,83 @@
+@page web_overview | cat=web | icon=codex_vesper | see=web_nodes,web_spokes,web_core
+title: The Blood Web ¦ A Teia de Sangue
+summary: The constellation where every Blood Level point is spent: attributes, passives, arts and forms. ¦ A constelação onde cada ponto de Nível de Sangue é gasto: atributos, passivas, artes e formas.
+img: blood_web | The Blood Web (`J`): the pact core in the middle and six spokes around it. ¦ A Teia de Sangue (`J`): o núcleo do pacto no centro e seis raios ao redor.
+Press `J` once you have sworn an oath. The Web is one map shared by all pacts, with the pact's own core in the middle. Every Blood Level gives a point, and every second level one more: spend them on nodes that touch what you already own. ¦ Aperte `J` depois de jurar um juramento. A Teia é um mapa único para todos os pactos, com o núcleo do pacto no centro. Cada Nível de Sangue dá um ponto, e a cada dois níveis mais um: gaste-os em nós que tocam o que você já possui.
+# Moving around ¦ Movendo-se
+- Drag to pan and scroll to zoom. `F` fits the whole web on screen; `R` resets the view. ¦ Arraste para mover e role para dar zoom. `F` ajusta a teia inteira à tela; `R` reinicia a visão.
+- Hover a node to read its requirements and click it to take it. A node needs a Blood Level and a neighbour you already own, and costs one point. ¦ Passe o mouse sobre um nó para ler seus requisitos e clique para tomá-lo. Um nó exige um Nível de Sangue e um vizinho que você já possui, e custa um ponto.
+- Art nodes need the Blood Level of the art they hold. ¦ Nós de arte exigem o Nível de Sangue da arte que guardam.
+img: web_trees | The three pact webs have the same shape and different cores. ¦ As três teias de pacto têm a mesma forma e núcleos diferentes.
+# What lives in the Web ¦ O que vive na Teia
+- The pact core: talents, the four innate powers and their upgrades ([[web_core|the core]]). ¦ O núcleo do pacto: talentos, os quatro poderes inatos e suas melhorias ([[web_core|o núcleo]]).
+- Six spokes of attributes, notables, boons and a keystone each ([[web_spokes|the spokes]]). ¦ Seis raios de atributos, notáveis, dádivas e uma pedra-chave cada ([[web_spokes|os raios]]).
+- Art slots on every spoke: the arts of your pact and bloodline, learned by taking their node ([[web_nodes|node kinds]]). ¦ Espaços de arte em cada raio: as artes do seu pacto e linhagem, aprendidas ao tomar o nó delas ([[web_nodes|tipos de nó]]).
+- Forms, which fit the form slot ([[forms_overview|Forms]]). ¦ Formas, que cabem no espaço de forma ([[forms_overview|Formas]]).
+check: keystone
+!tip Wrong turn? [[web_respec|Respec]] clears the build and keeps your Blood Level. ¦ Caminho errado? A [[web_respec|redistribuição]] apaga a build e mantém seu Nível de Sangue.
+
+@page web_nodes | cat=web | icon=blank_rune | see=web_spokes,web_core
+title: Node Kinds ¦ Tipos de nó
+summary: Minor, notable, keystone, boon, talent, power and art nodes. ¦ Nós menores, notáveis, pedras-chave, dádivas, talentos, poderes e artes.
+T| Node ¦ Nó | What it does ¦ O que faz
+R| Origin ¦ Origem | The centre of the Web. ¦ O centro da Teia.
+R| Minor ¦ Menor | A small boost to one attribute. ¦ Um pequeno reforço a um atributo.
+R| Notable ¦ Notável | A named node with larger boosts. ¦ Um nó com nome e reforços maiores.
+R| Keystone ¦ Pedra-chave | The end of a spoke: a rule that changes how you fight. ¦ O fim de um raio: uma regra que muda como você luta.
+R| Boon ¦ Dádiva | A permanent potion effect. It can differ by pact: Sun's Denial is fire resistance for werewolves and hunters and a sunshield for vampires. ¦ Um efeito de poção permanente. Pode variar por pacto: a Negação do Sol é resistência ao fogo para lobisomens e caçadores e um escudo solar para vampiros.
+R| Talent ¦ Talento | A passive of your pact, in the core. ¦ Uma passiva do seu pacto, no núcleo.
+R| Power ¦ Poder | One of the four innate powers of your pact, in the core. ¦ Um dos quatro poderes inatos do seu pacto, no núcleo.
+R| Art ¦ Arte | A slot that teaches one art of your pact or bloodline. ¦ Um espaço que ensina uma arte do seu pacto ou linhagem.
+# Minor node values ¦ Valores dos nós menores
+Each minor node adds one step of its attribute. ¦ Cada nó menor soma um degrau do seu atributo.
+T| Attribute ¦ Atributo | Per minor node ¦ Por nó menor
+R| Max Health ¦ Vida Máxima | +2
+R| Melee Damage ¦ Dano Corpo a Corpo | +4%
+R| Ranged Damage ¦ Dano à Distância | +5%
+R| Critical Chance ¦ Chance de Crítico | +2%
+R| Critical Damage ¦ Dano Crítico | +8%
+R| Armor ¦ Armadura | +1.5
+R| Armor Toughness ¦ Resistência da Armadura | +1
+R| Movement Speed ¦ Velocidade de Movimento | +2%
+R| Attack Speed ¦ Velocidade de Ataque | +3%
+R| Lifesteal ¦ Roubo de Vida | +1%
+R| Energy Capacity ¦ Capacidade de Energia | +6
+R| Energy Gain ¦ Ganho de Energia | +6%
+R| Art Power ¦ Poder das Artes | +6%
+R| Cooldown Recovery ¦ Recuperação de Recarga | +3%
+R| Health Regeneration ¦ Regeneração de Vida | +0.1 per second ¦ +0,1 por segundo
+R| Knockback Resistance ¦ Resistência a Repulsão | +4%
+
+@page web_spokes | cat=web | icon=bloodstone | see=web_nodes,web_overview
+title: The Six Spokes ¦ Os seis raios
+summary: Vitality, Might, Precision, Arcana, Guard and Shadow: what each one raises and its keystone. ¦ Vitalidade, Poderio, Precisão, Arcana, Guarda e Sombra: o que cada um aumenta e sua pedra-chave.
+Every spoke has a theme of attributes, six notable nodes, two boons and a keystone at the end. ¦ Cada raio tem um tema de atributos, seis nós notáveis, duas dádivas e uma pedra-chave no fim.
+web: spokes
+
+@page web_core | cat=web | icon=elder_heart | see=web_overview,forms_overview,art_casting
+title: The Pact Core: Talents and Powers ¦ O núcleo do pacto: talentos e poderes
+summary: The inner rings of the Web: eight talents, four innate powers and their upgrades. ¦ Os anéis internos da Teia: oito talentos, quatro poderes inatos e suas melhorias.
+The middle of the Web belongs to your pact. The inner ring holds the **eight talents** below. The outer ring holds the **four innate powers**, each followed by an upgrade, and four general talents. The first active power is free for a bound character. ¦ O meio da Teia pertence ao seu pacto. O anel interno guarda os **oito talentos** abaixo. O anel externo guarda os **quatro poderes inatos**, cada um seguido de uma melhoria, e quatro talentos gerais. O primeiro poder ativo é gratuito para um personagem preso a um pacto.
+# Talents ¦ Talentos
+## Vampire ¦ Vampiro
+web: talents 1
+## Werewolf ¦ Lobisomem
+web: talents 2
+## Hunter ¦ Caçador
+web: talents 3
+# Innate powers ¦ Poderes inatos
+The innate powers are the five arts of the quick wheel until you replace them from the Art Library. Costs and cooldowns are the base ones. ¦ Os poderes inatos são as cinco artes da roda rápida até você substituí-los pela Biblioteca de Artes. Custos e recargas são os valores base.
+## Vampire ¦ Vampiro
+web: powers 1
+## Werewolf ¦ Lobisomem
+web: powers 2
+## Hunter ¦ Caçador
+web: powers 3
+
+@page web_respec | cat=web | icon=elixir | see=web_overview
+title: Respec: Rebuilding Your Web ¦ Redistribuição: refazendo sua Teia
+summary: How to clear your build without losing your Blood Level. ¦ Como apagar sua build sem perder seu Nível de Sangue.
+Open the Pact Menu (`K`) and use Respec, then confirm. It clears every node you took and gives the points back. Your Blood Level and Blood XP stay. ¦ Abra o Menu do Pacto (`K`) e use Redistribuir, depois confirme. Isso apaga todo nó que você tomou e devolve os pontos. Seu Nível de Sangue e XP de Sangue continuam.
+- Respec has a cooldown of 60 seconds. It is refused while you are transformed or while your form cooldown runs. ¦ A redistribuição tem recarga de 60 segundos. Ela é recusada enquanto você está transformado ou durante a recarga da sua forma.
+- The command `/noctis respec` does the same at once. ¦ O comando `/noctis respec` faz o mesmo na hora.
+!warn This is not the Elixir of Oblivion. The Elixir clears your pact, Blood Level and everything else. ¦ Isto não é o Elixir do Esquecimento. O Elixir apaga seu pacto, Nível de Sangue e tudo o mais.

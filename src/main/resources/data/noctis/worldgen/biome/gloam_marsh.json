@@ -1,0 +1,109 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.frozen_peaks"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:firefly"
+        },
+        "probability": 0.008
+      },
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.008
+      }
+    ],
+    "minecraft:visual/fog_color": "#4c6676",
+    "minecraft:visual/fog_end_distance": 104.0,
+    "minecraft:visual/fog_start_distance": 12.0,
+    "minecraft:visual/sky_color": "#272d5e",
+    "minecraft:visual/water_fog_color": "#10282f",
+    "minecraft:visual/water_fog_end_distance": 26.0
+  },
+  "carvers": [
+    "noctis:limiar/cave",
+    "noctis:limiar/ravine"
+  ],
+  "downfall": 0.9,
+  "effects": {
+    "foliage_color": "#6aa09a",
+    "grass_color": "#5d8a8a",
+    "water_color": "#2f5a64"
+  },
+  "features": [
+    [],
+    [
+      "noctis:limiar/marsh_pools",
+      "noctis:limiar/deep_pools"
+    ],
+    [
+      "noctis:limiar/shore_loam"
+    ],
+    [],
+    [
+      "noctis:limiar/standing_stones"
+    ],
+    [],
+    [
+      "noctis:limiar/pale_gravel_veins",
+      "noctis:limiar/loam_veins",
+      "noctis:limiar/coal_ore",
+      "noctis:limiar/iron_ore",
+      "noctis:limiar/iron_ore_small",
+      "noctis:limiar/copper_ore",
+      "noctis:limiar/gold_ore",
+      "noctis:limiar/redstone_ore",
+      "noctis:limiar/lapis_ore",
+      "noctis:limiar/diamond_ore",
+      "noctis:limiar/spirit_quartz_ore",
+      "noctis:limiar/spirit_quartz_rich",
+      "noctis:limiar/mirror_silver_ore",
+      "noctis:limiar/bloodstone_ore",
+      "noctis:limiar/moonsteel_ore",
+      "noctis:limiar/sunstone_ore"
+    ],
+    [],
+    [],
+    [
+      "noctis:limiar/marsh_willows",
+      "noctis:limiar/marsh_flora",
+      "noctis:limiar/glow_cap_rings",
+      "noctis:limiar/marsh_logs"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.6
+}

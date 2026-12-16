@@ -1,0 +1,43 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Plant Bloodrose Seeds and wait. The flower advances only in dim light (level 9 or lower), a third of random ticks at a time, through three ripening stages."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Use the ripe flower (stage 3) with an empty hand to harvest it: one to three Bloodrose Petals and a one in three chance of a seed. The plant falls back to stage 1 and grows again.",
+    "Breaking the plant drops a seed and petals.",
+    "Heart Blooms of the Threshold drop themselves and sometimes (25 percent) a Bloodrose seed."
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "bloodrose_seeds",
+    "bloodrose_petal",
+    "heart_bloom"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What the petals do"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Three petals and a glass bottle make a Blood Vial without a victim.",
+    "A petal is an ingredient of the Elder Challenges and the Rite of Purity, and of Rosewater, which cures Garlic Burn."
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "blood_vial"
+  },
+  {
+   "t": "recipe",
+   "result": "rosewater_vial"
+  }
+ ]
+}

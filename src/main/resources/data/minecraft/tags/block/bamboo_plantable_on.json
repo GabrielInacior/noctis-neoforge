@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:twilight_sod",
+    "noctis:gloam_loam",
+    "noctis:mirror_sand",
+    "noctis:pale_gravel",
+    "noctis:silver_turf",
+    "noctis:heather_turf",
+    "noctis:silverwood_duff",
+    "noctis:gloam_peat"
+  ]
+}

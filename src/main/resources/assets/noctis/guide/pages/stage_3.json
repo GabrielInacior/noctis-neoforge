@@ -1,0 +1,48 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where",
+     "Overworld, Nether"
+    ],
+    [
+     "Gear",
+     "Ascendant (wall at Blood Level 18)"
+    ],
+    [
+     "Gates",
+     "Level 18 Elders; level 28 Sovereigns and Stage III"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Goals"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Challenge the elders ([[elders|Elders]]) for Elder Hearts, permanent extra hearts (up to three).",
+    "Defeat the three [[sovereigns|Sovereigns of the Threshold]] to reach Stage III: capacity 140 and your form heals you.",
+    "Mine Cinnabar in the Nether for Vermilion Ingots, the material of Ascendant gear: [[ores_nether_gehena|Nether and Gehena ores]].",
+    "Use the Pilgrim Key in the Overworld at Blood Level 2 to begin the road: [[crimson_gate|The Crimson Gate]]."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "elder"
+    },
+    {
+     "id": "sovereigns"
+    },
+    {
+     "id": "stage3"
+    }
+   ]
+  }
+ ]
+}

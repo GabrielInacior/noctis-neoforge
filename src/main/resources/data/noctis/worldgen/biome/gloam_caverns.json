@@ -1,0 +1,84 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.frozen_peaks"
+      }
+    },
+    "minecraft:visual/fog_color": "#3a4078",
+    "minecraft:visual/sky_color": "#2b3070",
+    "minecraft:visual/water_fog_color": "#14224e"
+  },
+  "carvers": [
+    "noctis:limiar/cave",
+    "noctis:limiar/hall",
+    "noctis:limiar/ravine"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "foliage_color": "#6a9a9c",
+    "grass_color": "#5e8890",
+    "water_color": "#3d5a9a"
+  },
+  "features": [
+    [],
+    [
+      "noctis:limiar/deep_pools"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "noctis:limiar/pale_gravel_veins",
+      "noctis:limiar/loam_veins",
+      "noctis:limiar/coal_ore",
+      "noctis:limiar/iron_ore",
+      "noctis:limiar/iron_ore_small",
+      "noctis:limiar/copper_ore",
+      "noctis:limiar/gold_ore",
+      "noctis:limiar/redstone_ore",
+      "noctis:limiar/lapis_ore",
+      "noctis:limiar/diamond_ore",
+      "noctis:limiar/spirit_quartz_ore",
+      "noctis:limiar/spirit_quartz_rich",
+      "noctis:limiar/mirror_silver_ore",
+      "noctis:limiar/bloodstone_ore",
+      "noctis:limiar/moonsteel_ore",
+      "noctis:limiar/sunstone_ore"
+    ],
+    [
+      "noctis:limiar/cave_moss",
+      "noctis:limiar/cave_caps",
+      "noctis:limiar/cave_lanterns",
+      "noctis:limiar/cave_reeds",
+      "noctis:limiar/cave_lamps"
+    ],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

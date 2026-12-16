@@ -22,6 +22,14 @@
     "noctis:ember_gravel",
     "noctis:rime_snow_block",
     "noctis:rime_snow",
-    "noctis:blood_mud"
+    "noctis:blood_mud",
+    "noctis:twilight_sod",
+    "noctis:gloam_loam",
+    "noctis:pale_gravel",
+    "noctis:mirror_sand",
+    "noctis:silver_turf",
+    "noctis:heather_turf",
+    "noctis:silverwood_duff",
+    "noctis:gloam_peat"
   ]
 }

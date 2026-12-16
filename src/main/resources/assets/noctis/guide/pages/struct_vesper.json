@@ -1,0 +1,82 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/vesper_town",
+   "w": 480,
+   "h": 300,
+   "cap": "Vesper Town."
+  },
+  {
+   "t": "p",
+   "text": "House Vesper is the great house of the vampires of the Overworld. Its places lie in dark forests, pale gardens and swamps."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "Rank",
+    "Biomes"
+   ],
+   "rows": [
+    [
+     "Vesper Town",
+     "=3",
+     "Dark forest, pale garden"
+    ],
+    [
+     "Vesper Castle",
+     "=4",
+     "Dark forest"
+    ],
+    [
+     "Vesper City",
+     "=5",
+     "Dark forest, pale garden, swamp"
+    ],
+    [
+     "Vesper Manor",
+     "=2",
+     "Dark forest, pale garden"
+    ],
+    [
+     "Blood Cathedral",
+     "=3",
+     "Dark forest, pale garden, swamp"
+    ],
+    [
+     "Scarlet Belfry",
+     "=1",
+     "Dark forest, pale garden, swamp"
+    ],
+    [
+     "Velvet Caravan",
+     "=1",
+     "Dark forest, Thornlands of Gehena"
+    ],
+    [
+     "Blood Shrine",
+     "=1",
+     "Nether wastes and crimson forest"
+    ]
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/cathedral",
+   "w": 480,
+   "h": 300,
+   "cap": "The Blood Cathedral."
+  },
+  {
+   "t": "p",
+   "text": "The cities are courts of nobles who sleep by day and wake at dusk: see [[npc_schedules|Schedules]]. The Blood Shrine in the Nether has a 50 percent chance of an Ascendant template in its treasure chests."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Other vampire sites of bloodline interest: the Strigoi Crypt (swamps and dark forests), the Lilin Spire (birch and flower forests, cherry groves, swamps) and the Draugr Barrow (plains, meadows, hills and taiga)."
+   ]
+  }
+ ]
+}

@@ -95,22 +95,8 @@
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
-    "axolotls": [
-      {
-        "type": "minecraft:axolotl",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
+    "axolotls": [],
     "creature": [],
     "misc": [],
     "monster": [
@@ -133,44 +119,37 @@
         "weight": 45
       },
       {
-        "type": "minecraft:spider",
+        "type": "noctis:wailing_spirit",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:cave_spider",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:skeleton",
-        "maxCount": 4,
-        "minCount": 2,
         "weight": 30
       },
       {
-        "type": "minecraft:enderman",
+        "type": "noctis:grave_knight",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 8
+      },
+      {
+        "type": "noctis:crypt_archer",
         "maxCount": 2,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "noctis:crypt_arbalist",
+        "maxCount": 1,
         "minCount": 1,
         "weight": 10
       },
       {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 20
+        "type": "noctis:grave_herald",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 6
       }
     ],
-    "underground_water_creature": [
-      {
-        "type": "minecraft:glow_squid",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 10
-      }
-    ],
+    "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },

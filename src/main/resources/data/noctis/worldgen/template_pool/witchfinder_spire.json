@@ -15,7 +15,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "noctis:dungeons/witchfinder_spire/v/t0_0_0_v1",
+        "location": "noctis:dungeons/witchfinder_spire/v/t1_0_1_v1",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
@@ -24,7 +24,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "noctis:dungeons/witchfinder_spire/v/t0_0_0_v2",
+        "location": "noctis:dungeons/witchfinder_spire/v/t1_0_1_v2",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

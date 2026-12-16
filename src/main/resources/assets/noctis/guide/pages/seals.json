@@ -1,0 +1,47 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "At Blood Level 2 the altars answer you. Use the Noctis Atlas on one of two block patterns in the Threshold:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Seal",
+    "Pattern",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Crimson Seal",
+     "A redstone block over crying obsidian, in the chapel",
+     "Heals 4 HP for each kill made while transformed"
+    ],
+    [
+     "Lunar Seal",
+     "An amethyst block over a lodestone, in the stone circle",
+     "Lowers the form cooldown to 26 seconds"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Only one Seal is active at a time. The Elixir of Oblivion clears it."
+  },
+  {
+   "t": "img",
+   "src": "guide/limiar_sites",
+   "w": 480,
+   "h": 330,
+   "cap": "Chapels and stone circles of the Threshold."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "seal"
+    }
+   ]
+  }
+ ]
+}

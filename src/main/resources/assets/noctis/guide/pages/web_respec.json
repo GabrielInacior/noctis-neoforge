@@ -1,0 +1,20 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Open the Pact Menu (`K`) and use Respec, then confirm. It clears every node you took and gives the points back. Your Blood Level and Blood XP stay."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Respec has a cooldown of 60 seconds. It is refused while you are transformed or while your form cooldown runs.",
+    "The command `/noctis respec` does the same at once."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "This is not the Elixir of Oblivion. The Elixir clears your pact, Blood Level and everything else."
+  }
+ ]
+}

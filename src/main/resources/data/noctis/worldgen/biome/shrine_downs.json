@@ -1,0 +1,106 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.frozen_peaks"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.006
+      },
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.0008
+      }
+    ],
+    "minecraft:visual/fog_color": "#8a84c6",
+    "minecraft:visual/fog_end_distance": 230.0,
+    "minecraft:visual/fog_start_distance": 44.0,
+    "minecraft:visual/sky_color": "#362f7c",
+    "minecraft:visual/water_fog_color": "#222e72"
+  },
+  "carvers": [
+    "noctis:limiar/cave",
+    "noctis:limiar/ravine"
+  ],
+  "downfall": 0.35,
+  "effects": {
+    "foliage_color": "#8fb4c0",
+    "grass_color": "#7aa6b4",
+    "water_color": "#5a76c8"
+  },
+  "features": [
+    [],
+    [
+      "noctis:limiar/deep_pools"
+    ],
+    [
+      "noctis:limiar/gloam_boulders",
+      "noctis:limiar/shore_gravel",
+      "noctis:limiar/shrine_plinths"
+    ],
+    [],
+    [
+      "noctis:limiar/standing_stones",
+      "noctis:limiar/mirror_monoliths",
+      "noctis:limiar/shrine_arches",
+      "noctis:limiar/shrine_lamps"
+    ],
+    [],
+    [
+      "noctis:limiar/pale_gravel_veins",
+      "noctis:limiar/loam_veins",
+      "noctis:limiar/coal_ore",
+      "noctis:limiar/iron_ore",
+      "noctis:limiar/iron_ore_small",
+      "noctis:limiar/copper_ore",
+      "noctis:limiar/gold_ore",
+      "noctis:limiar/redstone_ore",
+      "noctis:limiar/lapis_ore",
+      "noctis:limiar/diamond_ore",
+      "noctis:limiar/spirit_quartz_ore",
+      "noctis:limiar/spirit_quartz_rich",
+      "noctis:limiar/mirror_silver_ore",
+      "noctis:limiar/bloodstone_ore",
+      "noctis:limiar/moonsteel_ore",
+      "noctis:limiar/sunstone_ore"
+    ],
+    [],
+    [],
+    [
+      "noctis:limiar/downs_trees",
+      "noctis:limiar/downs_flora",
+      "noctis:limiar/lantern_flowers"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.45
+}

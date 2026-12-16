@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "noctis:block/ghostwood_sapling"
+    },
+    "stage=1": {
+      "model": "noctis:block/ghostwood_sapling"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Silver is mined in every Overworld biome and smelted in a furnace or blast furnace."
+  },
+  {
+   "t": "recipe",
+   "result": "silver_brand"
+  },
+  {
+   "t": "p",
+   "text": "Hits with the Silver Brand deal 1.5x damage to vampires and 1.8x to werewolves, and weaken them."
+  },
+  {
+   "t": "recipe",
+   "result": "silver_shot"
+  },
+  {
+   "t": "p",
+   "text": "Silver Shot is the ammunition of firearms: 12 damage from the Gunwarden art, 18 against vampires and werewolves. The Blunderbuss sprays seven pellets at close range, and any hunter can use it."
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "Silver Poison is an affliction you can get from silver: see [[afflictions|Afflictions]]."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A relic binds you to one pact. Craft the one you want and use it. You can only hold one pact at a time; the Elixir of Oblivion undoes it."
+  },
+  {
+   "t": "h",
+   "text": "Vampire: the Crimson Chalice"
+  },
+  {
+   "t": "recipe",
+   "result": "calice"
+  },
+  {
+   "t": "h",
+   "text": "Werewolf: the Moon Fang"
+  },
+  {
+   "t": "recipe",
+   "result": "presa"
+  },
+  {
+   "t": "h",
+   "text": "Hunter: the Dawn Medallion"
+  },
+  {
+   "t": "recipe",
+   "result": "medalha"
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Not sure which one? Read [[pact_choice|the three pacts compared]] first."
+  },
+  {
+   "t": "h",
+   "text": "Breaking a pact"
+  },
+  {
+   "t": "p",
+   "text": "Sneak and use the Elixir of Oblivion to clear your pact, Blood XP, Blood Level, skills, seal, victories and key attunement. Clan standing is kept."
+  },
+  {
+   "t": "recipe",
+   "result": "elixir"
+  }
+ ]
+}

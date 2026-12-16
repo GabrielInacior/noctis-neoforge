@@ -1,14 +1,6 @@
 {
   "structures": [
     {
-      "structure": "noctis:capela",
-      "weight": 1
-    },
-    {
-      "structure": "noctis:circulo",
-      "weight": 1
-    },
-    {
       "structure": "noctis:winter_lodge",
       "weight": 1
     },
@@ -23,12 +15,18 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 16,
-    "separation": 8,
+    "spacing": 22,
+    "separation": 11,
     "salt": 824413,
     "exclusion_zone": {
       "other_set": "noctis:citadels",
       "chunk_count": 5
-    }
+    },
+    "exclusions": [
+      {
+        "other_set": "noctis:dominions",
+        "chunk_count": 12
+      }
+    ]
   }
 }

@@ -23,8 +23,8 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 102,
-    "separation": 51,
+    "spacing": 70,
+    "separation": 44,
     "salt": 51740002
   }
 }

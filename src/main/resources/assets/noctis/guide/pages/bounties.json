@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "From rung 4 a **Wanted Notice** is posted and **bounty hunters** come for you. The notice lists the causes and the reward: 20 silver plus 5 for each point of grudge above 54."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Faction",
+    "Hunters",
+    "When"
+   ],
+   "rows": [
+    [
+     "Vampire houses",
+     "One lone assassin",
+     "At night"
+    ],
+    [
+     "Werewolf packs",
+     "Two or three wolves",
+     "At night"
+    ],
+    [
+     "Hunter orders",
+     "A pair of hunters",
+     "At any hour"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Hunters are sent only when a settlement of the faction is within 192 blocks of you, never in your first minute and never to a creative or peaceful player.",
+    "One party at a time at rung 4, up to two and three at the higher rungs. They give up after 7 minutes and a half.",
+    "Hunters sent for a bounty are never counted as a crime when you kill them."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "rooms": [
+  {
+   "kind": "crypt_hall",
+   "x1": 34,
+   "z1": 46,
+   "x2": 78,
+   "z2": 70,
+   "y1": 32,
+   "y2": 41,
+   "pieces": 43,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "ossuary_hall",
+   "x1": 10,
+   "z1": 40,
+   "x2": 30,
+   "z2": 76,
+   "y1": 32,
+   "y2": 41,
+   "pieces": 53,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 82,
+   "z1": 40,
+   "x2": 102,
+   "z2": 76,
+   "y1": 32,
+   "y2": 41,
+   "pieces": 68,
+   "asked": 26,
+   "undone": 0
+  },
+  {
+   "kind": "ritual_chamber",
+   "x1": 34,
+   "z1": 76,
+   "x2": 78,
+   "z2": 96,
+   "y1": 32,
+   "y2": 40,
+   "pieces": 27,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 80,
+   "z1": 50,
+   "x2": 102,
+   "z2": 74,
+   "y1": 14,
+   "y2": 22,
+   "pieces": 28,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "antechamber",
+   "x1": 38,
+   "z1": 76,
+   "x2": 60,
+   "z2": 98,
+   "y1": 14,
+   "y2": 22,
+   "pieces": 26,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Pact",
+    "What to watch"
+   ],
+   "rows": [
+    [
+     "Vampire",
+     "Open sunlight ignites you outside rain. A helmet, shelter or Nightwing protects. Blood falls by 1 every 30 seconds and refills hunger below 18. Empty Blood causes weakness."
+    ],
+    [
+     "Werewolf",
+     "Fury only comes from monster kills. Food is still consumed. Darkness gives speed."
+    ],
+    [
+     "Hunter",
+     "Focus comes back by itself, 1 every 10 seconds. Hearts and hunger use the vanilla display."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Silver"
+  },
+  {
+   "t": "p",
+   "text": "The Silver Brand (an iron sword and two silver ingots) applies weakness and deals 1.5x damage to vampires and 1.8x to werewolves on direct hits. Silver Shot ammunition (two silver nuggets and gunpowder make eight) hits those targets harder still."
+  },
+  {
+   "t": "recipe",
+   "result": "silver_brand"
+  },
+  {
+   "t": "h",
+   "text": "Feeding as a vampire"
+  },
+  {
+   "t": "p",
+   "text": "Sneak and use an animal or villager with an empty main hand: you gain 20 Blood and heal 2 HP (at most once every 5 seconds). With a glass bottle in the offhand you collect a Blood Vial instead. Biting a villager reveals you for 30 seconds."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "feed"
+    }
+   ]
+  }
+ ]
+}

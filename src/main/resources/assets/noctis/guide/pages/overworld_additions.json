@@ -1,0 +1,27 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The Overworld stays the Overworld, but it is no longer empty:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Ores.** Silver, Bloodstone, Moonsteel and Sunstone, in every biome: [[ores_overworld|Overworld ores]].",
+    "**Settlements.** Towns, castles, cities, lodges and bastions of nine factions: [[structures_overview|Structures]].",
+    "**Dungeons.** Cathedrals, catacombs, forts and mines with spawners and chests: [[dungeons_overworld|Overworld dungeons]].",
+    "**Creatures.** Twenty-seven kinds of monsters of the Overworld roster haunt the night: [[bestiary_overview|Bestiary]].",
+    "**Blood Moon.** The [[rites_utility|Rite of the Red Moon]] (Blood Level 6, at night) raises it. Eclipsed monsters stalk every bound player until dawn, pay 1.5 times the Blood XP and may drop Eclipse Shards (10 percent).",
+    "**Sunlight.** An unprotected vampire in the open daylight ignites: see [[pact_vampire|the vampire pact]].",
+    "**The Veil.** Your own conduct raises Exposure and brings hunters: [[veil_exposure|the Veil]]."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/structures_overworld",
+   "w": 512,
+   "h": 453,
+   "cap": "Landmarks of the Overworld."
+  }
+ ]
+}

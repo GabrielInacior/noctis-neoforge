@@ -1,0 +1,100 @@
+{
+ "rooms": [
+  {
+   "kind": "library",
+   "x1": 11,
+   "z1": 15,
+   "x2": 25,
+   "z2": 29,
+   "y1": 48,
+   "y2": 54,
+   "pieces": 18,
+   "asked": 6,
+   "undone": 0
+  },
+  {
+   "kind": "orrery_room",
+   "x1": 11,
+   "z1": 15,
+   "x2": 25,
+   "z2": 29,
+   "y1": 54,
+   "y2": 60,
+   "pieces": 7,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "laboratory",
+   "x1": 87,
+   "z1": 19,
+   "x2": 101,
+   "z2": 33,
+   "y1": 34,
+   "y2": 40,
+   "pieces": 8,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 87,
+   "z1": 19,
+   "x2": 101,
+   "z2": 33,
+   "y1": 40,
+   "y2": 46,
+   "pieces": 26,
+   "asked": 6,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 17,
+   "z1": 85,
+   "x2": 31,
+   "z2": 99,
+   "y1": 36,
+   "y2": 42,
+   "pieces": 26,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 17,
+   "z1": 85,
+   "x2": 31,
+   "z2": 99,
+   "y1": 42,
+   "y2": 48,
+   "pieces": 26,
+   "asked": 6,
+   "undone": 0
+  },
+  {
+   "kind": "barracks",
+   "x1": 85,
+   "z1": 85,
+   "x2": 99,
+   "z2": 99,
+   "y1": 44,
+   "y2": 50,
+   "pieces": 13,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 85,
+   "z1": 85,
+   "x2": 99,
+   "z2": 99,
+   "y1": 50,
+   "y2": 56,
+   "pieces": 20,
+   "asked": 6,
+   "undone": 0
+  }
+ ]
+}

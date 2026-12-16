@@ -1,0 +1,45 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "oaths/bjorn",
+   "w": 480,
+   "h": 270,
+   "cap": "The oath portrait of the Hall of Oaths."
+  },
+  {
+   "t": "bloodline",
+   "line": "bjorn"
+  },
+  {
+   "t": "h",
+   "text": "How it plays"
+  },
+  {
+   "t": "p",
+   "text": "The Jarl of the hold, the only werewolf line with a bear form. +3 hearts, 25% knockback resistance, and you mend while nobody has struck you for 8 seconds; hits above 80% health land 2 harder. Shieldwall plants your feet: less damage for 5 seconds, a ward of 4 hearts and everything within 5 blocks hurled back. The weapon is the Skullsplitter Greataxe."
+  },
+  {
+   "t": "h",
+   "text": "Arts of this bloodline"
+  },
+  {
+   "t": "arts",
+   "pact": 2,
+   "line": "bjorn"
+  },
+  {
+   "t": "h",
+   "text": "Oath, weapon and armour"
+  },
+  {
+   "t": "p",
+   "text": "The Oath is a one-use book: craft it, use it as a bound member of the pact and the bloodline is yours (the Hall of Oaths does the same without the item). The armour set and the signature weapon climb five tiers, from Initiate to Eternal. See [[gear_ladder|the gear ladder]]."
+  },
+  {
+   "t": "recipe",
+   "result": "oath_bjorn",
+   "max": 1
+  }
+ ]
+}

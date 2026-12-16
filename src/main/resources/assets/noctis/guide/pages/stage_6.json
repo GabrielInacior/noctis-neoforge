@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where",
+     "=Gehena"
+    ],
+    [
+     "Gear",
+     "Eternal (wall at Blood Level 70); primordial weapons (70)"
+    ],
+    [
+     "Gates",
+     "Level 70 Kings of Gehena; level 90 Hollow Seraph"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Goals"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Defeat the three [[kings|Kings of Gehena]] and take their relics: the Thorn Diadem, the Hollow Eye and the Ashen Halo.",
+    "Wake the [[seraph|Hollow Seraph]] with the Rite of Ascension at Blood Level 90. Its Primordial Cores forge Eternal gear.",
+    "Combine the three royal relics with a Nether Star for the Eternal Crown."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "kings"
+    },
+    {
+     "id": "seraph"
+    }
+   ]
+  }
+ ]
+}

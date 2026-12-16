@@ -1,0 +1,497 @@
+[
+ {
+  "rect": [
+   10,
+   10,
+   17,
+   16
+  ],
+  "y": 0,
+  "label": "Kitchen",
+  "recipe": "kitchen",
+  "items": 3,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   10,
+   10,
+   17,
+   16
+  ],
+  "y": 5,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 5,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   10,
+   17,
+   16
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   21,
+   10,
+   27,
+   17
+  ],
+  "y": 0,
+  "label": "Armoury",
+  "recipe": "armory",
+  "items": 10,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   21,
+   10,
+   27,
+   17
+  ],
+  "y": 5,
+  "label": "Watch room",
+  "recipe": "guard_room",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   21,
+   10,
+   27,
+   17
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   61,
+   10,
+   67,
+   16
+  ],
+  "y": 0,
+  "label": "Library",
+  "recipe": "library_hall",
+  "items": 8,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   61,
+   10,
+   67,
+   16
+  ],
+  "y": 5,
+  "label": "Library",
+  "recipe": "library_hall",
+  "items": 8,
+  "extra": []
+ },
+ {
+  "rect": [
+   61,
+   10,
+   67,
+   16
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   71,
+   10,
+   79,
+   17
+  ],
+  "y": 0,
+  "label": "Apothecary",
+  "recipe": "apothecary",
+  "items": 9,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   71,
+   10,
+   79,
+   17
+  ],
+  "y": 5,
+  "label": "Apothecary",
+  "recipe": "apothecary",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   71,
+   10,
+   79,
+   17
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 7,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   21,
+   16,
+   28
+  ],
+  "y": 0,
+  "label": "Chapel",
+  "recipe": "side_chapel",
+  "items": 7,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   21,
+   16,
+   28
+  ],
+  "y": 5,
+  "label": "Library",
+  "recipe": "library_hall",
+  "items": 14,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   21,
+   16,
+   28
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   75,
+   21,
+   81,
+   28
+  ],
+  "y": 0,
+  "label": "Rose gallery",
+  "recipe": "rose_gallery",
+  "items": 12,
+  "extra": []
+ },
+ {
+  "rect": [
+   75,
+   21,
+   81,
+   28
+  ],
+  "y": 5,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 5,
+  "extra": []
+ },
+ {
+  "rect": [
+   75,
+   21,
+   81,
+   28
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   59,
+   17,
+   65
+  ],
+  "y": 0,
+  "label": "Dining hall",
+  "recipe": "feast_hall",
+  "items": 11,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   59,
+   17,
+   65
+  ],
+  "y": 5,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 4,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   59,
+   17,
+   65
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   21,
+   61,
+   27,
+   67
+  ],
+  "y": 0,
+  "label": "Kitchen",
+  "recipe": "kitchen",
+  "items": 4,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   21,
+   61,
+   27,
+   67
+  ],
+  "y": 5,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   21,
+   61,
+   27,
+   67
+  ],
+  "y": 10,
+  "label": "Library",
+  "recipe": "library_hall",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   61,
+   61,
+   67,
+   67
+  ],
+  "y": 0,
+  "label": "Armoury",
+  "recipe": "armory",
+  "items": 9,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   61,
+   61,
+   67,
+   67
+  ],
+  "y": 5,
+  "label": "Marshal's room",
+  "recipe": "war_room",
+  "items": 8,
+  "extra": []
+ },
+ {
+  "rect": [
+   61,
+   61,
+   67,
+   67
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   72,
+   59,
+   79,
+   66
+  ],
+  "y": 0,
+  "label": "Salon",
+  "recipe": "ballroom",
+  "items": 7,
+  "extra": []
+ },
+ {
+  "rect": [
+   72,
+   59,
+   79,
+   66
+  ],
+  "y": 5,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 5,
+  "extra": []
+ },
+ {
+  "rect": [
+   72,
+   59,
+   79,
+   66
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   75,
+   18,
+   81
+  ],
+  "y": 0,
+  "label": "Library",
+  "recipe": "library_hall",
+  "items": 9,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   10,
+   75,
+   18,
+   81
+  ],
+  "y": 5,
+  "label": "Apothecary",
+  "recipe": "apothecary",
+  "items": 11,
+  "extra": []
+ },
+ {
+  "rect": [
+   10,
+   75,
+   18,
+   81
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   67,
+   75,
+   74,
+   81
+  ],
+  "y": 0,
+  "label": "Dining hall",
+  "recipe": "feast_hall",
+  "items": 11,
+  "extra": []
+ },
+ {
+  "rect": [
+   67,
+   75,
+   74,
+   81
+  ],
+  "y": 5,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 7,
+  "extra": []
+ },
+ {
+  "rect": [
+   67,
+   75,
+   74,
+   81
+  ],
+  "y": 10,
+  "label": "Ladies' chamber",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   36,
+   45,
+   52,
+   49
+  ],
+  "y": 1,
+  "label": "Ballroom",
+  "recipe": "ballroom",
+  "items": 9,
+  "extra": []
+ }
+]

@@ -1,0 +1,107 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Key",
+    "Action"
+   ],
+   "rows": [
+    [
+     "=`K`",
+     "Pact menu (the Grimoire of your pact)"
+    ],
+    [
+     "=`J`",
+     "Blood Web"
+    ],
+    [
+     "=`L`",
+     "Art Library: equip arts and forms"
+    ],
+    [
+     "=`H`",
+     "This Guide"
+    ],
+    [
+     "=`V`",
+     "Transform into your bound form"
+    ],
+    [
+     "=`R`",
+     "Cast the selected art"
+    ],
+    [
+     "=`G`",
+     "Toggle scroll mode: choose the art with the mouse wheel"
+    ],
+    [
+     "=`X`",
+     "Quick wheel of the five equipped arts"
+    ],
+    [
+     "=Keypad `1` to `5`",
+     "Cast equipped slot 1 to 5 directly"
+    ],
+    [
+     "=`Tab`",
+     "Cycle tabs in Noctis menus"
+    ],
+    [
+     "=`Left` and `Right`",
+     "Previous or next page in book menus"
+    ],
+    [
+     "=`1` to `5`",
+     "Pick a slot inside menus and the wheel"
+    ],
+    [
+     "=`F` and `R`",
+     "In the Blood Web: show the whole map, recentre"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The mod menus are linked by a navigation bar at the top: Pact Menu, Blood Web, Arts and Guide."
+  },
+  {
+   "t": "h",
+   "text": "In this Guide"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Key",
+    "Action"
+   ],
+   "rows": [
+    [
+     "=`/` or `Ctrl` + `F`",
+     "Focus the search box"
+    ],
+    [
+     "=`Alt` + `Left` or `Right`",
+     "Back and forward in history"
+    ],
+    [
+     "=`Page Up`, `Page Down`, `Home`, `End`",
+     "Scroll the page"
+    ],
+    [
+     "=`Left` and `Right`",
+     "Previous and next page"
+    ],
+    [
+     "=`B`",
+     "Bookmark the open page"
+    ],
+    [
+     "=`Esc`",
+     "Clear the search, then close"
+    ]
+   ]
+  }
+ ]
+}

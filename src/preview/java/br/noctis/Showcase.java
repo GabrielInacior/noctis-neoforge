@@ -47,11 +47,18 @@ final class Showcase {
     else if(mode.equals("courts"))courts(mc,time);
     else if (mode.equals("bosses")) bosses(mc, time);
     else if (mode.equals("menus")) menus(mc, time);
+    else if (mode.equals("guide")) guide(mc, time);
+    else if (mode.equals("retouch")) RetouchShowcase.tick(mc, time);
+    else if (mode.equals("structs")) StructShowcase.tick(mc, time);
     else if (mode.equals("gehena")) gehena(mc, time);
+    else if (mode.equals("lstructs")) limiarStructs(mc, time);
     else if (mode.equals("fiends")) fiends(mc, time);
+    else if (mode.equals("allies")) allies(mc, time);
+    else if (mode.equals("bossprops")) bossprops(mc, time);
     else if (mode.equals("gear")) gear(mc, time);
     else if (mode.equals("duel")) duel(mc, time);
     else if (mode.equals("towns")) towns(mc, time);
+    else if (mode.equals("interiors")) interiors(mc, time);
     else if (mode.equals("chandeliers")) chandeliers(mc, time);
     else if (mode.equals("hall")) hall(mc, time);
     else if (mode.equals("webperf")) webperf(mc, time);
@@ -59,6 +66,9 @@ final class Showcase {
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);
     else if (mode.equals("forms")) forms(mc, time);
+    else if (mode.equals("artfx")) artfx(mc, time);
+    else if (mode.equals("artdefs")) artdefs(mc, time);
+    else if (mode.equals("artcommon")) artcommon(mc, time);
     else if (mode.equals("craft")) PolishShowcase.craft(mc, time);
   }
 
@@ -193,6 +203,64 @@ final class Showcase {
       if (time == start + 180) shot(mc, "town_" + name(k));
     }
     if (time == 20 + count * 220 + 10) mc.stop();
+  }
+
+  /** Places one settlement, then stands inside its furnished rooms: one shot per kind of furniture, 4 blocks back, eye height. */
+  static void interiors(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    String town = System.getenv().getOrDefault("NOCTIS_STRUCTS", "vesper_town").split(",")[0];
+    String[] kinds = System.getenv().getOrDefault("NOCTIS_FURNITURE", "dining_table,bookcase,canopy_bed,desk,wardrobe,armchair,candelabra,tea_table").split(",");
+    int px = 0, pz = 1600;
+    if (time == 20)
+      run(mc, p -> {
+        var srv = p.level().getServer();
+        var l = srv.getLevel(net.minecraft.world.level.Level.OVERWORLD);
+        p.setGameMode(GameType.SPECTATOR);
+        l.getChunk(px >> 4, pz >> 4);
+        int gy = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, px, pz);
+        var src = srv.createCommandSourceStack().withLevel(l).withPosition(new net.minecraft.world.phys.Vec3(px, gy, pz)).withSuppressedOutput();
+        for (int dx = -8; dx <= 8; dx++) for (int dz = -8; dz <= 8; dz++) l.setChunkForced((px >> 4) + dx, (pz >> 4) + dz, true);
+        srv.getCommands().performPrefixedCommand(src, "gamerule advance_time false");
+        srv.getCommands().performPrefixedCommand(src, "time set 6000");
+        srv.getCommands().performPrefixedCommand(src, "place structure noctis:" + town + " " + px + " " + gy + " " + pz);
+        System.out.println("NOCTIS INTERIORS PLACED " + town + " at " + px + " " + gy + " " + pz);
+      });
+    for (int k = 0; k < kinds.length; k++) {
+      int start = 140 + k * 70, kk = k;
+      if (time == start)
+        run(mc, p -> {
+          var l = (net.minecraft.server.level.ServerLevel) p.level();
+          int gy = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, px, pz);
+          String want = kinds[kk];
+          java.util.List<BlockPos> hits = new java.util.ArrayList<>();
+          for (int x = px - 70; x <= px + 70 && hits.size() < 60; x++)
+            for (int z = pz - 70; z <= pz + 70; z++)
+              for (int y = gy - 3; y <= gy + 12; y++) {
+                var q = new BlockPos(x, y, z);
+                var st = l.getBlockState(q);
+                if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().endsWith(want)) hits.add(q);
+              }
+          System.out.println("NOCTIS INTERIOR " + want + " hits=" + hits.size());
+          // Pick the hit with the most free air to stand in: a floor under us, 2 air above, and the furniture 3 to 5 blocks away.
+          BlockPos best = null; float yaw = 0;
+          int[][] dirs = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+          float[] yaws = {0f, 180f, -90f, 90f};
+          search:
+          for (var h : hits)
+            for (int d = 0; d < 4; d++)
+              for (int dist = Integer.parseInt(System.getenv().getOrDefault("NOCTIS_DIST", "4")); dist >= 3; dist--) {
+                var me = h.offset(-dirs[d][0] * dist, 0, -dirs[d][1] * dist);
+                if ((System.getenv("NOCTIS_OUTDOOR") == null || l.canSeeSky(me.above(2))) && l.getBlockState(me.below()).isSolid() && l.getBlockState(me).isAir() && l.getBlockState(me.above()).isAir() && l.getBlockState(me.above(2)).isAir()
+                    && l.clip(new net.minecraft.world.level.ClipContext(net.minecraft.world.phys.Vec3.atCenterOf(me.above()), net.minecraft.world.phys.Vec3.atCenterOf(h.above()), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                  best = me; yaw = yaws[d]; break search;
+                }
+              }
+          if (best == null) { System.out.println("NOCTIS INTERIOR NONE " + want); return; }
+          p.teleportTo(l, best.getX() + .5, best.getY() + 1.0, best.getZ() + .5, java.util.Set.of(), yaw, Float.parseFloat(System.getenv().getOrDefault("NOCTIS_PITCH", "8")), true);
+        });
+      if (time == start + 40) shot(mc, "interior_" + town + "_" + kinds[k]);
+    }
+    if (time == 140 + kinds.length * 70 + 20) mc.stop();
   }
 
   /** Hangs the grand chandeliers under a dark ceiling and photographs each from below and the side. */
@@ -638,19 +706,293 @@ final class Showcase {
   }
 
   /** Each Gehena fiend at dusk, framed from the front, then mid-strike. */
-  static void fiends(Minecraft mc, int time) {
+  /** The ten boss-signature props, five per shot, at rest after their entrance animation. */
+  static void bossprops(Minecraft mc, int time) {
     mc.options.hideGui = true;
-    int n = Fiends.KINDS.length;
+    var shapes = Fx.Shape.values();
+    java.util.List<Fx.Shape> sig = new java.util.ArrayList<>();
+    for (var sh : shapes) if (sh.signature()) sig.add(sh);
+    if (time == 20)
+      run(mc, p -> {
+        var src = p.level().getServer().createCommandSourceStack();
+        p.level().getServer().getCommands().performPrefixedCommand(src, "gamerule advance_time false");
+        p.level().getServer().getCommands().performPrefixedCommand(src, "time set 13000");
+        p.level().getServer().getCommands().performPrefixedCommand(src, "difficulty peaceful");
+        p.setGameMode(GameType.SPECTATOR);
+      });
+    for (int half = 0; half < 2; half++) {
+      int start = 40 + half * 120, h = half;
+      if (time == start)
+        run(mc, p -> {
+          var l = (net.minecraft.server.level.ServerLevel) p.level();
+          l.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(300)).forEach(f -> f.discard());
+          for (int k = 0; k < 5; k++) {
+            var sh = sig.get(h * 5 + k);
+            Fx.spawn(l, new net.minecraft.world.phys.Vec3(h * 100 + (k - 2) * 4.2, -60, 0), sh, "violet", 600, 1f, 180);
+          }
+          p.teleportTo(l, h * 100 + .5, -60, 9.5, java.util.Set.of(), 180, 8, true);
+        });
+      if (time == start + 45) shot(mc, "bossprops_" + (half + 1));
+    }
+    if (time == 40 + 2 * 120 + 10) mc.stop();
+  }
+
+
+  /** Casts real bloodline arts (NOCTIS_LINES=0,1,.. ; NOCTIS_MASTERY ignored) in the flat world and photographs the props, one shot per art. */
+  static void artfx(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    String only = System.getenv("NOCTIS_LINES");
+    java.util.List<String> ids = new java.util.ArrayList<>();
+    java.util.List<Integer> lines = new java.util.ArrayList<>();
+    for (var sp : Spellcraft.ALL) {
+      if (sp.shape() == Spellcraft.Shape.FORM) continue;
+      if (only != null && !java.util.Arrays.asList(only.split(",")).contains(Integer.toString(sp.line()))) continue;
+      ids.add(sp.id());
+      lines.add(sp.line());
+    }
+    if (time == 20)
+      run(mc, p -> {
+        var src = p.level().getServer().createCommandSourceStack();
+        var cmd = p.level().getServer().getCommands();
+        cmd.performPrefixedCommand(src, "gamerule advance_time false");
+        cmd.performPrefixedCommand(src, "time set 14000");
+        cmd.performPrefixedCommand(src, "effect give @s minecraft:night_vision 1000 0 true");
+        cmd.performPrefixedCommand(src, "difficulty peaceful");
+        p.setGameMode(GameType.CREATIVE);
+      });
+    if (time == 30) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+    for (int i = 0; i < ids.size(); i++) {
+      int base = 50 + i * 40, k = i;
+      if (time == base)
+        run(mc, p -> {
+          var l = (net.minecraft.server.level.ServerLevel) p.level();
+          l.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          l.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Zombie.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          l.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          ArtFx.clear();
+          Spellcraft.zones.clear();
+          Spellcraft.traps.clear();
+          Spellcraft.waves.clear();
+          int line = lines.get(k);
+          put(p, "path", Bloodline.pact(line));
+          put(p, "line", line);
+          p.teleportTo(l, .5, -60, .5, java.util.Set.of(), 0, 6, true);
+          for (int z = 0; z < 3; z++) {
+            var zb = net.minecraft.world.entity.EntityType.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (zb == null) continue;
+            zb.setNoAi(true);
+            zb.setPersistenceRequired();
+            zb.snapTo((z - 1) * 2.5 + .5, -60, 3.5, 180, 0);
+            l.addFreshEntity(zb);
+          }
+          Spellcraft.cast(p, Spellcraft.of(ids.get(k)), Spellcraft.mod(p, Spellcraft.of(ids.get(k))));
+        });
+      // the camera hangs behind the caster, whose body would hide what stands in front: look from 35 degrees off
+      if (time == base + 2) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 35, 8, true));
+      if (time == base + 4)
+        run(mc, p -> {
+          var sb = new StringBuilder("NOCTIS PROPS " + ids.get(k) + ":");
+          for (var f : p.level().getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)))
+            sb.append(String.format(" %s@%.1f,%.1f,%.1f t%d/%d", f.art() == null ? "?" : f.art().id, f.getX() - p.getX(), f.getY() - p.getY(), f.getZ() - p.getZ(), f.tickCount, f.getEntityData().get(Fx.Prop.LIFE)));
+          System.out.println(sb);
+        });
+      if (time == base + 4) shot(mc, "artfx_" + lines.get(i) + "_" + ids.get(i) + "_a");
+      if (time == base + 13) shot(mc, "artfx_" + lines.get(i) + "_" + ids.get(i) + "_b");
+    }
+    if (time == 50 + ids.size() * 40 + 20) mc.stop();
+  }
+
+
+
+  /**
+   * The common arts, the innate powers and the transformations of the pacts (NOCTIS_PACTS=1,2,3; all when unset): each is cast
+   * by a player of its pact in front of three zombies and photographed twice (+4 and +13 ticks). Forms are shown arriving
+   * ("in") and leaving ("out"). Shots are showcase_artcommon_<pact>_<kind>_<id>_<a|b>.png.
+   */
+  static void artcommon(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    String only = System.getenv("NOCTIS_PACTS");
+    java.util.List<String[]> scenes = new java.util.ArrayList<>();   // pact, kind (art|power|in|out), id or slot
+    for (int pact = 1; pact <= 3; pact++) {
+      if (only != null && !java.util.Arrays.asList(only.split(",")).contains(Integer.toString(pact))) continue;
+      for (var a : Arts.ALL) {
+        if (a.pact() != pact || a.line() >= 0) continue;
+        if (Forms.isInnate(a)) {
+          scenes.add(new String[] {"" + pact, "in", a.id()});
+          scenes.add(new String[] {"" + pact, "out", a.id()});
+        } else if (a.kind() == Arts.Kind.FORM) {
+          scenes.add(new String[] {"" + pact, "art", a.id()});
+          scenes.add(new String[] {"" + pact, "out", a.id()});
+        } else scenes.add(new String[] {"" + pact, "art", a.id()});
+      }
+      for (int i = 0; i < 5; i++) scenes.add(new String[] {"" + pact, "power", "" + i});
+    }
+    if (time == 20)
+      run(mc, p -> {
+        var src = p.level().getServer().createCommandSourceStack();
+        var cmd = p.level().getServer().getCommands();
+        cmd.performPrefixedCommand(src, "gamerule advance_time false");
+        cmd.performPrefixedCommand(src, "time set 14000");
+        cmd.performPrefixedCommand(src, "effect give @s minecraft:night_vision 1000 0 true");
+        cmd.performPrefixedCommand(src, "difficulty easy");
+        p.setGameMode(GameType.CREATIVE);
+      });
+    if (time == 30) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+    for (int i = 0; i < scenes.size(); i++) {
+      int base = 50 + i * 40, k = i;
+      var sc = scenes.get(i);
+      String name = "artcommon_" + sc[0] + "_" + sc[1] + "_" + sc[2];
+      if (time == base)
+        run(mc, p -> {
+          var l = (net.minecraft.server.level.ServerLevel) p.level();
+          l.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          l.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Zombie.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          l.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          l.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, p.getBoundingBox().inflate(80)).forEach(f -> f.discard());
+          ArtFx.clear();
+          Spellcraft.zones.clear();
+          Spellcraft.traps.clear();
+          Spellcraft.waves.clear();
+          int pact = Integer.parseInt(sc[0]);
+          put(p, "path", pact);
+          put(p, "line", Bloodline.linesOf(pact)[0] + 1);
+          put(p, "tree", 0xFFFFF);
+          put(p, "power", 200);
+          for (var key : new String[] {"batform", "mist", "ancient", "primal", "wolfform", "rain", "drain", "maul", "leap", "moonwell", "lock", "cast0", "cast1", "cast2", "cast3", "cast4"}) Noctis.data(p).remove(key);
+          p.teleportTo(l, .5, -60, .5, java.util.Set.of(), 0, 6, true);
+          for (int z = 0; z < 3; z++) {
+            var zb = net.minecraft.world.entity.EntityType.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (zb == null) continue;
+            zb.setNoAi(true);
+            zb.setPersistenceRequired();
+            zb.snapTo((z - 1) * 2.5 + .5, -60, 3.5, 180, 0);
+            l.addFreshEntity(zb);
+          }
+          switch (sc[1]) {
+            case "art" -> Arts.cast(p, Arts.ALL.get(Arts.index(sc[2])));
+            case "in" -> PactFx.form(p, sc[2], true);
+            case "out" -> PactFx.form(p, sc[2], false);
+            default -> Powers.cast(p, Integer.parseInt(sc[2]));
+          }
+        });
+      if (time == base + 2) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 35, 8, true));
+      if (time == base + 4)
+        run(mc, p -> {
+          var sb = new StringBuilder("NOCTIS PROPS " + name + ":");
+          for (var f : p.level().getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)))
+            sb.append(String.format(" %s@%.1f,%.1f,%.1f t%d/%d", f.art() == null ? "?" : f.art().id, f.getX() - p.getX(), f.getY() - p.getY(), f.getZ() - p.getZ(), f.tickCount, f.getEntityData().get(Fx.Prop.LIFE)));
+          System.out.println(sb);
+        });
+      if (time == base + 4) shot(mc, name + "_a");
+      if (time == base + 13) shot(mc, name + "_b");
+    }
+    if (time == 50 + scenes.size() * 40 + 20) mc.stop();
+  }
+
+  /** Every prop of ArtFx.DEFS standing still in rows of eight (size 1, as authored times its Def scale), one shot per row. */
+  static void artdefs(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    int per = 8, rows = (ArtFx.LIST.size() + per - 1) / per;
+    if (time == 20)
+      run(mc, p -> {
+        var src = p.level().getServer().createCommandSourceStack();
+        var cmd = p.level().getServer().getCommands();
+        cmd.performPrefixedCommand(src, "gamerule advance_time false");
+        cmd.performPrefixedCommand(src, "time set 14000");
+        p.setGameMode(GameType.SPECTATOR);
+      });
+    if (time == 30)
+      run(mc, p -> {
+        var l = (net.minecraft.server.level.ServerLevel) p.level();
+        l.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(300)).forEach(f -> f.discard());
+        for (int i = 0; i < ArtFx.LIST.size(); i++) {
+          var d = ArtFx.LIST.get(i);
+          boolean side = d.anim == ArtFx.Anim.FLY || d.anim == ArtFx.Anim.THRUST;
+          int life = d.anim == ArtFx.Anim.EXPAND ? 400 : 3000;
+          Fx.spawnArt(l, d, new net.minecraft.world.phys.Vec3((i % per) * 4.5 + .5, -60, 20 + (i / per) * 9.0), 1f, life, side ? -90 : 180, 0f, 0f, 0f);
+        }
+      });
+    for (int r = 0; r < rows; r++) {
+      int base = 60 + r * 25, row = r;
+      if (time == base)
+        run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), 16, -57, 20 + row * 9.0 - 11, java.util.Set.of(), 0, 6, true));
+      if (time == base + 12) shot(mc, "artdefs_" + String.format("%02d", row));
+    }
+    if (time == 60 + rows * 25 + 10) mc.stop();
+  }
+
+  /** Every summoned ally, then every boss-attack prop in each palette, photographed in the flat world. */
+  static void allies(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    int n = Minions.KINDS.length, shapes = Fx.Shape.values().length;
     if (time == 20)
       run(mc, p -> {
         var src = p.level().getServer().createCommandSourceStack();
         p.level().getServer().getCommands().performPrefixedCommand(src, "gamerule advance_time false");
         p.level().getServer().getCommands().performPrefixedCommand(src, "time set 13500");
+        p.level().getServer().getCommands().performPrefixedCommand(src, "difficulty peaceful");
+        p.setGameMode(GameType.SPECTATOR);
+      });
+    for (int k = 0; k < n; k++) {
+      int start = 40 + k * 50, kind = k;
+      if (time == start)
+        run(mc, p -> {
+          var l = p.level();
+          l.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(300)).forEach(f -> f.discard());
+          var m = Minions.HOLDERS.get(kind).get().create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+          float face = 150;
+          m.snapTo(kind * 30 + .5, -60, .5, face, 0);
+          m.owner = p.getUUID();
+          m.until = l.getGameTime() + 100000;
+          m.setNoAi(true);
+          m.yBodyRot = face;
+          m.yHeadRot = face;
+          l.addFreshEntity(m);
+          // The flyers hover higher: frame them from the ground, a little further back.
+          boolean air = Minions.KINDS[kind].flying();
+          var srv = l.getServer();
+          srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack(), "time set 6000");
+          // Aim at the middle of the body: the pitch is the angle from the eye down to that point.
+          double h = Minions.KINDS[kind].h() * Minions.KINDS[kind].scale(), dist = air ? 6.5 : 3.2 + Math.max(h, 1.0) * 1.7;
+          double eye = -60 + 1.62, mid = -60 + (air ? 1.8 : h * .5);
+          float pitch = (float) Math.toDegrees(Math.atan2(eye - mid, dist));
+          p.teleportTo(l, kind * 30 + 0.5, -60, dist, java.util.Set.of(), 180, pitch, true); // feet on the ground; the eye is 1.62 above
+        });
+      if (time == start + 22) shot(mc, "ally_" + Minions.KINDS[kind].id());
+    }
+    int base = 40 + n * 50 + 20;
+    for (int a = 0; a < Fx.PALETTES.length; a++) {
+      int start = base + a * 70, pal = a;
+      if (time == start)
+        run(mc, p -> {
+          var l = p.level();
+          l.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(300)).forEach(f -> f.discard());
+          for (int k = 0; k < shapes; k++) Fx.spawn((net.minecraft.server.level.ServerLevel) l, new net.minecraft.world.phys.Vec3(pal * 60 + (k - 3) * 3.2, -60, 0), Fx.Shape.values()[k], Fx.PALETTES[pal], 500, k == 4 ? 2.5f : k == 3 ? 1.6f : 1.2f);
+          p.teleportTo(l, pal * 60 + 0.5, -57.2, 9.5, java.util.Set.of(), 180, 14, true);
+        });
+      if (time == start + 14) shot(mc, "props_" + Fx.PALETTES[pal]);
+    }
+    if (time == base + Fx.PALETTES.length * 70 + 10) mc.stop();
+  }
+
+  static void fiends(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    // NOCTIS_FIENDS=mirror_double,ferryman limits the scene to those kinds (their real index is kept in the file names)
+    String only = System.getenv("NOCTIS_FIENDS");
+    java.util.List<Integer> picked = new java.util.ArrayList<>();
+    for (int i = 0; i < Fiends.KINDS.length; i++) if (only == null || java.util.Arrays.asList(only.split(",")).contains(Fiends.KINDS[i].id())) picked.add(i);
+    int n = picked.size();
+    if (time == 20)
+      run(mc, p -> {
+        var src = p.level().getServer().createCommandSourceStack();
+        p.level().getServer().getCommands().performPrefixedCommand(src, "gamerule advance_time false");
+        p.level().getServer().getCommands().performPrefixedCommand(src, "time set " + System.getenv().getOrDefault("NOCTIS_TIME", "13500"));
         p.level().getServer().getCommands().performPrefixedCommand(src, "difficulty normal");
         p.setGameMode(GameType.SPECTATOR);
       });
     for (int k = 0; k < n; k++) {
-      int start = 40 + k * 60, kind = k;
+      int start = 40 + k * 60, kind = picked.get(k);
       if (time == start)
         run(mc, p -> {
           var l = p.level();
@@ -663,10 +1005,47 @@ final class Showcase {
           l.addFreshEntity(f);
           p.teleportTo(l, kind * 30 + 1.6, -58.4, 3.8, java.util.Set.of(), 160, 12, true);
         });
-      if (time == start + 26) shot(mc, "fiend_" + k + "_idle");
+      if (time == start + 26) shot(mc, "fiend_" + (only == null ? String.valueOf(kind) : Fiends.KINDS[kind].id()) + "_idle");
       if (time == start + 30)
         run(mc, p -> p.level().getEntitiesOfClass(Fiends.Fiend.class, p.getBoundingBox().inflate(300)).forEach(f -> f.swing(net.minecraft.world.InteractionHand.MAIN_HAND)));
-      if (time == start + 34) shot(mc, "fiend_" + k + "_strike");
+      if (time == start + 34) shot(mc, "fiend_" + (only == null ? String.valueOf(kind) : Fiends.KINDS[kind].id()) + "_strike");
+    }
+    if (System.getenv("NOCTIS_LINEUP") != null) {
+      // A scale lineup: vanilla zombie, villager and enderman beside the Limiar spirits, all asleep, in a row facing the lens.
+      int t0 = 40 + n * 60 + 10;
+      if (time == t0)
+        run(mc, p -> {
+          var l = p.level();
+          l.getEntitiesOfClass(Fiends.Fiend.class, p.getBoundingBox().inflate(300)).forEach(f -> f.discard());
+          String[] order = System.getenv("NOCTIS_LINEUP").split(",");
+          double x0 = -(order.length - 1) * 1.7;
+          for (int k = 0; k < order.length; k++) {
+            net.minecraft.world.entity.Entity e = null;
+            double x = x0 + k * 3.4;
+            switch (order[k]) {
+              case "iron_golem" -> e = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+              case "spider" -> e = net.minecraft.world.entity.EntityType.SPIDER.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+              case "zombie" -> e = net.minecraft.world.entity.EntityType.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+              case "villager" -> e = net.minecraft.world.entity.EntityType.VILLAGER.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+              case "enderman" -> e = net.minecraft.world.entity.EntityType.ENDERMAN.create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+              default -> {
+                for (int q = 0; q < Fiends.KINDS.length; q++)
+                  if (Fiends.KINDS[q].id().equals(order[k])) e = Fiends.HOLDERS.get(q).get().create(l, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+              }
+            }
+            if (e == null) continue;
+            e.snapTo(x, order[k].equals("lantern_moth") ? -59.0 : -60, 0, 0, 0);
+            if (e instanceof net.minecraft.world.entity.Mob m) { m.setNoAi(true); m.setSilent(true); }
+            if (order[k].equals("lantern_moth")) e.setNoGravity(true);
+            e.setYRot(0);
+            if (e instanceof net.minecraft.world.entity.LivingEntity le) { le.yBodyRot = 0; le.yHeadRot = 0; }
+            l.addFreshEntity(e);
+          }
+          p.teleportTo(l, 0.5, -58.2, order.length * 1.7 / 1.05 + 4.5, java.util.Set.of(), 180, 3, true);
+        });
+      if (time == t0 + 40) shot(mc, "fiend_lineup_" + System.getenv().getOrDefault("NOCTIS_LINEUP_TAG", "a"));
+      if (time == t0 + 50) mc.stop();
+      return;
     }
     if (time == 40 + n * 60 + 10) mc.stop();
   }
@@ -679,16 +1058,105 @@ final class Showcase {
   static final java.util.Set<String> CAVES = java.util.Set.of("flesh_maw", "vein_caverns", "hollow_deeps", "frozen_catacombs");
 
   /** Flies to each Gehena surface biome and photographs it from above the treeline. */
-  static void gehena(Minecraft mc, int time) {
+  /** The Limiar's own structures, found by the real generator (nothing is placed by hand): an aerial three-quarter view and a walker's view of each.
+   *  NOCTIS_LSTRUCTS=a,b limits the tour. Output: showcase_lstruct_<id>.png and showcase_lstruct_<id>_ground.png. */
+  static final int[][] LBOX = new int[16][6];
+
+  static void limiarStructs(Minecraft mc, int time) {
     mc.options.hideGui = true;
-    if (time == 1 && "caves".equals(System.getProperty("noctis.only"))) {}
-    for (int i = 0; i < BIOMES.length; i++) {
-      int start = 20 + i * 140, b = i;
+    String only = System.getenv("NOCTIS_LSTRUCTS");
+    final String[] IDS = {"ferry_landing", "mirror_shrine", "wraith_ruin", "sovereign_dais", "vigil_chapel", "moon_circle"};
+    java.util.List<Integer> tour = new java.util.ArrayList<>();
+    for (int i = 0; i < IDS.length; i++) if (only == null || java.util.Arrays.asList(only.split(",")).contains(IDS[i])) tour.add(i);
+    final int SPAN = 520;
+    for (int slot = 0; slot < tour.size(); slot++) {
+      final int i = tour.get(slot);
+      int start = 20 + slot * SPAN;
+      final int[] box = LBOX[i];
       if (time == start)
         run(mc, p -> {
           var srv = p.level().getServer();
-          var l = srv.getLevel(Gehena.KEY);
+          var l = srv.getLevel(Noctis.REALM);
           p.setGameMode(GameType.SPECTATOR);
+          put(p, "path", 1);
+          put(p, "line", 1);
+          var reg = l.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+          var holder = reg.get(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath("noctis", IDS[i])));
+          if (holder.isEmpty()) { System.out.println("NOCTIS LSTRUCT NO STRUCTURE " + IDS[i]); return; }
+          var found = l.getChunkSource().getGenerator().findNearestMapStructure(l, net.minecraft.core.HolderSet.direct(holder.get()), new BlockPos(i * 700, 80, 0), 120, false);
+          if (found == null) { System.out.println("NOCTIS LSTRUCT NOT FOUND " + IDS[i]); return; }
+          var at = found.getFirst();
+          var chunk = l.getChunk(at.getX() >> 4, at.getZ() >> 4);
+          var st = chunk.getStartForStructure(holder.get().value());
+          int cx = at.getX(), cz = at.getZ(), sx = 24, sz = 24, top = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, at.getX(), at.getZ()) + 6;
+          if (st != null && st.isValid()) {
+            var bb = st.getBoundingBox();
+            cx = bb.getCenter().getX(); cz = bb.getCenter().getZ(); sx = bb.getXSpan(); sz = bb.getZSpan(); top = bb.maxY();
+          }
+          box[0] = cx; box[1] = cz; box[2] = sx; box[3] = sz; box[4] = top;
+          System.out.println("NOCTIS LSTRUCT " + IDS[i] + " at " + cx + " " + cz + " size " + sx + "x" + sz + " top " + top + " (nearest " + at.getX() + " " + at.getZ() + ")");
+          int r = Math.min(Math.max(sx, sz) / 2, 18) + 9;
+          p.teleportTo(l, cx + r * .75 + .5, top + r * .5 + 2, cz + r * .75 + .5, java.util.Set.of(), 135, 30, true);
+        });
+      if (time == start + 330) shot(mc, "lstruct_" + IDS[i]);
+      if (time == start + 332)
+        run(mc, p -> {
+          var l = p.level();
+          if (box[2] == 0) return;
+          // a walker's view: the nearest point on a ring round the structure (14 to 30 blocks out) from which a ray from the eye reaches it unobstructed
+          int cx = box[0], cz = box[1];
+          int gc = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, cx, cz);
+          double ty = Math.min(box[4] - 3, gc + 6);
+          var target = new net.minecraft.world.phys.Vec3(cx + .5, ty, cz + .5);
+          double bestX = cx + 22.5, bestY = box[4], bestZ = cz + 22.5;
+          boolean found = false;
+          search:
+          for (int r = 14; r <= 30; r += 4)
+            for (int k = 0; k < 8; k++) {
+              double a = Math.toRadians(45 + k * 45);
+              int x = cx + (int) Math.round(Math.cos(a) * r), z = cz + (int) Math.round(Math.sin(a) * r);
+              l.getChunk(x >> 4, z >> 4);
+              int gy = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+              var eye = new net.minecraft.world.phys.Vec3(x + .5, gy + 1.7, z + .5);
+              var hit = l.clip(new net.minecraft.world.level.ClipContext(eye, target, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+              if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceTo(target) < 9) {
+                bestX = x + .5; bestY = gy + 1.7; bestZ = z + .5; found = true;
+                break search;
+              }
+            }
+          System.out.println("NOCTIS LSTRUCT GROUND " + IDS[i] + (found ? " clear view" : " no clear view, fallback") + " from " + (int) bestX + " " + (int) bestY + " " + (int) bestZ);
+          double dx = target.x - bestX, dz = target.z - bestZ, dy = target.y - bestY;
+          float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+          float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
+          p.teleportTo(l, bestX, bestY, bestZ, java.util.Set.of(), yaw, Math.max(-5f, Math.min(25f, pitch)), true);
+        });
+      if (time == start + 372) shot(mc, "lstruct_" + IDS[i] + "_ground");
+    }
+    if (time == 20 + tour.size() * SPAN + 10) mc.stop();
+  }
+
+  static void gehena(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    if (time == 1 && "caves".equals(System.getProperty("noctis.only"))) {}
+    // NOCTIS_BIOMES=a,b limits the tour; every biome gets a long wait because Gehena's chunks are heavy to generate and mesh.
+    String only = System.getenv("NOCTIS_BIOMES");
+    boolean lim = "limiar".equals(System.getenv("NOCTIS_DIM"));
+    final String[] BIOMES = lim ? new String[] {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "gloam_caverns"} : Showcase.BIOMES;
+    final java.util.Set<String> CAVES = lim ? java.util.Set.of("gloam_caverns") : Showcase.CAVES;
+    java.util.List<Integer> tour = new java.util.ArrayList<>();
+    for (int i = 0; i < BIOMES.length; i++) if (only == null || java.util.Arrays.asList(only.split(",")).contains(BIOMES[i])) tour.add(i);
+    final int WAIT = 360;
+    for (int slot = 0; slot < tour.size(); slot++) {
+      int i = tour.get(slot);
+      int start = 20 + slot * (WAIT + 40), b = i;
+      if (time == start)
+        run(mc, p -> {
+          var srv = p.level().getServer();
+          var l = srv.getLevel(lim ? Noctis.REALM : Gehena.KEY);
+          p.setGameMode(GameType.SPECTATOR);
+          // A mortal sees Gehena through a dense mist (by design); the captures are taken as a vampire, for whom the air is clear.
+          put(p, "path", 1);
+          put(p, "line", 1);
           var found = l.findClosestBiome3d(h -> h.unwrapKey().map(k -> k.identifier().getPath().equals(BIOMES[b])).orElse(false), new BlockPos(b * 900, 80, 0), 6400, 32, 64);
           if (found == null) {
             System.out.println("NOCTIS BIOME MISSING " + BIOMES[b]);
@@ -722,11 +1190,111 @@ final class Showcase {
             System.out.println("NOCTIS CAVE SPOT " + BIOMES[b] + " " + pos + (spot == null ? " (none)" : ""));
             p.teleportTo(l, pos.getX() + .5, pos.getY() + 1.6, pos.getZ() + .5, java.util.Set.of(), 35, 8, true);
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 400, 0, true, false));
-          } else p.teleportTo(l, at.getX() + .5, y + 14, at.getZ() + .5, java.util.Set.of(), 35, 28, true);
+          } else if (lim && BIOMES[b].equals("glass_cliffs")) {
+            // the cliffs are shot from beside their highest nearby column, so that the walls show
+            int hx = at.getX(), hz = at.getZ(), hy = y;
+            for (int dx = -128; dx <= 128; dx += 32)
+              for (int dz = -128; dz <= 128; dz += 32) {
+                l.getChunk((at.getX() + dx) >> 4, (at.getZ() + dz) >> 4);
+                int h2 = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at.getX() + dx, at.getZ() + dz);
+                if (h2 > hy) { hy = h2; hx = at.getX() + dx; hz = at.getZ() + dz; }
+              }
+            System.out.println("NOCTIS CLIFF TOP " + hx + " " + hy + " " + hz);
+            p.teleportTo(l, hx + 28.5, hy + 16, hz + 28.5, java.util.Set.of(), 135, 22, true);
+          } else p.teleportTo(l, at.getX() + .5, y + (lim ? (BIOMES[b].equals("mirror_shallows") ? 60 : 22) : 14), at.getZ() + .5, java.util.Set.of(), 35, lim ? (BIOMES[b].equals("mirror_shallows") ? 45 : 30) : 28, true);
         });
-      if (time == start + 120) shot(mc, "gehena_" + BIOMES[b]);
+      if (time == start + WAIT) shot(mc, (lim ? "limiar_" : "gehena_") + BIOMES[b]);
+      // The Limiar tour also takes a walker's view: eye height on the ground ten blocks from the sample, looking back at it.
+      if (lim && !CAVES.contains(BIOMES[b])) {
+        if (time == start + WAIT + 2)
+          run(mc, p -> {
+            var l = p.level();
+            String want = BIOMES[b];
+            java.util.function.BiPredicate<Integer, Integer> inside = (x, z) -> {
+              l.getChunk(x >> 4, z >> 4);
+              int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+              return h > 63 && l.getBiome(new BlockPos(x, h - 1, z)).unwrapKey().map(k -> k.identifier().getPath().equals(want)).orElse(false);
+            };
+            int cx = (int) p.getX(), cz = (int) p.getZ(), bestScore = -1, bx = cx, bz = cz;
+            double bestYaw = 135;
+            // the walker stands where the most of the surrounding ring (radius 16) is dry land of this biome, and faces the open side
+            for (int dx = -32; dx <= 32; dx += 8)
+              for (int dz = -32; dz <= 32; dz += 8) {
+                int x = cx + dx, z = cz + dz;
+                if (!inside.test(x, z)) continue;
+                int score = 0, bestDir = 0, run = 0, bestRun = 0;
+                for (int d = 0; d < 8; d++) {
+                  double a = d * Math.PI / 4;
+                  boolean ok = inside.test(x + (int) Math.round(Math.cos(a) * 16), z + (int) Math.round(Math.sin(a) * 16)) && inside.test(x + (int) Math.round(Math.cos(a) * 32), z + (int) Math.round(Math.sin(a) * 32));
+                  if (ok) score++;
+                  if (ok && ++run > bestRun) { bestRun = run; bestDir = d; } else if (!ok) run = 0;
+                }
+                if (score > bestScore) {
+                  bestScore = score;
+                  bx = x;
+                  bz = z;
+                  // yaw so that the camera looks toward direction bestDir (yaw 0 faces +z; direction angle a is measured from +x)
+                  double a = bestDir * Math.PI / 4;
+                  bestYaw = Math.toDegrees(Math.atan2(-Math.cos(a), Math.sin(a)));
+                }
+              }
+            // keep the lens out of foliage: slide to the nearest spot where the eye and eight blocks ahead are open air
+            double ry = Math.toRadians(bestYaw);
+            int fx = bx, fz = bz, fgy = 0;
+            search:
+            for (int r = 0; r <= 24; r += 2)
+              for (int k = 0; k < (r == 0 ? 1 : 8); k++) {
+                int x = bx + (int) Math.round(Math.cos(k * Math.PI / 4) * r), z = bz + (int) Math.round(Math.sin(k * Math.PI / 4) * r);
+                l.getChunk(x >> 4, z >> 4);
+                int g2 = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                boolean open = true;
+                // the lens (eye 1.7 above the ground) must see ten blocks of clear air, a metre either side: no leaf, trunk or plant in the way
+                for (int st = 0; st <= 10 && open; st++)
+                  for (int lat = -1; lat <= 1 && open; lat++) {
+                    var q = new BlockPos(x + (int) Math.round(-Math.sin(ry) * st + Math.cos(ry) * lat), g2 + 1, z + (int) Math.round(Math.cos(ry) * st + Math.sin(ry) * lat));
+                    open = l.getBlockState(q.above()).isAir() && l.getBlockState(q.above(2)).isAir() && l.getBlockState(q.above(3)).isAir() && !l.getBlockState(q.above()).is(net.minecraft.tags.BlockTags.LEAVES);
+                  }
+                if (open) { fx = x; fz = z; fgy = g2; break search; }
+              }
+            bx = fx;
+            bz = fz;
+            int gy = fgy != 0 ? fgy : l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+            System.out.println("NOCTIS GROUND " + want + " at " + bx + " " + gy + " " + bz + " score " + bestScore);
+            p.teleportTo(l, bx + .5, gy + 1.7, bz + .5, java.util.Set.of(), (float) bestYaw, 5, true);
+          });
+        if (time == start + WAIT + 34) shot(mc, "limiar_" + BIOMES[b] + "_ground");
+      }
     }
-    if (time == 20 + BIOMES.length * 140 + 10) mc.stop();
+    if (time == 20 + tour.size() * (WAIT + 40) + 10) mc.stop();
+  }
+
+  /** The Guide book: a vampire, a werewolf and a hunter each open it on a different page; the rest of the tour is the page list. */
+  static void guide(Minecraft mc, int time) {
+    String[][] tour = {
+      {"1", "vesper", "welcome"}, {"1", "vesper", "first_night"}, {"1", "vesper", "bl_vesper"}, {"2", "bloodmaw", "grudge_ladder"},
+      {"3", "dawn", "web_overview"}, {"1", "vesper", "crimson_gate"}, {"1", "vesper", "limiar_biomes"}, {"1", "vesper", "alchemy_overview"},
+      {"1", "vesper", "bestiary_overview"}, {"1", "vesper", "first_relic"}
+    };
+    if (time == 2) {
+      // GUI scale 3 is what a 1080p player gets on "auto" with a mid-size window; 4 (the capture default) is the worst case.
+      mc.options.guiScale().set(Integer.parseInt(System.getenv().getOrDefault("NOCTIS_GUISCALE", "3")));
+      mc.resizeGui();
+    }
+    for (int i = 0; i < tour.length; i++) {
+      int start = 40 + i * 60, k = i;
+      if (time == start)
+        run(mc, p -> {
+          int pact = Integer.parseInt(tour[k][0]);
+          put(p, "path", pact);
+          int li = 0;
+          for (int q = 0; q < Bloodline.LINES.length; q++) if (Bloodline.LINES[q].id().equals(tour[k][1])) li = q;
+          put(p, "line", li + 1);
+          put(p, "xp", 400);
+          mc.execute(() -> GuideScreen.openPage(tour[k][2]));
+        });
+      if (time == start + 40) shot(mc, "guide_" + tour[i][2]);
+    }
+    if (time == 40 + tour.length * 60 + 10) mc.stop();
   }
 
   static void menus(Minecraft mc, int time) {

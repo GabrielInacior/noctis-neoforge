@@ -182,7 +182,8 @@ def pale():
     )
     rules = [
         (r'^mono$|core', ['library', 'ossuary', 'mirror'], street + [('centre', 'pale_angel_statue', 1), ('open', 'pale_arched_gravestone', 3, dict(spacing=6)), ('edge', 'pale_wall_mirror', 2),
-                                                                       ('open', 'pale_mortuary_slab', 1, dict(spacing=8))]),
+                                                                       ('open', 'pale_mortuary_slab', 1, dict(spacing=8)), ('open', 'street_park_bench', 4, dict(spacing=5, radius=12)),
+                                                                       ('edge', 'vesper_notice_board', 1)]),
         (r'ossuary|catacombs', ['ossuary', 'tomb', 'ossuary', 'library'], street + [('open', 'pale_arched_gravestone', 5, dict(spacing=4)), ('open', 'pale_angel_statue', 1, dict(spacing=9)), ('open', 'pale_mortuary_slab', 2, dict(spacing=5))]),
         (r'tombs', ['tomb', 'ossuary', 'tomb'], street + [('open', 'pale_arched_gravestone', 8, dict(spacing=3)), ('open', 'pale_angel_statue', 2, dict(spacing=8)), ('open', 'pale_mortuary_slab', 2, dict(spacing=6))]),
         (r'mirror', ['mirror', 'library'], street + [('edge', 'pale_wall_mirror', 4), ('centre', 'pale_angel_statue', 1), ('open', 'pale_ivory_clock', 2, dict(spacing=8))]),
@@ -208,7 +209,8 @@ def cinder():
     )
     rules = [
         (r'^mono$|core', ['hall', 'forge', 'smelter'], street + [('centre', 'cinder_crucible', 1), ('open', 'cinder_anvil_stand', 3, dict(spacing=6)), ('open', 'cinder_coal_bin', 3, dict(spacing=5)),
-                                                                  ('open', 'cinder_ingot_rack', 2, dict(spacing=6))]),
+                                                                  ('open', 'cinder_ingot_rack', 2, dict(spacing=6)), ('open', 'street_park_bench', 4, dict(spacing=5, radius=12)),
+                                                                  ('edge', 'vesper_notice_board', 1)]),
         (r'foundry', ['forge', 'smelter', 'forge', 'hall'], street + [('open', 'cinder_crucible', 3, dict(spacing=5)), ('open', 'cinder_anvil_stand', 4, dict(spacing=4)), ('open', 'cinder_bellows', 2, dict(spacing=6)),
                                                                        ('open', 'cinder_coal_bin', 3, dict(spacing=4)), ('open', 'cinder_forge_hearth', 2, dict(spacing=8))]),
         (r'smelters', ['smelter', 'forge', 'smelter'], street + [('open', 'cinder_crucible', 4, dict(spacing=5)), ('open', 'cinder_coal_bin', 4, dict(spacing=4)), ('open', 'cinder_ingot_rack', 3, dict(spacing=5)),
@@ -271,7 +273,8 @@ def penitent():
     )
     rules = [
         (r'^mono$|core', ['scriptorium', 'chapel', 'hall'], street + [('centre', 'penitent_fountain', 1), ('open', 'penitent_monk_statue', 2, dict(spacing=8)), ('open', 'penitent_well', 1, dict(spacing=9)),
-                                                                      ('open', 'penitent_kneeler', 3, dict(spacing=5))]),
+                                                                      ('open', 'penitent_kneeler', 3, dict(spacing=5)), ('open', 'street_park_bench', 4, dict(spacing=5, radius=12)),
+                                                                      ('edge', 'vesper_notice_board', 1)]),
         (r'cloister', ['chapel', 'scriptorium', 'hall'], street + [('centre', 'penitent_fountain', 1), ('open', 'penitent_well', 2, dict(spacing=8)), ('open', 'penitent_monk_statue', 4, dict(spacing=6)),
                                                                     ('open', 'penitent_kneeler', 4, dict(spacing=4)), ('open', 'penitent_candle_rack', 3, dict(spacing=5))]),
         (r'penance', ['chapel', 'cell'], street + [('open', 'penitent_confessional', 2, dict(spacing=6)), ('open', 'penitent_kneeler', 4, dict(spacing=4)), ('open', 'penitent_candle_rack', 3, dict(spacing=5)),
@@ -351,6 +354,13 @@ def dress(ctx, module, plan, E):
     # streets and yards first (lamps claim the road edges), then the rooms
     run_outdoor(E, ctx, outdoor)
     rooms = sorted(ctx.rooms, key=lambda r: (r.y > ctx.surface + 3, -r.area))
+    # rooms the furnishing engine (tools/furnish.py) already furnished are not dressed a second time
+    eng = getattr(ctx, 'engine_rooms', [])
+    if eng:
+        def covered(room):
+            n = sum(1 for (x, y, z) in room.cells if any(a <= x <= c and b <= y <= b + 1 and d <= z <= e for (a, b, d, c, e) in eng))
+            return n * 2 >= room.area
+        rooms = [r for r in rooms if not covered(r)]
     for i, room in enumerate(rooms[:14]):
         run_room(E, ctx, room, plan['rooms'][progs[i % len(progs)]])
 

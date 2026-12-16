@@ -110,14 +110,7 @@
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
     "creature": [],
     "misc": [],
@@ -141,44 +134,31 @@
         "weight": 40
       },
       {
-        "type": "minecraft:spider",
-        "maxCount": 3,
+        "type": "noctis:bloated_corpse",
+        "maxCount": 2,
         "minCount": 1,
-        "weight": 20
+        "weight": 30
       },
       {
-        "type": "minecraft:cave_spider",
+        "type": "noctis:plague_zombie",
         "maxCount": 3,
         "minCount": 1,
         "weight": 25
       },
       {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:slime",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:witch",
+        "type": "noctis:plague_hulk",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 2
-      }
-    ],
-    "underground_water_creature": [
+        "weight": 6
+      },
       {
-        "type": "minecraft:glow_squid",
-        "maxCount": 4,
-        "minCount": 2,
+        "type": "noctis:plague_doctor",
+        "maxCount": 1,
+        "minCount": 1,
         "weight": 10
       }
     ],
+    "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },

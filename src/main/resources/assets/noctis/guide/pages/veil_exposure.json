@@ -1,0 +1,49 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Vampires and werewolves must keep their nature secret from mortals. Feeding or changing in front of waking villagers raises your **Exposure**, which then falls by 1 each minute. Residents of settlements that see a deed also remember it: see [[grudge_ladder|the grudge ladder]]."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Exposure",
+    "Consequence"
+   ],
+   "rows": [
+    [
+     "=30",
+     "Villagers sour on you"
+    ],
+    [
+     "=60",
+     "A Dawn Order party hunts you each night"
+    ],
+    [
+     "=90",
+     "An Inquisitor leads the party. Killing the Inquisitor cools the trail by 40"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Staying hidden"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Feed on sleepers and keep Thralls.",
+    "Rest in your Coffin: it calms Exposure.",
+    "The Rite of Purity (two emeralds and a bloodrose petal) lowers Exposure by 50."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Blood Moon"
+  },
+  {
+   "t": "p",
+   "text": "The Rite of the Red Moon raises a Blood Moon in the Overworld at night. Until dawn, Eclipsed monsters stalk every bound soul. They pay 1.5x Blood XP and drop Eclipse Shards (rarely). It cannot be cast while a Blood Moon is up."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where",
+     "=Gehena"
+    ],
+    [
+     "Gear",
+     "Exalted plus Gehenite weapons (wall at Blood Level 55)"
+    ],
+    [
+     "Gate",
+     "Level 55 Crimson Gate, with the key attuned in the Nether and the End"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Goals"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Build a Profane Obsidian frame and cross: [[crimson_gate|The Crimson Gate]].",
+    "Learn the land and its mist: [[gehena_world|Gehena]] and [[gehena_biomes|its biomes]].",
+    "Mine Gehenite and craft the Gehenite Ingot, the material of Exalted gear."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "gehena"
+    }
+   ]
+  }
+ ]
+}

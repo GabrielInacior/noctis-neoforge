@@ -81,7 +81,8 @@ record Ledger(
         .playToClient(Web.Sync.TYPE, Web.Sync.CODEC)
         .playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC)
         .playToClient(Forms.State.TYPE, Forms.State.CODEC)
-        .playToClient(Hall.Open.TYPE, Hall.Open.CODEC);
+        .playToClient(Hall.Open.TYPE, Hall.Open.CODEC)
+        .playToClient(Guide.Sync.TYPE, Guide.Sync.CODEC);
   }
 
   static void open(ServerPlayer p) {

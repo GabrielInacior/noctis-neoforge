@@ -1,0 +1,63 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/decor",
+   "w": 420,
+   "h": 315,
+   "cap": "Furniture and building blocks of the factions."
+  },
+  {
+   "t": "p",
+   "text": "Besides weapons and rites, Noctis gives builders a full set of blocks. Look in the Creative tabs (Noctis • Architecture and the furniture tabs) or in a recipe viewer: nearly every piece is made with ordinary crafting."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[stained_glass|Stained glass]]: windows and scenes, one set per faction.",
+    "[[furniture|Furniture]]: pews, desks, wardrobes, beds, rugs and more.",
+    "[[lighting|Lamps, braziers and banners]].",
+    "[[coffins|Coffins]]: the vampire bed, which also skips the day.",
+    "[[estate_blocks|Estate blocks]]: the Warding Lantern, the Howl Stone and the Bounty Board."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Styles"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Style",
+    "Look"
+   ],
+   "rows": [
+    [
+     "=Vesper",
+     "Dark brick, red velvet, black iron and candles"
+    ],
+    [
+     "=Frostfang",
+     "Slate tiles, furs, bone, rune stones and tents"
+    ],
+    [
+     "=Dawn",
+     "White stone, brass, banners and gun racks"
+    ],
+    [
+     "=Bjornheim",
+     "Heavy timber, hanging signs, antlers and braziers"
+    ],
+    [
+     "Others",
+     "Lilin, Draugr, Strigoi, Arcanum, Bloodmaw, Gunwarden and Moonhowl each have glass, lanterns, braziers, banners and chandeliers"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Most families come in the same pieces: bricks, slab, stairs, pillar, capital, corbel, plinth, finial, shingles with ridge pieces, gutters, eave brackets, curtains, valance and runners. Mix them for roofs and facades that match the towns you saw."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/art_library",
+   "w": 480,
+   "h": 300,
+   "cap": "The Art Library (`L`) with its five wheel slots."
+  },
+  {
+   "t": "p",
+   "text": "An art is a power with an energy cost, a cooldown and a Blood Level. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. You learn an art by taking its node in the [[web_overview|Blood Web]], then equip it in the [[art_library|Art Library]]."
+  },
+  {
+   "t": "h",
+   "text": "How to cast"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "`R` casts the selected art. `G` turns on scroll mode, where the mouse wheel picks the art.",
+    "`X` opens the quick wheel; keypad `1` to `5` cast a slot directly. All keys can be rebound.",
+    "`V` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rules"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The server checks the cost and the cooldown; a cast that fails tells you why.",
+    "Area arts look for up to 16 monsters with line of sight. They exclude friendly guards and do not target other players.",
+    "Without a bloodline you have no arts: swear an [[oaths|oath]] first.",
+    "Each cast earns [[mastery|mastery]] experience for that art.",
+    "A cost can be lowered by the Lilin passive, by mastery, by the Frugality talent of a form and by accessories."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "signature"
+    }
+   ]
+  }
+ ]
+}

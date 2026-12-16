@@ -1,0 +1,33 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Dungeon",
+    "Where"
+   ],
+   "rows": [
+    [
+     "Flesh Labyrinth",
+     "The Maw, Vein Caverns, Hollow Deeps"
+    ],
+    [
+     "Ivory Colossus",
+     "Ivory Wastes, Mirror Lakes"
+    ],
+    [
+     "Glacial Catacombs",
+     "Glacier of Sorrow, Frozen Catacombs"
+    ],
+    [
+     "Sunken Cathedral",
+     "Sanguine Sea"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The giants keep their distance from the cities. The Seraph Gate on the surface is where the [[seraph|Hollow Seraph]] answers the Rite of Ascension."
+  }
+ ]
+}

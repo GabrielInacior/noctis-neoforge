@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:shrine_downs",
+    "noctis:wraith_moors"
+  ],
+  "spawners": {
+    "type": "noctis:grave_herald",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

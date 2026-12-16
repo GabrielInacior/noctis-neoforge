@@ -1,0 +1,25 @@
+{
+  "values": {
+    "noctis:bonewood_log": {
+      "stripped_block": "noctis:stripped_bonewood_log"
+    },
+    "noctis:cinderwood_log": {
+      "stripped_block": "noctis:stripped_cinderwood_log"
+    },
+    "noctis:dunecypress_log": {
+      "stripped_block": "noctis:stripped_dunecypress_log"
+    },
+    "noctis:frostpine_log": {
+      "stripped_block": "noctis:stripped_frostpine_log"
+    },
+    "noctis:glasswillow_log": {
+      "stripped_block": "noctis:stripped_glasswillow_log"
+    },
+    "noctis:mournwood_log": {
+      "stripped_block": "noctis:stripped_mournwood_log"
+    },
+    "noctis:thornwood_log": {
+      "stripped_block": "noctis:stripped_thornwood_log"
+    }
+  }
+}

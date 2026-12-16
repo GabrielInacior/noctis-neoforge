@@ -277,14 +277,14 @@ final class Arts {
         p.onUpdateAbilities();
         buff(p, INVISIBILITY, 160, 0);
         buff(p, SPEED, 160, 2);
-        l.sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1, p.getZ(), 60, .6, .8, .6, .05);
+        l.sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 1, p.getZ(), 6, .6, .8, .6, .05);
         sound(p, "art.bat_swarm");
       }
       case "mist_form" -> {
         data(p).putLong("mist", now(p) + 60);
         buff(p, Alchemy.MISTFORM, 120, 0);
         buff(p, INVISIBILITY, 120, 0);
-        l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 50, .5, .8, .5, .02);
+        l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 10, .5, .8, .5, .02);
         sound(p, "art.mist");
       }
       case "sanguine_shield" -> {
@@ -314,7 +314,7 @@ final class Arts {
       case "night_veil" -> {
         for (var m : around(p, p.position(), 9)) buff(m, BLINDNESS, 120, 0);
         buff(p, STRENGTH, 120, l.isBrightOutside() ? 0 : 1);
-        for (int r = 2; r <= 9; r += 2) ring(l, p.position(), r, ParticleTypes.SQUID_INK, 10 * r);
+        for (int r = 2; r <= 9; r += 2) ring(l, p.position(), r, new DustParticleOptions(0x2a1030, 1f), 4 * r);
         sound(p, "art.mist");
       }
       case "blood_rain" -> {
@@ -557,6 +557,7 @@ final class Arts {
       }
     }
     sound(p,"skill."+a.id);
+    PactFx.art(p, a);
     if(!a.id.equals("crimson_nova")) SpellCue.pact(p,a.pact,switch(a.kind){
       case BUFF,FORM -> SpellCue.Style.CROWN;
       case SUMMON -> SpellCue.Style.GATE;
@@ -586,11 +587,13 @@ final class Arts {
     stand.getPersistentData().putString("owner", p.getStringUUID());
     stand.getPersistentData().putLong("expires", l.getGameTime() + life);
     l.addFreshEntity(stand);
+    ArtFx.arm(stand, PactFx.device(p, at, kind, life));
   }
 
   static void devices(EntityTickEvent.Post e) {
     if (!(e.getEntity() instanceof ArmorStand a) || !a.entityTags().contains("noctis_device") || !(a.level() instanceof ServerLevel l)) return;
     if (l.getGameTime() > a.getPersistentData().getLongOr("expires", 0)) {
+      ArtFx.disarm(a);
       a.discard();
       return;
     }
@@ -609,6 +612,8 @@ final class Arts {
       }
       l.sendParticles(mine ? ParticleTypes.EXPLOSION : ParticleTypes.CRIT, at.x, at.y + .5, at.z, mine ? 3 : 20, .3, .3, .3, .2);
       l.playSound(null, a.blockPosition(), Sounds.get(mine ? "art.bomb" : "art.trap"), SoundSource.PLAYERS, 1.2f, 1);
+      ArtFx.disarm(a);
+      PactFx.trigger(owner, at, mine ? "silver_mine" : "bear_trap");
       a.discard();
     } else if (a.entityTags().contains("noctis_sentry")) {
       if (a.tickCount % 5 == 0) l.sendParticles(gold, at.x, at.y + 1.2, at.z, 1, .05, .05, .05, 0);
@@ -624,6 +629,7 @@ final class Arts {
         bolt.setBaseDamage(3);
         bolt.pickup = net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup.DISALLOWED;
         l.addFreshEntity(bolt);
+        PactFx.sentryShot(owner, l, at.add(0, 1.0, 0), dir.normalize());
         l.playSound(null, a.blockPosition(), net.minecraft.sounds.SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, .8f, 1.2f);
         break;
       }
@@ -653,8 +659,12 @@ final class Arts {
       }
     }
     if (active(p, "batform") && p.tickCount % 3 == 0)
-      l.sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + .8, p.getZ(), 3, .4, .3, .4, .01);
+      l.sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + .8, p.getZ(), 1, .4, .3, .4, .01);
     if (active(p, "mist")) p.invulnerableTime = Math.max(p.invulnerableTime, 10);
+    else if (data(p).contains("mist")) {
+      data(p).remove("mist");
+      PactFx.form(p, "mist_form", false);
+    }
     if (active(p, "drain") && p.tickCount % 20 == 0) {
       var m = l.getEntity(data(p).getIntOr("drainTarget", -1));
       if (m instanceof LivingEntity t && t.isAlive() && t.distanceToSqr(p) < 400) {
@@ -664,11 +674,13 @@ final class Arts {
           var v = t.getEyePosition().lerp(p.getEyePosition(), i / 10.);
           l.sendParticles(new DustParticleOptions(0xb0102a, 1.2f), v.x, v.y, v.z, 1, 0, 0, 0, 0);
         }
+        PactFx.pulse(p, "exsanguinate", t.position(), t);
       }
     }
     if (active(p, "rain") && p.tickCount % 10 == 0) {
       var c = new Vec3(data(p).getDoubleOr("rainX", 0), data(p).getDoubleOr("rainY", 0), data(p).getDoubleOr("rainZ", 0));
-      l.sendParticles(ParticleTypes.DRIPPING_LAVA, c.x, c.y + 5, c.z, 40, 3, .5, 3, 0);
+      PactFx.pulse(p, "blood_rain", c, null);
+      l.sendParticles(ParticleTypes.DRIPPING_LAVA, c.x, c.y + 5, c.z, 14, 3, .5, 3, 0);
       l.sendParticles(new DustParticleOptions(0x8a0018, 1.5f), c.x, c.y + 4, c.z, 30, 3, 1.5, 3, 0);
       for (var m : around(p, c, 4)) hurt(p, m, 3);
     }
@@ -685,12 +697,14 @@ final class Arts {
         hurt(p, m, 8);
         m.push(0, .5, 0);
       }
-      l.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + .2, p.getZ(), 4, 1.2, .1, 1.2, 0);
+      l.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + .2, p.getZ(), 1, 1.2, .1, 1.2, 0);
       l.playSound(null, p.blockPosition(), Sounds.get("boss.slam"), SoundSource.PLAYERS, 1, 1.3f);
+      PactFx.land(p);
     }
     if (active(p, "moonwell") && p.tickCount % 20 == 0) {
       var c = new Vec3(data(p).getDoubleOr("wellX", 0), data(p).getDoubleOr("wellY", 0), data(p).getDoubleOr("wellZ", 0));
-      ring(l, c, 5, new DustParticleOptions(0xdfe6ff, 1.2f), 40);
+      ring(l, c, 5, new DustParticleOptions(0xdfe6ff, 1.2f), 16);
+      PactFx.pulse(p, "moonwell", c, null);
       for (var pl : l.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, new AABB(c, c).inflate(5))) pl.heal(2);
     }
     // Scales of the great forms.

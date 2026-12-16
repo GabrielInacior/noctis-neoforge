@@ -1,0 +1,125 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/tiers",
+   "w": 512,
+   "h": 301,
+   "cap": "Armour of the five tiers for every bloodline."
+  },
+  {
+   "t": "p",
+   "text": "Every bloodline has a helmet, a chestplate, leggings, boots and a blade. Only the first tier is crafted. Each later step is a smithing-table upgrade: a template, the previous piece and one material. The smithing table keeps runes, enchantments, names and damage."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tier",
+    "How",
+    "Template",
+    "=Material",
+    "Where it comes from"
+   ],
+   "rows": [
+    [
+     "Initiate",
+     "Crafting table",
+     "none",
+     "Iron piece and the clan mineral",
+     "Overworld ores"
+    ],
+    [
+     "Adept",
+     "Smithing",
+     "Pact Upgrade Template",
+     "The pact mineral",
+     "Overworld ores"
+    ],
+    [
+     "Ascendant",
+     "Smithing",
+     "Ascendant Upgrade Template",
+     "Vermilion Ingot",
+     "Nether cinnabar"
+    ],
+    [
+     "Exalted",
+     "Smithing",
+     "Exalted Upgrade Template",
+     "Gehenite Ingot",
+     "=Gehena"
+    ],
+    [
+     "Eternal",
+     "Smithing",
+     "Eternal Upgrade Template",
+     "Primordial Core",
+     "Hollow Seraph, Gehena traders"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tier",
+    "Armor points",
+    "=Total",
+    "Toughness",
+    "Sockets"
+   ],
+   "rows": [
+    [
+     "Initiate",
+     "=2 / 6 / 5 / 2",
+     "=15",
+     "=0",
+     "=1"
+    ],
+    [
+     "Adept",
+     "=3 / 8 / 6 / 3",
+     "=20",
+     "=2",
+     "=1"
+    ],
+    [
+     "Ascendant",
+     "=4 / 9 / 7 / 4",
+     "=24",
+     "=3",
+     "=2"
+    ],
+    [
+     "Exalted",
+     "=5 / 10 / 8 / 5",
+     "=28",
+     "=4.5",
+     "=2"
+    ],
+    [
+     "Eternal",
+     "=5 / 12 / 9 / 6",
+     "=32",
+     "=6",
+     "=3"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Armour points are in the order helmet, chestplate, leggings, boots."
+  },
+  {
+   "t": "p",
+   "text": "Only the gear of your own bloodline answers you: its blade restores energy on kills and a full set of one tier grants the set bonus of your bloodline (see each [[bloodlines_overview|bloodline]])."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "anvil"
+    }
+   ]
+  }
+ ]
+}

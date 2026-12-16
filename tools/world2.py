@@ -386,8 +386,8 @@ def site(name,clan,N,kind,spacing,idx):
   if k==mc('barrel'):entry['nbt']=Compound(id=String('minecraft:barrel'),LootTable=String(no(name)))
   entries.append(entry)
  File(dict(size=List[Int]([N,1+max(p[1] for p in blocks),N]),blocks=entries,palette=List[Compound]([state(k) for k in palette]),entities=entities)).save(path(D+'structure/'+name+'.nbt'),gzipped=True)
- biome=[['bosque_rubro','ashen_moor'],['vale_lunar','ashen_moor'],['gilded_hollow','bosque_rubro']][clan]
- st=read(W+'structure/capela');st.update(biomes=list(map(no,biome)),start_pool=no(name),project_start_to_heightmap='WORLD_SURFACE_WG',terrain_adaptation='beard_box')
+ biome=[['minecraft:dark_forest','minecraft:pale_garden','minecraft:swamp'],['minecraft:taiga','minecraft:snowy_taiga','minecraft:grove','minecraft:old_growth_spruce_taiga','minecraft:snowy_plains'],['minecraft:plains','minecraft:meadow','minecraft:sunflower_plains','minecraft:savanna','minecraft:windswept_hills']][clan]  # Overworld biomes: the Limiar holds no cities (docs/LIMIAR.md)
+ st=read(W+'structure/capela');st.update(biomes=list(biome),start_pool=no(name),project_start_to_heightmap='WORLD_SURFACE_WG',terrain_adaptation='beard_box')
  write(W+'structure/'+name,st)
  for k in ['template_pool']:
   a=json.loads(json.dumps(read(W+k+'/capela')).replace('noctis:capela',no(name)))
@@ -399,7 +399,7 @@ for i,args in enumerate([('scarlet_belfry',0,23,'spire',16),('winter_lodge',1,23
 
 for key,names,spacing,separation,salt in [
  ('citadels',['blood_cathedral','vesper_city','hunter_village','fang_hold'],16,9,691214),
- ('sanctuaries',['capela','circulo','winter_lodge','scarlet_belfry','ember_bastion'],10,5,824413)]:
+ ('sanctuaries',['winter_lodge','scarlet_belfry','ember_bastion'],10,5,824413)]:  # capela and circulo belong to noctis:limiar_sanctuaries (tools/limiar_structures.py)
  placement=dict(type=mc('random_spread'),spacing=spacing,separation=separation,salt=salt)
  if key=='sanctuaries':placement.update(exclusion_zone=dict(other_set=no('citadels'),chunk_count=5))
  write(W+'structure_set/'+key,dict(structures=[dict(structure=no(k),weight=1) for k in names],placement=placement))

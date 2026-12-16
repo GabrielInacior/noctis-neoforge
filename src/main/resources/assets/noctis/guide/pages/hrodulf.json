@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 2
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_hrodulf",
+   "w": 320,
+   "h": 180,
+   "cap": "Hrodulf during the Frost Run."
+  },
+  {
+   "t": "p",
+   "text": "The alpha of the great pack. Called by the Challenge of Frostfang (two Moonsteel, a Bloodrose Petal and Ichor)."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Frost Run**: sidestep the charge, then the icicles.",
+    "**Howl** slows and weakens everyone close: stay away when you hear it.",
+    "He leaps to marked spots from phase two and, in phase three, summons minions."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune of Lupus, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Wolfking Torc or a Pelt Totem."
+  },
+  {
+   "t": "rites",
+   "filter": "elder_2"
+  }
+ ]
+}

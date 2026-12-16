@@ -1,0 +1,194 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:name_tag",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_sanguis",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_leech",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_umbra",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_vitae",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blank_rune",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_vesper",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_strigoi",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_lilin",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:oath_draugr",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:codex_vesper",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_fortune",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_gale",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ember",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_thorn",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "noctis:chests/towns/library_vesper"
+}

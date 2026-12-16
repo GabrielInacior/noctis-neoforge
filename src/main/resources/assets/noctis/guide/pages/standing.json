@@ -1,0 +1,64 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each faction has a **patron bloodline**, and your standing with the faction is your standing with that bloodline. It is the sum of three parts:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "your reputation with the clan of that pact,",
+    "the deeds you did for that bloodline, and",
+    "10 more if you swore that bloodline's oath."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Standing is limited to -100 and 100. You start with +40 with your own clan and -20 with its rivals."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Standing",
+    "What happens"
+   ],
+   "rows": [
+    [
+     "Below 0",
+     "The faction turns away from you: no trade"
+    ],
+    [
+     "0 and up",
+     "Tier 1 wares"
+    ],
+    [
+     "25 and up",
+     "Tier 2 wares; allied Hexweavers (clan casters) can heal and restore energy"
+    ],
+    [
+     "50 and up",
+     "Tier 3 wares"
+    ],
+    [
+     "75 and up",
+     "Tier 4 wares, the best gear"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How standing changes"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Fulfilling a contract pays standing: 8 plus 3 for each rank of the noble.",
+    "Offering Ichor at a Pact Altar with a clan mineral in your offhand gives +15 with that clan.",
+    "Killing a guard changes that clan by -15 and the others by +4. Killing a resident costs -32 with its patron bloodline.",
+    "Killing creatures that match a bloodline's style earns it +2, once every 10 seconds.",
+    "Crimes raise a separate [[grudge_ladder|grudge]].",
+    "Esteem of a settlement moves with your trades, contracts and crimes. A friendly esteem gives a discount."
+   ]
+  }
+ ]
+}

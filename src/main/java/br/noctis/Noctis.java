@@ -114,11 +114,14 @@ public class Noctis {
     Trinkets.init();
     Alchemy.init(bus);
     Flora.init();
+    Limiar.init();
     Gate.init();
     Estate.init();
     Codex.init();
     Dread.init(bus);
     Fiends.init(bus);
+    Minions.init(bus);
+    Fx.init(bus);
     Denizens.init(bus);
     Foundry.register(bus);
     Rooftop.init();
@@ -141,6 +144,10 @@ public class Noctis {
     Veil.init();
     Rites.init();
     Ores.init();
+    WorldBrain.init();
+    NpcBrain.init();
+    Ladder.init();
+    Raids.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);
     registerTab(bus);
@@ -157,32 +164,7 @@ public class Noctis {
   }
 
   private void registerTab(IEventBus bus) {
-    var tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "noctis");
-    tabs.register(
-        "grimoire",
-        () ->
-            CreativeModeTab.builder()
-                .title(Component.literal("Noctis"))
-                .icon(() -> relics.getFirst().get().getDefaultInstance())
-                .displayItems(
-                    (params, out) -> {
-                      relics.forEach(r -> out.accept(r.get()));
-                      Foundry.items.values().forEach(r -> out.accept(r.get()));
-                      Polish.tab(out::accept);
-                    })
-                .build());
-    tabs.register("architecture", () -> CreativeModeTab.builder()
-        .title(T.tr("Noctis • Architecture"))
-        .icon(() -> Foundry.item("vesper_chalice").getDefaultInstance())
-        .displayItems((params, out) -> {
-          for (String id : Lancet.IDS) out.accept(Foundry.item(id));
-          for (var piece : Decor.ALL) out.accept(Foundry.item(piece.id()));
-          for (var piece : Salon.ALL) out.accept(Foundry.item(piece.id()));
-          for (var id : Coffin.IDS) out.accept(Foundry.item(id));
-        out.accept(Foundry.item("ascension_sigil"));
-        out.accept(Foundry.item("veilglass_lens"));
-        }).build());
-    tabs.register(bus);
+    CreativeTabs.init(bus);
   }
 
   static CompoundTag data(Player p) {
@@ -373,6 +355,13 @@ public class Noctis {
                                   return 1;
                                 }))));
     cmd.then(
+        literal("guide")
+            .executes(
+                c -> {
+                  Guide.send(c.getSource().getPlayerOrException());
+                  return 1;
+                }));
+    cmd.then(
         literal("wheel")
             .executes(
                 c -> {
@@ -503,7 +492,7 @@ public class Noctis {
 
     @Override
     public InteractionResult use(Level l, Player user, InteractionHand hand) {
-      if(id==0 && l.isClientSide())CodexScreen.open(0);
+      if(id==0 && l.isClientSide())GuideScreen.open(0);
       if (user instanceof ServerPlayer p) {
         int f = get(p, "path");
         if (id == 0) {
@@ -663,6 +652,7 @@ public class Noctis {
     if (p.tickCount % 10 == 0) Ledger.screen(p, -3);
     int line = Bloodline.line(p);
     scale(p, on ? formScale(f, line, stage(p)) : 0);
+    FormStats.apply(p, on || active(p, "formend"));
     if (on) {
       if (stage(p) >= 2) buff(p, RESISTANCE, 25, 0);
       if (stage(p) >= 3 && p.tickCount % 40 == 0) p.heal(1);

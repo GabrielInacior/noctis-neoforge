@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "sanguine_anvil"
+  },
+  {
+   "t": "p",
+   "text": "The anvil pays Blood Vials and Ichor to write enchantments of three schools: blood, wild and hunt. Your own pact's school is stronger."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Enchant level",
+    "Blood Level needed"
+   ],
+   "rows": [
+    [
+     "=I",
+     "=8"
+    ],
+    [
+     "=II",
+     "=18"
+    ],
+    [
+     "=III",
+     "=28"
+    ],
+    [
+     "=IV",
+     "=40"
+    ],
+    [
+     "=V",
+     "=50"
+    ]
+   ]
+  }
+ ]
+}

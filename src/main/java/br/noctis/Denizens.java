@@ -99,7 +99,7 @@ final class Denizens {
   static void init(IEventBus bus) {
     TYPES.register(bus);
     bus.addListener((EntityAttributeCreationEvent e) -> e.put(DENIZEN.get(), net.minecraft.world.entity.Mob.createMobAttributes()
-        .add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, .45).add(Attributes.FOLLOW_RANGE, 16).build()));
+        .add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, .45).add(Attributes.FOLLOW_RANGE, 32).build()));
     NeoForge.EVENT_BUS.addListener(Denizens::markers);
     NeoForge.EVENT_BUS.addListener(Denizens::progress);
   }
@@ -213,6 +213,14 @@ final class Denizens {
       "bjorn/4", List.of(
           new Trade(4, "minecraft:emerald", 40, "eclipse_shard", 2, "eternal_bjorn_blade", 1, 1)));
 
+  /** Wares that skip a rung of the ladder if standing alone could buy them: Blood Level they wait for. */
+  static final Map<String, Integer> WARE_LEVEL = Map.of("gehenite_ingot", 55, "primordial_core", 70, "elder_heart", 28);
+
+  /** Blood Level a customer needs before this ware is shown: the level the item asks to be worn, or its own entry. */
+  static int wareLevel(String id, ItemStack sell) {
+    return Math.max(WARE_LEVEL.getOrDefault(id, 1), Exclusive.levelOf(sell));
+  }
+
   /** Standing tier with the denizen's clan: -1 hostile, 1..4 by standing. */
   static int tier(ServerPlayer p, int faction) {
     int rep = OathStanding.standing(p,OathStanding.PATRONS[faction]);
@@ -231,7 +239,7 @@ final class Denizens {
     return switch (type) {
       case 0 -> {
         boolean gehena = l.dimension() == Gehena.KEY;
-        String mob = gehena ? "noctis:" + Fiends.KINDS[r.nextInt(Fiends.KINDS.length)].id() : KILL[r.nextInt(KILL.length)];
+        String mob = gehena ? "noctis:" + Fiends.gehenaQuestKinds()[r.nextInt(Fiends.gehenaQuestKinds().length)].id() : KILL[r.nextInt(KILL.length)];
         int n = 6 + r.nextInt(6) + rank * 2;
         yield new Quest(0, mob, n, "");
       }
@@ -327,7 +335,7 @@ final class Denizens {
     OathStanding.change(p,OathStanding.PATRONS[faction],4*rank);
     put(p, "rep" + f.clan, Math.min(120, get(p, "rep" + f.clan) + 8 + 3 * rank));
     put(p, "xp", get(p, "xp") + 1 + rank);
-    Web.gainXp(p, 60 * rank);
+    Web.gainXp(p, Math.min(60 * rank, Web.need(Web.level(p)) / 3));
     Foundry.reward(p, Items.EMERALD);
     for (int i = 0; i < 2 + rank * 2; i++) Foundry.reward(p, Items.EMERALD);
     if (p.getRandom().nextInt(4) < rank) Foundry.reward(p, Foundry.item(rank >= 4 ? "eclipse_shard" : rank >= 3 ? "gehenite_ingot" : "blank_rune"));
@@ -335,6 +343,7 @@ final class Denizens {
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.2f);
     say(p, T.tr("%s §7• Contract fulfilled. Standing +%s, emeralds and Blood XP.", f.title(), 8 + 3 * rank));
     Deeds.award(p, "contract");
+    Ladder.contractDone(p, faction, rank);
   }
 
   /** Kills count toward contracts. */
@@ -366,10 +375,20 @@ final class Denizens {
     static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
     static final EntityDataAccessor<Integer> RANK = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
     int offeredTier = 0;
+    /** Blood Level of the last customer; wares above it stay on the shelf. */
+    int offeredLevel = 0;
+    /** Home, post, needs and memory of the resident (docs/FACTION_AI.md 4.4). Saved with the entity. */
+    NpcBrain.Mind mind = new NpcBrain.Mind();
 
     Denizen(EntityType<? extends AbstractVillager> type, Level level) {
       super(type, level);
       setPersistenceRequired();
+      getNavigation().setCanOpenDoors(true);
+    }
+
+    /** The pact of the resident's faction: 0 vampire courts, 1 moon packs, 2 hunter federation. */
+    int bloc() {
+      return FACTIONS[faction()].clan - 1;
     }
 
     @Override
@@ -405,9 +424,19 @@ final class Denizens {
     protected void registerGoals() {
       goalSelector.addGoal(0, new FloatGoal(this));
       goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8, .6, .7));
-      goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, .35));
+      goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, p -> p instanceof ServerPlayer sp && NpcBrain.inForm(sp) && NpcBrain.formReaction(bloc(), Noctis.get(sp, "path")) > 0,
+          10, .6, .8, EntitySelector.NO_CREATIVE_OR_SPECTATOR));
+      goalSelector.addGoal(2, new OpenDoorGoal(this, true));
+      goalSelector.addGoal(3, new NpcBrain.GoToSlotGoal(this));
+      goalSelector.addGoal(4, new NpcBrain.LingerGoal(this));
       goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));
       goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+      super.customServerAiStep(level);
+      NpcBrain.step(this, level, level.getGameTime());
     }
 
     @Override
@@ -421,6 +450,7 @@ final class Denizens {
       out.putInt("Faction", faction());
       out.putInt("Role", role());
       out.putInt("Rank", rank());
+      out.store("Mind", NpcBrain.MIND_CODEC, mind);
     }
 
     @Override
@@ -429,16 +459,22 @@ final class Denizens {
       entityData.set(FACTION, in.getIntOr("Faction", 0));
       entityData.set(ROLE, in.getIntOr("Role", 0));
       entityData.set(RANK, in.getIntOr("Rank", 1));
+      in.read("Mind", NpcBrain.MIND_CODEC).ifPresent(m -> mind = m);
     }
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
       if (hand != InteractionHand.MAIN_HAND || isTrading() || !isAlive()) return super.mobInteract(player, hand);
       if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+      if (Raids.guestTalk(p, this) || Peace.parley(p, this)) return InteractionResult.SUCCESS;
       var f = FACTIONS[faction()];
       int tier = tier(p, faction());
       if (tier < 0) {
         say(p, T.tr("%s §7turns away. %s does not deal with its enemies.", T.col(f.color, getName()), f.title()));
+        level().playSound(null, blockPosition(), Sounds.get("npc." + voice() + ".no"), net.minecraft.sounds.SoundSource.NEUTRAL, 1, .9f);
+        return InteractionResult.SUCCESS;
+      }
+      if (Ladder.meet(p, this) != Ladder.Meet.OK) {
         level().playSound(null, blockPosition(), Sounds.get("npc." + voice() + ".no"), net.minecraft.sounds.SoundSource.NEUTRAL, 1, .9f);
         return InteractionResult.SUCCESS;
       }
@@ -447,15 +483,18 @@ final class Denizens {
         talk(p, this);
         return InteractionResult.SUCCESS;
       }
-      if (tier != offeredTier) {
+      int blood = Web.level(p);
+      if (tier != offeredTier || blood != offeredLevel) {
         getOffers().clear();
         offeredTier = tier;
+        offeredLevel = blood;
         updateTrades((ServerLevel) level());
       }
       if (getOffers().isEmpty()) {
         say(p, T.tr("§7Earn more standing with %s to trade here.", f.title()));
         return InteractionResult.SUCCESS;
       }
+      Ladder.reprice(p, this);
       setTradingPlayer(p);
       openTradingScreen(p, getDisplayName(), Math.min(5, tier + 1));
       return InteractionResult.SUCCESS;
@@ -467,7 +506,7 @@ final class Denizens {
       for (var t : trades(faction(), role())) {
         if (t.tier > Math.max(1, offeredTier) || t.tier > rank() + 1) continue;
         var sell = new ItemStack(it(t.sell), t.sellCount);
-        if (sell.isEmpty()) continue;
+        if (sell.isEmpty() || Math.max(1, offeredLevel) < wareLevel(t.sell, sell)) continue;
         var cost = new ItemCost(it(t.buy), t.buyCount);
         Optional<ItemCost> second = t.buy2 == null ? Optional.empty() : Optional.of(new ItemCost(it(t.buy2), t.buy2Count));
         offers.add(new MerchantOffer(cost, second, sell, t.uses, 2 + t.tier * 3, .05f));
@@ -479,6 +518,8 @@ final class Denizens {
       if (getTradingPlayer() instanceof ServerPlayer p) {
         int c = FACTIONS[faction()].clan;
         if (p.getRandom().nextInt(4) == 0) put(p, "rep" + c, Math.min(120, Noctis.get(p, "rep" + c) + 1));
+        mind.remember(NpcBrain.Mem.TRADED, p.getUUID(), level().getGameTime(), 5);
+        Ladder.traded(p, faction());
       }
       level().addFreshEntity(new ExperienceOrb(level(), getX(), getY() + .5, getZ(), 2 + offer.getXp()));
     }

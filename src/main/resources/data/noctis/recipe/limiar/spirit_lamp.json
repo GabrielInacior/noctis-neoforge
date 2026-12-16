@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "Q": "noctis:spirit_quartz",
+    "G": "noctis:mirror_glass",
+    "D": "minecraft:glowstone_dust",
+    "L": "minecraft:lantern"
+  },
+  "pattern": [
+    "QGQ",
+    "DLD",
+    "QGQ"
+  ],
+  "result": {
+    "id": "noctis:spirit_lamp",
+    "count": 2
+  }
+}

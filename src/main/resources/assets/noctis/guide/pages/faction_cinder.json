@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Night Courts"
+    ],
+    [
+     "Pact",
+     "Vampire"
+    ],
+    [
+     "Patron",
+     "=Hoste Draugr"
+    ],
+    [
+     "Gem",
+     "Cinder Opal"
+    ],
+    [
+     "Places",
+     "[[struct_gehena|Cinder Palace, Forge City]]"
+    ],
+    [
+     "King",
+     "=[[kings|Sareth the Unburnt]]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rules the Ember Fen and the Obsidian Spires."
+  }
+ ]
+}

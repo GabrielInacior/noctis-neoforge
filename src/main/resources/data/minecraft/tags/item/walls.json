@@ -13,6 +13,8 @@
     "noctis:dunesandstone_brick_wall",
     "noctis:veinrock_brick_wall",
     "noctis:hollowstone_brick_wall",
-    "noctis:catacomb_slate_brick_wall"
+    "noctis:catacomb_slate_brick_wall",
+    "noctis:cobbled_gloamstone_wall",
+    "noctis:gloamstone_bricks_wall"
   ]
 }

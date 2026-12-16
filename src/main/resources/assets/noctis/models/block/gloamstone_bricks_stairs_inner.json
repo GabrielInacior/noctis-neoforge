@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "noctis:block/gloamstone_bricks",
+    "side": "noctis:block/gloamstone_bricks",
+    "top": "noctis:block/gloamstone_bricks"
+  }
+}

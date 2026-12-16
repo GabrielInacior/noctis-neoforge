@@ -1,0 +1,136 @@
+{
+ "rooms": [
+  {
+   "kind": "nave",
+   "x1": 45,
+   "z1": 73,
+   "x2": 67,
+   "z2": 99,
+   "y1": 30,
+   "y2": 32,
+   "pieces": 226,
+   "asked": 226,
+   "undone": 0
+  },
+  {
+   "kind": "aisle",
+   "x1": 41,
+   "z1": 73,
+   "x2": 44,
+   "z2": 99,
+   "y1": 30,
+   "y2": 32,
+   "pieces": 6,
+   "asked": 6,
+   "undone": 0
+  },
+  {
+   "kind": "aisle",
+   "x1": 68,
+   "z1": 73,
+   "x2": 71,
+   "z2": 99,
+   "y1": 30,
+   "y2": 32,
+   "pieces": 6,
+   "asked": 6,
+   "undone": 0
+  },
+  {
+   "kind": "antechamber",
+   "x1": 41,
+   "z1": 23,
+   "x2": 71,
+   "z2": 49,
+   "y1": 30,
+   "y2": 36,
+   "pieces": 30,
+   "asked": 30,
+   "undone": 0
+  },
+  {
+   "kind": "side_chapel",
+   "x1": 17,
+   "z1": 51,
+   "x2": 27,
+   "z2": 71,
+   "y1": 30,
+   "y2": 36,
+   "pieces": 19,
+   "asked": 21,
+   "undone": 0
+  },
+  {
+   "kind": "scriptorium",
+   "x1": 28,
+   "z1": 51,
+   "x2": 40,
+   "z2": 71,
+   "y1": 30,
+   "y2": 36,
+   "pieces": 29,
+   "asked": 29,
+   "undone": 0
+  },
+  {
+   "kind": "sacristy",
+   "x1": 72,
+   "z1": 51,
+   "x2": 83,
+   "z2": 71,
+   "y1": 30,
+   "y2": 36,
+   "pieces": 26,
+   "asked": 26,
+   "undone": 0
+  },
+  {
+   "kind": "side_chapel",
+   "x1": 84,
+   "z1": 51,
+   "x2": 95,
+   "z2": 71,
+   "y1": 30,
+   "y2": 36,
+   "pieces": 27,
+   "asked": 27,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 36,
+   "z1": 24,
+   "x2": 76,
+   "z2": 46,
+   "y1": 18,
+   "y2": 27,
+   "pieces": 41,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 80,
+   "z1": 26,
+   "x2": 100,
+   "z2": 46,
+   "y1": 18,
+   "y2": 26,
+   "pieces": 26,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "prison_block",
+   "x1": 12,
+   "z1": 26,
+   "x2": 32,
+   "z2": 46,
+   "y1": 18,
+   "y2": 26,
+   "pieces": 18,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

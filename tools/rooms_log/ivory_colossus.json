@@ -1,0 +1,100 @@
+{
+ "rooms": [
+  {
+   "kind": "ossuary_room",
+   "x1": 27,
+   "z1": 27,
+   "x2": 33,
+   "z2": 33,
+   "y1": 22,
+   "y2": 26,
+   "pieces": 12,
+   "asked": 12,
+   "undone": 0
+  },
+  {
+   "kind": "ossuary_room",
+   "x1": 81,
+   "z1": 27,
+   "x2": 87,
+   "z2": 33,
+   "y1": 22,
+   "y2": 26,
+   "pieces": 11,
+   "asked": 12,
+   "undone": 1
+  },
+  {
+   "kind": "ossuary_room",
+   "x1": 27,
+   "z1": 93,
+   "x2": 33,
+   "z2": 99,
+   "y1": 22,
+   "y2": 26,
+   "pieces": 12,
+   "asked": 12,
+   "undone": 0
+  },
+  {
+   "kind": "ossuary_room",
+   "x1": 81,
+   "z1": 93,
+   "x2": 87,
+   "z2": 99,
+   "y1": 22,
+   "y2": 26,
+   "pieces": 12,
+   "asked": 12,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 20,
+   "z1": 40,
+   "x2": 44,
+   "z2": 76,
+   "y1": 23,
+   "y2": 32,
+   "pieces": 40,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 68,
+   "z1": 40,
+   "x2": 92,
+   "z2": 76,
+   "y1": 23,
+   "y2": 32,
+   "pieces": 41,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 44,
+   "z1": 26,
+   "x2": 68,
+   "z2": 40,
+   "y1": 23,
+   "y2": 32,
+   "pieces": 47,
+   "asked": 11,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 40,
+   "z1": 82,
+   "x2": 72,
+   "z2": 98,
+   "y1": 1,
+   "y2": 9,
+   "pieces": 32,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

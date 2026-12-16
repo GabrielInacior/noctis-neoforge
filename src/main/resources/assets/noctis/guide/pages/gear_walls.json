@@ -1,0 +1,57 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Chests and trades can hold gear above your level. Every tier has a Blood Level wall: the piece is yours but cannot be worn or wielded until you reach it."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tier",
+    "Blood Level",
+    "First source"
+   ],
+   "rows": [
+    [
+     "Initiate",
+     "=1",
+     "Crafted from iron and the pact mineral"
+    ],
+    [
+     "Adept",
+     "=6",
+     "Trial boss drops, smithing with the Pact Template"
+    ],
+    [
+     "Ascendant",
+     "=18",
+     "Elders and Sovereigns drop the template; Vermilion Ingot from Nether cinnabar"
+    ],
+    [
+     "Exalted",
+     "=40",
+     "Nyx drops one Exalted Template and the Kings of Gehena two; upgrades need a Gehenite Ingot"
+    ],
+    [
+     "Eternal",
+     "=70",
+     "The Hollow Seraph drops the template and the Primordial Core"
+    ],
+    [
+     "Gehenite armory",
+     "=55",
+     "See [[armory_weapons|armory weapons]]"
+    ],
+    [
+     "Primordial armory",
+     "=70",
+     "See [[armory_weapons|armory weapons]]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Trade wares follow the same walls: a ware waits for its wear level. The Gehenite Ingot is sold from 55, the Primordial Core from 70 and the Elder Heart from 28."
+  }
+ ]
+}

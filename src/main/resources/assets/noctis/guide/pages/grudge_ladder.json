@@ -1,0 +1,66 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every faction keeps a **grudge** from 0 to 100 about you, apart from your standing. The grudge is built by [[crimes|crimes]] and climbs seven rungs:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rung",
+    "Grudge",
+    "What the faction does"
+   ],
+   "rows": [
+    [
+     "=0",
+     "=below 10",
+     "Nothing"
+    ],
+    [
+     "=1",
+     "=10",
+     "Prices rise 25 percent; nobles stop giving contracts"
+    ],
+    [
+     "=2",
+     "=25",
+     "Guards challenge you in their own voice; prices rise 40 percent"
+    ],
+    [
+     "=3",
+     "=40",
+     "Merchants refuse you; guards in or near the settlement strike on sight; a letter arrives"
+    ],
+    [
+     "=4",
+     "=55",
+     "Guards strike anywhere; a Wanted Notice is posted; [[bounties|bounty hunters]] are sent"
+    ],
+    [
+     "=5",
+     "=70",
+     "As rung 4, with more hunters and shorter pauses between them"
+    ],
+    [
+     "=6",
+     "=85",
+     "As rung 5, with the most parties at once"
+    ],
+    [
+     "=7",
+     "=100",
+     "The highest rung: the shortest pauses of all"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rung changes are announced once: a line at each rung, a warning when you are four points from the next and a relief when it falls. The letter at rung 3 is a Sealed Letter of the house, a Moot Summons of the pack or a Writ of the Order; it lists the causes."
+  },
+  {
+   "t": "p",
+   "text": "From rung 5 the faction stops sending hunters and starts planning a [[raids_overview|raid on your home]]. To end a grudge before that, see [[making_peace|making peace]]."
+  }
+ ]
+}

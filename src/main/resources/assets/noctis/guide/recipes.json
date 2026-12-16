@@ -1,0 +1,4065 @@
+{
+"alchemist_satchel": [
+"alchemist_satchel"
+],
+"alchemists_bench": [
+"alchemy/alchemists_bench"
+],
+"amber_masonry": [
+"amber_masonry"
+],
+"amber_masonry_slab": [
+"amber_masonry_slab"
+],
+"amber_masonry_stairs": [
+"amber_masonry_stairs"
+],
+"amber_masonry_wall": [
+"amber_masonry_wall"
+],
+"antivenom_vial": [
+"antivenom_vial"
+],
+"antler_chandelier": [
+"antler_chandelier"
+],
+"arcanum_banner": [
+"arcanum_banner"
+],
+"arcanum_blade": [
+"smithing/arcanum_blade"
+],
+"arcanum_boots": [
+"smithing/arcanum_boots"
+],
+"arcanum_brazier": [
+"arcanum_brazier"
+],
+"arcanum_brick_slab": [
+"arcanum_brick_slab"
+],
+"arcanum_brick_stairs": [
+"arcanum_brick_stairs"
+],
+"arcanum_bricks": [
+"arcanum_bricks"
+],
+"arcanum_chestplate": [
+"smithing/arcanum_chestplate"
+],
+"arcanum_crest": [
+"arcanum_crest"
+],
+"arcanum_eave_bracket": [
+"arcanum_eave_bracket"
+],
+"arcanum_eave_stairs": [
+"arcanum_eave_stairs"
+],
+"arcanum_finial": [
+"arcanum_finial"
+],
+"arcanum_grand_chandelier": [
+"chandeliers/arcanum_grand_chandelier"
+],
+"arcanum_gutter": [
+"arcanum_gutter"
+],
+"arcanum_helmet": [
+"smithing/arcanum_helmet"
+],
+"arcanum_inlay": [
+"arcanum_inlay"
+],
+"arcanum_lantern": [
+"arcanum_lantern"
+],
+"arcanum_leggings": [
+"smithing/arcanum_leggings"
+],
+"arcanum_pinnacle": [
+"arcanum_pinnacle"
+],
+"arcanum_ridge_cap": [
+"arcanum_ridge_cap"
+],
+"arcanum_ridge_end": [
+"arcanum_ridge_end"
+],
+"arcanum_ridge_half": [
+"arcanum_ridge_half"
+],
+"arcanum_shingle": [
+"arcanum_shingle"
+],
+"arcanum_shingle_slab": [
+"arcanum_shingle_slab"
+],
+"arcanum_shingle_stairs": [
+"arcanum_shingle_stairs"
+],
+"arcanum_stained_glass": [
+"arcanum_stained_glass"
+],
+"arcanum_stained_glass_pane": [
+"arcanum_stained_glass_pane"
+],
+"arcanum_weathervane": [
+"arcanum_weathervane"
+],
+"ascendant_arcanum_blade": [
+"smithing/ascendant_arcanum_blade"
+],
+"ascendant_arcanum_boots": [
+"smithing/ascendant_arcanum_boots"
+],
+"ascendant_arcanum_chestplate": [
+"smithing/ascendant_arcanum_chestplate"
+],
+"ascendant_arcanum_helmet": [
+"smithing/ascendant_arcanum_helmet"
+],
+"ascendant_arcanum_leggings": [
+"smithing/ascendant_arcanum_leggings"
+],
+"ascendant_bjorn_blade": [
+"smithing/ascendant_bjorn_blade"
+],
+"ascendant_bjorn_boots": [
+"smithing/ascendant_bjorn_boots"
+],
+"ascendant_bjorn_chestplate": [
+"smithing/ascendant_bjorn_chestplate"
+],
+"ascendant_bjorn_helmet": [
+"smithing/ascendant_bjorn_helmet"
+],
+"ascendant_bjorn_leggings": [
+"smithing/ascendant_bjorn_leggings"
+],
+"ascendant_bloodmaw_blade": [
+"smithing/ascendant_bloodmaw_blade"
+],
+"ascendant_bloodmaw_boots": [
+"smithing/ascendant_bloodmaw_boots"
+],
+"ascendant_bloodmaw_chestplate": [
+"smithing/ascendant_bloodmaw_chestplate"
+],
+"ascendant_bloodmaw_helmet": [
+"smithing/ascendant_bloodmaw_helmet"
+],
+"ascendant_bloodmaw_leggings": [
+"smithing/ascendant_bloodmaw_leggings"
+],
+"ascendant_dawn_blade": [
+"smithing/ascendant_dawn_blade"
+],
+"ascendant_dawn_boots": [
+"smithing/ascendant_dawn_boots"
+],
+"ascendant_dawn_chestplate": [
+"smithing/ascendant_dawn_chestplate"
+],
+"ascendant_dawn_helmet": [
+"smithing/ascendant_dawn_helmet"
+],
+"ascendant_dawn_leggings": [
+"smithing/ascendant_dawn_leggings"
+],
+"ascendant_draugr_blade": [
+"smithing/ascendant_draugr_blade"
+],
+"ascendant_draugr_boots": [
+"smithing/ascendant_draugr_boots"
+],
+"ascendant_draugr_chestplate": [
+"smithing/ascendant_draugr_chestplate"
+],
+"ascendant_draugr_helmet": [
+"smithing/ascendant_draugr_helmet"
+],
+"ascendant_draugr_leggings": [
+"smithing/ascendant_draugr_leggings"
+],
+"ascendant_frost_blade": [
+"smithing/ascendant_frost_blade"
+],
+"ascendant_frost_boots": [
+"smithing/ascendant_frost_boots"
+],
+"ascendant_frost_chestplate": [
+"smithing/ascendant_frost_chestplate"
+],
+"ascendant_frost_helmet": [
+"smithing/ascendant_frost_helmet"
+],
+"ascendant_frost_leggings": [
+"smithing/ascendant_frost_leggings"
+],
+"ascendant_gunwarden_blade": [
+"smithing/ascendant_gunwarden_blade"
+],
+"ascendant_gunwarden_boots": [
+"smithing/ascendant_gunwarden_boots"
+],
+"ascendant_gunwarden_chestplate": [
+"smithing/ascendant_gunwarden_chestplate"
+],
+"ascendant_gunwarden_helmet": [
+"smithing/ascendant_gunwarden_helmet"
+],
+"ascendant_gunwarden_leggings": [
+"smithing/ascendant_gunwarden_leggings"
+],
+"ascendant_lilin_blade": [
+"smithing/ascendant_lilin_blade"
+],
+"ascendant_lilin_boots": [
+"smithing/ascendant_lilin_boots"
+],
+"ascendant_lilin_chestplate": [
+"smithing/ascendant_lilin_chestplate"
+],
+"ascendant_lilin_helmet": [
+"smithing/ascendant_lilin_helmet"
+],
+"ascendant_lilin_leggings": [
+"smithing/ascendant_lilin_leggings"
+],
+"ascendant_moonhowl_blade": [
+"smithing/ascendant_moonhowl_blade"
+],
+"ascendant_moonhowl_boots": [
+"smithing/ascendant_moonhowl_boots"
+],
+"ascendant_moonhowl_chestplate": [
+"smithing/ascendant_moonhowl_chestplate"
+],
+"ascendant_moonhowl_helmet": [
+"smithing/ascendant_moonhowl_helmet"
+],
+"ascendant_moonhowl_leggings": [
+"smithing/ascendant_moonhowl_leggings"
+],
+"ascendant_nightblade_blade": [
+"smithing/ascendant_nightblade_blade"
+],
+"ascendant_nightblade_boots": [
+"smithing/ascendant_nightblade_boots"
+],
+"ascendant_nightblade_chestplate": [
+"smithing/ascendant_nightblade_chestplate"
+],
+"ascendant_nightblade_helmet": [
+"smithing/ascendant_nightblade_helmet"
+],
+"ascendant_nightblade_leggings": [
+"smithing/ascendant_nightblade_leggings"
+],
+"ascendant_strigoi_blade": [
+"smithing/ascendant_strigoi_blade"
+],
+"ascendant_strigoi_boots": [
+"smithing/ascendant_strigoi_boots"
+],
+"ascendant_strigoi_chestplate": [
+"smithing/ascendant_strigoi_chestplate"
+],
+"ascendant_strigoi_helmet": [
+"smithing/ascendant_strigoi_helmet"
+],
+"ascendant_strigoi_leggings": [
+"smithing/ascendant_strigoi_leggings"
+],
+"ascendant_thornhide_blade": [
+"smithing/ascendant_thornhide_blade"
+],
+"ascendant_thornhide_boots": [
+"smithing/ascendant_thornhide_boots"
+],
+"ascendant_thornhide_chestplate": [
+"smithing/ascendant_thornhide_chestplate"
+],
+"ascendant_thornhide_helmet": [
+"smithing/ascendant_thornhide_helmet"
+],
+"ascendant_thornhide_leggings": [
+"smithing/ascendant_thornhide_leggings"
+],
+"ascendant_upgrade_template": [
+"smithing/ascendant_upgrade_template_duplicate"
+],
+"ascendant_vesper_blade": [
+"smithing/ascendant_vesper_blade"
+],
+"ascendant_vesper_boots": [
+"smithing/ascendant_vesper_boots"
+],
+"ascendant_vesper_chestplate": [
+"smithing/ascendant_vesper_chestplate"
+],
+"ascendant_vesper_helmet": [
+"smithing/ascendant_vesper_helmet"
+],
+"ascendant_vesper_leggings": [
+"smithing/ascendant_vesper_leggings"
+],
+"ashen_bone_table": [
+"salon/ashen_bone_table"
+],
+"ashen_bookcase": [
+"salon/ashen_bookcase"
+],
+"ashen_carpet": [
+"salon/ashen_carpet"
+],
+"ashen_fur_bedroll": [
+"salon/ashen_fur_bedroll"
+],
+"ashen_hanging_sign": [
+"salon/ashen_hanging_sign"
+],
+"ashen_library_wall": [
+"salon/ashen_library_wall"
+],
+"ashen_market_stall": [
+"salon/ashen_market_stall"
+],
+"ashen_pelt_rack": [
+"salon/ashen_pelt_rack"
+],
+"ashen_rug_center": [
+"salon/ashen_rug_center"
+],
+"ashen_rug_corner": [
+"salon/ashen_rug_corner"
+],
+"ashen_rug_edge": [
+"salon/ashen_rug_edge"
+],
+"ashen_smoke_rack": [
+"salon/ashen_smoke_rack"
+],
+"ashen_street_lamp": [
+"salon/ashen_street_lamp"
+],
+"ashen_trophy_wall": [
+"salon/ashen_trophy_wall"
+],
+"bandolier_belt": [
+"bandolier_belt"
+],
+"bat_gargoyle": [
+"bat_gargoyle"
+],
+"bjorn_armchair": [
+"bjorn_armchair"
+],
+"bjorn_banner": [
+"bjorn_banner"
+],
+"bjorn_blade": [
+"smithing/bjorn_blade"
+],
+"bjorn_boots": [
+"smithing/bjorn_boots"
+],
+"bjorn_brazier": [
+"bjorn_brazier"
+],
+"bjorn_brick_slab": [
+"bjorn_brick_slab"
+],
+"bjorn_brick_stairs": [
+"bjorn_brick_stairs"
+],
+"bjorn_bricks": [
+"bjorn_bricks"
+],
+"bjorn_capital": [
+"bjorn_capital"
+],
+"bjorn_chestplate": [
+"smithing/bjorn_chestplate"
+],
+"bjorn_corbel": [
+"bjorn_corbel"
+],
+"bjorn_crest": [
+"bjorn_crest"
+],
+"bjorn_curtain": [
+"bjorn_curtain"
+],
+"bjorn_desk": [
+"bjorn_desk"
+],
+"bjorn_eave_bracket": [
+"bjorn_eave_bracket"
+],
+"bjorn_eave_stairs": [
+"bjorn_eave_stairs"
+],
+"bjorn_finial": [
+"bjorn_finial"
+],
+"bjorn_grand_chandelier": [
+"chandeliers/bjorn_grand_chandelier"
+],
+"bjorn_gutter": [
+"bjorn_gutter"
+],
+"bjorn_helmet": [
+"smithing/bjorn_helmet"
+],
+"bjorn_hutch": [
+"bjorn_hutch"
+],
+"bjorn_inlay": [
+"bjorn_inlay"
+],
+"bjorn_lantern": [
+"bjorn_lantern"
+],
+"bjorn_leggings": [
+"smithing/bjorn_leggings"
+],
+"bjorn_pendant": [
+"bjorn_pendant"
+],
+"bjorn_pew_left": [
+"bjorn_pew_left"
+],
+"bjorn_pew_middle": [
+"bjorn_pew_middle"
+],
+"bjorn_pew_right": [
+"bjorn_pew_right"
+],
+"bjorn_pillar": [
+"bjorn_pillar"
+],
+"bjorn_pinnacle": [
+"bjorn_pinnacle"
+],
+"bjorn_plinth": [
+"bjorn_plinth"
+],
+"bjorn_ridge_cap": [
+"bjorn_ridge_cap"
+],
+"bjorn_ridge_end": [
+"bjorn_ridge_end"
+],
+"bjorn_ridge_half": [
+"bjorn_ridge_half"
+],
+"bjorn_roof_cross": [
+"bjorn_roof_cross"
+],
+"bjorn_runner": [
+"bjorn_runner"
+],
+"bjorn_sconce": [
+"bjorn_sconce"
+],
+"bjorn_screen": [
+"bjorn_screen"
+],
+"bjorn_settle": [
+"bjorn_settle"
+],
+"bjorn_shingle": [
+"bjorn_shingle"
+],
+"bjorn_shingle_slab": [
+"bjorn_shingle_slab"
+],
+"bjorn_shingle_stairs": [
+"bjorn_shingle_stairs"
+],
+"bjorn_stained_glass": [
+"bjorn_stained_glass"
+],
+"bjorn_stained_glass_pane": [
+"bjorn_stained_glass_pane"
+],
+"bjorn_tent_pole": [
+"bjorn_tent_pole"
+],
+"bjorn_tent_ridge": [
+"bjorn_tent_ridge"
+],
+"bjorn_tent_roof": [
+"bjorn_tent_roof"
+],
+"bjorn_torch": [
+"bjorn_torch"
+],
+"bjorn_trunk": [
+"bjorn_trunk"
+],
+"bjorn_valance": [
+"bjorn_valance"
+],
+"bjorn_votives": [
+"bjorn_votives"
+],
+"bjorn_wares": [
+"bjorn_wares"
+],
+"bjorn_weathervane": [
+"bjorn_weathervane"
+],
+"blank_rune": [
+"blank_rune"
+],
+"blaze_sash": [
+"blaze_sash"
+],
+"blood_basin": [
+"blood_basin"
+],
+"blood_brazier": [
+"blood_brazier"
+],
+"blood_cauldron": [
+"blood_cauldron"
+],
+"blood_drip": [
+"gore/blood_drip"
+],
+"blood_moon_pendant": [
+"blood_moon_pendant"
+],
+"blood_pool": [
+"gore/blood_pool"
+],
+"blood_press": [
+"blood_press"
+],
+"blood_stalactite": [
+"blood_stalactite"
+],
+"blood_vial": [
+"blood_vial"
+],
+"bloodcoral_rock_brick_slab": [
+"bloodcoral_rock_brick_slab"
+],
+"bloodcoral_rock_brick_stairs": [
+"bloodcoral_rock_brick_stairs"
+],
+"bloodcoral_rock_brick_wall": [
+"survival/bloodcoral_rock_brick_wall"
+],
+"bloodcoral_rock_bricks": [
+"bloodcoral_rock_bricks"
+],
+"bloodfire_brazier": [
+"gore/bloodfire_brazier"
+],
+"bloodied_altar": [
+"gore/bloodied_altar"
+],
+"bloodmaw_banner": [
+"bloodmaw_banner"
+],
+"bloodmaw_blade": [
+"smithing/bloodmaw_blade"
+],
+"bloodmaw_boots": [
+"smithing/bloodmaw_boots"
+],
+"bloodmaw_brazier": [
+"bloodmaw_brazier"
+],
+"bloodmaw_brick_slab": [
+"bloodmaw_brick_slab"
+],
+"bloodmaw_brick_stairs": [
+"bloodmaw_brick_stairs"
+],
+"bloodmaw_bricks": [
+"bloodmaw_bricks"
+],
+"bloodmaw_chestplate": [
+"smithing/bloodmaw_chestplate"
+],
+"bloodmaw_crest": [
+"bloodmaw_crest"
+],
+"bloodmaw_eave_bracket": [
+"bloodmaw_eave_bracket"
+],
+"bloodmaw_eave_stairs": [
+"bloodmaw_eave_stairs"
+],
+"bloodmaw_finial": [
+"bloodmaw_finial"
+],
+"bloodmaw_grand_chandelier": [
+"chandeliers/bloodmaw_grand_chandelier"
+],
+"bloodmaw_gutter": [
+"bloodmaw_gutter"
+],
+"bloodmaw_helmet": [
+"smithing/bloodmaw_helmet"
+],
+"bloodmaw_inlay": [
+"bloodmaw_inlay"
+],
+"bloodmaw_lantern": [
+"bloodmaw_lantern"
+],
+"bloodmaw_leggings": [
+"smithing/bloodmaw_leggings"
+],
+"bloodmaw_pinnacle": [
+"bloodmaw_pinnacle"
+],
+"bloodmaw_ridge_cap": [
+"bloodmaw_ridge_cap"
+],
+"bloodmaw_ridge_end": [
+"bloodmaw_ridge_end"
+],
+"bloodmaw_ridge_half": [
+"bloodmaw_ridge_half"
+],
+"bloodmaw_shingle": [
+"bloodmaw_shingle"
+],
+"bloodmaw_shingle_slab": [
+"bloodmaw_shingle_slab"
+],
+"bloodmaw_shingle_stairs": [
+"bloodmaw_shingle_stairs"
+],
+"bloodmaw_stained_glass": [
+"bloodmaw_stained_glass"
+],
+"bloodmaw_stained_glass_pane": [
+"bloodmaw_stained_glass_pane"
+],
+"bloodmaw_weathervane": [
+"bloodmaw_weathervane"
+],
+"bloodrose_clasp": [
+"bloodrose_clasp"
+],
+"bloodstone": [
+"bloodstone_from_bloodstone_block",
+"smelting/bloodstone_from_blasting_bloodstone_ore",
+"smelting/bloodstone_from_blasting_deepslate_bloodstone_ore",
+"smelting/bloodstone_from_smelting_bloodstone_ore",
+"smelting/bloodstone_from_smelting_deepslate_bloodstone_ore"
+],
+"bloodstone_block": [
+"bloodstone_block"
+],
+"blunderbuss": [
+"blunderbuss"
+],
+"bone_campfire": [
+"gore/bone_campfire"
+],
+"bone_mass": [
+"bone_mass_from_bones"
+],
+"bone_pile": [
+"gore/bone_pile"
+],
+"bone_recurve": [
+"armory/bone_recurve"
+],
+"bone_throne": [
+"crypt/bone_throne"
+],
+"bone_totem": [
+"bone_totem"
+],
+"bone_ward": [
+"bone_ward"
+],
+"bonewood_button": [
+"survival/bonewood_button"
+],
+"bonewood_door": [
+"survival/bonewood_door"
+],
+"bonewood_fence": [
+"survival/bonewood_fence"
+],
+"bonewood_fence_gate": [
+"survival/bonewood_fence_gate"
+],
+"bonewood_planks": [
+"bonewood_planks"
+],
+"bonewood_pressure_plate": [
+"survival/bonewood_pressure_plate"
+],
+"bonewood_slab": [
+"bonewood_slab"
+],
+"bonewood_stairs": [
+"bonewood_stairs"
+],
+"bonewood_trapdoor": [
+"survival/bonewood_trapdoor"
+],
+"bounty_board": [
+"bounty_board"
+],
+"brass_candlestick": [
+"brass_candlestick"
+],
+"broken_column": [
+"crypt/broken_column"
+],
+"calice": [
+"calice"
+],
+"carrion_sickle": [
+"carrion_sickle"
+],
+"catacomb_slate_brick_slab": [
+"catacomb_slate_brick_slab"
+],
+"catacomb_slate_brick_stairs": [
+"catacomb_slate_brick_stairs"
+],
+"catacomb_slate_brick_wall": [
+"survival/catacomb_slate_brick_wall"
+],
+"catacomb_slate_bricks": [
+"catacomb_slate_bricks"
+],
+"chained_skeleton": [
+"gore/chained_skeleton"
+],
+"chapel_pew": [
+"chapel_pew"
+],
+"chiseled_gloamstone": [
+"limiar/chiseled_gloamstone",
+"limiar/chiseled_gloamstone_from_gloamstone_bricks_stonecutting"
+],
+"cinder_anvil_stand": [
+"salon/cinder_anvil_stand"
+],
+"cinder_bellows": [
+"salon/cinder_bellows"
+],
+"cinder_bookcase": [
+"salon/cinder_bookcase"
+],
+"cinder_carpet": [
+"salon/cinder_carpet"
+],
+"cinder_charm": [
+"cinder_charm"
+],
+"cinder_coal_bin": [
+"salon/cinder_coal_bin"
+],
+"cinder_crucible": [
+"salon/cinder_crucible"
+],
+"cinder_forge_hearth": [
+"salon/cinder_forge_hearth"
+],
+"cinder_hanging_sign": [
+"salon/cinder_hanging_sign"
+],
+"cinder_ingot_rack": [
+"salon/cinder_ingot_rack"
+],
+"cinder_library_wall": [
+"salon/cinder_library_wall"
+],
+"cinder_market_stall": [
+"salon/cinder_market_stall"
+],
+"cinder_opal": [
+"smelting/cinder_opal_from_blasting_cinder_opal_ore",
+"smelting/cinder_opal_from_smelting_cinder_opal_ore"
+],
+"cinder_opal_band": [
+"cinder_opal_band"
+],
+"cinder_rail_lamp_stand": [
+"salon/cinder_rail_lamp_stand"
+],
+"cinder_rug_center": [
+"salon/cinder_rug_center"
+],
+"cinder_rug_corner": [
+"salon/cinder_rug_corner"
+],
+"cinder_rug_edge": [
+"salon/cinder_rug_edge"
+],
+"cinder_street_lamp": [
+"salon/cinder_street_lamp"
+],
+"cinder_tool_wall": [
+"salon/cinder_tool_wall"
+],
+"cinderslate_brick_slab": [
+"cinderslate_brick_slab"
+],
+"cinderslate_brick_stairs": [
+"cinderslate_brick_stairs"
+],
+"cinderslate_brick_wall": [
+"survival/cinderslate_brick_wall"
+],
+"cinderslate_bricks": [
+"cinderslate_bricks"
+],
+"cinderwood_button": [
+"survival/cinderwood_button"
+],
+"cinderwood_door": [
+"survival/cinderwood_door"
+],
+"cinderwood_fence": [
+"survival/cinderwood_fence"
+],
+"cinderwood_fence_gate": [
+"survival/cinderwood_fence_gate"
+],
+"cinderwood_planks": [
+"cinderwood_planks"
+],
+"cinderwood_pressure_plate": [
+"survival/cinderwood_pressure_plate"
+],
+"cinderwood_slab": [
+"cinderwood_slab"
+],
+"cinderwood_stairs": [
+"cinderwood_stairs"
+],
+"cinderwood_trapdoor": [
+"survival/cinderwood_trapdoor"
+],
+"cinnabar": [
+"smelting/cinnabar_from_blasting_blackstone_cinnabar_ore",
+"smelting/cinnabar_from_blasting_cinnabar_ore",
+"smelting/cinnabar_from_smelting_blackstone_cinnabar_ore",
+"smelting/cinnabar_from_smelting_cinnabar_ore"
+],
+"cobbled_gloamstone": [
+"limiar/cobbled_gloamstone_from_gloamstone_stonecutting"
+],
+"cobbled_gloamstone_slab": [
+"limiar/cobbled_gloamstone_slab",
+"limiar/cobbled_gloamstone_slab_from_cobbled_gloamstone_stonecutting"
+],
+"cobbled_gloamstone_stairs": [
+"limiar/cobbled_gloamstone_stairs",
+"limiar/cobbled_gloamstone_stairs_from_cobbled_gloamstone_stonecutting"
+],
+"cobbled_gloamstone_wall": [
+"limiar/cobbled_gloamstone_wall",
+"limiar/cobbled_gloamstone_wall_from_cobbled_gloamstone_stonecutting"
+],
+"cobwebbed_shelf": [
+"crypt/cobwebbed_shelf"
+],
+"codex_dawn": [
+"codex_dawn"
+],
+"codex_frost": [
+"codex_frost"
+],
+"codex_vesper": [
+"codex_vesper"
+],
+"coffin": [
+"coffin"
+],
+"crimson_chandelier": [
+"crimson_chandelier"
+],
+"crimson_cincture": [
+"crimson_cincture"
+],
+"crimson_scythe": [
+"crimson_scythe"
+],
+"crypt_rune_floor": [
+"crypt/crypt_rune_floor"
+],
+"crypt_urn": [
+"crypt/crypt_urn"
+],
+"dawn_ammunition_crates": [
+"salon/dawn_ammunition_crates"
+],
+"dawn_armchair": [
+"dawn_armchair"
+],
+"dawn_armour_stand": [
+"salon/dawn_armour_stand"
+],
+"dawn_banner": [
+"dawn_banner"
+],
+"dawn_bastion_cannon": [
+"salon/dawn_bastion_cannon"
+],
+"dawn_blade": [
+"smithing/dawn_blade"
+],
+"dawn_bookcase": [
+"salon/dawn_bookcase"
+],
+"dawn_boots": [
+"smithing/dawn_boots"
+],
+"dawn_brazier": [
+"dawn_brazier"
+],
+"dawn_brick_slab": [
+"dawn_brick_slab"
+],
+"dawn_brick_stairs": [
+"dawn_brick_stairs"
+],
+"dawn_bricks": [
+"dawn_bricks"
+],
+"dawn_bunk_bed": [
+"salon/dawn_bunk_bed"
+],
+"dawn_capital": [
+"dawn_capital"
+],
+"dawn_carpet": [
+"salon/dawn_carpet"
+],
+"dawn_chestplate": [
+"smithing/dawn_chestplate"
+],
+"dawn_corbel": [
+"dawn_corbel"
+],
+"dawn_crest": [
+"dawn_crest"
+],
+"dawn_curtain": [
+"dawn_curtain"
+],
+"dawn_desk": [
+"dawn_desk"
+],
+"dawn_eave_bracket": [
+"dawn_eave_bracket"
+],
+"dawn_eave_stairs": [
+"dawn_eave_stairs"
+],
+"dawn_finial": [
+"dawn_finial"
+],
+"dawn_grand_chandelier": [
+"chandeliers/dawn_grand_chandelier"
+],
+"dawn_gunsmith_bench": [
+"salon/dawn_gunsmith_bench"
+],
+"dawn_gutter": [
+"dawn_gutter"
+],
+"dawn_hanging_sign": [
+"salon/dawn_hanging_sign"
+],
+"dawn_helmet": [
+"smithing/dawn_helmet"
+],
+"dawn_hutch": [
+"dawn_hutch"
+],
+"dawn_inlay": [
+"dawn_inlay"
+],
+"dawn_lantern": [
+"dawn_lantern"
+],
+"dawn_leggings": [
+"smithing/dawn_leggings"
+],
+"dawn_library_ladder": [
+"salon/dawn_library_ladder"
+],
+"dawn_library_wall": [
+"salon/dawn_library_wall"
+],
+"dawn_market_stall": [
+"salon/dawn_market_stall"
+],
+"dawn_notice_board": [
+"salon/dawn_notice_board"
+],
+"dawn_pavise": [
+"armory/dawn_pavise"
+],
+"dawn_pendant": [
+"dawn_pendant"
+],
+"dawn_pew_left": [
+"dawn_pew_left"
+],
+"dawn_pew_middle": [
+"dawn_pew_middle"
+],
+"dawn_pew_right": [
+"dawn_pew_right"
+],
+"dawn_pillar": [
+"dawn_pillar"
+],
+"dawn_pinnacle": [
+"dawn_pinnacle"
+],
+"dawn_plinth": [
+"dawn_plinth"
+],
+"dawn_ridge_cap": [
+"dawn_ridge_cap"
+],
+"dawn_ridge_end": [
+"dawn_ridge_end"
+],
+"dawn_ridge_half": [
+"dawn_ridge_half"
+],
+"dawn_rifle_rack": [
+"salon/dawn_rifle_rack"
+],
+"dawn_roof_cross": [
+"dawn_roof_cross"
+],
+"dawn_rug_center": [
+"salon/dawn_rug_center"
+],
+"dawn_rug_corner": [
+"salon/dawn_rug_corner"
+],
+"dawn_rug_edge": [
+"salon/dawn_rug_edge"
+],
+"dawn_runner": [
+"dawn_runner"
+],
+"dawn_sconce": [
+"dawn_sconce"
+],
+"dawn_screen": [
+"dawn_screen"
+],
+"dawn_settle": [
+"dawn_settle"
+],
+"dawn_shingle": [
+"dawn_shingle"
+],
+"dawn_shingle_slab": [
+"dawn_shingle_slab"
+],
+"dawn_shingle_stairs": [
+"dawn_shingle_stairs"
+],
+"dawn_stained_glass": [
+"dawn_stained_glass"
+],
+"dawn_stained_glass_pane": [
+"dawn_stained_glass_pane"
+],
+"dawn_street_lamp": [
+"salon/dawn_street_lamp"
+],
+"dawn_sun": [
+"dawn_sun"
+],
+"dawn_tent_pole": [
+"dawn_tent_pole"
+],
+"dawn_tent_ridge": [
+"dawn_tent_ridge"
+],
+"dawn_tent_roof": [
+"dawn_tent_roof"
+],
+"dawn_torch": [
+"dawn_torch"
+],
+"dawn_training_dummy": [
+"salon/dawn_training_dummy"
+],
+"dawn_trunk": [
+"dawn_trunk"
+],
+"dawn_valance": [
+"dawn_valance"
+],
+"dawn_votives": [
+"dawn_votives"
+],
+"dawn_wares": [
+"dawn_wares"
+],
+"dawn_weathervane": [
+"dawn_weathervane"
+],
+"dawn_well": [
+"salon/dawn_well"
+],
+"dining_table": [
+"dining_table"
+],
+"double_barrel": [
+"armory/double_barrel"
+],
+"dragonmouth": [
+"armory/dragonmouth"
+],
+"draugr_banner": [
+"draugr_banner"
+],
+"draugr_blade": [
+"smithing/draugr_blade"
+],
+"draugr_boots": [
+"smithing/draugr_boots"
+],
+"draugr_brazier": [
+"draugr_brazier"
+],
+"draugr_brick_slab": [
+"draugr_brick_slab"
+],
+"draugr_brick_stairs": [
+"draugr_brick_stairs"
+],
+"draugr_bricks": [
+"draugr_bricks"
+],
+"draugr_chestplate": [
+"smithing/draugr_chestplate"
+],
+"draugr_coffin": [
+"coffin/draugr_coffin",
+"coffin/draugr_coffin_from_standing"
+],
+"draugr_crest": [
+"draugr_crest"
+],
+"draugr_eave_bracket": [
+"draugr_eave_bracket"
+],
+"draugr_eave_stairs": [
+"draugr_eave_stairs"
+],
+"draugr_finial": [
+"draugr_finial"
+],
+"draugr_grand_chandelier": [
+"chandeliers/draugr_grand_chandelier"
+],
+"draugr_gutter": [
+"draugr_gutter"
+],
+"draugr_helmet": [
+"smithing/draugr_helmet"
+],
+"draugr_inlay": [
+"draugr_inlay"
+],
+"draugr_lantern": [
+"draugr_lantern"
+],
+"draugr_leggings": [
+"smithing/draugr_leggings"
+],
+"draugr_pinnacle": [
+"draugr_pinnacle"
+],
+"draugr_ridge_cap": [
+"draugr_ridge_cap"
+],
+"draugr_ridge_end": [
+"draugr_ridge_end"
+],
+"draugr_ridge_half": [
+"draugr_ridge_half"
+],
+"draugr_shingle": [
+"draugr_shingle"
+],
+"draugr_shingle_slab": [
+"draugr_shingle_slab"
+],
+"draugr_shingle_stairs": [
+"draugr_shingle_stairs"
+],
+"draugr_stained_glass": [
+"draugr_stained_glass"
+],
+"draugr_stained_glass_pane": [
+"draugr_stained_glass_pane"
+],
+"draugr_standing_coffin": [
+"coffin/draugr_standing_coffin"
+],
+"draugr_weathervane": [
+"draugr_weathervane"
+],
+"druids_cauldron": [
+"alchemy/druids_cauldron"
+],
+"dunecypress_button": [
+"survival/dunecypress_button"
+],
+"dunecypress_door": [
+"survival/dunecypress_door"
+],
+"dunecypress_fence": [
+"survival/dunecypress_fence"
+],
+"dunecypress_fence_gate": [
+"survival/dunecypress_fence_gate"
+],
+"dunecypress_planks": [
+"dunecypress_planks"
+],
+"dunecypress_pressure_plate": [
+"survival/dunecypress_pressure_plate"
+],
+"dunecypress_slab": [
+"dunecypress_slab"
+],
+"dunecypress_stairs": [
+"dunecypress_stairs"
+],
+"dunecypress_trapdoor": [
+"survival/dunecypress_trapdoor"
+],
+"dunesandstone_brick_slab": [
+"dunesandstone_brick_slab"
+],
+"dunesandstone_brick_stairs": [
+"dunesandstone_brick_stairs"
+],
+"dunesandstone_brick_wall": [
+"survival/dunesandstone_brick_wall"
+],
+"dunesandstone_bricks": [
+"dunesandstone_bricks"
+],
+"eclipse_handcannon": [
+"armory/eclipse_handcannon"
+],
+"eclipse_reliquary": [
+"eclipse_reliquary"
+],
+"eclipse_ward": [
+"armory/eclipse_ward"
+],
+"elixir": [
+"elixir"
+],
+"ember_coal_block": [
+"ember_coal_block"
+],
+"ember_crystal_block": [
+"ember_crystal_block"
+],
+"ember_heart": [
+"ember_heart"
+],
+"ember_pact": [
+"ember_pact"
+],
+"ember_pistol": [
+"armory/ember_pistol"
+],
+"espelho": [
+"espelho"
+],
+"eternal_arcanum_blade": [
+"smithing/eternal_arcanum_blade"
+],
+"eternal_arcanum_boots": [
+"smithing/eternal_arcanum_boots"
+],
+"eternal_arcanum_chestplate": [
+"smithing/eternal_arcanum_chestplate"
+],
+"eternal_arcanum_helmet": [
+"smithing/eternal_arcanum_helmet"
+],
+"eternal_arcanum_leggings": [
+"smithing/eternal_arcanum_leggings"
+],
+"eternal_bjorn_blade": [
+"smithing/eternal_bjorn_blade"
+],
+"eternal_bjorn_boots": [
+"smithing/eternal_bjorn_boots"
+],
+"eternal_bjorn_chestplate": [
+"smithing/eternal_bjorn_chestplate"
+],
+"eternal_bjorn_helmet": [
+"smithing/eternal_bjorn_helmet"
+],
+"eternal_bjorn_leggings": [
+"smithing/eternal_bjorn_leggings"
+],
+"eternal_bloodmaw_blade": [
+"smithing/eternal_bloodmaw_blade"
+],
+"eternal_bloodmaw_boots": [
+"smithing/eternal_bloodmaw_boots"
+],
+"eternal_bloodmaw_chestplate": [
+"smithing/eternal_bloodmaw_chestplate"
+],
+"eternal_bloodmaw_helmet": [
+"smithing/eternal_bloodmaw_helmet"
+],
+"eternal_bloodmaw_leggings": [
+"smithing/eternal_bloodmaw_leggings"
+],
+"eternal_crown": [
+"eternal_crown"
+],
+"eternal_dawn_blade": [
+"smithing/eternal_dawn_blade"
+],
+"eternal_dawn_boots": [
+"smithing/eternal_dawn_boots"
+],
+"eternal_dawn_chestplate": [
+"smithing/eternal_dawn_chestplate"
+],
+"eternal_dawn_helmet": [
+"smithing/eternal_dawn_helmet"
+],
+"eternal_dawn_leggings": [
+"smithing/eternal_dawn_leggings"
+],
+"eternal_draugr_blade": [
+"smithing/eternal_draugr_blade"
+],
+"eternal_draugr_boots": [
+"smithing/eternal_draugr_boots"
+],
+"eternal_draugr_chestplate": [
+"smithing/eternal_draugr_chestplate"
+],
+"eternal_draugr_helmet": [
+"smithing/eternal_draugr_helmet"
+],
+"eternal_draugr_leggings": [
+"smithing/eternal_draugr_leggings"
+],
+"eternal_frost_blade": [
+"smithing/eternal_frost_blade"
+],
+"eternal_frost_boots": [
+"smithing/eternal_frost_boots"
+],
+"eternal_frost_chestplate": [
+"smithing/eternal_frost_chestplate"
+],
+"eternal_frost_helmet": [
+"smithing/eternal_frost_helmet"
+],
+"eternal_frost_leggings": [
+"smithing/eternal_frost_leggings"
+],
+"eternal_gunwarden_blade": [
+"smithing/eternal_gunwarden_blade"
+],
+"eternal_gunwarden_boots": [
+"smithing/eternal_gunwarden_boots"
+],
+"eternal_gunwarden_chestplate": [
+"smithing/eternal_gunwarden_chestplate"
+],
+"eternal_gunwarden_helmet": [
+"smithing/eternal_gunwarden_helmet"
+],
+"eternal_gunwarden_leggings": [
+"smithing/eternal_gunwarden_leggings"
+],
+"eternal_lilin_blade": [
+"smithing/eternal_lilin_blade"
+],
+"eternal_lilin_boots": [
+"smithing/eternal_lilin_boots"
+],
+"eternal_lilin_chestplate": [
+"smithing/eternal_lilin_chestplate"
+],
+"eternal_lilin_helmet": [
+"smithing/eternal_lilin_helmet"
+],
+"eternal_lilin_leggings": [
+"smithing/eternal_lilin_leggings"
+],
+"eternal_moonhowl_blade": [
+"smithing/eternal_moonhowl_blade"
+],
+"eternal_moonhowl_boots": [
+"smithing/eternal_moonhowl_boots"
+],
+"eternal_moonhowl_chestplate": [
+"smithing/eternal_moonhowl_chestplate"
+],
+"eternal_moonhowl_helmet": [
+"smithing/eternal_moonhowl_helmet"
+],
+"eternal_moonhowl_leggings": [
+"smithing/eternal_moonhowl_leggings"
+],
+"eternal_nightblade_blade": [
+"smithing/eternal_nightblade_blade"
+],
+"eternal_nightblade_boots": [
+"smithing/eternal_nightblade_boots"
+],
+"eternal_nightblade_chestplate": [
+"smithing/eternal_nightblade_chestplate"
+],
+"eternal_nightblade_helmet": [
+"smithing/eternal_nightblade_helmet"
+],
+"eternal_nightblade_leggings": [
+"smithing/eternal_nightblade_leggings"
+],
+"eternal_strigoi_blade": [
+"smithing/eternal_strigoi_blade"
+],
+"eternal_strigoi_boots": [
+"smithing/eternal_strigoi_boots"
+],
+"eternal_strigoi_chestplate": [
+"smithing/eternal_strigoi_chestplate"
+],
+"eternal_strigoi_helmet": [
+"smithing/eternal_strigoi_helmet"
+],
+"eternal_strigoi_leggings": [
+"smithing/eternal_strigoi_leggings"
+],
+"eternal_thornhide_blade": [
+"smithing/eternal_thornhide_blade"
+],
+"eternal_thornhide_boots": [
+"smithing/eternal_thornhide_boots"
+],
+"eternal_thornhide_chestplate": [
+"smithing/eternal_thornhide_chestplate"
+],
+"eternal_thornhide_helmet": [
+"smithing/eternal_thornhide_helmet"
+],
+"eternal_thornhide_leggings": [
+"smithing/eternal_thornhide_leggings"
+],
+"eternal_upgrade_template": [
+"smithing/eternal_upgrade_template_duplicate"
+],
+"eternal_vesper_blade": [
+"smithing/eternal_vesper_blade"
+],
+"eternal_vesper_boots": [
+"smithing/eternal_vesper_boots"
+],
+"eternal_vesper_chestplate": [
+"smithing/eternal_vesper_chestplate"
+],
+"eternal_vesper_helmet": [
+"smithing/eternal_vesper_helmet"
+],
+"eternal_vesper_leggings": [
+"smithing/eternal_vesper_leggings"
+],
+"exalted_arcanum_blade": [
+"smithing/exalted_arcanum_blade"
+],
+"exalted_arcanum_boots": [
+"smithing/exalted_arcanum_boots"
+],
+"exalted_arcanum_chestplate": [
+"smithing/exalted_arcanum_chestplate"
+],
+"exalted_arcanum_helmet": [
+"smithing/exalted_arcanum_helmet"
+],
+"exalted_arcanum_leggings": [
+"smithing/exalted_arcanum_leggings"
+],
+"exalted_bjorn_blade": [
+"smithing/exalted_bjorn_blade"
+],
+"exalted_bjorn_boots": [
+"smithing/exalted_bjorn_boots"
+],
+"exalted_bjorn_chestplate": [
+"smithing/exalted_bjorn_chestplate"
+],
+"exalted_bjorn_helmet": [
+"smithing/exalted_bjorn_helmet"
+],
+"exalted_bjorn_leggings": [
+"smithing/exalted_bjorn_leggings"
+],
+"exalted_bloodmaw_blade": [
+"smithing/exalted_bloodmaw_blade"
+],
+"exalted_bloodmaw_boots": [
+"smithing/exalted_bloodmaw_boots"
+],
+"exalted_bloodmaw_chestplate": [
+"smithing/exalted_bloodmaw_chestplate"
+],
+"exalted_bloodmaw_helmet": [
+"smithing/exalted_bloodmaw_helmet"
+],
+"exalted_bloodmaw_leggings": [
+"smithing/exalted_bloodmaw_leggings"
+],
+"exalted_dawn_blade": [
+"smithing/exalted_dawn_blade"
+],
+"exalted_dawn_boots": [
+"smithing/exalted_dawn_boots"
+],
+"exalted_dawn_chestplate": [
+"smithing/exalted_dawn_chestplate"
+],
+"exalted_dawn_helmet": [
+"smithing/exalted_dawn_helmet"
+],
+"exalted_dawn_leggings": [
+"smithing/exalted_dawn_leggings"
+],
+"exalted_draugr_blade": [
+"smithing/exalted_draugr_blade"
+],
+"exalted_draugr_boots": [
+"smithing/exalted_draugr_boots"
+],
+"exalted_draugr_chestplate": [
+"smithing/exalted_draugr_chestplate"
+],
+"exalted_draugr_helmet": [
+"smithing/exalted_draugr_helmet"
+],
+"exalted_draugr_leggings": [
+"smithing/exalted_draugr_leggings"
+],
+"exalted_frost_blade": [
+"smithing/exalted_frost_blade"
+],
+"exalted_frost_boots": [
+"smithing/exalted_frost_boots"
+],
+"exalted_frost_chestplate": [
+"smithing/exalted_frost_chestplate"
+],
+"exalted_frost_helmet": [
+"smithing/exalted_frost_helmet"
+],
+"exalted_frost_leggings": [
+"smithing/exalted_frost_leggings"
+],
+"exalted_gunwarden_blade": [
+"smithing/exalted_gunwarden_blade"
+],
+"exalted_gunwarden_boots": [
+"smithing/exalted_gunwarden_boots"
+],
+"exalted_gunwarden_chestplate": [
+"smithing/exalted_gunwarden_chestplate"
+],
+"exalted_gunwarden_helmet": [
+"smithing/exalted_gunwarden_helmet"
+],
+"exalted_gunwarden_leggings": [
+"smithing/exalted_gunwarden_leggings"
+],
+"exalted_lilin_blade": [
+"smithing/exalted_lilin_blade"
+],
+"exalted_lilin_boots": [
+"smithing/exalted_lilin_boots"
+],
+"exalted_lilin_chestplate": [
+"smithing/exalted_lilin_chestplate"
+],
+"exalted_lilin_helmet": [
+"smithing/exalted_lilin_helmet"
+],
+"exalted_lilin_leggings": [
+"smithing/exalted_lilin_leggings"
+],
+"exalted_moonhowl_blade": [
+"smithing/exalted_moonhowl_blade"
+],
+"exalted_moonhowl_boots": [
+"smithing/exalted_moonhowl_boots"
+],
+"exalted_moonhowl_chestplate": [
+"smithing/exalted_moonhowl_chestplate"
+],
+"exalted_moonhowl_helmet": [
+"smithing/exalted_moonhowl_helmet"
+],
+"exalted_moonhowl_leggings": [
+"smithing/exalted_moonhowl_leggings"
+],
+"exalted_nightblade_blade": [
+"smithing/exalted_nightblade_blade"
+],
+"exalted_nightblade_boots": [
+"smithing/exalted_nightblade_boots"
+],
+"exalted_nightblade_chestplate": [
+"smithing/exalted_nightblade_chestplate"
+],
+"exalted_nightblade_helmet": [
+"smithing/exalted_nightblade_helmet"
+],
+"exalted_nightblade_leggings": [
+"smithing/exalted_nightblade_leggings"
+],
+"exalted_strigoi_blade": [
+"smithing/exalted_strigoi_blade"
+],
+"exalted_strigoi_boots": [
+"smithing/exalted_strigoi_boots"
+],
+"exalted_strigoi_chestplate": [
+"smithing/exalted_strigoi_chestplate"
+],
+"exalted_strigoi_helmet": [
+"smithing/exalted_strigoi_helmet"
+],
+"exalted_strigoi_leggings": [
+"smithing/exalted_strigoi_leggings"
+],
+"exalted_thornhide_blade": [
+"smithing/exalted_thornhide_blade"
+],
+"exalted_thornhide_boots": [
+"smithing/exalted_thornhide_boots"
+],
+"exalted_thornhide_chestplate": [
+"smithing/exalted_thornhide_chestplate"
+],
+"exalted_thornhide_helmet": [
+"smithing/exalted_thornhide_helmet"
+],
+"exalted_thornhide_leggings": [
+"smithing/exalted_thornhide_leggings"
+],
+"exalted_upgrade_template": [
+"smithing/exalted_upgrade_template_duplicate"
+],
+"exalted_vesper_blade": [
+"smithing/exalted_vesper_blade"
+],
+"exalted_vesper_boots": [
+"smithing/exalted_vesper_boots"
+],
+"exalted_vesper_chestplate": [
+"smithing/exalted_vesper_chestplate"
+],
+"exalted_vesper_helmet": [
+"smithing/exalted_vesper_helmet"
+],
+"exalted_vesper_leggings": [
+"smithing/exalted_vesper_leggings"
+],
+"fang_pendant": [
+"fang_pendant"
+],
+"feverfew_tincture": [
+"feverfew_tincture"
+],
+"flesh_block": [
+"flesh_block"
+],
+"flintlock_pistol": [
+"armory/flintlock_pistol"
+],
+"frost_armchair": [
+"frost_armchair"
+],
+"frost_banner": [
+"frost_banner"
+],
+"frost_blade": [
+"smithing/frost_blade"
+],
+"frost_bookcase": [
+"salon/frost_bookcase"
+],
+"frost_boots": [
+"smithing/frost_boots"
+],
+"frost_brazier": [
+"frost_brazier"
+],
+"frost_brick_slab": [
+"frost_brick_slab"
+],
+"frost_brick_stairs": [
+"frost_brick_stairs"
+],
+"frost_bricks": [
+"frost_bricks"
+],
+"frost_capital": [
+"frost_capital"
+],
+"frost_carpet": [
+"salon/frost_carpet"
+],
+"frost_chestplate": [
+"smithing/frost_chestplate"
+],
+"frost_corbel": [
+"frost_corbel"
+],
+"frost_crest": [
+"frost_crest"
+],
+"frost_curtain": [
+"frost_curtain"
+],
+"frost_desk": [
+"frost_desk"
+],
+"frost_drying_rack": [
+"salon/frost_drying_rack"
+],
+"frost_eave_bracket": [
+"frost_eave_bracket"
+],
+"frost_eave_stairs": [
+"frost_eave_stairs"
+],
+"frost_finial": [
+"frost_finial"
+],
+"frost_fur_pallet": [
+"salon/frost_fur_pallet"
+],
+"frost_grand_chandelier": [
+"chandeliers/frost_grand_chandelier"
+],
+"frost_gutter": [
+"frost_gutter"
+],
+"frost_hanging_sign": [
+"salon/frost_hanging_sign"
+],
+"frost_hearth": [
+"salon/frost_hearth"
+],
+"frost_helmet": [
+"smithing/frost_helmet"
+],
+"frost_hide_tent": [
+"salon/frost_hide_tent"
+],
+"frost_hutch": [
+"frost_hutch"
+],
+"frost_inlay": [
+"frost_inlay"
+],
+"frost_lamp_shroom": [
+"frost_lamp_shroom"
+],
+"frost_lantern": [
+"frost_lantern"
+],
+"frost_leggings": [
+"smithing/frost_leggings"
+],
+"frost_library_wall": [
+"salon/frost_library_wall"
+],
+"frost_market_stall": [
+"salon/frost_market_stall"
+],
+"frost_moon": [
+"frost_moon"
+],
+"frost_pelt_rack": [
+"salon/frost_pelt_rack"
+],
+"frost_pendant": [
+"frost_pendant"
+],
+"frost_pew_left": [
+"frost_pew_left"
+],
+"frost_pew_middle": [
+"frost_pew_middle"
+],
+"frost_pew_right": [
+"frost_pew_right"
+],
+"frost_pillar": [
+"frost_pillar"
+],
+"frost_pinnacle": [
+"frost_pinnacle"
+],
+"frost_plinth": [
+"frost_plinth"
+],
+"frost_ridge_cap": [
+"frost_ridge_cap"
+],
+"frost_ridge_end": [
+"frost_ridge_end"
+],
+"frost_ridge_half": [
+"frost_ridge_half"
+],
+"frost_roof_cross": [
+"frost_roof_cross"
+],
+"frost_rug_center": [
+"salon/frost_rug_center"
+],
+"frost_rug_corner": [
+"salon/frost_rug_corner"
+],
+"frost_rug_edge": [
+"salon/frost_rug_edge"
+],
+"frost_rune_stone": [
+"salon/frost_rune_stone"
+],
+"frost_runner": [
+"frost_runner"
+],
+"frost_sconce": [
+"frost_sconce"
+],
+"frost_screen": [
+"frost_screen"
+],
+"frost_settle": [
+"frost_settle"
+],
+"frost_shingle": [
+"frost_shingle"
+],
+"frost_shingle_slab": [
+"frost_shingle_slab"
+],
+"frost_shingle_stairs": [
+"frost_shingle_stairs"
+],
+"frost_stained_glass": [
+"frost_stained_glass"
+],
+"frost_stained_glass_pane": [
+"frost_stained_glass_pane"
+],
+"frost_stew_cauldron": [
+"salon/frost_stew_cauldron"
+],
+"frost_street_lamp": [
+"salon/frost_street_lamp"
+],
+"frost_tent_pole": [
+"frost_tent_pole"
+],
+"frost_tent_ridge": [
+"frost_tent_ridge"
+],
+"frost_tent_roof": [
+"frost_tent_roof"
+],
+"frost_tile_slab": [
+"frost_tile_slab"
+],
+"frost_tile_stairs": [
+"frost_tile_stairs"
+],
+"frost_tile_wall": [
+"frost_tile_wall"
+],
+"frost_tiles": [
+"frost_tiles"
+],
+"frost_torch": [
+"frost_torch"
+],
+"frost_totem_pole": [
+"salon/frost_totem_pole"
+],
+"frost_trunk": [
+"frost_trunk"
+],
+"frost_valance": [
+"frost_valance"
+],
+"frost_votives": [
+"frost_votives"
+],
+"frost_wares": [
+"frost_wares"
+],
+"frost_weathervane": [
+"frost_weathervane"
+],
+"frost_well": [
+"salon/frost_well"
+],
+"frost_wolf_statue": [
+"salon/frost_wolf_statue"
+],
+"frostpine_button": [
+"survival/frostpine_button"
+],
+"frostpine_door": [
+"survival/frostpine_door"
+],
+"frostpine_fence": [
+"survival/frostpine_fence"
+],
+"frostpine_fence_gate": [
+"survival/frostpine_fence_gate"
+],
+"frostpine_planks": [
+"frostpine_planks"
+],
+"frostpine_pressure_plate": [
+"survival/frostpine_pressure_plate"
+],
+"frostpine_slab": [
+"frostpine_slab"
+],
+"frostpine_stairs": [
+"frostpine_stairs"
+],
+"frostpine_trapdoor": [
+"survival/frostpine_trapdoor"
+],
+"fur_block": [
+"fur_block"
+],
+"fur_rug": [
+"fur_rug"
+],
+"garlic_braid": [
+"alchemy/garlic_braid"
+],
+"garlic_charm": [
+"garlic_charm"
+],
+"garnet_signet": [
+"garnet_signet"
+],
+"gehenite_arbalest": [
+"armory/gehenite_arbalest"
+],
+"gehenite_block": [
+"gehenite_block"
+],
+"gehenite_bulwark": [
+"armory/gehenite_bulwark"
+],
+"gehenite_girdle": [
+"gehenite_girdle"
+],
+"gehenite_ingot": [
+"gehenite_ingot",
+"gehenite_ingot_from_gehenite_block",
+"smelting/gehenite_ingot_from_blasting_gehenite_ore",
+"smelting/gehenite_ingot_from_blasting_raw_gehenite",
+"smelting/gehenite_ingot_from_smelting_gehenite_ore",
+"smelting/gehenite_ingot_from_smelting_raw_gehenite"
+],
+"gehenite_reaper": [
+"armory/gehenite_reaper"
+],
+"gehenite_warbow": [
+"armory/gehenite_warbow"
+],
+"ghostlight_locket": [
+"ghostlight_locket"
+],
+"ghostwood_button": [
+"limiar/ghostwood_button"
+],
+"ghostwood_door": [
+"limiar/ghostwood_door"
+],
+"ghostwood_fence": [
+"limiar/ghostwood_fence"
+],
+"ghostwood_fence_gate": [
+"limiar/ghostwood_fence_gate"
+],
+"ghostwood_planks": [
+"limiar/ghostwood_planks"
+],
+"ghostwood_pressure_plate": [
+"limiar/ghostwood_pressure_plate"
+],
+"ghostwood_slab": [
+"limiar/ghostwood_slab"
+],
+"ghostwood_stairs": [
+"limiar/ghostwood_stairs"
+],
+"ghostwood_trapdoor": [
+"limiar/ghostwood_trapdoor"
+],
+"ghoul_head_pike": [
+"gore/ghoul_head_pike"
+],
+"gibbet_cage": [
+"gore/gibbet_cage"
+],
+"gilded_trim": [
+"gilded_trim"
+],
+"glasswillow_button": [
+"survival/glasswillow_button"
+],
+"glasswillow_door": [
+"survival/glasswillow_door"
+],
+"glasswillow_fence": [
+"survival/glasswillow_fence"
+],
+"glasswillow_fence_gate": [
+"survival/glasswillow_fence_gate"
+],
+"glasswillow_planks": [
+"glasswillow_planks"
+],
+"glasswillow_pressure_plate": [
+"survival/glasswillow_pressure_plate"
+],
+"glasswillow_slab": [
+"glasswillow_slab"
+],
+"glasswillow_stairs": [
+"glasswillow_stairs"
+],
+"glasswillow_trapdoor": [
+"survival/glasswillow_trapdoor"
+],
+"gloamstone": [
+"limiar/gloamstone_from_smelting"
+],
+"gloamstone_bricks": [
+"limiar/gloamstone_bricks",
+"limiar/gloamstone_bricks_from_gloamstone_stonecutting",
+"limiar/gloamstone_bricks_from_polished_gloamstone_stonecutting"
+],
+"gloamstone_bricks_slab": [
+"limiar/gloamstone_bricks_slab",
+"limiar/gloamstone_bricks_slab_from_gloamstone_bricks_stonecutting"
+],
+"gloamstone_bricks_stairs": [
+"limiar/gloamstone_bricks_stairs",
+"limiar/gloamstone_bricks_stairs_from_gloamstone_bricks_stonecutting"
+],
+"gloamstone_bricks_wall": [
+"limiar/gloamstone_bricks_wall",
+"limiar/gloamstone_bricks_wall_from_gloamstone_bricks_stonecutting"
+],
+"gloom_brick_slab": [
+"gloom_brick_slab"
+],
+"gloom_brick_stairs": [
+"gloom_brick_stairs"
+],
+"gloom_brick_wall": [
+"gloom_brick_wall"
+],
+"gloom_bricks": [
+"gloom_bricks"
+],
+"gothic_candelabra": [
+"gothic_candelabra"
+],
+"grave_charm": [
+"grave_charm"
+],
+"grave_greatsword": [
+"grave_greatsword"
+],
+"grave_stained_glass": [
+"crypt/grave_stained_glass"
+],
+"grave_stained_glass_pane": [
+"crypt/grave_stained_glass_pane"
+],
+"gravemire_brick_slab": [
+"gravemire_brick_slab"
+],
+"gravemire_brick_stairs": [
+"gravemire_brick_stairs"
+],
+"gravemire_brick_wall": [
+"survival/gravemire_brick_wall"
+],
+"gravemire_bricks": [
+"gravemire_bricks"
+],
+"great_chandelier": [
+"crypt/great_chandelier"
+],
+"grimorio": [
+"grimorio"
+],
+"grotesque_statue": [
+"crypt/grotesque_statue"
+],
+"gunwarden_banner": [
+"gunwarden_banner"
+],
+"gunwarden_blade": [
+"smithing/gunwarden_blade"
+],
+"gunwarden_boots": [
+"smithing/gunwarden_boots"
+],
+"gunwarden_brazier": [
+"gunwarden_brazier"
+],
+"gunwarden_brick_slab": [
+"gunwarden_brick_slab"
+],
+"gunwarden_brick_stairs": [
+"gunwarden_brick_stairs"
+],
+"gunwarden_bricks": [
+"gunwarden_bricks"
+],
+"gunwarden_chestplate": [
+"smithing/gunwarden_chestplate"
+],
+"gunwarden_crest": [
+"gunwarden_crest"
+],
+"gunwarden_eave_bracket": [
+"gunwarden_eave_bracket"
+],
+"gunwarden_eave_stairs": [
+"gunwarden_eave_stairs"
+],
+"gunwarden_finial": [
+"gunwarden_finial"
+],
+"gunwarden_grand_chandelier": [
+"chandeliers/gunwarden_grand_chandelier"
+],
+"gunwarden_gutter": [
+"gunwarden_gutter"
+],
+"gunwarden_helmet": [
+"smithing/gunwarden_helmet"
+],
+"gunwarden_inlay": [
+"gunwarden_inlay"
+],
+"gunwarden_lantern": [
+"gunwarden_lantern"
+],
+"gunwarden_leggings": [
+"smithing/gunwarden_leggings"
+],
+"gunwarden_pinnacle": [
+"gunwarden_pinnacle"
+],
+"gunwarden_ridge_cap": [
+"gunwarden_ridge_cap"
+],
+"gunwarden_ridge_end": [
+"gunwarden_ridge_end"
+],
+"gunwarden_ridge_half": [
+"gunwarden_ridge_half"
+],
+"gunwarden_shingle": [
+"gunwarden_shingle"
+],
+"gunwarden_shingle_slab": [
+"gunwarden_shingle_slab"
+],
+"gunwarden_shingle_stairs": [
+"gunwarden_shingle_stairs"
+],
+"gunwarden_stained_glass": [
+"gunwarden_stained_glass"
+],
+"gunwarden_stained_glass_pane": [
+"gunwarden_stained_glass_pane"
+],
+"gunwarden_weathervane": [
+"gunwarden_weathervane"
+],
+"hemomancer_staff": [
+"hemomancer_staff"
+],
+"hemomancy_table": [
+"alchemy/hemomancy_table"
+],
+"hide_drum": [
+"hide_drum"
+],
+"hollowstone_brick_slab": [
+"hollowstone_brick_slab"
+],
+"hollowstone_brick_stairs": [
+"hollowstone_brick_stairs"
+],
+"hollowstone_brick_wall": [
+"survival/hollowstone_brick_wall"
+],
+"hollowstone_bricks": [
+"hollowstone_bricks"
+],
+"holy_water_font": [
+"holy_water_font"
+],
+"howl_stone": [
+"howl_stone"
+],
+"howlers_band": [
+"howlers_band"
+],
+"hunter_brazier": [
+"gore/hunter_brazier"
+],
+"hunter_head_pike": [
+"gore/hunter_head_pike"
+],
+"hunters_crossbow": [
+"armory/hunters_crossbow"
+],
+"hunters_token": [
+"hunters_token"
+],
+"hunting_spoils": [
+"hunting_spoils"
+],
+"initiate_arcanum_blade": [
+"initiate_arcanum_blade"
+],
+"initiate_arcanum_boots": [
+"initiate_arcanum_boots"
+],
+"initiate_arcanum_chestplate": [
+"initiate_arcanum_chestplate"
+],
+"initiate_arcanum_helmet": [
+"initiate_arcanum_helmet"
+],
+"initiate_arcanum_leggings": [
+"initiate_arcanum_leggings"
+],
+"initiate_bjorn_blade": [
+"initiate_bjorn_blade"
+],
+"initiate_bjorn_boots": [
+"initiate_bjorn_boots"
+],
+"initiate_bjorn_chestplate": [
+"initiate_bjorn_chestplate"
+],
+"initiate_bjorn_helmet": [
+"initiate_bjorn_helmet"
+],
+"initiate_bjorn_leggings": [
+"initiate_bjorn_leggings"
+],
+"initiate_bloodmaw_blade": [
+"initiate_bloodmaw_blade"
+],
+"initiate_bloodmaw_boots": [
+"initiate_bloodmaw_boots"
+],
+"initiate_bloodmaw_chestplate": [
+"initiate_bloodmaw_chestplate"
+],
+"initiate_bloodmaw_helmet": [
+"initiate_bloodmaw_helmet"
+],
+"initiate_bloodmaw_leggings": [
+"initiate_bloodmaw_leggings"
+],
+"initiate_dawn_blade": [
+"initiate_dawn_blade"
+],
+"initiate_dawn_boots": [
+"initiate_dawn_boots"
+],
+"initiate_dawn_chestplate": [
+"initiate_dawn_chestplate"
+],
+"initiate_dawn_helmet": [
+"initiate_dawn_helmet"
+],
+"initiate_dawn_leggings": [
+"initiate_dawn_leggings"
+],
+"initiate_draugr_blade": [
+"initiate_draugr_blade"
+],
+"initiate_draugr_boots": [
+"initiate_draugr_boots"
+],
+"initiate_draugr_chestplate": [
+"initiate_draugr_chestplate"
+],
+"initiate_draugr_helmet": [
+"initiate_draugr_helmet"
+],
+"initiate_draugr_leggings": [
+"initiate_draugr_leggings"
+],
+"initiate_frost_blade": [
+"initiate_frost_blade"
+],
+"initiate_frost_boots": [
+"initiate_frost_boots"
+],
+"initiate_frost_chestplate": [
+"initiate_frost_chestplate"
+],
+"initiate_frost_helmet": [
+"initiate_frost_helmet"
+],
+"initiate_frost_leggings": [
+"initiate_frost_leggings"
+],
+"initiate_gunwarden_blade": [
+"initiate_gunwarden_blade"
+],
+"initiate_gunwarden_boots": [
+"initiate_gunwarden_boots"
+],
+"initiate_gunwarden_chestplate": [
+"initiate_gunwarden_chestplate"
+],
+"initiate_gunwarden_helmet": [
+"initiate_gunwarden_helmet"
+],
+"initiate_gunwarden_leggings": [
+"initiate_gunwarden_leggings"
+],
+"initiate_lilin_blade": [
+"initiate_lilin_blade"
+],
+"initiate_lilin_boots": [
+"initiate_lilin_boots"
+],
+"initiate_lilin_chestplate": [
+"initiate_lilin_chestplate"
+],
+"initiate_lilin_helmet": [
+"initiate_lilin_helmet"
+],
+"initiate_lilin_leggings": [
+"initiate_lilin_leggings"
+],
+"initiate_moonhowl_blade": [
+"initiate_moonhowl_blade"
+],
+"initiate_moonhowl_boots": [
+"initiate_moonhowl_boots"
+],
+"initiate_moonhowl_chestplate": [
+"initiate_moonhowl_chestplate"
+],
+"initiate_moonhowl_helmet": [
+"initiate_moonhowl_helmet"
+],
+"initiate_moonhowl_leggings": [
+"initiate_moonhowl_leggings"
+],
+"initiate_nightblade_blade": [
+"initiate_nightblade_blade"
+],
+"initiate_nightblade_boots": [
+"initiate_nightblade_boots"
+],
+"initiate_nightblade_chestplate": [
+"initiate_nightblade_chestplate"
+],
+"initiate_nightblade_helmet": [
+"initiate_nightblade_helmet"
+],
+"initiate_nightblade_leggings": [
+"initiate_nightblade_leggings"
+],
+"initiate_strigoi_blade": [
+"initiate_strigoi_blade"
+],
+"initiate_strigoi_boots": [
+"initiate_strigoi_boots"
+],
+"initiate_strigoi_chestplate": [
+"initiate_strigoi_chestplate"
+],
+"initiate_strigoi_helmet": [
+"initiate_strigoi_helmet"
+],
+"initiate_strigoi_leggings": [
+"initiate_strigoi_leggings"
+],
+"initiate_thornhide_blade": [
+"initiate_thornhide_blade"
+],
+"initiate_thornhide_boots": [
+"initiate_thornhide_boots"
+],
+"initiate_thornhide_chestplate": [
+"initiate_thornhide_chestplate"
+],
+"initiate_thornhide_helmet": [
+"initiate_thornhide_helmet"
+],
+"initiate_thornhide_leggings": [
+"initiate_thornhide_leggings"
+],
+"initiate_vesper_blade": [
+"initiate_vesper_blade"
+],
+"initiate_vesper_boots": [
+"initiate_vesper_boots"
+],
+"initiate_vesper_chestplate": [
+"initiate_vesper_chestplate"
+],
+"initiate_vesper_helmet": [
+"initiate_vesper_helmet"
+],
+"initiate_vesper_leggings": [
+"initiate_vesper_leggings"
+],
+"inquisitor_rosary": [
+"inquisitor_rosary"
+],
+"iolite": [
+"smelting/iolite_from_blasting_iolite_ore",
+"smelting/iolite_from_smelting_iolite_ore"
+],
+"iolite_ring": [
+"iolite_ring"
+],
+"iron_crucifix": [
+"iron_crucifix"
+],
+"iron_maiden": [
+"crypt/iron_maiden"
+],
+"ivorite_brick_slab": [
+"ivorite_brick_slab"
+],
+"ivorite_brick_stairs": [
+"ivorite_brick_stairs"
+],
+"ivorite_brick_wall": [
+"survival/ivorite_brick_wall"
+],
+"ivorite_bricks": [
+"ivorite_bricks"
+],
+"kings_signet": [
+"kings_signet"
+],
+"lantern_fungus": [
+"lantern_fungus"
+],
+"last_night": [
+"armory/last_night"
+],
+"library_alchemist_shelf": [
+"salon/library_alchemist_shelf"
+],
+"library_globe": [
+"salon/library_globe"
+],
+"library_map_table": [
+"salon/library_map_table"
+],
+"library_orrery": [
+"salon/library_orrery"
+],
+"library_scroll_rack": [
+"salon/library_scroll_rack"
+],
+"lilin_banner": [
+"lilin_banner"
+],
+"lilin_blade": [
+"smithing/lilin_blade"
+],
+"lilin_boots": [
+"smithing/lilin_boots"
+],
+"lilin_brazier": [
+"lilin_brazier"
+],
+"lilin_brick_slab": [
+"lilin_brick_slab"
+],
+"lilin_brick_stairs": [
+"lilin_brick_stairs"
+],
+"lilin_bricks": [
+"lilin_bricks"
+],
+"lilin_chestplate": [
+"smithing/lilin_chestplate"
+],
+"lilin_coffin": [
+"coffin/lilin_coffin",
+"coffin/lilin_coffin_from_standing"
+],
+"lilin_crest": [
+"lilin_crest"
+],
+"lilin_eave_bracket": [
+"lilin_eave_bracket"
+],
+"lilin_eave_stairs": [
+"lilin_eave_stairs"
+],
+"lilin_finial": [
+"lilin_finial"
+],
+"lilin_grand_chandelier": [
+"chandeliers/lilin_grand_chandelier"
+],
+"lilin_gutter": [
+"lilin_gutter"
+],
+"lilin_helmet": [
+"smithing/lilin_helmet"
+],
+"lilin_inlay": [
+"lilin_inlay"
+],
+"lilin_lantern": [
+"lilin_lantern"
+],
+"lilin_leggings": [
+"smithing/lilin_leggings"
+],
+"lilin_pinnacle": [
+"lilin_pinnacle"
+],
+"lilin_ridge_cap": [
+"lilin_ridge_cap"
+],
+"lilin_ridge_end": [
+"lilin_ridge_end"
+],
+"lilin_ridge_half": [
+"lilin_ridge_half"
+],
+"lilin_shingle": [
+"lilin_shingle"
+],
+"lilin_shingle_slab": [
+"lilin_shingle_slab"
+],
+"lilin_shingle_stairs": [
+"lilin_shingle_stairs"
+],
+"lilin_stained_glass": [
+"lilin_stained_glass"
+],
+"lilin_stained_glass_pane": [
+"lilin_stained_glass_pane"
+],
+"lilin_standing_coffin": [
+"coffin/lilin_standing_coffin"
+],
+"lilin_weathervane": [
+"lilin_weathervane"
+],
+"log_bench": [
+"log_bench"
+],
+"meat_hook": [
+"gore/meat_hook"
+],
+"medalha": [
+"medalha"
+],
+"minecraft:gunpowder": [
+"gunpowder_from_saltpetre"
+],
+"mirror_glass": [
+"limiar/mirror_glass"
+],
+"mirror_glass_pane": [
+"limiar/mirror_glass_pane"
+],
+"mirror_monolith": [
+"limiar/mirror_monolith"
+],
+"mirrorstone_brick_slab": [
+"mirrorstone_brick_slab"
+],
+"mirrorstone_brick_stairs": [
+"mirrorstone_brick_stairs"
+],
+"mirrorstone_brick_wall": [
+"survival/mirrorstone_brick_wall"
+],
+"mirrorstone_bricks": [
+"mirrorstone_bricks"
+],
+"moon_tooth_brooch": [
+"moon_tooth_brooch"
+],
+"moonclaw": [
+"moonclaw"
+],
+"moonfire_brazier": [
+"gore/moonfire_brazier"
+],
+"moonhowl_banner": [
+"moonhowl_banner"
+],
+"moonhowl_blade": [
+"smithing/moonhowl_blade"
+],
+"moonhowl_boots": [
+"smithing/moonhowl_boots"
+],
+"moonhowl_brazier": [
+"moonhowl_brazier"
+],
+"moonhowl_brick_slab": [
+"moonhowl_brick_slab"
+],
+"moonhowl_brick_stairs": [
+"moonhowl_brick_stairs"
+],
+"moonhowl_bricks": [
+"moonhowl_bricks"
+],
+"moonhowl_chestplate": [
+"smithing/moonhowl_chestplate"
+],
+"moonhowl_crest": [
+"moonhowl_crest"
+],
+"moonhowl_eave_bracket": [
+"moonhowl_eave_bracket"
+],
+"moonhowl_eave_stairs": [
+"moonhowl_eave_stairs"
+],
+"moonhowl_finial": [
+"moonhowl_finial"
+],
+"moonhowl_glaive": [
+"moonhowl_glaive"
+],
+"moonhowl_grand_chandelier": [
+"chandeliers/moonhowl_grand_chandelier"
+],
+"moonhowl_gutter": [
+"moonhowl_gutter"
+],
+"moonhowl_helmet": [
+"smithing/moonhowl_helmet"
+],
+"moonhowl_inlay": [
+"moonhowl_inlay"
+],
+"moonhowl_lantern": [
+"moonhowl_lantern"
+],
+"moonhowl_leggings": [
+"smithing/moonhowl_leggings"
+],
+"moonhowl_pinnacle": [
+"moonhowl_pinnacle"
+],
+"moonhowl_ridge_cap": [
+"moonhowl_ridge_cap"
+],
+"moonhowl_ridge_end": [
+"moonhowl_ridge_end"
+],
+"moonhowl_ridge_half": [
+"moonhowl_ridge_half"
+],
+"moonhowl_shingle": [
+"moonhowl_shingle"
+],
+"moonhowl_shingle_slab": [
+"moonhowl_shingle_slab"
+],
+"moonhowl_shingle_stairs": [
+"moonhowl_shingle_stairs"
+],
+"moonhowl_stained_glass": [
+"moonhowl_stained_glass"
+],
+"moonhowl_stained_glass_pane": [
+"moonhowl_stained_glass_pane"
+],
+"moonhowl_weathervane": [
+"moonhowl_weathervane"
+],
+"moonsteel": [
+"moonsteel_from_moonsteel_block",
+"moonsteel_from_nuggets",
+"smelting/moonsteel_from_blasting_deepslate_moonsteel_ore",
+"smelting/moonsteel_from_blasting_moonsteel_ore",
+"smelting/moonsteel_from_blasting_raw_moonsteel",
+"smelting/moonsteel_from_smelting_deepslate_moonsteel_ore",
+"smelting/moonsteel_from_smelting_moonsteel_ore",
+"smelting/moonsteel_from_smelting_raw_moonsteel"
+],
+"moonsteel_block": [
+"moonsteel_block"
+],
+"moonsteel_nugget": [
+"moonsteel_nugget_from_moonsteel"
+],
+"mournwood_button": [
+"survival/mournwood_button"
+],
+"mournwood_door": [
+"survival/mournwood_door"
+],
+"mournwood_fence": [
+"survival/mournwood_fence"
+],
+"mournwood_fence_gate": [
+"survival/mournwood_fence_gate"
+],
+"mournwood_planks": [
+"mournwood_planks"
+],
+"mournwood_pressure_plate": [
+"survival/mournwood_pressure_plate"
+],
+"mournwood_slab": [
+"mournwood_slab"
+],
+"mournwood_stairs": [
+"mournwood_stairs"
+],
+"mournwood_trapdoor": [
+"survival/mournwood_trapdoor"
+],
+"nightblade_banner": [
+"nightblade_banner"
+],
+"nightblade_blade": [
+"smithing/nightblade_blade"
+],
+"nightblade_boots": [
+"smithing/nightblade_boots"
+],
+"nightblade_brazier": [
+"nightblade_brazier"
+],
+"nightblade_brick_slab": [
+"nightblade_brick_slab"
+],
+"nightblade_brick_stairs": [
+"nightblade_brick_stairs"
+],
+"nightblade_bricks": [
+"nightblade_bricks"
+],
+"nightblade_chestplate": [
+"smithing/nightblade_chestplate"
+],
+"nightblade_crest": [
+"nightblade_crest"
+],
+"nightblade_eave_bracket": [
+"nightblade_eave_bracket"
+],
+"nightblade_eave_stairs": [
+"nightblade_eave_stairs"
+],
+"nightblade_finial": [
+"nightblade_finial"
+],
+"nightblade_grand_chandelier": [
+"chandeliers/nightblade_grand_chandelier"
+],
+"nightblade_gutter": [
+"nightblade_gutter"
+],
+"nightblade_helmet": [
+"smithing/nightblade_helmet"
+],
+"nightblade_inlay": [
+"nightblade_inlay"
+],
+"nightblade_lantern": [
+"nightblade_lantern"
+],
+"nightblade_leggings": [
+"smithing/nightblade_leggings"
+],
+"nightblade_pinnacle": [
+"nightblade_pinnacle"
+],
+"nightblade_ridge_cap": [
+"nightblade_ridge_cap"
+],
+"nightblade_ridge_end": [
+"nightblade_ridge_end"
+],
+"nightblade_ridge_half": [
+"nightblade_ridge_half"
+],
+"nightblade_shingle": [
+"nightblade_shingle"
+],
+"nightblade_shingle_slab": [
+"nightblade_shingle_slab"
+],
+"nightblade_shingle_stairs": [
+"nightblade_shingle_stairs"
+],
+"nightblade_stained_glass": [
+"nightblade_stained_glass"
+],
+"nightblade_stained_glass_pane": [
+"nightblade_stained_glass_pane"
+],
+"nightblade_weathervane": [
+"nightblade_weathervane"
+],
+"nyx_tear": [
+"nyx_tear"
+],
+"oath_arcanum": [
+"oath_arcanum"
+],
+"oath_bjorn": [
+"oath_bjorn"
+],
+"oath_bloodmaw": [
+"oath_bloodmaw"
+],
+"oath_dawn": [
+"oath_dawn"
+],
+"oath_draugr": [
+"oath_draugr"
+],
+"oath_frost": [
+"oath_frost"
+],
+"oath_gunwarden": [
+"oath_gunwarden"
+],
+"oath_lilin": [
+"oath_lilin"
+],
+"oath_moonhowl": [
+"oath_moonhowl"
+],
+"oath_nightblade": [
+"oath_nightblade"
+],
+"oath_strigoi": [
+"oath_strigoi"
+],
+"oath_thornhide": [
+"oath_thornhide"
+],
+"oath_vesper": [
+"oath_vesper"
+],
+"obsidian_stalactite": [
+"obsidian_stalactite"
+],
+"open_sarcophagus": [
+"crypt/open_sarcophagus"
+],
+"organ_pipes": [
+"crypt/organ_pipes"
+],
+"ossuary_wall": [
+"crypt/ossuary_wall"
+],
+"oxblood_velvet": [
+"oxblood_velvet"
+],
+"packed_sorrow_ice": [
+"packed_sorrow_ice"
+],
+"packmate_charm": [
+"packmate_charm"
+],
+"pact_altar": [
+"pact_altar"
+],
+"pact_upgrade_template": [
+"smithing/pact_upgrade_template",
+"smithing/pact_upgrade_template_duplicate"
+],
+"pale_angel_statue": [
+"salon/pale_angel_statue"
+],
+"pale_arched_gravestone": [
+"salon/pale_arched_gravestone"
+],
+"pale_bookcase": [
+"salon/pale_bookcase"
+],
+"pale_carpet": [
+"salon/pale_carpet"
+],
+"pale_crystal_block": [
+"pale_crystal_block"
+],
+"pale_hanging_sign": [
+"salon/pale_hanging_sign"
+],
+"pale_ivory_clock": [
+"salon/pale_ivory_clock"
+],
+"pale_lantern_string": [
+"salon/pale_lantern_string"
+],
+"pale_library_wall": [
+"salon/pale_library_wall"
+],
+"pale_market_stall": [
+"salon/pale_market_stall"
+],
+"pale_mortuary_slab": [
+"salon/pale_mortuary_slab"
+],
+"pale_ossuary_shelf": [
+"salon/pale_ossuary_shelf"
+],
+"pale_reading_lectern": [
+"salon/pale_reading_lectern"
+],
+"pale_reliquary_niche": [
+"salon/pale_reliquary_niche"
+],
+"pale_rug_center": [
+"salon/pale_rug_center"
+],
+"pale_rug_corner": [
+"salon/pale_rug_corner"
+],
+"pale_rug_edge": [
+"salon/pale_rug_edge"
+],
+"pale_street_lamp": [
+"salon/pale_street_lamp"
+],
+"pale_wall_mirror": [
+"salon/pale_wall_mirror"
+],
+"pelt_girdle": [
+"pelt_girdle"
+],
+"pelt_totem": [
+"pelt_totem"
+],
+"penitent_bookcase": [
+"salon/penitent_bookcase"
+],
+"penitent_candle_rack": [
+"salon/penitent_candle_rack"
+],
+"penitent_carpet": [
+"salon/penitent_carpet"
+],
+"penitent_chained_lectern": [
+"salon/penitent_chained_lectern"
+],
+"penitent_confessional": [
+"salon/penitent_confessional"
+],
+"penitent_cracked_gravestone": [
+"salon/penitent_cracked_gravestone"
+],
+"penitent_fountain": [
+"salon/penitent_fountain"
+],
+"penitent_hanging_sign": [
+"salon/penitent_hanging_sign"
+],
+"penitent_kneeler": [
+"salon/penitent_kneeler"
+],
+"penitent_library_ladder": [
+"salon/penitent_library_ladder"
+],
+"penitent_library_wall": [
+"salon/penitent_library_wall"
+],
+"penitent_market_stall": [
+"salon/penitent_market_stall"
+],
+"penitent_monk_cot": [
+"salon/penitent_monk_cot"
+],
+"penitent_monk_statue": [
+"salon/penitent_monk_statue"
+],
+"penitent_rug_center": [
+"salon/penitent_rug_center"
+],
+"penitent_rug_corner": [
+"salon/penitent_rug_corner"
+],
+"penitent_rug_edge": [
+"salon/penitent_rug_edge"
+],
+"penitent_saffron_censer": [
+"salon/penitent_saffron_censer"
+],
+"penitent_scriptorium_desk": [
+"salon/penitent_scriptorium_desk"
+],
+"penitent_street_lamp": [
+"salon/penitent_street_lamp"
+],
+"penitent_well": [
+"salon/penitent_well"
+],
+"pepperbox_revolver": [
+"armory/pepperbox_revolver"
+],
+"pilgrim_key": [
+"pilgrim_key"
+],
+"pine_coffin": [
+"coffin/pine_coffin",
+"coffin/pine_coffin_from_standing"
+],
+"pine_standing_coffin": [
+"coffin/pine_standing_coffin"
+],
+"polished_ashen_basalt": [
+"polished_ashen_basalt"
+],
+"polished_gloamstone": [
+"limiar/polished_gloamstone",
+"limiar/polished_gloamstone_from_gloamstone_stonecutting"
+],
+"polished_gloamstone_slab": [
+"limiar/polished_gloamstone_slab",
+"limiar/polished_gloamstone_slab_from_polished_gloamstone_stonecutting"
+],
+"polished_gloamstone_stairs": [
+"limiar/polished_gloamstone_stairs",
+"limiar/polished_gloamstone_stairs_from_polished_gloamstone_stonecutting"
+],
+"polished_nightstone": [
+"polished_nightstone"
+],
+"presa": [
+"presa"
+],
+"profane_obsidian": [
+"profane_obsidian"
+],
+"pyre": [
+"gore/pyre"
+],
+"raw_moonsteel": [
+"raw_moonsteel_from_raw_moonsteel_block"
+],
+"raw_moonsteel_block": [
+"raw_moonsteel_block"
+],
+"raw_silver": [
+"raw_silver_from_raw_silver_block"
+],
+"raw_silver_block": [
+"raw_silver_block"
+],
+"reaper_scythe": [
+"armory/reaper_scythe"
+],
+"reliquary": [
+"reliquary"
+],
+"repeating_crossbow": [
+"armory/repeating_crossbow"
+],
+"ribcage": [
+"gore/ribcage"
+],
+"rime_crystal_block": [
+"rime_crystal_block"
+],
+"rime_snow": [
+"rime_snow"
+],
+"rimeheart_amulet": [
+"rimeheart_amulet"
+],
+"rimeslate_brick_slab": [
+"rimeslate_brick_slab"
+],
+"rimeslate_brick_stairs": [
+"rimeslate_brick_stairs"
+],
+"rimeslate_brick_wall": [
+"survival/rimeslate_brick_wall"
+],
+"rimeslate_bricks": [
+"rimeslate_bricks"
+],
+"rimewood_log": [
+"rimewood_log"
+],
+"rimewood_planks": [
+"rimewood_planks"
+],
+"rimewood_slab": [
+"rimewood_slab"
+],
+"rimewood_stairs": [
+"rimewood_stairs"
+],
+"ripper_cleaver": [
+"ripper_cleaver"
+],
+"ritual_circle": [
+"crypt/ritual_circle"
+],
+"rose_oath": [
+"rose_oath"
+],
+"rosestone_brick_slab": [
+"rosestone_brick_slab"
+],
+"rosestone_brick_stairs": [
+"rosestone_brick_stairs"
+],
+"rosestone_brick_wall": [
+"survival/rosestone_brick_wall"
+],
+"rosestone_bricks": [
+"rosestone_bricks"
+],
+"rosewater_vial": [
+"rosewater_vial"
+],
+"royal_garnet": [
+"smelting/royal_garnet_from_blasting_royal_garnet_ore",
+"smelting/royal_garnet_from_smelting_royal_garnet_ore"
+],
+"rune_aegis": [
+"rune_aegis"
+],
+"rune_aurora": [
+"rune_aurora"
+],
+"rune_barrow": [
+"rune_barrow"
+],
+"rune_brand": [
+"rune_brand"
+],
+"rune_briar": [
+"rune_briar"
+],
+"rune_claret": [
+"rune_claret"
+],
+"rune_ember": [
+"rune_ember"
+],
+"rune_fang": [
+"rune_fang"
+],
+"rune_feather": [
+"rune_feather"
+],
+"rune_fortune": [
+"rune_fortune"
+],
+"rune_frenzy": [
+"rune_frenzy"
+],
+"rune_gale": [
+"rune_gale"
+],
+"rune_gloam": [
+"rune_gloam"
+],
+"rune_haste": [
+"rune_haste"
+],
+"rune_hex": [
+"rune_hex"
+],
+"rune_hoarfrost": [
+"rune_hoarfrost"
+],
+"rune_leech": [
+"rune_leech"
+],
+"rune_lunar": [
+"rune_lunar"
+],
+"rune_lupus": [
+"rune_lupus"
+],
+"rune_miasma": [
+"rune_miasma"
+],
+"rune_powder": [
+"rune_powder"
+],
+"rune_rime": [
+"rune_rime"
+],
+"rune_sanguis": [
+"rune_sanguis"
+],
+"rune_shade": [
+"rune_shade"
+],
+"rune_sigil": [
+"rune_sigil"
+],
+"rune_sol": [
+"rune_sol"
+],
+"rune_stag": [
+"rune_stag"
+],
+"rune_thorn": [
+"rune_thorn"
+],
+"rune_tide": [
+"rune_tide"
+],
+"rune_umbra": [
+"rune_umbra"
+],
+"rune_venom": [
+"rune_venom"
+],
+"rune_vitae": [
+"rune_vitae"
+],
+"rune_ward": [
+"rune_ward"
+],
+"runeforge": [
+"runeforge"
+],
+"saltpetre": [
+"smelting/saltpetre_from_blasting_saltpetre_ore",
+"smelting/saltpetre_from_smelting_saltpetre_ore"
+],
+"saltstone_brick_slab": [
+"saltstone_brick_slab"
+],
+"saltstone_brick_stairs": [
+"saltstone_brick_stairs"
+],
+"saltstone_brick_wall": [
+"survival/saltstone_brick_wall"
+],
+"saltstone_bricks": [
+"saltstone_bricks"
+],
+"sanguine_anvil": [
+"sanguine_anvil"
+],
+"sanguine_scythe": [
+"armory/sanguine_scythe"
+],
+"sanguine_signet": [
+"sanguine_signet"
+],
+"sarcophagus": [
+"crypt/sarcophagus"
+],
+"seraph_feather": [
+"seraph_feather"
+],
+"sharpened_stake": [
+"gore/sharpened_stake"
+],
+"sigil_tome": [
+"sigil_tome"
+],
+"silver_block": [
+"silver_block"
+],
+"silver_brand": [
+"silver_brand",
+"silver_brand_from_silver"
+],
+"silver_flintlock": [
+"silver_flintlock"
+],
+"silver_ingot": [
+"silver_ingot_from_nuggets",
+"silver_ingot_from_silver_block",
+"smelting/silver_ingot_from_blasting_deepslate_silver_ore",
+"smelting/silver_ingot_from_blasting_raw_silver",
+"smelting/silver_ingot_from_blasting_silver_ore",
+"smelting/silver_ingot_from_smelting_deepslate_silver_ore",
+"smelting/silver_ingot_from_smelting_raw_silver",
+"smelting/silver_ingot_from_smelting_silver_ore"
+],
+"silver_nugget": [
+"silver_nugget_from_silver_ingot"
+],
+"silver_seal_ring": [
+"silver_seal_ring"
+],
+"silver_shot": [
+"silver_shot",
+"silver_shot_from_silver"
+],
+"skald_roundshield": [
+"armory/skald_roundshield"
+],
+"skull_candles": [
+"crypt/skull_candles"
+],
+"skull_pike": [
+"gore/skull_pike"
+],
+"skull_pile": [
+"skull_pile"
+],
+"skullsplitter": [
+"skullsplitter"
+],
+"slumped_skeleton": [
+"gore/slumped_skeleton"
+],
+"spilled_blood": [
+"gore/spilled_blood"
+],
+"spirestone_brick_slab": [
+"spirestone_brick_slab"
+],
+"spirestone_brick_stairs": [
+"spirestone_brick_stairs"
+],
+"spirestone_brick_wall": [
+"survival/spirestone_brick_wall"
+],
+"spirestone_bricks": [
+"spirestone_bricks",
+"spirestone_bricks_from_umbral_quartz"
+],
+"spirit_lamp": [
+"limiar/spirit_lamp"
+],
+"spiritwisp_block": [
+"spiritwisp_block"
+],
+"stake_bundle": [
+"gore/stake_bundle"
+],
+"starfall_bow": [
+"armory/starfall_bow"
+],
+"street_barrel_stack": [
+"salon/street_barrel_stack"
+],
+"street_crate_stack": [
+"salon/street_crate_stack"
+],
+"street_park_bench": [
+"salon/street_park_bench"
+],
+"street_prisoner_cage": [
+"salon/street_prisoner_cage"
+],
+"street_sack_pile": [
+"salon/street_sack_pile"
+],
+"street_signpost": [
+"salon/street_signpost"
+],
+"strigoi_banner": [
+"strigoi_banner"
+],
+"strigoi_blade": [
+"smithing/strigoi_blade"
+],
+"strigoi_boots": [
+"smithing/strigoi_boots"
+],
+"strigoi_brazier": [
+"strigoi_brazier"
+],
+"strigoi_brick_slab": [
+"strigoi_brick_slab"
+],
+"strigoi_brick_stairs": [
+"strigoi_brick_stairs"
+],
+"strigoi_bricks": [
+"strigoi_bricks"
+],
+"strigoi_chestplate": [
+"smithing/strigoi_chestplate"
+],
+"strigoi_coffin": [
+"coffin/strigoi_coffin",
+"coffin/strigoi_coffin_from_standing"
+],
+"strigoi_crest": [
+"strigoi_crest"
+],
+"strigoi_eave_bracket": [
+"strigoi_eave_bracket"
+],
+"strigoi_eave_stairs": [
+"strigoi_eave_stairs"
+],
+"strigoi_finial": [
+"strigoi_finial"
+],
+"strigoi_grand_chandelier": [
+"chandeliers/strigoi_grand_chandelier"
+],
+"strigoi_gutter": [
+"strigoi_gutter"
+],
+"strigoi_helmet": [
+"smithing/strigoi_helmet"
+],
+"strigoi_inlay": [
+"strigoi_inlay"
+],
+"strigoi_lantern": [
+"strigoi_lantern"
+],
+"strigoi_leggings": [
+"smithing/strigoi_leggings"
+],
+"strigoi_pinnacle": [
+"strigoi_pinnacle"
+],
+"strigoi_ridge_cap": [
+"strigoi_ridge_cap"
+],
+"strigoi_ridge_end": [
+"strigoi_ridge_end"
+],
+"strigoi_ridge_half": [
+"strigoi_ridge_half"
+],
+"strigoi_shingle": [
+"strigoi_shingle"
+],
+"strigoi_shingle_slab": [
+"strigoi_shingle_slab"
+],
+"strigoi_shingle_stairs": [
+"strigoi_shingle_stairs"
+],
+"strigoi_stained_glass": [
+"strigoi_stained_glass"
+],
+"strigoi_stained_glass_pane": [
+"strigoi_stained_glass_pane"
+],
+"strigoi_standing_coffin": [
+"coffin/strigoi_standing_coffin"
+],
+"strigoi_weathervane": [
+"strigoi_weathervane"
+],
+"sun_lectern": [
+"sun_lectern"
+],
+"sun_tile_slab": [
+"sun_tile_slab"
+],
+"sun_tile_stairs": [
+"sun_tile_stairs"
+],
+"sun_tile_wall": [
+"sun_tile_wall"
+],
+"sun_tiles": [
+"sun_tiles"
+],
+"sunburst_pin": [
+"sunburst_pin"
+],
+"sunlance": [
+"sunlance"
+],
+"sunstone": [
+"smelting/sunstone_from_blasting_deepslate_sunstone_ore",
+"smelting/sunstone_from_blasting_sunstone_ore",
+"smelting/sunstone_from_smelting_deepslate_sunstone_ore",
+"smelting/sunstone_from_smelting_sunstone_ore",
+"sunstone_from_sunstone_block"
+],
+"sunstone_block": [
+"sunstone_block"
+],
+"thorn_blood_fountain": [
+"salon/thorn_blood_fountain"
+],
+"thorn_bookcase": [
+"salon/thorn_bookcase"
+],
+"thorn_carpet": [
+"salon/thorn_carpet"
+],
+"thorn_fountain": [
+"salon/thorn_fountain"
+],
+"thorn_greenhouse_case": [
+"salon/thorn_greenhouse_case"
+],
+"thorn_hanging_sign": [
+"salon/thorn_hanging_sign"
+],
+"thorn_library_wall": [
+"salon/thorn_library_wall"
+],
+"thorn_market_stall": [
+"salon/thorn_market_stall"
+],
+"thorn_reading_lectern": [
+"salon/thorn_reading_lectern"
+],
+"thorn_rose_planter": [
+"salon/thorn_rose_planter"
+],
+"thorn_rose_trellis": [
+"salon/thorn_rose_trellis"
+],
+"thorn_rug_center": [
+"salon/thorn_rug_center"
+],
+"thorn_rug_corner": [
+"salon/thorn_rug_corner"
+],
+"thorn_rug_edge": [
+"salon/thorn_rug_edge"
+],
+"thorn_street_lamp": [
+"salon/thorn_street_lamp"
+],
+"thornglow_bulb": [
+"thornglow_bulb"
+],
+"thornhide_banner": [
+"thornhide_banner"
+],
+"thornhide_blade": [
+"smithing/thornhide_blade"
+],
+"thornhide_boots": [
+"smithing/thornhide_boots"
+],
+"thornhide_brazier": [
+"thornhide_brazier"
+],
+"thornhide_brick_slab": [
+"thornhide_brick_slab"
+],
+"thornhide_brick_stairs": [
+"thornhide_brick_stairs"
+],
+"thornhide_bricks": [
+"thornhide_bricks"
+],
+"thornhide_chestplate": [
+"smithing/thornhide_chestplate"
+],
+"thornhide_crest": [
+"thornhide_crest"
+],
+"thornhide_eave_bracket": [
+"thornhide_eave_bracket"
+],
+"thornhide_eave_stairs": [
+"thornhide_eave_stairs"
+],
+"thornhide_finial": [
+"thornhide_finial"
+],
+"thornhide_grand_chandelier": [
+"chandeliers/thornhide_grand_chandelier"
+],
+"thornhide_gutter": [
+"thornhide_gutter"
+],
+"thornhide_helmet": [
+"smithing/thornhide_helmet"
+],
+"thornhide_inlay": [
+"thornhide_inlay"
+],
+"thornhide_lantern": [
+"thornhide_lantern"
+],
+"thornhide_leggings": [
+"smithing/thornhide_leggings"
+],
+"thornhide_pinnacle": [
+"thornhide_pinnacle"
+],
+"thornhide_ridge_cap": [
+"thornhide_ridge_cap"
+],
+"thornhide_ridge_end": [
+"thornhide_ridge_end"
+],
+"thornhide_ridge_half": [
+"thornhide_ridge_half"
+],
+"thornhide_shingle": [
+"thornhide_shingle"
+],
+"thornhide_shingle_slab": [
+"thornhide_shingle_slab"
+],
+"thornhide_shingle_stairs": [
+"thornhide_shingle_stairs"
+],
+"thornhide_stained_glass": [
+"thornhide_stained_glass"
+],
+"thornhide_stained_glass_pane": [
+"thornhide_stained_glass_pane"
+],
+"thornhide_weathervane": [
+"thornhide_weathervane"
+],
+"thornroot_staff": [
+"thornroot_staff"
+],
+"thornwood_button": [
+"survival/thornwood_button"
+],
+"thornwood_door": [
+"survival/thornwood_door"
+],
+"thornwood_fence": [
+"survival/thornwood_fence"
+],
+"thornwood_fence_gate": [
+"survival/thornwood_fence_gate"
+],
+"thornwood_planks": [
+"thornwood_planks"
+],
+"thornwood_pressure_plate": [
+"survival/thornwood_pressure_plate"
+],
+"thornwood_slab": [
+"thornwood_slab"
+],
+"thornwood_stairs": [
+"thornwood_stairs"
+],
+"thornwood_trapdoor": [
+"survival/thornwood_trapdoor"
+],
+"torture_rack": [
+"crypt/torture_rack"
+],
+"twin_kukris": [
+"twin_kukris"
+],
+"umbral_quartz_clasp": [
+"umbral_quartz_clasp"
+],
+"vampire_head_pike": [
+"gore/vampire_head_pike"
+],
+"vanity_mirror": [
+"vanity_mirror"
+],
+"veil_charm": [
+"veil_charm"
+],
+"veil_silver": [
+"smelting/veil_silver_from_blasting_veil_silver_ore",
+"smelting/veil_silver_from_smelting_veil_silver_ore"
+],
+"veil_silver_ring": [
+"veil_silver_ring"
+],
+"veilglass_lens": [
+"veilglass_lens"
+],
+"vein_charm": [
+"vein_charm"
+],
+"vein_crystal": [
+"vein_crystal"
+],
+"vein_crystal_block": [
+"vein_crystal_block"
+],
+"veinrock_brick_slab": [
+"veinrock_brick_slab"
+],
+"veinrock_brick_stairs": [
+"veinrock_brick_stairs"
+],
+"veinrock_brick_wall": [
+"survival/veinrock_brick_wall"
+],
+"veinrock_bricks": [
+"veinrock_bricks",
+"veinrock_bricks_from_hemolite"
+],
+"velvet_chair": [
+"velvet_chair"
+],
+"velvet_throne": [
+"velvet_throne"
+],
+"vermilion_band": [
+"vermilion_band"
+],
+"vermilion_block": [
+"vermilion_block"
+],
+"vermilion_ingot": [
+"vermilion_ingot",
+"vermilion_ingot_from_vermilion_block"
+],
+"vesper_aegis": [
+"armory/vesper_aegis"
+],
+"vesper_armchair": [
+"vesper_armchair"
+],
+"vesper_banner": [
+"vesper_banner"
+],
+"vesper_blade": [
+"smithing/vesper_blade"
+],
+"vesper_bookcase": [
+"salon/vesper_bookcase"
+],
+"vesper_boots": [
+"smithing/vesper_boots"
+],
+"vesper_brazier": [
+"vesper_brazier"
+],
+"vesper_brick_slab": [
+"vesper_brick_slab"
+],
+"vesper_brick_stairs": [
+"vesper_brick_stairs"
+],
+"vesper_bricks": [
+"vesper_bricks"
+],
+"vesper_canopy_bed": [
+"salon/vesper_canopy_bed"
+],
+"vesper_capital": [
+"vesper_capital"
+],
+"vesper_carpet": [
+"salon/vesper_carpet"
+],
+"vesper_chalice": [
+"vesper_chalice"
+],
+"vesper_chestplate": [
+"smithing/vesper_chestplate"
+],
+"vesper_coffin": [
+"coffin/vesper_coffin",
+"coffin/vesper_coffin_from_standing"
+],
+"vesper_corbel": [
+"vesper_corbel"
+],
+"vesper_crest": [
+"vesper_crest"
+],
+"vesper_cross_gravestone": [
+"salon/vesper_cross_gravestone"
+],
+"vesper_curtain": [
+"vesper_curtain"
+],
+"vesper_desk": [
+"vesper_desk"
+],
+"vesper_eave_bracket": [
+"vesper_eave_bracket"
+],
+"vesper_eave_stairs": [
+"vesper_eave_stairs"
+],
+"vesper_finial": [
+"vesper_finial"
+],
+"vesper_fireplace": [
+"salon/vesper_fireplace"
+],
+"vesper_gramophone": [
+"salon/vesper_gramophone"
+],
+"vesper_grand_chandelier": [
+"chandeliers/vesper_grand_chandelier"
+],
+"vesper_grandfather_clock": [
+"salon/vesper_grandfather_clock"
+],
+"vesper_gutter": [
+"vesper_gutter"
+],
+"vesper_hanging_sign": [
+"salon/vesper_hanging_sign"
+],
+"vesper_harpsichord": [
+"salon/vesper_harpsichord"
+],
+"vesper_helmet": [
+"smithing/vesper_helmet"
+],
+"vesper_hutch": [
+"vesper_hutch"
+],
+"vesper_inlay": [
+"vesper_inlay"
+],
+"vesper_lantern": [
+"vesper_lantern"
+],
+"vesper_leggings": [
+"smithing/vesper_leggings"
+],
+"vesper_library_ladder": [
+"salon/vesper_library_ladder"
+],
+"vesper_library_wall": [
+"salon/vesper_library_wall"
+],
+"vesper_market_stall": [
+"salon/vesper_market_stall"
+],
+"vesper_moon": [
+"vesper_moon"
+],
+"vesper_notice_board": [
+"salon/vesper_notice_board"
+],
+"vesper_pendant": [
+"vesper_pendant"
+],
+"vesper_pew_left": [
+"vesper_pew_left"
+],
+"vesper_pew_middle": [
+"vesper_pew_middle"
+],
+"vesper_pew_right": [
+"vesper_pew_right"
+],
+"vesper_pillar": [
+"vesper_pillar"
+],
+"vesper_pinnacle": [
+"vesper_pinnacle"
+],
+"vesper_plinth": [
+"vesper_plinth"
+],
+"vesper_reading_lectern": [
+"salon/vesper_reading_lectern"
+],
+"vesper_ridge_cap": [
+"vesper_ridge_cap"
+],
+"vesper_ridge_end": [
+"vesper_ridge_end"
+],
+"vesper_ridge_half": [
+"vesper_ridge_half"
+],
+"vesper_roof_cross": [
+"vesper_roof_cross"
+],
+"vesper_rug_center": [
+"salon/vesper_rug_center"
+],
+"vesper_rug_corner": [
+"salon/vesper_rug_corner"
+],
+"vesper_rug_edge": [
+"salon/vesper_rug_edge"
+],
+"vesper_runner": [
+"vesper_runner"
+],
+"vesper_sconce": [
+"vesper_sconce"
+],
+"vesper_screen": [
+"vesper_screen"
+],
+"vesper_settle": [
+"vesper_settle"
+],
+"vesper_shingle": [
+"vesper_shingle"
+],
+"vesper_shingle_slab": [
+"vesper_shingle_slab"
+],
+"vesper_shingle_stairs": [
+"vesper_shingle_stairs"
+],
+"vesper_stained_glass": [
+"vesper_stained_glass"
+],
+"vesper_stained_glass_pane": [
+"vesper_stained_glass_pane"
+],
+"vesper_standing_coffin": [
+"coffin/vesper_standing_coffin"
+],
+"vesper_standing_mirror": [
+"salon/vesper_standing_mirror"
+],
+"vesper_street_lamp": [
+"salon/vesper_street_lamp"
+],
+"vesper_tea_table": [
+"salon/vesper_tea_table"
+],
+"vesper_tent_pole": [
+"vesper_tent_pole"
+],
+"vesper_tent_ridge": [
+"vesper_tent_ridge"
+],
+"vesper_tent_roof": [
+"vesper_tent_roof"
+],
+"vesper_torch": [
+"vesper_torch"
+],
+"vesper_tracery": [
+"vesper_tracery"
+],
+"vesper_trunk": [
+"vesper_trunk"
+],
+"vesper_upright_piano": [
+"salon/vesper_upright_piano"
+],
+"vesper_valance": [
+"vesper_valance"
+],
+"vesper_votives": [
+"vesper_votives"
+],
+"vesper_wardrobe": [
+"salon/vesper_wardrobe"
+],
+"vesper_wares": [
+"vesper_wares"
+],
+"vesper_weathervane": [
+"vesper_weathervane"
+],
+"vesper_weeping_statue": [
+"salon/vesper_weeping_statue"
+],
+"vesper_well": [
+"salon/vesper_well"
+],
+"void_crystal": [
+"void_crystal"
+],
+"void_crystal_block": [
+"void_crystal_block"
+],
+"wailing_ice": [
+"wailing_ice"
+],
+"wall_crucifix": [
+"wall_crucifix"
+],
+"warding_lantern": [
+"warding_lantern"
+],
+"weapon_rack": [
+"weapon_rack"
+],
+"werewolf_head_pike": [
+"gore/werewolf_head_pike"
+],
+"wine_rack": [
+"wine_rack"
+],
+"wither_rose_pin": [
+"wither_rose_pin"
+],
+"wolf_skull_trophy": [
+"wolf_skull_trophy"
+],
+"wolfhide_buckler": [
+"armory/wolfhide_buckler"
+],
+"wolfking_torc": [
+"wolfking_torc"
+],
+"wolfsbane_sachet": [
+"wolfsbane_sachet"
+],
+"yew_longbow": [
+"armory/yew_longbow"
+],
+"zealots_seal": [
+"zealots_seal"
+]
+}

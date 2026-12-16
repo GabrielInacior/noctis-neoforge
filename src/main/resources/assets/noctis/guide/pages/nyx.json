@@ -1,0 +1,47 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 8
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_nyx",
+   "w": 320,
+   "h": 180,
+   "cap": "Nyx opening a Void Rift."
+  },
+  {
+   "t": "p",
+   "text": "Called by the Rite of the Void in the End (an Eye of Ender, two Chorus Fruit and Ichor). She flies, shields herself and calls a Hollow Choir."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Void Rift**: break away before it closes.",
+    "At 66 and 33 percent she raises the ward: kill the choir to break it, or wait thirty seconds.",
+    "Dives, drains and, in phase three, bombs."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "The Void Eye, four Ectoplasm, two Eclipse Shards, two Blank Runes, an Exalted Template, a 45 percent chance of Exalted gear and a chance of the Ghostlight Locket or the Blood Moon Pendant."
+  },
+  {
+   "t": "rites",
+   "filter": "void"
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "nyx"
+    }
+   ]
+  }
+ ]
+}

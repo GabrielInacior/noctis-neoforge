@@ -1,0 +1,118 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Getting started"
+  },
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "How do I open this Guide?",
+     "Press `H`, use /noctis guide, or use any Codex or the Noctis Atlas in your hand."
+    ],
+    [
+     "What do I do first?",
+     "Follow the checklist in [[progress_overview|Progress]]; it shows the next step."
+    ],
+    [
+     "I have no pact.",
+     "Craft a relic and use it: see [[first_relic|your first relic]]."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Web and arts"
+  },
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "I cannot take a Web node.",
+     "It must be linked to your web, you need a point to spend, and the Blood Level it asks for. See [[web_nodes|Nodes]]."
+    ],
+    [
+     "My respec does not work.",
+     "Wait for the form and respec cooldowns, and do not be transformed. See [[web_respec|Respec]]."
+    ],
+    [
+     "An art will not cast.",
+     "Check the cost, the cooldown and the line of sight. [[art_casting|Casting]] lists the rules."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rites and bosses"
+  },
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "The altar does nothing.",
+     "Check the offerings, the candles within 3 blocks and three clear blocks above, and that the game is not in peaceful mode. See [[rites_overview|Rites]]."
+    ],
+    [
+     "I cannot reach Gehena.",
+     "See [[crimson_gate|the Crimson Gate]]: it needs Blood Level 55, a frame of Profane Obsidian and the attuned key."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Society"
+  },
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "A noble will not talk to me.",
+     "Their grudge against you reached rung 1. Sneak while talking to skip the refusal. See [[grudge_ladder|the ladder]]."
+    ],
+    [
+     "Hunters are chasing me.",
+     "See [[veil_exposure|Exposure]] and [[bounties|bounties]]."
+    ],
+    [
+     "How do I make peace?",
+     "[[making_peace|Making peace]] explains what the game does and does not do today."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The world"
+  },
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "There are no structures near me.",
+     "Spacing may be set high in the config, or the chunks were made before the mod. See [[commands_config|Configuration]]."
+    ],
+    [
+     "Can I play without the pact menus?",
+     "Yes: see [[commands_config|Commands]]."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "This Guide"
+  },
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where are my bookmarks kept?",
+     "On your computer, in config/noctis-guide.json. They are not part of the world."
+    ],
+    [
+     "The pictures are placeholders.",
+     "Some prints are still to be captured; those pages show a framed card meanwhile."
+    ]
+   ]
+  }
+ ]
+}

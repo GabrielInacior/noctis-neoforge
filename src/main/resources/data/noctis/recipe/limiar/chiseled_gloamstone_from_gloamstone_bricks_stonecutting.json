@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "noctis:gloamstone_bricks",
+  "result": {
+    "id": "noctis:chiseled_gloamstone",
+    "count": 1
+  }
+}

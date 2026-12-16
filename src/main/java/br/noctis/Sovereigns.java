@@ -36,6 +36,9 @@ final class Sovereigns {
     return entity instanceof Raider ? entity.getPersistentData().getIntOr("noctisBoss", 0) : 0;
   }
 
+  /** Damage multiplier of the slam: the Threshold's Sovereigns (level 28) and the kings of Gehena (level 70). */
+  static final float THRESHOLD_SLAM = 2.2f, KING_SLAM = 2.6f;
+
   static Raider summon(ServerPlayer p, BlockPos pos, int f) {
     var l = p.level();
     boolean ancient = l.dimension() == Gehena.KEY;
@@ -64,7 +67,7 @@ final class Sovereigns {
         Component.literal(Clans.COLORS[f] + (ancient ? Gehena.KINGS[f - 1] : TITLES[f])));
     // The Threshold's Sovereigns are the wall before Stage III (level 28); the kings of Gehena wait at level 70.
     // Health beyond the 1024 game limit is virtual: incoming damage shrinks by the same ratio.
-    int virtual = ancient ? 2600 + f * 300 : 700 + f * 120;
+    int virtual = ancient ? 2600 + f * 200 : 700 + f * 120;
     m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.min(1024, virtual));
     m.getPersistentData().putInt("virtualHp", virtual);
     m.setHealth(m.getMaxHealth());
@@ -191,7 +194,9 @@ final class Sovereigns {
             || !p.isAlive()
             || p.distanceToSqr(cx, cy, cz) > radius * radius
             || !m.hasLineOfSight(p)) continue;
-        if (p.hurtServer(l, p.damageSources().mobAttack(m), (hp < .25 ? 9 : 6) * (m.getPersistentData().getIntOr("ancient", 0) == 1 ? 5f : 2.2f))) {
+        // The slam is magic: armour above twenty points would shave it to nothing, and it is the telegraphed part of the fight.
+        float slam = (hp < .25 ? 9 : 6) * (ancient ? KING_SLAM : THRESHOLD_SLAM);
+        if (p.hurtServer(l, p.damageSources().indirectMagic(m, m), Math.min(slam, p.getMaxHealth() * Dread.HIT_CAP))) {
           if (f == 1) {
             gain(p, -10);
             m.heal(6);

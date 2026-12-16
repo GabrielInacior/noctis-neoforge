@@ -264,7 +264,7 @@ def plans():
     add('witchfinder_spire', style='dawn', coffin='pine', ground=['prison','armoury'], upper=['study','library','study'], under=['prison','store'])
     add('nightblade_hideout', style='dawn', coffin='pine', ground=['store','armoury'], upper=['dormitory','study'], under=['store'])
     add('arcanum_observatory', style='dawn', coffin='pine', ground=['library','study'], upper=['observatory','library'], under=[])
-    add('ember_bastion', style='dawn', coffin='pine', ground=['watch','forge'], upper=['watch'], under=[])
+    # ember_bastion: its rooms are authored (tools/ember_bastion_build.py, tools/single_zones.py); no generic redress
     # ---- werewolves (Frostfang, Bloodmaw, Moonhowl, Thornhide)
     add('frost_longhouse', style='frost', coffin='pine', ground=['den','kitchen'], upper=['den'], under=[])
     add('winter_lodge', style='frost', coffin='pine', ground=['den'], upper=['den'], under=[])
@@ -278,9 +278,10 @@ def plans():
     add('ivory_keep', style='pale', coffin='pine', ground=['hall','mortuary','library'], upper=['bedroom','library','study'], under=['mortuary'])
     add('cinder_palace', style='cinder', coffin='draugr', ground=['hall','armoury','forge'], upper=['bedroom','dormitory','hall'], under=['forge','store'], outdoor=LAMPS('cinder', 10))
     add('ashen_warren', style='ashen', coffin='pine', ground=['hall','kitchen','dormitory'], upper=['dormitory','hall'], under=['dormitory','kitchen'])
-    add('penitent_monastery', style='penitent', coffin='pine', ground=['chapel','study','kitchen'], upper=['dormitory','study'], under=['crypt','store'], outdoor=LAMPS('penitent', 8))
+    # penitent_monastery: rooms come from monastery_build.py (the redress plan furnished the old sealed boxes)
+    # add('penitent_monastery', style='penitent', coffin='pine', ground=['chapel','study','kitchen'], upper=['dormitory','study'], under=['crypt','store'], outdoor=LAMPS('penitent', 8))
     add('sunken_cathedral', style='vesper', coffin='vesper', ground=['chapel','crypt'], upper=['chapel'], under=['crypt'])
-    add('seraph_gate', style='dawn', coffin='pine', ground=['chapel','library','hall'], upper=['library','study'], under=[])
+    # seraph_gate: its gatehouse rooms are authored (tools/seraph_gatehouse.py, tools/single_zones.py); no generic redress
     add('void_observatory', style='pale', coffin='pine', ground=['observatory','study'], upper=['study'], under=[])
     # ---- the wards of the three big houses: one template per function
     KIND = dict(archive=['library', 'study'], bazaar=['store', 'hall'], belfry=['shrine', 'watch'], cloister=['chapel', 'study', 'dormitory'], distillery=['alchemy', 'store', 'kitchen'],

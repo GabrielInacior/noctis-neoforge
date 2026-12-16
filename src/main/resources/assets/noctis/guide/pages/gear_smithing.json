@@ -1,0 +1,50 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Put the template in the first slot, the piece you own in the second and the material in the third. The result keeps everything on the old piece and gains the next tier's stats and sockets."
+  },
+  {
+   "t": "h",
+   "text": "Materials"
+  },
+  {
+   "t": "recipe",
+   "result": "vermilion_ingot",
+   "max": 1
+  },
+  {
+   "t": "p",
+   "text": "Vermilion Ingot: four cinnabar and a gold ingot."
+  },
+  {
+   "t": "recipe",
+   "result": "gehenite_ingot",
+   "max": 1
+  },
+  {
+   "t": "p",
+   "text": "Gehenite Ingot: smelt Raw Gehenite from Gehena's abyssal slate."
+  },
+  {
+   "t": "p",
+   "text": "The Primordial Core drops rarely from the Hollow Seraph and is sold by some Gehena traders once you are strong enough."
+  },
+  {
+   "t": "h",
+   "text": "A full set costs five of each"
+  },
+  {
+   "t": "p",
+   "text": "A full set with its blade needs five templates and five materials per step. Templates duplicate the way netherite templates do, so only the first one is a hard find."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "anvil"
+    }
+   ]
+  }
+ ]
+}

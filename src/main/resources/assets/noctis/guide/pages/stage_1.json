@@ -1,0 +1,35 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where",
+     "Overworld, Threshold, Hall of Oaths"
+    ],
+    [
+     "Gear",
+     "Initiate (Blood Level 1)"
+    ],
+    [
+     "Gate",
+     "None: the first relic and the first night"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Goals"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Bind a pact, swear an oath and learn the controls: [[first_night|Your first night]].",
+    "Mine Bloodstone, Moonsteel or Sunstone, and smelt Silver: [[ores_overworld|Overworld ores]].",
+    "Craft Initiate gear (an iron piece, your pact mineral and a bloodline reagent). Details in [[gear_ladder|the gear ladder]].",
+    "Hunt for Blood Vials (20% per monster kill) and bring a Blood Press online: [[estate|The Estate]].",
+    "At Blood Level 2 take a Seal ([[seals|Seals]]) and craft the [[threshold_mirror|Threshold Mirror]]."
+   ]
+  }
+ ]
+}

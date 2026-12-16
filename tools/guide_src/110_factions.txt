@@ -1,0 +1,382 @@
+@page factions_overview | cat=factions | icon=medalha | see=standing,npc_roles,grudge_ladder
+title: Factions and Society ¦ Facções e sociedade
+summary: Nine factions in three blocs, with people who work, trade, remember and hold grudges. ¦ Nove facções em três blocos, com gente que trabalha, negocia, lembra e guarda rancor.
+Noctis fills the world with people. Nine factions live in settlements you can visit: they sell goods, give contracts, post guards and react to what you do. ¦ Noctis enche o mundo de gente. Nove facções vivem em assentamentos que você pode visitar: vendem produtos, dão contratos, posicionam guardas e reagem ao que você faz.
+T| Bloc ¦ Bloco | Faction ¦ Facção | Body ¦ Corpo | Patron bloodline ¦ Linhagem patrona
+R| Night Courts ¦ Cortes da Noite | [[faction_vesper|House Vesper]] ¦ [[faction_vesper|Casa Vesper]] | Vampire ¦ Vampiro | Casa Vesper
+R| Night Courts ¦ Cortes da Noite | [[faction_thorns|Court of Thorns]] ¦ [[faction_thorns|Corte dos Espinhos]] | Vampire ¦ Vampiro | Sabá Lilin
+R| Night Courts ¦ Cortes da Noite | [[faction_pale|Pale Dynasty]] ¦ [[faction_pale|Dinastia Pálida]] | Vampire ¦ Vampiro | Ninhada Strigoi
+R| Night Courts ¦ Cortes da Noite | [[faction_cinder|Cinder Pact]] ¦ [[faction_cinder|Pacto de Cinzas]] | Vampire ¦ Vampiro | Hoste Draugr
+R| Moon Packs ¦ Matilhas da Lua | [[faction_frostfang|Frostfang]] ¦ [[faction_frostfang|Frostfang]] | Werewolf ¦ Lobisomem | Frostfang
+R| Moon Packs ¦ Matilhas da Lua | [[faction_ashen|Ashen Pack]] ¦ [[faction_ashen|Matilha Cinzenta]] | Werewolf ¦ Lobisomem | Devastadores Bloodmaw
+R| Moon Packs ¦ Matilhas da Lua | [[faction_bjorn|Bjornheim Hold]] ¦ [[faction_bjorn|Forte de Bjornheim]] | Werewolf ¦ Lobisomem | Fortaleza de Bjornheim
+R| Hunter Federation ¦ Federação de Caçadores | [[faction_dawn|Dawn Order]] ¦ [[faction_dawn|Ordem da Aurora]] | Hunter ¦ Caçador | Ordem da Aurora
+R| Hunter Federation ¦ Federação de Caçadores | [[faction_penitent|Penitent Order]] ¦ [[faction_penitent|Ordem Penitente]] | Hunter ¦ Caçador | Arcanum
+# Where to start ¦ Por onde começar
+- Your [[standing|standing]] with each faction decides whether it trades with you. ¦ Sua [[standing|reputação]] com cada facção decide se ela negocia com você.
+- Every settlement has [[npc_roles|residents with jobs]], who follow a [[npc_schedules|daily routine]]. ¦ Todo assentamento tem [[npc_roles|moradores com ofícios]], que seguem uma [[npc_schedules|rotina diária]].
+- Merchants [[npc_trading|sell wares]] and nobles hand out [[npc_contracts|contracts]]. ¦ Mercadores [[npc_trading|vendem produtos]] e nobres distribuem [[npc_contracts|contratos]].
+- Crimes build a [[grudge_ladder|grudge]] that rises through seven rungs, ends in [[bounties|bounty hunters]] and cools only with time: [[making_peace|Making peace]]. ¦ Crimes criam um [[grudge_ladder|rancor]] que sobe por sete degraus, termina em [[bounties|caçadores de recompensas]] e só esfria com o tempo: [[making_peace|Fazendo as pazes]].
+- The factions have their own [[faction_relations|relations with each other]]. ¦ As facções têm suas próprias [[faction_relations|relações entre si]].
+img: townsfolk | The people of the factions. ¦ O povo das facções.
+!tip All of this runs while `worldBrain` is true in the config. Set it to false to turn the living-world simulation off. ¦ Tudo isso funciona enquanto `worldBrain` for true na configuração. Defina como false para desligar a simulação do mundo vivo.
+
+@page standing | cat=factions | icon=sanguine_signet | see=factions_overview,npc_trading,grudge_ladder
+title: Standing ¦ Reputação
+summary: How a faction rates you from -100 to 100, and what each level opens. ¦ Como uma facção avalia você de -100 a 100, e o que cada nível abre.
+Each faction has a **patron bloodline**, and your standing with the faction is your standing with that bloodline. It is the sum of three parts: ¦ Cada facção tem uma **linhagem patrona**, e sua reputação com a facção é sua reputação com essa linhagem. É a soma de três partes:
+- your reputation with the clan of that pact, ¦ sua reputação com o clã daquele pacto,
+- the deeds you did for that bloodline, and ¦ os feitos que você fez por aquela linhagem, e
+- 10 more if you swore that bloodline's oath. ¦ mais 10 se você jurou o juramento daquela linhagem.
+Standing is limited to -100 and 100. You start with +40 with your own clan and -20 with its rivals. ¦ A reputação é limitada a -100 e 100. Você começa com +40 com seu próprio clã e -20 com os rivais.
+T| Standing ¦ Reputação | What happens ¦ O que acontece
+R| Below 0 ¦ Abaixo de 0 | The faction turns away from you: no trade ¦ A facção se afasta de você: nenhuma troca
+R| 0 and up ¦ 0 em diante | Tier 1 wares ¦ Mercadorias do nível 1
+R| 25 and up ¦ 25 em diante | Tier 2 wares; allied Hexweavers (clan casters) can heal and restore energy ¦ Mercadorias do nível 2; Tecelões de Maldições aliados podem curar e restaurar energia
+R| 50 and up ¦ 50 em diante | Tier 3 wares ¦ Mercadorias do nível 3
+R| 75 and up ¦ 75 em diante | Tier 4 wares, the best gear ¦ Mercadorias do nível 4, o melhor equipamento
+# How standing changes ¦ Como a reputação muda
+- Fulfilling a contract pays standing: 8 plus 3 for each rank of the noble. ¦ Cumprir um contrato paga reputação: 8 mais 3 por posto do nobre.
+- Offering Ichor at a Pact Altar with a clan mineral in your offhand gives +15 with that clan. ¦ Oferecer Ícor em um Altar do Pacto com um mineral do clã na mão secundária dá +15 com esse clã.
+- Killing a guard changes that clan by -15 and the others by +4. Killing a resident costs -32 with its patron bloodline. ¦ Matar um guarda muda esse clã em -15 e os outros em +4. Matar um morador custa -32 com a linhagem patrona.
+- Killing creatures that match a bloodline's style earns it +2, once every 10 seconds. ¦ Matar criaturas que combinam com o estilo de uma linhagem rende +2 a ela, uma vez a cada 10 segundos.
+- Crimes raise a separate [[grudge_ladder|grudge]]. ¦ Crimes aumentam um [[grudge_ladder|rancor]] separado.
+- Esteem of a settlement moves with your trades, contracts and crimes. A friendly esteem gives a discount. ¦ A estima de um assentamento muda com suas trocas, contratos e crimes. Uma estima amiga dá desconto.
+
+@page npc_roles | cat=factions | icon=sanguine_signet | see=factions_overview,npc_trading
+title: Residents: Roles and Ranks ¦ Moradores: ofícios e postos
+summary: Merchant, smith, alchemist, scholar and noble: who each one is and what each one sells. ¦ Mercador, ferreiro, alquimista, erudito e nobre: quem é cada um e o que vende.
+Every resident has a faction, a role and a rank from 1 to 5. The role decides what they sell; the title depends on the pact. ¦ Todo morador tem uma facção, um ofício e um posto de 1 a 5. O ofício decide o que ele vende; o título depende do pacto.
+T| Role ¦ Ofício | Vampires ¦ Vampiros | Werewolves ¦ Lobisomens | Hunters ¦ Caçadores | Bjornheim
+R| Merchant ¦ Mercador | Blood Merchant ¦ Mercador de Sangue | Trader ¦ Comerciante | Quartermaster ¦ Intendente | Trader ¦ Comerciante
+R| Smith ¦ Ferreiro | Bladewright ¦ Mestre de Lâminas | Bonesmith ¦ Ferreiro de Ossos | Armorer ¦ Armeiro | Axewright ¦ Mestre de Machados
+R| Alchemist ¦ Alquimista | Hemomancer ¦ Hemomante | Herbalist ¦ Herbalista | Apothecary ¦ Boticário | Mead-brewer ¦ Fabricante de Hidromel
+R| Scholar ¦ Erudito | Archivist ¦ Arquivista | Seer ¦ Vidente | Chronicler ¦ Cronista | Skald ¦ Escaldo
+R| Noble ¦ Nobre | Noble ¦ Nobre | Packlord ¦ Senhor da Matilha | Captain ¦ Capitão | Jarl
+T| Rank ¦ Posto | Vampires ¦ Vampiros | Werewolves ¦ Lobisomens | Hunters ¦ Caçadores | Bjornheim
+R| 1 | Thrall ¦ Servo | Pup ¦ Filhote | Novice ¦ Novato | Thrall ¦ Servo
+R| 2 | Sworn ¦ Juramentado | Hunter ¦ Caçador | Warden ¦ Guardião | Karl
+R| 3 | Courtier ¦ Cortesão | Fang ¦ Presa | Knight ¦ Cavaleiro | Housecarl ¦ Huscarl
+R| 4 | Lord ¦ Senhor | Alpha ¦ Alfa | Commander ¦ Comandante | Jarl
+R| 5 | Elder ¦ Ancião | Elder ¦ Ancião | Grandmaster ¦ Grão-Mestre | High Jarl ¦ Alto Jarl
+- Talk to a **noble** for a contract; sneak and talk to see their wares. ¦ Fale com um **nobre** para um contrato; agache e fale para ver as mercadorias dele.
+- A resident who is frightened, resting or angry will not trade. ¦ Um morador assustado, descansando ou zangado não negocia.
+- Nobles are rank 4 by default; the others are rank 1 to 3. ¦ Nobres são posto 4 por padrão; os demais são posto 1 a 3.
+
+@page npc_trading | cat=factions | icon=emerald | see=standing,npc_roles
+title: Trading ¦ Troca
+summary: What each role sells at each standing tier, in emeralds. ¦ O que cada ofício vende em cada nível de reputação, em esmeraldas.
+Every wares tier opens at a standing: tier 1 at 0, tier 2 at 25, tier 3 at 50, tier 4 at 75. A ware also waits for the Blood Level of its gear, and rungs of the [[grudge_ladder|grudge ladder]] raise prices by 25 or 40 percent. ¦ Cada nível de mercadorias abre numa reputação: nível 1 em 0, nível 2 em 25, nível 3 em 50, nível 4 em 75. Uma mercadoria também espera o Nível de Sangue do seu equipamento, e os degraus da [[grudge_ladder|escada de rancor]] elevam os preços em 25 ou 40 por cento.
+# Merchant ¦ Mercador
+T| Tier ¦ Nível | Sells ¦ Vende | For ¦ Por
+R| 1 | 2 Blood Vials ¦ 2 Frascos de Sangue | 1 emerald ¦ 1 esmeralda
+R| 1 | 1 emerald ¦ 1 esmeralda | 4 of your pact mineral ¦ 4 do mineral do seu pacto
+R| 1 | 3 seeds of your tradition (nightshade, wolfsbane or garlic) ¦ 3 sementes da sua tradição (beladona, acônito ou alho) | 2 emeralds ¦ 2 esmeraldas
+R| 2 | 2 Ichor ¦ 2 Ícor | 3 emeralds ¦ 3 esmeraldas
+R| 2 | 2 house gems ¦ 2 gemas da casa | 6 emeralds ¦ 6 esmeraldas
+R| 3 | Gehenite Ingot (from Blood Level 55) ¦ Lingote de Gehenita (a partir do Nível de Sangue 55) | 12 emeralds ¦ 12 esmeraldas
+R| 4 | Primordial Core (from Blood Level 70) ¦ Núcleo Primordial (a partir do Nível de Sangue 70) | 24 emeralds and an Eclipse Shard ¦ 24 esmeraldas e um Fragmento do Eclipse
+# Smith ¦ Ferreiro
+T| Tier ¦ Nível | Sells ¦ Vende | For ¦ Por
+R| 1 | Initiate blade ¦ Lâmina Iniciada | 4 emeralds and 2 pact mineral ¦ 4 esmeraldas e 2 do mineral do pacto
+R| 1 | Blank Runes (hunters: 16 Silver Shot) ¦ Runas em Branco (caçadores: 16 Balas de Prata) | 3 emeralds ¦ 3 esmeraldas
+R| 2 | Standard chestplate ¦ Peitoral padrão | 10 emeralds and 4 pact mineral ¦ 10 esmeraldas e 4 do mineral do pacto
+R| 2 | Sanguine Scythe, Bone Recurve or Pepperbox Revolver ¦ Gadanha Sanguínea, Arco Recurvo de Osso ou Revólver Pepperbox | 8 emeralds ¦ 8 esmeraldas
+R| 3 | Gehenite Reaper, Warbow or Ember Pistol ¦ Ceifador, Arco de Guerra ou Pistola de Brasa de Gehenita | 20 emeralds and 2 Gehenite Ingots ¦ 20 esmeraldas e 2 Lingotes de Gehenita
+R| 4 | Scythe of the Last Night, Starfall Bow or Eclipse Handcannon ¦ Gadanha da Última Noite, Arco da Estrela Cadente ou Canhão de Mão do Eclipse | 32 emeralds and a Primordial Core ¦ 32 esmeraldas e um Núcleo Primordial
+# Alchemist ¦ Alquimista
+Seeds of moonpetal and mandrake at tier 1, then four products of the tradition from tier 1 to 4 for 4, 7, 10 and 13 emeralds: vintages for vampires, draughts and salves for werewolves and oils and bombs for hunters. ¦ Sementes de pétala-da-lua e mandrágora no nível 1, depois quatro produtos da tradição do nível 1 ao 4 por 4, 7, 10 e 13 esmeraldas: vintages para vampiros, poções e unguentos para lobisomens e óleos e bombas para caçadores.
+# Scholar ¦ Erudito
+- Tier 1: a Codex of your pact for an emerald and a book, and Blank Runes. ¦ Nível 1: um Codex do seu pacto por uma esmeralda e um livro, e Runas em Branco.
+- Tier 2: the Oaths of the bloodlines of the pact (6 emeralds each) and the first runes. ¦ Nível 2: os Juramentos das linhagens do pacto (6 esmeraldas cada) e as primeiras runas.
+- Tier 4: the clan rune for 20 emeralds and 4 Ichor. ¦ Nível 4: a runa do clã por 20 esmeraldas e 4 Ícor.
+# Noble ¦ Nobre
+- Tier 2: the trophy of the clan (Vesper Heart, Fang Crown or Dawn Sigil) for 16 emeralds. ¦ Nível 2: o troféu do clã (Coração de Vesper, Coroa de Presas ou Sigilo da Aurora) por 16 esmeraldas.
+- Tier 3: an Elder Heart for 24 emeralds, from Blood Level 28. ¦ Nível 3: um Coração de Ancião por 24 esmeraldas, a partir do Nível de Sangue 28.
+- Tier 4: an Eternal blade for 40 emeralds and 2 Eclipse Shards. ¦ Nível 4: uma lâmina Eterna por 40 esmeraldas e 2 Fragmentos do Eclipse.
+!tip The scholar who sells the Codex is the cheapest way to get a guide book for a pact you did not choose. ¦ O erudito que vende o Codex é a forma mais barata de obter um livro-guia de um pacto que você não escolheu.
+
+@page npc_contracts | cat=factions | icon=paper | see=standing,npc_roles
+title: Contracts ¦ Contratos
+summary: Jobs from nobles: what they ask and what they pay. ¦ Serviços de nobres: o que pedem e o que pagam.
+A noble gives one contract at a time. Talk to any noble of the same faction to turn it in. ¦ Um nobre dá um contrato por vez. Fale com qualquer nobre da mesma facção para entregá-lo.
+T| Kind ¦ Tipo | What it asks ¦ O que pede
+R| Slay ¦ Abater | 6 to 11 creatures, plus 2 per rank, of a kind of the Overworld, or of Gehena when you are there ¦ 6 a 11 criaturas, mais 2 por posto, de um tipo do Mundo Superior, ou de Gehena quando você está lá
+R| Guards ¦ Guardas | 3 guards, plus 1 per rank, of a rival clan ¦ 3 guardas, mais 1 por posto, de um clã rival
+R| Bring ¦ Trazer | 4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts ¦ 4 a 9 itens, mais 1 por posto, como frascos de sangue, ícor, alho, acônito, presas ou peles
+R| Boss ¦ Chefe | Rank 4 and up: one of the three Trial bosses ¦ Posto 4 em diante: um dos três chefes de Provação
+The payment is standing (8 plus 3 for each rank), emeralds, Blood XP (at most a third of the level being climbed) and sometimes a Blank Rune, a Gehenite or an Eclipse Shard. ¦ O pagamento é reputação (8 mais 3 por posto), esmeraldas, XP de Sangue (no máximo um terço do nível que está sendo subido) e às vezes uma Runa em Branco, uma Gehenita ou um Fragmento do Eclipse.
+- Guard contracts make enemies: killing guards costs standing with their clan. ¦ Contratos de guardas criam inimigos: matar guardas custa reputação com o clã deles.
+- Nobles refuse contracts once the grudge reaches rung 1. Sneak while talking to skip the refusal and open the stall. ¦ Nobres recusam contratos quando o rancor chega ao degrau 1. Agache ao falar para pular a recusa e abrir a barraca.
+check: contract
+# The Bounty Board ¦ O Quadro de Recompensas
+recipe: bounty_board
+A separate system for hunters: use the board to be given a kind of monster to slay (8 zombies, 8 skeletons, 6 spiders, 4 creepers, 3 endermen, 2 witches, 4 phantoms or 6 drowned). Return it to the board when it is done to be paid 3 Blood XP, 40 Focus, 2 emeralds and an Ichor. Every third bounty adds a Blank Rune. ¦ Um sistema à parte para caçadores: use o quadro para receber um tipo de monstro a abater (8 zumbis, 8 esqueletos, 6 aranhas, 4 creepers, 3 endermans, 2 bruxas, 4 phantoms ou 6 afogados). Volte ao quadro quando terminar para receber 3 de XP de Sangue, 40 de Foco, 2 esmeraldas e um Ícor. A cada terceira recompensa, uma Runa em Branco.
+check: bounty
+
+@page npc_schedules | cat=factions | icon=clock | see=npc_roles,guards_alarms
+title: Daily Routines ¦ Rotinas diárias
+summary: When vampires sleep, wolves gather and hunters keep watch. ¦ Quando vampiros dormem, lobos se reúnem e caçadores vigiam.
+Residents live by the clock. Come to a settlement at the wrong hour and you will find it quiet or busy. ¦ Os moradores vivem pelo relógio. Chegue a um assentamento na hora errada e o encontrará quieto ou movimentado.
+T| Pact ¦ Pacto | Day ¦ Dia | Dusk and night ¦ Anoitecer e noite
+R| Vampires ¦ Vampiros | Nobles sleep behind shutters; servants work ¦ Nobres dormem atrás das janelas fechadas; servos trabalham | Nobles wake at dusk, half of them hold court from dusk to the middle of the night, then go home before dawn ¦ Nobres acordam ao anoitecer, metade deles realiza a corte do anoitecer até a metade da noite, depois voltam para casa antes do amanhecer
+R| Werewolves ¦ Lobisomens | They labour ¦ Trabalham | The pack gathers at its den from dusk; on a full-moon night there is a moot until dawn ¦ A matilha se reúne no covil ao anoitecer; numa noite de lua cheia há uma assembleia até o amanhecer
+R| Hunters ¦ Caçadores | They drill ¦ Treinam | Prayer at dusk, then two shifts of watch; the captain keeps watch all night; civilians bar their doors on full-moon nights ¦ Oração ao anoitecer, depois dois turnos de vigília; o capitão vigia a noite toda; civis trancam as portas em noites de lua cheia
+- In Gehena, where the sky never changes, a made-up night cycle runs. ¦ Em Gehena, onde o céu nunca muda, corre um ciclo de noite inventado.
+- Residents walk home to a bed (or a coffin for vampires) and shut the door behind them. ¦ Os moradores voltam para casa até uma cama (ou um caixão, para vampiros) e fecham a porta atrás de si.
+- Danger changes the plan: a vampire or hunter civilian runs to shelter, a wolf musters at the den and a captain goes to his post. ¦ O perigo muda o plano: um civil vampiro ou caçador corre para abrigo, um lobo se reúne no covil e um capitão vai para seu posto.
+- A resident also grows tired; weariness sends them to bed whatever the hour. ¦ Um morador também se cansa; o cansaço o manda para a cama a qualquer hora.
+
+@page guards_alarms | cat=factions | icon=warding_lantern | see=npc_schedules,grudge_ladder
+title: Guards and Alarms ¦ Guardas e alarmes
+summary: How a settlement defends itself and spreads word of danger. ¦ Como um assentamento se defende e espalha notícia de perigo.
+Each settlement has guards, who patrol around their post, challenge known troublemakers and answer alarms. ¦ Cada assentamento tem guardas, que patrulham ao redor de seu posto, desafiam encrenqueiros conhecidos e respondem a alarmes.
+T| Pact ¦ Pacto | Alarm ¦ Alarme | Speed ¦ Velocidade | Range ¦ Alcance | Lasts ¦ Dura
+R| Vampires ¦ Vampiros | Whisper (silent, with smoke) ¦ Sussurro (silencioso, com fumaça) | 4.0 blocks a tick ¦ 4,0 blocos por tick | 64 | 60 s
+R| Werewolves ¦ Lobisomens | Howl ¦ Uivo | 2.5 blocks a tick ¦ 2,5 blocos por tick | 96 | 75 s
+R| Hunters ¦ Caçadores | Bell ¦ Sino | 1.5 blocks a tick ¦ 1,5 bloco por tick | 96 | 90 s
+- The alarm is heard at full strength within 40 blocks and as unease beyond. Guards hear half again as far. ¦ O alarme é ouvido com força total em até 40 blocos e como inquietação além disso. Guardas ouvem uma vez e meia mais longe.
+- A howl is answered: every calm settlement of the same pact within 192 blocks raises a short alarm and sends its guards to the source. ¦ Um uivo é respondido: todo assentamento calmo do mesmo pacto em até 192 blocos levanta um alarme curto e envia seus guardas à origem.
+- A resident within 16 blocks with line of sight witnesses your deeds and remembers them; the guards remember too. ¦ Um morador a até 16 blocos com linha de visão testemunha seus feitos e os lembra; os guardas também lembram.
+- Guards strike shapeshifters on sight (hunters), charge intruders on the ground of a pack (werewolves) and watch for signs of the Masquerade (vampires). ¦ Guardas atacam metamorfos ao avistá-los (caçadores), investem contra intrusos nas terras de uma matilha (lobisomens) e vigiam sinais da Mascarada (vampiros).
+
+@page grudge_ladder | cat=factions | icon=thorn_diadem | see=crimes,bounties,making_peace
+title: The Grudge Ladder ¦ A escada de rancor
+summary: Seven rungs from prices to bounty hunters: how a faction escalates against you. ¦ Sete degraus, de preços a caçadores de recompensas: como uma facção escala contra você.
+Every faction keeps a **grudge** from 0 to 100 about you, apart from your standing. The grudge is built by [[crimes|crimes]] and climbs seven rungs: ¦ Toda facção guarda um **rancor** de 0 a 100 sobre você, à parte da sua reputação. O rancor é construído por [[crimes|crimes]] e sobe sete degraus:
+T| Rung ¦ Degrau | Grudge ¦ Rancor | What the faction does ¦ O que a facção faz
+R| 0 | below 10 | Nothing ¦ Nada
+R| 1 | 10 | Prices rise 25 percent; nobles stop giving contracts ¦ Os preços sobem 25 por cento; nobres param de dar contratos
+R| 2 | 25 | Guards challenge you in their own voice; prices rise 40 percent ¦ Guardas desafiam você à sua maneira; os preços sobem 40 por cento
+R| 3 | 40 | Merchants refuse you; guards in or near the settlement strike on sight; a letter arrives ¦ Mercadores recusam você; guardas dentro ou perto do assentamento atacam ao avistá-lo; chega uma carta
+R| 4 | 55 | Guards strike anywhere; a Wanted Notice is posted; [[bounties|bounty hunters]] are sent ¦ Guardas atacam em qualquer lugar; um Cartaz de Procurado é afixado; [[bounties|caçadores de recompensas]] são enviados
+R| 5 | 70 | As rung 4, with more hunters and shorter pauses between them ¦ Como o degrau 4, com mais caçadores e pausas mais curtas entre eles
+R| 6 | 85 | As rung 5, with the most parties at once ¦ Como o degrau 5, com o maior número de grupos ao mesmo tempo
+R| 7 | 100 | The highest rung: the shortest pauses of all ¦ O degrau mais alto: as menores pausas de todas
+Rung changes are announced once: a line at each rung, a warning when you are four points from the next and a relief when it falls. The letter at rung 3 is a Sealed Letter of the house, a Moot Summons of the pack or a Writ of the Order; it lists the causes. ¦ Mudanças de degrau são anunciadas uma vez: uma linha em cada degrau, um aviso quando você está a quatro pontos do próximo e um alívio quando cai. A carta do degrau 3 é uma Carta Lacrada da casa, uma Convocação da Assembleia da matilha ou um Mandado da Ordem; ela lista as causas.
+From rung 5 the faction stops sending hunters and starts planning a [[raids_overview|raid on your home]]. To end a grudge before that, see [[making_peace|making peace]]. ¦ A partir do degrau 5 a facção deixa de enviar caçadores e passa a planejar um [[raids_overview|ataque ao seu lar]]. Para encerrar um rancor antes disso, veja [[making_peace|fazendo as pazes]].
+
+@page crimes | cat=factions | icon=cursed_bone | see=grudge_ladder,veil_exposure
+title: Crimes ¦ Crimes
+summary: What raises a grudge, and by how much when seen or unseen. ¦ O que aumenta um rancor, e quanto quando visto ou não visto.
+A crime raises the grudge by more when a resident or guard sees it. The same kind within a minute merges into one entry. ¦ Um crime aumenta mais o rancor quando um morador ou guarda o vê. O mesmo tipo dentro de um minuto se funde em uma entrada.
+T| Crime ¦ Crime | Seen ¦ Visto | Unseen ¦ Não visto | Esteem ¦ Estima
+R| Assault ¦ Agressão | +3 | +1 | -2
+R| Murder ¦ Assassinato | +12 | +4 | -10
+R| Guard killed ¦ Guarda morto | +8 | +3 | -8
+R| Theft from a container ¦ Roubo de um recipiente | +4 | 0 | -3
+R| Feeding in public ¦ Alimentar-se em público | +10 | +3 | -6
+R| Beast shown ¦ Exibir a fera | +5 | 0 | -2
+R| Trespass (wolf ground) ¦ Invasão (terra de lobos) | +2 | 0 | -
+R| Aiding an enemy (a contract for a faction at war with it) ¦ Ajudar um inimigo (um contrato para uma facção em guerra com ela) | +3 | +3 | -
+- Murder, guard kills and assaults make the victim's enemies approve of you (+2 or +4 esteem). A witnessed murder makes its sworn allies resent you (+3). ¦ Assassinato, morte de guardas e agressões fazem os inimigos da vítima aprovar você (+2 ou +4 de estima). Um assassinato testemunhado faz seus aliados jurados se ressentirem (+3).
+- Theft counts any item taken from a container within 6 blocks of a settlement while the esteem is under 50 and someone sees you. ¦ Roubo conta qualquer item retirado de um recipiente a até 6 blocos de um assentamento enquanto a estima é menor que 50 e alguém vê você.
+- A vampire house takes a breach of the Masquerade twice as hard. ¦ Uma casa vampírica leva uma quebra da Mascarada duas vezes mais a sério.
+- Every contract you finish also adds +2 grudge with each faction that is at war with the contract giver. ¦ Todo contrato que você termina também soma +2 de rancor com cada facção em guerra com quem deu o contrato.
+- The grudge cools one point every minute, after ten quiet minutes. ¦ O rancor esfria um ponto por minuto, depois de dez minutos de calma.
+
+@page bounties | cat=factions | icon=silver_brand | see=grudge_ladder,making_peace
+title: Wanted Notices and Bounty Hunters ¦ Cartazes de Procurado e caçadores de recompensas
+summary: From rung 4 a faction hires killers: what comes for you and how to survive it. ¦ A partir do degrau 4 uma facção contrata assassinos: o que vem atrás de você e como sobreviver.
+From rung 4 a **Wanted Notice** is posted and **bounty hunters** come for you. The notice lists the causes and the reward: 20 silver plus 5 for each point of grudge above 54. ¦ A partir do degrau 4 um **Cartaz de Procurado** é afixado e **caçadores de recompensas** vêm atrás de você. O cartaz lista as causas e a recompensa: 20 de prata mais 5 por cada ponto de rancor acima de 54.
+T| Faction ¦ Facção | Hunters ¦ Caçadores | When ¦ Quando
+R| Vampire houses ¦ Casas vampíricas | One lone assassin ¦ Um assassino solitário | At night ¦ À noite
+R| Werewolf packs ¦ Matilhas de lobisomens | Two or three wolves ¦ Dois ou três lobos | At night ¦ À noite
+R| Hunter orders ¦ Ordens de caçadores | A pair of hunters ¦ Um par de caçadores | At any hour ¦ A qualquer hora
+- Hunters are sent only when a settlement of the faction is within 192 blocks of you, never in your first minute and never to a creative or peaceful player. ¦ Caçadores só são enviados quando um assentamento da facção está a até 192 blocos de você, nunca no seu primeiro minuto e nunca a um jogador criativo ou pacífico.
+- One party at a time at rung 4, up to two and three at the higher rungs. They give up after 7 minutes and a half. ¦ Um grupo por vez no degrau 4, até dois e três nos degraus mais altos. Eles desistem depois de 7 minutos e meio.
+- Hunters sent for a bounty are never counted as a crime when you kill them. ¦ Caçadores enviados por uma recompensa nunca contam como crime quando você os mata.
+
+@page making_peace | cat=factions | icon=rose_oath | see=peace_routes,grudge_ladder,standing
+title: Making Peace ¦ Fazendo as pazes
+summary: Every way a grudge can end, from waiting to a duel. ¦ Todas as formas de um rancor acabar, de esperar a um duelo.
+A grudge never has to run to the end. Four things cool one: ¦ Um rancor não precisa ir até o fim. Quatro coisas o esfriam:
+- Time: after ten quiet minutes the grudge cools one point a minute. ¦ Tempo: depois de dez minutos de calma o rancor esfria um ponto por minuto.
+- An emissary: from rung 3 to rung 5 the faction sends a messenger to the edge of its settlement. Speak to them for [[peace_routes|tribute, atonement, a truce or a champion duel]]. ¦ Um emissário: do degrau 3 ao 5 a facção envia um mensageiro à borda do seu assentamento. Fale com ele para [[peace_routes|tributo, expiação, trégua ou duelo de campeões]].
+- Winning a raid: a [[raid_phases|raid]] you beat can lower the grudge, depending on the pact. ¦ Vencer um ataque: um [[raid_phases|ataque]] derrotado pode baixar o rancor, conforme o pacto.
+- Leaving the area: bounty hunters are only sent when a settlement of the faction is near. ¦ Sair da área: caçadores de recompensas só são enviados quando um assentamento da facção está por perto.
+Contracts, trades and Ichor offerings raise your standing and esteem, but the grudge is separate. At rung 7 nobody will talk to you. ¦ Contratos, trocas e oferendas de Ícor aumentam sua reputação e estima, mas o rancor é separado. No degrau 7 ninguém fala com você.
+Not built yet: hostage swap, oath of blood and submission. ¦ Ainda não construídos: troca de reféns, juramento de sangue e submissão.
+!tip The cheapest peace is not to start a war: leave guards alone, do not feed in front of witnesses and never open chests in someone's house. ¦ A paz mais barata é não começar uma guerra: deixe os guardas em paz, não se alimente diante de testemunhas e nunca abra baús na casa de alguém.
+
+@page peace_routes | cat=factions | icon=rose_oath | see=making_peace,raids_overview
+title: Tribute, Atonement, Truce and Duel ¦ Tributo, expiação, trégua e duelo
+summary: The four terms an emissary offers, what each costs and what it does. ¦ Os quatro termos que um emissário oferece, o que cada um custa e o que faz.
+# Finding the emissary ¦ Encontrando o emissário
+While your grudge with a faction is between rung 3 and rung 5, an **Emissary** of that faction waits at the edge of its nearest settlement for a day. Guards do not strike you within sixteen blocks of them. Right-click the emissary to hear the terms; each line is a button. ¦ Enquanto seu rancor com uma facção está entre o degrau 3 e o 5, um **Emissário** dessa facção espera um dia na borda do assentamento mais próximo. Guardas não atacam você a menos de dezesseis blocos dele. Clique com o botão direito no emissário para ouvir os termos; cada linha é um botão.
+# The four terms ¦ Os quatro termos
+T| Term ¦ Termo | Cost ¦ Custo | Effect ¦ Efeito
+R| Tribute ¦ Tributo | 4 plus a quarter of the grudge in the pact's goods (blood vials, cooked beef or iron ingots); a quarter more for each purchase in a day ¦ 4 mais um quarto do rancor em bens do pacto (frascos de sangue, carne cozida ou barras de ferro); um quarto a mais por compra no dia | Grudge -20, esteem +5
+R| Atonement ¦ Expiação | Depends on your worst deed ¦ Depende do seu pior ato | Clears that cause, grudge -12 to -30, esteem +8
+R| Truce ¦ Trégua | One and a half times the tribute, plus one gem of the faction ¦ Uma vez e meia o tributo, mais uma gema da facção | Three days of peace, grudge -15
+R| Champion duel ¦ Duelo de campeões | A wager of 8 emeralds ¦ Uma aposta de 8 esmeraldas | Win: grudge -45, wager doubled
+# Atonement ¦ Expiação
+The faction picks the worst cause in your record. Theft and burned stores ask for **restitution**: bring the goods and speak to the emissary again. Killings ask for **blood**: a named champion of a rival faction waits glowing about eighty blocks away, and killing them settles the debt. Feeding in public or showing the beast asks for a **cleansing**: kill a number of monsters near the settlement. You have two days. ¦ A facção escolhe a pior causa do seu registro. Roubo e depósitos queimados pedem **restituição**: traga os bens e fale com o emissário de novo. Mortes pedem **sangue**: um campeão nomeado de uma facção rival espera brilhando a uns oitenta blocos, e matá-lo salda a dívida. Alimentar-se em público ou mostrar a fera pede uma **purificação**: mate uma quantidade de monstros perto do assentamento. Você tem dois dias.
+# The truce ¦ A trégua
+For three days guards stand down, no bounty hunters come and no raid is planned; a raid already planned is called off. **Break it** with any crime and the grudge jumps by 25, esteem falls by 25 and the whole faction hears of it. A truce is not sold at rung 6 or 7. ¦ Por três dias os guardas recuam, nenhum caçador de recompensas vem e nenhum ataque é planejado; um ataque já planejado é cancelado. **Quebrá-la** com qualquer crime faz o rancor subir 25, a estima cair 25 e a facção inteira saber. Não se vende trégua nos degraus 6 e 7.
+# The duel ¦ O duelo
+A named champion of the faction fights you inside a ring of fourteen blocks marked in light. Leave it for five seconds and you forfeit. Win and the old blood is washed away. Lose or flee and the champion grows in rank. If it runs out after three minutes nobody wins and the wager comes back. ¦ Um campeão nomeado da facção luta com você dentro de um anel de catorze blocos marcado com luz. Saia dele por cinco segundos e você desiste. Vença e o sangue antigo é lavado. Perca ou fuja e o campeão sobe de posto. Se acabar o tempo após três minutos, ninguém vence e a aposta volta.
+!warn At rung 7 (Extermination) the order has been given and nothing is sold. ¦ No degrau 7 (Extermínio) a ordem foi dada e nada é vendido.
+
+@page raids_overview | cat=factions | icon=silver_brand | see=raid_phases,raid_pacts,peace_routes
+title: Raids on Your Home ¦ Ataques ao seu lar
+summary: When a grudge reaches rung 5, a faction plans a staged raid on your hearth. ¦ Quando um rancor chega ao degrau 5, uma facção planeja um ataque em etapas ao seu lar.
+A faction with a grudge of 70 or more against you plans a **raid on your hearth**. A raid is not a mob that appears: it is a plan with scouts, a warning, a march and three waves, and you can disturb it at every step. ¦ Uma facção com rancor de 70 ou mais contra você planeja um **ataque ao seu lar**. Um ataque não é uma horda que aparece: é um plano com batedores, aviso, marcha e três ondas, e você pode perturbá-lo a cada passo.
+# What is your hearth ¦ O que é o seu lar
+The place you respawn (a bed, a coffin or an anchor), else the last Pact Altar you used, else you yourself. ¦ O lugar onde você renasce (uma cama, um caixão ou uma âncora), ou então o último Altar de Pacto que usou, ou então você mesmo.
+# When a raid is planned ¦ Quando um ataque é planejado
+- Your Blood Level is 18 or more. From level 10 you only get a warning that a faction has you in mind. ¦ Seu Nível de Sangue é 18 ou mais. A partir do 10 você só recebe um aviso de que uma facção pensa em você.
+- Your grudge with the faction is 70 or more. ¦ Seu rancor com a facção é 70 ou mais.
+- The faction has a settlement within 800 blocks and is not busy fighting a much bigger enemy next door. ¦ A facção tem um assentamento a até 800 blocos e não está ocupada com um inimigo muito maior vizinho.
+- You are not under a [[peace_routes|truce]], not in Creative and not on Peaceful. ¦ Você não está sob [[peace_routes|trégua]], nem em Criativo, nem em Pacífico.
+- Two days have passed since your last raid, three since one from the same faction. ¦ Passaram-se dois dias desde o último ataque, três desde um da mesma facção.
+The raid is stronger the higher the grudge and the higher your Blood Level. If you are far away, nothing spawns: the world settles the raid by the strength of your home and you read the report when you return. ¦ O ataque é mais forte quanto maior o rancor e o Nível de Sangue. Se você está longe, nada aparece: o mundo resolve o ataque pela força do seu lar e você lê o relatório ao voltar.
+# Reading the outcome ¦ Lendo o resultado
+T| Outcome ¦ Resultado | What happens ¦ O que acontece
+R| Repelled ¦ Repelido | The staging settlement loses garrison; you earn a gem and XP; the faction's enemies approve ¦ O assentamento perde guarnição; você ganha uma gema e XP; os inimigos da facção aprovam
+R| Home overrun ¦ Lar dominado | Fires stay burning, a few stacks are looted, a villager is taken captive and the faction may claim the ground ¦ Fogos continuam, algumas pilhas são saqueadas, um aldeão é levado e a facção pode reivindicar o terreno
+R| Withdrew at dawn ¦ Recuou ao amanhecer | Nothing is taken; the grudge rises a little ¦ Nada é levado; o rancor sobe um pouco
+R| Turned back / Called off ¦ Recuou / Cancelado | The column was destroyed on the road, or the grudge fell below rung 5 ¦ A coluna foi destruída na estrada, ou o rancor caiu abaixo do degrau 5
+Operators can provoke a raid with `/noctis world raids plan <faction>`; see [[raid_phases|the phases]]. ¦ Operadores podem provocar um ataque com `/noctis world raids plan <faction>`; veja [[raid_phases|as fases]].
+
+@page raid_phases | cat=factions | icon=cursed_bone | see=raids_overview,raid_pacts
+title: Scouts, Warning, March and Waves ¦ Batedores, aviso, marcha e ondas
+summary: The five phases of a raid and what you can do in each. ¦ As cinco fases de um ataque e o que você pode fazer em cada uma.
+# 1. Scouts ¦ 1. Batedores
+One to three spies watch your home for about half a day. They note your walls, towers, traps, moat and turrets. Kill a spy and the assault is delayed a quarter of a day and weaker; **capture** one (hit it down to a quarter of its health and it surrenders; right-click to question it) and the delay is more than a day, the raid forgets what it learned and you are told its plan. ¦ Um a três espiões vigiam seu lar por cerca de meio dia. Eles anotam muralhas, torres, armadilhas, fosso e torretas. Mate um espião e o assalto atrasa um quarto de dia e fica mais fraco; **capture** um (bata até um quarto da vida e ele se rende; clique com o botão direito para interrogá-lo) e o atraso passa de um dia, o ataque esquece o que aprendeu e você fica sabendo do plano.
+# 2. Warning ¦ 2. Aviso
+One to three days of omens in chat and on the action bar, with a far-off sound of the pact and a banner at the edge of your land. The last warning comes minutes before the march. ¦ Um a três dias de presságios no chat e na barra de ação, com um som distante do pacto e um estandarte na borda das suas terras. O último aviso vem minutos antes da marcha.
+# 3. March ¦ 3. Marcha
+A column leaves the staging settlement along a planned road. Near you it appears in the world and can be ambushed; a column destroyed on the road turns back. Far from you it is only numbers. ¦ Uma coluna sai do assentamento ao longo de uma estrada planejada. Perto de você ela aparece no mundo e pode ser emboscada; uma coluna destruída na estrada volta atrás. Longe de você são só números.
+# 4. Waves ¦ 4. Ondas
+Three waves, at the hour of the pact. The first carries the **commander**, the last the **champion**; both have names, traits and ranks. Roles: shield wall, archers, mystics, flankers, saboteurs, battering rams and healers. What the scouts saw changes the mix: walls and traps bring sappers and rams or climbers; a moat brings archers; turrets bring shields. Killing the commander shakes morale; below a quarter the raid routs. ¦ Três ondas, na hora do pacto. A primeira traz o **comandante**, a última o **campeão**; ambos têm nome, traço e posto. Papéis: muralha de escudos, arqueiros, místicos, flanqueadores, sabotadores, aríetes e curandeiros. O que os batedores viram muda a mistura: muralhas e armadilhas trazem sapadores e aríetes ou escaladores; um fosso traz arqueiros; torretas trazem escudos. Matar o comandante abala o moral; abaixo de um quarto o ataque se desfaz.
+# 5. Resolution ¦ 5. Resolução
+If raiders stand inside your home for a minute with nobody defending it, the home falls. If they cannot break it before morning (or dusk for the Order) they withdraw. See [[raids_overview|the outcomes]]. ¦ Se invasores ficam dentro do seu lar por um minuto sem ninguém defendendo, o lar cai. Se não o rompem antes da manhã (ou do entardecer para a Ordem), recuam. Veja [[raids_overview|os resultados]].
+!tip Walls, traps and a defender at the hearth matter most. A faction can also be turned from the plan: pay [[peace_routes|tribute or a truce]] before the march. ¦ Muralhas, armadilhas e um defensor no lar importam mais. Também é possível desviar a facção do plano: pague [[peace_routes|tributo ou trégua]] antes da marcha.
+
+@page raid_pacts | cat=factions | icon=hollow_eye | see=raid_phases,raids_overview
+title: How Each Pact Raids ¦ Como cada pacto ataca
+summary: Houses, packs and the Order raid in different ways, with different units. ¦ Casas, matilhas e a Ordem atacam de formas diferentes, com unidades diferentes.
+# Night Courts (vampires) ¦ Cortes da Noite (vampiros)
+They strike at dusk with few, strong units. Days before, a **Wayfarer** asks for shelter at your gate: at the assault he opens every door and gate within reach from inside and becomes a Feral Vampire. Thralls form the shield wall, bloodbolt thralls shoot, **blood-mist casters** put a cloud over your defenders, blood bats flank, gloom thralls snuff your torches and open your doors, and bursting corpses break walls. The Blood Matriarch dominates a defender. When they lose, the house cools its grudge: it does not forgive a fallen lieutenant. ¦ Atacam ao anoitecer com poucas unidades fortes. Dias antes, um **Viajante** pede abrigo no seu portão: no assalto ele abre toda porta e portão ao alcance por dentro e vira um Vampiro Selvagem. Servos formam a muralha de escudos, servos de virotes atiram, **conjuradores de névoa de sangue** cobrem seus defensores, morcegos de sangue flanqueiam, servos sombrios apagam suas tochas e abrem suas portas, e cadáveres inchados quebram muralhas. A Matriarca de Sangue domina um defensor. Quando perdem, a casa esfria o rancor: não perdoa um tenente caído.
+# Moon Packs (werewolves) ¦ Matilhas da Lua
+They hunt at nightfall with many fast units and the most flankers; the full moon makes them stronger. Pack runners come around the weakest side, an **alpha** howls to rally and summons more runners, fence-breakers tear down fences and crops, and frost seers chill a moat. A pack that loses its alpha swears vengeance (the grudge rises); one that merely loses shrugs it off. ¦ Caçam ao cair da noite com muitas unidades rápidas e mais flanqueadores; a lua cheia as torna mais fortes. Corredores da matilha vêm pelo lado mais fraco, um **alfa** uiva para reunir e chama mais corredores, quebradores de cercas derrubam cercas e plantações, e videntes de gelo congelam um fosso. Uma matilha que perde o alfa jura vingança (o rancor sobe); uma que só perde dá de ombros.
+# Hunter Federation ¦ Federação de Caçadores
+They march at first light as a crusade: shield-bearers and crossbow wardens, arcanists, pyre-bearers who set bounded fires, siege rams against walls and **field priests** who heal. A captain sounds a horn and bell. The Order lays nets and hidden snares on the approach, and its Inquisitor carries silver. Martyrs make the cause stronger: heavy losses raise the grudge. ¦ Marcham ao amanhecer como cruzada: portadores de escudo e guardas de besta, arcanistas, portadores de pira que acendem fogos limitados, aríetes contra muralhas e **sacerdotes de campo** que curam. Um capitão toca trompa e sino. A Ordem espalha redes e armadilhas escondidas na aproximação, e seu Inquisidor porta prata. Mártires fortalecem a causa: perdas pesadas elevam o rancor.
+T| Pact ¦ Pacto | Hour ¦ Hora | Size ¦ Tamanho | Special ¦ Especial
+R| Vampires ¦ Vampiros | Dusk ¦ Anoitecer | Few, strong ¦ Poucos, fortes | Wayfarer infiltrator, blood mist
+R| Werewolves ¦ Lobisomens | Nightfall ¦ Cair da noite | Many, fast ¦ Muitos, rápidos | Howl rally, moon phase
+R| Hunters ¦ Caçadores | First light ¦ Primeira luz | Steady line ¦ Linha constante | Nets, snares, priests
+
+@page faction_relations | cat=factions | icon=hollow_eye | see=factions_overview
+title: How Factions Treat Each Other ¦ Como as facções tratam umas às outras
+summary: Wars, tensions, accords and alliances between the nine. ¦ Guerras, tensões, acordos e alianças entre as nove.
+The factions have relations among themselves from -100 to 100, which drift one point back toward their base every minute: ¦ As facções têm relações entre si de -100 a 100, que voltam um ponto por minuto rumo à sua base:
+T| Value ¦ Valor | State ¦ Estado
+R| -60 and below ¦ -60 ou menos | War ¦ Guerra
+R| -25 and below ¦ -25 ou menos | Tension ¦ Tensão
+R| -24 to 24 ¦ -24 a 24 | Neutral ¦ Neutro
+R| 25 and up ¦ 25 em diante | Accord ¦ Acordo
+R| 60 and up ¦ 60 em diante | Alliance ¦ Aliança
+Base values: vampire courts among themselves -8, werewolf packs -10 and hunter orders +30. Vampires against werewolves -40, and every pact against the hunters -70. House Vesper and Frostfang are at -35, Vesper and the Court of Thorns at -25, Frostfang and Bjornheim at +30 and the Dawn Order and the Penitent Order at +25. ¦ Valores base: cortes vampíricas entre si -8, matilhas de lobisomens -10 e ordens de caçadores +30. Vampiros contra lobisomens -40, e todo pacto contra os caçadores -70. Casa Vesper e Frostfang estão em -35, Vesper e Corte dos Espinhos em -25, Frostfang e Bjornheim em +30 e Ordem da Aurora e Ordem Penitente em +25.
+Each settlement is a source of influence over its surroundings; the land belongs to the faction with the most. Operators can read the map with `/noctis world regions`. ¦ Cada assentamento é uma fonte de influência sobre os arredores; a terra pertence à facção que tiver mais. Operadores podem ler o mapa com `/noctis world regions`.
+
+@page faction_vesper | cat=factions | icon=bloodstone | see=struct_vesper,faction_thorns
+title: House Vesper ¦ Casa Vesper
+summary: The old court of the Overworld, wealthy, patient and cruel. ¦ A velha corte do Mundo Superior, rica, paciente e cruel.
+K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
+K| Pact ¦ Pacto | Vampire ¦ Vampiro
+K| Patron ¦ Patrona | Casa Vesper
+K| Mineral ¦ Mineral | Bloodstone ¦ Pedra de Sangue
+K| Places ¦ Lugares | [[struct_vesper|Town, Castle, City, Manor, Cathedral, Belfry, Caravan, Shrine]] ¦ [[struct_vesper|Vila, Castelo, Cidade, Solar, Catedral, Campanário, Caravana, Santuário]]
+K| Elder ¦ Ancião | [[maren|Maren of Vesper]] ¦ [[maren|Maren de Vesper]]
+K| Sovereign ¦ Soberano | Lysenne, the Vesper Heart ¦ Lysenne, o Coração Vesper
+Its nobles keep the night. The house reacts to a breach of the Masquerade with twice the loss of esteem. At war with Frostfang (-35) and at odds with the Court of Thorns (-25). ¦ Seus nobres mantêm a noite. A casa reage a uma quebra da Mascarada com o dobro de perda de estima. Em guerra com Frostfang (-35) e em atrito com a Corte dos Espinhos (-25).
+
+@page faction_frostfang | cat=factions | icon=moonsteel | see=struct_frostfang,faction_bjorn
+title: Frostfang ¦ Frostfang
+summary: The great pack of the cold country, keeper of the moon. ¦ A grande matilha das terras frias, guardiã da lua.
+K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
+K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
+K| Patron ¦ Patrona | Frostfang
+K| Mineral ¦ Mineral | Moonsteel ¦ Aço-lunar
+K| Places ¦ Lugares | [[struct_frostfang|Lodge, Fang Hold, Longhouse, Winter Lodge, Winter Moot, Pack camps]] ¦ [[struct_frostfang|Alojamento, Fortaleza Fang, Casa Comprida, Alojamento de Inverno, Assembleia de Inverno, acampamentos de matilha]]
+K| Elder ¦ Ancião | [[hrodulf|Hrodulf of Frostfang]] ¦ [[hrodulf|Hrodulf de Frostfang]]
+K| Sovereign ¦ Soberano | Skoll, the Fang Crown ¦ Skoll, a Coroa Fang
+The pack gathers at its den every evening. Allied with Bjornheim (+30), at war with House Vesper (-35). ¦ A matilha se reúne em seu covil todo anoitecer. Aliada de Bjornheim (+30), em guerra com a Casa Vesper (-35).
+
+@page faction_dawn | cat=factions | icon=sunstone | see=struct_dawn,faction_penitent
+title: The Dawn Order ¦ A Ordem da Aurora
+summary: Disciplined hunters who drill by day and pray at dusk. ¦ Caçadores disciplinados que treinam de dia e rezam ao anoitecer.
+K| Bloc ¦ Bloco | Hunter Federation ¦ Federação de Caçadores
+K| Pact ¦ Pacto | Hunter ¦ Caçador
+K| Patron ¦ Patrona | Ordem da Aurora
+K| Mineral ¦ Mineral | Sunstone ¦ Pedra-solar
+K| Places ¦ Lugares | [[struct_dawn|Bastion, Hunter Village, Chapel, Hospice, Last Stand, Ember Bastion, Watchtower, Pyre, Hideout, Observatory]] ¦ [[struct_dawn|Bastião, Aldeia dos Caçadores, Capela, Hospício, Última Resistência, Bastião de Brasas, Torre de Vigia, Pira, Esconderijo, Observatório]]
+K| Elder ¦ Ancião | [[aldric|Aldric of the Dawn Order]] ¦ [[aldric|Aldric da Ordem da Aurora]]
+K| Sovereign ¦ Soberano | Morrow, the Dawn Sigil ¦ Morrow, o Selo da Aurora
+Guards strike shapeshifters on sight, and civilians bar their doors on full-moon nights. Hunters are allied with each other (+30) and the Order stands with the Penitents (+25). ¦ Guardas atacam metamorfos ao avistá-los, e civis trancam as portas em noites de lua cheia. Os caçadores são aliados entre si (+30) e a Ordem apoia os Penitentes (+25).
+
+@page faction_thorns | cat=factions | icon=thorn_diadem | see=gehena_houses,kings
+title: The Court of Thorns ¦ A Corte dos Espinhos
+summary: A vampire court of Gehena, ruled by Ilyra the First. ¦ Uma corte vampírica de Gehena, governada por Ilyra, a Primeira.
+K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
+K| Pact ¦ Pacto | Vampire ¦ Vampiro
+K| Patron ¦ Patrona | Sabá Lilin
+K| Gem ¦ Gema | Royal Garnet ¦ Granada Real
+K| Places ¦ Lugares | [[struct_gehena|Thorn Court, Thorn Capital]] ¦ [[struct_gehena|Corte dos Espinhos, Capital dos Espinhos]]
+K| King ¦ Rei | [[kings|Ilyra the First]] ¦ [[kings|Ilyra the First]]
+Rules the Thornlands, the Weeping Grove, the Sanguine Sea, the Vein Caverns and the Maw. It spares vampires in good standing. ¦ Governa as Terras espinhosas, o Bosque chorão, o Mar sanguíneo, as Cavernas venosas e a Goela. Poupa vampiros em boa reputação.
+
+@page faction_pale | cat=factions | icon=veil_silver | see=gehena_houses,kings
+title: The Pale Dynasty ¦ A Dinastia Pálida
+summary: An old vampire dynasty of ivory and silver, ruled by Vael of the Hollow. ¦ Uma velha dinastia vampírica de marfim e prata, governada por Vael do Oco.
+K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
+K| Pact ¦ Pacto | Vampire ¦ Vampiro
+K| Patron ¦ Patrona | Ninhada Strigoi
+K| Gem ¦ Gema | Veil Silver ¦ Prata do Véu
+K| Places ¦ Lugares | [[struct_gehena|Ivory Keep, Pale Necropolis]] ¦ [[struct_gehena|Fortaleza de Marfim, Necrópole Pálida]]
+K| King ¦ Rei | [[kings|Vael of the Hollow]] ¦ [[kings|Vael of the Hollow]]
+Rules the Ivory Wastes, the Mirror Lakes and the Hollow Deeps. It spares vampires in good standing. ¦ Governa os Ermos de marfim, os Lagos-espelho e as Profundezas ocas. Poupa vampiros em boa reputação.
+
+@page faction_cinder | cat=factions | icon=cinder_opal | see=gehena_houses,kings
+title: The Cinder Pact ¦ O Pacto de Cinzas
+summary: Forge-lords of the ember country, ruled by Sareth the Unburnt. ¦ Senhores das forjas da terra de brasas, governados por Sareth, a Incombusta.
+K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
+K| Pact ¦ Pacto | Vampire ¦ Vampiro
+K| Patron ¦ Patrona | Hoste Draugr
+K| Gem ¦ Gema | Cinder Opal ¦ Opala de Cinzas
+K| Places ¦ Lugares | [[struct_gehena|Cinder Palace, Forge City]] ¦ [[struct_gehena|Palácio de Cinzas, Cidade-Forja]]
+K| King ¦ Rei | [[kings|Sareth the Unburnt]] ¦ [[kings|Sareth the Unburnt]]
+Rules the Ember Fen and the Obsidian Spires. ¦ Governa o Brejo ardente e os Pináculos de obsidiana.
+
+@page faction_ashen | cat=factions | icon=iolite | see=gehena_houses,struct_gehena
+title: The Ashen Pack ¦ A Matilha Cinzenta
+summary: The werewolves of the Glacier of Sorrow and the Charnel Fields. ¦ Os lobisomens da Geleira do Pesar e dos Campos fúnebres.
+K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
+K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
+K| Patron ¦ Patrona | Devastadores Bloodmaw
+K| Gem ¦ Gema | Veil Silver, Iolite ¦ Prata do Véu, Iolita
+K| Places ¦ Lugares | [[struct_gehena|Ashen Warren, Ashen Warcamp]] ¦ [[struct_gehena|Toca Cinzenta, Acampamento de Guerra Cinzento]]
+Rules the Glacier of Sorrow, the Frozen Catacombs and the Charnel Fields, the hardest ground of the game. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas congeladas e os Campos fúnebres, o chão mais difícil do jogo. Não tem rei.
+
+@page faction_penitent | cat=factions | icon=saltpetre | see=gehena_houses,struct_gehena
+title: The Penitent Order ¦ A Ordem Penitente
+summary: Hunters of the salt flats and dunes who walk the desert in penance. ¦ Caçadores das salinas e dunas que caminham pelo deserto em penitência.
+K| Bloc ¦ Bloco | Hunter Federation ¦ Federação de Caçadores
+K| Pact ¦ Pacto | Hunter ¦ Caçador
+K| Patron ¦ Patrona | Arcanum
+K| Gem ¦ Gema | Cinder Opal, Saltpetre ¦ Opala de Cinzas, Salitre
+K| Places ¦ Lugares | [[struct_gehena|Penitent Monastery, Penitent Fortress]] ¦ [[struct_gehena|Mosteiro Penitente, Fortaleza Penitente]]
+Rules the Salt of Ashes and the Penitent Dunes. It stands with the Dawn Order (+25) and has no king. ¦ Governa o Sal das cinzas e as Dunas penitentes. Apoia a Ordem da Aurora (+25) e não tem rei.
+
+@page faction_bjorn | cat=factions | icon=bjorn_blade | see=struct_bjornheim,faction_frostfang
+title: Bjornheim Hold ¦ Forte de Bjornheim
+summary: A werewolf hold with its own titles, ranks and wares. ¦ Um forte de lobisomens com títulos, postos e mercadorias próprios.
+K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
+K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
+K| Patron ¦ Patrona | Fortaleza de Bjornheim
+K| Mineral ¦ Mineral | Moonsteel ¦ Aço-lunar
+K| Places ¦ Lugares | [[struct_bjornheim|Steading, Longship, Mead Hall]] ¦ [[struct_bjornheim|Herdade, Drakkar, Salão de Hidromel]]
+K| Lair boss ¦ Chefe do covil | [[bjarnulf|Jarl Bjarnulf]] ¦ [[bjarnulf|Jarl Bjarnulf]]
+Its folk have their own titles (Trader, Axewright, Mead-brewer, Skald, Jarl) and ranks (Thrall, Karl, Housecarl, Jarl, High Jarl). Allied with Frostfang (+30). ¦ Seu povo tem títulos próprios (Mercador, Axewright, Mead-brewer, Skald, Jarl) e postos próprios (Thrall, Karl, Housecarl, Jarl, High Jarl). Aliado de Frostfang (+30).

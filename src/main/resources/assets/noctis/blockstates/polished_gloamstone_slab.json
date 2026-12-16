@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/polished_gloamstone_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/polished_gloamstone"
+    },
+    "type=top": {
+      "model": "noctis:block/polished_gloamstone_slab_top"
+    }
+  }
+}

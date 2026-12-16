@@ -1,0 +1,76 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The kings are the Sovereigns of Gehena: the same ring-and-slam fight, but much stronger. They wait for Blood Level 70."
+  },
+  {
+   "t": "h",
+   "text": "Summoning"
+  },
+  {
+   "t": "p",
+   "text": "Use an Eye of Ender on a Pact Altar in Gehena, with the local gem in your offhand: the gem of the house that rules the biome you stand in."
+  },
+  {
+   "t": "table",
+   "head": [
+    "King",
+    "Health",
+    "Gem",
+    "Slam effect",
+    "Relic"
+   ],
+   "rows": [
+    [
+     "=Ilyra the First",
+     "=2800",
+     "Royal Garnet",
+     "Drains 10 energy; regenerates",
+     "Thorn Diadem"
+    ],
+    [
+     "=Vael of the Hollow",
+     "=3000",
+     "Veil Silver",
+     "Slows and throws you; gains resistance",
+     "Hollow Eye"
+    ],
+    [
+     "=Sareth the Unburnt",
+     "=3200",
+     "Cinder Opal",
+     "Sets you on fire; gains strength",
+     "Ashen Halo"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The slam deals 6 damage times 2.6 (9 below a quarter) and the pause is a little shorter than in the Threshold.",
+    "Below 55 percent health the king calls two guards of its house to its side."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "The relic of the house, two Exalted Templates and 15 Blood XP the first time. Combine the three relics with a Nether Star for the Eternal Crown."
+  },
+  {
+   "t": "recipe",
+   "result": "eternal_crown"
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "kings"
+    }
+   ]
+  }
+ ]
+}

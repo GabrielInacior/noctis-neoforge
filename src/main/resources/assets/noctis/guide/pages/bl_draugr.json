@@ -1,0 +1,45 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "oaths/draugr",
+   "w": 480,
+   "h": 270,
+   "cap": "The oath portrait of the Hall of Oaths."
+  },
+  {
+   "t": "bloodline",
+   "line": "draugr"
+  },
+  {
+   "t": "h",
+   "text": "How it plays"
+  },
+  {
+   "t": "p",
+   "text": "The living wall. +4 armor, +20% knockback resistance and half sun damage, at the price of being 5% slower. Grave Cleave drives a shockwave 8 blocks ahead for 8 damage and throws foes into the air. A full set adds more armor with every tier. The weapon is the Grave Greatsword."
+  },
+  {
+   "t": "h",
+   "text": "Arts of this bloodline"
+  },
+  {
+   "t": "arts",
+   "pact": 1,
+   "line": "draugr"
+  },
+  {
+   "t": "h",
+   "text": "Oath, weapon and armour"
+  },
+  {
+   "t": "p",
+   "text": "The Oath is a one-use book: craft it, use it as a bound member of the pact and the bloodline is yours (the Hall of Oaths does the same without the item). The armour set and the signature weapon climb five tiers, from Initiate to Eternal. See [[gear_ladder|the gear ladder]]."
+  },
+  {
+   "t": "recipe",
+   "result": "oath_draugr",
+   "max": 1
+  }
+ ]
+}

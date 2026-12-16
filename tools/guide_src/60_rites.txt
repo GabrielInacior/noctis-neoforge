@@ -1,0 +1,112 @@
+@page rites_overview | cat=rites | icon=pact_altar | see=trials,elders,rites_utility,estate
+title: Rites and the Pact Altar ¦ Ritos e o Altar do Pacto
+summary: How to perform a rite: offerings, candles and the altar. ¦ Como realizar um rito: oferendas, velas e o altar.
+recipe: pact_altar
+img: shot_altar | A Pact Altar with its candles lit, ready for a rite. ¦ Um Altar do Pacto com as velas acesas, pronto para um rito.
+The Pact Altar is the heart of every rite. A rite is a recipe made of offerings dropped on the altar, candles lit within 3 blocks and a book used on the altar. ¦ O Altar do Pacto é o coração de todo rito. Um rito é uma receita feita de oferendas jogadas no altar, velas acesas em até 3 blocos e um livro usado no altar.
+# How to perform a rite ¦ Como realizar um rito
+- Drop the exact offerings on the altar. ¦ Jogue as oferendas exatas no altar.
+- Light the number of candles the rite needs within 3 blocks. ¦ Acenda o número de velas que o rito exige em até 3 blocos.
+- Use any Codex or the Noctis Atlas on the altar. ¦ Use qualquer Códice ou o Atlas de Noctis no altar.
+- For boss rites, clear three blocks above the altar and stand outside the particle ring before the pulse. Peaceful mode silences the altar. ¦ Em ritos de chefes, deixe três blocos livres acima do altar e fique fora do anel de partículas antes do pulso. O modo pacífico silencia o altar.
+check: rite
+# Simple offerings ¦ Oferendas simples
+- Offer Ichor for +60 energy and regeneration. ¦ Ofereça Ícor por +60 de energia e regeneração.
+- Offer Ichor with a clan mineral in your offhand for +15 standing with that clan instead. ¦ Ofereça Ícor com um mineral do clã na mão secundária para ganhar +15 de reputação com esse clã.
+- These offerings share a 60 second cooldown. ¦ Essas oferendas compartilham uma recarga de 60 segundos.
+# Where rites lead ¦ Aonde os ritos levam
+- [[rites_utility|Utility rites]]: purity, recall, inscription, vigor, shroud, binding and the Red Moon. ¦ [[rites_utility|Ritos utilitários]]: pureza, retorno, inscrição, vigor, mortalha, vinculação e a Lua Rubra.
+- [[trials|Trials]]: the three rites that open Stage II. ¦ [[trials|Provações]]: os três ritos que abrem o Estágio II.
+- [[elders|Challenges of the elders]] and [[sovereigns|the Sovereigns]]. ¦ [[elders|Desafios dos anciãos]] e [[sovereigns|os Soberanos]].
+- [[vharn|Cinders]], [[nyx|Void]] and [[seraph|Ascension]]. ¦ [[vharn|Cinzas]], [[nyx|Vazio]] e [[seraph|Ascensão]].
+
+@page rites_utility | cat=rites | icon=bloodrose_petal | see=rites_overview
+title: Utility Rites ¦ Ritos utilitários
+summary: Seven rites that heal, teleport, carve runes, shield and bind. ¦ Sete ritos que curam, teletransportam, entalham runas, protegem e vinculam.
+rites: renewal,recall,inscription,vigor,shroud,binding,red_moon
+
+@page trials | cat=rites | icon=pact_upgrade_template | see=stage_2,rites_overview,gear_ladder
+title: The Trials ¦ As Provações
+summary: Three rites from Blood Level 6 that call a lesser boss and open Stage II. ¦ Três ritos a partir do Nível de Sangue 6 que chamam um chefe menor e abrem o Estágio II.
+Trials open at Blood Level 6 and the recommended level is 8. Win any one of them, reach Blood Level 8 and your blood awakens into Stage II. ¦ As Provações abrem no Nível de Sangue 6 e o nível recomendado é 8. Vença qualquer uma, alcance o Nível de Sangue 8 e seu sangue desperta para o Estágio II.
+rites: trial
+- Each Trial boss has 420 to 480 health and deals 0.9 to 0.95x damage. ¦ Cada chefe de Provação tem de 420 a 480 de vida e causa de 0,9 a 0,95x de dano.
+- They drop two Pact Upgrade Templates and weapons of their kind. The first victory pays Blood XP. ¦ Eles soltam dois Moldes de Melhoria de Pacto e armas do seu tipo. A primeira vitória paga XP de Sangue.
+- Fights: [[gorged_one|the Gorged One]], [[fenrath|Fenrath]] and [[kael|Kael]]. ¦ Lutas: [[gorged_one|O Saciado]], [[fenrath|Fenrath]] e [[kael|Kael]].
+check: trial stage2
+
+@page elders | cat=rites | icon=elder_heart | see=stage_3,maren,hrodulf,aldric
+title: Elders and Their Challenges ¦ Anciãos e seus desafios
+summary: Three clan elders from Blood Level 18, who also come for you when you are hated. ¦ Três anciãos de clã a partir do Nível de Sangue 18, que também vêm atrás de você quando é odiado.
+rites: elder
+At Blood Level 18 you may call an elder by rite: Maren of Vesper, Hrodulf of Frostfang or Aldric of the Dawn Order. The elders also come by themselves: at standing -60 a clan sends its elder for you by night. ¦ No Nível de Sangue 18 você pode chamar um ancião por rito: Maren de Vesper, Hrodulf de Frostfang ou Aldric da Ordem da Aurora. Os anciãos também vêm por conta própria: com reputação -60, um clã envia seu ancião atrás de você à noite.
+- Elders have 900 to 1,100 health. Each drops an **Elder Heart**, which grants one permanent extra heart. Each player can absorb three. ¦ Anciãos têm de 900 a 1.100 de vida. Cada um solta um **Coração de Ancião**, que concede um coração extra permanente. Cada jogador pode absorver três.
+- A fourth elder, [[bjarnulf|Jarl Bjarnulf]], wakes in the great mead hall of Bjornheim; he is a lair boss and has no rite. ¦ Um quarto ancião, o [[bjarnulf|Jarl Bjarnulf]], desperta no grande salão de hidromel de Bjornheim; ele é um chefe de covil e não tem rito.
+check: elder
+
+@page seals | cat=rites | icon=amethyst_shard | see=threshold_mirror,rites_overview
+title: Seals ¦ Selos
+summary: The two blessings you can take at Blood Level 2 in the Threshold. ¦ As duas bênçãos que você pode receber no Nível de Sangue 2 no Limiar.
+At Blood Level 2 the altars answer you. Use the Noctis Atlas on one of two block patterns in the Threshold: ¦ No Nível de Sangue 2 os altares respondem a você. Use o Atlas de Noctis em um dos dois padrões de blocos no Limiar:
+T| Seal ¦ Selo | Pattern ¦ Padrão | Effect ¦ Efeito
+R| Crimson Seal ¦ Selo Carmesim | A redstone block over crying obsidian, in the chapel ¦ Um bloco de redstone sobre obsidiana chorosa, na capela | Heals 4 HP for each kill made while transformed ¦ Cura 4 de vida por morte feita transformado
+R| Lunar Seal ¦ Selo Lunar | An amethyst block over a lodestone, in the stone circle ¦ Um bloco de ametista sobre um ímã, no círculo de pedras | Lowers the form cooldown to 26 seconds ¦ Reduz a recarga da forma para 26 segundos
+Only one Seal is active at a time. The Elixir of Oblivion clears it. ¦ Apenas um Selo fica ativo por vez. O Elixir do Esquecimento o apaga.
+img: limiar_sites | Chapels and stone circles of the Threshold. ¦ Capelas e círculos de pedras do Limiar.
+check: seal
+
+@page estate | cat=rites | icon=blood_basin | see=pact_vampire,alchemy_overview
+title: The Estate: Basin, Press and Ichor ¦ A Propriedade: Bacia, Prensa e Ícor
+summary: Build a small blood economy that turns kills into Blood Vials and Ichor. ¦ Monte uma pequena economia de sangue que transforma mortes em Frascos de Sangue e Ícor.
+**Ichor** is the main offering of the rites and the reagent of much gear. It is made with a Blood Press. ¦ O **Ícor** é a principal oferenda dos ritos e o reagente de muito equipamento. Ele é feito com uma Prensa de Sangue.
+# Blood Basin ¦ Bacia de Sangue
+recipe: blood_basin
+Fills from any creature that dies within 4 blocks, up to 4 measures. Bottle it for Blood Vials. A comparator reads its level. ¦ Enche com qualquer criatura que morra em até 4 blocos, até 4 medidas. Engarrafe-o para obter Frascos de Sangue. Um comparador lê seu nível.
+# Blood Press ¦ Prensa de Sangue
+recipe: blood_press
+Place a Blood Press beside a Basin and pulse redstone into the Basin. Each pulse presses one measure into Ichor, which goes into a chest or hopper under the press if there is one. Supply it with redstone power. ¦ Coloque uma Prensa de Sangue ao lado de uma Bacia e envie um pulso de redstone para a Bacia. Cada pulso prensa uma medida em Ícor, que vai para um baú ou funil sob a prensa, se houver. Alimente-a com energia de redstone.
+# Bloodrose ¦ Rosa-sangue
+Heart Blooms yield seeds. Bloodroses grow only in dim light. Three petals and a glass bottle make a Blood Vial without a victim. ¦ Flores do Coração dão sementes. As rosas-sangue crescem apenas na penumbra. Três pétalas e uma garrafa de vidro fazem um Frasco de Sangue sem vítima.
+recipe: blood_vial
+See [[farming_overview|Farming]]. ¦ Veja [[farming_overview|Cultivo]].
+
+@page alchemy_overview | cat=rites | icon=druids_cauldron | see=alch_hemomancy,alch_cauldron,alch_bench
+title: Alchemy Stations ¦ Estações de alquimia
+summary: One station for each pact, with its own recipes. ¦ Uma estação para cada pacto, com receitas próprias.
+Each pact has an alchemy station. Drop the exact ingredients on the station and use it with an empty hand. ¦ Cada pacto tem uma estação de alquimia. Jogue os ingredientes exatos na estação e use-a com a mão vazia.
+- [[alch_hemomancy|The Hemomancy Table]] for vampires. ¦ [[alch_hemomancy|A Mesa de Hemomancia]] para vampiros.
+- [[alch_cauldron|The Druid's Cauldron]] for werewolves. ¦ [[alch_cauldron|O Caldeirão do Druida]] para lobisomens.
+- [[alch_bench|The Alchemist's Bench]] for hunters. ¦ [[alch_bench|A Bancada do Alquimista]] para caçadores.
+img: alchemy | Items of the alchemy stations. ¦ Itens das estações de alquimia.
+Afflictions of the night have their own cures: see [[afflictions|Afflictions]]. ¦ As aflições da noite têm suas próprias curas: veja [[afflictions|Aflições]].
+check: alchemy
+
+@page alch_hemomancy | cat=rites | icon=hemomancy_table | see=alchemy_overview
+title: The Hemomancy Table ¦ A Mesa de Hemomancia
+summary: Vampire alchemy: every recipe of the table. ¦ Alquimia de vampiros: toda receita da mesa.
+recipe: hemomancy_table
+alchemy: HEMOMANCY
+
+@page alch_cauldron | cat=rites | icon=druids_cauldron | see=alchemy_overview
+title: The Druid's Cauldron ¦ O Caldeirão do Druida
+summary: Werewolf alchemy: every recipe of the cauldron. ¦ Alquimia de lobisomens: toda receita do caldeirão.
+recipe: druids_cauldron
+alchemy: CAULDRON
+
+@page alch_bench | cat=rites | icon=alchemists_bench | see=alchemy_overview
+title: The Alchemist's Bench ¦ A Bancada do Alquimista
+summary: Hunter alchemy: every recipe of the bench. ¦ Alquimia de caçadores: toda receita da bancada.
+recipe: alchemists_bench
+alchemy: BENCH
+
+@page afflictions | cat=rites | icon=antivenom_vial | see=alchemy_overview,silver_gear
+title: Afflictions and Cures ¦ Aflições e curas
+summary: Silver Poison, Garlic Burn, Blood Fever, Moon Madness and Bleeding. ¦ Veneno de Prata, Queimadura de Alho, Febre de Sangue, Loucura Lunar e Sangramento.
+Five afflictions strike when you are careless. Each has a cure. ¦ Cinco aflições atacam quando você é descuidado. Cada uma tem uma cura.
+T| Affliction ¦ Aflição | Cure ¦ Cura
+R| Silver Poison ¦ Veneno de Prata | Antivenom Vial ¦ Frasco de Antiveneno
+R| Bleeding ¦ Sangramento | Antivenom Vial ¦ Frasco de Antiveneno
+R| Garlic Burn ¦ Queimadura de Alho | Rosewater Vial ¦ Frasco de Água de Rosas
+R| Blood Fever ¦ Febre de Sangue | Feverfew Tincture ¦ Tintura de Matricária
+R| Moon Madness ¦ Loucura Lunar | Feverfew Tincture ¦ Tintura de Matricária
+recipe: antivenom_vial

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/ghostwood_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/ghostwood_planks"
+    },
+    "type=top": {
+      "model": "noctis:block/ghostwood_slab_top"
+    }
+  }
+}

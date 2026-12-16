@@ -1,0 +1,112 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The server tells the Guide what you have done. Hover over the highlighted step for a hint. Finished steps stay ticked."
+  },
+  {
+   "t": "h",
+   "text": "The road"
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "atlas"
+    },
+    {
+     "id": "pact"
+    },
+    {
+     "id": "oath"
+    },
+    {
+     "id": "seal"
+    },
+    {
+     "id": "rite"
+    },
+    {
+     "id": "form"
+    },
+    {
+     "id": "signature"
+    },
+    {
+     "id": "trial"
+    },
+    {
+     "id": "stage2"
+    },
+    {
+     "id": "elder"
+    },
+    {
+     "id": "sovereigns"
+    },
+    {
+     "id": "stage3"
+    },
+    {
+     "id": "vharn"
+    },
+    {
+     "id": "nyx"
+    },
+    {
+     "id": "gehena"
+    },
+    {
+     "id": "kings"
+    },
+    {
+     "id": "seraph"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Deeds along the way"
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "feed"
+    },
+    {
+     "id": "coffin"
+    },
+    {
+     "id": "rune"
+    },
+    {
+     "id": "alchemy"
+    },
+    {
+     "id": "contract"
+    },
+    {
+     "id": "bounty"
+    },
+    {
+     "id": "thrall"
+    },
+    {
+     "id": "anvil"
+    },
+    {
+     "id": "amulet"
+    },
+    {
+     "id": "keystone"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "A step with a lock in the title of a page means a Blood Level is still missing. Creative players see every page."
+  }
+ ]
+}

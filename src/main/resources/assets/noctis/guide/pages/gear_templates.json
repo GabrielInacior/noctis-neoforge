@@ -1,0 +1,43 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Template",
+    "First one",
+    "Duplicate (gives 2)"
+   ],
+   "rows": [
+    [
+     "Pact",
+     "Crafted from scratch: 7 pact minerals, a diamond and cobbled deepslate. 40% in every Overworld and Threshold clan chest. Trials drop 2.",
+     "Template, 3 pact minerals and cobbled deepslate"
+    ],
+    [
+     "Ascendant",
+     "50% in Vharn's Citadel, the Vesper Blood Shrine, Hunter's Last Stand and bastion treasure chests; 12% in other bastion chests and Nether fortresses. Elders and the Overworld Sovereigns drop 1, Vharn drops 2.",
+     "Template, 7 cinnabar and blackstone"
+    ],
+    [
+     "Exalted",
+     "45% in Gehena chests; 25% in the Nyx Sanctum, Void Observatory and End city treasure. Nyx drops 1, the Gehena kings 2.",
+     "Template, 7 Gehena gems and abyssal slate"
+    ],
+    [
+     "Eternal",
+     "The Hollow Seraph drops 2; 15% in the Seraph Gate.",
+     "Template, 7 eclipse shards and a gehenite ingot"
+    ]
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "pact_upgrade_template",
+   "max": 1
+  },
+  {
+   "t": "p",
+   "text": "Gehena gems are Royal Garnet, Veil Silver, Cinder Opal, Iolite, Saltpetre, Hemolite and Umbral Quartz."
+  }
+ ]
+}

@@ -1503,15 +1503,16 @@ def hunter(line, stage):
         key = dict(H=hair, h=(hair, -1), s=skin, d=(skin, -1), b=(skin, .6), W='f4f0e8', I=lit(light), B=(hair, -1.5), m=(M('9a5a4a'), 0), n=(skin, -1.6),
                    P=plate, p=(plate, -1.2), K='14100c', G=gold, g=(gold, -1))
         if stage == 1:
-            face = ['HHHHHHH', 'HhssshH', 'sBBsBBs', 'sWIsIWs', 'ssdndss', 'sdmmmds', 'dsssssd']
+            face = ['PPPPPPP', 'PpPPPpP', 'pPPPPPp', 'KIIKIIK', 'pPPKPPp', 'PpPgPpP', 'pPPPPPp']
         else:
-            face = ['PPPGPPP', 'PpPGPpP', 'pKKGKKp', 'pIKGKIp', 'PpPGPpP', 'PKpgpKP', 'pPKKKPp']
+            face = ['PPPGPPP', 'PpPGPpP', 'pPPGPPp', 'KIIGIIK', 'pPPGPPp', 'PpPgPpP', 'pPPPPPp']
         human(r, top, plated if stage > 1 else Mat('mail', '8a8e96', 'chain'), plate, boot if stage == 1 else plated, plated, plate,
-              skin if stage == 1 else plate, plate, plated, plated if stage > 1 else Mat('glove', '6a4a2a', 'leather'),
+              plate, plate, plated, plated if stage > 1 else Mat('glove', '6a4a2a', 'leather'),
               torso_deco={'front': lambda F: sun(F) if False else None},
-              head_deco={'front': lambda F: pix(F, face, key), 'left': (lambda F: F.rect(0, 0, F.w, 2 if stage == 1 else 0, hair)) if stage == 1 else None,
-                         'right': (lambda F: F.rect(0, 0, F.w, 2, hair)) if stage == 1 else None, 'back': (lambda F: F.rect(0, 0, F.w, 4, hair)) if stage == 1 else None})
-        if stage == 1: r.box('head', hair, 0, 29, .5, 7, 1, 7)
+              head_deco={'front': lambda F: pix(F, face, key), 'left': None, 'right': None, 'back': None})
+        if stage == 1:
+            r.box('head', plate, 0, 29, 0, 7, 1, 7)
+            r.box('head', gold, 0, 30, 0, 1, 1, 5)  # a low gilt crest keeps the helm readable from the side
         # tabard front and back panels with the sun
         for n, z in (('tabF', -2.9), ('tabB', 2.9)):
             r.bone(n, (0, 13, z), 'body')
@@ -1577,12 +1578,12 @@ def hunter(line, stage):
         iron = Mat('iron', '4a4a50', 'metal'); lens = Mat('lens', light, 'glow'); hair = Mat('hair', '3a2418', 'hair')
         if stage < 3:
             key = dict(H=hair, s=skin, d=(skin, -1), b=(skin, .6), W='f4f0e8', I='3a2a1a', B=(hair, -.5), m=(M('7a4a3a'), 0), n=(skin, -1.6),
-                       L=lens, l=(lens, -1), R=brass, r=(brass, -1), S=(M('8a5a3a', 'cloth'), 0), t=(M('8a5a3a', 'cloth'), -1))
-            face = ['HHHHHHH', 'HsssssH', 'sBBsBBs', 'sWIsIWs', 'ssdnsds', 'SSSSSSS', 'StStStS'] if stage == 1 else \
-                   ['HHHHHHH', 'HrrsrrH', 'rLLRLLr', 'rlLRLlr', 'ssdnsds', 'SSSSSSS', 'StStStS']
-            human(r, top, dark, leather, boot, dark, shirt, skin, coat, coat, Mat('glove', '3a2418', 'leather'),
-                  head_deco={'front': lambda F: pix(F, face, key), 'left': lambda F: F.rect(0, 0, F.w, 3, hair), 'right': lambda F: F.rect(0, 0, F.w, 3, hair),
-                             'back': lambda F: F.rect(0, 0, F.w, 5, hair)})
+                       D=dark, E=(dark, .7), M=(dark, -1.3), L=lens, l=(lens, -1), R=brass, r=(brass, -1), S=(M('8a5a3a', 'cloth'), 0), t=(M('8a5a3a', 'cloth'), -1))
+            face = ['DDDDDDD', 'DEDDDED', 'DLLDLLD', 'DlLDLlD', 'DDRRRDD', 'DMrRrMD', 'DDMrMDD'] if stage == 1 else \
+                   ['DDDDDDD', 'DrDDDrD', 'rLLRLLr', 'rLLRLLr', 'DDRRRDD', 'DMrRrMD', 'DDMrMDD']
+            human(r, top, dark, leather, boot, dark, shirt, dark, coat, coat, Mat('glove', '3a2418', 'leather'),
+                  head_deco={'front': lambda F: pix(F, face, key), 'left': lambda F: F.rect(0, 0, F.w, F.h, dark), 'right': lambda F: F.rect(0, 0, F.w, F.h, dark),
+                             'back': lambda F: F.rect(0, 0, F.w, F.h, (dark, .4))})
             # the duster: coat over the torso, long tails
             r.box('chest', coat, 0, 13, 0, 10, 9, 6, deco={'front': lambda F: F.rect(3, 0, F.w - 6, F.h, (shirt, 0), keep=True)})
             for s, k in ((-1, 'R'), (1, 'L')):
@@ -1714,11 +1715,9 @@ def arcanum(stage):
     robe = parch if stage == 1 else night
     key = dict(H=hair, h=(hair, .8), s=skin, b=(skin, .6), d=(skin, -1), D=(skin, -2.2), B=(hair, -1.2), W='f2eee4', I=(M('1a7a72'), 0), i=eye,
                G=brass, g=(brass, -1), n=(skin, -1.6), m=(M('8a4a3a'), 0), T=(teal, 0), t=(teal, -1.4), K='14202a', w=(hair, .4))
-    face = {1: ['HHHHHHHH', 'HhHHHHhH', 'HssssssH', 'sBBssBBs', 'GWIGGIWG', 'sggnnggs', 'sssmmsss', 'dssssssd'],
-            2: ['TTTTTTTT', 'TtttttttT'[:8], 'TKssssKT', 'TBBssBBT', 'TWisiWsT'[:8], 'TssnnssT', 'TsdmmdsT', 'TtssssstT'[:8]],
-            3: ['TTTTTTTT', 'TwwwwwwT', 'TBBssBBT', 'TWisiWsT'[:8], 'TssnnssT', 'HwwmmwwH', 'HwwwwwwH', 'HhwwwwhH']}[stage]
-    if stage == 2: face[4] = 'TWiTTiWT'
-    if stage == 3: face[3] = 'TWiTTiWT'
+    face = {1: ['HHHHHHHH', 'HhHHHHhH', 'HGGGGGGH', 'HWiWWiWH', 'HWWggWWH', 'HWWWWWWH', 'HGWWWWGH', 'dHGGGGHd'],
+            2: ['TTTTTTTT', 'TttttttT', 'TKKKKKKT', 'TKiKKiKT', 'TKKggKKT', 'TKGKKGKT', 'TtGGGGtT', 'TttttttT'],
+            3: ['TTTTTTTT', 'TwwwwwwT', 'TGGGGGGT', 'TWiWWiWT', 'TWWggWWT', 'HwWWWWwH', 'HwwGGwwH', 'HhwwwwhH']}[stage]
 
     def torso(F):
         c = F.w // 2
@@ -1728,7 +1727,7 @@ def arcanum(stage):
         F.rect(c - 1, 1, 2, 2, (brass, .4)); F.px(c - 1, 1, (brass, 1.4))
         if stage > 1: F.px(c, 2, rune)
         F.rect(0, F.h - 2, F.w, 1, (leather, 0)); F.px(c - 1, F.h - 2, (brass, 1)); F.px(c, F.h - 2, (brass, 0))
-    side = {'left': lambda F: F.rect(0, 0, F.w, 3, hair) if stage == 1 else None, 'right': lambda F: F.rect(0, 0, F.w, 3, hair) if stage == 1 else None}
+    side = {'left': lambda F: F.rect(0, 0, F.w, F.h, hair) if stage == 1 else None, 'right': lambda F: F.rect(0, 0, F.w, F.h, hair) if stage == 1 else None}
     hy = body8(r, top, Mat('trou', '2a3a4a', 'cloth'), Mat('trou2', '2a3a4a', 'cloth'), boot, robe, robe, skin, robe, robe, skin,
                legs=stage == 1, torso_deco={'front': torso}, head_deco=dict(side, front=lambda F: pix(F, face, key),
                                                                             back=(lambda F: F.rect(0, 0, F.w, F.h - 2, hair)) if stage == 1 else None),

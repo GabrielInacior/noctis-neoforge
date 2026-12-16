@@ -485,6 +485,16 @@ def place_runner(ctx, room, bid, width=1, margin=1):
 
 
 # ------------------------------------------------------------------ the street
+def street_materials(city):
+    import json
+    p = Path(__file__).resolve().parent / 'furnished' / (city + '.json')
+    try:
+        d = json.loads(p.read_text(encoding='utf8'))
+    except (OSError, ValueError):
+        return set()
+    return set(d.get('_road', []))      # the kerb material also paves paths in graveyards and fields, so it is not a street
+
+
 def road_cells(ctx):
     """Exterior standing cells on the surface that belong to the street network (their floor material runs
     through the middle lines of the piece)."""
@@ -494,12 +504,16 @@ def road_cells(ctx):
         if kind == 'out' and (x in (23, 24, 25) or z in (23, 24, 25)):
             axis[base(ctx.key(x, y - 1, z))] += 1
     roadset = {n for n, c in axis.items() if c >= 18 and n not in ('dirt', 'grass_block', 'podzol', 'coarse_dirt')} | {n for n in mid if n not in ('dirt', 'grass_block')}
+    # only the settlement's own street materials count (a field piece has no streets: its middle lines are sod)
+    known = street_materials(ctx.city)
+    if known:
+        roadset = {n for n in roadset if n.split(':')[-1] in known}
     cells = [c for c, kind in ctx.stand.items() if kind == 'out' and base(ctx.key(c[0], c[1] - 1, c[2])) in roadset]
     return set(cells), roadset
 
 
 def street_lamps(ctx, bid, spacing=8, margin=2, max_n=14):
-    roads, _ = road_cells(ctx)
+    roads, roads_names = road_cells(ctx)
     existing = [(x, z) for (x, y, z), k in ctx.t.b.items() if y >= ctx.surface and re.search(r'lamp|lantern', base(k)) and y < ctx.surface + 6]
     cands = []
     for (x, y, z) in roads:
@@ -511,14 +525,15 @@ def street_lamps(ctx, bid, spacing=8, margin=2, max_n=14):
         # keep the carriageway open: need two road cells on the opposite side
         for d, (dx, dz) in DIRS.items():
             if (x + dx, y, z + dz) not in roads and (x - dx, y, z - dz) in roads and (x - 2 * dx, y, z - 2 * dz) in roads:
-                cands.append((ctx.rnd.random(), x, y, z, d))
+                along = z if dx else x                   # the street runs along z when its kerb is to the east or west
+                ox, oz = x + dx, z + dz                  # the post stands beside the road, on the verge, never on the carriageway
+                if along % 7 == 0 and ctx.ok_cell(ox, y, oz, True) and base(ctx.key(ox, y - 1, oz)) not in roads_names:
+                    cands.append((ctx.rnd.random(), ox, y, oz, d))
                 break
     cands.sort()
     chosen = []
     for _, x, y, z, d in cands:
-        if len(chosen) >= max_n:
-            break
-        if any(max(abs(x - a), abs(z - c)) < spacing for a, c in [(a, c) for a, _, c, _d in chosen]):
+        if any(max(abs(x - a), abs(z - c)) < 5 for a, c in [(a, c) for a, _, c, _d in chosen]):
             continue
         if any(abs(x - a) + abs(z - c) < 5 for a, c in existing):
             continue
@@ -539,15 +554,60 @@ def open_cells(ctx, min_open=1):
     return out
 
 
+def carriageway(ctx):
+    """Standing cells on the carriageway, by the same rule as the audit (`audit_interiors.carriage_layer`)."""
+    import numpy as np
+    import audit_interiors as AU
+    try:
+        d = street_materials_split(ctx.city)
+    except Exception:
+        return set()
+    roads, kerbs = d
+    if not roads:
+        return set()
+    out = set()
+    y = ctx.surface + 1
+    rd = np.zeros((ctx.sx, ctx.sz), dtype=bool)
+    kd = np.zeros((ctx.sx, ctx.sz), dtype=bool)
+    for x in range(ctx.sx):
+        for z in range(ctx.sz):
+            nm = base(ctx.key(x, y - 1, z)).split(':')[-1]
+            rd[x, z] = nm in roads
+            kd[x, z] = nm in kerbs
+    lay = AU.carriage_layer(rd, kd)
+    for x, z in zip(*np.nonzero(lay)):
+        out.add((int(x), y, int(z)))
+    return out
+
+
+def street_materials_split(city):
+    import json
+    p = Path(__file__).resolve().parent / 'furnished' / (city + '.json')
+    d = json.loads(p.read_text(encoding='utf8'))
+    return set(d.get('_road', [])), set(d.get('_kerb', []))
+
+
 def place_outdoor(ctx, bid, n=1, mode='open', near=(24, 24), spacing=5, min_open=1, floors=None, radius=None, rows=None):
     """Plaza pieces. mode: open (surrounded by free ground), centre (nearest the middle of the piece),
     wall (against a building front), edge (open cell next to a wall, facing away from it)."""
     is_tall = KINDS[bid].startswith('TALL')
     cands = []
+    # street furniture never stands on the carriageway: stacks, boards and posts go against a building front, benches on the pavement
+    roads, _ = road_cells(ctx)
+    carr = carriageway(ctx)
+    roads = roads | carr
+    against_wall = bid.endswith(('barrel_stack', 'crate_stack', 'sack_pile', 'notice_board', 'signpost'))
+    if against_wall and mode == 'open':
+        mode = 'wall'
     ring = set(open_cells(ctx, min_open)) if mode in ('open', 'centre') else None
     for (x, y, z), kind in ctx.stand.items():
         if kind != 'out' or not ctx.ok_cell(x, y, z, is_tall):
             continue
+        if (x, y, z) in carr:
+            continue
+        if (x, y, z) in roads:
+            if against_wall or bid.endswith(('market_stall', 'park_bench')) or all((x + dx, y, z + dz) in roads for dx, dz in DIRS.values()):
+                continue
         if floors and base(ctx.key(x, y - 1, z)) in floors:
             continue
         facing = 'south'
@@ -650,8 +710,21 @@ def load_piece(path):
     return f, t
 
 
+OUTDOOR = re.compile(r'(street_lamp|park_bench|signpost|notice_board|market_stall|hanging_sign)$')
+
+
 def dressed(f):
-    return any(str(c['Name']) in SALON for c in f['palette'])
+    """A piece is dressed once its streets carry Salon pieces (the rooms may hold some from tools/furnish.py already)."""
+    return any(str(c['Name']) in SALON and OUTDOOR.search(str(c['Name'])) for c in f['palette'])
+
+
+def furnished_rooms(city, name):
+    """Rooms tools/furnish.py already furnished in this piece: [(x1, y, z1, x2, z2)]."""
+    import json
+    p = Path(__file__).resolve().parent / 'furnished' / (city + '.json')
+    if not p.exists():
+        return []
+    return json.loads(p.read_text(encoding='utf8')).get(name, [])
 
 
 def apply(f, ctx):
@@ -682,6 +755,7 @@ def dress_piece(path, city, plan, out=None):
     if dressed(f):
         return None
     ctx = Ctx(f, t, path.stem, city, plan)
+    ctx.engine_rooms = furnished_rooms(city, path.stem)
     PL.dress(ctx, path.stem, plan, sys.modules[__name__])
     swap_blocks(ctx, plan)
     t2 = S.T(t.id, t.sx, t.sy, t.sz, 0)
@@ -749,6 +823,11 @@ def main():
             pieces += 1
             print(f'{city}/{name:18s} cells={n:<4d} {sum(stats.values()):>4d} pieces  {dict(stats.most_common(4))}', flush=True)
     print(f'city dressing: {pieces} pieces, {sum(total.values())} salon blocks, {len(total)} different')
+    if not src and not out:
+        import lighting      # every furnished room gets a believable light source where it is still dark (tools/lighting.py)
+        lighting.run(args)
+        import street_pass   # the last word on street furniture (after the light pass, which it reads; idempotent): tools/street_pass.py
+        street_pass.run(args)
 
 
 def job(a):

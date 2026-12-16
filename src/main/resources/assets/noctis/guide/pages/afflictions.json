@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Five afflictions strike when you are careless. Each has a cure."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Affliction",
+    "Cure"
+   ],
+   "rows": [
+    [
+     "Silver Poison",
+     "Antivenom Vial"
+    ],
+    [
+     "Bleeding",
+     "Antivenom Vial"
+    ],
+    [
+     "Garlic Burn",
+     "Rosewater Vial"
+    ],
+    [
+     "Blood Fever",
+     "Feverfew Tincture"
+    ],
+    [
+     "Moon Madness",
+     "Feverfew Tincture"
+    ]
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "antivenom_vial"
+  }
+ ]
+}

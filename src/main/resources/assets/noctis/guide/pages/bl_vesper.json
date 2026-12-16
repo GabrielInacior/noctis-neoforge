@@ -1,0 +1,45 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "oaths/vesper",
+   "w": 480,
+   "h": 270,
+   "cap": "The oath portrait of the Hall of Oaths."
+  },
+  {
+   "t": "bloodline",
+   "line": "vesper"
+  },
+  {
+   "t": "h",
+   "text": "How it plays"
+  },
+  {
+   "t": "p",
+   "text": "A melee duelist that heals by hurting. Every blow steals 5% of its damage as health, and the signature art, Reap, sweeps a 5-block arc for 6 damage and returns 1 HP for each foe it touches. A full armour set raises the lifesteal with the tier of the pieces. The weapon is the Crimson Scythe."
+  },
+  {
+   "t": "h",
+   "text": "Arts of this bloodline"
+  },
+  {
+   "t": "arts",
+   "pact": 1,
+   "line": "vesper"
+  },
+  {
+   "t": "h",
+   "text": "Oath, weapon and armour"
+  },
+  {
+   "t": "p",
+   "text": "The Oath is a one-use book: craft it, use it as a bound member of the pact and the bloodline is yours (the Hall of Oaths does the same without the item). The armour set and the signature weapon climb five tiers, from Initiate to Eternal. See [[gear_ladder|the gear ladder]]."
+  },
+  {
+   "t": "recipe",
+   "result": "oath_vesper",
+   "max": 1
+  }
+ ]
+}

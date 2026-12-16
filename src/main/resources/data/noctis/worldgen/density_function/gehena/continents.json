@@ -2,7 +2,7 @@
   "type": "minecraft:flat_cache",
   "argument": {
     "type": "minecraft:add",
-    "argument1": -0.12,
+    "argument1": 0.1,
     "argument2": {
       "type": "minecraft:shifted_noise",
       "noise": "minecraft:continentalness",

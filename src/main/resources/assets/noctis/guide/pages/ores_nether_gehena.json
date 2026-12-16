@@ -1,0 +1,83 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Cinnabar"
+  },
+  {
+   "t": "p",
+   "text": "Cinnabar ore appears in netherrack and blackstone in every Nether biome: 12 veins of 8 between 10 blocks above bedrock and 10 below the roof. Basalt deltas and soul sand valleys add 16 veins of 6. It drops 1 to 2 Cinnabar."
+  },
+  {
+   "t": "recipe",
+   "result": "vermilion_ingot",
+   "max": 1
+  },
+  {
+   "t": "h",
+   "text": "=Gehena"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ore",
+    "Rock",
+    "Where",
+    "Placement"
+   ],
+   "rows": [
+    [
+     "Gehenite",
+     "Abyssal slate",
+     "Every biome with abyssal slate underneath",
+     "5 veins of 4, heights -64 to 8"
+    ],
+    [
+     "Iolite",
+     "Rimeslate",
+     "Glacier of Sorrow",
+     "12 veins of 6, heights 0 to 160"
+    ],
+    [
+     "Saltpetre",
+     "Saltstone",
+     "Salt of Ashes",
+     "14 veins of 9, heights 0 to 160; drops 2 to 4"
+    ],
+    [
+     "Royal Garnet, Veil Silver, Cinder Opal",
+     "Abyssal slate",
+     "The biome of each house",
+     "16 veins of 7, heights -60 to 16"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Saltpetre and coal make gunpowder: two saltpetre and a coal give three gunpowder."
+  },
+  {
+   "t": "recipe",
+   "result": "gehenite_ingot",
+   "max": 1
+  },
+  {
+   "t": "p",
+   "text": "All seven Gehena gems (garnet, veil silver, opal, iolite, saltpetre, hemolite and umbral quartz) count for duplicating the Exalted template, so every region is worth mining."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "raw_gehenite",
+    "gehenite_ingot",
+    "iolite",
+    "saltpetre",
+    "royal_garnet",
+    "veil_silver",
+    "cinder_opal",
+    "hemolite",
+    "umbral_quartz"
+   ]
+  }
+ ]
+}

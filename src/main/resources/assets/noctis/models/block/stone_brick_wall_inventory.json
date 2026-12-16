@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "noctis:block/catacomb_slate_bricks"
+    "wall": "noctis:block/gloamstone_bricks"
   }
 }

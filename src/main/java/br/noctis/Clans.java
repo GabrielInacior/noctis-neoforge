@@ -44,7 +44,7 @@ final class Clans {
   static void target(LivingChangeTargetEvent e) {
     int f = faction(e.getEntity());
     var t = e.getNewAboutToBeSetTarget();
-    if (f != 0 && t != null && Sovereigns.boss(e.getEntity()) == 0 && friendly(f, t))
+    if (f != 0 && t != null && Sovereigns.boss(e.getEntity()) == 0 && Ladder.friendly(e.getEntity(), f, t))
       e.setCanceled(true);
   }
 
@@ -112,8 +112,10 @@ final class Clans {
         int role = i;
         if (nearby.stream()
             .noneMatch(
-                m -> faction(m) == home && m.getPersistentData().getIntOr("role", 0) == role))
-          spawn(l, a.blockPosition().offset((i - 1) * 2, 0, 1), home, i);
+                m -> faction(m) == home && m.getPersistentData().getIntOr("role", 0) == role)) {
+          var guard = spawn(l, a.blockPosition().offset((i - 1) * 2, 0, 1), home, i);
+          if (guard != null) NpcBrain.guard(guard, a.blockPosition(), home);
+        }
       }
       if (!l.isBrightOutside()) {
         int rival = l.dimension() == Gehena.KEY ? 3 : (home + l.getRandom().nextInt(2)) % 3 + 1;
@@ -131,7 +133,7 @@ final class Clans {
     int f = faction(m);
     if (f == 0) return;
     var enemy = m.getTarget();
-    if (enemy != null && friendly(f, enemy)) {
+    if (enemy != null && Ladder.friendly(m, f, enemy)) {
       m.setTarget(null);
       enemy = null;
     }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "noctis:ghostwood_planks"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "noctis:ghostwood_slab",
+    "count": 6
+  },
+  "group": "wooden_slab"
+}

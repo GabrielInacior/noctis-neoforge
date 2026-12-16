@@ -1,0 +1,52 @@
+{
+ "rooms": [
+  {
+   "kind": "beast_pen",
+   "x1": 16,
+   "z1": 38,
+   "x2": 40,
+   "z2": 70,
+   "y1": 4,
+   "y2": 11,
+   "pieces": 12,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "barracks",
+   "x1": 84,
+   "z1": 38,
+   "x2": 108,
+   "z2": 70,
+   "y1": 4,
+   "y2": 11,
+   "pieces": 90,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "antechamber",
+   "x1": 44,
+   "z1": 8,
+   "x2": 80,
+   "z2": 26,
+   "y1": 4,
+   "y2": 11,
+   "pieces": 14,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 44,
+   "z1": 82,
+   "x2": 80,
+   "z2": 100,
+   "y1": 4,
+   "y2": 11,
+   "pieces": 34,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

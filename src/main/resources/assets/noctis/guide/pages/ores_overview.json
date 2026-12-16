@@ -1,0 +1,69 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/ores",
+   "w": 480,
+   "h": 481,
+   "cap": "The ores of Noctis."
+  },
+  {
+   "t": "p",
+   "text": "All Noctis ores drop like vanilla ores: silk touch keeps the block and fortune multiplies the drop. Gem ores give experience when mined and metal ores when smelted. Every ore and every raw item smelts in a furnace or a blast furnace."
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Material",
+    "Found in",
+    "Used for"
+   ],
+   "rows": [
+    [
+     "Silver",
+     "Overworld, every biome",
+     "Silver Brand, Silver Shot"
+    ],
+    [
+     "Bloodstone",
+     "Overworld",
+     "Vampire gear: Initiate and Adept"
+    ],
+    [
+     "Moonsteel",
+     "Overworld",
+     "Werewolf gear: Initiate and Adept"
+    ],
+    [
+     "Sunstone",
+     "Overworld",
+     "Hunter gear: Initiate and Adept"
+    ],
+    [
+     "Cinnabar",
+     "=Nether",
+     "Vermilion Ingot: Ascendant gear"
+    ],
+    [
+     "Gehenite",
+     "=Gehena",
+     "Gehenite Ingot: Exalted gear and weapons"
+    ],
+    [
+     "Gehena gems",
+     "=Gehena",
+     "Template duplication, charms"
+    ],
+    [
+     "Primordial Core",
+     "Hollow Seraph",
+     "Eternal gear"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Detailed pages: [[ores_overworld|Overworld ores]], [[ores_nether_gehena|Nether and Gehena ores]] and [[ores_limiar|materials of the Threshold]]."
+  }
+ ]
+}

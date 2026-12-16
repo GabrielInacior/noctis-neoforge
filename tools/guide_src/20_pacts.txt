@@ -1,0 +1,110 @@
+@page pact_vampire | cat=pacts | icon=calice | see=bl_vesper,veil_exposure,blood_energy
+title: The Vampire Pact ¦ O pacto do Vampiro
+summary: Blood is the resource, night is the ally and the sun is the enemy. ¦ O Sangue é o recurso, a noite é a aliada e o sol é o inimigo.
+img: vesper_town | A Vesper town under a red sky: the Overworld home of the vampire courts. ¦ Uma cidade Vesper sob um céu vermelho: o lar dos vampiros no Mundo Superior.
+recipe: calice
+# What you are ¦ O que você é
+You hold the pact of Blood. Your resource is **Blood**; arts, forms and some gear spend it. Four bloodlines swear on this pact: [[bl_vesper|House Vesper]], [[bl_strigoi|Strigoi Brood]], [[bl_lilin|Lilin Coven]] and [[bl_draugr|Draugr Host]]. ¦ Você tem o pacto do Sangue. Seu recurso é o **Sangue**; artes, formas e parte do equipamento o gastam. Quatro linhagens juram sobre este pacto: [[bl_vesper|Casa Vesper]], [[bl_strigoi|Ninhada Strigoi]], [[bl_lilin|Sabá Lilin]] e [[bl_draugr|Hoste Draugr]].
+# Gaining Blood ¦ Ganhando Sangue
+- Sneak and use an animal or villager with an empty hand: +20 Blood and 2 HP, at most once every 5 seconds. ¦ Agache e use um animal ou aldeão com a mão vazia: +20 de Sangue e 2 de vida, no máximo uma vez a cada 5 segundos.
+- A glass bottle in the offhand collects a Blood Vial instead. Drinking a vial restores 25 Blood. ¦ Uma garrafa de vidro na mão secundária coleta um Frasco de Sangue. Beber um frasco restaura 25 de Sangue.
+- Kills, rites, the Blood Web and gear all add energy: see [[blood_energy|Energy]]. ¦ Mortes, ritos, a Teia de Sangue e o equipamento também adicionam energia: veja [[blood_energy|Energia]].
+- Blood falls by 1 every 30 seconds and refills hunger when it drops under 18. Empty Blood causes weakness. ¦ O Sangue cai 1 a cada 30 segundos e reabastece a fome quando ela fica abaixo de 18. Sangue vazio causa fraqueza.
+# Dangers ¦ Perigos
+!warn Open sunlight outside rain ignites an unprotected vampire. A helmet, shelter or the Nightwing form protects you. The Rite of the Shroud (sunstone, obsidian, ichor) blocks sunburn for 5 minutes. ¦ A luz aberta do sol fora da chuva incendeia um vampiro desprotegido. Um elmo, abrigo ou a forma Asa Noturna protegem você. O Rito da Mortalha (pedra-solar, obsidiana, ícor) bloqueia a queimadura por 5 minutos.
+The Silver Brand weakens you and hits you for 1.5x damage. Biting a villager reveals you for 30 seconds and raises your [[veil_exposure|Exposure]]. ¦ A Marca de Prata enfraquece você e causa 1,5x de dano em você. Morder um aldeão revela você por 30 segundos e aumenta sua [[veil_exposure|Exposição]].
+# Tools of the night ¦ Ferramentas da noite
+- **Coffin:** rest in one to heal fully, calm your Exposure and set your return point. Alone in the world, you sleep through the day. See [[coffins|Coffins]]. ¦ **Caixão:** descanse em um para se curar por completo, acalmar sua Exposição e definir seu ponto de retorno. Sozinho no mundo, você dorme durante o dia. Veja [[coffins|Caixões]].
+- **Thralls:** the Rite of Binding (vampire only) binds the nearest villager as a Thrall. ¦ **Servos:** o Rito da Vinculação (apenas vampiros) prende o aldeão mais próximo como Servo.
+- **Nightwing:** the first form. A bat at first, then a half-form, finally the full monster of your bloodline as your stage grows. Flight, speed and fangs. ¦ **Asa Noturna:** a primeira forma. Um morcego no início, depois uma meia-forma e por fim o monstro completo da sua linhagem conforme seu estágio cresce. Voo, velocidade e presas.
+- **Blood Basin and Blood Press:** an automatic Ichor line, see [[estate|The Estate]]. ¦ **Bacia de Sangue e Prensa de Sangue:** uma linha automática de Ícor, veja [[estate|A Propriedade]].
+check: pact oath feed coffin thrall
+index: bloodlines
+
+@page pact_werewolf | cat=pacts | icon=presa | see=bl_frost,veil_exposure,blood_energy
+title: The Werewolf Pact ¦ O pacto do Lobisomem
+summary: Fury from every kill, packs, claws and a beast that grows with you. ¦ Fúria a cada morte, matilhas, garras e uma fera que cresce com você.
+img: forms | The forms of the werewolf lines grow with the stage. ¦ As formas das linhagens de lobisomem crescem com o estágio.
+recipe: presa
+# What you are ¦ O que você é
+You hold the pact of Fury. Five bloodlines swear on it: [[bl_frost|Frostfang]], [[bl_moonhowl|Moonhowl Pack]], [[bl_bloodmaw|Bloodmaw Ravagers]], [[bl_thornhide|Thornhide Circle]] and the [[bl_bjorn|Bjornheim Hold]]. ¦ Você tem o pacto da Fúria. Cinco linhagens juram sobre ele: [[bl_frost|Frostfang]], [[bl_moonhowl|Matilha Moonhowl]], [[bl_bloodmaw|Devastadores Bloodmaw]], [[bl_thornhide|Círculo Thornhide]] e a [[bl_bjorn|Fortaleza de Bjornheim]].
+# Gaining Fury ¦ Ganhando Fúria
+- Every monster kill gives 15 Fury. Food is still consumed. ¦ Cada monstro morto dá 15 de Fúria. A comida continua sendo consumida.
+- Darkness gives you speed. ¦ A escuridão dá velocidade a você.
+- Rites, the Blood Web and gear add energy as well: see [[blood_energy|Energy]]. ¦ Ritos, a Teia de Sangue e o equipamento também adicionam energia: veja [[blood_energy|Energia]].
+# Dangers ¦ Perigos
+The Silver Brand weakens you and hits you for 1.8x damage, the most of any pact. Beware the Moon Madness affliction. Hunters guard their posts and strike a shapeshifter on sight. ¦ A Marca de Prata enfraquece você e causa 1,8x de dano em você, o maior de todos os pactos. Cuidado com a aflição Loucura Lunar. Caçadores vigiam seus postos e atacam um metamorfo ao avistá-lo.
+# Tools of the pack ¦ Ferramentas da matilha
+- **Direwolf:** the first form. Bigger and stronger, with speed, leaps and savage bites. Transform in open spaces. ¦ **Lobo Atroz:** a primeira forma. Maior e mais forte, com velocidade, saltos e mordidas selvagens. Transforme-se em espaços abertos.
+- **Packs and dens:** werewolf settlements gather at their den every evening and all night at the full moon; a howl is answered by neighbouring packs. See [[factions_overview|Factions]]. ¦ **Matilhas e tocas:** os assentamentos de lobisomens se reúnem na toca toda noite e a noite toda na lua cheia; um uivo é respondido pelas matilhas vizinhas. Veja [[factions_overview|Facções]].
+- **Lunar Seal:** at Blood Level 2, the amethyst block over a lodestone in the stone circle of the Threshold lowers your form cooldown to 26 seconds. See [[seals|Seals]]. ¦ **Selo Lunar:** no Nível de Sangue 2, o bloco de ametista sobre um ímã no círculo de pedras do Limiar reduz a recarga da forma para 26 segundos. Veja [[seals|Selos]].
+check: pact oath form
+index: bloodlines
+
+@page pact_hunter | cat=pacts | icon=medalha | see=bl_dawn,silver_gear,blood_energy
+title: The Hunter Pact ¦ O pacto do Caçador
+summary: Focus that returns on its own, silver, light and four orders of hunters. ¦ Foco que volta sozinho, prata, luz e quatro ordens de caçadores.
+img: allies | Hunter companions and allies. ¦ Companheiros e aliados do caçador.
+recipe: medalha
+# What you are ¦ O que você é
+You hold the pact of Focus and you stay human. Four bloodlines swear on it: [[bl_dawn|Dawn Order]], [[bl_gunwarden|Gunwardens]], [[bl_arcanum|Arcanum]] and [[bl_nightblade|Nightblades]]. You gain armor and attack speed per stage and strike clan guards 15% harder. ¦ Você tem o pacto do Foco e continua humano. Quatro linhagens juram sobre ele: [[bl_dawn|Ordem da Aurora]], [[bl_gunwarden|Gunwardens]], [[bl_arcanum|Arcanum]] e [[bl_nightblade|Nightblades]]. Você ganha armadura e velocidade de ataque a cada estágio e golpeia os guardas de clã 15% mais forte.
+# Gaining Focus ¦ Ganhando Foco
+- Every monster kill gives 15 Focus and 1 more returns every 10 seconds. ¦ Cada monstro morto dá 15 de Foco e 1 a mais volta a cada 10 segundos.
+- Hearts and hunger use the vanilla display. ¦ Corações e fome usam o visual do jogo base.
+# Tools of the Order ¦ Ferramentas da Ordem
+- **Bounty Board:** take a contract, slay the marked monsters and return. Each pays Blood XP, 40 Focus, emeralds and Ichor, and every third contract adds a Blank Rune. ¦ **Quadro de Recompensas:** aceite um contrato, mate os monstros marcados e volte. Cada um paga XP de Sangue, 40 de Foco, esmeraldas e Ícor, e a cada terceiro contrato soma uma Runa em Branco.
+recipe: bounty_board
+- **Warding Lantern:** a lantern of sunstone burns the undead and rival clan guards within 8 blocks. Ring your camp with them. ¦ **Lanterna de Proteção:** uma lanterna de pedra-solar queima os mortos-vivos e os guardas de clãs rivais em 8 blocos. Cerque seu acampamento com elas.
+recipe: warding_lantern
+- **Silver:** the Silver Brand and Silver Shot. See [[silver_gear|Silver]]. ¦ **Prata:** a Marca de Prata e a Bala de Prata. Veja [[silver_gear|Prata]].
+- **Warden Plate:** the first form. Resistance, speed and a glow that unmasks monsters. ¦ **Armadura do Guardião:** a primeira forma. Resistência, velocidade e um brilho que desmascara monstros.
+check: pact oath form bounty
+index: bloodlines
+
+@page blood_energy | cat=pacts | icon=ichor | see=web_overview,pact_choice
+title: Energy: Capacity and Sources ¦ Energia: capacidade e fontes
+summary: How big your Blood, Fury or Focus bar is, and everything that refills it. ¦ Quão grande é sua barra de Sangue, Fúria ou Foco, e tudo o que a reabastece.
+# Capacity ¦ Capacidade
+Your base capacity is 100 at Stage I, 120 at Stage II and 140 at Stage III, with 20 more once you have felled all three Sovereigns of the Threshold. The Blood Web (Energy Capacity nodes), some bloodlines, Umbra runes and charms add to it. ¦ Sua capacidade base é 100 no Estágio I, 120 no Estágio II e 140 no Estágio III, com mais 20 depois que você derrotar os três Soberanos do Limiar. A Teia de Sangue (nós de Capacidade de Energia), algumas linhagens, runas Umbra e amuletos somam a ela.
+# Sources ¦ Fontes
+- Your pact's own refill: feeding (vampire), kills (werewolf and hunter). See the pact pages. ¦ A recarga própria do seu pacto: alimentar-se (vampiro), mortes (lobisomem e caçador). Veja as páginas dos pactos.
+- An offering of Ichor at a Pact Altar: +60 energy and regeneration. Offers share a 60 second cooldown. ¦ Uma oferenda de Ícor em um Altar do Pacto: +60 de energia e regeneração. As oferendas compartilham uma recarga de 60 segundos.
+- The Blood Web: Energy Gain nodes raise every refill. ¦ A Teia de Sangue: nós de Ganho de Energia aumentam toda recarga.
+# Energy from gear ¦ Energia do equipamento
+Gear adds four slow sources: accessories, armour pieces of your own pact, a full set of one bloodline and runes. Together they are capped at 30 energy per minute, 3 per hit, 8 per kill and 4 per strike taken. Tooltips show the numbers. ¦ O equipamento adiciona quatro fontes lentas: acessórios, peças de armadura do seu pacto, um conjunto completo de uma linhagem e runas. Juntas, são limitadas a 30 de energia por minuto, 3 por golpe, 8 por morte e 4 por golpe sofrido. As dicas mostram os números.
+T| Armour tier ¦ Nível de armadura | Per piece, per minute ¦ Por peça, por minuto | Set multiplier ¦ Multiplicador de conjunto
+R| Initiate ¦ Iniciado | 0.3 | 0.5
+R| Adept ¦ Adepto | 0.6 | 1
+R| Ascendant ¦ Ascendente | 1 | 1.6
+R| Exalted ¦ Exaltado | 1.5 | 2.4
+R| Eternal ¦ Eterno | 2.2 | 3.4
+T| Bloodline set ¦ Conjunto da linhagem | Adept ¦ Adepto | Eternal ¦ Eterno
+R| House Vesper ¦ Casa Vesper | 0.5 per hit ¦ 0,5 por golpe | 1.7 per hit ¦ 1,7 por golpe
+R| Strigoi Brood ¦ Ninhada Strigoi | 3 per minute, also at night ¦ 3 por minuto, também à noite | 10.2 per minute, also at night ¦ 10,2 por minuto, também à noite
+R| Lilin Coven ¦ Sabá Lilin | 5 per minute ¦ 5 por minuto | 17 per minute ¦ 17 por minuto
+R| Draugr Host ¦ Hoste Draugr | 0.8 when struck ¦ 0,8 ao ser atingido | 2.72 when struck ¦ 2,72 ao ser atingido
+R| Frostfang | 0.3 per hit and when struck ¦ 0,3 por golpe e ao ser atingido | 1.02 per hit and when struck ¦ 1,02 por golpe e ao ser atingido
+R| Moonhowl Pack ¦ Matilha Moonhowl | 6 per minute at night ¦ 6 por minuto à noite | 20.4 per minute at night ¦ 20,4 por minuto à noite
+R| Bloodmaw Ravagers ¦ Devastadores Bloodmaw | 0.4 per hit, 1.5 per kill ¦ 0,4 por golpe, 1,5 por morte | 1.36 per hit, 5.1 per kill ¦ 1,36 por golpe, 5,1 por morte
+R| Thornhide Circle ¦ Círculo Thornhide | 5 per minute ¦ 5 por minuto | 17 per minute ¦ 17 por minuto
+R| Bjornheim Hold ¦ Fortaleza de Bjornheim | 2 per minute, 0.6 when struck ¦ 2 por minuto, 0,6 ao ser atingido | 6.8 per minute, 2.04 when struck ¦ 6,8 por minuto, 2,04 ao ser atingido
+R| Dawn Order ¦ Ordem da Aurora | 6 per minute by day ¦ 6 por minuto de dia | 20.4 per minute by day ¦ 20,4 por minuto de dia
+R| Gunwardens | 0.4 per hit ¦ 0,4 por golpe | 1.36 per hit ¦ 1,36 por golpe
+R| Arcanum | 5 per minute, 0.2 per hit ¦ 5 por minuto, 0,2 por golpe | 17 per minute, 0.68 per hit ¦ 17 por minuto, 0,68 por golpe
+R| Nightblades | 0.5 per hit ¦ 0,5 por golpe | 1.7 per hit ¦ 1,7 por golpe
+These are meant to stretch a long fight, not replace your pact's own refill: even at the ceiling an art that costs 30 energy takes about a minute of waiting. ¦ Isso serve para estender uma luta longa, não para substituir a recarga do seu pacto: mesmo no teto, uma arte que custa 30 de energia leva cerca de um minuto de espera.
+
+@page veil_exposure | cat=pacts | icon=veil_charm | see=pact_vampire,pact_werewolf,coffins
+title: The Veil: Exposure and the Masquerade ¦ O Véu: Exposição e a Máscara
+summary: Vampires and werewolves must not be seen. How witnesses, Exposure and the hunt work. ¦ Vampiros e lobisomens não devem ser vistos. Como funcionam testemunhas, Exposição e a caçada.
+Vampires and werewolves must keep their nature secret from mortals. Feeding or changing in front of waking villagers raises your **Exposure**, which then falls by 1 each minute. Residents of settlements that see a deed also remember it: see [[grudge_ladder|the grudge ladder]]. ¦ Vampiros e lobisomens precisam manter sua natureza em segredo dos mortais. Alimentar-se ou transformar-se diante de aldeões acordados aumenta sua **Exposição**, que depois cai 1 por minuto. Os moradores de assentamentos que veem um ato também o lembram: veja [[grudge_ladder|a escada de rancor]].
+T| Exposure ¦ Exposição | Consequence ¦ Consequência
+R| 30 | Villagers sour on you ¦ Os aldeões se voltam contra você
+R| 60 | A Dawn Order party hunts you each night ¦ Um grupo da Ordem da Aurora caça você toda noite
+R| 90 | An Inquisitor leads the party. Killing the Inquisitor cools the trail by 40 ¦ Um Inquisidor lidera o grupo. Matar o Inquisidor esfria o rastro em 40
+# Staying hidden ¦ Permanecendo oculto
+- Feed on sleepers and keep Thralls. ¦ Alimente-se de adormecidos e mantenha Servos.
+- Rest in your Coffin: it calms Exposure. ¦ Descanse em seu Caixão: ele acalma a Exposição.
+- The Rite of Purity (two emeralds and a bloodrose petal) lowers Exposure by 50. ¦ O Rito da Pureza (duas esmeraldas e uma pétala de rosa-sangue) reduz a Exposição em 50.
+# The Blood Moon ¦ A Lua de Sangue
+The Rite of the Red Moon raises a Blood Moon in the Overworld at night. Until dawn, Eclipsed monsters stalk every bound soul. They pay 1.5x Blood XP and drop Eclipse Shards (rarely). It cannot be cast while a Blood Moon is up. ¦ O Rito da Lua Rubra ergue uma Lua de Sangue no Mundo Superior à noite. Até o amanhecer, monstros Eclipsados perseguem toda alma presa a um pacto. Eles pagam 1,5x de XP de Sangue e soltam Fragmentos do Eclipse (raramente). Não pode ser feito enquanto houver uma Lua de Sangue.

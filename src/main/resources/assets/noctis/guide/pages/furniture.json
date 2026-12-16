@@ -1,0 +1,107 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/interiors",
+   "w": 440,
+   "h": 412,
+   "cap": "Interiors of the towns, furnished with these blocks."
+  },
+  {
+   "t": "p",
+   "text": "Every furnishing is crafted from common materials. The towns and castles you find are decorated with the same blocks, so what you see in a house is what you can build."
+  },
+  {
+   "t": "h",
+   "text": "Seating and rooms"
+  },
+  {
+   "t": "p",
+   "text": "Pews come in left, middle and right pieces so a row can have arm-ends."
+  },
+  {
+   "t": "recipe",
+   "result": "chapel_pew"
+  },
+  {
+   "t": "recipe",
+   "result": "dawn_pew_middle"
+  },
+  {
+   "t": "items",
+   "ids": [
+    "vesper_armchair",
+    "vesper_desk",
+    "vesper_bookcase",
+    "vesper_wardrobe",
+    "vesper_hutch",
+    "vesper_tea_table",
+    "vesper_canopy_bed",
+    "vesper_fireplace",
+    "vesper_grandfather_clock",
+    "vesper_gramophone",
+    "vesper_harpsichord",
+    "vesper_upright_piano"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Frost and Bjornheim"
+  },
+  {
+   "t": "items",
+   "ids": [
+    "frost_hide_tent",
+    "frost_fur_pallet",
+    "frost_pelt_rack",
+    "frost_drying_rack",
+    "frost_stew_cauldron",
+    "frost_totem_pole",
+    "frost_rune_stone",
+    "frost_wolf_statue",
+    "frost_hearth"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Dawn"
+  },
+  {
+   "t": "items",
+   "ids": [
+    "dawn_bunk_bed",
+    "dawn_armour_stand",
+    "dawn_rifle_rack",
+    "dawn_ammunition_crates",
+    "dawn_training_dummy",
+    "dawn_pavise",
+    "dawn_bastion_cannon",
+    "dawn_gunsmith_bench"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "dining_table"
+  },
+  {
+   "t": "h",
+   "text": "Rugs and market"
+  },
+  {
+   "t": "p",
+   "text": "Each style has a rug in three pieces (centre, edge and corner) and a runner for corridors, plus market stalls, notice boards and wares."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "vesper_rug_center",
+    "vesper_rug_edge",
+    "vesper_rug_corner",
+    "vesper_runner",
+    "vesper_market_stall",
+    "vesper_notice_board",
+    "vesper_wares"
+   ]
+  }
+ ]
+}

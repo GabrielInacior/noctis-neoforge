@@ -14,11 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fiends2_common as C
 import bosses as B
 from PIL import Image
-import fiends2_thorns, fiends2_flesh, fiends2_spires, fiends2_cold, fiends2_kin, fiends2_undead, fiends2_hunters
+import fiends2_thorns, fiends2_flesh, fiends2_spires, fiends2_cold, fiends2_kin, fiends2_undead, fiends2_hunters, fiends2_limiar
 
 ROOT = C.ROOT
 A = ROOT / 'src/main/resources/assets/noctis'
-GROUPS = [fiends2_thorns, fiends2_flesh, fiends2_spires, fiends2_cold, fiends2_kin, fiends2_undead, fiends2_hunters]
+GROUPS = [fiends2_thorns, fiends2_flesh, fiends2_spires, fiends2_cold, fiends2_kin, fiends2_undead, fiends2_hunters, fiends2_limiar]
 KINDS = re.findall(r'new Kind\("([a-z_]+)", "([^"]+)", "([^"]*)", [^,]+, [^,]+, [^,]+, [^,]+, (?:true|false), 0x([0-9a-fA-F]+)',
                    (ROOT / 'src/main/java/br/noctis/Fiends.java').read_text(encoding='utf-8'))
 NEW = [f.__name__ for g in GROUPS for f in g.RIGS]
@@ -102,7 +102,10 @@ def _banner(text, h):
 
 
 if __name__ == '__main__':
+    if '--only-limiar' in sys.argv:   # the Limiar's five creatures only: python tools/fiends2.py --only-limiar [--gallery]
+        GROUPS = [fiends2_limiar]
+        NEW = [f.__name__ for f in fiends2_limiar.RIGS]
     C.build([f for g in GROUPS for f in g.RIGS])
     lang()
     eggs()
-    if '--gallery' in sys.argv: gallery()
+    if '--gallery' in sys.argv and '--only-limiar' not in sys.argv: gallery()

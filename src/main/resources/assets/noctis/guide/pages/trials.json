@@ -1,0 +1,31 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Trials open at Blood Level 6 and the recommended level is 8. Win any one of them, reach Blood Level 8 and your blood awakens into Stage II."
+  },
+  {
+   "t": "rites",
+   "filter": "trial"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Each Trial boss has 420 to 480 health and deals 0.9 to 0.95x damage.",
+    "They drop two Pact Upgrade Templates and weapons of their kind. The first victory pays Blood XP.",
+    "Fights: [[gorged_one|the Gorged One]], [[fenrath|Fenrath]] and [[kael|Kael]]."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "trial"
+    },
+    {
+     "id": "stage2"
+    }
+   ]
+  }
+ ]
+}

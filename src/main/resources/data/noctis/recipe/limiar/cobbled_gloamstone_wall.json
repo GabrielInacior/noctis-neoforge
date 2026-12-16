@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "noctis:cobbled_gloamstone"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "id": "noctis:cobbled_gloamstone_wall",
+    "count": 6
+  }
+}

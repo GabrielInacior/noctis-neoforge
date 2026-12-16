@@ -31,7 +31,8 @@ public class NoctisClient {
       SCROLL = new KeyMapping("key.noctis.scroll", GLFW.GLFW_KEY_G, CATEGORY),
       WHEEL = new KeyMapping("key.noctis.radial", GLFW.GLFW_KEY_X, CATEGORY),
       WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_J, CATEGORY),
-      LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_L, CATEGORY);
+      LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_L, CATEGORY),
+      GUIDE = new KeyMapping("key.noctis.guide", GLFW.GLFW_KEY_H, CATEGORY);
   // Keys that only work inside the mod's menus. They sit in the GUI conflict context, so they never
   // clash with movement or hotbar keys, and every one of them can be rebound in Controls.
   static final net.neoforged.neoforge.client.settings.IKeyConflictContext MENU = net.neoforged.neoforge.client.settings.KeyConflictContext.GUI;
@@ -73,6 +74,8 @@ public class NoctisClient {
       if (pact == 0) return;
       var mine = current != null && current.path() == pact;
       e.getToolTip().add(1, net.minecraft.network.chat.Component.literal(TC.s("%s pact only", TC.s(Exclusive.NAMES[pact]))).withColor(mine ? 0x9cdeb2 : 0xe0354f));
+      int need = Exclusive.levelOf(e.getItemStack());
+      if (need > 1) e.getToolTip().add(2, net.minecraft.network.chat.Component.literal(TC.s("Wear or wield at Blood Level %s", need)).withColor(0x8f8a98));
     });
     // Hellfire flows with its own crimson-violet textures.
     bus.addListener((net.neoforged.neoforge.client.event.RegisterFluidModelsEvent e) ->
@@ -85,6 +88,8 @@ public class NoctisClient {
             {
               e.registerEntityRenderer(Dread.BOSS.get(), DreadRenderer::new);
               for (var h : Fiends.HOLDERS) e.registerEntityRenderer(h.get(), FiendRenderer::new);
+              for (var h : Minions.HOLDERS) e.registerEntityRenderer(h.get(), MinionRenderer::new);
+              e.registerEntityRenderer(Fx.TYPE.get(), FxRenderer::new);
               e.registerEntityRenderer(Denizens.DENIZEN.get(), DenizenRenderer::new);
               e.registerEntityRenderer(Hall.MANIFEST.get(), ManifestRenderer::new);
             });
@@ -133,6 +138,7 @@ public class NoctisClient {
     e.register(WHEEL);
     e.register(WEB);
     e.register(LIBRARY);
+    e.register(GUIDE);
     e.register(CYCLE);
     e.register(PAGE_PREV);
     e.register(PAGE_NEXT);
@@ -148,6 +154,7 @@ public class NoctisClient {
     e.register(Arts.Sync.TYPE, (msg, ctx) -> ArtScreen.sync = msg);
     e.register(Forms.State.TYPE, (msg, ctx) -> QuickCast.form = msg);
     e.register(Hall.Open.TYPE, (msg, ctx) -> Minecraft.getInstance().setScreen(new HallScreen(msg.line())));
+    e.register(Guide.Sync.TYPE, (msg, ctx) -> Guide.progress = msg);
   }
 
   static void receive(Ledger msg) {
@@ -234,6 +241,7 @@ public class NoctisClient {
       current = null;
       ArtScreen.sync=null;
       WebScreen.web=null;
+      Guide.progress=null;
       return;
     }
     QuickCast.settle();
@@ -251,6 +259,7 @@ public class NoctisClient {
       else if (FORM.consumeClick()) command("form");
       else if (WEB.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new WebScreen());}
       else if (LIBRARY.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ArtScreen(current.path()));}
+      else if (GUIDE.consumeClick()) GuideScreen.open(null);
     }
     if (!mc.isPaused()) casts.removeIf(this::animate);
     if (mc.player.tickCount % 10 == 0) grade(mc);

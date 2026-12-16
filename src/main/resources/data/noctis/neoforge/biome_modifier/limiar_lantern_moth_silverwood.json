@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:silverwood"
+  ],
+  "spawners": {
+    "type": "noctis:lantern_moth",
+    "weight": 24,
+    "minCount": 3,
+    "maxCount": 5
+  }
+}

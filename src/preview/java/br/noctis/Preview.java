@@ -99,7 +99,7 @@ public final class Preview {
       mc.options.pauseOnLostFocus = false;
       mc.createWorldOpenFlows()
           .createFreshLevel(
-              "Noctis_" + System.currentTimeMillis(),
+              System.getProperty("noctis.world", "Noctis_" + System.currentTimeMillis()),
               new LevelSettings(
                   "Preview",
                   GameType.CREATIVE,

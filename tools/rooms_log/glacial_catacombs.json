@@ -1,0 +1,148 @@
+{
+ "rooms": [
+  {
+   "kind": "crypt_hall",
+   "x1": 50,
+   "z1": 14,
+   "x2": 80,
+   "z2": 38,
+   "y1": 44,
+   "y2": 52,
+   "pieces": 31,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "ossuary_hall",
+   "x1": 50,
+   "z1": 92,
+   "x2": 80,
+   "z2": 116,
+   "y1": 44,
+   "y2": 52,
+   "pieces": 49,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 12,
+   "z1": 50,
+   "x2": 36,
+   "z2": 80,
+   "y1": 44,
+   "y2": 52,
+   "pieces": 64,
+   "asked": 26,
+   "undone": 0
+  },
+  {
+   "kind": "prison_block",
+   "x1": 94,
+   "z1": 50,
+   "x2": 118,
+   "z2": 80,
+   "y1": 44,
+   "y2": 52,
+   "pieces": 24,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "torture_chamber",
+   "x1": 12,
+   "z1": 10,
+   "x2": 40,
+   "z2": 30,
+   "y1": 28,
+   "y2": 36,
+   "pieces": 25,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "barracks",
+   "x1": 88,
+   "z1": 12,
+   "x2": 118,
+   "z2": 38,
+   "y1": 28,
+   "y2": 36,
+   "pieces": 87,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "chapel",
+   "x1": 12,
+   "z1": 54,
+   "x2": 30,
+   "z2": 76,
+   "y1": 28,
+   "y2": 36,
+   "pieces": 49,
+   "asked": 14,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 100,
+   "z1": 54,
+   "x2": 118,
+   "z2": 76,
+   "y1": 28,
+   "y2": 36,
+   "pieces": 45,
+   "asked": 14,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 12,
+   "z1": 90,
+   "x2": 42,
+   "z2": 118,
+   "y1": 28,
+   "y2": 36,
+   "pieces": 30,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 88,
+   "z1": 90,
+   "x2": 118,
+   "z2": 118,
+   "y1": 28,
+   "y2": 36,
+   "pieces": 30,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "antechamber",
+   "x1": 44,
+   "z1": 98,
+   "x2": 70,
+   "z2": 122,
+   "y1": 12,
+   "y2": 20,
+   "pieces": 36,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 100,
+   "z1": 54,
+   "x2": 122,
+   "z2": 76,
+   "y1": 12,
+   "y2": 20,
+   "pieces": 29,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "noctis:mirror_glass",
+    "C": "noctis:chiseled_gloamstone",
+    "P": "noctis:polished_gloamstone"
+  },
+  "pattern": [
+    " G ",
+    " C ",
+    " P "
+  ],
+  "result": {
+    "id": "noctis:mirror_monolith",
+    "count": 1
+  }
+}

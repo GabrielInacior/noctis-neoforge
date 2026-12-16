@@ -1,0 +1,85 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Pact",
+     "The oath that makes you a vampire, a werewolf or a hunter."
+    ],
+    [
+     "Bloodline",
+     "One of thirteen paths inside a pact, with its own arts, forms and gear."
+    ],
+    [
+     "Blood XP, Blood Level",
+     "Your renown. The level opens stages, gear, rites and bosses."
+    ],
+    [
+     "Stage",
+     "A band of Blood Levels, from I to VI."
+    ],
+    [
+     "Blood, Fury, Focus",
+     "The energy of vampires, werewolves and hunters."
+    ],
+    [
+     "Blood Web",
+     "The map of nodes where you spend points."
+    ],
+    [
+     "Art",
+     "A spell or technique, cast from an equipped slot."
+    ],
+    [
+     "Mastery",
+     "How well you know an art; it grows with use."
+    ],
+    [
+     "Form",
+     "A transformation, such as bat, wolf or the hunter stance."
+    ],
+    [
+     "Rite",
+     "An offering placed on a Pact Altar."
+    ],
+    [
+     "Ichor",
+     "Pressed blood, the main offering."
+    ],
+    [
+     "Rune, Socket",
+     "A carved stone you set into a socket of gear."
+    ],
+    [
+     "Exposure",
+     "How much mortals have seen of your nature."
+    ],
+    [
+     "Standing",
+     "What a faction thinks of you, from refusal to honour."
+    ],
+    [
+     "Grudge",
+     "What a faction holds against you; a ladder of eight rungs."
+    ],
+    [
+     "Threshold (Limiar)",
+     "The mirror world reached by the Threshold Mirror."
+    ],
+    [
+     "=Gehena",
+     "The deep realm beyond the Crimson Gate."
+    ],
+    [
+     "Thrall",
+     "A villager bound by a vampire."
+    ],
+    [
+     "Eclipsed",
+     "A monster empowered by the Blood Moon."
+    ]
+   ]
+  }
+ ]
+}

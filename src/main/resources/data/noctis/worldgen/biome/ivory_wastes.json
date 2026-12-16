@@ -90,29 +90,9 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:fox",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 6
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
@@ -134,34 +114,34 @@
         "weight": 35
       },
       {
-        "type": "minecraft:stray",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 40
-      },
-      {
-        "type": "minecraft:skeleton",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:spider",
+        "type": "noctis:crypt_archer",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 20
+        "weight": 30
       },
       {
-        "type": "minecraft:enderman",
+        "type": "noctis:crypt_arbalist",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 12
+      },
+      {
+        "type": "noctis:grave_knight",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 12
+      },
+      {
+        "type": "noctis:grave_herald",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 8
+      },
+      {
+        "type": "noctis:feral_vampire",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 5
+        "weight": 15
       }
     ],
     "underground_water_creature": [],

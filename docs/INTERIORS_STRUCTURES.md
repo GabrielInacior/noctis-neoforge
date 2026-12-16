@@ -1,0 +1,505 @@
+# Interiors outside the towns (Epic 1, part 2)
+
+Status 16/12/2026. Method and engine for the **dungeons and single-piece structures**; the town buildings are in [INTERIORS](INTERIORS.md). Labels: **implemented** (code and NBT regenerated), **observed** (seen in plan or isometric renders and in the audit, not in the game), **inferred** (reasoned from rules), **to test** (needs a client run, see TESTING).
+
+## What exists
+
+59 structures outside the towns: 38 single templates (`structure/<id>.nbt`, written by `tools/structures.py`) and 21 dungeons (`structure/dungeons/<id>/`, jigsaw pieces, written by `tools/dungeons.py`). The 36 ward pieces under `structure/wards/` belong to the town system and were not reviewed. Hall.java was not touched.
+
+Honest scope (third batch, 16/12/2026): **thirteen dungeons are authored room by room**: black_cathedral, crimson_castle, cinder_forge (second batch) and blood_citadel, bone_basilica, void_cathedral, glacial_catacombs, werewolf_den, witchfinder_spire, gallows_fort, plague_asylum, sunken_catacombs, drowned_abbey (third batch). Their underground rooms (crypt, ossuary, prison, treasury, vault, torture, ritual, forge) and the boss antechambers of the boss dungeons are built from recipes by `tools/dungeon_auto.py`. The other **eight dungeons** (bone_colosseum, silver_mine, basalt_prison, astral_observatory, end_ossuary, flesh_labyrinth, ivory_colossus, bjornheim_mead_hall) have the whole-template passes and the generic recipes only. The **38 singles** have light, orientation, chest settling and a few hand fixes; their rooms are the generators' own. The room-by-room status of each structure is in the table below and in "Third batch".
+
+## Ranked list and status
+
+Rank 1, bosses and main bases (player meets them first)
+
+| Structure | Generator | Status |
+|---|---|---|
+| black_cathedral (dungeon, Overworld) | dungeons.py + dungeon_dress.py zones | **Room by room**: nave with 8 rows of pews facing the altar, aisle carpet, lectern; choir stalls and candelabra; crossing tomb; sacristy; side chapels with altar groups; scriptoria; baptistery; ossuary; shrine; chests only in sacristy, scriptoria, chapels, ossuary. 55 lamp posts, spawners on plinths. The old pews faced away from the altar (fixed). |
+| crimson_castle (dungeon, Maren) | dungeons.py | Recipes for bailey chapel (pews, carpet) and barracks (beds, chest barrel), lamp posts on the keep floors, trapped-chest vault fixed (see below). Throne hall/keep rooms not authored. Arena untouched. |
+| blood_citadel, bone_basilica, void_cathedral, glacial_catacombs, werewolf_den, witchfinder_spire, gallows_fort, plague_asylum, sunken_catacombs, drowned_abbey | dungeons.py, dungeon_dress.py, dungeon_auto.py, dungeon_caves.py | **Room by room** (third batch, see "Third batch"). |
+| cinder_forge | dungeons.py, dungeon_rooms.py | Room by room (second batch); the south-west prison keeps the generator's decoration (since the third batch's `prison` recipe exists it could use it). |
+| bone_colosseum, silver_mine, basalt_prison, astral_observatory, end_ossuary, flesh_labyrinth, ivory_colossus, bjornheim_mead_hall | dungeons.py | **Fourth batch: room by room (see below).** Earlier note: generic passes plus the recipes of the seven first kinds and, where they have the kinds, the auto recipes. astral_observatory: the four dead stairs are fixed (cornice and floor border no longer cover the stairwell). Not authored. |
+| Hall of Oaths | Hall.java | Not touched (owner rule). |
+
+Rank 2 to 4, singles (castle_dress.py: light and orientation only)
+
+blood_cathedral, vesper_manor, vesper_city, thorn_court, ivory_keep, seraph_gate, vharn_citadel, nyx_sanctum, cinder_palace, dawn_chapel, penitent_monastery, scarlet_belfry, lilin_spire, ember_bastion, fang_hold, frost_longhouse, winter_lodge, winter_moot, gunwarden_watchtower, hunter_village, hunters_last_stand, lantern_hospice, nightblade_hideout, bloodmaw_camp, ashen_warren, velvet_caravan, draugr_barrow, strigoi_crypt, moonhowl_circle, thornhide_grove, witchfinder_pyre, vesper_blood_shrine, void_observatory, arcanum_observatory, capela, circulo, sunken_cathedral, bjorn_longship. Left with their original rooms. Their remaining faults (open-floor chests: frost_longhouse 3, gunwarden_watchtower 2, draugr_barrow 2, void_observatory 2, strigoi_crypt 2, ashen_warren 2; shut chests in seraph_gate and sunken_cathedral; floating pieces in arcanum_observatory 3) are in the audit table.
+
+## Room-by-room method
+
+A dungeon room is a `rooms.Zone`: a rectangle on one floor with a **kind** (purpose), read for its openings (a doorway keeps three free cells inward, an open side stays open). A recipe places pieces with an **access cell**; `Zone.finish()` flood-fills the floor from the doors and **undoes** every piece that cuts a route or whose access cell is unreachable. Wall furniture (bookcases, racks, thrones) needs a wall behind it over its full height. Loot logic: a chest goes only where the kind says so (sacristy, scriptorium, armory, barracks barrel, treasury, ossuary, boss antechamber), against a wall, front free, lid free, with the loot table the generator already used (`dungeons/<id>_{common,rich,vault}`); no new table was created.
+
+| Kind | Recipe contents |
+|---|---|
+| nave / chapel | altar group (altar, candelabra, kneeler, statue), pews in rows facing the altar with a 2-wide aisle, aisle carpet, wall bays (candelabrum, banner, statue), lectern |
+| side chapel, sacristy, baptistery | small altar group or font, vestment chest (sacristy), bays |
+| scriptorium, library | reading desks with lecterns, bookcases against walls, a false bookcase and cache kept from the old generator |
+| feast hall | long tables with benches in rows, hearth, trophies, banners, chandelier |
+| barracks | bunks along the walls, footlockers, weapon rack, barrel |
+| armory | racks, anvil, dummies, weapon chest |
+| laboratory | cauldron and brewing benches, shelves, reagent chest |
+| kitchen, cellar | hearth and tables, wine racks, barrels |
+| ossuary, shrine | niches with skulls and candles, small altar, urn |
+| treasury, vault | display plinths and a gold dais; chests with the vault table (tier 3) in the wall slots, nothing in the open (crimson_castle, the vaults of the third batch) |
+| war room, bedchamber, throne hall | map table and banners; bed pair, wardrobe, private altar; dais, throne, long carpet, braziers (crimson_castle) |
+| watch room | racks, arrow barrels, braziers, map table with two stools, sentry bunk (gallows_fort, plague_asylum) |
+| ward, surgery, torture chamber | beds in rows with curtains; operating tables, instrument shelves; racks, iron maidens, blood pools (plague_asylum, gallows_fort, sunken_catacombs) |
+| crypt hall, ossuary hall | sarcophagus bays (an inner double row when the room is 14 or more wide), altar, black carpet, an opened sarcophagus, braziers; ossuary shelves and skull heaps |
+| prison block | 3x3 cells with iron bars and doors, a cot, a chained prisoner or hay, a cauldron; guard desk, iron maiden or rack at the end, runner, lanterns |
+| ritual chamber | rune ring and cross inlaid in the floor, blood altar on a plinth, ring of eight candelabra and skull candles, braziers on the diagonals, statues and banners in the bays |
+| antechamber | before a boss arena: a runner to the door, statue, banner and brazier bays, a sealed-gate relief (crying obsidian with brazier flanks), a lore lectern with skull candles, optional extra rows (mortuary slabs, sarcophagi) |
+| belfry | bench, candle racks, banners, statue and lectern on a tower floor (black_cathedral's two bell towers) |
+| cave recipes (`dungeon_caves.py`) | werewolf_den: midden (fire ring, log benches, hide drums, bone heaps), whelping den (pallets, mother's nest, hidden chest), larder (racks, cauldron, crates), moon pool (rune stones, moonfire braziers, wolf shrine), hoard (dais with treasure pile, four chests) |
+
+Whole-template passes (all 21 dungeons): **settle_chests** (chest against a wall with free front and lid; a chest written into the floor layer is lifted onto it; trapped chests untouched), **orient_props** (wall props turned to the open side), **spawner_dais** (3x3 plinth, four candles, 5x5 cleared of furniture), **lamp_posts** (block-light flood fill; lantern posts against walls until no standing indoor cell is at light 0), braziers floating in the air stand on the floor.
+
+Bug fixed in the generator, `deco_trap2` (vault trap rooms of crimson_castle, blood_citadel, cinder_forge): the dispenser sat **on the lid** of each trapped chest, so the chest could not be opened. It now stands beside the chest; a trapped chest powers every neighbour.
+
+## Audit before and after
+
+`python tools/audit_structures.py` (stitches the jigsaw pieces; counts: floating, blocked and shut chests, chests in open floor, chests without loot table, buried or floating spawners, dead stairs, blocked doors, blocked ladder feet; dark = standing indoor cells at block light 0).
+
+| Finding | Before | After |
+|---|---|---|
+| floating pieces | 20 | 8 |
+| blocked chest (solid over lid) | 23 | 7 |
+| chest shut in | 38 | 10 |
+| chest in open floor | 85 | 18 |
+| chest without loot table | 0 | 0 |
+| spawner buried | 4 | 5 |
+| dead stairs | 9 | 6 |
+| blocked doors | 9 | 9 |
+| ladder foot blocked | 2 | 2 |
+| **total (59 structures)** | **190** | **65** |
+| dark indoor floor, 21 dungeons | 56.7% | 11.1% |
+| dark indoor floor, 38 singles | 33.3% | 8.1% |
+
+The 21 dungeons went from 142 findings to 25; the singles from 48 to 40 (only light and orientation were done there). Per dungeon (findings, dark %): black_cathedral 7 to 2 (67 to 16), crimson_castle 11 to 2 (67 to 12), blood_citadel 12 to 0 (72 to 8), werewolf_den 17 to 0, cinder_forge 11 to 0, plague_asylum 13 to 4 (58 to 21), astral_observatory 11 to 4, silver_mine 8 to 0, flesh_labyrinth 8 to 0, glacial_catacombs 9 to 0, ivory_colossus 8 to 5 (4 spawners sealed inside solid ivorite in the arena corners, left alone with the arena geometry). The `rmBare`, `rmNoFn`, `chDry`, `frnOut` columns are new checks (rooms recorded in `tools/rooms_log/`) and have no before value; `chDry` and `frnOut` only run for black_cathedral, the one template whose rooms are all authored.
+
+Caveats (observed): the dark figure of the audit still counts tall hall volumes and stair cells at the edge of a lamp's reach; the engine's own count (standing, reachable cells) is 0 for 17 of the 21 dungeons. Lamp posts are lanterns on wall blocks; a hall lit only by them is brighter than before but plain. Remaining attic cells of the black_cathedral spire are unreachable.
+
+## Images
+
+`docs/gallery/interiors-<id>.png` (plan on the left, isometric sheets of the rooms on the right) for black_cathedral (plus `-nave`), crimson_castle, cinder_forge, blood_citadel, bone_basilica, void_cathedral, glacial_catacombs, werewolf_den, witchfinder_spire, gallows_fort, plague_asylum, sunken_catacombs and drowned_abbey.
+
+## Not done (next)
+
+See "Not done after the third batch" at the end of this page.
+
+## Second batch (16/12/2026): authored rooms through `tools/dungeon_rooms.py`
+
+Mechanism: `dungeons.furnish_room` asks `dungeon_dress.author()`; a room registered in `OVERRIDE` by (x1, z1, y1) is built by its own function (zone, recipe, loot only where the purpose says so, spawner on a plinth, reachability check) instead of the random `DECO` scatter. `split_room` cuts a hall in two with a partition and a doorway and gives each half its own recipe. A stair's arrival cells (from the room below) and every door cell are kept clear (`reserve_doors`). Floors are re-laid per authored kind (`FLOORS`).
+
+| Structure | Rooms authored | Left as the generator made them |
+|---|---|---|
+| crimson_castle | keep storey 1: balcony ring round the boss hall (balustrade on the drop, banners, braziers); storey 2: audience hall with a dais, throne, carpet and chandeliers (west), war room with map table and the scriptorium (east); storey 3: the countess's bedchamber with her private chapel (west), treasury with display plinths and a gold dais plus the armoury of the vault guard (east); bailey east building: armoury and kitchen below, barracks above; bailey chapel (pews facing the altar). Boss hall untouched. | underground prison, cistern, crypt and trapped-chest vault; gate and barbican; no ballistae or tower interiors; no separate great hall (the boss hall is it) |
+| cinder_forge | ground storey: foundry hall (hearths, bellows, anvil stands with quench cauldrons), quench hall (water troughs, grindstones), smithy, ore store; upper storey: workers' barracks, overseer's office (scriptorium), treasury (ingot vault with plinths) | the south-west prison above the smithy; boss arena and antechamber untouched |
+
+New recipes in `rooms.py`: throne_hall (fixed: the throne was undone because its access cell sat on the dais), treasury (display plinths, dais), war_room, bedchamber (rewritten), forge_hall, quench_hall, ore_store; written but not used by any room yet: ward, surgery, torture_chamber (the asylum's central spine and the gallows fort's wainscot defeated the centre-based placement in the first test, so the mapping was removed). Treasury, war room, bedchamber and throne hall are now exercised by crimson_castle; watch_room is still not used.
+
+Other changes: a door never has a bone pile or furniture in front of or behind it; a spawner sealed in solid blocks (ivory_colossus corners) gets a 3x3x3 air pocket on a plinth with candles (`unseal_spawners`; the pocket is still closed, mobs spawn inside the wall); chests written into a floor layer are lifted.
+
+Not reached from the coordinator's list, honestly: blood_citadel, bone_basilica, void_cathedral, glacial_catacombs, werewolf_den, witchfinder_spire, gallows_fort, plague_asylum, sunken_catacombs, drowned_abbey and the 38 singles keep the first-batch state (generic recipes for seven kinds plus the whole-template passes); the underground deco rooms were not replaced; no boss antechamber was authored; the 4 dead stairs of astral_observatory and the blocked doors were not inspected one by one.
+
+### black_cathedral nave arcade (coordinator question)
+
+Verified in the stitched template (all 32 pieces plus the start piece), not in the game: the open arches between the nave pillars are intended (a 11-high pointed arcade, a pier every 4 blocks, from z 40 to 74 and 94 to 122; the north bays of the nave are solid wall). Behind each arcade stands a real aisle: an outer wall at x 27-29 and x 75-77 with lancets, end walls at z 118, a floor at y 24, and a gable roof (a one-block stair line, ridge about y 50), see `docs/gallery/interiors-black_cathedral-nave.png`. The committed pre-session NBT has the same shape. So the data does not explain sky and grass seen from inside the nave; the one defect found in the pieces is that 105 floor-level blocks of four `t2_0_*` pieces lie one block outside their declared size at the far east edge (x 108, y 25; they are dropped when placed, but they are outside the aisle). A tile that did not generate in that test is the remaining explanation (jigsaw depth 5 equals the declared size 5, so a missing tile cannot be excluded). Please repeat with `/place structure` at another position and look at F3 for the outer wall at the aisle side; if the outer wall is missing there, send the position and I will compare piece by piece.
+
+### Audit after the second batch (all 59 structures, final code)
+
+Findings 190 (before the work) to 59: floating 20 to 8, blocked chest 23 to 7, chest shut in 38 to 10, chest in open floor 85 to 18, buried spawner 4 to 2, dead stairs 9 to 6, blocked doors 9 to 6, blocked ladder foot 2 to 2, chests without loot table 0. Per structure now: crimson_castle 2 (the island chest of the cistern and the old prison), cinder_forge 1 (the old prison), black_cathedral 10 (mostly the new room checks), plague_asylum 12 (old rooms, `rmBare`), ivory_colossus 2. The numbers of the first batch (65) fell to 59 because of the door and stair-arrival clearing and the spawner pockets. Still open: the 2 buried spawners (ivory_colossus and one other, not located), 6 dead stairs (astral_observatory 4, others), 6 blocked doors, 18 chests in open floor and 10 shut in (mostly singles that castle_dress does not touch).
+
+
+## Third batch (16/12/2026): ten more dungeons, antechambers, underground recipes, singles' chests
+
+Labels as above: implemented (code and NBT regenerated), observed (renders and audit only, nothing was run in the game), to test (docs/TESTING.md 18 to 25).
+
+New modules: `tools/dungeon_auto.py` (per-kind recipe installer, antechambers), `tools/dungeon_caves.py` (werewolf_den caverns), new recipes in `tools/rooms.py` (crypt_hall, ossuary_hall, prison_block, ritual_chamber, antechamber, belfry; barracks, watch_room and torture_chamber rewritten; `split_by_walls`, `flatten_walls`), zone tables for bone_basilica, void_cathedral and drowned_abbey in `tools/dungeon_dress.py`. Engine changes that matter: ice counts as floor and wall (the glacial floors were not recognised), `Zone.center()` and `long_axis()` look at the real free space and the walls (the asylum's central spine and the gallows fort's wainscot no longer defeat placement, so ward, surgery and torture_chamber work), `flatten_walls` removes pilasters where a recipe needs a flat wall but never a column that carries a stair, ladder or door.
+
+| Structure | What was authored (all observed in renders and the audit) |
+|---|---|
+| blood_citadel | prison block, crypt hall, treasury, antechamber before the arena (sealed-gate relief, braziers, lore lectern); chests only in treasury, crypt and armory |
+| bone_basilica | south nave with a lectern and ossuary shelves along the aisles, chancel with choir stalls and black carpet, sanctuary flanks, crossing, west transept (side chapel and ossuary room with a chest), east transept (sacristy with a chest, side chapel with a tier-3 chest) |
+| void_cathedral | south nave pews, side strips, north nave as the antechamber, west transept (side chapel, scriptorium), east transept (sacristy, side chapel); one nest per room |
+| glacial_catacombs | crypt halls with sarcophagus bays, ossuary, prison block, armory, antechamber with sarcophagi and urns |
+| werewolf_den | five caverns: midden, whelping den, larder, moon pool, hoard (four chests on and around a dais); burrow tunnels stay open |
+| witchfinder_spire | the tower's storeys dressed from the recipes, stairs and landings kept (flatten_walls protects their columns), antechamber before the arena |
+| gallows_fort | watch room, forge hall, barracks, prison block with cells, torture chamber; the open yard is untouched (no antechamber: the arena door opens on the yard) |
+| plague_asylum | wards (beds in rows, curtains), surgery, watch room, antechamber with mortuary slabs and skull candles; the central spine is an obstacle the zones go round |
+| sunken_catacombs | pewed hall, crypt hall, ossuary hall, prison block, torture chamber, three ritual chambers (rune ring, altar, candelabra ring), antechamber at the arena tunnel (d_prison) |
+| drowned_abbey | roofless nave with rotted pews facing the chancel (40 percent gone, a few left as heaps of bones), altar group in the chancel, four cloister walks with statue, bench, candle rack and banner bays, chapter house and dormitory block from the kinds, flooded reliquary whose chest now stands in a three-sided niche on the island |
+| black_cathedral (revisited) | east transept rebuilt as a reliquary chapel and a vestry (it was nearly bare), two belfry floors in each bell tower recorded as rooms (the towers' own cache chests stay), the ladder rung buried in the floor layer removed |
+
+Fixes in the generators (all dungeons): `wainscot` no longer puts the cornice over a stair flight or a doorway and `dress_room` no longer re-lays the floor border over a stair well (this was the cause of the dead stairs in astral_observatory); `emit()` sizes every piece to the blocks that were written (the 105 blocks of black_cathedral `t2_0_*` that lay one block outside the declared size are inside now; measured over all 615 pieces: 0 blocks out of bounds, no piece larger than 128); blood and bone decals in front of iron doors are cleared (the blocked doors).
+
+Singles (`castle_dress.py`): chests settled (a chest in the open or shut in moves to the nearest wall cell and takes its block entity along; a template cell that is not listed counts as rock so no chest is moved into terrain; a chest still shut in rock gets a carved niche), four floating props got a plinth, two door approaches were cleared by hand (`FIXES`). The singles' rooms themselves were **not** authored: blood_cathedral, vesper_manor, vesper_city, thorn_court, ivory_keep, seraph_gate, vharn_citadel, nyx_sanctum, cinder_palace, dawn_chapel, penitent_monastery, scarlet_belfry, lilin_spire and ember_bastion keep their original rooms.
+
+### Audit, first batch start to now (59 structures)
+
+| Finding | Start | Now |
+|---|---|---|
+| floating pieces | 20 | 0 |
+| blocked chest | 23 | 0 |
+| chest shut in | 38 | 0 |
+| chest in open floor | 85 | 1 |
+| chest without loot table | 0 | 0 |
+| chest outside every authored room (black_cathedral) | 0 | 0 |
+| spawner buried | 4 | 2 |
+| dead stairs | 9 | 1 |
+| blocked doors | 9 | 0 |
+| ladder foot blocked | 2 | 0 |
+| room with fewer pieces than its recipe asked | 0 | 0 |
+| furniture outside rooms (black_cathedral) | 0 | 1 |
+| **total** | **190** | **5** |
+| dark indoor floor, 21 dungeons | 56.7% | 11.3% |
+
+The five findings left: bjorn_longship spawner (13,11,15) on the hull deck, gunwarden_watchtower chest (19,18,16) in a tower room that settle_chests could not move, black_cathedral `bone_throne` (the boss throne of the arena, left alone by rule), ivory_colossus spawner (84,23,30) and the stair at (57,62,53), both inside arena geometry that was to be left alone. Per dungeon (findings, dark %): astral_observatory 11 to 0 (64 to 5); basalt_prison 0 to 0 (47 to 0); bjornheim_mead_hall 3 to 0 (21 to 4); black_cathedral 7 to 1 (67 to 18); blood_citadel 12 to 0 (72 to 14); bone_basilica 2 to 0 (75 to 19); bone_colosseum 2 to 0 (54 to 6); cinder_forge 11 to 0 (18 to 9); crimson_castle 11 to 0 (67 to 14); drowned_abbey 2 to 0 (39 to 17); end_ossuary 5 to 0 (39 to 15); flesh_labyrinth 8 to 0 (62 to 0); gallows_fort 3 to 0 (59 to 6); glacial_catacombs 9 to 0 (58 to 13); ivory_colossus 8 to 2 (63 to 14); plague_asylum 13 to 0 (58 to 14); silver_mine 8 to 0 (78 to 0); sunken_catacombs 3 to 0 (54 to 13); void_cathedral 2 to 0 (67 to 27); werewolf_den 17 to 0 (38 to 0); witchfinder_spire 5 to 0 (53 to 17).
+
+Honest reading of the numbers: the audit counts what it can see (floating, blocked, shut, open, buried, dead, dark). It cannot say that a room is beautiful, and a room with zero findings is not necessarily authored: eight dungeons have zero findings and are only generic. The dark figure still counts tall hall volumes and the edges of stair cells; the engine's own count of standing reachable dark cells is 0 for most dungeons. `room_bare` is only measured for rooms recorded by the zone engine.
+
+### Not done after the third batch
+
+- The eight dungeons listed above (bone_colosseum, silver_mine, basalt_prison, astral_observatory, end_ossuary, flesh_labyrinth, ivory_colossus, bjornheim_mead_hall) and the 38 singles' rooms (the rank-2 list is still open) are not authored; cinder_forge's south-west prison and crimson_castle's underground prison, cistern and crypt could now take the prison, crypt and treasury recipes.
+- Antechambers exist for blood_citadel, void_cathedral, glacial_catacombs, witchfinder_spire, plague_asylum and sunken_catacombs. Not authored: gallows_fort (open yard), werewolf_den (the pool and hoard caverns take that role), the arena dungeons of the other factions. The "chest with the key item" the brief mentions was not made: no dungeon of this project uses a key item.
+- Hints beside secret rooms and the puzzle, trap, collapsed and flooded kinds keep the generator's decoration.
+- `check_dungeons.py` passes (21 dungeons, 348 reachable templates). `tools/check.py` stops in its bloodline-coverage step on afx_* rigs and textures of another change that is in progress (not touched by this work), so the final full check could not be shown green.
+- Nothing was observed in the game. ivory_colossus's pocketed spawners still have no real room.
+
+
+## Fourth batch (16/12/2026): the last eight dungeons, the five findings, bare rooms of the singles
+
+Labels: implemented (code and NBT regenerated), observed (renders and the audit only, nothing run in the game), to test (docs/TESTING.md 26 to 35).
+
+| Structure | What was authored |
+|---|---|
+| bone_colosseum | hypogeum: beast pens (`beast_pen`: hay, trough, bone piles, keeper's end with barrels), gladiator barracks, the armoury as ready-room antechamber (racks, dummies), treasury; the stands carry spectator boxes (`spectator_box`: carpet, parapet, two stair seats facing the arena, a chest behind) instead of loose chests. Palette fixed (vesper, no blue carpets). |
+| silver_mine | four stope kinds through `dungeon_caves.stope()`: tool store, ore face, rest (beds, table, no spawner), collapse (pay chest behind the fall); minecart chests in the galleries; surface smelter shed (forge hall) and foreman's office (`foreman_office`). |
+| basalt_prison | `dungeon_ring.ring_cells()`: iron doors in the bars, storey themes barracks, cells, cells, interrogation, wardens, cells, death row; every third cell broken open on hay with a spawner; chests only in the wardens' wing and death row. |
+| astral_observatory | lens hall benches (grindstone, tinted glass, cartography table), `orrery_room` (gold sun on a plinth, hung planets on chains, ring of lecterns), `star_library` for the four island libraries (map tables, scroll racks). |
+| end_ossuary | the cells became a ritual chamber, the library is a scriptorium, a real antechamber room sits between the spiral descent and the orrery arena (runner, statues, braziers, urns, skull candles); a chest front cleared of bone piles (fixes the one finding). |
+| flesh_labyrinth | sinew strip along every passage on the way to the heart (BFS from the heart), dead ends as nest (bone eggs, brood spawner on a blood-mud base), organ chamber (flesh and sinew lump round a vein crystal, cache), larder (hooks, cauldron), throat trap; the four gates of the heart chamber are throats with teeth in the floor and roof. |
+| ivory_colossus | `dungeon_dress.ivory_colossus`: the four corner spawners are carved into 7x7 chambers in the plinth's base tier (spawner plinth, ossuary niches, passage to the face, keeper's chest in two); the stair inside the statue gets a landing. Arena geometry untouched. |
+| bjornheim_mead_hall | already authored by `tools/bjorn_hall.py` (two rows of long tables, hearth trench, skald dais under the bear skull, bunks and trophy wall, wings, rune vault, cellar, bear pit); reviewed in an isometric crop, no change. |
+| witchfinder_spire, blood_citadel | antechambers enriched (gibbet cages with skull candles; blood basins with braziers beside the runner). |
+| werewolf_den | each cavern also gets `lore()`: moon banners, braziers, a pelt rack, a howl-stone and a wolf-head pike (props only). |
+| all dungeons | secret rooms (false wall): drag marks in the floor and a second skull candle lead to the cracked block. |
+
+Singles (`tools/single_rooms.py`, called by `castle_dress.py`): bare rooms found again from the finished template and furnished with the dungeon recipes by family and storey. Applied to vharn_citadel (corner towers, three storeys each), ivory_keep, thorn_court, vesper_city, fang_hold, nyx_sanctum, dawn_chapel, void_observatory, scarlet_belfry and vesper_blood_shrine. For the other 28 singles the finder finds no bare enclosed room it can handle, or (blood_cathedral, vesper_manor, the cathedrals' galleries) finds regions it does not understand, so they keep what their generators built; the four chapels and camps are open-air by design.
+
+### Audit, whole work (59 structures)
+
+| Finding | Start | After third batch | Now |
+|---|---|---|---|
+| total findings | 190 | 5 | **0** |
+| dungeons | 142 | 3 | 0 |
+| singles | 48 | 2 | 0 |
+| dark indoor floor, 21 dungeons | 56.7% | 11.3% | 11.1% |
+| dark indoor floor, 38 singles | n/a | n/a | 6.1% |
+
+The five findings left after the third batch: bjorn_longship spawner (moved into the hold, `castle_dress.MOVES`), gunwarden_watchtower chest (moved against the wall), black_cathedral `bone_throne` (a false positive: it is the bishop's throne behind the altar in the generator's apse, outside every recorded zone; the apse is now recorded as a `sanctuary` room), ivory_colossus spawner and dead stair (rooms carved around the pockets; landing under the stair). `tools/check.py` and `tools/check_dungeons.py` pass (21 dungeons, 348 reachable templates). Totals: 385 chests, 252 spawners.
+
+### Not done after the fourth batch
+
+- 28 of the 38 singles keep the rooms their generators built; the finder cannot read open galleries (blood_cathedral), ring yards and merged halls, and `APPLY` is a hand-picked list of ten.
+- The puzzle, trap, collapsed and flooded kinds keep the generator's decoration (they carry their own mechanics); hints beside secret rooms are floor marks and a candle, no readable note.
+- nyx_sanctum reads 54.9% dark by the audit's flood fill (51 indoor cells only); cinder_forge's south-west prison keeps its generator decoration.
+- The dark figure counts tall hall volumes and stair edges, so it is conservative. A clean audit does not mean a room is beautiful: judge in the game (docs/TESTING.md).
+- Regenerating the dungeons rewrites `loot_table/chests/dungeons/*.json` (the generator now includes the 13th bloodline's gear).
+- Fixed on the way: `crypt_rune_floor` in the ritual ring and a vanilla block with a `noctis:` prefix in the rooms engine were written with the wrong namespace (found as INVALID by the generator, fixed, both dungeons regenerated).
+
+
+## Fifth batch (16/12/2026): readable room kinds, hints as signs, cinder_forge prison, lilin_spire landings
+
+Labels: implemented (code and NBT regenerated), observed (renders and the audit only, nothing run in the game), to test (docs/TESTING.md 36 to 39).
+
+Dungeon kinds that kept the old decoration are now dressed with a tell and a payoff (`tools/dungeons.py`, `deco_puzzle`, `deco_trap2`, `deco_collapsed`, `deco_flooded`, `false_wall`):
+
+| Kind | Clue / tell | Payoff |
+|---|---|---|
+| puzzle (The Choosing) | wall sign facing the four doors: "Four doors, four levers. Three doors bite. Gold crowns the true." (the gold block over the true lintel is the answer) | the true alcove holds the reward chest and a treasure pile; the others a spawner or an arrow plate |
+| trap (gauntlet) | the floor under every pressure plate is cracked stone bricks, a fallen delver lies before the rift, a sign warns "Mind the cracked stones. The lava rises. One ledge one block wide." | chest at the far end of the lava rift and the spike pit |
+| collapsed | sign: "The roof fell on the last of us. Our pay lies under the stone." beside the rubble mounds | the pay chest buried under the mound |
+| flooded | sign above the water: "The abbey drowned with its crew. Their purse sank to the deep end." | a dive basin (3x3, four deep, kelp and sea pickles) with a waterlogged chest against its east wall; the room's own air above the water is the breathing space; the island offering niche and the drowned spawners stay |
+| false wall (secret room) | drag marks (coarse dirt and gravel) in the floor, two skull candles and a sign: "A cold draught creeps from the stone. The dust is trodden here." | the cache behind the cracked block (chest, remains, treasure pile) |
+
+Signs are real wall signs with a block entity: `front_text.messages` as four plain-string text components, waxed. A written book on a lectern was not used (it needs item components in the block entity that this exporter does not write). To test in the game: the text shows and reads (TESTING 36).
+
+Other: cinder_forge's south-west upper hall is now a prison block (`prison_block`, a barrel and a chest); the flooded basin chest first stood in the basin's middle and the audit flagged it (chest in the open), so it moved against the basin wall; `structures.EXTRA_PROPS` accepts `facing` on wall signs (the validator did not know it).
+
+Singles: `tools/single_zones.py` (new) is a hand table of rooms for templates the room finder cannot read, furnished with the same recipes (`castle_dress.py` calls it). First entry: lilin_spire, whose three landings (y 11, 21, 31) are now a study, an alchemy bench and an enchanting corner (lectern and bookcases, brewing stand and cauldron, enchanting table and shelves); the tower's chest stays on the first landing.
+
+### What the 28 remaining singles actually are (honest finding)
+
+Running the finder (`python tools/single_rooms.py <id>`) on every single shows that most of them have no enclosed room to furnish: they are open-air or ruined by design (bloodmaw_camp, circulo, moonhowl_circle, thornhide_grove, velvet_caravan, hunters_last_stand, witchfinder_pyre, winter_moot, draugr_barrow, bjorn_longship), stepped plinths with solid terraces and one open hall on top (cinder_palace, seraph_gate), a roofless cloister (penitent_monastery), a bastion of four small corner towers round an open court (ember_bastion), or hollow shaft towers without floors (the four towers of blood_cathedral are 30 blocks of empty shaft, lilin_spire's shaft). For these the generator would have to be rebuilt to give them floors and walls (hollow the plinths into halls, add floor slabs and stairs to the towers); a furnishing pass cannot invent rooms that are not there. vesper_manor already has a furnished ground floor, cellar rooms (224 and 126 cells with 11 to 23 pieces each) and an upper floor; blood_cathedral's nave is furnished (pews, carpet, altar, organ). Those two were reviewed and left as they are.
+
+### Audit (59 structures)
+
+0 findings after the fifth batch (see the table of the fourth batch; the five touched dungeons were audited again), `check.py` and `check_dungeons.py` pass.
+
+### Not done after the fifth batch
+
+- The generator-level rebuilds listed above (floors and stairs in the hollow towers of blood_cathedral, halls inside the plinths of cinder_palace and seraph_gate, the roofed rooms of ember_bastion), which would also change the structures' declared interiors and need the full generate.py run (not run: other agents' files).
+- Signs, the cracked-tile tell and the dive basin are observed in the exported blocks only; nothing was seen in the game.
+
+
+## Sixth batch (16/12/2026): shells rebuilt into buildings (`tools/hollow_dress.py`)
+
+Labels: implemented (code and NBT regenerated, audit 0), observed (plan renders only), to test (docs/TESTING.md 40 to 42).
+
+blood_cathedral and ember_bastion are built by `world2.py` (a minified site builder plus `finish_landmarks.py`), cinder_palace and seraph_gate by `structures.py`. Editing those generators in place would have meant re-running `world2.py` (which writes assets too), so the rebuild is an idempotent pass on the finished template, `tools/hollow_dress.py`, called by `castle_dress.py` before the lamps are laid (so it runs in `generate.py` at the same place as before). `tools/rebuild_single.sh <id>` re-runs the structure builder and every post pass for one id (only for ids built in structures.py).
+
+| Structure | What the pass does | Status |
+|---|---|---|
+| blood_cathedral | finds the enclosed tall shafts of the corner towers, adds a floor slab every 7 blocks with 7-step stairs (north side, south side alternating, slab opened over the headroom), cuts a doorway at the foot, furnishes the storeys (watch room, scriptorium, sacristy, bone-organ loft recipe `ossuary_room`, belfry). Two of the four towers qualified (x11-17 z5-11 with three floors and a door, x35-41 z42-48 with two floors, no door found); the other two have openings the shaft test rejects. | partial: 2 of 4 towers |
+| cinder_palace | the solid middle tier is hollowed into a ground storey of seven halls at floor y 4 (7 high, one-block walls between): feast hall (tables) and throne hall (dais, carpet, a chest behind the dais, loot table `chests/cinder_palace`), kitchen, foundry gallery, armoury, barracks, and a carpeted corridor with banners and braziers joining them; doorways 3 wide; the entrance runs south from the hall through the grand stair as a 3-wide gallery to the forecourt. | implemented, observed |
+| seraph_gate, ember_bastion, penitent_monastery, vesper_manor | the shaft finder finds no tower to floor (the gatehouse boxes are open on top, ember_bastion's corner towers are 3x3 inside, too small for a 7-step flight, the cloister is roofless by design). Not rebuilt. | not done |
+
+Honest limits: the service stair up to the throne terrace is not built (the carved storey is one floor); the two blood_cathedral towers that qualify have an L-shaped interior (an inner wall splits the tower) so their rooms are small; no theme spawners were added to the new rooms; the open-air singles (camps, circles, groves, pyre, moot, barrow, longship) were not enriched this round.
+
+### Regeneration check (the unexplained failure)
+
+The full dungeon regeneration was run once more, sequentially and with nothing else writing: `check_dungeons.py` passed afterwards (21 dungeons, 348 reachable templates), `check.py` passes, the audit reads 0 findings over 59 structures, and the log shows no INVALID block. The two earlier failures (sunken_catacombs, then void_cathedral) did not repeat, which fits another process writing the dungeon files at the same moment, though that was not proven.
+
+
+## Seventh batch (16/12/2026): generator-level rebuilds, one structure at a time
+
+Labels: implemented (code and NBT regenerated, `audit_structures.py` 0 findings, `check.py` and `check_dungeons.py` pass), observed (plan and isometric renders, walkability flood fill over the saved NBT: `tools/flight_dress.py` `Walk.reach`, a 1-block jump allowed), to test (docs/TESTING.md 43 to 54). Nothing was seen in the game.
+
+| Structure | What was rebuilt | Result (flood fill from the entrance) |
+|---|---|---|
+| seraph_gate | `tools/seraph_gatehouse.py` replaces the gatehouse block of `structures.py`: eight storeys of 5 in each tower (`tools/tower_build.py` flights), a gate passage with a vault and a raised portcullis, a bridge level with two barracks and a winch room (drum, chains, two levers), a gate chapel with rose window, pews, altar and candelabra, a covered wall walk with arrow slits. The two apse chests were buried in the colosseum arcade: the apse is carved clear. | every level of both towers, the chapel, the walk, the winch room and the four chests are reached; 4 chests, 0 findings |
+| ember_bastion | `tools/ember_bastion_build.py` (41 x 39 x 41, one piece; runs right after `structures.py`, so it replaces the template of `world2.py`): four 7 x 7 towers with four storeys each (forge tower, armoury tower, vault tower with an iron door and treasury, watch tower), curtain wall 4 thick with a wall walk and a gate with portcullis, a keep with great hall (dais, throne, long tables, hearth, nine-step stair to a gallery with four chambers), barracks wing, open smithy with a magma forge pit, well, butts. | 1,632 floor cells over 22 storeys; every zone reached except corner pockets behind furniture; 5 chests |
+| penitent_monastery | `tools/monastery_build.py` (called from `structures.penitent_monastery`): the gate road runs through a vaulted passage in the new south range (scriptorium and library with the archive chest), a south arch, north-west and north-east arches and a door from each of the 16 cells (they were sealed boxes) open the cloister; cells (cot, kneeler, candle rack, desk, censer, outer window, gabled roof), chapter house, refectory with a pulpit and a kitchen, infirmary, abbot's lodging with a strongbox, ossuary house with a relic chest behind a shrine antechamber, a west door for the church, the campanile rebuilt with six flights and a bell under the belfry roof. The old avenue trees and the pre-existing `redress` plan were removed (they stood inside the new rooms). | 201 cells reached before, 3,378 after (31 storeys, the belfry included); 4 chests |
+| vesper_manor | `tools/flight_dress.py`: a three-wide, six-step grand stair from the hall to the first floor (the upper floors had no way up at all: 447 floor cells, none reached), three doors or balustrade gaps cut by `connect_rooms`. | first floor 0 of 438 reached before, 287 of 441 after; the NE turret and the roof floors stay unreachable |
+| blood_cathedral | `flight_dress.py`: three doors into the aisles, eight doors into the four towers (a trim slab over the lawn is removed where a door needs it), all four towers rebuilt with `tower_build.shell` (storeys of 7, watch room, scriptorium, sacristy, bell loft with a bell block under the roof deck; shrine, ossuary room, laboratory below), nave unchanged. | nave and aisles 1,323 of 1,325 reached (they were sealed from outside), the tower floors y8, y15, y22 reached; 2 loot barrels |
+| cinder_palace | the grand ramp inside the podium had a wall across its foot and no hole at its head: a doorway and a floor opening with rails now join it to the throne hall. Two themed spawners: ash revenants (barracks), cinder imps (foundry gallery), each on a 3 x 3 plinth with four corner lanterns. | the top hall (543 of 543 floor cells) is reached; 2 spawners with a base |
+
+### Method
+
+`tools/tower_build.py` builds a tower interior (a flight along a wall row per storey, slabs, fenced holes, reserved cells) and returns the rooms for `single_zones`. `tools/flight_dress.py` is the post pass for finished templates: `Walk` (walkability and flood fill), `connect_rooms` (door through a one-block wall, balustrade gap, or two-block wall, to every walled-off room of at least 6 cells; an exterior door only for the listed tower boxes and the first entrance), `add_flight` (a straight flight with a hole and rails), `rebuild_towers`, `open_boxes`. `castle_dress.py` calls it before the zone furnishing. `rooms.lamp_posts(no_choke=True)` keeps lamp posts out of doorways and one-wide passages (used for the monastery: a post had blocked every cell door).
+
+### Audit (59 structures)
+
+0 findings (the audit does not look at reachability; the flood fill numbers above are from the helper scripts and are not part of `audit_structures.py`).
+
+### Not done after the seventh batch
+
+- The open-air singles (bloodmaw_camp, the circles and groves, caravan, pyre, moot, barrow, longship) were not touched: no tents, cook fires, quartermaster stall, hidden chests, burial chamber, ship cabin or hold. Reached last in the order and not started.
+- blood_cathedral: the crypt level below the nave and the choir loft were not built; a structure cannot go below the template's first layer without moving the whole template, and the nave stayed as it was. The north gate is still closed; the entrance is the two aisle doors.
+- penitent_monastery: no crypt for the same reason (the ossuary is a low house); the four corner towers of the wall are still empty 3 x 3 drums.
+- vesper_manor: only the grand stair and the doors; the turret, servants' wing, conservatory and wine vault were not authored (the old crypt and the redress rooms stay).
+- Several 1-cell pockets in the cells and chambers (behind a cot or a table) are not reached by the flood fill.
+
+
+## Eighth batch (16/12/2026): reachability audit, crypt and wings, drums, open-air singles
+
+Labels: implemented (code and NBT regenerated, `check.py` and `check_dungeons.py` pass), observed (renders and the flood fill of `audit_structures.py` / the helper scripts), inferred (nothing was run in the game), to test (docs/TESTING.md items 53 to 64).
+
+### The audit now checks reachability
+
+`python tools/audit_structures.py [ids]` adds `unr%` (indoor standing cells a flood fill from the ground cannot reach), `unrFl` (clumps of four cells or more), `unrCh` (chests with no reachable neighbour) and `stRev` (reversed stair chains). The fill uses the walking rule of `flight_dress.Walk` (steps of one block, stairs and slabs climb, ladders and floor hatches, head room). Indoor = roofed and walled within eight cells in at least three directions; leaves are never a floor; for singles unlisted cells count as open air and the seeds are the ground edge plus the best-populated open-sky level. Dungeons are stitched without a surface entrance, so their figure is only indicative (`--dungeon-reach`). The metric is heuristic: wall tops, roof decks and ledges still count as lost cells, so read the clump list, not only the percentage.
+
+### Bug found: stairs turned the wrong way
+
+A Minecraft stair faces the way it climbs. The flights of the seventh batch faced the way down, in five structures (60 stairs in blood_cathedral, 80 in ember_bastion, 88 in seraph_gate, 24 in penitent_monastery, 15 in vesper_manor). Fixed in the three generators and repaired in the NBTs by `flight_dress.flip_reversed`; the audit now reports 0 for all five. The town agent's settlements (bjornheim_steading, cinder_forge_city, pale_necropolis, thorn_capital, vesper_castle) show 12 to 32 chains each; they were not touched.
+
+### Structures rebuilt or repaired
+
+| Structure | What changed | Flood fill, before to after (`unr%`, `unrFl`, `unrCh`) |
+|---|---|---|
+| blood_cathedral | raised 10 blocks (`lift.py`, start_height -11); crypt under the nave (shaft, ossuary, sarcophagus hall, bone chapel with spawner, reliquary vault with iron door, hidden lever, two chests); north portal with rose window; choir loft and organ; pocket plugs | 35.9 to 29.7, 78 to 70, 0 to 0; crypt rooms 74/74, 176/176, 32/32, 36/36 cells reached |
+| vesper_manor | servants' wing (kitchen, pantry, dormitory), conservatory, wine cellar, NE bedchamber and attic stair | 16.4 to 10.4, 32 to 21, 0 to 0; wing rooms 47/47, 14/14, 15/15, conservatory 82/82, cellar 83/83 |
+| penitent_monastery | four corner drums made into rooms with doors, ladders and upper rooms | 22.6 to 19.7, 38 to 30, 0 to 0; the lower rooms are reached except one corner cell each, three of four upper rooms fully reached |
+| bloodmaw_camp | lookouts, cook-fire cauldrons, hide racks, hidden cache with chest | 55 to 7.9, 9 to 0, 2 to 0 |
+| bjorn_longship | gangway, thwart aisle, plinths under the spawners | 100 to 0.0, 5 to 0, 1 to 0 |
+| thornhide_grove | real spiral stair to the canopy platform | 48 to 22.3, 23 to 20, 0 to 0 (the 245 and 389 cell canopy clumps are gone) |
+| dawn_chapel | door from the narthex to the nave; undercroft stair reaches the floor | 74.7 to 20.3, 14 to 12, 3 to 0 |
+| ivory_keep | first steps of the keep stair put back over the carpet | 62.9 to 18.8, 26 to 24, 1 to 0 |
+| gunwarden_watchtower | gallery floors no longer seal the stair; hatch over the spiral head; planks before the gallery doors | 60.3 to 21.1, 8 to 4, 1 to 0 |
+| lilin_spire | hatch at the head of the spiral | 58.0 to 26.2, 4 to 3, 0 to 0 |
+| thorn_court | doors and steps at the ends of the great hall, door cuts to the chancels | 66.4 to 57.4, 164 to 158, 2 to 0 |
+| ember_bastion, seraph_gate | only the stair flip | 24.5 and 21.7, unchanged |
+
+The `before` figures come from the first version of the metric run at the start of this batch; seeds were refined afterwards, so the `unr%` columns are indicative, while the chest and clump counts and the cell figures per room are exact.
+
+### Not done
+
+- Not reached or not rebuilt: draugr_barrow (inspected: the rooms and four chests exist, 3 small clumps), velvet_caravan, witchfinder_pyre, winter_moot, circulo, the circles and the other open-air singles; vesper_city, vharn_citadel, fang_hold, hunter_village and nyx_sanctum were not investigated beyond the audit.
+- thorn_court still has most of its upper floors, towers and houses unreachable; two door cuts open onto a one-block drop that the audit flags as blocked doors.
+- vesper_manor: the turret interior and the roof floors are still unreachable; blood_cathedral: nave wall ledges and tower roof decks count as lost cells by design.
+- The reach metric does not model drops, so a door onto a one-block drop shows as blocked.
+
+
+## Ninth batch: towers and upper floors, big villages, road camps, pit and circle (16/12/2026)
+
+Status words: **implemented** (written and regenerated), **observed** (seen in the isometric renders or the audit, not in game), **inferred** (reasoned from block data), **to test** (needs the client, see docs/TESTING.md items 65 to 76).
+
+### New generic passes in `tools/flight_dress.py` (all run from `castle_dress.py`, all implemented, observed in the audit)
+
+- `AUTO` / `auto_specs`: one straight flight per storey inside the boxes listed for a structure, wherever a floor lies a storey above another (thorn_court townhouses, fang_hold, hunter_village and vesper_city timber houses; storeys 5 apart).
+- `SPIRALS` / `spiral_stair` / `seal_and_spiral`: a spiral stair round the middle of a round tower, head room cleared, the template-edge cells of the corner towers sealed (the curtain wall of thorn_court runs outside the box), furniture whose floor the stair cut away removed with its other half. Used for the four corner towers and four palace towers of thorn_court, the four corner towers of vharn_citadel and the NE turret of vesper_manor.
+- `clear_doorways`: hedges, leaves, flowers and bramble beside a door are cleared (the rose-garden hedge of thorn_court stood in every house door); unlisted cells beside a door become explicit air; a mound of rough stone within three cells of a door is cut back to a path.
+- `add_sills`: a door onto ground one block lower gets a stone brick stair on the outside cell, so the one-block-drop doors of thorn_court are now steps.
+- `CONNECT` entries for fang_hold, hunter_village, vesper_city (door cuts between walled-off rooms, with `outside_boxes` for the two fang_hold corner towers and the vesper_city hall); `CUTS` for the vharn_citadel towers; `FIXES` in `castle_dress.py` for the throne dais of thorn_court (two steps instead of a stair standing on the carpet), the manor loft ladder and circulo.
+- `castle_dress.py` now runs the doorway passes after the fill of unlisted cells is undone, so nothing re-closes a door.
+
+### Flood-fill table (before to after: `unr%`, `unrFl`, `unrCh`; dBlk = blocked doors, float = floating props)
+
+| Structure | Before | After | dBlk, float after |
+|---|---|---|---|
+| thorn_court | 57.4, 158, 0 (66.4, 164 at the start of round 8) | 20.8, 102, 0 | 0, 0 (was 2 blocked doors) |
+| vesper_manor | 10.4, 21, 0 | 8.4, 17, 0 | 0, 0 |
+| vharn_citadel | 44.0, 51, 0 | 28.6, 41, 0 | 1, 0 |
+| fang_hold | 44.4, 35, 0 | 7.8, 18, 0 | 0, 0 |
+| hunter_village | 37.8, 25, 0 | 6.8, 13, 0 | 0, 0 |
+| vesper_city | 58.8, 62, 0 | 10.1, 27, 0 | 0, 0 |
+| nyx_sanctum | 9.6, 5, 0 | unchanged (inspected, not rebuilt) | 0, 0 |
+| draugr_barrow | 8.9, 3, 0 | 9.3, 2, 0 (the two left are sarcophagus lids) | 0, 0 |
+| velvet_caravan | 0, 0, 0 | 0, 0, 0 (+1 intended hidden barrel flagged as shut) | 0, 0 |
+| winter_moot, witchfinder_pyre, circulo, moonhowl_circle | 0 to 3.8, 0 | 0 to 3.8, 0 | 0, 0 |
+
+Whole-set audit total: 607 findings (end of round 8) to 473 (59 structures); almost all that remain are `unrFl` clumps inside tall nave volumes, vault ribs and timber jetties (observed, the metric counts stair arches and jetty strips as floor), not missing stairs.
+
+### What was built, structure by structure
+
+- **thorn_court** (implemented, observed): the 12 townhouses have a flight per storey and their doors are free of hedges; the four corner towers of the curtain wall have a door onto the yard and a spiral stair through four storeys; the four round palace towers have spiral stairs; the throne dais has real steps; the doors of the corner and palace towers no longer open onto a one-block drop. Still unreached: jetty strips on the house fronts, the vault-rib rows of the nave and the top rim of the palace towers. The rooms keep their old furniture; no new room recipes were applied (the ladies' chambers, rose gallery and court hall named in the brief were NOT re-authored).
+- **vesper_manor** (implemented, observed): spiral stair in the NE turret and a ladder from the upper hall to the loft under the ridge. Still unreached: roof ledges, wall-walk strips, a crypt pit.
+- **vharn_citadel** (partly implemented, observed): spiral stair and a door in each of the four corner towers, the stair no longer leaves floating beds or coffins. One tower door is still flagged as blocked by the audit because the cell inside it is the first stair of the spiral; the keep top and its four corner turrets are still unreached.
+- **fang_hold, hunter_village, vesper_city** (implemented, observed): flights per storey for every timber house, door cuts into the walled-off towers and the vesper_city hall. They were shells with upper floors and a hall nobody could enter. Furniture is the old furniture; plan images `interiors-fang_hold-upper.png` and `interiors-vesper_city-upper.png` show the first upper floor.
+- **nyx_sanctum** (inspected only): a single 22 by 33 block high nave with galleries, two chests and four rooms from the dress pass; the 54.9 per cent dark figure is the empty tall volume (the engine counts 0 dark cells). Not rebuilt.
+- **draugr_barrow** (implemented): decorated pots at the foot of every sarcophagus, burial niches along the dromos (plinths with pots and skulls and candles between the lantern posts), the east spawner moved off the sarcophagus row (it was buried under a lid). The barrow already had a dromos, a throne hall, two chambers of sarcophagi, four chests and two spawners.
+- **velvet_caravan** (implemented, observed): two covered wagons with a tail-gate step, a barrel and a trunk of wares in the bed, a fortune-teller tent (reader's table, crystal ball, candles, curtain), two market stalls with striped awnings and a hidden stash (closed trapdoor in the court tent floor over a barrel, a votive on the nearby desk as the hint). `road_camps.py` now takes `CAMP_ONLY=<id>` and then rewrites only that template and leaves the worldgen JSON and loot tables as they are.
+- **winter_moot** (implemented, observed): ring of bench stairs round the hearth (open toward the road), a speaker stone (lectern on a stepped stone dais between two braziers), six torch posts and four banner poles.
+- **witchfinder_pyre** (implemented, observed): ritual pit with a ring wall, soul-fire campfires on the rim, a caged skeleton spawner on a plinth and the Order's cache chest on a step behind it (loot table `witchfinder_pyre`), three soul fires at the compass points of the square.
+- **circulo** (implemented): calcite cross inlaid in the floor, four amethyst nodes with clusters round the offering barrel. **moonhowl_circle, capela, hunters_last_stand, vesper_blood_shrine**: inspected, already complete rooms or circles, untouched.
+
+### blood_cathedral ground contact and loot tables (item 5, checked by reading the data, not in game)
+
+- `worldgen/structure/blood_cathedral.json`: `start_height` -11, `project_start_to_heightmap` WORLD_SURFACE_WG, `terrain_adaptation` beard_box (the committed file had -1). The template is 53 x 62 x 53; layer y10 is the old ground layer, a full 2809-cell layer with the same content as before, so it still lands one block under the surface; the crypt box (783 cells) lies only at y0 to 9 inside x13 to 39, z13 to 41, and there are no listed blocks below y10 outside it. Ground contact is therefore preserved and beard_box carves the pad for the crypt; nothing floats or is buried. dawn_chapel (-11) and vesper_manor (-15) use the same pattern with terrain_adaptation none. To test with a seed on a slope and on the coast.
+- The 24 rewritten `loot_table/chests/dungeons/*.json` files differ from the committed ones only by added `<bloodline>_bjorn_{helmet,chestplate,leggings,boots,blade}` (the thirteenth bloodline the committed tables lacked) at the tier the generator assigns by dimension (`DIMTIER`: overworld initiate/base/ascendant, nether base/ascendant/exalted, end ascendant/exalted/exalted, gehena exalted/eternal/eternal for common/rich/vault), plus `skullsplitter` in the werewolf-themed tables (bone_colosseum, glacial_catacombs, werewolf_den). That is the same rule the other twelve sets already followed, so no early structure gets Exalted or Eternal gear: Eternal only in the Gehena tables, Exalted only in Nether vaults, the End and Gehena, overworld vaults hold Ascendant. Churn is intentional. Open question for the owner: overworld vaults at Ascendant sit at the wall of docs/PROGRESSION.md (level 18); lower them to Base if the walls should hold harder.
+
+### Not done in this batch
+
+- thorn_court rooms with a purpose (court hall, ladies' chambers, rose gallery, watch-tower furniture) were not authored; only reachability, doors and steps.
+- vharn_citadel keep top and turrets, nyx_sanctum, the remaining `unrFl` clumps listed above, hunters_last_stand, vesper_blood_shrine and capela.
+- circulo and capela are built by `world2.py` (not run); the circulo change lives in `castle_dress.FIXES` and survives only while `castle_dress.py circulo` is re-run after `world2.py` and `finish_landmarks.py`.
+
+## Tenth batch: rooms authored by function in the six big structures (16/12/2026)
+
+Status words as above. Everything here is **implemented** (regenerated, audited, rendered) and **observed** in plan and isometric renders; nothing is **tested in game**.
+
+### Engine
+
+- `tools/castle_plans.py` (new): the hand zone tables of the six structures (`PLANS`, `AUTHORED`). A zone is a rectangle, the floor block it stands on, a recipe, a label and optionally a chest loot table and a spawner. `Z(rect, y, recipe, label, chest, spawner, hard=[...], clean=True, fit=False)`.
+- `tools/castle_rooms.py` (new): `furnish()` strips the old generator clutter of a zone (never walls, chests, barrels, stairs or ladders), reserves doorway and stair cells, places the chest and the spawner plinth first so the recipe furnishes round them, runs the recipe from `rooms.RECIPES`, and writes the label list to `tools/rooms_log/<id>.labels.json`. New recipes registered into `rooms.RECIPES`: `rose_gallery`, `ballroom`, `pack_hall`, `trophy_hall`, `hide_workshop`, `stable`, `apothecary`, `library_hall`, `blood_cellar`, `foundry_hall`, `guard_room`, `gallery`.
+- `castle_dress.py` calls it for the ids in `castle_plans.AUTHORED` (instead of `single_rooms.furnish`), after the flights and doors, so every room has its reachable entrance first.
+- `tools/room_loot.py` (run once, new tables under `data/noctis/loot_table/chests/`): `room_armoury` (iron and chainmail tier with a rare diamond sword, no Exalted or Eternal gear), `room_library` (books, paper, scrolls, enchanted books), `room_apothecary` (potions, herbs, glass bottles), `room_larder` (food), `room_treasury` (gold, emeralds, royal garnet, a rare diamond).
+- `tools/room_plan.py` (new): floor plan per level with furniture colours and the room labels; used for the images below.
+
+### Rooms by structure (observed in the label logs)
+
+| Structure | Rooms authored | Chests with logic | New spawners | Notes |
+|---|---|---|---|---|
+| thorn_court | 37 zones in the 12 townhouses (ground, first, second storey): kitchens, armouries, libraries, apothecaries, chapel, rose gallery, dining halls, salon, war and watch rooms, 17 ladies' chambers; ballroom in the palace south hall | armoury, library, apothecary, larder | none | upper floors split by flight holes get 4 to 8 items; the palace (x28 to 54) upper floors are still not reachable |
+| vharn_citadel | keep hall split by two screen walls (4 high, hall keeps its height): war room, arsenal, barracks, forge pit, prison west; armoury, mess, vault east; three doors per wing; a ladder in each north alcove to the roof deck through the turret door | armoury x3, larder, treasury | none (the arena spawner is untouched; a guard spawner in the arsenal found no 3 x 3 base) | boss arena geometry untouched |
+| fang_hold | 24 zones in 8 buildings: pack hall with long table and fire pit, trophy halls with pikes, hide workshops, beast pen, sleeping dens, armouries, feast hall, alpha's chamber, four lookouts | armoury, larder | none | |
+| hunter_village | 20 zones: barracks, armoury, chapel, archive, silver forge, alchemy lab, stable, command post, workshop, quarters | armoury, forge, stable | none | alchemy lab found no free wall slot for its chest |
+| vesper_city | 28 zones: mansions with dining rooms, libraries and bedchambers, ballroom in the grand hall (7 x 7 atrium), apothecary, gallery, blood cellar, kitchen house | library, apothecary, larder | none | the atrium balconies (y10, y19) are not reached |
+| nyx_sanctum | direct placement in the nave: crystal pillars (obsidian foot, amethyst shaft, crying obsidian crown, end rod) on both sides, 10 void braziers (soul campfires on obsidian), soul lanterns along the aisle, a stepped boss platform with crying obsidian rim at the altar end, reliquary alcove round the west chest | the two existing chests | none | the nave is open to the End sky; the audit counts only 51 roofed cells, 28 of them dark ledges |
+
+### Audit changes (`tools/audit_structures.py`)
+
+- **`unreach_floor` now means rooms.** A clump of unreached standing cells is moved to a separate `rib_floor` list (not counted) when most of its cells do not stand on a full block, when the strip is one or two cells wide, or when the floor-level support of the cells averages 2.3 neighbours or less. That covers wall tops, parapets, pillar caps, vault ribs and ledges. The raw percentage column (`unr%`) is unchanged and still counts them, so it is the honest total.
+- **Blocked doors:** a door is blocked only when one of its two cells in front cannot be stepped into. Slabs, stairs, carpet, wall tops and listed air count as passable. This removed the vharn_citadel false positive at (8, 3, 58).
+
+### Audit before and after (the figures marked * are after the reclassification and are not comparable with the ninth batch)
+
+| Structure | unr% before | unr% after | unrFl before | unrFl after | dark% before | dark% after | blocked doors | chests |
+|---|---|---|---|---|---|---|---|---|
+| thorn_court | 20.8 | 18.8 | 102 | 39* | 11.0 | 12.8 | 0 | 19 |
+| vharn_citadel | 28.6 | 21.3 | 41 | 20* | 12.7 | 13.9 | 1 (false) to 0 | 11 |
+| fang_hold | 7.8 | 8.5 | 18 | 0* | 0.2 | 0.3 | 0 | 10 |
+| hunter_village | 6.8 | 7.0 | 13 | 0* | 2.4 | 1.8 | 0 | 10 |
+| vesper_city | 10.1 | 12.1 | 27 | 4* | 0.1 | 0.4 | 0 | 15 |
+| nyx_sanctum | 9.6 | 9.3 | 5 | 2* | n/a | 54.9 (28 of 51 roofed cells) | 0 | 2 |
+
+With the reclassification switched off the same NBT gave 95 (thorn_court), 38 (vharn_citadel), 28 (vesper_city), 17 (fang_hold) and 12 (hunter_village), so the real change from the room work alone is small; the filter explains most of the drop.
+
+### Images
+
+`docs/gallery/interiors-thorn_court-rooms.png`, `interiors-vharn_citadel-rooms.png`, `interiors-fang_hold-rooms.png`, `interiors-hunter_village-rooms.png`, `interiors-vesper_city-rooms.png`, `interiors-nyx_sanctum-rooms.png` (labelled floor plans).
+
+### Not done in this batch
+
+- No new themed spawners: the recipes ask for a clear 3 x 3 base and the prison, barracks and arsenal of vharn_citadel have none after the furniture is laid out. The generators' existing spawners stay.
+- thorn_court palace and the corner towers' upper floors, the vesper_city atrium balconies, the hunter_village alchemy-lab chest and the vharn_citadel boss arena dressing were left as they were.
+- Furniture density on narrow upper floors is low (the rectangles are strips between flight holes).
+- `python tools/check.py` stops on a missing `gloamstone_bricks_wall_inventory.json` model that belongs to the Gehena block work in progress, before it reaches the loot tables; the five new tables parse as JSON and use vanilla items plus `noctis:royal_garnet`. `check_dungeons.py` passes.
+
+## Eleventh batch: ways in for every chest, spawner rooms, street lamps (17/12/2026)
+
+Scope: Python and NBT only. Nothing was run in the game, no GameTest, no Gradle. Marks: **implemented** = written to the templates by the tools; **observed** = seen in the audit numbers or the plan images; **inferred** = derived from the data; **needs test** = to be walked in the game (list in `docs/TESTING.md`, "Interiors round 11").
+
+### 1. Chests that no one could reach (towns)
+
+`tools/town_access.py` (new, see TOOLS) takes every container the flood fill of `voidfill.analyse` cannot reach, finds its room and builds the way in that costs least: a style door in a plain wall, a straight flight, a ladder with plank pegs, or a ladder shaft through a floor. Every candidate is built, re-analysed and undone before the best is applied.
+
+| Settlement | Unreachable containers before | after | Ways built (piece: kind) |
+|---|---|---|---|
+| Frostfang Lodge | 8 | 0 | cabins: flight; moot_hall and moot_hall_b: 2 flights and a ladder; ward_cabins_e and _w, ward_shrine_w: ladder each (the upper floors of the cabins had no stair) |
+| Cinder Forge City | 9 | 0 | outer_shanties: 3 flights and 2 ladders; outer_fields, foundry (attic), ward_terraces_e: ladder each; ward_forge_e: flight |
+| Vesper Castle | 8 | 0 | keep: ladder shaft from the keep floor to the undercroft (throne hall, 2 spawners), 2 doors into the undercroft; bastion_yard_e: a door in the south wall of the round tower (its five floors and the vault below had no entrance) |
+| Ashen Warcamp | 6 | 0 | outer_fields: flight and ladder; annex_a and annex_b: 4 more (flights and ladders to the lofts) |
+| Dawn Bastion | 2 | 0 | root and ward_grave_e: a door each |
+| Thorn Capital | 2 | 0 | ward_garden_e and terraces: a ladder each |
+| Penitent Fortress | 1 | 0 | outer_shanties: a flight |
+| Pale Necropolis, Vesper Town, Bjornheim | 0 | 0 | not touched |
+
+Implemented, observed: `voidfill.py --list` finds 0 unreachable containers in the ten settlements (was about 36). `audit_interiors.py`: floating, blocked chest, blocked door, dead stair, foot blocked, bad ladder, lost, road prop, lamp off, prop door, lamp cluster = 0 in all ten settlements. One ladder that hung on a hearth (frostfang moot_hall_b) was found by the audit and got a plank post; `repair_ladders` does this automatically now.
+
+Hand-reading rules the tool follows: doors use the style's own door block and trim jambs and look toward the street when the room borders it; stairs use the wood of the building with a plank riser and a fence rail beside the hole; ladders hang on a full block (a post where there is none); furniture on the way is cleared only when it is soft (rugs, stools, crates, candles).
+
+### 2. Palaces, atriums, citadel
+
+| Structure | Result (audit `unrFl`, rooms that are not rock pockets) | What was built |
+|---|---|---|
+| thorn_court | 39 to 31 total, **0 real rooms left** (the other 31 are pockets of unlisted cells, see below) | palace hall y10 (39 cells): flight of 8; palace first floor y12 (25 cells): flight of 4; palace upper hall y18 to 24 (90 cells): flight of 4 from the floor below; two 7-cell upper rooms: flight and door |
+| vesper_city | 4 to 2 | atrium ground door, atrium balcony y10: flight of 7. The y19 balcony (52 cells, 36 of them unlisted cells) and one 8-cell room remain |
+| vharn_citadel | 20 to 13 | three flights to the tower rooms at y8 and y11, two doors at y23; three tower tops of 5 cells and the pockets remain |
+| fang_hold, hunter_village | 0 to 0 | the audit already counted no unreachable room; the alchemy lab of hunter_village got the chest it lacked (`spawn_rooms.py`, loot room_apothecary, `chests` 10 to 11) |
+
+Pockets of unlisted cells: the singles only list the blocks the generator wrote. A sealed hollow whose cells are all unlisted (31 in thorn_court, 10 in vharn_citadel, 1 in vesper_city) is counted by the audit but is not a built room: in the game it is whatever the terrain or the air was. `town_access.py --singles` skips them and says so; a door into one is refused because the audit calls it blocked (a first attempt made four such doors and they were removed). If the owner wants them as rooms the next step is to write them as air and give each a door; I did not, because most are 3 x 3 hollows inside columns.
+
+### 3. Themed spawner rooms (new `tools/spawn_rooms.py`)
+
+Each spawner stands on a 3 x 3 plinth of chiseled polished blackstone with four soul-lantern posts, inside a reached, roofed room with the loose furniture of a 5 x 5 patch cleared, with a kit of props that says why the mobs are there and a chest of its own with a `room_*` loot table (no tier above the structure's own; Overworld ones have no Exalted or Eternal gear). The room kind is read from the furniture around the patch; where nothing says more it is a crypt. Mobs: Noctis fiends of the structure's own biome, vanilla undead, Nether mobs in the Nether citadel, Enderman and wailing spirits in the End.
+
+| Structure (biome) | Spawners before | after | Rooms (position of the spawner, kind, mobs) |
+|---|---|---|---|
+| thorn_court (Thornlands) | 0 | 3 | undercroft (39, 2, 38) and (49, 2, 34), tower (5, 24, 4): thorn stalker, mourner, blood leech |
+| ivory_keep (Ivory Wastes) | 0 | 3 | barracks (42, 25, 33): ivory ghoul, mourner; chapels (43, 9, 42) and (33, 17, 43): glass wraith, frost wight |
+| ashen_warren (Glacier of Sorrow) | 0 | 3 | barracks (10, 7, 10) frost wight, mourner; arsenal (27, 11, 5) frost wight, ivory ghoul; crypt (41, 11, 5) frost wight, mourner |
+| penitent_monastery (Penitent Dunes) | 0 | 3 | prison (9, 2, 63) mourner, dune flagellant; chapel (43, 2, 63); crypt (52, 31, 12) with ivory ghoul |
+| cinder_palace (Ember Fen) | 2 | 3 | forge (21, 17, 41): cinder imp, ash revenant |
+| blood_cathedral (Overworld) | 1 | 2 | crypt (28, 2, 31): ghoul, plague zombie |
+| ember_bastion (Overworld) | 0 | 1 | crypt (15, 11, 8): crypt archer, ghoul (only one clear patch exists) |
+| vharn_citadel (Nether) | 1 | 2 | crypt (24, 4, 18): wither skeleton, grave knight (only three clear patches exist, one fitted) |
+| nyx_sanctum (End) | 0 | 1 | crypt (24, 16, 28): Enderman, wailing spirit |
+| sunken_cathedral | 0 | 0 | no clear patch: the nave is flooded; not forced |
+| towns, streets, vesper_city, fang_hold, hunter_village | 0 | 0 | by rule: no spawner in a safe place |
+
+Implemented, observed: `audit_structures.py` reports 0 buried, floating, blocked or shut chests and spawners in all nine structures after the pass; every spawner has a chest within ten blocks (`spawn` column: thorn_court 3, ivory_keep 3, ashen_warren 3, penitent_monastery 3, cinder_palace 3, blood_cathedral 2, vharn_citadel 2, ember_bastion 1, nyx_sanctum 1). Inferred: the spawner rules ignore light like the dungeons, so a lit room still spawns. Needs test: that the mobs spawn and the rooms read as intended (props are placed on the ring of the patch and were checked only in ASCII plans); that the plinth does not clash with the floor inlay of the room.
+
+### 4. Street pass
+
+The lamp-spacing step of `street_pass.py` only looked at the dominant street layer; the 10 remaining `lamp_gap` blocks (Penitent 6, Cinder 2, Thorn 1, Bjornheim 1) were on raised yards and terraces. It now runs on every layer the audit counts as a street. Result: `lamp_gap` 10 to 1 (Bjornheim ward_tower_e), `road_prop` 0, `lamp_off` 0. `dark` stays at 6 (Dawn 3, Thorn 3): stained-glass nooks of towers that the light model reads as lit (one nook of the Thorn garden ward replaced one of the Thorn shanties). `python tools/lighting.py` was rerun after the new doors and landings (added 5 lights).
+
+### Images
+
+`docs/gallery/interiors-<id>-round11.png` for ashen_warcamp, cinder_forge_city, dawn_bastion, frostfang_lodge, penitent_fortress, thorn_capital, vesper_castle (towns), thorn_court, vesper_city, vharn_citadel, ivory_keep, ashen_warren, penitent_monastery, cinder_palace, blood_cathedral, ember_bastion, nyx_sanctum, hunter_village (singles): before on the left, after on the right, only the area of the changed blocks, one row per storey.
+
+### Not done, and why
+
+- The 31 + 10 + 1 pockets of unlisted cells (see 2) and the three 5-cell tower tops of vharn_citadel and the 8-cell room of vesper_city: no candidate way in without breaking a wall that a ladder, flight or door cannot hang on.
+- sunken_cathedral spawners; second and third spawners of ember_bastion, vharn_citadel and nyx_sanctum (no clear patch).
+- The `rmBare` and `rmNoFn` counts of the spawner rooms were not measured (the structures have no room log).

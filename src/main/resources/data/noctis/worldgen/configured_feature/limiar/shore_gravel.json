@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:disk",
+  "config": {
+    "half_height": 1,
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 5
+    },
+    "state_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "noctis:pale_gravel"
+      }
+    },
+    "target": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "noctis:mirror_sand",
+        "noctis:twilight_sod",
+        "noctis:silver_turf",
+        "noctis:heather_turf",
+        "noctis:silverwood_duff",
+        "noctis:gloam_peat",
+        "noctis:gloam_loam"
+      ]
+    }
+  }
+}

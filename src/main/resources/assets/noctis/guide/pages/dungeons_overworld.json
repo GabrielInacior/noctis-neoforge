@@ -1,0 +1,61 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Dungeons have spawners and chests, no residents and no standing to lose. Bring a party and plenty of silver."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Dungeon",
+    "Where"
+   ],
+   "rows": [
+    [
+     "Black Cathedral",
+     "Plains, meadow, forest, dark forest, taiga, birch forest"
+    ],
+    [
+     "Crimson Castle",
+     "Hills, dark forest, spruce forest, grove"
+    ],
+    [
+     "Witchfinder Spire",
+     "Plains, meadow, savanna, hills"
+    ],
+    [
+     "Gallows Fort",
+     "Plains, meadow, hills, savanna, taiga"
+    ],
+    [
+     "Plague Asylum",
+     "Plains, forest, swamp, dark forest, spruce forest, taiga"
+    ],
+    [
+     "Drowned Abbey",
+     "Swamp, mangrove swamp, river, beach"
+    ],
+    [
+     "Bone Colosseum",
+     "Savanna, desert, badlands, plains, sparse jungle"
+    ],
+    [
+     "Sunken Catacombs",
+     "Most land biomes"
+    ],
+    [
+     "Silver Mine",
+     "Mountains, peaks, meadow, grove, taiga"
+    ],
+    [
+     "Werewolf Den",
+     "Taiga, snowy taiga, grove, snowy plains"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The bloodline crypts hide in specific biomes: the Strigoi Crypt, the Lilin Spire, the Draugr Barrow and the Nightblade Hideout."
+  }
+ ]
+}

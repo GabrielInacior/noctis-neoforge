@@ -1,0 +1,50 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each settlement has guards, who patrol around their post, challenge known troublemakers and answer alarms."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pact",
+    "Alarm",
+    "Speed",
+    "Range",
+    "Lasts"
+   ],
+   "rows": [
+    [
+     "Vampires",
+     "Whisper (silent, with smoke)",
+     "4.0 blocks a tick",
+     "=64",
+     "=60 s"
+    ],
+    [
+     "Werewolves",
+     "Howl",
+     "2.5 blocks a tick",
+     "=96",
+     "=75 s"
+    ],
+    [
+     "Hunters",
+     "Bell",
+     "1.5 blocks a tick",
+     "=96",
+     "=90 s"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The alarm is heard at full strength within 40 blocks and as unease beyond. Guards hear half again as far.",
+    "A howl is answered: every calm settlement of the same pact within 192 blocks raises a short alarm and sends its guards to the source.",
+    "A resident within 16 blocks with line of sight witnesses your deeds and remembers them; the guards remember too.",
+    "Guards strike shapeshifters on sight (hunters), charge intruders on the ground of a pack (werewolves) and watch for signs of the Masquerade (vampires)."
+   ]
+  }
+ ]
+}

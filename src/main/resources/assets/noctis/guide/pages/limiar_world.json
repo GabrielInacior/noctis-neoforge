@@ -1,0 +1,80 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/limiar_surface",
+   "w": 480,
+   "h": 300,
+   "cap": "The Threshold: eight biomes under a permanent dusk."
+  },
+  {
+   "t": "p",
+   "text": "The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. Almost nobody lives here: the land holds ritual sites, spirits and wraiths, never a city or a clan stronghold."
+  },
+  {
+   "t": "h",
+   "text": "Why go"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Take a [[seals|Seal]] at the chapel or the stone circle (Blood Level 2).",
+    "Swear and visit the Hall of Oaths, and fight the [[trials|Trials]].",
+    "Challenge the [[sovereigns|Sovereigns of the Threshold]] on the dais (Blood Level 28).",
+    "Gather its own materials: [[ores_limiar|materials of the Threshold]]."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to enter"
+  },
+  {
+   "t": "p",
+   "text": "Craft the [[threshold_mirror|Threshold Mirror]], use it in the Overworld and use it again to return. If you lose it, `/noctis return` brings you back."
+  },
+  {
+   "t": "h",
+   "text": "What lives here"
+  },
+  {
+   "t": "p",
+   "text": "Only spirits: Wailing Spirits everywhere, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and the neutral Silver Stag. No Overworld monster spawns. See the [[bestiary_limiar_overview|Threshold bestiary]]."
+  },
+  {
+   "t": "h",
+   "text": "Sites"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Site",
+    "What it is"
+   ],
+   "rows": [
+    [
+     "Chapel",
+     "The Crimson Seal is taken here"
+    ],
+    [
+     "Stone Circle",
+     "The Lunar Seal is taken here"
+    ],
+    [
+     "Sovereign Dais",
+     "The altar where the Sovereigns are summoned"
+    ],
+    [
+     "Ferry Landing, Mirror Shrine, Wraith Ruin",
+     "Ritual sites with a chest and a themed spawner"
+    ]
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/limiar_sites",
+   "w": 480,
+   "h": 330,
+   "cap": "Sites of the Threshold."
+  }
+ ]
+}

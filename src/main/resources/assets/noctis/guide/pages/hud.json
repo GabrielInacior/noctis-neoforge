@@ -1,0 +1,31 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/hud_vampire",
+   "w": 480,
+   "h": 300,
+   "cap": "The HUD of a vampire: the Blood bar under the hearts and the ready state of the selected art."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Energy bar:** your pact resource (Blood, Fury or Focus) over its capacity. Capacity is 100 in Stage I and grows with the stage and the Blood Web.",
+    "**Art slot:** the selected art, its cost and its cooldown.",
+    "**Form counter:** while a form is on, the time that is left (or a symbol when mastery makes it endless).",
+    "**Blood Level:** shown in the Blood Web and in your pact menu, with the XP to the next level."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/quick_wheel",
+   "w": 480,
+   "h": 300,
+   "cap": "The quick wheel (`X`) shows the five equipped arts around the centre."
+  },
+  {
+   "t": "p",
+   "text": "Level-up messages tell you when a point waits in the Web, and a short line at each key level tells you what just opened."
+  }
+ ]
+}

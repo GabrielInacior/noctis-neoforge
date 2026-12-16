@@ -1,0 +1,52 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/structures_overworld",
+   "w": 512,
+   "h": 453,
+   "cap": "Landmarks of the Overworld."
+  },
+  {
+   "t": "p",
+   "text": "Noctis places three families of structures: **settlements** (towns, cities, lodges and bastions where people live), **strongholds** (boss lairs and sanctums) and **dungeons** (ruins with spawners and chests). Each one lives in biomes that suit it."
+  },
+  {
+   "t": "h",
+   "text": "How the world is spread"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Every structure has its own spacing. Sets are ranked, and a set keeps clear of the sets above it, so a capital never stands next to another capital.",
+    "The config `structureSpacing` (0.25 to 8, default 1) scales every gap and `structureChance` (0 to 1) thins them out. See [[commands_config|Commands and Config]].",
+    "In the Threshold and in Gehena the sets are tuned separately: see [[limiar_world|the Threshold]] and [[gehena_world|Gehena]]."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rank"
+  },
+  {
+   "t": "p",
+   "text": "Every settlement has a size class from 1 (a camp or a shrine) to 5 (a capital). Rank decides how much influence it gives its faction: [[factions_overview|Factions and Society]]."
+  },
+  {
+   "t": "h",
+   "text": "How to find them"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Explore the biomes listed on each page: they are the only places where the structure can start.",
+    "In creative or with permission, `/locate structure noctis:<id>` finds the nearest one.",
+    "Towns of a faction stand in the biomes that faction likes."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Settlements are safe places to trade and take contracts as long as your standing with the owner is not hostile. Dungeons are not."
+  }
+ ]
+}

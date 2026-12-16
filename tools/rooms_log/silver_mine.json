@@ -1,0 +1,28 @@
+{
+ "rooms": [
+  {
+   "kind": "forge_hall",
+   "x1": 44,
+   "z1": 50,
+   "x2": 56,
+   "z2": 60,
+   "y1": 60,
+   "y2": 66,
+   "pieces": 8,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "foreman_office",
+   "x1": 44,
+   "z1": 68,
+   "x2": 56,
+   "z2": 78,
+   "y1": 60,
+   "y2": 66,
+   "pieces": 13,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

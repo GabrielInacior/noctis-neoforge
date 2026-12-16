@@ -1,0 +1,159 @@
+@page world_overview | cat=world | icon=espelho | see=overworld_additions,limiar_world,gehena_world
+title: The Dimensions at a Glance ¦ As dimensões num relance
+summary: Overworld, Threshold, Nether, End and Gehena: what each is for and when to go. ¦ Mundo Superior, Limiar, Nether, End e Gehena: para que serve cada um e quando ir.
+T| Place ¦ Lugar | Blood Level ¦ Nível de Sangue | What you do there ¦ O que se faz lá
+R| Overworld ¦ Mundo Superior | 1 to 100 | Ores, clan towns and strongholds, dungeons, factions, the first bosses ¦ Minérios, cidades e fortalezas de clãs, masmorras, facções, os primeiros chefes
+R| The Threshold ¦ O Limiar | 2 to 28 | Oaths, Seals, Trials, the three Sovereigns ¦ Juramentos, Selos, Provações, os três Soberanos
+R| Nether | 25 to 60 | Cinnabar, Vharn and the key of the Crimson Gate ¦ Cinábrio, Vharn e a chave do Portal Carmesim
+R| End | 40 to 75 | Nyx and the second half of the key ¦ Nyx e a segunda metade da chave
+R| Gehena | 55 to 100 | Houses, kings, Gehenite, the Hollow Seraph ¦ Casas, reis, Gehenita, o Serafim Oco
+- [[overworld_additions|What Noctis adds to the Overworld]] ¦ [[overworld_additions|O que Noctis adiciona ao Mundo Superior]]
+- [[limiar_world|The Threshold]] and [[limiar_biomes|its biomes]] ¦ [[limiar_world|O Limiar]] e [[limiar_biomes|seus biomas]]
+- [[nether_end|The Nether and the End]] ¦ [[nether_end|O Nether e o End]]
+- [[gehena_world|Gehena]], [[gehena_biomes|its biomes]] and [[crimson_gate|the Crimson Gate]] ¦ [[gehena_world|Gehena]], [[gehena_biomes|seus biomas]] e [[crimson_gate|o Portal Carmesim]]
+Blood XP pays most inside the window of each dimension: see [[blood_level|Blood XP and Blood Level]]. ¦ O XP de Sangue paga mais dentro da janela de cada dimensão: veja [[blood_level|XP de Sangue e Nível de Sangue]].
+
+@page overworld_additions | cat=world | icon=bloodstone | see=world_overview,structures_overview,factions_overview
+title: The Overworld, Changed ¦ O Mundo Superior, transformado
+summary: New ores, settlements, dungeons, creatures and the Blood Moon. ¦ Novos minérios, assentamentos, masmorras, criaturas e a Lua de Sangue.
+The Overworld stays the Overworld, but it is no longer empty: ¦ O Mundo Superior continua sendo o Mundo Superior, mas já não está vazio:
+- **Ores.** Silver, Bloodstone, Moonsteel and Sunstone, in every biome: [[ores_overworld|Overworld ores]]. ¦ **Minérios.** Prata, Pedra de Sangue, Aço-lunar e Pedra-solar, em todo bioma: [[ores_overworld|minérios do Mundo Superior]].
+- **Settlements.** Towns, castles, cities, lodges and bastions of nine factions: [[structures_overview|Structures]]. ¦ **Assentamentos.** Vilas, castelos, cidades, alojamentos e bastiões de nove facções: [[structures_overview|Estruturas]].
+- **Dungeons.** Cathedrals, catacombs, forts and mines with spawners and chests: [[dungeons_overworld|Overworld dungeons]]. ¦ **Masmorras.** Catedrais, catacumbas, fortes e minas com geradores e baús: [[dungeons_overworld|masmorras do Mundo Superior]].
+- **Creatures.** Twenty-seven kinds of monsters of the Overworld roster haunt the night: [[bestiary_overview|Bestiary]]. ¦ **Criaturas.** Vinte e sete tipos de monstros do elenco do Mundo Superior assombram a noite: [[bestiary_overview|Bestiário]].
+- **Blood Moon.** The [[rites_utility|Rite of the Red Moon]] (Blood Level 6, at night) raises it. Eclipsed monsters stalk every bound player until dawn, pay 1.5 times the Blood XP and may drop Eclipse Shards (10 percent). ¦ **Lua de Sangue.** O [[rites_utility|Rito da Lua Rubra]] (Nível de Sangue 6, à noite) a ergue. Monstros Eclipsados perseguem todo jogador preso a um pacto até o amanhecer, pagam 1,5 vez o XP de Sangue e podem soltar Fragmentos do Eclipse (10 por cento).
+- **Sunlight.** An unprotected vampire in the open daylight ignites: see [[pact_vampire|the vampire pact]]. ¦ **Luz do sol.** Um vampiro desprotegido sob a luz do dia pega fogo: veja [[pact_vampire|o pacto vampiro]].
+- **The Veil.** Your own conduct raises Exposure and brings hunters: [[veil_exposure|the Veil]]. ¦ **O Véu.** Sua própria conduta aumenta a Exposição e atrai caçadores: [[veil_exposure|o Véu]].
+img: structures_overworld | Landmarks of the Overworld. ¦ Marcos do Mundo Superior.
+
+@page limiar_world | cat=world | icon=espelho | see=limiar_biomes,threshold_mirror,seals,sovereigns
+title: The Threshold ¦ O Limiar
+summary: A twilight borderland of mirrors, pale moons and spirits, between the mortal world and Gehena. ¦ Uma região crepuscular de espelhos, luas pálidas e espíritos, entre o mundo mortal e Gehena.
+img: limiar_surface | The Threshold: eight biomes under a permanent dusk. ¦ O Limiar: oito biomas sob um crepúsculo permanente.
+The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. Almost nobody lives here: the land holds ritual sites, spirits and wraiths, never a city or a clan stronghold. ¦ O Limiar é um mundo-espelho do Mundo Superior sob um crepúsculo azul-violeta permanente. Uma lua pálida paira no céu e névoa prateada cobre a água. Quase ninguém vive aqui: a terra guarda sítios rituais, espíritos e espectros, nunca uma cidade ou fortaleza de clã.
+# Why go ¦ Por que ir
+- Take a [[seals|Seal]] at the chapel or the stone circle (Blood Level 2). ¦ Receba um [[seals|Selo]] na capela ou no círculo de pedras (Nível de Sangue 2).
+- Swear and visit the Hall of Oaths, and fight the [[trials|Trials]]. ¦ Jure e visite o Salão dos Juramentos, e lute as [[trials|Provações]].
+- Challenge the [[sovereigns|Sovereigns of the Threshold]] on the dais (Blood Level 28). ¦ Desafie os [[sovereigns|Soberanos do Limiar]] no estrado (Nível de Sangue 28).
+- Gather its own materials: [[ores_limiar|materials of the Threshold]]. ¦ Colete seus materiais: [[ores_limiar|materiais do Limiar]].
+# How to enter ¦ Como entrar
+Craft the [[threshold_mirror|Threshold Mirror]], use it in the Overworld and use it again to return. If you lose it, `/noctis return` brings you back. ¦ Fabrique o [[threshold_mirror|Espelho do Limiar]], use-o no Mundo Superior e use-o de novo para voltar. Se o perder, `/noctis return` traz você de volta.
+# What lives here ¦ O que vive aqui
+Only spirits: Wailing Spirits everywhere, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and the neutral Silver Stag. No Overworld monster spawns. See the [[bestiary_limiar_overview|Threshold bestiary]]. ¦ Só espíritos: Espíritos Lamentosos em toda parte, Duplos do Espelho, Espectros Barqueiros, Tecelões de Névoa, Mariposas-Lanterna e o neutro Cervo Prateado. Nenhum monstro do Mundo Superior nasce aqui. Veja o [[bestiary_limiar_overview|bestiário do Limiar]].
+# Sites ¦ Sítios
+T| Site ¦ Sítio | What it is ¦ O que é
+R| Chapel ¦ Capela | The Crimson Seal is taken here ¦ O Selo Carmesim é recebido aqui
+R| Stone Circle ¦ Círculo de Pedras | The Lunar Seal is taken here ¦ O Selo Lunar é recebido aqui
+R| Sovereign Dais ¦ Estrado do Soberano | The altar where the Sovereigns are summoned ¦ O altar onde os Soberanos são invocados
+R| Ferry Landing, Mirror Shrine, Wraith Ruin ¦ Embarcadouro, Santuário do Espelho, Ruína Espectral | Ritual sites with a chest and a themed spawner ¦ Sítios rituais com um baú e um gerador temático
+img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
+
+@page limiar_biomes | cat=world | icon=spirit_pearl | see=limiar_world
+title: Biomes of the Threshold ¦ Biomas do Limiar
+summary: Eight surface biomes and the Gloam Caverns beneath. ¦ Oito biomas de superfície e as Cavernas Sombrias embaixo.
+Each biome has its own ground, relief and signature feature, so you can tell them apart at a glance. ¦ Cada bioma tem seu solo, relevo e característica marcante, então dá para distingui-los num relance.
+T| Biome ¦ Bioma | Share ¦ Parte | Relief ¦ Relevo | Signature ¦ Marca
+R| Pale Heath ¦ Charneca Pálida | 20% | Flat, open ¦ Plano e aberto | Standing stones, mirror pools, sparse trees ¦ Pedras eretas, poças-espelho, árvores esparsas
+R| Shrine Downs ¦ Colinas dos Santuários | 18% | Rolling ¦ Ondulado | Stone gates, lamp posts, polished plinths, monoliths ¦ Portões de pedra, postes de lâmpada, plintos polidos, monólitos
+R| Silverwood ¦ Mata Prateada | 17% | Rolling, forested ¦ Ondulado e florestal | Dense ghostwood conifers, glow-cap rings ¦ Coníferas de madeira-fantasma densas, anéis de cogumelos luminosos
+R| Gloam Marsh ¦ Pântano Sombrio | 8% | Flat, wet ¦ Plano e úmido | Willows, fallen logs, peat pools ¦ Salgueiros, troncos caídos, poças de turfa
+R| Wraith Moors ¦ Brejos dos Espectros | 9% | Rugged ¦ Acidentado | Dead snags, cairns, boulders ¦ Troncos mortos, pedras empilhadas, rochedos
+R| Glass Cliffs ¦ Penhascos de Vidro | 9% | Ranges ¦ Cordilheiras | Veins of mirror glass in the cliff faces ¦ Veios de vidro-espelho nas faces dos penhascos
+R| Spirit Fen ¦ Charco dos Espíritos | 6% | Flat with many pools ¦ Plano com muitas poças | Lanterns on fence stalks, wisp reeds ¦ Lanternas em hastes de cerca, juncos-fogo-fátuo
+R| Mirror Shallows ¦ Rasos do Espelho | 14% | Lakes and sand islands ¦ Lagos e ilhas de areia | Glass shards, silver-violet water ¦ Cacos de vidro, água prata-violeta
+R| Gloam Caverns ¦ Cavernas Sombrias | below ¦ abaixo | Caves ¦ Cavernas | Glow-caps, lanterns, moss ¦ Cogumelos luminosos, lanternas, musgo
+The shares are those of the world generator's climate. ¦ As partes são as do clima do gerador de mundo.
+
+@page nether_end | cat=world | icon=cinder_heart | see=vharn,nyx,world_overview
+title: The Nether and the End ¦ O Nether e o End
+summary: What Noctis adds to the two vanilla dimensions: ore, citadels and the keys of Gehena. ¦ O que Noctis adiciona às duas dimensões vanilla: minério, cidadelas e as chaves de Gehena.
+# The Nether (Blood Level 25 to 60) ¦ O Nether (Nível de Sangue 25 a 60)
+- Cinnabar ore in every biome, the metal of Ascendant gear: [[ores_nether_gehena|Nether and Gehena ores]]. ¦ Minério de cinábrio em todo bioma, o metal do equipamento Ascendente: [[ores_nether_gehena|minérios do Nether e de Gehena]].
+- **Vharn's Citadel**, home of the tyrant [[vharn|Vharn]] (Blood Level 40). ¦ A **Cidadela de Vharn**, lar do tirano [[vharn|Vharn]] (Nível de Sangue 40).
+- Four dungeons: the Blood Citadel and Cinder Forge (crimson forest, wastes, deltas), the Bone Basilica (soul sand valley) and the Basalt Prison. See [[dungeons_nether_end|Nether and End dungeons]]. ¦ Quatro masmorras: a Cidadela de Sangue e a Forja de Cinzas (floresta carmesim, ermos, deltas), a Basílica de Ossos (vale de areia das almas) e a Prisão de Basalto. Veja [[dungeons_nether_end|masmorras do Nether e do End]].
+- The Vesper Blood Shrine and Hunters' Last Stand, a chest-rich shrine and a hunters' outpost. ¦ O Santuário de Sangue Vesper e a Última Resistência dos Caçadores, um santuário rico em baús e um posto de caçadores.
+# The End (Blood Level 40 to 75) ¦ O End (Nível de Sangue 40 a 75)
+- The **Nyx Sanctum** in the highlands and midlands, where [[nyx|Nyx]] waits (Blood Level 50). ¦ O **Santuário de Nyx** nas terras altas e médias, onde [[nyx|Nyx]] espera (Nível de Sangue 50).
+- The Void Observatory and three giants: Void Cathedral, Astral Observatory and End Ossuary. ¦ O Observatório do Vazio e três gigantes: Catedral do Vazio, Observatório Astral e Ossário do End.
+- Exalted templates are found in End city treasure and in the Nyx Sanctum and Void Observatory. ¦ Moldes Exaltados são encontrados no tesouro de cidades do End e no Santuário de Nyx e no Observatório do Vazio.
+# The key ¦ A chave
+The Pilgrim Key is attuned in these two dimensions: the Cinder Heart of Vharn in the Nether and the Void Eye of Nyx in the End. See [[crimson_gate|the Crimson Gate]]. ¦ A Chave do Peregrino é sintonizada nessas duas dimensões: o Coração de Cinzas de Vharn no Nether e o Olho do Vazio de Nyx no End. Veja [[crimson_gate|o Portal Carmesim]].
+img: structures_nether_end | Landmarks of the Nether and the End. ¦ Marcos do Nether e do End.
+
+@page crimson_gate | cat=world | icon=pilgrim_key | see=stage_5,gehena_world,vharn,nyx
+title: The Crimson Gate ¦ O Portal Carmesim
+summary: Step by step: attune the Pilgrim Key, build the frame and cross to Gehena at Blood Level 55. ¦ Passo a passo: sintonize a Chave do Peregrino, construa a moldura e atravesse para Gehena no Nível de Sangue 55.
+img: gehena_gate | The Crimson Gate opened. ¦ O Portal Carmesim aberto.
+img: shot_crimson_frame | The frame of Profane Obsidian before the key is used. ¦ A moldura de Obsidiana Profana antes de usar a chave.
+Gehena is reached by one road only, and it has four steps. ¦ Gehena só se alcança por um caminho, e ele tem quatro passos.
+check: gehena
+# 1. The Pilgrim Key ¦ 1. A Chave do Peregrino
+recipe: pilgrim_key
+Use the key in the Overworld at Blood Level 2. Its first line of text sends you to the Nether. ¦ Use a chave no Mundo Superior no Nível de Sangue 2. A primeira linha de texto manda você ao Nether.
+# 2. The Nether ¦ 2. O Nether
+Call [[vharn|Vharn]] with the Rite of Cinders (Blood Level 40) and slay him. Hold his Cinder Heart in your offhand and use the key in the Nether. The heart is consumed. ¦ Chame [[vharn|Vharn]] com o Rito das Cinzas (Nível de Sangue 40) e o derrote. Segure o Coração de Cinzas dele na mão secundária e use a chave no Nether. O coração é consumido.
+# 3. The End ¦ 3. O End
+Call [[nyx|Nyx]] with the Rite of the Void (Blood Level 50), slay her, hold the Void Eye in your offhand and use the key in the End. The key is whole. ¦ Chame [[nyx|Nyx]] com o Rito do Vazio (Nível de Sangue 50), derrote-a, segure o Olho do Vazio na mão secundária e use a chave no End. A chave está completa.
+# 4. The frame ¦ 4. A moldura
+At Blood Level 55, in the Overworld, build an upright frame of Profane Obsidian at least 2 blocks wide and 3 tall, enclosing empty space. Use the key on any block of the frame. ¦ No Nível de Sangue 55, no Mundo Superior, construa uma moldura vertical de Obsidiana Profana com pelo menos 2 blocos de largura e 3 de altura, cercando espaço vazio. Use a chave em qualquer bloco da moldura.
+recipe: profane_obsidian
+Profane Obsidian needs a catalyst: Hemolite or Ichor. ¦ A Obsidiana Profana precisa de um catalisador: Hemolita ou Ícor.
+For six seconds blood rises through the frame, thunder rolls, and the gate opens. Walk in. ¦ Por seis segundos o sangue sobe pela moldura, trovões rolam e o portal se abre. Entre.
+# The way back ¦ O caminho de volta
+Gehena builds you a small gate on arrival, guarded by two Blood Braziers. Use the same gate, or the key, to return. You land with water breathing for 30 seconds and slow falling for 10. ¦ Gehena constrói para você um pequeno portal na chegada, guardado por dois Braseiros de Sangue. Use o mesmo portal, ou a chave, para voltar. Você chega com respiração aquática por 30 segundos e queda lenta por 10.
+recipe: blood_brazier
+!warn The gate only opens between the Overworld and Gehena. The key does nothing in the Threshold. ¦ O portal só abre entre o Mundo Superior e Gehena. A chave não faz nada no Limiar.
+
+@page gehena_world | cat=world | icon=gehenite_ingot | see=gehena_biomes,gehena_houses,crimson_gate
+title: Gehena ¦ Gehena
+summary: The homeland of vampires and werewolves: blood seas, hellfire, five houses and the hardest creatures. ¦ A terra natal de vampiros e lobisomens: mares de sangue, fogo infernal, cinco casas e as criaturas mais difíceis.
+img: gehena_views | Gehena: thorn woods, blood seas and glaciers. ¦ Gehena: florestas de espinhos, mares de sangue e geleiras.
+Gehena is a realm of blood and ember, hostile and massive. Blood Level 55 and up. ¦ Gehena é um reino de sangue e brasa, hostil e imenso. Nível de Sangue 55 em diante.
+# Rules of the land ¦ Regras da terra
+- **Blood replaces water.** Gehena has no water: lakes, seas and streams are blood. It behaves like water (you can swim, and boats float) and vampires can drink it. Water you pour in becomes blood. ¦ **Sangue no lugar da água.** Gehena não tem água: lagos, mares e riachos são sangue. Ele se comporta como água (dá para nadar e barcos flutuam) e vampiros podem bebê-lo. Água que você despeja vira sangue.
+- **Hellfire replaces lava.** It burns and hurts what falls in, but it flows crimson and violet. ¦ **Fogo infernal no lugar da lava.** Ele queima e fere o que cai nele, mas corre carmesim e violeta.
+- **No vanilla ground.** Gehena builds its ground from its own blocks. Structures that carry vanilla dirt, sand or stone have those terrain blocks turned into the ground of the biome when the chunk generates. ¦ **Sem terreno vanilla.** Gehena constrói seu solo com blocos próprios. Estruturas que trazem terra, areia ou pedra vanilla têm esses blocos de terreno trocados pelo solo do bioma quando o chunk é gerado.
+- **Only Gehena's creatures.** No Overworld monster spawns. Natives and the Overworld roster live in every biome, scaled to its depth: see [[gehena_biomes|biomes]]. ¦ **Só criaturas de Gehena.** Nenhum monstro do Mundo Superior nasce. Nativos e o elenco do Mundo Superior vivem em todo bioma, escalados pela profundidade: veja [[gehena_biomes|biomas]].
+- **Five houses** rule the land: [[gehena_houses|the houses of Gehena]]. ¦ **Cinco casas** governam a terra: [[gehena_houses|as casas de Gehena]].
+- Every 30 seconds there is a one in three chance that a patrol of the ruling house, two or three strong, appears near you. ¦ A cada 30 segundos há uma chance em três de uma patrulha da casa governante, com dois ou três membros, aparecer perto de você.
+# Why go ¦ Por que ir
+- Mine Gehenite and the house gems: [[ores_nether_gehena|Nether and Gehena ores]]. ¦ Minere Gehenita e as gemas das casas: [[ores_nether_gehena|minérios do Nether e de Gehena]].
+- Trade, take contracts and make enemies of the houses: [[factions_overview|Factions]]. ¦ Troque, aceite contratos e faça inimigos entre as casas: [[factions_overview|Facções]].
+- Face the [[kings|three Kings of Gehena]] (Blood Level 70) and the [[seraph|Hollow Seraph]] (Blood Level 90). ¦ Enfrente os [[kings|três Reis de Gehena]] (Nível de Sangue 70) e o [[seraph|Serafim Oco]] (Nível de Sangue 90).
+img: gehena_cities | The great cities of Gehena. ¦ As grandes cidades de Gehena.
+
+@page gehena_biomes | cat=world | icon=blood_vial | see=gehena_world,bestiary_gehena_overview
+title: Biomes of Gehena ¦ Biomas de Gehena
+summary: Eleven surface biomes and four cave biomes, their house, ground and depth tier. ¦ Onze biomas de superfície e quatro de caverna, sua casa, solo e nível de profundidade.
+Creatures of the Overworld roster that live in Gehena are scaled to the depth tier of the biome: health times 8, 12 or 16 and damage times 4, 5 or 6 for tier 1, 2 and 3. The natives are built for their tier. ¦ As criaturas do elenco do Mundo Superior que vivem em Gehena são escaladas pelo nível de profundidade do bioma: vida vezes 8, 12 ou 16 e dano vezes 4, 5 ou 6 nos níveis 1, 2 e 3. Os nativos já nascem prontos para seu nível.
+T| Biome ¦ Bioma | House ¦ Casa | Tier ¦ Nível | Ground ¦ Solo
+R| Thornlands ¦ Terras espinhosas | Court of Thorns ¦ Corte dos Espinhos | 1 | Thorn sod, rose loam, rosestone ¦ Relva de espinhos, terra rosa, pedra-rosa
+R| Weeping Grove ¦ Bosque chorão | Court of Thorns ¦ Corte dos Espinhos | 1 | Gravemoss sod, grave loam, gravemire ¦ Relva de musgo-tumular, terra tumular, lamaçal-tumular
+R| Sanguine Sea ¦ Mar sanguíneo | Court of Thorns ¦ Corte dos Espinhos | 1 | Gore sod, charnel loam, bloodcoral rock ¦ Relva sangrenta, terra de carniça, rocha de coral-sangue
+R| Ember Fen ¦ Brejo ardente | Cinder Pact ¦ Pacto de Cinzas | 1 | Cinder sod, char loam, cinderslate ¦ Relva de cinzas, terra carbonizada, ardósia de cinzas
+R| Mirror Lakes ¦ Lagos-espelho | Pale Dynasty ¦ Dinastia Pálida | 1 | Glimmer sod, silver loam, mirrorstone ¦ Relva cintilante, terra prateada, pedra-espelho
+R| Ivory Wastes ¦ Ermos de marfim | Pale Dynasty ¦ Dinastia Pálida | 2 | Pale sod, pale loam, ivorite ¦ Relva pálida, terra pálida, ivorite
+R| Glacier of Sorrow ¦ Geleira do Pesar | Ashen Pack ¦ Matilha Cinzenta | 2 | Rime snow, pale loam, rimeslate ¦ Neve de geada, terra pálida, ardósia da geada
+R| Obsidian Spires ¦ Pináculos de obsidiana | Cinder Pact ¦ Pacto de Cinzas | 2 | Nightstone, ash sand, spirestone ¦ Pedra-noturna, areia de cinzas, pedra de pináculo
+R| Salt of Ashes ¦ Sal das cinzas | Penitent Order ¦ Ordem Penitente | 2 | Salt sand, saltstone ¦ Areia de sal, pedra de sal
+R| Penitent Dunes ¦ Dunas penitentes | Penitent Order ¦ Ordem Penitente | 2 | Pale sod, dune sand, dunesandstone ¦ Relva pálida, areia de duna, arenito de duna
+R| Charnel Fields ¦ Campos fúnebres | Ashen Pack ¦ Matilha Cinzenta | 3 | Gore sod, bone sand, abyssal slate ¦ Relva sangrenta, areia de ossos, ardósia abissal
+R| Vein Caverns ¦ Cavernas venosas | Court of Thorns ¦ Corte dos Espinhos | 3 | Veinrock ¦ Rocha venosa
+R| The Maw ¦ A Goela | Court of Thorns ¦ Corte dos Espinhos | 3 | Flesh blocks ¦ Blocos de carne
+R| Hollow Deeps ¦ Profundezas ocas | Pale Dynasty ¦ Dinastia Pálida | 3 | Hollowstone ¦ Pedra oca
+R| Frozen Catacombs ¦ Catacumbas congeladas | Ashen Pack ¦ Matilha Cinzenta | 3 | Rime snow, catacomb slate ¦ Neve de geada, ardósia de catacumba
+The deeper the tier, the stronger every creature. The Charnel Fields and the four caves are the hardest places of the game. ¦ Quanto mais fundo o nível, mais forte toda criatura. Os Campos fúnebres e as quatro cavernas são os lugares mais difíceis do jogo.
+img: gehena_blocks | Blocks of Gehena. ¦ Blocos de Gehena.
+
+@page gehena_houses | cat=world | icon=thorn_diadem | see=gehena_world,factions_overview,kings
+title: The Five Houses of Gehena ¦ As cinco casas de Gehena
+summary: Court of Thorns, Pale Dynasty, Cinder Pact, Ashen Pack and Penitent Order. ¦ Corte dos Espinhos, Dinastia Pálida, Pacto de Cinzas, Matilha Cinzenta e Ordem Penitente.
+Every biome belongs to a house. A house is a faction with its own people, cities, standing and grudge: see [[factions_overview|Factions and Society]]. ¦ Todo bioma pertence a uma casa. Uma casa é uma facção com suas próprias pessoas, cidades, reputação e rancor: veja [[factions_overview|Facções e sociedade]].
+T| House ¦ Casa | Body ¦ Corpo | Ruling biomes ¦ Biomas | Seat ¦ Sede | King ¦ Rei
+R| Court of Thorns ¦ Corte dos Espinhos | Vampire ¦ Vampiro | Thornlands, Weeping Grove, Sanguine Sea, Vein Caverns, The Maw ¦ Terras espinhosas, Bosque chorão, Mar sanguíneo, Cavernas venosas, A Goela | Thorn Court, Thorn Capital ¦ Corte dos Espinhos, Capital dos Espinhos | Ilyra the First
+R| Pale Dynasty ¦ Dinastia Pálida | Vampire ¦ Vampiro | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas | Ivory Keep, Pale Necropolis ¦ Fortaleza de Marfim, Necrópole Pálida | Vael of the Hollow
+R| Cinder Pact ¦ Pacto de Cinzas | Vampire ¦ Vampiro | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana | Cinder Palace, Forge City ¦ Palácio de Cinzas, Cidade-Forja | Sareth the Unburnt
+R| Ashen Pack ¦ Matilha Cinzenta | Werewolf ¦ Lobisomem | Glacier of Sorrow, Frozen Catacombs, Charnel Fields ¦ Geleira do Pesar, Catacumbas congeladas, Campos fúnebres | Ashen Warren, Ashen Warcamp ¦ Toca Cinzenta, Acampamento de Guerra Cinzento | none ¦ nenhum
+R| Penitent Order ¦ Ordem Penitente | Hunter ¦ Caçador | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes | Penitent Monastery, Penitent Fortress ¦ Mosteiro Penitente, Fortaleza Penitente | none ¦ nenhum
+The Court of Thorns and the Pale Dynasty spare vampires in good standing. The ruling gem of each house is Royal Garnet, Veil Silver and Cinder Opal; the Ashen Pack and the Penitent Order trade in their neighbours' gems. ¦ A Corte dos Espinhos e a Dinastia Pálida poupam vampiros em boa reputação. A gema governante de cada casa é a Granada Real, a Prata do Véu e a Opala de Cinzas; a Matilha Cinzenta e a Ordem Penitente negociam com as gemas das vizinhas.
+Each king is challenged at a Pact Altar with a local gem in the offhand. See [[kings|Kings of Gehena]]. ¦ Cada rei é desafiado em um Altar do Pacto com uma gema local na mão secundária. Veja [[kings|Reis de Gehena]].

@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where",
+     "=Nether, End"
+    ],
+    [
+     "Gear",
+     "Exalted (wall at Blood Level 40)"
+    ],
+    [
+     "Gates",
+     "Level 40 Vharn; level 50 Nyx"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Goals"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Level 40: the Rite of Cinders in the Nether calls [[vharn|Vharn]]. His Cinder Heart attunes your Pilgrim Key.",
+    "Level 50: the Rite of the Void in the End calls [[nyx|Nyx]]. Her Void Eye completes the key and she drops the Exalted Template.",
+    "Mine the Overworld, Nether and End more deeply: the End pays double Blood XP up to level 40."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "vharn"
+    },
+    {
+     "id": "nyx"
+    }
+   ]
+  }
+ ]
+}

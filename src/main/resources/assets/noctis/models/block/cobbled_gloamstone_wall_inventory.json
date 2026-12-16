@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "noctis:block/cobbled_gloamstone"
+  }
+}

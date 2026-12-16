@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 3
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_aldric",
+   "w": 320,
+   "h": 180,
+   "cap": "Grandmaster Aldric in the light of Consecration."
+  },
+  {
+   "t": "p",
+   "text": "The grandmaster of the Dawn Order, a holy zealot with fire and light. Called by the Challenge of the Dawn (two Sunstone, a Bloodrose Petal and Ichor)."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Consecration** fills the ground with holy light: stay out of it.",
+    "**Volley** bolts set you on fire from phase one; **Lances** strike marked spots from phase two.",
+    "In phase three he shakes the ground with a ring: jump it."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "An Elder Heart, four Zealot Sigils, two Gehenite Ingots, an Eclipse Shard, a Rune of Sol, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Zealot's Seal or the Inquisitor Rosary."
+  },
+  {
+   "t": "rites",
+   "filter": "elder_3"
+  }
+ ]
+}

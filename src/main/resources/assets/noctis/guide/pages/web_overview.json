@@ -1,0 +1,60 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/blood_web",
+   "w": 480,
+   "h": 300,
+   "cap": "The Blood Web (`J`): the pact core in the middle and six spokes around it."
+  },
+  {
+   "t": "p",
+   "text": "Press `J` once you have sworn an oath. The Web is one map shared by all pacts, with the pact's own core in the middle. Every Blood Level gives a point, and every second level one more: spend them on nodes that touch what you already own."
+  },
+  {
+   "t": "h",
+   "text": "Moving around"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Drag to pan and scroll to zoom. `F` fits the whole web on screen; `R` resets the view.",
+    "Hover a node to read its requirements and click it to take it. A node needs a Blood Level and a neighbour you already own, and costs one point.",
+    "Art nodes need the Blood Level of the art they hold."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/web_trees",
+   "w": 512,
+   "h": 288,
+   "cap": "The three pact webs have the same shape and different cores."
+  },
+  {
+   "t": "h",
+   "text": "What lives in the Web"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The pact core: talents, the four innate powers and their upgrades ([[web_core|the core]]).",
+    "Six spokes of attributes, notables, boons and a keystone each ([[web_spokes|the spokes]]).",
+    "Art slots on every spoke: the arts of your pact and bloodline, learned by taking their node ([[web_nodes|node kinds]]).",
+    "Forms, which fit the form slot ([[forms_overview|Forms]])."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "keystone"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Wrong turn? [[web_respec|Respec]] clears the build and keeps your Blood Level."
+  }
+ ]
+}

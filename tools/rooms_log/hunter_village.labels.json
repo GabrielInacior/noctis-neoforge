@@ -1,0 +1,270 @@
+[
+ {
+  "rect": [
+   19,
+   48,
+   27,
+   56
+  ],
+  "y": 0,
+  "label": "Barracks (barracks)",
+  "recipe": "barracks",
+  "items": 1,
+  "extra": []
+ },
+ {
+  "rect": [
+   19,
+   48,
+   27,
+   56
+  ],
+  "y": 5,
+  "label": "Barracks (barracks)",
+  "recipe": "barracks",
+  "items": 3,
+  "extra": []
+ },
+ {
+  "rect": [
+   19,
+   48,
+   27,
+   56
+  ],
+  "y": 10,
+  "label": "Quarters (barracks)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   29,
+   13,
+   37
+  ],
+  "y": 0,
+  "label": "Armoury (armoury)",
+  "recipe": "armory",
+  "items": 2,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   5,
+   29,
+   13,
+   37
+  ],
+  "y": 5,
+  "label": "Command post (armoury)",
+  "recipe": "war_room",
+  "items": 4,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   29,
+   13,
+   37
+  ],
+  "y": 10,
+  "label": "Command post (armoury)",
+  "recipe": "war_room",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   17,
+   5,
+   27,
+   13
+  ],
+  "y": 0,
+  "label": "Chapel (chapel)",
+  "recipe": "side_chapel",
+  "items": 20,
+  "extra": []
+ },
+ {
+  "rect": [
+   17,
+   5,
+   27,
+   13
+  ],
+  "y": 5,
+  "label": "Archive (chapel)",
+  "recipe": "library_hall",
+  "items": 13,
+  "extra": []
+ },
+ {
+  "rect": [
+   17,
+   5,
+   27,
+   13
+  ],
+  "y": 10,
+  "label": "Quarters (chapel)",
+  "recipe": "bedchamber",
+  "items": 4,
+  "extra": []
+ },
+ {
+  "rect": [
+   46,
+   49,
+   54,
+   55
+  ],
+  "y": 0,
+  "label": "Silver forge (silver forge)",
+  "recipe": "forge_hall",
+  "items": 7,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   46,
+   49,
+   54,
+   55
+  ],
+  "y": 5,
+  "label": "Armoury (silver forge)",
+  "recipe": "armory",
+  "items": 10,
+  "extra": []
+ },
+ {
+  "rect": [
+   46,
+   49,
+   54,
+   55
+  ],
+  "y": 10,
+  "label": "Armoury (silver forge)",
+  "recipe": "armory",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   9,
+   11,
+   15
+  ],
+  "y": 0,
+  "label": "Alchemy lab (alchemy lab)",
+  "recipe": "apothecary",
+  "items": 0,
+  "extra": [
+   "no chest slot"
+  ]
+ },
+ {
+  "rect": [
+   5,
+   9,
+   11,
+   15
+  ],
+  "y": 5,
+  "label": "Alchemy lab (alchemy lab)",
+  "recipe": "apothecary",
+  "items": 2,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   9,
+   11,
+   15
+  ],
+  "y": 10,
+  "label": "Quarters (alchemy lab)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   50,
+   10,
+   56,
+   16
+  ],
+  "y": 0,
+  "label": "Stable (stable)",
+  "recipe": "stable",
+  "items": 0,
+  "extra": [
+   "no chest slot"
+  ]
+ },
+ {
+  "rect": [
+   50,
+   10,
+   56,
+   16
+  ],
+  "y": 5,
+  "label": "Quarters (stable)",
+  "recipe": "bedchamber",
+  "items": 3,
+  "extra": []
+ },
+ {
+  "rect": [
+   50,
+   10,
+   56,
+   16
+  ],
+  "y": 10,
+  "label": "Quarters (stable)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   52,
+   32,
+   56,
+   36
+  ],
+  "y": 0,
+  "label": "Workshop (workshop)",
+  "recipe": "hide_workshop",
+  "items": 4,
+  "extra": []
+ },
+ {
+  "rect": [
+   52,
+   32,
+   56,
+   36
+  ],
+  "y": 5,
+  "label": "Quarters (workshop)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ }
+]

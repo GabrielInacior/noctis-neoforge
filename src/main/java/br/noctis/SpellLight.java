@@ -23,8 +23,8 @@ final class SpellLight {
     this.c = c;
     int tint = c.color() & 0xffffff;
     int glint = (((tint & 0xfefefe) >>> 1) + 0x7f7f7f);
-    core = new DustParticleOptions(tint, 1.15f);
-    edge = new DustParticleOptions(glint, .78f);
+    core = new DustParticleOptions(tint, .7f);
+    edge = new DustParticleOptions(glint, .5f);
     life =
         switch (c.style()) {
           case THREAD, ARC -> 7;
@@ -64,15 +64,8 @@ final class SpellLight {
     if (budget <= 0) return;
     budget--;
     if (kind == 2) {
-      var spark =
-          switch (c.family()) {
-            case 0, 3, 6 -> ParticleTypes.CRIMSON_SPORE;
-            case 1, 7 -> ParticleTypes.HAPPY_VILLAGER;
-            case 2, 11 -> ParticleTypes.WITCH;
-            case 4, 5 -> ParticleTypes.SNOWFLAKE;
-            case 8, 9 -> ParticleTypes.FLAME;
-            default -> ParticleTypes.END_ROD;
-          };
+      // each bloodline leaves its own mote (the same ones the server scatters where its props appear)
+      var spark = ArtFx.sign(c.family());
       world.addParticle(spark, v.x, v.y, v.z, 0, .025, 0);
     } else world.addParticle(kind == 0 ? core : edge, v.x, v.y, v.z, 0, 0, 0);
   }

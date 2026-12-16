@@ -1,0 +1,48 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 0
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_seraph",
+   "w": 320,
+   "h": 180,
+   "cap": "The Hollow Seraph and its fan of feathers."
+  },
+  {
+   "t": "p",
+   "text": "The Hollow Seraph is the final trial. Wake it with the Rite of Ascension in Gehena at Blood Level 90 (two Eclipse Shards, a Gehenite Ingot and Ichor, with eight candles). It flies, and it is made for players with Eternal gear."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Feathers**: a fan of feathers falls; step out of the fan before it lands.",
+    "**Lances** strike marked spots, a **Ring** shockwave expands and it **Dives** through your position.",
+    "At 66 and 33 percent the Seraph raises a ward and calls the Hollow Choir: kill the choir first, with the ward on it takes no damage.",
+    "The Seraph deals 2.3 times the base damage, the most of any boss."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "Three Primordial Cores, four Eclipse Shards, two Eternal Templates, a 100 percent chance of Eternal gear, a 40 percent chance of a primordial weapon and a 25 percent chance of the Seraph's Feather, the Inquisitor Rosary or a core."
+  },
+  {
+   "t": "rites",
+   "filter": "ascension"
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "seraph"
+    }
+   ]
+  }
+ ]
+}

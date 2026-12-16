@@ -1,0 +1,76 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Three rulers wait at the Sovereign Dais of the Threshold. Beat all three to enter Stage III and gain 20 energy capacity (the Crown of Twilight)."
+  },
+  {
+   "t": "h",
+   "text": "Summoning"
+  },
+  {
+   "t": "p",
+   "text": "Hold an Eye of Ender and use it on a Pact Altar in the Threshold, with the mineral of the clan in your offhand: Bloodstone for Lysenne, Moonsteel for Skoll and Sunstone for Morrow. Clear three blocks above the altar. Only one Sovereign may be awake at a time."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Sovereign",
+    "Health",
+    "Slam effect",
+    "Trophy"
+   ],
+   "rows": [
+    [
+     "=Lysenne, Red Abbess",
+     "=820",
+     "Drains 10 energy and heals her 6",
+     "Vesper Heart"
+    ],
+    [
+     "=Skoll, Winter King",
+     "=940",
+     "Slows you and throws you up",
+     "Fang Crown"
+    ],
+    [
+     "=Morrow, the Last Dawn",
+     "=1060",
+     "Sets you on fire for four seconds",
+     "Dawn Sigil"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The fight"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Every few seconds the Sovereign draws a ring on the ground (radius 6, then 8 below a quarter of its health). A second and a half later it slams everyone inside the ring who it can see. Step out.",
+    "The slam does 6 damage times 2.2 (9 times 2.2 below a quarter), as magic, and never more than 40 percent of your health.",
+    "The pause between slams shortens: 6 seconds, then 4.5, then 3.5 seconds. Below 55 percent health the Sovereign also gains speed."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "The trophy of its clan, an Ascendant Template and 10 Blood XP the first time (also the first step to the Crown of Twilight)."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "sovereigns"
+    },
+    {
+     "id": "stage3"
+    }
+   ]
+  }
+ ]
+}

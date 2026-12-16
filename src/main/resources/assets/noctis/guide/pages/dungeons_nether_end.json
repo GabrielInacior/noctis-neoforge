@@ -1,0 +1,68 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "Dimension",
+    "Where"
+   ],
+   "rows": [
+    [
+     "Vharn's Citadel",
+     "=Nether",
+     "Every Nether biome; the lair of [[vharn|Vharn]]"
+    ],
+    [
+     "Blood Citadel",
+     "=Nether",
+     "Crimson forest, nether wastes"
+    ],
+    [
+     "Bone Basilica",
+     "=Nether",
+     "Soul sand valley"
+    ],
+    [
+     "Cinder Forge",
+     "=Nether",
+     "Basalt deltas, nether wastes, crimson forest"
+    ],
+    [
+     "Basalt Prison",
+     "=Nether",
+     "Basalt deltas, soul sand valley, nether wastes"
+    ],
+    [
+     "Nyx Sanctum",
+     "=End",
+     "End highlands and midlands; the lair of [[nyx|Nyx]]"
+    ],
+    [
+     "Void Observatory",
+     "=End",
+     "End highlands and midlands"
+    ],
+    [
+     "Void Cathedral",
+     "=End",
+     "Highlands, midlands, small islands, barrens"
+    ],
+    [
+     "Astral Observatory",
+     "=End",
+     "Highlands, midlands, small islands, barrens"
+    ],
+    [
+     "End Ossuary",
+     "=End",
+     "Highlands, midlands, barrens"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Exalted templates also drop from End city treasure and from the chests of the Nyx Sanctum and the Void Observatory (25 percent)."
+  }
+ ]
+}

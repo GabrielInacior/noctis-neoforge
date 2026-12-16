@@ -1,0 +1,46 @@
+@page farming_overview | cat=farming | icon=bloodrose_seeds | see=crops_herbs,bloodrose,alchemy_overview
+title: Farming Overview ¦ Visão geral do cultivo
+summary: Where seeds come from, where each plant grows and what you make of them. ¦ De onde vêm as sementes, onde cada planta cresce e o que fazer com elas.
+Noctis adds two kinds of farming: herbs for alchemy (garlic, wolfsbane, nightshade, mandrake and moonpetal) and the Bloodrose, the flower that gives petals for Blood Vials and many rites. Neither needs special soil. ¦ Noctis acrescenta dois tipos de cultivo: ervas para a alquimia (alho, acônito, beladona, mandrágora e pétala-da-lua) e a Rosa-sangue, a flor que dá pétalas para Frascos de Sangue e muitos ritos. Nenhum pede solo especial.
+- [[crops_herbs|The five herbs]]: seeds, light rules and what each brews. ¦ [[crops_herbs|As cinco ervas]]: sementes, regras de luz e o que cada uma prepara.
+- [[bloodrose|The Bloodrose]]: grow it in the dim and harvest petals. ¦ [[bloodrose|A Rosa-sangue]]: cultive na penumbra e colha pétalas.
+- [[estate|The Estate]] covers blood from kills: basins and presses. ¦ [[estate|A Propriedade]] trata do sangue das mortes: bacias e prensas.
+!tip Seeds also drop from Heart Blooms and from cut grass. A small walled plot near your door, lit as dim as the plant needs, is all most players ever build. ¦ Sementes também caem de Flores do Coração e de grama cortada. Um pequeno canteiro cercado perto de casa, com a luz tão fraca quanto a planta pede, é tudo o que a maioria dos jogadores constrói.
+
+@page crops_herbs | cat=farming | icon=wolfsbane | see=farming_overview,alchemy_overview
+title: The Five Herbs ¦ As cinco ervas
+summary: Garlic, wolfsbane, nightshade, mandrake and moonpetal. ¦ Alho, acônito, beladona, mandrágora e pétala-da-lua.
+img: alchemy | Herbs and brews of the alchemy stations. ¦ Ervas e preparos das estações de alquimia.
+# Getting seeds ¦ Conseguindo sementes
+Breaking short grass, tall grass or ferns gives a one in twelve chance of dropping a random herb: garlic itself or the seeds of wolfsbane, nightshade, mandrake or moonpetal. Creative players do not get drops. Garlic is planted directly; the others are planted as seeds. ¦ Quebrar grama curta, grama alta ou samambaias dá uma chance de um em doze de soltar uma erva aleatória: o próprio alho ou as sementes de acônito, beladona, mandrágora ou pétala-da-lua. Jogadores no criativo não recebem drops. O alho é plantado diretamente; os outros são plantados como sementes.
+items: garlic wolfsbane_seeds nightshade_seeds mandrake_seeds moonpetal_seeds
+# Growing rules ¦ Regras de crescimento
+T| Plant ¦ Planta | Grows when ¦ Cresce quando | Used for ¦ Usado para
+R| Garlic ¦ Alho | Any light ¦ Qualquer luz | Garlic Ward decoction, vampire oil, Garlic Charm and Braid ¦ Decocção do Resguardo de Alho, óleo de vampiro, Amuleto e Trança de Alho
+R| Wolfsbane ¦ Acônito | Any light ¦ Qualquer luz | Bane, beast oil, Stormheart, wolf fetish, Wolfsbane Sachet ¦ Ruína, óleo de fera, Coração de Tempestade, fetiche do lobo, Sachê de Acônito
+R| Nightshade ¦ Beladona | Only in shade: light level 11 or lower ¦ Só na sombra: nível de luz 11 ou menos | Mistform, Sunshield, Owlsight ¦ Forma de Névoa, Escudo Solar, Visão de Coruja
+R| Mandrake ¦ Mandrágora | Any light ¦ Qualquer luz | Barkskin, beast draught, bear fetish, rootstone ¦ Pele de Casca, poção da fera, fetiche do urso, pedra-raiz
+R| Moonpetal ¦ Pétala-da-Lua | Only under the night sky ¦ Só sob o céu da noite | Moonfury, Wildheart, stag fetish, spiritstone, moon dust ¦ Fúria Lunar, Coração Selvagem, fetiche do cervo, pedra-espírito, pó lunar
+# Dangers ¦ Perigos
+- Eating garlic sickens vampires: 4 magic damage, ten seconds of nausea and twenty of weakness. ¦ Comer alho adoece os vampiros: 4 de dano mágico, dez segundos de enjoo e vinte de fraqueza.
+- Eating nightshade poisons everyone who is not a vampire for five seconds. ¦ Comer beladona envenena por cinco segundos todos que não são vampiros.
+- A Garlic Braid weakens and slows any vampire within six blocks (three vertically) and burns them with garlic. Hang one over your door if you are a hunter or a villager. ¦ Uma Trança de Alho enfraquece e retarda qualquer vampiro a até seis blocos (três na vertical) e o queima com alho. Pendure uma sobre sua porta se for caçador ou aldeão.
+recipe: garlic_braid
+# Brewing stand ¦ Suporte de poções
+An Awkward Potion plus garlic, wolfsbane, nightshade or mandrake brews a potion of Garlic Ward, Bane, Owlsight or Barkskin in a vanilla brewing stand. The stations in [[alchemy_overview|Alchemy]] make stronger versions. ¦ Uma Poção Estranha mais alho, acônito, beladona ou mandrágora prepara uma poção de Resguardo de Alho, Ruína, Visão de Coruja ou Pele de Casca em um suporte de poções comum. As estações em [[alchemy_overview|Alquimia]] fazem versões mais fortes.
+recipe: garlic_charm
+recipe: wolfsbane_sachet
+
+@page bloodrose | cat=farming | icon=bloodrose_petal | see=farming_overview,estate,blood_energy
+title: The Bloodrose ¦ A Rosa-sangue
+summary: A flower that refuses the sun. Petals feed the rites, vials and many recipes. ¦ Uma flor que recusa o sol. As pétalas alimentam os ritos, frascos e muitas receitas.
+Plant Bloodrose Seeds and wait. The flower advances only in dim light (level 9 or lower), a third of random ticks at a time, through three ripening stages. ¦ Plante Sementes de Rosa-sangue e espere. A flor avança apenas em penumbra (nível 9 ou menos), em um terço dos ticks aleatórios, por três estágios de maturação.
+- Use the ripe flower (stage 3) with an empty hand to harvest it: one to three Bloodrose Petals and a one in three chance of a seed. The plant falls back to stage 1 and grows again. ¦ Use a flor madura (estágio 3) com a mão vazia para colhê-la: uma a três Pétalas de Rosa-sangue e uma chance de um em três de uma semente. A planta volta ao estágio 1 e cresce de novo.
+- Breaking the plant drops a seed and petals. ¦ Quebrar a planta solta uma semente e pétalas.
+- Heart Blooms of the Threshold drop themselves and sometimes (25 percent) a Bloodrose seed. ¦ As Flores do Coração do Limiar se soltam e às vezes (25 por cento) dão uma semente de Rosa-sangue.
+items: bloodrose_seeds bloodrose_petal heart_bloom
+# What the petals do ¦ O que as pétalas fazem
+- Three petals and a glass bottle make a Blood Vial without a victim. ¦ Três pétalas e uma garrafa de vidro fazem um Frasco de Sangue sem vítima.
+- A petal is an ingredient of the Elder Challenges and the Rite of Purity, and of Rosewater, which cures Garlic Burn. ¦ A pétala é ingrediente dos Desafios dos Anciãos e do Rito da Pureza, e da Água de Rosas, que cura a Queimadura de Alho.
+recipe: blood_vial
+recipe: rosewater_vial

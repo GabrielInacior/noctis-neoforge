@@ -7,12 +7,30 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 38,
-    "separation": 16,
+    "spacing": 56,
+    "separation": 34,
     "salt": 30340006,
-    "exclusion_zone": {
-      "other_set": "noctis:gehena_cities",
-      "chunk_count": 10
-    }
+    "exclusions": [
+      {
+        "other_set": "noctis:gehena_cities",
+        "chunk_count": 14
+      },
+      {
+        "other_set": "noctis:giants_gehena",
+        "chunk_count": 13
+      },
+      {
+        "other_set": "noctis:ashen_warren",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:penitent_monastery",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:seraph_gate",
+        "chunk_count": 12
+      }
+    ]
   }
 }

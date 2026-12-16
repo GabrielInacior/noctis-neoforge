@@ -1,0 +1,98 @@
+# Block textures: clean like vanilla (Epic 2)
+
+Status legend: **Implemented** = in the repository and run; **Observed** = judged by eye in contact sheets and tiled walls next to vanilla, not in the game; **To test** = needs the client.
+
+## Direction (project owner, 16/12/2026)
+
+"Minecraft's blocks are cleaner; we need to replicate that. Adding thick pixels and noise does not help; the texture must be well crafted." This replaced the earlier goal of raising the "grain" number. Passes 1 and 2 (noise on top of the art, 8 to 20 tones per face) made faces dirtier than vanilla and are gone. What exists now:
+
+1. **Cleanliness is the gate** (`tools/clean_metric.py`), not grain or MAD.
+2. **`tools/clean.py`** (the density pass) adds only low-frequency, stroke-oriented variation of one tone step to flat bodies and despeckles it. Original art that was already clean stays almost as it is.
+3. **`tools/masonry.py`** redesigns the base art of the faces that tiled as wallpaper (30 faces), as calm masonry or organic material with one sparse accent.
+
+## Cleanliness metrics (Implemented, measured)
+
+All on luminance, circular, opaque 16x16 faces. Vanilla = 636 opaque block faces of the dev jar. "p25 / median / p75".
+
+| metric | meaning | vanilla | ours: original art | ours: pass 2 (noisy, removed) | ours now |
+|---|---|---|---|---|---|
+| iso | share of pixels that differ by more than 6 from ALL four neighbours (lone speckles) | 0.078 / 0.168 / 0.293 | 0.031 / 0.086 / 0.168 | 0.242 / 0.352 / 0.434 | 0.027 / 0.086 / 0.172 |
+| coh | share of pixels in a same-tone cluster of 3 or more | 0.543 / 0.691 / 0.836 | 0.754 / 0.859 / 0.941 | 0.367 / 0.457 / 0.609 | 0.746 / 0.844 / 0.941 |
+| chk | share of 2x2 windows that are a checkerboard | 0.004 / 0.016 / 0.035 | 0.000 / 0.004 / 0.023 | 0.004 / 0.012 / 0.023 | 0.000 / 0.004 / 0.020 |
+| tones | colours covering at least 4 px | 6 / 8 / 12 | 5 / 6 / 9 | 13 / 17 / 19 | 6 / 9 / 13 |
+| std | luminance std inside the face | 12 / 20 / 32 | 23 / 32 / 46 | 22 / 31 / 46 | 23 / 32 / 47 |
+
+Verified: pass 2 had an isolated-pixel ratio twice vanilla's median, coherence below vanilla's p25 and 17 tones per face (the owner was right). Now iso, coh, chk and tones sit inside vanilla's range; share of our faces inside vanilla's p10 to p90 band: iso 95%, coh 96%, chk 92%, tones 82%, std 70%. **Not met:** std is still about 1.5 times vanilla's median (strong mortar, outlines and accents are kept on purpose, vanilla's plain stone has none). Run `python tools/clean_metric.py --src now --worst 12` to list the dirtiest faces (cloth and rope faces, not touched by this work).
+
+The 30 redesigned faces: iso 0.008, coh 0.98, tones 7 to 9 (cleaner than vanilla, as calm as a hand-made brick can be), std 34 to 42.
+
+## Repetition metric (Implemented)
+
+`tools/repeat_metric.py`: sub-lattice self-similarity, loudest local-contrast window, share of loud strokes. A face is flagged when its loudest window is louder than 90% of vanilla (peak 1.8) or it is an exact lattice of loud marks (sub 0.75 and strong 0.15). The rule is rough: it flags 84 of 636 vanilla faces, and vanilla brickwork passes only because its mortar sits within about 40 luminance of the brick. Pass 4 therefore softens mortar and plank gaps to that distance (`soften` in `masonry.py`).
+
+Offenders among the redesigned faces, before then after: faction bricks and ashlar 10 of 27 to 4 (arcanum, bloodmaw, frost, moonhowl bricks remain: loud accent), shingles 18 of 39 to 17, roof trims 5 of 13 to 8, ores 1 of 22 to 1 (pass 5), flesh, sinew and ember crystal flagged by peak (organic lumps and facets have local highlights). In total 33 of 106 are still flagged after pass 5 (42 after pass 4, 35 on the originals). **The bar "not flagged for every redesigned face" is not met.** The shingles and trims keep an accent tile per 16 px and the rule reads it as a loud spot; by eye in the tiled walls they read as roofs and beams with a sparse accent, but this needs the game to confirm.
+
+## The clean engine (Implemented)
+
+`tools/clean.py`, called by `tools/density.py`. Per face, deterministic (seed = CRC32 of the file name):
+
+1. Regions (bricks, planks, facets) are found from the art. Strokes (mortar, gold lines, runes, outlines, small accents), ore clusters and anything under a glow overlay are never touched.
+2. Each body gets white noise smoothed along the material grain (horizontal streaks for stone, diagonals for slate, vertical for logs, basalt and bone, long runs for planks, round blobs for soils, flesh and sods, small clusters for sand and cloth), quantised to -1, 0, +1 tone steps (rarely 2), so it forms clusters of 3 to 8 pixels. Bricks and planks also get an offset of one step for some cells and a lighter top/left and darker bottom/right rim row.
+3. Steps come from the pixel's own colour (hue kept), 4 to 11 luminance units.
+4. Despeckle: single pixels and two pixel islands are merged into the surrounding tone; checkerboards cannot survive. Soils get at most two pebbles.
+5. Dark faces get their darks lifted by at most 8 (abyssal_slate mean luminance 23 to 31, still the darkest block).
+
+Result: on most faces the change is small by design ("where the original was already clean, leave it nearly untouched"). Faces whose flat fields were the problem get streaked tones; strong structure is unchanged. **Observed:** next to vanilla these faces are cleaner than the pass-2 versions but still higher in contrast than vanilla; terrain (sods, sands, bone sand, basalt, bonewood log) keeps its original motif and its 16 px repetition.
+
+## The redesigned faces (Implemented, passes 3 and 4)
+
+`tools/masonry.py` writes 106 faces after all generators and before the density pass (wired in `tools/generate.py`); the density pass skips them (`RULES` first entry), so nothing is applied twice. The untouched originals stay in `tools/density_base/` for the BEFORE column. Palettes of shingles, trims and ores are read from those originals, so the faction colours are kept. Cleanliness of the 106: all inside vanilla's p10 to p90 band on isolated pixels, coherence and checkerboards (median iso 0.004, coh 0.98, 7 tones; before: 100 of 106 inside).
+
+| group | new art |
+|---|---|
+| 13 faction `*_bricks` (pass 3, kept) | running bond, a different layout per faction, one softened mortar tone, per-brick tone, lit top/left, 2 px chips, one sparse accent each (Dawn: cream limestone with a gold-framed brick; Bjornheim: grey granite with a rune stone and patina; ...) |
+| 13 `*_court_ashlar` (pass 3, kept) | two courses of large blocks, no accent |
+| crypt_stone | dark stone bricks with two cracks and chips (was a grid of tiny bricks) |
+| cinderwood_planks | four long dark red-brown boards, per-board tone, long grain runs, one knot, butt joints on two boards only, nail dots |
+| flesh_block | non-overlapping lumps of 4 to 5 px in 5 close tones (as netherrack), light cap top-left, a dark crease network and one soft pale dot; the red palette is kept |
+| sinew_block | ten soft strands, elongated vertically, flat tones with a lit rim, no stripes, one thin low-contrast tendon |
+| ember_crystal_block | pass 5: seven angular shards of unequal size, each stretched in its own direction (35, 70, 100, 120, 140, 160 and 20 degrees), neighbours always differ, lit upper left half and shaded lower right rim, one glint; no diagonal rhythm; `_glow` regenerated from the brightest facets |
+| moonsteel_block | three bevelled plates of different sizes (offset seam), brushed streaks, two rivets, a diagonal scratch and a few scuffs |
+| 39 shingles (`*_shingle`, `_top`, `_butt`) | offset courses of tiles with rounded lower corners, per-tile tone, one accent tile; `top` uses large tiles, `butt` three courses |
+| 13 `*_roof_trim` | plank beam: four boards, long grain, nail dots, two joints |
+| 22 ores | pass 5: host stone as streaks in a few close tones, six to seven chunky irregular clusters (12 hand-drawn shapes of 5 to 11 px: L, square, elongated, bent) plus one or two small satellites, no grid, one pixel of gap; each cluster has a light top-left pixel, a darker lower and right rim and a shadow pixel under it; ore ramp (light, mid, dark) read from the original, hand-set for coal, bloodstone, deepslate bloodstone, iolite and saltpetre (`ORE_PAL`); pale ores get more contrast against their stone |
+
+Sheets in `docs/gallery/`: `block-density-redesigned.png` (bricks, ashlar and the organic faces, 4x4 walls), `block-density-shingles.png`, `block-density-trims-ores.png`, `block-density-walls-identity.png` and `block-density-walls-weak.png` (6x6 walls at 3x and 1x, BEFORE | AFTER | closest vanilla), `block-density-zoom-8x.png`.
+
+## Left as it was, or not done (honest)
+
+- **Not redesigned, still as the original art plus a light clean pass:** hall bindings, coffin and salon furniture faces, hollowstone and mirrorstone bricks, catacomb and cinderslate bricks (kept at the coordinator's request), `frost_tiles`, `sun_tiles`, stone, slate and terrain faces. Terrain (sods, sands, bone sand, basalt, bonewood log) keeps its original motif and 16 px repetition.
+- **Ores** (pass 5) match vanilla's craft in the 6x6 walls next to iron_ore and deepslate_iron_ore (`docs/gallery/block-density-trims-ores.png`); cleanliness of the 22 ores plus ember: iso 0.13, coh 0.80, 9 tones (vanilla 0.17, 0.69, 8). Some originals (moonsteel, silver) had slightly bigger blobs than these; silver and sunstone now have a darker rim and brighter highlight. Observed only in sheets.
+- **ember_crystal_block** still has a local highlight and the repetition rule flags it (peak); by eye the diagonal rhythm is gone.
+- **Repeat rule not met** for 33 of the 106 redesigned faces (see above).
+- **Blockstate rotation variants not added:** a y rotation of a `cube_all` model only turns the top and bottom face, never the four wall faces, so it cannot break up a wall; real variants need alternate textures and weighted variant lists.
+- Luminance std is still about 1.4 times vanilla's median (about 29 against 20).
+- Judged only in sheets and tiled walls. Not seen in the client.
+
+## Fifth pass (16/12/2026) (Implemented, Observed on sheets, Measured)
+
+`tools/finish_p5*.py` rebuild 116 faces by construction (bevels top-left, shade bottom-right, two or three mortar tones, a few darker stones off the tile period, continuous grain, rare accents). Repeat offenders 155 to 99 of 613 (vanilla 84 of 636); checkerboard share inside the vanilla band 0.94 to 0.98. Sheets: `docs/gallery/block-density-pass5-*.png`. Still weak: lantern glass, signs, stained_glass_pane_top, skull_pile and prop faces (illustrated, glow-bound); awnings and hall bindings are stripe-based and read periodic on a wall; emitting faces show a one-ember-per-tile lattice; mottled fills repeat at 16 px a little more than vanilla's finer grain; flesh and sinew are brighter than netherrack by design. Not seen in the client.
+
+## Idempotency and tooling (Implemented, tested)
+
+`tools/density_base/` stores the untouched art of every processed texture, `tools/density_manifest.json` maps stem to SHA-1 of base and result. `python tools/density.py` twice reports 0 changed the second time; `--restore` then `masonry.py` then `density.py` reproduces the files. Sequence documented in [TOOLS.md](TOOLS.md). `tools/check.py` asserts sizes of the 448 processed faces.
+
+## What to check in game (To test)
+
+See "Block texture density" in [TESTING.md](TESTING.md): tiled walls of every faction brick at distance, the red Gehena light, mipmapping, and whether the sparse accents (one per 16 px) read as decoration or as a pattern.
+
+## Final pass (16/12/2026): `tools/finish_blocks.py` (Implemented, Observed on sheets, Measured)
+
+Owner's rule: vanilla is clean (few tones, coherent clusters, bevels, no speckle). The families below were still the odd one out and are redrawn by builders registered in `finish_terrain.py` (soils, sods, sands, snow, ice, basalt), `finish_wood.py` (bark and end grain), `finish_stone.py` (fills, bricks via `masonry.build_bricks`, silver and sunstone ores), `finish_roof.py` (13 factions x shingle, top, butt, trim), `finish_cloth.py` (salon cloth and carpet, coffin lining and pillow, tent canvas, fringe, rope, decor metal and glass), `finish_crypt.py` (crypt gold, slab, velvet, column_break and the hall bindings, canvases, parchments, rugs), `finish_lamps.py` (glow fungi and bulbs, candle wax, frost and sun tiles) and `finish_glass.py` (12 lantern panes). Method (`finish_lib.py`): a periodic noise field is rank-normalised, cut into levels by shares chosen up front, painted with a five tone ramp; the white noise weight stays high (0.5 to 0.78) because smooth fields blob and repeat. Wood tops are square rings (round rings dither). Nothing is a recolour: shingles and trims differ in shape per faction, cloths in weave (bands, gingham, chevron, twill, sack, quilt, rope twist).
+Pipeline: `masonry.py`, then `finish_blocks.py [--out DIR] [names]`, then `density.py` (which skips `FINISHED`). Emission companions come from the builders (`_s`, `_glow`, `_glow_s`).
+Measured (`clean_metric.py --src now`): iso 0.078 to 0.066 (vanilla 0.168), coh 0.859 to 0.887 (0.691), tones 9 to 7, std 29 to 24.8 (20.4). `repeat_metric.py` offenders 196 to 155 of 613.
+Still weak (honest): our faces are calmer than vanilla's in tone count; trims and cinderslate/veinrock accents still repeat per 16 px; crypt illustrations, salon props and glass were only viewed; cloth fields are close to flat at distance. Sheets `docs/gallery/block-density-final-{terrain,wood,stone,roofs,cloth,lamps}.png` (ours left, vanilla right, 1x strips below). To check in game: mipmapped distance look of the new sods and sands, glow of the fungi and cinder faces, the shingle stagger on real roofs.
+
+Pass 6 (17/12/2026): `tools/finish_p6.py` and `finish_p6b.py` rebuild the Limiar and Gehena ground, two ores, wood, bricks, metals, crystal and glass, bone, awnings, lanterns and pane tops; ghostwood leaves are in `tools/limiar_sprites.py`. Periodic faces 108 to 64 of 645 (vanilla 84 of 636). Illustration faces (coffin, crypt, signs, props, hall bindings) are intentionally unchanged. Sheets: `docs/gallery/block-density-pass6-*.png`.
+
+Pass 7 (17/12/2026): ground faces rebuilt without the blob grid (`tools/finish_p7.py`, `tools/lattice_metric.py`). Sheets: `docs/gallery/block-density-pass7-*.png`.

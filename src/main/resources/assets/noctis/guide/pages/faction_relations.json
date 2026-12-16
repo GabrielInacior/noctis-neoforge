@@ -1,0 +1,45 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The factions have relations among themselves from -100 to 100, which drift one point back toward their base every minute:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Value",
+    "State"
+   ],
+   "rows": [
+    [
+     "-60 and below",
+     "War"
+    ],
+    [
+     "-25 and below",
+     "Tension"
+    ],
+    [
+     "-24 to 24",
+     "Neutral"
+    ],
+    [
+     "25 and up",
+     "Accord"
+    ],
+    [
+     "60 and up",
+     "Alliance"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Base values: vampire courts among themselves -8, werewolf packs -10 and hunter orders +30. Vampires against werewolves -40, and every pact against the hunters -70. House Vesper and Frostfang are at -35, Vesper and the Court of Thorns at -25, Frostfang and Bjornheim at +30 and the Dawn Order and the Penitent Order at +25."
+  },
+  {
+   "t": "p",
+   "text": "Each settlement is a source of influence over its surroundings; the land belongs to the faction with the most. Operators can read the map with `/noctis world regions`."
+  }
+ ]
+}

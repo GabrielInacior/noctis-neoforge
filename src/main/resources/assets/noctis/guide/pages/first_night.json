@@ -1,0 +1,58 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "You are not bound yet"
+  },
+  {
+   "t": "p",
+   "text": "You begin as a mortal with a Noctis Atlas in your pack (it is given once, at your first login; craft another with a book and black dye). A mortal has no energy, no arts and no web. Everything starts with a pact."
+  },
+  {
+   "t": "recipe",
+   "result": "grimorio"
+  },
+  {
+   "t": "h",
+   "text": "What to do"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Gather the ingredients of a relic. They are all vanilla: see [[first_relic|the first relic]].",
+    "Use the relic. You are bound, your resource appears (Blood, Fury or Focus, starting at 60) and the Hall of Oaths opens at once so you can choose a bloodline.",
+    "Pick your oath at one of the four or five altars: [[oaths|choosing an oath]]. Your first art is free and you receive points in the [[web_overview|Blood Web]].",
+    "Hunt. Every kill earns Blood XP, and a bound character has a 20% chance of a Blood Vial from a monster kill.",
+    "At Blood Level 2 the altars answer you: craft the [[threshold_mirror|Threshold Mirror]] or take a Seal."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "A vampire that stands in open daylight burns. Wear a helmet, stay in shade or use your Nightwing form. Details in [[survival_basics|Survival basics]]."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "atlas"
+    },
+    {
+     "id": "pact"
+    },
+    {
+     "id": "oath"
+    },
+    {
+     "id": "seal"
+    },
+    {
+     "id": "form"
+    },
+    {
+     "id": "signature"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Residents live by the clock. Come to a settlement at the wrong hour and you will find it quiet or busy."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pact",
+    "Day",
+    "Dusk and night"
+   ],
+   "rows": [
+    [
+     "Vampires",
+     "Nobles sleep behind shutters; servants work",
+     "Nobles wake at dusk, half of them hold court from dusk to the middle of the night, then go home before dawn"
+    ],
+    [
+     "Werewolves",
+     "They labour",
+     "The pack gathers at its den from dusk; on a full-moon night there is a moot until dawn"
+    ],
+    [
+     "Hunters",
+     "They drill",
+     "Prayer at dusk, then two shifts of watch; the captain keeps watch all night; civilians bar their doors on full-moon nights"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "In Gehena, where the sky never changes, a made-up night cycle runs.",
+    "Residents walk home to a bed (or a coffin for vampires) and shut the door behind them.",
+    "Danger changes the plan: a vampire or hunter civilian runs to shelter, a wolf musters at the den and a captain goes to his post.",
+    "A resident also grows tired; weariness sends them to bed whatever the hour."
+   ]
+  }
+ ]
+}

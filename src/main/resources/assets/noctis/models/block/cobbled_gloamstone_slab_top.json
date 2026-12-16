@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "noctis:block/cobbled_gloamstone",
+    "side": "noctis:block/cobbled_gloamstone",
+    "top": "noctis:block/cobbled_gloamstone"
+  }
+}

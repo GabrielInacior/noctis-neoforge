@@ -1,0 +1,374 @@
+[
+ {
+  "rect": [
+   5,
+   25,
+   13,
+   35
+  ],
+  "y": 0,
+  "label": "Dining room (Mansion of the Veils)",
+  "recipe": "feast_hall",
+  "items": 24,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   25,
+   13,
+   35
+  ],
+  "y": 5,
+  "label": "Library (Mansion of the Veils)",
+  "recipe": "library_hall",
+  "items": 17,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   25,
+   13,
+   35
+  ],
+  "y": 10,
+  "label": "Bedchamber (Mansion of the Veils)",
+  "recipe": "bedchamber",
+  "items": 1,
+  "extra": []
+ },
+ {
+  "rect": [
+   47,
+   49,
+   57,
+   57
+  ],
+  "y": 0,
+  "label": "Ballroom (Mansion of Glass)",
+  "recipe": "ballroom",
+  "items": 9,
+  "extra": []
+ },
+ {
+  "rect": [
+   47,
+   49,
+   57,
+   57
+  ],
+  "y": 5,
+  "label": "Bedchamber (Mansion of Glass)",
+  "recipe": "bedchamber",
+  "items": 8,
+  "extra": []
+ },
+ {
+  "rect": [
+   47,
+   49,
+   57,
+   57
+  ],
+  "y": 10,
+  "label": "Library (Mansion of Glass)",
+  "recipe": "library_hall",
+  "items": 2,
+  "extra": []
+ },
+ {
+  "rect": [
+   49,
+   28,
+   59,
+   36
+  ],
+  "y": 0,
+  "label": "Apothecary (Apothecary)",
+  "recipe": "apothecary",
+  "items": 10,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   49,
+   28,
+   59,
+   36
+  ],
+  "y": 5,
+  "label": "Apothecary (Apothecary)",
+  "recipe": "apothecary",
+  "items": 11,
+  "extra": []
+ },
+ {
+  "rect": [
+   49,
+   28,
+   59,
+   36
+  ],
+  "y": 10,
+  "label": "Bedchamber (Apothecary)",
+  "recipe": "bedchamber",
+  "items": 2,
+  "extra": []
+ },
+ {
+  "rect": [
+   38,
+   6,
+   48,
+   14
+  ],
+  "y": 0,
+  "label": "Gallery (Gallery house)",
+  "recipe": "gallery",
+  "items": 15,
+  "extra": []
+ },
+ {
+  "rect": [
+   38,
+   6,
+   48,
+   14
+  ],
+  "y": 5,
+  "label": "Library (Gallery house)",
+  "recipe": "library_hall",
+  "items": 14,
+  "extra": []
+ },
+ {
+  "rect": [
+   38,
+   6,
+   48,
+   14
+  ],
+  "y": 10,
+  "label": "Bedchamber (Gallery house)",
+  "recipe": "bedchamber",
+  "items": 2,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   49,
+   15,
+   57
+  ],
+  "y": 0,
+  "label": "Blood cellar (Blood house)",
+  "recipe": "blood_cellar",
+  "items": 13,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   5,
+   49,
+   15,
+   57
+  ],
+  "y": 5,
+  "label": "Dining room (Blood house)",
+  "recipe": "feast_hall",
+  "items": 12,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   49,
+   15,
+   57
+  ],
+  "y": 10,
+  "label": "Bedchamber (Blood house)",
+  "recipe": "bedchamber",
+  "items": 2,
+  "extra": []
+ },
+ {
+  "rect": [
+   22,
+   49,
+   30,
+   57
+  ],
+  "y": 0,
+  "label": "Kitchen (Kitchen house)",
+  "recipe": "kitchen",
+  "items": 6,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   22,
+   49,
+   30,
+   57
+  ],
+  "y": 5,
+  "label": "Bedchamber (Kitchen house)",
+  "recipe": "bedchamber",
+  "items": 3,
+  "extra": []
+ },
+ {
+  "rect": [
+   22,
+   49,
+   30,
+   57
+  ],
+  "y": 10,
+  "label": "Bedchamber (Kitchen house)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   6,
+   13,
+   14
+  ],
+  "y": 0,
+  "label": "Library (Library house)",
+  "recipe": "library_hall",
+  "items": 13,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   5,
+   6,
+   13,
+   14
+  ],
+  "y": 5,
+  "label": "Library (Library house)",
+  "recipe": "library_hall",
+  "items": 16,
+  "extra": []
+ },
+ {
+  "rect": [
+   5,
+   6,
+   13,
+   14
+  ],
+  "y": 10,
+  "label": "Bedchamber (Library house)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   20,
+   6,
+   28,
+   12
+  ],
+  "y": 0,
+  "label": "Ballroom (Salon house)",
+  "recipe": "ballroom",
+  "items": 7,
+  "extra": []
+ },
+ {
+  "rect": [
+   20,
+   6,
+   28,
+   12
+  ],
+  "y": 5,
+  "label": "Bedchamber (Salon house)",
+  "recipe": "bedchamber",
+  "items": 6,
+  "extra": []
+ },
+ {
+  "rect": [
+   20,
+   6,
+   28,
+   12
+  ],
+  "y": 10,
+  "label": "Bedchamber (Salon house)",
+  "recipe": "bedchamber",
+  "items": 1,
+  "extra": []
+ },
+ {
+  "rect": [
+   37,
+   48,
+   43,
+   54
+  ],
+  "y": 0,
+  "label": "Ballroom (Grand hall)",
+  "recipe": "ballroom",
+  "items": 4,
+  "extra": []
+ },
+ {
+  "rect": [
+   54,
+   7,
+   58,
+   15
+  ],
+  "y": 0,
+  "label": "Bedchamber (Tower house)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   54,
+   7,
+   58,
+   15
+  ],
+  "y": 5,
+  "label": "Bedchamber (Tower house)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   54,
+   7,
+   58,
+   15
+  ],
+  "y": 10,
+  "label": "Bedchamber (Tower house)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ }
+]

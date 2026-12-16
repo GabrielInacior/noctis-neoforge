@@ -1,8 +1,11 @@
 {
   "type": "minecraft:jigsaw",
   "biomes": [
-    "noctis:vale_lunar",
-    "noctis:ashen_moor"
+    "minecraft:taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:grove",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_plains"
   ],
   "max_distance_from_center": 80,
   "project_start_to_heightmap": "WORLD_SURFACE_WG",

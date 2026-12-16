@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "alchemists_bench"
+  },
+  {
+   "t": "alchemy",
+   "station": "BENCH"
+  }
+ ]
+}

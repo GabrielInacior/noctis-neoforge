@@ -15,12 +15,14 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 51,
-    "separation": 26,
+    "spacing": 64,
+    "separation": 40,
     "salt": 50260005,
-    "exclusion_zone": {
-      "other_set": "noctis:gehena_cities",
-      "chunk_count": 10
-    }
+    "exclusions": [
+      {
+        "other_set": "noctis:gehena_cities",
+        "chunk_count": 14
+      }
+    ]
   }
 }

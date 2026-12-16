@@ -12,6 +12,10 @@ Each tier changes the silhouette, the material and the ornament, so a row of fiv
   0 Initiate  leather and cloth      1 Adept     riveted steel       2 Ascendant  painted plate, gilt, plume, cape stub
   3 Exalted   blackened, horned      4 Eternal   ivory and gold, crowned, winged, radiant
 The bloodline gives the colours (tools/palette.py) and a small emblem on the helmet brow and the chest.
+
+Epic 3, pass 2: the twelve older lines draw their own helmet, chestplate, leggings and boots in every tier (tools/armour_sets.py);
+this file renders them, shades the right half, adds the outline and applies the tier ladders (cheek guards CHIN_ROW, waistband FAULD and tabard
+strip TAB, boot cuff BOOT_TOP; the boots are drawn as a joined pair) and the per-line leggings and boots profiles so that no two pieces of a slot share a silhouette.
 """
 import os
 import sys
@@ -57,15 +61,19 @@ def ramp(base):
         c=mix(base, (255, 250, 240), .26), d=mix(base, (255, 252, 245), .62))
 
 
+FUR = {'frost': rgb('#dce9f7'), 'moonhowl': rgb('#aab3cf'), 'bloodmaw': rgb('#9a4a26'), 'thornhide': rgb('#6a6a34'), 'vesper': rgb('#2a1a20'),
+       'nightblade': rgb('#2a2a3a')}
+
+
 def materials(line, tier):
     p = PAL[line]
     D, S, A, L = rgb(p['dominant']), rgb(p['second']), rgb(p['accent']), rgb(p['light'])
     steel, leather, gold, ivory = rgb('#a3a6b0'), rgb('#7b5434'), rgb('#e0b44a'), rgb('#efe2b4')
     D = lift(D, .30)
     if tier == 0:
-        body, trim, gem, cape = mix(leather, D, .3), D, L, D
+        body, trim, gem, cape = mix(leather, D, .38), D, L, D
     elif tier == 1:
-        body, trim, gem, cape = mix(steel, D, .2), D, L, D
+        body, trim, gem, cape = mix(steel, D, .36), D, L, D
     elif tier == 2:
         body, trim, gem, cape = mix(rgb('#6c6f7b'), D, .66), lift(A, .45) if lum(A) < .45 else A, L, D
     elif tier == 3:
@@ -81,6 +89,17 @@ def materials(line, tier):
         m[{'a': 't', 'b': 'T', 'c': 'u'}.get(k, '_' + k)] = v
     for k, v in ramp(cape).items():
         m[{'a': 'p', 'b': 'P'}.get(k, '__' + k)] = v
+    # the extra letters of the bloodline sets (tools/armour_sets.py): fur f g h i, bone m n o, steel q r s v, leather y Y z
+    fur = FUR.get(line, rgb('#6b4a30'))
+    for k, v in zip('fghi', (mix(fur, (8, 6, 12), .5), mix(fur, (8, 6, 12), .2), fur, mix(fur, (255, 250, 240), .38))):
+        m[k] = v
+    for k, v in zip('mno', (rgb('#6d5f48'), rgb('#b3a47f'), rgb('#eee3c3'))):
+        m[k] = v
+    steel_base = rgb('#a3a6b0') if tier != 3 else rgb('#4a4c5a')
+    for k, v in zip('qrsv', (mix(steel_base, (8, 6, 12), .5), mix(steel_base, (8, 6, 12), .2), mix(steel_base, (255, 250, 240), .2), mix(steel_base, (255, 252, 245), .55))):
+        m[k] = v
+    for k, v in zip('yYz', (rgb('#3a2414'), rgb('#6a4628'), rgb('#9a6c3e'))):
+        m[k] = v
     m['X'] = mix(gem, (255, 255, 255), .14)
     m['x'] = mix(gem, (10, 6, 16), .45)
     m['K'] = (14, 10, 18)
@@ -189,7 +208,7 @@ BJORN = {
         # 2 plate, a bronze edge, a small fur collar, woad cape stubs
         ['uTc...', 'dccb..', 'cccdb.', 'Pbcddd', 'Padddc', 'P.ddcc', 'p.cdcc', 'p.cccc', 'p.TTTu', '..abbb', '...abb'],
         # 3 bronze and blackened plate, round bronze pauldrons, a rune plate, a woad cape
-        ['uTT...', 'TuTb..', 'uTTdb.', 'pbcddd', 'padddc', 'p.ddXX', 'p.cdXX', 'p.cccc', 'p.TTTu', '..abbb', '...abb'],
+        ['uTT.u.', 'TuTb..', 'uTTdb.', 'pbcddd', 'padddc', 'p.ddXX', 'p.cdXX', 'p.cccc', 'p.TTTu', '..abbb', '...abb'],
         # 4 carved oak and gold, a great fur mantle, a radiant rune
         ['ghhghi', 'hggihh', 'ghTTgh', 'PgcdgT', 'Pbdddc', 'P.ddXX', 'P.cdXX', 'p.cccc', 'p.TTTu', 'p.abbb', '..pabb'],
     ],
@@ -201,9 +220,9 @@ BJORN = {
         # 2 plate tassets, a bronze hem
         ['TTTT', 'dTcc', 'dTbb', 'dcb.', 'cc..', 'cb..', 'cb..', 'TT..', 'ba..', 'aa..'],
         # 3 blackened faulds, rune plates
-        ['TTTT', 'dccc', 'dcbb', 'TXb.', 'dX..', 'cb..', 'cb..', 'TT..', 'db..', 'ba..'],
+        ['TTTT', 'dccc', 'dcbb', 'TTb.', 'dT..', 'cb..', 'cb..', 'TT..', 'db..', 'ba..'],
         # 4 carved oak faulds and a fur apron
-        ['uTTT', 'dccc', 'dcbb', 'dcbP', 'cXbP', 'cbbP', 'cbb.', 'uTb.', 'bab.', 'aa..'],
+        ['uTTT', 'dccc', 'dcbb', 'dcbP', 'cTbP', 'cbbP', 'cbb.', 'uTb.', 'bab.', 'aa..'],
     ],
     'boots': [
         # 0 fur-topped hide boots
@@ -245,13 +264,100 @@ def bjorn_materials(tier):
     return m
 
 
-def mirror(rows, pad=0):
-    return [r + r[::-1] for r in rows]
+def mirror(rows, w):
+    """Mirror the half maps to the full width w; a row that is already w long (a diagonal strap, a single eye) is kept as it is."""
+    return [r if len(r) == w else r + r[::-1] for r in rows]
+
+
+# One light from the top left (Epic 3, docs/ICON_TEXTURES.md): the half maps are drawn once and mirrored, which lit both sides alike.
+# The shaded half now steps every ramp letter one tone down, and the outer shaded edge two (a lower right rim), so the piece has a
+# lit left and a shaded right as vanilla's iron and diamond pieces do. The letters stay inside the ramps, no tone is added.
+SHADE = {'v': 's', 's': 'r', 'r': 'q', 'z': 'Y', 'Y': 'y', 'd': 'c', 'c': 'b', 'b': 'a', 'u': 'T', 'T': 't', 'i': 'h', 'h': 'g', 'g': 'f', 'o': 'n', 'n': 'm', 'w': 'P', 'P': 'p'}
+
+
+def step(table, ch, mats):
+    n = table.get(ch, ch)
+    return n if n in mats else ch
+
+
+def relight(full, mats):
+    """Shade the lower right of the piece one step (the left half is lit from the top left). The first pass shaded the whole right half, a
+    vertical split that read as two flat halves (light 0.27 against vanilla's 0.08); now only the outer third on the right, and the lower
+    right quadrant, step down, and the very edge steps once more."""
+    rows = []
+    h = len(full)
+    for y, row in enumerate(full):
+        n = len(row)
+        out = []
+        for x, ch in enumerate(row):
+            if ch != '.':
+                edge = x == max(i for i, c in enumerate(row) if c != '.')
+                third = x >= n - max(2, n // 3)
+                quad = x >= n // 2 and y >= h * 2 // 3
+                if third or quad:
+                    ch = step(SHADE, ch, mats)
+                if edge:
+                    ch = step(SHADE, ch, mats)
+            out.append(ch)
+        rows.append(''.join(out))
+    return rows
+
+
+LIFT = {v: k for k, v in SHADE.items()}
+LIFT.update({'a': 'b', 'b': 'c', 'c': 'd', 'f': 'g', 'm': 'n', 'n': 'o', 'p': 'P', 't': 'T'})
+LIFT.pop('d', None)
+
+
+def rim_light(full, mats):
+    """A rim on the lit edge (up and left edges one step lighter) and a core shadow on the other (down and right edges one step
+    darker), as vanilla's pieces have, so each piece models as a volume and not as a flat cut-out."""
+    filled = lambda x, y: 0 <= y < len(full) and 0 <= x < len(full[y]) and full[y][x] not in '.K'
+    rows = []
+    for y, row in enumerate(full):
+        out = []
+        for x, ch in enumerate(row):
+            if ch in '.KkXx':
+                out.append(ch)
+                continue
+            # only on parts at least three cells thick, so thin straps and trims keep their own tones
+            lit = (not filled(x - 1, y) and filled(x + 1, y)) or (not filled(x, y - 1) and filled(x, y + 1))
+            dark = (not filled(x + 1, y) and filled(x - 1, y)) or (not filled(x, y + 1) and filled(x, y - 1))
+            if lit and not dark:
+                ch = step(LIFT, ch, mats)
+            elif dark and not lit:
+                ch = step(SHADE, ch, mats)
+            out.append(ch)
+        rows.append(''.join(out))
+    return rows
+
+
+def sym_light(full, mats):
+    """Chestplates, as vanilla draws them: lit from above on BOTH shoulders (top edges one step lighter), the lower third one step darker and
+    the outermost cell of each side one step darker. The left/right split of relight() made them read as two flat halves."""
+    filled = lambda x, y: 0 <= y < len(full) and 0 <= x < len(full[y]) and full[y][x] not in '.K'
+    rows = []
+    h = len(full)
+    for y, row in enumerate(full):
+        out = []
+        for x, ch in enumerate(row):
+            if ch in '.KkXx':
+                out.append(ch)
+                continue
+            top = not filled(x, y - 1) and filled(x, y + 1)
+            side = (not filled(x - 1, y) or not filled(x + 1, y)) and filled(x, y + 1) and filled(x, y - 1)
+            low = y >= h - 3
+            if top:
+                ch = step(LIFT, ch, mats)
+            elif low or side:
+                ch = step(SHADE, ch, mats)
+            out.append(ch)
+        rows.append(''.join(out))
+    return rows
 
 
 def render(half, mats, w, h, ox, oy):
-    """Mirror a half map, add the outline and place it on a 16x16 canvas at (ox, oy) of the first fill pixel."""
-    full = mirror(half)
+    """Mirror a half map, shade the right half, add the outline and place it on a 16x16 canvas at (ox, oy) of the first fill pixel."""
+    full = sym_light(mirror(half, w), mats) if w == 12 else rim_light(relight(mirror(half, w), mats), mats)
     cells = {}
     for y, row in enumerate(full):
         for x, ch in enumerate(row):
@@ -290,11 +396,136 @@ def with_emblem(half, line, mats, at_row, tier, min_tier):
     return [''.join(r) for r in half]
 
 
+# ---------------------------------------------------------------- bloodline heads (Epic 3)
+# The twelve older lines shared one set of helmet maps and differed by colour and a brow emblem only. Each line now has its own top
+# profile, a few cells in the half map (4 columns, outer edge first; rows 0 to 8): 'all' cells are set where the tier's own map is
+# empty (so a crown, plume or horn of tier 2 to 4 stays), 'low' cells are forced on the Initiate and Adept maps, which are plain.
+# Tones: a b c d the body, t T u the trim, X the pact gem, k the dark inner cloth.
+HEAD = {
+    'vesper':     dict(all={(0, 3): 'c', (1, 0): 'b'}, low={}),                                   # a bat crest, two small ears
+    'strigoi':    dict(all={(0, 0): 'b', (1, 0): 'b'}, low={}),                                   # tall thin ears at the corners
+    'lilin':      dict(all={(0, 3): 'X'}, low={(1, 1): 'T', (1, 2): 'T', (1, 3): 'T'}),           # a circlet band and a centre stone
+    'draugr':     dict(all={(0, 0): 'b', (0, 1): 'b', (0, 2): 'b', (0, 3): 'b'}, low={}),         # a flat-topped greathelm
+    'frost':      dict(all={(0, 1): 'd', (0, 2): 'c'}, low={}),                                   # a wolf pelt: wide inset ears
+    'moonhowl':   dict(all={(0, 0): 'c', (0, 1): 'c', (1, 0): 'c'}, low={}),                      # crescent tips
+    'bloodmaw':   dict(all={(1, 0): 'd', (0, 1): 'd'}, low={}),                                   # curved horns
+    'thornhide':  dict(all={(0, 0): 'u', (1, 0): 'u', (0, 2): 'u'}, low={}),                      # forked antlers
+    'dawn':       dict(all={}, low={(1, 1): '.', (1, 2): 'b', (1, 3): 'c', (4, 0): 'T', (4, 1): 'T'}),   # a crown over a brim
+    'gunwarden':  dict(all={(1, 0): 'T', (2, 0): 'T'}, low={(1, 1): '.', (1, 2): '.', (0, 3): 'b'}),     # a tricorn: raised sides, a valley
+    'arcanum':    dict(all={(0, 3): 'b', (1, 2): 'b'}, low={(1, 3): 'b'}),                        # a pointed hood
+    'nightblade': dict(all={}, low={(4, 0): 'b', (5, 0): 'b', (4, 1): 'k', (5, 1): 'k', (5, 2): 'k'}),   # a mask over the face
+}
+
+
+def with_head(half, line, tier):
+    ident = HEAD.get(line)
+    if not ident:
+        return half
+    half = [list(r) for r in half]
+    for (r, c), ch in ident['all'].items():
+        if half[r][c] == '.':
+            half[r][c] = ch
+    if tier < 2:
+        for (r, c), ch in ident['low'].items():
+            half[r][c] = ch
+    return [''.join(r) for r in half]
+
+
+def own(line, piece, tier, base):
+    """The bloodline's own drawing of a piece (tools/armour_sets.py), or None while the line still uses the shared maps. A '_' keeps
+    the shared map's cell and a row of '=' keeps the shared map's row."""
+    maps = SETS.get(line, {}).get(piece)
+    if not maps:
+        return None
+    rows = maps[tier]
+    return [b if r == '=' else ''.join(b[i] if (c == '_' and i < len(b)) else c for i, c in enumerate(r)) for r, b in zip(rows, base)]
+
+
+FAULD = [2, 3, 3, 4, 4]                     # the last row of the waistband: it grows a little with the tier but the legs keep their length
+TAB = [None, None, 4, 5, 6]                 # a tabard strip hangs between the legs down to this row (tiers 2 to 4)
+LEG_TOKEN = {'F': '110', 'W': '111', 'L': '010', 'R': '100', 'S': '011', '.': '000'}
+FOOT_ROW = {5: dict(A='.xxx', B='xxxx', C='..xx'), 6: dict(A='xxxx', B='.xxx'),
+            7: dict(A='xxx.', B='.xx.', C='..x.', D='xx..')}
+BOOT_TOP = [1, 0, 0, 0, 0]                  # the first row of the shaft: only the Initiate's boot is short
+
+
+def _fill(row, x, fallback='b'):
+    """The letter for a new cell: the nearest filled cell on its left, then on its right."""
+    for d in range(1, 4):
+        for xx in (x - d, x + d):
+            if 0 <= xx < len(row) and row[xx] not in '.K':
+                return row[xx]
+    return fallback
+
+
+def shape_legs(half, line, tier):
+    """The leggings' silhouette: the line's profile (armour_sets.LEG_PROFILE) and the tier's fauld length (GAP)."""
+    prof = LEG_PROFILE.get(line)
+    if not prof:
+        return half
+    rows = [list(r) for r in half]
+    for y, r in enumerate(rows):
+        tok = LEG_TOKEN[prof[y]]
+        want = [tok[0] == '1', tok[1] == '1', tok[2] == '1' or y <= FAULD[tier] or y == 0, y <= FAULD[tier] or y == 0 or (TAB[tier] is not None and y <= TAB[tier])]
+        for x in range(4):
+            if want[x]:
+                if r[x] in '.':
+                    r[x] = 'P' if (x == 3 and y > FAULD[tier] and y > 0) else _fill(r, x)
+            else:
+                r[x] = '.'
+    return [''.join(r) for r in rows]
+
+
+def shape_boots(half, line, tier):
+    """The boots' silhouette: the line's foot (armour_sets.BOOT_FOOT) and the tier's height (BOOT_TOP, a flared top at tier 4)."""
+    foot = BOOT_FOOT.get(line)
+    if not foot:
+        return half
+    rows = [list(r) for r in half]
+    for y, key in zip((5, 6, 7), foot):
+        pat = FOOT_ROW[y][key]
+        for x in range(4):
+            if pat[x] == 'x':
+                if rows[y][x] == '.':
+                    rows[y][x] = _fill(rows[y], x, 'a' if y == 7 else 'b')
+            else:
+                rows[y][x] = '.'
+    for y in range(BOOT_TOP[tier]):
+        rows[y] = ['.'] * 4
+    top = BOOT_TOP[tier]
+    flare = {2: ((0, 1),), 3: ((0, 1), (1, 1), (1, 0)), 4: ((0, 1), (0, 0), (1, 1), (1, 0))}.get(tier, ())   # the cuff folds out with the tier
+    for dy, x in flare:
+        if rows[top + dy][x] == '.':
+            rows[top + dy][x] = _fill(rows[top + dy], x)
+    return [''.join(r) for r in rows]
+
+
+CHIN_ROW = ['a...', 'ab..', '.bb.', 'abb.', 'abbb']                     # the cheek guards and bevor grow with the tier
+OWN_CHIN = ('draugr', 'nightblade')         # the skull's teeth and the mask are drawn in the line's own map
+
+
+def shape_helmet(half, line, tier):
+    """The cheek guards of row 7: none on the Initiate, one cell wide on the Adept, up to a full chin plate on the Eternal."""
+    if line not in SETS:
+        return half
+    if line not in OWN_CHIN:
+        half = half[:7] + [CHIN_ROW[tier]] + half[8:]
+    # a helmet is never squat: eight filled rows (ten with the outline) against ten columns; a plain one gets a cheek flap row
+    filled = [i for i, r in enumerate(half) if r.strip('.')]
+    if len(filled) < 8 and not half[8].strip('.') and not half[0].strip('.'):
+        half = half[:8] + [CHIN_ROW[tier].replace('b', 'a') if tier != 2 else '.a..']
+    return half
+
+
 def helmet(line, tier):
     if line == 'bjorn':
         return render(BJORN['helmet'][tier], bjorn_materials(tier), 8, 9, 4, 3)
     m = materials(line, tier)
-    half = HELMET[tier]
+    mine = own(line, 'helmet', tier, HELMET[tier])
+    if mine:
+        mine = shape_helmet(mine, line, tier)
+        return render(mine, m, 8, len(mine), 4, 3)
+    half = with_head(HELMET[tier], line, tier)
     brow = {0: None, 1: None, 2: 6, 3: 6, 4: 6}[tier]
     # the brow row already carries the band; the emblem sits on the dome above it
     if tier >= 2:
@@ -306,42 +537,62 @@ def chest(line, tier):
     if line == 'bjorn':
         return render(BJORN['chestplate'][tier], bjorn_materials(tier), 12, 11, 2, 3)
     m = materials(line, tier)
+    mine = own(line, 'chestplate', tier, CHEST[tier])
+    if mine:
+        return render(mine, m, 12, len(mine), 2, 3)
     half = with_emblem(CHEST[tier], line, m, 3, tier, 3)
     return render(half, m, 12, len(half), 2, 3)
 
 
 def legs(line, tier):
     if line == 'bjorn':
-        return render(BJORN['leggings'][tier], bjorn_materials(tier), 8, 10, 4, 3)
+        return render(shape_legs(BJORN['leggings'][tier], line, tier), bjorn_materials(tier), 8, 10, 4, 3)
     m = materials(line, tier)
+    mine = own(line, 'leggings', tier, LEGS[tier])
+    if mine:
+        mine = shape_legs(mine, line, tier)
+        return render(mine, m, 8, len(mine), 4, 3)
     return render(LEGS[tier], m, 8, len(LEGS[tier]), 4, 3)
 
 
 def boots(line, tier):
     m = bjorn_materials(tier) if line == 'bjorn' else materials(line, tier)
-    half = BJORN['boots'][tier] if line == 'bjorn' else BOOT[tier]
-    # one boot, outer edge first: draw the left boot from the half map, and the right boot mirrored
-    left = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    half = BJORN['boots'][tier] if line == 'bjorn' else (own(line, 'boots', tier, BOOT[tier]) or BOOT[tier])
+    if line in BOOT_FOOT:
+        half = shape_boots(half, line, tier)
+    # one boot, outer edge first: the left boot from the half map, the right boot mirrored and one step darker. The pair is JOINED:
+    # the two soles meet at the middle (rows 6 and 7 run on to the middle, where the two dark seams touch)
+    rows = [list(r) + ['.', '.'] for r in half]
+    for y in (6, 7):
+        if not any(c != '.' for c in rows[y][:4]):
+            continue
+        if rows[y][3] == '.':
+            rows[y][3] = _fill(rows[y], 3, 'a')
+        rows[y][4] = 'a'
     cells = {}
-    for y, row in enumerate(half):
+    for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch != '.':
-                cells[(x, y)] = m[ch]
-    out = dict(cells)
+                X = x + 2
+                cells[(X, y + 4)] = m[ch]
+                cells[(15 - X, y + 4)] = m[step(SHADE, ch, m)]   # the right boot is the shaded one (light from the left)
+    full = dict(cells)
     for (x, y) in list(cells):
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (x + dx, y + dy)
             if n not in cells:
-                out[n] = m['outline']
-    for (x, y), col in out.items():
-        X, Y = x + 2, y + 4
-        if 0 <= X < 16 and 0 <= Y < 16:
-            left.putpixel((X, Y), col + (255,))
-            R = 15 - X
-            if 0 <= R < 16:
-                left.putpixel((R, Y), col + (255,))
-    return left
+                full[n] = m['outline']
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for (x, y), col in full.items():
+        if 0 <= x < 16 and 0 <= y < 16:
+            im.putpixel((x, y), col + (255,))
+    return im
 
+
+try:
+    from armour_sets import SETS, LEG_PROFILE, BOOT_FOOT  # noqa: E402  the bloodlines' own drawings
+except ImportError:
+    SETS, LEG_PROFILE, BOOT_FOOT = {}, {}, {}
 
 MAKE = {'helmet': helmet, 'chestplate': chest, 'leggings': legs, 'boots': boots}
 
@@ -364,8 +615,7 @@ def socket_spots(images):
 
 
 def write_sockets(line, piece, images, out):
-    """The socket overlays (white, light grey, grey) of one piece, placed on its final drawings (the Hold's pieces only: the older
-    lines keep the overlays tools/regalia.py placed on their earlier drawings)."""
+    """The socket overlays (white, light grey, grey) of one piece, placed on its final drawings."""
     for i, (x, y) in enumerate(socket_spots(images)):
         m = Image.new('RGBA', (16, 16))
         m.putpixel((x, y), (255, 255, 255, 255))
@@ -388,9 +638,9 @@ def main(only=None, out=None):
                 im.save(out / f'{TIERS[tier]}{line}_{piece}.png')
                 made[piece].append(im)
                 n += 1
-        if line == 'bjorn':
-            for piece, images in made.items():
-                write_sockets(line, piece, images, out)
+        # the overlays are re-placed on the final drawings of every line (before, only the Hold's were)
+        for piece, images in made.items():
+            write_sockets(line, piece, images, out)
     print('armour icons', n)
 
 

@@ -185,7 +185,7 @@ final class Lessons {
       out.accept(T.tr("§7%s • rank %s", Bloodline.LINES[a.line()].title(), rank));
       out.accept(a.desc());
       out.accept(T.tr("§8Needs: Blood Level %s, standing %s with the clan", levelNeeded(a), STANDING[rank - 1]));
-      out.accept(T.tr("§8Costs +50%% energy and a longer cooldown."));
+      out.accept(T.tr("§8Costs +50% energy and a longer cooldown."));
       out.accept(T.tr("§7Use to learn."));
     }
   }

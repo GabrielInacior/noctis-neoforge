@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "noctis:gloamstone",
+  "result": {
+    "id": "noctis:polished_gloamstone",
+    "count": 1
+  }
+}

@@ -175,36 +175,31 @@ final class Ores {
    * the Overworld Sovereigns the ascendant one, Vharn two ascendant, Nyx and the Gehena kings the
    * exalted one, the Hollow Seraph two eternal.
    */
+  /** A template and how many a boss drops. */
+  record Template(String id, int count) {}
+
+  /** What a Dread boss of this kind leaves: trials the pact template, elders (Bjarnulf too) and Vharn the ascendant one, Nyx the exalted one, the Seraph the eternal one. */
+  static Template templateOf(int kind) {
+    if (kind == 0) return new Template("eternal", 2);
+    if (kind <= 3 || kind == 9) return new Template("ascendant", 1);
+    if (kind <= 6) return new Template("pact", 2);
+    if (kind == 7) return new Template("ascendant", 2);
+    return new Template("exalted", 1);
+  }
+
+  /** What a Sovereign leaves: the Threshold's the ascendant template, the kings of Gehena two exalted ones. */
+  static Template templateOfSovereign(boolean ancient) {
+    return ancient ? new Template("exalted", 2) : new Template("ascendant", 1);
+  }
+
   static void spoils(LivingDropsEvent e) {
     var dead = e.getEntity();
     if (!(dead.level() instanceof ServerLevel l)) return;
-    String template = null;
-    int count = 0;
-    if (dead instanceof Dread.Boss boss) {
-      int kind = boss.kind();
-      if (kind == 0) {
-        template = "eternal";
-        count = 2;
-      } else if (kind <= 3) {
-        template = "ascendant";
-        count = 1;
-      } else if (kind <= 6) {
-        template = "pact";
-        count = 2;
-      } else if (kind == 7) {
-        template = "ascendant";
-        count = 2;
-      } else {
-        template = "exalted";
-        count = 1;
-      }
-    } else if (Sovereigns.boss(dead) > 0) {
-      boolean ancient = dead.getPersistentData().getIntOr("ancient", 0) == 1;
-      template = ancient ? "exalted" : "ascendant";
-      count = ancient ? 2 : 1;
-    }
-    if (template == null) return;
-    var stack = new ItemStack(Foundry.item(template + "_upgrade_template"), count);
+    Template t = null;
+    if (dead instanceof Dread.Boss boss) t = templateOf(boss.kind());
+    else if (Sovereigns.boss(dead) > 0) t = templateOfSovereign(dead.getPersistentData().getIntOr("ancient", 0) == 1);
+    if (t == null) return;
+    var stack = new ItemStack(Foundry.item(t.id() + "_upgrade_template"), t.count());
     e.getDrops().add(new ItemEntity(l, dead.getX(), dead.getY() + .5, dead.getZ(), stack));
   }
 }

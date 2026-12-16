@@ -188,6 +188,7 @@ final class Powers {
       if (f == 1 && hits > 0) p.heal(Math.min(i == 0 ? 6 : 10, hits * (i == 0 ? 2 : 4)));
     }
     SpellCue.pact(p,f,i==4?SpellCue.Style.CROWN:SpellCue.Style.SIGIL);
+    PactFx.power(p, f, i, targets);
     say(p, T.tr("§6✦ %s", T.tr(NAMES[f][i])));
   }
 }

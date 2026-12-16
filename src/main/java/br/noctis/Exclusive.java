@@ -48,10 +48,31 @@ final class Exclusive {
     return line >= 0 ? Bloodline.pact(line) : 0;
   }
 
+  /** Blood Level asked by each gear tier: Initiate, Adept, Ascendant, Exalted, Eternal. Each matches the boss that first drops that tier. */
+  static final int[] TIER_LEVEL = {1, 6, 18, 40, 70};
+
+  /** Blood Level asked by the Armory's late weapons: Gehenite tier at the Crimson Gate, primordial tier with the Gehena kings. */
+  static final Map<String, Integer> ARMORY_LEVEL = Map.ofEntries(
+      Map.entry("gehenite_reaper", 55), Map.entry("gehenite_warbow", 55), Map.entry("gehenite_bulwark", 55), Map.entry("gehenite_arbalest", 55),
+      Map.entry("dragonmouth", 55), Map.entry("ember_pistol", 55),
+      Map.entry("last_night", 70), Map.entry("eclipse_ward", 70), Map.entry("eclipse_handcannon", 70), Map.entry("starfall_bow", 70));
+
+  /** Blood Level needed to wear or wield this piece; 1 when nothing is asked. Any source of the item, chest, trade or drop, meets the same wall. */
+  static int levelOf(ItemStack stack) {
+    if (stack.isEmpty()) return 1;
+    var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+    if (!"noctis".equals(key.getNamespace())) return 1;
+    Integer armory = ARMORY_LEVEL.get(key.getPath());
+    if (armory != null) return armory;
+    if (Bloodline.lineOf(stack) < 0) return 1;
+    return TIER_LEVEL[Bloodline.tier(key.getPath())];
+  }
+
   static boolean allowed(Player p, ItemStack stack) {
     int pact = pactOf(stack);
     // Creative players are builders and testers: they may hold anything.
-    return pact == 0 || p.isCreative() || get(p, "path") == pact;
+    if (pact == 0 || Polish.creative(p)) return true;
+    return get(p, "path") == pact && (!(p instanceof ServerPlayer sp) || Web.level(sp) >= levelOf(stack));
   }
 
   static void init() {
@@ -66,7 +87,8 @@ final class Exclusive {
     if (active(p, "exclusiveWarn")) return;
     data(p).putLong("exclusiveWarn", now(p) + 60);
     p.level().playSound(null, p.blockPosition(), Sounds.get("ui.refuse"), net.minecraft.sounds.SoundSource.PLAYERS, .7f, 1);
-    say(p, T.tr("§c%s answers only to the %s pact.", stack.getHoverName(), T.tr(NAMES[pactOf(stack)])));
+    if (get(p, "path") == pactOf(stack)) say(p, T.tr("§c%s needs Blood Level %s. You are %s.", stack.getHoverName(), levelOf(stack), Web.level(p)));
+    else say(p, T.tr("§c%s answers only to the %s pact.", stack.getHoverName(), T.tr(NAMES[pactOf(stack)])));
   }
 
   /** Armour of another pact slides off into the inventory (or drops if it is full). */

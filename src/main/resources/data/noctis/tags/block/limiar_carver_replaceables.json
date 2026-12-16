@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:twilight_sod",
+    "noctis:silver_turf",
+    "noctis:heather_turf",
+    "noctis:silverwood_duff",
+    "noctis:gloam_peat",
+    "noctis:gloam_loam",
+    "noctis:pale_gravel",
+    "noctis:mirror_sand",
+    "noctis:gloamstone",
+    "noctis:cobbled_gloamstone",
+    "noctis:polished_gloamstone",
+    "noctis:gloamstone_bricks",
+    "noctis:spirit_quartz_ore",
+    "noctis:mirror_silver_ore",
+    "minecraft:coal_ore",
+    "minecraft:iron_ore",
+    "minecraft:copper_ore",
+    "minecraft:gold_ore",
+    "minecraft:redstone_ore",
+    "minecraft:lapis_ore",
+    "minecraft:diamond_ore",
+    "noctis:bloodstone_ore",
+    "noctis:moonsteel_ore",
+    "noctis:sunstone_ore"
+  ]
+}

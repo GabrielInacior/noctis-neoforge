@@ -1,0 +1,48 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "**Ichor** is the main offering of the rites and the reagent of much gear. It is made with a Blood Press."
+  },
+  {
+   "t": "h",
+   "text": "Blood Basin"
+  },
+  {
+   "t": "recipe",
+   "result": "blood_basin"
+  },
+  {
+   "t": "p",
+   "text": "Fills from any creature that dies within 4 blocks, up to 4 measures. Bottle it for Blood Vials. A comparator reads its level."
+  },
+  {
+   "t": "h",
+   "text": "Blood Press"
+  },
+  {
+   "t": "recipe",
+   "result": "blood_press"
+  },
+  {
+   "t": "p",
+   "text": "Place a Blood Press beside a Basin and pulse redstone into the Basin. Each pulse presses one measure into Ichor, which goes into a chest or hopper under the press if there is one. Supply it with redstone power."
+  },
+  {
+   "t": "h",
+   "text": "Bloodrose"
+  },
+  {
+   "t": "p",
+   "text": "Heart Blooms yield seeds. Bloodroses grow only in dim light. Three petals and a glass bottle make a Blood Vial without a victim."
+  },
+  {
+   "t": "recipe",
+   "result": "blood_vial"
+  },
+  {
+   "t": "p",
+   "text": "See [[farming_overview|Farming]]."
+  }
+ ]
+}

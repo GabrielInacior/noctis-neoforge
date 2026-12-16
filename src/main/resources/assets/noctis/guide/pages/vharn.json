@@ -1,0 +1,46 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 7
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_vharn",
+   "w": 320,
+   "h": 180,
+   "cap": "Vharn and his geysers."
+  },
+  {
+   "t": "p",
+   "text": "Called by the Rite of Cinders in the Nether (two Blaze Rods, Magma Cream and Ichor), or fought in his citadel. His Cinder Heart attunes the Pilgrim Key."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Fissure** is a line of geysers: leave the line before they reach you.",
+    "Rain bombs, leaps and, in phase three, a shockwave ring."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "The Cinder Heart, four Ember Cores, four Ichor, two Blank Runes, two Ascendant Templates, a 45 percent chance of Exalted gear and a chance of the Ember Heart or a Bone Ward. First victory: 15 Blood XP."
+  },
+  {
+   "t": "rites",
+   "filter": "cinders"
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "vharn"
+    }
+   ]
+  }
+ ]
+}

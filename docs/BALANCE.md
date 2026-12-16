@@ -1,24 +1,24 @@
 # Balance and road map (0.3.2)
 
-Blood XP needed per level is `25 + 9L + 0.55 L²`. Points: `3 + L + L/2`, 153 at level 100. Renown (kill count) opens nothing any more: **Blood Level** is the single gate, and every boss is tuned for the level that opens it.
+Blood XP needed per level is `40 + 20L + 1.4 L²` (progression pass, 16/12/2026; it was `25 + 9L + 0.55 L²`). Points: `4 + L + L/2`, 153 at level 100. Renown (kill count) opens nothing any more: **Blood Level** is the single gate, and every boss is tuned for the level that opens it.
 
 | Level | Blood XP in total | Unlocks |
 |---|---|---|
-| 2 | 34 | **First Steps**: Altars give Seals; the Pilgrim Key can be used |
-| 6 | 287 | **Trials**: Trial rites open (hp 420-480, recommended level 8) |
-| 8 | 499 | **Stage II**: needs one Trial win |
-| 18 | 2,773 | **Elders**: the three faction elders (hp 900-1050) |
-| 28 | 7,872 | **Stage III**: the three Sovereigns of the Threshold, then Stage III |
-| 40 | 19,269 | **Vharn**: Rite of Cinders in the Nether (hp 2100) |
-| 50 | 34,455 | **Nyx**: Rite of the Void in the End (hp 2600) |
-| 55 | 44,359 | **Gehena**: the Crimson Gate opens (key attuned by Vharn and Nyx) |
-| 70 | 84,962 | **Kings**: the three royal houses of Gehena |
-| 90 | 169,649 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
-| 100 | 227,560 | **Maximum**:  |
+| 2 | 61 | **First Steps**: Altars give Seals; the Pilgrim Key can be used |
+| 6 | 575 | **Trials**: Trial rites open (hp 420-480, recommended level 8) |
+| 8 | 1,033 | **Stage II**: needs one Trial win |
+| 18 | 6,232 | **Elders**: the three faction elders (hp 900-1050) |
+| 28 | 18,331 | **Stage III**: the three Sovereigns of the Threshold, then Stage III |
+| 40 | 45,900 | **Vharn**: Rite of Cinders in the Nether (hp 2100) |
+| 50 | 83,035 | **Nyx**: Rite of the Void in the End (hp 2600) |
+| 55 | 107,375 | **Gehena**: the Crimson Gate opens (key attuned by Vharn and Nyx) |
+| 70 | 207,685 | **Kings**: the three royal houses of Gehena |
+| 90 | 418,175 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
+| 100 | 562,610 | **Maximum** |
 
 ## Where the XP comes from
 
-Kill XP is half the victim's health (minimum 3). Every boss pays x1.5 of that, which is about one level at the level it was made for. Eclipsed monsters pay double.
+Kill XP is half the victim's health (minimum 3) times the dimension window below. Eclipsed monsters pay x1.5 (it was x2). A boss pays 0.8 of the level being climbed, **only the first time a player fells it** (later kills pay 5 percent of that); it used to pay 1.5 x half its health every time. Mobs from spawners, summons, minions and boss adds pay 10 percent. More than 14 kills in a rolling minute pay half, beyond 28 only 5 percent. Contracts pay at most a third of the level being climbed.
 
 Each dimension pays full while the player is inside its level window and fades to a quarter after it, so the road keeps leading outward:
 
@@ -31,7 +31,7 @@ Each dimension pays full while the player is inside its level window and fades t
 
 ## Monster strength
 
-`Fiends.java` lists Overworld values (made for levels 1-30). Gehena multiplies them by depth: outer lands x8 health and x4 damage, far lands x12 and x5, deepest caves and catacombs x16 and x6. A Gehena kill counts for 40 percent, so it is worth about 50 to 100 XP: 30 to 45 kills per level at level 55.
+`Fiends.java` lists Overworld values (made for levels 1-30). Gehena multiplies them by depth: outer lands x8 health and x4 damage, far lands x12 and x5, deepest caves and catacombs x16 and x6. A Gehena kill counts for 40 percent, so it is worth about 40 to 110 XP: 55 to 60 kills per level at level 55 and about 50 at level 90.
 
 ## Bosses
 
@@ -40,12 +40,14 @@ Health above the game limit of 1024 is virtual: incoming damage shrinks by the s
 | Boss | Level | Health | Damage |
 |---|---|---|---|
 | Trials (Gorged One, Fenrath, Kael) | 8 | 420-480 | x0.9-0.95 |
-| Elders (Maren, Hrodulf, Aldric) | 18 | 900-1050 | x1.6-1.8 |
-| Sovereigns of the Threshold | 28 | 820-940 | x2.2 |
-| Vharn | 40 | 2100 | x2.6 |
-| Nyx | 50 | 2600 | x3.1 |
-| Kings of Gehena | 70 | 2900-3200 | x5 |
-| Hollow Seraph | 90 | 4200 | x4.2 |
+| Elders (Maren, Hrodulf, Aldric, Bjarnulf) | 18 | 900-1100 | x1.0-1.15 |
+| Sovereigns of the Threshold | 28 | 820-1060 | slam x2.2 (magic) |
+| Vharn | 40 | 2100 | x1.4 |
+| Nyx | 50 | 2600 | x1.55 |
+| Kings of Gehena | 70 | 2800-3200 | slam x2.6 (magic) |
+| Hollow Seraph | 90 | 4200 | x2.3 |
+
+No single boss blow takes more than 40 percent of the target's maximum health (`Dread.HIT_CAP`, also used by the Sovereign slam). Boss attacks are magic damage and ignore armour, so armour tiers matter against the mobs of each dimension and health, healing and dodging decide the boss fights. The fairness table in [PROGRESSION.md](PROGRESSION.md) gives the modelled margin of each boss at its own level.
 
 ## Armour
 
@@ -94,3 +96,32 @@ Full-set bonus by bloodline, at Adept and at Eternal (a full set is four pieces 
 Examples. A full Eternal Lilin set trickles 8.8 + 17 = 25.8 per minute, nearly the ceiling; a full Eternal Vesper set gives 1.7 energy per hit; an Eternal Bloodmaw set with a Frenzy rune returns about 8 energy per kill. These are meant to stretch a long fight, not replace feeding: even at the ceiling an art costing 30 energy takes about a minute of waiting.
 
 Tooltips show the numbers on every accessory, rune, armour piece and socketed weapon (lines starting "Energy:", "Each piece:", "Full set:"), and the Accessories screen shows the total of the worn pieces under the grid. **To test:** the numbers in a real fight, how the lead's loop rounds the per-second trickle, and whether the 30 per minute ceiling feels right with all three sources at once.
+
+
+## Progression pass (16/12/2026): before and after
+
+Source of the numbers: [PROGRESSION.md](PROGRESSION.md), generated by `tools/pacing_sim.py` (6 kills a minute, best reachable dimension) and `tools/progression_audit.py`.
+
+| Constant | Where | Before | After | Why |
+|---|---|---|---|---|
+| XP to climb a level | `Web.need` | `25 + 9L + 11L^2/20` (cap in about 12 h) | `40 + 20L + 7L^2/5` (cap in about 29 h at 6 kills a minute, 43 h at 4) | Level 8 took 7 minutes and level 18 took 37: far too fast for a cap of 100 |
+| Boss XP | `Web.kill`, `BOSS_SHARE`, `REPEAT_SHARE` | 1.5 x health / 2 on every kill (a Trial paid 2.5 levels at level 8, again and again) | 0.8 of the level being climbed, first kill per player and boss only; 5 percent afterwards | Cheap re-summons and elder farms were a level machine |
+| Eclipsed multiplier | `Web.kill` | x2 | x1.5 | Blood Moon trickle plus the Red Moon rite was the best grinder |
+| Eclipse shard from eclipsed mobs | `Veil.death` | 40 percent | 10 percent | Shards gate the primordial core, the Ascension rite and the eternal trades |
+| Cheap spawns | `Web.cheapSpawn` | full XP | 10 percent (spawner, trial spawner, summon, reinforcement, jockey, breeding, dispenser, boss adds) | Spawner and minion loops |
+| Kill saturation | `Web.saturation`, `FARM_RATE`, `FARM_TAIL` | none | 14 kills a minute at full value, half to 28, then 5 percent | Grinders and AFK farms |
+| Contract XP | `Denizens.contract` | `60 x rank` | `min(60 x rank, need/3)` | A rank-1 contract gave two levels at level 1 |
+| Boss blow cap | `Dread.HIT_CAP` | none | 40 percent of the target's maximum health | A heavy hit took 65 to 78 percent of a player at the boss's own level |
+| Dread damage multipliers | `Dread.DAMAGE` (Seraph, Maren, Hrodulf, Aldric, Vharn, Nyx, Bjarnulf) | 4.2, 1.7, 1.8, 1.6, 2.6, 3.1, 1.8 | 2.3, 1.1, 1.0, 1.15, 1.4, 1.55, 1.0 | The model gave a margin of 0.1 to 0.8 at the boss's own level; now 0.9 to 1.4. Trials unchanged (margin 1.4 to 1.6) |
+| Sovereign slam | `Sovereigns` | `mobAttack` (armour cut it to 2.6 against 20+ armour points) x2.2 and x5 | magic damage (ignores armour, like the elders) x2.2 and x2.6, capped at 40 percent of health | Armour made the Sovereigns and kings a walkover in damage while the model said their health made them endless |
+| Gehena king health | `Sovereigns.summon` | `2600 + 300 f` (2900 to 3500) | `2600 + 200 f` (2800 to 3200) | Fights lasted up to 80 s past a player's survival |
+| Gear walls | `Exclusive.TIER_LEVEL`, `ARMORY_LEVEL` | none: Eternal gear from a Vesper Castle chest was usable at level 1 | Adept 6, Ascendant 18, Exalted 40, Eternal 70, Gehenite weapons 55, primordial weapons 70 | Chest and trade shortcuts could skip the whole ladder |
+| Trade walls | `Denizens.wareLevel`, `WARE_LEVEL` | tiers by standing only | a ware waits for its wear level; Gehenite ingot 55, primordial core 70, Elder Heart 28 | Standing alone bought Eternal blades and primordial cores |
+| Elder challenge offering | `Rites` | `minecraft:wither_rose` (needs the Wither) at Blood Level 18 | `noctis:bloodrose_petal` (farmed) | A Stage 3 rite asked for a post-Nether boss item |
+| Red Moon rite | `Rites` | could be cast while the moon was up | refused while a Blood Moon is up | No stacking |
+| Bjarnulf template | `Ores.templateOf` | exalted | ascendant | An Elder dropped the template of two tiers later |
+| Stripped logs | `data/neoforge/data_maps/block/strippables.json` | no way to make them | axe strips the seven wood families | Seven items unobtainable |
+
+### Expected times after the pass
+
+Cumulative play time at 6 kills a minute: Blood Level 8 in 12 minutes, 18 in 1.2 hours, 28 in 3 hours, 40 in 8.6, 50 in 11.7, 55 (Gehena) in 14.2, 70 (kings) in 19.1, 90 (Seraph) in 25.3, 100 in 29 hours.

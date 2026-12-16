@@ -1,0 +1,115 @@
+[
+ {
+  "rect": [
+   17,
+   15,
+   24,
+   23
+  ],
+  "y": 2,
+  "label": "War room",
+  "recipe": "war_room",
+  "items": 8,
+  "extra": []
+ },
+ {
+  "rect": [
+   40,
+   15,
+   46,
+   23
+  ],
+  "y": 2,
+  "label": "Arsenal",
+  "recipe": "armory",
+  "items": 8,
+  "extra": [
+   "chest",
+   "no spawner base"
+  ]
+ },
+ {
+  "rect": [
+   17,
+   25,
+   22,
+   31
+  ],
+  "y": 2,
+  "label": "Barracks",
+  "recipe": "barracks",
+  "items": 3,
+  "extra": []
+ },
+ {
+  "rect": [
+   17,
+   33,
+   22,
+   39
+  ],
+  "y": 2,
+  "label": "Forge pit",
+  "recipe": "foundry_hall",
+  "items": 7,
+  "extra": []
+ },
+ {
+  "rect": [
+   17,
+   41,
+   22,
+   46
+  ],
+  "y": 2,
+  "label": "Prison",
+  "recipe": "prison_block",
+  "items": 4,
+  "extra": []
+ },
+ {
+  "rect": [
+   41,
+   25,
+   46,
+   31
+  ],
+  "y": 2,
+  "label": "Armoury",
+  "recipe": "armory",
+  "items": 4,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   41,
+   33,
+   46,
+   39
+  ],
+  "y": 2,
+  "label": "Mess",
+  "recipe": "kitchen",
+  "items": 4,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   41,
+   41,
+   46,
+   46
+  ],
+  "y": 2,
+  "label": "Vault",
+  "recipe": "treasury",
+  "items": 0,
+  "extra": [
+   "chest"
+  ]
+ }
+]

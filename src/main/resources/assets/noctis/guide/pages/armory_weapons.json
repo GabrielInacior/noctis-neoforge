@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/armory",
+   "w": 400,
+   "h": 587,
+   "cap": "The armory weapons."
+  },
+  {
+   "t": "p",
+   "text": "Armory weapons keep their crafting recipes and are open to anyone who meets their Blood Level."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Early armory: Sanguine Scythe, Bone Recurve, Pepperbox Revolver (a Trial drop), Blunderbuss."
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "sanguine_scythe",
+    "bone_recurve",
+    "pepperbox_revolver",
+    "blunderbuss"
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Gehenite tier (Blood Level 55): Dragonmouth, Ember Pistol, Gehenite Arbalest, Gehenite Bulwark, Gehenite Reaper, Gehenite Warbow."
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "dragonmouth",
+    "ember_pistol",
+    "gehenite_arbalest",
+    "gehenite_bulwark",
+    "gehenite_reaper",
+    "gehenite_warbow"
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Primordial tier (Blood Level 70): Eclipse Handcannon, Eclipse Ward, Scythe of the Last Night, Starfall Bow."
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "eclipse_handcannon",
+    "eclipse_ward",
+    "last_night",
+    "starfall_bow"
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Hover over any slot for the item tooltip."
+  }
+ ]
+}

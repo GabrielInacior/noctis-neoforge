@@ -1,0 +1,146 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Capacity"
+  },
+  {
+   "t": "p",
+   "text": "Your base capacity is 100 at Stage I, 120 at Stage II and 140 at Stage III, with 20 more once you have felled all three Sovereigns of the Threshold. The Blood Web (Energy Capacity nodes), some bloodlines, Umbra runes and charms add to it."
+  },
+  {
+   "t": "h",
+   "text": "Sources"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your pact's own refill: feeding (vampire), kills (werewolf and hunter). See the pact pages.",
+    "An offering of Ichor at a Pact Altar: +60 energy and regeneration. Offers share a 60 second cooldown.",
+    "The Blood Web: Energy Gain nodes raise every refill."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Energy from gear"
+  },
+  {
+   "t": "p",
+   "text": "Gear adds four slow sources: accessories, armour pieces of your own pact, a full set of one bloodline and runes. Together they are capped at 30 energy per minute, 3 per hit, 8 per kill and 4 per strike taken. Tooltips show the numbers."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Armour tier",
+    "Per piece, per minute",
+    "Set multiplier"
+   ],
+   "rows": [
+    [
+     "Initiate",
+     "=0.3",
+     "=0.5"
+    ],
+    [
+     "Adept",
+     "=0.6",
+     "=1"
+    ],
+    [
+     "Ascendant",
+     "=1",
+     "=1.6"
+    ],
+    [
+     "Exalted",
+     "=1.5",
+     "=2.4"
+    ],
+    [
+     "Eternal",
+     "=2.2",
+     "=3.4"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bloodline set",
+    "Adept",
+    "Eternal"
+   ],
+   "rows": [
+    [
+     "House Vesper",
+     "0.5 per hit",
+     "1.7 per hit"
+    ],
+    [
+     "Strigoi Brood",
+     "3 per minute, also at night",
+     "10.2 per minute, also at night"
+    ],
+    [
+     "Lilin Coven",
+     "5 per minute",
+     "17 per minute"
+    ],
+    [
+     "Draugr Host",
+     "0.8 when struck",
+     "2.72 when struck"
+    ],
+    [
+     "=Frostfang",
+     "0.3 per hit and when struck",
+     "1.02 per hit and when struck"
+    ],
+    [
+     "Moonhowl Pack",
+     "6 per minute at night",
+     "20.4 per minute at night"
+    ],
+    [
+     "Bloodmaw Ravagers",
+     "0.4 per hit, 1.5 per kill",
+     "1.36 per hit, 5.1 per kill"
+    ],
+    [
+     "Thornhide Circle",
+     "5 per minute",
+     "17 per minute"
+    ],
+    [
+     "Bjornheim Hold",
+     "2 per minute, 0.6 when struck",
+     "6.8 per minute, 2.04 when struck"
+    ],
+    [
+     "Dawn Order",
+     "6 per minute by day",
+     "20.4 per minute by day"
+    ],
+    [
+     "=Gunwardens",
+     "0.4 per hit",
+     "1.36 per hit"
+    ],
+    [
+     "=Arcanum",
+     "5 per minute, 0.2 per hit",
+     "17 per minute, 0.68 per hit"
+    ],
+    [
+     "=Nightblades",
+     "0.5 per hit",
+     "1.7 per hit"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "These are meant to stretch a long fight, not replace your pact's own refill: even at the ceiling an art that costs 30 energy takes about a minute of waiting."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The Nether (Blood Level 25 to 60)"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Cinnabar ore in every biome, the metal of Ascendant gear: [[ores_nether_gehena|Nether and Gehena ores]].",
+    "**Vharn's Citadel**, home of the tyrant [[vharn|Vharn]] (Blood Level 40).",
+    "Four dungeons: the Blood Citadel and Cinder Forge (crimson forest, wastes, deltas), the Bone Basilica (soul sand valley) and the Basalt Prison. See [[dungeons_nether_end|Nether and End dungeons]].",
+    "The Vesper Blood Shrine and Hunters' Last Stand, a chest-rich shrine and a hunters' outpost."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The End (Blood Level 40 to 75)"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The **Nyx Sanctum** in the highlands and midlands, where [[nyx|Nyx]] waits (Blood Level 50).",
+    "The Void Observatory and three giants: Void Cathedral, Astral Observatory and End Ossuary.",
+    "Exalted templates are found in End city treasure and in the Nyx Sanctum and Void Observatory."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The key"
+  },
+  {
+   "t": "p",
+   "text": "The Pilgrim Key is attuned in these two dimensions: the Cinder Heart of Vharn in the Nether and the Void Eye of Nyx in the End. See [[crimson_gate|the Crimson Gate]]."
+  },
+  {
+   "t": "img",
+   "src": "guide/structures_nether_end",
+   "w": 512,
+   "h": 302,
+   "cap": "Landmarks of the Nether and the End."
+  }
+ ]
+}

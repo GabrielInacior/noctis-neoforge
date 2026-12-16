@@ -77,8 +77,6 @@ for id in blocks:
 for l in ['pt_br','en_us']:put(A/'lang'/(l+'.json'),lang)
 for id,choices in [('leaves',blocks[1:4]),('mineable/axe',['sable_log']),('mineable/shovel',['dusk_sod']),('mineable/hoe',blocks[1:4])]:
  put(R/'data/minecraft/tags/block'/(id+'.json'),dict(replace=False,values=['noctis:'+s for s in choices]))
-put(W/'configured_feature/evershade.json',dict(type='noctis:evershade',config={}))
-put(W/'placed_feature/evershade.json',dict(feature='noctis:evershade',placement=[]))
 for p in (W/'biome').glob('*.json'):
  b=read(p);id=p.stem
  if id not in ('moon_grotto','vein_hollows'):

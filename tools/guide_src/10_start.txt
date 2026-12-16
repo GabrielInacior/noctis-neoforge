@@ -1,0 +1,172 @@
+@page welcome | cat=start | icon=grimorio | see=first_night,pact_choice,journey
+title: Welcome to Noctis ¦ Bem-vindo a Noctis
+summary: How this Guide works and the shortest road from your first night to the end of the game. ¦ Como este Guia funciona e o caminho mais curto da primeira noite até o fim do jogo.
+# A gothic road in Minecraft ¦ Uma estrada gótica em Minecraft
+Noctis adds three pacts (vampire, werewolf and hunter), thirteen bloodlines, a skill web, forms, arts, rites, rival factions with memories, bosses, two new dimensions and a long road of gear. This Guide explains all of it and keeps track of how far you have come. ¦ Noctis traz três pactos (vampiro, lobisomem e caçador), treze linhagens, uma teia de habilidades, formas, artes, ritos, facções rivais com memória, chefes, duas novas dimensões e uma longa estrada de equipamento. Este Guia explica tudo isso e acompanha até onde você chegou.
+img: hall | The Hall of Oaths, where a bound player chooses a bloodline. ¦ O Salão dos Juramentos, onde um membro do pacto escolhe uma linhagem.
+# The road in six steps ¦ A estrada em seis passos
+- **Bind a pact.** Craft the relic of the pact you want and use it: [[first_relic|the first relic]]. ¦ **Firme um pacto.** Fabrique a relíquia do pacto que quiser e use-a: [[first_relic|a primeira relíquia]].
+- **Swear an oath.** Binding sends you to the [[oaths|Hall of Oaths]] to choose a bloodline. ¦ **Jure um juramento.** Firmar o pacto leva você ao [[oaths|Salão dos Juramentos]] para escolher uma linhagem.
+- **Grow your Blood Level.** Every kill gives Blood XP; every level gives points for the [[web_overview|Blood Web]]. ¦ **Suba seu Nível de Sangue.** Cada morte dá XP de Sangue; cada nível dá pontos para a [[web_overview|Teia de Sangue]].
+- **Win your trials.** Trials, Elders and the Sovereigns of the Threshold open at Blood Levels 6, 18 and 28: [[progress_overview|Progression]]. ¦ **Vença suas provações.** Provações, Anciãos e os Soberanos do Limiar abrem nos Níveis de Sangue 6, 18 e 28: [[progress_overview|Progressão]].
+- **Climb the gear ladder.** Initiate, Adept, Ascendant, Exalted, Eternal: [[gear_ladder|the gear ladder]]. ¦ **Suba a escada de equipamento.** Iniciado, Adepto, Ascendente, Exaltado, Eterno: [[gear_ladder|a escada de equipamento]].
+- **Cross the Crimson Gate.** At Blood Level 55, with a key attuned in the Nether and the End, Gehena opens: [[crimson_gate|the Crimson Gate]]. ¦ **Atravesse o Portal Carmesim.** No Nível de Sangue 55, com uma chave sintonizada no Nether e no End, Gehena se abre: [[crimson_gate|o Portal Carmesim]].
+# Using this Guide ¦ Como usar este Guia
+- Open it with `H`, the Noctis Atlas or any Codex book. It resumes the page you left. ¦ Abra com `H`, com o Atlas de Noctis ou com qualquer livro Códice. Ele retoma a página em que você parou.
+- The tree on the left lists chapters; click a chapter to open it. Type in the search box (or press `/`) to search every page at once. ¦ A árvore à esquerda lista os capítulos; clique em um capítulo para abri-lo. Digite na caixa de busca (ou aperte `/`) para pesquisar todas as páginas.
+- Underlined text is a link. The arrows go back and forward, and the star (or `B`) bookmarks a page. You can keep eight bookmarks. ¦ Texto sublinhado é um link. As setas voltam e avançam, e a estrela (ou `B`) marca a página. Você pode ter oito marcadores.
+- Pages with a checklist tick off what you have already done and highlight the next step. Late-game chapters stay locked until you reach the Blood Level that opens them. ¦ Páginas com lista de verificação marcam o que você já fez e destacam o próximo passo. Capítulos de fim de jogo ficam trancados até você alcançar o Nível de Sangue que os abre.
+!tip Hover over an item in a recipe or a list to see its tooltip. ¦ Passe o mouse sobre um item de uma receita ou lista para ver a dica.
+link: first_night
+link: controls
+
+@page first_night | cat=start | icon=clock | see=first_relic,survival_basics,controls
+title: Your First Night ¦ Sua primeira noite
+summary: What to do from the moment you enter the world until you are bound to a pact. ¦ O que fazer desde que você entra no mundo até estar preso a um pacto.
+# You are not bound yet ¦ Você ainda não está preso a um pacto
+You begin as a mortal with a Noctis Atlas in your pack (it is given once, at your first login; craft another with a book and black dye). A mortal has no energy, no arts and no web. Everything starts with a pact. ¦ Você começa como mortal com um Atlas de Noctis na mochila (ele é dado uma vez, no primeiro login; fabrique outro com um livro e tinta preta). Um mortal não tem energia, artes nem teia. Tudo começa com um pacto.
+recipe: grimorio
+# What to do ¦ O que fazer
+- Gather the ingredients of a relic. They are all vanilla: see [[first_relic|the first relic]]. ¦ Reúna os ingredientes de uma relíquia. São todos itens do jogo base: veja [[first_relic|a primeira relíquia]].
+- Use the relic. You are bound, your resource appears (Blood, Fury or Focus, starting at 60) and the Hall of Oaths opens at once so you can choose a bloodline. ¦ Use a relíquia. Você é preso ao pacto, seu recurso aparece (Sangue, Fúria ou Foco, começando em 60) e o Salão dos Juramentos se abre na hora para você escolher uma linhagem.
+- Pick your oath at one of the four or five altars: [[oaths|choosing an oath]]. Your first art is free and you receive points in the [[web_overview|Blood Web]]. ¦ Escolha seu juramento em um dos quatro ou cinco altares: [[oaths|escolhendo um juramento]]. Sua primeira arte é gratuita e você recebe pontos na [[web_overview|Teia de Sangue]].
+- Hunt. Every kill earns Blood XP, and a bound character has a 20% chance of a Blood Vial from a monster kill. ¦ Cace. Cada morte rende XP de Sangue, e um personagem preso a um pacto tem 20% de chance de obter um Frasco de Sangue de um monstro.
+- At Blood Level 2 the altars answer you: craft the [[threshold_mirror|Threshold Mirror]] or take a Seal. ¦ No Nível de Sangue 2 os altares respondem a você: fabrique o [[threshold_mirror|Espelho do Limiar]] ou obtenha um Selo.
+!warn A vampire that stands in open daylight burns. Wear a helmet, stay in shade or use your Nightwing form. Details in [[survival_basics|Survival basics]]. ¦ Um vampiro em plena luz do dia queima. Use um elmo, fique na sombra ou use sua forma Asa Noturna. Detalhes em [[survival_basics|Noções de sobrevivência]].
+check: atlas pact oath seal form signature
+
+@page first_relic | cat=start | icon=calice | see=pact_choice,oaths
+title: The First Relic ¦ A primeira relíquia
+summary: The three cheap relics that bind you to a pact, and what each one asks for. ¦ As três relíquias baratas que prendem você a um pacto e o que cada uma pede.
+A relic binds you to one pact. Craft the one you want and use it. You can only hold one pact at a time; the Elixir of Oblivion undoes it. ¦ Uma relíquia prende você a um pacto. Fabrique a que quiser e use-a. Só se pode ter um pacto por vez; o Elixir do Esquecimento o desfaz.
+# Vampire: the Crimson Chalice ¦ Vampiro: o Cálice Carmesim
+recipe: calice
+# Werewolf: the Moon Fang ¦ Lobisomem: a Presa Lunar
+recipe: presa
+# Hunter: the Dawn Medallion ¦ Caçador: a Medalha da Aurora
+recipe: medalha
+!tip Not sure which one? Read [[pact_choice|the three pacts compared]] first. ¦ Em dúvida? Leia primeiro [[pact_choice|os três pactos comparados]].
+# Breaking a pact ¦ Desfazendo um pacto
+Sneak and use the Elixir of Oblivion to clear your pact, Blood XP, Blood Level, skills, seal, victories and key attunement. Clan standing is kept. ¦ Agache e use o Elixir do Esquecimento para apagar seu pacto, XP de Sangue, Nível de Sangue, habilidades, selo, vitórias e a sintonia da chave. A reputação com os clãs é mantida.
+recipe: elixir
+
+@page pact_choice | cat=start | icon=ichor | see=pact_vampire,pact_werewolf,pact_hunter
+title: Choosing a Pact ¦ Escolhendo um pacto
+summary: The three pacts side by side: resource, how to refill it, form and style. ¦ Os três pactos lado a lado: recurso, como reabastecer, forma e estilo.
+T| | Vampire ¦ Vampiro | Werewolf ¦ Lobisomem | Hunter ¦ Caçador
+R| Resource ¦ Recurso | Blood ¦ Sangue | Fury ¦ Fúria | Focus ¦ Foco
+R| Refill ¦ Recarga | Feed on animals and villagers; Blood Vials ¦ Alimentar-se de animais e aldeões; Frascos de Sangue | 15 Fury per monster kill; darkness gives speed ¦ 15 de Fúria por monstro morto; a escuridão dá velocidade | 15 Focus per monster kill, 1 more every 10 seconds ¦ 15 de Foco por monstro morto, 1 a mais a cada 10 segundos
+R| First form ¦ Primeira forma | Nightwing: speed, slow falling, wings ¦ Asa Noturna: velocidade, queda lenta, asas | Direwolf: bigger and stronger ¦ Lobo Atroz: maior e mais forte | Warden Plate: speed and resistance ¦ Armadura do Guardião: velocidade e resistência
+R| Weakness ¦ Fraqueza | Sunlight; the Silver Brand ¦ Luz do sol; a Marca de Prata | The Silver Brand ¦ A Marca de Prata | None special ¦ Nenhuma especial
+R| Bloodlines ¦ Linhagens | 4 ¦ 4 | 5 ¦ 5 | 4 ¦ 4
+R| Relic ¦ Relíquia | Crimson Chalice ¦ Cálice Carmesim | Moon Fang ¦ Presa Lunar | Dawn Medallion ¦ Medalha da Aurora
+All three share the same road: the Blood Web, five art slots, the trials and the gear ladder. The pact changes the feel of fighting and the oaths you can take. ¦ Os três compartilham a mesma estrada: a Teia de Sangue, cinco espaços de arte, as provações e a escada de equipamento. O pacto muda a sensação de lutar e os juramentos que você pode fazer.
+- [[pact_vampire|Vampire]]: sustain, night play and dark magic. Needs care in daylight. ¦ [[pact_vampire|Vampiro]]: resistência, jogo noturno e magia sombria. Exige cuidado à luz do dia.
+- [[pact_werewolf|Werewolf]]: raw melee, packs and beasts. Fury comes from kills, so it rewards constant fighting. ¦ [[pact_werewolf|Lobisomem]]: combate bruto, matilhas e feras. A Fúria vem das mortes, então recompensa lutar sem parar.
+- [[pact_hunter|Hunter]]: discipline, silver and light. Focus returns on its own. ¦ [[pact_hunter|Caçador]]: disciplina, prata e luz. O Foco volta sozinho.
+!tip You can change your mind later with the Elixir of Oblivion, but it resets your Blood Level. Choose with care. ¦ Você pode mudar de ideia depois com o Elixir do Esquecimento, mas ele zera seu Nível de Sangue. Escolha com cuidado.
+
+@page oaths | cat=start | icon=oath_vesper | see=first_relic,web_overview,bl_vesper
+title: Hall of Oaths and Choosing an Oath ¦ O Salão dos Juramentos e a escolha de um juramento
+summary: How a bound player picks a bloodline, and what an oath changes. ¦ Como um membro do pacto escolhe uma linhagem e o que um juramento muda.
+img: oaths/vesper | The vampire hall: one altar per bloodline. ¦ O salão dos vampiros: um altar por linhagem.
+# The Hall ¦ O Salão
+Binding a pact sends you to the Hall of Oaths, a pocket dimension with one hall per pact. Four aisles (five for the werewolves) lead to an altar for each bloodline, with a showcase of that bloodline's Eternal armour and weapon and the great form of its elder. Damage and hunger are off in the Hall, and it cannot be broken or built in. ¦ Firmar um pacto leva você ao Salão dos Juramentos, uma dimensão de bolso com um salão por pacto. Quatro corredores (cinco para os lobisomens) levam a um altar para cada linhagem, com uma vitrine da armadura Eterna e da arma da linhagem e a grande forma de seu ancião. Dano e fome ficam desligados no Salão, e ele não pode ser quebrado nem usado para construir.
+- Walk an aisle and use its altar to preview the bloodline. Confirm to swear and return to the exact place you left. ¦ Percorra um corredor e use o altar para ver a linhagem. Confirme para jurar e voltar ao lugar exato de onde saiu.
+- The stone beside the central crossing lets you leave undecided. Come back any time with the Atlas or the command `/noctis hall`. ¦ A pedra ao lado do cruzamento central permite sair sem decidir. Volte quando quiser com o Atlas ou o comando `/noctis hall`.
+# The Oath item ¦ O item Juramento
+Each bloodline also has an Oath book you can craft: paper, the pact mineral and a bloodline reagent. Using it swears you at once, without visiting the Hall. ¦ Cada linhagem também tem um livro de Juramento que você pode fabricar: papel, o mineral do pacto e um reagente da linhagem. Usá-lo jura você na hora, sem visitar o Salão.
+recipe: oath_vesper
+!warn One oath only. The Elixir of Oblivion breaks it, but it also clears your pact and Blood Level. ¦ Apenas um juramento. O Elixir do Esquecimento o quebra, mas também apaga seu pacto e Nível de Sangue.
+# What an oath gives you ¦ O que um juramento dá
+- A passive kit and a set bonus for the armour of that bloodline. ¦ Um conjunto de passivas e um bônus de conjunto para a armadura da linhagem.
+- A signature art and the arts of the bloodline in the Blood Web, plus its forms. ¦ Uma arte assinatura e as artes da linhagem na Teia de Sangue, além de suas formas.
+- Armour pieces and a signature weapon in five tiers. ¦ Peças de armadura e uma arma assinatura em cinco níveis.
+- The unlock of the Web, the Art Library and your first free art. Until you swear, the book and the Web stay locked. ¦ O desbloqueio da Teia, da Biblioteca de Artes e da sua primeira arte gratuita. Até você jurar, o livro e a Teia ficam trancados.
+!tip A vampire oath gives at least 30 seconds of sun shelter on return, in case you come back at noon. ¦ Um juramento de vampiro dá pelo menos 30 segundos de abrigo do sol ao voltar, caso você retorne ao meio-dia.
+index: bloodlines
+
+@page controls | cat=start | icon=codex_frost | see=hud,art_casting
+title: Controls and Key Bindings ¦ Controles e teclas
+summary: Every key the mod adds. All of them can be rebound in Controls, category Noctis. ¦ Todas as teclas que o mod adiciona. Todas podem ser remapeadas em Controles, categoria Noctis.
+T| Key ¦ Tecla | Action ¦ Ação
+R| `K` | Pact menu (the Grimoire of your pact) ¦ Menu do pacto (o Grimório do seu pacto)
+R| `J` | Blood Web ¦ Teia de Sangue
+R| `L` | Art Library: equip arts and forms ¦ Biblioteca de Artes: equipe artes e formas
+R| `H` | This Guide ¦ Este Guia
+R| `V` | Transform into your bound form ¦ Transformar-se na sua forma equipada
+R| `R` | Cast the selected art ¦ Lançar a arte selecionada
+R| `G` | Toggle scroll mode: choose the art with the mouse wheel ¦ Alternar o modo de rolagem: escolha a arte com a roda do mouse
+R| `X` | Quick wheel of the five equipped arts ¦ Roda rápida das cinco artes equipadas
+R| Keypad `1` to `5` | Cast equipped slot 1 to 5 directly ¦ Lançar diretamente o espaço equipado de 1 a 5
+R| `Tab` | Cycle tabs in Noctis menus ¦ Alternar abas nos menus de Noctis
+R| `Left` and `Right` | Previous or next page in book menus ¦ Página anterior ou seguinte nos menus de livro
+R| `1` to `5` | Pick a slot inside menus and the wheel ¦ Escolher um espaço dentro dos menus e da roda
+R| `F` and `R` | In the Blood Web: show the whole map, recentre ¦ Na Teia de Sangue: mostrar o mapa inteiro, recentrar
+!tip The mod menus are linked by a navigation bar at the top: Pact Menu, Blood Web, Arts and Guide. ¦ Os menus do mod são ligados por uma barra de navegação no topo: Menu do Pacto, Teia de Sangue, Artes e Guia.
+# In this Guide ¦ Neste Guia
+T| Key ¦ Tecla | Action ¦ Ação
+R| `/` or `Ctrl` + `F` | Focus the search box ¦ Focar a caixa de busca
+R| `Alt` + `Left` or `Right` | Back and forward in history ¦ Voltar e avançar no histórico
+R| `Page Up`, `Page Down`, `Home`, `End` | Scroll the page ¦ Rolar a página
+R| `Left` and `Right` | Previous and next page ¦ Página anterior e seguinte
+R| `B` | Bookmark the open page ¦ Marcar a página aberta
+R| `Esc` | Clear the search, then close ¦ Limpar a busca e depois fechar
+
+@page hud | cat=start | icon=ghostlight_locket | see=controls,blood_energy
+title: Reading the Screen ¦ Lendo a tela
+summary: The Blood bar, cooldowns, the form counter and the quick wheel. ¦ A barra de Sangue, recargas, o contador de forma e a roda rápida.
+img: hud_vampire | The HUD of a vampire: the Blood bar under the hearts and the ready state of the selected art. ¦ O HUD de um vampiro: a barra de Sangue sob os corações e o estado da arte selecionada.
+- **Energy bar:** your pact resource (Blood, Fury or Focus) over its capacity. Capacity is 100 in Stage I and grows with the stage and the Blood Web. ¦ **Barra de energia:** o recurso do seu pacto (Sangue, Fúria ou Foco) sobre a capacidade. A capacidade é 100 no Estágio I e cresce com o estágio e a Teia de Sangue.
+- **Art slot:** the selected art, its cost and its cooldown. ¦ **Espaço de arte:** a arte selecionada, seu custo e sua recarga.
+- **Form counter:** while a form is on, the time that is left (or a symbol when mastery makes it endless). ¦ **Contador de forma:** com uma forma ativa, o tempo restante (ou um símbolo quando a maestria a torna infinita).
+- **Blood Level:** shown in the Blood Web and in your pact menu, with the XP to the next level. ¦ **Nível de Sangue:** mostrado na Teia de Sangue e no menu do pacto, com o XP para o próximo nível.
+img: quick_wheel | The quick wheel (`X`) shows the five equipped arts around the centre. ¦ A roda rápida (`X`) mostra as cinco artes equipadas ao redor do centro.
+Level-up messages tell you when a point waits in the Web, and a short line at each key level tells you what just opened. ¦ As mensagens de subida de nível avisam quando há um ponto na Teia, e uma linha curta em cada nível importante diz o que acabou de abrir.
+
+@page survival_basics | cat=start | icon=silver_brand | see=pact_vampire,pact_werewolf,pact_hunter
+title: Survival Basics ¦ Noções de sobrevivência
+summary: Sunlight, silver, hunger and what the three pacts must watch. ¦ Luz do sol, prata, fome e o que os três pactos precisam vigiar.
+T| Pact ¦ Pacto | What to watch ¦ O que vigiar
+R| Vampire ¦ Vampiro | Open sunlight ignites you outside rain. A helmet, shelter or Nightwing protects. Blood falls by 1 every 30 seconds and refills hunger below 18. Empty Blood causes weakness. ¦ A luz aberta do sol incendeia você fora da chuva. Um elmo, abrigo ou a Asa Noturna protegem. O Sangue cai 1 a cada 30 segundos e reabastece a fome abaixo de 18. Sangue vazio causa fraqueza.
+R| Werewolf ¦ Lobisomem | Fury only comes from monster kills. Food is still consumed. Darkness gives speed. ¦ A Fúria só vem de monstros mortos. A comida ainda é consumida. A escuridão dá velocidade.
+R| Hunter ¦ Caçador | Focus comes back by itself, 1 every 10 seconds. Hearts and hunger use the vanilla display. ¦ O Foco volta sozinho, 1 a cada 10 segundos. Corações e fome usam o visual do jogo base.
+# Silver ¦ Prata
+The Silver Brand (an iron sword and two silver ingots) applies weakness and deals 1.5x damage to vampires and 1.8x to werewolves on direct hits. Silver Shot ammunition (two silver nuggets and gunpowder make eight) hits those targets harder still. ¦ A Marca de Prata (uma espada de ferro e dois lingotes de prata) aplica fraqueza e causa 1,5x de dano a vampiros e 1,8x a lobisomens em golpes diretos. A munição Bala de Prata (duas pepitas de prata e pólvora fazem oito) atinge esses alvos com ainda mais força.
+recipe: silver_brand
+# Feeding as a vampire ¦ Alimentando-se como vampiro
+Sneak and use an animal or villager with an empty main hand: you gain 20 Blood and heal 2 HP (at most once every 5 seconds). With a glass bottle in the offhand you collect a Blood Vial instead. Biting a villager reveals you for 30 seconds. ¦ Agache e use um animal ou aldeão com a mão principal vazia: você ganha 20 de Sangue e cura 2 de vida (no máximo a cada 5 segundos). Com uma garrafa de vidro na mão secundária você coleta um Frasco de Sangue. Morder um aldeão revela você por 30 segundos.
+check: feed
+
+@page threshold_mirror | cat=start | icon=espelho | see=limiar_world,oaths
+title: The Threshold Mirror ¦ O Espelho do Limiar
+summary: The item that opens the road to the Threshold dimension and brings you back. ¦ O item que abre o caminho para a dimensão do Limiar e traz você de volta.
+recipe: espelho
+Use the mirror in the Overworld to cross into the Threshold and use it again to come home. The game looks for surface space near your original X and Z, and grants a short water breathing over water. The cooldown is 5 seconds. ¦ Use o espelho no Mundo Superior para atravessar ao Limiar e use-o de novo para voltar. O jogo procura espaço na superfície perto do seu X e Z originais e concede fôlego na água por pouco tempo se você cair sobre água. A recarga é de 5 segundos.
+- Lost the mirror in the Threshold? Run `/noctis return` in either mod dimension. ¦ Perdeu o espelho no Limiar? Use `/noctis return` em qualquer dimensão do mod.
+- The Threshold is a quiet twilight borderland. Read [[limiar_world|the Threshold]] before you go. ¦ O Limiar é uma terra de fronteira silenciosa em crepúsculo. Leia [[limiar_world|o Limiar]] antes de ir.
+img: limiar_surface | The Threshold under its pale moon. ¦ O Limiar sob sua lua pálida.
+
+@page atlas_books | cat=start | icon=codex_vesper | see=welcome,controls
+title: The Atlas and the Codex Books ¦ O Atlas e os livros Códice
+summary: The books that open this Guide, and how to craft one for each pact. ¦ Os livros que abrem este Guia e como fabricar um para cada pacto.
+Every book opens this same Guide. The Atlas opens where you left off; each Codex opens at the start of its pact, which is handy to hand to a friend who has just bound. ¦ Todo livro abre este mesmo Guia. O Atlas abre onde você parou; cada Códice abre no início do seu pacto, o que é útil para entregar a um amigo que acabou de firmar o pacto.
+# Noctis Atlas (every pact) ¦ Atlas de Noctis (todos os pactos)
+recipe: grimorio
+# Codex Sanguinis (vampire) ¦ Codex Sanguinis (vampiro)
+recipe: codex_vesper
+# Codex Lupinus (werewolf) ¦ Codex Lupinus (lobisomem)
+recipe: codex_frost
+# Codex Aurorae (hunter) ¦ Codex Aurorae (caçador)
+recipe: codex_dawn
+The Atlas is also used on a Pact Altar to start a rite, and on the Seal patterns of the Threshold. See [[rites_overview|Rites]]. ¦ O Atlas também é usado em um Altar do Pacto para começar um rito, e nos padrões de Selo do Limiar. Veja [[rites_overview|Ritos]].
+
+@page journey | cat=start | icon=pilgrim_key | see=progress_overview,welcome
+title: Your Journey ¦ Sua jornada
+summary: A checklist that ticks itself off as you play. The highlighted line is your next step. ¦ Uma lista que se marca sozinha conforme você joga. A linha destacada é o seu próximo passo.
+The server tells the Guide what you have done. Hover over the highlighted step for a hint. Finished steps stay ticked. ¦ O servidor diz ao Guia o que você já fez. Passe o mouse sobre o passo destacado para ver uma dica. Passos concluídos continuam marcados.
+# The road ¦ A estrada
+check: atlas pact oath seal rite form signature trial stage2 elder sovereigns stage3 vharn nyx gehena kings seraph
+# Deeds along the way ¦ Feitos pelo caminho
+check: feed coffin rune alchemy contract bounty thrall anvil amulet keystone
+!tip A step with a lock in the title of a page means a Blood Level is still missing. Creative players see every page. ¦ Um passo com cadeado no título de uma página indica que ainda falta um Nível de Sangue. Jogadores em criativo veem todas as páginas.

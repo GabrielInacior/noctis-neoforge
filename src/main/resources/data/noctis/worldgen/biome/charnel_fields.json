@@ -110,23 +110,9 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:wolf",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 6
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
@@ -154,34 +140,46 @@
         "weight": 20
       },
       {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
+        "type": "noctis:wild_werewolf",
+        "maxCount": 2,
+        "minCount": 1,
         "weight": 35
       },
       {
-        "type": "minecraft:skeleton",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 35
-      },
-      {
-        "type": "minecraft:husk",
+        "type": "noctis:young_werewolf",
         "maxCount": 3,
+        "minCount": 2,
+        "weight": 40
+      },
+      {
+        "type": "noctis:scarred_werewolf",
+        "maxCount": 1,
         "minCount": 1,
         "weight": 10
       },
       {
-        "type": "minecraft:spider",
+        "type": "noctis:feral_scout",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 20
+        "weight": 15
       },
       {
-        "type": "minecraft:witch",
+        "type": "noctis:plague_zombie",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 25
+      },
+      {
+        "type": "noctis:grave_knight",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 2
+        "weight": 10
+      },
+      {
+        "type": "noctis:gravedigger",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 8
       }
     ],
     "underground_water_creature": [],

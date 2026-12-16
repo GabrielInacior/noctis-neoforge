@@ -1,0 +1,55 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Site",
+    "Biomes",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Chapel",
+     "Pale Heath, Shrine Downs, Silverwood",
+     "The [[seals|Crimson Seal]]"
+    ],
+    [
+     "Stone Circle",
+     "Shrine Downs, Wraith Moors, Pale Heath",
+     "The [[seals|Lunar Seal]]"
+    ],
+    [
+     "Sovereign Dais",
+     "Pale Heath, Shrine Downs, Wraith Moors",
+     "The altar of the [[sovereigns|Sovereigns]]"
+    ],
+    [
+     "Ferry Landing",
+     "Mirror Shallows, Gloam Marsh, Spirit Fen",
+     "A chest and a Ferryman spawner"
+    ],
+    [
+     "Mirror Shrine",
+     "Shrine Downs, Pale Heath, Silverwood, Spirit Fen",
+     "A chest and a Mirror Double spawner"
+    ],
+    [
+     "Wraith Ruin",
+     "Wraith Moors, Glass Cliffs, Pale Heath",
+     "A chest and a Wailing Spirit spawner"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The Threshold has about three sites for every hundred by hundred chunks, so they are far apart."
+  },
+  {
+   "t": "img",
+   "src": "guide/limiar_sites",
+   "w": 480,
+   "h": 330,
+   "cap": "Sites of the Threshold."
+  }
+ ]
+}

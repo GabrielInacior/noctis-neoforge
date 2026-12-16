@@ -1,0 +1,69 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/forms",
+   "w": 400,
+   "h": 482,
+   "cap": "Forms of the three pacts, grown by stage."
+  },
+  {
+   "t": "p",
+   "text": "Every pact has an **innate form** that grows with your stage (Nightwing, Direwolf and Warden Plate), and bloodlines teach more: the ancient, primal and supreme forms. Learn a form in the Web, bind it in the Art Library and cast it with `V`. A form takes the form slot, so your five wheel slots stay free."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The innate form costs 30 energy, lasts 12 seconds and recovers in 35 seconds. Talents can lower the cost to 20, extend it to 20 seconds or heal you when you transform.",
+    "Stage II adds resistance while transformed; Stage III heals 1 HP every two seconds.",
+    "The form grows with the stage: a small bat or wolf in Stage I, larger in Stage II and the full monster in Stage III.",
+    "Casting again, or pressing `V` while transformed, ends the form.",
+    "The HUD shows a counter while a form is on. [[mastery|Mastery]] lengthens it by half a level at a time until it never ends."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "Transform in open spaces. Hunters and many guards strike a shapeshifter on sight, and the Veil counts it as a [[veil_exposure|breach]]."
+  },
+  {
+   "t": "h",
+   "text": "Forms by use"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Form",
+    "Base length",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Bat Form",
+     "=8 s",
+     "True flight, invisibility, speed"
+    ],
+    [
+     "Mist Form",
+     "3 s mist, 6 s speed",
+     "Untouchable utility"
+    ],
+    [
+     "True Wolf",
+     "=15 s",
+     "Speed III, Jump II, savage bites"
+    ],
+    [
+     "Ancient Form",
+     "=12 s",
+     "Huge, strong and hard to wound"
+    ],
+    [
+     "Primal Form",
+     "=12 s",
+     "Strength III and Resistance II"
+    ]
+   ]
+  }
+ ]
+}

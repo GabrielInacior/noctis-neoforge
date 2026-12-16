@@ -13,6 +13,9 @@
     "noctis:dunesandstone_brick_stairs",
     "noctis:veinrock_brick_stairs",
     "noctis:hollowstone_brick_stairs",
-    "noctis:catacomb_slate_brick_stairs"
+    "noctis:catacomb_slate_brick_stairs",
+    "noctis:cobbled_gloamstone_stairs",
+    "noctis:polished_gloamstone_stairs",
+    "noctis:gloamstone_bricks_stairs"
   ]
 }

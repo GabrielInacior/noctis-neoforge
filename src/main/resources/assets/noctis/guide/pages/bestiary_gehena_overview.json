@@ -1,0 +1,19 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/gehena_views",
+   "w": 512,
+   "h": 320,
+   "cap": "Gehena, the realm below."
+  },
+  {
+   "t": "p",
+   "text": "These pages open at Blood Level 40. The deeper the biome, the harder the creature: see the three tiers in [[gehena_biomes|the biomes]]."
+  },
+  {
+   "t": "index",
+   "cat": "bestiary_gehena"
+  }
+ ]
+}

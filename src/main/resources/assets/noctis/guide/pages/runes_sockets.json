@@ -1,0 +1,100 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Gear has one to three sockets: 1, 1, 2, 2 and 3 by tier, and signature weapons hold 3. A rune set in a socket glows on the item."
+  },
+  {
+   "t": "h",
+   "text": "Making runes"
+  },
+  {
+   "t": "recipe",
+   "result": "blank_rune"
+  },
+  {
+   "t": "p",
+   "text": "Each rune is a Blank Rune and a reagent. The Rite of Inscription carves one at random."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rune",
+    "Reagent"
+   ],
+   "rows": [
+    [
+     "=Vitae",
+     "Melon slice"
+    ],
+    [
+     "=Fang",
+     "Flint, bone"
+    ],
+    [
+     "=Aegis",
+     "Iron block"
+    ],
+    [
+     "=Gale",
+     "Feather, sugar"
+    ],
+    [
+     "=Leech",
+     "Blood Vial, spider eye"
+    ],
+    [
+     "=Ember",
+     "Blaze powder"
+    ],
+    [
+     "=Rime",
+     "Packed ice"
+    ],
+    [
+     "=Thorn",
+     "Cactus, berries"
+    ],
+    [
+     "=Umbra",
+     "Ender pearl"
+    ],
+    [
+     "=Haste",
+     "Sugar, redstone"
+    ],
+    [
+     "=Ward",
+     "Obsidian, lapis"
+    ],
+    [
+     "=Fortune",
+     "Emerald"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Quality and merging"
+  },
+  {
+   "t": "p",
+   "text": "Every rune is Cracked (half strength), Plain, Flawless (one and a half) or Radiant (double). Clan runes only fit the gear of their bloodline."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Three runes of one kind and quality become one of the next. Cracked to Plain is free; Plain to Flawless and Flawless to Radiant cost an Ichor.",
+    "Taking a rune back out also costs an Ichor."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "rune"
+    }
+   ]
+  }
+ ]
+}

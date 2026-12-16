@@ -1,0 +1,30 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A grudge never has to run to the end. Four things cool one:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Time: after ten quiet minutes the grudge cools one point a minute.",
+    "An emissary: from rung 3 to rung 5 the faction sends a messenger to the edge of its settlement. Speak to them for [[peace_routes|tribute, atonement, a truce or a champion duel]].",
+    "Winning a raid: a [[raid_phases|raid]] you beat can lower the grudge, depending on the pact.",
+    "Leaving the area: bounty hunters are only sent when a settlement of the faction is near."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Contracts, trades and Ichor offerings raise your standing and esteem, but the grudge is separate. At rung 7 nobody will talk to you."
+  },
+  {
+   "t": "p",
+   "text": "Not built yet: hostage swap, oath of blood and submission."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The cheapest peace is not to start a war: leave guards alone, do not feed in front of witnesses and never open chests in someone's house."
+  }
+ ]
+}

@@ -1,0 +1,940 @@
+"""Limiar world generation: noise settings, density functions, carvers, features, nine biomes, the multi_noise table,
+the dimension JSON, the GameTest preset entry and biome names.
+
+Run from the repository root:  python tools/limiar_world.py   (after tools/limiar_blocks.py and tools/gehena_world.py)
+Writes data/asset JSON only. Idempotent. See docs/LIMIAR.md for the role of the dimension and tools/limiar_census.py for the proof.
+
+The Limiar is the twilight borderland, not a copy of the Overworld and not a pale Gehena: its own noise settings (gentle, readable
+ground with lakes and a few cliffs), its own stone (gloamstone, nothing vanilla below the surface either), its own biomes and
+features. No Overworld or Gehena biome, no vanilla ground block and no vanilla mob list can reach it: the script fails if one does.
+The Overworld creatures that used to spawn here are gone from every biome; the Limiar's own spirits come from biome modifiers bound to
+the tag noctis:is_limiar (br.noctis.Fiends, data/noctis/neoforge/biome_modifier/limiar_*.json).
+"""
+from pathlib import Path
+import itertools
+import json
+import re
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / 'src/main/resources'
+D = RES / 'data/noctis'
+W = D / 'worldgen'
+A = RES / 'assets/noctis'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+L = 'noctis:limiar/'
+WRITTEN = []
+# Vanilla block states the Limiar may place: air, the sea and the springs, bedrock, and the ordinary ores in its stone.
+VANILLA_OK = {'air', 'cave_air', 'water', 'lava', 'bedrock', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore'}
+
+
+def put(p, v):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(v, indent=2) + '\n', encoding='utf8')
+    WRITTEN.append(p)
+
+
+def read(p):
+    return json.loads(p.read_text(encoding='utf8'))
+
+
+def mc(n):
+    return n if ':' in n else ('minecraft:' + n if n in VANILLA_OK else 'noctis:' + n)
+
+
+def state(n, **props):
+    s = {'Name': mc(n)}
+    if props:
+        s['Properties'] = {k: (str(v).lower() if isinstance(v, bool) else str(v)) for k, v in props.items()}
+    return s
+
+
+class Vanilla:
+    def __init__(self):
+        self.z = zipfile.ZipFile(JAR) if JAR.exists() else None
+        self.names = set(self.z.namelist()) if self.z else set()
+
+    def json(self, path):
+        return json.loads(self.z.read('data/minecraft/' + path).decode())
+
+    def has(self, kind, rid):
+        return f'data/minecraft/{kind}/{rid}.json' in self.names
+
+    def src(self, cls):
+        return self.z.read(cls).decode()
+
+
+V = Vanilla()
+if not V.z:
+    sys.exit('Minecraft jar not found at ' + str(JAR) + ' (run a Gradle build once to create it).')
+
+# ---------------------------------------------------------------- density functions
+# Copy of the overworld terrain functions under noctis:limiar/*, made gentle:
+#  * continents: the Gehena frequency (big landmasses) shifted so lakes and seas cover about 15% (tools/limiar_census.py)
+#  * offset: pulled toward sea level (x0.55 around the base height): ocean floors rise to lakes 10 to 30 blocks deep, hills and
+#    mountains are lower, so the cliffs of the Glass Cliffs stand about 40 blocks over the land instead of 120
+#  * jaggedness x0.3: no needle peaks; factor x1.3: the 3D noise has less say, so no overhangs and floating rock
+OW = re.compile(r'minecraft:overworld/(?!caves/)')
+CONTINENT_SHIFT = 0.2
+OFFSET_K = 0.55
+TEMPERATURE_SCALE = 0.8
+LAKE_FLOOR = -0.5 - 0.07
+ISLAND_HEIGHT = 0.125
+ISLAND_SEED = 0.3
+RANGE_BOOST = 0.8
+for name in ['continents', 'erosion', 'ridges', 'ridges_folded', 'offset', 'factor', 'jaggedness', 'depth', 'sloped_cheese', 'base_3d_noise']:
+    v = json.loads(OW.sub(L, json.dumps(V.json(f'worldgen/density_function/overworld/{name}.json'))))
+    if name == 'continents':
+        inner = v['argument']
+        inner['xz_scale'] = 0.2
+        v = {'type': 'minecraft:flat_cache', 'argument': {'type': 'minecraft:add', 'argument1': CONTINENT_SHIFT, 'argument2': inner}}
+    if name == 'offset':
+        v = {'type': 'minecraft:add', 'argument1': round(-0.5 * (1 - OFFSET_K), 4), 'argument2': {'type': 'minecraft:mul', 'argument1': OFFSET_K, 'argument2': v}}
+        # The lakes are shallow plains of mirror-water: nothing is deeper than about 9 blocks, and where a slow noise is high the floor
+        # rises into low islands of sand a few blocks over the water (offset 0.0078 per block).
+        v = {'type': 'minecraft:max', 'argument1': v, 'argument2': LAKE_FLOOR}
+        bump = {'type': 'minecraft:mul', 'argument1': ISLAND_HEIGHT, 'argument2': {'type': 'minecraft:clamp', 'min': 0.0, 'max': 1.0, 'input': {
+            'type': 'minecraft:mul', 'argument1': 4.0, 'argument2': {'type': 'minecraft:add', 'argument1': -ISLAND_SEED,
+            'argument2': {'type': 'minecraft:noise', 'noise': 'minecraft:surface', 'xz_scale': 0.55, 'y_scale': 0.0}}}}}
+        v = {'type': 'minecraft:range_choice', 'input': v, 'min_inclusive': -2.0, 'max_exclusive': -0.5, 'when_in_range': {'type': 'minecraft:add', 'argument1': v, 'argument2': bump},
+             'when_out_of_range': v}
+        # Ranges rise 1.8x over the land above +15 blocks (continuous at that line), so the Glass Cliffs stand tall while the heath stays low.
+        v = {'type': 'minecraft:add', 'argument1': v, 'argument2': {'type': 'minecraft:mul', 'argument1': RANGE_BOOST, 'argument2': {
+            'type': 'minecraft:max', 'argument1': {'type': 'minecraft:add', 'argument1': v, 'argument2': 0.38}, 'argument2': 0.0}}}
+    if name == 'jaggedness':
+        v = {'type': 'minecraft:mul', 'argument1': 0.3, 'argument2': v}
+    if name == 'factor':
+        v = {'type': 'minecraft:mul', 'argument1': 1.3, 'argument2': v}
+    put(W / 'density_function/limiar' / (name + '.json'), v)
+
+# ---------------------------------------------------------------- surface rules
+INF = 1.7976931348623157e308
+
+
+def B(n, **p):
+    return {'type': 'minecraft:block', 'result_state': state(n, **p)}
+
+
+def seq(*r):
+    return {'type': 'minecraft:sequence', 'sequence': list(r)}
+
+
+def cond(c, then):
+    return {'type': 'minecraft:condition', 'if_true': c, 'then_run': then}
+
+
+def biome(*ids):
+    return {'type': 'minecraft:biome', 'biome_is': ['noctis:' + i for i in ids]}
+
+
+def sdepth(offset=0, add=False, rng=0, surface='floor'):
+    return {'type': 'minecraft:stone_depth', 'add_surface_depth': add, 'offset': offset, 'secondary_depth_range': rng, 'surface_type': surface}
+
+
+def water(offset=-1, mult=0, add=False):
+    return {'type': 'minecraft:water', 'add_stone_depth': add, 'offset': offset, 'surface_depth_multiplier': mult}
+
+
+def yabove(y, mult=0, add=False):
+    return {'type': 'minecraft:y_above', 'add_stone_depth': add, 'anchor': {'absolute': y}, 'surface_depth_multiplier': mult}
+
+
+def noise(n, lo, hi=INF):
+    return {'type': 'minecraft:noise_threshold', 'max_threshold': hi, 'min_threshold': lo, 'noise': 'minecraft:' + n}
+
+
+def NOT(c):
+    return {'type': 'minecraft:not', 'invert': c}
+
+
+def AND(*cs_then):
+    *cs, then = cs_then
+    for c in reversed(cs):
+        then = cond(c, then)
+    return then
+
+
+STEEP = {'type': 'minecraft:steep'}
+FLOOR = sdepth()
+UNDER = sdepth(add=True)
+CEIL = sdepth(surface='ceiling')
+DRY = water()
+
+
+def pools(lo, hi, threshold, fluid):
+    """Swamp-style pools: the floor block between lo and hi becomes the fluid where surface_swamp > threshold."""
+    return AND(yabove(lo), NOT(yabove(hi)), noise('surface_swamp', threshold), fluid)
+
+
+WATER = B('water', level=0)
+# Each surface biome: a dry top, what lies under it, and what lies on the bed of a lake. Rock shows on steep slopes.
+SODS = ('twilight_sod', 'silver_turf', 'heather_turf', 'silverwood_duff', 'gloam_peat')
+SURFACE_BIOMES = ('pale_heath', 'shrine_downs', 'silverwood', 'gloam_marsh', 'wraith_moors', 'glass_cliffs', 'spirit_fen', 'mirror_shallows')
+# One ground cover per landscape, so a screenshot tells the biomes apart before any feature shows: silver turf on the open heath, twilight sod on
+# the downs (with worn gravel paths and plazas of polished stone), dark duff under the silverwood, black peat in the marsh, heather on the moors,
+# bare banded stone on the cliffs, loam and sod round the fen pools, sand and gravel in the shallows.
+surface = [
+    cond(biome('pale_heath'), seq(
+        cond(FLOOR, seq(
+            cond(STEEP, B('gloamstone')),
+            cond(DRY, seq(
+                cond(noise('surface', 0.6), B('pale_gravel')),
+                B('silver_turf'))),
+            cond(noise('surface', 0.4), B('pale_gravel')),
+            B('mirror_sand'))),
+        cond(UNDER, B('gloam_loam')))),
+    cond(biome('shrine_downs'), seq(
+        cond(FLOOR, seq(
+            cond(STEEP, B('gloamstone')),
+            cond(DRY, seq(
+                cond(noise('surface', -1.0, -0.8), B('pale_gravel')),   # worn paths of gravel between the shrines
+                cond(noise('surface_secondary', 0.62), B('polished_gloamstone')),   # old paving
+                B('twilight_sod'))),
+            B('mirror_sand'))),
+        cond(UNDER, B('gloam_loam')))),
+    cond(biome('silverwood'), seq(
+        cond(FLOOR, seq(
+            cond(STEEP, B('gloamstone')),
+            cond(DRY, seq(
+                cond(noise('surface', 0.62), B('twilight_sod')),   # clearings
+                B('silverwood_duff'))),
+            B('gloam_loam'))),
+        cond(UNDER, B('gloam_loam')))),
+    cond(biome('gloam_marsh'), seq(
+        cond(FLOOR, seq(
+            pools(60, 63, 0.0, WATER),
+            cond(DRY, seq(
+                cond(noise('surface', 0.6), B('gloam_loam')),
+                B('gloam_peat'))),
+            B('gloam_peat'))),
+        cond(UNDER, B('gloam_peat')))),
+    cond(biome('wraith_moors'), seq(
+        cond(FLOOR, seq(
+            cond(STEEP, B('gloamstone')),
+            cond(DRY, seq(
+                cond(noise('surface', 0.72), B('gloamstone')),
+                cond(noise('surface', -1.0, -0.6), B('pale_gravel')),
+                B('heather_turf'))),
+            B('pale_gravel'))),
+        cond(UNDER, seq(cond(noise('surface', 0.5), B('gloamstone')), B('gloam_loam'))))),
+    cond(biome('glass_cliffs'), seq(
+        cond(FLOOR, seq(
+            cond(STEEP, B('polished_gloamstone')),
+            cond(DRY, seq(
+                cond(noise('surface', 0.45), B('mirror_sand')),
+                cond(noise('surface', -0.2, 0.3), B('pale_gravel')),
+                cond(noise('surface_secondary', 0.1), B('silver_turf')),
+                B('polished_gloamstone'))),
+            B('mirror_sand'))),
+        cond(UNDER, B('polished_gloamstone')))),
+    cond(biome('spirit_fen'), seq(
+        cond(FLOOR, seq(
+            pools(60, 63, -0.25, WATER),
+            cond(DRY, seq(
+                cond(noise('surface', 0.3), B('twilight_sod')),
+                B('gloam_loam'))),
+            B('gloam_loam'))),
+        cond(UNDER, B('gloam_loam')))),
+    cond(biome('mirror_shallows'), seq(
+        cond(FLOOR, seq(
+            cond(DRY, seq(cond(noise('surface', 0.5), B('pale_gravel')), B('mirror_sand'))),
+            cond(noise('surface', 0.5), B('pale_gravel')),
+            B('mirror_sand'))),
+        cond(UNDER, B('mirror_sand')))),
+]
+# The mass of the Glass Cliffs is banded in gloamstone and polished gloamstone above y 74, so the cliffs read as strata.
+bands, y, i = [], 200, 0
+while y > 74:
+    h = [2, 1, 3, 1, 2, 4, 1][i % 7]
+    y -= h
+    bands.append(cond(yabove(y), B(['polished_gloamstone', 'polished_gloamstone', 'gloamstone', 'polished_gloamstone', 'cobbled_gloamstone', 'polished_gloamstone'][i % 6])))
+    i += 1
+strata = cond(biome('glass_cliffs'), cond(yabove(74), seq(*bands)))
+underground = [
+    cond(biome('gloam_caverns'), seq(
+        cond(FLOOR, seq(
+            cond(noise('surface', 0.5), B('pale_gravel')),
+            cond(noise('surface', -0.4, 0.1), B('gloam_loam')),
+            B('gloamstone'))),
+        cond(CEIL, B('gloamstone')))),
+]
+surface_rule = seq(
+    cond({'type': 'minecraft:vertical_gradient', 'false_at_and_above': {'above_bottom': 5}, 'random_name': 'minecraft:bedrock_floor',
+          'true_at_and_below': {'above_bottom': 0}}, B('bedrock')),
+    cond({'type': 'minecraft:above_preliminary_surface'}, seq(*surface)),
+    *underground,
+    strata,
+)
+
+ns = V.json('worldgen/noise_settings/overworld.json')
+ns = json.loads(OW.sub(L, json.dumps(ns)))
+ns['default_block'] = state('gloamstone')
+ns['default_fluid'] = state('water', level=0)
+ns['sea_level'] = 63
+ns['aquifers_enabled'] = True
+ns['ore_veins_enabled'] = False      # vanilla veins are raw ore, tuff and granite
+ns['surface_rule'] = surface_rule
+ns['noise_router']['temperature']['xz_scale'] = TEMPERATURE_SCALE
+put(W / 'noise_settings/limiar.json', ns)
+
+# ---------------------------------------------------------------- block tags
+GROUND = [*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'cobbled_gloamstone', 'polished_gloamstone', 'gloamstone_bricks',
+          'spirit_quartz_ore', 'mirror_silver_ore', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
+          'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore']
+CARVE = '#noctis:limiar_carver_replaceables'
+put(D / 'tags/block/limiar_carver_replaceables.json', {'replace': False, 'values': [mc(x) for x in GROUND]})
+put(D / 'tags/block/limiar_ground.json', {'replace': False, 'values': [{'id': 'noctis:' + x, 'required': False} for x in (*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'polished_gloamstone')]})
+ORE_HOST = '#noctis:limiar_ore_replaceables'
+put(D / 'tags/block/limiar_ore_replaceables.json', {'replace': False, 'values': ['noctis:gloamstone']})
+
+# ---------------------------------------------------------------- carvers
+DEBUG = V.json('worldgen/configured_carver/cave.json')['config']['debug_settings']
+
+
+def U(lo, hi, t='minecraft:uniform'):
+    return {'type': t, 'min_inclusive': lo, 'max_exclusive': hi}
+
+
+def cave(prob, ylo, yhi, hr, vr, ys, floor=(-1.0, -0.4)):
+    return {'type': 'minecraft:cave', 'config': {
+        'debug_settings': DEBUG, 'floor_level': U(*floor), 'horizontal_radius_multiplier': U(*hr), 'lava_level': {'above_bottom': 8},
+        'probability': prob, 'replaceable': CARVE, 'vertical_radius_multiplier': U(*vr),
+        'y': {'type': 'minecraft:uniform', 'min_inclusive': ylo, 'max_inclusive': yhi}, 'yScale': U(*ys)}}
+
+
+def canyon(prob, ylo, yhi, yscale, thick, hfac):
+    c = V.json('worldgen/configured_carver/canyon.json')
+    cfg = c['config']
+    cfg['probability'] = prob
+    cfg['replaceable'] = CARVE
+    cfg['y'] = {'type': 'minecraft:uniform', 'min_inclusive': ylo, 'max_inclusive': yhi}
+    cfg['yScale'] = yscale
+    cfg['shape']['thickness'] = {'type': 'minecraft:trapezoid', 'min': 0.0, 'max': thick, 'plateau': 3.0}
+    cfg['shape']['horizontal_radius_factor'] = U(*hfac)
+    return c
+
+
+# Quiet caves: fewer and rounder than the Overworld's, a few deep halls, one rare ravine.
+CARVERS = {
+    'cave': cave(0.1, {'above_bottom': 8}, {'absolute': 90}, (1.0, 2.0), (0.8, 1.4), (0.5, 1.1)),
+    'hall': cave(0.03, {'absolute': -40}, {'absolute': 20}, (3.0, 5.0), (1.8, 2.6), (0.7, 1.1), (-0.9, -0.4)),
+    'ravine': canyon(0.008, {'absolute': 10}, {'absolute': 70}, 3.0, 6.0, (0.8, 1.2)),
+}
+for k, v in CARVERS.items():
+    put(W / 'configured_carver/limiar' / (k + '.json'), v)
+SURF_CARVERS = [L + 'cave', L + 'ravine']
+DEEP_CARVERS = [L + 'cave', L + 'hall', L + 'ravine']
+
+# ---------------------------------------------------------------- features
+AIR = {'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:air'}
+
+
+def SP(n, **p):
+    return {'type': 'minecraft:simple_state_provider', 'state': state(n, **p)}
+
+
+def WP(*entries):
+    return {'type': 'minecraft:weighted_state_provider', 'entries': [{'data': s, 'weight': w} for s, w in entries]}
+
+
+def UI(lo, hi, t='minecraft:uniform'):
+    return {'type': t, 'min_inclusive': lo, 'max_inclusive': hi}
+
+
+def blocks(*names, offset=None):
+    p = {'type': 'minecraft:matching_blocks', 'blocks': [mc(n) for n in names]}
+    if offset:
+        p['offset'] = offset
+    return p
+
+
+def all_of(*ps):
+    return {'type': 'minecraft:all_of', 'predicates': list(ps)}
+
+
+def column(layers, direction='up', allowed=AIR, tip=False):
+    return {'type': 'minecraft:block_column', 'config': {'allowed_placement': allowed, 'direction': direction,
+            'layers': [{'height': h, 'provider': p} for h, p in layers], 'prioritize_tip': tip}}
+
+
+def simple(provider):
+    return {'type': 'minecraft:simple_block', 'config': {'to_place': provider}}
+
+
+def blob(st, *on):
+    return {'type': 'minecraft:block_blob', 'config': {'can_place_on': blocks(*on), 'state': st}}
+
+
+def lake(fluid, barrier):
+    return {'type': 'minecraft:lake', 'config': {'barrier': barrier, 'fluid': fluid}}
+
+
+def disk(provider, radius, half, *targets):
+    return {'type': 'minecraft:disk', 'config': {'half_height': half, 'radius': UI(*radius), 'state_provider': provider, 'target': blocks(*targets)}}
+
+
+count = lambda n: {'type': 'minecraft:count', 'count': n}
+rarity = lambda n: {'type': 'minecraft:rarity_filter', 'chance': n}
+SQUARE = {'type': 'minecraft:in_square'}
+BIOME = {'type': 'minecraft:biome'}
+hmap = lambda t: {'type': 'minecraft:heightmap', 'heightmap': t}
+filt = lambda p: {'type': 'minecraft:block_predicate_filter', 'predicate': p}
+DRY_LAND = {'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': 0}
+
+
+def offset(xz, y=0):
+    trap = lambda r: {'type': 'minecraft:trapezoid', 'min': -r, 'max': r, 'plateau': 0} if r else 0
+    return {'type': 'minecraft:random_offset', 'xz_spread': trap(xz), 'y_spread': y}
+
+
+def hrange(lo, hi):
+    return {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform', 'min_inclusive': lo, 'max_inclusive': hi}}
+
+
+def trapezoid(lo, hi):
+    return {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': lo, 'max_inclusive': hi}}
+
+
+def scan(direction, target, steps=12):
+    return {'type': 'minecraft:environment_scan', 'allowed_search_condition': AIR, 'direction_of_search': direction, 'max_steps': steps, 'target_condition': target}
+
+
+CAVE_Y = hrange({'above_bottom': 0}, {'absolute': 72})
+ON_FLOOR = [SQUARE, CAVE_Y, scan('down', {'type': 'minecraft:solid'}), offset(0, 1), BIOME]
+ON_CEIL = [SQUARE, CAVE_Y, scan('up', {'type': 'minecraft:has_sturdy_face', 'direction': 'down'}), offset(0, -1), BIOME]
+UNDERGROUND = [{'type': 'minecraft:environment_scan', 'direction_of_search': 'down', 'max_steps': 32,
+                'target_condition': all_of({'type': 'minecraft:not', 'predicate': AIR}, {'type': 'minecraft:inside_world_bounds', 'offset': [0, -5, 0]})},
+               {'type': 'minecraft:surface_relative_threshold_filter', 'heightmap': 'OCEAN_FLOOR_WG', 'max_inclusive': -5}, BIOME]
+SODS = ('twilight_sod', 'silver_turf', 'heather_turf', 'silverwood_duff', 'gloam_peat')
+SOFT = SODS + ('gloam_loam',)
+SOLID_BELOW = {'type': 'minecraft:solid', 'offset': [0, -1, 0]}
+
+
+def cluster(n, spread, base_rarity=None, heightmap='MOTION_BLOCKING_NO_LEAVES', extra=None):
+    """Patch placement: pick a spot, then scatter n tries around it, each snapped to the surface."""
+    p = ([rarity(base_rarity)] if base_rarity else []) + [SQUARE, hmap(heightmap), BIOME, count(n), offset(spread), hmap(heightmap)]
+    return p + [filt(extra or AIR)]
+
+
+def probe(n, *ground):
+    """The plant can stand here (would survive) and, if ground is given, on one of those blocks."""
+    ps = [AIR, {'type': 'minecraft:would_survive', 'state': state(n)}]
+    if ground:
+        ps.append(blocks(*ground, offset=[0, -1, 0]))
+    return all_of(*ps)
+
+
+CF, PF = {}, {}
+configured_ref = {}
+
+
+def feature(name, configured, placement):
+    if configured is not None:
+        CF[name] = configured
+    # Surface features keep clear of chunks a structure touches (noctis:outside_structure): no tree grows through a shrine.
+    if any(isinstance(m, dict) and m.get('type') == 'minecraft:heightmap' for m in placement):
+        placement = [{'type': 'noctis:outside_structure'}] + list(placement)
+    PF[name] = {'feature': (L + name) if configured is not None else configured_ref[name], 'placement': placement}
+
+
+def use(name, cf, placement):
+    assert cf.startswith(L), cf
+    configured_ref[name] = cf
+    feature(name, None, placement)
+
+
+def flora(*weighted):
+    return simple(WP(*[(state(n), w) for n, w in weighted]))
+
+
+def ground_cluster(plant, n, spread, base_rarity, *ground, heightmap='MOTION_BLOCKING_NO_LEAVES'):
+    return cluster(n, spread, base_rarity, heightmap, probe(plant, *ground))
+
+
+# --- Trees. Ghostwood grows from its sapling (br.noctis.Limiar.TREE) and in the wild. Nothing turns the ground into dirt.
+def LEAF(n):
+    return state(n, distance=7, persistent=False, waterlogged=False)
+
+
+KEEP_GROUND = {'type': 'minecraft:rule_based_state_provider', 'rules': []}
+SIZE = {'type': 'minecraft:two_layers_feature_size', 'limit': 1, 'lower_size': 0, 'upper_size': 1}
+
+
+def tree(trunk, foliage, size=SIZE, decorators=()):
+    return {'type': 'minecraft:tree', 'config': {
+        'below_trunk_provider': KEEP_GROUND, 'decorators': list(decorators), 'foliage_placer': foliage,
+        'foliage_provider': {'type': 'minecraft:simple_state_provider', 'state': LEAF('ghostwood_leaves')}, 'ignore_vines': True,
+        'minimum_size': size, 'trunk_placer': trunk,
+        'trunk_provider': {'type': 'minecraft:simple_state_provider', 'state': state('ghostwood_log', axis='y')}}}
+
+
+def trunk(kind, base, a, b, **extra):
+    return {'type': 'minecraft:' + kind, 'base_height': base, 'height_rand_a': a, 'height_rand_b': b, **extra}
+
+
+def trees_at(n, base_rarity=None, ground=SOFT):
+    below = blocks(*ground, offset=[0, -1, 0])
+    return ([rarity(base_rarity)] if base_rarity else []) + [count(n), SQUARE, DRY_LAND, hmap('OCEAN_FLOOR'), BIOME, filt(all_of(AIR, below))]
+
+
+# the tree a sapling grows (and the common tree of the Pale Heath): slim trunk, a round pale crown
+CF['ghostwood_tree'] = tree(trunk('straight_trunk_placer', 5, 2, 1), {'type': 'minecraft:blob_foliage_placer', 'height': 3, 'offset': 0, 'radius': 2})
+# the Silverwood: tall trunks with a layered conical crown
+CF['ghostwood_tall'] = tree(trunk('straight_trunk_placer', 8, 3, 2), {'type': 'minecraft:spruce_foliage_placer', 'offset': {'type': 'minecraft:uniform', 'min_inclusive': 0, 'max_inclusive': 1},
+                                                                    'radius': {'type': 'minecraft:uniform', 'min_inclusive': 2, 'max_inclusive': 3},
+                                                                    'trunk_height': {'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 2}},
+                            size={'type': 'minecraft:two_layers_feature_size', 'limit': 2, 'lower_size': 0, 'upper_size': 2})
+# the marsh: willows, a bent trunk and a drooping crown
+CF['ghostwood_willow'] = tree(trunk('cherry_trunk_placer', 6, 1, 0, branch_count={'type': 'minecraft:weighted_list', 'distribution': [{'data': 2, 'weight': 2}, {'data': 3, 'weight': 1}]},
+                                    branch_end_offset_from_top={'type': 'minecraft:uniform', 'min_inclusive': -1, 'max_inclusive': 0},
+                                    branch_horizontal_length={'type': 'minecraft:uniform', 'min_inclusive': 2, 'max_inclusive': 3},
+                                    branch_start_offset_from_top={'min_inclusive': -4, 'max_inclusive': -3}),
+                              {'type': 'minecraft:cherry_foliage_placer', 'corner_hole_chance': 0.25, 'hanging_leaves_chance': 0.75, 'hanging_leaves_extension_chance': 0.7,
+                               'height': 4, 'offset': 0, 'radius': 3, 'wide_bottom_layer_hole_chance': 0.2})
+# the moors: a leaning bare snag with three tufts of leaves
+CF['ghostwood_snag'] = tree(trunk('bending_trunk_placer', 4, 2, 0, bend_length={'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 3}, min_height_for_leaves=3),
+                            {'type': 'minecraft:random_spread_foliage_placer', 'foliage_height': 2, 'leaf_placement_attempts': 5, 'offset': 0, 'radius': 2})
+use('heath_trees', L + 'ghostwood_tree', trees_at(1, 5))
+use('silverwood_trees', L + 'ghostwood_tall', trees_at(UI(5, 8)))
+use('silverwood_young', L + 'ghostwood_tree', trees_at(UI(1, 3)))
+use('marsh_willows', L + 'ghostwood_willow', trees_at(UI(1, 2), None, SOFT))
+use('fen_willows', L + 'ghostwood_willow', trees_at(1, 2, SOFT))
+use('moor_snags', L + 'ghostwood_snag', trees_at(1, 2, (*SOFT, 'pale_gravel')))
+use('downs_trees', L + 'ghostwood_tree', trees_at(1, 12))
+
+# --- Plants and ground cover
+feature('heath_flora', flora(('silverbloom', 3), ('wisp_reed', 1)), ground_cluster('silverbloom', 12, 6, 2, *SOFT))
+feature('downs_flora', flora(('silverbloom', 3), ('mist_moss', 2)), ground_cluster('silverbloom', 14, 6, None, 'twilight_sod', 'silver_turf'))
+feature('wood_flora', flora(('silverbloom', 2), ('glow_caps', 2), ('mist_moss', 3)), ground_cluster('silverbloom', 16, 5, None, *SOFT))
+feature('marsh_flora', flora(('wisp_reed', 4), ('mist_moss', 3), ('silverbloom', 1)), ground_cluster('wisp_reed', 18, 5, None, *SOFT))
+feature('moor_flora', flora(('mist_moss', 2), ('silverbloom', 1)), ground_cluster('silverbloom', 8, 6, 2, *SOFT))
+feature('fen_flora', flora(('spirit_lantern', 2), ('wisp_reed', 3), ('glow_caps', 2), ('mist_moss', 2)), ground_cluster('wisp_reed', 18, 5, None, *SOFT))
+feature('shore_reeds', flora(('wisp_reed', 1),), ground_cluster('wisp_reed', 12, 4, 2, 'mirror_sand', 'gloam_loam', 'pale_gravel'))
+feature('cliff_flora', flora(('silverbloom', 1),), ground_cluster('silverbloom', 6, 5, 3, 'silver_turf', 'pale_gravel', 'mirror_sand'))
+# luminous plants: one lantern and one cap in the biomes that need to read at night
+feature('lantern_flowers', flora(('spirit_lantern', 1),), ground_cluster('spirit_lantern', 6, 4, 3, *SOFT))
+feature('glow_cap_rings', flora(('glow_caps', 1),), ground_cluster('glow_caps', 8, 3, 3, *SOFT))
+# sapling cover under the trees, so the forest renews itself in the player's eyes
+feature('saplings', flora(('ghostwood_sapling', 1),), ground_cluster('ghostwood_sapling', 3, 6, 4, *SOFT))
+
+# --- Mirror pools: still water with a rim of mirror sand, like a mirror laid on the ground
+feature('mirror_pools', lake(SP('water', level=0), SP('mirror_sand')), [rarity(5), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
+feature('marsh_pools', lake(SP('water', level=0), SP('gloam_loam')), [rarity(2), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
+feature('deep_pools', lake(SP('water', level=0), SP('gloamstone')), [rarity(4), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
+# gravel and loam patches in the shallows and on the shore
+feature('shore_gravel', disk(SP('pale_gravel'), (2, 5), 1, 'mirror_sand', *SOFT), [rarity(2), SQUARE, hmap('OCEAN_FLOOR_WG'), BIOME])
+feature('shore_loam', disk(SP('gloam_loam'), (2, 4), 1, 'mirror_sand', 'pale_gravel'), [rarity(3), SQUARE, hmap('OCEAN_FLOOR_WG'), BIOME])
+
+# --- Standing things: the stones and lights of an old, abandoned liturgy
+feature('standing_stones', column([(UI(2, 4), SP('cobbled_gloamstone')), (1, SP('polished_gloamstone'))]),
+        [rarity(7), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, count(UI(1, 3)), offset(4), hmap('WORLD_SURFACE_WG'), filt(all_of(AIR, blocks(*SOFT, 'pale_gravel', offset=[0, -1, 0])))])
+feature('lamp_posts', column([(UI(2, 3), SP('polished_gloamstone')), (1, SP('spirit_lamp'))]),
+        [rarity(22), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, filt(all_of(AIR, blocks(*SOFT, 'pale_gravel', offset=[0, -1, 0])))])
+feature('mirror_monoliths', simple(WP(*[(state('mirror_monolith', facing=f), 1) for f in ('north', 'east', 'south', 'west')])),
+        [rarity(11), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, filt(all_of(AIR, blocks(*SOFT, 'pale_gravel', 'mirror_sand', offset=[0, -1, 0])))])
+feature('gloam_boulders', blob(state('cobbled_gloamstone'), *SOFT, 'pale_gravel', 'gloamstone'), [rarity(5), SQUARE, hmap('MOTION_BLOCKING'), BIOME])
+feature('cliff_boulders', blob(state('polished_gloamstone'), 'pale_gravel', 'gloamstone', 'mirror_sand'), [rarity(4), SQUARE, hmap('MOTION_BLOCKING'), BIOME])
+feature('glass_shards', column([(UI(1, 2), SP('mirror_glass'))]),
+        [rarity(18), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, filt(all_of(AIR, blocks('mirror_sand', 'pale_gravel', 'gloamstone', offset=[0, -1, 0])))])
+
+# --- The signature of each landscape (the plain ones above are shared; these only exist where they are named)
+SOFTISH = (*SOFT, 'pale_gravel')
+# Pale Heath: the old stones stand close, alone and in twos
+feature('heath_stones', column([(UI(2, 4), SP('cobbled_gloamstone')), (1, SP('polished_gloamstone'))]),
+        [rarity(3), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, count(UI(1, 2)), offset(5), hmap('WORLD_SURFACE_WG'), filt(all_of(AIR, blocks(*SOFTISH, offset=[0, -1, 0])))])
+feature('heath_pools', lake(SP('water', level=0), SP('mirror_sand')), [rarity(14), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
+# Shrine Downs: gates (a Java feature, br.noctis.LimiarArch), lamp posts along the paths and dressed stones
+CF['shrine_arch'] = {'type': 'noctis:limiar_arch', 'config': {}}
+feature('shrine_arches', CF['shrine_arch'], [rarity(7), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
+feature('shrine_lamps', column([(UI(2, 3), SP('polished_gloamstone')), (1, SP('spirit_lamp'))]),
+        [rarity(9), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, filt(all_of(AIR, blocks(*SOFTISH, offset=[0, -1, 0])))])
+feature('shrine_plinths', blob(state('polished_gloamstone'), *SOFTISH), [rarity(6), SQUARE, hmap('MOTION_BLOCKING'), BIOME])
+# Wraith Moors: cairns of cobbled stone, thin and tall
+feature('moor_cairns', column([(UI(2, 3), SP('cobbled_gloamstone')), (1, SP('cobbled_gloamstone_wall')), (1, SP('cobbled_gloamstone_slab'))]),
+        [rarity(3), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, count(UI(1, 3)), offset(6), hmap('WORLD_SURFACE_WG'), filt(all_of(AIR, blocks(*SOFTISH, 'gloamstone', offset=[0, -1, 0])))])
+# Gloam Marsh: roots and fallen ghostwood
+feature('marsh_logs', simple(WP((state('ghostwood_log', axis='x'), 1), (state('ghostwood_log', axis='z'), 1), (state('stripped_ghostwood_log', axis='x'), 1))),
+        ground_cluster('wisp_reed', 5, 4, 2, 'gloam_peat', 'gloam_loam'))
+# Spirit Fen: lanterns on stalks of ghostwood fence
+feature('fen_stalks', column([(UI(2, 4), SP('ghostwood_fence')), (1, SP('spirit_lamp'))]),
+        [rarity(5), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, count(UI(1, 2)), offset(5), hmap('WORLD_SURFACE_WG'), filt(all_of(AIR, blocks(*SOFT, offset=[0, -1, 0])))])
+# Glass Cliffs: veins of mirror glass in the cliff faces
+feature('glass_veins', {'type': 'minecraft:ore', 'config': {'discard_chance_on_air_exposure': 0.0, 'size': 7, 'targets': [
+    {'state': state('mirror_glass'), 'target': {'predicate_type': 'minecraft:block_match', 'block': 'noctis:polished_gloamstone'}},
+    {'state': state('mirror_glass'), 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'noctis:limiar_ore_replaceables'}}]}},
+        [count(34), SQUARE, hrange({'absolute': 60}, {'absolute': 170}), BIOME])
+# Mirror Shallows: shards of glass and stones on the sand islands, and nothing else
+feature('shallows_glass', column([(UI(1, 3), SP('mirror_glass'))]),
+        [rarity(2), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, count(UI(1, 2)), offset(5), hmap('WORLD_SURFACE_WG'), filt(all_of(AIR, blocks('mirror_sand', 'pale_gravel', offset=[0, -1, 0])))])
+feature('shallows_stones', column([(UI(1, 2), SP('cobbled_gloamstone')), (1, SP('polished_gloamstone_slab'))]),
+        [rarity(6), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, filt(all_of(AIR, blocks('mirror_sand', 'pale_gravel', offset=[0, -1, 0])))])
+
+# --- Caves: glow caps and lanterns on the floor, moss in drifts, a few pearls of quartz in the ceiling
+feature('cave_caps', flora(('glow_caps', 1),), [count(14)] + ON_FLOOR + [filt(probe('glow_caps'))])
+feature('cave_lanterns', flora(('spirit_lantern', 1),), [count(8)] + ON_FLOOR + [filt(probe('spirit_lantern'))])
+feature('cave_moss', flora(('mist_moss', 1),), [count(22)] + ON_FLOOR + [filt(probe('mist_moss'))])
+feature('cave_reeds', flora(('wisp_reed', 1),), [count(10)] + ON_FLOOR + [filt(probe('wisp_reed'))])
+feature('cave_lamps', simple(SP('spirit_lamp')), [count(1), SQUARE, hrange({'absolute': -50}, {'absolute': 40}), scan('up', {'type': 'minecraft:has_sturdy_face', 'direction': 'down'}),
+                                                  offset(0, -1), BIOME, filt(AIR)])
+
+
+# --- Ores. Gloamstone only; the ordinary ores keep the vanilla sizes and heights.
+def ore(block, size, host=ORE_HOST, discard=0.0, **props):
+    return {'type': 'minecraft:ore', 'config': {'discard_chance_on_air_exposure': discard, 'size': size, 'targets': [
+        {'state': state(block, **props), 'target': {'predicate_type': 'minecraft:tag_match', 'tag': host[1:]}}]}}
+
+
+feature('spirit_quartz_ore', ore('spirit_quartz_ore', 7), [count(9), SQUARE, hrange({'absolute': -50}, {'absolute': 90}), BIOME])
+feature('spirit_quartz_rich', ore('spirit_quartz_ore', 9, discard=0.2), [count(3), SQUARE, trapezoid({'absolute': 20}, {'absolute': 140}), BIOME])
+feature('mirror_silver_ore', ore('mirror_silver_ore', 6), [count(7), SQUARE, trapezoid({'absolute': -40}, {'absolute': 80}), BIOME])
+feature('pale_gravel_veins', ore('pale_gravel', 33), [count(8), SQUARE, hrange({'above_bottom': 0}, {'absolute': 120}), BIOME])
+feature('loam_veins', ore('gloam_loam', 33), [count(6), SQUARE, hrange({'above_bottom': 0}, {'absolute': 100}), BIOME])
+feature('coal_ore', ore('coal_ore', 17), [count(18), SQUARE, hrange({'absolute': 0}, {'absolute': 160}), BIOME])
+feature('iron_ore', ore('iron_ore', 9), [count(10), SQUARE, trapezoid({'absolute': -24}, {'absolute': 56}), BIOME])
+feature('iron_ore_small', ore('iron_ore', 4), [count(8), SQUARE, hrange({'above_bottom': 0}, {'absolute': 72}), BIOME])
+feature('copper_ore', ore('copper_ore', 10), [count(8), SQUARE, trapezoid({'absolute': -16}, {'absolute': 112}), BIOME])
+feature('gold_ore', ore('gold_ore', 9, discard=0.5), [count(4), SQUARE, trapezoid({'absolute': -64}, {'absolute': 32}), BIOME])
+feature('redstone_ore', ore('redstone_ore', 8), [count(4), SQUARE, trapezoid({'above_bottom': -32}, {'above_bottom': 32}), BIOME])
+feature('lapis_ore', ore('lapis_ore', 7), [count(2), SQUARE, trapezoid({'absolute': -32}, {'absolute': 32}), BIOME])
+feature('diamond_ore', ore('diamond_ore', 8, discard=0.5), [count(7), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
+# the three clan minerals (Ores.MINERAL) are found here, in the rite stone of the borderland
+for _m in ('bloodstone', 'moonsteel', 'sunstone'):
+    feature(_m + '_ore', ore(_m + '_ore', 7), [count(10), SQUARE, hrange({'absolute': -54}, {'absolute': 48}), BIOME])
+
+for k, v in CF.items():
+    put(W / 'configured_feature/limiar' / (k + '.json'), v)
+for k, v in PF.items():
+    put(W / 'placed_feature/limiar' / (k + '.json'), v)
+for kind, keep in (('configured_feature', CF), ('placed_feature', PF)):
+    for p in (W / kind / 'limiar').glob('*.json'):
+        if p.stem not in keep:
+            p.unlink()
+
+g = lambda *n: [L + x for x in n]
+STEPS = [
+    [],  # 0 raw_generation
+    g('mirror_pools', 'marsh_pools', 'deep_pools'),
+    g('gloam_boulders', 'cliff_boulders', 'shore_gravel', 'shore_loam', 'shrine_plinths', 'heath_pools'),
+    [],  # 3 underground structures
+    g('standing_stones', 'lamp_posts', 'mirror_monoliths', 'glass_shards', 'heath_stones', 'shrine_arches', 'shrine_lamps', 'moor_cairns', 'fen_stalks', 'shallows_glass', 'shallows_stones'),
+    [],  # 5 strongholds
+    g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
+      'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', 'glass_veins'),
+    g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps'),
+    [],  # 8 fluid springs
+    g('heath_trees', 'silverwood_trees', 'silverwood_young', 'marsh_willows', 'fen_willows', 'moor_snags', 'downs_trees', 'saplings',
+      'heath_flora', 'downs_flora', 'wood_flora', 'marsh_flora', 'moor_flora', 'fen_flora', 'shore_reeds', 'cliff_flora', 'lantern_flowers', 'glow_cap_rings', 'marsh_logs'),
+    [],  # 10 top layer
+]
+ALL_FEATURES = [f for s in STEPS for f in s]
+assert len(ALL_FEATURES) == len(set(ALL_FEATURES)), 'feature listed in two steps'
+assert {f[len(L):] for f in ALL_FEATURES} == set(PF), set(PF) ^ {f[len(L):] for f in ALL_FEATURES}
+
+BASE = g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
+         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', 'deep_pools')
+
+# ---------------------------------------------------------------- biomes
+BIOMES = {}
+
+
+def spawners():
+    """Empty on purpose: no Overworld creature, no bat, no fish. The spirits come from biome modifiers on #noctis:is_limiar."""
+    return {c: [] for c in ('ambient', 'axolotls', 'creature', 'misc', 'monster', 'underground_water_creature', 'water_ambient', 'water_creature')}
+
+
+def particles(*ps):
+    return [{'particle': {'type': 'minecraft:' + p}, 'probability': pr} for p, pr in ps]
+
+
+SOUL_MOOD = {'additions': {'sound': 'minecraft:ambient.soul_sand_valley.additions', 'tick_chance': 0.0111}, 'loop': 'minecraft:ambient.soul_sand_valley.loop',
+             'mood': {'block_search_extent': 8, 'offset': 2.0, 'sound': 'minecraft:ambient.soul_sand_valley.mood', 'tick_delay': 6000}}
+QUIET = {'mood': {'block_search_extent': 8, 'offset': 2.0, 'sound': 'minecraft:ambient.cave', 'tick_delay': 6000}}
+MUSIC = {'default': {'max_delay': 24000, 'min_delay': 12000, 'sound': 'minecraft:music.overworld.frozen_peaks'}}
+
+
+def biome_def(id, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats, carvers=SURF_CARVERS, parts=(), sound=None, fog_end=None, fog_start=0.0, water_fog_end=None):
+    attrs = {'minecraft:visual/sky_color': sky, 'minecraft:visual/fog_color': fog, 'minecraft:visual/water_fog_color': water_fog}
+    if fog_end:
+        attrs['minecraft:visual/fog_start_distance'] = float(fog_start)
+        attrs['minecraft:visual/fog_end_distance'] = float(fog_end)
+    if water_fog_end:
+        attrs['minecraft:visual/water_fog_end_distance'] = float(water_fog_end)
+    if parts:
+        attrs['minecraft:visual/ambient_particles'] = particles(*parts)
+    attrs['minecraft:audio/ambient_sounds'] = dict(sorted((sound or QUIET).items()))
+    attrs['minecraft:audio/background_music'] = MUSIC
+    wanted = set(BASE) | set(feats)
+    assert wanted <= set(ALL_FEATURES), (id, wanted - set(ALL_FEATURES))
+    BIOMES[id] = {
+        'attributes': dict(sorted(attrs.items())),
+        'carvers': list(carvers),
+        'downfall': downfall,
+        'effects': {'foliage_color': foliage, 'grass_color': grass, 'water_color': water},
+        'features': [[f for f in step if f in wanted] for step in STEPS],
+        'has_precipitation': precip,
+        'spawn_costs': {},
+        'spawners': spawners(),
+        'temperature': temp,
+    }
+
+
+# Silver-blue haze over the heath and the downs, green-grey fog in the marsh, teal in the fen, close pale mist on the moors.
+biome_def('pale_heath', temp=0.5, downfall=0.4, precip=False, sky='#2b3070', fog='#8196c4', water='#5a82c8', water_fog='#1c2d66', grass='#74a2a4', foliage='#86b6b0',
+          feats=g('heath_pools', 'gloam_boulders', 'heath_trees', 'heath_flora', 'lantern_flowers', 'saplings', 'mirror_monoliths', 'heath_stones'),
+          parts=(('white_ash', 0.01), ('firefly', 0.002)), fog_start=48, fog_end=240, sound=QUIET)
+biome_def('shrine_downs', temp=0.45, downfall=0.35, precip=False, sky='#362f7c', fog='#8a84c6', water='#5a76c8', water_fog='#222e72', grass='#7aa6b4', foliage='#8fb4c0',
+          feats=g('gloam_boulders', 'shrine_plinths', 'standing_stones', 'shrine_lamps', 'shrine_arches', 'mirror_monoliths', 'downs_trees', 'downs_flora', 'lantern_flowers', 'shore_gravel'),
+          parts=(('white_ash', 0.006), ('end_rod', 0.0008)), fog_start=44, fog_end=230, sound=QUIET)
+biome_def('silverwood', temp=0.5, downfall=0.7, precip=True, sky='#243a68', fog='#436e80', water='#3a7896', water_fog='#12384a', grass='#68a090', foliage='#78b2a6',
+          feats=g('silverwood_trees', 'silverwood_young', 'wood_flora', 'glow_cap_rings', 'saplings', 'gloam_boulders'),
+          parts=(('firefly', 0.006), ('white_ash', 0.006)), fog_start=22, fog_end=140, sound=SOUL_MOOD)
+biome_def('gloam_marsh', temp=0.6, downfall=0.9, precip=True, sky='#272d5e', fog='#4c6676', water='#2f5a64', water_fog='#10282f', grass='#5d8a8a', foliage='#6aa09a',
+          feats=g('marsh_pools', 'shore_loam', 'marsh_willows', 'marsh_flora', 'marsh_logs', 'glow_cap_rings', 'standing_stones'),
+          parts=(('firefly', 0.008), ('white_ash', 0.008)), fog_start=12, fog_end=104, water_fog_end=26, sound=SOUL_MOOD)
+biome_def('wraith_moors', temp=0.3, downfall=0.5, precip=True, sky='#2d2f58', fog='#7a6c9c', water='#6a6aa0', water_fog='#252058', grass='#7f9a9e', foliage='#8aa8a8',
+          feats=g('gloam_boulders', 'moor_snags', 'moor_flora', 'moor_cairns', 'shore_gravel'),
+          parts=(('white_ash', 0.014), ('soul', 0.0008)), fog_start=44, fog_end=210, sound=SOUL_MOOD)
+biome_def('glass_cliffs', temp=0.4, downfall=0.3, precip=False, sky='#2e3c7c', fog='#8fb2e2', water='#4f80d2', water_fog='#1f3a82', grass='#80a8b0', foliage='#90b6b8',
+          feats=g('cliff_boulders', 'glass_shards', 'glass_veins', 'cliff_flora', 'mirror_monoliths', 'shore_gravel'),
+          parts=(('white_ash', 0.008), ('end_rod', 0.001)), fog_start=64, fog_end=280, sound=QUIET)
+biome_def('spirit_fen', temp=0.65, downfall=0.95, precip=True, sky='#203b5e', fog='#3a747e', water='#2f8c8e', water_fog='#0d3b41', grass='#4f9a90', foliage='#5eb0a2',
+          feats=g('marsh_pools', 'shore_loam', 'fen_willows', 'fen_flora', 'fen_stalks', 'lantern_flowers', 'glow_cap_rings'),
+          parts=(('glow', 0.004), ('soul', 0.0015), ('firefly', 0.006)), fog_start=8, fog_end=92, water_fog_end=22, sound=SOUL_MOOD)
+biome_def('mirror_shallows', temp=0.5, downfall=0.5, precip=False, sky='#2d3578', fog='#7a86d6', water='#9aa6f2', water_fog='#4a58b0', grass='#78a0ae', foliage='#88b0b8',
+          feats=g('shore_gravel', 'shore_reeds', 'shallows_glass', 'shallows_stones', 'mirror_monoliths'),
+          parts=(('white_ash', 0.008),), fog_start=56, fog_end=250, water_fog_end=60, sound=QUIET)
+biome_def('gloam_caverns', temp=0.5, downfall=0.5, precip=False, sky='#2b3070', fog='#3a4078', water='#3d5a9a', water_fog='#14224e', grass='#5e8890', foliage='#6a9a9c',
+          feats=g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps', 'deep_pools'), carvers=DEEP_CARVERS, sound=QUIET)
+for k, b in BIOMES.items():
+    put(W / 'biome' / (k + '.json'), b)
+
+# ---------------------------------------------------------------- multi_noise table
+# Climate axes as in tools/gehena_world.py (same boxes). Lakes and seas (continentalness < -0.19) are the Mirror Shallows; the
+# climate of a point picks the land: cold dry uplands are moors, wet flats marsh and fen, wet cool lowland forest, open mid country
+# heath and downs, and every range of mountains becomes the Glass Cliffs.
+T = [(-1.0, -0.48), (-0.48, -0.22), (-0.22, -0.02), (-0.02, 0.17), (0.17, 1.0)]
+H = [(-1.0, -0.09), (-0.09, 0.11), (0.11, 1.0)]
+C = [(-1.2, -0.455), (-0.455, -0.19), (-0.19, 0.03), (0.03, 0.55), (0.55, 1.2)]
+E = [(-1.0, -0.2), (-0.2, 0.45), (0.45, 1.0)]
+Wr = [(-1.0, -0.05), (-0.05, 0.05), (0.05, 1.0)]
+
+LAND = [['wraith_moors', 'wraith_moors', 'silverwood'],
+        ['wraith_moors', 'pale_heath', 'silverwood'],
+        ['pale_heath', 'shrine_downs', 'silverwood'],
+        ['shrine_downs', 'shrine_downs', 'silverwood'],
+        ['shrine_downs', 'pale_heath', 'spirit_fen']]
+VALLEY = ['gloam_marsh', 'gloam_marsh', 'gloam_marsh', 'spirit_fen', 'spirit_fen']
+
+
+def surface_biome(t, h, c, e, w):
+    """Relief follows erosion, so the biomes differ in shape as well as in ground: flat country (high erosion) is the open Pale Heath and the
+    drowned marshes, rolling country the Shrine Downs and the forest, rugged country the Wraith Moors, and ranges the Glass Cliffs."""
+    if c <= 1:
+        return 'mirror_shallows'
+    if w == 1 and c <= 3:                      # river valleys
+        return VALLEY[t]
+    if e == 0 and (c >= 4 or (c == 3 and t <= 1)):   # mountain ranges
+        return 'glass_cliffs'
+    if e == 2:                                  # flat country
+        if h >= 1 and t >= 3:
+            return 'spirit_fen'
+        if h >= 1 and t >= 1:
+            return 'gloam_marsh'
+        return 'pale_heath'
+    if e == 1:                                  # rolling country
+        if h == 2:
+            return 'silverwood' if t >= 2 else 'gloam_marsh' if t == 1 else 'wraith_moors'
+        if h == 1:
+            return 'pale_heath' if t <= 2 else 'shrine_downs'
+        return 'shrine_downs' if t in (2, 3) else 'pale_heath'
+    # rugged country
+    if h == 2 and t >= 3:
+        return 'silverwood'
+    if t >= 3 and h == 0:
+        return 'shrine_downs'
+    return 'wraith_moors'
+
+
+def merge(cells, axes):
+    cells = [(b, list(r)) for b, r in cells]
+    changed = True
+    while changed:
+        changed = False
+        for ax in range(axes):
+            groups = {}
+            for b, r in cells:
+                key = (b, tuple(tuple(x) for i, x in enumerate(r) if i != ax))
+                groups.setdefault(key, []).append(r)
+            out = []
+            for (b, _), rs in groups.items():
+                rs.sort(key=lambda r: r[ax][0])
+                cur = rs[0]
+                for r in rs[1:]:
+                    if abs(r[ax][0] - cur[ax][1]) < 1e-9:
+                        cur = cur[:ax] + [(cur[ax][0], r[ax][1])] + cur[ax + 1:]
+                        changed = True
+                    else:
+                        out.append((b, cur))
+                        cur = r
+                out.append((b, cur))
+            cells = out
+    return cells
+
+
+surface_cells = merge([(surface_biome(t, h, c, e, w), [T[t], H[h], C[c], E[e], Wr[w]])
+                       for t, h, c, e, w in itertools.product(range(5), range(3), range(5), range(3), range(3))], 5)
+
+
+def P(r):
+    return r[0] if r[0] == r[1] else [r[0], r[1]]
+
+
+ORDER = list(BIOMES)
+table = []
+for b, (t, h, c, e, w) in sorted(surface_cells, key=lambda x: (ORDER.index(x[0]), x[1])):
+    table.append({'biome': 'noctis:' + b, 'parameters': {'temperature': P(t), 'humidity': P(h), 'continentalness': P(c), 'erosion': P(e),
+                  'weirdness': P(w), 'depth': 0.0, 'offset': 0.0}})
+table.append({'biome': 'noctis:gloam_caverns', 'parameters': {'temperature': [-1.0, 1.0], 'humidity': [-1.0, 1.0], 'continentalness': [-1.2, 1.2],
+              'erosion': [-1.0, 1.0], 'weirdness': [-1.0, 1.0], 'depth': [0.2, 1.1], 'offset': 0.0}})
+assert {e['biome'][7:] for e in table} == set(BIOMES), set(BIOMES) - {e['biome'][7:] for e in table}
+
+dim = read(D / 'dimension/limiar.json')
+dim['type'] = 'noctis:evershade'
+dim['generator'] = {'type': 'minecraft:noise', 'settings': 'noctis:limiar', 'biome_source': {'type': 'minecraft:multi_noise', 'biomes': table}}
+put(D / 'dimension/limiar.json', dim)
+flat = ROOT / 'src/gametest/resources/data/minecraft/worldgen/world_preset/flat.json'
+v = read(flat)
+v['dimensions']['noctis:limiar'] = dim
+put(flat, v)
+
+# The sky of the dimension type (permanent blue-violet dusk). tools/twilight.py still writes an older, crimson version of this file on a full run;
+# this script runs after it, so the Limiar's values are pinned here. The sun sits far below the horizon (the vanilla sun is a white square in the
+# sky otherwise; SkyClient draws the pale moon), the sunset wash is faint so that it does not tint every biome the same lavender.
+sky = read(D / 'dimension_type/evershade.json')
+sky['attributes'].update({
+    'minecraft:visual/ambient_light_color': '#2c3360', 'minecraft:visual/cloud_color': '#a07a8ccf', 'minecraft:visual/cloud_height': 171.0,
+    'minecraft:visual/fog_color': '#5762a8', 'minecraft:visual/sky_color': '#232a68', 'minecraft:visual/sun_angle': 160.0,
+    'minecraft:visual/moon_angle': 180.0, 'minecraft:visual/star_angle': 42.0, 'minecraft:visual/star_brightness': 0.9,
+    'minecraft:visual/sunrise_sunset_color': '#2a8a78d0', 'minecraft:visual/sky_light_color': '#a9b8f2', 'minecraft:visual/sky_light_factor': 0.62})
+put(D / 'dimension_type/evershade.json', sky)
+
+# ---------------------------------------------------------------- retire the six biomes the Limiar had before (tools/world2.py rewrites them
+# on every full run; this script runs after it, so they never survive into the build)
+RETIRED = ('bosque_rubro', 'vale_lunar', 'ashen_moor', 'gilded_hollow', 'vein_hollows', 'moon_grotto')
+for _b in RETIRED:
+    for _p in (W / 'biome' / (_b + '.json'), W / 'configured_carver' / (_b + '.json')):
+        if _p.exists():
+            _p.unlink()
+for _loc in ('en_us', 'pt_br'):
+    _p = A / 'lang' / (_loc + '.json')
+    _lang = read(_p)
+    _drop = [k for k in _lang if k in {f'biome.noctis.{b}' for b in RETIRED}]
+    if _drop:
+        for k in _drop:
+            del _lang[k]
+        _p.write_text(json.dumps(_lang, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
+
+# ---------------------------------------------------------------- the tag
+tag = D / 'tags/worldgen/biome/is_limiar.json'
+put(tag, {'replace': False, 'values': ['noctis:' + b for b in BIOMES]})
+
+# ---------------------------------------------------------------- lang (read-modify-write, add or fix these keys only)
+NAMES = {'pale_heath': ('Pale Heath', 'Charneca Pálida'), 'shrine_downs': ('Shrine Downs', 'Colinas dos Santuários'), 'silverwood': ('Silverwood', 'Mata Prateada'),
+         'gloam_marsh': ('Gloam Marsh', 'Pântano Sombrio'), 'wraith_moors': ('Wraith Moors', 'Brejos dos Espectros'), 'glass_cliffs': ('Glass Cliffs', 'Penhascos de Vidro'),
+         'spirit_fen': ('Spirit Fen', 'Charco dos Espíritos'), 'mirror_shallows': ('Mirror Shallows', 'Rasos do Espelho'), 'gloam_caverns': ('Gloam Caverns', 'Cavernas Sombrias')}
+for i, loc in enumerate(['en_us', 'pt_br']):
+    p = A / 'lang' / (loc + '.json')
+    lang = read(p)
+    added = {f'biome.noctis.{k}': n[i] for k, n in NAMES.items() if lang.get(f'biome.noctis.{k}') != n[i]}
+    if added:
+        lang.update(added)
+        p.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
+        WRITTEN.append(p)
+
+# ---------------------------------------------------------------- validation against the vanilla jar
+_bsrc = V.src('net/minecraft/world/level/block/Blocks.java')
+src_blocks = {n.lower() for n in re.findall(r'public static final Block ([A-Z0-9_]+)\s*=', _bsrc)}
+src_particles = set(re.findall(r'register\("([a-z_]+)"', V.src('net/minecraft/core/particles/ParticleTypes.java')))
+src_sounds = set(re.findall(r'"((?:ambient|music)[a-z_.]*)"', V.src('net/minecraft/sounds/SoundEvents.java')))
+noctis_blocks = {p.stem for p in (A / 'blockstates').glob('*.json')}
+errors = []
+
+
+def exists(kind, rid):
+    ns_, path = rid.split(':')
+    if ns_ == 'minecraft':
+        return V.has(kind, path)
+    return (RES / 'data' / ns_ / kind / (path + '.json')).exists()
+
+
+def check_block(n):
+    ns_, path = n.split(':')
+    if ns_ == 'minecraft':
+        if path not in src_blocks:
+            errors.append('block ' + n)
+        elif path not in VANILLA_OK:
+            errors.append('vanilla block in the Limiar ' + n)
+    elif path not in noctis_blocks:
+        errors.append('block ' + n)
+
+
+def walk(node, ctx=''):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == 'debug_settings':
+                continue
+            if k == 'Name' and isinstance(v, str):
+                check_block(v)
+            elif k == 'noise' and isinstance(v, str):
+                exists('worldgen/noise', v) or errors.append('noise ' + v)
+            elif k == 'tag' and isinstance(v, str):
+                exists('tags/block', v) or errors.append('tag ' + v)
+            elif k == 'blocks' and not isinstance(v, dict):
+                for b in ([v] if isinstance(v, str) else v):
+                    check_block(b)
+            elif k == 'feature' and isinstance(v, str):
+                exists('worldgen/configured_feature', v) or errors.append('configured_feature ' + v)
+            elif k in ('replaceable', 'valid_blocks') and isinstance(v, str) and v.startswith('#'):
+                exists('tags/block', v[1:]) or errors.append('tag ' + v)
+            walk(v, ctx)
+    elif isinstance(node, list):
+        for x in node:
+            walk(x, ctx)
+    elif ctx == 'df' and isinstance(node, str) and re.fullmatch(r'(minecraft:overworld|noctis:limiar)/[a-z_/]+', node):
+        exists('worldgen/density_function', node) or errors.append('density_function ' + node)
+
+
+walk(ns, 'df')
+for v_ in CF.values():
+    walk(v_, 'cf')
+for v_ in PF.values():
+    walk(v_)
+for p in ('limiar_carver_replaceables', 'limiar_ore_replaceables'):
+    for t in read(D / 'tags/block' / (p + '.json'))['values']:
+        check_block(t)
+for k, b in BIOMES.items():
+    for f in b['carvers']:
+        exists('worldgen/configured_carver', f) or errors.append('carver ' + f)
+    for step in b['features']:
+        for f in step:
+            exists('worldgen/placed_feature', f) or errors.append(f'{k}: placed_feature {f}')
+    a = b['attributes']
+    for pt in a.get('minecraft:visual/ambient_particles', []):
+        pt['particle']['type'][10:] in src_particles or errors.append('particle ' + pt['particle']['type'])
+    s = json.dumps({x: a[x] for x in a if x.startswith('minecraft:audio')})
+    for snd in re.findall(r'"minecraft:((?:ambient|music)[a-z_.]*)"', s):
+        snd in src_sounds or errors.append('sound ' + snd)
+    if any(b['spawners'].values()):
+        errors.append(k + ': spawner lists must be empty')
+for p in (W / 'density_function/limiar').glob('*.json'):
+    walk(read(p), 'df')
+for c in CARVERS.values():
+    walk(c)
+if errors:
+    sys.exit('Unresolved or forbidden ids:\n  ' + '\n  '.join(sorted(set(errors))))
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import limiar_lang  # noqa: E402
+limiar_lang.apply()
+print(f'{len(WRITTEN)} files written; {len(table)} biome entries ({len(surface_cells)} surface); {len(CF)} configured / {len(PF)} placed features; {len(CARVERS)} carvers.')

@@ -2,10 +2,10 @@
   "type": "minecraft:jigsaw",
   "biomes": "#noctis:has_structure/witchfinder_spire",
   "max_distance_from_center": {
-    "horizontal": 77,
+    "horizontal": 53,
     "vertical": 106
   },
-  "size": 3,
+  "size": 2,
   "spawn_overrides": {},
   "start_pool": "noctis:witchfinder_spire",
   "step": "surface_structures",

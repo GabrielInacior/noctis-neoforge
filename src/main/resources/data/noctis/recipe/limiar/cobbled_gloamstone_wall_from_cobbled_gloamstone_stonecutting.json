@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "noctis:cobbled_gloamstone",
+  "result": {
+    "id": "noctis:cobbled_gloamstone_wall",
+    "count": 1
+  }
+}

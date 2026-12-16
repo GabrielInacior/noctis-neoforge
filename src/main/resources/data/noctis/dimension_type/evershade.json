@@ -24,17 +24,17 @@
       "can_set_spawn": "never"
     },
     "minecraft:gameplay/respawn_anchor_works": false,
-    "minecraft:visual/ambient_light_color": "#34253f",
-    "minecraft:visual/cloud_color": "#a0ca647e",
+    "minecraft:visual/ambient_light_color": "#2c3360",
+    "minecraft:visual/cloud_color": "#a07a8ccf",
     "minecraft:visual/cloud_height": 171.0,
-    "minecraft:visual/fog_color": "#8c405f",
-    "minecraft:visual/sky_color": "#34143e",
-    "minecraft:visual/sun_angle": 94.0,
-    "minecraft:visual/moon_angle": 274.0,
+    "minecraft:visual/fog_color": "#5762a8",
+    "minecraft:visual/sky_color": "#232a68",
+    "minecraft:visual/sun_angle": 160.0,
+    "minecraft:visual/moon_angle": 180.0,
     "minecraft:visual/star_angle": 42.0,
-    "minecraft:visual/star_brightness": 0.6,
-    "minecraft:visual/sunrise_sunset_color": "#bdff5233",
-    "minecraft:visual/sky_light_color": "#ffb6ab",
+    "minecraft:visual/star_brightness": 0.9,
+    "minecraft:visual/sunrise_sunset_color": "#2a8a78d0",
+    "minecraft:visual/sky_light_color": "#a9b8f2",
     "minecraft:visual/sky_light_factor": 0.62
   }
 }

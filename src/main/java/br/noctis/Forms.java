@@ -151,6 +151,8 @@ final class Forms {
     Web.casting(p);
     Deeds.award(p, "form");
     say(p, T.tr("§d◆ %s", art.title()));
+    FormStats.apply(p, true);
+    say(p, T.tr("§7The form gives you: §f%s", FormStats.summary(p)));
     send(p);
   }
 
@@ -166,6 +168,7 @@ final class Forms {
       p.onUpdateAbilities();
     }
     Veil.transformed(p);
+    PactFx.form(p, art.id(), true);
     p.level().playSound(null, p.blockPosition(), Sounds.get(f == 2 && Bloodline.line(p) == Bloodline.BJORN ? "art.transform_bear" : "change." + f), SoundSource.PLAYERS, 1.5f, 1);
     return true;
   }
@@ -174,6 +177,7 @@ final class Forms {
   static void end(ServerPlayer p) {
     var d = data(p);
     long now = now(p);
+    if (d.contains("formart")) PactFx.form(p, d.getStringOr("formart", ""), false);
     for (String k : new String[] {"formend", "formart", "formtotal", "end", "ancient", "primal", "wolfform", "spellscale", "spellform", "sp_ambushall", "sp_lifesteal", "sp_artpower", "sp_frostaura", "sp_healaura", "sp_deadeye", "sp_venomblade", "sp_thorns", "sp_packbuff", "sp_decoy", "sp_nightsight", "sp_knockres"})
       d.remove(k);
     if (d.contains("batform")) d.putLong("batform", now);

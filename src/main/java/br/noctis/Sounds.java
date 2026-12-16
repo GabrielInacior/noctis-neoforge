@@ -56,7 +56,15 @@ final class Sounds {
     REG.register(bus);
   }
 
+  private static final java.util.Set<String> WARNED = new java.util.HashSet<>();
+
+  /** A sound by id. An unknown id falls back to a generic cast sound (and logs once) instead of crashing the server tick. */
   static SoundEvent get(String id) {
-    return ALL.get(id).get();
+    var h = ALL.get(id);
+    if (h == null) {
+      if (WARNED.add(id)) System.err.println("[noctis] Unknown sound id " + id);
+      h = ALL.get("art.shadowstep");
+    }
+    return h.get();
   }
 }

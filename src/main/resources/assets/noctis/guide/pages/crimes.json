@@ -1,0 +1,77 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A crime raises the grudge by more when a resident or guard sees it. The same kind within a minute merges into one entry."
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Crime",
+    "Seen",
+    "Unseen",
+    "Esteem"
+   ],
+   "rows": [
+    [
+     "Assault",
+     "=+3",
+     "=+1",
+     "=-2"
+    ],
+    [
+     "Murder",
+     "=+12",
+     "=+4",
+     "=-10"
+    ],
+    [
+     "Guard killed",
+     "=+8",
+     "=+3",
+     "=-8"
+    ],
+    [
+     "Theft from a container",
+     "=+4",
+     "=0",
+     "=-3"
+    ],
+    [
+     "Feeding in public",
+     "=+10",
+     "=+3",
+     "=-6"
+    ],
+    [
+     "Beast shown",
+     "=+5",
+     "=0",
+     "=-2"
+    ],
+    [
+     "Trespass (wolf ground)",
+     "=+2",
+     "=0",
+     "=-"
+    ],
+    [
+     "Aiding an enemy (a contract for a faction at war with it)",
+     "=+3",
+     "=+3",
+     "=-"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Murder, guard kills and assaults make the victim's enemies approve of you (+2 or +4 esteem). A witnessed murder makes its sworn allies resent you (+3).",
+    "Theft counts any item taken from a container within 6 blocks of a settlement while the esteem is under 50 and someone sees you.",
+    "A vampire house takes a breach of the Masquerade twice as hard.",
+    "Every contract you finish also adds +2 grudge with each faction that is at war with the contract giver.",
+    "The grudge cools one point every minute, after ten quiet minutes."
+   ]
+  }
+ ]
+}

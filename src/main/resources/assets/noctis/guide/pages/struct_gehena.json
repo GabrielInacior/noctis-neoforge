@@ -1,0 +1,92 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Place",
+    "House",
+    "Rank",
+    "Biomes"
+   ],
+   "rows": [
+    [
+     "Thorn Court",
+     "Court of Thorns",
+     "=3",
+     "Thornlands, Weeping Grove"
+    ],
+    [
+     "Thorn Capital",
+     "Court of Thorns",
+     "=5",
+     "Thornlands, Weeping Grove"
+    ],
+    [
+     "Ivory Keep",
+     "Pale Dynasty",
+     "=3",
+     "Ivory Wastes, Mirror Lakes"
+    ],
+    [
+     "Pale Necropolis",
+     "Pale Dynasty",
+     "=4",
+     "Ivory Wastes, Mirror Lakes, Hollow Deeps"
+    ],
+    [
+     "Cinder Palace",
+     "Cinder Pact",
+     "=3",
+     "Ember Fen, Obsidian Spires"
+    ],
+    [
+     "Forge City",
+     "Cinder Pact",
+     "=4",
+     "Ember Fen, Obsidian Spires"
+    ],
+    [
+     "Ashen Warren",
+     "Ashen Pack",
+     "=2",
+     "Glacier of Sorrow, Frozen Catacombs"
+    ],
+    [
+     "Ashen Warcamp",
+     "Ashen Pack",
+     "=4",
+     "Glacier of Sorrow, Frozen Catacombs, Charnel Fields"
+    ],
+    [
+     "Penitent Monastery",
+     "Penitent Order",
+     "=2",
+     "Salt of Ashes, Penitent Dunes"
+    ],
+    [
+     "Penitent Fortress",
+     "Penitent Order",
+     "=4",
+     "Salt of Ashes, Penitent Dunes"
+    ],
+    [
+     "Seraph Gate",
+     "Dawn Order",
+     "=3",
+     "Every surface biome"
+    ]
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/gehena_cities",
+   "w": 440,
+   "h": 412,
+   "cap": "The great cities of Gehena."
+  },
+  {
+   "t": "p",
+   "text": "Gehena chests carry an Exalted template with a 45 percent chance. A city never stands within 12 chunks of another settlement."
+  }
+ ]
+}

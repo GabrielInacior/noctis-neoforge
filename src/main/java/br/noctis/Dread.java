@@ -58,34 +58,53 @@ final class Dread {
   }
 
   static final int LANCES = 1, RAIN = 2, ECLIPSE = 3, RING = 4, DIVE = 5, DRAIN = 6, SUMMON = 7,
-      LEAP = 8, HOWL = 9, VOLLEY = 10;
+      LEAP = 8, HOWL = 9, VOLLEY = 10,
+      // Signature attacks: one per boss, each with its own mechanic and its own 3D prop (see Boss.plan).
+      FEATHERS = 11, THORNS = 12, ICE_RUN = 13, CONSECRATE = 14, TENDRILS = 15, REND = 16, PYRE = 17,
+      FISSURE = 18, RIFT = 19, AXE_HURL = 20;
+  /** The signature attack of each boss kind. It sits in every pool of every phase. */
+  static final int[] SIGNATURE = {FEATHERS, THORNS, ICE_RUN, CONSECRATE, TENDRILS, REND, PYRE, FISSURE, RIFT, AXE_HURL};
+  /** Overlay warning each signature attack shows its foes when it begins, indexed from FEATHERS. */
+  static final String[] WARN = {
+    T.n("§dFeathers • Step out of the fan before it falls."),
+    T.n("§cThorns • Slip between the spiral arms."),
+    T.n("§bFrost Run • Sidestep the charge, then the icicles."),
+    T.n("§6Consecration • Stay out of the holy light."),
+    T.n("§4Tendrils • Run from the ring or be dragged in."),
+    T.n("§bRend • Dodge each lunge, there are three."),
+    T.n("§6Pyre • Stand between the flames, not on them."),
+    T.n("§6Fissure • Leave the line before the geysers reach you."),
+    T.n("§5Void Rift • Break away before it closes."),
+    T.n("§9Axe Hurl • Avoid the impact, then jump the shockwave.")
+  };
   /** Animation clip played for each attack, indexed by the attack constants. */
   static final String[] CLIPS = {
-    "", "cast", "rain", "eclipse", "slam", "dash", "drain", "summon", "leap", "howl", "volley"
+    "", "cast", "rain", "eclipse", "slam", "dash", "drain", "summon", "leap", "howl", "volley",
+    "rain", "cast", "dash", "cast", "drain", "leap", "volley", "slam", "eclipse", "slam"
   };
-  static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50};
+  static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50, 50, 70, 50, 110, 56, 90, 90, 60, 70, 90};
   static final Kind[] KINDS = {
     new Kind(T.n("The Hollow Seraph"), "boss_seraph", 4200, 18, .3, 1.7, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
-        new int[][] {{LANCES, RAIN}, {LANCES, RAIN, RING}, {LANCES, RAIN, RING, DIVE, DIVE}}),
+        new int[][] {{FEATHERS, LANCES}, {FEATHERS, LANCES, RING}, {FEATHERS, FEATHERS, LANCES, RING, DIVE}}),
     new Kind(T.n("Countess Maren, Elder of Vesper"), "boss_maren", 950, 8, .30, 1.35, false, 0xe0354f, BossEvent.BossBarColor.RED,
-        new int[][] {{DRAIN, RAIN, DIVE}, {DRAIN, RAIN, DIVE, SUMMON}, {DRAIN, RAIN, DIVE, RING, DIVE}}),
+        new int[][] {{THORNS, DRAIN}, {THORNS, DRAIN, DIVE}, {THORNS, THORNS, DRAIN, DIVE, SUMMON}}),
     new Kind(T.n("Hrodulf, Alpha of Frostfang"), "boss_hrodulf", 1050, 10, .34, 1.45, false, 0x7fd4ff, BossEvent.BossBarColor.BLUE,
-        new int[][] {{LEAP, DIVE, HOWL}, {LEAP, DIVE, HOWL, SUMMON}, {LEAP, LEAP, DIVE, RING}}),
+        new int[][] {{ICE_RUN, HOWL}, {ICE_RUN, HOWL, LEAP}, {ICE_RUN, ICE_RUN, HOWL, LEAP, SUMMON}}),
     new Kind(T.n("Grandmaster Aldric"), "boss_aldric", 900, 12, .28, 1.25, false, 0xffd84a, BossEvent.BossBarColor.YELLOW,
-        new int[][] {{VOLLEY, RAIN, LANCES}, {VOLLEY, RAIN, LANCES, SUMMON}, {VOLLEY, VOLLEY, LANCES, RING}}),
+        new int[][] {{CONSECRATE, VOLLEY}, {CONSECRATE, VOLLEY, LANCES}, {CONSECRATE, CONSECRATE, VOLLEY, LANCES, RING}}),
     new Kind(T.n("The Gorged One"), "boss_gorged", 480, 6, .22, 1.7, false, 0xa01a5c, BossEvent.BossBarColor.RED,
-        new int[][] {{DRAIN, RING}, {DRAIN, RING, SUMMON}, {DRAIN, RING, SUMMON, RAIN}}),
+        new int[][] {{TENDRILS, DRAIN}, {TENDRILS, DRAIN, SUMMON}, {TENDRILS, TENDRILS, DRAIN, SUMMON, RING}}),
     new Kind(T.n("Fenrath the Feral"), "boss_fenrath", 440, 4, .38, 1.35, false, 0x9adfff, BossEvent.BossBarColor.BLUE,
-        new int[][] {{LEAP, DIVE}, {LEAP, DIVE, HOWL}, {LEAP, DIVE, HOWL, LEAP}}),
+        new int[][] {{REND, LEAP}, {REND, LEAP, DIVE}, {REND, REND, LEAP, DIVE, HOWL}}),
     new Kind(T.n("Witchfinder Kael"), "boss_kael", 420, 8, .30, 1.15, false, 0xff8a1e, BossEvent.BossBarColor.YELLOW,
-        new int[][] {{VOLLEY, RAIN}, {VOLLEY, RAIN, SUMMON}, {VOLLEY, RAIN, LANCES, VOLLEY}}),
+        new int[][] {{PYRE, RAIN}, {PYRE, RAIN, SUMMON}, {PYRE, PYRE, RAIN, VOLLEY}}),
     new Kind(T.n("Vharn, the Cinder Tyrant"), "boss_vharn", 2100, 14, .30, 1.6, false, 0xff6a1e, BossEvent.BossBarColor.RED,
-        new int[][] {{RAIN, LEAP, VOLLEY}, {RAIN, LEAP, VOLLEY, RING, SUMMON}, {RAIN, RAIN, LEAP, RING, DIVE}}),
+        new int[][] {{FISSURE, RAIN}, {FISSURE, RAIN, LEAP}, {FISSURE, FISSURE, RAIN, LEAP, RING}}),
     new Kind(T.n("Nyx, Shepherd of the Void"), "boss_nyx", 2600, 14, .32, 1.4, true, 0x9b7bff, BossEvent.BossBarColor.PURPLE,
-        new int[][] {{LANCES, DIVE}, {LANCES, DIVE, RING, DRAIN}, {LANCES, DIVE, DIVE, RING, RAIN}}),
+        new int[][] {{RIFT, DIVE}, {RIFT, DIVE, DRAIN}, {RIFT, RIFT, DIVE, DRAIN, RAIN}}),
     // Kind 9: the Elder of the Bjornheim Hold, who wakes in the great mead hall (a lair boss; no hunt).
     new Kind(T.n("Jarl Bjarnulf, Elder of Bjornheim"), "boss_bjarnulf", 1100, 12, .30, 1.45, false, 0x3f7fd0, BossEvent.BossBarColor.BLUE,
-        new int[][] {{DIVE, LEAP, HOWL}, {DIVE, LEAP, HOWL, SUMMON}, {LEAP, DIVE, RING, RAIN}}),
+        new int[][] {{AXE_HURL, LEAP}, {AXE_HURL, LEAP, HOWL}, {AXE_HURL, AXE_HURL, LEAP, RING, RAIN}}),
   };
   /** Damage multiplier of every attack, by kind. */
   /**
@@ -93,7 +112,9 @@ final class Dread {
    * {@code Noctis}). Health and damage follow, so a boss is an even match at its own level.
    */
   static final int[] LEVEL = {90, 18, 18, 18, 8, 8, 8, 40, 50, 18};
-  static final float[] DAMAGE = {4.2f, 1.7f, 1.8f, 1.6f, .9f, .95f, .9f, 2.6f, 3.1f, 1.8f};
+  /** Largest share of the target's maximum health one boss blow may take. */
+  static final float HIT_CAP = .4f;
+  static final float[] DAMAGE = {2.3f, 1.1f, 1.0f, 1.15f, .9f, .95f, .9f, 1.4f, 1.55f, 1.0f};
   static final DeferredRegister<EntityType<?>> TYPES =
       DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
   static final DeferredHolder<EntityType<?>, EntityType<Boss>> BOSS =
@@ -291,6 +312,8 @@ final class Dread {
     double orbit;
     final List<Vec3> marks = new ArrayList<>();
     Vec3 dive = Vec3.ZERO;
+    /** Horizontal heading of the running signature attack, fixed when it begins. */
+    Vec3 dir = new Vec3(0, 0, 1);
     /** Client side: tick at which the current clip began. */
     int clipStart;
 
@@ -472,6 +495,11 @@ final class Dread {
       }
     }
 
+    /** Places a 3D prop of the boss's palette. */
+    void prop(ServerLevel l, Vec3 at, Fx.Shape shape, int life, float size) {
+      Fx.spawn(l, at, shape, Fx.paletteOf(kindData().rig), life, size, getRandom().nextFloat() * 360);
+    }
+
     void line(ServerLevel l, Vec3 from, Vec3 to, int color, int points) {
       var dust = new DustParticleOptions(color, 1.2f);
       for (int i = 1; i <= points; i++) {
@@ -480,10 +508,404 @@ final class Dread {
       }
     }
 
-    void strike(ServerLevel l, ServerPlayer p, float amount) {
+    boolean strike(ServerLevel l, ServerPlayer p, float amount) {
       // Fixed difficulty per boss: trials are the first wall, the Seraph is the last.
       float scale = DAMAGE[kind()] * (phase() == 3 ? 1.2f : 1);
-      p.hurtServer(l, damageSources().indirectMagic(this, this), amount * scale);
+      // No single blow may take more than HIT_CAP of the target's health, so a thin build is never one-shot at its own level.
+      return p.hurtServer(l, damageSources().indirectMagic(this, this), Math.min(amount * scale, p.getMaxHealth() * HIT_CAP));
+    }
+
+    // ---- Signature attacks: one mechanic and one 3D prop for each boss ----
+
+    /** Where an attack aims: the target, else a spot ahead of the boss. */
+    Vec3 focus() {
+      var t = getTarget();
+      if (t != null) return t.position();
+      double r = Math.toRadians(getYRot());
+      return position().add(-Math.sin(r) * 8, 0, Math.cos(r) * 8);
+    }
+
+    /** Horizontal unit vector from the boss toward a point (its facing when the point is underfoot). */
+    Vec3 heading(Vec3 at) {
+      var d = new Vec3(at.x - getX(), 0, at.z - getZ());
+      if (d.lengthSqr() > 1e-4) return d.normalize();
+      double r = Math.toRadians(getYRot());
+      return new Vec3(-Math.sin(r), 0, Math.cos(r));
+    }
+
+    void face(Vec3 d) {
+      setYRot((float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90);
+      yBodyRot = getYRot();
+    }
+
+    /** Flat distance test with a vertical allowance of three blocks. */
+    static boolean near(ServerPlayer p, Vec3 c, double r) {
+      double dx = p.getX() - c.x, dz = p.getZ() - c.z;
+      return dx * dx + dz * dz <= r * r && Math.abs(p.getY() - c.y) < 3;
+    }
+
+    /** Fixes the anchors of a signature attack and warns its foes. Dashing attacks plan as they run. */
+    private void plan(ServerLevel l, List<ServerPlayer> foes) {
+      var focus = focus();
+      dir = heading(focus);
+      double base = getRandom().nextDouble() * Math.PI * 2;
+      switch (attack) {
+        case FEATHERS, THORNS, FISSURE -> marks.add(ground(l, getX(), getZ(), getY()));
+        case CONSECRATE -> {
+          for (int k = 0; k < 3; k++) {
+            double a = base + k * Math.PI * 2 / 3;
+            marks.add(ground(l, focus.x + Math.cos(a) * 3.2, focus.z + Math.sin(a) * 3.2, focus.y));
+          }
+        }
+        case TENDRILS -> ringOf(l, focus, 2.6, 4, base);
+        case PYRE -> ringOf(l, focus, 6, 6, base);
+        case RIFT -> marks.add(ground(l, focus.x + Math.cos(base) * 3.5, focus.z + Math.sin(base) * 3.5, focus.y));
+        case AXE_HURL -> marks.add(ground(l, focus.x, focus.z, focus.y));
+        default -> {}
+      }
+      for (var p : foes) p.sendOverlayMessage(T.tr(WARN[attack - FEATHERS]));
+    }
+
+    /** Marks: the centre first, then {@code n} points on a circle around it. */
+    private void ringOf(ServerLevel l, Vec3 focus, double radius, int n, double base) {
+      marks.add(ground(l, focus.x, focus.z, focus.y));
+      for (int k = 0; k < n; k++) {
+        double a = base + k * Math.PI * 2 / n;
+        marks.add(ground(l, focus.x + Math.cos(a) * radius, focus.z + Math.sin(a) * radius, focus.y));
+      }
+    }
+
+    /** Seraph: a fan of seven lines; feathers fall along each, ring after ring, outward. */
+    private Vec3 featherAt(ServerLevel l, int line, int step) {
+      var o = marks.getFirst();
+      var v = o.add(dir.yRot(line * .17f).scale(5 + 2.6 * step));
+      return ground(l, v.x, v.z, o.y);
+    }
+
+    void feathers(ServerLevel l, List<ServerPlayer> foes) {
+      var o = marks.getFirst().add(0, .2, 0);
+      if (clock < 20) {
+        if (clock == 1) l.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2, 1.4f);
+        if (clock % 3 == 1) for (int i = -3; i <= 3; i++) line(l, o, o.add(dir.yRot(i * .17f).scale(19)), 0xe8d9ff, 18);
+        return;
+      }
+      int s = (clock - 20) / 3;
+      if ((clock - 20) % 3 == 0 && s < 6)
+        for (int i = -3; i <= 3; i++) {
+          var at = featherAt(l, i, s);
+          prop(l, at, Fx.Shape.FEATHER, 14, 1f);
+          l.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 2.5, at.z, 2, .2, .6, .2, .01);
+        }
+      int h = (clock - 26) / 3;
+      if (clock >= 26 && (clock - 26) % 3 == 0 && h < 6) {
+        var spots = new Vec3[7];
+        for (int i = -3; i <= 3; i++) {
+          spots[i + 3] = featherAt(l, i, h);
+          l.sendParticles(ParticleTypes.END_ROD, spots[i + 3].x, spots[i + 3].y + .3, spots[i + 3].z, 6, .4, .2, .4, .04);
+        }
+        for (var p : foes)
+          for (var at : spots)
+            if (near(p, at, 1.5)) {
+              strike(l, p, 7);
+              break;
+            }
+      }
+    }
+
+    /** Maren: three spiral arms of thorns sweep outward; a thorn that bites bleeds the foe and feeds her. */
+    private Vec3 thornAt(ServerLevel l, int arm, int step) {
+      var o = marks.getFirst();
+      double a = Math.atan2(dir.z, dir.x) + arm * Math.PI * 2 / 3 + step * .2, r = 2.5 + 1.3 * step;
+      return ground(l, o.x + Math.cos(a) * r, o.z + Math.sin(a) * r, o.y);
+    }
+
+    void thorns(ServerLevel l, List<ServerPlayer> foes) {
+      if (clock < 24) {
+        if (clock % 4 == 1) {
+          var dust = new DustParticleOptions(kindData().hue, 1f);
+          for (int arm = 0; arm < 3; arm++)
+            for (int s = 0; s < 12; s++) {
+              var v = thornAt(l, arm, s);
+              l.sendParticles(dust, v.x, v.y + .2, v.z, 1, 0, 0, 0, 0);
+            }
+        }
+        return;
+      }
+      int s = (clock - 24) / 3;
+      if ((clock - 24) % 3 == 0 && s < 12) for (int arm = 0; arm < 3; arm++) prop(l, thornAt(l, arm, s), Fx.Shape.THORN, 16, 1f);
+      int h = (clock - 28) / 3;
+      if (clock >= 28 && (clock - 28) % 3 == 0 && h < 12)
+        for (int arm = 0; arm < 3; arm++) {
+          var v = thornAt(l, arm, h);
+          l.sendParticles(ParticleTypes.CRIMSON_SPORE, v.x, v.y + .5, v.z, 8, .4, .3, .4, .02);
+          for (var p : foes)
+            if (near(p, v, 1.4) && strike(l, p, 6)) {
+              buff(p, MobEffects.WITHER, 60, 0);
+              heal(5);
+              l.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 2, .3, .2, .3, 0);
+            }
+        }
+    }
+
+    /** Hrodulf: a straight charge that leaves icicles which erupt behind him and slow whatever they catch. */
+    void iceRun(ServerLevel l, List<ServerPlayer> foes) {
+      if (clock == 1) {
+        dive = ground(l, getX() + dir.x * 16, getZ() + dir.z * 16, getY());
+        prop(l, dive, Fx.Shape.SIGIL, 24, 1.2f);
+      }
+      if (clock < 14) {
+        getNavigation().stop();
+        face(dir);
+        if (clock % 2 == 0) line(l, position().add(0, .3, 0), dive.add(0, .3, 0), 0x9fe8ff, 16);
+      } else if (clock < 26) {
+        face(dir);
+        setDeltaMovement(dir.x * 1.3, getDeltaMovement().y, dir.z * 1.3);
+        l.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY() + 1, getZ(), 8, .5, .6, .5, .02);
+        if (clock % 2 == 0) {
+          var m = ground(l, getX(), getZ(), getY());
+          marks.add(m);
+          ring(l, m, 1.5, 0x9fe8ff, 10);
+        }
+        for (var p : foes)
+          if (p.distanceToSqr(position().add(0, 1, 0)) < 6 && strike(l, p, 8)) {
+            var away = p.position().subtract(position()).normalize();
+            p.push(away.x, .4, away.z);
+            p.hurtMarked = true;
+          }
+      }
+      for (int j = 0; j < marks.size(); j++) {
+        var m = marks.get(j);
+        if (clock == 22 + 2 * j) {
+          prop(l, m, Fx.Shape.ICICLE, 18, .9f + .15f * (j % 3));
+          l.sendParticles(ParticleTypes.SNOWFLAKE, m.x, m.y + .5, m.z, 12, .5, .5, .5, .05);
+        }
+        if (clock == 24 + 2 * j)
+          for (var p : foes)
+            if (near(p, m, 1.7) && strike(l, p, 6)) buff(p, MobEffects.SLOWNESS, 80, 1);
+      }
+    }
+
+    /** Aldric: three zones of holy light are laid around the target and burn whoever stands in them. */
+    void consecrate(ServerLevel l, List<ServerPlayer> foes) {
+      if (clock == 1) for (var m : marks) prop(l, m, Fx.Shape.SIGIL, 100, 1.3f);
+      if (clock == 20) {
+        for (var m : marks) prop(l, m, Fx.Shape.SUNBLADE, 82, 1.2f);
+        l.playSound(null, blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.5f, 1.4f);
+      }
+      if (clock < 20) {
+        if (clock % 4 == 0) for (var m : marks) ring(l, m, 2.6, 0xfff0a0, 18);
+      } else if (clock <= 100) {
+        for (var m : marks) {
+          if (clock % 4 == 0) l.sendParticles(ParticleTypes.END_ROD, m.x + getRandom().nextDouble() * 4 - 2, m.y + .2, m.z + getRandom().nextDouble() * 4 - 2, 1, 0, .3, 0, .02);
+          if ((clock - 20) % 12 == 0) ring(l, m, 2.6, 0xfff0a0, 20);
+        }
+        if ((clock - 20) % 12 == 0)
+          for (var p : foes)
+            for (var m : marks)
+              if (near(p, m, 2.6)) {
+                // The light is worse for the cursed: vampires and werewolves burn.
+                int path = Noctis.get(p, "path");
+                boolean cursed = path == 1 || path == 2;
+                strike(l, p, cursed ? 6 : 3.5f);
+                if (cursed) p.igniteForSeconds(2);
+                break;
+              }
+      }
+    }
+
+    /** The Gorged One: four tendrils erupt around the target, bite, and drag it toward the boss. */
+    void tendrils(ServerLevel l, List<ServerPlayer> foes) {
+      var c = marks.getFirst();
+      if (clock == 1) for (int i = 1; i < marks.size(); i++) prop(l, marks.get(i), Fx.Shape.SIGIL, 36, .8f);
+      if (clock < 36 && clock % 4 == 0) ring(l, c, 4.2, kindData().hue, 28);
+      if (clock == 36) {
+        for (int i = 1; i < marks.size(); i++) prop(l, marks.get(i), Fx.Shape.TENDRIL, 26, 1.3f);
+        l.playSound(null, BlockPos.containing(c), SoundEvents.SCULK_BLOCK_SPREAD, SoundSource.HOSTILE, 2, .6f);
+      }
+      if (clock == 38)
+        for (var p : foes)
+          if (near(p, c, 4.2) && strike(l, p, 7)) {
+            var to = new Vec3(getX() - p.getX(), 0, getZ() - p.getZ());
+            double d = to.length();
+            if (d > 1) {
+              var pull = to.normalize().scale(Math.min(1.4, .25 + d * .09));
+              p.push(pull.x, .35, pull.z);
+              p.hurtMarked = true;
+            }
+          }
+    }
+
+    /** Fenrath: three lunges in a row at where the target stood, each ending in a bite. */
+    void rend(ServerLevel l, List<ServerPlayer> foes) {
+      if (clock < 10) {
+        getNavigation().stop();
+        return;
+      }
+      int k = (clock - 10) / 28, t = (clock - 10) % 28;
+      if (k > 2) return;
+      if (t == 0) {
+        var m = focus();
+        marks.add(ground(l, m.x, m.z, m.y));
+        prop(l, marks.get(k), Fx.Shape.SIGIL, 18, 1f);
+      }
+      var m = marks.get(k);
+      if (t < 10) {
+        face(heading(m));
+        if (t % 2 == 0) line(l, position().add(0, .5, 0), m.add(0, .5, 0), 0xc8f0ff, 12);
+      } else if (t < 18) {
+        var to = new Vec3(m.x - getX(), 0, m.z - getZ());
+        double d = to.length();
+        if (d > 1.2) {
+          var v = to.normalize().scale(Math.clamp(d / (18 - t), .5, 1.8));
+          face(v);
+          setDeltaMovement(v.x, getDeltaMovement().y, v.z);
+        }
+        l.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY() + 1, getZ(), 4, .4, .5, .4, .02);
+      } else if (t == 18) {
+        prop(l, m, Fx.Shape.FANG, 12, 1.2f);
+        l.playSound(null, BlockPos.containing(m), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.4f, .7f);
+        for (var p : foes)
+          if ((near(p, m, 2.8) || p.distanceToSqr(this) < 8) && strike(l, p, 8)) buff(p, MobEffects.WITHER, 40, 0);
+      }
+    }
+
+    /** Kael: six stakes stand on a ring around the target; the ring and its centre ignite, the gaps stay cool. */
+    void pyre(ServerLevel l, List<ServerPlayer> foes) {
+      var c = marks.getFirst();
+      if (clock == 1) for (int i = 1; i < marks.size(); i++) prop(l, marks.get(i), Fx.Shape.STAKE, 86, 1.1f);
+      if (clock < 40) {
+        if (clock % 4 == 0) {
+          ring(l, c, 6, 0x7a3a10, 36);
+          ring(l, c, 1.8, kindData().hue, 12);
+        }
+        return;
+      }
+      if (clock > 80) return;
+      if (clock == 40) l.playSound(null, BlockPos.containing(c), SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 2, .7f);
+      if (clock % 2 == 0) {
+        for (int i = 0; i < 24; i++) {
+          double a = i * Math.PI / 12;
+          l.sendParticles(ParticleTypes.FLAME, c.x + Math.cos(a) * 6, c.y + .2, c.z + Math.sin(a) * 6, 1, .1, .2, .1, .01);
+        }
+        for (int i = 0; i < 6; i++) {
+          double a = i * Math.PI / 3 + clock * .1;
+          l.sendParticles(ParticleTypes.FLAME, c.x + Math.cos(a) * 1.2, c.y + .2, c.z + Math.sin(a) * 1.2, 1, .1, .3, .1, .02);
+        }
+        for (int i = 1; i < marks.size(); i++) l.sendParticles(ParticleTypes.FLAME, marks.get(i).x, marks.get(i).y + 1.2, marks.get(i).z, 3, .3, .6, .3, .02);
+      }
+      if ((clock - 40) % 8 == 0)
+        for (var p : foes) {
+          double d = Math.sqrt((p.getX() - c.x) * (p.getX() - c.x) + (p.getZ() - c.z) * (p.getZ() - c.z));
+          boolean burns = Math.abs(p.getY() - c.y) < 3 && (d < 1.8 || Math.abs(d - 6) < 1);
+          for (int i = 1; i < marks.size() && !burns; i++) burns = near(p, marks.get(i), 1.8);
+          if (burns && strike(l, p, 5)) p.igniteForSeconds(4);
+        }
+    }
+
+    /** Vharn: a crack runs from his feet and geysers burst along it one after another, a wave of fire. */
+    private Vec3 geyserAt(ServerLevel l, int j) {
+      var o = marks.getFirst();
+      var v = o.add(dir.scale(2 + j));
+      return ground(l, v.x, v.z, o.y);
+    }
+
+    void fissure(ServerLevel l, List<ServerPlayer> foes) {
+      var o = marks.getFirst();
+      if (clock < 24) {
+        face(dir);
+        if (clock % 3 == 1) line(l, o.add(dir.scale(2)).add(0, .2, 0), o.add(dir.scale(16)).add(0, .2, 0), kindData().hue, 28);
+        return;
+      }
+      int j = (clock - 24) / 2;
+      if ((clock - 24) % 2 == 0 && j < 14) {
+        var at = geyserAt(l, j);
+        prop(l, at, Fx.Shape.GEYSER, 16, 1.1f);
+        l.sendParticles(ParticleTypes.LAVA, at.x, at.y + .5, at.z, 4, .3, .2, .3, 0);
+        if (j % 3 == 0) l.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, .6f, 1.6f);
+      }
+      int h = (clock - 27) / 2;
+      if (clock >= 27 && (clock - 27) % 2 == 0 && h < 14) {
+        var at = geyserAt(l, h);
+        l.sendParticles(ParticleTypes.FLAME, at.x, at.y + 1, at.z, 14, .3, .8, .3, .06);
+        for (var p : foes)
+          if (near(p, at, 1.7) && strike(l, p, 8)) {
+            p.push(0, .8, 0);
+            p.hurtMarked = true;
+            p.igniteForSeconds(3);
+          }
+      }
+    }
+
+    /** Nyx: a rift drags every foe in range toward its heart, then bursts; breaking away in time avoids it. */
+    void rift(ServerLevel l, List<ServerPlayer> foes) {
+      var c = marks.getFirst();
+      if (clock == 1) prop(l, c, Fx.Shape.SIGIL, 14, 1.2f);
+      if (clock == 6) {
+        prop(l, c, Fx.Shape.RIFT, 56, 1.5f);
+        l.playSound(null, BlockPos.containing(c), SoundEvents.PORTAL_TRIGGER, SoundSource.HOSTILE, 1.2f, 1.6f);
+      }
+      if (clock < 60 && clock >= 6) {
+        if (clock % 6 == 0) ring(l, c, 4, kindData().hue, 24);
+        l.sendParticles(ParticleTypes.REVERSE_PORTAL, c.x, c.y + 1, c.z, 6, 2.5, 1, 2.5, .05);
+      }
+      if (clock >= 8 && clock < 60)
+        for (var p : foes) {
+          double dx = c.x - p.getX(), dz = c.z - p.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+          if (d < 10 && d > .8 && Math.abs(p.getY() - c.y) < 8) {
+            p.push(dx / d * .06, 0, dz / d * .06);
+            p.hurtMarked = true;
+          }
+        }
+      if (clock == 60) {
+        l.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 1, c.z, 6, 1.5, 1, 1.5, 0);
+        l.sendParticles(ParticleTypes.REVERSE_PORTAL, c.x, c.y + 1, c.z, 60, 1.5, 1.5, 1.5, .3);
+        l.playSound(null, BlockPos.containing(c), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2, .5f);
+        for (var p : foes)
+          if (near(p, c, 4) && strike(l, p, 16)) {
+            p.push(0, .5, 0);
+            p.hurtMarked = true;
+          }
+      }
+    }
+
+    /** Bjarnulf: a great axe is hurled to the target's spot, sticks in, and later bursts a shockwave. */
+    void axeHurl(ServerLevel l, List<ServerPlayer> foes) {
+      var m = marks.getFirst();
+      if (clock == 1) prop(l, m, Fx.Shape.SIGIL, 30, 1.5f);
+      if (clock < 22 && clock % 3 == 0) {
+        ring(l, m, 3, kindData().hue, 20);
+        line(l, position().add(0, 2, 0), m, 0x6fa8ff, 14);
+      }
+      if (clock == 22) prop(l, m, Fx.Shape.AXE, 68, 1.7f);
+      if (clock == 30) {
+        l.sendParticles(ParticleTypes.EXPLOSION, m.x, m.y + .4, m.z, 5, 1.3, .2, 1.3, 0);
+        l.playSound(null, BlockPos.containing(m), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2, .6f);
+        for (var p : foes)
+          if (near(p, m, 3) && strike(l, p, 14)) {
+            var away = new Vec3(p.getX() - m.x, 0, p.getZ() - m.z);
+            away = away.lengthSqr() < .01 ? new Vec3(1, 0, 0) : away.normalize();
+            p.push(away.x * 1.3, .6, away.z * 1.3);
+            p.hurtMarked = true;
+          }
+      }
+      if (clock >= 46 && clock < 60 && clock % 3 == 1) ring(l, m, 2.5, 0xfff5b4, 16);
+      if (clock == 60) {
+        prop(l, m, Fx.Shape.RING, 26, 13f);
+        l.playSound(null, BlockPos.containing(m), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.5f, .9f);
+      }
+      if (clock >= 60) {
+        double r = (clock - 60) * .5;
+        if (r <= 13.5) {
+          if (clock % 2 == 0) ring(l, m, r, kindData().hue, (int) (20 + r * 6));
+          for (var p : foes) {
+            double d = Math.sqrt((p.getX() - m.x) * (p.getX() - m.x) + (p.getZ() - m.z) * (p.getZ() - m.z));
+            if (p.onGround() && Math.abs(d - r) < 1.1 && Math.abs(p.getY() - m.y) < 4 && strike(l, p, 9)) {
+              p.push(0, .6, 0);
+              p.hurtMarked = true;
+            }
+          }
+        }
+      }
     }
 
     void minion(ServerLevel l, Vec3 spot, int index, List<ServerPlayer> foes, boolean choir) {
@@ -567,7 +989,9 @@ final class Dread {
           }
         }
         case HOWL -> l.playSound(null, blockPosition(), Sounds.get("boss.roar"), SoundSource.HOSTILE, 3, 1);
-        default -> {}
+        default -> {
+          if (kind >= FEATHERS && kind <= AXE_HURL) plan(l, foes);
+        }
       }
     }
 
@@ -578,6 +1002,8 @@ final class Dread {
       int hue = kindData().hue;
       switch (attack) {
         case LANCES -> {
+          if (clock == 1) for (var m : marks) prop(l, m, Fx.Shape.SIGIL, 30, 1.25f);
+          if (clock == 25) for (var m : marks) prop(l, m, Fx.Shape.LANCE, 22, 1.3f);
           if (clock < 30) {
             if (clock % 3 == 0)
               for (var m : marks) {
@@ -598,6 +1024,8 @@ final class Dread {
           }
         }
         case RAIN -> {
+          if (clock == 1) for (var m : marks) prop(l, m, Fx.Shape.SIGIL, 40, .9f);
+          if (clock >= 28 && (clock - 28) % 2 == 0 && (clock - 28) / 2 < marks.size()) prop(l, marks.get((clock - 28) / 2), Fx.Shape.BLADE, 24, 1f);
           if (clock < 36) {
             if (clock % 4 == 0) for (var m : marks) ring(l, m, 2, hue, 10);
           } else {
@@ -617,10 +1045,16 @@ final class Dread {
           }
         }
         case ECLIPSE -> {
+          if (clock == 1) prop(l, position(), Fx.Shape.SIGIL, 58, 2.2f);
           if (clock % 10 == 0) ring(l, position(), 2.2, hue, 20);
         }
         case RING -> {
           var c = marks.getFirst();
+          if (clock == 1) prop(l, c, Fx.Shape.SIGIL, 16, 1.6f);
+          if (clock == 15) {
+            prop(l, c, Fx.Shape.PILLAR, 14, 1.1f);
+            prop(l, c, Fx.Shape.RING, 30, 13f);
+          }
           if (clock < 15) ring(l, c, 1.5, hue, 24);
           else {
             double r = (clock - 15) * .42;
@@ -638,6 +1072,8 @@ final class Dread {
           }
         }
         case DIVE -> {
+          if (clock == 1) prop(l, dive.add(0, -1, 0), Fx.Shape.SIGIL, 24, 1.1f);
+          if (clock == 17) prop(l, position(), Fx.Shape.CLAW, 10, 1.3f);
           if (clock < 16) {
             getNavigation().stop();
             if (clock % 2 == 0) line(l, position().add(0, 1.8, 0), dive, 0xff2c50, 10);
@@ -658,6 +1094,7 @@ final class Dread {
         case DRAIN -> {
           var target = getTarget();
           if (target == null) return false;
+          if (clock == 1) prop(l, position().add(0, getBbHeight() * .7 - .75, 0), Fx.Shape.ORB, 50, .9f);
           var from = position().add(0, getBbHeight() * .7, 0);
           if (clock % 2 == 0) line(l, from, target.position().add(0, 1, 0), clock < 15 ? 0x6a1a2a : hue, 12);
           if (clock >= 15 && clock % 10 == 5 && target instanceof ServerPlayer p && hasLineOfSight(p) && distanceToSqr(p) < 196) {
@@ -667,6 +1104,7 @@ final class Dread {
           }
         }
         case SUMMON -> {
+          if (clock == 1) prop(l, position(), Fx.Shape.SIGIL, 24, 1.8f);
           if (clock == 20)
             for (int i = 0; i < 2 + phase(); i++) {
               double a = i * Math.PI * 2 / (2 + phase());
@@ -677,6 +1115,11 @@ final class Dread {
         case LEAP -> {
           if (marks.isEmpty()) return false;
           var m = marks.getFirst();
+          if (clock == 1) prop(l, m, Fx.Shape.SIGIL, 30, 1.7f);
+          if (clock == 30) {
+            prop(l, position(), Fx.Shape.RING, 14, 5f);
+            prop(l, position(), Fx.Shape.CLAW, 12, 1.5f);
+          }
           if (clock < 28 && clock % 3 == 0) ring(l, m, 3.5, hue, 22);
           if (clock == 12) {
             var to = m.subtract(position());
@@ -696,7 +1139,9 @@ final class Dread {
         }
         case HOWL -> {
           if (clock < 15 && clock % 3 == 0) ring(l, position(), clock * .8, hue, 26);
+          if (clock == 3) prop(l, position(), Fx.Shape.SIGIL, 14, 1.4f);
           if (clock == 15) {
+            prop(l, position(), Fx.Shape.RING, 22, 12f);
             for (var p : foes)
               if (p.distanceToSqr(this) < 144) {
                 buff(p, MobEffects.SLOWNESS, 80, 1);
@@ -713,6 +1158,7 @@ final class Dread {
           } else if (clock == 25) {
             l.playSound(null, blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1.5f, .8f);
             for (var m : marks) {
+              prop(l, m.add(0, -.75, 0), Fx.Shape.ORB, 12, .7f);
               line(l, from, m, hue, 30);
               var dir = m.subtract(from);
               double len = dir.length();
@@ -727,6 +1173,16 @@ final class Dread {
             }
           }
         }
+        case FEATHERS -> feathers(l, foes);
+        case THORNS -> thorns(l, foes);
+        case ICE_RUN -> iceRun(l, foes);
+        case CONSECRATE -> consecrate(l, foes);
+        case TENDRILS -> tendrils(l, foes);
+        case REND -> rend(l, foes);
+        case PYRE -> pyre(l, foes);
+        case FISSURE -> fissure(l, foes);
+        case RIFT -> rift(l, foes);
+        case AXE_HURL -> axeHurl(l, foes);
         default -> {}
       }
       return clock < LENGTH[attack];

@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A faction with a grudge of 70 or more against you plans a **raid on your hearth**. A raid is not a mob that appears: it is a plan with scouts, a warning, a march and three waves, and you can disturb it at every step."
+  },
+  {
+   "t": "h",
+   "text": "What is your hearth"
+  },
+  {
+   "t": "p",
+   "text": "The place you respawn (a bed, a coffin or an anchor), else the last Pact Altar you used, else you yourself."
+  },
+  {
+   "t": "h",
+   "text": "When a raid is planned"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your Blood Level is 18 or more. From level 10 you only get a warning that a faction has you in mind.",
+    "Your grudge with the faction is 70 or more.",
+    "The faction has a settlement within 800 blocks and is not busy fighting a much bigger enemy next door.",
+    "You are not under a [[peace_routes|truce]], not in Creative and not on Peaceful.",
+    "Two days have passed since your last raid, three since one from the same faction."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The raid is stronger the higher the grudge and the higher your Blood Level. If you are far away, nothing spawns: the world settles the raid by the strength of your home and you read the report when you return."
+  },
+  {
+   "t": "h",
+   "text": "Reading the outcome"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Outcome",
+    "What happens"
+   ],
+   "rows": [
+    [
+     "Repelled",
+     "The staging settlement loses garrison; you earn a gem and XP; the faction's enemies approve"
+    ],
+    [
+     "Home overrun",
+     "Fires stay burning, a few stacks are looted, a villager is taken captive and the faction may claim the ground"
+    ],
+    [
+     "Withdrew at dawn",
+     "Nothing is taken; the grudge rises a little"
+    ],
+    [
+     "Turned back / Called off",
+     "The column was destroyed on the road, or the grudge fell below rung 5"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Operators can provoke a raid with `/noctis world raids plan <faction>`; see [[raid_phases|the phases]]."
+  }
+ ]
+}

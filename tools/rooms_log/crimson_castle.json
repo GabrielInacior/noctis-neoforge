@@ -1,0 +1,160 @@
+{
+ "rooms": [
+  {
+   "kind": "gallery",
+   "x1": 44,
+   "z1": 32,
+   "x2": 64,
+   "z2": 66,
+   "y1": 39,
+   "y2": 48,
+   "pieces": 15,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "gallery",
+   "x1": 64,
+   "z1": 32,
+   "x2": 84,
+   "z2": 66,
+   "y1": 39,
+   "y2": 48,
+   "pieces": 13,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "throne_hall",
+   "x1": 44,
+   "z1": 32,
+   "x2": 64,
+   "z2": 66,
+   "y1": 48,
+   "y2": 57,
+   "pieces": 16,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "war_room+scriptorium",
+   "x1": 64,
+   "z1": 32,
+   "x2": 84,
+   "z2": 66,
+   "y1": 48,
+   "y2": 57,
+   "pieces": 58,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "bedchamber+shrine",
+   "x1": 44,
+   "z1": 32,
+   "x2": 64,
+   "z2": 66,
+   "y1": 57,
+   "y2": 66,
+   "pieces": 32,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury+armory",
+   "x1": 64,
+   "z1": 32,
+   "x2": 84,
+   "z2": 66,
+   "y1": 57,
+   "y2": 66,
+   "pieces": 31,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "chapel",
+   "x1": 28,
+   "z1": 74,
+   "x2": 50,
+   "z2": 100,
+   "y1": 30,
+   "y2": 42,
+   "pieces": 68,
+   "asked": 21,
+   "undone": 0
+  },
+  {
+   "kind": "armory+kitchen",
+   "x1": 80,
+   "z1": 74,
+   "x2": 100,
+   "z2": 100,
+   "y1": 30,
+   "y2": 37,
+   "pieces": 31,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "barracks",
+   "x1": 80,
+   "z1": 74,
+   "x2": 100,
+   "z2": 100,
+   "y1": 37,
+   "y2": 44,
+   "pieces": 79,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "prison_block",
+   "x1": 30,
+   "z1": 30,
+   "x2": 62,
+   "z2": 56,
+   "y1": 12,
+   "y2": 20,
+   "pieces": 21,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "flooded",
+   "x1": 70,
+   "z1": 30,
+   "x2": 100,
+   "z2": 56,
+   "y1": 12,
+   "y2": 22,
+   "pieces": 1,
+   "asked": 1,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 40,
+   "z1": 66,
+   "x2": 90,
+   "z2": 90,
+   "y1": 12,
+   "y2": 20,
+   "pieces": 53,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 96,
+   "z1": 66,
+   "x2": 112,
+   "z2": 90,
+   "y1": 12,
+   "y2": 20,
+   "pieces": 27,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

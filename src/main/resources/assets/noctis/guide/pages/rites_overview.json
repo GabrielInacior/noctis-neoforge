@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "pact_altar"
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_altar",
+   "w": 320,
+   "h": 180,
+   "cap": "A Pact Altar with its candles lit, ready for a rite."
+  },
+  {
+   "t": "p",
+   "text": "The Pact Altar is the heart of every rite. A rite is a recipe made of offerings dropped on the altar, candles lit within 3 blocks and a book used on the altar."
+  },
+  {
+   "t": "h",
+   "text": "How to perform a rite"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Drop the exact offerings on the altar.",
+    "Light the number of candles the rite needs within 3 blocks.",
+    "Use any Codex or the Noctis Atlas on the altar.",
+    "For boss rites, clear three blocks above the altar and stand outside the particle ring before the pulse. Peaceful mode silences the altar."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "rite"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Simple offerings"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Offer Ichor for +60 energy and regeneration.",
+    "Offer Ichor with a clan mineral in your offhand for +15 standing with that clan instead.",
+    "These offerings share a 60 second cooldown."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Where rites lead"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[rites_utility|Utility rites]]: purity, recall, inscription, vigor, shroud, binding and the Red Moon.",
+    "[[trials|Trials]]: the three rites that open Stage II.",
+    "[[elders|Challenges of the elders]] and [[sovereigns|the Sovereigns]].",
+    "[[vharn|Cinders]], [[nyx|Void]] and [[seraph|Ascension]]."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 1
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_maren",
+   "w": 320,
+   "h": 180,
+   "cap": "Countess Maren during the Thorns spiral."
+  },
+  {
+   "t": "p",
+   "text": "The elder of House Vesper. She drains, pierces and summons. Called by the Challenge of Vesper (two Bloodstone, a Bloodrose Petal and Ichor)."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Thorns** is a spiral of thorns: slip between the arms.",
+    "**Drain** feeds her; keep out of her line of sight.",
+    "She dives from phase two and in phase three she summons minions: kill them first."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "An Elder Heart, four Vampire Fangs, two Gehenite Ingots, an Eclipse Shard, a Rune of Sanguis, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Fang Pendant or the Blood Moon Pendant."
+  },
+  {
+   "t": "rites",
+   "filter": "elder_1"
+  }
+ ]
+}

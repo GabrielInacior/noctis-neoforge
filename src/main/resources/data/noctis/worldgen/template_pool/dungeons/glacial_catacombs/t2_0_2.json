@@ -15,7 +15,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "noctis:dungeons/glacial_catacombs/v/t2_0_2_v2",
+        "location": "noctis:dungeons/glacial_catacombs/v/t2_0_2_v1",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

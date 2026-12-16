@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:sovereign_dais",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 108,
+    "separation": 72,
+    "salt": 71140001
+  }
+}

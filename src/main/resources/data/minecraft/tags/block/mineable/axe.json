@@ -344,6 +344,17 @@
     "noctis:bjorn_curtain",
     "noctis:bjorn_pew_left",
     "noctis:bjorn_pew_middle",
-    "noctis:bjorn_pew_right"
+    "noctis:bjorn_pew_right",
+    "noctis:ghostwood_log",
+    "noctis:stripped_ghostwood_log",
+    "noctis:ghostwood_planks",
+    "noctis:ghostwood_stairs",
+    "noctis:ghostwood_slab",
+    "noctis:ghostwood_fence",
+    "noctis:ghostwood_fence_gate",
+    "noctis:ghostwood_door",
+    "noctis:ghostwood_trapdoor",
+    "noctis:ghostwood_button",
+    "noctis:ghostwood_pressure_plate"
   ]
 }

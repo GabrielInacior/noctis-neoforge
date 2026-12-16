@@ -1011,6 +1011,56 @@
         },
         {
           "type": "minecraft:item",
+          "name": "noctis:eternal_bjorn_helmet",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:eternal_bjorn_chestplate",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:eternal_bjorn_leggings",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:eternal_bjorn_boots",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:eternal_bjorn_blade",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "noctis:moonclaw",
           "weight": 3
         },
@@ -1037,6 +1087,11 @@
         {
           "type": "minecraft:item",
           "name": "noctis:thornroot_staff",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:skullsplitter",
           "weight": 3
         },
         {
@@ -1071,7 +1126,7 @@
         },
         {
           "type": "minecraft:empty",
-          "weight": 20
+          "weight": 25
         }
       ]
     },

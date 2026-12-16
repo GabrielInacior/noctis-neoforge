@@ -416,8 +416,8 @@ final class Web {
   }
 
   static int need(int level) {
-    // A slow road: level 8 is about 55 kills, level 28 about 8,000 XP, level 100 a long campaign.
-    return 25 + level * 9 + level * level * 11 / 20;
+    // A long road: level 8 is about 85 kills, level 28 about 25,000 XP, level 100 a campaign of dozens of hours.
+    return 40 + level * 20 + level * level * 7 / 5;
   }
 
   static int spent(long[] bits) {
@@ -477,14 +477,60 @@ final class Web {
     if (line != null) say(p, T.tr(line));
   }
 
-  /** Experience for a kill scales with the victim's toughness. */
+  /** Boss slot used to remember first kills: Dread elders and trials 0..9, Threshold sovereigns 16+f, Gehena kings 32+f; -1 for anything else. */
+  static int bossKey(LivingEntity victim) {
+    if (victim instanceof Dread.Boss b) return b.kind();
+    int f = Sovereigns.boss(victim);
+    return f > 0 ? (victim.getPersistentData().getIntOr("ancient", 0) == 1 ? 32 : 16) + f : -1;
+  }
+
+  /** Spawn reasons that make a kill cheap: nothing a player can build or summon at will should feed the level. */
+  static boolean cheapSpawn(LivingEntity victim) {
+    if (victim.getPersistentData().contains("noctisChoir")) return true;
+    if (!(victim instanceof net.minecraft.world.entity.Mob m) || m.getSpawnType() == null) return false;
+    return switch (m.getSpawnType()) {
+      case SPAWNER, TRIAL_SPAWNER, MOB_SUMMONED, REINFORCEMENT, JOCKEY, BREEDING, COMMAND, DISPENSER, SPAWN_ITEM_USE, BUCKET -> true;
+      default -> false;
+    };
+  }
+
+  /** A boss pays this share of the level being climbed the first time a player fells it, and a twentieth of that afterwards. */
+  static final double BOSS_SHARE = .8, REPEAT_SHARE = .05;
+
+  /** Kills allowed per minute at full value; beyond that a grinder pays half, then five percent. */
+  static final int FARM_RATE = 14;
+  static final double FARM_TAIL = .05;
+
+  /** Multiplier for the kill about to count: 1 up to FARM_RATE kills in a rolling minute, .5 up to twice that, .15 beyond. */
+  static double saturation(ServerPlayer p) {
+    long t = now(p);
+    if (t - data(p).getLongOr("farmwin", 0) >= 1200) {
+      data(p).putLong("farmwin", t);
+      put(p, "farmkills", 0);
+    }
+    int n = get(p, "farmkills") + 1;
+    put(p, "farmkills", n);
+    return n <= FARM_RATE ? 1 : n <= 2 * FARM_RATE ? .5 : FARM_TAIL;
+  }
+
+  /**
+   * Experience for a kill scales with the victim's toughness. A boss pays four fifths of the level being
+   * climbed, and only the first time a player fells it; later kills pay a twentieth of that, so summoning a
+   * cheap trial again and again is for the drops and never for levels.
+   */
   static void kill(ServerPlayer p, LivingEntity victim) {
     double xp = Math.max(3, victim.getMaxHealth() / 2);
-    // A boss is worth about one level at the level it was made for, never more.
-    if (Dread.BOSS.get() == victim.getType() || Sovereigns.boss(victim) > 0) xp *= 1.5;
-    else {
+    int key = bossKey(victim);
+    if (key >= 0) {
+      xp = need(level(p)) * BOSS_SHARE;
+      long seen = data(p).getLongOr("bossxp", 0);
+      if ((seen & (1L << key)) != 0) xp *= REPEAT_SHARE;
+      else data(p).putLong("bossxp", seen | (1L << key));
+    } else {
       xp *= window(level(p), victim.level().dimension());
-      if (Veil.eclipsed(victim)) xp *= 2;
+      if (Veil.eclipsed(victim)) xp *= 1.5;
+      if (cheapSpawn(victim)) xp *= .1;
+      xp *= saturation(p);
     }
     gainXp(p, Math.max(1, (int) Math.round(xp)));
   }

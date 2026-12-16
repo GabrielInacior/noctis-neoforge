@@ -1,0 +1,219 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_vesper_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_vesper_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_vesper_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_vesper_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_vesper_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_strigoi_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_strigoi_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_strigoi_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_strigoi_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_strigoi_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_lilin_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_lilin_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_lilin_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_lilin_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_lilin_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_draugr_blade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_draugr_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_draugr_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_draugr_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:exalted_draugr_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:sanguine_scythe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:crimson_scythe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:reaper_scythe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8
+        }
+      ]
+    }
+  ],
+  "random_sequence": "noctis:chests/towns/armoury_cinder"
+}

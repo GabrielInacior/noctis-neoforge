@@ -2,7 +2,6 @@
   "type": "minecraft:jigsaw",
   "biomes": [
     "minecraft:dark_forest",
-    "noctis:bosque_rubro",
     "noctis:thornlands"
   ],
   "max_distance_from_center": 80,

@@ -1,0 +1,100 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/alchemy",
+   "w": 480,
+   "h": 342,
+   "cap": "Herbs and brews of the alchemy stations."
+  },
+  {
+   "t": "h",
+   "text": "Getting seeds"
+  },
+  {
+   "t": "p",
+   "text": "Breaking short grass, tall grass or ferns gives a one in twelve chance of dropping a random herb: garlic itself or the seeds of wolfsbane, nightshade, mandrake or moonpetal. Creative players do not get drops. Garlic is planted directly; the others are planted as seeds."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "garlic",
+    "wolfsbane_seeds",
+    "nightshade_seeds",
+    "mandrake_seeds",
+    "moonpetal_seeds"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Growing rules"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Plant",
+    "Grows when",
+    "Used for"
+   ],
+   "rows": [
+    [
+     "Garlic",
+     "Any light",
+     "Garlic Ward decoction, vampire oil, Garlic Charm and Braid"
+    ],
+    [
+     "Wolfsbane",
+     "Any light",
+     "Bane, beast oil, Stormheart, wolf fetish, Wolfsbane Sachet"
+    ],
+    [
+     "Nightshade",
+     "Only in shade: light level 11 or lower",
+     "Mistform, Sunshield, Owlsight"
+    ],
+    [
+     "Mandrake",
+     "Any light",
+     "Barkskin, beast draught, bear fetish, rootstone"
+    ],
+    [
+     "Moonpetal",
+     "Only under the night sky",
+     "Moonfury, Wildheart, stag fetish, spiritstone, moon dust"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Dangers"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Eating garlic sickens vampires: 4 magic damage, ten seconds of nausea and twenty of weakness.",
+    "Eating nightshade poisons everyone who is not a vampire for five seconds.",
+    "A Garlic Braid weakens and slows any vampire within six blocks (three vertically) and burns them with garlic. Hang one over your door if you are a hunter or a villager."
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "garlic_braid"
+  },
+  {
+   "t": "h",
+   "text": "Brewing stand"
+  },
+  {
+   "t": "p",
+   "text": "An Awkward Potion plus garlic, wolfsbane, nightshade or mandrake brews a potion of Garlic Ward, Bane, Owlsight or Barkskin in a vanilla brewing stand. The stations in [[alchemy_overview|Alchemy]] make stronger versions."
+  },
+  {
+   "t": "recipe",
+   "result": "garlic_charm"
+  },
+  {
+   "t": "recipe",
+   "result": "wolfsbane_sachet"
+  }
+ ]
+}

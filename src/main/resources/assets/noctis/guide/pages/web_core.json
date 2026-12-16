@@ -1,0 +1,74 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The middle of the Web belongs to your pact. The inner ring holds the **eight talents** below. The outer ring holds the **four innate powers**, each followed by an upgrade, and four general talents. The first active power is free for a bound character."
+  },
+  {
+   "t": "h",
+   "text": "Talents"
+  },
+  {
+   "t": "h3",
+   "text": "Vampire"
+  },
+  {
+   "t": "web",
+   "what": "talents",
+   "pact": 1
+  },
+  {
+   "t": "h3",
+   "text": "Werewolf"
+  },
+  {
+   "t": "web",
+   "what": "talents",
+   "pact": 2
+  },
+  {
+   "t": "h3",
+   "text": "Hunter"
+  },
+  {
+   "t": "web",
+   "what": "talents",
+   "pact": 3
+  },
+  {
+   "t": "h",
+   "text": "Innate powers"
+  },
+  {
+   "t": "p",
+   "text": "The innate powers are the five arts of the quick wheel until you replace them from the Art Library. Costs and cooldowns are the base ones."
+  },
+  {
+   "t": "h3",
+   "text": "Vampire"
+  },
+  {
+   "t": "web",
+   "what": "powers",
+   "pact": 1
+  },
+  {
+   "t": "h3",
+   "text": "Werewolf"
+  },
+  {
+   "t": "web",
+   "what": "powers",
+   "pact": 2
+  },
+  {
+   "t": "h3",
+   "text": "Hunter"
+  },
+  {
+   "t": "web",
+   "what": "powers",
+   "pact": 3
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:gloam_marsh",
+    "noctis:gloam_caverns"
+  ],
+  "spawners": {
+    "type": "noctis:mist_weaver",
+    "weight": 12,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

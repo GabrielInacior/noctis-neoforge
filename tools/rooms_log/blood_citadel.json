@@ -1,0 +1,124 @@
+{
+ "rooms": [
+  {
+   "kind": "barracks",
+   "x1": 26,
+   "z1": 26,
+   "x2": 54,
+   "z2": 46,
+   "y1": 8,
+   "y2": 16,
+   "pieces": 84,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "prison_block",
+   "x1": 70,
+   "z1": 26,
+   "x2": 98,
+   "z2": 46,
+   "y1": 8,
+   "y2": 16,
+   "pieces": 22,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "crypt_hall",
+   "x1": 26,
+   "z1": 54,
+   "x2": 46,
+   "z2": 92,
+   "y1": 8,
+   "y2": 16,
+   "pieces": 41,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 78,
+   "z1": 54,
+   "x2": 98,
+   "z2": 78,
+   "y1": 8,
+   "y2": 16,
+   "pieces": 29,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "torture_chamber",
+   "x1": 78,
+   "z1": 82,
+   "x2": 98,
+   "z2": 96,
+   "y1": 8,
+   "y2": 16,
+   "pieces": 18,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 38,
+   "z1": 38,
+   "x2": 58,
+   "z2": 56,
+   "y1": 18,
+   "y2": 26,
+   "pieces": 40,
+   "asked": 12,
+   "undone": 0
+  },
+  {
+   "kind": "chapel",
+   "x1": 66,
+   "z1": 38,
+   "x2": 86,
+   "z2": 56,
+   "y1": 18,
+   "y2": 26,
+   "pieces": 44,
+   "asked": 12,
+   "undone": 0
+  },
+  {
+   "kind": "armory",
+   "x1": 48,
+   "z1": 48,
+   "x2": 76,
+   "z2": 76,
+   "y1": 28,
+   "y2": 37,
+   "pieces": 17,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "library",
+   "x1": 48,
+   "z1": 48,
+   "x2": 76,
+   "z2": 76,
+   "y1": 37,
+   "y2": 46,
+   "pieces": 56,
+   "asked": 29,
+   "undone": 0
+  },
+  {
+   "kind": "antechamber",
+   "x1": 48,
+   "z1": 48,
+   "x2": 76,
+   "z2": 76,
+   "y1": 46,
+   "y2": 55,
+   "pieces": 25,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

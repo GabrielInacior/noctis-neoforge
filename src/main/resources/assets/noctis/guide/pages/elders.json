@@ -1,0 +1,27 @@
+{
+ "blocks": [
+  {
+   "t": "rites",
+   "filter": "elder"
+  },
+  {
+   "t": "p",
+   "text": "At Blood Level 18 you may call an elder by rite: Maren of Vesper, Hrodulf of Frostfang or Aldric of the Dawn Order. The elders also come by themselves: at standing -60 a clan sends its elder for you by night."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Elders have 900 to 1,100 health. Each drops an **Elder Heart**, which grants one permanent extra heart. Each player can absorb three.",
+    "A fourth elder, [[bjarnulf|Jarl Bjarnulf]], wakes in the great mead hall of Bjornheim; he is a lair boss and has no rite."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "elder"
+    }
+   ]
+  }
+ ]
+}

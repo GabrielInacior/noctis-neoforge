@@ -1,0 +1,21 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Noctis adds two kinds of farming: herbs for alchemy (garlic, wolfsbane, nightshade, mandrake and moonpetal) and the Bloodrose, the flower that gives petals for Blood Vials and many rites. Neither needs special soil."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[crops_herbs|The five herbs]]: seeds, light rules and what each brews.",
+    "[[bloodrose|The Bloodrose]]: grow it in the dim and harvest petals.",
+    "[[estate|The Estate]] covers blood from kills: basins and presses."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Seeds also drop from Heart Blooms and from cut grass. A small walled plot near your door, lit as dim as the plant needs, is all most players ever build."
+  }
+ ]
+}

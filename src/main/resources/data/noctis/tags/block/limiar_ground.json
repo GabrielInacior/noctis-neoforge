@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "noctis:twilight_sod",
+      "required": false
+    },
+    {
+      "id": "noctis:silver_turf",
+      "required": false
+    },
+    {
+      "id": "noctis:heather_turf",
+      "required": false
+    },
+    {
+      "id": "noctis:silverwood_duff",
+      "required": false
+    },
+    {
+      "id": "noctis:gloam_peat",
+      "required": false
+    },
+    {
+      "id": "noctis:gloam_loam",
+      "required": false
+    },
+    {
+      "id": "noctis:pale_gravel",
+      "required": false
+    },
+    {
+      "id": "noctis:mirror_sand",
+      "required": false
+    },
+    {
+      "id": "noctis:gloamstone",
+      "required": false
+    },
+    {
+      "id": "noctis:polished_gloamstone",
+      "required": false
+    }
+  ]
+}

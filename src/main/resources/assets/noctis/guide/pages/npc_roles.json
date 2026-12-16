@@ -1,0 +1,110 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every resident has a faction, a role and a rank from 1 to 5. The role decides what they sell; the title depends on the pact."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Role",
+    "Vampires",
+    "Werewolves",
+    "Hunters",
+    "=Bjornheim"
+   ],
+   "rows": [
+    [
+     "Merchant",
+     "Blood Merchant",
+     "Trader",
+     "Quartermaster",
+     "Trader"
+    ],
+    [
+     "Smith",
+     "Bladewright",
+     "Bonesmith",
+     "Armorer",
+     "Axewright"
+    ],
+    [
+     "Alchemist",
+     "Hemomancer",
+     "Herbalist",
+     "Apothecary",
+     "Mead-brewer"
+    ],
+    [
+     "Scholar",
+     "Archivist",
+     "Seer",
+     "Chronicler",
+     "Skald"
+    ],
+    [
+     "Noble",
+     "Noble",
+     "Packlord",
+     "Captain",
+     "=Jarl"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rank",
+    "Vampires",
+    "Werewolves",
+    "Hunters",
+    "=Bjornheim"
+   ],
+   "rows": [
+    [
+     "=1",
+     "Thrall",
+     "Pup",
+     "Novice",
+     "Thrall"
+    ],
+    [
+     "=2",
+     "Sworn",
+     "Hunter",
+     "Warden",
+     "=Karl"
+    ],
+    [
+     "=3",
+     "Courtier",
+     "Fang",
+     "Knight",
+     "Housecarl"
+    ],
+    [
+     "=4",
+     "Lord",
+     "Alpha",
+     "Commander",
+     "=Jarl"
+    ],
+    [
+     "=5",
+     "Elder",
+     "Elder",
+     "Grandmaster",
+     "High Jarl"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Talk to a **noble** for a contract; sneak and talk to see their wares.",
+    "A resident who is frightened, resting or angry will not trade.",
+    "Nobles are rank 4 by default; the others are rank 1 to 3."
+   ]
+  }
+ ]
+}

@@ -97,6 +97,12 @@ final class Spoils {
     t("pyre_archer", "cursed_bone:40", "ember_core:30", "silver_shot:25");
     t("grave_champion", "cursed_bone:60", "bloodstone:35", "blank_rune:20", "moonsteel:20");
     t("grave_herald", "cursed_bone:50", "blank_rune:30", "ectoplasm:30");
+    // The Limiar: its own materials (spirit pearls, spirit quartz, mirror silver) plus a few vanilla trinkets.
+    t("mirror_double", "mirror_silver:55", "spirit_pearl:8", "ectoplasm:30", "amethyst_shard:25");
+    t("ferryman", "spirit_pearl:30", "ectoplasm:45", "cursed_bone:20", "ender_pearl:6");
+    t("mist_weaver", "spirit_quartz:45", "ectoplasm:35", "silverbloom:20");
+    t("lantern_moth", "ectoplasm:20", "glowstone_dust:45", "silverbloom:10");
+    t("silver_stag", "spirit_pearl:100", "silverbloom:60", "spirit_quartz:35");
   }
 
   static void t(String creature, String... drops) {
@@ -115,8 +121,15 @@ final class Spoils {
     for (String d : table) {
       String[] k = d.split(":");
       int chance = Integer.parseInt(k[1]) + (byPlayer ? 0 : -15);
-      if (r.nextInt(100) < chance) dead.spawnAtLocation(l, new ItemStack(Foundry.item(k[0]), k[0].equals("silver_shot") ? 2 + r.nextInt(4) : 1));
+      if (r.nextInt(100) < chance) dead.spawnAtLocation(l, new ItemStack(drop(k[0]), k[0].equals("silver_shot") ? 2 + r.nextInt(4) : 1));
     }
+  }
+
+  /** A drop by id: a Noctis item, or else a vanilla one (glowstone dust, amethyst shard, ender pearl). */
+  static net.minecraft.world.item.Item drop(String id) {
+    if (Foundry.items.containsKey(id)) return Foundry.item(id);
+    var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(id));
+    return item == net.minecraft.world.item.Items.AIR ? Foundry.item("ectoplasm") : item;
   }
 
   /** Vanilla undead and spirits feed the same economy when a bound player kills them. */

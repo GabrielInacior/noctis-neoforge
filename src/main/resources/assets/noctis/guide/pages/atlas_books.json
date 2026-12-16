@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every book opens this same Guide. The Atlas opens where you left off; each Codex opens at the start of its pact, which is handy to hand to a friend who has just bound."
+  },
+  {
+   "t": "h",
+   "text": "Noctis Atlas (every pact)"
+  },
+  {
+   "t": "recipe",
+   "result": "grimorio"
+  },
+  {
+   "t": "h",
+   "text": "Codex Sanguinis (vampire)"
+  },
+  {
+   "t": "recipe",
+   "result": "codex_vesper"
+  },
+  {
+   "t": "h",
+   "text": "Codex Lupinus (werewolf)"
+  },
+  {
+   "t": "recipe",
+   "result": "codex_frost"
+  },
+  {
+   "t": "h",
+   "text": "Codex Aurorae (hunter)"
+  },
+  {
+   "t": "recipe",
+   "result": "codex_dawn"
+  },
+  {
+   "t": "p",
+   "text": "The Atlas is also used on a Pact Altar to start a rite, and on the Seal patterns of the Threshold. See [[rites_overview|Rites]]."
+  }
+ ]
+}

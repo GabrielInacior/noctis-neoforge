@@ -1,0 +1,54 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Where",
+     "Overworld, Threshold"
+    ],
+    [
+     "Gear",
+     "Adept (wall at Blood Level 6)"
+    ],
+    [
+     "Gates",
+     "Level 2 altar and Seal; level 6 Trials; level 8 Stage II"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Goals"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Perform one Trial rite at a Pact Altar: [[trials|Trials]]. The first win and Blood Level 8 awaken Stage II: capacity 120 and your form resists damage.",
+    "Trials drop a Pact Upgrade Template, which turns Initiate gear into Adept.",
+    "Spend your first points in the [[web_overview|Blood Web]] and equip arts: [[art_casting|Casting arts]].",
+    "Learn the [[rites_overview|rites]] and the [[alchemy_overview|alchemy stations]]."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "seal"
+    },
+    {
+     "id": "trial"
+    },
+    {
+     "id": "stage2"
+    },
+    {
+     "id": "rune"
+    },
+    {
+     "id": "alchemy"
+    }
+   ]
+  }
+ ]
+}

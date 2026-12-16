@@ -1,0 +1,49 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/gehena_views",
+   "w": 512,
+   "h": 320,
+   "cap": "Gehena: thorn woods, blood seas and glaciers."
+  },
+  {
+   "t": "p",
+   "text": "Gehena is a realm of blood and ember, hostile and massive. Blood Level 55 and up."
+  },
+  {
+   "t": "h",
+   "text": "Rules of the land"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Blood replaces water.** Gehena has no water: lakes, seas and streams are blood. It behaves like water (you can swim, and boats float) and vampires can drink it. Water you pour in becomes blood.",
+    "**Hellfire replaces lava.** It burns and hurts what falls in, but it flows crimson and violet.",
+    "**No vanilla ground.** Gehena builds its ground from its own blocks. Structures that carry vanilla dirt, sand or stone have those terrain blocks turned into the ground of the biome when the chunk generates.",
+    "**Only Gehena's creatures.** No Overworld monster spawns. Natives and the Overworld roster live in every biome, scaled to its depth: see [[gehena_biomes|biomes]].",
+    "**Five houses** rule the land: [[gehena_houses|the houses of Gehena]].",
+    "Every 30 seconds there is a one in three chance that a patrol of the ruling house, two or three strong, appears near you."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why go"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Mine Gehenite and the house gems: [[ores_nether_gehena|Nether and Gehena ores]].",
+    "Trade, take contracts and make enemies of the houses: [[factions_overview|Factions]].",
+    "Face the [[kings|three Kings of Gehena]] (Blood Level 70) and the [[seraph|Hollow Seraph]] (Blood Level 90)."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/gehena_cities",
+   "w": 440,
+   "h": 412,
+   "cap": "The great cities of Gehena."
+  }
+ ]
+}

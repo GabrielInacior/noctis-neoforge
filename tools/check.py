@@ -21,7 +21,7 @@ def png_size(p):
 bloodlines=re.findall(r'new Line\("(\w+)", "[^"]*", "[^"]*", 0x[0-9a-fA-F]+, "(\w+)"',(root/'src/main/java/br/noctis/Bloodline.java').read_text(encoding='utf8'))
 assert len(bloodlines)>=13 and bloodlines[-1][0]=='bjorn',bloodlines
 REF='nightblade'
-template=sorted(p.relative_to(res).as_posix() for p in res.rglob('*') if p.is_file() and REF in p.name and '_hideout' not in p.name)
+template=sorted(p.relative_to(res).as_posix() for p in res.rglob('*') if p.is_file() and REF in p.name and '_hideout' not in p.name and not p.name.startswith('afx_'))  # afx_* are each line's own art-effect props, never a shared template
 assert len(template)>350,len(template)
 gui=a/'textures/gui'
 sizes={'oaths/{}.png':(480,270),'oaths/{}_seal.png':(40,40),'sigils_{}.png':(400,16),'plate_{}.png':(56,22),'book_{}.png':(316,226),'web/backdrop_{}.png':(640,400)}
@@ -97,7 +97,7 @@ for p in files(root/'blockbench','bbmodel'):
  assert (a/'textures/entity'/(p.stem+'.png')).is_file()
 world=d/'worldgen'
 names={s['structure'][7:] for p in files(world/'structure_set') for s in read(p)['structures']}
-assert names=={p.stem for p in files(world/'structure')}
+assert names=={p.stem for p in files(world/'structure')}-{'capela','circulo'}  # the old Overworld Seal sites: tools/world2.py still writes them, the Limiar uses vigil_chapel and moon_circle (tools/limiar_structures.py)
 for k in names:
  assert (d/'structure'/(k+'.nbt')).is_file()
  assert (world/'template_pool'/(k+'.json')).is_file()
@@ -123,6 +123,20 @@ for glass in ('vesper_chalice','vesper_moon','frost_moon','dawn_sun'):
   model=read(a/'models'/(piece['apply']['model'][7:]+'.json'))
   assert model['render_type']=='minecraft:translucent'
   assert model['elements'][0]['from'][2:]==[7] and model['elements'][0]['to'][2:]==[9]
+# Block texture density pass (tools/density.py): the densified faces must keep the size and alpha of their base; stale ones only warn.
+import hashlib
+dm=root/'tools/density_manifest.json'
+if dm.is_file():
+ man=json.loads(dm.read_text(encoding='utf8'));stale=[]
+ for stem,ent in man.items():
+  cur=a/'textures/block'/(stem+'.png')
+  assert cur.is_file(),('density manifest names a missing texture',stem)
+  if hashlib.sha1(cur.read_bytes()).hexdigest()!=ent['out']:stale.append(stem);continue
+  base=root/'tools/density_base'/(stem+'.png')
+  assert base.is_file(),('density base missing',stem)
+  assert png_size(base)==png_size(cur),('density changed the size of',stem)
+ if stale:print(f"WARNING {len(stale)} block textures changed since the density pass (run python tools/density.py):",', '.join(stale[:6]))
+ else:print(f"{len(man)} block textures densified and up to date")
 if len(sys.argv)>1:
  with zipfile.ZipFile(sys.argv[1]) as jar:
   assert not jar.testzip()
@@ -133,5 +147,9 @@ print(f"{len(items)} item definitions, {len(recipes)} recipes, {len(names)} stru
 # Translations: every lang file parses, placeholders match, no orphan keys (tools/i18n.py --check).
 import subprocess
 r=subprocess.run([sys.executable,str(root/'tools/i18n.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
+assert r.returncode==0,r.stdout+r.stderr
+# The Guide book: pages, links, lang keys, recipes, pictures (tools/guide_check.py; docs/GUIDE.md).
+r=subprocess.run([sys.executable,str(root/'tools/guide_check.py')],capture_output=True,text=True,encoding='utf8')
 print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
 assert r.returncode==0,r.stdout+r.stderr

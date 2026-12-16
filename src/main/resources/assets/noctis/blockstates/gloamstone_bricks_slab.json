@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/gloamstone_bricks_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/gloamstone_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/gloamstone_bricks_slab_top"
+    }
+  }
+}

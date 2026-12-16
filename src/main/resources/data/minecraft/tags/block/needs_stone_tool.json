@@ -12,6 +12,8 @@
     "noctis:moonsteel_block",
     "noctis:raw_moonsteel_block",
     "noctis:silver_block",
-    "noctis:raw_silver_block"
+    "noctis:raw_silver_block",
+    "noctis:spirit_quartz_ore",
+    "noctis:mirror_silver_ore"
   ]
 }

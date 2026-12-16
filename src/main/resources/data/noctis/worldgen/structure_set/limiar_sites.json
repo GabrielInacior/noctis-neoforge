@@ -1,0 +1,32 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:ferry_landing",
+      "weight": 2
+    },
+    {
+      "structure": "noctis:mirror_shrine",
+      "weight": 2
+    },
+    {
+      "structure": "noctis:wraith_ruin",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 84,
+    "separation": 56,
+    "salt": 71140003,
+    "exclusions": [
+      {
+        "other_set": "noctis:limiar_dais",
+        "chunk_count": 14
+      },
+      {
+        "other_set": "noctis:limiar_sanctuaries",
+        "chunk_count": 12
+      }
+    ]
+  }
+}

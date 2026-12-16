@@ -1,0 +1,73 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/forms",
+   "w": 400,
+   "h": 482,
+   "cap": "The forms of the werewolf lines grow with the stage."
+  },
+  {
+   "t": "recipe",
+   "result": "presa"
+  },
+  {
+   "t": "h",
+   "text": "What you are"
+  },
+  {
+   "t": "p",
+   "text": "You hold the pact of Fury. Five bloodlines swear on it: [[bl_frost|Frostfang]], [[bl_moonhowl|Moonhowl Pack]], [[bl_bloodmaw|Bloodmaw Ravagers]], [[bl_thornhide|Thornhide Circle]] and the [[bl_bjorn|Bjornheim Hold]]."
+  },
+  {
+   "t": "h",
+   "text": "Gaining Fury"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Every monster kill gives 15 Fury. Food is still consumed.",
+    "Darkness gives you speed.",
+    "Rites, the Blood Web and gear add energy as well: see [[blood_energy|Energy]]."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Dangers"
+  },
+  {
+   "t": "p",
+   "text": "The Silver Brand weakens you and hits you for 1.8x damage, the most of any pact. Beware the Moon Madness affliction. Hunters guard their posts and strike a shapeshifter on sight."
+  },
+  {
+   "t": "h",
+   "text": "Tools of the pack"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Direwolf:** the first form. Bigger and stronger, with speed, leaps and savage bites. Transform in open spaces.",
+    "**Packs and dens:** werewolf settlements gather at their den every evening and all night at the full moon; a howl is answered by neighbouring packs. See [[factions_overview|Factions]].",
+    "**Lunar Seal:** at Blood Level 2, the amethyst block over a lodestone in the stone circle of the Threshold lowers your form cooldown to 26 seconds. See [[seals|Seals]]."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "pact"
+    },
+    {
+     "id": "oath"
+    },
+    {
+     "id": "form"
+    }
+   ]
+  },
+  {
+   "t": "index",
+   "cat": "bloodlines"
+  }
+ ]
+}

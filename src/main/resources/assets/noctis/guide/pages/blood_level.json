@@ -1,0 +1,75 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a level gives"
+  },
+  {
+   "t": "p",
+   "text": "Every Blood Level gives a point for the [[web_overview|Blood Web]], and every second level one more: you start with 4 points and have more than 150 at level 100. The XP to climb from level L is 40 + 20L + 1.4 L squared."
+  },
+  {
+   "t": "h",
+   "text": "Where the XP comes from"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A kill pays half the victim's health (at least 3) times the dimension window below.",
+    "Eclipsed monsters (Blood Moon) pay 1.5x.",
+    "A boss pays 0.8 of the level being climbed, **only the first time** you fell it (5% afterwards).",
+    "Mobs from spawners, summons, minions and boss adds pay 10%.",
+    "More than 14 kills in a rolling minute pay half; beyond 28, only 5%.",
+    "Contracts pay at most a third of the level being climbed."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Dimension windows"
+  },
+  {
+   "t": "p",
+   "text": "Each dimension pays in full while you are inside its level window, then fades to a quarter, so the road keeps leading outward."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Dimension",
+    "Full pay until",
+    "Fades to 25% at",
+    "Multiplier"
+   ],
+   "rows": [
+    [
+     "Overworld",
+     "=18",
+     "=40",
+     "=x1"
+    ],
+    [
+     "=Nether",
+     "=25",
+     "=60",
+     "=x1.5"
+    ],
+    [
+     "=End",
+     "=40",
+     "=75",
+     "=x2"
+    ],
+    [
+     "=Gehena",
+     "flat",
+     "=-",
+     "=x0.4"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Gehena pays 0.4x but its monsters are strong, so a kill still gives about 40 to 110 XP."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "noctis:polished_gloamstone",
+  "result": {
+    "id": "noctis:polished_gloamstone_stairs",
+    "count": 1
+  }
+}

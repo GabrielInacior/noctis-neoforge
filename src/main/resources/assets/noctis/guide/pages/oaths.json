@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "oaths/vesper",
+   "w": 480,
+   "h": 270,
+   "cap": "The vampire hall: one altar per bloodline."
+  },
+  {
+   "t": "h",
+   "text": "The Hall"
+  },
+  {
+   "t": "p",
+   "text": "Binding a pact sends you to the Hall of Oaths, a pocket dimension with one hall per pact. Four aisles (five for the werewolves) lead to an altar for each bloodline, with a showcase of that bloodline's Eternal armour and weapon and the great form of its elder. Damage and hunger are off in the Hall, and it cannot be broken or built in."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Walk an aisle and use its altar to preview the bloodline. Confirm to swear and return to the exact place you left.",
+    "The stone beside the central crossing lets you leave undecided. Come back any time with the Atlas or the command `/noctis hall`."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Oath item"
+  },
+  {
+   "t": "p",
+   "text": "Each bloodline also has an Oath book you can craft: paper, the pact mineral and a bloodline reagent. Using it swears you at once, without visiting the Hall."
+  },
+  {
+   "t": "recipe",
+   "result": "oath_vesper"
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "One oath only. The Elixir of Oblivion breaks it, but it also clears your pact and Blood Level."
+  },
+  {
+   "t": "h",
+   "text": "What an oath gives you"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A passive kit and a set bonus for the armour of that bloodline.",
+    "A signature art and the arts of the bloodline in the Blood Web, plus its forms.",
+    "Armour pieces and a signature weapon in five tiers.",
+    "The unlock of the Web, the Art Library and your first free art. Until you swear, the book and the Web stay locked."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "A vampire oath gives at least 30 seconds of sun shelter on return, in case you come back at noon."
+  },
+  {
+   "t": "index",
+   "cat": "bloodlines"
+  }
+ ]
+}

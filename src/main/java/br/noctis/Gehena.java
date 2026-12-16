@@ -58,6 +58,7 @@ final class Gehena {
 
   static void init() {
     net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Gehena::natives);
+    Purity.init();
     for (String id : ORES) {
       var ore =
           BLOCKS.registerSimpleBlock(

@@ -1,0 +1,119 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Commands"
+  },
+  {
+   "t": "p",
+   "text": "Every command starts with /noctis and works for any player (none needs operator rights). Most are shortcuts for the menus; they exist so that keys can be bound in macros and so that you can play without the menus."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Command",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "=`/noctis`",
+     "Opens the Pact menu"
+    ],
+    [
+     "=`/noctis guide`",
+     "Opens this Guide"
+    ],
+    [
+     "=`/noctis web`",
+     "Opens the Blood Web"
+    ],
+    [
+     "=`/noctis web <node>`",
+     "Takes the node with that number, if it is linked to your web and you have a point"
+    ],
+    [
+     "=`/noctis skill1` to `skill20`",
+     "Takes the matching talent node of the Web core"
+    ],
+    [
+     "=`/noctis equip <slot 1-6> <art>`",
+     "Puts an art in an Art Library slot (-1 clears it)"
+    ],
+    [
+     "=`/noctis modify <art> <mod>`",
+     "Chooses the modifier (0 to 2) of an art, or -1 to clear"
+    ],
+    [
+     "=`/noctis wheel`",
+     "Opens the quick wheel of equipped arts"
+    ],
+    [
+     "=`/noctis cast1` to `cast5`",
+     "Casts the art in that slot"
+    ],
+    [
+     "=`/noctis form`",
+     "Transforms or returns to the mortal shape"
+    ],
+    [
+     "=`/noctis return`",
+     "In the Threshold or in Gehena, returns you toward the Overworld"
+    ],
+    [
+     "=`/noctis hall [line]`",
+     "Enters the Hall of Oaths; with a number from 0 to 11 swears that bloodline"
+    ],
+    [
+     "=`/noctis respec`",
+     "Resets your Web points after the cooldown (see [[web_respec|Respec]])"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "The numbers of nodes, arts and modifiers are the internal order of the game and can change between versions: use the menus unless you are scripting."
+  },
+  {
+   "t": "h",
+   "text": "Configuration"
+  },
+  {
+   "t": "p",
+   "text": "The file is config/noctis-common.toml, created after the first start of a world or server. Changes need a restart."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Setting",
+    "Range",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "=`structureSpacing`",
+     "=0.25 to 8, default 1",
+     "Multiplies the distance between Noctis structures. 2 puts them twice as far apart, 0.5 packs them closer. Affects only chunks generated after the change."
+    ],
+    [
+     "=`structureChance`",
+     "=0 to 1, default 1",
+     "Chance that a chosen spot really generates. Lower it for emptier worlds without changing how far apart the structures that do appear are."
+    ],
+    [
+     "=`worldBrain`",
+     "=true or false, default true",
+     "Keeps the record of faction settlements, territories, relations and what each player owes each faction. Off switches it completely."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Keys and server"
+  },
+  {
+   "t": "p",
+   "text": "All the keys are in Controls under the Noctis category: see [[controls|Controls]]. The client and the server must use the very same JAR."
+  }
+ ]
+}

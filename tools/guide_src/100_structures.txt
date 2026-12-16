@@ -1,0 +1,153 @@
+@page structures_overview | cat=structures | icon=hollow_mist | see=struct_vesper,dungeons_overworld,factions_overview
+title: Structures: A Field Guide ¦ Estruturas: um guia de campo
+summary: Settlements, strongholds and dungeons: how they are placed, what rank means and how to find them. ¦ Assentamentos, fortalezas e masmorras: como são colocados, o que significa o posto e como encontrá-los.
+img: structures_overworld | Landmarks of the Overworld. ¦ Marcos do Mundo Superior.
+Noctis places three families of structures: **settlements** (towns, cities, lodges and bastions where people live), **strongholds** (boss lairs and sanctums) and **dungeons** (ruins with spawners and chests). Each one lives in biomes that suit it. ¦ Noctis coloca três famílias de estruturas: **assentamentos** (vilas, cidades, alojamentos e bastiões onde pessoas vivem), **fortalezas** (covis e santuários de chefes) e **masmorras** (ruínas com geradores e baús). Cada uma vive em biomas que combinam com ela.
+# How the world is spread ¦ Como o mundo é espalhado
+- Every structure has its own spacing. Sets are ranked, and a set keeps clear of the sets above it, so a capital never stands next to another capital. ¦ Toda estrutura tem seu próprio espaçamento. Os conjuntos têm posto, e cada conjunto fica longe dos conjuntos acima dele, então uma capital nunca fica ao lado de outra capital.
+- The config `structureSpacing` (0.25 to 8, default 1) scales every gap and `structureChance` (0 to 1) thins them out. See [[commands_config|Commands and Config]]. ¦ A configuração `structureSpacing` (0,25 a 8, padrão 1) escala todas as distâncias e `structureChance` (0 a 1) as diminui. Veja [[commands_config|Comandos e configuração]].
+- In the Threshold and in Gehena the sets are tuned separately: see [[limiar_world|the Threshold]] and [[gehena_world|Gehena]]. ¦ No Limiar e em Gehena os conjuntos são ajustados separadamente: veja [[limiar_world|o Limiar]] e [[gehena_world|Gehena]].
+# Rank ¦ Posto
+Every settlement has a size class from 1 (a camp or a shrine) to 5 (a capital). Rank decides how much influence it gives its faction: [[factions_overview|Factions and Society]]. ¦ Todo assentamento tem uma classe de tamanho de 1 (acampamento ou santuário) a 5 (capital). O posto decide quanta influência dá à sua facção: [[factions_overview|Facções e sociedade]].
+# How to find them ¦ Como encontrá-los
+- Explore the biomes listed on each page: they are the only places where the structure can start. ¦ Explore os biomas listados em cada página: são os únicos lugares onde a estrutura pode começar.
+- In creative or with permission, `/locate structure noctis:<id>` finds the nearest one. ¦ No criativo ou com permissão, `/locate structure noctis:<id>` encontra a mais próxima.
+- Towns of a faction stand in the biomes that faction likes. ¦ As vilas de uma facção ficam nos biomas que a facção prefere.
+!tip Settlements are safe places to trade and take contracts as long as your standing with the owner is not hostile. Dungeons are not. ¦ Assentamentos são lugares seguros para trocar e aceitar contratos enquanto sua reputação com o dono não for hostil. Masmorras não são.
+
+@page struct_vesper | cat=structures | icon=bloodstone | see=structures_overview,pact_vampire
+title: House Vesper ¦ Casa Vesper
+summary: Vesper Town, Manor, Castle, City, the Blood Cathedral and their outposts. ¦ Vila, Solar, Castelo e Cidade Vesper, a Catedral de Sangue e seus postos.
+img: vesper_town | Vesper Town. ¦ Vila Vesper.
+House Vesper is the great house of the vampires of the Overworld. Its places lie in dark forests, pale gardens and swamps. ¦ A Casa Vesper é a grande casa dos vampiros do Mundo Superior. Seus lugares ficam em florestas escuras, jardins pálidos e pântanos.
+T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
+R| Vesper Town ¦ Vila Vesper | 3 | Dark forest, pale garden ¦ Floresta escura, jardim pálido
+R| Vesper Castle ¦ Castelo Vesper | 4 | Dark forest ¦ Floresta escura
+R| Vesper City ¦ Cidade Vesper | 5 | Dark forest, pale garden, swamp ¦ Floresta escura, jardim pálido, pântano
+R| Vesper Manor ¦ Solar Vesper | 2 | Dark forest, pale garden ¦ Floresta escura, jardim pálido
+R| Blood Cathedral ¦ Catedral de Sangue | 3 | Dark forest, pale garden, swamp ¦ Floresta escura, jardim pálido, pântano
+R| Scarlet Belfry ¦ Campanário Escarlate | 1 | Dark forest, pale garden, swamp ¦ Floresta escura, jardim pálido, pântano
+R| Velvet Caravan ¦ Caravana de Veludo | 1 | Dark forest, Thornlands of Gehena ¦ Floresta escura, Terras espinhosas de Gehena
+R| Blood Shrine ¦ Santuário de Sangue | 1 | Nether wastes and crimson forest ¦ Ermos do Nether e floresta carmesim
+img: cathedral | The Blood Cathedral. ¦ A Catedral de Sangue.
+The cities are courts of nobles who sleep by day and wake at dusk: see [[npc_schedules|Schedules]]. The Blood Shrine in the Nether has a 50 percent chance of an Ascendant template in its treasure chests. ¦ As cidades são cortes de nobres que dormem de dia e acordam ao anoitecer: veja [[npc_schedules|Rotinas]]. O Santuário de Sangue no Nether tem 50 por cento de chance de um molde Ascendente em seus baús de tesouro.
+- Other vampire sites of bloodline interest: the Strigoi Crypt (swamps and dark forests), the Lilin Spire (birch and flower forests, cherry groves, swamps) and the Draugr Barrow (plains, meadows, hills and taiga). ¦ Outros sítios vampíricos ligados a linhagens: a Cripta Strigoi (pântanos e florestas escuras), a Torre Lilin (florestas de bétulas e de flores, bosques de cerejeiras, pântanos) e o Túmulo Draugr (planícies, prados, colinas e taiga).
+
+@page struct_frostfang | cat=structures | icon=moonsteel | see=structures_overview,pact_werewolf
+title: Frostfang and the Packs ¦ Frostfang e as Matilhas
+summary: Frostfang Lodge, Fang Hold and the camps of the Moonhowl, Bloodmaw and Thornhide packs. ¦ Alojamento Frostfang, Fortaleza Fang e os acampamentos das matilhas Moonhowl, Bloodmaw e Thornhide.
+The werewolf packs live in cold and wild country. ¦ As matilhas de lobisomens vivem em terras frias e selvagens.
+T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
+R| Frostfang Lodge ¦ Alojamento Frostfang | 3 | Taiga, snowy taiga, old growth ¦ Taiga, taiga nevada, floresta antiga
+R| Fang Hold ¦ Fortaleza Fang | 4 | Taiga, snowy taiga, grove, snowy plains ¦ Taiga, taiga nevada, bosque, planícies nevadas
+R| Frost Longhouse ¦ Casa Comprida da Geada | 2 | Snowy taiga, snowy plains, grove, taiga ¦ Taiga nevada, planícies nevadas, bosque, taiga
+R| Winter Lodge ¦ Alojamento de Inverno | 2 | Taiga, snowy taiga, grove, snowy plains ¦ Taiga, taiga nevada, bosque, planícies nevadas
+R| Winter Moot ¦ Assembleia de Inverno | 2 | Taiga, snowy plains ¦ Taiga, planícies nevadas
+R| Moonhowl Circle ¦ Círculo Moonhowl | 1 | Plains, meadow, snowy plains ¦ Planícies, prado, planícies nevadas
+R| Bloodmaw Camp ¦ Acampamento Bloodmaw | 1 | Badlands, savanna ¦ Terras áridas, savana
+R| Thornhide Grove ¦ Bosque Thornhide | 1 | Pine and spruce forest, jungle, forest, flower forest ¦ Floresta de pinheiros e de abetos, selva, floresta, floresta de flores
+R| Werewolf Den ¦ Covil de Lobisomens | dungeon ¦ masmorra | Taiga, snowy taiga, grove, snowy plains ¦ Taiga, taiga nevada, bosque, planícies nevadas
+Packs gather at their den every evening and hold a moot on full-moon nights. A stranger who lingers on their ground is howled at and then charged with trespass: see [[npc_schedules|Schedules]]. ¦ As matilhas se reúnem em seu covil todo anoitecer e fazem uma assembleia nas noites de lua cheia. Um estranho que se demora em suas terras é recebido com uivos e depois acusado de invasão: veja [[npc_schedules|Rotinas]].
+
+@page struct_bjornheim | cat=structures | icon=bjorn_blade | see=structures_overview,bjarnulf
+title: Bjornheim ¦ Bjornheim
+summary: A Norse hold of werewolves: the steading, the longships and the great mead hall. ¦ Um forte nórdico de lobisomens: a herdade, os drakkars e o grande salão de hidromel.
+Bjornheim is a hold of its own, allied with Frostfang. Its folk speak of axes, mead and sagas. ¦ Bjornheim é um forte à parte, aliado de Frostfang. Seu povo fala de machados, hidromel e sagas.
+T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
+R| Bjornheim Steading ¦ Herdade de Bjornheim | 3 | Taiga, snowy taiga, old growth, grove, snowy plains, hills ¦ Taiga, taiga nevada, floresta antiga, bosque, planícies nevadas, colinas
+R| Bjorn Longship ¦ Drakkar de Bjorn | 1 | Beaches, cold oceans, rivers, stony shores ¦ Praias, oceanos frios, rios, costas rochosas
+R| Bjornheim Mead Hall ¦ Salão de Hidromel de Bjornheim | lair ¦ covil | Taiga, snowy taiga, grove, snowy slopes, hills ¦ Taiga, taiga nevada, bosque, encostas nevadas, colinas
+The traders of Bjornheim sell honey and axes; the mead-brewers sell barkskin salves; the Jarl sells an Eternal blade at the top standing. The mead hall holds the lair of [[bjarnulf|Jarl Bjarnulf]]. ¦ Os mercadores de Bjornheim vendem mel e machados; os cervejeiros de hidromel vendem unguentos de casca; o Jarl vende uma lâmina Eterna no maior nível de reputação. O salão de hidromel guarda o covil do [[bjarnulf|Jarl Bjarnulf]].
+img: bjornheim | Bjornheim. ¦ Bjornheim.
+
+@page struct_dawn | cat=structures | icon=sunstone | see=structures_overview,pact_hunter
+title: The Dawn Order and the Hunters ¦ A Ordem da Aurora e os Caçadores
+summary: Bastions, hospices, watchtowers and the lonely posts of the hunters' schools. ¦ Bastiões, hospícios, torres de vigia e os postos solitários das escolas de caçadores.
+The hunters keep order in open country and hold their own schools of the craft. ¦ Os caçadores mantêm a ordem no campo aberto e guardam suas próprias escolas do ofício.
+T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
+R| Dawn Bastion ¦ Bastião da Aurora | 3 | Plains, meadow, sunflower plains, hills ¦ Planícies, prado, planícies de girassol, colinas
+R| Hunter Village ¦ Aldeia dos Caçadores | 3 | Plains, meadow, sunflower plains, savanna, hills ¦ Planícies, prado, planícies de girassol, savana, colinas
+R| Seraph Gate ¦ Portal do Serafim | 3 | Gehena, every surface biome ¦ Gehena, todo bioma de superfície
+R| Dawn Chapel ¦ Capela da Aurora | 2 | Plains, meadow, sunflower plains, forest ¦ Planícies, prado, planícies de girassol, floresta
+R| Lantern Hospice ¦ Hospício das Lanternas | 2 | Plains, meadow ¦ Planícies, prado
+R| Hunters' Last Stand ¦ Última Resistência dos Caçadores | 2 | Nether: soul sand valley, basalt deltas, warped forest ¦ Nether: vale de areia das almas, deltas de basalto, floresta distorcida
+R| Ember Bastion ¦ Bastião de Brasas | 2 | Plains, meadow, sunflower plains, savanna, hills ¦ Planícies, prado, planícies de girassol, savana, colinas
+R| Gunwarden Watchtower ¦ Torre de Vigia Gunwarden | 1 | Hills, plains, meadow, savanna, stony shore ¦ Colinas, planícies, prado, savana, costa rochosa
+R| Witchfinder Pyre ¦ Pira do Caça-Bruxas | 1 | Plains, sunflower plains, meadow, savanna ¦ Planícies, planícies de girassol, prado, savana
+R| Nightblade Hideout ¦ Esconderijo Nightblade | 1 | Forest, birch forest, taiga, plains, dark forest ¦ Floresta, floresta de bétulas, taiga, planícies, floresta escura
+R| Arcanum Observatory ¦ Observatório Arcanum | 1 | Meadow, cherry grove, windswept hills and forest ¦ Prado, bosque de cerejeiras, colinas e floresta ventosas
+Hunters drill by day, pray at dusk and keep two shifts of watch at night. Their guards strike shapeshifters on sight. Hunters' Last Stand, in the Nether, has a 50 percent chance of an Ascendant template in its treasure chests. ¦ Os caçadores treinam de dia, rezam ao anoitecer e mantêm dois turnos de vigília à noite. Seus guardas atacam metamorfos ao avistá-los. A Última Resistência dos Caçadores, no Nether, tem 50 por cento de chance de um molde Ascendente em seus baús de tesouro.
+
+@page struct_threshold | cat=structures | icon=capela | see=limiar_world,seals,sovereigns
+title: Sites of the Threshold ¦ Sítios do Limiar
+summary: Chapel, stone circle, dais, ferry landing, mirror shrine and wraith ruin. ¦ Capela, círculo de pedras, estrado, embarcadouro, santuário do espelho e ruína espectral.
+T| Site ¦ Sítio | Biomes ¦ Biomas | Use ¦ Uso
+R| Chapel ¦ Capela | Pale Heath, Shrine Downs, Silverwood ¦ Charneca Pálida, Colinas dos Santuários, Mata Prateada | The [[seals|Crimson Seal]] ¦ O [[seals|Selo Carmesim]]
+R| Stone Circle ¦ Círculo de Pedras | Shrine Downs, Wraith Moors, Pale Heath ¦ Colinas dos Santuários, Brejos dos Espectros, Charneca Pálida | The [[seals|Lunar Seal]] ¦ O [[seals|Selo Lunar]]
+R| Sovereign Dais ¦ Estrado do Soberano | Pale Heath, Shrine Downs, Wraith Moors ¦ Charneca Pálida, Colinas dos Santuários, Brejos dos Espectros | The altar of the [[sovereigns|Sovereigns]] ¦ O altar dos [[sovereigns|Soberanos]]
+R| Ferry Landing ¦ Embarcadouro | Mirror Shallows, Gloam Marsh, Spirit Fen ¦ Rasos do Espelho, Pântano Sombrio, Charco dos Espíritos | A chest and a Ferryman spawner ¦ Um baú e um gerador de Barqueiro
+R| Mirror Shrine ¦ Santuário do Espelho | Shrine Downs, Pale Heath, Silverwood, Spirit Fen ¦ Colinas dos Santuários, Charneca Pálida, Mata Prateada, Charco dos Espíritos | A chest and a Mirror Double spawner ¦ Um baú e um gerador de Duplo do Espelho
+R| Wraith Ruin ¦ Ruína Espectral | Wraith Moors, Glass Cliffs, Pale Heath ¦ Brejos dos Espectros, Penhascos de Vidro, Charneca Pálida | A chest and a Wailing Spirit spawner ¦ Um baú e um gerador de Espírito Lamentoso
+The Threshold has about three sites for every hundred by hundred chunks, so they are far apart. ¦ O Limiar tem cerca de três sítios para cada cem por cem chunks, então ficam distantes uns dos outros.
+img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
+
+@page struct_gehena | cat=structures | icon=thorn_diadem | see=gehena_world,gehena_houses
+title: Cities and Strongholds of Gehena ¦ Cidades e fortalezas de Gehena
+summary: Courts, keeps, palaces, warrens and monasteries of the five houses. ¦ Cortes, fortalezas, palácios, tocas e mosteiros das cinco casas.
+T| Place ¦ Lugar | House ¦ Casa | Rank ¦ Posto | Biomes ¦ Biomas
+R| Thorn Court ¦ Corte dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 3 | Thornlands, Weeping Grove ¦ Terras espinhosas, Bosque chorão
+R| Thorn Capital ¦ Capital dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 5 | Thornlands, Weeping Grove ¦ Terras espinhosas, Bosque chorão
+R| Ivory Keep ¦ Fortaleza de Marfim | Pale Dynasty ¦ Dinastia Pálida | 3 | Ivory Wastes, Mirror Lakes ¦ Ermos de marfim, Lagos-espelho
+R| Pale Necropolis ¦ Necrópole Pálida | Pale Dynasty ¦ Dinastia Pálida | 4 | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas
+R| Cinder Palace ¦ Palácio de Cinzas | Cinder Pact ¦ Pacto de Cinzas | 3 | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana
+R| Forge City ¦ Cidade-Forja | Cinder Pact ¦ Pacto de Cinzas | 4 | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana
+R| Ashen Warren ¦ Toca Cinzenta | Ashen Pack ¦ Matilha Cinzenta | 2 | Glacier of Sorrow, Frozen Catacombs ¦ Geleira do Pesar, Catacumbas congeladas
+R| Ashen Warcamp ¦ Acampamento de Guerra Cinzento | Ashen Pack ¦ Matilha Cinzenta | 4 | Glacier of Sorrow, Frozen Catacombs, Charnel Fields ¦ Geleira do Pesar, Catacumbas congeladas, Campos fúnebres
+R| Penitent Monastery ¦ Mosteiro Penitente | Penitent Order ¦ Ordem Penitente | 2 | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes
+R| Penitent Fortress ¦ Fortaleza Penitente | Penitent Order ¦ Ordem Penitente | 4 | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes
+R| Seraph Gate ¦ Portal do Serafim | Dawn Order ¦ Ordem da Aurora | 3 | Every surface biome ¦ Todo bioma de superfície
+img: gehena_cities | The great cities of Gehena. ¦ As grandes cidades de Gehena.
+Gehena chests carry an Exalted template with a 45 percent chance. A city never stands within 12 chunks of another settlement. ¦ Os baús de Gehena trazem um molde Exaltado com 45 por cento de chance. Uma cidade nunca fica a menos de 12 chunks de outro assentamento.
+
+@page dungeons_overworld | cat=structures | icon=silver_brand | see=structures_overview,gear_ladder
+title: Dungeons of the Overworld ¦ Masmorras do Mundo Superior
+summary: Cathedrals, forts, asylums, catacombs and mines: spawners, chests and gear. ¦ Catedrais, fortes, asilos, catacumbas e minas: geradores, baús e equipamento.
+Dungeons have spawners and chests, no residents and no standing to lose. Bring a party and plenty of silver. ¦ Masmorras têm geradores e baús, nenhum morador e nenhuma reputação a perder. Leve um grupo e muita prata.
+T| Dungeon ¦ Masmorra | Where ¦ Onde
+R| Black Cathedral ¦ Catedral Negra | Plains, meadow, forest, dark forest, taiga, birch forest ¦ Planícies, prado, floresta, floresta escura, taiga, floresta de bétulas
+R| Crimson Castle ¦ Castelo Carmesim | Hills, dark forest, spruce forest, grove ¦ Colinas, floresta escura, floresta de abetos, bosque
+R| Witchfinder Spire ¦ Torre do Caça-Bruxas | Plains, meadow, savanna, hills ¦ Planícies, prado, savana, colinas
+R| Gallows Fort ¦ Forte da Forca | Plains, meadow, hills, savanna, taiga ¦ Planícies, prado, colinas, savana, taiga
+R| Plague Asylum ¦ Asilo da Peste | Plains, forest, swamp, dark forest, spruce forest, taiga ¦ Planícies, floresta, pântano, floresta escura, floresta de abetos, taiga
+R| Drowned Abbey ¦ Abadia Afogada | Swamp, mangrove swamp, river, beach ¦ Pântano, mangue, rio, praia
+R| Bone Colosseum ¦ Coliseu de Ossos | Savanna, desert, badlands, plains, sparse jungle ¦ Savana, deserto, terras áridas, planícies, selva esparsa
+R| Sunken Catacombs ¦ Catacumbas Submersas | Most land biomes ¦ A maioria dos biomas terrestres
+R| Silver Mine ¦ Mina de Prata | Mountains, peaks, meadow, grove, taiga ¦ Montanhas, picos, prado, bosque, taiga
+R| Werewolf Den ¦ Covil de Lobisomens | Taiga, snowy taiga, grove, snowy plains ¦ Taiga, taiga nevada, bosque, planícies nevadas
+The bloodline crypts hide in specific biomes: the Strigoi Crypt, the Lilin Spire, the Draugr Barrow and the Nightblade Hideout. ¦ As criptas das linhagens se escondem em biomas específicos: a Cripta Strigoi, a Torre Lilin, o Túmulo Draugr e o Esconderijo Nightblade.
+
+@page dungeons_nether_end | cat=structures | icon=cinder_heart | see=nether_end,vharn,nyx
+title: Dungeons of the Nether and the End ¦ Masmorras do Nether e do End
+summary: Citadels, basilicas and forges of the Nether; cathedrals and ossuaries of the End. ¦ Cidadelas, basílicas e forjas do Nether; catedrais e ossários do End.
+T| Place ¦ Lugar | Dimension ¦ Dimensão | Where ¦ Onde
+R| Vharn's Citadel ¦ Cidadela de Vharn | Nether ¦ Nether | Every Nether biome; the lair of [[vharn|Vharn]] ¦ Todo bioma do Nether; o covil de [[vharn|Vharn]]
+R| Blood Citadel ¦ Cidadela de Sangue | Nether ¦ Nether | Crimson forest, nether wastes ¦ Floresta carmesim, ermos do Nether
+R| Bone Basilica ¦ Basílica de Ossos | Nether ¦ Nether | Soul sand valley ¦ Vale de areia das almas
+R| Cinder Forge ¦ Forja de Cinzas | Nether ¦ Nether | Basalt deltas, nether wastes, crimson forest ¦ Deltas de basalto, ermos do Nether, floresta carmesim
+R| Basalt Prison ¦ Prisão de Basalto | Nether ¦ Nether | Basalt deltas, soul sand valley, nether wastes ¦ Deltas de basalto, vale de areia das almas, ermos do Nether
+R| Nyx Sanctum ¦ Santuário de Nyx | End ¦ End | End highlands and midlands; the lair of [[nyx|Nyx]] ¦ Terras altas e médias do End; o covil de [[nyx|Nyx]]
+R| Void Observatory ¦ Observatório do Vazio | End ¦ End | End highlands and midlands ¦ Terras altas e médias do End
+R| Void Cathedral ¦ Catedral do Vazio | End ¦ End | Highlands, midlands, small islands, barrens ¦ Terras altas, médias, ilhotas, terras estéreis
+R| Astral Observatory ¦ Observatório Astral | End ¦ End | Highlands, midlands, small islands, barrens ¦ Terras altas, médias, ilhotas, terras estéreis
+R| End Ossuary ¦ Ossário do End | End ¦ End | Highlands, midlands, barrens ¦ Terras altas, médias, terras estéreis
+Exalted templates also drop from End city treasure and from the chests of the Nyx Sanctum and the Void Observatory (25 percent). ¦ Moldes Exaltados também saem do tesouro de cidades do End e dos baús do Santuário de Nyx e do Observatório do Vazio (25 por cento).
+
+@page dungeons_gehena | cat=structures | icon=hollow_eye | see=gehena_world,kings
+title: Dungeons of Gehena ¦ Masmorras de Gehena
+summary: The Flesh Labyrinth, the Ivory Colossus, the Glacial Catacombs, the Sunken Cathedral. ¦ O Labirinto de Carne, o Colosso de Marfim, as Catacumbas Glaciais, a Catedral Submersa.
+T| Dungeon ¦ Masmorra | Where ¦ Onde
+R| Flesh Labyrinth ¦ Labirinto de Carne | The Maw, Vein Caverns, Hollow Deeps ¦ A Goela, Cavernas venosas, Profundezas ocas
+R| Ivory Colossus ¦ Colosso de Marfim | Ivory Wastes, Mirror Lakes ¦ Ermos de marfim, Lagos-espelho
+R| Glacial Catacombs ¦ Catacumbas Glaciais | Glacier of Sorrow, Frozen Catacombs ¦ Geleira do Pesar, Catacumbas congeladas
+R| Sunken Cathedral ¦ Catedral Submersa | Sanguine Sea ¦ Mar sanguíneo
+The giants keep their distance from the cities. The Seraph Gate on the surface is where the [[seraph|Hollow Seraph]] answers the Rite of Ascension. ¦ Os gigantes ficam longe das cidades. O Portal do Serafim na superfície é onde o [[seraph|Serafim Oco]] responde ao Rito da Ascensão.

@@ -1,11 +1,13 @@
 """Three original road encounters, generated as rigid structure templates."""
 from pathlib import Path
-import json,io,gzip,random,math
+import json,io,gzip,random,math,os
+ONLY=os.environ.get('CAMP_ONLY')   # CAMP_ONLY=<id> regenerates that camp's template alone and leaves worldgen JSON and loot tables as they are
 import nbtlib as n
 D=Path(__file__).resolve().parents[1]/'src/main/resources/data/noctis'
 W=D/'worldgen'
 def save(path,v):path.write_text(json.dumps(v,indent=2))
 def camp(i,name,line,biomes):
+    if ONLY and name!=ONLY:return
     rng=random.Random(1909+i)
     blocks={}
     mobs=[]
@@ -72,6 +74,13 @@ def camp(i,name,line,biomes):
                 prop(x+dx,1,z+1,'desk')
                 prop(x+dx,1,z,'armchair','south')
                 prop(x+dx,1,z+2,'screen')
+        elif kind=='fortune':
+            # a reader's table with a crystal ball between two chairs, candles and a curtain at the back
+            prop(x,1,z,'desk');b(x,2,z,'enchanting_table')
+            for dx in (-2,2):prop(x+dx,1,z,'armchair','east' if dx<0 else 'west')
+            for dx in (-1,1):b(x+dx,2,z,'candle')
+            for dx in (-2,-1,0,1,2):prop(x+dx,1,z+deep-1,'screen')
+            prop(x-width+1,1,z-1,'trunk');prop(x+width-1,1,z-1,'votives')
         elif kind=='healer':
             for dx in (-1,1):
                 for j in (-1,0,1):prop(x+dx,1,z+j,'settle','east' if dx==-1 else 'west')
@@ -82,7 +91,7 @@ def camp(i,name,line,biomes):
                 b(x+dx,1,z-1,floor)
                 prop(x+dx,2,z-1,'wares' if dx else 'votives')
         b(x-1,1,z+deep-1,'barrel','north')
-        person(x,z+1,{'healer':'alchemist','court':'noble','goods':'merchant'}[kind])
+        person(x,z+1,{'healer':'alchemist','court':'noble','goods':'merchant','fortune':'alchemist'}[kind])
     def pavilion(x,z):
         for a in (-1,1):
             for k in (-1,1):
@@ -112,11 +121,53 @@ def camp(i,name,line,biomes):
         b(x,1,z,'campfire')
         for j in range(-1,2):
             for s in (-1,1):prop(x+j,1,z+s*3,'settle','north' if s==1 else 'south')
+    def wagon(x,z,axis):
+        """A covered wagon 3 wide and 6 long: planks bed on four barrel wheels, side rails, a wool tilt on fence hoops, a barrel and a trunk of wares in the bed."""
+        def pos(u,v):return (x+u,z+v) if axis=='z' else (x+v,z+u)
+        for u in range(3):
+            for v in range(6):
+                a,c=pos(u,v);b(a,2,c,'dark_oak_planks')
+        for u in (-1,3):
+            for v in (1,4):
+                a,c=pos(u,v);b(a,1,c,'dark_oak_log');b(a,2,c,'dark_oak_fence')
+        for v in (0,2,3,5):                                      # hoops: posts at both sides, a wool rib over the top
+            for u in (0,2):
+                a,c=pos(u,v);b(a,3,c,'spruce_fence');b(a,4,c,'spruce_fence')
+        for v in range(6):
+            for u in range(3):
+                a,c=pos(u,v);b(a,5 if u!=1 else 6,c,flag if v in (0,5) else 'white_wool')
+        for v in (1,4):
+            for u in (0,2):
+                a,c=pos(u,v);b(a,3,c,'spruce_fence');b(a,4,c,'spruce_fence')
+        a,c=pos(1,1);b(a,3,c,'barrel','up')                       # wares at the front, reached down the aisle from the tail gate
+        a,c=pos(1,0);prop(a,3,c,'trunk','north')
+        a,c=pos(1,6);b(a,1,c,'dark_oak_stairs','north' if axis=='z' else 'west')   # a step up to the tail gate
+        for v in (-1,-2):                                        # the draw-bar
+            a,c=pos(1,v);b(a,2,c,'oak_fence')
+    def stall(x,z,axis,mat=None):
+        """A market stall 3 wide: counter, goods on it, four posts and a striped awning."""
+        mat=mat or floor
+        def pos(u,v):return (x+u,z+v) if axis=='z' else (x+v,z+u)
+        for u in range(3):
+            a,c=pos(u,0);prop(a,1,c,'desk');prop(a,2,c,'wares' if u!=1 else 'votives')
+        for u in (0,2):
+            for v in (-1,1):
+                a,c=pos(u,v);
+                for h in (1,2,3):b(a,h,c,'spruce_fence')
+        for u in range(3):
+            for v in (-1,0,1):
+                a,c=pos(u,v);b(a,4,c,flag if (u+v)%2==0 else 'white_wool')
+        a,c=pos(1,1);b(a,1,c,'barrel','north')
     if i==0:
         tent(14,20,5,4,'court')
         tent(6,8,3,3,'goods')
         pavilion(22,8)
-        for x in (4,24):
+        tent(5,20,3,3,'fortune')                       # the fortune-teller's tent at the west gate
+        wagon(13,3,'z');wagon(3,13,'x')                  # two wagons parked on the road
+        stall(20,17,'x');stall(20,21,'x')                # a street of stalls east of the court tent
+        # a hidden stash under the court tent's floor: a closed trapdoor in the boards, a barrel below, a votive on the nearby desk as the hint
+        b(17,0,18,'dark_oak_trapdoor','north');b(17,-1,18,'barrel','up');prop(16,1,18,'votives')
+        for x in (24,):
             for z in (16,20,24):
                 column(x,z,5)
                 prop(x,6,z,'brazier')
@@ -133,6 +184,31 @@ def camp(i,name,line,biomes):
             column(x,21,5);prop(x,6,21,'brazier')
         for x in range(12,17):solid(x,5,21,'bricks')
         b(14,1,21,'noctis:bone_totem','north')
+        # the moot ring round the hearth: a circle of bench stairs facing the fire with a gap for the road, a speaker stone on a stepped dais to the north,
+        # six torch posts and four banner poles at the compass points of the ring
+        for dx in range(-7,8):
+            for dz in range(-7,8):
+                rad=math.hypot(dx,dz);x=14+dx;z=8+dz
+                if 5.2<=rad<6.2 and not(abs(x-14)<2 or abs(z-13)<2) and 0<z<26:
+                    face=('east' if dx<0 else 'west') if abs(dx)>=abs(dz) else ('south' if dz<0 else 'north')
+                    b(x,1,z,'spruce_stairs',face)
+        for dx in range(-2,3):
+            for dz in range(-1,2):
+                b(14+dx,1,1+dz,'stone_bricks')
+        for dx in range(-1,2):b(14+dx,2,1,'stone_brick_slab')
+        b(14,2,1,'stone_bricks');b(14,3,1,'lectern','south')
+        for dx in (-3,3):
+            for h in (1,2,3,4):b(14+dx,h,1,'stripped_spruce_log')
+            prop(14+dx,5,1,'brazier')
+        for k in range(6):
+            a=k*math.pi/3+math.pi/6;x=14+round(math.cos(a)*7.4);z=8+round(math.sin(a)*7.4)
+            if 0<z<26 and not(abs(x-14)<2 or abs(z-13)<2):
+                for h in (1,2,3):b(x,h,z,'spruce_fence')
+                prop(x,4,z,'torch')
+        for x,z in ((14,0),(14,16),(6,8),(22,8)):
+            if (x,z)==(14,16):continue
+            for h in (1,2,3,4,5):b(x,h,z,'spruce_fence')
+            prop(x,6,z,'banner')
         for x in (4,24):
             for z in (4,7):
                 for y in range(1,4):b(x,y,z,'stripped_spruce_log')
@@ -168,7 +244,7 @@ def camp(i,name,line,biomes):
     f=n.File(dict(DataVersion=n.Int(4786),size=n.List[n.Int]([29,14,27]),blocks=entries,palette=n.List[n.Compound](palette),entities=n.List[n.Compound](mobs)))
     buf=io.BytesIO();f.write(buf)
     (D/'structure'/f'{name}.nbt').write_bytes(gzip.compress(buf.getvalue(),mtime=0))
-    for kind in ('structure','template_pool'):
+    for kind in (() if ONLY else ('structure','template_pool')):
         obj=json.loads((W/kind/'vesper_city.json').read_text().replace('vesper_city',name))
         if kind=='structure':
             obj['biomes']=biomes
@@ -177,11 +253,11 @@ def camp(i,name,line,biomes):
             obj['elements']=obj['elements'][:1]
             obj['elements'][0]['element']['location']='noctis:'+name
         save(W/kind/f'{name}.json',obj)
-    save(W/'structure_set'/f'{name}.json',{'structures':[{'structure':'noctis:'+name,'weight':1}],'placement':{'type':'minecraft:random_spread','spacing':36,'separation':15,'salt':3700801+i}})
+    if not ONLY:save(W/'structure_set'/f'{name}.json',{'structures':[{'structure':'noctis:'+name,'weight':1}],'placement':{'type':'minecraft:random_spread','spacing':36,'separation':15,'salt':3700801+i}})
     def item(k):return {'type':'minecraft:item','name':'noctis:'+line+'_'+k}
-    save(D/'loot_table/chests'/f'{name}.json',{'type':'minecraft:chest','pools':[{'rolls':3,'entries':[item(k) for k in ('wares','votives','sconce','inlay','runner','tent_pole','curtain','crest')]}]})
+    if not ONLY:save(D/'loot_table/chests'/f'{name}.json',{'type':'minecraft:chest','pools':[{'rolls':3,'entries':[item(k) for k in ('wares','votives','sconce','inlay','runner','tent_pole','curtain','crest')]}]})
     print(name,len(entries),len(mobs))
-camp(0,'velvet_caravan','vesper',['minecraft:dark_forest','noctis:bosque_rubro','noctis:thornlands'])
-camp(1,'winter_moot','frost',['minecraft:taiga','minecraft:snowy_plains','noctis:vale_lunar'])
-camp(2,'lantern_hospice','dawn',['minecraft:plains','minecraft:meadow','noctis:gilded_hollow'])
+camp(0,'velvet_caravan','vesper',['minecraft:dark_forest','noctis:thornlands'])
+camp(1,'winter_moot','frost',['minecraft:taiga','minecraft:snowy_plains'])
+camp(2,'lantern_hospice','dawn',['minecraft:plains','minecraft:meadow'])
 

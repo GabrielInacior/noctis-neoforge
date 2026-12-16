@@ -1,0 +1,111 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Starting a fight"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Rites at a [[rites_overview|Pact Altar]] need the offerings, the candles and three clear blocks above the altar.",
+    "A rite at the altar wakes the boss at once, and everyone within 64 blocks hears its name. Only one boss at a time may be awake near you.",
+    "A lair boss (in a structure) wakes after a three-second countdown once a bound player comes within 14 blocks: a shrinking ring of particles and a warning in the overlay. Withdraw before it ends to interrupt it. Creative and spectator players cannot start it.",
+    "Peaceful mode disables bosses."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Phases"
+  },
+  {
+   "t": "p",
+   "text": "A boss has three phases, which begin at 66 percent and 33 percent of its health. Each phase has its own pool of attacks, the pauses between attacks shrink from 70 to 55 to 40 ticks, and in phase three damage rises by 20 percent and the boss orbits faster."
+  },
+  {
+   "t": "h",
+   "text": "Every attack is a telegraph"
+  },
+  {
+   "t": "p",
+   "text": "Each attack draws a sigil or a line on the ground before it hits, and the signature attack of each boss prints a line of advice in the overlay. Learn the shapes and nothing hits you."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Attack",
+    "What it does",
+    "How to avoid it"
+   ],
+   "rows": [
+    [
+     "Lances",
+     "Marked spots are struck after a short wait (10 damage)",
+     "Leave the circle"
+    ],
+    [
+     "Rain",
+     "Many marked spots explode in turn (8 damage; fire or wither)",
+     "Keep moving"
+    ],
+    [
+     "Ring",
+     "A shockwave ring expands from the boss (9 damage)",
+     "Jump it"
+    ],
+    [
+     "Dive",
+     "The boss dashes through your marked position (12 damage)",
+     "Sidestep the line"
+    ],
+    [
+     "Drain",
+     "A beam of blood that drains you and heals the boss (4 damage, heals 8)",
+     "Break the line of sight or get beyond 14 blocks"
+    ],
+    [
+     "Summon",
+     "Two to five minions appear (2 plus the phase)",
+     "Kill them quickly"
+    ],
+    [
+     "Leap",
+     "The boss jumps to a marked spot (10 damage in a small area)",
+     "Leave the sigil"
+    ],
+    [
+     "Howl",
+     "Slows and weakens everyone within 12 blocks; the boss gains speed and strength",
+     "Stay far away"
+    ],
+    [
+     "Volley",
+     "Bolts along marked lines that ignite (8 damage)",
+     "Stand beside the lines"
+    ],
+    [
+     "=Eclipse",
+     "The Seraph and Nyx shield themselves and call the Hollow Choir; kill the choir to break the ward, or wait 30 seconds",
+     "Kill the choir"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rules that keep the fight fair"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A single boss blow cannot take more than 40 percent of your maximum health.",
+    "Boss attacks are magic and ignore armour; protection comes from your health, absorption and your own dodging.",
+    "A boss pays Blood XP only the first time you fell it: 6 for a Trial boss, 12 for an Elder, 15 for Vharn or Nyx and 25 for the Hollow Seraph. Each Elder also raises your standing with its clan by 60.",
+    "A party shares the fight: every eligible member counts."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Bring Antivenom and Rosewater (see [[afflictions|Afflictions]]) and a stack of food. Most deaths are a second mistake after the first."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "noctis:pale_heath",
+      "required": false
+    },
+    {
+      "id": "noctis:shrine_downs",
+      "required": false
+    },
+    {
+      "id": "noctis:wraith_moors",
+      "required": false
+    }
+  ]
+}

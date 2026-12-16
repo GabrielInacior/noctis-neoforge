@@ -1,0 +1,86 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/allies",
+   "w": 512,
+   "h": 236,
+   "cap": "Hunter companions and allies."
+  },
+  {
+   "t": "recipe",
+   "result": "medalha"
+  },
+  {
+   "t": "h",
+   "text": "What you are"
+  },
+  {
+   "t": "p",
+   "text": "You hold the pact of Focus and you stay human. Four bloodlines swear on it: [[bl_dawn|Dawn Order]], [[bl_gunwarden|Gunwardens]], [[bl_arcanum|Arcanum]] and [[bl_nightblade|Nightblades]]. You gain armor and attack speed per stage and strike clan guards 15% harder."
+  },
+  {
+   "t": "h",
+   "text": "Gaining Focus"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Every monster kill gives 15 Focus and 1 more returns every 10 seconds.",
+    "Hearts and hunger use the vanilla display."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Tools of the Order"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Bounty Board:** take a contract, slay the marked monsters and return. Each pays Blood XP, 40 Focus, emeralds and Ichor, and every third contract adds a Blank Rune."
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "bounty_board"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Warding Lantern:** a lantern of sunstone burns the undead and rival clan guards within 8 blocks. Ring your camp with them."
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "warding_lantern"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Silver:** the Silver Brand and Silver Shot. See [[silver_gear|Silver]].",
+    "**Warden Plate:** the first form. Resistance, speed and a glow that unmasks monsters."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "pact"
+    },
+    {
+     "id": "oath"
+    },
+    {
+     "id": "form"
+    },
+    {
+     "id": "bounty"
+    }
+   ]
+  },
+  {
+   "t": "index",
+   "cat": "bloodlines"
+  }
+ ]
+}

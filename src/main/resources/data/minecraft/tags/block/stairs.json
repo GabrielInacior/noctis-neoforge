@@ -57,6 +57,9 @@
     "noctis:nightblade_eave_stairs",
     "noctis:bjorn_brick_stairs",
     "noctis:bjorn_shingle_stairs",
-    "noctis:bjorn_eave_stairs"
+    "noctis:bjorn_eave_stairs",
+    "noctis:cobbled_gloamstone_stairs",
+    "noctis:polished_gloamstone_stairs",
+    "noctis:gloamstone_bricks_stairs"
   ]
 }

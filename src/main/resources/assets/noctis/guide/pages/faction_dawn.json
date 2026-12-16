@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Hunter Federation"
+    ],
+    [
+     "Pact",
+     "Hunter"
+    ],
+    [
+     "Patron",
+     "=Ordem da Aurora"
+    ],
+    [
+     "=Mineral",
+     "Sunstone"
+    ],
+    [
+     "Places",
+     "[[struct_dawn|Bastion, Hunter Village, Chapel, Hospice, Last Stand, Ember Bastion, Watchtower, Pyre, Hideout, Observatory]]"
+    ],
+    [
+     "Elder",
+     "[[aldric|Aldric of the Dawn Order]]"
+    ],
+    [
+     "Sovereign",
+     "Morrow, the Dawn Sigil"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Guards strike shapeshifters on sight, and civilians bar their doors on full-moon nights. Hunters are allied with each other (+30) and the Order stands with the Penitents (+25)."
+  }
+ ]
+}

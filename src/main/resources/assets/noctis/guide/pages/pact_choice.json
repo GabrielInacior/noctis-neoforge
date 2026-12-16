@@ -1,0 +1,68 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "=",
+    "Vampire",
+    "Werewolf",
+    "Hunter"
+   ],
+   "rows": [
+    [
+     "Resource",
+     "Blood",
+     "Fury",
+     "Focus"
+    ],
+    [
+     "Refill",
+     "Feed on animals and villagers; Blood Vials",
+     "15 Fury per monster kill; darkness gives speed",
+     "15 Focus per monster kill, 1 more every 10 seconds"
+    ],
+    [
+     "First form",
+     "Nightwing: speed, slow falling, wings",
+     "Direwolf: bigger and stronger",
+     "Warden Plate: speed and resistance"
+    ],
+    [
+     "Weakness",
+     "Sunlight; the Silver Brand",
+     "The Silver Brand",
+     "None special"
+    ],
+    [
+     "Bloodlines",
+     "=4",
+     "=5",
+     "=4"
+    ],
+    [
+     "Relic",
+     "Crimson Chalice",
+     "Moon Fang",
+     "Dawn Medallion"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "All three share the same road: the Blood Web, five art slots, the trials and the gear ladder. The pact changes the feel of fighting and the oaths you can take."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[pact_vampire|Vampire]]: sustain, night play and dark magic. Needs care in daylight.",
+    "[[pact_werewolf|Werewolf]]: raw melee, packs and beasts. Fury comes from kills, so it rewards constant fighting.",
+    "[[pact_hunter|Hunter]]: discipline, silver and light. Focus returns on its own."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "You can change your mind later with the Elixir of Oblivion, but it resets your Blood Level. Choose with care."
+  }
+ ]
+}

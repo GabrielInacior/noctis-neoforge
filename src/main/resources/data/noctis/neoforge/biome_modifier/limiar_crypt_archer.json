@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:shrine_downs",
+    "noctis:wraith_moors"
+  ],
+  "spawners": {
+    "type": "noctis:crypt_archer",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

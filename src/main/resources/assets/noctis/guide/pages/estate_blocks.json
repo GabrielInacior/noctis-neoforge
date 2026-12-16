@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Warding Lantern"
+  },
+  {
+   "t": "recipe",
+   "result": "warding_lantern"
+  },
+  {
+   "t": "p",
+   "text": "Every two seconds, while a player is within 32 blocks, it strikes the undead and Vesper or Frostfang raiders within 8 blocks: 2 magic damage, two seconds of fire and a brief glow. It leaves bosses alone."
+  },
+  {
+   "t": "h",
+   "text": "Howl Stone"
+  },
+  {
+   "t": "recipe",
+   "result": "howl_stone"
+  },
+  {
+   "t": "p",
+   "text": "Werewolves only. In the dark (or under a roof) and with 20 Fury, using it calls the Hunt: three plus your Stage glowing creatures (zombies, skeletons, spiders or husks, stronger ones at higher Stages) appear around you and come for you, while you gain Strength and Speed for 30 seconds. The stone rests for 90 seconds and does not work in peaceful mode."
+  },
+  {
+   "t": "h",
+   "text": "Bounty Board"
+  },
+  {
+   "t": "recipe",
+   "result": "bounty_board"
+  },
+  {
+   "t": "p",
+   "text": "Hunters only. See [[npc_contracts|Contracts and the Bounty Board]] for the list of tasks and the rewards."
+  }
+ ]
+}

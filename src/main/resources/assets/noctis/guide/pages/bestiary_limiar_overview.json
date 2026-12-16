@@ -1,0 +1,19 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/limiar_fiends",
+   "w": 480,
+   "h": 369,
+   "cap": "Spirits of the Threshold."
+  },
+  {
+   "t": "p",
+   "text": "The Threshold has its own ecology: spirits of mist and glass that drop Ectoplasm, Spirit Quartz and Silverbloom."
+  },
+  {
+   "t": "index",
+   "cat": "bestiary_limiar"
+  }
+ ]
+}

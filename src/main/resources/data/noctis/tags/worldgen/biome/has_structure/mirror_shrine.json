@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "noctis:shrine_downs",
+      "required": false
+    },
+    {
+      "id": "noctis:pale_heath",
+      "required": false
+    },
+    {
+      "id": "noctis:silverwood",
+      "required": false
+    },
+    {
+      "id": "noctis:spirit_fen",
+      "required": false
+    }
+  ]
+}

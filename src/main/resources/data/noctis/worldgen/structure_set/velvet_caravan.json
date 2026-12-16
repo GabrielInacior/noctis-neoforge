@@ -13,6 +13,36 @@
     "exclusion_zone": {
       "other_set": "noctis:giants_overworld",
       "chunk_count": 6
-    }
+    },
+    "exclusions": [
+      {
+        "other_set": "noctis:gehena_cities",
+        "chunk_count": 14
+      },
+      {
+        "other_set": "noctis:giants_gehena",
+        "chunk_count": 13
+      },
+      {
+        "other_set": "noctis:ashen_warren",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:penitent_monastery",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:seraph_gate",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:sunken_cathedral",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:dynasties",
+        "chunk_count": 12
+      }
+    ]
   }
 }

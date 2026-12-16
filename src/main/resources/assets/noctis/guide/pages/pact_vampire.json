@@ -1,0 +1,86 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/vesper_town",
+   "w": 480,
+   "h": 300,
+   "cap": "A Vesper town under a red sky: the Overworld home of the vampire courts."
+  },
+  {
+   "t": "recipe",
+   "result": "calice"
+  },
+  {
+   "t": "h",
+   "text": "What you are"
+  },
+  {
+   "t": "p",
+   "text": "You hold the pact of Blood. Your resource is **Blood**; arts, forms and some gear spend it. Four bloodlines swear on this pact: [[bl_vesper|House Vesper]], [[bl_strigoi|Strigoi Brood]], [[bl_lilin|Lilin Coven]] and [[bl_draugr|Draugr Host]]."
+  },
+  {
+   "t": "h",
+   "text": "Gaining Blood"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Sneak and use an animal or villager with an empty hand: +20 Blood and 2 HP, at most once every 5 seconds.",
+    "A glass bottle in the offhand collects a Blood Vial instead. Drinking a vial restores 25 Blood.",
+    "Kills, rites, the Blood Web and gear all add energy: see [[blood_energy|Energy]].",
+    "Blood falls by 1 every 30 seconds and refills hunger when it drops under 18. Empty Blood causes weakness."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Dangers"
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "Open sunlight outside rain ignites an unprotected vampire. A helmet, shelter or the Nightwing form protects you. The Rite of the Shroud (sunstone, obsidian, ichor) blocks sunburn for 5 minutes."
+  },
+  {
+   "t": "p",
+   "text": "The Silver Brand weakens you and hits you for 1.5x damage. Biting a villager reveals you for 30 seconds and raises your [[veil_exposure|Exposure]]."
+  },
+  {
+   "t": "h",
+   "text": "Tools of the night"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Coffin:** rest in one to heal fully, calm your Exposure and set your return point. Alone in the world, you sleep through the day. See [[coffins|Coffins]].",
+    "**Thralls:** the Rite of Binding (vampire only) binds the nearest villager as a Thrall.",
+    "**Nightwing:** the first form. A bat at first, then a half-form, finally the full monster of your bloodline as your stage grows. Flight, speed and fangs.",
+    "**Blood Basin and Blood Press:** an automatic Ichor line, see [[estate|The Estate]]."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "pact"
+    },
+    {
+     "id": "oath"
+    },
+    {
+     "id": "feed"
+    },
+    {
+     "id": "coffin"
+    },
+    {
+     "id": "thrall"
+    }
+   ]
+  },
+  {
+   "t": "index",
+   "cat": "bloodlines"
+  }
+ ]
+}

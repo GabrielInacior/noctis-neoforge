@@ -51,7 +51,7 @@ for i,(id,base,title,site) in enumerate([('bosque_rubro','dark_forest','Crimson 
  write(W+'biome/'+id,d)
  biomes.append(dict(biome='noctis:'+id,parameters=dict(temperature=0,humidity=[-.35,.35][i],continentalness=0,erosion=0,depth=0,weirdness=0,offset=0)))
  s='noctis:'+site
- write(W+'structure/'+site,dict(type='minecraft:jigsaw',biomes='noctis:'+id,max_distance_from_center=80,project_start_to_heightmap='WORLD_SURFACE_WG',size=1,spawn_overrides={},start_height=dict(absolute=-1),start_pool=s,step='surface_structures',terrain_adaptation='beard_thin',use_expansion_hack=False))
+ write(W+'structure/'+site,dict(type='minecraft:jigsaw',biomes=[['noctis:pale_heath','noctis:shrine_downs','noctis:silverwood'],['noctis:shrine_downs','noctis:wraith_moors','noctis:pale_heath']][i],max_distance_from_center=80,project_start_to_heightmap='WORLD_SURFACE_WG',size=1,spawn_overrides={},start_height=dict(absolute=-1),start_pool=s,step='surface_structures',terrain_adaptation='beard_thin',use_expansion_hack=False))
  write(W+'template_pool/'+site,dict(name=s,fallback='minecraft:empty',elements=[dict(weight=1,element=dict(element_type='minecraft:single_pool_element',location=s,processors='minecraft:empty',projection='rigid'))]))
  blocks={};palette=[]
  def setb(x,y,z,b):blocks[x,y,z]=b

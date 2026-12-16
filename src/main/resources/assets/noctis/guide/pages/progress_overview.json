@@ -1,0 +1,137 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "**Blood Level** is the single gate of the game. Kills do not unlock anything by themselves; levels do, and every boss is tuned for the level that opens it."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Level",
+    "Opens",
+    "Blood XP in total"
+   ],
+   "rows": [
+    [
+     "=2",
+     "First Steps: altars give Seals, the Pilgrim Key can be used",
+     "=61"
+    ],
+    [
+     "=6",
+     "Trials: three Trial rites",
+     "=575"
+    ],
+    [
+     "=8",
+     "Stage II: needs one Trial win",
+     "=1,033"
+    ],
+    [
+     "=18",
+     "Elders: Maren, Hrodulf, Aldric",
+     "=6,232"
+    ],
+    [
+     "=28",
+     "Stage III: the three Sovereigns of the Threshold",
+     "=18,331"
+    ],
+    [
+     "=40",
+     "Vharn: the Rite of Cinders in the Nether",
+     "=45,900"
+    ],
+    [
+     "=50",
+     "Nyx: the Rite of the Void in the End",
+     "=83,035"
+    ],
+    [
+     "=55",
+     "Gehena: the Crimson Gate opens",
+     "=107,375"
+    ],
+    [
+     "=70",
+     "The three Kings of Gehena",
+     "=207,685"
+    ],
+    [
+     "=90",
+     "The Hollow Seraph: the Rite of Ascension",
+     "=418,175"
+    ],
+    [
+     "=100",
+     "Maximum",
+     "=562,610"
+    ]
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "pact"
+    },
+    {
+     "id": "oath"
+    },
+    {
+     "id": "seal"
+    },
+    {
+     "id": "trial"
+    },
+    {
+     "id": "stage2"
+    },
+    {
+     "id": "elder"
+    },
+    {
+     "id": "sovereigns"
+    },
+    {
+     "id": "stage3"
+    },
+    {
+     "id": "vharn"
+    },
+    {
+     "id": "nyx"
+    },
+    {
+     "id": "gehena"
+    },
+    {
+     "id": "kings"
+    },
+    {
+     "id": "seraph"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The six stages"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[stage_1|Stage 1]]: the first night.",
+    "[[stage_2|Stage 2]]: first oath and first rites.",
+    "[[stage_3|Stage 3]]: mid Overworld gear and the Nether.",
+    "[[stage_4|Stage 4]]: the End and elite gear.",
+    "[[stage_5|Stage 5]]: Gehena.",
+    "[[stage_6|Stage 6]]: the endgame, kings and the Seraph."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "The numbers above come from a pacing model of 6 kills a minute: Blood Level 8 in about 12 minutes, 18 in 1.2 hours, 28 in 3 hours, 55 in 14 hours, 90 in 25 hours and 100 in 29 hours. Expect to be slower."
+  }
+ ]
+}

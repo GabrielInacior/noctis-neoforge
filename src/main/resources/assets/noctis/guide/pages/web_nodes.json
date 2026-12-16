@@ -1,0 +1,126 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Node",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "Origin",
+     "The centre of the Web."
+    ],
+    [
+     "Minor",
+     "A small boost to one attribute."
+    ],
+    [
+     "Notable",
+     "A named node with larger boosts."
+    ],
+    [
+     "Keystone",
+     "The end of a spoke: a rule that changes how you fight."
+    ],
+    [
+     "Boon",
+     "A permanent potion effect. It can differ by pact: Sun's Denial is fire resistance for werewolves and hunters and a sunshield for vampires."
+    ],
+    [
+     "Talent",
+     "A passive of your pact, in the core."
+    ],
+    [
+     "Power",
+     "One of the four innate powers of your pact, in the core."
+    ],
+    [
+     "Art",
+     "A slot that teaches one art of your pact or bloodline."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Minor node values"
+  },
+  {
+   "t": "p",
+   "text": "Each minor node adds one step of its attribute."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Attribute",
+    "Per minor node"
+   ],
+   "rows": [
+    [
+     "Max Health",
+     "=+2"
+    ],
+    [
+     "Melee Damage",
+     "=+4%"
+    ],
+    [
+     "Ranged Damage",
+     "=+5%"
+    ],
+    [
+     "Critical Chance",
+     "=+2%"
+    ],
+    [
+     "Critical Damage",
+     "=+8%"
+    ],
+    [
+     "Armor",
+     "=+1.5"
+    ],
+    [
+     "Armor Toughness",
+     "=+1"
+    ],
+    [
+     "Movement Speed",
+     "=+2%"
+    ],
+    [
+     "Attack Speed",
+     "=+3%"
+    ],
+    [
+     "Lifesteal",
+     "=+1%"
+    ],
+    [
+     "Energy Capacity",
+     "=+6"
+    ],
+    [
+     "Energy Gain",
+     "=+6%"
+    ],
+    [
+     "Art Power",
+     "=+6%"
+    ],
+    [
+     "Cooldown Recovery",
+     "=+3%"
+    ],
+    [
+     "Health Regeneration",
+     "+0.1 per second"
+    ],
+    [
+     "Knockback Resistance",
+     "=+4%"
+    ]
+   ]
+  }
+ ]
+}

@@ -44,6 +44,9 @@
     "noctis:arcanum_shingle_slab",
     "noctis:nightblade_shingle_slab",
     "noctis:bjorn_brick_slab",
-    "noctis:bjorn_shingle_slab"
+    "noctis:bjorn_shingle_slab",
+    "noctis:cobbled_gloamstone_slab",
+    "noctis:polished_gloamstone_slab",
+    "noctis:gloamstone_bricks_slab"
   ]
 }

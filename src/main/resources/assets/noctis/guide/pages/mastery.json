@@ -1,0 +1,104 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each art has its own mastery. Every cast earns experience, and levels are derived from it. A higher level makes the art hit harder, cost less, recover faster, last longer and, for summons, call more creatures."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Level",
+    "Name",
+    "Experience needed"
+   ],
+   "rows": [
+    [
+     "=0",
+     "Novice",
+     "=0"
+    ],
+    [
+     "=1",
+     "Apprentice",
+     "=6"
+    ],
+    [
+     "=2",
+     "Adept",
+     "=20"
+    ],
+    [
+     "=3",
+     "Expert",
+     "=50"
+    ],
+    [
+     "=4",
+     "Master",
+     "=100"
+    ],
+    [
+     "=5",
+     "Paragon",
+     "=180"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Effect of each level"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Effect",
+    "Per level",
+    "At Paragon"
+   ],
+   "rows": [
+    [
+     "Damage",
+     "=+7%",
+     "=+35%"
+    ],
+    [
+     "Energy cost",
+     "=-5%",
+     "=-25%"
+    ],
+    [
+     "Cooldown",
+     "=-6%",
+     "=-30%"
+    ],
+    [
+     "Duration of timed effects",
+     "=+12%",
+     "=+60%"
+    ],
+    [
+     "Summons",
+     "+1 creature at level 2, +2 at level 4",
+     "=+2"
+    ],
+    [
+     "Forms",
+     "+50% length",
+     "Never ends"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "High mastery also changes what you see: the visual layers of an art grow 4% a level and some appear only at higher levels."
+  },
+  {
+   "t": "img",
+   "src": "guide/art_fx_vesper",
+   "w": 400,
+   "h": 306,
+   "cap": "The effects of an art at higher mastery carry extra pieces."
+  }
+ ]
+}

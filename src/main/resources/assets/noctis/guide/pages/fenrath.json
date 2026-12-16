@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 5
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_fenrath",
+   "w": 320,
+   "h": 180,
+   "cap": "Fenrath the Feral in his arena."
+  },
+  {
+   "t": "p",
+   "text": "Called by the Trial of the Wild (a bone and two Beast Pelts). He is the fastest of the early bosses."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Rend** is three lunges in a row. Dodge each one, do not run in a straight line.",
+    "He leaps onto marked spots, dives through your position from phase two and howls in phase three to slow and weaken you."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "Ichor (3), Blank Runes (2), Moonsteel (4) and Beast Pelts (2), two Pact Upgrade Templates and a 35 percent chance of Adept gear."
+  },
+  {
+   "t": "rites",
+   "filter": "trial_fenrath"
+  }
+ ]
+}

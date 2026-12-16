@@ -1,5 +1,313 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Panes, creative tabs and travel commands (17/12/2026)
+
+By hand in the game:
+- Walk the corners of a Vesper town, a Dawn bastion and a cathedral with stained glass. Every pane must meet the wall behind it (an L at an inside corner, no gap at a pillar). Bars and the four tracery windows too. Regenerate a structure and run `python tools/pane_fix.py <id>` if a gap comes back.
+- Open the creative inventory: the 4 Noctis tabs plus Creatures. Check that stairs, slabs and walls sit next to their block and nothing looks misfiled.
+- As an operator: `/noctis gehena`, `/noctis threshold`, `/noctis limiar`, with and without a player name, then `/noctis return`. A non-operator must be refused. Try it in a flying machine, on a mount and in water.
+- Run `python tools/pane_fix.py --dry`: it must report 0 panes to change.
+
+## The Guide book (16/12/2026)
+
+Implemented and checked by tools: `python tools/guide_check.py` (216 pages, 0 errors, 12 pictures pending) and `python tools/i18n_check.py` (0 errors in all eight languages). Written, not run: GameTest `GuideTest` (called from `PactTest.run`: every page parses, every link, item, entity, boss, recipe, milestone and lang key exists, search text is non-empty). Not seen in game: the whole screen. Hand checks, in this order:
+
+- Opening: press `H`, run `/noctis guide`, use the Noctis Atlas and each of the three Codex books (right-click in hand or on a Pact Altar must still run the rite; in the air it opens the Guide). Each Codex opens on its pact's start page; the Atlas resumes the last page. The window is filled edge to edge at every GUI scale (1 to 4) and after resizing; the text is readable at scale 2.
+- Navigation: scroll the page with the wheel and with the scroll bar; click a chapter to open it and a page to read it; click the links in the text; breadcrumb, previous and next arrows, `Alt` + Left/Right history, `Page Up/Down`, `Home`, `End`. The tab bar at the top (Pact Menu, Blood Web, Art Library, Guide) switches screens and `Tab` cycles them.
+- Search: `/` or `Ctrl` + `F` focuses the box; type a word of a title and a word from the middle of a page (for example "Fissure"): both must list the page; "Results: N" and "Nothing found" appear; `Esc` clears the search and then closes.
+- Bookmarks and history: bookmark with the `+` button next to the breadcrumb (it becomes `*`) or `B`; the ninth bookmark must say the limit is 8; remove one; reopen the game and check that bookmarks, recently read and the last page are still there (`config/noctis-guide.json`).
+- Recipes: open Estate (Blood Basin, Blood Press), Gear Templates (smithing), Building (Coffin, Stained Glass), Alchemy pages. Slots show the right items, hover shows the tooltips, tag ingredients cycle, furnace and stonecutter recipes show their station name. A recipe you delete from a datapack shows "Recipe not available".
+- Entities and items: Bosses pages show a rotating model for each boss (the Seraph and Nyx fly); the bestiary pages show each creature; leave the page and check that FPS returns. Item blocks show a bobbing icon with a tooltip.
+- Checklist: on a fresh character the Welcome and Progress pages highlight "Use the Atlas"; bind a pact, swear an oath, do a rite, a trial, an elder challenge and see each box tick after reopening the Guide (the data are sent when the screen opens).
+- Gating: with a Blood Level 1 character open Vharn, Nyx, the Seraph and a Gehena creature: they must show their title and "This page unlocks at Blood Level N", with no spoilers; then raise the level and recheck.
+- Languages: switch to Portuguese: every page title, chapter and interface word is Portuguese and no key (`noctis.guide...`) shows. Switch to French: the interface and chapter titles are French and the body text is English (by design).
+- Pictures: pages with a picture show it with its caption; the 12 pages listed in `docs/GUIDE_SHOTS.md` show the framed placeholder card.
+- Performance: open the longest pages (Bloodline pages, Gehena Biomes, Structures) and scroll fast: no hitch while scrolling, no allocation per frame, opening the book does not stall the client (pages are parsed on first use). Leave the book open for a minute with an entity page visible: FPS must stay close to the normal in-game value.
+- Multiplayer: client and server must run the same JAR; open the Guide on a dedicated server and check that the checklist and the gates follow your server-side progress.
+
+Remaining risks: the layout was written without a capture; text wrapping of the long tables at GUI scale 4, the entity camera of large creatures, and the scrollbar hit test are the likeliest first bugs.
+
+
+
+### The Limiar, round 3 hand checks (16/12/2026)
+
+Observed in a client (sheets in `docs/gallery/limiar-*-ingame-0.3.png`): fog readable at 64 blocks in every biome, no sun square, the six structures sit on the terrain, the five spirits and the vanilla lineup. Still to check by hand: walk the shallows and look for sand islands; look for glass veins in a cliff face; stand at a Vigil Chapel altar with a redstone block over crying obsidian and at a Moon Circle altar with amethyst over lodestone and confirm the Seals; fight a Mirror Double, a Mist Weaver and a Lantern Moth at dusk (the moth wings looked grey in daylight, check them in the real twilight); check the loam pedestal under the shrine and the circle on a slope; confirm the old `capela` and `circulo` no longer appear anywhere in the Limiar; open the Hall (the biome effects are now inline in `hall.py`, not re-run, so only a regeneration would show a difference). GameTest: `LimiarGenTest` passes (biome shares 5% to 26%); at the time of writing `noctis:pactos` failed only in `GuideTest` ("search index has text to find"), which belongs to the Guide work and runs last in `PactTest.run`.
+
+## The Limiar (17/12/2026)
+
+Implemented and tested: `LimiarGenTest` (inside `noctis:pactos`) samples the real biome source below the real surface over 6000 x 6000 blocks (each of the 8 surface biomes at least 1%, none above 30%, Gloam Caverns at depth), asserts that no spawn list holds a non-Noctis mob and each biome has 3 or more kinds, that every Limiar block, item and spawn egg exists, that gloamstone, sod, ghostwood planks and leaves carry the right tags, that stairs, slabs, walls, doors, trapdoors, planks, mirror glass, smelting and stonecutting recipes work, and that no structure outside the Limiar sets can start in a Limiar biome. `python tools/limiar_census.py` repeats the checks from the JSON. To see in game (create a new Limiar; old chunks keep their old terrain):
+
+- Travel with the Threshold Mirror. The sky is a permanent blue-violet dusk with stars and one large pale moon with a thin silver ring; no blood moon, no red.
+- Walk 2000 blocks: only the eight biomes of docs/LIMIAR.md, grass and dirt are Twilight Sod and Gloam Loam, stone is Gloamstone. Any vanilla grass, dirt, stone or sand on the surface is a bug.
+- Wait through a night: no zombie, skeleton, spider, creeper, animal or villager. Spirits only. Check each of the five new ones: the Mirror Double repeats your last art, the Ferryman drags you into water, the Mist Weaver blinds, Lantern Moths swarm, the Silver Stag flees and soothes (do not kill it).
+- Find a chapel or circle (Seals), a ferry landing, a mirror shrine and a wraith ruin: each has a chest and a spawner. Walk 1000 blocks: you should meet very few sites and no city.
+- Plant a ghostwood sapling on sod and wait: a real tree grows. Craft stairs, slabs, a wall and a door from gloamstone and ghostwood; craft mirror glass.
+- Look at every new block at 1x in light and dark; report any texture dirtier than its vanilla counterpart.
+- Find the Sovereign dais and summon at Blood Level 28 (unchanged contract).
+
+### The Limiar, per-biome check (16/12/2026)
+
+Observed in a client (sheets in docs/gallery): the nine biomes read as different places. To see in game still: the sand islands of the Mirror Shallows, glass veins in a cliff face, the gates of the Shrine Downs from the ground, willows and fallen logs in the marsh, lanterns on stalks in the fen, the five spirits in their habitats, and the new turfs when broken (they drop Gloam Loam, silk touch keeps them).
+
+## Gehena generation (16/12/2026)
+
+Implemented and tested: `GehenaGenTest` (inside `noctis:pactos`) samples the real biome source below the real surface over 6000 x 6000 blocks and asserts that each of the 11 surface biomes covers at least 1% and none more than 30%, that the four cave biomes exist at depth, that no Gehena spawn list holds a non-Noctis mob and each has 3 or more kinds, that every `Purity` block exists, and that the structure-set exclusions are in range, name real sets and form no cycle. `python tools/gehena_census.py` repeats the checks from the JSON. To see in game (create a new Gehena world; old chunks keep their old terrain):
+
+- Fly 3000 blocks in any direction (spectator or elytra): about eleven different surface biomes, cold ones (glacier, ivory wastes, mirror lakes) together, the blood sea with its own coast, hot ones (salt, dunes, ember fen, spires) together. No band of one colour much wider than 2000 blocks.
+- Dig and look at the ground in every biome: only Gehena blocks (sod, loam, sand, gravel, mud, stone of the biome kit, abyssal slate deep down, rime snow and sorrow ice in the cold). Any dirt, grass, sand or stone of the Overworld, also beside or under a structure, is a bug; note the biome and the position. Walls, bricks and furniture of structures may still be vanilla material (known).
+- Water is blood, lava is hellfire everywhere, including in structure fountains and springs.
+- Wait at night in several biomes: no zombie, skeleton, spider, creeper, enderman, bat, animal or squid at all. Each biome shows its own fiends (see the list in docs/GEHENA.md section "Census"). Overworld-roster fiends (feral vampire, ghoul, plague zombie, grave knight and so on) in Gehena are much tougher than in the Overworld: check health in the debug screen or with a spawn egg.
+- Sea and lakes: blood leeches, drowned sailors, gore mantas and glass herons should appear in blood or on the shore, not inland.
+- Structures: fly between two cities: dynasties, monasteries, warrens, gates and cathedrals never touch each other, there are at least 12 chunks between any two structures and 14 chunks around a city; a faction's settlements are visibly separate territories. `/noctis world settlements` should list them well apart.
+- `Config` rarity multiplier: set a small and a large value, regenerate: spacing follows, no crash.
+
+## World brain (16/12/2026)
+
+Implemented and checked by `WorldBrainTest` inside the `pactos` GameTest (4146 assertions: tables and cadence offsets, relation seeding, influence growth and decay, ownership flip history, standing and grudge ladder, bounds, codec round trip through compressed NBT, discovery queue, cost, the real server brain, the `/noctis world` commands through the dispatcher). Not observed in game. To check on a world with the mod, as an operator:
+
+- Walk into a town, castle or camp of any faction, wait about ten seconds and run `/noctis world settlements`: the structure appears with its faction, tier and distance. Fly 300 blocks to another structure and repeat. Stay away from dungeons: they must not appear.
+- `/noctis world status`: nine factions with strength and site counts, a relations line, the cost line (the average must read a few thousandths of a millisecond).
+- `/noctis world regions` beside a settlement: the cell under `@` shows its faction letter after a few minutes (claims need 3 influence cycles of 100 ticks); neighbouring cells show `+` or a letter; a cell between two rival towns shows a lowercase letter. Run it again after an hour in the middle of nowhere: far cells show `.`.
+- `/noctis world events`: settlements found, flips, relation crossings. A first entry appears for every settlement found.
+- `/noctis world grudge dawn 60`, then `/noctis world standing <you>`: Dawn shows grudge 60, rung 4 (Bounty), with a cause. Set 0 to clear. Wait 10 minutes: the value stays (cooling starts after 12000 quiet ticks, then one point per minute).
+- Save and quit, reload the world: `status`, `settlements`, `regions` and `standing` show the same numbers. Look for any "noctis:world" error in the log.
+- `/noctis world reset`: counts drop to zero, then the settlements around loaded chunks return within seconds; standing is cleared.
+- Set `worldBrain=false` in the common config, restart: nothing is discovered or ticked; the commands still answer. Set it back.
+- Run the commands as a non-operator: refused. Switch the language to Brazilian Portuguese and read the readout: no raw key, no `%s`, the map legend fits the chat width.
+- Multiplayer: two players in different dimensions run `regions`; each sees the map of its own dimension.
+
+## NPC brain and grudge ladder (16/12/2026)
+
+Implemented and checked by `NpcBrainTest` inside the `pactos` GameTest (1029 assertions: tables, schedule edges per pact and moon, utility choice and hysteresis, alarm travel, range, fade and pack calls, memory and its codec, homes and posts on spawn, doors, persistence through `saveWithoutId`/`load`, crimes and their grudge and esteem deltas, guards, rung thresholds and notices, prices and refusals, rumours, bounty hunters and their conditions, the three pact flavours, `/noctis world npcs|alarm|calm|standing`, and the cost with 200 residents and 20 guards: 0.03 ms per tick, budget 0.4). Observed in the game: nothing yet. Hand checks in a new world with the client (use `/time set` and `/noctis world grudge <faction> <value>`):
+
+- Walk into a town of each pact in daylight and run `/noctis world npcs`: residents and guards are counted, "Doing" shows most of them working. Watch one resident for two minutes: they stay near their stall, forge or desk and do not wander across the town.
+- `/time set 13000` (dusk): Order residents gather at the square, then two shifts of watch at their posts and the rest go home; wolves gather at the den; vampire servants go home late and the nobles come out. `/time set 1000`: vampire nobles are indoors and lying in a coffin or bed; talking to one says "Return at dusk. The house sleeps." and no trade opens. At night the same noble trades.
+- Full moon (the 8th night after `/time set 0`; the moon phase is the world's day count modulo 8, 0 is full): Order civilians stay indoors with the doors shut, wolves hold a moot at the den, no vampire is affected.
+- Hit a resident once: the victim cries out, the settlement rings (a bell for the Order, a howl for a pack, a whisper and a puff of smoke for a house) and one line appears; residents within 40 blocks run indoors and shut doors; guards march to the spot. `/noctis world standing <you>` shows ASSAULT with a witness count and grudge 3 (1 if nobody looked). Hitting again within 30 seconds adds nothing.
+- Wait 20 seconds after the bell: unease first, then everybody goes back to work. `/noctis world calm` stands the alarms down at once; `/noctis world alarm monster` rings the one under you.
+- Wolf howl: from a pack settlement ring an alarm and wait near a second pack settlement within 192 blocks (its guards turn out, its civilians only look uneasy). The Order's bell does not call anybody else.
+- Stand a few seconds in a wolf town as a vampire or hunter in plain view: a howl warns you off once; stay and the grudge climbs by 2 every 15 seconds while a packmate sees you. A werewolf player or a friend of the pack is left alone.
+- Feed on a villager or a Denizen with others in sight, and change into a bat or wolf in front of an Order town: the Order grudge rises (10 and 5), vampire houses 6 and the pact elders message, packs 5. In the dark, with nobody looking, nothing happens.
+- Open a chest inside a settlement with a resident watching and take something: theft, grudge 4; at esteem 50 or more nothing happens. Take it in the wilds: nothing.
+- Kill a resident in front of a witness: murder, grudge 12, esteem -10, and the enemies of that faction gain esteem. Kill a guard: grudge 8. Check that bounty hunters from the faction count for nothing.
+- Raise a grudge with `/noctis world grudge dawn 12`, then 25, 40, 55, 70: each step is announced once, in the voice of the pact, and at 40 a Writ arrives in the inventory (Sealed Letter for a house, Moot Summons for a pack), at 55 a Wanted Notice with the reward in silver. Read the lore: causes and the price of peace. Lower the value: a relief line.
+- Rung effects with the Order: 12 prices up about a quarter and nobles will not give contracts (crouch to see their stall); 25 guards challenge within nine blocks once per half minute; 40 guards in the town strike you; 55 hunters appear at night or day, in pairs; the merchants refuse everything from 40.
+- Hunters: with a house at 55 or more at night a single illusioner assassin appears within 25 blocks; with a pack, two or three wolves; they disappear after about seven minutes if you hide. They never appear in creative, on peaceful or in the first minute after joining.
+- Friendly NPCs: at esteem 25 or more (`/noctis world standing` shows it) the resident tells you a rumour once per minute; prices fall by 5 percent at esteem 25, 10 at 50 and 15 at 75.
+- Hold a bat or wolf form near Order civilians: they flee from you; near vampires, nothing; near a pack they are uneasy but trade.
+- Save and quit, reload: residents keep their home and what they remember (a resident you hit still says "You. I remember what you did."). Check the log for "noctis" errors. The grudge notices do not repeat after a reload.
+- Performance: a village of 30 residents beside you with F3: no tick spike at dusk when everybody paths at once; `/noctis world npcs` shows the cost line under 0.1 ms. Walk away 100 blocks: the cost line stops growing (residents far from every player are only a record).
+- Multiplayer: two players with different grudges to the same faction: each sees his own refusals and prices; one alarm is heard by both.
+- Switch the language to Brazilian Portuguese and read the notices, the Writ and the dialogue lines: no raw key, no `%s`.
+- Set `worldBrain=false` in the common config and restart: residents stop following the schedule, no event touches the grudge, and nothing breaks.
+
+## Raids and peace (17/12/2026)
+
+Implemented and checked by `RaidTest` inside the `pactos` GameTest (gates, phases and timing for three pacts, cooldown, scouts, route, composition, resolution, peace routes, commands, switch, save and load, caps and cleanup, cost). Observed in the game: nothing yet. Hand checks in a new world (operator, survival, `/difficulty normal`). The natural planner needs Blood Level 18; the operator route `/noctis world raids plan <faction>` skips the level, the rung and the cooldown.
+
+- Provoke: `/noctis world raids plan dawn` (or `vesper`, `frostfang`; factions are listed by `/noctis world status`). A line announces the plan with the times. `/noctis world raids list` shows phase, strength, intel and the waves. `advance` moves to the next phase at once, `abort` calls it off and removes every body, `report` reads the last report, `cost` prints the cost per tick.
+- Natural trigger: `/noctis world grudge dawn 80`, have Blood Level 18 or more, wait on the ground of a loaded settlement of the faction within 800 blocks; at Blood Level 10 to 17 you only get a warning banner once a day. The first raid never starts in the first minute of a session.
+- Scouts: after `plan`, look for one to three figures watching your home. Kill one: the assault slips a quarter of a day. Hit one down to a quarter of its health: it kneels; right-click it: the plan is told and the delay is more than a day.
+- Warning: advance to WARNING and read the chat and action-bar lines of the pact, hear the distant sound (heartbeat and bats, a howl, a bell and a horn), find the banner at about 46 blocks.
+- March: advance to MARCH and wait; the column appears on the road within 112 blocks and can be fought away from the home. Kill most of it: "Turned back".
+- March, loaded edge (inferred from the GameTest fix, not observed in a client): with a low simulation distance, stand so that the road crosses the edge of the loaded chunks; the column must not vanish or turn back, and walking away until its chunks unload must leave the raid in MARCH (`raids list`), not "Turned back".
+- Waves: advance to WAVES (houses: at dusk, wolves: at nightfall, the Order: at first light; use `/time set`). Check the roles: shield wall, archers, flankers, saboteurs, casters, rams, healers; commander in wave 1 and champion in wave 3 (name above the head). Build a wall, a moat, a tower or a trap before the scouts have seen it and compare the mix.
+- Per pact: a guest called Wayfarer asks for shelter days before a House raid and opens your doors at the assault; wolves howl, the alpha calls two runners and the full moon makes them stronger; the Order lays cobweb nets and snares on the approach and its priests heal.
+- Resolution: win and read the report (grudge, garrison, gem). Stand away from the home and let it fall: fires burn (at most 8), up to three stacks vanish from a chest, a villager is held at the outpost, the faction may claim the ground; right-click the glowing villager at the outpost to free it.
+- Away: plan a raid, walk 300 blocks away, advance: nothing spawns; on return, a report line says the raid was settled while you were gone.
+- Peace: `/noctis world grudge dawn 60`, then `/noctis world raids emissary dawn` next to a settlement; right-click the Emissary. Try `/noctis peace tribute dawn` (price in the pact's goods, -20 grudge), `atone` (read the task, do it), `truce` (three days; hit a guard and see the 25 point penalty and the broken truce), `duel` (8 emeralds; stay inside the ring; win for -45). `/noctis world standing <you>` shows the values.
+- Switch: set `raids=false` in the common config and restart: no planning, live raids are called off, the commands still answer.
+- Save and quit in the middle of the WARNING and again in the MARCH: the raid resumes with the same phase and strength, no body is left over, no "noctis_raids" error in the log.
+- Multiplayer: two players with grudges at the same faction get separate raids; a player far away reads the report on login.
+- Switch to Brazilian Portuguese and read the warnings, the report and the emissary; the guide pages "Raids on Your Home", "Scouts, Warning, March and Waves", "How Each Pact Raids" and "Tribute, Atonement, Truce and Duel".
+
+## Progression pass (16/12/2026)
+
+Implemented and checked by script: `python tools/progression_audit.py --check` (no unreachable item), `python tools/pacing_sim.py --check` (pacing rules), `ProgressionTest` inside the `pactos` GameTest. Observed: none in the game. Still to try in the game (inferred from the model):
+
+- A level 5 vampire puts on an Ascendant Vesper chestplate (from a creative give): it slides back to the inventory with "needs Blood Level 18". The tooltip of every tier above Initiate shows "Wear or wield at Blood Level N". Weapons of a locked tier deal no damage and say why.
+- Right-click a faction merchant, smith and noble at Blood Level 20 with standing 75: no Gehenite ingot (55), primordial core or Eternal blade (70), Elder Heart (28) on the shelf; at the right level the wares appear without closing the screen twice.
+- Kill the same Trial twice: the first kill takes a bit under one level at level 8, the second a sliver. Kill zombies from a spawner and from a vanilla farm at 20 kills a minute: the experience falls off.
+- Fight each Trial, elder, Vharn, Nyx and the Seraph with the gear of their level: the fight lasts 30 to 90 seconds and no single blow takes more than 40 percent of health. Compare with the table in PROGRESSION.md.
+- Fight a Threshold Sovereign and a king in full armour: the slam hurts (magic damage), health and dodging decide.
+- Stripped logs: use an axe on each of the seven Noctis logs (bonewood, cinderwood, dunecypress, frostpine, glasswillow, mournwood, thornwood): the log strips, keeping its axis.
+- Elder challenge at Blood Level 18 with two minerals, a Bloodrose Petal and ichor on the altar.
+- Rite of the Red Moon twice in one night: the second is refused.
+- Pacing feel: level 8 about ten to fifteen minutes into play, level 18 about an hour. Check against the table; adjust `Web.need` if the first hour drags.
+
+## Brazilian Portuguese pass (16/12/2026)
+
+Implemented and checked by tools (`python tools/i18n_check.py`, `python tools/i18n.py --check`): every key of `pt_br.json` is translated, formats and `§` codes match English, no mojibake. Not observed in game. To check, with Options > Language > Portugues (Brasil):
+
+- Grimoire (K): tabs, buttons and footer fit; no raw key (`noctis.t...`) and no `%s` visible. Blood Web (J): node tooltips, the hint line (`Arraste ...`), Blood Level in the HUD. Art Library (L): art names and descriptions, quick-cast bar.
+- Codex chapters and an entry with a recipe; Hall of Oaths and the oath screen; an Estate altar, Bounty Board, Runeforge, Alchemist's Bench.
+- Tooltips: an armour piece (`Botas Nightblade (Iniciado)`), a weapon, a ring, a Blood Vial, a spawn egg (`Ovo Gerador de ...`), a smithing template.
+- Advancements screen (titles and descriptions, no truncation); death messages (`death.attack.noctis.impaled`); sound subtitles with Options > Accessibility > Show Subtitles (creature, boss, skill).
+- A boss encounter: boss bar, warning lines (`Nome • instrução`), subtitles; the HUD with Blood and Fury; chat messages with arguments (a clan name or a number must sit in the right place).
+- Watch for overflow in: narrow tabs, node tooltips, the long block names in the creative inventory, `Armadura do Guardião`, mastery rank labels, and `Costs +50%%%%` (check how many `%` show).
+- Seven other languages: only 152 new keys each; open the Bjornheim Hold oath screen, a Bjornheim block and the Direwolf/Nightwing forms in one of them.
+
+## Structure interiors outside the towns (16/12/2026)
+
+Implemented and audited by `tools/audit_structures.py`; observed only in plan and isometric renders. Use the dev run, not a personal save. `/locate` the structure or enter through its jigsaw start.
+
+1. black_cathedral nave: eight rows of pews face the altar, carpet down the aisle, candelabra at the altar; the floor is lit without torches in the hand.
+2. black_cathedral side rooms (sacristy, scriptoria, chapels, ossuary): each has a chest against a wall that opens, with loot, and a purpose that matches its furniture.
+3. black_cathedral crossing tomb and spawners: each spawner stands on a 3x3 plinth with candles and nothing in the 5x5 around it; mobs spawn and can walk out.
+4. crimson_castle vault trap room: open each trapped chest (they must open, the dispenser is beside it), take the loot, check the arrow trap still fires.
+5. crimson_castle bailey chapel and barracks: pews face the altar, beds along the wall, the barrel opens.
+6. sunken_catacombs lower hall, library, chapel: tables and pews leave a walkable aisle; no bookcase stands in front of a window.
+7. werewolf_den: no brazier hangs in the air.
+8. blood_citadel (Nether), cinder_forge (Nether), void_cathedral (End): a walk from the entrance to the boss antechamber has no pitch-dark stretch and no chest shut under a block.
+9. ivory_colossus: the arena is unchanged; the four sealed corner spawners are a known leftover.
+10. Any chest in a dungeon: its loot table is the dungeon's (`dungeons/<id>_common|rich|vault`); none is empty.
+11. A single structure (ivory_keep, thorn_court, seraph_gate): lantern posts stand against walls, none in a doorway or on a stair.
+12. Hall of Oaths and the towns: unchanged (this pass did not rewrite them).
+
+Second batch (authored rooms):
+
+13. crimson_castle keep: climb the stairs from the boss hall: balcony ring with a balustrade (no fall except by choice), audience hall with the throne on a dais, war room with map table, library behind its door, bedchamber, private chapel, treasury (chests open, plinths with gold), armoury; every doorway and the top of every stair is free.
+14. crimson_castle bailey: east building armoury and kitchen below, barracks above, stair arrival free; chapel pews face the altar.
+15. cinder_forge: walk the four ground halls (foundry hearths and anvils, quench troughs, smithy, ore store) and the upper rooms; chests only in smithy, ore store, barracks, office and treasury.
+16. ivory_colossus: the four corner spawners now have a lit 3x3x3 pocket; the arena fight is unchanged.
+17. Any iron door in a dungeon swings freely (no bone piles or furniture in front).
+
+Third batch (rooms for ten more dungeons, antechambers, singles' chests), all to check in game:
+
+18. blood_citadel, bone_basilica, void_cathedral: walk nave, transepts and side rooms: pews face the altar, chests only in sacristies, side chapels, scriptoria and the treasury; the north nave of void_cathedral is the antechamber (runner, statues, braziers, a sealed-gate relief with crying obsidian, a lore lectern) before the boss door.
+19. glacial_catacombs, witchfinder_spire, plague_asylum: the antechamber before the arena door (sealed-gate relief, braziers, lore lectern, sarcophagi or mortuary slabs); asylum wards (beds in rows, curtains), surgery and watch room: no furniture blocks the central spine or a door.
+20. werewolf_den: five caverns (midden fire ring, whelping den, larder, moon pool shrine, hoard with four chests): each reads as a place, the burrow tunnels stay open, the hoard chests are against the dais or the wall.
+21. gallows_fort: watch room, forge, barracks, prison block with cells, torture chamber; the yard stays open.
+22. sunken_catacombs: hall with pews, crypt hall (sarcophagus bays), ossuary hall, prison block (cells, chained prisoner), torture chamber, three ritual chambers (rune ring, altar, candelabra ring), the antechamber at the arena tunnel.
+23. drowned_abbey: roofless nave with rotted pews facing the chancel, altar group, cloister bays with statues and benches; the flooded reliquary has its offering chest in a three-sided niche on the island.
+24. astral_observatory: climb all four island stairs: each flight reaches the upper floor (the cornice and the floor border no longer cover the stairwell).
+25. Singles: no chest is shut in rock or stands in an open floor (sunken_cathedral chests now sit in carved niches); the door of dawn_chapel (21,11,42) and the manor door (24,21,8) open freely.
+26. bone_colosseum: the hypogeum under the sand has beast pens (hay, trough, bone piles, a keeper's end with barrels), gladiator barracks and the ready-room antechamber (weapon racks, dummies) before the arena; the stands carry spectator boxes (carpeted platform, parapet, two stair seats facing the arena, a chest behind) instead of loose chests.
+27. silver_mine: the four stopes read as tool store, ore face, rest stope (beds, table, lantern, no spawner) and collapse (rubble, pay chest behind the fall); the surface smelter shed and the foreman's office (desk, map table, scroll racks) are walkable; minecart chests sit in the galleries.
+28. basalt_prison: the seven storeys of the ring have iron doors in the bars (opening inward), guard barracks with a mess barrel, cell blocks (cot, chained prisoner, every third cell broken open with a spawner on hay), interrogation racks, wardens' offices and death row; every storey is lit.
+29. astral_observatory: lens hall with grindstones, glass and cartography tables on the diagonals; the north-west island's second floor is an orrery room (gold sun, hung planets, ring of lecterns); the other islands' libraries are star libraries (map tables, scroll racks).
+30. end_ossuary: crypt nave, ossuary, library, ritual chamber under the cells, and the new antechamber (runner, statues, braziers, urn rows) between the descent and the orrery arena; the vault chest at (101,15,61) can be opened.
+31. flesh_labyrinth: vein corridors carry a sinew strip along the way to the heart (follow it inward); dead ends are nests (bone eggs, brood spawner on a base), organ chambers (flesh lump round a vein crystal heart), larders (hooks, cauldron) and throat traps; the four gates of the heart chamber are throats with teeth in the floor and roof.
+32. ivory_colossus: each of the four corner spawners stands on a plinth in a 7x7 bone-warden chamber carved into the base tier, with ossuary niches and a passage out to the plinth's face; the stair inside the statue starts from a landing (no step in mid-air).
+33. bjorn_longship: the spawner sits in the hold, not in the gunwale; gunwarden_watchtower: the chest stands against the wall of the first upper room. black_cathedral: the bishop's throne behind the altar is part of the sanctuary (an audit false positive, now a recorded room).
+34. Singles with furnished bare rooms (`single_rooms.py`): vharn_citadel corner towers (three storeys each), ivory_keep upper floors, thorn_court, vesper_city upper floors, fang_hold, nyx_sanctum, dawn_chapel crypt, void_observatory, scarlet_belfry, vesper_blood_shrine: the pieces face the room, nothing blocks a door or a stair.
+35. Antechambers of witchfinder_spire (gibbet cages and skull candles) and blood_citadel (blood basins and braziers), werewolf_den caverns (moon banners, howl-stone, brazier, pelt rack, wolf-head pike), secret rooms (drag marks in the floor and two skull candles lead to the cracked false wall).
+36. Signs: in a puzzle room (sunken_catacombs 'h_crypt' and 'd_torture', plague_asylum, crimson_castle), a trap gauntlet, a collapsed gallery, a flooded cistern and a secret room, the wall sign is present and its four lines read as written (they are plain-string text components in the block entity; if they show empty, the exporter's sign format needs a change).
+37. Puzzle: only the alcove whose lintel has the gold block holds the reward; the sign says so in riddle form. Trap: the pressure plates sit on cracked stone bricks, a skeleton lies before the lava rift, the one-block ledge crosses the spikes.
+38. Flooded: dive to the 3x3 basin (four deep) and open the waterlogged chest at its east wall; the air above the water lets you breathe; drowned spawners stay on their pedestals.
+39. cinder_forge: the south-west upper hall is a prison block (cells, chained prisoner, barrel); lilin_spire: climb the spiral and check the study (y 11), alchemy (y 21) and enchanting (y 31) landings, the chest on the first landing is reachable.
+40. cinder_palace: enter from the south forecourt through the stair gallery into the feast hall; the corridor joins the kitchen, foundry gallery, armoury and barracks (doors 3 wide, no blocked door); the throne hall has the dais and the chest behind it; every hall is lit (light 8 or more where you walk).
+41. blood_cathedral towers: the west tower at the north-west corner (x11-17, z5-11) has three floors reached by stairs (7 steps each, no head bumps), a door at its foot and rooms on every floor; the south-east tower has two floors but no door found: check whether it can be entered at all.
+42. `python tools/castle_dress.py blood_cathedral` and `cinder_palace` print no new changes on a second run (the pass is idempotent).
+43. seraph_gate: walk through the passage (portcullis raised, chains and drum above) and up the west tower; every storey has a room and a flight, the bridge rooms open off the passage at z78 (barracks, winch room with two levers, barracks), the chapel above has altar, candelabra, pews, rose window; the covered walk at the top reaches both towers.
+44. seraph_gate apse: the two chests behind the throne in the north apse open (they used to be inside the wall).
+45. ember_bastion: enter at the south gate; the four towers (forge, armoury, vault, watch) have a door to the court and a door to the wall walk at level 7; the iron door of the vault tower opens; the keep hall has the dais, the throne and a stair to the gallery with four chambers; the smithy forge pit (magma at the bottom) is surrounded by bars and not a lava hazard on the way.
+46. penitent_monastery: from the south gate you can reach the cloister through the south range passage, each of the 16 cells through its door from the cloister walk, the chapter house, refectory, kitchen, infirmary, abbot's lodging, ossuary and the church by the west door; no lamp post stands in a doorway; the bell tower stair reaches the belfry and the bell rings (right-click).
+47. penitent_monastery chests: sacristy (church), library archive, abbot's strongbox, ossuary relic chest each open and hold loot from `noctis:chests/penitent_monastery`.
+48. vesper_manor: climb the hall stair to the first floor (no head bump at the hole, rails round it); the three cut doors open into rooms; check that nothing stands on the stair.
+49. blood_cathedral: enter through the aisle doors at the middle of the long walls; each of the four towers is entered by its outer door and climbed to the top (bell loft at the north towers, the bell is under the roof deck).
+50. cinder_palace: from the south ramp climb to the throne hall (doorway in the podium front wall, rails round the floor opening); the barracks and foundry spawners are on a 3 x 3 plinth, spawn ash revenants and cinder imps and are not walled in.
+51. `python tools/castle_dress.py penitent_monastery`, `vesper_manor`, `blood_cathedral`, `cinder_palace` print no new door cuts and no new flights on a second run.
+52. Multiplayer or a world seed: generate each rebuilt structure (use `/place structure noctis:<id>`) and check it sits level (ember_bastion and seraph_gate are 41 and 96 wide; monastery 74).
+53. blood_cathedral (Round 8, start_height is now -11 in `worldgen/structure/blood_cathedral.json`): `/place structure noctis:blood_cathedral` in a flat and in a hilly world. The nave floor is at ground level, the north facade has a pointed portal with raised portcullis bars and a rose window over the choir loft, and the template does not float or sink (the crypt below goes 10 blocks under the surface).
+54. blood_cathedral crypt: from the south end of the nave take the stair shaft in the west aisle down eight steps (hanging lanterns at three heights); the ossuary (niches), the sarcophagus hall with its long runner, the bone chapel with the grave knight spawner on its plinth and the reliquary vault. The vault door is iron: the hidden lever is in the wall at the end of the hall beside the skull candles. Two chests in the vault use `noctis:chests/vesper_crypt`; the barrel in the ossuary uses `noctis:blood_cathedral`.
+55. blood_cathedral choir loft: climb a tower stair, door at the loft level, the organ pipes (bank of four heights) and the console are on the loft; the balustrade is a fence and nothing clips the pipes.
+56. vesper_manor: servants' wing (kitchen, pantry with chest, dormitory) reached by the covered walk from the south door and by the east lawn door; the conservatory (glass roof, fountain, beds, plants) from its east door; the wine cellar in the SE corner of the crypt hall (door at the end of the hall, chest `noctis:chests/vesper_manor`). The NE bedchamber and its attic stair are walkable; the turret interior and the roof floors are still not reachable (known).
+57. penitent_monastery drums: each of the four corner drums has a spruce door onto the yard, a ladder through the first floor, and a room above (storeroom with grain loft, bell-rope room with the ringers' rest, penance cell with confessional loft, guard room with lookout). The ladder cell is not blocked and you can step off at the top.
+58. bloodmaw_camp: lookouts on the four palisade corners (ladder to the hatch, brazier, banner), cauldrons and smokers at the cook fires, hide racks, and the hidden cache under the warlord's tent: the trapdoor in the tent floor next to the skull and bone block opens onto a ladder down; the tunnel leads to a vault with pelts, barrels and one `bloodmaw_camp` chest.
+59. bjorn_longship: the boarding gangway on the landward side climbs over the rail and down into the hull; the centre aisle through the thwarts lets you walk bow to stern; the two drowned sailor spawners stand on a plank plinth with free air around them; the loot chest in the hold is reachable.
+60. thornhide_grove: the spiral stair inside the trunk climbs without a break to the canopy platform (the old stair was a scatter of steps); the lectern landing and the cauldron landing are reachable; the platform is open to the crown and no branch blocks the exit.
+61. dawn_chapel: the nave has a door (and a bare arch) from the narthex; the stair in the tower leads to the undercroft arena without a drop of two blocks at its foot. Do not change the arena itself.
+62. gunwarden_watchtower: the spiral inside the tower runs from the door to the hatch in the roof deck without a ceiling across it at the gallery floors (y16 and y27), and both firing galleries open to the stair.
+63. lilin_spire: the spiral ends on the ritual platform through a hatch over its last three cells; ivory_keep: the first steps of the keep stair stand where the throne-hall carpet used to cover them; thorn_court: the great hall has a door and a step at each end of its long axis, plus door cuts to the chancels.
+64. `python tools/audit_structures.py` prints `unr%`, `unrFl` (clumps of at least four indoor floor cells that a flood fill from the ground cannot reach), `unrCh` (chests with no reachable neighbour) and `stRev` (stair chains turned the wrong way). `python tools/audit_structures.py <id> --dungeon-reach` adds the indicative dungeon figure. A reversed stair chain climbs the wrong way in game: look for it on the grand stairs and tower flights (every flight must climb toward its tall back).
+
+## Block texture density (16/12/2026)
+
+Implemented and measured by `tools/density.py --report`; observed only in contact sheets beside vanilla (`docs/gallery/block-density-*.png`). The metrics cannot judge how it looks in the world. Check in the client (use the dev run, not a personal save), at normal distance and from 30 blocks:
+
+1. Gehena terrain: walk a slope of pale or charred sod over loam and a beach of bone sand. The grain should be fine and quiet like grass and sand, with no tiling pattern at 8 blocks.
+2. A large wall of each of three faction bricks (Dawn, Bjornheim, Vesper): mortar and motifs must still read, bricks should be lit top-left, no moire at distance.
+3. A cinderslate or veinrock cave: the glowing seams must still line up with the dark rock (glow overlays are unchanged).
+4. Ore veins in stone and in abyssal slate: clusters keep their shape and read as before, host rock reads as stone.
+5. A grove of each wood: logs from the side and top (rings), planks, doors and trapdoors next to vanilla oak.
+6. A flesh and bone room (flesh_block, sinew, vertebra, skull piles): lumps, no checkerboard.
+7. Roofs of two bloodlines from below and from a distance (shingles, butt and top).
+8. Crystal and metal blocks (moonsteel, silver, sunstone, ember crystal): still crisp and recognisable.
+9. A furnished salon and coffin interior: carpets, linings, pillows, rugs are textured but their patterns survive.
+10. Leaves of three trees with fast graphics and fancy graphics: the transparent holes must be unchanged.
+
+Pass 3 (clean masonry, 16/12/2026), replaces the earlier pass-2 spots 11 to 15:
+
+11. A wall of Dawn bricks next to vanilla stone bricks at 1x: it should read as cream limestone with an occasional gold-framed brick, no grid, no tile boundary.
+12. Bjornheim bricks: grey granite, one blue rune stone and blue-green weathering per 16 px; check that it is not a pattern from 15 blocks away.
+13. Each other faction brick (arcanum, bloodmaw, draugr, frost, gunwarden, lilin, moonhowl, nightblade, strigoi, thornhide, vesper): the accent should read as decoration, not as stripes.
+14. Court ashlar walls and pillars: two courses of large blocks; check they still read as the faction's court stone.
+15. flesh_block, sinew_block, ember_crystal_block (glow still lines up with the bright facets) and moonsteel_block as 10x10 walls: organic or faceted, no repeated motif; the sinew tendon is the weakest spot.
+
+Pass 4 (16/12/2026), also in the client:
+
+16. Roofs of three factions from the street and from 30 blocks: shingle tiles in offset courses with a sparse accent tile, trims as plank beams; check that the roof still reads as a roof and the accent does not read as a pattern.
+17. Cinderwood planks and crypt stone as 10x10 walls next to dark oak planks and stone bricks.
+18. Ores in stone and in abyssal slate: are the clusters visible and chunky enough at 1x (silver_ore is the doubtful one)?
+19. flesh_block and sinew_block rooms in Gehena's red light; ember_crystal_block with its glow overlay.
+
+Also check `python tools/check.py` and that `python tools/density.py` reports 0 changed on a clean tree. Per-family MAD and the tiled-wall sheets are in [BLOCK_TEXTURES.md](BLOCK_TEXTURES.md).
+
+## Boss signature attacks (16/12/2026)
+
+Covered by the GameTest: every boss kind has a signature attack in each of its three pools; no two bosses share a pool; each signature attack runs to its end against a survivor (every damage, push and effect branch executes) and raises props; run with nobody in range it raises props and hurts nobody. The test accepts a missing rig for the ten new props while the art is in progress, but a present rig must have its texture and glow.
+
+Not provable by the GameTest, check by hand in the client at the altars or lairs (a Peaceful world silences them):
+- **Hollow Seraph, Feathers:** seven pale lines fan toward you; feathers drift down along each, ring after ring, nearest first. Step outside the 30 degree fan or between two lines far out. The fall must land as the damage does.
+- **Countess Maren, Thorns:** three red spiral arms are drawn on the ground, then thorns erupt outward along them. Standing between arms is safe. A hit makes you wither and heals her (watch her bar).
+- **Hrodulf, Frost Run:** a line shows the charge. He dashes through it, then icicles erupt in his wake at different heights. Contact with him hurts and knocks you back; icicles slow you.
+- **Grandmaster Aldric, Consecration:** three gold circles around you, a sunblade lands in each after a second. The circles burn for four seconds; a vampire or werewolf should take clearly more and catch fire. Your starting spot is safe.
+- **The Gorged One, Tendrils:** a ring and four sigils; four tendrils erupt and the whole disc inside the ring drags you toward him. Running out of the ring in time avoids it.
+- **Fenrath, Rend:** a mark appears where you stand, he lunges at it, bites (a fang closes on the mark), pauses, and repeats twice. Each lunge must be dodgeable by moving once.
+- **Witchfinder Kael, Pyre:** six stakes on a ring of radius 6. After two seconds the ring line, the stakes and the centre burn. Safe: just inside or outside the ring line, away from the centre.
+- **Vharn, Fissure:** a line of embers about 14 blocks long, then geysers burst one after another away from him, launching and igniting. Leave the line sideways.
+- **Nyx, Void Rift:** a rift opens near you and pulls everyone within ten blocks inward. It must be escapable by sprinting or dashing, and the final burst (four blocks, heavy) must be avoidable. Check that the pull does not feel like a stun.
+- **Jarl Bjarnulf, Axe Hurl:** a mark, a great axe slams in (radius 3, knockback), half a second later a shockwave ring bursts out and can be jumped.
+- For all ten: the mark or prop is visible before the hit, the warning line appears in the action bar, and the pools read as different fights (the three werewolf bosses must not play alike). Props need their rigs and textures to appear; until the art exists the attacks show only particles.
+
+## Pact effects: common arts, innate powers, transformations (17/12/2026)
+
+Implemented and covered by the GameTest `noctis:artfx_pact`: all 36 common arts, 15 innate powers and form arrivals and leavings have recipes made only of their pact's props (no two the same), and each is cast or triggered by a simulated player of its pact and raises props within the cap. Seen in game (preview scene `artcommon`, `NOCTIS_PACTS=1,2,3`, sheets `docs/gallery/artfx-common-<pact>.png`): see `docs/ART_FX.md`. Still to check by hand:
+- Cast every common art of each pact in a real fight and watch the props near the caster: readable at normal distance, no screen-covering discs (Crimson Nova, Gaze, Alpha Howl, Judgment are the large ones), visible at least 10 ticks, bright at night.
+- Traps: Bear Trap and Silver Mine show jaws or a mine for their whole life and snap or burst when triggered; they vanish when expired or when you die. The Sentry crossbow turns toward targets and shoots a bolt.
+- Transform into every form (Bat, Mist, Nightwing, Ancient, Wolf, Direwolf, Primal, Warden and the 13 bloodline forms) and back: an arrival burst when it starts, a leaving burst when it ends (timeout, death, toggling). Mist Form leaves its effect when the mist ends.
+- Innate powers 1 to 5 of each pact with and without targets; a multiplayer client sees the props (they are synced entities).
+
+## Bloodline art effects (17/12/2026)
+
+Implemented and covered by the GameTest `noctis:artfx`: every prop of `ArtFx.DEFS` has its rig, texture and glow; all 156 arts have a recipe made only of their own bloodline's props and no two arts of a bloodline share a recipe; every art casts at mastery 0 and at Paragon without error and raises props or an ally, never more than the cap; a mastered art raises more props than a novice one; a high-mastery Full Pack leads with an alpha (bigger attribute scale).
+
+Since 17/12/2026 the 143 non-form arts were also seen in game (preview scene `artfx`, sheets `docs/gallery/artfx-ingame-<line>.png`, per-art result in `docs/ART_FX.md`). Previously observed only on contact sheets (`docs/gallery/art-fx-<line>.png`, `art-fx-summons.png`): the silhouettes and textures of the 90 props; their orientation convention (tip toward -z, crescent in the x/up plane) is verified in the software renderer, not in the real one.
+
+To check by hand in the client (cannot be proven by the GameTest; this is the main risk of the pass):
+- Props face and travel the way they should: cast Blood Rapier, Thrown Axe, Quickdraw, Poison Kiss, Valkyrie Spear and Moon Fang and watch the projectile prop fly from your hands to the target with its tip forward (not sideways or backwards), pitching with the aim. Flying props that tumble (axes, skulls, casings, flasks) must spin about their middle.
+- Slashes (Riposte, Grave Cleave, Rime Claw, Gore, Backstab) must appear in front of you as a crescent that swings and thins, not behind you or edge-on. Check them left and right of the screen (the model space is mirrored).
+- Ground discs (Scarlet Ballroom, Coven Circle, Consecrate, Caltrops, Time Glyph, Moonlight Pool) lie flat on the ground at the zone's radius for the whole zone and are still there after the last pulse; check them on a slope and on stairs.
+- Orbiting props (Noble Blood roses, Ice Hide plates, Philosopher's Ward tomes, Sigil Ward runes, bat orbits) circle the caster smoothly even while running and turning (the server moves them every tick; look for stutter at high ping), and disappear when the art ends. Wings (Angel's Ward, Seraphic Form) and halos follow your turn.
+- Ghost props (Nightblade afterimages, Bjorn ghost bear) and ghost allies (Spirit Wolf, Shadow Clone) are translucent: check them against water, glass and the sky, and in Gehena's red light. Check the glow layer is not left opaque when the body fades.
+- Mastery: cast Full Pack at Novice and at Expert (4 or more): the first wolf is bigger and wears a silver ring, the pack is larger; every art grows 4% a level and gains extra props at levels 2 and 4 (Vesper scythe arcs, Frost claws, Bloodmaw claws, Thornhide briars); level 3 and 5 pieces (listed in `docs/ART_FX.md`) appear only when mastered.
+- Allies arrive from their own prop (coffin, maw, glyph, grave hand, ice block, paw print, bloom, shadow gate...) and leave in their own puff when the art ends. They stay solid and fight as before.
+- Brass Turret (Gunwarden): the turret prop stands for the whole summon and flashes and ejects a casing at each shot; it vanishes with the sentry.
+- Performance: cast the 12 arts of one bloodline in a row in a crowd (or with `/noctis` test settings) and look at the frame rate and the entity count: a cast raises 14 props at most and each lives under 3 seconds (zone discs and totems live as long as the art).
+- Sounds: arts keep their own `skill.*` sound; some props add a second cue (existing sounds, nothing new was recorded).
+- Not done: the common pact arts (Hemorrhage Lance, Maul, Bear Trap and the other 33) keep their old particle effects because they belong to no bloodline; Strigoi has 6 props, not 7.
+
+## Summoned allies and boss props (16/12/2026)
+
+Implemented and covered by the GameTest: every summon art has an ally; allies are bound to the caster, cannot target them and expire; every boss attack runs and raises props; every prop shape has a rig and texture in every palette; props are inert and expire.
+
+To check by hand in the client (not provable by the GameTest):
+- Cast Pack Call, Winter Pack, Warband, Deathless Legion, Pine Bear, Angel's Ward, Shadow Clone and Homunculus: each ally looks different, follows you, fights your target and fades when the art ends. Compare their silhouettes at a glance.
+- Fight a Trial boss: each telegraph shows a circle on the ground, lances rise out of it and blades fall onto it, and the slam and howl send a ring outward. Check that the circle is visible before the hit lands and that the timing reads fairly.
+- Look at the props on a slope and in water, in daylight and in Gehena's red sky.
+- Face Dawn, Gunwarden and Arcanum forms: no face should be visible at any stage.
+
 ## Mastery, forms and passive energy (16/12/2026)
 
 - **Covered by the GameTest:** the innate form is free after the Oath and sits in the form slot; forms never fit a wheel slot; the form key casts and leaves a form; mastery lengthens the form (240 to 360 ticks at level 1) and makes it endless at the top; mastery improves damage and cost; passive energy trickles in for all three pacts.
@@ -166,6 +474,32 @@ Run `.\gradlew.bat build` and then `.\gradlew.bat runGameTestServer` with a JDK 
 - Oath scrolls, medals and certificates, hearts, eyes and the rune tablets were compared and left as they were.
 
 
+## Item icon pass (16/12/2026), to check in game
+
+Implemented and judged in contact sheets next to vanilla (`docs/gallery/icons-density-*.png`), not seen in the client. Check `python tools/check.py` and that running `blades.py`, `gear_tiers.py` and `trinkets.py` twice leaves `textures/item` unchanged. Ten spots to look at in the inventory and hotbar:
+
+1. Put one blade of each of the twelve lines (any tier) in the hotbar next to an iron sword: is each a sword at 1x, and none bigger than vanilla's in the slot?
+2. Tell two lines apart at a glance without reading the tooltip (Vesper estoc against Draugr broadsword, Bloodmaw chopper against Gunwarden cutlass, Lilin ring guard against Nightblade sai).
+3. Initiate, Adept, Ascendant, Exalted and Eternal of one line in a row: does the hilt grow (bare, full, gilt cap and gem, burning fuller, winged guard)?
+4. The socket overlays: socket a rune into a blade, a helmet, a chestplate, leggings and boots of an older line (Vesper, Dawn, Frost) and of the Hold. The three white and grey marks must sit on solid metal in every tier, not on an opening or in the air (overlays of the twelve older lines were re-placed).
+5. Wear a full set next to a vanilla iron and diamond set in the inventory: is the lit side on the left and the shaded side on the right, and does the footprint match (helmet 10 x 9, chestplate 14 x 13, leggings 10 x 12, boots 14 x 10)?
+6. Helmets of the twelve lines in a row (tier 1 and tier 4): do the top profiles (bat ears, tall ears with an eye, circlet and halo, skull, wolf ears, crescent, horns, antlers, cross visor, tricorn, pointed hood, mask) read, or are they only noise at 1x? Each tier 4 has its own crest now.
+7. The creative tab with the rings: garnet_signet, kings_signet, sanguine_signet, iolite_ring, silver_seal_ring, veil_silver_ring, cinder_opal_band, vermilion_band, howlers_band, plus crimson_cincture and pelt_girdle: each is different from the others at 1x.
+8. blaze_sash, gehenite_girdle and bandolier_belt are new drawings (pass 2): is each a belt at 1x and do the three differ at a glance (sash with fringed tails, plate girdle with a violet gem, diagonal strap with shells)?
+9. Inventory on the grey slot colour at GUI scale 2, 3 and 4 (scale 4 is where a 16 px icon shows its pixels): any stray single pixels on the new blades?
+10. Dark-theme check: the Initiate (dark iron) blades and the Exalted blades (burning fuller) in a dark cave hotbar.
+11. Armour pass 2: one bloodline at a time (`docs/gallery/icons-density-armour-<line>.png` shows what to expect), five tiers in a row in the inventory for each piece. Do the five tiers differ in silhouette (small hem and short boots for the Initiate, longer fauld and taller boots up the tiers, a crest on the Eternal)? Are two lines told apart by the chestplate outline alone (frock tails, fur mantle, robe bell, bandolier coat, hooded cloak)?
+12. Pass 3, spawn eggs: open the creative tab with the 86 eggs next to a row of vanilla eggs (zombie, pig, villager, witch, wolf, enderman) at GUI scale 2 and 4. Do ours look like the same set (same oval, same outline, a portrait each)? Are the four hounds, the wraiths and the three birds told apart at 1x? Is the boss row (wide oval) readable?
+13. Pass 3, weapons: hold each of the five scythes, the sickle, the cleaver, the kukris, the greatsword, the staffs and moonclaw next to an iron axe, sword and hoe: are they bigger than vanilla's mace (99 px)? Is the moonclaw a crescent and not a crown or a bucket?
+14. Pass 3, guns: pistol, silver flintlock, ember pistol, pepperbox, double barrel, dragonmouth, blunderbuss, eclipse handcannon in a row: is each a pistol or a shotgun at 1x, and do they differ at a glance (hammer, bands, vents, barrel ends, two barrels, flaming maw, trumpet, violet gem)?
+15. Pass 3, crossbows: hunters_crossbow, gehenite_arbalest and repeating_crossbow: pull one: standby, the three pulling stages (string back to the stock, bolt appears), loaded arrow and loaded firework must switch cleanly and look like vanilla's crossbow frames; the socket overlays of the three crossbows must sit on the wood or metal in every frame.
+16. Pass 3, gems and codexes: bloodstone, iolite, hemolite and nyx_tear next to diamond, emerald, amethyst shard and lapis; codex_dawn, codex_vesper and codex_frost next to vanilla's book and enchanted book (three silhouettes: angled closed, upright with a strap, open).
+17. Pass 3, brooches: bloodrose_clasp, wither_rose_pin, umbral_quartz_clasp, moon_tooth_brooch and sunburst_pin in the curios screen: each a distinct object at 1x (rose on a bar, dark rose on a pin, crystal in a bracket, crescent with a tooth, sun)? Sockets of the weapons: socket a rune into a scythe, a gun and a crossbow and check the white mark sits on the item.
+12. Leggings of tiers 3 and 4 read as a short skirt with a slit: acceptable, or should the fauld stop earlier?
+13. Boots (polish pass): the pair is joined at the sole and the right boot is the shaded one. Next to a vanilla pair in the slot, do the two boots read as two feet and match vanilla's size?
+15. Leggings (polish pass): on tiers 0 to 4 do the legs reach the bottom with a gap between them, with a tabard strip between them only from tier 2, and no face (two dots) on any pair, especially the Vesper Eternal? Helmets of every line: are they as tall as wide (10 x 10)? Thornhide tiers 3 and 4, the Moonhowl cloak, the Arcanum robe and the Lilin gown: clean at 1x?
+14. Sword guards of Vesper and Strigoi at tiers 3 and 4: straight symmetric bars now, no curled hooks.
+
 ## Salons and unique cities, to check in game
 
 - Implemented, not yet seen in game: add `Salon.init();` after `Decor.init();` and the tab line in `Noctis.java`, then open the architecture tab: 158 new pieces with icons.
@@ -205,3 +539,180 @@ Run `.\gradlew.bat build` and then `.\gradlew.bat runGameTestServer` with a JDK 
 - [ ] Pieces in rooms with low ceilings (crypts, caravan) do not clip the ceiling.
 - [ ] Not covered: the 20 dungeons and the nine settlements' extra rooms were not redressed here.
 
+
+
+## Town interiors, furnish engine (pending in game)
+
+Implemented and measured with `tools/audit_interiors.py` and plan images only; nothing below has been seen in the client. Walk each room in a natural world with the structure rotated.
+
+- [ ] Terraced house, one per faction (vesper, thorn, pale, dawn, cinder, penitent in the cities; frostfang and ashen lodges; bjornheim steading): the front door opens onto a free cell; every floor has a real staircase (five steps, rail at the well) or a ladder whose foot is free; you can walk from the door to every bed, table and chest.
+- [ ] Beds stand with the head to a wall and a free side; chairs face their table; no chair, table or shelf stands in front of a window or a door; chests open (nothing above them).
+- [ ] Hearth: the fireplace is on a wall without a window; its chimney stack continues through the floors above and out of the roof at the same place. The campfire in a hearth does not set the wooden floor alight.
+- [ ] Candles on tables and on nightstands are not floating and stay lit; chandeliers hang over the table or the rug and do not touch the stairs.
+- [ ] Shop floors (merchant, smith, alchemist, scholar): the counter has a gap at one end, the keeper stands behind it, wares are on the walls, the stock chest holds loot (not empty, not inside a wall).
+- [ ] Attic of a terraced house: reachable by the ladder, a chest or a bed in it, nothing inside the roof slope.
+- [ ] Manor of each city (vesper manor, thorn manors, pale and cinder manors): feast hall with a long table, entrance hall with the grand staircase and runner, library, lord's chamber with the seat, desk, treasury chests and the lord, bedrooms and a gallery above.
+- [ ] Palace (thorn capital, others): a stair hall at the front of each wing, rooms in a row with doorways, no stair inside a corner tower.
+- [ ] Cabin (frostfang cabins, ashen and Gehena shanties, farm cabins): table and kitchen run on the ground floor, the loft bed is reachable by the ladder and not over the hatch.
+- [ ] Streets: no stack of barrels, crates or sacks and no signpost stands on the carriageway; benches stand on the pavement.
+- [ ] Barracks (Dawn bastion, Penitent fortress, Vesper castle wings): bunks in rows against both long walls with a footlocker at each, a runner down the aisle, racks between windows, one mess table, the sergeant's desk and two armoury chests at the door; every floor reached by its ladder; the room reads as lit.
+- [ ] Halls: chapel (raised chancel with steps, altar, candelabras; pews in two blocks with an aisle; font), opera (stage with steps, curtains, stalls; two side galleries each with its own ladder), moot hall and guild hall (high seat, two long tables with benches, hearths, treasury chests with loot), salon (bar with stools you can walk around, table groups).
+- [ ] Longhouses and Bjornheim longhouses (Frostfang, Ashen, Bjornheim): sleeping alcoves along one wall, benches on both walls, the long hearth, weapon and trophy wall, stew cauldron by the fire; a smith, merchant, alchemist or scholar house has the trade corner with its stock chest.
+- [ ] Forges (forge shed, Bjornheim smithy, foundry): the anvil stands on free ground in front of the forge with the quench cauldron beside it, workbench run, coal bins and ingot racks; the foundry has two stone bridges over the lava channel with rails and you can cross it.
+- [ ] War tents (Ashen): open central aisle, bedrolls on both sides, brazier and table; the chief's tent has the throne, totems and treasury.
+- [ ] Cloister (Penitent): arcade with statues, candle racks and kneelers on the ground floor, cells (cot, trunk, candle) on the upper ring behind the balustrade, scriptorium with desks and bookcases; the ladder reaches the ring.
+- [ ] Mausoleum (Pale): coffins and a sarcophagus along both walls, an altar niche with candelabras, a kneeler; the keeper's bedroom above is reached by the ladder.
+- [ ] Clock tower (Vesper): a floor every six blocks, alternating corner hatches with ladders, the mechanism room at the top with the orrery and chain weights.
+- [ ] Keep of the Vesper castle: great hall, record room with stacks of bookcases, bunk floors with a hearth, council room with the map table; one ladder column reaches all five storeys.
+- [ ] Stave church (Bjornheim): steps up to the chancel, votive stands and benches in the side aisles.
+- [ ] Light: walk every room above after dark. No furnished corner should be pitch dark; sconces sit on plain wall at head height, lanterns on tables, chests and benches, hung lanterns under low roofs, pendants and chain lamps in tall halls; none stands in a doorway or blocks a passage.
+- [ ] Streets: lamp posts stand on the kerb at regular spacing and never in front of a door; no barrel, crate, sack, bench or board stands on the carriageway; benches in gardens stand beside the paths facing them; market stalls stand in rows with counters under their cloth roof; the Vesper castle arena braziers stand on the floor.
+- [ ] Known leftovers to look at: four chests in lofts and attics (Dawn ward house, Penitent house, two Frostfang lofts) may have a roof beam over the lid; fence gates of Bjornheim croft fields and one Frostfang kennel; seven lamp posts in the Thorn capital gate fields; the Penitent ossuary armchair over a gap.
+- [ ] Not done yet, expect the old layout: `bj_storehouse`, market stalls of Bjornheim, the district cores, `sh_gate`, `sh_wing`, gallows, training yards and undercrofts of the strongholds, the throne hall of the palace.
+
+### Third pass (implemented, observed in plans only; needs a game test)
+
+- [ ] Bjornheim watchtower: climb the ladder from the ground room to the platform without the ladder dropping you; the guards' chest opens; the barrel at the top does not block the hatch.
+- [ ] Vesper castle: climb the library tower and the bastion tower (ladders hang on stone); the guard cell has bunks and a chest you can open; the gate yard has a well, benches facing it and stalls with stock behind them, none on the road.
+- [ ] Dawn and Frostfang: training yard (dummies, weapon stands, well) and gallows square read as a yard, benches face the scaffold or ring.
+- [ ] Undercroft of one Gehena city: walk the stair down; casks, coffins or ossuary shelves stand in bays along the walls and nothing blocks the stair foot.
+- [ ] Thorn court throne hall: dais with braziers, pillars, benches along the walls facing the aisle, rose planters on the carpet line.
+- [ ] Signature rooms: Vesper tea salon, Pale embalming room and crypt library, Frostfang smokehouse and sled shed (smithy lots), Ashen moot ring, Cinder and Pale forecourts.
+- [ ] Known leftovers to look at: two Bjornheim ward towers (eave of a neighbouring roof in the shaft), the Vesper castle gate yard benches on the road, one Frostfang kennel gate, the dark corners of Pale tombs and Penitent crypts.
+
+### Fourth pass: signature rooms, plazas, streets and house types (implemented, observed in plans and audit only; needs a game test)
+
+- [ ] Dawn chapel: sun disc of gold and glowstone on the north wall above the oath altar, pews facing it, choir benches at both sides, candelabras and banners.
+- [ ] Penitent refectory (one quadrant of the houses district): pulpit with the chained lectern, two long tables with benches on both sides, kitchen corner; confessional booths in the penance and cloister pieces.
+- [ ] Bjornheim mead hall: fire pit in the middle (campfires lit), mead barrels along the walls, long tables, skald's seat on the dais; market stalls with goods on the counters.
+- [ ] Plazas: Thorn rose garden court (fountain, planters, arch), Dawn sun obelisk with the drill ground (dummies face the monument), Frostfang frozen well and totem; a market square with a stable and cart where one was placed.
+- [ ] Streets of each settlement at night: lamp posts at regular spacing on the kerb (wall brackets where houses stand directly on the road), no stretch under light 4, nothing on the carriageway, nothing in front of a door, signposts at junctions, flower pots on window sills that look at the street.
+- [ ] House types: walk one terrace row in Vesper, Thorn, Dawn, Pale, Cinder, Penitent and Ashen; gable fronts, hipped roofs with a porch canopy and steep roofs alternate with the row houses; attics under the new roofs are reachable and lit; doors face the street.
+- [ ] Leftovers fixed: Bjornheim ward-tower ladders, Thorn garden stair, Frostfang kennel gate, Vesper-castle gate yard benches, dark corners of Pale tombs, Penitent crypts and the Vesper bastion towers (cells next to furniture should show light 8 or more).
+- [ ] Facades: crates, barrels and sacks (Vesper), drying racks with fish, wood piles and sleds (Frostfang, Bjornheim), hide and smoke racks, drums and totems (Ashen), coal piles, ingot pallets, slag buckets (Cinder), rose planters (Thorn), gravestones (Pale), candle racks (Penitent), weapon and armour stands (Dawn) stand on the pavement beside the wall, never in front of a door and never on the road.
+- [ ] Yards: Dawn drill yard (obelisk, dummies facing it), Ashen communal fire with log seats, Frostfang sled yard, Cinder forge yard; every core, market and park square has a well and a notice board.
+- [ ] Sill boxes: flower pots on a slab under upper windows facing a street; none over a doorway.
+- [ ] Banners: one per bay on manor, palace and gate fronts (hung on wall, facing out).
+- [ ] Pale graveyard: iron fence with lantern posts, arched gate, lantern-lit path, headstones in rows, ossuary shed with shelves; Thorn gardens: 2 x 2 flower beds and rose arches over the paths.
+- [ ] Known open: banners are not on halls or cloisters; two dark corners in Thorn and one in Dawn, two street stretches under light 4 (Penitent, Bjornheim).
+
+## Final texture pass, to check in game (Claude, 16/12/2026)
+
+- [ ] Gehena sods, loams and sands from a distance and close: no repeating 16 px motif, no mipmap shimmer (`finish_terrain`).
+- [ ] Logs and stripped logs of the 11 woods, side and end grain; cinderwood fissure and ember top still glow.
+- [ ] Roofs of 13 factions: shingle rows stagger, ridge trims and butt faces line up; silver and sunstone ore veins readable at 1x, in stone and deepslate.
+- [ ] Glow: cinder_sod, glimmer_sod, silver_loam glints, hollowstone and cinderslate bricks, veinrock, frost_lamp_shroom, thornglow_bulb, lantern_fungus, the 12 lantern panes (the `_s` files were regenerated).
+- [ ] Salon cloth and carpets, coffins, tents, halls (binding, canvas, parchment, rug) in place.
+- [ ] Item icons: four lancet items, double_barrel, thornhide helmets, chestplates of the 13 lines in the inventory.
+- [ ] `python tools/check.py` passes (ran it: OK on 16/12/2026).
+
+## Fifth density pass, to check in game (Claude, 16/12/2026; implemented, observed on sheets only)
+
+- [ ] Roof trims of the 13 factions along real eaves, brick walls of cinderslate, veinrock and rosestone, from 2 and from 30 blocks: no wallpaper repeat, no mipmap shimmer.
+- [ ] Glow companions of cinderslate, veinrock, profane_obsidian, char_loam, cinder_sod, ember_gravel, cinderwood_log and the brick accents (one ember per tile; the lattice may show without blockstate variants). `silver_loam` has no emission map any more.
+- [ ] Ember faces on a 6x6 wall in the dark: two glowing pixels per tile at most, on the mortar joints of the brick faces; the lattice must not read as a grid (if it does, blockstate variants are needed).
+- [ ] Oath scrolls (13) and tomes (4) in the inventory beside vanilla paper and book: same footprint, each seal and emblem distinguishable.
+- [ ] Court metals (13 factions), decor metals, shingles, awnings, hall bindings and parchments, coffin planks and linings in place.
+- [ ] Icons: 4 books (symbol centred), 13 oath scrolls (distinct silhouettes), 10 gems, 8 vials and oils (glass bottle size), 3 ingots, 4 upgrade templates, 3 crowns, pilgrim_key, 5 charms in the hotbar and inventory next to vanilla items.
+- [ ] `python tools/icons_pass5.py` and `python tools/finish_blocks.py` are idempotent (second run changes no file).
+
+## Art FX fix pass (pending: not compiled, GameTest not run, not seen in game; Claude, 17/12/2026)
+
+First run `gradlew build` and the GameTests `noctis:artfx` and `noctis:artfx_pact` (every Def needs its rig, texture and glow; the new rigs are listed in docs/ART_FX.md). Then in game (`-PnoctisShowcase=artfx` / `artcommon`):
+
+- [ ] Blood Rapier, Thorn Bolt, Star Shards, Eclipse Bite, Poison Kiss, Blood Bolt, Thrown Axe, Valkyrie Spear, Icicle and Holy Lance, Bleeding Lance (Hemorrhage Lance): the projectile is readable at 10 blocks, points along its flight, the tail shows as four fading segments, the star, axe and flask turn without the tail twisting.
+- [ ] Quickdraw, Fan the Hammer, Ricochet, Explosive Round, Deadeye, Piercing Shot: the flash is small and gone in 3 ticks, the tracer bullet is clearly brighter than the flash, the impact puff appears when the bullet arrives (not when it leaves; check at 25 blocks), Ricochet shows one puff per hit.
+- [ ] Powder Keg trigger: smoke sphere, flame ring and six staves flying out; no grey disc.
+- [ ] Carrion Rain, Starfall, Avalanche, Thunder Strike, Hemorrhage Storm, Blood Rain, Volley: the ring shows first and the props land 4 to 6 ticks later on it; falling props are visible at 20 blocks with a streak; Caltrops pennants visible at 15 blocks.
+- [ ] Consecrate, Alpha Mark, Hunter's Pace, Pack Call, Moonlight Pool, Coven Circle, Time Glyph: posts are visible from the side at ground level; no disc wider than 2.5 blocks around the caster (Sanctuary Bell, Howl of the Moon: 2.5 disc plus the spreading ring to 5; Crimson Nova ring to 6; Holy Water ring to 4).
+- [ ] Smite and Judgment: a pillar of light 6+ blocks tall, translucent (the world shows through), embers rising, no z-fighting at the drum seams.
+- [ ] Pact props: Mist Form, Night Veil (bat wisps with red eyes), Soul Drain (face and tail), Alpha Howl (wolf head and three crescents ahead of it), Entangling Roots (not taller than 3 blocks, thorns), Hide, Stormcaller (fork 7 blocks), Smoke Bomb (canister, grey cloud, flare), Bear Trap set and snap, Grapple, Volley bolts, Holy Water flask, Stake (Power 3:4) read as described.
+- [ ] Frame time with 14 props of the new rigs (the howl has 55 cuboids, the root 49, the blast 40+): no drop when casting Alpha Howl and Entangling Roots twice in a row.
+
+65. thorn_court: walk into three townhouses (doors must not be blocked by hedges), climb to the top storey of each by the flight, then enter a corner tower of the curtain wall by its door from the yard and climb the spiral to the roof; check head room on every step (to test).
+66. thorn_court palace: climb the throne dais by the two steps at the south end; the two tower doors at (29,2,22) and (59,2,23) have a stone brick step outside (to test).
+67. vesper_manor: climb the NE turret by the spiral to the top floor, and the loft ladder from the upper hall to the room under the ridge (to test).
+68. vharn_citadel: enter each of the four corner towers by its door and climb to the top; the NE tower door is the one the audit still flags (to test).
+69. fang_hold, hunter_village, vesper_city: enter a house, climb every storey, enter the vesper_city hall and the two fang_hold corner towers by the cut doors (to test).
+70. velvet_caravan: climb into both wagons by the tail-gate step and open the barrel; find the hidden stash under the trapdoor in the court tent floor (a votive on the nearby desk is the hint); visit the fortune-teller tent and the stalls (to test).
+71. winter_moot: stand in the seat ring, at the speaker stone with the lectern, check the torch posts and banners; the road stays open (to test).
+72. witchfinder_pyre ritual pit: enter by the west gap, the spawner is caged on its plinth, the cache chest on the step behind it opens; soul fires are lit (to test).
+73. draugr_barrow: grave goods at the sarcophagi, niches in the dromos, the east spawner is no longer under a lid; loot tables are the same (to test).
+74. circulo: the calcite cross and amethyst nodes are inlaid in the floor and the offering barrel still opens (to test).
+75. blood_cathedral with start_height -11: generate it on a slope and on the coast; no floating base and no buried nave (inferred from the template data, to test).
+76. Loot tiers: open the vault chests of an overworld, a Nether, an End and a Gehena dungeon and check that no Eternal gear appears before Gehena (inferred from the JSON, to test).
+77. thorn_court: walk the townhouses, find the kitchen, armoury, library, apothecary, chapel and a ladies' chamber with its canopy bed; open the armoury and library chests (loot tables room_armoury and room_library) (to test).
+78. thorn_court ballroom in the palace south hall: chandeliers, harpsichord, light 8 or more (to test).
+79. vharn_citadel: enter the keep, go through the three doors of each wing (war room, barracks, forge pit, prison, armoury, mess, vault), nothing blocks a door (to test).
+80. vharn_citadel: climb the ladder in the north-west and north-east alcove to the roof and out through the turret door; the boss arena is unchanged (to test).
+81. fang_hold: pack hall long table and fire pit, trophy hall pikes, alpha's chamber upstairs, the four lookouts are reachable (to test).
+82. hunter_village: armoury chest has weapons up to iron tier, alchemy lab and stable are furnished, no door is blocked (to test).
+83. vesper_city: mansion libraries, apothecary, blood cellar and the grand hall atrium with its chandeliers (to test).
+84. nyx_sanctum: the nave with crystal pillars, soul campfires, the boss platform at the north end and the reliquary alcove round the west chest; check the light level on the pews (to test).
+85. room_treasury, room_larder and room_apothecary: open one chest of each and check the items are vanilla or royal garnet and make sense for the room (to test).
+86. Light: no cell of the new rooms below light level 8 by F3 in the six structures (to test).
+87. Generate thorn_court, vharn_citadel and fang_hold in a new world and check their bases fit the terrain as before (nothing in the footprint changed, to test).
+88. Compare docs/gallery/interiors-*-rooms.png with the rooms in game (to test).
+
+## Town interiors, fifth pass: stairs, voids, reachability (pending in game)
+
+- [ ] Bjornheim mead hall and stave church: the dragon-horn barge boards rise outward at both gables; the gallery lean-to roof on the south side climbs toward the nave wall; no stair seems to climb backwards.
+- [ ] Walk the upper floors of three terraced houses in each town (Vesper, Thorn, Pale, Cinder, Penitent): every floor has a ladder or stair you can reach from below, with nothing hanging in the corridor.
+- [ ] Look for a ladder that `voidfill.py` added (a furnished room that had no way in): it hangs on a wall, the foot and the top are clear. Look for an archway it cut: it is two high, on a plain wall.
+- [ ] Roofs: no hole, no gap between roof and ceiling; stand under a gable and look up: the ceiling is flat or the attic is a real room with a ladder, not a dark empty space.
+- [ ] Banners: one hall or longhouse of each faction shows its banner on the front wall, not in front of a window or door.
+- [ ] Thorn gardens: all four ward gardens and the manor district show rose arches over the paths.
+- [x] Known open at that time: about 36 chests in rooms with no way in, 10 street stretches a little dark, 6 stained-glass cells flagged dark. Round 11 closed the chests (0 left) and the dark street stretches (1 left); see "Interiors round 11" below.
+
+## Interiors round 11: ways in, spawner rooms, lamps (17/12/2026; implemented by Python tools, observed in the audit and plan images only; nothing seen in the game)
+
+Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, after on the right). Audit: `python tools/voidfill.py --list` (0 unreachable containers), `python tools/audit_interiors.py <ids>`, `python tools/audit_structures.py <ids>`.
+
+- [ ] Frostfang Lodge: climb to the loft of the cabins, the moot hall, moot_hall_b and the ward cabins and shrine: every loft has a stair or ladder you reach from the floor below; the chest in it opens; no ladder hangs next to the hearth (one in moot_hall_b was fixed to hang on a plank post).
+- [ ] Cinder Forge City: the five shanty chests (outer_shanties), the foundry attic, the forge ward upper room and the terrace room are reached by a flight or ladder that stands on a clear floor, not on a desk or a barrel.
+- [ ] Vesper Castle: from the keep floor, take the new ladder shaft down to the undercroft (throne hall with two spawners and chests) and the two new doors into it; the round tower of the east bastion yard now has a door in its south wall: go up all five floors and down the ladder to the vault (two chests).
+- [ ] Ashen Warcamp (6 chests), Dawn Bastion (2 doors), Thorn Capital (2 ladders), Penitent Fortress (1 flight): each chest room has a way in that matches its style; doors use the faction door with trim jambs and sit in a plain wall.
+- [ ] Door quality: none of the new doors sits behind a table, stove or barrel; both sides are clear; the frame matches the wall (look for jambs in a different block).
+- [ ] thorn_court palace: from the main gate reach the hall, the first floor and the 90-cell upper hall by the new flights without jumping; the two small upper rooms (flight and door).
+- [ ] vesper_city: the grand-hall atrium balcony at y10 is reached by its new stairs. Known open: the y19 balcony and one 8-cell room have no way in.
+- [ ] vharn_citadel: the tower rooms at y8 and y11 and the two doors at y23.
+- [ ] hunter_village alchemy lab: the new chest stands against a wall, in a clear cell, and opens.
+- [ ] Spawner rooms (new, 17 spawners added, 21 in total, in 9 structures, listed in INTERIORS_STRUCTURES, eleventh batch): walk into each room with a survival character at Blood Level 0 to 30 (Overworld) or the structure's own tier: the 3 x 3 plinth with four lantern posts is clear, mobs spawn only inside the room's radius and are the faction's (no Overworld mob in Gehena, no Nether mob outside vharn_citadel), the chest of the room opens and holds `room_*` loot with no Exalted or Eternal gear in an Overworld structure; the kit (bars and chains, bunks, anvil and grindstone, candles and bones, lectern, furnace) fits the room; the room is never both spawner and sleeping room.
+- [ ] No spawner in a town, a street, vesper_city, fang_hold or hunter_village (by rule); sunken_cathedral has none (flooded nave).
+- [ ] Street lamps: walk the raised yards of Penitent (ward_yard_e and w), the Cinder forge ward (ward_forge_w) and the Thorn terrace (ward_terraces_w) at night: no dark stretch longer than a lamp spacing. Known open: Bjornheim ward_tower_e has one 6 x 6 stretch under light 4.
+- [ ] Known open: 6 stained-glass cells flagged dark (Dawn 3, Thorn 3); 31 sealed hollows in thorn_court, 10 in vharn_citadel and 1 in vesper_city that the audit counts as unreached floors but that are unlisted cells (terrain or air, not built rooms), three 5-cell tower tops in vharn_citadel.
+
+## Pass 6: block and icon density (17/12/2026; implemented, seen only on sheets, not in game)
+
+- [ ] Build a 6x6 wall of each Limiar ground block (twilight sod, silver turf, heather turf, silverwood duff, gloam peat, glimmer sod, pale gravel) beside the vanilla grass, podzol and mycelium: richness similar, no visible tile grid when looking down a long field, tops and sides join without a hard seam.
+- [ ] Stand in a ghostwood grove: the leaves read as clumped foliage with gaps (not flat teal), as dark as oak leaves at the same light.
+- [ ] A wall of Gehena blocks (cinderslate and veinrock bricks, night road, cinderwood logs, ember crystal block): glow dots stay at one or two per tile and still glow at night; the crystal glows in its facets, the lanterns in their flame.
+- [ ] Lanterns of all 13 factions plus Bjorn side by side: each flame shape is different; stained-glass panes of every faction seen from above show a thin came, not one bright stripe.
+- [ ] Salon awnings: stripes of unequal width and a soft hem; not a flat stripe pattern.
+- [ ] Inventory: open the creative tab with all runes. 33 runes, each with its own outline at 1x; hold plain, cracked, flawless and radiant versions of one rune and tell them apart.
+- [ ] Smithing templates: four different silhouettes (banner, shield, hexagon, arch) next to the vanilla netherite template.
+- [ ] Herb seeds: five different grains; garlic, mandrake, moonpetal, nightshade, wolfsbane decoction and brews each read as a different vessel next to a vanilla potion and honey bottle.
+- [ ] Known weak: brews are bulkier than vanilla bottles (about 100 to 130 px against 59); emblems and some faction charms are still small at 1x; spawn eggs untouched.
+- [ ] `python tools/icons_pass6.py` and `python tools/finish_blocks.py` are idempotent (second run changes no file).
+
+## Pass 7: ground without a grid, vanilla-sized bottles, readable emblems (17/12/2026; implemented, seen only on sheets)
+
+- [ ] Fly low over a Limiar field of each ground (twilight sod, silver turf, heather turf, glimmer sod, pale gravel, mirror sand, gloam peat, silverwood duff) beside a vanilla grass and gravel field: no blob lattice, no stripes every few blocks; the sides of a one block step show a ragged fringe with no fixed rhythm.
+- [ ] Stand on Gehena cinder sod, char loam, ember gravel: embers still glow (one or two per block face), the rest reads as dark grain.
+- [ ] Inventory with all brews next to a vanilla potion, honey bottle and experience bottle: same size, 22 different vessels, liquid line and glint visible at 1x.
+- [ ] Accessories screen: rings and signets, the three suns (dawn sigil, sunburst pin, zealot sigil), bats and mist sigils, grave, garlic and cinder charms: each is recognisable at 1x without the tooltip.
+- [ ] Spawn eggs in the creative tab beside vanilla's: same family; the five Limiar creatures' eggs (mirror double, ferryman, mist weaver, lantern moth, silver stag) still have the older look.
+- [ ] `python tools/icons_pass7.py`, `python tools/eggs_art.py` and `python tools/finish_blocks.py` are idempotent (second run changes no file).
+
+
+## Fog, form stats, beds and furniture (17/12/2026)
+
+- Implemented, GameTest-verified: form stats (`FormStatsTest`, 73 checks), `RaidTest` stable (514 checks).
+- Implemented, **observed in captures** (three biomes); still walk the rest and the Limiar yourself: as a vampire (always-on night sight) walk through Gehena biomes and the Limiar: the fog must keep the biome colour (red haze in the Charnel Fields, blue in the Gloam Caverns), not a vivid pink wall; the light stays bright. Also check the Overworld at night.
+- Implemented, **needs a look in game**: transform as each pact and read the chat line; open the character sheet and check max health, damage and armour rise and fall back on leaving the form; a werewolf at stage III should reach about +20 max health.
+- Implemented, **needs a look in game**: beds in the plague asylum, the ring dungeons and Bjornheim now have the pillow against the wall; chairs and cabinets face the room. Break and replace a bed to confirm it no longer pops.
+- Not fixed: tents (see ROADMAP).
+
+## Floating props and falling blocks (17/12/2026)
+
+- Implemented, **lint-verified** (prop, support and solid lints report 0 over 892 templates except 3 doors and 9 wall gaps): see CHANGELOG. Also walk a plague asylum tile and check the carpet runners lie on a floor and nothing drops. **Needs a look in game**: walk Thorn Court, Seraph Gate, Vesper City, the silver mine, the bone colosseum and Bjorn longship; nothing may hang in the air, nothing may drop when the chunk loads, no torch or lantern may pop off a slab.

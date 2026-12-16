@@ -1,0 +1,49 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. Scouts"
+  },
+  {
+   "t": "p",
+   "text": "One to three spies watch your home for about half a day. They note your walls, towers, traps, moat and turrets. Kill a spy and the assault is delayed a quarter of a day and weaker; **capture** one (hit it down to a quarter of its health and it surrenders; right-click to question it) and the delay is more than a day, the raid forgets what it learned and you are told its plan."
+  },
+  {
+   "t": "h",
+   "text": "2. Warning"
+  },
+  {
+   "t": "p",
+   "text": "One to three days of omens in chat and on the action bar, with a far-off sound of the pact and a banner at the edge of your land. The last warning comes minutes before the march."
+  },
+  {
+   "t": "h",
+   "text": "3. March"
+  },
+  {
+   "t": "p",
+   "text": "A column leaves the staging settlement along a planned road. Near you it appears in the world and can be ambushed; a column destroyed on the road turns back. Far from you it is only numbers."
+  },
+  {
+   "t": "h",
+   "text": "4. Waves"
+  },
+  {
+   "t": "p",
+   "text": "Three waves, at the hour of the pact. The first carries the **commander**, the last the **champion**; both have names, traits and ranks. Roles: shield wall, archers, mystics, flankers, saboteurs, battering rams and healers. What the scouts saw changes the mix: walls and traps bring sappers and rams or climbers; a moat brings archers; turrets bring shields. Killing the commander shakes morale; below a quarter the raid routs."
+  },
+  {
+   "t": "h",
+   "text": "5. Resolution"
+  },
+  {
+   "t": "p",
+   "text": "If raiders stand inside your home for a minute with nobody defending it, the home falls. If they cannot break it before morning (or dusk for the Order) they withdraw. See [[raids_overview|the outcomes]]."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Walls, traps and a defender at the hearth matter most. A faction can also be turned from the plan: pay [[peace_routes|tribute or a truce]] before the march."
+  }
+ ]
+}

@@ -96,23 +96,9 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:frog",
-        "maxCount": 5,
-        "minCount": 2,
-        "weight": 10
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
@@ -134,40 +120,34 @@
         "weight": 60
       },
       {
-        "type": "minecraft:bogged",
+        "type": "noctis:ghoul",
         "maxCount": 3,
+        "minCount": 1,
+        "weight": 30
+      },
+      {
+        "type": "noctis:swamp_ghoul",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 25
+      },
+      {
+        "type": "noctis:wailing_spirit",
+        "maxCount": 2,
         "minCount": 1,
         "weight": 20
       },
       {
-        "type": "minecraft:witch",
+        "type": "noctis:gravedigger",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 10
+        "weight": 8
       },
       {
-        "type": "minecraft:slime",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 25
-      },
-      {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 25
-      },
-      {
-        "type": "minecraft:spider",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 25
-      },
-      {
-        "type": "minecraft:drowned",
+        "type": "noctis:bloated_corpse",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 5
+        "weight": 12
       }
     ],
     "underground_water_creature": [],

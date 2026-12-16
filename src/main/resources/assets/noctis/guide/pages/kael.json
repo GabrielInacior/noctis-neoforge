@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 6
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_kael",
+   "w": 320,
+   "h": 180,
+   "cap": "Witchfinder Kael in his arena."
+  },
+  {
+   "t": "p",
+   "text": "Called by the Trial of Zeal (an iron sword, a Zealot Sigil and paper). He fights with fire."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Pyre** ringed flames: stand between the flames, not on them.",
+    "**Rain** bombs set you ablaze for four seconds, he summons minions from phase two and **Volley** ignites everything on its lines in phase three."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "Ichor (3), Blank Runes (2), Sunstone (4) and Zealot Sigils (2), two Pact Upgrade Templates and a 35 percent chance of Adept gear."
+  },
+  {
+   "t": "rites",
+   "filter": "trial_kael"
+  }
+ ]
+}

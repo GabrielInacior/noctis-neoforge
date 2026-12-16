@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "noctis:twilight_sod",
+        "noctis:silver_turf",
+        "noctis:heather_turf",
+        "noctis:silverwood_duff",
+        "noctis:gloam_peat",
+        "noctis:gloam_loam",
+        "noctis:pale_gravel",
+        "noctis:gloamstone"
+      ]
+    },
+    "state": {
+      "Name": "noctis:cobbled_gloamstone"
+    }
+  }
+}

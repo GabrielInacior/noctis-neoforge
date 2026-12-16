@@ -644,7 +644,8 @@ class T:
             if k is None:
                 return None
             name = k.split('|')[0]
-            if name.endswith('_pane') or name in ('iron_bars', 'copper_bars') or name.endswith('copper_bars'):
+            if name.endswith('_pane') or name in ('iron_bars', 'copper_bars') or name.endswith('copper_bars') \
+                    or name.split(':')[-1] in ('vesper_chalice', 'vesper_moon', 'frost_moon', 'dawn_sun'):   # Lancet tracery windows
                 return 'pane'
             if name.endswith('_fence') and 'gate' not in name:
                 return 'fence'
@@ -656,6 +657,9 @@ class T:
             if k is None or k == 'air':
                 return False
             name = k.split('|')[0]
+            if name.startswith('noctis:') and not name.endswith(('_stairs', '_slab', '_wall', '_fence', '_door', '_trapdoor', '_button', '_plate')):
+                # Any full opaque Noctis cube closes a pane (stone families, planks, ...); glass blocks too, as in vanilla.
+                return name.endswith('glass') or bool(full_cube(k))
             bad = ('_stairs', '_slab', 'lantern', 'candle', 'chain', 'carpet', 'torch', 'door', 'trapdoor', 'leaves', 'glass', 'rod',
                    'chest', 'barrel', 'campfire', 'fire', 'water', 'lava', 'cobweb', 'sign', 'banner', 'button', 'skull', 'head', 'pot',
                    'noctis:', 'bush', 'grass', 'fern', 'flower', 'rose', 'vine', 'roots', 'sapling', 'snow', 'rail', 'bell', 'anvil',
@@ -672,6 +676,42 @@ class T:
                 return False
             return True
 
+        # Beds: the head lies one block along `facing` from the foot (BedBlock). Generators wrote it both ways round, which draws the
+        # pillow at the wrong end and makes the bed pop off the first time a neighbour updates. Turn the pair to match the blocks.
+        flip = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
+        vec = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
+        for (x, y, z), k in list(s.b.items()):
+            if not k or '_bed|' not in k or 'part=foot' not in k:
+                continue
+            name, _, pr = k.partition('|')
+            props = dict(kv.split('=', 1) for kv in pr.split(','))
+            if props.get('facing') not in vec:
+                continue
+            dx, dz = vec[props['facing']]
+            hk = s.b.get((x + dx, y, z + dz))
+            if hk and hk.startswith(name + '|') and 'part=head' in hk:
+                continue
+            rev = (x - dx, y, z - dz)
+            hk = s.b.get(rev)
+            if hk and hk.startswith(name + '|') and 'part=head' in hk:
+                for q, kk in ((rev, hk), ((x, y, z), k)):
+                    n2, _, p2 = kk.partition('|')
+                    d2 = dict(kv.split('=', 1) for kv in p2.split(','))
+                    d2['facing'] = flip[props['facing']]
+                    s.b[q] = n2 + '|' + ','.join(f'{a_}={b_}' for a_, b_ in d2.items())
+        # Minecraft rules a template must respect (tools/support_lint.py checks them): a falling block over air falls the moment the piece loads,
+        # and a prop in the cell above a bottom slab hangs half a block above it (a torch, lantern or candle also cannot stand there).
+        steady = {'sand': 'smooth_sandstone', 'red_sand': 'smooth_red_sandstone', 'gravel': 'tuff', 'suspicious_sand': 'smooth_sandstone', 'suspicious_gravel': 'tuff'}
+        for (x, y, z), k in list(s.b.items()):
+            if not k or y <= 0:
+                continue
+            bare = k.split('|')[0].split(':')[-1]
+            if bare in steady and s.b.get((x, y - 1, z)) in (None, 'air', 'minecraft:air', 'cave_air'):
+                s.b[(x, y, z)] = 'minecraft:' + steady[bare]
+            below = s.b.get((x, y - 1, z))
+            if below and bare.endswith(('lantern', 'candle', 'torch', 'brazier', 'candelabra', 'candlestick', 'street_lamp')) and 'wall' not in bare \
+                    and below.split('|')[0].endswith('_slab') and 'type=bottom' in below:
+                s.b[(x, y - 1, z)] = below.replace('type=bottom', 'type=double')
         for (x, y, z), k in list(s.b.items()):
             kd = kind(k)
             if not kd:
@@ -1073,7 +1113,7 @@ def state_keys(name):
     return keys
 
 
-EXTRA_PROPS = {'waterlogged': None, 'persistent': ('leaves',), 'distance': ('leaves',), 'type': ('chest',), 'facing': ('chest', 'bed', 'wall_skull', 'wall_head', 'banner', 'shulker', 'decorated_pot'), 'cracked': ('decorated_pot',),
+EXTRA_PROPS = {'waterlogged': None, 'persistent': ('leaves',), 'distance': ('leaves',), 'type': ('chest',), 'facing': ('chest', 'bed', 'wall_skull', 'wall_head', 'banner', 'shulker', 'decorated_pot', 'wall_sign'), 'cracked': ('decorated_pot',),
                'part': ('bed',), 'occupied': ('bed',), 'rotation': ('skull', 'head', 'banner', 'sign'), 'powered': ('skull', 'head'),
                'power': ('sculk', 'daylight'), 'age': ('kelp', 'cave_vines', 'weeping_vines', 'twisting_vines', 'bamboo'), 'inverted': ('daylight',), 'signal_fire': ('campfire',), 'snowy': ('grass_block', 'podzol', 'mycelium')}
 _valid_cache = {}
@@ -2615,6 +2655,8 @@ def vesper_manor():
         bush(t, x, G + 1, z, t.r.choice(['dark_oak', 'azalea', 'spruce']), 1.3)
     scatter(t, 2, 2, 45, 47, G, ['short_grass', 'short_grass', 'fern', 'wither_rose', 'lily_of_the_valley', 'brown_mushroom', 'large_fern|upper', 'dead_bush'], .08,
             on=('grass_block', 'podzol', 'moss_block', 'coarse_dirt'))
+    import manor_wings as MW          # servants' wing, conservatory, wine cellar (round 8)
+    MW.build(t, globals())
     return t
 
 
@@ -2961,6 +3003,13 @@ def lilin_spire():
     for x, z in [(3, 24), (25, 4), (5, 18)]:
         tree2(t, x, 1, z, 6, 'birch_log', 'birch', 2.6)
     path(t, [(cx, 28), (cx, cz + 6)], 0, 0, [('gravel', 4), ('cobblestone', 1), (Li.bricks, 1)])
+    # the head of the spiral: a last step and a hatch through the ritual platform over the final three cells, so the climb ends on the platform (round 8)
+    c0, c1 = cells[(H - 1) % len(cells)], cells[H % len(cells)]
+    t.put(c0[0], H, c0[1], stairs('purpur', 'east' if c1[0] > c0[0] else 'west' if c1[0] < c0[0] else 'south' if c1[1] > c0[1] else 'north'))
+    for k in (H - 2, H - 1, H):
+        c = cells[k % len(cells)]
+        for y in range(H + 1, H + 5):
+            t.put(c[0], y, c[1], 'air')
     return t
 
 
@@ -3039,7 +3088,7 @@ def draugr_barrow():
             t.fill(x0 + 2, F + 2, z, x0 + 5, F + 2, z, slab('deepslate_tile'))
             t.put(x0 + 1, F + 2, z, candle('red', 2, True))
         t.put(x0 + 4, F + 5, 18, Dr.lantern('north'))
-        t.spawner(x0 + 4, F + 1, 25 if x0 == 4 else 12, 'skeleton')
+        t.spawner(x0 + 4, F + 1, 25 if x0 == 4 else 13, 'skeleton')
         t.chest(x0 + 1 if x0 == 4 else x0 + 7, F + 1, 18, 'draugr_barrow', f)
     # dromos (entrance passage) from the south
     t.room(18, F, 30, 24, F + 5, 44, Dr.bricks, 'cobbled_deepslate', 'deepslate_tiles')
@@ -3059,6 +3108,16 @@ def draugr_barrow():
         for x in (18, 24):
             t.fill(x, F + 1, z, x, F + 4, z, 'polished_basalt')
             t.put(x + (1 if x == 18 else -1), F + 3, z, Dr.lantern('north'))
+    # grave goods: a decorated pot and a skull with a candle at the foot of every sarcophagus; burial niches in the dromos, a plinth with a pot and a skull
+    # between the lantern posts, on both sides
+    for z in range(12, 26, 3):
+        t.put(10, F + 1, z, 'polished_deepslate'); t.put(10, F + 2, z, 'decorated_pot')
+        t.put(37, F + 1, z, 'polished_deepslate'); t.put(37, F + 2, z, 'decorated_pot')
+    for z in range(33, 44, 3):
+        for x, sk in ((19, 3), (23, 13)):
+            t.put(x, F + 1, z, 'polished_deepslate')
+            t.put(x, F + 2, z, 'decorated_pot' if z % 2 else 'skeleton_skull|rotation=%d' % sk)
+            t.put(x, F + 3, z, candle('red', 1, True)) if z % 2 == 0 else None
     # lintel facade at the mouth
     t.fill(17, G + 1, 41, 25, G + 4, 41, Dr.bricks)
     t.air(19, G + 1, 41, 23, G + 3, 41)
@@ -3549,6 +3608,8 @@ def bloodmaw_camp():
     scatter(t, 0, 0, 47, 47, G, ['dead_bush', 'short_dry_grass', 'tall_dry_grass', 'dead_bush'], .08, on=('red_sand', 'coarse_dirt', 'packed_mud'))
     for x, z in [(3, 25), (44, 6), (44, 42)]:
         tree2(t, x, G + 1, z, 6, 'acacia_log', 'acacia', 2.6)
+    import camp_sites as CS            # lookouts, cook-fire cauldrons, hide racks, the warlord's hidden cache (round 8)
+    CS.bloodmaw(t, globals())
     return t
 
 
@@ -3583,14 +3644,14 @@ def thornhide_grove():
     # hollow trunk
     TOP = 28
     for y in range(1, TOP):
-        r = 6.2 - y * .09
+        r = 6.2 - y * .05
         t.ring(cx, y, cz, r, 'dark_oak_wood' if y < 4 else LOG, 1.6)
         t.disk(cx, y, cz, r - 1.6, 'air')
     # bark detail: moss and vines
     for i in range(160):
         a = t.r.random() * math.pi * 2
         y = t.r.randrange(1, TOP)
-        r = 6.3 - y * .09
+        r = 6.3 - y * .05
         x, z = cx + round(math.cos(a) * r), cz + round(math.sin(a) * r)
         if t.at(x, y, z) is None:
             t.put(x, y, z, 'moss_block' if t.r.random() < .5 else 'glow_lichen|' + ('north=true' if math.sin(a) > 0 else 'south=true'))
@@ -3608,10 +3669,10 @@ def thornhide_grove():
         t.put(cx + dx, 3, cz + dz, Th.lantern('north'))
     t.chest(cx - 3, 1, cz + 3, 'thornhide_grove', 'east')
     # spiral stair inside the trunk to the canopy hall
-    cells = t.ring_cells(cx, cz, 3.6)
-    t.spiral(cells[len(cells) // 4:] + cells[:len(cells) // 4], 1, TOP - 1, 'dark_oak', 'stripped_dark_oak_wood')
+    import camp_sites as CS            # a real spiral: cells ordered by angle, every step a neighbour of the last (round 8)
+    CS.trunk_stair(t, cx, cz, TOP)
     for y in (10, 19):
-        t.disk(cx, y, cz, 2.3, 'dark_oak_planks')
+        t.disk(cx, y, cz, 1.8, 'dark_oak_planks')
         t.put(cx, y + 1, cz, ['lectern|facing=south', 'composter'][y // 19])
         t.chandelier(cx, y + 7, cz, Th.lantern('north'), 1)
     for y in range(5, TOP - 2, 5):
@@ -3622,20 +3683,19 @@ def thornhide_grove():
     P = TOP
     t.disk(cx, P, cz, 9.5, 'dark_oak_planks')
     t.ring(cx, P + 1, cz, 9.5, 'dark_oak_fence', 1)
-    t.disk(cx, P, cz, 3.0, 'air')
-    t.disk(cx, P, cz, 2.0, 'dark_oak_planks')
-    for c in t.ring_cells(cx, cz, 3.6)[:5]:
-        t.put(c[0], P, c[1], 'air')
     for i in range(8):
         a = i * math.pi / 4
         for s in range(2, 15):
             x, z = cx + round(math.cos(a) * s), cz + round(math.sin(a) * s)
             y = P - 2 + s // 3 if s > 9 else P - 1
+            if s <= 5:
+                continue                                    # the stair comes up through the middle: no branch over it
             t.put(x, y, z, LOG + ('|axis=x' if abs(math.cos(a)) > .7 else '|axis=z' if abs(math.sin(a)) > .7 else '|axis=y'))
     for i in range(6):
         a = i * math.pi / 3 + .5
         x, z = cx + round(math.cos(a) * 8), cz + round(math.sin(a) * 8)
         t.put(x, P + 1, z, Th.lantern('north'))
+    CS.trunk_exit(t, TOP)
     t.put(cx + 5, P + 1, cz, n('log_bench') + '|facing=west')
     t.put(cx - 5, P + 1, cz, n('log_bench') + '|facing=east')
     t.put(cx, P + 1, cz - 5, n('bone_totem') + '|facing=south')
@@ -3970,8 +4030,8 @@ def dawn_chapel():
     for z in range(8, 31, 4):
         t.put(11, 2, z, n('warding_lantern')) if z % 8 == 0 else t.put(33, 2, z, n('warding_lantern'))
     t.lair(22, 1, 17, 3)
-    t.stair_run(19, G, 41, 0, -1, 9, 'stone_brick', 2, 'stone_bricks', True)
-    t.air(19, 1, 30, 20, 4, 32)
+    t.stair_run(19, G, 41, 0, -1, 10, 'stone_brick', 2, 'stone_bricks', True)        # ten steps: the last one stands on the arena side of the wall (round 8)
+    t.air(19, 1, 30, 20, 4, 31)
     for z in range(37, 42):
         t.put(21, G + 1, z, 'oak_fence')
     # ---- grounds: cemetery (south-east), herb and wheat garden (south-west), orchard, paths
@@ -4092,7 +4152,10 @@ def gunwarden_watchtower():
         t.put(x1 + 1, y + 3, 12, Gw.banner('east')) if False else None
     # firing galleries (timber hoardings) at two heights
     for gy in (17, 28):
-        t.fill(x1 - 2, gy - 1, z1 - 2, x2 + 2, gy - 1, z2 + 2, 'spruce_planks')
+        for x in range(x1 - 2, x2 + 3):                       # the gallery floor stops at the tower wall: filling the inside sealed the stair at every gallery height
+            for z in range(z1 - 2, z2 + 3):
+                if not (x1 + 1 <= x <= x2 - 1 and z1 + 1 <= z <= z2 - 1):
+                    t.put(x, gy - 1, z, 'spruce_planks')
         for x in range(x1 - 2, x2 + 3):
             for z in range(z1 - 2, z2 + 3):
                 edge = x in (x1 - 2, x2 + 2) or z in (z1 - 2, z2 + 2)
@@ -4112,6 +4175,8 @@ def gunwarden_watchtower():
             pass
         t.air(16, gy, z1, 16, gy + 1, z1)
         t.air(16, gy, z2, 16, gy + 1, z2)
+        if gy == 17:                                          # a plank in front of each gallery door, over the stair ring, so the floor reaches the door
+            t.put(16, gy, z1 + 1, 'spruce_planks'); t.put(16, gy, z2 - 1, 'spruce_planks')
         t.fill(x1 + 1, gy - 1, z1 + 1, x2 - 1, gy - 1, z1 + 1, 'spruce_planks') if gy == 28 else None
         for x in (x1 - 1, x2 + 1):
             t.put(x, gy, 12, Gw.lantern('north'))
@@ -4126,7 +4191,7 @@ def gunwarden_watchtower():
                 t.put(x, H + 1, z, Gw.bricks)
                 t.put(x, H + 2, z, Gw.bricks if (x + z) % 2 else 'air')
     t.fill(x1, H, z1, x2, H, z2, 'stone_bricks')
-    for x, z in t.rect_cells(x1 + 1, z1 + 1, x2 - 1, z2 - 1)[-3:]:
+    for x, z in t.rect_cells(x1 + 1, z1 + 1, x2 - 1, z2 - 1)[30:33]:           # the hatch over the head of the spiral (it ends at its 33rd cell), not over the unused rest of the loop
         t.put(x, H, z, 'air')
     t.fill(15, H + 1, 11, 17, H + 1, 13, 'chiseled_stone_bricks')
     t.put(16, H + 2, 12, 'magma_block')
@@ -4616,8 +4681,31 @@ def witchfinder_pyre():
     t.put(21, 2, 33, prop('brass_candlestick', 'north')); t.put(23, 2, 33, prop('brass_candlestick', 'north'))
     t.put(4, 1, 19, n('bounty_board'))
     scatter(t, 0, 0, 44, 44, 0, ['short_grass', 'dead_bush', 'short_grass', 'fern'], .06, on=('grass_block', 'coarse_dirt'))
-    for x, z in [(3, 28), (41, 4), (40, 28)]:
+    for x, z in [(3, 28), (41, 4), (43, 43)]:
         tree2(t, x, 1, z, 7, 'dark_oak_log', 'dark_oak', 2.5, True)
+    # ---- the ritual pit (east of the square): a low ring wall round a bed of soul soil with a gap to the west, four soul fires on its rim, a caged spawner on a
+    # plinth in the middle and the Order's cache behind it, a chest on a stone step against the far wall
+    px, pz = 38, 28
+    t.disk(px, 0, pz, 3.9, 'soul_soil')
+    t.ring(px, 1, pz, 4.3, 'polished_blackstone_bricks', .9)
+    t.ring(px, 2, pz, 4.3, 'blackstone_wall', .9)
+    t.air(px - 6, 1, pz - 1, px - 3, 3, pz + 1)                     # the way in, from the square
+    for i in range(3):
+        t.put(px - 6 + i, 0, pz, 'cobbled_deepslate'); t.put(px - 6 + i, 0, pz - 1, 'cobbled_deepslate'); t.put(px - 6 + i, 0, pz + 1, 'cobbled_deepslate')
+    for a in range(4):
+        ang = a * math.pi / 2 + math.pi / 4
+        fx, fz = px + round(math.cos(ang) * 3.3), pz + round(math.sin(ang) * 3.3)
+        t.put(fx, 1, fz, 'blackstone'); t.put(fx, 2, fz, 'soul_campfire|lit=true')
+    t.put(px, 0, pz, 'polished_blackstone_bricks')
+    t.spawner(px, 1, pz, 'skeleton')
+    t.walls(px - 1, 1, pz - 1, px + 1, 2, pz + 1, 'iron_bars')
+    t.put(px, 2, pz, 'iron_bars')
+    t.fill(px + 2, 1, pz - 1, px + 3, 1, pz + 1, 'polished_blackstone_bricks')
+    t.chest(px + 2, 2, pz, 'witchfinder_pyre', 'west')
+    t.put(px + 2, 2, pz - 1, n('warding_lantern')); t.put(px + 2, 2, pz + 1, n('warding_lantern'))
+    # soul fires at the four compass points of the square
+    for fx, fz in ((cx - 8, cz), (cx + 8, cz), (cx, cz - 8)):
+        t.put(fx, 1, fz, 'blackstone'); t.put(fx, 2, fz, 'soul_campfire|lit=true')
     return t
 
 
@@ -5680,6 +5768,13 @@ def ivory_keep():
     for x, z in [(x1 + 2, z2 - 2), (x2 - 2, z2 - 2)]:
         t.put(x, 1, z, MB); t.put(x, 2, z, n('pale_crystal') + '|facing=up,waterlogged=false')
     rug(t, cx - 2, z1 + 5, cx + 2, z2 - 6, 1, 'light_blue', 'white')
+    sp = t.ring_cells(cx, cz, 2.6)                          # the altars and their carpets laid later overwrote the first steps of the stair: put them back
+    for i in range(4):
+        (px, pz), (qx, qz) = sp[i % len(sp)], sp[(i + 1) % len(sp)]
+        t.put(px, 1 + i, pz, n('ivorite_brick_stairs') + '|facing=' + ('east' if qx > px else 'west' if qx < px else 'south' if qz > pz else 'north') + ',half=bottom')
+        t.put(px, i, pz, n('ivorite_bricks')) if i else None
+        for h in range(1, 4):
+            t.put(px, 1 + i + h, pz, 'air')
     return t
 
 
@@ -6049,19 +6144,6 @@ def penitent_monastery():
                     t.put(x, 1, z, 'chiseled_sandstone')
                 else:
                     t.put(x, 6, z, stairs('smooth_sandstone', 'north' if z == z2 - 5 else 'south' if z == z1 + 5 else 'east' if x == x1 + 5 else 'west', 'top'))
-    # monk cells along east and west galleries
-    for z in range(z1 + 1, z2 - 1, 4):
-        for x0 in (x1 - 8, x2 + 1):
-            t.walls(x0, 1, z, x0 + 7, 6, z + 4, SS)
-            t.air(x0 + 1, 1, z + 1, x0 + 6, 5, z + 3)
-            t.fill(x0, 6, z, x0 + 7, 6, z + 4, SM)
-            dx = x0 + 7 if x0 < x1 else x0
-            t.air(dx, 1, z + 2, dx, 2, z + 2)
-            bx = x0 + 1 if x0 < x1 else x0 + 6
-            t.put(bx, 1, z + 1, 'white_bed|facing=north,part=head'); t.put(bx, 1, z + 2, 'white_bed|facing=north,part=foot')
-            t.put(x0 + 3, 1, z + 3, Dn.lantern('north'))
-            t.put(x0 + 3, 3, z + 1 if True else z, prop('wall_crucifix', 'south'))
-            t.put(x0 + 3 + (2 if x0 < x1 else -2), 4, z, Dn.pane)
     # the church on the north side
     cx1, cz1, cx2, cz2 = 26, 6, 47, 24
     gothic_hall(t, cx1, cz1, cx2, cz2, 1, 13, SS, CS, Dn.pane, 'smooth_sandstone', SM, 'x', 1, SS, SM)
@@ -6098,14 +6180,6 @@ def penitent_monastery():
     t.fill(bx1 + 3, 45, bz1 + 3, bx1 + 3, 48, bz1 + 3, 'gold_block')
     t.put(bx1 + 2, 47, bz1 + 3, 'gold_block'); t.put(bx1 + 4, 47, bz1 + 3, 'gold_block')
     t.air(bx1 + 3, 1, bz1 + 6, bx1 + 3, 2, bz1 + 6)
-    # scriptorium (south range)
-    gothic_hall(t, 26, 59, 47, 67, 1, 8, SS, CS, Dn.pane, 'smooth_sandstone', SM, 'x', 1, None, SM)
-    t.air(35, 1, 59, 38, 4, 59)
-    for x in range(28, 46, 3):
-        t.put(x, 1, 61, 'lectern|facing=south'); t.put(x, 1, 65, 'bookshelf'); t.put(x, 2, 65, 'bookshelf')
-    t.chest(45, 1, 63, 'penitent_monastery', 'west')
-    t.altar(36, 0, 63, SM, None, 'yellow', 'sandstone_wall')
-    t.fill(36, 1, 63, 36, 1, 63, n('pact_altar'))
     # flagellant posts and penitent cairns outside the walls
     for x, z in [(10, 30), (10, 44), (63, 30), (63, 44), (12, 62), (61, 62)]:
         t.fill(x, 1, z, x, 4, z, 'dark_oak_log')
@@ -6113,6 +6187,9 @@ def penitent_monastery():
         t.put(x, 1, z + 1, 'iron_chain') if False else t.put(x, 2, z + 1, Dn.lantern('south'))
     for x, z in [(36, 72), (30, 50), (44, 30)]:
         t.post(x, 1, z, 'vesper')
+    import monastery_build as MB
+    MB.build(t, globals())          # gate road, cells, chapter house, south range, refectory, infirmary, ossuary, bell tower floors
+
     # ---- Gehena materials: dune-sandstone walls, salt-stone dressings, dune-cypress roofs and cloister timbers
     DB, DS, SB, SA = n('dunesandstone_bricks'), n('dunesandstone'), n('saltstone_bricks'), n('saltstone')
     restyle(t, (0, 1, 0, 73, 63, 73), {'sandstone': [(DB, 60), (DS, 12), ('sandstone', 6), ('cut_sandstone', 3)], 'cut_sandstone': [(SB, 8), (SA, 1)],
@@ -6132,19 +6209,10 @@ def penitent_monastery():
         t.put(x, 0, z, SB)
         if i % 4 == 0:
             t.put(x, 1, z, SA); t.put(x, 2, z, candle('yellow', 3, True))
-    # monk cells get lecterns and pallets; the refectory and the chapter house get furniture
-    for z in range(z1 + 1, z2 - 1, 4):
-        for x0 in (x1 - 8, x2 + 1):
-            t.put(x0 + (5 if x0 < x1 else 2), 1, z + 3, 'lectern|facing=north')
-            t.put(x0 + (4 if x0 < x1 else 3), 1, z + 1, prop('brass_candlestick', 'south'))
-    for x in range(28, 46, 3):
-        t.put(x, 3, 66, n('garlic_braid')) if False else None
-    t.put(29, 1, 65, n('alchemists_bench')); t.put(44, 1, 61, n('reliquary') + '|facing=south' if False else prop('reliquary', 'south'))
     # dune-cypress avenue, penitent sage and dune candles in the sand, salt crusts
-    for z in range(72, 58, -4):
-        for x in (31, 41):
-            tree2(t, x, 1, z, 9, n('dunecypress_log'), n('dunecypress_leaves'), 1.6, False, 2)
-    for x, z in [(6, 6), (66, 6), (6, 66), (66, 66), (12, 36), (62, 36)]:
+    for x in (31, 41):
+        tree2(t, x, 1, 72, 9, n('dunecypress_log'), n('dunecypress_leaves'), 1.6, False, 2)
+    for x, z in [(11, 11), (62, 11), (7, 40), (65, 40), (7, 52), (65, 52), (11, 62)]:      # clear of the cells, the south range and the new houses
         tree2(t, x, 1, z, 10, n('dunecypress_log'), n('dunecypress_leaves'), 1.8, False, 2)
     scatter(t, 0, 0, 73, 73, 0, [n('penitent_sage'), n('dune_candle'), n('salt_crust_flower'), 'dead_bush'], .07, on=('sand', 'sandstone', 'white_concrete_powder'))
     overgrow(t, (0, 1, 0, 73, 30, 73), .02, 'vine', 1)
@@ -6395,47 +6463,10 @@ def seraph_gate():
             for k in range(0, 6 - s_):
                 for sg in (-1, 1):
                     t.put(x + round(tx * s_ * sg), top + 3 + k + s_ // 2, z + round(tz * s_ * sg), 'white_wool' if k else 'calcite')
-    # ---- the gatehouse: twin buttressed towers with spires, a pointed arch, the Crimson Gate within
+    # ---- the gatehouse: two stair towers, a vaulted gate passage with the Crimson Gate and a portcullis, and a bridge of rooms (tools/seraph_gatehouse.py)
     gz1, gz2 = 75, 82
-    for tx1 in (cx - 12, cx + 6):
-        tx2 = tx1 + 6
-        t.walls(tx1, 1, gz1, tx2, 36, gz2, IB)
-        t.air(tx1 + 1, 1, gz1 + 1, tx2 - 1, 35, gz2 - 1)
-        retex(t, (tx1, 1, gz1, tx2, 36, gz2), IB, WMIX)
-        for y in (12, 24, 36):
-            band(t, tx1, gz1, tx2, gz2, y, MB)
-            ring_trim(t, tx1, gz1, tx2, gz2, y, MBs, 'top')
-        for x, z in [(tx1, gz1), (tx2, gz1), (tx1, gz2), (tx2, gz2)]:
-            for o in (('north' if z == gz1 else 'south'), ('west' if x == tx1 else 'east')):
-                buttress(t, x, z, o, 1, 30, MB, MBs, 3)
-            pinnacle(t, x, 37, z, 'iron_bars', [WISP, 'lightning_rod'], 2, MB)
-        for y in (5, 16, 27):
-            for c in (tx1 + 3,):
-                t.lancet('x', gz2, c, y, 6, Dn.pane, 1, 'gold_block', 1)
-                t.lancet('x', gz1, c, y, 6, Dn.pane, 1, 'gold_block', -1)
-            t.lancet('z', tx1 if tx1 < cx else tx2, (gz1 + gz2) // 2, y, 6, Dn.pane, 1, 'gold_block', -1 if tx1 < cx else 1)
-        corbel_ring(t, tx1, gz1, tx2, gz2, 35, MBs)
-        t.cone(tx1 + 3, 37, (gz1 + gz2) // 2, 4.6, 18, MB, ['gold_block', 'iron_bars', 'lightning_rod'])
-        t.put(tx1 + 3, 20, gz2 + 1, Dn.banner('south')); t.put(tx1 + 3, 20, gz1 - 1, Dn.banner('north'))
-    for x in range(cx - 5, cx + 6):
-        top = 24 + int(math.sqrt(max(0, 30 - (x - cx) ** 2)) * 1.1)
-        for z in range(gz1, gz2 + 1):
-            t.fill(x, top, z, x, 34, z, IB)
-            t.air(x, 1, z, x, top - 1, z)
-        t.put(x, 35, gz1, MB); t.put(x, 35, gz2, MB)
-        t.put(x, 36, gz1, 'iron_bars' if x % 2 else MB); t.put(x, 36, gz2, 'iron_bars' if x % 2 else MB)
-    t.rose('x', gz2, cx, 29, 3.2, 'gold_block', lambda d, th: Dn.glass if d > 2 else 'yellow_stained_glass', WISP, 8)
-    for y in range(1, 26):
-        for x in (cx - 6, cx + 6):
-            t.put(x, y, gz1 - 1, PO if t.r.random() < .8 else 'crying_obsidian')
-    for x in range(cx - 6, cx + 7):
-        y = 24 + int(math.sqrt(max(0, 30 - (x - cx) ** 2)) * 1.1)
-        if t.r.random() < .85:
-            t.put(x, y - 1, gz1 - 1, PO)
-    crimson_gate(t, cx - 1, 2, (gz1 + gz2) // 2, 'x', False, True, PO, SBs)
-    for i in range(16):
-        x, z = t.r.randint(cx - 7, cx + 7), t.r.randint(gz1 - 6, gz1 - 2)
-        t.soft(x, 1, z, t.r.choice([PO, 'crying_obsidian', 'obsidian']))
+    import seraph_gatehouse as SGH
+    SGH.build(t, globals())
     for z in range(cz + 20, 96):
         for x in range(cx - 4, cx + 5):
             if z < gz1 or z > gz2:
@@ -6451,6 +6482,7 @@ def seraph_gate():
     t.fill(cx - 7, 1, cz - 37, cx + 7, 9, cz - 30, MB)
     retex(t, (cx - 7, 1, cz - 37, cx + 7, 9, cz - 30), MB, [(MB, 6), (IB, 3), ('chiseled_quartz_block', 1)])
     t.fill(cx - 4, 10, cz - 35, cx + 4, 10, cz - 30, 'gold_block')
+    t.air(cx - 3, 11, cz - 36, cx + 3, 19, cz - 30)          # the apse is a room: the colosseum's arcade wall ran straight through it
     t.put(cx, 11, cz - 34, prop('velvet_throne', 'south'))
     for x in (cx - 4, cx + 4):
         for z in (cz - 35, cz - 30):
@@ -6686,6 +6718,8 @@ def bjorn_longship():
     for k in range(3):
         t.put(30 + k * 3, G + 2, 20, 'spruce_fence')
         t.put(30 + k * 3, G + 3, 20, 'spruce_slab|type=bottom')
+    import camp_sites as CS            # boarding gangway, hold dressing, spawner bases (round 8)
+    CS.longship(t, globals(), info, cz)
     return t
 
 

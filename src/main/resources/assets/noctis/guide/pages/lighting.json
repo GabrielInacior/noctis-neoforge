@@ -1,0 +1,64 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each faction has a lantern, a brazier, a banner and a grand chandelier; many also have a street lamp and a sconce. Their recipes combine a vanilla lantern or iron with the clan mineral."
+  },
+  {
+   "t": "recipe",
+   "result": "dawn_lantern"
+  },
+  {
+   "t": "recipe",
+   "result": "crimson_chandelier"
+  },
+  {
+   "t": "recipe",
+   "result": "blood_brazier"
+  },
+  {
+   "t": "recipe",
+   "result": "brass_candlestick"
+  },
+  {
+   "t": "recipe",
+   "result": "antler_chandelier"
+  },
+  {
+   "t": "items",
+   "ids": [
+    "vesper_lantern",
+    "frost_lantern",
+    "dawn_lantern",
+    "bjorn_lantern",
+    "lilin_lantern",
+    "arcanum_lantern",
+    "vesper_street_lamp",
+    "dawn_street_lamp",
+    "ashen_street_lamp",
+    "cinder_street_lamp"
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "vesper_banner",
+    "frost_banner",
+    "dawn_banner",
+    "bjorn_banner",
+    "lilin_banner",
+    "arcanum_banner",
+    "bloodmaw_banner"
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Thorn Rose planters and trellises (see [[farming_overview|Farming]]) soften a Vesper garden."
+  },
+  {
+   "t": "recipe",
+   "result": "thorn_rose_planter"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/coffins",
+   "w": 400,
+   "h": 367,
+   "cap": "Coffins of the houses."
+  },
+  {
+   "t": "recipe",
+   "result": "coffin"
+  },
+  {
+   "t": "h",
+   "text": "How it works"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Only the blood-sworn (vampires) may lie in a coffin. Anyone else finds that the lid will not budge. Creative players can always use it.",
+    "You rest only by day. At night the coffin answers: the night is for the hunt.",
+    "Monsters within eight blocks stop you from resting, as with a bed.",
+    "When every sleeper is a vampire in a coffin, the day is skipped to dusk, and you wake with the message that the hunt begins.",
+    "In dimensions with no sun (the Nether, the End, the Threshold, Gehena) there is no day to skip: using the coffin sets it as your respawn and that is all.",
+    "The coffin is also where the Rite of Recall brings you back, as if it were a bed."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "coffin"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Variants"
+  },
+  {
+   "t": "p",
+   "text": "A coffin can be made upright (a standing coffin) and turned back. Houses have their own style: Vesper, Draugr, Lilin, Strigoi and Pine."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "coffin",
+    "vesper_coffin",
+    "vesper_standing_coffin",
+    "vesper_cross_gravestone"
+   ]
+  }
+ ]
+}

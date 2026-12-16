@@ -1,0 +1,99 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Noctis fills the world with people. Nine factions live in settlements you can visit: they sell goods, give contracts, post guards and react to what you do."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bloc",
+    "Faction",
+    "Body",
+    "Patron bloodline"
+   ],
+   "rows": [
+    [
+     "Night Courts",
+     "[[faction_vesper|House Vesper]]",
+     "Vampire",
+     "=Casa Vesper"
+    ],
+    [
+     "Night Courts",
+     "[[faction_thorns|Court of Thorns]]",
+     "Vampire",
+     "=Sabá Lilin"
+    ],
+    [
+     "Night Courts",
+     "[[faction_pale|Pale Dynasty]]",
+     "Vampire",
+     "=Ninhada Strigoi"
+    ],
+    [
+     "Night Courts",
+     "[[faction_cinder|Cinder Pact]]",
+     "Vampire",
+     "=Hoste Draugr"
+    ],
+    [
+     "Moon Packs",
+     "=[[faction_frostfang|Frostfang]]",
+     "Werewolf",
+     "=Frostfang"
+    ],
+    [
+     "Moon Packs",
+     "[[faction_ashen|Ashen Pack]]",
+     "Werewolf",
+     "=Devastadores Bloodmaw"
+    ],
+    [
+     "Moon Packs",
+     "[[faction_bjorn|Bjornheim Hold]]",
+     "Werewolf",
+     "=Fortaleza de Bjornheim"
+    ],
+    [
+     "Hunter Federation",
+     "[[faction_dawn|Dawn Order]]",
+     "Hunter",
+     "=Ordem da Aurora"
+    ],
+    [
+     "Hunter Federation",
+     "[[faction_penitent|Penitent Order]]",
+     "Hunter",
+     "=Arcanum"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Where to start"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your [[standing|standing]] with each faction decides whether it trades with you.",
+    "Every settlement has [[npc_roles|residents with jobs]], who follow a [[npc_schedules|daily routine]].",
+    "Merchants [[npc_trading|sell wares]] and nobles hand out [[npc_contracts|contracts]].",
+    "Crimes build a [[grudge_ladder|grudge]] that rises through seven rungs, ends in [[bounties|bounty hunters]] and cools only with time: [[making_peace|Making peace]].",
+    "The factions have their own [[faction_relations|relations with each other]]."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/townsfolk",
+   "w": 440,
+   "h": 295,
+   "cap": "The people of the factions."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "All of this runs while `worldBrain` is true in the config. Set it to false to turn the living-world simulation off."
+  }
+ ]
+}

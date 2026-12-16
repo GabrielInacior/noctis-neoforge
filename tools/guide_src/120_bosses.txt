@@ -1,0 +1,214 @@
+@page bosses_overview | cat=bosses | icon=elder_heart | see=progress_overview,boss_rules
+title: Bosses of the Road ¦ Chefes da estrada
+summary: Ten great bosses, the Sovereigns and the Kings: who, where, when, and what they drop. ¦ Dez grandes chefes, os Soberanos e os Reis: quem, onde, quando e o que soltam.
+img: bosses_sheet | The great bosses of Noctis. ¦ Os grandes chefes de Noctis.
+Every boss is tuned for the Blood Level that opens it. Fight them in order and each is an even match; come far earlier and you will be hit for a large share of your health. ¦ Todo chefe é calibrado para o Nível de Sangue que o abre. Lute com eles em ordem e cada um é uma luta equilibrada; chegue muito antes e você será atingido por boa parte da sua vida.
+T| Boss ¦ Chefe | Where ¦ Onde | Blood Level ¦ Nível de Sangue | Calling it ¦ Como chamar
+R| [[gorged_one|The Gorged One]] ¦ [[gorged_one|O Saciado]] | Overworld ¦ Mundo Superior | 8 | Trial of Hunger ¦ Provação da Fome
+R| [[fenrath|Fenrath the Feral]] ¦ [[fenrath|Fenrath the Feral]] | Overworld ¦ Mundo Superior | 8 | Trial of the Wild ¦ Provação do Selvagem
+R| [[kael|Witchfinder Kael]] ¦ [[kael|Witchfinder Kael]] | Overworld ¦ Mundo Superior | 8 | Trial of Zeal ¦ Provação do Zelo
+R| [[maren|Countess Maren]] ¦ [[maren|Countess Maren]] | Overworld ¦ Mundo Superior | 18 | Challenge of Vesper ¦ Desafio de Vesper
+R| [[hrodulf|Hrodulf]] ¦ [[hrodulf|Hrodulf]] | Overworld ¦ Mundo Superior | 18 | Challenge of Frostfang ¦ Desafio de Frostfang
+R| [[aldric|Grandmaster Aldric]] ¦ [[aldric|Grandmaster Aldric]] | Overworld ¦ Mundo Superior | 18 | Challenge of the Dawn ¦ Desafio da Aurora
+R| [[bjarnulf|Jarl Bjarnulf]] ¦ [[bjarnulf|Jarl Bjarnulf]] | Bjornheim mead hall ¦ Salão de hidromel de Bjornheim | 18 | Enter the lair ¦ Entrar no covil
+R| [[sovereigns|The Sovereigns]] ¦ [[sovereigns|Os Soberanos]] | The Threshold ¦ O Limiar | 28 | Eye of Ender at a Pact Altar ¦ Olho de Ender em um Altar do Pacto
+R| [[vharn|Vharn]] ¦ [[vharn|Vharn]] | Nether | 40 | Rite of Cinders ¦ Rito das Cinzas
+R| [[nyx|Nyx]] ¦ [[nyx|Nyx]] | End | 50 | Rite of the Void ¦ Rito do Vazio
+R| [[kings|The Kings of Gehena]] ¦ [[kings|Os Reis de Gehena]] | Gehena | 70 | Eye of Ender and a local gem ¦ Olho de Ender e uma gema local
+R| [[seraph|The Hollow Seraph]] ¦ [[seraph|O Serafim Oco]] | Gehena | 90 | Rite of Ascension ¦ Rito da Ascensão
+check: trial elder sovereigns vharn nyx kings seraph
+
+@page boss_rules | cat=bosses | icon=pact_altar | see=bosses_overview,rites_overview
+title: How Boss Fights Work ¦ Como funcionam as lutas de chefe
+summary: Lairs, countdowns, phases, telegraphs and the rules that keep fights fair. ¦ Covis, contagens, fases, avisos e as regras que mantêm as lutas justas.
+# Starting a fight ¦ Começando uma luta
+- Rites at a [[rites_overview|Pact Altar]] need the offerings, the candles and three clear blocks above the altar. ¦ Ritos em um [[rites_overview|Altar do Pacto]] exigem as oferendas, as velas e três blocos livres acima do altar.
+- A rite at the altar wakes the boss at once, and everyone within 64 blocks hears its name. Only one boss at a time may be awake near you. ¦ Um rito no altar desperta o chefe na hora, e todos a até 64 blocos ouvem o nome dele. Só um chefe por vez pode estar desperto perto de você.
+- A lair boss (in a structure) wakes after a three-second countdown once a bound player comes within 14 blocks: a shrinking ring of particles and a warning in the overlay. Withdraw before it ends to interrupt it. Creative and spectator players cannot start it. ¦ Um chefe de covil (em uma estrutura) desperta após uma contagem de três segundos quando um jogador com pacto chega a até 14 blocos: um anel de partículas que encolhe e um aviso na tela. Afaste-se antes do fim para interrompê-la. Jogadores no criativo e espectadores não podem iniciá-la.
+- Peaceful mode disables bosses. ¦ O modo pacífico desabilita chefes.
+# Phases ¦ Fases
+A boss has three phases, which begin at 66 percent and 33 percent of its health. Each phase has its own pool of attacks, the pauses between attacks shrink from 70 to 55 to 40 ticks, and in phase three damage rises by 20 percent and the boss orbits faster. ¦ Um chefe tem três fases, que começam em 66 por cento e 33 por cento da sua vida. Cada fase tem seu próprio conjunto de ataques, as pausas entre ataques diminuem de 70 para 55 e para 40 ticks, e na fase três o dano sobe 20 por cento e o chefe orbita mais rápido.
+# Every attack is a telegraph ¦ Todo ataque é um aviso
+Each attack draws a sigil or a line on the ground before it hits, and the signature attack of each boss prints a line of advice in the overlay. Learn the shapes and nothing hits you. ¦ Cada ataque desenha um sigilo ou uma linha no chão antes de acertar, e o ataque marcante de cada chefe imprime uma linha de conselho na tela. Aprenda as formas e nada acerta você.
+T| Attack ¦ Ataque | What it does ¦ O que faz | How to avoid it ¦ Como evitar
+R| Lances ¦ Lanças | Marked spots are struck after a short wait (10 damage) ¦ Pontos marcados são atingidos após uma breve espera (10 de dano) | Leave the circle ¦ Saia do círculo
+R| Rain ¦ Chuva | Many marked spots explode in turn (8 damage; fire or wither) ¦ Muitos pontos marcados explodem em sequência (8 de dano; fogo ou definhar) | Keep moving ¦ Continue se movendo
+R| Ring ¦ Anel | A shockwave ring expands from the boss (9 damage) ¦ Um anel de choque se expande a partir do chefe (9 de dano) | Jump it ¦ Pule por cima
+R| Dive ¦ Mergulho | The boss dashes through your marked position (12 damage) ¦ O chefe avança pela posição marcada (12 de dano) | Sidestep the line ¦ Desvie da linha
+R| Drain ¦ Dreno | A beam of blood that drains you and heals the boss (4 damage, heals 8) ¦ Um raio de sangue que drena você e cura o chefe (4 de dano, cura 8) | Break the line of sight or get beyond 14 blocks ¦ Quebre a linha de visão ou fique a mais de 14 blocos
+R| Summon ¦ Invocação | Two to five minions appear (2 plus the phase) ¦ Dois a cinco lacaios aparecem (2 mais a fase) | Kill them quickly ¦ Mate-os rápido
+R| Leap ¦ Salto | The boss jumps to a marked spot (10 damage in a small area) ¦ O chefe salta a um ponto marcado (10 de dano em área pequena) | Leave the sigil ¦ Saia do sigilo
+R| Howl ¦ Uivo | Slows and weakens everyone within 12 blocks; the boss gains speed and strength ¦ Retarda e enfraquece todos em até 12 blocos; o chefe ganha velocidade e força | Stay far away ¦ Fique longe
+R| Volley ¦ Salva | Bolts along marked lines that ignite (8 damage) ¦ Disparos ao longo de linhas marcadas que incendeiam (8 de dano) | Stand beside the lines ¦ Fique ao lado das linhas
+R| Eclipse | The Seraph and Nyx shield themselves and call the Hollow Choir; kill the choir to break the ward, or wait 30 seconds ¦ O Serafim e Nyx se protegem e chamam o Coro Oco; mate o coro para quebrar a proteção, ou espere 30 segundos | Kill the choir ¦ Mate o coro
+# Rules that keep the fight fair ¦ Regras que mantêm a luta justa
+- A single boss blow cannot take more than 40 percent of your maximum health. ¦ Um único golpe de chefe não pode tirar mais de 40 por cento da sua vida máxima.
+- Boss attacks are magic and ignore armour; protection comes from your health, absorption and your own dodging. ¦ Os ataques de chefes são mágicos e ignoram armadura; a proteção vem da sua vida, absorção e do seu desvio.
+- A boss pays Blood XP only the first time you fell it: 6 for a Trial boss, 12 for an Elder, 15 for Vharn or Nyx and 25 for the Hollow Seraph. Each Elder also raises your standing with its clan by 60. ¦ Um chefe só paga XP de Sangue na primeira vez que você o derrota: 6 por um chefe de Provação, 12 por um Ancião, 15 por Vharn ou Nyx e 25 pelo Serafim Oco. Cada Ancião também aumenta sua reputação com o clã dele em 60.
+- A party shares the fight: every eligible member counts. ¦ Um grupo divide a luta: todo membro elegível conta.
+!tip Bring Antivenom and Rosewater (see [[afflictions|Afflictions]]) and a stack of food. Most deaths are a second mistake after the first. ¦ Leve Antiveneno e Água de Rosas (veja [[afflictions|Aflições]]) e uma pilha de comida. A maioria das mortes é um segundo erro depois do primeiro.
+
+@page gorged_one | cat=bosses | icon=vampire_fang | see=trials,bosses_overview
+title: The Gorged One ¦ O Saciado
+summary: Trial of Hunger: a vampire lost to thirst. Blood Level 8. ¦ Provação da Fome: um vampiro perdido pela sede. Nível de Sangue 8.
+boss: 4
+img: shot_boss_gorged_one | The Gorged One in his arena. ¦ O Saciado em sua arena.
+A vampire who fed until there was nothing left of him but appetite. Called by the Trial of Hunger (a Blood Vial, a Vampire Fang and Grave Dust). ¦ Um vampiro que se alimentou até não sobrar dele nada além de apetite. Chamado pela Provação da Fome (um Frasco de Sangue, uma Presa de Vampiro e Pó de Cova).
+- **Tendrils** ring the target and drag it in. Run from the ring early. ¦ **Tentáculos** cercam o alvo e o arrastam para dentro. Corra do anel cedo.
+- **Drain** heals him: stay out of his sight line. ¦ **Dreno** o cura: fique fora da linha de visão dele.
+- From phase two he summons minions; kill them before they surround you. ¦ A partir da fase dois ele invoca lacaios; mate-os antes que o cerquem.
+# Rewards ¦ Recompensas
+Ichor (3), Blank Runes (2), Bloodstone (4) and Vampire Fangs (2), two Pact Upgrade Templates and a 35 percent chance of Adept gear. The first victory pays Blood XP. ¦ Ícor (3), Runas em Branco (2), Pedra de Sangue (4) e Presas de Vampiro (2), dois Moldes de Melhoria de Pacto e 35 por cento de chance de equipamento Adepto. A primeira vitória paga XP de Sangue.
+rites: trial_gorged
+
+@page fenrath | cat=bosses | icon=beast_pelt | see=trials,bosses_overview
+title: Fenrath the Feral ¦ Fenrath the Feral
+summary: Trial of the Wild: a wolf with no pack. Blood Level 8. ¦ Provação do Selvagem: um lobo sem matilha. Nível de Sangue 8.
+boss: 5
+img: shot_boss_fenrath | Fenrath the Feral in his arena. ¦ Fenrath the Feral em sua arena.
+Called by the Trial of the Wild (a bone and two Beast Pelts). He is the fastest of the early bosses. ¦ Chamado pela Provação do Selvagem (um osso e duas Peles de Fera). É o mais rápido dos primeiros chefes.
+- **Rend** is three lunges in a row. Dodge each one, do not run in a straight line. ¦ **Rasgar** são três investidas seguidas. Desvie de cada uma, não corra em linha reta.
+- He leaps onto marked spots, dives through your position from phase two and howls in phase three to slow and weaken you. ¦ Ele salta sobre pontos marcados, mergulha pela sua posição a partir da fase dois e uiva na fase três para retardar e enfraquecer você.
+# Rewards ¦ Recompensas
+Ichor (3), Blank Runes (2), Moonsteel (4) and Beast Pelts (2), two Pact Upgrade Templates and a 35 percent chance of Adept gear. ¦ Ícor (3), Runas em Branco (2), Aço-lunar (4) e Peles de Fera (2), dois Moldes de Melhoria de Pacto e 35 por cento de chance de equipamento Adepto.
+rites: trial_fenrath
+
+@page kael | cat=bosses | icon=zealot_sigil | see=trials,bosses_overview
+title: Witchfinder Kael ¦ Witchfinder Kael
+summary: Trial of Zeal: a hunter who burns the innocent. Blood Level 8. ¦ Provação do Zelo: um caçador que queima os inocentes. Nível de Sangue 8.
+boss: 6
+img: shot_boss_kael | Witchfinder Kael in his arena. ¦ Witchfinder Kael em sua arena.
+Called by the Trial of Zeal (an iron sword, a Zealot Sigil and paper). He fights with fire. ¦ Chamado pela Provação do Zelo (uma espada de ferro, um Sigilo do Zelote e papel). Ele luta com fogo.
+- **Pyre** ringed flames: stand between the flames, not on them. ¦ **Pira** chamas em anel: fique entre as chamas, não sobre elas.
+- **Rain** bombs set you ablaze for four seconds, he summons minions from phase two and **Volley** ignites everything on its lines in phase three. ¦ Bombas de **Chuva** deixam você em chamas por quatro segundos, ele invoca lacaios a partir da fase dois e a **Salva** incendeia tudo em suas linhas na fase três.
+# Rewards ¦ Recompensas
+Ichor (3), Blank Runes (2), Sunstone (4) and Zealot Sigils (2), two Pact Upgrade Templates and a 35 percent chance of Adept gear. ¦ Ícor (3), Runas em Branco (2), Pedra-solar (4) e Sigilos do Zelote (2), dois Moldes de Melhoria de Pacto e 35 por cento de chance de equipamento Adepto.
+rites: trial_kael
+
+@page maren | cat=bosses | icon=fang_pendant | see=elders,bosses_overview
+title: Countess Maren, Elder of Vesper ¦ Countess Maren, Elder of Vesper
+summary: Challenge of Vesper. Blood Level 18. ¦ Desafio de Vesper. Nível de Sangue 18.
+boss: 1
+img: shot_boss_maren | Countess Maren during the Thorns spiral. ¦ Countess Maren durante a espiral de Espinhos.
+The elder of House Vesper. She drains, pierces and summons. Called by the Challenge of Vesper (two Bloodstone, a Bloodrose Petal and Ichor). ¦ A anciã da Casa Vesper. Ela drena, perfura e invoca. Chamada pelo Desafio de Vesper (duas Pedras de Sangue, uma Pétala de Rosa-sangue e Ícor).
+- **Thorns** is a spiral of thorns: slip between the arms. ¦ **Espinhos** é uma espiral de espinhos: passe entre os braços.
+- **Drain** feeds her; keep out of her line of sight. ¦ **Dreno** a alimenta; fique fora da linha de visão dela.
+- She dives from phase two and in phase three she summons minions: kill them first. ¦ Ela mergulha a partir da fase dois e na fase três invoca lacaios: mate-os primeiro.
+# Rewards ¦ Recompensas
+An Elder Heart, four Vampire Fangs, two Gehenite Ingots, an Eclipse Shard, a Rune of Sanguis, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Fang Pendant or the Blood Moon Pendant. ¦ Um Coração de Ancião, quatro Presas de Vampiro, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Sanguis, um Molde Ascendente, 55 por cento de chance de equipamento Ascendente e chance do Pingente de Presa ou do Pingente da Lua de Sangue.
+rites: elder_1
+
+@page hrodulf | cat=bosses | icon=wolfking_torc | see=elders,bosses_overview
+title: Hrodulf, Alpha of Frostfang ¦ Hrodulf, Alpha of Frostfang
+summary: Challenge of Frostfang. Blood Level 18. ¦ Desafio de Frostfang. Nível de Sangue 18.
+boss: 2
+img: shot_boss_hrodulf | Hrodulf during the Frost Run. ¦ Hrodulf durante a Corrida Gélida.
+The alpha of the great pack. Called by the Challenge of Frostfang (two Moonsteel, a Bloodrose Petal and Ichor). ¦ O alfa da grande matilha. Chamado pelo Desafio de Frostfang (dois Aços-lunares, uma Pétala de Rosa-sangue e Ícor).
+- **Frost Run**: sidestep the charge, then the icicles. ¦ **Corrida Gélida**: desvie da investida e depois dos pingentes de gelo.
+- **Howl** slows and weakens everyone close: stay away when you hear it. ¦ **Uivo** retarda e enfraquece todos por perto: fique longe quando ouvir.
+- He leaps to marked spots from phase two and, in phase three, summons minions. ¦ Ele salta a pontos marcados a partir da fase dois e, na fase três, invoca lacaios.
+# Rewards ¦ Recompensas
+An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune of Lupus, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Wolfking Torc or a Pelt Totem. ¦ Um Coração de Ancião, quatro Peles de Fera, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Lupus, um Molde Ascendente, 55 por cento de chance de equipamento Ascendente e chance do Torque do Rei Lobo ou de um Totem de Pelagem.
+rites: elder_2
+
+@page aldric | cat=bosses | icon=zealots_seal | see=elders,bosses_overview
+title: Grandmaster Aldric ¦ Grandmaster Aldric
+summary: Challenge of the Dawn. Blood Level 18. ¦ Desafio da Aurora. Nível de Sangue 18.
+boss: 3
+img: shot_boss_aldric | Grandmaster Aldric in the light of Consecration. ¦ Grandmaster Aldric na luz da Consagração.
+The grandmaster of the Dawn Order, a holy zealot with fire and light. Called by the Challenge of the Dawn (two Sunstone, a Bloodrose Petal and Ichor). ¦ O grão-mestre da Ordem da Aurora, um zelote sagrado com fogo e luz. Chamado pelo Desafio da Aurora (duas Pedras-solares, uma Pétala de Rosa-sangue e Ícor).
+- **Consecration** fills the ground with holy light: stay out of it. ¦ **Consagração** enche o chão de luz sagrada: fique fora dela.
+- **Volley** bolts set you on fire from phase one; **Lances** strike marked spots from phase two. ¦ Disparos de **Salva** incendeiam você desde a fase um; **Lanças** atingem pontos marcados a partir da fase dois.
+- In phase three he shakes the ground with a ring: jump it. ¦ Na fase três ele abala o chão com um anel: pule por cima.
+# Rewards ¦ Recompensas
+An Elder Heart, four Zealot Sigils, two Gehenite Ingots, an Eclipse Shard, a Rune of Sol, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Zealot's Seal or the Inquisitor Rosary. ¦ Um Coração de Ancião, quatro Sigilos do Zelote, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Sol, um Molde Ascendente, 55 por cento de chance de equipamento Ascendente e chance do Selo do Zelote ou do Rosário do Inquisidor.
+rites: elder_3
+
+@page bjarnulf | cat=bosses | icon=elder_heart | see=struct_bjornheim,elders
+title: Jarl Bjarnulf, Elder of Bjornheim ¦ Jarl Bjarnulf, Elder of Bjornheim
+summary: A lair boss in the great mead hall of Bjornheim. Blood Level 18. ¦ Um chefe de covil no grande salão de hidromel de Bjornheim. Nível de Sangue 18.
+boss: 9
+img: shot_boss_bjarnulf | Jarl Bjarnulf in the mead hall. ¦ Jarl Bjarnulf no salão de hidromel.
+The fourth elder has no rite: he wakes when you enter the lair in the mead hall of Bjornheim. ¦ O quarto ancião não tem rito: ele desperta quando você entra no covil no salão de hidromel de Bjornheim.
+- **Axe Hurl**: avoid the impact, then jump the shockwave. ¦ **Machado Arremessado**: evite o impacto e depois pule a onda de choque.
+- Leaps, howls from phase two and, in phase three, a ring and a rain of bombs. ¦ Saltos, uivos a partir da fase dois e, na fase três, um anel e uma chuva de bombas.
+# Rewards ¦ Recompensas
+An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune of Aegis, six honeycombs and an Ascendant Template; 55 percent chance of Ascendant gear. ¦ Um Coração de Ancião, quatro Peles de Fera, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Aegis, seis favos de mel e um Molde Ascendente; 55 por cento de chance de equipamento Ascendente.
+check: elder
+
+@page sovereigns | cat=bosses | icon=vesper_heart | see=stage_3,limiar_world,kings
+title: The Sovereigns of the Threshold ¦ Os Soberanos do Limiar
+summary: Lysenne, Skoll and Morrow: the wall before Stage III. Blood Level 28. ¦ Lysenne, Skoll e Morrow: o muro antes do Estágio III. Nível de Sangue 28.
+Three rulers wait at the Sovereign Dais of the Threshold. Beat all three to enter Stage III and gain 20 energy capacity (the Crown of Twilight). ¦ Três governantes esperam no Estrado do Soberano do Limiar. Vença os três para entrar no Estágio III e ganhar 20 de capacidade de energia (a Coroa do Crepúsculo).
+# Summoning ¦ Invocação
+Hold an Eye of Ender and use it on a Pact Altar in the Threshold, with the mineral of the clan in your offhand: Bloodstone for Lysenne, Moonsteel for Skoll and Sunstone for Morrow. Clear three blocks above the altar. Only one Sovereign may be awake at a time. ¦ Segure um Olho de Ender e use-o em um Altar do Pacto no Limiar, com o mineral do clã na mão secundária: Pedra de Sangue para Lysenne, Aço-lunar para Skoll e Pedra-solar para Morrow. Deixe três blocos livres acima do altar. Só um Soberano pode estar desperto por vez.
+T| Sovereign ¦ Soberano | Health ¦ Vida | Slam effect ¦ Efeito do golpe | Trophy ¦ Troféu
+R| Lysenne, Red Abbess | 820 | Drains 10 energy and heals her 6 ¦ Drena 10 de energia e cura 6 a ela | Vesper Heart ¦ Coração de Vesper
+R| Skoll, Winter King | 940 | Slows you and throws you up ¦ Retarda e lança você para cima | Fang Crown ¦ Coroa de Presas
+R| Morrow, the Last Dawn | 1060 | Sets you on fire for four seconds ¦ Deixa você em chamas por quatro segundos | Dawn Sigil ¦ Sigilo da Aurora
+# The fight ¦ A luta
+- Every few seconds the Sovereign draws a ring on the ground (radius 6, then 8 below a quarter of its health). A second and a half later it slams everyone inside the ring who it can see. Step out. ¦ A cada poucos segundos o Soberano desenha um anel no chão (raio 6 e depois 8 abaixo de um quarto da sua vida). Um segundo e meio depois ele golpeia todos dentro do anel que consegue ver. Saia dele.
+- The slam does 6 damage times 2.2 (9 times 2.2 below a quarter), as magic, and never more than 40 percent of your health. ¦ O golpe causa 6 de dano vezes 2,2 (9 vezes 2,2 abaixo de um quarto), mágico, e nunca mais que 40 por cento da sua vida.
+- The pause between slams shortens: 6 seconds, then 4.5, then 3.5 seconds. Below 55 percent health the Sovereign also gains speed. ¦ A pausa entre golpes encurta: 6 segundos, depois 4,5 e depois 3,5 segundos. Abaixo de 55 por cento de vida o Soberano também ganha velocidade.
+# Rewards ¦ Recompensas
+The trophy of its clan, an Ascendant Template and 10 Blood XP the first time (also the first step to the Crown of Twilight). ¦ O troféu do seu clã, um Molde Ascendente e 10 de XP de Sangue na primeira vez (também o primeiro passo para a Coroa do Crepúsculo).
+check: sovereigns stage3
+
+@page kings | cat=bosses | icon=ashen_halo | see=stage_6,gehena_houses,sovereigns
+title: The Kings of Gehena ¦ Os Reis de Gehena
+summary: Ilyra, Vael and Sareth: the three royal houses at Blood Level 70. ¦ Ilyra, Vael e Sareth: as três casas reais no Nível de Sangue 70.
+The kings are the Sovereigns of Gehena: the same ring-and-slam fight, but much stronger. They wait for Blood Level 70. ¦ Os reis são os Soberanos de Gehena: a mesma luta de anel e golpe, mas muito mais forte. Eles esperam o Nível de Sangue 70.
+# Summoning ¦ Invocação
+Use an Eye of Ender on a Pact Altar in Gehena, with the local gem in your offhand: the gem of the house that rules the biome you stand in. ¦ Use um Olho de Ender em um Altar do Pacto em Gehena, com a gema local na mão secundária: a gema da casa que governa o bioma onde você está.
+T| King ¦ Rei | Health ¦ Vida | Gem ¦ Gema | Slam effect ¦ Efeito do golpe | Relic ¦ Relíquia
+R| Ilyra the First | 2800 | Royal Garnet ¦ Granada Real | Drains 10 energy; regenerates ¦ Drena 10 de energia; regenera | Thorn Diadem ¦ Diadema de Espinhos
+R| Vael of the Hollow | 3000 | Veil Silver ¦ Prata do Véu | Slows and throws you; gains resistance ¦ Retarda e lança você; ganha resistência | Hollow Eye ¦ Olho Oco
+R| Sareth the Unburnt | 3200 | Cinder Opal ¦ Opala de Cinzas | Sets you on fire; gains strength ¦ Deixa você em chamas; ganha força | Ashen Halo ¦ Auréola de Cinzas
+- The slam deals 6 damage times 2.6 (9 below a quarter) and the pause is a little shorter than in the Threshold. ¦ O golpe causa 6 de dano vezes 2,6 (9 abaixo de um quarto) e a pausa é um pouco menor que no Limiar.
+- Below 55 percent health the king calls two guards of its house to its side. ¦ Abaixo de 55 por cento de vida o rei chama dois guardas de sua casa para o lado dele.
+# Rewards ¦ Recompensas
+The relic of the house, two Exalted Templates and 15 Blood XP the first time. Combine the three relics with a Nether Star for the Eternal Crown. ¦ A relíquia da casa, dois Moldes Exaltados e 15 de XP de Sangue na primeira vez. Combine as três relíquias com uma Estrela do Nether para a Coroa Eterna.
+recipe: eternal_crown
+check: kings
+
+@page vharn | cat=bosses | icon=cinder_heart | see=stage_4,crimson_gate,nether_end
+title: Vharn, the Cinder Tyrant ¦ Vharn, the Cinder Tyrant
+summary: Rite of Cinders in the Nether. Blood Level 40. ¦ Rito das Cinzas no Nether. Nível de Sangue 40.
+boss: 7
+img: shot_boss_vharn | Vharn and his geysers. ¦ Vharn e seus gêiseres.
+Called by the Rite of Cinders in the Nether (two Blaze Rods, Magma Cream and Ichor), or fought in his citadel. His Cinder Heart attunes the Pilgrim Key. ¦ Chamado pelo Rito das Cinzas no Nether (duas Varas de Blaze, Creme de Magma e Ícor), ou lutado em sua cidadela. O Coração de Cinzas dele sintoniza a Chave do Peregrino.
+- **Fissure** is a line of geysers: leave the line before they reach you. ¦ **Fissura** é uma linha de gêiseres: saia da linha antes que eles alcancem você.
+- Rain bombs, leaps and, in phase three, a shockwave ring. ¦ Bombas de chuva, saltos e, na fase três, um anel de choque.
+# Rewards ¦ Recompensas
+The Cinder Heart, four Ember Cores, four Ichor, two Blank Runes, two Ascendant Templates, a 45 percent chance of Exalted gear and a chance of the Ember Heart or a Bone Ward. First victory: 15 Blood XP. ¦ O Coração de Cinzas, quatro Núcleos de Brasa, quatro Ícor, duas Runas em Branco, dois Moldes Ascendentes, 45 por cento de chance de equipamento Exaltado e chance do Coração de Brasa ou de um Resguardo de Osso. Primeira vitória: 15 de XP de Sangue.
+rites: cinders
+check: vharn
+
+@page nyx | cat=bosses | icon=void_eye | see=stage_4,crimson_gate,nether_end
+title: Nyx, Shepherd of the Void ¦ Nyx, Shepherd of the Void
+summary: Rite of the Void in the End. Blood Level 50. ¦ Rito do Vazio no End. Nível de Sangue 50.
+boss: 8
+img: shot_boss_nyx | Nyx opening a Void Rift. ¦ Nyx abrindo uma Fenda do Vazio.
+Called by the Rite of the Void in the End (an Eye of Ender, two Chorus Fruit and Ichor). She flies, shields herself and calls a Hollow Choir. ¦ Chamada pelo Rito do Vazio no End (um Olho de Ender, duas Frutas do Coro e Ícor). Ela voa, se protege e chama um Coro Oco.
+- **Void Rift**: break away before it closes. ¦ **Fenda do Vazio**: afaste-se antes que ela se feche.
+- At 66 and 33 percent she raises the ward: kill the choir to break it, or wait thirty seconds. ¦ Aos 66 e 33 por cento ela ergue a proteção: mate o coro para quebrá-la, ou espere trinta segundos.
+- Dives, drains and, in phase three, bombs. ¦ Mergulhos, drenos e, na fase três, bombas.
+# Rewards ¦ Recompensas
+The Void Eye, four Ectoplasm, two Eclipse Shards, two Blank Runes, an Exalted Template, a 45 percent chance of Exalted gear and a chance of the Ghostlight Locket or the Blood Moon Pendant. ¦ O Olho do Vazio, quatro Ectoplasmas, dois Fragmentos do Eclipse, duas Runas em Branco, um Molde Exaltado, 45 por cento de chance de equipamento Exaltado e chance do Medalhão de Luz Fantasma ou do Pingente da Lua de Sangue.
+rites: void
+check: nyx
+
+@page seraph | cat=bosses | icon=seraph_feather | see=stage_6,kings,boss_rules
+title: The Hollow Seraph ¦ O Serafim Oco
+summary: Rite of Ascension at the Seraph Gate. Blood Level 90: the last boss. ¦ Rito da Ascensão no Portal do Serafim. Nível de Sangue 90: o último chefe.
+boss: 0
+img: shot_boss_seraph | The Hollow Seraph and its fan of feathers. ¦ O Serafim Oco e seu leque de penas.
+The Hollow Seraph is the final trial. Wake it with the Rite of Ascension in Gehena at Blood Level 90 (two Eclipse Shards, a Gehenite Ingot and Ichor, with eight candles). It flies, and it is made for players with Eternal gear. ¦ O Serafim Oco é a provação final. Desperte-o com o Rito da Ascensão em Gehena no Nível de Sangue 90 (dois Fragmentos do Eclipse, um Lingote de Gehenita e Ícor, com oito velas). Ele voa e foi feito para jogadores com equipamento Eterno.
+- **Feathers**: a fan of feathers falls; step out of the fan before it lands. ¦ **Penas**: um leque de penas cai; saia do leque antes que ele aterrisse.
+- **Lances** strike marked spots, a **Ring** shockwave expands and it **Dives** through your position. ¦ **Lanças** atingem pontos marcados, um **Anel** de choque se expande e ele **Mergulha** pela sua posição.
+- At 66 and 33 percent the Seraph raises a ward and calls the Hollow Choir: kill the choir first, with the ward on it takes no damage. ¦ Aos 66 e 33 por cento o Serafim ergue uma proteção e chama o Coro Oco: mate o coro primeiro, com a proteção ativa ele não sofre dano.
+- The Seraph deals 2.3 times the base damage, the most of any boss. ¦ O Serafim causa 2,3 vezes o dano base, o mais alto de todos os chefes.
+# Rewards ¦ Recompensas
+Three Primordial Cores, four Eclipse Shards, two Eternal Templates, a 100 percent chance of Eternal gear, a 40 percent chance of a primordial weapon and a 25 percent chance of the Seraph's Feather, the Inquisitor Rosary or a core. ¦ Três Núcleos Primordiais, quatro Fragmentos do Eclipse, dois Moldes Eternos, 100 por cento de chance de equipamento Eterno, 40 por cento de chance de uma arma primordial e 25 por cento de chance da Pena do Serafim, do Rosário do Inquisidor ou de um núcleo.
+rites: ascension
+check: seraph

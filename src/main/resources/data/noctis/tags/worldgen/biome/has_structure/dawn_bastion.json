@@ -1,10 +1,6 @@
 {
   "values": [
     {
-      "id": "noctis:gilded_hollow",
-      "required": false
-    },
-    {
       "id": "minecraft:plains",
       "required": false
     },

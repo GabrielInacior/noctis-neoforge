@@ -75,9 +75,12 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
   @Override
   public void setupAnim(HumanoidRenderState state) {
     super.setupAnim(state);
+    // Props and other headless rigs have no head to turn.
     var head = bones.get("head");
-    head.yRot = state.yRot * .014f;
-    head.xRot = state.xRot * .014f;
+    if (head != null) {
+      head.yRot = state.yRot * .014f;
+      head.xRot = state.xRot * .014f;
+    }
     float speed = Math.min(1, state.walkAnimationSpeed * 2);
     var mark = state instanceof AvatarRenderState a0 ? NoctisClient.mark(a0.id) : null;
     float age = state instanceof RigState ? state.ageInTicks : mark == null ? 20 : state.ageInTicks - mark.start();

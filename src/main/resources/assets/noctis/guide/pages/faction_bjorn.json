@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Moon Packs"
+    ],
+    [
+     "Pact",
+     "Werewolf"
+    ],
+    [
+     "Patron",
+     "=Fortaleza de Bjornheim"
+    ],
+    [
+     "=Mineral",
+     "Moonsteel"
+    ],
+    [
+     "Places",
+     "[[struct_bjornheim|Steading, Longship, Mead Hall]]"
+    ],
+    [
+     "Lair boss",
+     "=[[bjarnulf|Jarl Bjarnulf]]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Its folk have their own titles (Trader, Axewright, Mead-brewer, Skald, Jarl) and ranks (Thrall, Karl, Housecarl, Jarl, High Jarl). Allied with Frostfang (+30)."
+  }
+ ]
+}

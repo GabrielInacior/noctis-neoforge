@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/mirror_monolith"
+    },
+    "facing=east": {
+      "model": "noctis:block/mirror_monolith",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/mirror_monolith",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/mirror_monolith",
+      "y": 270
+    }
+  }
+}

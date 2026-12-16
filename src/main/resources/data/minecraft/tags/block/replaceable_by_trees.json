@@ -34,6 +34,13 @@
     "noctis:sinew_vine",
     "noctis:blood_splatter",
     "noctis:scattered_bones",
-    "noctis:skeleton_remains"
+    "noctis:skeleton_remains",
+    "noctis:ghostwood_leaves",
+    "noctis:ghostwood_sapling",
+    "noctis:silverbloom",
+    "noctis:wisp_reed",
+    "noctis:spirit_lantern",
+    "noctis:glow_caps",
+    "noctis:mist_moss"
   ]
 }

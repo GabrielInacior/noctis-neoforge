@@ -1,0 +1,100 @@
+{
+ "rooms": [
+  {
+   "kind": "forge_hall",
+   "x1": 14,
+   "z1": 14,
+   "x2": 50,
+   "z2": 34,
+   "y1": 8,
+   "y2": 17,
+   "pieces": 26,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "barracks",
+   "x1": 14,
+   "z1": 14,
+   "x2": 50,
+   "z2": 34,
+   "y1": 17,
+   "y2": 26,
+   "pieces": 95,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "quench_hall",
+   "x1": 66,
+   "z1": 14,
+   "x2": 102,
+   "z2": 34,
+   "y1": 8,
+   "y2": 17,
+   "pieces": 32,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "scriptorium",
+   "x1": 66,
+   "z1": 14,
+   "x2": 102,
+   "z2": 34,
+   "y1": 17,
+   "y2": 26,
+   "pieces": 86,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "smithy",
+   "x1": 14,
+   "z1": 82,
+   "x2": 50,
+   "z2": 102,
+   "y1": 8,
+   "y2": 17,
+   "pieces": 27,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "prison",
+   "x1": 14,
+   "z1": 82,
+   "x2": 50,
+   "z2": 102,
+   "y1": 17,
+   "y2": 26,
+   "pieces": 26,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "ore_store",
+   "x1": 66,
+   "z1": 82,
+   "x2": 102,
+   "z2": 102,
+   "y1": 8,
+   "y2": 17,
+   "pieces": 38,
+   "asked": 0,
+   "undone": 0
+  },
+  {
+   "kind": "treasury",
+   "x1": 66,
+   "z1": 82,
+   "x2": 102,
+   "z2": 102,
+   "y1": 17,
+   "y2": 26,
+   "pieces": 38,
+   "asked": 0,
+   "undone": 0
+  }
+ ]
+}

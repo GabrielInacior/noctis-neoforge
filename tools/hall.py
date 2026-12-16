@@ -240,8 +240,8 @@ def main():
     put(D / 'dimension/hall.json', {
         'type': 'noctis:hall',
         'generator': {'type': 'minecraft:flat', 'settings': {'biome': 'noctis:hall', 'features': False, 'lakes': False, 'layers': [], 'structure_overrides': []}}})
-    b = json.loads((D / 'worldgen/biome/moon_grotto.json').read_text(encoding='utf-8'))
-    b = copy.deepcopy(b)
+    # The Hall's biome is self-contained (it used to be cloned from the retired moon_grotto biome, which the Limiar rebuild deleted).
+    b = {'effects': {'grass_color': '#2385ae', 'foliage_color': '#2385ae', 'water_color': '#1a5383'}}
     b['carvers'] = []
     b['features'] = [[] for _ in range(11)]
     b['has_precipitation'] = False

@@ -1,0 +1,35 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each pact has an alchemy station. Drop the exact ingredients on the station and use it with an empty hand."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[[alch_hemomancy|The Hemomancy Table]] for vampires.",
+    "[[alch_cauldron|The Druid's Cauldron]] for werewolves.",
+    "[[alch_bench|The Alchemist's Bench]] for hunters."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/alchemy",
+   "w": 480,
+   "h": 342,
+   "cap": "Items of the alchemy stations."
+  },
+  {
+   "t": "p",
+   "text": "Afflictions of the night have their own cures: see [[afflictions|Afflictions]]."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "alchemy"
+    }
+   ]
+  }
+ ]
+}

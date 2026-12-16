@@ -12,6 +12,12 @@
     "noctis:cinder_sod",
     "noctis:char_loam",
     "noctis:gore_sod",
-    "noctis:charnel_loam"
+    "noctis:charnel_loam",
+    "noctis:twilight_sod",
+    "noctis:gloam_loam",
+    "noctis:silver_turf",
+    "noctis:heather_turf",
+    "noctis:silverwood_duff",
+    "noctis:gloam_peat"
   ]
 }

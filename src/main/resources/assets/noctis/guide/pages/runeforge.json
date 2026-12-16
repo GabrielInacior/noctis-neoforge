@@ -1,0 +1,20 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "runeforge"
+  },
+  {
+   "t": "p",
+   "text": "Hold socketed gear in your main hand, a rune in your offhand, and use the forge. Flint in the offhand pries the last rune loose. See [[runes_sockets|Runes and Sockets]]."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "rune"
+    }
+   ]
+  }
+ ]
+}

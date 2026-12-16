@@ -1,0 +1,33 @@
+{
+ "blocks": [
+  {
+   "t": "kv",
+   "rows": [
+    [
+     "Bloc",
+     "Hunter Federation"
+    ],
+    [
+     "Pact",
+     "Hunter"
+    ],
+    [
+     "Patron",
+     "=Arcanum"
+    ],
+    [
+     "Gem",
+     "Cinder Opal, Saltpetre"
+    ],
+    [
+     "Places",
+     "[[struct_gehena|Penitent Monastery, Penitent Fortress]]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rules the Salt of Ashes and the Penitent Dunes. It stands with the Dawn Order (+25) and has no king."
+  }
+ ]
+}

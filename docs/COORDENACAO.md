@@ -1,5 +1,26 @@
 # Diário compartilhado de Noctis
 
+## 17/12/2026 · Claude · Interiores, rodada 11 (só Python e NBT)
+
+- **O que**: `tools/town_access.py` (novo: porta, escada, escada de mão ou poço de escada para cada baú sem acesso nas dez cidades; modo `--singles` para os castelos), `tools/spawn_rooms.py` (novo: salas de spawner temáticas com plinto 3 x 3, lanternas, adereços e baú próprio nos castelos e catedrais), `tools/round11_images.py` (folhas antes e depois), passe de lâmpadas em todas as camadas de rua em `tools/street_pass.py`. NBT alterados: as dez cidades (root e `towns/<id>/*.nbt`), thorn_court, vesper_city, vharn_citadel, ivory_keep, ashen_warren, penitent_monastery, cinder_palace, blood_cathedral, ember_bastion, nyx_sanctum, hunter_village.
+- **Reproduzir**: `python tools/town_access.py`, `python tools/lighting.py`, `python tools/street_pass.py`, `python tools/town_access.py --singles thorn_court vesper_city vharn_citadel`, `python tools/spawn_rooms.py`, depois `python tools/audit_interiors.py <cidade>` e `python tools/audit_structures.py <id>`. Tudo idempotente. Ordem dos singles: `castle_dress.py`, `town_access.py --singles`, `spawn_rooms.py`.
+- **Fronteiras**: nenhum `.java`, lang ou fonte do guia; não rodei Gradle, cliente nem GameTest. `check.py` e `check_dungeons.py` passam. Sem commit; as rodadas 1 a 10 continuam só na árvore de trabalho, então `git checkout` desfaria tudo: use cópias para restaurar.
+- **Pendências**: ver a lista "Interiors round 11" em `docs/TESTING.md` (portas, escadas, salas de spawner e baús em jogo); cavidades seladas de células não listadas nos singles (thorn_court 31) não viraram salas.
+
+## 16/12/2026 · Claude · O Guia de Noctis (enciclopédia em tela cheia)
+
+- **O que**: `Guide`, `GuideBlocks`, `GuideScreen`, `GuideState` (novos), tecla `H` e `/noctis guide`, Atlas e Códices abrem o Guia, aba do Guia na barra de `UiKit`. 216 páginas em JSON (`assets/noctis/guide`), geradas por `tools/guide_build.py` a partir de `tools/guide_src` (inglês e português lado a lado) e das tabelas do código. 45 imagens em `textures/gui/guide`. Arquitetura, formato e como acrescentar páginas em `docs/GUIDE.md`.
+- **Reproduzir**: `python tools/guide_build.py`, `python tools/guide_check.py` (0 erros; 12 imagens pendentes listadas em `docs/GUIDE_SHOTS.md`), `python tools/i18n_check.py` (0 erros; `noctis.guide.*` pode faltar fora do pt_BR). GameTest `GuideTest` escrito e compilado, **não executado**.
+- **Fronteiras respeitadas**: nenhum gerador de estrutura, cidade, masmorra, art-fx ou textura, nenhum NBT, nada de geração do Limiar ou de Gehena. Edições pequenas em `Noctis.java`, `NoctisClient.java`, `Ledger.java`, `Codex.java`, `UiKit.java`. Sem commit. Não abri o cliente.
+- **Pendências**: ver o Guia em jogo (lista em `docs/TESTING.md`), capturar as 12 imagens, texto do corpo nos sete outros idiomas, e a passada que deixa os demais menus em tela cheia. `tools/check.py` hoje falha em `names == structure` por trabalho de outra sessão em estruturas, antes de chegar ao gancho do Guia (que roda por si só).
+
+## 16/12/2026 · Claude · Gehena: geração de biomas, solo, mobs e estruturas
+
+- **O que**: diagnóstico e correção da geração de Gehena. `tools/gehena_census.py` (novo) mede biomas, blocos vanilla, spawns e espaçamento. `tools/gehena_world.py`: clima (escala da temperatura 0.8, continentes +0.10, grade de terra por famílias fria/amena/quente), ecologia por bioma (`ECOLOGY`), spawns vanilla removidos. `tools/spacing.py`: ranking `GEHENA_RANK` com `exclusions`. Java: `Spread.java` (lista `exclusions`), `Fiends.java` (nível de Gehena para os Fiends do Overworld, spawn aquático em sangue), `Purity.java` (novo, troca terreno vanilla por blocos do bioma em chunks novos), `Gehena.java` (1 linha), `GehenaGenTest` (novo) chamado em `PactTest.run`.
+- **Reproduzir**: `python tools/gehena_world.py`, depois `python tools/spacing.py`; `python tools/gehena_census.py` deve terminar com 0 problemas. Não rodei `generate.py`, `world2.py` nem os geradores de estruturas.
+- **Fronteiras respeitadas**: nenhum NBT de estrutura, `Denizens`, `Clans`, `WorldBrain*`, `NpcBrain*`. Sem commit.
+- **Pendências**: blocos vanilla de construção dentro dos 222 templates (o `Purity` só troca terreno); ver em jogo a proporção dos biomas (a réplica do ruído é estatística) e o spawn aquático. Detalhes em `docs/GEHENA.md`.
+
 ## 16/12/2026 · Claude · Bjornheim Hold (quinta linhagem de lobisomem) e sangue de Gehena
 
 - **O que**: linha `bjorn` (índice 12, `Bloodline.BJORN`, pacto 2). Armadura, machado, escudo, formas de urso, decoração, facção, vila, naufrágio, masmorra com chefe, sons e sangue em Gehena. Detalhes em CHANGELOG, TESTING e TOOLS. Nada foi compilado nem jogado; Gradle e cliente não foram executados.
@@ -142,3 +163,88 @@ Regras do pass: só células livres, costas na parede, frente para a sala, porta
 
 Não redecorados: as 20 masmorras (`dungeons.py` e `Crypt` estão sendo refeitos por outra sessão e a sala de cada tipo já tem mobília própria); `circulo` (círculo ao ar livre, sem salas); `moonhowl_circle`, `sunken_cathedral`, `wards/*_gate` e `*_cloister` (nenhuma sala fechada encontrada). Se `dungeons.py` terminar, basta acrescentar linhas em `redress_plans.plans()`.
 
+
+## Interiores das cidades: motor de mobília (Claude, 16/12/2026)
+
+| Arquivo | O que mudou e por quê |
+|---|---|
+| `tools/furnish.py` (novo) | Motor que lê a casca pronta (piso, paredes, janelas, portas com folga, escadas) e mobília cada cômodo por regras, com validação de alcance. Escadas reais (`Flight`) são construídas antes dos cômodos; programas por finalidade e por classe social (1 a 5) e um kit por facção. Escreve `tools/furnished/<cidade>.json`. |
+| `tools/towns.py` | `house()`, `manor()`, `palace()`, `cabin()` chamam o motor (escada primeiro, depois os cômodos); `terrace()` restaura a coluna do vizinho depois de cada telhado; árvores do `vt_manor` entram antes do solar. Os outros tipos de prédio não foram tocados. |
+| `tools/city_dressing.py`, `tools/city_plans.py` | Não vestem de novo os cômodos que o motor mobiliou (lêem `tools/furnished/`); "já vestida" passa a significar ruas com peças Salon; pilhas, placas e postes só junto às fachadas, nunca na pista. |
+| `tools/audit_interiors.py`, `tools/plan_view.py` | Novas contagens (porta obstruída, pé de escada obstruído, mobília ao ar livre), teste de escada corrigido, `--crop`, grade em texto. |
+
+Reproduzir e conferir: `docs/INTERIORS.md`. Pendente: casas compridas, salões, quartéis, forjas, tendas, claustros, mausoléus, prédios de Bjornheim e o resto da decoração de ruas em `towns.py`. Pendente no jogo: lista em `docs/TESTING.md`.
+
+## Interiores das cidades, segunda passada: prédios cívicos, ruas e luz (Claude, 16/12/2026)
+
+| Arquivo | O que mudou e por quê |
+|---|---|
+| `tools/furnish_civic.py` (novo) | Programas do motor para quartéis, salões (capela, ópera, moot, guilda, salão), casas compridas, forjas e fundição, tendas, claustro, mausoléu, torre do relógio, torre de menagem e igreja de madeira. |
+| `tools/towns.py` | Os construtores correspondentes chamam o motor; `tidy_street`, `clear_gates`, lâmpadas que não ficam diante de portas, bancos de jardim ao lado dos caminhos, braseiros da arena no chão. |
+| `tools/furnish.py` | O motor enxerga blocos colocados por outra sala, baú exige ar livre por cima, `dump` grava materiais de rua e meio-fio. |
+| `tools/lightmap.py`, `tools/lighting.py` (novos) | Luz de bloco estimada e fontes de luz adicionadas onde a mobília fica no escuro; roda no fim de `city_dressing.py`. |
+| `tools/city_dressing.py`, `tools/city_plans.py`, `tools/audit_interiors.py` | Regra de pista igual à da auditoria, só materiais de rua da cidade, novas métricas (`road_prop`, `lamp_off`, `dark`). |
+
+Reproduzir e conferir: `docs/INTERIORS.md`. Pendente: `bj_storehouse`, barracas de Bjornheim, núcleos dos distritos, `sh_gate`, `sh_wing`, forca, pátios de treino, porões, salão do trono do palácio. `tools/check_dungeons.py` falhou na última execução porque outro processo regenerava `structure/dungeons` ao mesmo tempo. Pendente no jogo: lista em `docs/TESTING.md`.
+
+## Interiores das cidades, terceira passada: pátios, praças, torres e salas de assinatura (Claude, 16/12/2026)
+
+| Arquivo | O que mudou e por quê |
+|---|---|
+| `tools/furnish_yards.py` (novo) | Colocação externa validada (`Out`: chão firme, fora da pista, reservas), bancos, poços, antepátios, praças de mercado, andares de torre, cela da guarda, baias de porão e salão do trono. |
+| `tools/towns.py` | Armazém e torre de Bjornheim refeitos; escadas penduradas em blocos sólidos (119 no castelo Vesper, 54 em Bjornheim); pátio de treino, forca, porão, salão do trono, núcleos e mercados chamam o módulo; `tidy_chests` remove baús que um telhado fechou; muralha norse desenha por último o lado com torre; casebres de Frostfang sem a fileira de mesas no chão. |
+| `tools/furnish_civic.py`, `tools/city_plans.py` | Defumadouro, mesas de chá, mesas de embalsamar e biblioteca da cripta; bancos e quadro de avisos nos núcleos. |
+| `tools/audit_interiors.py`, `tools/lighting.py` | Métrica `bad_ladder`; praças de alas contam como externas; escada nunca recebe luz. |
+
+Reproduzir: `python tools/towns.py <id> --no-render`, `python tools/city_dressing.py <id>`, `python tools/roof_dressing.py <id>`. Números e pendências em `docs/INTERIORS.md`. `tools/check.py` para na cobertura de linhagens (assets `afx_*` ausentes, trabalho de outro autor) e `tools/check_dungeons.py` por arquivos de pool de dungeons ausentes (outro processo regenera). Pendente no jogo: lista em `docs/TESTING.md`.
+
+## Bloodline art effects (Claude, 17/12/2026)
+
+- Files: new `ArtFx.java`, `ArtFxClient.java`, `tools/art_fx*.py`, `tools/art_fx_doc.py`, 90 `afx_*` rigs and textures, sheets `docs/gallery/art-fx-*.png`, `docs/ART_FX.md`. Small edits in `Fx.java` (Prop.ART/YAW/VH/VY/PH), `FxRenderer.java` (art pose, culling box, ghost tint), `Spellcraft.java` (calls into `ArtFx` for every shape, sound fallback), `Minions.java` and `MinionRenderer.java` (arrival, alpha, ghost tint), `Arts.java` (muzzle flash of the sentry), `SpellLight.java` (per-bloodline mote), `PactTest.java` (`noctis:artfx`, with `test_instance/artfx.json`), `tools/generate.py` (`art_fx.py` after `accessory_rigs.py`).
+- Reproduce: `python tools/art_fx.py` (deterministic), `./gradlew.bat runGameTestServer`. Next: look at every prop in the client and tune `ArtFx.DEFS` and the recipes; redo the weak props listed in ART_FX.md.
+
+
+
+## Claude: town interiors, fourth pass (17/12/2026)
+
+Files owned and changed: `tools/towns.py`, `tools/furnish_civic.py`, `tools/furnish_yards.py`, `tools/city_dressing.py`, `tools/audit_interiors.py`, `tools/lighting.py`, `tools/lightmap.py`, `tools/plan_view.py` (honours `NOCTIS_STRUCT`), new `tools/street_pass.py`, docs `INTERIORS.md`, `TESTING.md`, `TOOLS.md`, `CHANGELOG.md`, and ten settlements regenerated in `structure/towns/`. No Java, textures, rigs or other generators touched. Reproduce: `python tools/towns.py <id> --no-render`, `python tools/city_dressing.py <id>` (runs `street_pass.py` and `lighting.py`), `python tools/roof_dressing.py <id>`, `python tools/lighting.py wards`, then `python tools/audit_interiors.py <id>`. `check.py` and `check_dungeons.py` pass. Continue with: the 23 open `lamp gap` blocks (Pale), frontage pieces at raised doors, banners at gates and keeps, graveyard fences, a `door_far` audit metric.
+
+## Claude: progression pass (16/12/2026)
+
+Files owned and changed: new `tools/progression_audit.py`, `tools/pacing_sim.py`, `tools/progression_data.py`, `src/gametest/java/br/noctis/ProgressionTest.java`, `src/main/resources/data/neoforge/data_maps/block/strippables.json`, generated blocks in `docs/PROGRESSION.md`. Targeted edits in shared Java: `Exclusive.java` (level walls), `Web.java` (`need`, `kill`, saturation, first-kill boss XP), `Denizens.java` (ware levels, contract XP cap), `Dread.java` (`HIT_CAP`, `DAMAGE`, strike cap), `Sovereigns.java` (magic slam, king health), `Ores.java` (template tiers, `templateOf`), `Rites.java` (elder offering, Red Moon guard), `Veil.java` (shard chance), `NoctisClient.java` (tooltip line), `PactTest.java` (one call to `ProgressionTest`), lang files (three keys in nine files). No generator was run except `progression_data.py`, `i18n.py`.
+Reproduce: `python tools/progression_audit.py --report`, `python tools/pacing_sim.py --report --check`, `./gradlew.bat runGameTestServer`. Open: loot tables owned by `towns.py` and `dungeons.py` (see the orphan list and sequence breaks in PROGRESSION.md); in-game tuning of every number in BALANCE.md; Elder drops of Gehenite ingots.
+
+Claude, 17/12/2026, second half of the fourth pass: new `tools/street_items.py`; `street_pass.py` is idempotent (`tools/street_log/`, deleted by `towns.py` on a rebuild); `towns.py` gained `front_banners`, `tombs` (iron fences, ossuary shed), `garden` (parterre, rose arches); `lighting.py` and `audit_interiors.py` ignore open-sky cells in the dark metric. Order for a settlement: `towns.py <id> --no-render`, `city_dressing.py <id>` (lighting, then street pass), `roof_dressing.py <id>`, `lighting.py <id> wards`. Open: banners on halls, the last 5 audit findings.
+
+## Claude: world brain, steps 1 to 3 of FACTION_AI (16/12/2026)
+
+Files owned and changed: new `src/main/java/br/noctis/WorldBrain.java` (SavedData, tick, influence, discovery, standing), `WorldCommand.java` (`/noctis world`), `src/gametest/java/br/noctis/WorldBrainTest.java`; docs `FACTION_AI.md` (section 10), `TESTING.md`, `CHANGELOG.md`. Minimal edits in shared files: `Noctis.java` (one line, `WorldBrain.init();` after `Ores.init();`), `Config.java` (`worldBrain` switch and `brain()`), `PactTest.java` (`WorldBrainTest.run(test, p);` after `ProgressionTest`), and 111 new `noctis.t.*` keys in all eight lang files (added by `tools/i18n.py`, translated by hand for pt_br and with the quality gate for the others; files rewritten with LF). No tools, structures, textures or rigs touched. Nothing reads the brain for behaviour yet.
+Reproduce: `./gradlew.bat runGameTestServer` (look for "[WorldBrainTest] N checks passed"), `python tools/i18n_check.py`. Next: the hand checks in TESTING.md "World brain", then build step 2 of FACTION_AI (homes and schedules for residents) using `WorldBrain.settlementsOf` and `nearest`.
+
+## Claude: NPC brain and grudge ladder, build step 2 and section 4.8 of FACTION_AI (16/12/2026)
+
+Files owned and changed: new `src/main/java/br/noctis/NpcBrain.java`, `Ladder.java`, `src/gametest/java/br/noctis/NpcBrainTest.java`; small edits in `Denizens.java` (goals, mind, interaction), `Clans.java` (guards marked, `Ladder.friendly`), `Veil.java` (witnesses, Masquerade), `WorldBrain.java` (version 2, `told`, raid hook), `WorldCommand.java` (`npcs`, `alarm`, `calm`), `Noctis.java` (two init lines), `PactTest.java` (one call); 76 new keys in the eight lang files; docs `FACTION_AI.md` (section 11), `TESTING.md`, `CHANGELOG.md`.
+Reproduce: `./gradlew.bat runGameTestServer` (look for "[NpcBrainTest] N checks, 0 failed" and the two cost lines), `python tools/i18n.py`, `python tools/i18n_check.py`. No generators, NBT, textures or rigs were touched. Next: the hand checks in TESTING.md "NPC brain and grudge ladder", then FACTION_AI step 5 (raids) reading `WorldBrain.raidPressure`/`raidTarget`.
+
+## Claude: the Limiar rebuilt (17/12/2026)
+
+Files owned and changed: new `src/main/java/br/noctis/Limiar.java`, `src/gametest/java/br/noctis/LimiarGenTest.java`, `tools/limiar_*.py`, `tools/finish_limiar.py`, `tools/fiends2_limiar.py`, `docs/LIMIAR.md`; edits in `Noctis.java` (one line), `SkyClient.java`, `Fiends.java`, `Codex.java`, `Spoils.java`, `Denizens.java`, `Spellcraft.java`, `PactTest.java`, `tools/spacing.py`, `tools/generate.py`, `tools/finish_blocks.py`, `tools/density.py`, the structure and town generators' biome lists (`world2.py`, `towns.py`, `road_camps.py`, `assets.py`), the structure sets (`citadels`, `sanctuaries`, `dominions`, `limiar_*`), the `evershade` dimension type and the lang files. The old Limiar biomes are deleted. City structures now start only in Overworld biomes: regenerate with `world2.py` and `finish_landmarks.py` as usual and keep the biome lists. Reproduce: `python tools/limiar_blocks.py`, `python tools/limiar_world.py`, `python tools/limiar_census.py`, `python tools/check.py`, `python tools/i18n_check.py`, `./gradlew.bat runGameTestServer`. Hand checks in docs/TESTING.md section "The Limiar".
+
+## Claude: town stairs, voids and reachability (17/12/2026)
+
+Files owned and changed: `tools/towns.py` (`gable_horns` and `bj_stave` stair facing, banners, Thorn rose arches), `tools/street_pass.py` (lamp filler radius), new `tools/voidfill.py`, the templates of the ten settlements (`src/main/resources/data/noctis/structure/towns/<id>/`, `<id>.nbt`), `docs/INTERIORS.md`, `CHANGELOG.md`, `docs/TESTING.md`, `docs/TOOLS.md`. Not touched: `tools/audit_structures.py` (read only), `tools/flight_dress.py`, `tools/tower_build.py`, `tools/ember_bastion_build.py`, any `.java`.
+
+Stair rule: a stair faces the way it climbs (stRev 0 everywhere now). Reproduce: `python tools/audit_structures.py` and the per-piece scan in INTERIORS.md; settlement order `towns.py <id> --no-render`, `city_dressing.py <id>`, `roof_dressing.py <id>`, `voidfill.py <id>`, `lighting.py <id>`. Open: about 36 chests in rooms with no way in, 10 lamp gaps, 6 dark glass cells. No Gradle or client was run.
+
+## Claude: the Limiar, round 3 (16/12/2026)
+
+Changed: `tools/limiar_world.py` (fog start and end and colours per biome, pinned sky), `tools/fiends2_limiar.py` (Mirror Double, Mist Weaver, Lantern Moth redone; rigs, bbmodels, textures regenerated), `Fiends.java` (three hitboxes), `tools/limiar_structures.py` (fixed the non-existent `gloamstone_brick_*` ids, new `vigil_chapel` and `moon_circle`, validation), `tools/limiar_structs_census.py`, `tools/spacing.py` (comment), `tools/check.py` (allows the two orphaned structures `capela` and `circulo`), `capela.json` and `circulo.json` (biomes back to Overworld ones), `Evershade.java` (feature removed, materials kept), the two `evershade` feature JSONs (deleted), `tools/twilight.py`, `tools/hall.py`, the seven `minecraft` tag files (stale ids), `src/preview/.../Showcase.java` (`lstructs`, `NOCTIS_LINEUP`, better ground shots), `LimiarGenTest` and `PactTest` (site names), docs. Not touched: Guide files, Hall/OathVault, `Web.NODES`. Reproduce: `python tools/limiar_world.py`, `python tools/limiar_structures.py`, `python tools/fiends2_limiar.py`, `python tools/limiar_census.py a b c d`. Open: `noctis:pactos` fails in `GuideTest` (Guide work).
+
+## Claude: raids in phases and peace (17/12/2026)
+
+Files owned and added: `src/main/java/br/noctis/Raids.java`, `RaidForces.java`, `Peace.java`, `RaidCommand.java`, `src/gametest/java/br/noctis/RaidTest.java`. Small edits to shared files: `Config.java` (five raid keys), `WorldBrain.java` (`Kind.RAID`, `shiftGrudge`, `claim`, the raid tick), `WorldCommand.java` (`raids` subtree, describe, reset), `Ladder.java` (truce checks, raid units never friendly, effective rung), `Denizens.java` (one line in `mobInteract`), `Noctis.java` (`Raids.init()`), `PactTest.java` (`RaidTest.run`), lang files (206 strings, pt_BR by hand), `tools/guide_src/110_factions.txt` and `titles_other.py`. Design, status and stubs: `docs/FACTION_AI.md` section 12. Reproduce: `./gradlew.bat runGameTestServer` (look for "[RaidTest] N checks, 0 failed" and the cost line), `python tools/i18n.py`, `python tools/i18n_check.py`, `python tools/guide_build.py`, `python tools/guide_check.py`. No generators, NBT, textures or Guide screen code were touched. Next: the hand checks in TESTING.md "Raids and peace", then the Nemesis system reading `Raids.roster`.
+
+## Claude: closed panes, creative tabs, travel commands, structure import (17/12/2026)
+
+Files owned and changed: new `tools/pane_fix.py`, `tools/tabs_lang.py`, `tools/import_structure.py`, `docs/BUILD_YOUR_OWN.md`, `src/main/java/br/noctis/CreativeTabs.java`, `TravelCommand.java`, `src/gametest/java/br/noctis/TabsTest.java`; edits in `tools/structures.py` (`connect()` knows the four tracery windows and treats every opaque Noctis cube as solid), `Noctis.java` (`registerTab` now calls `CreativeTabs.init`), `WorldBrain.java` (registers `TravelCommand`), `PactTest.java` (one call), every structure NBT with a pane or bar (11,482 of 98,117 flags changed), lang files (tab titles, travel messages).
+Why: jigsaw pieces keep the connection flags saved in the NBT, so a pane at a corner left a hole where vanilla draws an L. Reproduce: `python tools/pane_fix.py --dry` (must say 0), `./gradlew.bat runGameTestServer` (look for "NOCTIS TABS"). Run `python tools/pane_fix.py` after any generator or dressing pass that moves panes or the walls behind them. Next: hand checks in TESTING.md "Panes, creative tabs and travel commands".

@@ -22,6 +22,36 @@ final class Config {
               "emptier worlds without changing how far apart the structures that do appear are.")
           .defineInRange("structureChance", 1.0, 0.0, 1.0);
 
+  static final ModConfigSpec.BooleanValue WORLD_BRAIN =
+      B.comment(
+              "The world brain (docs/FACTION_AI.md): a server-side record of faction settlements, territories,",
+              "relations and what each player owes each faction. Set false to switch it off completely.")
+          .define("worldBrain", true);
+
+  static final ModConfigSpec.BooleanValue RAIDS =
+      B.comment(
+              "Staged faction raids on a player's home (docs/FACTION_AI.md 4.9): scouts, a long warning, a march, three",
+              "waves and an aftermath. Needs worldBrain. Set false to stop all raids and recall the ones under way.")
+          .define("raids", true);
+
+  static final ModConfigSpec.DoubleValue RAID_SCALE =
+      B.comment("Multiplies the number of raiders in every wave (0.25 to 3.0). 1.0 is the designed strength.")
+          .defineInRange("raidScale", 1.0, 0.25, 3.0);
+
+  static final ModConfigSpec.DoubleValue RAID_COOLDOWN =
+      B.comment(
+              "Multiplies the pause between two raids on the same player: two in-game days between any two raids and three",
+              "between two raids of the same faction at 1.0.")
+          .defineInRange("raidCooldownScale", 1.0, 0.5, 8.0);
+
+  static final ModConfigSpec.IntValue RAID_RANGE =
+      B.comment("Farthest a faction will march on a home, in blocks from its nearest settlement.")
+          .defineInRange("raidRange", 800, 200, 960);
+
+  static final ModConfigSpec.IntValue RAID_LEVEL =
+      B.comment("Blood Level a player needs before a faction will really march on them (earlier they only hang war banners).")
+          .defineInRange("raidMinLevel", 18, 1, 100);
+
   static final ModConfigSpec SPEC = B.build();
 
   static double spacing() {
@@ -32,11 +62,59 @@ final class Config {
     }
   }
 
+  static boolean brain() {
+    try {
+      return WORLD_BRAIN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
   static double chance() {
     try {
       return CHANCE.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 1.0;
+    }
+  }
+
+  static boolean raids() {
+    try {
+      return RAIDS.get() && WORLD_BRAIN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double raidScale() {
+    try {
+      return RAID_SCALE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static double raidCooldown() {
+    try {
+      return RAID_COOLDOWN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static int raidRange() {
+    try {
+      return RAID_RANGE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 800;
+    }
+  }
+
+  static int raidLevel() {
+    try {
+      return RAID_LEVEL.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 18;
     }
   }
 }

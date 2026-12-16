@@ -68,17 +68,20 @@ if not V.z:
 
 # ---------------------------------------------------------------- density functions
 # Copy of the overworld terrain functions under noctis:gehena/*, with three changes:
-#  * continents: lower frequency (bigger landmasses and seas) and shifted down so oceans cover ~45%
+#  * continents: lower frequency (bigger landmasses and seas) and shifted so oceans cover ~21% (was ~44% with a
+#    -0.12 shift: with the sea, the Charnel Fields and the Thornlands the map was two thirds red; tools/gehena_census.py)
 #  * jaggedness x1.7: sharper, taller peaks
 #  * factor x0.85: the 3D noise gets more say, so cliffs and overhangs are more common
 OW = re.compile(r'minecraft:overworld/(?!caves/)')
+CONTINENT_SHIFT = 0.10   # ocean (continentalness < -0.19) covers 21% of the map
+TEMPERATURE_SCALE = 0.8  # noise units per block; the Overworld's 0.25 gives temperature bands 4000 blocks wide
 for name in ['continents', 'erosion', 'ridges', 'ridges_folded', 'offset', 'factor', 'jaggedness',
              'depth', 'sloped_cheese', 'base_3d_noise']:
     v = json.loads(OW.sub(G, json.dumps(V.json(f'worldgen/density_function/overworld/{name}.json'))))
     if name == 'continents':
         inner = v['argument']
         inner['xz_scale'] = 0.2
-        v = {'type': 'minecraft:flat_cache', 'argument': {'type': 'minecraft:add', 'argument1': -0.12, 'argument2': inner}}
+        v = {'type': 'minecraft:flat_cache', 'argument': {'type': 'minecraft:add', 'argument1': CONTINENT_SHIFT, 'argument2': inner}}
     if name == 'jaggedness':
         v = {'type': 'minecraft:mul', 'argument1': 1.7, 'argument2': v}
     if name == 'factor':
@@ -341,6 +344,10 @@ ns['sea_level'] = 63
 ns['aquifers_enabled'] = True
 ns['ore_veins_enabled'] = False
 ns['surface_rule'] = surface_rule
+# Climate scale. Temperature has its first octave at -10, which at the Overworld's 0.25 means a wavelength of 4096 blocks:
+# one temperature band (and so two or three biomes) fills the whole neighbourhood of the spawn. Doubling the scale gives
+# bands of about 1000 blocks. Humidity is already at 512 to 1024 blocks; it keeps the Overworld scale.
+ns['noise_router']['temperature']['xz_scale'] = TEMPERATURE_SCALE
 put(W / 'noise_settings/gehena.json', ns)
 
 # ---------------------------------------------------------------- block tags
@@ -1011,7 +1018,7 @@ def mob(t, w, lo, hi):
     return {'type': t if ':' in t else 'minecraft:' + t, 'maxCount': hi, 'minCount': lo, 'weight': w}
 
 
-def spawners(monster=(), creature=(), ambient=(('bat', 10, 4, 8),), water_creature=(), water_ambient=(), underground_water=(), axolotls=()):
+def spawners(monster=(), creature=(), ambient=(), water_creature=(), water_ambient=(), underground_water=(), axolotls=()):
     return {'ambient': [mob(*m) for m in ambient], 'axolotls': [mob(*m) for m in axolotls], 'creature': [mob(*m) for m in creature],
             'misc': [], 'monster': [mob(*m) for m in monster],
             'underground_water_creature': [mob(*m) for m in underground_water],
@@ -1071,7 +1078,43 @@ NATIVE_NAMES = {'thorn_stalker': 'Thorn Stalker', 'mourner': 'Mourner', 'blood_l
 assert all(n in NATIVE_NAMES for ns in NATIVES.values() for n in ns) and all(len(ns) >= 3 for ns in NATIVES.values()), 'every region needs three natives'
 _fiends = (ROOT / 'src/main/java/br/noctis/Fiends.java').read_text(encoding='utf8')
 assert all('"' + k + '"' in _fiends for k in NATIVE_NAMES), 'native monster ids out of sync with Fiends.java'
+_all_fiends = set(re.findall(r'new Kind\("([a-z_]+)"', _fiends))
 _gehena = (ROOT / 'src/main/java/br/noctis/Gehena.java').read_text(encoding='utf8')
+# The fiends of the Overworld rosters (hp and damage are the Overworld base; Fiends.Fiend scales them to the Gehena tier of
+# the biome on spawn) that haunt each biome next to its natives: (weight, min group, max group). The house of a biome decides
+# the cast. Vampires (Court of Thorns, Pale Dynasty, Cinder Pact): feral vampires, bats, matriarchs, wailing spirits and the
+# undead of their crypts. Werewolves (Ashen Pack): wild, young and scarred werewolves, the Packlord, wendigos, ghouls and
+# the charnel dead. Hunters (Penitent Order): zealots, marksmen, pyre-bearers and pyre archers.
+ECOLOGY = {
+    'thornlands': {'feral_vampire': (30, 1, 2), 'feral_scout': (20, 1, 3), 'vampire_bat': (35, 2, 4), 'vampire_matriarch': (3, 1, 1)},
+    'weeping_grove': {'ghoul': (30, 1, 3), 'swamp_ghoul': (25, 1, 2), 'wailing_spirit': (20, 1, 2), 'gravedigger': (8, 1, 1),
+                      'bloated_corpse': (12, 1, 2)},
+    'sanguine_sea': {'vampire_bat': (30, 2, 4), 'wailing_spirit': (15, 1, 2), 'bloated_corpse': (20, 1, 2)},
+    'charnel_fields': {'wild_werewolf': (35, 1, 2), 'young_werewolf': (40, 2, 3), 'scarred_werewolf': (10, 1, 1), 'feral_scout': (15, 1, 2),
+                       'plague_zombie': (25, 1, 3), 'grave_knight': (10, 1, 1), 'gravedigger': (8, 1, 1)},
+    'ivory_wastes': {'crypt_archer': (30, 1, 2), 'crypt_arbalist': (12, 1, 1), 'grave_knight': (12, 1, 1), 'grave_herald': (8, 1, 1),
+                     'feral_vampire': (15, 1, 2)},
+    'mirror_lakes': {'wailing_spirit': (30, 1, 2), 'vampire_bat': (20, 2, 3), 'crypt_archer': (12, 1, 2), 'feral_vampire': (10, 1, 1)},
+    'ember_fen': {'vampire_bat': (25, 3, 5), 'feral_vampire': (20, 1, 2), 'pyre_archer': (15, 1, 2), 'plague_hulk': (6, 1, 1)},
+    'obsidian_spires': {'vampire_bat': (40, 3, 5), 'feral_vampire': (15, 1, 2), 'vampire_matriarch': (4, 1, 1), 'crypt_arbalist': (12, 1, 1),
+                        'grave_champion': (3, 1, 1)},
+    'glacier_of_sorrow': {'wendigo': (25, 1, 1), 'wild_werewolf': (35, 1, 2), 'young_werewolf': (40, 2, 3), 'scarred_werewolf': (10, 1, 1),
+                          'packlord_werewolf': (3, 1, 1)},
+    'salt_of_ashes': {'zealot_hunter': (30, 1, 2), 'zealot_marksman': (25, 1, 2), 'zealot_pyrebearer': (10, 1, 1), 'pyre_archer': (20, 1, 2),
+                      'grave_herald': (8, 1, 1)},
+    'penitent_dunes': {'zealot_hunter': (30, 1, 2), 'zealot_marksman': (25, 1, 2), 'zealot_pyrebearer': (12, 1, 1), 'pyre_archer': (25, 1, 2),
+                       'plague_doctor': (8, 1, 1)},
+    'vein_caverns': {'vampire_bat': (60, 3, 5), 'feral_vampire': (20, 1, 2), 'feral_brute': (6, 1, 1), 'plague_zombie': (15, 1, 3)},
+    'flesh_maw': {'bloated_corpse': (30, 1, 2), 'plague_zombie': (25, 1, 3), 'plague_hulk': (6, 1, 1), 'plague_doctor': (10, 1, 1)},
+    'hollow_deeps': {'wailing_spirit': (30, 1, 2), 'grave_knight': (8, 1, 1), 'crypt_archer': (15, 1, 2), 'crypt_arbalist': (10, 1, 1),
+                     'grave_herald': (6, 1, 1)},
+    'frozen_catacombs': {'grave_knight': (15, 1, 1), 'grave_champion': (3, 1, 1), 'crypt_archer': (20, 1, 2), 'wailing_spirit': (15, 1, 2),
+                         'wendigo': (10, 1, 1), 'young_werewolf': (15, 2, 3)},
+}
+_overworld_kinds = set(re.findall(r'new Kind\("([a-z_]+)", "[^"]*", "[^"]*", [^,]+, [^,]+, [^,]+, [^,]+, (?:true|false), [^,]+, Trick\.\w+, "overworld:', _fiends))
+_hosted = {k for e in ECOLOGY.values() for k in e}
+assert set(ECOLOGY) == set(NATIVES) and all(len(NATIVES[b]) + len(ECOLOGY[b]) >= 6 for b in NATIVES), 'every biome needs six kinds'
+assert _overworld_kinds == _hosted, ('Overworld fiends no Gehena biome hosts', _overworld_kinds - _hosted, 'not Overworld fiends', _hosted - _overworld_kinds)
 BIOMES = {}
 sys.path.insert(0, str(ROOT / 'tools'))
 from palette import HOUSES as _HOUSES  # read-only import of the canonical house colours
@@ -1092,7 +1135,7 @@ EXACT_WATER = {'sanguine_sea': '#5a0610', 'mirror_lakes': '#9fb7ff'}  # colours 
 BLOOD_WATER, BLOOD_FOG = '#7a0a1a', '#3a0208'
 
 
-def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats, mobs,
+def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats,
               carvers=SURF_CARVERS, parts=(), sound=None, track=None, fog_end=None, water_fog_end=None, extra=None, spawn_costs=None):
     assert f'Map.entry("{id}", {house})' in _gehena, f'Gehena.BIOMES must map {id} to house {house}'
     dom = HOUSE[house]['dominant']
@@ -1116,9 +1159,11 @@ def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, 
     attrs['minecraft:audio/ambient_sounds'] = dict(sorted(amb.items()))
     attrs['minecraft:audio/background_music'] = {'default': {'max_delay': 24000, 'min_delay': 12000, 'sound': 'noctis:music.gehena'}}
     attrs.update(extra or {})
-    mobs = dict(mobs)
-    vanilla = [dict(m, weight=max(1, m['weight'] // 2)) for m in mobs['monster']]  # natives outnumber the vanilla roster
-    mobs['monster'] = [mob('noctis:' + n, *NATIVE_SPAWN.get(n, (80, 1, 3))) for n in NATIVES[id]] + vanilla
+    # Gehena has no vanilla monster, animal, bat or sea creature: every spawn list but 'monster' is empty and the monster
+    # list is the biome's own ecology (natives first, then the fiends of its house; see ECOLOGY).
+    mobs = spawners()
+    mobs['monster'] = ([mob('noctis:' + n, *NATIVE_SPAWN.get(n, (80, 1, 3))) for n in NATIVES[id]] +
+                       [mob('noctis:' + n, *w) for n, w in ECOLOGY[id].items()])
     feats = list(feats) + [G + f for f in BLOOD_FEATS.get(id, []) if G + f not in feats]
     wanted = set(BASE) | set(feats) | {GEM[house]}
     unknown = wanted - set(ALL_FEATURES)
@@ -1144,102 +1189,73 @@ SURF_MONSTERS = (('spider', 60, 1, 3), ('zombie', 60, 2, 4), ('skeleton', 60, 2,
 biome_def('thornlands', 0, temp=0.7, downfall=0.6, precip=True, sky='#2a0a26', fog='#6e1a3c', water='#6a0a24', water_fog='#2a0410',
           grass='#7a2a3c', foliage='#9e1e3a', parts=[('crimson_spore', 0.012), ('cherry_leaves', 0.0015)], sound=nether_ambience('crimson_forest'),
           feats=g('thorn_meadow', 'thornwood_trees', 'thorn_flora', 'bloodbells', 'thornglow_lamps', 'thorn_arches', 'blood_falls', 'floating_isles',
-                  'colossus_trees_rare', 'blood_pools', 'gore_litter', 'skull_spikes', 'hemolite_ore'),
-          mobs=spawners(SURF_MONSTERS + (('witch', 8, 1, 1), ('enderman', 10, 1, 2)), creature=(('fox', 8, 2, 3), ('rabbit', 4, 2, 3))))
+                  'colossus_trees_rare', 'blood_pools', 'gore_litter', 'skull_spikes', 'hemolite_ore'))
 biome_def('weeping_grove', 0, temp=0.8, downfall=0.9, precip=True, sky='#1a0f1c', fog='#3a2430', water='#3b2a22', water_fog='#1a120c',
           grass='#4a3a2a', foliage='#5a2030', fog_end=72, water_fog_end=32, parts=[('mycelium', 0.03), ('firefly', 0.004)],
           sound=nether_ambience('warped_forest'),
           feats=g('mournwood_giants', 'mournwood_trees', 'colossus_trees', 'lumen_caps_grove', 'grave_moss_curtain', 'grove_flora', 'wisp_lilies',
-                  'lantern_fungi', 'bone_litter_rare', 'hemolite_ore'),
-          mobs=spawners((('bogged', 40, 1, 3), ('witch', 20, 1, 1), ('slime', 50, 1, 3), ('zombie', 50, 2, 4), ('spider', 50, 1, 3),
-                         ('drowned', 10, 1, 2)), creature=(('frog', 10, 2, 5),)))
+                  'lantern_fungi', 'bone_litter_rare', 'hemolite_ore'))
 biome_def('sanguine_sea', 0, temp=0.5, downfall=0.5, precip=True, sky='#2a040c', fog='#5a0a16', water='#5a0610', water_fog='#3a0208',
           grass='#6a1a24', foliage='#8a1a2a', water_fog_end=24, parts=[('crimson_spore', 0.004), ('underwater', 0.02)], sound=nether_ambience('crimson_forest'),
           carvers=[G + 'cavern', G + 'canyon'],
-          feats=g('blood_reef', 'sea_vents', 'blood_growth', 'shore_flora', 'gore_litter', 'hemolite_ore'),
-          mobs=spawners((('drowned', 60, 1, 3), ('guardian', 6, 1, 2), ('zombie', 10, 1, 2), ('skeleton', 10, 1, 2)),
-                        water_creature=(('squid', 4, 1, 4),), water_ambient=(('salmon', 10, 1, 5),), underground_water=GLOW))
+          feats=g('blood_reef', 'sea_vents', 'blood_growth', 'shore_flora', 'gore_litter', 'hemolite_ore'))
 biome_def('charnel_fields', 3, temp=0.9, downfall=0.4, precip=True, sky='#2a0a0e', fog='#5a2a26', water='#5a0a14', water_fog='#2a0408',
           grass='#6a2a2a', foliage='#7a2020', fog_end=112, parts=[('crimson_spore', 0.01), ('white_ash', 0.008), ('sculk_soul', 0.0006)],
           sound=nether_ambience('soul_sand_valley'),
           feats=g('ribcages', 'fallen_bones', 'blood_falls', 'floating_isles', 'blood_pools', 'flesh_mounds', 'pustule_mounds', 'bone_outcrop',
                   'bone_rib', 'bone_seams', 'flesh_seams', 'charnel_flora', 'marrowlights', 'eyestalk_patches', 'gore_litter_heavy', 'bone_litter',
-                  'skull_spikes_common', 'bone_spikes', 'hemolite_ore'),
-          mobs=spawners((('zombie', 70, 2, 4), ('skeleton', 70, 2, 4), ('husk', 20, 1, 3), ('spider', 40, 1, 2), ('witch', 5, 1, 1)),
-                        creature=(('wolf', 6, 2, 4),)))
+                  'skull_spikes_common', 'bone_spikes', 'hemolite_ore'))
 biome_def('vein_caverns', 0, temp=0.9, downfall=0.5, precip=False, sky='#14030a', fog='#4a0812', water='#6a0814', water_fog='#3a0208',
           grass='#5a1020', foliage='#5a0a1a', water_fog_end=20, parts=[('crimson_spore', 0.02), ('falling_dripstone_lava', 0.003)], sound=nether_ambience('crimson_forest'),
           carvers=DEEP_CARVERS,
           extra={'minecraft:visual/default_dripstone_particle': {'type': 'minecraft:dripping_dripstone_lava'}},
           feats=g('blood_lake', 'vein_geode', 'flesh_pillars_rare', 'vein_floor_patch', 'flesh_ceiling', 'heart_blooms', 'veinrock_seams',
                   'hemolite_ore_rich', 'blood_stalactites', 'blood_stalagmites', 'vein_crystals', 'vein_crystals_hanging', 'blood_vine_ceiling',
-                  'vein_floor_flora', 'clotblooms_deep', 'cave_gore', 'lumen_caps_cave'),
-          mobs=spawners((('spider', 60, 1, 3), ('cave_spider', 60, 1, 3), ('zombie', 40, 2, 4), ('skeleton', 40, 2, 4),
-                         ('creeper', 30, 1, 2), ('slime', 20, 1, 3)), underground_water=GLOW))
+                  'vein_floor_flora', 'clotblooms_deep', 'cave_gore', 'lumen_caps_cave'))
 biome_def('flesh_maw', 0, temp=1.0, downfall=0.8, precip=False, sky='#1a0408', fog='#5a0c18', water='#7a0a18', water_fog='#4a0210',
           grass='#7a1828', foliage='#8a1426', fog_end=64, water_fog_end=16, parts=[('crimson_spore', 0.015), ('falling_honey', 0.002), ('sculk_charge_pop', 0.002)],
           sound=nether_ambience('crimson_forest'), carvers=DEEP_CARVERS,
           extra={'minecraft:visual/default_dripstone_particle': {'type': 'minecraft:dripping_honey'}},
           feats=g('maw_blood_lake', 'fang_geode', 'flesh_pillars', 'maw_floor_patch', 'pustule_ceiling', 'bone_field', 'sinew_curtains', 'fangs_floor',
-                  'fangs_ceiling', 'flesh_stalagmites', 'bone_stalactites', 'clotblooms_deep', 'cave_bones', 'cave_gore', 'hemolite_ore_rich'),
-          mobs=spawners((('spider', 40, 1, 3), ('cave_spider', 50, 1, 3), ('zombie', 40, 2, 4), ('slime', 40, 1, 3), ('witch', 5, 1, 1)),
-                        underground_water=GLOW))
+                  'fangs_ceiling', 'flesh_stalagmites', 'bone_stalactites', 'clotblooms_deep', 'cave_bones', 'cave_gore', 'hemolite_ore_rich'))
 biome_def('ivory_wastes', 1, temp=0.2, downfall=0.5, precip=True, sky='#1c1a34', fog='#8a86a8', water='#6c78b0', water_fog='#2a2a50',
           grass='#a8b0b8', foliage='#c0c8d0', parts=[('white_ash', 0.02), ('snowflake', 0.006)], sound=CAVE_MOOD,
           feats=g('bone_outcrop', 'bone_rib', 'ivorite_boulder', 'ribcages_rare', 'fallen_bones_rare', 'floating_isles', 'bonewood_trees',
-                  'ivory_flora', 'marrowlights', 'spirit_wisps', 'bone_litter'),
-          mobs=spawners((('stray', 80, 2, 4), ('skeleton', 40, 1, 3), ('zombie', 40, 2, 4), ('spider', 40, 1, 2), ('enderman', 10, 1, 2)),
-                        creature=(('rabbit', 8, 2, 3), ('fox', 6, 1, 2))))
+                  'ivory_flora', 'marrowlights', 'spirit_wisps', 'bone_litter'))
 biome_def('hollow_deeps', 1, temp=0.5, downfall=0.5, precip=False, sky='#09071a', fog='#1e1a48', water='#3a3a8a', water_fog='#14143a',
           grass='#5a6ab0', foliage='#7a8ac0', parts=[('glow', 0.006), ('end_rod', 0.0008)], sound=CAVE_MOOD, carvers=DEEP_CARVERS,
           feats=g('hollow_geode', 'pale_crystal_field', 'ivorite_spike', 'ghost_blooms', 'umbral_quartz_ore', 'pale_crystals',
                   'pale_crystals_hanging', 'ghostroot_ceiling', 'bone_stalactites', 'bone_stalagmites', 'wisp_lamps', 'lumen_caps_cave',
-                  'lantern_fungi_deep', 'cave_bones'),
-          mobs=spawners((('spider', 40, 1, 2), ('cave_spider', 40, 1, 3), ('skeleton', 60, 2, 4), ('enderman', 20, 1, 2), ('zombie', 40, 2, 4)),
-                        underground_water=GLOW, axolotls=(('axolotl', 10, 2, 4),)))
+                  'lantern_fungi_deep', 'cave_bones'))
 biome_def('mirror_lakes', 1, temp=0.4, downfall=0.7, precip=True, sky='#2a2c50', fog='#8c96c8', water='#9fb7ff', water_fog='#c8d4ff',
           grass='#8a9a9a', foliage='#a0b0c0', water_fog_end=160, parts=[('end_rod', 0.0015)], sound=CAVE_MOOD,
-          spawn_costs={'minecraft:enderman': {'charge': 1.0, 'energy_budget': 0.12}},
           feats=g('mirror_geode', 'mirror_boulder', 'glasswillow_trees', 'ghostroot_strands', 'colossus_trees_rare', 'floating_isles',
-                  'crystal_spires', 'mirror_flora', 'mirror_crystals', 'spirit_wisps'),
-          mobs=spawners((('enderman', 50, 1, 4), ('skeleton', 40, 1, 3), ('zombie', 40, 2, 4), ('spider', 30, 1, 2), ('witch', 5, 1, 1)),
-                        water_creature=(('squid', 2, 1, 2),)))
+                  'crystal_spires', 'mirror_flora', 'mirror_crystals', 'spirit_wisps'))
 biome_def('ember_fen', 2, temp=1.5, downfall=0.0, precip=True, sky='#3c0c14', fog='#6a2a1a', water='#3a1a0a', water_fog='#2a0a00',
           grass='#5a4a2a', foliage='#6a3a1a', fog_end=96, parts=[('ash', 0.03), ('lava', 0.0012)], sound=nether_ambience('basalt_deltas'),
           feats=g('fen_lava_lake', 'fen_magma_disk', 'fen_delta', 'ashen_columns', 'crystal_spires', 'cinderwood_trees', 'fen_flora',
-                  'ember_coals', 'ember_crystals'),
-          mobs=spawners((('magma_cube', 80, 2, 4), ('blaze', 10, 1, 2), ('slime', 30, 1, 3), ('zombie', 30, 2, 4), ('skeleton', 30, 1, 3)),
-                        creature=(('strider', 20, 1, 2),)))
+                  'ember_coals', 'ember_crystals'))
 biome_def('obsidian_spires', 2, temp=1.2, downfall=0.0, precip=True, sky='#14081e', fog='#2a1838', water='#2a1a3a', water_fog='#120a1e',
           grass='#3a2a4a', foliage='#4a2a5a', parts=[('falling_obsidian_tear', 0.004), ('flame', 0.0015)], sound=nether_ambience('nether_wastes'),
           feats=g('obsidian_spike', 'spire_shard', 'crystal_spires', 'floating_isles', 'spire_flora', 'void_orchids', 'obsidian_stalactites',
-                  'obsidian_stalagmites', 'void_crystals', 'void_crystals_hanging', 'ember_crystals', 'umbral_quartz_ore', 'umbral_quartz_spires'),
-          mobs=spawners((('wither_skeleton', 50, 1, 3), ('blaze', 30, 1, 2), ('enderman', 30, 1, 2), ('skeleton', 40, 1, 3), ('ghast', 4, 1, 1))))
+                  'obsidian_stalagmites', 'void_crystals', 'void_crystals_hanging', 'ember_crystals', 'umbral_quartz_ore', 'umbral_quartz_spires'))
 biome_def('glacier_of_sorrow', 3, temp=0.2, downfall=0.6, precip=False, sky='#1a2a44', fog='#6a8ab0', water='#3a5a9a', water_fog='#102040',
           grass='#80a0b0', foliage='#90b0c0', parts=[('snowflake', 0.03)], sound=CAVE_MOOD,
           feats=g('ice_sheet', 'glacier_ice_patch', 'rime_spikes', 'crystal_spires', 'colossus_trees_rare', 'frostpine_giants', 'frostpine_trees',
                   'glacier_flora', 'rime_blooms', 'glacier_crystals', 'frost_lamps', 'bone_litter_rare', 'rime_cover', 'iolite_ore'),
-          extra={'minecraft:gameplay/snow_golem_melts': False},
-          mobs=spawners((('stray', 80, 2, 4), ('zombie', 40, 2, 4), ('skeleton', 30, 1, 3), ('spider', 30, 1, 2)),
-                        creature=(('polar_bear', 10, 1, 2), ('goat', 8, 1, 3), ('wolf', 6, 2, 4), ('rabbit', 4, 2, 3), ('fox', 4, 1, 2)),
-                        water_creature=(('squid', 2, 1, 2),)))
+          extra={'minecraft:gameplay/snow_golem_melts': False})
 biome_def('frozen_catacombs', 3, temp=0.2, downfall=0.5, precip=False, sky='#0a1020', fog='#203048', water='#2a4a7a', water_fog='#0a1a30',
           grass='#6a7a8a', foliage='#7a8a9a', parts=[('snowflake', 0.01), ('ash', 0.006)], sound=CAVE_MOOD, carvers=DEEP_CARVERS,
           feats=g('ice_lake', 'ice_columns', 'rime_crystal_field', 'ice_stalagmite', 'icicle', 'crypt_pillar', 'snow_cover', 'bone_pile',
                   'ice_stalactites', 'ice_spikes_floor', 'bone_stalactites', 'rime_crystals', 'rime_crystals_hanging', 'rime_vine_ceiling',
-                  'frost_lamps_deep', 'catacomb_lichen', 'cave_bones'),
-          mobs=spawners((('stray', 80, 2, 4), ('skeleton', 60, 2, 4), ('zombie', 40, 2, 4), ('spider', 30, 1, 2), ('cave_spider', 30, 1, 3)),
-                        underground_water=GLOW))
+                  'frost_lamps_deep', 'catacomb_lichen', 'cave_bones'))
 biome_def('salt_of_ashes', 4, temp=2.0, downfall=0.0, precip=False, sky='#2a2228', fog='#7a6e6a', water='#4a4a50', water_fog='#1e1e22',
           grass='#8a8070', foliage='#7a7060', fog_end=128, parts=[('white_ash', 0.06), ('wax_on', 0.0015)], sound=nether_ambience('soul_sand_valley'),
           feats=g('bone_outcrop', 'bone_rib', 'ribcages_rare', 'fallen_bones_rare', 'soul_fire', 'bonewood_dead', 'salt_flora', 'salt_lanterns',
-                  'bone_litter', 'bone_spikes', 'saltpetre_ore'),
-          mobs=spawners((('husk', 80, 2, 4), ('parched', 40, 1, 3), ('skeleton', 40, 1, 3), ('spider', 20, 1, 2))))
+                  'bone_litter', 'bone_spikes', 'saltpetre_ore'))
 biome_def('penitent_dunes', 4, temp=2.0, downfall=0.0, precip=False, sky='#3a1e14', fog='#a0703a', water='#4a6a80', water_fog='#14202a',
           grass='#b09a50', foliage='#a08a40', parts=[('wax_on', 0.006)],
-          feats=g('ruin_pillar', 'amber_pillar', 'fallen_bones_rare', 'dunecypress_groves', 'dune_flora', 'bone_litter_rare', 'skull_spikes'),
-          mobs=spawners((('husk', 80, 2, 4), ('parched', 30, 1, 2), ('spider', 40, 1, 2), ('zombie', 20, 1, 3), ('creeper', 30, 1, 2),
-                         ('skeleton', 30, 1, 2)), creature=(('rabbit', 4, 2, 3), ('camel', 1, 1, 1))))
+          feats=g('ruin_pillar', 'amber_pillar', 'fallen_bones_rare', 'dunecypress_groves', 'dune_flora', 'bone_litter_rare', 'skull_spikes'))
 
 for k, b in BIOMES.items():
     put(W / 'biome' / (k + '.json'), b)
@@ -1259,38 +1275,45 @@ for what in ['colours', 'fog', 'foliage', 'water', 'particles', 'features', 'mon
         seen[sg] = k
 
 # ---------------------------------------------------------------- biome placement
-# Bands (continentalness is the shifted Gehena value; terrain is ocean below -0.19).
-T = [(-1.0, -0.55), (-0.55, -0.2), (-0.2, 0.15), (0.15, 0.45), (0.45, 1.0)]       # frigid cold mild warm hot
-H = [(-1.0, -0.25), (-0.25, 0.3), (0.3, 1.0)]                                      # dry mid wet
+# Bands. The edges are quantiles of the real climate noise (tools/gehena_census.py, section a, prints them):
+# the old ones came from the Overworld, whose humidity almost never leaves the middle band, so half of the biomes
+# were nearly unreachable. Continentalness is the shifted Gehena value; terrain is ocean below -0.19.
+T = [(-1.0, -0.48), (-0.48, -0.22), (-0.22, -0.02), (-0.02, 0.17), (0.17, 1.0)]    # frigid cold mild warm hot (10 22 23 19 26 %)
+H = [(-1.0, -0.09), (-0.09, 0.11), (0.11, 1.0)]                                    # dry mid wet (thirds)
 C = [(-1.2, -0.455), (-0.455, -0.19), (-0.19, 0.03), (0.03, 0.55), (0.55, 1.2)]    # deep ocean, ocean, coast, inland, far inland
-E = [(-1.0, -0.3), (-0.3, 0.45), (0.45, 1.0)]                                  # mountainous, rolling, flat
+E = [(-1.0, -0.2), (-0.2, 0.45), (0.45, 1.0)]                                      # mountainous, rolling, flat
 Wr = [(-1.0, -0.05), (-0.05, 0.05), (0.05, 1.0)]                                   # weirdness: valley in the middle
+
+# Land by temperature (rows, cold to hot) and humidity (columns, dry to wet). Neighbours along the temperature axis share
+# a character: ice and bone, then the crimson woods, then the ash and dune deserts and the fen.
+LAND = [['ivory_wastes', 'glacier_of_sorrow', 'glacier_of_sorrow'],
+        ['ivory_wastes', 'ivory_wastes', 'mirror_lakes'],
+        ['thornlands', 'thornlands', 'weeping_grove'],
+        ['salt_of_ashes', 'charnel_fields', 'weeping_grove'],
+        ['penitent_dunes', 'salt_of_ashes', 'ember_fen']]
+VALLEY = ['glacier_of_sorrow', 'mirror_lakes', 'mirror_lakes', 'weeping_grove', 'ember_fen']      # river valleys, by temperature
+PEAKS = ['glacier_of_sorrow', 'glacier_of_sorrow', None, 'charnel_fields', 'obsidian_spires']      # mountains, by temperature
 
 
 def surface_biome(t, h, c, e, w):
     if c <= 1:
         return 'glacier_of_sorrow' if t == 0 else 'sanguine_sea'
     if w == 1 and c <= 3:  # river valleys and lakes
-        return ['glacier_of_sorrow', 'mirror_lakes', 'mirror_lakes', 'weeping_grove', 'ember_fen'][t]
-    if e == 0 and (c >= 3 or t >= 3):  # mountain ranges (hot coasts get spires too)
-        return ['glacier_of_sorrow', 'glacier_of_sorrow', 'ivory_wastes', 'obsidian_spires', 'obsidian_spires'][t]
+        return VALLEY[t]
+    if e == 0 and (c >= 3 or t >= 3) and PEAKS[t]:  # mountain ranges (hot coasts get spires too)
+        return PEAKS[t]
     if e == 2 and t in (1, 2) and h >= 1:  # flat, humid lowlands become lake country
         return 'mirror_lakes'
-    if e == 2 and t >= 3 and h >= 1:  # hot, flat, humid lowlands are volcanic marsh
-        return 'ember_fen'
-    return [['glacier_of_sorrow'] * 3,
-            ['ivory_wastes', 'ivory_wastes', 'mirror_lakes'],
-            ['thornlands', 'thornlands', 'weeping_grove'],
-            ['salt_of_ashes', 'charnel_fields', 'weeping_grove'],
-            ['penitent_dunes', 'penitent_dunes', 'ember_fen']][t][h]
+    return LAND[t][h]
+
+
+CAVES_BY_CLIMATE = [['frozen_catacombs'] * 3, ['frozen_catacombs', 'frozen_catacombs', 'hollow_deeps'],
+                    ['hollow_deeps', 'hollow_deeps', 'vein_caverns'], ['vein_caverns', 'flesh_maw', 'hollow_deeps'],
+                    ['flesh_maw', 'flesh_maw', 'vein_caverns']]
 
 
 def cave_biome(t, h):
-    if t <= 1:
-        return 'frozen_catacombs'
-    return [['vein_caverns', 'hollow_deeps', 'hollow_deeps'],
-            ['vein_caverns', 'flesh_maw', 'hollow_deeps'],
-            ['flesh_maw', 'vein_caverns', 'hollow_deeps']][t - 2][h]
+    return CAVES_BY_CLIMATE[t][h]
 
 
 def merge(cells, axes):
@@ -1457,7 +1480,7 @@ for k, b in BIOMES.items():
     for cat in b['spawners'].values():
         for m in cat:
             ns_, eid = m['type'].split(':')
-            (eid in src_entities if ns_ == 'minecraft' else eid in NATIVE_NAMES) or errors.append('entity ' + m['type'])
+            (eid in src_entities if ns_ == 'minecraft' else eid in _all_fiends) or errors.append('entity ' + m['type'])
 for p in (W / 'density_function/gehena').glob('*.json'):
     walk(read(p), 'df')
 for c in CARVERS.values():
@@ -1550,5 +1573,5 @@ def preview(path, size=640, blocks_per_px=16, seed=11):
 counts, dcounts = preview(ROOT / 'docs/gallery/gehena-biomes-0.3.png')
 print(f'{len(WRITTEN)} files written; {len(table)} biome entries ({len(surface_cells)} surface, {len(cave_cells)} cave); '
       f'{len(CF)} configured / {len(PF)} placed features; {len(CARVERS)} carvers.')
-print('surface share: ' + ', '.join(f'{k} {v * 100:.1f}%' for k, v in sorted(counts.items(), key=lambda x: -x[1]) if v))
-print('underground share: ' + ', '.join(f'{k} {v * 100:.1f}%' for k, v in sorted(dcounts.items(), key=lambda x: -x[1]) if v))
+print('surface share (gallery map of the parameter grid, not the noise-weighted share: use tools/gehena_census.py a): ' + ', '.join(f'{k} {v * 100:.1f}%' for k, v in sorted(counts.items(), key=lambda x: -x[1]) if v))
+print('underground share (same grid): ' + ', '.join(f'{k} {v * 100:.1f}%' for k, v in sorted(dcounts.items(), key=lambda x: -x[1]) if v))

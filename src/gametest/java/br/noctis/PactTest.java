@@ -23,6 +23,230 @@ public final class PactTest {
         net.minecraft.core.registries.Registries.TEST_FUNCTION,
         Identifier.fromNamespaceAndPath("noctis", "pactos"),
         () -> PactTest::run);
+    e.register(
+        net.minecraft.core.registries.Registries.TEST_FUNCTION,
+        Identifier.fromNamespaceAndPath("noctis", "artfx"),
+        () -> PactTest::artFx);
+    e.register(
+        net.minecraft.core.registries.Registries.TEST_FUNCTION,
+        Identifier.fromNamespaceAndPath("noctis", "artfx_pact"),
+        () -> PactTest::artFxPact);
+  }
+
+  /**
+   * The bloodline art effects (docs/ART_FX.md): every prop of ArtFx has its rig, texture and glow on the classpath, every
+   * art of the thirteen bloodlines has a recipe made of its own bloodline's props, no two arts of a bloodline share a
+   * recipe, every art casts without error and raises props (or an ally), a cast never raises more than the cap, and a
+   * mastered art raises more than a novice one. Allies of a high-mastery caster include an alpha.
+   */
+  static void artFx(GameTestHelper test) {
+    var level = test.getLevel();
+    String[] prefix = {"vesper_", "strigoi_", "lilin_", "draugr_", "frost_", "moonhowl_", "bloodmaw_", "thornhide_", "dawn_", "gunwarden_", "arcanum_", "nightblade_", "bjorn_"};
+    test.assertTrue(prefix.length == Bloodline.LINES.length, "A prefix per bloodline");
+    for (var d : ArtFx.LIST) {
+      String rig = d.rigId();
+      test.assertTrue(PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") != null, "Art prop rig " + rig);
+      test.assertTrue(PactModel.class.getResource("/assets/noctis/textures/entity/" + rig + ".png") != null, "Art prop texture " + rig);
+      test.assertTrue(PactModel.class.getResource("/assets/noctis/textures/entity/" + rig + "_glow.png") != null, "Art prop glow " + rig);
+    }
+    // Recipes: one per art, of its own bloodline's props, all different inside a bloodline.
+    for (int k = 0; k < Bloodline.LINES.length; k++) {
+      var seen = new java.util.HashSet<String>();
+      for (var spell : Spellcraft.ALL) {
+        if (spell.line() != k) continue;
+        var recipe = ArtFx.RECIPES.get(spell.id());
+        test.assertTrue(recipe != null && !recipe.isEmpty(), "Art recipe " + spell.id());
+        var sig = new StringBuilder();
+        for (var layer : recipe) {
+          test.assertTrue(layer.prop.startsWith(prefix[k]), "Art " + spell.id() + " uses a prop of its own bloodline: " + layer.prop);
+          sig.append(layer.phase).append(layer.prop).append(layer.pat).append(layer.n).append(layer.sz).append('|');
+        }
+        test.assertTrue(seen.add(sig.toString()), "Art " + spell.id() + " has a recipe of its own");
+      }
+    }
+    var p = test.makeMockServerPlayerInLevel();
+    var home = p.position();
+    for (int cx = -1; cx <= 4; cx++) for (int cz = -1; cz <= 4; cz++) level.setChunkForced(((int) home.x >> 4) + cx, ((int) home.z >> 4) + cz, true);
+    int spells = 0, novice = 0, mastered = 0;
+    for (int line = 0; line < Bloodline.LINES.length; line++) {
+      put(p, "line", line + 1);
+      for (var spell : Spellcraft.ALL) {
+        if (spell.line() != line) continue;
+        for (int lvl : new int[] {0, Mastery.MAX}) {
+          if (lvl > 0) data(p).putInt("mx." + spell.id(), Mastery.NEED[Mastery.MAX - 1]);
+          else data(p).remove("mx." + spell.id());
+          p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
+          var target = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+          target.snapTo(p.getX() + p.getLookAngle().x * 2.5, p.getY(), p.getZ() + p.getLookAngle().z * 2.5, 0, 0);
+          target.setNoAi(true);
+          target.setNoGravity(true);
+          level.addFreshEntity(target);
+          int before = Fx.spawned, minions = level.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40)).size();
+          Spellcraft.cast(p, spell, null);
+          // waves (novas and bursts) strike on a later server tick: play the strike the way Spellcraft.tick does
+          if (spell.shape() == Spellcraft.Shape.NOVA || spell.shape() == Spellcraft.Shape.BURST)
+            ArtFx.wave(p, spell, ArtFx.Phase.MAIN, p.position(), spell.size(), java.util.List.of(target));
+          int raised = Fx.spawned - before;
+          int allies = level.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40)).size() - minions;
+          test.assertTrue(raised > 0 || allies > 0, "Art " + spell.id() + " raised nothing at mastery " + lvl);
+          test.assertTrue(raised <= ArtFx.CAP * 2, "Art " + spell.id() + " raised " + raised + " props (wind-up and strike are separate plays, 14 each at most)");
+          if (lvl == 0) novice += raised;
+          else mastered += raised;
+          spells++;
+          level.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40)).forEach(e -> e.discard());
+          level.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+          target.discard();
+          Spellcraft.zones.clear();
+          Spellcraft.traps.clear();
+          Spellcraft.waves.clear();
+          ArtFx.armed.clear();
+          ArtFx.later.clear();
+          ArtFx.follows.clear();
+        }
+        data(p).remove("mx." + spell.id());
+      }
+    }
+    test.assertTrue(spells == Spellcraft.ALL.size() * 2, "Every art cast at two mastery levels: " + spells);
+    test.assertTrue(mastered > novice, "Mastery adds props: " + novice + " -> " + mastered);
+    // A high-mastery wolf pack leads with an alpha: bigger than the rest and wearing a crown.
+    put(p, "line", 6);
+    p.teleportTo(level, home.x + 8, 120, home.z + 8, java.util.Set.of(), 0, 0, true);
+    data(p).putInt("mx.full_pack", Mastery.NEED[3]);
+    Spellcraft.summon(p, Spellcraft.of("full_pack"), 3, 200);
+    var wolves = level.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40));
+    test.assertTrue(wolves.size() == 3, "Pack size " + wolves.size() + " " + wolves.stream().map(w -> w.blockPosition().toShortString() + w.getType()).toList() + " player " + p.blockPosition().toShortString());
+    double big = 0, small = 9;
+    for (var w : wolves) {
+      double sc = w.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE);
+      big = Math.max(big, sc);
+      small = Math.min(small, sc);
+    }
+    test.assertTrue(big > small * 1.3, "The alpha is bigger: " + big + " vs " + small);
+    wolves.forEach(e -> e.discard());
+    level.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+    data(p).remove("mx.full_pack");
+    test.succeed();
+  }
+
+
+  /**
+   * The effects of the pacts themselves (docs/ART_FX.md): the 36 common arts, the 15 innate powers and the forms. Every
+   * common art has a recipe of its own pact's props (no two share one), every art and every power is cast by a simulated
+   * player of its pact without error and raises props, a form raises props when it arrives and when it ends.
+   */
+  static void artFxPact(GameTestHelper test) {
+    var level = test.getLevel();
+    String[] prefix = {"", "pact_vampire_", "pact_werewolf_", "pact_hunter_"};
+    int[] expected = {0, 12, 12, 12};
+    // devices and forms play their recipes elsewhere than "pact:<id>"
+    var seen = new java.util.HashSet<String>();
+    for (int pact = 1; pact <= 3; pact++) {
+      int arts = 0;
+      for (var a : Arts.ALL) {
+        if (a.pact() != pact || a.line() >= 0 || Forms.isInnate(a)) continue;
+        arts++;
+        boolean form = a.kind() == Arts.Kind.FORM;
+        var recipe = ArtFx.RECIPES.get(form ? "pf-in:" + a.id() : "pact:" + a.id());
+        test.assertTrue(recipe != null && !recipe.isEmpty(), "Common art " + a.id() + " has a recipe");
+        if (form) test.assertTrue(ArtFx.RECIPES.containsKey("pf-out:" + a.id()) || ArtFx.RECIPES.containsKey("pf-out:pact" + pact), "Form " + a.id() + " has a leaving effect");
+        var sig = new StringBuilder();
+        for (var layer : recipe) {
+          test.assertTrue(layer.prop.startsWith(prefix[pact]), "Common art " + a.id() + " uses only props of its pact: " + layer.prop);
+          sig.append(layer.phase).append(layer.prop).append(layer.pat).append(layer.n).append(layer.sz).append('|');
+        }
+        test.assertTrue(seen.add(sig.toString()), "Common art " + a.id() + " has a recipe of its own");
+      }
+      test.assertTrue(arts == expected[pact], "Twelve common arts of pact " + pact + ": " + arts);
+      for (int slot = 0; slot < 5; slot++) {
+        var recipe = ArtFx.RECIPES.get("power:" + pact + ":" + slot);
+        test.assertTrue(recipe != null && !recipe.isEmpty(), "Innate power " + pact + ":" + slot + " has a recipe");
+        var sig = new StringBuilder();
+        for (var layer : recipe) {
+          test.assertTrue(layer.prop.startsWith(prefix[pact]), "Power " + pact + ":" + slot + " uses props of its pact: " + layer.prop);
+          sig.append(layer.phase).append(layer.prop).append(layer.pat).append(layer.n).append(layer.sz).append('|');
+        }
+        test.assertTrue(seen.add(sig.toString()), "Power " + pact + ":" + slot + " has a recipe of its own");
+      }
+      test.assertTrue(ArtFx.RECIPES.containsKey("pf-in:" + Forms.INNATE[pact]) && ArtFx.RECIPES.containsKey("pf-out:" + Forms.INNATE[pact]), "Innate form " + pact + " arrives and leaves");
+    }
+    var p = test.makeMockServerPlayerInLevel();
+    var home = p.position();
+    for (int cx = -1; cx <= 4; cx++) for (int cz = -1; cz <= 4; cz++) level.setChunkForced(((int) home.x >> 4) + cx, ((int) home.z >> 4) + cz, true);
+    int casts = 0, powers = 0, forms = 0;
+    for (int pact = 1; pact <= 3; pact++) {
+      put(p, "path", pact);
+      put(p, "line", Bloodline.linesOf(pact)[0] + 1);
+      put(p, "tree", 0xFFFFF);
+      for (var a : Arts.ALL) {
+        if (a.pact() != pact || a.line() >= 0 || Forms.isInnate(a)) continue;
+        p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
+        var target = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+        target.snapTo(p.getX() + p.getLookAngle().x * 2.5, p.getY(), p.getZ() + p.getLookAngle().z * 2.5, 0, 0);
+        target.setNoAi(true);
+        target.setNoGravity(true);
+        level.addFreshEntity(target);
+        int before = Fx.spawned;
+        data(p).remove("lock");
+        boolean cast = Arts.cast(p, a);
+        // allowlisted: the grappling hook needs a surface within reach and the test floats in the sky; its props are played directly
+        if (!cast && a.id().equals("grapple")) PactFx.art(p, a);
+        else test.assertTrue(cast, "Common art " + a.id() + " casts at a zombie in front of the caster");
+        int raised = Fx.spawned - before;
+        test.assertTrue(raised > 0, "Common art " + a.id() + " raised no prop");
+        test.assertTrue(raised <= ArtFx.CAP * 2, "Common art " + a.id() + " raised " + raised + " props");
+        casts++;
+        if (a.kind() == Arts.Kind.FORM) {
+          before = Fx.spawned;
+          PactFx.form(p, a.id(), false);
+          test.assertTrue(Fx.spawned > before, "Form " + a.id() + " raised no leaving prop");
+          forms++;
+        }
+        level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(40), e -> e != p).forEach(e -> e.discard());
+        level.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+        ArtFx.armed.clear();
+        ArtFx.later.clear();
+        ArtFx.follows.clear();
+        Spellcraft.zones.clear();
+        Spellcraft.traps.clear();
+        Spellcraft.waves.clear();
+        for (var k : new String[] {"batform", "mist", "ancient", "primal", "wolfform", "rain", "drain", "maul", "leap", "moonwell"}) data(p).remove(k);
+      }
+      // the innate form of the pact arrives and leaves
+      for (boolean arriving : new boolean[] {true, false}) {
+        int before = Fx.spawned;
+        PactFx.form(p, Forms.INNATE[pact], arriving);
+        test.assertTrue(Fx.spawned > before, "Innate form " + Forms.INNATE[pact] + (arriving ? " arrival" : " leaving") + " raised no prop");
+        forms++;
+      }
+      // the five innate powers, each against two zombies
+      for (int slot = 0; slot < 5; slot++) {
+        p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
+        for (int z = 0; z < 2; z++) {
+          var target = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+          target.snapTo(p.getX() + p.getLookAngle().x * (2.5 + z), p.getY(), p.getZ() + p.getLookAngle().z * (2.5 + z), 0, 0);
+          target.setNoAi(true);
+          target.setNoGravity(true);
+          level.addFreshEntity(target);
+        }
+        for (int i = 0; i < 5; i++) data(p).remove("cast" + i);
+        data(p).remove("lock");
+        put(p, "power", 200);
+        int before = Fx.spawned;
+        Powers.cast(p, slot);
+        int raised = Fx.spawned - before;
+        test.assertTrue(raised > 0, "Innate power " + pact + ":" + slot + " raised no prop");
+        test.assertTrue(raised <= ArtFx.CAP * 2, "Innate power " + pact + ":" + slot + " raised " + raised + " props");
+        powers++;
+        level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(40), e -> e != p).forEach(e -> e.discard());
+        level.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+        ArtFx.later.clear();
+        ArtFx.follows.clear();
+      }
+    }
+    test.assertTrue(casts == 36 && powers == 15 && forms >= 11, "Every common art, power and form was cast: " + casts + ", " + powers + ", " + forms);
+    level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+    ArtFx.armed.clear();
+    test.succeed();
   }
 
   /**
@@ -89,6 +313,24 @@ public final class PactTest {
       test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/npc_bjorn_" + role + ".json") != null, "Bjornheim NPC rig " + role);
     // The Elder: boss kind 9 has numbers, a rig, a lair marker and a full voice.
     test.assertTrue(Dread.KINDS.length == 10 && Dread.LEVEL.length == Dread.KINDS.length && Dread.DAMAGE.length == Dread.KINDS.length, "Boss tables share one length");
+    // Every boss owns a signature attack that sits in every pool of every phase, and no two bosses share a pool.
+    var poolSets = new java.util.HashSet<java.util.Set<Integer>>();
+    for (int k = 0; k < Dread.KINDS.length; k++) {
+      var all = new java.util.TreeSet<Integer>();
+      final int signature = Dread.SIGNATURE[k];
+      for (int[] pool : Dread.KINDS[k].pools()) {
+        test.assertTrue(pool.length >= 2 && java.util.Arrays.stream(pool).anyMatch(id -> id == signature), "Boss " + k + " pool holds its signature");
+        for (int a : pool) {
+          test.assertTrue(a >= Dread.LANCES && a < Dread.LENGTH.length && a != Dread.ECLIPSE && Dread.CLIPS.length == Dread.LENGTH.length, "Boss " + k + " pool attack " + a);
+          all.add(a);
+        }
+      }
+      test.assertTrue(Dread.KINDS[k].pools().length == 3, "Boss " + k + " has three phases");
+      test.assertTrue(poolSets.add(all), "Boss " + k + " has its own pool");
+      for (int j = k + 1; j < Dread.KINDS.length; j++) test.assertTrue(Dread.SIGNATURE[k] != Dread.SIGNATURE[j], "Signature " + k + "/" + j + " differs");
+      test.assertTrue(Dread.SIGNATURE[k] >= Dread.FEATHERS && Dread.SIGNATURE[k] <= Dread.AXE_HURL, "Signature of boss " + k);
+    }
+    test.assertTrue(Dread.WARN.length == Dread.SIGNATURE.length, "One warning per signature attack");
     test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_9")) == 9 && Dread.KINDS[9].rig().equals("boss_bjarnulf"), "Jarl lair marker");
     test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/boss_bjarnulf.json") != null, "Jarl rig");
     for (String what : new String[] {"spawn", "ambient", "hurt", "death", "warning"}) test.assertTrue(Sounds.ALL.containsKey("lord.9." + what), "Jarl voice " + what);
@@ -111,7 +353,7 @@ public final class PactTest {
     for (String site :
         new String[] {
           "velvet_caravan","winter_moot","lantern_hospice",
-          "capela",
+          "capela", "vigil_chapel", "moon_circle",
           "circulo",
           "blood_cathedral",
           "scarlet_belfry",
@@ -232,6 +474,15 @@ public final class PactTest {
           test.assertTrue(Foundry.item(prefix + set + "_" + part) != null, "Gear " + part);
     bloodlines(test);
     PolishTest.run(test, p);
+    ProgressionTest.run(test, p);
+    GehenaGenTest.run(test);
+    LimiarGenTest.run(test);
+    WorldBrainTest.run(test, p);
+    NpcBrainTest.run(test, p);
+    RaidTest.run(test, p);
+    GuideTest.run(test, p);
+    TabsTest.run(test);
+    FormStatsTest.run(test);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");
@@ -260,13 +511,21 @@ public final class PactTest {
         test.assertTrue(!Hall.enter(p), "No second entry from inside the hall");
         var hallLevel = p.level().getServer().getLevel(Hall.KEY);
         var site=new Hall.Site(hallLevel,Hall.originX(i));
-        for (int k=0;k<4;k++) {
-          var altar=site.at(k,23,0,3);
-          test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[(i-1)*4+k].id()+"_oath_altar")),"Altar intact "+k);
-          test.assertTrue(hallLevel.getBlockState(site.at(k,21,0,3)).isAir(),"Altar access");
-          test.assertTrue(hallLevel.getBlockState(site.at(k,10,7,5)).getBlock() instanceof Lancet,"Hall glass");
-          test.assertTrue(!hallLevel.getBlockState(site.at(k,13,0,i==1?29:i==2?24:20)).isAir(),"Nave roof");
-        }
+        if (i == 2) {
+          // The werewolf hall is a five-pointed star: one nave per bloodline, the altar in each apse.
+          var star = new StarHall(hallLevel, Hall.originX(i));
+          for (int k = 0; k < Bloodline.linesOf(i).length; k++) {
+            int[] at = star.at(k, StarHall.END - 5, 0);
+            var altar = new BlockPos(Hall.originX(i) + at[0], Hall.FLOOR + 3, at[1]);
+            test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[Bloodline.linesOf(i)[k]].id() + "_oath_altar")), "Star altar " + k);
+          }
+        } else for (int k=0;k<4;k++) {
+            var altar=site.at(k,23,0,3);
+            test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[(i-1)*4+k].id()+"_oath_altar")),"Altar intact "+k);
+            test.assertTrue(hallLevel.getBlockState(site.at(k,21,0,3)).isAir(),"Altar access");
+            test.assertTrue(hallLevel.getBlockState(site.at(k,10,7,5)).getBlock() instanceof Lancet,"Hall glass");
+            test.assertTrue(!hallLevel.getBlockState(site.at(k,13,0,i==1?29:i==2?24:20)).isAir(),"Nave roof");
+          }
         test.assertTrue(hallLevel.getBlockState(new BlockPos(Hall.originX(i)+5,Hall.FLOOR+1,5)).is(Decor.base("hall_return_stone")),"Exit intact");
         int foreign = i == 1 ? 4 : 0;
         Hall.choose(p, foreign);
@@ -299,7 +558,7 @@ public final class PactTest {
       test.assertTrue(Web.window(90, Gehena.KEY) == Web.window(55, Gehena.KEY), "Gehena never fades");
       for (var k : Fiends.KINDS) {
         boolean gehenaKind = k.tier() > 0;
-        test.assertTrue(gehenaKind == !k.biomes().contains("overworld"), "Tier of " + k.id());
+        test.assertTrue(gehenaKind == !(k.biomes().contains("overworld") || k.limiar()), "Tier of " + k.id());
         test.assertTrue(k.maxHealth() >= k.hp(), "Scaled health of " + k.id());
       }
       for (int t = 1; t < Foundry.DEFENSE.length; t++) {
@@ -574,6 +833,85 @@ public final class PactTest {
         if (k == 5) boss.kill(realm);
         else boss.discard();
       }
+      // The 3D props of boss attacks: every shape in every palette has a rig and a texture, spawns, and expires.
+      var props = new java.util.ArrayList<Fx.Prop>();
+      for (var pal : Fx.PALETTES)
+        for (var shape : Fx.Shape.values()) {
+          // The seven shared props have a rig per palette. The ten signature props have one fixed rig; their art may
+          // still be on its way, so a missing rig is not a failure, but a rig without its texture and glow is.
+          var rig = Fx.rig(shape, pal);
+          boolean rigged = PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") != null;
+          if (!shape.signature()) test.assertTrue(rigged, "Prop rig " + rig);
+          if (rigged) {
+            test.assertTrue(PactModel.class.getResource("/assets/noctis/textures/entity/" + rig + ".png") != null, "Prop texture " + rig);
+            if (shape.signature()) test.assertTrue(PactModel.class.getResource("/assets/noctis/textures/entity/" + rig + "_glow.png") != null, "Prop glow " + rig);
+          }
+          var made = Fx.spawn(realm, spot.getCenter(), shape, pal, 3, 1f);
+          test.assertTrue(made != null, "Prop spawn " + rig);
+          props.add(made);
+        }
+      test.assertTrue(props.size() == Fx.PALETTES.length * Fx.Shape.values().length, "Props spawned " + props.size());
+      for (var pr : props) {
+        test.assertTrue(!pr.isAttackable() && !pr.isPickable() && !pr.shouldBeSaved(), "Prop is inert");
+        for (int t = 0; t < 4; t++) {
+          pr.tickCount++; // the level advances this counter before it ticks an entity; a test must do the same
+          pr.tick();
+        }
+      }
+      test.assertTrue(props.stream().allMatch(pr -> pr.isRemoved()), "Props expire");
+      // Every boss attack runs to its end and raises at least one prop; none of them touches the caster unfairly.
+      for (int k = 0; k < Dread.KINDS.length; k += 3) {
+        var boss = Dread.spawn(realm, spot.above(2), k, p);
+        boss.setTarget(p);
+        int before = Fx.spawned;
+        for (int atk = 1; atk <= 10; atk++) {
+          boss.begin(realm, atk);
+          for (int t = 0; t < 80; t++) if (!boss.act(realm)) break;
+          boss.attack = 0;
+        }
+        test.assertTrue(Fx.spawned > before, "Boss " + k + " raised props");
+        realm.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(60)).forEach(e -> e.discard());
+        boss.discard();
+      }
+      // Signature attacks: each boss runs its own to the end, raises props, and with nobody in range hurts nobody.
+      var here = p.position();
+      // The mock player is in creative mode, which no boss targets. Make it a very sturdy survivor for the in-range
+      // run so that every damage, push and effect branch of the attacks executes, then put everything back.
+      var mode = p.gameMode.getGameModeForPlayer();
+      double baseHealth = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).getBaseValue();
+      for (int k = 0; k < Dread.KINDS.length; k++) {
+        var boss = Dread.spawn(realm, spot.above(2), k, p);
+        int sig = Dread.SIGNATURE[k];
+        boss.setTarget(p);
+        int before = Fx.spawned;
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(4000);
+        p.setHealth(4000);
+        boss.begin(realm, sig);
+        for (int t = 0; t < Dread.LENGTH[sig] + 5; t++) if (!boss.act(realm)) break;
+        test.assertTrue(Fx.spawned > before, "Boss " + k + " signature attack " + sig + " raised props");
+        p.removeAllEffects();
+        p.clearFire();
+        p.invulnerableTime = 0;
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(baseHealth);
+        p.setHealth(p.getMaxHealth());
+        p.setGameMode(mode);
+        boss.attack = 0;
+        realm.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+        // Move the player out of the 60 block range of the boss: the attack still plays, and damages nothing.
+        float health = p.getHealth();
+        p.snapTo(here.x + 100, here.y, here.z, p.getYRot(), 0);
+        boss.setTarget(null);
+        before = Fx.spawned;
+        boss.begin(realm, sig);
+        for (int t = 0; t < Dread.LENGTH[sig] + 5; t++) if (!boss.act(realm)) break;
+        test.assertTrue(Fx.spawned > before, "Boss " + k + " signature attack " + sig + " raises props with no foe");
+        test.assertTrue(p.getHealth() == health, "Boss " + k + " signature attack " + sig + " hurts nobody out of range");
+        p.snapTo(here.x, here.y, here.z, p.getYRot(), 0);
+        boss.attack = 0;
+        realm.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
+        boss.discard();
+      }
       test.assertTrue(get(p, "trials") == 2 && stage(p) == 2, "Trial opens stage II");
       // Faction denizens: trades by standing, contracts from nobles.
       put(p, "path", 3);
@@ -627,6 +965,36 @@ public final class PactTest {
         for (int t = 0; t < 40; t++) fiend.tick();
         test.assertTrue(fiend.getMaxHealth() == Fiends.KINDS[k].maxHealth(), "Fiend health " + k);
         fiend.kill(realm);
+      }
+      // Every summoning art raises its own ally: bound to the caster, harmless to them, gone when the art ends.
+      {
+        int arts = 0;
+        for (var sp : Spellcraft.ALL) {
+          if (sp.shape() != Spellcraft.Shape.SUMMON) continue;
+          String ally = Minions.of(sp.id());
+          if (sp.summon().equals("sentry")) continue;
+          test.assertTrue(ally != null && Minions.indexOf(ally) >= 0, "Summon art " + sp.id() + " has an ally");
+          var box = p.getBoundingBox().inflate(40);
+          realm.getEntitiesOfClass(Minions.Minion.class, box).forEach(e -> e.discard());
+          float hp = p.getHealth();
+          Spellcraft.summon(p, sp, 2, 200);
+          var made = realm.getEntitiesOfClass(Minions.Minion.class, box);
+          test.assertTrue(made.size() == 2, "Ally count " + sp.id() + " " + made.size());
+          for (var m : made) {
+            test.assertTrue(m.data().id().equals(ally) && p.getUUID().equals(m.owner), "Ally is bound " + ally);
+            test.assertTrue(!m.canAttack(p) && m.getMaxHealth() >= m.data().hp(), "Ally spares its caster " + ally);
+            m.setTarget(p);
+            for (int t = 0; t < 30; t++) m.tick();
+            test.assertTrue(m.getTarget() != p || !m.canAttack(p), "Ally never hunts its caster " + ally);
+          }
+          test.assertTrue(p.getHealth() >= hp, "Allies never hurt the caster " + sp.id());
+          // When the art runs out they go.
+          made.forEach(m -> m.until = 0);
+          for (int t = 0; t < 12; t++) made.forEach(m -> { if (m.isAlive()) m.tick(); });
+          arts++;
+        }
+        test.assertTrue(arts >= 12, "Summon arts covered " + arts);
+        realm.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40)).forEach(e -> e.discard());
       }
       realm.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(40), e -> e.getPersistentData().contains("noctisChoir")).forEach(e -> e.discard());
       realm.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(40)).forEach(e -> e.discard());

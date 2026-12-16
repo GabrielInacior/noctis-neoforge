@@ -53,9 +53,9 @@ final class Rites {
           new Rite("trial_gorged", T.n("Trial of Hunger"), 4, T.n("Calls the Gorged One, a vampire lost to thirst."), "noctis:blood_vial", "noctis:vampire_fang", "noctis:grave_dust"),
           new Rite("trial_fenrath", T.n("Trial of the Wild"), 4, T.n("Calls Fenrath the Feral, a wolf with no pack."), "minecraft:bone", "noctis:beast_pelt", "noctis:beast_pelt"),
           new Rite("trial_kael", T.n("Trial of Zeal"), 4, T.n("Calls Witchfinder Kael, a hunter who burns the innocent."), "minecraft:iron_sword", "noctis:zealot_sigil", "minecraft:paper"),
-          new Rite("elder_1", T.n("Challenge of Vesper"), 6, T.n("Blood Level 18. Calls Countess Maren."), "noctis:bloodstone", "noctis:bloodstone", "minecraft:wither_rose", "noctis:ichor"),
-          new Rite("elder_2", T.n("Challenge of Frostfang"), 6, T.n("Blood Level 18. Calls Hrodulf the Alpha."), "noctis:moonsteel", "noctis:moonsteel", "minecraft:wither_rose", "noctis:ichor"),
-          new Rite("elder_3", T.n("Challenge of the Dawn"), 6, T.n("Blood Level 18. Calls Grandmaster Aldric."), "noctis:sunstone", "noctis:sunstone", "minecraft:wither_rose", "noctis:ichor"),
+          new Rite("elder_1", T.n("Challenge of Vesper"), 6, T.n("Blood Level 18. Calls Countess Maren."), "noctis:bloodstone", "noctis:bloodstone", "noctis:bloodrose_petal", "noctis:ichor"),
+          new Rite("elder_2", T.n("Challenge of Frostfang"), 6, T.n("Blood Level 18. Calls Hrodulf the Alpha."), "noctis:moonsteel", "noctis:moonsteel", "noctis:bloodrose_petal", "noctis:ichor"),
+          new Rite("elder_3", T.n("Challenge of the Dawn"), 6, T.n("Blood Level 18. Calls Grandmaster Aldric."), "noctis:sunstone", "noctis:sunstone", "noctis:bloodrose_petal", "noctis:ichor"),
           new Rite("cinders", T.n("Rite of Cinders"), 4, T.n("In the Nether. Calls Vharn, the Cinder Tyrant."), "minecraft:blaze_rod", "minecraft:blaze_rod", "minecraft:magma_cream", "noctis:ichor"),
           new Rite("void", T.n("Rite of the Void"), 4, T.n("In the End. Calls Nyx, Shepherd of the Void."), "minecraft:ender_eye", "minecraft:chorus_fruit", "minecraft:chorus_fruit", "noctis:ichor"),
           new Rite("ascension", T.n("Rite of Ascension"), 8, T.n("Gehena, Blood Level 90. Wakes the Hollow Seraph."), "noctis:eclipse_shard", "noctis:eclipse_shard", "noctis:gehenite_ingot", "noctis:ichor"));
@@ -173,6 +173,10 @@ final class Rites {
       case "red_moon" -> {
         if (l.dimension() != Level.OVERWORLD || l.isBrightOutside()) {
           say(p, T.tr("§7The moon answers only in the Overworld at night."));
+          return false;
+        }
+        if (Veil.bloodMoon(l)) {
+          say(p, T.tr("§7The Blood Moon already hangs over the land."));
           return false;
         }
         Veil.riseMoon(l);

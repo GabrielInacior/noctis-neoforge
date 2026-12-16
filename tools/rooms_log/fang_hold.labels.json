@@ -1,0 +1,318 @@
+[
+ {
+  "rect": [
+   25,
+   47,
+   39,
+   57
+  ],
+  "y": 0,
+  "label": "Pack hall (pack hall)",
+  "recipe": "pack_hall",
+  "items": 11,
+  "extra": []
+ },
+ {
+  "rect": [
+   25,
+   47,
+   39,
+   57
+  ],
+  "y": 5,
+  "label": "Trophy hall (pack hall)",
+  "recipe": "trophy_hall",
+  "items": 22,
+  "extra": []
+ },
+ {
+  "rect": [
+   25,
+   47,
+   39,
+   57
+  ],
+  "y": 10,
+  "label": "Trophy hall (pack hall)",
+  "recipe": "trophy_hall",
+  "items": 1,
+  "extra": []
+ },
+ {
+  "rect": [
+   27,
+   7,
+   37,
+   15
+  ],
+  "y": 0,
+  "label": "Trophy hall (alpha's lodge)",
+  "recipe": "trophy_hall",
+  "items": 12,
+  "extra": []
+ },
+ {
+  "rect": [
+   27,
+   7,
+   37,
+   15
+  ],
+  "y": 5,
+  "label": "Alpha's chamber",
+  "recipe": "bedchamber",
+  "items": 9,
+  "extra": []
+ },
+ {
+  "rect": [
+   27,
+   7,
+   37,
+   15
+  ],
+  "y": 10,
+  "label": "Alpha's chamber",
+  "recipe": "bedchamber",
+  "items": 3,
+  "extra": []
+ },
+ {
+  "rect": [
+   6,
+   45,
+   16,
+   53
+  ],
+  "y": 0,
+  "label": "Hide workshop (tannery)",
+  "recipe": "hide_workshop",
+  "items": 15,
+  "extra": []
+ },
+ {
+  "rect": [
+   6,
+   45,
+   16,
+   53
+  ],
+  "y": 5,
+  "label": "Hide workshop (tannery)",
+  "recipe": "hide_workshop",
+  "items": 8,
+  "extra": []
+ },
+ {
+  "rect": [
+   6,
+   45,
+   16,
+   53
+  ],
+  "y": 10,
+  "label": "Bedchamber (tannery)",
+  "recipe": "bedchamber",
+  "items": 2,
+  "extra": []
+ },
+ {
+  "rect": [
+   6,
+   8,
+   14,
+   16
+  ],
+  "y": 0,
+  "label": "Beast pen (den)",
+  "recipe": "beast_pen",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   6,
+   8,
+   14,
+   16
+  ],
+  "y": 5,
+  "label": "Sleeping den (den)",
+  "recipe": "barracks",
+  "items": 5,
+  "extra": []
+ },
+ {
+  "rect": [
+   6,
+   8,
+   14,
+   16
+  ],
+  "y": 10,
+  "label": "Bedchamber (den)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   49,
+   45,
+   57,
+   53
+  ],
+  "y": 0,
+  "label": "Armoury (war den)",
+  "recipe": "armory",
+  "items": 2,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   49,
+   45,
+   57,
+   53
+  ],
+  "y": 5,
+  "label": "Sleeping den (war den)",
+  "recipe": "barracks",
+  "items": 3,
+  "extra": []
+ },
+ {
+  "rect": [
+   49,
+   45,
+   57,
+   53
+  ],
+  "y": 10,
+  "label": "Bedchamber (war den)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   50,
+   8,
+   58,
+   16
+  ],
+  "y": 0,
+  "label": "Feast hall (moot den)",
+  "recipe": "feast_hall",
+  "items": 2,
+  "extra": [
+   "chest"
+  ]
+ },
+ {
+  "rect": [
+   50,
+   8,
+   58,
+   16
+  ],
+  "y": 5,
+  "label": "Sleeping den (moot den)",
+  "recipe": "barracks",
+  "items": 5,
+  "extra": []
+ },
+ {
+  "rect": [
+   50,
+   8,
+   58,
+   16
+  ],
+  "y": 10,
+  "label": "Bedchamber (moot den)",
+  "recipe": "bedchamber",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   55,
+   27,
+   63,
+   35
+  ],
+  "y": 0,
+  "label": "Lookout (east tower)",
+  "recipe": "guard_room",
+  "items": 1,
+  "extra": []
+ },
+ {
+  "rect": [
+   55,
+   27,
+   63,
+   35
+  ],
+  "y": 5,
+  "label": "Armoury (east tower)",
+  "recipe": "armory",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   55,
+   27,
+   63,
+   35
+  ],
+  "y": 10,
+  "label": "Lookout (east tower)",
+  "recipe": "guard_room",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   1,
+   27,
+   9,
+   35
+  ],
+  "y": 0,
+  "label": "Lookout (west tower)",
+  "recipe": "guard_room",
+  "items": 1,
+  "extra": []
+ },
+ {
+  "rect": [
+   1,
+   27,
+   9,
+   35
+  ],
+  "y": 5,
+  "label": "Armoury (west tower)",
+  "recipe": "armory",
+  "items": 0,
+  "extra": []
+ },
+ {
+  "rect": [
+   1,
+   27,
+   9,
+   35
+  ],
+  "y": 10,
+  "label": "Lookout (west tower)",
+  "recipe": "guard_room",
+  "items": 0,
+  "extra": []
+ }
+]

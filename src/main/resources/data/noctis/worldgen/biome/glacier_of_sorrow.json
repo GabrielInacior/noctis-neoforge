@@ -89,47 +89,9 @@
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 10
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:polar_bear",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:goat",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:wolf",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 6
-      },
-      {
-        "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 4
-      },
-      {
-        "type": "minecraft:fox",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 4
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
@@ -151,40 +113,39 @@
         "weight": 70
       },
       {
-        "type": "minecraft:stray",
-        "maxCount": 4,
+        "type": "noctis:wendigo",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 25
+      },
+      {
+        "type": "noctis:wild_werewolf",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 35
+      },
+      {
+        "type": "noctis:young_werewolf",
+        "maxCount": 3,
         "minCount": 2,
         "weight": 40
       },
       {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 20
+        "type": "noctis:scarred_werewolf",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 10
       },
       {
-        "type": "minecraft:skeleton",
-        "maxCount": 3,
+        "type": "noctis:packlord_werewolf",
+        "maxCount": 1,
         "minCount": 1,
-        "weight": 15
-      },
-      {
-        "type": "minecraft:spider",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 15
+        "weight": 3
       }
     ],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": [
-      {
-        "type": "minecraft:squid",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 2
-      }
-    ]
+    "water_creature": []
   },
   "temperature": 0.2
 }

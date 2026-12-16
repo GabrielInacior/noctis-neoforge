@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/curios",
+   "w": 512,
+   "h": 282,
+   "cap": "Amulets, rings, charms and relics."
+  },
+  {
+   "t": "p",
+   "text": "Use an accessory to attune it, or sneak and use it (or press `Y`) to open the Accessories screen. There are nine slots: two amulets, two rings, two charms, a belt, a cloak pin and a relic. Four matching pieces of a set add a bonus."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Accessories add energy regeneration, energy on hit, strike and kill, and attributes; the screen shows the total of the worn pieces."
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "sanguine_signet"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The lesser charms of Gehena are made from local gems: Rose Oath heals, Veil Charm grants night vision and Ember Pact grants fire resistance. Activating a charm or relic costs 10 energy with a shared 20 second cooldown.",
+    "The three royal relics (Thorn Diadem, Hollow Eye, Ashen Halo) give defensive, tracking and offensive effects. With a Nether Star they make the Eternal Crown."
+   ]
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "amulet"
+    }
+   ]
+  }
+ ]
+}

@@ -976,6 +976,31 @@
         },
         {
           "type": "minecraft:item",
+          "name": "noctis:bjorn_helmet",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bjorn_chestplate",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bjorn_leggings",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bjorn_boots",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bjorn_blade",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
           "name": "noctis:dawn_helmet",
           "weight": 1
         },
@@ -1111,7 +1136,7 @@
         },
         {
           "type": "minecraft:empty",
-          "weight": 180
+          "weight": 195
         }
       ]
     },

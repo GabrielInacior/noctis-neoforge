@@ -1,0 +1,42 @@
+{
+ "blocks": [
+  {
+   "t": "boss",
+   "boss": 9
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_boss_bjarnulf",
+   "w": 320,
+   "h": 180,
+   "cap": "Jarl Bjarnulf in the mead hall."
+  },
+  {
+   "t": "p",
+   "text": "The fourth elder has no rite: he wakes when you enter the lair in the mead hall of Bjornheim."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Axe Hurl**: avoid the impact, then jump the shockwave.",
+    "Leaps, howls from phase two and, in phase three, a ring and a rain of bombs."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Rewards"
+  },
+  {
+   "t": "p",
+   "text": "An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune of Aegis, six honeycombs and an Ascendant Template; 55 percent chance of Ascendant gear."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "elder"
+    }
+   ]
+  }
+ ]
+}

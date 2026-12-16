@@ -1,0 +1,24 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:vigil_chapel",
+      "weight": 1
+    },
+    {
+      "structure": "noctis:moon_circle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 66,
+    "separation": 42,
+    "salt": 71140002,
+    "exclusions": [
+      {
+        "other_set": "noctis:limiar_dais",
+        "chunk_count": 14
+      }
+    ]
+  }
+}

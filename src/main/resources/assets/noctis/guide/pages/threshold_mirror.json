@@ -1,0 +1,26 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "espelho"
+  },
+  {
+   "t": "p",
+   "text": "Use the mirror in the Overworld to cross into the Threshold and use it again to come home. The game looks for surface space near your original X and Z, and grants a short water breathing over water. The cooldown is 5 seconds."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Lost the mirror in the Threshold? Run `/noctis return` in either mod dimension.",
+    "The Threshold is a quiet twilight borderland. Read [[limiar_world|the Threshold]] before you go."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "guide/limiar_surface",
+   "w": 480,
+   "h": 300,
+   "cap": "The Threshold under its pale moon."
+  }
+ ]
+}

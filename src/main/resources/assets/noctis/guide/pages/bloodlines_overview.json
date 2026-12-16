@@ -1,0 +1,19 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/bloodline_screens",
+   "w": 512,
+   "h": 240,
+   "cap": "The Arts screen changes with the bloodline."
+  },
+  {
+   "t": "p",
+   "text": "A pact decides the resource, the first form and the shape of the Web core. A bloodline is sworn on top of it with an Oath and decides the passive kit, the arts, the armour set and the signature weapon. Pick one from the list:"
+  },
+  {
+   "t": "index",
+   "cat": "bloodlines"
+  }
+ ]
+}

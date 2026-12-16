@@ -1,0 +1,68 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each ore also has a deepslate twin, which drops the same. The three pact minerals are common in the biomes that suit their pact and rarer deep underground everywhere else."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ore",
+    "=Drop",
+    "Where",
+    "Pick"
+   ],
+   "rows": [
+    [
+     "Silver",
+     "Raw Silver, smelts to Silver Ingot",
+     "Every Overworld biome: 8 veins of 9 per chunk, heights -56 to 56",
+     "Stone"
+    ],
+    [
+     "Bloodstone",
+     "Bloodstone",
+     "Dark forest, pale garden, swamps, mangroves and deep dark: 10 veins of 7, heights -24 to 72. Elsewhere 4 veins of 5 in deep caves (-64 to 16).",
+     "Iron"
+    ],
+    [
+     "Moonsteel",
+     "Raw Moonsteel, smelts to Moonsteel",
+     "Taiga, mountains, snowy plains, ice spikes and windswept hills: 12 veins of 9, heights -16 to 192. Elsewhere 4 veins of 5, deep.",
+     "Stone"
+    ],
+    [
+     "Sunstone",
+     "Sunstone",
+     "Plains, sunflower plains, meadow, savannas, badlands and desert: 10 veins of 7, heights 0 to 80. Elsewhere 4 veins of 5, deep.",
+     "Iron"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Gems discard 20 to 50 percent of their cells when exposed to air, like diamonds, so a buried vein is larger than the part you can see."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Pick your pact's biome first: bloodstone in dark forests and swamps, moonsteel in the mountains and taiga, sunstone in plains and deserts."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "raw_silver",
+    "silver_ingot",
+    "bloodstone",
+    "raw_moonsteel",
+    "moonsteel",
+    "sunstone"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "silver_ingot",
+   "max": 1
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "blocks": [
+  {
+   "t": "img",
+   "src": "guide/gehena_gate",
+   "w": 512,
+   "h": 151,
+   "cap": "The Crimson Gate opened."
+  },
+  {
+   "t": "img",
+   "src": "guide/shot_crimson_frame",
+   "w": 320,
+   "h": 180,
+   "cap": "The frame of Profane Obsidian before the key is used."
+  },
+  {
+   "t": "p",
+   "text": "Gehena is reached by one road only, and it has four steps."
+  },
+  {
+   "t": "check",
+   "steps": [
+    {
+     "id": "gehena"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "1. The Pilgrim Key"
+  },
+  {
+   "t": "recipe",
+   "result": "pilgrim_key"
+  },
+  {
+   "t": "p",
+   "text": "Use the key in the Overworld at Blood Level 2. Its first line of text sends you to the Nether."
+  },
+  {
+   "t": "h",
+   "text": "2. The Nether"
+  },
+  {
+   "t": "p",
+   "text": "Call [[vharn|Vharn]] with the Rite of Cinders (Blood Level 40) and slay him. Hold his Cinder Heart in your offhand and use the key in the Nether. The heart is consumed."
+  },
+  {
+   "t": "h",
+   "text": "3. The End"
+  },
+  {
+   "t": "p",
+   "text": "Call [[nyx|Nyx]] with the Rite of the Void (Blood Level 50), slay her, hold the Void Eye in your offhand and use the key in the End. The key is whole."
+  },
+  {
+   "t": "h",
+   "text": "4. The frame"
+  },
+  {
+   "t": "p",
+   "text": "At Blood Level 55, in the Overworld, build an upright frame of Profane Obsidian at least 2 blocks wide and 3 tall, enclosing empty space. Use the key on any block of the frame."
+  },
+  {
+   "t": "recipe",
+   "result": "profane_obsidian"
+  },
+  {
+   "t": "p",
+   "text": "Profane Obsidian needs a catalyst: Hemolite or Ichor."
+  },
+  {
+   "t": "p",
+   "text": "For six seconds blood rises through the frame, thunder rolls, and the gate opens. Walk in."
+  },
+  {
+   "t": "h",
+   "text": "The way back"
+  },
+  {
+   "t": "p",
+   "text": "Gehena builds you a small gate on arrival, guarded by two Blood Braziers. Use the same gate, or the key, to return. You land with water breathing for 30 seconds and slow falling for 10."
+  },
+  {
+   "t": "recipe",
+   "result": "blood_brazier"
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "The gate only opens between the Overworld and Gehena. The key does nothing in the Threshold."
+  }
+ ]
+}

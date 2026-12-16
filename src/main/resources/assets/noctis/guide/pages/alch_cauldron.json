@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "t": "recipe",
+   "result": "druids_cauldron"
+  },
+  {
+   "t": "alchemy",
+   "station": "CAULDRON"
+  }
+ ]
+}
