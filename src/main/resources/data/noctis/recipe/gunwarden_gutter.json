@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:gunwarden_shingle_slab",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:gunwarden_gutter",
+    "count": 3
+  }
+}

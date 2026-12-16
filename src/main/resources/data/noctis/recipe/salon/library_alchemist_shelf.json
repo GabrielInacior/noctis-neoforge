@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "VBV",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:mournwood_planks",
+    "V": "minecraft:glass_bottle",
+    "B": "noctis:blood_vial"
+  },
+  "result": {
+    "id": "noctis:library_alchemist_shelf",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/bjorn_brick_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/bjorn_bricks"
+    },
+    "type=top": {
+      "model": "noctis:block/bjorn_brick_slab_top"
+    }
+  }
+}

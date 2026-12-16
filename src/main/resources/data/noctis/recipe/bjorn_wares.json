@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:bjorn_inlay",
+    "minecraft:barrel",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "noctis:bjorn_wares",
+    "count": 1
+  }
+}

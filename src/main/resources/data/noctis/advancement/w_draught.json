@@ -1,0 +1,37 @@
+{
+  "parent": "noctis:set_wildwood",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "noctis:elder_draught"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:elder_draught"
+    },
+    "title": {
+      "translate": "advancement.noctis.w_draught.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.w_draught.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

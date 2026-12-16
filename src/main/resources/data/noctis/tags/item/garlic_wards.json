@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:garlic",
+    "noctis:garlic_braid",
+    "noctis:garlic_charm",
+    "noctis:garlic_flask",
+    "noctis:garlic_decoction"
+  ]
+}

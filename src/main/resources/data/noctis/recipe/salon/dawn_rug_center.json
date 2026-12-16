@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "noctis:dawn_rug_center",
+    "count": 1
+  }
+}

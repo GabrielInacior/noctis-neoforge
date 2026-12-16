@@ -1,0 +1,93 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "noctis:ash_revenant",
+      "required": false
+    },
+    {
+      "id": "noctis:bloated_corpse",
+      "required": false
+    },
+    {
+      "id": "noctis:bone_chorister",
+      "required": false
+    },
+    {
+      "id": "noctis:crypt_arbalist",
+      "required": false
+    },
+    {
+      "id": "noctis:crypt_archer",
+      "required": false
+    },
+    {
+      "id": "noctis:drowned_sailor",
+      "required": false
+    },
+    {
+      "id": "noctis:echo_wretch",
+      "required": false
+    },
+    {
+      "id": "noctis:frost_wight",
+      "required": false
+    },
+    {
+      "id": "noctis:frozen_knight",
+      "required": false
+    },
+    {
+      "id": "noctis:ghoul",
+      "required": false
+    },
+    {
+      "id": "noctis:ice_ghoul",
+      "required": false
+    },
+    {
+      "id": "noctis:ivory_ghoul",
+      "required": false
+    },
+    {
+      "id": "noctis:grave_champion",
+      "required": false
+    },
+    {
+      "id": "noctis:grave_herald",
+      "required": false
+    },
+    {
+      "id": "noctis:grave_knight",
+      "required": false
+    },
+    {
+      "id": "noctis:ossuary_brute",
+      "required": false
+    },
+    {
+      "id": "noctis:plague_zombie",
+      "required": false
+    },
+    {
+      "id": "noctis:swamp_ghoul",
+      "required": false
+    },
+    {
+      "id": "noctis:wailing_spirit",
+      "required": false
+    },
+    {
+      "id": "noctis:salt_husk",
+      "required": false
+    },
+    {
+      "id": "noctis:rime_wraith",
+      "required": false
+    },
+    {
+      "id": "noctis:glass_wraith",
+      "required": false
+    }
+  ]
+}

@@ -10,6 +10,24 @@
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:dungeons/silver_mine/v/t1_1_1_v1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "noctis:dungeons/silver_mine/v/t1_1_1_v2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
     }
   ]
 }

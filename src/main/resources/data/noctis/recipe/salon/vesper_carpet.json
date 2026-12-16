@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "A": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "noctis:vesper_carpet",
+    "count": 6
+  }
+}

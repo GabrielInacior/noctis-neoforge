@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PDP"
+  ],
+  "key": {
+    "P": "noctis:dunecypress_planks",
+    "G": "minecraft:iron_bars",
+    "D": "minecraft:oak_door"
+  },
+  "result": {
+    "id": "noctis:penitent_confessional",
+    "count": 1
+  }
+}

@@ -36,14 +36,14 @@ final class Eggs {
       var k = Fiends.KINDS[i];
       ALL.add(new Egg(k.id() + "_spawn_egg", Fiends.HOLDERS.get(i), new CompoundTag(), k.color(), darker(k.color())));
     }
-    String[] bossIds = {"hollow_seraph", "countess_maren", "hrodulf", "grandmaster_aldric", "gorged_one", "fenrath", "kael", "vharn", "nyx"};
+    String[] bossIds = {"hollow_seraph", "countess_maren", "hrodulf", "grandmaster_aldric", "gorged_one", "fenrath", "kael", "vharn", "nyx", "jarl_bjarnulf"};
     for (int i = 0; i < Dread.KINDS.length; i++) {
       var tag = new CompoundTag();
       tag.putInt("DreadKind", i);
       String id = i < bossIds.length ? bossIds[i] : "boss_" + i;
       ALL.add(new Egg(id + "_spawn_egg", Dread.BOSS, tag, Dread.KINDS[i].hue(), 0x1a0f1c));
     }
-    int[] factionHue = {0xb0102a, 0x7fd4ff, 0xffd84a, 0x8a2050, 0xcfd6e8, 0xff7a2a, 0x8a8a8a, 0xe0b050};
+    int[] factionHue = {0xb0102a, 0x7fd4ff, 0xffd84a, 0x8a2050, 0xcfd6e8, 0xff7a2a, 0x8a8a8a, 0xe0b050, 0x2f6bb8};
     for (int f = 0; f < Denizens.FACTIONS.length; f++) {
       var tag = new CompoundTag();
       tag.putInt("Faction", f);
@@ -55,7 +55,7 @@ final class Eggs {
     bus.addListener(Eggs::components);
     var tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "noctis");
     tabs.register("creatures", () -> CreativeModeTab.builder()
-        .title(Component.literal("Noctis • Creatures"))
+        .title(T.tr("Noctis • Creatures"))
         .icon(() -> ITEMS_OUT.getFirst().get().getDefaultInstance())
         .displayItems((params, out) -> ITEMS_OUT.forEach(h -> out.accept(h.get())))
         .build());

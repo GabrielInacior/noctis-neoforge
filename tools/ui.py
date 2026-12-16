@@ -1517,8 +1517,11 @@ def web_mock(pact, w=760, h=560, taken=None, zoom=1.0, icons=None, frames=None, 
 
 # ------------------------------------------------------------------------------------------ arts
 
-LINE_KEYS = ['vesper', 'strigoi', 'lilin', 'draugr', 'frost', 'moonhowl', 'bloodmaw', 'thornhide',
-             'dawn', 'gunwarden', 'arcanum', 'nightblade']
+LINE_KEYS = list(LINES)   # Bloodline.LINES order: palette.LINES is the single source (bjorn, index 12, is the 5th werewolf line)
+# pact of every line (1 vampire, 2 werewolf, 3 hunter), the same table as Bloodline.BY_PACT; never line // 4
+LINE_PACT = {k: (1 if i < 4 else 2 if i < 8 else 3) for i, k in enumerate(LINE_KEYS[:12])}
+LINE_PACT.update({k: 2 for k in LINE_KEYS[12:13]})
+assert LINE_KEYS[12] == 'bjorn'
 PACT_HUE = {1: '#ff6578', 2: '#72dafa', 3: '#ffbe5b'}
 KIND_HUE = {'ATTACK': '#e0354f', 'FORM': '#a76bff', 'BUFF': '#58e0a0', 'CONTROL': '#5fc6ff',
             'SUMMON': '#ffb35a', 'TRAP': '#d9a441'}
@@ -1532,16 +1535,16 @@ def parse_arts():
         arts.append(dict(pact=int(m.group(1)), id=m.group(2), name=m.group(3), kind=m.group(4), line=-1, shape=None))
     spell = (JAVA / 'Spellcraft.java').read_text(encoding='utf8')
     line = None
-    for m in re.finditer(r'L = (\d+);|int L = (\d+)|^\s*s\(L, "(\w+)", "([^"]+)", "([^"]+)", Shape\.(\w+), ([\d.]+)f?,', spell, re.M):
+    for m in re.finditer(r'L = (\d+);|int L = (\d+)|^\s*s\(L, "(\w+)", "([^"]+)", (?:T\.n\()?"([^"]+)"\)?, Shape\.(\w+), ([\d.]+)f?,', spell, re.M):
         if m.group(1) or m.group(2):
             line = int(m.group(1) or m.group(2))
             continue
         shape, dmg = m.group(6), float(m.group(7))
         kind = {'SUMMON': 'SUMMON', 'TRAP': 'TRAP', 'ZONE': 'TRAP', 'FORM': 'FORM', 'SELF': 'BUFF'}.get(
             shape, ('ATTACK' if dmg > 0 else 'CONTROL') if shape == 'TARGET' else 'ATTACK')
-        arts.append(dict(pact=line // 4 + 1, id=m.group(3), name=m.group(4), kind=kind, line=line, shape=shape,
+        arts.append(dict(pact=LINE_PACT[LINE_KEYS[line]], id=m.group(3), name=m.group(4), kind=kind, line=line, shape=shape,
                          archetype=m.group(5)))
-    assert len(arts) == 180, len(arts)
+    assert len(arts) == 36 + 12 * len(LINE_KEYS), len(arts)
     assert sum(1 for a in arts if a['line'] < 0) == 36
     return arts
 
@@ -4073,6 +4076,233 @@ def _(g, P):
     _set(g, 8.5, 6.5, 'arcane', 5, 'e')
 
 
+# ----- bjornheim hold: the shieldbearers, skalds and runecasters of the fifth werewolf line
+# materials: L_bjorn woad blue, A_bjorn bronze-amber, bear (honey-brown pelt), oak, pine, rune (woad light)
+R['bear'] = ['#1c110b', '#38221a', '#5c3a28', '#85563a', '#b07a50', '#d9a678']
+R['oak'] = ['#1a0f08', '#33200f', '#523417', '#734b22', '#966a32', '#bf9552']
+R['pine'] = ['#07140f', '#0f2a1f', '#1a4730', '#2a6a44', '#4c9462', '#8cc79a']
+R['rune'] = ['#0a1f3a', '#164a8a', '#2f8ae0', '#6ac8ff', '#b4ecff', '#ffffff']
+
+
+@art('cleaving_stroke')
+def _(g, P):
+    # a bearded axe at the end of a sweeping blow; the arc is the cut left in the air
+    line(g, 2, 14, 9, 7, 'oak', None, 'haft')
+    line(g, 3, 14, 10, 7, 'oak', None, 'haft')
+    poly(g, [(8, 4.5), (11, 1.5), (14.5, 2.5), (15, 6.5), (13, 10.5), (11.5, 8.5), (9.5, 8.5)], 'steel', None, 'head')
+    line(g, 12, 2.5, 14, 4, 'steel', 5, 'edge')
+    line(g, 14, 5, 13, 9, 'steel', 5, 'edge')
+    ringp(g, 6, 8, 6.6, 7.6, 'rune', 4, 'arc', 300, 360)
+    ringp(g, 6, 8, 6.6, 7.6, 'rune', 3, 'arc2', 0, 70)
+    for x, y in ((1, 3), (3, 1)):
+        _set(g, x, y, 'rune', 5, 'sp%d' % x)
+
+
+@art('shield_wall')
+def _(g, P):
+    # a round shield with its boss, flanked by the edges of the shields beside it
+    for sx in (-1, 1):
+        disc(g, 7.5 + sx * 6.2, 8.5, 4.6, 'oak', None, 'side%d' % sx)
+    disc(g, 7.5, 8, 6.4, 'bark', 2, 'rim')
+    for y in range(16):
+        for x in range(16):
+            if math.hypot(x - 7, y - 7.5) <= 5.4:
+                _set(g, x, y, 'L_bjorn', 3 if x < 8 else 2, 'face')
+    line(g, 7.5, 3, 7.5, 13, 'A_bjorn', 3, 'cross')
+    line(g, 2.5, 8, 12.5, 8, 'A_bjorn', 3, 'cross')
+    disc(g, 7.5, 8, 2.0, 'A_bjorn', None, 'boss')
+    _set(g, 6.5, 7, 'A_bjorn', 5, 'bosshi')
+
+
+@art('thrown_axe')
+def _(g, P):
+    # a throwing axe spinning toward the right, three speed streaks behind it
+    for y, x0, x1, t in ((4, 0, 3, 2), (8, 0, 5, 3), (12, 1, 4, 2)):
+        line(g, x0, y, x1, y, 'rune', t, 'speed%d' % y)
+    line(g, 4, 11, 10, 5, 'oak', None, 'haft')
+    line(g, 5, 11, 11, 5, 'oak', None, 'haft')
+    poly(g, [(9, 2), (13, 1), (15.5, 3.5), (14, 8.5), (11, 9), (11, 5)], 'steel', None, 'head')
+    line(g, 13, 2, 15, 4, 'steel', 5, 'edge')
+    line(g, 15, 5, 13, 8, 'steel', 5, 'edge')
+    _set(g, 4, 12, 'A_bjorn', 4, 'pom')
+
+
+@art('war_horn')
+def _(g, P):
+    # a curved war horn, bronze-banded, its bell on the right throwing sound waves
+    n = 60
+    for i in range(n + 1):
+        t = i / n
+        a = math.radians(165 - 150 * t)
+        cx, cy = 8 + 6.4 * math.cos(a), 5.2 + 6.4 * math.sin(a)
+        w = .6 + 3.2 * t ** 1.6
+        for y in range(16):
+            for x in range(16):
+                if math.hypot(x + .5 - cx - .5, y + .5 - cy - .5) <= w / 2 + .35:
+                    band = (.36 < t < .43) or (.68 < t < .75)
+                    _set(g, x, y, 'A_bjorn' if band or t < .06 else 'bone', 3 if band else None, 'bandh' if band or t < .06 else 'horn')
+    for r in (2.8, 4.6):
+        ringp(g, 12.5, 3.5, r - .6, r + .2, 'rune', 4 if r < 3 else 3, 'wave%d' % r, 285, 350)
+
+
+@art('ward_rune')
+def _(g, P):
+    # a carved standing stone with a glowing rune, a ring of light around it
+    ringp(g, 7.5, 7.5, 6.0, 7.4, 'rune', 3, 'ring')
+    for a in range(0, 360, 45):
+        _set(g, 7.5 + math.cos(math.radians(a)) * 6.7, 7.5 + math.sin(math.radians(a)) * 6.7, 'rune', 5, 'rk%d' % a)
+    disc(g, 7.5, 7.5, 5.0, 'iron', None, 'slab')
+    disc(g, 7.5, 7.5, 3.9, 'iron', 2, 'slabin')
+    line(g, 7.5, 4, 7.5, 11, 'rune', 4, 'stave')
+    line(g, 7.5, 7, 5, 4.5, 'rune', 4, 'armL')
+    line(g, 7.5, 7, 10, 4.5, 'rune', 4, 'armR')
+    for x, y in ((7, 4), (7, 5), (7, 6)):
+        _set(g, x, y, 'rune', 5, 'hot%d' % y)
+
+
+@art('thunder_strike')
+def _(g, P):
+    # a woad storm cloud, the bolt that leaves it and the sparks where it lands
+    for cx, cy, r in ((3.5, 4.8, 2.6), (7.5, 3.4, 3.4), (11.8, 4.6, 2.8)):
+        disc(g, cx, cy, r, 'L_bjorn', 3, 'cloud')
+    for x in range(1, 15):
+        for y in range(5, 7):
+            _set(g, x, y, 'L_bjorn', 3, 'cloud')
+    for x in range(1, 15):
+        _set(g, x, 6, 'L_bjorn', 2, 'cloudlow')
+    for x, y in ((6, 1), (7, 1), (8, 1), (4, 3), (3, 3), (11, 3), (12, 3), (9, 2), (2, 4), (13, 4)):
+        _set(g, x, y, 'L_bjorn', 4, 'cloudhi')
+    poly(g, [(10.5, 6.8), (4, 11.5), (7.2, 11.5), (4.5, 15.8), (12.5, 9), (9, 9), (12, 6.8)], 'gold', None, 'bolt')
+    for p in ((10, 7), (9, 8), (6, 11), (5, 13)):
+        _set(g, p[0], p[1], 'gold', 5, 'bh%d' % p[0])
+    for x, y in ((1, 13), (14, 14), (1, 10), (14, 11)):
+        _set(g, x, y, 'gold', 4, 'sp%d' % x)
+
+
+@art('bear_charge')
+def _(g, P):
+    # a bear's head at a full run, mouth open, the wind streaming behind it
+    for y, x0, x1, t in ((4, 0, 4, 2), (8, 0, 3, 3), (12, 0, 4, 2)):
+        line(g, x0, y, x1, y, 'rune', t, 'streak%d' % y)
+    grid(g, """
+................
+.......BB.......
+......BLBB......
+.....BBBBBBBB...
+....BBBBBBBBBB..
+....BBBBBBBBBBB.
+...BBBBBBeBBMMM.
+...BBBBBBBBMMMMN
+....BBBBBBBMMMMN
+....BBBBBBBWDWWD
+.....BBBBBBWDWD.
+......BBBBBBBB..
+.......BBBBBB...
+""", {'B': 'bear', 'L': 'leather', 'M': 'oak', 'N': ('dark', 1), 'D': ('dark', 1), 'W': ('bone', 5), 'e': ('rune', 5)})
+
+
+@art('honeyed_mead')
+def _(g, P):
+    # a bronze-banded tankard of golden mead, the foam running over its rim
+    poly(g, [(3, 5), (11, 5), (10.5, 14.5), (3.5, 14.5)], 'oak', None, 'mug')
+    line(g, 3.5, 7, 10.5, 7, 'A_bjorn', 4, 'band')
+    line(g, 3.5, 12, 10.5, 12, 'A_bjorn', 3, 'band2')
+    ringp(g, 12, 9.5, 1.8, 3.2, 'A_bjorn', None, 'handle', 270, 90)
+    for x, y, r in ((4, 4, 1.4), (7, 3, 1.8), (10, 4, 1.4)):
+        disc(g, x, y, r, 'bone', 5, 'foam')
+    for y in (5, 6):
+        for x in (4, 5, 6, 7):
+            _set(g, x, y, 'gold', 4 - (y - 5), 'mead')
+    line(g, 11, 5, 11, 7, 'gold', 4, 'drip')
+
+
+@art('pine_bear')
+def _(g, P):
+    # a bear of the pines, walking in front of a spruce
+    poly(g, [(5, 0.5), (8.5, 4.5), (7, 4.5), (10.5, 8.5), (8.5, 8.5), (11.5, 12), (-1, 12), (2.5, 8.5), (.5, 8.5), (3, 4.5), (1.5, 4.5)], 'pine', None, 'spruce')
+    grid(g, """
+................
+................
+................
+................
+................
+................
+..........BB....
+.....BBBB.BBBB..
+...BBBBBBBBBBBB.
+..BBBBBBBBBBBBMM
+..BBBBBBBBBBBMMN
+..BBBBBBBBBBBBM.
+..BBBBBBBBBBBB..
+..BBBBBBBBBBBB..
+..BBB.BBB..BBB.B
+..BBB.BBB..BBB.B
+""", {'B': 'bear', 'M': 'oak', 'N': ('dark', 1)}, 0, 0)
+    _set(g, 12, 9, 'dark', 1, 'eye')
+    for x in (4, 7, 11):
+        _set(g, x, 8, 'bear', 5, 'furhi%d' % x)
+
+
+@art('fenrirs_chain')
+def _(g, P):
+    # a ring of heavy chain closed around a glowing rune
+    n = 10
+    for k in range(n):
+        a = math.radians(-90 + 360 * k / n)
+        x, y = 7.5 + math.cos(a) * 5.6, 7.5 + math.sin(a) * 5.6
+        if k % 2:
+            disc(g, x, y, 1.4, 'silver', 4, 'lk%d' % k)
+            _set(g, x, y, 'steel', 1, 'hole%d' % k)
+        else:
+            for dx, dy in ((-1, 0), (0, 0), (1, 0), (0, -1), (0, 1)):
+                _set(g, x + dx, y + dy, 'silver', 5 if (dx, dy) in ((0, -1), (-1, 0)) else 3, 'ed%d' % k)
+    disc(g, 7.5, 7.5, 2.8, 'dark', 1, 'seat')
+    line(g, 7.5, 5.2, 7.5, 9.8, 'rune', 5, 'stave')
+    line(g, 7.5, 7, 5.5, 5.4, 'rune', 5, 'armL')
+    line(g, 7.5, 7, 9.5, 5.4, 'rune', 5, 'armR')
+
+
+@art('valkyrie_spear')
+def _(g, P):
+    # a winged spear of light, point up: the wings are the Valkyrie's, the beam is what it pierces
+    wing = [(7.2, 9.6), (3.4, 10), (.4, 7.4), (3, 7.6), (1.2, 4.8), (4.4, 6.2), (3.8, 3.4), (7.2, 6.8)]
+    poly(g, wing, 'white', None, 'wingL')
+    poly(g, [(15 - x, y) for x, y in wing], 'white', None, 'wingR')
+    for x in (7, 8):
+        line(g, x, 5, x, 15, 'oak', None, 'shaft')
+    poly(g, [(7.5, 0), (10, 3.4), (8.9, 6), (6.1, 6), (5, 3.4)], 'rune', None, 'head')
+    _set(g, 7, 2, 'white', 5, 'hi'); _set(g, 7, 3, 'white', 4, 'hi')
+    for x, y in ((7, 15), (8, 15)):
+        _set(g, x, y, 'A_bjorn', 4, 'cap')
+
+
+@art('great_bear')
+def _(g, P):
+    # the colossal bear: pelt, rounded ears, a bronze brow-band, a woad rune on the brow and eyes that burn
+    for cx in (3, 12):
+        disc(g, cx, 3.3, 2.5, 'bear', None, 'ear%d' % cx)
+        disc(g, cx, 3.6, 1.2, 'leather', 3, 'ein%d' % cx)
+    disc(g, 7.5, 8.4, 6.6, 'bear', None, 'head')
+    for x in range(3, 13):
+        _set(g, x, 5, 'A_bjorn', 4 if x < 8 else 3, 'brow')
+    for y in (2, 3, 4):
+        _set(g, 7, y, 'rune', 5 if y == 3 else 4, 'rune%d' % y)
+        _set(g, 8, y, 'rune', 3, 'runeb%d' % y)
+    _set(g, 6, 3, 'rune', 4, 'runel'); _set(g, 9, 3, 'rune', 3, 'runer')
+    for cx in (4.5, 10.5):
+        _set(g, cx, 7, 'rune', 5, 'eye%d' % cx)
+        _set(g, cx + (1 if cx < 8 else -1), 7, 'rune', 3, 'eyeb%d' % cx)
+        _set(g, cx, 6, 'dark', 1, 'lid%d' % cx)
+    for y in range(9, 15):
+        for x in range(4, 12):
+            if ((x - 7.5) / 3.6) ** 2 + ((y - 11.6) / 2.9) ** 2 <= 1:
+                _set(g, x, y, 'bone', None, 'muzzle')
+    for x, y in ((7, 10), (8, 10), (7, 11), (8, 11)):
+        _set(g, x, y, 'dark', 1, 'nose')
+    _set(g, 7, 12, 'dark', 1, 'mouth'); _set(g, 8, 12, 'dark', 1, 'mouth')
+    _set(g, 5, 13, 'dark', 2, 'mouth2'); _set(g, 10, 13, 'dark', 2, 'mouth2')
+
+
 def art_icon(a):
     hue = PACT_HUE[a['pact']] if a['line'] < 0 else LINES[LINE_KEYS[a['line']]]['dominant']
     im = plate(hue, a['kind'])
@@ -4475,7 +4705,7 @@ def gallery_icons(font, path):
     entries += [(n.replace('_', ' ').title(), icons.crop((i * 16, 32, i * 16 + 16, 48))) for i, n in enumerate(STATS)]
     entries += [head('keystones and the Origin')]
     entries += [(n, icons.crop((i * 16, 16, i * 16 + 16, 32))) for i, n in enumerate(KEYSTONES + ['Origin'])]
-    groups = [(-1, 1), (-1, 2), (-1, 3)] + [(l, None) for l in range(12)]
+    groups = [(-1, 1), (-1, 2), (-1, 3)] + [(l, None) for l in range(len(LINE_KEYS))]
     for line, pact in groups:
         sel = [a for a in arts if a['line'] == line and (pact is None or a['pact'] == pact)]
         label = {1: 'vampire pact arts', 2: 'werewolf pact arts', 3: 'hunter pact arts'}[pact] if line < 0 else LINES[LINE_KEYS[line]]['name']

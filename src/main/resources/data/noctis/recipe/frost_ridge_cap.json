@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:frost_shingle_slab",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:frost_ridge_cap",
+    "count": 2
+  }
+}

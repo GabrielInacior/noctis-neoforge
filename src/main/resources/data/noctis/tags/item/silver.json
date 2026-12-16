@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:silver_ingot",
+    "noctis:silver_nugget",
+    "noctis:silver_shot",
+    "noctis:silver_brand"
+  ]
+}

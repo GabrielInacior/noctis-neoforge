@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "BBB",
+    "SCS",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:bone_block",
+    "S": "minecraft:skeleton_skull",
+    "C": "minecraft:candle"
+  },
+  "result": {
+    "id": "noctis:pale_ossuary_shelf",
+    "count": 1
+  }
+}

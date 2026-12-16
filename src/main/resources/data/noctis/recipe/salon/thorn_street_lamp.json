@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "L",
+    "I",
+    "I"
+  ],
+  "key": {
+    "L": "noctis:lilin_lantern",
+    "I": "noctis:vermilion_ingot"
+  },
+  "result": {
+    "id": "noctis:thorn_street_lamp",
+    "count": 2
+  }
+}

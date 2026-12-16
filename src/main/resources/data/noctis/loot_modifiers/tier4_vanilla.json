@@ -1,0 +1,39 @@
+{
+  "type": "neoforge:add_table",
+  "table": "noctis:injects/tier4_vanilla",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/thorn_court"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/ivory_keep"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/cinder_palace"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/ashen_warren"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/penitent_monastery"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/sunken_cathedral"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/seraph_gate"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:draugr_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:draugr_weathervane",
+    "count": 1
+  }
+}

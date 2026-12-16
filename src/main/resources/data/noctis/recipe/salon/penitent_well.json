@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "P P",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:cobblestone",
+    "P": "noctis:dunecypress_planks",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "noctis:penitent_well",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/street_prisoner_cage"
+    },
+    "facing=east": {
+      "model": "noctis:block/street_prisoner_cage",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/street_prisoner_cage",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/street_prisoner_cage",
+      "y": 270
+    }
+  }
+}

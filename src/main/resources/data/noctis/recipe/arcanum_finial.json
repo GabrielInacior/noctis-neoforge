@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:arcanum_shingle",
+    "minecraft:iron_nugget",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:arcanum_finial",
+    "count": 1
+  }
+}

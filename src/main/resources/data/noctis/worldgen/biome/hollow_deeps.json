@@ -1,7 +1,7 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
-      "loop": "noctis:ambient.caverns",
+      "loop": "noctis:region.hollow_deeps",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -31,8 +31,8 @@
       }
     ],
     "minecraft:visual/fog_color": "#525991",
-    "minecraft:visual/sky_color": "#242743",
-    "minecraft:visual/water_fog_color": "#373d6b"
+    "minecraft:visual/sky_color": "#67111a",
+    "minecraft:visual/water_fog_color": "#390e1c"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -45,12 +45,13 @@
   "effects": {
     "foliage_color": "#899cd9",
     "grass_color": "#6f81c8",
-    "water_color": "#5860ad"
+    "water_color": "#731b37"
   },
   "features": [
     [],
     [
-      "noctis:gehena/deep_lava_lake"
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/deep_blood_lake_hollow_deeps"
     ],
     [
       "noctis:gehena/hollow_geode"

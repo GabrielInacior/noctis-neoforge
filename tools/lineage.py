@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atelier import RAMPS, RES, TEX, draw, mix, ramp, rgb, ring, save
+from bjorn_decor import BRONZE, DARK_OAK, FIRE, KNOT7, OAK, WOAD     # the clan's shared materials (hall kit)
 
 A = RES / 'assets/noctis'
 D = RES / 'data/noctis'
@@ -44,16 +45,21 @@ def lines():
     reagents = re.search(r'REAGENT = \{(.*?)\};', src, re.S).group(1)
     for l, r in zip(out, re.findall(r'"([\w:]+)"', reagents)):
         l['reagent'] = r
-    assert len(out) == 12, len(out)
+    assert len(out) == len(PACT_LINES_ORDER), len(out)
     return out
 
 
+# Werewolves are lines 4-7 and 12 (Bloodline.BY_PACT); the other pacts own four lines each.
+PACT_LINES_ORDER = ['vesper', 'strigoi', 'lilin', 'draugr', 'frost', 'moonhowl', 'bloodmaw', 'thornhide', 'dawn',
+                    'gunwarden', 'arcanum', 'nightblade', 'bjorn']
+PACT_OF = {l: (1 if l == 'bjorn' else i // 4) for i, l in enumerate(PACT_LINES_ORDER)}   # 0 vampire, 1 werewolf, 2 hunter
 LINES = lines()
 OATH_NAMES = {
     'vesper': 'Oath of House Vesper', 'strigoi': 'Oath of the Strigoi Brood', 'lilin': 'Oath of the Lilin Coven',
     'draugr': 'Oath of the Draugr Host', 'frost': 'Oath of Frostfang', 'moonhowl': 'Oath of the Moonhowl Pack',
     'bloodmaw': 'Oath of the Bloodmaw', 'thornhide': 'Oath of the Thornhide Circle', 'dawn': 'Oath of the Dawn Order',
     'gunwarden': 'Oath of the Gunwardens', 'arcanum': 'Oath of the Arcanum', 'nightblade': 'Oath of the Nightblades',
+    'bjorn': 'Oath of Bjornheim Hold',
 }
 MINERAL = ['noctis:bloodstone', 'noctis:moonsteel', 'noctis:sunstone']
 TROPHY = ['noctis:vesper_heart', 'noctis:fang_crown', 'noctis:dawn_sigil']
@@ -301,9 +307,73 @@ def twin_kukris():
     return c.render('steel', 'sable', 'brass', 'pewter')
 
 
-WEAPONS = dict(carrion_sickle=carrion_sickle, hemomancer_staff=hemomancer_staff, grave_greatsword=grave_greatsword,
+WEAPONS = dict(skullsplitter=lambda: greataxe(5), carrion_sickle=carrion_sickle, hemomancer_staff=hemomancer_staff, grave_greatsword=grave_greatsword,
                moonhowl_glaive=moonhowl_glaive, ripper_cleaver=ripper_cleaver, thornroot_staff=thornroot_staff,
                silver_flintlock=silver_flintlock, sigil_tome=sigil_tome, twin_kukris=twin_kukris)
+
+
+# ------------------------------------------------------------------ Bjornheim greataxes
+# Drawn on the diagonal of vanilla's axe icons inside their footprint (x 2-14, y 1-14 with the outline): a
+# long haft from the bottom-left corner, a bearded head on its upper end whose edge faces down-right, a
+# bronze spike over the head, a woad-blue tassel under it. The head is drawn in (a, b) space, a = x + y
+# across the haft and b = x - y along it, so its horn and beard stay square to the haft.
+def _ab(poly, dy=-1):
+    return [((a + b) / 2, (a - b) / 2 + dy) for a, b in poly]
+
+
+#          poll end        neck           horn            edge top        edge middle    edge foot       beard tip       beard hook     neck foot      poll foot
+AXE_HEADS = {
+    0: [(13.0, 5.2), (15.4, 6.6), (18.4, 7.6), (20.4, 6.2), (21.0, 3.8), (20.0, 0.8), (18.4, -0.8), (16.6, 0.6), (14.6, 1.6), (13.0, 2.6)],
+    1: [(12.0, 6.0), (15.0, 7.5), (18.5, 9.0), (21.0, 7.0), (22.0, 4.0), (21.2, 0.5), (19.0, -2.5), (17.5, -0.5), (15.0, 1.5), (12.0, 2.0)],
+    2: [(12.0, 6.0), (15.0, 7.5), (18.5, 9.0), (21.0, 7.0), (22.0, 4.0), (21.4, 0.0), (19.8, -3.6), (17.8, -1.0), (15.0, 1.5), (12.0, 2.0)],
+    3: [(11.4, 6.6), (14.6, 8.0), (18.4, 9.8), (21.0, 7.2), (22.0, 4.0), (21.4, 0.0), (19.8, -3.6), (17.6, -0.8), (15.0, 1.5), (12.0, 2.0)],
+    4: [(11.6, 6.6), (14.6, 8.2), (18.4, 9.8), (21.0, 7.4), (22.3, 4.0), (21.6, -0.2), (20.2, -4.2), (17.8, -1.0), (15.0, 1.2), (11.6, 1.6)],
+    5: [(11.0, 6.6), (14.6, 8.0), (18.4, 9.8), (21.2, 7.6), (22.4, 4.2), (21.6, 0.2), (19.4, -3.4), (17.2, -0.8), (14.8, 1.0), (11.4, 1.0)],   # Skullsplitter
+}
+# the heads above are drawn large; pull them in toward the neck so the haft stays the longest part of the icon, as in vanilla's axes
+AXE_HEADS_BIG = AXE_HEADS      # tools/held.py stands these full-size heads up for the 3D model
+AXE_HEADS = {t: [(11.0 + (a - 11.0) * .8, 3.0 + (b - 3.0) * .85) for a, b in p] for t, p in AXE_HEADS.items()}
+#             head steel  trim
+AXE_TIERS = [('pewter', 'iron'), ('iron', 'brass'), ('silver', 'gold'), ('blackiron', 'gold'), ('snow', 'gold'), ('charcoal', 'bone')]
+ALGIZ = [(10, 5), (10, 6), (10, 7), (9, 4), (11, 4)]           # the Algiz rune: a stem with two raised arms
+
+
+def tone(ramp, lv):
+    return rgb(ramp[lv])
+
+
+def greataxe(tier):
+    """tier 0-4: Initiate to Eternal; 5: Skullsplitter (blackened steel, a skull in the head, a glowing split)."""
+    head, trim = AXE_TIERS[tier]
+    c = Canvas()
+    c.line(3.2, 13.2, 11.5, 4.0, 1, 1.0)
+    c.poly(_ab(AXE_HEADS[tier]), 0)
+    c.pixels([(12, 3), (13, 2)] if tier else [(12, 3)], 2)   # spike
+    c.pixels([(3, 13)], 2)                                  # pommel cap
+    c.pixels([(7, 9), (6, 10)], 2)                          # socket collar under the head
+    if tier >= 1:
+        c.pixels([(4, 12)], 2)                              # a bronze ring at the grip's foot
+    c.pixels([(7, 10), (7, 11)], 3)                         # woad tassel, hanging from the collar
+    if tier >= 2:                                           # a bronze rim along the edge of the bit
+        for y in range(16):
+            for x in range(15):
+                if c.m[y][x] == 0 and c.m[y][x + 1] is None and x >= 11 and y >= 3:
+                    c.fix(x, y, 2, 4 if y < 6 else 3)
+    im = c.render(head, OAK, trim, WOAD)
+    if tier in (2, 3, 4):
+        ramp = FIRE if tier == 4 else WOAD
+        for (x, y), lv in zip(ALGIZ, (4, 5, 4, 4, 4) if tier > 2 else (3, 3, 3, 3, 3)):
+            im.putpixel((x, y), tone(ramp, lv))
+    if tier == 5:
+        bone = RAMPS['bone']
+        skull = ['.bbb.', 'bbbbb', 'b0b0b', 'bbbbb', '.b.b.']
+        for j, r in enumerate(skull):
+            for i, k in enumerate(r):
+                if k != '.':
+                    im.putpixel((8 + i, 4 + j), tone(bone, 0 if k == '0' else 4 if (i + j) < 4 else 3))
+        for (x, y), lv in zip([(10, 3), (10, 4), (10, 5), (10, 6), (10, 7), (11, 8)], (4, 5, 5, 5, 4, 4)):
+            im.putpixel((x, y), tone(WOAD, lv))
+    return im
 
 
 # ------------------------------------------------------------------ other items
@@ -369,7 +439,47 @@ MISC = dict(silver_shot=silver_shot, blunderbuss=blunderbuss, cinder_heart=cinde
 
 
 # ------------------------------------------------------------------ oaths
-from decor import EMBLEM, shades, PALETTE, hexmix
+from palette import LINES as PALETTE
+
+
+def hexmix(a, b, t):
+    p, q = rgb(a), rgb(b)
+    return '#%02x%02x%02x' % tuple(round(p[i] + (q[i] - p[i]) * t) for i in range(3))
+
+
+def shades(c, at=3):
+    """Six-step ramp around one colour (placed at level at): darker steps cool toward violet-black,
+    lighter steps warm toward cream, like the vanilla hue-shifted ramps (same as tools/decor.py)."""
+    out = []
+    for lv in range(6):
+        d = lv - at
+        if d < 0:
+            out.append(hexmix(c, '#0a0610', min(.92, -d * .28)))
+        elif d > 0:
+            out.append(hexmix(c, '#fff6e6', min(.85, d * .3)))
+        else:
+            out.append(c)
+    return out
+
+
+def _emblems():
+    """The 7x7 emblems of tools/decor.py, read from its source so this generator does not import (and
+    depend on the state of) the whole decor module. Bjornheim falls back to a rune knot drawn here."""
+    import ast
+    tree = ast.parse((Path(__file__).resolve().parent / 'decor.py').read_text(encoding='utf8'))
+    out = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, 'id', '') == 'EMBLEM' for t in node.targets):
+            for k, v in zip(node.value.keys, node.value.values):
+                try:
+                    out[ast.literal_eval(k)] = ast.literal_eval(v)
+                except ValueError:      # an entry built by code (not a literal): skip it
+                    pass
+    out.setdefault('bjorn', list(KNOT7))        # the rune knot of the Bjornheim kit (tools/bjorn_decor.py)
+    return out
+
+
+EMBLEM = _emblems()
 
 
 def stamp(im, emblem, x0, y0, light, dark=None):
@@ -382,7 +492,7 @@ def stamp(im, emblem, x0, y0, light, dark=None):
 def oath(line):
     pal = PALETTE[line]
     dom, acc = shades(pal['dominant']), shades(pal['accent'])
-    pact = [l['id'] for l in LINES].index(line) // 4
+    pact = PACT_OF[line]
     c = Canvas()
     if pact == 0:     # vampire: a sealed parchment scroll, rolled at both ends
         c.poly([(3, 3), (12, 3), (12, 12), (3, 12)], 0)
@@ -400,6 +510,12 @@ def oath(line):
         stamp(im, glyph, 10, 10, acc[4])
         for x, y in [(1, 2), (13, 2), (1, 12), (13, 12)]:
             im.putpixel((x, y), rgb(RAMPS['sable'][3]))
+    elif line == 'bjorn':   # a round oak token under a bronze rim on a rawhide cord, the rune knot in woad
+        c.disc(8.5, 9.5, 6.3, 1)
+        c.disc(8.5, 9.5, 4.9, 0)
+        c.arc(8.5, 3.5, 1.4, 2.6, -20, 200, 3)
+        im = c.render(['#0e0704', '#170d07', '#1d1009', '#2a190e', '#3d2813', '#523620'], BRONZE, dom, 'leather')
+        stamp(im, EMBLEM[line], 5, 6, WOAD[5], WOAD[4])
     elif pact == 1:   # werewolf: a bone token on a rawhide cord, painted with the pack sign
         c.disc(8, 9.5, 6.2, 0)
         c.arc(8, 3.5, 1.4, 2.6, -20, 200, 3)
@@ -429,6 +545,7 @@ SOCKETS = {
     'silver_flintlock': [(6, 5), (2, 12), (11, 5)],
     'sigil_tome': [(7, 7), (2, 2), (2, 12)],
     'twin_kukris': [(4, 11), (11, 11), (7, 6)],
+    'skullsplitter': [(11, 6), (9, 7), (5, 11)],
 }
 
 
@@ -471,7 +588,7 @@ def write():
     lang = {}
     out = {}
     for k, l in enumerate(LINES):
-        pact = k // 4
+        pact = PACT_OF[l['id']]
         id = 'oath_' + l['id']
         out[id] = oath(l['id'])
         item(id, out[id])
@@ -675,6 +792,55 @@ def scene(line, pal):
             if rng.random() < .5:
                 d.rectangle((x + w // 2, PH - h + 10, x + w // 2 + 2, PH - h + 13), fill=C(hexmix(sil, lit, .55)))
             x += w + 2
+    elif line == 'bjorn':        # a fjord night: aurora, pines and a bear on the left, a longhouse gable on the right
+        for k, (y0, amp, ph) in enumerate([(24, 10, 0.0), (38, 8, 1.3), (52, 6, 2.1)]):    # aurora ribbons in woad blue
+            pts = [(x, y0 + amp * math.sin(x * .035 + ph) + 5 * math.sin(x * .09 + k)) for x in range(0, PW + 1, 3)]
+            for dy, t in ((0, .26), (2, .18), (4, .1)):
+                d.line([(x, y + dy) for x, y in pts], fill=C(hexmix(sky_low, '#7fb4f0', t)), width=3)
+        disc(30, 22, 11, hexmix(moon, '#e8f0ff', .35))
+        disc(30, 22, 17, hexmix(sky_top, '#9cc4f8', .06)) if False else None
+        for r, t in ((24, .05), (19, .09), (15, .14)):                  # moon glow
+            d.ellipse((30 - r, 22 - r, 30 + r, 22 + r), fill=C(hexmix(sky_top, '#9cc4f8', t)))
+        disc(30, 22, 11, hexmix(moon, '#e8f0ff', .35))
+        d.polygon([(0, PH - 44), (26, PH - 66), (50, PH - 50), (80, PH - 72), (112, PH - 48), (140, PH - 62), (PW, PH - 44), (PW, PH), (0, PH)], fill=C(hexmix(sky_low, dom, .5)))
+        wy = PH - 22
+        d.rectangle((0, wy, PW, PH), fill=C(hexmix(sky_low, '#000000', .35)))        # the fjord
+        for k in range(0, PW, 6):
+            d.line([(k + 2, wy + 3 + (k * 7) % 15), (k + 6, wy + 3 + (k * 7) % 15)], fill=C(hexmix(sky_low, moon, .2)))
+        for k in range(6):
+            d.line([(104 - 6 + k % 2, wy + 2 + k * 3), (104 + 6 - k % 2, wy + 2 + k * 3)], fill=C(hexmix(sky_low, moon, .3 - k * .03)))
+        d.polygon([(0, wy), (10, wy - 6), (60, wy - 3), (110, wy - 5), (PW, wy - 8), (PW, wy)], fill=C(sil))     # shore
+        # left: a bear sitting on a rock, its head raised to the moon, lit on the upper edge by it
+        bx, by = 14, wy - 6
+        shape = lambda o, c: (
+            d.polygon([(bx - 12 + o, by + 2 + o), (bx - 8 + o, by - 4 + o), (bx + 10 + o, by - 4 + o), (bx + 14 + o, by + 2 + o)], fill=C(c)),
+            d.ellipse((bx - 10 + o, by - 24 + o, bx + 8 + o, by - 3 + o), fill=C(c)),
+            d.ellipse((bx - 1 + o, by - 34 + o, bx + 13 + o, by - 20 + o), fill=C(c)),
+            d.polygon([(bx + 11 + o, by - 30 + o), (bx + 19 + o, by - 31 + o), (bx + 12 + o, by - 24 + o)], fill=C(c)),
+            d.ellipse((bx + o, by - 38 + o, bx + 5 + o, by - 33 + o), fill=C(c)),
+            d.ellipse((bx + 8 + o, by - 38 + o, bx + 13 + o, by - 33 + o), fill=C(c)))
+        shape(-1, hexmix(sil, '#9cc4f8', .62))
+        shape(-2, hexmix(sil, '#9cc4f8', .38))
+        shape(0, hexmix(sil, dom, .12))
+        d.point((bx + 9, by - 29), fill=C(hexmix(lit, '#fff2c8', .3)))
+        for x, h in ((3, 48), (150, 40), (176, 58)):                    # pines at the edges
+            for k in range(5):
+                tri(x, wy - 6 - (4 - k) * h // 6 + h // 6, 4 + k * 3, h // 4, sil)
+        # right: the longhouse gable with crossed dragon-prow beams, a lit door, a banner on a pole
+        gx = 160
+        d.rectangle((gx - 16, wy - 26, gx + 16, wy - 4), fill=C(sil))
+        d.polygon([(gx - 20, wy - 24), (gx, wy - 54), (gx + 20, wy - 24)], fill=C(sil))
+        for s in (-1, 1):
+            d.line([(gx - s * 3, wy - 50), (gx + s * 17, wy - 62)], fill=C(sil), width=2)                                # crossed prow beams
+            d.polygon([(gx + s * 17, wy - 62), (gx + s * 22, wy - 63), (gx + s * 20, wy - 58), (gx + s * 17, wy - 58)], fill=C(sil))
+            d.point((gx + s * 20, wy - 62), fill=C(hexmix(sil, lit, .9)))
+        d.rectangle((gx - 4, wy - 17, gx + 4, wy - 4), fill=C(hexmix(lit, '#fff2c8', .25)))
+        d.rectangle((gx - 12, wy - 22, gx - 9, wy - 18), fill=C(hexmix(sil, lit, .55)))
+        d.rectangle((gx + 9, wy - 22, gx + 12, wy - 18), fill=C(hexmix(sil, lit, .55)))
+        d.line([(gx - 28, wy - 4), (gx - 28, wy - 40)], fill=C(sil), width=1)
+        d.polygon([(gx - 27, wy - 40), (gx - 17, wy - 37), (gx - 27, wy - 32)], fill=C(hexmix(sil, dom, .7)))
+        d.rectangle((gx - 34, wy - 14, gx - 31, wy - 4), fill=C(sil))                                                   # a runestone
+        d.point((gx - 33, wy - 11), fill=C(hexmix(sil, dom, .9)))
     # keep the skill tree area quiet: pull its colours toward the sky tone
     calm = rgb(hexmix(sky_top, sky_low, .5))
     for y in range(PH):
@@ -703,6 +869,12 @@ def book(line):
     for _ in range(3500):
         x, y = rng.randrange(316), rng.randrange(226)
         d.rectangle((x, y, x + rng.randrange(0, 3), y), fill=C(hexmix(ink, dom, rng.choice((.06, .1, .14)))))
+    if line == 'bjorn':        # carved oak: long grain and plank seams instead of speckle
+        for _ in range(260):
+            x, y = rng.randrange(316), rng.randrange(226)
+            d.line([(x, y), (x + rng.randrange(6, 30), y)], fill=C(hexmix(ink, '#7b4d29', rng.choice((.1, .16, .22)))))
+        for y in (74 + 0, 118, 160, 205):
+            d.line([(0, y), (315, y)], fill=C(hexmix(ink, '#000000', .35)))
     im.paste(scene(line, pal), (PX0, PY0))
     d.rectangle((10, 20, 190, 48), fill=C(ink))
     d.rectangle((10, 191, 193, 211), fill=C(ink))
@@ -724,13 +896,18 @@ def book(line):
     d.line([(11, 27), (304, 27)], fill=C(mut))
     for x in (13, 302, 157):
         diamond(x, 27, 2, gold)
+    if line == 'bjorn':          # a rope-and-knot band under the header
+        for x in range(20, 296, 4):
+            if abs(x - 157) > 6:
+                d.point((x, 26), fill=C(hexmix(gold, ink, .3)))
+                d.point((x + 2, 28), fill=C(hexmix(dom, ink, .2)))
     # header emblem, doubled
     em = EMBLEM[line]
     diamond(28, 17, 10, ink)
     for j, r in enumerate(em):
         for i, k in enumerate(r):
             if k == '#':
-                d.rectangle((21 + i * 2, 10 + j * 2, 22 + i * 2, 11 + j * 2), fill=C(dom if i + j > 4 else lit))
+                d.rectangle((21 + i * 2, 10 + j * 2, 22 + i * 2, 11 + j * 2), fill=C(dom if i + j > 4 else (acc if line == 'bjorn' else lit)))
     # border: nested frames in the bloodline's tones
     for j, c in enumerate([ink, mut, gold, hexmix(ink, dom, .3), ln]):
         d.rectangle((j, j, 315 - j, 225 - j), outline=C(c))
@@ -783,7 +960,7 @@ def gallery(items, books, path):
         x0, y0 = 8 + (i % 6) * (bw + 8), y + (i // 6) * (bh + 22)
         out.alpha_composite(b.resize((bw, bh), Image.LANCZOS), (x0, y0))
         d.text((x0, y0 + bh + 3), 'book_' + n, fill=(230, 222, 205))
-    out = out.crop((0, 0, W, y + 2 * (bh + 22) + 6))
+    out = out.crop((0, 0, W, y + ((len(books) + 5) // 6) * (bh + 22) + 6))
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     out.save(path)
 

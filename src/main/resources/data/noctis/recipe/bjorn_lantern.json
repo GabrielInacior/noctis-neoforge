@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:honeycomb",
+    "noctis:moonsteel"
+  ],
+  "result": {
+    "id": "noctis:bjorn_lantern",
+    "count": 1
+  }
+}

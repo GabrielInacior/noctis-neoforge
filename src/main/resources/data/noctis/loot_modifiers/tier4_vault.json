@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:add_table",
+  "table": "noctis:injects/tier4_vault",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/flesh_labyrinth_vault"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/ivory_colossus_vault"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/glacial_catacombs_vault"
+        }
+      ]
+    }
+  ]
+}

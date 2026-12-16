@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:rimewood_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "noctis:frost_library_wall",
+    "count": 2
+  }
+}

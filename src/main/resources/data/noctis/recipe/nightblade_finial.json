@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:nightblade_shingle",
+    "minecraft:iron_nugget",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:nightblade_finial",
+    "count": 1
+  }
+}

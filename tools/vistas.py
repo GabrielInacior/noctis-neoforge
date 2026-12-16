@@ -8,7 +8,9 @@ schemes={
  'vesper': ('180f21','76233a','c55453','ffb477','361429','1d1021'),
  'strigoi':('0c131b','2e5046','729358','e0ca76','1c3030','111820'),
  'lilin':('110e27','4e2e74','9567ad','f8c7ff','302144','190f2c'),
- 'draugr':('19111c','793331','c65d37','ffbb69','40202a','231421')}
+ 'draugr':('19111c','793331','c65d37','ffbb69','40202a','231421'),
+ # Bjornheim Hold (the fifth werewolf line): a fjord at dusk, turf-roofed longhouses and pines
+ 'bjorn':  ('0e1a3a','2f4f8c','d98a4a','ffb35a','1a2c56','09101f')}
 for index,(name,colors) in enumerate(schemes.items()):
     rng=Random(121+index)
     sky,haze,halo,fire,far,near=['#'+v for v in colors]
@@ -78,6 +80,38 @@ for index,(name,colors) in enumerate(schemes.items()):
             box(j-4,98,11,2,near)
         for _ in range(60):
             box(rng.randrange(174),rng.randrange(100,131),rng.randrange(3,17),1,far)
+    if name=='bjorn':
+        bl=lambda a,b,t:'#%02x%02x%02x'%blend(a,b,t)   # blend that also accepts blended results
+        # snow-tipped peaks behind the fjord
+        for px,py,pw in ((20,62,22),(52,50,26),(92,58,24),(128,46,28),(160,60,20)):
+            d.polygon(((px-pw-6,96),(px,py),(px+pw+6,96)),fill=bl(far,haze,.38))
+            d.polygon(((px-6,py+11),(px,py),(px+6,py+11),(px+3,py+9),(px,py+13),(px-3,py+9)),fill=bl(haze,'#e4ecff',.55))
+        wy=100
+        box(0,wy,174,36,bl(far,sky,.4))
+        for y in range(wy,136):box(0,y,174,1,bl(bl(far,sky,.4),fire,.2*max(0,1-(y-wy)/20)))
+        for _ in range(90):
+            box(rng.randrange(174),rng.randrange(wy+1,134),rng.randrange(3,16),1,bl(far,fire,rng.uniform(.12,.55)))
+        def pine(x,base,hh,c):
+            for t in range(4):
+                top=base-hh+t*(hh//5);half=3+t*(hh//9)
+                d.polygon(((x,top),(x+half,top+hh//3),(x-half,top+hh//3)),fill=c)
+            box(x,base-2,1,3,c)
+        for x in (4,11,19,26,34,43):pine(x,rng.randrange(122,134),rng.randrange(26,46),near)
+        for x in (131,140,148,156,163,170):pine(x,rng.randrange(122,134),rng.randrange(26,46),near)
+        def hall(x,y,w):
+            box(x-w,y,2*w+1,10,near)
+            d.polygon(((x-w-3,y+1),(x-w//2,y-9),(x+w//2,y-9),(x+w+3,y+1)),fill=near)
+            box(x-1,y+3,3,7,bl(near,fire,.9))
+            for u in range(x-w+3,x+w-2,6):box(u,y+3,2,2,bl(near,fire,.75))
+            d.line((x-w//2,y-9,x-w//2-3,y-14),fill=near);d.line((x+w//2,y-9,x+w//2+3,y-14),fill=near)
+        hall(32,114,17)
+        hall(146,116,15)
+        # a longship under a striped sail, dragon prow
+        d.polygon(((70,118),(76,124),(108,124),(114,116),(115,106),(112,105),(111,114),(76,114)),fill=near)
+        box(92,90,2,24,near)
+        d.polygon(((80,92),(105,92),(103,112),(82,112)),fill=bl(far,'#5a8ad0',.65))
+        for u in range(83,103,5):box(u,92,2,20,bl(near,fire,.6))
+        for u in range(76,111,5):box(u,117,3,3,bl(near,fire,.6) if (u//5)%2 else bl(near,halo,.5))
     if name=='draugr':
         for j in range(174):
             y=int(107+10*sin(j*.06))

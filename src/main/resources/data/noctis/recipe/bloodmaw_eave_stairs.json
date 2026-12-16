@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:bloodmaw_shingle_stairs",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_eave_stairs",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "noctis:alchemy",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:antivenom_vial"
+    },
+    "title": {
+      "translate": "advancement.noctis.cure.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.cure.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  }
+}

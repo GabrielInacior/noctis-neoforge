@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:bjorn_inlay",
+    "minecraft:stone_bricks"
+  ],
+  "result": {
+    "id": "noctis:bjorn_plinth",
+    "count": 4
+  }
+}

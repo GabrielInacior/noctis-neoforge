@@ -20,7 +20,7 @@ final class CodexScreen extends Screen {
   static final int VISIBLE = 9;
 
   CodexScreen(int clan) {
-    super(Component.literal(Codex.TITLES[clan]));
+    super(T.tr(Codex.TITLES[clan]));
     this.clan = clan;
     chapters = Codex.chapters(clan);
   }
@@ -63,7 +63,7 @@ final class CodexScreen extends Screen {
     int x = local(mx, left), y = local(my, top);
     g.blit(
         RenderPipelines.GUI_TEXTURED,
-        Identifier.fromNamespaceAndPath("noctis", "textures/gui/codex" + clan + ".png"),
+        Identifier.fromNamespaceAndPath("noctis", "textures/gui/codex" + (clan==0?3:clan) + ".png"),
         0,
         0,
         0,
@@ -74,7 +74,7 @@ final class CodexScreen extends Screen {
         H);
     g.centeredText(
         font,
-        Component.literal(chapter < 0 ? Codex.TITLES[clan] : chapters.get(chapter).title()),
+        Component.literal(TC.s(chapter < 0 ? Codex.TITLES[clan] : chapters.get(chapter).title())),
         76,
         14,
         RED);
@@ -89,7 +89,7 @@ final class CodexScreen extends Screen {
       String icon =
           chapter < 0 ? chapters.get(i).icon() : chapters.get(chapter).entries().get(i).icon();
       String name =
-          chapter < 0 ? chapters.get(i).title() : chapters.get(chapter).entries().get(i).title();
+          TC.s(chapter < 0 ? chapters.get(i).title() : chapters.get(chapter).entries().get(i).title());
       g.pose().pushMatrix();
       g.pose().translate(18, yy - 1);
       g.pose().scale(.75f, .75f);
@@ -108,28 +108,27 @@ final class CodexScreen extends Screen {
     if (chapter >= 0)
       g.text(
           font,
-          "< Contents",
+          TC.s("< Contents"),
           18,
           170,
           x >= 16 && x < 80 && y >= 168 && y < 180 ? RED : FAINT,
           false);
     if (chapter < 0) {
-      g.centeredText(font, Component.literal("Contents"), 216, 40, RED);
+      g.centeredText(font, Component.literal(TC.s("Contents")), 216, 40, RED);
       int yy = 60;
       for (var line :
           font.split(
               Component.literal(
-                  "Choose a chapter. Every recipe, rite and boss in these pages is written from"
-                      + " what the blood remembers."),
+                  TC.s("Start with First Night. Scroll the index for rites, creatures and realms. Right-click to return here.")),
               112)) {
         g.text(font, line, 160, yy, INK, false);
         yy += 10;
       }
     } else {
       var e = chapters.get(chapter).entries().get(entry);
-      g.centeredText(font, Component.literal(e.title()), 216, 14, RED);
+      g.centeredText(font, Component.literal(TC.s(e.title())), 216, 14, RED);
       int yy = 30;
-      var lines = font.split(Component.literal(e.text()), 116);
+      var lines = font.split(Component.literal(TC.s(e.text())), 116);
       int limit = e.recipe().length > 1 ? 11 : 14;
       int start = Math.clamp(offset, 0, Math.max(0, lines.size() - limit));
       for (var line : lines.subList(start, Math.min(start + limit, lines.size()))) {
@@ -175,7 +174,7 @@ final class CodexScreen extends Screen {
               0,
               Math.max(
                   0,
-                  font.split(Component.literal(e.text()), 116).size()
+                  font.split(Component.literal(TC.s(e.text())), 116).size()
                       - (e.recipe().length > 1 ? 11 : 14)));
     } else first -= (int) Math.signum(sy);
     return true;

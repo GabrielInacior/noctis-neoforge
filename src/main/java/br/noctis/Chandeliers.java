@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * collision so the ring never blocks a doorway; the ring is visual only.
  */
 final class Chandeliers {
-  static final String[] LINES = {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "dawn", "gunwarden", "arcanum", "nightblade"};
+  static final String[] LINES = {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "dawn", "gunwarden", "arcanum", "nightblade", "bjorn"};
 
   static void init() {
     for (String line : LINES) {

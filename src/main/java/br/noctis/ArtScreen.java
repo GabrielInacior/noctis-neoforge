@@ -21,7 +21,7 @@ final class ArtScreen extends Screen {
   int hover = -1, hoverSlot = -1, hoverMod = -1, hoverList = -1, hoverNav = -1, focus = -1, scroll, list, maxScroll;
 
   ArtScreen(int pact) {
-    super(Component.literal("Art Library"));
+    super(T.tr("Art Library"));
     this.pact = pact;
     list = lastList >= 0 ? lastList : line() >= 0 ? 1 : 0;
   }
@@ -51,8 +51,14 @@ final class ArtScreen extends Screen {
   }
 
   static String kindName(Arts.Kind k) {
-    String n = k.name().toLowerCase();
-    return Character.toUpperCase(n.charAt(0)) + n.substring(1);
+    return TC.s(switch (k) {
+      case ATTACK -> T.n("Attack");
+      case FORM -> T.n("Form");
+      case BUFF -> T.n("Buff");
+      case CONTROL -> T.n("Control");
+      case SUMMON -> T.n("Summon");
+      case TRAP -> T.n("Trap");
+    });
   }
 
   int line() {
@@ -68,12 +74,23 @@ final class ArtScreen extends Screen {
     var w = WebScreen.web;
     if (w == null) return false;
     int[] slots = Web.arts(pact, line());
-    for (int k = 0; k < 24; k++)
+    for (int k = 0; k < Web.SLOTS; k++)
       if (slots[k] == art) {
         int id = Web.SLOT_NODE[k];
         return id >> 6 < w.bits().length && (w.bits()[id >> 6] & (1L << (id & 63))) != 0;
       }
     return false;
+  }
+
+  /** Mastery experience of an art, from the last sync. */
+  int masteryXp(int art) {
+    return sync == null || art < 0 || art >= sync.mastery().length ? 0 : sync.mastery()[art];
+  }
+
+  /** The form bound to the form slot, or null. */
+  static Arts.Art formArt() {
+    var s = sync;
+    return s == null || s.form() < 0 || s.form() >= Arts.ALL.size() ? null : Arts.ALL.get(s.form());
   }
 
   int mod(int art) {
@@ -85,7 +102,7 @@ final class ArtScreen extends Screen {
       var a = art(i);
       if (a != null && Arts.ALL.indexOf(a) == art) return i;
     }
-    return -1;
+    return sync != null && sync.form() == art ? 5 : -1;
   }
 
   List<Arts.Art> shown() {
@@ -120,7 +137,7 @@ final class ArtScreen extends Screen {
     hover = hoverSlot = hoverMod = hoverList = -1;
     int level = level();
     hoverNav = UiKit.nav(g, font, pact, 2, mx, my, 6, 5);
-    String lv = "Blood Level " + level;
+    String lv = TC.s("Blood Level %s", level);
     g.text(font, lv, width - 8 - font.width(lv), 9, 0xffe3ad66, false);
 
     int split = split(), top = 26, bottom = height - 50;
@@ -139,13 +156,13 @@ final class ArtScreen extends Screen {
     UiKit.panel(g, pact, 2, 4, top, split - 8, bottom - top + 3);
     g.enableScissor(6, top + 3, split - 6, bottom);
     int y0 = top + 6 - scroll;
-    g.text(font, "Pact arts", gx, y0, 0xffac91a2, false);
+    g.text(font, TC.s("Pact arts"), gx, y0, 0xffac91a2, false);
     grid(g, pactArts, gx, y0 + 13, cols, cell, mx, my, top + 3, bottom, level);
     int y1 = y0 + 13 + rowsA * cell + 8;
     if (line() >= 0) {
-      g.text(font, Bloodline.LINES[line()].name() + " arts", gx, y1, 0xff000000 | Bloodline.LINES[line()].hue(), false);
+      g.text(font, TC.s("%s arts", Bloodline.LINES[line()].label()), gx, y1, 0xff000000 | Bloodline.LINES[line()].hue(), false);
       grid(g, ownArts, gx, y1 + 13, cols, cell, mx, my, top + 3, bottom, level);
-    } else g.text(font, "Swear an Oath to learn your bloodline's arts.", gx, y1, 0xff7a6a7a, false);
+    } else g.text(font, TC.s("Swear an Oath to learn your bloodline's arts."), gx, y1, 0xff7a6a7a, false);
     g.disableScissor();
     if (maxScroll > 0) {
       int track = bottom - top - 8, thumb = Math.max(9, track * track / (track + maxScroll)), y = top + 4 + (track - thumb) * scroll / maxScroll;
@@ -158,7 +175,7 @@ final class ArtScreen extends Screen {
     int show = hover >= 0 ? hover : focus;
     if (show < 0) {
       int yy = py + 14;
-      for (var s : font.split(Component.literal("Choose an art to read it. Then click a slot below, or press 1 to 5, to equip it."), pw - 20)) {
+      for (var s : font.split(Component.literal(TC.s("Choose an art to read it. Then click a slot below, or press 1 to 5, to equip it.")), pw - 20)) {
         g.text(font, s, px + 10, yy, 0xffac91a2, false);
         yy += 10;
       }
@@ -170,18 +187,18 @@ final class ArtScreen extends Screen {
       g.pose().scale(2, 2);
       UiKit.art(g, show, 0, 0, kindColor(a.kind()));
       g.pose().popMatrix();
-      fit(g, a.name(), px + 46, py + 10, pw - 54, 0xffffe5b4);
-      fit(g, kindName(a.kind()) + " • " + a.archetype(), px + 46, py + 22, pw - 54, kindColor(a.kind()));
+      fit(g, a.label(), px + 46, py + 10, pw - 54, 0xffffe5b4);
+      fit(g, kindName(a.kind()) + " • " + TC.s(a.archetype()), px + 46, py + 22, pw - 54, kindColor(a.kind()));
       int cy = py + 46, cx = px + 9;
-      for (String chip : new String[] {a.cost() + " energy", a.cooldown() + "s", open ? "Learned" : "Blood Web"}) {
+      for (String chip : new String[] {TC.s("%s energy", a.cost()), a.cooldown() + "s", open ? TC.s("Learned") : TC.s("Blood Web")}) {
         int w = font.width(chip) + 8;
         if (cx + w > px + pw - 6) break;
         g.fill(cx, cy, cx + w, cy + 12, 0xff241a2a);
-        g.text(font, chip, cx + 4, cy + 2, chip.equals("Blood Web") ? 0xffe0354f : 0xffd3c1bf, false);
+        g.text(font, chip, cx + 4, cy + 2, chip.equals(TC.s("Blood Web")) ? 0xffe0354f : 0xffd3c1bf, false);
         cx += w + 3;
       }
       int yy = cy + 18;
-      for (var s : font.split(Component.literal(a.info()), pw - 18)) {
+      for (var s : font.split(Component.literal(a.text()), pw - 18)) {
         if (yy > bottom - 10) break;
         g.text(font, s, px + 9, yy, 0xffd3c1bf, false);
         yy += 10;
@@ -189,47 +206,61 @@ final class ArtScreen extends Screen {
       var spell = a.line() < 0 ? null : Spellcraft.of(a.id());
       if (spell != null && yy < bottom - 30) {
         yy += 4;
-        g.text(font, "Modifier", px + 9, yy, 0xffac91a2, false);
+        g.text(font, TC.s("Modifier"), px + 9, yy, 0xffac91a2, false);
         yy += 12;
         for (int m = 0; m < spell.mods().length && yy + 18 <= bottom; m++) {
           var mod = spell.mods()[m];
           boolean chosen = mod(show) == m, over = show == focus && mx >= px + 6 && mx < px + pw - 6 && my >= yy && my < yy + 18;
           if (over) {
             hoverMod = m;
-            g.setTooltipForNextFrame(font, Component.literal(mod.info), mx, my);
+            g.setTooltipForNextFrame(font, Component.literal(mod.text()), mx, my);
           }
           UiKit.panel(g, pact, chosen || over ? 1 : 2, px + 6, yy, pw - 12, 18);
           g.fill(px + 11, yy + 6, px + 17, yy + 12, chosen ? 0xffe3ad66 : 0xff3a2a40);
-          fit(g, mod.name, px + 22, yy + 5, pw - 32, chosen ? 0xffffe5b4 : 0xffd3c1bf);
+          fit(g, mod.label(), px + 22, yy + 5, pw - 32, chosen ? 0xffffe5b4 : 0xffd3c1bf);
           yy += 20;
         }
       }
-      if (show != focus) g.text(font, "Click to select", px + 9, bottom - 9, 0xff8a7a8a, false);
-      else if (open) g.text(font, "Press 1 - 5 to equip", px + 9, bottom - 9, 0xff8a7a8a, false);
-      else g.text(font, "Learn it in the Blood Web (J)", px + 9, bottom - 9, 0xffe0354f, false);
+      if (open && yy < bottom - 34) {
+        int xp = masteryXp(show), lvl = Mastery.levelOfXp(xp);
+        yy = Math.max(yy + 6, bottom - 56);
+        g.text(font, TC.s("Mastery") + "  " + TC.s(Mastery.NAMES[lvl]), px + 9, yy, 0xffe3ad66, false);
+        int bw = pw - 20, filled = lvl >= Mastery.MAX ? bw : bw * Mastery.into(xp) / Math.max(1, Mastery.span(xp));
+        g.fill(px + 9, yy + 11, px + 9 + bw, yy + 15, 0xff100a18);
+        g.fill(px + 9, yy + 11, px + 9 + filled, yy + 15, kindColor(a.kind()));
+        for (int k = 1; k < Mastery.MAX; k++) g.fill(px + 9 + bw * k / Mastery.MAX, yy + 11, px + 10 + bw * k / Mastery.MAX, yy + 15, 0xff000000);
+        String perk = a.kind() == Arts.Kind.FORM
+            ? TC.s("Lasts +%s%%, never ends at the top", (int) (50 * lvl))
+            : TC.s("+%s%% damage  -%s%% cost  -%s%% cooldown", 7 * lvl, 5 * lvl, 6 * lvl);
+        fit(g, perk, px + 9, yy + 18, pw - 18, 0xffac91a2);
+      }
+      if (show != focus) g.text(font, TC.s("Click to select"), px + 9, bottom - 9, 0xff8a7a8a, false);
+      else if (open) g.text(font, a.kind() == Arts.Kind.FORM ? TC.s("Press 1 - 5 or click the form slot") : TC.s("Press 1 - 5 to equip"), px + 9, bottom - 9, 0xff8a7a8a, false);
+      else g.text(font, TC.s("Learn it in the Blood Web (J)"), px + 9, bottom - 9, 0xffe0354f, false);
     }
 
-    // Bottom: the five wheel slots, like a hotbar.
-    int step = 44, sx0 = width / 2 - 5 * step / 2 + 2, sy = height - 44;
-    for (int i = 0; i < 5; i++) {
-      int x = sx0 + i * step;
+    // Bottom: the five wheel slots, like a hotbar, and the form slot set apart on the right.
+    int step = 44, sx0 = width / 2 - 6 * step / 2 + 2 - 8, sy = height - 44;
+    for (int i = 0; i < 6; i++) {
+      int x = sx0 + i * step + (i == 5 ? 12 : 0);
       boolean over = mx >= x && mx < x + 40 && my >= sy && my < sy + 40;
       if (over) hoverSlot = i;
-      var a = art(i);
+      var a = i == 5 ? formArt() : art(i);
       UiKit.panel(g, pact, over ? 1 : 0, x, sy, 40, 40);
+      if (i == 5) g.fill(x - 7, sy + 4, x - 5, sy + 36, 0xff5c3a68);
       g.pose().pushMatrix();
       g.pose().translate(x + 4, sy + 4);
       g.pose().scale(2, 2);
       UiKit.art(g, a == null ? -1 : Arts.ALL.indexOf(a), 0, 0, 0xff4a3442);
       g.pose().popMatrix();
       g.fill(x + 29, sy + 28, x + 37, sy + 37, 0xff100a18);
-      g.text(font, "" + (i + 1), x + 31, sy + 29, 0xffe3ad66, false);
+      g.text(font, i == 5 ? "V" : "" + (i + 1), x + 31, sy + 29, i == 5 ? 0xffa76bff : 0xffe3ad66, false);
       if (over) {
-        String name = a == null ? Powers.NAMES[pact][i] : a.name();
-        g.setTooltipForNextFrame(font, Component.literal(name + "  •  click to equip the selected art  •  right-click to restore"), mx, my);
+        String name = i == 5 ? (a == null ? TC.s("Form slot") : TC.s("Form slot") + ": " + a.label()) : a == null ? TC.s(Powers.NAMES[pact][i]) : a.label();
+        g.setTooltipForNextFrame(font, Component.literal(TC.s("%s  •  click to equip the selected art  •  right-click to restore", name)), mx, my);
       }
     }
-    if (hover >= 0 && hover != focus) g.setTooltipForNextFrame(font, Component.literal(Arts.ALL.get(hover).name()), mx, my);
+    if (hover >= 0 && hover != focus) g.setTooltipForNextFrame(font, Component.literal(Arts.ALL.get(hover).label()), mx, my);
   }
 
   void grid(GuiGraphicsExtractor g, List<Arts.Art> arts, int gx, int gy, int cols, int cell, int mx, int my, int clipTop, int clipBottom, int level) {
@@ -248,9 +279,15 @@ final class ArtScreen extends Screen {
       g.pose().popMatrix();
       if (!open) {
         g.fill(x + 1, y + 1, x + 35, y + 35, 0xb8100a18);
-        String need = "Lv " + a.level();
-        // Locked arts are learned in the Blood Web; the number is the Blood Level they need.
-        g.text(font, need, x + 18 - font.width(need) / 2, y + 14, 0xffac91a2, false);
+        // Locked arts are learned in the Blood Web: a padlock, never a level number.
+        g.fill(x + 14, y + 17, x + 22, y + 25, 0xff6a5468);
+        g.fill(x + 15, y + 11, x + 17, y + 17, 0xff6a5468);
+        g.fill(x + 19, y + 11, x + 21, y + 17, 0xff6a5468);
+        g.fill(x + 15, y + 10, x + 21, y + 12, 0xff6a5468);
+        g.fill(x + 17, y + 20, x + 19, y + 23, 0xff150e1c);
+      } else {
+        int lv = Mastery.levelOfXp(masteryXp(idx));
+        for (int k = 0; k < Mastery.MAX; k++) g.fill(x + 3 + k * 5, y + 31, x + 6 + k * 5, y + 33, k < lv ? 0xffe3ad66 : 0xff3a2a40);
       }
       int slot = slotOf(idx);
       if (slot >= 0) {
@@ -264,6 +301,10 @@ final class ArtScreen extends Screen {
   void equip(int slot) {
     var p = Minecraft.getInstance().player;
     if (p == null || focus < 0 || !known(focus)) return;
+    // A form can only live in the form slot, and an art never in it.
+    boolean form = Arts.ALL.get(focus).kind() == Arts.Kind.FORM;
+    if (form) slot = 5;
+    else if (slot == 5) return;
     p.connection.sendCommand("noctis equip " + (slot + 1) + " " + focus);
   }
 
@@ -288,8 +329,9 @@ final class ArtScreen extends Screen {
 
   public boolean keyPressed(KeyEvent e) {
     if (UiKit.navKey(e, 2, pact)) return true;
-    if (e.key() >= 49 && e.key() <= 53) {
-      equip(e.key() - 49);
+    int pick = NoctisClient.pick(e);
+    if (pick >= 0) {
+      equip(pick);
       return true;
     }
     return super.keyPressed(e);

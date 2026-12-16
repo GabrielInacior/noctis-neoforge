@@ -1,6 +1,6 @@
 """The Hall of Oaths: art and data for the pocket dimension where a bound player picks a bloodline.
 
-Writes the twelve oath altars (a 3D model per bloodline: stone altar, banner cloth in the clan
+Writes the thirteen oath altars (a 3D model per bloodline: stone altar, banner cloth in the clan
 colour, two candles, a floating emblem gem), the return stone, and the dimension, dimension type
 and biome of `noctis:hall`. Altars and the stone face north in the model; the blockstate rotates
 them. Colours come from tools/palette.py.
@@ -41,6 +41,8 @@ def region_pixels(base, pattern, hi=.3, lo=.4):
 def texture(line):
     p = palette.LINES[line]
     stone = mix((96, 92, 100), rgb(p['second']), .25)
+    if line == 'bjorn':                                              # dressed grey stone, not tinted by the oak
+        stone = (118, 124, 133)
     atlas = Image.new('RGBA', (16, 16))
     px = atlas.load()
 
@@ -50,7 +52,10 @@ def texture(line):
             px[x0 + x, y0 + y] = c + (255,)
 
     put('stone', stone, ['1121', '1011', '2110', '1112'])
-    put('dark', mix(stone, (0, 0, 0), .45), ['1121', '1011', '2110', '1112'], .2, .4)
+    if line == 'bjorn':                                              # oak boards, grain running across
+        put('dark', rgb(p['second']), ['1121', '0000', '2212', '1111'], .3, .45)
+    else:
+        put('dark', mix(stone, (0, 0, 0), .45), ['1121', '1011', '2110', '1112'], .2, .4)
     put('cloth', rgb(p['dominant']), ['2111', '1211', '1121', '1112'], .25, .35)
     put('trim', rgb(p['accent']), ['2110', '1101', '1011', '0112'], .4, .4)
     put('wax', (238, 228, 205), ['2110', '2110', '2110', '2110'], .2, .25)
@@ -95,6 +100,39 @@ def altar():
     m.box(7.4, 19.6, 7.4, 8.6, 21.2, 8.6, 'gem', glow=True)
     m.box(7.4, 14.6, 7.4, 8.6, 16.2, 8.6, 'rune', glow=True)          # glowing stem
     for cx in (2.5, 13.5):                                            # candles
+        m.box(cx - 1.1, 13, 2.5 - 1.1 + 1.1 + 1.6, cx + 1.1, 14, 2.5 + 1.1 + 1.6, 'trim')
+        m.box(cx - .7, 14, 2.5 - .7 + 1.6, cx + .7, 17.6, 2.5 + .7 + 1.6, 'wax')
+        m.box(cx - .6, 17.6, 2.5 - .6 + 1.6, cx + .6, 19.6, 2.5 + .6 + 1.6, 'flame', glow=True)
+    return m
+
+
+def altar_bjorn():
+    """Bjornheim Hold: a stone-and-oak hearth table. Two stone piers carry a bronze-studded oak slab, a woad banner with a bronze
+    rune knot hangs between them, two candles in bronze cups and the floating emblem gem. Faces north like the others."""
+    m = Model()
+    m.box(0, 0, 1, 16, 2.5, 15, 'stone')                              # stone plinth
+    m.box(1, 2.5, 2.4, 4, 11, 13.6, 'stone')                          # piers
+    m.box(12, 2.5, 2.4, 15, 11, 13.6, 'stone')
+    m.box(.6, 5, 2.1, 1.6, 6, 13.9, 'trim')                           # bronze straps round the piers
+    m.box(14.4, 5, 2.1, 15.4, 6, 13.9, 'trim')
+    m.box(4, 2.5, 3.2, 12, 10.5, 12.5, 'dark')                        # oak panel between the piers
+    m.box(4.4, 3.2, 2.7, 11.6, 10.5, 3.2, 'cloth')                    # woad banner, front (north)
+    m.box(4.4, 2.6, 2.6, 11.6, 3.4, 3.3, 'trim')                      # bronze fringe
+    m.box(4, 10, 2.5, 12, 11, 3.5, 'trim')                            # bronze rail
+    m.box(7.4, 5, 2.5, 8.6, 9, 2.7, 'trim')                           # rune knot: bar, cross bar and four lobes
+    m.box(6, 6.4, 2.5, 10, 7.6, 2.7, 'trim')
+    for x in (5.6, 9.2):
+        for y in (4.6, 8.2):
+            m.box(x, y, 2.5, x + 1.2, y + 1.2, 2.7, 'trim')
+    m.box(.5, 11, 1.5, 15.5, 13, 14.5, 'dark')                        # oak slab top
+    for x, z in ((.3, 1.3), (13.7, 1.3), (.3, 12.7), (13.7, 12.7)):  # bronze corner studs
+        m.box(x, 10.8, z, x + 2, 13.2, z + 2, 'trim')
+    m.box(3, 13, 3, 13, 13.4, 13, 'cloth')                            # woad runner
+    m.box(6, 13.4, 6, 10, 14.6, 10, 'trim')                           # gem pedestal
+    m.box(6.8, 16.2, 6.8, 9.2, 19.6, 9.2, 'gem', glow=True)           # floating emblem gem
+    m.box(7.4, 19.6, 7.4, 8.6, 21.2, 8.6, 'gem', glow=True)
+    m.box(7.4, 14.6, 7.4, 8.6, 16.2, 8.6, 'rune', glow=True)
+    for cx in (2.5, 13.5):                                            # candles in bronze cups
         m.box(cx - 1.1, 13, 2.5 - 1.1 + 1.1 + 1.6, cx + 1.1, 14, 2.5 + 1.1 + 1.6, 'trim')
         m.box(cx - .7, 14, 2.5 - .7 + 1.6, cx + .7, 17.6, 2.5 + .7 + 1.6, 'wax')
         m.box(cx - .6, 17.6, 2.5 - .6 + 1.6, cx + .6, 19.6, 2.5 + .6 + 1.6, 'flame', glow=True)
@@ -155,12 +193,13 @@ def main():
     lang_path = A / 'lang/en_us.json'
     lang = json.loads(lang_path.read_text(encoding='utf-8'))
     model = altar()
+    models = {'bjorn': altar_bjorn()}
     rotations = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     for line in LINES:
         bid = f'{line}_oath_altar'
         texture(line).save(A / f'textures/block/{bid}.png')
         icon(line).save(A / f'textures/item/{bid}.png')
-        put(A / f'models/block/{bid}.json', {'textures': {'all': f'noctis:block/{bid}', 'particle': f'noctis:block/{bid}'}, 'elements': model.elements})
+        put(A / f'models/block/{bid}.json', {'textures': {'all': f'noctis:block/{bid}', 'particle': f'noctis:block/{bid}'}, 'elements': models.get(line, model).elements})
         put(A / f'blockstates/{bid}.json', {'variants': {f'facing={f}': {'model': f'noctis:block/{bid}', 'y': r} for f, r in rotations.items()}})
         put(A / f'models/item/{bid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'noctis:item/{bid}'}})
         put(A / f'items/{bid}.json', {'model': {'type': 'minecraft:model', 'model': f'noctis:item/{bid}'}})

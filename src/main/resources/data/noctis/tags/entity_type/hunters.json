@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "noctis:zealot_hunter",
+      "required": false
+    },
+    {
+      "id": "noctis:zealot_marksman",
+      "required": false
+    },
+    {
+      "id": "noctis:zealot_pyrebearer",
+      "required": false
+    },
+    {
+      "id": "noctis:dawn_folk",
+      "required": false
+    },
+    {
+      "id": "noctis:grandmaster_aldric",
+      "required": false
+    },
+    {
+      "id": "noctis:kael",
+      "required": false
+    },
+    {
+      "id": "noctis:pyre_archer",
+      "required": false
+    }
+  ]
+}

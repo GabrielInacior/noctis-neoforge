@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "PBP",
+    "P P"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "P": "noctis:mournwood_planks",
+    "B": "minecraft:red_bed"
+  },
+  "result": {
+    "id": "noctis:vesper_canopy_bed",
+    "count": 1
+  }
+}

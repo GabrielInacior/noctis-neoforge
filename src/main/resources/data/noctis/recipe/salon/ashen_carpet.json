@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "W": "minecraft:gray_wool",
+    "A": "minecraft:bone_meal"
+  },
+  "result": {
+    "id": "noctis:ashen_carpet",
+    "count": 6
+  }
+}

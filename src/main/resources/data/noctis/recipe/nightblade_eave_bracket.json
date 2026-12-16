@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:nightblade_shingle_slab",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:nightblade_eave_bracket",
+    "count": 2
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "IHI",
+    "PCP",
+    "PSP"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "H": "minecraft:iron_helmet",
+    "P": "minecraft:white_wool",
+    "C": "minecraft:iron_chestplate",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "noctis:dawn_armour_stand",
+    "count": 1
+  }
+}

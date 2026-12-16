@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:arcanum_shingle_slab",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:arcanum_eave_bracket",
+    "count": 2
+  }
+}

@@ -77,7 +77,7 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
 
   static void pact(ServerPlayer p, int pact, Style style) {
     int line = Bloodline.line(p);
-    int family = line >= 0 ? line : Math.clamp((pact - 1) * 4, 0, 11);
+    int family = line >= 0 ? line : Bloodline.first(pact);
     send(
         p,
         new SpellCue(

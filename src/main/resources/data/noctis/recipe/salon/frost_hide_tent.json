@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "S S",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "noctis:frost_hide_tent",
+    "count": 1
+  }
+}

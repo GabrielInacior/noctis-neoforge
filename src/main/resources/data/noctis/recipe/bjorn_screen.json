@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:bjorn_inlay",
+    "minecraft:stick",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "noctis:bjorn_screen",
+    "count": 3
+  }
+}

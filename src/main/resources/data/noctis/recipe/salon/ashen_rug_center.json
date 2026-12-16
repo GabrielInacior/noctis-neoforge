@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:gray_wool",
+    "minecraft:gray_wool",
+    "minecraft:gray_wool"
+  ],
+  "result": {
+    "id": "noctis:ashen_rug_center",
+    "count": 1
+  }
+}

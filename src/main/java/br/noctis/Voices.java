@@ -55,6 +55,9 @@ final class Voices {
     String path = key.getPath();
     String what = path.endsWith(".hurt") ? "hurt" : path.endsWith(".death") ? "death" : path.endsWith(".ambient") || path.endsWith(".celebrate") ? "ambient" : null;
     if (what == null) return;
-    e.setSound(Sounds.ALL.get("guard." + PACT[clan] + "." + what));
+    int king=Sovereigns.boss(r);
+    int role=Math.clamp(r.getPersistentData().getIntOr("role",0),0,2);
+    String id=king>0 ? "sovereign."+(king+3*r.getPersistentData().getIntOr("ancient",0)) : "sentry."+clan+"."+role;
+    e.setSound(Sounds.ALL.get(id+"."+what));
   }
 }

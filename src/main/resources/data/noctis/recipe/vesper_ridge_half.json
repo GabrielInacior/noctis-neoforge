@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:vesper_ridge_cap",
+    "noctis:vesper_shingle_slab"
+  ],
+  "result": {
+    "id": "noctis:vesper_ridge_half",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:gunwarden_shingle_slab",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:gunwarden_eave_bracket",
+    "count": 2
+  }
+}

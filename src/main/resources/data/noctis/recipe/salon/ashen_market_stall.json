@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "PPP",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:gray_wool",
+    "P": "noctis:frostpine_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "noctis:ashen_market_stall",
+    "count": 1
+  }
+}

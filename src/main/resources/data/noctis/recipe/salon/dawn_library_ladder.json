@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "S S",
+    "IPI",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "P": "minecraft:oak_planks",
+    "I": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "noctis:dawn_library_ladder",
+    "count": 1
+  }
+}

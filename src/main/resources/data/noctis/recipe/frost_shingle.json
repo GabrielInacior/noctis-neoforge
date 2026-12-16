@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:snowball"
+  ],
+  "result": {
+    "id": "noctis:frost_shingle",
+    "count": 4
+  }
+}

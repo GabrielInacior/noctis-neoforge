@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:pine_coffin",
+    "minecraft:amethyst_shard",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "noctis:lilin_coffin",
+    "count": 1
+  }
+}

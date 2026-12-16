@@ -40,12 +40,19 @@ final class Sounds {
     // the Hall of Oaths and the interface
     // the people: townsfolk voices and clan guard voices
     "npc.vampire.ambient", "npc.vampire.hurt", "npc.vampire.death", "npc.vampire.yes", "npc.vampire.no", "guard.vampire.ambient", "guard.vampire.hurt", "guard.vampire.death", "npc.wolf.ambient", "npc.wolf.hurt", "npc.wolf.death", "npc.wolf.yes", "npc.wolf.no", "guard.wolf.ambient", "guard.wolf.hurt", "guard.wolf.death", "npc.hunter.ambient", "npc.hunter.hurt", "npc.hunter.death", "npc.hunter.yes", "npc.hunter.no", "guard.hunter.ambient", "guard.hunter.hurt", "guard.hunter.death",
-    "hall.enter", "hall.swear", "hall.altar", "hall.return", "ui.web_take", "ui.art_equip", "ui.refuse"
+    "hall.enter", "hall.swear", "hall.altar", "hall.return", "ui.web_take", "ui.art_equip", "ui.refuse",
+    // Bjornheim Hold: bear arts and forms, the Norse folk and Jarl Bjarnulf (tools/sounds.py)
+    "art.bear_roar", "art.war_horn", "art.rune_cast", "art.transform_bear", "art.axe_swing", "art.axe_hit", "art.shield_wall", "art.thunder_strike", "art.mead",
+    "form.bear.idle", "form.bear.growl", "form.bear.hurt", "form.bear.death", "form.bear.step", "form.bear.roar",
+    "npc.norse.ambient", "npc.norse.hurt", "npc.norse.death", "npc.norse.yes", "npc.norse.no",
+    "lord.9.spawn", "lord.9.ambient", "lord.9.hurt", "lord.9.death", "lord.9.warning"
   };
 
   static void init(IEventBus bus) {
     for (String id : IDS)
       ALL.put(id, REG.register(id, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("noctis", id))));
+    for(String id:SoundSet.IDS)
+      ALL.put(id,REG.register(id,()->SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("noctis",id))));
     REG.register(bus);
   }
 

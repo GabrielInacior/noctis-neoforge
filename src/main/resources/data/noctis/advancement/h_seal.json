@@ -1,0 +1,37 @@
+{
+  "parent": "noctis:bounty",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "noctis:silver_seal_ring"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:silver_seal_ring"
+    },
+    "title": {
+      "translate": "advancement.noctis.h_seal.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.h_seal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:deepslate_tiles",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "noctis:strigoi_shingle",
+    "count": 4
+  }
+}

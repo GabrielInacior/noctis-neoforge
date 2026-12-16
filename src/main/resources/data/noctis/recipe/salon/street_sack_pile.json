@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "LLL",
+    "WWW"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "minecraft:wheat"
+  },
+  "result": {
+    "id": "noctis:street_sack_pile",
+    "count": 2
+  }
+}

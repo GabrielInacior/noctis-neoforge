@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PGP",
+    "GVG",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:thornwood_planks",
+    "G": "minecraft:glass_pane",
+    "V": "minecraft:fern"
+  },
+  "result": {
+    "id": "noctis:thorn_greenhouse_case",
+    "count": 1
+  }
+}

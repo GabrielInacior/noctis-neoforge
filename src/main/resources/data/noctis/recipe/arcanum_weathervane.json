@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:arcanum_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:arcanum_weathervane",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/bjorn_screen",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "noctis:block/bjorn_screen",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/bjorn_screen",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/bjorn_screen",
+      "y": 270
+    }
+  }
+}

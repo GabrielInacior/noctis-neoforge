@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GIG",
+    "IBI",
+    "PPP"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_nugget",
+    "B": "minecraft:glowstone",
+    "P": "noctis:mournwood_planks"
+  },
+  "result": {
+    "id": "noctis:library_orrery",
+    "count": 1
+  }
+}

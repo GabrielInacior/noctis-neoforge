@@ -1,0 +1,27 @@
+{
+  "type": "neoforge:add_table",
+  "table": "noctis:injects/tier2_rich",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/blood_citadel_rich"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/bone_basilica_rich"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/cinder_forge_rich"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/basalt_prison_rich"
+        }
+      ]
+    }
+  ]
+}

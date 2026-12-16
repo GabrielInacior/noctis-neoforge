@@ -1,0 +1,28 @@
+{
+  "parent": "noctis:rune",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:sanguine_anvil"
+    },
+    "title": {
+      "translate": "advancement.noctis.anvil.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  }
+}

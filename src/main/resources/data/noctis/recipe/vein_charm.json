@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:ichor",
+    "noctis:royal_garnet",
+    "noctis:blood_vial",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:vein_charm"
+  }
+}

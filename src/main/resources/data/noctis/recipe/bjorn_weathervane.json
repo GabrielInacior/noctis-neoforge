@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:bjorn_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:bjorn_weathervane",
+    "count": 1
+  }
+}

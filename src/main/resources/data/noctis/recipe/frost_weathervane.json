@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:frost_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:frost_weathervane",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "noctis:hemolite",
+    "noctis:blood_vial",
+    "noctis:blood_vial",
+    "minecraft:poppy"
+  ],
+  "result": {
+    "id": "noctis:bloodrose_clasp"
+  }
+}

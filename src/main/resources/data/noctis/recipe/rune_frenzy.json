@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:beast_pelt",
+    "noctis:blood_vial"
+  ],
+  "result": {
+    "id": "noctis:rune_frenzy"
+  }
+}

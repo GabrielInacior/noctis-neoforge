@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cyan_terracotta",
+    "minecraft:prismarine_shard"
+  ],
+  "result": {
+    "id": "noctis:arcanum_shingle",
+    "count": 4
+  }
+}

@@ -15,8 +15,13 @@ import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 final class Clans {
-  static final String[] NAMES = {"", "House Vesper", "Frostfang", "Dawn Order"};
+  static final String[] NAMES = {"", T.n("House Vesper"), T.n("Frostfang"), T.n("Dawn Order")};
   static final String[] COLORS = {"", "§c", "§b", "§6"};
+
+  /** A faction's name as a coloured Component. */
+  static net.minecraft.network.chat.Component house(int f) {
+    return T.col(COLORS[f], T.tr(NAMES[f]));
+  }
 
   static int faction(Entity e) {
     if (e == null || !(e instanceof Raider || e instanceof ArmorStand)) return 0;
@@ -54,7 +59,8 @@ final class Clans {
       int d = i == f ? -15 : 4;
       put(p, "rep" + i, Math.clamp(get(p, "rep" + i) + d, -140, 120));
     }
-    say(p, COLORS[f] + NAMES[f] + " -15   §7Rival clans +4");
+    OathStanding.change(p,(f-1)*4+Math.clamp(e.getEntity().getPersistentData().getIntOr("role",0),0,3),-6);
+    say(p, T.tr("%s -15   §7Rival clans +4", house(f)));
   }
 
   static Raider spawn(ServerLevel l, net.minecraft.core.BlockPos pos, int f, int role) {
@@ -115,7 +121,7 @@ final class Clans {
           spawn(l, a.blockPosition().offset((i - 1) * 2, 0, -3), rival, i);
         for (var p : l.players())
           if (p.distanceToSqr(a) < 1600)
-            say(p, COLORS[rival] + NAMES[rival] + " §7raids " + COLORS[home] + NAMES[home] + "§7!");
+            say(p, T.tr("%s §7raids %s§7!", house(rival), house(home)));
         d.putLong("nextWar", time + 12000);
       } else d.putLong("nextWar", time + 1200);
       return;

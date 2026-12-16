@@ -1,0 +1,22 @@
+{
+  "feature": "noctis:gehena/blood_lake_penitent_dunes",
+  "placement": [
+    {
+      "type": "noctis:outside_structure"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 12
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:repeating_crossbow",
+    "noctis:double_barrel",
+    "noctis:dragonmouth",
+    "noctis:flintlock_pistol",
+    "noctis:pepperbox_revolver",
+    "noctis:ember_pistol",
+    "noctis:eclipse_handcannon"
+  ]
+}

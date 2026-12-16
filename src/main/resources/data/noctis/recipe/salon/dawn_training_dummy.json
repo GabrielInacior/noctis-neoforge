@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    " H ",
+    "SIS",
+    " S "
+  ],
+  "key": {
+    "H": "minecraft:hay_block",
+    "S": "minecraft:stick",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:dawn_training_dummy",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "B B",
+    "B B"
+  ],
+  "key": {
+    "P": "noctis:frostpine_planks",
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "noctis:ashen_bone_table",
+    "count": 1
+  }
+}

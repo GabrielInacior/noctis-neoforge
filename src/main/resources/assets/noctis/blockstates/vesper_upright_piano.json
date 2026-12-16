@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/vesper_upright_piano"
+    },
+    "facing=east": {
+      "model": "noctis:block/vesper_upright_piano",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/vesper_upright_piano",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/vesper_upright_piano",
+      "y": 270
+    }
+  }
+}

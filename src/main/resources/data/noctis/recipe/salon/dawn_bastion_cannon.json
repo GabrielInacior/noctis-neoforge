@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "III",
+    "PCP",
+    "P P"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:oak_planks",
+    "C": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "noctis:dawn_bastion_cannon",
+    "count": 1
+  }
+}

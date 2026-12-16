@@ -54,7 +54,38 @@ final class Bloodline {
       String artInfo,
       String passive,
       String bonus,
-      String home) {}
+      String home) {
+    private String v(String f) {
+      return switch (f) {
+        case "name" -> name;
+        case "motto" -> motto;
+        case "weaponName" -> weaponName;
+        case "art" -> art;
+        case "artInfo" -> artInfo;
+        case "passive" -> passive;
+        case "bonus" -> bonus;
+        default -> home;
+      };
+    }
+
+    /** One text of this bloodline as a Component (keys noctis.bl.&lt;id&gt;.&lt;field&gt;). */
+    net.minecraft.network.chat.MutableComponent c(String f) {
+      return T.k("noctis.bl." + id + "." + f, v(f));
+    }
+
+    /** The same text as a String in the client's language (screens only). */
+    String s(String f) {
+      return TC.k("noctis.bl." + id + "." + f, v(f));
+    }
+
+    net.minecraft.network.chat.MutableComponent title() {
+      return c("name");
+    }
+
+    String label() {
+      return s("name");
+    }
+  }
 
   static final Line[] LINES = {
     new Line("vesper", "House Vesper", "Blood is breeding.", 0xe0354f, "crimson_scythe", "Crimson Scythe", "Reap",
@@ -105,20 +136,46 @@ final class Bloodline {
         "Step behind the creature you look at. Your next hit within 3s deals double damage.",
         "Assassin • Hits from behind deal 50% more. 5% faster.",
         "Full set: backstabs hit harder.", "Rooftop hideouts, sewers and the Obsidian Spires"),
-  };
+      new Line("bjorn", "Bjornheim Hold", "The hall stands.", 0x2f6bb8, "skullsplitter", "Skullsplitter Greataxe", "Shieldwall",
+        "Plant your feet: take less damage for 5s, gain a ward of 4 hearts and hurl everything within 5 blocks back.",
+        "Jarl \u2022 +3 hearts, 25% knockback resistance, and you mend while no one has struck you for 8s. Hits above 80% health land 2 harder.",
+        "Full set: more hearts and a faster mend.", "Fjord longhouses, rune-stone steadings and the Hallowed Pines"),
+};
   static final int VESPER = 0, STRIGOI = 1, LILIN = 2, DRAUGR = 3, FROST = 4, MOONHOWL = 5,
-      BLOODMAW = 6, THORNHIDE = 7, DAWN = 8, GUNWARDEN = 9, ARCANUM = 10, NIGHTBLADE = 11;
+      BLOODMAW = 6, THORNHIDE = 7, DAWN = 8, GUNWARDEN = 9, ARCANUM = 10, NIGHTBLADE = 11, BJORN = 12;
+  /** The pact of every bloodline, in line order. The werewolves have five: the Bjornheim Hold comes last. */
+  static final int[] PACT_OF = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 2};
+  /** The bloodlines of each pact (index 0 is unused), in the order the Hall of Oaths lays them out. */
+  static final int[][] BY_PACT = {{}, {0, 1, 2, 3}, {4, 5, 6, 7, 12}, {8, 9, 10, 11}};
   /** Reagent each Oath and Initiate piece asks for, in line order. */
   static final String[] REAGENT = {
     "minecraft:wither_rose", "minecraft:rotten_flesh", "minecraft:amethyst_shard", "minecraft:iron_ingot",
     "minecraft:snowball", "minecraft:feather", "minecraft:bone", "minecraft:moss_block",
-    "minecraft:gold_ingot", "minecraft:copper_ingot", "minecraft:lapis_lazuli", "minecraft:ink_sac"
+    "minecraft:gold_ingot", "minecraft:copper_ingot", "minecraft:lapis_lazuli", "minecraft:ink_sac",
+    "minecraft:honeycomb"
   };
   static final int[] HUE = {0xc88cfb, 0xff6578, 0x72dafa, 0xffbe5b};
-  static final String[] TIER_NAME = {"Initiate", "Adept", "Ascendant", "Exalted", "Eternal"};
+  static final String[] TIER_NAME = {T.n("Initiate"), T.n("Adept"), T.n("Ascendant"), T.n("Exalted"), T.n("Eternal")};
 
   static int pact(int line) {
-    return line / 4 + 1;
+    return PACT_OF[line];
+  }
+
+  /** The bloodlines of a pact, in Hall order. */
+  static int[] linesOf(int pact) {
+    return BY_PACT[Math.clamp(pact, 0, 3)];
+  }
+
+  /** The first bloodline of a pact: the lead of its hall, and the face of an unsworn member. */
+  static int first(int pact) {
+    return pact >= 1 && pact <= 3 ? BY_PACT[pact][0] : 0;
+  }
+
+  /** Place of a bloodline inside its pact: 0..3, or 4 for the fifth werewolf line. */
+  static int place(int line) {
+    int[] all = BY_PACT[pact(line)];
+    for (int i = 0; i < all.length; i++) if (all[i] == line) return i;
+    return 0;
   }
 
   /** The bloodline a player has sworn, or -1. */
@@ -148,6 +205,7 @@ final class Bloodline {
                   case DRAUGR -> new Signature(p.sword(ToolMaterial.NETHERITE, 6, -3.1f), line);
                   case VESPER -> new Signature(p.sword(ToolMaterial.NETHERITE, 3, -2.8f), line);
                   case BLOODMAW -> new Signature(p.sword(ToolMaterial.NETHERITE, 5, -3f), line);
+                  case BJORN -> new Signature(p.sword(ToolMaterial.NETHERITE, 7, -3.2f), line);
                   case FROST, NIGHTBLADE -> new Signature(p.sword(ToolMaterial.NETHERITE, 0, -1.6f), line);
                   case STRIGOI, MOONHOWL -> new Signature(p.sword(ToolMaterial.NETHERITE, 1.5f, -2.2f), line);
                   default -> new Signature(p.sword(ToolMaterial.NETHERITE, 2, -2.6f), line);
@@ -250,7 +308,7 @@ final class Bloodline {
     if (f == 1 && line >= 0) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 300, 0, true, false, true));
     // Pact growth: vampires gain vitality, werewolves strength, hunters discipline.
     modifier(p, Attributes.MAX_HEALTH, "blood_health",
-        (f == 1 ? 2 * s : f == 2 && s == 3 ? 4 : 0) + (f == 0 ? 0 : 2 * get(p, "hearts")), add);
+        (f == 1 ? 2 * s : f == 2 && s == 3 ? 4 : 0) + (f == 0 ? 0 : 2 * get(p, "hearts")) + (line == BJORN ? 6 + 2 * Math.max(0, tier + 1) : 0), add);
     modifier(p, Attributes.ATTACK_DAMAGE, "blood_damage", f == 2 ? s : f == 1 && night ? 1 : 0, add);
     modifier(p, Attributes.ARMOR, "blood_armor",
         (f == 3 ? 1 + s : f == 2 && night ? 2 : 0) + (line == DRAUGR ? 4 + Math.max(0, tier) : 0), add);
@@ -259,7 +317,7 @@ final class Bloodline {
         (f == 1 && night ? .05 : 0) + (line == MOONHOWL && night ? .15 : 0) + (line == NIGHTBLADE ? .05 : 0)
             - (line == DRAUGR ? .05 : 0), mul);
     modifier(p, Attributes.JUMP_STRENGTH, "blood_leap", line == MOONHOWL && night ? .12 : 0, add);
-    modifier(p, Attributes.KNOCKBACK_RESISTANCE, "blood_anchor", line == DRAUGR ? .2 : 0, add);
+    modifier(p, Attributes.KNOCKBACK_RESISTANCE, "blood_anchor", line == DRAUGR ? .2 : line == BJORN ? .25 : 0, add);
     modifier(p, Attributes.SAFE_FALL_DISTANCE, "blood_fall", f == 1 ? 3 : f == 2 ? 2 : 0, add);
     if (p.getMaxHealth() < before && p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     switch (line) {
@@ -269,6 +327,9 @@ final class Bloodline {
       }
       case LILIN -> buff(p, MobEffects.NIGHT_VISION, 260, 0);
       case FROST -> p.setTicksFrozen(0);
+      case BJORN -> {
+        if (p.tickCount - p.getLastHurtByMobTimestamp() > 160 && p.tickCount % (tier >= 2 ? 40 : 80) == 3 && p.getHealth() < p.getMaxHealth()) p.heal(1);
+      }
       case THORNHIDE -> {
         p.removeEffect(MobEffects.POISON);
         var floor = l.getBlockState(p.blockPosition().below());
@@ -309,6 +370,7 @@ final class Bloodline {
     if (melee) {
       if (f == 2 && line == FROST && tier >= 0 && p.getHealth() < p.getMaxHealth() * .5f) amount += 1 + tier;
       if (line == BLOODMAW && p.getHealth() < p.getMaxHealth() * .5f) amount += 3;
+      if (line == BJORN && p.getHealth() >= p.getMaxHealth() * .8f) amount += 2;
       if (line == DAWN && target.is(EntityTypeTags.UNDEAD)) amount += 3;
       if (line == STRIGOI) buff(target, MobEffects.WITHER, 40 + 20 * Math.max(0, tier), tier >= 3 ? 1 : 0);
       if (line == FROST) buff(target, MobEffects.SLOWNESS, 40, 0);
@@ -338,8 +400,27 @@ final class Bloodline {
     e.setAmount(amount);
   }
 
+  /** Guards the second blow of the Twin Kukris against answering itself. */
+  private static boolean twinBlow;
+
   static void dealt(LivingDamageEvent.Post e) {
     if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0) return;
+    // Twin Kukris: two daggers, one per hand. While the off hand is empty every blow lands a second one.
+    if (!twinBlow
+        && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+        && Runes.key(p.getMainHandItem()).equals("twin_kukris")
+        && p.getOffhandItem().isEmpty()
+        && e.getEntity().isAlive()
+        && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+      twinBlow = true;
+      try {
+        e.getEntity().invulnerableTime = 0;
+        e.getEntity().hurtServer(sl, p.damageSources().playerAttack(p), e.getNewDamage() * .45f);
+        sl.sendParticles(ParticleTypes.CRIT, e.getEntity().getX(), e.getEntity().getY(0.6), e.getEntity().getZ(), 6, .25, .25, .25, .2);
+      } finally {
+        twinBlow = false;
+      }
+    }
     int line = line(p), tier = set(p);
     float steal = 0;
     if (line == VESPER) steal = .05f + (tier >= 0 ? .03f * (tier + 1) : 0);
@@ -375,14 +456,16 @@ final class Bloodline {
     String id = Runes.key(stack);
     boolean signature = id.equals(l.weapon);
     int at = Math.min(1, tip.size());
-    tip.add(at, Component.literal((signature ? "Signature" : TIER_NAME[tier(id)]) + " • " + l.name).withColor(l.hue));
+    tip.add(at, T.tr("%s • %s", signature ? T.tr("Signature") : T.tr(TIER_NAME[tier(id)]), l.title()).withColor(l.hue));
     if (signature) {
-      tip.add(at + 1, Component.literal("Use: " + l.art).withStyle(ChatFormatting.GOLD));
-      tip.add(at + 2, Component.literal(l.artInfo).withStyle(ChatFormatting.GRAY));
+      tip.add(at + 1, T.tr("Use: %s", l.c("art")).withStyle(ChatFormatting.GOLD));
+      tip.add(at + 2, l.c("artInfo").withStyle(ChatFormatting.GRAY));
+      if (id.equals("twin_kukris"))
+        tip.add(at + 3, T.tr("One dagger in each hand: with your off hand empty every blow lands a second strike for 45% damage.").withStyle(ChatFormatting.DARK_AQUA));
     } else if (!id.endsWith("_blade"))
-      tip.add(at + 1, Component.literal(l.bonus()).withStyle(ChatFormatting.DARK_GRAY));
+      tip.add(at + 1, l.c("bonus").withStyle(ChatFormatting.DARK_GRAY));
     else
-      tip.add(at + 1, Component.literal("Restores " + (2 + 2 * tier(id)) + " energy per monster kill").withStyle(ChatFormatting.DARK_GRAY));
+      tip.add(at + 1, T.tr("Restores %s energy per monster kill", 2 + 2 * tier(id)).withStyle(ChatFormatting.DARK_GRAY));
   }
 
   // ------------------------------------------------------------------ oaths
@@ -400,7 +483,7 @@ final class Bloodline {
       if (!(user instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
       if (!swear(p, line)) return InteractionResult.FAIL;
       Foundry.consume(p, p.getItemInHand(hand));
-      menu(p);
+
       return InteractionResult.SUCCESS;
     }
   }
@@ -412,19 +495,26 @@ final class Bloodline {
   static boolean swear(ServerPlayer p, int line) {
     var l = LINES[line];
     if (get(p, "path") != pact(line)) {
-      say(p, "§7Only a " + NAME[pact(line)].toLowerCase() + " can swear to " + l.name + ".");
+      say(p, T.tr("§7Only a %s can swear to %s.", T.tr(NAME_LC[pact(line)]), l.title()));
       return false;
     }
     if (line(p) >= 0) {
-      say(p, "§7You are sworn to " + LINES[line(p)].name + ". The Elixir of Oblivion breaks an oath.");
+      say(p, T.tr("§7You are sworn to %s. The Elixir of Oblivion breaks an oath.", LINES[line(p)].title()));
       return false;
     }
     put(p, "line", line + 1);
+    Web.grantInnate(p);
+    Herald.queue(p,4+line);
+    // The return may happen at noon. Never shorten a ritual shroud.
+    if (pact(line) == 1 && data(p).getLongOr("shroud",0) < now(p)+600) {
+      data(p).putLong("shroud",now(p)+600);
+      say(p,T.tr("§6Oath shelter lasts 30 seconds. Find shade or equip a helmet."));
+    }
     var lvl = p.level();
     lvl.sendParticles(new DustParticleOptions(l.hue, 1.6f), p.getX(), p.getY() + 1, p.getZ(), 60, .6, .9, .6, 0);
     lvl.playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 1, .8f);
-    say(p, "§d✦ " + l.name + " §7• " + l.motto);
-    say(p, "§7" + l.passive);
+    say(p, T.tr("§d✦ %s §7• %s", l.title(), l.c("motto")));
+    say(p, T.tr("§7%s", l.c("passive")));
     Deeds.award(p, "oath");
     // The book, the web and the arts all change with the bloodline: tell the client now.
     Web.sync(p);
@@ -503,17 +593,17 @@ final class Bloodline {
       if (line == -2) return blunderbuss(p, stack, hand);
       var data = LINES[line];
       if (get(p, "path") != pact(line)) {
-        say(p, "§7The " + data.weaponName + " answers only to a sworn " + NAME[pact(line)].toLowerCase() + ".");
+        say(p, T.tr("§7The %s answers only to a sworn %s.", data.c("weaponName"), T.tr(NAME_LC[pact(line)])));
         return InteractionResult.FAIL;
       }
       boolean gun = line == GUNWARDEN;
       int price = gun ? 3 : 8;
       if (get(p, "power") < price) {
-        say(p, "§7Requires " + price + " " + ENERGY[pact(line)] + ".");
+        say(p, T.tr("§7Requires %s %s.", price, T.tr(ENERGY[pact(line)])));
         return InteractionResult.FAIL;
       }
       if (gun && !ammo(p)) {
-        say(p, "§7Out of Silver Shot.");
+        say(p, T.tr("§7Out of Silver Shot."));
         l.playSound(null, p.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 1, 1.4f);
         return InteractionResult.FAIL;
       }
@@ -524,6 +614,7 @@ final class Bloodline {
         case LILIN, ARCANUM -> 60;
         case MOONHOWL -> 600;
         case BLOODMAW, STRIGOI -> 300;
+        case BJORN -> 360;
         case THORNHIDE -> 240;
         case DRAUGR -> 140;
         default -> 100;
@@ -542,11 +633,11 @@ final class Bloodline {
   static InteractionResult blunderbuss(ServerPlayer p, ItemStack stack, InteractionHand hand) {
     var l = p.level();
     if (get(p, "path") != 3) {
-      say(p, "§7Only a hunter knows how to load a blunderbuss.");
+      say(p, T.tr("§7Only a hunter knows how to load a blunderbuss."));
       return InteractionResult.FAIL;
     }
     if (!ammo(p)) {
-      say(p, "§7Out of Silver Shot.");
+      say(p, T.tr("§7Out of Silver Shot."));
       return InteractionResult.FAIL;
     }
     p.getCooldowns().addCooldown(stack, is(p, GUNWARDEN) ? 40 : 60);
@@ -644,7 +735,7 @@ final class Bloodline {
           wolf.snapTo(p.getX() + (i * 2 - 1), p.getY(), p.getZ(), p.getYRot(), 0);
           wolf.tame(p);
           wolf.getPersistentData().putLong("noctisSpirit", l.getGameTime() + life);
-          wolf.setCustomName(Component.literal("§bSpirit Wolf"));
+          wolf.setCustomName(T.tr("§bSpirit Wolf"));
           wolf.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30);
           wolf.setHealth(30);
           wolf.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6);
@@ -653,6 +744,23 @@ final class Bloodline {
           l.sendParticles(ParticleTypes.SOUL, wolf.getX(), wolf.getY() + .5, wolf.getZ(), 20, .3, .4, .3, .03);
         }
         l.playSound(null, p.blockPosition(), Sounds.get("art.howl"), SoundSource.PLAYERS, 2, 1);
+      }
+      case BJORN -> {
+        buff(p, MobEffects.RESISTANCE, 100 + 20 * Math.max(0, tier + 1), 1);
+        buff(p, MobEffects.ABSORPTION, 200, 1);
+        for (var m : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5), x -> foe(x, p))) {
+          var away = m.position().subtract(p.position()).multiply(1, 0, 1).normalize();
+          m.push(away.x * 1.6, .45, away.z * 1.6);
+          m.hurtMarked = true;
+          buff(m, MobEffects.SLOWNESS, 60, 1);
+        }
+        for (int i = 0; i < 48; i++) {
+          double a = i * Math.PI / 24;
+          l.sendParticles(dust, p.getX() + Math.cos(a) * 3.2, p.getY() + .15 + (i % 2) * .5, p.getZ() + Math.sin(a) * 3.2, 1, 0, .1, 0, 0);
+        }
+        l.sendParticles(ParticleTypes.CRIT, p.getX(), p.getY() + 1, p.getZ(), 30, 1.4, .5, 1.4, .3);
+        l.playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 1.6f, .55f);
+        l.playSound(null, p.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, .8f, .7f);
       }
       case BLOODMAW -> {
         data(p).putLong("bloodlust", now(p) + 120);
@@ -724,7 +832,7 @@ final class Bloodline {
       case NIGHTBLADE -> {
         var m = ray(p, 12, null);
         if (m == null) {
-          say(p, "§7No target in sight.");
+          say(p, T.tr("§7No target in sight."));
           return;
         }
         var back = Vec3.directionFromRotation(0, m.getYRot()).scale(-1.3);
@@ -738,6 +846,7 @@ final class Bloodline {
       }
       default -> {}
     }
+    l.playSound(null,p.blockPosition(),Sounds.get("signature."+line),SoundSource.PLAYERS,.85f,1);
   }
 
   /** Spirit wolves fade when their time is up. */

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:cinder_opal",
+    "noctis:cinder_opal",
+    "noctis:gehenite_ingot",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:cinder_opal_band"
+  }
+}

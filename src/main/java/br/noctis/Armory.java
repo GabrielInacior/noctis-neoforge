@@ -50,28 +50,29 @@ final class Armory {
 
   static final List<Arm> ALL =
       List.of(
-          new Arm("reaper_scythe", "Reaper's Scythe", Family.SCYTHE, 6, 0, 0, 1, "Sweeps every foe in a wide arc."),
-          new Arm("sanguine_scythe", "Sanguine Scythe", Family.SCYTHE, 8, 0, 0, 2, "Sweeps wide. Sweeping hits drink 2 health."),
-          new Arm("gehenite_reaper", "Gehenite Reaper", Family.SCYTHE, 11, 0, 0, 3, "Sweeps wide and withers."),
-          new Arm("last_night", "Scythe of the Last Night", Family.SCYTHE, 15, 0, 0, 4, "Sweeps wide, withers and reaps souls for energy."),
-          new Arm("yew_longbow", "Yew Longbow", Family.BOW, 1.4f, 0, 0, 1, "Arrows strike 40% harder."),
-          new Arm("bone_recurve", "Bone Recurve", Family.BOW, 1.25f, 0, 1, 2, "Arrows strike 25% harder and fly faster."),
-          new Arm("gehenite_warbow", "Gehenite Warbow", Family.BOW, 1.8f, 0, 2, 3, "Arrows strike 80% harder."),
-          new Arm("starfall_bow", "Starfall Bow", Family.BOW, 2.2f, 0, 3, 4, "Arrows burst into starlight where they land."),
-          new Arm("hunters_crossbow", "Hunter's Crossbow", Family.CROSSBOW, 1.5f, 0, 0, 1, "Bolts strike 50% harder."),
-          new Arm("gehenite_arbalest", "Gehenite Arbalest", Family.CROSSBOW, 2.6f, 0, 3, 3, "Bolts strike 160% harder."),
-          new Arm("repeating_crossbow", "Repeating Crossbow", Family.SHOTGUN, 7, 26, 1, 2, "Fires a fast bolt from a five-bolt drum. Uses arrows."),
-          new Arm("double_barrel", "Double-Barrel Scattergun", Family.SHOTGUN, 4, 44, 8, 2, "Eight pellets at close range. Uses Silver Shot."),
-          new Arm("dragonmouth", "Dragonmouth", Family.SHOTGUN, 5, 40, 9, 3, "Nine burning pellets. Uses Silver Shot."),
-          new Arm("flintlock_pistol", "Flintlock Pistol", Family.PISTOL, 9, 30, 1, 1, "One heavy ball. Hold one in each hand to alternate."),
-          new Arm("pepperbox_revolver", "Pepperbox Revolver", Family.PISTOL, 7, 10, 6, 2, "Six quick shots, then a long reload. Pairs in both hands."),
-          new Arm("ember_pistol", "Ember Pistol", Family.PISTOL, 12, 22, 1, 3, "Burning shot that ignites. Pairs in both hands."),
-          new Arm("eclipse_handcannon", "Eclipse Handcannon", Family.PISTOL, 20, 40, 1, 4, "A shot that tears through every foe in a line."),
-          new Arm("vesper_aegis", "Vesper Aegis", Family.SHIELD, 0, 0, 100, 2, "Blocking drains 1 health from the attacker."),
-          new Arm("wolfhide_buckler", "Wolfhide Buckler", Family.SHIELD, 0, 0, 80, 1, "Light. Raises instantly."),
-          new Arm("dawn_pavise", "Dawn Pavise", Family.SHIELD, 0, 0, 100, 2, "Blocked arrows burn their archer."),
-          new Arm("gehenite_bulwark", "Gehenite Bulwark", Family.SHIELD, 0, 0, 100, 3, "Blocking returns 30% of the hit."),
-          new Arm("eclipse_ward", "Eclipse Ward", Family.SHIELD, 0, 0, 100, 4, "Blocking restores 2 energy."));
+          new Arm("reaper_scythe", "Reaper's Scythe", Family.SCYTHE, 6, 0, 0, 1, T.n("Sweeps every foe in a wide arc.")),
+          new Arm("sanguine_scythe", "Sanguine Scythe", Family.SCYTHE, 8, 0, 0, 2, T.n("Sweeps wide. Sweeping hits drink 2 health.")),
+          new Arm("gehenite_reaper", "Gehenite Reaper", Family.SCYTHE, 11, 0, 0, 3, T.n("Sweeps wide and withers.")),
+          new Arm("last_night", "Scythe of the Last Night", Family.SCYTHE, 15, 0, 0, 4, T.n("Sweeps wide, withers and reaps souls for energy.")),
+          new Arm("yew_longbow", "Yew Longbow", Family.BOW, 1.4f, 0, 0, 1, T.n("Arrows strike 40% harder.")),
+          new Arm("bone_recurve", "Bone Recurve", Family.BOW, 1.25f, 0, 1, 2, T.n("Arrows strike 25% harder and fly faster.")),
+          new Arm("gehenite_warbow", "Gehenite Warbow", Family.BOW, 1.8f, 0, 2, 3, T.n("Arrows strike 80% harder.")),
+          new Arm("starfall_bow", "Starfall Bow", Family.BOW, 2.2f, 0, 3, 4, T.n("Arrows burst into starlight where they land.")),
+          new Arm("hunters_crossbow", "Hunter's Crossbow", Family.CROSSBOW, 1.5f, 0, 0, 1, T.n("Bolts strike 50% harder.")),
+          new Arm("gehenite_arbalest", "Gehenite Arbalest", Family.CROSSBOW, 2.6f, 0, 3, 3, T.n("Bolts strike 160% harder.")),
+          new Arm("repeating_crossbow", "Repeating Crossbow", Family.SHOTGUN, 7, 26, 1, 2, T.n("Fires a fast bolt from a five-bolt drum. Uses arrows.")),
+          new Arm("double_barrel", "Double-Barrel Scattergun", Family.SHOTGUN, 4, 44, 8, 2, T.n("Eight pellets at close range. Uses Silver Shot.")),
+          new Arm("dragonmouth", "Dragonmouth", Family.SHOTGUN, 5, 40, 9, 3, T.n("Nine burning pellets. Uses Silver Shot.")),
+          new Arm("flintlock_pistol", "Flintlock Pistol", Family.PISTOL, 9, 30, 1, 1, T.n("One heavy ball. Hold one in each hand to alternate.")),
+          new Arm("pepperbox_revolver", "Pepperbox Revolver", Family.PISTOL, 7, 10, 6, 2, T.n("Six quick shots, then a long reload. Pairs in both hands.")),
+          new Arm("ember_pistol", "Ember Pistol", Family.PISTOL, 12, 22, 1, 3, T.n("Burning shot that ignites. Pairs in both hands.")),
+          new Arm("eclipse_handcannon", "Eclipse Handcannon", Family.PISTOL, 20, 40, 1, 4, T.n("A shot that tears through every foe in a line.")),
+          new Arm("vesper_aegis", "Vesper Aegis", Family.SHIELD, 0, 0, 100, 2, T.n("Blocking drains 1 health from the attacker.")),
+          new Arm("wolfhide_buckler", "Wolfhide Buckler", Family.SHIELD, 0, 0, 80, 1, T.n("Light. Raises instantly.")),
+          new Arm("dawn_pavise", "Dawn Pavise", Family.SHIELD, 0, 0, 100, 2, T.n("Blocked arrows burn their archer.")),
+          new Arm("gehenite_bulwark", "Gehenite Bulwark", Family.SHIELD, 0, 0, 100, 3, T.n("Blocking returns 30% of the hit.")),
+          new Arm("eclipse_ward", "Eclipse Ward", Family.SHIELD, 0, 0, 100, 4, T.n("Blocking restores 2 energy.")),
+          new Arm("skald_roundshield", "Hearthguard Roundshield", Family.SHIELD, 0, 0, 100, 2, T.n("Oak planks bound in bronze. A wall of the hearth.")));
 
   static final Map<String, Arm> BY_ID = new HashMap<>();
 
@@ -94,7 +95,7 @@ final class Armory {
                   case SCYTHE -> new Item(p.sword(a.tier >= 3 ? ToolMaterial.NETHERITE : ToolMaterial.DIAMOND, a.power - 4, -3f).durability(durability));
                   case BOW -> new BowItem(p.durability(durability).enchantable(1));
                   case CROSSBOW -> new CrossbowItem(p.stacksTo(1).durability(durability).component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY).enchantable(1));
-                  case SHOTGUN, PISTOL -> new Gun(p.stacksTo(1).durability(durability), a);
+                  case SHOTGUN, PISTOL -> new Gun(p.stacksTo(1).durability(durability).enchantable(1), a);
                   case SHIELD ->
                       new ShieldItem(
                           p.durability(durability)
@@ -226,9 +227,10 @@ final class Armory {
     if (a == null) return;
     var tip = e.getToolTip();
     int at = Math.min(1, tip.size());
-    String fam = a.family.name().charAt(0) + a.family.name().substring(1).toLowerCase();
-    tip.add(at, net.minecraft.network.chat.Component.literal(new String[] {"", "Common", "Fine", "Masterwork", "Relic"}[a.tier] + " " + fam).withColor(0xc0a080));
-    tip.add(at + 1, net.minecraft.network.chat.Component.literal(a.info).withColor(0xa0a0a8));
+    String[] fams = {T.n("Scythe"), T.n("Bow"), T.n("Crossbow"), T.n("Shotgun"), T.n("Pistol"), T.n("Shield")};
+    String[] tiers = {"", T.n("Common"), T.n("Fine"), T.n("Masterwork"), T.n("Relic")};
+    tip.add(at, T.k("noctis.ui.weapon_class", "%s %s", T.tr(tiers[a.tier]), T.tr(fams[a.family.ordinal()])).withColor(0xc0a080));
+    tip.add(at + 1, T.tr(a.info).withColor(0xa0a0a8));
   }
 
   // ------------------------------------------------------------------ firearms
@@ -277,7 +279,7 @@ final class Armory {
     var l = p.level();
     boolean bolts = a.id.equals("repeating_crossbow");
     if (!ammo(p, bolts)) {
-      say(p, bolts ? "§7Out of arrows." : "§7Out of Silver Shot.");
+      say(p, bolts ? T.tr("§7Out of arrows.") : T.tr("§7Out of Silver Shot."));
       l.playSound(null, p.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 1, 1.4f);
       p.getCooldowns().addCooldown(stack, 10);
       return;
@@ -287,7 +289,7 @@ final class Armory {
     int fired = stack.getOrDefault(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getIntOr("shots", 0) + 1;
     boolean reload = fired >= magazine;
     net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putInt("shots", reload ? 0 : fired));
-    double speed = Bloodline.is(p, Bloodline.GUNWARDEN) ? .7 : 1;
+    double speed = (Bloodline.is(p, Bloodline.GUNWARDEN) ? .7 : 1) * Enchants.reload(p, stack);
     p.getCooldowns().addCooldown(stack, (int) Math.round((reload && magazine > 1 ? 60 : a.rate) * speed));
     var look = p.getLookAngle();
     var from = p.getEyePosition().add(look.scale(.6)).add(0, -.1, 0);

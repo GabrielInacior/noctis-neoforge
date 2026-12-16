@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:yellow_wool",
+    "minecraft:yellow_wool",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:penitent_rug_edge",
+    "count": 4
+  }
+}

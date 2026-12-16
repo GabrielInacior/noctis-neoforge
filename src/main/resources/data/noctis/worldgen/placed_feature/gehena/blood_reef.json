@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/blood_reef",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },
@@ -16,7 +19,7 @@
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:matching_fluids",
-        "fluids": "minecraft:water"
+        "fluids": "noctis:blood"
       }
     },
     {

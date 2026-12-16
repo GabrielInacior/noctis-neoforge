@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "P": "noctis:dunecypress_planks"
+  },
+  "result": {
+    "id": "noctis:penitent_monk_cot",
+    "count": 1
+  }
+}

@@ -204,12 +204,12 @@ final class Wonders {
           continue;
         }
         force(l, pool.offset(x, -1, z), b("bloodcoral_rock"));
-        force(l, pool.offset(x, 0, z), Blocks.WATER.defaultBlockState());
+        force(l, pool.offset(x, 0, z), Blood.state());
       }
     int h = 6 + r.nextInt(8);
     for (int y = 1; y <= h; y++)
       for (int z = -1; z <= 1; z++) force(l, base.offset(3, y, z), b(r.nextInt(4) == 0 ? "veined_flesh" : "veinrock"));
-    force(l, base.offset(2, h, 0), Blocks.WATER.defaultBlockState());
+    force(l, base.offset(2, h, 0), Blood.state());
     for (int y = 1; y < h; y += 3) set(l, base.offset(2, y, 1), b("blood_vine"));
     for (int y = 2; y < h; y += 4) set(l, base.offset(2, y, -1), b("pustule_block"));
     strew(l, base, r, 5, 8, true);

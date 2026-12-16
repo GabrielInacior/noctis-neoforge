@@ -130,6 +130,11 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
         break;
       }
     }
+    if(state instanceof AvatarRenderState avatar){
+      float lean=bite(avatar.id);
+      bones.get("body").xRot+=lean*.22f;
+      if(bones.containsKey("jaw"))bones.get("jaw").xRot+=lean*.65f;
+    }
     if (state.isCrouching) {
       bones.get("body").xRot += .36f;
       bones.get("body").y += 1.2f;
@@ -157,8 +162,20 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
     return m;
   }
 
+  static final java.util.Map<net.minecraft.world.entity.Entity,Integer> bites=new java.util.WeakHashMap<>();
+  static float bite(int id){
+    var l=net.minecraft.client.Minecraft.getInstance().level;
+    if(l==null||bites.isEmpty())return 0;
+    var who=l.getEntity(id);
+    Integer start=bites.get(who);
+    if(start==null)return 0;
+    int t=who.tickCount-start;
+    if(t>=24){bites.remove(who);return 0;}
+    return (float)(Math.sin(Math.PI*t/24)*(.8+.2*Math.sin(t*.94)));
+  }
   static void render(RenderPlayerEvent.Pre<?> event) {
     var s = event.getRenderState();
+    float lean=bite(s.id);if(lean>0){s.xRot+=lean*23;s.isCrouching=true;}
     var mark = NoctisClient.mark(s.id);
     if (mark == null
         || !mark.active()

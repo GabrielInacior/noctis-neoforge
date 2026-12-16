@@ -1,107 +1,488 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "textures": {
-    "trim": "noctis:block/vesper_court_metal",
-    "wood": "minecraft:block/stripped_dark_oak_log",
-    "particle": "minecraft:block/stripped_dark_oak_log"
+    "canvas": "noctis:block/vesper_tent_canvas",
+    "fringe": "noctis:block/vesper_tent_fringe",
+    "rope": "noctis:block/vesper_tent_rope",
+    "particle": "noctis:block/vesper_tent_canvas"
   },
   "elements": [
     {
       "from": [
-        6.5,
+        5.5,
         0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        1.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            14.5,
+            10.5,
+            16
+          ],
+          "texture": "#rope"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            14.5,
+            10.5,
+            16
+          ],
+          "texture": "#rope"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            14.5,
+            10.5,
+            16
+          ],
+          "texture": "#rope"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            14.5,
+            10.5,
+            16
+          ],
+          "texture": "#rope"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#rope"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#rope"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1.5,
         6.5
       ],
       "to": [
         9.5,
-        16,
+        14,
         9.5
       ],
       "faces": {
         "north": {
-          "texture": "#wood"
+          "uv": [
+            6.5,
+            2,
+            9.5,
+            14.5
+          ],
+          "texture": "#rope"
         },
         "east": {
-          "texture": "#wood"
+          "uv": [
+            6.5,
+            2,
+            9.5,
+            14.5
+          ],
+          "texture": "#rope"
         },
         "south": {
-          "texture": "#wood"
+          "uv": [
+            6.5,
+            2,
+            9.5,
+            14.5
+          ],
+          "texture": "#rope"
         },
         "west": {
-          "texture": "#wood"
+          "uv": [
+            6.5,
+            2,
+            9.5,
+            14.5
+          ],
+          "texture": "#rope"
         },
         "up": {
-          "texture": "#wood"
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#rope"
         },
         "down": {
-          "texture": "#wood"
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#rope"
         }
       }
     },
     {
       "from": [
         6,
-        2,
-        6
-      ],
-      "to": [
-        10,
         4,
+        6
+      ],
+      "to": [
+        10,
+        5,
         10
       ],
       "faces": {
         "north": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ],
+          "texture": "#canvas"
         },
         "east": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ],
+          "texture": "#canvas"
         },
         "south": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ],
+          "texture": "#canvas"
         },
         "west": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ],
+          "texture": "#canvas"
         },
         "up": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#canvas"
         },
         "down": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#canvas"
         }
       }
     },
     {
       "from": [
         6,
-        12,
+        8,
         6
       ],
       "to": [
         10,
-        14,
+        9,
         10
       ],
       "faces": {
         "north": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            7,
+            10,
+            8
+          ],
+          "texture": "#canvas"
         },
         "east": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            7,
+            10,
+            8
+          ],
+          "texture": "#canvas"
         },
         "south": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            7,
+            10,
+            8
+          ],
+          "texture": "#canvas"
         },
         "west": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            7,
+            10,
+            8
+          ],
+          "texture": "#canvas"
         },
         "up": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#canvas"
         },
         "down": {
-          "texture": "#trim"
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#canvas"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        12.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        14,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            2,
+            10.5,
+            3.5
+          ],
+          "texture": "#rope"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            2,
+            10.5,
+            3.5
+          ],
+          "texture": "#rope"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            2,
+            10.5,
+            3.5
+          ],
+          "texture": "#rope"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            2,
+            10.5,
+            3.5
+          ],
+          "texture": "#rope"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#rope"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#rope"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        14,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": "#canvas"
+        },
+        "east": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": "#canvas"
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": "#canvas"
+        },
+        "west": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": "#canvas"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#canvas"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#canvas"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        15,
+        7.5
+      ],
+      "to": [
+        8.5,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            1
+          ],
+          "texture": "#fringe"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            1
+          ],
+          "texture": "#fringe"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            1
+          ],
+          "texture": "#fringe"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            1
+          ],
+          "texture": "#fringe"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#fringe"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#fringe"
         }
       }
     }
-  ]
+  ],
+  "render_type": "minecraft:cutout"
 }

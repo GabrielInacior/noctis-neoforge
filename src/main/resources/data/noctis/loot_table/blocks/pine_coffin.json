@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "noctis:blocks/pine_coffin",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:pine_coffin",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "noctis:pine_coffin",
+              "properties": {
+                "part": "head"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

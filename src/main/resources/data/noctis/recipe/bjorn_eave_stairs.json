@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:bjorn_shingle_stairs",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:bjorn_eave_stairs",
+    "count": 1
+  }
+}

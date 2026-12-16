@@ -34,57 +34,58 @@ import net.neoforged.neoforge.registries.*;
 public class Noctis {
   static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("noctis");
   static final String[] IDS = {"grimorio", "calice", "presa", "medalha", "elixir", "espelho"};
-  static final String[] NAME = {"Mortal", "Vampire", "Werewolf", "Hunter"};
-  static final String[] ENERGY = {"", "Blood", "Fury", "Focus"};
-  static final String[] FORM = {"", "Nightwing", "Direwolf", "Dawnwarden"};
+  static final String[] NAME = {T.n("Mortal"), T.n("Vampire"), T.n("Werewolf"), T.n("Hunter")};
+  static final String[] NAME_LC = {"", T.n("vampire"), T.n("werewolf"), T.n("hunter")};
+  static final String[] ENERGY = {"", T.n("Blood"), T.n("Fury"), T.n("Focus")};
+  static final String[] FORM = {"", T.n("Nightwing"), T.n("Direwolf"), T.n("Dawnwarden")};
   static final int[] NEED = {
     0, 1, 0, 4, 2, 8, 5, 80, 0, 0, 256, 512, 2, 8, 4096, 8192, 256, 512, 1024, 2048
   };
   static final String[][] TREE = {
     {},
-    {"Thirst", "Rapture", "Veil", "Eclipse", "Blood Rush", "Night Sight", "Frugality", "Immortal"},
-    {"Scent", "Frenzy", "Kinship", "Alpha", "Wild Heart", "Moon Leap", "Instinct", "Undying"},
+    {T.n("Thirst"), T.n("Rapture"), T.n("Veil"), T.n("Eclipse"), T.n("Blood Rush"), T.n("Night Sight"), T.n("Frugality"), T.n("Immortal")},
+    {T.n("Scent"), T.n("Frenzy"), T.n("Kinship"), T.n("Alpha"), T.n("Wild Heart"), T.n("Moon Leap"), T.n("Instinct"), T.n("Undying")},
     {
-      "Discipline",
-      "Triage",
-      "Patience",
-      "Oracle",
-      "Second Wind",
-      "True Sight",
-      "Resolve",
-      "Last Light"
+      T.n("Discipline"),
+      T.n("Triage"),
+      T.n("Patience"),
+      T.n("Oracle"),
+      T.n("Second Wind"),
+      T.n("True Sight"),
+      T.n("Resolve"),
+      T.n("Last Light")
     }
   };
   static final String[][] LORE = {
     {},
     {
-      "Gain 10 extra Blood per bite.",
-      "Heal 5 HP per bite instead of 2.",
-      "Stay in Nightwing for 20s instead of 12s.",
-      "Resist damage in Nightwing.",
-      "Bites grant Speed II for 6s.",
-      "See in darkness during Nightwing.",
-      "Transform for 20 Blood instead of 30.",
-      "Recover 6 HP on transformation."
+      T.n("Gain 10 extra Blood per bite."),
+      T.n("Heal 5 HP per bite instead of 2."),
+      T.n("Stay in Nightwing for 20s instead of 12s."),
+      T.n("Resist damage in Nightwing."),
+      T.n("Bites grant Speed II for 6s."),
+      T.n("See in darkness during Nightwing."),
+      T.n("Transform for 20 Blood instead of 30."),
+      T.n("Recover 6 HP on transformation.")
     },
     {
-      "Gain 10 extra Fury per monster kill.",
-      "Heal 3 HP per monster kill.",
-      "Stay in Direwolf for 20s instead of 12s.",
-      "Gain Strength II in Direwolf.",
-      "Kills grant 6s of resistance.",
-      "Jump higher in Direwolf.",
-      "Transform for 20 Fury instead of 30.",
-      "Recover 6 HP on transformation."
+      T.n("Gain 10 extra Fury per monster kill."),
+      T.n("Heal 3 HP per monster kill."),
+      T.n("Stay in Direwolf for 20s instead of 12s."),
+      T.n("Gain Strength II in Direwolf."),
+      T.n("Kills grant 6s of resistance."),
+      T.n("Jump higher in Direwolf."),
+      T.n("Transform for 20 Fury instead of 30."),
+      T.n("Recover 6 HP on transformation.")
     },
     {
-      "Gain 10 extra Focus per monster kill.",
-      "Heal 3 HP per monster kill.",
-      "Stay in Dawnwarden for 20s instead of 12s.",
-      "Reveal monsters within 16 blocks.",
-      "Kills grant Speed II for 6s.",
-      "See in darkness during Dawnwarden.",
-      "Transform for 20 Focus instead of 30.",
+      T.n("Gain 10 extra Focus per monster kill."),
+      T.n("Heal 3 HP per monster kill."),
+      T.n("Stay in Dawnwarden for 20s instead of 12s."),
+      T.n("Reveal monsters within 16 blocks."),
+      T.n("Kills grant Speed II for 6s."),
+      T.n("See in darkness during Dawnwarden."),
+      T.n("Transform for 20 Focus instead of 30."),
       "Recover 6 HP on transformation."
     }
   };
@@ -104,6 +105,7 @@ public class Noctis {
     Evershade.init(bus);
     Sounds.init(bus);
     Runes.init(bus);
+    Polish.init(bus);
     Web.init();
     Arts.init();
     Bloodline.init();
@@ -119,13 +121,19 @@ public class Noctis {
     Fiends.init(bus);
     Denizens.init(bus);
     Foundry.register(bus);
+    Rooftop.init();
     Decor.init();
+    Salon.init();
+    Coffin.init();
+    Sigil.init();
+    Mist.init(bus);
     Crypt.init();
     Gore.init(bus);
     Chandeliers.init();
     Hall.init(bus);
     StructureFree.init(bus);
     Hellfire.init(bus);
+    Blood.init(bus);
     Eggs.init(bus);
     Exclusive.init();
     Voices.init();
@@ -160,14 +168,19 @@ public class Noctis {
                     (params, out) -> {
                       relics.forEach(r -> out.accept(r.get()));
                       Foundry.items.values().forEach(r -> out.accept(r.get()));
+                      Polish.tab(out::accept);
                     })
                 .build());
     tabs.register("architecture", () -> CreativeModeTab.builder()
-        .title(Component.literal("Noctis • Architecture"))
+        .title(T.tr("Noctis • Architecture"))
         .icon(() -> Foundry.item("vesper_chalice").getDefaultInstance())
         .displayItems((params, out) -> {
           for (String id : Lancet.IDS) out.accept(Foundry.item(id));
           for (var piece : Decor.ALL) out.accept(Foundry.item(piece.id()));
+          for (var piece : Salon.ALL) out.accept(Foundry.item(piece.id()));
+          for (var id : Coffin.IDS) out.accept(Foundry.item(id));
+        out.accept(Foundry.item("ascension_sigil"));
+        out.accept(Foundry.item("veilglass_lens"));
         }).build());
     tabs.register(bus);
   }
@@ -181,6 +194,8 @@ public class Noctis {
   void clonePlayer(PlayerEvent.Clone e) {
     var d = data(e.getOriginal()).copy();
     d.remove("end");
+    d.remove("feeding");
+    d.remove("proclamation");
     e.getEntity().getPersistentData().put("noctis", d);
   }
 
@@ -208,19 +223,43 @@ public class Noctis {
     p.sendSystemMessage(Component.literal(s));
   }
 
+  static void say(ServerPlayer p, Component s) {
+    p.sendSystemMessage(s);
+  }
+
+  /** Display words in the client's language (client screens only; servers send Components). */
+  static String energy(int f) {
+    return TC.s(ENERGY[f]);
+  }
+
+  static String formName(int f) {
+    return TC.s(FORM[f]);
+  }
+
+  static String pactName(int f) {
+    return TC.s(NAME[f]);
+  }
+
   static void buff(LivingEntity p, Holder<MobEffect> b, int ticks, int amp) {
     p.addEffect(new MobEffectInstance(b, ticks, amp, false, false));
   }
 
   /**
-   * Stage II needs 20 renown and one Trial boss. Stage III needs 50 renown and the three
-   * Sovereigns. Characters created before the gates keep the stage their renown had earned.
+   * Stage II needs Blood Level 8 and one Trial boss. Stage III needs Blood Level 20 and the three
+   * Sovereigns.
    */
   static int stage(Player p) {
-    int xp = get(p, "xp");
-    int earned = xp >= 50 && get(p, "wins") == 7 ? 3 : xp >= 20 && get(p, "trials") != 0 ? 2 : 1;
-    int byRenown = xp >= 50 ? 3 : xp >= 20 ? 2 : 1;
-    return Math.max(earned, Math.min(get(p, "legacy"), byRenown));
+    int level = rank(p);
+    return level >= STAGE_3 && get(p, "wins") == 7 ? 3 : level >= STAGE_2 && get(p, "trials") != 0 ? 2 : 1;
+  }
+
+  /** Blood Levels that gate the road. Renown (kills) no longer opens anything. */
+  static final int FIRST_STEPS = 2, TRIALS = 6, STAGE_2 = 8, ELDERS = 18, STAGE_3 = 28, VHARN = 40, NYX = 50,
+      GEHENA = 55, GEHENA_KINGS = 70, SERAPH = 90;
+
+  /** How far a character has come: its Blood Level. */
+  static int rank(Player p) {
+    return Web.level(p);
   }
 
   static int cap(Player p) {
@@ -240,15 +279,11 @@ public class Noctis {
       Web.sync(sp);
       Arts.sync(sp);
     }
-    if (e.getEntity() instanceof ServerPlayer p && get(p, "gated") == 0) {
-      put(p, "gated", 1);
-      if (get(p, "intro") != 0) put(p, "legacy", get(p, "xp") >= 50 ? 3 : get(p, "xp") >= 20 ? 2 : 1);
-    }
     if (e.getEntity() instanceof ServerPlayer p && get(p, "intro") == 0) {
       put(p, "intro", 1);
       if (!p.addItem(relics.getFirst().get().getDefaultInstance()))
         p.drop(relics.getFirst().get().getDefaultInstance(), false);
-      say(p, "§6NOCTIS §7• Press K to open the Grimoire or type /noctis");
+      say(p, T.tr("§6NOCTIS §7• Use your Noctis Atlas to explore the three pacts."));
     }
   }
 
@@ -271,7 +306,7 @@ public class Noctis {
                     int node = -1;
                     for (var t : Web.TALENT_OF.entrySet()) if (t.getValue() == s) node = t.getKey();
                     if (get(p, "path") == 0 || skill(p, s) || !Web.take(p, node))
-                      say(p, "§cTake it in the Blood Web (J): it needs points, Blood Level and a path.");
+                      say(p, T.tr("§cTake it in the Blood Web (J): it needs points, Blood Level and a path."));
                     menu(p);
                     return 1;
                   }));
@@ -306,13 +341,13 @@ public class Noctis {
                         c -> {
                           var p = c.getSource().getPlayerOrException();
                           if (!Web.take(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "node")))
-                            say(p, "§7Choose a node linked to your web, with a point to spend.");
+                            say(p, T.tr("§7Choose a node linked to your web, with a point to spend."));
                           return 1;
                         })));
     cmd.then(
         literal("equip")
             .then(
-                net.minecraft.commands.Commands.argument("slot", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 5))
+                net.minecraft.commands.Commands.argument("slot", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 6))
                     .then(
                         net.minecraft.commands.Commands.argument("art", com.mojang.brigadier.arguments.IntegerArgumentType.integer(-1))
                             .executes(
@@ -359,7 +394,7 @@ public class Noctis {
             .executes(
                 c -> {
                   var p = c.getSource().getPlayerOrException();
-                  if (!Hall.enter(p)) say(p, "§7The Hall of Oaths opens to a bound player who has not sworn a bloodline yet.");
+                  if (!Hall.enter(p)) say(p, T.tr("§7The Hall of Oaths opens to a bound player who has not sworn a bloodline yet."));
                   return 1;
                 })
             .then(
@@ -383,36 +418,33 @@ public class Noctis {
                       && !active(p, "end")) {
                     Web.reset(p);
                     data(p).putLong("reset", now(p) + 1200);
-                  } else say(p, "§7Wait for form and respec cooldowns.");
+                  } else say(p, T.tr("§7Wait for form and respec cooldowns."));
                   menu(p);
                   return 1;
                 }));
     e.getDispatcher().register(cmd);
   }
 
-  static int points(Player p) {
-    return Math.min(16, get(p, "xp") / 5) - Integer.bitCount(get(p, "tree"));
-  }
-
+  /** Talent title in the client's language. */
   static String title(int f, int n) {
-    if (n < 8) return TREE[f][n];
-    if (n < 12) return Powers.NAMES[f][n - 7];
-    if (n < 16) return new String[] {"Conduit", "Haste", "Reach", "Rebirth"}[n - 12];
-    return new String[] {"Swift Step", "Echo", "Bastion", "Ascension"}[n - 16];
+    if (n < 8) return TC.s(TREE[f][n]);
+    if (n < 12) return TC.s(Powers.NAMES[f][n - 7]);
+    if (n < 16) return TC.s(new String[] {T.n("Conduit"), T.n("Haste"), T.n("Reach"), T.n("Rebirth")}[n - 12]);
+    return TC.s(new String[] {T.n("Swift Step"), T.n("Echo"), T.n("Bastion"), T.n("Ascension")}[n - 16]);
   }
 
   static String description(int f, int n) {
-    if (n < 8) return LORE[f][n];
-    if (n < 12) return Powers.INFO[f][n - 7];
+    if (n < 8) return TC.s(LORE[f][n]);
+    if (n < 12) return TC.s(Powers.INFO[f][n - 7]);
     if (n < 16)
-      return new String[] {
-            "All arts cost 2 less energy.",
-            "Reduce all art cooldowns by 1s.",
-            "Area powers reach 2 blocks farther.",
-            "Restore 2 HP whenever you cast an art."
+      return TC.s(new String[] {
+            T.n("All arts cost 2 less energy."),
+            T.n("Reduce all art cooldowns by 1s."),
+            T.n("Area powers reach 2 blocks farther."),
+            T.n("Restore 2 HP whenever you cast an art.")
           }
-          [n - 12];
-    return "Reduce " + Powers.NAMES[f][n - 15] + " cooldown by " + Powers.CD[n - 15] / 3 + "s.";
+          [n - 12]);
+    return TC.s("Reduce %s cooldown by %ss.", TC.s(Powers.NAMES[f][n - 15]), Powers.CD[n - 15] / 3);
   }
 
   static void menu(ServerPlayer p) {
@@ -444,15 +476,15 @@ public class Noctis {
                   : 0;
       if (seal == 0) return InteractionResult.PASS;
       if (ctx.getPlayer() instanceof ServerPlayer p) {
-        if (get(p, "path") == 0 || get(p, "xp") < 5)
-          say(p, "§7The altar requires a pact and 5 renown.");
+        if (get(p, "path") == 0 || rank(p) < FIRST_STEPS)
+          say(p, T.tr("§7The altar requires a pact and Blood Level %s.", FIRST_STEPS));
         else {
           put(p, "seal", seal);
           say(
               p,
               seal == 1
-                  ? "§cCrimson Seal • Kills in form restore 2 hearts."
-                  : "§bLunar Seal • Form cooldown reduced to 26 seconds.");
+                  ? T.tr("§cCrimson Seal • Kills in form restore 2 hearts.")
+                  : T.tr("§bLunar Seal • Form cooldown reduced to 26 seconds."));
           p.level()
               .sendParticles(
                   ParticleTypes.ENCHANT,
@@ -471,22 +503,21 @@ public class Noctis {
 
     @Override
     public InteractionResult use(Level l, Player user, InteractionHand hand) {
+      if(id==0 && l.isClientSide())CodexScreen.open(0);
       if (user instanceof ServerPlayer p) {
         int f = get(p, "path");
         if (id == 0) {
-          if (p.isShiftKeyDown()) transform(p);
-          else menu(p);
+          Deeds.award(p,"codex");
         } else if (id == 5) travel(p);
         else if (id == 4 && (f == 0 || !p.isShiftKeyDown()))
-          say(p, "§cSneak and use to erase your pact and skills.");
-        else if (id != 4 && f != 0) say(p, "§7Your soul is already bound.");
+          say(p, T.tr("§cSneak and use to erase your pact and skills."));
+        else if (id != 4 && f != 0) say(p, T.tr("§7Your soul is already bound."));
         else {
           put(p, "path", id == 4 ? 0 : id);
           put(p, "wins", 0);
           put(p, "trials", 0);
           put(p, "line", 0);
           data(p).remove("web");
-          put(p, "legacy", 0);
           put(p, "royals", 0);
           put(p, "gateStage", 0);
           put(p, "alchemy", 0);
@@ -506,9 +537,9 @@ public class Noctis {
           Web.sync(p);
           Arts.sync(p);
           Ledger.screen(p, -3);
+          Herald.queue(p,id==4?0:id);
           // A new pact has no school yet: the Hall of Oaths is where a bloodline is chosen.
           if (id != 4 && get(p, "nohall") == 0 && Hall.enter(p)) return InteractionResult.SUCCESS;
-          menu(p);
         }
       }
       return InteractionResult.SUCCESS;
@@ -558,45 +589,18 @@ public class Noctis {
       buff(p, WATER_BREATHING, 600, 0);
       return;
     }
-    say(p, "§7No safe passage. Try again on solid ground.");
+    say(p, T.tr("§7No safe passage. Try again on solid ground."));
   }
 
   /** A pact without a bloodline has no school yet: the player is told how to find one. */
   static void schoolless(ServerPlayer p) {
     if (active(p, "schoolWarn")) return;
     data(p).putLong("schoolWarn", now(p) + 60);
-    say(p, "§7Your blood has no school yet. §fSwear the Oath of a bloodline §7to awaken your form, powers, arts and the Blood Web.");
+    say(p, T.tr("§7Your blood has no school yet. §fSwear the Oath of a bloodline §7to awaken your form, powers, arts and the Blood Web."));
   }
 
   static void transform(ServerPlayer p) {
-    int f = get(p, "path");
-    if (f != 0 && Bloodline.line(p) < 0) {
-      schoolless(p);
-      return;
-    }
-    if (p.isSpectator()
-        || !p.isAlive()
-        || f == 0
-        || get(p, "power") < (skill(p, 6) ? 20 : 30)
-        || active(p, "cool")) {
-      say(p, "§7Requires a pact, enough energy and a ready form.");
-      return;
-    }
-    gain(p, skill(p, 6) ? -20 : -30);
-    if (skill(p, 7)) p.heal(6);
-    data(p).putLong("end", now(p) + (skill(p, 2) ? 400 : 240));
-    data(p).putLong("cool", now(p) + (get(p, "seal") == 2 ? 520 : 700));
-    Ledger.form(p, f);
-    if (winged(f, Bloodline.line(p), stage(p))) {
-      // Winged forms fly; Arts' bat-form tick takes flight away again when the form ends.
-      data(p).putLong("batform", data(p).getLongOr("end", 0));
-      p.getAbilities().mayfly = true;
-      p.onUpdateAbilities();
-    }
-    Veil.transformed(p);
-    p.level().playSound(null, p.blockPosition(), Sounds.get(f == 1 ? "art.transform_vampire" : f == 2 ? "art.transform_wolf" : "art.transform_hunter"), net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 1);
-    Deeds.award(p, "form");
-    say(p, "§d◆ " + FORM[f]);
+    Forms.cast(p);
   }
 
   /**
@@ -605,7 +609,8 @@ public class Noctis {
    */
   static double formScale(int f, int line, int stage) {
     if (f == 1) return stage <= 1 ? -.55 : stage == 2 ? 0 : line == Bloodline.DRAUGR || line == Bloodline.VESPER ? .3 : .2;
-    if (f == 2) return stage <= 1 ? -.15 : stage == 2 ? .15 : line == Bloodline.MOONHOWL ? .1 : .3;
+    if (f == 2 && line == Bloodline.BJORN) return stage <= 1 ? -.1 : stage == 2 ? 0 : .4; // the bear forms are bulkier than any wolf
+    if (f == 2) return stage <= 1 ? -.15 : stage == 2 ? .15 : line == Bloodline.MOONHOWL ? .1 : .3; // the wolf rigs themselves were stretched taller in tools/forms.py
     return stage >= 3 ? .15 : 0;
   }
 
@@ -625,6 +630,7 @@ public class Noctis {
 
   void tick(PlayerTickEvent.Post e) {
     if (!(e.getEntity() instanceof ServerPlayer p)) return;
+    Herald.tick(p);Feeding.tick(p);
     int f = get(p, "path");
     if (f == 0) return;
     var l = p.level();
@@ -649,7 +655,11 @@ public class Noctis {
       Ledger.form(p, 0);
     }
     if (p.tickCount % 10 != 0) return;
-    if (p.tickCount % 20 == 0) Ledger.form(p, on ? f : 0);
+    if (p.tickCount % 20 == 0) {
+      Ledger.form(p, on ? f : 0);
+      PassiveEnergy.tick(p);
+      Forms.tick(p);
+    }
     if (p.tickCount % 10 == 0) Ledger.screen(p, -3);
     int line = Bloodline.line(p);
     scale(p, on ? formScale(f, line, stage(p)) : 0);
@@ -708,27 +718,13 @@ public class Noctis {
         || e.getHand() != InteractionHand.MAIN_HAND
         || !p.getMainHandItem().isEmpty()
         || active(p, "bite")) return;
-    if (!(e.getTarget() instanceof LivingEntity m)
-        || !(m instanceof net.minecraft.world.entity.animal.Animal || m instanceof Villager))
-      return;
-    if (m.hurtServer(p.level(), p.damageSources().playerAttack(p), 4)) {
-      data(p).putLong("bite", now(p) + 100);
-      if (p.getOffhandItem().is(Items.GLASS_BOTTLE)) {
-        Foundry.consume(p, p.getOffhandItem());
-        Foundry.reward(p, Foundry.item("blood_vial"));
-      } else gain(p, (skill(p, 0) ? 30 : 20) + Veil.fed(p, m));
-      p.heal(skill(p, 1) ? 5 : 2);
-      if (skill(p, 4)) buff(p, SPEED, 120, 1);
-      p.level()
-          .sendParticles(
-              ParticleTypes.CRIMSON_SPORE, m.getX(), m.getEyeY(), m.getZ(), 25, .2, .2, .2, 0);
-      Deeds.award(p, "feed");
-      e.setCancellationResult(InteractionResult.SUCCESS);
-      e.setCanceled(true);
-    }
+    if (!(e.getTarget() instanceof LivingEntity m)|| !Feeding.start(p,m))return;
+    e.setCancellationResult(InteractionResult.SUCCESS);
+    e.setCanceled(true);
   }
 
   void kill(LivingDeathEvent e) {
+    if(e.getSource().getEntity() instanceof ServerPlayer killer && get(killer,"path")!=0)OathStanding.kill(killer,e.getEntity());
     if (!(e.getSource().getEntity() instanceof ServerPlayer p)
         || !(e.getEntity() instanceof Monster)
         || get(p, "path") == 0) return;
@@ -748,8 +744,5 @@ public class Noctis {
         else buff(p, SPEED, 120, 1);
       }
     }
-    if (get(p, "xp") == 20 || get(p, "xp") == 50)
-      say(p, "§6Your blood awakens • Stage " + stage(p));
-    if (get(p, "xp") % 5 == 0 && get(p, "xp") <= 80) say(p, "§6+1 skill point • /noctis");
   }
 }

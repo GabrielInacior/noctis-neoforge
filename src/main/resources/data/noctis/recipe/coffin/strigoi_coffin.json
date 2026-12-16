@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:pine_coffin",
+    "minecraft:vine",
+    "minecraft:vine",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "noctis:strigoi_coffin",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/penitent_monk_cot"
+    },
+    "facing=east": {
+      "model": "noctis:block/penitent_monk_cot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/penitent_monk_cot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/penitent_monk_cot",
+      "y": 270
+    }
+  }
+}

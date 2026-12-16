@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#noctis:accessory/ring",
+    "#noctis:accessory/belt",
+    "#noctis:accessory/pin",
+    "#noctis:accessory/charm",
+    "#noctis:accessory/relic",
+    "#noctis:accessory/amulet"
+  ]
+}

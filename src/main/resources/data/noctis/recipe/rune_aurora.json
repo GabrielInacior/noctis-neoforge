@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:glowstone_dust",
+    "noctis:silver_ingot"
+  ],
+  "result": {
+    "id": "noctis:rune_aurora"
+  }
+}

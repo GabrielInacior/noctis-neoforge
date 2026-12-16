@@ -3,8 +3,8 @@ multi_noise biome table, GameTest preset entry, biome names and a top-down biome
 
 Run from the repository root:  python tools/gehena_world.py   (after tools/flora.py and tools/gehena_ground.py)
 Writes only data/asset JSON (and docs/gallery/gehena-biomes-0.3.png). Idempotent.
-Gehena carries no vanilla terrain: every block state written here is a Noctis block, except air, water
-(the biome colours it into blood), lava, bedrock and fire. The script fails if any other vanilla block or
+Gehena carries no vanilla terrain: every block state written here is a Noctis block (blood is the only liquid;
+there is no water at all, br.noctis.Blood), except air, lava (converted to hellfire at chunk load), bedrock and fire. The script fails if any other vanilla block or
 any vanilla configured/placed feature reaches a Gehena biome. If the patched Minecraft jar exists under
 build/moddev/artifacts, every referenced vanilla id (features, carvers, noises, density functions,
 particles, sounds, entities, tags) is checked.
@@ -21,7 +21,7 @@ JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar
 G = 'noctis:gehena/'
 WRITTEN = []
 # The only vanilla block states allowed in Gehena terrain and features.
-VANILLA_OK = {'air', 'cave_air', 'water', 'lava', 'bedrock', 'fire', 'soul_fire'}
+VANILLA_OK = {'air', 'cave_air', 'lava', 'bedrock', 'fire', 'soul_fire'}
 
 
 def put(p, v):
@@ -179,7 +179,7 @@ surface = [
         cond(UNDER, seq(cond(noise('surface', 0.48), B('flesh_block')), B('charnel_loam'))))),
     cond(biome('weeping_grove'), seq(
         cond(FLOOR, seq(
-            pools(60, 63, 0.0, B('water', level=0)),
+            pools(60, 63, 0.0, B('blood', level=0)),
             cond(STEEP, B('gravemire')),
             cond(DRY, seq(
                 cond(noise('surface', -1.0, -0.88), B('gravemire')),
@@ -201,7 +201,7 @@ surface = [
         cond(UNDER, B('pale_loam')))),
     cond(biome('mirror_lakes'), seq(
         cond(FLOOR, seq(
-            pools(59, 63, -0.1, B('water', level=0)),
+            pools(59, 63, -0.1, B('blood', level=0)),
             cond(DRY, seq(
                 cond(NOT(yabove(66)), B('mirrorstone')),
                 cond(STEEP, B('mirrorstone')),
@@ -336,7 +336,7 @@ surface_rule = seq(
 ns = V.json('worldgen/noise_settings/overworld.json')
 ns = json.loads(OW.sub(G, json.dumps(ns)))
 ns['default_block'] = state('abyssal_slate', axis='y')
-ns['default_fluid'] = state('water', level=0)
+ns['default_fluid'] = state('blood', level=0)  # aquifers and the sea fill with blood (br.noctis.Blood); Gehena has no water
 ns['sea_level'] = 63
 ns['aquifers_enabled'] = True
 ns['ore_veins_enabled'] = False
@@ -420,7 +420,7 @@ DEEP_CARVERS = [G + 'cavern', G + 'grotto', G + 'cathedral', G + 'canyon', G + '
 
 # ---------------------------------------------------------------- features
 AIR = {'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:air'}
-WATERP = {'type': 'minecraft:matching_fluids', 'fluids': 'minecraft:water'}
+WATERP = {'type': 'minecraft:matching_fluids', 'fluids': 'noctis:blood'}
 
 
 def SP(n, **p):
@@ -626,7 +626,7 @@ feature('obsidian_spike', column([(UI(2, 14, 'minecraft:biased_to_bottom'), WP((
 feature('spire_shard', column([(UI(4, 22), WP((state('nightstone'), 5), (state('ashen_basalt', axis='y'), 3), (state('gilded_nightstone'), 1)))]),
         cluster(3, 2, 3))
 # --- Glacier of Sorrow: rime cover, sorrow ice sheets on still water, packed ice patches
-feature('ice_sheet', disk(SP('sorrow_ice'), (2, 5), 0, 'water'), [count(6), SQUARE, hmap('WORLD_SURFACE_WG'), offset(0, -1), BIOME])
+feature('ice_sheet', disk(SP('sorrow_ice'), (2, 5), 0, 'blood'), [count(6), SQUARE, hmap('WORLD_SURFACE_WG'), offset(0, -1), BIOME])
 feature('glacier_ice_patch', disk(SP('packed_sorrow_ice'), (2, 4), 1, 'rime_snow_block', 'rimeslate'), [count(2), SQUARE, hmap('WORLD_SURFACE_WG'), offset(0, -1), BIOME])
 feature('rime_cover', simple(WP((state('rime_snow', layers=1), 5), (state('rime_snow', layers=2), 2), (state('rime_snow', layers=3), 1))),
         [count(48), SQUARE, hmap('MOTION_BLOCKING'), BIOME, filt(floor_probe('rime_snow'))])
@@ -641,17 +641,35 @@ feature('amber_pillar', column([(UI(2, 7), SP('amber_masonry')), (WL((0, 2), (1,
         [rarity(24), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, count(UI(2, 5)), offset(5), hmap('WORLD_SURFACE_WG'),
          filt(all_of(AIR, blocks('dune_sand', 'dunesandstone', offset=[0, -1, 0])))])
 # --- Lakes underground: blood in the vein caverns and the maw, ice in the catacombs, lava in the deep
-feature('blood_lake', lake(SP('water', level=0), SP('veinrock')), [rarity(2), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
-feature('maw_blood_lake', lake(SP('water', level=0), SP('flesh_block')), [count(2), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
+feature('blood_lake', lake(SP('blood', level=0), SP('veinrock')), [rarity(2), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
+feature('maw_blood_lake', lake(SP('blood', level=0), SP('flesh_block')), [count(2), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
 feature('ice_lake', lake(SP('sorrow_ice'), SP('packed_sorrow_ice')), [rarity(3), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
 feature('deep_lava_lake', lake(SP('lava', level=0), SP('abyssal_slate', axis='y')),
         [rarity(9), SQUARE, hrange({'absolute': 0}, {'below_top': 0})] + UNDERGROUND)
 # --- Surface blood pools rimmed with blood mud (Thornlands, Charnel Fields)
-feature('blood_pools', lake(SP('water', level=0), SP('blood_mud')), [rarity(9), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
-# --- Springs: blood (water) and lava leak from Gehena rock only
+feature('blood_pools', lake(SP('blood', level=0), SP('blood_mud')), [rarity(9), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
+# --- Blood in every biome: a surface lake rimmed with the biome's own stone (about two per 100x100 blocks), a
+# meandering stream (br.noctis.Blood.Brook) and, in the cave biomes that had none, underground lakes. The
+# Sanguine Sea is blood already. Water does not exist in Gehena.
+LAKE_RIM = {'thornlands': 'blood_mud', 'weeping_grove': 'blood_mud', 'charnel_fields': 'blood_mud', 'ivory_wastes': 'ivorite',
+            'mirror_lakes': 'mirrorstone', 'ember_fen': 'ashen_basalt', 'obsidian_spires': 'nightstone', 'glacier_of_sorrow': 'rimeslate',
+            'salt_of_ashes': 'saltstone', 'penitent_dunes': 'dunesandstone'}
+DEEP_RIM = {'hollow_deeps': 'hollowstone', 'frozen_catacombs': 'catacomb_slate'}
+BLOOD_FEATS = {}
+CF['blood_stream'] = wonder('blood_stream')
+for _b, _rim in LAKE_RIM.items():
+    feature('blood_lake_' + _b, lake(SP('blood', level=0), SP(_rim)), [rarity(12), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME])
+    BLOOD_FEATS[_b] = ['blood_lake_' + _b, 'blood_stream']
+for _b, _rim in DEEP_RIM.items():
+    feature('deep_blood_lake_' + _b, lake(SP('blood', level=0), SP(_rim)), [rarity(3), SQUARE, hrange({'absolute': -54}, {'absolute': 40})] + UNDERGROUND)
+    BLOOD_FEATS[_b] = ['deep_blood_lake_' + _b]
+use('blood_stream', G + 'blood_stream', on_surface(7))
+# --- Springs: blood and lava leak from Gehena rock only
 for k, fluid in (('spring_blood', 'water'), ('spring_lava', 'lava')):
     c = V.json('worldgen/configured_feature/' + ('spring_water' if fluid == 'water' else 'spring_lava_overworld') + '.json')
     c['config']['valid_blocks'] = '#noctis:gehena_stone'
+    if fluid == 'water':  # springs of blood: the fluid state of the source block (falling, so it runs from the wall)
+        c['config']['state'] = {'Name': 'noctis:blood', 'Properties': {'falling': 'true'}}
     pl = V.json('worldgen/placed_feature/' + ('spring_water' if fluid == 'water' else 'spring_lava') + '.json')['placement']
     feature(k, c, pl)
 # --- Vein Caverns: gore-sod floors, flesh ceilings, sinew strands, blood stalactites and stalagmites
@@ -978,6 +996,8 @@ STEPS = [
       'ghost_blooms'),
     g('rime_cover'),
 ]
+STEPS[1] += g(*[f for fs in BLOOD_FEATS.values() for f in fs if f != 'blood_stream'])
+STEPS[2] = g('blood_stream') + STEPS[2]
 ALL_FEATURES = [f for s in STEPS for f in s]
 assert len(ALL_FEATURES) == len(set(ALL_FEATURES)), 'feature listed in two steps'
 assert set(f[len(G):] for f in ALL_FEATURES if f.startswith(G)) == set(PF), set(PF) ^ set(f[len(G):] for f in ALL_FEATURES if f.startswith(G))
@@ -1065,17 +1085,23 @@ def tint(base, target, k):
 
 
 # How strongly each channel leans to the house colour. Fog carries the house most; sky stays dark.
+# Gehena's sky is always blood red, in every region; a biome only shifts its depth and hue a little.
+BLOOD_SKY, SKY_RED = '#780c10', 0.8
 LEAN = {'sky': 0.18, 'fog': 0.4, 'water': 0.3, 'water_fog': 0.25, 'grass': 0.3, 'foliage': 0.4}
-EXACT_WATER = {'sanguine_sea': '#5a0610', 'mirror_lakes': '#9fb7ff'}  # colours fixed by the design brief
+EXACT_WATER = {'sanguine_sea': '#5a0610', 'mirror_lakes': '#9fb7ff'}  # colours fixed by the design brief (mirror_lakes is now pulled to blood too)
+BLOOD_WATER, BLOOD_FOG = '#7a0a1a', '#3a0208'
 
 
 def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats, mobs,
               carvers=SURF_CARVERS, parts=(), sound=None, track=None, fog_end=None, water_fog_end=None, extra=None, spawn_costs=None):
     assert f'Map.entry("{id}", {house})' in _gehena, f'Gehena.BIOMES must map {id} to house {house}'
     dom = HOUSE[house]['dominant']
-    sky, fog, water_fog, grass, foliage = (tint(sky, dom, LEAN['sky']), tint(fog, dom, LEAN['fog']), tint(water_fog, dom, LEAN['water_fog']),
+    sky, fog, water_fog, grass, foliage = (tint(tint(sky, dom, LEAN['sky']), BLOOD_SKY, SKY_RED), tint(fog, dom, LEAN['fog']), tint(water_fog, dom, LEAN['water_fog']),
                                            tint(grass, dom, LEAN['grass']), tint(foliage, dom, LEAN['foliage']))
-    water = EXACT_WATER.get(id) or tint(water, dom, LEAN['water'])
+    # Whatever its biome, the liquid of Gehena is blood: the water colours (fog under the surface, tint of
+    # particles) lean hard to red, and only slightly to the house colour so every biome keeps its own value.
+    water = tint(EXACT_WATER.get(id) or tint(water, dom, LEAN['water']), BLOOD_WATER, 0.8)
+    water_fog = tint(water_fog, BLOOD_FOG, 0.8)
     attrs = {'minecraft:visual/sky_color': sky, 'minecraft:visual/fog_color': fog, 'minecraft:visual/water_fog_color': water_fog}
     if fog_end:
         attrs['minecraft:visual/fog_start_distance'] = 0.0
@@ -1086,13 +1112,14 @@ def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, 
         attrs['minecraft:visual/ambient_particles'] = particles(*parts)
     # Gehena's own ambience (assets/noctis/sounds.json): a loop per region; vanilla mood and additions stay underneath.
     amb = dict(sound or CAVE_MOOD)
-    amb['loop'] = 'noctis:' + AMBIENCE[id]
+    amb['loop'] = 'noctis:region.' + id
     attrs['minecraft:audio/ambient_sounds'] = dict(sorted(amb.items()))
     attrs['minecraft:audio/background_music'] = {'default': {'max_delay': 24000, 'min_delay': 12000, 'sound': 'noctis:music.gehena'}}
     attrs.update(extra or {})
     mobs = dict(mobs)
     vanilla = [dict(m, weight=max(1, m['weight'] // 2)) for m in mobs['monster']]  # natives outnumber the vanilla roster
     mobs['monster'] = [mob('noctis:' + n, *NATIVE_SPAWN.get(n, (80, 1, 3))) for n in NATIVES[id]] + vanilla
+    feats = list(feats) + [G + f for f in BLOOD_FEATS.get(id, []) if G + f not in feats]
     wanted = set(BASE) | set(feats) | {GEM[house]}
     unknown = wanted - set(ALL_FEATURES)
     assert not unknown, (id, unknown)
@@ -1111,7 +1138,8 @@ def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, 
 
 
 # Gehena never freezes or snows vanilla blocks: cold biomes keep temperature >= 0.15 and no precipitation;
-# their snowfall is the ambient snowflake particle and their cover is rime snow placed by features.
+# their snowfall is the ambient snowflake particle and their cover is rime snow placed by features. Every
+# other surface biome rains, and the rain is blood (custom weather renderer, see the dimension type below).
 SURF_MONSTERS = (('spider', 60, 1, 3), ('zombie', 60, 2, 4), ('skeleton', 60, 2, 4), ('creeper', 40, 1, 2))
 biome_def('thornlands', 0, temp=0.7, downfall=0.6, precip=True, sky='#2a0a26', fog='#6e1a3c', water='#6a0a24', water_fog='#2a0410',
           grass='#7a2a3c', foliage='#9e1e3a', parts=[('crimson_spore', 0.012), ('cherry_leaves', 0.0015)], sound=nether_ambience('crimson_forest'),
@@ -1156,7 +1184,7 @@ biome_def('flesh_maw', 0, temp=1.0, downfall=0.8, precip=False, sky='#1a0408', f
                   'fangs_ceiling', 'flesh_stalagmites', 'bone_stalactites', 'clotblooms_deep', 'cave_bones', 'cave_gore', 'hemolite_ore_rich'),
           mobs=spawners((('spider', 40, 1, 3), ('cave_spider', 50, 1, 3), ('zombie', 40, 2, 4), ('slime', 40, 1, 3), ('witch', 5, 1, 1)),
                         underground_water=GLOW))
-biome_def('ivory_wastes', 1, temp=0.2, downfall=0.5, precip=False, sky='#1c1a34', fog='#8a86a8', water='#6c78b0', water_fog='#2a2a50',
+biome_def('ivory_wastes', 1, temp=0.2, downfall=0.5, precip=True, sky='#1c1a34', fog='#8a86a8', water='#6c78b0', water_fog='#2a2a50',
           grass='#a8b0b8', foliage='#c0c8d0', parts=[('white_ash', 0.02), ('snowflake', 0.006)], sound=CAVE_MOOD,
           feats=g('bone_outcrop', 'bone_rib', 'ivorite_boulder', 'ribcages_rare', 'fallen_bones_rare', 'floating_isles', 'bonewood_trees',
                   'ivory_flora', 'marrowlights', 'spirit_wisps', 'bone_litter'),
@@ -1176,13 +1204,13 @@ biome_def('mirror_lakes', 1, temp=0.4, downfall=0.7, precip=True, sky='#2a2c50',
                   'crystal_spires', 'mirror_flora', 'mirror_crystals', 'spirit_wisps'),
           mobs=spawners((('enderman', 50, 1, 4), ('skeleton', 40, 1, 3), ('zombie', 40, 2, 4), ('spider', 30, 1, 2), ('witch', 5, 1, 1)),
                         water_creature=(('squid', 2, 1, 2),)))
-biome_def('ember_fen', 2, temp=1.5, downfall=0.0, precip=False, sky='#3c0c14', fog='#6a2a1a', water='#3a1a0a', water_fog='#2a0a00',
+biome_def('ember_fen', 2, temp=1.5, downfall=0.0, precip=True, sky='#3c0c14', fog='#6a2a1a', water='#3a1a0a', water_fog='#2a0a00',
           grass='#5a4a2a', foliage='#6a3a1a', fog_end=96, parts=[('ash', 0.03), ('lava', 0.0012)], sound=nether_ambience('basalt_deltas'),
           feats=g('fen_lava_lake', 'fen_magma_disk', 'fen_delta', 'ashen_columns', 'crystal_spires', 'cinderwood_trees', 'fen_flora',
                   'ember_coals', 'ember_crystals'),
           mobs=spawners((('magma_cube', 80, 2, 4), ('blaze', 10, 1, 2), ('slime', 30, 1, 3), ('zombie', 30, 2, 4), ('skeleton', 30, 1, 3)),
                         creature=(('strider', 20, 1, 2),)))
-biome_def('obsidian_spires', 2, temp=1.2, downfall=0.0, precip=False, sky='#14081e', fog='#2a1838', water='#2a1a3a', water_fog='#120a1e',
+biome_def('obsidian_spires', 2, temp=1.2, downfall=0.0, precip=True, sky='#14081e', fog='#2a1838', water='#2a1a3a', water_fog='#120a1e',
           grass='#3a2a4a', foliage='#4a2a5a', parts=[('falling_obsidian_tear', 0.004), ('flame', 0.0015)], sound=nether_ambience('nether_wastes'),
           feats=g('obsidian_spike', 'spire_shard', 'crystal_spires', 'floating_isles', 'spire_flora', 'void_orchids', 'obsidian_stalactites',
                   'obsidian_stalagmites', 'void_crystals', 'void_crystals_hanging', 'ember_crystals', 'umbral_quartz_ore', 'umbral_quartz_spires'),
@@ -1315,6 +1343,11 @@ dim = read(D / 'dimension/gehena.json')
 dim['generator'] = {'type': 'minecraft:noise', 'settings': 'noctis:gehena',
                     'biome_source': {'type': 'minecraft:multi_noise', 'biomes': table}}
 put(D / 'dimension/gehena.json', dim)
+# Rain falls red: NeoForge's custom weather attribute names the renderer br.noctis.BloodClient.BloodRain.
+_dt = D / 'dimension_type/gehena.json'
+_dtv = read(_dt)
+_dtv['attributes']['neoforge:custom_weather_effects'] = 'noctis:blood_rain'
+put(_dt, _dtv)
 flat = ROOT / 'src/gametest/resources/data/minecraft/worldgen/world_preset/flat.json'
 v = read(flat)
 v['dimensions']['noctis:gehena'] = dim
@@ -1343,6 +1376,7 @@ src_sounds = set(re.findall(r'"((?:ambient|music)[a-z_.]*)"', V.src('net/minecra
 src_entities = set(re.findall(r'register\(\s*"([a-z_]+)"', V.src('net/minecraft/world/entity/EntityType.java')))
 noctis_blocks = {p.stem for p in (A / 'blockstates').glob('*.json')}
 wonders = set(re.findall(r'reg\("([a-z_]+)", Wonders::', (ROOT / 'src/main/java/br/noctis/Wonders.java').read_text(encoding='utf8')))
+wonders |= set(re.findall(r'FEATURES\.register\("([a-z_]+)"', (ROOT / 'src/main/java/br/noctis/Blood.java').read_text(encoding='utf8')))
 errors = []
 
 

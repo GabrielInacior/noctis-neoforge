@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": "noctis:bjorn_shingle"
+  },
+  "result": {
+    "id": "noctis:bjorn_shingle_slab",
+    "count": 6
+  }
+}

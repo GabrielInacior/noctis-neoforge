@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:add_table",
+  "table": "noctis:injects/tier3_rich",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/void_cathedral_rich"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/astral_observatory_rich"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "noctis:chests/dungeons/end_ossuary_rich"
+        }
+      ]
+    }
+  ]
+}

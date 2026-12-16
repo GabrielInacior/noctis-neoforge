@@ -1,0 +1,13 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:frost_shingle_slab",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "noctis:frost_eave_bracket",
+    "count": 2
+  }
+}

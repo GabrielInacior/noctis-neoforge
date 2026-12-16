@@ -1,0 +1,290 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "rough": "noctis:block/salon_stone",
+    "rune": "noctis:block/salon_runeglow",
+    "particle": "noctis:block/salon_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough",
+          "uv": [
+            3,
+            11,
+            13,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#rough",
+          "uv": [
+            3,
+            11,
+            13,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rough",
+          "uv": [
+            3,
+            11,
+            13,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#rough",
+          "uv": [
+            3,
+            11,
+            13,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#rough",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rough",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        4
+      ],
+      "to": [
+        12.5,
+        11,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough",
+          "uv": [
+            3.5,
+            5,
+            12.0,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#rough",
+          "uv": [
+            4,
+            5,
+            12.5,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#rough",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#rough",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#rough",
+          "uv": [
+            4,
+            4,
+            12.5,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#rough",
+          "uv": [
+            4,
+            4,
+            12.5,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11.5,
+        16,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough",
+          "uv": [
+            4.5,
+            0.0,
+            11.0,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#rough",
+          "uv": [
+            5,
+            0.0,
+            11.5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#rough",
+          "uv": [
+            4.5,
+            0.0,
+            11.0,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#rough",
+          "uv": [
+            5,
+            0.0,
+            11.5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#rough",
+          "uv": [
+            5,
+            5,
+            11.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#rough",
+          "uv": [
+            5,
+            4.5,
+            11.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        0.5,
+        2.8
+      ],
+      "to": [
+        12.5,
+        4.6,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rune",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "shade": false,
+      "light_emission": 12
+    },
+    {
+      "from": [
+        4.5,
+        5.5,
+        3.8
+      ],
+      "to": [
+        11.5,
+        10.6,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rune",
+          "uv": [
+            0.0,
+            8,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "shade": false,
+      "light_emission": 12
+    },
+    {
+      "from": [
+        5.5,
+        11.4,
+        4.8
+      ],
+      "to": [
+        10.5,
+        15.6,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rune",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            8
+          ]
+        }
+      },
+      "shade": false,
+      "light_emission": 12
+    }
+  ]
+}

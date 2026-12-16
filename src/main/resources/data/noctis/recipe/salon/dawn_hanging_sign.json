@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "I  ",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "I": "noctis:silver_ingot",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "noctis:dawn_hanging_sign",
+    "count": 2
+  }
+}

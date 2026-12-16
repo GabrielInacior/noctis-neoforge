@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:fermented_spider_eye"
+  ],
+  "result": {
+    "id": "noctis:rune_venom"
+  }
+}

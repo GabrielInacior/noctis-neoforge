@@ -2558,9 +2558,9 @@ def twin_kukris():
     org = place(c, gp, m)
     g = to_model(org, gp)
     m.layers = []
-    for ang, z in ((14, 7.0), (-14, 9.0)):
-        m.layer(c, org[0], org[1], z, rot={'angle': ang, 'axis': 'z', 'origin': [g[0], g[1] + 2, z]})
-    return Weapon('twin_kukris', m, g, 'sword', sockets=guard_sockets(c, org), tweak=sized(len(rows)))
+    # One dagger per model: the pair splits at runtime (DuelClient draws the second in the empty hand).
+    m.layer(c, org[0], org[1], 8.0)
+    return Weapon('twin_kukris', m, g, 'sword', sockets=guard_sockets(c, org), tweak=sized(len(rows) * 1.3))
 
 
 def silver_brand():
@@ -2672,8 +2672,82 @@ def glyph_frames(ring, glyph, n=12):
     return dict(frames=n, frametime=2, fn=fn)
 
 
+# =================================================================== Bjornheim greataxes
+def _in_poly(x, y, pts):
+    c, j = False, len(pts) - 1
+    for i in range(len(pts)):
+        (xi, yi), (xj, yj) = pts[i], pts[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            c = not c
+        j = i
+    return c
+
+
+def bjorn_axe(tier):
+    """The Bjornheim greataxes, upright: tier 0-4 are the Thrall's to High Jarl's axes, 5 the Skullsplitter. The head
+    is the one tools/lineage.py draws for the icon (same polygons), stood up: the haft is two pixels wide, the bit
+    reaches right, the poll is short, the beard hooks down; a bronze spike crowns the haft and a woad tassel hangs
+    from the collar. Runes glow from the third tier on."""
+    from lineage import AXE_HEADS_BIG as AXE_HEADS, AXE_TIERS, BRONZE, FIRE, OAK, WOAD, RAMPS as LR
+    steel, trim = AXE_TIERS[tier]
+    W, H = 14, 35
+    sk = Sketch(W, H)
+    axis, sb, sp, sy, yc, bc = 5.0, 1.2, .76, .98, 11.5, 3.2
+    poly = AXE_HEADS[tier]
+    head = set()
+    for Y in range(H):
+        for X in range(W):
+            xc, yc_ = X + .5, Y + .5
+            a = 17 + (xc - axis) / (sb if xc > axis else sp)
+            b = bc + (yc - yc_) / sy
+            if _in_poly(a, b, poly):
+                head.add((X, Y))
+    top = min(y for _, y in head)
+    bot = max(y for _, y in head)
+    cx, cy = 7, (top + bot) // 2
+    for X, Y in head:
+        sk.set(X, Y, '#')
+    shaft(sk, 4, bot - 3, H - 5, wraps=[(bot + 5, bot + 11)])            # the haft, wrapped for the hands
+    sk.rect(3, bot, 6, bot + 1, 'c')                                     # bronze collar under the head
+    sk.set(4, top - 4, 'e')                                              # the spike over the head
+    sk.text(['dc', 'cb'], 4, top - 3)
+    sk.rect(3, top - 1, 6, top, 'd')
+    sk.text(['.dqob.', '.pyzb.', '..bb..'], 3, H - 3)                  # pommel
+    sk.rect(3, H - 5, 6, H - 5, 'c')                                     # a bronze ring above the pommel
+    for i in range(6):                                                   # the tassel: a woad strip from the collar
+        sk.set(7 + (i > 3), bot + 2 + i, 'C' if i % 2 else 'D')
+    sk.set(7, bot + 8, 'B')
+    if tier >= 2:                                                        # the Algiz rune on the face of the head
+        for x, y in [(cx, cy - 1), (cx, cy), (cx, cy + 1), (cx, cy + 2), (cx - 1, cy - 2), (cx + 1, cy - 2)]:
+            if sk.get(x, y) == '#':
+                sk.set(x, y, 'r')
+    if tier == 5:                                                        # the skull: bone in the head, split by a glowing seam
+        for j, r in enumerate(['.yzzy.', 'yzzzzv', 'zz00zv', '.zvvz.', '..vv..']):
+            for i, k in enumerate(r):
+                if k != '.' and sk.get(cx - 3 + i, cy - 2 + j) == '#':
+                    sk.set(cx - 3 + i, cy - 2 + j, k)
+        for x, y in [(cx, top + 1), (cx, top + 2), (cx, top + 3), (cx, cy - 1), (cx, cy), (cx, cy + 1), (cx + 1, cy + 2), (cx + 1, cy + 3), (cx + 1, cy + 4)]:
+            if sk.get(x, y) is not None:
+                sk.set(x, y, 'r')
+    rune_ramp = FIRE if tier == 4 else WOAD
+    L = pole_legend(OAK, trim, 'leather', LR['bone'] if tier == 5 else rune_ramp, glow=0, extra=WOAD,
+                    depth=dict(shaft=.95, wrap=1.05, guard=1.1, pommel=1.2, gem=1.9))
+    for k, lv in zip('ABCDE', range(1, 6)):
+        L[k] = (tone(WOAD, lv), .4, 'cloth')
+    c = canvas_from(sk, L, steel=steel, gem=rune_ramp, tier=tier, runes_from=2, rune_tone=rune_ramp,
+                    rune_glow=(0, 0, 7, 11, 13, 13)[tier], edge=(.6, 1.3, 2.0))
+    m = Model(64)
+    gp = (5.0, bot + 9.0)
+    org = place(c, gp, m)
+    socks = [to_model(org, p) for p in ((cx + .5, cy + .5), (5.0, bot + 1.0), (5.0, bot + 8.0))]
+    return Weapon(('skullsplitter' if tier == 5 else TIERS[tier] + 'bjorn_blade'), m, to_model(org, gp), 'sword', sockets=socks,
+                  tweak=long_hold(tp_scale=.85, fp_scale=.64))
+
+
 # =================================================================== registry
 def clan_blade(s, tier):
+    if s == 'bjorn':
+        return bjorn_axe(tier)
     m, g, socks, c = blade(s, tier)
     x0, y0, x1, y1 = c.bounds()
     return Weapon(TIERS[tier] + s + '_blade', m, g, 'sword', sockets=socks, tweak=sized(y1 - y0))
@@ -2684,6 +2758,7 @@ SIGNATURES = {
     'hemomancer_staff': hemomancer_staff, 'grave_greatsword': grave_greatsword, 'moonclaw': moonclaw,
     'moonhowl_glaive': moonhowl_glaive, 'ripper_cleaver': ripper_cleaver, 'thornroot_staff': thornroot_staff,
     'sunlance': sunlance, 'silver_flintlock': silver_flintlock, 'sigil_tome': sigil_tome, 'twin_kukris': twin_kukris,
+    'skullsplitter': lambda: bjorn_axe(5),
 }
 ARMORY = {
     'reaper_scythe': lambda: scythe('reaper_scythe'), 'sanguine_scythe': lambda: scythe('sanguine_scythe'),
@@ -2947,8 +3022,9 @@ def label(im, text):
 
 def gallery(ws, path):
     from PIL import ImageDraw
-    groups = [('Clan blades: Initiate, Adept, Ascendant, Exalted, Eternal', ws[:60], 12),
-              ('Signature weapons', ws[60:72], 12), ('Armory and extras', ws[72:], 12)]
+    nb, ns, cols = 5 * len(SETS_ALL), len(SIGNATURES), len(SETS_ALL)
+    groups = [('Clan blades: Initiate, Adept, Ascendant, Exalted, Eternal', ws[:nb], cols),
+              ('Signature weapons', ws[nb:nb + ns], cols), ('Armory and extras', ws[nb + ns:], cols)]
     cw, ch = 150, 210
     tiles = []
     for title, items, cols in groups:
@@ -2962,7 +3038,7 @@ def gallery(ws, path):
         if row:
             tiles.append(('row', row))
     H = sum(28 if k == 'title' else ch for k, _ in tiles)
-    out = Image.new('RGBA', (cw * 12, H), (24, 22, 30, 255))
+    out = Image.new('RGBA', (cw * cols, H), (24, 22, 30, 255))
     d = ImageDraw.Draw(out)
     y = 0
     for k, v in tiles:

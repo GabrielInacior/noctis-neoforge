@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PMP",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:mournwood_planks",
+    "M": "minecraft:glass_pane",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "noctis:vesper_wardrobe",
+    "count": 1
+  }
+}

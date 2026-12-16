@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/cinder_tool_wall"
+    },
+    "facing=east": {
+      "model": "noctis:block/cinder_tool_wall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/cinder_tool_wall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/cinder_tool_wall",
+      "y": 270
+    }
+  }
+}

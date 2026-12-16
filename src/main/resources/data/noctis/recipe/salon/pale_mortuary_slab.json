@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "PBP",
+    "P P"
+  ],
+  "key": {
+    "S": "noctis:ivorite_bricks",
+    "P": "minecraft:iron_ingot",
+    "B": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "noctis:pale_mortuary_slab",
+    "count": 1
+  }
+}

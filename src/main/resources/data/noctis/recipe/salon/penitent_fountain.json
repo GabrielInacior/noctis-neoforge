@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "S S",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": "noctis:saltstone",
+    "B": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "noctis:penitent_fountain",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:anvil",
+    "noctis:blood_vial",
+    "noctis:blood_vial",
+    "noctis:blood_vial",
+    "noctis:ichor",
+    "noctis:ichor",
+    "noctis:hemolite"
+  ],
+  "result": {
+    "id": "noctis:sanguine_anvil"
+  }
+}

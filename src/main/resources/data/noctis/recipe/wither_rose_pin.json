@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wither_rose",
+    "minecraft:gold_ingot",
+    "noctis:grave_dust",
+    "noctis:grave_dust"
+  ],
+  "result": {
+    "id": "noctis:wither_rose_pin"
+  }
+}

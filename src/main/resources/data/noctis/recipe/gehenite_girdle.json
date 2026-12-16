@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "minecraft:leather",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "noctis:gehenite_girdle"
+  }
+}

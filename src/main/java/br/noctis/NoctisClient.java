@@ -27,9 +27,34 @@ public class NoctisClient {
       KeyMapping.Category.register(Identifier.fromNamespaceAndPath("noctis", "grimoire"));
   static final KeyMapping BOOK = new KeyMapping("key.noctis.book", GLFW.GLFW_KEY_K, CATEGORY),
       FORM = new KeyMapping("key.noctis.form", GLFW.GLFW_KEY_V, CATEGORY),
-      WHEEL = new KeyMapping("key.noctis.wheel", GLFW.GLFW_KEY_R, CATEGORY),
+      CAST = new KeyMapping("key.noctis.wheel", GLFW.GLFW_KEY_R, CATEGORY),
+      SCROLL = new KeyMapping("key.noctis.scroll", GLFW.GLFW_KEY_G, CATEGORY),
+      WHEEL = new KeyMapping("key.noctis.radial", GLFW.GLFW_KEY_X, CATEGORY),
       WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_J, CATEGORY),
       LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_L, CATEGORY);
+  // Keys that only work inside the mod's menus. They sit in the GUI conflict context, so they never
+  // clash with movement or hotbar keys, and every one of them can be rebound in Controls.
+  static final net.neoforged.neoforge.client.settings.IKeyConflictContext MENU = net.neoforged.neoforge.client.settings.KeyConflictContext.GUI;
+  static final KeyMapping[] PICK = new KeyMapping[5];
+  static final KeyMapping CYCLE = menu("key.noctis.cycle", GLFW.GLFW_KEY_TAB),
+      PAGE_PREV = menu("key.noctis.page_prev", GLFW.GLFW_KEY_LEFT),
+      PAGE_NEXT = menu("key.noctis.page_next", GLFW.GLFW_KEY_RIGHT),
+      WEB_FIT = menu("key.noctis.web_fit", GLFW.GLFW_KEY_F),
+      WEB_RECENTER = menu("key.noctis.web_recenter", GLFW.GLFW_KEY_R);
+
+  static {
+    for (int i = 0; i < 5; i++) PICK[i] = menu("key.noctis.pick" + (i + 1), GLFW.GLFW_KEY_1 + i);
+  }
+
+  static KeyMapping menu(String name, int key) {
+    return new KeyMapping(name, MENU, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, key, CATEGORY);
+  }
+
+  /** The slot (0..4) a menu key picks, or -1. */
+  static int pick(net.minecraft.client.input.KeyEvent e) {
+    for (int i = 0; i < 5; i++) if (PICK[i].matches(e)) return i;
+    return -1;
+  }
 
   public NoctisClient(IEventBus bus) {
     bus.addListener(this::keys);
@@ -37,6 +62,9 @@ public class NoctisClient {
     bus.addListener(Appearance::layers);
     bus.addListener(Appearance::modifiers);
     NeoForge.EVENT_BUS.addListener(Appearance::npc);
+    NeoForge.EVENT_BUS.addListener(DuelClient::hand);
+    NeoForge.EVENT_BUS.addListener(DuelClient::body);
+    NeoForge.EVENT_BUS.addListener(CoffinClient::hide);
     bus.addListener(this::packets);
     bus.addListener(Handling::register);
     // Faction gear names its pact in the tooltip, red when it is not yours.
@@ -44,7 +72,7 @@ public class NoctisClient {
       int pact = Exclusive.pactOf(e.getItemStack());
       if (pact == 0) return;
       var mine = current != null && current.path() == pact;
-      e.getToolTip().add(1, net.minecraft.network.chat.Component.literal(Exclusive.NAMES[pact] + " pact only").withColor(mine ? 0x9cdeb2 : 0xe0354f));
+      e.getToolTip().add(1, net.minecraft.network.chat.Component.literal(TC.s("%s pact only", TC.s(Exclusive.NAMES[pact]))).withColor(mine ? 0x9cdeb2 : 0xe0354f));
     });
     // Hellfire flows with its own crimson-violet textures.
     bus.addListener((net.neoforged.neoforge.client.event.RegisterFluidModelsEvent e) ->
@@ -60,6 +88,10 @@ public class NoctisClient {
               e.registerEntityRenderer(Denizens.DENIZEN.get(), DenizenRenderer::new);
               e.registerEntityRenderer(Hall.MANIFEST.get(), ManifestRenderer::new);
             });
+    BloodClient.init(bus);
+    NeoForge.EVENT_BUS.addListener(PactShortcuts::attach);
+    NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
+    SkyClient.init();
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(this::tick);
     NeoForge.EVENT_BUS.addListener(Vitals::food);
@@ -80,34 +112,7 @@ public class NoctisClient {
               || mc.player == null
               || mc.player.isSpectator()
               || a.path() == 0) return;
-          int f = a.path(), cap = a.cap();
-          int c = Grimoire.HUE[f];
-          if (UiKit.has("hud_" + f)) {
-            // Frame 124x40 with the bar trough; the fill sprite sits at v=40, 100x6.
-            UiKit.blit(g, "hud_" + f, 2, 2, 0, 0, 124, 40, 128, 48);
-            UiKit.blit(g, "hud_" + f, 13, 21, 0, 40, 100 * a.energy() / cap, 6, 128, 48);
-            String s0 = (a.rep() & (1 << 27)) != 0 ? Noctis.FORM[f] : a.cooldown() == 0 ? "Ready" : "Wait " + ((a.cooldown() + 19) / 20) + "s";
-            g.text(mc.font, Noctis.ENERGY[f] + "  " + a.energy() + " / " + cap, 13, 10, 0xffffe5b4);
-            g.text(mc.font, s0 + "  /  " + a.points() + " SP", 13, 29, c);
-            return;
-          }
-          g.fill(6, 6, 120, 40, 0xc1100b19);
-          g.fill(7, 7, 8, 39, c);
-          g.text(mc.font, Noctis.ENERGY[f] + "  " + a.energy() + " / " + cap, 13, 10, 0xffffe5b4);
-          g.fill(13, 21, 113, 25, 0xff4f3547);
-          g.fill(13, 21, 13 + 100 * a.energy() / cap, 25, c);
-          for (int j = 1; j < 10; j++) g.fill(13 + j * 10, 21, 14 + j * 10, 25, 0x900d0812);
-          String s =
-              (a.rep() & (1 << 27)) != 0
-                  ? Noctis.FORM[f]
-                  : a.cooldown() == 0 ? "Ready" : "Wait " + ((a.cooldown() + 19) / 20) + "s";
-          g.text(mc.font, s + "  /  " + a.points() + " SP", 13, 29, c);
-          if (a.exposure() > 0) {
-            int ex = a.exposure();
-            g.fill(6, 42, 120, 54, 0xc1100b19);
-            g.fill(7, 43, 8, 53, ex >= 60 ? 0xffff5a3c : 0xffe3ad66);
-            g.text(mc.font, "Exposure  " + ex, 13, 44, ex >= 60 ? 0xffff8a70 : 0xffd3c1bf);
-          }
+          if(mc.player.isAlive()) QuickCast.draw(g,mc,a);
         });
   }
 
@@ -120,11 +125,20 @@ public class NoctisClient {
   }
 
   void keys(RegisterKeyMappingsEvent e) {
+    for (var key : PactShortcuts.SLOTS) e.register(key);
     e.register(BOOK);
     e.register(FORM);
+    e.register(CAST);
+    e.register(SCROLL);
     e.register(WHEEL);
     e.register(WEB);
     e.register(LIBRARY);
+    e.register(CYCLE);
+    e.register(PAGE_PREV);
+    e.register(PAGE_NEXT);
+    e.register(WEB_FIT);
+    e.register(WEB_RECENTER);
+    for (var key : PICK) e.register(key);
   }
 
   void packets(RegisterClientPayloadHandlersEvent e) {
@@ -132,30 +146,46 @@ public class NoctisClient {
     e.register(Ledger.TYPE, (msg, ctx) -> receive(msg));
     e.register(Web.Sync.TYPE, (msg, ctx) -> WebScreen.web = msg);
     e.register(Arts.Sync.TYPE, (msg, ctx) -> ArtScreen.sync = msg);
+    e.register(Forms.State.TYPE, (msg, ctx) -> QuickCast.form = msg);
     e.register(Hall.Open.TYPE, (msg, ctx) -> Minecraft.getInstance().setScreen(new HallScreen(msg.line())));
   }
 
   static void receive(Ledger msg) {
     var mc = Minecraft.getInstance();
     if (mc.level == null) return;
+    if(msg.entity()<0 && msg.path()==0){
+      current=null;QuickCast.reset();
+      if(mc.screen instanceof Grimoire || mc.screen instanceof WebScreen || mc.screen instanceof ArtScreen)mc.setScreen(null);
+      return;
+    }
     if (msg.entity() == -3) {
+      var previous = current;
       current = msg;
-      if (mc.screen instanceof Grimoire g && g.l.path() == msg.path()) {
-        g.l = msg;
-        g.ticks = 0;
+      if (mc.screen instanceof Grimoire g) {
+        if (g.l.path()!=msg.path() || g.l.line()!=msg.line()) {
+          mc.setScreen(new Grimoire(msg));
+        } else {
+          g.l = msg;
+          g.ticks = 0;
+        }
+      } else if (previous != null && (previous.path()!=msg.path() || previous.line()!=msg.line())
+          && (mc.screen instanceof ArtScreen || mc.screen instanceof WebScreen)) {
+        mc.setScreen(new Grimoire(msg));
       }
       return;
     }
     if (msg.entity() < 0) {
+      current = msg;
       if (mc.screen instanceof Grimoire book
           && msg.entity() == -1
-          && book.l.path() == msg.path()
+          && book.l.path() == msg.path() && book.l.line() == msg.line()
           && !book.wheel) book.update(msg);
       else mc.setScreen(new Grimoire(msg));
       return;
     }
     var p = mc.level.getEntity(msg.entity());
     if (p == null) return;
+    if(msg.tree()==7||msg.tree()==8){if(msg.tree()==7)PactModel.bites.put(p,p.tickCount);else PactModel.bites.remove(p);return;}
     if (msg.tree() > 0) {
       casts.add(new Cast(p, msg.path(), msg.tree() - 1, p.tickCount));
       return;
@@ -197,18 +227,30 @@ public class NoctisClient {
     SpellLight.tick(Minecraft.getInstance());
     var mc = Minecraft.getInstance();
     if (mc.player == null) {
+      QuickCast.reset();
       grading = null;
       casts.clear();
       marks.clear();
       current = null;
+      ArtScreen.sync=null;
+      WebScreen.web=null;
       return;
     }
+    QuickCast.settle();
     if (mc.screen == null) {
+      if(SCROLL.consumeClick())QuickCast.toggle();
+      if(CAST.consumeClick())QuickCast.cast();
+      for(int i=0;i<PactShortcuts.SLOTS.length;i++){
+        if(PactShortcuts.SLOTS[i].consumeClick()){
+          if(current==null || current.path()==0)command("");
+          else {if(QuickCast.open(i))QuickCast.selected=i;command("cast"+(i+1));}
+        }
+      }
       if (BOOK.consumeClick()) command("");
       else if (WHEEL.consumeClick()) command("wheel");
       else if (FORM.consumeClick()) command("form");
-      else if (WEB.consumeClick() && current != null && current.path() != 0) mc.setScreen(new WebScreen());
-      else if (LIBRARY.consumeClick() && current != null && current.path() != 0) mc.setScreen(new ArtScreen(current.path()));
+      else if (WEB.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new WebScreen());}
+      else if (LIBRARY.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ArtScreen(current.path()));}
     }
     if (!mc.isPaused()) casts.removeIf(this::animate);
     if (mc.player.tickCount % 10 == 0) grade(mc);

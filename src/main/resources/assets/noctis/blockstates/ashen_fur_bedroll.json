@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/ashen_fur_bedroll"
+    },
+    "facing=east": {
+      "model": "noctis:block/ashen_fur_bedroll",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/ashen_fur_bedroll",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/ashen_fur_bedroll",
+      "y": 270
+    }
+  }
+}

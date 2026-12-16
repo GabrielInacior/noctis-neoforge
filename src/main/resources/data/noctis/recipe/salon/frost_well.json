@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "P P",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:cobblestone",
+    "P": "noctis:rimewood_planks",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "noctis:frost_well",
+    "count": 1
+  }
+}

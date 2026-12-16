@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:royal_garnet",
+    "noctis:cinder_opal",
+    "noctis:veil_silver",
+    "noctis:gehenite_ingot",
+    "noctis:gehenite_ingot",
+    "noctis:eclipse_shard"
+  ],
+  "result": {
+    "id": "noctis:kings_signet"
+  }
+}

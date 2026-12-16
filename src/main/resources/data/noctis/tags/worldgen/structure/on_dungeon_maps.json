@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:sunken_catacombs",
+    "noctis:black_cathedral",
+    "noctis:witchfinder_spire",
+    "noctis:plague_asylum",
+    "noctis:crimson_castle",
+    "noctis:drowned_abbey",
+    "noctis:gallows_fort",
+    "noctis:bone_colosseum",
+    "noctis:silver_mine",
+    "noctis:werewolf_den"
+  ]
+}

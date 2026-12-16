@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "W": "#minecraft:planks",
+    "S": "minecraft:shield",
+    "H": "minecraft:honeycomb"
+  },
+  "pattern": [
+    " C ",
+    "WSW",
+    " H "
+  ],
+  "result": {
+    "id": "noctis:skald_roundshield"
+  }
+}

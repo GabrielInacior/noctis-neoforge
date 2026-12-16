@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PBP",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:dunecypress_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "noctis:penitent_bookcase",
+    "count": 1
+  }
+}

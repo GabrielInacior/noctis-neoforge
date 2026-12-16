@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "W": "minecraft:orange_wool",
+    "A": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "noctis:cinder_carpet",
+    "count": 6
+  }
+}

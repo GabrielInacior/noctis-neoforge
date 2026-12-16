@@ -1,0 +1,37 @@
+{
+  "parent": "noctis:set_warden",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "noctis:eternal_decoction"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:eternal_decoction"
+    },
+    "title": {
+      "translate": "advancement.noctis.h_decoction.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.h_decoction.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

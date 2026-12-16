@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/bjorn_hutch",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "noctis:block/bjorn_hutch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/bjorn_hutch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/bjorn_hutch",
+      "y": 270
+    }
+  }
+}

@@ -51,7 +51,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 final class Dread {
   record Kind(
       String name, String rig, int hp, int armor, double speed, double scale, boolean flying,
-      int hue, BossEvent.BossBarColor bar, int[][] pools) {}
+      int hue, BossEvent.BossBarColor bar, int[][] pools) {
+    net.minecraft.network.chat.MutableComponent title() {
+      return T.tr(name);
+    }
+  }
 
   static final int LANCES = 1, RAIN = 2, ECLIPSE = 3, RING = 4, DIVE = 5, DRAIN = 6, SUMMON = 7,
       LEAP = 8, HOWL = 9, VOLLEY = 10;
@@ -61,27 +65,35 @@ final class Dread {
   };
   static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50};
   static final Kind[] KINDS = {
-    new Kind("The Hollow Seraph", "boss_seraph", 2400, 18, .3, 1.5, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
+    new Kind(T.n("The Hollow Seraph"), "boss_seraph", 4200, 18, .3, 1.7, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
         new int[][] {{LANCES, RAIN}, {LANCES, RAIN, RING}, {LANCES, RAIN, RING, DIVE, DIVE}}),
-    new Kind("Countess Maren, Elder of Vesper", "boss_maren", 320, 8, .30, 1.35, false, 0xe0354f, BossEvent.BossBarColor.RED,
+    new Kind(T.n("Countess Maren, Elder of Vesper"), "boss_maren", 950, 8, .30, 1.35, false, 0xe0354f, BossEvent.BossBarColor.RED,
         new int[][] {{DRAIN, RAIN, DIVE}, {DRAIN, RAIN, DIVE, SUMMON}, {DRAIN, RAIN, DIVE, RING, DIVE}}),
-    new Kind("Hrodulf, Alpha of Frostfang", "boss_hrodulf", 380, 10, .34, 1.5, false, 0x7fd4ff, BossEvent.BossBarColor.BLUE,
+    new Kind(T.n("Hrodulf, Alpha of Frostfang"), "boss_hrodulf", 1050, 10, .34, 1.45, false, 0x7fd4ff, BossEvent.BossBarColor.BLUE,
         new int[][] {{LEAP, DIVE, HOWL}, {LEAP, DIVE, HOWL, SUMMON}, {LEAP, LEAP, DIVE, RING}}),
-    new Kind("Grandmaster Aldric", "boss_aldric", 300, 12, .28, 1.25, false, 0xffd84a, BossEvent.BossBarColor.YELLOW,
+    new Kind(T.n("Grandmaster Aldric"), "boss_aldric", 900, 12, .28, 1.25, false, 0xffd84a, BossEvent.BossBarColor.YELLOW,
         new int[][] {{VOLLEY, RAIN, LANCES}, {VOLLEY, RAIN, LANCES, SUMMON}, {VOLLEY, VOLLEY, LANCES, RING}}),
-    new Kind("The Gorged One", "boss_gorged", 220, 6, .22, 1.7, false, 0xa01a5c, BossEvent.BossBarColor.RED,
+    new Kind(T.n("The Gorged One"), "boss_gorged", 480, 6, .22, 1.7, false, 0xa01a5c, BossEvent.BossBarColor.RED,
         new int[][] {{DRAIN, RING}, {DRAIN, RING, SUMMON}, {DRAIN, RING, SUMMON, RAIN}}),
-    new Kind("Fenrath the Feral", "boss_fenrath", 200, 4, .38, 1.3, false, 0x9adfff, BossEvent.BossBarColor.BLUE,
+    new Kind(T.n("Fenrath the Feral"), "boss_fenrath", 440, 4, .38, 1.35, false, 0x9adfff, BossEvent.BossBarColor.BLUE,
         new int[][] {{LEAP, DIVE}, {LEAP, DIVE, HOWL}, {LEAP, DIVE, HOWL, LEAP}}),
-    new Kind("Witchfinder Kael", "boss_kael", 180, 8, .30, 1.15, false, 0xff8a1e, BossEvent.BossBarColor.YELLOW,
+    new Kind(T.n("Witchfinder Kael"), "boss_kael", 420, 8, .30, 1.15, false, 0xff8a1e, BossEvent.BossBarColor.YELLOW,
         new int[][] {{VOLLEY, RAIN}, {VOLLEY, RAIN, SUMMON}, {VOLLEY, RAIN, LANCES, VOLLEY}}),
-    new Kind("Vharn, the Cinder Tyrant", "boss_vharn", 900, 14, .30, 1.6, false, 0xff6a1e, BossEvent.BossBarColor.RED,
+    new Kind(T.n("Vharn, the Cinder Tyrant"), "boss_vharn", 2100, 14, .30, 1.6, false, 0xff6a1e, BossEvent.BossBarColor.RED,
         new int[][] {{RAIN, LEAP, VOLLEY}, {RAIN, LEAP, VOLLEY, RING, SUMMON}, {RAIN, RAIN, LEAP, RING, DIVE}}),
-    new Kind("Nyx, Shepherd of the Void", "boss_nyx", 1300, 14, .32, 1.4, true, 0x9b7bff, BossEvent.BossBarColor.PURPLE,
+    new Kind(T.n("Nyx, Shepherd of the Void"), "boss_nyx", 2600, 14, .32, 1.4, true, 0x9b7bff, BossEvent.BossBarColor.PURPLE,
         new int[][] {{LANCES, DIVE}, {LANCES, DIVE, RING, DRAIN}, {LANCES, DIVE, DIVE, RING, RAIN}}),
+    // Kind 9: the Elder of the Bjornheim Hold, who wakes in the great mead hall (a lair boss; no hunt).
+    new Kind(T.n("Jarl Bjarnulf, Elder of Bjornheim"), "boss_bjarnulf", 1100, 12, .30, 1.45, false, 0x3f7fd0, BossEvent.BossBarColor.BLUE,
+        new int[][] {{DIVE, LEAP, HOWL}, {DIVE, LEAP, HOWL, SUMMON}, {LEAP, DIVE, RING, RAIN}}),
   };
   /** Damage multiplier of every attack, by kind. */
-  static final float[] DAMAGE = {2.6f, 1f, 1.1f, 1f, .7f, .75f, .7f, 1.5f, 1.9f};
+  /**
+   * Level each boss is made for. Trials 8, Elders 18, Vharn 40, Nyx 50, the Seraph 90 (see the gates in
+   * {@code Noctis}). Health and damage follow, so a boss is an even match at its own level.
+   */
+  static final int[] LEVEL = {90, 18, 18, 18, 8, 8, 8, 40, 50, 18};
+  static final float[] DAMAGE = {4.2f, 1.7f, 1.8f, 1.6f, .9f, .95f, .9f, 2.6f, 3.1f, 1.8f};
   static final DeferredRegister<EntityType<?>> TYPES =
       DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
   static final DeferredHolder<EntityType<?>, EntityType<Boss>> BOSS =
@@ -131,13 +143,13 @@ final class Dread {
         Level l, net.minecraft.world.entity.player.Player user, net.minecraft.world.InteractionHand hand) {
       if (user instanceof ServerPlayer p) {
         if (get(p, "path") == 0 || get(p, "hearts") >= 3) {
-          say(p, "§7A bound soul can absorb three Elder Hearts.");
+          say(p, T.tr("§7A bound soul can absorb three Elder Hearts."));
           return net.minecraft.world.InteractionResult.FAIL;
         }
         put(p, "hearts", get(p, "hearts") + 1);
         Foundry.consume(p, p.getItemInHand(hand));
         p.heal(20);
-        say(p, "§cElder Heart • +1 permanent heart (" + get(p, "hearts") + " / 3)");
+        say(p, T.tr("§cElder Heart • +1 permanent heart (%s / 3)", get(p, "hearts")));
         p.level().sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.4, p.getZ(), 12, .4, .5, .4, 0);
       }
       return net.minecraft.world.InteractionResult.SUCCESS;
@@ -152,7 +164,7 @@ final class Dread {
     boss.snapTo(pos.getX() + .5, pos.getY() + (KINDS[kind].flying ? 4 : 0), pos.getZ() + .5, 0, 0);
     l.addFreshEntity(boss);
     boss.setTarget(target);
-    l.playSound(null, pos, Sounds.get("boss.spawn"), SoundSource.HOSTILE, 3, 1);
+    l.playSound(null, pos, Sounds.get("lord."+kind+".spawn"), SoundSource.HOSTILE, 3, 1);
     l.sendParticles(new DustParticleOptions(KINDS[kind].hue, 1.6f), pos.getX() + .5, pos.getY() + 1.5, pos.getZ() + .5, 80, .8, 1.4, .8, 0);
     return boss;
   }
@@ -160,17 +172,17 @@ final class Dread {
   static boolean summon(ServerPlayer p, BlockPos altar, int kind) {
     var l = p.level();
     if (l.getDifficulty() == Difficulty.PEACEFUL) {
-      say(p, "§7Peaceful mode silences the altar.");
+      say(p, T.tr("§7Peaceful mode silences the altar."));
       return false;
     }
     if (!l.getEntitiesOfClass(Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) {
-      say(p, "§7Another terror is already awake.");
+      say(p, T.tr("§7Another terror is already awake."));
       return false;
     }
     if (spawn(l, altar.above(), kind, p) == null) return false;
     for (var other : l.players())
       if (other.distanceToSqr(altar.getCenter()) < 4096)
-        say(other, "§5" + KINDS[kind].name + " answers. Watch the ground and move before the light lands.");
+        say(other, T.tr("§5%s answers. Watch the ground and move before the light lands.", KINDS[kind].title()));
     return true;
   }
 
@@ -188,18 +200,60 @@ final class Dread {
         || !a.entityTags().contains("noctis_lair")
         || !(a.level() instanceof ServerLevel l)
         || l.getDifficulty() == Difficulty.PEACEFUL) return;
-    var p = l.getNearestPlayer(a, 14);
-    if (!(p instanceof ServerPlayer sp) || sp.isCreative() || sp.isSpectator() || get(sp, "path") == 0) return;
-    int kind = -1;
-    for (String tag : a.entityTags())
-      if (tag.startsWith("noctis_lair_")) kind = Integer.parseInt(tag.substring(12));
-    if (kind < 0 || kind >= KINDS.length) return;
-    if (!l.getEntitiesOfClass(Boss.class, a.getBoundingBox().inflate(64)).isEmpty()) return;
+    int kind = lairKind(a.entityTags());
+    if (kind < 0) return;
+    // Filter before picking the nearest player. An observer must never suppress another player's encounter.
+    var visitors = l.getEntitiesOfClass(ServerPlayer.class,a.getBoundingBox().inflate(14),
+        candidate -> candidate.isAlive() && !candidate.isCreative() && !candidate.isSpectator()
+          && get(candidate,"path") != 0 && candidate.distanceToSqr(a)<=196);
+    var state = a.getPersistentData();
+    if (visitors.isEmpty() || !l.getEntitiesOfClass(Boss.class, a.getBoundingBox().inflate(64)).isEmpty()) {
+      wakePulse(state,l.getGameTime(),false);
+      return;
+    }
+    var sp = visitors.stream().min(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(a))).orElseThrow();
+    int pulse = wakePulse(state,l.getGameTime(),true);
+    if (pulse < 3) {
+
+      for(var visitor:visitors) visitor.sendOverlayMessage(T.tr("§6%s  ·  %ss  ·  Withdraw to interrupt", KINDS[kind].title(), 3 - pulse));
+      var dust=new DustParticleOptions(KINDS[kind].hue,1.4f);
+      for(int i=0;i<24;i++){
+        double angle=i*Math.PI/12;
+        l.sendParticles(dust,a.getX()+Math.cos(angle)*(4-pulse),a.getY()+.25,a.getZ()+Math.sin(angle)*(4-pulse),1,0,.08,0,0);
+      }
+      return;
+    }
     var boss = spawn(l, a.blockPosition(), kind, sp);
     if (boss == null) return;
     for (var other : l.players())
-      if (other.distanceToSqr(a) < 4096) say(other, "§5" + KINDS[kind].name + " wakes in its lair.");
+      if (other.distanceToSqr(a) < 4096) say(other, T.tr("§5%s wakes in its lair.", KINDS[kind].title()));
     a.discard();
+  }
+
+  // Sampled once per second. A gap after a chunk unload starts a fresh warning.
+  static int wakePulse(net.minecraft.nbt.CompoundTag state,long now,boolean occupied) {
+    if (!occupied) {
+      state.remove("noctisWake");
+      state.remove("noctisVisit");
+      return -1;
+    }
+    long elapsed = now - state.getLongOr("noctisVisit",now-100);
+    int pulse = elapsed == 20 ? state.getIntOr("noctisWake",0) : 0;
+    state.putLong("noctisVisit",now);
+    state.putInt("noctisWake",Math.min(pulse+1,3));
+    return pulse;
+  }
+
+  static int lairKind(Set<String> tags) {
+    for (String tag : tags) if (tag.startsWith("noctis_lair_")) {
+      try {
+        int id = Integer.parseInt(tag.substring("noctis_lair_".length()));
+        if(id>=0 && id<KINDS.length)return id;
+      } catch(NumberFormatException ignored) {
+        // A malformed map marker must not interrupt the server tick.
+      }
+    }
+    return -1;
   }
 
   /** A clan whose patience is spent sends its elder after the offender at night. */
@@ -213,13 +267,13 @@ final class Dread {
         || l.isBrightOutside()
         || l.dimension() != Level.OVERWORLD && l.dimension() != REALM) return;
     for (int f = 1; f <= 3; f++) {
-      if (Clans.rep(p, f) > -60 || active(p, "elder" + f)) continue;
+      if (OathStanding.worst(p,f)>-60 || active(p, "elder" + f)) continue;
       if (!l.getEntitiesOfClass(Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) return;
       var pos = Veil.near(l, p, 10, 6);
       if (pos == null) return;
       data(p).putLong("elder" + f, now(p) + 24000);
       spawn(l, pos, f, p);
-      say(p, Clans.COLORS[f] + Clans.NAMES[f] + " §7has marked you for death. §f" + KINDS[f].name + " §7is here.");
+      say(p, T.tr("%s §7has marked you for death. §f%s §7is here.", Clans.house(f), KINDS[f].title()));
       return;
     }
   }
@@ -273,8 +327,34 @@ final class Dread {
       if (KIND.equals(key)) refreshDimensions();
     }
 
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource damage){
+      return Sounds.get("lord."+kind()+".hurt");
+    }
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound(){
+      return Sounds.get("lord."+kind()+".ambient");
+    }
     int kind() {
       return Math.clamp(entityData.get(KIND), 0, KINDS.length - 1);
+    }
+
+    /** Hitbox (width, height, eye height) before the kind's scale, fitted to each rig: the tall rigs would otherwise stand above their own hitbox. */
+    static float[] box(int kind) {
+      return switch (kind) {
+        case 0 -> new float[] {1.2f, 4.1f, 3.6f};
+        case 2 -> new float[] {1f, 2.9f, 2.5f};
+        case 5 -> new float[] {.9f, 2.4f, 2f};
+        case 9 -> new float[] {1.1f, 3.6f, 3.1f};
+        default -> new float[] {.9f, 2.4f, 2f};
+      };
+    }
+
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+      if (entityData == null) return super.getDefaultDimensions(pose);
+      float[] b = box(kind());
+      return net.minecraft.world.entity.EntityDimensions.scalable(b[0], b[1]).withEyeHeight(b[2]);
     }
 
     Kind kindData() {
@@ -291,8 +371,8 @@ final class Dread {
       getAttribute(Attributes.SCALE).setBaseValue(k.scale);
       setHealth(Math.min(k.hp, 1024));
       setNoGravity(k.flying);
-      setCustomName(Component.literal(k.name));
-      xpReward = kind == 0 ? 400 : kind < 4 ? 220 : 120;
+      setCustomName(k.title());
+      xpReward = kind == 0 ? 400 : kind < 4 || kind == 9 ? 220 : 120;
     }
 
     @Override
@@ -327,7 +407,7 @@ final class Dread {
         bar =
             new ServerBossEvent(
                 UUID.randomUUID(),
-                Component.literal(kindData().name),
+                kindData().title(),
                 kindData().bar,
                 BossEvent.BossBarOverlay.NOTCHED_6);
       return bar;
@@ -410,7 +490,7 @@ final class Dread {
       int kind = kind();
       LivingEntity add;
       var at = BlockPos.containing(spot);
-      if (!choir && (kind == 2 || kind == 3 || kind == 6)) add = Clans.spawn(l, at, kind == 2 ? 2 : 3, index % 3);
+      if (!choir && (kind == 2 || kind == 3 || kind == 6 || kind == 9)) add = Clans.spawn(l, at, kind == 2 || kind == 9 ? 2 : 3, index % 3);
       else {
         EntityType<? extends Monster> type =
             choir
@@ -422,7 +502,7 @@ final class Dread {
       add.getPersistentData().putInt("noctisChoir", getId());
       if (choir) {
         add.getPersistentData().putInt("noctisEclipsed", 1);
-        add.setCustomName(Component.literal("§5Hollow Choir"));
+        add.setCustomName(T.tr("§5Hollow Choir"));
         add.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
         add.setHealth(40);
         buff(add, MobEffects.GLOWING, 6000, 0);
@@ -437,7 +517,7 @@ final class Dread {
       clock = 0;
       marks.clear();
       entityData.set(ATTACK, kind);
-      l.playSound(null, blockPosition(), Sounds.get("boss.telegraph"), SoundSource.HOSTILE, 1.6f, .8f + getRandom().nextFloat() * .4f);
+      l.playSound(null, blockPosition(), Sounds.get("lord."+kind()+".warning"), SoundSource.HOSTILE, 1.6f, .8f + getRandom().nextFloat() * .4f);
       var foes = foes(l);
       var rng = getRandom();
       var target = getTarget();
@@ -464,7 +544,7 @@ final class Dread {
           eclipses++;
           for (var p : foes) {
             buff(p, MobEffects.DARKNESS, 160, 0);
-            say(p, "§5Eclipse • Slay the Hollow Choir to break the ward.");
+            say(p, T.tr("§5Eclipse • Slay the Hollow Choir to break the ward."));
           }
           for (int i = 0; i < 3 + eclipses; i++) {
             double a = i * Math.PI * 2 / (3 + eclipses);
@@ -666,7 +746,7 @@ final class Dread {
           && (rest > 600
               || l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(48), m -> m.getPersistentData().getIntOr("noctisChoir", -1) == getId() && m.getPersistentData().contains("noctisEclipsed")).isEmpty())) {
         entityData.set(SHIELD, false);
-        for (var p : foes) say(p, "§dThe ward breaks.");
+        for (var p : foes) say(p, T.tr("§dThe ward breaks."));
         l.playSound(null, blockPosition(), Sounds.get("boss.ward_break"), SoundSource.HOSTILE, 2, 1);
       }
       if (attack != 0) {
@@ -717,10 +797,11 @@ final class Dread {
     void treasure(ServerLevel l, int kind, ServerPlayer killer) {
       var r = getRandom();
       int line = killer == null ? -1 : Bloodline.line(killer);
-      int pact = kind >= 1 && kind <= 3 ? kind : kind >= 4 && kind <= 6 ? kind - 3 : killer != null && Noctis.get(killer, "path") > 0 ? Noctis.get(killer, "path") : 1 + r.nextInt(3);
-      if (line < 0 || Bloodline.pact(line) != pact) line = (pact - 1) * 4 + r.nextInt(4);
-      int tier = kind == 0 ? 4 : kind == 7 || kind == 8 ? 3 : kind <= 3 ? 2 : 1;
-      int gearChance = kind == 0 ? 100 : kind <= 3 ? 55 : kind >= 7 ? 45 : 35;
+      int pact = kind == 9 ? 2 : kind >= 1 && kind <= 3 ? kind : kind >= 4 && kind <= 6 ? kind - 3 : killer != null && Noctis.get(killer, "path") > 0 ? Noctis.get(killer, "path") : 1 + r.nextInt(3);
+      if (kind == 9) line = Bloodline.BJORN;
+      else if (line < 0 || Bloodline.pact(line) != pact) line = Bloodline.linesOf(pact)[r.nextInt(Bloodline.linesOf(pact).length)];
+      int tier = kind == 0 ? 4 : kind == 7 || kind == 8 ? 3 : kind <= 3 || kind == 9 ? 2 : 1;
+      int gearChance = kind == 0 ? 100 : kind <= 3 || kind == 9 ? 55 : kind >= 7 ? 45 : 35;
       if (r.nextInt(100) < gearChance) {
         String[] parts = {"helmet", "chestplate", "leggings", "boots", "blade"};
         var stack = new ItemStack(Foundry.item(Foundry.TIERS[tier] + Bloodline.LINES[line].id() + "_" + parts[r.nextInt(parts.length)]));
@@ -731,7 +812,7 @@ final class Dread {
         case 0 -> new String[] {"last_night", "eclipse_handcannon", "starfall_bow", "eclipse_ward"};
         case 7 -> new String[] {"gehenite_reaper", "ember_pistol", "dragonmouth", "gehenite_bulwark"};
         case 8 -> new String[] {"starfall_bow", "eclipse_handcannon", "gehenite_arbalest", "eclipse_ward"};
-        case 1, 2, 3 -> new String[] {Bloodline.LINES[line].weapon()};
+        case 1, 2, 3, 9 -> new String[] {Bloodline.LINES[line].weapon()};
         default -> new String[] {"sanguine_scythe", "bone_recurve", "pepperbox_revolver", "vesper_aegis", "dawn_pavise", "repeating_crossbow"};
       };
       if (r.nextInt(100) < (kind == 0 ? 40 : kind <= 3 ? 30 : 25)) spawnAtLocation(l, new ItemStack(Foundry.item(weapons[r.nextInt(weapons.length)])));
@@ -770,6 +851,13 @@ final class Dread {
         drop(l, "ectoplasm", 4);
         drop(l, "eclipse_shard", 2);
         drop(l, "blank_rune", 2);
+      } else if (kind == 9) {
+        drop(l, "beast_pelt", 4);
+        drop(l, "elder_heart", 1);
+        drop(l, "gehenite_ingot", 2);
+        drop(l, "eclipse_shard", 1);
+        drop(l, "rune_aegis", 1);
+        spawnAtLocation(l, new ItemStack(net.minecraft.world.item.Items.HONEYCOMB, 6));
       } else if (kind < 4) {
         drop(l, new String[] {"", "vampire_fang", "beast_pelt", "zealot_sigil"}[kind], 4);
         drop(l, "elder_heart", 1);
@@ -784,25 +872,26 @@ final class Dread {
       }
       treasure(l, kind, source.getEntity() instanceof ServerPlayer killer ? killer : null);
       l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 120, 1.2, 1.6, 1.2, .2);
-      l.playSound(null, blockPosition(), Sounds.get("boss.death"), SoundSource.HOSTILE, 3, 1);
+      l.playSound(null, blockPosition(), Sounds.get("lord."+kind+".death"), SoundSource.HOSTILE, 3, 1);
       for (var m : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(64), m -> m.getPersistentData().getIntOr("noctisChoir", -1) == getId())) m.discard();
       for (var p : l.players()) {
         if (p.distanceToSqr(this) > 4096 || Noctis.get(p, "path") == 0) continue;
-        String flag = kind == 0 ? "seraph" : kind < 4 ? "elders" : kind < 7 ? "trials" : "realms";
-        int bit = kind == 0 ? 1 : 1 << (kind < 4 ? kind - 1 : kind < 7 ? kind - 4 : kind - 7);
+        String flag = kind == 0 ? "seraph" : kind == 9 ? "jarl" : kind < 4 ? "elders" : kind < 7 ? "trials" : "realms";
+        int bit = kind == 0 || kind == 9 ? 1 : 1 << (kind < 4 ? kind - 1 : kind < 7 ? kind - 4 : kind - 7);
         boolean first = (Noctis.get(p, flag) & bit) == 0;
         if (first) {
           put(p, flag, Noctis.get(p, flag) | bit);
-          put(p, "xp", Noctis.get(p, "xp") + (kind == 0 ? 25 : kind < 4 ? 12 : kind < 7 ? 6 : 15));
+          put(p, "xp", Noctis.get(p, "xp") + (kind == 0 ? 25 : kind < 4 || kind == 9 ? 12 : kind < 7 ? 6 : 15));
         }
-        if (kind == 0) say(p, "§5The Hollow Seraph is unmade. Primordial Cores forge Eternal gear.");
+        if (kind == 0) say(p, T.tr("§5The Hollow Seraph is unmade. Primordial Cores forge Eternal gear."));
+        else if (kind == 9) say(p, T.tr("§6%s falls. The hall stands, and the Hold will remember who held the door.", kindData().title()));
         else if (kind < 4) {
           put(p, "rep" + kind, Noctis.get(p, "rep" + kind) + 60);
-          say(p, "§6" + kindData().name + " falls. " + Clans.NAMES[kind] + " will think twice before hunting you.");
+          say(p, T.tr("§6%s falls. %s will think twice before hunting you.", kindData().title(), T.tr(Clans.NAMES[kind])));
         } else if (kind >= 7)
-          say(p, "§6" + kindData().name + " falls. Its " + (kind == 7 ? "Cinder Heart" : "Void Eye") + " will attune the Pilgrim Key.");
-        else say(p, "§6Trial complete • " + kindData().name + " is slain." + (first ? " Your blood may now awaken at 20 renown." : ""));
-        Deeds.award(p, kind == 0 ? "seraph" : kind < 4 ? "elder" : kind < 7 ? "trial" : kind == 7 ? "vharn" : "nyx");
+          say(p, kind == 7 ? T.tr("§6%s falls. Its Cinder Heart will attune the Pilgrim Key.", kindData().title()) : T.tr("§6%s falls. Its Void Eye will attune the Pilgrim Key.", kindData().title()));
+        else say(p, first ? T.tr("§6Trial complete • %s is slain. Your blood may now awaken at Blood Level %s.", kindData().title(), Noctis.STAGE_2) : T.tr("§6Trial complete • %s is slain.", kindData().title()));
+        Deeds.award(p, kind == 0 ? "seraph" : kind < 4 || kind == 9 ? "elder" : kind < 7 ? "trial" : kind == 7 ? "vharn" : "nyx");
       }
     }
   }

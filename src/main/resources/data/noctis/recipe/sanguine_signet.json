@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "noctis:blood_vial",
+    "noctis:vampire_fang"
+  ],
+  "result": {
+    "id": "noctis:sanguine_signet"
+  }
+}

@@ -30,13 +30,13 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 final class Web {
   enum Stat {
-    HEALTH("Max Health", 2, ""), DAMAGE("Melee Damage", 4, "%"), RANGED("Ranged Damage", 5, "%"),
-    CRIT_CHANCE("Critical Chance", 2, "%"), CRIT_DAMAGE("Critical Damage", 8, "%"),
-    ARMOR("Armor", 1.5, ""), TOUGHNESS("Armor Toughness", 1, ""), SPEED("Movement Speed", 2, "%"),
-    ATTACK_SPEED("Attack Speed", 3, "%"), LIFESTEAL("Lifesteal", 1, "%"),
-    ENERGY_CAP("Energy Capacity", 6, ""), ENERGY_REGEN("Energy Gain", 6, "%"),
-    ART_POWER("Art Power", 6, "%"), COOLDOWN("Cooldown Recovery", 3, "%"),
-    REGEN("Health Regeneration", .1, "/s"), KNOCKBACK("Knockback Resistance", 4, "%");
+    HEALTH(T.n("Max Health"), 2, ""), DAMAGE(T.n("Melee Damage"), 4, "%"), RANGED(T.n("Ranged Damage"), 5, "%"),
+    CRIT_CHANCE(T.n("Critical Chance"), 2, "%"), CRIT_DAMAGE(T.n("Critical Damage"), 8, "%"),
+    ARMOR(T.n("Armor"), 1.5, ""), TOUGHNESS(T.n("Armor Toughness"), 1, ""), SPEED(T.n("Movement Speed"), 2, "%"),
+    ATTACK_SPEED(T.n("Attack Speed"), 3, "%"), LIFESTEAL(T.n("Lifesteal"), 1, "%"),
+    ENERGY_CAP(T.n("Energy Capacity"), 6, ""), ENERGY_REGEN(T.n("Energy Gain"), 6, "%"),
+    ART_POWER(T.n("Art Power"), 6, "%"), COOLDOWN(T.n("Cooldown Recovery"), 3, "%"),
+    REGEN(T.n("Health Regeneration"), .1, "/s"), KNOCKBACK(T.n("Knockback Resistance"), 4, "%");
 
     final String label, unit;
     final double minor;
@@ -64,18 +64,18 @@ final class Web {
 
   static final java.util.Map<Integer, Boon> BOONS = new java.util.HashMap<>();
   static final Boon[][] SPOKE_BOONS = {
-    {new Boon("Undying Pulse", new String[] {"minecraft:regeneration", null, null, null}, 0),
-     new Boon("Lifeblood", new String[] {"minecraft:health_boost", "noctis:crimson_vigor", "noctis:wildheart", "minecraft:health_boost"}, 0)},
-    {new Boon("Iron Sinew", new String[] {"minecraft:strength", null, null, null}, 0),
-     new Boon("Inner Beast", new String[] {"minecraft:strength", "noctis:bloodlust", "noctis:beast_strength", "noctis:stormheart"}, 0)},
-    {new Boon("Night Eyes", new String[] {"minecraft:night_vision", null, null, "noctis:owlsight"}, 0),
-     new Boon("Quick Hands", new String[] {"minecraft:haste", null, "noctis:moonfury", null}, 0)},
-    {new Boon("Sun's Denial", new String[] {"minecraft:fire_resistance", "noctis:sunshield", "minecraft:fire_resistance", "minecraft:fire_resistance"}, 0),
-     new Boon("Deep Lungs", new String[] {"minecraft:water_breathing", null, null, "noctis:garlic_ward"}, 0)},
-    {new Boon("Ward", new String[] {"minecraft:resistance", null, "noctis:barkskin", null}, 0),
-     new Boon("Unburnt", new String[] {"minecraft:fire_resistance", null, null, null}, 0)},
-    {new Boon("Fleet", new String[] {"minecraft:speed", null, null, null}, 0),
-     new Boon("Light Step", new String[] {"minecraft:jump_boost", "noctis:mistform", "minecraft:jump_boost", "minecraft:slow_falling"}, 0)}
+    {new Boon(T.n("Undying Pulse"), new String[] {"minecraft:regeneration", null, null, null}, 0),
+     new Boon(T.n("Lifeblood"), new String[] {"minecraft:health_boost", "noctis:crimson_vigor", "noctis:wildheart", "minecraft:health_boost"}, 0)},
+    {new Boon(T.n("Iron Sinew"), new String[] {"minecraft:strength", null, null, null}, 0),
+     new Boon(T.n("Inner Beast"), new String[] {"minecraft:strength", "noctis:bloodlust", "noctis:beast_strength", "noctis:stormheart"}, 0)},
+    {new Boon(T.n("Night Eyes"), new String[] {"minecraft:night_vision", null, null, "noctis:owlsight"}, 0),
+     new Boon(T.n("Quick Hands"), new String[] {"minecraft:haste", null, "noctis:moonfury", null}, 0)},
+    {new Boon(T.n("Sun's Denial"), new String[] {"minecraft:fire_resistance", "noctis:sunshield", "minecraft:fire_resistance", "minecraft:fire_resistance"}, 0),
+     new Boon(T.n("Deep Lungs"), new String[] {"minecraft:water_breathing", null, null, "noctis:garlic_ward"}, 0)},
+    {new Boon(T.n("Ward"), new String[] {"minecraft:resistance", null, "noctis:barkskin", null}, 0),
+     new Boon(T.n("Unburnt"), new String[] {"minecraft:fire_resistance", null, null, null}, 0)},
+    {new Boon(T.n("Fleet"), new String[] {"minecraft:speed", null, null, null}, 0),
+     new Boon(T.n("Light Step"), new String[] {"minecraft:jump_boost", "noctis:mistform", "minecraft:jump_boost", "minecraft:slow_falling"}, 0)}
   };
 
   static String boonEffect(Boon b, int pact) {
@@ -87,7 +87,7 @@ final class Web {
   static final List<Node> NODES = new ArrayList<>();
   static final List<int[]> EDGES = new ArrayList<>();
   static final List<Set<Integer>> LINKS = new ArrayList<>();
-  static final String[] SPOKES = {"Vitality", "Might", "Precision", "Arcana", "Guard", "Shadow"};
+  static final String[] SPOKES = {T.n("Vitality"), T.n("Might"), T.n("Precision"), T.n("Arcana"), T.n("Guard"), T.n("Shadow")};
   static final int[] SPOKE_HUE = {0xe0354f, 0xff8a1e, 0xffd84a, 0xa76bff, 0x7fa8d8, 0x58e0a0};
   static final Stat[][] THEME = {
     {Stat.HEALTH, Stat.REGEN, Stat.HEALTH, Stat.TOUGHNESS},
@@ -98,21 +98,21 @@ final class Web {
     {Stat.SPEED, Stat.LIFESTEAL, Stat.ENERGY_REGEN, Stat.CRIT_CHANCE}
   };
   static final String[][] NOTABLES = {
-    {"Thick Blood", "Ancient Heart", "Iron Veins", "Deathless", "Red Harvest", "Old Wounds"},
-    {"Brutality", "Butcher's Rhythm", "Heavy Hand", "Bloodlust", "Cleaver", "Ruin"},
-    {"Steady Aim", "Eagle Eye", "Silver Rain", "Long Shadow", "Killshot", "Hawk's Patience"},
-    {"Sanguine Font", "Old Words", "Deep Well", "Black Litany", "Hex Weaver", "Echoes"},
-    {"Bulwark", "Ward of Iron", "Stone Skin", "Unyielding", "Rampart", "Oathplate"},
-    {"Night Runner", "Leech", "Swift Death", "Gloaming", "Quickening", "Fang and Flight"}
+    {T.n("Thick Blood"), T.n("Ancient Heart"), T.n("Iron Veins"), T.n("Deathless"), T.n("Red Harvest"), T.n("Old Wounds")},
+    {T.n("Brutality"), T.n("Butcher's Rhythm"), T.n("Heavy Hand"), T.n("Bloodlust"), T.n("Cleaver"), T.n("Ruin")},
+    {T.n("Steady Aim"), T.n("Eagle Eye"), T.n("Silver Rain"), T.n("Long Shadow"), T.n("Killshot"), T.n("Hawk's Patience")},
+    {T.n("Sanguine Font"), T.n("Old Words"), T.n("Deep Well"), T.n("Black Litany"), T.n("Hex Weaver"), T.n("Echoes")},
+    {T.n("Bulwark"), T.n("Ward of Iron"), T.n("Stone Skin"), T.n("Unyielding"), T.n("Rampart"), T.n("Oathplate")},
+    {T.n("Night Runner"), T.n("Leech"), T.n("Swift Death"), T.n("Gloaming"), T.n("Quickening"), T.n("Fang and Flight")}
   };
-  static final String[] KEYSTONES = {"Undying Blood", "Executioner", "Deadeye", "Overflow", "Iron Covenant", "Bloodrush"};
+  static final String[] KEYSTONES = {T.n("Undying Blood"), T.n("Executioner"), T.n("Deadeye"), T.n("Overflow"), T.n("Iron Covenant"), T.n("Bloodrush")};
   static final String[] KEYSTONE_INFO = {
-    "Falling below 20% health restores 30% of it. Once a minute.",
-    "Deal 50% more damage to creatures below 30% health.",
-    "Ranged hits beyond 12 blocks always strike critically.",
-    "When energy runs short, arts spend 1 health per 2 energy instead.",
-    "Take 25% less damage. 10% slower.",
-    "Kills grant Speed II and 15% lifesteal for 4 seconds."
+    T.n("Falling below 20% health restores 30% of it. Once a minute."),
+    T.n("Deal 50% more damage to creatures below 30% health."),
+    T.n("Ranged hits beyond 12 blocks always strike critically."),
+    T.n("When energy runs short, arts spend 1 health per 2 energy instead."),
+    T.n("Take 25% less damage. 10% slower."),
+    T.n("Kills grant Speed II and 15% lifesteal for 4 seconds.")
   };
   /** Radius added to every outer node so the pact core fits around the Origin. */
   static final int CORE = 130;
@@ -120,17 +120,26 @@ final class Web {
   static final java.util.Map<Integer, Integer> TALENT_OF = new java.util.HashMap<>();
   /** Art slot (0..23) of each ART node; SLOT_NODE is the reverse. */
   static final java.util.Map<Integer, Integer> SLOT_OF = new java.util.HashMap<>();
-  static final int[] SLOT_NODE = new int[24];
+  /** Art slots on each spoke, shallow to deep, and the total across the six spokes. */
+  static final int PER = 5, SLOTS = 6 * PER;
+  static final int[] SLOT_NODE = new int[SLOTS];
   /** Blood Level each core node needs. Art nodes need the art's own level. */
   static final java.util.Map<Integer, Integer> GATE = new java.util.HashMap<>();
   /** Art slots per spoke, from shallow to deep: radius in rings and angle from the spoke. */
-  static final double[][] ART_SPOTS = {{3.2, -10}, {4.8, 13}, {7.5, -12}, {9.8, -28}};
+  static final double[][] ART_SPOTS = {{3.2, -10}, {4.8, 13}, {7.5, -12}, {9.8, -28}, {11.6, 14}};
+
+  /** Distance from the Origin to the farthest node, plus a margin: the most the map can be dragged. */
+  static double radius() {
+    double r = 0;
+    for (var n : NODES) r = Math.max(r, Math.hypot(n.x(), n.y()));
+    return r + 70;
+  }
 
   static final int MAX_LEVEL = 100;
   static int[] KEY = new int[6];
 
   static {
-    add(Kind.ORIGIN, "Origin", 0, 0, new Stat[0], new double[0], -1, "Where every bloodline begins.");
+    add(Kind.ORIGIN, T.n("Origin"), 0, 0, new Stat[0], new double[0], -1, T.n("Where every bloodline begins."));
     int[][] path = new int[6][12];
     for (int s = 0; s < 6; s++) {
       double angle = Math.toRadians(-90 + s * 60);
@@ -186,7 +195,7 @@ final class Web {
         double a = Math.toRadians(-90 + s * 60) + side * Math.toRadians(11);
         float x = (float) (Math.cos(a) * 10.4 * 34), y = (float) (Math.sin(a) * 10.4 * 34);
         var boon = SPOKE_BOONS[s][side < 0 ? 0 : 1];
-        int id = add(Kind.BOON, boon.name(), x, y, new Stat[0], new double[0], s, "Permanent effect");
+        int id = add(Kind.BOON, boon.name(), x, y, new Stat[0], new double[0], s, T.n("Permanent effect"));
         BOONS.put(id, boon);
         link(path[s][9], id);
       }
@@ -253,7 +262,7 @@ final class Web {
     // 6. Art slots: four per spoke, deeper ones further out, each tied to its nearest node.
     int outer = NODES.size();
     for (int s = 0; s < 6; s++)
-      for (int d = 0; d < 4; d++) {
+      for (int d = 0; d < PER; d++) {
         double a = Math.toRadians(-90 + s * 60 + ART_SPOTS[d][1]), r = ART_SPOTS[d][0] * 34 + CORE;
         float x = (float) (Math.cos(a) * r), y = (float) (Math.sin(a) * r);
         int best = -1;
@@ -268,8 +277,8 @@ final class Web {
           }
         }
         int id = add(Kind.ART, null, x, y, new Stat[0], new double[0], s, null);
-        SLOT_OF.put(id, s * 4 + d);
-        SLOT_NODE[s * 4 + d] = id;
+        SLOT_OF.put(id, s * PER + d);
+        SLOT_NODE[s * PER + d] = id;
         link(best, id);
       }
   }
@@ -306,12 +315,12 @@ final class Web {
    */
   static int[] arts(int pact, int line) {
     return ASSIGN.computeIfAbsent(pact * 32 + line + 1, key -> {
-      int[] out = new int[24];
+      int[] out = new int[SLOTS];
       java.util.Arrays.fill(out, -1);
       if (pact <= 0) return out;
       // Pact arts always sit at depths 0 and 2 of a spoke and bloodline arts at 1 and 3, so an art
       // learned before the Oath keeps its seal afterwards.
-      place(out, Arts.of(pact).stream().filter(a -> a.line() < 0).toList(), new int[] {0, 2});
+      place(out, Arts.of(pact).stream().filter(a -> a.line() < 0).toList(), new int[] {0, 2, 4});
       if (line >= 0) place(out, Arts.of(pact, line).stream().filter(a -> a.line() >= 0).toList(), new int[] {1, 3});
       return out;
     });
@@ -335,7 +344,7 @@ final class Web {
     for (int s = 0; s < 6; s++) {
       var here = bySpoke.get(s);
       here.sort(java.util.Comparator.comparingInt(Arts.Art::level));
-      for (int d = 0; d < here.size(); d++) out[s * 4 + depths[d]] = Arts.ALL.indexOf(here.get(d));
+      for (int d = 0; d < here.size(); d++) out[s * PER + depths[d]] = Arts.ALL.indexOf(here.get(d));
     }
   }
 
@@ -349,7 +358,7 @@ final class Web {
   static boolean knows(Player p, int art) {
     int[] a = arts(get(p, "path"), Bloodline.line(p));
     long[] bits = bits(p);
-    for (int k = 0; k < 24; k++) if (a[k] == art && has(bits, SLOT_NODE[k])) return true;
+    for (int k = 0; k < SLOTS; k++) if (a[k] == art && has(bits, SLOT_NODE[k])) return true;
     return false;
   }
 
@@ -367,17 +376,6 @@ final class Web {
     int t = 0;
     for (var e : TALENT_OF.entrySet()) if (has(bits, e.getKey())) t |= 1 << e.getValue();
     return t;
-  }
-
-  /** Characters from before the unified web keep the talents they bought with renown. */
-  static void migrate(Player p) {
-    if (data(p).getBooleanOr("webcore", false)) return;
-    data(p).putBoolean("webcore", true);
-    int tree = get(p, "tree");
-    if (tree == 0) return;
-    long[] bits = bits(p);
-    for (var e : TALENT_OF.entrySet()) if ((tree & (1 << e.getValue())) != 0) bits[e.getKey() >> 6] |= 1L << (e.getKey() & 63);
-    data(p).putLongArray("web", bits);
   }
 
   static void unlink(int a, int b) {
@@ -418,7 +416,8 @@ final class Web {
   }
 
   static int need(int level) {
-    return 20 + level * 6 + level * level / 8;
+    // A slow road: level 8 is about 55 kills, level 28 about 8,000 XP, level 100 a long campaign.
+    return 25 + level * 9 + level * level * 11 / 20;
   }
 
   static int spent(long[] bits) {
@@ -433,7 +432,7 @@ final class Web {
   }
 
   /** A bound player begins with a few points already, so the web is open from the first minute. */
-  static final int START_POINTS = 3;
+  static final int START_POINTS = 4;
 
   static int points(Player p) {
     return earned(level(p)) - spent(bits(p));
@@ -451,21 +450,60 @@ final class Web {
     put(p, "bxp", total);
     put(p, "blevel", level);
     if (up) {
-      say(p, "§c✦ Blood Level " + level + " §7• A point waits in the Blood Web (J)");
+      say(p, T.tr("§c✦ Blood Level %s §7• A point waits in the Blood Web (J)", level));
       p.level().playSound(null, p.blockPosition(), Sounds.get("level.up"), SoundSource.PLAYERS, 1, 1);
       p.level().sendParticles(ParticleTypes.DAMAGE_INDICATOR, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .6, .4, .1);
       if (level >= 50) Deeds.award(p, "blood_50");
+      milestone(p, level);
     }
     sync(p);
   }
 
+  /** One line at each level that opens something, so the next goal is never a mystery. */
+  static void milestone(ServerPlayer p, int level) {
+    String line = switch (level) {
+      case Noctis.FIRST_STEPS -> T.n("§6The altars answer you now • Take a Seal, or craft the Threshold Mirror");
+      case Noctis.TRIALS -> T.n("§6The Trials are open • Call one at a Pact Altar");
+      case Noctis.STAGE_2 -> T.n("§6Your blood stirs • Win a Trial to awaken Stage II");
+      case Noctis.ELDERS -> T.n("§6The elders have noticed you • Their challenges are open at a Pact Altar");
+      case Noctis.STAGE_3 -> T.n("§6Your blood is ripe • Defeat the three Sovereigns to ascend to Stage III");
+      case Noctis.VHARN -> T.n("§6The Nether stirs • Vharn will answer the Rite of Cinders");
+      case Noctis.NYX -> T.n("§6The void turns toward you • Nyx will answer the Rite of the Void");
+      case Noctis.GEHENA -> T.n("§6The Crimson Gate will open for you • Attune the Pilgrim Key first");
+      case Noctis.GEHENA_KINGS -> T.n("§6The kings of Gehena will answer your challenge");
+      case Noctis.SERAPH -> T.n("§6The Hollow Seraph wakes for you • The Rite of Ascension is open");
+      default -> null;
+    };
+    if (line != null) say(p, T.tr(line));
+  }
+
   /** Experience for a kill scales with the victim's toughness. */
   static void kill(ServerPlayer p, LivingEntity victim) {
-    int xp = (int) Math.max(3, victim.getMaxHealth() / 2);
-    if (Dread.BOSS.get() == victim.getType()) xp *= 6;
-    else if (Sovereigns.boss(victim) > 0) xp *= 5;
-    else if (Veil.eclipsed(victim)) xp *= 2;
-    gainXp(p, xp);
+    double xp = Math.max(3, victim.getMaxHealth() / 2);
+    // A boss is worth about one level at the level it was made for, never more.
+    if (Dread.BOSS.get() == victim.getType() || Sovereigns.boss(victim) > 0) xp *= 1.5;
+    else {
+      xp *= window(level(p), victim.level().dimension());
+      if (Veil.eclipsed(victim)) xp *= 2;
+    }
+    gainXp(p, Math.max(1, (int) Math.round(xp)));
+  }
+
+  /**
+   * Each dimension is worth the most while a player is the level it was made for, and fades to a
+   * tenth afterwards, so the road keeps leading outward: the Overworld teaches up to about level 35,
+   * the Nether (worth more) to 55, the End (worth double) to 70, and Gehena never fades.
+   */
+  static double window(int level, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim) {
+    // Gehena's monsters carry 8 to 16 times the health of the tables, so each kill there counts for less.
+    if (dim == Gehena.KEY) return .4;
+    double from = 18, to = 40, bonus = 1;
+    if (dim == net.minecraft.world.level.Level.NETHER) {
+      from = 25; to = 60; bonus = 1.5;
+    } else if (dim == net.minecraft.world.level.Level.END) {
+      from = 40; to = 75; bonus = 2;
+    }
+    return bonus * Math.clamp(1 - (level - from) / (to - from), .25, 1);
   }
 
   static boolean take(ServerPlayer p, int id) {
@@ -499,10 +537,19 @@ final class Web {
     Arts.sync(p);
   }
 
+  /** Every sworn character owns the pact's innate form from the first minute: its node comes free (the extra start point pays for it). */
+  static void grantInnate(ServerPlayer p) {
+    int pact = get(p, "path"), line = Bloodline.line(p);
+    if (pact < 1 || pact > 3 || line < 0) return;
+    int innate = Arts.index(Forms.INNATE[pact]);
+    int[] slots = arts(pact, line);
+    for (int k = 0; k < SLOTS; k++) if (slots[k] == innate) grant(p, SLOT_NODE[k]);
+  }
+
   static void reset(ServerPlayer p) {
     data(p).putLongArray("web", new long[] {1});
     put(p, "tree", 0);
-    data(p).putBoolean("webcore", true);
+    grantInnate(p);
     Arts.sync(p);
     apply(p);
     sync(p);
@@ -524,7 +571,6 @@ final class Web {
   }
 
   static void apply(ServerPlayer p) {
-    migrate(p);
     var add = AttributeModifier.Operation.ADD_VALUE;
     var mul = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
     boolean bound = get(p, "path") != 0;
@@ -576,7 +622,7 @@ final class Web {
       p.heal(p.getMaxHealth() * .3f);
       data(p).putLong("undying", now(p) + 1200);
       p.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 30, .4, .6, .4, .3);
-      say(p, "§cUndying Blood");
+      say(p, T.tr("§cUndying Blood"));
     }
   }
 

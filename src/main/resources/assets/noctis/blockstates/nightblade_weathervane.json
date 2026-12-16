@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/nightblade_weathervane"
+    },
+    "facing=east": {
+      "model": "noctis:block/nightblade_weathervane",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/nightblade_weathervane",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/nightblade_weathervane",
+      "y": 270
+    }
+  }
+}

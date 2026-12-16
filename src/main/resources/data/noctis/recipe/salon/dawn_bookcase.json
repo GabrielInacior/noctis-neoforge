@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PBP",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "noctis:dawn_bookcase",
+    "count": 1
+  }
+}

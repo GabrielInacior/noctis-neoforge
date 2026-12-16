@@ -30,6 +30,20 @@
     "noctis:dunesandstone_brick_slab",
     "noctis:veinrock_brick_slab",
     "noctis:hollowstone_brick_slab",
-    "noctis:catacomb_slate_brick_slab"
+    "noctis:catacomb_slate_brick_slab",
+    "noctis:vesper_shingle_slab",
+    "noctis:strigoi_shingle_slab",
+    "noctis:lilin_shingle_slab",
+    "noctis:draugr_shingle_slab",
+    "noctis:frost_shingle_slab",
+    "noctis:moonhowl_shingle_slab",
+    "noctis:bloodmaw_shingle_slab",
+    "noctis:thornhide_shingle_slab",
+    "noctis:dawn_shingle_slab",
+    "noctis:gunwarden_shingle_slab",
+    "noctis:arcanum_shingle_slab",
+    "noctis:nightblade_shingle_slab",
+    "noctis:bjorn_brick_slab",
+    "noctis:bjorn_shingle_slab"
   ]
 }

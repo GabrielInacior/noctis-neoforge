@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:mandrake",
+    "noctis:royal_garnet"
+  ],
+  "result": {
+    "id": "noctis:rune_hex"
+  }
+}

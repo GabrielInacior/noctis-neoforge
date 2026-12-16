@@ -183,11 +183,11 @@ final class Hall {
       int line = lineOfAltar(id);
       if (line < 0 || level.dimension() != KEY) return InteractionResult.PASS;
       if (get(p, "path") != Bloodline.pact(line)) {
-        say(p, "§7These altars belong to another pact.");
+        say(p, T.tr("§7These altars belong to another pact."));
         return InteractionResult.SUCCESS;
       }
       if (Bloodline.line(p) >= 0) {
-        say(p, "§7You are already sworn to " + Bloodline.LINES[Bloodline.line(p)].name() + ".");
+        say(p, T.tr("§7You are already sworn to %s.", Bloodline.LINES[Bloodline.line(p)].title()));
         return InteractionResult.SUCCESS;
       }
       level.playSound(null, pos, Sounds.get("hall.altar"), net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
@@ -217,7 +217,7 @@ final class Hall {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
       if (player instanceof ServerPlayer p && level.dimension() == KEY) {
-        say(p, "§7You leave the Hall without an oath. Your blood has no school yet; open the Grimoire or use /noctis hall to return.");
+        say(p, T.tr("§7You leave the Hall without an oath. Your blood has no school yet; open the Pact Menu or use /noctis hall to return."));
         leave(p);
       }
       return InteractionResult.SUCCESS;
@@ -246,7 +246,7 @@ final class Hall {
     if (!schoolless(p) || p.level().dimension() == KEY || p.isSpectator() || !p.isAlive()) return false;
     var hall = p.level().getServer().getLevel(KEY);
     if (hall == null) {
-      say(p, "§7The Hall of Oaths is not open in this world.");
+      say(p, T.tr("§7The Hall of Oaths is not open in this world."));
       return false;
     }
     int pact = get(p, "path");
@@ -265,16 +265,16 @@ final class Hall {
     p.clearFire();
     boolean ok = p.teleportTo(hall, originX(pact) + .5, FLOOR + 1, SPAWN_Z, Set.of(), 180, 0, true);
     if (!ok) {
-      say(p, "§7Something holds you in place. Try again in a moment.");
+      say(p, T.tr("§7Something holds you in place. Try again in a moment."));
       return false;
     }
     p.setDeltaMovement(0, 0, 0);
     p.level().playSound(null, p.blockPosition(), Sounds.get("hall.enter"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
     // A title that rises, holds and fades, so the player knows what to do without a wall of chat.
     p.connection.send(new ClientboundSetTitlesAnimationPacket(20, 100, 40));
-    p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("§7Walk to an altar and use it to see what the bloodline offers")));
-    p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("§d✦ Choose your Oath ✦")));
-    say(p, "§d✦ The Hall of Oaths §7• Your blood has no school yet.");
+    p.connection.send(new ClientboundSetSubtitleTextPacket(T.tr("§7Walk to an altar and use it to see what the bloodline offers")));
+    p.connection.send(new ClientboundSetTitleTextPacket(T.tr("§d✦ Choose your Oath ✦")));
+    say(p, T.tr("§d✦ The Hall of Oaths §7• Your blood has no school yet."));
     return true;
   }
 
@@ -322,7 +322,6 @@ final class Hall {
     if (!Bloodline.swear(p, line)) return;
     p.level().playSound(null, p.blockPosition(), Sounds.get("hall.swear"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
     leave(p);
-    menu(p);
   }
 
   // ------------------------------------------------------------------ rules of the hall
@@ -430,8 +429,8 @@ final class Hall {
   // ---- stained-glass murals: a lancet window of 9 x 13 panes per bloodline, in its own glass
   // (A), accent glass (B), light-colour glass (C), black (D) and white (E).
 
-  static final String[] ACCENT = {"yellow", "white", "light_gray", "gray", "white", "light_gray", "orange", "brown", "orange", "white", "yellow", "red"};
-  static final String[] LIGHT = {"red", "lime", "magenta", "orange", "cyan", "light_blue", "orange", "lime", "yellow", "orange", "cyan", "blue"};
+  static final String[] ACCENT = {"yellow", "white", "light_gray", "gray", "white", "light_gray", "orange", "brown", "orange", "white", "yellow", "red", "brown"};
+  static final String[] LIGHT = {"red", "lime", "magenta", "orange", "cyan", "light_blue", "orange", "lime", "yellow", "orange", "cyan", "blue", "orange"};
 
   static final String[][] MOTIF = {
     // vesper: a bat
@@ -458,6 +457,8 @@ final class Hall {
     {"....C....", "....C....", "...CBC...", "C..CBC..C", ".CCBEBCC.", "C..CBC..C", "...CBC...", "....C....", "....C...."},
     // nightblade: crossed daggers
     {"E.......E", ".E.....E.", "..E...E..", "...E.E...", "....B....", "...D.D...", "..D...D..", ".D.....D.", "D.......D"},
+    // bjorn: the Algiz rune, the elk's-foot of protection
+    {"....C....", ".C..C..C.", "..C.C.C..", "...CCC...", "....C....", "....C....", "....C....", "..B.C.B..", "....C...."},
   };
 
   /** 13 rows (top first) of 9 panes: the lancet mask, the border and the motif. */
@@ -475,7 +476,7 @@ final class Hall {
     for (int c = 0; c < 9; c++) if (g[11][c] != '.') g[11][c] = 'C';
     for (int r = 0; r < 9; r++)
       for (int c = 0; c < 9; c++) {
-        char m = MOTIF[line % 12][r].charAt(c);
+        char m = MOTIF[line][r].charAt(c);
         int row = 1 + r + 1;  // motif rows 2..10 (top first)
         if (m != '.' && g[row][c] != '.') g[row][c] = m;
       }
@@ -487,8 +488,8 @@ final class Hall {
     String id = Bloodline.LINES[line].id();
     return switch (c) {
       case 'A' -> Flora.block(id + "_stained_glass").defaultBlockState();
-      case 'B' -> reg.getValue(Identifier.parse("minecraft:" + ACCENT[line % 12] + "_stained_glass")).defaultBlockState();
-      case 'C' -> reg.getValue(Identifier.parse("minecraft:" + LIGHT[line % 12] + "_stained_glass")).defaultBlockState();
+      case 'B' -> reg.getValue(Identifier.parse("minecraft:" + ACCENT[line] + "_stained_glass")).defaultBlockState();
+      case 'C' -> reg.getValue(Identifier.parse("minecraft:" + LIGHT[line] + "_stained_glass")).defaultBlockState();
       case 'D' -> Blocks.BLACK_STAINED_GLASS.defaultBlockState();
       default -> Blocks.WHITE_STAINED_GLASS.defaultBlockState();
     };
@@ -503,8 +504,8 @@ final class Hall {
   static BlockState backing(int line, char c) {
     var reg = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
     String color = switch (c) {
-      case 'B' -> ACCENT[line % 12];
-      case 'C' -> LIGHT[line % 12];
+      case 'B' -> ACCENT[line];
+      case 'C' -> LIGHT[line];
       case 'D' -> "black";
       default -> null;
     };
@@ -521,7 +522,19 @@ final class Hall {
   /** Builds the hall of a pact once; later visits find it standing. */
   static void build(ServerLevel l, int pact) {
     int ox = originX(pact);
-    if (!l.getBlockState(new BlockPos(ox, FLOOR, 0)).isAir()) return;
+    var seal = new BlockPos(ox, FLOOR - 2, 0);
+    if (l.getBlockState(seal).is(Blocks.LODESTONE)) return;
+    if (pact == 2) {
+      // Five bloodlines: the werewolves' hall is a five-pointed star, not a cross.
+      StarHall.build(l, ox);
+      l.setBlock(seal, Blocks.LODESTONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+      return;
+    }
+    if (!l.getBlockState(new BlockPos(ox, FLOOR, 0)).isAir()) {
+      new OathVault(new Site(l,ox),pact).build();
+      l.setBlock(seal,Blocks.LODESTONE.defaultBlockState(),Block.UPDATE_CLIENTS);
+      return;
+    }
     var t = theme(pact);
     for (int cx = (ox - 48) >> 4; cx <= (ox + 48) >> 4; cx++) for (int cz = -3; cz <= 2; cz++) l.getChunk(cx, cz);
     var s = new Site(l, ox);
@@ -674,13 +687,19 @@ final class Hall {
             s.abs(x, -1 - d, z, (x + z + d) % 5 == 0 ? accent : base);
         }
     }
+    new OathVault(s,pact).build();
+    l.setBlock(seal,Blocks.LODESTONE.defaultBlockState(),Block.UPDATE_CLIENTS);
   }
 
   /** The manifestation of a bloodline: its stage III form, enlarged, standing behind the altar. */
   static void manifest(ServerLevel l, double x, double y, double z, int line, int arm) {
+    manifest(l, x, y, z, line, new float[] {0, 90, 180, 270}[arm]);
+  }
+
+  /** The same, facing any direction (the star hall's naves are turned 72 degrees apart). */
+  static void manifest(ServerLevel l, double x, double y, double z, int line, float yaw) {
     var m = MANIFEST.get().create(l, EntitySpawnReason.TRIGGERED);
     if (m == null) return;
-    float yaw = new float[] {0, 90, 180, 270}[arm];
     m.snapTo(x, y, z, yaw, 0);
     m.setYHeadRot(yaw);
     m.setYBodyRot(yaw);

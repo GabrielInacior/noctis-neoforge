@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "L",
+    "I",
+    "I"
+  ],
+  "key": {
+    "L": "noctis:frost_lantern",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:frost_street_lamp",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:royal_garnet",
+    "noctis:gehenite_ingot",
+    "minecraft:gold_ingot",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:garnet_signet"
+  }
+}

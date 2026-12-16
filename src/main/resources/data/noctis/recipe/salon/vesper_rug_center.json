@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:red_wool",
+    "minecraft:red_wool"
+  ],
+  "result": {
+    "id": "noctis:vesper_rug_center",
+    "count": 1
+  }
+}

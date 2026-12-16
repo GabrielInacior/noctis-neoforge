@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:dawn_ridge_cap",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:dawn_ridge_end",
+    "count": 1
+  }
+}

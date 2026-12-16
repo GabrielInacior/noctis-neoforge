@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:strigoi_ridge_cap",
+    "noctis:strigoi_shingle_slab"
+  ],
+  "result": {
+    "id": "noctis:strigoi_ridge_half",
+    "count": 2
+  }
+}

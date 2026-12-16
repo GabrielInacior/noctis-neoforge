@@ -7,7 +7,7 @@
     }
   },
   "default_fluid": {
-    "Name": "minecraft:water",
+    "Name": "noctis:blood",
     "Properties": {
       "level": "0"
     }
@@ -974,7 +974,7 @@
                               "then_run": {
                                 "type": "minecraft:block",
                                 "result_state": {
-                                  "Name": "minecraft:water",
+                                  "Name": "noctis:blood",
                                   "Properties": {
                                     "level": "0"
                                   }
@@ -1311,7 +1311,7 @@
                               "then_run": {
                                 "type": "minecraft:block",
                                 "result_state": {
-                                  "Name": "minecraft:water",
+                                  "Name": "noctis:blood",
                                   "Properties": {
                                     "level": "0"
                                   }

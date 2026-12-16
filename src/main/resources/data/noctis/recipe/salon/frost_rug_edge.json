@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:light_blue_wool",
+    "minecraft:light_blue_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:frost_rug_edge",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    " S ",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stone_bricks"
+  },
+  "result": {
+    "id": "noctis:pale_arched_gravestone",
+    "count": 2
+  }
+}

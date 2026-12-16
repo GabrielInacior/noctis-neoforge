@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PBP",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:thornwood_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "noctis:thorn_bookcase",
+    "count": 1
+  }
+}

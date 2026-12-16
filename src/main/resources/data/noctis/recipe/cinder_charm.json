@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blaze_powder",
+    "minecraft:blaze_powder",
+    "noctis:ichor",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "noctis:cinder_charm"
+  }
+}

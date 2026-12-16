@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonsteel",
+    "minecraft:iron_helmet",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "noctis:initiate_bjorn_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "PPP",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:orange_wool",
+    "P": "noctis:cinderwood_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "noctis:cinder_market_stall",
+    "count": 1
+  }
+}

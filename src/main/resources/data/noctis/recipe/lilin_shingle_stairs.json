@@ -1,0 +1,16 @@
+{
+  "category": "building",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": "noctis:lilin_shingle"
+  },
+  "result": {
+    "id": "noctis:lilin_shingle_stairs",
+    "count": 4
+  }
+}

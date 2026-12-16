@@ -50,28 +50,45 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 final class Denizens {
   /** Factions: three overworld clans and the five houses of Gehena. clan = whose standing counts. */
-  record Faction(String id, String name, int clan, String color, String gem) {}
+  record Faction(String id, String name, int clan, String color, String gem) {
+    /** The faction's name in its own colour. */
+    Component title() {
+      return T.col(color, T.tr(name));
+    }
+  }
 
   static final Faction[] FACTIONS = {
-    new Faction("vesper", "House Vesper", 1, "§c", "bloodstone"),
-    new Faction("frostfang", "Frostfang", 2, "§b", "moonsteel"),
-    new Faction("dawn", "Dawn Order", 3, "§6", "sunstone"),
-    new Faction("thorns", "Court of Thorns", 1, "§5", "royal_garnet"),
-    new Faction("pale", "Pale Dynasty", 1, "§9", "veil_silver"),
-    new Faction("cinder", "Cinder Pact", 1, "§6", "cinder_opal"),
-    new Faction("ashen", "Ashen Pack", 2, "§7", "veil_silver"),
-    new Faction("penitent", "Penitent Order", 3, "§e", "cinder_opal"),
+    new Faction("vesper", T.n("House Vesper"), 1, "§c", "bloodstone"),
+    new Faction("frostfang", T.n("Frostfang"), 2, "§b", "moonsteel"),
+    new Faction("dawn", T.n("Dawn Order"), 3, "§6", "sunstone"),
+    new Faction("thorns", T.n("Court of Thorns"), 1, "§5", "royal_garnet"),
+    new Faction("pale", T.n("Pale Dynasty"), 1, "§9", "veil_silver"),
+    new Faction("cinder", T.n("Cinder Pact"), 1, "§6", "cinder_opal"),
+    new Faction("ashen", T.n("Ashen Pack"), 2, "§7", "veil_silver"),
+    new Faction("penitent", T.n("Penitent Order"), 3, "§e", "cinder_opal"),
+    new Faction("bjorn", T.n("Bjornheim Hold"), 2, "§9", "moonsteel"),
   };
+  /** Factions with their own titles and ranks instead of their pact's. Data only: id -> {merchant, smith, alchemist, scholar, noble}. */
+  static final java.util.Map<String, String[]> OWN_TITLES = java.util.Map.of(
+      "bjorn", new String[] {T.n("Trader"), T.n("Axewright"), T.n("Mead-brewer"), T.n("Skald"), T.n("Jarl")});
+  static final java.util.Map<String, String[]> OWN_RANKS = java.util.Map.of(
+      "bjorn", new String[] {T.n("Thrall"), T.n("Karl"), T.n("Housecarl"), T.n("Jarl"), T.n("High Jarl")});
+  static String roleTitle(Faction f, int role) {
+    return OWN_TITLES.getOrDefault(f.id, ROLE_TITLE[f.clan - 1])[role];
+  }
+  static String rankTitle(Faction f, int rank) {
+    return OWN_RANKS.getOrDefault(f.id, RANK[f.clan - 1])[rank - 1];
+  }
   static final String[] ROLES = {"merchant", "smith", "alchemist", "scholar", "noble"};
   static final String[][] ROLE_TITLE = {
-    {"Blood Merchant", "Bladewright", "Hemomancer", "Archivist", "Noble"},
-    {"Trader", "Bonesmith", "Herbalist", "Seer", "Packlord"},
-    {"Quartermaster", "Armorer", "Apothecary", "Chronicler", "Captain"},
+    {T.n("Blood Merchant"), T.n("Bladewright"), T.n("Hemomancer"), T.n("Archivist"), T.n("Noble")},
+    {T.n("Trader"), T.n("Bonesmith"), T.n("Herbalist"), T.n("Seer"), T.n("Packlord")},
+    {T.n("Quartermaster"), T.n("Armorer"), T.n("Apothecary"), T.n("Chronicler"), T.n("Captain")},
   };
   static final String[][] RANK = {
-    {"Thrall", "Sworn", "Courtier", "Lord", "Elder"},
-    {"Pup", "Hunter", "Fang", "Alpha", "Elder"},
-    {"Novice", "Warden", "Knight", "Commander", "Grandmaster"},
+    {T.n("Thrall"), T.n("Sworn"), T.n("Courtier"), T.n("Lord"), T.n("Elder")},
+    {T.n("Pup"), T.n("Hunter"), T.n("Fang"), T.n("Alpha"), T.n("Elder")},
+    {T.n("Novice"), T.n("Warden"), T.n("Knight"), T.n("Commander"), T.n("Grandmaster")},
   };
 
   static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
@@ -161,7 +178,7 @@ final class Denizens {
       case 3 -> { // scholar: runes, oaths and the guide
         t.add(new Trade(1, "minecraft:emerald", 1, "minecraft:book", 1, Codex.BOOKS[c], 1, 4));
         t.add(new Trade(1, "minecraft:emerald", 4, null, 0, "blank_rune", 2, 12));
-        for (int i = 0; i < 4; i++) t.add(new Trade(2, "minecraft:emerald", 6, null, 0, "oath_" + Bloodline.LINES[(c - 1) * 4 + i].id(), 1, 1));
+        for (int ln : Bloodline.linesOf(c)) t.add(new Trade(2, "minecraft:emerald", 6, null, 0, "oath_" + Bloodline.LINES[ln].id(), 1, 1));
         String[] runes = {"vitae", "fang", "aegis", "gale", "leech", "ember", "rime", "thorn", "umbra", "haste", "ward", "fortune"};
         for (int i = 0; i < runes.length; i += 3) t.add(new Trade(2 + i / 4, "minecraft:emerald", 8 + i, "blank_rune", 1, "rune_" + runes[i], 1, 3));
         t.add(new Trade(4, "minecraft:emerald", 20, "ichor", 4, "rune_" + new String[] {"", "sanguis", "lupus", "sol"}[c], 1, 2));
@@ -172,12 +189,33 @@ final class Denizens {
         t.add(new Trade(4, "minecraft:emerald", 40, "eclipse_shard", 2, "eternal_" + set + "_blade", 1, 1));
       }
     }
+    t.addAll(EXTRA.getOrDefault(f.id + "/" + role, List.of()));
     return t;
   }
 
+  /** Wares only one faction sells, keyed "faction/role". Data only: add a line to give another faction local goods. */
+  static final Map<String, List<Trade>> EXTRA = Map.of(
+      "bjorn/0", List.of(
+          new Trade(1, "minecraft:emerald", 1, null, 0, "minecraft:honey_bottle", 3, 12),
+          new Trade(1, "minecraft:honeycomb", 8, null, 0, "minecraft:emerald", 2, 12),
+          new Trade(2, "minecraft:emerald", 4, null, 0, "beast_pelt", 2, 8)),
+      "bjorn/1", List.of(
+          new Trade(1, "minecraft:emerald", 4, "moonsteel", 2, "initiate_bjorn_blade", 1, 3),
+          new Trade(1, "minecraft:emerald", 5, null, 0, "minecraft:iron_axe", 1, 4),
+          new Trade(2, "minecraft:emerald", 10, "moonsteel", 4, "bjorn_chestplate", 1, 2),
+          new Trade(3, "minecraft:emerald", 20, "gehenite_ingot", 2, "exalted_bjorn_blade", 1, 1)),
+      "bjorn/2", List.of(
+          new Trade(1, "minecraft:honey_bottle", 2, null, 0, "minecraft:emerald", 1, 12),
+          new Trade(2, "minecraft:emerald", 6, "minecraft:honeycomb", 4, "barkskin_salve", 1, 4)),
+      "bjorn/3", List.of(
+          new Trade(2, "minecraft:emerald", 8, "blank_rune", 1, "rune_aegis", 1, 3),
+          new Trade(2, "minecraft:emerald", 8, "blank_rune", 1, "rune_ward", 1, 3)),
+      "bjorn/4", List.of(
+          new Trade(4, "minecraft:emerald", 40, "eclipse_shard", 2, "eternal_bjorn_blade", 1, 1)));
+
   /** Standing tier with the denizen's clan: -1 hostile, 1..4 by standing. */
   static int tier(ServerPlayer p, int faction) {
-    int rep = Clans.rep(p, body(faction));
+    int rep = OathStanding.standing(p,OathStanding.PATRONS[faction]);
     return rep < 0 ? -1 : rep >= 75 ? 4 : rep >= 50 ? 3 : rep >= 25 ? 2 : 1;
   }
 
@@ -195,25 +233,43 @@ final class Denizens {
         boolean gehena = l.dimension() == Gehena.KEY;
         String mob = gehena ? "noctis:" + Fiends.KINDS[r.nextInt(Fiends.KINDS.length)].id() : KILL[r.nextInt(KILL.length)];
         int n = 6 + r.nextInt(6) + rank * 2;
-        yield new Quest(0, mob, n, "Slay " + n);
+        yield new Quest(0, mob, n, "");
       }
       case 1 -> {
         int rival = f.clan % 3 + 1;
         int n = 3 + rank;
-        yield new Quest(1, "" + rival, n, "Kill " + n + " guards of " + Clans.NAMES[rival]);
+        yield new Quest(1, "" + rival, n, "");
       }
       case 2 -> {
         String[] wants = {"blood_vial", "ichor", f.gem, "garlic", "wolfsbane", "moonpetal", "hemolite", "bloodrose_petal",
             "vampire_fang", "beast_pelt", "grave_dust", "ectoplasm", "cursed_bone", "ember_core", "rime_heart", "zealot_sigil"};
         String want = wants[r.nextInt(wants.length)];
         int n = 4 + r.nextInt(6) + rank;
-        yield new Quest(2, want, n, "Bring " + n + " " + Foundry.item(want).getDefaultInstance().getHoverName().getString());
+        yield new Quest(2, want, n, "");
       }
       default -> {
         int boss = 4 + r.nextInt(3);
-        yield new Quest(3, "" + boss, 1, "Slay " + Dread.KINDS[boss].name());
+        yield new Quest(3, "" + boss, 1, "");
       }
     };
+  }
+
+  /** What a contract asks for, built from its saved type, target and count. */
+  static Component questTitle(int type, String target, int need) {
+    try {
+      return switch (type) {
+        case 0 -> T.tr("Slay %s %s", need, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(target)).getDescription());
+        case 1 -> T.tr("Kill %s guards of %s", need, T.tr(Clans.NAMES[Integer.parseInt(target)]));
+        case 2 -> T.tr("Bring %s %s", need, Foundry.item(target).getDefaultInstance().getHoverName());
+        default -> T.tr("Slay %s", Dread.KINDS[Integer.parseInt(target)].title());
+      };
+    } catch (RuntimeException ex) {
+      return Component.literal("?");
+    }
+  }
+
+  static Component questTitle(net.minecraft.nbt.CompoundTag q) {
+    return questTitle(q.getIntOr("type", 0), q.getStringOr("target", ""), q.getIntOr("need", 1));
   }
 
   static String questKey(int faction) {
@@ -236,10 +292,9 @@ final class Denizens {
       tag.putInt("need", roll.need);
       tag.putInt("have", 0);
       tag.putInt("rank", d.rank());
-      String title = roll.type == 0 ? "Slay " + roll.need + " " + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(roll.target)).getDescription().getString() : roll.title;
-      tag.putString("title", title);
+      tag.putString("title", "");
       data(p).put(questKey(faction), tag);
-      say(p, f.color + d.getName().getString() + " §7• Contract: §f" + title + "§7. Return to any noble of " + f.name + ".");
+      say(p, T.tr("%s §7• Contract: §f%s§7. Return to any noble of %s.", T.col(f.color, d.getName()), questTitle(tag), f.title()));
       return;
     }
     int type = q.getIntOr("type", 0), need = q.getIntOr("need", 1), have = q.getIntOr("have", 0);
@@ -258,17 +313,18 @@ final class Denizens {
         }
         have = need;
       } else {
-        say(p, "§7Contract: " + q.getStringOr("title", "") + " (" + count + " / " + need + ")");
+        say(p, T.tr("§7Contract: %s (%s / %s)", questTitle(q), count, need));
         return;
       }
     }
     if (have < need) {
-      say(p, "§7Contract: " + q.getStringOr("title", "") + " (" + have + " / " + need + ")");
+      say(p, T.tr("§7Contract: %s (%s / %s)", questTitle(q), have, need));
       return;
     }
     // Reward scales with the rank of the noble who issued it.
     int rank = q.getIntOr("rank", 1);
     data(p).remove(questKey(faction));
+    OathStanding.change(p,OathStanding.PATRONS[faction],4*rank);
     put(p, "rep" + f.clan, Math.min(120, get(p, "rep" + f.clan) + 8 + 3 * rank));
     put(p, "xp", get(p, "xp") + 1 + rank);
     Web.gainXp(p, 60 * rank);
@@ -277,7 +333,7 @@ final class Denizens {
     if (p.getRandom().nextInt(4) < rank) Foundry.reward(p, Foundry.item(rank >= 4 ? "eclipse_shard" : rank >= 3 ? "gehenite_ingot" : "blank_rune"));
     put(p, "contracts", get(p, "contracts") + 1);
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.2f);
-    say(p, f.color + f.name + " §7• Contract fulfilled. Standing +" + (8 + 3 * rank) + ", emeralds and renown.");
+    say(p, T.tr("%s §7• Contract fulfilled. Standing +%s, emeralds and Blood XP.", f.title(), 8 + 3 * rank));
     Deeds.award(p, "contract");
   }
 
@@ -299,7 +355,7 @@ final class Denizens {
       if (!hit) continue;
       int have = q.getIntOr("have", 0) + 1;
       q.putInt("have", have);
-      if (have == q.getIntOr("need", 1)) say(p, FACTIONS[f].color + FACTIONS[f].name + " §7• Contract ready to turn in.");
+      if (have == q.getIntOr("need", 1)) say(p, T.tr("%s §7• Contract ready to turn in.", FACTIONS[f].title()));
     }
   }
 
@@ -341,7 +397,7 @@ final class Denizens {
       entityData.set(ROLE, role);
       entityData.set(RANK, rank);
       var f = FACTIONS[faction];
-      setCustomName(Component.literal(f.color + Denizens.RANK[f.clan - 1][rank - 1] + " " + ROLE_TITLE[f.clan - 1][role]));
+      setCustomName(T.col(f.color, T.k("noctis.ui.denizen_name", "%s %s", T.tr(rankTitle(f, rank)), T.tr(roleTitle(f, role)))));
       setCustomNameVisible(false);
     }
 
@@ -382,7 +438,7 @@ final class Denizens {
       var f = FACTIONS[faction()];
       int tier = tier(p, faction());
       if (tier < 0) {
-        say(p, f.color + getName().getString() + " §7turns away. " + f.name + " does not deal with its enemies.");
+        say(p, T.tr("%s §7turns away. %s does not deal with its enemies.", T.col(f.color, getName()), f.title()));
         level().playSound(null, blockPosition(), Sounds.get("npc." + voice() + ".no"), net.minecraft.sounds.SoundSource.NEUTRAL, 1, .9f);
         return InteractionResult.SUCCESS;
       }
@@ -397,7 +453,7 @@ final class Denizens {
         updateTrades((ServerLevel) level());
       }
       if (getOffers().isEmpty()) {
-        say(p, "§7Earn more standing with " + f.name + " to trade here.");
+        say(p, T.tr("§7Earn more standing with %s to trade here.", f.title()));
         return InteractionResult.SUCCESS;
       }
       setTradingPlayer(p);
@@ -434,7 +490,7 @@ final class Denizens {
 
     /** The voice of this person's pact: vampire, werewolf or hunter. */
     String voice() {
-      return Voices.PACT[FACTIONS[faction()].clan()];
+      return FACTIONS[faction()].id.equals("bjorn") ? "norse" : Voices.PACT[FACTIONS[faction()].clan()];
     }
 
     /** One of three looks for every trade; the same person always looks the same. */

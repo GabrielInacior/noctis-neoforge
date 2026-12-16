@@ -1,7 +1,7 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
-      "loop": "noctis:ambient.gehena",
+      "loop": "noctis:region.ivory_wastes",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -31,8 +31,8 @@
       }
     ],
     "minecraft:visual/fog_color": "#929acb",
-    "minecraft:visual/sky_color": "#343659",
-    "minecraft:visual/water_fog_color": "#474d7c"
+    "minecraft:visual/sky_color": "#6a141f",
+    "minecraft:visual/water_fog_color": "#3d111f"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -42,14 +42,16 @@
   "effects": {
     "foliage_color": "#b3c1e3",
     "grass_color": "#a5b2cd",
-    "water_color": "#7b8bc8"
+    "water_color": "#7a243d"
   },
   "features": [
     [],
     [
-      "noctis:gehena/deep_lava_lake"
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/blood_lake_ivory_wastes"
     ],
     [
+      "noctis:gehena/blood_stream",
       "noctis:gehena/bone_outcrop",
       "noctis:gehena/ivorite_boulder"
     ],
@@ -85,7 +87,7 @@
     ],
     []
   ],
-  "has_precipitation": false,
+  "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
     "ambient": [

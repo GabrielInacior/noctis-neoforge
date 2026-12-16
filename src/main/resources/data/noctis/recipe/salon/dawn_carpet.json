@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "A": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "noctis:dawn_carpet",
+    "count": 6
+  }
+}

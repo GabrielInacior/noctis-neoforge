@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:deepslate_tiles",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "noctis:lilin_shingle",
+    "count": 4
+  }
+}

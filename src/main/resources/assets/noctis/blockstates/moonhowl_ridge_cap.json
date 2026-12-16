@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/moonhowl_ridge_cap"
+    },
+    "facing=east": {
+      "model": "noctis:block/moonhowl_ridge_cap",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/moonhowl_ridge_cap",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/moonhowl_ridge_cap",
+      "y": 270
+    }
+  }
+}

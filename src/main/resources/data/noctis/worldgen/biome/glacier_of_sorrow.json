@@ -1,7 +1,7 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
-      "loop": "noctis:ambient.frost",
+      "loop": "noctis:region.glacier_of_sorrow",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -26,8 +26,8 @@
       }
     ],
     "minecraft:visual/fog_color": "#778ca7",
-    "minecraft:visual/sky_color": "#2e3c53",
-    "minecraft:visual/water_fog_color": "#2e3c56"
+    "minecraft:visual/sky_color": "#69161d",
+    "minecraft:visual/water_fog_color": "#380e18"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -37,14 +37,16 @@
   "effects": {
     "foliage_color": "#8ea3b0",
     "grass_color": "#839ba9",
-    "water_color": "#526a9a"
+    "water_color": "#721d34"
   },
   "features": [
     [],
     [
-      "noctis:gehena/deep_lava_lake"
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/blood_lake_glacier_of_sorrow"
     ],
     [
+      "noctis:gehena/blood_stream",
       "noctis:gehena/ice_sheet",
       "noctis:gehena/glacier_ice_patch"
     ],

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:draugr_coffin"
+  ],
+  "result": {
+    "id": "noctis:draugr_standing_coffin",
+    "count": 1
+  }
+}

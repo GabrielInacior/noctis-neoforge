@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:eclipse_shard",
+    "noctis:eclipse_shard",
+    "noctis:ichor",
+    "noctis:ichor",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "noctis:eclipse_reliquary"
+  }
+}

@@ -15,6 +15,10 @@
     {
       "structure": "noctis:vesper_castle",
       "weight": 2
+    },
+    {
+      "structure": "noctis:bjornheim_steading",
+      "weight": 3
     }
   ],
   "placement": {

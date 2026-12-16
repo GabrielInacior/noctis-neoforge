@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "LLL"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "L": "noctis:moonhowl_lantern"
+  },
+  "result": {
+    "id": "noctis:pale_lantern_string",
+    "count": 2
+  }
+}

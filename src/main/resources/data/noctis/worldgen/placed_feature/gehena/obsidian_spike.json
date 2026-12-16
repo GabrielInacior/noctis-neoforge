@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/obsidian_spike",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },

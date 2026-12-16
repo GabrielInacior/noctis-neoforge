@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "S S",
+    "BBB",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "B": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:dawn_rifle_rack",
+    "count": 1
+  }
+}

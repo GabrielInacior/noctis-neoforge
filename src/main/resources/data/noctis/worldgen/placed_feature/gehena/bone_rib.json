@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/bone_rib",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 6
     },

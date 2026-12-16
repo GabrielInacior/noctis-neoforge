@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:thornhide_ridge_cap",
+    "noctis:thornhide_shingle_slab"
+  ],
+  "result": {
+    "id": "noctis:thornhide_ridge_half",
+    "count": 2
+  }
+}

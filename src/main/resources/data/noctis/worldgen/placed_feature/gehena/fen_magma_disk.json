@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/fen_magma_disk",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },

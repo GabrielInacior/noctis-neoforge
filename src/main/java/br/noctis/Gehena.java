@@ -21,7 +21,7 @@ final class Gehena {
       ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("noctis", "gehena"));
   static final String[] ORES = {"royal_garnet", "veil_silver", "cinder_opal"};
   static final String[] HOUSES = {
-    "Court of Thorns", "Pale Dynasty", "Cinder Pact", "Ashen Pack", "Penitent Order"
+    T.n("Court of Thorns"), T.n("Pale Dynasty"), T.n("Cinder Pact"), T.n("Ashen Pack"), T.n("Penitent Order")
   };
   /** Body of each house: 1 vampire, 2 werewolf, 3 hunter. Decides rig, AI and silver. */
   static final int[] HOUSE_CLAN = {1, 1, 1, 2, 3};
@@ -44,7 +44,7 @@ final class Gehena {
           Map.entry("frozen_catacombs", 3),
           Map.entry("salt_of_ashes", 4),
           Map.entry("penitent_dunes", 4));
-  static final String[] KINGS = {"Ilyra the First", "Vael of the Hollow", "Sareth the Unburnt"};
+  static final String[] KINGS = {"Ilyra the First", "Vael of the Hollow", "Sareth the Unburnt"}; // nameplates: Appearance matches them
   static final String[] DROPS = {"thorn_diadem", "hollow_eye", "ashen_halo"};
   static final String[] CHARMS = {
     "rose_oath",
@@ -139,17 +139,17 @@ final class Gehena {
     if (active(p, "gate")) return false;
     if (dim != KEY) {
       if (get(p, "path") == 0) {
-        say(p, "§7Bind a pact first.");
+        say(p, T.tr("§7Bind a pact first."));
         return false;
       }
       int chapter = get(p, "gateStage");
       if (chapter == 0) {
-        if (dim != Level.OVERWORLD || get(p, "xp") < 5) {
-          say(p, "§7Use the key in the Overworld with 5 renown.");
+        if (dim != Level.OVERWORLD || Noctis.rank(p) < Noctis.FIRST_STEPS) {
+          say(p, T.tr("§7Use the key in the Overworld at Blood Level %s.", Noctis.FIRST_STEPS));
           return false;
         }
         put(p, "gateStage", 1);
-        say(p, "§6I • In the Nether, slay Vharn and use the key with his Cinder Heart in your offhand.");
+        say(p, T.tr("§6I • In the Nether, slay Vharn and use the key with his Cinder Heart in your offhand."));
         return true;
       }
       if (chapter == 1 || chapter == 2) {
@@ -159,8 +159,8 @@ final class Gehena {
           say(
               p,
               nether
-                  ? "§7Nether • Carry Vharn's Cinder Heart in your offhand. The Rite of Cinders calls him."
-                  : "§7The End • Carry Nyx's Void Eye in your offhand. The Rite of the Void calls her.");
+                  ? T.tr("§7Nether • Carry Vharn's Cinder Heart in your offhand. The Rite of Cinders calls him.")
+                  : T.tr("§7The End • Carry Nyx's Void Eye in your offhand. The Rite of the Void calls her."));
           return false;
         }
         consume(p, p.getOffhandItem());
@@ -168,15 +168,15 @@ final class Gehena {
         say(
             p,
             nether
-                ? "§6II • In the End, slay Nyx and use the key with her Void Eye in your offhand."
-                : "§6III • The key is whole. At 20 renown, open a Crimson Gate of Profane Obsidian in the Overworld.");
+                ? T.tr("§6II • In the End, slay Nyx and use the key with her Void Eye in your offhand.")
+                : T.tr("§6III • The key is whole. At Blood Level %s, open a Crimson Gate of Profane Obsidian in the Overworld.", Noctis.GEHENA));
         return true;
       }
-      if (dim != Level.OVERWORLD || get(p, "xp") < 20) {
-        say(p, "§7Return to the Overworld with 20 renown.");
+      if (dim != Level.OVERWORLD || Noctis.rank(p) < Noctis.GEHENA) {
+        say(p, T.tr("§7Return to the Overworld at Blood Level %s.", Noctis.GEHENA));
         return false;
       }
-      say(p, "§4The key is attuned. Build a frame of Profane Obsidian and use the key on it to open the Crimson Gate.");
+      say(p, T.tr("§4The key is attuned. Build a frame of Profane Obsidian and use the key on it to open the Crimson Gate."));
       return false;
     }
     boolean home = dim == KEY;
@@ -199,16 +199,16 @@ final class Gehena {
       buff(p, MobEffects.WATER_BREATHING, 600, 0);
       buff(p, MobEffects.SLOW_FALLING, 200, 0);
       if (!home) {
-        say(p, "§5GEHENA   §f" + HOUSES[house(dest, b)]);
+        say(p, T.tr("§5GEHENA   §f%s", T.tr(HOUSES[house(dest, b)])));
         say(
             p,
             get(p, "path") == 3
-                ? "§6Incursion • Defeat native guards to earn Ichor."
-                : "§7Seek the dynasties. Challenge their rulers with a local gem.");
+                ? T.tr("§6Incursion • Defeat native guards to earn Ichor.")
+                : T.tr("§7Seek the dynasties. Challenge their rulers with a local gem."));
       }
       return true;
     }
-    say(p, "§7No safe landing. Try another location.");
+    say(p, T.tr("§7No safe landing. Try another location."));
     return false;
   }
 
@@ -223,7 +223,7 @@ final class Gehena {
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
       if (user instanceof ServerPlayer p) {
         if (active(p, "charm") || get(p, "path") == 0 || get(p, "power") < 10) {
-          say(p, "§7Requires a pact, 10 energy and 20s between relics.");
+          say(p, T.tr("§7Requires a pact, 10 energy and 20s between relics."));
           return InteractionResult.FAIL;
         }
         gain(p, -10);

@@ -388,11 +388,11 @@ def young_werewolf():
     nose = Mat('nose', '181414', 'leather')
     eye = Mat('eye', 'ffd040', 'glow')
     tooth, gum = 'efe8d4', '5a1420'
-    dleg(r, 2.4, 12, 5, 5, fur, furd, claw, 3, 4, 2, 2, 2, 4)
-    r.bone('body', (0, 12, 1))
-    r.box('body', fur, 0, 11, 1, 5, 3, 5)
-    wt = wtail(r, [fur, furd, furl], 13, 3.5, 2, 4, 3)
-    r.bone('chest', (0, 13.5, 1), 'body')
+    dleg(r, 3, 15, 6, 6, fur, furd, claw, 3, 4, 2, 2, 2, 4)
+    r.bone('body', (0, 15, 1))
+    r.box('body', fur, 0, 14, 1, 6, 3, 5)
+    wt = wtail(r, [fur, furd, furl], 16, 3.5, 2, 4, 3)
+    r.bone('chest', (0, 16.5, 1), 'body')
 
     def belly(F):
         c = F.w // 2
@@ -403,31 +403,32 @@ def young_werewolf():
 
     def patch(F):
         for i, j in ((1, 1), (2, 1), (1, 2), (F.w - 3, 4), (F.w - 2, 4), (F.w - 2, 5)): F.px(i, j, (skin, -.4))
-    r.box('chest', fur, 0, 13.5, -.5, 6, 7, 5, deco={'front': belly, 'left': patch, 'right': patch})
-    r.box('chest', rag, 0, 14.5, -.5, 7, 4, 6, deco={'front': lambda F: [F.px(i, F.h - 1, None) for i in range(1, F.w, 2)]})
-    r.box('chest', furd, 0, 19.5, 0, 7, 2, 6)
-    r.bone('head', (0, 20.5, -3), 'chest')
+    r.box('chest', fur, 0, 16.5, -.5, 7, 8, 5, deco={'front': belly, 'left': patch, 'right': patch})
+    r.box('chest', rag, 0, 17.5, -.5, 8, 4, 6, deco={'front': lambda F: [F.px(i, F.h - 1, None) for i in range(1, F.w, 2)]})
+    r.box('chest', furd, 0, 22.5, 0, 9, 3, 6)
+    r.bone('head', (0, 24.5, -3), 'chest')
 
     def face(F):
         F.rect(0, 0, F.w, 2, (furd, -.4))
         F.px(1, 2, eye); F.px(3, 2, eye); F.px(0, 2, (furd, -1.4)); F.px(4, 2, (furd, -1.4)); F.px(2, 1, (furd, -1.6))
         F.rect(1, 3, 3, 2, (furl, 0))
-    r.box('head', fur, 0, 19.5, -5, 5, 5, 5, deco={'front': face})
-    r.box('head', furl, 0, 19.5, -8.5, 3, 2, 3, deco={'front': lambda F: (F.rect(0, F.h - 1, F.w, 1, tooth), F.px(1, F.h - 1, gum))})
-    r.box('head', nose, 0, 21, -10.3, 2, 1, 1)
+    r.box('head', fur, 0, 24, -5, 5, 5, 5, deco={'front': face})
+    r.box('head', furd, 0, 20, -3.5, 5, 6, 4)
+    r.box('head', furl, 0, 24, -8.5, 3, 2, 3, deco={'front': lambda F: (F.rect(0, F.h - 1, F.w, 1, tooth), F.px(1, F.h - 1, gum))})
+    r.box('head', nose, 0, 25.5, -10.3, 2, 1, 1)
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.bone('ear' + k, (s * 2, 24, -4), 'head')
-        r.box('ear' + k, furd, s * 2.2, 24, -4, 2, 5, 1, deco={'front': lambda F: (F.rect(0, 1, F.w, F.h - 1, '7a5a50'), F.px(0, 0, None) if F.w > 1 else None)})
-    r.bone('jaw', (0, 19.5, -6.5), 'head')
-    r.box('jaw', furl, 0, 18.5, -8.5, 3, 1, 3, deco={'top': lambda F: (F.rect(0, 0, F.w, F.h, gum), [F.px(i, 0, tooth) for i in range(0, F.w, 2)])})
-    arms(r, 4, 19.5, furd, fur, furd, 2, 6, 6, claws=(claw, 3))
+        r.bone('ear' + k, (s * 2, 28.5, -4), 'head')
+        r.box('ear' + k, furd, s * 2.2, 28.5, -4, 2, 5, 1, deco={'front': lambda F: (F.rect(0, 1, F.w, F.h - 1, '7a5a50'), F.px(0, 0, None) if F.w > 1 else None)})
+    r.bone('jaw', (0, 24, -6.5), 'head')
+    r.box('jaw', furl, 0, 23, -8.5, 3, 1, 3, deco={'top': lambda F: (F.rect(0, 0, F.w, F.h, gum), [F.px(i, 0, tooth) for i in range(0, F.w, 2)])})
+    arms(r, 5, 23.5, furd, fur, furd, 3, 8, 8, 3, claws=(claw, 4))
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.box('arm' + k, rag, s * 4, 15.8, 0, 3, 3, 3)
-        r.box('fore' + k, skin, s * 4, 9.2, 0, 2, 1, 2)
+        r.box('arm' + k, rag, s * 5, 17, 0, 4, 3, 4)
+        r.box('fore' + k, skin, s * 5, 10.2, 0, 3, 1, 3)
     B = r.base
-    B.update({'chest': (28, 0, 0), 'head': (-28, 0, 0), 'tail': (-24, 0, 0), 'tail2': (-8, 0, 0), 'jaw': (8, 0, 0)})
+    B.update({'chest': (14, 0, 0), 'head': (-14, 0, 0), 'tail': (-24, 0, 0), 'tail2': (-8, 0, 0), 'jaw': (8, 0, 0)})
     for s, k in ((-1, 'R'), (1, 'L')):
-        B['leg' + k] = (-26, 0, 0); B['hock' + k] = (48, 0, 0); B['foot' + k] = (-24, 0, 0)
+        B['leg' + k] = (-20, 0, 0); B['hock' + k] = (38, 0, 0); B['foot' + k] = (-18, 0, 0)
         B['arm' + k] = mirror(s, (-24, 0, 10)); B['fore' + k] = (-22, 0, 0); B['hand' + k] = (-12, 0, 0); B['ear' + k] = mirror(s, (-8, 0, 18))
     r.spring(wt, 2.2, .28, (1, 1, 0), 38)
     r.spring(['earL', 'earR'], 4, .25, (1, 0, 1), 28)
@@ -472,11 +473,11 @@ def scarred_werewolf():
     nose = Mat('nose', '181414', 'leather')
     eye = Mat('eye', 'ffb020', 'glow')
     tooth, gum, scar, scard = 'efe8d4', '5a1420', 'd0b8a8', '7a4a44'
-    dleg(r, 3.8, 16, 7, 7, fur, furd, claw, 5, 6, 4, 4, 3, 5, nclaw=4)
-    r.bone('body', (0, 16, 1))
-    r.box('body', fur, 0, 14, 1, 8, 4, 7)
-    wt = wtail(r, [fur, furd, furd, furl], 16, 5.5, 3, 5, 3)
-    r.bone('chest', (0, 18, 1), 'body')
+    dleg(r, 4.4, 22, 9, 9, fur, furd, claw, 6, 7, 4, 4, 4, 6, nclaw=4)
+    r.bone('body', (0, 22, 1))
+    r.box('body', fur, 0, 20, 1, 9, 4, 8)
+    wt = wtail(r, [fur, furd, furd, furl], 22, 6, 4, 5, 3)
+    r.bone('chest', (0, 24, 1), 'body')
 
     def belly(F):
         c = F.w // 2
@@ -486,9 +487,9 @@ def scarred_werewolf():
         for k in range(5):
             F.px(2 + k, 1 + k, scar); F.px(3 + k, 1 + k, scard)
             F.px(5 + k, k, scar); F.px(6 + k, k, scard)
-    r.box('chest', fur, 0, 18, 0, 11, 10, 8, deco={'front': belly})
-    r.box('chest', furd, 0, 26, .5, 13, 4, 9, deco={'top': lambda F: [F.px(i, j, (gray, 0)) for i in range(2, F.w - 2) for j in range(F.h) if (i + j) % 3 == 0]})
-    r.bone('head', (0, 30, -4), 'chest')
+    r.box('chest', fur, 0, 24, 0, 12, 12, 9, deco={'front': belly})
+    r.box('chest', furd, 0, 34, .5, 16, 5, 10, deco={'top': lambda F: [F.px(i, j, (gray, 0)) for i in range(2, F.w - 2) for j in range(F.h) if (i + j) % 3 == 0]})
+    r.bone('head', (0, 39, -4), 'chest')
 
     def face(F):
         F.rect(0, 0, F.w, 2, (furd, -.4))
@@ -496,35 +497,36 @@ def scarred_werewolf():
         F.px(4, 2, (furd, -1.8)); F.px(5, 1, (furd, -1.2))
         for k in range(5): F.px(2 + k // 2 + (k > 2), k, scar) if k < F.h else None
         F.rect(1, 3, 4, 3, (gray, 0))
-    r.box('head', fur, 0, 28, -7.5, 7, 7, 7, deco={'front': face, 'left': lambda F: [F.px(i, 2 + i % 2, scar) for i in range(1, F.w - 1)]})
+    r.box('head', fur, 0, 37, -7.5, 7, 7, 7, deco={'front': face, 'left': lambda F: [F.px(i, 2 + i % 2, scar) for i in range(1, F.w - 1)]})
 
     def muzzle_front(F):
         F.rect(0, 0, F.w, F.h, (gray, 0))
         F.rect(0, F.h - 1, F.w, 1, tooth); F.px(1, F.h - 1, gum); F.px(3, F.h - 1, gum); F.px(F.w - 1, F.h - 1, None)
         F.px(0, 0, scar)
-    r.box('head', gray, 0, 28, -13.5, 5, 4, 5, deco={'front': muzzle_front, 'top': lambda F: [F.px(F.w // 2, j, (furd, -1)) for j in range(F.h)]})
-    r.box('head', nose, 0, 31.5, -16.3, 3, 1, 1)
-    r.box('head', fur, -3.6, 27.5, -7, 1, 5, 4)
-    r.box('head', fur, 3.6, 27.5, -7, 1, 5, 4)
+    r.box('head', furd, 0, 32, -5.5, 6, 7, 6)
+    r.box('head', gray, 0, 37, -13.5, 5, 4, 5, deco={'front': muzzle_front, 'top': lambda F: [F.px(F.w // 2, j, (furd, -1)) for j in range(F.h)]})
+    r.box('head', nose, 0, 40.5, -16.3, 3, 1, 1)
+    r.box('head', fur, -3.6, 36.5, -7, 1, 5, 4)
+    r.box('head', fur, 3.6, 36.5, -7, 1, 5, 4)
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.bone('ear' + k, (s * 2.5, 35, -5), 'head')
-        r.box('ear' + k, furd, s * 2.5, 35, -5, 2, 4, 1, deco={'front': lambda F, k=k: (F.rect(0, 1, F.w, F.h - 1, '5a403c'), F.px(0, 0, None) if k == 'R' else F.px(F.w - 1, 0, None), F.px(0, 1, None) if k == 'R' else None)})
-    r.bone('jaw', (0, 28.5, -9), 'head')
-    r.box('jaw', gray, 0, 26.5, -13, 5, 2, 5, deco={'top': lambda F: (F.rect(0, 0, F.w, F.h, gum), [F.px(0, j, tooth) for j in range(0, F.h, 2)], [F.px(F.w - 1, j, tooth) for j in range(1, F.h, 2)])})
-    r.box('head', iron, 0, 28, -7.5, 9, 2, 9)
-    r.box('head', iron, 0, 28.5, -12.5, 3, 1, 1)
-    r.bone('chain', (-4.8, 29, -6.5), 'head')
-    r.box('chain', chain, -4.8, 21, -6.5, 1, 8, 1)
-    r.box('chain', chain, -4.8, 20, -6, 1, 1, 2)
-    arms(r, 8, 29, fur, furd, furd, 4, 8, 9, 4, claws=(claw, 4))
+        r.bone('ear' + k, (s * 2.5, 44, -5), 'head')
+        r.box('ear' + k, furd, s * 2.5, 44, -5, 2, 5, 1, deco={'front': lambda F, k=k: (F.rect(0, 1, F.w, F.h - 1, '5a403c'), F.px(0, 0, None) if k == 'R' else F.px(F.w - 1, 0, None), F.px(0, 1, None) if k == 'R' else None)})
+    r.bone('jaw', (0, 37.5, -9), 'head')
+    r.box('jaw', gray, 0, 35.5, -13, 5, 2, 5, deco={'top': lambda F: (F.rect(0, 0, F.w, F.h, gum), [F.px(0, j, tooth) for j in range(0, F.h, 2)], [F.px(F.w - 1, j, tooth) for j in range(1, F.h, 2)])})
+    r.box('head', iron, 0, 37, -7.5, 9, 2, 9)
+    r.box('head', iron, 0, 37.5, -12.5, 3, 1, 1)
+    r.bone('chain', (-4.8, 38, -6.5), 'head')
+    r.box('chain', chain, -4.8, 30, -6.5, 1, 8, 1)
+    r.box('chain', chain, -4.8, 29, -6, 1, 1, 2)
+    arms(r, 9.5, 37, fur, furd, furd, 5, 11, 11, 5, claws=(claw, 5))
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.box('fore' + k, iron, s * 8, 14.5, 0, 5, 2, 5)
-        r.box('hand' + k, furd, s * 8, 9, 0, 5, 3, 5)
+        r.box('fore' + k, iron, s * 9.5, 19.5, 0, 6, 2, 6)
+        r.box('hand' + k, furd, s * 9.5, 12.5, 0, 6, 3, 6)
     B = r.base
-    B.update({'chest': (30, 0, 0), 'head': (-30, 0, 0), 'tail': (-22, 0, 0), 'tail2': (-8, 0, 0), 'jaw': (10, 0, 0), 'chain': (-8, 0, 0)})
+    B.update({'chest': (15, 0, 0), 'head': (-15, 0, 0), 'tail': (-22, 0, 0), 'tail2': (-8, 0, 0), 'jaw': (10, 0, 0), 'chain': (-8, 0, 0)})
     for s, k in ((-1, 'R'), (1, 'L')):
-        B['leg' + k] = (-24, 0, 0); B['hock' + k] = (46, 0, 0); B['foot' + k] = (-22, 0, 0)
-        B['arm' + k] = mirror(s, (-22, 0, 12)); B['fore' + k] = (-18, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-10, 0, 16))
+        B['leg' + k] = (-18, 0, 0); B['hock' + k] = (36, 0, 0); B['foot' + k] = (-16, 0, 0)
+        B['arm' + k] = mirror(s, (-14, 0, 10)); B['fore' + k] = (-18, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-10, 0, 16))
     r.spring(wt, 1.7, .3, (1, 1, 0), 32)
     r.spring(['earL', 'earR'], 3.5, .25, (1, 0, 1), 25)
     r.spring(['jaw'], 3.2, .3, (1, 0, 0), 22)
@@ -570,11 +572,11 @@ def packlord_werewolf():
     eye = Mat('eye', 'ff5030', 'glow')
     tooth, gum = 'efe8d4', '5a1420'
     paint, white = 'a01820', 'e8e4f0'
-    dleg(r, 4.8, 20, 9, 9, fur, furd, boned, 6, 7, 5, 5, 4, 6, nclaw=4)
-    r.bone('body', (0, 20, 1))
-    r.box('body', fur, 0, 17, 1, 10, 5, 8)
-    wt = wtail(r, [fur, furd, furd, mane], 20, 5.5, 4, 5, 4)
-    r.bone('chest', (0, 22, 1), 'body')
+    dleg(r, 5.6, 28, 12, 12, fur, furd, boned, 7, 8, 6, 6, 5, 7, nclaw=4)
+    r.bone('body', (0, 28, 1))
+    r.box('body', fur, 0, 25, 1, 12, 6, 9)
+    wt = wtail(r, [fur, furd, furd, mane], 28, 6.5, 5, 6, 4)
+    r.bone('chest', (0, 30, 1), 'body')
 
     def belly(F):
         c = F.w // 2
@@ -583,15 +585,15 @@ def packlord_werewolf():
             for i in range(c - k, c + k): F.px(i, j, (furl, -.4 * (j > 6)))
         for j in range(2, F.h - 2, 3):
             F.px(2, j, paint); F.px(3, j + 1, paint); F.px(F.w - 3, j, white); F.px(F.w - 4, j + 1, white)
-    r.box('chest', fur, 0, 22, 0, 14, 11, 10, deco={'front': belly})
-    r.box('chest', furd, 0, 31, .5, 16, 4, 11)
-    r.box('chest', mane, 0, 32, -3, 18, 4, 7)
-    r.box('chest', maned, 0, 28, -4, 16, 5, 5)
-    for x in (-7, -3, 1, 5): r.box('chest', mane, x + .5, 29, -7, 3, 3, 2)
-    r.box('chest', cord, 0, 29, -5.5, 12, 1, 1)
-    for x, h in ((-5, 3), (-3, 4), (-1, 3), (1, 4), (3, 3), (5, 3)): r.box('chest', bone, x, 29 - h, -5.5, 1, h, 1)
-    r.box('chest', bone, 0, 24.5, -6, 3, 3, 1, deco={'front': lambda F: (F.px(0, 1, (boned, -1.8)), F.px(2, 1, (boned, -1.8)), F.px(1, 2, (boned, -1)))})
-    r.bone('head', (0, 38, -5), 'chest')
+    r.box('chest', fur, 0, 30, 0, 16, 14, 11, deco={'front': belly})
+    r.box('chest', furd, 0, 42, .5, 19, 5, 12)
+    r.box('chest', mane, 0, 44, -3, 21, 5, 8)
+    r.box('chest', maned, 0, 36, -4, 18, 6, 6)
+    for x in (-8, -4, 0, 4, 8): r.box('chest', mane, x, 37, -7.5, 3, 3, 2)
+    r.box('chest', cord, 0, 37, -6, 14, 1, 1)
+    for x, h in ((-6, 4), (-4, 5), (-2, 4), (0, 5), (2, 4), (4, 5), (6, 4)): r.box('chest', bone, x, 37 - h, -6, 1, h, 1)
+    r.box('chest', bone, 0, 32, -6.5, 3, 3, 1, deco={'front': lambda F: (F.px(0, 1, (boned, -1.8)), F.px(2, 1, (boned, -1.8)), F.px(1, 2, (boned, -1)))})
+    r.bone('head', (0, 49, -5), 'chest')
 
     def face(F):
         F.rect(0, 0, F.w, 2, (furd, -.4))
@@ -600,37 +602,38 @@ def packlord_werewolf():
         for i in (0, 1): F.px(i, 4, paint); F.px(F.w - 1 - i, 4, paint)
         for j in range(5, 8): F.px(1, j, white); F.px(F.w - 2, j, white)
         F.px(3, 0, paint); F.px(4, 0, paint)
-    r.box('head', fur, 0, 35, -9, 8, 8, 8, deco={'front': face})
-    r.box('head', furl, 0, 35, -14.5, 5, 4, 5, deco={'top': lambda F: [F.px(F.w // 2, j, (furd, -1)) for j in range(F.h)],
+    r.box('head', fur, 0, 46, -9, 8, 8, 8, deco={'front': face})
+    r.box('head', furd, 0, 40, -6, 8, 7, 7)
+    r.box('head', furl, 0, 46, -14.5, 5, 4, 5, deco={'top': lambda F: [F.px(F.w // 2, j, (furd, -1)) for j in range(F.h)],
                                                      'front': lambda F: (F.rect(0, F.h - 1, F.w, 1, tooth), F.px(1, F.h - 1, gum), F.px(3, F.h - 1, gum))})
-    r.box('head', nose, 0, 38.5, -17.3, 3, 1, 1)
+    r.box('head', nose, 0, 49.5, -17.3, 3, 1, 1)
     for s in (-1, 1):
-        r.box('head', mane, s * 4.6, 34, -8, 1, 6, 5)
-    r.box('head', maned, 0, 34.5, -5.2, 10, 4, 3)
+        r.box('head', mane, s * 4.6, 45, -8, 1, 6, 5)
+    r.box('head', maned, 0, 45.5, -5.2, 10, 4, 3)
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.bone('ear' + k, (s * 3.4, 42, -7), 'head')
-        r.box('ear' + k, furd, s * 3.6, 42, -7, 2, 4, 1, deco={'front': lambda F: (F.rect(0, 1, F.w, F.h - 1, '6a4a58'), F.px(0, 0, None) if F.w > 1 else None)})
-        r.box('head', bone, s * 2, 43, -10, 2, 3, 2)
-        r.box('head', bone, s * 3.5, 46, -10, 1, 4, 1)
-        r.box('head', bone, s * 4.5, 49, -10, 1, 4, 1)
-        r.box('head', bone, s * 5.5, 52, -10, 1, 3, 1)
-        r.box('head', bone, s * 6.5, 49, -10, 1, 3, 1)
-        r.box('head', bone, s * 2.5, 49, -10, 1, 3, 1)
-        r.box('head', bone, s * 3, 53, -10, 1, 1, 1)
-    r.bone('jaw', (0, 36, -10), 'head')
-    r.box('jaw', furl, 0, 34, -14, 5, 2, 6, deco={'top': lambda F: (F.rect(0, 0, F.w, F.h, gum), [F.px(i, 0, tooth) for i in range(F.w)],
+        r.bone('ear' + k, (s * 3.4, 53, -7), 'head')
+        r.box('ear' + k, furd, s * 3.6, 53, -7, 2, 5, 1, deco={'front': lambda F: (F.rect(0, 1, F.w, F.h - 1, '6a4a58'), F.px(0, 0, None) if F.w > 1 else None)})
+        r.box('head', bone, s * 2, 54, -10, 2, 3, 2)
+        r.box('head', bone, s * 3.5, 57, -10, 1, 5, 1)
+        r.box('head', bone, s * 4.5, 61, -10, 1, 5, 1)
+        r.box('head', bone, s * 5.5, 65, -10, 1, 4, 1)
+        r.box('head', bone, s * 6.5, 61, -10, 1, 4, 1)
+        r.box('head', bone, s * 2.5, 61, -10, 1, 4, 1)
+        r.box('head', bone, s * 3, 66, -10, 1, 1, 1)
+    r.bone('jaw', (0, 47, -10), 'head')
+    r.box('jaw', furl, 0, 45, -14, 5, 2, 6, deco={'top': lambda F: (F.rect(0, 0, F.w, F.h, gum), [F.px(i, 0, tooth) for i in range(F.w)],
                                                                      [F.px(0, j, tooth) for j in range(0, F.h, 2)], [F.px(F.w - 1, j, tooth) for j in range(1, F.h, 2)])})
-    arms(r, 10.6, 35, fur, furd, furd, 5, 10, 11, 5, claws=(claw, 4))
+    arms(r, 12.5, 44, fur, furd, furd, 6, 14, 14, 6, claws=(claw, 5))
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.box('fore' + k, bone, s * 10.6, 17.5, 0, 6, 1, 6)
-        r.box('fore' + k, cord, s * 10.6, 19.5, 0, 6, 1, 6)
-        r.box('arm' + k, boned, s * 10.6, 30.5, 0, 6, 1, 6)
-        r.box('hand' + k, furd, s * 10.6, 12, 0, 6, 3, 6)
+        r.box('fore' + k, bone, s * 12.5, 21.5, 0, 7, 1, 7)
+        r.box('fore' + k, cord, s * 12.5, 23.5, 0, 7, 1, 7)
+        r.box('arm' + k, boned, s * 12.5, 37, 0, 7, 1, 7)
+        r.box('hand' + k, furd, s * 12.5, 13.5, 0, 7, 3, 7)
     B = r.base
-    B.update({'chest': (28, 0, 0), 'head': (-28, 0, 0), 'tail': (-22, 0, 0), 'tail2': (-8, 0, 0), 'jaw': (8, 0, 0)})
+    B.update({'chest': (14, 0, 0), 'head': (-14, 0, 0), 'tail': (-22, 0, 0), 'tail2': (-8, 0, 0), 'jaw': (8, 0, 0)})
     for s, k in ((-1, 'R'), (1, 'L')):
-        B['leg' + k] = (-24, 0, 0); B['hock' + k] = (44, 0, 0); B['foot' + k] = (-20, 0, 0)
-        B['arm' + k] = mirror(s, (-20, 0, 14)); B['fore' + k] = (-18, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-8, 0, 16))
+        B['leg' + k] = (-17, 0, 0); B['hock' + k] = (34, 0, 0); B['foot' + k] = (-15, 0, 0)
+        B['arm' + k] = mirror(s, (-12, 0, 12)); B['fore' + k] = (-18, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-8, 0, 16))
     r.spring(wt, 1.6, .3, (1, 1, 0), 32)
     r.spring(['earL', 'earR'], 3.2, .25, (1, 0, 1), 25)
     r.spring(['jaw'], 3, .3, (1, 0, 0), 22)

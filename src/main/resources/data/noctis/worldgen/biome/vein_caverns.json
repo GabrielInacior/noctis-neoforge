@@ -5,7 +5,7 @@
         "sound": "minecraft:ambient.crimson_forest.additions",
         "tick_chance": 0.0111
       },
-      "loop": "noctis:ambient.caverns",
+      "loop": "noctis:region.vein_caverns",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -38,8 +38,8 @@
       "type": "minecraft:dripping_dripstone_lava"
     },
     "minecraft:visual/fog_color": "#730d23",
-    "minecraft:visual/sky_color": "#300613",
-    "minecraft:visual/water_fog_color": "#580615",
+    "minecraft:visual/sky_color": "#6a0b11",
+    "minecraft:visual/water_fog_color": "#40030b",
     "minecraft:visual/water_fog_end_distance": 20.0
   },
   "carvers": [
@@ -53,7 +53,7 @@
   "effects": {
     "foliage_color": "#7c0e28",
     "grass_color": "#741128",
-    "water_color": "#7f0c20"
+    "water_color": "#7b0a1b"
   },
   "features": [
     [],

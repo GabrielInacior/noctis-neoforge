@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "I  ",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "noctis:frostpine_planks"
+  },
+  "result": {
+    "id": "noctis:ashen_hanging_sign",
+    "count": 2
+  }
+}

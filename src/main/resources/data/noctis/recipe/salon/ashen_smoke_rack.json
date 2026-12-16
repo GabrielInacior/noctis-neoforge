@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "S S",
+    "SCS",
+    "BBB"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "B": "noctis:frostpine_planks",
+    "C": "minecraft:campfire"
+  },
+  "result": {
+    "id": "noctis:ashen_smoke_rack",
+    "count": 1
+  }
+}

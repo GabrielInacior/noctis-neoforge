@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "I": "noctis:ichor",
+    "E": "minecraft:ender_eye"
+  },
+  "pattern": [
+    "GIG",
+    "IEI",
+    "GIG"
+  ],
+  "result": {
+    "id": "noctis:veilglass_lens"
+  }
+}

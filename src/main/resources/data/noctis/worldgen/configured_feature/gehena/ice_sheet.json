@@ -16,7 +16,7 @@
     "target": {
       "type": "minecraft:matching_blocks",
       "blocks": [
-        "minecraft:water"
+        "noctis:blood"
       ]
     }
   }

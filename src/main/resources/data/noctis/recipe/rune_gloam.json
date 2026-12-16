@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "noctis:rune_gloam"
+  }
+}

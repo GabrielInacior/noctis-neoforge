@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "NNN",
+    "NBN",
+    "III"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "B": "minecraft:bone",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:street_prisoner_cage",
+    "count": 1
+  }
+}

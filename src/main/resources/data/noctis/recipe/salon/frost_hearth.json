@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SLS",
+    "LCL",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:cobblestone",
+    "L": "minecraft:stick",
+    "C": "minecraft:charcoal"
+  },
+  "result": {
+    "id": "noctis:frost_hearth",
+    "count": 1
+  }
+}

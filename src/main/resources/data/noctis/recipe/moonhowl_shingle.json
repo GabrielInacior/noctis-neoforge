@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:tuff_bricks",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "noctis:moonhowl_shingle",
+    "count": 4
+  }
+}

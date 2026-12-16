@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "noctis:garlic",
+    "noctis:mandrake",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "noctis:antivenom_vial",
+    "count": 2
+  }
+}

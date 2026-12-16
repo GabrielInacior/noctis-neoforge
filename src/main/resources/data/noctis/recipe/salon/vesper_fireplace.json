@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "S": "noctis:gloom_bricks",
+    "C": "minecraft:campfire"
+  },
+  "result": {
+    "id": "noctis:vesper_fireplace",
+    "count": 1
+  }
+}

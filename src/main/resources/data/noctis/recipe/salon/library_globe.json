@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    " G ",
+    "GCG",
+    "PPP"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "C": "minecraft:compass",
+    "P": "noctis:mournwood_planks"
+  },
+  "result": {
+    "id": "noctis:library_globe",
+    "count": 1
+  }
+}

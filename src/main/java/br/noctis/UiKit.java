@@ -56,7 +56,7 @@ final class UiKit {
     }
   }
 
-  static final String[] NAV = {"Grimoire", "Blood Web", "Arts"};
+  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts")};
 
   static net.minecraft.client.KeyMapping navKey(int i) {
     return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : NoctisClient.LIBRARY;
@@ -70,7 +70,7 @@ final class UiKit {
   }
 
   static int tabWidth(net.minecraft.client.gui.Font font, int i) {
-    return font.width(NAV[i]) + 14 + keyWidth(font, i) + 6;
+    return font.width(TC.s(NAV[i])) + 14 + keyWidth(font, i) + 6;
   }
 
   static int keyWidth(net.minecraft.client.gui.Font font, int i) {
@@ -88,7 +88,7 @@ final class UiKit {
       boolean over = mx >= x && mx < x + w && my >= y && my < y + 16;
       if (over) hot = i;
       panel(g, pact, i == current ? 1 : over ? 0 : 2, x, y, w, 16);
-      g.text(font, NAV[i], x + 7, y + 4, i == current ? 0xffffe5b4 : over ? 0xffffe5b4 : 0xffac91a2, false);
+      g.text(font, TC.s(NAV[i]), x + 7, y + 4, i == current ? 0xffffe5b4 : over ? 0xffffe5b4 : 0xffac91a2, false);
       String key = navKey(i).getTranslatedKeyMessage().getString();
       int kw = keyWidth(font, i), kx = x + w - kw - 6;
       g.fill(kx, y + 3, kx + kw, y + 13, 0xff2a1d2c);
@@ -117,8 +117,8 @@ final class UiKit {
         else go(i, pact);
         return true;
       }
-    if (e.key() == 258) {
-      // Tab cycles the three screens.
+    if (NoctisClient.CYCLE.matches(e)) {
+      // The cycle key moves through the three screens.
       go((current + 1) % NAV.length, pact);
       return true;
     }

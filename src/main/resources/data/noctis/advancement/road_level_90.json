@@ -1,0 +1,28 @@
+{
+  "parent": "noctis:road_level_70",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:seraph_feather"
+    },
+    "title": {
+      "translate": "advancement.noctis.road_level_90.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.road_level_90.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

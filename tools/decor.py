@@ -1378,7 +1378,8 @@ PROPS = {
 # ------------------------------------------------------------------ bloodline sets
 from palette import LINES as PALETTE
 LINE_IDS = list(PALETTE)
-LINE_CLAN = {i: 1 + k // 4 for k, i in enumerate(LINE_IDS)}
+LINE_CLAN = {i: 2 if i == 'bjorn' else 1 + k // 4 for k, i in enumerate(LINE_IDS)}   # werewolves are lines 4-7 and 12
+import bjorn_decor as BJ
 
 
 def hexmix(a, b, t):
@@ -1415,6 +1416,7 @@ EMBLEM = {
     'gunwarden': ['...#...', '.#####.', '.#.#.#.', '#######', '.#.#.#.', '.#####.', '...#...'],
     'arcanum': ['..###..', '.#...#.', '#..#..#', '#.###.#', '#..#..#', '.#...#.', '..###..'],
     'nightblade': ['...#...', '..###..', '#######', '..###..', '..###..', '..###..', '...#...'],
+    'bjorn': list(BJ.KNOT7),
 }
 
 # (layout, accent) for each signature masonry
@@ -1423,12 +1425,15 @@ MASONRY = {
     'draugr': ('rough', 'embers'), 'frost': ('running', 'rime'), 'moonhowl': ('ashlar', 'moonglint'),
     'bloodmaw': ('rough', 'bones'), 'thornhide': ('rough', 'vines'), 'dawn': ('ashlar', 'gilt'),
     'gunwarden': ('running', 'bands'), 'arcanum': ('slate', 'runes'), 'nightblade': ('slate', 'edge'),
+    'bjorn': ('beam', 'rune'),
 }
 
 
 def bricks(line):
     """Signature masonry: stone in the bloodline's second colour, its dominant colour in the
     mortar, veins, moss or inlay."""
+    if line == 'bjorn':
+        return BJ.bricks()
     pal = PALETTE[line]
     stone = shades(hexmix(pal['second'], '#6a6470', .18) if rgb(pal['second'])[0] < 60 else pal['second'], 3)
     dom, acc = shades(pal['dominant']), shades(pal['accent'])
@@ -1531,6 +1536,8 @@ def bricks(line):
 
 def glass_line(line):
     """Leaded glass: quarries in two tones of the dominant colour round an emblem medallion."""
+    if line == 'bjorn':
+        return BJ.glass()
     pal = PALETTE[line]
     dom, lit = shades(pal['dominant']), shades(pal['light'], 2)
     lead = '#1c1a20'
@@ -1560,6 +1567,8 @@ def glass_line(line):
 
 def lantern_glass(line):
     """Glowing lantern pane: the bloodline's light colour, a white-hot flame core in the middle."""
+    if line == 'bjorn':
+        return BJ.lantern_glass()
     lit = shades(PALETTE[line]['light'], 2)
     im = Image.new('RGBA', (16, 16))
     for y in range(16):
@@ -1575,6 +1584,8 @@ def lantern_glass(line):
 def banner_cloth(line):
     """Wall banner, cloth in the dominant colour with an accent border, the emblem and a forked
     hem. Drawn at x 3..12, y 0..14 (uv of the cloth plane)."""
+    if line == 'bjorn':
+        return BJ.banner()
     pal = PALETTE[line]
     dom, acc = shades(pal['dominant']), shades(pal['accent'])
     em = EMBLEM[line]
@@ -1604,6 +1615,7 @@ LANTERN_STYLE = {
     'draugr': ('blackiron', 'spikes'), 'frost': ('steel', 'crystal'), 'moonhowl': ('silver', 'ring'),
     'bloodmaw': ('bone', 'tusks'), 'thornhide': ('bark', 'leaves'), 'dawn': ('gold', 'rays'),
     'gunwarden': ('brass', 'bands'), 'arcanum': ('teal', 'orbit'), 'nightblade': ('sable', 'hood'),
+    'bjorn': ('bronze', 'longhouse'),
 }
 
 
@@ -1659,7 +1671,9 @@ def lantern(line):
     elif style == 'hood':
         el += [E((5, 8, 5.5), (11, 9, 11), 'frame'), E((5.5, 9, 7), (10.5, 10, 11), 'frame'),
                E((6.5, 10, 8.5), (9.5, 10.5, 11), 'frame', 'nsewu')]
-    return dict(frame='decor_' + frame, trim='decor_' + ('gold' if frame not in ('gold', 'brass') else 'iron'),
+    elif style == 'longhouse':       # Bjornheim: a carved oak roof in three steps, bronze cap and up-turned gable horns
+        el += BJ.lantern_roof(E)
+    return dict(frame='decor_' + frame, trim='decor_' + ('oak' if style == 'longhouse' else 'gold' if frame not in ('gold', 'brass') else 'iron'),
                 glass=line + '_lantern_glass'), el
 
 
@@ -1668,6 +1682,8 @@ def banner(line):
           E((13.5, 14.5, 13.75), (14.5, 16.25, 15.25), 'trim'),
           E((3, 0, 15), (13, 15, 15), dict(n='cloth', s='cloth'), 'ns', uv=dict(n=[3, 0, 13, 15], s=[13, 0, 3, 15])),
           E((7, 15, 15), (9, 16, 16), 'rod', 'nsewu')]
+    if line == 'bjorn':
+        return dict(cloth=line + '_banner', rod='decor_oak', trim='decor_bronze'), el
     return dict(cloth=line + '_banner', rod='decor_iron', trim='decor_' + ('gold' if LINE_CLAN[line] != 2 else 'bone')), el
 
 
@@ -1677,13 +1693,14 @@ for _l in LINE_IDS:
     TEXTURES[_l + '_banner'] = (lambda l: lambda: banner_cloth(l))(_l)
     if _l not in ('vesper', 'frost', 'dawn'):
         TEXTURES[_l + '_stained_glass'] = (lambda l: lambda: glass_line(l))(_l)
-        TEXTURES[_l + '_stained_glass_pane_top'] = lambda: tex_pane_top(LEAD)
+        TEXTURES[_l + '_stained_glass_pane_top'] = (lambda: BJ.pane_edge()) if _l == 'bjorn' else (lambda: tex_pane_top(LEAD))
     PROPS[_l + '_lantern'] = (lambda l: lambda: lantern(l))(_l)
     PROPS[_l + '_banner'] = (lambda l: lambda: banner(l))(_l)
 TEXTURES.update({'decor_ash': lambda: metal(RAMPS['ash']), 'decor_violet': lambda: metal(RAMPS['violet']),
                  'decor_blackiron': lambda: metal(RAMPS['blackiron'], 6), 'decor_steel': lambda: metal(RAMPS['steel']),
                  'decor_silver': lambda: metal(RAMPS['silver']), 'decor_bark': lambda: grain(RAMPS['bark'], 3),
-                 'decor_teal': lambda: metal(RAMPS['teal']), 'decor_sable': lambda: metal(RAMPS['sable'], 6)})
+                 'decor_teal': lambda: metal(RAMPS['teal']), 'decor_sable': lambda: metal(RAMPS['sable'], 6),
+                 'decor_bronze': BJ.bronze})
 
 
 # ------------------------------------------------------------------ pieces (mirrors Decor.java)
@@ -1761,9 +1778,9 @@ RECIPES = {
 }
 DYE = dict(vesper='red_dye', strigoi='green_dye', lilin='purple_dye', draugr='black_dye', frost='light_blue_dye',
            moonhowl='white_dye', bloodmaw='orange_dye', thornhide='lime_dye', dawn='yellow_dye', gunwarden='brown_dye',
-           arcanum='cyan_dye', nightblade='blue_dye')
+           arcanum='cyan_dye', nightblade='blue_dye', bjorn='lapis_lazuli')   # woad pigment
 REAGENT = dict(zip(LINE_IDS, ['wither_rose', 'rotten_flesh', 'amethyst_shard', 'iron_ingot', 'snowball', 'feather', 'bone',
-                              'moss_block', 'gold_ingot', 'copper_ingot', 'lapis_lazuli', 'ink_sac']))
+                              'moss_block', 'gold_ingot', 'copper_ingot', 'lapis_lazuli', 'ink_sac']), bjorn='honeycomb')
 for _l in LINE_IDS:
     _m = MINERAL[LINE_CLAN[_l]]
     RECIPES[_l + '_bricks'] = (['stone_bricks'] * 8 + [DYE[_l]], 8)
@@ -1794,6 +1811,8 @@ def all_ids():
 
 
 def title(id):
+    if id.startswith('bjorn_'):
+        id = 'bjornheim_' + id[6:]
     return ' '.join(w.capitalize() for w in id.split('_'))
 
 
@@ -2305,7 +2324,7 @@ def gallery(path, size=112):
     tcols = 16
     tex_rows = (len(texnames) + tcols - 1) // tcols
     W = max(cols * cell, 110 + len(SET) * cell, tcols * 74) + 16
-    h = sum(24 + ((len(ids) + cols - 1) // cols) * cell for _, ids in groups) + 24 + 12 * cell + 24 + tex_rows * 80 + 8
+    h = sum(24 + ((len(ids) + cols - 1) // cols) * cell for _, ids in groups) + 24 + len(LINE_IDS) * cell + 24 + tex_rows * 80 + 8
     out = Image.new('RGBA', (W, h), (40, 36, 44, 255))
     d = ImageDraw.Draw(out)
 
@@ -2331,7 +2350,7 @@ def gallery(path, size=112):
         label(d, (12, y + r * cell + 60), pal['name'], (240, 230, 210))
         for i, k in enumerate(SET):
             tile(l + k, 110 + i * cell, y + r * cell)
-    y += 12 * cell
+    y += len(LINE_IDS) * cell
     label(d, (10, y + 6), 'Textures (4x)', (255, 210, 140))
     y += 24
     for i, n in enumerate(texnames):

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:light_gray_wool",
+    "minecraft:light_gray_wool",
+    "minecraft:light_gray_wool"
+  ],
+  "result": {
+    "id": "noctis:pale_rug_center",
+    "count": 1
+  }
+}

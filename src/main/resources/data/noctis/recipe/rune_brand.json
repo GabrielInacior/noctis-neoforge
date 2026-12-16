@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "noctis:rune_brand"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:vesper_coffin"
+  ],
+  "result": {
+    "id": "noctis:vesper_standing_coffin",
+    "count": 1
+  }
+}

@@ -12,6 +12,9 @@ from pathlib import Path
 from PIL import Image
 
 import palette
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bjorn_decor as BJ
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
@@ -20,7 +23,7 @@ LINES = list(palette.LINES)
 
 # Atlas: 4x4 pixel regions in a 16x16 texture.
 REG = {'metal': (0, 0), 'dark': (4, 0), 'trim': (8, 0), 'gem': (12, 0),
-       'wax': (0, 4), 'wax_s': (4, 4), 'flame': (8, 4), 'rim': (12, 4)}
+       'wax': (0, 4), 'wax_s': (4, 4), 'flame': (8, 4), 'rim': (12, 4), 'horn': (0, 8)}
 
 
 def rgb(h):
@@ -37,6 +40,9 @@ def lum(c):
 
 
 def colours(line):
+    if line == 'bjorn':                 # bronze wheel, oak boards, woad inlay, antler tines, hearth flame
+        return dict(metal=rgb(BJ.BRONZE[3]), dark=rgb(BJ.DARK_OAK[2]), trim=rgb(BJ.WOAD[3]), gem=rgb(BJ.WOAD[4]),
+                    flame=rgb(palette.LINES[line]['light']), horn=rgb('#cdbb94'))
     p = palette.LINES[line]
     second, accent, dom, light = rgb(p['second']), rgb(p['accent']), rgb(p['dominant']), rgb(p['light'])
     # The metal reads against dark halls: lift very dark plate colours toward the trim.
@@ -68,6 +74,8 @@ def texture(line):
     fill('wax_s', mix(wax, (60, 40, 20), .2), wax, mix(wax, (60, 40, 20), .45), [[1, 1, 1, 0]] * 4)
     f = c['flame']
     fill('flame', mix(f, (255, 255, 255), .55), (255, 255, 255), f, [[0, 1, 1, 0], [1, 2, 2, 1], [1, 2, 2, 1], [0, 1, 1, 0]])
+    if 'horn' in c:
+        fill('horn', c['horn'], mix(c['horn'], (255, 255, 255), .35), mix(c['horn'], (40, 24, 10), .4), [[2, 1, 1, 0], [2, 1, 1, 0], [1, 1, 1, 0], [1, 1, 0, 0]])
     fill('rim', mix(c['trim'], (0, 0, 0), .2), mix(c['trim'], (255, 255, 255), .3), mix(c['trim'], (0, 0, 0), .5), [[2, 2, 2, 2], [1, 1, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0]])
     return im
 
@@ -94,7 +102,7 @@ class Model:
         self.elements.append(e)
 
 
-def build():
+def build(bjorn=False):
     m = Model()
     cx = cz = 8.0
     apo = 17.0                          # apothem of the main ring
@@ -189,6 +197,32 @@ def build():
         x, z = cx + rv * math.cos(v), cz + rv * math.sin(v)
         m.box(x - .6, 3.6, z - .6, x + .6, yr0, z + .6, 'trim')
         m.box(x - .35, 2.4, z - .35, x + .35, 3.6, z + .35, 'gem')
+    if bjorn:
+        antlers(m, cx, cz, apo, yr0, yr1)
+    return m
+
+
+def antlers(m, cx, cz, apo, yr0, yr1):
+    """Bjornheim: eight stag antlers swept out and up from the rim of the wheel. A thin beam leans outward as it climbs and
+    throws three upright tines; stepped boxes, so it works in the eight directions of the ring."""
+    for k in range(8):
+        th = math.radians(45 * k)
+        ux, uz = math.cos(th), math.sin(th)
+        r0 = apo + 1.6
+        pts = []
+        for s in range(7):
+            r, y = r0 + .8 * s, yr0 + .4 + 1.45 * s
+            pts.append((cx + r * ux, y, cz + r * uz))
+            w = .85 - .05 * s
+            m.box(pts[-1][0] - w, y, pts[-1][2] - w, pts[-1][0] + w, y + 1.6, pts[-1][2] + w, 'horn')
+        for s, h in ((2, 3.2), (4, 3.8), (6, 3.0)):        # upright tines off the beam
+            x, y, z = pts[s]
+            ox, oz = -.9 * uz, .9 * ux                      # nudged sideways so the tines fan out
+            sign = -1 if s == 2 else 1 if s == 4 else 0
+            m.box(x + sign * ox - .45, y + 1.2, z + sign * oz - .45, x + sign * ox + .45, y + 1.2 + h, z + sign * oz + .45, 'horn')
+            m.box(x + sign * ox - .3, y + 1.2 + h, z + sign * oz - .3, x + sign * ox + .3, y + 2.0 + h, z + sign * oz + .3, 'horn')
+        x, z = cx + (apo + 1.2) * ux, cz + (apo + 1.2) * uz
+        m.box(x - 1.4, yr0 - .2, z - 1.4, x + 1.4, yr0 + 1.0, z + 1.4, 'metal')   # bronze collar on the rim
     return m
 
 
@@ -238,6 +272,7 @@ def icon(line):
 
 def main():
     model = build()
+    models = {'bjorn': build(True)}
     lang_path = A / 'lang/en_us.json'
     lang = json.loads(lang_path.read_text(encoding='utf-8'))
     pick = []
@@ -245,14 +280,14 @@ def main():
         bid = f'{line}_grand_chandelier'
         texture(line).save(A / f'textures/block/{bid}.png')
         icon(line).save(A / f'textures/item/{bid}.png')
-        put(A / f'models/block/{bid}.json', {'textures': {'all': f'noctis:block/{bid}', 'particle': f'noctis:block/{bid}'}, 'elements': model.elements})
+        put(A / f'models/block/{bid}.json', {'textures': {'all': f'noctis:block/{bid}', 'particle': f'noctis:block/{bid}'}, 'elements': models.get(line, model).elements})
         put(A / f'blockstates/{bid}.json', {'variants': {'': {'model': f'noctis:block/{bid}'}}})
         put(A / f'models/item/{bid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'noctis:item/{bid}'}})
         put(A / f'items/{bid}.json', {'model': {'type': 'minecraft:model', 'model': f'noctis:item/{bid}'}})
         put(D / f'noctis/loot_table/blocks/{bid}.json', {
             'type': 'minecraft:block', 'pools': [{'rolls': 1.0, 'bonus_rolls': 0.0, 'entries': [{'type': 'minecraft:item', 'name': f'noctis:{bid}'}],
                                                     'conditions': [{'condition': 'minecraft:survives_explosion'}]}], 'random_sequence': f'noctis:blocks/{bid}'})
-        metal = 'minecraft:gold_ingot' if line in ('dawn', 'gunwarden', 'bloodmaw') else 'minecraft:iron_ingot'
+        metal = 'minecraft:gold_ingot' if line in ('dawn', 'gunwarden', 'bloodmaw') else 'minecraft:copper_ingot' if line == 'bjorn' else 'minecraft:iron_ingot'
         put(D / f'noctis/recipe/chandeliers/{bid}.json', {
             'type': 'minecraft:crafting_shaped', 'category': 'decorations', 'pattern': ['C#C', 'MLM', 'CCC'],
             'key': {'C': 'minecraft:candle', '#': 'minecraft:iron_chain', 'M': metal, 'L': f'noctis:{line}_lantern'},

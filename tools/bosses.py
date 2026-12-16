@@ -521,6 +521,8 @@ BOSS_FX = {
                       life=dict(amp=.8, look=8)),
     'boss_vharn': dict(springs=[(['capeL', 'capeR', 'capeL2', 'capeR2'], 1.5, .32, (1, 0, 1), 35), (['tassetL', 'tassetR'], 2.4, .35, (1, 0, 1), 20)],
                        life=dict(amp=1.2, look=5)),
+    'boss_bjarnulf': dict(springs=[(['capeL', 'capeR', 'capeL2', 'capeR2'], 1.6, .32, (1, 0, 1), 35), (['tassetF', 'tassetB'], 2.2, .35, (1, 0, 1), 20),
+                                   (['jaw'], 3.2, .3, (1, 0, 0), 22), (['horn'], 2.6, .3, (1, 0, 1), 25)], life=dict(amp=1.3, look=5)),
     'boss_nyx': dict(springs=[(_tendrils, 1.4, .3, (1, 0, 1), 30), (['shroudF', 'shroudB'], 1.8, .35, (1, 0, 1), 30), (['lantern'], 2, .2, (1, 0, 1), 35)],
                      life=dict(amp=.8, look=6)),
 }
@@ -649,6 +651,47 @@ class Rig:
         small settle past rest during the recovery, so blows land with weight."""
         if accent: keys = punch(keys, PEAK[name][1])
         self.clip(name, TICKS[name] / 20, keys)
+
+    # -- proportions
+    def reshape(self, S, D=None, ground=('leg', 'shin', 'hock', 'foot')):
+        """Re-proportion a finished rig without redrawing it. S maps a bone-name prefix (longest prefix wins) to the (x, y, z) factors
+        its boxes grow by about the bone's own pivot, so a leg that hangs below its hip gets longer and an arm below its shoulder
+        gets longer; every pivot follows its parent's transformed geometry, so the joints stay joined. Root bones are lifted by D
+        (a prefix map) or, for the ground chain, by whatever puts the lowest foot box back where it was; all other roots move with it.
+        Box sizes are rounded to whole pixels, so the texture is simply painted again at the new size."""
+        def scale(n):
+            best = max((k for k in S if n.startswith(k)), key=len, default=None)
+            return S[best] if best else (1, 1, 1)
+        P0 = {n: tuple(b['origin']) for n, b in self.bones.items()}
+        order = list(self.bones)
+        assert all(self.parent[n] is None or order.index(self.parent[n]) < order.index(n) for n in order)
+
+        def solve(lift):
+            piv, tf = {}, {}
+            for n in order:
+                par = self.parent[n]
+                if par is None:
+                    d = lift if n.startswith(ground) else (D or {}).get(n, lift)
+                    piv[n] = tuple(P0[n][i] + d[i] for i in range(3))
+                else:
+                    piv[n] = tf[par](P0[n])
+                sn, p0, pn = scale(n), P0[n], piv[n]
+                tf[n] = (lambda sn, p0, pn: lambda p: tuple(pn[i] + sn[i] * (p[i] - p0[i]) for i in range(3)))(sn, p0, pn)
+            return piv, tf
+        low0 = min(sp['frm'][1] for sp in self.specs if sp['bone'].startswith(ground))
+        piv, tf = solve((0, 0, 0))
+        low1 = min(tf[sp['bone']]([(sp['frm'][i] + sp['to'][i]) / 2 for i in range(3)])[1] - max(1, round(sp['size'][1] * scale(sp['bone'])[1])) / 2
+                   for sp in self.specs if sp['bone'].startswith(ground))
+        piv, tf = solve((0, low0 - low1, 0))
+        for sp in self.specs:
+            sc = scale(sp['bone'])
+            c = tf[sp['bone']]([(sp['frm'][i] + sp['to'][i]) / 2 for i in range(3)])
+            size = tuple(max(1, round(sp['size'][i] * sc[i])) for i in range(3))
+            sp['size'] = size
+            sp['frm'] = [c[i] - size[i] / 2 for i in range(3)]
+            sp['to'] = [c[i] + size[i] / 2 for i in range(3)]
+        for n in order:
+            self.bones[n]['origin'] = [float(v) for v in piv[n]]
 
     # -- output
     def save(self, write=True):
@@ -789,12 +832,15 @@ def seraph():
     porc = Mat('porc', 'f4efe6', 'porcelain')
     core = Mat('core', '8f58e8', 'glow')
     hot = Mat('hot', 'c9a6ff', 'glow')
-    memb = Mat('memb', '5a2f96', 'membrane')
     void = Mat('void', '15101e', 'void')
     gold = Mat('gold', 'd8b25c', 'gold')
     halo = Mat('halo', 'e0bc66', 'gold', emit=True)
-    r.bone('body', (0, 16, 0))
-    r.bone('robe', (0, 15, 0), 'body')
+    plume = Mat('plume', 'efe7d4', 'cloth', fold=.3, period=2)
+    covert = Mat('covert', '6a3ca8', 'cloth', fold=.4, period=2)
+    violet = Mat('violet', '7a4cc4', 'cloth')
+    # ---- a tall regal figure: a long robe, a hollow ribcage under a gold-trimmed yoke, a crowned hood and a great halo
+    r.bone('body', (0, 24, 0))
+    r.bone('robe', (0, 22, 0), 'body')
 
     def robe_front(F):
         for j in range(F.h):
@@ -802,11 +848,10 @@ def seraph():
             F.px(F.w // 2 - 1, j, (gold, 0) if j % 2 == 0 else (gold, -1))
             F.px(F.w // 2 + 1, j, (gold, 0) if j % 2 else (gold, -1))
         F.rect(0, 0, F.w, 1, (gold, 1))
-    r.box('robe', void, 0, 3, .5, 7, 12, 6)
-    r.box('robe', ivory, 0, 10, .5, 10, 6, 8, deco={'front': robe_front})
-    r.box('robe', gold, 0, 15, .5, 9, 1, 7)
-    for n, piv, box, dec in [('hemF', (0, 10, -3.5), (0, 2, -3.5, 9, 8, 1), True),
-                             ('hemB', (0, 10, 4.5), (0, 1, 4.5, 10, 9, 1), False)]:
+    r.box('robe', void, 0, 4, .5, 9, 19, 7)
+    r.box('robe', ivory, 0, 14, .5, 13, 9, 9, deco={'front': robe_front})
+    r.box('robe', gold, 0, 22, .5, 14, 2, 10)
+    for n, piv, box, dec in [('hemF', (0, 18, -4.5), (0, 0, -5, 11, 18, 1), True), ('hemB', (0, 18, 5.5), (0, 0, 5.5, 13, 21, 1), False)]:
         r.bone(n, piv, 'robe')
 
         def hem(F):
@@ -814,92 +859,156 @@ def seraph():
             for j in range(F.h - 2): F.px(c, j, lining, keep=True)
             F.rect(0, 0, F.w, 1, (gold, 0))
         r.box(n, rag, *box, deco={'front': hem} if dec else None)
+    r.box('hemF', rag, -6, 2, -4.5, 3, 14, 1)
+    r.box('hemF', rag, 6, 2, -4.5, 3, 14, 1)
+    r.box('hemF', lining, 0, 3, -5.9, 3, 15, 1, deco={'front': lambda F: (F.rect(0, 0, F.w, 1, (gold, 0)), F.rect(0, F.h - 3, F.w, 1, (gold, -1)))})
+    r.box('hemB', lining, 0, 2, 6.6, 5, 17, 1, deco={'back': lambda F: (F.rect(0, 0, F.w, 1, (gold, 0)), F.rect(F.w // 2, 2, 1, F.h - 4, (core, .5)))})
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.bone('hem' + k, (s * 5, 10, .5), 'robe')
-        r.box('hem' + k, rag, s * 5, 2, .5, 1, 8, 8)
-        r.box('hem' + k, rag, s * 4.5, 0, 2.5, 1, 4, 3)
-    r.box('hemB', rag, 2, .5, 4.6, 2, 3, 1)
-    r.box('hemF', rag, -2.5, 0, -3.6, 2, 3, 1)
+        r.bone('hem' + k, (s * 6.5, 18, .5), 'robe')
+        r.box('hem' + k, rag, s * 7, 1, .5, 1, 17, 9)
+        r.box('hem' + k, rag, s * 7.5, 3, 1.5, 1, 13, 6)
+    r.box('hemB', rag, 3, .5, 5.6, 3, 4, 1)
+    r.box('hemF', rag, -3, 0, -4.6, 3, 4, 1)
 
-    r.bone('chest', (0, 16, 0), 'body')
-    r.box('chest', bone, 0, 16, 1.5, 2, 9, 2)
-    r.box('chest', ivory, 0, 16, 3, 9, 9, 1)
-    r.box('chest', void, 0, 16.5, 1, 5, 7, 3)
-    r.box('chest', core, 0, 18.5, -.5, 3, 3, 3)
-    r.box('chest', hot, 0, 19.5, -2.1, 1, 1, 1)
-    r.box('chest', bone, 0, 17, -2.5, 1, 7, 1)
-    for k, (y, half) in enumerate([(17, 3), (19, 3.5), (21, 4), (23, 3.5)]):
+    r.bone('chest', (0, 24, 0), 'body')
+    r.box('chest', bone, 0, 24, 1.5, 2, 15, 2)
+    r.box('chest', ivory, 0, 24, 3, 11, 14, 1)
+    r.box('chest', void, 0, 25, 1, 7, 13, 3)
+    r.box('chest', core, 0, 28, -.5, 4, 4, 3)
+    r.box('chest', hot, 0, 29, -2.1, 2, 2, 1)
+    r.box('chest', bone, 0, 25, -2.5, 1, 11, 1)
+    for y, half in [(25, 4), (28, 5), (31, 5), (34, 4)]:
         for s in (-1, 1):
-            r.box('chest', bone, s * (half / 2 + .5 + .25), y, -2.5, int(half), 1, 1)
-            r.box('chest', bone, s * (half + 1), y, .25, 1, 1, 5)
-    r.box('chest', ivory, 0, 24, .5, 11, 2, 7)
-    r.box('chest', ivory, 0, 26, 3, 9, 4, 1)
-    r.box('chest', gold, 0, 30, 3, 9, 1, 1)
-    r.sym(lambda s, k: r.box('chest', rag, s * 5.5, 20, .5, 3, 5, 6))
+            r.box('chest', bone, s * (half / 2 + .75), y, -2.5, half, 1, 1)
+            r.box('chest', bone, s * (half + 1.25), y, .25, 1, 1, 6)
+    r.box('chest', ivory, 0, 37, .5, 15, 3, 9)
+    r.box('chest', gold, 0, 36, .5, 15, 1, 9)
+    r.box('chest', ivory, 0, 40, 3, 9, 3, 1)
+    r.box('chest', gold, 0, 43, 3, 7, 1, 1)
+    for s in (-1, 1):
+        r.box('chest', ivory, s * 9.5, 36, .5, 6, 4, 9, deco={'front': lambda F: F.rect(0, F.h - 1, F.w, 1, (gold, 0)), 'back': lambda F: F.rect(0, F.h - 1, F.w, 1, (gold, 0))})
+        r.box('chest', gold, s * 11, 33, .5, 5, 3, 8, deco={'front': lambda F: F.px(F.w // 2, 1, (core, 1))})
+        r.box('chest', bone, s * 11, 40, .5, 1, 5, 2)
+        r.box('chest', bone, s * 8.5, 40, .5, 1, 3, 2)
+    r.sym(lambda s, k: r.box('chest', rag, s * 5.5, 22, .5, 3, 6, 6))
 
-    r.bone('head', (0, 26, 0), 'chest')
+    r.bone('head', (0, 40, 0), 'chest')
 
     def hood_front(F):
         F.rect(1, 1, F.w - 2, F.h - 1, void)
         F.rect(0, 0, F.w, 1, 1)
 
     def mask(F):
-        for p in [(0, 0), (F.w - 1, 0), (0, F.h - 1), (F.w - 1, F.h - 1)]: F.px(*p, None)
-        F.px(1, 2, -1); F.px(3, 2, -1); F.px(1, 3, -.5); F.px(3, 3, -.5)
-        for i, j in [(3, 0), (3, 1), (2, 2), (2, 3), (1, 4), (2, 5), (2, 6)]: F.px(i, j, (core, 1))
-        for i, j in [(4, 1), (3, 3), (1, 5)]: F.px(i, j, -1.5)
-        F.px(0, 1, 1); F.px(0, 2, 1)
-    r.box('head', ivory, 0, 26, .5, 7, 8, 7, deco={'front': hood_front})
-    r.box('head', porc, 0, 26.5, -3.2, 5, 7, 1, deco={'front': mask})
-    r.box('head', ivory, 0, 34, 1, 5, 1, 5)
-    r.box('head', ivory, 0, 35, 1.5, 3, 1, 3)
-    r.bone('halo', (0, 37, 5), 'head')
-    skip = {2, 7, 10}
-    for k in range(12):
-        if k in skip: continue
-        a = math.radians(k * 30 + 8)
-        w, h = [(2, 2), (1, 3), (2, 1), (2, 2)][k % 4]
-        cx, cy = 6.5 * math.cos(a), 37 + 6.5 * math.sin(a)
-        r.box('halo', core if k in (4, 9) else halo, round(cx * 2) / 2, round((cy - h / 2) * 2) / 2, 5, w, h, 1)
+        w, h = F.w, F.h
+        for p in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (0, h - 2), (w - 1, h - 2)]: F.px(*p, None)
+        for i in (1, w - 2):
+            F.px(i, 2, -1.6); F.px(i, 3, (hot, 1.4)); F.px(i, 4, -1)
+        F.px(2, 4, .6); F.px(3, 4, .6); F.px(2, 5, -.4); F.px(3, 5, -.4)
+        for i, j in [(2, 5), (3, 6), (2, 7)]: F.px(i, j, (core, 1))
+        F.px(1, 6, -1.4); F.px(w - 2, 5, -1.4); F.px(0, 2, 1); F.px(w - 1, 2, 1)
+    r.box('head', ivory, 0, 40, .5, 9, 10, 9, deco={'front': hood_front})
+    r.box('head', porc, 0, 40.5, -4.4, 6, 8, 1, deco={'front': mask})
+    r.box('head', ivory, 0, 50, 1, 7, 1, 7)
+    r.box('head', gold, 0, 50, .5, 11, 2, 11)
+    r.box('head', ivory, 0, 52, 1.5, 5, 1, 5)
+    for x, hgt in [(-4, 3), (-2, 4), (0, 6), (2, 4), (4, 3)]: r.box('head', gold, x, 52, -4.5, 1, hgt, 1)
+    for x, hgt in [(-4, 3), (0, 5), (4, 3)]: r.box('head', gold, x, 52, 5.5, 1, hgt, 1)
+    for s in (-1, 1): r.box('head', gold, s * 5, 52, .5, 1, 3, 1)
+    r.box('head', core, 0, 58, -4.5, 1, 1, 1)
+    r.box('head', hot, 0, 59, -4.5, 1, 1, 1)
+    r.bone('halo', (0, 53, 6), 'head')
+    nseg, rad = 20, 10.5
+    for k in range(nseg):
+        if k in (3, 9, 14): continue
+        a = math.radians(k * 360 / nseg + 9)
+        cx, cy = rad * math.cos(a), 53 + rad * math.sin(a)
+        c, sn = abs(math.cos(a)), abs(math.sin(a))
+        w, h = (3, 2) if c > .8 else (2, 3) if sn > .8 else (2, 2)
+        r.box('halo', core if k in (5, 15) else halo, round(cx * 2) / 2, round((cy - h / 2) * 2) / 2, 6, w, h, 1)
 
     for s, k in ((-1, 'R'), (1, 'L')):
-        r.bone('arm' + k, (s * 6, 24, .5), 'chest')
-        r.box('arm' + k, bone, s * 6, 18, .5, 2, 6, 2)
-        r.box('arm' + k, rag, s * 6.5, 16, .5, 4, 7, 4)
-        r.bone('fore' + k, (s * 6, 18, .5), 'arm' + k)
-        r.box('fore' + k, bone, s * 6, 12, .5, 2, 6, 2)
-        r.box('fore' + k, gold, s * 6, 15, .5, 3, 1, 3)
-        r.bone('hand' + k, (s * 6, 12, .5), 'fore' + k)
-        r.box('hand' + k, bone, s * 6, 10, .5, 3, 2, 2)
+        r.bone('arm' + k, (s * 9.5, 38, .5), 'chest')
+        r.box('arm' + k, bone, s * 9.5, 28, .5, 2, 10, 2)
+        r.box('arm' + k, rag, s * 10, 26, .5, 5, 12, 5)
+        r.bone('fore' + k, (s * 9.5, 28, .5), 'arm' + k)
+        r.box('fore' + k, bone, s * 9.5, 18, .5, 2, 10, 2)
+        r.box('fore' + k, gold, s * 9.5, 24, .5, 4, 1, 4)
+        r.box('fore' + k, rag, s * 10, 19, .5, 5, 5, 5)
+        r.bone('hand' + k, (s * 9.5, 18, .5), 'fore' + k)
+        r.box('hand' + k, bone, s * 9.5, 16, .5, 3, 2, 2)
         for dx in (-1, 0, 1):
-            r.box('hand' + k, bone, s * 6 + dx, 6 + (dx == 0) * -1, -.5 + abs(dx) * .5, 1, 4, 1)
-        # Wings: upper pair of three segments, lower pair a little shorter.
-        for wing, (py, l1, l2, l3, m1, m2) in {'wingA': (23, 10, 9, 8, 10, 8), 'wingB': (17, 8, 7, 6, 7, 6)}.items():
-            a, b, c = wing + k, wing + k + '2', wing + k + '3'
-            r.bone(a, (s * 2.5, py, 3.5), 'chest')
-            r.box(a, bone, s * 3, py - 1.5, 3.5, 3, 3, 3)
-            r.box(a, strut, s * (2.5 + l1 / 2), py - 1, 3.5, l1, 2, 2)
-            r.box(a, memb, s * (2.5 + l1 / 2), py - 1 - m1, 3.5, l1, m1, 1)
-            x2 = 2.5 + l1
-            r.bone(b, (s * x2, py, 3.5), a)
-            r.box(b, bone, s * x2, py - 1.5, 3.5, 3, 3, 3)
-            r.box(b, strut, s * (x2 + l2 / 2), py - .5, 3.5, l2, 1, 1)
-            r.box(b, memb, s * (x2 + l2 / 2), py - .5 - m2, 3.5, l2, m2, 1)
-            for q in range(3):
-                r.box(b, strut, s * (x2 + 2 + q * 3), py - .5 - m2 + 1, 3.6, 1, m2 - 2 - q, 1)
-            x3 = x2 + l2
-            r.bone(c, (s * x3, py, 3.5), b)
-            r.box(c, strut, s * (x3 + l3 / 2), py - .5, 3.5, l3, 1, 1)
-            r.box(c, bone, s * (x3 + l3 + .5), py - 1.5, 3.5, 1, 3, 1)
-            for q, hh in enumerate([m2 - 1, m2 - 3, m2 - 5]):
-                if hh > 0: r.box(c, memb, s * (x3 + 1.5 + q * 3 - .5 * (q == 2)), py - .5 - hh, 3.5, 3 if q < 2 else 2, hh, 1)
-    # base pose: wings raised and swept back, hands drawn forward, head bowed a little
-    B = r.base
-    B.update(sides('wingA', (0, 22, 30)))
-    B.update(sides('wingA', (0, 22, 30)))
+            r.box('hand' + k, bone, s * 9.5 + dx, 10 + (dx == 0) * -1, -.5 + abs(dx) * .5, 1, 6 + (dx == 0), 1)
+
+    # ---- wings: two layered pairs (broad upper, shorter lower); each wing is a gold-and-bone arm of three segments carrying rows of
+    # individual feathers: short violet coverts in front, a middle row, long ivory flight feathers behind with violet glowing tips
+    def plumage(tip, glow, rib):
+        def f(F):
+            w, h = F.w, F.h
+            ctr = [w // 2 - 1, w // 2] if w % 2 == 0 else [w // 2]
+            for i in range(w):
+                if abs(i - (w - 1) / 2) > (.5 if w % 2 == 0 else 0): F.px(i, h - 1, None)
+            if w >= 5:
+                for i in (0, w - 1): F.px(i, h - 2, None)
+            tl = max(3, h // 4)
+            for j in range(h - tl, h - 1):
+                for i in range(w): F.px(i, j, (tip, (j - (h - tl)) * .22 - .5), keep=True)
+            for j in range(1, h - tl):
+                for i in ctr: F.px(i, j, (rib, .3), keep=True)
+            for i in range(w):
+                for j in range(2, h - tl):
+                    if (i * 2 + j) % 7 == 0: F.lvl(i, j, -.8)
+            if glow:
+                for i in ctr: F.px(i, h - 3, (core, 1.3))
+                F.px(ctr[0], h - 5, (core, .6)) if h > 10 else None
+        return f
+
+    def tip_edge(F):
+        w, h = F.w, F.h
+        for i in range(w):
+            if abs(i - (w - 1) / 2) > (w - 1) / 2 - 1.5: F.px(i, h - 1, None)
+        for i in range(w): F.px(i, h - 2, (gold, -.3), keep=True)
+        for j in range(1, h - 2):
+            if j % 3 == 1: F.px(w // 2, j, (violet, 1), keep=True)
+        if h >= 8: F.px(w // 2, h // 2, (core, 1.2))
+
+    def prof(u, mx):
+        return mx * (.42 + .58 * u / .68) if u < .68 else mx * (1 - .72 * ((u - .68) / .32) ** 1.25)
+
+    def wing(name, py, z, segs, mx, tipm, s, k):
+        l1, l2, l3 = segs
+        L = l1 + l2 + l3
+        xs = [2.5, 2.5 + l1, 2.5 + l1 + l2]
+        a, b, c = name + k, name + k + '2', name + k + '3'
+        r.bone(a, (s * xs[0], py, z), 'chest')
+        r.bone(b, (s * xs[1], py, z), a)
+        r.bone(c, (s * xs[2], py, z), b)
+        bn = lambda x: a if x < xs[1] else b if x < xs[2] else c
+        r.box('chest', bone, s * 3.5, py - 4, z - 1.5, 5, 7, 3)
+        r.box('chest', gold, s * 3.5, py + 2, z - 1.5, 5, 1, 3)
+        r.box(a, strut, s * (xs[0] + l1 / 2), py - 3, z, l1, 3, 2)
+        r.box(a, gold, s * (xs[0] + 1), py - 3.5, z, 2, 4, 3)
+        r.box(b, strut, s * (xs[1] + l2 / 2), py - 2, z, l2, 2, 2)
+        r.box(b, gold, s * xs[1], py - 3.5, z, 3, 4, 3)
+        r.box(c, strut, s * (xs[2] + l3 / 2), py - 2, z, l3, 2, 2)
+        r.box(c, gold, s * xs[2], py - 3.5, z, 3, 4, 3)
+        r.box(c, bone, s * (xs[2] + l3), py - 6, z, 1, 6, 1)
+        r.box(c, core, s * (xs[2] + l3), py - 1, z, 1, 1, 1)
+        layers = [(plume, 4, 0, 1.0, 1.0, tipm, True, 'fl'), (plume, 4, 2, 0, .74, tipm, False, 'fl'), (covert, 6, 1, -1.0, .45, gold, False, 'cv')]
+        for mat, w, off, zo, scl, tm, gl, kind in layers:
+            for i in range(int((L - off) // w)):
+                xf = xs[0] + off + w / 2 + i * w
+                if xf + w / 2 > xs[0] + L + .01: break
+                ln = max(5, round(prof((xf - xs[0]) / L, mx) * scl)) - (2 if i % 2 else 0)
+                fn = tip_edge if kind == 'cv' else plumage(tm, gl and i % 3 == 1, strut)
+                r.box(bn(xf), mat, s * xf, py - 3 - ln, z + zo, w, ln, 1, deco={'front': fn, 'back': fn})
     for s, k in ((-1, 'R'), (1, 'L')):
-        B['wingA' + k] = mirror(s, (0, 20, 28)); B['wingA' + k + '2'] = mirror(s, (0, 8, 20)); B['wingA' + k + '3'] = mirror(s, (0, 6, -14))
-        B['wingB' + k] = mirror(s, (0, 32, -26)); B['wingB' + k + '2'] = mirror(s, (0, 4, -12)); B['wingB' + k + '3'] = mirror(s, (0, 0, 10))
+        wing('wingA', 37, 5.5, (28, 26, 24), 34, violet, s, k)
+        wing('wingB', 30, 9.5, (19, 17, 15), 23, violet, s, k)
+    # base pose: wings spread wide and a little raised, tips curling back, hands drawn forward, head bowed
+    B = r.base
+    for s, k in ((-1, 'R'), (1, 'L')):
+        B['wingA' + k] = mirror(s, (0, 6, 12)); B['wingA' + k + '2'] = mirror(s, (0, 2, 6)); B['wingA' + k + '3'] = mirror(s, (0, 2, -8))
+        B['wingB' + k] = mirror(s, (0, 12, -6)); B['wingB' + k + '2'] = mirror(s, (0, 4, -6)); B['wingB' + k + '3'] = mirror(s, (0, 0, 4))
         B['arm' + k] = mirror(s, (-8, 0, 10)); B['fore' + k] = (-28, 0, 0); B['hand' + k] = (-12, 0, 0)
     B['head'] = (6, 0, 0)
     hem = lambda a: {'hemF': (a, 0, 0), 'hemB': (-a, 0, 0), 'hemL': (0, 0, a / 2), 'hemR': (0, 0, -a / 2)}
@@ -1198,7 +1307,7 @@ def hrodulf():
         r.box('hand' + k, furd, s * 9, 8.5, -1, 5, 3, 5)
         for dx in (-1.5, -.5, .5, 1.5): r.box('hand' + k, claw, s * 9 + dx, 5.5, -3, 1, 3, 1)
     B = r.base
-    B['chest'] = (22, 0, 0); B['head'] = (-20, 0, 0); B['tail'] = (-22, 0, 0); B['tail2'] = (-10, 0, 0)
+    B['chest'] = (10, 0, 0); B['head'] = (-9, 0, 0); B['tail'] = (-26, 0, 0); B['tail2'] = (-10, 0, 0)
     for s, k in ((-1, 'R'), (1, 'L')):
         B['arm' + k] = mirror(s, (-34, 0, 8)); B['fore' + k] = (-16, 0, 0); B['hand' + k] = (10, 0, 0)
     r.clip('idle', 2.5, [(0, {}), (.5, merge({'chest': (4, 0, 0), 'jaw': (8, 0, 0), 'head': (-3, 6, 0), 'tail': (0, 12, 0), 'tail2': (0, 10, 0)},
@@ -1227,6 +1336,9 @@ def hrodulf():
     over = merge(sides('arm', (-170, 0, -12)), sides('fore', (-10, 0, 0)), {'chest': (-25, 0, 0), 'head': (5, 0, 0), 'jaw': (20, 0, 0)})
     smash = merge(sides('arm', (-70, 0, 0)), {'chest': (40, 0, 0), 'head': (-35, 0, 0), 'jaw': (32, 0, 0)})
     r.attack('slam', [(0, {}), (.2, shake(over, 25)), (.42, over), (.5, shake(over, -5)), (.6, smash), (.78, smash), (1, {})])
+    # taller and more upright: long digitigrade legs, a longer torso, the head carried high and long arms ending in longer claws
+    r.reshape({'leg': (1.05, 1.5, 1.05), 'shin': (1.05, 1.5, 1.05), 'foot': (1.05, 1, 1.1), 'body': (1, 1.3, 1), 'chest': (1.04, 1.42, 1.04), 'head': (1.1, 1.2, 1.1),
+               'jaw': (1.1, 1.2, 1.1), 'arm': (1.05, 1.55, 1.05), 'fore': (1.05, 1.55, 1.05), 'hand': (1.05, 1.5, 1.05), 'tail': (1, 1, 1.15)})
     return r
 
 
@@ -1567,7 +1679,7 @@ def fenrath():
         r.box('hand' + k, furd, s * 4.3, 0, -7.5, 3, 2, 4)
         for dx in (-1, 0, 1): r.box('hand' + k, claw, s * 4.3 + dx, 0, -10, 1, 1, 1)
     B = r.base
-    B['tail'] = (-18, 0, 0); B['tail2'] = (-12, 0, 0); B['head'] = (4, 0, 0)
+    B['tail'] = (-18, 0, 0); B['tail2'] = (-12, 0, 0); B['head'] = (30, 0, 0); B['chest'] = (-38, 0, 0); B['armL'] = (36, 0, 0); B['armR'] = (36, 0, 0)
     r.clip('idle', 1.6, [(0, {}), (.5, {'chest': (3, 0, 0), 'jaw': (14, 0, 0), 'tail': (0, 14, 0), 'tail2': (0, 12, 0), 'chain': (0, 0, 10), 'head': (2, 5, 0)}),
                          (1, {})], True)
     st = lambda a: {'armL': (-a, 0, 0), 'armR': (a, 0, 0), 'legL': (a, 0, 0), 'legR': (-a, 0, 0), 'chest': (0, 0, a / 10), 'chain': (a / 2, 0, 0), 'tail': (0, a / 3, 0)}
@@ -1588,6 +1700,9 @@ def fenrath():
     lunge = {'chest': (-6, 0, 0), 'head': (8, 0, 0), 'jaw': (42, 0, 0), 'armL': (-75, 0, 0), 'armR': (-60, 0, 0), 'legL': (50, 0, 0), 'legR': (45, 0, 0),
              'tail': (25, 0, 0), 'chain': (50, 0, 0)}
     r.attack('dash', [(0, {}), (.25, shake(low, 6)), (.4, low), (.55, lunge), (.7, merge(lunge, {'jaw': (-40, 0, 0)})), (.85, lunge), (1, {})])
+    # taller and more upright: long hind legs, a deeper chest, the head carried high, long arms
+    r.reshape({'leg': (1.1, 1.45, 1.1), 'hock': (1.1, 1.45, 1.1), 'foot': (1.1, 1, 1.15), 'body': (1.05, 1.3, 1.05), 'chest': (1.1, 1.45, 1.1), 'head': (1.15, 1.25, 1.15),
+               'jaw': (1.15, 1.25, 1.15), 'arm': (1.1, 1.5, 1.1), 'fore': (1.1, 1.5, 1.1), 'hand': (1.1, 1.4, 1.1), 'tail': (1, 1, 1.15)})
     return r
 
 
@@ -2009,10 +2124,247 @@ def nyx():
     return r
 
 
-BOSSES = [seraph, maren, hrodulf, aldric, gorged, fenrath, kael, vharn, nyx]
+# ---------------------------------------------------------------- 10. Jarl Bjarnulf, Elder of Bjornheim
+
+def bjarnulf():
+    """The bear-jarl: a colossal armoured bear-man in a bear-pelt mantle and a bronze breastplate with a woad-blue rune knot,
+    swinging a bearded greataxe, a round shield and a war horn at his back."""
+    r = Rig('boss_bjarnulf', 909)
+    fur = Mat('fur', '4a3524', 'fur')
+    furd = Mat('furd', '2a1d15', 'fur')
+    furl = Mat('furl', '7a5a3c', 'fur')
+    mantle = Mat('mantle', '33241a', 'fur', shag=True)
+    bronze = Mat('bronze', 'b27a34', 'gold')
+    bronzed = Mat('bronzed', '7a4f24', 'metal')
+    steel = Mat('steel', '9aa0ab', 'metal')
+    oak = Mat('oak', '5a3b22', 'wood')
+    woad = Mat('woad', '2f6bb8', 'cloth')
+    woadw = Mat('woadw', '2f6bb8', 'wood')
+    leather = Mat('strap', '4a3428', 'leather')
+    bone = Mat('bone', 'd8ccac', 'bone', ring=3)
+    claw = Mat('claw', 'e8e0cc', 'bone', ring=2)
+    nose = Mat('nose', '171210', 'plain')
+    rune = Mat('rune', '3f7fd0', 'glow')
+    amber = Mat('amber', 'ffa94a', 'glow')
+    O = lit('9fd0ff')
+
+    def knot(F, c=None):
+        """Othala rune knot, 7x6, centred."""
+        rows = ['...x...', '..x.x..', '.x...x.', '..x.x..', '.x.x.x.', 'x.....x']
+        ox, oy = (F.w - 7) // 2, (F.h - 6) // 2
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch == 'x': F.px(ox + i, oy + j, c or rune)
+
+    def rune_line(F, y, step=3, c=None):
+        for i in range(1, F.w - 1, step): F.px(i, y, c or rune)
+
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('leg' + k, (s * 6, 16, 0))
+        r.box('leg' + k, fur, s * 6, 8.5, 0, 8, 8, 8)
+        r.bone('shin' + k, (s * 6, 9.5, 1), 'leg' + k)
+        r.box('shin' + k, furd, s * 6, 3, 1, 7, 7, 7)
+        r.box('shin' + k, bronzed, s * 6, 3.5, -2.8, 5, 5, 1, deco={'front': lambda F: F.px(F.w // 2, 1, rune)})
+        r.box('shin' + k, leather, s * 6, 8, 1, 8, 2, 8)
+        r.bone('foot' + k, (s * 6, 3, 2), 'shin' + k)
+        r.box('foot' + k, leather, s * 6, 0, -.5, 7, 3, 10)
+        r.box('foot' + k, bronzed, s * 6, 0, -5.5, 5, 2, 1)
+        for dx in (-2, 0, 2): r.box('foot' + k, claw, s * 6 + dx, 0, -6.5, 1, 1, 1)
+    r.bone('body', (0, 17, 0))
+    r.box('body', furd, 0, 12, 0, 14, 5, 9)
+    r.box('body', leather, 0, 15, 0, 15, 2, 10, deco={'front': lambda F: rune_line(F, 1, 3)})
+    r.box('body', bronze, 0, 13.5, -5.4, 5, 3, 1, deco={'front': lambda F: (F.px(2, 0, rune), F.px(2, 1, rune), F.px(1, 1, rune), F.px(3, 1, rune), F.px(2, 2, rune))})
+    for dx in (-5.5, 5.5): r.box('body', bronzed, dx, 14.5, -5.2, 2, 2, 1)
+    r.bone('tassetF', (0, 15, -5), 'body')
+    r.box('tassetF', woad, 0, 7, -5.8, 7, 8, 1, deco={'front': lambda F: (F.rect(0, F.h - 2, F.w, 2, (bronze, 0)), F.px(F.w // 2, 2, rune), F.px(F.w // 2, 3, rune), F.px(F.w // 2 - 1, 3, rune), F.px(F.w // 2 + 1, 3, rune))})
+    r.bone('tassetB', (0, 15, 5), 'body')
+    r.box('tassetB', woad, 0, 7, 5.3, 8, 8, 1, deco={'back': lambda F: F.rect(0, F.h - 2, F.w, 2, (bronze, 0))})
+    r.bone('horn', (8, 15.5, 3), 'body')
+    for q, (x, y, z, w, h, d, m) in enumerate([(8.5, 13.5, 3, 4, 3, 4, bronze), (9, 11, 3.5, 4, 3, 4, bone), (9.5, 9, 3, 3, 3, 4, bone), (10, 7.3, 1.5, 3, 2, 4, bone),
+                                               (10, 6.3, -.5, 2, 2, 3, bronze)]):
+        r.box('horn', m, x, y, z, w, h, d)
+
+    r.bone('chest', (0, 18, 0), 'body')
+
+    def plate(F):
+        for i in range(F.w): F.px(i, 0, (bronze, 1.2))
+        knot(F)
+    r.box('chest', fur, 0, 17, 0, 17, 11, 11)
+    r.box('chest', bronze, 0, 18.5, -6.2, 14, 8, 2, deco={'front': plate})
+    r.box('chest', bronzed, 0, 17.5, -6, 15, 2, 2)
+    r.box('chest', bronze, 0, 25.5, -5.8, 16, 2, 1)
+    # pelt mantle and the bear's hump, a shield strapped over the back
+    r.box('chest', mantle, 0, 26, 1, 25, 4, 14)
+    r.box('chest', mantle, 0, 29.5, 2.5, 15, 4, 10)
+    r.box('chest', furd, 0, 24, 3.5, 4, 2, 8)
+    for s in (-1, 1):
+        r.box('chest', bronze, s * 11.5, 28, -.5, 8, 2, 10, deco={'top': lambda F: F.rect(F.w // 2 - 1, 1, 2, F.h - 2, rune)})
+        r.box('chest', bronzed, s * 11.5, 26.2, -.5, 9, 2, 11)
+        r.box('chest', bone, s * 10.5, 30, -.5, 2, 2, 2)
+    r.bone('shield', (0, 22, 6), 'chest')
+    r.box('shield', bronze, 0, 17, 7.5, 12, 8, 1)
+    r.box('shield', bronze, 0, 15, 7.5, 8, 12, 1)
+    r.box('shield', bronze, 0, 16, 7.5, 10, 10, 1)
+    r.box('shield', woadw, 0, 18, 8.5, 10, 6, 1)
+    r.box('shield', woadw, 0, 16.5, 8.5, 6, 9, 1, deco={'back': lambda F: F.px(F.w // 2, F.h // 2, (bronze, 0))})
+    r.box('shield', oak, 0, 17, 8.5, 8, 8, 1, deco={'back': lambda F: (F.rect(0, 0, F.w, F.h, (woadw, 0)), knot(F, O))})
+    r.box('shield', bronze, 0, 19, 9.5, 4, 4, 2)
+    for q in range(2):
+        for s in (-1, 1): r.box('shield', bronzed, s * 4.5, 24 - q * 9.5, 8.6, 1, 1, 1) if False else None
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('cape' + k, (s * 8.5, 28, 7), 'chest')
+        r.box('cape' + k, mantle, s * 9.5, 15, 7.3, 7, 13, 2)
+        r.bone('cape' + k + '2', (s * 9.5, 15, 7.3), 'cape' + k)
+        r.box('cape' + k + '2', mantle, s * 9.8, 5, 7.3, 8, 10, 2)
+
+    r.bone('head', (0, 27, -4), 'chest')
+
+    def face(F):
+        F.rect(0, 0, F.w, 2, (furd, -.5))
+        F.px(1, 2, (furd, -1)); F.px(F.w - 2, 2, (furd, -1))
+    r.box('head', fur, 0, 25.5, -6.5, 11, 8, 10, deco={'front': face})
+    for s in (-1, 1):
+        r.box('head', furl, s * 6.4, 25, -4.5, 2, 5, 5)
+        r.box('head', furd, s * 4.8, 33.5, -3, 3, 3, 2)
+        r.box('head', furl, s * 4.8, 34.5, -4.1, 2, 2, 1)
+        r.box('head', amber, s * 4, 29.5, -11.5, 2, 1, 1)
+    r.box('head', furl, 0, 26, -13.5, 7, 4, 6, deco={'front': lambda F: (F.rect(0, F.h - 1, F.w, 1, (furd, -.5)), [F.px(i, F.h - 1, 'efe8d8') for i in (1, F.w - 2)])})
+    r.box('head', nose, 0, 28.5, -16.6, 3, 2, 1)
+    # bronze half-helm with a bone crest, brow plate and nasal bar
+    r.box('head', bronze, 0, 32.2, -6.5, 12, 3, 11, deco={'front': lambda F: (F.px(F.w // 2, 1, rune), F.px(F.w // 2, 2, rune), F.px(F.w // 2 - 1, 1, rune), F.px(F.w // 2 + 1, 1, rune))})
+    r.box('head', bronzed, 0, 31, -11.8, 12, 1, 1)
+    r.box('head', bronze, 0, 29, -12.4, 1, 4, 1)
+    r.box('head', bronze, 0, 30.5, -14.4, 1, 1, 5)
+    r.box('head', bone, 0, 35.2, -6, 2, 2, 9)
+    for s in (-1, 1): r.box('head', bone, s * 4.5, 33, -11.6, 1, 1, 1)
+    r.bone('jaw', (0, 26.5, -10), 'head')
+
+    def mouth(F):
+        F.rect(0, 0, F.w, F.h, '5a1a1a')
+        for i in (0, F.w - 1): F.px(i, F.h - 1, 'efe8d8')
+    r.box('jaw', furd, 0, 24.3, -13, 5, 2, 6, deco={'top': mouth})
+    for s in (-1, 1):
+        r.box('jaw', bronze, s * 2.2, 26.3, -15, 1, 3, 1)
+        r.box('jaw', bronzed, s * 2.2, 25.3, -15, 1, 1, 1)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('arm' + k, (s * 11.5, 26.5, 0), 'chest')
+        r.box('arm' + k, fur, s * 12, 19, 0, 8, 8, 8)
+        r.box('arm' + k, bronze, s * 12, 20.5, 0, 9, 1, 9, deco={'top': lambda F: None})
+        r.bone('fore' + k, (s * 12, 19.5, 0), 'arm' + k)
+        r.box('fore' + k, furd, s * 12, 11.5, 0, 7, 8, 7)
+        r.box('fore' + k, bronze, s * 12, 12.5, 0, 8, 4, 8, deco={'front': lambda F: (F.px(F.w // 2, 1, rune), F.px(F.w // 2, 2, rune))})
+        r.bone('hand' + k, (s * 12, 12, 0), 'fore' + k)
+        r.box('hand' + k, furd, s * 12, 8.5, -.5, 7, 4, 7)
+        for dx in (-2.2, -.7, .7, 2.2): r.box('hand' + k, claw, s * 12 + dx, 6.2, -3.8, 1, 3, 1)
+    # the greataxe: oak haft with a bronze collar and butt, a broad bearded blade and a back spike
+    r.bone('axe', (-12, 11, 0), 'handR')
+    r.box('axe', oak, -12, 0, 0, 2, 34, 2)
+    r.box('axe', bronze, -12, -1, 0, 3, 2, 3)
+    r.box('axe', bronze, -12, 19, 0, 3, 3, 3)
+
+    def blade(F):
+        rune_line(F, 3, 2)
+        F.px(F.w // 2 - 1, F.h // 2, rune); F.px(F.w // 2, F.h // 2 + 1, rune)
+    r.box('axe', steel, -12, 21, -5, 2, 13, 10, deco={'left': blade, 'right': blade})
+    r.box('axe', steel, -12, 15, -9, 2, 7, 5)
+    r.box('axe', steel, -12, 11, -8, 2, 5, 3)
+    r.box('axe', steel, -12, 25, 4.5, 2, 5, 4)
+    r.box('axe', bronze, -12, 34, 0, 2, 3, 2)
+    r.box('axe', claw, -12, 19, -10.5, 2, 12, 1)
+    B = r.base
+    BC, BA, BF = 12, -14, -52      # base chest, right arm and forearm pitch; the hand is solved so the haft keeps a chosen angle
+
+    def hold(pose, net):
+        """Add the right-hand pitch that gives the axe haft a world pitch of net degrees (positive: head forward) for this pose."""
+        tot = BC + pose.get('chest', (0, 0, 0))[0] + BA + pose.get('armR', (0, 0, 0))[0] + BF + pose.get('foreR', (0, 0, 0))[0]
+        out = dict(pose)
+        h = out.get('handR', (0, 0, 0))
+        out['handR'] = (net - tot - B['handR'][0] + h[0] * 0, h[1], h[2])
+        return out
+    B['chest'] = (BC, 0, 0); B['head'] = (-12, 0, 0)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        B['arm' + k] = mirror(s, (-12, 0, 14)); B['fore' + k] = (-22, 0, 0); B['hand' + k] = (4, 0, 0)
+        B['cape' + k] = mirror(s, (10, 0, 3)); B['cape' + k + '2'] = mirror(s, (6, 0, 1))
+        B['leg' + k] = mirror(s, (0, 0, 3))
+    B['armR'] = (BA, 0, -10); B['foreR'] = (BF, 0, 0); B['handR'] = (14 - BC - BA - BF, 0, 0)
+    r.clip('idle', 2.6, [(0, {}), (.5, merge({'chest': (3, 0, 0), 'jaw': (6, 0, 0), 'head': (-3, 7, 0), 'axe': (0, 0, 3), 'horn': (0, 0, 6)}, sides('arm', (3, 0, 2)))), (1, {})], True)
+    st = lambda a: merge({'legL': (-a, 0, 0), 'legR': (a, 0, 0), 'armL': (a * .7, 0, 0), 'armR': (-a * .25, 0, 0), 'chest': (0, a / 4, a / 10),
+                          'body': (0, -a / 5, 0), 'head': (0, -a / 6, 0), 'horn': (a / 2, 0, 0)})
+    r.clip('walk', 1.1, [(0, st(26)), (.25, merge({'shinL': (26, 0, 0)}, st(0))), (.5, st(-26)), (.75, merge({'shinR': (26, 0, 0)}, st(0))), (1, st(26))], True)
+    wind = hold({'armR': (-120, 0, -18), 'foreR': (-10, 0, 0), 'chest': (-14, -30, 0), 'jaw': (14, 0, 0)}, -55)
+    hit = hold({'armR': (-30, 0, 24), 'foreR': (-10, 0, 0), 'chest': (16, 30, 0), 'jaw': (25, 0, 0)}, 85)
+    r.clip('strike', .5, [(0, {}), (.35, wind), (.6, hit), (1, {})])
+    r.clip('awaken', .7, [(0, merge({'chest': (34, 0, 0), 'head': (28, 0, 0), 'legL': (-12, 0, 0), 'legR': (-12, 0, 0)}, sides('arm', (-14, 0, -8)))),
+                          (.5, merge({'chest': (-20, 0, 0), 'head': (-40, 0, 0), 'jaw': (34, 0, 0)}, sides('arm', (-20, 0, 14)))), (1, {})])
+    # cast: the free hand sweeps up and the rune on the breastplate flares
+    lift = hold({'armL': (-104, 0, 16), 'foreL': (-18, 0, 0), 'chest': (-12, 0, 0), 'head': (-14, 0, 0), 'armR': (-4, 0, -14), 'foreR': (-14, 0, 0)}, 8)
+    r.attack('cast', [(0, {}), (.2, shake(lift, 8)), (.5, lift), (.6, merge(lift, {'armL': (-60, 0, 16), 'chest': (10, 0, 0), 'jaw': (18, 0, 0)})), (.85, {'chest': (6, 0, 0)}), (1, {})])
+    # rain: axe thrown to the sky in both fists, then driven down so the volley falls
+    sky = merge(hold({'armR': (-150, 0, -4), 'foreR': (-14, 0, 0), 'chest': (-24, 0, 0)}, -12),
+                {'armL': (-150, 0, 18), 'foreL': (-12, 0, 0), 'head': (-24, 0, 0), 'jaw': (18, 0, 0)}, sides('cape', (-14, 0, 10)))
+    plunge = merge(hold({'armR': (-48, 0, -4), 'foreR': (-14, 0, 0), 'chest': (34, 0, 0)}, 100),
+                   {'armL': (-44, 0, 14), 'head': (-26, 0, 0), 'legL': (-22, 0, 0), 'legR': (18, 0, 0)}, sides('cape', (-30, 0, 18)))
+    r.attack('rain', [(0, {}), (.2, shake(sky, 20)), (.48, sky), (.55, shake(sky, -5)), (.64, plunge), (.82, plunge), (1, {})])
+    # eclipse: guard up behind the shield wall, then burst the arms out
+    curl = merge(hold({'armR': (-52, 0, 26), 'foreR': (-62, 0, 0), 'chest': (20, 0, 0)}, 70),
+                 {'head': (-20, 0, 0), 'armL': (-62, 0, -26), 'foreL': (-70, 0, 0), 'legL': (-16, 0, 0), 'legR': (-16, 0, 0), 'shinL': (24, 0, 0), 'shinR': (24, 0, 0)})
+    burst = merge(hold({'armR': (-30, 0, -70), 'foreR': (-6, 0, 0), 'chest': (-18, 0, 0)}, -10),
+                  {'head': (-30, 0, 0), 'jaw': (30, 0, 0), 'armL': (-24, 0, 70), 'foreL': (-6, 0, 0)}, sides('cape', (18, 0, 16)))
+    r.attack('eclipse', [(0, {}), (.2, shake(curl, 10)), (.45, curl), (.55, shake(curl, 4)), (.64, burst), (.85, burst), (1, {})])
+    # slam: the overhead axe stroke
+    over = merge(hold({'armR': (-156, 0, -8), 'foreR': (-16, 0, 0), 'chest': (-26, 0, 0)}, -40),
+                 {'armL': (-136, 0, 20), 'foreL': (-30, 0, 0), 'head': (4, 0, 0), 'jaw': (18, 0, 0), 'legL': (-10, 0, 0), 'legR': (10, 0, 0)}, sides('cape', (-12, 0, 8)))
+    smash = merge(hold({'armR': (-46, 0, -4), 'foreR': (-20, 0, 0), 'chest': (42, 0, 0)}, 110),
+                  {'armL': (-40, 0, 14), 'foreL': (-30, 0, 0), 'head': (-34, 0, 0), 'jaw': (30, 0, 0), 'legL': (-30, 0, 0), 'legR': (22, 0, 0), 'shinL': (20, 0, 0)}, sides('cape', (-32, 0, 22)))
+    r.attack('slam', [(0, {}), (.2, shake(over, 25)), (.42, over), (.5, shake(over, -5)), (.6, smash), (.78, smash), (1, {})])
+    # dash: shoulder down, axe trailing, a bull rush
+    brace = merge(hold({'armR': (24, 0, -22), 'foreR': (-30, 0, 0), 'chest': (24, -20, 0)}, -60),
+                  {'head': (-20, 14, 0), 'armL': (-50, 0, 30), 'legL': (-26, 0, 0), 'legR': (18, 0, 0), 'shinR': (26, 0, 0)})
+    charge = merge(hold({'armR': (40, 0, -26), 'foreR': (-20, 0, 0), 'chest': (44, 14, 0)}, -85),
+                   {'head': (-38, -10, 0), 'jaw': (30, 0, 0), 'armL': (-84, 0, 24), 'legL': (-44, 0, 0), 'legR': (36, 0, 0), 'shinL': (30, 0, 0)}, sides('cape', (30, 0, 10)))
+    r.attack('dash', [(0, {}), (.25, shake(brace, 6)), (.42, brace), (.55, charge), (.82, charge), (1, {})])
+    # drain: both arms clamp forward, head lunges and bites
+    reach = merge(hold({'armR': (-80, 0, -14), 'foreR': (-24, 0, 0), 'chest': (14, 0, 0)}, 40),
+                  {'head': (-16, 0, 0), 'jaw': (36, 0, 0), 'armL': (-92, 0, 10), 'foreL': (-12, 0, 0), 'legL': (-20, 0, 0)})
+    clamp = merge(hold({'armR': (-56, 0, 18), 'foreR': (-70, 0, 0), 'chest': (30, 0, 0)}, 30),
+                  {'head': (-22, 0, 0), 'jaw': (-6, 0, 0), 'armL': (-64, 0, -18), 'foreL': (-60, 0, 0), 'legL': (-26, 0, 0)})
+    r.attack('drain', [(0, {}), (.2, shake(reach, 8)), (.45, reach), (.55, clamp), (.7, merge(clamp, {'jaw': (30, 0, 0)})), (.85, clamp), (1, {})])
+    # summon: the war-axe is raised high, the head thrown back to bellow the horn call
+    plant = merge(hold({'armR': (-70, 0, -8), 'foreR': (-24, 0, 0), 'chest': (10, 0, 0)}, 5), {'head': (8, 0, 0), 'armL': (-30, 0, 20), 'legL': (-12, 0, 0), 'legR': (-12, 0, 0)})
+    horn_up = merge(hold({'armR': (-160, 0, -14), 'foreR': (-12, 0, 0), 'chest': (-22, 0, 0)}, -6),
+                    {'armL': (-120, 0, 24), 'foreL': (-30, 0, 0), 'head': (-44, 0, 0), 'jaw': (40, 0, 0), 'horn': (-30, 0, 0)},
+                    sides('cape', (-18, 0, 24)), {'capeL2': (0, 0, 10), 'capeR2': (0, 0, -10)})
+    r.attack('summon', [(0, {}), (.2, shake(plant, 10)), (.45, plant), (.6, horn_up), (.7, shake(horn_up, 5, 1)), (.82, horn_up), (1, {})])
+    # leap: crouch, tuck the axe, spring and land on the haft
+    crouch = merge(hold({'armR': (10, 0, -10), 'chest': (24, 0, 0)}, 25),
+                   {'head': (-24, 0, 0), 'legL': (-42, 0, 0), 'legR': (-42, 0, 0), 'shinL': (58, 0, 0), 'shinR': (58, 0, 0), 'footL': (-14, 0, 0), 'footR': (-14, 0, 0), 'armL': (28, 0, 18)},
+                   sides('cape', (-12, 0, 6)))
+    soar = merge(hold({'armR': (-150, 0, -6), 'foreR': (-18, 0, 0), 'chest': (-16, 0, 0)}, -15),
+                 {'head': (-6, 0, 0), 'jaw': (32, 0, 0), 'legL': (20, 0, 0), 'legR': (34, 0, 0), 'shinL': (28, 0, 0), 'shinR': (40, 0, 0), 'armL': (-110, 0, 22)}, sides('cape', (36, 0, 10)))
+    land = merge(hold({'armR': (-40, 0, -4), 'foreR': (-22, 0, 0), 'chest': (38, 0, 0)}, 95),
+                 {'head': (-30, 0, 0), 'jaw': (22, 0, 0), 'armL': (-48, 0, 18), 'legL': (-34, 0, 0), 'shinL': (40, 0, 0)}, sides('cape', (-30, 0, 20)))
+    r.attack('leap', [(0, {}), (.2, shake(crouch, 8)), (.45, crouch), (.58, soar), (.72, land), (.85, land), (1, {})])
+    # howl: rears up on his hind legs and roars with arms spread
+    rear = merge(hold({'armR': (-48, 0, -62), 'foreR': (-8, 0, 0), 'chest': (-34, 0, 0)}, -5),
+                 {'head': (-48, 0, 0), 'jaw': (44, 0, 0), 'legL': (6, 0, 0), 'legR': (6, 0, 0), 'armL': (-34, 0, 62), 'foreL': (-8, 0, 0)}, sides('cape', (-12, 0, 20)))
+    r.attack('howl', [(0, {}), (.2, merge({'chest': (14, 0, 0), 'head': (12, 0, 0), 'legL': (-10, 0, 0), 'legR': (-10, 0, 0)}, sides('arm', (10, 0, 10)))), (.45, rear),
+                      (.55, shake(rear, 5, 1)), (.65, shake(rear, -5, 1)), (.75, rear), (1, {})])
+    # volley: the free hand hurls an axe-rune forward over and over
+    aim = merge(hold({'armR': (-46, 0, -22), 'foreR': (-30, 0, 0), 'chest': (0, 26, 0)}, 35),
+                {'armL': (-88, 0, 10), 'foreL': (-12, 0, 0), 'handL': (-20, 0, 0), 'head': (0, -18, 0), 'jaw': (14, 0, 0)})
+    pulse = merge(aim, {'armL': (-30, 0, 0), 'chest': (-8, 0, 0), 'handL': (-30, 0, 0)})
+    r.attack('volley', [(0, {}), (.2, shake(aim, 25)), (.45, aim), (.52, pulse), (.58, aim), (.64, pulse), (.7, aim), (.76, pulse), (.84, aim), (1, {})])
+    # towering proportions: long legs, a tall torso, a head carried high and long arms; the axe and shield grow with him
+    r.reshape({'leg': (1, 1.85, 1), 'shin': (1, 1.85, 1), 'foot': (1, 1, 1.1), 'body': (1, 1.35, 1), 'tasset': (1, 1.5, 1),
+               'horn': (1, 1.2, 1), 'chest': (1.04, 1.5, 1), 'shield': (1.1, 1.45, 1.1), 'cape': (1, 1.8, 1), 'head': (1.08, 1.2, 1.08),
+               'jaw': (1.08, 1.2, 1.08), 'arm': (1, 1.65, 1), 'fore': (1, 1.65, 1), 'hand': (1, 1.3, 1), 'axe': (1.1, 1.55, 1.1)})
+    return r
+
+
+BOSSES = [seraph, maren, hrodulf, aldric, gorged, fenrath, kael, vharn, nyx, bjarnulf]
 NAMES = ['The Hollow Seraph', 'Countess Maren', 'Hrodulf', 'Grandmaster Aldric', 'The Gorged One', 'Fenrath the Feral', 'Witchfinder Kael',
-         'Vharn, Cinder Tyrant', 'Nyx, Void Shepherd']
-IDS = ['boss_' + n for n in ('seraph', 'maren', 'hrodulf', 'aldric', 'gorged', 'fenrath', 'kael', 'vharn', 'nyx')]
+         'Vharn, Cinder Tyrant', 'Nyx, Void Shepherd', 'Jarl Bjarnulf, Bear-Jarl']
+IDS = ['boss_' + n for n in ('seraph', 'maren', 'hrodulf', 'aldric', 'gorged', 'fenrath', 'kael', 'vharn', 'nyx', 'bjarnulf')]
 
 # ================================================================ Gehena fiends
 # Ten regular mobs (rig ids fiend_<kind>), 1 to 2.2 blocks tall before the Java scale. Same contract
@@ -3386,7 +3738,7 @@ def wild_werewolf():
                                                                          [F.px(0, j, tooth) for j in range(0, F.h, 2)], [F.px(F.w - 1, j, tooth) for j in range(0, F.h, 2)])})
     arms(r, 6.5, 25, fur, furd, furd, 4, 8, 9, 4, claws=(claw, 3))
     B = r.base
-    B.update({'chest': (30, 0, 0), 'head': (-30, 0, 0), 'tail': (-26, 0, 0), 'tail2': (-10, 0, 0), 'jaw': (10, 0, 0)})
+    B.update({'chest': (12, 0, 0), 'head': (-12, 0, 0), 'tail': (-26, 0, 0), 'tail2': (-10, 0, 0), 'jaw': (10, 0, 0)})
     for s, k in ((-1, 'R'), (1, 'L')):
         B['leg' + k] = (-24, 0, 0); B['hock' + k] = (46, 0, 0); B['foot' + k] = (-22, 0, 0)
         B['arm' + k] = mirror(s, (-22, 0, 12)); B['fore' + k] = (-16, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-10, 0, 16))
@@ -3414,6 +3766,9 @@ def wild_werewolf():
     hunch = merge({'chest': (24, 0, 0), 'head': (30, 0, 0)}, sides('arm', (20, 0, -10)), sides('leg', (-30, 0, 0)), sides('hock', (40, 0, 0)))
     howl = merge({'chest': (-26, 0, 0), 'head': (-44, 0, 0), 'jaw': (40, 0, 0), 'tail': (30, 0, 0)}, sides('arm', (-40, 0, 40)), sides('ear', (-30, 0, 0)))
     once(r, 'awaken', .7, [(0, hunch), (.3, shake(hunch, 4, 1)), (.58, howl), (.8, shake(howl, 4, 1)), (1, {})])
+    # about 1.3x taller: upright digitigrade legs, a longer torso, head carried high, long arms
+    r.reshape({'leg': (1.05, 1.45, 1.05), 'hock': (1.05, 1.45, 1.05), 'foot': (1.05, 1, 1.1), 'body': (1, 1.3, 1), 'chest': (1.03, 1.4, 1.03), 'head': (1.1, 1.2, 1.1),
+               'jaw': (1.1, 1.2, 1.1), 'ear': (1, 1.2, 1), 'arm': (1.03, 1.5, 1.03), 'fore': (1.03, 1.5, 1.03), 'hand': (1.03, 1.4, 1.03), 'tail': (1, 1, 1.1)})
     return r
 
 
@@ -4078,7 +4433,7 @@ def pose(rig, clip=None, progress=0., idle=0.):
     return rot
 
 
-def render(rig, tex, rot, yaw=0., pitch=10., S=6, light=True, glow=None, night=1.):
+def render(rig, tex, rot, yaw=0., pitch=10., S=6, light=True, glow=None, night=1., canvas=(80, 76), ground=66):
     """Software render of a rig. glow adds the emissive texture at full brightness on top (as the
     eyes render type does); night < 1 dims the lit base to preview the glow in darkness."""
     import numpy as np
@@ -4121,8 +4476,8 @@ def render(rig, tex, rot, yaw=0., pitch=10., S=6, light=True, glow=None, night=1
                 if light: b = min(1., .5 + .55 * max(0., float(nw @ Ld)) + .12 * max(0., -float(nw[1])))
                 faces.append((pts, rect, b))
     allp = np.array([q for f in faces for q in f[0]])
-    W, H = 80 * S, 76 * S
-    ox, oy = W / 2, 66 * S - 24 * S * math.cos(math.radians(pitch))
+    W, H = int(canvas[0] * S), int(canvas[1] * S)
+    ox, oy = W / 2, ground * S - 24 * S * math.cos(math.radians(pitch))
     img = np.zeros((H, W, 4), np.uint8)
     zb = np.full((H, W), np.inf)
     for pts, (tu, tv, tw, th), b in faces:

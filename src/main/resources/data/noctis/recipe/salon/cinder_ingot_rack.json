@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "MMM",
+    "III",
+    "PPP"
+  ],
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "I": "noctis:cinderwood_planks",
+    "P": "noctis:cinderwood_planks"
+  },
+  "result": {
+    "id": "noctis:cinder_ingot_rack",
+    "count": 1
+  }
+}

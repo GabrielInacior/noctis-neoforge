@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "P P",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:cobblestone",
+    "P": "minecraft:oak_planks",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "noctis:dawn_well",
+    "count": 1
+  }
+}

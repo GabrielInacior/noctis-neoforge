@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:umbral_quartz",
+    "noctis:umbral_quartz",
+    "noctis:gehenite_ingot",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:umbral_quartz_clasp"
+  }
+}

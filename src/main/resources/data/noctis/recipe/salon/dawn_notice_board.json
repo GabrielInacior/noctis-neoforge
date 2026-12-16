@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "SPS",
+    "P P"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "S": "minecraft:paper"
+  },
+  "result": {
+    "id": "noctis:dawn_notice_board",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "FFF",
+    "LLL"
+  ],
+  "key": {
+    "F": "minecraft:white_wool",
+    "L": "noctis:rimewood_planks"
+  },
+  "result": {
+    "id": "noctis:frost_fur_pallet",
+    "count": 1
+  }
+}

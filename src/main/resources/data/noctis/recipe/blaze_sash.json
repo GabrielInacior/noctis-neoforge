@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blaze_rod",
+    "minecraft:blaze_rod",
+    "minecraft:leather",
+    "minecraft:leather",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "noctis:blaze_sash"
+  }
+}

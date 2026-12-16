@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:bjorn_longship",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 38,
+    "separation": 14,
+    "salt": 30310020,
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
+  }
+}

@@ -35,7 +35,14 @@ final class Showcase {
 
   static void tick(Minecraft mc, int time, String mode) {
     mc.options.hideGui = mode.equals("bosses");
-    if(mode.equals("wards"))wards(mc,time);
+    if(mode.equals("review")){
+      if(time<242)feeding(mc,time);
+      else menus(mc,time-242);
+      return;
+    }
+    if(mode.equals("feeding"))feeding(mc,time);
+    else if(mode.equals("arenas"))arenas(mc,time);
+    else if(mode.equals("wards"))wards(mc,time);
     else if(mode.equals("abbey"))abbey(mc,time);
     else if(mode.equals("courts"))courts(mc,time);
     else if (mode.equals("bosses")) bosses(mc, time);
@@ -43,12 +50,89 @@ final class Showcase {
     else if (mode.equals("gehena")) gehena(mc, time);
     else if (mode.equals("fiends")) fiends(mc, time);
     else if (mode.equals("gear")) gear(mc, time);
+    else if (mode.equals("duel")) duel(mc, time);
     else if (mode.equals("towns")) towns(mc, time);
     else if (mode.equals("chandeliers")) chandeliers(mc, time);
     else if (mode.equals("hall")) hall(mc, time);
     else if (mode.equals("webperf")) webperf(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
+    else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
+    else if (mode.equals("hud")) hud(mc, time);
     else if (mode.equals("forms")) forms(mc, time);
+    else if (mode.equals("craft")) PolishShowcase.craft(mc, time);
+  }
+
+  // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.
+  record Room(String id,int x,int y,int z,int rootX,int rootZ) {}
+  static void feeding(Minecraft mc,int time) {
+    if(time==15)run(mc,p->{
+      p.setGameMode(GameType.SURVIVAL);
+      put(p,"path",1);put(p,"line",0);put(p,"power",1);put(p,"tree",0xF00);put(p,"xp",20);
+      data(p).putLong("shroud",now(p)+900);
+      p.teleportTo(p.level(),.5,-60,.5,java.util.Set.of(),0,15,true);
+      p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,net.minecraft.world.item.ItemStack.EMPTY);
+      Herald.queue(p,1);Ledger.screen(p,-3);
+    });
+    if(time==55)shot(mc,"initiation");
+    if(time==100)run(mc,p->{put(p,"line",2);Herald.queue(p,5);Arts.sync(p);Web.sync(p);Ledger.screen(p,-3);});
+    if(time==145)shot(mc,"oath_title");
+    if(time==184)run(mc,p->{
+      var cow=net.minecraft.world.entity.EntityType.COW.spawn(p.level(),p.blockPosition().offset(0,0,2),net.minecraft.world.entity.EntitySpawnReason.EVENT);
+      cow.setNoAi(true);
+      if(!Feeding.start(p,cow))throw new IllegalStateException("Bite failed");
+    });
+    if(time==200)shot(mc,"feeding");
+    if(time==217)shot(mc,"blood_gain");
+    if(time==223){
+      QuickCast.toggle();
+      var wheel=new net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent(0,-1,false,false,false,0,0);
+      QuickCast.scroll(wheel);
+      if(!wheel.isCanceled()||QuickCast.selected!=1)throw new IllegalStateException("Art scroll");
+      QuickCast.toggle();
+      var items=new net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent(0,-1,false,false,false,0,0);
+      QuickCast.scroll(items);
+      if(items.isCanceled())throw new IllegalStateException("Hotbar scroll");
+      QuickCast.toggle();
+      System.out.println("NOCTIS SELECT "+QuickCast.selected+" mode="+QuickCast.spells);
+      QuickCast.cast();
+    }
+    if(time==235)shot(mc,"cast_hud");
+    if(time==242)mc.stop();
+  }
+  static void arenas(Minecraft mc,int time) {
+    mc.options.hideGui=true;
+    Room[] rooms={
+        new Room("sunken_catacombs",68,16,66,1,1),
+        new Room("werewolf_den",62,6,92,1,1),
+        new Room("black_cathedral",52,4,80,1,1),
+        new Room("ivory_colossus",56,1,60,1,1),
+        new Room("witchfinder_spire",48,69,48,0,0)};
+    for(int i=0;i<rooms.length;i++){
+      var room=rooms[i];
+      int t=time-20-i*105,x=i*112;
+      if(t==0)run(mc,p->{
+        var l=p.level();
+        p.setGameMode(GameType.SPECTATOR);
+        l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(),"difficulty peaceful");
+        var mgr=l.getStructureManager();
+        var size=mgr.get(Identifier.fromNamespaceAndPath("noctis",room.id())).orElseThrow().getSize();
+        int dx=size.getX(),dy=size.getY(),dz=size.getZ();
+        for(int u=(room.x()-23)/dx;u<=(room.x()+23)/dx;u++)
+          for(int w=(room.z()-23)/dz;w<=(room.z()+23)/dz;w++){
+            int v=room.y()/dy;
+            var id=u==room.rootX()&&v==0&&w==room.rootZ()?room.id():"dungeons/"+room.id()+"/t"+u+"_"+v+"_"+w;
+            var template=mgr.get(Identifier.fromNamespaceAndPath("noctis",id)).orElseThrow();
+            var pos=new BlockPos(x+u*dx-room.x(),64+v*dy-room.y(),w*dz-room.z());
+            template.placeInWorld(l,pos,pos,new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true),l.getRandom(),2);
+          }
+        p.teleportTo(l,x+.5,66.75,10.6,java.util.Set.of(),180,-6,true);
+        System.out.println("ARENA STAGED "+room.id());
+      });
+      if(t==61)shot(mc,room.id()+"_arena");
+      if(t==63)Preview.view(x+3.5,71,5.5,147,22);
+      if(t==97)shot(mc,room.id()+"_dais");
+    }
+    if(time==552)mc.stop();
   }
 
   static void setup(Minecraft mc, int time) {
@@ -155,13 +239,13 @@ final class Showcase {
     if (time == 70) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
     if (time == 90) shot(mc, "hall_entry" + pact);
     // The cross from above, then each of two arms from the crossing, then a mural up close.
-    if (time == 95) run(mc, p -> { p.setGameMode(GameType.SPECTATOR); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 62, 70.5, java.util.Set.of(), 180, 50, true); });
+    if (time == 95) run(mc, p -> { p.setGameMode(GameType.SPECTATOR); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 48, 61.5, java.util.Set.of(), 180, 28, true); });
     if (time == 135) shot(mc, "hall_aerial" + pact);
     if (time == 140) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 6, 14.5, java.util.Set.of(), 180, -2, true));
     if (time == 170) shot(mc, "hall_altars" + pact);
-    if (time == 175) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) - 8.5, Hall.FLOOR + 6, 1.5, java.util.Set.of(), -90, -2, true));
+    if (time == 175) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) - 3.5, Hall.FLOOR + 3, 1.5, java.util.Set.of(), -90, -2, true));
     if (time == 205) shot(mc, "hall_nave" + pact);
-    if (time == 210) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 12, -27.5, java.util.Set.of(), 180, -22, true));
+    if (time == 210) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 4, -16.5, java.util.Set.of(), 180, -22, true));
     if (time == 240) shot(mc, "hall_mural" + pact);
     if (time == 245) run(mc, p -> { p.setGameMode(GameType.SURVIVAL); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 1, Hall.SPAWN_Z, java.util.Set.of(), 180, 0, true); });
     if (time == 255) mc.setScreen(new HallScreen((pact - 1) * 4 + 1));
@@ -172,7 +256,39 @@ final class Showcase {
       System.out.println("NOCTIS HALL BACK dim=" + mc.level.dimension() + " pos=" + mc.player.blockPosition() + " line=" + (mc.player != null));
       shot(mc, "hall_return" + pact);
     }
-    if (time == 320) mc.stop();
+    if (time == 318) {
+        mc.options.hideGui=false;
+        mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+      }
+      if(time==332){
+        if(pact==1 && mc.player.isOnFire())throw new IllegalStateException("Oath shelter failed");
+        shot(mc,"inventory"+pact);
+      }
+      if(time==335) {
+        var buttons=mc.screen.children().stream().filter(b->b instanceof PactShortcuts.Tab).toList();
+        if(buttons.size()!=4)throw new IllegalStateException("Missing pact buttons");
+        ((PactShortcuts.Tab)buttons.get(1)).onPress(null);
+      }
+      if(time==348){
+        if(!(mc.screen instanceof WebScreen))throw new IllegalStateException("Web shortcut");
+        shot(mc,"shortcut_web"+pact);
+        PactShortcuts.press(2);
+      }
+      if(time==361){
+        if(!(mc.screen instanceof ArtScreen))throw new IllegalStateException("Arts shortcut");
+        shot(mc,"shortcut_arts"+pact);
+        PactShortcuts.press(3);
+      }
+      if(time==386){
+        if(!(mc.screen instanceof Grimoire g && g.wheel))throw new IllegalStateException("Wheel shortcut");
+        System.out.println("SHORTCUTS VERIFIED "+pact);
+        PactShortcuts.press(0);
+      }
+      if(time==410){
+        if(!(mc.screen instanceof Grimoire g && !g.wheel && g.f()==pact))throw new IllegalStateException("Book shortcut");
+        System.out.println("BOOK VERIFIED "+pact);
+        mc.stop();
+      }
   }
 
   static final String[] TOWNS_DYN = new String[40];
@@ -211,6 +327,37 @@ final class Showcase {
   }
 
   /** Every bloodline's traits on the player, front and back, not transformed. */
+  /** Photographs the in-world HUD of three bloodlines with the GUI on, first person, in survival. */
+  static void hud(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    if (time == 20)
+      run(mc, p -> {
+        var src = p.level().getServer().createCommandSourceStack();
+        var cmd = p.level().getServer().getCommands();
+        cmd.performPrefixedCommand(src, "gamerule advance_time false");
+        cmd.performPrefixedCommand(src, "time set 18000");
+        cmd.performPrefixedCommand(src, "difficulty peaceful");
+        p.setGameMode(GameType.SURVIVAL);
+        p.teleportTo(p.level(), .5, -60, .5, java.util.Set.of(), 200, 10, true);
+      });
+    int[] lines = {0, 4, 8};
+    for (int k = 0; k < lines.length; k++) {
+      int start = 50 + k * 90, line = lines[k];
+      if (time == start)
+        run(mc, p -> {
+          put(p, "path", Bloodline.pact(line));
+          put(p, "line", line + 1);
+          put(p, "power", 60);
+          put(p, "blevel", 4);
+          data(p).remove("end");
+          Web.sync(p);
+          Ledger.screen(p, -3);
+        });
+      if (time == start + 50) shot(mc, "hud_" + Bloodline.LINES[line].id());
+    }
+    if (time == 50 + lines.length * 90 + 5) mc.stop();
+  }
+
   static void traits(Minecraft mc, int time) {
     mc.options.hideGui = true;
     setup(mc, time);
@@ -245,6 +392,33 @@ final class Showcase {
   static final String[] GEAR_OFF = {"vesper_aegis", "bone_recurve", "dawn_pavise", "flintlock_pistol"};
 
   /** Wears every tier of four sets with a weapon in each hand and photographs it in F5. */
+  /** Twin Kukris: one dagger per hand, in third person and first person, idle and mid-swing. */
+  static void duel(Minecraft mc, int time) {
+    mc.options.hideGui = time < 100;
+    setup(mc, time);
+    if (time == 40)
+      run(mc, p -> {
+        for (var e : net.minecraft.world.entity.EquipmentSlot.values()) p.setItemSlot(e, net.minecraft.world.item.ItemStack.EMPTY);
+        put(p, "path", 3);
+        put(p, "line", 12);
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(Foundry.item("twin_kukris")));
+        p.setYRot(200);
+      });
+    if (time == 45) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+    if (time == 70) shot(mc, "duel_front");
+    if (time == 72)
+      run(mc, p -> p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD)));
+    if (time == 90) shot(mc, "duel_ref_sword");
+    if (time == 92)
+      run(mc, p -> p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(Foundry.item("twin_kukris"))));
+    if (time == 95) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+    if (time == 125) shot(mc, "duel_first");
+    if (time == 130) run(mc, p -> p.swing(net.minecraft.world.InteractionHand.MAIN_HAND));
+    if (time == 134) shot(mc, "duel_swing1");
+    if (time == 138) shot(mc, "duel_swing2");
+    if (time == 160) mc.stop();
+  }
+
   static void gear(Minecraft mc, int time) {
     mc.options.hideGui = true;
     setup(mc, time);
@@ -567,8 +741,10 @@ final class Showcase {
           put(p, "wins", 7);
           put(p, "tree", 0xF4F);
           put(p, "power", 90);
-          menu(p);
+          Arts.sync(p); Web.sync(p); menu(p);
         });
+      if(l==1 && time==start+16 && mc.screen instanceof Grimoire book)book.page=3;
+      if(l==1 && time==start+21)shot(mc,"oath_standings");
       if (time == start + 14) shot(mc, "menu_" + Bloodline.LINES[l].id());
     }
     int c = 30 + Bloodline.LINES.length * 24;
@@ -600,6 +776,8 @@ final class Showcase {
         Arts.sync(p);
       });
     }
+    if(time==w+2)CodexScreen.open(0);
+    if(time==w+7)shot(mc,"atlas");
     if (time == w + 10) mc.setScreen(new WebScreen());
     if (time == w + 20) shot(mc, "web");
     if (time == w + 19) System.out.println("NOCTIS FPS web " + mc.getFps());

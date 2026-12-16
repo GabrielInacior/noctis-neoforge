@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 5
+  },
+  "gives": {
+    "id": "noctis:blank_rune"
+  },
+  "max_uses": 6,
+  "xp": 1,
+  "reputation_discount": 0.05
+}

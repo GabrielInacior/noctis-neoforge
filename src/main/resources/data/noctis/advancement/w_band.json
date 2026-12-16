@@ -1,0 +1,37 @@
+{
+  "parent": "noctis:form",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "noctis:howlers_band"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:howlers_band"
+    },
+    "title": {
+      "translate": "advancement.noctis.w_band.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.w_band.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  }
+}

@@ -16,7 +16,7 @@ final class WebScreen extends Screen {
   int hover = -1;
 
   WebScreen() {
-    super(Component.literal("Blood Web"));
+    super(T.tr("Blood Web"));
   }
 
   public boolean isPauseScreen() {
@@ -191,7 +191,7 @@ final class WebScreen extends Screen {
   String[] sealSheet(boolean big) {
     String base = big ? "seal" : "talent";
     int l = line();
-    if (l >= 0 && l / 4 + 1 == pact() && has(base + "_lines")) return new String[] {base + "_lines", String.valueOf(l), "12"};
+    if (l >= 0 && Bloodline.pact(l) == pact() && has(base + "_lines")) return new String[] {base + "_lines", String.valueOf(l), String.valueOf(Bloodline.LINES.length)};
     if (has(base + "_" + pact())) return new String[] {base + "_" + pact(), "0", "1"};
     return null;
   }
@@ -210,6 +210,8 @@ final class WebScreen extends Screen {
         h,
         w,
         h);
+    // Only the landscape is dimmed. Nodes, links, labels and tooltips are drawn afterwards.
+    g.fill(0,0,width,height,0xc20b0814);
   }
 
   /**
@@ -342,7 +344,7 @@ final class WebScreen extends Screen {
         int lx = (int) (width / 2.0 + panX + Math.cos(angle) * (455 + Web.CORE) * zoom),
             ly = (int) (height / 2.0 + 10 + panY + Math.sin(angle) * (455 + Web.CORE) * zoom);
         g.centeredText(
-            font, Component.literal(Web.SPOKES[s]), lx, ly, 0xff000000 | Web.SPOKE_HUE[s]);
+            font, Component.literal(TC.s(Web.SPOKES[s])), lx, ly, 0xff000000 | Web.SPOKE_HUE[s]);
       }
     g.nextStratum();
     if (my < 26 || my >= height - 16) hover = -1;
@@ -356,12 +358,13 @@ final class WebScreen extends Screen {
       }
     hoverNav = UiKit.nav(g, font, pact(), 1, mx, my, 6, 5);
     // Level and points share the space right of the shortcut tabs; the level sits centred in the gap.
-    String pts = points + " points";
+    String pts = points == 1 ? TC.s("%s point", points) : TC.s("%s points", points);
     int ptsX = width - 8 - font.width(pts), navEnd = 6 + UiKit.navWidth(font);
     g.text(font, pts, ptsX, 9, points > 0 ? 0xff9cdeb2 : 0xffac91a2);
     int gap = ptsX - navEnd - 16, lc = (navEnd + ptsX) / 2;
-    String full = "Blood Level " + level + (level < Web.MAX_LEVEL && w != null ? "   " + w.xp() + " / " + w.need() : "");
-    String text = font.width(full) <= gap ? full : font.width("Blood Level " + level) <= gap ? "Blood Level " + level : "Lv " + level;
+    String short1 = TC.s("Blood Level %s", level);
+    String full = short1 + (level < Web.MAX_LEVEL && w != null ? "   " + w.xp() + " / " + w.need() : "");
+    String text = font.width(full) <= gap ? full : font.width(short1) <= gap ? short1 : TC.s("Lv %s", level);
     g.centeredText(font, Component.literal(text), lc, 5, 0xffffe5b4);
     if (w != null && level < Web.MAX_LEVEL) {
       int half = Math.max(20, Math.min(80, gap / 2));
@@ -369,17 +372,23 @@ final class WebScreen extends Screen {
       g.fill(lc - half, 16, lc - half + 2 * half * w.xp() / Math.max(1, w.need()), 19, 0xffe0354f);
     }
     g.fill(0, height - 16, width, height, 0xee100a18);
+    String hint = TC.s("Drag to move  •  Scroll to zoom  •  F whole web  •  R reset  •  Tab next screen");
+    if (font.width(hint) > width - 16) hint = font.plainSubstrByWidth(hint, width - 28) + "…";
     g.centeredText(
         font,
-        Component.literal("Drag to move  •  Scroll to zoom  •  F whole web  •  R reset  •  Tab next screen"),
+        Component.literal(hint),
         width / 2,
         height - 12,
         0xff8a7a8a);
     if (line() < 0) {
       // A pact with no bloodline: the web stays dark until an Oath gives the blood a school.
       g.fill(0, height / 2 - 26, width, height / 2 + 26, 0xd0100a18);
-      g.centeredText(font, Component.literal("Your blood has no school yet"), width / 2, height / 2 - 14, 0xffe3ad66);
-      g.centeredText(font, Component.literal("Swear the Oath of a bloodline to open the Blood Web, your form, powers and arts."), width / 2, height / 2 + 2, 0xffd3c1bf);
+      g.centeredText(font, Component.literal(TC.s("Your blood has no school yet")), width / 2, height / 2 - 14, 0xffe3ad66);
+      int ny = height / 2 + 2;
+      for (var s : font.split(Component.literal(TC.s("Swear the Oath of a bloodline to open the Blood Web, your form, powers and arts.")), Math.min(width - 40, 420))) {
+        g.centeredText(font, s, width / 2, ny, 0xffd3c1bf);
+        ny += 10;
+      }
       return;
     }
     if (hover >= 0) {
@@ -389,32 +398,29 @@ final class WebScreen extends Screen {
         coreTooltip(g, n, lines, points, mx, my);
         return;
       }
-      String title = n.name() != null ? n.name() : "Minor Node";
+      String title = n.name() != null ? TC.s(n.name()) : TC.s("Minor Node");
       lines.add(
           Component.literal(title).withColor(n.spoke() < 0 ? 0xe3ad66 : Web.SPOKE_HUE[n.spoke()]));
       for (int i = 0; i < n.stats().length; i++) {
         var st = n.stats()[i];
         double v = n.values()[i];
         String num = v == Math.rint(v) ? String.valueOf((int) v) : String.valueOf(v);
-        lines.add(Component.literal("+" + num + st.unit + " " + st.label).withColor(0xd3c1bf));
+        lines.add(Component.literal("+" + num + st.unit + " " + TC.s(st.label)).withColor(0xd3c1bf));
       }
       if (n.kind() == Web.Kind.BOON) {
         var holder = Web.effect(Web.boonEffect(Web.BOONS.get(n.id()), pact()));
         if (holder != null)
           lines.add(
-              Component.literal("Permanent ")
-                  .withColor(0xffd84a)
-                  .append(
-                      Component.translatable(holder.value().getDescriptionId())
-                          .withColor(0x9cdeb2)));
-      } else if (n.info() != null) lines.add(Component.literal(n.info()).withColor(0xffd84a));
+              T.tr("Permanent %s", Component.translatable(holder.value().getDescriptionId()).withColor(0x9cdeb2))
+                  .withColor(0xffd84a));
+      } else if (n.info() != null) lines.add(Component.literal(TC.s(n.info())).withColor(0xffd84a));
       lines.add(
           Component.literal(
                   taken(n.id())
-                      ? "Taken"
+                      ? TC.s("Taken")
                       : open(n.id())
-                          ? points > 0 ? "Click to take" : "No points left"
-                          : "Not connected")
+                          ? points > 0 ? TC.s("Click to take") : TC.s("No points left")
+                          : TC.s("Not connected"))
               .withColor(taken(n.id()) ? 0x9cdeb2 : 0x8a7a8a));
       g.setComponentTooltipForNextFrame(font, lines, mx, my);
     }
@@ -427,27 +433,27 @@ final class WebScreen extends Screen {
     if (n.kind() == Web.Kind.ART) {
       int art = Web.artOf(n.id(), pact(), line());
       if (art < 0) {
-        lines.add(Component.literal("Bloodline art").withColor(0xac91a2));
-        lines.add(Component.literal("Swear an Oath: your bloodline's arts fill these seals.").withColor(0x8a7a8a));
+        lines.add(Component.literal(TC.s("Bloodline art")).withColor(0xac91a2));
+        lines.add(Component.literal(TC.s("Swear an Oath: your bloodline's arts fill these seals.")).withColor(0x8a7a8a));
       } else {
         var a = Arts.ALL.get(art);
-        lines.add(Component.literal(a.name()).withColor(ArtScreen.kindColor(a.kind()) & 0xffffff));
-        lines.add(Component.literal("Active art  •  " + ArtScreen.kindName(a.kind()) + "  •  " + Web.SPOKES[n.spoke()]).withColor(0xac91a2));
-        for (var s : font.split(Component.literal(a.info()), 220)) lines.add(Component.literal(toText(s)).withColor(0xd3c1bf));
-        lines.add(Component.literal(a.cost() + " energy  •  " + a.cooldown() + "s").withColor(0xd3c1bf));
+        lines.add(Component.literal(a.label()).withColor(ArtScreen.kindColor(a.kind()) & 0xffffff));
+        lines.add(Component.literal(TC.s("Active art  •  %s  •  %s", ArtScreen.kindName(a.kind()), TC.s(Web.SPOKES[n.spoke()]))).withColor(0xac91a2));
+        for (var s : font.split(Component.literal(a.text()), 220)) lines.add(Component.literal(toText(s)).withColor(0xd3c1bf));
+        lines.add(Component.literal(TC.s("%s energy  •  %ss", a.cost(), a.cooldown())).withColor(0xd3c1bf));
       }
     } else {
       int t = Web.TALENT_OF.get(n.id()), f = pact();
       lines.add(Component.literal(Noctis.title(f, t)).withColor(clanHue() & 0xffffff));
-      lines.add(Component.literal(n.kind() == Web.Kind.ACTIVE ? "Active power" : "Pact talent").withColor(0xac91a2));
+      lines.add(Component.literal(n.kind() == Web.Kind.ACTIVE ? TC.s("Active power") : TC.s("Pact talent")).withColor(0xac91a2));
       for (var s : font.split(Component.literal(Noctis.description(f, t)), 220)) lines.add(Component.literal(toText(s)).withColor(0xd3c1bf));
     }
     boolean got = taken(n.id());
     lines.add(Component.literal(
-            got ? "Taken"
-                : need != Integer.MAX_VALUE && level() < need ? "Needs Blood Level " + need
-                : !open(n.id()) ? "Not connected"
-                : points > 0 ? "Click to take" : "No points left")
+            got ? TC.s("Taken")
+                : need != Integer.MAX_VALUE && level() < need ? TC.s("Needs Blood Level %s", need)
+                : !open(n.id()) ? TC.s("Not connected")
+                : points > 0 ? TC.s("Click to take") : TC.s("No points left"))
         .withColor(got ? 0x9cdeb2 : level() < need ? 0xe0354f : 0x8a7a8a));
     g.setComponentTooltipForNextFrame(font, lines, mx, my);
   }
@@ -485,6 +491,7 @@ final class WebScreen extends Screen {
       hover = -1;
       panX += dx;
       panY += dy;
+      clampPan();
     }
     return true;
   }
@@ -495,7 +502,19 @@ final class WebScreen extends Screen {
     zoom = Math.clamp(zoom * (sy > 0 ? 1.15 : 1 / 1.15), .20, 2.2);
     panX = (panX - (x - width / 2.0)) * zoom / old + (x - width / 2.0);
     panY = (panY - (y - height / 2.0 - 10)) * zoom / old + (y - height / 2.0 - 10);
+    clampPan();
     return true;
+  }
+
+  /** The map cannot be dragged away: its centre may leave the middle of the screen only by what zoom adds. */
+  void clampPan() {
+    double reach = Math.max(0, Web.radius() * zoom - Math.min(width, height) * .28);
+    double len = Math.hypot(panX, panY);
+    if (len > reach) {
+      double k = len == 0 ? 0 : reach / len;
+      panX *= k;
+      panY *= k;
+    }
   }
 
   void fitMap() {
@@ -506,13 +525,14 @@ final class WebScreen extends Screen {
   }
 
   public boolean keyPressed(KeyEvent e) {
-    if (e.key() == 70) {
+    if (NoctisClient.WEB_FIT.matches(e)) {
       fitMap();
       return true;
     }
-    if (e.key() == 82) {
+    if (NoctisClient.WEB_RECENTER.matches(e)) {
       panX = panY = 0;
       zoom = 1;
+      clampPan();
       return true;
     }
     if (UiKit.navKey(e, 1, pact())) return true;

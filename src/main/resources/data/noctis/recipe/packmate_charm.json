@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonpetal",
+    "noctis:moonpetal",
+    "noctis:beast_pelt",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:packmate_charm"
+  }
+}

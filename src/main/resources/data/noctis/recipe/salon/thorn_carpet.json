@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "W": "minecraft:magenta_wool",
+    "A": "noctis:bloodrose_petal"
+  },
+  "result": {
+    "id": "noctis:thorn_carpet",
+    "count": 6
+  }
+}

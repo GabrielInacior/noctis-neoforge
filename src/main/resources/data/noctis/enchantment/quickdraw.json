@@ -1,0 +1,33 @@
+{
+  "description": {
+    "translate": "enchantment.noctis.quickdraw"
+  },
+  "supported_items": "#noctis:enchantable/gun_or_crossbow",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 20
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "effects": {
+    "minecraft:crossbow_charge_time": {
+      "type": "minecraft:add",
+      "value": {
+        "type": "minecraft:linear",
+        "base": -0.2,
+        "per_level_above_first": -0.2
+      }
+    }
+  },
+  "primary_items": "#noctis:enchantable/gun_or_crossbow",
+  "exclusive_set": "#noctis:exclusive/quickdraw"
+}

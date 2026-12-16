@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:cursed_bone",
+    "noctis:grave_dust"
+  ],
+  "result": {
+    "id": "noctis:rune_barrow"
+  }
+}

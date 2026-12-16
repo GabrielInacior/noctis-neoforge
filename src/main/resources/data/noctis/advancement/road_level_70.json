@@ -1,0 +1,28 @@
+{
+  "parent": "noctis:road_level_55",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:royal_garnet"
+    },
+    "title": {
+      "translate": "advancement.noctis.road_level_70.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.road_level_70.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

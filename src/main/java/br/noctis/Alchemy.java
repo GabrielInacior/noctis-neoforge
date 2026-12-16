@@ -159,7 +159,15 @@ final class Alchemy {
   // ------------------------------------------------------------------ station recipes
   enum Station { HEMOMANCY, CAULDRON, BENCH }
 
-  record Recipe(Station station, String result, int count, String info, String... ingredients) {}
+  record Recipe(Station station, String result, int count, String info, String... ingredients) {
+    net.minecraft.network.chat.MutableComponent desc() {
+      return T.k("noctis.alch." + result, info);
+    }
+
+    String text() {
+      return TC.k("noctis.alch." + result, info);
+    }
+  }
 
   static final List<Recipe> RECIPES = new ArrayList<>();
 
@@ -286,7 +294,7 @@ final class Alchemy {
     if (!(e.getEntity() instanceof ServerPlayer p) || !(l instanceof ServerLevel level)) return;
     int need = station == Station.HEMOMANCY ? 1 : station == Station.CAULDRON ? 2 : 3;
     if (get(p, "path") != need) {
-      say(p, "§7" + new String[] {"", "Only vampires know hemomancy.", "Only werewolves know the druid's craft.", "Only hunters know road alchemy."}[need]);
+      say(p, T.tr(new String[] {"", T.n("§7Only vampires know hemomancy."), T.n("§7Only werewolves know the druid's craft."), T.n("§7Only hunters know road alchemy.")}[need]));
       return;
     }
     var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(.6, 1.2, .6));
@@ -301,7 +309,7 @@ final class Alchemy {
       if (want.equals(offered)) found = r;
     }
     if (found == null) {
-      say(p, offered.isEmpty() ? "§7Drop the ingredients on the station, then use it. Your Codex lists every recipe." : "§7Nothing answers to that mixture.");
+      say(p, offered.isEmpty() ? T.tr("§7Drop the ingredients on the station, then use it. Your Codex lists every recipe.") : T.tr("§7Nothing answers to that mixture."));
       return;
     }
     for (var d : drops) d.discard();
@@ -345,7 +353,7 @@ final class Alchemy {
       if (!(user instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
       int path = get(p, "path");
       if (id.startsWith("vintage") && path != 1) {
-        say(p, "§7The living cannot stomach a Vintage.");
+        say(p, T.tr("§7The living cannot stomach a Vintage."));
         return InteractionResult.FAIL;
       }
       int tox = switch (id) {
@@ -358,7 +366,7 @@ final class Alchemy {
       if (tox > 0) {
         int cap = path == 3 ? 100 + (Bloodline.is(p, Bloodline.ARCANUM) ? 40 : 0) : 40;
         if (get(p, "tox") + tox > cap) {
-          say(p, "§2Toxicity would exceed your tolerance (" + get(p, "tox") + " / " + cap + ").");
+          say(p, T.tr("§2Toxicity would exceed your tolerance (%s / %s).", get(p, "tox"), cap));
           return InteractionResult.FAIL;
         }
         put(p, "tox", get(p, "tox") + tox);
@@ -408,7 +416,7 @@ final class Alchemy {
       if (!(user instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
       var blade = p.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
       if (blade.isEmpty() || blade.get(DataComponents.WEAPON) == null && blade.get(DataComponents.TOOL) == null) {
-        say(p, "§7Hold a weapon in your other hand to oil it.");
+        say(p, T.tr("§7Hold a weapon in your other hand to oil it."));
         return InteractionResult.FAIL;
       }
       CustomData.update(DataComponents.CUSTOM_DATA, blade, t -> {
@@ -417,7 +425,7 @@ final class Alchemy {
       });
       Foundry.consume(p, p.getItemInHand(hand));
       p.level().playSound(null, p.blockPosition(), SoundEvents.HONEYCOMB_WAX_ON, SoundSource.PLAYERS, 1, .8f);
-      say(p, "§6" + p.getItemInHand(hand).getHoverName().getString() + " • blade coated");
+      say(p, T.tr("§6%s • blade coated", p.getItemInHand(hand).getHoverName()));
       return InteractionResult.SUCCESS;
     }
   }
@@ -471,7 +479,7 @@ final class Alchemy {
       p.hurtServer(p.level(), p.damageSources().magic(), 4);
       buff(p, MobEffects.NAUSEA, 200, 0);
       buff(p, MobEffects.WEAKNESS, 400, 1);
-      say(p, "§cGarlic! Your blood boils.");
+      say(p, T.tr("§cGarlic! Your blood boils."));
     }
     if (item.is(Foundry.item("nightshade")) && get(p, "path") != 1) buff(p, MobEffects.POISON, 100, 0);
   }
@@ -498,6 +506,7 @@ final class Alchemy {
       if (braid) {
         buff(p, MobEffects.WEAKNESS, 60, 1);
         buff(p, MobEffects.SLOWNESS, 60, 0);
+        Brews.afflict(p, Brews.GARLIC_BURN, 80, 0);
       }
     }
     // Fetishes in the off hand.
@@ -544,12 +553,16 @@ final class Alchemy {
       l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + .3, at.z, 1, 0, 0, 0, 0);
       for (var m : l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(3.5), x -> Bloodline.foe(x, p))) {
         switch (id) {
-          case "silver_dust_bomb" -> m.hurtServer(l, p.damageSources().explosion(p, p), vampire(m) || werewolf(m) ? 16 : 8);
+          case "silver_dust_bomb" -> {
+            m.hurtServer(l, p.damageSources().explosion(p, p), vampire(m) || werewolf(m) ? 16 : 8);
+            if (vampire(m) || werewolf(m)) Brews.afflict(m, Brews.SILVER_POISON, 160, 0);
+          }
           case "dancing_star" -> {
             m.hurtServer(l, p.damageSources().explosion(p, p), 6);
             m.igniteForSeconds(6);
           }
           case "moon_dust" -> {
+            if (werewolf(m)) Brews.afflict(m, Brews.MOON_MADNESS, 200, 0);
             m.removeEffect(MobEffects.INVISIBILITY);
             buff(m, MobEffects.GLOWING, 300, 0);
             buff(m, MobEffects.SLOWNESS, 300, 1);
@@ -585,7 +598,7 @@ final class Alchemy {
       if (p.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
       int need = id.startsWith("sigil") ? 1 : 2;
       if (get(p, "path") != need) {
-        say(p, "§7" + (need == 1 ? "Only vampire blood wakes a sigil." : "Only a werewolf can call on a druid stone."));
+        say(p, need == 1 ? T.tr("§7Only vampire blood wakes a sigil.") : T.tr("§7Only a werewolf can call on a druid stone."));
         return InteractionResult.FAIL;
       }
       p.getCooldowns().addCooldown(stack, 100);
@@ -614,17 +627,17 @@ final class Alchemy {
     var tip = e.getToolTip();
     for (var r : RECIPES)
       if (r.result.equals(id)) {
-        tip.add(Component.literal(r.info).withColor(0xa8a0b0));
-        tip.add(Component.literal(r.station == Station.HEMOMANCY ? "Hemomancy" : r.station == Station.CAULDRON ? "Druidry" : "Road alchemy").withColor(r.station == Station.HEMOMANCY ? 0xc0182f : r.station == Station.CAULDRON ? 0x4f9a2e : 0xd9b070));
+        tip.add(r.desc().withColor(0xa8a0b0));
+        tip.add((r.station == Station.HEMOMANCY ? T.tr("Hemomancy") : r.station == Station.CAULDRON ? T.tr("Druidry") : T.tr("Road alchemy")).withColor(r.station == Station.HEMOMANCY ? 0xc0182f : r.station == Station.CAULDRON ? 0x4f9a2e : 0xd9b070));
         break;
       }
     var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
     if (tag.contains("noctisOil"))
-      tip.add(Component.literal("Coated: " + tag.getStringOr("noctisOil", "").replace('_', ' ') + " • " + tag.getIntOr("noctisOilHits", 0) + " hits").withColor(0xd9b070));
+      tip.add(T.tr("Coated: %s • %s hits", Foundry.item(tag.getStringOr("noctisOil", "")).getDefaultInstance().getHoverName(), tag.getIntOr("noctisOilHits", 0)).withColor(0xd9b070));
   }
 
   /** Sunshield blocks the vampire's burn; checked by Noctis' sun logic. */
   static boolean sunshield(Player p) {
-    return p.hasEffect(SUNSHIELD);
+    return p.hasEffect(SUNSHIELD) || Enchants.sunward(p);
   }
 }

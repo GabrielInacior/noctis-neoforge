@@ -78,5 +78,30 @@ final class HallPieces {
     Decor.prop("dawn_pew_middle", 3, 0, 0.46, 0, 0, 3, 16, 14, 15);
     Decor.prop("dawn_pew_right", 3, 0, 0.46, 0, 0, 2, 16, 16, 15);
     Decor.prop("dawn_roof_cross", 3, 9, 0, 1, 0, 3, 15, 16, 13);
+    Decor.prop("bjorn_plinth", 2, 0, 0, 0, 0, 0, 16, 16, 16);
+    Decor.prop("bjorn_pillar", 2, 0, 0, 2, 0, 2, 14, 16, 14);
+    Decor.prop("bjorn_capital", 2, 0, 0, 0, 0, 0, 16, 16, 16);
+    Decor.prop("bjorn_torch", 2, 14, 0, 4, 0, 4, 12, 16, 12);
+    Decor.prop("bjorn_sconce", 2, 13, 0, 5, 2, 6, 11, 16, 16);
+    Decor.prop("bjorn_pendant", 2, 15, 0, 3, 0, 3, 13, 16, 13);
+    Decor.prop("bjorn_armchair", 2, 0, 0.52, 0, 0, 1, 16, 16, 15);
+    Decor.prop("bjorn_settle", 2, 0, 0.46, 0, 0, 1, 16, 14, 15);
+    Decor.prop("bjorn_desk", 2, 0, 0, 0, 0, 0, 16, 16, 16);
+    Decor.prop("bjorn_hutch", 2, 0, 0, 1, 0, 2, 15, 16, 15);
+    Decor.prop("bjorn_screen", 2, 0, 0, 0, 0, 5, 16, 16, 11);
+    Decor.prop("bjorn_runner", 2, 0, 0, 0, 0, 0, 16, 1, 16);
+    Decor.prop("bjorn_tent_roof", 2, 0, 0, 0, 1, 0, 16, 16, 16);
+    Decor.prop("bjorn_tent_ridge", 2, 0, 0, 0, 10, 0, 16, 16, 16);
+    Decor.prop("bjorn_valance", 2, 0, 0, 0, 6, 0, 16, 16, 16);
+    Decor.prop("bjorn_tent_pole", 2, 0, 0, 6, 0, 6, 10, 16, 10);
+    Decor.prop("bjorn_wares", 2, 0, 0, 0, 0, 1, 16, 7, 15);
+    Decor.prop("bjorn_trunk", 2, 0, 0, 0, 0, 0, 16, 14, 15);
+    Decor.prop("bjorn_votives", 2, 11, 0, 0, 0, 2, 16, 13, 14);
+    Decor.prop("bjorn_corbel", 2, 0, 0, 2, 0, 0, 14, 16, 16);
+    Decor.prop("bjorn_curtain", 2, 0, 0, 0, 0, 12, 16, 16, 15);
+    Decor.prop("bjorn_pew_left", 2, 0, 0.46, 0, 0, 2, 16, 16, 15);
+    Decor.prop("bjorn_pew_middle", 2, 0, 0.46, 0, 0, 3, 16, 14, 15);
+    Decor.prop("bjorn_pew_right", 2, 0, 0.46, 0, 0, 2, 16, 16, 15);
+    Decor.prop("bjorn_roof_cross", 2, 9, 0, 1, 0, 3, 15, 16, 13);
   }
 }

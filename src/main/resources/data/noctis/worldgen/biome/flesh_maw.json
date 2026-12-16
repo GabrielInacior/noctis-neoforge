@@ -5,7 +5,7 @@
         "sound": "minecraft:ambient.crimson_forest.additions",
         "tick_chance": 0.0111
       },
-      "loop": "noctis:ambient.caverns",
+      "loop": "noctis:region.flesh_maw",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -46,8 +46,8 @@
     "minecraft:visual/fog_color": "#7c0f26",
     "minecraft:visual/fog_end_distance": 64.0,
     "minecraft:visual/fog_start_distance": 0.0,
-    "minecraft:visual/sky_color": "#350711",
-    "minecraft:visual/water_fog_color": "#64061b",
+    "minecraft:visual/sky_color": "#6b0b10",
+    "minecraft:visual/water_fog_color": "#42030c",
     "minecraft:visual/water_fog_end_distance": 16.0
   },
   "carvers": [
@@ -61,7 +61,7 @@
   "effects": {
     "foliage_color": "#99142f",
     "grass_color": "#8a172e",
-    "water_color": "#8a0d23"
+    "water_color": "#7d0b1c"
   },
   "features": [
     [],

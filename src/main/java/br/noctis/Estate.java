@@ -56,7 +56,7 @@ final class Estate {
   static final BooleanProperty POWERED = BlockStateProperties.POWERED;
   static final IntegerProperty AGE = BlockStateProperties.AGE_3;
   static final String[] BOUNTY = {
-    "", "Zombies", "Skeletons", "Spiders", "Creepers", "Endermen", "Witches", "Phantoms", "Drowned"
+    "", T.n("Zombies"), T.n("Skeletons"), T.n("Spiders"), T.n("Creepers"), T.n("Endermen"), T.n("Witches"), T.n("Phantoms"), T.n("Drowned")
   };
   static final int[] BOUNTY_COUNT = {0, 8, 8, 6, 4, 3, 2, 4, 6};
 
@@ -132,7 +132,7 @@ final class Estate {
           };
       if (match && get(p, "bountyLeft") > 0) {
         put(p, "bountyLeft", get(p, "bountyLeft") - 1);
-        if (get(p, "bountyLeft") == 0) say(p, "§6Bounty complete • Return to a Bounty Board.");
+        if (get(p, "bountyLeft") == 0) say(p, T.tr("§6Bounty complete • Return to a Bounty Board."));
       }
     }
   }
@@ -184,7 +184,7 @@ final class Estate {
         Foundry.consume(p, stack);
         if (!p.isCreative()) Foundry.reward(p, Items.GLASS_BOTTLE);
         fill((ServerLevel) level, pos, state);
-      } else say(p, "§7Blood " + blood + " / 4 • Fills from deaths within 4 blocks. Bottle it, or pulse redstone beside a Blood Press.");
+      } else say(p, T.tr("§7Blood %s / 4 • Fills from deaths within 4 blocks. Bottle it, or pulse redstone beside a Blood Press.", blood));
       return InteractionResult.SUCCESS;
     }
 
@@ -332,14 +332,14 @@ final class Estate {
       if (!(player instanceof ServerPlayer p) || !(level instanceof ServerLevel l))
         return InteractionResult.SUCCESS;
       if (get(p, "path") != 2) {
-        say(p, "§7The stone answers only to Frostfang blood.");
+        say(p, T.tr("§7The stone answers only to Frostfang blood."));
         return InteractionResult.SUCCESS;
       }
       if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL
           || l.isBrightOutside() && l.canSeeSky(pos.above())
           || active(p, "howl")
           || get(p, "power") < 20) {
-        say(p, "§7Call the hunt in darkness with 20 Fury. The stone rests 90s between hunts.");
+        say(p, T.tr("§7Call the hunt in darkness with 20 Fury. The stone rests 90s between hunts."));
         return InteractionResult.SUCCESS;
       }
       gain(p, -20);
@@ -369,7 +369,7 @@ final class Estate {
       buff(p, MobEffects.STRENGTH, 600, 0);
       buff(p, MobEffects.SPEED, 600, 0);
       l.playSound(null, pos, SoundEvents.RAVAGER_ROAR, SoundSource.BLOCKS, 2, .7f);
-      say(p, "§bThe Hunt answers • Strength and Speed for 30s");
+      say(p, T.tr("§bThe Hunt answers • Strength and Speed for 30s"));
       Deeds.award(p, "hunt");
       return InteractionResult.SUCCESS;
     }
@@ -385,7 +385,7 @@ final class Estate {
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
       if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
       if (get(p, "path") != 3) {
-        say(p, "§7Contracts are written for the Dawn Order.");
+        say(p, T.tr("§7Contracts are written for the Dawn Order."));
         return InteractionResult.SUCCESS;
       }
       int kind = get(p, "bounty");
@@ -393,9 +393,9 @@ final class Estate {
         kind = 1 + p.getRandom().nextInt(BOUNTY.length - 1);
         put(p, "bounty", kind);
         put(p, "bountyLeft", BOUNTY_COUNT[kind]);
-        say(p, "§6Contract • Slay " + BOUNTY_COUNT[kind] + " " + BOUNTY[kind] + ".");
+        say(p, T.tr("§6Contract • Slay %s %s.", BOUNTY_COUNT[kind], T.tr(BOUNTY[kind])));
       } else if (get(p, "bountyLeft") > 0)
-        say(p, "§7Contract • " + get(p, "bountyLeft") + " " + BOUNTY[kind] + " remain.");
+        say(p, T.tr("§7Contract • %s %s remain.", get(p, "bountyLeft"), T.tr(BOUNTY[kind])));
       else {
         put(p, "bounty", 0);
         put(p, "bounties", get(p, "bounties") + 1);
@@ -406,7 +406,7 @@ final class Estate {
         Foundry.reward(p, Foundry.item("ichor"));
         if (get(p, "bounties") % 3 == 0) Foundry.reward(p, Foundry.item("blank_rune"));
         level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, .8f, 1.2f);
-        say(p, "§6Contract paid • +3 renown, 40 Focus, 2 emeralds and Ichor");
+        say(p, T.tr("§6Contract paid • +3 Blood XP, 40 Focus, 2 emeralds and Ichor"));
         Deeds.award(p, "bounty");
       }
       return InteractionResult.SUCCESS;
@@ -431,7 +431,7 @@ final class Estate {
       if (!(player instanceof ServerPlayer p) || !(level instanceof ServerLevel l))
         return InteractionResult.SUCCESS;
       if (get(p, "path") != 1) {
-        say(p, "§7Only the dead rest here.");
+        say(p, T.tr("§7Only the dead rest here."));
         return InteractionResult.SUCCESS;
       }
       p.setRespawnPosition(
@@ -440,11 +440,11 @@ final class Estate {
               false),
           true);
       if (active(p, "torpor")) {
-        say(p, "§7You have rested. The coffin keeps your place.");
+        say(p, T.tr("§7You have rested. The coffin keeps your place."));
         return InteractionResult.SUCCESS;
       }
       if (!l.getEntitiesOfClass(Monster.class, new net.minecraft.world.phys.AABB(pos).inflate(8)).isEmpty()) {
-        say(p, "§7You cannot rest with monsters nearby.");
+        say(p, T.tr("§7You cannot rest with monsters nearby."));
         return InteractionResult.SUCCESS;
       }
       data(p).putLong("torpor", now(p) + 6000);
@@ -456,7 +456,7 @@ final class Estate {
             .defaultClock()
             .ifPresent(c -> l.getServer().clockManager().moveToTimeMarker(c, ClockTimeMarkers.NIGHT));
       l.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 1, .6f);
-      say(p, "§cTorpor • You wake restored" + (l.players().size() == 1 ? " as night falls." : "."));
+      say(p, l.players().size() == 1 ? T.tr("§cTorpor • You wake restored as night falls.") : T.tr("§cTorpor • You wake restored."));
       Deeds.award(p, "coffin");
       return InteractionResult.SUCCESS;
     }

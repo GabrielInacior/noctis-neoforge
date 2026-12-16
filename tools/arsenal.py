@@ -27,13 +27,15 @@ lang = json.loads((A / 'lang/en_us.json').read_text())
 PARTS = ['helmet', 'chestplate', 'leggings', 'boots', 'blade']
 BLADES = {'vesper': 'Sanguine Edge', 'strigoi': 'Gravehook', 'lilin': 'Hexblood Athame', 'draugr': 'Barrowbrand',
           'frost': 'Rimebrand', 'moonhowl': 'Crescent Fang', 'bloodmaw': 'Gorecleaver', 'thornhide': 'Briarheart',
-          'dawn': 'Solstice', 'gunwarden': 'Warden Sabre', 'arcanum': 'Glyphblade', 'nightblade': 'Nightkiss'}
+          'dawn': 'Solstice', 'gunwarden': 'Warden Sabre', 'arcanum': 'Glyphblade', 'nightblade': 'Nightkiss', 'bjorn': 'Karl\'s Greataxe'}
+# Bjornheim names its five greataxes after the clan's ranks (Thrall, Karl, Housecarl, Jarl, High Jarl) instead of a tier prefix
+TIER_NAMES = {'bjorn': ["Thrall's Axe", "Karl's Greataxe", "Housecarl's Greataxe", "Jarl's Greataxe", "High Jarl's Greataxe"]}
 SET_NAME = {'vesper': 'Vesper', 'strigoi': 'Strigoi', 'lilin': 'Lilin', 'draugr': 'Draugr', 'frost': 'Frost',
             'moonhowl': 'Moonhowl', 'bloodmaw': 'Bloodmaw', 'thornhide': 'Thornhide', 'dawn': 'Dawn',
-            'gunwarden': 'Gunwarden', 'arcanum': 'Arcanum', 'nightblade': 'Nightblade'}
+            'gunwarden': 'Gunwarden', 'arcanum': 'Arcanum', 'nightblade': 'Nightblade', 'bjorn': 'Bjornheim'}
 REAGENT = {'strigoi': 'rotten_flesh', 'lilin': 'amethyst_shard', 'draugr': 'iron_ingot', 'moonhowl': 'feather',
            'bloodmaw': 'bone', 'thornhide': 'moss_block', 'gunwarden': 'copper_ingot', 'arcanum': 'lapis_lazuli',
-           'nightblade': 'ink_sac'}
+           'nightblade': 'ink_sac', 'bjorn': 'honeycomb'}
 TIER_TITLE = ['Initiate', '', 'Ascendant', 'Exalted', 'Eternal']
 GEMS = {'vesper': 'bloodstone', 'frost': 'moonsteel', 'dawn': 'sunstone'}
 ROYAL = {'vesper': 'royal_garnet', 'frost': 'veil_silver', 'dawn': 'cinder_opal'}
@@ -138,6 +140,9 @@ def column(im, rect, col, mat, rows, level=3):
 
 
 def worn(s, tier):
+    if s == 'bjorn':        # the Bjornheim Hold paints its own flat layers (tools/bjorn_gear.py)
+        import bjorn_gear
+        return bjorn_gear.worn(tier)
     st = STYLE[s]
     (plate, cloth, trim, stone), _ = kit(s, tier)
     plate, cloth, trim, stone = ramp(plate), ramp(cloth), ramp(trim), ramp(stone)
@@ -481,11 +486,13 @@ for s in SETS_ALL:
         put(A / 'equipment' / (name + '.json'), dict(layers={k: [dict(texture=no(name))] for k in ['humanoid', 'humanoid_leggings']}))
         sockets = 1 if tier < 2 else 2 if tier < 4 else 3
         for part in PARTS:
+            if part == 'blade' and s not in BLADES:
+                continue        # a set whose blade family is authored elsewhere (the Bjornheim greataxes) and not registered yet
             id = name + '_' + part
             base = BLADES[s] if part == 'blade' else SET_NAME[s] + ' ' + part.title()
-            item(id, (TIER_TITLE[tier] + ' ' + base).strip(), s + '_' + part, part == 'blade', sockets)
+            item(id, TIER_NAMES[s][tier] if part == 'blade' and s in TIER_NAMES else (TIER_TITLE[tier] + ' ' + base).strip(), s + '_' + part, part == 'blade', sockets)
             lower = TIERS[tier - 1] + s + '_' + part if tier else None
-            iron = 'iron_sword' if part == 'blade' else 'iron_' + part
+            iron = ('iron_axe' if s == 'bjorn' else 'iron_sword') if part == 'blade' else 'iron_' + part
             if tier == 0 and s not in CLANS:
                 recipe(id, [mineral, iron, REAGENT[s]])
             # Adept to Eternal are smithing-table upgrades written by tools/ores.py (recipe/smithing/).

@@ -1,12 +1,24 @@
-# Field guide • Noctis 0.3.0
+# Field guide • Noctis 0.3.2
+
+## Choosing an oath
+
+Bind a pact, follow one of four aisles in the Hall of Oaths and use its altar to inspect the bloodline. Confirm to return. The stone beside the central crossing lets you leave undecided. Enter again through the Grimoire or `/noctis hall` until you swear. A vampire oath gives at least 30 seconds of sunlight protection. Find shade or put on a helmet.
+
+Open the survival inventory with **E**. The four buttons open your pact book, the Blood Web, the Art Library and the Quick Wheel. The last opens the hall before you swear. Hover for key names. **K**, **J**, **L** and **R** work in the world. Use numeric keypad **1–5** to cast your equipped slots directly or rebind them in Controls. Number keys **1–5** work in the wheel.
+
+A boss lair signals its awakening with a shrinking particle ring. All eligible party members must move more than 14 blocks from the marker to interrupt the three-second countdown. A spectator cannot start a fight.
+
+## Building with glass
+
+Find **Noctis • Architecture** in Creative. Surround dye with eight matching stained glass blocks to craft 16 panes. Red and purple use Vesper glass, light blue uses Frost glass and yellow uses Dawn glass. Build a flat rectangle with one design. Three wide and five high form a scene. A three-by-three square forms a rose. A single row or column makes a border. Use stone between panels to frame individual images. Keep connected groups at or below 256 pieces.
 
 ## First night
 
-Press J to open the Blood Web after binding a pact. Drag to pan, scroll to zoom, press F to see every branch or R to return to the origin. Blood Level and its passive points are separate from Grimoire renown. Press L to inspect arts and assign them to five slots. Swear an Oath to add a bloodline. Equipment progresses through Initiate, Adept, Ascendant, Exalted and Eternal.
+Press J to open the Blood Web after binding a pact. Drag to pan, scroll to zoom, press F to see every branch or R to return to the origin. Blood Level, earned from Blood XP, gives the points you spend in the web. Press L to inspect arts and assign them to five slots. Swear an Oath to add a bloodline. Equipment progresses through Initiate, Adept, Ascendant, Exalted and Eternal.
 
-Your first login grants a Grimoire of Pacts. Replace it with a book and black dye. Right-click it in the air or press K. Select a pact portrait to inspect its recipe. Craft the relic and use it. A character may hold one pact at a time. Sneak and use the Elixir of Oblivion to clear your pact, renown, skills, seal, victories and key attunement. Clan standing adjustments persist.
+Your first login grants a Grimoire of Pacts. Replace it with a book and black dye. Right-click it in the air or press K. Select a pact portrait to inspect its recipe. Craft the relic and use it. A character may hold one pact at a time. Sneak and use the Elixir of Oblivion to clear your pact, Blood XP and Blood Level, skills, seal, victories and key attunement. Clan standing adjustments persist.
 
-Your resource starts at 60. Stage II requires 20 renown and a Trial victory for 120 capacity. Stage III requires 50 and all three Sovereigns for 140. The corresponding forms have three visual stages. A mark overlays the normal player skin while the pact is active. The base skin file is never edited. F5 shows the full model. First-person hands use the normal renderer.
+Your resource starts at 60. Stage II requires Blood Level 8 and a Trial victory for 120 capacity. Stage III requires Blood Level 28 and all three Sovereigns for 140. The corresponding forms have three visual stages. A mark overlays the normal player skin while the pact is active. The base skin file is never edited. F5 shows the full model. First-person hands use the normal renderer.
 
 | Pact | Resource and survival | Form |
 |---|---|---|
@@ -18,7 +30,7 @@ An unprotected vampire in the bright Overworld ignites under open sky outside ra
 
 ## Skills and quick arts
 
-Each monster grants 1 renown. Every fifth point of renown awards 1 SP up to 16. Each tree has 12 passive nodes and 8 art nodes. Select a node, check its prerequisites and press Learn. Respec needs two clicks, clears the build and preserves renown. Its cooldown is 60 seconds. Wait until form cooldown ends first.
+Every kill earns Blood XP in proportion to the victim's health, and Blood XP raises your Blood Level up to 100. Each level gives 1 point for the Blood Web and every second level gives one more. Each tree has 12 passive nodes and 8 art nodes. Select a node, check its prerequisites and press Learn. Respec needs two clicks, clears the build and preserves your Blood Level. Its cooldown is 60 seconds. Wait until form cooldown ends first.
 
 Open R and click a slot or press its number. The first art is innate. Learn slots 2 and 3 independently. Slots 4 and 5 branch from 2 and 3 respectively. Four mastery nodes shorten their individual cooldowns. Area arts look for up to 16 monsters with line of sight and exclude friendly guards. They do not target other players.
 
@@ -41,7 +53,7 @@ The Crimson Grove, Ashen Moor, Moonlit Vale and Gilded Hollow occupy the surface
 - House Vesper controls the Scarlet Belfry, Vesper City and Blood Cathedral.
 - Frostfang holds Winter Lodge and Fang Hold.
 - The Dawn Order maintains Ember Bastion and Hunter Village.
-- At 5 renown use the Grimoire on the redstone block over crying obsidian in the chapel for the Crimson Seal, or the amethyst block over a lodestone in the circle for the Lunar Seal. Crimson heals 4 HP per transformed kill. Lunar reduces form cooldown to 26s. Only one seal is active.
+- At Blood Level 2 use the Grimoire on the redstone block over crying obsidian in the chapel for the Crimson Seal, or the amethyst block over a lodestone in the circle for the Lunar Seal. Crimson heals 4 HP per transformed kill. Lunar reduces form cooldown to 26s. Only one seal is active.
 
 Your starting standing is +40 with your own clan and −20 with rivals. Neutral standing is 0. At +25 nearby allied Hexweavers can heal and restore energy. Killing a guard changes that clan by −15 and the others by +4. Local marker entities spawn Vanguards, Ember Shots and Hexweavers around occupied settlements. Raids happen near players under dark conditions and have a 12,000-tick local cooldown. There is no global conquest simulation.
 
@@ -51,7 +63,7 @@ Use an iron-tier or better pickaxe. Bloodstone, Moonsteel and Sunstone correspon
 
 A monster kill has a 20% Blood Vial drop chance for bound characters. Vampires may drink one to recover 25 Blood. Supply a Blood Press with redstone power and use a vial on it to receive Ichor. Offer Ichor to a Pact Altar for +60 energy and regeneration. Carry a clan mineral in your offhand for a +15 standing ritual instead. These offerings share a 60s cooldown.
 
-At 20 renown, use an Eye of Ender on a Pact Altar in the Threshold with a clan mineral in the offhand. Clear three blocks above the altar. Peaceful mode disables encounters. Step outside the particle ring before the pulse. The attack cadence increases below 55% and 25% health.
+At Blood Level 28, use an Eye of Ender on a Pact Altar in the Threshold with a clan mineral in the offhand. Clear three blocks above the altar. Peaceful mode disables encounters. Step outside the particle ring before the pulse. The attack cadence increases below 55% and 25% health.
 
 | Mineral | Sovereign | Trophy |
 |---|---|---|
@@ -59,16 +71,16 @@ At 20 renown, use an Eye of Ender on a Pact Altar in the Threshold with a clan m
 | Moonsteel | Skoll, Winter King | Fang Crown |
 | Sunstone | Morrow, the Last Dawn | Dawn Sigil |
 
-Each first victory gives 10 renown to nearby bound players. All three together add 20 capacity. Each kill drops one physical trophy, so a complete ascendant set needs repeat victories.
+Each first victory gives 10 Blood XP to nearby bound players. All three together add 20 capacity. Each kill drops one physical trophy, so a complete ascendant set needs repeat victories.
 
 ## The road to Gehena
 
-1. Craft a Pilgrim Key from obsidian, gold ingot, ender pearl and amethyst shard. Use it in the Overworld with 5 renown.
+1. Craft a Pilgrim Key from obsidian, gold ingot, ender pearl and amethyst shard. Use it in the Overworld at Blood Level 2.
 2. In the Nether use the key with Vharn's Cinder Heart in the offhand.
 3. In the End repeat with Nyx's Void Eye. Attunement is stored on the player.
-4. Return to the Overworld. At 20 renown use the attuned key on a Profane Obsidian frame with a 2 by 3 opening. Wait six seconds and stand in the gate for three. Cross the gate in Gehena to return. The Journey page has a Road to Gehena switch.
+4. Return to the Overworld. At Blood Level 55 use the attuned key on a Profane Obsidian frame with a 2 by 3 opening. Wait six seconds and stand in the gate for three. Cross the gate in Gehena to return. The Journey page has a Road to Gehena switch.
 
-The vampire nations share House Vesper standings. Hunters earn Ichor for native guard kills and hunter raiders attack occupied posts. At 50 renown offer an Eye of Ender at a Pact Altar with the local gem. The three rulers use stronger variants of the Threshold encounters with court reinforcements.
+The vampire nations share House Vesper standings. Hunters earn Ichor for native guard kills and hunter raiders attack occupied posts. At Blood Level 70 offer an Eye of Ender at a Pact Altar with the local gem. The three rulers use stronger variants of the Threshold encounters with court reinforcements.
 
 | Territory | Nation | Gem | Ruler | Relic |
 |---|---|---|---|---|
@@ -76,7 +88,7 @@ The vampire nations share House Vesper standings. Hunters earn Ichor for native 
 | Ivory Wastes and Hollow Deeps | Pale Dynasty | Veil Silver | Vael of the Hollow | Hollow Eye |
 | Ember Fen | Cinder Pact | Cinder Opal | Sareth the Unburnt | Ashen Halo |
 
-Each first royal defeat grants 15 renown. Craft lesser charms from local gems, Ichor and gold. Rose Oath heals, Veil Charm grants night vision and Ember Pact grants fire resistance. The three royal relics provide defensive, tracking and offensive effects. Combine them with a Nether Star to craft the Eternal Crown. Activating a charm or relic costs 10 energy with a shared 20s cooldown.
+Each first royal defeat grants 15 Blood XP. Craft lesser charms from local gems, Ichor and gold. Rose Oath heals, Veil Charm grants night vision and Ember Pact grants fire resistance. The three royal relics provide defensive, tracking and offensive effects. Combine them with a Nether Star to craft the Eternal Crown. Activating a charm or relic costs 10 energy with a shared 20s cooldown.
 
 ## Commands
 

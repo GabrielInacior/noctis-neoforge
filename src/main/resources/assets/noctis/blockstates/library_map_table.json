@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/library_map_table"
+    },
+    "facing=east": {
+      "model": "noctis:block/library_map_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/library_map_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/library_map_table",
+      "y": 270
+    }
+  }
+}

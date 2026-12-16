@@ -63,6 +63,9 @@ FAC = dict(
     penitent=dict(name='Penitent Order', kind='h', garb='hood', skin='c89670', iris='3a2a1a', white='f0e8dc', hair='4a3020',
                   coat='d6c298', inner='e0a428', trim='e8b840', shirt='e8dcc0', trou='a08a64', boot='6a4a2a', metal='c89a3a',
                   gem='e0b040', mouth='7a4a34'),
+    bjorn=dict(name='Bjornheim Hold', kind='n', garb='norse', skin='d6a282', eye='ffa94a', white='f0e6d4', hair='6a3a20',
+               coat='2f6bb8', inner='4a3524', trim='d9b36a', shirt='d8ccb0', trou='4a3a2c', boot='3a2618', metal='d9b36a',
+               gem='ffa94a', mouth='7a3a30', fur='6a4a32', furd='4a3524'),
 )
 FACTIONS = list(FAC)
 # Who is a woman: a mix in every faction so the five people of a town never read as clones.
@@ -127,6 +130,7 @@ TOP = 12         # hips
 def build(fid, role, var=0):
     global VAR
     VAR = var
+    if fid == 'bjorn': return build_norse(role, var)
     seed = 7000 + 50 * FACTIONS.index(fid) + (ROLES.index(role) + 1 if role else 0)
     f = variant_look(FAC[fid], var, seed)
     kind, garb = f['kind'], f['garb']
@@ -774,6 +778,581 @@ def props(r, f, fid, role, fem, ax, aw, m, springs, capes):
             r.box('cane', metal, -ax, HY - 10, 0, 2, 2, 2, deco={'front': lambda F: F.px(0, 0, (M(f['gem'], 'glass'), .6))})
 
 
+# ================================================================ Bjornheim Hold: the Norse folk
+# Humans of the clan, nothing like Frostfang: broad and bearded (arms 4 wide, women 3), round bear ears,
+# amber eyes (emissive), woad-blue and oak, bronze fittings, cross-gartered shins, tunics and apron dresses.
+# Five trades x three looks (LOOK); look 0 is the original, looks 1 and 2 are other people of the same trade
+# with their own hair, beard, cloth colours and props.  Bone names the shared animate() knows are reused for
+# the props: flask = the horn / jug / tankard, book = the lyre / the scroll, hammer = the axe / hammer, staff,
+# purse, pot (a hanging pelt), scale and beard.
+
+NL = dict(
+    # ---- Trader: furs, a heavy pack, a coin pouch and a hand scale
+    merchant0=dict(fem=False, skin='dca888', hair='5a3a20', beard='6a3a1e', bstyle='full', tunic='a8742c', shirt='d8ccb0', pants='4a3a2c', wrap='b8a47a',
+                   fur='6a4a32', hold='scale', cap='bear'),
+    merchant1=dict(fem=True, skin='e4b496', hair='d8b878', braids=True, tunic='a8432e', dress2='5a6a8a', shirt='e8dcc0', pants='5a4a3a', wrap='d8c8a0',
+                   fur='e4dccc', hold='pelt', cap='fox'),
+    merchant2=dict(fem=False, old=True, skin='c8946e', hair='c8c8d0', beard='c8c8d0', bstyle='long', tunic='5a7a46', shirt='c4b496', pants='3a3228',
+                   wrap='8a7a5a', fur='3a2a22', hold='pouch', cap='otter'),
+    # ---- Axewright: apron, bronze forearm bands, soot, a bearded axe, a hammer or a hatchet
+    smith0=dict(fem=False, skin='d09a78', hair='3e2c1e', beard='3e2c1e', bstyle='braid', soot=True, shirt='c4b496', apron='5a3a26', pants='3a3028',
+                wrap='6a5a42', hold='axe'),
+    smith1=dict(fem=True, skin='dca888', hair='9a3a1a', braids=True, soot=True, shirt='d8d0b8', apron='3a2a22', pants='3a3028', wrap='6a5a42',
+                hold='hammer', dress2='3a2a22'),
+    smith2=dict(fem=False, old=True, skin='c8946e', hair='b8b4b8', beard='c0bcc0', bstyle='long', soot=True, shirt='b8a888', apron='2a4a7a', pants='3a3028',
+                wrap='6a5a42', hold='hatchet'),
+    # ---- Mead-brewer: a drinking horn, a keg, honey stains, a braided headband
+    alchemist0=dict(fem=True, skin='e0b090', hair='e0b050', braids=True, tunic='6a8a48', dress2='e0d4b0', shirt='e8dcc0', pants='5a4a3a', wrap='d8c8a0',
+                    hold='horn', keg='high'),
+    alchemist1=dict(fem=False, skin='d8a080', hair='b0502a', beard='b0502a', bstyle='full', tunic='b88a3a', apron='e0d4b0', shirt='c4b496', pants='4a3a2c',
+                    wrap='8a7a5a', hold='jug', keg='low'),
+    alchemist2=dict(fem=True, old=True, skin='d0a888', hair='d0d0d8', braids=True, tunic='5a7aa8', dress2='e8e0cc', shirt='e8dcc0', pants='4a4a4a',
+                    wrap='b8b0a0', hold='tankard', keg='sheaf'),
+    # ---- Skald: a blue cloak, a lyre or a rune staff, a rune-scribed scroll
+    scholar0=dict(fem=False, skin='dcaa8a', hair='d8c088', long=12, beard='d8c088', bstyle='stache', tunic='6a5238', shirt='d8ccb0', pants='4a3a2c',
+                  wrap='8a7a5a', cloak='2f5ea8', lining='d9b36a', hold='lyre'),
+    scholar1=dict(fem=True, skin='e4b496', hair='2a2230', long=12, tunic='4a3524', dress2='3a5a88', shirt='e8dcc0', pants='3a3228', wrap='6a5a42',
+                  cloak='3a78c8', lining='e8c070', hold='staff'),
+    scholar2=dict(fem=False, old=True, skin='c8a080', hair='c8c8d0', long=10, beard='d8d8e0', bstyle='long', tunic='4a5a6a', shirt='c8c4b8',
+                  pants='3a3a42', wrap='6a6a6a', cloak='24407a', lining='6a8ac0', hold='scroll', hat=True, raven=True),
+    # ---- Jarl: bear-pelt mantle, bronze helm band, heavy beard, golden torc, woad tunic, an axe at the hip
+    noble0=dict(fem=False, skin='d09a78', hair='3a2a1e', beard='3a2a1e', bstyle='long', tunic='2f6bb8', shirt='d8ccb0', pants='3a3028', wrap='6a5a42',
+                pelt='7a5232', hold='axe'),
+    noble1=dict(fem=False, skin='dca888', hair='b8662a', beard='b8662a', bstyle='long', tunic='24508a', shirt='c4b496', pants='2a2a30', wrap='5a4a3a',
+                pelt='2a2220', hold='hatchet'),
+    noble2=dict(fem=False, old=True, skin='c8946e', hair='e0e0e8', beard='e8e8ee', bstyle='long', tunic='3a5a8a', shirt='d8d0bc', pants='3a3a42',
+                wrap='6a6a6a', pelt='c8a878', hold='stick', torc2=True),
+    # ---- the faction's plain townsfolk rig (fallback): a karl with a shield on his back
+    folk=dict(fem=False, skin='d6a282', hair='8a5a30', beard='8a5a30', bstyle='full', tunic='2f6bb8', shirt='d8ccb0', pants='4a3a2c', wrap='b8a47a',
+              fur='6a4a32', hold='shield'),
+)
+
+
+def n_wrap(F):
+    pass
+
+
+def build_norse(role, var=0):
+    global VAR
+    VAR = var
+    L = dict(NL[f'{role}{var}' if role else 'folk'])
+    f = FAC['bjorn']
+    seed = 7000 + 50 * FACTIONS.index('bjorn') + (ROLES.index(role) + 1 if role else 0)
+    name = (f'npc_bjorn_{role}' if role else 'npc_bjorn') + (f'_{var}' if var else '')
+    r = FRig(name, seed + 977 * var)
+    fem, old = L['fem'], L.get('old', False)
+    aw = 3 if fem else 4
+    ax = 4 + aw / 2
+    hold = L['hold']
+    # ---- materials
+    skin = Mat('skin', L['skin'], 'skin', grain=.7)
+    hair = Mat('hair', L['hair'], 'hair', grain=.35)
+    beardm = Mat('beard', L['beard'], 'hair', grain=.5) if L.get('beard') else hair
+    tun = Mat('tunic', L.get('tunic', f['coat']), 'cloth', grain=.75)
+    dress2 = Mat('overdress', L['dress2'], 'cloth', grain=.7) if L.get('dress2') else tun
+    linen = Mat('linen', L['shirt'], 'cloth', grain=.6)
+    bronze = Mat('bronze', f['trim'], 'gold')
+    oak = Mat('oak', f['inner'], 'wood')
+    trou = Mat('trou', L['pants'], 'cloth', grain=.55)
+    boot = Mat('boot', '3a2618', 'leather', grain=.7)
+    wrapm = Mat('wrap', L['wrap'], 'cloth', grain=.7)
+    leather = Mat('leather', '5a3a24', 'leather', grain=.7)
+    belt_m = Mat('belt', '3a2216', 'leather')
+    fur = Mat('fur', L.get('fur', L.get('pelt', '6a4a32')), 'fur', shag=True, grain=.8)
+    furd = Mat('furd', '4a3524', 'fur', grain=.8)
+    iron = Mat('iron', '6a6e78', 'metal')
+    eye = lit(f['eye'])
+    smith = role == 'smith'
+    skirt_long = fem
+    # sleeves: smiths roll theirs up
+    torso_m = linen if smith else dress2 if (fem and L.get('dress2') and role in ('alchemist', 'scholar', 'smith')) else tun
+    torso_m = linen if smith else tun
+    sleeve_m = linen if smith else tun
+    fore_m = skin if smith else tun
+    # ---- legs: trousers, cross-gartered shins, boots
+    r.bone('base', (0, TOP, 0))
+    FM.legs2(r, 2, TOP, 6, trou, trou, w=4, d=4, foot=boot, parent='base')
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.box('shin' + k, boot, s * 2, 2, 0, 4, 4, 4)
+        r.box('shin' + k, wrapm, s * 2, 3, 0, 5, 4, 5,
+              deco={sd: (lambda F: [F.px(i, j, (wrapm, -1.3 if (i + j) % 3 == 0 else .35)) for i in range(F.w) for j in range(F.h)]) for sd in SIDES})
+        r.box('shin' + k, fur if role == 'merchant' else boot, s * 2, 6, 0, 5, 1, 5)
+    # ---- body
+    r.bone('body', (0, TOP, 0), 'base')
+    r.box('body', trou, 0, TOP - 1.5, 0, 8, 3, 4)
+    r.bone('chest', (0, TOP + 1, 0), 'body')
+
+    def tfront(F):
+        c = F.w // 2
+        if smith:
+            F.rect(c - 1, 0, 2, 2, (skin, 0)); F.px(c - 1, 2, (skin, -.8))
+            return
+        F.rect(c - 1, 0, 2, 2, (linen, .3)); F.px(c - 1, 2, (linen, -.5))
+        F.px(c - 2, 0, (bronze, .8)); F.px(c + 1, 0, (bronze, .6)); F.px(c - 2, 1, (tun, -1)); F.px(c + 1, 1, (tun, -1))
+        if fem and L.get('dress2'):
+            # an apron dress: straps with a pair of oval bronze brooches and a string of beads
+            for i in (1, 2, 5, 6):
+                for j in range(F.h): F.px(i, j, (dress2, -.3 if i in (1, 5) else .2))
+            for j in (3, 4): F.px(1, j, (bronze, 1.2 if j == 3 else -.2)); F.px(6, j, (bronze, 1.2 if j == 3 else -.2))
+            for i, col in zip(range(2, 6), ('e8a040', '3a78c8', 'e8a040', '3a78c8')): F.px(i, 4, (M(col, 'glass'), .2))
+        else:
+            F.rect(0, F.h - 2, F.w, 1, (bronze, -.1))
+            for i in range(0, F.w, 2): F.px(i, F.h - 2, (bronze, .9))
+            for j in range(2, 6): F.px(0, j, (tun, .5)); F.px(F.w - 1, j, (tun, -.5))
+        if role == 'noble':
+            for i in range(1, F.w - 1): F.px(i, 4, (bronze, .6 if i % 2 else -.6))
+            F.rect(1, 3, F.w - 2, 1, (tun, .7))
+        if hold == 'honey' or role == 'alchemist':
+            for (i, j) in ((1, 6), (2, 7), (5, 5), (6, 8)): F.px(i, j, (M('e0a428', 'glass'), -.3))
+
+    def tback(F):
+        c = F.w // 2
+        for j in range(F.h): F.px(c - 1 + (j > 6), j, (torso_m, -.9))
+    r.box('chest', torso_m, 0, TOP + 1, 0, 8, 10, 4, deco={'front': tfront, 'back': tback})
+    # belt
+    r.box('body', belt_m, 0, TOP, 0, 9, 1, 5, deco={'front': lambda F: (F.rect(F.w // 2 - 1, 0, 2, 1, (bronze, .9)), F.px(F.w // 2, 0, (bronze, -.6)))})
+    # ---- skirts: a short tunic hem for men, an apron dress for women
+    springs, capes, flaps = [], [], {}
+    if skirt_long:
+        for n, z in (('robeF', -2.5), ('robeB', 2.5)):
+            r.bone(n, (0, TOP + .5, z), 'body')
+
+            def hem(F, n=n):
+                F.rect(0, F.h - 1, F.w, 1, (bronze, -.2), keep=True)
+                for i in range(1, F.w, 2): F.px(i, F.h - 1, (bronze, .8))
+                if L.get('dress2') and n == 'robeF':
+                    F.rect(1, 0, F.w - 2, F.h - 1, (dress2, 0), keep=True)
+            r.box(n, tun if not L.get('dress2') else dress2, 0, 3, z, 8, TOP - 3.5, 1, deco={'front' if z < 0 else 'back': hem})
+            springs.append(n)
+        flaps = dict(robeF=-1, robeB=1)
+        for s, k in ((-1, 'R'), (1, 'L')):
+            n = 'robe' + k
+            r.bone(n, (s * 4.3, TOP + .5, 0), 'body')
+            r.box(n, tun, s * 4.3, 4, 0, 1, TOP - 4.5, 4, deco={sd: (lambda F: F.rect(0, F.h - 1, F.w, 1, (bronze, -.4), keep=True)) for sd in ('left', 'right')})
+            springs.append(n)
+    else:
+        for n, z in (('kiltF', -2.5), ('kiltB', 2.5)):
+            r.bone(n, (0, TOP + .5, z), 'body')
+            r.box(n, tun, 0, 6, z, 8, 6, 1, deco={'front' if z < 0 else 'back': lambda F: (F.rect(0, F.h - 1, F.w, 1, (bronze, -.2)),
+                                                                                           [F.px(i, F.h - 1, (bronze, .9)) for i in range(0, F.w, 2)],
+                                                                                           [F.px(i, F.h - 2, (tun, -.8)) for i in range(1, F.w, 2)])})
+            springs.append(n)
+        flaps = dict(kiltF=-1, kiltB=1)
+    # ---- head
+    r.bone('head', (0, HY, 0), 'chest')
+    n_head(r, L, role, f, dict(skin=skin, hair=hair, beardm=beardm, eye=eye, fur=fur, furd=furd, bronze=bronze, leather=leather, linen=linen,
+                               tun=tun, oak=oak, iron=iron), fem, old)
+    # ---- arms: tunic sleeves with a trimmed cuff, bare forearms and bronze bands for the smiths
+    FM.arms2(r, ax, HY, sleeve_m, fore_m, skin if not smith else Mat('glove', '3a2418', 'leather'), aw, 5, 5, d=aw, parent='chest', hand=2)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        if smith:
+            r.box('arm' + k, linen, s * ax, HY - 6, 0, aw + 1, 2, aw + 1, deco={sd: (lambda F: [F.px(i, 0, (linen, .7)) for i in range(F.w)]) for sd in SIDES})
+            r.box('fore' + k, bronze, s * ax, HY - 8, 0, aw + 1, 2, aw + 1)
+            r.box('fore' + k, bronze, s * ax, HY - 11, 0, aw + 1, 1, aw + 1)
+        else:
+            r.box('fore' + k, bronze, s * ax, HY - 11, 0, aw + 1, 1, aw + 1,
+                  deco={sd: (lambda F: [F.px(i, 0, (bronze, 1.1 if i % 2 else -.4)) for i in range(F.w)]) for sd in SIDES})
+    # ---- role props
+    n_props(r, L, role, f, fem, ax, aw, dict(skin=skin, hair=hair, beardm=beardm, fur=fur, furd=furd, bronze=bronze, leather=leather, linen=linen,
+                                             tun=tun, dress2=dress2, oak=oak, iron=iron, wrapm=wrapm), springs, capes)
+    fx = dict(f, axe_up=hold in ('axe', 'hatchet') and smith, stand=hold in ('staff', 'stick'), hold=hold, flask=84)
+    animate(r, fx, role, fem, ax, springs, capes, flaps)
+    return r
+
+
+# ---- the head: face, hair, beard, bear ears, the trade's headwear
+def n_head(r, L, role, f, m, fem, old):
+    skin, hair, beardm, fur, furd, bronze = m['skin'], m['hair'], m['beardm'], m['fur'], m['furd'], m['bronze']
+    sty = None if fem else L.get('bstyle')
+    key = dict(H=hair, h=(hair, .9), j=(hair, -1.2), s=skin, b=(skin, .7), d=(skin, -.9), D=(skin, -2.2), n=(skin, -1.4),
+               W=(M('f0e6d4', 'plain'), .2), e=m['eye'], m=(M('7a3a30', 'skin'), 0), l=(M('7a3a30', 'skin'), .9),
+               B=(beardm, -.3), Y=(beardm, .4), k=(hair, -.7), a=(M('4a4440', 'skin'), 0), c=(M('c88068', 'skin'), -.2))
+    if fem:
+        rows = ['HHHHHHHH', 'HhHHHHhH', 'HHssssHH', 'HsDssDsH', 'HWesseWH', 'HsssnssH', 'HsslmssH', 'HdssssdH']
+    else:
+        rows = ['HHHHHHHH', 'HhHHHHhH', 'HssssssH', 'skkssKKs'.replace('K', 'k'), 'sWesseWs', 'scdnndcs', 'sssmmsss', 'dssssssd']
+        if sty == 'stache': rows[6] = 'sBBmmBBs'
+        if sty in ('full', 'braid', 'long'):
+            rows[4] = 'BWesseWB'; rows[5] = 'BBdnndBB'; rows[6] = 'BBBmmBBB'; rows[7] = 'BBBBBBBB'
+            if sty == 'long': rows[5] = 'BBdnndBB'
+        if old: rows[2] = 'HssssssH'; rows[3] = 'skkssSkS'.replace('S', 'k')
+    if L.get('soot'):
+        rows[2] = rows[2][:5] + 'aa' + rows[2][7]
+        rows[5] = rows[5][:1] + 'a' + rows[5][2:]
+    if L.get('hat') and False: pass
+
+    def front(F): pix(F, rows, key)
+    long = fem or L.get('long')
+    side_rows = 8 if long else 4
+
+    def side(F, flip):
+        F.rect(0, 0, F.w, side_rows, (hair, 0))
+        if not long:
+            F.px(5 if not flip else 2, 4, (skin, -.8)); F.px(5 if not flip else 2, 5, (skin, -1.2))
+            if sty in ('full', 'braid', 'long'): F.rect(0 if not flip else 4, 4, 4, 4, (beardm, -.3))
+        else:
+            for j in range(F.h): F.px(j % 3, j, (hair, .7))
+
+    def back(F):
+        F.rect(0, 0, F.w, F.h if long else 6, (hair, 0))
+        for i in range(0, F.w, 2): F.px(i, 1, (hair, .8))
+        if not long: F.rect(0, 6, F.w, 2, (skin, -.4))
+
+    def top(F):
+        F.rect(0, 0, F.w, F.h, (hair, 0))
+        for j in range(F.h): F.px(F.w // 2 - (j % 2), j, (hair, -1))
+    r.box('head', skin, 0, HY, 0, 8, 8, 8, deco={'front': front, 'left': lambda F: side(F, False), 'right': lambda F: side(F, True), 'back': back, 'top': top})
+    top_y = HY + 8
+    # hair volume on top, the long fall at the back
+    r.box('head', hair, 0, top_y, .5, 8, 1, 7, deco={'top': lambda F: [F.px(i, j, (hair, .7)) for i in range(F.w) for j in range(F.h) if (i + 2 * j) % 5 == 0]})
+    if long:
+        n = L.get('long', 12)
+        r.bone('hairB', (0, HY + 6, 4.5), 'head')
+        r.box('hairB', hair, 0, HY + 6 - n, 4.5, 8, n, 1,
+              deco={'back': lambda F: [F.px(i, j, (hair, .8 if (i + j // 3) % 3 == 0 else -.6)) for i in range(F.w) for j in range(F.h) if (i * 3 + j) % 4 == 0],
+                    'front': lambda F: F.rect(0, 0, F.w, F.h, (hair, -1.6))})
+        for s in (-1, 1): r.box('head', hair, s * 4.5, HY + 1, 1.5, 1, 7, 5)
+    elif role == 'smith' and L['hold'] == 'axe' or role == 'merchant' and not fem:
+        r.box('head', hair, 0, HY + 3, 4.5, 8, 4, 1)           # hair to the nape
+    if L.get('braids'):
+        for s, k in ((-1, 'R'), (1, 'L')):
+            r.bone('braid' + k, (s * 3.5, HY + 2, -3.5), 'head')
+            r.box('braid' + k, hair, s * 3.5, HY - 5, -4.2, 1, 7, 1, deco={'front': lambda F: [F.px(0, j, (hair, .8 if j % 2 else -.8)) for j in range(F.h)]})
+            r.box('braid' + k, bronze, s * 3.5, HY - 6, -4.2, 1, 1, 1)
+    # beard
+    if sty in ('full', 'braid', 'long'):
+        r.bone('beard', (0, HY + 1, -4), 'head')
+        hgt = 3 if sty == 'full' else 4
+        r.box('beard', beardm, 0, HY + 1 - hgt, -4.5, 8, hgt, 2,
+              deco={'front': lambda F: ([F.px(F.w // 2 - 1 + (j % 2), j, (beardm, -1)) for j in range(1, F.h)], [F.px(i, 0, (beardm, .8)) for i in range(0, F.w, 2)])})
+        if sty == 'long':
+            r.box('beard', beardm, 0, HY + 1 - hgt - 4, -4.5, 6, 4, 2, deco={'front': lambda F: [F.px(F.w // 2 - 1 + (j % 2), j, (beardm, -1)) for j in range(F.h)]})
+            r.box('beard', beardm, 0, HY + 1 - hgt - 6, -4.5, 4, 2, 1)
+            r.box('beard', bronze, 0, HY + 1 - hgt - 3.5, -5.6, 6, 1, 1)
+        if sty == 'braid':
+            for s in (-1, 1):
+                r.box('beard', beardm, s * 2, HY + 1 - hgt - 4, -4.8, 2, 4, 1, deco={'front': lambda F: [F.px(i, j, (beardm, .8 if (j + i) % 2 else -.8)) for i in range(F.w) for j in range(F.h)]})
+                r.box('beard', bronze, s * 2, HY + 1 - hgt - 5, -4.8, 2, 1, 1)
+    elif sty == 'stache':
+        r.bone('beard', (0, HY + 1, -4), 'head')
+        for s in (-1, 1): r.box('beard', beardm, s * 2.5, HY - 1, -4.5, 1, 3, 1)
+    # bear ears
+    cap = L.get('cap')
+    ey = top_y + (1 if cap else 0) + (1 if role == 'noble' else 0)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        n = 'ear' + k
+        r.bone(n, (s * 3.2, ey, .5), 'head')
+        r.box(n, furd, s * 3.2, ey, .5, 3, 2, 2, deco={'front': lambda F: (F.px(1, 0, (M('c89a7a', 'skin'), 0)), F.px(1, 1, (M('b88868', 'skin'), -.6)))})
+    # headwear
+    if cap:
+        cm = {'bear': fur, 'fox': Mat('cap', 'e4dccc', 'fur', shag=True, grain=.8), 'otter': Mat('cap', '3a2a22', 'fur', shag=True, grain=.7)}[cap]
+        r.box('head', cm, 0, HY + 6, 0, 10, 3, 10, deco={sd: (lambda F: [F.px(i, F.h - 1, (furd, -.3)) for i in range(F.w)]) for sd in SIDES})
+        r.box('head', cm, 0, HY + 9, 0, 7, 1, 7)
+    if role == 'alchemist':
+        # a braided headband in bronze, hearth and linen
+        cols = [(bronze, .3), (Mat('h', 'c8601a', 'cloth'), 0), (m['linen'], .2), (Mat('h', '2f6bb8', 'cloth'), 0)]
+        r.box('head', m['linen'], 0, HY + 5, 0, 9, 1, 9, deco={sd: (lambda F: [F.px(i, 0, cols[i % 4]) for i in range(F.w)]) for sd in SIDES})
+    if role == 'smith':
+        band = Mat('band', '3a2418', 'leather')
+        r.box('head', band, 0, HY + 5, 0, 9, 1, 9, deco={'back': lambda F: F.px(F.w // 2, 0, (band, -1))})
+        if L['hold'] == 'axe':
+            r.bone('knot', (0, HY + 6, 4.5), 'head')
+            r.box('knot', hair, 0, HY + 3, 5, 3, 4, 2)
+    if role == 'scholar':
+        # a thin leather band with a bone rune bead; the old skald wears a broad brimmed hat
+        if L.get('hat'):
+            hat = Mat('hat', '24407a', 'cloth', grain=.7)
+            r.box('head', hat, 0, HY + 7, 0, 14, 1, 14, deco={'top': lambda F: [F.px(i, j, (hat, -.8)) for i in range(3, F.w - 3) for j in range(3, F.h - 3)]})
+            r.box('head', hat, 0, HY + 8, 0, 9, 3, 9, deco={sd: (lambda F: F.rect(0, F.h - 1, F.w, 1, (bronze, .1))) for sd in SIDES})
+            r.box('head', hat, 0, HY + 11, 0, 7, 1, 7)
+        else:
+            r.box('head', Mat('band', '4a3524', 'leather'), 0, HY + 5, 0, 9, 1, 9,
+                  deco={'front': lambda F: (F.px(F.w // 2, 0, (M('e8e0cc', 'bone'), .8)), F.px(F.w // 2 - 3, 0, (bronze, .8)), F.px(F.w // 2 + 3, 0, (bronze, .8)))})
+    if role == 'noble':
+        # the plain bronze helm band with a rivet at the brow
+        r.box('head', bronze, 0, HY + 5, 0, 9, 2, 9,
+              deco={sd: (lambda F: [F.px(i, 1, (bronze, -.7)) for i in range(F.w)]) for sd in SIDES} | {'front': lambda F: ([F.px(i, 1, (bronze, -.7)) for i in range(F.w)],
+                                                                                                                           [F.px(i, 0, (bronze, 1.1)) for i in (1, F.w // 2 - 1, F.w // 2, F.w - 2)])})
+    if role is None:
+        pass
+
+
+# ---- props
+def n_props(r, L, role, f, fem, ax, aw, m, springs, capes):
+    bronze, leather, fur, furd, linen, tun, oak, iron, skin = (m[k] for k in ('bronze', 'leather', 'fur', 'furd', 'linen', 'tun', 'oak', 'iron', 'skin'))
+    hold = L['hold']
+    hair, beardm = m['hair'], m['beardm']
+    wood = Mat('haft', '7a5432', 'wood')
+    if role == 'merchant':
+        # a wooden pack frame with a lid of canvas, a roll of furs on top and a pelt hanging at the side
+        pack = Mat('pack', '6a4a2e', 'leather')
+        canvas = Mat('canvas', 'b8a47a', 'cloth')
+        r.box('chest', pack, 0, TOP + 1, 4, 8, 12, 4, deco={'back': lambda F: (F.rect(1, 1, F.w - 2, 3, (canvas, 0)), F.rect(1, 4, F.w - 2, 1, (pack, -1)),
+                                                                             F.px(F.w // 2, 2, (bronze, 1)), F.rect(1, F.h - 3, F.w - 2, 2, (pack, .5)))})
+        for s in (-1, 1): r.box('chest', oak, s * 4.5, TOP + 1, 4, 1, 13, 1)
+        roll = Mat('roll', f['fur'] if 'fur' in f else '8a7a5a', 'fur', shag=True)
+        r.box('chest', fur, 0, TOP + 13, 4, 12, 3, 3, deco={sd: (lambda F: [F.px(i, j, (fur, .8 if (i // 2) % 2 else -.5)) for i in range(F.w) for j in range(F.h)]) for sd in ('front', 'back')})
+        r.box('chest', Mat('rope', 'b8985a', 'cloth'), 3.5, TOP + 13, 4, 1, 3, 4)
+        r.bone('pot', (4.5, TOP + 9, 4), 'chest')
+        r.box('pot', furd, 4.5, TOP + 3, 4, 2, 6, 3, deco={'right': lambda F: F.rect(0, 0, F.w, 1, (furd, 1))})
+        r.bone('purse', (-3, TOP, -2.6), 'body')
+        pouch = Mat('pouch', '7a4a2a', 'leather')
+        r.box('purse', pouch, -3, TOP - 3, -2.9, 2, 3, 2, deco={'front': lambda F: (F.rect(0, 0, F.w, 1, (bronze, .6)), F.px(1, 2, (pouch, -1)))})
+        r.box('purse', Mat('coin', 'f0c040', 'gold'), -2.5, TOP - 1, -3.6, 1, 1, 1)
+        springs += ['purse', 'pot']
+        # a fur collar over the shoulders
+        r.box('chest', fur, 0, HY - 3, .3, 2 * ax + aw - 1, 4, 6)
+        r.box('chest', Mat('toggle', 'efe8d4', 'bone', ring=2), 0, HY - 3, -3, 1, 2, 1)
+        # what the right hand holds
+        if hold == 'scale':
+            r.bone('scale', (-ax, HY - 11.5, 0), 'handR')
+            r.box('scale', iron, -ax, 11, 0, 1, 2, 1)
+            r.box('scale', bronze, -ax, 10, 0, 9, 1, 1)
+            for s in (-1, 1):
+                r.box('scale', Mat('chain', '8a8e98', 'chain'), -ax + s * 4, 6, 0, 1, 4, 1)
+                r.box('scale', bronze, -ax + s * 4, 5, 0, 4, 1, 4, deco={'top': lambda F: F.px(1, 1, (M('f0c040', 'gold'), 1))})
+            springs.append('scale')
+        elif hold == 'pelt':
+            r.bone('scale', (-ax, HY - 11.5, 0), 'handR')
+            hp = Mat('holdpelt', '8a7a6a', 'fur', shag=True, grain=.8)
+            r.box('scale', hp, -ax, 4, 0, 4, 9, 2, deco={'front': lambda F: [F.px(i, F.h - 1, None) for i in range(0, F.w, 2)] + [F.rect(1, 2, 2, 1, (M('4a3e34', 'fur'), 0))]})
+            springs.append('scale')
+        elif hold == 'pouch':
+            r.bone('scale', (-ax, HY - 11.5, 0), 'handR')
+            r.box('scale', pouch, -ax, 6, 0, 4, 5, 3, deco={'front': lambda F: (F.rect(0, 0, F.w, 1, (bronze, .6)), F.px(1, 2, (M('f0c040', 'gold'), 1)))})
+            r.box('scale', Mat('cord', 'b8985a', 'cloth'), -ax, 11, 0, 1, 2, 1)
+            springs.append('scale')
+    if role == 'smith':
+        apron = Mat('apron', L['apron'], 'leather', stain='2a1a10', grain=.7)
+        r.box('chest', apron, 0, TOP + 1, -2.5, 7, 8, 1, deco={'front': lambda F: (F.rect(1, 3, 3, 2, (apron, -1)), F.rect(1, 3, 3, 1, (apron, .6)),
+                                                                                  F.px(0, 0, (bronze, 1)), F.px(F.w - 1, 0, (bronze, 1)))})
+        for s in (-1, 1): r.box('chest', apron, s * 2.5, TOP + 9, -2.3, 1, 2, 1)
+        r.bone('apron', (0, TOP + .5, -2.6), 'body')
+        r.box('apron', apron, 0, 2, -2.6, 7, TOP - 1.5, 1, deco={'front': lambda F: (F.rect(0, F.h - 1, F.w, 1, (apron, -1.2)), F.px(2, 3, (M('2a1a10'), 0)),
+                                                                                    F.px(4, 6, (M('d8a040', 'gold'), 0)), F.px(5, 2, (M('2a1a10'), 0)))})
+        springs.append('apron')
+        # broad shoulder straps and a tool at the belt
+        if hold == 'hammer':
+            r.bone('tongs', (3, TOP, -2.8), 'body')
+            r.box('tongs', iron, 3.5, TOP - 6, -2.9, 1, 7, 1)
+            r.box('tongs', iron, 4.5, TOP - 6, -2.9, 1, 7, 1)
+            springs.append('tongs')
+        if hold == 'hatchet':
+            r.box('body', Mat('stone', '8a8e98', 'stone'), 4.7, TOP - 4, -1, 1, 4, 2)
+        # the weapon in the right hand: carried upright, head above the hand
+        r.bone('hammer', (-ax, HY - 11.5, 0), 'handR')
+        n_weapon(r, 'hammer', hold, -ax, wood, iron, bronze)
+        # a spark of the forge on the head of the tool
+        springs.append('hammer') if False else None
+    if role == 'alchemist':
+        liquid = M('e0a428', 'glass')
+        # the horn (or jug or tankard) held out in the right hand, honey dripping from the keg
+        r.bone('flask', (-ax, HY - 11, 0), 'handR')
+        horn = Mat('horn', 'c8b080', 'bone', ring=2)
+        foam = Mat('foam', 'f4ecd0', 'cloth')
+        if hold == 'horn':
+            r.box('flask', bronze, -ax, 9, 1.8, 1, 2, 1)
+            r.box('flask', horn, -ax, 10.5, 1.5, 2, 3, 2)
+            r.box('flask', horn, -ax, 13.5, .8, 3, 3, 3, deco={sd: (lambda F: F.px(0, 0, (horn, 1.2))) for sd in SIDES})
+            r.box('flask', horn, -ax, 16.5, -.2, 4, 3, 4, deco={sd: (lambda F: F.px(0, 0, (horn, 1.2))) for sd in SIDES})
+            r.box('flask', bronze, -ax, 18.5, -.2, 5, 1, 5)
+            r.box('flask', M('e0a428', 'glass'), -ax, 19, -.2, 3, 1, 3)
+        elif hold == 'jug':
+            clay = Mat('clay', 'a8643a', 'stone')
+            r.box('flask', clay, -ax, 10, 0, 4, 4, 4, deco={'front': lambda F: F.rect(0, 1, F.w, 1, (M('d9b36a', 'plain'), -.4))})
+            r.box('flask', clay, -ax, 14, 0, 2, 2, 2)
+            r.box('flask', Mat('cork', '8a6a4a', 'wood'), -ax, 16, 0, 1, 1, 1)
+            r.box('flask', Mat('hand', '3a2418', 'leather'), -ax + 2.5, 11, 0, 1, 3, 1)
+        else:
+            r.box('flask', oak, -ax, 10, 0, 4, 5, 4, deco={sd: (lambda F: (F.rect(0, 1, F.w, 1, (iron, 0)), F.rect(0, F.h - 2, F.w, 1, (iron, 0)))) for sd in SIDES})
+            r.box('flask', foam, -ax, 15, 0, 4, 1, 4)
+            r.box('flask', oak, -ax + 3, 11, 0, 1, 3, 1)
+        # the keg
+        keg = Mat('keg', '7a5432', 'wood')
+        hoop = Mat('hoop', '5a5e68', 'metal')
+
+        def kegback(F):
+            for i in (1, F.w - 2):
+                for j in range(F.h): F.px(i, j, (hoop, .3 if j % 2 else -.4))
+            F.px(F.w // 2, F.h // 2, (bronze, 1.1)); F.px(F.w // 2, F.h // 2 + 1, (M('e0a428', 'glass'), 0)); F.px(F.w // 2, F.h // 2 + 2, (M('e0a428', 'glass'), -.5))
+
+        def kegend(F):
+            F.rect(0, 0, F.w, 1, (hoop, 0)); F.rect(0, F.h - 1, F.w, 1, (hoop, -.4))
+            F.rect(0, 0, 1, F.h, (hoop, 0)); F.rect(F.w - 1, 0, 1, F.h, (hoop, -.4))
+        if L['keg'] == 'high':
+            r.box('chest', keg, 0, TOP + 3, 4.5, 9, 7, 5, deco={'back': kegback, 'left': kegend, 'right': kegend})
+            r.box('chest', leather, 0, TOP + 8, 4.5, 9, 1, 5) if False else None
+        elif L['keg'] == 'low':
+            r.box('chest', keg, 0, TOP - 1, 4.5, 9, 6, 5, deco={'back': kegback, 'left': kegend, 'right': kegend})
+            r.box('chest', Mat('rope', 'b8985a', 'cloth'), 0, TOP + 5, 4.2, 3, 3, 3)
+        else:
+            sheaf = Mat('straw', 'd8b860', 'hair', grain=.5)
+            r.box('chest', sheaf, 0, TOP + 2, 4.5, 7, 10, 3, deco={'back': lambda F: [F.px(i, j, (sheaf, .8 if (i + j) % 3 == 0 else -.5)) for i in range(F.w) for j in range(F.h)]})
+            r.box('chest', Mat('tie', '6a4a2e', 'leather'), 0, TOP + 6, 4.5, 8, 1, 4)
+            r.box('chest', sheaf, 0, TOP + 12, 4.5, 5, 3, 3)
+        for s in (-1, 1): r.box('chest', leather, s * 2.5, TOP + 1, -2.2, 1, 9, 1)
+        # a stained apron over the dress or tunic for the men
+        if L.get('apron'):
+            ap = Mat('apron', L['apron'], 'cloth', stain='c8901a')
+            r.box('chest', ap, 0, TOP + 1, -2.5, 6, 6, 1, deco={'front': lambda F: ([F.px(i, 4, (M('e0a428', 'glass'), -.4)) for i in (1, 3)], F.px(2, 5, (M('e0a428', 'glass'), -.8)))})
+    if role == 'scholar':
+        cloak = Mat('cloak', L['cloak'], 'cloth', grain=.75)
+        lin = (M(L['lining'], 'cloth'), -.2)
+        rune = lit('4fa0ff')
+        for s, k in ((-1, 'R'), (1, 'L')):
+            n = 'cape' + k
+            r.bone(n, (s * 2.5, HY - .5, 2.4), 'chest')
+
+            def back(F, s=s):
+                F.rect(0, 0, F.w, 1, (cloak, .9))
+                for j in range(F.h): F.px(0 if s > 0 else F.w - 1, j, (cloak, -1))
+                # rune-scribed hem, lit
+                g = ('#.#', '###', '.#.', '.#.') if s < 0 else ('.#.', '###', '.#.', '.#.')
+                for gj, row in enumerate(g):
+                    for gi, ch in enumerate(row):
+                        if ch == '#': F.px(1 + gi, F.h - 6 + gj, rune)
+            r.box(n, cloak, s * 2.75, 2, 2.6, 5, HY - 2.5, 1, deco={'front': lambda F: F.rect(0, 0, F.w, F.h, lin, keep=True), 'back': back})
+            capes.append(n)
+        springs += capes
+        # shoulder mantle and a bronze brooch pinning it
+        r.box('chest', cloak, 0, HY - 2, .4, 2 * ax + aw - 1, 3, 6, deco={sd: (lambda F: F.rect(0, F.h - 1, F.w, 1, (cloak, -1))) for sd in SIDES})
+        r.box('chest', bronze, -3, HY - 3, -3.1, 2, 2, 1, deco={'front': lambda F: (F.px(0, 0, (bronze, 1.4)), F.px(1, 1, (bronze, -1)), F.px(1, 0, (M('ffa94a', 'glass'), .6)))})
+        runes = Mat('woodr', '5a3a22', 'wood')
+        glyph = lambda F, x0: [F.px(x0 + dx, dy, rune) for dx, dy in ((1, 0), (1, 1), (1, 2), (0, 1), (2, 1), (0, 0), (2, 2))]
+        if hold == 'lyre':
+            r.bone('book', (0, TOP + 5, -2.5), 'chest')
+            oak = Mat('lyre', 'b08850', 'wood')
+            r.box('book', oak, -3.5, TOP + 1, -8, 1, 8, 1)
+            r.box('book', oak, 3.5, TOP + 1, -8, 1, 8, 1)
+            r.box('book', oak, 0, TOP + 9, -8, 8, 1, 1, deco={'front': lambda F: [F.px(i, 0, (bronze, 1 if i in (0, F.w - 1) else .2)) for i in range(F.w)]})
+            r.box('book', oak, 0, TOP + 1, -8, 6, 3, 2, deco={'front': lambda F: (F.px(F.w // 2, 1, (M('1a1a20'), 0)), F.px(F.w // 2 - 1, 0, rune), F.px(F.w // 2 + 1, 0, rune))})
+            for x in (-2, 0, 2): r.box('book', Mat('string', 'f0e4b0', 'plain'), x, TOP + 4, -8.2, 1, 5, 1)
+        elif hold == 'scroll':
+            r.bone('book', (0, TOP + 5, -2.5), 'chest')
+            pap = Mat('paper', 'efe6cc', 'plain')
+            r.box('book', pap, 0, TOP + 4, -6, 8, 1, 5, deco={'top': lambda F: [F.px(1 + i * 2, 1 + (i % 3), rune) for i in range(3)] + [F.px(i, j, (M('6a5a4a'), 0)) for i in range(1, F.w - 1) for j in (0, 2, 4) if (i + j) % 3]})
+            for s in (-1, 1): r.box('book', oak, s * 4.5, TOP + 3, -6, 1, 3, 1)
+            r.box('book', oak, 0, TOP + 3, -8.5, 8, 1, 1)
+        else:
+            # a rune staff in the right hand: a carved oak shaft, a knot of bronze and a lit rune
+            r.bone('staff', (-ax, HY - 11.5, 0), 'handR')
+            r.box('staff', oak, -ax, 1, 0, 1, 24, 1)
+            r.box('staff', bronze, -ax, 24, 0, 3, 1, 1)
+            r.box('staff', bronze, -ax, 25, 0, 1, 2, 1)
+            r.box('staff', Mat('stone', '6a6e78', 'stone'), -ax, 27, 0, 3, 3, 1, deco={'front': lambda F: ([F.px(1, 0, rune), F.px(1, 1, rune), F.px(1, 2, rune), F.px(0, 1, rune), F.px(2, 1, rune)])})
+            for y in (6, 12): r.box('staff', bronze, -ax, y, 0, 2, 1, 2)
+            # a scroll in the left hand
+            r.bone('scrollL', (ax, HY - 11.5, 0), 'handL')
+            pap = Mat('paper', 'efe6cc', 'plain')
+            r.box('scrollL', pap, ax, 8, -1, 2, 5, 2, deco={'front': lambda F: [F.px(0, j, (M('6a5a4a'), 0)) for j in (1, 3)] + [F.px(1, 2, rune)]})
+            r.box('scrollL', Mat('wax', 'a82a1a', 'plain'), ax, 11, -2.2, 1, 1, 1)
+        if L.get('raven'):
+            r.bone('raven', (-ax, HY, 0), 'chest')
+            blk = Mat('raven', '1a1a26', 'fur', grain=.5)
+            r.box('raven', blk, -ax - .5, HY - .5, 0, 3, 3, 4, deco={'right': lambda F: F.px(0, 0, (blk, 1)), 'left': lambda F: F.px(F.w - 1, 0, (blk, 1))})
+            r.box('raven', blk, -ax - .5, HY + 2, -1.5, 2, 2, 2, deco={'front': lambda F: (F.px(0, 0, (M('ffa94a', 'plain'), 0)), F.px(1, 0, (M('ffa94a', 'plain'), 0)))})
+            r.box('raven', Mat('beak', 'c8a040', 'bone'), -ax - .5, HY + 1.5, -3, 1, 1, 1)
+            springs.append('raven')
+        # a scroll case with a rune scroll at the hip
+        if hold != 'scroll' and hold != 'staff':
+            r.box('body', Mat('case', '6a4a2a', 'leather'), 4.6, TOP - 6, 1, 1, 6, 2, deco={'right': lambda F: (F.rect(0, 0, F.w, 1, (bronze, .8)), F.rect(0, F.h - 1, F.w, 1, (bronze, .3)))})
+    if role == 'noble':
+        # the bear pelt: a heavy mantle over both shoulders, the bear's head on the right shoulder, the hide falling behind
+        pelt = Mat('pelt', L['pelt'], 'fur', shag=True, grain=.8)
+        peltd = Mat('peltd', BS.shade(L['pelt'], -1), 'fur', grain=.8)
+        r.box('chest', pelt, 0, HY - 4, .3, 2 * ax + aw + 2, 5, 7)
+        for s, k in ((-1, 'R'), (1, 'L')):
+            n = 'cape' + k
+            r.bone(n, (s * 2.5, HY - .5, 2.8), 'chest')
+            r.box(n, pelt, s * 2.75, 6, 3.2, 5, HY - 7, 2, deco={'back': lambda F: [F.px(i, F.h - 1, None) for i in range(0, F.w, 2)]})
+            capes.append(n)
+        springs += capes
+        r.box('chest', pelt, -ax - 1, HY + 1, .8, aw + 2, 3, 5)
+        r.box('chest', pelt, -ax - 1, HY + 1, -3, 4, 3, 3, deco={'front': lambda F: (F.px(0, 1, (M('1a1a20'), 0)), F.px(3, 1, (M('1a1a20'), 0)), F.px(1, 2, (M('1a1a20'), 0)))})
+        r.box('chest', Mat('snout', 'b89878', 'fur') if L['pelt'] != 'c8a878' else Mat('snout', 'e8d8b8', 'fur'), -ax - 1, HY + .5, -5.3, 2, 2, 2, deco={'front': lambda F: F.px(0, 0, (M('1a1a20'), 0))})
+        for s in (-1, 1): r.box('chest', peltd, -ax - 1 + s * 1.5, HY + 4, -2, 1, 1, 1)
+        # the golden torc
+        gold = Mat('torc', 'f0c040', 'gold')
+        r.box('chest', gold, 0, HY - 1, -2.4, 6, 1, 1, deco={'front': lambda F: (F.px(0, 0, (gold, 1.5)), F.px(F.w - 1, 0, (gold, 1.5)))})
+        for s in (-1, 1): r.box('chest', gold, s * 3.5, HY - 1, -1, 1, 1, 3)
+        if L.get('torc2'):
+            r.box('chest', gold, 0, HY - 3, -2.6, 2, 2, 1, deco={'front': lambda F: (F.px(0, 0, (M('ffa94a', 'glass'), .8)), F.px(1, 1, (M('ffa94a', 'glass'), -.6)))})
+        # a broad belt with a bronze buckle (heavier than the others)
+        r.box('body', bronze, 0, TOP, -2.6, 3, 1, 1, deco={'front': lambda F: F.px(1, 0, (bronze, -1))})
+        # the axe at the hip, or the staff in the hand
+        if hold == 'stick':
+            r.bone('staff', (-ax, HY - 11.5, 0), 'handR')
+            r.box('staff', oak, -ax, 1, 0, 1, 20, 1)
+            r.box('staff', bronze, -ax, 21, 0, 3, 1, 3)
+            r.box('staff', bronze, -ax, 22, 0, 1, 2, 1)
+            r.box('staff', Mat('claw', 'efe8d4', 'bone', ring=2), -ax, 24, 0, 1, 2, 1)
+        r.bone('axehip', (4.6, TOP + .5, 0), 'body')
+        n_weapon(r, 'axehip', hold if hold != 'stick' else 'hatchet', 4.8, wood, iron, bronze, hip=True)
+        springs.append('axehip')
+        if hold == 'hatchet':
+            horn = Mat('horn', 'c8b080', 'bone', ring=2)
+            r.bone('hornhip', (-4.6, TOP + .5, 0), 'body')
+            r.box('hornhip', horn, -4.8, 6, 1.5, 2, 5, 2)
+            r.box('hornhip', bronze, -4.8, 11, 1.5, 3, 1, 3)
+            r.box('hornhip', bronze, -4.8, 5, 1.5, 1, 1, 1)
+            springs.append('hornhip')
+    if role is None:
+        # the plain karl: a round shield on his back, a horn at the belt
+        shield = Mat('shield', f['coat'], 'wood')
+        rim = Mat('rim', f['trim'], 'gold')
+
+        def sface(F):
+            F.rect(0, 0, F.w, F.h, (shield, 0))
+            for i in range(F.w):
+                F.px(i, 0, (rim, .3)); F.px(i, F.h - 1, (rim, -.6))
+            for j in range(F.h):
+                F.px(0, j, (rim, .3)); F.px(F.w - 1, j, (rim, -.6))
+            c = F.w // 2
+            for dx, dy in ((0, 0), (-1, 0), (0, -1), (-1, -1)): F.px(c + dx, c + dy, (M('d9b36a', 'gold'), 1 if dx + dy == -2 else .2))
+            for j in range(1, F.h - 1): F.px(c, j, (shield, .8)) if j not in (c - 1, c) else None
+        r.box('chest', shield, 0, TOP + 1, 3.2, 9, 9, 1, deco={'back': sface})
+        r.box('chest', oak, 0, TOP + 9.5, 2.3, 8, 1, 1)
+        horn = Mat('horn', 'c8b080', 'bone', ring=2)
+        r.bone('hornhip', (-4.6, TOP + .5, 0), 'body')
+        r.box('hornhip', horn, -4.8, 6, 1.5, 2, 5, 2)
+        r.box('hornhip', bronze, -4.8, 11, 1.5, 3, 1, 3)
+        springs.append('hornhip')
+
+
+def n_weapon(r, bone, hold, x, wood, iron, bronze, hip=False):
+    """Axe, hammer, hatchet on a bone whose pivot is the hand (hip: the belt); x is the haft's x."""
+    steel = Mat('steel', '9aa0aa', 'metal')
+    edge = Mat('edge', 'd8dce4', 'metal')
+    if hold == 'axe':
+        # a bearded axe: the haft, the eye block, a wide blade whose beard hangs low
+        if hip:
+            r.box(bone, wood, x, 3, 0, 1, 10, 1)
+            r.box(bone, iron, x, 11, 0, 2, 3, 2)
+            r.box(bone, steel, x + 2.5, 8, 0, 4, 6, 1, deco={'right': lambda F: F.rect(0, 0, F.w, F.h, (steel, 0))})
+            r.box(bone, edge, x + 4.5, 7, 0, 1, 7, 1)
+            return
+        r.box(bone, wood, x, 4, 0, 1, 18, 1)
+        r.box(bone, Mat('cap', '4a3a28', 'leather'), x, 4, 0, 1, 2, 1)
+        r.box(bone, iron, x, 18, 0, 2, 4, 2)
+        r.box(bone, steel, x - 3, 17, 0, 4, 6, 1,
+              deco={'front': lambda F: (F.rect(0, 0, F.w, 1, (steel, .8)), [F.px(1 + i, 2 + i % 2, (bronze, .7)) for i in range(2)])})
+        r.box(bone, edge, x - 5.5, 16, 0, 1, 8, 1)
+    elif hold == 'hammer':
+        r.box(bone, wood, x, 4, 0, 1, 16, 1)
+        r.box(bone, iron, x, 19, 0, 5, 3, 2, deco={'front': lambda F: (F.rect(0, 0, F.w, 1, (iron, 1.2)), F.px(0, 1, (iron, 1.4)))})
+        r.box(bone, iron, x, 4, 0, 1, 1, 1)
+    elif hold == 'hatchet':
+        if hip:
+            r.box(bone, wood, x, 4, 0, 1, 8, 1)
+            r.box(bone, steel, x + 1.5, 9, 0, 3, 3, 1)
+            r.box(bone, edge, x + 3.5, 8, 0, 1, 5, 1)
+            return
+        r.box(bone, wood, x, 4, 0, 1, 14, 1)
+        r.box(bone, iron, x, 16, 0, 2, 3, 2)
+        r.box(bone, steel, x - 2.5, 15, 0, 4, 5, 1)
+        r.box(bone, edge, x - 4.5, 14, 0, 1, 7, 1)
+
+
 # ================================================================ animation
 
 def animate(r, f, role, fem, ax, springs, capes, flaps):
@@ -788,7 +1367,7 @@ def animate(r, f, role, fem, ax, springs, capes, flaps):
     if role == 'smith':
         pose = merge({'armR': (-6, 0, -4), 'foreR': (-14, 0, 0), 'armL': (4, 0, 6), 'foreL': (-12, 0, 0), 'chest': (3, 0, 0)}, {'hammer': (14, 0, 0)})
     if role == 'alchemist':
-        pose = {'armR': (-26, 0, -6), 'foreR': (-62, 0, 0), 'flask': (84, 0, 0), 'armL': (0, 0, 6), 'foreL': (-30, 0, 10), 'head': (10, -12, 0)}
+        pose = {'armR': (-26, 0, -6), 'foreR': (-62, 0, 0), 'flask': (f.get('flask', 84), 0, 0), 'armL': (0, 0, 6), 'foreL': (-30, 0, 10), 'head': (10, -12, 0)}
     if role == 'scholar':
         pose = merge(sides('arm', (-10, 0, 4)), sides('fore', (-72, 0, 0)), {'book': (-34, 0, 0), 'head': (22, 0, 0), 'chest': (4, 0, 0)})
         look = 4
@@ -796,6 +1375,12 @@ def animate(r, f, role, fem, ax, springs, capes, flaps):
         pose = {'armR': (-10, 0, -4), 'foreR': (-10, 0, 0), 'armL': (4, 0, 8), 'foreL': (-18, 0, 0), 'head': (-5, 0, 0), 'chest': (-3, 0, 0)}
         for n in ('staff', 'cane'):
             if has(n): pose[n] = (20, 0, 0)
+    if role == 'scholar' and f.get('stand'):
+        # the skald with a rune staff stands tall: staff in the right hand, a scroll in the left
+        pose = {'armR': (-8, 0, -4), 'foreR': (-8, 0, 0), 'armL': (-14, 0, 8), 'foreL': (-50, 0, 0), 'head': (-4, 0, 0), 'staff': (6, 0, 0), 'scrollL': (-30, 0, 0)}
+        look = 6
+    if role == 'smith' and f.get('axe_up'):
+        pose = merge({'armR': (-8, 0, -6), 'foreR': (-18, 0, 0), 'armL': (4, 0, 6), 'foreL': (-12, 0, 0), 'chest': (3, 0, 0)}, {'hammer': (-4, 38, 0)})
     for s, k in ((-1, 'R'), (1, 'L')):
         if has('ear' + k): pose['ear' + k] = mirror(s, (-4, 0, -8))
         if has('braid' + k): pose['braid' + k] = (6, 0, 0)
@@ -805,10 +1390,12 @@ def animate(r, f, role, fem, ax, springs, capes, flaps):
         if has(n): pose[n] = (4, 0, 0)
     B.update({k: v for k, v in pose.items() if has(k)})
     held = {'merchant': 'LR', 'smith': '', 'alchemist': 'R', 'scholar': 'LR', 'noble': 'R'}.get(role, '')
+    if f.get('axe_up'): held = 'R'
+    if f.get('stand'): held = 'LR'
     sp = [n for n in springs if has(n)]
-    if sp: r.spring([n for n in sp if n.startswith(('tail', 'cape', 'robe', 'flap', 'kilt', 'apron', 'smock', 'sash', 'cord', 'sabre')) and n not in ('tail2', 'tail3')]
+    if sp: r.spring([n for n in sp if n.startswith(('tail', 'cape', 'robe', 'flap', 'kilt', 'apron', 'smock', 'sash', 'cord', 'sabre', 'axehip', 'hornhip')) and n not in ('tail2', 'tail3')]
                     + [n for n in ('tail2', 'tail3') if has(n)], 1.8, .33, (1, 0, 1), 30)
-    small = [n for n in ('purse', 'pot', 'earL', 'earR', 'braidL', 'braidR', 'hairB', 'hood') if has(n)]
+    small = [n for n in ('purse', 'pot', 'earL', 'earR', 'braidL', 'braidR', 'hairB', 'hood', 'scale', 'tongs', 'beard', 'raven') if has(n)]
     if small: r.spring(small, 3, .3, (1, 0, 1), 24)
 
     def idle(t):
@@ -854,6 +1441,10 @@ def animate(r, f, role, fem, ax, springs, capes, flaps):
     elif role == 'smith':
         a = {'armR': (-168, 0, -10), 'foreR': (-24, 0, 0), 'chest': (-10, -16, 0), 'head': (-6, 8, 0), 'hammer': (-10, 0, 0), 'armL': (-20, 0, 10)}
         b = {'armR': (-44, 0, 0), 'foreR': (-30, 0, 0), 'chest': (18, 10, 0), 'head': (12, -6, 0), 'hammer': (-20, 0, 0), 'armL': (-10, 0, 6)}
+        if f.get('axe_up'):
+            # an upright axe: swing it back over the shoulder, then chop down and forward
+            a['hammer'] = (-150, 0, 0)
+            b['hammer'] = (-70, 0, 0)
         keys = [(0, {}), (.34, a), (.56, b), (.76, b), (1, {})]
     elif role == 'alchemist':
         a = {'armR': (-140, 0, -10), 'foreR': (-20, 0, 0), 'head': (-24, 0, 0), 'flask': (-50, 0, 0)}
@@ -1027,7 +1618,7 @@ def gallery():
         lab = Image.new('RGBA', (150, front.height), (26, 20, 32, 255))
         d = ImageDraw.Draw(lab)
         d.text((8, 10), FAC[fid]['name'], fill=(236, 222, 196, 255), font=font)
-        kind = {'v': 'vampires', 'w': 'werewolf folk', 'h': 'hunters'}[FAC[fid]['kind']]
+        kind = {'v': 'vampires', 'w': 'werewolf folk', 'h': 'hunters', 'n': 'bear folk'}[FAC[fid]['kind']]
         d.text((8, 28), kind, fill=(150, 140, 160, 255), font=small)
         d.text((8, 46), 'merchant  smith\nalchemist  scholar\nnoble  townsfolk', fill=(150, 140, 160, 255), font=small)
         y = 100

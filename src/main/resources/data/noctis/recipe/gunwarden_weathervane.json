@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:gunwarden_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:gunwarden_weathervane",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PBP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "B": "minecraft:gunpowder",
+    "G": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:dawn_ammunition_crates",
+    "count": 1
+  }
+}

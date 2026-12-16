@@ -17,6 +17,8 @@ SETS = ROOT / 'src/main/resources/data/noctis/worldgen/structure_set'
 TABLE = {
     'arcanum_observatory': (61, 22),
     'ashen_warren': (35, 14),
+    'bjorn_longship': (38, 14),
+    'bjornheim_mead_hall': (58, 24),
     'bloodmaw_camp': (64, 26),
     'citadels': (26, 14),
     'dawn_chapel': (70, 29),

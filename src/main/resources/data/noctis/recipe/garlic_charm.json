@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:garlic",
+    "noctis:garlic",
+    "noctis:garlic",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:garlic_charm"
+  }
+}

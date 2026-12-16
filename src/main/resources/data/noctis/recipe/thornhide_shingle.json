@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:hay_block",
+    "minecraft:dark_oak_planks"
+  ],
+  "result": {
+    "id": "noctis:thornhide_shingle",
+    "count": 4
+  }
+}

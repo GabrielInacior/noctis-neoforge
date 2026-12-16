@@ -26,6 +26,7 @@ import os
 import random
 import sys
 import time
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,7 +38,7 @@ from structures import (T, st, stairs, slab, prop, n, OPP, DIRS, candle, leaves,
 from nbtlib import Compound, String, Int, Short, List, Double, Byte  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-SCR = Path(os.environ.get('NOCTIS_TOWNS_SCRATCH', r'C:\Users\gabri\AppData\Local\Temp\claude\s\774487690546\scratchpad\towns'))
+SCR = Path(os.environ.get('NOCTIS_TOWNS_SCRATCH', str(Path(tempfile.gettempdir()) / 'noctis-scratch' / 'towns')))
 CELL, C = 49, 24
 NPCS = {}       # piece id -> list of (faction, role, rank)
 SPAWNERS = {}   # piece id -> list of entity ids
@@ -788,6 +789,8 @@ def wall_run(t, S, side, kind, gate=False, towers=(), h=None):
             for u in range(C - 2, C + 3):
                 v.put(u, G + 6, 45, S.rail)
             v.put(C, G + 7, 45, S.ban('south'))
+    elif kind == 'norse':
+        bj_wall(v, S, gate, towers, h)
     elif kind == 'palisade':
         H = h or 6
         for u in range(CELL):
@@ -3226,6 +3229,1059 @@ SPECS['hunters_keep'] = stronghold_spec(
 
 
 
+# ================================================================ BJORNHEIM: the Norse steading (werewolf line 12)
+# Fjord longhouses, turf and shingle roofs, a stave church with dragon gables, runestones, a palisade with a
+# carved gate, a smithy, a mead hall, a watchtower and a landing with a drakkar. Built from the bjorn_* kit
+# (tools/rooftop.py, tools/decor.py) where it exists and from vanilla wood and stone otherwise.
+def bj_has(*names):
+    """True when every bjorn_<name> block has a blockstate (the decor generators have run)."""
+    return all(SK.A.blockstate('noctis:bjorn_' + x) for x in names)
+
+
+def bj_b(name, fallback):
+    """The kit block bjorn_<name> when it exists, else a vanilla stand-in."""
+    return n('bjorn_' + name) if bj_has(name) else fallback
+
+
+BJ_ROOF = ('shingle', 'shingle_stairs', 'eave_stairs', 'ridge_cap', 'ridge_half', 'ridge_end', 'eave_bracket')
+
+
+class BjStyle(Style):
+    """Furniture and lights come from the bjorn kit when it exists and from the Frostfang kit before that."""
+
+    def f(s, piece, facing='north'):
+        for kit in (s.deco, 'frost', 'vesper'):
+            if SK.A.blockstate(f'noctis:{kit}_{piece}'):
+                return prop(f'{kit}_{piece}', facing)
+        return prop('frost_' + piece, facing)
+
+    def lan(s, facing='north'):
+        return prop('bjorn_lantern' if bj_has('lantern') else 'frost_lantern', facing)
+
+    def ban(s, facing):
+        return prop('bjorn_banner' if bj_has('banner') else 'frost_banner', facing)
+
+
+BJORN = BjStyle(
+    'bjornheim', 'bjorn', 2, 'bjorn', 'bjorn',
+    wall=[('spruce_planks', 34), ('dark_oak_planks', 24), ('stripped_spruce_log|axis=y', 4)],
+    walls_alt=[[('spruce_planks', 40), ('dark_oak_planks', 20)], [('dark_oak_planks', 50), ('spruce_planks', 8)],
+               [('spruce_planks', 30), ('stripped_dark_oak_log|axis=y', 8)]],
+    wall_s='spruce', trim='stripped_dark_oak_log', trim_s='dark_oak', quoin='dark_oak_log',
+    roofs=[('dark_oak', 'dark_oak_planks'), ('spruce', 'spruce_planks')], roof='dark_oak', roof_core='dark_oak_planks', ridge='dark_oak_fence',
+    timber='dark_oak_log', planks='dark_oak_planks', wood='dark_oak', floor='spruce_planks', door='dark_oak', fence='dark_oak_fence',
+    rail='dark_oak_fence', stone='cobblestone', stone_s='cobblestone', light='lantern|hanging=false',
+    road=[('dirt_path', 5), ('coarse_dirt', 3), ('gravel', 2), ('packed_mud', 2), ('cobblestone', 1)],
+    kerb='mossy_cobblestone', ground=[('grass_block', 6), ('podzol', 3), ('coarse_dirt', 1)], sub='dirt', deep='stone',
+    plants=['short_grass', 'fern', 'cornflower', 'sweet_berry_bush|age=2', 'large_fern|upper', 'short_grass', 'blue_orchid', 'dandelion'],
+    tree=('spruce_log', 'spruce'), tree2=('birch_log', 'birch'), hedge='spruce', carpet='blue', carpet2='brown', bed='blue',
+    metal='iron_bars', chandelier=prop('antler_chandelier'), candelabra=prop('frost_votives', 'south'), lamp_post='dark_oak_fence',
+    bench=prop('log_bench', 'north'), clan_tag='fang', brazier='campfire', table='spruce_slab|type=top', chair='frost_armchair',
+    pane=bj_b('stained_glass_pane', 'glass_pane'), glass=bj_b('stained_glass', 'glass'))
+BJORN.footing = [('cobblestone', 5), ('mossy_cobblestone', 3), ('andesite', 2), ('stone_bricks', 1)]
+BJORN.shingle = bj_has(*BJ_ROOF)
+BJORN.crest = bj_b('crest', 'lapis_block')          # the round woad-blue shield cube
+BJORN.inlay = bj_b('inlay', 'blue_terracotta')      # carved rune cube
+BJORN.bricks = bj_b('bricks', 'stone_bricks')
+BJORN.brazier = bj_b('brazier', 'campfire')
+BJORN.fire = 'campfire|lit=true,signal_fire=false'
+BJORN.wood_pole = 'dark_oak_log'
+
+
+# ---------------------------------------------------------------- roofs and gables
+def turf_roof(v, S, x1, z1, x2, z2, y0, axis, oh=1, end=None):
+    """Sod roof at the shallow pitch of real turf houses (one block up per two across): dark eave beams, full grass and moss
+    blocks alternating with spruce slabs on the half steps, ferns and flowers on top, timber verges. Returns the ridge height."""
+    r = v.r
+    if axis == 'x':
+        a1, a2, b1, b2, lo, hi = z1 - oh, z2 + oh, x1 - oh, x2 + oh, 'south', 'north'
+    else:
+        a1, a2, b1, b2, lo, hi = x1 - oh, x2 + oh, z1 - oh, z2 + oh, 'east', 'west'
+
+    def at(a, b, y, k, soft=False):
+        X, Z = (b, a) if axis == 'x' else (a, b)
+        (v.soft if soft else v.put)(X, y, Z, k)
+
+    top_y = 0
+    for a in range(a1, a2 + 1):
+        d = min(a - a1, a2 - a)
+        face = lo if a - a1 < a2 - a else hi if a - a1 > a2 - a else None
+        lvl = y0 + d // 2
+        half = d % 2 == 1                               # odd steps are slabs at the next level
+        top_y = max(top_y, lvl + (1 if half else 0))
+        for b in range(b1, b2 + 1):
+            edge = b in (b1, b2)
+            if d == 0:
+                at(a, b, lvl, stairs('dark_oak', face or lo))
+                continue
+            if edge:                                    # timber verge board
+                at(a, b, lvl + (1 if half else 0), 'spruce_slab|type=bottom' if half else 'dark_oak_planks')
+                if half:
+                    at(a, b, lvl, 'dark_oak_planks')
+                continue
+            if half:
+                at(a, b, lvl + 1, 'spruce_slab|type=bottom')
+                at(a, b, lvl, 'spruce_planks')
+            else:
+                at(a, b, lvl, 'moss_block' if r.random() < .3 else 'grass_block')
+                at(a, b, lvl - 1, 'spruce_planks') if d > 1 else None
+                if r.random() < .24:
+                    at(a, b, lvl + 1, r.choice(['short_grass', 'fern', 'short_grass', 'cornflower', 'dandelion', 'poppy']), True)
+    if end:
+        for a in range(a1 + oh, a2 - oh + 1):
+            d = min(a - a1, a2 - a)
+            top = y0 + d // 2 + (1 if d % 2 else 0)
+            for b in ((x1, x2) if axis == 'x' else (z1, z2)):
+                for y in range(y0, top):
+                    at(a, b, y, end)
+    return top_y
+
+
+def bj_roof(v, S, x1, z1, x2, z2, y0, axis, kind='shingle', p=1, oh=1, end=None, endwin=None, vane=False):
+    """A gable roof for the style: the bjorn shingle family (curved eaves, brackets, up-swept ridge ends), dark oak stairs, or turf."""
+    if kind == 'turf':
+        return turf_roof(v, S, x1, z1, x2, z2, y0, axis, oh, end)
+    if S.shingle:
+        return v.gable(x1, z1, x2, z2, y0, axis, 'dark_oak', 'dark_oak_planks', p, oh, end, endwin, line='bjorn', vane=vane)
+    return v.gable(x1, z1, x2, z2, y0, axis, 'dark_oak', 'dark_oak_planks', p, oh, end, endwin, 'dark_oak_slab')
+
+
+def dragon_head(v, S, x, y, z, out):
+    """A carved dragon head looking `out`: a neck block, an up-swept snout (stairs), a lower jaw slab and a bronze eye."""
+    dx, dz = DIRS[out]
+    v.put(x, y, z, 'dark_oak_planks')
+    v.put(x + dx, y, z + dz, stairs('dark_oak', OPP[out], 'top'))           # brow
+    v.put(x + 2 * dx, y, z + 2 * dz, stairs('dark_oak', out, 'bottom'))     # snout tip curling up
+    v.put(x + dx, y - 1, z + dz, 'dark_oak_slab|type=top')                    # jaw
+    v.put(x, y + 1, z, stairs('dark_oak', OPP[out], 'bottom'))               # crest at the back of the head
+
+
+def gable_horns(v, S, cx, top, zp, arm=2, head=False):
+    """Crossed barge boards on the gable plane zp whose tips rise past the ridge (at height `top`) in a V; head=True adds a king
+    post between them with a carved dragon head looking outward."""
+    out = 'south' if zp > 0 else 'north'
+    for sgn, f in ((1, 'west'), (-1, 'east')):
+        for k in range(1, arm + 1):
+            v.put(cx + sgn * k, top + k, zp, stairs('dark_oak', f))
+            v.put(cx + sgn * k, top + k - 1, zp, stairs('dark_oak', OPP[f], 'top')) if k > 1 else None
+    v.put(cx, top, zp, 'dark_oak_log|axis=y')
+    v.put(cx, top + 1, zp, 'dark_oak_log|axis=y')
+    if head:
+        for y in range(top + 2, top + arm + 1):
+            v.put(cx, y, zp, 'dark_oak_log|axis=y')
+        dragon_head(v, S, cx, top + arm + 1, zp, out)
+    else:
+        v.put(cx, top + 2, zp, 'dark_oak_slab|type=bottom')
+
+
+def bj_rune_stone(v, S, x, z, h=4, face='south'):
+    """A standing rune stone: tapered column of andesite, carved bands, a mossy foot and a slab cap, a bronze lantern at the foot."""
+    G = v.G
+    v.put(x, G + 1, z, 'mossy_cobblestone')
+    for y in range(G + 2, G + h + 1):
+        k = 'polished_andesite' if y % 2 else 'andesite'
+        if y == G + 3 or y == G + h - 1:
+            k = S.inlay
+        v.put(x, y, z, k)
+    v.put(x, G + h + 1, z, slab('stone_brick'))
+    dx, dz = DIRS[face]
+    v.soft(x + dx, G + 1, z + dz, 'moss_carpet')
+    v.soft(x - dx, G + 1, z - dz, r_pick(v.r, ['fern', 'short_grass', 'cornflower']))
+
+
+def r_pick(r, items):
+    return r.choice(items)
+
+
+# ---------------------------------------------------------------- longhouses and halls
+def bj_window(v, S, x, z, y, h, side):
+    """A shuttered wind-eye: glass pane (woad blue where the kit exists) in the wall plane and a plank sill outside."""
+    for yy in range(y, y + h):
+        v.put(x, yy, z, S.pane)
+    ox, oz = DIRS[side]
+    v.soft(x + ox, y - 1, z + oz, 'dark_oak_slab|type=top')
+
+
+def bj_longhouse(v, S, w, d, role=None, rank=2, hall=False, roof='shingle', wh=3, beds=True, table='house', name=None):
+    """Norse longhouse, long axis z, door in the south gable: stone footing, stave walls with log posts, a frieze of carved
+    blocks, a steep roof (shingles or turf) with crossed dragon-head barge boards, a long central hearth with a smoke
+    louvre, benches and sleeping platforms. hall=True raises the walls and adds the high seat and long tables."""
+    r = v.r
+    G = v.G
+    cx = w // 2
+    wm = mixer(S.wall)
+    foot = mixer(S.footing)
+    lg_ = S.timber.split('|')[0]
+    if hall:
+        wh = max(wh, 4)
+    v.fill(0, G, 0, w - 1, G, d - 1, S.stone)
+    v.fill(1, G, 1, w - 2, G, d - 2, S.floor)
+    v.air(1, G + 1, 1, w - 2, G + wh + w, d - 2)
+    for z in range(d):
+        for x in range(w):
+            if 0 < x < w - 1 and 0 < z < d - 1:
+                continue
+            corner = x in (0, w - 1) and z in (0, d - 1)
+            along = z if x in (0, w - 1) else x
+            post = corner or (z in (0, d - 1) and (x - cx) % 3 == 0 and abs(x - cx) > 0) or (x in (0, w - 1) and z % 4 == 0)
+            v.put(x, G + 1, z, foot)
+            for y in range(G + 2, G + wh):
+                v.put(x, y, z, lg(lg_, 'y') if post else wm)
+            # frieze row under the eaves: carved blocks between stripped log plates
+            ax = 'x' if z in (0, d - 1) else 'z'
+            v.put(x, G + wh, z, S.inlay if (along % 2 == 1 and not corner) else lg('stripped_dark_oak_log', ax))
+    # wind-eyes on the long walls, a slit lantern window in each gable
+    for z in range(2, d - 2, 4):
+        for x, side in ((0, 'west'), (w - 1, 'east')):
+            bj_window(v, S, x, z, G + 2, wh - 2, side)
+    y0 = G + wh + 1
+    end = S.planks
+    top = bj_roof(v, S, 0, 0, w - 1, d - 1, y0, 'z', roof, 1, 1, end, S.pane if roof == 'shingle' else None, vane=hall)
+    for zp in (-1, d):
+        gable_horns(v, S, cx, top, zp, arm=3 if hall else 2, head=hall)
+    # smoke louvre over the hearth
+    zc = d // 2
+    for z in range(zc - 1, zc + 2):
+        v.put(cx, top, z, 'air')
+        v.put(cx, top + 1, z, 'air')
+    for z in (zc - 2, zc + 2):
+        v.put(cx, top, z, lg(lg_, 'y'))
+        v.put(cx, top + 1, z, lg(lg_, 'y'))
+    for z in range(zc - 2, zc + 3):
+        v.put(cx, top + 2, z, 'dark_oak_slab|type=bottom')
+    # door, carved posts, lanterns, banner
+    v.air(cx, G + 1, d - 1, cx, G + 3, d - 1)
+    v.door2(cx, G + 1, d - 1, S.door, 'south', 'left')
+    for x in (cx - 2, cx + 2):
+        v.fill(x, G + 1, d, x, G + wh + 1, d, lg(lg_, 'y'))
+        v.put(x, G + wh + 2, d, S.f('pinnacle') if bj_has('pinnacle') else S.fence)
+    for x in range(cx - 2, cx + 3):
+        v.put(x, G + wh + 1, d, lg('stripped_dark_oak_log', 'x'))
+    v.put(cx - 1, G + wh, d, S.lan('south'))
+    v.put(cx + 1, G + wh, d, S.lan('south'))
+    v.put(cx, G + wh, d, S.ban('south'))
+    v.put(cx, G, d, stairs('cobblestone', 'north'))
+    # stoop and the cobbled footing course in front
+    for x in range(cx - 1, cx + 2):
+        v.soft(x, G, d, stairs('cobblestone', 'north')) if x != cx else None
+    # ---------------- interior
+    for z in range(3, d - 3):
+        for x in (cx - 1, cx, cx + 1):
+            v.put(x, G, z, S.stone)
+        v.put(cx, G + 1, z, S.fire if z % 3 == 0 else slab('stone_brick', 'bottom'))
+        v.put(cx - 1, G + 1, z, 'air')
+        v.put(cx + 1, G + 1, z, 'air')
+    v.put(cx + 1, G + 1, zc + 1, S.f('stew_cauldron', 'west'))
+    for z in range(5, d - 4, 6):
+        v.chandelier(cx, G + wh + (w // 2) - 1, z, S.chandelier, max(1, (w // 2) - 3 + (wh - 3)))
+    bx = (1, w - 2)
+    if hall:
+        # raised dais and high seat at the north end, long tables with benches either side of the fire
+        v.fill(1, G + 1, 1, w - 2, G + 1, 3, 'spruce_planks')
+        v.put(cx, G + 2, 2, S.f('armchair', 'south'))
+        v.put(cx - 1, G + 2, 2, S.f('trunk', 'south'))
+        v.put(cx + 1, G + 2, 2, S.f('votives', 'south'))
+        v.put(cx, G + 4, 1, S.ban('south'))
+        v.put(cx - 2, G + 2, 2, st('barrel', facing='up'))
+        v.put(cx + 2, G + 2, 2, st('barrel', facing='up'))
+        for x in (cx - 3, cx + 3):
+            for z in range(6, d - 4):
+                v.put(x, G + 1, z, 'spruce_slab|type=top')
+            for z in range(7, d - 4, 2):
+                v.put(x - 1 if x < cx else x + 1, G + 1, z, prop('log_bench', 'east' if x < cx else 'west'))
+                v.put(x, G + 2, z, r.choice([candle('', 3, True), 'decorated_pot|facing=south', 'air', 'air']))
+        for z in range(4, d - 3, 4):
+            for x, f in ((1, 'east'), (w - 2, 'west')):
+                v.put(x, G + 3, z, prop('weapon_rack', f))
+        v.npc(cx, G + 2, 4, S.faction, 'noble', rank)
+        v.loot(w - 2, G + 2, 1, 'treasury_' + S.id, 'south')
+        v.loot(1, G + 2, 1, 'treasury_' + S.id, 'south')
+    else:
+        # benches and sleeping platforms along both walls
+        for z in range(4, d - 4, 2):
+            v.put(1, G + 1, z, prop('log_bench', 'east'))
+            v.put(w - 2, G + 1, z, prop('log_bench', 'west'))
+        for z in range(4, d - 4, 4):
+            v.put(2, G + 1, z, prop('fur_rug', 'north')) if w > 8 else None
+            v.put(w - 3, G + 1, z, prop('fur_rug', 'north')) if w > 8 else None
+        if beds:
+            for x in range(1, w - 2, 3):
+                bed(v, x, G + 1, 1, 'south', S.bed)
+            v.put(w - 2, G + 1, 1, S.f('trunk', 'south'))
+            v.put(w - 2, G + 1, 2, st('barrel', facing='up'))
+            v.loot(1, G + 1, d - 4, table + '_' + S.id, 'east')
+        for z in range(5, d - 4, 5):
+            v.put(1, G + 3, z, prop('weapon_rack', 'east'))
+    if role:
+        shop_interior(View(v, 1, 0, w - 2, 6), S, role, rank, 0, 0, w - 3, 5, G + 1, 5)
+    return top
+
+
+# ---------------------------------------------------------------- the stave church
+def bj_stave(v, S, rank=4):
+    """A stave church (15 x 23 footprint, front on local south): footing of stone, vertical-plank nave with a gallery on
+    three sides, a chancel in the north, three roof tiers (gallery lean-to, nave, chancel), a belfry tower with a pyramid
+    spire, and a dragon head on every ridge. Inside: stave columns, pews, the skald's lectern, rune-carved chancel wall."""
+    r = v.r
+    G = v.G
+    wm = mixer(S.wall)
+    foot = mixer(S.footing)
+    LOG = 'dark_oak_log'
+    SP = 'stripped_dark_oak_log'
+    # ---- footing
+    v.fill(0, G, 0, 14, G, 22, S.stone)
+    v.fill(4, G, 0, 10, G, 7, S.stone)
+    v.fill(2, G, 6, 12, G, 21, S.floor)
+    v.fill(5, G, 1, 9, G, 5, 'dark_oak_planks')
+    v.air(0, G + 1, 0, 14, G + 30, 22)
+    # ---- gallery ring (west x 0..1, east x 13..14, south z 20..21): outer wall posts with lattice, lean-to roof
+    for z in range(6, 22):
+        for x in (0, 14):
+            v.put(x, G + 1, z, foot)
+            post = z % 3 == 0 or z in (6, 21)
+            for y in range(G + 2, G + 4):
+                v.put(x, y, z, lg(LOG, 'y') if post else (S.pane if (y == G + 2 and not post) else wm))
+    for x in range(0, 15):
+        v.put(x, G + 1, 21, foot)
+        post = x % 3 == 0 or x in (0, 14)
+        for y in range(G + 2, G + 4):
+            v.put(x, y, 21, lg(LOG, 'y') if post else ('dark_oak_fence' if y == G + 3 else wm))
+    for x in (0, 14):
+        for z in range(6, 22):
+            v.put(x, G + 4, z, lg(SP, 'z'))
+    for x in range(0, 15):
+        v.put(x, G + 4, 21, lg(SP, 'x'))
+    for z in range(6, 22):
+        v.put(0, G + 4, z, lg(SP, 'z'))
+    # lean-to roofs of the gallery: stairs climbing to the nave wall at G + 5
+    for z in range(5, 22):
+        v.put(0, G + 5, z, stairs('dark_oak', 'east')) if z > 5 else None
+        v.put(1, G + 6, z, stairs('dark_oak', 'east')) if z > 5 else None
+        v.put(14, G + 5, z, stairs('dark_oak', 'west')) if z > 5 else None
+        v.put(13, G + 6, z, stairs('dark_oak', 'west')) if z > 5 else None
+    for x in range(0, 15):
+        v.put(x, G + 5, 21, stairs('dark_oak', 'south'))
+        v.put(x, G + 6, 20, stairs('dark_oak', 'south')) if 1 < x < 13 else None
+    for x, f in ((0, 'east'), (14, 'west')):
+        v.put(x, G + 5, 21, stairs('dark_oak', 'south'))
+    # gallery floor and benches under it
+    v.fill(1, G, 6, 1, G, 21, 'spruce_planks')
+    v.fill(13, G, 6, 13, G, 21, 'spruce_planks')
+    v.fill(1, G, 20, 13, G, 20, 'spruce_planks')
+    for z in range(8, 20, 3):
+        v.put(1, G + 1, z, prop('log_bench', 'east'))
+        v.put(13, G + 1, z, prop('log_bench', 'west'))
+    # ---- nave: x 2..12, z 6..19, walls G+1..G+6, wall plate G+7
+    for z in range(6, 20):
+        for x in range(2, 13):
+            if 2 < x < 12 and 6 < z < 19:
+                continue
+            post = (z % 3 == 0 and x in (2, 12)) or (x % 3 == 2 and z in (6, 19)) or (x in (2, 12) and z in (6, 19))
+            v.put(x, G + 1, z, foot)
+            for y in range(G + 2, G + 7):
+                if post:
+                    v.put(x, y, z, lg(LOG, 'y'))
+                elif y in (G + 4, G + 5) and x in (2, 12) and z % 3 == 1 and 7 <= z <= 18:
+                    v.put(x, y, z, S.pane)          # tall windows in the nave walls above the gallery roof
+                else:
+                    v.put(x, y, z, wm)
+            v.put(x, G + 7, z, S.inlay if (x + z) % 2 else lg(SP, 'z' if x in (2, 12) else 'x'))
+    y0 = G + 8
+    top_n = bj_roof(v, S, 2, 6, 12, 19, y0, 'z', 'shingle', 1, 1, S.planks, S.pane)
+    # ---- chancel: x 4..10, z 0..6, walls G+1..G+5
+    for z in range(0, 7):
+        for x in range(4, 11):
+            if 4 < x < 10 and 0 < z < 6:
+                continue
+            if z == 6 and 5 <= x <= 9:
+                v.put(x, G + 1, z, 'air')
+                continue
+            post = x in (4, 10) and z % 3 == 0 or z in (0,) and x % 3 == 1
+            v.put(x, G + 1, z, foot)
+            for y in range(G + 2, G + 6):
+                if y in (G + 3, G + 4) and z == 0 and x == 7:
+                    v.put(x, y, z, S.pane)
+                else:
+                    v.put(x, y, z, lg(LOG, 'y') if post else wm)
+            v.put(x, G + 6, z, S.inlay if (x + z) % 2 and z != 6 else lg(SP, 'z' if x in (4, 10) else 'x'))
+    top_c = bj_roof(v, S, 4, 0, 10, 5, G + 7, 'z', 'shingle', 1, 1, S.planks, None)
+    v.air(5, G + 2, 6, 9, G + 5, 6)
+    # ---- belfry tower on the ridge: x 5..9, z 10..14 from G+11 to G+19, hip spire above
+    tb = G + 10
+    for y in range(tb, G + 20):
+        for x in range(5, 10):
+            for z in range(10, 15):
+                if 5 < x < 9 and 10 < z < 14:
+                    v.put(x, y, z, 'air')
+                    continue
+                post = x in (5, 9) and z in (10, 14)
+                if post:
+                    v.put(x, y, z, lg(LOG, 'y'))
+                elif y >= G + 16 and y <= G + 17:
+                    v.put(x, y, z, 'dark_oak_fence' if (x == 7 or z == 12) else wm)
+                else:
+                    v.put(x, y, z, wm)
+    for x in range(4, 11):                                       # belfry gallery: overhanging slab ring and rail
+        for z in range(9, 16):
+            if x in (4, 10) or z in (9, 15):
+                v.put(x, G + 19, z, 'dark_oak_slab|type=bottom')
+                v.put(x, G + 20, z, 'dark_oak_fence') if (x + z) % 2 == 0 else None
+    for x in range(5, 10):
+        for z in range(10, 15):
+            if x in (5, 9) or z in (10, 14):
+                v.put(x, G + 19, z, lg(SP, 'x' if z in (10, 14) else 'z'))
+    # carve the tower out of the nave ceiling so the belfry opens above the nave
+    v.air(6, G + 9, 11, 8, G + 19, 13)
+    v.put(7, G + 18, 12, 'iron_chain')
+    v.put(7, G + 17, 12, 'iron_chain')
+    v.put(7, G + 16, 12, 'bell|attachment=ceiling,facing=north')
+    # pyramid spire: p = 2, then a finial
+    apex = v.hip(5, 10, 9, 14, G + 21, 'dark_oak', 'dark_oak_planks', 2, 1, None, True, 'bjorn' if S.shingle else None)
+    v.put(7, apex + 1, 12, prop('bjorn_finial', 'north') if bj_has('finial') else 'lightning_rod')
+    # dragon heads: the three ridge ends and four small ones on the belfry
+    gable_horns(v, S, 7, top_n, 5, 3, True)
+    gable_horns(v, S, 7, top_n, 20, 3, True)
+    gable_horns(v, S, 7, top_c, -1, 2, True)
+    # ---- the portal: two doors in line, a carved porch gable
+    v.air(7, G + 1, 21, 7, G + 3, 21)
+    v.door2(7, G + 1, 21, S.door, 'south')
+    v.air(7, G + 1, 19, 7, G + 3, 19)
+    v.door2(7, G + 1, 19, S.door, 'south')
+    v.put(7, G + 4, 21, S.inlay)
+    for x in (5, 9):
+        v.fill(x, G + 1, 22, x, G + 4, 22, lg(LOG, 'y'))
+        v.put(x, G + 5, 22, S.f('pinnacle') if bj_has('pinnacle') else S.fence)
+    for x in range(5, 10):
+        v.put(x, G + 4, 22, lg(SP, 'x'))
+        v.put(x, G, 22, 'spruce_planks')
+    v.put(6, G + 3, 22, S.lan('south'))
+    v.put(8, G + 3, 22, S.lan('south'))
+    for x in (6, 7, 8):
+        v.put(x, G, 23, stairs('cobblestone', 'north')) if v.ok(x, G, 23) else None
+    # ---- interior of the nave
+    for z in range(8, 19):
+        v.put(7, G + 1, z, S.f('runner', 'north'))
+    for z in range(9, 19, 3):
+        v.put(4, G + 1, z, S.f('pew_left', 'east'))
+        v.put(10, G + 1, z, S.f('pew_right', 'west'))
+        v.put(5, G + 1, z, S.f('pew_left', 'east'))
+        v.put(9, G + 1, z, S.f('pew_right', 'west'))
+    for z in (8, 11, 14, 17):
+        for x in (3, 11):
+            v.fill(x, G + 1, z, x, G + 7, z, lg(LOG, 'y'))
+            v.put(x, G + 1, z, S.f('plinth')) if bj_has('plinth') else None
+    for z in (9, 12, 15):
+        v.put(3, G + 3, z, S.lan('east'))
+        v.put(11, G + 3, z, S.lan('west'))
+    v.chandelier(7, G + 11, 15, S.chandelier, 3)
+    v.chandelier(7, G + 11, 9, S.chandelier, 3)
+    # ---- chancel: dais, the skald's lectern, rune wall, candles
+    v.fill(5, G + 1, 1, 9, G + 1, 5, 'dark_oak_planks')
+    for x in range(5, 10):
+        v.put(x, G + 2, 1, S.inlay if x % 2 else 'stripped_dark_oak_log|axis=x')
+    v.put(7, G + 2, 3, st('lectern', facing='south'))
+    v.put(6, G + 2, 3, S.f('votives', 'south'))
+    v.put(8, G + 2, 3, S.f('votives', 'south'))
+    v.put(7, G + 3, 1, S.crest)
+    v.put(6, G + 3, 1, S.ban('south'))
+    v.put(8, G + 3, 1, S.ban('south'))
+    v.put(5, G + 2, 5, candle('white', 4, True))
+    v.put(9, G + 2, 5, candle('white', 4, True))
+    v.npc(7, G + 2, 4, S.faction, 'scholar', rank)
+    v.loot(5, G + 2, 1, 'library_' + S.id, 'south')
+    v.loot(9, G + 2, 1, 'library_' + S.id, 'south')
+    v.chandelier(7, G + 7, 4, S.lan(), 2)
+    return top_n
+
+
+# ---------------------------------------------------------------- workshops, stores, towers, landing
+def bj_smithy(v, S, w=11, d=13, rank=2, role='smith'):
+    """A smithy: three timber walls, an open front under a deep porch roof, a corbelled stone forge with a chimney through the
+    roof, an anvil, quench trough, grindstone, racks of axes and a pile of charcoal. The axewright stands at the anvil."""
+    r = v.r
+    G = v.G
+    LOG = 'dark_oak_log'
+    foot = mixer(S.footing)
+    wm = mixer(S.wall)
+    v.fill(0, G, 0, w - 1, G, d - 1, S.stone)
+    v.fill(1, G, 1, w - 2, G, d - 2, 'cobblestone')
+    v.air(1, G + 1, 1, w - 2, G + 12, d - 2)
+    for z in range(d):
+        for x in range(w):
+            if 0 < x < w - 1 and 0 < z < d - 1:
+                continue
+            if z == d - 1 and 1 < x < w - 2:
+                continue
+            v.put(x, G + 1, z, foot)
+            post = (x in (0, w - 1) and z % 4 == 0) or (x in (0, w - 1) and z in (d - 1,)) or (z == 0 and x % 4 == 0)
+            for y in range(G + 2, G + 4):
+                v.put(x, y, z, lg(LOG, 'y') if post else wm)
+            v.put(x, G + 4, z, lg('stripped_dark_oak_log', 'x' if z in (0, d - 1) else 'z'))
+    for x in (1, w - 2):                                   # front posts and the beam they carry
+        v.fill(x, G + 1, d - 1, x, G + 3, d - 1, lg(LOG, 'y'))
+    for x in range(1, w - 1):
+        v.put(x, G + 4, d - 1, lg('stripped_dark_oak_log', 'x'))
+    y0 = G + 5
+    top = bj_roof(v, S, 0, 0, w - 1, d - 1, y0, 'z', 'shingle', 1, 1, S.planks, None)
+    for zp in (-1, d):
+        gable_horns(v, S, w // 2, top, zp, 1)
+    # forge in the back-left corner: stone block with a tall chimney, fire box facing the room
+    v.fill(1, G + 1, 1, 4, G + 3, 3, 'stone_bricks')
+    v.fill(2, G + 1, 2, 3, G + 2, 3, 'air')
+    v.put(2, G + 1, 3, st('blast_furnace', facing='south', lit=True))
+    v.put(3, G + 1, 3, 'lava_cauldron')
+    v.put(2, G + 2, 3, 'iron_bars')
+    v.fill(2, G + 4, 1, 3, top + 3, 2, 'cobblestone')
+    v.put(2, top + 4, 1, slab('cobblestone'))
+    v.put(3, top + 4, 1, slab('cobblestone'))
+    v.put(2, top + 4, 2, 'campfire|lit=false,signal_fire=false')
+    v.put(5, G + 1, 4, st('anvil', facing='east'))
+    v.put(4, G + 1, 6, 'smithing_table')
+    v.put(w - 2, G + 1, 2, 'water_cauldron|level=3')
+    v.put(w - 2, G + 1, 4, st('grindstone', face='floor', facing='west'))
+    v.put(w - 2, G + 1, 6, st('barrel', facing='up'))
+    for z in range(2, d - 3, 3):
+        v.put(w - 2, G + 3, z, prop('weapon_rack', 'west'))
+    v.put(1, G + 3, 6, prop('weapon_rack', 'east'))
+    v.put(1, G + 3, 9, prop('weapon_rack', 'east'))
+    v.loot(w - 2, G + 1, 8, 'armoury_' + S.id, 'west')
+    v.chandelier(w // 2, G + 5, d // 2, S.lan(), 0)
+    v.npc(w // 2, G + 1, 7, S.faction, role, rank)
+    # outside: charcoal pile, wood stack, whetstone, a lantern on the beam
+    v.put(w // 2 - 1, G + 4, d, S.lan('south'))
+    v.put(w // 2 + 1, G + 4, d, S.lan('south'))
+    for k in range(3):
+        v.put(w - 1 - k, G + 1, d + 1, 'coal_block')
+    v.put(w - 1, G + 2, d + 1, 'coal_block')
+    for k in range(3):
+        v.fill(0, G + 1, d + 1 + k, 1, G + 1, d + 1 + k, lg('spruce_log', 'x'))
+    v.put(0, G + 2, d + 1, lg('spruce_log', 'x'))
+    v.put(1, G + 2, d + 1, lg('spruce_log', 'x'))
+    return top
+
+
+def bj_storehouse(v, S, w=5, d=7):
+    """A stabbur: a granary on stone staddles with a plank floor, shuttered walls, a ladder and a turf roof."""
+    G = v.G
+    wm = mixer(S.wall)
+    v.fill(0, G, 0, w - 1, G, d - 1, 'cobblestone')
+    for x in (0, w - 1):
+        for z in (0, d - 1, d // 2):
+            v.fill(x, G + 1, z, x, G + 2, z, 'cobblestone_wall')
+    v.fill(0, G + 3, 0, w - 1, G + 3, d - 1, 'spruce_planks')
+    for z in range(d):
+        for x in range(w):
+            if 0 < x < w - 1 and 0 < z < d - 1:
+                continue
+            post = (x in (0, w - 1)) and (z in (0, d - 1, d // 2)) or x in (0, w - 1) and z in (0, d - 1)
+            for y in range(G + 4, G + 7):
+                v.put(x, y, z, lg('dark_oak_log', 'y') if post else wm)
+    v.air(1, G + 4, 1, w - 2, G + 6, d - 2)
+    v.put(w // 2, G + 5, d - 1, 'air')
+    v.door2(w // 2, G + 4, d - 1, 'spruce', 'south')
+    v.put(w // 2, G + 3, d, 'air')
+    for y in range(G + 1, G + 4):
+        v.put(w // 2, y, d, st('ladder', facing='south'))
+    v.put(0, G + 5, d // 2 - 1, S.pane)
+    v.put(w - 1, G + 5, d // 2 - 1, S.pane)
+    top = bj_roof(v, S, 0, 0, w - 1, d - 1, G + 7, 'z', 'turf', 1, 1, 'dark_oak_planks', None)
+    v.loot(1, G + 4, 1, 'house_' + S.id, 'east')
+    for z in (3, 4):
+        v.put(w - 2, G + 4, z, st('barrel', facing='up'))
+    return top
+
+
+def bj_tower(v, S, w=7, rank=3, guards=True):
+    """A timber watchtower on stone footings: a log shaft with cross braces, an overhanging fighting platform behind a stave rail
+    with a brazier, a hip roof with a dragon-head finial and a ladder inside."""
+    G = v.G
+    LOG = 'dark_oak_log'
+    cx = w // 2
+    v.fill(0, G, 0, w - 1, G, w - 1, 'cobblestone')
+    v.air(0, G + 1, 0, w - 1, G + 22, w - 1)
+    for x in (1, w - 2):
+        for z in (1, w - 2):
+            v.fill(x, G + 1, z, x, G + 9, z, lg(LOG, 'y'))
+    for y in (G + 3, G + 6, G + 9):
+        for k in range(1, w - 1):
+            for X, Z, ax in ((k, 1, 'x'), (k, w - 2, 'x'), (1, k, 'z'), (w - 2, k, 'z')):
+                v.put(X, y, Z, lg('stripped_dark_oak_log', ax))
+    for y in range(G + 1, G + 9):                               # planked shaft above the braced base
+        if y >= G + 4:
+            for k in range(2, w - 2):
+                for X, Z in ((k, 1), (k, w - 2), (1, k), (w - 2, k)):
+                    v.put(X, y, Z, 'spruce_planks' if y % 3 else 'dark_oak_planks')
+    v.fill(2, G + 10, 2, w - 3, G + 10, w - 3, 'spruce_planks')
+    v.put(cx, G + 10, cx, 'air')
+    for y in range(G + 1, G + 11):                              # ladder up the inside of the south face
+        v.put(cx, y, w - 3, st('ladder', facing='north'))
+    v.air(cx, G + 1, w - 2, cx, G + 2, w - 2)
+    v.door2(cx, G + 1, w - 2, 'dark_oak', 'south')
+    # fighting platform: slab ring, stave rail, corner lanterns
+    for x in range(0, w):
+        for z in range(0, w):
+            v.put(x, G + 10, z, 'dark_oak_planks') if (x in (0, w - 1) or z in (0, w - 1)) else None
+    for x in range(0, w):
+        for z in range(0, w):
+            if x in (0, w - 1) or z in (0, w - 1):
+                v.put(x, G + 11, z, 'dark_oak_fence')
+                v.put(x, G + 12, z, lg(LOG, 'y') if (x in (0, w - 1) and z in (0, w - 1)) else 'air')
+    for x, z in ((0, 0), (w - 1, 0), (0, w - 1), (w - 1, w - 1)):
+        v.put(x, G + 13, z, 'lantern|hanging=false')
+    for k in range(2, w - 2, 2):                                # round shields on the rail
+        v.put(k, G + 11, w, S.crest)
+        v.put(k, G + 11, -1, S.crest)
+    v.put(cx, G + 11, 1, st('campfire', lit=True, signal_fire=False))
+    # hip roof, finial
+    apex = v.hip(0, 0, w - 1, w - 1, G + 14, 'dark_oak', 'dark_oak_planks', 1, 1, None, True, 'bjorn' if S.shingle else None)
+    for x, z in ((0, 0), (w - 1, 0), (0, w - 1), (w - 1, w - 1)):
+        v.put(x, G + 12, z, lg(LOG, 'y'))
+    v.fill(0, G + 12, 0, 0, G + 13, 0, lg(LOG, 'y'))
+    v.put(cx, apex + 1, cx, prop('bjorn_finial', 'north') if bj_has('finial') else 'lightning_rod')
+    if guards:
+        v.stand(cx, G + 11, cx + 1, ['noctis_post', 'fang'])
+    return apex
+
+
+def bj_pool(t, S, x1, z1, x2, z2, depth=2):
+    """A sunken fjord pool with a sandy bed (cells within the rounded rectangle), a mossy rim, and reeds."""
+    G = t.G
+    r = t.r
+    for x in range(x1, x2 + 1):
+        for z in range(z1, z2 + 1):
+            ex = min(x - x1, x2 - x) / max(1, (x2 - x1) / 2)
+            ez = min(z - z1, z2 - z) / max(1, (z2 - z1) / 2)
+            if min(ex, ez) < .08 or (ex < .25 and ez < .25 and r.random() < .6):
+                if t.at(x, G, z) not in (None, 'air'):
+                    t.put(x, G, z, r.choice(['gravel', 'coarse_dirt', 'mossy_cobblestone', 'stone']))
+                continue
+            for dy in range(depth):
+                t.put(x, G - dy, z, 'water')
+            t.put(x, G - depth, z, r.choice(['sand', 'sand', 'gravel', 'clay']))
+            for y in range(G + 1, G + 4):
+                t.put(x, y, z, 'air')
+            if min(ex, ez) < .22 and r.random() < .35:
+                t.put(x, G, z, 'water')
+                t.put(x, G + 1, z, 'air')
+
+
+def bj_jetty(t, S, x, z1, z2, y, width=3):
+    """A plank jetty along z on log piles; piles run down to the pool bed."""
+    for z in range(z1, z2 + 1):
+        for x_ in range(x, x + width):
+            t.put(x_, y, z, 'spruce_planks' if (x_ + z) % 3 else 'dark_oak_planks')
+        if (z - z1) % 3 == 0:
+            for x_ in (x, x + width - 1):
+                t.fill(x_, y - 3, z, x_, y - 1, z, 'dark_oak_log|axis=y')
+                t.put(x_, y + 1, z, 'dark_oak_fence')
+    t.put(x + width // 2, y + 1, z2, 'dark_oak_fence')
+
+
+def bj_stall(v, S, x, z, role=None, rank=2, w=7, stripe=0):
+    """A market stall: four corner poles, a woad-blue and white striped awning rising to a ridge, a counter with wares, a lantern.
+    Faces local south."""
+    G = v.G
+    hw = w // 2
+    for i in range(-hw, hw + 1):
+        col = 'blue_wool' if (i + stripe) % 2 == 0 else 'white_wool'
+        for j in (-2, -1, 0, 1, 2):
+            y = G + 6 - abs(j)
+            v.put(x + i, y, z + j, col)
+        for side in (-1, 1):
+            if abs(i) == hw:
+                for hh in (1, 2, 3):
+                    v.put(x + i, G + hh, z + 2 * side, 'dark_oak_fence' if hh < 3 else lg('dark_oak_log', 'y'))
+    for i in range(-hw + 1, hw):
+        v.put(x + i, G + 1, z + 1, S.f('desk', 'south') if abs(i) != 1 else S.f('wares', 'south'))
+    v.put(x - hw + 1, G + 1, z - 1, S.f('trunk', 'south'))
+    v.put(x + hw - 1, G + 1, z - 1, st('barrel', facing='up'))
+    v.put(x + hw - 2, G + 1, z - 1, S.f('votives', 'south'))
+    v.put(x - 2, G + 3, z, 'lantern|hanging=true')
+    v.put(x + 2, G + 3, z, 'lantern|hanging=true')
+    if role:
+        v.npc(x, G + 1, z, S.faction, role, rank)
+
+
+def fish_rack(v, S, x, z, length=5, axis='x'):
+    """A fish-drying rack: two posts, a rail, hanging cod (kelp and string stand in) and a barrel."""
+    G = v.G
+    for k in range(length):
+        X, Z = (x + k, z) if axis == 'x' else (x, z + k)
+        if k in (0, length - 1):
+            v.fill(X, G + 1, Z, X, G + 3, Z, lg('dark_oak_log', 'y'))
+        else:
+            v.put(X, G + 3, Z, lg('stripped_spruce_log', axis))
+            v.put(X, G + 2, Z, r_pick(v.r, ['dried_kelp_block', 'hanging_roots', 'air']))
+    X, Z = (x + length, z) if axis == 'x' else (x, z + length)
+    v.put(X, G + 1, Z, st('barrel', facing='up'))
+
+
+def woodpile(v, S, x, z, w=3, h=2, axis='x'):
+    G = v.G
+    for k in range(w):
+        for y in range(h):
+            X, Z = (x + k, z) if axis == 'x' else (x, z + k)
+            v.put(X, G + 1 + y, Z, lg('spruce_log', 'z' if axis == 'x' else 'x'))
+    v.put(x + w - 1 if axis == 'x' else x, G + h + 1, z if axis == 'x' else z + w - 1, 'air')
+
+
+def haystack(v, S, x, z, h=3):
+    G = v.G
+    for dx in (0, 1):
+        for dz in (0, 1):
+            for y in range(h - 1 if dx or dz else h):
+                v.put(x + dx, G + 1 + y, z + dz, 'hay_block|axis=y')
+
+
+def bj_field(t, S, x1, z1, x2, z2, crop, fence=True):
+    """A fenced plot of crops in tilled rows with a water channel."""
+    G = t.G
+    r = t.r
+    for x in range(x1, x2 + 1):
+        for z in range(z1, z2 + 1):
+            edge = x in (x1, x2) or z in (z1, z2)
+            if edge and fence:
+                t.put(x, G + 1, z, 'dark_oak_fence')
+                continue
+            if (x - x1) % 3 == 1:
+                t.put(x, G, z, 'water')
+                t.put(x, G + 1, z, 'air')
+            else:
+                t.put(x, G, z, 'farmland|moisture=7')
+                t.put(x, G + 1, z, crop + '|age=%d' % r.choice((4, 5, 6, 7)) if crop in ('wheat', 'carrots', 'potatoes', 'beetroots') else crop)
+    if fence:
+        t.put((x1 + x2) // 2, G + 1, z2, st('dark_oak_fence_gate', facing='south', open=False, in_wall=False))
+
+
+# ---------------------------------------------------------------- the thing-stead, the barrow, the harbour
+def bj_ring(t, S, cx, cz, rad, n_, h=(4, 6), fire=True, benches=True):
+    """A ring of rune stones round a bonfire: the thing-stead where the clan judges and feasts."""
+    G = t.G
+    r = t.r
+    v = View(t, 0, 0, t.sx, t.sz)
+    for i in range(n_):
+        a = i * 2 * math.pi / n_ + .2
+        x, z = cx + round(math.cos(a) * rad), cz + round(math.sin(a) * rad)
+        f = ('west' if math.cos(a) > .5 else 'east' if math.cos(a) < -.5 else 'north' if math.sin(a) > 0 else 'south')
+        bj_rune_stone(v, S, x, z, r.randint(*h), f)
+    if fire:
+        t.disk(cx, G, cz, 2.6, 'cobblestone')
+        t.ring(cx, G + 1, cz, 2.2, slab('stone_brick'), 1)
+        t.put(cx, G + 1, cz, 'campfire|lit=true,signal_fire=false')
+        t.put(cx, G + 2, cz, 'air')
+    if benches:
+        for a in range(0, 8):
+            x, z = cx + round(math.cos(a * math.pi / 4) * (rad - 3)), cz + round(math.sin(a * math.pi / 4) * (rad - 3))
+            f = 'east' if x < cx - 1 else 'west' if x > cx + 1 else 'south' if z < cz else 'north'
+            t.soft(x, G + 1, z, prop('log_bench', f))
+
+
+def bj_stone_ship(t, S, cx, cz, length=17, beam=7, axis='z'):
+    """A ship setting: an outline of standing stones in the shape of a hull, the tall stems at both ends, a mast stone amidships."""
+    G = t.G
+    v = View(t, 0, 0, t.sx, t.sz)
+    mid = (length - 1) / 2
+    hb = beam // 2
+    for u in range(length):
+        w = round(hb * max(0.0, 1 - (abs(u - mid) / mid) ** 2.2) ** .6)
+        for j in {-w, w}:
+            x, z = (cx - length // 2 + u, cz + j) if axis == 'x' else (cx + j, cz - length // 2 + u)
+            end = u in (0, length - 1)
+            h = 5 if end else 1 + (1 if u % 3 == 0 else 0) + (1 if abs(u - mid) > mid * .6 else 0)
+            if end:
+                bj_rune_stone(v, S, x, z, h, 'south')
+            elif w:
+                t.fill(x, G + 1, z, x, G + h, z, mixer([('andesite', 3), ('stone', 2), ('mossy_cobblestone', 1)]))
+                t.put(x, G + h + 1, z, slab('stone_brick')) if h > 1 else None
+    x, z = (cx, cz) if True else (cx, cz)
+    bj_rune_stone(v, S, x, z, 6, 'south')
+
+
+def bj_barrow(t, S, cx, cz, rad=6, h=4, mobs=('frost_wight',), table='crypt'):
+    """A grass-covered burial mound with a stone door framed by two rune stones and a small chamber inside: a draugr spawner
+    guarding the grave goods."""
+    G = t.G
+    r = t.r
+    for x in range(cx - rad - 1, cx + rad + 2):
+        for z in range(cz - rad - 1, cz + rad + 2):
+            dd = math.hypot(x - cx, z - cz)
+            if dd > rad + .4:
+                continue
+            top = G + int(round(h * (1 - (dd / (rad + .5)) ** 2)))
+            for y in range(G, top + 1):
+                t.put(x, y, z, 'dirt' if y < top else ('moss_block' if r.random() < .25 else 'grass_block'))
+            if top > G and r.random() < .3:
+                t.put(x, top + 1, z, r.choice(['fern', 'short_grass', 'cornflower', 'dandelion']))
+    # chamber and passage (south side)
+    t.fill(cx - 2, G - 2, cz - 2, cx + 2, G - 2, cz + 4, 'cobblestone')
+    t.air(cx - 1, G - 1, cz - 1, cx + 1, G + 1, cz + 3)
+    for y in range(G - 1, G + 2):
+        for x in (cx - 2, cx + 2):
+            for z in range(cz - 2, cz + 5):
+                t.put(x, y, z, 'mossy_cobblestone' if r.random() < .5 else 'cobblestone')
+        t.put(cx, y, cz - 2, 'mossy_cobblestone')
+    t.fill(cx - 2, G + 2, cz - 2, cx + 2, G + 2, cz + 4, 'stone_bricks')
+    t.air(cx, G - 1, cz + 4, cx, G + 1, cz + 6)
+    for k in range(rad - 1, rad + 2):
+        t.put(cx, G, cz + k, 'air')
+    for mob in mobs:
+        t.spawn(cx - 1, G - 1, cz + 1, mob, 2, (300, 700), 4)
+    t.loot(cx + 1, G - 1, cz - 1, table + '_' + S.id, 'west')
+    t.put(cx, G + 1, cz + 4, 'air')
+    v = View(t, 0, 0, t.sx, t.sz)
+    # door: cobble frame, rune stones either side, a lantern
+    for dx in (-1, 1):
+        t.fill(cx + dx, G + 1, cz + rad - 1, cx + dx, G + 2, cz + rad - 1, 'mossy_cobblestone')
+    t.put(cx, G + 2, cz + rad - 1, 'stone_bricks')
+    for dx in (-3, 3):
+        bj_rune_stone(v, S, cx + dx, cz + rad + 1, 4, 'south')
+    t.put(cx, G + 1, cz + rad + 1, 'lantern|hanging=false')
+
+
+def bj_landing(t, S, x1, z1, x2, z2, ship=True, jetty=True):
+    """A fjord landing: a sunken pool with a plank jetty, a moored longship and a boat shed on the shore."""
+    G = t.G
+    bj_pool(t, S, x1, z1, x2, z2, 2)
+    if jetty:
+        bj_jetty(t, S, x1 + 3, z1 + 2, z2 - 1, G + 1, 3)
+    if ship:
+        info = SK.longship(t, x1 + 8, G - 1, z1 + (z2 - z1) // 2 + 2, 21, 7, 'x', 0.0, True, True, True, False, 0, False)
+        return info
+
+
+# ---------------------------------------------------------------- pieces
+def bj_core(t, S, walls, r, variant):
+    G = t.G
+    t.disk(C, G, C, 12, mixer([('gravel', 3), ('coarse_dirt', 2), ('cobblestone', 2), ('mossy_cobblestone', 1), ('andesite', 1)]))
+    t.ring(C, G, C, 12, 'mossy_cobblestone', 1.2)
+    if variant == 'a':
+        bj_ring(t, S, C, C, 8, 9, (4, 6))
+    else:
+        bj_stone_ship(t, S, C, C, 17, 7, 'z')
+        t.put(C, G + 1, C + 2, 'campfire|lit=true,signal_fire=false')
+    roles = [r.choice(ROLES) if r.random() < .6 else None for _ in range(8)]
+    k = 0
+    for xa, xb, face in ((2, 15, 'east'), (33, 46, 'west')):
+        for za, zb in ((3, 11), (13, 21), (28, 36), (38, 46)):
+            v = lot(t, xa, za, xb, zb, face)
+            bj_longhouse(v, S, v.w, v.d, roles[k], 2, roof=r.choice(['turf', 'shingle']))
+            k += 1
+    tree2(t, C, G + 1, 6, 12, 'spruce_log', 'spruce', 3.4)
+    tree2(t, C, G + 1, 42, 11, 'spruce_log', 'spruce', 3.2)
+    for x, z in ((19, 8), (29, 8), (19, 40), (29, 40)):
+        t.put(x, G + 1, z, S.fence)
+        t.put(x, G + 2, z, S.fence)
+        t.put(x, G + 3, z, S.lan())
+    t.put(C + 4, G + 1, 9, n('bounty_board'))
+    guard_posts(t, S, [(C - 5, 11), (C + 5, 38)])
+
+
+def bj_market(t, S, walls, r, variant):
+    G = t.G
+    if variant == 'a':
+        roles = ['merchant', 'alchemist', 'merchant', 'scholar', 'merchant', 'noble']
+        spots = [(24, 9), (36, 9), (11, 19), (38, 19), (36, 29), (11, 27)]
+        for k, ((x, z), role) in enumerate(zip(spots, roles)):
+            bj_stall(t, S, x, z, role, 3 if role == 'noble' else 1 + k % 3, 7, k)
+        v = lot(t, 2, 33, 13, 42, 'east')
+        bj_smithy(v, S, v.w, v.d, 3)
+        v = lot(t, 38, 33, 44, 40, 'west')
+        bj_storehouse(v, S, v.w, v.d)
+        wv = View(t, 0, 0, t.sx, t.sz)
+        fish_rack(wv, S, 3, 6, 5, 'x')
+        fish_rack(wv, S, 40, 28, 5, 'x')
+        woodpile(wv, S, 3, 13, 4, 2)
+        for x in (C - 6, C + 6):
+            for z in range(6, 28, 7):
+                t.put(x, G + 1, z, st('barrel', facing='up'))
+    else:
+        bj_landing(t, S, 4, 28, 28, 41)
+        wv = View(t, 0, 0, t.sx, t.sz)
+        for k, ((x, z), role) in enumerate((((38, 10), 'merchant'), ((38, 20), 'alchemist'), ((11, 9), 'merchant'))):
+            bj_stall(t, S, x, z, role, 1 + k, 7, k)
+        v = lot(t, 36, 30, 45, 40, 'west')
+        bj_longhouse(v, S, v.w, v.d, 'smith', 2, roof='turf')
+        fish_rack(wv, S, 31, 33, 5, 'z')
+        fish_rack(wv, S, 31, 24, 4, 'x')
+        woodpile(wv, S, 20, 6, 4, 2)
+        haystack(wv, S, 4, 20)
+    t.put(C - 2, G + 1, 4, n('bounty_board'))
+    lamps_round(t, S, 4, 4, 44, 40, 10)
+    guard_posts(t, S, [(6, 40), (42, 40)])
+
+
+def bj_annex(t, S, walls, r, variant):
+    G = t.G
+    wv = View(t, 0, 0, t.sx, t.sz)
+    if variant in ('hall', 'hall_b'):
+        w, d = (13, 28) if variant == 'hall' else (11, 24)
+        v = lot(t, C - w // 2, 3, C - w // 2 + w - 1, 3 + d - 1, 'north')
+        bj_longhouse(v, S, w, d, None, 4, hall=True, roof='shingle')
+        for x in (C - 9, C + 9):
+            for z in range(4, 30, 6):
+                bj_rune_stone(wv, S, x, z, 3 + z % 3, 'east' if x < C else 'west')
+        for x, f in ((3, 'east'), (36, 'west')):
+            v2 = lot(t, x, 6, x + 9, 17, f)
+            bj_longhouse(v2, S, v2.w, v2.d, r.choice(ROLES), 2, roof='turf')
+            v3 = lot(t, x, 24, x + 8, 33, f)
+            bj_longhouse(v3, S, v3.w, v3.d, None, 2, roof='turf') if variant == 'hall' else bj_storehouse(lot(t, x, 24, x + 4, 30, f), S, 5, 7)
+        guard_posts(t, S, [(C - 4, 2), (C + 4, 2)])
+    else:
+        v = lot(t, C - 7, 3, C + 7, 25, 'north')
+        bj_stave(v, S, 4)
+        for z in range(30, 40, 3):
+            for x in range(10, 40, 4):
+                if abs(x - C) > 3:
+                    bj_rune_stone(wv, S, x, z, 2 + (x + z) % 3, 'south')
+        for x, f in ((3, 'east'), (38, 'west')):
+            v2 = lot(t, x, 6, x + 8, 17, f)
+            bj_longhouse(v2, S, v2.w, v2.d, r.choice(ROLES), 2, roof='turf')
+        guard_posts(t, S, [(C - 4, 2), (C + 4, 2)])
+    street_lamps(t, S, 12)
+
+
+def bj_district(t, S, walls, r, variant):
+    G = t.G
+    wv = View(t, 0, 0, t.sx, t.sz)
+    qs = lots(walls)
+    for i, (x1, z1, x2, z2, quad) in enumerate(qs):
+        face = toward_cross(quad)
+        kind = variant
+        if variant == 'mixed':
+            kind = ['longhouses', 'crofts', 'smithy', 'crofts'][(i + r.randrange(4)) % 4]
+        if kind == 'longhouses':
+            for k, (a, b) in enumerate(((x1, x1 + 8), (x1 + 11, x2))):
+                dd = r.choice((14, 16, 18, z2 - z1 + 1))
+                za, zb = (z1, z1 + dd - 1) if face == 'north' else (z2 - dd + 1, z2)
+                if face == 'north':
+                    za, zb = z2 - dd + 1, z2
+                    za, zb = (za, zb)
+                v = lot(t, a, z2 - dd + 1 if face == 'south' else z1, b, z2 if face == 'south' else z1 + dd - 1, face)
+                bj_longhouse(v, S, v.w, v.d, r.choice(ROLES) if (k == 0 and r.random() < .4) else None, 2, roof=r.choice(['turf', 'shingle', 'turf']))
+        elif kind == 'crofts':
+            v = lot(t, x1, z1 if face == 'north' else z2 - 10, x1 + 6, z1 + 10 if face == 'north' else z2, face)
+            bj_longhouse(v, S, 7, 11, None, 2, roof='turf', wh=3) if (v.w, v.d) == (7, 11) else bj_longhouse(v, S, v.w, v.d, None, 2, roof='turf')
+            sv = lot(t, x2 - 4, z1 if face == 'north' else z2 - 6, x2, z1 + 6 if face == 'north' else z2, face)
+            bj_storehouse(sv, S, sv.w, sv.d)
+            bj_field(t, S, x1 + 9, z1 if face == 'south' else z1 + 12, x2 - 6, z1 + 8 if face == 'south' else z2 - 1, r.choice(['wheat', 'carrots', 'potatoes']))
+            haystack(wv, S, x2 - 3, z2 - 8 if face == 'south' else z1 + 9)
+            tree2(t, x1 + 12, G + 1, (z1 + z2) // 2, 8, S.tree2[0], S.tree2[1], 2.6)
+        else:  # smithy yard
+            v = lot(t, x1 + 2, z1 + 2 if face == 'south' else z2 - 14, x1 + 12, z1 + 14 if face == 'south' else z2 - 2, face)
+            bj_smithy(v, S, v.w, v.d, 2)
+            woodpile(wv, S, x2 - 5, z1 + 3, 4, 2)
+            haystack(wv, S, x2 - 3, z1 + 8)
+            fish_rack(wv, S, x1 + 14, z2 - 3, 5, 'x') if x1 + 19 < 46 else None
+    street_lamps(t, S, 10)
+
+
+def bj_ward(t, S, walls, r, variant):
+    G = t.G
+    wv = View(t, 0, 0, t.sx, t.sz)
+    qs = lots(walls)
+    west = 'w' in walls
+    for i, (x1, z1, x2, z2, quad) in enumerate(qs):
+        face = toward_cross(quad)
+        if variant == 'shrine' and i == 0:
+            cx, cz = (x1 + x2) // 2, (z1 + z2) // 2
+            bj_ring(t, S, cx, cz, 7, 8, (3, 5), True, True)
+            continue
+        if variant == 'shrine' and i == 1:
+            bj_barrow(t, S, (x1 + x2) // 2, (z1 + z2) // 2 - 1, 6, 4, ('frost_wight',), 'crypt')
+            continue
+        if variant == 'tower' and i == (2 if west else 3):
+            tx = x1 + 1 if west else x2 - 7
+            v = lot(t, tx, z2 - 8, tx + 6, z2 - 2, 'south')
+            bj_tower(v, S, 7)
+            for z in range(z1 + 2, z1 + 14, 4):             # training yard: straw dummies and a shield rack
+                t.fill(x2 - 3 if west else x1 + 3, G + 1, z, x2 - 3 if west else x1 + 3, G + 2, z, 'hay_block')
+                t.put(x2 - 3 if west else x1 + 3, G + 3, z, S.crest)
+            v2 = lot(t, x1 + 2, z1, x1 + 10, z1 + 8, face)
+            bj_longhouse(v2, S, v2.w, v2.d, None, 2, roof='shingle')
+            continue
+        if x2 - x1 >= 14 and z2 - z1 >= 14 and r.random() < .5:
+            v = lot(t, x1 + 2, z1, x1 + 10, z2, face)
+            bj_longhouse(v, S, v.w, v.d, None, 2, roof=r.choice(['turf', 'shingle']))
+            sv = lot(t, x1 + 13, z1 if face == 'north' else z2 - 6, x1 + 17, z1 + 6 if face == 'north' else z2, face)
+            bj_storehouse(sv, S, sv.w, sv.d)
+        else:
+            for k, (a, b) in enumerate(((x1, x1 + 6), (x1 + 8, min(x2, x1 + 14)))):
+                if b - a >= 6:
+                    zz = (z1 + 9, z2) if face == 'south' else (z1, z1 + 10)
+                    v = lot(t, a, zz[0], b, zz[1], face)
+                    bj_longhouse(v, S, v.w, v.d, None, 2, roof='turf')
+            tree2(t, (x1 + x2) // 2, G + 1, z1 + (3 if face == 'south' else z2 - z1 - 3), 9, S.tree[0], S.tree[1], 2.6)
+    street_lamps(t, S, 12)
+
+
+# ---------------------------------------------------------------- the palisade
+def bj_wall(v, S, gate=False, towers=(), h=None):
+    """The steading's boundary (the wall row is 45, outside is local south): a stone sill, a double stockade of log stakes of
+    uneven height behind iron-banded cross beams, round shields on the outer face, lanterns on the tall posts and a raised
+    fighting step behind. The gate is a carved portal: two tall posts with dragon heads, a lintel with crossed horns, banners
+    and braziers. Corner towers are timber watchtowers set inward."""
+    G = v.G
+    r = v.r
+    H = h or 6
+    LOG = 'dark_oak_log'
+    for u in range(CELL):
+        if gate and abs(u - C) <= 2:
+            continue
+        top = G + H - (1 if u % 3 == 0 else 0) - (1 if u % 5 == 2 else 0)
+        v.put(u, G, 45, 'cobblestone' if u % 4 else 'mossy_cobblestone')
+        v.fill(u, G + 1, 45, u, top, 45, lg('spruce_log' if u % 2 else LOG, 'y'))
+        v.put(u, top + 1, 45, stairs('dark_oak', 'south', 'bottom') if u % 2 else 'dark_oak_slab|type=bottom')
+        if u % 2 == 0:                                  # the outer rank: shorter stakes
+            v.fill(u, G + 1, 46, u, G + H - 2, 46, lg(LOG, 'y'))
+            v.put(u, G + H - 1, 46, stairs('dark_oak', 'south', 'bottom'))
+        v.put(u, G + 4, 44, 'spruce_planks' if u % 3 else 'dark_oak_planks')          # the fighting step
+        v.put(u, G + 3, 44, 'air')
+        if u % 4 == 1:
+            v.put(u, G + 5, 44, 'dark_oak_fence')
+    for u in range(0, CELL, 6):                         # iron-banded cross beams and shields
+        if gate and abs(u - C) <= 4:
+            continue
+        v.put(u, G + 3, 47, S.crest if (u // 6) % 2 else S.inlay)
+        v.put(u + 1, G + 3, 47, 'air')
+    for u in range(4, CELL, 8):
+        if gate and abs(u - C) <= 4:
+            continue
+        v.put(u, G + H + 2, 45, 'lantern|hanging=false')
+        v.fill(u, G + H, 45, u, G + H + 1, 45, lg(LOG, 'y'))
+    if gate:
+        for u in (C - 3, C + 3):
+            v.fill(u, G, 45, u, G + H + 5, 45, lg(LOG, 'y'))
+            v.fill(u, G + 1, 44, u, G + H + 2, 44, lg('stripped_dark_oak_log', 'y'))
+            v.fill(u, G + 1, 46, u, G + H + 1, 46, lg('stripped_dark_oak_log', 'y'))
+            v.put(u, G + H + 6, 45, 'dark_oak_planks')
+            dragon_head(v, S, u, G + H + 7, 45, 'south')
+            v.put(u, G + H + 5, 47, S.crest)
+            v.put(u, G + 4, 47, S.inlay)
+        for u in range(C - 3, C + 4):
+            v.put(u, G + H + 2, 45, lg('stripped_dark_oak_log', 'x'))
+            v.put(u, G + H + 3, 45, 'dark_oak_planks' if u % 2 else S.inlay)
+            v.put(u, G + H + 1, 45, 'dark_oak_fence') if abs(u - C) == 2 else None
+        for u in range(C - 2, C + 3):
+            v.put(u, G, 45, 'cobblestone')
+            v.put(u, G, 46, 'gravel')
+            v.put(u, G + H + 4, 45, 'dark_oak_slab|type=bottom')
+        v.put(C, G + H + 3, 46, S.ban('south'))
+        v.put(C - 2, G + H + 1, 46, S.lan('south'))
+        v.put(C + 2, G + H + 1, 46, S.lan('south'))
+        v.fill(C - 2, G + 1, 45, C + 2, G + H + 1, 45, 'air')
+        for u in (C - 2, C + 2):
+            v.put(u, G + H + 2, 45, 'dark_oak_planks')
+        for k in (-1, 1):
+            v.put(C + k, G + H + 2, 45, 'dark_oak_planks')
+            v.put(C + k, G + H + 3, 45, S.crest)
+        v.put(C, G + H + 3, 45, 'dark_oak_log|axis=y')
+        v.put(C, G + H + 4, 45, 'dark_oak_planks')
+        dragon_head(v, S, C, G + H + 5, 45, 'south')
+    for end in towers:
+        ox = 0 if end == 'l' else CELL - 7
+        bj_tower(View(v, ox, 39, 7, 7, 2), S, 7, guards=True)
+
+
 # ================================================================ loot, structure sets, exclusion zones, gallery
 ITEMS = {p.stem for p in (ROOT / 'src/main/resources/assets/noctis/items').glob('*.json')}
 CLAN_LOOT = {
@@ -3246,6 +4302,14 @@ CLAN_LOOT = {
             charms=['inquisitor_rosary', 'zealots_seal', 'dawn_sigil', 'eclipse_ward'], weapons=['pepperbox_revolver', 'flintlock_pistol', 'hunters_crossbow', 'silver_flintlock'],
             oath=['oath_dawn', 'oath_gunwarden', 'oath_arcanum', 'oath_nightblade'], book='codex_dawn'),
 }
+BJORN_LOOT = dict(
+    mats=['minecraft:honeycomb', 'minecraft:honey_bottle', 'beast_pelt', 'beast_pelt', 'moonsteel', 'wolfsbane'],
+    runes=['rune_aegis', 'rune_ward', 'rune_lupus', 'rune_fang'], sets=['bjorn'],
+    brews=['beast_draught', 'moon_draught', 'barkskin_salve', 'wildheart_salve', 'minecraft:honey_bottle'],
+    charms=['fetish_bear', 'fetish_wolf', 'wolfking_torc', 'pelt_totem', 'fang_pendant', 'bone_ward'],
+    weapons=['skullsplitter', 'moonclaw', 'twin_kukris'], oath=['oath_bjorn'], book='codex_frost',
+    extra=[('honeycomb', 7, 2, 6), ('honey_bottle', 6, 1, 3), ('iron_axe', 3, 1, 1), ('cooked_porkchop', 6, 1, 4), ('leather', 5, 2, 6)])
+BJORN.loot = BJORN_LOOT
 GEHENA_LOOT = {'thorns': ['royal_garnet', 'rose_oath', 'hemolite'], 'pale': ['veil_silver', 'veil_charm', 'umbral_quartz'],
                'cinder': ['cinder_opal', 'ember_pact', 'ember_core'], 'ashen': ['veil_silver', 'rime_heart', 'umbral_quartz'],
                'penitent': ['cinder_opal', 'zealot_sigil', 'ember_core']}
@@ -3277,20 +4341,21 @@ def _pool(rolls, entries):
 def loot_table(kind, S):
     """Tiered chest loot: the faction's materials, runes, brews, gear (initiate to ascendant/eternal by
     tier), amulets and, in Gehena, the house gems and charms."""
-    c = CLAN_LOOT[S.clan]
+    c = getattr(S, 'loot', None) or CLAN_LOOT[S.clan]
     tier = KIND_TIER[kind] + (1 if S.gehena and kind not in ('hoard',) else 0)
     tier = min(tier, 4)
     gear = ['initiate_', '', 'exalted_', 'ascendant_'][tier - 1]
     pieces = ['blade', 'helmet', 'chestplate', 'leggings', 'boots']
     gem = GEHENA_LOOT.get(S.id.split('_')[0], []) if S.gehena else []
     pools = []
-    mats = [_e(m, 6, 1, 2 + tier) for m in c['mats']] + [_e('blood_vial', 4, 1, 3), _e('ichor', 3, 1, tier + 1)]
+    mats = [_e(m, 6, 1, 2 + tier) for m in c['mats']] + ([] if 'extra' in c else [_e('blood_vial', 4, 1, 3), _e('ichor', 3, 1, tier + 1)])
     mats += [_e(g, 6, 1, 2 + tier) for g in gem[:1]] + [_e(g, 3, 1, 2) for g in gem[2:]]
     van = {1: [('bread', 8, 1, 4), ('cooked_mutton', 6, 1, 3), ('candle', 6, 1, 4), ('emerald', 5, 1, 3), ('iron_ingot', 5, 1, 3), ('book', 3, 1, 2), ('string', 3, 1, 4)],
            2: [('emerald', 8, 2, 6), ('gold_ingot', 6, 1, 4), ('iron_ingot', 6, 2, 5), ('experience_bottle', 4, 1, 3), ('golden_carrot', 3, 1, 3), ('name_tag', 1, 1, 1)],
            3: [('emerald', 8, 3, 9), ('gold_ingot', 6, 2, 6), ('diamond', 4, 1, 2), ('golden_apple', 3, 1, 1), ('experience_bottle', 5, 2, 5), ('ender_pearl', 3, 1, 2)],
            4: [('diamond', 7, 1, 4), ('emerald', 7, 5, 14), ('netherite_scrap', 3, 1, 2), ('golden_apple', 5, 1, 3), ('enchanted_golden_apple', 1, 1, 1),
                ('experience_bottle', 6, 3, 8), ('echo_shard', 2, 1, 2)]}[tier]
+    van += c.get('extra', [])
     pools.append(_pool((2, 3 + tier), [_e('minecraft:' + a, w, lo, hi) for a, w, lo, hi in van]))
     if kind in ('house', 'shop', 'crypt', 'treasury', 'hoard'):
         pools.append(_pool((1, 2 + tier), mats))
@@ -3343,7 +4408,7 @@ LOOT_SOURCES = []
 SETS = {
     'dominions': dict(spacing=52, separation=24, salt=51740001,
                       members=[('vesper_town', 3), ('frostfang_lodge', 3), ('dawn_bastion', 3), ('vesper_castle', 2), ('frostfang_hold', 2),
-                               ('dawn_citadel', 2), ('hunters_keep', 2)], exclude=7, avoid='giants_overworld'),
+                               ('dawn_citadel', 2), ('hunters_keep', 2), ('bjornheim_steading', 3)], exclude=7, avoid='giants_overworld'),
     'gehena_cities': dict(spacing=64, separation=32, salt=51740002,
                           members=[('thorn_capital', 1), ('pale_necropolis', 1), ('cinder_forge_city', 1), ('ashen_warcamp', 1), ('penitent_fortress', 1)],
                           exclude=10, avoid='giants_gehena'),
@@ -3374,6 +4439,23 @@ def structure_dim(sid):
                  'small_end_islands', 'end_barrens', 'the_end') for x in names):
         return 'other'
     return 'overworld'
+
+
+def register_members(names):
+    """Add the settlements `names` to the member list of their set (existing placement and members stay untouched)."""
+    report = []
+    for sname, spec in SETS.items():
+        path = W / 'structure_set' / (sname + '.json')
+        if not path.exists():
+            continue
+        js = json.loads(path.read_text(encoding='utf-8'))
+        have = {e['structure'] for e in js['structures']}
+        for m, w in spec['members']:
+            if m in names and n(m) not in have and (W / 'structure' / (m + '.json')).exists():
+                js['structures'].append({'structure': n(m), 'weight': w})
+                report.append((m, js['placement'].get('spacing'), js['placement'].get('separation'), js['placement'].get('salt'), 'joined ' + sname))
+        put_json(path, js)
+    return report
 
 
 def write_sets():
@@ -3533,6 +4615,20 @@ SPECS['frostfang_lodge'] = dict(
             ('ward_cabins', ft_ward, 'cabins', 'ward'), ('ward_shrine', ft_ward, 'shrine', 'ward')],
     gore={'*': dict(bones=4, rack=1, splatter=2), 'core': dict(pikes=['hunter_head_pike', 'vampire_head_pike'], ring=4, bones=4, splatter=3)},
     street_args=dict(wcross=2), closeups=[('core_totems', 0, None), ('moot_hall', 2, None), ('longhouses', 0, 9)])
+SPECS['bjornheim_steading'] = dict(
+    style=BJORN, dim='overworld', G=4, H=48, wall='norse', outer=False, title='Bjornheim steading',
+    biomes=['minecraft:taiga', 'minecraft:snowy_taiga', 'minecraft:old_growth_pine_taiga', 'minecraft:old_growth_spruce_taiga', 'minecraft:grove',
+            'minecraft:snowy_plains', 'minecraft:windswept_hills', 'minecraft:windswept_forest'],
+    core_exits={'n': 'annex', 'e': 'district', 's': 'market', 'w': 'district'},
+    pieces=[('core_thing', bj_core, 'a', 'core'), ('core_ship', bj_core, 'b', 'core'),
+            ('market_stalls', bj_market, 'a', 'market'), ('market_harbour', bj_market, 'b', 'market'),
+            ('mead_hall', bj_annex, 'hall', 'annex'), ('mead_hall_b', bj_annex, 'hall_b', 'annex'), ('stave_church', bj_annex, 'stave', 'annex'),
+            ('longhouses', bj_district, 'longhouses', 'district'), ('steadings', bj_district, 'mixed', 'district'),
+            ('crofts', bj_district, 'crofts', 'district'), ('smithies', bj_district, 'smithy', 'district'),
+            ('ward_cottages', bj_ward, 'cottages', 'ward'), ('ward_shrine', bj_ward, 'shrine', 'ward'), ('ward_tower', bj_ward, 'tower', 'ward')],
+    gore={'*': dict(bones=2, rack=1), 'core': dict(pikes=['hunter_head_pike', 'skull_pike'], ring=2, bones=2)},
+    street_args=dict(wcross=2), closeups=[('core_thing', 0, None), ('mead_hall', 2, None), ('stave_church', 2, None), ('market_harbour', 2, None),
+                                           ('longhouses', 0, 9)])
 SPECS['dawn_bastion'] = dict(
     style=DAWN, dim='overworld', G=4, H=52, wall='curtain', outer=False, title='Dawn bastion',
     biomes=['noctis:gilded_hollow', 'minecraft:plains', 'minecraft:meadow', 'minecraft:sunflower_plains', 'minecraft:windswept_hills'],
@@ -3583,7 +4679,8 @@ def main(argv):
                         sum(len(SPAWNERS.get(i, [])) for i in ids), sum(CHESTS.get(i, 0) for i in ids)))
         print(f'  {sid}: {len(built)} pieces, {len(npcs)} npc markers, {time.time() - t0:.0f}s', flush=True)
     used = write_town_loot()
-    report = write_sets()
+    # a filtered run only registers its settlements in their set: rewriting the sets would re-patch every other structure's placement
+    report = register_members(only) if only else write_sets()
     print(f'loot tables: {len(used)}')
     print('settlement            dim        pieces  npcs  nobles  top-rank  spawners  chests')
     for row in summary:

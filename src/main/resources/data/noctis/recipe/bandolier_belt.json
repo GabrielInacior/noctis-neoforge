@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:leather",
+    "noctis:silver_ingot",
+    "noctis:silver_shot",
+    "noctis:silver_shot"
+  ],
+  "result": {
+    "id": "noctis:bandolier_belt"
+  }
+}

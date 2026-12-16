@@ -8,8 +8,8 @@ def path(name):
 def write(name,d):path(name+'.json').write_text(json.dumps(d,indent=2,ensure_ascii=False),encoding='utf8')
 D='data/noctis/';A='assets/noctis/';W=D+'worldgen/'
 names='grimorio calice presa medalha elixir espelho'.split()
-lang={'key.noctis.book':'Open Grimoire','key.noctis.form':'Transform','key.noctis.wheel':'Quick Arts','key.category.noctis.grimoire':'Noctis','dimension.noctis.limiar':'The Threshold'}
-for i,(id,title,recipe,color) in enumerate(zip(names,['Grimoire of Pacts','Crimson Chalice','Moon Fang','Dawn Medallion','Elixir of Oblivion','Threshold Mirror'],['book black_dye','bowl redstone spider_eye','bone leather amethyst_shard','iron_ingot gold_ingot coal','glass_bottle golden_apple milk_bucket','glass ender_pearl amethyst_shard'],['be375a','fa233e','73cdf5','ffc85e','62ebae','c471ff'])):
+lang={'key.noctis.book':'Open Pact Menu','key.noctis.form':'Transform','key.noctis.wheel':'Quick Arts','key.category.noctis.grimoire':'Noctis','dimension.noctis.limiar':'The Threshold'}
+for i,(id,title,recipe,color) in enumerate(zip(names,['Noctis Atlas','Crimson Chalice','Moon Fang','Dawn Medallion','Elixir of Oblivion','Threshold Mirror'],['book black_dye','bowl redstone spider_eye','bone leather amethyst_shard','iron_ingot gold_ingot coal','glass_bottle golden_apple milk_bucket','glass ender_pearl amethyst_shard'],['be375a','fa233e','73cdf5','ffc85e','62ebae','c471ff'])):
  lang['item.noctis.'+id]=title
  write(D+'recipe/'+id,dict(type='minecraft:crafting_shapeless',category='misc',ingredients=['minecraft:'+s for s in recipe.split()],result=dict(id='noctis:'+id)))
  write(A+'items/'+id,dict(model=dict(type='minecraft:model',model='noctis:item/'+id)))

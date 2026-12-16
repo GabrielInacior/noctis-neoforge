@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:thornhide_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:thornhide_weathervane",
+    "count": 1
+  }
+}

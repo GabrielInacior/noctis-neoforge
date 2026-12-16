@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "noctis:feral_vampire",
+      "required": false
+    },
+    {
+      "id": "noctis:vampire_bat",
+      "required": false
+    },
+    {
+      "id": "noctis:vampire_matriarch",
+      "required": false
+    },
+    {
+      "id": "noctis:vesper_folk",
+      "required": false
+    },
+    {
+      "id": "noctis:rose_widow",
+      "required": false
+    },
+    {
+      "id": "noctis:countess_maren",
+      "required": false
+    },
+    {
+      "id": "noctis:vharn",
+      "required": false
+    },
+    {
+      "id": "noctis:blood_leech",
+      "required": false
+    }
+  ]
+}

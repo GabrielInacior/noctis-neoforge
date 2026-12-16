@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "BNB",
+    "PIP"
+  ],
+  "key": {
+    "P": "noctis:mournwood_planks",
+    "B": "minecraft:black_dye",
+    "N": "minecraft:note_block",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:vesper_upright_piano",
+    "count": 1
+  }
+}

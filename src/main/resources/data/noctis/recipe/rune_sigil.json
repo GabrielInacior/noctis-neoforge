@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "minecraft:lapis_lazuli",
+    "noctis:iolite"
+  ],
+  "result": {
+    "id": "noctis:rune_sigil"
+  }
+}

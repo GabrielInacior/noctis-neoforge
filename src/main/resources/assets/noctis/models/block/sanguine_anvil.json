@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "top": "noctis:block/sanguine_anvil_top",
+    "body": "noctis:block/sanguine_anvil_body",
+    "particle": "noctis:block/sanguine_anvil_body"
+  }
+}

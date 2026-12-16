@@ -9,8 +9,9 @@ tags/worldgen/biome/has_structure/<id>.json, loot_table/chests/<id>.json, review
 scratchpad and gallery sheets in docs/gallery.
 """
 import math, random, json, sys, os, io, zipfile
+import tempfile
 from pathlib import Path
-from nbtlib import Compound, List, Int, Double, Byte, String, File
+from nbtlib import Compound, List, Int, Double, Byte, String, File, Short
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import palette
@@ -19,9 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
 D = RES / 'data/noctis'
 W = D / 'worldgen'
-SCRATCH = Path(os.environ.get('NOCTIS_SCRATCH', r'C:\Users\gabri\AppData\Local\Temp\claude\s\774487690546\scratchpad\structures'))
+SCRATCH = Path(os.environ.get('NOCTIS_SCRATCH', str(Path(tempfile.gettempdir()) / 'noctis-scratch' / 'structures')))
 GAL = ROOT / 'docs/gallery'
-SCRATCH2 = Path(os.environ.get('NOCTIS_SCRATCH2', r'C:\Users\gabri\AppData\Local\Temp\claude\s\774487690546\scratchpad\structures2'))
+SCRATCH2 = Path(os.environ.get('NOCTIS_SCRATCH2', str(Path(tempfile.gettempdir()) / 'noctis-scratch' / 'structures2')))
 
 
 def put_json(p, v):
@@ -203,9 +204,14 @@ class T:
                         s.b[(x, y, z)] = 'air'
 
     # roofs -------------------------------------------------------------
-    def gable(s, x1, z1, x2, z2, y0, axis, mat, core, p=1, oh=1, end=None, endwin=None, ridge=None, finial=None, eave=True, mix=None):
+    def gable(s, x1, z1, x2, z2, y0, axis, mat, core, p=1, oh=1, end=None, endwin=None, ridge=None, finial=None, eave=True, mix=None,
+              line=None, vane=False):
         """Roof over the rectangle with the ridge along axis ('x' or 'z'); p is rise per step.
-        eave: corbel brackets under the overhang; finial: block stacked on both ridge ends; mix: [(stair base, weight)]."""
+        eave: corbel brackets under the overhang; finial: block stacked on both ridge ends; mix: [(stair base, weight)].
+        line: bloodline whose rooftop.py family builds the roof (shingle stairs, curved eave stairs with brackets, ridge cap and
+        ridge ends); vane: a weathervane on the middle of the ridge."""
+        if line:
+            return s.gable_line(x1, z1, x2, z2, y0, axis, line, p, oh, end, endwin, eave, vane)
         if axis == 'x':
             a1, a2, b1, b2 = z1 - oh, z2 + oh, x1 - oh, x2 + oh
             lo, hi = 'south', 'north'
@@ -270,8 +276,125 @@ class T:
                             s.put(X, y, Z, endwin)
         return top_y
 
-    def hip(s, x1, z1, x2, z2, y0, mat, core, p=1, oh=1, cap=None, eave=True):
-        """Pyramid/hip roof; ends in a ridge or point."""
+    def gable_line(s, x1, z1, x2, z2, y0, axis, line, p, oh, end, endwin, eave, vane):
+        """Gable roof from the rooftop family: layered pitch, curved eave stairs on the lowest course, carved brackets under
+        the overhang, a verge of upside-down stairs, a crest along the ridge with up-swept ends and an optional weathervane."""
+        sh = n(line + '_shingle')
+        core = sh
+        if axis == 'x':
+            a1, a2, b1, b2 = z1 - oh, z2 + oh, x1 - oh, x2 + oh
+            lo, hi, out_lo, out_hi, rid = 'south', 'north', 'north', 'south', 'north'
+        else:
+            a1, a2, b1, b2 = x1 - oh, x2 + oh, z1 - oh, z2 + oh
+            lo, hi, out_lo, out_hi, rid = 'east', 'west', 'west', 'east', 'east'
+        ends = ('west', 'east') if axis == 'x' else ('north', 'south')
+        top_y = 0
+        def at(a, b, y, k, soft=False):
+            X, Z = (b, a) if axis == 'x' else (a, b)
+            (s.soft if soft else s.put)(X, y, Z, k)
+        wide = (a2 - a1) % 2 == 1
+        for a in range(a1, a2 + 1):
+            d = min(a - a1, a2 - a)
+            top = y0 + d * p
+            top_y = max(top_y, top)
+            face = lo if a - a1 < a2 - a else hi if a - a1 > a2 - a else None
+            for b in range(b1, b2 + 1):
+                edge = b in (b1, b2)
+                if face:
+                    kind = '_eave_stairs' if d == 0 else '_shingle_stairs'
+                    at(a, b, top, st(n(line + kind), facing=face, half='bottom'))
+                    for y in range(top - p + 1 if d else top, top):
+                        at(a, b, y, core)
+                    if d and not edge and p == 1:
+                        at(a, b, top - p, st(n(line + '_shingle_stairs'), facing=OPP[face], half='top'))
+                    if edge and d:
+                        at(a, b, top - 1, st(n(line + '_shingle_stairs'), facing=OPP[face], half='top'), True)
+                    if d == 0 and eave and not edge:
+                        under = st(n(line + '_shingle_stairs'), facing=face, half='top') if (b - b1) % 2 == 0 else \
+                            st(n(line + '_eave_bracket'), facing=out_lo if face == lo else out_hi)
+                        at(a, b, top - 1, under, True)
+                else:
+                    at(a, b, top, core)
+                    for y in range(top - p + 1, top):
+                        at(a, b, y, core)
+                    if not wide:
+                        at(a, b, top + 1, st(n(line + '_ridge_cap'), facing=rid))
+                    else:
+                        at(a, b, top + 1, st(n(line + '_ridge_half'), facing=out_lo))
+            if wide and d == (a2 - a1) // 2:
+                for b in range(b1, b2 + 1):
+                    at(a, b, top + 1, st(n(line + '_ridge_half'), facing=out_hi))
+        mid = (a1 + a2) // 2
+        if not wide:
+            for b, outw in ((b1, ends[0]), (b2, ends[1])):
+                at(mid, b, top_y + 1, st(n(line + '_ridge_end'), facing=outw))
+            if vane and b2 - b1 >= 8:
+                at(mid, (b1 + b2) // 2, top_y + 2, st(n(line + '_weathervane'), facing=rid))
+        if end:
+            for a in range(a1 + oh, a2 - oh + 1):
+                d = min(a - a1, a2 - a)
+                top = y0 + d * p
+                for b in ((x1, x2) if axis == 'x' else (z1, z2)):
+                    for y in range(y0, top):
+                        at(a, b, y, end)
+            if endwin:
+                peak = y0 + ((a2 - a1) // 2) * p
+                for b in ((x1, x2) if axis == 'x' else (z1, z2)):
+                    for y in range(y0 + 1, max(y0 + 2, peak - 2)):
+                        for a in ([mid] if not wide else [mid, mid + 1]):
+                            at(a, b, y, endwin)
+        return top_y
+
+    def hip_line(s, x1, z1, x2, z2, y0, line, p, oh, eave):
+        """Hip roof from the rooftop family: curved eave stairs and brackets on the lowest ring, ridge cap with up-swept ends,
+        a finial on a pyramid apex."""
+        sh = n(line + '_shingle')
+        x1 -= oh; z1 -= oh; x2 += oh; z2 += oh
+        d = 0
+        top_ring = None
+        while x1 <= x2 and z1 <= z2:
+            y = y0 + d * p
+            for x in range(x1, x2 + 1):
+                for z in range(z1, z2 + 1):
+                    if x in (x1, x2) or z in (z1, z2):
+                        if x1 == x2 or z1 == z2:
+                            top_ring = (x1, z1, x2, z2, y)
+                            s.put(x, y, z, sh)
+                            continue
+                        f = 'south' if z == z1 else 'north' if z == z2 else 'east' if x == x1 else 'west'
+                        kind = n(line + ('_eave_stairs' if d == 0 else '_shingle_stairs'))
+                        if (x in (x1, x2)) and (z in (z1, z2)):
+                            f = {(x1, z1): 'east', (x2, z1): 'south', (x2, z2): 'west', (x1, z2): 'north'}[(x, z)]
+                            s.put(x, y, z, st(kind, facing=f, half='bottom', shape='outer_right'))
+                        else:
+                            s.put(x, y, z, st(kind, facing=f, half='bottom'))
+                            if d == 0 and eave:
+                                outw = OPP[f]
+                                s.soft(x, y - 1, z, st(n(line + '_shingle_stairs'), facing=f, half='top') if (x + z) % 2 == 0 else
+                                       st(n(line + '_eave_bracket'), facing=outw))
+                        for yy in range(y - p + 1, y):
+                            s.put(x, yy, z, sh)
+            x1 += 1; z1 += 1; x2 -= 1; z2 -= 1; d += 1
+        if top_ring:
+            a, b, c, e, y = top_ring
+            if a == c and b == e:
+                s.put(a, y + 1, b, n(line + '_finial') + '|facing=north')
+            elif a == c:       # ridge along z
+                for z in range(b, e + 1):
+                    k = 'ridge_end' if z in (b, e) else 'ridge_cap'
+                    f = 'north' if z == b else 'south' if z == e else 'east'
+                    s.put(a, y + 1, z, st(n(line + '_' + k), facing=f))
+            else:              # ridge along x
+                for x in range(a, c + 1):
+                    k = 'ridge_end' if x in (a, c) else 'ridge_cap'
+                    f = 'west' if x == a else 'east' if x == c else 'north'
+                    s.put(x, y + 1, b, st(n(line + '_' + k), facing=f))
+        return y0 + d * p
+
+    def hip(s, x1, z1, x2, z2, y0, mat, core, p=1, oh=1, cap=None, eave=True, line=None):
+        """Pyramid/hip roof; ends in a ridge or point. line: build it from the rooftop.py family of a bloodline."""
+        if line:
+            return s.hip_line(x1, z1, x2, z2, y0, line, p, oh, eave)
         x1 -= oh; z1 -= oh; x2 += oh; z2 += oh
         d = 0
         while x1 <= x2 and z1 <= z2:
@@ -6377,6 +6500,202 @@ for _k in ('thorn_court', 'ivory_keep', 'cinder_palace'):
     REG[_k]['keep_set'] = True
 
 
+# ================================================================ BJORNHEIM: longships
+# ================================================================ BJORNHEIM: longships
+def bj_blk(name, fallback):
+    """The bjorn kit block when the decor generators have made it, else a vanilla stand-in."""
+    return n('bjorn_' + name) if A.blockstate('noctis:bjorn_' + name) else fallback
+
+
+class ShipMap:
+    """Maps ship coordinates (u along the keel from the bow, j across, y up) to template cells."""
+
+    def __init__(s, x0, z0, axis, flip):
+        s.x0, s.z0, s.axis, s.flip = x0, z0, axis, flip
+
+    def __call__(s, u, j, y):
+        u = -u if s.flip else u
+        return (s.x0 + u, y, s.z0 + j) if s.axis == 'x' else (s.x0 + j, y, s.z0 + u)
+
+    def face(s, sign):
+        """Compass facing of the along-ship direction `sign` (+1 toward the stern)."""
+        sign = -sign if s.flip else sign
+        return ('east' if sign > 0 else 'west') if s.axis == 'x' else ('south' if sign > 0 else 'north')
+
+    def across(s):
+        return 'z' if s.axis == 'x' else 'x'
+
+
+def ship_head(t, M, u, y, out, tail=False):
+    """The carved dragon head of a bow (looking `out`, -1 at the bow) or the curled tail of a stern post, standing on y."""
+    toward = M.face(-out)
+    away = M.face(out)
+    if tail:
+        t.put(*M(u + out, 0, y), stairs('dark_oak', toward, 'bottom'))
+        t.put(*M(u + out, 0, y + 1), stairs('dark_oak', toward, 'top'))
+        t.put(*M(u, 0, y), stairs('dark_oak', away, 'top'))
+        t.put(*M(u, 0, y + 1), 'dark_oak_slab|type=bottom')
+        return
+    t.put(*M(u, 0, y), 'dark_oak_planks')
+    t.put(*M(u + out, 0, y), stairs('dark_oak', toward, 'top'))                     # brow
+    t.put(*M(u + 2 * out, 0, y), stairs('dark_oak', away, 'bottom'))                # snout tip curling up
+    t.put(*M(u + out, 0, y - 1), 'dark_oak_slab|type=top')                          # lower jaw
+    t.put(*M(u, 0, y + 1), stairs('dark_oak', toward, 'bottom'))                    # crest
+    t.put(*M(u + out, 1, y), 'copper_block')
+    t.put(*M(u + out, -1, y), 'copper_block')
+
+
+def longship(t, x0, y0, z0, L=33, B=9, axis='x', wreck=0.0, mast=True, sail=True, shields=True, cargo=True, pitch=0, flip=False, rng=None):
+    """A clinker-built drakkar of length L and beam B. The keel runs along `axis` from (x0, z0) with the bow at u = 0 and its
+    lowest point at y0; `wreck` (0..1) breaks planks, mast and sail; `pitch` raises the bow by that many blocks (a beached ship).
+    Returns {'deck': y, 'chests': [(x, y, z)], 'bow': (x, z), 'stern': (x, z), 'mast': (x, z)}."""
+    r = rng or t.r
+    hb = B // 2
+    mid = (L - 1) / 2
+    M = ShipMap(x0, z0, axis, flip)
+    PL = ('spruce_planks', 'dark_oak_planks')
+    cross = M.across()
+
+    def wid(u):                      # half beam: full amidships, pinched to nothing at stem and stern
+        return hb * max(0.0, 1 - (abs(u - mid) / mid) ** 2.3) ** .62
+
+    def sheer(u):                    # the gunwale sweeps up toward the ends
+        return round(((abs(u - mid) / mid) ** 2.4) * 5)
+
+    def lift(u):                     # the keel rises toward the ends and with the pitch of a beached hull
+        return round(((abs(u - mid) / mid) ** 3) * 4) + round(pitch * (1 - u / (L - 1)))
+
+    def gun(u):
+        return y0 + lift(u) + 5 + sheer(u)
+
+    def bot(u, j, w):                # hull bottom at offset j: the bilge turns up toward the side
+        return y0 + lift(u) + int((abs(j) / max(w, 1)) ** 2 * 3.6 + .4)
+
+    for u in range(L):
+        w = round(wid(u))
+        for j in range(-w, w + 1):
+            aj = abs(j)
+            b = bot(u, j, w)
+            top = gun(u) if aj == w else bot(u, j + (1 if j >= 0 else -1), w)
+            for y in range(b, max(top, b) + 1):
+                if wreck and y > y0 + lift(u) + 1 and r.random() < wreck * (.5 if aj == w else .12):
+                    continue
+                t.put(*M(u, j, y), PL[(y + u // 3) % 2])
+            if aj == w:
+                t.put(*M(u, j, gun(u)), 'stripped_dark_oak_log|axis=' + axis)
+        for j in range(-w + 2, w - 1):                 # floorboards
+            if wreck < .9:
+                t.put(*M(u, j, bot(u, j, w) + 1), 'spruce_slab|type=bottom')
+        t.put(*M(u, 0, y0 + lift(u) - 1), 'dark_oak_log|axis=' + axis)       # keel
+    for u, out, tail in ((0, -1, False), (L - 1, 1, True)):
+        for y in range(y0 + lift(u), gun(u) + 3):
+            t.put(*M(u, 0, y), 'dark_oak_log|axis=y')
+        if not (wreck and tail and r.random() < .5):
+            ship_head(t, M, u, gun(u) + 3, out, tail)
+    for u in range(4, L - 3, 3):                      # thwarts
+        w = round(wid(u))
+        for j in range(-w + 1, w):
+            if not (wreck and r.random() < wreck * .4):
+                t.put(*M(u, j, bot(u, j, w) + 2), 'spruce_slab|type=top')
+    if shields:                                       # round shields on the strakes below the rail
+        crest, alt = bj_blk('crest', 'lapis_block'), bj_blk('inlay', 'blue_terracotta')
+        for u in range(5, L - 4, 2):
+            w = round(wid(u))
+            for side in (-1, 1):
+                if not (wreck and r.random() < wreck * .45):
+                    t.put(*M(u, side * (w + 1), gun(u) - 1), crest if (u // 2) % 2 else alt)
+    # mast, yard and a woad-and-white sail amidships
+    mu = round(L * .42)
+    mb = bot(mu, 0, round(wid(mu)))
+    info = {'deck': y0 + 1, 'chests': [], 'bow': M(0, 0, y0)[0::2], 'stern': M(L - 1, 0, y0)[0::2], 'mast': M(mu, 0, y0)[0::2]}
+    if mast:
+        t.put(*M(mu, 0, mb + 1), 'dark_oak_log|axis=y')
+        height = 15 if not wreck else int(5 + 5 * (1 - wreck))
+        for y in range(mb + 2, mb + 2 + height):
+            t.put(*M(mu, 0, y), 'spruce_log|axis=y')
+        top = mb + 2 + height
+        if wreck:                                     # a splintered stump; the yard and a rag of sail lie across the thwarts
+            t.put(*M(mu, 0, top), 'spruce_fence')
+            for k in range(-hb + 1, hb):
+                t.put(*M(mu + 2, k, mb + 3 + (k + hb) // 3), 'spruce_log|axis=' + cross)
+                if sail and abs(k) < 3:
+                    t.put(*M(mu + 2, k, mb + 4 + (k + hb) // 3), r.choice(['white_wool', 'blue_wool', 'white_wool']))
+        else:
+            yard = top - 2
+            for k in range(-hb - 1, hb + 2):
+                t.put(*M(mu, k, yard), 'spruce_log|axis=' + cross)
+            if sail:
+                for k in range(-hb, hb + 1):
+                    for y in range(yard - 8, yard):
+                        t.put(*M(mu, k, y), 'blue_wool' if abs(k) % 3 == 0 else 'white_wool')
+            t.put(*M(mu, 0, top), 'spruce_fence')
+            t.put(*M(mu, 0, top + 1), 'lightning_rod')
+    if cargo:                                         # barrels, a chest aft of the mast, a bale and a stern lantern
+        a = round(L * .62)
+        w = round(wid(a))
+        for j in (-w + 1, w - 1):
+            t.put(*M(a, j, bot(a, j, w) + 1), st('barrel', facing='up'))
+            t.put(*M(a + 1, j, bot(a + 1, j, w) + 1), st('barrel', facing='up'))
+        info['chests'].append(M(a + 3, 0, bot(a + 3, 0, round(wid(a + 3))) + 1))
+        t.put(*M(a + 5, 0, bot(a + 5, 0, round(wid(a + 5))) + 1), 'hay_block')
+    return info
+
+
+def bjorn_longship():
+    """A drakkar run aground on a shingle bank: clinker hull, dragon stem, broken mast and sail, shields on the rail, a chest in the
+    hold, drowned crew in spawners and a raider camp on the shore. Placed on the sea or river bed (OCEAN_FLOOR_WG), no foundation."""
+    G = 6
+    t = T('bjorn_longship', 46, 34, 26, G, 77)
+    r = t.r
+    cx, cz = 21, 13
+    for x in range(46):                                   # the bank the keel rests on: sand and gravel, shoaling out
+        for z in range(26):
+            d = ((x - cx) / 21) ** 2 + ((z - cz) / 11.5) ** 2
+            if d >= 1:
+                continue
+            top = G + int(round((1 - d) * 3.4))
+            for y in range(G - 1, top + 1):
+                t.put(x, y, z, 'gravel' if r.random() < .22 else 'sand' if y >= top - 1 else 'coarse_dirt' if r.random() < .15 else 'sand')
+    info = longship(t, 5, G + 2, cz, 33, 9, 'x', .42, True, True, True, True, 2, False)
+    ch = info['chests'][0]
+    t.chest(ch[0], ch[1], ch[2], 'bjorn_longship', 'north')
+    for dx, dz, mob in ((-6, 2, 'drowned_sailor'), (4, -2, 'drowned_sailor')):
+        x, z = info['mast'][0] + dx, cz + dz
+        y = G + 5
+        while t.at(x, y, z) not in (None, 'air') and y < G + 12:
+            y += 1
+        t.put(x, y, z, 'spawner')
+        t.tiles[(x, y, z)] = Compound(id=String('minecraft:mob_spawner'), SpawnData=Compound(entity=Compound(id=String(n(mob)))),
+                                      Delay=Short(20), MinSpawnDelay=Short(300), MaxSpawnDelay=Short(700), SpawnCount=Short(2),
+                                      MaxNearbyEntities=Short(4), RequiredPlayerRange=Short(14), SpawnRange=Short(4))
+    # the raiders' camp on the landward side: fire, log benches, a pelt, barrels, one guard
+    fx, fz = 17, 22
+    t.put(fx, G + 2, fz, 'campfire|lit=true,signal_fire=false')
+    for dx, dz, f in ((-2, 0, 'east'), (2, 0, 'west'), (0, 2, 'north')):
+        t.soft(fx + dx, G + 2, fz + dz, prop('log_bench', f))
+    t.soft(fx + 1, G + 2, fz - 2, prop('fur_rug', 'north'))
+    t.put(fx + 3, G + 2, fz - 1, st('barrel', facing='up'))
+    t.put(fx + 4, G + 2, fz - 1, st('barrel', facing='up'))
+    t.post(fx, G + 2, fz - 1, 'fang')
+    # shields and wreckage on the sand, an oar stuck upright
+    crest = bj_blk('crest', 'lapis_block')
+    for _ in range(6):
+        x, z = r.randrange(6, 38), r.choice([r.randrange(2, 6), r.randrange(21, 24)])
+        if t.at(x, G + 1, z) in (None, 'air') and t.at(x, G, z) not in (None, 'air'):
+            t.put(x, G + 1, z, r.choice([crest, 'spruce_slab|type=bottom', 'dark_oak_stairs|facing=north,half=bottom', 'barrel|facing=up', 'spruce_fence']))
+    for k in range(3):
+        t.put(30 + k * 3, G + 2, 20, 'spruce_fence')
+        t.put(30 + k * 3, G + 3, 20, 'spruce_slab|type=bottom')
+    return t
+
+
+reg(bjorn_longship, 'overworld', ['minecraft:beach', 'minecraft:snowy_beach', 'minecraft:stony_shore', 'minecraft:cold_ocean', 'minecraft:frozen_ocean',
+                                  'minecraft:deep_cold_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:river', 'minecraft:frozen_river'],
+    'none', 38, 14, 30310020, heightmap='OCEAN_FLOOR_WG', cuts=(10, 14))
+REG['bjorn_longship']['avoid_giants'] = 6
+
+
+
 # ================================================================ gore pass (blocks from br.noctis.Gore / tools/gore.py)
 # Trophies, remains, blood and working fires laid over finished templates. The same kit dresses the
 # templates built here (hook in main) and, through tools/gore_dressing.py, the checked-in NBT of the
@@ -6803,8 +7122,10 @@ def write_data(name, meta, size):
         {'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': n(name),
                                   'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
     if not meta.get('keep_set'):
-        put_json(W / 'structure_set' / (name + '.json'), {'structures': [{'structure': n(name), 'weight': 1}], 'placement': {
-            'type': 'minecraft:random_spread', 'spacing': meta['spacing'], 'separation': meta['sep'], 'salt': meta['salt']}})
+        placement = {'type': 'minecraft:random_spread', 'spacing': meta['spacing'], 'separation': meta['sep'], 'salt': meta['salt']}
+        if meta.get('avoid_giants'):        # same exclusion zone round the giants that the older overworld sets carry
+            placement['exclusion_zone'] = {'other_set': 'noctis:giants_overworld', 'chunk_count': meta['avoid_giants']}
+        put_json(W / 'structure_set' / (name + '.json'), {'structures': [{'structure': n(name), 'weight': 1}], 'placement': placement})
 
 
 def main(only):
@@ -6904,12 +7225,34 @@ def entry(name, w, lo, hi):
     return e
 
 
+def bjorn_loot(table):
+    """Raiders' plunder of the Bjornheim hold: honey and mead stores, pelts, axes, the clan's runes and gear, and coin."""
+    e = entry
+    gear = ['initiate_bjorn_' + p for p in ('helmet', 'chestplate', 'leggings', 'boots', 'blade')] + \
+           ['bjorn_' + p for p in ('helmet', 'chestplate', 'leggings', 'boots', 'blade')]
+    pools = [
+        {'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}, 'entries': [
+            e('minecraft:honeycomb', 8, 2, 6), e('minecraft:honey_bottle', 8, 1, 4), e(n('beast_pelt'), 8, 1, 4), e('minecraft:iron_axe', 3, 1, 1),
+            e(n('moonsteel'), 4, 1, 3), e(n('wolfsbane'), 3, 1, 3), e('minecraft:cooked_porkchop', 5, 2, 5), e('minecraft:leather', 5, 2, 6),
+            e(n('beast_draught'), 3, 1, 2), e(n('barkskin_salve'), 3, 1, 2)]},
+        {'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}, 'entries': [
+            e('minecraft:emerald', 8, 2, 6), e('minecraft:gold_ingot', 6, 1, 4), e('minecraft:iron_ingot', 7, 2, 5), e('minecraft:arrow', 4, 4, 12),
+            e('minecraft:experience_bottle', 3, 1, 3), {'type': 'minecraft:item', 'name': 'minecraft:book', 'weight': 3,
+                                                       'functions': [{'function': 'minecraft:enchant_randomly'}]}]},
+        {'rolls': 1, 'entries': [e(n(i), 4, 1, 1) for i in ('rune_aegis', 'rune_ward', 'rune_lupus', 'rune_fang', 'blank_rune')] +
+                                [e(n(g), 1, 1, 1) for g in gear] + [{'type': 'minecraft:empty', 'weight': 18}]}]
+    return {'type': 'minecraft:chest', 'pools': pools, 'random_sequence': n('chests/' + table)}
+
+
 def write_loot():
     for table, sid in LOOT_USED.items():
         meta = REG.get(sid, {})
         dim = meta.get('dim', 'overworld')
         lair = any(k in table for k in ('crypt', 'lair', 'undercroft', 'camp', 'pyre')) or table in ('vharn_citadel', 'nyx_sanctum', 'seraph_gate')
         tier = {'overworld': 2 if lair else 1, 'nether': 3, 'end': 3, 'gehena': 4}[dim]
+        if table.startswith('bjorn'):
+            put_json(D / 'loot_table/chests' / (table + '.json'), bjorn_loot(table))
+            continue
         key = next((k for k in THEME if table.startswith(k)), 'dawn')
         theme = THEME[key]
         pools = [

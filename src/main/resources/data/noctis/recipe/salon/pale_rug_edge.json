@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:light_gray_wool",
+    "minecraft:light_gray_wool",
+    "noctis:silver_nugget"
+  ],
+  "result": {
+    "id": "noctis:pale_rug_edge",
+    "count": 4
+  }
+}

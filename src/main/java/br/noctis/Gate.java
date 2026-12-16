@@ -108,24 +108,24 @@ final class Gate {
     var l = ctx.getLevel();
     if (!(l.getBlockState(ctx.getClickedPos()).is(frame()))) return InteractionResult.PASS;
     if (!(ctx.getPlayer() instanceof ServerPlayer p) || !(l instanceof ServerLevel level)) return InteractionResult.SUCCESS;
-    if (get(p, "gateStage") < 3 || get(p, "xp") < 20) {
-      say(p, "§7The frame is cold. Attune the key with the Cinder Heart and the Void Eye, and earn 20 renown.");
+    if (get(p, "gateStage") < 3 || Noctis.rank(p) < Noctis.GEHENA) {
+      say(p, T.tr("§7The frame is cold. Attune the key with the Cinder Heart and the Void Eye, and reach Blood Level %s.", Noctis.GEHENA));
       return InteractionResult.FAIL;
     }
     if (l.dimension() != Level.OVERWORLD && l.dimension() != Gehena.KEY) {
-      say(p, "§7The gate only opens between the Overworld and Gehena.");
+      say(p, T.tr("§7The gate only opens between the Overworld and Gehena."));
       return InteractionResult.FAIL;
     }
     var rite = scan(level, ctx.getClickedPos(), level.getServer().getTickCount());
     if (rite == null) {
-      say(p, "§7Profane Obsidian must enclose an empty upright space, at least 2 wide and 3 tall.");
+      say(p, T.tr("§7Profane Obsidian must enclose an empty upright space, at least 2 wide and 3 tall."));
       return InteractionResult.FAIL;
     }
     for (var r : RITES) if (r.inside.contains(rite.inside.getFirst())) return InteractionResult.SUCCESS;
     RITES.add(rite);
     level.playSound(null, rite.low, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 2, .5f);
     level.playSound(null, rite.low, SoundEvents.WITHER_SPAWN, SoundSource.BLOCKS, .6f, .5f);
-    say(p, "§4The blood remembers the way.");
+    say(p, T.tr("§4The blood remembers the way."));
     Deeds.award(p, "gate");
     return InteractionResult.SUCCESS;
   }
@@ -239,7 +239,7 @@ final class Gate {
     dest.sendParticles(new DustParticleOptions(0xb0102a, 1.6f), p.getX(), p.getY() + 1, p.getZ(), 80, .6, 1, .6, 0);
     dest.playSound(null, p.blockPosition(), Sounds.get("gate.travel"), SoundSource.PLAYERS, 1, 1);
     if (!home) {
-      say(p, "§4GEHENA   §f" + Gehena.HOUSES[Gehena.house(dest, p.blockPosition())]);
+      say(p, T.tr("§4GEHENA   §f%s", T.tr(Gehena.HOUSES[Gehena.house(dest, p.blockPosition())])));
       Deeds.award(p, "gehena");
     }
   }
@@ -273,7 +273,7 @@ final class Gate {
       if (t - data(p).getLongOr("gateSeen", 0) > 5) since = t;
       data(p).putLong("gateIn", since);
       data(p).putLong("gateSeen", t);
-      if (t - since == 20) say(p, "§4The blood pulls at you...");
+      if (t - since == 20) say(p, T.tr("§4The blood pulls at you..."));
       if (t - since >= 60) {
         data(p).remove("gateIn");
         cross(p);

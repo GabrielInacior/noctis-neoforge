@@ -80,8 +80,8 @@ final class Decor {
     // signature masonry with stairs and slabs. Colours come from tools/palette.py.
     for (var line : new String[] {
         "vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide",
-        "dawn", "gunwarden", "arcanum", "nightblade"}) {
-      int clan = line.matches("vesper|strigoi|lilin|draugr") ? 1 : line.matches("frost|moonhowl|bloodmaw|thornhide") ? 2 : 3;
+        "dawn", "gunwarden", "arcanum", "nightblade", "bjorn"}) {
+      int clan = line.matches("vesper|strigoi|lilin|draugr") ? 1 : line.matches("frost|moonhowl|bloodmaw|thornhide|bjorn") ? 2 : 3;
       if (!line.matches("vesper|frost|dawn")) {
         add(new Piece(line + "_stained_glass", clan, Shape.GLASS, 0, 0, null, null));
         add(new Piece(line + "_stained_glass_pane", clan, Shape.PANE, 0, 0, null, line + "_stained_glass"));

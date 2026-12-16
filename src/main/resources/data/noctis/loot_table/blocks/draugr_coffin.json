@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "noctis:blocks/draugr_coffin",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:draugr_coffin",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "noctis:draugr_coffin",
+              "properties": {
+                "part": "head"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

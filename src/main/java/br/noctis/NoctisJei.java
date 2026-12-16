@@ -65,9 +65,9 @@ public final class NoctisJei implements IModPlugin {
   public void registerCategories(IRecipeCategoryRegistration r) {
     var gui = r.getJeiHelpers().getGuiHelper();
     r.addRecipeCategories(
-        new BrewCategory(HEMOMANCY, "Hemomancy Table", gui, "hemomancy_table"),
-        new BrewCategory(CAULDRON, "Druid's Cauldron", gui, "druids_cauldron"),
-        new BrewCategory(BENCH, "Alchemist's Bench", gui, "alchemists_bench"),
+        new BrewCategory(HEMOMANCY, T.tr("Hemomancy Table"), gui, "hemomancy_table"),
+        new BrewCategory(CAULDRON, T.tr("Druid's Cauldron"), gui, "druids_cauldron"),
+        new BrewCategory(BENCH, T.tr("Alchemist's Bench"), gui, "alchemists_bench"),
         new RiteCategory(gui),
         new PressCategory(gui));
   }
@@ -91,16 +91,18 @@ public final class NoctisJei implements IModPlugin {
     r.addRecipes(RITES, rites);
     r.addRecipes(PRESS, List.of(new Press(stack("blood_vial"), stack("ichor"))));
     // Items that come from the world rather than a recipe.
-    info(r, "blood_vial", "Bite a living creature with a pact of blood, or find vials in crypts. Monsters slain by a vampire sometimes leave one.");
-    info(r, "pilgrim_key", "Attune it with Vharn's Cinder Heart in the Nether and Nyx's Void Eye in the End, then use it on a frame of Profane Obsidian to open the Crimson Gate to Gehena.");
-    info(r, "hellfire_bucket", "Gehena's lava. Scoop it from the deep lakes and caverns of Gehena.");
+    info(r, "blood_vial", T.n("Bite a living creature with a pact of blood, or find vials in crypts. Monsters slain by a vampire sometimes leave one."));
+    info(r, "pilgrim_key", T.n("Attune it with Vharn's Cinder Heart in the Nether and Nyx's Void Eye in the End, then use it on a frame of Profane Obsidian to open the Crimson Gate to Gehena."));
+    info(r, "hellfire_bucket", T.n("Gehena's lava. Scoop it from the deep lakes and caverns of Gehena."));
+    info(r, "blood_bucket", T.n("Gehena's only water. Scoop it from the blood lakes and streams of Gehena. Vampires drink it with an empty hand, and a Glass Bottle fills a Blood Vial from it without using it up."));
+    PolishJei.info(r);
     for (String id : new String[] {"vampire_fang", "beast_pelt", "grave_dust", "ectoplasm", "rime_heart", "cursed_bone", "ember_core", "zealot_sigil"})
-      info(r, id, "Dropped by the monsters of the night when slain by someone bound to a pact. Used in alchemy, rites, contracts and amulets.");
+      info(r, id, T.n("Dropped by the monsters of the night when slain by someone bound to a pact. Used in alchemy, rites, contracts and amulets."));
   }
 
   static void info(IRecipeRegistration r, String id, String text) {
     var it = item(id);
-    if (it != null && it != Items.AIR) r.addIngredientInfo(it, Component.literal(text));
+    if (it != null && it != Items.AIR) r.addIngredientInfo(it, T.tr(text));
   }
 
   static mezz.jei.api.runtime.IJeiRuntime runtime;
@@ -135,15 +137,15 @@ public final class NoctisJei implements IModPlugin {
   static void text(GuiGraphicsExtractor g, String s, int x, int y, int width, int color) {
     var font = Minecraft.getInstance().font;
     int yy = y;
-    for (var line : font.split(Component.literal(s), width)) {
+    for (var line : font.split(Component.literal(TC.s(s)), width)) {
       g.text(font, line, x, yy, color, false);
       yy += 9;
     }
   }
 
   static final class BrewCategory extends AbstractRecipeCategory<Brew> {
-    BrewCategory(IRecipeType<Brew> type, String title, IGuiHelper gui, String station) {
-      super(type, Component.literal(title), gui.createDrawableItemLike(item(station)), 160, 62);
+    BrewCategory(IRecipeType<Brew> type, Component title, IGuiHelper gui, String station) {
+      super(type, title, gui.createDrawableItemLike(item(station)), 160, 62);
     }
 
     @Override
@@ -162,7 +164,7 @@ public final class NoctisJei implements IModPlugin {
 
   static final class RiteCategory extends AbstractRecipeCategory<Rite> {
     RiteCategory(IGuiHelper gui) {
-      super(RITES, Component.literal("Rites of the Pact Altar"), gui.createDrawableItemLike(item("pact_altar")), 160, 74);
+      super(RITES, T.tr("Rites of the Pact Altar"), gui.createDrawableItemLike(item("pact_altar")), 160, 74);
     }
 
     @Override
@@ -175,15 +177,15 @@ public final class NoctisJei implements IModPlugin {
     @Override
     public void draw(Rite rite, IRecipeSlotsView slots, GuiGraphicsExtractor g, double mx, double my) {
       var font = Minecraft.getInstance().font;
-      g.text(font, rite.name(), 0, 2, 0xff7a1020, false);
+      g.text(font, TC.s(rite.name()), 0, 2, 0xff7a1020, false);
       g.text(font, "x" + rite.candles(), 128, 18, 0xff606060, false);
-      text(g, rite.info() + " Throw the offerings on the altar, light the candles around it and use your Grimoire.", 0, 36, 160, 0xff404040);
+      text(g, TC.s(rite.info()) + " " + TC.s("Throw the offerings on the altar, light the candles around it and use your Noctis Atlas."), 0, 36, 160, 0xff404040);
     }
   }
 
   static final class PressCategory extends AbstractRecipeCategory<Press> {
     PressCategory(IGuiHelper gui) {
-      super(PRESS, Component.literal("Blood Press"), gui.createDrawableItemLike(item("blood_press")), 160, 46);
+      super(PRESS, T.tr("Blood Press"), gui.createDrawableItemLike(item("blood_press")), 160, 46);
     }
 
     @Override

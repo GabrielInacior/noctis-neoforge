@@ -1355,6 +1355,403 @@ def guard_death(kind):
     return f
 
 
+# >>> BJORNHEIM BEGIN
+# ================================================================ Bjornheim Hold: bears, axes, horns and runes
+# The fifth werewolf bloodline: Norse shieldbearers, skalds and runecasters who turn into bears.
+# Everything below is new; nothing above is touched, and each file is still seeded from its own
+# name, so the older sounds render byte-identically whether or not this block exists.
+
+
+def modes(parts, d, hit=.0004):
+    """Struck-body modal synthesis: (freq, gain, tau) triples as decaying sines with random phase."""
+    t = tt(d); out = np.zeros(len(t))
+    for f, a, tau in parts:
+        if f < SR * .45: out += a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.3)) * np.exp(-t / tau)
+    return out * np.minimum(t / hit, 1)
+
+
+def huff(d, fc=650, bw=1.6):
+    """A breath burst through a big chest: the 'hhuh' before a roar, or a snort."""
+    return vfilt(noise(d), np.interp(tt(d), [0, d], [fc * 1.5, fc * .8]), 'band', bw) * env(d, [(0, 0), (d * .22, 1), (d, 0)])
+
+
+def bear_voice(d, keys, vowels, shift=.62, rough=.85, drive=4.0, breath=.9, chest=105, rough_rate=26, pulse=.45):
+    """A bear's throat: chesty glottal buzz with a heavy subharmonic, formants of a very large tract
+    (shift < 1), aspiration through the same formants, a chest-cavity resonance near 100 Hz and a
+    throat rattle gated at the growl rate. keys is a list of (time, f0)."""
+    t = tt(d)
+    f0 = np.interp(t, [k[0] for k in keys], [k[1] for k in keys]) * (1 + .035 * drift(d, 7))
+    main = voice(f0, d, vowels, vib=.02, vrate=3.2, jitter=.035, breath=breath, shift=shift, sub=.8, rough=rough,
+                 rough_rate=rough_rate, tilt=.85)
+    asp = morph(noise(d), vowels, shift * .9, 1.6)
+    body = voice(f0 * .5, d, 'o', vib=.015, breath=.2, shift=shift * .8, rough=rough, rough_rate=rough_rate, tilt=.95)
+    res = reson(lp(glottal(f0, d, 600, .8), 500), chest, 5)
+    gate = np.clip(bp(noise(d), rough_rate, 1.5), 0, None); gate /= gate.max() + 1e-9
+    rattle = bp(noise(d), 1500 * shift / .6, 1.2) * gate
+    x = hp(shape(mix(d, (main, 1), (asp, .8), (body, .26), (res, .16), (rattle, .35)), drive), 55)
+    return x * ((1 - pulse) + pulse * np.clip(gate * 1.5, 0, 1) ** .8)      # the growl's chaotic pulsing survives the saturation
+
+
+def bear_roar_art(v):
+    d = 1.4
+    s = [1, .92, 1.08][v]
+    r = bear_voice(d, [(0, 70 * s), (.12, 88 * s), (.34, 132 * s), (.85, 118 * s), (1.15, 90 * s), (d, 66 * s)],
+                   [(0, 'o'), (.28, 'a'), (.75, 'aw'), (1.15, 'o')], shift=.72)
+    r = lp(r, 6500) * env(d, [(0, 0), (.04, .3), (.22, 1), (.9, .9), (1.25, .25), (d, 0)])
+    out = zeros(d)
+    place(out, nz(huff(.26, 700)), 0, .6)
+    place(out, nz(thump(125, 48, .4, .14)), .1, .3)
+    place(out, nz(r), 0, 1)
+    return reverb(out, .75, .2, .3)
+
+
+def horn(fcurve, d, att=.3, rel=.5, scoop=1.6, vib=.004, detune=0):
+    """A brass-like animal horn: harmonic-rich lip buzz whose brightness follows the level (the
+    cut-off opens with the swell), a short upward lip scoop, bell and mouthpiece formants and a
+    breathy edge during the attack."""
+    t = tt(d)
+    f = np.broadcast_to(np.asarray(fcurve, float), (len(t),)).copy()
+    f = lp(np.pad(f, (3000, 0), mode='edge'), 14)[3000:]                       # portamento between notes
+    f *= 2 ** (-scoop / 12 * np.exp(-t / .11)) * 2 ** (detune / 1200)
+    f *= 1 + vib * np.sin(2 * np.pi * 5.2 * t + rng.uniform(0, 6.3)) * np.clip((t - .6) / .6, 0, 1)
+    amp = env(d, [(0, 0), (att, 1), (max(att, d - rel), .92), (d, 0)], 1.3)
+    src = glottal(f, d, 8000, .7, 60)
+    x = vfilt(src, f * (2.2 + 13 * amp), 'low', order=2, block=256)
+    x = x + .6 * reson(x, 560, 2.5) + .3 * reson(x, 1250, 3)
+    lips = bp(noise(d), 2600, 1.8) * env(d, [(0, 0), (att * .4, 1), (att * 1.4, .12), (d, .05)])
+    air = bp(noise(d), 900, 2) * env(d, [(0, .3), (att, .5), (d, .15)])
+    return (nz(x) + .2 * nz(lips) + .08 * nz(air)) * amp
+
+
+def war_horn(v):
+    d = 2.0; t = tt(d)
+    root = [hz('D3'), hz('C3'), hz('E3')][v]
+    fc = np.interp(t, [0, .85, .98, d], [root, root, root * 1.5, root * 1.5])          # root, then the fifth
+    arti = 1 - .35 * gauss(d, .88, .035)
+    h1 = horn(fc, d, .3, .55, 1.6, .004)
+    h2 = horn(fc * .5, d, .38, .55, 1.0, .003, 8)                                      # the lower horn, an octave down
+    h3 = horn(fc, d, .33, .55, 1.4, .004, -9)                                          # a second horn, beating slightly
+    x = mix(d, (h1, 1), (h2, .6), (h3, .55)) * arti
+    return reverb(x, 2.4, .5, .3, .05)
+
+
+def rune_cast(v):
+    d = 1.9; t = tt(d)
+    f = [hz('E5'), hz('D5'), hz('G5')][v]
+    out = zeros(d)
+    for k, g in [(0, 1), (.034, .8), (.07, .6)]:                                       # chisel ticks, the rune is cut
+        place(out, nz(bp(noise(.04), rng.uniform(2800, 4200), 1.6) * decay(.04, .008, .0005)), k, .3 * g)
+    place(out, nz(thump(110, 55, .3, .09, .025)), .05, .32)                             # the low thud
+    ring = nz(bell(f, 1.45, 1.4)) + .5 * nz(fit(chime(f * 1.5, 1.7, .5), 1.45)) + .3 * nz(fit(glass(f * 2.8, .5), 1.45))
+    place(out, fade(nz(ring), .002, .2), .05, 1)
+    sh = zeros(d)
+    for _ in range(20): place(sh, chime(rng.uniform(3200, 9000), .2, .06), rng.uniform(.04, .6), rng.uniform(.15, .6))
+    for m in (4, 6):                                                                   # tremolo partials: the shimmer
+        sh += .5 * np.sin(2 * np.pi * f * m * t) * (.5 + .5 * np.sin(2 * np.pi * rng.uniform(8, 12) * t)) * np.exp(-t / .35)
+    place(out, nz(sh), .06, .4)
+    swell = vfilt(noise(d), np.interp(t, [0, .3, d], [900, 6500, 3000]), 'band', 1.4) * env(d, [(0, 0), (.12, 1), (.5, 0), (d, 0)])
+    place(out, nz(swell), 0, .22)
+    return reverb(out, 1.3, .3, .85, .02)
+
+
+def deep_cracks(d, n, t0, t1, acc=.7):
+    """Bone and sinew: slower, heavier cracks than a wolf's, each with a low body resonance."""
+    out = zeros(d)
+    for i in range(n):
+        tk = t0 + (t1 - t0) * (i / max(n - 1, 1)) ** acc + rng.uniform(-.03, .03)
+        c = crack(.08, rng.uniform(500, 1700), 1.5, rng.uniform(.003, .008))
+        c += .7 * nz(reson(c, rng.uniform(220, 600), 6))
+        place(out, nz(c), tk, rng.uniform(.5, 1))
+        if rng.random() < .35: place(out, nz(c), tk + rng.uniform(.008, .02), .45)
+    return out
+
+
+def sinew(d, n, t0, t1):
+    """Leather and tendon stretching: stick-slip noise bursts through a nasal band."""
+    out = zeros(d)
+    for _ in range(n):
+        sd = rng.uniform(.14, .3); tk = rng.uniform(t0, t1)
+        x = vfilt(noise(sd), np.interp(tt(sd), [0, sd], [rng.uniform(350, 600), rng.uniform(700, 1300)]), 'band', 1.0)
+        x *= (.55 + .45 * np.sin(2 * np.pi * rng.uniform(14, 24) * tt(sd))) * env(sd, [(0, 0), (sd * .3, 1), (sd, 0)])
+        place(out, nz(x), tk, rng.uniform(.4, 1))
+    return out
+
+
+def transform_bear(v):
+    d = 3.4; t = tt(d)
+    cr = deep_cracks(d, 11, .15, 1.95, .65)
+    sn = sinew(d, 6, .1, 1.7)
+    gr = bear_voice(d, [(0, 150), (.8, 118), (1.8, 84), (2.2, 66), (d, 60)], [(0, 'u'), (.9, 'o'), (1.9, 'aw')], shift=.7, rough=.8, drive=3)
+    gr = lp(gr, 4500) * env(d, [(0, 0), (.4, .25), (2.0, .75), (2.25, .1), (2.5, 0), (d, 0)])
+    swell = vfilt(brown(d), np.interp(t, [0, 2.2, d], [90, 800, 300]), 'low', block=512) * env(d, [(0, 0), (2.2, 1), (2.45, .3), (d, 0)], 1.6)
+    out = zeros(d)
+    place(out, nz(bear_voice(.9, [(0, 70), (.2, 105), (.6, 92), (.9, 55)], [(0, 'a'), (.5, 'aw'), (.9, 'o')], shift=.6, drive=4.5)) *
+          env(.9, [(0, 0), (.04, 1), (.6, .85), (.9, 0)]), 2.15, 1)
+    place(out, nz(thump(100, 34, .9, .22)), 2.2, 1.1)
+    x = mix(d, (cr, .75), (sn, .4), (gr, .85), (swell, .55), (out, 1))
+    return reverb(x, 1.6, .3, .35)
+
+
+def axe_swing(v):
+    d = .75; t = tt(d)
+    c = [.3, .27, .32][v]
+    e = gauss(d, c, .075)
+    fc = 260 * 2 ** (2.1 * np.exp(-.5 * ((t - c) / .085) ** 2))
+    wh = vfilt(pink(d), fc, 'band', 1.4) * e
+    mass = lp(brown(d), 240) * gauss(d, c + .02, .1)                                   # the weight of the head
+    edge = hp(noise(d), 4800) * gauss(d, c + .03, .028)
+    grip = zeros(d); place(grip, nz(bp(noise(.05), 520, 1.5) * decay(.05, .012, .001)), 0, 1)
+    x = mix(d, (wh, 1), (mass, .6), (edge, .16), (grip, .22))
+    return reverb(x, .5, .12, .4)
+
+
+def axe_hit(v):
+    d = 1.0
+    out = zeros(d)
+    f = rng.uniform(1750, 2300)
+    place(out, crack(.03, 2600, 2.5, .003), 0, .5)                                     # the edge bites
+    place(out, nz(hp(noise(.08), 5200) * decay(.08, .012, .0004)), 0, .3)              # steel snick
+    place(out, nz(lp(noise(.2), 2600) * decay(.2, .05, .001)), .002, 1)              # flesh
+    place(out, nz(reson(noise(.12) * decay(.12, .014, .0003), rng.uniform(430, 620), 14)), 0, 1)   # the wood answers
+    place(out, nz(thump(rng.uniform(150, 190), 62, .4, .09, .02)), 0, .4)
+    place(out, nz(metal(f, .8, .28, 6)), .004, .27)                                     # bright steel ring
+    place(out, nz(chime(f * 1.5, .5, .25)), .004, .12)
+    return reverb(shape(out, 1.5), .5, .15, .5)
+
+
+def shield_wall(v):
+    d = 1.3
+    out = zeros(d)
+    base = [1, .93, 1.07][v]
+    slam = modes([(190 * base, 1, .08), (292 * base, .8, .065), (480 * base, .7, .045), (760 * base, .5, .03), (1180 * base, .3, .02)], .7)
+    place(out, nz(slam), 0, 1)
+    place(out, nz(lp(noise(.05), 1400) * decay(.05, .012, .0004)), 0, .55)             # the wood bursts
+    place(out, nz(thump(125, 55, .35, .09, .025)), 0, .35)
+    place(out, nz(metal(rng.uniform(850, 1000), .3, .12, 4)), .004, .22)               # iron boss
+    tk = .13
+    for i in range(6):                                                                 # the rim clatters down
+        kf = rng.uniform(280, 820)
+        place(out, nz(modes([(kf, 1, .018), (kf * 2.3, .4, .01)], .1)), tk, .55 * .78 ** i)
+        place(out, nz(hp(noise(.03), 3000) * decay(.03, .006, .0003)), tk, .15 * .78 ** i)
+        tk += rng.uniform(.05, .13)
+    return reverb(out, .7, .18, .3)
+
+
+def thunder_strike(v):
+    d = 1.5; t = tt(d)
+    out = zeros(d)
+    cr = hp(noise(.05), 800) * decay(.05, .006, .0001); cr[0] += 6
+    place(out, nz(cr), 0, 1)                                                           # the crack
+    for _ in range(36):                                                                # the tearing sky
+        place(out, nz(crack(.03, rng.uniform(1500, 7000), 2, rng.uniform(.0008, .004))), rng.uniform(.004, .17) ** 1.15, rng.uniform(.25, .8))
+    zap = hp(noise(.3), 5000) * (.5 + .5 * np.sin(2 * np.pi * 110 * tt(.3))) * decay(.3, .07, .001)
+    place(out, nz(zap), 0, .5)
+    place(out, nz(lp(brown(1.2), 420) * decay(1.2, .26, .004)), .01, .42)               # the boom rolling out
+    roll = lp(noise(1.2), 650) * (.5 + .5 * np.abs(drift(1.2, 11))) * decay(1.2, .35, .05)
+    place(out, nz(roll), .1, .5)
+    place(out, nz(thump(84, 34, .7, .2, .05)), .005, .45)
+    f = [hz('A5'), hz('G5'), hz('B5')][v]
+    place(out, nz(metal(f * .66, 1.1, .5, 6)), .02, .3)                                # the rune rings
+    place(out, nz(chime(f, 1.0, .7)), .02, .26)
+    return reverb(shape(out, 1.6), 1.1, .25, .4)
+
+
+def mead(v):
+    d = 2.4; out = zeros(d)
+    place(out, nz(modes([(780, 1, .03), (1650, .5, .02), (2900, .3, .015)], .15)), 0, .3)         # horn knocks the table
+    place(out, nz(lp(noise(.3), 1100) * env(.3, [(0, 0), (.08, 1), (.3, 0)])), .12, .4)         # the pour and slosh
+    for k, tk in enumerate([.38, .64, .92][:2 + v]):                                              # gulps
+        place(out, nz(bubble(rng.uniform(140, 250), .035, .5)), tk, .55)
+        place(out, nz(bp(noise(.12), 380, 1.2) * decay(.12, .04, .004)), tk, .45)
+    ex = lp(_vb(np.interp(tt(.5), [0, .5], [118, 88]), .5, [(0, 'a'), (.5, 'o')], vib=.02, breath=.9, shift=.85, rough=.1), 1800) * env(.5, [(0, 0), (.08, 1), (.5, 0)])
+    place(out, nz(ex), 1.1, .6)                                                                   # the satisfied 'ahh'
+    ch = chime(hz('G5'), 1.1, .28) + .5 * fit(chime(hz('D6'), 1.0, .18), 1.1)
+    place(out, nz(lp(ch, 5500)), 1.14, .6)                                                        # a warm chime
+    return reverb(out, .7, .18, .4)
+
+
+def bear_snuffle(sd, fc):
+    s = vfilt(noise(sd), np.interp(tt(sd), [0, sd], [fc, fc * 1.8]), 'band', 1.3) * env(sd, [(0, 0), (sd * .3, 1), (sd, 0)])
+    s += .5 * morph(noise(sd), 'o', .7, 1.5) * env(sd, [(0, 0), (sd * .5, 1), (sd, 0)])
+    place(s, bubble(rng.uniform(500, 1200), .006, .8), rng.uniform(0, sd * .7), .25)
+    return s
+
+
+def bear_idle(v):
+    d = [1.2, 1.5, 1.0][v]; out = zeros(d)
+    tk = .05
+    for i in range([3, 4, 2][v]):
+        sd = rng.uniform(.14, .2)
+        place(out, nz(bear_snuffle(sd, 1100)), tk, rng.uniform(.6, 1) * (.75 ** (i % 2)))
+        tk += sd + rng.uniform(.08, .18)
+    hum = lp(bear_voice(d, [(0, 56), (d * .5, 64), (d, 54)], [(0, 'o'), (d, 'u')], shift=.6, rough=.5, drive=2, breath=.6, pulse=.6), 900)
+    hum *= env(d, [(0, 0), (.4, .6), (d - .3, .6), (d, 0)])
+    return reverb(lp(mix(d, (out, 1), (hum, .6)), 4500), .5, .12, .3)
+
+
+def bear_growl(v):
+    d = [1.2, 1.5][v]
+    g = bear_voice(d, [(0, 52), (d * .35, 68), (d, 47)], [(0, 'u'), (d * .4, 'o'), (d * .75, 'aw'), (d, 'u')], shift=.62, rough=.9, drive=3, pulse=.65)
+    g = lp(g, 4200) * env(d, [(0, 0), (.2, 1), (d - .4, .8), (d, 0)])
+    return reverb(g, .5, .12, .3)
+
+
+def bear_hurt(v):
+    d = .55
+    s = [1, 1.1, .94][v]
+    g = bear_voice(d, [(0, 130 * s), (.07, 235 * s), (.2, 200 * s), (d, 100 * s)], [(0, 'a'), (.25, 'aw'), (d, 'o')], shift=.7, rough=.5, drive=3, breath=.7)
+    g = lp(g, 5000) * env(d, [(0, 0), (.012, 1), (.2, .7), (d, 0)], 1.3)
+    out = zeros(d); place(out, nz(g), 0, 1); place(out, nz(thump(120, 60, .15, .05)), 0, .4)
+    return out
+
+
+def bear_death(v):
+    d = [2.3, 2.0][v] + .35; t = tt(d)
+    d0 = d - .35
+    g = bear_voice(d, [(0, 145), (.3, 160), (1.0, 110), (1.7, 60), (d, 38)], [(0, 'a'), (.7, 'aw'), (1.4, 'o'), (d, 'u')], shift=.64, rough=.9, drive=3.4, breath=.8)
+    g = vfilt(g, np.interp(t, [0, d0], [4800, 420]), 'low', block=512) * env(d, [(0, 0), (.05, 1), (d0 * .65, .6), (d0, 0), (d, 0)])
+    sigh = vfilt(noise(d), np.interp(t, [0, d0], [900, 350]), 'band', 1.4) * env(d, [(0, 0), (d0 * .6, 0), (d0 * .82, 1), (d0 + .1, 0), (d, 0)])
+    out = zeros(d)
+    place(out, nz(thump(88, 33, .8, .15, .06)), d0 * .8, .7)                            # the great body settles
+    x = mix(d, (g, 1), (sigh, .22), (out, .6))
+    return reverb(x, 1.0, .2, .3)
+
+
+def bear_step(v):
+    d = .45
+    out = zeros(d)
+    f = [1, 1.08, .94, 1.14][v]
+    place(out, nz(thump(95 * f, 44, .4, .1, .025)), 0, 1)                              # the weight of the paw
+    place(out, nz(lp(noise(.1), 650) * decay(.1, .03, .004)), .002, .55)               # soft pad on the ground
+    place(out, nz(hp(noise(.03), 3200) * decay(.03, .005, .0003)), 0, .09)             # claws touch first
+    return reverb(out, .35, .1, .2)
+
+
+def bear_roar_form(v):
+    d = 1.6
+    s = [.94, 1.04][v]
+    r = bear_voice(d, [(0, 54 * s), (.16, 70 * s), (.5, 106 * s), (1.1, 95 * s), (1.5, 66 * s), (d, 48 * s)],
+                   [(0, 'o'), (.35, 'a'), (1.0, 'aw'), (1.5, 'o'), (d, 'u')], shift=.66, rough=.9)
+    r = lp(r, 5600) * env(d, [(0, 0), (.06, .35), (.3, 1), (1.1, .85), (1.4, .25), (d, 0)])
+    out = zeros(d)
+    place(out, nz(huff(.3, 580)), 0, .45)
+    place(out, nz(thump(100, 40, .5, .18)), .14, .3)
+    place(out, nz(r), 0, 1)
+    return reverb(out, .9, .22, .28)
+
+
+# ---- the Bjornheim people: a warm low voice. A rolling nasal hum with short open 'ha' syllables,
+# slower and lower than the wolf folk.
+
+def _hum(f0, d, depth=.25, rate=3.6):
+    """The closed-mouth 'hmm': a low-passed buzz with a nasal resonance and a slow rolling swell."""
+    t = tt(d)
+    f = np.broadcast_to(np.asarray(f0, float), (len(t),))
+    src = glottal(f * (1 + .01 * np.sin(2 * np.pi * 3.8 * t)), d, 3000, 1.0)
+    x = lp(src, 1300) + .7 * reson(src, 270, 6) + .45 * reson(src, 980, 5) + .15 * reson(src, 2300, 5)      # nasal murmur formants
+    return nz(x) * (1 + depth * np.sin(2 * np.pi * rate * t))
+
+
+def _ha(f0, d, vowel='o', rough=.14, breath=.3):
+    t = tt(d)
+    return _vb(f0, d, vowel, vib=.02, vrate=3.8, jitter=.02, breath=breath, shift=.83, rough=rough, rough_rate=22, sub=.35)
+
+
+def norse_amb(v):
+    d = [1.0, 1.3][v]; t = tt(d)
+    f = 66 * np.interp(t, [0, d * .35, d * .62, d], [1.0, 1.1, 1.04, .9]) * (1 + .05 * v * np.sin(np.pi * t / d))
+    hm = _hum(f, d, .3, 3.4) * env(d, [(0, 0), (.15, 1), (d * .62, .8), (d * .7, 0), (d, 0)])
+    ha = _ha(f * (1.1 if v else .96), d, [(0, 'o'), (d, 'u')]) * env(d, [(0, 0), (d * .6, 0), (d * .68, 1), (d * .85, .6), (d, 0)])
+    x = mix(d, (hm, 1), (ha, .9 if v else .55))
+    return reverb(lp(x, 3300), .5, .1, .3)
+
+
+def norse_hurt(v):
+    d = .45; t = tt(d)
+    x = _ha(np.interp(t, [0, .07, d], [104 + 6 * v, 150 + 8 * v, 80]), d, [(0, 'a'), (d, 'o')], .25, .4)
+    x = shape(x, 2) * env(d, [(0, 0), (.015, 1), (.2, .55), (d, 0)])
+    return lp(x, 4300)
+
+
+def norse_death(v):
+    d = 1.3; t = tt(d)
+    x = _ha(np.interp(t, [0, .5, d], [88, 76, 44]), d, [(0, 'a'), (.6, 'o'), (d, 'u')], .3, .55)
+    x = vfilt(x, np.interp(t, [0, d], [3800, 500]), 'low', block=512) * env(d, [(0, 0), (.04, 1), (.8, .5), (d, 0)])
+    return reverb(x, .7, .15, .3)
+
+
+def norse_yes(v):
+    d = .55
+    a = _hum(66 * (1 + .03 * v), .24, .1, 8) * env(.24, [(0, 0), (.03, 1), (.2, .8), (.24, 0)])
+    b = _ha(66 * (1.2 + .03 * v), .26, 'a', .1, .25) * env(.26, [(0, 0), (.02, 1), (.22, 0)])
+    out = zeros(d); place(out, nz(a), 0, .8); place(out, nz(b), .22, 1)
+    return lp(out, 3900)
+
+
+def norse_no(v):
+    d = .6
+    a = _ha(66 * (.96 + .02 * v), .24, 'o', .12, .35) * env(.24, [(0, 0), (.025, 1), (.2, 0), (.24, 0)])
+    b = _ha(66 * (.78 + .02 * v), .3, 'u', .15, .45) * env(.3, [(0, 0), (.025, 1), (.26, 0)])
+    out = zeros(d); place(out, nz(a), 0, 1); place(out, nz(b), .26, 1)
+    return lp(out, 3300)
+
+
+# ---- Jarl Bjarnulf, Elder of Bjornheim: a bear-jarl bigger than any beast, announced by a war horn.
+
+def lord9_spawn(v):
+    d = 3.2; t = tt(d)
+    fc = np.interp(t, [0, .85, 1.0, d], [hz('D2'), hz('D2'), hz('A2'), hz('A2')])
+    arti = 1 - .3 * gauss(d, .9, .04)
+    hn = mix(d, (horn(fc, d, .35, .7, 1.8, .004), 1), (horn(fc * 2, d, .4, .7, 1.2, .004, 7), .5)) * arti
+    r = bear_voice(2.2, [(0, 46), (.3, 62), (.9, 96), (1.6, 78), (2.2, 44)], [(0, 'u'), (.4, 'o'), (.9, 'aw'), (1.8, 'o')], shift=.58, rough=.9, drive=4.5, chest=80)
+    r = lp(r, 5200) * env(2.2, [(0, 0), (.1, .4), (.4, 1), (1.7, .85), (2.2, 0)])
+    out = zeros(d)
+    place(out, nz(boom(1.8, 52, 17, .5, 3.5)), 0, 1)
+    place(out, nz(hn), 0, .8)
+    place(out, nz(r), .72, 1)
+    return reverb(out, 2.2, .45, .3, .03)
+
+
+def lord9_ambient(v):
+    d = 1.1
+    g = bear_voice(d, [(0, 46), (d * .4, 60), (d, 42)], [(0, 'u'), (d * .45, 'o'), (d, 'u')], shift=.52, rough=.9, drive=3, chest=75, pulse=.65)
+    g = lp(g, 2600) * env(d, [(0, 0), (.25, 1), (d - .4, .75), (d, 0)])
+    return reverb(g, .4, .12, .3)
+
+
+def lord9_hurt(v):
+    d = .5
+    g = bear_voice(d, [(0, 95), (.1, 138), (d, 68)], [(0, 'a'), (.25, 'aw'), (d, 'o')], shift=.55, rough=.7, drive=3.4, breath=.7, chest=80)
+    g = lp(g, 4600) * env(d, [(0, 0), (.02, 1), (.3, .65), (d, 0)])
+    out = zeros(d); place(out, nz(g), 0, 1); place(out, nz(thump(95, 42, .3, .09)), 0, .6)
+    return reverb(out, .4, .12, .3)
+
+
+def lord9_death(v):
+    d = 2.2; D = 2.9; t = tt(d)
+    g = bear_voice(d, [(0, 92), (.3, 108), (1.2, 70), (1.9, 42), (d, 34)], [(0, 'a'), (.6, 'aw'), (1.3, 'o'), (d, 'u')], shift=.52, rough=.95, drive=4, breath=.8, chest=75)
+    g = vfilt(g, np.interp(t, [0, d], [5000, 380]), 'low', block=512) * env(d, [(0, 0), (.05, 1), (d * .7, .5), (d, 0)])
+    mourn = horn(np.interp(t, [0, .6, d], [hz('A2'), hz('A2'), hz('D2')]), d, .5, 1.0, .5, .006) * env(d, [(0, 0), (.5, 0), (1.0, 1), (d, 0)])
+    out = zeros(D)
+    place(out, nz(boom(1.0, 55, 18, .28, 3)), 1.6, .8)
+    x = mix(D, (g, 1), (mourn, .35), (out, .7))
+    return reverb(x, 1.7, .33, .3)
+
+
+def lord9_warning(v):
+    d = .95; t = tt(d)
+    g = bear_voice(d, [(0, 64), (.5, 118), (.75, 150), (d, 130)], [(0, 'o'), (.5, 'a'), (d, 'aw')], shift=.6, rough=.9, drive=3.6, chest=80)
+    g = lp(g, 5000) * env(d, [(0, 0), (.2, .5), (.85, 1), (d - .05, .5), (d, 0)])
+    root = hz('D3')
+    stab = mix(.55, (horn(root, .55, .03, .25, .5, .004), 1), (horn(root * 1.5, .55, .03, .25, .4, .004), .8))
+    riser = vfilt(noise(d), np.interp(t, [0, d], [500, 5500]), 'band', 1.3) * (t / d) ** 2 * env(d, [(0, 1), (d - .05, 1), (d, 0)])
+    out = zeros(d)
+    place(out, nz(stab), .42, .8)
+    x = mix(d, (g, 1), (riser, .22), (out, .75), (lp(brown(d), 110) * (t / d), .35))
+    return reverb(x, .6, .2, .35)
+# <<< BJORNHEIM END
+
+
 # ================================================================ table
 
 
@@ -1409,6 +1806,19 @@ SOUNDS = {
     'guard.hunter.ambient': (guard_amb('hunter'), 2, 'shot'),
     'guard.hunter.hurt': (guard_hurt('hunter'), 3, 'shot'),
     'guard.hunter.death': (guard_death('hunter'), 2, 'shot'),
+    # Bjornheim Hold (the fifth werewolf bloodline): bears, axes, horns, runes and the Norse folk
+    'art.bear_roar': (bear_roar_art, 3, 'shot'), 'art.war_horn': (war_horn, 3, 'shot'), 'art.rune_cast': (rune_cast, 3, 'shot'),
+    'art.transform_bear': (transform_bear, 1, 'shot'), 'art.axe_swing': (axe_swing, 3, 'shot'), 'art.axe_hit': (axe_hit, 3, 'shot'),
+    'art.shield_wall': (shield_wall, 3, 'shot'), 'art.thunder_strike': (thunder_strike, 3, 'shot'), 'art.mead': (mead, 3, 'shot'),
+    'form.bear.idle': (bear_idle, 3, 'shot'), 'form.bear.growl': (bear_growl, 2, 'shot'), 'form.bear.hurt': (bear_hurt, 3, 'shot'),
+    'form.bear.death': (bear_death, 2, 'shot'), 'form.bear.step': (bear_step, 4, 'shot'), 'form.bear.roar': (bear_roar_form, 2, 'shot'),
+    'npc.norse.ambient': (norse_amb, 2, 'shot'),
+    'npc.norse.hurt': (norse_hurt, 2, 'shot'),
+    'npc.norse.death': (norse_death, 1, 'shot'),
+    'npc.norse.yes': (norse_yes, 2, 'shot'),
+    'npc.norse.no': (norse_no, 2, 'shot'),
+    'lord.9.spawn': (lord9_spawn, 1, 'shot'), 'lord.9.ambient': (lord9_ambient, 1, 'shot'), 'lord.9.hurt': (lord9_hurt, 1, 'shot'),
+    'lord.9.death': (lord9_death, 1, 'shot'), 'lord.9.warning': (lord9_warning, 1, 'shot'),
 }
 
 SUBTITLES = {
@@ -1458,6 +1868,24 @@ SUBTITLES = {
     'guard.hunter.ambient': 'Hunter guard barks',
     'guard.hunter.hurt': 'Hunter guard shouts',
     'guard.hunter.death': 'Hunter guard falls',
+    # Bjornheim Hold
+    'art.bear_roar': 'Bear roars', 'art.war_horn': 'War horn sounds', 'art.rune_cast': 'Rune rings', 'art.transform_bear': 'Warrior becomes a bear',
+    'art.axe_swing': 'Axe swings', 'art.axe_hit': 'Axe strikes', 'art.shield_wall': 'Shield wall slams', 'art.thunder_strike': 'Thunder cracks',
+    'art.mead': 'Mead is drunk',
+    'form.bear.idle': 'Bear snuffles', 'form.bear.growl': 'Bear growls', 'form.bear.hurt': 'Bear roars in pain', 'form.bear.death': 'Bear dies',
+    'form.bear.step': 'Bear steps', 'form.bear.roar': 'Bear roars',
+    'npc.norse.ambient': 'Northman murmurs', 'npc.norse.hurt': 'Northman grunts', 'npc.norse.death': 'Northman falls',
+    'npc.norse.yes': 'Northman agrees', 'npc.norse.no': 'Northman refuses',
+    'lord.9.spawn': 'Jarl Bjarnulf, Elder of Bjornheim awakens', 'lord.9.ambient': 'Jarl Bjarnulf, Elder of Bjornheim calls',
+    'lord.9.hurt': 'Jarl Bjarnulf, Elder of Bjornheim recoils', 'lord.9.death': 'Jarl Bjarnulf, Elder of Bjornheim falls',
+    'lord.9.warning': 'Jarl Bjarnulf, Elder of Bjornheim prepares an attack',
+}
+# Per-event loudness ceilings (dB RMS) for events that must sit at the level of their nearest neighbours:
+# master() normalises every shot to -3 dB peak, which would make steady voices louder than peaky ones.
+LEVEL = {
+    'form.bear.idle': -20, 'form.bear.growl': -18, 'form.bear.hurt': -16, 'form.bear.death': -17, 'form.bear.step': -18,
+    'npc.norse.ambient': -18, 'npc.norse.hurt': -17, 'npc.norse.yes': -17, 'npc.norse.no': -18.5, 'npc.norse.death': -20,
+    'lord.9.ambient': -18, 'lord.9.hurt': -16,
 }
 NO_SUBTITLE = {'music', 'ambient', 'ui'}  # looping beds would pin a subtitle on screen forever
 
@@ -1491,7 +1919,7 @@ def java_ids():
 def encode(wav, ogg, stereo, q):
     ogg.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(wav), '-map_metadata', '-1', '-ac', '2' if stereo else '1',
-                    '-ar', str(SR), '-c:a', 'libvorbis', '-q:a', str(q), str(ogg)], check=True)
+                    '-ar', str(SR), '-c:a', 'libvorbis', '-q:a', str(q), '-fflags', '+bitexact', '-flags:a', '+bitexact', str(ogg)], check=True)  # bitexact: no random Ogg serial, so reruns are byte-identical
 
 
 def update_lang(ids):
@@ -1565,6 +1993,9 @@ def main():
                 if only and sid not in only: continue
                 rng = np.random.default_rng(zlib.crc32(rel.encode()))
                 x = master(fn(v), kind)
+                if sid in LEVEL:
+                    r0 = 20 * np.log10(np.sqrt(np.mean(x ** 2)))
+                    if r0 > LEVEL[sid]: x = (x * 10 ** ((LEVEL[sid] - r0) / 20)).astype(np.float32)
                 wav = Path(tmp) / (rel.replace('/', '_') + '.wav')
                 sf.write(wav, x, SR, subtype='FLOAT')
                 encode(wav, ogg, x.ndim == 2, 3 if kind == 'music' else 4)
@@ -1577,7 +2008,11 @@ def main():
             stream = kind in ('music', 'ambient')
             entry['sounds'] = [{'name': 'noctis:' + r, 'stream': True} if stream else 'noctis:' + r for r, _ in refs]
             table[sid] = entry
-    (ASSETS / 'sounds.json').write_text(json.dumps(table, indent=2) + '\n', encoding='utf8')
+    # sounds.json also holds the events of tools/oath_audio.py (voice.*, skill.*, lord.0-8, ...): merge, never replace
+    sj = ASSETS / 'sounds.json'
+    merged = json.loads(sj.read_text(encoding='utf8')) if sj.is_file() else {}
+    merged.update(table)
+    sj.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
     update_lang(ids)
     # verification: every id has an entry, every file exists, channel layout and duration are sane
     total = 0

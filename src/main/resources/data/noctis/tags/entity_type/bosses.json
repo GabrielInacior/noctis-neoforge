@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "noctis:vharn",
+      "required": false
+    },
+    {
+      "id": "noctis:nyx",
+      "required": false
+    },
+    {
+      "id": "noctis:hollow_seraph",
+      "required": false
+    },
+    {
+      "id": "noctis:countess_maren",
+      "required": false
+    },
+    {
+      "id": "noctis:hrodulf",
+      "required": false
+    },
+    {
+      "id": "noctis:grandmaster_aldric",
+      "required": false
+    },
+    {
+      "id": "noctis:gorged_one",
+      "required": false
+    },
+    {
+      "id": "noctis:fenrath",
+      "required": false
+    },
+    {
+      "id": "noctis:kael",
+      "required": false
+    }
+  ]
+}

@@ -9,6 +9,51 @@ def files(p,ext='json'):return sorted(p.glob('*.'+ext))
 for p in [*res.rglob('*.json'),*res.rglob('*.mcmeta')]:read(p)
 items={p.stem for p in files(a/'items')}
 lang=read(a/'lang/en_us.json')
+import re
+for mob in re.findall(r'new Kind\("([a-z_]+)"', (root/'src/main/java/br/noctis/Fiends.java').read_text(encoding='utf8')):
+ assert mob+'_spawn_egg' in items,mob
+# Every bloodline (parsed from Bloodline.java) has everything the reference line (nightblade) has: its oath, its signature
+# weapon, 5 tiers x 5 pieces, the altar and the 24-piece kit, the gui art, the rigs and the particle sprites, at the sizes the Java reads.
+def png_size(p):
+ b=p.read_bytes()[:24]
+ assert b[:8]==b'\x89PNG\r\n\x1a\n',p
+ return int.from_bytes(b[16:20],'big'),int.from_bytes(b[20:24],'big')
+bloodlines=re.findall(r'new Line\("(\w+)", "[^"]*", "[^"]*", 0x[0-9a-fA-F]+, "(\w+)"',(root/'src/main/java/br/noctis/Bloodline.java').read_text(encoding='utf8'))
+assert len(bloodlines)>=13 and bloodlines[-1][0]=='bjorn',bloodlines
+REF='nightblade'
+template=sorted(p.relative_to(res).as_posix() for p in res.rglob('*') if p.is_file() and REF in p.name and '_hideout' not in p.name)
+assert len(template)>350,len(template)
+gui=a/'textures/gui'
+sizes={'oaths/{}.png':(480,270),'oaths/{}_seal.png':(40,40),'sigils_{}.png':(400,16),'plate_{}.png':(56,22),'book_{}.png':(316,226),'web/backdrop_{}.png':(640,400)}
+missing=[]
+for n,(line,weapon) in enumerate(bloodlines):
+ need={t.replace(REF,line) for t in template}|{f'assets/noctis/items/{weapon}.json'}
+ need|={f'assets/noctis/textures/particle/rite_{n}_{layer}.png' for layer in ('circle','orbit','spark')}
+ if line in ('vesper','strigoi','lilin','draugr','bjorn'):need.add(f'assets/noctis/textures/gui/vista_{line}.png')
+ absent=sorted(x for x in need if not (res/x).is_file())
+ missing+=[(line,x) for x in absent]
+ for pat,size in sizes.items():
+  f=gui/pat.format(line)
+  if f.is_file() and png_size(f)!=size:missing.append((line,f'{f.name} is {png_size(f)}, expected {size}'))
+ # the 24-piece kit and the tiers, counted explicitly so a renamed template cannot hide a gap
+ for piece in ('helmet','chestplate','leggings','boots','blade'):
+  for prefix in ('initiate_','','ascendant_','exalted_','eternal_'):
+   if not (a/'items'/f'{prefix}{line}_{piece}.json').is_file():missing.append((line,f'tier item {prefix}{line}_{piece}'))
+ if not (a/'items'/f'oath_{line}.json').is_file() or not (a/'blockstates'/f'{line}_oath_altar.json').is_file():missing.append((line,'oath item or altar'))
+ kit=[x for x in need if x.startswith('assets/noctis/items/'+line+'_') and not x.endswith(tuple('_'+p+'.json' for p in ('helmet','chestplate','leggings','boots','blade')))]
+ assert len(kit)>=24 or any(l==line for l,_ in missing),(line,len(kit))
+for line,_ in bloodlines:
+ for sheet,(w,h) in {'web/seal_lines.png':(102,34),'web/talent_lines.png':(60,20)}.items():
+  assert png_size(gui/sheet)==(w,h*len(bloodlines)),(sheet,png_size(gui/sheet))
+ break
+assert png_size(gui/'arts.png')==(256,16*((36+12*len(bloodlines)+15)//16)),png_size(gui/'arts.png')
+if missing:
+ by={}
+ for line,x in missing:by.setdefault((line,x.rsplit('/',1)[0] if '/' in x else x),[]).append(x.rsplit('/',1)[-1])
+ for (line,folder),names in sorted(by.items()):print('MISSING',line,folder,len(names),'e.g.',', '.join(names[:3]))
+ print(len(missing),'bloodline assets missing:',sorted({l for l,_ in missing}))
+assert not missing,'bloodline coverage'
+print(f'{len(bloodlines)} bloodlines x {len(template)} reference resources, tiers, kit, gui art and rigs. OK')
 for key in items:
  assert 'item.noctis.'+key in lang or 'block.noctis.'+key in lang,key
  def models(node):
@@ -26,8 +71,7 @@ for key in items:
 recipes=sorted((d/'recipe').rglob('*.json'))
 for pact in (1,2,3):
  assert (a/f'textures/gui/web/chapel_{pact}.png').is_file()
-for line in ['vesper','strigoi','lilin','draugr']:
- assert (a/'textures/gui'/('vista_'+line+'.png')).is_file()
+# The vampire lines and Bjornheim Hold (bjorn) have a Grimoire landscape (vista_<line>); the other lines fall back to none.
 for p in recipes:
  recipe=read(p)
  ns,rid=recipe['result']['id'].split(':')
@@ -86,4 +130,8 @@ if len(sys.argv)>1:
   assert not any('Preview' in x or 'Showcase' in x or 'world_preset/flat.json' in x for x in jar.namelist())
   assert all(p.relative_to(res).as_posix() in jar.namelist() for p in res.rglob('*') if p.is_file() and 'test_instance' not in p.parts)
 print(f"{len(items)} item definitions, {len(recipes)} recipes, {len(names)} structures, {len(files(world/'biome'))} biomes, {len(files(root/'blockbench','bbmodel'))} rigs. OK")
-
+# Translations: every lang file parses, placeholders match, no orphan keys (tools/i18n.py --check).
+import subprocess
+r=subprocess.run([sys.executable,str(root/'tools/i18n.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
+assert r.returncode==0,r.stdout+r.stderr

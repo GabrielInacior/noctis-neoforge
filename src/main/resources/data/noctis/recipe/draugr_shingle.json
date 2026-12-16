@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:deepslate_tiles",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:draugr_shingle",
+    "count": 4
+  }
+}

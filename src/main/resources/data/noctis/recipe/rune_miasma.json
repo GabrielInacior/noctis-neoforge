@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:blank_rune",
+    "noctis:nightshade",
+    "noctis:cursed_bone"
+  ],
+  "result": {
+    "id": "noctis:rune_miasma"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "W": "minecraft:light_blue_wool",
+    "A": "minecraft:string"
+  },
+  "result": {
+    "id": "noctis:frost_carpet",
+    "count": 6
+  }
+}

@@ -19,6 +19,10 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atelier import RAMPS, RES, TEX, draw, grid, mix, paint, ramp, rgb, ring  # noqa: E402
 from palette import LINES  # noqa: E402
+from bjorn_decor import BRONZE as _BJ_BRONZE, KNOT7, OAK as _BJ_OAK, WOAD as _BJ_WOAD  # noqa: E402
+RAMPS.setdefault('woad', _BJ_WOAD)      # the Bjornheim Hold's shield ramps
+RAMPS.setdefault('oak', _BJ_OAK)
+RAMPS.setdefault('bronze', _BJ_BRONZE)
 
 ROOT = RES.parents[2]
 A = RES / 'assets/noctis'
@@ -331,6 +335,7 @@ ARMS = [
     ('eclipse_handcannon', 'Eclipse Handcannon', 'pistol', 4), ('vesper_aegis', 'Vesper Aegis', 'shield', 2),
     ('wolfhide_buckler', 'Wolfhide Buckler', 'shield', 1), ('dawn_pavise', 'Dawn Pavise', 'shield', 2),
     ('gehenite_bulwark', 'Gehenite Bulwark', 'shield', 3), ('eclipse_ward', 'Eclipse Ward', 'shield', 4),
+    ('skald_roundshield', 'Hearthguard Roundshield', 'shield', 2),
 ]
 
 
@@ -787,50 +792,55 @@ def tower(w=12):
     return [[not (y == 0 and x in (3, 4, 7, 8)) and not (y == 21 and x in (0, 11)) for x in range(w)] for y in range(22)]
 
 
+def half(rows):
+    """An emblem drawn as its left half and mirrored, so it sits exactly on the shield's vertical axis."""
+    return '\n'.join(r + r[::-1] for r in rows.strip('\n').split('\n'))
+
+
 # name: silhouette, width, board thickness, face / rim / back ramps, emblem (rows, top row, ramps), socket spots
 SHIELDS = {
     'vesper_aegis': dict(shape=kite(), w=12, thick=1, base='sable', rim='gold', back='bark', noise=.1, ramps=['crimson', 'gold'],
-                         emblem=("""
-..4..4..
-4.4444.4
-44455444
-44444444
-.33..33.
-.3....3.
-........
-........
-........
-...ee...
-...ed...
-....d...""", 3), sockets=[(5, 13), (2, 1), (8, 1)]),
-    'wolfhide_buckler': dict(shape=disc(12, 12), w=12, thick=1, base='fur', rim='bone', back='leather', noise=.35, ramps=['bone', 'leather'],
-                             emblem=("""
-....bb....
-..b....b..
-.b......b.
-.b..34..b.
-b..4543..b
-b..3432..b
-.b..32..b.
-.b......b.
-..b....b..
-....bb....""", 6), sockets=[(5, 5), (2, 13), (8, 13)]),
+                         emblem=(half("""
+4...4
+44.44
+44444
+44e44
+.3444
+..344
+...34
+....3
+....e
+...ee
+...ed
+....d"""), 2), sockets=[(5, 13), (2, 1), (8, 1)]),
+    'wolfhide_buckler': dict(shape=disc(12, 12), w=12, thick=1, base='fur', rim='bone', back='leather', noise=.12, ramps=['bone', 'leather'],
+                             emblem=(half("""
+....b
+..b..
+.b...
+.b..4
+b..45
+b..35
+.b..3
+.b...
+..b..
+....b"""), 6), sockets=[(5, 5), (2, 13), (8, 13)]),
     'dawn_pavise': dict(shape=pavise(), w=12, thick=1, base='ivory', rim='gold', back='wood', noise=.04, ramps=['gold', 'sun'],
-                        emblem=("""
-.....4......
-..4..4..4...
-...4.4.4....
-....eee.....
-.44effe44...
-....eee.....
-...3.3.3....
-..3..3..3...
-.....3......
-.....4......
-.....4......
-.....3......
-.....4......
-.....3......""", 3), sockets=[(5, 0), (2, 18), (8, 18)]),
+                        emblem=(half("""
+.....4
+..4..4
+...4.4
+....ee
+.44eff
+....ee
+...3.3
+..3..3
+.....3
+.....4
+.....4
+.....3
+.....4
+.....3"""), 3), sockets=[(5, 0), (2, 18), (8, 18)]),
     'gehenite_bulwark': dict(shape=tower(), w=12, thick=2, base='obsid', rim='blackiron', back='blackiron', noise=.12, ramps=['ichor', 'violet'],
                              emblem=("""
 ....c55c....
@@ -844,18 +854,11 @@ b..3432..b
 ..c5.55.5c..
 ...c5555c...""", 5), sockets=[(1, 2), (9, 2), (5, 17)]),
     'eclipse_ward': dict(shape=disc(14, 14), w=14, thick=1, base='obsid', rim='gold', back='obsid', noise=.08, ramps=['ichor', 'gold'],
-                         emblem=("""
-....3443....
-..34....43..
-.3........3.
-.4........4.
-4..........4
-5..........4
-5..........4
-.5........4.
-.4........3.
-..45....43..
-....4443....""", 6), sockets=[(6, 5), (3, 13), (9, 13)]),
+                         emblem=("....", 6), sockets=[(6, 5), (3, 13), (9, 13)]),
+    # Bjornheim Hold: a round plank shield, 15 px across so that its middle column (7) and middle row (10) are real pixels.
+    # The face, the boss and the rune knot are painted in shield_textures().
+    'skald_roundshield': dict(shape=disc(15, 15, 10.5), w=15, thick=1, base='oak', rim='bronze', back='wood', noise=0, ramps=['bronze', 'bronze'],
+                              emblem=("....", 7), sockets=[(6, 15), (2, 9), (11, 9)]),
 }
 
 
@@ -902,14 +905,41 @@ def shield_textures(id):
             for n, ks in enumerate(keys):
                 if k in ks and mask[oy + j][ox + i]:
                     im.putpixel((ox + i, oy + j), rgb(RAMPS[s['ramps'][n]][ks.index(k)]))
-    if id == 'eclipse_ward':      # the dark moon inside the ring, a thin crescent of light
+    if id == 'eclipse_ward':      # a ring of light round a dark moon, both centred on the disc (7, 11)
         for y in range(22):
             for x in range(w):
-                d = (x + .5 - 7) ** 2 + (y + .5 - 11.5) ** 2
-                if d < 12:
-                    im.putpixel((x, y), rgb(RAMPS['obsid'][0 if d < 8 else 1]))
-        for x, y in [(5, 9), (4, 10), (4, 11)]:
-            im.putpixel((x, y), rgb(RAMPS['ichor'][4]))
+                dx, dy = x + .5 - 7, y + .5 - 11
+                d = (dx * dx + dy * dy) ** .5
+                if 4.5 <= d <= 5.9:
+                    lit = dx + dy
+                    im.putpixel((x, y), rgb(RAMPS['ichor'][4 if lit < -2.5 else 2 if lit > 2.5 else 3]))
+                elif d < 3.3:
+                    im.putpixel((x, y), rgb(RAMPS['obsid'][0 if d < 2.5 else 1]))
+        for x, y in [(5, 9), (4, 10), (4, 11), (4, 12)]:
+            im.putpixel((x, y), rgb(RAMPS['gold'][4]))
+    if id == 'skald_roundshield':  # planks of oak and woad-blue, a bronze boss with the rune knot, all on the axis (7, 10)
+        woad, oak, bronze = RAMPS['woad'], RAMPS['oak'], RAMPS['bronze']
+        for y in range(22):
+            for x in range(w):
+                if not inner[y][x]:
+                    continue
+                k = abs(x - 7)                                                   # distance from the axis: planks 3, 2, 2, 2 px wide
+                ramp_ = oak if k <= 1 or 4 <= k <= 5 else woad                   # oak in the middle, then woad, oak, woad
+                lv = 1 if k in (1, 3, 5) else 4 if k in (2, 4, 6) else 3         # a dark seam, then the next plank's lit edge
+                im.putpixel((x, y), rgb(ramp_[lv]))
+        for y in range(22):                                                      # the boss: bronze, 9 px across, lit top left
+            for x in range(w):
+                dx, dy = x - 7, y - 10
+                d = (dx * dx + dy * dy) ** .5
+                if d <= 4.5:
+                    lv = 4 if dx + dy < -2 else 2 if dx + dy > 2 else 3
+                    if d > 3.7:
+                        lv = 3 if dx + dy < -2 else 1 if dx + dy > 1 else 2
+                    im.putpixel((x, y), rgb(bronze[lv]))
+        for j, r in enumerate(KNOT7):                                            # the rune knot, carved dark into the boss
+            for i, k in enumerate(r):
+                if k == '#' and ((3 - i) ** 2 + (3 - j) ** 2) ** .5 <= 4.5:
+                    im.putpixel((4 + i, 7 + j), rgb(woad[0]))
     if id == 'gehenite_bulwark':  # riveted iron bands top and bottom
         for y, lv in ((2, 3), (19, 2)):
             for x in range(1, 11):
@@ -1110,6 +1140,7 @@ RECIPES = {
     'dawn_pavise': ([' U ', 'GSG', ' X '], dict(U=no('sunstone'), G='gold_ingot', S='shield', X=no('ichor'))),
     'gehenite_bulwark': ([' G ', 'GSG', ' O '], dict(G=no('gehenite_ingot'), S='shield', O='crying_obsidian')),
     'eclipse_ward': ([' E ', 'ESE', ' P '], dict(E=no('eclipse_shard'), S=no('gehenite_bulwark'), P=no('primordial_core'))),
+    'skald_roundshield': ([' C ', 'WSW', ' H '], dict(C='copper_ingot', W='#minecraft:planks', S='shield', H='honeycomb')),
 }
 # registered in Java by Bloodline.java; its item definition comes from tools/lineage.py
 JAVA_ITEMS = ['silver_shot']
@@ -1145,6 +1176,7 @@ CAPE = {
     'gunwarden': ('#6a4426', 'brass', '#2e2118', 'duster', 'pistols'),
     'arcanum': ('#1f8f86', 'parch', '#e8dcbc', 'silk', 'glyph'),
     'nightblade': ('#2c2a5a', 'blood', '#16161c', 'rags', 'crescent'),
+    'bjorn': ('#2f6bb8', 'gold', '#4a3524', 'fur', 'algiz'),
 }
 EMBLEMS = {
     'bat': """
@@ -1228,6 +1260,14 @@ cd.cc.dc
 c.d..d.c
 .c.dd.c.
 ..cccc..""",
+    'algiz': """
+c..c..c
+c..c..c
+.c.c.c.
+..ccc..
+...c...
+...c...
+...c...""",
     'crescent': """
 ..cc....
 .cc.....

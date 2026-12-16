@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "I  ",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "I": "minecraft:copper_ingot",
+    "P": "noctis:cinderwood_planks"
+  },
+  "result": {
+    "id": "noctis:cinder_hanging_sign",
+    "count": 2
+  }
+}

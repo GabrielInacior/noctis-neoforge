@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:magenta_wool",
+    "minecraft:magenta_wool",
+    "noctis:bloodrose_petal"
+  ],
+  "result": {
+    "id": "noctis:thorn_rug_edge",
+    "count": 4
+  }
+}

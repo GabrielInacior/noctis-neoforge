@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/thorn_carpet"
+    },
+    "facing=east": {
+      "model": "noctis:block/thorn_carpet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/thorn_carpet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/thorn_carpet",
+      "y": 270
+    }
+  }
+}

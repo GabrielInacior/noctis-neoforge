@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "P P",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:cinderwood_planks",
+    "C": "minecraft:coal"
+  },
+  "result": {
+    "id": "noctis:cinder_coal_bin",
+    "count": 1
+  }
+}

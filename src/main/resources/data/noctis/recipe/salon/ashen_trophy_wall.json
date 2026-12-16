@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "BBB",
+    "PSP",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "P": "noctis:frostpine_planks",
+    "S": "minecraft:skeleton_skull"
+  },
+  "result": {
+    "id": "noctis:ashen_trophy_wall",
+    "count": 1
+  }
+}

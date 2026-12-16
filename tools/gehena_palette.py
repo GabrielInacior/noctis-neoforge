@@ -58,7 +58,7 @@ COMMON = {
     'vine': 'grave_moss', 'fire_coral_block': 'bloodcoral_rock', 'brain_coral_block': 'bloodcoral_rock', 'tube_coral_block': 'bloodcoral_rock',
     'bubble_coral_block': 'bloodcoral_rock', 'horn_coral_block': 'bloodcoral_rock', 'pointed_dripstone': 'blood_stalactite',
 }
-# Underwater vegetation with no waterloggable Noctis twin becomes water; floating pads become air.
+# Underwater vegetation with no waterloggable Noctis twin becomes blood (Gehena has no water); floating pads become air.
 TO_WATER = {'kelp', 'kelp_plant', 'seagrass', 'tall_seagrass', 'sea_pickle', 'fire_coral', 'brain_coral', 'tube_coral', 'bubble_coral', 'horn_coral',
             'fire_coral_fan', 'brain_coral_fan', 'tube_coral_fan', 'bubble_coral_fan', 'horn_coral_fan'}
 TO_AIR = {'lily_pad'}
@@ -77,7 +77,7 @@ def target(name, kit):
     if name in COMMON:
         return COMMON[name]
     if name in TO_WATER:
-        return 'minecraft:water'
+        return 'noctis:blood'
     if name in TO_AIR:
         return 'minecraft:air'
     if name in STONELIKE:
@@ -112,7 +112,9 @@ def target(name, kit):
 def props_of(noctis_id):
     """Property names the target block supports, read from its blockstate variants (plus implicit ones)."""
     if noctis_id.startswith('minecraft:'):
-        return {'level'} if noctis_id.endswith('water') else set()
+        return set()
+    if noctis_id == 'noctis:blood':
+        return {'level'}
     p = STATES / (noctis_id + '.json')
     keys = set()
     if p.exists():
@@ -135,18 +137,25 @@ def remap(name):
     changed, kept = Counter(), Counter()
     for i, st in enumerate(palette):
         full = str(st['Name'])
+        if 'Properties' in st and str(st['Properties'].get('waterlogged', '')) == 'true':  # blood cannot waterlog a block
+            st['Properties']['waterlogged'] = n.String('false')
+            changed['waterlogged -> dry'] += used[i]
+        if full == 'minecraft:water':  # every water source and flow becomes blood, same level
+            palette[i] = n.Compound(Name=n.String('noctis:blood'), Properties=n.Compound({'level': n.String(str(st.get('Properties', {}).get('level', '0')))}))
+            changed['water -> blood'] += used[i]
+            continue
         if not full.startswith('minecraft:'):
             continue
         vid = full[10:]
         new = target(vid, kit)
         if new is None:
-            if vid not in ('air', 'water', 'lava', 'fire', 'cave_air', 'structure_void', 'jigsaw'):
+            if vid not in ('air', 'lava', 'fire', 'cave_air', 'structure_void', 'jigsaw'):
                 kept[vid] += used[i]
             continue
         nid = new if ':' in new else 'noctis:' + new
         allowed = props_of(new)
         props = {k: str(v) for k, v in st.get('Properties', {}).items() if k in allowed}
-        if nid == 'minecraft:water':
+        if nid == 'noctis:blood':
             props = {'level': '0'}
         state = n.Compound(Name=n.String(nid))
         if props:

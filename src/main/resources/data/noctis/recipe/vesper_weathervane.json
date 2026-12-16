@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:vesper_finial",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:vesper_weathervane",
+    "count": 1
+  }
+}

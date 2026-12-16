@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,half=lower,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_lower"
+    },
+    "facing=north,half=lower,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_lower_closed"
+    },
+    "facing=north,half=upper,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_upper"
+    },
+    "facing=north,half=upper,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_upper_closed"
+    },
+    "facing=east,half=lower,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_lower",
+      "y": 90
+    },
+    "facing=east,half=lower,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_lower_closed",
+      "y": 90
+    },
+    "facing=east,half=upper,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_upper_closed",
+      "y": 90
+    },
+    "facing=south,half=lower,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_lower",
+      "y": 180
+    },
+    "facing=south,half=lower,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_lower_closed",
+      "y": 180
+    },
+    "facing=south,half=upper,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_upper_closed",
+      "y": 180
+    },
+    "facing=west,half=lower,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_lower",
+      "y": 270
+    },
+    "facing=west,half=lower,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_lower_closed",
+      "y": 270
+    },
+    "facing=west,half=upper,occupied=false": {
+      "model": "noctis:block/pine_standing_coffin_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,occupied=true": {
+      "model": "noctis:block/pine_standing_coffin_upper_closed",
+      "y": 270
+    }
+  }
+}

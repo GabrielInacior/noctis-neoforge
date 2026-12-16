@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:rose_bush",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "noctis:rosewater_vial",
+    "count": 2
+  }
+}

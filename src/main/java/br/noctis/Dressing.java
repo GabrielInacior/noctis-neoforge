@@ -90,10 +90,31 @@ final class Dressing extends RenderLayer<AvatarRenderState, PlayerModel> {
     }
   }
 
+  /** Attuned accessories (rings, pendants, belts, pins, charms, relics), tinted with each piece's colour. */
+  void worn(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState s) {
+    var mc = net.minecraft.client.Minecraft.getInstance();
+    if (mc.level == null || !(mc.level.getEntity(s.id) instanceof net.minecraft.world.entity.player.Player who) || NoctisClient.mark(s.id) != null && NoctisClient.mark(s.id).active()) return;
+    for (String id : who.getData(Accessories.WORN.get())) {
+      var piece = Accessories.BY_ID.get(id);
+      if (piece == null) continue;
+      String rig = "acc_" + new String[] {"pendant", "ring", "charm", "belt", "pin", "relic"}[piece.cat()];
+      var model = PactModel.CACHE.computeIfAbsent(rig, PactModel::load);
+      var type = RenderTypes.entityCutout(model.skin);
+      for (String name : PARTS) {
+        var bone = model.bones.get(name);
+        if (bone == null) continue;
+        bone.loadPose(part(name).storePose());
+        bone.visible = part(name).visible;
+        collector.submitModelPart(bone, pose, type, light, OverlayTexture.NO_OVERLAY, null, false, false, 0xff000000 | piece.color(), null, s.outlineColor);
+      }
+    }
+  }
+
   @Override
   public void submit(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState s, float yRot, float xRot) {
     if (s.isInvisible) return;
     traits(pose, collector, light, s);
+    worn(pose, collector, light, s);
     for (var stack : new ItemStack[] {s.headEquipment, s.chestEquipment, s.legsEquipment, s.feetEquipment}) {
       String id = rig(stack);
       if (id == null || id.isEmpty()) continue;

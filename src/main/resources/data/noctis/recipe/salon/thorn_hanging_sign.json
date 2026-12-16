@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "I  ",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "I": "noctis:vermilion_ingot",
+    "P": "noctis:thornwood_planks"
+  },
+  "result": {
+    "id": "noctis:thorn_hanging_sign",
+    "count": 2
+  }
+}

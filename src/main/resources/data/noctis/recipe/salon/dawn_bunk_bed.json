@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PWP",
+    "P P",
+    "PWP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "W": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "noctis:dawn_bunk_bed",
+    "count": 1
+  }
+}

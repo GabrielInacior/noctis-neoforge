@@ -47,12 +47,39 @@ final class Fiends {
   static final Map<String, String> MINION = Map.of("willow_wretch", "tear_moth", "vampire_matriarch", "vampire_bat", "packlord_werewolf", "young_werewolf");
 
   record Kind(String id, String name, String rig, int hp, int dmg, double speed, double scale, boolean flying, int color, Trick trick, String biomes) {
+    /**
+     * Depth of the place a monster lives in: 0 the Overworld, 1 the outer lands of Gehena, 2 its far
+     * lands, 3 its deepest caves and catacombs. The hp, dmg and speed in the table are the Overworld
+     * base; Gehena multiplies them for players of level 55 to 100 in Exalted and Eternal gear.
+     */
+    int tier() {
+      if (biomes.contains("overworld")) return 0;
+      for (String deep : new String[] {"charnel_fields", "flesh_maw", "vein_caverns", "hollow_deeps", "frozen_catacombs"})
+        if (biomes.contains(deep)) return 3;
+      for (String far : new String[] {"ivory_wastes", "glacier_of_sorrow", "salt_of_ashes", "penitent_dunes", "obsidian_spires"})
+        if (biomes.contains(far)) return 2;
+      return 1;
+    }
+
+    /** Hit points as spawned. */
+    int maxHealth() {
+      return Math.round(hp * new float[] {1f, 8f, 12f, 16f}[tier()]);
+    }
+
+    /** Melee and ranged damage as spawned. */
+    double bite() {
+      return dmg * new double[] {1, 4, 5, 6}[tier()];
+    }
     /** Hitbox width and height before scale, fitted to each rig. */
     float[] box() {
       return switch (id) {
         case "blood_leech" -> new float[] {1.1f, .8f};
         case "vampire_bat" -> new float[] {.8f, .9f};
-        case "wild_werewolf", "wendigo" -> new float[] {.9f, 2.2f};
+        case "wild_werewolf" -> new float[] {1f, 2.7f};
+        case "wendigo" -> new float[] {.9f, 2.2f};
+        case "young_werewolf" -> new float[] {.9f, 2f};
+        case "scarred_werewolf" -> new float[] {1.2f, 2.9f};
+        case "packlord_werewolf" -> new float[] {1.8f, 4.1f};
         case "thorn_stalker" -> new float[] {1f, 1.2f};
         case "spire_gargoyle" -> new float[] {1f, 1.7f};
         case "cinder_imp" -> new float[] {.6f, 1.6f};
@@ -163,11 +190,11 @@ final class Fiends {
       for (int i = 0; i < KINDS.length; i++) {
         var k = KINDS[i];
         e.put(HOLDERS.get(i).get(), Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, k.hp)
-            .add(Attributes.ATTACK_DAMAGE, k.dmg)
+            .add(Attributes.MAX_HEALTH, k.maxHealth())
+            .add(Attributes.ATTACK_DAMAGE, k.bite())
             .add(Attributes.MOVEMENT_SPEED, k.speed)
             .add(Attributes.FOLLOW_RANGE, 32)
-            .add(Attributes.ARMOR, k.hp / 8.0)
+            .add(Attributes.ARMOR, Math.min(24, k.hp / 8.0 * (1 + k.tier() * .7)))
             .add(Attributes.FLYING_SPEED, .5)
             .build());
       }
@@ -194,17 +221,17 @@ final class Fiends {
 
     @Override
     protected net.minecraft.sounds.SoundEvent getAmbientSound() {
-      return Sounds.get("fiend." + Voices.family(KINDS[kind].id()) + ".ambient");
+      return Sounds.get("voice." + KINDS[kind].id() + ".ambient");
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
-      return Sounds.get("fiend." + Voices.family(KINDS[kind].id()) + ".hurt");
+      return Sounds.get("voice." + KINDS[kind].id() + ".hurt");
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getDeathSound() {
-      return Sounds.get("fiend." + Voices.family(KINDS[kind].id()) + ".death");
+      return Sounds.get("voice." + KINDS[kind].id() + ".death");
     }
 
     Fiend(EntityType<? extends Monster> type, Level level, int kind) {

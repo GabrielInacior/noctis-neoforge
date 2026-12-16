@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "PWB",
+    " PP"
+  ],
+  "key": {
+    "P": "minecraft:spruce_planks",
+    "W": "minecraft:black_wool",
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "noctis:pine_coffin",
+    "count": 1
+  }
+}

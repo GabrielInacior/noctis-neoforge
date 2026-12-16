@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "rug": "noctis:block/bjorn_hall_rug",
+    "particle": "noctis:block/bjorn_hall_rug"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rug"
+        },
+        "east": {
+          "texture": "#rug"
+        },
+        "south": {
+          "texture": "#rug"
+        },
+        "west": {
+          "texture": "#rug"
+        },
+        "up": {
+          "texture": "#rug"
+        },
+        "down": {
+          "texture": "#rug"
+        }
+      }
+    }
+  ]
+}

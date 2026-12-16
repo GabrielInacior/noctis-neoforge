@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "noctis:beast_pelt",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "noctis:howlers_band"
+  }
+}

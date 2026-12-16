@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    " C ",
+    "GBG",
+    " G "
+  ],
+  "key": {
+    "C": "minecraft:iron_chain",
+    "G": "minecraft:gold_ingot",
+    "B": "minecraft:blaze_powder"
+  },
+  "result": {
+    "id": "noctis:penitent_saffron_censer",
+    "count": 1
+  }
+}

@@ -61,8 +61,9 @@ def mc(x):
 
 # ==================================================================== the ladder
 SETS = ['vesper', 'strigoi', 'lilin', 'draugr', 'frost', 'moonhowl', 'bloodmaw', 'thornhide',
-        'dawn', 'gunwarden', 'arcanum', 'nightblade']
-PACT = {s: i // 4 for i, s in enumerate(SETS)}          # 0 vampire, 1 werewolf, 2 hunter
+        'dawn', 'gunwarden', 'arcanum', 'nightblade', 'bjorn']
+PACT = {s: i // 4 for i, s in enumerate(SETS) if s != 'bjorn'}   # 0 vampire, 1 werewolf, 2 hunter
+PACT['bjorn'] = 1                                       # the fifth werewolf line (index 12) is not in the fourth group of four
 MINERAL = ['bloodstone', 'moonsteel', 'sunstone']       # clan mineral of each pact
 TIERS = ['initiate_', '', 'ascendant_', 'exalted_', 'eternal_']
 TIER_NAME = ['Initiate', 'Adept', 'Ascendant', 'Exalted', 'Eternal']
@@ -757,6 +758,8 @@ def write_recipes():
     for s in SETS:
         for tier in range(1, 5):
             for part in PARTS:
+                if part == 'blade' and not (A / 'items' / (TIERS[0] + s + '_blade.json')).exists():
+                    continue        # a blade family that tools/arsenal.py has not registered yet (the Bjornheim greataxes)
                 id = TIERS[tier] + s + '_' + part
                 old = REC / (id + '.json')
                 if old.exists():

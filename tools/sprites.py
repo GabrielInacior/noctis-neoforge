@@ -18,8 +18,10 @@ PLATE = {'vesper': 'gloom', 'frost': 'rime', 'dawn': 'amber'}
 # uppercase at Exalted. Closed silhouette gates leave the cell empty; closed inlay gates fall
 # back to the material underneath.
 SETS_ALL = ['vesper', 'strigoi', 'lilin', 'draugr', 'frost', 'moonhowl', 'bloodmaw', 'thornhide',
-            'dawn', 'gunwarden', 'arcanum', 'nightblade']
-PACT_OF = {s: 1 + i // 4 for i, s in enumerate(SETS_ALL)}
+            'dawn', 'gunwarden', 'arcanum', 'nightblade', 'bjorn']
+# Pact of every set (1 vampire, 2 werewolf, 3 hunter): four per pact, except the fifth werewolf line, bjorn (index 12).
+PACT_OF = {s: 1 + i // 4 for i, s in enumerate(SETS_ALL) if s != 'bjorn'}
+PACT_OF['bjorn'] = 2
 LEAD = {1: 'vesper', 2: 'frost', 3: 'dawn'}
 TIERS = ['initiate_', '', 'ascendant_', 'exalted_', 'eternal_']
 GEHENA = {'vesper': 'garnet', 'frost': 'veil', 'dawn': 'opal'}
@@ -50,6 +52,8 @@ def gate(rows, tier):
                     for k in r) for r in grid(rows)]
 
 
+from bjorn_decor import BRONZE as BJ_BRONZE, DARK_OAK as BJ_OAK, WOAD as BJ_WOAD  # noqa: E402
+
 # per set: plate, cloth, adept trim, stone, initiate plate and fittings, blade steel, grip, jewel
 LOOK = {
     'vesper':     dict(plate='blood', cloth='sable', trim='pewter', stone='rose', iron='blackiron', fit='crimson', steel='bloodsteel', grip='sable', jewel='rose'),
@@ -64,6 +68,8 @@ LOOK = {
     'gunwarden':  dict(plate='brass', cloth='leather', trim='pewter', stone='opal', iron='blackiron', fit='copper', steel='pewter', grip='leather', jewel='opal'),
     'arcanum':    dict(plate='brass', cloth='teal', trim='parch', stone='spirit', iron='pewter', fit='teal', steel='silver', grip='teal', jewel='spirit'),
     'nightblade': dict(plate='charcoal', cloth='sable', trim='blood', stone='crimson', iron='sable', fit='blood', steel='pewter', grip='sable', jewel='rose'),
+    # Bjornheim Hold: pewter plate, woad cloth and stone, bronze trim, rune-carved oak grips (ramps are tools/bjorn_decor.py's)
+    'bjorn':      dict(plate='pewter', cloth=BJ_WOAD, trim=BJ_BRONZE, stone=BJ_WOAD, iron='blackiron', fit=BJ_BRONZE, steel='pewter', grip=BJ_OAK, jewel=BJ_WOAD),
 }
 VOID = lift(mix('obsid', 'ink', .5), 1)
 
@@ -1296,6 +1302,11 @@ BLADE = {
 000.............""",
 }
 
+# bjorn: tools/gear_tiers.py is the final author of its armour icons; these are only the intermediate sources (frost's drawings).
+for _part in PARTS:
+    if _part != 'blade':
+        ART[_part].setdefault('bjorn', ART[_part]['frost'])
+ART['blade'].setdefault('bjorn', ART['blade']['frost'])   # the Skullsplitter family draws its own (tools/held.py, tools/arsenal.py)
 for s in SETS_ALL:
     for tier, prefix in enumerate(TIERS):
         for part, im in gear(s, tier).items():
@@ -1442,23 +1453,24 @@ OUT['ichor'] = draw("""
 ................
 ................""", 'glass', 'ichor', 'gold', 'wood')
 OUT['silver_brand'] = draw(BLADE['dawn'], 'silver', 'gold', 'leather', 'sun')
+# Brass corner guards, garnet compass, raised ribs, silk page marker.
 OUT['grimorio'] = draw("""
-................
-.000000000000...
-.0ab444444ba0D0.
-.0b4455444430E0.
-.04444aa44330E0.
-.0444ayxa3330D0.
-.0443axwa3320E0.
-.04433aa33220E0.
-.0443333332200D.
-.0333333222200E.
-.0b33332222b0E0.
-.0ab332222ba0D0.
-.00000000000DE0.
-..0DEEEEEEEED00.
-...00000000000..
-................""", lift('ink', 1), 'gold', 'parch', 'crimson')
+......0000000...
+...000fe544de0..
+..0451d34e22c00.
+.0ed31d2dzd220D0
+.0c4312dy*zdc0E0
+.05431ezyyxxd0D0
+.03431cdxxvd20E0
+.0ed31b2dwd210D0
+.0c43122dc21d0E0
+.05431d222cde0D0
+.03321c1cde00EB0
+.0dc2cde000FED0.
+.0c0000FExwDB0..
+..0DEEDC0yw00...
+...00000.x0.....
+.........v......""", 'ink', 'gold', 'parch', 'crimson')
 OUT['calice'] = draw("""
 ................
 ................

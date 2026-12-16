@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:veil_silver",
+    "noctis:veil_silver",
+    "noctis:gehenite_ingot",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:veil_silver_ring"
+  }
+}

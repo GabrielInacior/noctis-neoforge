@@ -2,7 +2,7 @@
 goggles or a mask, and eyes that glow in the bloodline's colour.
 
 Writes `rigs/trait_<line>.json`, `textures/entity/trait_<line>.png` and `trait_<line>_glow.png`
-for the twelve bloodlines. The rig has the player's own part names: `head` (with child bones
+for every bloodline in palette.LINES (twelve in 0.3, thirteen with Bjornheim Hold). The rig has the player's own part names: `head` (with child bones
 `ears`, `eyes` and `face`) and `body` (with a child bone `tail` that the renderer sways); boxes use
 the vanilla ModelPart box format. Dressing.java draws them over the player; the ears and eyes hide
 under a helmet. Colours come from tools/palette.py.
@@ -25,6 +25,8 @@ FUR = {  # outer, tip, inner ear
     'bloodmaw': ('#8a4a22', '#3a2010', '#d09070'),
     'thornhide': ('#6a5a3a', '#4f9a2e', '#a08a58'),
 }
+BEAR = {'bjorn': ('#6f5236', '#4d3824', '#c8a574')}   # outer, dark rim, inner ear
+import zlib
 SIZE = 256
 
 
@@ -75,7 +77,7 @@ class Part:
 
 def build(line):
     p = palette.LINES[line]
-    atlas = Atlas(hash(line) & 0xffff)
+    atlas = Atlas(zlib.crc32(line.encode()) & 0xffff)
     parts = [Part('head', 'root', [0, 0, 0]), Part('ears', 'head', [0, 0, 0]), Part('eyes', 'head', [0, 0, 0]), Part('face', 'head', [0, 0, 0]),
              Part('body', 'root', [0, 0, 0]), Part('tail', 'body', [0, 9.5, 2.0])]
     by = {q.name: q for q in parts}
@@ -92,7 +94,7 @@ def build(line):
     # ---- eyes: one glowing pixel each, in front of the face, in the bloodline's light colour
     for x in (-2.0, 1.0):
         cube('eyes', x, -4.0, -4.04, 1, 1, .02, light, True, 0)
-    kind = 'wolf' if line in FUR else 'vampire' if line in ('vesper', 'strigoi', 'lilin', 'draugr') else 'hunter'
+    kind = 'wolf' if line in FUR else 'bear' if line in BEAR else 'vampire' if line in ('vesper', 'strigoi', 'lilin', 'draugr') else 'hunter'
     if kind == 'wolf':
         outer, tip, inner = (rgb(c) for c in FUR[line])
         for s in (-1, 1):
@@ -110,6 +112,23 @@ def build(line):
         if line == 'thornhide':
             for i in range(2):
                 cube('tail', -.5, -2.4, 1.2 + i * 3, 1, 1.4, 1.4, tip, False, .05)    # leaves along the tail
+    elif kind == 'bear':
+        outer, rim, inner = (rgb(c) for c in BEAR[line])
+        hair, hairl, hairs = rgb('#93673a'), rgb('#b58a4c'), rgb('#6e4a26')
+        for s in (-1, 1):
+            x0 = 1.2 if s > 0 else -4.8
+            cube('ears', x0, -10.6, -2.6, 3.6, 3.0, 2.0, outer)                       # a round ear: a block, a rim and a pale inner
+            cube('ears', x0 + .4, -11.1, -2.4, 2.8, .6, 1.6, rim)
+            cube('ears', x0 + .8, -10.2, -2.9, 2.0, 1.8, .4, inner)
+        # the braided beard: a full beard under the nose, a moustache band, two braids tied with bronze
+        cube('face', -3.7, -2.5, -4.95, 7.4, 2.6, 1.0, hair)
+        cube('face', -2.7, -0.2, -4.95, 5.4, 1.6, 1.0, hairs)
+        cube('face', -2.4, -2.9, -5.0, 4.8, .8, .9, hairl)
+        for s in (-1, 1):
+            x0 = 0.7 if s > 0 else -1.9
+            for q in range(3):
+                cube('face', x0, 1.2 + 1.3 * q, -4.85, 1.2, 1.3, 1.2, hairl if q % 2 else hair)
+            cube('face', x0 - .2, 4.8, -4.95, 1.6, .7, 1.4, acc)
     elif kind == 'vampire':
         ear = mix(second, acc, .25) if line != 'strigoi' else mix(second, (120, 130, 90), .4)
         trim = acc if line != 'strigoi' else mix(light, (40, 40, 40), .3)
@@ -170,8 +189,10 @@ def write(line):
 
 
 def main():
-    n = [write(line) for line in LINES]
-    print('traits written:', len(LINES), 'bloodlines,', sum(n), 'boxes')
+    import sys
+    only = sys.argv[1:] or LINES   # name lines to leave the others' files untouched
+    n = [write(line) for line in only]
+    print('traits written:', len(only), 'bloodlines,', sum(n), 'boxes')
 
 
 if __name__ == '__main__':

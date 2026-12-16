@@ -1,44 +1,66 @@
 # Noctis
 
-**A gothic RPG for Minecraft Java 26.1 • NeoForge 26.1.0.19-beta • 0.3.0 alpha**
+**A gothic vampire-masquerade RPG for Minecraft Java 26.1 • NeoForge 26.1.0.19-beta • 0.3.2 alpha**
 
 ![Blood Cathedral in a naturally generated Crimson Grove](docs/gallery/natural.png)
 
-Choose a pact, hunt monsters for renown and decide how to spend sixteen points across twenty skills. Enter the Threshold to reach the twilight settlements. Carry the Pilgrim Key through the Nether and the End to challenge the ancient courts of Gehena.
+Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind a **pact**, swear the **Oath** of one of thirteen bloodlines, grow a character through a single skill web, cross the Nether and the End with a Pilgrim Key and finally open the Crimson Gate into **Gehena**, the endless red-skied realm where vampires and werewolves rule.
 
-Twelve bloodlines share three pacts. The Blood Web adds 169 nodes including twelve permanent boons. Press **J** for the web, **F** inside it to fit the map, **R** to recenter and **L** in the world for the Art Library. [Read the integration notes in Portuguese](docs/COORDENACAO.md).
+> **Status: alpha.** Everything below exists in the code and the data, and the automated GameTest covers the core systems. Much of it has been seen in the game only through staged captures, and it has not had long play sessions. Expect rough edges, and read [the test evidence](docs/TESTING.md) for what is observed and what is still unproven.
 
-![Vesper Grimoire](docs/gallery/showcase_menu_vesper.png)
+## What is in it
+
+- **Three pacts, thirteen bloodlines.** Vampire (Vesper, Strigoi, Lilin, Draugr), Werewolf (Frostfang, Moonhowl, Bloodmaw, Thornhide and the bear-and-viking Bjornheim Hold) and Hunter (Dawn Order, Gunwardens, Arcanum, Nightblades). Each has its own colour, armour, weapons, spells, forms, architecture, faction, elder and book.
+- **The Blood Web.** One RPG hub for attributes, permanent boons, unique passives and active arts. Skills grow with use through **mastery**, and forms are skills of their own that lengthen with mastery until they never end.
+- **A progression road.** Overworld, Nether, End and then Gehena, gated by Blood Level (cap 100) and by bosses, with the elders, kings and final bosses tuned to the late levels. The numbers are in [the balance notes](docs/BALANCE.md).
+- **Gehena.** A custom dimension with a permanent blood-red sky and moon, 15 biomes of its own blocks, its own lava and blood, caves, mega-cities, fortresses and cathedrals. Humans are blinded by a dense mist there unless they carry a Veilglass Lens.
+- **Gear that is yours.** Five tiers of armour and weapons per bloodline, smithed from the mod's own ores, with 3D armour layers, capes and held models. Gear belongs to its pact, so a vampire cannot wear a hunter's armour.
+- **Alchemy, runes and accessories.** Potions and tinctures per pact, enchantments, sockets and the Runeforge, curios and sets, and gear that feeds your energy.
+- **A living world.** Factions with ranks, quests and trades, around 70 structures including dungeons in every dimension, 60+ creatures and a dozen bosses with their own arenas, animation clips and sounds.
+- **Furniture and decoration.** Coffins that let vampires sleep through the day, stained glass for each clan, chandeliers, pews, banners and hundreds of architecture blocks.
+- **Eight languages.** English is the source text, with Brazilian Portuguese, Spanish, French, German, Italian, Russian, Simplified Chinese and Japanese. Newly added strings may fall back to English until translated.
+- **JEI support** for the alchemy, ritual and press recipes (optional).
+
+![The Hall of Oaths](docs/gallery/hall-0.3.png)
 
 ## Play
 
-1. Install the matching NeoForge version and place the [release JAR](https://github.com/GabrielInacior/noctis-neoforge/releases/tag/v0.3.0-alpha) in the instance's mods directory. Keep one copy. Clients and servers need the same version. No external gameplay libraries are required.
-2. Start a new world for the full generation changes. Back up older saves before upgrading. Do not open a modded save without its dimension definitions.
-3. Press **K** to open the Grimoire and follow **Journey**. Choose a pact on the Pact page by crafting and using the corresponding relic. The Creative inventory has a **Noctis** tab.
-4. Use **R** for the quick wheel, **1–5** while it is open, **V** to transform and **F5** to see your form. These bindings are configurable in Minecraft Controls.
+1. Install NeoForge 26.1.0.19-beta for Minecraft 26.1, then put `noctis-0.3.2.jar` in the instance's `mods` folder. Keep one copy, and use the same file on the client and the server. There is no published release yet: build the JAR from source (see below).
+2. Start a **new world**. Back up older worlds first, and do not open a modded save without its dimension definitions.
+3. Press **K** to open the Grimoire and follow its Journey. Choose a pact by crafting and using its relic, then swear an Oath at the Hall of Oaths. Without an Oath your blood has no school: no form, no powers and no web.
+4. Controls (all rebindable under *Controls → Noctis*): **K** Grimoire, **J** Blood Web, **L** Art Library, **R** quick wheel, **V** form, **F5** to see your form, **F** and **R** inside the web to fit and recentre.
 
 | Pact | First relic | Survival |
 |---|---|---|
-| Vampire | Bowl + redstone dust + spider eye | Blood replaces the hunger icons. Feed in shadow and avoid direct sun. |
-| Werewolf | Bone + leather + amethyst shard | Fury and food have separate rows. Gain speed in darkness. |
+| Vampire | Bowl + redstone dust + spider eye | Blood replaces hunger. Feed in shadow and avoid direct sun. |
+| Werewolf | Bone + leather + amethyst shard | Fury and food are separate. Faster in darkness, medium mist in Gehena. |
 | Hunter | Iron ingot + gold ingot + coal | Vanilla hearts and hunger, with a separate Focus gauge. |
 
 ![Gehena, Court of Thorns](docs/gallery/gehena.png)
 
 ## Project index
 
-- [Player guide](docs/PLAY.md) covers skills, rituals, tiers, bosses and travel.
-- [Complete recipe index](docs/RECIPES.md) lists shaped and shapeless recipes from the actual data pack.
-- [Ores and the gear ladder](docs/PROGRESSION.md) explains where every ore spawns and how gear climbs from Initiate to Eternal at the smithing table.
-- [Screenshot gallery](docs/GALLERY.md) distinguishes terrain generation from staged previews.
-- [Build and authoring tools](docs/TOOLS.md) describes Java, Python, Blockbench and preview runs.
-- [Test evidence and remaining work](docs/TESTING.md) describes the scope of the alpha.
-- [Development handoff in Portuguese](CLAUDE.md) outlines safe parallel work and data contracts.
-- [Release history](CHANGELOG.md) records changes.
+- [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
+- [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores and the gear ladder](docs/PROGRESSION.md).
+- [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.
+- [Polish pass](docs/POLISH.md) and the [gaps audit](docs/GAPS.md).
+- [Screenshot gallery](docs/GALLERY.md), which separates natural terrain generation from staged previews.
+- [Build and authoring tools](docs/TOOLS.md): Java, Python, Blockbench and preview runs.
+- [Test evidence and remaining work](docs/TESTING.md) and the [release history](CHANGELOG.md).
+- [Translations](docs/i18n-report.md) and the shared [glossary](docs/GLOSSARY.md).
+- [Development handoff, in Portuguese](CLAUDE.md) and the [coordination log](docs/COORDENACAO.md).
 
 ## Build
 
-Use a JDK 25 installation and the checked-in wrapper. From the project root on Windows run `.\gradlew.bat clean build` and then `.\gradlew.bat runGameTestServer` separately. Output goes to `build/libs/noctis-0.3.0.jar`.
+You need **JDK 25** (Java 26 fails with a bytecode error) and the checked-in Gradle wrapper. From the project root:
 
-The source includes original Blockbench projects, generated assets and the generation scripts. The NeoForge MDK template retains its [original terms](TEMPLATE_LICENSE.txt). The mod metadata declares All Rights Reserved for the original project.
+```
+.\gradlew.bat build              # Windows; use ./gradlew elsewhere
+.\gradlew.bat runGameTestServer  # run separately, never together with another Gradle
+```
 
+The JAR lands in `build/libs/noctis-0.3.2.jar`. Building uses the committed JSON, NBT and PNG files and does not need Python or Blockbench. The Python generators in `tools/` (Pillow and `nbtlib`) rebuild models, textures, structures and sounds, and read the Minecraft client JAR from your own Gradle cache. The preview client in `src/preview` is a development tool and never ships in the JAR.
+
+## Credits and license
+
+Noctis is an original project: its art, models, sounds and code are made for it, and no Minecraft asset is distributed in this repository. Minecraft is a trademark of Mojang Studios and Noctis is not affiliated with it. The mod metadata declares **All Rights Reserved**: the source is public so it can be read and followed, and no licence to reuse or redistribute it is granted. The NeoForge MDK template keeps its [original terms](TEMPLATE_LICENSE.txt).

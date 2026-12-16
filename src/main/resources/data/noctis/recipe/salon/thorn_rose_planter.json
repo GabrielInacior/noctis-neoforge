@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "S S",
+    "SDS",
+    "SSS"
+  ],
+  "key": {
+    "S": "noctis:rosestone_bricks",
+    "D": "noctis:rose_loam"
+  },
+  "result": {
+    "id": "noctis:thorn_rose_planter",
+    "count": 1
+  }
+}

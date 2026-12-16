@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/vesper_gramophone"
+    },
+    "facing=east": {
+      "model": "noctis:block/vesper_gramophone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/vesper_gramophone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/vesper_gramophone",
+      "y": 270
+    }
+  }
+}

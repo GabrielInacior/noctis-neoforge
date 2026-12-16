@@ -20,11 +20,12 @@ with zipfile.ZipFile(args.client) as jar:
    p.write_bytes(jar.read(k))
 # Order matters: the 0.3 generators run last and own gear, estate, decor, bloodline, world and boss art.
 scripts=["tools/assets.py","tools/world2.py","tools/paint.py","tools/polish.py","tools/trophy.py","tools/twilight.py","tools/gehena.py",
- "tools/sprites.py","tools/ores.py","tools/chandeliers.py","tools/hall.py","tools/arsenal.py","tools/regalia.py","tools/estate.py","tools/decor.py","tools/gore.py","tools/lineage.py","tools/flora.py","tools/gehena_ground.py","tools/survival.py","tools/hellfire.py","tools/gehena_world.py","tools/bosses.py","tools/fiends2.py","tools/forms.py","tools/townsfolk.py","tools/structures.py","tools/towns.py","tools/crypt.py","tools/dungeons.py","tools/gore_dressing.py","tools/chandelier_dressing.py","tools/spacing.py","tools/held.py",
- "tools/spoils.py","tools/curios.py","tools/ui_lines.py"]
+ "tools/sprites.py","tools/ores.py","tools/chandeliers.py","tools/hall.py","tools/arsenal.py","tools/regalia.py","tools/estate.py","tools/decor.py","tools/rooftop.py","tools/gore.py","tools/salon.py","tools/coffin.py","tools/lineage.py","tools/flora.py","tools/gehena_ground.py","tools/survival.py","tools/hellfire.py","tools/gehena_world.py","tools/bosses.py","tools/fiends2.py","tools/forms.py","tools/townsfolk.py","tools/structures.py","tools/towns.py","tools/crypt.py","tools/dungeons.py","tools/gore_dressing.py","tools/chandelier_dressing.py","tools/city_dressing.py","tools/redress.py","tools/roof_dressing.py","tools/spacing.py","tools/held.py",
+ "tools/spoils.py","tools/curios.py","tools/icons_items.py","tools/ui_lines.py","tools/icons_pass.py","tools/gear_tiers.py","tools/gaps.py","tools/accessory_rigs.py"]
 if args.recreate_models:scripts.append("tools/forge_art2.py")
 # gehena_palette.py runs last: it remaps the vanilla blocks left in the Gehena templates structures.py writes.
-for script in scripts+["blockbench/export.py","tools/gehena_palette.py"]:
+# i18n.py merges the Java-derived text keys into en_us.json last, so no other lang writer can drop them.
+for script in scripts+["blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
  if Path(script).exists():subprocess.run([sys.executable,script],check=True)
 
 

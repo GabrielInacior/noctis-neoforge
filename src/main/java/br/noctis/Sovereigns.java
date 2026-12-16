@@ -27,6 +27,7 @@ final class Sovereigns {
   static void init() {
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(Sovereigns::tick);
+    bus.addListener(Sovereigns::tough);
     bus.addListener(Sovereigns::death);
     bus.addListener(Sovereigns::leave);
   }
@@ -39,22 +40,20 @@ final class Sovereigns {
     var l = p.level();
     boolean ancient = l.dimension() == Gehena.KEY;
     if ((!ancient && l.dimension() != REALM)
-        || get(p, "xp") < (ancient ? 50 : 20)
+        || Noctis.rank(p) < (ancient ? Noctis.GEHENA_KINGS : Noctis.STAGE_3)
         || l.getDifficulty() == Difficulty.PEACEFUL) {
-      say(
-          p,
-          "§7Requires 20 renown in the Threshold or 50 in Gehena. Peaceful mode disables bosses.");
+      say(p, T.tr("§7Requires Blood Level %s in the Threshold or Blood Level %s in Gehena. Peaceful mode disables bosses.", Noctis.STAGE_3, Noctis.GEHENA_KINGS));
       return null;
     }
     if (!l.getEntitiesOfClass(Raider.class, p.getBoundingBox().inflate(80), m -> boss(m) > 0)
         .isEmpty()) {
-      say(p, "§7A Sovereign is already awake.");
+      say(p, T.tr("§7A Sovereign is already awake."));
       return null;
     }
     var at = pos.above();
     for (int i = 0; i < 3; i++)
       if (!l.isEmptyBlock(at.above(i))) {
-        say(p, "§7Clear three blocks above the altar.");
+        say(p, T.tr("§7Clear three blocks above the altar."));
         return null;
       }
     var m = Clans.spawn(l, at, f, 0);
@@ -63,11 +62,16 @@ final class Sovereigns {
     if (ancient) m.getPersistentData().putInt("ancient", 1);
     m.setCustomName(
         Component.literal(Clans.COLORS[f] + (ancient ? Gehena.KINGS[f - 1] : TITLES[f])));
-    m.getAttribute(Attributes.MAX_HEALTH).setBaseValue((ancient ? 280 : 150) + f * 18);
+    // The Threshold's Sovereigns are the wall before Stage III (level 28); the kings of Gehena wait at level 70.
+    // Health beyond the 1024 game limit is virtual: incoming damage shrinks by the same ratio.
+    int virtual = ancient ? 2600 + f * 300 : 700 + f * 120;
+    m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.min(1024, virtual));
+    m.getPersistentData().putInt("virtualHp", virtual);
     m.setHealth(m.getMaxHealth());
     m.getAttribute(Attributes.ARMOR).setBaseValue(7);
     m.getAttribute(Attributes.SCALE).setBaseValue(1.4);
     m.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(.29);
+    l.playSound(null,at,Sounds.get("sovereign."+(f+(ancient?3:0))+".spawn"),net.minecraft.sounds.SoundSource.HOSTILE,2,1);
     m.setTarget(p);
     return m;
   }
@@ -96,7 +100,7 @@ final class Sovereigns {
             if ((get(p, "royals") & b) == 0) {
               put(p, "royals", get(p, "royals") | b);
               put(p, "xp", get(p, "xp") + 15);
-              say(p, "§5Dynasty broken • +15 renown");
+              say(p, T.tr("§5Dynasty broken • +15 Blood XP"));
             }
           }
         return;
@@ -107,12 +111,18 @@ final class Sovereigns {
           if ((get(p, "wins") & bit) == 0) {
             put(p, "wins", get(p, "wins") | bit);
             put(p, "xp", get(p, "xp") + 10);
-            say(p, "§6Sovereign defeated • +10 renown");
+            say(p, T.tr("§6Sovereign defeated • +10 Blood XP"));
             if (get(p, "wins") == 7)
-              say(p, "§dCrown of Twilight • All three Sovereigns defeated. +20 capacity.");
+              say(p, T.tr("§dCrown of Twilight • All three Sovereigns defeated. +20 capacity."));
           }
         }
     }
+  }
+
+  /** Health past the game's 1024 limit is paid for with tougher skin: damage is cut by the same ratio. */
+  static void tough(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+    int virtual = e.getEntity().getPersistentData().getIntOr("virtualHp", 0);
+    if (virtual > 1024) e.setAmount(e.getAmount() * 1024f / virtual);
   }
 
   static void tick(EntityTickEvent.Post event) {
@@ -144,6 +154,7 @@ final class Sovereigns {
     int period = (hp > .55 ? 120 : hp > .25 ? 90 : 70) - (ancient ? 12 : 0);
     int t = m.tickCount % period;
     if (t == 1) {
+      if(m.tickCount>1)l.playSound(null,m.blockPosition(),Sounds.get("sovereign."+(f+(ancient?3:0))+".warning"),net.minecraft.sounds.SoundSource.HOSTILE,1.4f,1);
       var d = m.getPersistentData();
       d.putDouble("cx", m.getX());
       d.putDouble("cy", m.getY());
@@ -180,7 +191,7 @@ final class Sovereigns {
             || !p.isAlive()
             || p.distanceToSqr(cx, cy, cz) > radius * radius
             || !m.hasLineOfSight(p)) continue;
-        if (p.hurtServer(l, p.damageSources().mobAttack(m), hp < .25 ? 9 : 6)) {
+        if (p.hurtServer(l, p.damageSources().mobAttack(m), (hp < .25 ? 9 : 6) * (m.getPersistentData().getIntOr("ancient", 0) == 1 ? 5f : 2.2f))) {
           if (f == 1) {
             gain(p, -10);
             m.heal(6);

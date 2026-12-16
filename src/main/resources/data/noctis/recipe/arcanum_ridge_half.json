@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:arcanum_ridge_cap",
+    "noctis:arcanum_shingle_slab"
+  ],
+  "result": {
+    "id": "noctis:arcanum_ridge_half",
+    "count": 2
+  }
+}

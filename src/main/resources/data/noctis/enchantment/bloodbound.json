@@ -1,0 +1,45 @@
+{
+  "description": {
+    "translate": "enchantment.noctis.bloodbound"
+  },
+  "supported_items": "#minecraft:enchantable/weapon",
+  "weight": 1,
+  "max_level": 2,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 15
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 15
+  },
+  "anvil_cost": 8,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "id": "noctis:enchantment.bloodbound.damage",
+        "attribute": "minecraft:attack_damage",
+        "operation": "add_value",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 2.0,
+          "per_level_above_first": 1.5
+        }
+      },
+      {
+        "id": "noctis:enchantment.bloodbound.health",
+        "attribute": "minecraft:max_health",
+        "operation": "add_value",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -4.0,
+          "per_level_above_first": -4.0
+        }
+      }
+    ]
+  },
+  "primary_items": "#minecraft:enchantable/melee_weapon"
+}

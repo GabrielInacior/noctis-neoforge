@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:eclipse_shard",
+    "minecraft:ghast_tear",
+    "noctis:ichor",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "noctis:nyx_tear"
+  }
+}

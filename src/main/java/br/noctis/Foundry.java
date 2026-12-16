@@ -19,13 +19,21 @@ import net.neoforged.neoforge.registries.*;
 
 final class Foundry {
   static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("noctis");
-  /** Armour sets in bloodline order: four per pact. */
+  /** Armour sets in bloodline order (index = Bloodline line); the fifth werewolf line, bjorn, comes last. */
   static final String[] SETS = {
     "vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide",
-    "dawn", "gunwarden", "arcanum", "nightblade"
+    "dawn", "gunwarden", "arcanum", "nightblade", "bjorn"
   };
   static final String[] METALS = {"bloodstone", "moonsteel", "sunstone"};
   static final String[] TIERS = {"initiate_", "", "ascendant_", "exalted_", "eternal_"};
+
+  /**
+   * Armour points per tier as helmet, chestplate, leggings, boots. Iron and diamond keep their vanilla
+   * values; the three tiers above netherite (20) climb to 24, 28 and 32, so each smithing step is
+   * felt. Toughness rises 0, 2, 3, 4.5, 6.
+   */
+  static final int[][] DEFENSE = {{2, 6, 5, 2}, {3, 8, 6, 3}, {4, 9, 7, 4}, {5, 10, 8, 5}, {5, 12, 9, 6}};
+  static final float[] TOUGHNESS = {0f, 2f, 3f, 4.5f, 6f};
   static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core"};
   static final Map<String, DeferredItem<? extends Item>> items = new LinkedHashMap<>();
 
@@ -72,13 +80,18 @@ final class Foundry {
             tier == 0
                 ? ArmorMaterials.IRON
                 : tier == 1 ? ArmorMaterials.DIAMOND : ArmorMaterials.NETHERITE;
+        var defense = new java.util.EnumMap<ArmorType, Integer>(base.defense());
+        defense.put(ArmorType.HELMET, DEFENSE[tier][0]);
+        defense.put(ArmorType.CHESTPLATE, DEFENSE[tier][1]);
+        defense.put(ArmorType.LEGGINGS, DEFENSE[tier][2]);
+        defense.put(ArmorType.BOOTS, DEFENSE[tier][3]);
         var material =
             new ArmorMaterial(
                 16 + 12 * tier,
-                base.defense(),
+                defense,
                 17 + 2 * tier,
                 base.equipSound(),
-                tier * 1.5f - (tier > 2 ? (tier - 2) * .5f : 0),
+                TOUGHNESS[tier],
                 tier * .04f,
                 base.repairIngredient(),
                 ResourceKey.create(
@@ -133,7 +146,7 @@ final class Foundry {
     public InteractionResult use(Level l, Player player, InteractionHand hand) {
       if (player instanceof ServerPlayer p) {
         if (get(p, "path") != 1) {
-          say(p, "§7Only vampires drink blood. A powered Blood Press can refine it.");
+          say(p, T.tr("§7Only vampires drink blood. A powered Blood Press can refine it."));
           return InteractionResult.FAIL;
         }
         if (get(p, "power") >= cap(p)) return InteractionResult.FAIL;
@@ -157,7 +170,7 @@ final class Foundry {
     if (!(e.getEntity() instanceof ServerPlayer p)) return;
     if (block == item("blood_press")) {
       if (!l.hasNeighborSignal(pos) || !held.is(item("blood_vial"))) {
-        say(p, "§7Supply a redstone signal, then insert a Blood Vial.");
+        say(p, T.tr("§7Supply a redstone signal, then insert a Blood Vial."));
         return;
       }
       consume(p, held);
@@ -167,16 +180,13 @@ final class Foundry {
     } else {
       if (held.is(Items.ENDER_EYE)) {
         if (get(p, "path") == 0) {
-          say(p, "§7Bind a pact first.");
+          say(p, T.tr("§7Bind a pact first."));
           return;
         }
         if (l.dimension() == Gehena.KEY) {
           int house = Gehena.gem(Gehena.house(p.level(), pos));
           if (!p.getOffhandItem().is(item(Gehena.ORES[house]))) {
-            say(
-                p,
-                "§7Carry the local gem in your offhand: "
-                    + item(Gehena.ORES[house]).getDefaultInstance().getHoverName().getString());
+            say(p, T.tr("§7Carry the local gem in your offhand: %s", item(Gehena.ORES[house]).getDefaultInstance().getHoverName()));
             return;
           }
           if (Sovereigns.summon(p, pos, house + 1) != null) {
@@ -193,18 +203,15 @@ final class Foundry {
             }
             return;
           }
-        say(p, "§7Hold Bloodstone, Moonsteel or Sunstone in your offhand.");
+        say(p, T.tr("§7Hold Bloodstone, Moonsteel or Sunstone in your offhand."));
         return;
       }
       if (!held.is(item("ichor")) || get(p, "path") == 0) {
-        say(
-            p,
-            "§7Offer Ichor after binding a pact. Put a clan mineral in your offhand to earn"
-                + " favor.");
+        say(p, T.tr("§7Offer Ichor after binding a pact. Put a clan mineral in your offhand to earn favor."));
         return;
       }
       if (active(p, "rite")) {
-        say(p, "§7The altar needs 60 seconds between offerings.");
+        say(p, T.tr("§7The altar needs 60 seconds between offerings."));
         return;
       }
       int clan = 0;
@@ -215,11 +222,11 @@ final class Foundry {
       if (clan == 0) {
         gain(p, 60);
         buff(p, net.minecraft.world.effect.MobEffects.REGENERATION, 200, 1);
-        say(p, "§dRite of Renewal • +60 energy");
+        say(p, T.tr("§dRite of Renewal • +60 energy"));
       } else {
         consume(p, off);
         put(p, "rep" + clan, Math.min(120, get(p, "rep" + clan) + 15));
-        say(p, "§6Rite of Accord • " + Clans.NAMES[clan] + " +15");
+        say(p, T.tr("§6Rite of Accord • %s +15", T.tr(Clans.NAMES[clan])));
       }
       Ledger.fx(p, 3);
     }

@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:draugr_shingle_slab",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:draugr_ridge_cap",
+    "count": 2
+  }
+}

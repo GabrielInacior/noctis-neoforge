@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:dark_oak_planks",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "noctis:bjorn_shingle",
+    "count": 4
+  }
+}

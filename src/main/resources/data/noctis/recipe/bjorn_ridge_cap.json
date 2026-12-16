@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:bjorn_shingle_slab",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:bjorn_ridge_cap",
+    "count": 2
+  }
+}

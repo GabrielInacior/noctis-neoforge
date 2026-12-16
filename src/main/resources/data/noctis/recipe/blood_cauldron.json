@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cauldron",
+    "noctis:blood_vial",
+    "noctis:blood_vial",
+    "noctis:hemolite",
+    "noctis:ichor"
+  ],
+  "result": {
+    "id": "noctis:blood_cauldron"
+  }
+}

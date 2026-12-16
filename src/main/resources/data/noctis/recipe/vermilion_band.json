@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "noctis:hemolite",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "noctis:vermilion_band"
+  }
+}

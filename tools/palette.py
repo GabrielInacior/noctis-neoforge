@@ -21,6 +21,7 @@ LINES = {
     'gunwarden':  dict(name='Gunwardens',        dominant='#c98a3a', second='#2e2118', accent='#d9d2c0', light='#ffb35a'),
     'arcanum':    dict(name='Arcanum',           dominant='#22c3b5', second='#e8dcbc', accent='#b68a3a', light='#4affe8'),
     'nightblade': dict(name='Nightblades',       dominant='#3d3a7a', second='#16161c', accent='#b0182a', light='#6a5cff'),
+    'bjorn':      dict(name='Bjornheim Hold',    dominant='#2f6bb8', second='#4a3524', accent='#d9b36a', light='#ffa94a'),  # fifth werewolf line (pact 2); keep LAST: its index is 12 in Java
 }
 # Gehena houses and the colour their territories glow with.
 HOUSES = {

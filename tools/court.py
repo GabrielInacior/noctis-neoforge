@@ -14,13 +14,22 @@ TAG=R/'data/minecraft/tags/block/mineable/pickaxe.json'
 lang=json.loads(LANG.read_text(encoding='utf8'))
 tags=json.loads(TAG.read_text())
 from heraldry import marks
+import bjorn_decor as BJ
 def write(p,obj):
     p.write_text(json.dumps(obj,indent=2,ensure_ascii=True))
 def blend(a,b,t):
     return tuple(round(x*(1-t)+y*t) for x,y in zip(ImageColor.getrgb(a),ImageColor.getrgb(b)))
 def box(a,b,tex):
     return {'from':a,'to':b,'faces':{face:{'texture':'#'+tex} for face in ('north','east','south','west','up','down')}}
+def paint_bjorn():
+    """Bjornheim Hold: grey ashlar, bronze, oak, a braided inlay, a glowing rune-knot crest and hearth fire (tools/bjorn_decor.py)."""
+    for key,im in (('ashlar',BJ.court_ashlar()),('metal',BJ.court_metal()),('wood',BJ.court_wood()),('inlay',BJ.court_inlay()),('crest',BJ.court_crest()),('fire',BJ.court_fire())):
+        name=T/f'bjorn_court_{key}.png'
+        im.save(name)
+        if im.height>16:write(Path(str(name)+'.mcmeta'),{'animation':{'frametime':3 if key=='crest' else 2}})
 def paint(line,p,i):
+    if line=='bjorn':
+        return paint_bjorn()
     rng=Random(100+i)
     base=p['second']
     metal=p['accent']
@@ -67,6 +76,9 @@ def paint(line,p,i):
 def model(kind,line,i):
     tex={k:'noctis:block/'+line+'_court_'+k for k in ('ashlar','metal','fire','inlay','crest')}
     tex['particle']=tex['ashlar']
+    if line=='bjorn' and kind in ('brazier','pinnacle'):
+        tex['wood']='noctis:block/bjorn_court_wood'
+        return {'parent':'minecraft:block/block','textures':tex,'elements':(BJ.brazier_elems if kind=='brazier' else BJ.pinnacle_elems)(box)}
     elems=[]
     def add(a,b,c):elems.append(box(a,b,c))
     if kind in ('inlay','crest'):

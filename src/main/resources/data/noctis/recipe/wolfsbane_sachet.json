@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:wolfsbane",
+    "noctis:wolfsbane",
+    "noctis:wolfsbane",
+    "minecraft:string",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "noctis:wolfsbane_sachet"
+  }
+}

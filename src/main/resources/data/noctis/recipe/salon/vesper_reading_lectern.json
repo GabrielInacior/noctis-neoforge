@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "BBB",
+    " P ",
+    "PPP"
+  ],
+  "key": {
+    "B": "minecraft:book",
+    "P": "noctis:mournwood_planks"
+  },
+  "result": {
+    "id": "noctis:vesper_reading_lectern",
+    "count": 1
+  }
+}

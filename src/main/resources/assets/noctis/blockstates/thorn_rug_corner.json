@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/thorn_rug_corner"
+    },
+    "facing=east": {
+      "model": "noctis:block/thorn_rug_corner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/thorn_rug_corner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/thorn_rug_corner",
+      "y": 270
+    }
+  }
+}

@@ -25,8 +25,87 @@ public final class PactTest {
         () -> PactTest::run);
   }
 
+  /**
+   * Every bloodline, the Bjornheim Hold included: its place in its pact, oath, signature weapon,
+   * twelve arts and a form art, five tiers of gear, the Hall altar, the per-line architecture kit,
+   * rigs and traits on the classpath, and the Norse faction, boss and voice.
+   */
+  static void bloodlines(GameTestHelper test) {
+    test.assertTrue(Bloodline.PACT_OF.length == Bloodline.LINES.length && Foundry.SETS.length == Bloodline.LINES.length, "Line tables share one length");
+    test.assertTrue(Bloodline.REAGENT.length == Bloodline.LINES.length, "Every line has a reagent");
+    int seen = 0;
+    for (int pact = 1; pact <= 3; pact++)
+      for (int k : Bloodline.linesOf(pact)) {
+        seen++;
+        test.assertTrue(Bloodline.pact(k) == pact && Bloodline.linesOf(pact)[Bloodline.place(k)] == k, "Place in pact " + k);
+      }
+    test.assertTrue(seen == Bloodline.LINES.length && Bloodline.linesOf(2).length == 5 && Bloodline.linesOf(2)[4] == Bloodline.BJORN, "The werewolves have five lines");
+    String[] kit = {"stained_glass", "stained_glass_pane", "bricks", "brick_stairs", "brick_slab", "inlay", "crest", "brazier", "pinnacle", "lantern", "banner",
+        "shingle", "shingle_stairs", "shingle_slab", "eave_stairs", "ridge_cap", "ridge_half", "ridge_end", "finial", "weathervane", "eave_bracket", "gutter",
+        "grand_chandelier", "oath_altar"};
+    for (int k = 0; k < Bloodline.LINES.length; k++) {
+      var line = Bloodline.LINES[k];
+      String id = line.id();
+      test.assertTrue(Foundry.items.containsKey("oath_" + id), "Oath item " + id);
+      test.assertTrue(Bloodline.signature(Foundry.item(line.weapon()).getDefaultInstance()) && Bloodline.lineOf(Foundry.item(line.weapon()).getDefaultInstance()) == k, "Signature " + id);
+      int arts = 0, forms = 0;
+      for (var spell : Spellcraft.ALL) if (spell.line() == k) {
+        arts++;
+        if (spell.shape() == Spellcraft.Shape.FORM) forms++;
+      }
+      test.assertTrue(arts == 12 && forms == 1, "Twelve arts and one form for " + id + " (" + arts + ", " + forms + ")");
+      for (String prefix : Foundry.TIERS)
+        for (String part : new String[] {"helmet", "chestplate", "leggings", "boots", "blade"}) {
+          var stack = Foundry.item(prefix + id + "_" + part).getDefaultInstance();
+          test.assertTrue(Bloodline.lineOf(stack) == k && Bloodline.pact(k) == Bloodline.clan(stack), "Set piece " + prefix + id + "_" + part);
+        }
+      for (String piece : kit) test.assertTrue(Foundry.items.containsKey(id + "_" + piece), "Kit piece " + id + "_" + piece);
+      for (int stage = 1; stage <= 3; stage++)
+        test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/form_" + id + "_" + stage + ".json") != null, "Form rig " + id + " " + stage);
+      test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/trait_" + id + ".json") != null, "Trait rig " + id);
+      for (String gui : new String[] {"oaths/" + id + ".png", "oaths/" + id + "_seal.png", "sigils_" + id + ".png", "book_" + id + ".png"})
+        test.assertTrue(Noctis.class.getResource("/assets/noctis/textures/gui/" + gui) != null, "Gui art " + gui);
+    }
+    // The fifth werewolf line is the Hold: a woad-blue Jarl with a greataxe.
+    var bjorn = Bloodline.LINES[Bloodline.BJORN];
+    test.assertTrue(bjorn.id().equals("bjorn") && bjorn.weapon().equals("skullsplitter") && Bloodline.REAGENT[Bloodline.BJORN].equals("minecraft:honeycomb"), "Bjornheim identity");
+    test.assertTrue(Bloodline.lineOf(Foundry.item("exalted_bjorn_helmet").getDefaultInstance()) == Bloodline.BJORN && Bloodline.tier("exalted_bjorn_helmet") == 3, "Bjorn gear tiers");
+    // Its faction: a faction with ranks, titles, trades for every role, a patron line, an egg, a voice.
+    int hold = -1;
+    for (int f = 0; f < Denizens.FACTIONS.length; f++) if (Denizens.FACTIONS[f].id().equals("bjorn")) hold = f;
+    test.assertTrue(hold >= 0 && OathStanding.PATRONS.length == Denizens.FACTIONS.length && OathStanding.PATRONS[hold] == Bloodline.BJORN, "Bjornheim faction and patron");
+    test.assertTrue(Denizens.FACTIONS[hold].clan() == 2, "Bjornheim is a werewolf faction");
+    test.assertTrue(Denizens.roleTitle(Denizens.FACTIONS[hold], 4).equals("Jarl") && Denizens.rankTitle(Denizens.FACTIONS[hold], 5).equals("High Jarl"), "Bjornheim titles");
+    for (int role = 0; role < Denizens.ROLES.length; role++) {
+      var trades = Denizens.trades(hold, role);
+      test.assertTrue(!trades.isEmpty(), "Bjornheim trades " + role);
+      for (var t : trades) {
+        test.assertTrue(Denizens.it(t.sell()) != net.minecraft.world.item.Items.AIR, "Trade ware " + t.sell());
+        test.assertTrue(Denizens.it(t.buy()) != net.minecraft.world.item.Items.AIR, "Trade price " + t.buy());
+      }
+    }
+    test.assertTrue(Eggs.ALL.stream().anyMatch(e -> e.id().equals("bjorn_folk_spawn_egg")) && Eggs.ALL.stream().anyMatch(e -> e.id().equals("jarl_bjarnulf_spawn_egg")), "Bjornheim eggs");
+    for (String role : Denizens.ROLES)
+      test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/npc_bjorn_" + role + ".json") != null, "Bjornheim NPC rig " + role);
+    // The Elder: boss kind 9 has numbers, a rig, a lair marker and a full voice.
+    test.assertTrue(Dread.KINDS.length == 10 && Dread.LEVEL.length == Dread.KINDS.length && Dread.DAMAGE.length == Dread.KINDS.length, "Boss tables share one length");
+    test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_9")) == 9 && Dread.KINDS[9].rig().equals("boss_bjarnulf"), "Jarl lair marker");
+    test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/boss_bjarnulf.json") != null, "Jarl rig");
+    for (String what : new String[] {"spawn", "ambient", "hurt", "death", "warning"}) test.assertTrue(Sounds.ALL.containsKey("lord.9." + what), "Jarl voice " + what);
+    for (String what : new String[] {"ambient", "hurt", "death", "yes", "no"}) test.assertTrue(Sounds.ALL.containsKey("npc.norse." + what), "Norse voice " + what);
+    for (String id : new String[] {"art.bear_roar", "art.war_horn", "art.rune_cast", "form.bear.growl"}) test.assertTrue(Sounds.ALL.containsKey(id), "Bear and horn sounds " + id);
+    test.assertTrue(Noctis.formScale(2, Bloodline.BJORN, 3) > Noctis.formScale(2, Bloodline.BLOODMAW, 3), "The great bear is bigger than any wolf");
+  }
+
   static void run(GameTestHelper test) {
     var level = test.getLevel();
+    test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_2"))==2,"Boss marker");
+    test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_bad","noctis_lair_-1","noctis_lair_99"))==-1,"Malformed boss marker");
+
+    var warning=new net.minecraft.nbt.CompoundTag();
+    for(int i=0;i<=3;i++)test.assertTrue(Dread.wakePulse(warning,20*i,true)==i,"Lair countdown");
+    test.assertTrue(Dread.wakePulse(warning,80,false)==-1 && Dread.wakePulse(warning,100,true)==0,"Retreat resets boss");
+    test.assertTrue(Dread.wakePulse(warning,200,true)==0,"Suspended lair warns again");
     var realm = level.getServer().getLevel(REALM);
     test.assertTrue(realm != null, "Threshold missing");
     for (String site :
@@ -111,6 +190,24 @@ public final class PactTest {
     }
     System.out.println("GLASS VERIFIED 4 designs, 2 axes, 5 configurations");
     var p = test.makeMockServerPlayerInLevel();
+    var atlas=Codex.chapters(0);
+    for(String title:new String[]{"The Vampire","The Werewolf","The Hunter","Oath Standing","Druidry","Road Alchemy"})
+      test.assertTrue(atlas.stream().anyMatch(c->c.title().equals(title)),"Atlas missing "+title);
+    var hen=test.spawn(net.minecraft.world.entity.EntityType.CHICKEN,1,2,1);
+    var cow=test.spawn(net.minecraft.world.entity.EntityType.COW,1,2,1);
+    var zombie=test.spawn(net.minecraft.world.entity.EntityType.ZOMBIE,1,2,1);
+    test.assertTrue(Feeding.capacity(hen)<Feeding.capacity(cow)&&Feeding.capacity(zombie)==0,"Prey sizes");
+    cow.getPersistentData().putInt("noctisBlood",4);
+    cow.getPersistentData().putLong("noctisDrain",10);
+    test.assertTrue(Feeding.stock(cow,130)==6 && Feeding.stock(cow,20000)==Feeding.capacity(cow),"Blood regeneration");
+    cow.discard();hen.discard();zombie.discard();
+    for(int i=0;i<12;i++)OathStanding.change(p,i,i*16-90);
+    var standings=new Ledger(-1,0,0,0,0,0,0,0,0,OathStanding.pack(p,0,8),(int)OathStanding.pack(p,8,4));
+    test.assertTrue(OathStanding.worst(p,1)==-90 && Denizens.tier(p,0)==-1,"Vendetta and trade");
+    for(int i=0;i<12;i++){
+      test.assertTrue(standings.standing(i)==i*16-90,"Oath score "+i);
+      OathStanding.change(p,i,90-i*16);
+    }
     // The Blood Web is one connected graph with six keystones on its rim.
     var seen = new java.util.HashSet<Integer>(java.util.List.of(0));
     var queue = new java.util.ArrayDeque<Integer>(java.util.List.of(0));
@@ -133,6 +230,8 @@ public final class PactTest {
       for (String prefix : Foundry.TIERS)
         for (String part : new String[] {"helmet", "chestplate", "leggings", "boots", "blade"})
           test.assertTrue(Foundry.item(prefix + set + "_" + part) != null, "Gear " + part);
+    bloodlines(test);
+    PolishTest.run(test, p);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");
@@ -159,12 +258,23 @@ public final class PactTest {
         double hx = p.getX(), hy = p.getY(), hz = p.getZ();
         test.assertTrue(Hall.enter(p) && p.level().dimension() == Hall.KEY, "Enter the hall");
         test.assertTrue(!Hall.enter(p), "No second entry from inside the hall");
+        var hallLevel = p.level().getServer().getLevel(Hall.KEY);
+        var site=new Hall.Site(hallLevel,Hall.originX(i));
+        for (int k=0;k<4;k++) {
+          var altar=site.at(k,23,0,3);
+          test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[(i-1)*4+k].id()+"_oath_altar")),"Altar intact "+k);
+          test.assertTrue(hallLevel.getBlockState(site.at(k,21,0,3)).isAir(),"Altar access");
+          test.assertTrue(hallLevel.getBlockState(site.at(k,10,7,5)).getBlock() instanceof Lancet,"Hall glass");
+          test.assertTrue(!hallLevel.getBlockState(site.at(k,13,0,i==1?29:i==2?24:20)).isAir(),"Nave roof");
+        }
+        test.assertTrue(hallLevel.getBlockState(new BlockPos(Hall.originX(i)+5,Hall.FLOOR+1,5)).is(Decor.base("hall_return_stone")),"Exit intact");
         int foreign = i == 1 ? 4 : 0;
         Hall.choose(p, foreign);
         test.assertTrue(Bloodline.line(p) < 0 && p.level().dimension() == Hall.KEY, "A foreign pact's altar refuses");
         Hall.choose(p, (i - 1) * 4 + 1);
         test.assertTrue(Bloodline.line(p) == (i - 1) * 4 + 1, "Sworn in the hall");
         test.assertTrue(p.level().dimension() == home && Math.abs(p.getX() - hx) < 1 && Math.abs(p.getZ() - hz) < 1 && Math.abs(p.getY() - hy) < 3, "Returned to the same place");
+        if (i==1) test.assertTrue(data(p).getLongOr("shroud",0)>=now(p)+600,"Vampire oath shelter");
         test.assertTrue(!Hall.enter(p), "A sworn player has no business in the hall");
         data(p).remove("line");
         put(p, "line", 0);
@@ -181,23 +291,38 @@ public final class PactTest {
       test.assertTrue(active(p, "end") && get(p, "power") == 30, "Form");
       transform(p);
       test.assertTrue(get(p, "power") == 30, "Cooldown");
-      put(p, "xp", 10);
-      put(p, "tree", 1);
-      test.assertTrue(points(p) == 1, "Skills");
-      put(p, "xp", 20);
+      // Pacing: each dimension pays best inside its window, Gehena never fades.
+      test.assertTrue(Web.window(10, net.minecraft.world.level.Level.OVERWORLD) == 1, "Overworld pays full early");
+      test.assertTrue(Web.window(60, net.minecraft.world.level.Level.OVERWORLD) > .2, "Overworld never fades to nothing");
+      test.assertTrue(Web.window(60, net.minecraft.world.level.Level.OVERWORLD) <= .25, "Overworld fades late");
+      test.assertTrue(Web.window(40, net.minecraft.world.level.Level.END) > Web.window(40, net.minecraft.world.level.Level.OVERWORLD), "End outpays the Overworld");
+      test.assertTrue(Web.window(90, Gehena.KEY) == Web.window(55, Gehena.KEY), "Gehena never fades");
+      for (var k : Fiends.KINDS) {
+        boolean gehenaKind = k.tier() > 0;
+        test.assertTrue(gehenaKind == !k.biomes().contains("overworld"), "Tier of " + k.id());
+        test.assertTrue(k.maxHealth() >= k.hp(), "Scaled health of " + k.id());
+      }
+      for (int t = 1; t < Foundry.DEFENSE.length; t++) {
+        int a0 = 0, a1 = 0;
+        for (int part = 0; part < 4; part++) { a0 += Foundry.DEFENSE[t - 1][part]; a1 += Foundry.DEFENSE[t][part]; }
+        test.assertTrue(a1 > a0 && Foundry.TOUGHNESS[t] > Foundry.TOUGHNESS[t - 1], "Armour tier " + t + " is a real step");
+      }
+      put(p, "blevel", STAGE_2);
       test.assertTrue(stage(p) == 1, "stage II needs a trial");
       put(p, "trials", 1);
       test.assertTrue(stage(p) == 2 && cap(p) == 120, "stage II");
-      put(p, "xp", 50);
+      put(p, "blevel", STAGE_3);
       test.assertTrue(stage(p) == 2, "stage III needs the Sovereigns");
       put(p, "wins", 7);
       gain(p, 200);
       test.assertTrue(stage(p) == 3 && get(p, "power") == 160, "stage III");
       put(p, "power", 140);
       put(p, "tree", 0);
+      put(p, "line", (get(p, "path") - 1) * 4 + 1); // powers need a school: swear the pact's first bloodline
       Powers.cast(p, 3);
       test.assertTrue(get(p, "power") == 140, "locked power");
       put(p, "tree", 0xfffff);
+      data(p).remove("lock"); // the test runs inside one tick, so a power's 10-tick lock never expires by itself
       Powers.cast(p, 3);
       test.assertTrue(get(p, "power") == 122 && active(p, "cast3"), "defense");
       Powers.cast(p, 3);
@@ -205,8 +330,8 @@ public final class PactTest {
       data(p).remove("cast3");
       data(p).remove("lock");
       test.assertTrue(Clans.rep(p, i) == 40, "clan rep");
-      // Every pact has four bloodlines with an oath, a set and a signature weapon.
-      for (int k = (i - 1) * 4; k < i * 4; k++) {
+      // Every pact has its bloodlines (the werewolves have five) with an oath, a set and a signature weapon.
+      for (int k : Bloodline.linesOf(i)) {
         var line = Bloodline.LINES[k];
         test.assertTrue(Bloodline.pact(k) == i, "Line pact " + line.id());
         test.assertTrue(Bloodline.lineOf(Foundry.item("eternal_" + line.id() + "_chestplate").getDefaultInstance()) == k, "Line set " + line.id());
@@ -215,7 +340,8 @@ public final class PactTest {
       // Blood Level and the Web
       Web.reset(p);
       Web.gainXp(p, 1000000);
-      test.assertTrue(Web.level(p) == Web.MAX_LEVEL && Web.points(p) == Web.earned(Web.MAX_LEVEL), "Blood Level cap");
+      int freeNode = Bloodline.line(p) >= 0 ? 1 : 0; // a sworn character owns the innate form for free
+      test.assertTrue(Web.level(p) == Web.MAX_LEVEL && Web.points(p) == Web.earned(Web.MAX_LEVEL) - freeNode, "Blood Level cap");
       // The pact core: talents set their "tree" bit, powers need Blood Level, arts sit in the spokes.
       int talent = -1, power = -1;
       for (var t : Web.TALENT_OF.entrySet()) {
@@ -226,12 +352,12 @@ public final class PactTest {
       test.assertTrue(Web.NODES.get(power).kind() == Web.Kind.ACTIVE && Web.gate(p, power) > 1, "Power node gated");
       int[] slots = Web.arts(i, -1);
       int filled = 0;
-      for (int k = 0; k < 24; k++) if (slots[k] >= 0) filled++;
-      test.assertTrue(filled == 12, "Pact arts fill twelve seals " + filled);
+      for (int k = 0; k < Web.SLOTS; k++) if (slots[k] >= 0) filled++;
+      test.assertTrue(filled == 13, "Pact arts fill thirteen seals (the innate form among them) " + filled);
       int[] sworn24 = Web.arts(i, (i - 1) * 4);
       filled = 0;
-      for (int k = 0; k < 24; k++) if (sworn24[k] >= 0) filled++;
-      test.assertTrue(filled == 24, "Bloodline arts fill the rest " + filled);
+      for (int k = 0; k < Web.SLOTS; k++) if (sworn24[k] >= 0) filled++;
+      test.assertTrue(filled == 25, "Bloodline arts fill the rest " + filled);
       Web.reset(p);
       int first = Web.LINKS.get(0).iterator().next();
       double hp = p.getMaxHealth();
@@ -258,7 +384,7 @@ public final class PactTest {
       var boonFx = Web.effect(Web.boonEffect(Web.BOONS.get(boon), i));
       test.assertTrue(boonFx != null && p.hasEffect(boonFx), "Boon effect applied");
       Web.reset(p);
-      test.assertTrue(Web.points(p) == Web.earned(Web.MAX_LEVEL) && get(p, "tree") == 0, "Web reset");
+      test.assertTrue(Web.points(p) == Web.earned(Web.MAX_LEVEL) - (Bloodline.line(p) >= 0 ? 1 : 0) && get(p, "tree") == 0, "Web reset");
       // Every library art of this pact casts without error, with a target in front.
       var dummy = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
       dummy.snapTo(p.getX() + p.getLookAngle().x * 2.5, p.getY(), p.getZ() + p.getLookAngle().z * 2.5, 0, 0);
@@ -268,8 +394,8 @@ public final class PactTest {
       var firstArt = Arts.of(i).stream().filter(x -> x.line() < 0).findFirst().get();
       Arts.equip(p, 0, Arts.index(firstArt.id()));
       test.assertTrue(Arts.slot(p, 0) < 0, "An art must be learned in the web first");
-      for (int k = 0; k < 24; k++) if (Web.arts(i, -1)[k] >= 0) Web.grant(p, Web.SLOT_NODE[k]);
-      for (var art : Arts.of(i).stream().filter(x -> x.line() < 0).toList()) {
+      for (int k = 0; k < Web.SLOTS; k++) if (Web.arts(i, -1)[k] >= 0) Web.grant(p, Web.SLOT_NODE[k]);
+      for (var art : Arts.of(i).stream().filter(x -> x.line() < 0 && x.kind() != Arts.Kind.FORM).toList()) {
         Arts.equip(p, 0, Arts.index(art.id()));
         test.assertTrue(Arts.slot(p, 0) == Arts.index(art.id()), "Equip " + art.id());
         if (!dummy.isAlive()) {
@@ -292,6 +418,41 @@ public final class PactTest {
       p.setItemInHand(InteractionHand.MAIN_HAND, oath.getDefaultInstance());
       oath.use(level, p, InteractionHand.MAIN_HAND);
       test.assertTrue(Bloodline.line(p) == sworn, "Oath sworn " + sworn);
+      // Forms: the innate one comes free with the Oath, lives in its own slot and is lengthened by mastery.
+      int innateArt = Arts.index(Forms.INNATE[i]);
+      test.assertTrue(innateArt >= 0 && Arts.unlocked(p, Arts.ALL.get(innateArt)), "The innate form is free after the Oath");
+      test.assertTrue(Forms.slot(p) == innateArt, "The form slot defaults to the innate form");
+      Arts.equip(p, 0, innateArt);
+      test.assertTrue(Arts.slot(p, 0) < 0, "Forms never sit in a wheel slot");
+      put(p, "power", Noctis.cap(p));
+      data(p).remove("cool");
+      data(p).remove("lock");
+      Forms.cast(p);
+      test.assertTrue(active(p, "formend") && active(p, "end") && get(p, "power") < Noctis.cap(p), "The form key casts the form and spends energy");
+      test.assertTrue(Forms.total(p, Arts.ALL.get(innateArt)) == 240, "Novice form length");
+      Forms.cast(p);
+      test.assertTrue(!active(p, "formend") && !active(p, "end"), "Casting again leaves the form");
+      Mastery.gain(p, Arts.ALL.get(innateArt), Mastery.NEED[0]);
+      test.assertTrue(Mastery.level(p, Arts.ALL.get(innateArt)) == 1 && Forms.total(p, Arts.ALL.get(innateArt)) == 360, "Mastery lengthens the form");
+      test.assertTrue(Mastery.dmg(p, Arts.ALL.get(innateArt).id()) > 1 && Mastery.cost(p, Arts.ALL.get(innateArt).id()) < 1, "Mastery improves damage and cost");
+      Mastery.gain(p, Arts.ALL.get(innateArt), Mastery.NEED[Mastery.MAX - 1]);
+      test.assertTrue(Forms.total(p, Arts.ALL.get(innateArt)) == Forms.FOREVER, "Mastered forms never end");
+      put(p, "power", Noctis.cap(p));
+      data(p).remove("cool");
+      data(p).remove("lock");
+      Forms.cast(p);
+      test.assertTrue(data(p).getLongOr("formend", 0) - now(p) > 24000L * 100, "An endless form has no end");
+      Forms.cast(p);
+      test.assertTrue(!active(p, "formend"), "An endless form is left by pressing the key");
+      data(p).remove("cool");
+      // Passive energy: nobody is stuck at zero.
+      put(p, "power", 0);
+      for (int t = 0; t < 60; t++) PassiveEnergy.tick(p);
+      test.assertTrue(get(p, "power") >= 2, "Passive energy trickles in for pact " + i);
+      data(p).remove("mx." + Arts.ALL.get(innateArt).id());
+      put(p, "power", Noctis.cap(p)); // the passive-energy check above left the bar nearly empty
+      data(p).remove("lock");
+      data(p).remove("cool");
       var weapon = Foundry.item(Bloodline.LINES[sworn].weapon());
       p.setItemInHand(InteractionHand.MAIN_HAND, weapon.getDefaultInstance());
       int before = get(p, "power");
@@ -369,13 +530,14 @@ public final class PactTest {
       System.out.println("NOCTIS natural cathedral " + loc + " start=" + start.isValid());
     }
     put(p, "xp", 20);
+    put(p, "blevel", ELDERS);
     put(p, "path", 2);
     var spot = p.blockPosition().above(8);
     // Exposure, thralls and the Veil
     put(p, "veil", 0);
-    Veil.expose(p, 35, "creative");
+    Veil.expose(p, 35, net.minecraft.network.chat.Component.literal("creative"));
     test.assertTrue(Veil.exposure(p) == 0, "Creative is never exposed");
-    Veil.raise(p, 35, "test");
+    Veil.raise(p, 35, net.minecraft.network.chat.Component.literal("test"));
     test.assertTrue(Veil.exposure(p) == 35, "Exposure rises");
     Veil.calm(p, 50);
     test.assertTrue(Veil.exposure(p) == 0, "Exposure calms");
@@ -440,7 +602,8 @@ public final class PactTest {
       // Amulets attune into limited slots and grant their gifts.
       put(p, "path", 2);
       p.setShiftKeyDown(false);
-      for (int k = 0; k < 4; k++) data(p).remove("amulet" + k);
+      for (int k = 0; k < 9; k++) data(p).remove("acc" + k);
+      put(p, "blevel", 100);
       var bone = Foundry.item("bone_ward");
       p.setItemInHand(InteractionHand.MAIN_HAND, bone.getDefaultInstance());
       bone.use(level, p, InteractionHand.MAIN_HAND);
@@ -450,7 +613,7 @@ public final class PactTest {
         p.setItemInHand(InteractionHand.MAIN_HAND, it.getDefaultInstance());
         it.use(level, p, InteractionHand.MAIN_HAND);
       }
-      test.assertTrue(Trinkets.worn(p).size() == Trinkets.slots(p), "Amulet slots respected");
+      test.assertTrue(Trinkets.worn(p).size() == 6, "Accessory slots respected: two amulets, a ring, two charms and a relic");
       for (var m : Spoils.MATERIALS) test.assertTrue(Foundry.item(m[0]) != null, "Material " + m[0]);
       for (var k : Fiends.KINDS) test.assertTrue(Spoils.TABLE.containsKey(k.id()), "Loot for " + k.id());
       // Every Gehena fiend spawns, uses its trick against a target and dies cleanly.
@@ -462,7 +625,7 @@ public final class PactTest {
         fiend.setTarget(p);
         fiend.trickClock = 200;
         for (int t = 0; t < 40; t++) fiend.tick();
-        test.assertTrue(fiend.getMaxHealth() == Fiends.KINDS[k].hp(), "Fiend health " + k);
+        test.assertTrue(fiend.getMaxHealth() == Fiends.KINDS[k].maxHealth(), "Fiend health " + k);
         fiend.kill(realm);
       }
       realm.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(40), e -> e.getPersistentData().contains("noctisChoir")).forEach(e -> e.discard());
@@ -484,6 +647,7 @@ public final class PactTest {
     test.assertTrue(gehena != null, "Gehena registered");
     put(p, "path", 1);
     put(p, "xp", 50);
+    put(p, "blevel", GEHENA);
     test.assertTrue(Gehena.route(p) && get(p, "gateStage") == 1, "Key initial");
     test.assertTrue(get(p, "gateStage") == 1 && !Gehena.route(p), "No skipping Nether");
     var home = p.position();
@@ -512,8 +676,11 @@ public final class PactTest {
           site);
     if (gehena.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL)
       for (int f = 1; f <= 3; f++) {
+        data(p).putInt("blevel", 1);
+        test.assertTrue(Sovereigns.summon(p, p.blockPosition().above(10), f) == null, "Gehena kings wait for Blood Level 30");
+        data(p).putInt("blevel", GEHENA_KINGS);
         var boss = Sovereigns.summon(p, p.blockPosition().above(10), f);
-        test.assertTrue(boss != null && boss.getMaxHealth() > 280, "Royal encounter");
+        test.assertTrue(boss != null && boss.getMaxHealth() > 600, "Royal encounter");
         boss.discard();
       }
     data(p).remove("gate");

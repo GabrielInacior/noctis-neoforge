@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:deepslate_tiles",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "noctis:vesper_shingle",
+    "count": 4
+  }
+}

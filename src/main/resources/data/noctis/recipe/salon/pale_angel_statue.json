@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SCS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stone_bricks",
+    "C": "minecraft:chiseled_stone_bricks"
+  },
+  "result": {
+    "id": "noctis:pale_angel_statue",
+    "count": 1
+  }
+}

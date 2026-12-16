@@ -1,7 +1,7 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
-      "loop": "noctis:ambient.frost",
+      "loop": "noctis:region.frozen_catacombs",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -31,8 +31,8 @@
       }
     ],
     "minecraft:visual/fog_color": "#4a5668",
-    "minecraft:visual/sky_color": "#212736",
-    "minecraft:visual/water_fog_color": "#2a374a"
+    "minecraft:visual/sky_color": "#671118",
+    "minecraft:visual/water_fog_color": "#370d15"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -45,13 +45,14 @@
   "effects": {
     "foliage_color": "#808c9a",
     "grass_color": "#74808e",
-    "water_color": "#475f83"
+    "water_color": "#701b2f"
   },
   "features": [
     [],
     [
       "noctis:gehena/deep_lava_lake",
-      "noctis:gehena/ice_lake"
+      "noctis:gehena/ice_lake",
+      "noctis:gehena/deep_blood_lake_frozen_catacombs"
     ],
     [],
     [],

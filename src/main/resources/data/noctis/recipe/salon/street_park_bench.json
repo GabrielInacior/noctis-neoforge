@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "I I"
+  ],
+  "key": {
+    "P": "noctis:mournwood_planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:street_park_bench",
+    "count": 1
+  }
+}

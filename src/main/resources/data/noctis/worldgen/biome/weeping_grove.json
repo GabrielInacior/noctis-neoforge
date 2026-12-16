@@ -5,7 +5,7 @@
         "sound": "minecraft:ambient.warped_forest.additions",
         "tick_chance": 0.0111
       },
-      "loop": "noctis:ambient.gehena",
+      "loop": "noctis:region.weeping_grove",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -37,8 +37,8 @@
     "minecraft:visual/fog_color": "#691e35",
     "minecraft:visual/fog_end_distance": 72.0,
     "minecraft:visual/fog_start_distance": 0.0,
-    "minecraft:visual/sky_color": "#351022",
-    "minecraft:visual/water_fog_color": "#401218",
+    "minecraft:visual/sky_color": "#6b0d14",
+    "minecraft:visual/water_fog_color": "#3b050b",
     "minecraft:visual/water_fog_end_distance": 32.0
   },
   "carvers": [
@@ -49,14 +49,17 @@
   "effects": {
     "foliage_color": "#7c1b35",
     "grass_color": "#692f2f",
-    "water_color": "#5e232a"
+    "water_color": "#740f1d"
   },
   "features": [
     [],
     [
-      "noctis:gehena/deep_lava_lake"
+      "noctis:gehena/deep_lava_lake",
+      "noctis:gehena/blood_lake_weeping_grove"
     ],
-    [],
+    [
+      "noctis:gehena/blood_stream"
+    ],
     [],
     [
       "noctis:gehena/colossus_trees"

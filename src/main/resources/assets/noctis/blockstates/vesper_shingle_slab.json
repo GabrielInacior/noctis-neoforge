@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/vesper_shingle_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/vesper_shingle"
+    },
+    "type=top": {
+      "model": "noctis:block/vesper_shingle_slab_top"
+    }
+  }
+}

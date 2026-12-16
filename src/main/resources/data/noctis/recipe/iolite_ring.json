@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:iolite",
+    "noctis:iolite",
+    "noctis:gehenite_ingot",
+    "noctis:silver_ingot"
+  ],
+  "result": {
+    "id": "noctis:iolite_ring"
+  }
+}

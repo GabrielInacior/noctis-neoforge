@@ -21,6 +21,8 @@
     "noctis:iolite_ore",
     "noctis:bloodstone_block",
     "noctis:sunstone_block",
-    "noctis:vermilion_block"
+    "noctis:vermilion_block",
+    "noctis:blood_cauldron",
+    "noctis:sanguine_anvil"
   ]
 }

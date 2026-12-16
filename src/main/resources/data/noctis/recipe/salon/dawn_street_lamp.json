@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "L",
+    "I",
+    "I"
+  ],
+  "key": {
+    "L": "noctis:dawn_lantern",
+    "I": "noctis:silver_ingot"
+  },
+  "result": {
+    "id": "noctis:dawn_street_lamp",
+    "count": 2
+  }
+}

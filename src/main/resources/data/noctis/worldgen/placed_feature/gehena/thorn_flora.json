@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/thorn_flora",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:in_square"
     },
     {

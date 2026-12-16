@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:bjorn_inlay",
+    "minecraft:stick",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:bjorn_tent_pole",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SPS",
+    "S S",
+    "SBS"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "P": "noctis:bloodrose_petal",
+    "B": "minecraft:bone_meal"
+  },
+  "result": {
+    "id": "noctis:thorn_rose_trellis",
+    "count": 1
+  }
+}

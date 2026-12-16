@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:leather",
+    "minecraft:gold_ingot",
+    "noctis:hemolite",
+    "noctis:blood_vial"
+  ],
+  "result": {
+    "id": "noctis:crimson_cincture"
+  }
+}

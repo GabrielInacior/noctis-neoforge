@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "noctis:blocks/strigoi_coffin",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:strigoi_coffin",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "noctis:strigoi_coffin",
+              "properties": {
+                "part": "head"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

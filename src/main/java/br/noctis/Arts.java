@@ -40,15 +40,36 @@ final class Arts {
   enum Kind { ATTACK, FORM, BUFF, CONTROL, SUMMON, TRAP }
 
   /** line is -1 for arts every member of the pact can learn, else the bloodline index. */
-  record Art(int pact, String id, String name, Kind kind, int level, int cost, int cooldown, String info, int line, String archetype) {}
+  record Art(int pact, String id, String name, Kind kind, int level, int cost, int cooldown, String info, int line, String archetype) {
+    /** Name and description as Components (noctis.art.&lt;id&gt;.name / .info) or Strings in the client's language. */
+    net.minecraft.network.chat.MutableComponent title() {
+      return T.k("noctis.art." + id + ".name", name);
+    }
+
+    net.minecraft.network.chat.MutableComponent desc() {
+      return T.k("noctis.art." + id + ".info", info);
+    }
+
+    String label() {
+      return TC.k("noctis.art." + id + ".name", name);
+    }
+
+    String text() {
+      return TC.k("noctis.art." + id + ".info", info);
+    }
+  }
 
   static final List<Art> ALL = new ArrayList<>();
 
   static void a(int pact, String id, String name, Kind kind, int level, int cost, int cd, String info) {
-    ALL.add(new Art(pact, id, name, kind, level, cost, cd, info, -1, "Pact"));
+    ALL.add(new Art(pact, id, name, kind, level, cost, cd, info, -1, T.n("Pact")));
   }
 
   static {
+    // Each pact's innate form: the one every character learns first, bound to the form slot.
+    a(1, "nightwing_form", "Nightwing", Kind.FORM, 1, 30, 35, "Take your sire's shape: a bat at first, a half-form and finally the full monster of your bloodline as you grow. Flight, speed and fangs.");
+    a(2, "direwolf_form", "Direwolf", Kind.FORM, 1, 30, 35, "Become the beast of your pack: a wolf at first, then a hulking half-wolf and finally the full monster. Speed, leaps and savage bites.");
+    a(3, "warden_form", "Warden Plate", Kind.FORM, 1, 30, 35, "Don your order's full battle armour: a sealed helm, no face, no mercy. Resistance, speed and a glow that unmasks monsters.");
     // Vampire: blood, forms and dominion.
     a(1, "hemorrhage_lance", "Hemorrhage Lance", Kind.ATTACK, 5, 12, 6, "A spear of blood pierces every foe in a line for 9 damage and makes them bleed.");
     a(1, "crimson_nova", "Crimson Nova", Kind.ATTACK, 10, 18, 12, "Blood bursts outward for 7 damage. Heal 2 per foe struck.");
@@ -133,7 +154,7 @@ final class Arts {
   /** Loadout slot value: -1 keeps the innate art, otherwise an index into ALL. */
   static int slot(ServerPlayer p, int i) {
     int v = data(p).getIntOr("loadout" + i, -1);
-    return v >= 0 && v < ALL.size() && ALL.get(v).pact == get(p, "path") && (ALL.get(v).line < 0 || ALL.get(v).line == Bloodline.line(p)) ? v : -1;
+    return v >= 0 && v < ALL.size() && ALL.get(v).kind != Kind.FORM && ALL.get(v).pact == get(p, "path") && (ALL.get(v).line < 0 || ALL.get(v).line == Bloodline.line(p)) ? v : -1;
   }
 
   static boolean unlocked(ServerPlayer p, Art a) {
@@ -142,12 +163,20 @@ final class Arts {
   }
 
   static void equip(ServerPlayer p, int slot, int art) {
-    if (slot < 0 || slot > 4) return;
+    if (slot < 0 || slot > 5) return;
+    if (slot == 5) {
+      Forms.equip(p, art);
+      return;
+    }
     if (art < 0) data(p).remove("loadout" + slot);
     else {
       var a = ALL.get(art);
+      if (a.kind == Kind.FORM) {
+        say(p, T.tr("§7Forms go in the form slot."));
+        return;
+      }
       if (!unlocked(p, a)) {
-        say(p, "§7Learn " + a.name + " in the Blood Web (J) first.");
+        say(p, T.tr("§7Learn %s in the Blood Web (J) first.", a.title()));
         return;
       }
       for (int i = 0; i < 5; i++) if (slot(p, i) == art) data(p).remove("loadout" + i);
@@ -203,7 +232,7 @@ final class Arts {
   static void hurt(ServerPlayer p, LivingEntity m, float dmg) {
     Web.casting(p);
     m.invulnerableTime = 0;
-    m.hurtServer(p.level(), p.damageSources().indirectMagic(p, p), dmg);
+    m.hurtServer(p.level(), p.damageSources().indirectMagic(p, p), dmg * Mastery.dmg());
   }
 
   /** Returns false if the art could not be cast (no target), so no energy is spent. */
@@ -527,6 +556,7 @@ final class Arts {
         return false;
       }
     }
+    sound(p,"skill."+a.id);
     if(!a.id.equals("crimson_nova")) SpellCue.pact(p,a.pact,switch(a.kind){
       case BUFF,FORM -> SpellCue.Style.CROWN;
       case SUMMON -> SpellCue.Style.GATE;
@@ -537,7 +567,7 @@ final class Arts {
   }
 
   static void sound(ServerPlayer p, String id) {
-    p.level().playSound(null, p.blockPosition(), Sounds.get(id), SoundSource.PLAYERS, 1.2f, .9f + p.getRandom().nextFloat() * .2f);
+    p.level().playSound(null, p.blockPosition(), Sounds.get(id), SoundSource.PLAYERS, id.startsWith("skill.")?1.1f:.35f, .9f + p.getRandom().nextFloat() * .2f);
   }
 
   // ------------------------------------------------------------------ devices: traps and sentries
@@ -708,7 +738,7 @@ final class Arts {
 
   // ------------------------------------------------------------------ network
 
-  record Sync(int[] loadout, int level, int line, int[] mods) implements CustomPacketPayload {
+  record Sync(int[] loadout, int level, int line, int[] mods, int form, int[] mastery) implements CustomPacketPayload {
     static final Type<Sync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "arts"));
     static final StreamCodec<FriendlyByteBuf, Sync> CODEC =
         StreamCodec.of((b, s) -> {
@@ -716,7 +746,9 @@ final class Arts {
           b.writeVarInt(s.level);
           b.writeVarInt(s.line + 1);
           b.writeVarIntArray(s.mods);
-        }, b -> new Sync(b.readVarIntArray(), b.readVarInt(), b.readVarInt() - 1, b.readVarIntArray()));
+          b.writeVarInt(s.form + 1);
+          b.writeVarIntArray(s.mastery);
+        }, b -> new Sync(b.readVarIntArray(), b.readVarInt(), b.readVarInt() - 1, b.readVarIntArray(), b.readVarInt() - 1, b.readVarIntArray()));
 
     public Type<Sync> type() {
       return TYPE;
@@ -728,6 +760,6 @@ final class Arts {
     for (int i = 0; i < 5; i++) slots[i] = slot(p, i);
     int[] mods = new int[ALL.size()];
     for (int i = 0; i < ALL.size(); i++) mods[i] = ALL.get(i).line < 0 ? -1 : data(p).getIntOr("mod." + ALL.get(i).id, -1);
-    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(p, new Sync(slots, Web.level(p), Bloodline.line(p), mods));
+    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(p, new Sync(slots, Web.level(p), Bloodline.line(p), mods, Forms.slot(p), Mastery.snapshot(p)));
   }
 }

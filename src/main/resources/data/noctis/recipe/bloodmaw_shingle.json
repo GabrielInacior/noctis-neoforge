@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_shingle",
+    "count": 4
+  }
+}

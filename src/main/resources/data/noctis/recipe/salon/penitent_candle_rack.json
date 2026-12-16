@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "CCC",
+    "IPI",
+    "PPP"
+  ],
+  "key": {
+    "C": "minecraft:candle",
+    "I": "minecraft:iron_ingot",
+    "P": "noctis:dunecypress_planks"
+  },
+  "result": {
+    "id": "noctis:penitent_candle_rack",
+    "count": 1
+  }
+}

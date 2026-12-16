@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "minecraft:orange_wool",
+    "minecraft:orange_wool",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "noctis:cinder_rug_edge",
+    "count": 4
+  }
+}

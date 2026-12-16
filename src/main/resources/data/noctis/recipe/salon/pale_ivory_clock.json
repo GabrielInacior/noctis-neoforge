@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PGP",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": "noctis:bonewood_planks",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:clock"
+  },
+  "result": {
+    "id": "noctis:pale_ivory_clock",
+    "count": 1
+  }
+}

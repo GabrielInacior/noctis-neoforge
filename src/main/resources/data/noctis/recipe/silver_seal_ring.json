@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "noctis:garlic"
+  ],
+  "result": {
+    "id": "noctis:silver_seal_ring"
+  }
+}

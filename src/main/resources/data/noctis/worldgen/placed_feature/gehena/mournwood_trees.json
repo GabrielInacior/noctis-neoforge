@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/mournwood",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "LLL",
+    "PIP",
+    "PPP"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "P": "noctis:cinderwood_planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:cinder_bellows",
+    "count": 1
+  }
+}

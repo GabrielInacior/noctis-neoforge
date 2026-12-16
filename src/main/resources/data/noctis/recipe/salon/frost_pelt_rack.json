@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "LBL",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "L": "minecraft:leather",
+    "B": "minecraft:rabbit_hide"
+  },
+  "result": {
+    "id": "noctis:frost_pelt_rack",
+    "count": 1
+  }
+}

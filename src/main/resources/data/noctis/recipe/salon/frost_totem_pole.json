@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "LCL",
+    "LDL",
+    "LLL"
+  ],
+  "key": {
+    "L": "noctis:rimewood_log",
+    "C": "minecraft:carved_pumpkin",
+    "D": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "noctis:frost_totem_pole",
+    "count": 1
+  }
+}

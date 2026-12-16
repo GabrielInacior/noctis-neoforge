@@ -1,10 +1,10 @@
-"""Author the 36 player transformation rigs (form_<line>_<stage>) as Blockbench projects.
+"""Author the 39 player transformation rigs (form_<line>_<stage>) as Blockbench projects.
 
     python tools/forms.py                 writes blockbench/form_*.bbmodel, exports them (same code as
                                           blockbench/export.py, restricted to form_*) and writes the glow maps
     python tools/forms.py vesper_1 ...    only those rigs
     python tools/forms.py --render DIR    review sheets of every exported form (all clips, true size vs a player)
-    python tools/forms.py --gallery       docs/gallery/forms-0.3.png and forms-clips-0.3.png
+    python tools/forms.py --gallery [DIR] docs/gallery/forms-0.3.png and forms-clips-0.3.png (or in DIR)
 
 Reuses the material painter, spring solver and renderer of tools/bosses.py (imported, not modified):
 box UV on 256x256, rotation-only bones, dense linear keys. Every rig has a root bone 'base' so the
@@ -30,13 +30,13 @@ ROOT = Path(__file__).resolve().parents[1]
 BB = ROOT / 'blockbench'
 ASSETS = ROOT / 'src/main/resources/assets/noctis'
 VAMP, WOLF, HUNT = ['vesper', 'strigoi', 'lilin', 'draugr'], ['frost', 'moonhowl', 'bloodmaw', 'thornhide'], ['dawn', 'gunwarden', 'arcanum', 'nightblade']
-ALL = VAMP + WOLF + HUNT
+ALL = VAMP + WOLF + HUNT + ['bjorn']   # appended: the index seeds every rig and must not shift the older lines
 CLIPS = ['idle', 'walk', 'strike', 'mine', 'fly', 'swim', 'awaken']
 # Scale the Java side renders each stage at, used for the true-size review.
-SCALE = {1: dict(v=.45, w=1., h=1.), 2: dict(v=1., w=1.05, h=1.), 3: dict(v=1.15, w=1.25, h=1.15)}
+SCALE = {1: dict(v=.45, w=1., h=1., b=1.05), 2: dict(v=1., w=1.05, h=1., b=1.3), 3: dict(v=1.15, w=1.25, h=1.15, b=1.55)}
 
 
-def fam(line): return 'v' if line in VAMP else 'w' if line in WOLF else 'h'
+def fam(line): return 'v' if line in VAMP else 'w' if line in WOLF else 'b' if line == 'bjorn' else 'h'
 
 
 def P(line, k): return LINES[line][k].lstrip('#')
@@ -47,9 +47,26 @@ def mix(a, b, t):
     return '%02x%02x%02x' % tuple(int(round(a[k] + (b[k] - a[k]) * t)) for k in range(3))
 
 
+# Werewolf height pass (0.3.2): the four wolf lines are authored at their original proportions and stretched
+# vertically here, so one number per rig tunes how tall it stands. Heads, jaws, ears and antlers keep their size
+# (only their position rises), so faces and fur texture are never squashed.
+STRETCH = {}
+NOSTRETCH = {'head', 'jaw', 'earL', 'earR', 'antlerL', 'antlerR'}
+STRETCH.update({f'form_{l}_{st}': k for l in ('frost', 'moonhowl', 'bloodmaw', 'thornhide') for st, k in ((1, 1.1), (2, 1.2), (3, 1.3))})
+STRETCH['form_moonhowl_3'] = 1.25
+
+
 class FRig(BS.Rig):
     """A Rig whose fly and swim clips also carry the base pose (they replace idle in game), and whose
-    clip helpers silently skip bones a variant does not have."""
+    clip helpers silently skip bones a variant does not have. STRETCH[name] stretches the rig vertically."""
+
+    def __init__(self, name, seed):
+        super().__init__(name, seed)
+        self.ys, self.pv = STRETCH.get(name, 1.), {}
+
+    def bone(self, n, pivot, parent=None):
+        self.pv[n] = pivot[1]
+        super().bone(n, (pivot[0], pivot[1] * self.ys, pivot[2]), parent)
 
     def keep(self, p): return {b: v for b, v in p.items() if b in self.bones}
 
@@ -63,6 +80,11 @@ class FRig(BS.Rig):
 
     def box(self, bone, mat, x, y, z, w, h, d, deco=None):
         deco = {k: v for k, v in deco.items() if v} if deco else None
+        if self.ys != 1:
+            p, k = self.pv[bone], 1. if bone in NOSTRETCH else self.ys
+            cy = p * self.ys + (y + h / 2 - p) * k
+            h = max(1, int(round(h * k)))
+            y = cy - h / 2
         super().box(bone, mat, x, y, z, max(1, int(round(w))), max(1, int(round(h))), max(1, int(round(d))), deco)
 
 
@@ -1406,10 +1428,10 @@ def were(line, stage):
             for s, k in ((-1, 'R'), (1, 'L')): r.box('leg' + k, bark, s * 3.2 * g, 10, .5, 5 + big, 3, 6 + big)
             r.box('chest', bark, 0, 16.5 + CH + 2, 1, CW - 1, 2, CD - 1)
     B = r.base
-    hunch = 12 if big else 18
+    hunch = 7 if big else 12     # 0.3.2: a more upright stance (was 12 / 18)
     B.update({'chest': (hunch, 0, 0), 'head': (-hunch - 4, 0, 0), 'tail': (-26, 0, 0), 'tail2': (-10, 0, 0), 'jaw': (8, 0, 0), 'body': (2, 0, 0)})
     for s, k in ((-1, 'R'), (1, 'L')):
-        B['leg' + k] = (-20, 0, 0); B['shin' + k] = (40, 0, 0); B['foot' + k] = (-20, 0, 0)
+        B['leg' + k] = (-16, 0, 0); B['shin' + k] = (34, 0, 0); B['foot' + k] = (-18, 0, 0)
         B['arm' + k] = mirror(s, (-10, 0, 14)); B['fore' + k] = (-22, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-10, 0, -14))
         if 'antler' + k in r.bones: B['antler' + k] = mirror(s, (-10, 0, -10))
     r.spring(['tail', 'tail2', 'tail3'], 1.8, .3, (1, 1, 0), 35)
@@ -1996,6 +2018,280 @@ def nightblade(stage):
     return r
 
 
+# ================================================================ BJORNHEIM HOLD: the bear forms
+
+BEARC = dict(fur='7b5a3a', furd='56402a', furl='ac8a60', belly='c8a574', nose='1a1210', gum='5a2a2a', claw='d2c29a', woad='2f6bb8', bronze='d9b36a',
+             eye='ffa94a', rune='4f95ff')
+GLYPH = dict(algiz=['#.#', '#.#', '###', '.#.', '.#.'], thurs=['#..', '###', '#.#', '###', '#..'], tiwaz=['.#.', '###', '.#.', '.#.', '.#.'],
+             othala=['.#.', '#.#', '.#.', '#.#', '#.#'], laguz=['#..', '#.#', '#..', '#..', '#..'], ingwaz=['.#.', '#.#', '.#.'],
+             fehu=['#..', '###', '#..', '##.', '#.#'], uruz=['#.#', '#.#', '#.#', '#.#', '.##'])
+
+
+def glyph(F, name, x, y, c, k=1):
+    for j, row in enumerate(GLYPH[name]):
+        for i, ch in enumerate(row):
+            if ch != '#': continue
+            for a in range(k):
+                for b in range(k): F.px(x + i * k + a, y + j * k + b, c)
+
+
+def bear_mats():
+    import types
+    c = BEARC
+    return types.SimpleNamespace(
+        fur=Mat('bfur', c['fur'], 'fur', grain=.85), furd=Mat('bfurd', c['furd'], 'fur', shag=True, grain=.85), furl=Mat('bfurl', c['furl'], 'fur', grain=.7),
+        pelt=Mat('bpelt', c['furd'], 'fur', grain=.85), belly=Mat('bbelly', c['belly'], 'fur', grain=.7), nose=Mat('bnose', c['nose'], 'leather'),
+        eye=Mat('beye', c['eye'], 'glow'), claw=Mat('bclaw', c['claw'], 'bone', ring=2), tooth=Mat('btooth', 'efe6d0', 'bone'), gum=Mat('bgum', BEARC['gum'], 'cloth'),
+        woad=Mat('bwoad', c['woad'], 'cloth'), woadd=Mat('bwoadd', '21508f', 'cloth'), plate=Mat('bplate', 'a26b32', 'metal'),
+        gold=Mat('bgold', c['bronze'], 'gold'), leather=Mat('bleath', '4a3524', 'leather'), leatherd=Mat('bleathd', '2c1e14', 'leather'),
+        trou=Mat('btrou', '5a4430', 'cloth'), skin=Mat('bskin', 'e0ac8c', 'skin', grain=.7), hair=Mat('bhair', '93673a', 'hair'),
+        hairl=Mat('bhairl', 'b58a4c', 'hair'), rune=Mat('brune', c['rune'], 'glow'))
+
+
+BLUE = lit(BEARC['rune'])
+
+
+def bear_ear(r, m, bone, s, x, y, z, big=3, parent='head'):
+    n = big
+    r.bone(bone, (x, y, z), parent)
+
+    def ear(F):
+        F.px(0, 0, None); F.px(F.w - 1, 0, None)
+        for j in range(1, F.h - 1):
+            for i in range(1, F.w - 1): F.px(i, j, (m.belly, -.6 + .2 * j))
+    r.box(bone, m.pelt, x, y, z, n, n, 2, {'front': ear, 'back': lambda F: (F.px(0, 0, None), F.px(F.w - 1, 0, None))})
+
+
+def bear_head(r, m, hy, cw, ch, cd, mw, mh, md, ear, big, bone='head', jaw=True):
+    """The bear's head: a cranium, a broad tan muzzle with a nose pad, amber eyes, round ears and a hinged jaw."""
+    w2 = cw // 2
+
+    def cran(F):
+        w, h = F.w, F.h
+        ey = h - 4 if big else h - 3
+        for i in range(w): F.px(i, ey - 1, (m.furd, -.4))
+        for i in (1, w - 3) if big else (1, w - 2):
+            F.px(i, ey, m.eye)
+            if big: F.px(i + 1, ey, m.eye)
+        for i in range(w): F.px(i, ey + 1, (m.furd, -.5)) if i not in (w // 2 - 1, w // 2) else None
+        for i in (0, w - 1): F.px(i, ey, (m.furd, -1.4))
+        F.px(w // 2, 0, (m.furd, -.8)); F.px(w // 2, 1, (m.furd, -.8))
+        if big:
+            for i in (1, 2, w - 3, w - 2): F.px(i, ey + 1, m.eye)
+        if big:
+            F.px(w // 2 - 2, 1, (m.fur, 1)); F.px(w // 2 + 1, 1, (m.fur, 1))
+
+    def muz(F):
+        w, h = F.w, F.h
+        F.rect(w // 2 - 1 - (w > 6), 0, 3 + (w > 6), 2 if big else 1, m.nose)
+        F.px(w // 2 - 1, 0, (m.nose, 1.4))
+        F.rect(0, h - 1, w, 1, (m.furd, -.6))
+        F.px(w // 2, 2 if big else 1, (m.furd, -1.2))
+
+    r.bone(bone, (0, hy, -1), 'chest')
+    r.box(bone, m.fur, 0, hy - 1, -cd / 2 - 1, cw, ch, cd, {'front': cran, 'top': lambda F: [F.px(F.w // 2, j, (m.furd, -.4)) for j in range(F.h)]})
+    r.box(bone, m.furl, 0, hy - 1, -cd - 1 - md / 2 + .5, mw, mh, md, {'front': muz, 'top': lambda F: [F.px(F.w // 2, j, (m.fur, -.3)) for j in range(F.h)]})
+    r.box(bone, m.fur, 0, hy - 1 + mh, -cd - 1 - md / 2 + .5, mw + 1, 1, md - 1)
+    for s in (-1, 1): r.box(bone, m.furd, s * (w2 + .5), hy - 1 + 1, -cd / 2 - 1, 1, ch - 2, cd - 1)
+    jx = 'jaw'
+    if jaw:
+        r.bone(jx, (0, hy - 1, -cd - 1 + 1), bone)
+        r.box(jx, m.furl, 0, hy - 3, -cd - 1 - md / 2 + .5 + .3, mw - 1, 2, md, {'top': lambda F: (F.rect(0, 0, F.w, F.h, (m.gum, 0)), [F.px(i, F.h - 1, m.tooth) for i in range(F.w)],
+                                                                                            [F.px(0, j, m.tooth) for j in range(0, F.h, 2)], [F.px(F.w - 1, j, m.tooth) for j in range(0, F.h, 2)])})
+        for s in (-1, 1): r.box(jx, m.tooth, s * (mw / 2 - .5), hy - 1.5, -cd - 1 - md + 1, 1, 2, 1)
+    for s in (-1, 1): r.box(bone, m.tooth, s * (mw / 2 - .5), hy - 2.5 + (0 if jaw else 1), -cd - 1 - md + 1, 1, 2, 1)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        bear_ear(r, m, 'ear' + k, s, s * (w2 - 1.2), hy - 1 + ch - 2, -cd / 2 - 1, ear, bone)
+
+
+def bjorn1(r, m):
+    """I, the berserker: a burly man in a bear-pelt cloak whose head is his hood, a braided beard, woad war-paint,
+    bronze arm rings and clawed hands."""
+    top, ch = 11, 11
+    hy = top + 1 + ch
+    r.bone('base', (0, 9.5, 4.5))
+    legs2(r, 2.6, top, 5, m.trou, m.trou, w=5, d=5, foot=m.leatherd, parent='base')
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.box('shin' + k, m.furd, s * 2.6, 2, 0, 6, 3, 6)
+        r.box('leg' + k, m.furd, s * 2.6, 5, -3, 4, 5, 1)
+    r.bone('body', (0, top, 0), 'base')
+
+    def belt(F):
+        F.rect(4, 0, 2, 3, (m.gold, .6)); F.rect(4, 1, 2, 1, (m.leatherd, 0))
+        for i in (0, 1, 8, 9): F.px(i, 1, (m.gold, 0))
+    r.box('body', m.leather, 0, top - 1.5, 0, 10, 3, 6, {'front': belt})
+    r.bone('chest', (0, top + 1, 0), 'body')
+
+    def tunic(F):
+        for j, (a, b) in enumerate(((3, 7), (4, 6), (4, 6))): F.rect(a, j, b - a, 1, (m.skin, 0))
+        n = F.h - 2
+        for j in range(1, n): F.px(max(1, min(F.w - 2, 8 - j)), j, (m.leather, .4)); F.px(max(1, min(F.w - 2, 9 - j)), j, (m.leather, -.4))
+        F.rect(F.w // 2 - 1, 4, 2, 2, (m.gold, 1))
+        for i in range(0, F.w, 2): F.px(i, F.h - 2, (m.gold, -.3))
+    r.box('chest', m.woad, 0, top + 1, 0, 10, ch, 6, {'front': tunic})
+    # the pelt: mantle, hanging forepaws with claws, a back cloak in two halves
+    r.box('chest', m.furd, 0, hy - 3, 0, 16, 4, 8, {'top': lambda F: F.rect(0, 0, F.w, F.h, (m.fur, .3))})
+    r.box('chest', m.furl, 0, hy + .5, 0, 11, 2, 7)
+    for s in (-1, 1):
+        r.box('chest', m.pelt, s * 4.2, hy - 9, -3.7, 3, 6, 2)
+        for dx in (-1, 0, 1): r.box('chest', m.claw, s * 4.2 + dx, hy - 11, -4.2, 1, 2, 1)
+    r.box('chest', m.gold, 0, hy - 5.5, -3.6, 2, 2, 1)
+    r.box('chest', m.leatherd, 0, hy - 5, -3.5, 5, 1, 1)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('cape' + k, (s * 3, hy - 1, 3.3), 'chest')
+        gl = ['algiz', 'thurs'][s > 0]
+        r.box('cape' + k, m.furd, s * 3, 4, 4.3, 6, hy - 1 - 4, 2, {'back': lambda F, gl=gl: (glyph(F, gl, 1, 4, (m.woad, 1)), F.rect(0, 0, F.w, 1, (m.furl, .4)))})
+    # head
+    face = ['ffffffff', 'ffffffff', 'sbbssbbs', 'sEEssEEs', 'WWsssdWW', 'sWsnnsWs', 'ssssssss', 'ssssssss']
+    key = dict(f=m.fur, s=(m.skin, 0), b=(m.hair, -1.2), E=m.eye, W=(m.woad, .6), n=(m.skin, -.8), d=(m.skin, -.5))
+    r.bone('head', (0, hy, 0), 'chest')
+    r.box('head', m.skin, 0, hy, 0, 8, 8, 8, {'front': lambda F: pix(F, face, key)})
+    r.box('head', m.fur, 0, hy + 7, 0, 9, 3, 9, {'top': lambda F: F.rect(0, 0, F.w, F.h, (m.furd, .2))})
+    for s in (-1, 1): r.box('head', m.furd, s * 4.5, hy + 2, 0, 1, 5, 8)
+    r.box('head', m.furd, 0, hy - 1, 4.8, 9, 10, 1)
+    # the bear's head worn as a hood: a skull with round ears, a muzzle jutting over the brow, fangs
+    r.box('head', m.fur, 0, hy + 10, -1, 8, 3, 7, {'front': lambda F: (F.px(1, 1, (m.nose, 0)), F.px(F.w - 2, 1, (m.nose, 0))), 'top': lambda F: F.rect(F.w // 2, 0, 1, F.h, (m.furd, -.5))})
+    r.box('head', m.furl, 0, hy + 8, -7.5, 4, 3, 6, {'front': lambda F: (F.rect(1, 0, F.w - 2, 1, m.nose), F.rect(0, F.h - 1, F.w, 1, (m.furd, -.8)))})
+    for s in (-1, 1): r.box('head', m.tooth, s * 1.5, hy + 6, -10, 1, 2, 1)
+    for s, k in ((-1, 'R'), (1, 'L')): bear_ear(r, m, 'ear' + k, s, s * 3.2, hy + 11.5, -1.5, 3)
+    # the braided beard and two braids with bronze beads
+    def beard(F):
+        w, h = F.w, F.h
+        F.rect(0, 0, w, 1, (m.hairl, .3)); F.rect(w // 2 - 1, 1, 2, 1, (m.leatherd, -1))
+        F.px(0, h - 1, None); F.px(w - 1, h - 1, None); F.px(0, h - 2, (m.hair, -1.2)); F.px(w - 1, h - 2, (m.hair, -1.2))
+    r.box('head', m.hair, 0, hy - 2, -4.9, 8, 4, 2, {'front': beard})
+
+    def braid(F):
+        for j in range(F.h):
+            for i in range(F.w): F.px(i, j, (m.hair, .6 if (i + j) % 2 else -.6))
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('braid' + k, (s * 1.6, hy - 2, -5.2), 'head')
+        r.box('braid' + k, m.hair, s * 1.6, hy - 9, -5.2, 2, 7, 2, {'front': braid, 'back': braid, 'left': braid, 'right': braid})
+        r.box('braid' + k, m.gold, s * 1.6, hy - 9.5, -5.2, 3, 1, 3)
+    arms2(r, 7.5, hy, m.skin, m.skin, m.skin, 5, 6, 5, d=5, claws=(m.claw, 2), hand=2)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        def arm(F, s=s):
+            glyph(F, 'tiwaz', 1, 2, (m.woad, .8))
+        r.box('arm' + k, m.skin, s * 7.5, hy - 5, 0, 5, 3, 5, {'front': arm, 'left': lambda F: None})
+        r.box('arm' + k, m.gold, s * 7.5, hy - 4.5, 0, 6, 1, 6)
+        r.box('fore' + k, m.leather, s * 7.5, hy - 10.5, 0, 6, 3, 6)
+        r.box('fore' + k, m.gold, s * 7.5, hy - 7.5, 0, 6, 1, 6)
+    B = r.base
+    B.update({'chest': (6, 0, 0), 'head': (-6, 0, 0)})
+    for s, k in ((-1, 'R'), (1, 'L')):
+        B['arm' + k] = mirror(s, (-5, 0, 8)); B['fore' + k] = (-14, 0, 0); B['hand' + k] = (-6, 0, 0)
+        B['cape' + k] = mirror(s, (8, 0, 5)); B['ear' + k] = mirror(s, (0, 0, 6))
+    r.spring(['capeL', 'capeR'], 1.7, .3, (1, 0, 1), 35)
+    r.spring(['braidL', 'braidR'], 2.2, .25, (1, 0, 1), 30)
+    r.spring(['earL', 'earR'], 3.4, .28, (1, 0, 1), 22)
+    biped_anims(r, dict(cape=['capeL', 'capeR'], hair=['braidL', 'braidR'], heavy=1.25, breath=1.5, look=5, armswing=.8, walk_len=1.1, idle_len=2.8))
+
+
+def bear_were(r, m, stage):
+    """II the hunched half-bear and III the towering war-bear: plantigrade legs, a huge shoulder hump, a bear head,
+    long clawed arms. II wears a woad rune sash and bronze arm rings; III is armoured in bronze and scarred with glowing runes."""
+    big = stage == 3
+    D = dict(top=17, l1=8, lw=6, pw=12, ph=4, pd=8, cw=15, ch=15, cd=9, ax=10.5, aw=6, a1=11, a2=10, hand=3, claw=3, hump=(13, 5, 8), head=(10, 9, 9), muz=(6, 5, 6), ear=3, hunch=19, mane=(12, 5, 8))
+    if big: D.update(top=23, l1=11, lw=7, pw=14, ph=5, pd=10, cw=19, ch=17, cd=11, ax=13.5, aw=8, a1=13, a2=12, hand=4, claw=4, hump=(15, 6, 10), head=(12, 10, 10), muz=(7, 5, 7), ear=4, hunch=20, mane=(14, 7, 10))
+    top, cw, ch, cd = D['top'], D['cw'], D['ch'], D['cd']
+    lw = D['lw']
+    r.bone('base', (0, 9.5, 4.5))
+    x = lw / 2 + .8
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('leg' + k, (s * x, top, 0), 'base')
+        r.box('leg' + k, m.fur, s * x, top - D['l1'], 0, lw, D['l1'], D['pd'] - 1)
+        r.bone('shin' + k, (s * x, top - D['l1'] + .5, 0), 'leg' + k)
+        r.box('shin' + k, m.pelt, s * x, 2, 0, lw - 1, top - D['l1'] - 2, D['pd'] - 2)
+        r.bone('foot' + k, (s * x, 2.5, 0), 'shin' + k)
+        r.box('foot' + k, m.pelt, s * x, 0, -2, lw, 2, D['pd'] + 1)
+        nc = 4 if big else 3
+        for q in range(nc): r.box('foot' + k, m.claw, s * x + (q - (nc - 1) / 2) * (lw / nc + .3), 0, -D['pd'] / 2 - 3.5, 1, 1, 2)
+    r.bone('body', (0, top, 0), 'base')
+    r.box('body', m.fur, 0, top - 1.5, 0, D['pw'], D['ph'], D['pd'])
+    r.bone('tail', (0, top, D['pd'] / 2), 'body')
+    r.box('tail', m.fur, 0, top - 1, D['pd'] / 2 + 1.5, 3, 3, 3)
+    r.bone('chest', (0, top + 2, 0), 'body')
+
+    def belly(F):
+        c = F.w // 2
+        for j in range(1, F.h):
+            k = max(2, 5 - j // 4)
+            for i in range(c - k, c + k): F.px(i, j, (m.belly, -.3 * (j > F.h - 4)))
+        if stage == 2:
+            n = F.h
+            for j in range(0, n):
+                i0 = 1 + round(j * (F.w - 6) / max(1, n - 1))
+                for t in range(3): F.px(i0 + t, j, (m.woad, .5 - .6 * (t == 2)))
+            for j in range(2, n - 2, 4): F.px(1 + round(j * (F.w - 6) / max(1, n - 1)) + 1, j, (m.gold, .8))
+    sides = {}
+    if big:
+        def flank(F, g):
+            glyph(F, g, 2, 3, BLUE, 2)
+            for j in range(F.h - 5, F.h): F.px(F.w - 2 - (j - F.h + 5) // 2, j, BLUE)
+            for j in range(0, 6): F.px(1 + j // 2, 11 + j, BLUE)
+        def back(F):
+            glyph(F, 'algiz', F.w // 2 - 3, 2, BLUE, 2)
+            for t in range(7): F.px(2 + t, F.h - 4 + (t % 2), BLUE)
+        sides = {'left': lambda F: flank(F, 'algiz'), 'right': lambda F: flank(F, 'thurs'), 'back': back}
+        belly0 = belly
+        belly = lambda F: (belly0(F), [F.px(2 + q, 2 + q % 2 * 0, BLUE) for q in range(0)])
+    r.box('chest', m.fur, 0, top + 2, 0, cw, ch, cd, dict({'front': belly}, **sides))
+    hy = top + 2 + ch
+    hb = D['hump']
+    r.box('chest', m.furd, 0, hy - 1, 1.5, *hb, deco={'top': lambda F: [F.px(i, j, (m.fur, .6)) for i in range(0, F.w, 3) for j in range(F.h)]})
+    mw_, mh_, md_ = D['mane']
+    r.box('chest', m.furd, 0, hy - 4, -2, mw_, mh_, md_)
+    hw, hh, hd = D['head']
+    bear_head(r, m, hy - 2, hw, hh, hd, *D['muz'], D['ear'], big)
+    arms2(r, D['ax'], hy - 1, m.fur, m.pelt, m.pelt, D['aw'], D['a1'], D['a2'], d=D['aw'], claws=(m.claw, D['claw']), hand=D['hand'])
+    aw = D['aw']
+    for s, k in ((-1, 'R'), (1, 'L')):
+        ax = s * D['ax']
+        r.box('arm' + k, m.gold, ax, hy - 1 - D['a1'] + 3, 0, aw + 1, 1, aw + 1)
+        r.box('fore' + k, m.leatherd, ax, hy - 1 - D['a1'] - D['a2'] + 1, 0, aw + 1, 2, aw + 1)
+    belt = Mat('bbelt', '4a3524', 'leather')
+    r.box('body', belt, 0, top + 1.5, 0, D['pw'] + 1, 2, D['pd'] + 1, {'front': lambda F: (F.rect(F.w // 2 - 1, 0, 2, 2, (m.gold, 1)))})
+    if stage == 2:
+        for s, k in ((-1, 'R'), (1, 'L')):
+            r.bone('sash' + k, (s * 3, top + 1.5, -D['pd'] / 2), 'body')
+            r.box('sash' + k, m.woad, s * 3, top - 5, -D['pd'] / 2 - .5, 3, 6, 1)
+        r.spring(['sashL', 'sashR'], 1.9, .3, (1, 0, 1), 30)
+        r.box('chest', m.gold, 3, top + 2 + ch - 4, -cd / 2 - .5, 2, 2, 1)
+    else:
+        # bronze plates strapped on: pauldrons, breastplate, spine ridge, bracers, tassets
+        for s, k in ((-1, 'R'), (1, 'L')):
+            ax = s * D['ax']
+            for q, (w, h, yo) in enumerate(((aw + 3, 2, -2.5), (aw + 1, 1, -.5))):
+                r.box('chest', m.plate, ax * .92, hy - 1 + yo, 0, w, h, w)
+            r.box('fore' + k, m.plate, ax, hy - 1 - D['a1'] - D['a2'] + 3, 0, aw + 2, 5, aw + 2, {'front': lambda F: glyph(F, 'ingwaz', 2, 1, BLUE)})
+            r.box('arm' + k, m.pelt, ax, hy - 1 - D['a1'] + 1, 0, aw + 1, 4, aw + 1, {'front': lambda F: glyph(F, 'fehu', 2, 0, BLUE), 'back': lambda F: glyph(F, 'uruz', 2, 0, BLUE), 'left': lambda F: [F.px(1 + j // 2, j, BLUE) for j in range(F.h)], 'right': lambda F: [F.px(F.w - 2 - j // 2, j, BLUE) for j in range(F.h)]})
+        r.box('chest', m.plate, 0, top + 2 + 2, -cd / 2 - .5, 10, 7, 1, {'front': lambda F: (glyph(F, 'othala', F.w // 2 - 1, 2, BLUE), [F.px(i, j, (m.plate, 1.6)) for i, j in ((0, 0), (F.w - 1, 0), (0, F.h - 1), (F.w - 1, F.h - 1))])})
+        r.box('chest', m.leatherd, 0, top + 2 + 11, 0, cw + 1, 1, cd + 1)
+        r.box('chest', m.leatherd, 0, top + 2 + 1, 0, cw + 1, 1, cd + 1)
+        for q in range(3): r.box('chest', m.plate, 0, hy + 3, 1 + q * 3 - 1, 5 - q, 1, 3)
+        r.box('body', m.plate, 0, top - 2.5, -D['pd'] / 2 - .5, 6, 4, 1)
+        # the brow band and a rune on the forehead
+        r.box('head', m.plate, 0, hy - 2 + hh - 4, -hd / 2 - 1, hw + 1, 1, hd + 1, {'front': lambda F: glyph(F, 'tiwaz', F.w // 2 - 1, 0, BLUE) if F.h >= 5 else None})
+    B = r.base
+    hunch = D['hunch']
+    B.update({'chest': (hunch, 0, 0), 'head': (-hunch * .75, 0, 0), 'tail': (-26, 0, 0), 'jaw': (8, 0, 0), 'body': (2, 0, 0)})
+    for s, k in ((-1, 'R'), (1, 'L')):
+        B['leg' + k] = (-10, 0, 0); B['shin' + k] = (20, 0, 0); B['foot' + k] = (-10, 0, 0)
+        B['arm' + k] = mirror(s, (-8, 0, 10)); B['fore' + k] = (-18, 0, 0); B['hand' + k] = (-10, 0, 0); B['ear' + k] = mirror(s, (-6, 0, 8))
+    r.spring(['earL', 'earR', 'jaw'], 3.4, .28, (1, 0, 1), 22)
+    r.spring(['handL', 'handR'], 2.6, .35, (1, 0, 1), 20)
+    biped_anims(r, dict(tail=['tail'], heavy=1.25 if big else 1.15, breath=2.2 if big else 1.8, look=6, armswing=.5, walk_len=1.2 if big else 1.1, idle_len=3.0,
+                        extra=lambda t, cl: {'jaw': (pos(t, 10, 2, .1), 0, 0)} if cl == 'idle' else {}))
+
+
+def bjorn(stage):
+    r = FRig(f'form_bjorn_{stage}', 5300 + 10 * stage + ALL.index('bjorn'))
+    m = bear_mats()
+    if stage == 1: bjorn1(r, m)
+    else: bear_were(r, m, stage)
+    return r
+
+
 # ================================================================ export, review and gallery
 
 
@@ -2236,12 +2532,12 @@ def pose_at(rig, clip, u):
 
 
 NAMES = dict(vesper='House Vesper', strigoi='Strigoi Brood', lilin='Lilin Coven', draugr='Draugr Host', frost='Frostfang', moonhowl='Moonhowl Pack',
-             bloodmaw='Bloodmaw Ravagers', thornhide='Thornhide Circle', dawn='Dawn Order', gunwarden='Gunwardens', arcanum='Arcanum', nightblade='Nightblades')
+             bloodmaw='Bloodmaw Ravagers', thornhide='Thornhide Circle', dawn='Dawn Order', gunwarden='Gunwardens', arcanum='Arcanum', nightblade='Nightblades', bjorn='Bjornheim Hold')
 PEAKS = dict(idle=.3, walk=.25, strike=.56, mine=.58, fly=.15, swim=.3, awaken=.58)
 
 
-def gallery():
-    out = ROOT / 'docs/gallery'
+def gallery(out=None):
+    out = Path(out) if out else ROOT / 'docs/gallery'
     out.mkdir(parents=True, exist_ok=True)
     S = 3
     font = ImageFont.load_default(size=13)
@@ -2262,7 +2558,7 @@ def gallery():
         rows.append([row])
     grid(rows, 4).convert('RGB').save(out / 'forms-0.3.png')
     rows = []
-    for name in ('vesper_1', 'vesper_3', 'lilin_3', 'moonhowl_1', 'bloodmaw_3', 'thornhide_3', 'dawn_3', 'gunwarden_3', 'arcanum_3', 'nightblade_3'):
+    for name in ('vesper_1', 'vesper_3', 'lilin_3', 'moonhowl_1', 'bloodmaw_3', 'thornhide_3', 'bjorn_1', 'bjorn_2', 'bjorn_3', 'dawn_3', 'gunwarden_3', 'arcanum_3', 'nightblade_3'):
         rig, tex, glow = load('form_' + name)
         st = stage_of('form_' + name)
         tiles = []
@@ -2288,6 +2584,7 @@ def builder(line, stage):
     if fam(line) == 'w': return lambda: were(line, stage)
     if line == 'arcanum': return lambda: arcanum(stage)
     if line == 'nightblade': return lambda: nightblade(stage)
+    if line == 'bjorn': return lambda: bjorn(stage)
     if fam(line) == 'h': return lambda: hunter(line, stage)
     return BUILDERS.get((line, stage)) or BUILDERS.get((fam(line), stage))
 
@@ -2312,7 +2609,8 @@ if __name__ == '__main__':
             ims.append(render(rig, tex, pose(rig, None if c == 'idle' else c, float(u)), yaw, pitch, S, glow=glow))
         bgfill(framed(ims), S).convert('RGB').save(out)
     elif '--gallery' in args:
-        gallery()
+        k = args.index('--gallery')
+        gallery(args[k + 1] if len(args) > k + 1 else None)
     else:
         done = []
         for n in names_all():

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:silver_ingot",
+    "noctis:silver_ingot",
+    "minecraft:emerald",
+    "noctis:wolfsbane"
+  ],
+  "result": {
+    "id": "noctis:hunters_token"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "carpet": "noctis:block/salon_frost_carpet",
+    "particle": "noctis:block/salon_frost_carpet"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#carpet",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#carpet",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#carpet",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#carpet",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#carpet",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#carpet",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

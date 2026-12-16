@@ -1858,7 +1858,209 @@ s...............
         B.pair('right_leg', red, -.5, 10, 3.5, 1, 1, 1)
 
 
-DESIGNS = {f.__name__: f for f in (vesper, strigoi, lilin, draugr, frost, moonhowl, bloodmaw, thornhide, dawn, gunwarden, arcanum, nightblade)}
+def bjorn(H, C, L, B, P):
+    """Bjornheim Hold: the bear-men of the Hallowed Pines. Initiate wears a bear-pelt cowl with round ears and bone fangs over a
+    hide tunic under a fur collar; Adept a steel cap with a nasal bar and a mail aventail, a mail hauberk with a heavy fur
+    collar, an axe and a drinking horn on the belt; Ascendant the bear-skull helm (bone dome, round ears, a long muzzle over
+    the brow), steel pauldrons edged in bronze, a woad tabard and cape stubs; Exalted blackened metal with bronze plates, round
+    bronze shoulder discs and woad rune plates that glow; Eternal carved oak and gold, a crown, a lion's ruff of pale fur and a
+    great fur mantle over a long woad cape."""
+    from bjorn_decor import BRONZE, DARK_OAK, WOAD
+    from bjorn_gear import BONE, DARK_METAL, FUR, GLOW, GOLD, HIDE, PALE_FUR, PLATE
+    t = P.t
+    fur = M('fur', PALE_FUR if t == 4 else FUR)
+    dfur = M('fur', FUR)
+    hide = M('leather', HIDE)
+    woad = M('cloth', WOAD)
+    bronze = M('gold', GOLD if t == 4 else BRONZE)
+    oak = M('wood', DARK_OAK)
+    bone = M('bone', BONE)
+    glow = M('glow', GLOW)
+    dark = M('metal', DARK_METAL)
+    steel = M('metal', PLATE)
+    chain = M('chain', 'iron')
+    inner = M('leather', HIDE)
+    rimb = dict(rim=bronze, edge='tb')
+    body = {0: hide, 1: steel, 2: steel, 3: dark, 4: oak}[t]
+    # ---- helmet
+    ear4 = """
+.##.
+#ii#
+#ii#
+.##."""
+    ear5 = """
+.###.
+##i##
+#iii#
+##i##
+.###."""
+
+    def ears(m, big=False):
+        art(H, 'head', 'xy', (-7.25 if big else -6.75, -12.5, -1.5), ear5 if big else ear4,
+            {'#': (m, 0, 2), 'i': (inner, -.5, 1)}, mirror=True)
+
+    if t == 0:       # the pelt cowl
+        hood(H, fur)
+        H.box('head', fur, -5, -8, -6.5, 10, 1, 1)
+        H.pair('head', bone, -3.5, -7, -6.5, 1, 2, 1)
+        H.pair('head', fur, -6.5, -4, -3.5, 1, 6, 7)
+        ears(fur)
+    elif t == 1:     # a steel cap with a conical crown
+        for k, w in enumerate((11, 9, 7, 5)):
+            H.box('head', steel, -w / 2, -10 - k, -w / 2, w, 1, w)
+        H.box('head', bronze, -.5, -15, -.5, 1, 1, 1)
+        H.box('head', bronze, -5.5, -7, -5.5, 11, 1, 11)
+        H.box('head', steel, -1, -7, -6.5, 2, 5, 1)
+        H.pair('head', fur, -6.5, -5.5, -3.5, 1, 3, 4)
+        H.box('head', chain, -5.5, -3, 4.5, 11, 5, 1)
+        H.pair('head', chain, -6, -3, -4, 1, 5, 8)
+        ears(fur)
+    else:            # the skull helm
+        sk = bone if t == 2 else dark if t == 3 else oak
+        H.box('head', sk, -5.5, -10, -5.5, 11, 1, 11)
+        H.box('head', sk, -4.5, -11, -4.5, 9, 1, 9)
+        H.box('head', sk, -3.5, -12, -3.5, 7, 1, 7)
+        H.box('head', sk, -5.5, -9, -6.5, 11, 2, 1)                 # the brow ridge
+        H.box('head', sk, -2, -9, -10.5, 4, 3, 4)                   # the muzzle over the brow
+        H.box('head', M('void', 'obsid'), -1, -8.5, -11.5, 2, 1, 1) # the nose
+        H.pair('head', bone if t < 4 else bronze, -1.5, -6, -10, 1, 1, 1)   # canines
+        H.pair('head', steel if t == 2 else bronze if t == 3 else oak, -6, -5, -3.5, 1, 4, 6, **(rimb if t >= 3 else {}))
+        if t < 4: H.box('head', chain, -5.5, -3, 4.5, 11, 5, 1)
+        ears(bone if t == 2 else dark if t == 3 else bronze, big=t >= 3)
+        if t == 2:
+            H.pair('head', bronze, -6.2, -4.5, -3, 1, 1, 1)
+            H.pair('head', bronze, -6.2, -2.5, -1, 1, 1, 1)
+        if t >= 3:
+            H.pair('head', glow, -3.5, -7, -6.5, 2, 1, 1)           # eyes lit by the runes
+            if t == 3: H.box('head', bronze, -.5, -12.5, -4.5, 1, 2, 9)   # the crest
+            H.pair('head', glow, -6.6, -4.5, -1, 1, 3, 1)             # rune strips on the cheek guards
+        if t == 4:
+            H.box('head', bronze, -4.5, -12.5, -4.5, 9, 1, 9)
+            art(H, 'head', 'xy', (-3.5, -15, -4), "#.#.#.#\n#.#.#.#\n#######", {'#': (bronze, 0, 1)})
+            art(H, 'head', 'xy', (-3.5, -15, 3), "#.#.#.#\n#.#.#.#\n#######", {'#': (bronze, 0, 1)})
+            H.box('head', glow, -1, -12, -5.5, 2, 2, 1)             # the woad gem on the crown band
+            H.pair('head', fur, -7.5, -3, -5, 2, 5, 10)            # the lion's ruff
+            H.box('head', fur, -7.5, -3, 5, 15, 5, 2)
+    # ---- chestplate
+    def collar_ring(h, flare=0):
+        m = fur if t != 3 else dfur
+        collar(C, m, h=h, flare=flare)
+        C.box('body', m, -5.5, 0, -4.5, 11, 3, 1)        # the front of the collar, under the chin
+        C.pair('body', m, -6.5, -.5, -3.5, 1, 3, 7)      # and its sides
+    straps = """
+#......#
+.#....#.
+..#..#..
+...##...
+..#..#..
+.#....#.
+#......#"""
+    if t == 0:
+        collar_ring(2)
+        pauldron(C, fur, w=6, h=3, d=6, top=-3.5, out=-5.5)
+        art(C, 'body', 'xy', (-4, 1, -4), straps, {'#': hide})
+        C.box('body', bronze, -1, 4, -4.5, 2, 2, 1)
+    elif t == 1:
+        collar_ring(3, 1)
+        pauldron(C, chain, w=7, h=3, d=7, top=-3.5, out=-5.5)
+        art(C, 'body', 'xy', (-4, 1, -4), straps, {'#': hide})
+        C.box('body', bronze, -1, 4, -4.5, 2, 2, 1)
+    elif t == 2:
+        collar_ring(3, 1)
+        pauldron(C, steel, w=8, h=4, d=8, top=-4.5, out=-6.5, **rimb)
+        pauldron(C, steel, w=7, h=2, d=7, top=-.5, out=-6, **rimb)
+        C.box('body', woad, -2, 1.5, -3.5, 4, 9, 1, **rimb)
+        C.box('body', woad, -4.5, -1, 3.5, 9, 9, 1, **rimb)
+        for x in (-4, 3): C.box('body', bronze, x, 3, -3.7, 1, 1, 1)
+    elif t == 3:
+        collar_ring(3, 1)
+        pauldron(C, dark, w=6, h=2, d=7, top=-4.5, out=-5.5, **rimb)
+        disc = """
+..###..
+.#####.
+#######
+###*###
+#######
+.#####.
+..###.."""
+        art(C, 'right_arm', 'zy', (-6.5, -5, -3.5), disc, {'#': (bronze, 0, 1), '*': (glow, -.5, 2)}, mirror=True)
+        C.box('body', bronze, -3, 1, -3.5, 6, 6, 1, emblem=(glow, ['#.#.#', '.###.', '..#..', '..#..', '..#..']), **rimb)
+        C.box('body', woad, -4.5, -1, 3.5, 9, 13, 1, **rimb)
+    else:
+        collar_ring(4, 2)
+        pauldron(C, fur, w=9, h=5, d=9, top=-5.5, out=-7.5)
+        pauldron(C, fur, w=8, h=3, d=8, top=-.5, out=-7)
+        C.box('body', fur, -6, 1.5, 3, 12, 8, 2)
+        C.box('body', woad, -4, 5, 5, 8, 14, 1, rim=bronze, edge='b')
+        C.box('body', oak, -3.5, 1, -3.5, 7, 7, 1, emblem=(glow, ['#.#.#', '.###.', '..#..', '..#..', '..#..']), **rimb)
+        art(C, 'right_arm', 'zy', (-8, -6, -3), "..###..\n.#####.\n#######\n#######\n.#####.", {'#': (bronze, 0, 1)}) if False else None
+    # ---- leggings
+    belt(L, hide if t < 3 else dark, buckle=bronze, **({'gem': glow} if t >= 3 else {}))
+    if t == 0:
+        L.box('body', fur, -3, 12, -3.5, 6, 4, 1)
+        L.box('body', fur, -3, 12, 2.5, 6, 4, 1)
+        cuff(L, hide, 4, h=1)
+        cuff(L, hide, 7, h=1)
+    if t in (1, 2):
+        L.pair('right_leg', chain, -3.5, -1, -3.5, 7, 5, 7)
+    if t >= 1:
+        axe = """
+.###
+.##.
+.#..
+.#..
+.#..
+.#.."""
+        art(L, 'body', 'zy', (5.5, 9, -2), axe, {'#': (steel if t < 4 else bronze, 0, 1)})
+        horn = """
+..##.
+.##..
+##..."""
+        art(L, 'body', 'zy', (-6.5, 10, -2), horn, {'#': (bone, 0, 1)})
+    if t == 2:
+        L.pair('right_leg', steel, -3, -.5, -4, 6, 3, 1, **rimb)
+        L.pair('right_leg', steel, -2.5, 2.5, -4, 5, 2, 1, **rimb)
+        L.box('body', woad, -3, 12, -4, 6, 6, 1, **rimb)
+    if t == 3:
+        L.pair('right_leg', dark, -3.5, -1, -3.5, 7, 3, 7, **rimb)
+        L.pair('right_leg', bronze, -2, 2, -3.5, 3, 4, 1, emblem=(glow, ['#', '#', '#']))
+        L.box('body', woad, -3, 12, -4, 6, 8, 1, **rimb)
+        L.box('body', woad, -3, 12, 3, 6, 8, 1, **rimb)
+    if t == 4:
+        L.pair('right_leg', fur, -3.5, -1, -3.5, 7, 8, 7)
+        L.pair('right_leg', oak, -3, -1.5, -4, 6, 3, 1, rim=bronze, edge='tb')
+        L.pair('right_leg', bronze, -2, 2, -4.5, 3, 4, 1, emblem=(glow, ['#', '#', '#']))
+        L.box('body', woad, -3, 12, -4, 6, 9, 1, rim=bronze, edge='b')
+        L.box('body', woad, -3, 12, 3, 6, 11, 1, rim=bronze, edge='b')
+    # ---- boots
+    if t == 0:
+        cuff(B, fur, 5, h=3, r=8)
+        cuff(B, hide, 9, h=1)
+        toe(B, hide, w=5, h=2)
+    elif t == 1:
+        cuff(B, fur, 5, h=2, r=8)
+        cuff(B, chain, 8, h=1)
+        toe(B, steel, w=5, h=3)
+    elif t == 2:
+        cuff(B, fur, 4, h=2, r=8)
+        B.pair('right_leg', steel, -2, 6, -3.5, 4, 4, 1, **rimb)
+        cuff(B, bronze, 10, h=1, r=7)
+        toe(B, steel, w=5, h=1)
+    elif t == 3:
+        cuff(B, dfur, 4, h=2, r=8)
+        B.pair('right_leg', dark, -2, 6, -3.5, 4, 5, 1, **rimb)
+        B.pair('right_leg', glow, -.5, 7, -4.5, 1, 3, 1)
+        B.pair('right_leg', bronze, -.5, 10, 3.5, 1, 1, 2)
+        toe(B, bronze, w=5, h=2)
+    else:
+        cuff(B, fur, 4, h=3, r=9)
+        B.pair('right_leg', oak, -2, 6, -3.5, 4, 4, 1, **rimb)
+        B.pair('right_leg', glow, -.5, 7, -4.5, 1, 2, 1)
+        cuff(B, bronze, 10, h=1, r=7)
+        toe(B, bronze, w=5, h=1)
+
+
+DESIGNS = {f.__name__: f for f in (vesper, strigoi, lilin, draugr, frost, moonhowl, bloodmaw, thornhide, dawn, gunwarden, arcanum, nightblade, bjorn)}
 
 
 def build(s, t):
@@ -2068,10 +2270,10 @@ def gallery():
 
 ITEM = ASSETS / 'textures/item'
 HEADS = {'vesper': 'crest', 'strigoi': 'ears', 'lilin': 'circlet', 'draugr': 'greathelm', 'frost': 'wolf', 'moonhowl': 'ears',
-         'bloodmaw': 'horns', 'thornhide': 'antlers', 'dawn': 'hat', 'gunwarden': 'tricorn', 'arcanum': 'hood', 'nightblade': 'mask'}
+         'bloodmaw': 'horns', 'thornhide': 'antlers', 'dawn': 'hat', 'gunwarden': 'tricorn', 'arcanum': 'hood', 'nightblade': 'mask', 'bjorn': 'ears'}
 CLOTH_BODY = {'strigoi', 'lilin', 'dawn', 'gunwarden', 'arcanum'}
 CHEST = {'vesper': 'collar', 'strigoi': 'ribs', 'lilin': 'stripe', 'draugr': 'stripe', 'frost': 'collar', 'moonhowl': 'gem',
-         'bloodmaw': 'cross', 'thornhide': 'ribs', 'dawn': 'gem', 'gunwarden': 'diag', 'arcanum': 'diag', 'nightblade': 'cross'}
+         'bloodmaw': 'cross', 'thornhide': 'ribs', 'dawn': 'gem', 'gunwarden': 'diag', 'arcanum': 'diag', 'nightblade': 'cross', 'bjorn': 'collar'}
 _jar = {}
 
 
@@ -2105,6 +2307,9 @@ def paint_icon(cells):
 
 
 def blade_icon(s, t):
+    if s == 'bjorn':        # the clan's blades are greataxes, drawn by tools/lineage.py on the vanilla axe's footprint
+        from lineage import greataxe
+        return greataxe(t)
     _, (steel, guard, grip, stone) = kit(s, t)
     base = vanilla('iron_sword')
     lv = levels(base)
@@ -2364,7 +2569,7 @@ def icons():
         for part in ['blade'] + PIECES:
             # Blades are redrawn on vanilla's sword; armour keeps the unique drawing from
             # sprites.py, only fitted into vanilla's footprint for that piece.
-            ims = [blade_icon(s, t) if part == 'blade' else (fit_boots if part == 'boots' else lambda im: fit_icon(im, part))(Image.open(ORIG / f'{TIERS[t]}{s}_{part}.png').convert('RGBA')) for t in range(5)]
+            ims = [blade_icon(s, t) if part == 'blade' else (fit_boots if part == 'boots' else lambda im: fit_icon(im, part))(Image.open(ORIG / f'{TIERS[t]}{s}_{part}.png' if (ORIG / f'{TIERS[t]}{s}_{part}.png').is_file() else ITEM / f'{TIERS[t]}{s}_{part}.png').convert('RGBA')) for t in range(5)]
             for t, im in enumerate(ims): im.save(ITEM / f'{TIERS[t]}{s}_{part}.png')
             for i, (x, y) in enumerate(socket_spots(ims)):
                 m = Image.new('RGBA', (16, 16))

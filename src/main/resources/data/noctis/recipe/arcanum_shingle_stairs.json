@@ -1,0 +1,16 @@
+{
+  "category": "building",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": "noctis:arcanum_shingle"
+  },
+  "result": {
+    "id": "noctis:arcanum_shingle_stairs",
+    "count": 4
+  }
+}

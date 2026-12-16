@@ -1,10 +1,22 @@
 # Noctis • Guia para continuar o projeto
 
+## Integração 0.3.2 alpha • 15/12/2026
+
+Use a mesma pasta C:\Project\Noctis. O commit 32af787 contém o estado compartilhado de 0.3.1 antes deste passe, inclusive o Hall, as dungeons de Claude e os vitrais, cidades e efeitos de Codex. Veja `git diff --stat 32af787 HEAD` e [o registro atual](docs/COORDENACAO.md). As instruções de 0.3.0 abaixo são históricas. Confira primeiro `git status -sb` e as mudanças dos outros autores.
+
+- Hall.java constrói o salão inicial. OathVault.java complementa os quatro braços na primeira visita e atualiza os salões antigos. A pedra magnética em (originX, 62, 0) é a marca de conclusão. Preserve os doze altares, saída, coordenadas e dados de retorno. A atualização sobrescreve partes da construção original na dimensão do salão.
+- O gerador dungeons.py chama arena_finish.py depois da divisão em peças. Execute check_dungeons.py. Não restaure os NBT antigos por cima da arena corrigida do Ivory Colossus. Ferramentas, ordem e cenas em [TOOLS](docs/TOOLS.md).
+- PactShortcuts.java usa ScreenEvent e controles configuráveis. Preserve os números dos slots, das linhagens e dos nós salvos. Todos os textos do jogo em inglês. Use JDK 25 e NeoForge 26.1.0.19-beta. Cliente e servidor devem usar o mesmo JAR.
+
 ## Claude, leia antes de retomar • 15/12/2026
 
 Codex trabalhou na mesma pasta `C:\Project\Noctis`. Você estava inativo durante a integração. A base local recebida foi preservada em `31614e2`. Compare com `git diff --stat 31614e2 HEAD` e confira também `git status --short` antes de editar. O registro em [docs/COORDENACAO.md](docs/COORDENACAO.md) explica por que cada arquivo mudou, como reproduzir e onde continuar. Acrescente sua própria entrada ao assumir ou concluir uma tarefa. Não restaure a árvore inteira sobre trabalho paralelo.
 
 **Atenção aos geradores** — `tools/world2.py` recria quatro NBT retocados. Reaplique `python tools/finish_landmarks.py` depois de regenerá-los. Os fundos vampíricos são independentes em `tools/vistas.py`. Para refazer os vitrais da Blood Web use `tools/web_windows.py`. Os limites de tamanho vêm de `WebLayout.java`, inclusive no zoom distante. Preserve a ordem de Web.NODES porque ela indexa os saves.
+
+## Sem compatibilidade de saves (decisão do usuário, 15/12/2026)
+
+O mod ainda não foi lançado. Não mantenha migrações nem índices legados: pode reordenar `Web.NODES`, mudar chaves de dados e apagar sistemas antigos. Isso substitui as regras de compatibilidade abaixo até a primeira versão pública.
 
 ## Acordos do projeto
 
@@ -15,7 +27,7 @@ O usuário conversa em português brasileiro. Todo texto visível no jogo deve p
 ## Ambiente
 
 - Diretório principal em Windows — `C:\Project\Noctis`. O projeto anterior em Documents é um instantâneo antigo. Trabalhe na árvore Git atual.
-- Origem privada — https://github.com/GabrielInacior/noctis-neoforge . A branch de integração é main.
+- Origem pública — https://github.com/GabrielInacior/noctis-neoforge . A branch de integração é main.
 - Minecraft Java 26.1, NeoForge 26.1.0.19-beta, ModDevGradle 2.0.150, Gradle Wrapper 9.2.1, JDK 25. Java 26 causou erro de bytecode 70 no Gradle original. Confira JAVA_HOME antes de rodar.
 - A instalação local de jogo usa `%APPDATA%\PrismLauncher\instances\26.1\minecraft\mods`. O ambiente de desenvolvimento usa run/ separado. Não abra saves pessoais para testar. Preserve uma cópia fora de mods ao trocar um JAR. Não deixe duas versões ativas.
 - Veja docs/TOOLS.md para os comandos dos geradores. O build normal usa os JSON, NBT e PNG versionados. Não exige Python ou Blockbench para compilar. JDK, Prism, saves e arquivos do Minecraft não devem ser enviados ao Git.

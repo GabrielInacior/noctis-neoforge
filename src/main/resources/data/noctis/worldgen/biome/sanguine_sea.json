@@ -5,7 +5,7 @@
         "sound": "minecraft:ambient.crimson_forest.additions",
         "tick_chance": 0.0111
       },
-      "loop": "noctis:ambient.blood_sea",
+      "loop": "noctis:region.sanguine_sea",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -35,8 +35,8 @@
       }
     ],
     "minecraft:visual/fog_color": "#7c0e25",
-    "minecraft:visual/sky_color": "#420715",
-    "minecraft:visual/water_fog_color": "#580615",
+    "minecraft:visual/sky_color": "#6d0b11",
+    "minecraft:visual/water_fog_color": "#40030b",
     "minecraft:visual/water_fog_end_distance": 24.0
   },
   "carvers": [
@@ -47,7 +47,7 @@
   "effects": {
     "foliage_color": "#991831",
     "grass_color": "#7f182b",
-    "water_color": "#5a0610"
+    "water_color": "#740918"
   },
   "features": [
     [],

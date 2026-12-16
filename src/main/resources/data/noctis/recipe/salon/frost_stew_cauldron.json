@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "I I",
+    "ICI",
+    "SSS"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:cauldron",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "noctis:frost_stew_cauldron",
+    "count": 1
+  }
+}

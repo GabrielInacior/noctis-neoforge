@@ -25,16 +25,17 @@
     },
     "minecraft:gameplay/respawn_anchor_works": false,
     "minecraft:visual/ambient_light_color": "#34253f",
-    "minecraft:visual/cloud_color": "#96521a37",
+    "minecraft:visual/cloud_color": "#a0501416",
     "minecraft:visual/cloud_height": 171.0,
-    "minecraft:visual/fog_color": "#8c405f",
-    "minecraft:visual/sky_color": "#34143e",
+    "minecraft:visual/fog_color": "#6e1417",
+    "minecraft:visual/sky_color": "#520709",
     "minecraft:visual/sun_angle": 156,
-    "minecraft:visual/moon_angle": 320,
+    "minecraft:visual/moon_angle": 180.0,
     "minecraft:visual/star_angle": 42.0,
-    "minecraft:visual/star_brightness": 0.95,
-    "minecraft:visual/sunrise_sunset_color": "#8842042e",
+    "minecraft:visual/star_brightness": 0.8,
+    "minecraft:visual/sunrise_sunset_color": "#30701018",
     "minecraft:visual/sky_light_color": "#ee9caa",
-    "minecraft:visual/sky_light_factor": 0.62
+    "minecraft:visual/sky_light_factor": 0.62,
+    "neoforge:custom_weather_effects": "noctis:blood_rain"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "noctis:wild_werewolf",
+      "required": false
+    },
+    {
+      "id": "noctis:young_werewolf",
+      "required": false
+    },
+    {
+      "id": "noctis:scarred_werewolf",
+      "required": false
+    },
+    {
+      "id": "noctis:packlord_werewolf",
+      "required": false
+    },
+    {
+      "id": "noctis:feral_brute",
+      "required": false
+    },
+    {
+      "id": "noctis:feral_scout",
+      "required": false
+    },
+    {
+      "id": "noctis:hrodulf",
+      "required": false
+    },
+    {
+      "id": "noctis:fenrath",
+      "required": false
+    },
+    {
+      "id": "noctis:winter_hound",
+      "required": false
+    },
+    {
+      "id": "noctis:briar_hound",
+      "required": false
+    }
+  ]
+}

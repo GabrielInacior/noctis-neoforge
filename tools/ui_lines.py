@@ -9,9 +9,9 @@ Sheets written (contract with WebScreen and Grimoire):
                                                  12..15 general talents, 16..19 power upgrades,
                                                  20..24 the five pact powers (Powers.NAMES[pact][0..4])
   textures/gui/web/seal_<pact>.png      102x34   large octagon seal for powers and arts: locked, open, taken
-  textures/gui/web/seal_lines.png       102x408  the same seal recoloured per bloodline, one row per line
+  textures/gui/web/seal_lines.png       102x(34*lines) the same seal recoloured per bloodline, one row per line
   textures/gui/web/talent_<pact>.png    60x20    small seal for talent nodes: locked, open, taken
-  textures/gui/web/talent_lines.png     60x240   the small seal per bloodline
+  textures/gui/web/talent_lines.png     60x(20*lines) the small seal per bloodline
 
 Reuses the glyph engine and ramps of tools/ui.py (imported, never modified). Pillow and numpy only.
 """
@@ -32,7 +32,7 @@ from palette import LINES  # noqa: E402
 
 GUI = TEX / 'gui'
 KEYS = list(LINES)
-PACT_OF = {k: i // 4 + 1 for i, k in enumerate(KEYS)}
+PACT_OF = ui.LINE_PACT   # pact of each line (the 5th werewolf line, bjorn, is index 12): never i // 4
 
 # ============================================================================================
 #                                          BACKDROPS
@@ -1260,9 +1260,127 @@ def scene_nightblade():
     return s
 
 
+def pine_tier(s, x, yb, h, ramp, tone, tiers=4):
+    """A spruce silhouette: stacked drooping tiers, lit on the left."""
+    for k in range(tiers):
+        top = yb - h + k * h * .2
+        w = 3 + k * h * .13
+        by = top + h * .3
+        m = s.polygon([(x, top), (x + w, by), (x - w, by)])
+        s.put(m, ramp, tone + np.where(s.xx < x - w * .25, .6, np.where(s.xx > x + w * .4, -.5, 0)))
+    s.put(s.rect(x - 1, yb - h * .12, x + 1, yb), ramp, tone - .8)
+
+
+def scene_bjorn():
+    s = Scene(131)
+    s.ramp('sky', '#1b3a78', shadow='#07102a')
+    s.ramp('glow', '#ff9a40', light='#ffe8b0', shadow='#5a2a40')
+    s.ramp('far', '#2c4478', shadow='#0a1228', light='#8aa4d8')
+    s.ramp('snow', '#bcd0ec', light='#ffffff', shadow='#2a3a66')
+    s.ramp('water', '#2a5a9a', shadow='#081634', light='#b4d8f4')
+    s.ramp('pine', '#1a4034', shadow='#050f0e', light='#5a9a74')
+    s.ramp('oak', '#5a3a1e', shadow='#120a06', light='#b08850')
+    s.ramp('woad', '#2f6bb8', shadow='#081430', light='#8cc4f0')
+    s.ramp('bronze', '#d9b36a', shadow='#3a2410', light='#fff0c0')
+    s.ramp('fire', '#ff9a40', light='#fff0b0')
+    s.ramp('iron', '#5a6474', shadow='#12161e')
+    s.ramp('ship', '#1a1018', shadow='#06040a', light='#4a3a44')
+    HZ = 130
+    bay = np.array([[.2, .7], [.95, .45]])[(s.yy.astype(int)) % 2, (s.xx.astype(int)) % 2]
+    # dusk sky: woad above, a band of hearth-fire below the mountains
+    s.put(s.rect(0, 0, W, HZ), 'sky', 4.4 - s.yy / 56, True)
+    glow = np.clip((s.yy - 64) / 66, 0, 1)
+    s.put(s.rect(0, 64, W, HZ) & (glow * 4.4 + bay - 2.4 > 0), 'glow', 1.6 + glow * 4.6, True)
+    stars(s, s.rect(0, 0, W, 64), 70, 9, 'snow', (3, 4, 6))
+    # far mountains with snow, then a nearer dark ridge
+    ridge1 = HZ - 12 - (np.abs(np.sin(s.xx / 31 + 1)) * 17 + np.sin(s.xx / 11) * 2.4)
+    m1 = s.yy >= ridge1
+    s.put(m1 & (s.yy < HZ), 'far', 2.6 + np.where(s.yy < ridge1 + 4, 2.0, 0) - (s.yy - ridge1) / 40, True)
+    s.put(m1 & (s.yy < ridge1 + 3) & (ridge1 < HZ - 30), 'snow', 4.6, True)
+    ridge2 = HZ - 8 - (np.abs(np.sin(s.xx / 23 + 3)) * 12 + np.sin(s.xx / 7) * 2)
+    s.put((s.yy >= ridge2) & (s.yy < HZ), 'far', 1.2 + (s.yy - ridge2) / 30, True)
+    # the fjord and its dusk reflection
+    wave = np.sin(s.xx / 9 + s.yy * .9) * .4 + np.where(((s.yy - HZ) % 5) == 0, -.5, 0)
+    s.put(s.rect(0, HZ, W, H), 'water', 3.8 - (s.yy - HZ) / 22 + wave, True)
+    refl = (np.abs(s.xx - 150) < 26 + (s.yy - HZ) * .5) & (s.yy > HZ) & (((s.yy - HZ) % 3) != 1) & (np.abs(np.sin(s.xx / 3.1 + s.yy)) > .25 * (s.yy - HZ) / 8)
+    s.put(refl & (s.yy < HZ + 28), 'glow', 5.6 - (s.yy - HZ) / 9, True)
+    # forested banks on both sides
+    for side in (-1, 1):
+        for x in range(0 if side < 0 else 250, 100 if side < 0 else 320, 4):
+            n = abs(x - (0 if side < 0 else 320))
+            top = HZ - 14 - max(0, 30 - n * .35) + (x * 7 % 5)
+        bank = s.polygon([(0, HZ + 4), (0, 90), (60, 112), (120, HZ - 4), (132, HZ + 6)]) if side < 0 else \
+            s.polygon([(W, HZ + 4), (W, 84), (262, 110), (200, HZ - 4), (188, HZ + 6)])
+        s.put(bank, 'pine', 1.2)
+    rnd = random.Random(17)
+    for x in list(range(2, 132, 6)) + list(range(188, 320, 6)):
+        yb = HZ + rnd.randint(-3, 4) - (24 if (x < 70 or x > 250) else 2)
+        pine_tier(s, x + rnd.randint(-2, 2), yb + 18, rnd.randint(26, 46) if (x < 70 or x > 250) else rnd.randint(16, 30), 'pine', 2.0 + rnd.random() * .7)
+    # a turf-roofed longhouse on the left bank, hearth light in its door and smoke-hole
+    lx, ly = 104, HZ - 2
+    s.put(s.rect(lx - 14, ly - 7, lx + 14, ly + 2), 'oak', 1.6)
+    s.put(s.polygon([(lx - 17, ly - 6), (lx - 6, ly - 15), (lx + 6, ly - 15), (lx + 17, ly - 6)]), 'pine', 2.8)
+    s.put(s.polygon([(lx - 17, ly - 6), (lx - 6, ly - 15), (lx - 5, ly - 14), (lx - 16, ly - 6)]), 'pine', 3.8)
+    s.put(s.rect(lx - 2, ly - 5, lx + 3, ly + 2), 'fire', 5.4, True)
+    for k, x0 in enumerate((lx - 11, lx + 7)):
+        s.put(s.rect(x0, ly - 4, x0 + 2, ly - 2), 'fire', 4.6, True)
+    s.px(lx - 8, ly - 16, 'bronze', 5, True); s.px(lx + 8, ly - 16, 'bronze', 5, True)
+    s.light(lx, ly - 3, 22, 1.2, '#ff9a40', .12)
+    s.put(s.rect(lx - 6, ly + 3, lx + 6, ly + 5), 'fire', 3.4, True)
+    # a longship under sail on the fjord, bronze-striped woad sail, dragon prow
+    sx, sy = 168, HZ + 8
+    hull = s.polygon([(sx - 36, sy - 4), (sx - 30, sy + 4), (sx + 28, sy + 4), (sx + 36, sy - 6), (sx + 38, sy - 16), (sx + 35, sy - 17), (sx + 31, sy - 6), (sx - 30, sy - 5)])
+    s.put(hull, 'ship', 1.2 + np.where(s.yy < sy - 3, .8, 0))
+    s.put(s.seg(sx + 36, sy - 6, sx + 38, sy - 16, 2), 'ship', 1.6)
+    s.put(s.rect(sx + 34, sy - 20, sx + 41, sy - 16), 'ship', 1.8)
+    s.px(sx + 38, sy - 19, 'bronze', 5.5, True)
+    s.put(s.seg(sx - 36, sy - 4, sx - 40, sy - 12, 2), 'ship', 1.6)
+    s.put(s.rect(sx - 2, sy - 46, sx, sy - 4), 'ship', 1.8)
+    s.put(s.rect(sx - 24, sy - 44, sx + 22, sy - 43), 'ship', 1.8)
+    sail = s.polygon([(sx - 22, sy - 43), (sx + 20, sy - 43), (sx + 17, sy - 14), (sx - 19, sy - 14)])
+    s.put(sail, 'woad', 4.2 + np.where(((s.xx - sx + 22) % 9) < 3, .9, 0) - (s.yy - sy) / 40, True)
+    s.put(sail & (((s.xx - sx + 22) % 9) == 3), 'bronze', 4.8, True)
+    for k in range(-5, 6):
+        s.px(sx + k * 6, sy - 2, 'bronze' if k % 2 else 'woad', 4.2)
+        s.px(sx + k * 6, sy - 1, 'bronze' if k % 2 else 'woad', 3)
+    s.put(s.rect(sx - 38, sy + 4, sx + 40, sy + 5), 'water', 1.4)
+    for k in range(6):
+        s.put(s.rect(sx - 30 + k * 9, sy + 6 + k % 2, sx - 22 + k * 9, sy + 7 + k % 2), 'water', 1.8)
+    # the hall frame: oak planking, carved posts, a roof beam hung with shields
+    for side in (-1, 1):
+        wall = s.rect(0, 0, 70, H) if side < 0 else s.rect(250, 0, W, H)
+        planks(s, wall, 'oak', 2.0, 7, True, 3 + side)
+        x = 70 if side < 0 else 250
+        s.put(s.rect(x - 7, 0, x + 7, 200), 'oak', 2.8 + np.where(s.xx < x - 2, 1.2, np.where(s.xx > x + 3, -.9, 0)))
+        for yb in range(18, 190, 18):
+            s.put(s.rect(x - 8, yb, x + 8, yb + 2), 'bronze', 3.4 + np.where(s.xx < x - 2, 1, 0))
+            s.put(s.polygon([(x, yb + 5), (x + 4, yb + 9), (x, yb + 13), (x - 4, yb + 9)]), 'oak', 1.2)
+            s.put(s.polygon([(x, yb + 7), (x + 2, yb + 9), (x, yb + 11), (x - 2, yb + 9)]), 'bronze', 2.6)
+        cx = 34 if side < 0 else 286
+        for k, yy in enumerate((34, 70, 106)):
+            ramp = ('woad', 'oak', 'bronze')[(k + (side > 0)) % 3]
+            round_shield(s, cx + (k % 2) * 10 * side, yy, 14, ramp, 'bronze' if ramp != 'bronze' else 'oak', 3.6, 'iron', (k + 1) % 3)
+        s.put(s.rect(cx - 28, 0, cx + 28, 5), 'oak', 3.4)
+    s.put(s.rect(0, 0, W, 16), 'oak', 2.6 + np.where(s.yy < 2, 1.2, np.where(s.yy > 13, -1.4, 0)))
+    for x in range(8, W, 10):
+        s.put(s.rect(x, 5, x + 5, 7), 'bronze', 2.4)
+    s.put(s.rect(0, 16, W, 18), 'oak', 1.4)
+    for x in (110, 210):
+        banner(s, x, 18, 16, 38, 'woad', 3.2, False, x, 'bronze')
+        s.put(s.polygon([(x + 8, 28), (x + 12, 34), (x + 8, 40), (x + 4, 34)]), 'bronze', 4.2)
+    # the hall floor and two braziers
+    s.put(s.rect(0, 176, W, H), 'oak', 1.6 + (s.yy - 176) / 40)
+    for y in range(178, H, 6):
+        s.put(s.rect(0, y, W, y + 1), 'oak', 0.9)
+    for x in (96, 224):
+        brazier(s, x, 190, 'iron', 'fire', 16, 8, '#ffb070', 1.8, 54)
+    return s
+
+
 SCENES = {'vesper': scene_vesper, 'strigoi': scene_strigoi, 'lilin': scene_lilin, 'draugr': scene_draugr,
           'frost': scene_frost, 'moonhowl': scene_moonhowl, 'bloodmaw': scene_bloodmaw, 'thornhide': scene_thornhide,
-          'dawn': scene_dawn, 'gunwarden': scene_gunwarden, 'arcanum': scene_arcanum, 'nightblade': scene_nightblade}
+          'dawn': scene_dawn, 'gunwarden': scene_gunwarden, 'arcanum': scene_arcanum, 'nightblade': scene_nightblade,
+          'bjorn': scene_bjorn}
 
 
 def backdrop(key):
@@ -1287,6 +1405,8 @@ R['frost_fur'] = tone_ramp('#b8c8d8')
 R['moon_fur'] = tone_ramp('#8a92b8')
 R['maw_fur'] = tone_ramp('#7a5a44')
 R['thorn_fur'] = tone_ramp('#6a5a3a')
+R['bear_fur'] = ['#1c110b', '#38221a', '#5c3a28', '#85563a', '#b07a50', '#d9a678']   # honey-brown pelt (same as ui.R['bear'])
+R['oakb'] = ['#1a0f08', '#33200f', '#523417', '#734b22', '#966a32', '#bf9552']
 R['vial'] = ['#1a2a38', '#2e4a5e', '#4e7288', '#86a8bc', '#c4dcea', '#ffffff']
 
 ROLES = {
@@ -1302,6 +1422,7 @@ ROLES = {
     'gunwarden':  dict(P='L_gunwarden', M='brass', S='leather', F='leather', X='A_gunwarden'),
     'arcanum':    dict(P='L_arcanum', M='gold', S='parch', F='parch', X='A_arcanum'),
     'nightblade': dict(P='L_nightblade', M='silver', S='night', F='night', X='A_nightblade'),
+    'bjorn':      dict(P='L_bjorn', M='brass', S='oakb', F='bear_fur', X='A_bjorn'),
 }
 
 
@@ -1665,6 +1786,89 @@ def _(g, k):
     grid_icon(WOLF_SKULL, {'X': ('P', 5)})(g, k)
     for x, y in ((4, 8), (11, 7)):
         _set(g, x, y, k['P'], 3, 'eye2')
+
+
+# ---- Bjornheim Hold: the werewolf talents that show a wolf are drawn as bears for this line (roles as above)
+LINE_SIGIL = {}
+
+
+def line_sigil(key, *idx):
+    def reg(f):
+        for i in idx:
+            LINE_SIGIL[(key, i)] = f
+        return f
+    return reg
+
+
+BEAR_HEAD = mirror("""
+........
+.FFF....
+FFfFFFFF
+FFFFFFFF
+FFFFFFFF
+FFFXFFFF
+FFFFFFFF
+.FFFFWWW
+.FFFWWWW
+..FFWWDD
+..FFWWDD
+...FFWWW
+....FFFF
+........
+........
+........""")
+
+
+@line_sigil('bjorn', 0)
+def _(g, k):
+    # a bear's head in profile, nose up, scent rolling off it
+    grid_icon("""
+................
+.....FF.........
+....FFFF........
+...FFFFFFFF.....
+..FFFFFFFFFF....
+..FFFFXFFFFWWW..
+..FFFFFFFFWWWWD.
+..FFFFFFFFFWWWD.
+...FFFFFFFFWWW..
+....FFFFFFFFF...
+.....FFFFFFF....
+................
+................
+................
+................
+................""", {'X': ('P', 5)})(g, k)
+    hi(g, [(4, 4), (5, 3)], k['F'])
+    for y, ph in ((2, 0), (5, 1), (8, 2)):
+        for i in range(3):
+            yy = y + (1 if (i + ph) % 4 in (1, 2) else 0)
+            _set(g, 13 + i - (1 if y == 8 else 0), yy, k['P'], 4 - (i > 1), 'wisp%d' % y)
+
+
+@line_sigil('bjorn', 3)
+def _(g, k):
+    # the jarl: a bear with a bronze circlet and a woad stone
+    grid_icon(BEAR_HEAD, {'X': ('P', 5)})(g, k)
+    for x in range(3, 13):
+        _set(g, x, 4, k['M'], None, 'crown')
+    hi(g, [(3, 4), (4, 4)], k['M'])
+    _set(g, 7, 4, k['P'], 5, 'gem')
+    _set(g, 8, 4, k['P'], 5, 'gem')
+    _set(g, 7, 3, k['M'], 5, 'crown')
+    _set(g, 8, 3, k['M'], 5, 'crown')
+
+
+@line_sigil('bjorn', 7)
+def _(g, k):
+    # a bear whose eyes burn with woad rune light
+    grid_icon(BEAR_HEAD, {'X': ('P', 5)})(g, k)
+    for x, y in ((3, 5), (12, 5)):
+        _set(g, x, y, k['P'], 4, 'eye2')
+    for y in (1, 2):
+        _set(g, 7, y, k['P'], 5, 'rune')
+        _set(g, 8, y, k['P'], 3, 'rune')
+    _set(g, 6, 2, k['P'], 4, 'rune'); _set(g, 9, 2, k['P'], 3, 'rune')
 
 
 # ---- hunter talents
@@ -2286,7 +2490,7 @@ def sigil_name(pact, i):
 
 def sigil_icon(key, i):
     pact = PACT_OF[key]
-    f = SIGIL.get((pact, i)) or SIGIL.get((0, i))
+    f = LINE_SIGIL.get((key, i)) or SIGIL.get((pact, i)) or SIGIL.get((0, i))
     if f is None:
         return Image.new('RGBA', (16, 16))
     g = Glyph(16, 16)
@@ -2455,7 +2659,7 @@ def seal_sheet(pact, size, accent=None):
 
 
 def seal_lines(size):
-    sheet = Image.new('RGBA', (size * 3, size * 12))
+    sheet = Image.new('RGBA', (size * 3, size * len(KEYS)))
     for i, key in enumerate(KEYS):
         sheet.alpha_composite(seal_sheet(PACT_OF[key], size, 'L_' + key), (0, i * size))
     return sheet
@@ -2463,7 +2667,7 @@ def seal_lines(size):
 
 def review_seals(folder):
     """Seals at 1x with icons inside, at the sizes WebScreen draws them, and at 6x."""
-    out = Image.new('RGBA', (12 * 112 + 8, 3 * 44 + 10), (12, 8, 18, 255))
+    out = Image.new('RGBA', (len(KEYS) * 112 + 8, 3 * 44 + 10), (12, 8, 18, 255))
     for i, key in enumerate(KEYS):
         p = PACT_OF[key]
         sh, tl = seal_sheet(p, 34, 'L_' + key), seal_sheet(p, 20, 'L_' + key)
@@ -2590,7 +2794,7 @@ def gallery(path):
         font.draw(m, 6, 9, LINES[key]['name'], LINES[key]['dominant'])
         panels.append(m)
     pw, ph = panels[0].size
-    top = Image.new('RGBA', (4 * (pw + 4) + 4, 3 * (ph + 4) + 4), (8, 5, 16, 255))
+    top = Image.new('RGBA', (4 * (pw + 4) + 4, ((len(KEYS) + 3) // 4) * (ph + 4) + 4), (8, 5, 16, 255))
     for i, m in enumerate(panels):
         top.alpha_composite(m, (4 + (i % 4) * (pw + 4), 4 + (i // 4) * (ph + 4)))
     S = 4
@@ -2609,7 +2813,7 @@ def gallery(path):
         rows.append(row)
     seals = Image.open(GUI / 'web/seal_lines.png').convert('RGBA')
     tal = Image.open(GUI / 'web/talent_lines.png').convert('RGBA')
-    srow = Image.new('RGBA', (12 * 112 + 8, 3 * 44 + 22), (14, 10, 20, 255))
+    srow = Image.new('RGBA', (len(KEYS) * 112 + 8, 3 * 44 + 22), (14, 10, 20, 255))
     font.draw(srow, 4, 3, 'Seal frames: locked / open / taken, per bloodline (seal_lines 34px, talent_lines 20px)', '#e3ad66')
     for i, key in enumerate(KEYS):
         icons = sigils_sheet(key)
@@ -2683,15 +2887,15 @@ def main():
     for p in (1, 2, 3):
         seals[f'web/seal_{p}'] = (seal_sheet(p, 34), (102, 34))
         seals[f'web/talent_{p}'] = (seal_sheet(p, 20), (60, 20))
-    seals['web/seal_lines'] = (seal_lines(34), (102, 408))
-    seals['web/talent_lines'] = (seal_lines(20), (60, 240))
+    seals['web/seal_lines'] = (seal_lines(34), (102, 34 * len(KEYS)))
+    seals['web/talent_lines'] = (seal_lines(20), (60, 20 * len(KEYS)))
     for name, (im, size) in seals.items():
         assert im.size == size, (name, im.size)
         im.save(GUI / (name + '.png'))
     if review:
         review_seals(review)
     gallery(ROOT / 'docs/gallery/ui-lines-0.3.png')
-    sheet = Image.new('RGB', (640 * 3 + 8, 400 * 4 + 12))
+    sheet = Image.new('RGB', (640 * 3 + 8, 400 * ((len(SCENES) + 2) // 3) + 12))
     for i, key in enumerate(SCENES):
         sheet.paste(Image.open(GUI / 'web' / f'backdrop_{key}.png'), ((i % 3) * 644, (i // 3) * 404))
     if review:

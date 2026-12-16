@@ -31,26 +31,34 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Codex on the altar. The offerings on the altar must match one rite exactly.
  */
 final class Rites {
-  record Rite(String id, String name, int candles, String info, String... offerings) {}
+  record Rite(String id, String name, int candles, String info, String... offerings) {
+    net.minecraft.network.chat.MutableComponent title() {
+      return T.tr(name);
+    }
+
+    net.minecraft.network.chat.MutableComponent desc() {
+      return T.tr(info);
+    }
+  }
 
   static final List<Rite> ALL =
       List.of(
-          new Rite("renewal", "Rite of Purity", 2, "Lowers Exposure by 50.", "minecraft:emerald", "minecraft:emerald", "noctis:bloodrose_petal"),
-          new Rite("recall", "Rite of Recall", 2, "Returns you to your bed or coffin.", "minecraft:ender_pearl", "noctis:ichor"),
-          new Rite("inscription", "Rite of Inscription", 2, "Carves a random rune.", "noctis:blank_rune", "minecraft:lapis_lazuli", "noctis:ichor"),
-          new Rite("vigor", "Rite of Vigor", 4, "Grants 4 bonus hearts for 10 minutes.", "minecraft:golden_apple", "noctis:ichor"),
-          new Rite("shroud", "Rite of the Shroud", 4, "Sunlight cannot burn you for 5 minutes.", "noctis:sunstone", "minecraft:obsidian", "noctis:ichor"),
-          new Rite("binding", "Rite of Binding", 4, "Vampire only. Binds the nearest villager as a Thrall.", "minecraft:lead", "minecraft:emerald", "noctis:blood_vial"),
-          new Rite("red_moon", "Rite of the Red Moon", 6, "Overworld, at night. Raises the Blood Moon.", "noctis:bloodstone", "noctis:ichor", "minecraft:bone"),
-          new Rite("trial_gorged", "Trial of Hunger", 4, "Calls the Gorged One, a vampire lost to thirst.", "noctis:blood_vial", "noctis:vampire_fang", "noctis:grave_dust"),
-          new Rite("trial_fenrath", "Trial of the Wild", 4, "Calls Fenrath the Feral, a wolf with no pack.", "minecraft:bone", "noctis:beast_pelt", "noctis:beast_pelt"),
-          new Rite("trial_kael", "Trial of Zeal", 4, "Calls Witchfinder Kael, a hunter who burns the innocent.", "minecraft:iron_sword", "noctis:zealot_sigil", "minecraft:paper"),
-          new Rite("elder_1", "Challenge of Vesper", 6, "20 renown. Calls Countess Maren.", "noctis:bloodstone", "noctis:bloodstone", "minecraft:wither_rose", "noctis:ichor"),
-          new Rite("elder_2", "Challenge of Frostfang", 6, "20 renown. Calls Hrodulf the Alpha.", "noctis:moonsteel", "noctis:moonsteel", "minecraft:wither_rose", "noctis:ichor"),
-          new Rite("elder_3", "Challenge of the Dawn", 6, "20 renown. Calls Grandmaster Aldric.", "noctis:sunstone", "noctis:sunstone", "minecraft:wither_rose", "noctis:ichor"),
-          new Rite("cinders", "Rite of Cinders", 4, "In the Nether. Calls Vharn, the Cinder Tyrant.", "minecraft:blaze_rod", "minecraft:blaze_rod", "minecraft:magma_cream", "noctis:ichor"),
-          new Rite("void", "Rite of the Void", 4, "In the End. Calls Nyx, Shepherd of the Void.", "minecraft:ender_eye", "minecraft:chorus_fruit", "minecraft:chorus_fruit", "noctis:ichor"),
-          new Rite("ascension", "Rite of Ascension", 8, "Gehena, 50 renown. Wakes the Hollow Seraph.", "noctis:eclipse_shard", "noctis:eclipse_shard", "noctis:gehenite_ingot", "noctis:ichor"));
+          new Rite("renewal", T.n("Rite of Purity"), 2, T.n("Lowers Exposure by 50."), "minecraft:emerald", "minecraft:emerald", "noctis:bloodrose_petal"),
+          new Rite("recall", T.n("Rite of Recall"), 2, T.n("Returns you to your bed or coffin."), "minecraft:ender_pearl", "noctis:ichor"),
+          new Rite("inscription", T.n("Rite of Inscription"), 2, T.n("Carves a random rune."), "noctis:blank_rune", "minecraft:lapis_lazuli", "noctis:ichor"),
+          new Rite("vigor", T.n("Rite of Vigor"), 4, T.n("Grants 4 bonus hearts for 10 minutes."), "minecraft:golden_apple", "noctis:ichor"),
+          new Rite("shroud", T.n("Rite of the Shroud"), 4, T.n("Sunlight cannot burn you for 5 minutes."), "noctis:sunstone", "minecraft:obsidian", "noctis:ichor"),
+          new Rite("binding", T.n("Rite of Binding"), 4, T.n("Vampire only. Binds the nearest villager as a Thrall."), "minecraft:lead", "minecraft:emerald", "noctis:blood_vial"),
+          new Rite("red_moon", T.n("Rite of the Red Moon"), 6, T.n("Overworld, at night. Raises the Blood Moon."), "noctis:bloodstone", "noctis:ichor", "minecraft:bone"),
+          new Rite("trial_gorged", T.n("Trial of Hunger"), 4, T.n("Calls the Gorged One, a vampire lost to thirst."), "noctis:blood_vial", "noctis:vampire_fang", "noctis:grave_dust"),
+          new Rite("trial_fenrath", T.n("Trial of the Wild"), 4, T.n("Calls Fenrath the Feral, a wolf with no pack."), "minecraft:bone", "noctis:beast_pelt", "noctis:beast_pelt"),
+          new Rite("trial_kael", T.n("Trial of Zeal"), 4, T.n("Calls Witchfinder Kael, a hunter who burns the innocent."), "minecraft:iron_sword", "noctis:zealot_sigil", "minecraft:paper"),
+          new Rite("elder_1", T.n("Challenge of Vesper"), 6, T.n("Blood Level 18. Calls Countess Maren."), "noctis:bloodstone", "noctis:bloodstone", "minecraft:wither_rose", "noctis:ichor"),
+          new Rite("elder_2", T.n("Challenge of Frostfang"), 6, T.n("Blood Level 18. Calls Hrodulf the Alpha."), "noctis:moonsteel", "noctis:moonsteel", "minecraft:wither_rose", "noctis:ichor"),
+          new Rite("elder_3", T.n("Challenge of the Dawn"), 6, T.n("Blood Level 18. Calls Grandmaster Aldric."), "noctis:sunstone", "noctis:sunstone", "minecraft:wither_rose", "noctis:ichor"),
+          new Rite("cinders", T.n("Rite of Cinders"), 4, T.n("In the Nether. Calls Vharn, the Cinder Tyrant."), "minecraft:blaze_rod", "minecraft:blaze_rod", "minecraft:magma_cream", "noctis:ichor"),
+          new Rite("void", T.n("Rite of the Void"), 4, T.n("In the End. Calls Nyx, Shepherd of the Void."), "minecraft:ender_eye", "minecraft:chorus_fruit", "minecraft:chorus_fruit", "noctis:ichor"),
+          new Rite("ascension", T.n("Rite of Ascension"), 8, T.n("Gehena, Blood Level 90. Wakes the Hollow Seraph."), "noctis:eclipse_shard", "noctis:eclipse_shard", "noctis:gehenite_ingot", "noctis:ichor"));
 
   static void init() {
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Rites::use);
@@ -87,7 +95,7 @@ final class Rites {
     e.setCancellationResult(InteractionResult.SUCCESS);
     if (!(e.getEntity() instanceof ServerPlayer p) || !(l instanceof ServerLevel level)) return;
     if (get(p, "path") == 0) {
-      say(p, "§7Bind a pact before you call on the altar.");
+      say(p, T.tr("§7Bind a pact before you call on the altar."));
       return;
     }
     var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(.6, 1.2, .6));
@@ -95,7 +103,7 @@ final class Rites {
     for (var d : drops) for (int i = 0; i < d.getItem().getCount(); i++) offered.add(id(d.getItem()));
     Collections.sort(offered);
     if (offered.isEmpty()) {
-      say(p, "§7Drop the offerings on the altar, light candles within 3 blocks, then use the book.");
+      say(p, T.tr("§7Drop the offerings on the altar, light candles within 3 blocks, then use the book."));
       return;
     }
     Rite rite = null;
@@ -105,12 +113,12 @@ final class Rites {
       if (need.equals(offered)) rite = r;
     }
     if (rite == null) {
-      say(p, "§7The altar does not recognise this offering.");
+      say(p, T.tr("§7The altar does not recognise this offering."));
       return;
     }
     int lit = candles(level, pos);
     if (lit < rite.candles) {
-      say(p, "§7" + rite.name + " needs " + rite.candles + " lit candles. " + lit + " burn here.");
+      say(p, T.tr("§7%s needs %s lit candles. %s burn here.", rite.title(), rite.candles, lit));
       return;
     }
     if (!perform(p, level, pos, rite)) return;
@@ -123,7 +131,7 @@ final class Rites {
           pos.getX() + .5 + Math.cos(a) * 3, pos.getY() + .2, pos.getZ() + .5 + Math.sin(a) * 3, 1, 0, .2, 0, 0);
     }
     level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.getX() + .5, pos.getY() + 1.2, pos.getZ() + .5, 40, .3, .8, .3, .03);
-    say(p, "§d✦ " + rite.name);
+    say(p, T.tr("§d✦ %s", rite.title()));
     Deeds.award(p, "rite");
   }
 
@@ -133,7 +141,7 @@ final class Rites {
       case "recall" -> {
         var spawn = p.getRespawnConfig();
         if (spawn == null) {
-          say(p, "§7You have no bed or coffin to return to.");
+          say(p, T.tr("§7You have no bed or coffin to return to."));
           return false;
         }
         var data = spawn.respawnData();
@@ -150,32 +158,36 @@ final class Rites {
       case "shroud" -> data(p).putLong("shroud", now(p) + 6000);
       case "binding" -> {
         if (get(p, "path") != 1) {
-          say(p, "§7Only a vampire can bind a mortal.");
+          say(p, T.tr("§7Only a vampire can bind a mortal."));
           return false;
         }
         Villager best = null;
         for (var v : l.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(6), v -> !Veil.isThrall(v)))
           if (best == null || v.distanceToSqr(pos.getCenter()) < best.distanceToSqr(pos.getCenter())) best = v;
         if (best == null) {
-          say(p, "§7No unbound villager stands within 6 blocks of the altar.");
+          say(p, T.tr("§7No unbound villager stands within 6 blocks of the altar."));
           return false;
         }
         Veil.bind(p, best);
       }
       case "red_moon" -> {
         if (l.dimension() != Level.OVERWORLD || l.isBrightOutside()) {
-          say(p, "§7The moon answers only in the Overworld at night.");
+          say(p, T.tr("§7The moon answers only in the Overworld at night."));
           return false;
         }
         Veil.riseMoon(l);
       }
       case "trial_gorged", "trial_fenrath", "trial_kael" -> {
+        if (Noctis.rank(p) < Noctis.TRIALS) {
+          say(p, T.tr("§7The Trials ignore anyone below Blood Level %s.", Noctis.TRIALS));
+          return false;
+        }
         if (!Dread.summon(p, pos, rite.id.equals("trial_gorged") ? 4 : rite.id.equals("trial_fenrath") ? 5 : 6))
           return false;
       }
       case "elder_1", "elder_2", "elder_3" -> {
-        if (get(p, "xp") < 20) {
-          say(p, "§7An elder ignores anyone below 20 renown.");
+        if (Noctis.rank(p) < Noctis.ELDERS) {
+          say(p, T.tr("§7An elder ignores anyone below Blood Level %s.", Noctis.ELDERS));
           return false;
         }
         if (!Dread.summon(p, pos, rite.id.charAt(6) - '0')) return false;
@@ -183,14 +195,19 @@ final class Rites {
       case "cinders", "void" -> {
         var need = rite.id.equals("cinders") ? Level.NETHER : Level.END;
         if (l.dimension() != need) {
-          say(p, "§7This rite only answers in " + (rite.id.equals("cinders") ? "the Nether." : "the End."));
+          say(p, rite.id.equals("cinders") ? T.tr("§7This rite only answers in the Nether.") : T.tr("§7This rite only answers in the End."));
+          return false;
+        }
+        int need2 = rite.id.equals("cinders") ? Noctis.VHARN : Noctis.NYX;
+        if (Noctis.rank(p) < need2) {
+          say(p, T.tr("§7This rite ignores anyone below Blood Level %s.", need2));
           return false;
         }
         if (!Dread.summon(p, pos, rite.id.equals("cinders") ? 7 : 8)) return false;
       }
       case "ascension" -> {
-        if (l.dimension() != Gehena.KEY || get(p, "xp") < 50) {
-          say(p, "§7The Seraph sleeps in Gehena and wakes only for 50 renown.");
+        if (l.dimension() != Gehena.KEY || Noctis.rank(p) < Noctis.SERAPH) {
+          say(p, T.tr("§7The Seraph sleeps in Gehena and wakes only for Blood Level %s.", Noctis.SERAPH));
           return false;
         }
         if (!Dread.summon(p, pos)) return false;

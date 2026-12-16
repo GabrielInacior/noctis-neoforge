@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:strigoi_coffin"
+  ],
+  "result": {
+    "id": "noctis:strigoi_standing_coffin",
+    "count": 1
+  }
+}

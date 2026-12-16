@@ -1,6 +1,34 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "noctis:item/rune_ward"
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "cracked",
+        "model": {
+          "type": "minecraft:model",
+          "model": "noctis:item/rune_ward_cracked"
+        }
+      },
+      {
+        "when": "flawless",
+        "model": {
+          "type": "minecraft:model",
+          "model": "noctis:item/rune_ward_flawless"
+        }
+      },
+      {
+        "when": "radiant",
+        "model": {
+          "type": "minecraft:model",
+          "model": "noctis:item/rune_ward_radiant"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "noctis:item/rune_ward"
+    }
   }
 }

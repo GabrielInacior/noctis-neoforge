@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 16
+  },
+  "gives": {
+    "id": "noctis:alchemist_satchel"
+  },
+  "max_uses": 1,
+  "xp": 1,
+  "reputation_discount": 0.05
+}

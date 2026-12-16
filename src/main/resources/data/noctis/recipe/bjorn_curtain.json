@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:bjorn_inlay",
+    "minecraft:red_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:bjorn_curtain",
+    "count": 4
+  }
+}

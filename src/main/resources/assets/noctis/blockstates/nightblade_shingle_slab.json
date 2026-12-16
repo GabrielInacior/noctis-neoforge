@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "noctis:block/nightblade_shingle_slab"
+    },
+    "type=double": {
+      "model": "noctis:block/nightblade_shingle"
+    },
+    "type=top": {
+      "model": "noctis:block/nightblade_shingle_slab_top"
+    }
+  }
+}

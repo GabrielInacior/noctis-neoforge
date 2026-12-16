@@ -46,26 +46,27 @@ final class Veil {
     return get(p, "veil");
   }
 
-  static void expose(ServerPlayer p, int n, String why) {
+  static void expose(ServerPlayer p, int n, net.minecraft.network.chat.Component why) {
     if (!p.isCreative()) raise(p, n, why);
   }
 
   /** Raises Exposure regardless of game mode. Vampires and werewolves only. */
-  static void raise(ServerPlayer p, int n, String why) {
+  static void raise(ServerPlayer p, int n, net.minecraft.network.chat.Component why) {
     int path = get(p, "path");
     if (path != 1 && path != 2) return;
+    n = Accessories.exposure(p, Enchants.veil(p, n));
     int before = exposure(p), after = Math.min(100, before + n);
     put(p, "veil", after);
-    say(p, "§cThe Veil thins • " + why + "  §7Exposure " + after);
+    say(p, T.tr("§cThe Veil thins • %s  §7Exposure %s", why, after));
     for (int mark : new int[] {30, 60, 90})
       if (before < mark && after >= mark)
         say(
             p,
             mark == 30
-                ? "§6Villagers grow wary of you."
+                ? T.tr("§6Villagers grow wary of you.")
                 : mark == 60
-                    ? "§6The Dawn Order has your scent. Expect hunters after dark."
-                    : "§4An Inquisitor rides for you.");
+                    ? T.tr("§6The Dawn Order has your scent. Expect hunters after dark.")
+                    : T.tr("§4An Inquisitor rides for you."));
     if (after >= 60) Deeds.award(p, "exposed");
   }
 
@@ -104,19 +105,19 @@ final class Veil {
     int seen = witnesses(p, victim);
     if (seen > 0) {
       buff(p, MobEffects.GLOWING, 300, 0);
-      expose(p, 10 + 5 * Math.min(3, seen), "You were seen feeding.");
-    } else if (victim.isSleeping()) say(p, "§7Unseen. The sleeper will remember only a dream.");
-    else expose(p, 4, "Your victim will talk.");
+      expose(p, 10 + 5 * Math.min(3, seen), T.tr("You were seen feeding."));
+    } else if (victim.isSleeping()) say(p, T.tr("§7Unseen. The sleeper will remember only a dream."));
+    else expose(p, 4, T.tr("Your victim will talk."));
     return 0;
   }
 
   static void transformed(ServerPlayer p) {
-    if (witnesses(p, null) > 0) expose(p, 12, "Mortals saw you change.");
+    if (witnesses(p, null) > 0) expose(p, 12, T.tr("Mortals saw you change."));
   }
 
   static void bind(ServerPlayer p, Villager v) {
     v.getPersistentData().putString("noctisThrall", p.getStringUUID());
-    v.setCustomName(Component.literal("§cThrall of " + p.getGameProfile().name()));
+    v.setCustomName(Component.literal("§cThrall of " + p.getGameProfile().name())); // name-matched by Arts.creature: stays English
     v.setPersistenceRequired();
     v.getGossips().add(p.getUUID(), GossipType.MAJOR_POSITIVE, 20);
     p.level().sendParticles(ParticleTypes.HEART, v.getX(), v.getEyeY() + .5, v.getZ(), 8, .3, .3, .3, 0);
@@ -150,7 +151,7 @@ final class Veil {
   static void riseMoon(ServerLevel l) {
     moon = l.getGameTime() + 12000;
     for (var p : l.players()) {
-      say(p, "§4The Blood Moon rises. Eclipsed horrors walk until dawn.");
+      say(p, T.tr("§4The Blood Moon rises. Eclipsed horrors walk until dawn."));
       l.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.AMBIENT, .5f, .6f);
     }
   }
@@ -163,7 +164,7 @@ final class Veil {
     var dead = e.getEntity();
     if (!(dead.level() instanceof ServerLevel l)) return;
     if (e.getSource().getEntity() instanceof ServerPlayer p) {
-      if (dead instanceof Villager && !isThrall(dead)) expose(p, 25, "A mortal lies dead.");
+      if (dead instanceof Villager && !isThrall(dead)) expose(p, 25, T.tr("A mortal lies dead."));
       if (eclipsed(dead) && get(p, "path") != 0) {
         put(p, "xp", get(p, "xp") + 1);
         if (l.getRandom().nextInt(5) < 2) dead.spawnAtLocation(l, Foundry.item("eclipse_shard"));
@@ -173,7 +174,7 @@ final class Veil {
         calm(p, 40);
         dead.spawnAtLocation(l, Foundry.item("silver_brand"));
         dead.spawnAtLocation(l, Foundry.item("blank_rune"));
-        say(p, "§6The Inquisitor falls. The trail goes cold.  §7Exposure " + exposure(p));
+        say(p, T.tr("§6The Inquisitor falls. The trail goes cold.  §7Exposure %s", exposure(p)));
       }
     }
   }
@@ -211,7 +212,7 @@ final class Veil {
         var m = type.spawn(l, pos, EntitySpawnReason.EVENT);
         if (m != null) {
           m.getPersistentData().putInt("noctisEclipsed", 1);
-          m.setCustomName(Component.literal("§4Eclipsed " + m.getType().getDescription().getString()));
+          m.setCustomName(T.tr("§4Eclipsed %s", m.getType().getDescription()));
           m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(m.getMaxHealth() * 2);
           m.setHealth(m.getMaxHealth());
           buff(m, MobEffects.SPEED, 12000, 0);
@@ -242,7 +243,7 @@ final class Veil {
         boss.setTarget(p);
       }
     }
-    say(p, veil >= 90 ? "§4The Inquisitor has found you." : "§6A Dawn Order hunting party closes in.");
+    say(p, veil >= 90 ? T.tr("§4The Inquisitor has found you.") : T.tr("§6A Dawn Order hunting party closes in."));
     l.playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 8, 1.2f);
   }
 }

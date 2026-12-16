@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:draugr_ridge_cap",
+    "noctis:draugr_shingle_slab"
+  ],
+  "result": {
+    "id": "noctis:draugr_ridge_half",
+    "count": 2
+  }
+}

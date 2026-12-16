@@ -1,0 +1,72 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "pane": "noctis:block/bjorn_stained_glass",
+    "edge": "noctis:block/bjorn_stained_glass_pane_top",
+    "particle": "noctis:block/bjorn_stained_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        0
+      ],
+      "to": [
+        9,
+        16,
+        7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            0,
+            9,
+            7
+          ],
+          "texture": "#edge"
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            9,
+            7
+          ],
+          "texture": "#edge"
+        },
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#edge",
+          "cullface": "north"
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            9,
+            16
+          ],
+          "texture": "#pane"
+        },
+        "east": {
+          "uv": [
+            9,
+            0,
+            16,
+            16
+          ],
+          "texture": "#pane"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

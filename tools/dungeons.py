@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
 DN = RES / 'data/noctis'
 W = DN / 'worldgen'
-SCR = Path(os.environ.get('NOCTIS_DUNGEON_SCRATCH', r'C:\Users\gabri\AppData\Local\Temp\claude\s\774487690546\scratchpad\dungeons'))
+SCR = Path(os.environ.get('NOCTIS_DUNGEON_SCRATCH', ROOT / 'build/dungeon-previews'))
 GAL = ROOT / 'docs/gallery'
 ITEMS = {p.stem for p in (RES / 'assets/noctis/items').glob('*.json')}
 TILE = 48
@@ -68,6 +68,14 @@ class DT(T):
         s.stats = dict(chests=0, spawners=0, traps=0)
         s.loot_tiers = set()
 
+    def connect(s):
+        """Connections for panes, bars, fences and walls; full blocks whose id ends in _wall are left alone."""
+        hide = {p: k for p, k in s.b.items() if k.startswith('noctis:ossuary_wall')}
+        for p in hide:
+            s.b[p] = 'noctis:ossuary_bricks'
+        super().connect()
+        s.b.update(hide)
+
     def loot(s, x, y, z, tier=1, facing='north', barrel=False):
         table = f'dungeons/{s.id}_{("common", "rich", "vault")[tier - 1]}'
         s.loot_tiers.add(tier)
@@ -98,7 +106,7 @@ class DT(T):
     def dispenser(s, x, y, z, facing, item='arrow', count=24):
         s.put(x, y, z, st('dispenser', facing=facing))
         s.tiles[(x, y, z)] = Compound(id=String('minecraft:dispenser'), Items=List[Compound](
-            [Compound(Slot=Byte(i), id=String('minecraft:' + item), count=Int(count if item == 'arrow' else 8)) for i in range(3)]))
+            [Compound(Slot=Byte(i), id=String('minecraft:' + item), count=Int(1 if 'bucket' in item else count if item == 'arrow' else 8)) for i in range(3)]))
 
     def arrow_trap(s, x, y, z, wall_dir, item='arrow', plate='stone_pressure_plate'):
         """Pressure plate on floor cell (x, y, z) beside a wall; the dispenser in the wall fires across it."""
@@ -346,8 +354,9 @@ def floor_ok(t, x, y, z):
 
 
 class Room:
-    def __init__(s, x1, y1, z1, x2, y2, z2, kind='hall'):
+    def __init__(s, x1, y1, z1, x2, y2, z2, kind='hall', trial=None):
         s.x1, s.y1, s.z1, s.x2, s.y2, s.z2, s.kind = x1, y1, z1, x2, y2, z2, kind
+        s.trial = trial
         s.doors = []
 
     @property
@@ -914,6 +923,7 @@ def boss_arena(t, cx, y, cz, r, h, th, kind, exit_dir='north', shape='round', fl
         t.put(cx + dx, y + 4, cz + dz, th['fire'])
     t.put(cx, y + 4, cz, C('ritual_circle') + '|facing=north')
     t.lair(cx, y + 4, cz, kind)
+    t.main_lair = (kind, cx, y + 4, cz)
     # chandeliers over the floor ring
     top = y + h + int(r * .45) - 1
     for i in range(6 if not sky else 0):
@@ -1125,10 +1135,34 @@ def dungeon(t, th, rooms, links=(), descents=(), deco=True):
 
 def finish(t, R, th):
     for r in R.values():
-        if r.kind != 'flooded':
-            dress_room(t, r, th)
-        if r.kind in DECO:
-            DECO[r.kind](t, r, th)
+        furnish_room(t, r, th)
+
+
+def furnish_room(t, r, th):
+    """Resolve the room's kind for this variant and furnish it with the room's own random stream, so
+    rooms that cross a piece boundary come out identical in every variant."""
+    saved = t.r
+    t.r = room_rng(r)
+    r.kind = room_kind(r)
+    if '#' in r.kind:
+        r.kind, tr = r.kind.split('#')
+        r.trial = int(tr)
+    if not hasattr(t, 'rooms'):
+        t.rooms = []
+    t.rooms.append(r)
+    r.owner = t
+    if r.kind != 'flooded':
+        dress_room(t, r, th)
+        floor_pattern(t, r, th)
+        wainscot(t, r, th)
+    if r.kind in DECO:
+        DECO[r.kind](t, r, th)
+    if r.kind not in ('flooded',):
+        weather(t, r, th)
+        light_room(t, r, th)
+    if not wall_mural(t, r, th):
+        rose_light(t, r, th)
+    t.r = saved
 
 
 def gate(t, cx, cz, y, r, d, th, w=3, h=5):
@@ -1312,21 +1346,21 @@ def sunken_catacombs():
     t = DT('sunken_catacombs', 138, 92, 138, G, 4401, th)
     L1, L2, L3 = 48, 32, 16
     rooms = {
-        'entry': (50, L1, 58, 86, L1 + 10, 86, 'hall'),
-        'crypt_w': (12, L1, 60, 38, L1 + 8, 84, 'crypt'),
-        'library': (98, L1, 60, 124, L1 + 9, 84, 'library'),
-        'ossuary': (52, L1, 98, 84, L1 + 9, 124, 'ossuary'),
+        'entry': (50, L1, 58, 86, L1 + 10, 86, 'hall|ritual|collapsed'),
+        'crypt_w': (12, L1, 60, 38, L1 + 8, 84, 'crypt|ossuary|library'),
+        'library': (98, L1, 60, 124, L1 + 9, 84, 'library|lab|ritual'),
+        'ossuary': (52, L1, 98, 84, L1 + 9, 124, 'ossuary|crypt|kitchen'),
         'gauntlet': (12, L1, 98, 40, L1 + 7, 112, 'trap'),
-        'prison': (12, L1, 12, 44, L1 + 8, 40, 'prison'),
-        'chapel': (90, L1, 12, 124, L1 + 9, 40, 'chapel'),
-        'h_land': (98, L2, 66, 124, L2 + 8, 88, 'hall'),
+        'prison': (12, L1, 12, 44, L1 + 8, 40, 'prison|torture|barracks'),
+        'chapel': (90, L1, 12, 124, L1 + 9, 40, 'chapel|ritual|library'),
+        'h_land': (98, L2, 66, 124, L2 + 8, 88, 'hall|collapsed|kitchen'),
         'h_flood': (98, L2, 100, 124, L2 + 8, 126, 'flooded'),
-        'h_crypt': (50, L2, 100, 86, L2 + 8, 126, 'crypt'),
-        'h_barracks': (12, L2, 100, 40, L2 + 7, 126, 'barracks'),
-        'h_torture': (12, L2, 52, 38, L2 + 8, 84, 'torture'),
-        'h_ossuary': (12, L2, 12, 40, L2 + 8, 38, 'ossuary'),
-        'd_prison': (58, L3, 8, 92, L3 + 8, 34, 'prison'),
-        'd_torture': (10, L3, 48, 34, L3 + 8, 74, 'torture'),
+        'h_crypt': (50, L2, 100, 86, L2 + 8, 126, 'crypt|treasury|puzzle'),
+        'h_barracks': (12, L2, 100, 40, L2 + 7, 126, 'barracks|kitchen|prison'),
+        'h_torture': (12, L2, 52, 38, L2 + 8, 84, 'torture|lab|ritual'),
+        'h_ossuary': (12, L2, 12, 40, L2 + 8, 38, 'ossuary|crypt|collapsed'),
+        'd_prison': (58, L3, 8, 92, L3 + 8, 34, 'guard#6'),
+        'd_torture': (10, L3, 48, 34, L3 + 8, 74, 'torture|puzzle|ritual'),
         'd_vault': (104, L3, 58, 126, L3 + 8, 82, 'vault'),
     }
     links = [('entry', 'crypt_w'), ('entry', 'library'), ('entry', 'ossuary'), ('crypt_w', 'gauntlet', 3), ('crypt_w', 'prison'),
@@ -1419,7 +1453,7 @@ def spire(t, cx, cz, y0, r, h, mat, tip=None, lucarnes=True, glow=None):
 def black_cathedral():
     """A colossal desecrated cathedral: twin west spires past 90 blocks, a buttressed nave with aisles,
     transept, crossing lantern and apse; a crypt beneath with Witchfinder Kael's arena."""
-    th = dict(TH['cathedral'], mobs=['feral_vampire', 'vampire_bat', 'grave_knight', 'wailing_spirit'])
+    th = TH['cathedral']
     G = 24
     t = DT('black_cathedral', 108, 128, 150, G, 9001, th)
     y = G + 1
@@ -1601,8 +1635,8 @@ def black_cathedral():
     # crypt: a stair from the north transept arm down to the crypt hall
     CY = G - 18
     th2 = TH['catacomb']
-    rooms = {'crypt_hall': (26, CY, 98, 60, CY + 9, 124, 'crypt'), 'ossuary': (66, CY, 100, 92, CY + 8, 124, 'ossuary'),
-             'vault': (36, CY, 40, 68, CY + 8, 58, 'vault'), 'reliquary': (70, CY, 36, 92, CY + 8, 60, 'library')}
+    rooms = {'crypt_hall': (26, CY, 98, 60, CY + 9, 124, 'crypt|ritual|ossuary'), 'ossuary': (66, CY, 100, 92, CY + 8, 124, 'ossuary|collapsed|lab'),
+             'vault': (36, CY, 40, 68, CY + 8, 58, 'vault'), 'reliquary': (70, CY, 36, 92, CY + 8, 60, 'library|treasury|ritual')}
     R = dungeon(t, th2, rooms, [('crypt_hall', 'ossuary', 2)], deco=False)
     stair_tunnel(t, 22, 93, 'south', G, CY, 22, th2, 3, 5)
     for yy in range(y, y + 4):
@@ -1739,9 +1773,7 @@ def building(t, x1, z1, x2, z2, y0, floors, fh, th, kinds, roof='gable', axis=No
 
 def furnish(t, rooms, th):
     for r in rooms:
-        dress_room(t, r, th)
-        if r.kind in DECO:
-            DECO[r.kind](t, r, th)
+        furnish_room(t, r, th)
 
 
 def entrance(t, x, y, z, face, th, w=3, h=5):
@@ -1774,7 +1806,7 @@ def witchfinder_spire():
     ground(t, 48, 48, 46, 46, G, mix=mix(('grass_block', 6), ('coarse_dirt', 3), ('gravel', 1), ('podzol', 1)), depth=7, round_=False, jag=5)
     cx, cz = 48, 48
     x1, z1, x2, z2 = 37, 37, 59, 59
-    kinds = ['barracks', 'library', 'lab', 'prison', 'torture', 'chapel', 'hall']
+    kinds = ['barracks|kitchen', 'library|lab', 'lab|ritual', 'prison|torture', 'torture|puzzle', 'chapel|ritual', 'guard#6']
     rooms = building(t, x1, z1, x2, z2, G, 7, 9, th, kinds, roof=None, glass=C('dawn_stained_glass_pane'))
     for k in range(1, 8):
         S.band(t, x1, z1, x2, z2, G + k * 9, C('dawn_bricks'))
@@ -1810,9 +1842,9 @@ def witchfinder_spire():
     for gx in (cx - 3, cx + 3):
         round_tower(t, gx, 90, G + 1, G + 11, 2.2, 'cobblestone', 'cobblestone_wall', 'spruce_planks', 5, 'lightning_rod')
     S.path(t, [(cx, 90), (cx, 60)], G, 1, [('gravel', 3), ('cobblestone', 2), ('coarse_dirt', 1)])
-    rows = building(t, 12, 66, 30, 84, G, 2, 6, th, ['barracks', 'forge'], roof='gable')
+    rows = building(t, 12, 66, 30, 84, G, 2, 6, th, ['barracks|kitchen', 'forge|lab'], roof='gable')
     entrance(t, 21, G + 1, 66, 'north', th, 3, 4)
-    rows2 = building(t, 66, 66, 84, 84, G, 2, 6, th, ['lab', 'library'], roof='gable')
+    rows2 = building(t, 66, 66, 84, 84, G, 2, 6, th, ['lab|library', 'library|ritual'], roof='gable')
     entrance(t, 75, G + 1, 66, 'north', th, 3, 4)
     furnish(t, rows + rows2, th)
     for gx in range(16, 32, 5):
@@ -1846,11 +1878,11 @@ def plague_asylum():
     ground(t, 60, 48, 58, 46, G, mix=mix(('grass_block', 6), ('coarse_dirt', 2), ('podzol', 2), ('gravel', 1)), depth=8, round_=False, jag=5)
     wm = [('bricks', 6), ('mud_bricks', 2), ('packed_mud', 1)]
     # wings: west and east (long along z), centre block along x
-    W1 = building(t, 10, 14, 34, 82, G, 3, 7, th, ['prison', 'prison', 'barracks', 'torture', 'lab', 'prison'], 'gable', 'z',
+    W1 = building(t, 10, 14, 34, 82, G, 3, 7, th, ['prison', 'prison|torture', 'barracks|kitchen', 'torture|lab', 'lab|ritual', 'prison|puzzle'], 'gable', 'z',
                   'iron_bars', True, wallmix=wm)
-    W2 = building(t, 86, 14, 110, 82, G, 3, 7, th, ['prison', 'lab', 'library', 'torture', 'prison', 'barracks'], 'gable', 'z',
+    W2 = building(t, 86, 14, 110, 82, G, 3, 7, th, ['prison|collapsed', 'lab', 'library|lab', 'torture', 'prison|kitchen', 'barracks|collapsed'], 'gable', 'z',
                   'iron_bars', True, wallmix=wm)
-    Cn = building(t, 34, 36, 86, 60, G, 3, 7, th, ['hall', 'chapel', 'library', 'barracks', 'lab', 'torture'], 'gable', 'x',
+    Cn = building(t, 34, 36, 86, 60, G, 3, 7, th, ['guard#6', 'chapel', 'library|ritual', 'barracks|kitchen', 'lab|treasury', 'torture|ritual'], 'gable', 'x',
                   'glass_pane', True, wallmix=wm)
     # open the wings into the centre block on every floor
     for fy in (G, G + 7, G + 14):
@@ -1894,7 +1926,7 @@ def plague_asylum():
                trim='polished_diorite', pillar='smooth_stone', runner='black_terracotta', runner_edge='polished_diorite',
                mobs=['plague_zombie', 'bloated_corpse', 'ghoul'])
     MY = G - 16
-    R = dungeon(t, th2, {'morgue': (40, MY, 12, 80, MY + 8, 30, 'crypt'), 'cold': (12, MY, 12, 34, MY + 8, 40, 'flooded'),
+    R = dungeon(t, th2, {'morgue': (40, MY, 12, 80, MY + 8, 30, 'crypt|lab'), 'cold': (12, MY, 12, 34, MY + 8, 40, 'flooded'),
                          'vault': (88, MY, 14, 110, MY + 8, 36, 'vault')}, [('morgue', 'cold')], deco=False)
     stair_tunnel(t, 60, 36, 'north', G, MY, 6, th2) if False else None
     stair_tunnel(t, 45, 50, 'north', G, MY, 20, th2)
@@ -2050,7 +2082,7 @@ def crimson_castle():
             x, z = round(ax + (bx - ax) * i / L), round(az + (bz - az) * i / L)
     # keep
     KX1, KZ1, KX2, KZ2 = 44, 32, 84, 66
-    rooms = building(t, KX1, KZ1, KX2, KZ2, G, 4, 9, th, ['hall', 'library', 'barracks', 'chapel', 'torture', 'library', 'barracks', 'vault'],
+    rooms = building(t, KX1, KZ1, KX2, KZ2, G, 4, 9, th, ['hall', 'library|lab', 'barracks|kitchen', 'chapel|ritual', 'torture|prison', 'library|treasury', 'barracks|collapsed', 'treasury|vault'],
                      'gable', 'x', C('vesper_stained_glass_pane'), True,
                      wallmix=[(C('gloom_bricks'), 5), ('polished_blackstone_bricks', 3), ('cracked_polished_blackstone_bricks', 2)])
     for tx, tz in ((KX1, KZ1), (KX2, KZ1), (KX1, KZ2), (KX2, KZ2)):
@@ -2066,9 +2098,9 @@ def crimson_castle():
     t.put(64, G + 1, KZ2 + 3, th['fire'])
     furnish(t, rooms[2:], th)
     # chapel and barracks in the bailey
-    ch = building(t, 28, 74, 50, 100, G, 1, 12, th, ['chapel'], 'gable', 'z', C('vesper_stained_glass_pane'))
+    ch = building(t, 28, 74, 50, 100, G, 1, 12, th, ['chapel|ritual'], 'gable', 'z', C('vesper_stained_glass_pane'))
     entrance(t, 39, G + 1, 74, 'north', th, 3, 6)
-    br = building(t, 80, 74, 100, 100, G, 2, 7, th, ['barracks', 'library'], 'gable', 'z')
+    br = building(t, 80, 74, 100, 100, G, 2, 7, th, ['barracks|kitchen', 'library|lab'], 'gable', 'z')
     entrance(t, 90, G + 1, 74, 'north', th, 3, 4)
     furnish(t, ch + br, th)
     # courtyard: fountain of blood, dead trees, braziers
@@ -2083,8 +2115,8 @@ def crimson_castle():
     # dungeon inside the crag
     th2 = dict(TH['catacomb'], mobs=['feral_vampire', 'vampire_bat', 'ghoul', 'minecraft:skeleton'])
     DY = G - 18
-    R = dungeon(t, th2, {'cells': (30, DY, 30, 62, DY + 8, 56, 'prison'), 'cistern': (70, DY, 30, 100, DY + 10, 56, 'flooded'),
-                         'crypt': (40, DY, 66, 90, DY + 8, 90, 'crypt'), 'vault': (96, DY, 66, 112, DY + 8, 90, 'vault')},
+    R = dungeon(t, th2, {'cells': (30, DY, 30, 62, DY + 8, 56, 'prison|torture'), 'cistern': (70, DY, 30, 100, DY + 10, 56, 'flooded'),
+                         'crypt': (40, DY, 66, 90, DY + 8, 90, 'crypt|ossuary|puzzle'), 'vault': (96, DY, 66, 112, DY + 8, 90, 'vault')},
                 [('cells', 'cistern'), ('cells', 'crypt', 3), ('crypt', 'vault')], deco=False)
     exit_shaft(t, 56, 99, DY, G, th2, 'north')
     tunnel(t, [(56, 95), (56, 90)], DY, th2)
@@ -2147,7 +2179,7 @@ def drowned_abbey():
     t.put(42, G + 1, 64, 'stone_brick_wall'); t.put(42, G + 2, 64, C('holy_water_font') + '|facing=south')
     for i in range(6):
         tree2(t, 30 + i * 4, G + 1, 56 + (i % 2) * 14, 6, 'mangrove_log', 'mangrove', 2.0, dead=i % 2 == 0)
-    rooms = building(t, 66, 44, 92, 84, G, 2, 7, th, ['chapel', 'barracks', 'library', 'barracks'], 'gable', 'z', C('grave_stained_glass_pane'), True,
+    rooms = building(t, 66, 44, 92, 84, G, 2, 7, th, ['chapel', 'barracks|kitchen', 'library|lab', 'barracks|ritual'], 'gable', 'z', C('grave_stained_glass_pane'), True,
                      wallmix=wm)
     entrance(t, 66, G + 1, 64, 'west', th, 3, 4)
     furnish(t, rooms, th)
@@ -2155,8 +2187,8 @@ def drowned_abbey():
     # crypt beneath the church, flooded
     th2 = dict(th, floor=mix(('mossy_stone_bricks', 2), ('mud_bricks', 1), ('stone_bricks', 2)))
     DY = G - 12
-    R = dungeon(t, th2, {'nave_crypt': (20, DY, 18, 72, DY + 8, 40, 'crypt'), 'cistern': (24, DY, 50, 56, DY + 8, 78, 'flooded'),
-                         'reliquary': (66, DY, 50, 96, DY + 8, 70, 'vault'), 'charnel': (66, DY, 76, 96, DY + 8, 98, 'ossuary')},
+    R = dungeon(t, th2, {'nave_crypt': (20, DY, 18, 72, DY + 8, 40, 'crypt|ossuary'), 'cistern': (24, DY, 50, 56, DY + 8, 78, 'flooded'),
+                         'reliquary': (66, DY, 50, 96, DY + 8, 70, 'vault'), 'charnel': (66, DY, 76, 96, DY + 8, 98, 'ossuary|collapsed|ritual')},
                 [('nave_crypt', 'cistern'), ('cistern', 'reliquary', 3), ('reliquary', 'charnel')], deco=False)
     stair_tunnel(t, 46, 34, 'south', G, DY, 0, th2) if False else None
     exit_shaft(t, 98, 30, DY, G, th2, 'west')
@@ -2219,11 +2251,11 @@ def gallows_fort():
                 t.put(x, yy, z, 'air')
         t.put(x, G + 8, 92, 'iron_bars'); t.put(x, G + 8, 89, 'iron_bars')
     # buildings round the yard
-    a = building(t, 26, 26, 50, 42, G, 2, 7, th, ['barracks', 'forge', 'barracks', 'library'], 'gable', 'x', None, True)
+    a = building(t, 26, 26, 50, 42, G, 2, 7, th, ['barracks', 'forge|kitchen', 'barracks|treasury', 'library|lab'], 'gable', 'x', None, True)
     entrance(t, 38, G + 1, 42, 'south', th, 3, 4)
-    b = building(t, 62, 26, 86, 42, G, 2, 7, th, ['chapel', 'lab', 'library', 'barracks'], 'gable', 'x', C('dawn_stained_glass_pane'), True)
+    b = building(t, 62, 26, 86, 42, G, 2, 7, th, ['chapel|ritual', 'lab|library', 'library|puzzle', 'guard#6'], 'gable', 'x', C('dawn_stained_glass_pane'), True)
     entrance(t, 74, G + 1, 42, 'south', th, 3, 4)
-    c = building(t, 26, 58, 40, 86, G, 2, 7, th, ['prison', 'torture'], 'gable', 'z')
+    c = building(t, 26, 58, 40, 86, G, 2, 7, th, ['prison', 'torture|puzzle'], 'gable', 'z')
     entrance(t, 40, G + 1, 72, 'east', th, 3, 4)
     furnish(t, a + b + c, th)
     # execution yard: open-sky arena with the scaffold for a dais
@@ -2318,8 +2350,8 @@ def bone_colosseum():
     th2 = dict(TH['catacomb'], wall=mix(('sandstone', 3), ('smooth_sandstone', 2), ('cut_sandstone', 1)), floor=mix(('smooth_sandstone', 2), ('sand', 1)),
                trim='cut_sandstone', pillar='cut_sandstone', runner='red_sandstone', runner_edge='smooth_sandstone', mobs=['wild_werewolf', 'ghoul', 'minecraft:husk'])
     HY = G - 10
-    R = dungeon(t, th2, {'kennel_w': (16, HY, 38, 40, HY + 7, 70, 'prison'), 'kennel_e': (84, HY, 38, 108, HY + 7, 70, 'prison'),
-                         'armoury': (44, HY, 8, 80, HY + 7, 26, 'barracks'), 'spoils': (44, HY, 82, 80, HY + 7, 100, 'vault')},
+    R = dungeon(t, th2, {'kennel_w': (16, HY, 38, 40, HY + 7, 70, 'prison|kitchen'), 'kennel_e': (84, HY, 38, 108, HY + 7, 70, 'prison|torture'),
+                         'armoury': (44, HY, 8, 80, HY + 7, 26, 'guard#4'), 'spoils': (44, HY, 82, 80, HY + 7, 100, 'vault')},
                 [('kennel_w', 'armoury'), ('armoury', 'kennel_e'), ('kennel_e', 'spoils', 3), ('spoils', 'kennel_w')], deco=False)
     stair_tunnel(t, 28, 38, 'north', G, HY, 0, th2) if False else None
     exit_shaft(t, 28, 30 - 0, HY, G, th2, 'south') if False else None
@@ -2410,7 +2442,7 @@ def silver_mine():
         t.put(SX + 1, y, SZ, 'iron_chain')
     t.hip(SX - 5, SZ - 5, SX + 5, SZ + 5, G + 22, 'spruce', 'spruce_planks', 1, 0)
     # sheds and spoil heaps
-    sh = building(t, 44, 50, 56, 60, G, 1, 6, th, ['forge'], 'gable', 'x')
+    sh = building(t, 44, 50, 56, 60, G, 1, 6, th, ['forge|kitchen|barracks'], 'gable', 'x')
     entrance(t, 50, G + 1, 60, 'south', th, 3, 4)
     furnish(t, sh, th)
     for x, z in ((76, 54), (78, 72)):
@@ -2676,10 +2708,10 @@ def blood_citadel():
             for h in range(1, 4):
                 t.put(x, T1 + 1 + i + h, z, 'air')
     # halls carved into the terraces
-    rooms = {'barracks': (cx - 36, G, cz - 36, cx - 8, G + 8, cz - 16, 'barracks'), 'cells': (cx + 8, G, cz - 36, cx + 36, G + 8, cz - 16, 'prison'),
-             'blood_crypt': (cx - 36, G, cz - 8, cx - 16, G + 8, cz + 30, 'crypt'), 'treasury': (cx + 16, G, cz - 8, cx + 36, G + 8, cz + 16, 'vault'),
-             'torture': (cx + 16, G, cz + 20, cx + 36, G + 8, cz + 34, 'torture'),
-             'library': (cx - 24, T1, cz - 24, cx - 4, T1 + 8, cz - 6, 'library'), 'chapel': (cx + 4, T1, cz - 24, cx + 24, T1 + 8, cz - 6, 'chapel')}
+    rooms = {'barracks': (cx - 36, G, cz - 36, cx - 8, G + 8, cz - 16, 'barracks|kitchen'), 'cells': (cx + 8, G, cz - 36, cx + 36, G + 8, cz - 16, 'prison|torture'),
+             'blood_crypt': (cx - 36, G, cz - 8, cx - 16, G + 8, cz + 30, 'crypt|ritual|ossuary'), 'treasury': (cx + 16, G, cz - 8, cx + 36, G + 8, cz + 16, 'treasury'),
+             'torture': (cx + 16, G, cz + 20, cx + 36, G + 8, cz + 34, 'torture|lab|puzzle'),
+             'library': (cx - 24, T1, cz - 24, cx - 4, T1 + 8, cz - 6, 'library|lab'), 'chapel': (cx + 4, T1, cz - 24, cx + 24, T1 + 8, cz - 6, 'chapel|ritual')}
     R = dungeon(t, th, rooms, [('barracks', 'cells', 2), ('barracks', 'blood_crypt'), ('cells', 'treasury'), ('treasury', 'torture', 2),
                                ('library', 'chapel')], deco=False)
     tunnel(t, [(cx - 40, cz + 10), (cx - 36, cz + 10)], G, th)
@@ -2696,7 +2728,7 @@ def blood_citadel():
     deco_vault(t, R['treasury'], th, 3, 5)
     # the keep and the summit arena
     KY = T2
-    keep = building(t, cx - 14, cz - 14, cx + 14, cz + 14, KY, 3, 9, th, ['hall', 'library', 'torture'], 'flat', 'x', C('vesper_stained_glass_pane'),
+    keep = building(t, cx - 14, cz - 14, cx + 14, cz + 14, KY, 3, 9, th, ['guard#4', 'library|treasury', 'torture|ritual'], 'flat', 'x', C('vesper_stained_glass_pane'),
                     wallmix=[('obsidian', 4), ('red_nether_bricks', 3), ('crying_obsidian', 1)])
     entrance(t, cx, KY + 1, cz + 14, 'south', th, 3, 5)
     furnish(t, keep, th)
@@ -2769,8 +2801,8 @@ def bone_basilica():
         round_tower(t, tx, tz, G + 1, G + 46, 5.5, 'bone_block', 'nether_brick_fence', 'nether_bricks', 16, 'soul_lantern', 'nether_bricks',
                     C('grave_stained_glass_pane'))
     DY = G - 12
-    R = dungeon(t, th, {'charnel': (30, DY, 40, 74, DY + 9, 84, 'ossuary'), 'reliquary': (78, DY, 40, 98, DY + 8, 60, 'vault'),
-                        'pilgrims': (6, DY, 40, 26, DY + 8, 84, 'crypt'), 'shrine': (40, DY, 92, 64, DY + 8, 112, 'chapel')},
+    R = dungeon(t, th, {'charnel': (30, DY, 40, 74, DY + 9, 84, 'ossuary|crypt'), 'reliquary': (78, DY, 40, 98, DY + 8, 60, 'vault'),
+                        'pilgrims': (6, DY, 40, 26, DY + 8, 84, 'crypt|kitchen|collapsed'), 'shrine': (40, DY, 92, 64, DY + 8, 112, 'chapel|ritual')},
                 [('charnel', 'reliquary', 3), ('charnel', 'pilgrims'), ('charnel', 'shrine')], deco=False)
     stair_tunnel(t, 88, 90, 'north', G, DY, 26, th)
     for xx in (87, 88, 89):
@@ -2805,8 +2837,8 @@ def cinder_forge():
             t.put(x, G, z, 'polished_blackstone_bricks')
     wm = [('basalt', 3), ('polished_basalt', 2), ('blackstone', 3), ('gilded_blackstone', 1)]
     halls = []
-    for (x1, z1, x2, z2), kinds in (((14, 14, 50, 34), ['forge', 'barracks']), ((66, 14, 102, 34), ['forge', 'library']),
-                                    ((14, 82, 50, 102), ['forge', 'prison']), ((66, 82, 102, 102), ['forge', 'vault'])):
+    for (x1, z1, x2, z2), kinds in (((14, 14, 50, 34), ['forge', 'barracks|kitchen']), ((66, 14, 102, 34), ['forge', 'library|lab']),
+                                    ((14, 82, 50, 102), ['forge', 'prison|torture']), ((66, 82, 102, 102), ['forge', 'treasury|vault'])):
         halls += building(t, x1, z1, x2, z2, G, 2, 9, th, kinds, 'flat', 'x', 'iron_bars', wallmix=wm)
     for (x, z, f) in ((32, 34, 'south'), (84, 34, 'south'), (32, 82, 'north'), (84, 82, 'north')):
         entrance(t, x, G + 1, z, f, th, 3, 5)
@@ -2989,8 +3021,8 @@ def void_cathedral():
             t.put(u, yy, 50, 'magenta_stained_glass_pane'); t.put(u, yy, 72, 'magenta_stained_glass_pane')
     spire(t, 56, 61, G + 41, 9, 26, 'purpur_block', ['end_rod', 'end_rod', 'end_rod'])
     DY = G - 12
-    R = dungeon(t, th, {'undercroft': (36, DY, 24, 76, DY + 9, 46, 'crypt'), 'vault': (80, DY, 26, 100, DY + 8, 46, 'vault'),
-                        'cells': (12, DY, 26, 32, DY + 8, 46, 'prison')}, [('undercroft', 'vault', 3), ('undercroft', 'cells')], deco=False)
+    R = dungeon(t, th, {'undercroft': (36, DY, 24, 76, DY + 9, 46, 'crypt|ritual|library'), 'vault': (80, DY, 26, 100, DY + 8, 46, 'vault'),
+                        'cells': (12, DY, 26, 32, DY + 8, 46, 'prison|puzzle')}, [('undercroft', 'vault', 3), ('undercroft', 'cells')], deco=False)
     stair_tunnel(t, 24, 74, 'north', G, DY, 28, th)
     for xx in (23, 24, 25):
         for yy in range(G + 1, G + 4):
@@ -3055,7 +3087,7 @@ def astral_observatory():
     t.spawn(50, G + 1, 62, ['minecraft:enderman', 'wailing_spirit'])
     t.spawn(62, G + 1, 50, ['minecraft:enderman', 'wailing_spirit'])
     for k, (cx, cz, rx, rz, top) in enumerate(isles[1:]):
-        kinds = ['library', 'lab', 'vault', 'barracks'][k]
+        kinds = ['library|ritual', 'lab', 'vault', 'barracks|kitchen'][k]
         rooms = building(t, cx - 7, cz - 7, cx + 7, cz + 7, top, 2, 6, th, [kinds, 'library'], 'hip', 'x', 'magenta_stained_glass_pane')
         entrance(t, cx, top + 1, cz + 7 if cz < 56 else cz - 7, 'south' if cz < 56 else 'north', th, 3, 4)
         furnish(t, rooms, th)
@@ -3082,8 +3114,8 @@ def end_ossuary():
     end_island(t, 56, 56, 52, 52, G, 46, ('end_stone', 'end_stone', 'end_stone', 'end_stone_bricks'))
     mausoleum(t, 48, 26, 64, 40, G, th, wall='purpur_block', trim='end_stone_brick', roof='purpur', face='south')
     L1, L2 = G - 16, G - 34
-    rooms = {'nave': (34, L1, 46, 78, L1 + 9, 70, 'crypt'), 'ossuary': (10, L1, 40, 30, L1 + 9, 76, 'ossuary'),
-             'library': (82, L1, 40, 102, L1 + 9, 76, 'library'), 'cells': (34, L1, 76, 78, L1 + 8, 96, 'prison'),
+    rooms = {'nave': (34, L1, 46, 78, L1 + 9, 70, 'crypt|ritual'), 'ossuary': (10, L1, 40, 30, L1 + 9, 76, 'ossuary|collapsed'),
+             'library': (82, L1, 40, 102, L1 + 9, 76, 'library|lab|puzzle'), 'cells': (34, L1, 76, 78, L1 + 8, 96, 'prison|torture'),
              'vault': (80, L2, 50, 102, L2 + 8, 74, 'vault')}
     R = dungeon(t, th, rooms, [('nave', 'ossuary'), ('nave', 'library', 2), ('nave', 'cells')], deco=False)
     stair_tunnel(t, 56, 28, 'south', G, L1, 18, th)
@@ -3383,8 +3415,8 @@ def ivory_colossus():
         t.put(x, P + 1, z, th['fire'])
     # tomb halls inside the plinth and the sepulchre beneath
     TY = G + 1
-    R = dungeon(t, th, {'w_tombs': (20, TY, 40, 44, TY + 9, 76, 'crypt'), 'e_tombs': (68, TY, 40, 92, TY + 9, 76, 'crypt'),
-                        'library': (44, TY, 26, 68, TY + 9, 40, 'library'), 'vault': (40, TY - 22, 82, 72, TY - 14, 98, 'vault')},
+    R = dungeon(t, th, {'w_tombs': (20, TY, 40, 44, TY + 9, 76, 'crypt|ossuary|ritual'), 'e_tombs': (68, TY, 40, 92, TY + 9, 76, 'crypt|puzzle|treasury'),
+                        'library': (44, TY, 26, 68, TY + 9, 40, 'library|lab'), 'vault': (40, TY - 22, 82, 72, TY - 14, 98, 'vault')},
                 [('w_tombs', 'library'), ('library', 'e_tombs', 3)], deco=False)
     tunnel(t, [(56, 92), (56, 78), (44, 78), (44, 70)], TY, th) if False else None
     tunnel(t, [(56, 98), (56, 86), (32, 86), (32, 76)], TY, th)
@@ -3392,7 +3424,7 @@ def ivory_colossus():
     for o in (-1, 0, 1):
         for yy in range(TY + 1, TY + 5):
             t.put(56 + o, yy, 98, 'air'); t.put(56 + o, yy, 99, 'air')
-    SY = TY - 24
+    SY = TY - 22  # Keep both the arena floor and its foundation inside the template.
     boss_arena(t, 56, SY, 60, 19, 15, th, 0, 'south', shape='round', floor2=C('polished_nightstone'))
     stair_tunnel(t, 80, 40, 'south', TY, SY, 0, th) if False else None
     exit_shaft(t, 98, 58, SY, TY, th, 'west') if False else None
@@ -3432,12 +3464,12 @@ def glacial_catacombs():
     L1, L2, L3 = G - 16, G - 32, G - 48
     cx, cz, CR = 65, 65, 19
     rooms = {
-        'n': (50, L1, 14, 80, L1 + 8, 38, 'crypt'), 's': (50, L1, 92, 80, L1 + 8, 116, 'ossuary'),
-        'w': (12, L1, 50, 36, L1 + 8, 80, 'library'), 'e': (94, L1, 50, 118, L1 + 8, 80, 'prison'),
-        'nw2': (12, L2, 10, 40, L2 + 8, 30, 'torture'), 'ne2': (88, L2, 12, 118, L2 + 8, 38, 'barracks'),
-        'w2': (12, L2, 54, 30, L2 + 8, 76, 'chapel'), 'e2': (100, L2, 54, 118, L2 + 8, 76, 'library'),
-        'sw2': (12, L2, 90, 42, L2 + 8, 118, 'crypt'), 'se2': (88, L2, 90, 118, L2 + 8, 118, 'crypt'),
-        's3': (44, L3, 98, 70, L3 + 8, 122, 'prison'), 'vault': (100, L3, 54, 122, L3 + 8, 76, 'vault'),
+        'n': (50, L1, 14, 80, L1 + 8, 38, 'crypt|ritual'), 's': (50, L1, 92, 80, L1 + 8, 116, 'ossuary|kitchen'),
+        'w': (12, L1, 50, 36, L1 + 8, 80, 'library|lab'), 'e': (94, L1, 50, 118, L1 + 8, 80, 'prison|torture'),
+        'nw2': (12, L2, 10, 40, L2 + 8, 30, 'torture|puzzle'), 'ne2': (88, L2, 12, 118, L2 + 8, 38, 'barracks|kitchen'),
+        'w2': (12, L2, 54, 30, L2 + 8, 76, 'chapel|ritual'), 'e2': (100, L2, 54, 118, L2 + 8, 76, 'library|collapsed'),
+        'sw2': (12, L2, 90, 42, L2 + 8, 118, 'crypt|ossuary'), 'se2': (88, L2, 90, 118, L2 + 8, 118, 'crypt|treasury'),
+        's3': (44, L3, 98, 70, L3 + 8, 122, 'guard#6'), 'vault': (100, L3, 54, 122, L3 + 8, 76, 'vault'),
     }
     R = {k: Room(*v) for k, v in rooms.items()}
     for r in R.values():
@@ -3509,6 +3541,772 @@ def glacial_catacombs():
 reg(glacial_catacombs, 'gehena', S.GEH('glacier_of_sorrow', 'frozen_catacombs'), mode='deep', terrain='none', faction='werewolf',
     gehena_kit='glacier_of_sorrow', cuts=(16, 32, 48, 64))
 
+
+# ---------------------------------------------------------------- Bjornheim mead hall (tools/bjorn_hall.py)
+def bjornheim_mead_hall():
+    """The great mead hall of the Bjornheim Hold: palisaded steading, dragon-prow longhall, side halls and, beneath the
+    dais, the bear pit where Jarl Bjarnulf wakes. The builder lives in tools/bjorn_hall.py."""
+    import bjorn_hall
+    return bjorn_hall.build(sys.modules[__name__])
+
+
+reg(bjornheim_mead_hall, 'overworld', ['minecraft:taiga', 'minecraft:snowy_taiga', 'minecraft:old_growth_pine_taiga', 'minecraft:old_growth_spruce_taiga',
+                                       'minecraft:grove', 'minecraft:snowy_slopes', 'minecraft:windswept_hills', 'minecraft:windswept_forest'],
+    terrain='beard_thin', group='bjornheim_mead_hall', faction='bjorn', cuts=(9, 12, 24, 34))
+
+
+# ================================================================ room kit, second pass: variants, dressing, murals, new rooms
+# Every builder runs VARIANTS times. Variant 0 fixes every room; later variants re-roll the kind (from
+# the "a|b|c" alternatives) and the furnishing of each room that lies wholly inside one jigsaw piece,
+# so the pieces of different variants still meet seamlessly and each piece's pool can pick any variant.
+VARIANTS = 3
+CTX = dict(v=0, grid=None)
+HOUSE = {'catacomb': ('vesper', 'strigoi'), 'cathedral': ('vesper', 'vesper'), 'vampire': ('vesper', 'vesper'), 'hunter': ('dawn', 'dawn'),
+         'asylum': ('dawn', 'arcanum'), 'abbey': ('dawn', 'dawn'), 'mine': ('dawn', 'gunwarden'), 'den': ('frost', 'moonhowl'),
+         'fort': ('dawn', 'gunwarden'), 'colosseum': ('frost', 'bloodmaw'), 'blood': ('vesper', 'vesper'), 'bone': ('vesper', 'draugr'),
+         'forge': ('dawn', 'gunwarden'), 'void': ('vesper', 'lilin'), 'flesh': ('vesper', 'strigoi'), 'ivory': ('frost', 'draugr'),
+         'glacial': ('frost', 'frost')}
+CRACK = {'stone_bricks': ['cracked_stone_bricks', 'mossy_stone_bricks'], 'deepslate_bricks': ['cracked_deepslate_bricks'],
+         'deepslate_tiles': ['cracked_deepslate_tiles'], 'polished_blackstone_bricks': ['cracked_polished_blackstone_bricks'],
+         'nether_bricks': ['cracked_nether_bricks'], 'cobblestone': ['mossy_cobblestone'], 'bricks': ['mud_bricks', 'packed_mud'],
+         'end_stone_bricks': ['end_stone'], 'sandstone': ['smooth_sandstone'], 'tuff_bricks': ['tuff']}
+# extra glow (floor and wall plants or crystals) and colour-matched light per theme
+GLOW = {'catacomb': [C('lantern_fungus'), 'glow_lichen|down=true'], 'den': [C('lantern_fungus'), 'glow_lichen|down=true'],
+        'mine': ['glow_lichen|down=true'], 'abbey': ['glow_lichen|down=true', C('lantern_fungus')],
+        'flesh': [C('vein_crystal') + '|facing=up', C('thornglow_bulb')], 'ivory': [C('pale_crystal') + '|facing=up'],
+        'glacial': [C('rime_crystal') + '|facing=up'], 'void': ['amethyst_cluster|facing=up'], 'blood': [C('vein_crystal') + '|facing=up'],
+        'bone': ['soul_campfire|lit=true'], 'forge': [C('ember_crystal') + '|facing=up']}
+MURAL = {   # glass for the mural field (A), its accent (B), light colour (C) and the light behind it
+    'catacomb': ('purple_stained_glass', 'black_stained_glass', 'lime_stained_glass', 'verdant_froglight'),
+    'cathedral': ('red_stained_glass', 'black_stained_glass', 'orange_stained_glass', 'ochre_froglight'),
+    'vampire': ('red_stained_glass', 'black_stained_glass', 'magenta_stained_glass', 'ochre_froglight'),
+    'hunter': ('yellow_stained_glass', 'white_stained_glass', 'orange_stained_glass', 'ochre_froglight'),
+    'asylum': ('light_gray_stained_glass', 'black_stained_glass', 'lime_stained_glass', 'verdant_froglight'),
+    'abbey': ('green_stained_glass', 'white_stained_glass', 'cyan_stained_glass', 'verdant_froglight'),
+    'den': ('light_blue_stained_glass', 'white_stained_glass', 'cyan_stained_glass', 'pearlescent_froglight'),
+    'colosseum': ('orange_stained_glass', 'brown_stained_glass', 'yellow_stained_glass', 'ochre_froglight'),
+    'blood': ('red_stained_glass', 'black_stained_glass', 'orange_stained_glass', 'shroomlight'),
+    'bone': ('cyan_stained_glass', 'white_stained_glass', 'light_blue_stained_glass', 'pearlescent_froglight'),
+    'forge': ('orange_stained_glass', 'black_stained_glass', 'yellow_stained_glass', 'shroomlight'),
+    'void': ('magenta_stained_glass', 'black_stained_glass', 'purple_stained_glass', 'pearlescent_froglight'),
+    'flesh': (C('vesper_stained_glass'), C('strigoi_stained_glass'), C('vesper_stained_glass'), C('vein_crystal_block')),
+    'ivory': (C('frost_stained_glass'), C('draugr_stained_glass'), C('frost_stained_glass'), C('pale_crystal_block')),
+    'glacial': (C('frost_stained_glass'), C('moonhowl_stained_glass'), C('frost_stained_glass'), C('rime_crystal_block')),
+}
+MURAL['mine'] = MURAL['hunter']
+MURAL['fort'] = MURAL['hunter']
+MOTIFS = {
+    'skull': ["..EEEEE..", ".EEEEEEE.", "EEEEEEEEE", "EDDEEEDDE", "EDDEEEDDE", "EEEEDEEEE", ".EEEEEEE.", "..EDEDE..", "..EEEEE.."],
+    'bat': ["..D...D..", ".DD...DD.", "DDDD.DDDD", "DDDDDDDDD", "DDDCDCDDD", ".DDDDDDD.", "..DD.DD..", "...D.D...", "....B...."],
+    'eye': [".........", "..CCCCC..", ".CEEEEEC.", "CEEDDDEEC", "CEDDCDDEC", "CEEDDDEEC", ".CEEEEEC.", "..CCCCC..", "........."],
+    'moon': ["...EEE...", "..EE.....", ".EE......", ".EE...C..", ".EE......", ".EE......", "..EE.....", "...EEE...", "........."],
+    'sun': ["....C....", ".C..C..C.", "..CBBBC..", ".CBBEBBC.", "CCBEEEBCC", ".CBBEBBC.", "..CBBBC..", ".C..C..C.", "....C...."],
+    'chalice': [".........", ".CCCCCCC.", ".CEEEEEC.", "..CEEEC..", "...CEC...", "....C....", "....C....", "...CCC...", "..CCCCC.."],
+    'flame': ["....C....", "...CC....", "...CCC...", "..CCEC...", "..CEECC..", ".CCEECC..", ".CEEEEC..", "..CEEC...", "...CC...."],
+    'wolf': ["B.......B", "BB.....BB", "BBB...BBB", "BBBBBBBBB", "BCBBBBBCB", "BBBBBBBBB", ".BBBDBBB.", "..BBBBB..", "...BBB..."],
+    'key': ["...CCC...", "..C...C..", "..C...C..", "...CCC...", "....C....", "....C....", "....CC...", "....C....", "....CC..."],
+    'swords': ["E.......E", ".E.....E.", "..E...E..", "...E.E...", "....B....", "...D.D...", "..D...D..", ".D.....D.", "D.......D"],
+}
+THEME_MOTIFS = {'catacomb': ['skull', 'eye', 'key'], 'cathedral': ['chalice', 'bat', 'sun'], 'vampire': ['bat', 'chalice', 'eye'],
+                'hunter': ['sun', 'swords', 'flame'], 'asylum': ['eye', 'key', 'skull'], 'abbey': ['sun', 'chalice', 'moon'],
+                'den': ['wolf', 'moon', 'swords'], 'colosseum': ['wolf', 'swords', 'sun'], 'blood': ['chalice', 'bat', 'flame'],
+                'bone': ['skull', 'moon', 'eye'], 'forge': ['flame', 'swords', 'key'], 'void': ['eye', 'moon', 'key'], 'mine': ['key', 'sun'],
+                'fort': ['swords', 'sun'], 'flesh': ['eye', 'chalice', 'skull'], 'ivory': ['skull', 'moon', 'chalice'], 'glacial': ['moon', 'wolf', 'skull']}
+
+
+def theme_key(th):
+    return th.get('key', 'catacomb')
+
+
+for _k, _v in list(TH.items()):
+    _v.setdefault('key', _k)
+
+
+def rkey(r):
+    return (r.x1 * 73856093) ^ (r.y1 * 19349663) ^ (r.z1 * 83492791) ^ (r.x2 * 2654435761) ^ (r.z2 * 40503)
+
+
+def contained(r, below=2):
+    g = CTX['grid']
+    if g is None:
+        return False
+    ts = g
+    for lo, hi, s in ((r.x1, r.x2, ts[0]), (r.y1 - below, r.y2, ts[1]), (r.z1, r.z2, ts[2])):
+        if max(lo, 0) // s != hi // s:
+            return False
+    return True
+
+
+def room_rng(r):
+    v = CTX['v'] if contained(r) else 0
+    return random.Random(rkey(r) + v * 7919)
+
+
+def room_kind(r):
+    alts = r.kind.split('|')
+    if len(alts) == 1:
+        return alts[0]
+    if not contained(r):
+        return alts[0]
+    return alts[CTX['v'] % len(alts)]
+
+
+def mural(t, axis, fixed, cu, y0, out, th, motif=None):
+    """A lancet of 9 x 13 stained glass in the wall plane (axis x: along x at z=fixed), lit by a row of
+    light blocks behind it (out: +1/-1, the side away from the room)."""
+    key = theme_key(th)
+    A, B, Cc, light = MURAL.get(key, MURAL['catacomb'])
+    motif = MOTIFS[motif or THEME_MOTIFS.get(key, ['skull'])[0]]
+    half = [0, 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+    for r in range(13):
+        for c in range(9):
+            dx = abs(c - 4)
+            if dx > half[r]:
+                continue
+            ch = 'B' if dx == half[r] or r == 12 else 'C' if r == 11 else 'A'
+            if 2 <= r <= 10:
+                m = motif[r - 2][c]
+                if m != '.' and ch == 'A':
+                    ch = m
+            k = {'A': A, 'B': B, 'C': Cc, 'D': 'black_stained_glass', 'E': 'white_stained_glass'}[ch]
+            u, y = cu + c - 4, y0 + 12 - r
+            p = (u, y, fixed) if axis == 'x' else (fixed, y, u)
+            t.put(*p, k)
+            q = (u, y, fixed + out) if axis == 'x' else (fixed + out, y, u)
+            if t.at(*q) is None or full_cube(t.at(*q) or 'air'):
+                t.put(*q, light)
+
+
+def wall_mural(t, r, th):
+    """Pick the longest wall of a tall room (deterministically) for a mural behind the room's focus."""
+    x1, z1, x2, z2 = r.inner()
+    if r.y2 - r.y1 < 15:
+        return False
+    h = rkey(r) & 0xffff
+    opts = []
+    if x2 - x1 >= 10:
+        cu = (x1 + x2) // 2
+        opts += [('x', r.z1, cu, -1), ('x', r.z2, cu, 1)]
+    if z2 - z1 >= 10:
+        cu = (z1 + z2) // 2
+        opts += [('z', r.x1, cu, -1), ('z', r.x2, cu, 1)]
+    for i in range(len(opts)):
+        axis, fixed, cu, out = opts[(h + i) % len(opts)]
+        # keep doors clear of the window
+        if any(abs((d[0] if axis == 'x' else d[1]) - cu) < 6 and (d[1] if axis == 'x' else d[0]) == fixed for d in r.doors):
+            continue
+        motifs = THEME_MOTIFS.get(theme_key(th), ['skull'])
+        mural(t, axis, fixed, cu, r.y1 + 2, out, th, motifs[h % len(motifs)])
+        return True
+    return False
+
+
+def weather(t, r, th, crack=.18, chains=3, moss=.05):
+    """Age a room: cracked and mossy courses, hanging chains, rubble in a corner, lichen and cobwebs."""
+    for x in range(r.x1, r.x2 + 1):
+        for z in range(r.z1, r.z2 + 1):
+            if not (x in (r.x1, r.x2) or z in (r.z1, r.z2)):
+                continue
+            for y in range(r.y1 + 1, r.y2):
+                k = t.at(x, y, z)
+                if k and k in CRACK and t.r.random() < crack:
+                    t.put(x, y, z, t.r.choice(CRACK[k]))
+    x1, z1, x2, z2 = r.inner()
+    for i in range(chains):
+        x, z = t.r.randint(x1 + 1, max(x1 + 1, x2 - 1)), t.r.randint(z1 + 1, max(z1 + 1, z2 - 1))
+        if t.at(x, r.y2 - 1, z) == 'air' and not r.near_door(x, z, 2):
+            n_ = t.r.randint(1, max(1, (r.y2 - r.y1) // 2 - 1))
+            for k in range(n_):
+                if t.at(x, r.y2 - 1 - k, z) == 'air':
+                    t.put(x, r.y2 - 1 - k, z, 'iron_chain')
+            if t.r.random() < .4 and t.at(x, r.y2 - 1 - n_, z) == 'air':
+                t.put(x, r.y2 - 1 - n_, z, st(C('meat_hook'), facing='north') if t.r.random() < .5 else th['light'])
+    cx, cz = t.r.choice([(x1, z1), (x2, z1), (x1, z2), (x2, z2)])
+    if not r.near_door(cx, cz, 3):
+        sb = stair_base(th['trim']) or 'stone_brick'
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                x, z = cx + dx, cz + dz
+                if floor_ok(t, x, r.y1 + 1, z) and t.r.random() < .7:
+                    t.put(x, r.y1 + 1, z, t.r.choice([pick(t, th['wall']), slab(sb), 'gravel', stairs(sb, t.r.choice(list(DIRS)))]))
+    for i in range(int((x2 - x1 + z2 - z1) * moss * 4)):
+        x, z = t.r.randint(x1, x2), t.r.randint(z1, z2)
+        y = t.r.randint(r.y1 + 1, r.y2 - 1)
+        if t.at(x, y, z) == 'air':
+            for d, (dx, dz) in DIRS.items():
+                if full_cube(t.at(x + dx, y, z + dz) or 'air'):
+                    t.put(x, y, z, f'glow_lichen|{d}=true' if th.get('key') in ('catacomb', 'den', 'mine', 'abbey') else 'cobweb')
+                    break
+
+
+def light_room(t, r, th):
+    """Colour-matched light: sconces on the walls at head height, standing candles, glow plants."""
+    house, line = HOUSE.get(theme_key(th), ('vesper', 'vesper'))
+    y = r.y1 + 3
+    n_ = 0
+    for x, z, d in wall_cells(t, r, 2):
+        if n_ >= max(2, (r.x2 - r.x1 + r.z2 - r.z1) // 8):
+            break
+        if t.at(x, y, z) == 'air' and t.at(x, y - 1, z) == 'air' and full_cube(t.at(x + DIRS[d][0], y, z + DIRS[d][1]) or 'air'):
+            t.put(x, y, z, st(C(house + '_sconce'), facing=OPP[d]))
+            n_ += 1
+    glow = GLOW.get(theme_key(th))
+    if glow:
+        x1, z1, x2, z2 = r.inner()
+        for i in range(4):
+            x, z = t.r.choice([(x1, t.r.randint(z1, z2)), (x2, t.r.randint(z1, z2)), (t.r.randint(x1, x2), z1), (t.r.randint(x1, x2), z2)])
+            if floor_ok(t, x, r.y1 + 1, z) and not r.near_door(x, z, 2):
+                g = t.r.choice(glow)
+                if 'lichen' in g:
+                    continue
+                t.put(x, r.y1 + 1, z, g)
+
+
+def banners(t, r, th, n_=2):
+    house, line = HOUSE.get(theme_key(th), ('vesper', 'vesper'))
+    for x, z, d in wall_cells(t, r, 3)[:n_ * 3]:
+        if n_ <= 0:
+            break
+        if t.at(x, r.y1 + 3, z) == 'air' and t.at(x, r.y1 + 2, z) == 'air':
+            t.put(x, r.y1 + 3, z, st(C(line + '_banner'), facing=OPP[d]))
+            n_ -= 1
+
+
+def cluster(t, r, th, n_=2, elite=False):
+    mobs = th.get('elite', th['mobs']) if elite else th['mobs']
+    for x, z in spots(t, r, n_, 2, spread=4):
+        t.spawn(x, r.y1 + 1, z, mobs, count=1 if elite else 3, near=2 if elite else 5)
+
+
+def false_wall(t, r, th, depth=4):
+    """Partition the far end of the room into a sealed cache: a false wall of cracked blocks with a
+    bloody hand smear and a skull candle as the only clue, a chest and remains inside."""
+    x1, z1, x2, z2 = r.inner()
+    alongx = (x2 - x1) >= (z2 - z1)
+    if (x2 - x1 if alongx else z2 - z1) < depth + 8:
+        return False
+    rr = t.r
+    if alongx:
+        wx = x2 - depth
+        if any(abs(d[0] - x2) <= depth + 1 for d in r.doors) or any(d[0] == r.x2 for d in r.doors):
+            return False
+        for z in range(r.z1 + 1, r.z2):
+            for y in range(r.y1 + 1, r.y2):
+                t.put(wx, y, z, pick(t, th['wall']))
+        cz = (z1 + z2) // 2
+        t.put(wx, r.y1 + 1, cz, t.r.choice(CRACK.get(pick(t, th['wall']), ['cracked_stone_bricks'])) if False else 'cracked_stone_bricks' if 'stone' in th['wall'][0] else pick(t, th['wall']))
+        t.put(wx, r.y1 + 2, cz, pick(t, th['wall']))
+        t.put(wx - 1, r.y1 + 2, cz, st(C('blood_drip'), facing='west'))
+        t.put(wx - 1, r.y1 + 1, cz + 2, st(C('skull_candles'), facing='west')) if floor_ok(t, wx - 1, r.y1 + 1, cz + 2) else None
+        t.loot(x2, r.y1 + 1, cz, 3, 'west')
+        t.put(x2, r.y1 + 1, cz - 2, C('skeleton_remains')) if floor_ok(t, x2, r.y1 + 1, cz - 2) else None
+        t.put(wx + 1, r.y1 + 1, cz + 1, st(C('treasure_pile'), facing='west')) if floor_ok(t, wx + 1, r.y1 + 1, cz + 1) else None
+    else:
+        wz = z2 - depth
+        if any(abs(d[1] - z2) <= depth + 1 for d in r.doors) or any(d[1] == r.z2 for d in r.doors):
+            return False
+        for x in range(r.x1 + 1, r.x2):
+            for y in range(r.y1 + 1, r.y2):
+                t.put(x, y, wz, pick(t, th['wall']))
+        cx = (x1 + x2) // 2
+        t.put(cx, r.y1 + 1, wz, 'cracked_stone_bricks' if 'stone' in th['wall'][0] else pick(t, th['wall']))
+        t.put(cx, r.y1 + 2, wz - 1, st(C('blood_drip'), facing='north'))
+        t.put(cx + 2, r.y1 + 1, wz - 1, st(C('skull_candles'), facing='north')) if floor_ok(t, cx + 2, r.y1 + 1, wz - 1) else None
+        t.loot(cx, r.y1 + 1, z2, 3, 'north')
+        t.put(cx - 2, r.y1 + 1, z2, C('skeleton_remains')) if floor_ok(t, cx - 2, r.y1 + 1, z2) else None
+    t.stats['secrets'] = t.stats.get('secrets', 0) + 1
+    return True
+
+
+# ---------------------------------------------------------------- new and upgraded rooms
+def deco_library2(t, r, th):
+    """Library: shelving on every wall (some mouldering), reading nooks with an armchair, desk, candle
+    and lectern, a mezzanine with a railing in tall rooms, and a false bookcase hiding a cache."""
+    house, line = HOUSE.get(theme_key(th), ('vesper', 'vesper'))
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    secret = false_wall(t, r, th, 3) if t.r.random() < .6 else False
+    for x, z, d in wall_cells(t, r, 1):
+        if (x + z) % 6 == 0:
+            continue
+        for yy in range(y, min(r.y2 - 1, y + 4)):
+            if t.at(x, yy, z) == 'air':
+                t.put(x, yy, z, st(C('cobwebbed_shelf'), facing=OPP[d]) if t.r.random() < .25 else
+                      ('chiseled_bookshelf|facing=' + OPP[d]) if t.r.random() < .15 else 'bookshelf')
+    # nooks: armchair facing a desk with a candle and a book
+    for i, (x, z) in enumerate(spots(t, r, 3, 2, spread=6)):
+        f = t.r.choice(list(DIRS))
+        dx, dz = DIRS[f]
+        if floor_ok(t, x + dx, y, z + dz):
+            t.put(x, y, z, st(C(house + '_armchair'), facing=f))
+            t.put(x + dx, y, z + dz, st(C(house + '_desk'), facing=OPP[f]))
+            t.put(x + dx, y + 1, z + dz, candle('', 2, True)) if t.at(x + dx, y + 1, z + dz) == 'air' else None
+            if floor_ok(t, x - dz, y, z + dx):
+                t.put(x - dz, y, z + dx, st(C(house + '_runner'), facing=f)) if False else t.put(x - dz, y, z + dx, 'red_carpet' if house == 'vesper' else 'brown_carpet')
+    cx, cz = r.c
+    if floor_ok(t, cx, y, cz):
+        t.put(cx, y, cz, st('lectern', facing='south'))
+    if r.y2 - r.y1 >= 10:
+        gy = r.y1 + 5
+        for x in range(x1, x2 + 1):
+            for z in range(z1, z2 + 1):
+                edge = min(x - x1, x2 - x, z - z1, z2 - z)
+                if edge <= 1 and t.at(x, gy, z) == 'air' and not r.near_door(x, z, 2):
+                    t.put(x, gy, z, 'dark_oak_slab|type=top')
+                    if edge == 1 and t.at(x, gy + 1, z) == 'air':
+                        t.put(x, gy + 1, z, 'dark_oak_fence')
+        for yy in range(y, gy + 1):
+            if t.at(x1, yy, cz) in ('air', None) or 'slab' in (t.at(x1, yy, cz) or ''):
+                t.put(x1, yy, cz, 'ladder|facing=east')
+        t.loot(x2 - 1, gy + 1, z1 + 1, 2, 'south') if t.at(x2 - 1, gy + 1, z1 + 1) == 'air' else None
+    for x, z in spots(t, r, 1, 2):
+        t.loot(x, y, z, 2, 'south')
+    for x, z in spots(t, r, 5, 1, spread=4):
+        if t.at(x, r.y2 - 1, z) == 'air':
+            t.put(x, r.y2 - 1, z, 'cobweb')
+    cluster(t, r, th, 1)
+    banners(t, r, th, 1)
+
+
+def deco_treasury(t, r, th):
+    """Treasury: an outer hall of trapped chests (each fires the dispenser above it when opened) and a
+    vault behind a double iron door opened by the buttons either side; gold, piles and rich chests inside."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    alongx = (x2 - x1) >= (z2 - z1)
+    if alongx:
+        wx = (x1 + x2) // 2 + 2
+        for z in range(r.z1 + 1, r.z2):
+            for yy in range(y, r.y2):
+                t.put(wx, yy, z, th['trim'] if (z - r.z1) % 3 == 0 else pick(t, th['wall']))
+        cz = (z1 + z2) // 2
+        for o, hinge in ((0, 'left'), (1, 'right')):
+            t.put(wx, y, cz + o, st('iron_door', facing='west', half='lower', hinge=hinge, open=False))
+            t.put(wx, y + 1, cz + o, st('iron_door', facing='west', half='upper', hinge=hinge, open=False))
+        t.put(wx - 1, y + 1, cz - 1, 'stone_button|face=wall,facing=west')
+        t.put(wx + 1, y + 1, cz + 2, 'stone_button|face=wall,facing=east')
+        inner = Room(wx, r.y1, r.z1, r.x2, r.y2, r.z2, 'vault')
+        outer = Room(r.x1, r.y1, r.z1, wx, r.y2, r.z2, 'trap')
+    else:
+        wz = (z1 + z2) // 2 + 2
+        for x in range(r.x1 + 1, r.x2):
+            for yy in range(y, r.y2):
+                t.put(x, yy, wz, th['trim'] if (x - r.x1) % 3 == 0 else pick(t, th['wall']))
+        cx = (x1 + x2) // 2
+        for o, hinge in ((0, 'right'), (1, 'left')):
+            t.put(cx + o, y, wz, st('iron_door', facing='north', half='lower', hinge=hinge, open=False))
+            t.put(cx + o, y + 1, wz, st('iron_door', facing='north', half='upper', hinge=hinge, open=False))
+        t.put(cx - 1, y + 1, wz - 1, 'stone_button|face=wall,facing=north')
+        t.put(cx + 2, y + 1, wz + 1, 'stone_button|face=wall,facing=south')
+        inner = Room(r.x1, r.y1, wz, r.x2, r.y2, r.z2, 'vault')
+        outer = Room(r.x1, r.y1, r.z1, r.x2, r.y2, wz, 'trap')
+    inner.doors = r.doors + [(wx, cz), (wx, cz + 1)] if alongx else r.doors + [(cx, wz), (cx + 1, wz)]
+    outer.doors = inner.doors
+    deco_vault(t, inner, th, 3, 3)
+    # trapped chests along the outer walls with dispensers above them
+    k = 0
+    for x, z, d in wall_cells(t, outer, 1):
+        if k >= 3:
+            break
+        if t.at(x, y + 1, z) == 'air' and floor_ok(t, x + DIRS[OPP[d]][0], y, z + DIRS[OPP[d]][1]):
+            t.put(x, y, z, st('trapped_chest', facing=OPP[d], type='single'))
+            t.tiles[(x, y, z)] = Compound(id=String('minecraft:trapped_chest'), LootTable=String(n(f'chests/dungeons/{t.id}_rich')))
+            t.loot_tiers.add(2)
+            t.stats['chests'] += 1
+            t.dispenser(x, y + 1, z, OPP[d], 'arrow')
+            t.stats['traps'] += 1
+            k += 1
+    for x, z in spots(t, outer, 3, 1, spread=3):
+        t.put(x, y, z, t.r.choice([C('treasure_pile') + '|facing=north', C('crypt_urn') + '|facing=north', C('skeleton_remains')]))
+    cluster(t, outer, th, 1, elite=True)
+
+
+def deco_lab2(t, r, th):
+    """Alchemy laboratory: workbenches of cauldrons and brewing stands, shelves of jars and vials, a
+    still on a fire, a dissection table and a spilled reagent pool; a lab chest and a sealed cabinet."""
+    house, line = HOUSE.get(theme_key(th), ('vesper', 'vesper'))
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    for i, (x, z, d) in enumerate(wall_cells(t, r, 1)[:16]):
+        k = ['water_cauldron|level=3', 'brewing_stand', C('alchemists_bench'), C('druids_cauldron'), 'cauldron',
+             'decorated_pot|facing=north,cracked=false,waterlogged=false', C('cobwebbed_shelf') + f'|facing={OPP[d]}', 'brewing_stand'][i % 8]
+        t.put(x, y, z, k)
+        if i % 3 == 0 and t.at(x, y + 2, z) == 'air':
+            t.put(x, y + 2, z, 'spruce_slab|type=top')
+            t.put(x, y + 3, z, t.r.choice(['potted_crimson_fungus', 'potted_warped_fungus', 'potted_wither_rose', 'decorated_pot|facing=north,cracked=true,waterlogged=false']))
+    cx, cz = r.c
+    if floor_ok(t, cx, y, cz) and floor_ok(t, cx + 1, y, cz):
+        t.put(cx, y, cz, 'dark_oak_slab|type=top'); t.put(cx + 1, y, cz, 'dark_oak_slab|type=top')
+        t.put(cx, y + 1, cz, C('slumped_skeleton') + '|facing=east') if False else t.put(cx, y + 1, cz, C('rib_bones'))
+        t.put(cx + 1, y + 1, cz, candle('green', 3, True))
+        t.put(cx - 1, y, cz, C('blood_pool')) if floor_ok(t, cx - 1, y, cz) else None
+    for x, z in spots(t, r, 2, 2, spread=5):
+        t.put(x, y, z, 'campfire|lit=true')
+        if t.at(x, y + 1, z) == 'air':
+            t.put(x, y + 1, z, 'cauldron')
+    for x, z in spots(t, r, 2, 2):
+        t.loot(x, y, z, 2, 'south')
+    cluster(t, r, th, 2)
+
+
+def deco_ritual(t, r, th):
+    """Ritual chamber: a rune-inlaid circle with the ritual sigil at its heart, a ring of lit candles and
+    skull candles, four braziers, a bloodied altar before the room's mural, chained victims on the walls."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    cx, cz = r.c
+    R_ = max(2, min(x2 - x1, z2 - z1) // 2 - 2)
+    for x in range(cx - R_, cx + R_ + 1):
+        for z in range(cz - R_, cz + R_ + 1):
+            d = math.hypot(x - cx, z - cz)
+            if R_ - .6 < d <= R_ + .4 and t.at(x, y, z) == 'air':
+                t.put(x, y - 1, z, C('crypt_rune_floor'))
+            if R_ - 1.6 < d <= R_ - .6 and t.at(x, y, z) == 'air' and (x + z) % 2 == 0:
+                t.put(x, y, z, candle(t.r.choice(['red', 'black', 'white']), t.r.randint(1, 4), True))
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            t.put(cx + dx, y, cz + dz, st(C('ritual_circle'), facing='north'))
+    for dx, dz in ((-R_ - 1, 0), (R_ + 1, 0), (0, -R_ - 1), (0, R_ + 1)):
+        if floor_ok(t, cx + dx, y, cz + dz):
+            t.put(cx + dx, y, cz + dz, th['fire'])
+    for x, z, d in wall_cells(t, r, 1)[:4]:
+        if t.at(x, y + 1, z) == 'air':
+            t.put(x, y + 1, z, st(C('chained_skeleton'), facing=OPP[d]))
+            t.put(x, y, z, C('blood_pool'))
+    for x, z, d in wall_cells(t, r, 1)[4:6]:
+        t.put(x, y, z, st(C('bloodied_altar'), facing=OPP[d]))
+        if t.at(x, y + 1, z) == 'air':
+            t.put(x, y + 1, z, st(C('skull_candles'), facing=OPP[d]))
+    for x, z in spots(t, r, 1, 1):
+        t.loot(x, y, z, 2, 'south')
+    cluster(t, r, th, 2)
+
+
+def deco_kitchen(t, r, th):
+    """Kitchen and larder: hearths with smokers and furnaces, a cauldron over a fire, butcher's tables,
+    hanging carcasses, barrels and sacks of grain."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    for i, (x, z, d) in enumerate(wall_cells(t, r, 1)[:14]):
+        k = [f'smoker|facing={OPP[d]},lit=true', f'furnace|facing={OPP[d]},lit=true', 'barrel|facing=up', 'hay_block', 'barrel|facing=up',
+             'water_cauldron|level=2', f'smoker|facing={OPP[d]},lit=false'][i % 7]
+        t.put(x, y, z, k)
+        if 'barrel' in k and i % 2 == 0:
+            t.loot(x, y, z, 1, 'north', barrel=True)
+    for x, z in spots(t, r, 4, 2, spread=4):
+        t.put(x, y, z, 'spruce_slab|type=top')
+        if t.at(x, y + 1, z) == 'air':
+            t.put(x, y + 1, z, t.r.choice(['candle|candles=2,lit=true', C('bone_pile') + '|facing=north', C('rib_bones')]))
+    for i in range(5):
+        x, z = t.r.randint(x1 + 1, x2 - 1), t.r.randint(z1 + 1, z2 - 1)
+        if not r.near_door(x, z):
+            hang(t, x, y + 2, z, st(C('meat_hook'), facing=t.r.choice(list(DIRS))), r.y2 - r.y1)
+            if floor_ok(t, x, y, z):
+                t.put(x, y, z, C('spilled_blood'))
+    cx, cz = r.c
+    if floor_ok(t, cx, y, cz):
+        t.put(cx, y, cz, 'campfire|lit=true')
+    cluster(t, r, th, 1)
+
+
+def deco_collapsed(t, r, th):
+    """Collapsed gallery: the vault has come down in two places, leaving mounds of rubble and broken
+    columns, a fallen chandelier, a buried chest and a narrow way through."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    sb = stair_base(th['trim']) or 'stone_brick'
+    for k in range(2):
+        cx, cz = t.r.randint(x1 + 3, max(x1 + 3, x2 - 3)), t.r.randint(z1 + 3, max(z1 + 3, z2 - 3))
+        if r.near_door(cx, cz, 4):
+            continue
+        for dx in range(-3, 4):
+            for dz in range(-3, 4):
+                d = math.hypot(dx, dz)
+                x, z = cx + dx, cz + dz
+                if not (x1 <= x <= x2 and z1 <= z <= z2) or r.near_door(x, z, 2):
+                    continue
+                h_ = int(max(0, 3.2 - d))
+                for yy in range(y, y + h_):
+                    t.put(x, yy, z, t.r.choice([pick(t, th['wall']), 'gravel', 'cobblestone']))
+                if t.at(x, y + h_, z) == 'air' and d < 3.5 and t.r.random() < .5:
+                    t.put(x, y + h_, z, t.r.choice([slab(sb), stairs(sb, t.r.choice(list(DIRS))), C('bone_pile') + '|facing=north']))
+                if d < 2:
+                    t.put(x, r.y2, z, 'air')
+        t.put(cx, y, cz, st('chest', facing='south', type='single'))
+        t.tiles[(cx, y, cz)] = Compound(id=String('minecraft:chest'), LootTable=String(n(f'chests/dungeons/{t.id}_common')))
+        t.loot_tiers.add(1)
+        t.stats['chests'] += 1
+    for x, z in spots(t, r, 3, 1, spread=4):
+        t.put(x, y, z, st(C('broken_column'), facing=t.r.choice(list(DIRS))))
+    for x, z in spots(t, r, 1, 2):
+        t.put(x, y, z, st(C('great_chandelier'), facing='north'))
+    cluster(t, r, th, 1)
+
+
+def deco_puzzle(t, r, th):
+    """The Choosing: four sealed alcoves behind iron doors, each opened by the lever beside it. Three hide
+    a trap (an elite spawner, an arrow volley, a lava grate); one holds the reward. The mural over the true
+    door matches the room's motif."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    alongx = (x2 - x1) >= (z2 - z1)
+    good = t.r.randrange(4)
+    if alongx:
+        zz = z1 + 3
+        if zz >= z2 - 2:
+            return deco_hall(t, r, th)
+        for x in range(r.x1 + 1, r.x2):
+            for yy in range(y, r.y2):
+                t.put(x, yy, zz, pick(t, th['wall']))
+        xs = [x1 + 2 + i * max(3, (x2 - x1 - 3) // 4) for i in range(4)]
+        for i, x in enumerate(xs):
+            if x >= x2:
+                continue
+            t.put(x, y, zz, st('iron_door', facing='south', half='lower', hinge='left', open=False))
+            t.put(x, y + 1, zz, st('iron_door', facing='south', half='upper', hinge='left', open=False))
+            t.put(x + 1, y + 1, zz + 1, 'lever|face=wall,facing=south,powered=false') if t.at(x + 1, y + 1, zz + 1) == 'air' else None
+            t.put(x, y + 3, zz, 'gold_block' if i == good else pick(t, th['wall']))
+            inner = (x, zz - 1)
+            if i == good:
+                t.loot(x, y, zz - 2, 3, 'south')
+                t.put(x, y, zz - 1, C('treasure_pile') + '|facing=south')
+            elif i % 2:
+                t.spawn(x, y, zz - 2, th.get('elite', th['mobs']), count=1, near=2, rng=6)
+            else:
+                t.put(x, y, zz - 1, 'stone_pressure_plate')
+                t.dispenser(x, y, zz - 2, 'south', 'arrow')
+                t.stats['traps'] += 1
+    else:
+        xx = x1 + 3
+        if xx >= x2 - 2:
+            return deco_hall(t, r, th)
+        for z in range(r.z1 + 1, r.z2):
+            for yy in range(y, r.y2):
+                t.put(xx, yy, z, pick(t, th['wall']))
+        zs = [z1 + 2 + i * max(3, (z2 - z1 - 3) // 4) for i in range(4)]
+        for i, z in enumerate(zs):
+            if z >= z2:
+                continue
+            t.put(xx, y, z, st('iron_door', facing='east', half='lower', hinge='left', open=False))
+            t.put(xx, y + 1, z, st('iron_door', facing='east', half='upper', hinge='left', open=False))
+            t.put(xx + 1, y + 1, z + 1, 'lever|face=wall,facing=east,powered=false') if t.at(xx + 1, y + 1, z + 1) == 'air' else None
+            t.put(xx, y + 3, z, 'gold_block' if i == good else pick(t, th['wall']))
+            if i == good:
+                t.loot(xx - 2, y, z, 3, 'east')
+                t.put(xx - 1, y, z, C('treasure_pile') + '|facing=east')
+            elif i % 2:
+                t.spawn(xx - 2, y, z, th.get('elite', th['mobs']), count=1, near=2, rng=6)
+            else:
+                t.put(xx - 1, y, z, 'stone_pressure_plate')
+                t.dispenser(xx - 2, y, z, 'east', 'arrow')
+                t.stats['traps'] += 1
+    t.stats['puzzles'] = t.stats.get('puzzles', 0) + 1
+    cluster(t, r, th, 1)
+
+
+def deco_trap2(t, r, th):
+    """Trap corridor: arrow plates along the walls, lava grates (a plate powers the dispenser under the
+    floor beside it, which pours lava up through the grate) and a spike pit crossed by a one-block ledge."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    alongx = (x2 - x1) >= (z2 - z1)
+    deco_trap(t, r, th, item='arrow' if t.r.random() < .6 else 'fire_charge')
+    # lava grates on the approach
+    k = 0
+    for i in range(30):
+        if k >= 2:
+            break
+        x, z = (t.r.randint(x1 + 2, (x1 + x2) // 2 - 3), t.r.randint(z1 + 1, z2 - 1)) if alongx else (t.r.randint(x1 + 1, x2 - 1), t.r.randint(z1 + 2, (z1 + z2) // 2 - 3))
+        nx, nz = (x, z + 1) if alongx else (x + 1, z)
+        if floor_ok(t, x, y, z) and floor_ok(t, nx, y, nz) and not r.near_door(x, z, 2):
+            t.put(x, y, z, 'stone_pressure_plate')
+            t.dispenser(nx, y - 1, nz, 'up', 'lava_bucket')
+            t.put(nx, y - 2, nz, pick(t, th['wall']))
+            t.stats['traps'] += 1
+            k += 1
+    # spike pit beyond the lava rift
+    if alongx:
+        px1, px2 = (x1 + x2) // 2 + 3, min(x2 - 3, (x1 + x2) // 2 + 6)
+        for x in range(px1, px2 + 1):
+            for z in range(z1, z2 + 1):
+                if z == z1 or r.near_door(x, z, 1):
+                    continue
+                for yy in range(y - 3, y):
+                    t.put(x, yy, z, 'air')
+                t.put(x, y - 4, z, pick(t, th['floor']))
+                t.put(x, y - 3, z, st(C('sharpened_stake' if (x + z) % 2 else 'stake_bundle'), facing='north'))
+    else:
+        pz1, pz2 = (z1 + z2) // 2 + 3, min(z2 - 3, (z1 + z2) // 2 + 6)
+        for z in range(pz1, pz2 + 1):
+            for x in range(x1, x2 + 1):
+                if x == x1 or r.near_door(x, z, 1):
+                    continue
+                for yy in range(y - 3, y):
+                    t.put(x, yy, z, 'air')
+                t.put(x, y - 4, z, pick(t, th['floor']))
+                t.put(x, y - 3, z, st(C('sharpened_stake' if (x + z) % 2 else 'stake_bundle'), facing='north'))
+
+
+def deco_guard(t, r, th):
+    """Guard hall before the arena: racks and banners, braziers, elite guards and, where the dungeon
+    has one, a trial lair: a lesser terror that must fall before the way on is safe."""
+    x1, z1, x2, z2 = r.inner()
+    y = r.y1 + 1
+    house, line = HOUSE.get(theme_key(th), ('vesper', 'vesper'))
+    for x, z, d in wall_cells(t, r, 1)[:6]:
+        t.put(x, y, z, st(C('weapon_rack'), facing=OPP[d]))
+    banners(t, r, th, 3)
+    for x, z in ((x1, z1), (x2, z1), (x1, z2), (x2, z2)):
+        if floor_ok(t, x, y, z):
+            t.put(x, y, z, th['fire'])
+    cluster(t, r, th, 2, elite=True)
+    for x, z, d in wall_cells(t, r)[:2]:
+        t.loot(x, y, z, 2, OPP[d])
+    if r.trial is not None:
+        cx, cz = r.c
+        t.put(cx, y - 1, cz, C('crypt_rune_floor'))
+        t.lair(cx, y, cz, r.trial)
+
+
+def deco_crypt2(t, r, th):
+    deco_crypt(t, r, th)
+    if t.r.random() < .5:
+        false_wall(t, r, th, 3)
+    for x, z, d in wall_cells(t, r, 1)[:3]:
+        if t.at(x, y_ := r.y1 + 1, z) == 'air':
+            t.put(x, y_, z, t.r.choice([C('crypt_urn') + f'|facing={OPP[d]}', C('skull_candles') + f'|facing={OPP[d]}']))
+    cluster(t, r, th, 1)
+
+
+def deco_prison2(t, r, th):
+    deco_prison(t, r, th)
+    cluster(t, r, th, 1)
+
+
+def deco_ossuary2(t, r, th):
+    deco_ossuary(t, r, th)
+    for x, z in spots(t, r, 2, 2, spread=5):
+        t.put(x, r.y1 + 1, z, st(C('sarcophagus'), facing=t.r.choice(['north', 'east'])))
+
+
+DECO.update(library=deco_library2, treasury=deco_treasury, lab=deco_lab2, ritual=deco_ritual, kitchen=deco_kitchen, collapsed=deco_collapsed,
+            puzzle=deco_puzzle, trap=deco_trap2, guard=deco_guard, crypt=deco_crypt2, prison=deco_prison2, ossuary=deco_ossuary2)
+
+
+# ---------------------------------------------------------------- floors, wainscots and small rose windows
+FLOORK = {   # kind -> (field, accent) floor materials, patterned by floor_pattern
+    'library': ('dark_oak_planks', 'spruce_planks'), 'lab': ('white_terracotta', 'black_terracotta'), 'kitchen': ('bricks', 'packed_mud'),
+    'barracks': ('spruce_planks', 'stripped_spruce_log|axis=x'), 'chapel': ('polished_andesite', 'chiseled_stone_bricks'),
+    'treasury': ('polished_blackstone_bricks', 'gold_block'), 'ritual': ('polished_blackstone', 'chiseled_polished_blackstone'),
+    'prison': ('cobblestone', 'mossy_cobblestone'), 'torture': ('cobblestone', 'polished_blackstone'),
+}
+GEHENA_FLOOR = {'flesh': (C('veinrock_bricks'), C('marrow_block')), 'ivory': (C('ivorite_bricks'), C('polished_nightstone')),
+                'glacial': (C('rimeslate_bricks'), C('wailing_ice'))}
+
+
+def floor_pattern(t, r, th):
+    """Lay a designed floor: a herringbone-like field with an accent grid every four blocks, by room kind.
+    Gehena rooms keep Noctis materials."""
+    key = theme_key(th)
+    if r.kind not in FLOORK and r.kind not in ('crypt', 'ossuary', 'hall', 'guard', 'puzzle', 'vault'):
+        return
+    if key in GEHENA_FLOOR:
+        a, b = GEHENA_FLOOR[key]
+    elif r.kind in FLOORK:
+        a, b = FLOORK[r.kind]
+    else:
+        a, b = th['trim'], th.get('runner_edge', th['trim'])
+    x1, z1, x2, z2 = r.inner()
+    for x in range(x1 + 1, x2):
+        for z in range(z1 + 1, z2):
+            cur = t.at(x, r.y1, z)
+            if not cur or not full_cube(cur) or t.at(x, r.y1 + 1, z) not in ('air', None) and 'carpet' in (t.at(x, r.y1 + 1, z) or ''):
+                continue
+            if cur in (th.get('runner'), th.get('runner_edge')):
+                continue
+            u, v = x - x1, z - z1
+            t.put(x, r.y1, z, b if (u % 4 == 0 and v % 4 == 0) or (u % 4 == 2 and v % 4 == 2) else a)
+
+
+def wainscot(t, r, th):
+    """A plinth course round the walls at floor level and a cornice under the ceiling."""
+    tr = th['trim']
+    sb = stair_base(tr) or 'stone_brick'
+    for x in range(r.x1, r.x2 + 1):
+        for z in range(r.z1, r.z2 + 1):
+            if x in (r.x1, r.x2) or z in (r.z1, r.z2):
+                if full_cube(t.at(x, r.y1 + 1, z) or 'air') and 'glass' not in (t.at(x, r.y1 + 1, z) or ''):
+                    t.put(x, r.y1 + 1, z, tr)
+    x1, z1, x2, z2 = r.inner()
+    for x in range(x1, x2 + 1):
+        for z, f in ((z1, 'north'), (z2, 'south')):
+            if t.at(x, r.y2 - 1, z) == 'air' and full_cube(t.at(x, r.y2 - 1, z + (-1 if f == 'north' else 1)) or 'air'):
+                t.put(x, r.y2 - 1, z, stairs(sb, f, 'top'))
+    for z in range(z1, z2 + 1):
+        for x, f in ((x1, 'west'), (x2, 'east')):
+            if t.at(x, r.y2 - 1, z) == 'air' and full_cube(t.at(x + (-1 if f == 'west' else 1), r.y2 - 1, z) or 'air'):
+                t.put(x, r.y2 - 1, z, stairs(sb, f, 'top'))
+
+
+def rose_light(t, r, th):
+    """A small backlit rose window in the wall opposite the main door, for rooms too low for a mural."""
+    if r.y2 - r.y1 < 8:
+        return
+    key = theme_key(th)
+    A, B, Cc, light = MURAL.get(key, MURAL['catacomb'])
+    x1, z1, x2, z2 = r.inner()
+    h = rkey(r) & 0xff
+    opts = [('x', r.z1, (x1 + x2) // 2, -1), ('x', r.z2, (x1 + x2) // 2, 1), ('z', r.x1, (z1 + z2) // 2, -1), ('z', r.x2, (z1 + z2) // 2, 1)]
+    for i in range(4):
+        axis, fixed, cu, out = opts[(h + i) % 4]
+        if any(abs((d[0] if axis == 'x' else d[1]) - cu) < 5 and (d[1] if axis == 'x' else d[0]) == fixed for d in r.doors):
+            continue
+        cy = r.y1 + (r.y2 - r.y1) // 2 + 1
+        rr = 3 if r.y2 - r.y1 >= 9 else 2
+        for du in range(-rr, rr + 1):
+            for dy in range(-rr, rr + 1):
+                d = math.hypot(du, dy)
+                if d > rr + .3:
+                    continue
+                k = th['trim'] if d > rr - .7 else (B if d < 1 else A if (du + dy) % 2 else Cc)
+                p = (cu + du, cy + dy, fixed) if axis == 'x' else (fixed, cy + dy, cu + du)
+                if not full_cube(t.at(*p) or 'air'):
+                    continue
+                t.put(*p, k)
+                q = (p[0], p[1], p[2] + out) if axis == 'x' else (p[0] + out, p[1], p[2])
+                if 'glass' in k and (t.at(*q) is None or full_cube(t.at(*q) or 'air')):
+                    t.put(*q, light)
+        return
+
+
+# ---------------------------------------------------------------- encounters: fiends that fit each place (Fiends.java), elites for guards
+MOBS = {
+    'catacomb': (['ghoul', 'crypt_archer', 'crypt_arbalist', 'grave_knight', 'gravedigger', 'plague_zombie'], ['grave_champion', 'grave_herald']),
+    'cathedral': (['feral_vampire', 'feral_scout', 'vampire_bat', 'wailing_spirit', 'grave_knight'], ['vampire_matriarch', 'feral_brute']),
+    'vampire': (['feral_vampire', 'feral_scout', 'vampire_bat', 'grave_knight'], ['vampire_matriarch', 'feral_brute']),
+    'hunter': (['zealot_hunter', 'zealot_marksman', 'crypt_archer', 'minecraft:vindicator'], ['zealot_pyrebearer', 'pyre_archer']),
+    'asylum': (['plague_zombie', 'plague_doctor', 'bloated_corpse', 'swamp_ghoul', 'wailing_spirit'], ['plague_hulk']),
+    'abbey': (['swamp_ghoul', 'bloated_corpse', 'minecraft:drowned', 'ghoul'], ['plague_hulk']),
+    'mine': (['ghoul', 'crypt_archer', 'gravedigger', 'minecraft:cave_spider'], ['grave_champion']),
+    'den': (['wild_werewolf', 'young_werewolf', 'scarred_werewolf', 'wendigo'], ['packlord_werewolf']),
+    'fort': (['zealot_hunter', 'zealot_marksman', 'crypt_arbalist'], ['zealot_pyrebearer']),
+    'colosseum': (['wild_werewolf', 'scarred_werewolf', 'grave_knight', 'ghoul'], ['packlord_werewolf']),
+    'blood': (['minecraft:wither_skeleton', 'feral_vampire', 'vampire_bat', 'minecraft:blaze'], ['vampire_matriarch']),
+    'bone': (['minecraft:wither_skeleton', 'minecraft:skeleton', 'ash_revenant', 'wailing_spirit'], ['ossuary_brute']),
+    'forge': (['minecraft:blaze', 'minecraft:magma_cube', 'cinder_imp', 'ember_toad'], ['obsidian_sentinel']),
+    'void': (['minecraft:enderman', 'minecraft:endermite', 'wailing_spirit', 'spire_gargoyle', 'glass_wraith'], ['obsidian_sentinel']),
+    'flesh': (['blood_leech', 'gore_crawler', 'sinew_flayer', 'vein_spinner'], ['clot_golem']),
+    'ivory': (['ivory_ghoul', 'bone_chorister', 'glass_wraith', 'mourner'], ['ossuary_brute']),
+    'glacial': (['frost_wight', 'rime_wraith', 'ice_ghoul', 'winter_hound'], ['frozen_knight']),
+}
+_FIENDS = set(__import__('re').findall(r'new Kind\("(\w+)"', (ROOT / 'src/main/java/br/noctis/Fiends.java').read_text(encoding='utf-8')))
+for _k, (_m, _e) in MOBS.items():
+    for _id in _m + _e:
+        assert ':' in _id or _id in _FIENDS, ('unknown fiend', _id)
+    if _k in TH:
+        TH[_k]['mobs'] = _m
+        TH[_k]['elite'] = _e
+
 # ================================================================ jigsaw tiler
 def state_str(k):
     name, _, props = k.partition('|')
@@ -3525,14 +4323,17 @@ def emit(t, meta, variants=None):
     sid = t.id
     out_dir = DN / 'structure/dungeons' / sid
     pool_dir = W / 'template_pool/dungeons' / sid
-    for d in (out_dir, pool_dir):
+    variants = list(variants or [])
+    for d in (out_dir, pool_dir, out_dir / 'v'):
         if d.exists():
-            for p in d.glob('*'):
+            for p in d.glob('*.*'):
                 p.unlink()
     def piece_id(k):
         return sid if k == start else f'dungeons/{sid}/t{k[0]}_{k[1]}_{k[2]}'
     t.connect()
-    ymax = max(p[1] for p in t.b) + 1
+    for vt in variants:
+        vt.connect()
+    ymax = max(max(p[1] for p in vt.b) for vt in [t] + variants) + 1
     dims = (t.sx, ymax, t.sz)
     nt = [max(1, math.ceil(d / TILE)) for d in dims]
     ts = [math.ceil(dims[i] / nt[i]) for i in range(3)]
@@ -3558,10 +4359,11 @@ def emit(t, meta, variants=None):
     depth = {start: 0}
     order = [start]
     edges = 0
-    tiles_ent = {p for e in t.ent for p in [tuple(int(v) for v in e['blockPos'])]}
+    tiles_ent = {p for vt in [t] + variants for e in vt.ent for p in [tuple(int(v) for v in e['blockPos'])]}
     def good(p):
         k = t.b.get(p)
-        return k is not None and p not in t.tiles and p not in tiles_ent and not any(b in k for b in SIMPLE_BAD)
+        return (k is not None and p not in tiles_ent and not any(b in k for b in SIMPLE_BAD)
+                and all(p not in vt.tiles and not any(b in (vt.b.get(p) or '') for b in SIMPLE_BAD) for vt in [t] + variants))
     while order:
         a = order.pop(0)
         for axis in range(3):
@@ -3595,9 +4397,10 @@ def emit(t, meta, variants=None):
                     continue
                 cands.sort(reverse=True)
                 _, _, _, pa, pb = cands[0]
-                for p, q in ((pa, pb), (pb, pa)):
-                    if p not in t.b:
-                        t.b[p] = 'air' if t.b.get(q) == 'air' else t.b.get(q, 'air')
+                for vt in [t] + variants:
+                    for p, q in ((pa, pb), (pb, pa)):
+                        if p not in vt.b:
+                            vt.b[p] = 'air' if vt.b.get(q) == 'air' else vt.b.get(q, 'air')
                 used[a].add(pa); used[b].add(pb)
                 dirs = {(0, 1): 'east', (0, -1): 'west', (2, 1): 'south', (2, -1): 'north', (1, 1): 'up', (1, -1): 'down'}
                 fwd, back = dirs[(axis, sgn)], dirs[(axis, -sgn)]
@@ -3611,15 +4414,12 @@ def emit(t, meta, variants=None):
                 edges += 1
     missing = nonempty - set(depth)
     assert not missing, (sid, 'unreachable pieces', missing)
-    # write pieces
-    pieces = 0
-    for k in sorted(nonempty):
+    # write pieces: every variant of a piece shares the connector positions; identical variants are merged
+    def piece_blocks(vt, k):
         lo, hi = bounds(k)
-        size = [hi[i] - lo[i] + 1 for i in range(3)]
-        assert max(size) <= TILE, size
         palette, index, blocks = [], {}, []
         jpos = {j[0]: j for j in jig[k]}
-        def pal(key, props=None):
+        def pal(key):
             if key not in index:
                 index[key] = len(palette)
                 name, _, pr = key.partition('|')
@@ -3630,32 +4430,58 @@ def emit(t, meta, variants=None):
                     c['Properties'] = Compound({kv.split('=')[0]: String(kv.split('=')[1]) for kv in pr.split(',')})
                 palette.append(c)
             return index[key]
-        for p in sorted(buckets.get(k, []) + [j for j in jpos if j not in buckets.get(k, [])], key=lambda p: (p[1], p[0], p[2])):
-            rel = [p[i] - lo[i] for i in range(3)]
-            if p in jpos:
-                _, ori, name, target, pool, final = jpos[p]
+        cells = [q for q in vt.b if tile_of(q) == k] if vt is not t else buckets.get(k, [])
+        cells = set(cells) | set(jpos)
+        sig = []
+        for q in sorted(cells, key=lambda q: (q[1], q[0], q[2])):
+            rel = [q[i] - lo[i] for i in range(3)]
+            if q in jpos:
+                _, ori, name, target, pool, _f = jpos[q]
+                final = state_str(vt.b.get(q, 'air'))
                 e = Compound(pos=List[Int](rel), state=Int(pal(f'minecraft:jigsaw|orientation={ori}')))
                 e['nbt'] = Compound(id=String('minecraft:jigsaw'), name=String(name), target=String(target), pool=String(pool),
                                     final_state=String(final), joint=String('aligned' if ori.startswith(('up', 'down')) else 'rollable'),
                                     placement_priority=Int(0), selection_priority=Int(0))
+                sig.append((q, 'J' + final))
             else:
-                e = Compound(pos=List[Int](rel), state=Int(pal(t.b[p])))
-                if p in t.tiles:
-                    e['nbt'] = t.tiles[p]
+                e = Compound(pos=List[Int](rel), state=Int(pal(vt.b[q])))
+                if q in vt.tiles:
+                    e['nbt'] = vt.tiles[q]
+                sig.append((q, vt.b[q], str(vt.tiles.get(q, ''))))
             blocks.append(e)
         el = []
-        for e in ents.get(k, []):
+        for e in vt.ent:
             bp = [int(v) for v in e['blockPos']]
+            if tile_of(tuple(bp)) != k:
+                continue
             pos = [float(v) for v in e['pos']]
             el.append(Compound(pos=List[Double]([pos[i] - lo[i] for i in range(3)]), blockPos=List[Int]([bp[i] - lo[i] for i in range(3)]), nbt=e['nbt']))
+            sig.append(('E', tuple(bp), str(e['nbt'])))
+        return blocks, palette, el, hash(tuple(sig))
+    pieces = 0
+    files = 0
+    for k in sorted(nonempty):
+        lo, hi = bounds(k)
+        size = [hi[i] - lo[i] + 1 for i in range(3)]
+        assert max(size) <= TILE, size
         pid = piece_id(k)
-        p = DN / 'structure' / (pid + '.nbt')
-        p.parent.mkdir(parents=True, exist_ok=True)
-        File(dict(DataVersion=Int(4786), size=List[Int](size), blocks=List[Compound](blocks), palette=List[Compound](palette),
-                  entities=List[Compound](el))).save(p, gzipped=True)
+        seen_sig = set()
+        locs = []
+        for i, vt in enumerate([t] + variants):
+            blocks, palette, el, sig = piece_blocks(vt, k)
+            if sig in seen_sig:
+                continue
+            seen_sig.add(sig)
+            loc = pid if i == 0 else f'dungeons/{sid}/v/t{k[0]}_{k[1]}_{k[2]}_v{i}'
+            p = DN / 'structure' / (loc + '.nbt')
+            p.parent.mkdir(parents=True, exist_ok=True)
+            File(dict(DataVersion=Int(4786), size=List[Int](size), blocks=List[Compound](blocks), palette=List[Compound](palette),
+                      entities=List[Compound](el))).save(p, gzipped=True)
+            locs.append(loc)
+            files += 1
         put_json(W / 'template_pool' / (pid + '.json'), {'name': 'noctis:' + pid, 'fallback': 'minecraft:empty', 'elements': [
-            {'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': 'noctis:' + pid,
-                                      'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+            {'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': 'noctis:' + loc,
+                                      'processors': 'minecraft:empty', 'projection': 'rigid'}} for loc in locs]})
         pieces += 1
     # structure, reach checks
     slo, shi = bounds(start)
@@ -3680,16 +4506,18 @@ def emit(t, meta, variants=None):
         sj['start_height'] = {'absolute': -1 - t.G + meta.get('lift', 0)}
         sj['project_start_to_heightmap'] = meta.get('heightmap', 'WORLD_SURFACE_WG')
     put_json(W / 'structure' / (sid + '.json'), sj)
-    return dict(pieces=pieces, depth=max(depth.values()), dims=dims, grid=nt, mdc=mdc)
+    return dict(pieces=pieces, files=files, depth=max(depth.values()), dims=dims, grid=nt, mdc=mdc)
 
 
 # ================================================================ loot
-SETS = {'vampire': ['vesper', 'strigoi', 'lilin', 'draugr'], 'werewolf': ['frost', 'moonhowl', 'bloodmaw', 'thornhide'],
+SETS = {'vampire': ['vesper', 'strigoi', 'lilin', 'draugr'], 'werewolf': ['frost', 'moonhowl', 'bloodmaw', 'thornhide', 'bjorn'],
         'hunter': ['dawn', 'gunwarden', 'arcanum', 'nightblade']}
 SETS['neutral'] = SETS['vampire'] + SETS['werewolf'] + SETS['hunter']
+SETS['bjorn'] = ['bjorn'] * 4 + ['frost', 'moonhowl', 'bloodmaw', 'thornhide']   # the Hold's own hall: its gear is half of the gear pool
 PIECES = ['helmet', 'chestplate', 'leggings', 'boots', 'blade']
 WEAPONS = {'vampire': ['crimson_scythe', 'sanguine_scythe', 'ripper_cleaver', 'twin_kukris', 'hemomancer_staff', 'vesper_aegis'],
-           'werewolf': ['moonclaw', 'moonhowl_glaive', 'bone_recurve', 'carrion_sickle', 'wolfhide_buckler', 'thornroot_staff'],
+           'werewolf': ['moonclaw', 'moonhowl_glaive', 'bone_recurve', 'carrion_sickle', 'wolfhide_buckler', 'thornroot_staff', 'skullsplitter'],
+           'bjorn': ['skullsplitter', 'moonclaw', 'carrion_sickle', 'thornroot_staff'],
            'hunter': ['silver_brand', 'hunters_crossbow', 'repeating_crossbow', 'flintlock_pistol', 'silver_flintlock', 'pepperbox_revolver',
                       'blunderbuss', 'double_barrel', 'yew_longbow', 'sunlance', 'dawn_pavise'],
            'deep': ['grave_greatsword', 'reaper_scythe', 'dragonmouth', 'ember_pistol', 'starfall_bow', 'eclipse_handcannon', 'eclipse_ward'],
@@ -3738,7 +4566,7 @@ def write_loot(sid, dim, faction, tiers):
     extra = EXTRA[dim]
     for tier in sorted(tiers):
         gear_t = [lo_t, mid_t, hi_t][tier - 1]
-        gear = [ient(f'{TIERS[gear_t]}{s}_{p}', 1, ench=tier > 1) for s in sets for p in PIECES]
+        gear = [ient(f'{TIERS[gear_t]}{s}_{p}', 1, ench=tier > 1) for s in sets for p in PIECES if s != 'bjorn' or f'{TIERS[gear_t]}{s}_{p}' in ITEMS]
         pools = [
             {'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 5 + tier}, 'entries':
                 [ient('minecraft:' + a, w, lo, hi) for a, w, lo, hi in VAN[min(3, tier + (1 if dim != 'overworld' else 0))]]},
@@ -3752,6 +4580,20 @@ def write_loot(sid, dim, faction, tiers):
                 gear + [ient(w, 3) for w in weps if w in ITEMS] + [{'type': 'minecraft:empty', 'weight': max(1, len(gear) * (4 - tier))}]},
             {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:book', 'weight': 3,
                                       'functions': [{'function': 'minecraft:enchant_randomly'}]}, {'type': 'minecraft:empty', 'weight': 4 - tier}]}]
+        if faction == 'bjorn':
+            # the Hold's own hoard: honey and mead stores, furs, runes, emeralds, its gear a tier above the rest, the greataxe and the oath rarely
+            own = lambda names: [ient(n_, w, lo, hi, e) for n_, w, lo, hi, e in names if n_.startswith('minecraft:') or n_ in ITEMS]
+            hoard = own([('minecraft:honey_bottle', 8, 1, 2 + tier, False), ('minecraft:honeycomb', 8, 2, 4 + 2 * tier, False), ('beast_pelt', 7, 1, 2 + tier, False),
+                         ('minecraft:emerald', 6, 1, 2 + 2 * tier, False), ('minecraft:cooked_porkchop', 5, 4, 10, False), ('minecraft:bread', 4, 3, 8, False),
+                         ('minecraft:gold_nugget', 5, 3, 9 + 3 * tier, False), ('minecraft:copper_ingot', 6, 2, 4 + 2 * tier, False),
+                         ('minecraft:iron_axe', 3, 1, 1, tier > 1), ('minecraft:shield', 3, 1, 1, tier > 1)] +
+                        [('rune_' + r, 3, 1, 1, False) for r in ('aegis', 'ward', 'fang', 'haste', 'thorn', 'fortune', 'lupus')])
+            top = own([('ascendant_bjorn_' + p, 3, 1, 1, True) for p in PIECES] + ([('exalted_bjorn_' + p, 2, 1, 1, True) for p in PIECES] if tier == 3 else []) +
+                      [('skullsplitter', 1 if tier < 3 else 3, 1, 1, True), ('oath_bjorn', 0 if tier < 3 else 1, 1, 1, False)])
+            top = [e for e in top if e['weight'] > 0]
+            pools.append({'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 3 + tier}, 'entries': hoard})
+            if top:
+                pools.append({'rolls': {'type': 'minecraft:uniform', 'min': 0, 'max': tier}, 'entries': top + [{'type': 'minecraft:empty', 'weight': 14 - 3 * tier}]})
         if tier == 3 and dim == 'gehena':
             pools.append({'rolls': 1, 'entries': [ient('seraph_feather', 1), ient('eternal_crown', 1) if 'eternal_crown' in ITEMS else ient('primordial_core', 1),
                                                   ient('primordial_core', 3), {'type': 'minecraft:empty', 'weight': 6}]})
@@ -3765,6 +4607,7 @@ SETDEF = {   # set -> spacing, separation, salt, exclusion (other set, chunks)
     'giants_nether': (36, 18, 50260003, ('noctis:vharn_citadel', 6)),
     'giants_end': (30, 15, 50260004, ('noctis:nyx_sanctum', 5)),
     'giants_gehena': (32, 16, 50260005, ('noctis:gehena_cities', 10)),
+    'bjornheim_mead_hall': (58, 24, 50260010, ('noctis:giants_overworld', 8)),
 }
 # smaller existing sets keep clear of the giants of their dimension
 SMALL = {'overworld': ['arcanum_observatory', 'bloodmaw_camp', 'dawn_chapel', 'draugr_barrow', 'frost_longhouse', 'gunwarden_watchtower',
@@ -3793,7 +4636,12 @@ def write_sets():
     for g in sorted(groups, key=lambda g: g.startswith('depths')):
         names = groups[g]
         sp, se, salt, ex = SETDEF[g]
-        pl = {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': se, 'salt': salt}
+        try:
+            import spacing as SP
+            sp, se = SP.TABLE.get(g, (sp, se))
+        except ImportError:
+            pass
+        pl = {'type': 'noctis:spread', 'spacing': sp, 'separation': se, 'salt': salt}
         if ex and set_exists(ex[0]):
             pl['exclusion_zone'] = {'other_set': ex[0], 'chunk_count': ex[1]}
         put_json(W / 'structure_set' / (g + '.json'), {'structures': [{'structure': n(k), 'weight': 1} for k in names], 'placement': pl})
@@ -3874,28 +4722,78 @@ def review(t, meta, stats):
             sheet.paste(p, (x, 0))
             x += p.width + 6
         sheet.save(SCR / f'{t.id}_4plans.png')
-    for p in SCR.glob(f'{t.id}_5*.png'):
+    for p in list(SCR.glob(f'{t.id}_5*.png')) + list(SCR.glob(f'{t.id}_6*.png')):
         p.unlink()
+    shown = []
+    pool_rooms = list(getattr(t, 'rooms', [])) + [r for vt in getattr(t, 'variant_ts', []) for r in getattr(vt, 'rooms', [])]
+    for r in sorted(pool_rooms, key=lambda r: -((r.x2 - r.x1) * (r.z2 - r.z1))):
+        if r.kind in shown or len(shown) >= 8 or r.x2 - r.x1 < 8 or r.kind in ('hall', 'vault'):
+            continue
+        shown.append(r.kind)
+        u = sub(r.owner, r.x1 - 1, r.z1 - 1, r.x2 + 1, r.z2 + 1, r.y1 - 1, r.y1 + 5)
+        u.skirt = set()
+        im = render(u, 0, maxw=760, ymin=r.y1 - 1)
+        S.label(im, f'{t.id} room: {r.kind}').save(SCR / f'{t.id}_6{len(shown)}_{r.kind}.png')
     t.closeups = [closeup(t, v[0], v[1], v[2], v[3], ymin=v[4] if len(v) > 4 else 0) for v in getattr(t, 'views', [])]
     return im
 
 
-def build(name):
+def finish_arena(t, name):
+    """Codex's arena finish (tools/arena_finish.py) on the designed template, round the main lair."""
+    import arena_finish as AF
+    if name not in AF.rooms or not getattr(t, 'main_lair', None):
+        return
+    _, x, y, z = t.main_lair
+    cx, cy, cz = x, y - 4, z
+    def edit(dx, dy, dz, material, mode='air', **attrs):
+        q = (cx + dx, cy + dy, cz + dz)
+        if q not in t.b or q in t.tiles:
+            return
+        old = t.b[q].split('|')[0].split(':')[-1]
+        if AF.blocked(old, mode):
+            return
+        t.b[q] = material + ('|' + ','.join(f'{a}={b}' for a, b in attrs.items()) if attrs else '')
+    AF.apply(name, edit)
+    for (x_, y_, z_), tag in t.tiles.items():
+        if tag.get('id') == 'minecraft:mob_spawner' and abs(x_ - cx) < 30 and abs(z_ - cz) < 30:
+            tag['Delay'] = Short(45 + (x_ * 13 + y_ * 7 + z_ * 5) % 90)
+
+
+def make(name):
     m = REG[name]
     t = m['fn']()
+    finish_arena(t, name)
     if m['kit']:
         gehena_remap(t, m['kit'])
-    if m['gore']:
-        S.GORE_PLAN[name] = m['gore']
-        S.gore_dress(t, name)
+    return t
+
+
+def build(name):
+    m = REG[name]
+    CTX.update(v=0, grid=None)
+    t = make(name)
+    ymax = max(q[1] for q in t.b) + 1
+    dims = (t.sx, ymax, t.sz)
+    nt = [max(1, math.ceil(d / TILE)) for d in dims]
+    CTX['grid'] = tuple(math.ceil(dims[i] / nt[i]) for i in range(3))
+    variants = []
+    for v in range(1, VARIANTS):
+        CTX['v'] = v
+        variants.append(make(name))
+    CTX.update(v=0, grid=None)
     errs = validate(t)
+    for vt in variants:
+        errs += [e for e in validate(vt) if e not in errs]
     for e in errs[:20]:
         print('  INVALID', name, e)
-    stats = emit(t, m)
-    write_loot(name, m['dim'], m['faction'], t.loot_tiers or {1})
+    stats = emit(t, m, variants)
+    t.variant_ts = variants
+    write_loot(name, m['dim'], m['faction'], set().union(t.loot_tiers, *[vt.loot_tiers for vt in variants]) or {1})
     stats.update(t.stats)
     stats['lairs'] = [k for k, *_ in t.lairs]
     stats['blocks'] = len(t.b)
+    stats['rooms'] = sorted({r.kind for vt in [t] + variants for r in getattr(vt, 'rooms', [])})
+    stats['variants'] = [dict(chests=vt.stats['chests'], spawners=vt.stats['spawners'], traps=vt.stats['traps']) for vt in variants]
     return t, stats
 
 
@@ -3921,48 +4819,56 @@ def main(only):
 
 
 def gallery(tiles=None, results=None):
-    """docs/gallery/dungeons-0.3.png from the review renders on disk: per built structure an overview and
-    two close-ups (arenas and interiors), two structures per row; never above 8000 px."""
+    """docs/gallery/dungeons-0.3.png from the review renders on disk: per built structure an overview,
+    two cut-away close-ups and a strip of four furnished room types (from any variant); never above 8000 px."""
     names = [k for k in REG if built(k) and (SCR / f'{k}_1se.png').is_file()]
     if not names:
         return
     stats = json.loads((SCR / 'stats.json').read_text(encoding='utf-8')) if (SCR / 'stats.json').is_file() else {}
-    CW, CH, OV = 1180, 700, 700
+    CW, CH = 1180, 730
     cols = 2
     rows = (len(names) + cols - 1) // cols
     sheet = Image.new('RGB', (cols * CW, rows * CH + 40), (14, 12, 18))
     d = ImageDraw.Draw(sheet)
     try:
         f = ImageFont.truetype('arial.ttf', 18)
-        f2 = ImageFont.truetype('arial.ttf', 14)
+        f2 = ImageFont.truetype('arial.ttf', 13)
     except Exception:
         f = f2 = ImageFont.load_default()
-    d.text((10, 10), f'Noctis 0.3 - giant dungeons ({len(names)}). Overview from the south-east; close-ups cut away to show arenas and halls.',
-           fill=(255, 210, 140), font=f)
+    d.text((10, 10), f'Noctis 0.3 - giant dungeons ({len(names)}). Overview, cut-aways, and four furnished room types per dungeon '
+                     f'(rooms are re-rolled per jigsaw piece, {VARIANTS} variants each).', fill=(255, 210, 140), font=f)
+    def fit(path, w, h):
+        c = Image.open(path).convert('RGB')
+        bb = Image.eval(c, lambda v: 255 if v > 30 else 0).getbbox()
+        if bb:
+            c = c.crop(bb)
+        c.thumbnail((w, h))
+        return c
+    boss = {0: 'Hollow Seraph', 1: 'Countess Maren', 2: 'Hrodulf', 3: 'Grandmaster Aldric', 4: 'The Gorged One', 5: 'Fenrath',
+            6: 'Witchfinder Kael', 7: 'Vharn', 8: 'Nyx', 9: 'Jarl Bjarnulf'}
     for i, k in enumerate(names):
         x0, y0 = (i % cols) * CW, 40 + (i // cols) * CH
-        im = Image.open(SCR / f'{k}_1se.png').convert('RGB')
-        bb = Image.eval(im, lambda v: 255 if v > 30 else 0).getbbox()
-        if bb:
-            im = im.crop(bb)
-        im.thumbnail((OV, CH - 60))
-        sheet.paste(im, (x0 + 4, y0 + 40))
-        ups = sorted(SCR.glob(f'{k}_5*.png'))[:2]
-        for j, u in enumerate(ups):
-            c = Image.open(u).convert('RGB')
-            bb = Image.eval(c, lambda v: 255 if v > 30 else 0).getbbox()
-            if bb:
-                c = c.crop(bb)
-            c.thumbnail((CW - OV - 16, (CH - 60) // 2 - 6))
-            sheet.paste(c, (x0 + OV + 10, y0 + 40 + j * ((CH - 60) // 2)))
-        m = REG[k]
         st_ = stats.get(k, {})
-        boss = {0: 'Hollow Seraph', 1: 'Countess Maren', 2: 'Hrodulf', 3: 'Grandmaster Aldric', 4: 'The Gorged One', 5: 'Fenrath',
-                6: 'Witchfinder Kael', 7: 'Vharn', 8: 'Nyx'}
+        ov = fit(SCR / f'{k}_1se.png', 560, 420)
+        sheet.paste(ov, (x0 + 4, y0 + 44))
+        for j, u in enumerate(sorted(SCR.glob(f'{k}_5*.png'))[:2]):
+            c = fit(u, 600, 205)
+            sheet.paste(c, (x0 + 572, y0 + 44 + j * 212))
+        allrooms = sorted(SCR.glob(f'{k}_6*.png'))
+        if not st_.get('rooms'):
+            st_['rooms'] = [u.stem.split('_')[-1] for u in allrooms]
+        pref = ['library', 'treasury', 'lab', 'ritual', 'puzzle', 'trap', 'kitchen', 'collapsed', 'torture', 'crypt', 'guard']
+        rooms_ = sorted(allrooms, key=lambda u: (pref.index(u.stem.split('_')[-1]) if u.stem.split('_')[-1] in pref else 99, u.name))[:4]
+        for j, u in enumerate(rooms_):
+            c = fit(u, 288, 240)
+            sheet.paste(c, (x0 + 4 + j * 294, y0 + 470))
+            d.text((x0 + 6 + j * 294, y0 + 712), u.stem.split('_')[-1], fill=(220, 200, 170), font=f2)
+        m = REG[k]
         lairs = ', '.join(boss[b] for b in st_.get('lairs', [])) or 'no boss'
         d.text((x0 + 8, y0 + 4), f"{k}  [{m['dim']}]  {lairs}", fill=(240, 225, 210), font=f)
         dims = st_.get('dims', ['?'] * 3)
-        d.text((x0 + 8, y0 + 24), f"{dims[0]}x{dims[2]}x{dims[1]}  pieces {st_.get('pieces', '?')}  chests {st_.get('chests', '?')}  spawners {st_.get('spawners', '?')}  traps {st_.get('traps', '?')}",
+        d.text((x0 + 8, y0 + 26), f"{dims[0]}x{dims[2]}x{dims[1]}  pieces {st_.get('pieces', '?')} ({st_.get('files', '?')} templates)  chests {st_.get('chests', '?')}  "
+                                  f"spawners {st_.get('spawners', '?')}  traps {st_.get('traps', '?')}  rooms: {', '.join(st_.get('rooms', []))}",
                fill=(190, 180, 170), font=f2)
     GAL.mkdir(parents=True, exist_ok=True)
     assert max(sheet.size) <= 8000, sheet.size

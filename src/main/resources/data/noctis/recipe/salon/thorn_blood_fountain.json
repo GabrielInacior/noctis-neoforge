@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "BVB",
+    "SSS"
+  ],
+  "key": {
+    "S": "noctis:rosestone_bricks",
+    "B": "noctis:blood_vial",
+    "V": "minecraft:bucket"
+  },
+  "result": {
+    "id": "noctis:thorn_blood_fountain",
+    "count": 1
+  }
+}

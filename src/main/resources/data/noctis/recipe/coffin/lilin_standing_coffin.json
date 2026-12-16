@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    "noctis:lilin_coffin"
+  ],
+  "result": {
+    "id": "noctis:lilin_standing_coffin",
+    "count": 1
+  }
+}

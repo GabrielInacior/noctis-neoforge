@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "SGS",
+    "SSS"
+  ],
+  "key": {
+    "S": "noctis:bonewood_planks",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "noctis:pale_wall_mirror",
+    "count": 1
+  }
+}

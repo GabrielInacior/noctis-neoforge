@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:rune_claret",
+    "noctis:rune_miasma",
+    "noctis:rune_hex",
+    "noctis:rune_barrow",
+    "noctis:rune_hoarfrost",
+    "noctis:rune_lunar",
+    "noctis:rune_frenzy",
+    "noctis:rune_briar",
+    "noctis:rune_aurora",
+    "noctis:rune_powder",
+    "noctis:rune_sigil",
+    "noctis:rune_shade"
+  ]
+}

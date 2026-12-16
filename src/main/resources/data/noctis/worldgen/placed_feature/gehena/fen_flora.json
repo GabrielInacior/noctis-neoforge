@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/fen_flora",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:in_square"
     },
     {

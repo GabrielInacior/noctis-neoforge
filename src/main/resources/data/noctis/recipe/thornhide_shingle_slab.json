@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": "noctis:thornhide_shingle"
+  },
+  "result": {
+    "id": "noctis:thornhide_shingle_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/library_globe"
+    },
+    "facing=east": {
+      "model": "noctis:block/library_globe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/library_globe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/library_globe",
+      "y": 270
+    }
+  }
+}

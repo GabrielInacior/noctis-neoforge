@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "I I",
+    "ILI",
+    "SSS"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lava_bucket",
+    "S": "noctis:cinderslate"
+  },
+  "result": {
+    "id": "noctis:cinder_crucible",
+    "count": 1
+  }
+}

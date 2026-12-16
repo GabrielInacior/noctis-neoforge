@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:bloodmaw_ridge_cap",
+    "noctis:bloodmaw_shingle_slab"
+  ],
+  "result": {
+    "id": "noctis:bloodmaw_ridge_half",
+    "count": 2
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:barrel"
+  },
+  "result": {
+    "id": "noctis:street_barrel_stack",
+    "count": 2
+  }
+}

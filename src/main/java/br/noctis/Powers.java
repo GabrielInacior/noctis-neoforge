@@ -12,32 +12,32 @@ import net.minecraft.world.entity.monster.Monster;
 final class Powers {
   static final String[][] NAMES = {
     {},
-    {"Blood Tide", "Night Rush", "Gloom", "Crimson Ward", "Soul Harvest"},
-    {"Rending Howl", "Pounce", "Frost Roar", "Iron Hide", "Moonquake"},
-    {"Sunburst", "Wind Step", "Inquest", "Sanctuary", "Judgment"}
+    {T.n("Blood Tide"), T.n("Night Rush"), T.n("Gloom"), T.n("Crimson Ward"), T.n("Soul Harvest")},
+    {T.n("Rending Howl"), T.n("Pounce"), T.n("Frost Roar"), T.n("Iron Hide"), T.n("Moonquake")},
+    {T.n("Sunburst"), T.n("Wind Step"), T.n("Inquest"), T.n("Sanctuary"), T.n("Judgment")}
   };
   static final String[][] INFO = {
     {},
     {
-      "Drain 4 HP from nearby monsters. Heal up to 6 HP.",
-      "Surge ahead with slow falling and speed.",
-      "Weaken and slow nearby monsters.",
-      "Gain absorption and regeneration for 8s.",
-      "Drain 10 HP from monsters in a wide circle. Heal up to 10 HP."
+      T.n("Drain 4 HP from nearby monsters. Heal up to 6 HP."),
+      T.n("Surge ahead with slow falling and speed."),
+      T.n("Weaken and slow nearby monsters."),
+      T.n("Gain absorption and regeneration for 8s."),
+      T.n("Drain 10 HP from monsters in a wide circle. Heal up to 10 HP.")
     },
     {
-      "Howl for 6 damage and repel nearby monsters.",
-      "Leap forward and gain Strength II for 4s.",
-      "Freeze nearby monsters in place for 5s.",
-      "Gain Resistance II and regeneration for 8s.",
-      "Slam the ground for 14 damage and throw monsters skyward."
+      T.n("Howl for 6 damage and repel nearby monsters."),
+      T.n("Leap forward and gain Strength II for 4s."),
+      T.n("Freeze nearby monsters in place for 5s."),
+      T.n("Gain Resistance II and regeneration for 8s."),
+      T.n("Slam the ground for 14 damage and throw monsters skyward.")
     },
     {
-      "Deal 5 damage and set nearby monsters ablaze.",
-      "Bound forward with speed and brief resistance.",
-      "Reveal and weaken nearby monsters for 12s.",
-      "Gain regeneration II and resistance for 8s.",
-      "Brand nearby monsters with light and deal 12 damage."
+      T.n("Deal 5 damage and set nearby monsters ablaze."),
+      T.n("Bound forward with speed and brief resistance."),
+      T.n("Reveal and weaken nearby monsters for 12s."),
+      T.n("Gain regeneration II and resistance for 8s."),
+      T.n("Brand nearby monsters with light and deal 12 damage.")
     }
   };
   static final int[] COST = {10, 12, 15, 20, 32}, CD = {5, 7, 13, 22, 30};
@@ -72,24 +72,32 @@ final class Powers {
     int lib = Arts.slot(p, i);
     if (lib >= 0 && f != 0 && !p.isSpectator() && p.isAlive()) {
       var art = Arts.ALL.get(lib);
-      int price = Math.max(1, Math.round((Arts.cost(p, art) - Bloodline.artDiscount(p)) * Trinkets.artCost(p)));
+      int price = Math.max(1, Math.round((Arts.cost(p, art) * Mastery.cost(p, art.id()) - Bloodline.artDiscount(p)) * Trinkets.artCost(p)));
       if (active(p, "cast" + i) || active(p, "lock") || get(p, "power") < price) {
-        say(p, "§7Check your energy and cooldown.");
+        say(p, T.tr("§7Check your energy and cooldown."));
         return;
       }
-      if (!Arts.cast(p, art)) {
-        say(p, "§7No target in sight.");
+      boolean cast;
+      Mastery.begin(p, art);
+      try {
+        cast = Arts.cast(p, art);
+      } finally {
+        Mastery.end();
+      }
+      if (!cast) {
+        say(p, T.tr("§7No target in sight."));
         return;
       }
       gain(p, -price);
       data(p).putLong("lock", now(p) + 10);
-      data(p).putLong("cast" + i, now(p) + Math.round(20 * Arts.cooldown(p, art) * Web.cooldown(p)));
+      data(p).putLong("cast" + i, now(p) + Math.round(20 * Arts.cooldown(p, art) * Web.cooldown(p) * Mastery.cooldown(p, art.id())));
+      Mastery.gain(p, art, 1);
       // Equipped arts already dispatch their own shape. Do not overlay the innate slot effect.
-      say(p, "§6✦ " + art.name());
+      say(p, T.tr("§6✦ %s", art.title()));
       return;
     }
     if (f == 0 || p.isSpectator() || !p.isAlive() || !has(t, ACTIVE[i])) {
-      say(p, "§7Learn this art in the Grimoire.");
+      say(p, T.tr("§7Learn this art in the Pact Menu."));
       return;
     }
     int price = Math.max(1, Math.round((cost(t, i) - Bloodline.artDiscount(p)) * Trinkets.artCost(p)));
@@ -99,7 +107,7 @@ final class Powers {
       put(p, "power", price);
     }
     if (active(p, "cast" + i) || active(p, "lock") || get(p, "power") < price) {
-      say(p, "§7Check your energy and cooldown.");
+      say(p, T.tr("§7Check your energy and cooldown."));
       return;
     }
     var l = p.level();
@@ -118,7 +126,7 @@ final class Powers {
     targets.sort(Comparator.comparingDouble(m -> m.distanceToSqr(p)));
     if (targets.size() > 16) targets = targets.subList(0, 16);
     if (i % 2 == 0 && targets.isEmpty()) {
-      say(p, "§7No monsters in sight.");
+      say(p, T.tr("§7No monsters in sight."));
       return;
     }
     gain(p, -price);
@@ -130,9 +138,7 @@ final class Powers {
     l.playSound(
         null,
         p.blockPosition(),
-        f == 1
-            ? SoundEvents.EVOKER_CAST_SPELL
-            : f == 2 ? SoundEvents.RAVAGER_ROAR : SoundEvents.BEACON_ACTIVATE,
+        Sounds.get("innate."+f+"."+i),
         SoundSource.PLAYERS,
         .65f,
         1.3f - i * .11f);
@@ -182,6 +188,6 @@ final class Powers {
       if (f == 1 && hits > 0) p.heal(Math.min(i == 0 ? 6 : 10, hits * (i == 0 ? 2 : 4)));
     }
     SpellCue.pact(p,f,i==4?SpellCue.Style.CROWN:SpellCue.Style.SIGIL);
-    say(p, "§6✦ " + NAMES[f][i]);
+    say(p, T.tr("§6✦ %s", T.tr(NAMES[f][i])));
   }
 }

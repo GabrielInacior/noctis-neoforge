@@ -1,0 +1,853 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 2
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_vitae",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_fang",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_aegis",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_gale",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_leech",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ember",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_rime",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_thorn",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_umbra",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_haste",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ward",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_fortune",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_venom",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_stag",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_tide",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_feather",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_gloam",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_brand",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_claret",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_miasma",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_hex",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_barrow",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_hoarfrost",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_lunar",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_frenzy",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_briar",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_aurora",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_powder",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_sigil",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_shade",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_vitae",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_fang",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_aegis",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_gale",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_leech",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ember",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_rime",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_thorn",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_umbra",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_haste",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_ward",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_fortune",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_venom",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_stag",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_tide",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_feather",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_gloam",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_brand",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_claret",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_miasma",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_hex",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_barrow",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_hoarfrost",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_lunar",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_frenzy",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_briar",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_aurora",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_powder",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_sigil",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rune_shade",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "noctis:rune_quality": 1,
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "flawless"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "options": "#noctis:in_dungeon_loot",
+              "only_compatible": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:crimson_cincture",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bloodrose_clasp",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vein_charm",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:pelt_girdle",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:moon_tooth_brooch",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:packmate_charm",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:bandolier_belt",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:sunburst_pin",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:hunters_token",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:vermilion_band",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blaze_sash",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:wither_rose_pin",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 14
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blank_rune",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:antivenom_vial",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:rosewater_vial",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:feverfew_tincture",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "noctis:blood_vial",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 10
+        }
+      ]
+    }
+  ],
+  "random_sequence": "noctis:injects/tier2_rich"
+}

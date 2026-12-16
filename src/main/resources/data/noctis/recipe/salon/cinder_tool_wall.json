@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "SSS",
+    "ITH",
+    "SSS"
+  ],
+  "key": {
+    "S": "noctis:cinderwood_planks",
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:iron_pickaxe",
+    "H": "minecraft:iron_axe"
+  },
+  "result": {
+    "id": "noctis:cinder_tool_wall",
+    "count": 1
+  }
+}

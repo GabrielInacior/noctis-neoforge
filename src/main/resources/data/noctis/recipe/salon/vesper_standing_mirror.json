@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GGG",
+    "GMG",
+    "PIP"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "M": "minecraft:glass_pane",
+    "P": "noctis:mournwood_planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "noctis:vesper_standing_mirror",
+    "count": 1
+  }
+}

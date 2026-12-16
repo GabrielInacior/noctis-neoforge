@@ -11,8 +11,35 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 record Ledger(
-    int entity, int path, int tree, int xp, int energy, int seal, int delay, long timers, int rep)
+    int entity,
+    int path,
+    int tree,
+    int xp,
+    int energy,
+    int seal,
+    int delay,
+    long timers,
+    int rep,
+    long oaths,
+    long orders)
     implements CustomPacketPayload {
+  Ledger(
+      int entity,
+      int path,
+      int tree,
+      int xp,
+      int energy,
+      int seal,
+      int delay,
+      long timers,
+      int rep) {
+    this(entity, path, tree, xp, energy, seal, delay, timers, rep, 0L, 0L);
+  }
+
+  int standing(int i) {
+    return (int) ((i < 8 ? oaths >>> (i * 8) : orders >>> ((i - 8) * 8)) & 255) - 100;
+  }
+
   static final Type<Ledger> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "ledger"));
   static final StreamCodec<FriendlyByteBuf, Ledger> CODEC =
       StreamCodec.of(
@@ -26,6 +53,8 @@ record Ledger(
             b.writeVarInt(l.delay);
             b.writeLong(l.timers);
             b.writeInt(l.rep);
+            b.writeLong(l.oaths);
+            b.writeLong(l.orders);
           },
           b ->
               new Ledger(
@@ -37,14 +66,22 @@ record Ledger(
                   b.readVarInt(),
                   b.readVarInt(),
                   b.readLong(),
-                  b.readInt()));
+                  b.readInt(),
+                  b.readLong(),
+                  b.readLong()));
 
   public Type<Ledger> type() {
     return TYPE;
   }
 
   static void register(RegisterPayloadHandlersEvent e) {
-    e.registrar("4").playToClient(SpellCue.TYPE, SpellCue.CODEC).playToClient(TYPE, CODEC).playToClient(Web.Sync.TYPE, Web.Sync.CODEC).playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC).playToClient(Hall.Open.TYPE, Hall.Open.CODEC);
+    e.registrar("5")
+        .playToClient(SpellCue.TYPE, SpellCue.CODEC)
+        .playToClient(TYPE, CODEC)
+        .playToClient(Web.Sync.TYPE, Web.Sync.CODEC)
+        .playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC)
+        .playToClient(Forms.State.TYPE, Forms.State.CODEC)
+        .playToClient(Hall.Open.TYPE, Hall.Open.CODEC);
   }
 
   static void open(ServerPlayer p) {
@@ -56,6 +93,10 @@ record Ledger(
   }
 
   static void screen(ServerPlayer p, int mode) {
+    if (mode != -3 && get(p, "path") == 0) {
+      say(p, T.tr("§6Use the Noctis Atlas to learn how to bind a pact."));
+      return;
+    }
     if (p.connection != null && p.connection.hasChannel(TYPE))
       PacketDistributor.sendToPlayer(
           p,
@@ -71,9 +112,13 @@ record Ledger(
                   | ((long) get(p, "gateStage") << 50)
                   | ((long) get(p, "royals") << 52)
                   | ((long) get(p, "alchemy") << 55),
-              Clans.standings(p) | (get(p, "wins") << 24) | (active(p, "end") ? 1 << 27 : 0)
+              Clans.standings(p)
+                  | (get(p, "wins") << 24)
+                  | (active(p, "end") ? 1 << 27 : 0)
                   | (Veil.bloodMoon(p.level()) ? 1 << 28 : 0)
-                  | (Bloodline.line(p) < 0 ? 0 : Bloodline.line(p) % 4 + 1) << 29));
+                  | (Bloodline.line(p) < 0 ? 0 : Bloodline.place(Bloodline.line(p)) + 1) << 29,
+              OathStanding.pack(p, 0, 8),
+              OathStanding.pack(p, 8, 5)));
   }
 
   static void form(ServerPlayer p, int path) {
@@ -107,7 +152,9 @@ record Ledger(
   /** Sworn bloodline index, or -1. */
   int line() {
     int v = rep >>> 29 & 7;
-    return v == 0 || path == 0 ? -1 : (path - 1) * 4 + v - 1;
+    if (v == 0 || path == 0) return -1;
+    int[] all = Bloodline.linesOf(path);
+    return all[Math.min(v - 1, all.length - 1)];
   }
 
   boolean bloodMoon() {
@@ -123,6 +170,6 @@ record Ledger(
   }
 
   int points() {
-    return Math.min(16, xp / 5) - Integer.bitCount(tree);
+    return Math.max(0, Math.min(16, xp / 5) - Integer.bitCount(tree));
   }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#noctis:has_structure/bjornheim_mead_hall",
+  "max_distance_from_center": {
+    "horizontal": 74,
+    "vertical": 73
+  },
+  "size": 3,
+  "spawn_overrides": {},
+  "start_pool": "noctis:bjornheim_mead_hall",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": false,
+  "start_height": {
+    "absolute": -23
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

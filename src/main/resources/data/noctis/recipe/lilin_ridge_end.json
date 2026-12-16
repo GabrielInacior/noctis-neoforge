@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctis:lilin_ridge_cap",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:lilin_ridge_end",
+    "count": 1
+  }
+}

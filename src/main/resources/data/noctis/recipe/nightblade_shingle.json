@@ -1,0 +1,12 @@
+{
+  "category": "decorations",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:polished_blackstone_bricks",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "noctis:nightblade_shingle",
+    "count": 4
+  }
+}

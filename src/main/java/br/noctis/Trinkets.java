@@ -28,30 +28,34 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Amulets made from what monsters drop. Using one attunes it: it leaves the inventory and
- * takes one of your amulet slots (two, a third at Blood Level 30, a fourth at 60). Using an
- * amulet when the slots are full returns the oldest one. Sneak-use any amulet to list them.
+ * The twelve first-pass amulets, made from what monsters drop. Their effects live here; where they
+ * are worn, their categories and Blood Levels belong to {@link Accessories}, which also owns the
+ * slots, the screen and the stat table of the newer pieces.
  */
 final class Trinkets {
-  record Amulet(String id, String name, String info, String... recipe) {}
+  record Amulet(String id, String name, String info, String... recipe) {
+    Component title() {
+      return T.tr(name);
+    }
+  }
 
   static final List<Amulet> ALL = List.of(
-      new Amulet("fang_pendant", "Fang Pendant", "Melee hits steal 6% as health.", "vampire_fang", "vampire_fang", "minecraft:string", "minecraft:gold_nugget"),
-      new Amulet("pelt_totem", "Pelt Totem", "+1.5 attack damage; faster at night.", "beast_pelt", "beast_pelt", "minecraft:bone", "minecraft:string"),
-      new Amulet("grave_charm", "Grave Charm", "Take 25% less damage from the undead.", "grave_dust", "grave_dust", "cursed_bone", "minecraft:iron_nugget"),
-      new Amulet("ghostlight_locket", "Ghostlight Locket", "Night vision; 12% chance to slip through a blow.", "ectoplasm", "ectoplasm", "minecraft:glass_pane", "minecraft:gold_nugget"),
-      new Amulet("rimeheart_amulet", "Rimeheart Amulet", "Attackers are chilled; you never freeze.", "rime_heart", "minecraft:packed_ice", "minecraft:string", "moonsteel"),
-      new Amulet("bone_ward", "Bone Ward", "+4 armor and +10% knockback resistance.", "cursed_bone", "cursed_bone", "cursed_bone", "minecraft:iron_ingot"),
-      new Amulet("ember_heart", "Ember Heart", "Fire resistance; your blows ignite.", "ember_core", "ember_core", "minecraft:blaze_powder", "minecraft:gold_ingot"),
-      new Amulet("zealots_seal", "Zealot's Seal", "+25% damage to vampires and werewolves.", "zealot_sigil", "zealot_sigil", "sunstone", "minecraft:paper"),
-      new Amulet("blood_moon_pendant", "Blood Moon Pendant", "+15 energy capacity and +20% energy gain.", "vampire_fang", "eclipse_shard", "blood_vial", "minecraft:gold_ingot"),
-      new Amulet("wolfking_torc", "Wolfking's Torc", "+2 hearts; kills grant Speed for 3s.", "beast_pelt", "rime_heart", "fang_crown", "minecraft:gold_ingot"),
-      new Amulet("inquisitor_rosary", "Inquisitor's Rosary", "Arts cost 15% less.", "zealot_sigil", "ectoplasm", "dawn_sigil", "minecraft:gold_ingot"),
-      new Amulet("seraph_feather", "Seraph's Feather", "+4 hearts, slow falling and 10% less damage.", "primordial_core", "ectoplasm", "ectoplasm", "minecraft:feather"));
+      new Amulet("fang_pendant", T.n("Fang Pendant"), T.n("Melee hits steal 6% as health."), "vampire_fang", "vampire_fang", "minecraft:string", "minecraft:gold_nugget"),
+      new Amulet("pelt_totem", T.n("Pelt Totem"), T.n("+1.5 attack damage; faster at night."), "beast_pelt", "beast_pelt", "minecraft:bone", "minecraft:string"),
+      new Amulet("grave_charm", T.n("Grave Charm"), T.n("Take 25% less damage from the undead."), "grave_dust", "grave_dust", "cursed_bone", "minecraft:iron_nugget"),
+      new Amulet("ghostlight_locket", T.n("Ghostlight Locket"), T.n("Night vision; 12% chance to slip through a blow."), "ectoplasm", "ectoplasm", "minecraft:glass_pane", "minecraft:gold_nugget"),
+      new Amulet("rimeheart_amulet", T.n("Rimeheart Amulet"), T.n("Attackers are chilled; you never freeze."), "rime_heart", "minecraft:packed_ice", "minecraft:string", "moonsteel"),
+      new Amulet("bone_ward", T.n("Bone Ward"), T.n("+4 armor and +10% knockback resistance."), "cursed_bone", "cursed_bone", "cursed_bone", "minecraft:iron_ingot"),
+      new Amulet("ember_heart", T.n("Ember Heart"), T.n("Fire resistance; your blows ignite."), "ember_core", "ember_core", "minecraft:blaze_powder", "minecraft:gold_ingot"),
+      new Amulet("zealots_seal", T.n("Zealot's Seal"), T.n("+25% damage to vampires and werewolves."), "zealot_sigil", "zealot_sigil", "sunstone", "minecraft:paper"),
+      new Amulet("blood_moon_pendant", T.n("Blood Moon Pendant"), T.n("+15 energy capacity and +20% energy gain."), "vampire_fang", "eclipse_shard", "blood_vial", "minecraft:gold_ingot"),
+      new Amulet("wolfking_torc", T.n("Wolfking's Torc"), T.n("+2 hearts; kills grant Speed for 3s."), "beast_pelt", "rime_heart", "fang_crown", "minecraft:gold_ingot"),
+      new Amulet("inquisitor_rosary", T.n("Inquisitor's Rosary"), T.n("Arts cost 15% less."), "zealot_sigil", "ectoplasm", "dawn_sigil", "minecraft:gold_ingot"),
+      new Amulet("seraph_feather", T.n("Seraph's Feather"), T.n("+4 hearts, slow falling and 10% less damage."), "primordial_core", "ectoplasm", "ectoplasm", "minecraft:feather"));
 
   static void init() {
     for (var a : ALL)
-      Foundry.items.put(a.id, ITEMS.registerItem(a.id, p -> new Charm(p.stacksTo(1).rarity(a.id.equals("seraph_feather") ? Rarity.EPIC : Rarity.UNCOMMON), a)));
+      Foundry.items.put(a.id, ITEMS.registerItem(a.id, p -> new Accessories.Wear(p.stacksTo(1).rarity(a.id.equals("seraph_feather") ? Rarity.EPIC : Rarity.UNCOMMON), a.id)));
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(Trinkets::tick);
     bus.addListener(Trinkets::incoming);
@@ -60,70 +64,12 @@ final class Trinkets {
     bus.addListener(Trinkets::tooltip);
   }
 
-  static int slots(Player p) {
-    int level = Web.level(p);
-    return 2 + (level >= 30 ? 1 : 0) + (level >= 60 ? 1 : 0);
-  }
-
   static List<String> worn(Player p) {
-    var list = new ArrayList<String>();
-    for (int i = 0; i < 4; i++) {
-      String id = data(p).getStringOr("amulet" + i, "");
-      if (!id.isEmpty()) list.add(id);
-    }
-    return list;
+    return Accessories.worn(p);
   }
 
   static boolean wears(Player p, String id) {
-    return get(p, "path") != 0 && worn(p).contains(id);
-  }
-
-  static void store(Player p, List<String> list) {
-    for (int i = 0; i < 4; i++) {
-      if (i < list.size()) data(p).putString("amulet" + i, list.get(i));
-      else data(p).remove("amulet" + i);
-    }
-  }
-
-  static class Charm extends Item {
-    final Amulet amulet;
-
-    Charm(Properties p, Amulet a) {
-      super(p);
-      amulet = a;
-    }
-
-    @Override
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
-      if (!(user instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
-      var list = worn(p);
-      if (p.isShiftKeyDown()) {
-        say(p, "§6Amulets §7(" + list.size() + " / " + slots(p) + "): §f" + (list.isEmpty() ? "none" : String.join(", ", list.stream().map(id -> Foundry.item(id).getDefaultInstance().getHoverName().getString()).toList())));
-        return InteractionResult.SUCCESS;
-      }
-      if (get(p, "path") == 0) {
-        say(p, "§7Only a bound soul can attune an amulet.");
-        return InteractionResult.FAIL;
-      }
-      if (list.contains(amulet.id)) {
-        say(p, "§7You already wear a " + amulet.name + ".");
-        return InteractionResult.FAIL;
-      }
-      if (list.size() >= slots(p)) {
-        String old = list.removeFirst();
-        Foundry.reward(p, Foundry.item(old));
-        say(p, "§7" + Foundry.item(old).getDefaultInstance().getHoverName().getString() + " returns to your pack.");
-      }
-      list.add(amulet.id);
-      store(p, list);
-      Foundry.consume(p, p.getItemInHand(hand));
-      if (p.isCreative()) p.getItemInHand(hand).shrink(1);
-      p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1, .8f);
-      p.level().sendParticles(ParticleTypes.ENCHANT, p.getX(), p.getY() + 1.2, p.getZ(), 30, .4, .5, .4, .5);
-      say(p, "§6✦ " + amulet.name + " attuned §7• " + amulet.info);
-      Deeds.award(p, "amulet");
-      return InteractionResult.SUCCESS;
-    }
+    return Accessories.wears(p, id);
   }
 
   static void tick(PlayerTickEvent.Post e) {
@@ -172,28 +118,26 @@ final class Trinkets {
   /** Called by Noctis on a monster kill. */
   static void kill(ServerPlayer p) {
     if (wears(p, "wolfking_torc")) buff(p, MobEffects.SPEED, 60, 1);
+    Accessories.kill(p);
+    GearEnergy.kill(p);
   }
 
   static int capacity(Player p) {
-    return wears(p, "blood_moon_pendant") ? 15 : 0;
+    return (wears(p, "blood_moon_pendant") ? 15 : 0) + Accessories.capacity(p) + (p instanceof ServerPlayer sp ? Runes.capacity(sp) : 0);
   }
 
   static float gain(Player p) {
-    return wears(p, "blood_moon_pendant") ? 1.2f : 1;
+    float k = (wears(p, "blood_moon_pendant") ? 1.2f : 1) * Accessories.energyGain(p) * (p instanceof ServerPlayer sp ? Runes.energyGain(sp) : 1);
+    return p.hasEffect(Brews.BLOOD_FEVER) ? k * .5f : k;
   }
 
   static float artCost(Player p) {
-    return wears(p, "inquisitor_rosary") ? .85f : 1;
+    return (wears(p, "inquisitor_rosary") ? .85f : 1) * Accessories.artCost(p) * (p instanceof ServerPlayer sp ? Runes.artCost(sp) : 1);
   }
 
   static void tooltip(ItemTooltipEvent e) {
     var id = Runes.key(e.getItemStack());
-    for (var a : ALL)
-      if (a.id.equals(id)) {
-        e.getToolTip().add(Component.literal(a.info).withStyle(ChatFormatting.GRAY));
-        e.getToolTip().add(Component.literal("Use to attune • Sneak-use to list").withStyle(ChatFormatting.DARK_GRAY));
-      }
     for (var m : Spoils.MATERIALS)
-      if (m[0].equals(id)) e.getToolTip().add(Component.literal("Material • amulets, alchemy and contracts").withStyle(ChatFormatting.DARK_GRAY));
+      if (m[0].equals(id)) e.getToolTip().add(T.tr("Material • amulets, alchemy and contracts").withStyle(ChatFormatting.DARK_GRAY));
   }
 }
