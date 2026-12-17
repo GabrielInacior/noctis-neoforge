@@ -1,0 +1,151 @@
+{
+ "id": "chh_6b",
+ "nodes": {
+  "deny": {
+   "line": "noctis.dlg.chh_6b.deny",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6b.deny.o1"
+    },
+    {
+     "go": "ward",
+     "text": "noctis.dlg.chh_6b.deny.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "flash": {
+   "line": "noctis.dlg.chh_6b.flash",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "esteem:-3"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6b.flash.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false",
+      "esteem:-3"
+     ],
+     "go": "deny",
+     "text": "noctis.dlg.chh_6b.flash.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "speak": {
+   "line": "noctis.dlg.chh_6b.speak",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "conscience:-1"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6b.speak.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false",
+      "conscience:+1"
+     ],
+     "go": "deny",
+     "text": "noctis.dlg.chh_6b.speak.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chh_6b.start",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "conscience:-1"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6b.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false",
+      "conscience:+1"
+     ],
+     "go": "deny",
+     "text": "noctis.dlg.chh_6b.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "speak",
+     "text": "noctis.dlg.chh_6b.start.o3"
+    },
+    {
+     "go": "flash",
+     "if": [
+      "art:flash_powder"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_6b.start.o4",
+     "why": "noctis.dlg.chh_6b.start.o4.why"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.chh_6b.truth",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "esteem:-2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6b.truth.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified",
+      "esteem:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6b.truth.o2"
+    }
+   ]
+  },
+  "ward": {
+   "line": "noctis.dlg.chh_6b.ward",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6b.ward.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "helena",
+ "tags": [
+  "char:helena",
+  "faction:dawn",
+  "arc:6b",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_5",
+  "needs:flag:chh_tomas_hidden"
+ ]
+}

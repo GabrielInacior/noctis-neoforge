@@ -1,0 +1,64 @@
+{
+ "id": "gideon_4a",
+ "nodes": {
+  "faster": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4a.faster"
+  },
+  "share": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4a.share"
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_4a.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+6",
+      "rumour:player_mercy"
+     ],
+     "go": "faster",
+     "text": "noctis.dlg.gideon_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:amends",
+      "esteem:penitent:+4"
+     ],
+     "go": "widow",
+     "text": "noctis.dlg.gideon_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "give:noctis:spirit_pearl*2",
+      "conscience:-1"
+     ],
+     "go": "share",
+     "if": [
+      "conscience<=-3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_4a.start.o3",
+     "why": "noctis.dlg.gideon_4a.start.o3.why"
+    }
+   ]
+  },
+  "widow": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4a.widow"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:4a",
+  "needs:flag:seen_gideon_3",
+  "needs:flag:gideon_burned"
+ ]
+}

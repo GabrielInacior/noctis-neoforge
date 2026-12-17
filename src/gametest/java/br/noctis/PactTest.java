@@ -480,9 +480,15 @@ public final class PactTest {
     WorldBrainTest.run(test, p);
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
+    NemesisTest.run(test, p);
+    NemesisBodyTest.run(test, p);
+    QuestTest.run(test, p);
+    DialogueTest.run(test, p);
+    ElderTest.run(test);
     GuideTest.run(test, p);
     TabsTest.run(test);
     FormStatsTest.run(test);
+    LessonsTest.run(test);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");
@@ -528,13 +534,12 @@ public final class PactTest {
           }
         test.assertTrue(hallLevel.getBlockState(new BlockPos(Hall.originX(i)+5,Hall.FLOOR+1,5)).is(Decor.base("hall_return_stone")),"Exit intact");
         int foreign = i == 1 ? 4 : 0;
-        Hall.choose(p, foreign);
-        test.assertTrue(Bloodline.line(p) < 0 && p.level().dimension() == Hall.KEY, "A foreign pact's altar refuses");
-        Hall.choose(p, (i - 1) * 4 + 1);
-        test.assertTrue(Bloodline.line(p) == (i - 1) * 4 + 1, "Sworn in the hall");
+        test.assertTrue(!Hall.choose(p, foreign) && !Hall.choose(p, (i - 1) * 4 + 1) && Bloodline.line(p) < 0 && p.level().dimension() == Hall.KEY, "No oath without a conversation with the Elder");
+        test.assertTrue(ElderTest.swear(p, (i - 1) * 4 + 1), "Sworn at the Elder's altar");
         test.assertTrue(p.level().dimension() == home && Math.abs(p.getX() - hx) < 1 && Math.abs(p.getZ() - hz) < 1 && Math.abs(p.getY() - hy) < 3, "Returned to the same place");
         if (i==1) test.assertTrue(data(p).getLongOr("shroud",0)>=now(p)+600,"Vampire oath shelter");
-        test.assertTrue(!Hall.enter(p), "A sworn player has no business in the hall");
+        test.assertTrue(Hall.enter(p), "A sworn player may visit their Elder");
+        Hall.leave(p);
         data(p).remove("line");
         put(p, "line", 0);
         // Leaving by the stone keeps the pact schoolless and still returns the player.

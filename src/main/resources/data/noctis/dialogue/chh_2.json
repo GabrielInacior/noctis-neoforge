@@ -1,0 +1,203 @@
+{
+ "id": "chh_2",
+ "nodes": {
+  "after_fast": {
+   "line": "noctis.dlg.chh_2.after_fast",
+   "options": [
+    {
+     "go": "easier",
+     "text": "noctis.dlg.chh_2.after_fast.o1"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "bucket",
+     "text": "noctis.dlg.chh_2.after_fast.o2"
+    }
+   ]
+  },
+  "after_hem": {
+   "line": "noctis.dlg.chh_2.after_hem",
+   "options": [
+    {
+     "go": "easier",
+     "text": "noctis.dlg.chh_2.after_hem.o1"
+    },
+    {
+     "do": [
+      "esteem:-1",
+      "conscience:-1"
+     ],
+     "go": "bucket",
+     "text": "noctis.dlg.chh_2.after_hem.o2"
+    }
+   ]
+  },
+  "below": {
+   "line": "noctis.dlg.chh_2.below",
+   "options": [
+    {
+     "do": [
+      "flag:chh_finished_hem",
+      "conscience:-1"
+     ],
+     "go": "hem",
+     "text": "noctis.dlg.chh_2.below.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_named_first"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.chh_2.below.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "now",
+     "text": "noctis.dlg.chh_2.below.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "npc"
+  },
+  "bucket": {
+   "end": true,
+   "line": "noctis.dlg.chh_2.bucket",
+   "speaker": "narrator"
+  },
+  "easier": {
+   "line": "noctis.dlg.chh_2.easier",
+   "options": [
+    {
+     "do": [
+      "give:noctis:sharpened_stake*1",
+      "esteem:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_2.easier.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "give:noctis:sharpened_stake*1",
+      "conscience:-1"
+     ],
+     "go": "resist",
+     "text": "noctis.dlg.chh_2.easier.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "hem": {
+   "line": "noctis.dlg.chh_2.hem",
+   "options": [
+    {
+     "go": "after_hem",
+     "text": "noctis.dlg.chh_2.hem.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "marked": {
+   "line": "noctis.dlg.chh_2.marked",
+   "options": [
+    {
+     "go": "after_fast",
+     "text": "noctis.dlg.chh_2.marked.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "after_hem",
+     "text": "noctis.dlg.chh_2.marked.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "named": {
+   "line": "noctis.dlg.chh_2.named",
+   "options": [
+    {
+     "do": [
+      "flag:chh_finished_hem",
+      "conscience:-1"
+     ],
+     "go": "hem",
+     "text": "noctis.dlg.chh_2.named.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "now",
+     "text": "noctis.dlg.chh_2.named.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "npc"
+  },
+  "now": {
+   "line": "noctis.dlg.chh_2.now",
+   "options": [
+    {
+     "go": "after_fast",
+     "text": "noctis.dlg.chh_2.now.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "resist": {
+   "end": true,
+   "line": "noctis.dlg.chh_2.resist"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_2.start",
+   "options": [
+    {
+     "go": "below",
+     "text": "noctis.dlg.chh_2.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.chh_2.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "marked",
+     "if": [
+      "art:hunters_mark"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_2.start.o3",
+     "why": "noctis.dlg.chh_2.start.o3.why"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.chh_2.why",
+   "options": [
+    {
+     "go": "below",
+     "text": "noctis.dlg.chh_2.why.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "edric",
+ "tags": [
+  "char:edric",
+  "faction:dawn",
+  "arc:2",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_1"
+ ]
+}

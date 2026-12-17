@@ -1,0 +1,74 @@
+{
+ "id": "sabine_4b",
+ "nodes": {
+  "broom": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4b.broom"
+  },
+  "read": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4b.read"
+  },
+  "salt": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4b.salt"
+  },
+  "start": {
+   "line": "noctis.dlg.sabine_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:penitent:+6",
+      "give:noctis:rosewater_vial*3"
+     ],
+     "go": "broom",
+     "text": "noctis.dlg.sabine_4b.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2",
+      "quest.start:funeral",
+      "rumour:player_feared"
+     ],
+     "go": "salt",
+     "text": "noctis.dlg.sabine_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "ripple:5d:set_sabine_names_read",
+      "esteem:penitent:+10"
+     ],
+     "go": "read",
+     "if": [
+      "esteem>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sabine_4b.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.sabine_4b.start.o3.why"
+    },
+    {
+     "go": "wait",
+     "text": "noctis.dlg.sabine_4b.start.o4"
+    }
+   ]
+  },
+  "wait": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4b.wait"
+  }
+ },
+ "speaker": "sabine",
+ "tags": [
+  "char:sabine",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:4b",
+  "needs:flag:seen_sabine_3",
+  "needs:flag:sabine_exposed"
+ ]
+}

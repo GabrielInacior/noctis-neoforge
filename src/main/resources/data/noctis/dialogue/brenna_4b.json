@@ -1,0 +1,71 @@
+{
+ "id": "brenna_4b",
+ "nodes": {
+  "cold": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4b.cold"
+  },
+  "right": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4b.right"
+  },
+  "rite": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4b.rite"
+  },
+  "silence": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4b.silence"
+  },
+  "start": {
+   "line": "noctis.dlg.brenna_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+4"
+     ],
+     "go": "silence",
+     "text": "noctis.dlg.brenna_4b.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:funeral",
+      "esteem:+2"
+     ],
+     "go": "rite",
+     "text": "noctis.dlg.brenna_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "right",
+     "text": "noctis.dlg.brenna_4b.start.o3"
+    },
+    {
+     "do": [
+      "grudge:+4",
+      "esteem:+2"
+     ],
+     "go": "cold",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_4b.start.o4",
+     "why": "noctis.dlg.brenna_4b.start.o4.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "brenna",
+ "tags": [
+  "char:brenna",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_brenna_3",
+  "needs:!flag:brenna_law_broken",
+  "needs:!flag:brenna_player_hand"
+ ]
+}

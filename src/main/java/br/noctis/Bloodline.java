@@ -404,7 +404,7 @@ final class Bloodline {
   private static boolean twinBlow;
 
   static void dealt(LivingDamageEvent.Post e) {
-    if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0) return;
+    if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getHealthDamage() <= 0) return;
     // Twin Kukris: two daggers, one per hand. While the off hand is empty every blow lands a second one.
     if (!twinBlow
         && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
@@ -415,7 +415,7 @@ final class Bloodline {
       twinBlow = true;
       try {
         e.getEntity().invulnerableTime = 0;
-        e.getEntity().hurtServer(sl, p.damageSources().playerAttack(p), e.getNewDamage() * .45f);
+        e.getEntity().hurtServer(sl, p.damageSources().playerAttack(p), e.getHealthDamage() * .45f);
         sl.sendParticles(ParticleTypes.CRIT, e.getEntity().getX(), e.getEntity().getY(0.6), e.getEntity().getZ(), 6, .25, .25, .25, .2);
       } finally {
         twinBlow = false;
@@ -425,7 +425,7 @@ final class Bloodline {
     float steal = 0;
     if (line == VESPER) steal = .05f + (tier >= 0 ? .03f * (tier + 1) : 0);
     if (active(p, "bloodlust")) steal += .2f;
-    if (steal > 0) p.heal(e.getNewDamage() * steal);
+    if (steal > 0) p.heal(e.getHealthDamage() * steal);
   }
 
   /** Called by Noctis when a bound player kills a monster. */

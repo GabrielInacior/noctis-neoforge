@@ -1,0 +1,120 @@
+{
+ "id": "ottoline_3",
+ "nodes": {
+  "bills": {
+   "line": "noctis.dlg.ottoline_3.bills",
+   "options": [
+    {
+     "go": "truth",
+     "text": "noctis.dlg.ottoline_3.bills.o1"
+    }
+   ]
+  },
+  "burned": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_3.burned"
+  },
+  "calliope": {
+   "line": "noctis.dlg.ottoline_3.calliope",
+   "options": [
+    {
+     "go": "truth",
+     "text": "noctis.dlg.ottoline_3.calliope.o1"
+    }
+   ]
+  },
+  "exposed": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_3.exposed"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_3.kept"
+  },
+  "start": {
+   "line": "noctis.dlg.ottoline_3.start",
+   "options": [
+    {
+     "go": "bills",
+     "text": "noctis.dlg.ottoline_3.start.o1"
+    },
+    {
+     "go": "word",
+     "if": [
+      "flag:ottoline_promised_unread"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_3.start.o2",
+     "why": "noctis.dlg.ottoline_3.start.o2.why"
+    },
+    {
+     "go": "calliope",
+     "if": [
+      "flag:calliope_sells_names"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_3.start.o3",
+     "why": "noctis.dlg.ottoline_3.start.o3.why"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.ottoline_3.truth",
+   "options": [
+    {
+     "do": [
+      "flag:ottoline_debts_to_cinder",
+      "flag:ottoline_secret_kept",
+      "conscience:-1",
+      "esteem:vesper:+6"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.ottoline_3.truth.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:ottoline_debts_to_cinder",
+      "flag:ottoline_ledger_burned",
+      "esteem:vesper:+3",
+      "ripple:4d:set_ottoline_collector_due"
+     ],
+     "go": "burned",
+     "text": "noctis.dlg.ottoline_3.truth.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.ottoline_3.truth.o3.confirm",
+     "do": [
+      "flag:ottoline_debts_to_cinder",
+      "flag:ottoline_exposed",
+      "conscience:+2",
+      "esteem:vesper:-10",
+      "rumour:ottoline_bankrupt"
+     ],
+     "go": "exposed",
+     "text": "noctis.dlg.ottoline_3.truth.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "word": {
+   "line": "noctis.dlg.ottoline_3.word",
+   "options": [
+    {
+     "go": "truth",
+     "text": "noctis.dlg.ottoline_3.word.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "char:ottoline",
+  "faction:vesper",
+  "arc:3",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_ottoline_2"
+ ]
+}

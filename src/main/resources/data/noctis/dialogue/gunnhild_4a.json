@@ -1,0 +1,58 @@
+{
+ "id": "gunnhild_4a",
+ "nodes": {
+  "carry": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4a.carry"
+  },
+  "enough": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4a.enough"
+  },
+  "spear": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4a.spear"
+  },
+  "start": {
+   "line": "noctis.dlg.gunnhild_4a.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "esteem:bjorn:+8",
+      "conscience:-1"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.gunnhild_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "teach:valkyrie_spear"
+     ],
+     "go": "spear",
+     "if": [
+      "esteem>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_4a.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.gunnhild_4a.start.o2.why"
+    },
+    {
+     "go": "enough",
+     "text": "noctis.dlg.gunnhild_4a.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "gunnhild",
+ "tags": [
+  "char:gunnhild",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_gunnhild_3",
+  "needs:flag:gunnhild_sang_true"
+ ]
+}

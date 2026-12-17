@@ -1,0 +1,71 @@
+{
+ "id": "pack_moot",
+ "nodes": {
+  "away": {
+   "end": true,
+   "line": "noctis.dlg.pack_moot.away"
+  },
+  "break": {
+   "end": true,
+   "line": "noctis.dlg.pack_moot.break"
+  },
+  "start": {
+   "line": "noctis.dlg.pack_moot.start",
+   "options": [
+    {
+     "do": [
+      "flag:vouched_stranger",
+      "esteem:+2"
+     ],
+     "go": "vouch",
+     "text": "noctis.dlg.pack_moot.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "away",
+     "text": "noctis.dlg.pack_moot.start.o2"
+    },
+    {
+     "do": [
+      "ripple:5d:young_remember"
+     ],
+     "go": "young",
+     "text": "noctis.dlg.pack_moot.start.o3",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.pack_moot.start.o4.confirm",
+     "do": [
+      "conscience:+2",
+      "flag:broke_guest",
+      "esteem:-8"
+     ],
+     "go": "break",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pack_moot.start.o4",
+     "weight": "defining",
+     "why": "noctis.dlg.pack_moot.start.o4.why"
+    }
+   ]
+  },
+  "vouch": {
+   "end": true,
+   "line": "noctis.dlg.pack_moot.vouch"
+  },
+  "young": {
+   "end": true,
+   "line": "noctis.dlg.pack_moot.young"
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "moot",
+  "werewolf"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "scribe_2",
+ "nodes": {
+  "club": {
+   "end": true,
+   "line": "noctis.dlg.scribe_2.club"
+  },
+  "guard": {
+   "end": true,
+   "line": "noctis.dlg.scribe_2.guard"
+  },
+  "hunt": {
+   "end": true,
+   "line": "noctis.dlg.scribe_2.hunt"
+  },
+  "lower": {
+   "end": true,
+   "line": "noctis.dlg.scribe_2.lower"
+  },
+  "start": {
+   "line": "noctis.dlg.scribe_2.start",
+   "options": [
+    {
+     "go": "stop",
+     "text": "noctis.dlg.scribe_2.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:+4"
+     ],
+     "go": "guard",
+     "text": "noctis.dlg.scribe_2.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:hunt",
+      "esteem:+3"
+     ],
+     "go": "hunt",
+     "if": [
+      "item:noctis:hunters_crossbow*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.scribe_2.start.o3",
+     "why": "noctis.dlg.scribe_2.start.o3.why"
+    },
+    {
+     "go": "lower",
+     "text": "noctis.dlg.scribe_2.start.o4"
+    }
+   ]
+  },
+  "stop": {
+   "line": "noctis.dlg.scribe_2.stop",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "guard",
+     "text": "noctis.dlg.scribe_2.stop.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:-3"
+     ],
+     "go": "club",
+     "text": "noctis.dlg.scribe_2.stop.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "scribe",
+ "tags": [
+  "char:scribe",
+  "faction:dawn",
+  "arc:2",
+  "kind:masq",
+  "needs:flag:seen_scribe_1"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "hush_2",
+ "nodes": {
+  "live": {
+   "end": true,
+   "line": "noctis.dlg.hush_2.live"
+  },
+  "mine": {
+   "line": "noctis.dlg.hush_2.mine",
+   "options": [
+    {
+     "do": [
+      "flag:hush_carried_names",
+      "quest.start:funeral",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "names",
+     "text": "noctis.dlg.hush_2.mine.o1",
+     "weight": "major"
+    },
+    {
+     "go": "plague",
+     "text": "noctis.dlg.hush_2.mine.o2"
+    }
+   ]
+  },
+  "names": {
+   "end": true,
+   "line": "noctis.dlg.hush_2.names",
+   "speaker": "narrator"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.hush_2.no"
+  },
+  "plague": {
+   "line": "noctis.dlg.hush_2.plague",
+   "options": [
+    {
+     "go": "live",
+     "text": "noctis.dlg.hush_2.plague.o1"
+    },
+    {
+     "do": [
+      "flag:hush_carried_names",
+      "quest.start:funeral",
+      "conscience:-1"
+     ],
+     "go": "names",
+     "text": "noctis.dlg.hush_2.plague.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.hush_2.start",
+   "options": [
+    {
+     "go": "mine",
+     "text": "noctis.dlg.hush_2.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:bone*6",
+      "flag:hush_carried_names",
+      "esteem:+8"
+     ],
+     "go": "names",
+     "if": [
+      "item:minecraft:bone*6"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_2.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.hush_2.start.o2.why"
+    },
+    {
+     "go": "plague",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_2.start.o3",
+     "why": "noctis.dlg.hush_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.hush_2.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "hush",
+ "tags": [
+  "char:hush",
+  "faction:ashen",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_hush_1"
+ ]
+}

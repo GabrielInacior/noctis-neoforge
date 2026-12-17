@@ -1,0 +1,121 @@
+{
+ "id": "chh_7",
+ "nodes": {
+  "child": {
+   "line": "noctis.dlg.chh_7.child",
+   "options": [
+    {
+     "go": "ward",
+     "text": "noctis.dlg.chh_7.child.o1"
+    }
+   ]
+  },
+  "creed": {
+   "end": true,
+   "line": "noctis.dlg.chh_7.creed"
+  },
+  "edric": {
+   "line": "noctis.dlg.chh_7.edric",
+   "options": [
+    {
+     "go": "ward",
+     "text": "noctis.dlg.chh_7.edric.o1"
+    }
+   ]
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.chh_7.mercy"
+  },
+  "results": {
+   "end": true,
+   "line": "noctis.dlg.chh_7.results"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_7.start",
+   "options": [
+    {
+     "go": "voss",
+     "text": "noctis.dlg.chh_7.start.o1"
+    },
+    {
+     "go": "edric",
+     "text": "noctis.dlg.chh_7.start.o2"
+    },
+    {
+     "go": "ward",
+     "text": "noctis.dlg.chh_7.start.o3"
+    }
+   ]
+  },
+  "voss": {
+   "line": "noctis.dlg.chh_7.voss",
+   "options": [
+    {
+     "go": "edric",
+     "text": "noctis.dlg.chh_7.voss.o1"
+    },
+    {
+     "go": "ward",
+     "text": "noctis.dlg.chh_7.voss.o2"
+    }
+   ]
+  },
+  "ward": {
+   "line": "noctis.dlg.chh_7.ward",
+   "options": [
+    {
+     "confirm": "noctis.dlg.chh_7.ward.o1.confirm",
+     "do": [
+      "flag:hunt_ending_creed",
+      "conscience:+3",
+      "esteem:dawn:+10"
+     ],
+     "go": "creed",
+     "text": "noctis.dlg.chh_7.ward.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.chh_7.ward.o2.confirm",
+     "do": [
+      "flag:hunt_ending_mercy",
+      "conscience:-3",
+      "esteem:dawn:-15"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.chh_7.ward.o2",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:hunt_ending_results",
+      "conscience:+1",
+      "esteem:dawn:+4"
+     ],
+     "go": "results",
+     "text": "noctis.dlg.chh_7.ward.o3",
+     "weight": "major"
+    },
+    {
+     "go": "child",
+     "if": [
+      "flag:chh_article_nine_broken"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_7.ward.o4",
+     "why": "noctis.dlg.chh_7.ward.o4.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "edric",
+ "tags": [
+  "char:edric",
+  "faction:dawn",
+  "arc:7",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:chh_testified"
+ ]
+}

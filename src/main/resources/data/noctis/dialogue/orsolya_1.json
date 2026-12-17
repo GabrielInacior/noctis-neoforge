@@ -1,0 +1,136 @@
+{
+ "id": "orsolya_1",
+ "nodes": {
+  "barb": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_1.barb"
+  },
+  "gaze": {
+   "line": "noctis.dlg.orsolya_1.gaze",
+   "options": [
+    {
+     "do": [
+      "flag:orsolya_met",
+      "conscience:+1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.orsolya_1.gaze.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_met",
+      "esteem:pale:-3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.orsolya_1.gaze.o2"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_1.kept"
+  },
+  "minute": {
+   "line": "noctis.dlg.orsolya_1.minute",
+   "options": [
+    {
+     "do": [
+      "flag:orsolya_met",
+      "esteem:pale:+3"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.orsolya_1.minute.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_met"
+     ],
+     "go": "barb",
+     "text": "noctis.dlg.orsolya_1.minute.o2"
+    }
+   ]
+  },
+  "presume": {
+   "line": "noctis.dlg.orsolya_1.presume",
+   "options": [
+    {
+     "do": [
+      "flag:orsolya_met"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.orsolya_1.presume.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_met",
+      "esteem:pale:-1"
+     ],
+     "go": "barb",
+     "text": "noctis.dlg.orsolya_1.presume.o2"
+    }
+   ]
+  },
+  "silence": {
+   "line": "noctis.dlg.orsolya_1.silence",
+   "options": [
+    {
+     "do": [
+      "flag:orsolya_met",
+      "esteem:pale:+2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.orsolya_1.silence.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_met"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.orsolya_1.silence.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.orsolya_1.start",
+   "options": [
+    {
+     "go": "minute",
+     "text": "noctis.dlg.orsolya_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_presumed",
+      "esteem:pale:-2"
+     ],
+     "go": "presume",
+     "text": "noctis.dlg.orsolya_1.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "gaze",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_1.start.o3",
+     "why": "noctis.dlg.orsolya_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:pale:+2"
+     ],
+     "go": "silence",
+     "text": "noctis.dlg.orsolya_1.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "orsolya",
+ "tags": [
+  "char:orsolya",
+  "faction:pale",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

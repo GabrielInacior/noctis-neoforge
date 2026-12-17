@@ -1,0 +1,57 @@
+{
+ "id": "cecily_4c",
+ "nodes": {
+  "again": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4c.again"
+  },
+  "learned": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4c.learned"
+  },
+  "names": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4c.names"
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_4c.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "quest.start:funeral"
+     ],
+     "go": "names",
+     "text": "noctis.dlg.cecily_4c.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "again",
+     "text": "noctis.dlg.cecily_4c.start.o2"
+    },
+    {
+     "do": [
+      "give:noctis:antivenom_vial*3",
+      "conscience:+1"
+     ],
+     "go": "learned",
+     "if": [
+      "line:dawn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_4c.start.o3",
+     "why": "noctis.dlg.cecily_4c.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "arc:4c",
+  "kind:arc",
+  "needs:flag:seen_cecily_3",
+  "needs:flag:cecily_ward_burned"
+ ]
+}

@@ -1,0 +1,2546 @@
+{
+ "amends": {
+  "house": {
+   "abandon": [
+    "noctis.quest.amends.house.abandon.1",
+    "noctis.quest.amends.house.abandon.2",
+    "noctis.quest.amends.house.abandon.3",
+    "noctis.quest.amends.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.amends.house.accept.1",
+    "noctis.quest.amends.house.accept.2",
+    "noctis.quest.amends.house.accept.3",
+    "noctis.quest.amends.house.accept.4",
+    "noctis.quest.amends.house.accept.5",
+    "noctis.quest.amends.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.amends.house.done.1",
+    "noctis.quest.amends.house.done.2",
+    "noctis.quest.amends.house.done.3",
+    "noctis.quest.amends.house.done.4",
+    "noctis.quest.amends.house.done.5",
+    "noctis.quest.amends.house.done.6",
+    "noctis.quest.amends.house.done.7",
+    "noctis.quest.amends.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.amends.house.fail.1",
+    "noctis.quest.amends.house.fail.2",
+    "noctis.quest.amends.house.fail.3",
+    "noctis.quest.amends.house.fail.4",
+    "noctis.quest.amends.house.fail.5",
+    "noctis.quest.amends.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.amends.house.premise.1",
+    "noctis.quest.amends.house.premise.2",
+    "noctis.quest.amends.house.premise.3",
+    "noctis.quest.amends.house.premise.4",
+    "noctis.quest.amends.house.premise.5",
+    "noctis.quest.amends.house.premise.6",
+    "noctis.quest.amends.house.premise.7",
+    "noctis.quest.amends.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.amends.house.progress.1",
+    "noctis.quest.amends.house.progress.2",
+    "noctis.quest.amends.house.progress.3",
+    "noctis.quest.amends.house.progress.4",
+    "noctis.quest.amends.house.progress.5",
+    "noctis.quest.amends.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.amends.house.ready.1",
+    "noctis.quest.amends.house.ready.2",
+    "noctis.quest.amends.house.ready.3",
+    "noctis.quest.amends.house.ready.4",
+    "noctis.quest.amends.house.ready.5",
+    "noctis.quest.amends.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.amends.house.title.1",
+    "noctis.quest.amends.house.title.2",
+    "noctis.quest.amends.house.title.3",
+    "noctis.quest.amends.house.title.4",
+    "noctis.quest.amends.house.title.5",
+    "noctis.quest.amends.house.title.6",
+    "noctis.quest.amends.house.title.7",
+    "noctis.quest.amends.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.amends.order.abandon.1",
+    "noctis.quest.amends.order.abandon.2",
+    "noctis.quest.amends.order.abandon.3",
+    "noctis.quest.amends.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.amends.order.accept.1",
+    "noctis.quest.amends.order.accept.2",
+    "noctis.quest.amends.order.accept.3",
+    "noctis.quest.amends.order.accept.4",
+    "noctis.quest.amends.order.accept.5",
+    "noctis.quest.amends.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.amends.order.done.1",
+    "noctis.quest.amends.order.done.2",
+    "noctis.quest.amends.order.done.3",
+    "noctis.quest.amends.order.done.4",
+    "noctis.quest.amends.order.done.5",
+    "noctis.quest.amends.order.done.6",
+    "noctis.quest.amends.order.done.7",
+    "noctis.quest.amends.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.amends.order.fail.1",
+    "noctis.quest.amends.order.fail.2",
+    "noctis.quest.amends.order.fail.3",
+    "noctis.quest.amends.order.fail.4",
+    "noctis.quest.amends.order.fail.5",
+    "noctis.quest.amends.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.amends.order.premise.1",
+    "noctis.quest.amends.order.premise.2",
+    "noctis.quest.amends.order.premise.3",
+    "noctis.quest.amends.order.premise.4",
+    "noctis.quest.amends.order.premise.5",
+    "noctis.quest.amends.order.premise.6",
+    "noctis.quest.amends.order.premise.7",
+    "noctis.quest.amends.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.amends.order.progress.1",
+    "noctis.quest.amends.order.progress.2",
+    "noctis.quest.amends.order.progress.3",
+    "noctis.quest.amends.order.progress.4",
+    "noctis.quest.amends.order.progress.5",
+    "noctis.quest.amends.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.amends.order.ready.1",
+    "noctis.quest.amends.order.ready.2",
+    "noctis.quest.amends.order.ready.3",
+    "noctis.quest.amends.order.ready.4",
+    "noctis.quest.amends.order.ready.5",
+    "noctis.quest.amends.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.amends.order.title.1",
+    "noctis.quest.amends.order.title.2",
+    "noctis.quest.amends.order.title.3",
+    "noctis.quest.amends.order.title.4",
+    "noctis.quest.amends.order.title.5",
+    "noctis.quest.amends.order.title.6",
+    "noctis.quest.amends.order.title.7",
+    "noctis.quest.amends.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.amends.pack.abandon.1",
+    "noctis.quest.amends.pack.abandon.2",
+    "noctis.quest.amends.pack.abandon.3",
+    "noctis.quest.amends.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.amends.pack.accept.1",
+    "noctis.quest.amends.pack.accept.2",
+    "noctis.quest.amends.pack.accept.3",
+    "noctis.quest.amends.pack.accept.4",
+    "noctis.quest.amends.pack.accept.5",
+    "noctis.quest.amends.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.amends.pack.done.1",
+    "noctis.quest.amends.pack.done.2",
+    "noctis.quest.amends.pack.done.3",
+    "noctis.quest.amends.pack.done.4",
+    "noctis.quest.amends.pack.done.5",
+    "noctis.quest.amends.pack.done.6",
+    "noctis.quest.amends.pack.done.7",
+    "noctis.quest.amends.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.amends.pack.fail.1",
+    "noctis.quest.amends.pack.fail.2",
+    "noctis.quest.amends.pack.fail.3",
+    "noctis.quest.amends.pack.fail.4",
+    "noctis.quest.amends.pack.fail.5",
+    "noctis.quest.amends.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.amends.pack.premise.1",
+    "noctis.quest.amends.pack.premise.2",
+    "noctis.quest.amends.pack.premise.3",
+    "noctis.quest.amends.pack.premise.4",
+    "noctis.quest.amends.pack.premise.5",
+    "noctis.quest.amends.pack.premise.6",
+    "noctis.quest.amends.pack.premise.7",
+    "noctis.quest.amends.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.amends.pack.progress.1",
+    "noctis.quest.amends.pack.progress.2",
+    "noctis.quest.amends.pack.progress.3",
+    "noctis.quest.amends.pack.progress.4",
+    "noctis.quest.amends.pack.progress.5",
+    "noctis.quest.amends.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.amends.pack.ready.1",
+    "noctis.quest.amends.pack.ready.2",
+    "noctis.quest.amends.pack.ready.3",
+    "noctis.quest.amends.pack.ready.4",
+    "noctis.quest.amends.pack.ready.5",
+    "noctis.quest.amends.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.amends.pack.title.1",
+    "noctis.quest.amends.pack.title.2",
+    "noctis.quest.amends.pack.title.3",
+    "noctis.quest.amends.pack.title.4",
+    "noctis.quest.amends.pack.title.5",
+    "noctis.quest.amends.pack.title.6",
+    "noctis.quest.amends.pack.title.7",
+    "noctis.quest.amends.pack.title.8"
+   ]
+  }
+ },
+ "bounty": {
+  "house": {
+   "abandon": [
+    "noctis.quest.bounty.house.abandon.1",
+    "noctis.quest.bounty.house.abandon.2",
+    "noctis.quest.bounty.house.abandon.3",
+    "noctis.quest.bounty.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.bounty.house.accept.1",
+    "noctis.quest.bounty.house.accept.2",
+    "noctis.quest.bounty.house.accept.3",
+    "noctis.quest.bounty.house.accept.4",
+    "noctis.quest.bounty.house.accept.5",
+    "noctis.quest.bounty.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.bounty.house.done.1",
+    "noctis.quest.bounty.house.done.2",
+    "noctis.quest.bounty.house.done.3",
+    "noctis.quest.bounty.house.done.4",
+    "noctis.quest.bounty.house.done.5",
+    "noctis.quest.bounty.house.done.6",
+    "noctis.quest.bounty.house.done.7",
+    "noctis.quest.bounty.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.bounty.house.fail.1",
+    "noctis.quest.bounty.house.fail.2",
+    "noctis.quest.bounty.house.fail.3",
+    "noctis.quest.bounty.house.fail.4",
+    "noctis.quest.bounty.house.fail.5",
+    "noctis.quest.bounty.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.bounty.house.premise.1",
+    "noctis.quest.bounty.house.premise.2",
+    "noctis.quest.bounty.house.premise.3",
+    "noctis.quest.bounty.house.premise.4",
+    "noctis.quest.bounty.house.premise.5",
+    "noctis.quest.bounty.house.premise.6",
+    "noctis.quest.bounty.house.premise.7",
+    "noctis.quest.bounty.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.bounty.house.progress.1",
+    "noctis.quest.bounty.house.progress.2",
+    "noctis.quest.bounty.house.progress.3",
+    "noctis.quest.bounty.house.progress.4",
+    "noctis.quest.bounty.house.progress.5",
+    "noctis.quest.bounty.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.bounty.house.ready.1",
+    "noctis.quest.bounty.house.ready.2",
+    "noctis.quest.bounty.house.ready.3",
+    "noctis.quest.bounty.house.ready.4",
+    "noctis.quest.bounty.house.ready.5",
+    "noctis.quest.bounty.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.bounty.house.title.1",
+    "noctis.quest.bounty.house.title.2",
+    "noctis.quest.bounty.house.title.3",
+    "noctis.quest.bounty.house.title.4",
+    "noctis.quest.bounty.house.title.5",
+    "noctis.quest.bounty.house.title.6",
+    "noctis.quest.bounty.house.title.7",
+    "noctis.quest.bounty.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.bounty.order.abandon.1",
+    "noctis.quest.bounty.order.abandon.2",
+    "noctis.quest.bounty.order.abandon.3",
+    "noctis.quest.bounty.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.bounty.order.accept.1",
+    "noctis.quest.bounty.order.accept.2",
+    "noctis.quest.bounty.order.accept.3",
+    "noctis.quest.bounty.order.accept.4",
+    "noctis.quest.bounty.order.accept.5",
+    "noctis.quest.bounty.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.bounty.order.done.1",
+    "noctis.quest.bounty.order.done.2",
+    "noctis.quest.bounty.order.done.3",
+    "noctis.quest.bounty.order.done.4",
+    "noctis.quest.bounty.order.done.5",
+    "noctis.quest.bounty.order.done.6",
+    "noctis.quest.bounty.order.done.7",
+    "noctis.quest.bounty.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.bounty.order.fail.1",
+    "noctis.quest.bounty.order.fail.2",
+    "noctis.quest.bounty.order.fail.3",
+    "noctis.quest.bounty.order.fail.4",
+    "noctis.quest.bounty.order.fail.5",
+    "noctis.quest.bounty.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.bounty.order.premise.1",
+    "noctis.quest.bounty.order.premise.2",
+    "noctis.quest.bounty.order.premise.3",
+    "noctis.quest.bounty.order.premise.4",
+    "noctis.quest.bounty.order.premise.5",
+    "noctis.quest.bounty.order.premise.6",
+    "noctis.quest.bounty.order.premise.7",
+    "noctis.quest.bounty.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.bounty.order.progress.1",
+    "noctis.quest.bounty.order.progress.2",
+    "noctis.quest.bounty.order.progress.3",
+    "noctis.quest.bounty.order.progress.4",
+    "noctis.quest.bounty.order.progress.5",
+    "noctis.quest.bounty.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.bounty.order.ready.1",
+    "noctis.quest.bounty.order.ready.2",
+    "noctis.quest.bounty.order.ready.3",
+    "noctis.quest.bounty.order.ready.4",
+    "noctis.quest.bounty.order.ready.5",
+    "noctis.quest.bounty.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.bounty.order.title.1",
+    "noctis.quest.bounty.order.title.2",
+    "noctis.quest.bounty.order.title.3",
+    "noctis.quest.bounty.order.title.4",
+    "noctis.quest.bounty.order.title.5",
+    "noctis.quest.bounty.order.title.6",
+    "noctis.quest.bounty.order.title.7",
+    "noctis.quest.bounty.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.bounty.pack.abandon.1",
+    "noctis.quest.bounty.pack.abandon.2",
+    "noctis.quest.bounty.pack.abandon.3",
+    "noctis.quest.bounty.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.bounty.pack.accept.1",
+    "noctis.quest.bounty.pack.accept.2",
+    "noctis.quest.bounty.pack.accept.3",
+    "noctis.quest.bounty.pack.accept.4",
+    "noctis.quest.bounty.pack.accept.5",
+    "noctis.quest.bounty.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.bounty.pack.done.1",
+    "noctis.quest.bounty.pack.done.2",
+    "noctis.quest.bounty.pack.done.3",
+    "noctis.quest.bounty.pack.done.4",
+    "noctis.quest.bounty.pack.done.5",
+    "noctis.quest.bounty.pack.done.6",
+    "noctis.quest.bounty.pack.done.7",
+    "noctis.quest.bounty.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.bounty.pack.fail.1",
+    "noctis.quest.bounty.pack.fail.2",
+    "noctis.quest.bounty.pack.fail.3",
+    "noctis.quest.bounty.pack.fail.4",
+    "noctis.quest.bounty.pack.fail.5",
+    "noctis.quest.bounty.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.bounty.pack.premise.1",
+    "noctis.quest.bounty.pack.premise.2",
+    "noctis.quest.bounty.pack.premise.3",
+    "noctis.quest.bounty.pack.premise.4",
+    "noctis.quest.bounty.pack.premise.5",
+    "noctis.quest.bounty.pack.premise.6",
+    "noctis.quest.bounty.pack.premise.7",
+    "noctis.quest.bounty.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.bounty.pack.progress.1",
+    "noctis.quest.bounty.pack.progress.2",
+    "noctis.quest.bounty.pack.progress.3",
+    "noctis.quest.bounty.pack.progress.4",
+    "noctis.quest.bounty.pack.progress.5",
+    "noctis.quest.bounty.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.bounty.pack.ready.1",
+    "noctis.quest.bounty.pack.ready.2",
+    "noctis.quest.bounty.pack.ready.3",
+    "noctis.quest.bounty.pack.ready.4",
+    "noctis.quest.bounty.pack.ready.5",
+    "noctis.quest.bounty.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.bounty.pack.title.1",
+    "noctis.quest.bounty.pack.title.2",
+    "noctis.quest.bounty.pack.title.3",
+    "noctis.quest.bounty.pack.title.4",
+    "noctis.quest.bounty.pack.title.5",
+    "noctis.quest.bounty.pack.title.6",
+    "noctis.quest.bounty.pack.title.7",
+    "noctis.quest.bounty.pack.title.8"
+   ]
+  }
+ },
+ "cull": {
+  "house": {
+   "abandon": [
+    "noctis.quest.cull.house.abandon.1",
+    "noctis.quest.cull.house.abandon.2",
+    "noctis.quest.cull.house.abandon.3",
+    "noctis.quest.cull.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.cull.house.accept.1",
+    "noctis.quest.cull.house.accept.2",
+    "noctis.quest.cull.house.accept.3",
+    "noctis.quest.cull.house.accept.4",
+    "noctis.quest.cull.house.accept.5",
+    "noctis.quest.cull.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.cull.house.done.1",
+    "noctis.quest.cull.house.done.2",
+    "noctis.quest.cull.house.done.3",
+    "noctis.quest.cull.house.done.4",
+    "noctis.quest.cull.house.done.5",
+    "noctis.quest.cull.house.done.6",
+    "noctis.quest.cull.house.done.7",
+    "noctis.quest.cull.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.cull.house.fail.1",
+    "noctis.quest.cull.house.fail.2",
+    "noctis.quest.cull.house.fail.3",
+    "noctis.quest.cull.house.fail.4",
+    "noctis.quest.cull.house.fail.5",
+    "noctis.quest.cull.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.cull.house.premise.1",
+    "noctis.quest.cull.house.premise.2",
+    "noctis.quest.cull.house.premise.3",
+    "noctis.quest.cull.house.premise.4",
+    "noctis.quest.cull.house.premise.5",
+    "noctis.quest.cull.house.premise.6",
+    "noctis.quest.cull.house.premise.7",
+    "noctis.quest.cull.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.cull.house.progress.1",
+    "noctis.quest.cull.house.progress.2",
+    "noctis.quest.cull.house.progress.3",
+    "noctis.quest.cull.house.progress.4",
+    "noctis.quest.cull.house.progress.5",
+    "noctis.quest.cull.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.cull.house.ready.1",
+    "noctis.quest.cull.house.ready.2",
+    "noctis.quest.cull.house.ready.3",
+    "noctis.quest.cull.house.ready.4",
+    "noctis.quest.cull.house.ready.5",
+    "noctis.quest.cull.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.cull.house.title.1",
+    "noctis.quest.cull.house.title.2",
+    "noctis.quest.cull.house.title.3",
+    "noctis.quest.cull.house.title.4",
+    "noctis.quest.cull.house.title.5",
+    "noctis.quest.cull.house.title.6",
+    "noctis.quest.cull.house.title.7",
+    "noctis.quest.cull.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.cull.order.abandon.1",
+    "noctis.quest.cull.order.abandon.2",
+    "noctis.quest.cull.order.abandon.3",
+    "noctis.quest.cull.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.cull.order.accept.1",
+    "noctis.quest.cull.order.accept.2",
+    "noctis.quest.cull.order.accept.3",
+    "noctis.quest.cull.order.accept.4",
+    "noctis.quest.cull.order.accept.5",
+    "noctis.quest.cull.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.cull.order.done.1",
+    "noctis.quest.cull.order.done.2",
+    "noctis.quest.cull.order.done.3",
+    "noctis.quest.cull.order.done.4",
+    "noctis.quest.cull.order.done.5",
+    "noctis.quest.cull.order.done.6",
+    "noctis.quest.cull.order.done.7",
+    "noctis.quest.cull.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.cull.order.fail.1",
+    "noctis.quest.cull.order.fail.2",
+    "noctis.quest.cull.order.fail.3",
+    "noctis.quest.cull.order.fail.4",
+    "noctis.quest.cull.order.fail.5",
+    "noctis.quest.cull.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.cull.order.premise.1",
+    "noctis.quest.cull.order.premise.2",
+    "noctis.quest.cull.order.premise.3",
+    "noctis.quest.cull.order.premise.4",
+    "noctis.quest.cull.order.premise.5",
+    "noctis.quest.cull.order.premise.6",
+    "noctis.quest.cull.order.premise.7",
+    "noctis.quest.cull.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.cull.order.progress.1",
+    "noctis.quest.cull.order.progress.2",
+    "noctis.quest.cull.order.progress.3",
+    "noctis.quest.cull.order.progress.4",
+    "noctis.quest.cull.order.progress.5",
+    "noctis.quest.cull.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.cull.order.ready.1",
+    "noctis.quest.cull.order.ready.2",
+    "noctis.quest.cull.order.ready.3",
+    "noctis.quest.cull.order.ready.4",
+    "noctis.quest.cull.order.ready.5",
+    "noctis.quest.cull.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.cull.order.title.1",
+    "noctis.quest.cull.order.title.2",
+    "noctis.quest.cull.order.title.3",
+    "noctis.quest.cull.order.title.4",
+    "noctis.quest.cull.order.title.5",
+    "noctis.quest.cull.order.title.6",
+    "noctis.quest.cull.order.title.7",
+    "noctis.quest.cull.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.cull.pack.abandon.1",
+    "noctis.quest.cull.pack.abandon.2",
+    "noctis.quest.cull.pack.abandon.3",
+    "noctis.quest.cull.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.cull.pack.accept.1",
+    "noctis.quest.cull.pack.accept.2",
+    "noctis.quest.cull.pack.accept.3",
+    "noctis.quest.cull.pack.accept.4",
+    "noctis.quest.cull.pack.accept.5",
+    "noctis.quest.cull.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.cull.pack.done.1",
+    "noctis.quest.cull.pack.done.2",
+    "noctis.quest.cull.pack.done.3",
+    "noctis.quest.cull.pack.done.4",
+    "noctis.quest.cull.pack.done.5",
+    "noctis.quest.cull.pack.done.6",
+    "noctis.quest.cull.pack.done.7",
+    "noctis.quest.cull.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.cull.pack.fail.1",
+    "noctis.quest.cull.pack.fail.2",
+    "noctis.quest.cull.pack.fail.3",
+    "noctis.quest.cull.pack.fail.4",
+    "noctis.quest.cull.pack.fail.5",
+    "noctis.quest.cull.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.cull.pack.premise.1",
+    "noctis.quest.cull.pack.premise.2",
+    "noctis.quest.cull.pack.premise.3",
+    "noctis.quest.cull.pack.premise.4",
+    "noctis.quest.cull.pack.premise.5",
+    "noctis.quest.cull.pack.premise.6",
+    "noctis.quest.cull.pack.premise.7",
+    "noctis.quest.cull.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.cull.pack.progress.1",
+    "noctis.quest.cull.pack.progress.2",
+    "noctis.quest.cull.pack.progress.3",
+    "noctis.quest.cull.pack.progress.4",
+    "noctis.quest.cull.pack.progress.5",
+    "noctis.quest.cull.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.cull.pack.ready.1",
+    "noctis.quest.cull.pack.ready.2",
+    "noctis.quest.cull.pack.ready.3",
+    "noctis.quest.cull.pack.ready.4",
+    "noctis.quest.cull.pack.ready.5",
+    "noctis.quest.cull.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.cull.pack.title.1",
+    "noctis.quest.cull.pack.title.2",
+    "noctis.quest.cull.pack.title.3",
+    "noctis.quest.cull.pack.title.4",
+    "noctis.quest.cull.pack.title.5",
+    "noctis.quest.cull.pack.title.6",
+    "noctis.quest.cull.pack.title.7",
+    "noctis.quest.cull.pack.title.8"
+   ]
+  }
+ },
+ "defence": {
+  "house": {
+   "abandon": [
+    "noctis.quest.defence.house.abandon.1",
+    "noctis.quest.defence.house.abandon.2",
+    "noctis.quest.defence.house.abandon.3",
+    "noctis.quest.defence.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.defence.house.accept.1",
+    "noctis.quest.defence.house.accept.2",
+    "noctis.quest.defence.house.accept.3",
+    "noctis.quest.defence.house.accept.4",
+    "noctis.quest.defence.house.accept.5",
+    "noctis.quest.defence.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.defence.house.done.1",
+    "noctis.quest.defence.house.done.2",
+    "noctis.quest.defence.house.done.3",
+    "noctis.quest.defence.house.done.4",
+    "noctis.quest.defence.house.done.5",
+    "noctis.quest.defence.house.done.6",
+    "noctis.quest.defence.house.done.7",
+    "noctis.quest.defence.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.defence.house.fail.1",
+    "noctis.quest.defence.house.fail.2",
+    "noctis.quest.defence.house.fail.3",
+    "noctis.quest.defence.house.fail.4",
+    "noctis.quest.defence.house.fail.5",
+    "noctis.quest.defence.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.defence.house.premise.1",
+    "noctis.quest.defence.house.premise.2",
+    "noctis.quest.defence.house.premise.3",
+    "noctis.quest.defence.house.premise.4",
+    "noctis.quest.defence.house.premise.5",
+    "noctis.quest.defence.house.premise.6",
+    "noctis.quest.defence.house.premise.7",
+    "noctis.quest.defence.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.defence.house.progress.1",
+    "noctis.quest.defence.house.progress.2",
+    "noctis.quest.defence.house.progress.3",
+    "noctis.quest.defence.house.progress.4",
+    "noctis.quest.defence.house.progress.5",
+    "noctis.quest.defence.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.defence.house.ready.1",
+    "noctis.quest.defence.house.ready.2",
+    "noctis.quest.defence.house.ready.3",
+    "noctis.quest.defence.house.ready.4",
+    "noctis.quest.defence.house.ready.5",
+    "noctis.quest.defence.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.defence.house.title.1",
+    "noctis.quest.defence.house.title.2",
+    "noctis.quest.defence.house.title.3",
+    "noctis.quest.defence.house.title.4",
+    "noctis.quest.defence.house.title.5",
+    "noctis.quest.defence.house.title.6",
+    "noctis.quest.defence.house.title.7",
+    "noctis.quest.defence.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.defence.order.abandon.1",
+    "noctis.quest.defence.order.abandon.2",
+    "noctis.quest.defence.order.abandon.3",
+    "noctis.quest.defence.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.defence.order.accept.1",
+    "noctis.quest.defence.order.accept.2",
+    "noctis.quest.defence.order.accept.3",
+    "noctis.quest.defence.order.accept.4",
+    "noctis.quest.defence.order.accept.5",
+    "noctis.quest.defence.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.defence.order.done.1",
+    "noctis.quest.defence.order.done.2",
+    "noctis.quest.defence.order.done.3",
+    "noctis.quest.defence.order.done.4",
+    "noctis.quest.defence.order.done.5",
+    "noctis.quest.defence.order.done.6",
+    "noctis.quest.defence.order.done.7",
+    "noctis.quest.defence.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.defence.order.fail.1",
+    "noctis.quest.defence.order.fail.2",
+    "noctis.quest.defence.order.fail.3",
+    "noctis.quest.defence.order.fail.4",
+    "noctis.quest.defence.order.fail.5",
+    "noctis.quest.defence.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.defence.order.premise.1",
+    "noctis.quest.defence.order.premise.2",
+    "noctis.quest.defence.order.premise.3",
+    "noctis.quest.defence.order.premise.4",
+    "noctis.quest.defence.order.premise.5",
+    "noctis.quest.defence.order.premise.6",
+    "noctis.quest.defence.order.premise.7",
+    "noctis.quest.defence.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.defence.order.progress.1",
+    "noctis.quest.defence.order.progress.2",
+    "noctis.quest.defence.order.progress.3",
+    "noctis.quest.defence.order.progress.4",
+    "noctis.quest.defence.order.progress.5",
+    "noctis.quest.defence.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.defence.order.ready.1",
+    "noctis.quest.defence.order.ready.2",
+    "noctis.quest.defence.order.ready.3",
+    "noctis.quest.defence.order.ready.4",
+    "noctis.quest.defence.order.ready.5",
+    "noctis.quest.defence.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.defence.order.title.1",
+    "noctis.quest.defence.order.title.2",
+    "noctis.quest.defence.order.title.3",
+    "noctis.quest.defence.order.title.4",
+    "noctis.quest.defence.order.title.5",
+    "noctis.quest.defence.order.title.6",
+    "noctis.quest.defence.order.title.7",
+    "noctis.quest.defence.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.defence.pack.abandon.1",
+    "noctis.quest.defence.pack.abandon.2",
+    "noctis.quest.defence.pack.abandon.3",
+    "noctis.quest.defence.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.defence.pack.accept.1",
+    "noctis.quest.defence.pack.accept.2",
+    "noctis.quest.defence.pack.accept.3",
+    "noctis.quest.defence.pack.accept.4",
+    "noctis.quest.defence.pack.accept.5",
+    "noctis.quest.defence.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.defence.pack.done.1",
+    "noctis.quest.defence.pack.done.2",
+    "noctis.quest.defence.pack.done.3",
+    "noctis.quest.defence.pack.done.4",
+    "noctis.quest.defence.pack.done.5",
+    "noctis.quest.defence.pack.done.6",
+    "noctis.quest.defence.pack.done.7",
+    "noctis.quest.defence.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.defence.pack.fail.1",
+    "noctis.quest.defence.pack.fail.2",
+    "noctis.quest.defence.pack.fail.3",
+    "noctis.quest.defence.pack.fail.4",
+    "noctis.quest.defence.pack.fail.5",
+    "noctis.quest.defence.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.defence.pack.premise.1",
+    "noctis.quest.defence.pack.premise.2",
+    "noctis.quest.defence.pack.premise.3",
+    "noctis.quest.defence.pack.premise.4",
+    "noctis.quest.defence.pack.premise.5",
+    "noctis.quest.defence.pack.premise.6",
+    "noctis.quest.defence.pack.premise.7",
+    "noctis.quest.defence.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.defence.pack.progress.1",
+    "noctis.quest.defence.pack.progress.2",
+    "noctis.quest.defence.pack.progress.3",
+    "noctis.quest.defence.pack.progress.4",
+    "noctis.quest.defence.pack.progress.5",
+    "noctis.quest.defence.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.defence.pack.ready.1",
+    "noctis.quest.defence.pack.ready.2",
+    "noctis.quest.defence.pack.ready.3",
+    "noctis.quest.defence.pack.ready.4",
+    "noctis.quest.defence.pack.ready.5",
+    "noctis.quest.defence.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.defence.pack.title.1",
+    "noctis.quest.defence.pack.title.2",
+    "noctis.quest.defence.pack.title.3",
+    "noctis.quest.defence.pack.title.4",
+    "noctis.quest.defence.pack.title.5",
+    "noctis.quest.defence.pack.title.6",
+    "noctis.quest.defence.pack.title.7",
+    "noctis.quest.defence.pack.title.8"
+   ]
+  }
+ },
+ "escort": {
+  "house": {
+   "abandon": [
+    "noctis.quest.escort.house.abandon.1",
+    "noctis.quest.escort.house.abandon.2",
+    "noctis.quest.escort.house.abandon.3",
+    "noctis.quest.escort.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.escort.house.accept.1",
+    "noctis.quest.escort.house.accept.2",
+    "noctis.quest.escort.house.accept.3",
+    "noctis.quest.escort.house.accept.4",
+    "noctis.quest.escort.house.accept.5",
+    "noctis.quest.escort.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.escort.house.done.1",
+    "noctis.quest.escort.house.done.2",
+    "noctis.quest.escort.house.done.3",
+    "noctis.quest.escort.house.done.4",
+    "noctis.quest.escort.house.done.5",
+    "noctis.quest.escort.house.done.6",
+    "noctis.quest.escort.house.done.7",
+    "noctis.quest.escort.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.escort.house.fail.1",
+    "noctis.quest.escort.house.fail.2",
+    "noctis.quest.escort.house.fail.3",
+    "noctis.quest.escort.house.fail.4",
+    "noctis.quest.escort.house.fail.5",
+    "noctis.quest.escort.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.escort.house.premise.1",
+    "noctis.quest.escort.house.premise.2",
+    "noctis.quest.escort.house.premise.3",
+    "noctis.quest.escort.house.premise.4",
+    "noctis.quest.escort.house.premise.5",
+    "noctis.quest.escort.house.premise.6",
+    "noctis.quest.escort.house.premise.7",
+    "noctis.quest.escort.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.escort.house.progress.1",
+    "noctis.quest.escort.house.progress.2",
+    "noctis.quest.escort.house.progress.3",
+    "noctis.quest.escort.house.progress.4",
+    "noctis.quest.escort.house.progress.5",
+    "noctis.quest.escort.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.escort.house.ready.1",
+    "noctis.quest.escort.house.ready.2",
+    "noctis.quest.escort.house.ready.3",
+    "noctis.quest.escort.house.ready.4",
+    "noctis.quest.escort.house.ready.5",
+    "noctis.quest.escort.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.escort.house.title.1",
+    "noctis.quest.escort.house.title.2",
+    "noctis.quest.escort.house.title.3",
+    "noctis.quest.escort.house.title.4",
+    "noctis.quest.escort.house.title.5",
+    "noctis.quest.escort.house.title.6",
+    "noctis.quest.escort.house.title.7",
+    "noctis.quest.escort.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.escort.order.abandon.1",
+    "noctis.quest.escort.order.abandon.2",
+    "noctis.quest.escort.order.abandon.3",
+    "noctis.quest.escort.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.escort.order.accept.1",
+    "noctis.quest.escort.order.accept.2",
+    "noctis.quest.escort.order.accept.3",
+    "noctis.quest.escort.order.accept.4",
+    "noctis.quest.escort.order.accept.5",
+    "noctis.quest.escort.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.escort.order.done.1",
+    "noctis.quest.escort.order.done.2",
+    "noctis.quest.escort.order.done.3",
+    "noctis.quest.escort.order.done.4",
+    "noctis.quest.escort.order.done.5",
+    "noctis.quest.escort.order.done.6",
+    "noctis.quest.escort.order.done.7",
+    "noctis.quest.escort.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.escort.order.fail.1",
+    "noctis.quest.escort.order.fail.2",
+    "noctis.quest.escort.order.fail.3",
+    "noctis.quest.escort.order.fail.4",
+    "noctis.quest.escort.order.fail.5",
+    "noctis.quest.escort.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.escort.order.premise.1",
+    "noctis.quest.escort.order.premise.2",
+    "noctis.quest.escort.order.premise.3",
+    "noctis.quest.escort.order.premise.4",
+    "noctis.quest.escort.order.premise.5",
+    "noctis.quest.escort.order.premise.6",
+    "noctis.quest.escort.order.premise.7",
+    "noctis.quest.escort.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.escort.order.progress.1",
+    "noctis.quest.escort.order.progress.2",
+    "noctis.quest.escort.order.progress.3",
+    "noctis.quest.escort.order.progress.4",
+    "noctis.quest.escort.order.progress.5",
+    "noctis.quest.escort.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.escort.order.ready.1",
+    "noctis.quest.escort.order.ready.2",
+    "noctis.quest.escort.order.ready.3",
+    "noctis.quest.escort.order.ready.4",
+    "noctis.quest.escort.order.ready.5",
+    "noctis.quest.escort.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.escort.order.title.1",
+    "noctis.quest.escort.order.title.2",
+    "noctis.quest.escort.order.title.3",
+    "noctis.quest.escort.order.title.4",
+    "noctis.quest.escort.order.title.5",
+    "noctis.quest.escort.order.title.6",
+    "noctis.quest.escort.order.title.7",
+    "noctis.quest.escort.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.escort.pack.abandon.1",
+    "noctis.quest.escort.pack.abandon.2",
+    "noctis.quest.escort.pack.abandon.3",
+    "noctis.quest.escort.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.escort.pack.accept.1",
+    "noctis.quest.escort.pack.accept.2",
+    "noctis.quest.escort.pack.accept.3",
+    "noctis.quest.escort.pack.accept.4",
+    "noctis.quest.escort.pack.accept.5",
+    "noctis.quest.escort.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.escort.pack.done.1",
+    "noctis.quest.escort.pack.done.2",
+    "noctis.quest.escort.pack.done.3",
+    "noctis.quest.escort.pack.done.4",
+    "noctis.quest.escort.pack.done.5",
+    "noctis.quest.escort.pack.done.6",
+    "noctis.quest.escort.pack.done.7",
+    "noctis.quest.escort.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.escort.pack.fail.1",
+    "noctis.quest.escort.pack.fail.2",
+    "noctis.quest.escort.pack.fail.3",
+    "noctis.quest.escort.pack.fail.4",
+    "noctis.quest.escort.pack.fail.5",
+    "noctis.quest.escort.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.escort.pack.premise.1",
+    "noctis.quest.escort.pack.premise.2",
+    "noctis.quest.escort.pack.premise.3",
+    "noctis.quest.escort.pack.premise.4",
+    "noctis.quest.escort.pack.premise.5",
+    "noctis.quest.escort.pack.premise.6",
+    "noctis.quest.escort.pack.premise.7",
+    "noctis.quest.escort.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.escort.pack.progress.1",
+    "noctis.quest.escort.pack.progress.2",
+    "noctis.quest.escort.pack.progress.3",
+    "noctis.quest.escort.pack.progress.4",
+    "noctis.quest.escort.pack.progress.5",
+    "noctis.quest.escort.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.escort.pack.ready.1",
+    "noctis.quest.escort.pack.ready.2",
+    "noctis.quest.escort.pack.ready.3",
+    "noctis.quest.escort.pack.ready.4",
+    "noctis.quest.escort.pack.ready.5",
+    "noctis.quest.escort.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.escort.pack.title.1",
+    "noctis.quest.escort.pack.title.2",
+    "noctis.quest.escort.pack.title.3",
+    "noctis.quest.escort.pack.title.4",
+    "noctis.quest.escort.pack.title.5",
+    "noctis.quest.escort.pack.title.6",
+    "noctis.quest.escort.pack.title.7",
+    "noctis.quest.escort.pack.title.8"
+   ]
+  }
+ },
+ "funeral": {
+  "house": {
+   "abandon": [
+    "noctis.quest.funeral.house.abandon.1",
+    "noctis.quest.funeral.house.abandon.2",
+    "noctis.quest.funeral.house.abandon.3",
+    "noctis.quest.funeral.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.funeral.house.accept.1",
+    "noctis.quest.funeral.house.accept.2",
+    "noctis.quest.funeral.house.accept.3",
+    "noctis.quest.funeral.house.accept.4",
+    "noctis.quest.funeral.house.accept.5",
+    "noctis.quest.funeral.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.funeral.house.done.1",
+    "noctis.quest.funeral.house.done.2",
+    "noctis.quest.funeral.house.done.3",
+    "noctis.quest.funeral.house.done.4",
+    "noctis.quest.funeral.house.done.5",
+    "noctis.quest.funeral.house.done.6",
+    "noctis.quest.funeral.house.done.7",
+    "noctis.quest.funeral.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.funeral.house.fail.1",
+    "noctis.quest.funeral.house.fail.2",
+    "noctis.quest.funeral.house.fail.3",
+    "noctis.quest.funeral.house.fail.4",
+    "noctis.quest.funeral.house.fail.5",
+    "noctis.quest.funeral.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.funeral.house.premise.1",
+    "noctis.quest.funeral.house.premise.2",
+    "noctis.quest.funeral.house.premise.3",
+    "noctis.quest.funeral.house.premise.4",
+    "noctis.quest.funeral.house.premise.5",
+    "noctis.quest.funeral.house.premise.6",
+    "noctis.quest.funeral.house.premise.7",
+    "noctis.quest.funeral.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.funeral.house.progress.1",
+    "noctis.quest.funeral.house.progress.2",
+    "noctis.quest.funeral.house.progress.3",
+    "noctis.quest.funeral.house.progress.4",
+    "noctis.quest.funeral.house.progress.5",
+    "noctis.quest.funeral.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.funeral.house.ready.1",
+    "noctis.quest.funeral.house.ready.2",
+    "noctis.quest.funeral.house.ready.3",
+    "noctis.quest.funeral.house.ready.4",
+    "noctis.quest.funeral.house.ready.5",
+    "noctis.quest.funeral.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.funeral.house.title.1",
+    "noctis.quest.funeral.house.title.2",
+    "noctis.quest.funeral.house.title.3",
+    "noctis.quest.funeral.house.title.4",
+    "noctis.quest.funeral.house.title.5",
+    "noctis.quest.funeral.house.title.6",
+    "noctis.quest.funeral.house.title.7",
+    "noctis.quest.funeral.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.funeral.order.abandon.1",
+    "noctis.quest.funeral.order.abandon.2",
+    "noctis.quest.funeral.order.abandon.3",
+    "noctis.quest.funeral.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.funeral.order.accept.1",
+    "noctis.quest.funeral.order.accept.2",
+    "noctis.quest.funeral.order.accept.3",
+    "noctis.quest.funeral.order.accept.4",
+    "noctis.quest.funeral.order.accept.5",
+    "noctis.quest.funeral.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.funeral.order.done.1",
+    "noctis.quest.funeral.order.done.2",
+    "noctis.quest.funeral.order.done.3",
+    "noctis.quest.funeral.order.done.4",
+    "noctis.quest.funeral.order.done.5",
+    "noctis.quest.funeral.order.done.6",
+    "noctis.quest.funeral.order.done.7",
+    "noctis.quest.funeral.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.funeral.order.fail.1",
+    "noctis.quest.funeral.order.fail.2",
+    "noctis.quest.funeral.order.fail.3",
+    "noctis.quest.funeral.order.fail.4",
+    "noctis.quest.funeral.order.fail.5",
+    "noctis.quest.funeral.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.funeral.order.premise.1",
+    "noctis.quest.funeral.order.premise.2",
+    "noctis.quest.funeral.order.premise.3",
+    "noctis.quest.funeral.order.premise.4",
+    "noctis.quest.funeral.order.premise.5",
+    "noctis.quest.funeral.order.premise.6",
+    "noctis.quest.funeral.order.premise.7",
+    "noctis.quest.funeral.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.funeral.order.progress.1",
+    "noctis.quest.funeral.order.progress.2",
+    "noctis.quest.funeral.order.progress.3",
+    "noctis.quest.funeral.order.progress.4",
+    "noctis.quest.funeral.order.progress.5",
+    "noctis.quest.funeral.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.funeral.order.ready.1",
+    "noctis.quest.funeral.order.ready.2",
+    "noctis.quest.funeral.order.ready.3",
+    "noctis.quest.funeral.order.ready.4",
+    "noctis.quest.funeral.order.ready.5",
+    "noctis.quest.funeral.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.funeral.order.title.1",
+    "noctis.quest.funeral.order.title.2",
+    "noctis.quest.funeral.order.title.3",
+    "noctis.quest.funeral.order.title.4",
+    "noctis.quest.funeral.order.title.5",
+    "noctis.quest.funeral.order.title.6",
+    "noctis.quest.funeral.order.title.7",
+    "noctis.quest.funeral.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.funeral.pack.abandon.1",
+    "noctis.quest.funeral.pack.abandon.2",
+    "noctis.quest.funeral.pack.abandon.3",
+    "noctis.quest.funeral.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.funeral.pack.accept.1",
+    "noctis.quest.funeral.pack.accept.2",
+    "noctis.quest.funeral.pack.accept.3",
+    "noctis.quest.funeral.pack.accept.4",
+    "noctis.quest.funeral.pack.accept.5",
+    "noctis.quest.funeral.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.funeral.pack.done.1",
+    "noctis.quest.funeral.pack.done.2",
+    "noctis.quest.funeral.pack.done.3",
+    "noctis.quest.funeral.pack.done.4",
+    "noctis.quest.funeral.pack.done.5",
+    "noctis.quest.funeral.pack.done.6",
+    "noctis.quest.funeral.pack.done.7",
+    "noctis.quest.funeral.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.funeral.pack.fail.1",
+    "noctis.quest.funeral.pack.fail.2",
+    "noctis.quest.funeral.pack.fail.3",
+    "noctis.quest.funeral.pack.fail.4",
+    "noctis.quest.funeral.pack.fail.5",
+    "noctis.quest.funeral.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.funeral.pack.premise.1",
+    "noctis.quest.funeral.pack.premise.2",
+    "noctis.quest.funeral.pack.premise.3",
+    "noctis.quest.funeral.pack.premise.4",
+    "noctis.quest.funeral.pack.premise.5",
+    "noctis.quest.funeral.pack.premise.6",
+    "noctis.quest.funeral.pack.premise.7",
+    "noctis.quest.funeral.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.funeral.pack.progress.1",
+    "noctis.quest.funeral.pack.progress.2",
+    "noctis.quest.funeral.pack.progress.3",
+    "noctis.quest.funeral.pack.progress.4",
+    "noctis.quest.funeral.pack.progress.5",
+    "noctis.quest.funeral.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.funeral.pack.ready.1",
+    "noctis.quest.funeral.pack.ready.2",
+    "noctis.quest.funeral.pack.ready.3",
+    "noctis.quest.funeral.pack.ready.4",
+    "noctis.quest.funeral.pack.ready.5",
+    "noctis.quest.funeral.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.funeral.pack.title.1",
+    "noctis.quest.funeral.pack.title.2",
+    "noctis.quest.funeral.pack.title.3",
+    "noctis.quest.funeral.pack.title.4",
+    "noctis.quest.funeral.pack.title.5",
+    "noctis.quest.funeral.pack.title.6",
+    "noctis.quest.funeral.pack.title.7",
+    "noctis.quest.funeral.pack.title.8"
+   ]
+  }
+ },
+ "hunt": {
+  "house": {
+   "abandon": [
+    "noctis.quest.hunt.house.abandon.1",
+    "noctis.quest.hunt.house.abandon.2",
+    "noctis.quest.hunt.house.abandon.3",
+    "noctis.quest.hunt.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.hunt.house.accept.1",
+    "noctis.quest.hunt.house.accept.2",
+    "noctis.quest.hunt.house.accept.3",
+    "noctis.quest.hunt.house.accept.4",
+    "noctis.quest.hunt.house.accept.5",
+    "noctis.quest.hunt.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.hunt.house.done.1",
+    "noctis.quest.hunt.house.done.2",
+    "noctis.quest.hunt.house.done.3",
+    "noctis.quest.hunt.house.done.4",
+    "noctis.quest.hunt.house.done.5",
+    "noctis.quest.hunt.house.done.6",
+    "noctis.quest.hunt.house.done.7",
+    "noctis.quest.hunt.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.hunt.house.fail.1",
+    "noctis.quest.hunt.house.fail.2",
+    "noctis.quest.hunt.house.fail.3",
+    "noctis.quest.hunt.house.fail.4",
+    "noctis.quest.hunt.house.fail.5",
+    "noctis.quest.hunt.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.hunt.house.premise.1",
+    "noctis.quest.hunt.house.premise.2",
+    "noctis.quest.hunt.house.premise.3",
+    "noctis.quest.hunt.house.premise.4",
+    "noctis.quest.hunt.house.premise.5",
+    "noctis.quest.hunt.house.premise.6",
+    "noctis.quest.hunt.house.premise.7",
+    "noctis.quest.hunt.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.hunt.house.progress.1",
+    "noctis.quest.hunt.house.progress.2",
+    "noctis.quest.hunt.house.progress.3",
+    "noctis.quest.hunt.house.progress.4",
+    "noctis.quest.hunt.house.progress.5",
+    "noctis.quest.hunt.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.hunt.house.ready.1",
+    "noctis.quest.hunt.house.ready.2",
+    "noctis.quest.hunt.house.ready.3",
+    "noctis.quest.hunt.house.ready.4",
+    "noctis.quest.hunt.house.ready.5",
+    "noctis.quest.hunt.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.hunt.house.title.1",
+    "noctis.quest.hunt.house.title.2",
+    "noctis.quest.hunt.house.title.3",
+    "noctis.quest.hunt.house.title.4",
+    "noctis.quest.hunt.house.title.5",
+    "noctis.quest.hunt.house.title.6",
+    "noctis.quest.hunt.house.title.7",
+    "noctis.quest.hunt.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.hunt.order.abandon.1",
+    "noctis.quest.hunt.order.abandon.2",
+    "noctis.quest.hunt.order.abandon.3",
+    "noctis.quest.hunt.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.hunt.order.accept.1",
+    "noctis.quest.hunt.order.accept.2",
+    "noctis.quest.hunt.order.accept.3",
+    "noctis.quest.hunt.order.accept.4",
+    "noctis.quest.hunt.order.accept.5",
+    "noctis.quest.hunt.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.hunt.order.done.1",
+    "noctis.quest.hunt.order.done.2",
+    "noctis.quest.hunt.order.done.3",
+    "noctis.quest.hunt.order.done.4",
+    "noctis.quest.hunt.order.done.5",
+    "noctis.quest.hunt.order.done.6",
+    "noctis.quest.hunt.order.done.7",
+    "noctis.quest.hunt.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.hunt.order.fail.1",
+    "noctis.quest.hunt.order.fail.2",
+    "noctis.quest.hunt.order.fail.3",
+    "noctis.quest.hunt.order.fail.4",
+    "noctis.quest.hunt.order.fail.5",
+    "noctis.quest.hunt.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.hunt.order.premise.1",
+    "noctis.quest.hunt.order.premise.2",
+    "noctis.quest.hunt.order.premise.3",
+    "noctis.quest.hunt.order.premise.4",
+    "noctis.quest.hunt.order.premise.5",
+    "noctis.quest.hunt.order.premise.6",
+    "noctis.quest.hunt.order.premise.7",
+    "noctis.quest.hunt.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.hunt.order.progress.1",
+    "noctis.quest.hunt.order.progress.2",
+    "noctis.quest.hunt.order.progress.3",
+    "noctis.quest.hunt.order.progress.4",
+    "noctis.quest.hunt.order.progress.5",
+    "noctis.quest.hunt.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.hunt.order.ready.1",
+    "noctis.quest.hunt.order.ready.2",
+    "noctis.quest.hunt.order.ready.3",
+    "noctis.quest.hunt.order.ready.4",
+    "noctis.quest.hunt.order.ready.5",
+    "noctis.quest.hunt.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.hunt.order.title.1",
+    "noctis.quest.hunt.order.title.2",
+    "noctis.quest.hunt.order.title.3",
+    "noctis.quest.hunt.order.title.4",
+    "noctis.quest.hunt.order.title.5",
+    "noctis.quest.hunt.order.title.6",
+    "noctis.quest.hunt.order.title.7",
+    "noctis.quest.hunt.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.hunt.pack.abandon.1",
+    "noctis.quest.hunt.pack.abandon.2",
+    "noctis.quest.hunt.pack.abandon.3",
+    "noctis.quest.hunt.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.hunt.pack.accept.1",
+    "noctis.quest.hunt.pack.accept.2",
+    "noctis.quest.hunt.pack.accept.3",
+    "noctis.quest.hunt.pack.accept.4",
+    "noctis.quest.hunt.pack.accept.5",
+    "noctis.quest.hunt.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.hunt.pack.done.1",
+    "noctis.quest.hunt.pack.done.2",
+    "noctis.quest.hunt.pack.done.3",
+    "noctis.quest.hunt.pack.done.4",
+    "noctis.quest.hunt.pack.done.5",
+    "noctis.quest.hunt.pack.done.6",
+    "noctis.quest.hunt.pack.done.7",
+    "noctis.quest.hunt.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.hunt.pack.fail.1",
+    "noctis.quest.hunt.pack.fail.2",
+    "noctis.quest.hunt.pack.fail.3",
+    "noctis.quest.hunt.pack.fail.4",
+    "noctis.quest.hunt.pack.fail.5",
+    "noctis.quest.hunt.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.hunt.pack.premise.1",
+    "noctis.quest.hunt.pack.premise.2",
+    "noctis.quest.hunt.pack.premise.3",
+    "noctis.quest.hunt.pack.premise.4",
+    "noctis.quest.hunt.pack.premise.5",
+    "noctis.quest.hunt.pack.premise.6",
+    "noctis.quest.hunt.pack.premise.7",
+    "noctis.quest.hunt.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.hunt.pack.progress.1",
+    "noctis.quest.hunt.pack.progress.2",
+    "noctis.quest.hunt.pack.progress.3",
+    "noctis.quest.hunt.pack.progress.4",
+    "noctis.quest.hunt.pack.progress.5",
+    "noctis.quest.hunt.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.hunt.pack.ready.1",
+    "noctis.quest.hunt.pack.ready.2",
+    "noctis.quest.hunt.pack.ready.3",
+    "noctis.quest.hunt.pack.ready.4",
+    "noctis.quest.hunt.pack.ready.5",
+    "noctis.quest.hunt.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.hunt.pack.title.1",
+    "noctis.quest.hunt.pack.title.2",
+    "noctis.quest.hunt.pack.title.3",
+    "noctis.quest.hunt.pack.title.4",
+    "noctis.quest.hunt.pack.title.5",
+    "noctis.quest.hunt.pack.title.6",
+    "noctis.quest.hunt.pack.title.7",
+    "noctis.quest.hunt.pack.title.8"
+   ]
+  }
+ },
+ "masquerade": {
+  "house": {
+   "abandon": [
+    "noctis.quest.masquerade.house.abandon.1",
+    "noctis.quest.masquerade.house.abandon.2",
+    "noctis.quest.masquerade.house.abandon.3",
+    "noctis.quest.masquerade.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.masquerade.house.accept.1",
+    "noctis.quest.masquerade.house.accept.2",
+    "noctis.quest.masquerade.house.accept.3",
+    "noctis.quest.masquerade.house.accept.4",
+    "noctis.quest.masquerade.house.accept.5",
+    "noctis.quest.masquerade.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.masquerade.house.done.1",
+    "noctis.quest.masquerade.house.done.2",
+    "noctis.quest.masquerade.house.done.3",
+    "noctis.quest.masquerade.house.done.4",
+    "noctis.quest.masquerade.house.done.5",
+    "noctis.quest.masquerade.house.done.6",
+    "noctis.quest.masquerade.house.done.7",
+    "noctis.quest.masquerade.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.masquerade.house.fail.1",
+    "noctis.quest.masquerade.house.fail.2",
+    "noctis.quest.masquerade.house.fail.3",
+    "noctis.quest.masquerade.house.fail.4",
+    "noctis.quest.masquerade.house.fail.5",
+    "noctis.quest.masquerade.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.masquerade.house.premise.1",
+    "noctis.quest.masquerade.house.premise.2",
+    "noctis.quest.masquerade.house.premise.3",
+    "noctis.quest.masquerade.house.premise.4",
+    "noctis.quest.masquerade.house.premise.5",
+    "noctis.quest.masquerade.house.premise.6",
+    "noctis.quest.masquerade.house.premise.7",
+    "noctis.quest.masquerade.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.masquerade.house.progress.1",
+    "noctis.quest.masquerade.house.progress.2",
+    "noctis.quest.masquerade.house.progress.3",
+    "noctis.quest.masquerade.house.progress.4",
+    "noctis.quest.masquerade.house.progress.5",
+    "noctis.quest.masquerade.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.masquerade.house.ready.1",
+    "noctis.quest.masquerade.house.ready.2",
+    "noctis.quest.masquerade.house.ready.3",
+    "noctis.quest.masquerade.house.ready.4",
+    "noctis.quest.masquerade.house.ready.5",
+    "noctis.quest.masquerade.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.masquerade.house.title.1",
+    "noctis.quest.masquerade.house.title.2",
+    "noctis.quest.masquerade.house.title.3",
+    "noctis.quest.masquerade.house.title.4",
+    "noctis.quest.masquerade.house.title.5",
+    "noctis.quest.masquerade.house.title.6",
+    "noctis.quest.masquerade.house.title.7",
+    "noctis.quest.masquerade.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.masquerade.order.abandon.1",
+    "noctis.quest.masquerade.order.abandon.2",
+    "noctis.quest.masquerade.order.abandon.3",
+    "noctis.quest.masquerade.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.masquerade.order.accept.1",
+    "noctis.quest.masquerade.order.accept.2",
+    "noctis.quest.masquerade.order.accept.3",
+    "noctis.quest.masquerade.order.accept.4",
+    "noctis.quest.masquerade.order.accept.5",
+    "noctis.quest.masquerade.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.masquerade.order.done.1",
+    "noctis.quest.masquerade.order.done.2",
+    "noctis.quest.masquerade.order.done.3",
+    "noctis.quest.masquerade.order.done.4",
+    "noctis.quest.masquerade.order.done.5",
+    "noctis.quest.masquerade.order.done.6",
+    "noctis.quest.masquerade.order.done.7",
+    "noctis.quest.masquerade.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.masquerade.order.fail.1",
+    "noctis.quest.masquerade.order.fail.2",
+    "noctis.quest.masquerade.order.fail.3",
+    "noctis.quest.masquerade.order.fail.4",
+    "noctis.quest.masquerade.order.fail.5",
+    "noctis.quest.masquerade.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.masquerade.order.premise.1",
+    "noctis.quest.masquerade.order.premise.2",
+    "noctis.quest.masquerade.order.premise.3",
+    "noctis.quest.masquerade.order.premise.4",
+    "noctis.quest.masquerade.order.premise.5",
+    "noctis.quest.masquerade.order.premise.6",
+    "noctis.quest.masquerade.order.premise.7",
+    "noctis.quest.masquerade.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.masquerade.order.progress.1",
+    "noctis.quest.masquerade.order.progress.2",
+    "noctis.quest.masquerade.order.progress.3",
+    "noctis.quest.masquerade.order.progress.4",
+    "noctis.quest.masquerade.order.progress.5",
+    "noctis.quest.masquerade.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.masquerade.order.ready.1",
+    "noctis.quest.masquerade.order.ready.2",
+    "noctis.quest.masquerade.order.ready.3",
+    "noctis.quest.masquerade.order.ready.4",
+    "noctis.quest.masquerade.order.ready.5",
+    "noctis.quest.masquerade.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.masquerade.order.title.1",
+    "noctis.quest.masquerade.order.title.2",
+    "noctis.quest.masquerade.order.title.3",
+    "noctis.quest.masquerade.order.title.4",
+    "noctis.quest.masquerade.order.title.5",
+    "noctis.quest.masquerade.order.title.6",
+    "noctis.quest.masquerade.order.title.7",
+    "noctis.quest.masquerade.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.masquerade.pack.abandon.1",
+    "noctis.quest.masquerade.pack.abandon.2",
+    "noctis.quest.masquerade.pack.abandon.3",
+    "noctis.quest.masquerade.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.masquerade.pack.accept.1",
+    "noctis.quest.masquerade.pack.accept.2",
+    "noctis.quest.masquerade.pack.accept.3",
+    "noctis.quest.masquerade.pack.accept.4",
+    "noctis.quest.masquerade.pack.accept.5",
+    "noctis.quest.masquerade.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.masquerade.pack.done.1",
+    "noctis.quest.masquerade.pack.done.2",
+    "noctis.quest.masquerade.pack.done.3",
+    "noctis.quest.masquerade.pack.done.4",
+    "noctis.quest.masquerade.pack.done.5",
+    "noctis.quest.masquerade.pack.done.6",
+    "noctis.quest.masquerade.pack.done.7",
+    "noctis.quest.masquerade.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.masquerade.pack.fail.1",
+    "noctis.quest.masquerade.pack.fail.2",
+    "noctis.quest.masquerade.pack.fail.3",
+    "noctis.quest.masquerade.pack.fail.4",
+    "noctis.quest.masquerade.pack.fail.5",
+    "noctis.quest.masquerade.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.masquerade.pack.premise.1",
+    "noctis.quest.masquerade.pack.premise.2",
+    "noctis.quest.masquerade.pack.premise.3",
+    "noctis.quest.masquerade.pack.premise.4",
+    "noctis.quest.masquerade.pack.premise.5",
+    "noctis.quest.masquerade.pack.premise.6",
+    "noctis.quest.masquerade.pack.premise.7",
+    "noctis.quest.masquerade.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.masquerade.pack.progress.1",
+    "noctis.quest.masquerade.pack.progress.2",
+    "noctis.quest.masquerade.pack.progress.3",
+    "noctis.quest.masquerade.pack.progress.4",
+    "noctis.quest.masquerade.pack.progress.5",
+    "noctis.quest.masquerade.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.masquerade.pack.ready.1",
+    "noctis.quest.masquerade.pack.ready.2",
+    "noctis.quest.masquerade.pack.ready.3",
+    "noctis.quest.masquerade.pack.ready.4",
+    "noctis.quest.masquerade.pack.ready.5",
+    "noctis.quest.masquerade.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.masquerade.pack.title.1",
+    "noctis.quest.masquerade.pack.title.2",
+    "noctis.quest.masquerade.pack.title.3",
+    "noctis.quest.masquerade.pack.title.4",
+    "noctis.quest.masquerade.pack.title.5",
+    "noctis.quest.masquerade.pack.title.6",
+    "noctis.quest.masquerade.pack.title.7",
+    "noctis.quest.masquerade.pack.title.8"
+   ]
+  }
+ },
+ "relic": {
+  "house": {
+   "abandon": [
+    "noctis.quest.relic.house.abandon.1",
+    "noctis.quest.relic.house.abandon.2",
+    "noctis.quest.relic.house.abandon.3",
+    "noctis.quest.relic.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.relic.house.accept.1",
+    "noctis.quest.relic.house.accept.2",
+    "noctis.quest.relic.house.accept.3",
+    "noctis.quest.relic.house.accept.4",
+    "noctis.quest.relic.house.accept.5",
+    "noctis.quest.relic.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.relic.house.done.1",
+    "noctis.quest.relic.house.done.2",
+    "noctis.quest.relic.house.done.3",
+    "noctis.quest.relic.house.done.4",
+    "noctis.quest.relic.house.done.5",
+    "noctis.quest.relic.house.done.6",
+    "noctis.quest.relic.house.done.7",
+    "noctis.quest.relic.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.relic.house.fail.1",
+    "noctis.quest.relic.house.fail.2",
+    "noctis.quest.relic.house.fail.3",
+    "noctis.quest.relic.house.fail.4",
+    "noctis.quest.relic.house.fail.5",
+    "noctis.quest.relic.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.relic.house.premise.1",
+    "noctis.quest.relic.house.premise.2",
+    "noctis.quest.relic.house.premise.3",
+    "noctis.quest.relic.house.premise.4",
+    "noctis.quest.relic.house.premise.5",
+    "noctis.quest.relic.house.premise.6",
+    "noctis.quest.relic.house.premise.7",
+    "noctis.quest.relic.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.relic.house.progress.1",
+    "noctis.quest.relic.house.progress.2",
+    "noctis.quest.relic.house.progress.3",
+    "noctis.quest.relic.house.progress.4",
+    "noctis.quest.relic.house.progress.5",
+    "noctis.quest.relic.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.relic.house.ready.1",
+    "noctis.quest.relic.house.ready.2",
+    "noctis.quest.relic.house.ready.3",
+    "noctis.quest.relic.house.ready.4",
+    "noctis.quest.relic.house.ready.5",
+    "noctis.quest.relic.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.relic.house.title.1",
+    "noctis.quest.relic.house.title.2",
+    "noctis.quest.relic.house.title.3",
+    "noctis.quest.relic.house.title.4",
+    "noctis.quest.relic.house.title.5",
+    "noctis.quest.relic.house.title.6",
+    "noctis.quest.relic.house.title.7",
+    "noctis.quest.relic.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.relic.order.abandon.1",
+    "noctis.quest.relic.order.abandon.2",
+    "noctis.quest.relic.order.abandon.3",
+    "noctis.quest.relic.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.relic.order.accept.1",
+    "noctis.quest.relic.order.accept.2",
+    "noctis.quest.relic.order.accept.3",
+    "noctis.quest.relic.order.accept.4",
+    "noctis.quest.relic.order.accept.5",
+    "noctis.quest.relic.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.relic.order.done.1",
+    "noctis.quest.relic.order.done.2",
+    "noctis.quest.relic.order.done.3",
+    "noctis.quest.relic.order.done.4",
+    "noctis.quest.relic.order.done.5",
+    "noctis.quest.relic.order.done.6",
+    "noctis.quest.relic.order.done.7",
+    "noctis.quest.relic.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.relic.order.fail.1",
+    "noctis.quest.relic.order.fail.2",
+    "noctis.quest.relic.order.fail.3",
+    "noctis.quest.relic.order.fail.4",
+    "noctis.quest.relic.order.fail.5",
+    "noctis.quest.relic.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.relic.order.premise.1",
+    "noctis.quest.relic.order.premise.2",
+    "noctis.quest.relic.order.premise.3",
+    "noctis.quest.relic.order.premise.4",
+    "noctis.quest.relic.order.premise.5",
+    "noctis.quest.relic.order.premise.6",
+    "noctis.quest.relic.order.premise.7",
+    "noctis.quest.relic.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.relic.order.progress.1",
+    "noctis.quest.relic.order.progress.2",
+    "noctis.quest.relic.order.progress.3",
+    "noctis.quest.relic.order.progress.4",
+    "noctis.quest.relic.order.progress.5",
+    "noctis.quest.relic.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.relic.order.ready.1",
+    "noctis.quest.relic.order.ready.2",
+    "noctis.quest.relic.order.ready.3",
+    "noctis.quest.relic.order.ready.4",
+    "noctis.quest.relic.order.ready.5",
+    "noctis.quest.relic.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.relic.order.title.1",
+    "noctis.quest.relic.order.title.2",
+    "noctis.quest.relic.order.title.3",
+    "noctis.quest.relic.order.title.4",
+    "noctis.quest.relic.order.title.5",
+    "noctis.quest.relic.order.title.6",
+    "noctis.quest.relic.order.title.7",
+    "noctis.quest.relic.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.relic.pack.abandon.1",
+    "noctis.quest.relic.pack.abandon.2",
+    "noctis.quest.relic.pack.abandon.3",
+    "noctis.quest.relic.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.relic.pack.accept.1",
+    "noctis.quest.relic.pack.accept.2",
+    "noctis.quest.relic.pack.accept.3",
+    "noctis.quest.relic.pack.accept.4",
+    "noctis.quest.relic.pack.accept.5",
+    "noctis.quest.relic.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.relic.pack.done.1",
+    "noctis.quest.relic.pack.done.2",
+    "noctis.quest.relic.pack.done.3",
+    "noctis.quest.relic.pack.done.4",
+    "noctis.quest.relic.pack.done.5",
+    "noctis.quest.relic.pack.done.6",
+    "noctis.quest.relic.pack.done.7",
+    "noctis.quest.relic.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.relic.pack.fail.1",
+    "noctis.quest.relic.pack.fail.2",
+    "noctis.quest.relic.pack.fail.3",
+    "noctis.quest.relic.pack.fail.4",
+    "noctis.quest.relic.pack.fail.5",
+    "noctis.quest.relic.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.relic.pack.premise.1",
+    "noctis.quest.relic.pack.premise.2",
+    "noctis.quest.relic.pack.premise.3",
+    "noctis.quest.relic.pack.premise.4",
+    "noctis.quest.relic.pack.premise.5",
+    "noctis.quest.relic.pack.premise.6",
+    "noctis.quest.relic.pack.premise.7",
+    "noctis.quest.relic.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.relic.pack.progress.1",
+    "noctis.quest.relic.pack.progress.2",
+    "noctis.quest.relic.pack.progress.3",
+    "noctis.quest.relic.pack.progress.4",
+    "noctis.quest.relic.pack.progress.5",
+    "noctis.quest.relic.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.relic.pack.ready.1",
+    "noctis.quest.relic.pack.ready.2",
+    "noctis.quest.relic.pack.ready.3",
+    "noctis.quest.relic.pack.ready.4",
+    "noctis.quest.relic.pack.ready.5",
+    "noctis.quest.relic.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.relic.pack.title.1",
+    "noctis.quest.relic.pack.title.2",
+    "noctis.quest.relic.pack.title.3",
+    "noctis.quest.relic.pack.title.4",
+    "noctis.quest.relic.pack.title.5",
+    "noctis.quest.relic.pack.title.6",
+    "noctis.quest.relic.pack.title.7",
+    "noctis.quest.relic.pack.title.8"
+   ]
+  }
+ },
+ "rivalry": {
+  "house": {
+   "abandon": [
+    "noctis.quest.rivalry.house.abandon.1",
+    "noctis.quest.rivalry.house.abandon.2",
+    "noctis.quest.rivalry.house.abandon.3",
+    "noctis.quest.rivalry.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.rivalry.house.accept.1",
+    "noctis.quest.rivalry.house.accept.2",
+    "noctis.quest.rivalry.house.accept.3",
+    "noctis.quest.rivalry.house.accept.4",
+    "noctis.quest.rivalry.house.accept.5",
+    "noctis.quest.rivalry.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.rivalry.house.done.1",
+    "noctis.quest.rivalry.house.done.2",
+    "noctis.quest.rivalry.house.done.3",
+    "noctis.quest.rivalry.house.done.4",
+    "noctis.quest.rivalry.house.done.5",
+    "noctis.quest.rivalry.house.done.6",
+    "noctis.quest.rivalry.house.done.7",
+    "noctis.quest.rivalry.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.rivalry.house.fail.1",
+    "noctis.quest.rivalry.house.fail.2",
+    "noctis.quest.rivalry.house.fail.3",
+    "noctis.quest.rivalry.house.fail.4",
+    "noctis.quest.rivalry.house.fail.5",
+    "noctis.quest.rivalry.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.rivalry.house.premise.1",
+    "noctis.quest.rivalry.house.premise.2",
+    "noctis.quest.rivalry.house.premise.3",
+    "noctis.quest.rivalry.house.premise.4",
+    "noctis.quest.rivalry.house.premise.5",
+    "noctis.quest.rivalry.house.premise.6",
+    "noctis.quest.rivalry.house.premise.7",
+    "noctis.quest.rivalry.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.rivalry.house.progress.1",
+    "noctis.quest.rivalry.house.progress.2",
+    "noctis.quest.rivalry.house.progress.3",
+    "noctis.quest.rivalry.house.progress.4",
+    "noctis.quest.rivalry.house.progress.5",
+    "noctis.quest.rivalry.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.rivalry.house.ready.1",
+    "noctis.quest.rivalry.house.ready.2",
+    "noctis.quest.rivalry.house.ready.3",
+    "noctis.quest.rivalry.house.ready.4",
+    "noctis.quest.rivalry.house.ready.5",
+    "noctis.quest.rivalry.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.rivalry.house.title.1",
+    "noctis.quest.rivalry.house.title.2",
+    "noctis.quest.rivalry.house.title.3",
+    "noctis.quest.rivalry.house.title.4",
+    "noctis.quest.rivalry.house.title.5",
+    "noctis.quest.rivalry.house.title.6",
+    "noctis.quest.rivalry.house.title.7",
+    "noctis.quest.rivalry.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.rivalry.order.abandon.1",
+    "noctis.quest.rivalry.order.abandon.2",
+    "noctis.quest.rivalry.order.abandon.3",
+    "noctis.quest.rivalry.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.rivalry.order.accept.1",
+    "noctis.quest.rivalry.order.accept.2",
+    "noctis.quest.rivalry.order.accept.3",
+    "noctis.quest.rivalry.order.accept.4",
+    "noctis.quest.rivalry.order.accept.5",
+    "noctis.quest.rivalry.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.rivalry.order.done.1",
+    "noctis.quest.rivalry.order.done.2",
+    "noctis.quest.rivalry.order.done.3",
+    "noctis.quest.rivalry.order.done.4",
+    "noctis.quest.rivalry.order.done.5",
+    "noctis.quest.rivalry.order.done.6",
+    "noctis.quest.rivalry.order.done.7",
+    "noctis.quest.rivalry.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.rivalry.order.fail.1",
+    "noctis.quest.rivalry.order.fail.2",
+    "noctis.quest.rivalry.order.fail.3",
+    "noctis.quest.rivalry.order.fail.4",
+    "noctis.quest.rivalry.order.fail.5",
+    "noctis.quest.rivalry.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.rivalry.order.premise.1",
+    "noctis.quest.rivalry.order.premise.2",
+    "noctis.quest.rivalry.order.premise.3",
+    "noctis.quest.rivalry.order.premise.4",
+    "noctis.quest.rivalry.order.premise.5",
+    "noctis.quest.rivalry.order.premise.6",
+    "noctis.quest.rivalry.order.premise.7",
+    "noctis.quest.rivalry.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.rivalry.order.progress.1",
+    "noctis.quest.rivalry.order.progress.2",
+    "noctis.quest.rivalry.order.progress.3",
+    "noctis.quest.rivalry.order.progress.4",
+    "noctis.quest.rivalry.order.progress.5",
+    "noctis.quest.rivalry.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.rivalry.order.ready.1",
+    "noctis.quest.rivalry.order.ready.2",
+    "noctis.quest.rivalry.order.ready.3",
+    "noctis.quest.rivalry.order.ready.4",
+    "noctis.quest.rivalry.order.ready.5",
+    "noctis.quest.rivalry.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.rivalry.order.title.1",
+    "noctis.quest.rivalry.order.title.2",
+    "noctis.quest.rivalry.order.title.3",
+    "noctis.quest.rivalry.order.title.4",
+    "noctis.quest.rivalry.order.title.5",
+    "noctis.quest.rivalry.order.title.6",
+    "noctis.quest.rivalry.order.title.7",
+    "noctis.quest.rivalry.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.rivalry.pack.abandon.1",
+    "noctis.quest.rivalry.pack.abandon.2",
+    "noctis.quest.rivalry.pack.abandon.3",
+    "noctis.quest.rivalry.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.rivalry.pack.accept.1",
+    "noctis.quest.rivalry.pack.accept.2",
+    "noctis.quest.rivalry.pack.accept.3",
+    "noctis.quest.rivalry.pack.accept.4",
+    "noctis.quest.rivalry.pack.accept.5",
+    "noctis.quest.rivalry.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.rivalry.pack.done.1",
+    "noctis.quest.rivalry.pack.done.2",
+    "noctis.quest.rivalry.pack.done.3",
+    "noctis.quest.rivalry.pack.done.4",
+    "noctis.quest.rivalry.pack.done.5",
+    "noctis.quest.rivalry.pack.done.6",
+    "noctis.quest.rivalry.pack.done.7",
+    "noctis.quest.rivalry.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.rivalry.pack.fail.1",
+    "noctis.quest.rivalry.pack.fail.2",
+    "noctis.quest.rivalry.pack.fail.3",
+    "noctis.quest.rivalry.pack.fail.4",
+    "noctis.quest.rivalry.pack.fail.5",
+    "noctis.quest.rivalry.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.rivalry.pack.premise.1",
+    "noctis.quest.rivalry.pack.premise.2",
+    "noctis.quest.rivalry.pack.premise.3",
+    "noctis.quest.rivalry.pack.premise.4",
+    "noctis.quest.rivalry.pack.premise.5",
+    "noctis.quest.rivalry.pack.premise.6",
+    "noctis.quest.rivalry.pack.premise.7",
+    "noctis.quest.rivalry.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.rivalry.pack.progress.1",
+    "noctis.quest.rivalry.pack.progress.2",
+    "noctis.quest.rivalry.pack.progress.3",
+    "noctis.quest.rivalry.pack.progress.4",
+    "noctis.quest.rivalry.pack.progress.5",
+    "noctis.quest.rivalry.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.rivalry.pack.ready.1",
+    "noctis.quest.rivalry.pack.ready.2",
+    "noctis.quest.rivalry.pack.ready.3",
+    "noctis.quest.rivalry.pack.ready.4",
+    "noctis.quest.rivalry.pack.ready.5",
+    "noctis.quest.rivalry.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.rivalry.pack.title.1",
+    "noctis.quest.rivalry.pack.title.2",
+    "noctis.quest.rivalry.pack.title.3",
+    "noctis.quest.rivalry.pack.title.4",
+    "noctis.quest.rivalry.pack.title.5",
+    "noctis.quest.rivalry.pack.title.6",
+    "noctis.quest.rivalry.pack.title.7",
+    "noctis.quest.rivalry.pack.title.8"
+   ]
+  }
+ },
+ "succession": {
+  "house": {
+   "abandon": [
+    "noctis.quest.succession.house.abandon.1",
+    "noctis.quest.succession.house.abandon.2",
+    "noctis.quest.succession.house.abandon.3",
+    "noctis.quest.succession.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.succession.house.accept.1",
+    "noctis.quest.succession.house.accept.2",
+    "noctis.quest.succession.house.accept.3",
+    "noctis.quest.succession.house.accept.4",
+    "noctis.quest.succession.house.accept.5",
+    "noctis.quest.succession.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.succession.house.done.1",
+    "noctis.quest.succession.house.done.2",
+    "noctis.quest.succession.house.done.3",
+    "noctis.quest.succession.house.done.4",
+    "noctis.quest.succession.house.done.5",
+    "noctis.quest.succession.house.done.6",
+    "noctis.quest.succession.house.done.7",
+    "noctis.quest.succession.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.succession.house.fail.1",
+    "noctis.quest.succession.house.fail.2",
+    "noctis.quest.succession.house.fail.3",
+    "noctis.quest.succession.house.fail.4",
+    "noctis.quest.succession.house.fail.5",
+    "noctis.quest.succession.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.succession.house.premise.1",
+    "noctis.quest.succession.house.premise.2",
+    "noctis.quest.succession.house.premise.3",
+    "noctis.quest.succession.house.premise.4",
+    "noctis.quest.succession.house.premise.5",
+    "noctis.quest.succession.house.premise.6",
+    "noctis.quest.succession.house.premise.7",
+    "noctis.quest.succession.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.succession.house.progress.1",
+    "noctis.quest.succession.house.progress.2",
+    "noctis.quest.succession.house.progress.3",
+    "noctis.quest.succession.house.progress.4",
+    "noctis.quest.succession.house.progress.5",
+    "noctis.quest.succession.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.succession.house.ready.1",
+    "noctis.quest.succession.house.ready.2",
+    "noctis.quest.succession.house.ready.3",
+    "noctis.quest.succession.house.ready.4",
+    "noctis.quest.succession.house.ready.5",
+    "noctis.quest.succession.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.succession.house.title.1",
+    "noctis.quest.succession.house.title.2",
+    "noctis.quest.succession.house.title.3",
+    "noctis.quest.succession.house.title.4",
+    "noctis.quest.succession.house.title.5",
+    "noctis.quest.succession.house.title.6",
+    "noctis.quest.succession.house.title.7",
+    "noctis.quest.succession.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.succession.order.abandon.1",
+    "noctis.quest.succession.order.abandon.2",
+    "noctis.quest.succession.order.abandon.3",
+    "noctis.quest.succession.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.succession.order.accept.1",
+    "noctis.quest.succession.order.accept.2",
+    "noctis.quest.succession.order.accept.3",
+    "noctis.quest.succession.order.accept.4",
+    "noctis.quest.succession.order.accept.5",
+    "noctis.quest.succession.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.succession.order.done.1",
+    "noctis.quest.succession.order.done.2",
+    "noctis.quest.succession.order.done.3",
+    "noctis.quest.succession.order.done.4",
+    "noctis.quest.succession.order.done.5",
+    "noctis.quest.succession.order.done.6",
+    "noctis.quest.succession.order.done.7",
+    "noctis.quest.succession.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.succession.order.fail.1",
+    "noctis.quest.succession.order.fail.2",
+    "noctis.quest.succession.order.fail.3",
+    "noctis.quest.succession.order.fail.4",
+    "noctis.quest.succession.order.fail.5",
+    "noctis.quest.succession.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.succession.order.premise.1",
+    "noctis.quest.succession.order.premise.2",
+    "noctis.quest.succession.order.premise.3",
+    "noctis.quest.succession.order.premise.4",
+    "noctis.quest.succession.order.premise.5",
+    "noctis.quest.succession.order.premise.6",
+    "noctis.quest.succession.order.premise.7",
+    "noctis.quest.succession.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.succession.order.progress.1",
+    "noctis.quest.succession.order.progress.2",
+    "noctis.quest.succession.order.progress.3",
+    "noctis.quest.succession.order.progress.4",
+    "noctis.quest.succession.order.progress.5",
+    "noctis.quest.succession.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.succession.order.ready.1",
+    "noctis.quest.succession.order.ready.2",
+    "noctis.quest.succession.order.ready.3",
+    "noctis.quest.succession.order.ready.4",
+    "noctis.quest.succession.order.ready.5",
+    "noctis.quest.succession.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.succession.order.title.1",
+    "noctis.quest.succession.order.title.2",
+    "noctis.quest.succession.order.title.3",
+    "noctis.quest.succession.order.title.4",
+    "noctis.quest.succession.order.title.5",
+    "noctis.quest.succession.order.title.6",
+    "noctis.quest.succession.order.title.7",
+    "noctis.quest.succession.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.succession.pack.abandon.1",
+    "noctis.quest.succession.pack.abandon.2",
+    "noctis.quest.succession.pack.abandon.3",
+    "noctis.quest.succession.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.succession.pack.accept.1",
+    "noctis.quest.succession.pack.accept.2",
+    "noctis.quest.succession.pack.accept.3",
+    "noctis.quest.succession.pack.accept.4",
+    "noctis.quest.succession.pack.accept.5",
+    "noctis.quest.succession.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.succession.pack.done.1",
+    "noctis.quest.succession.pack.done.2",
+    "noctis.quest.succession.pack.done.3",
+    "noctis.quest.succession.pack.done.4",
+    "noctis.quest.succession.pack.done.5",
+    "noctis.quest.succession.pack.done.6",
+    "noctis.quest.succession.pack.done.7",
+    "noctis.quest.succession.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.succession.pack.fail.1",
+    "noctis.quest.succession.pack.fail.2",
+    "noctis.quest.succession.pack.fail.3",
+    "noctis.quest.succession.pack.fail.4",
+    "noctis.quest.succession.pack.fail.5",
+    "noctis.quest.succession.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.succession.pack.premise.1",
+    "noctis.quest.succession.pack.premise.2",
+    "noctis.quest.succession.pack.premise.3",
+    "noctis.quest.succession.pack.premise.4",
+    "noctis.quest.succession.pack.premise.5",
+    "noctis.quest.succession.pack.premise.6",
+    "noctis.quest.succession.pack.premise.7",
+    "noctis.quest.succession.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.succession.pack.progress.1",
+    "noctis.quest.succession.pack.progress.2",
+    "noctis.quest.succession.pack.progress.3",
+    "noctis.quest.succession.pack.progress.4",
+    "noctis.quest.succession.pack.progress.5",
+    "noctis.quest.succession.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.succession.pack.ready.1",
+    "noctis.quest.succession.pack.ready.2",
+    "noctis.quest.succession.pack.ready.3",
+    "noctis.quest.succession.pack.ready.4",
+    "noctis.quest.succession.pack.ready.5",
+    "noctis.quest.succession.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.succession.pack.title.1",
+    "noctis.quest.succession.pack.title.2",
+    "noctis.quest.succession.pack.title.3",
+    "noctis.quest.succession.pack.title.4",
+    "noctis.quest.succession.pack.title.5",
+    "noctis.quest.succession.pack.title.6",
+    "noctis.quest.succession.pack.title.7",
+    "noctis.quest.succession.pack.title.8"
+   ]
+  }
+ },
+ "supply": {
+  "house": {
+   "abandon": [
+    "noctis.quest.supply.house.abandon.1",
+    "noctis.quest.supply.house.abandon.2",
+    "noctis.quest.supply.house.abandon.3",
+    "noctis.quest.supply.house.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.supply.house.accept.1",
+    "noctis.quest.supply.house.accept.2",
+    "noctis.quest.supply.house.accept.3",
+    "noctis.quest.supply.house.accept.4",
+    "noctis.quest.supply.house.accept.5",
+    "noctis.quest.supply.house.accept.6"
+   ],
+   "done": [
+    "noctis.quest.supply.house.done.1",
+    "noctis.quest.supply.house.done.2",
+    "noctis.quest.supply.house.done.3",
+    "noctis.quest.supply.house.done.4",
+    "noctis.quest.supply.house.done.5",
+    "noctis.quest.supply.house.done.6",
+    "noctis.quest.supply.house.done.7",
+    "noctis.quest.supply.house.done.8"
+   ],
+   "fail": [
+    "noctis.quest.supply.house.fail.1",
+    "noctis.quest.supply.house.fail.2",
+    "noctis.quest.supply.house.fail.3",
+    "noctis.quest.supply.house.fail.4",
+    "noctis.quest.supply.house.fail.5",
+    "noctis.quest.supply.house.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.supply.house.premise.1",
+    "noctis.quest.supply.house.premise.2",
+    "noctis.quest.supply.house.premise.3",
+    "noctis.quest.supply.house.premise.4",
+    "noctis.quest.supply.house.premise.5",
+    "noctis.quest.supply.house.premise.6",
+    "noctis.quest.supply.house.premise.7",
+    "noctis.quest.supply.house.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.supply.house.progress.1",
+    "noctis.quest.supply.house.progress.2",
+    "noctis.quest.supply.house.progress.3",
+    "noctis.quest.supply.house.progress.4",
+    "noctis.quest.supply.house.progress.5",
+    "noctis.quest.supply.house.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.supply.house.ready.1",
+    "noctis.quest.supply.house.ready.2",
+    "noctis.quest.supply.house.ready.3",
+    "noctis.quest.supply.house.ready.4",
+    "noctis.quest.supply.house.ready.5",
+    "noctis.quest.supply.house.ready.6"
+   ],
+   "title": [
+    "noctis.quest.supply.house.title.1",
+    "noctis.quest.supply.house.title.2",
+    "noctis.quest.supply.house.title.3",
+    "noctis.quest.supply.house.title.4",
+    "noctis.quest.supply.house.title.5",
+    "noctis.quest.supply.house.title.6",
+    "noctis.quest.supply.house.title.7",
+    "noctis.quest.supply.house.title.8"
+   ]
+  },
+  "order": {
+   "abandon": [
+    "noctis.quest.supply.order.abandon.1",
+    "noctis.quest.supply.order.abandon.2",
+    "noctis.quest.supply.order.abandon.3",
+    "noctis.quest.supply.order.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.supply.order.accept.1",
+    "noctis.quest.supply.order.accept.2",
+    "noctis.quest.supply.order.accept.3",
+    "noctis.quest.supply.order.accept.4",
+    "noctis.quest.supply.order.accept.5",
+    "noctis.quest.supply.order.accept.6"
+   ],
+   "done": [
+    "noctis.quest.supply.order.done.1",
+    "noctis.quest.supply.order.done.2",
+    "noctis.quest.supply.order.done.3",
+    "noctis.quest.supply.order.done.4",
+    "noctis.quest.supply.order.done.5",
+    "noctis.quest.supply.order.done.6",
+    "noctis.quest.supply.order.done.7",
+    "noctis.quest.supply.order.done.8"
+   ],
+   "fail": [
+    "noctis.quest.supply.order.fail.1",
+    "noctis.quest.supply.order.fail.2",
+    "noctis.quest.supply.order.fail.3",
+    "noctis.quest.supply.order.fail.4",
+    "noctis.quest.supply.order.fail.5",
+    "noctis.quest.supply.order.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.supply.order.premise.1",
+    "noctis.quest.supply.order.premise.2",
+    "noctis.quest.supply.order.premise.3",
+    "noctis.quest.supply.order.premise.4",
+    "noctis.quest.supply.order.premise.5",
+    "noctis.quest.supply.order.premise.6",
+    "noctis.quest.supply.order.premise.7",
+    "noctis.quest.supply.order.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.supply.order.progress.1",
+    "noctis.quest.supply.order.progress.2",
+    "noctis.quest.supply.order.progress.3",
+    "noctis.quest.supply.order.progress.4",
+    "noctis.quest.supply.order.progress.5",
+    "noctis.quest.supply.order.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.supply.order.ready.1",
+    "noctis.quest.supply.order.ready.2",
+    "noctis.quest.supply.order.ready.3",
+    "noctis.quest.supply.order.ready.4",
+    "noctis.quest.supply.order.ready.5",
+    "noctis.quest.supply.order.ready.6"
+   ],
+   "title": [
+    "noctis.quest.supply.order.title.1",
+    "noctis.quest.supply.order.title.2",
+    "noctis.quest.supply.order.title.3",
+    "noctis.quest.supply.order.title.4",
+    "noctis.quest.supply.order.title.5",
+    "noctis.quest.supply.order.title.6",
+    "noctis.quest.supply.order.title.7",
+    "noctis.quest.supply.order.title.8"
+   ]
+  },
+  "pack": {
+   "abandon": [
+    "noctis.quest.supply.pack.abandon.1",
+    "noctis.quest.supply.pack.abandon.2",
+    "noctis.quest.supply.pack.abandon.3",
+    "noctis.quest.supply.pack.abandon.4"
+   ],
+   "accept": [
+    "noctis.quest.supply.pack.accept.1",
+    "noctis.quest.supply.pack.accept.2",
+    "noctis.quest.supply.pack.accept.3",
+    "noctis.quest.supply.pack.accept.4",
+    "noctis.quest.supply.pack.accept.5",
+    "noctis.quest.supply.pack.accept.6"
+   ],
+   "done": [
+    "noctis.quest.supply.pack.done.1",
+    "noctis.quest.supply.pack.done.2",
+    "noctis.quest.supply.pack.done.3",
+    "noctis.quest.supply.pack.done.4",
+    "noctis.quest.supply.pack.done.5",
+    "noctis.quest.supply.pack.done.6",
+    "noctis.quest.supply.pack.done.7",
+    "noctis.quest.supply.pack.done.8"
+   ],
+   "fail": [
+    "noctis.quest.supply.pack.fail.1",
+    "noctis.quest.supply.pack.fail.2",
+    "noctis.quest.supply.pack.fail.3",
+    "noctis.quest.supply.pack.fail.4",
+    "noctis.quest.supply.pack.fail.5",
+    "noctis.quest.supply.pack.fail.6"
+   ],
+   "premise": [
+    "noctis.quest.supply.pack.premise.1",
+    "noctis.quest.supply.pack.premise.2",
+    "noctis.quest.supply.pack.premise.3",
+    "noctis.quest.supply.pack.premise.4",
+    "noctis.quest.supply.pack.premise.5",
+    "noctis.quest.supply.pack.premise.6",
+    "noctis.quest.supply.pack.premise.7",
+    "noctis.quest.supply.pack.premise.8"
+   ],
+   "progress": [
+    "noctis.quest.supply.pack.progress.1",
+    "noctis.quest.supply.pack.progress.2",
+    "noctis.quest.supply.pack.progress.3",
+    "noctis.quest.supply.pack.progress.4",
+    "noctis.quest.supply.pack.progress.5",
+    "noctis.quest.supply.pack.progress.6"
+   ],
+   "ready": [
+    "noctis.quest.supply.pack.ready.1",
+    "noctis.quest.supply.pack.ready.2",
+    "noctis.quest.supply.pack.ready.3",
+    "noctis.quest.supply.pack.ready.4",
+    "noctis.quest.supply.pack.ready.5",
+    "noctis.quest.supply.pack.ready.6"
+   ],
+   "title": [
+    "noctis.quest.supply.pack.title.1",
+    "noctis.quest.supply.pack.title.2",
+    "noctis.quest.supply.pack.title.3",
+    "noctis.quest.supply.pack.title.4",
+    "noctis.quest.supply.pack.title.5",
+    "noctis.quest.supply.pack.title.6",
+    "noctis.quest.supply.pack.title.7",
+    "noctis.quest.supply.pack.title.8"
+   ]
+  }
+ }
+}

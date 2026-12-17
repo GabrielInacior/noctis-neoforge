@@ -1,0 +1,120 @@
+{
+ "id": "bellamy_1",
+ "nodes": {
+  "amsel": {
+   "line": "noctis.dlg.bellamy_1.amsel",
+   "options": [
+    {
+     "do": [
+      "rumour:bellamy_cellar"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.bellamy_1.amsel.o1"
+    }
+   ]
+  },
+  "door": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_1.door"
+  },
+  "labels": {
+   "line": "noctis.dlg.bellamy_1.labels",
+   "options": [
+    {
+     "go": "amsel",
+     "text": "noctis.dlg.bellamy_1.labels.o1"
+    },
+    {
+     "do": [
+      "give:noctis:blood_vial*1",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_1.labels.o2"
+    }
+   ]
+  },
+  "nose": {
+   "line": "noctis.dlg.bellamy_1.nose",
+   "options": [
+    {
+     "do": [
+      "trade",
+      "conscience:+1",
+      "esteem:vesper:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_1.nose.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "rumour:bellamy_cellar",
+      "flag:bellamy_asked_labels"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.bellamy_1.nose.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.bellamy_1.start",
+   "options": [
+    {
+     "go": "wares",
+     "text": "noctis.dlg.bellamy_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:bellamy_asked_labels"
+     ],
+     "go": "labels",
+     "text": "noctis.dlg.bellamy_1.start.o2"
+    },
+    {
+     "go": "nose",
+     "if": [
+      "line:strigoi"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bellamy_1.start.o3",
+     "why": "noctis.dlg.bellamy_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:vesper:-1"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.bellamy_1.start.o4"
+    }
+   ]
+  },
+  "wares": {
+   "line": "noctis.dlg.bellamy_1.wares",
+   "options": [
+    {
+     "do": [
+      "trade"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_1.wares.o1"
+    },
+    {
+     "do": [
+      "flag:bellamy_asked_labels"
+     ],
+     "go": "labels",
+     "text": "noctis.dlg.bellamy_1.wares.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "bellamy",
+ "tags": [
+  "char:bellamy",
+  "faction:vesper",
+  "arc:1",
+  "kind:arc",
+  "trigger:talk"
+ ]
+}

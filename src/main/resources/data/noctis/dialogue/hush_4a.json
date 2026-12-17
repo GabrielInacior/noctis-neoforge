@@ -1,0 +1,74 @@
+{
+ "id": "hush_4a",
+ "nodes": {
+  "gentle": {
+   "end": true,
+   "line": "noctis.dlg.hush_4a.gentle"
+  },
+  "silent": {
+   "end": true,
+   "line": "noctis.dlg.hush_4a.silent"
+  },
+  "six": {
+   "end": true,
+   "line": "noctis.dlg.hush_4a.six",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.hush_4a.start",
+   "options": [
+    {
+     "go": "tell",
+     "text": "noctis.dlg.hush_4a.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:+12"
+     ],
+     "go": "six",
+     "if": [
+      "flag:hush_carried_names"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_4a.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.hush_4a.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.hush_4a.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "tell": {
+   "line": "noctis.dlg.hush_4a.tell",
+   "options": [
+    {
+     "do": [
+      "esteem:+5"
+     ],
+     "go": "gentle",
+     "text": "noctis.dlg.hush_4a.tell.o1"
+    },
+    {
+     "go": "silent",
+     "text": "noctis.dlg.hush_4a.tell.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "hush",
+ "tags": [
+  "char:hush",
+  "faction:ashen",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_hush_3",
+  "needs:flag:hush_warned_skarn"
+ ]
+}

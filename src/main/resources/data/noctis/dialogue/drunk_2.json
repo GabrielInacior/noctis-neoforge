@@ -1,0 +1,113 @@
+{
+ "id": "drunk_2",
+ "nodes": {
+  "green": {
+   "end": true,
+   "line": "noctis.dlg.drunk_2.green",
+   "speaker": "narrator"
+  },
+  "knock": {
+   "line": "noctis.dlg.drunk_2.knock",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "window",
+     "text": "noctis.dlg.drunk_2.knock.o1"
+    }
+   ]
+  },
+  "nobody": {
+   "end": true,
+   "line": "noctis.dlg.drunk_2.nobody"
+  },
+  "sober": {
+   "end": true,
+   "line": "noctis.dlg.drunk_2.sober"
+  },
+  "start": {
+   "line": "noctis.dlg.drunk_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:+3"
+     ],
+     "go": "window",
+     "text": "noctis.dlg.drunk_2.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.drunk_2.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "knock",
+     "if": [
+      "item:noctis:silver_brand*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.drunk_2.start.o3",
+     "why": "noctis.dlg.drunk_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "sober",
+     "text": "noctis.dlg.drunk_2.start.o4"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.drunk_2.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "window",
+     "text": "noctis.dlg.drunk_2.why.o1"
+    },
+    {
+     "go": "sober",
+     "text": "noctis.dlg.drunk_2.why.o2"
+    }
+   ]
+  },
+  "window": {
+   "line": "noctis.dlg.drunk_2.window",
+   "options": [
+    {
+     "do": [
+      "flag:drunk_knows_wife",
+      "conscience:-1"
+     ],
+     "go": "green",
+     "text": "noctis.dlg.drunk_2.window.o1"
+    },
+    {
+     "do": [
+      "flag:drunk_knows_wife",
+      "conscience:+1"
+     ],
+     "go": "nobody",
+     "text": "noctis.dlg.drunk_2.window.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "drunk",
+ "tags": [
+  "char:drunk",
+  "faction:dawn",
+  "arc:2",
+  "kind:masq",
+  "needs:flag:seen_drunk_1"
+ ]
+}

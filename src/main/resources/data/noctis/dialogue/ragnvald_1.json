@@ -1,0 +1,85 @@
+{
+ "id": "ragnvald_1",
+ "nodes": {
+  "barrels": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_1.barrels"
+  },
+  "chains": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_1.chains",
+   "speaker": "narrator"
+  },
+  "drank": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_1.drank"
+  },
+  "kin": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_1.kin"
+  },
+  "knock": {
+   "line": "noctis.dlg.ragnvald_1.knock",
+   "options": [
+    {
+     "go": "chains",
+     "text": "noctis.dlg.ragnvald_1.knock.o1"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+2"
+     ],
+     "go": "barrels",
+     "text": "noctis.dlg.ragnvald_1.knock.o2"
+    }
+   ]
+  },
+  "proud": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_1.proud"
+  },
+  "start": {
+   "line": "noctis.dlg.ragnvald_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:ragnvald_drank",
+      "esteem:bjorn:+4"
+     ],
+     "go": "drank",
+     "text": "noctis.dlg.ragnvald_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:ragnvald_heard_knock"
+     ],
+     "go": "knock",
+     "text": "noctis.dlg.ragnvald_1.start.o2"
+    },
+    {
+     "go": "kin",
+     "if": [
+      "line:bjorn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_1.start.o3",
+     "why": "noctis.dlg.ragnvald_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-2"
+     ],
+     "go": "proud",
+     "text": "noctis.dlg.ragnvald_1.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "ragnvald",
+ "tags": [
+  "char:ragnvald",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:1"
+ ]
+}

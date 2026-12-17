@@ -1,0 +1,158 @@
+{
+ "id": "chw_1",
+ "nodes": {
+  "all": {
+   "end": true,
+   "line": "noctis.dlg.chw_1.all"
+  },
+  "broke": {
+   "line": "noctis.dlg.chw_1.broke",
+   "options": [
+    {
+     "go": "dawn",
+     "text": "noctis.dlg.chw_1.broke.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "chain": {
+   "line": "noctis.dlg.chw_1.chain",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "dawn",
+     "text": "noctis.dlg.chw_1.chain.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.chw_1.chain.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "dawn": {
+   "line": "noctis.dlg.chw_1.dawn",
+   "options": [
+    {
+     "do": [
+      "flag:wolf_changed"
+     ],
+     "go": "all",
+     "text": "noctis.dlg.chw_1.dawn.o1"
+    },
+    {
+     "do": [
+      "flag:wolf_changed",
+      "esteem:+2"
+     ],
+     "go": "warm",
+     "text": "noctis.dlg.chw_1.dawn.o2"
+    }
+   ]
+  },
+  "first": {
+   "line": "noctis.dlg.chw_1.first",
+   "options": [
+    {
+     "do": [
+      "flag:chw_held_first"
+     ],
+     "go": "chain",
+     "text": "noctis.dlg.chw_1.first.o1"
+    },
+    {
+     "do": [
+      "flag:chw_ran_first"
+     ],
+     "go": "run",
+     "text": "noctis.dlg.chw_1.first.o2"
+    }
+   ]
+  },
+  "run": {
+   "line": "noctis.dlg.chw_1.run",
+   "options": [
+    {
+     "do": [
+      "esteem:+2",
+      "give:minecraft:cooked_beef*3"
+     ],
+     "go": "dawn",
+     "text": "noctis.dlg.chw_1.run.o1"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.chw_1.run.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:chw_held_first",
+      "conscience:-1"
+     ],
+     "go": "chain",
+     "text": "noctis.dlg.chw_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:chw_ran_first",
+      "conscience:+1"
+     ],
+     "go": "run",
+     "text": "noctis.dlg.chw_1.start.o2"
+    },
+    {
+     "go": "first",
+     "text": "noctis.dlg.chw_1.start.o3"
+    },
+    {
+     "go": "water",
+     "if": [
+      "art:moonwell"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_1.start.o4",
+     "why": "noctis.dlg.chw_1.start.o4.why"
+    }
+   ]
+  },
+  "warm": {
+   "end": true,
+   "line": "noctis.dlg.chw_1.warm"
+  },
+  "water": {
+   "line": "noctis.dlg.chw_1.water",
+   "options": [
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "dawn",
+     "text": "noctis.dlg.chw_1.water.o1"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "sigrun",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:sigrun",
+  "arc:1",
+  "needs:pact:werewolf"
+ ]
+}

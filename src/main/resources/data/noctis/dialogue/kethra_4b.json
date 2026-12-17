@@ -1,0 +1,79 @@
+{
+ "id": "kethra_4b",
+ "nodes": {
+  "puppet": {
+   "line": "noctis.dlg.kethra_4b.puppet",
+   "options": [
+    {
+     "do": [
+      "conscience:+3",
+      "grudge:+3"
+     ],
+     "go": "raise",
+     "text": "noctis.dlg.kethra_4b.puppet.o1"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:cinder:-3"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.kethra_4b.puppet.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "raise": {
+   "end": true,
+   "line": "noctis.dlg.kethra_4b.raise"
+  },
+  "start": {
+   "line": "noctis.dlg.kethra_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+2",
+      "esteem:cinder:+4"
+     ],
+     "go": "raise",
+     "text": "noctis.dlg.kethra_4b.start.o1"
+    },
+    {
+     "do": [
+      "esteem:cinder:+2"
+     ],
+     "go": "toast",
+     "text": "noctis.dlg.kethra_4b.start.o2"
+    },
+    {
+     "go": "puppet",
+     "if": [
+      "art:blood_puppet"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_4b.start.o3",
+     "why": "noctis.dlg.kethra_4b.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "toast": {
+   "end": true,
+   "line": "noctis.dlg.kethra_4b.toast",
+   "speaker": "narrator"
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.kethra_4b.told"
+  }
+ },
+ "speaker": "kethra",
+ "tags": [
+  "char:kethra",
+  "faction:cinder",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_kethra_3",
+  "needs:flag:kethra_sareth_propped"
+ ]
+}

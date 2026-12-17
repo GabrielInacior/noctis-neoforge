@@ -1,0 +1,107 @@
+{
+ "id": "calliope_1",
+ "nodes": {
+  "date": {
+   "line": "noctis.dlg.calliope_1.date",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+3"
+     ],
+     "go": "welcome",
+     "text": "noctis.dlg.calliope_1.date.o1"
+    }
+   ]
+  },
+  "entry": {
+   "line": "noctis.dlg.calliope_1.entry",
+   "options": [
+    {
+     "go": "welcome",
+     "text": "noctis.dlg.calliope_1.entry.o1"
+    }
+   ]
+  },
+  "idiocy": {
+   "line": "noctis.dlg.calliope_1.idiocy",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+2"
+     ],
+     "go": "welcome",
+     "text": "noctis.dlg.calliope_1.idiocy.o1"
+    },
+    {
+     "go": "witness",
+     "text": "noctis.dlg.calliope_1.idiocy.o2"
+    }
+   ]
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.calliope_1.leave"
+  },
+  "right": {
+   "end": true,
+   "line": "noctis.dlg.calliope_1.right"
+  },
+  "start": {
+   "line": "noctis.dlg.calliope_1.start",
+   "options": [
+    {
+     "go": "idiocy",
+     "text": "noctis.dlg.calliope_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:calliope_corrected"
+     ],
+     "go": "date",
+     "text": "noctis.dlg.calliope_1.start.o2"
+    },
+    {
+     "go": "entry",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.calliope_1.start.o3",
+     "why": "noctis.dlg.calliope_1.start.o3.why"
+    },
+    {
+     "go": "leave",
+     "text": "noctis.dlg.calliope_1.start.o4"
+    }
+   ]
+  },
+  "welcome": {
+   "end": true,
+   "line": "noctis.dlg.calliope_1.welcome"
+  },
+  "witness": {
+   "line": "noctis.dlg.calliope_1.witness",
+   "options": [
+    {
+     "go": "welcome",
+     "text": "noctis.dlg.calliope_1.witness.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "right",
+     "text": "noctis.dlg.calliope_1.witness.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "char:calliope",
+  "faction:vesper",
+  "arc:1",
+  "kind:arc",
+  "trigger:talk"
+ ]
+}

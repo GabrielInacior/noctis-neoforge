@@ -112,7 +112,7 @@ final class Trinkets {
   }
 
   static void dealt(LivingDamageEvent.Post e) {
-    if (e.getSource().getDirectEntity() instanceof ServerPlayer p && wears(p, "fang_pendant") && e.getNewDamage() > 0) p.heal(e.getNewDamage() * .06f);
+    if (e.getSource().getDirectEntity() instanceof ServerPlayer p && wears(p, "fang_pendant") && e.getHealthDamage() > 0) p.heal(e.getHealthDamage() * .06f);
   }
 
   /** Called by Noctis on a monster kill. */

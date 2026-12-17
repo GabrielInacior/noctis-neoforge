@@ -1,0 +1,111 @@
+{
+ "id": "seraph_post",
+ "nodes": {
+  "empty": {
+   "end": true,
+   "line": "noctis.dlg.seraph_post.empty"
+  },
+  "line": {
+   "line": "noctis.dlg.seraph_post.line",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "give:noctis:seraph_feather*2"
+     ],
+     "go": "throne",
+     "text": "noctis.dlg.seraph_post.line.o1"
+    }
+   ]
+  },
+  "lit": {
+   "end": true,
+   "line": "noctis.dlg.seraph_post.lit"
+  },
+  "shut": {
+   "end": true,
+   "line": "noctis.dlg.seraph_post.shut"
+  },
+  "start": {
+   "line": "noctis.dlg.seraph_post.start",
+   "options": [
+    {
+     "go": "void",
+     "text": "noctis.dlg.seraph_post.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "throne",
+     "text": "noctis.dlg.seraph_post.start.o2"
+    },
+    {
+     "go": "line",
+     "if": [
+      "flag:told_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.seraph_post.start.o3",
+     "why": "noctis.dlg.seraph_post.start.o3.why"
+    }
+   ]
+  },
+  "throne": {
+   "line": "noctis.dlg.seraph_post.throne",
+   "options": [
+    {
+     "confirm": "noctis.dlg.seraph_post.throne.o1.confirm",
+     "do": [
+      "flag:seraph_throne_lit",
+      "conscience:+2",
+      "give:noctis:primordial_core*1",
+      "rumour:seraph_new_office"
+     ],
+     "go": "lit",
+     "text": "noctis.dlg.seraph_post.throne.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:seraph_throne_empty",
+      "conscience:-3",
+      "give:noctis:seraph_feather*3",
+      "rumour:seraph_unjudged"
+     ],
+     "go": "empty",
+     "text": "noctis.dlg.seraph_post.throne.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:seraph_throne_shut",
+      "give:noctis:eclipse_shard*4",
+      "rumour:seraph_shut"
+     ],
+     "go": "shut",
+     "text": "noctis.dlg.seraph_post.throne.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "void": {
+   "line": "noctis.dlg.seraph_post.void",
+   "options": [
+    {
+     "go": "throne",
+     "text": "noctis.dlg.seraph_post.void.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "seraph",
+ "tags": [
+  "char:seraph",
+  "kind:boss",
+  "boss:seraph",
+  "phase:post",
+  "needs:flag:boss_seraph_slain",
+  "trigger:boss_post"
+ ]
+}

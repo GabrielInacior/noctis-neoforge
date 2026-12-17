@@ -327,7 +327,7 @@ final class Alchemy {
 
   // ------------------------------------------------------------------ seeds from grass
 
-  static void grass(BlockEvent.BreakEvent e) {
+  static void grass(net.neoforged.neoforge.event.level.block.BreakBlockEvent e) {
     var s = e.getState();
     if (!(e.getLevel() instanceof ServerLevel l) || e.getPlayer().isCreative()) return;
     if (!s.is(Blocks.SHORT_GRASS) && !s.is(Blocks.TALL_GRASS) && !s.is(Blocks.FERN)) return;

@@ -1,0 +1,63 @@
+{
+ "id": "cecily_4b",
+ "nodes": {
+  "enough": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4b.enough"
+  },
+  "preached": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4b.preached"
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:+4"
+     ],
+     "go": "working",
+     "text": "noctis.dlg.cecily_4b.start.o1"
+    },
+    {
+     "do": [
+      "rumour:hospice_cure_lie"
+     ],
+     "go": "preached",
+     "if": [
+      "flag:cecily_lie_published"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_4b.start.o2",
+     "why": "noctis.dlg.cecily_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:cecily_ward_closed",
+      "unflag:cecily_cure_continues",
+      "esteem:-6",
+      "conscience:-1"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.cecily_4b.start.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "working": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4b.working"
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_cecily_3",
+  "needs:flag:cecily_cure_continues",
+  "needs:!flag:cecily_ward_closed"
+ ]
+}

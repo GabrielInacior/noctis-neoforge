@@ -4589,7 +4589,7 @@ def hud_sheet(pact):
 
 # ---------------------------------------------------------------------------------- review art
 
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 
 
 class Font:

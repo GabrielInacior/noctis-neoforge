@@ -1,0 +1,57 @@
+{
+ "id": "beatrix_4c",
+ "nodes": {
+  "again": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4c.again"
+  },
+  "end_words": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4c.end_words"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4c.out"
+  },
+  "start": {
+   "line": "noctis.dlg.beatrix_4c.start",
+   "options": [
+    {
+     "go": "end_words",
+     "text": "noctis.dlg.beatrix_4c.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "ripple:6d:set_beatrix_vengeance"
+     ],
+     "go": "again",
+     "text": "noctis.dlg.beatrix_4c.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:+4"
+     ],
+     "go": "out",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_4c.start.o3",
+     "why": "noctis.dlg.beatrix_4c.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "char:beatrix",
+  "faction:dawn",
+  "arc:4c",
+  "kind:arc",
+  "needs:flag:seen_beatrix_3",
+  "needs:flag:beatrix_reported"
+ ]
+}

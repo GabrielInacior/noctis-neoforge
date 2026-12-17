@@ -1,0 +1,88 @@
+{
+ "id": "defence_warning",
+ "nodes": {
+  "leader": {
+   "line": "noctis.dlg.defence_warning.leader",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence",
+      "flag:defend_target_leader"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.defence_warning.leader.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:defence"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.defence_warning.leader.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.defence_warning.leave"
+  },
+  "needs": {
+   "line": "noctis.dlg.defence_warning.needs",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.defence_warning.needs.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.defence_warning.needs.o2"
+    }
+   ]
+  },
+  "stand": {
+   "end": true,
+   "line": "noctis.dlg.defence_warning.stand"
+  },
+  "start": {
+   "line": "noctis.dlg.defence_warning.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.defence_warning.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "needs",
+     "text": "noctis.dlg.defence_warning.start.o2"
+    },
+    {
+     "go": "leader",
+     "if": [
+      "nemesis:exists"
+     ],
+     "text": "noctis.dlg.defence_warning.start.o3"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.defence_warning.start.o4",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "defence"
+ ]
+}

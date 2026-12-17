@@ -1,0 +1,118 @@
+{
+ "id": "roland_3",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.roland_3.ask",
+   "options": [
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "flag:roland_freed_her",
+      "quest.start:escort",
+      "conscience:-1"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.roland_3.ask.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "flag:roland_freed_her",
+      "esteem:penitent:+4",
+      "ripple:6d:set_roland_letter"
+     ],
+     "go": "fed",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.roland_3.ask.o2",
+     "weight": "major",
+     "why": "noctis.dlg.roland_3.ask.o2.why"
+    },
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "flag:roland_ended_her"
+     ],
+     "go": "ended",
+     "text": "noctis.dlg.roland_3.ask.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "ended": {
+   "end": true,
+   "line": "noctis.dlg.roland_3.ended",
+   "speaker": "narrator"
+  },
+  "fed": {
+   "end": true,
+   "line": "noctis.dlg.roland_3.fed",
+   "speaker": "narrator"
+  },
+  "freed": {
+   "end": true,
+   "line": "noctis.dlg.roland_3.freed",
+   "speaker": "narrator"
+  },
+  "reported": {
+   "end": true,
+   "line": "noctis.dlg.roland_3.reported",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.roland_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "flag:roland_freed_her",
+      "quest.start:escort",
+      "conscience:-2"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.roland_3.start.o1",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.roland_3.start.o2.confirm",
+     "do": [
+      "flag:roland_loves_captive",
+      "flag:roland_ended_her",
+      "conscience:+1"
+     ],
+     "go": "ended",
+     "text": "noctis.dlg.roland_3.start.o2",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "flag:roland_reported",
+      "rumour:salt_cell",
+      "esteem:penitent:+6",
+      "conscience:+2"
+     ],
+     "go": "reported",
+     "text": "noctis.dlg.roland_3.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.roland_3.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "roland",
+ "tags": [
+  "char:roland",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:3",
+  "needs:flag:seen_roland_2"
+ ]
+}

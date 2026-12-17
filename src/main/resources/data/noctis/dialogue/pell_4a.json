@@ -1,0 +1,73 @@
+{
+ "id": "pell_4a",
+ "nodes": {
+  "eat": {
+   "line": "noctis.dlg.pell_4a.eat",
+   "options": [
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:cinder:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.pell_4a.eat.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "should",
+     "text": "noctis.dlg.pell_4a.eat.o2"
+    }
+   ]
+  },
+  "many": {
+   "end": true,
+   "line": "noctis.dlg.pell_4a.many"
+  },
+  "pick": {
+   "end": true,
+   "line": "noctis.dlg.pell_4a.pick",
+   "speaker": "narrator"
+  },
+  "should": {
+   "end": true,
+   "line": "noctis.dlg.pell_4a.should"
+  },
+  "start": {
+   "line": "noctis.dlg.pell_4a.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "pick",
+     "text": "noctis.dlg.pell_4a.start.o1"
+    },
+    {
+     "go": "many",
+     "text": "noctis.dlg.pell_4a.start.o2"
+    },
+    {
+     "go": "eat",
+     "if": [
+      "esteem>=15"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pell_4a.start.o3",
+     "why": "noctis.dlg.pell_4a.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "pell",
+ "tags": [
+  "char:pell",
+  "faction:cinder",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_pell_3",
+  "needs:flag:pell_free"
+ ]
+}

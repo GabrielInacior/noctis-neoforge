@@ -2,11 +2,11 @@
 title: The Dimensions at a Glance ¦ As dimensões num relance
 summary: Overworld, Threshold, Nether, End and Gehena: what each is for and when to go. ¦ Mundo Superior, Limiar, Nether, End e Gehena: para que serve cada um e quando ir.
 T| Place ¦ Lugar | Blood Level ¦ Nível de Sangue | What you do there ¦ O que se faz lá
-R| Overworld ¦ Mundo Superior | 1 to 100 | Ores, clan towns and strongholds, dungeons, factions, the first bosses ¦ Minérios, cidades e fortalezas de clãs, masmorras, facções, os primeiros chefes
-R| The Threshold ¦ O Limiar | 2 to 28 | Oaths, Seals, Trials, the three Sovereigns ¦ Juramentos, Selos, Provações, os três Soberanos
-R| Nether | 25 to 60 | Cinnabar, Vharn and the key of the Crimson Gate ¦ Cinábrio, Vharn e a chave do Portal Carmesim
-R| End | 40 to 75 | Nyx and the second half of the key ¦ Nyx e a segunda metade da chave
-R| Gehena | 55 to 100 | Houses, kings, Gehenite, the Hollow Seraph ¦ Casas, reis, Gehenita, o Serafim Oco
+R| Overworld ¦ Mundo Superior | 1 to 100 ¦ 1 a 100 | Ores, clan towns and strongholds, dungeons, factions, the first bosses ¦ Minérios, cidades e fortalezas de clãs, masmorras, facções, os primeiros chefes
+R| The Threshold ¦ O Limiar | 2 to 28 ¦ 2 a 28 | Oaths, Seals, Trials, the three Sovereigns ¦ Juramentos, Selos, Provações, os três Soberanos
+R| Nether | 25 to 60 ¦ 25 a 60 | Cinnabar, Vharn and the key of the Crimson Gate ¦ Cinábrio, Vharn e a chave do Portal Carmesim
+R| End | 40 to 75 ¦ 40 a 75 | Nyx and the second half of the key ¦ Nyx e a segunda metade da chave
+R| Gehena | 55 to 100 ¦ 55 a 100 | Houses, kings, Gehenite, the Hollow Seraph ¦ Casas, reis, Gehenita, o Serafim Oco
 - [[overworld_additions|What Noctis adds to the Overworld]] ¦ [[overworld_additions|O que Noctis adiciona ao Mundo Superior]]
 - [[limiar_world|The Threshold]] and [[limiar_biomes|its biomes]] ¦ [[limiar_world|O Limiar]] e [[limiar_biomes|seus biomas]]
 - [[nether_end|The Nether and the End]] ¦ [[nether_end|O Nether e o End]]
@@ -150,9 +150,9 @@ title: The Five Houses of Gehena ¦ As cinco casas de Gehena
 summary: Court of Thorns, Pale Dynasty, Cinder Pact, Ashen Pack and Penitent Order. ¦ Corte dos Espinhos, Dinastia Pálida, Pacto de Cinzas, Matilha Cinzenta e Ordem Penitente.
 Every biome belongs to a house. A house is a faction with its own people, cities, standing and grudge: see [[factions_overview|Factions and Society]]. ¦ Todo bioma pertence a uma casa. Uma casa é uma facção com suas próprias pessoas, cidades, reputação e rancor: veja [[factions_overview|Facções e sociedade]].
 T| House ¦ Casa | Body ¦ Corpo | Ruling biomes ¦ Biomas | Seat ¦ Sede | King ¦ Rei
-R| Court of Thorns ¦ Corte dos Espinhos | Vampire ¦ Vampiro | Thornlands, Weeping Grove, Sanguine Sea, Vein Caverns, The Maw ¦ Terras espinhosas, Bosque chorão, Mar sanguíneo, Cavernas venosas, A Goela | Thorn Court, Thorn Capital ¦ Corte dos Espinhos, Capital dos Espinhos | Ilyra the First
-R| Pale Dynasty ¦ Dinastia Pálida | Vampire ¦ Vampiro | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas | Ivory Keep, Pale Necropolis ¦ Fortaleza de Marfim, Necrópole Pálida | Vael of the Hollow
-R| Cinder Pact ¦ Pacto de Cinzas | Vampire ¦ Vampiro | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana | Cinder Palace, Forge City ¦ Palácio de Cinzas, Cidade-Forja | Sareth the Unburnt
+R| Court of Thorns ¦ Corte dos Espinhos | Vampire ¦ Vampiro | Thornlands, Weeping Grove, Sanguine Sea, Vein Caverns, The Maw ¦ Terras espinhosas, Bosque chorão, Mar sanguíneo, Cavernas venosas, A Goela | Thorn Court, Thorn Capital ¦ Corte dos Espinhos, Capital dos Espinhos | Ilyra the First ¦ Ilyra, a Primeira
+R| Pale Dynasty ¦ Dinastia Pálida | Vampire ¦ Vampiro | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas | Ivory Keep, Pale Necropolis ¦ Fortaleza de Marfim, Necrópole Pálida | Vael of the Hollow ¦ Vael do Oco
+R| Cinder Pact ¦ Pacto de Cinzas | Vampire ¦ Vampiro | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana | Cinder Palace, Forge City ¦ Palácio de Cinzas, Cidade-Forja | Sareth the Unburnt ¦ Sareth, a Incombusta
 R| Ashen Pack ¦ Matilha Cinzenta | Werewolf ¦ Lobisomem | Glacier of Sorrow, Frozen Catacombs, Charnel Fields ¦ Geleira do Pesar, Catacumbas congeladas, Campos fúnebres | Ashen Warren, Ashen Warcamp ¦ Toca Cinzenta, Acampamento de Guerra Cinzento | none ¦ nenhum
 R| Penitent Order ¦ Ordem Penitente | Hunter ¦ Caçador | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes | Penitent Monastery, Penitent Fortress ¦ Mosteiro Penitente, Fortaleza Penitente | none ¦ nenhum
 The Court of Thorns and the Pale Dynasty spare vampires in good standing. The ruling gem of each house is Royal Garnet, Veil Silver and Cinder Opal; the Ashen Pack and the Penitent Order trade in their neighbours' gems. ¦ A Corte dos Espinhos e a Dinastia Pálida poupam vampiros em boa reputação. A gema governante de cada casa é a Granada Real, a Prata do Véu e a Opala de Cinzas; a Matilha Cinzenta e a Ordem Penitente negociam com as gemas das vizinhas.

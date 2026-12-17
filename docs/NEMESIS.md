@@ -1,0 +1,136 @@
+# Nemesis system (design, 17/12/2026; status: phase 1 core built, phases 2 to 4 designed)
+
+The owner asked for a Shadow-of-Mordor-style Nemesis layer, fully working and built down to the low level, with a full-screen Clans screen. This page is the contract. Phases and tests are at the bottom. Phase 1 (section 8) is implemented; everything else is still design. Section 10 says what is real.
+
+## 1. What a Nemesis is
+
+A **Nemesis** is a named individual of one of the nine factions who exists as *data first, entity second*. The data lives in a world-level `SavedData` (`NemesisData`) and survives restarts, the death of the player, dimension changes and unloaded chunks. The entity is created ("materialised") only when the story needs a body: a raid column, a settlement patrol, an ambush, the player walking into the settlement. When the entity dies the data is updated, never deleted: a dead Nemesis stays in the chronicle.
+
+This replaces `Raids.Champion` (a thin named lieutenant). The raid code keeps asking for "a commander" and "a champion"; after Phase 1 it asks the roster for a living Nemesis of the right rank and only invents a fresh one when none exists (and the invented one enters the roster as a Grunt who earned a name).
+
+### Record (all fields saved)
+
+```
+Nemesis
+  id UUID, faction 0..8, name, epithet (earned: "Slayer of Aldric", "the Unburnt")
+  rank 1..6, xp, kills (players), duels won/lost, raids led
+  traits[2..3]        from the faction trait pool (section 3)
+  knowledge per player 0..3   0 unknown, 1 name and rank, 2 + one trait, 3 + all traits, weakness and fear
+  scars[]             visible marks earned (burnt face, missing eye, silver brand), synced to the model
+  state               ALIVE | WOUNDED(until) | HIDING(until) | CAPTIVE(by) | DEAD(by, when, how) | EXILED
+  home settlement UUID, post pos, last seen (pos, dim, time)
+  superior UUID | none, subordinates (derived)
+  rival UUID | none   (a Nemesis of the same or next rank who wants the same slot)
+  memory[]            ring of (kind, player, time, pos): KILLED_YOU, YOU_FLED, SPARED, HUMILIATED, YOU_KILLED_KIN, BETRAYED, FAVOUR
+  appearance seed     picks skin variant, scars layer, banner, height scale (0.95 to 1.12)
+  bounty              silver on the player's head that this Nemesis personally posted | none
+  entity UUID | none  (runtime link, revalidated on load)
+```
+
+## 2. Ranks and the Order chart
+
+Six ranks, named per faction so that no two read the same:
+
+| Rank | Vampires (Houses) | Werewolves (Packs) | Hunters (Orders) |
+|---|---|---|---|
+| 1 | Fledgling | Cub | Initiate |
+| 2 | Blooded | Hunter | Brother |
+| 3 | Reeve | Packguard | Sergeant |
+| 4 | Primogen | Packleader | Captain |
+| 5 | Elder | Alpha | Inquisitor |
+| 6 | Prince | Ancestor | Grand Master |
+
+Each faction has a fixed number of seats per rank (the **Order chart**): rank 6 one seat (the Sovereign; this one is the existing king / final boss of the faction, it never dies to a normal raid), rank 5 two, rank 4 four, rank 3 six, rank 2 eight, rank 1 unlimited (they are the common raiders). A seat is the slot a Nemesis holds; ranks above 3 only exist as Nemeses (they are never anonymous). A vacancy at rank r is filled by **succession** (section 4). The chart is what the Clans screen draws.
+
+A Nemesis has a **power** number used to compare individuals: `power = 40*rank + xp/20 + 6*traits + 4*scars + 8*kills - fear` (fear 0..30 is how scared it is of the player after being beaten).
+
+## 3. Traits
+
+Each faction has a pool of twelve traits. A Nemesis has two or three, never contradictory. A trait has a **perk**, a **flaw** and a **tell** (how the player can learn it). The three trait families already coded for raid champions (vampire drain / blink / mist, wolf rage / call / harden, order burn / smite / endure) become the first three of each pool and keep their behaviour in `RaidForces.champion`.
+
+Pool design rules, each with an example:
+- Every perk has a counter that a player can prepare for: *Unburnt* (immune to fire) is weak to silver; *Hollow-bones* (takes half knockback) is weak to cold; *Moonbound* (regenerates under the moon) is weak at noon.
+- Every flaw is reachable through play, not a lookup: *Coward* flees under 30 percent health and returns healed in two days (a hunting target, an escape); *Proud* enrages when addressed by name (a use for the name the player learned); *Oathbound* will not attack a player who holds its faction's truce token.
+- A trait can change how a Nemesis behaves outside combat: *Spymaster* (it knows where the player's Haven is and plans raids against it), *Gluttonous* (it can be baited with a feast), *Devout* (it holds a vigil at the chapel at night and is vulnerable there).
+- Twelve per faction, so thirty-six in all, written into `NemesisTraits.java` as data (id, perk text, flaw text, tell, weight by rank). Text goes through `T.n` and the translations.
+
+## 4. Life of a Nemesis: events and promotion
+
+Everything is driven by a small number of events, each handled in one place in `Nemesis.java` (the engine) and logged to a capped chronicle (200 entries) that the screen shows.
+
+1. **The player dies to a faction NPC.** If the killer is a raider, resident, guard or Nemesis of faction F and not yet a Nemesis, it becomes one (a name, 2 traits, rank 1 or 2, epithet "Slayer of <player>"). A Nemesis that kills the player gains xp (80), a memory KILLED_YOU, a scar (30 percent) and a rank step if it has the xp. The player respawns; the Nemesis may be promoted by the time they meet again. This is the signature loop.
+2. **The player flees.** A fight where the NPC took damage from the player, survived, and the player left combat range or died to something else: memory YOU_FLED, xp +25, fear -5 (it feels brave).
+3. **The player wins.** A Nemesis killed by the player: state DEAD, a **Trophy** drops (an item carrying its name, rank and faction; use: tribute in Peace, bounty claim, a Codex page), fear +10 across its faction's captains, a rumour is created, the faction grudge rises by rank, the vacancy opens. A *spared* Nemesis (the player lets it flee below 15 percent health through the surrender prompt, Phase 4) stays ALIVE with SPARED, fear +20, and may later repay it with a favour or betray the faction.
+4. **Raids.** Commander and champion of a raid column are living Nemeses of the right rank. Survivors of a raid gain xp (raid led +60, a breached house +40, a repelled raid -20 and a chance of a scar). A Nemesis that dies in a raid is DEAD.
+5. **Time.** Every in-game day, per faction (budgeted, one faction per few seconds): xp trickles (+8 for a Nemesis with a post, +20 with a settlement under its command); a wounded Nemesis heals; a hiding one returns; an exiled one may found a minor settlement later (not Phase 1).
+6. **Succession.** A vacancy at rank r is filled by the highest-power Nemesis at rank r-1 of the same faction that has the xp (cost 100*r). If none qualifies, the highest-power at r-2 is promoted two steps with a flag USURPER (it is less stable: a rival appears). If none exists a Grunt who has earned a name is promoted. The chain repeats one rank down.
+7. **Rivalry and duels.** Two Nemeses of the same rank with a similar power get a rival link. Each in-game week a rival pair may duel off screen: the outcome uses `power` plus noise; the loser is WOUNDED or DEAD, the winner gains the seat and a scar. If the player has a favour with one of them (they helped it), the outcome tilts.
+8. **Fear and flight.** A Nemesis with fear above 60 hides (HIDING for a day) instead of attending raids; above 75 it defects (EXILED, the faction loses its trait bonuses; the screen shows "fled the clan").
+9. **Capture.** A Nemesis below 15 percent health with a leash item is CAPTIVE. A captive can be interrogated (learn all traits, +knowledge), ransomed to its faction (silver and grudge down), dominated (vampires: it serves the player as a thrall for a time), broken (wolves), or converted (hunters). Phase 4.
+
+Knowledge is per player and per Nemesis: encountering it raises it to 1, surviving a fight to 2, interrogating, scouting (a Spymaster-like skill from the Blood Web later) or reading a Rumour raises it further. A trait the player does not know is drawn as "?" on the screen and in the name plate.
+
+## 5. World effects
+
+A Nemesis is connected to the rest of the WorldBrain, not a decoration:
+- **Power of a settlement** counts the ranks of its Nemeses (`WorldBrain` reads `NemesisData.powerOf(settlement)`); a dead commander lowers its defence and its raid pressure for a while, a promoted one raises it.
+- **Raid plans** use the Nemesis with `Spymaster` for intel and the one with the highest power as the commander; a vengeful Nemesis (memory KILLED_YOU or YOU_KILLED_KIN) raises the target score of that player's Haven.
+- **Peace** accepts a Trophy as tribute; killing a rank 4+ Nemesis of a faction at truce breaks the truce (it was an assassination) unless the player holds a writ; a high-rank Nemesis that owes the player a favour can sponsor a peace.
+- **Rumours** about Nemeses reach NPCs through `NpcBrain` (a villager says "Marta the Unburnt was seen at the north gate" and the player learns a position and one trait).
+- **Bounty hunts:** at grudge rung 5 and above a Nemesis with an ambusher trait shadows the player at night (a patrol that materialises near the Haven or the road).
+
+## 6. Entity and visuals
+
+A Nemesis uses the same entity types as the faction's units (raid unit or Denizen) but is *not* a copy of the base unit:
+- Rank scales health, damage and armour (rank 3 = 2x, 4 = 3.5x, 5 = 6x of the unit); the Sovereign remains a boss entity.
+- Name plate with rank icon, name, epithet, and the traits the local player knows.
+- Appearance: a skin variant, up to three scar layers, a banner or cloak, a height scale, and a unique weapon from the faction's armoury. Every Nemesis must be visually distinguishable at ten blocks.
+- Behaviour: the traits switch on at the first hit and at 50 percent health; a Nemesis speaks (a line in chat/overhead) when it recognises the player: "You again." for YOU_FLED, "The one who burned my face." for a scar the player gave it.
+- Drops: rank-scaled loot, the Trophy, and a unique item from its own table (named after it).
+
+## 7. The Clans screen (full screen)
+
+`ClansScreen` replaces the current Clans tab and opens from the Blood Web hub and the key. It is a full-screen page with a faction rail on the left and five pages:
+1. **Overview**: banner, sigil, doctrine (what the faction believes), standing bar, grudge rung and what the next rung does, active raids and truce, bounty.
+2. **Order**: the Order chart as a pyramid of name plates by rank; vacancies drawn as empty seats; rivalry as a red line; the Sovereign on top; the selected plate opens the dossier.
+3. **Dossier** of one Nemesis: a rotating entity preview, name, epithet, rank, power, traits (known and "?"), strengths and weaknesses (only at knowledge 3), a scar list, the memory timeline with the player, last seen location with a "track" button (marks it on the world map), bounty.
+4. **Territory**: the region grid from `WorldBrain` with settlement icons and where each Nemesis was last seen.
+5. **Relations and chronicle**: the faction relation matrix (allies, rivals, blocs) and the capped chronicle ("Corvin the Unburnt died at Fang Hold").
+
+The screen reads a **snapshot**: the client asks, the server sends a `NemesisSnapshot` payload (only what the player knows, filtered by knowledge) and refreshes it every few seconds while open. Design rules for the UI follow the Guide: one frame, no stacked boxes, text first, clean.
+
+## 8. Phases, files and tests
+
+| Phase | Content | Files | Test |
+|---|---|---|---|
+| 1 Core | `NemesisData` SavedData, record, ranks and seats, power, traits pool and data, event engine (player death, player win, flee, raids, daily tick, succession, rivalry, fear), persistence, capped chronicle, `/noctis nemesis list/inspect/promote/kill/spawn/reset`, Config options, hook into `Raids` (commander and champion come from the roster) | `Nemesis.java`, `NemesisData.java`, `NemesisTraits.java`, `NemesisCommand.java`, small edits in `Raids.java`, `RaidForces.java`, `Noctis.java` | `NemesisTest`: promotion, succession chain, kill, flee, rivalry duel, fear and exile, save and reload round trip, per tick budget |
+| 2 Bodies | materialise and dematerialise, name plates, rank stat scaling, traits in combat, scars synced to the model, speech lines, ambush patrol at rung 5+, trophy item and drops | `NemesisBody.java`, `NemesisItems` (via `Foundry`), renderer layers in `Appearance` | `NemesisBodyTest`: spawn by rank, stats scale, trait fires, trophy drop, unload and reload |
+| 3 Screen | `NemesisSnapshot` payload, `ClansScreen` full screen with the five pages, dossier with an entity preview, translations in 8 languages | `ClansScreen.java`, `NemesisSync.java`, `UiKit` helpers | capture of each page, a snapshot round-trip test |
+| 4 Verbs | surrender prompt (spare), capture and interrogate, dominate, break, convert, ransom, trophy as tribute in `Peace`, favours, defection, exile | `NemesisVerbs.java`, edits in `Peace.java` | `NemesisVerbTest` |
+
+Hard rules: a per-tick budget of 0.2 ms average for the whole system (daily work is spread, never one big tick); no unbounded lists (chronicle 200, memories 12 per Nemesis, Nemeses 24 per faction with the oldest dead ones pruned); every saved field has a default; server-only code in the common package; no client class outside `ClansScreen` and the renderer.
+
+## 9. Simulation (tools/nemesis_sim.py)
+
+The ecosystem was simulated offline (nine factions, 300 days, 5 seeds) before any Java: with succession over 99 percent of the seats of every rank stay filled at every player activity level from 0.4 to 12 signature events a day, the Sovereign seat is empty less than 1 percent of the time, 4 to 10 percent of the Nemeses above Grunt die per week, 31 to 44 percent carry a scar. Exile by fear at the original 90 almost never fired (only above 6 events a day), so the threshold is 75. The simulator is a model, not the game: Phase 1 repeats these measurements inside `NemesisTest`.
+
+## 10. Status (honest)
+
+### Phase 1 Core (17/12/2026): implemented and tested, never seen in a client
+
+- **Files**: `NemesisData.java` (world `SavedData` `noctis:nemesis`, records, chronicle 200, 24 per faction, 12 memories, 64 known players, every field defaulted and clamped on load), `Nemesis.java` (engine, events, daily tick, duels, succession, fear, glue to the Forge events), `NemesisTraits.java` (36 traits, rank names per pact), `NemesisCommand.java`; small edits in `Config.java`, `Raids.java`, `RaidForces.java`, `Noctis.java`. Test: `NemesisTest` (called from `PactTest.run`, about 12,400 checks).
+- **Constants**: seats 6:1 5:2 4:4 3:6 2:8 1:unlimited; xp to reach 2:60 3:160 4:320 5:560 6:900; `power = 40*rank + xp/20 + 6*traits + 4*scars + 8*kills - fear`; xp gains: killed the player +80, player fled +25, raid won +60, breached +100, stalemate +30, repelled -20, duel won +40, post held +8 a day; daily fear decay 2, hide above 60 (a day), exile above 75; duels once a week per faction (day + faction index divisible by 7), 35 percent chance per pairing, noise 25 power, a favour owed counts 15; wounds last 1 to 3 days (duel 2 to 5); off-screen skirmishes a quarter of the time (60 percent win); a Nemesis uses the check once a second (tick % 20 = 13), one faction per call, catch-up capped at a week of days.
+- **Where I changed the design, and why**:
+  - Succession costs are the table values (60/160/320/560/900), not `100*rank` from section 4: the table is what the sim used, so the 99 percent fill result only holds with it.
+  - Rank 6 is never exiled by fear (a faction always keeps a Prince; fear above 75 only makes it hide). The sim exiled it, which made the seat flap.
+  - The Prince's seat is never left empty: when nobody reaches the cost, the strongest of the highest populated rank is acclaimed (a usurper), else a stranger is named. This is what keeps the empty stretch under 3 days.
+  - Rank 2 vacancies are filled with fresh named grunts (they also enter the roster) rather than waiting for rank 1 to earn 60 xp: with 24 per faction there is not room for a pool of rank 1 as well as 21 seats.
+  - Cap default 24, configuration minimum 22 (the chart needs 21 seats plus one spare).
+  - Added the off-screen skirmish (a model of the raids that nobody attends); without it nobody earns xp when there are no raids and the ecosystem stalls. Toggle `Nemesis.skirmishes`.
+  - Vacancies from events (killed by the player, raid deaths) are marked and filled on the next once-a-second check, not inside the death event, to keep the event cheap.
+  - `Peace` duel champions still come from `Raids.Champion`, not from the roster (phase 4). `Raids.roster` is kept as a mirror, since `RaidTest` and the old call sites read it.
+  - The clock is game time plus `skew` (days skipped by `/noctis nemesis sim`); a day is 24000 ticks.
+- **Measured** (`NemesisTest`, headless): 0.0001 ms per tick on average (budget 0.2); slowest single check 0.05 to 0.08 ms; 300 days with 9 factions: ranks 2 to 5 filled 99.9 to 100 percent of the time at 0.4 events a day, 98.6 to 99 percent at 6 a day, the Prince's seat never empty for more than one day in a row.
+- **Not built (phases 2 to 4)**: bodies (materialise, name plates, stat scaling, traits in combat, scars on the model, speech, ambush patrol, trophy item), the `NemesisSnapshot` payload and the Clans screen, the verbs (spare, capture, interrogate, dominate, break, convert, ransom, trophy as tribute, favours, defection). Of the traits only the first three per pact (drain/blink/mist, rage/call/harden, burn/smite/endure) change a body today, and only the raid champion; the other nine are data with perk, flaw and tell text.
+- **Not confirmed**: everything in a client (the death hook is tested by posting the events, a chat line may read badly); whether the pace is right for a player; a restart in the middle of a raid with a Nemesis commander (the id is saved with the raid, the reload path is covered only by the round trip test of the data).
+- Decisions I made that the owner may want to change: six ranks with fixed seats per rank; twelve traits per pact; the Trophy as the one item that links combat to Peace; Nemesis data kept at world level (shared by all players on a server) with the *knowledge* per player.

@@ -183,9 +183,14 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
     if (mark == null
         || !mark.active()
         || s.isSpectator
-        || s.isInvisibleToPlayer
         || s.deathTime > 0
         || s.hasPose(net.minecraft.world.entity.Pose.SLEEPING)) return;
+    // An invisible form is hidden from everyone else and a ghost to its owner, unless the body is the disguise (the bats).
+    boolean ghost = s.isInvisibleToPlayer && !mark.solid();
+    if (ghost) {
+      var me = net.minecraft.client.Minecraft.getInstance().player;
+      if (me == null || me.getId() != s.id) return;
+    }
     int f = mark.path();
     // A sworn bloodline brings its own form for each stage (a bat, then a half-form, then the
     // full clan monster); older packs fall back to one form per bloodline, then per pact.
@@ -216,10 +221,10 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
             model,
             s,
             stack,
-            RenderTypes.entityCutout(model.skin),
+            ghost ? RenderTypes.entityTranslucent(model.skin) : RenderTypes.entityCutout(model.skin),
             s.lightCoords,
             LivingEntityRenderer.getOverlayCoords(s, 0),
-            -1,
+            ghost ? 0x66ffffff : -1,
             null,
             s.outlineColor,
             null);
@@ -228,7 +233,7 @@ final class PactModel extends EntityModel<HumanoidRenderState> {
       var tex = Identifier.fromNamespaceAndPath("noctis", "textures/entity/" + r + "_glow.png");
       return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(tex).isPresent() ? tex : null;
     });
-    if (glow != null)
+    if (glow != null && !ghost)
       event.getSubmitNodeCollector().submitModel(model, s, stack, RenderTypes.eyes(glow), 0xF000F0, LivingEntityRenderer.getOverlayCoords(s, 0), -1, null, s.outlineColor, null);
     stack.popPose();
     event.setCanceled(true);

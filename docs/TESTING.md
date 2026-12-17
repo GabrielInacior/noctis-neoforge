@@ -1,5 +1,153 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Nemesis bodies, Clans screen and choices (17/12/2026)
+
+- GameTest: all suites pass (NemesisBodyTest 300 checks, including an ally beaten back by a mob and finished by another player).
+- Observed in a real client with staged scenes: bodies with scars, Clans screen in en and pt at GUI scales 2 to 4, written scene, choice screen and its confirmation. Observed unforced: the director sent a first Nemesis in survival and it spoke first.
+- Not verified in a client: a full loop by hand (beat one, spare or capture, see the file change; die and read it again), discovery of a weakness, trophies as tribute, Veiled, Gaoler, turned allies, multiplayer, balance. The automated play-through (`-PnoctisShowcase=nemesisplay`) died to the Nemesis's cub before reaching the choice and was not rerun after its gear and the minion fix.
+
+## Seats and scythes (17/12/2026)
+
+Observed in a real client, on a separate copy of the project with the same two patches (`docs/gallery/fix-seats-and-scythes.png`):
+
+- [x] Seats: feet were at +1.325 over the block floor, now at -0.15 / -0.20. Checked on `velvet_chair`, `velvet_throne`, `log_bench` and `chapel_pew`.
+- [x] Scythes: all five in third person with the blade forward. First person unchanged.
+
+Not verified:
+
+- [ ] The other seat pieces, and dismounting from each of them.
+
+## The Elders of the Hall of Oaths (17/12/2026)
+
+`ElderTest`, inside the `pactos` GameTest. Client run: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=elders` (screenshots `showcase_elder_*`, state in the `NOCTIS ELDER` log lines; the kept ones are `docs/gallery/dialogue-elder-*.png`).
+
+Observed in a real client (screenshots read; singleplayer, flat world):
+
+- [x] A real right-click on the Vesper oath altar opens Countess Maren. Arms and arts opens the preview and Back returns to the same conversation.
+- [x] en_us at GUI scale 3: Maren (first page, decision, confirmation), Baba Rada (what the blood gives, refused, and the different conversation on coming back).
+- [x] pt_br: Jarl Bjarnulf before the oath and as the player's own Elder (scale 3), Mister Lamb through the confirmation box and his last words (scale 2). "Sair do Salão" put the player in the overworld, sworn.
+- [x] pt_br Art Library top bar: full "Nível de Sangue 25" at 640x400, "Nv 25" at 427x267, no overlap with the Guia tab in either.
+
+Covered only by the GameTest (server side, no screen):
+
+- [x] All 39 conversations exist; every oath option is its own bloodline's, defining, with a confirmation; the sworn conversations have none.
+- [x] For each of the thirteen: first meeting at its altar, refusal remembered, return conversation, the oath, the trip home, visiting after the oath, own conversation, no second oath at another altar.
+- [x] Refused: `Hall.choose` without a conversation, with a conversation open, and with a confirmation pending; the old `/noctis hall <line>` command; `confirmed=true` on the first click; a stale page; another session id; an index not on screen; confirming from 40 blocks away; confirming after the altar was removed; an oath sworn elsewhere in the meantime; another pact; another bloodline's altar; replaying the confirmed packet.
+- [x] Slot grammar (`TextFill.apply`): "Vela ×16", a kept English plural, no doubled article in en or pt_br.
+
+Not verified:
+
+- [ ] Most Elder pages have not been read on screen: 4 of the 13 Elders were opened in the client.
+- [ ] Clicking answers and the Arms and arts button with the mouse (the capture calls the screen's methods; only the altar was a real click).
+- [ ] A dedicated server, two players at the same altar, quitting the game between the oath and "Leave the Hall".
+- [ ] Quest text with a counted item on screen; the grammar rule is tested on the string function only. Nemesis names carry no gender, so other pt_br lines may still agree with the wrong one.
+
+## Foreign arts: scrolls and lessons (16/12/2026)
+
+`LessonsTest`, inside the `pactos` GameTest, 664 checks, 0 failed (full run: all 4 required tests passed). Client run: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=lessons` (screenshots `showcase_lessons_*`, state in the `NOCTIS LESSONS` log lines).
+
+Observed in a real client (singleplayer, flat world, a Vesper vampire and a rank 3 scholar of the Thorns):
+
+- [x] Sneak + right-click at Blood Level 12: no scrolls on the shelf, the scholar names the next art and the Blood Level it needs.
+- [x] At Blood Level 30 and standing 20: right-click, "Show me what you have", five scrolls on top with their prices; Crimson Chain bought through the merchant menu for 32 emeralds and 2 ichor.
+- [x] Right-click with the scroll teaches it and uses it up. It shows under Foreign arts at 24 energy / 12s (native 16 / 9s), binds to slot 1 and casts from it, taking 24 energy.
+- [x] Still known and still bound after dying and respawning, and after saving, leaving the world and opening it again (server data and the client's copy).
+- [x] Icons of the three pacts in the hotbar; tooltip and Art Library read in en_us and pt_br at GUI scale 3, 1280x800.
+
+Covered only by the GameTest:
+
+- [x] Which houses teach which lines, the standing / Blood Level / scholar rank gates, non-scholars and the player's own house offering nothing, offers rebuilt per customer.
+- [x] Cross-pact lessons, refusal when reading without standing or level, creative reading for free.
+- [x] Player clone event, Blood Web reset keeps lessons, Elixir of Oblivion erases them.
+- [x] Quest rewards: direct lesson, scroll when not ready, payout of an old `art_owed:` flag.
+
+Not verified:
+
+- [ ] Multiplayer (two customers at one scholar; offers are rebuilt when each opens the trade).
+- [ ] Balance of prices and of the +50% / +35% over a real playthrough.
+- [ ] Each of the teachable arts cast as a foreigner. One was cast by hand; the casting path is shared, but arts that lean on their own line's passives may feel weaker.
+- [ ] The seven other languages on screen (checked by `i18n_check.py` only).
+
+## Dialogue, quests in play and the Journal (16/12/2026)
+
+`DialogueTest`, inside the `pactos` GameTest, 402 checks, 0 failed (full run: all 4 required tests passed). Client run: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=dialogue`.
+
+Observed in a real client (screenshots read; singleplayer, flat world, night):
+
+- [x] A real right-click on a resident opens the conversation screen; the real `N` key opens the Journal.
+- [x] Hub, a story scene with a locked answer and its reason, a defining answer with its confirmation box and the line after confirming, a quest offer and the answer after accepting.
+- [x] Journal tabs with content (active, finished, choices), the abandon confirmation, the HUD tracker with a counter, bar and deadline.
+- [x] en_us at GUI scale 3 (427x267); pt_br at scale 2 (640x400), scale 3 and scale 4 (320x240, the smallest the game allows: no portrait, long text scrolls). No overflow or overlap seen in those shots.
+
+Covered only by the GameTest (server side, no screen):
+
+- [x] All 293 scripts load and every option points at a node that exists; conditions; scene order and variants; one character per slug; resume after leaving.
+- [x] Effects: flags, esteem, conscience, items, rumours, `set_`/`clear_` ripples; an option pays once however often the scene is replayed.
+- [x] Refused: no session, another session, a stale or repeated page, an index never offered, a locked answer, a condition that stopped holding, 30 blocks away, a resident that is gone, a defining answer without the server's confirmation, a second defining answer at the same node, abandoning somebody else's quest.
+- [x] Offer to reward through the same calls the clicks make: cull, supply (in parts), amends (tribute and apology), hunt (the Nemesis takes a body near the place), relic (the item appears once and is consumed at turn-in); funeral is only checked up to the offer. Trade opens from the conversation. The noble's house contract is issued from it. A hostile faction offers only Farewell; a heavy grudge offers only amends.
+- [x] Journal payload, pin and unpin, garbage from a client, NBT round trip of the new data.
+
+Not verified:
+
+- [ ] Clicking answers and buttons with the mouse, scrolling, and arrow/Enter/Esc navigation (the capture picks answers through the screen's methods).
+- [ ] Listening to the `dialogue.*` and `journal.*` sounds.
+- [ ] Walking to a hunt or relic site and finishing it in a client; a funeral from start to end.
+- [ ] A dedicated server, two players with the same resident, a quest held across quit and relaunch in a real client.
+- [ ] Residents inside generated towns (the capture spawns them on flat ground), and daytime refusals on the screen.
+- [ ] Most of the 293 scenes have never been read on screen; only Bellamy's first and third were.
+
+## Sound overhaul (16/12/2026)
+
+Implemented and measured with scripts. **NOT heard by a human**: the author of this pass cannot listen to audio.
+
+- [x] Measured: all 1465 OGG files decode completely; all 1465 references in `sounds.json` resolve.
+- [x] Measured: the 20 `ambient/` and `region/` loops are byte-identical to the files from before the pass.
+- [x] Measured: no clipping; loudness, duration, edge steps and spectral similarity before and after with `tools/sound_audit.py` (see `docs/gallery/sound-metrics-before-after.png`).
+- [x] Measured: a forced re-render of 15 files across voices, spells, stingers, horns, footsteps and music is byte-identical.
+- [x] Checked: `python tools/i18n_check.py` reports 0 errors with the 30 new subtitle keys.
+- [ ] Not run: Gradle, GameTest, the client. This pass was not allowed to start them.
+- [ ] Needs in-game listening: every creature voice (start with the common fiends, then lords and sovereigns), whether each still fits its model, whether anything is harsh, comic or tiring on repeat.
+- [ ] Needs in-game listening: spell cues against their VFX, especially multi-wave novas and bursts, blinks and summons; volume against vanilla sounds.
+- [ ] Needs in-game listening: the Crimson Gate, the Hall cues, level up.
+- [ ] Needs listening: all eight music tracks from start to end.
+- [ ] Needs Java work first, then listening: the 64 events in `docs/SOUND_HOOKS.md`, including whether the three loops are seamless in the game.
+- [ ] Known, measured: 63 pairs of events from different owners still score as near-identical (mostly creatures of one archetype, lord against sovereign spawn roars, spells with the same element and shape); 23 older or long events are outside their class duration target.
+
+## Quest engine D1 (16/12/2026)
+
+`QuestTest`, inside the `pactos` GameTest, 303 checks. Observed in a client: nothing.
+
+- Implemented, tested: every state transition and the illegal ones; stages; offer refusals (switch off, unknown template, pact, bloc, tier, cooldown, missing context, duplicate); the caps of 5/12/50/200/64/256; tier, danger and recommended level; full, partial, repeated and daily-capped pay; full inventory; decisions and the defining rule; conscience range; ripples (once, order, NBT round trip, a handler that throws); the four ripple handlers; a Nemesis killed by another cause or player; giver death; settlement fall; two players with one template; NBT, codec and compressed round trips, damaged data; the commands through the dispatcher at both permission levels.
+- Implemented, tested by posting the real event on the bus: kills (`LivingDeathEvent`), crafting, brewing, item pickup, the death of a giver or escorted NPC.
+- Implemented, tested by calling the function the hook calls, not through the game action: feeding, sabotage (right click on a block), raid resolution, player death, logout, talk, delivery, choice.
+- Measured (headless server, one machine): 0.0015 ms per tick for one player with 5 active quests; 0.024 ms per unrelated death with 101 books and 500 quests.
+- Inferred, not checked: that the `Nemesis.kill` queue credits the right player in real play (the killer is resolved by player name; the tests pass the killer directly); the extra blood drain of a ruthless vampire in `Noctis` (only `Quests.extraHunger` is asserted); that the reward sizes, the silver amounts and the danger bands feel right.
+- Needs a test in a client: all chat and overlay lines in en_us and pt_br; a quest held across a real quit and relaunch; two real clients; a real raid that ends while a defence quest is active; the config switches from the file (tested through an override).
+- Not testable until D2 to D4: taking a quest from an NPC, turning it in to them, the confirmation of a defining choice, offers that appear by themselves.
+- `RaidTest.phases` failed in 2 of 4 runs while this was built ("Wave 1 has 2 bodies, within the cap"): wave 1 was the column that had materialised at the first loaded point of the road, and with the random test origin that point can sit at the edge of the loaded chunks, where the runners find no ground. The test now dematerialises the column as the assault opens, so wave 1 spawns at the target; no assertion changed. Inferred from the code, not observed in a client: a real column that materialises at the edge of loaded ground may likewise arrive short.
+- Try it: `/noctis quest offer cull`, `/noctis quest list`, `/noctis quest accept <id>`, kill what it names near where you stood, `/noctis quest list` again, then `/noctis quest complete <id>`.
+
+## Nemesis phase 1 (17/12/2026)
+
+Implemented and checked by `NemesisTest` (inside the `pactos` GameTest, about 12,400 checks). Observed in a client: nothing; the engine has no body or screen yet, so there is nothing to see except chat output from the commands.
+
+- Seat limits, promotion by experience, succession after a rank 6 and a rank 4 death, the usurper rule (implemented, tested), flight, player win and the vacancy, rival duel with a fixed seed and 1000 duels in aggregate, fear and exile, per-faction cap and pruning, round trip NBT to object to NBT, knowledge per player, the raid hook (the commander is a roster Nemesis, the system off falls back to invented champions), the cost (0.2 ms budget; measured about 0.0001 ms per tick), the 300-day ecosystem (seats of ranks 2 to 5 at least 95 percent, the Prince's seat never empty more than 3 days in a row).
+- Commands (implemented, tested through the dispatcher): `/noctis nemesis list|inspect|promote|kill|spawn|reset|sim|cost`.
+- Needs a test in a client or a long run: a real player killed by a real raider (the event hook is tested by posting the events; `Nemesis.init` registers the real `LivingDeathEvent` listener); a Nemesis's chat line wording; the config switches (`nemesis=false` is tested through an override, not through the file); a server restart in the middle of a raid with a Nemesis commander.
+- Inferred, not checked: that the pace (about a seat change a day per faction in the 0.4 events/day model) feels right to a player. The tool constants come from `tools/nemesis_sim.py`; they are tuned numbers, not play-tested ones.
+- Try it: `/noctis nemesis spawn vesper 4`, `/noctis nemesis list vesper`, `/noctis nemesis kill <id>` then `/noctis nemesis sim 10` and list again; the chain fills.
+
+## Brain bug hunt (17/12/2026)
+
+Implemented and checked by `RaidTest.brainBugs` (inside the `pactos` GameTest). Observed in a client: nothing. The disk-load cases are tested by posting `EntityJoinLevelEvent(entity, level, true)` by hand; the real chunk reload that fires it is inferred from the NeoForge source (`loadedFromDisk`), not observed.
+
+- Raid body in an unloaded chunk (implemented, tested with the event posted by hand): plan a march, save and quit, or walk away until the column dematerialises; come back. No second, unled column of the same raid. A Wayfarer that the raid no longer lists leaves when its chunk loads. Needs a client check.
+- Emissary (implemented, tested): send an emissary, leave until its chunk unloads past the 200 tick grace, return: no messenger stands in the town with nobody to ask. Needs a client check.
+- Final wave with nobody there (implemented, tested): stand far away or log out in the third wave of a raid on your home: it is settled in the books ("while you were gone"), never counted as a repelled raid.
+- Bounty hunters (implemented, tested): make peace while hunters are on your trail, or walk away from them, then wait 9000 ticks: they go away. Needs a client check.
+- Switch (implemented): with `raids=false` the messengers' clocks still run (tested). With `worldBrain=false` a raid under way is now recalled on the 20 tick step (code path only, needs a test and a client check with a restart: the config cannot be flipped inside the GameTest).
+- Not tested: raid body in a different dimension, banner and cobweb nets left in an unloaded chunk when a raid resolves, the tribute record cap (64) when full.
+
 ## Panes, creative tabs and travel commands (17/12/2026)
 
 By hand in the game:
@@ -716,3 +864,22 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 ## Floating props and falling blocks (17/12/2026)
 
 - Implemented, **lint-verified** (prop, support and solid lints report 0 over 892 templates except 3 doors and 9 wall gaps): see CHANGELOG. Also walk a plague asylum tile and check the carpet runners lie on a floor and nothing drops. **Needs a look in game**: walk Thorn Court, Seraph Gate, Vesper City, the silver mine, the bone colosseum and Bjorn longship; nothing may hang in the air, nothing may drop when the chunk loads, no torch or lantern may pop off a slab.
+
+## Language separation (16/12/2026)
+
+- [x] Implemented and checked by tools: `guide_check.py` 0 errors including the new one-language-literal rule, `i18n_check.py` 0 errors in 8 languages.
+- [ ] Needs a look in game, English: Guide > Factions (overview table and each faction's Patron line).
+- [ ] Needs a look in game, pt_BR: Guide > Bosses, Guide > World (level ranges), Guide > Controls, Making peace; a bloodline weapon of each tier; the runes. Longer Portuguese names may need more room in tooltips and boss bars.
+
+## Player forms (16/12/2026)
+
+- [x] Reproduced, then observed fixed in a real client: all 20 forms with a duration, third person, singleplayer (`gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=formcheck`).
+- [ ] Not tested: how another player sees them in multiplayer, first-person arms, and each form while swimming or gliding.
+- The ancient, primal and supreme forms share the stage III body of the bloodline. They have no dedicated models yet.
+
+## Sound wiring (16/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=soundcheck`): both heartbeats, the blood loop, the night bed, the four footstep events on their blocks, `music.limiar` selected in the Limiar.
+- [ ] Wired but not exercised in a client: quest stingers, raid horns, Nemesis taunt and fall, Gehena one-shots, Hall and boss music.
+- [ ] Not wired yet: dialogue and journal sounds (the screens do not exist), `nemesis.rank_up`, combat, hunter and menu music.
+- [ ] Volumes are starting values and need a listening pass.

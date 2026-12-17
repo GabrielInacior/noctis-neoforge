@@ -1,0 +1,131 @@
+{
+ "id": "vael_pre",
+ "nodes": {
+  "ferry": {
+   "line": "noctis.dlg.vael_pre.ferry",
+   "options": [
+    {
+     "do": [
+      "flag:vael_deserters_sold",
+      "conscience:+2",
+      "esteem:pale:+8",
+      "give:noctis:veil_silver*4"
+     ],
+     "go": "sold",
+     "text": "noctis.dlg.vael_pre.ferry.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vael_deserters_kept",
+      "conscience:-1",
+      "rumour:vael_ferry_refused"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vael_pre.ferry.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.vael_pre.fight"
+  },
+  "humble": {
+   "line": "noctis.dlg.vael_pre.humble",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vael_pre.humble.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "pride",
+     "text": "noctis.dlg.vael_pre.humble.o2"
+    }
+   ]
+  },
+  "orsolya": {
+   "line": "noctis.dlg.vael_pre.orsolya",
+   "options": [
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vael_pre.orsolya.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vael_pre.orsolya.o2"
+    }
+   ]
+  },
+  "pride": {
+   "line": "noctis.dlg.vael_pre.pride",
+   "options": [
+    {
+     "go": "fight",
+     "text": "noctis.dlg.vael_pre.pride.o1"
+    }
+   ]
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.vael_pre.sold"
+  },
+  "start": {
+   "line": "noctis.dlg.vael_pre.start",
+   "options": [
+    {
+     "do": [
+      "esteem:pale:+2"
+     ],
+     "go": "pride",
+     "text": "noctis.dlg.vael_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:vael_knelt",
+      "conscience:-1"
+     ],
+     "go": "humble",
+     "text": "noctis.dlg.vael_pre.start.o2"
+    },
+    {
+     "go": "ferry",
+     "if": [
+      "flag:thaddeus_ferries_pale"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vael_pre.start.o3",
+     "why": "noctis.dlg.vael_pre.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:vael_asked_orsolya"
+     ],
+     "go": "orsolya",
+     "text": "noctis.dlg.vael_pre.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "vael",
+ "tags": [
+  "char:vael",
+  "faction:pale",
+  "kind:boss",
+  "boss:vael",
+  "phase:pre",
+  "trigger:boss_pre"
+ ]
+}

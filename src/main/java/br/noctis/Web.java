@@ -700,9 +700,9 @@ final class Web {
   }
 
   static void dealt(LivingDamageEvent.Post e) {
-    if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || get(p, "path") == 0) return;
+    if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getHealthDamage() <= 0 || get(p, "path") == 0) return;
     double steal = stat(p, Stat.LIFESTEAL) / 100 + (active(p, "bloodrush") ? .15 : 0);
-    if (steal > 0) p.heal((float) (e.getNewDamage() * steal));
+    if (steal > 0) p.heal((float) (e.getHealthDamage() * steal));
   }
 
   static void killed(ServerPlayer p) {

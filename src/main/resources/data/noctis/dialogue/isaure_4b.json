@@ -1,0 +1,110 @@
+{
+ "id": "isaure_4b",
+ "nodes": {
+  "again": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4b.again",
+   "speaker": "isaure"
+  },
+  "girl": {
+   "line": "noctis.dlg.isaure_4b.girl",
+   "options": [
+    {
+     "do": [
+      "flag:isaure_courier",
+      "conscience:-1",
+      "quest.start:amends"
+     ],
+     "go": "again",
+     "text": "noctis.dlg.isaure_4b.girl.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.isaure_4b.girl.o2"
+    }
+   ],
+   "speaker": "isaure"
+  },
+  "letter": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4b.letter",
+   "speaker": "narrator"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4b.no",
+   "speaker": "isaure"
+  },
+  "oil": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4b.oil"
+  },
+  "queen": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4b.queen",
+   "speaker": "isaure"
+  },
+  "start": {
+   "line": "noctis.dlg.isaure_4b.start",
+   "options": [
+    {
+     "do": [
+      "esteem:+8",
+      "give:noctis:royal_garnet*1"
+     ],
+     "go": "letter",
+     "if": [
+      "flag:isaure_exodus",
+      "!flag:ilyra_keys_sold"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_4b.start.o1",
+     "why": "noctis.dlg.isaure_4b.start.o1.why"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "girl",
+     "if": [
+      "flag:isaure_stays"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_4b.start.o2",
+     "why": "noctis.dlg.isaure_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "queen",
+     "if": [
+      "flag:ilyra_keys_sold"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_4b.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.isaure_4b.start.o3.why"
+    },
+    {
+     "go": "oil",
+     "text": "noctis.dlg.isaure_4b.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "isaure",
+ "tags": [
+  "char:isaure",
+  "faction:thorns",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_isaure_3",
+  "needs:!flag:isaure_rising"
+ ]
+}

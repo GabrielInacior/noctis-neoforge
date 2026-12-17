@@ -1,0 +1,136 @@
+{
+ "id": "nem_defect_order",
+ "nodes": {
+  "all": {
+   "end": true,
+   "line": "noctis.dlg.nem_defect_order.all",
+   "speaker": "narrator"
+  },
+  "leave": {
+   "line": "noctis.dlg.nem_defect_order.leave",
+   "options": [
+    {
+     "do": [
+      "flag:nem_order_absolved",
+      "conscience:-4",
+      "give:minecraft:honeycomb*3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_defect_order.leave.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.nem_defect_order.leave.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "over": {
+   "line": "noctis.dlg.nem_defect_order.over",
+   "options": [
+    {
+     "do": [
+      "flag:nem_order_turncoat",
+      "conscience:-3",
+      "quest.start:hunt"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.nem_defect_order.over.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_order_turncoat",
+      "conscience:+4",
+      "rumour:nemesis_secrets",
+      "ripple:8d:nemesis_returns"
+     ],
+     "go": "all",
+     "text": "noctis.dlg.nem_defect_order.over.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "proof": {
+   "line": "noctis.dlg.nem_defect_order.proof",
+   "options": [
+    {
+     "do": [
+      "rumour:nemesis_secrets",
+      "esteem:+2"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.nem_defect_order.proof.o1"
+    },
+    {
+     "do": [
+      "rumour:nemesis_secrets",
+      "conscience:-1"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.nem_defect_order.proof.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nem_defect_order.start",
+   "options": [
+    {
+     "go": "over",
+     "text": "noctis.dlg.nem_defect_order.start.o1"
+    },
+    {
+     "go": "leave",
+     "text": "noctis.dlg.nem_defect_order.start.o2"
+    },
+    {
+     "go": "vows",
+     "if": [
+      "trait:oathsworn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_defect_order.start.o3",
+     "why": "noctis.dlg.nem_defect_order.start.o3.why"
+    },
+    {
+     "go": "proof",
+     "if": [
+      "esteem>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_defect_order.start.o4",
+     "why": "noctis.dlg.nem_defect_order.start.o4.why"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.nem_defect_order.sworn",
+   "speaker": "narrator"
+  },
+  "vows": {
+   "line": "noctis.dlg.nem_defect_order.vows",
+   "options": [
+    {
+     "go": "over",
+     "text": "noctis.dlg.nem_defect_order.vows.o1"
+    },
+    {
+     "go": "leave",
+     "text": "noctis.dlg.nem_defect_order.vows.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:order",
+  "needs:nemesis:exists",
+  "trigger:nemesis_defect"
+ ]
+}

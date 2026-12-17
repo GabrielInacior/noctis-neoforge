@@ -1,0 +1,62 @@
+{
+ "id": "drunk_4b",
+ "nodes": {
+  "outside": {
+   "end": true,
+   "line": "noctis.dlg.drunk_4b.outside",
+   "speaker": "narrator"
+  },
+  "river": {
+   "end": true,
+   "line": "noctis.dlg.drunk_4b.river",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.drunk_4b.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral"
+     ],
+     "go": "river",
+     "if": [
+      "flag:drunk_grave"
+     ],
+     "show": true,
+     "text": "noctis.dlg.drunk_4b.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.drunk_4b.start.o1.why"
+    },
+    {
+     "do": [
+      "rumour:masq_drunk_tales"
+     ],
+     "go": "outside",
+     "text": "noctis.dlg.drunk_4b.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "wipe",
+     "text": "noctis.dlg.drunk_4b.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "wipe": {
+   "end": true,
+   "line": "noctis.dlg.drunk_4b.wipe",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "drunk",
+ "tags": [
+  "char:drunk",
+  "faction:dawn",
+  "arc:4b",
+  "kind:masq",
+  "needs:flag:seen_drunk_3",
+  "needs:!flag:masq_drunk_believed"
+ ]
+}

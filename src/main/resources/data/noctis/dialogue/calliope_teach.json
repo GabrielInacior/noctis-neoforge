@@ -1,0 +1,195 @@
+{
+ "id": "calliope_teach",
+ "nodes": {
+  "arts": {
+   "line": "noctis.dlg.calliope_teach.arts",
+   "options": [
+    {
+     "go": "equip",
+     "text": "noctis.dlg.calliope_teach.arts.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.arts.o2"
+    }
+   ]
+  },
+  "bloodlines": {
+   "line": "noctis.dlg.calliope_teach.bloodlines",
+   "options": [
+    {
+     "go": "oaths",
+     "text": "noctis.dlg.calliope_teach.bloodlines.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.bloodlines.o2"
+    }
+   ]
+  },
+  "bye": {
+   "end": true,
+   "line": "noctis.dlg.calliope_teach.bye"
+  },
+  "equip": {
+   "line": "noctis.dlg.calliope_teach.equip",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.equip.o1"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.calliope_teach.equip.o2"
+    }
+   ]
+  },
+  "exposure": {
+   "line": "noctis.dlg.calliope_teach.exposure",
+   "options": [
+    {
+     "do": [
+      "quest.start:masquerade",
+      "esteem:vesper:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.calliope_teach.exposure.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.exposure.o2"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.calliope_teach.exposure.o3"
+    }
+   ]
+  },
+  "masq": {
+   "line": "noctis.dlg.calliope_teach.masq",
+   "options": [
+    {
+     "go": "exposure",
+     "text": "noctis.dlg.calliope_teach.masq.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.masq.o2"
+    }
+   ]
+  },
+  "more": {
+   "line": "noctis.dlg.calliope_teach.more",
+   "options": [
+    {
+     "go": "masq",
+     "text": "noctis.dlg.calliope_teach.more.o1"
+    },
+    {
+     "do": [
+      "teach:masquerade"
+     ],
+     "go": "private",
+     "if": [
+      "line:vesper",
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.calliope_teach.more.o2",
+     "weight": "major",
+     "why": "noctis.dlg.calliope_teach.more.o2.why"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.more.o3"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.calliope_teach.more.o4"
+    }
+   ]
+  },
+  "oaths": {
+   "line": "noctis.dlg.calliope_teach.oaths",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.oaths.o1"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.calliope_teach.oaths.o2"
+    }
+   ]
+  },
+  "private": {
+   "line": "noctis.dlg.calliope_teach.private",
+   "options": [
+    {
+     "go": "bye",
+     "text": "noctis.dlg.calliope_teach.private.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.private.o2"
+    }
+   ]
+  },
+  "spokes": {
+   "line": "noctis.dlg.calliope_teach.spokes",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.spokes.o1"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.calliope_teach.spokes.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.calliope_teach.start",
+   "options": [
+    {
+     "go": "bloodlines",
+     "text": "noctis.dlg.calliope_teach.start.o1"
+    },
+    {
+     "go": "web",
+     "text": "noctis.dlg.calliope_teach.start.o2"
+    },
+    {
+     "go": "arts",
+     "text": "noctis.dlg.calliope_teach.start.o3"
+    },
+    {
+     "go": "more",
+     "text": "noctis.dlg.calliope_teach.start.o4"
+    }
+   ]
+  },
+  "web": {
+   "line": "noctis.dlg.calliope_teach.web",
+   "options": [
+    {
+     "go": "spokes",
+     "text": "noctis.dlg.calliope_teach.web.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.calliope_teach.web.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "char:calliope",
+  "faction:vesper",
+  "kind:teacher",
+  "lore",
+  "trigger:talk"
+ ]
+}

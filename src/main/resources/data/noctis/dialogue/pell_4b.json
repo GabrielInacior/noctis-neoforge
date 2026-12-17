@@ -1,0 +1,90 @@
+{
+ "id": "pell_4b",
+ "nodes": {
+  "beside": {
+   "line": "noctis.dlg.pell_4b.beside",
+   "options": [
+    {
+     "do": [
+      "unflag:pell_returned",
+      "flag:pell_free",
+      "rumour:cinder_pyres",
+      "esteem:cinder:-10",
+      "conscience:-3"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.pell_4b.beside.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:pell_last_pyre",
+      "grudge:+4"
+     ],
+     "go": "trial",
+     "text": "noctis.dlg.pell_4b.beside.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "dud": {
+   "end": true,
+   "line": "noctis.dlg.pell_4b.dud",
+   "speaker": "narrator"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.pell_4b.out",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.pell_4b.start",
+   "options": [
+    {
+     "go": "beside",
+     "text": "noctis.dlg.pell_4b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+3"
+     ],
+     "go": "work",
+     "text": "noctis.dlg.pell_4b.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:charcoal*4"
+     ],
+     "go": "dud",
+     "if": [
+      "item:minecraft:charcoal*4"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pell_4b.start.o3",
+     "why": "noctis.dlg.pell_4b.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "trial": {
+   "end": true,
+   "line": "noctis.dlg.pell_4b.trial",
+   "speaker": "narrator"
+  },
+  "work": {
+   "end": true,
+   "line": "noctis.dlg.pell_4b.work",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "pell",
+ "tags": [
+  "char:pell",
+  "faction:cinder",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_pell_3",
+  "needs:flag:pell_returned"
+ ]
+}

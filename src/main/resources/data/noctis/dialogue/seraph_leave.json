@@ -1,0 +1,63 @@
+{
+ "id": "seraph_leave",
+ "nodes": {
+  "amen": {
+   "end": true,
+   "line": "noctis.dlg.seraph_leave.amen"
+  },
+  "free": {
+   "line": "noctis.dlg.seraph_leave.free",
+   "options": [
+    {
+     "do": [
+      "give:noctis:seraph_feather*1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.seraph_leave.free.o1"
+    }
+   ]
+  },
+  "silence": {
+   "end": true,
+   "line": "noctis.dlg.seraph_leave.silence"
+  },
+  "start": {
+   "line": "noctis.dlg.seraph_leave.start",
+   "options": [
+    {
+     "do": [
+      "flag:seraph_amen",
+      "conscience:-1"
+     ],
+     "go": "amen",
+     "text": "noctis.dlg.seraph_leave.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "silence",
+     "text": "noctis.dlg.seraph_leave.start.o2"
+    },
+    {
+     "go": "free",
+     "if": [
+      "flag:seraph_throne_empty"
+     ],
+     "show": true,
+     "text": "noctis.dlg.seraph_leave.start.o3",
+     "why": "noctis.dlg.seraph_leave.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "seraph_echo",
+ "tags": [
+  "char:seraph_echo",
+  "kind:boss",
+  "boss:seraph",
+  "phase:leave",
+  "needs:flag:boss_seraph_slain",
+  "trigger:boss_post"
+ ]
+}

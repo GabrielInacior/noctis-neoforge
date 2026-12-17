@@ -1,0 +1,154 @@
+{
+ "id": "gideon_confession",
+ "nodes": {
+  "dominate": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.dominate"
+  },
+  "guest": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.guest"
+  },
+  "last": {
+   "line": "noctis.dlg.gideon_confession.last",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:bread*3",
+      "conscience:-1"
+     ],
+     "go": "guest",
+     "if": [
+      "flag:broke_guest"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_confession.last.o1",
+     "why": "noctis.dlg.gideon_confession.last.o1.why"
+    },
+    {
+     "go": "none",
+     "text": "noctis.dlg.gideon_confession.last.o2"
+    }
+   ]
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.lie"
+  },
+  "masq": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.masq"
+  },
+  "more": {
+   "line": "noctis.dlg.gideon_confession.more",
+   "options": [
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:penitent:+2"
+     ],
+     "go": "dominate",
+     "if": [
+      "flag:dominated_witness"
+     ],
+     "text": "noctis.dlg.gideon_confession.more.o1"
+    },
+    {
+     "do": [
+      "quest.start:amends",
+      "conscience:-1"
+     ],
+     "go": "masq",
+     "if": [
+      "flag:masq_witness_silenced"
+     ],
+     "text": "noctis.dlg.gideon_confession.more.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "rumour:confessions_book",
+      "esteem:penitent:+4"
+     ],
+     "go": "print",
+     "if": [
+      "flag:masq_scribe_printed"
+     ],
+     "text": "noctis.dlg.gideon_confession.more.o3"
+    },
+    {
+     "go": "last",
+     "text": "noctis.dlg.gideon_confession.more.o4"
+    }
+   ]
+  },
+  "murder": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.murder"
+  },
+  "none": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.none"
+  },
+  "print": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.print"
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_confession.start",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:emerald*6",
+      "conscience:-1",
+      "quest.start:funeral"
+     ],
+     "go": "murder",
+     "if": [
+      "flag:murdered_witness"
+     ],
+     "text": "noctis.dlg.gideon_confession.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+3"
+     ],
+     "go": "lie",
+     "if": [
+      "flag:lied_witness"
+     ],
+     "text": "noctis.dlg.gideon_confession.start.o2"
+    },
+    {
+     "do": [
+      "esteem:penitent:+5"
+     ],
+     "go": "truth",
+     "if": [
+      "flag:told_truth"
+     ],
+     "text": "noctis.dlg.gideon_confession.start.o3"
+    },
+    {
+     "go": "more",
+     "text": "noctis.dlg.gideon_confession.start.o4"
+    }
+   ]
+  },
+  "truth": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession.truth"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:6",
+  "needs:flag:seen_gideon_1"
+ ]
+}

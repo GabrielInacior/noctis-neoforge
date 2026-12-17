@@ -1,0 +1,68 @@
+{
+ "id": "ragnvald_4a",
+ "nodes": {
+  "alone": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4a.alone"
+  },
+  "feet": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4a.feet"
+  },
+  "start": {
+   "line": "noctis.dlg.ragnvald_4a.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "conscience:+1"
+     ],
+     "go": "feet",
+     "text": "noctis.dlg.ragnvald_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:bjorn:+5"
+     ],
+     "go": "yard",
+     "text": "noctis.dlg.ragnvald_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+8"
+     ],
+     "go": "yard",
+     "if": [
+      "art:honeyed_mead"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_4a.start.o3",
+     "why": "noctis.dlg.ragnvald_4a.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-3"
+     ],
+     "go": "alone",
+     "text": "noctis.dlg.ragnvald_4a.start.o4"
+    }
+   ]
+  },
+  "yard": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4a.yard"
+  }
+ },
+ "speaker": "ragnvald",
+ "tags": [
+  "char:ragnvald",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_ragnvald_3",
+  "needs:flag:ragnvald_exposed"
+ ]
+}

@@ -1,6 +1,6 @@
 # Noctis
 
-**A gothic vampire-masquerade RPG for Minecraft Java 26.1 • NeoForge 26.1.0.19-beta • 0.3.2 alpha**
+**A gothic vampire-masquerade RPG for Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • 0.3.2 alpha**
 
 ![Blood Cathedral in a naturally generated Crimson Grove](docs/gallery/natural.png)
 
@@ -25,7 +25,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 
 ## Play
 
-1. Install NeoForge 26.1.0.19-beta for Minecraft 26.1, then put `noctis-0.3.2.jar` in the instance's `mods` folder. Keep one copy, and use the same file on the client and the server. There is no published release yet: build the JAR from source (see below).
+1. Install NeoForge 26.1.2.130 for Minecraft 26.1.2, then put `noctis-0.3.2.jar` in the instance's `mods` folder. Keep one copy, and use the same file on the client and the server. There is no published release yet: build the JAR from source (see below).
 2. Start a **new world**. Back up older worlds first, and do not open a modded save without its dimension definitions.
 3. Press **K** to open the Grimoire and follow its Journey. Choose a pact by crafting and using its relic, then swear an Oath at the Hall of Oaths. Without an Oath your blood has no school: no form, no powers and no web.
 4. Controls (all rebindable under *Controls → Noctis*): **K** Grimoire, **J** Blood Web, **L** Art Library, **R** quick wheel, **V** form, **F5** to see your form, **F** and **R** inside the web to fit and recentre.

@@ -1,0 +1,183 @@
+{
+ "id": "cecily_teach",
+ "nodes": {
+  "bombs": {
+   "line": "noctis.dlg.cecily_teach.bombs",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.bombs.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.cecily_teach.bombs.o2"
+    }
+   ]
+  },
+  "bounty": {
+   "line": "noctis.dlg.cecily_teach.bounty",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.bounty.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.cecily_teach.bounty.o2"
+    }
+   ]
+  },
+  "checked": {
+   "end": true,
+   "line": "noctis.dlg.cecily_teach.checked"
+  },
+  "holy": {
+   "line": "noctis.dlg.cecily_teach.holy",
+   "options": [
+    {
+     "do": [
+      "teach:holy_water"
+     ],
+     "go": "taught",
+     "if": [
+      "line:dawn",
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_teach.holy.o1",
+     "why": "noctis.dlg.cecily_teach.holy.o1.why"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.holy.o2"
+    }
+   ]
+  },
+  "house": {
+   "line": "noctis.dlg.cecily_teach.house",
+   "options": [
+    {
+     "go": "lantern",
+     "text": "noctis.dlg.cecily_teach.house.o1"
+    },
+    {
+     "go": "bounty",
+     "text": "noctis.dlg.cecily_teach.house.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.house.o3"
+    }
+   ]
+  },
+  "lantern": {
+   "line": "noctis.dlg.cecily_teach.lantern",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.lantern.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.cecily_teach.lantern.o2"
+    }
+   ]
+  },
+  "oils": {
+   "line": "noctis.dlg.cecily_teach.oils",
+   "options": [
+    {
+     "go": "bombs",
+     "text": "noctis.dlg.cecily_teach.oils.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.oils.o2"
+    }
+   ]
+  },
+  "shot": {
+   "line": "noctis.dlg.cecily_teach.shot",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.shot.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.cecily_teach.shot.o2"
+    }
+   ]
+  },
+  "sick": {
+   "line": "noctis.dlg.cecily_teach.sick",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "checked",
+     "if": [
+      "item:noctis:feverfew_tincture*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_teach.sick.o1",
+     "why": "noctis.dlg.cecily_teach.sick.o1.why"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.sick.o2"
+    }
+   ]
+  },
+  "silver": {
+   "line": "noctis.dlg.cecily_teach.silver",
+   "options": [
+    {
+     "go": "shot",
+     "text": "noctis.dlg.cecily_teach.silver.o1"
+    },
+    {
+     "go": "holy",
+     "text": "noctis.dlg.cecily_teach.silver.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.cecily_teach.silver.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_teach.start",
+   "options": [
+    {
+     "go": "silver",
+     "text": "noctis.dlg.cecily_teach.start.o1"
+    },
+    {
+     "go": "oils",
+     "text": "noctis.dlg.cecily_teach.start.o2"
+    },
+    {
+     "go": "sick",
+     "text": "noctis.dlg.cecily_teach.start.o3"
+    },
+    {
+     "go": "house",
+     "text": "noctis.dlg.cecily_teach.start.o4"
+    }
+   ]
+  },
+  "taught": {
+   "end": true,
+   "line": "noctis.dlg.cecily_teach.taught"
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "kind:teacher",
+  "lore"
+ ]
+}

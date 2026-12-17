@@ -1,0 +1,115 @@
+{
+ "id": "ragnvald_3",
+ "nodes": {
+  "claims": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_3.claims"
+  },
+  "exposed": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_3.exposed",
+   "speaker": "narrator"
+  },
+  "lie": {
+   "line": "noctis.dlg.ragnvald_3.lie",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+4"
+     ],
+     "go": "liedend",
+     "text": "noctis.dlg.ragnvald_3.lie.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "liedpush",
+     "text": "noctis.dlg.ragnvald_3.lie.o2"
+    }
+   ]
+  },
+  "liedend": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_3.liedend"
+  },
+  "liedpush": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_3.liedpush"
+  },
+  "start": {
+   "line": "noctis.dlg.ragnvald_3.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.ragnvald_3.start.o1.confirm",
+     "do": [
+      "flag:bjarnulf_is_his_father",
+      "flag:ragnvald_exposed",
+      "esteem:bjorn:-10",
+      "rumour:bjarnulf_chained",
+      "grudge:+10"
+     ],
+     "go": "exposed",
+     "text": "noctis.dlg.ragnvald_3.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:ragnvald_lied",
+      "conscience:+1"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.ragnvald_3.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "turn",
+     "text": "noctis.dlg.ragnvald_3.start.o3"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+4"
+     ],
+     "go": "turn",
+     "if": [
+      "art:war_cry"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_3.start.o4",
+     "why": "noctis.dlg.ragnvald_3.start.o4.why"
+    }
+   ]
+  },
+  "turn": {
+   "line": "noctis.dlg.ragnvald_3.turn",
+   "options": [
+    {
+     "do": [
+      "flag:ragnvald_claims",
+      "quest.start:succession",
+      "esteem:bjorn:+8"
+     ],
+     "go": "claims",
+     "text": "noctis.dlg.ragnvald_3.turn.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:ragnvald_lied"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.ragnvald_3.turn.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "ragnvald",
+ "tags": [
+  "char:ragnvald",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_ragnvald_2"
+ ]
+}

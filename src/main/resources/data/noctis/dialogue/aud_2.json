@@ -1,0 +1,123 @@
+{
+ "id": "aud_2",
+ "nodes": {
+  "brenna": {
+   "end": true,
+   "line": "noctis.dlg.aud_2.brenna"
+  },
+  "door": {
+   "line": "noctis.dlg.aud_2.door",
+   "options": [
+    {
+     "do": [
+      "flag:aud_moon_madness",
+      "quest.start:defence",
+      "esteem:+6",
+      "conscience:-1"
+     ],
+     "go": "sit",
+     "text": "noctis.dlg.aud_2.door.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:aud_moon_madness"
+     ],
+     "go": "brenna",
+     "text": "noctis.dlg.aud_2.door.o2"
+    },
+    {
+     "do": [
+      "flag:aud_moon_madness",
+      "rumour:aud_mad"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.aud_2.door.o3"
+    }
+   ]
+  },
+  "much": {
+   "line": "noctis.dlg.aud_2.much",
+   "options": [
+    {
+     "do": [
+      "flag:aud_moon_madness",
+      "conscience:-1"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.aud_2.much.o1"
+    },
+    {
+     "do": [
+      "flag:aud_moon_madness",
+      "conscience:+1",
+      "esteem:-2"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.aud_2.much.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.aud_2.no"
+  },
+  "sit": {
+   "end": true,
+   "line": "noctis.dlg.aud_2.sit"
+  },
+  "start": {
+   "line": "noctis.dlg.aud_2.start",
+   "options": [
+    {
+     "go": "much",
+     "text": "noctis.dlg.aud_2.start.o1"
+    },
+    {
+     "do": [
+      "take:noctis:wolfsbane*6",
+      "flag:aud_gathered"
+     ],
+     "go": "much",
+     "if": [
+      "item:noctis:wolfsbane*6"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_2.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.aud_2.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:aud_moon_madness"
+     ],
+     "go": "door",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_2.start.o3",
+     "why": "noctis.dlg.aud_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.aud_2.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "aud",
+ "tags": [
+  "char:aud",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_aud_1",
+  "needs:!flag:brenna_player_hand",
+  "needs:!flag:brenna_law_kept"
+ ]
+}

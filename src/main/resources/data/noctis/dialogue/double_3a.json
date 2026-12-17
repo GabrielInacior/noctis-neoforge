@@ -1,0 +1,95 @@
+{
+ "id": "double_3a",
+ "nodes": {
+  "afraid": {
+   "line": "noctis.dlg.double_3a.afraid",
+   "options": [
+    {
+     "go": "ends",
+     "text": "noctis.dlg.double_3a.afraid.o1"
+    }
+   ]
+  },
+  "ends": {
+   "line": "noctis.dlg.double_3a.ends",
+   "options": [
+    {
+     "do": [
+      "flag:double_reconciled",
+      "conscience:-2"
+     ],
+     "go": "sit",
+     "text": "noctis.dlg.double_3a.ends.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:double_reconciled"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.double_3a.ends.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.double_3a.go"
+  },
+  "light": {
+   "line": "noctis.dlg.double_3a.light",
+   "options": [
+    {
+     "do": [
+      "flag:double_reconciled",
+      "conscience:-2",
+      "give:noctis:spirit_quartz*4"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.double_3a.light.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "sit": {
+   "end": true,
+   "line": "noctis.dlg.double_3a.sit",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.double_3a.start",
+   "options": [
+    {
+     "go": "ends",
+     "text": "noctis.dlg.double_3a.start.o1"
+    },
+    {
+     "go": "afraid",
+     "text": "noctis.dlg.double_3a.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:lantern*1"
+     ],
+     "go": "light",
+     "if": [
+      "item:minecraft:lantern*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.double_3a.start.o3",
+     "why": "noctis.dlg.double_3a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "double",
+ "tags": [
+  "char:double",
+  "arc:3a",
+  "needs:flag:seen_double_2",
+  "needs:flag:double_traded_hour",
+  "needs:!flag:double_broken",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "id": "brenna_2",
+ "nodes": {
+  "aud": {
+   "line": "noctis.dlg.brenna_2.aud",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.brenna_2.aud.o1"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+1"
+     ],
+     "go": "kind",
+     "text": "noctis.dlg.brenna_2.aud.o2"
+    }
+   ]
+  },
+  "bought": {
+   "end": true,
+   "line": "noctis.dlg.brenna_2.bought"
+  },
+  "kind": {
+   "end": true,
+   "line": "noctis.dlg.brenna_2.kind"
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.brenna_2.refused"
+  },
+  "start": {
+   "line": "noctis.dlg.brenna_2.start",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.brenna_2.start.o1"
+    },
+    {
+     "do": [
+      "take:noctis:beast_pelt*4",
+      "flag:brenna_bought_orm",
+      "conscience:-1",
+      "esteem:+2"
+     ],
+     "go": "bought",
+     "if": [
+      "item:noctis:beast_pelt*4"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_2.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.brenna_2.start.o2.why"
+    },
+    {
+     "go": "aud",
+     "if": [
+      "flag:aud_moon_madness"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_2.start.o3",
+     "why": "noctis.dlg.brenna_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.brenna_2.start.o4"
+    }
+   ]
+  },
+  "walk": {
+   "end": true,
+   "line": "noctis.dlg.brenna_2.walk"
+  },
+  "why": {
+   "line": "noctis.dlg.brenna_2.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "flag:brenna_walked_orm",
+      "conscience:+1",
+      "esteem:+6"
+     ],
+     "go": "walk",
+     "text": "noctis.dlg.brenna_2.why.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.brenna_2.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "brenna",
+ "tags": [
+  "char:brenna",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_brenna_1"
+ ]
+}

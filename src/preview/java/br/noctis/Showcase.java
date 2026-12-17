@@ -34,6 +34,14 @@ final class Showcase {
   }
 
   static void tick(Minecraft mc, int time, String mode) {
+    if (mode.equals("nemesisplay")) {
+      NemesisPlay.tick(mc, time);
+      return;
+    }
+    if (mode.equals("nemesis")) {
+      NemesisShowcase.tick(mc, time);
+      return;
+    }
     mc.options.hideGui = mode.equals("bosses");
     if(mode.equals("review")){
       if(time<242)feeding(mc,time);
@@ -66,6 +74,11 @@ final class Showcase {
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);
     else if (mode.equals("forms")) forms(mc, time);
+    else if (mode.equals("formcheck")) FormShowcase.tick(mc, time);
+    else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
+    else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
+    else if (mode.equals("elders")) ElderShowcase.tick(mc, time);
+    else if (mode.equals("lessons")) LessonsShowcase.tick(mc, time);
     else if (mode.equals("artfx")) artfx(mc, time);
     else if (mode.equals("artdefs")) artdefs(mc, time);
     else if (mode.equals("artcommon")) artcommon(mc, time);
@@ -95,11 +108,11 @@ final class Showcase {
     if(time==217)shot(mc,"blood_gain");
     if(time==223){
       QuickCast.toggle();
-      var wheel=new net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent(0,-1,false,false,false,0,0);
+      var wheel=new net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent(0,-1,new org.joml.Vector2i(0,-1),false,false,false,0,0);
       QuickCast.scroll(wheel);
       if(!wheel.isCanceled()||QuickCast.selected!=1)throw new IllegalStateException("Art scroll");
       QuickCast.toggle();
-      var items=new net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent(0,-1,false,false,false,0,0);
+      var items=new net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent(0,-1,new org.joml.Vector2i(0,-1),false,false,false,0,0);
       QuickCast.scroll(items);
       if(items.isCanceled())throw new IllegalStateException("Hotbar scroll");
       QuickCast.toggle();
@@ -316,10 +329,10 @@ final class Showcase {
     if (time == 210) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 4, -16.5, java.util.Set.of(), 180, -22, true));
     if (time == 240) shot(mc, "hall_mural" + pact);
     if (time == 245) run(mc, p -> { p.setGameMode(GameType.SURVIVAL); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 1, Hall.SPAWN_Z, java.util.Set.of(), 180, 0, true); });
-    if (time == 255) mc.setScreen(new HallScreen((pact - 1) * 4 + 1));
+    if (time == 255) mc.setScreen(new HallScreen((pact - 1) * 4 + 1, null));
     if (time == 270) shot(mc, "hall_preview" + pact);
     if (time == 275) mc.setScreen(null);
-    if (time == 280) run(mc, p -> Hall.choose(p, (pact - 1) * 4 + 1));
+    if (time == 280) run(mc, p -> Bloodline.swear(p, (pact - 1) * 4 + 1));
     if (time == 310) {
       System.out.println("NOCTIS HALL BACK dim=" + mc.level.dimension() + " pos=" + mc.player.blockPosition() + " line=" + (mc.player != null));
       shot(mc, "hall_return" + pact);

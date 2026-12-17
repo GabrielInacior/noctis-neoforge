@@ -22,7 +22,7 @@ RES = ROOT / 'src/main/resources'
 D = RES / 'data/noctis'
 W = D / 'worldgen'
 A = RES / 'assets/noctis'
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 L = 'noctis:limiar/'
 WRITTEN = []
 # Vanilla block states the Limiar may place: air, the sea and the springs, bedrock, and the ordinary ores in its stone.

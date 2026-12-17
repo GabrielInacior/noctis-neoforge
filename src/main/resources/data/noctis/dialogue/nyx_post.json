@@ -1,0 +1,106 @@
+{
+ "id": "nyx_post",
+ "nodes": {
+  "eye": {
+   "line": "noctis.dlg.nyx_post.eye",
+   "options": [
+    {
+     "do": [
+      "flag:nyx_flock_released",
+      "conscience:-1"
+     ],
+     "go": "released",
+     "text": "noctis.dlg.nyx_post.eye.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nyx_flock_sold",
+      "conscience:+3",
+      "give:noctis:spirit_pearl*8",
+      "rumour:nyx_choir_sold"
+     ],
+     "go": "sold",
+     "text": "noctis.dlg.nyx_post.eye.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.nyx_post.kept"
+  },
+  "released": {
+   "end": true,
+   "line": "noctis.dlg.nyx_post.released"
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.nyx_post.sold"
+  },
+  "start": {
+   "line": "noctis.dlg.nyx_post.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "eye",
+     "text": "noctis.dlg.nyx_post.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+2"
+     ],
+     "go": "eye",
+     "text": "noctis.dlg.nyx_post.start.o2"
+    },
+    {
+     "go": "word",
+     "if": [
+      "flag:nyx_promised_flock"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nyx_post.start.o3",
+     "why": "noctis.dlg.nyx_post.start.o3.why"
+    }
+   ]
+  },
+  "word": {
+   "line": "noctis.dlg.nyx_post.word",
+   "options": [
+    {
+     "confirm": "noctis.dlg.nyx_post.word.o1.confirm",
+     "do": [
+      "flag:nyx_flock_kept",
+      "conscience:-2",
+      "give:noctis:nyx_tear*2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.nyx_post.word.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:nyx_flock_released",
+      "conscience:-2",
+      "give:noctis:nyx_tear*1"
+     ],
+     "go": "released",
+     "text": "noctis.dlg.nyx_post.word.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "nyx",
+ "tags": [
+  "char:nyx",
+  "kind:boss",
+  "boss:nyx",
+  "phase:post",
+  "needs:flag:boss_nyx_slain",
+  "trigger:boss_post"
+ ]
+}

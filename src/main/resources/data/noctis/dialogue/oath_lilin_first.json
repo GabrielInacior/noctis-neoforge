@@ -1,0 +1,203 @@
+{
+ "id": "oath_lilin_first",
+ "nodes": {
+  "again": {
+   "line": "noctis.dlg.oath_lilin_first.again",
+   "options": [
+    {
+     "go": "gives",
+     "text": "noctis.dlg.oath_lilin_first.again.o1"
+    },
+    {
+     "go": "costs",
+     "text": "noctis.dlg.oath_lilin_first.again.o2"
+    },
+    {
+     "go": "wants",
+     "text": "noctis.dlg.oath_lilin_first.again.o3"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.again.o4"
+    }
+   ]
+  },
+  "costs": {
+   "line": "noctis.dlg.oath_lilin_first.costs",
+   "options": [
+    {
+     "go": "gives",
+     "text": "noctis.dlg.oath_lilin_first.costs.o1"
+    },
+    {
+     "go": "wants",
+     "text": "noctis.dlg.oath_lilin_first.costs.o2"
+    },
+    {
+     "go": "rivals",
+     "text": "noctis.dlg.oath_lilin_first.costs.o3"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.costs.o4"
+    }
+   ]
+  },
+  "decide": {
+   "line": "noctis.dlg.oath_lilin_first.decide",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_lilin_first.decide.o1.confirm",
+     "do": [
+      "oath:lilin"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_lilin_first.decide.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "again",
+     "text": "noctis.dlg.oath_lilin_first.decide.o2"
+    },
+    {
+     "do": [
+      "flag:oath_lilin_refused"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.oath_lilin_first.decide.o3"
+    }
+   ]
+  },
+  "gives": {
+   "line": "noctis.dlg.oath_lilin_first.gives",
+   "options": [
+    {
+     "go": "costs",
+     "text": "noctis.dlg.oath_lilin_first.gives.o1"
+    },
+    {
+     "go": "wants",
+     "text": "noctis.dlg.oath_lilin_first.gives.o2"
+    },
+    {
+     "go": "rivals",
+     "text": "noctis.dlg.oath_lilin_first.gives.o3"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.gives.o4"
+    }
+   ]
+  },
+  "r1": {
+   "line": "noctis.dlg.oath_lilin_first.r1",
+   "options": [
+    {
+     "go": "r2",
+     "text": "noctis.dlg.oath_lilin_first.r1.o1"
+    },
+    {
+     "go": "again",
+     "text": "noctis.dlg.oath_lilin_first.r1.o2"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.r1.o3"
+    }
+   ]
+  },
+  "r2": {
+   "line": "noctis.dlg.oath_lilin_first.r2",
+   "options": [
+    {
+     "go": "r1",
+     "text": "noctis.dlg.oath_lilin_first.r2.o1"
+    },
+    {
+     "go": "again",
+     "text": "noctis.dlg.oath_lilin_first.r2.o2"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.r2.o3"
+    }
+   ]
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.oath_lilin_first.refused"
+  },
+  "rivals": {
+   "line": "noctis.dlg.oath_lilin_first.rivals",
+   "options": [
+    {
+     "go": "r1",
+     "text": "noctis.dlg.oath_lilin_first.rivals.o1"
+    },
+    {
+     "go": "r2",
+     "text": "noctis.dlg.oath_lilin_first.rivals.o2"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.rivals.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.oath_lilin_first.start",
+   "options": [
+    {
+     "go": "gives",
+     "text": "noctis.dlg.oath_lilin_first.start.o1"
+    },
+    {
+     "go": "costs",
+     "text": "noctis.dlg.oath_lilin_first.start.o2"
+    },
+    {
+     "go": "wants",
+     "text": "noctis.dlg.oath_lilin_first.start.o3"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.start.o4"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.oath_lilin_first.sworn"
+  },
+  "wants": {
+   "line": "noctis.dlg.oath_lilin_first.wants",
+   "options": [
+    {
+     "go": "gives",
+     "text": "noctis.dlg.oath_lilin_first.wants.o1"
+    },
+    {
+     "go": "costs",
+     "text": "noctis.dlg.oath_lilin_first.wants.o2"
+    },
+    {
+     "go": "rivals",
+     "text": "noctis.dlg.oath_lilin_first.wants.o3"
+    },
+    {
+     "go": "decide",
+     "text": "noctis.dlg.oath_lilin_first.wants.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "naamah",
+ "tags": [
+  "char:naamah",
+  "line:lilin",
+  "kind:oath",
+  "trigger:oath",
+  "lore",
+  "phase:first"
+ ]
+}

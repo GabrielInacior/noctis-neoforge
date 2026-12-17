@@ -1,0 +1,58 @@
+{
+ "id": "witness_priest_2b",
+ "nodes": {
+  "barley": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_2b.barley",
+   "speaker": "narrator"
+  },
+  "church": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_2b.church"
+  },
+  "soul": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_2b.soul"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_priest_2b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "quest.start:amends"
+     ],
+     "go": "church",
+     "text": "noctis.dlg.witness_priest_2b.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "soul",
+     "text": "noctis.dlg.witness_priest_2b.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+2"
+     ],
+     "go": "barley",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_priest_2b.start.o3",
+     "why": "noctis.dlg.witness_priest_2b.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_priest",
+ "tags": [
+  "char:witness_priest",
+  "faction:dawn",
+  "arc:2b",
+  "kind:masq",
+  "needs:flag:seen_witness_priest_1",
+  "needs:flag:witness_priest_silenced"
+ ]
+}

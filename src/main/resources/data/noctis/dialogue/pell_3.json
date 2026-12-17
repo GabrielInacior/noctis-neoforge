@@ -1,0 +1,106 @@
+{
+ "id": "pell_3",
+ "nodes": {
+  "box": {
+   "end": true,
+   "line": "noctis.dlg.pell_3.box"
+  },
+  "candle": {
+   "end": true,
+   "line": "noctis.dlg.pell_3.candle"
+  },
+  "go": {
+   "line": "noctis.dlg.pell_3.go",
+   "options": [
+    {
+     "do": [
+      "flag:pell_free",
+      "give:minecraft:candle*4",
+      "rumour:cinder_pyres",
+      "conscience:-2"
+     ],
+     "go": "candle",
+     "text": "noctis.dlg.pell_3.go.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:pell_free",
+      "give:noctis:cinder_opal*10",
+      "rumour:cinder_pyres",
+      "conscience:+2"
+     ],
+     "go": "box",
+     "text": "noctis.dlg.pell_3.go.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "last": {
+   "end": true,
+   "line": "noctis.dlg.pell_3.last",
+   "speaker": "narrator"
+  },
+  "owe": {
+   "line": "noctis.dlg.pell_3.owe",
+   "options": [
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "last",
+     "text": "noctis.dlg.pell_3.owe.o1",
+     "weight": "major"
+    },
+    {
+     "go": "go",
+     "text": "noctis.dlg.pell_3.owe.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.pell_3.start",
+   "options": [
+    {
+     "go": "go",
+     "text": "noctis.dlg.pell_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:pell_free",
+      "quest.complete:escort",
+      "rumour:cinder_pyres",
+      "esteem:cinder:-6",
+      "conscience:-3"
+     ],
+     "go": "walk",
+     "if": [
+      "moon:new"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pell_3.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.pell_3.start.o2.why"
+    },
+    {
+     "go": "owe",
+     "text": "noctis.dlg.pell_3.start.o3"
+    }
+   ]
+  },
+  "walk": {
+   "end": true,
+   "line": "noctis.dlg.pell_3.walk",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "pell",
+ "tags": [
+  "char:pell",
+  "faction:cinder",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_pell_2",
+  "needs:flag:pell_pyres_known"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "id": "eirik_2",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.eirik_2.ask",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:eirik_brew_known"
+     ],
+     "go": "find",
+     "text": "noctis.dlg.eirik_2.ask.o1"
+    },
+    {
+     "go": "weight",
+     "text": "noctis.dlg.eirik_2.ask.o2"
+    },
+    {
+     "go": "refuse",
+     "text": "noctis.dlg.eirik_2.ask.o3"
+    }
+   ]
+  },
+  "find": {
+   "end": true,
+   "line": "noctis.dlg.eirik_2.find"
+  },
+  "paid": {
+   "end": true,
+   "line": "noctis.dlg.eirik_2.paid"
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.eirik_2.refuse"
+  },
+  "start": {
+   "line": "noctis.dlg.eirik_2.start",
+   "options": [
+    {
+     "do": [
+      "take:noctis:nightshade*3",
+      "give:minecraft:emerald*9",
+      "flag:eirik_brew_known",
+      "esteem:bjorn:+6"
+     ],
+     "go": "paid",
+     "if": [
+      "item:noctis:nightshade*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.eirik_2.start.o1",
+     "why": "noctis.dlg.eirik_2.start.o1.why"
+    },
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:eirik_brew_known"
+     ],
+     "go": "find",
+     "text": "noctis.dlg.eirik_2.start.o2"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.eirik_2.start.o3"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-2"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.eirik_2.start.o4"
+    }
+   ]
+  },
+  "weight": {
+   "line": "noctis.dlg.eirik_2.weight",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:eirik_brew_known",
+      "esteem:bjorn:+3"
+     ],
+     "go": "find",
+     "text": "noctis.dlg.eirik_2.weight.o1"
+    },
+    {
+     "do": [
+      "rumour:mead_sleep"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.eirik_2.weight.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "eirik",
+ "tags": [
+  "char:eirik",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_eirik_1"
+ ]
+}

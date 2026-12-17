@@ -1,0 +1,88 @@
+{
+ "id": "roland_1",
+ "nodes": {
+  "dog": {
+   "end": true,
+   "line": "noctis.dlg.roland_1.dog"
+  },
+  "nodog": {
+   "end": true,
+   "line": "noctis.dlg.roland_1.nodog"
+  },
+  "shot": {
+   "end": true,
+   "line": "noctis.dlg.roland_1.shot"
+  },
+  "smooth": {
+   "line": "noctis.dlg.roland_1.smooth",
+   "options": [
+    {
+     "do": [
+      "esteem:penitent:+4"
+     ],
+     "go": "dog",
+     "text": "noctis.dlg.roland_1.smooth.o1"
+    },
+    {
+     "do": [
+      "esteem:penitent:-3"
+     ],
+     "go": "nodog",
+     "text": "noctis.dlg.roland_1.smooth.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.roland_1.start",
+   "options": [
+    {
+     "do": [
+      "esteem:penitent:+2"
+     ],
+     "go": "teeth",
+     "text": "noctis.dlg.roland_1.start.o1"
+    },
+    {
+     "go": "weight",
+     "text": "noctis.dlg.roland_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:roland_saw_chain"
+     ],
+     "go": "smooth",
+     "text": "noctis.dlg.roland_1.start.o3"
+    },
+    {
+     "do": [
+      "give:noctis:silver_shot*12"
+     ],
+     "go": "shot",
+     "if": [
+      "line:gunwarden"
+     ],
+     "show": true,
+     "text": "noctis.dlg.roland_1.start.o4",
+     "why": "noctis.dlg.roland_1.start.o4.why"
+    }
+   ]
+  },
+  "teeth": {
+   "end": true,
+   "line": "noctis.dlg.roland_1.teeth"
+  },
+  "weight": {
+   "end": true,
+   "line": "noctis.dlg.roland_1.weight"
+  }
+ },
+ "speaker": "roland",
+ "tags": [
+  "char:roland",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:1"
+ ]
+}

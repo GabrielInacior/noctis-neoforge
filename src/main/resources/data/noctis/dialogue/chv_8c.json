@@ -1,0 +1,98 @@
+{
+ "id": "chv_8c",
+ "nodes": {
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.chv_8c.leave",
+   "speaker": "narrator"
+  },
+  "ledger": {
+   "line": "noctis.dlg.chv_8c.ledger",
+   "options": [
+    {
+     "do": [
+      "flag:chv_ashes_names",
+      "flag:vamp_chain_done",
+      "conscience:-3"
+     ],
+     "go": "names",
+     "text": "noctis.dlg.chv_8c.ledger.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vamp_chain_done"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.chv_8c.ledger.o2"
+    }
+   ]
+  },
+  "names": {
+   "end": true,
+   "line": "noctis.dlg.chv_8c.names",
+   "speaker": "narrator"
+  },
+  "regret": {
+   "line": "noctis.dlg.chv_8c.regret",
+   "options": [
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.chv_8c.regret.o1"
+    }
+   ]
+  },
+  "rune": {
+   "end": true,
+   "line": "noctis.dlg.chv_8c.rune"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_8c.start",
+   "options": [
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.chv_8c.start.o1"
+    },
+    {
+     "go": "regret",
+     "text": "noctis.dlg.chv_8c.start.o2"
+    },
+    {
+     "do": [
+      "flag:vamp_chain_done",
+      "conscience:+2"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.chv_8c.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vamp_chain_done",
+      "conscience:+3",
+      "give:noctis:vintage_sire*1"
+     ],
+     "go": "rune",
+     "if": [
+      "item:noctis:rune_sanguis*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_8c.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.chv_8c.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "seraphine",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:seraphine",
+  "arc:8c",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_7",
+  "needs:flag:vamp_ending_ashes",
+  "needs:!flag:vamp_chain_done"
+ ]
+}

@@ -62,10 +62,10 @@ Ichor (3), Blank Runes (2), Bloodstone (4) and Vampire Fangs (2), two Pact Upgra
 rites: trial_gorged
 
 @page fenrath | cat=bosses | icon=beast_pelt | see=trials,bosses_overview
-title: Fenrath the Feral ¦ Fenrath the Feral
+title: Fenrath the Feral ¦ Fenrath, o Feroz
 summary: Trial of the Wild: a wolf with no pack. Blood Level 8. ¦ Provação do Selvagem: um lobo sem matilha. Nível de Sangue 8.
 boss: 5
-img: shot_boss_fenrath | Fenrath the Feral in his arena. ¦ Fenrath the Feral em sua arena.
+img: shot_boss_fenrath | Fenrath the Feral in his arena. ¦ Fenrath, o Feroz em sua arena.
 Called by the Trial of the Wild (a bone and two Beast Pelts). He is the fastest of the early bosses. ¦ Chamado pela Provação do Selvagem (um osso e duas Peles de Fera). É o mais rápido dos primeiros chefes.
 - **Rend** is three lunges in a row. Dodge each one, do not run in a straight line. ¦ **Rasgar** são três investidas seguidas. Desvie de cada uma, não corra em linha reta.
 - He leaps onto marked spots, dives through your position from phase two and howls in phase three to slow and weaken you. ¦ Ele salta sobre pontos marcados, mergulha pela sua posição a partir da fase dois e uiva na fase três para retardar e enfraquecer você.
@@ -74,10 +74,10 @@ Ichor (3), Blank Runes (2), Moonsteel (4) and Beast Pelts (2), two Pact Upgrade 
 rites: trial_fenrath
 
 @page kael | cat=bosses | icon=zealot_sigil | see=trials,bosses_overview
-title: Witchfinder Kael ¦ Witchfinder Kael
+title: Witchfinder Kael ¦ Kael, o Caça-Bruxas
 summary: Trial of Zeal: a hunter who burns the innocent. Blood Level 8. ¦ Provação do Zelo: um caçador que queima os inocentes. Nível de Sangue 8.
 boss: 6
-img: shot_boss_kael | Witchfinder Kael in his arena. ¦ Witchfinder Kael em sua arena.
+img: shot_boss_kael | Witchfinder Kael in his arena. ¦ Kael, o Caça-Bruxas em sua arena.
 Called by the Trial of Zeal (an iron sword, a Zealot Sigil and paper). He fights with fire. ¦ Chamado pela Provação do Zelo (uma espada de ferro, um Sigilo do Zelote e papel). Ele luta com fogo.
 - **Pyre** ringed flames: stand between the flames, not on them. ¦ **Pira** chamas em anel: fique entre as chamas, não sobre elas.
 - **Rain** bombs set you ablaze for four seconds, he summons minions from phase two and **Volley** ignites everything on its lines in phase three. ¦ Bombas de **Chuva** deixam você em chamas por quatro segundos, ele invoca lacaios a partir da fase dois e a **Salva** incendeia tudo em suas linhas na fase três.
@@ -86,10 +86,10 @@ Ichor (3), Blank Runes (2), Sunstone (4) and Zealot Sigils (2), two Pact Upgrade
 rites: trial_kael
 
 @page maren | cat=bosses | icon=fang_pendant | see=elders,bosses_overview
-title: Countess Maren, Elder of Vesper ¦ Countess Maren, Elder of Vesper
+title: Countess Maren, Elder of Vesper ¦ Condessa Maren, Anciã de Vesper
 summary: Challenge of Vesper. Blood Level 18. ¦ Desafio de Vesper. Nível de Sangue 18.
 boss: 1
-img: shot_boss_maren | Countess Maren during the Thorns spiral. ¦ Countess Maren durante a espiral de Espinhos.
+img: shot_boss_maren | Countess Maren during the Thorns spiral. ¦ Condessa Maren durante a espiral de Espinhos.
 The elder of House Vesper. She drains, pierces and summons. Called by the Challenge of Vesper (two Bloodstone, a Bloodrose Petal and Ichor). ¦ A anciã da Casa Vesper. Ela drena, perfura e invoca. Chamada pelo Desafio de Vesper (duas Pedras de Sangue, uma Pétala de Rosa-sangue e Ícor).
 - **Thorns** is a spiral of thorns: slip between the arms. ¦ **Espinhos** é uma espiral de espinhos: passe entre os braços.
 - **Drain** feeds her; keep out of her line of sight. ¦ **Dreno** a alimenta; fique fora da linha de visão dela.
@@ -99,7 +99,7 @@ An Elder Heart, four Vampire Fangs, two Gehenite Ingots, an Eclipse Shard, a Run
 rites: elder_1
 
 @page hrodulf | cat=bosses | icon=wolfking_torc | see=elders,bosses_overview
-title: Hrodulf, Alpha of Frostfang ¦ Hrodulf, Alpha of Frostfang
+title: Hrodulf, Alpha of Frostfang ¦ Hrodulf, Alfa de Frostfang
 summary: Challenge of Frostfang. Blood Level 18. ¦ Desafio de Frostfang. Nível de Sangue 18.
 boss: 2
 img: shot_boss_hrodulf | Hrodulf during the Frost Run. ¦ Hrodulf durante a Corrida Gélida.
@@ -112,10 +112,10 @@ An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune 
 rites: elder_2
 
 @page aldric | cat=bosses | icon=zealots_seal | see=elders,bosses_overview
-title: Grandmaster Aldric ¦ Grandmaster Aldric
+title: Grandmaster Aldric ¦ Grão-Mestre Aldric
 summary: Challenge of the Dawn. Blood Level 18. ¦ Desafio da Aurora. Nível de Sangue 18.
 boss: 3
-img: shot_boss_aldric | Grandmaster Aldric in the light of Consecration. ¦ Grandmaster Aldric na luz da Consagração.
+img: shot_boss_aldric | Grandmaster Aldric in the light of Consecration. ¦ Grão-Mestre Aldric na luz da Consagração.
 The grandmaster of the Dawn Order, a holy zealot with fire and light. Called by the Challenge of the Dawn (two Sunstone, a Bloodrose Petal and Ichor). ¦ O grão-mestre da Ordem da Aurora, um zelote sagrado com fogo e luz. Chamado pelo Desafio da Aurora (duas Pedras-solares, uma Pétala de Rosa-sangue e Ícor).
 - **Consecration** fills the ground with holy light: stay out of it. ¦ **Consagração** enche o chão de luz sagrada: fique fora dela.
 - **Volley** bolts set you on fire from phase one; **Lances** strike marked spots from phase two. ¦ Disparos de **Salva** incendeiam você desde a fase um; **Lanças** atingem pontos marcados a partir da fase dois.
@@ -125,7 +125,7 @@ An Elder Heart, four Zealot Sigils, two Gehenite Ingots, an Eclipse Shard, a Run
 rites: elder_3
 
 @page bjarnulf | cat=bosses | icon=elder_heart | see=struct_bjornheim,elders
-title: Jarl Bjarnulf, Elder of Bjornheim ¦ Jarl Bjarnulf, Elder of Bjornheim
+title: Jarl Bjarnulf, Elder of Bjornheim ¦ Jarl Bjarnulf, Ancião de Bjornheim
 summary: A lair boss in the great mead hall of Bjornheim. Blood Level 18. ¦ Um chefe de covil no grande salão de hidromel de Bjornheim. Nível de Sangue 18.
 boss: 9
 img: shot_boss_bjarnulf | Jarl Bjarnulf in the mead hall. ¦ Jarl Bjarnulf no salão de hidromel.
@@ -143,9 +143,9 @@ Three rulers wait at the Sovereign Dais of the Threshold. Beat all three to ente
 # Summoning ¦ Invocação
 Hold an Eye of Ender and use it on a Pact Altar in the Threshold, with the mineral of the clan in your offhand: Bloodstone for Lysenne, Moonsteel for Skoll and Sunstone for Morrow. Clear three blocks above the altar. Only one Sovereign may be awake at a time. ¦ Segure um Olho de Ender e use-o em um Altar do Pacto no Limiar, com o mineral do clã na mão secundária: Pedra de Sangue para Lysenne, Aço-lunar para Skoll e Pedra-solar para Morrow. Deixe três blocos livres acima do altar. Só um Soberano pode estar desperto por vez.
 T| Sovereign ¦ Soberano | Health ¦ Vida | Slam effect ¦ Efeito do golpe | Trophy ¦ Troféu
-R| Lysenne, Red Abbess | 820 | Drains 10 energy and heals her 6 ¦ Drena 10 de energia e cura 6 a ela | Vesper Heart ¦ Coração de Vesper
-R| Skoll, Winter King | 940 | Slows you and throws you up ¦ Retarda e lança você para cima | Fang Crown ¦ Coroa de Presas
-R| Morrow, the Last Dawn | 1060 | Sets you on fire for four seconds ¦ Deixa você em chamas por quatro segundos | Dawn Sigil ¦ Sigilo da Aurora
+R| Lysenne, Red Abbess ¦ Lysenne, Abadessa Vermelha | 820 | Drains 10 energy and heals her 6 ¦ Drena 10 de energia e cura 6 a ela | Vesper Heart ¦ Coração de Vesper
+R| Skoll, Winter King ¦ Skoll, Rei do Inverno | 940 | Slows you and throws you up ¦ Retarda e lança você para cima | Fang Crown ¦ Coroa de Presas
+R| Morrow, the Last Dawn ¦ Morrow, a Última Aurora | 1060 | Sets you on fire for four seconds ¦ Deixa você em chamas por quatro segundos | Dawn Sigil ¦ Sigilo da Aurora
 # The fight ¦ A luta
 - Every few seconds the Sovereign draws a ring on the ground (radius 6, then 8 below a quarter of its health). A second and a half later it slams everyone inside the ring who it can see. Step out. ¦ A cada poucos segundos o Soberano desenha um anel no chão (raio 6 e depois 8 abaixo de um quarto da sua vida). Um segundo e meio depois ele golpeia todos dentro do anel que consegue ver. Saia dele.
 - The slam does 6 damage times 2.2 (9 times 2.2 below a quarter), as magic, and never more than 40 percent of your health. ¦ O golpe causa 6 de dano vezes 2,2 (9 vezes 2,2 abaixo de um quarto), mágico, e nunca mais que 40 por cento da sua vida.
@@ -161,9 +161,9 @@ The kings are the Sovereigns of Gehena: the same ring-and-slam fight, but much s
 # Summoning ¦ Invocação
 Use an Eye of Ender on a Pact Altar in Gehena, with the local gem in your offhand: the gem of the house that rules the biome you stand in. ¦ Use um Olho de Ender em um Altar do Pacto em Gehena, com a gema local na mão secundária: a gema da casa que governa o bioma onde você está.
 T| King ¦ Rei | Health ¦ Vida | Gem ¦ Gema | Slam effect ¦ Efeito do golpe | Relic ¦ Relíquia
-R| Ilyra the First | 2800 | Royal Garnet ¦ Granada Real | Drains 10 energy; regenerates ¦ Drena 10 de energia; regenera | Thorn Diadem ¦ Diadema de Espinhos
-R| Vael of the Hollow | 3000 | Veil Silver ¦ Prata do Véu | Slows and throws you; gains resistance ¦ Retarda e lança você; ganha resistência | Hollow Eye ¦ Olho Oco
-R| Sareth the Unburnt | 3200 | Cinder Opal ¦ Opala de Cinzas | Sets you on fire; gains strength ¦ Deixa você em chamas; ganha força | Ashen Halo ¦ Auréola de Cinzas
+R| Ilyra the First ¦ Ilyra, a Primeira | 2800 | Royal Garnet ¦ Granada Real | Drains 10 energy; regenerates ¦ Drena 10 de energia; regenera | Thorn Diadem ¦ Diadema de Espinhos
+R| Vael of the Hollow ¦ Vael do Oco | 3000 | Veil Silver ¦ Prata do Véu | Slows and throws you; gains resistance ¦ Retarda e lança você; ganha resistência | Hollow Eye ¦ Olho Oco
+R| Sareth the Unburnt ¦ Sareth, a Incombusta | 3200 | Cinder Opal ¦ Opala de Cinzas | Sets you on fire; gains strength ¦ Deixa você em chamas; ganha força | Ashen Halo ¦ Auréola de Cinzas
 - The slam deals 6 damage times 2.6 (9 below a quarter) and the pause is a little shorter than in the Threshold. ¦ O golpe causa 6 de dano vezes 2,6 (9 abaixo de um quarto) e a pausa é um pouco menor que no Limiar.
 - Below 55 percent health the king calls two guards of its house to its side. ¦ Abaixo de 55 por cento de vida o rei chama dois guardas de sua casa para o lado dele.
 # Rewards ¦ Recompensas
@@ -172,7 +172,7 @@ recipe: eternal_crown
 check: kings
 
 @page vharn | cat=bosses | icon=cinder_heart | see=stage_4,crimson_gate,nether_end
-title: Vharn, the Cinder Tyrant ¦ Vharn, the Cinder Tyrant
+title: Vharn, the Cinder Tyrant ¦ Vharn, o Tirano das Cinzas
 summary: Rite of Cinders in the Nether. Blood Level 40. ¦ Rito das Cinzas no Nether. Nível de Sangue 40.
 boss: 7
 img: shot_boss_vharn | Vharn and his geysers. ¦ Vharn e seus gêiseres.
@@ -185,7 +185,7 @@ rites: cinders
 check: vharn
 
 @page nyx | cat=bosses | icon=void_eye | see=stage_4,crimson_gate,nether_end
-title: Nyx, Shepherd of the Void ¦ Nyx, Shepherd of the Void
+title: Nyx, Shepherd of the Void ¦ Nyx, Pastora do Vazio
 summary: Rite of the Void in the End. Blood Level 50. ¦ Rito do Vazio no End. Nível de Sangue 50.
 boss: 8
 img: shot_boss_nyx | Nyx opening a Void Rift. ¦ Nyx abrindo uma Fenda do Vazio.

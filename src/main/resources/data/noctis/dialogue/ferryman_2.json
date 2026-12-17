@@ -1,0 +1,144 @@
+{
+ "id": "ferryman_2",
+ "nodes": {
+  "looked": {
+   "line": "noctis.dlg.ferryman_2.looked",
+   "options": [
+    {
+     "do": [
+      "quest.start:amends"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ferryman_2.looked.o1",
+     "weight": "major"
+    },
+    {
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.looked.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "murder": {
+   "line": "noctis.dlg.ferryman_2.murder",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.murder.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "looked",
+     "text": "noctis.dlg.ferryman_2.murder.o2"
+    }
+   ]
+  },
+  "row": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_2.row"
+  },
+  "spared": {
+   "line": "noctis.dlg.ferryman_2.spared",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.spared.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "ripple:5d:nemesis_returns"
+     ],
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.spared.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.ferryman_2.start",
+   "options": [
+    {
+     "go": "murder",
+     "if": [
+      "flag:murdered_witness"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_2.start.o1",
+     "why": "noctis.dlg.ferryman_2.start.o1.why"
+    },
+    {
+     "go": "spared",
+     "if": [
+      "flag:spared_nemesis"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_2.start.o2",
+     "why": "noctis.dlg.ferryman_2.start.o2.why"
+    },
+    {
+     "go": "truth",
+     "if": [
+      "flag:told_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_2.start.o3",
+     "why": "noctis.dlg.ferryman_2.start.o3.why"
+    },
+    {
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.start.o4"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.ferryman_2.truth",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "give:noctis:ectoplasm*2"
+     ],
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.truth.o1"
+    },
+    {
+     "go": "who",
+     "text": "noctis.dlg.ferryman_2.truth.o2"
+    }
+   ]
+  },
+  "who": {
+   "line": "noctis.dlg.ferryman_2.who",
+   "options": [
+    {
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.who.o1"
+    },
+    {
+     "do": [
+      "conscience:-2"
+     ],
+     "go": "row",
+     "text": "noctis.dlg.ferryman_2.who.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "char:ferryman",
+  "arc:2",
+  "needs:flag:seen_ferryman_1",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

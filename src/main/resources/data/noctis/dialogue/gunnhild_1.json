@@ -1,0 +1,80 @@
+{
+ "id": "gunnhild_1",
+ "nodes": {
+  "foe": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_1.foe"
+  },
+  "improve": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_1.improve"
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_1.leave"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_1.lie"
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_1.refuse"
+  },
+  "start": {
+   "line": "noctis.dlg.gunnhild_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:gunnhild_has_truth"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.gunnhild_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:gunnhild_has_lie"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.gunnhild_1.start.o2"
+    },
+    {
+     "go": "foe",
+     "if": [
+      "nemesis:exists"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_1.start.o3",
+     "why": "noctis.dlg.gunnhild_1.start.o3.why"
+    },
+    {
+     "go": "refuse",
+     "text": "noctis.dlg.gunnhild_1.start.o4"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.gunnhild_1.truth",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+3"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.gunnhild_1.truth.o1"
+    },
+    {
+     "go": "improve",
+     "text": "noctis.dlg.gunnhild_1.truth.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "gunnhild",
+ "tags": [
+  "char:gunnhild",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:1"
+ ]
+}

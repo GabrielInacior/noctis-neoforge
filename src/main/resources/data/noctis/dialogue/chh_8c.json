@@ -1,0 +1,109 @@
+{
+ "id": "chh_8c",
+ "nodes": {
+  "marsh": {
+   "end": true,
+   "line": "noctis.dlg.chh_8c.marsh",
+   "speaker": "narrator"
+  },
+  "sign": {
+   "line": "noctis.dlg.chh_8c.sign",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "conscience:-1",
+      "quest.start:escort"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_8c.sign.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "spared": {
+   "line": "noctis.dlg.chh_8c.spared",
+   "options": [
+    {
+     "go": "take",
+     "text": "noctis.dlg.chh_8c.spared.o1"
+    },
+    {
+     "go": "sign",
+     "text": "noctis.dlg.chh_8c.spared.o2"
+    }
+   ]
+  },
+  "spent": {
+   "line": "noctis.dlg.chh_8c.spent",
+   "options": [
+    {
+     "go": "take",
+     "text": "noctis.dlg.chh_8c.spent.o1"
+    },
+    {
+     "go": "sign",
+     "text": "noctis.dlg.chh_8c.spent.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chh_8c.start",
+   "options": [
+    {
+     "go": "take",
+     "text": "noctis.dlg.chh_8c.start.o1"
+    },
+    {
+     "go": "spent",
+     "text": "noctis.dlg.chh_8c.start.o2"
+    },
+    {
+     "go": "spared",
+     "if": [
+      "flag:spared_nemesis"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_8c.start.o3",
+     "why": "noctis.dlg.chh_8c.start.o3.why"
+    }
+   ]
+  },
+  "take": {
+   "line": "noctis.dlg.chh_8c.take",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "esteem:dawn:+8",
+      "conscience:+1",
+      "give:noctis:silver_seal_ring*1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_8c.take.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "esteem:dawn:-4",
+      "conscience:-1"
+     ],
+     "go": "marsh",
+     "text": "noctis.dlg.chh_8c.take.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "helena",
+ "tags": [
+  "char:helena",
+  "faction:dawn",
+  "arc:8c",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_7",
+  "needs:flag:hunt_ending_results"
+ ]
+}

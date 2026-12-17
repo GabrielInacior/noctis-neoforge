@@ -3,14 +3,14 @@ title: Factions and Society ¦ Facções e sociedade
 summary: Nine factions in three blocs, with people who work, trade, remember and hold grudges. ¦ Nove facções em três blocos, com gente que trabalha, negocia, lembra e guarda rancor.
 Noctis fills the world with people. Nine factions live in settlements you can visit: they sell goods, give contracts, post guards and react to what you do. ¦ Noctis enche o mundo de gente. Nove facções vivem em assentamentos que você pode visitar: vendem produtos, dão contratos, posicionam guardas e reagem ao que você faz.
 T| Bloc ¦ Bloco | Faction ¦ Facção | Body ¦ Corpo | Patron bloodline ¦ Linhagem patrona
-R| Night Courts ¦ Cortes da Noite | [[faction_vesper|House Vesper]] ¦ [[faction_vesper|Casa Vesper]] | Vampire ¦ Vampiro | Casa Vesper
-R| Night Courts ¦ Cortes da Noite | [[faction_thorns|Court of Thorns]] ¦ [[faction_thorns|Corte dos Espinhos]] | Vampire ¦ Vampiro | Sabá Lilin
-R| Night Courts ¦ Cortes da Noite | [[faction_pale|Pale Dynasty]] ¦ [[faction_pale|Dinastia Pálida]] | Vampire ¦ Vampiro | Ninhada Strigoi
-R| Night Courts ¦ Cortes da Noite | [[faction_cinder|Cinder Pact]] ¦ [[faction_cinder|Pacto de Cinzas]] | Vampire ¦ Vampiro | Hoste Draugr
+R| Night Courts ¦ Cortes da Noite | [[faction_vesper|House Vesper]] ¦ [[faction_vesper|Casa Vesper]] | Vampire ¦ Vampiro | House Vesper ¦ Casa Vesper
+R| Night Courts ¦ Cortes da Noite | [[faction_thorns|Court of Thorns]] ¦ [[faction_thorns|Corte dos Espinhos]] | Vampire ¦ Vampiro | Lilin Coven ¦ Sabá Lilin
+R| Night Courts ¦ Cortes da Noite | [[faction_pale|Pale Dynasty]] ¦ [[faction_pale|Dinastia Pálida]] | Vampire ¦ Vampiro | Strigoi Brood ¦ Ninhada Strigoi
+R| Night Courts ¦ Cortes da Noite | [[faction_cinder|Cinder Pact]] ¦ [[faction_cinder|Pacto de Cinzas]] | Vampire ¦ Vampiro | Draugr Host ¦ Hoste Draugr
 R| Moon Packs ¦ Matilhas da Lua | [[faction_frostfang|Frostfang]] ¦ [[faction_frostfang|Frostfang]] | Werewolf ¦ Lobisomem | Frostfang
-R| Moon Packs ¦ Matilhas da Lua | [[faction_ashen|Ashen Pack]] ¦ [[faction_ashen|Matilha Cinzenta]] | Werewolf ¦ Lobisomem | Devastadores Bloodmaw
-R| Moon Packs ¦ Matilhas da Lua | [[faction_bjorn|Bjornheim Hold]] ¦ [[faction_bjorn|Forte de Bjornheim]] | Werewolf ¦ Lobisomem | Fortaleza de Bjornheim
-R| Hunter Federation ¦ Federação de Caçadores | [[faction_dawn|Dawn Order]] ¦ [[faction_dawn|Ordem da Aurora]] | Hunter ¦ Caçador | Ordem da Aurora
+R| Moon Packs ¦ Matilhas da Lua | [[faction_ashen|Ashen Pack]] ¦ [[faction_ashen|Matilha Cinzenta]] | Werewolf ¦ Lobisomem | Bloodmaw Ravagers ¦ Devastadores Bloodmaw
+R| Moon Packs ¦ Matilhas da Lua | [[faction_bjorn|Bjornheim Hold]] ¦ [[faction_bjorn|Forte de Bjornheim]] | Werewolf ¦ Lobisomem | Bjornheim Hold ¦ Fortaleza de Bjornheim
+R| Hunter Federation ¦ Federação de Caçadores | [[faction_dawn|Dawn Order]] ¦ [[faction_dawn|Ordem da Aurora]] | Hunter ¦ Caçador | Dawn Order ¦ Ordem da Aurora
 R| Hunter Federation ¦ Federação de Caçadores | [[faction_penitent|Penitent Order]] ¦ [[faction_penitent|Ordem Penitente]] | Hunter ¦ Caçador | Arcanum
 # Where to start ¦ Por onde começar
 - Your [[standing|standing]] with each faction decides whether it trades with you. ¦ Sua [[standing|reputação]] com cada facção decide se ela negocia com você.
@@ -145,7 +145,7 @@ title: The Grudge Ladder ¦ A escada de rancor
 summary: Seven rungs from prices to bounty hunters: how a faction escalates against you. ¦ Sete degraus, de preços a caçadores de recompensas: como uma facção escala contra você.
 Every faction keeps a **grudge** from 0 to 100 about you, apart from your standing. The grudge is built by [[crimes|crimes]] and climbs seven rungs: ¦ Toda facção guarda um **rancor** de 0 a 100 sobre você, à parte da sua reputação. O rancor é construído por [[crimes|crimes]] e sobe sete degraus:
 T| Rung ¦ Degrau | Grudge ¦ Rancor | What the faction does ¦ O que a facção faz
-R| 0 | below 10 | Nothing ¦ Nada
+R| 0 | below 10 ¦ abaixo de 10 | Nothing ¦ Nada
 R| 1 | 10 | Prices rise 25 percent; nobles stop giving contracts ¦ Os preços sobem 25 por cento; nobres param de dar contratos
 R| 2 | 25 | Guards challenge you in their own voice; prices rise 40 percent ¦ Guardas desafiam você à sua maneira; os preços sobem 40 por cento
 R| 3 | 40 | Merchants refuse you; guards in or near the settlement strike on sight; a letter arrives ¦ Mercadores recusam você; guardas dentro ou perto do assentamento atacam ao avistá-lo; chega uma carta
@@ -206,10 +206,10 @@ summary: The four terms an emissary offers, what each costs and what it does. ¦
 While your grudge with a faction is between rung 3 and rung 5, an **Emissary** of that faction waits at the edge of its nearest settlement for a day. Guards do not strike you within sixteen blocks of them. Right-click the emissary to hear the terms; each line is a button. ¦ Enquanto seu rancor com uma facção está entre o degrau 3 e o 5, um **Emissário** dessa facção espera um dia na borda do assentamento mais próximo. Guardas não atacam você a menos de dezesseis blocos dele. Clique com o botão direito no emissário para ouvir os termos; cada linha é um botão.
 # The four terms ¦ Os quatro termos
 T| Term ¦ Termo | Cost ¦ Custo | Effect ¦ Efeito
-R| Tribute ¦ Tributo | 4 plus a quarter of the grudge in the pact's goods (blood vials, cooked beef or iron ingots); a quarter more for each purchase in a day ¦ 4 mais um quarto do rancor em bens do pacto (frascos de sangue, carne cozida ou barras de ferro); um quarto a mais por compra no dia | Grudge -20, esteem +5
-R| Atonement ¦ Expiação | Depends on your worst deed ¦ Depende do seu pior ato | Clears that cause, grudge -12 to -30, esteem +8
-R| Truce ¦ Trégua | One and a half times the tribute, plus one gem of the faction ¦ Uma vez e meia o tributo, mais uma gema da facção | Three days of peace, grudge -15
-R| Champion duel ¦ Duelo de campeões | A wager of 8 emeralds ¦ Uma aposta de 8 esmeraldas | Win: grudge -45, wager doubled
+R| Tribute ¦ Tributo | 4 plus a quarter of the grudge in the pact's goods (blood vials, cooked beef or iron ingots); a quarter more for each purchase in a day ¦ 4 mais um quarto do rancor em bens do pacto (frascos de sangue, carne cozida ou barras de ferro); um quarto a mais por compra no dia | Grudge -20, esteem +5 ¦ Rancor -20, estima +5
+R| Atonement ¦ Expiação | Depends on your worst deed ¦ Depende do seu pior ato | Clears that cause, grudge -12 to -30, esteem +8 ¦ Apaga essa causa, rancor -12 a -30, estima +8
+R| Truce ¦ Trégua | One and a half times the tribute, plus one gem of the faction ¦ Uma vez e meia o tributo, mais uma gema da facção | Three days of peace, grudge -15 ¦ Três dias de paz, rancor -15
+R| Champion duel ¦ Duelo de campeões | A wager of 8 emeralds ¦ Uma aposta de 8 esmeraldas | Win: grudge -45, wager doubled ¦ Vitória: rancor -45, aposta em dobro
 # Atonement ¦ Expiação
 The faction picks the worst cause in your record. Theft and burned stores ask for **restitution**: bring the goods and speak to the emissary again. Killings ask for **blood**: a named champion of a rival faction waits glowing about eighty blocks away, and killing them settles the debt. Feeding in public or showing the beast asks for a **cleansing**: kill a number of monsters near the settlement. You have two days. ¦ A facção escolhe a pior causa do seu registro. Roubo e depósitos queimados pedem **restituição**: traga os bens e fale com o emissário de novo. Mortes pedem **sangue**: um campeão nomeado de uma facção rival espera brilhando a uns oitenta blocos, e matá-lo salda a dívida. Alimentar-se em público ou mostrar a fera pede uma **purificação**: mate uma quantidade de monstros perto do assentamento. Você tem dois dias.
 # The truce ¦ A trégua
@@ -264,9 +264,9 @@ They hunt at nightfall with many fast units and the most flankers; the full moon
 # Hunter Federation ¦ Federação de Caçadores
 They march at first light as a crusade: shield-bearers and crossbow wardens, arcanists, pyre-bearers who set bounded fires, siege rams against walls and **field priests** who heal. A captain sounds a horn and bell. The Order lays nets and hidden snares on the approach, and its Inquisitor carries silver. Martyrs make the cause stronger: heavy losses raise the grudge. ¦ Marcham ao amanhecer como cruzada: portadores de escudo e guardas de besta, arcanistas, portadores de pira que acendem fogos limitados, aríetes contra muralhas e **sacerdotes de campo** que curam. Um capitão toca trompa e sino. A Ordem espalha redes e armadilhas escondidas na aproximação, e seu Inquisidor porta prata. Mártires fortalecem a causa: perdas pesadas elevam o rancor.
 T| Pact ¦ Pacto | Hour ¦ Hora | Size ¦ Tamanho | Special ¦ Especial
-R| Vampires ¦ Vampiros | Dusk ¦ Anoitecer | Few, strong ¦ Poucos, fortes | Wayfarer infiltrator, blood mist
-R| Werewolves ¦ Lobisomens | Nightfall ¦ Cair da noite | Many, fast ¦ Muitos, rápidos | Howl rally, moon phase
-R| Hunters ¦ Caçadores | First light ¦ Primeira luz | Steady line ¦ Linha constante | Nets, snares, priests
+R| Vampires ¦ Vampiros | Dusk ¦ Anoitecer | Few, strong ¦ Poucos, fortes | Wayfarer infiltrator, blood mist ¦ Infiltrado viajante, névoa de sangue
+R| Werewolves ¦ Lobisomens | Nightfall ¦ Cair da noite | Many, fast ¦ Muitos, rápidos | Howl rally, moon phase ¦ Chamado por uivo, fase da lua
+R| Hunters ¦ Caçadores | First light ¦ Primeira luz | Steady line ¦ Linha constante | Nets, snares, priests ¦ Redes, laços, sacerdotes
 
 @page faction_relations | cat=factions | icon=hollow_eye | see=factions_overview
 title: How Factions Treat Each Other ¦ Como as facções tratam umas às outras
@@ -286,7 +286,7 @@ title: House Vesper ¦ Casa Vesper
 summary: The old court of the Overworld, wealthy, patient and cruel. ¦ A velha corte do Mundo Superior, rica, paciente e cruel.
 K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
 K| Pact ¦ Pacto | Vampire ¦ Vampiro
-K| Patron ¦ Patrona | Casa Vesper
+K| Patron ¦ Patrona | House Vesper ¦ Casa Vesper
 K| Mineral ¦ Mineral | Bloodstone ¦ Pedra de Sangue
 K| Places ¦ Lugares | [[struct_vesper|Town, Castle, City, Manor, Cathedral, Belfry, Caravan, Shrine]] ¦ [[struct_vesper|Vila, Castelo, Cidade, Solar, Catedral, Campanário, Caravana, Santuário]]
 K| Elder ¦ Ancião | [[maren|Maren of Vesper]] ¦ [[maren|Maren de Vesper]]
@@ -310,7 +310,7 @@ title: The Dawn Order ¦ A Ordem da Aurora
 summary: Disciplined hunters who drill by day and pray at dusk. ¦ Caçadores disciplinados que treinam de dia e rezam ao anoitecer.
 K| Bloc ¦ Bloco | Hunter Federation ¦ Federação de Caçadores
 K| Pact ¦ Pacto | Hunter ¦ Caçador
-K| Patron ¦ Patrona | Ordem da Aurora
+K| Patron ¦ Patrona | Dawn Order ¦ Ordem da Aurora
 K| Mineral ¦ Mineral | Sunstone ¦ Pedra-solar
 K| Places ¦ Lugares | [[struct_dawn|Bastion, Hunter Village, Chapel, Hospice, Last Stand, Ember Bastion, Watchtower, Pyre, Hideout, Observatory]] ¦ [[struct_dawn|Bastião, Aldeia dos Caçadores, Capela, Hospício, Última Resistência, Bastião de Brasas, Torre de Vigia, Pira, Esconderijo, Observatório]]
 K| Elder ¦ Ancião | [[aldric|Aldric of the Dawn Order]] ¦ [[aldric|Aldric da Ordem da Aurora]]
@@ -322,7 +322,7 @@ title: The Court of Thorns ¦ A Corte dos Espinhos
 summary: A vampire court of Gehena, ruled by Ilyra the First. ¦ Uma corte vampírica de Gehena, governada por Ilyra, a Primeira.
 K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
 K| Pact ¦ Pacto | Vampire ¦ Vampiro
-K| Patron ¦ Patrona | Sabá Lilin
+K| Patron ¦ Patrona | Lilin Coven ¦ Sabá Lilin
 K| Gem ¦ Gema | Royal Garnet ¦ Granada Real
 K| Places ¦ Lugares | [[struct_gehena|Thorn Court, Thorn Capital]] ¦ [[struct_gehena|Corte dos Espinhos, Capital dos Espinhos]]
 K| King ¦ Rei | [[kings|Ilyra the First]] ¦ [[kings|Ilyra the First]]
@@ -333,7 +333,7 @@ title: The Pale Dynasty ¦ A Dinastia Pálida
 summary: An old vampire dynasty of ivory and silver, ruled by Vael of the Hollow. ¦ Uma velha dinastia vampírica de marfim e prata, governada por Vael do Oco.
 K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
 K| Pact ¦ Pacto | Vampire ¦ Vampiro
-K| Patron ¦ Patrona | Ninhada Strigoi
+K| Patron ¦ Patrona | Strigoi Brood ¦ Ninhada Strigoi
 K| Gem ¦ Gema | Veil Silver ¦ Prata do Véu
 K| Places ¦ Lugares | [[struct_gehena|Ivory Keep, Pale Necropolis]] ¦ [[struct_gehena|Fortaleza de Marfim, Necrópole Pálida]]
 K| King ¦ Rei | [[kings|Vael of the Hollow]] ¦ [[kings|Vael of the Hollow]]
@@ -344,7 +344,7 @@ title: The Cinder Pact ¦ O Pacto de Cinzas
 summary: Forge-lords of the ember country, ruled by Sareth the Unburnt. ¦ Senhores das forjas da terra de brasas, governados por Sareth, a Incombusta.
 K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
 K| Pact ¦ Pacto | Vampire ¦ Vampiro
-K| Patron ¦ Patrona | Hoste Draugr
+K| Patron ¦ Patrona | Draugr Host ¦ Hoste Draugr
 K| Gem ¦ Gema | Cinder Opal ¦ Opala de Cinzas
 K| Places ¦ Lugares | [[struct_gehena|Cinder Palace, Forge City]] ¦ [[struct_gehena|Palácio de Cinzas, Cidade-Forja]]
 K| King ¦ Rei | [[kings|Sareth the Unburnt]] ¦ [[kings|Sareth the Unburnt]]
@@ -355,7 +355,7 @@ title: The Ashen Pack ¦ A Matilha Cinzenta
 summary: The werewolves of the Glacier of Sorrow and the Charnel Fields. ¦ Os lobisomens da Geleira do Pesar e dos Campos fúnebres.
 K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
 K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
-K| Patron ¦ Patrona | Devastadores Bloodmaw
+K| Patron ¦ Patrona | Bloodmaw Ravagers ¦ Devastadores Bloodmaw
 K| Gem ¦ Gema | Veil Silver, Iolite ¦ Prata do Véu, Iolita
 K| Places ¦ Lugares | [[struct_gehena|Ashen Warren, Ashen Warcamp]] ¦ [[struct_gehena|Toca Cinzenta, Acampamento de Guerra Cinzento]]
 Rules the Glacier of Sorrow, the Frozen Catacombs and the Charnel Fields, the hardest ground of the game. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas congeladas e os Campos fúnebres, o chão mais difícil do jogo. Não tem rei.
@@ -375,8 +375,42 @@ title: Bjornheim Hold ¦ Forte de Bjornheim
 summary: A werewolf hold with its own titles, ranks and wares. ¦ Um forte de lobisomens com títulos, postos e mercadorias próprios.
 K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
 K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
-K| Patron ¦ Patrona | Fortaleza de Bjornheim
+K| Patron ¦ Patrona | Bjornheim Hold ¦ Fortaleza de Bjornheim
 K| Mineral ¦ Mineral | Moonsteel ¦ Aço-lunar
 K| Places ¦ Lugares | [[struct_bjornheim|Steading, Longship, Mead Hall]] ¦ [[struct_bjornheim|Herdade, Drakkar, Salão de Hidromel]]
 K| Lair boss ¦ Chefe do covil | [[bjarnulf|Jarl Bjarnulf]] ¦ [[bjarnulf|Jarl Bjarnulf]]
 Its folk have their own titles (Trader, Axewright, Mead-brewer, Skald, Jarl) and ranks (Thrall, Karl, Housecarl, Jarl, High Jarl). Allied with Frostfang (+30). ¦ Seu povo tem títulos próprios (Mercador, Axewright, Mead-brewer, Skald, Jarl) e postos próprios (Thrall, Karl, Housecarl, Jarl, High Jarl). Aliado de Frostfang (+30).
+
+@page nemesis_overview | cat=factions | icon=nemesis_signet | see=nemesis_beaten,raids_overview,grudge_ladder
+title: Nemeses and the Clans ¦ Nêmesis e os Clãs
+summary: Named enemies with a rank, traits and a memory of you, and the screen that shows them. ¦ Inimigos com nome, posto, traços e memória de você, e a tela que os mostra.
+Every faction keeps an **Order**: six ranks of named people, from a crowd at the bottom to one head at the top. They earn experience, rise, feud, duel each other and die whether you are there or not. Press `I` to open the **Clans** screen (the key can be changed in Controls). ¦ Toda facção mantém uma **Ordem**: seis postos de gente com nome, de uma multidão embaixo a um único chefe no topo. Eles ganham experiência, sobem, brigam, duelam entre si e morrem, com você por perto ou não. Aperte `I` para abrir a tela de **Clãs** (a tecla pode ser trocada em Controles).
+# How you meet one ¦ Como se encontra um
+- One comes looking for you. From Blood Level 5, with a pact, out in the world, a minor Nemesis of a rival pact will find you within a few minutes of play. After the first, at most one a day. ¦ Um deles vem atrás de você. A partir do Nível de Sangue 5, com um pacto, andando pelo mundo, um Nêmesis menor de um pacto rival encontra você em alguns minutos de jogo. Depois do primeiro, no máximo um por dia.
+- A faction fighter who kills you earns a name, if it did not have one, and remembers it. ¦ Um combatente de facção que mata você ganha um nome, se não tinha, e não esquece.
+- A [[raids_overview|raid]] is led by two of them. ¦ Um [[raids_overview|ataque]] é comandado por dois deles.
+# Why one comes back ¦ Por que um deles volta
+When it reaches you it speaks first, and the conversation says why it came: it killed you, you ran, you spared it, you took its rank, you killed one of its own, or you are simply on its ground. The same history is in its file under **Between you**. ¦ Ao chegar, ele fala primeiro, e a conversa diz por que veio: ele matou você, você fugiu, você o poupou, tirou o posto dele, matou um dos dele, ou você só está nas terras dele. A mesma história fica na ficha, em **Entre vocês**.
+# Reading the screen ¦ Lendo a tela
+T| What you did ¦ O que você fez | What you know ¦ O que você sabe
+R| Nothing ¦ Nada | A question mark in a seat ¦ Uma interrogação num lugar
+R| Met them ¦ Encontrou | Name, face, where they were last seen ¦ Nome, rosto, onde foi visto por último
+R| Fought them ¦ Lutou | Their traits, without the weaknesses ¦ Os traços, sem as fraquezas
+R| Saw a weakness work ¦ Viu uma fraqueza funcionar | That weakness ¦ Essa fraqueza
+R| Spared or questioned them ¦ Poupou ou interrogou | Everything ¦ Tudo
+!tip Nobody comes for you near your bed (two traits are the exception, and never before Blood Level 15), during a truce, or for three days after one has killed you. Under Blood Level 15 no single blow of a Nemesis takes more than about a third of your health. ¦ Ninguém vem atrás de você perto da sua cama (dois traços são exceção, e nunca antes do Nível de Sangue 15), durante uma trégua, ou por três dias depois de um deles ter matado você. Abaixo do Nível de Sangue 15 nenhum golpe isolado de um Nêmesis tira mais que cerca de um terço da sua vida.
+
+@page nemesis_beaten | cat=factions | icon=lead | see=nemesis_overview,peace_routes
+title: Weaknesses, and a beaten Nemesis ¦ Fraquezas, e um Nêmesis vencido
+summary: How a weakness is found, and the five things you can do with a Nemesis on its knees. ¦ Como se descobre uma fraqueza, e as cinco coisas que dá para fazer com um Nêmesis de joelhos.
+Every trait has a perk and a weakness. A weakness is written into the file the first time you make it work: burn an Iron-pelt, throw meat to a Glutton, carry a lantern up to a Veiled one, step out of a Trapper's ring, call a Proud one by name in chat. ¦ Todo traço tem uma vantagem e uma fraqueza. A fraqueza entra na ficha na primeira vez que você a faz funcionar: queime um Pelo de ferro, jogue carne para um Glutão, chegue com uma lanterna perto de um Velado, saia do anel de um Armadilheiro, chame um Orgulhoso pelo nome no chat.
+# On their knees ¦ De joelhos
+A Nemesis you bring to fifteen percent of its health kneels instead of dying, once. Use it to decide. You have a minute before it gets up and runs. ¦ Um Nêmesis que você leva a quinze por cento da vida se ajoelha em vez de morrer, uma vez. Interaja para decidir. Você tem um minuto antes de ele se levantar e fugir.
+T| Choice ¦ Escolha | What it costs you ¦ O que custa | What happens ¦ O que acontece
+R| Spare ¦ Poupar | Nothing now ¦ Nada agora | It lies low for two days and remembers. If its clan throws it out, it may come to you ¦ Some por dois dias e lembra. Se o clã o expulsar, pode procurar você
+R| Humiliate ¦ Humilhar | Its hatred ¦ O ódio dele | It loses a rank, gains a scar and comes for you ¦ Perde um posto, ganha uma cicatriz e vem atrás de você
+R| Capture ¦ Capturar | A lead ¦ Uma guia | A prisoner: question it, ransom it for silver, turn it or release it, from the Clans screen ¦ Um prisioneiro: interrogue, peça resgate em prata, converta ou solte, pela tela de Clãs
+R| Turn ¦ Converter | Blood Level 8 plus 3 per rank ¦ Nível de Sangue 8 mais 3 por posto | It informs, and fights beside you when called, once a day, until its clan finds out ¦ Manda notícias e luta ao seu lado quando chamado, uma vez por dia, até o clã descobrir
+R| Execute ¦ Executar | Its clan's grudge ¦ O rancor do clã | It is dead for good and leaves a trophy ¦ Morre de vez e deixa um troféu
+# Trophies ¦ Troféus
+A signet, a set of claws or a badge with the dead one's name on it. An emissary of another pact accepts it as [[peace_routes|tribute]] instead of goods. ¦ Um sinete, um par de garras ou uma insígnia com o nome de quem morreu. Um emissário de outro pacto aceita o troféu como [[peace_routes|tributo]] no lugar de bens.

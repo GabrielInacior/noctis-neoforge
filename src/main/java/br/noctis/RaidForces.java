@@ -410,11 +410,14 @@ final class RaidForces {
     var f = Denizens.FACTIONS[faction];
     if (named != null) {
       tag.putInt("noctisTrait", named.trait);
+      tag.putInt("noctisTraits", named.mask);
+      if (named.nemesis != null) tag.putString("noctisNemesis", named.nemesis.toString());
       tag.putInt("noctisRank", named.rank);
       m.setCustomName(T.col(f.color(), Component_literal(named.name)));
       m.setCustomNameVisible(true);
       boost(m, role == Role.CHAMPION ? 2.2 + named.rank * .3 : 1.8 + named.rank * .2, role == Role.CHAMPION ? 1.3 : 1.1);
       if (role == Role.COMMANDER && bloc == 2) m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Foundry.item("silver_brand")));
+      if (named.nemesis != null) NemesisBody.lead(l, m, named.nemesis);
     } else {
       m.setCustomName(T.col(f.color(), T.tr(s.name())));
       m.setCustomNameVisible(false);
@@ -765,7 +768,7 @@ final class RaidForces {
             Noctis.buff(o, MobEffects.SPEED, 200, 1);
             Noctis.buff(o, MobEffects.STRENGTH, 200, 0);
           }
-        if (near < 5 && r.units.size() < MAX_UNITS - 2 && r.wave > 0) {
+        if (near < 5 && r.units.size() < MAX_UNITS - 2 && r.wave > 0 && !NemesisQuirks.is(Nemesis.bodyOf(Nemesis.data(l.getServer()), m), 1, 9)) {
           for (int i = 0; i < 2; i++) {
             var pos = spot(l, m.blockPosition(), approach(r), 8, i + (int) now);
             var w = pos == null ? null : spawn(l, r.faction, Role.FLANKER, pos, r.id, r.wave, null);
@@ -791,7 +794,17 @@ final class RaidForces {
 
   /** A champion's trait: vampires drain, blink or mist; wolves rage, call or harden; the Order burns, smites or endures. */
   private static void champion(ServerLevel l, Raids.Raid r, Mob m, ServerPlayer p, List<Mob> live, long now, int bloc) {
-    int trait = m.getPersistentData().getIntOr("noctisTrait", 0);
+    int mask = traitMask(m);
+    for (int trait = 0; trait < 3; trait++) if ((mask & (1 << trait)) != 0) trait(l, r, m, p, live, now, bloc, trait);
+  }
+
+  /** The traits a champion plays: the mask of a Nemesis (bits 0 to 2 of its pact's pool), or the single trait of an invented one. */
+  static int traitMask(Mob m) {
+    var tag = m.getPersistentData();
+    return tag.contains("noctisTraits") ? tag.getIntOr("noctisTraits", 0) : 1 << Math.clamp(tag.getIntOr("noctisTrait", 0), 0, 2);
+  }
+
+  private static void trait(ServerLevel l, Raids.Raid r, Mob m, ServerPlayer p, List<Mob> live, long now, int bloc, int trait) {
     var t = m.getTarget();
     switch (bloc * 3 + trait) {
       case 1 -> { // shadow-stepper: behind the target every eight seconds
@@ -799,12 +812,16 @@ final class RaidForces {
           var back = t.position().subtract(t.getLookAngle().scale(2));
           l.sendParticles(ParticleTypes.PORTAL, m.getX(), m.getY() + 1, m.getZ(), 20, .3, .6, .3, .2);
           m.teleportTo(back.x, t.getY(), back.z);
+          Noctis.buff(m, MobEffects.SLOWNESS, 40, 3);
+          Noctis.buff(m, MobEffects.WEAKNESS, 40, 1);
           l.playSound(null, m.blockPosition(), Sounds.get("art.shadowstep"), SoundSource.HOSTILE, 1.2f, .8f);
         }
       }
       case 2 -> { // mist-born: wraps itself in blood mist every ten seconds
-        if (p != null && due(now, m, 200) && m.distanceToSqr(p) < 100) bloodMist(l, m.getX(), m.getY(), m.getZ(), p, 2);
-        if (m.tickCount % 40 == 0) m.heal(2f);
+        if (!NemesisQuirks.mistless(l, m)) {
+          if (p != null && due(now, m, 200) && m.distanceToSqr(p) < 100) bloodMist(l, m.getX(), m.getY(), m.getZ(), p, 2);
+          if (m.tickCount % 40 == 0) m.heal(2f);
+        }
       }
       case 3 -> { // berserker
         if (m.getHealth() < m.getMaxHealth() * .5f) {
@@ -822,6 +839,7 @@ final class RaidForces {
             var pos = spot(l, m.blockPosition(), approach(r), 6, i + stage);
             var w = pos == null ? null : spawn(l, r.faction, Role.FLANKER, pos, r.id, r.wave, null);
             if (w != null) {
+              NemesisBody.runner(m, w);
               r.units.add(w.getUUID());
               r.sent[Role.FLANKER.ordinal()]++;
             }
@@ -858,15 +876,15 @@ final class RaidForces {
   /** A champion's blow: the Blood Duellist drinks a quarter of what it deals. Called with the damage dealt by a raid unit. */
   static void onHit(Mob attacker, LivingEntity victim, float dealt) {
     if (!unit(attacker) || roleOf(attacker) != Role.CHAMPION) return;
-    int faction = attacker.getPersistentData().getIntOr("noctisRaidF", 0), trait = attacker.getPersistentData().getIntOr("noctisTrait", 0);
-    if (WorldBrain.bloc(faction) == 0 && trait == 0) attacker.heal(dealt * .25f);
+    int faction = attacker.getPersistentData().getIntOr("noctisRaidF", 0);
+    if (WorldBrain.bloc(faction) == 0 && (traitMask(attacker) & 1) != 0) attacker.heal(dealt * .25f);
   }
 
   /** The Inquisitor's silver: a shapeshifter takes 40 percent more from a silver-sworn champion. */
   static float incoming(Mob attacker, LivingEntity victim, float amount) {
     if (!unit(attacker) || roleOf(attacker) != Role.CHAMPION || !(victim instanceof ServerPlayer p)) return amount;
-    int faction = attacker.getPersistentData().getIntOr("noctisRaidF", 0), trait = attacker.getPersistentData().getIntOr("noctisTrait", 0);
-    return WorldBrain.bloc(faction) == 2 && trait == 1 && shape(p) ? amount * 1.4f : amount;
+    int faction = attacker.getPersistentData().getIntOr("noctisRaidF", 0);
+    return WorldBrain.bloc(faction) == 2 && (traitMask(attacker) & 2) != 0 && shape(p) ? amount * 1.4f : amount;
   }
 
   // ------------------------------------------------------------------ the Order's nets and snares

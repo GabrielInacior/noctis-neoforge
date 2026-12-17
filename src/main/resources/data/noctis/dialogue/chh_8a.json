@@ -1,0 +1,91 @@
+{
+ "id": "chh_8a",
+ "nodes": {
+  "again": {
+   "line": "noctis.dlg.chh_8a.again",
+   "options": [
+    {
+     "go": "lid",
+     "text": "noctis.dlg.chh_8a.again.o1"
+    }
+   ]
+  },
+  "carved": {
+   "end": true,
+   "line": "noctis.dlg.chh_8a.carved"
+  },
+  "lid": {
+   "line": "noctis.dlg.chh_8a.lid",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "flag:chh_edric_date",
+      "esteem:+5"
+     ],
+     "go": "carved",
+     "text": "noctis.dlg.chh_8a.lid.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "conscience:-1",
+      "esteem:+2"
+     ],
+     "go": "winter",
+     "text": "noctis.dlg.chh_8a.lid.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "room": {
+   "line": "noctis.dlg.chh_8a.room",
+   "options": [
+    {
+     "go": "lid",
+     "text": "noctis.dlg.chh_8a.room.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chh_8a.start",
+   "options": [
+    {
+     "go": "lid",
+     "text": "noctis.dlg.chh_8a.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "again",
+     "text": "noctis.dlg.chh_8a.start.o2"
+    },
+    {
+     "go": "room",
+     "if": [
+      "flag:chh_carved_date"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_8a.start.o3",
+     "why": "noctis.dlg.chh_8a.start.o3.why"
+    }
+   ]
+  },
+  "winter": {
+   "end": true,
+   "line": "noctis.dlg.chh_8a.winter"
+  }
+ },
+ "speaker": "edric",
+ "tags": [
+  "char:edric",
+  "faction:dawn",
+  "arc:8a",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_7",
+  "needs:flag:hunt_ending_creed"
+ ]
+}

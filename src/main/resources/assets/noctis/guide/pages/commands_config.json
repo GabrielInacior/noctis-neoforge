@@ -32,7 +32,7 @@
      "Takes the node with that number, if it is linked to your web and you have a point"
     ],
     [
-     "=`/noctis skill1` to `skill20`",
+     "`/noctis skill1` to `skill20`",
      "Takes the matching talent node of the Web core"
     ],
     [
@@ -48,7 +48,7 @@
      "Opens the quick wheel of equipped arts"
     ],
     [
-     "=`/noctis cast1` to `cast5`",
+     "`/noctis cast1` to `cast5`",
      "Casts the art in that slot"
     ],
     [
@@ -60,8 +60,8 @@
      "In the Threshold or in Gehena, returns you toward the Overworld"
     ],
     [
-     "=`/noctis hall [line]`",
-     "Enters the Hall of Oaths; with a number from 0 to 11 swears that bloodline"
+     "=`/noctis hall`",
+     "Enters the Hall of Oaths, to choose a bloodline or to speak with your own Elder"
     ],
     [
      "=`/noctis respec`",
@@ -92,17 +92,17 @@
    "rows": [
     [
      "=`structureSpacing`",
-     "=0.25 to 8, default 1",
+     "0.25 to 8, default 1",
      "Multiplies the distance between Noctis structures. 2 puts them twice as far apart, 0.5 packs them closer. Affects only chunks generated after the change."
     ],
     [
      "=`structureChance`",
-     "=0 to 1, default 1",
+     "0 to 1, default 1",
      "Chance that a chosen spot really generates. Lower it for emptier worlds without changing how far apart the structures that do appear are."
     ],
     [
      "=`worldBrain`",
-     "=true or false, default true",
+     "true or false, default true",
      "Keeps the record of faction settlements, territories, relations and what each player owes each faction. Off switches it completely."
     ]
    ]

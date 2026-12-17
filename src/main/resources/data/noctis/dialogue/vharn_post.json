@@ -1,0 +1,104 @@
+{
+ "id": "vharn_post",
+ "nodes": {
+  "clean": {
+   "end": true,
+   "line": "noctis.dlg.vharn_post.clean"
+  },
+  "dead": {
+   "line": "noctis.dlg.vharn_post.dead",
+   "options": [
+    {
+     "go": "heart",
+     "text": "noctis.dlg.vharn_post.dead.o1"
+    }
+   ]
+  },
+  "heart": {
+   "line": "noctis.dlg.vharn_post.heart",
+   "options": [
+    {
+     "do": [
+      "flag:vharn_heart_oath",
+      "conscience:+2",
+      "grudge:+5",
+      "give:noctis:ember_core*4"
+     ],
+     "go": "oath",
+     "text": "noctis.dlg.vharn_post.heart.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vharn_heart_refused",
+      "conscience:-2",
+      "rumour:vharn_cold_citadel"
+     ],
+     "go": "clean",
+     "text": "noctis.dlg.vharn_post.heart.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "list": {
+   "line": "noctis.dlg.vharn_post.list",
+   "options": [
+    {
+     "go": "heart",
+     "text": "noctis.dlg.vharn_post.list.o1"
+    }
+   ]
+  },
+  "oath": {
+   "end": true,
+   "line": "noctis.dlg.vharn_post.oath"
+  },
+  "start": {
+   "line": "noctis.dlg.vharn_post.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "dead",
+     "text": "noctis.dlg.vharn_post.start.o1"
+    },
+    {
+     "go": "list",
+     "text": "noctis.dlg.vharn_post.start.o2"
+    },
+    {
+     "go": "won",
+     "if": [
+      "flag:vharn_heard_grievance"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vharn_post.start.o3",
+     "why": "noctis.dlg.vharn_post.start.o3.why"
+    }
+   ]
+  },
+  "won": {
+   "line": "noctis.dlg.vharn_post.won",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "give:noctis:elder_heart*1"
+     ],
+     "go": "heart",
+     "text": "noctis.dlg.vharn_post.won.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "vharn",
+ "tags": [
+  "char:vharn",
+  "kind:boss",
+  "boss:vharn",
+  "phase:post",
+  "needs:flag:boss_vharn_slain",
+  "trigger:boss_post"
+ ]
+}

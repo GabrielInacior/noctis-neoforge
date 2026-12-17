@@ -1,0 +1,82 @@
+{
+ "id": "drunk_1",
+ "nodes": {
+  "bread": {
+   "end": true,
+   "line": "noctis.dlg.drunk_1.bread"
+  },
+  "enough": {
+   "line": "noctis.dlg.drunk_1.enough",
+   "options": [
+    {
+     "do": [
+      "flag:drunk_bought_round"
+     ],
+     "go": "bread",
+     "text": "noctis.dlg.drunk_1.enough.o1"
+    },
+    {
+     "go": "night",
+     "text": "noctis.dlg.drunk_1.enough.o2"
+    }
+   ]
+  },
+  "night": {
+   "end": true,
+   "line": "noctis.dlg.drunk_1.night"
+  },
+  "noticed": {
+   "line": "noctis.dlg.drunk_1.noticed",
+   "options": [
+    {
+     "do": [
+      "flag:drunk_bought_round"
+     ],
+     "go": "bread",
+     "text": "noctis.dlg.drunk_1.noticed.o1"
+    },
+    {
+     "go": "night",
+     "text": "noctis.dlg.drunk_1.noticed.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.drunk_1.start",
+   "options": [
+    {
+     "go": "enough",
+     "text": "noctis.dlg.drunk_1.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:bread*1",
+      "flag:drunk_bought_round",
+      "conscience:-1"
+     ],
+     "go": "bread",
+     "if": [
+      "item:minecraft:bread*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.drunk_1.start.o2",
+     "why": "noctis.dlg.drunk_1.start.o2.why"
+    },
+    {
+     "do": [
+      "rumour:masq_drunk_tales"
+     ],
+     "go": "noticed",
+     "text": "noctis.dlg.drunk_1.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "drunk",
+ "tags": [
+  "char:drunk",
+  "faction:dawn",
+  "arc:1",
+  "kind:masq"
+ ]
+}

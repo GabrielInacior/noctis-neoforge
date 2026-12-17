@@ -1,0 +1,110 @@
+{
+ "id": "cecily_2",
+ "nodes": {
+  "bellamy": {
+   "line": "noctis.dlg.cecily_2.bellamy",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "offends",
+     "text": "noctis.dlg.cecily_2.bellamy.o1"
+    },
+    {
+     "do": [
+      "quest.start:supply",
+      "conscience:+2"
+     ],
+     "go": "given",
+     "text": "noctis.dlg.cecily_2.bellamy.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "given": {
+   "end": true,
+   "line": "noctis.dlg.cecily_2.given"
+  },
+  "grammar": {
+   "line": "noctis.dlg.cecily_2.grammar",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:cecily_sample"
+     ],
+     "go": "given",
+     "text": "noctis.dlg.cecily_2.grammar.o1"
+    },
+    {
+     "go": "refuse",
+     "text": "noctis.dlg.cecily_2.grammar.o2"
+    }
+   ]
+  },
+  "offends": {
+   "end": true,
+   "line": "noctis.dlg.cecily_2.offends"
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.cecily_2.refuse"
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_2.start",
+   "options": [
+    {
+     "do": [
+      "take:noctis:blood_vial*3",
+      "flag:cecily_sample",
+      "quest.start:supply",
+      "esteem:+5"
+     ],
+     "go": "given",
+     "if": [
+      "item:noctis:blood_vial*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_2.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.cecily_2.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:cecily_knows_bellamy",
+      "rumour:bellamy_cellar"
+     ],
+     "go": "bellamy",
+     "if": [
+      "flag:bellamy_infirmary_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_2.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.cecily_2.start.o2.why"
+    },
+    {
+     "go": "grammar",
+     "text": "noctis.dlg.cecily_2.start.o3"
+    },
+    {
+     "do": [
+      "esteem:-4",
+      "conscience:-1"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.cecily_2.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_cecily_1"
+ ]
+}

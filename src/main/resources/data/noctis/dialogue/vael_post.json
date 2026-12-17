@@ -1,0 +1,110 @@
+{
+ "id": "vael_post",
+ "nodes": {
+  "curse": {
+   "line": "noctis.dlg.vael_post.curse",
+   "options": [
+    {
+     "confirm": "noctis.dlg.vael_post.curse.o1.confirm",
+     "do": [
+      "flag:vael_curse_taken",
+      "conscience:-3",
+      "esteem:pale:+6",
+      "give:noctis:rune_umbra*2"
+     ],
+     "go": "taken",
+     "text": "noctis.dlg.vael_post.curse.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "last",
+     "text": "noctis.dlg.vael_post.curse.o2"
+    }
+   ]
+  },
+  "last": {
+   "line": "noctis.dlg.vael_post.last",
+   "options": [
+    {
+     "do": [
+      "flag:vael_message_taken",
+      "conscience:-1",
+      "rumour:vael_cold_bed",
+      "give:noctis:veil_silver*2"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.vael_post.last.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vael_message_refused",
+      "conscience:+1",
+      "esteem:pale:-4"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.vael_post.last.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "loud": {
+   "line": "noctis.dlg.vael_post.loud",
+   "options": [
+    {
+     "go": "last",
+     "text": "noctis.dlg.vael_post.loud.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.vael_post.no"
+  },
+  "start": {
+   "line": "noctis.dlg.vael_post.start",
+   "options": [
+    {
+     "go": "last",
+     "text": "noctis.dlg.vael_post.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "loud",
+     "text": "noctis.dlg.vael_post.start.o2"
+    },
+    {
+     "go": "curse",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vael_post.start.o3",
+     "why": "noctis.dlg.vael_post.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "taken": {
+   "end": true,
+   "line": "noctis.dlg.vael_post.taken"
+  },
+  "yes": {
+   "end": true,
+   "line": "noctis.dlg.vael_post.yes"
+  }
+ },
+ "speaker": "vael",
+ "tags": [
+  "char:vael",
+  "faction:pale",
+  "kind:boss",
+  "boss:vael",
+  "phase:post",
+  "needs:flag:boss_vael_slain",
+  "trigger:boss_post"
+ ]
+}

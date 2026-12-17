@@ -1,0 +1,126 @@
+{
+ "id": "sareth_post",
+ "nodes": {
+  "ashes": {
+   "line": "noctis.dlg.sareth_post.ashes",
+   "options": [
+    {
+     "do": [
+      "flag:sareth_ashes_named",
+      "conscience:-2",
+      "give:noctis:spirit_pearl*2"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.sareth_post.ashes.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:sareth_ashes_forged",
+      "conscience:+1",
+      "esteem:cinder:+10",
+      "give:noctis:cinder_opal*4"
+     ],
+     "go": "forged",
+     "text": "noctis.dlg.sareth_post.ashes.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:sareth_ashes_scattered",
+      "esteem:cinder:-3"
+     ],
+     "go": "fen",
+     "text": "noctis.dlg.sareth_post.ashes.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "fen": {
+   "end": true,
+   "line": "noctis.dlg.sareth_post.fen",
+   "speaker": "narrator"
+  },
+  "forged": {
+   "end": true,
+   "line": "noctis.dlg.sareth_post.forged",
+   "speaker": "narrator"
+  },
+  "heir": {
+   "line": "noctis.dlg.sareth_post.heir",
+   "options": [
+    {
+     "go": "ashes",
+     "text": "noctis.dlg.sareth_post.heir.o1"
+    }
+   ]
+  },
+  "kethra": {
+   "line": "noctis.dlg.sareth_post.kethra",
+   "options": [
+    {
+     "do": [
+      "flag:sareth_kethra_spared",
+      "conscience:-1",
+      "esteem:cinder:+8"
+     ],
+     "go": "ashes",
+     "text": "noctis.dlg.sareth_post.kethra.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:sareth_kethra_named",
+      "conscience:+2",
+      "esteem:cinder:-10",
+      "rumour:sareth_propped_king",
+      "quest.start:succession"
+     ],
+     "go": "ashes",
+     "text": "noctis.dlg.sareth_post.kethra.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "named": {
+   "end": true,
+   "line": "noctis.dlg.sareth_post.named",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.sareth_post.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ashes",
+     "text": "noctis.dlg.sareth_post.start.o1"
+    },
+    {
+     "go": "heir",
+     "text": "noctis.dlg.sareth_post.start.o2"
+    },
+    {
+     "go": "kethra",
+     "if": [
+      "flag:kethra_sareth_burnt"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sareth_post.start.o3",
+     "why": "noctis.dlg.sareth_post.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "sareth",
+ "tags": [
+  "char:sareth",
+  "faction:cinder",
+  "kind:boss",
+  "boss:sareth",
+  "phase:post",
+  "needs:flag:boss_sareth_slain",
+  "trigger:boss_post"
+ ]
+}

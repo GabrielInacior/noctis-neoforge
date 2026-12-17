@@ -1,0 +1,89 @@
+{
+ "id": "sabine_1",
+ "nodes": {
+  "hurry": {
+   "end": true,
+   "line": "noctis.dlg.sabine_1.hurry"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.sabine_1.nothing"
+  },
+  "priest": {
+   "end": true,
+   "line": "noctis.dlg.sabine_1.priest"
+  },
+  "silent": {
+   "end": true,
+   "line": "noctis.dlg.sabine_1.silent"
+  },
+  "start": {
+   "line": "noctis.dlg.sabine_1.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+4"
+     ],
+     "go": "hurry",
+     "text": "noctis.dlg.sabine_1.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "nothing",
+     "text": "noctis.dlg.sabine_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:sabine_saw_neck"
+     ],
+     "go": "teeth",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sabine_1.start.o3",
+     "why": "noctis.dlg.sabine_1.start.o3.why"
+    },
+    {
+     "go": "priest",
+     "text": "noctis.dlg.sabine_1.start.o4"
+    }
+   ]
+  },
+  "taught": {
+   "end": true,
+   "line": "noctis.dlg.sabine_1.taught"
+  },
+  "teeth": {
+   "line": "noctis.dlg.sabine_1.teeth",
+   "options": [
+    {
+     "do": [
+      "esteem:penitent:-2"
+     ],
+     "go": "taught",
+     "text": "noctis.dlg.sabine_1.teeth.o1"
+    },
+    {
+     "do": [
+      "esteem:penitent:+5"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.sabine_1.teeth.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "sabine",
+ "tags": [
+  "char:sabine",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:1"
+ ]
+}

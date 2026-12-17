@@ -1,0 +1,96 @@
+{
+ "id": "stag_1",
+ "nodes": {
+  "follow": {
+   "line": "noctis.dlg.stag_1.follow",
+   "options": [
+    {
+     "do": [
+      "flag:stag_followed",
+      "conscience:-2",
+      "quest.start:funeral"
+     ],
+     "go": "shoes",
+     "text": "noctis.dlg.stag_1.follow.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:stag_followed"
+     ],
+     "go": "left",
+     "text": "noctis.dlg.stag_1.follow.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "left": {
+   "end": true,
+   "line": "noctis.dlg.stag_1.left"
+  },
+  "mark": {
+   "line": "noctis.dlg.stag_1.mark",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "follow",
+     "text": "noctis.dlg.stag_1.mark.o1"
+    },
+    {
+     "go": "stay",
+     "text": "noctis.dlg.stag_1.mark.o2"
+    }
+   ]
+  },
+  "shoes": {
+   "end": true,
+   "line": "noctis.dlg.stag_1.shoes"
+  },
+  "start": {
+   "line": "noctis.dlg.stag_1.start",
+   "options": [
+    {
+     "go": "follow",
+     "text": "noctis.dlg.stag_1.start.o1"
+    },
+    {
+     "go": "stay",
+     "text": "noctis.dlg.stag_1.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "mark",
+     "if": [
+      "art:hunters_mark"
+     ],
+     "show": true,
+     "text": "noctis.dlg.stag_1.start.o3",
+     "why": "noctis.dlg.stag_1.start.o3.why"
+    }
+   ]
+  },
+  "stay": {
+   "line": "noctis.dlg.stag_1.stay",
+   "options": [
+    {
+     "do": [
+      "flag:stag_let_go",
+      "give:noctis:silverbloom*2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.stag_1.stay.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "npc",
+ "tags": [
+  "arc:1",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

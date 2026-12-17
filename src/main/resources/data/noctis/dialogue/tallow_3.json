@@ -1,0 +1,129 @@
+{
+ "id": "tallow_3",
+ "nodes": {
+  "bury": {
+   "end": true,
+   "line": "noctis.dlg.tallow_3.bury",
+   "speaker": "narrator"
+  },
+  "crown": {
+   "end": true,
+   "line": "noctis.dlg.tallow_3.crown",
+   "speaker": "narrator"
+  },
+  "real": {
+   "line": "noctis.dlg.tallow_3.real",
+   "options": [
+    {
+     "do": [
+      "flag:tallow_shard_sold",
+      "give:minecraft:emerald*20",
+      "conscience:+1"
+     ],
+     "go": "sell",
+     "text": "noctis.dlg.tallow_3.real.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:tallow_shard_buried",
+      "conscience:-1",
+      "esteem:+4"
+     ],
+     "go": "bury",
+     "text": "noctis.dlg.tallow_3.real.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:tallow_shard_crown",
+      "conscience:-1",
+      "esteem:+12"
+     ],
+     "go": "crown",
+     "if": [
+      "flag:skarn_king_lie_exposed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_3.real.o3",
+     "weight": "major",
+     "why": "noctis.dlg.tallow_3.real.o3.why"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.tallow_3.real.o4"
+    }
+   ]
+  },
+  "sell": {
+   "end": true,
+   "line": "noctis.dlg.tallow_3.sell"
+  },
+  "start": {
+   "line": "noctis.dlg.tallow_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:tallow_shard_known"
+     ],
+     "go": "real",
+     "text": "noctis.dlg.tallow_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:tallow_shard_known",
+      "esteem:+2"
+     ],
+     "go": "real",
+     "text": "noctis.dlg.tallow_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:tallow_shard_known",
+      "rumour:ashen_relic"
+     ],
+     "go": "real",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_3.start.o3",
+     "why": "noctis.dlg.tallow_3.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "want": {
+   "line": "noctis.dlg.tallow_3.want",
+   "options": [
+    {
+     "do": [
+      "flag:tallow_shard_sold",
+      "give:minecraft:emerald*20",
+      "esteem:+6"
+     ],
+     "go": "sell",
+     "text": "noctis.dlg.tallow_3.want.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:tallow_shard_buried",
+      "conscience:-1"
+     ],
+     "go": "bury",
+     "text": "noctis.dlg.tallow_3.want.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "tallow",
+ "tags": [
+  "char:tallow",
+  "faction:ashen",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_tallow_2"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "fenwick_1",
+ "nodes": {
+  "antidote": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_1.antidote"
+  },
+  "clem": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_1.clem"
+  },
+  "colour": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_1.colour"
+  },
+  "failed": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_1.failed"
+  },
+  "start": {
+   "line": "noctis.dlg.fenwick_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:fenwick_met",
+      "flag:fenwick_tested",
+      "esteem:+4"
+     ],
+     "go": "sting",
+     "text": "noctis.dlg.fenwick_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:fenwick_met"
+     ],
+     "go": "clem",
+     "text": "noctis.dlg.fenwick_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:fenwick_met",
+      "flag:fenwick_tested",
+      "take:noctis:antivenom_vial*1",
+      "esteem:+6"
+     ],
+     "go": "antidote",
+     "if": [
+      "item:noctis:antivenom_vial*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_1.start.o3",
+     "why": "noctis.dlg.fenwick_1.start.o3.why"
+    }
+   ]
+  },
+  "sting": {
+   "line": "noctis.dlg.fenwick_1.sting",
+   "options": [
+    {
+     "go": "failed",
+     "text": "noctis.dlg.fenwick_1.sting.o1"
+    },
+    {
+     "go": "colour",
+     "text": "noctis.dlg.fenwick_1.sting.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "fenwick",
+ "tags": [
+  "char:fenwick",
+  "faction:thorns",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

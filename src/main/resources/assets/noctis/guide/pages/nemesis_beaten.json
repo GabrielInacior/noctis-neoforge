@@ -1,0 +1,59 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every trait has a perk and a weakness. A weakness is written into the file the first time you make it work: burn an Iron-pelt, throw meat to a Glutton, carry a lantern up to a Veiled one, step out of a Trapper's ring, call a Proud one by name in chat."
+  },
+  {
+   "t": "h",
+   "text": "On their knees"
+  },
+  {
+   "t": "p",
+   "text": "A Nemesis you bring to fifteen percent of its health kneels instead of dying, once. Use it to decide. You have a minute before it gets up and runs."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Choice",
+    "What it costs you",
+    "What happens"
+   ],
+   "rows": [
+    [
+     "Spare",
+     "Nothing now",
+     "It lies low for two days and remembers. If its clan throws it out, it may come to you"
+    ],
+    [
+     "Humiliate",
+     "Its hatred",
+     "It loses a rank, gains a scar and comes for you"
+    ],
+    [
+     "Capture",
+     "A lead",
+     "A prisoner: question it, ransom it for silver, turn it or release it, from the Clans screen"
+    ],
+    [
+     "Turn",
+     "Blood Level 8 plus 3 per rank",
+     "It informs, and fights beside you when called, once a day, until its clan finds out"
+    ],
+    [
+     "Execute",
+     "Its clan's grudge",
+     "It is dead for good and leaves a trophy"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Trophies"
+  },
+  {
+   "t": "p",
+   "text": "A signet, a set of claws or a badge with the dead one's name on it. An emissary of another pact accepts it as [[peace_routes|tribute]] instead of goods."
+  }
+ ]
+}

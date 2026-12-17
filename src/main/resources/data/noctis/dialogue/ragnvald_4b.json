@@ -1,0 +1,73 @@
+{
+ "id": "ragnvald_4b",
+ "nodes": {
+  "keep": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4b.keep"
+  },
+  "paid": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4b.paid"
+  },
+  "raid": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4b.raid"
+  },
+  "see": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4b.see"
+  },
+  "start": {
+   "line": "noctis.dlg.ragnvald_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:bjorn:+6",
+      "give:noctis:bjorn_pendant*1"
+     ],
+     "go": "see",
+     "text": "noctis.dlg.ragnvald_4b.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2",
+      "quest.start:escort",
+      "rumour:player_cruel"
+     ],
+     "go": "raid",
+     "text": "noctis.dlg.ragnvald_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "give:noctis:silver_ingot*8",
+      "esteem:bjorn:-5"
+     ],
+     "go": "paid",
+     "if": [
+      "flag:ragnvald_bought"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_4b.start.o3",
+     "why": "noctis.dlg.ragnvald_4b.start.o3.why"
+    },
+    {
+     "go": "keep",
+     "text": "noctis.dlg.ragnvald_4b.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "ragnvald",
+ "tags": [
+  "char:ragnvald",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_ragnvald_3",
+  "needs:!flag:ragnvald_exposed",
+  "needs:!flag:ragnvald_claims"
+ ]
+}

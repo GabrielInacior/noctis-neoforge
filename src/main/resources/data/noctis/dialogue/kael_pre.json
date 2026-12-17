@@ -1,0 +1,108 @@
+{
+ "id": "kael_pre",
+ "nodes": {
+  "alys": {
+   "end": true,
+   "line": "noctis.dlg.kael_pre.alys",
+   "speaker": "narrator"
+  },
+  "endorse": {
+   "end": true,
+   "line": "noctis.dlg.kael_pre.endorse"
+  },
+  "obstruct": {
+   "end": true,
+   "line": "noctis.dlg.kael_pre.obstruct"
+  },
+  "paper": {
+   "line": "noctis.dlg.kael_pre.paper",
+   "options": [
+    {
+     "do": [
+      "flag:kael_questioned",
+      "conscience:-1"
+     ],
+     "go": "alys",
+     "text": "noctis.dlg.kael_pre.paper.o1"
+    },
+    {
+     "do": [
+      "flag:kael_questioned"
+     ],
+     "go": "water",
+     "if": [
+      "art:holy_water"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kael_pre.paper.o2",
+     "why": "noctis.dlg.kael_pre.paper.o2.why"
+    },
+    {
+     "go": "obstruct",
+     "text": "noctis.dlg.kael_pre.paper.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.kael_pre.start",
+   "options": [
+    {
+     "go": "paper",
+     "text": "noctis.dlg.kael_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:kael_questioned",
+      "conscience:-1"
+     ],
+     "go": "alys",
+     "if": [
+      "flag:aldric_read_name"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kael_pre.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.kael_pre.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:kael_endorsed",
+      "conscience:+3",
+      "esteem:dawn:+6"
+     ],
+     "go": "endorse",
+     "text": "noctis.dlg.kael_pre.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "obstruct",
+     "text": "noctis.dlg.kael_pre.start.o4"
+    }
+   ]
+  },
+  "water": {
+   "line": "noctis.dlg.kael_pre.water",
+   "options": [
+    {
+     "go": "alys",
+     "text": "noctis.dlg.kael_pre.water.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "obstruct",
+     "text": "noctis.dlg.kael_pre.water.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "kael",
+ "tags": [
+  "faction:dawn",
+  "boss:kael",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "id": "roland_2",
+ "nodes": {
+  "door": {
+   "line": "noctis.dlg.roland_2.door",
+   "options": [
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "conscience:-1",
+      "esteem:penitent:+3"
+     ],
+     "go": "well",
+     "text": "noctis.dlg.roland_2.door.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:roland_loves_captive"
+     ],
+     "go": "first",
+     "text": "noctis.dlg.roland_2.door.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "first": {
+   "end": true,
+   "line": "noctis.dlg.roland_2.first",
+   "speaker": "narrator"
+  },
+  "love": {
+   "end": true,
+   "line": "noctis.dlg.roland_2.love"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.roland_2.no"
+  },
+  "start": {
+   "line": "noctis.dlg.roland_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.roland_2.start.o1"
+    },
+    {
+     "go": "what",
+     "text": "noctis.dlg.roland_2.start.o2"
+    },
+    {
+     "do": [
+      "take:noctis:blood_vial*3",
+      "esteem:penitent:+5"
+     ],
+     "go": "door",
+     "if": [
+      "item:noctis:blood_vial*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.roland_2.start.o3",
+     "why": "noctis.dlg.roland_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:penitent:-3"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.roland_2.start.o4"
+    }
+   ]
+  },
+  "well": {
+   "end": true,
+   "line": "noctis.dlg.roland_2.well",
+   "speaker": "narrator"
+  },
+  "what": {
+   "line": "noctis.dlg.roland_2.what",
+   "options": [
+    {
+     "do": [
+      "flag:roland_loves_captive"
+     ],
+     "go": "love",
+     "text": "noctis.dlg.roland_2.what.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.roland_2.what.o2"
+    },
+    {
+     "do": [
+      "flag:roland_loves_captive",
+      "conscience:+1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.roland_2.what.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "roland",
+ "tags": [
+  "char:roland",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:2",
+  "needs:flag:seen_roland_1"
+ ]
+}

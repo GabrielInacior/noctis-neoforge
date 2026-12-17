@@ -1,0 +1,165 @@
+{
+ "id": "isidor_teach",
+ "nodes": {
+  "bye": {
+   "end": true,
+   "line": "noctis.dlg.isidor_teach.bye"
+  },
+  "cut": {
+   "end": true,
+   "line": "noctis.dlg.isidor_teach.cut"
+  },
+  "minerals": {
+   "line": "noctis.dlg.isidor_teach.minerals",
+   "options": [
+    {
+     "go": "templates",
+     "text": "noctis.dlg.isidor_teach.minerals.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.minerals.o2"
+    }
+   ]
+  },
+  "quality": {
+   "line": "noctis.dlg.isidor_teach.quality",
+   "options": [
+    {
+     "go": "cut",
+     "if": [
+      "item:noctis:blank_rune*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isidor_teach.quality.o1",
+     "why": "noctis.dlg.isidor_teach.quality.o1.why"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.quality.o2"
+    }
+   ]
+  },
+  "runes": {
+   "line": "noctis.dlg.isidor_teach.runes",
+   "options": [
+    {
+     "go": "sockets",
+     "text": "noctis.dlg.isidor_teach.runes.o1"
+    },
+    {
+     "go": "quality",
+     "text": "noctis.dlg.isidor_teach.runes.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.runes.o3"
+    }
+   ]
+  },
+  "sets": {
+   "line": "noctis.dlg.isidor_teach.sets",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.sets.o1"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.isidor_teach.sets.o2"
+    }
+   ]
+  },
+  "sockets": {
+   "line": "noctis.dlg.isidor_teach.sockets",
+   "options": [
+    {
+     "go": "quality",
+     "text": "noctis.dlg.isidor_teach.sockets.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.sockets.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.isidor_teach.start",
+   "options": [
+    {
+     "go": "runes",
+     "text": "noctis.dlg.isidor_teach.start.o1"
+    },
+    {
+     "go": "tiers",
+     "text": "noctis.dlg.isidor_teach.start.o2"
+    },
+    {
+     "go": "sets",
+     "text": "noctis.dlg.isidor_teach.start.o3"
+    },
+    {
+     "do": [
+      "esteem:pale:+1"
+     ],
+     "go": "bye",
+     "text": "noctis.dlg.isidor_teach.start.o4"
+    }
+   ]
+  },
+  "templates": {
+   "line": "noctis.dlg.isidor_teach.templates",
+   "options": [
+    {
+     "go": "walls",
+     "text": "noctis.dlg.isidor_teach.templates.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.templates.o2"
+    }
+   ]
+  },
+  "tiers": {
+   "line": "noctis.dlg.isidor_teach.tiers",
+   "options": [
+    {
+     "go": "minerals",
+     "text": "noctis.dlg.isidor_teach.tiers.o1"
+    },
+    {
+     "go": "templates",
+     "text": "noctis.dlg.isidor_teach.tiers.o2"
+    },
+    {
+     "go": "walls",
+     "text": "noctis.dlg.isidor_teach.tiers.o3"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.tiers.o4"
+    }
+   ]
+  },
+  "walls": {
+   "line": "noctis.dlg.isidor_teach.walls",
+   "options": [
+    {
+     "go": "sets",
+     "text": "noctis.dlg.isidor_teach.walls.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.isidor_teach.walls.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "isidor",
+ "tags": [
+  "char:isidor",
+  "faction:pale",
+  "kind:teacher",
+  "lore"
+ ]
+}

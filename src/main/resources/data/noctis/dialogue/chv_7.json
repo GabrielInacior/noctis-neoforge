@@ -1,0 +1,134 @@
+{
+ "id": "chv_7",
+ "nodes": {
+  "ashes": {
+   "end": true,
+   "line": "noctis.dlg.chv_7.ashes",
+   "speaker": "narrator"
+  },
+  "choice": {
+   "line": "noctis.dlg.chv_7.choice",
+   "options": [
+    {
+     "confirm": "noctis.dlg.chv_7.choice.o1.confirm",
+     "do": [
+      "flag:vamp_ending_throne",
+      "conscience:+3",
+      "esteem:vesper:+15",
+      "give:noctis:codex_vesper*1"
+     ],
+     "go": "throne",
+     "text": "noctis.dlg.chv_7.choice.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.chv_7.choice.o2.confirm",
+     "do": [
+      "flag:vamp_ending_unmasked",
+      "conscience:-2",
+      "esteem:vesper:-25",
+      "grudge:+10"
+     ],
+     "go": "unmask",
+     "text": "noctis.dlg.chv_7.choice.o2",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.chv_7.choice.o3.confirm",
+     "do": [
+      "flag:vamp_ending_ashes",
+      "conscience:+1",
+      "esteem:vesper:-15",
+      "rumour:vamp_prince_fell"
+     ],
+     "go": "ashes",
+     "text": "noctis.dlg.chv_7.choice.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "wait",
+     "text": "noctis.dlg.chv_7.choice.o4"
+    }
+   ]
+  },
+  "drawer": {
+   "line": "noctis.dlg.chv_7.drawer",
+   "options": [
+    {
+     "go": "choice",
+     "text": "noctis.dlg.chv_7.drawer.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "feared": {
+   "line": "noctis.dlg.chv_7.feared",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+2"
+     ],
+     "go": "choice",
+     "text": "noctis.dlg.chv_7.feared.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chv_7.start",
+   "options": [
+    {
+     "go": "drawer",
+     "text": "noctis.dlg.chv_7.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_7.start.o2"
+    },
+    {
+     "go": "feared",
+     "if": [
+      "conscience>=4"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_7.start.o3",
+     "why": "noctis.dlg.chv_7.start.o3.why"
+    }
+   ]
+  },
+  "throne": {
+   "end": true,
+   "line": "noctis.dlg.chv_7.throne"
+  },
+  "unmask": {
+   "end": true,
+   "line": "noctis.dlg.chv_7.unmask",
+   "speaker": "narrator"
+  },
+  "wait": {
+   "end": true,
+   "line": "noctis.dlg.chv_7.wait"
+  },
+  "why": {
+   "line": "noctis.dlg.chv_7.why",
+   "options": [
+    {
+     "go": "choice",
+     "text": "noctis.dlg.chv_7.why.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "seraphine",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:seraphine",
+  "arc:7",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_5",
+  "needs:flag:chv_accounted",
+  "needs:!flag:vamp_ending_throne",
+  "needs:!flag:vamp_ending_unmasked",
+  "needs:!flag:vamp_ending_ashes"
+ ]
+}

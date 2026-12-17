@@ -12,6 +12,7 @@ final class FiendRenderer extends MobRenderer<Fiends.Fiend, FiendRenderer.State,
   FiendRenderer(EntityRendererProvider.Context context) {
     super(context, PactModel.CACHE.computeIfAbsent("nightwing_guard0", PactModel::load), .5f);
     addLayer(new RigGlow<>(this));
+    addLayer(new NemesisClient.Scars(this));
   }
 
   @Override

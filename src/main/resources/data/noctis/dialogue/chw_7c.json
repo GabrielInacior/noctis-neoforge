@@ -1,0 +1,102 @@
+{
+ "id": "chw_7c",
+ "nodes": {
+  "back": {
+   "line": "noctis.dlg.chw_7c.back",
+   "options": [
+    {
+     "go": "ham",
+     "text": "noctis.dlg.chw_7c.back.o1"
+    }
+   ]
+  },
+  "can": {
+   "end": true,
+   "line": "noctis.dlg.chw_7c.can"
+  },
+  "charm": {
+   "line": "noctis.dlg.chw_7c.charm",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "ham",
+     "text": "noctis.dlg.chw_7c.charm.o1"
+    }
+   ]
+  },
+  "fail": {
+   "end": true,
+   "line": "noctis.dlg.chw_7c.fail"
+  },
+  "ham": {
+   "line": "noctis.dlg.chw_7c.ham",
+   "options": [
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:-2"
+     ],
+     "go": "can",
+     "text": "noctis.dlg.chw_7c.ham.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:+1"
+     ],
+     "go": "fail",
+     "text": "noctis.dlg.chw_7c.ham.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_after_done"
+     ],
+     "go": "whale",
+     "text": "noctis.dlg.chw_7c.ham.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chw_7c.start",
+   "options": [
+    {
+     "go": "ham",
+     "text": "noctis.dlg.chw_7c.start.o1"
+    },
+    {
+     "go": "back",
+     "text": "noctis.dlg.chw_7c.start.o2"
+    },
+    {
+     "go": "charm",
+     "if": [
+      "item:noctis:packmate_charm*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_7c.start.o3",
+     "why": "noctis.dlg.chw_7c.start.o3.why"
+    }
+   ]
+  },
+  "whale": {
+   "end": true,
+   "line": "noctis.dlg.chw_7c.whale"
+  }
+ },
+ "speaker": "sigrun",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:sigrun",
+  "arc:7c",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_7",
+  "needs:flag:wolf_ending_exile",
+  "needs:!flag:chw_after_done"
+ ]
+}

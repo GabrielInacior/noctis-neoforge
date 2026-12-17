@@ -1,0 +1,130 @@
+{
+ "id": "aud_3",
+ "nodes": {
+  "cups": {
+   "line": "noctis.dlg.aud_3.cups",
+   "options": [
+    {
+     "do": [
+      "flag:aud_tea",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "stay",
+     "text": "noctis.dlg.aud_3.cups.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:aud_walked",
+      "esteem:+4"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.aud_3.cups.o2",
+     "weight": "major"
+    },
+    {
+     "go": "well",
+     "if": [
+      "art:moonwell"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_3.cups.o3",
+     "why": "noctis.dlg.aud_3.cups.o3.why"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "mine",
+     "text": "noctis.dlg.aud_3.cups.o4"
+    }
+   ]
+  },
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.aud_3.go"
+  },
+  "mine": {
+   "line": "noctis.dlg.aud_3.mine",
+   "options": [
+    {
+     "do": [
+      "flag:aud_tea",
+      "esteem:+5"
+     ],
+     "go": "stay",
+     "text": "noctis.dlg.aud_3.mine.o1"
+    },
+    {
+     "do": [
+      "flag:aud_walked",
+      "conscience:+1"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.aud_3.mine.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.aud_3.start",
+   "options": [
+    {
+     "go": "cups",
+     "text": "noctis.dlg.aud_3.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "cups",
+     "text": "noctis.dlg.aud_3.start.o2"
+    },
+    {
+     "go": "cups",
+     "if": [
+      "flag:aud_gathered"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_3.start.o3",
+     "why": "noctis.dlg.aud_3.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "stay": {
+   "end": true,
+   "line": "noctis.dlg.aud_3.stay"
+  },
+  "well": {
+   "line": "noctis.dlg.aud_3.well",
+   "options": [
+    {
+     "do": [
+      "flag:aud_tea",
+      "esteem:+10",
+      "conscience:-2"
+     ],
+     "go": "stay",
+     "text": "noctis.dlg.aud_3.well.o1",
+     "weight": "major"
+    },
+    {
+     "go": "mine",
+     "text": "noctis.dlg.aud_3.well.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "aud",
+ "tags": [
+  "char:aud",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_aud_2",
+  "needs:!flag:brenna_player_hand",
+  "needs:!flag:brenna_law_kept"
+ ]
+}

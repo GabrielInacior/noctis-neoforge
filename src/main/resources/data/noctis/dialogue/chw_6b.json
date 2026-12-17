@@ -1,0 +1,113 @@
+{
+ "id": "chw_6b",
+ "nodes": {
+  "answer": {
+   "line": "noctis.dlg.chw_6b.answer",
+   "options": [
+    {
+     "do": [
+      "flag:chw_truce_terms",
+      "esteem:frostfang:+2",
+      "esteem:vesper:+4"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.chw_6b.answer.o1"
+    },
+    {
+     "do": [
+      "flag:chw_terms_refused",
+      "conscience:+1"
+     ],
+     "go": "stove",
+     "text": "noctis.dlg.chw_6b.answer.o2"
+    }
+   ],
+   "speaker": "hrodulf"
+  },
+  "brother": {
+   "line": "noctis.dlg.chw_6b.brother",
+   "options": [
+    {
+     "go": "moot",
+     "text": "noctis.dlg.chw_6b.brother.o1"
+    },
+    {
+     "go": "not_yet",
+     "text": "noctis.dlg.chw_6b.brother.o2"
+    },
+    {
+     "do": [
+      "flag:chw_truce_terms",
+      "esteem:vesper:+6"
+     ],
+     "go": "signed",
+     "if": [
+      "esteem>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_6b.brother.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chw_6b.brother.o3.why"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.chw_6b.kept",
+   "speaker": "narrator"
+  },
+  "moot": {
+   "line": "noctis.dlg.chw_6b.moot",
+   "options": [
+    {
+     "go": "answer",
+     "text": "noctis.dlg.chw_6b.moot.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "not_yet": {
+   "end": true,
+   "line": "noctis.dlg.chw_6b.not_yet",
+   "speaker": "narrator"
+  },
+  "signed": {
+   "end": true,
+   "line": "noctis.dlg.chw_6b.signed",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_6b.start",
+   "options": [
+    {
+     "go": "brother",
+     "text": "noctis.dlg.chw_6b.start.o1"
+    },
+    {
+     "do": [
+      "flag:chw_terms_refused",
+      "conscience:+2"
+     ],
+     "go": "stove",
+     "text": "noctis.dlg.chw_6b.start.o2"
+    }
+   ]
+  },
+  "stove": {
+   "end": true,
+   "line": "noctis.dlg.chw_6b.stove",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "maelis",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:maelis",
+  "arc:6b",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_4",
+  "needs:flag:chw_maelis_letter",
+  "needs:!flag:wolf_chain_done"
+ ]
+}

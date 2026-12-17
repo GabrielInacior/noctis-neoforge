@@ -1,0 +1,142 @@
+{
+ "id": "aldric_post",
+ "nodes": {
+  "east": {
+   "line": "noctis.dlg.aldric_post.east",
+   "options": [
+    {
+     "do": [
+      "flag:aldric_ledger_read",
+      "esteem:dawn:-10",
+      "esteem:penitent:+15",
+      "rumour:aldric_doubt",
+      "quest.start:amends"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.aldric_post.east.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:aldric_martyr",
+      "esteem:dawn:+15",
+      "give:noctis:inquisitor_rosary*1",
+      "conscience:+1"
+     ],
+     "go": "martyr",
+     "text": "noctis.dlg.aldric_post.east.o2",
+     "weight": "major"
+    },
+    {
+     "go": "kept",
+     "if": [
+      "flag:aldric_parley"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_post.east.o3",
+     "why": "noctis.dlg.aldric_post.east.o3.why"
+    }
+   ]
+  },
+  "kept": {
+   "line": "noctis.dlg.aldric_post.kept",
+   "options": [
+    {
+     "do": [
+      "flag:aldric_ledger_read",
+      "esteem:dawn:+5",
+      "esteem:penitent:+15",
+      "give:noctis:elder_heart*1",
+      "conscience:-1",
+      "rumour:player_mercy"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.aldric_post.kept.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:aldric_martyr",
+      "conscience:+3",
+      "esteem:dawn:+8",
+      "esteem:penitent:-20"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.aldric_post.kept.o2"
+    }
+   ]
+  },
+  "light": {
+   "line": "noctis.dlg.aldric_post.light",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:dawn:-12",
+      "give:noctis:elder_heart*1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.aldric_post.light.o1"
+    },
+    {
+     "do": [
+      "conscience:-2"
+     ],
+     "go": "east",
+     "text": "noctis.dlg.aldric_post.light.o2"
+    }
+   ]
+  },
+  "martyr": {
+   "end": true,
+   "line": "noctis.dlg.aldric_post.martyr"
+  },
+  "read": {
+   "end": true,
+   "line": "noctis.dlg.aldric_post.read",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.aldric_post.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "east",
+     "text": "noctis.dlg.aldric_post.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:dawn:-8"
+     ],
+     "go": "west",
+     "text": "noctis.dlg.aldric_post.start.o2"
+    },
+    {
+     "go": "light",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_post.start.o3",
+     "why": "noctis.dlg.aldric_post.start.o3.why"
+    }
+   ]
+  },
+  "west": {
+   "end": true,
+   "line": "noctis.dlg.aldric_post.west"
+  }
+ },
+ "speaker": "aldric",
+ "tags": [
+  "faction:dawn",
+  "boss:aldric",
+  "phase:post",
+  "kind:boss",
+  "needs:flag:boss_aldric_slain",
+  "trigger:boss_post"
+ ]
+}

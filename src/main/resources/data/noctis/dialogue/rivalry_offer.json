@@ -1,0 +1,60 @@
+{
+ "id": "rivalry_offer",
+ "nodes": {
+  "back": {
+   "end": true,
+   "line": "noctis.dlg.rivalry_offer.back"
+  },
+  "betray": {
+   "end": true,
+   "line": "noctis.dlg.rivalry_offer.betray"
+  },
+  "delay": {
+   "end": true,
+   "line": "noctis.dlg.rivalry_offer.delay"
+  },
+  "start": {
+   "line": "noctis.dlg.rivalry_offer.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:rivalry",
+      "flag:sabotaged_elda",
+      "conscience:+1"
+     ],
+     "go": "delay",
+     "text": "noctis.dlg.rivalry_offer.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:rivalry",
+      "flag:backed_elda_rival"
+     ],
+     "go": "back",
+     "text": "noctis.dlg.rivalry_offer.start.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.rivalry_offer.start.o3.confirm",
+     "do": [
+      "flag:betrayed_plotter",
+      "esteem:-3",
+      "conscience:-1"
+     ],
+     "go": "betray",
+     "text": "noctis.dlg.rivalry_offer.start.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.rivalry_offer.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "npc",
+ "tags": [
+  "rivalry"
+ ]
+}

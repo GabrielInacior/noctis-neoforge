@@ -59,6 +59,11 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
 
   static void tag(Raider mob, IllagerRenderState s) {
     if (!mob.hasCustomName()) return;
+    var order = NemesisClient.orderRig(NemesisBody.look(mob.getCustomName()));
+    if (order != null) {
+      s.setRenderData(FORM, order);
+      return;
+    }
     String name = mob.getCustomName().getString();
     for (int f = 1; f <= 3; f++)
       if (name.equals(Clans.COLORS[f] + Sovereigns.TITLES[f])
@@ -108,6 +113,11 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
             null,
             s.outlineColor,
             null);
+    var look = s.getRenderData(NemesisClient.LOOK);
+    if (look != null && look[2] > 0) {
+      model.setupAnim(s);
+      NemesisClient.scars(model, pose, e.getSubmitNodeCollector(), look);
+    }
     pose.popPose();
     e.setCanceled(true);
   }

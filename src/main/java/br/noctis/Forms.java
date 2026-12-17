@@ -97,6 +97,33 @@ final class Forms {
     return level >= Mastery.MAX ? FOREVER : Math.round(base * Mastery.formDuration(level));
   }
 
+  // ------------------------------------------------------------------ the body
+
+  /**
+   * The stage of the bloodline rig this player is seen as, or 0 for their own skin. The innate form grows with the character; the small
+   * beasts (bat, true wolf) are the first body; the ancient, primal and supreme forms are the last one. Mist has no body.
+   */
+  static int body(ServerPlayer p) {
+    if (get(p, "path") == 0) return 0;
+    if (active(p, "end")) return stage(p);
+    if (!active(p, "formend")) return 0;
+    int idx = Arts.index(data(p).getStringOr("formart", ""));
+    if (idx < 0) return 0;
+    var a = Arts.ALL.get(idx);
+    if (!isForm(a)) return 0;
+    if (isInnate(a)) return stage(p);
+    return switch (a.id()) {
+      case "mist_form" -> 0;
+      case "bat_form", "wolf_form" -> 1;
+      default -> 3;
+    };
+  }
+
+  /** Forms whose body is seen by everyone even though they give Invisibility: the bats are the disguise. */
+  static boolean bodyShowsWhileInvisible(ServerPlayer p) {
+    return !active(p, "end") && active(p, "formend") && data(p).getStringOr("formart", "").equals("bat_form");
+  }
+
   // ------------------------------------------------------------------ casting
 
   /** The form key. */
@@ -147,6 +174,7 @@ final class Forms {
       data(p).putString("formart", art.id());
       data(p).putInt("formtotal", total);
     }
+    Ledger.form(p);
     Mastery.gain(p, art, 2);
     Web.casting(p);
     Deeds.award(p, "form");
@@ -161,7 +189,7 @@ final class Forms {
     int f = get(p, "path");
     int total = total(p, art);
     data(p).putLong("end", now(p) + (total == FOREVER ? LONG : total));
-    Ledger.form(p, f);
+    Ledger.form(p);
     if (winged(f, Bloodline.line(p), stage(p))) {
       data(p).putLong("batform", data(p).getLongOr("end", 0));
       p.getAbilities().mayfly = true;
@@ -182,6 +210,7 @@ final class Forms {
       d.remove(k);
     if (d.contains("batform")) d.putLong("batform", now);
     if (d.contains("spellflight")) d.putLong("spellflight", now);
+    Ledger.form(p);
     send(p);
   }
 

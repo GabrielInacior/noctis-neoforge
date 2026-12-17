@@ -1,0 +1,109 @@
+{
+ "id": "thaddeus_1",
+ "nodes": {
+  "arcanum": {
+   "line": "noctis.dlg.thaddeus_1.arcanum",
+   "options": [
+    {
+     "do": [
+      "give:noctis:veil_silver*2",
+      "esteem:pale:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.thaddeus_1.arcanum.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.thaddeus_1.arcanum.o2"
+    }
+   ]
+  },
+  "coin": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_1.coin"
+  },
+  "glass": {
+   "line": "noctis.dlg.thaddeus_1.glass",
+   "options": [
+    {
+     "do": [
+      "flag:thaddeus_owed_year",
+      "give:noctis:veil_silver*5",
+      "conscience:+1"
+     ],
+     "go": "paid",
+     "text": "noctis.dlg.thaddeus_1.glass.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*16",
+      "give:noctis:veil_silver*5",
+      "esteem:pale:+2"
+     ],
+     "go": "coin",
+     "if": [
+      "item:minecraft:emerald*16"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_1.glass.o2",
+     "why": "noctis.dlg.thaddeus_1.glass.o2.why"
+    },
+    {
+     "go": "kept",
+     "text": "noctis.dlg.thaddeus_1.glass.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_1.kept"
+  },
+  "paid": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_1.paid"
+  },
+  "start": {
+   "line": "noctis.dlg.thaddeus_1.start",
+   "options": [
+    {
+     "go": "glass",
+     "text": "noctis.dlg.thaddeus_1.start.o1"
+    },
+    {
+     "do": [
+      "trade",
+      "esteem:pale:+1"
+     ],
+     "go": "wares",
+     "text": "noctis.dlg.thaddeus_1.start.o2"
+    },
+    {
+     "go": "arcanum",
+     "if": [
+      "line:arcanum"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_1.start.o3",
+     "why": "noctis.dlg.thaddeus_1.start.o3.why"
+    }
+   ]
+  },
+  "wares": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_1.wares"
+  }
+ },
+ "speaker": "thaddeus",
+ "tags": [
+  "char:thaddeus",
+  "faction:pale",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

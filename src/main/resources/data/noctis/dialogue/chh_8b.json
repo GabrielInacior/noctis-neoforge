@@ -1,0 +1,103 @@
+{
+ "id": "chh_8b",
+ "nodes": {
+  "eight": {
+   "line": "noctis.dlg.chh_8b.eight",
+   "options": [
+    {
+     "go": "house",
+     "text": "noctis.dlg.chh_8b.eight.o1"
+    }
+   ]
+  },
+  "hidden": {
+   "end": true,
+   "line": "noctis.dlg.chh_8b.hidden"
+  },
+  "house": {
+   "line": "noctis.dlg.chh_8b.house",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "flag:chh_edric_pension",
+      "quest.start:supply"
+     ],
+     "go": "open",
+     "text": "noctis.dlg.chh_8b.house.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hunt_chain_done",
+      "flag:chh_edric_pension",
+      "ripple:7d:set_chh_voss_marked"
+     ],
+     "go": "hidden",
+     "text": "noctis.dlg.chh_8b.house.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "no": {
+   "line": "noctis.dlg.chh_8b.no",
+   "options": [
+    {
+     "go": "house",
+     "text": "noctis.dlg.chh_8b.no.o1"
+    }
+   ]
+  },
+  "open": {
+   "end": true,
+   "line": "noctis.dlg.chh_8b.open"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_8b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "eight",
+     "text": "noctis.dlg.chh_8b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.chh_8b.start.o2"
+    },
+    {
+     "go": "sworn",
+     "if": [
+      "flag:oath_mercy"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_8b.start.o3",
+     "why": "noctis.dlg.chh_8b.start.o3.why"
+    }
+   ]
+  },
+  "sworn": {
+   "line": "noctis.dlg.chh_8b.sworn",
+   "options": [
+    {
+     "go": "house",
+     "text": "noctis.dlg.chh_8b.sworn.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "edric",
+ "tags": [
+  "char:edric",
+  "faction:dawn",
+  "arc:8b",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_7",
+  "needs:flag:hunt_ending_mercy"
+ ]
+}

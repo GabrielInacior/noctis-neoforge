@@ -1,0 +1,131 @@
+{
+ "id": "thaddeus_3",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.thaddeus_3.ask",
+   "options": [
+    {
+     "do": [
+      "esteem:pale:+2",
+      "rumour:pale_deserters"
+     ],
+     "go": "room",
+     "text": "noctis.dlg.thaddeus_3.ask.o1"
+    },
+    {
+     "do": [
+      "rumour:pale_deserters"
+     ],
+     "go": "bound",
+     "text": "noctis.dlg.thaddeus_3.ask.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "bound": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_3.bound",
+   "speaker": "narrator"
+  },
+  "cargo": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_3.cargo"
+  },
+  "deep": {
+   "line": "noctis.dlg.thaddeus_3.deep",
+   "options": [
+    {
+     "do": [
+      "conscience:+3",
+      "grudge:+4"
+     ],
+     "go": "drowned",
+     "text": "noctis.dlg.thaddeus_3.deep.o1",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.thaddeus_3.deep.o2"
+    }
+   ]
+  },
+  "dominate": {
+   "line": "noctis.dlg.thaddeus_3.dominate",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:pale:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.thaddeus_3.dominate.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ask",
+     "text": "noctis.dlg.thaddeus_3.dominate.o2"
+    }
+   ]
+  },
+  "drowned": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_3.drowned",
+   "speaker": "narrator"
+  },
+  "room": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_3.room"
+  },
+  "start": {
+   "line": "noctis.dlg.thaddeus_3.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "deep",
+     "text": "noctis.dlg.thaddeus_3.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ask",
+     "text": "noctis.dlg.thaddeus_3.start.o2"
+    },
+    {
+     "go": "dominate",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_3.start.o3",
+     "why": "noctis.dlg.thaddeus_3.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:pale:+2"
+     ],
+     "go": "cargo",
+     "if": [
+      "flag:thaddeus_partner"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_3.start.o4",
+     "why": "noctis.dlg.thaddeus_3.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "thaddeus",
+ "tags": [
+  "char:thaddeus",
+  "faction:pale",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_thaddeus_2",
+  "needs:!flag:thaddeus_exposed"
+ ]
+}

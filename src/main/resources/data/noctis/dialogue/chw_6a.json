@@ -1,0 +1,148 @@
+{
+ "id": "chw_6a",
+ "nodes": {
+  "challenge": {
+   "end": true,
+   "line": "noctis.dlg.chw_6a.challenge",
+   "speaker": "narrator"
+  },
+  "confess": {
+   "end": true,
+   "line": "noctis.dlg.chw_6a.confess",
+   "speaker": "narrator"
+  },
+  "forget": {
+   "line": "noctis.dlg.chw_6a.forget",
+   "options": [
+    {
+     "go": "knot",
+     "text": "noctis.dlg.chw_6a.forget.o1"
+    }
+   ]
+  },
+  "knot": {
+   "line": "noctis.dlg.chw_6a.knot",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ulfgar",
+     "text": "noctis.dlg.chw_6a.knot.o1"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "pup",
+     "text": "noctis.dlg.chw_6a.knot.o2"
+    }
+   ]
+  },
+  "pup": {
+   "line": "noctis.dlg.chw_6a.pup",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ulfgar",
+     "text": "noctis.dlg.chw_6a.pup.o1"
+    },
+    {
+     "do": [
+      "flag:chw_ulfgar_challenged",
+      "flag:chw_reckoned",
+      "conscience:+2",
+      "esteem:frostfang:+3"
+     ],
+     "go": "challenge",
+     "text": "noctis.dlg.chw_6a.pup.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "quiet": {
+   "end": true,
+   "line": "noctis.dlg.chw_6a.quiet",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_6a.start",
+   "options": [
+    {
+     "go": "knot",
+     "text": "noctis.dlg.chw_6a.start.o1"
+    },
+    {
+     "go": "forget",
+     "text": "noctis.dlg.chw_6a.start.o2"
+    }
+   ]
+  },
+  "ulfgar": {
+   "line": "noctis.dlg.chw_6a.ulfgar",
+   "options": [
+    {
+     "do": [
+      "flag:chw_ulfgar_confessed",
+      "flag:chw_reckoned",
+      "conscience:-2"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.chw_6a.ulfgar.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_ulfgar_challenged",
+      "flag:chw_reckoned",
+      "conscience:+2"
+     ],
+     "go": "challenge",
+     "text": "noctis.dlg.chw_6a.ulfgar.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_ulfgar_quiet",
+      "flag:chw_reckoned",
+      "conscience:+1",
+      "esteem:frostfang:+6"
+     ],
+     "go": "quiet",
+     "text": "noctis.dlg.chw_6a.ulfgar.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_ulfgar_challenged",
+      "flag:chw_reckoned",
+      "conscience:+3"
+     ],
+     "go": "challenge",
+     "if": [
+      "art:entangling_roots"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_6a.ulfgar.o4",
+     "weight": "major",
+     "why": "noctis.dlg.chw_6a.ulfgar.o4.why"
+    }
+   ],
+   "speaker": "ulfgar"
+  }
+ },
+ "speaker": "fenrik",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:fenrik",
+  "arc:6a",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_4",
+  "needs:flag:chw_judged",
+  "needs:!flag:chw_reckoned"
+ ]
+}

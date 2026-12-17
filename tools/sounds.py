@@ -21,6 +21,7 @@ import numpy as np
 from scipy import signal
 import soundfile as sf
 
+sys.modules.setdefault('sounds', sys.modules[__name__])  # the snd_* modules import this file by name, also when it runs as a script
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/main/resources/assets/noctis'
 SR = 44100
@@ -1929,6 +1930,7 @@ def update_lang(ids):
         data = json.loads(raw)
         added = 0
         for i in ids:
+            if i not in SUBTITLES: continue  # new events: tools/sound_lang.py writes their keys in all eight languages
             k = 'subtitles.noctis.' + i
             if k not in data: data[k] = SUBTITLES[i]; added += 1
         if added:
@@ -1968,70 +1970,227 @@ def sheet(entries, png):
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- extension modules and the render pipeline
+# The legacy table above is joined by the snd_* modules (snd_voices, snd_spells, snd_world, snd_music): each exposes
+# register(add) and may override a legacy id. Renders run in a process pool and are cached by content hash.
+import hashlib, importlib, os
+
+EXT_MODULES = ['snd_voices', 'snd_spells', 'snd_world', 'snd_music']
+EXT = {}
+FROZEN = ('ambient.', 'region.')  # loops the owner likes: rendered only when their file is missing (or with --force)
+
+
+def add(eid, fn, n=1, kind='shot', sub=None, cls=None, style='path', sub_key=None):
+    """Register a sound event. style 'path' writes sounds/<id with / for .>_<n>.ogg; sub is the English subtitle,
+    sub_key lets several ids share one subtitle key (subtitles.noctis.<sub_key>)."""
+    if cls is None and kind == 'shot': cls = klass(eid)
+    EXT[eid] = dict(fn=fn, n=n, kind=kind, cls=cls, style=style, sub=sub, sub_key=sub_key)
+
+
+def klass(eid):
+    p = eid.split('.'); last = p[-1]
+    if p[0] in ('ambient', 'region', 'music') or eid in ('gate.ambient', 'boss.seraph_choir', 'boss.drain'): return 'loop'
+    if p[0] == 'ui': return 'ui'
+    return {'hurt': 'hurt', 'death': 'death', 'ambient': 'idle', 'spawn': 'roar', 'warning': 'warning', 'yes': 'reply', 'no': 'reply', 'step': 'step'}.get(
+        last, 'transform' if (p[0] == 'change' or eid.startswith('art.transform')) else 'cast' if p[0] in ('skill', 'innate', 'signature', 'art') else 'misc')
+
+
+def build_table():
+    table = {}
+    for sid, (fn, n, kind) in SOUNDS.items():
+        table[sid] = dict(fn=fn, n=n, kind=kind, cls=klass(sid) if kind == 'shot' else None, style='legacy', sub=SUBTITLES.get(sid), sub_key=None)
+    EXT.clear()
+    for m in EXT_MODULES:
+        try: mod = importlib.import_module(m)
+        except ModuleNotFoundError as e:
+            if e.name == m: continue
+            raise
+        mod.register(add)
+    table.update(EXT)
+    return table
+
+
+def rel_of(sid, v, ent):
+    cat, name = sid.split('.', 1)
+    return f'{cat}/{name}_{v + 1}' if ent['style'] == 'legacy' else f'{sid.replace(".", "/")}_{v + 1}'
+
+
+def _hash_src(path, a=None, b=None):
+    t = Path(path).read_text(encoding='utf8')
+    if a: t = t[t.index(a):] if a in t else t
+    if b and b in t: t = t[:t.index(b)]
+    return hashlib.sha1(t.encode('utf8')).hexdigest()
+
+
+def code_hash(fn_module):
+    here = Path(__file__).parent
+    prim = _hash_src(here / 'sounds.py', None, '# ================================================================ arts and weapons') + _hash_src(here / 'snd_core.py') \
+        if (here / 'snd_core.py').exists() else _hash_src(here / 'sounds.py', None, '# ================================================================ arts and weapons')
+    if fn_module in ('sounds', '__main__', '__mp_main__'):
+        mod = _hash_src(here / 'sounds.py', '# ================================================================ arts and weapons', '# ================================================================ table')
+    else:
+        mod = _hash_src(here / (fn_module + '.py'))
+        dep = {'snd_voices': ['snd_creatures'], 'snd_spells': ['snd_creatures'], 'snd_world': ['snd_instruments', 'snd_creatures'], 'snd_music': ['snd_instruments']}.get(fn_module, [])
+        for d in dep:
+            if (here / (d + '.py')).exists(): mod += _hash_src(here / (d + '.py'))
+    return hashlib.sha1((prim + mod).encode()).hexdigest()
+
+
+_TABLE = None
+
+
+def table():
+    global _TABLE
+    if _TABLE is None: _TABLE = build_table()
+    return _TABLE
+
+
+def finish(x, ent, sid):
+    x = np.nan_to_num(np.asarray(x, dtype=np.float64))
+    assert np.max(np.abs(x)) > 1e-6, ('silent render', sid)
+    if ent['style'] == 'legacy' and ent['fn'].__module__ == 'sounds' and ent['kind'] == 'shot' and ent['cls'] not in ('cast', 'transform', 'hurt', 'death', 'idle', 'roar', 'warning', 'reply', 'step'):
+        return master(x, 'shot')  # untouched legacy events keep their original mastering
+    if ent['kind'] == 'shot' and ent['cls'] and ent['cls'] != 'loop':
+        import snd_core as C
+        x = signal.sosfilt(_sos('high', 22, 2), x, axis=0)
+        thr, tf = {'hurt': (-34, .07), 'death': (-38, .16), 'idle': (-40, .12), 'cast': (-35, .18), 'reply': (-38, .06), 'step': (-38, .05), 'ui': (-44, .06)}.get(ent['cls'], (-52, .09))
+        a = np.max(np.abs(x)); idx = np.nonzero(np.abs(x) > a * 10 ** (thr / 20))[0]
+        x = x[:idx[-1] + 1] if len(idx) else x
+        x = fade(x, .0025, min(tf, len(x) / SR * .2))
+        x = C.level(x, ent['cls'])
+        x = fade(x, .004, .004)  # after levelling: the limiter and the DC removal must not leave a step at either edge
+        return x.astype(np.float32)
+    if ent['kind'] == 'music':
+        x = x * min(1.0, 10 ** (-1.0 / 20) / (np.max(np.abs(x)) + 1e-12))  # the music module has already set loudness; just hold the true-peak margin
+        return x.astype(np.float32)
+    return master(x, ent['kind'])
+
+
+def render_task(args):
+    sid, v, force, key_cache, out_dir, tmp = args
+    ent = table()[sid]
+    rel = rel_of(sid, v, ent)
+    ogg = Path(out_dir) / (rel + '.ogg')
+    key = hashlib.sha1(f"{code_hash(getattr(ent['fn'], '__module__', 'sounds'))}|{sid}|{v}|{ent['kind']}|{ent['cls']}|{ent['n']}".encode()).hexdigest()[:16]
+    if not force and ogg.exists() and key_cache.get(rel) == key:
+        return rel, key, None, False
+    global rng
+    rng = np.random.default_rng(zlib.crc32(rel.encode()))
+    x = finish(ent['fn'](v), ent, sid)
+    if sid in LEVEL and ent['style'] == 'legacy':
+        r0 = 20 * np.log10(np.sqrt(np.mean(x ** 2)))
+        if r0 > LEVEL[sid]: x = (x * 10 ** ((LEVEL[sid] - r0) / 20)).astype(np.float32)
+    wav = Path(tmp) / (rel.replace('/', '_') + '.wav')
+    sf.write(wav, x, SR, subtype='FLOAT')
+    q = 3 if ent['kind'] == 'music' else 4
+    encode(wav, ogg, x.ndim == 2, 2.5 if ent['kind'] == 'music' else q)
+    rms = 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
+    line = f'{rel:44s} {len(x) / SR:6.2f}s  peak {20 * np.log10(np.abs(x).max()):5.1f} dB  rms {rms:5.1f} dB  {ogg.stat().st_size / 1024:7.1f} KB'
+    return rel, key, (line, str(wav)), True
+
+
 def main():
     global rng
     ap = argparse.ArgumentParser()
     ap.add_argument('--review'); ap.add_argument('--sheet'); ap.add_argument('--only')
+    ap.add_argument('--force', action='store_true', help='ignore the cache (and re-render the frozen loops)')
+    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 4) - 2))
+    ap.add_argument('--prefix', help='render only ids starting with this')
     a = ap.parse_args()
-    ids = java_ids()
-    assert set(ids) == set(SOUNDS), ('Sounds.IDS and the table differ', set(ids) ^ set(SOUNDS))
+    tbl = table()
+    ids = list(tbl)
+    jids = set(java_ids())
+    sset = ROOT / 'src/main/java/br/noctis/SoundSet.java'
+    if sset.exists(): jids |= set(re.findall(r'"([a-z0-9_.]+)"', sset.read_text(encoding='utf8')))
+    if not (a.only or a.prefix):  # region.* loops are frozen files from the old oath_audio.py and live only in sounds.json
+        lost = sorted(i for i in jids - set(ids) if not i.startswith('region.'))
+        assert not lost, ('ids the Java code registers but no generator makes', lost)
+    pending = [i for i in ids if i not in jids]
     assert shutil.which('ffmpeg'), 'ffmpeg not on PATH'
     only = set(a.only.split(',')) if a.only else None
     out_dir = ASSETS / 'sounds'
     review = Path(a.review) if a.review else None
     if review: review.mkdir(parents=True, exist_ok=True)
-    table, stats = {}, []
+    cache_p = ROOT / 'build' / 'sound_cache.json'
+    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+    tasks = []
+    for sid in ids:
+        ent = tbl[sid]
+        if only and sid not in only: continue
+        if a.prefix and not sid.startswith(a.prefix): continue
+        for v in range(ent['n']):
+            rel = rel_of(sid, v, ent)
+            frozen = sid.startswith(FROZEN) and (out_dir / (rel + '.ogg')).exists() and not a.force
+            if frozen: continue
+            tasks.append((sid, v))
+    stats = []; fresh = 0
+    import multiprocessing as mp
     with tempfile.TemporaryDirectory() as tmp:
-        for sid in ids:
-            fn, count, kind = SOUNDS[sid]
-            cat, name = sid.split('.', 1)
-            refs = []
-            for v in range(count):
-                rel = f'{cat}/{name}_{v + 1}'
-                ogg = out_dir / (rel + '.ogg')
-                refs.append((rel, ogg))
-                if only and sid not in only: continue
-                rng = np.random.default_rng(zlib.crc32(rel.encode()))
-                x = master(fn(v), kind)
-                if sid in LEVEL:
-                    r0 = 20 * np.log10(np.sqrt(np.mean(x ** 2)))
-                    if r0 > LEVEL[sid]: x = (x * 10 ** ((LEVEL[sid] - r0) / 20)).astype(np.float32)
-                wav = Path(tmp) / (rel.replace('/', '_') + '.wav')
-                sf.write(wav, x, SR, subtype='FLOAT')
-                encode(wav, ogg, x.ndim == 2, 3 if kind == 'music' else 4)
-                if review: shutil.copy(wav, review / wav.name)
-                rms = 20 * np.log10(np.sqrt(np.mean(x ** 2)))
-                stats.append(f'{rel:32s} {len(x) / SR:6.2f}s  peak {20 * np.log10(np.abs(x).max()):5.1f} dB  rms {rms:5.1f} dB  {ogg.stat().st_size / 1024:7.1f} KB')
-                print(stats[-1], flush=True)
-            entry = {}
-            if cat not in NO_SUBTITLE: entry['subtitle'] = 'subtitles.noctis.' + sid
-            stream = kind in ('music', 'ambient')
-            entry['sounds'] = [{'name': 'noctis:' + r, 'stream': True} if stream else 'noctis:' + r for r, _ in refs]
-            table[sid] = entry
-    # sounds.json also holds the events of tools/oath_audio.py (voice.*, skill.*, lord.0-8, ...): merge, never replace
+        jobs = [(s, v, a.force, cache, str(out_dir), tmp) for s, v in tasks]
+        if a.jobs > 1 and len(jobs) > 3:
+            with mp.Pool(a.jobs) as pool:
+                results = pool.imap_unordered(render_task, jobs, chunksize=2)
+                for rel, key, st, did in results:
+                    cache[rel] = key
+                    if st:
+                        stats.append(st[0]); fresh += 1
+                        if review: shutil.copy(st[1], review / Path(st[1]).name)
+        else:
+            for j in jobs:
+                rel, key, st, did = render_task(j)
+                cache[rel] = key
+                if st:
+                    stats.append(st[0]); fresh += 1
+                    if review: shutil.copy(st[1], review / Path(st[1]).name)
+    for s in sorted(stats): print(s)
+    cache_p.parent.mkdir(exist_ok=True); cache_p.write_text(json.dumps(cache, indent=0))
+    print(f'rendered {fresh} of {sum(tbl[s]["n"] for s in ids)} files ({len(tasks) - fresh} cached)')
+    # ---- sounds.json: merge, never replace (tools/oath_audio.py's region.* loops live there too)
+    out = {}
+    for sid in ids:
+        ent = tbl[sid]; cat = sid.split('.')[0]
+        refs = [rel_of(sid, v, ent) for v in range(ent['n'])]
+        e = {}
+        if cat not in NO_SUBTITLE and ent['sub'] is not False: e['subtitle'] = 'subtitles.noctis.' + (ent['sub_key'] or sid)
+        stream = ent['kind'] in ('music', 'ambient')
+        e['sounds'] = [{'name': 'noctis:' + r, 'stream': True} if stream else 'noctis:' + r for r in refs]
+        out[sid] = e
     sj = ASSETS / 'sounds.json'
     merged = json.loads(sj.read_text(encoding='utf8')) if sj.is_file() else {}
-    merged.update(table)
-    sj.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
-    update_lang(ids)
-    # verification: every id has an entry, every file exists, channel layout and duration are sane
-    total = 0
+    merged.update(out)
+    if not only and not a.prefix:
+        sj.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
+        update_lang(ids)
+    # ---- verification
+    total = 0; used = set()
     for sid in ids:
-        kind = SOUNDS[sid][2]
-        for s in table[sid]['sounds']:
-            p = out_dir / ((s['name'] if isinstance(s, dict) else s).split(':')[1] + '.ogg')
+        ent = tbl[sid]
+        for s in out[sid]['sounds']:
+            p = out_dir / ((s['name'] if isinstance(s, dict) else s).split(':')[1] + '.ogg'); used.add(p.resolve())
+            if (only and sid not in only) or (a.prefix and not sid.startswith(a.prefix)): continue
             assert p.is_file(), p
             info = sf.info(p)
             assert info.format == 'OGG' and info.subtype == 'VORBIS', (p, info.format, info.subtype)
-            assert info.channels == (2 if kind == 'music' else 1), (p, info.channels)
-            assert .1 < info.duration < (200 if kind == 'music' else 40), (p, info.duration)
-            total += p.stat().st_size
-    files = sum(len(table[s]['sounds']) for s in ids)
-    print(f'{len(ids)} sound events, {files} files, {total / 1e6:.2f} MB')
-    assert total < 25e6
-    if review: (review / 'stats.txt').write_text('\n'.join(stats) + '\n')
+            assert info.channels == (2 if ent['kind'] == 'music' else 1), (p, info.channels)
+            assert .1 < info.duration < (240 if ent['kind'] == 'music' else 40), (p, info.duration)
+    for e in merged.values():  # region.* and anything else the table does not own
+        for s in e['sounds']:
+            p = out_dir / ((s['name'] if isinstance(s, dict) else s).split(':')[1] + '.ogg')
+            used.add(p.resolve())
+    if not only and not a.prefix:
+        stale = [p for p in out_dir.rglob('*.ogg') if p.resolve() not in used]
+        for p in stale: p.unlink()
+        for d in sorted({p.parent for p in stale}, key=lambda q: -len(str(q))):
+            try: d.rmdir()
+            except OSError: pass
+        print(f'removed {len(stale)} stale files')
+    total = sum(p.stat().st_size for p in out_dir.rglob('*.ogg'))
+    print(f'{len(ids)} sound events ({len(pending)} not yet registered in Java: see docs/SOUND_HOOKS.md), {len(used)} files, {total / 1e6:.2f} MB')
+    assert total < 60e6
+    if review and stats: (review / 'stats.txt').write_text('\n'.join(sorted(stats)) + '\n')
     if a.sheet:
-        sheet([(sid, [out_dir / ((s['name'] if isinstance(s, dict) else s).split(':')[1] + '.ogg') for s in table[sid]['sounds']]) for sid in ids], a.sheet)
+        sel = [sid for sid in ids if (not only or sid in only) and (not a.prefix or sid.startswith(a.prefix))]
+        sheet([(sid, [out_dir / ((s['name'] if isinstance(s, dict) else s).split(':')[1] + '.ogg') for s in out[sid]['sounds']]) for sid in sel], a.sheet)
         print('sheet ->', a.sheet)
 
 

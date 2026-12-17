@@ -1,0 +1,80 @@
+{
+ "id": "ulf_4a",
+ "nodes": {
+  "bread": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4a.bread"
+  },
+  "count": {
+   "line": "noctis.dlg.ulf_4a.count",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "esteem:+4"
+     ],
+     "go": "hunt",
+     "text": "noctis.dlg.ulf_4a.count.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "sorry",
+     "text": "noctis.dlg.ulf_4a.count.o2"
+    }
+   ]
+  },
+  "hunt": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4a.hunt"
+  },
+  "law": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4a.law"
+  },
+  "sorry": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4a.sorry"
+  },
+  "start": {
+   "line": "noctis.dlg.ulf_4a.start",
+   "options": [
+    {
+     "go": "count",
+     "text": "noctis.dlg.ulf_4a.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:bread*6",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "bread",
+     "if": [
+      "item:minecraft:bread*6"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_4a.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.ulf_4a.start.o2.why"
+    },
+    {
+     "go": "law",
+     "text": "noctis.dlg.ulf_4a.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "ulf",
+ "tags": [
+  "char:ulf",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_ulf_3",
+  "needs:flag:ulf_exposed"
+ ]
+}

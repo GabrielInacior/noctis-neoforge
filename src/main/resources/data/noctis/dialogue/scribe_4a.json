@@ -1,0 +1,56 @@
+{
+ "id": "scribe_4a",
+ "nodes": {
+  "guarded": {
+   "end": true,
+   "line": "noctis.dlg.scribe_4a.guarded"
+  },
+  "ours": {
+   "end": true,
+   "line": "noctis.dlg.scribe_4a.ours"
+  },
+  "right": {
+   "end": true,
+   "line": "noctis.dlg.scribe_4a.right"
+  },
+  "start": {
+   "line": "noctis.dlg.scribe_4a.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "quest.start:amends"
+     ],
+     "go": "ours",
+     "text": "noctis.dlg.scribe_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "guarded",
+     "if": [
+      "flag:scribe_guarded"
+     ],
+     "show": true,
+     "text": "noctis.dlg.scribe_4a.start.o2",
+     "why": "noctis.dlg.scribe_4a.start.o2.why"
+    },
+    {
+     "do": [
+      "quest.start:masquerade"
+     ],
+     "go": "right",
+     "text": "noctis.dlg.scribe_4a.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "scribe",
+ "tags": [
+  "char:scribe",
+  "faction:dawn",
+  "arc:4a",
+  "kind:masq",
+  "needs:flag:seen_scribe_3",
+  "needs:flag:masq_scribe_printed"
+ ]
+}

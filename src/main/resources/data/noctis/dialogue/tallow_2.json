@@ -1,0 +1,108 @@
+{
+ "id": "tallow_2",
+ "nodes": {
+  "gerd": {
+   "line": "noctis.dlg.tallow_2.gerd",
+   "options": [
+    {
+     "do": [
+      "flag:tallow_widow_lie",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "kindly",
+     "text": "noctis.dlg.tallow_2.gerd.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:tallow_widow_truth",
+      "conscience:+1",
+      "esteem:+2"
+     ],
+     "go": "goat",
+     "text": "noctis.dlg.tallow_2.gerd.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:funeral",
+      "conscience:-2",
+      "esteem:+10"
+     ],
+     "go": "name",
+     "text": "noctis.dlg.tallow_2.gerd.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "goat": {
+   "end": true,
+   "line": "noctis.dlg.tallow_2.goat",
+   "speaker": "narrator"
+  },
+  "kindly": {
+   "end": true,
+   "line": "noctis.dlg.tallow_2.kindly"
+  },
+  "name": {
+   "end": true,
+   "line": "noctis.dlg.tallow_2.name",
+   "speaker": "narrator"
+  },
+  "robbed": {
+   "line": "noctis.dlg.tallow_2.robbed",
+   "options": [
+    {
+     "go": "gerd",
+     "text": "noctis.dlg.tallow_2.robbed.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:-2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.tallow_2.robbed.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.tallow_2.start",
+   "options": [
+    {
+     "go": "gerd",
+     "text": "noctis.dlg.tallow_2.start.o1"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "gerd",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_2.start.o2",
+     "why": "noctis.dlg.tallow_2.start.o2.why"
+    },
+    {
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "robbed",
+     "text": "noctis.dlg.tallow_2.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "tallow",
+ "tags": [
+  "char:tallow",
+  "faction:ashen",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_tallow_1"
+ ]
+}

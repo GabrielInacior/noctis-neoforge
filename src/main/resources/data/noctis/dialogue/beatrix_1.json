@@ -1,0 +1,121 @@
+{
+ "id": "beatrix_1",
+ "nodes": {
+  "blunt": {
+   "line": "noctis.dlg.beatrix_1.blunt",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "obey",
+     "text": "noctis.dlg.beatrix_1.blunt.o1"
+    },
+    {
+     "go": "family",
+     "text": "noctis.dlg.beatrix_1.blunt.o2"
+    }
+   ]
+  },
+  "family": {
+   "line": "noctis.dlg.beatrix_1.family",
+   "options": [
+    {
+     "do": [
+      "esteem:+2",
+      "conscience:-1"
+     ],
+     "go": "obey",
+     "text": "noctis.dlg.beatrix_1.family.o1"
+    },
+    {
+     "do": [
+      "rumour:hale_hidden_brother"
+     ],
+     "go": "nodate",
+     "if": [
+      "conscience<=-1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_1.family.o2",
+     "why": "noctis.dlg.beatrix_1.family.o2.why"
+    }
+   ]
+  },
+  "nodate": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_1.nodate"
+  },
+  "obey": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_1.obey"
+  },
+  "pig": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_1.pig"
+  },
+  "smell": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_1.smell"
+  },
+  "start": {
+   "line": "noctis.dlg.beatrix_1.start",
+   "options": [
+    {
+     "go": "work",
+     "text": "noctis.dlg.beatrix_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:beatrix_met_as_equal",
+      "esteem:+2"
+     ],
+     "go": "blunt",
+     "text": "noctis.dlg.beatrix_1.start.o2"
+    },
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "smell",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_1.start.o3",
+     "why": "noctis.dlg.beatrix_1.start.o3.why"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.beatrix_1.start.o4"
+    }
+   ]
+  },
+  "work": {
+   "line": "noctis.dlg.beatrix_1.work",
+   "options": [
+    {
+     "do": [
+      "rumour:hale_hidden_brother"
+     ],
+     "go": "pig",
+     "text": "noctis.dlg.beatrix_1.work.o1"
+    },
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "obey",
+     "text": "noctis.dlg.beatrix_1.work.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "char:beatrix",
+  "faction:dawn",
+  "arc:1",
+  "kind:arc"
+ ]
+}

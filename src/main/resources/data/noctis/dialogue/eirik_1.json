@@ -1,0 +1,64 @@
+{
+ "id": "eirik_1",
+ "nodes": {
+  "dead": {
+   "end": true,
+   "line": "noctis.dlg.eirik_1.dead"
+  },
+  "living": {
+   "end": true,
+   "line": "noctis.dlg.eirik_1.living"
+  },
+  "start": {
+   "line": "noctis.dlg.eirik_1.start",
+   "options": [
+    {
+     "do": [
+      "give:minecraft:honey_bottle*2",
+      "esteem:bjorn:+2"
+     ],
+     "go": "living",
+     "text": "noctis.dlg.eirik_1.start.o1"
+    },
+    {
+     "go": "dead",
+     "text": "noctis.dlg.eirik_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:eirik_third_cup"
+     ],
+     "go": "third",
+     "text": "noctis.dlg.eirik_1.start.o3"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+4"
+     ],
+     "go": "still",
+     "if": [
+      "line:arcanum"
+     ],
+     "show": true,
+     "text": "noctis.dlg.eirik_1.start.o4",
+     "why": "noctis.dlg.eirik_1.start.o4.why"
+    }
+   ]
+  },
+  "still": {
+   "end": true,
+   "line": "noctis.dlg.eirik_1.still"
+  },
+  "third": {
+   "end": true,
+   "line": "noctis.dlg.eirik_1.third"
+  }
+ },
+ "speaker": "eirik",
+ "tags": [
+  "char:eirik",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:1"
+ ]
+}

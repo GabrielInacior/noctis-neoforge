@@ -1,0 +1,89 @@
+{
+ "id": "thaddeus_4a",
+ "nodes": {
+  "broke": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4a.broke",
+   "speaker": "narrator"
+  },
+  "come": {
+   "line": "noctis.dlg.thaddeus_4a.come",
+   "options": [
+    {
+     "go": "row",
+     "text": "noctis.dlg.thaddeus_4a.come.o1"
+    }
+   ]
+  },
+  "over": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4a.over",
+   "speaker": "narrator"
+  },
+  "row": {
+   "line": "noctis.dlg.thaddeus_4a.row",
+   "options": [
+    {
+     "do": [
+      "flag:thaddeus_last_boat_taken",
+      "quest.complete:escort",
+      "conscience:-2",
+      "esteem:pale:+4"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.thaddeus_4a.row.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:thaddeus_last_boat_taken",
+      "quest.complete:escort",
+      "grudge:+3"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.thaddeus_4a.row.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.thaddeus_4a.start",
+   "options": [
+    {
+     "go": "row",
+     "text": "noctis.dlg.thaddeus_4a.start.o1"
+    },
+    {
+     "go": "come",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_4a.start.o2",
+     "why": "noctis.dlg.thaddeus_4a.start.o2.why"
+    },
+    {
+     "do": [
+      "esteem:pale:-2"
+     ],
+     "go": "wait",
+     "text": "noctis.dlg.thaddeus_4a.start.o3"
+    }
+   ]
+  },
+  "wait": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4a.wait"
+  }
+ },
+ "speaker": "thaddeus",
+ "tags": [
+  "char:thaddeus",
+  "faction:pale",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_thaddeus_3",
+  "needs:!flag:thaddeus_extorted"
+ ]
+}

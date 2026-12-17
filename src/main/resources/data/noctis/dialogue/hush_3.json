@@ -1,0 +1,122 @@
+{
+ "id": "hush_3",
+ "nodes": {
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.hush_3.come",
+   "speaker": "narrator"
+  },
+  "end_of": {
+   "line": "noctis.dlg.hush_3.end_of",
+   "options": [
+    {
+     "do": [
+      "flag:hush_warned_skarn",
+      "quest.start:amends",
+      "conscience:-1"
+     ],
+     "go": "warn",
+     "text": "noctis.dlg.hush_3.end_of.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hush_let_it_come",
+      "conscience:+2",
+      "rumour:blood_moon_omen"
+     ],
+     "go": "come",
+     "text": "noctis.dlg.hush_3.end_of.o2",
+     "weight": "major"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hush_3.end_of.o3"
+    }
+   ]
+  },
+  "open": {
+   "line": "noctis.dlg.hush_3.open",
+   "options": [
+    {
+     "go": "end_of",
+     "text": "noctis.dlg.hush_3.open.o1"
+    },
+    {
+     "do": [
+      "flag:hush_warned_skarn",
+      "quest.start:amends",
+      "conscience:-1"
+     ],
+     "go": "warn",
+     "text": "noctis.dlg.hush_3.open.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.hush_3.start",
+   "options": [
+    {
+     "go": "end_of",
+     "text": "noctis.dlg.hush_3.start.o1"
+    },
+    {
+     "go": "open",
+     "if": [
+      "flag:skarn_king_lie_exposed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_3.start.o2",
+     "why": "noctis.dlg.hush_3.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+3"
+     ],
+     "go": "end_of",
+     "text": "noctis.dlg.hush_3.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "want": {
+   "line": "noctis.dlg.hush_3.want",
+   "options": [
+    {
+     "do": [
+      "flag:hush_warned_skarn",
+      "quest.start:amends",
+      "conscience:-2",
+      "esteem:+10"
+     ],
+     "go": "warn",
+     "text": "noctis.dlg.hush_3.want.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hush_let_it_come",
+      "esteem:+6"
+     ],
+     "go": "come",
+     "text": "noctis.dlg.hush_3.want.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "warn": {
+   "end": true,
+   "line": "noctis.dlg.hush_3.warn"
+  }
+ },
+ "speaker": "hush",
+ "tags": [
+  "char:hush",
+  "faction:ashen",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_hush_2"
+ ]
+}

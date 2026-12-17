@@ -1,0 +1,126 @@
+{
+ "id": "nem_taunt_pack",
+ "nodes": {
+  "laugh": {
+   "line": "noctis.dlg.nem_taunt_pack.laugh",
+   "options": [
+    {
+     "do": [
+      "ripple:3d:nemesis_returns"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_taunt_pack.laugh.o1"
+    }
+   ]
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.nem_taunt_pack.leave",
+   "speaker": "narrator"
+  },
+  "moon": {
+   "line": "noctis.dlg.nem_taunt_pack.moon",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:-1"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.nem_taunt_pack.moon.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "throat",
+     "text": "noctis.dlg.nem_taunt_pack.moon.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "rage": {
+   "line": "noctis.dlg.nem_taunt_pack.rage",
+   "options": [
+    {
+     "do": [
+      "grudge:+2",
+      "rumour:nemesis_secrets"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_taunt_pack.rage.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "throat",
+     "text": "noctis.dlg.nem_taunt_pack.rage.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "song": {
+   "line": "noctis.dlg.nem_taunt_pack.song",
+   "options": [
+    {
+     "do": [
+      "esteem:+3",
+      "conscience:-1"
+     ],
+     "go": "laugh",
+     "text": "noctis.dlg.nem_taunt_pack.song.o1"
+    },
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "throat",
+     "text": "noctis.dlg.nem_taunt_pack.song.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nem_taunt_pack.start",
+   "options": [
+    {
+     "go": "song",
+     "text": "noctis.dlg.nem_taunt_pack.start.o1"
+    },
+    {
+     "go": "throat",
+     "text": "noctis.dlg.nem_taunt_pack.start.o2"
+    },
+    {
+     "go": "rage",
+     "if": [
+      "trait:berserker"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_taunt_pack.start.o3",
+     "why": "noctis.dlg.nem_taunt_pack.start.o3.why"
+    },
+    {
+     "go": "moon",
+     "if": [
+      "moon:full"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_taunt_pack.start.o4",
+     "why": "noctis.dlg.nem_taunt_pack.start.o4.why"
+    }
+   ]
+  },
+  "throat": {
+   "end": true,
+   "line": "noctis.dlg.nem_taunt_pack.throat"
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:pack",
+  "needs:nemesis:exists",
+  "trigger:nemesis_taunt"
+ ]
+}

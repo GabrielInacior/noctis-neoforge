@@ -1,0 +1,124 @@
+{
+ "id": "fenwick_3",
+ "nodes": {
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_3.broken"
+  },
+  "choose": {
+   "line": "noctis.dlg.fenwick_3.choose",
+   "options": [
+    {
+     "confirm": "noctis.dlg.fenwick_3.choose.o1.confirm",
+     "do": [
+      "flag:fenwick_dose_broken",
+      "conscience:-1",
+      "esteem:thorns:-8",
+      "rumour:court_wine_numb"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.fenwick_3.choose.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:fenwick_dose_tapered",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "taper",
+     "text": "noctis.dlg.fenwick_3.choose.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:fenwick_dose_kept",
+      "conscience:+2",
+      "esteem:thorns:+5"
+     ],
+     "go": "keep",
+     "text": "noctis.dlg.fenwick_3.choose.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "deaf": {
+   "line": "noctis.dlg.fenwick_3.deaf",
+   "options": [
+    {
+     "do": [
+      "flag:fenwick_wine_docile"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.fenwick_3.deaf.o1"
+    }
+   ]
+  },
+  "keep": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_3.keep"
+  },
+  "ledger": {
+   "line": "noctis.dlg.fenwick_3.ledger",
+   "options": [
+    {
+     "go": "told",
+     "text": "noctis.dlg.fenwick_3.ledger.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.fenwick_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:fenwick_wine_docile"
+     ],
+     "go": "ledger",
+     "if": [
+      "flag:fenwick_read_ledger"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_3.start.o1",
+     "why": "noctis.dlg.fenwick_3.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:fenwick_wine_docile"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.fenwick_3.start.o2"
+    },
+    {
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "deaf",
+     "text": "noctis.dlg.fenwick_3.start.o3"
+    }
+   ]
+  },
+  "taper": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_3.taper"
+  },
+  "told": {
+   "line": "noctis.dlg.fenwick_3.told",
+   "options": [
+    {
+     "go": "choose",
+     "text": "noctis.dlg.fenwick_3.told.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "fenwick",
+ "tags": [
+  "char:fenwick",
+  "faction:thorns",
+  "arc:3",
+  "kind:arc",
+  "needs:level>=55",
+  "needs:flag:seen_fenwick_2"
+ ]
+}

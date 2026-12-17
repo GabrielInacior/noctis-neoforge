@@ -1,0 +1,154 @@
+{
+ "id": "gideon_confession_2",
+ "nodes": {
+  "ashes": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.ashes"
+  },
+  "creed": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.creed"
+  },
+  "deliver": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.deliver"
+  },
+  "ends": {
+   "line": "noctis.dlg.gideon_confession_2.ends",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "conscience:-1"
+     ],
+     "go": "ashes",
+     "if": [
+      "flag:vamp_ending_ashes"
+     ],
+     "text": "noctis.dlg.gideon_confession_2.ends.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:supply",
+      "esteem:penitent:+3"
+     ],
+     "go": "exile",
+     "if": [
+      "flag:wolf_ending_exile"
+     ],
+     "text": "noctis.dlg.gideon_confession_2.ends.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "rumour:player_feared"
+     ],
+     "go": "deliver",
+     "if": [
+      "flag:hunt_ending_results"
+     ],
+     "text": "noctis.dlg.gideon_confession_2.ends.o3"
+    },
+    {
+     "go": "small",
+     "text": "noctis.dlg.gideon_confession_2.ends.o4"
+    }
+   ]
+  },
+  "exile": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.exile"
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.mercy"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.no"
+  },
+  "results": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.results"
+  },
+  "small": {
+   "line": "noctis.dlg.gideon_confession_2.small",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "throne",
+     "if": [
+      "flag:sat_throne"
+     ],
+     "text": "noctis.dlg.gideon_confession_2.small.o1"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.gideon_confession_2.small.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_confession_2.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+3"
+     ],
+     "go": "creed",
+     "if": [
+      "flag:oath_creed"
+     ],
+     "text": "noctis.dlg.gideon_confession_2.start.o1"
+    },
+    {
+     "do": [
+      "esteem:penitent:+5",
+      "quest.start:hunt"
+     ],
+     "go": "mercy",
+     "if": [
+      "flag:oath_mercy"
+     ],
+     "text": "noctis.dlg.gideon_confession_2.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:silver_ingot*2",
+      "conscience:-1"
+     ],
+     "go": "results",
+     "if": [
+      "flag:oath_results"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_confession_2.start.o3",
+     "why": "noctis.dlg.gideon_confession_2.start.o3.why"
+    },
+    {
+     "go": "ends",
+     "text": "noctis.dlg.gideon_confession_2.start.o4"
+    }
+   ]
+  },
+  "throne": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_2.throne"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:7",
+  "needs:flag:seen_gideon_confession"
+ ]
+}

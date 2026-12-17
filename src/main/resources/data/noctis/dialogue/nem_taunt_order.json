@@ -1,0 +1,129 @@
+{
+ "id": "nem_taunt_order",
+ "nodes": {
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.nem_taunt_order.fight"
+  },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.nem_taunt_order.later"
+  },
+  "roof": {
+   "line": "noctis.dlg.nem_taunt_order.roof",
+   "options": [
+    {
+     "do": [
+      "conscience:-2",
+      "grudge:-1",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.nem_taunt_order.roof.o1"
+    },
+    {
+     "do": [
+      "conscience:+2",
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_order.roof.o2"
+    }
+   ]
+  },
+  "some": {
+   "line": "noctis.dlg.nem_taunt_order.some",
+   "options": [
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_order.some.o1"
+    },
+    {
+     "do": [
+      "ripple:3d:nemesis_returns"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.nem_taunt_order.some.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nem_taunt_order.start",
+   "options": [
+    {
+     "go": "some",
+     "text": "noctis.dlg.nem_taunt_order.start.o1"
+    },
+    {
+     "go": "roof",
+     "text": "noctis.dlg.nem_taunt_order.start.o2"
+    },
+    {
+     "go": "venal",
+     "if": [
+      "trait:venal"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_taunt_order.start.o3",
+     "why": "noctis.dlg.nem_taunt_order.start.o3.why"
+    },
+    {
+     "go": "zealot",
+     "if": [
+      "trait:zealot"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_taunt_order.start.o4",
+     "why": "noctis.dlg.nem_taunt_order.start.o4.why"
+    }
+   ]
+  },
+  "venal": {
+   "line": "noctis.dlg.nem_taunt_order.venal",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:emerald*16",
+      "grudge:-2",
+      "rumour:nemesis_secrets"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_taunt_order.venal.o1"
+    },
+    {
+     "do": [
+      "rumour:nemesis_secrets",
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_order.venal.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "zealot": {
+   "line": "noctis.dlg.nem_taunt_order.zealot",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_order.zealot.o1"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:order",
+  "needs:nemesis:exists",
+  "trigger:nemesis_taunt"
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "id": "chv_3",
+ "nodes": {
+  "article": {
+   "line": "noctis.dlg.chv_3.article",
+   "options": [
+    {
+     "do": [
+      "quest.start:masquerade",
+      "flag:chv_breach_bought",
+      "esteem:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chv_3.article.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:masquerade"
+     ],
+     "go": "room",
+     "text": "noctis.dlg.chv_3.article.o2"
+    }
+   ]
+  },
+  "buy": {
+   "end": true,
+   "line": "noctis.dlg.chv_3.buy"
+  },
+  "dominate": {
+   "end": true,
+   "line": "noctis.dlg.chv_3.dominate"
+  },
+  "kill": {
+   "end": true,
+   "line": "noctis.dlg.chv_3.kill"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.chv_3.lie"
+  },
+  "loophole": {
+   "line": "noctis.dlg.chv_3.loophole",
+   "options": [
+    {
+     "do": [
+      "quest.start:masquerade"
+     ],
+     "go": "room",
+     "text": "noctis.dlg.chv_3.loophole.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "room": {
+   "line": "noctis.dlg.chv_3.room",
+   "options": [
+    {
+     "do": [
+      "flag:chv_breach_dead",
+      "conscience:+2",
+      "esteem:vesper:+4"
+     ],
+     "go": "kill",
+     "text": "noctis.dlg.chv_3.room.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*30",
+      "flag:chv_breach_bought",
+      "conscience:-1",
+      "ripple:6d:witness_talks"
+     ],
+     "go": "buy",
+     "if": [
+      "item:minecraft:emerald*30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_3.room.o2",
+     "weight": "major",
+     "why": "noctis.dlg.chv_3.room.o2.why"
+    },
+    {
+     "do": [
+      "flag:chv_breach_dominated"
+     ],
+     "go": "dominate",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_3.room.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chv_3.room.o3.why"
+    },
+    {
+     "do": [
+      "flag:chv_breach_lied",
+      "conscience:-2"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.chv_3.room.o4",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_3.start",
+   "options": [
+    {
+     "go": "loophole",
+     "text": "noctis.dlg.chv_3.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_3.start.o2"
+    },
+    {
+     "do": [
+      "quest.start:masquerade"
+     ],
+     "go": "room",
+     "text": "noctis.dlg.chv_3.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "article",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_3.start.o4",
+     "why": "noctis.dlg.chv_3.start.o4.why"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.chv_3.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:masquerade"
+     ],
+     "go": "room",
+     "text": "noctis.dlg.chv_3.why.o1",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "seraphine",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:seraphine",
+  "arc:3",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_2"
+ ]
+}

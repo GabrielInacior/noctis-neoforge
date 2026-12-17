@@ -1,0 +1,80 @@
+{
+ "id": "cormac_4b",
+ "nodes": {
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4b.burn",
+   "speaker": "narrator"
+  },
+  "copy": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4b.copy"
+  },
+  "done": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4b.done",
+   "speaker": "narrator"
+  },
+  "quiet": {
+   "line": "noctis.dlg.cormac_4b.quiet",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_read_aloud",
+      "conscience:-2",
+      "esteem:cinder:+4"
+     ],
+     "go": "done",
+     "text": "noctis.dlg.cormac_4b.quiet.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:cinder:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.cormac_4b.quiet.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.cormac_4b.start",
+   "options": [
+    {
+     "go": "quiet",
+     "text": "noctis.dlg.cormac_4b.start.o1"
+    },
+    {
+     "do": [
+      "esteem:cinder:+4"
+     ],
+     "go": "copy",
+     "if": [
+      "flag:cormac_book_copied"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cormac_4b.start.o2",
+     "why": "noctis.dlg.cormac_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+3"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.cormac_4b.start.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "cormac",
+ "tags": [
+  "char:cormac",
+  "faction:cinder",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_cormac_3",
+  "needs:flag:cormac_book_closed"
+ ]
+}

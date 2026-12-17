@@ -1,0 +1,131 @@
+{
+ "id": "double_1",
+ "nodes": {
+  "broke": {
+   "end": true,
+   "line": "noctis.dlg.double_1.broke",
+   "speaker": "narrator"
+  },
+  "envy": {
+   "line": "noctis.dlg.double_1.envy",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "flag:double_looked"
+     ],
+     "go": "show",
+     "text": "noctis.dlg.double_1.envy.o1"
+    },
+    {
+     "do": [
+      "flag:double_refused_life",
+      "conscience:+1"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.double_1.envy.o2"
+    }
+   ]
+  },
+  "home": {
+   "line": "noctis.dlg.double_1.home",
+   "options": [
+    {
+     "do": [
+      "flag:double_looked"
+     ],
+     "go": "show",
+     "text": "noctis.dlg.double_1.home.o1"
+    },
+    {
+     "go": "envy",
+     "text": "noctis.dlg.double_1.home.o2"
+    },
+    {
+     "do": [
+      "flag:double_refused_life"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.double_1.home.o3"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.double_1.refuse"
+  },
+  "show": {
+   "end": true,
+   "line": "noctis.dlg.double_1.show",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.double_1.start",
+   "options": [
+    {
+     "go": "home",
+     "text": "noctis.dlg.double_1.start.o1"
+    },
+    {
+     "go": "trick",
+     "text": "noctis.dlg.double_1.start.o2"
+    },
+    {
+     "go": "throat",
+     "if": [
+      "conscience>=10"
+     ],
+     "show": true,
+     "text": "noctis.dlg.double_1.start.o3",
+     "why": "noctis.dlg.double_1.start.o3.why"
+    }
+   ]
+  },
+  "throat": {
+   "line": "noctis.dlg.double_1.throat",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "envy",
+     "text": "noctis.dlg.double_1.throat.o1"
+    },
+    {
+     "do": [
+      "flag:double_broken",
+      "conscience:+3"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.double_1.throat.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "trick": {
+   "line": "noctis.dlg.double_1.trick",
+   "options": [
+    {
+     "go": "home",
+     "text": "noctis.dlg.double_1.trick.o1"
+    },
+    {
+     "do": [
+      "flag:double_broken",
+      "conscience:+2"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.double_1.trick.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "double",
+ "tags": [
+  "char:double",
+  "arc:1",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

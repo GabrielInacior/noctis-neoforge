@@ -1,0 +1,205 @@
+"""Offline simulation of the Nemesis ecosystem, used to tune the constants in docs/NEMESIS.md before they are coded in Java.
+
+    python tools/nemesis_sim.py [days] [seeds]
+
+It plays nine factions for N in-game days: daily xp, raids (with losses and scars), the player's three signature events
+(killed by a Nemesis, fled, won), weekly rival duels, fear and exile, and succession. It prints per rank: the share of
+seats that are filled, the average tenure in days, deaths per 100 days; and the share of Nemeses that are scarred.
+Targets (what feels alive): rank 3 to 6 seats 85 to 100 percent filled, no faction ever without a rank 6 or two
+Elders at once, a rank 4+ Nemesis lives 40 to 150 days, a rank 2 or 3 lives 15 to 60, fewer than 12 percent of
+Nemeses die in any week with no player action.
+"""
+import random
+import statistics
+import sys
+from collections import defaultdict
+
+SEATS = {6: 1, 5: 2, 4: 4, 3: 6, 2: 8}
+XPCOST = {2: 60, 3: 160, 4: 320, 5: 560, 6: 900}      # xp needed to stand in a seat of that rank
+P = dict(daily_post=8, daily_settlement=20, raid_xp=60, raid_loss=20, raid_death=0.05, duel_week=0.35, fear_decay=2,
+         player_events=0.4)                              # player_events: events per day for the whole world
+
+
+class N:
+    __slots__ = ('id', 'f', 'rank', 'xp', 'kills', 'scars', 'fear', 'alive', 'born', 'ranked', 'state', 'until', 'usurper')
+    _id = 0
+
+    def __init__(self, f, rank, day):
+        N._id += 1
+        self.id, self.f, self.rank, self.xp, self.kills, self.scars, self.fear = N._id, f, rank, XPCOST.get(rank, 0), 0, 0, 0
+        self.alive, self.born, self.ranked, self.state, self.until, self.usurper = True, day, day, 'ok', 0, False
+
+    def power(self):
+        return 40 * self.rank + self.xp / 20 + 4 * self.scars + 8 * self.kills - self.fear
+
+
+def fill(world, f, day, rng, stats):
+    """Succession: top down so a vacancy pulls the chain up."""
+    for r in (6, 5, 4, 3, 2):
+        seat = [n for n in world[f] if n.alive and n.rank == r and n.state != 'exiled']
+        while len(seat) < SEATS[r]:
+            pool = [n for n in world[f] if n.alive and n.rank == r - 1 and n.state != 'exiled' and n.xp >= XPCOST[r]]
+            step = 1
+            if not pool:
+                pool = [n for n in world[f] if n.alive and n.rank == r - 2 and n.state != 'exiled' and n.xp >= XPCOST[r] * .8]
+                step = 2
+            if not pool:
+                if r > 2:
+                    break
+                pool = [n for n in world[f] if n.alive and n.rank == 1 and n.xp >= XPCOST[2]]
+            if not pool:
+                # a grunt who earned a name enters the roster
+                if r == 2:
+                    g = N(f, 2, day)
+                    world[f].append(g)
+                    seat.append(g)
+                    continue
+                break
+            best = max(pool, key=lambda n: n.power())
+            stats['tenure'][best.rank].append(day - best.ranked)
+            best.rank = min(6, best.rank + step)
+            best.ranked, best.usurper = day, step == 2
+            seat.append(best)
+
+
+def run(days, seed):
+    rng = random.Random(seed)
+    N._id = 0
+    world = {f: [] for f in range(9)}
+    for f in range(9):
+        for r, c in SEATS.items():
+            for _ in range(c):
+                world[f].append(N(f, r, 0))
+        for _ in range(6):
+            world[f].append(N(f, 1, 0))
+    stats = dict(deaths=defaultdict(int), tenure=defaultdict(list), vac=defaultdict(int), samples=0, rank6_gap_days=0, week_deaths=[])
+    week_dead = 0
+    for day in range(1, days + 1):
+        for f in range(9):
+            ros = world[f]
+            alive = [n for n in ros if n.alive]
+            for n in alive:
+                if n.state in ('wounded', 'hiding') and day >= n.until:
+                    n.state = 'ok'
+                if n.state == 'ok':
+                    n.xp += P['daily_post'] + (P['daily_settlement'] if n.rank >= 3 and rng.random() < .5 else 0)
+                n.fear = max(0, n.fear - P['fear_decay'])
+                if n.fear > 90 and n.state != 'exiled':
+                    n.state = 'exiled'
+                    stats['deaths']['exile'] += 1
+            # a raid every ~4 days per faction: the commander is the strongest rank 3-5 available
+            if rng.random() < .25:
+                led = [n for n in alive if n.state == 'ok' and 3 <= n.rank <= 5]
+                if led:
+                    c = max(led, key=lambda n: n.power() + rng.random() * 30)
+                    win = rng.random() < .6
+                    if win:
+                        c.xp += P['raid_xp']
+                    else:
+                        c.xp = max(0, c.xp - P['raid_loss'])
+                        c.scars += 1 if rng.random() < .3 else 0
+                    if rng.random() < (P['raid_death'] if win else P['raid_death'] * 2.5):
+                        c.alive = False
+                        stats['deaths'][c.rank] += 1
+                        week_dead += 1
+                    elif not win and rng.random() < .3:
+                        c.state, c.until = 'wounded', day + rng.randint(1, 3)
+                # lesser units fall too
+                for n in rng.sample(alive, min(2, len(alive))):
+                    if n.rank <= 2 and rng.random() < .04 and n.alive:
+                        n.alive = False
+                        stats['deaths'][n.rank] += 1
+                        week_dead += 1
+            # weekly duels between a rival pair of the same rank
+            if day % 7 == 0:
+                by = defaultdict(list)
+                for n in ros:
+                    if n.alive and n.state == 'ok' and n.rank >= 2:
+                        by[n.rank].append(n)
+                for r, pool in by.items():
+                    if len(pool) >= 2 and rng.random() < P['duel_week']:
+                        a, b = rng.sample(pool, 2)
+                        if abs(a.power() - b.power()) > 60:
+                            continue
+                        w, l = (a, b) if a.power() + rng.gauss(0, 25) > b.power() + rng.gauss(0, 25) else (b, a)
+                        w.xp += 40
+                        w.scars += 1 if rng.random() < .4 else 0
+                        if rng.random() < .35:
+                            l.alive = False
+                            stats['deaths'][l.rank] += 1
+                            week_dead += 1
+                        else:
+                            l.state, l.until = 'wounded', day + rng.randint(2, 5)
+                            l.fear += 10
+            fill(world, f, day, rng, stats)
+            # new fledglings join as the camp grows
+            if sum(1 for n in ros if n.alive and n.rank == 1) < 6:
+                ros.append(N(f, 1, day))
+        # the player's signature events anywhere in the world
+        for _ in range(int(P['player_events']) + (1 if rng.random() < P['player_events'] % 1 else 0)):
+            f = rng.randrange(9)
+            alive = [n for n in world[f] if n.alive and n.state == 'ok']
+            if alive:
+                n = rng.choice(alive)
+                ev = rng.random()
+                if ev < .45:                          # killed the player
+                    n.xp += 80
+                    n.kills += 1
+                    n.scars += 1 if rng.random() < .3 else 0
+                elif ev < .7:                         # player fled
+                    n.xp += 25
+                    n.fear = max(0, n.fear - 5)
+                else:                                 # player won
+                    if n.rank >= 2:
+                        n.alive = False
+                        stats['deaths'][n.rank] += 1
+                        week_dead += 1
+                        for o in world[f]:
+                            if o.alive and o.rank >= 3:
+                                o.fear += 10
+                    else:
+                        n.alive = False
+        if day % 7 == 0:
+            alive_n = sum(1 for f in world for n in world[f] if n.alive and n.rank >= 2)
+            stats['week_deaths'].append(week_dead / max(1, alive_n))
+            week_dead = 0
+        if day > 20:
+            stats['samples'] += 1
+            for f in range(9):
+                for r, c in SEATS.items():
+                    stats['vac'][r] += c - sum(1 for n in world[f] if n.alive and n.rank == r and n.state != 'exiled')
+                if not any(n.alive and n.rank == 6 for n in world[f]):
+                    stats['rank6_gap_days'] += 1
+        # prune the dead (the chronicle keeps them; the sim does not need them)
+        if day % 30 == 0:
+            for f in range(9):
+                world[f] = [n for n in world[f] if n.alive]
+    return world, stats
+
+
+def main():
+    days = int(sys.argv[1]) if len(sys.argv) > 1 else 300
+    seeds = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+    agg = defaultdict(list)
+    for s in range(seeds):
+        world, st = run(days, s)
+        for r in SEATS:
+            filled = 1 - st['vac'][r] / (st['samples'] * 9 * SEATS[r])
+            agg['fill%d' % r].append(filled * 100)
+            if st['tenure'][r]:
+                agg['tenure%d' % r].append(statistics.mean(st['tenure'][r]))
+            agg['deaths%d' % r].append(st['deaths'][r] / days * 100 / 9)
+        agg['r6gap'].append(st['rank6_gap_days'] / (st['samples'] * 9) * 100)
+        agg['weekdeath'].append(statistics.mean(st['week_deaths']) * 100)
+        agg['exiles'].append(st['deaths']['exile'] / days * 100 / 9)
+        al = [n for f in world for n in world[f] if n.alive and n.rank >= 2]
+        agg['scarred'].append(100 * sum(1 for n in al if n.scars) / max(1, len(al)))
+    print(f'{days} days, {seeds} seeds, nine factions; P={P}')
+    for r in (6, 5, 4, 3, 2):
+        t = statistics.mean(agg['tenure%d' % r]) if agg['tenure%d' % r] else float('nan')
+        print(f'  rank {r}: seats filled {statistics.mean(agg["fill%d" % r]):5.1f}%  tenure {t:6.1f} d  deaths/100d/faction {statistics.mean(agg["deaths%d" % r]):5.2f}')
+    print(f'  no Sovereign: {statistics.mean(agg["r6gap"]):.1f}% of faction-days; weekly deaths (rank 2+): {statistics.mean(agg["weekdeath"]):.1f}%; exiles/100d/faction {statistics.mean(agg["exiles"]):.2f}; scarred: {statistics.mean(agg["scarred"]):.0f}%')
+
+
+if __name__ == '__main__':
+    main()

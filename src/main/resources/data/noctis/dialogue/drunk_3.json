@@ -1,0 +1,78 @@
+{
+ "id": "drunk_3",
+ "nodes": {
+  "home": {
+   "end": true,
+   "line": "noctis.dlg.drunk_3.home"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.drunk_3.lie",
+   "speaker": "narrator"
+  },
+  "silent": {
+   "end": true,
+   "line": "noctis.dlg.drunk_3.silent"
+  },
+  "stand": {
+   "end": true,
+   "line": "noctis.dlg.drunk_3.stand",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.drunk_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:masq_drunk_believed",
+      "esteem:+8",
+      "conscience:-2",
+      "rumour:masq_drunk_tales",
+      "ripple:3d:witness_talks"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.drunk_3.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.drunk_3.start.o2"
+    },
+    {
+     "confirm": "noctis.dlg.drunk_3.start.o3.confirm",
+     "do": [
+      "flag:drunk_told_lie",
+      "conscience:+3",
+      "ripple:5d:set_drunk_grave"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.drunk_3.start.o3",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "home",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.drunk_3.start.o4",
+     "why": "noctis.dlg.drunk_3.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "drunk",
+ "tags": [
+  "char:drunk",
+  "faction:dawn",
+  "arc:3",
+  "kind:masq",
+  "needs:flag:seen_drunk_2"
+ ]
+}

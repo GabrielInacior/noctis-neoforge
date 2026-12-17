@@ -1,0 +1,74 @@
+{
+ "id": "vharn_leave",
+ "nodes": {
+  "cut": {
+   "line": "noctis.dlg.vharn_leave.cut",
+   "options": [
+    {
+     "go": "waiting",
+     "text": "noctis.dlg.vharn_leave.cut.o1"
+    }
+   ]
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.vharn_leave.leave"
+  },
+  "name": {
+   "line": "noctis.dlg.vharn_leave.name",
+   "options": [
+    {
+     "do": [
+      "flag:vharn_stoker_named",
+      "conscience:-1",
+      "give:noctis:spirit_pearl*1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.vharn_leave.name.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.vharn_leave.start",
+   "options": [
+    {
+     "do": [
+      "flag:vharn_bellows_cut",
+      "conscience:-1"
+     ],
+     "go": "cut",
+     "text": "noctis.dlg.vharn_leave.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.vharn_leave.start.o2"
+    },
+    {
+     "go": "name",
+     "if": [
+      "flag:vharn_heart_refused"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vharn_leave.start.o3",
+     "why": "noctis.dlg.vharn_leave.start.o3.why"
+    }
+   ]
+  },
+  "waiting": {
+   "end": true,
+   "line": "noctis.dlg.vharn_leave.waiting"
+  }
+ },
+ "speaker": "vharn_stoker",
+ "tags": [
+  "char:vharn_stoker",
+  "kind:boss",
+  "boss:vharn",
+  "phase:leave",
+  "needs:flag:boss_vharn_slain",
+  "trigger:boss_post"
+ ]
+}

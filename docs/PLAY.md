@@ -8,6 +8,10 @@ Open the survival inventory with **E**. The four buttons open your pact book, th
 
 A boss lair signals its awakening with a shrinking particle ring. All eligible party members must move more than 14 blocks from the marker to interrupt the three-second countdown. A spectator cannot start a fight.
 
+## Arts of another bloodline
+
+Scholars of other houses sell Art Scrolls. Earn standing with the house, then ask a scholar to see its wares. If it has nothing for you yet, it says what is missing. Right-click a scroll to read it and open the Art Library (**L**): the art waits under Foreign arts. It binds and casts like your own, for half again as much energy and a third longer cooldown. An Elixir of Oblivion makes you forget it.
+
 ## Building with glass
 
 Find **Noctis • Architecture** in Creative. Surround dye with eight matching stained glass blocks to craft 16 panes. Red and purple use Vesper glass, light blue uses Frost glass and yellow uses Dawn glass. Build a flat rectangle with one design. Three wide and five high form a scene. A three-by-three square forms a rose. A single row or column makes a border. Use stone between panels to frame individual images. Keep connected groups at or below 256 pieces.

@@ -1,0 +1,116 @@
+{
+ "id": "kethra_2",
+ "nodes": {
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.kethra_2.burn",
+   "speaker": "narrator"
+  },
+  "buy": {
+   "end": true,
+   "line": "noctis.dlg.kethra_2.buy"
+  },
+  "collect": {
+   "end": true,
+   "line": "noctis.dlg.kethra_2.collect"
+  },
+  "knew": {
+   "line": "noctis.dlg.kethra_2.knew",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.kethra_2.knew.o1"
+    }
+   ]
+  },
+  "late": {
+   "line": "noctis.dlg.kethra_2.late",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.kethra_2.late.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.kethra_2.start",
+   "options": [
+    {
+     "do": [
+      "esteem:cinder:+3"
+     ],
+     "go": "knew",
+     "if": [
+      "flag:ottoline_debts_to_cinder"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_2.start.o1",
+     "why": "noctis.dlg.kethra_2.start.o1.why"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.kethra_2.start.o2"
+    },
+    {
+     "do": [
+      "esteem:cinder:-1"
+     ],
+     "go": "late",
+     "text": "noctis.dlg.kethra_2.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "why": {
+   "line": "noctis.dlg.kethra_2.why",
+   "options": [
+    {
+     "do": [
+      "flag:kethra_collector",
+      "quest.start:bounty",
+      "esteem:cinder:+5",
+      "esteem:vesper:-6",
+      "conscience:+2"
+     ],
+     "go": "collect",
+     "text": "noctis.dlg.kethra_2.why.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:cinder_opal*8",
+      "flag:kethra_paper_bought",
+      "esteem:vesper:+3"
+     ],
+     "go": "buy",
+     "if": [
+      "item:noctis:cinder_opal*8"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_2.why.o2",
+     "weight": "major",
+     "why": "noctis.dlg.kethra_2.why.o2.why"
+    },
+    {
+     "do": [
+      "flag:kethra_paper_burnt",
+      "esteem:cinder:-5",
+      "esteem:vesper:+8",
+      "conscience:-2"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.kethra_2.why.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "kethra",
+ "tags": [
+  "char:kethra",
+  "faction:cinder",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_kethra_1"
+ ]
+}

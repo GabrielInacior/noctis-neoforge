@@ -1,0 +1,64 @@
+{
+ "id": "witness_priest_2a",
+ "nodes": {
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_2a.go"
+  },
+  "notyours": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_2a.notyours"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_priest_2a.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "esteem:+4",
+      "conscience:-1"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.witness_priest_2a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "notyours",
+     "text": "noctis.dlg.witness_priest_2a.start.o2"
+    },
+    {
+     "do": [
+      "quest.start:funeral",
+      "esteem:+8",
+      "conscience:-1"
+     ],
+     "go": "together",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_priest_2a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.witness_priest_2a.start.o3.why"
+    }
+   ]
+  },
+  "together": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_2a.together",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "witness_priest",
+ "tags": [
+  "char:witness_priest",
+  "faction:dawn",
+  "arc:2a",
+  "kind:masq",
+  "needs:flag:seen_witness_priest_1",
+  "needs:flag:witness_priest_freed"
+ ]
+}

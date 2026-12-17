@@ -167,10 +167,10 @@ final class Enchants {
 
   /** Lifesteal for the blow that landed. */
   static void dealt(LivingDamageEvent.Post e) {
-    if (!(e.getSource().getEntity() instanceof LivingEntity att) || att.level().isClientSide() || e.getNewDamage() <= 0) return;
+    if (!(e.getSource().getEntity() instanceof LivingEntity att) || att.level().isClientSide() || e.getHealthDamage() <= 0) return;
     var w = weapon(e.getSource(), att);
     int edge = level(w, "sanguine_edge");
-    if (edge > 0) att.heal((float) (e.getNewDamage() * .05f * edge * boost(att, "sanguine_edge")));
+    if (edge > 0) att.heal((float) (e.getHealthDamage() * .05f * edge * boost(att, "sanguine_edge")));
   }
 
   /** Armour: Garlic Ward answers vampires, Beast Hide and Thorned Skin are in the data. */

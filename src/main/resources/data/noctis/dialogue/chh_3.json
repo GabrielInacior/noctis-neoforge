@@ -1,0 +1,184 @@
+{
+ "id": "chh_3",
+ "nodes": {
+  "article": {
+   "line": "noctis.dlg.chh_3.article",
+   "options": [
+    {
+     "go": "call",
+     "text": "noctis.dlg.chh_3.article.o1"
+    },
+    {
+     "go": "burn",
+     "text": "noctis.dlg.chh_3.article.o2"
+    }
+   ]
+  },
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.chh_3.broken"
+  },
+  "burn": {
+   "line": "noctis.dlg.chh_3.burn",
+   "options": [
+    {
+     "do": [
+      "flag:chh_article_nine_kept",
+      "conscience:+1",
+      "esteem:+2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.chh_3.burn.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_article_nine_kept",
+      "conscience:+2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.chh_3.burn.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "call": {
+   "line": "noctis.dlg.chh_3.call",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "inside",
+     "text": "noctis.dlg.chh_3.call.o1",
+     "weight": "major"
+    },
+    {
+     "go": "burn",
+     "text": "noctis.dlg.chh_3.call.o2"
+    },
+    {
+     "go": "chute",
+     "text": "noctis.dlg.chh_3.call.o3"
+    }
+   ],
+   "speaker": "npc"
+  },
+  "chute": {
+   "line": "noctis.dlg.chh_3.chute",
+   "options": [
+    {
+     "do": [
+      "flag:chh_article_nine_lied",
+      "conscience:-1"
+     ],
+     "go": "lied",
+     "text": "noctis.dlg.chh_3.chute.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_article_nine_broken",
+      "esteem:+2"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.chh_3.chute.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "front": {
+   "line": "noctis.dlg.chh_3.front",
+   "options": [
+    {
+     "go": "broken",
+     "text": "noctis.dlg.chh_3.front.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "inside": {
+   "line": "noctis.dlg.chh_3.inside",
+   "options": [
+    {
+     "do": [
+      "flag:chh_article_nine_broken",
+      "esteem:+1"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.chh_3.inside.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_article_nine_broken",
+      "conscience:-1"
+     ],
+     "go": "front",
+     "text": "noctis.dlg.chh_3.inside.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.chh_3.kept"
+  },
+  "lied": {
+   "end": true,
+   "line": "noctis.dlg.chh_3.lied"
+  },
+  "net": {
+   "line": "noctis.dlg.chh_3.net",
+   "options": [
+    {
+     "do": [
+      "flag:chh_article_nine_broken",
+      "conscience:-1",
+      "esteem:+1"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.chh_3.net.o1",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_3.start",
+   "options": [
+    {
+     "go": "call",
+     "text": "noctis.dlg.chh_3.start.o1"
+    },
+    {
+     "go": "article",
+     "text": "noctis.dlg.chh_3.start.o2"
+    },
+    {
+     "go": "burn",
+     "text": "noctis.dlg.chh_3.start.o3"
+    },
+    {
+     "go": "net",
+     "if": [
+      "art:net_launcher"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_3.start.o4",
+     "why": "noctis.dlg.chh_3.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "edric",
+ "tags": [
+  "char:edric",
+  "faction:dawn",
+  "arc:3",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_2"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every faction keeps an **Order**: six ranks of named people, from a crowd at the bottom to one head at the top. They earn experience, rise, feud, duel each other and die whether you are there or not. Press `I` to open the **Clans** screen (the key can be changed in Controls)."
+  },
+  {
+   "t": "h",
+   "text": "How you meet one"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "One comes looking for you. From Blood Level 5, with a pact, out in the world, a minor Nemesis of a rival pact will find you within a few minutes of play. After the first, at most one a day.",
+    "A faction fighter who kills you earns a name, if it did not have one, and remembers it.",
+    "A [[raids_overview|raid]] is led by two of them."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why one comes back"
+  },
+  {
+   "t": "p",
+   "text": "When it reaches you it speaks first, and the conversation says why it came: it killed you, you ran, you spared it, you took its rank, you killed one of its own, or you are simply on its ground. The same history is in its file under **Between you**."
+  },
+  {
+   "t": "h",
+   "text": "Reading the screen"
+  },
+  {
+   "t": "table",
+   "head": [
+    "What you did",
+    "What you know"
+   ],
+   "rows": [
+    [
+     "Nothing",
+     "A question mark in a seat"
+    ],
+    [
+     "Met them",
+     "Name, face, where they were last seen"
+    ],
+    [
+     "Fought them",
+     "Their traits, without the weaknesses"
+    ],
+    [
+     "Saw a weakness work",
+     "That weakness"
+    ],
+    [
+     "Spared or questioned them",
+     "Everything"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Nobody comes for you near your bed (two traits are the exception, and never before Blood Level 15), during a truce, or for three days after one has killed you. Under Blood Level 15 no single blow of a Nemesis takes more than about a third of your health."
+  }
+ ]
+}

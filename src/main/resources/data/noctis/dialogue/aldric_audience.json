@@ -1,0 +1,279 @@
+{
+ "id": "aldric_audience",
+ "nodes": {
+  "alys": {
+   "line": "noctis.dlg.aldric_audience.alys",
+   "options": [
+    {
+     "do": [
+      "rumour:aldric_doubt",
+      "conscience:-1"
+     ],
+     "go": "doubt",
+     "text": "noctis.dlg.aldric_audience.alys.o1"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "oath",
+     "text": "noctis.dlg.aldric_audience.alys.o2"
+    },
+    {
+     "go": "only",
+     "text": "noctis.dlg.aldric_audience.alys.o3"
+    }
+   ]
+  },
+  "beast": {
+   "line": "noctis.dlg.aldric_audience.beast",
+   "options": [
+    {
+     "go": "doubt",
+     "text": "noctis.dlg.aldric_audience.beast.o1"
+    },
+    {
+     "go": "gaze",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_audience.beast.o2",
+     "why": "noctis.dlg.aldric_audience.beast.o2.why"
+    },
+    {
+     "go": "expelled",
+     "text": "noctis.dlg.aldric_audience.beast.o3"
+    }
+   ]
+  },
+  "doubt": {
+   "line": "noctis.dlg.aldric_audience.doubt",
+   "options": [
+    {
+     "do": [
+      "esteem:dawn:+6",
+      "rumour:aldric_doubt"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.aldric_audience.doubt.o1",
+     "weight": "major"
+    },
+    {
+     "go": "expelled",
+     "text": "noctis.dlg.aldric_audience.doubt.o2"
+    }
+   ]
+  },
+  "expelled": {
+   "end": true,
+   "line": "noctis.dlg.aldric_audience.expelled"
+  },
+  "gaze": {
+   "line": "noctis.dlg.aldric_audience.gaze",
+   "options": [
+    {
+     "go": "expelled",
+     "text": "noctis.dlg.aldric_audience.gaze.o1"
+    },
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.aldric_audience.gaze.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "hale": {
+   "line": "noctis.dlg.aldric_audience.hale",
+   "options": [
+    {
+     "do": [
+      "esteem:dawn:+12",
+      "conscience:+2",
+      "grudge:-6",
+      "quest.start:hunt"
+     ],
+     "go": "informed",
+     "text": "noctis.dlg.aldric_audience.hale.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "doubt",
+     "text": "noctis.dlg.aldric_audience.hale.o2"
+    }
+   ]
+  },
+  "informed": {
+   "end": true,
+   "line": "noctis.dlg.aldric_audience.informed"
+  },
+  "kael": {
+   "end": true,
+   "line": "noctis.dlg.aldric_audience.kael"
+  },
+  "kin": {
+   "line": "noctis.dlg.aldric_audience.kin",
+   "options": [
+    {
+     "go": "doubt",
+     "text": "noctis.dlg.aldric_audience.kin.o1"
+    },
+    {
+     "go": "oath",
+     "text": "noctis.dlg.aldric_audience.kin.o2"
+    },
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.aldric_audience.kin.o3"
+    }
+   ]
+  },
+  "ledger": {
+   "line": "noctis.dlg.aldric_audience.ledger",
+   "options": [
+    {
+     "do": [
+      "flag:aldric_read_name"
+     ],
+     "go": "alys",
+     "text": "noctis.dlg.aldric_audience.ledger.o1"
+    },
+    {
+     "go": "hale",
+     "if": [
+      "flag:beatrix_hid_brother"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_audience.ledger.o2",
+     "why": "noctis.dlg.aldric_audience.ledger.o2.why"
+    },
+    {
+     "go": "oath",
+     "text": "noctis.dlg.aldric_audience.ledger.o3"
+    }
+   ]
+  },
+  "lesson": {
+   "line": "noctis.dlg.aldric_audience.lesson",
+   "options": [
+    {
+     "do": [
+      "teach:consecrate",
+      "esteem:dawn:+4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.aldric_audience.lesson.o1"
+    },
+    {
+     "go": "kael",
+     "text": "noctis.dlg.aldric_audience.lesson.o2"
+    }
+   ]
+  },
+  "oath": {
+   "line": "noctis.dlg.aldric_audience.oath",
+   "options": [
+    {
+     "confirm": "noctis.dlg.aldric_audience.oath.o1.confirm",
+     "do": [
+      "flag:aldric_blessed",
+      "esteem:dawn:+15",
+      "esteem:vesper:-8",
+      "esteem:frostfang:-8",
+      "give:noctis:sunstone*6",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.aldric_audience.oath.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "expelled",
+     "text": "noctis.dlg.aldric_audience.oath.o2"
+    }
+   ]
+  },
+  "only": {
+   "line": "noctis.dlg.aldric_audience.only",
+   "options": [
+    {
+     "do": [
+      "rumour:aldric_doubt",
+      "conscience:-1",
+      "esteem:dawn:-4"
+     ],
+     "go": "doubt",
+     "text": "noctis.dlg.aldric_audience.only.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "oath",
+     "text": "noctis.dlg.aldric_audience.only.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.aldric_audience.start",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.aldric_audience.start.o1"
+    },
+    {
+     "go": "kin",
+     "if": [
+      "line:dawn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_audience.start.o2",
+     "why": "noctis.dlg.aldric_audience.start.o2.why"
+    },
+    {
+     "go": "beast",
+     "text": "noctis.dlg.aldric_audience.start.o3"
+    },
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.aldric_audience.start.o4"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.aldric_audience.why",
+   "options": [
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.aldric_audience.why.o1"
+    },
+    {
+     "go": "lesson",
+     "if": [
+      "pact:hunter",
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_audience.why.o2",
+     "why": "noctis.dlg.aldric_audience.why.o2.why"
+    },
+    {
+     "go": "doubt",
+     "text": "noctis.dlg.aldric_audience.why.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "aldric",
+ "tags": [
+  "char:aldric",
+  "faction:dawn",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk"
+ ]
+}

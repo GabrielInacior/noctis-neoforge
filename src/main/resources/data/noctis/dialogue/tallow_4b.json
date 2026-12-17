@@ -1,0 +1,81 @@
+{
+ "id": "tallow_4b",
+ "nodes": {
+  "heal": {
+   "end": true,
+   "line": "noctis.dlg.tallow_4b.heal",
+   "speaker": "narrator"
+  },
+  "labels": {
+   "line": "noctis.dlg.tallow_4b.labels",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "last",
+     "text": "noctis.dlg.tallow_4b.labels.o1"
+    },
+    {
+     "do": [
+      "give:minecraft:bone*1",
+      "esteem:+6"
+     ],
+     "go": "last",
+     "text": "noctis.dlg.tallow_4b.labels.o2"
+    }
+   ]
+  },
+  "last": {
+   "end": true,
+   "line": "noctis.dlg.tallow_4b.last",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.tallow_4b.start",
+   "options": [
+    {
+     "go": "labels",
+     "text": "noctis.dlg.tallow_4b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:+12"
+     ],
+     "go": "heal",
+     "if": [
+      "art:rejuvenate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_4b.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.tallow_4b.start.o2.why"
+    },
+    {
+     "go": "true",
+     "if": [
+      "flag:tallow_shard_crown"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_4b.start.o3",
+     "why": "noctis.dlg.tallow_4b.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "true": {
+   "end": true,
+   "line": "noctis.dlg.tallow_4b.true"
+  }
+ },
+ "speaker": "tallow",
+ "tags": [
+  "char:tallow",
+  "faction:ashen",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_tallow_3",
+  "needs:!flag:tallow_shard_sold"
+ ]
+}

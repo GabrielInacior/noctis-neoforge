@@ -30,15 +30,23 @@ import net.minecraft.world.level.Level;
  * enough, and the higher the art's rank the more of each it takes. Lessons are sold as scrolls,
  * read once, and the art then joins the player's library and can be set on the quick wheel.
  * Only active arts are taught; the clan's great transformation never leaves its blood.
+ *
+ * <p>What a player was taught is the comma-separated id list {@code taught} in their Noctis data, so
+ * it survives a relog and death. A respec of the Blood Web keeps it; the Elixir of Oblivion erases it
+ * with the rest of the pact. A lesson in an art of the player's own blood (quests and dialogue give
+ * those) goes into the same list and is an ordinary art; a foreign one costs more to cast.
  */
 final class Lessons {
   static final String SCROLL = "art_scroll";
   static final String[] PACT_KEY = {"", "vampire", "wolf", "hunter"};
   /** Standing with the art's own bloodline needed to be taught, by rank 1..5. */
   static final int[] STANDING = {10, 25, 40, 60, 80};
-  /** Emeralds and Ichor a lesson costs, by rank 1..5. */
-  static final int[] EMERALDS = {12, 32, 64, 112, 176};
+  /** What a lesson costs, by rank 1..5. From rank 3 the price is in blocks: a payment slot holds 64. */
+  static final String[] COIN = {"minecraft:emerald", "minecraft:emerald", "minecraft:emerald_block", "minecraft:emerald_block", "minecraft:emerald_block"};
+  static final int[] PRICE = {12, 32, 8, 13, 20};
   static final int[] ICHOR = {0, 2, 4, 8, 12};
+  /** What foreign blood costs on every cast, over the art's own numbers. */
+  static final float ENERGY = 1.5f, COOLDOWN = 1.35f;
 
   static void init() {
     Foundry.items.put(SCROLL, ITEMS.registerItem(SCROLL, p -> new Scroll(p.stacksTo(1).rarity(Rarity.RARE))));
@@ -77,7 +85,18 @@ final class Lessons {
   }
 
   static boolean knows(Player p, Arts.Art a) {
-    return a.line() >= 0 && taught(p).contains(a.id());
+    return taught(p).contains(a.id());
+  }
+
+  /** An art of the player's own blood: a shared art of their pact, or an art of their bloodline. */
+  static boolean native_(ServerPlayer p, Arts.Art a) {
+    int line = Bloodline.line(p);
+    return a.pact() == get(p, "path") && (a.line() < 0 || line >= 0 && a.line() == line);
+  }
+
+  /** A taught foreign art the player can bind and cast as they are now: it needs a pact and a school. */
+  static boolean usable(ServerPlayer p, Arts.Art a) {
+    return get(p, "path") != 0 && Bloodline.line(p) >= 0 && foreign(p, a) && teachable(a) && knows(p, a);
   }
 
   static void learn(ServerPlayer p, Arts.Art a) {
@@ -94,12 +113,18 @@ final class Lessons {
 
   /** What stands between this student and the art, or null if nothing. */
   static Component refusal(ServerPlayer p, Arts.Art a, int teacherRank) {
+    return refusal(p, a, teacherRank, false);
+  }
+
+  /** {@code free} skips what has to be earned (standing, Blood Level): a creative player reading a scroll. */
+  static Component refusal(ServerPlayer p, Arts.Art a, int teacherRank, boolean free) {
     if (Bloodline.line(p) < 0) return T.tr("§7Swear an Oath first: blood with no school cannot hold a foreign art.");
     if (!teachable(a)) return T.tr("§7That art is bound to its clan's blood and cannot be taught.");
     if (!foreign(p, a)) return T.tr("§7That is already your own art.");
     if (knows(p, a)) return T.tr("§7You already know %s.", a.title());
     int rank = rank(a);
     if (teacherRank >= 0 && teacherRank < rank) return T.tr("§7Your teacher is too junior for a rank %s art.", rank);
+    if (free) return null;
     int standing = OathStanding.standing(p, a.line());
     if (standing < STANDING[rank - 1]) return T.tr("§7%s does not trust you enough: standing %s of %s needed.", Bloodline.LINES[a.line()].title(), standing, STANDING[rank - 1]);
     if (Web.level(p) < levelNeeded(a)) return T.tr("§7Your blood is too young for it: Blood Level %s needed.", levelNeeded(a));
@@ -126,17 +151,66 @@ final class Lessons {
     return art(o.getResult()) != null;
   }
 
-  /** The lessons a scholar offers this student: arts of the scholar's own clan, within the scholar's rank. */
+  /** The highest rank a scholar teaches: one above their own, like the rest of a resident's wares. */
+  static int reach(Denizens.Denizen teacher) {
+    return teacher.rank() + 1;
+  }
+
+  /** The lessons a scholar offers this student: arts of the scholar's own clan that nothing stands in the way of. */
   static List<MerchantOffer> offers(Denizens.Denizen teacher, ServerPlayer p) {
     var out = new ArrayList<MerchantOffer>();
-    if (Bloodline.line(p) < 0) return out;
+    if (teacher.role() != 3) return out;
     for (var a : Arts.ALL) {
-      if (!teachable(a) || !foreign(p, a) || knows(p, a) || !teaches(teacher.faction(), a.line())) continue;
+      if (!teachable(a) || !teaches(teacher.faction(), a.line()) || refusal(p, a, reach(teacher)) != null) continue;
       int rank = rank(a);
-      if (rank > teacher.rank() || OathStanding.standing(p, a.line()) < STANDING[rank - 1]) continue;
-      var emeralds = new ItemCost(Denizens.it("minecraft:emerald"), EMERALDS[rank - 1]);
+      var coin = new ItemCost(Denizens.it(COIN[rank - 1]), PRICE[rank - 1]);
       Optional<ItemCost> ichor = ICHOR[rank - 1] == 0 ? Optional.empty() : Optional.of(new ItemCost(Denizens.it("ichor"), ICHOR[rank - 1]));
-      out.add(new MerchantOffer(emeralds, ichor, scroll(a), 1, 8 * rank, 0f));
+      out.add(new MerchantOffer(coin, ichor, scroll(a), 1, 8 * rank, 0f));
+    }
+    out.sort(java.util.Comparator.comparingInt(o -> art(o.getResult()).level()));
+    return out;
+  }
+
+  /**
+   * Puts this customer's lessons at the top of a scholar's wares, replacing whatever the last customer
+   * was shown, and returns what the scholar has to say about them (nothing for any other resident).
+   */
+  static List<Component> prepare(Denizens.Denizen teacher, ServerPlayer p) {
+    var shelf = teacher.getOffers();
+    shelf.removeIf(Lessons::isScroll);
+    if (teacher.role() != 3) return List.of();
+    var mine = offers(teacher, p);
+    shelf.addAll(0, mine);
+    return explain(teacher, p, mine.size());
+  }
+
+  /** What the scholar says: how many lessons are open, and what stands before the nearest closed one. */
+  static List<Component> explain(Denizens.Denizen teacher, ServerPlayer p, int open) {
+    var out = new ArrayList<Component>();
+    var name = T.col(Denizens.FACTIONS[teacher.faction()].color(), teacher.getName());
+    Arts.Art next = null;
+    int taughtHere = 0, known = 0;
+    for (var a : Arts.ALL) {
+      if (!teachable(a) || !foreign(p, a) || !teaches(teacher.faction(), a.line())) continue;
+      taughtHere++;
+      if (knows(p, a)) {
+        known++;
+        continue;
+      }
+      if (refusal(p, a, reach(teacher)) != null && (next == null || a.level() < next.level())) next = a;
+    }
+    if (taughtHere == 0) {
+      out.add(T.tr("%s §7• “My house teaches its own blood, and that blood is already yours. Seek a scholar of another house for foreign arts.”", name));
+      return out;
+    }
+    if (known == taughtHere) {
+      out.add(T.tr("%s §7• “There is no art of mine that you do not already know.”", name));
+      return out;
+    }
+    if (open > 0) out.add(T.tr("%s §7• “Lessons I will sell you today: §f%s§7. They are at the top of my wares.”", name, open));
+    if (next != null) {
+      out.add(T.tr("%s §7• “I will not teach you %s yet.”", name, next.title()));
+      out.add(refusal(p, next, reach(teacher)));
     }
     return out;
   }
@@ -165,7 +239,7 @@ final class Lessons {
       var stack = p.getItemInHand(hand);
       var a = art(stack);
       if (a == null) return InteractionResult.FAIL;
-      var why = refusal(p, a, -1);
+      var why = refusal(p, a, -1, p.isCreative());
       if (why != null) {
         say(p, why);
         return InteractionResult.FAIL;
@@ -185,7 +259,7 @@ final class Lessons {
       out.accept(T.tr("§7%s • rank %s", Bloodline.LINES[a.line()].title(), rank));
       out.accept(a.desc());
       out.accept(T.tr("§8Needs: Blood Level %s, standing %s with the clan", levelNeeded(a), STANDING[rank - 1]));
-      out.accept(T.tr("§8Costs +50% energy and a longer cooldown."));
+      out.accept(T.tr("§8Costs +50% energy and +35% cooldown."));
       out.accept(T.tr("§7Use to learn."));
     }
   }

@@ -1,0 +1,75 @@
+{
+ "id": "sabine_4a",
+ "nodes": {
+  "ground": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4a.ground"
+  },
+  "next": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4a.next"
+  },
+  "night": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4a.night"
+  },
+  "owe": {
+   "end": true,
+   "line": "noctis.dlg.sabine_4a.owe"
+  },
+  "start": {
+   "line": "noctis.dlg.sabine_4a.start",
+   "options": [
+    {
+     "do": [
+      "teach:consecrate"
+     ],
+     "go": "ground",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sabine_4a.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.sabine_4a.start.o1.why"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+6",
+      "rumour:player_mercy"
+     ],
+     "go": "night",
+     "text": "noctis.dlg.sabine_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:escort",
+      "conscience:-1"
+     ],
+     "go": "next",
+     "text": "noctis.dlg.sabine_4a.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:penitent:+2"
+     ],
+     "go": "owe",
+     "text": "noctis.dlg.sabine_4a.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "sabine",
+ "tags": [
+  "char:sabine",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:4a",
+  "needs:flag:seen_sabine_3",
+  "needs:flag:sabine_kept"
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "gunnhild_2",
+ "nodes": {
+  "asked": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_2.asked"
+  },
+  "barrow": {
+   "line": "noctis.dlg.gunnhild_2.barrow",
+   "options": [
+    {
+     "do": [
+      "flag:gunnhild_shield_turned"
+     ],
+     "go": "turned",
+     "text": "noctis.dlg.gunnhild_2.barrow.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+6",
+      "give:noctis:skald_roundshield*1"
+     ],
+     "go": "faithful",
+     "text": "noctis.dlg.gunnhild_2.barrow.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "faithful": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_2.faithful"
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_2.refused"
+  },
+  "start": {
+   "line": "noctis.dlg.gunnhild_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:relic"
+     ],
+     "go": "barrow",
+     "text": "noctis.dlg.gunnhild_2.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.gunnhild_2.start.o2"
+    },
+    {
+     "do": [
+      "quest.start:relic",
+      "esteem:bjorn:+4"
+     ],
+     "go": "asked",
+     "if": [
+      "line:draugr"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_2.start.o3",
+     "why": "noctis.dlg.gunnhild_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-3"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.gunnhild_2.start.o4"
+    }
+   ]
+  },
+  "turned": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_2.turned",
+   "speaker": "narrator"
+  },
+  "why": {
+   "line": "noctis.dlg.gunnhild_2.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:relic"
+     ],
+     "go": "barrow",
+     "text": "noctis.dlg.gunnhild_2.why.o1"
+    },
+    {
+     "go": "refused",
+     "text": "noctis.dlg.gunnhild_2.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "gunnhild",
+ "tags": [
+  "char:gunnhild",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_gunnhild_1"
+ ]
+}

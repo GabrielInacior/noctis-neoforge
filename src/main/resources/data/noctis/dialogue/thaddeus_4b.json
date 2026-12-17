@@ -1,0 +1,101 @@
+{
+ "id": "thaddeus_4b",
+ "nodes": {
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4b.broken",
+   "speaker": "narrator"
+  },
+  "dead": {
+   "line": "noctis.dlg.thaddeus_4b.dead",
+   "options": [
+    {
+     "do": [
+      "flag:thaddeus_name_kept",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.thaddeus_4b.dead.o1"
+    },
+    {
+     "do": [
+      "esteem:pale:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.thaddeus_4b.dead.o2"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4b.kept",
+   "speaker": "narrator"
+  },
+  "list": {
+   "line": "noctis.dlg.thaddeus_4b.list",
+   "options": [
+    {
+     "do": [
+      "flag:thaddeus_name_kept",
+      "conscience:-2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.thaddeus_4b.list.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "give:noctis:veil_silver*10",
+      "esteem:pale:+5",
+      "conscience:+3",
+      "grudge:+5"
+     ],
+     "go": "sold",
+     "text": "noctis.dlg.thaddeus_4b.list.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4b.sold",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.thaddeus_4b.start",
+   "options": [
+    {
+     "go": "list",
+     "text": "noctis.dlg.thaddeus_4b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.thaddeus_4b.start.o2"
+    },
+    {
+     "go": "dead",
+     "if": [
+      "art:catacomb_shroud"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_4b.start.o3",
+     "why": "noctis.dlg.thaddeus_4b.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "thaddeus",
+ "tags": [
+  "char:thaddeus",
+  "faction:pale",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_thaddeus_2",
+  "needs:flag:thaddeus_exposed"
+ ]
+}

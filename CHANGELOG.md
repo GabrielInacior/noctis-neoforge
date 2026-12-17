@@ -1,5 +1,156 @@
 # Changelog
 
+## Nemesis: bodies, Clans screen, choices (17/12/2026)
+
+- Named enemies appear in the world with rank, scars and working traits, speak first and say why they came.
+- Fullscreen Clans screen (key I): hierarchy, files, land, feuds, chronicle.
+- A beaten Nemesis kneels: spare, humiliate, capture, turn or execute. Turned ones can be called; one that falls defending you is wounded for three days instead of dying.
+- Trophies, two Guide pages, strings in nine languages. Network registrar 8: client and server need the same jar.
+
+## Gehena: ribcages and fallen bones stay inside the chunks a feature may write
+
+- The two landmarks are centred on their origin (Wonders.anchor), which should end the "Detected setBlock in a far chunk" log spam and the clipped bones. Not yet observed in game.
+
+## Seats and scythes (17/12/2026)
+
+- **Fix:** a seated player sat about 1.3 blocks above the seat. A rider sits on the top of its vehicle, so `Decor` now places the top of the invisible stand at the seat surface and looks for the furniture block from there.
+- **Fix:** scythe blades pointed back at the holder in third person. `tools/held.py` turns the third-person hold of the scythes so the blade hooks forward; the scythe display models in `models/item/held/` were regenerated. First person is unchanged.
+
+![Seated on furniture, and the scythes in third person](docs/gallery/fix-seats-and-scythes.png)
+
+## The Elders of the Hall of Oaths (17/12/2026)
+
+You speak with a bloodline's Elder before you swear to it.
+
+- **Using an oath altar opens a conversation** with that bloodline's Elder, in the dialogue screen, with the great form behind the altar as the portrait. Ask what the blood gives, what it costs, what the Elder wants and what they think of two rival lines; **Arms and arts** shows the old preview (playstyle, weapon, Eternal armour, twelve arts) and comes back to the conversation.
+- **Thirteen Elders**, each written separately in en and pt_br: Countess Maren, Baba Rada, Mother Naamah, Steinar Unpaid, Hrodulf, Oona Who Answers, Dagan the Lean, Hesper Rootbound, Grandmaster Aldric, Marshal Dorcas Reed, Magister Quell, Mister Lamb, Jarl Bjarnulf. 39 scripts (first meeting, coming back after refusing, speaking to your own Elder), 286 nodes, in `tools/dialogue_src/scenes_oath_*.py`.
+- **The oath is a defining answer** with the confirmation box. After it the Elder has the last word, and leaving the conversation takes you home. What swearing does is unchanged: `Bloodline.swear` is still the only rule.
+- **Only from the altar.** `Hall.choose` answers only to a confirmed option of a server-side session at that bloodline's altar (`Elders`). `/noctis hall <line>` is gone; it swore from anywhere in the Hall.
+- **Fixed:** Bjornheim could not be sworn in the Hall (the command took lines 0 to 11 and Bjornheim is 12). The preview screen also had no playstyle text for it.
+- **Sworn players may visit.** `/noctis hall` works after the oath, except within ten seconds of being hurt, and the Hall does not heal or feed a sworn visitor. They can speak with their own Elder and cannot swear again.
+- **Slot grammar.** Quest text no longer says "16 Candle" / "16 Vela": an item with a count reads "Candle ×16". A slot that brings its own article no longer doubles it ("a a captain", "um um capitão"), and the most visible pt_br lines that assumed the gender of a Nemesis, an item or a place were reworded.
+- **pt_br:** the Blood Level label of the Art Library no longer runs under the Guide tab; it shortens, or gives way, to fit the space the tabs leave.
+- `DialogueNet.View` gained `oath`, the `hall_open` payload is gone, registrar version 7: client and server need the same JAR.
+- Screenshots: `docs/gallery/dialogue-elder-*.png`. Capture scene: `-PnoctisShowcase=elders`.
+
+## You can learn the arts of another bloodline (16/12/2026)
+
+`Lessons` existed and was wired to nothing. It is now playable.
+
+- **Buying.** A scholar of another house puts Art Scrolls at the top of its wares ("Show me what you have", or sneak + right-click) for the arts it will sell *that* customer today: standing 10 to 85 with the house, Blood Level 13 and up, and never more than one rank above the scholar. Below the bar it names the next art and says what is missing. Prices go from 12 emeralds to 20 emerald blocks, plus 2 to 12 ichor from rank 2.
+- **Reading.** Right-click the scroll. Standing and Blood Level are checked again (creative skips both). The art appears in the Art Library under *Foreign arts*, binds to any of the five slots, takes modifiers and earns mastery like a native one, and costs +50% energy and +35% cooldown.
+- **Keeping.** Lessons are player data (`taught`): they survive relog, death and a Blood Web reset. The Elixir of Oblivion erases them together with the Web.
+- **Quests** that reward an art teach it, or hand over the scroll if the player is not ready. Old `art_owed:` flags are paid out on the next tick.
+- **Item.** `noctis:art_scroll`, one icon per pact (`tools/scroll_icons.py`), listed in the main creative tab. All new text in the nine languages.
+- `Arts.Sync` gained a last field, `taught` (indices into `Arts.ALL`).
+
+![A scholar of the Lilin Coven selling scrolls to a Vesper vampire](docs/gallery/arts-foreign-trade.png)
+![Crimson Chain, a foreign art, bound to slot 1 in the Art Library](docs/gallery/arts-foreign-library.png)
+
+## You can talk to the people of the factions (16/12/2026)
+
+Dialogue phases D2 and D3 and a playable slice of D4 (docs/DIALOGUE.md).
+
+- **Right-click a resident** to open a conversation screen: portrait, name, rank and faction, the line typed out, numbered answers (keys 1-9, arrows and Enter, or the mouse). Locked answers say why. A defining answer asks for confirmation first. Sneak + right-click still opens the wares directly, and "Show me what you have" opens them from the conversation. Nobles keep their house contract as an answer.
+- **Story scenes.** The first resident of the right faction and role that somebody speaks to becomes a named character of the scripts (Bellamy Crowe is the first Vesper blood merchant, Lucan Ravenscar the first Vesper bladewright, and so on) and plays that character's arc in order, with flags, items, esteem, conscience, rumours and delayed ripples. A scene left in the middle resumes where it was.
+- **Work.** "I am looking for work" offers a quest that fits the resident, the player and the world: cull, supply, hunt or bounty against a living Nemesis within reach, relic, funeral (after a Nemesis of the house has died), amends (against a grudge). Accept, do it, and turn it in to the giver for silver and Blood XP.
+- **Journal** on `N` (rebindable): active, ready and finished quests with story, objectives, giver, deadline and reward, plus the major and defining choices made. Pin one quest to a small HUD tracker, or abandon one after a confirmation.
+- **Server-authoritative.** The client receives a page and answers with a number; session, page, distance, the resident, the option's conditions and the confirmation are checked on the server. Payloads in `DialogueNet`, registrar version 6: client and server need the same JAR.
+- Code: `Dialogue`, `DialogueScripts`, `DialogueQuests`, `Journals`, `DialogueNet` (common), `DialogueScreen`, `JournalScreen`, `DialogueClient`, `TextFill` (client). `QuestData` keeps seen scenes, paid options, heard rumours, the pinned quest and who became which character; the flag cap is 1024. Ripples named `set_<flag>` and `clear_<flag>` set and clear a flag.
+- The registered `dialogue.*` and `journal.*` sounds are called from the two screens.
+- 153 new interface strings in all nine languages. Scene and quest text stays en and pt_br.
+- Screenshots: `docs/gallery/dialogue-*.png`, `docs/gallery/journal-*.png`. Capture scene: `-PnoctisShowcase=dialogue`.
+- Not in this slice: escort, defence, masquerade, rivalry and succession quests; boss, Nemesis and place-triggered scenes; lore books.
+
+## The new sounds play in the game (16/12/2026)
+
+- The 64 events of the sound overhaul are registered. Wired: quest accepted / progress / complete / failed by tier, raid horns by faction and stage, a Nemesis' taunt and fall, heartbeat at low and critical health, the inside of blood, the Overworld night bed, Gehena's one-shots by biome, footsteps on flesh, bone, ash and sorrow ice, and music for the Limiar, the Hall of Oaths and boss fights.
+- Client-side sounds live in `SoundLoops.java`.
+
+## Every form changes the player's model (16/12/2026)
+
+- **Bug:** only the three innate forms told the client the player was transformed. Bat, True Wolf, Ancient, Primal and the thirteen supreme bloodline forms applied their buffs and scale on the server and the player kept their own skin.
+- **Fix:** `Forms.body` decides the rig stage for any active form (bat and True Wolf stage 1, the greater forms stage 3) and `Ledger.form` sends it. Bats show through their own Invisibility; Nosferatu and Phantom are hidden from others and translucent to their owner.
+- `FormStatsTest` walks every form art and fails if one has no body. All 20 photographed in a real client: `docs/gallery/forms-all-bodies.png`.
+
+## Minecraft 26.1.2 is the target (16/12/2026)
+
+- Minecraft 26.1 → **26.1.2**, NeoForge 26.1.0.19-beta → **26.1.2.130**, JEI (optional) 29.2 → 29.54.0.123, which needs the `mezz_config` library jar next to it.
+- API changes: `LivingDamageEvent.Post#getNewDamage` is now `getHealthDamage` (same value), `BlockEvent.BreakEvent` is now `BreakBlockEvent`.
+- NeoForge loads every file in `data/*/loot_modifiers/` by itself. The `global_loot_modifiers.json` index is gone, and `tools/gaps.py` and `tools/ores.py` no longer write it.
+
+## Sound overhaul (Claude, 16/12/2026, Python and assets only)
+
+Everything below is synthesised by `tools/sounds.py`; no samples, recordings or third-party audio. It has been **measured, not heard**: no person has listened to it yet, in or out of the game. No Java was changed.
+
+- Creature voices (67 fiends, the six shared fiend families, 10 lords, 6 sovereigns, sentries, guards, pact villagers) are rebuilt at 44.1 kHz on per-class models (beast, hound, ghoul, vampire, human, bone, wraith, bat, bird, insect, moth, stone, flesh, fire, monk) with more variants.
+- The 180 spell cues, 15 innate powers, 12 signatures and 3 transformations are rebuilt from element (what it is made of), shape (how it unfolds; novas pulse every 10 ticks and bursts every 8, as in `Spellcraft`) and school (the caster's accent).
+- Redesigned: Crimson Gate open, heartbeat and travel, the four Hall of Oaths cues, web/equip/refuse interface sounds, level up.
+- New score: two new `music.gehena` tracks behind the existing id, plus `music.limiar`, `music.hall`, `music.combat`, `music.boss`, `music.menu`, `music.hunters` (131 to 176 s, -14.1 to -16.6 LUFS, 1.2 to 1.5 MB each).
+- 64 new events (quest stingers by tier, dialogue, journal, Nemesis, raid horns, heartbeat loops, submerged blood, Gehena footsteps and ambient one-shots, night bed, the six new tracks) with subtitles in all nine language files. **They are not registered or played yet**; see [docs/SOUND_HOOKS.md](docs/SOUND_HOOKS.md).
+- Untouched: the `ambient.*` and `region.*` loops (byte-identical), and the designs of the `art.*`, `form.*`, `boss.*` and other older cues not listed above (some are re-levelled).
+- Measured on the 646 events that existed before: near-identical pairs 589 to 63, events starting on a step 118 to 1, loudness spread of `art.*` 6.1 to 0.7 dB and of the shared fiend idles 9.3 to 0.6 dB. Files 769 to 1352 (more variants); the whole folder is 1465 files and 33.8 MB (was 12.1 MB). Table: `docs/gallery/sound-metrics-before-after.png`; spectrograms: `docs/gallery/sound-voices-before-after.png`.
+- `tools/oath_audio.py` now refuses to run without `--legacy` (it would overwrite the new voices and spell cues).
+
+## English and Portuguese no longer mix
+
+- **Cause:** a Guide table cell written once in `tools/guide_src` is compiled as a literal and shown as is in every language. The patron bloodlines were written only in Portuguese, so the English game read "Casa Vesper" and "Sabá Lilin"; rules, ranges and key names were written only in English, so the Portuguese game read "Three days of peace, grudge -15" and "1 to 100".
+- **Guide:** every such cell now carries both languages. `tools/guide_check.py` fails on a literal that only reads in one language.
+- **Names in Portuguese:** boss names and titles, the bloodline weapons with their tiers, and the runes that were half translated ("Runa de Fortune") have Portuguese names. Boss and weapon names live in `tools/names_pt.py`, used by the dialogue build. The Latin codex titles and *Magnum Opus* stay.
+
+## Dialogue and quest text (Claude, 16/12/2026, text sources only)
+
+The writing for the dialogue and quest systems, in English and Brazilian Portuguese, as Python sources in `tools/dialogue_src/`. No Java, no lang files and no generated JSON were touched by this work; `tools/dialogue_build.py` has to be run once to publish it. Observed in a client: nothing.
+
+- **Implemented**: 293 scripts and 1,915 nodes (15 of them existed before): arcs for 27 named characters across the nine factions, three pact main stories, four elders, trial bosses, Sovereigns, the three Gehena kings, Vharn, Nyx and the Hollow Seraph, the Limiar, Masquerade witnesses and Nemesis encounters. 12 quest families in three pact voices (1,872 lines), 12 speaking tones (house, pack and order with 36 topics, the nine factions with 20) and 57 rumours with four retellings each.
+- **Implemented, checked statically**: `tools/dialogue_check.py` cross-checks art, trait, bloodline and item ids against the sources, flags read but never set, ripple handlers, rumour ids, quest slots and untranslated strings (0 errors; warnings are mostly outcome flags that nothing reads yet). `--registry` regenerates `docs/DIALOGUE_FLAGS.md`.
+- **Needs engine support**: scene selection by tags (`needs:`, `trigger:`, `boss:`, `phase:`, `tone:`), the automatic flags `seen_<scene>` and `boss_<id>_slain`, and the generic ripples `set_<flag>` / `clear_<flag>`. See `docs/DIALOGUE_FLAGS.md`.
+- **To be tested**: everything in game (routing, pacing, text fit in both languages). The Portuguese has had no native reader's pass.
+
+## Quest engine D1 (Claude, 16/12/2026)
+
+The server side of the quest system of `docs/DIALOGUE.md`: quests as data, their state machine, hooks, rewards, decisions with delayed consequences and the `/noctis quest` commands. There is no dialogue runtime, no screen and no generator yet (phases D2 to D4), so a player is offered nothing in normal play: quests start from the operator command or from code. Observed in a client: nothing.
+
+- **Implemented, tested (`QuestTest`, inside the `pactos` GameTest, 303 checks)**: `Quest` (OFFERED, ACTIVE, READY, COMPLETED, FAILED, EXPIRED, ABANDONED; idempotent transitions), `QuestData` (`SavedData` `noctis:quests`, a book per player: 5 active, 12 offered, 50 finished, 200 decisions, 64 pending ripples, 256 flags, 2048 books, clamped on load), `QuestTemplates` (the first twelve families and a `Context` record for the D4 generators), `Quests` (rules and hooks), `QuestRipples`, `QuestCommand`.
+- **Implemented, tested**: objective progress from kills, crafting, taking a potion from a brewing stand and item pickup (the real NeoForge events, posted in the test); places, vigils, observation and escort arrival from a once-a-second tick; feeding, sabotage, talk, delivery, choices and raid results through their functions. Talk, delivery and choices have no caller until D2.
+- **Implemented, tested**: rewards with the constants of `tools/quest_sim.py` (5.2/6.0/6.8/3.2/2.8 percent of the level by tier, then scaled by family and danger; 20 percent of a level per day; a repeat inside a week pays half; a result the world finished pays half). Items that do not fit drop at the player's feet.
+- **Implemented, tested**: the world closes quests whose target Nemesis dies elsewhere, whose giver or needed NPC dies, or whose settlement falls, with a line to the player.
+- **Implemented, tested**: decisions (major and defining logged once; a defining one cannot be repeated through another quest), the conscience axis (-2 to +2) with one effect (a vampire at +2 loses one more point of blood every 30 seconds; the number is tested, the drain in `Noctis` is not observed), and four ripple handlers: `nemesis_returns`, `succession_resolves`, `witness_talks`, `young_remember`.
+- **Implemented, tested through the dispatcher**: `/noctis quest list [player]`, `tier [player]`, `abandon <id>` for yourself at level 0; `offer <template> [player]`, `accept`, `complete`, `fail`, `decisions [player]`, `ripples`, `reset [player]` and anything on another player for operators.
+- **Implemented**: config `quests` (default true) and `questXpCap` (0.25 to 4, default 1).
+- **Edits outside the new files**: one line each in `Nemesis.kill`, `Raids.resolve` and `Feeding`; registration and the hunger line in `Noctis`; the two config values in `Config`; the test call in `PactTest`; in `RaidTest.phases`, a fix for a flake that depended on the random test origin (see `docs/TESTING.md`).
+- **Cost (measured in the test, one machine)**: 0.0015 ms for a tick of one player with 5 active quests; 0.024 ms for a death that no quest cares about, with 101 books and 500 quests.
+- **Known gaps**: see `docs/DIALOGUE.md` section 10. Found on the way and not fixed here: nothing calls `Lessons.init()`, so `noctis:art_scroll` is not a registered item and `Lessons.scroll` throws; a quest that would give a scroll records `art_owed:<art>` instead.
+- Translations: 95 `noctis.quest.*` keys in en_us and pt_br.
+
+## Nemesis phase 1: the core (Claude, 17/12/2026)
+
+Named individuals of the nine factions now live in a world-level roster and rise or fall by what happens in the world. Phase 1 is the engine, the data, the traits as data, the commands, the raid hook and the tests. There are no bodies, no screen and no verbs yet (phases 2 to 4 in `docs/NEMESIS.md` section 8). Observed in a client: nothing.
+
+- **Implemented, tested (`NemesisTest`, inside the `pactos` GameTest)**: `NemesisData` (`SavedData` `noctis:nemesis` on the overworld; chronicle capped at 200, at most 24 Nemeses per faction, oldest dead then oldest exiled pruned, 12 memories each, 64 known players each, every field has a default and is clamped on load), `Nemesis` (ranks 1 to 6, seats 6:1 5:2 4:4 3:6 2:8 and rank 1 unlimited, experience costs 2:60 3:160 4:320 5:560 6:900, power, succession top down with the usurper rule, flight and fear, weekly off-screen duels, raid results, knowledge 0 to 3 per player), `NemesisTraits` (36 traits, 12 per pact, rank names per pact), `NemesisCommand`.
+- **Implemented, tested**: raids take their commander and champion from the roster (a living Nemesis of the right rank, nobody already out in another raid); when the roster has none the old invented champion still works and the system is skipped. Raid survivors and raid deaths are reported to the engine. `Raids.Champion` keeps every old field and gained `nemesis` (roster id) and `mask` (the trait bits that play in combat).
+- **Implemented, tested**: a player killed by a faction NPC makes that NPC a Nemesis or advances it; a player who dies to something else in a fight, or leaves it, is a flight; a roster body killed by a player is a win and leaves a vacancy that the once-a-second check fills.
+- **Implemented**: config `nemesis` (default true, also needs `worldBrain`), `nemesisPromotionSpeed` (0.25 to 4, default 1), `nemesisMaxPerFaction` (default 24, minimum 22 because the chart has 21 seats).
+- **Implemented, tested**: commands, ops only (permission level 2): `/noctis nemesis list [faction]`, `inspect <id|name>`, `promote`, `kill`, `spawn <faction> [rank]`, `reset`, `sim <days>` (fast-forwards the daily tick and the clock), `cost`.
+- **Cost (measured in the test)**: 0.0001 ms per tick on average over 2000 ticks and 0.00008 ms over a full day with nine full factions; the slowest single check, 0.05 to 0.08 ms. The budget was 0.2 ms.
+- **Ecosystem (the sim of `tools/nemesis_sim.py` replayed in the game engine, 300 days, 3 seeds at 0.4 events a day, one at 6 and one at 0)**: seats of ranks 2 to 5 filled 99.9 to 100.0 percent of the time (98.6 to 99.0 at 6 events a day), the Prince's seat empty at most 1 day in a row.
+- **Deviations from the design, with the reason**: see `docs/NEMESIS.md` section 10.
+- **Not done**: bodies, speech, trophies, the Clans screen, verbs (spare, capture, ransom, defection), `Peace` duel champions from the roster. Tests only show the numbers in a headless server.
+- Translations: about 210 new keys in the eight languages.
+
+## Brain bug hunt (Claude, 17/12/2026)
+
+A read-through of the world brain, NPC brain, raids, peace and ladder code, following every suspicion down the real call path. Only what could be confirmed was changed.
+
+- **Implemented, tested (`RaidTest.brainBugs`)**: a raid body whose chunk was unloaded when its column left the world (`RaidForces.discardAll` only reaches loaded entities, then clears the roster) used to wake up later as a loose, unled, persistent body beside the new column; a server restart in the march did the same. `Raids.onJoin` now discards a body (or Wayfarer) read from disk whose live raid no longer lists it.
+- **Implemented, tested**: an emissary whose entry expired while its chunk was unloaded stayed in the town for ever (its parley still opened, its commands failed). `Raids.onJoin` discards a disk-loaded `noctisEmissary` body that is not on the books (`Peace.Data.hasEmissary`).
+- **Implemented, tested**: in the third wave the raid counted bodies it could not find as dead, so a player who logged out or walked off turned the wave into a free "repelled" instead of a settled breach. With nobody within reach or no loaded ground the raid now goes to the books (`Raids.watched`, `resolveAbstract`); a wave killed to the last body is still a win.
+- **Implemented, tested**: bounty hunters are persistent and were only removed when the player was still on the Bounty rung and within 96 blocks, so after peace, a logout or a chunk reload they stayed hostile for ever. `Ladder.sendHome` now removes every loaded hunter whose time is up, and `Ladder.onJoin` handles one read back from disk.
+- **Implemented (messenger clocks tested, brain-off recall needs a test)**: `raids=false` skipped `Peace.step`, freezing truces, atonements and emissaries while guards and bounties kept punishing; it now runs. `worldBrain=false` never reached `Raids.step`, so a raid under way was never recalled although the config says so; the tick now calls it.
+- **Observed**: nothing in a client. Disk loading is tested by posting the join event with `loadedFromDisk=true`.
+- **Checked, found fine**: saved data codecs and caps (ledger, history, rumours, causes, players, tribute records), clone after death and dimension change (data is keyed by UUID), offline players in raid planning, creative and spectator gating, zero and NaN guards in prices and ratios, duel and atonement champion protection, the 0.4 ms tick cost test.
+- **Suspected, not confirmed or not fixed**: war banner and cobweb nets left behind when their chunk is unloaded at resolution; a full tribute record list (64) forgets new price rises; `Ladder.looted` may flag use of a furnace or own chest inside a settlement; a very large single crime can skip the "within 4 points" warning; `evictPlayer` can drop a grudge when 256 players all hold one. `WorldCommand reset` leaves loaded raid bodies until their chunk reloads (documented in code).
+
 ## Facade pass: pilasters on long plain walls (Claude, 17/12/2026)
 
 - **Why**: the user showed reference builds whose walls have pilasters with a base and capital, recessed panels, contrast bands and a stepped cornice, and noted that those details are what make a structure feel built rather than assembled. Our walls were mostly flat planes of one or two colours.

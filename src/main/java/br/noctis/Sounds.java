@@ -45,7 +45,23 @@ final class Sounds {
     "art.bear_roar", "art.war_horn", "art.rune_cast", "art.transform_bear", "art.axe_swing", "art.axe_hit", "art.shield_wall", "art.thunder_strike", "art.mead",
     "form.bear.idle", "form.bear.growl", "form.bear.hurt", "form.bear.death", "form.bear.step", "form.bear.roar",
     "npc.norse.ambient", "npc.norse.hurt", "npc.norse.death", "npc.norse.yes", "npc.norse.no",
-    "lord.9.spawn", "lord.9.ambient", "lord.9.hurt", "lord.9.death", "lord.9.warning"
+    "lord.9.spawn", "lord.9.ambient", "lord.9.hurt", "lord.9.death", "lord.9.warning",
+    // quests, Nemesis, raid horns, listener loops, footsteps and music (docs/SOUND_HOOKS.md)
+    "quest.accepted.t1","quest.accepted.t2","quest.accepted.t3","quest.accepted.t4","quest.accepted.t5",
+    "quest.progress.t1","quest.progress.t2","quest.progress.t3","quest.progress.t4","quest.progress.t5",
+    "quest.complete.t1","quest.complete.t2","quest.complete.t3","quest.complete.t4","quest.complete.t5",
+    "quest.failed.t1","quest.failed.t2","quest.failed.t3","quest.failed.t4","quest.failed.t5",
+    "dialogue.open","dialogue.close","dialogue.choice_hover","dialogue.choice_confirm","dialogue.choice_defining",
+    "journal.page","journal.ink",
+    "nemesis.rank_up","nemesis.fall","nemesis.taunt.vampire","nemesis.taunt.wolf","nemesis.taunt.hunter",
+    "raid.horn.vampire.i1","raid.horn.vampire.i2","raid.horn.vampire.i3",
+    "raid.horn.wolf.i1","raid.horn.wolf.i2","raid.horn.wolf.i3",
+    "raid.horn.hunter.i1","raid.horn.hunter.i2","raid.horn.hunter.i3",
+    "status.heartbeat.low","status.heartbeat.critical","blood.underwater","blood.submerge",
+    "footstep.flesh","footstep.bone","footstep.ash","footstep.glass",
+    "gehena.choir","gehena.creak","gehena.whisper","gehena.drip","gehena.ash","gehena.glass","gehena.ice","gehena.bones",
+    "ambient.overworld_night",
+    "music.limiar","music.hall","music.combat","music.boss","music.menu","music.hunters"
   };
 
   static void init(IEventBus bus) {
@@ -54,6 +70,24 @@ final class Sounds {
     for(String id:SoundSet.IDS)
       ALL.put(id,REG.register(id,()->SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("noctis",id))));
     REG.register(bus);
+  }
+
+  /** A sound only this player hears, at the player. */
+  static void to(net.minecraft.server.level.ServerPlayer p, String id, float volume, float pitch) {
+    var h = ALL.get(id);
+    if (p == null || p.connection == null || h == null) return;
+    p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(h, net.minecraft.sounds.SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(), volume, pitch, p.getRandom().nextLong()));
+  }
+
+  private static final Map<net.minecraft.server.level.ServerPlayer, Long> PROGRESS = new WeakHashMap<>();
+
+  /** A quest counter moved. At most one chime every two seconds for a player, so a killing spree is not a music box. */
+  static void questProgress(net.minecraft.server.level.ServerPlayer p, int tier) {
+    long now = p.level().getGameTime();
+    Long last = PROGRESS.get(p);
+    if (last != null && now - last < 40 && now >= last) return;
+    PROGRESS.put(p, now);
+    to(p, "quest.progress.t" + Math.clamp(tier, 1, 5), .5f, 1);
   }
 
   private static final java.util.Set<String> WARNED = new java.util.HashSet<>();

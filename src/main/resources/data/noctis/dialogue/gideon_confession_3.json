@@ -1,0 +1,129 @@
+{
+ "id": "gideon_confession_3",
+ "nodes": {
+  "chose": {
+   "line": "noctis.dlg.gideon_confession_3.chose",
+   "options": [
+    {
+     "do": [
+      "esteem:penitent:+5",
+      "conscience:-1"
+     ],
+     "go": "stranger",
+     "if": [
+      "flag:vouched_stranger"
+     ],
+     "text": "noctis.dlg.gideon_confession_3.chose.o1"
+    },
+    {
+     "do": [
+      "quest.start:amends"
+     ],
+     "go": "elda",
+     "if": [
+      "flag:backed_elda"
+     ],
+     "text": "noctis.dlg.gideon_confession_3.chose.o2"
+    },
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "marta",
+     "if": [
+      "flag:backed_marta"
+     ],
+     "text": "noctis.dlg.gideon_confession_3.chose.o3"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "nobody",
+     "text": "noctis.dlg.gideon_confession_3.chose.o4"
+    }
+   ]
+  },
+  "cold": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.cold"
+  },
+  "elda": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.elda"
+  },
+  "marta": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.marta"
+  },
+  "nobody": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.nobody"
+  },
+  "soft": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.soft"
+  },
+  "spared": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.spared"
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_confession_3.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+6",
+      "rumour:player_mercy"
+     ],
+     "go": "spared",
+     "if": [
+      "flag:spared_nemesis"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_confession_3.start.o1",
+     "why": "noctis.dlg.gideon_confession_3.start.o1.why"
+    },
+    {
+     "do": [
+      "esteem:penitent:+4"
+     ],
+     "go": "soft",
+     "if": [
+      "flag:vouched_mercy"
+     ],
+     "text": "noctis.dlg.gideon_confession_3.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:candle*1",
+      "conscience:-1"
+     ],
+     "go": "cold",
+     "if": [
+      "flag:vouched_cold"
+     ],
+     "text": "noctis.dlg.gideon_confession_3.start.o3"
+    },
+    {
+     "go": "chose",
+     "text": "noctis.dlg.gideon_confession_3.start.o4"
+    }
+   ]
+  },
+  "stranger": {
+   "end": true,
+   "line": "noctis.dlg.gideon_confession_3.stranger"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:8",
+  "needs:flag:seen_gideon_confession_2"
+ ]
+}

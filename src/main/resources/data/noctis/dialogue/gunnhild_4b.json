@@ -1,0 +1,71 @@
+{
+ "id": "gunnhild_4b",
+ "nodes": {
+  "big": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4b.big"
+  },
+  "ditch": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4b.ditch"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4b.out"
+  },
+  "small": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_4b.small"
+  },
+  "start": {
+   "line": "noctis.dlg.gunnhild_4b.start",
+   "options": [
+    {
+     "do": [
+      "rumour:player_feared",
+      "esteem:bjorn:+5",
+      "conscience:+1"
+     ],
+     "go": "big",
+     "text": "noctis.dlg.gunnhild_4b.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "rumour:player_mercy",
+      "conscience:-1"
+     ],
+     "go": "small",
+     "text": "noctis.dlg.gunnhild_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+8",
+      "give:noctis:rune_aegis*1"
+     ],
+     "go": "ditch",
+     "if": [
+      "flag:gunnhild_has_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_4b.start.o3",
+     "why": "noctis.dlg.gunnhild_4b.start.o3.why"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.gunnhild_4b.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "gunnhild",
+ "tags": [
+  "char:gunnhild",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_gunnhild_3",
+  "needs:flag:gunnhild_kept_saga"
+ ]
+}

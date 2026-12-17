@@ -1,0 +1,144 @@
+{
+ "id": "orsolya_3",
+ "nodes": {
+  "boats": {
+   "line": "noctis.dlg.orsolya_3.boats",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.orsolya_3.boats.o1"
+    }
+   ]
+  },
+  "debt": {
+   "line": "noctis.dlg.orsolya_3.debt",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.orsolya_3.debt.o1"
+    }
+   ]
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_3.sold",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.orsolya_3.start",
+   "options": [
+    {
+     "go": "truth",
+     "text": "noctis.dlg.orsolya_3.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.orsolya_3.start.o2"
+    },
+    {
+     "do": [
+      "esteem:pale:+2"
+     ],
+     "go": "truth",
+     "if": [
+      "line:strigoi"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_3.start.o3",
+     "why": "noctis.dlg.orsolya_3.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_3.sworn"
+  },
+  "truth": {
+   "line": "noctis.dlg.orsolya_3.truth",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.orsolya_3.truth.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_knows_boats",
+      "esteem:pale:+3"
+     ],
+     "go": "boats",
+     "if": [
+      "flag:thaddeus_ferries_pale"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_3.truth.o2",
+     "why": "noctis.dlg.orsolya_3.truth.o2.why"
+    },
+    {
+     "do": [
+      "flag:orsolya_knows_debt",
+      "esteem:pale:+3"
+     ],
+     "go": "debt",
+     "if": [
+      "flag:ottoline_debts_to_cinder"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_3.truth.o3",
+     "why": "noctis.dlg.orsolya_3.truth.o3.why"
+    }
+   ]
+  },
+  "waiting": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_3.waiting"
+  },
+  "want": {
+   "line": "noctis.dlg.orsolya_3.want",
+   "options": [
+    {
+     "do": [
+      "flag:orsolya_sworn",
+      "esteem:pale:+6",
+      "conscience:-1"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.orsolya_3.want.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:orsolya_waiting"
+     ],
+     "go": "waiting",
+     "text": "noctis.dlg.orsolya_3.want.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.orsolya_3.want.o3.confirm",
+     "do": [
+      "flag:orsolya_betrayed",
+      "conscience:+3",
+      "esteem:pale:+4",
+      "give:noctis:veil_silver*12",
+      "ripple:2d:set_orsolya_buried"
+     ],
+     "go": "sold",
+     "text": "noctis.dlg.orsolya_3.want.o3",
+     "weight": "defining"
+    }
+   ]
+  }
+ },
+ "speaker": "orsolya",
+ "tags": [
+  "char:orsolya",
+  "faction:pale",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_orsolya_2"
+ ]
+}

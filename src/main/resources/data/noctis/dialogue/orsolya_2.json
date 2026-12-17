@@ -1,0 +1,106 @@
+{
+ "id": "orsolya_2",
+ "nodes": {
+  "bought": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_2.bought"
+  },
+  "careful": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_2.careful"
+  },
+  "keeper": {
+   "line": "noctis.dlg.orsolya_2.keeper",
+   "options": [
+    {
+     "do": [
+      "quest.start:relic",
+      "flag:orsolya_keeper_spared",
+      "conscience:-1"
+     ],
+     "go": "careful",
+     "text": "noctis.dlg.orsolya_2.keeper.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:relic",
+      "flag:orsolya_keeper_hanged",
+      "conscience:+2"
+     ],
+     "go": "quick",
+     "text": "noctis.dlg.orsolya_2.keeper.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:veil_silver*6",
+      "quest.start:relic",
+      "flag:orsolya_keeper_spared",
+      "esteem:pale:+2"
+     ],
+     "go": "bought",
+     "if": [
+      "item:noctis:veil_silver*6"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_2.keeper.o3",
+     "weight": "major",
+     "why": "noctis.dlg.orsolya_2.keeper.o3.why"
+    }
+   ]
+  },
+  "quick": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_2.quick"
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_2.refused"
+  },
+  "start": {
+   "line": "noctis.dlg.orsolya_2.start",
+   "options": [
+    {
+     "go": "keeper",
+     "text": "noctis.dlg.orsolya_2.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.orsolya_2.start.o2"
+    },
+    {
+     "do": [
+      "esteem:pale:-3"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.orsolya_2.start.o3"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.orsolya_2.why",
+   "options": [
+    {
+     "go": "keeper",
+     "text": "noctis.dlg.orsolya_2.why.o1"
+    },
+    {
+     "do": [
+      "esteem:pale:-2"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.orsolya_2.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "orsolya",
+ "tags": [
+  "char:orsolya",
+  "faction:pale",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_orsolya_1"
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "brenna_4a",
+ "nodes": {
+  "cost": {
+   "line": "noctis.dlg.brenna_4a.cost",
+   "options": [
+    {
+     "do": [
+      "esteem:+8"
+     ],
+     "go": "thanks",
+     "text": "noctis.dlg.brenna_4a.cost.o1"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.brenna_4a.cost.o2"
+    }
+   ]
+  },
+  "how": {
+   "line": "noctis.dlg.brenna_4a.how",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+5"
+     ],
+     "go": "thanks",
+     "text": "noctis.dlg.brenna_4a.how.o1"
+    },
+    {
+     "do": [
+      "esteem:+1"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.brenna_4a.how.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.brenna_4a.start",
+   "options": [
+    {
+     "go": "how",
+     "text": "noctis.dlg.brenna_4a.start.o1"
+    },
+    {
+     "go": "cost",
+     "text": "noctis.dlg.brenna_4a.start.o2"
+    },
+    {
+     "do": [
+      "teach:rime_claw"
+     ],
+     "go": "teach",
+     "if": [
+      "line:frost"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.brenna_4a.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "teach": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4a.teach",
+   "speaker": "narrator"
+  },
+  "thanks": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4a.thanks"
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4a.wrong"
+  }
+ },
+ "speaker": "brenna",
+ "tags": [
+  "char:brenna",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_brenna_3",
+  "needs:flag:brenna_law_broken"
+ ]
+}

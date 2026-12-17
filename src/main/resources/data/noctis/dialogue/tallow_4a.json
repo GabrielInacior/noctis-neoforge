@@ -1,0 +1,80 @@
+{
+ "id": "tallow_4a",
+ "nodes": {
+  "eggs": {
+   "end": true,
+   "line": "noctis.dlg.tallow_4a.eggs",
+   "speaker": "narrator"
+  },
+  "fake": {
+   "end": true,
+   "line": "noctis.dlg.tallow_4a.fake"
+  },
+  "regret": {
+   "line": "noctis.dlg.tallow_4a.regret",
+   "options": [
+    {
+     "do": [
+      "rumour:ashen_relic",
+      "conscience:+1"
+     ],
+     "go": "fake",
+     "text": "noctis.dlg.tallow_4a.regret.o1"
+    },
+    {
+     "do": [
+      "quest.start:defence",
+      "esteem:+5"
+     ],
+     "go": "fake",
+     "text": "noctis.dlg.tallow_4a.regret.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.tallow_4a.start",
+   "options": [
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "well",
+     "text": "noctis.dlg.tallow_4a.start.o1"
+    },
+    {
+     "go": "regret",
+     "text": "noctis.dlg.tallow_4a.start.o2"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+8"
+     ],
+     "go": "eggs",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.tallow_4a.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "well": {
+   "end": true,
+   "line": "noctis.dlg.tallow_4a.well"
+  }
+ },
+ "speaker": "tallow",
+ "tags": [
+  "char:tallow",
+  "faction:ashen",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_tallow_3",
+  "needs:flag:tallow_shard_sold"
+ ]
+}

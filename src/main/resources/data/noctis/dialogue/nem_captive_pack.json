@@ -1,0 +1,163 @@
+{
+ "id": "nem_captive_pack",
+ "nodes": {
+  "break": {
+   "line": "noctis.dlg.nem_captive_pack.break",
+   "options": [
+    {
+     "confirm": "noctis.dlg.nem_captive_pack.break.o1.confirm",
+     "do": [
+      "flag:nem_pack_broken",
+      "conscience:+4",
+      "rumour:nemesis_secrets"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.nem_captive_pack.break.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:nem_pack_spared",
+      "flag:spared_nemesis",
+      "conscience:-4"
+     ],
+     "go": "home",
+     "text": "noctis.dlg.nem_captive_pack.break.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.nem_captive_pack.broken"
+  },
+  "convert": {
+   "line": "noctis.dlg.nem_captive_pack.convert",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_converted",
+      "quest.start:cull",
+      "conscience:-2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_captive_pack.convert.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_converted",
+      "quest.start:cull",
+      "conscience:+3",
+      "grudge:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_captive_pack.convert.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "dominate": {
+   "line": "noctis.dlg.nem_captive_pack.dominate",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_thrall",
+      "conscience:+4",
+      "ripple:12d:nemesis_returns"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_captive_pack.dominate.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ransom",
+     "text": "noctis.dlg.nem_captive_pack.dominate.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "home": {
+   "end": true,
+   "line": "noctis.dlg.nem_captive_pack.home",
+   "speaker": "narrator"
+  },
+  "ransom": {
+   "line": "noctis.dlg.nem_captive_pack.ransom",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_ransomed",
+      "give:noctis:beast_pelt*10",
+      "grudge:-3",
+      "ripple:7d:nemesis_returns"
+     ],
+     "go": "home",
+     "text": "noctis.dlg.nem_captive_pack.ransom.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_ransomed",
+      "give:noctis:silver_ingot*8",
+      "grudge:+2",
+      "conscience:+2"
+     ],
+     "go": "silver",
+     "text": "noctis.dlg.nem_captive_pack.ransom.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "silver": {
+   "end": true,
+   "line": "noctis.dlg.nem_captive_pack.silver"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_captive_pack.start",
+   "options": [
+    {
+     "go": "ransom",
+     "text": "noctis.dlg.nem_captive_pack.start.o1"
+    },
+    {
+     "go": "break",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_captive_pack.start.o2",
+     "why": "noctis.dlg.nem_captive_pack.start.o2.why"
+    },
+    {
+     "go": "dominate",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_captive_pack.start.o3",
+     "why": "noctis.dlg.nem_captive_pack.start.o3.why"
+    },
+    {
+     "go": "convert",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_captive_pack.start.o4",
+     "why": "noctis.dlg.nem_captive_pack.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:pack",
+  "needs:nemesis:exists",
+  "trigger:nemesis_captive"
+ ]
+}

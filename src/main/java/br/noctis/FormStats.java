@@ -110,9 +110,13 @@ final class FormStats {
 
   /** "+14 max health, +5 damage ..." for the chat line when a form begins. */
   static String summary(ServerPlayer p) {
-    int f = get(p, "path");
+    return describe(get(p, "path"), Bloodline.line(p), stage(p), rank(p));
+  }
+
+  /** The same line for any pact, bloodline, stage and mastery multiplier (the Blood Web tooltip uses it on the client). */
+  static String describe(int f, int line, int stage, double k) {
     var parts = new ArrayList<String>();
-    for (var s : profile(f, Bloodline.line(p), stage(p), rank(p))) {
+    for (var s : profile(f, line, stage, k)) {
       if (s.value == 0) continue;
       boolean pct = s.op == MUL;
       double v = pct ? Math.round(s.value * 100) : s.value;

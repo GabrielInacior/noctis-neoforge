@@ -1,0 +1,107 @@
+{
+ "id": "verbena_1",
+ "nodes": {
+  "breeding": {
+   "end": true,
+   "line": "noctis.dlg.verbena_1.breeding"
+  },
+  "drank": {
+   "line": "noctis.dlg.verbena_1.drank",
+   "options": [
+    {
+     "go": "breeding",
+     "text": "noctis.dlg.verbena_1.drank.o1"
+    },
+    {
+     "go": "veil",
+     "text": "noctis.dlg.verbena_1.drank.o2"
+    }
+   ]
+  },
+  "lilin": {
+   "end": true,
+   "line": "noctis.dlg.verbena_1.lilin"
+  },
+  "petals": {
+   "line": "noctis.dlg.verbena_1.petals",
+   "options": [
+    {
+     "do": [
+      "rumour:thorns_rot"
+     ],
+     "go": "sharp",
+     "text": "noctis.dlg.verbena_1.petals.o1"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "breeding",
+     "text": "noctis.dlg.verbena_1.petals.o2"
+    }
+   ]
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.verbena_1.refused"
+  },
+  "sharp": {
+   "end": true,
+   "line": "noctis.dlg.verbena_1.sharp"
+  },
+  "start": {
+   "line": "noctis.dlg.verbena_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:verbena_drank",
+      "flag:verbena_met",
+      "esteem:+3"
+     ],
+     "go": "drank",
+     "text": "noctis.dlg.verbena_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:verbena_met"
+     ],
+     "go": "petals",
+     "text": "noctis.dlg.verbena_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:verbena_met",
+      "esteem:+2"
+     ],
+     "go": "lilin",
+     "if": [
+      "line:lilin"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_1.start.o3",
+     "why": "noctis.dlg.verbena_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:verbena_met",
+      "esteem:-2"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.verbena_1.start.o4"
+    }
+   ]
+  },
+  "veil": {
+   "end": true,
+   "line": "noctis.dlg.verbena_1.veil"
+  }
+ },
+ "speaker": "verbena",
+ "tags": [
+  "char:verbena",
+  "faction:thorns",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

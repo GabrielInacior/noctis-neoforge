@@ -1,0 +1,139 @@
+{
+ "id": "verbena_2",
+ "nodes": {
+  "handed": {
+   "line": "noctis.dlg.verbena_2.handed",
+   "options": [
+    {
+     "go": "hands",
+     "text": "noctis.dlg.verbena_2.handed.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.verbena_2.handed.o2"
+    }
+   ]
+  },
+  "hands": {
+   "end": true,
+   "line": "noctis.dlg.verbena_2.hands"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.verbena_2.kept"
+  },
+  "keys": {
+   "end": true,
+   "line": "noctis.dlg.verbena_2.keys"
+  },
+  "named": {
+   "end": true,
+   "line": "noctis.dlg.verbena_2.named"
+  },
+  "pruning": {
+   "line": "noctis.dlg.verbena_2.pruning",
+   "options": [
+    {
+     "do": [
+      "flag:verbena_named_girl",
+      "quest.start:relic",
+      "conscience:+2",
+      "esteem:+4"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.verbena_2.pruning.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:verbena_kept_girl",
+      "quest.start:relic",
+      "conscience:-1",
+      "esteem:-2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.verbena_2.pruning.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:verbena_kept_girl",
+      "quest.start:relic",
+      "conscience:-1"
+     ],
+     "go": "wind",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_2.pruning.o3",
+     "weight": "major",
+     "why": "noctis.dlg.verbena_2.pruning.o3.why"
+    }
+   ]
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.verbena_2.refused"
+  },
+  "start": {
+   "line": "noctis.dlg.verbena_2.start",
+   "options": [
+    {
+     "go": "pruning",
+     "text": "noctis.dlg.verbena_2.start.o1"
+    },
+    {
+     "do": [
+      "take:noctis:mirror_lotus*1",
+      "esteem:+5"
+     ],
+     "go": "handed",
+     "if": [
+      "item:noctis:mirror_lotus*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_2.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.verbena_2.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:verbena_told_keys",
+      "esteem:+6",
+      "conscience:+1",
+      "rumour:thralls_keys"
+     ],
+     "go": "keys",
+     "if": [
+      "flag:isaure_frees_thralls"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_2.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.verbena_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-4"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.verbena_2.start.o4"
+    }
+   ]
+  },
+  "wind": {
+   "end": true,
+   "line": "noctis.dlg.verbena_2.wind"
+  }
+ },
+ "speaker": "verbena",
+ "tags": [
+  "char:verbena",
+  "faction:thorns",
+  "arc:2",
+  "kind:arc",
+  "needs:level>=55",
+  "needs:flag:seen_verbena_1"
+ ]
+}

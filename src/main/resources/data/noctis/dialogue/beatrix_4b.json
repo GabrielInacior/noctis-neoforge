@@ -1,0 +1,59 @@
+{
+ "id": "beatrix_4b",
+ "nodes": {
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4b.lie"
+  },
+  "limiar": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4b.limiar"
+  },
+  "start": {
+   "line": "noctis.dlg.beatrix_4b.start",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.beatrix_4b.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:+8"
+     ],
+     "go": "limiar",
+     "if": [
+      "item:noctis:espelho*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_4b.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.beatrix_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "ripple:4d:set_beatrix_watched"
+     ],
+     "go": "warned",
+     "text": "noctis.dlg.beatrix_4b.start.o3"
+    }
+   ]
+  },
+  "warned": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4b.warned"
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "char:beatrix",
+  "faction:dawn",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_beatrix_3",
+  "needs:flag:beatrix_brother_kept"
+ ]
+}

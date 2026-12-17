@@ -536,6 +536,17 @@
      ]
     },
     {
+     "id": "foreign_arts",
+     "icon": "art_scroll",
+     "title": "Arts of Another Bloodline",
+     "summary": "Buy Art Scrolls from the scholars of other houses and cast what their blood casts.",
+     "see": [
+      "art_library",
+      "art_casting",
+      "oaths"
+     ]
+    },
+    {
      "id": "arts_vampire",
      "icon": "calice",
      "title": "Common Arts of the Vampire",
@@ -1341,6 +1352,27 @@
      "see": [
       "struct_bjornheim",
       "faction_frostfang"
+     ]
+    },
+    {
+     "id": "nemesis_overview",
+     "icon": "nemesis_signet",
+     "title": "Nemeses and the Clans",
+     "summary": "Named enemies with a rank, traits and a memory of you, and the screen that shows them.",
+     "see": [
+      "nemesis_beaten",
+      "raids_overview",
+      "grudge_ladder"
+     ]
+    },
+    {
+     "id": "nemesis_beaten",
+     "icon": "lead",
+     "title": "Weaknesses, and a beaten Nemesis",
+     "summary": "How a weakness is found, and the five things you can do with a Nemesis on its knees.",
+     "see": [
+      "nemesis_overview",
+      "peace_routes"
      ]
     }
    ]

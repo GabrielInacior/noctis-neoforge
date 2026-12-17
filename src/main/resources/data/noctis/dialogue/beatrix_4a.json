@@ -1,0 +1,78 @@
+{
+ "id": "beatrix_4a",
+ "nodes": {
+  "art": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4a.art"
+  },
+  "carved": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4a.carved"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4a.lie"
+  },
+  "name": {
+   "line": "noctis.dlg.beatrix_4a.name",
+   "options": [
+    {
+     "do": [
+      "flag:beatrix_name_carved",
+      "esteem:+5",
+      "rumour:player_mercy"
+     ],
+     "go": "carved",
+     "text": "noctis.dlg.beatrix_4a.name.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "give:noctis:silver_ingot*3"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.beatrix_4a.name.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.beatrix_4a.start",
+   "options": [
+    {
+     "go": "name",
+     "text": "noctis.dlg.beatrix_4a.start.o1"
+    },
+    {
+     "go": "lie",
+     "text": "noctis.dlg.beatrix_4a.start.o2"
+    },
+    {
+     "do": [
+      "teach:judgment"
+     ],
+     "go": "art",
+     "if": [
+      "line:dawn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_4a.start.o3",
+     "why": "noctis.dlg.beatrix_4a.start.o3.why"
+    }
+   ]
+  },
+  "truth": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_4a.truth"
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "char:beatrix",
+  "faction:dawn",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_beatrix_3",
+  "needs:flag:beatrix_brother_staked"
+ ]
+}

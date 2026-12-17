@@ -1,0 +1,184 @@
+{
+ "id": "chh_4",
+ "nodes": {
+  "cure": {
+   "line": "noctis.dlg.chh_4.cure",
+   "options": [
+    {
+     "do": [
+      "flag:chh_tomas_cure",
+      "quest.start:relic",
+      "conscience:-1"
+     ],
+     "go": "staked_no",
+     "text": "noctis.dlg.chh_4.cure.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_tomas_cure"
+     ],
+     "go": "staked_no",
+     "text": "noctis.dlg.chh_4.cure.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "gone": {
+   "end": true,
+   "line": "noctis.dlg.chh_4.gone"
+  },
+  "hale": {
+   "end": true,
+   "line": "noctis.dlg.chh_4.hale"
+  },
+  "hidden": {
+   "end": true,
+   "line": "noctis.dlg.chh_4.hidden"
+  },
+  "long": {
+   "line": "noctis.dlg.chh_4.long",
+   "options": [
+    {
+     "go": "ways",
+     "text": "noctis.dlg.chh_4.long.o1"
+    },
+    {
+     "go": "oath",
+     "text": "noctis.dlg.chh_4.long.o2"
+    }
+   ]
+  },
+  "mill": {
+   "line": "noctis.dlg.chh_4.mill",
+   "options": [
+    {
+     "do": [
+      "flag:chh_tomas_hidden",
+      "conscience:-1"
+     ],
+     "go": "hale",
+     "if": [
+      "flag:beatrix_hid_brother"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_4.mill.o1",
+     "weight": "major",
+     "why": "noctis.dlg.chh_4.mill.o1.why"
+    },
+    {
+     "do": [
+      "flag:chh_tomas_hidden",
+      "conscience:-1"
+     ],
+     "go": "hidden",
+     "text": "noctis.dlg.chh_4.mill.o2",
+     "weight": "major"
+    },
+    {
+     "go": "ways",
+     "text": "noctis.dlg.chh_4.mill.o3"
+    }
+   ]
+  },
+  "oath": {
+   "line": "noctis.dlg.chh_4.oath",
+   "options": [
+    {
+     "confirm": "noctis.dlg.chh_4.oath.o1.confirm",
+     "do": [
+      "flag:chh_tomas_staked",
+      "conscience:+2",
+      "esteem:+3"
+     ],
+     "go": "staked",
+     "text": "noctis.dlg.chh_4.oath.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "ways",
+     "text": "noctis.dlg.chh_4.oath.o2"
+    }
+   ]
+  },
+  "road": {
+   "line": "noctis.dlg.chh_4.road",
+   "options": [
+    {
+     "do": [
+      "flag:chh_tomas_sent",
+      "conscience:-1"
+     ],
+     "go": "gone",
+     "text": "noctis.dlg.chh_4.road.o1",
+     "weight": "major"
+    },
+    {
+     "go": "ways",
+     "text": "noctis.dlg.chh_4.road.o2"
+    }
+   ]
+  },
+  "staked": {
+   "end": true,
+   "line": "noctis.dlg.chh_4.staked",
+   "speaker": "narrator"
+  },
+  "staked_no": {
+   "end": true,
+   "line": "noctis.dlg.chh_4.staked_no"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_4.start",
+   "options": [
+    {
+     "go": "long",
+     "text": "noctis.dlg.chh_4.start.o1"
+    },
+    {
+     "go": "oath",
+     "text": "noctis.dlg.chh_4.start.o2"
+    }
+   ]
+  },
+  "ways": {
+   "line": "noctis.dlg.chh_4.ways",
+   "options": [
+    {
+     "go": "mill",
+     "text": "noctis.dlg.chh_4.ways.o1"
+    },
+    {
+     "go": "road",
+     "text": "noctis.dlg.chh_4.ways.o2"
+    },
+    {
+     "do": [
+      "take:noctis:rosewater_vial*1"
+     ],
+     "go": "cure",
+     "if": [
+      "item:noctis:rosewater_vial*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_4.ways.o3",
+     "why": "noctis.dlg.chh_4.ways.o3.why"
+    },
+    {
+     "go": "oath",
+     "text": "noctis.dlg.chh_4.ways.o4"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "tomas",
+ "tags": [
+  "char:tomas",
+  "faction:dawn",
+  "arc:4",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_3"
+ ]
+}

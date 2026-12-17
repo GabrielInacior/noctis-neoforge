@@ -1,0 +1,92 @@
+{
+ "id": "ulf_4b",
+ "nodes": {
+  "clean": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4b.clean"
+  },
+  "cold": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4b.cold"
+  },
+  "gift": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4b.gift"
+  },
+  "mine": {
+   "line": "noctis.dlg.ulf_4b.mine",
+   "options": [
+    {
+     "do": [
+      "give:noctis:moonsteel*4",
+      "esteem:+3"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.ulf_4b.mine.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "cold",
+     "text": "noctis.dlg.ulf_4b.mine.o2"
+    }
+   ]
+  },
+  "name": {
+   "end": true,
+   "line": "noctis.dlg.ulf_4b.name"
+  },
+  "start": {
+   "line": "noctis.dlg.ulf_4b.start",
+   "options": [
+    {
+     "go": "mine",
+     "text": "noctis.dlg.ulf_4b.start.o1"
+    },
+    {
+     "go": "clean",
+     "if": [
+      "flag:ulf_bought_out"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_4b.start.o2",
+     "why": "noctis.dlg.ulf_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "rumour:frost_tally_vesper",
+      "conscience:+1",
+      "esteem:-5"
+     ],
+     "go": "name",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_4b.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.ulf_4b.start.o3.why"
+    },
+    {
+     "do": [
+      "trade"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ulf_4b.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "ulf",
+ "tags": [
+  "char:ulf",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_ulf_3",
+  "needs:!flag:ulf_exposed"
+ ]
+}

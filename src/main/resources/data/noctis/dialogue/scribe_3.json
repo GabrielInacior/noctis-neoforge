@@ -1,0 +1,112 @@
+{
+ "id": "scribe_3",
+ "nodes": {
+  "aloud": {
+   "line": "noctis.dlg.scribe_3.aloud",
+   "options": [
+    {
+     "do": [
+      "flag:masq_scribe_printed",
+      "conscience:-1",
+      "esteem:+5",
+      "rumour:masq_scribe_story",
+      "ripple:4d:set_scribe_guarded"
+     ],
+     "go": "print",
+     "text": "noctis.dlg.scribe_3.aloud.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:masq_scribe_silenced",
+      "quest.start:hunt"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.scribe_3.aloud.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.scribe_3.burn"
+  },
+  "print": {
+   "end": true,
+   "line": "noctis.dlg.scribe_3.print",
+   "speaker": "narrator"
+  },
+  "ruin": {
+   "end": true,
+   "line": "noctis.dlg.scribe_3.ruin",
+   "speaker": "narrator"
+  },
+  "serial": {
+   "end": true,
+   "line": "noctis.dlg.scribe_3.serial"
+  },
+  "start": {
+   "line": "noctis.dlg.scribe_3.start",
+   "options": [
+    {
+     "go": "aloud",
+     "text": "noctis.dlg.scribe_3.start.o1"
+    },
+    {
+     "go": "war",
+     "text": "noctis.dlg.scribe_3.start.o2"
+    }
+   ]
+  },
+  "war": {
+   "line": "noctis.dlg.scribe_3.war",
+   "options": [
+    {
+     "do": [
+      "flag:masq_scribe_printed",
+      "rumour:masq_scribe_story",
+      "ripple:4d:set_scribe_guarded"
+     ],
+     "go": "print",
+     "text": "noctis.dlg.scribe_3.war.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:masq_scribe_silenced",
+      "esteem:+4"
+     ],
+     "go": "serial",
+     "if": [
+      "art:masquerade"
+     ],
+     "show": true,
+     "text": "noctis.dlg.scribe_3.war.o2",
+     "weight": "major",
+     "why": "noctis.dlg.scribe_3.war.o2.why"
+    },
+    {
+     "confirm": "noctis.dlg.scribe_3.war.o3.confirm",
+     "do": [
+      "flag:masq_scribe_silenced",
+      "flag:scribe_disgraced",
+      "conscience:+3",
+      "grudge:+4"
+     ],
+     "go": "ruin",
+     "text": "noctis.dlg.scribe_3.war.o3",
+     "weight": "defining"
+    }
+   ]
+  }
+ },
+ "speaker": "scribe",
+ "tags": [
+  "char:scribe",
+  "faction:dawn",
+  "arc:3",
+  "kind:masq",
+  "needs:flag:seen_scribe_2"
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "id": "skarn_1",
+ "nodes": {
+  "hands": {
+   "line": "noctis.dlg.skarn_1.hands",
+   "options": [
+    {
+     "do": [
+      "esteem:-1",
+      "conscience:+1",
+      "trade"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.skarn_1.hands.o1"
+    },
+    {
+     "do": [
+      "quest.start:supply",
+      "esteem:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.skarn_1.hands.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "meat": {
+   "line": "noctis.dlg.skarn_1.meat",
+   "options": [
+    {
+     "go": "unfed",
+     "text": "noctis.dlg.skarn_1.meat.o1"
+    },
+    {
+     "do": [
+      "flag:skarn_fed_pack",
+      "conscience:-1",
+      "esteem:+4"
+     ],
+     "go": "unfed",
+     "text": "noctis.dlg.skarn_1.meat.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.skarn_1.out"
+  },
+  "start": {
+   "line": "noctis.dlg.skarn_1.start",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:cooked_beef*8",
+      "flag:skarn_met",
+      "esteem:+6"
+     ],
+     "go": "meat",
+     "if": [
+      "item:minecraft:cooked_beef*8"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skarn_1.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.skarn_1.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:skarn_met"
+     ],
+     "go": "hands",
+     "text": "noctis.dlg.skarn_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:skarn_met",
+      "esteem:+4"
+     ],
+     "go": "teeth",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skarn_1.start.o3",
+     "why": "noctis.dlg.skarn_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-6",
+      "grudge:+3"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.skarn_1.start.o4"
+    }
+   ]
+  },
+  "teeth": {
+   "end": true,
+   "line": "noctis.dlg.skarn_1.teeth"
+  },
+  "unfed": {
+   "end": true,
+   "line": "noctis.dlg.skarn_1.unfed"
+  }
+ },
+ "speaker": "skarn",
+ "tags": [
+  "char:skarn",
+  "faction:ashen",
+  "kind:arc",
+  "arc:1",
+  "trigger:talk",
+  "needs:level>=55"
+ ]
+}

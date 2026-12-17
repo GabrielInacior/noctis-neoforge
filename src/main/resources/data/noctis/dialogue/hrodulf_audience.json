@@ -1,0 +1,287 @@
+{
+ "id": "hrodulf_audience",
+ "nodes": {
+  "blood": {
+   "line": "noctis.dlg.hrodulf_audience.blood",
+   "options": [
+    {
+     "confirm": "noctis.dlg.hrodulf_audience.blood.o1.confirm",
+     "do": [
+      "flag:hrodulf_blooded",
+      "esteem:frostfang:+15",
+      "esteem:vesper:-10",
+      "rumour:hrodulf_scar",
+      "give:noctis:moonsteel*4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.blood.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-6"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.blood.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_audience.burn"
+  },
+  "children": {
+   "line": "noctis.dlg.hrodulf_audience.children",
+   "options": [
+    {
+     "do": [
+      "esteem:frostfang:+6",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.children.o1"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-12",
+      "esteem:dawn:+8",
+      "grudge:+8",
+      "conscience:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.children.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "dismissed": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_audience.dismissed"
+  },
+  "howl": {
+   "line": "noctis.dlg.hrodulf_audience.howl",
+   "options": [
+    {
+     "go": "war",
+     "text": "noctis.dlg.hrodulf_audience.howl.o1"
+    },
+    {
+     "go": "blood",
+     "text": "noctis.dlg.hrodulf_audience.howl.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "hunter": {
+   "line": "noctis.dlg.hrodulf_audience.hunter",
+   "options": [
+    {
+     "go": "children",
+     "text": "noctis.dlg.hrodulf_audience.hunter.o1"
+    },
+    {
+     "go": "war",
+     "text": "noctis.dlg.hrodulf_audience.hunter.o2"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.hunter.o3"
+    }
+   ]
+  },
+  "kin": {
+   "line": "noctis.dlg.hrodulf_audience.kin",
+   "options": [
+    {
+     "go": "war",
+     "text": "noctis.dlg.hrodulf_audience.kin.o1"
+    },
+    {
+     "go": "lesson",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_audience.kin.o2",
+     "why": "noctis.dlg.hrodulf_audience.kin.o2.why"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.kin.o3"
+    }
+   ]
+  },
+  "lesson": {
+   "line": "noctis.dlg.hrodulf_audience.lesson",
+   "options": [
+    {
+     "do": [
+      "teach:ice_hide",
+      "esteem:frostfang:+4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.lesson.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.lesson.o2"
+    }
+   ]
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_audience.lie"
+  },
+  "measure": {
+   "line": "noctis.dlg.hrodulf_audience.measure",
+   "options": [
+    {
+     "go": "howl",
+     "if": [
+      "art:alpha_howl"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_audience.measure.o1",
+     "why": "noctis.dlg.hrodulf_audience.measure.o1.why"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.measure.o2"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-4"
+     ],
+     "go": "dismissed",
+     "text": "noctis.dlg.hrodulf_audience.measure.o3"
+    }
+   ]
+  },
+  "sons": {
+   "line": "noctis.dlg.hrodulf_audience.sons",
+   "options": [
+    {
+     "go": "war",
+     "text": "noctis.dlg.hrodulf_audience.sons.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.sons.o2"
+    },
+    {
+     "go": "burn",
+     "text": "noctis.dlg.hrodulf_audience.sons.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.hrodulf_audience.start",
+   "options": [
+    {
+     "go": "sons",
+     "text": "noctis.dlg.hrodulf_audience.start.o1"
+    },
+    {
+     "go": "kin",
+     "if": [
+      "line:frost"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_audience.start.o2",
+     "why": "noctis.dlg.hrodulf_audience.start.o2.why"
+    },
+    {
+     "go": "measure",
+     "text": "noctis.dlg.hrodulf_audience.start.o3"
+    },
+    {
+     "go": "hunter",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_audience.start.o4",
+     "why": "noctis.dlg.hrodulf_audience.start.o4.why"
+    }
+   ]
+  },
+  "tell": {
+   "line": "noctis.dlg.hrodulf_audience.tell",
+   "options": [
+    {
+     "do": [
+      "quest.start:amends",
+      "esteem:frostfang:+8",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.tell.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:frostfang:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.tell.o2"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.hrodulf_audience.want",
+   "options": [
+    {
+     "go": "blood",
+     "text": "noctis.dlg.hrodulf_audience.want.o1"
+    },
+    {
+     "go": "tell",
+     "text": "noctis.dlg.hrodulf_audience.want.o2"
+    },
+    {
+     "go": "dismissed",
+     "text": "noctis.dlg.hrodulf_audience.want.o3"
+    }
+   ]
+  },
+  "war": {
+   "line": "noctis.dlg.hrodulf_audience.war",
+   "options": [
+    {
+     "do": [
+      "flag:hrodulf_truth",
+      "conscience:-1"
+     ],
+     "go": "tell",
+     "text": "noctis.dlg.hrodulf_audience.war.o1"
+    },
+    {
+     "do": [
+      "flag:hrodulf_truth",
+      "conscience:+1",
+      "esteem:frostfang:+5"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.hrodulf_audience.war.o2"
+    },
+    {
+     "do": [
+      "flag:hrodulf_truth"
+     ],
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.war.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "char:hrodulf",
+  "faction:frostfang",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk"
+ ]
+}

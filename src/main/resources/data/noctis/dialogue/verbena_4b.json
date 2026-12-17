@@ -1,0 +1,78 @@
+{
+ "id": "verbena_4b",
+ "nodes": {
+  "duel": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4b.duel"
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4b.leave"
+  },
+  "lesson": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4b.lesson"
+  },
+  "silence": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4b.silence"
+  },
+  "sit": {
+   "line": "noctis.dlg.verbena_4b.sit",
+   "options": [
+    {
+     "do": [
+      "esteem:thorns:+2"
+     ],
+     "go": "silence",
+     "text": "noctis.dlg.verbena_4b.sit.o1"
+    },
+    {
+     "go": "leave",
+     "text": "noctis.dlg.verbena_4b.sit.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.verbena_4b.start",
+   "options": [
+    {
+     "do": [
+      "esteem:thorns:+4"
+     ],
+     "go": "duel",
+     "text": "noctis.dlg.verbena_4b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "sit",
+     "text": "noctis.dlg.verbena_4b.start.o2"
+    },
+    {
+     "do": [
+      "teach:crimson_chain"
+     ],
+     "go": "lesson",
+     "if": [
+      "esteem>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_4b.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.verbena_4b.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "verbena",
+ "tags": [
+  "char:verbena",
+  "faction:thorns",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_verbena_3",
+  "needs:flag:verbena_lie"
+ ]
+}

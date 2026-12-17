@@ -1,0 +1,63 @@
+{
+ "id": "roland_4a",
+ "nodes": {
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.roland_4a.go"
+  },
+  "hold": {
+   "end": true,
+   "line": "noctis.dlg.roland_4a.hold"
+  },
+  "light": {
+   "end": true,
+   "line": "noctis.dlg.roland_4a.light"
+  },
+  "start": {
+   "line": "noctis.dlg.roland_4a.start",
+   "options": [
+    {
+     "do": [
+      "give:noctis:moonsteel*3",
+      "esteem:penitent:+6"
+     ],
+     "go": "light",
+     "text": "noctis.dlg.roland_4a.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "quest.start:escort",
+      "rumour:player_mercy"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.roland_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "teach:shield_of_dawn"
+     ],
+     "go": "hold",
+     "if": [
+      "esteem>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.roland_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.roland_4a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "roland",
+ "tags": [
+  "char:roland",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:4a",
+  "needs:flag:seen_roland_3",
+  "needs:flag:roland_freed_her"
+ ]
+}

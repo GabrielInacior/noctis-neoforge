@@ -1,0 +1,83 @@
+{
+ "id": "fenwick_4a",
+ "nodes": {
+  "drink": {
+   "line": "noctis.dlg.fenwick_4a.drink",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "quest.start:amends"
+     ],
+     "go": "stop",
+     "text": "noctis.dlg.fenwick_4a.drink.o1",
+     "weight": "major"
+    },
+    {
+     "go": "sing",
+     "text": "noctis.dlg.fenwick_4a.drink.o2"
+    }
+   ]
+  },
+  "share": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4a.share"
+  },
+  "sing": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4a.sing",
+   "speaker": "narrator"
+  },
+  "sober": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4a.sober",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.fenwick_4a.start",
+   "options": [
+    {
+     "do": [
+      "flag:fenwick_partner",
+      "give:noctis:royal_garnet*2",
+      "conscience:+1"
+     ],
+     "go": "share",
+     "text": "noctis.dlg.fenwick_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "drink",
+     "text": "noctis.dlg.fenwick_4a.start.o2"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:-4"
+     ],
+     "go": "sober",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.fenwick_4a.start.o3.why"
+    }
+   ]
+  },
+  "stop": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4a.stop"
+  }
+ },
+ "speaker": "fenwick",
+ "tags": [
+  "char:fenwick",
+  "faction:thorns",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_fenwick_3",
+  "needs:flag:fenwick_dose_kept"
+ ]
+}

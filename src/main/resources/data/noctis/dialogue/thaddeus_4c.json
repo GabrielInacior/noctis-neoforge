@@ -1,0 +1,65 @@
+{
+ "id": "thaddeus_4c",
+ "nodes": {
+  "all": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4c.all"
+  },
+  "seats": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4c.seats"
+  },
+  "start": {
+   "line": "noctis.dlg.thaddeus_4c.start",
+   "options": [
+    {
+     "do": [
+      "give:noctis:veil_silver*12",
+      "conscience:+2"
+     ],
+     "go": "took",
+     "text": "noctis.dlg.thaddeus_4c.start.o1"
+    },
+    {
+     "do": [
+      "unflag:thaddeus_extorted",
+      "conscience:-2",
+      "esteem:pale:+3"
+     ],
+     "go": "seats",
+     "text": "noctis.dlg.thaddeus_4c.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:veil_silver*12",
+      "unflag:thaddeus_extorted",
+      "esteem:pale:+6"
+     ],
+     "go": "all",
+     "if": [
+      "conscience<=-10",
+      "item:noctis:veil_silver*12"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_4c.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.thaddeus_4c.start.o3.why"
+    }
+   ]
+  },
+  "took": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_4c.took"
+  }
+ },
+ "speaker": "thaddeus",
+ "tags": [
+  "char:thaddeus",
+  "faction:pale",
+  "arc:4c",
+  "kind:arc",
+  "needs:flag:seen_thaddeus_3",
+  "needs:flag:thaddeus_extorted"
+ ]
+}

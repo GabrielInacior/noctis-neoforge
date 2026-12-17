@@ -164,7 +164,7 @@ final class Armory {
       var to = m.position().subtract(p.position());
       if (to.lengthSqr() > 20 || to.normalize().dot(look) < .3) continue;
       m.getPersistentData().putBoolean("noctisSwept", true);
-      if (m.hurtServer(l, p.damageSources().playerAttack(p), e.getNewDamage() * .75f)) {
+      if (m.hurtServer(l, p.damageSources().playerAttack(p), e.getHealthDamage() * .75f)) {
         hits++;
         if (a.tier >= 3) buff(m, MobEffects.WITHER, 60, 0);
       }

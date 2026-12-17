@@ -1,0 +1,96 @@
+{
+ "id": "fenrath_pre",
+ "nodes": {
+  "alone": {
+   "line": "noctis.dlg.fenrath_pre.alone",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "flag:fenrath_answered"
+     ],
+     "go": "days",
+     "text": "noctis.dlg.fenrath_pre.alone.o1"
+    },
+    {
+     "go": "bait",
+     "text": "noctis.dlg.fenrath_pre.alone.o2"
+    }
+   ]
+  },
+  "bait": {
+   "line": "noctis.dlg.fenrath_pre.bait",
+   "options": [
+    {
+     "go": "reason",
+     "text": "noctis.dlg.fenrath_pre.bait.o1"
+    },
+    {
+     "do": [
+      "grudge:+3"
+     ],
+     "go": "nobody",
+     "text": "noctis.dlg.fenrath_pre.bait.o2"
+    }
+   ]
+  },
+  "days": {
+   "end": true,
+   "line": "noctis.dlg.fenrath_pre.days",
+   "speaker": "narrator"
+  },
+  "howl": {
+   "end": true,
+   "line": "noctis.dlg.fenrath_pre.howl",
+   "speaker": "narrator"
+  },
+  "nobody": {
+   "end": true,
+   "line": "noctis.dlg.fenrath_pre.nobody"
+  },
+  "reason": {
+   "end": true,
+   "line": "noctis.dlg.fenrath_pre.reason"
+  },
+  "start": {
+   "line": "noctis.dlg.fenrath_pre.start",
+   "options": [
+    {
+     "go": "alone",
+     "text": "noctis.dlg.fenrath_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:fenrath_answered",
+      "conscience:-1"
+     ],
+     "go": "howl",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenrath_pre.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.fenrath_pre.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:fenrath_baited",
+      "conscience:+2",
+      "grudge:+4"
+     ],
+     "go": "bait",
+     "text": "noctis.dlg.fenrath_pre.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "fenrath",
+ "tags": [
+  "faction:frostfang",
+  "boss:fenrath",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

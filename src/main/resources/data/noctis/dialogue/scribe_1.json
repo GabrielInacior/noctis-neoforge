@@ -1,0 +1,76 @@
+{
+ "id": "scribe_1",
+ "nodes": {
+  "list": {
+   "end": true,
+   "line": "noctis.dlg.scribe_1.list"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.scribe_1.nothing"
+  },
+  "start": {
+   "line": "noctis.dlg.scribe_1.start",
+   "options": [
+    {
+     "go": "working",
+     "text": "noctis.dlg.scribe_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:scribe_fed_lies",
+      "conscience:+1"
+     ],
+     "go": "tannery",
+     "text": "noctis.dlg.scribe_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:scribe_saw_ledger"
+     ],
+     "go": "list",
+     "if": [
+      "esteem>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.scribe_1.start.o3",
+     "why": "noctis.dlg.scribe_1.start.o3.why"
+    },
+    {
+     "go": "nothing",
+     "text": "noctis.dlg.scribe_1.start.o4"
+    }
+   ]
+  },
+  "tannery": {
+   "end": true,
+   "line": "noctis.dlg.scribe_1.tannery"
+  },
+  "working": {
+   "line": "noctis.dlg.scribe_1.working",
+   "options": [
+    {
+     "do": [
+      "flag:scribe_saw_ledger"
+     ],
+     "go": "list",
+     "text": "noctis.dlg.scribe_1.working.o1"
+    },
+    {
+     "do": [
+      "flag:scribe_fed_lies"
+     ],
+     "go": "tannery",
+     "text": "noctis.dlg.scribe_1.working.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "scribe",
+ "tags": [
+  "char:scribe",
+  "faction:dawn",
+  "arc:1",
+  "kind:masq"
+ ]
+}

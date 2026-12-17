@@ -1,0 +1,84 @@
+{
+ "id": "chw_7a",
+ "nodes": {
+  "anybody": {
+   "line": "noctis.dlg.chw_7a.anybody",
+   "options": [
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:-1"
+     ],
+     "go": "girl",
+     "text": "noctis.dlg.chw_7a.anybody.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:+3"
+     ],
+     "go": "hours",
+     "text": "noctis.dlg.chw_7a.anybody.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "girl": {
+   "end": true,
+   "line": "noctis.dlg.chw_7a.girl"
+  },
+  "hours": {
+   "end": true,
+   "line": "noctis.dlg.chw_7a.hours"
+  },
+  "quick": {
+   "end": true,
+   "line": "noctis.dlg.chw_7a.quick",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_7a.start",
+   "options": [
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:+2",
+      "esteem:frostfang:+5"
+     ],
+     "go": "hours",
+     "text": "noctis.dlg.chw_7a.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "anybody",
+     "text": "noctis.dlg.chw_7a.start.o2"
+    },
+    {
+     "do": [
+      "flag:chw_after_done"
+     ],
+     "go": "quick",
+     "if": [
+      "art:feral_leap"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_7a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chw_7a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "fenrik",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:fenrik",
+  "arc:7a",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_7",
+  "needs:flag:wolf_ending_law",
+  "needs:!flag:chw_after_done"
+ ]
+}

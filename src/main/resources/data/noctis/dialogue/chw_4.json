@@ -1,0 +1,122 @@
+{
+ "id": "chw_4",
+ "nodes": {
+  "brother": {
+   "line": "noctis.dlg.chw_4.brother",
+   "options": [
+    {
+     "go": "choice",
+     "text": "noctis.dlg.chw_4.brother.o1"
+    }
+   ]
+  },
+  "choice": {
+   "line": "noctis.dlg.chw_4.choice",
+   "options": [
+    {
+     "do": [
+      "flag:chw_hunted",
+      "conscience:+3",
+      "esteem:frostfang:+8",
+      "esteem:vesper:-10"
+     ],
+     "go": "hunt",
+     "text": "noctis.dlg.chw_4.choice.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_warned",
+      "conscience:-2",
+      "esteem:frostfang:-8",
+      "esteem:vesper:+8",
+      "ripple:4d:set_chw_maelis_letter"
+     ],
+     "go": "warn",
+     "text": "noctis.dlg.chw_4.choice.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_took_place",
+      "conscience:-3",
+      "esteem:vesper:+10",
+      "ripple:4d:set_chw_maelis_letter"
+     ],
+     "go": "place",
+     "text": "noctis.dlg.chw_4.choice.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "hunt": {
+   "end": true,
+   "line": "noctis.dlg.chw_4.hunt",
+   "speaker": "narrator"
+  },
+  "nose": {
+   "line": "noctis.dlg.chw_4.nose",
+   "options": [
+    {
+     "go": "brother",
+     "text": "noctis.dlg.chw_4.nose.o1"
+    }
+   ]
+  },
+  "place": {
+   "end": true,
+   "line": "noctis.dlg.chw_4.place",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_4.start",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.chw_4.start.o1"
+    },
+    {
+     "go": "choice",
+     "text": "noctis.dlg.chw_4.start.o2"
+    },
+    {
+     "go": "nose",
+     "if": [
+      "flag:chw_smelled_doubt"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_4.start.o3",
+     "why": "noctis.dlg.chw_4.start.o3.why"
+    }
+   ]
+  },
+  "warn": {
+   "end": true,
+   "line": "noctis.dlg.chw_4.warn",
+   "speaker": "narrator"
+  },
+  "why": {
+   "line": "noctis.dlg.chw_4.why",
+   "options": [
+    {
+     "go": "brother",
+     "text": "noctis.dlg.chw_4.why.o1"
+    },
+    {
+     "go": "choice",
+     "text": "noctis.dlg.chw_4.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "maelis",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:maelis",
+  "arc:4",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_3"
+ ]
+}

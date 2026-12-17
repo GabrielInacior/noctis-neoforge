@@ -1,0 +1,117 @@
+{
+ "id": "isaure_3",
+ "nodes": {
+  "exodus": {
+   "end": true,
+   "line": "noctis.dlg.isaure_3.exodus"
+  },
+  "rising": {
+   "end": true,
+   "line": "noctis.dlg.isaure_3.rising"
+  },
+  "sold": {
+   "line": "noctis.dlg.isaure_3.sold",
+   "options": [
+    {
+     "go": "ways",
+     "text": "noctis.dlg.isaure_3.sold.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.isaure_3.start",
+   "options": [
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "wine",
+     "if": [
+      "flag:fenwick_wine_docile"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_3.start.o1",
+     "why": "noctis.dlg.isaure_3.start.o1.why"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+10"
+     ],
+     "go": "sold",
+     "if": [
+      "flag:verbena_told_keys"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_3.start.o2",
+     "why": "noctis.dlg.isaure_3.start.o2.why"
+    },
+    {
+     "go": "ways",
+     "text": "noctis.dlg.isaure_3.start.o3"
+    }
+   ]
+  },
+  "stays": {
+   "end": true,
+   "line": "noctis.dlg.isaure_3.stays"
+  },
+  "ways": {
+   "line": "noctis.dlg.isaure_3.ways",
+   "options": [
+    {
+     "confirm": "noctis.dlg.isaure_3.ways.o1.confirm",
+     "do": [
+      "flag:isaure_rising",
+      "conscience:+1",
+      "esteem:thorns:-12",
+      "ripple:3d:set_isaure_named_dead"
+     ],
+     "go": "rising",
+     "text": "noctis.dlg.isaure_3.ways.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:isaure_exodus",
+      "quest.start:escort",
+      "conscience:-1",
+      "rumour:player_mercy"
+     ],
+     "go": "exodus",
+     "text": "noctis.dlg.isaure_3.ways.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:isaure_stays"
+     ],
+     "go": "stays",
+     "text": "noctis.dlg.isaure_3.ways.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "wine": {
+   "line": "noctis.dlg.isaure_3.wine",
+   "options": [
+    {
+     "do": [
+      "rumour:court_wine_numb"
+     ],
+     "go": "ways",
+     "text": "noctis.dlg.isaure_3.wine.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "isaure",
+ "tags": [
+  "char:isaure",
+  "faction:thorns",
+  "arc:3",
+  "kind:arc",
+  "needs:level>=55",
+  "needs:flag:seen_isaure_2"
+ ]
+}

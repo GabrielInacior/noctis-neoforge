@@ -1,0 +1,131 @@
+{
+ "id": "chv_5",
+ "nodes": {
+  "accused": {
+   "line": "noctis.dlg.chv_5.accused",
+   "options": [
+    {
+     "go": "four",
+     "text": "noctis.dlg.chv_5.accused.o1"
+    }
+   ]
+  },
+  "ashes": {
+   "line": "noctis.dlg.chv_5.ashes",
+   "options": [
+    {
+     "do": [
+      "flag:chv_has_proof"
+     ],
+     "go": "proof",
+     "if": [
+      "art:mist_form"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_5.ashes.o1",
+     "weight": "major",
+     "why": "noctis.dlg.chv_5.ashes.o1.why"
+    },
+    {
+     "do": [
+      "flag:chv_has_proof",
+      "esteem:+1"
+     ],
+     "go": "proof",
+     "text": "noctis.dlg.chv_5.ashes.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_trusted_cassian"
+     ],
+     "go": "cassian",
+     "text": "noctis.dlg.chv_5.ashes.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "cassian": {
+   "end": true,
+   "line": "noctis.dlg.chv_5.cassian",
+   "speaker": "narrator"
+  },
+  "drink": {
+   "line": "noctis.dlg.chv_5.drink",
+   "options": [
+    {
+     "go": "four",
+     "text": "noctis.dlg.chv_5.drink.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "edmund": {
+   "end": true,
+   "line": "noctis.dlg.chv_5.edmund"
+  },
+  "four": {
+   "line": "noctis.dlg.chv_5.four",
+   "options": [
+    {
+     "go": "ashes",
+     "text": "noctis.dlg.chv_5.four.o1"
+    },
+    {
+     "do": [
+      "flag:chv_framed_edmund",
+      "conscience:+2"
+     ],
+     "go": "edmund",
+     "text": "noctis.dlg.chv_5.four.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_trusted_cassian"
+     ],
+     "go": "cassian",
+     "text": "noctis.dlg.chv_5.four.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "proof": {
+   "end": true,
+   "line": "noctis.dlg.chv_5.proof",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_5.start",
+   "options": [
+    {
+     "go": "four",
+     "text": "noctis.dlg.chv_5.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "accused",
+     "text": "noctis.dlg.chv_5.start.o2"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "drink",
+     "text": "noctis.dlg.chv_5.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "lucan",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:lucan",
+  "arc:5",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_4"
+ ]
+}

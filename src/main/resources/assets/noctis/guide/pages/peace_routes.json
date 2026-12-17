@@ -23,22 +23,22 @@
     [
      "Tribute",
      "4 plus a quarter of the grudge in the pact's goods (blood vials, cooked beef or iron ingots); a quarter more for each purchase in a day",
-     "=Grudge -20, esteem +5"
+     "Grudge -20, esteem +5"
     ],
     [
      "Atonement",
      "Depends on your worst deed",
-     "=Clears that cause, grudge -12 to -30, esteem +8"
+     "Clears that cause, grudge -12 to -30, esteem +8"
     ],
     [
      "Truce",
      "One and a half times the tribute, plus one gem of the faction",
-     "=Three days of peace, grudge -15"
+     "Three days of peace, grudge -15"
     ],
     [
      "Champion duel",
      "A wager of 8 emeralds",
-     "=Win: grudge -45, wager doubled"
+     "Win: grudge -45, wager doubled"
     ]
    ]
   },

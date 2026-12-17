@@ -203,7 +203,8 @@
     "subtitle": "subtitles.noctis.gate.heartbeat",
     "sounds": [
       "noctis:gate/heartbeat_1",
-      "noctis:gate/heartbeat_2"
+      "noctis:gate/heartbeat_2",
+      "noctis:gate/heartbeat_3"
     ]
   },
   "gate.ambient": {
@@ -316,301 +317,310 @@
   "fiend.growl.ambient": {
     "subtitle": "subtitles.noctis.fiend.growl.ambient",
     "sounds": [
-      "noctis:fiend/growl.ambient_1",
-      "noctis:fiend/growl.ambient_2"
+      "noctis:fiend/growl/ambient_1",
+      "noctis:fiend/growl/ambient_2"
     ]
   },
   "fiend.growl.hurt": {
     "subtitle": "subtitles.noctis.fiend.growl.hurt",
     "sounds": [
-      "noctis:fiend/growl.hurt_1",
-      "noctis:fiend/growl.hurt_2",
-      "noctis:fiend/growl.hurt_3"
+      "noctis:fiend/growl/hurt_1",
+      "noctis:fiend/growl/hurt_2",
+      "noctis:fiend/growl/hurt_3"
     ]
   },
   "fiend.growl.death": {
     "subtitle": "subtitles.noctis.fiend.growl.death",
     "sounds": [
-      "noctis:fiend/growl.death_1",
-      "noctis:fiend/growl.death_2"
+      "noctis:fiend/growl/death_1",
+      "noctis:fiend/growl/death_2"
     ]
   },
   "fiend.moan.ambient": {
     "subtitle": "subtitles.noctis.fiend.moan.ambient",
     "sounds": [
-      "noctis:fiend/moan.ambient_1",
-      "noctis:fiend/moan.ambient_2"
+      "noctis:fiend/moan/ambient_1",
+      "noctis:fiend/moan/ambient_2"
     ]
   },
   "fiend.moan.hurt": {
     "subtitle": "subtitles.noctis.fiend.moan.hurt",
     "sounds": [
-      "noctis:fiend/moan.hurt_1",
-      "noctis:fiend/moan.hurt_2",
-      "noctis:fiend/moan.hurt_3"
+      "noctis:fiend/moan/hurt_1",
+      "noctis:fiend/moan/hurt_2",
+      "noctis:fiend/moan/hurt_3"
     ]
   },
   "fiend.moan.death": {
     "subtitle": "subtitles.noctis.fiend.moan.death",
     "sounds": [
-      "noctis:fiend/moan.death_1",
-      "noctis:fiend/moan.death_2"
+      "noctis:fiend/moan/death_1",
+      "noctis:fiend/moan/death_2"
     ]
   },
   "fiend.rattle.ambient": {
     "subtitle": "subtitles.noctis.fiend.rattle.ambient",
     "sounds": [
-      "noctis:fiend/rattle.ambient_1",
-      "noctis:fiend/rattle.ambient_2",
-      "noctis:fiend/rattle.ambient_3"
+      "noctis:fiend/rattle/ambient_1",
+      "noctis:fiend/rattle/ambient_2"
     ]
   },
   "fiend.rattle.hurt": {
     "subtitle": "subtitles.noctis.fiend.rattle.hurt",
     "sounds": [
-      "noctis:fiend/rattle.hurt_1",
-      "noctis:fiend/rattle.hurt_2",
-      "noctis:fiend/rattle.hurt_3"
+      "noctis:fiend/rattle/hurt_1",
+      "noctis:fiend/rattle/hurt_2",
+      "noctis:fiend/rattle/hurt_3"
     ]
   },
   "fiend.rattle.death": {
     "subtitle": "subtitles.noctis.fiend.rattle.death",
     "sounds": [
-      "noctis:fiend/rattle.death_1",
-      "noctis:fiend/rattle.death_2"
+      "noctis:fiend/rattle/death_1",
+      "noctis:fiend/rattle/death_2"
     ]
   },
   "fiend.hiss.ambient": {
     "subtitle": "subtitles.noctis.fiend.hiss.ambient",
     "sounds": [
-      "noctis:fiend/hiss.ambient_1",
-      "noctis:fiend/hiss.ambient_2"
+      "noctis:fiend/hiss/ambient_1",
+      "noctis:fiend/hiss/ambient_2"
     ]
   },
   "fiend.hiss.hurt": {
     "subtitle": "subtitles.noctis.fiend.hiss.hurt",
     "sounds": [
-      "noctis:fiend/hiss.hurt_1",
-      "noctis:fiend/hiss.hurt_2",
-      "noctis:fiend/hiss.hurt_3"
+      "noctis:fiend/hiss/hurt_1",
+      "noctis:fiend/hiss/hurt_2",
+      "noctis:fiend/hiss/hurt_3"
     ]
   },
   "fiend.hiss.death": {
     "subtitle": "subtitles.noctis.fiend.hiss.death",
     "sounds": [
-      "noctis:fiend/hiss.death_1",
-      "noctis:fiend/hiss.death_2"
+      "noctis:fiend/hiss/death_1",
+      "noctis:fiend/hiss/death_2"
     ]
   },
   "fiend.wail.ambient": {
     "subtitle": "subtitles.noctis.fiend.wail.ambient",
     "sounds": [
-      "noctis:fiend/wail.ambient_1",
-      "noctis:fiend/wail.ambient_2"
+      "noctis:fiend/wail/ambient_1",
+      "noctis:fiend/wail/ambient_2"
     ]
   },
   "fiend.wail.hurt": {
     "subtitle": "subtitles.noctis.fiend.wail.hurt",
     "sounds": [
-      "noctis:fiend/wail.hurt_1",
-      "noctis:fiend/wail.hurt_2"
+      "noctis:fiend/wail/hurt_1",
+      "noctis:fiend/wail/hurt_2",
+      "noctis:fiend/wail/hurt_3"
     ]
   },
   "fiend.wail.death": {
     "subtitle": "subtitles.noctis.fiend.wail.death",
     "sounds": [
-      "noctis:fiend/wail.death_1"
+      "noctis:fiend/wail/death_1",
+      "noctis:fiend/wail/death_2"
     ]
   },
   "fiend.screech.ambient": {
     "subtitle": "subtitles.noctis.fiend.screech.ambient",
     "sounds": [
-      "noctis:fiend/screech.ambient_1",
-      "noctis:fiend/screech.ambient_2",
-      "noctis:fiend/screech.ambient_3"
+      "noctis:fiend/screech/ambient_1",
+      "noctis:fiend/screech/ambient_2"
     ]
   },
   "fiend.screech.hurt": {
     "subtitle": "subtitles.noctis.fiend.screech.hurt",
     "sounds": [
-      "noctis:fiend/screech.hurt_1",
-      "noctis:fiend/screech.hurt_2",
-      "noctis:fiend/screech.hurt_3"
+      "noctis:fiend/screech/hurt_1",
+      "noctis:fiend/screech/hurt_2",
+      "noctis:fiend/screech/hurt_3"
     ]
   },
   "fiend.screech.death": {
     "subtitle": "subtitles.noctis.fiend.screech.death",
     "sounds": [
-      "noctis:fiend/screech.death_1",
-      "noctis:fiend/screech.death_2"
+      "noctis:fiend/screech/death_1",
+      "noctis:fiend/screech/death_2"
     ]
   },
   "npc.vampire.ambient": {
     "subtitle": "subtitles.noctis.npc.vampire.ambient",
     "sounds": [
-      "noctis:npc/vampire.ambient_1",
-      "noctis:npc/vampire.ambient_2"
+      "noctis:npc/vampire/ambient_1",
+      "noctis:npc/vampire/ambient_2",
+      "noctis:npc/vampire/ambient_3"
     ]
   },
   "npc.vampire.hurt": {
     "subtitle": "subtitles.noctis.npc.vampire.hurt",
     "sounds": [
-      "noctis:npc/vampire.hurt_1",
-      "noctis:npc/vampire.hurt_2"
+      "noctis:npc/vampire/hurt_1",
+      "noctis:npc/vampire/hurt_2",
+      "noctis:npc/vampire/hurt_3"
     ]
   },
   "npc.vampire.death": {
     "subtitle": "subtitles.noctis.npc.vampire.death",
     "sounds": [
-      "noctis:npc/vampire.death_1"
+      "noctis:npc/vampire/death_1",
+      "noctis:npc/vampire/death_2"
     ]
   },
   "npc.vampire.yes": {
     "subtitle": "subtitles.noctis.npc.vampire.yes",
     "sounds": [
-      "noctis:npc/vampire.yes_1",
-      "noctis:npc/vampire.yes_2"
+      "noctis:npc/vampire/yes_1",
+      "noctis:npc/vampire/yes_2"
     ]
   },
   "npc.vampire.no": {
     "subtitle": "subtitles.noctis.npc.vampire.no",
     "sounds": [
-      "noctis:npc/vampire.no_1",
-      "noctis:npc/vampire.no_2"
+      "noctis:npc/vampire/no_1",
+      "noctis:npc/vampire/no_2"
     ]
   },
   "guard.vampire.ambient": {
     "subtitle": "subtitles.noctis.guard.vampire.ambient",
     "sounds": [
-      "noctis:guard/vampire.ambient_1",
-      "noctis:guard/vampire.ambient_2"
+      "noctis:guard/vampire/ambient_1",
+      "noctis:guard/vampire/ambient_2"
     ]
   },
   "guard.vampire.hurt": {
     "subtitle": "subtitles.noctis.guard.vampire.hurt",
     "sounds": [
-      "noctis:guard/vampire.hurt_1",
-      "noctis:guard/vampire.hurt_2",
-      "noctis:guard/vampire.hurt_3"
+      "noctis:guard/vampire/hurt_1",
+      "noctis:guard/vampire/hurt_2",
+      "noctis:guard/vampire/hurt_3"
     ]
   },
   "guard.vampire.death": {
     "subtitle": "subtitles.noctis.guard.vampire.death",
     "sounds": [
-      "noctis:guard/vampire.death_1",
-      "noctis:guard/vampire.death_2"
+      "noctis:guard/vampire/death_1",
+      "noctis:guard/vampire/death_2"
     ]
   },
   "npc.wolf.ambient": {
     "subtitle": "subtitles.noctis.npc.wolf.ambient",
     "sounds": [
-      "noctis:npc/wolf.ambient_1",
-      "noctis:npc/wolf.ambient_2"
+      "noctis:npc/wolf/ambient_1",
+      "noctis:npc/wolf/ambient_2",
+      "noctis:npc/wolf/ambient_3"
     ]
   },
   "npc.wolf.hurt": {
     "subtitle": "subtitles.noctis.npc.wolf.hurt",
     "sounds": [
-      "noctis:npc/wolf.hurt_1",
-      "noctis:npc/wolf.hurt_2"
+      "noctis:npc/wolf/hurt_1",
+      "noctis:npc/wolf/hurt_2",
+      "noctis:npc/wolf/hurt_3"
     ]
   },
   "npc.wolf.death": {
     "subtitle": "subtitles.noctis.npc.wolf.death",
     "sounds": [
-      "noctis:npc/wolf.death_1"
+      "noctis:npc/wolf/death_1",
+      "noctis:npc/wolf/death_2"
     ]
   },
   "npc.wolf.yes": {
     "subtitle": "subtitles.noctis.npc.wolf.yes",
     "sounds": [
-      "noctis:npc/wolf.yes_1",
-      "noctis:npc/wolf.yes_2"
+      "noctis:npc/wolf/yes_1",
+      "noctis:npc/wolf/yes_2"
     ]
   },
   "npc.wolf.no": {
     "subtitle": "subtitles.noctis.npc.wolf.no",
     "sounds": [
-      "noctis:npc/wolf.no_1",
-      "noctis:npc/wolf.no_2"
+      "noctis:npc/wolf/no_1",
+      "noctis:npc/wolf/no_2"
     ]
   },
   "guard.wolf.ambient": {
     "subtitle": "subtitles.noctis.guard.wolf.ambient",
     "sounds": [
-      "noctis:guard/wolf.ambient_1",
-      "noctis:guard/wolf.ambient_2"
+      "noctis:guard/wolf/ambient_1",
+      "noctis:guard/wolf/ambient_2"
     ]
   },
   "guard.wolf.hurt": {
     "subtitle": "subtitles.noctis.guard.wolf.hurt",
     "sounds": [
-      "noctis:guard/wolf.hurt_1",
-      "noctis:guard/wolf.hurt_2",
-      "noctis:guard/wolf.hurt_3"
+      "noctis:guard/wolf/hurt_1",
+      "noctis:guard/wolf/hurt_2",
+      "noctis:guard/wolf/hurt_3"
     ]
   },
   "guard.wolf.death": {
     "subtitle": "subtitles.noctis.guard.wolf.death",
     "sounds": [
-      "noctis:guard/wolf.death_1",
-      "noctis:guard/wolf.death_2"
+      "noctis:guard/wolf/death_1",
+      "noctis:guard/wolf/death_2"
     ]
   },
   "npc.hunter.ambient": {
     "subtitle": "subtitles.noctis.npc.hunter.ambient",
     "sounds": [
-      "noctis:npc/hunter.ambient_1",
-      "noctis:npc/hunter.ambient_2"
+      "noctis:npc/hunter/ambient_1",
+      "noctis:npc/hunter/ambient_2",
+      "noctis:npc/hunter/ambient_3"
     ]
   },
   "npc.hunter.hurt": {
     "subtitle": "subtitles.noctis.npc.hunter.hurt",
     "sounds": [
-      "noctis:npc/hunter.hurt_1",
-      "noctis:npc/hunter.hurt_2"
+      "noctis:npc/hunter/hurt_1",
+      "noctis:npc/hunter/hurt_2",
+      "noctis:npc/hunter/hurt_3"
     ]
   },
   "npc.hunter.death": {
     "subtitle": "subtitles.noctis.npc.hunter.death",
     "sounds": [
-      "noctis:npc/hunter.death_1"
+      "noctis:npc/hunter/death_1",
+      "noctis:npc/hunter/death_2"
     ]
   },
   "npc.hunter.yes": {
     "subtitle": "subtitles.noctis.npc.hunter.yes",
     "sounds": [
-      "noctis:npc/hunter.yes_1",
-      "noctis:npc/hunter.yes_2"
+      "noctis:npc/hunter/yes_1",
+      "noctis:npc/hunter/yes_2"
     ]
   },
   "npc.hunter.no": {
     "subtitle": "subtitles.noctis.npc.hunter.no",
     "sounds": [
-      "noctis:npc/hunter.no_1",
-      "noctis:npc/hunter.no_2"
+      "noctis:npc/hunter/no_1",
+      "noctis:npc/hunter/no_2"
     ]
   },
   "guard.hunter.ambient": {
     "subtitle": "subtitles.noctis.guard.hunter.ambient",
     "sounds": [
-      "noctis:guard/hunter.ambient_1",
-      "noctis:guard/hunter.ambient_2"
+      "noctis:guard/hunter/ambient_1",
+      "noctis:guard/hunter/ambient_2"
     ]
   },
   "guard.hunter.hurt": {
     "subtitle": "subtitles.noctis.guard.hunter.hurt",
     "sounds": [
-      "noctis:guard/hunter.hurt_1",
-      "noctis:guard/hunter.hurt_2",
-      "noctis:guard/hunter.hurt_3"
+      "noctis:guard/hunter/hurt_1",
+      "noctis:guard/hunter/hurt_2",
+      "noctis:guard/hunter/hurt_3"
     ]
   },
   "guard.hunter.death": {
     "subtitle": "subtitles.noctis.guard.hunter.death",
     "sounds": [
-      "noctis:guard/hunter.death_1",
-      "noctis:guard/hunter.death_2"
+      "noctis:guard/hunter/death_1",
+      "noctis:guard/hunter/death_2"
     ]
   },
   "hall.enter": {
@@ -659,3085 +669,3658 @@
   "voice.thorn_stalker.ambient": {
     "subtitle": "subtitles.noctis.voice.thorn_stalker.ambient",
     "sounds": [
-      "noctis:voice/thorn_stalker/ambient"
+      "noctis:voice/thorn_stalker/ambient_1",
+      "noctis:voice/thorn_stalker/ambient_2"
     ]
   },
   "voice.thorn_stalker.hurt": {
     "subtitle": "subtitles.noctis.voice.thorn_stalker.hurt",
     "sounds": [
-      "noctis:voice/thorn_stalker/hurt"
+      "noctis:voice/thorn_stalker/hurt_1",
+      "noctis:voice/thorn_stalker/hurt_2",
+      "noctis:voice/thorn_stalker/hurt_3"
     ]
   },
   "voice.thorn_stalker.death": {
     "subtitle": "subtitles.noctis.voice.thorn_stalker.death",
     "sounds": [
-      "noctis:voice/thorn_stalker/death"
+      "noctis:voice/thorn_stalker/death_1",
+      "noctis:voice/thorn_stalker/death_2"
     ]
   },
   "voice.mourner.ambient": {
     "subtitle": "subtitles.noctis.voice.mourner.ambient",
     "sounds": [
-      "noctis:voice/mourner/ambient"
+      "noctis:voice/mourner/ambient_1",
+      "noctis:voice/mourner/ambient_2"
     ]
   },
   "voice.mourner.hurt": {
     "subtitle": "subtitles.noctis.voice.mourner.hurt",
     "sounds": [
-      "noctis:voice/mourner/hurt"
+      "noctis:voice/mourner/hurt_1",
+      "noctis:voice/mourner/hurt_2",
+      "noctis:voice/mourner/hurt_3"
     ]
   },
   "voice.mourner.death": {
     "subtitle": "subtitles.noctis.voice.mourner.death",
     "sounds": [
-      "noctis:voice/mourner/death"
+      "noctis:voice/mourner/death_1",
+      "noctis:voice/mourner/death_2"
     ]
   },
   "voice.blood_leech.ambient": {
     "subtitle": "subtitles.noctis.voice.blood_leech.ambient",
     "sounds": [
-      "noctis:voice/blood_leech/ambient"
+      "noctis:voice/blood_leech/ambient_1",
+      "noctis:voice/blood_leech/ambient_2"
     ]
   },
   "voice.blood_leech.hurt": {
     "subtitle": "subtitles.noctis.voice.blood_leech.hurt",
     "sounds": [
-      "noctis:voice/blood_leech/hurt"
+      "noctis:voice/blood_leech/hurt_1",
+      "noctis:voice/blood_leech/hurt_2",
+      "noctis:voice/blood_leech/hurt_3"
     ]
   },
   "voice.blood_leech.death": {
     "subtitle": "subtitles.noctis.voice.blood_leech.death",
     "sounds": [
-      "noctis:voice/blood_leech/death"
+      "noctis:voice/blood_leech/death_1",
+      "noctis:voice/blood_leech/death_2"
     ]
   },
   "voice.ivory_ghoul.ambient": {
     "subtitle": "subtitles.noctis.voice.ivory_ghoul.ambient",
     "sounds": [
-      "noctis:voice/ivory_ghoul/ambient"
+      "noctis:voice/ivory_ghoul/ambient_1",
+      "noctis:voice/ivory_ghoul/ambient_2"
     ]
   },
   "voice.ivory_ghoul.hurt": {
     "subtitle": "subtitles.noctis.voice.ivory_ghoul.hurt",
     "sounds": [
-      "noctis:voice/ivory_ghoul/hurt"
+      "noctis:voice/ivory_ghoul/hurt_1",
+      "noctis:voice/ivory_ghoul/hurt_2",
+      "noctis:voice/ivory_ghoul/hurt_3"
     ]
   },
   "voice.ivory_ghoul.death": {
     "subtitle": "subtitles.noctis.voice.ivory_ghoul.death",
     "sounds": [
-      "noctis:voice/ivory_ghoul/death"
+      "noctis:voice/ivory_ghoul/death_1",
+      "noctis:voice/ivory_ghoul/death_2"
     ]
   },
   "voice.glass_wraith.ambient": {
     "subtitle": "subtitles.noctis.voice.glass_wraith.ambient",
     "sounds": [
-      "noctis:voice/glass_wraith/ambient"
+      "noctis:voice/glass_wraith/ambient_1",
+      "noctis:voice/glass_wraith/ambient_2"
     ]
   },
   "voice.glass_wraith.hurt": {
     "subtitle": "subtitles.noctis.voice.glass_wraith.hurt",
     "sounds": [
-      "noctis:voice/glass_wraith/hurt"
+      "noctis:voice/glass_wraith/hurt_1",
+      "noctis:voice/glass_wraith/hurt_2",
+      "noctis:voice/glass_wraith/hurt_3"
     ]
   },
   "voice.glass_wraith.death": {
     "subtitle": "subtitles.noctis.voice.glass_wraith.death",
     "sounds": [
-      "noctis:voice/glass_wraith/death"
+      "noctis:voice/glass_wraith/death_1",
+      "noctis:voice/glass_wraith/death_2"
     ]
   },
   "voice.cinder_imp.ambient": {
     "subtitle": "subtitles.noctis.voice.cinder_imp.ambient",
     "sounds": [
-      "noctis:voice/cinder_imp/ambient"
+      "noctis:voice/cinder_imp/ambient_1",
+      "noctis:voice/cinder_imp/ambient_2"
     ]
   },
   "voice.cinder_imp.hurt": {
     "subtitle": "subtitles.noctis.voice.cinder_imp.hurt",
     "sounds": [
-      "noctis:voice/cinder_imp/hurt"
+      "noctis:voice/cinder_imp/hurt_1",
+      "noctis:voice/cinder_imp/hurt_2",
+      "noctis:voice/cinder_imp/hurt_3"
     ]
   },
   "voice.cinder_imp.death": {
     "subtitle": "subtitles.noctis.voice.cinder_imp.death",
     "sounds": [
-      "noctis:voice/cinder_imp/death"
+      "noctis:voice/cinder_imp/death_1",
+      "noctis:voice/cinder_imp/death_2"
     ]
   },
   "voice.spire_gargoyle.ambient": {
     "subtitle": "subtitles.noctis.voice.spire_gargoyle.ambient",
     "sounds": [
-      "noctis:voice/spire_gargoyle/ambient"
+      "noctis:voice/spire_gargoyle/ambient_1",
+      "noctis:voice/spire_gargoyle/ambient_2"
     ]
   },
   "voice.spire_gargoyle.hurt": {
     "subtitle": "subtitles.noctis.voice.spire_gargoyle.hurt",
     "sounds": [
-      "noctis:voice/spire_gargoyle/hurt"
+      "noctis:voice/spire_gargoyle/hurt_1",
+      "noctis:voice/spire_gargoyle/hurt_2",
+      "noctis:voice/spire_gargoyle/hurt_3"
     ]
   },
   "voice.spire_gargoyle.death": {
     "subtitle": "subtitles.noctis.voice.spire_gargoyle.death",
     "sounds": [
-      "noctis:voice/spire_gargoyle/death"
+      "noctis:voice/spire_gargoyle/death_1",
+      "noctis:voice/spire_gargoyle/death_2"
     ]
   },
   "voice.frost_wight.ambient": {
     "subtitle": "subtitles.noctis.voice.frost_wight.ambient",
     "sounds": [
-      "noctis:voice/frost_wight/ambient"
+      "noctis:voice/frost_wight/ambient_1",
+      "noctis:voice/frost_wight/ambient_2"
     ]
   },
   "voice.frost_wight.hurt": {
     "subtitle": "subtitles.noctis.voice.frost_wight.hurt",
     "sounds": [
-      "noctis:voice/frost_wight/hurt"
+      "noctis:voice/frost_wight/hurt_1",
+      "noctis:voice/frost_wight/hurt_2",
+      "noctis:voice/frost_wight/hurt_3"
     ]
   },
   "voice.frost_wight.death": {
     "subtitle": "subtitles.noctis.voice.frost_wight.death",
     "sounds": [
-      "noctis:voice/frost_wight/death"
+      "noctis:voice/frost_wight/death_1",
+      "noctis:voice/frost_wight/death_2"
     ]
   },
   "voice.ash_revenant.ambient": {
     "subtitle": "subtitles.noctis.voice.ash_revenant.ambient",
     "sounds": [
-      "noctis:voice/ash_revenant/ambient"
+      "noctis:voice/ash_revenant/ambient_1",
+      "noctis:voice/ash_revenant/ambient_2"
     ]
   },
   "voice.ash_revenant.hurt": {
     "subtitle": "subtitles.noctis.voice.ash_revenant.hurt",
     "sounds": [
-      "noctis:voice/ash_revenant/hurt"
+      "noctis:voice/ash_revenant/hurt_1",
+      "noctis:voice/ash_revenant/hurt_2",
+      "noctis:voice/ash_revenant/hurt_3"
     ]
   },
   "voice.ash_revenant.death": {
     "subtitle": "subtitles.noctis.voice.ash_revenant.death",
     "sounds": [
-      "noctis:voice/ash_revenant/death"
+      "noctis:voice/ash_revenant/death_1",
+      "noctis:voice/ash_revenant/death_2"
     ]
   },
   "voice.dune_flagellant.ambient": {
     "subtitle": "subtitles.noctis.voice.dune_flagellant.ambient",
     "sounds": [
-      "noctis:voice/dune_flagellant/ambient"
+      "noctis:voice/dune_flagellant/ambient_1",
+      "noctis:voice/dune_flagellant/ambient_2"
     ]
   },
   "voice.dune_flagellant.hurt": {
     "subtitle": "subtitles.noctis.voice.dune_flagellant.hurt",
     "sounds": [
-      "noctis:voice/dune_flagellant/hurt"
+      "noctis:voice/dune_flagellant/hurt_1",
+      "noctis:voice/dune_flagellant/hurt_2",
+      "noctis:voice/dune_flagellant/hurt_3"
     ]
   },
   "voice.dune_flagellant.death": {
     "subtitle": "subtitles.noctis.voice.dune_flagellant.death",
     "sounds": [
-      "noctis:voice/dune_flagellant/death"
+      "noctis:voice/dune_flagellant/death_1",
+      "noctis:voice/dune_flagellant/death_2"
     ]
   },
   "voice.feral_vampire.ambient": {
     "subtitle": "subtitles.noctis.voice.feral_vampire.ambient",
     "sounds": [
-      "noctis:voice/feral_vampire/ambient"
+      "noctis:voice/feral_vampire/ambient_1",
+      "noctis:voice/feral_vampire/ambient_2"
     ]
   },
   "voice.feral_vampire.hurt": {
     "subtitle": "subtitles.noctis.voice.feral_vampire.hurt",
     "sounds": [
-      "noctis:voice/feral_vampire/hurt"
+      "noctis:voice/feral_vampire/hurt_1",
+      "noctis:voice/feral_vampire/hurt_2",
+      "noctis:voice/feral_vampire/hurt_3"
     ]
   },
   "voice.feral_vampire.death": {
     "subtitle": "subtitles.noctis.voice.feral_vampire.death",
     "sounds": [
-      "noctis:voice/feral_vampire/death"
+      "noctis:voice/feral_vampire/death_1",
+      "noctis:voice/feral_vampire/death_2"
     ]
   },
   "voice.wild_werewolf.ambient": {
     "subtitle": "subtitles.noctis.voice.wild_werewolf.ambient",
     "sounds": [
-      "noctis:voice/wild_werewolf/ambient"
+      "noctis:voice/wild_werewolf/ambient_1",
+      "noctis:voice/wild_werewolf/ambient_2"
     ]
   },
   "voice.wild_werewolf.hurt": {
     "subtitle": "subtitles.noctis.voice.wild_werewolf.hurt",
     "sounds": [
-      "noctis:voice/wild_werewolf/hurt"
+      "noctis:voice/wild_werewolf/hurt_1",
+      "noctis:voice/wild_werewolf/hurt_2",
+      "noctis:voice/wild_werewolf/hurt_3"
     ]
   },
   "voice.wild_werewolf.death": {
     "subtitle": "subtitles.noctis.voice.wild_werewolf.death",
     "sounds": [
-      "noctis:voice/wild_werewolf/death"
+      "noctis:voice/wild_werewolf/death_1",
+      "noctis:voice/wild_werewolf/death_2"
     ]
   },
   "voice.ghoul.ambient": {
     "subtitle": "subtitles.noctis.voice.ghoul.ambient",
     "sounds": [
-      "noctis:voice/ghoul/ambient"
+      "noctis:voice/ghoul/ambient_1",
+      "noctis:voice/ghoul/ambient_2"
     ]
   },
   "voice.ghoul.hurt": {
     "subtitle": "subtitles.noctis.voice.ghoul.hurt",
     "sounds": [
-      "noctis:voice/ghoul/hurt"
+      "noctis:voice/ghoul/hurt_1",
+      "noctis:voice/ghoul/hurt_2",
+      "noctis:voice/ghoul/hurt_3"
     ]
   },
   "voice.ghoul.death": {
     "subtitle": "subtitles.noctis.voice.ghoul.death",
     "sounds": [
-      "noctis:voice/ghoul/death"
+      "noctis:voice/ghoul/death_1",
+      "noctis:voice/ghoul/death_2"
     ]
   },
   "voice.vampire_bat.ambient": {
     "subtitle": "subtitles.noctis.voice.vampire_bat.ambient",
     "sounds": [
-      "noctis:voice/vampire_bat/ambient"
+      "noctis:voice/vampire_bat/ambient_1",
+      "noctis:voice/vampire_bat/ambient_2"
     ]
   },
   "voice.vampire_bat.hurt": {
     "subtitle": "subtitles.noctis.voice.vampire_bat.hurt",
     "sounds": [
-      "noctis:voice/vampire_bat/hurt"
+      "noctis:voice/vampire_bat/hurt_1",
+      "noctis:voice/vampire_bat/hurt_2",
+      "noctis:voice/vampire_bat/hurt_3"
     ]
   },
   "voice.vampire_bat.death": {
     "subtitle": "subtitles.noctis.voice.vampire_bat.death",
     "sounds": [
-      "noctis:voice/vampire_bat/death"
+      "noctis:voice/vampire_bat/death_1",
+      "noctis:voice/vampire_bat/death_2"
     ]
   },
   "voice.zealot_hunter.ambient": {
     "subtitle": "subtitles.noctis.voice.zealot_hunter.ambient",
     "sounds": [
-      "noctis:voice/zealot_hunter/ambient"
+      "noctis:voice/zealot_hunter/ambient_1",
+      "noctis:voice/zealot_hunter/ambient_2"
     ]
   },
   "voice.zealot_hunter.hurt": {
     "subtitle": "subtitles.noctis.voice.zealot_hunter.hurt",
     "sounds": [
-      "noctis:voice/zealot_hunter/hurt"
+      "noctis:voice/zealot_hunter/hurt_1",
+      "noctis:voice/zealot_hunter/hurt_2",
+      "noctis:voice/zealot_hunter/hurt_3"
     ]
   },
   "voice.zealot_hunter.death": {
     "subtitle": "subtitles.noctis.voice.zealot_hunter.death",
     "sounds": [
-      "noctis:voice/zealot_hunter/death"
+      "noctis:voice/zealot_hunter/death_1",
+      "noctis:voice/zealot_hunter/death_2"
     ]
   },
   "voice.wendigo.ambient": {
     "subtitle": "subtitles.noctis.voice.wendigo.ambient",
     "sounds": [
-      "noctis:voice/wendigo/ambient"
+      "noctis:voice/wendigo/ambient_1",
+      "noctis:voice/wendigo/ambient_2"
     ]
   },
   "voice.wendigo.hurt": {
     "subtitle": "subtitles.noctis.voice.wendigo.hurt",
     "sounds": [
-      "noctis:voice/wendigo/hurt"
+      "noctis:voice/wendigo/hurt_1",
+      "noctis:voice/wendigo/hurt_2",
+      "noctis:voice/wendigo/hurt_3"
     ]
   },
   "voice.wendigo.death": {
     "subtitle": "subtitles.noctis.voice.wendigo.death",
     "sounds": [
-      "noctis:voice/wendigo/death"
+      "noctis:voice/wendigo/death_1",
+      "noctis:voice/wendigo/death_2"
     ]
   },
   "voice.wailing_spirit.ambient": {
     "subtitle": "subtitles.noctis.voice.wailing_spirit.ambient",
     "sounds": [
-      "noctis:voice/wailing_spirit/ambient"
+      "noctis:voice/wailing_spirit/ambient_1",
+      "noctis:voice/wailing_spirit/ambient_2"
     ]
   },
   "voice.wailing_spirit.hurt": {
     "subtitle": "subtitles.noctis.voice.wailing_spirit.hurt",
     "sounds": [
-      "noctis:voice/wailing_spirit/hurt"
+      "noctis:voice/wailing_spirit/hurt_1",
+      "noctis:voice/wailing_spirit/hurt_2",
+      "noctis:voice/wailing_spirit/hurt_3"
     ]
   },
   "voice.wailing_spirit.death": {
     "subtitle": "subtitles.noctis.voice.wailing_spirit.death",
     "sounds": [
-      "noctis:voice/wailing_spirit/death"
+      "noctis:voice/wailing_spirit/death_1",
+      "noctis:voice/wailing_spirit/death_2"
     ]
   },
   "voice.plague_zombie.ambient": {
     "subtitle": "subtitles.noctis.voice.plague_zombie.ambient",
     "sounds": [
-      "noctis:voice/plague_zombie/ambient"
+      "noctis:voice/plague_zombie/ambient_1",
+      "noctis:voice/plague_zombie/ambient_2"
     ]
   },
   "voice.plague_zombie.hurt": {
     "subtitle": "subtitles.noctis.voice.plague_zombie.hurt",
     "sounds": [
-      "noctis:voice/plague_zombie/hurt"
+      "noctis:voice/plague_zombie/hurt_1",
+      "noctis:voice/plague_zombie/hurt_2",
+      "noctis:voice/plague_zombie/hurt_3"
     ]
   },
   "voice.plague_zombie.death": {
     "subtitle": "subtitles.noctis.voice.plague_zombie.death",
     "sounds": [
-      "noctis:voice/plague_zombie/death"
+      "noctis:voice/plague_zombie/death_1",
+      "noctis:voice/plague_zombie/death_2"
     ]
   },
   "voice.bloated_corpse.ambient": {
     "subtitle": "subtitles.noctis.voice.bloated_corpse.ambient",
     "sounds": [
-      "noctis:voice/bloated_corpse/ambient"
+      "noctis:voice/bloated_corpse/ambient_1",
+      "noctis:voice/bloated_corpse/ambient_2"
     ]
   },
   "voice.bloated_corpse.hurt": {
     "subtitle": "subtitles.noctis.voice.bloated_corpse.hurt",
     "sounds": [
-      "noctis:voice/bloated_corpse/hurt"
+      "noctis:voice/bloated_corpse/hurt_1",
+      "noctis:voice/bloated_corpse/hurt_2",
+      "noctis:voice/bloated_corpse/hurt_3"
     ]
   },
   "voice.bloated_corpse.death": {
     "subtitle": "subtitles.noctis.voice.bloated_corpse.death",
     "sounds": [
-      "noctis:voice/bloated_corpse/death"
+      "noctis:voice/bloated_corpse/death_1",
+      "noctis:voice/bloated_corpse/death_2"
     ]
   },
   "voice.grave_knight.ambient": {
     "subtitle": "subtitles.noctis.voice.grave_knight.ambient",
     "sounds": [
-      "noctis:voice/grave_knight/ambient"
+      "noctis:voice/grave_knight/ambient_1",
+      "noctis:voice/grave_knight/ambient_2"
     ]
   },
   "voice.grave_knight.hurt": {
     "subtitle": "subtitles.noctis.voice.grave_knight.hurt",
     "sounds": [
-      "noctis:voice/grave_knight/hurt"
+      "noctis:voice/grave_knight/hurt_1",
+      "noctis:voice/grave_knight/hurt_2",
+      "noctis:voice/grave_knight/hurt_3"
     ]
   },
   "voice.grave_knight.death": {
     "subtitle": "subtitles.noctis.voice.grave_knight.death",
     "sounds": [
-      "noctis:voice/grave_knight/death"
+      "noctis:voice/grave_knight/death_1",
+      "noctis:voice/grave_knight/death_2"
     ]
   },
   "voice.crypt_archer.ambient": {
     "subtitle": "subtitles.noctis.voice.crypt_archer.ambient",
     "sounds": [
-      "noctis:voice/crypt_archer/ambient"
+      "noctis:voice/crypt_archer/ambient_1",
+      "noctis:voice/crypt_archer/ambient_2"
     ]
   },
   "voice.crypt_archer.hurt": {
     "subtitle": "subtitles.noctis.voice.crypt_archer.hurt",
     "sounds": [
-      "noctis:voice/crypt_archer/hurt"
+      "noctis:voice/crypt_archer/hurt_1",
+      "noctis:voice/crypt_archer/hurt_2",
+      "noctis:voice/crypt_archer/hurt_3"
     ]
   },
   "voice.crypt_archer.death": {
     "subtitle": "subtitles.noctis.voice.crypt_archer.death",
     "sounds": [
-      "noctis:voice/crypt_archer/death"
+      "noctis:voice/crypt_archer/death_1",
+      "noctis:voice/crypt_archer/death_2"
     ]
   },
   "voice.briar_hound.ambient": {
     "subtitle": "subtitles.noctis.voice.briar_hound.ambient",
     "sounds": [
-      "noctis:voice/briar_hound/ambient"
+      "noctis:voice/briar_hound/ambient_1",
+      "noctis:voice/briar_hound/ambient_2"
     ]
   },
   "voice.briar_hound.hurt": {
     "subtitle": "subtitles.noctis.voice.briar_hound.hurt",
     "sounds": [
-      "noctis:voice/briar_hound/hurt"
+      "noctis:voice/briar_hound/hurt_1",
+      "noctis:voice/briar_hound/hurt_2",
+      "noctis:voice/briar_hound/hurt_3"
     ]
   },
   "voice.briar_hound.death": {
     "subtitle": "subtitles.noctis.voice.briar_hound.death",
     "sounds": [
-      "noctis:voice/briar_hound/death"
+      "noctis:voice/briar_hound/death_1",
+      "noctis:voice/briar_hound/death_2"
     ]
   },
   "voice.rose_widow.ambient": {
     "subtitle": "subtitles.noctis.voice.rose_widow.ambient",
     "sounds": [
-      "noctis:voice/rose_widow/ambient"
+      "noctis:voice/rose_widow/ambient_1",
+      "noctis:voice/rose_widow/ambient_2"
     ]
   },
   "voice.rose_widow.hurt": {
     "subtitle": "subtitles.noctis.voice.rose_widow.hurt",
     "sounds": [
-      "noctis:voice/rose_widow/hurt"
+      "noctis:voice/rose_widow/hurt_1",
+      "noctis:voice/rose_widow/hurt_2",
+      "noctis:voice/rose_widow/hurt_3"
     ]
   },
   "voice.rose_widow.death": {
     "subtitle": "subtitles.noctis.voice.rose_widow.death",
     "sounds": [
-      "noctis:voice/rose_widow/death"
+      "noctis:voice/rose_widow/death_1",
+      "noctis:voice/rose_widow/death_2"
     ]
   },
   "voice.willow_wretch.ambient": {
     "subtitle": "subtitles.noctis.voice.willow_wretch.ambient",
     "sounds": [
-      "noctis:voice/willow_wretch/ambient"
+      "noctis:voice/willow_wretch/ambient_1",
+      "noctis:voice/willow_wretch/ambient_2"
     ]
   },
   "voice.willow_wretch.hurt": {
     "subtitle": "subtitles.noctis.voice.willow_wretch.hurt",
     "sounds": [
-      "noctis:voice/willow_wretch/hurt"
+      "noctis:voice/willow_wretch/hurt_1",
+      "noctis:voice/willow_wretch/hurt_2",
+      "noctis:voice/willow_wretch/hurt_3"
     ]
   },
   "voice.willow_wretch.death": {
     "subtitle": "subtitles.noctis.voice.willow_wretch.death",
     "sounds": [
-      "noctis:voice/willow_wretch/death"
+      "noctis:voice/willow_wretch/death_1",
+      "noctis:voice/willow_wretch/death_2"
     ]
   },
   "voice.tear_moth.ambient": {
     "subtitle": "subtitles.noctis.voice.tear_moth.ambient",
     "sounds": [
-      "noctis:voice/tear_moth/ambient"
+      "noctis:voice/tear_moth/ambient_1",
+      "noctis:voice/tear_moth/ambient_2"
     ]
   },
   "voice.tear_moth.hurt": {
     "subtitle": "subtitles.noctis.voice.tear_moth.hurt",
     "sounds": [
-      "noctis:voice/tear_moth/hurt"
+      "noctis:voice/tear_moth/hurt_1",
+      "noctis:voice/tear_moth/hurt_2",
+      "noctis:voice/tear_moth/hurt_3"
     ]
   },
   "voice.tear_moth.death": {
     "subtitle": "subtitles.noctis.voice.tear_moth.death",
     "sounds": [
-      "noctis:voice/tear_moth/death"
+      "noctis:voice/tear_moth/death_1",
+      "noctis:voice/tear_moth/death_2"
     ]
   },
   "voice.drowned_sailor.ambient": {
     "subtitle": "subtitles.noctis.voice.drowned_sailor.ambient",
     "sounds": [
-      "noctis:voice/drowned_sailor/ambient"
+      "noctis:voice/drowned_sailor/ambient_1",
+      "noctis:voice/drowned_sailor/ambient_2"
     ]
   },
   "voice.drowned_sailor.hurt": {
     "subtitle": "subtitles.noctis.voice.drowned_sailor.hurt",
     "sounds": [
-      "noctis:voice/drowned_sailor/hurt"
+      "noctis:voice/drowned_sailor/hurt_1",
+      "noctis:voice/drowned_sailor/hurt_2",
+      "noctis:voice/drowned_sailor/hurt_3"
     ]
   },
   "voice.drowned_sailor.death": {
     "subtitle": "subtitles.noctis.voice.drowned_sailor.death",
     "sounds": [
-      "noctis:voice/drowned_sailor/death"
+      "noctis:voice/drowned_sailor/death_1",
+      "noctis:voice/drowned_sailor/death_2"
     ]
   },
   "voice.gore_manta.ambient": {
     "subtitle": "subtitles.noctis.voice.gore_manta.ambient",
     "sounds": [
-      "noctis:voice/gore_manta/ambient"
+      "noctis:voice/gore_manta/ambient_1",
+      "noctis:voice/gore_manta/ambient_2"
     ]
   },
   "voice.gore_manta.hurt": {
     "subtitle": "subtitles.noctis.voice.gore_manta.hurt",
     "sounds": [
-      "noctis:voice/gore_manta/hurt"
+      "noctis:voice/gore_manta/hurt_1",
+      "noctis:voice/gore_manta/hurt_2",
+      "noctis:voice/gore_manta/hurt_3"
     ]
   },
   "voice.gore_manta.death": {
     "subtitle": "subtitles.noctis.voice.gore_manta.death",
     "sounds": [
-      "noctis:voice/gore_manta/death"
+      "noctis:voice/gore_manta/death_1",
+      "noctis:voice/gore_manta/death_2"
     ]
   },
   "voice.ossuary_brute.ambient": {
     "subtitle": "subtitles.noctis.voice.ossuary_brute.ambient",
     "sounds": [
-      "noctis:voice/ossuary_brute/ambient"
+      "noctis:voice/ossuary_brute/ambient_1",
+      "noctis:voice/ossuary_brute/ambient_2"
     ]
   },
   "voice.ossuary_brute.hurt": {
     "subtitle": "subtitles.noctis.voice.ossuary_brute.hurt",
     "sounds": [
-      "noctis:voice/ossuary_brute/hurt"
+      "noctis:voice/ossuary_brute/hurt_1",
+      "noctis:voice/ossuary_brute/hurt_2",
+      "noctis:voice/ossuary_brute/hurt_3"
     ]
   },
   "voice.ossuary_brute.death": {
     "subtitle": "subtitles.noctis.voice.ossuary_brute.death",
     "sounds": [
-      "noctis:voice/ossuary_brute/death"
+      "noctis:voice/ossuary_brute/death_1",
+      "noctis:voice/ossuary_brute/death_2"
     ]
   },
   "voice.bone_chorister.ambient": {
     "subtitle": "subtitles.noctis.voice.bone_chorister.ambient",
     "sounds": [
-      "noctis:voice/bone_chorister/ambient"
+      "noctis:voice/bone_chorister/ambient_1",
+      "noctis:voice/bone_chorister/ambient_2"
     ]
   },
   "voice.bone_chorister.hurt": {
     "subtitle": "subtitles.noctis.voice.bone_chorister.hurt",
     "sounds": [
-      "noctis:voice/bone_chorister/hurt"
+      "noctis:voice/bone_chorister/hurt_1",
+      "noctis:voice/bone_chorister/hurt_2",
+      "noctis:voice/bone_chorister/hurt_3"
     ]
   },
   "voice.bone_chorister.death": {
     "subtitle": "subtitles.noctis.voice.bone_chorister.death",
     "sounds": [
-      "noctis:voice/bone_chorister/death"
+      "noctis:voice/bone_chorister/death_1",
+      "noctis:voice/bone_chorister/death_2"
     ]
   },
   "voice.shard_dancer.ambient": {
     "subtitle": "subtitles.noctis.voice.shard_dancer.ambient",
     "sounds": [
-      "noctis:voice/shard_dancer/ambient"
+      "noctis:voice/shard_dancer/ambient_1",
+      "noctis:voice/shard_dancer/ambient_2"
     ]
   },
   "voice.shard_dancer.hurt": {
     "subtitle": "subtitles.noctis.voice.shard_dancer.hurt",
     "sounds": [
-      "noctis:voice/shard_dancer/hurt"
+      "noctis:voice/shard_dancer/hurt_1",
+      "noctis:voice/shard_dancer/hurt_2",
+      "noctis:voice/shard_dancer/hurt_3"
     ]
   },
   "voice.shard_dancer.death": {
     "subtitle": "subtitles.noctis.voice.shard_dancer.death",
     "sounds": [
-      "noctis:voice/shard_dancer/death"
+      "noctis:voice/shard_dancer/death_1",
+      "noctis:voice/shard_dancer/death_2"
     ]
   },
   "voice.glass_heron.ambient": {
     "subtitle": "subtitles.noctis.voice.glass_heron.ambient",
     "sounds": [
-      "noctis:voice/glass_heron/ambient"
+      "noctis:voice/glass_heron/ambient_1",
+      "noctis:voice/glass_heron/ambient_2"
     ]
   },
   "voice.glass_heron.hurt": {
     "subtitle": "subtitles.noctis.voice.glass_heron.hurt",
     "sounds": [
-      "noctis:voice/glass_heron/hurt"
+      "noctis:voice/glass_heron/hurt_1",
+      "noctis:voice/glass_heron/hurt_2",
+      "noctis:voice/glass_heron/hurt_3"
     ]
   },
   "voice.glass_heron.death": {
     "subtitle": "subtitles.noctis.voice.glass_heron.death",
     "sounds": [
-      "noctis:voice/glass_heron/death"
+      "noctis:voice/glass_heron/death_1",
+      "noctis:voice/glass_heron/death_2"
     ]
   },
   "voice.ember_toad.ambient": {
     "subtitle": "subtitles.noctis.voice.ember_toad.ambient",
     "sounds": [
-      "noctis:voice/ember_toad/ambient"
+      "noctis:voice/ember_toad/ambient_1",
+      "noctis:voice/ember_toad/ambient_2"
     ]
   },
   "voice.ember_toad.hurt": {
     "subtitle": "subtitles.noctis.voice.ember_toad.hurt",
     "sounds": [
-      "noctis:voice/ember_toad/hurt"
+      "noctis:voice/ember_toad/hurt_1",
+      "noctis:voice/ember_toad/hurt_2",
+      "noctis:voice/ember_toad/hurt_3"
     ]
   },
   "voice.ember_toad.death": {
     "subtitle": "subtitles.noctis.voice.ember_toad.death",
     "sounds": [
-      "noctis:voice/ember_toad/death"
+      "noctis:voice/ember_toad/death_1",
+      "noctis:voice/ember_toad/death_2"
     ]
   },
   "voice.fen_wisp.ambient": {
     "subtitle": "subtitles.noctis.voice.fen_wisp.ambient",
     "sounds": [
-      "noctis:voice/fen_wisp/ambient"
+      "noctis:voice/fen_wisp/ambient_1",
+      "noctis:voice/fen_wisp/ambient_2"
     ]
   },
   "voice.fen_wisp.hurt": {
     "subtitle": "subtitles.noctis.voice.fen_wisp.hurt",
     "sounds": [
-      "noctis:voice/fen_wisp/hurt"
+      "noctis:voice/fen_wisp/hurt_1",
+      "noctis:voice/fen_wisp/hurt_2",
+      "noctis:voice/fen_wisp/hurt_3"
     ]
   },
   "voice.fen_wisp.death": {
     "subtitle": "subtitles.noctis.voice.fen_wisp.death",
     "sounds": [
-      "noctis:voice/fen_wisp/death"
+      "noctis:voice/fen_wisp/death_1",
+      "noctis:voice/fen_wisp/death_2"
     ]
   },
   "voice.obsidian_sentinel.ambient": {
     "subtitle": "subtitles.noctis.voice.obsidian_sentinel.ambient",
     "sounds": [
-      "noctis:voice/obsidian_sentinel/ambient"
+      "noctis:voice/obsidian_sentinel/ambient_1",
+      "noctis:voice/obsidian_sentinel/ambient_2"
     ]
   },
   "voice.obsidian_sentinel.hurt": {
     "subtitle": "subtitles.noctis.voice.obsidian_sentinel.hurt",
     "sounds": [
-      "noctis:voice/obsidian_sentinel/hurt"
+      "noctis:voice/obsidian_sentinel/hurt_1",
+      "noctis:voice/obsidian_sentinel/hurt_2",
+      "noctis:voice/obsidian_sentinel/hurt_3"
     ]
   },
   "voice.obsidian_sentinel.death": {
     "subtitle": "subtitles.noctis.voice.obsidian_sentinel.death",
     "sounds": [
-      "noctis:voice/obsidian_sentinel/death"
+      "noctis:voice/obsidian_sentinel/death_1",
+      "noctis:voice/obsidian_sentinel/death_2"
     ]
   },
   "voice.spire_harpy.ambient": {
     "subtitle": "subtitles.noctis.voice.spire_harpy.ambient",
     "sounds": [
-      "noctis:voice/spire_harpy/ambient"
+      "noctis:voice/spire_harpy/ambient_1",
+      "noctis:voice/spire_harpy/ambient_2"
     ]
   },
   "voice.spire_harpy.hurt": {
     "subtitle": "subtitles.noctis.voice.spire_harpy.hurt",
     "sounds": [
-      "noctis:voice/spire_harpy/hurt"
+      "noctis:voice/spire_harpy/hurt_1",
+      "noctis:voice/spire_harpy/hurt_2",
+      "noctis:voice/spire_harpy/hurt_3"
     ]
   },
   "voice.spire_harpy.death": {
     "subtitle": "subtitles.noctis.voice.spire_harpy.death",
     "sounds": [
-      "noctis:voice/spire_harpy/death"
+      "noctis:voice/spire_harpy/death_1",
+      "noctis:voice/spire_harpy/death_2"
     ]
   },
   "voice.rime_wraith.ambient": {
     "subtitle": "subtitles.noctis.voice.rime_wraith.ambient",
     "sounds": [
-      "noctis:voice/rime_wraith/ambient"
+      "noctis:voice/rime_wraith/ambient_1",
+      "noctis:voice/rime_wraith/ambient_2"
     ]
   },
   "voice.rime_wraith.hurt": {
     "subtitle": "subtitles.noctis.voice.rime_wraith.hurt",
     "sounds": [
-      "noctis:voice/rime_wraith/hurt"
+      "noctis:voice/rime_wraith/hurt_1",
+      "noctis:voice/rime_wraith/hurt_2",
+      "noctis:voice/rime_wraith/hurt_3"
     ]
   },
   "voice.rime_wraith.death": {
     "subtitle": "subtitles.noctis.voice.rime_wraith.death",
     "sounds": [
-      "noctis:voice/rime_wraith/death"
+      "noctis:voice/rime_wraith/death_1",
+      "noctis:voice/rime_wraith/death_2"
     ]
   },
   "voice.winter_hound.ambient": {
     "subtitle": "subtitles.noctis.voice.winter_hound.ambient",
     "sounds": [
-      "noctis:voice/winter_hound/ambient"
+      "noctis:voice/winter_hound/ambient_1",
+      "noctis:voice/winter_hound/ambient_2"
     ]
   },
   "voice.winter_hound.hurt": {
     "subtitle": "subtitles.noctis.voice.winter_hound.hurt",
     "sounds": [
-      "noctis:voice/winter_hound/hurt"
+      "noctis:voice/winter_hound/hurt_1",
+      "noctis:voice/winter_hound/hurt_2",
+      "noctis:voice/winter_hound/hurt_3"
     ]
   },
   "voice.winter_hound.death": {
     "subtitle": "subtitles.noctis.voice.winter_hound.death",
     "sounds": [
-      "noctis:voice/winter_hound/death"
+      "noctis:voice/winter_hound/death_1",
+      "noctis:voice/winter_hound/death_2"
     ]
   },
   "voice.ice_ghoul.ambient": {
     "subtitle": "subtitles.noctis.voice.ice_ghoul.ambient",
     "sounds": [
-      "noctis:voice/ice_ghoul/ambient"
+      "noctis:voice/ice_ghoul/ambient_1",
+      "noctis:voice/ice_ghoul/ambient_2"
     ]
   },
   "voice.ice_ghoul.hurt": {
     "subtitle": "subtitles.noctis.voice.ice_ghoul.hurt",
     "sounds": [
-      "noctis:voice/ice_ghoul/hurt"
+      "noctis:voice/ice_ghoul/hurt_1",
+      "noctis:voice/ice_ghoul/hurt_2",
+      "noctis:voice/ice_ghoul/hurt_3"
     ]
   },
   "voice.ice_ghoul.death": {
     "subtitle": "subtitles.noctis.voice.ice_ghoul.death",
     "sounds": [
-      "noctis:voice/ice_ghoul/death"
+      "noctis:voice/ice_ghoul/death_1",
+      "noctis:voice/ice_ghoul/death_2"
     ]
   },
   "voice.frozen_knight.ambient": {
     "subtitle": "subtitles.noctis.voice.frozen_knight.ambient",
     "sounds": [
-      "noctis:voice/frozen_knight/ambient"
+      "noctis:voice/frozen_knight/ambient_1",
+      "noctis:voice/frozen_knight/ambient_2"
     ]
   },
   "voice.frozen_knight.hurt": {
     "subtitle": "subtitles.noctis.voice.frozen_knight.hurt",
     "sounds": [
-      "noctis:voice/frozen_knight/hurt"
+      "noctis:voice/frozen_knight/hurt_1",
+      "noctis:voice/frozen_knight/hurt_2",
+      "noctis:voice/frozen_knight/hurt_3"
     ]
   },
   "voice.frozen_knight.death": {
     "subtitle": "subtitles.noctis.voice.frozen_knight.death",
     "sounds": [
-      "noctis:voice/frozen_knight/death"
+      "noctis:voice/frozen_knight/death_1",
+      "noctis:voice/frozen_knight/death_2"
     ]
   },
   "voice.salt_husk.ambient": {
     "subtitle": "subtitles.noctis.voice.salt_husk.ambient",
     "sounds": [
-      "noctis:voice/salt_husk/ambient"
+      "noctis:voice/salt_husk/ambient_1",
+      "noctis:voice/salt_husk/ambient_2"
     ]
   },
   "voice.salt_husk.hurt": {
     "subtitle": "subtitles.noctis.voice.salt_husk.hurt",
     "sounds": [
-      "noctis:voice/salt_husk/hurt"
+      "noctis:voice/salt_husk/hurt_1",
+      "noctis:voice/salt_husk/hurt_2",
+      "noctis:voice/salt_husk/hurt_3"
     ]
   },
   "voice.salt_husk.death": {
     "subtitle": "subtitles.noctis.voice.salt_husk.death",
     "sounds": [
-      "noctis:voice/salt_husk/death"
+      "noctis:voice/salt_husk/death_1",
+      "noctis:voice/salt_husk/death_2"
     ]
   },
   "voice.crystal_scorpion.ambient": {
     "subtitle": "subtitles.noctis.voice.crystal_scorpion.ambient",
     "sounds": [
-      "noctis:voice/crystal_scorpion/ambient"
+      "noctis:voice/crystal_scorpion/ambient_1",
+      "noctis:voice/crystal_scorpion/ambient_2"
     ]
   },
   "voice.crystal_scorpion.hurt": {
     "subtitle": "subtitles.noctis.voice.crystal_scorpion.hurt",
     "sounds": [
-      "noctis:voice/crystal_scorpion/hurt"
+      "noctis:voice/crystal_scorpion/hurt_1",
+      "noctis:voice/crystal_scorpion/hurt_2",
+      "noctis:voice/crystal_scorpion/hurt_3"
     ]
   },
   "voice.crystal_scorpion.death": {
     "subtitle": "subtitles.noctis.voice.crystal_scorpion.death",
     "sounds": [
-      "noctis:voice/crystal_scorpion/death"
+      "noctis:voice/crystal_scorpion/death_1",
+      "noctis:voice/crystal_scorpion/death_2"
     ]
   },
   "voice.dune_scarab.ambient": {
     "subtitle": "subtitles.noctis.voice.dune_scarab.ambient",
     "sounds": [
-      "noctis:voice/dune_scarab/ambient"
+      "noctis:voice/dune_scarab/ambient_1",
+      "noctis:voice/dune_scarab/ambient_2"
     ]
   },
   "voice.dune_scarab.hurt": {
     "subtitle": "subtitles.noctis.voice.dune_scarab.hurt",
     "sounds": [
-      "noctis:voice/dune_scarab/hurt"
+      "noctis:voice/dune_scarab/hurt_1",
+      "noctis:voice/dune_scarab/hurt_2",
+      "noctis:voice/dune_scarab/hurt_3"
     ]
   },
   "voice.dune_scarab.death": {
     "subtitle": "subtitles.noctis.voice.dune_scarab.death",
     "sounds": [
-      "noctis:voice/dune_scarab/death"
+      "noctis:voice/dune_scarab/death_1",
+      "noctis:voice/dune_scarab/death_2"
     ]
   },
   "voice.censer_monk.ambient": {
     "subtitle": "subtitles.noctis.voice.censer_monk.ambient",
     "sounds": [
-      "noctis:voice/censer_monk/ambient"
+      "noctis:voice/censer_monk/ambient_1",
+      "noctis:voice/censer_monk/ambient_2"
     ]
   },
   "voice.censer_monk.hurt": {
     "subtitle": "subtitles.noctis.voice.censer_monk.hurt",
     "sounds": [
-      "noctis:voice/censer_monk/hurt"
+      "noctis:voice/censer_monk/hurt_1",
+      "noctis:voice/censer_monk/hurt_2",
+      "noctis:voice/censer_monk/hurt_3"
     ]
   },
   "voice.censer_monk.death": {
     "subtitle": "subtitles.noctis.voice.censer_monk.death",
     "sounds": [
-      "noctis:voice/censer_monk/death"
+      "noctis:voice/censer_monk/death_1",
+      "noctis:voice/censer_monk/death_2"
     ]
   },
   "voice.charnel_crow.ambient": {
     "subtitle": "subtitles.noctis.voice.charnel_crow.ambient",
     "sounds": [
-      "noctis:voice/charnel_crow/ambient"
+      "noctis:voice/charnel_crow/ambient_1",
+      "noctis:voice/charnel_crow/ambient_2"
     ]
   },
   "voice.charnel_crow.hurt": {
     "subtitle": "subtitles.noctis.voice.charnel_crow.hurt",
     "sounds": [
-      "noctis:voice/charnel_crow/hurt"
+      "noctis:voice/charnel_crow/hurt_1",
+      "noctis:voice/charnel_crow/hurt_2",
+      "noctis:voice/charnel_crow/hurt_3"
     ]
   },
   "voice.charnel_crow.death": {
     "subtitle": "subtitles.noctis.voice.charnel_crow.death",
     "sounds": [
-      "noctis:voice/charnel_crow/death"
+      "noctis:voice/charnel_crow/death_1",
+      "noctis:voice/charnel_crow/death_2"
     ]
   },
   "voice.pit_butcher.ambient": {
     "subtitle": "subtitles.noctis.voice.pit_butcher.ambient",
     "sounds": [
-      "noctis:voice/pit_butcher/ambient"
+      "noctis:voice/pit_butcher/ambient_1",
+      "noctis:voice/pit_butcher/ambient_2"
     ]
   },
   "voice.pit_butcher.hurt": {
     "subtitle": "subtitles.noctis.voice.pit_butcher.hurt",
     "sounds": [
-      "noctis:voice/pit_butcher/hurt"
+      "noctis:voice/pit_butcher/hurt_1",
+      "noctis:voice/pit_butcher/hurt_2",
+      "noctis:voice/pit_butcher/hurt_3"
     ]
   },
   "voice.pit_butcher.death": {
     "subtitle": "subtitles.noctis.voice.pit_butcher.death",
     "sounds": [
-      "noctis:voice/pit_butcher/death"
+      "noctis:voice/pit_butcher/death_1",
+      "noctis:voice/pit_butcher/death_2"
     ]
   },
   "voice.gore_crawler.ambient": {
     "subtitle": "subtitles.noctis.voice.gore_crawler.ambient",
     "sounds": [
-      "noctis:voice/gore_crawler/ambient"
+      "noctis:voice/gore_crawler/ambient_1",
+      "noctis:voice/gore_crawler/ambient_2"
     ]
   },
   "voice.gore_crawler.hurt": {
     "subtitle": "subtitles.noctis.voice.gore_crawler.hurt",
     "sounds": [
-      "noctis:voice/gore_crawler/hurt"
+      "noctis:voice/gore_crawler/hurt_1",
+      "noctis:voice/gore_crawler/hurt_2",
+      "noctis:voice/gore_crawler/hurt_3"
     ]
   },
   "voice.gore_crawler.death": {
     "subtitle": "subtitles.noctis.voice.gore_crawler.death",
     "sounds": [
-      "noctis:voice/gore_crawler/death"
+      "noctis:voice/gore_crawler/death_1",
+      "noctis:voice/gore_crawler/death_2"
     ]
   },
   "voice.sinew_flayer.ambient": {
     "subtitle": "subtitles.noctis.voice.sinew_flayer.ambient",
     "sounds": [
-      "noctis:voice/sinew_flayer/ambient"
+      "noctis:voice/sinew_flayer/ambient_1",
+      "noctis:voice/sinew_flayer/ambient_2"
     ]
   },
   "voice.sinew_flayer.hurt": {
     "subtitle": "subtitles.noctis.voice.sinew_flayer.hurt",
     "sounds": [
-      "noctis:voice/sinew_flayer/hurt"
+      "noctis:voice/sinew_flayer/hurt_1",
+      "noctis:voice/sinew_flayer/hurt_2",
+      "noctis:voice/sinew_flayer/hurt_3"
     ]
   },
   "voice.sinew_flayer.death": {
     "subtitle": "subtitles.noctis.voice.sinew_flayer.death",
     "sounds": [
-      "noctis:voice/sinew_flayer/death"
+      "noctis:voice/sinew_flayer/death_1",
+      "noctis:voice/sinew_flayer/death_2"
     ]
   },
   "voice.vein_spinner.ambient": {
     "subtitle": "subtitles.noctis.voice.vein_spinner.ambient",
     "sounds": [
-      "noctis:voice/vein_spinner/ambient"
+      "noctis:voice/vein_spinner/ambient_1",
+      "noctis:voice/vein_spinner/ambient_2"
     ]
   },
   "voice.vein_spinner.hurt": {
     "subtitle": "subtitles.noctis.voice.vein_spinner.hurt",
     "sounds": [
-      "noctis:voice/vein_spinner/hurt"
+      "noctis:voice/vein_spinner/hurt_1",
+      "noctis:voice/vein_spinner/hurt_2",
+      "noctis:voice/vein_spinner/hurt_3"
     ]
   },
   "voice.vein_spinner.death": {
     "subtitle": "subtitles.noctis.voice.vein_spinner.death",
     "sounds": [
-      "noctis:voice/vein_spinner/death"
+      "noctis:voice/vein_spinner/death_1",
+      "noctis:voice/vein_spinner/death_2"
     ]
   },
   "voice.clot_golem.ambient": {
     "subtitle": "subtitles.noctis.voice.clot_golem.ambient",
     "sounds": [
-      "noctis:voice/clot_golem/ambient"
+      "noctis:voice/clot_golem/ambient_1",
+      "noctis:voice/clot_golem/ambient_2"
     ]
   },
   "voice.clot_golem.hurt": {
     "subtitle": "subtitles.noctis.voice.clot_golem.hurt",
     "sounds": [
-      "noctis:voice/clot_golem/hurt"
+      "noctis:voice/clot_golem/hurt_1",
+      "noctis:voice/clot_golem/hurt_2",
+      "noctis:voice/clot_golem/hurt_3"
     ]
   },
   "voice.clot_golem.death": {
     "subtitle": "subtitles.noctis.voice.clot_golem.death",
     "sounds": [
-      "noctis:voice/clot_golem/death"
+      "noctis:voice/clot_golem/death_1",
+      "noctis:voice/clot_golem/death_2"
     ]
   },
   "voice.lantern_angler.ambient": {
     "subtitle": "subtitles.noctis.voice.lantern_angler.ambient",
     "sounds": [
-      "noctis:voice/lantern_angler/ambient"
+      "noctis:voice/lantern_angler/ambient_1",
+      "noctis:voice/lantern_angler/ambient_2"
     ]
   },
   "voice.lantern_angler.hurt": {
     "subtitle": "subtitles.noctis.voice.lantern_angler.hurt",
     "sounds": [
-      "noctis:voice/lantern_angler/hurt"
+      "noctis:voice/lantern_angler/hurt_1",
+      "noctis:voice/lantern_angler/hurt_2",
+      "noctis:voice/lantern_angler/hurt_3"
     ]
   },
   "voice.lantern_angler.death": {
     "subtitle": "subtitles.noctis.voice.lantern_angler.death",
     "sounds": [
-      "noctis:voice/lantern_angler/death"
+      "noctis:voice/lantern_angler/death_1",
+      "noctis:voice/lantern_angler/death_2"
     ]
   },
   "voice.echo_wretch.ambient": {
     "subtitle": "subtitles.noctis.voice.echo_wretch.ambient",
     "sounds": [
-      "noctis:voice/echo_wretch/ambient"
+      "noctis:voice/echo_wretch/ambient_1",
+      "noctis:voice/echo_wretch/ambient_2"
     ]
   },
   "voice.echo_wretch.hurt": {
     "subtitle": "subtitles.noctis.voice.echo_wretch.hurt",
     "sounds": [
-      "noctis:voice/echo_wretch/hurt"
+      "noctis:voice/echo_wretch/hurt_1",
+      "noctis:voice/echo_wretch/hurt_2",
+      "noctis:voice/echo_wretch/hurt_3"
     ]
   },
   "voice.echo_wretch.death": {
     "subtitle": "subtitles.noctis.voice.echo_wretch.death",
     "sounds": [
-      "noctis:voice/echo_wretch/death"
+      "noctis:voice/echo_wretch/death_1",
+      "noctis:voice/echo_wretch/death_2"
     ]
   },
   "voice.feral_scout.ambient": {
     "subtitle": "subtitles.noctis.voice.feral_scout.ambient",
     "sounds": [
-      "noctis:voice/feral_scout/ambient"
+      "noctis:voice/feral_scout/ambient_1",
+      "noctis:voice/feral_scout/ambient_2"
     ]
   },
   "voice.feral_scout.hurt": {
     "subtitle": "subtitles.noctis.voice.feral_scout.hurt",
     "sounds": [
-      "noctis:voice/feral_scout/hurt"
+      "noctis:voice/feral_scout/hurt_1",
+      "noctis:voice/feral_scout/hurt_2",
+      "noctis:voice/feral_scout/hurt_3"
     ]
   },
   "voice.feral_scout.death": {
     "subtitle": "subtitles.noctis.voice.feral_scout.death",
     "sounds": [
-      "noctis:voice/feral_scout/death"
+      "noctis:voice/feral_scout/death_1",
+      "noctis:voice/feral_scout/death_2"
     ]
   },
   "voice.feral_brute.ambient": {
     "subtitle": "subtitles.noctis.voice.feral_brute.ambient",
     "sounds": [
-      "noctis:voice/feral_brute/ambient"
+      "noctis:voice/feral_brute/ambient_1",
+      "noctis:voice/feral_brute/ambient_2"
     ]
   },
   "voice.feral_brute.hurt": {
     "subtitle": "subtitles.noctis.voice.feral_brute.hurt",
     "sounds": [
-      "noctis:voice/feral_brute/hurt"
+      "noctis:voice/feral_brute/hurt_1",
+      "noctis:voice/feral_brute/hurt_2",
+      "noctis:voice/feral_brute/hurt_3"
     ]
   },
   "voice.feral_brute.death": {
     "subtitle": "subtitles.noctis.voice.feral_brute.death",
     "sounds": [
-      "noctis:voice/feral_brute/death"
+      "noctis:voice/feral_brute/death_1",
+      "noctis:voice/feral_brute/death_2"
     ]
   },
   "voice.vampire_matriarch.ambient": {
     "subtitle": "subtitles.noctis.voice.vampire_matriarch.ambient",
     "sounds": [
-      "noctis:voice/vampire_matriarch/ambient"
+      "noctis:voice/vampire_matriarch/ambient_1",
+      "noctis:voice/vampire_matriarch/ambient_2"
     ]
   },
   "voice.vampire_matriarch.hurt": {
     "subtitle": "subtitles.noctis.voice.vampire_matriarch.hurt",
     "sounds": [
-      "noctis:voice/vampire_matriarch/hurt"
+      "noctis:voice/vampire_matriarch/hurt_1",
+      "noctis:voice/vampire_matriarch/hurt_2",
+      "noctis:voice/vampire_matriarch/hurt_3"
     ]
   },
   "voice.vampire_matriarch.death": {
     "subtitle": "subtitles.noctis.voice.vampire_matriarch.death",
     "sounds": [
-      "noctis:voice/vampire_matriarch/death"
+      "noctis:voice/vampire_matriarch/death_1",
+      "noctis:voice/vampire_matriarch/death_2"
     ]
   },
   "voice.young_werewolf.ambient": {
     "subtitle": "subtitles.noctis.voice.young_werewolf.ambient",
     "sounds": [
-      "noctis:voice/young_werewolf/ambient"
+      "noctis:voice/young_werewolf/ambient_1",
+      "noctis:voice/young_werewolf/ambient_2"
     ]
   },
   "voice.young_werewolf.hurt": {
     "subtitle": "subtitles.noctis.voice.young_werewolf.hurt",
     "sounds": [
-      "noctis:voice/young_werewolf/hurt"
+      "noctis:voice/young_werewolf/hurt_1",
+      "noctis:voice/young_werewolf/hurt_2",
+      "noctis:voice/young_werewolf/hurt_3"
     ]
   },
   "voice.young_werewolf.death": {
     "subtitle": "subtitles.noctis.voice.young_werewolf.death",
     "sounds": [
-      "noctis:voice/young_werewolf/death"
+      "noctis:voice/young_werewolf/death_1",
+      "noctis:voice/young_werewolf/death_2"
     ]
   },
   "voice.scarred_werewolf.ambient": {
     "subtitle": "subtitles.noctis.voice.scarred_werewolf.ambient",
     "sounds": [
-      "noctis:voice/scarred_werewolf/ambient"
+      "noctis:voice/scarred_werewolf/ambient_1",
+      "noctis:voice/scarred_werewolf/ambient_2"
     ]
   },
   "voice.scarred_werewolf.hurt": {
     "subtitle": "subtitles.noctis.voice.scarred_werewolf.hurt",
     "sounds": [
-      "noctis:voice/scarred_werewolf/hurt"
+      "noctis:voice/scarred_werewolf/hurt_1",
+      "noctis:voice/scarred_werewolf/hurt_2",
+      "noctis:voice/scarred_werewolf/hurt_3"
     ]
   },
   "voice.scarred_werewolf.death": {
     "subtitle": "subtitles.noctis.voice.scarred_werewolf.death",
     "sounds": [
-      "noctis:voice/scarred_werewolf/death"
+      "noctis:voice/scarred_werewolf/death_1",
+      "noctis:voice/scarred_werewolf/death_2"
     ]
   },
   "voice.packlord_werewolf.ambient": {
     "subtitle": "subtitles.noctis.voice.packlord_werewolf.ambient",
     "sounds": [
-      "noctis:voice/packlord_werewolf/ambient"
+      "noctis:voice/packlord_werewolf/ambient_1",
+      "noctis:voice/packlord_werewolf/ambient_2"
     ]
   },
   "voice.packlord_werewolf.hurt": {
     "subtitle": "subtitles.noctis.voice.packlord_werewolf.hurt",
     "sounds": [
-      "noctis:voice/packlord_werewolf/hurt"
+      "noctis:voice/packlord_werewolf/hurt_1",
+      "noctis:voice/packlord_werewolf/hurt_2",
+      "noctis:voice/packlord_werewolf/hurt_3"
     ]
   },
   "voice.packlord_werewolf.death": {
     "subtitle": "subtitles.noctis.voice.packlord_werewolf.death",
     "sounds": [
-      "noctis:voice/packlord_werewolf/death"
+      "noctis:voice/packlord_werewolf/death_1",
+      "noctis:voice/packlord_werewolf/death_2"
     ]
   },
   "voice.gravedigger.ambient": {
     "subtitle": "subtitles.noctis.voice.gravedigger.ambient",
     "sounds": [
-      "noctis:voice/gravedigger/ambient"
+      "noctis:voice/gravedigger/ambient_1",
+      "noctis:voice/gravedigger/ambient_2"
     ]
   },
   "voice.gravedigger.hurt": {
     "subtitle": "subtitles.noctis.voice.gravedigger.hurt",
     "sounds": [
-      "noctis:voice/gravedigger/hurt"
+      "noctis:voice/gravedigger/hurt_1",
+      "noctis:voice/gravedigger/hurt_2",
+      "noctis:voice/gravedigger/hurt_3"
     ]
   },
   "voice.gravedigger.death": {
     "subtitle": "subtitles.noctis.voice.gravedigger.death",
     "sounds": [
-      "noctis:voice/gravedigger/death"
+      "noctis:voice/gravedigger/death_1",
+      "noctis:voice/gravedigger/death_2"
     ]
   },
   "voice.swamp_ghoul.ambient": {
     "subtitle": "subtitles.noctis.voice.swamp_ghoul.ambient",
     "sounds": [
-      "noctis:voice/swamp_ghoul/ambient"
+      "noctis:voice/swamp_ghoul/ambient_1",
+      "noctis:voice/swamp_ghoul/ambient_2"
     ]
   },
   "voice.swamp_ghoul.hurt": {
     "subtitle": "subtitles.noctis.voice.swamp_ghoul.hurt",
     "sounds": [
-      "noctis:voice/swamp_ghoul/hurt"
+      "noctis:voice/swamp_ghoul/hurt_1",
+      "noctis:voice/swamp_ghoul/hurt_2",
+      "noctis:voice/swamp_ghoul/hurt_3"
     ]
   },
   "voice.swamp_ghoul.death": {
     "subtitle": "subtitles.noctis.voice.swamp_ghoul.death",
     "sounds": [
-      "noctis:voice/swamp_ghoul/death"
+      "noctis:voice/swamp_ghoul/death_1",
+      "noctis:voice/swamp_ghoul/death_2"
     ]
   },
   "voice.plague_doctor.ambient": {
     "subtitle": "subtitles.noctis.voice.plague_doctor.ambient",
     "sounds": [
-      "noctis:voice/plague_doctor/ambient"
+      "noctis:voice/plague_doctor/ambient_1",
+      "noctis:voice/plague_doctor/ambient_2"
     ]
   },
   "voice.plague_doctor.hurt": {
     "subtitle": "subtitles.noctis.voice.plague_doctor.hurt",
     "sounds": [
-      "noctis:voice/plague_doctor/hurt"
+      "noctis:voice/plague_doctor/hurt_1",
+      "noctis:voice/plague_doctor/hurt_2",
+      "noctis:voice/plague_doctor/hurt_3"
     ]
   },
   "voice.plague_doctor.death": {
     "subtitle": "subtitles.noctis.voice.plague_doctor.death",
     "sounds": [
-      "noctis:voice/plague_doctor/death"
+      "noctis:voice/plague_doctor/death_1",
+      "noctis:voice/plague_doctor/death_2"
     ]
   },
   "voice.plague_hulk.ambient": {
     "subtitle": "subtitles.noctis.voice.plague_hulk.ambient",
     "sounds": [
-      "noctis:voice/plague_hulk/ambient"
+      "noctis:voice/plague_hulk/ambient_1",
+      "noctis:voice/plague_hulk/ambient_2"
     ]
   },
   "voice.plague_hulk.hurt": {
     "subtitle": "subtitles.noctis.voice.plague_hulk.hurt",
     "sounds": [
-      "noctis:voice/plague_hulk/hurt"
+      "noctis:voice/plague_hulk/hurt_1",
+      "noctis:voice/plague_hulk/hurt_2",
+      "noctis:voice/plague_hulk/hurt_3"
     ]
   },
   "voice.plague_hulk.death": {
     "subtitle": "subtitles.noctis.voice.plague_hulk.death",
     "sounds": [
-      "noctis:voice/plague_hulk/death"
+      "noctis:voice/plague_hulk/death_1",
+      "noctis:voice/plague_hulk/death_2"
     ]
   },
   "voice.zealot_marksman.ambient": {
     "subtitle": "subtitles.noctis.voice.zealot_marksman.ambient",
     "sounds": [
-      "noctis:voice/zealot_marksman/ambient"
+      "noctis:voice/zealot_marksman/ambient_1",
+      "noctis:voice/zealot_marksman/ambient_2"
     ]
   },
   "voice.zealot_marksman.hurt": {
     "subtitle": "subtitles.noctis.voice.zealot_marksman.hurt",
     "sounds": [
-      "noctis:voice/zealot_marksman/hurt"
+      "noctis:voice/zealot_marksman/hurt_1",
+      "noctis:voice/zealot_marksman/hurt_2",
+      "noctis:voice/zealot_marksman/hurt_3"
     ]
   },
   "voice.zealot_marksman.death": {
     "subtitle": "subtitles.noctis.voice.zealot_marksman.death",
     "sounds": [
-      "noctis:voice/zealot_marksman/death"
+      "noctis:voice/zealot_marksman/death_1",
+      "noctis:voice/zealot_marksman/death_2"
     ]
   },
   "voice.zealot_pyrebearer.ambient": {
     "subtitle": "subtitles.noctis.voice.zealot_pyrebearer.ambient",
     "sounds": [
-      "noctis:voice/zealot_pyrebearer/ambient"
+      "noctis:voice/zealot_pyrebearer/ambient_1",
+      "noctis:voice/zealot_pyrebearer/ambient_2"
     ]
   },
   "voice.zealot_pyrebearer.hurt": {
     "subtitle": "subtitles.noctis.voice.zealot_pyrebearer.hurt",
     "sounds": [
-      "noctis:voice/zealot_pyrebearer/hurt"
+      "noctis:voice/zealot_pyrebearer/hurt_1",
+      "noctis:voice/zealot_pyrebearer/hurt_2",
+      "noctis:voice/zealot_pyrebearer/hurt_3"
     ]
   },
   "voice.zealot_pyrebearer.death": {
     "subtitle": "subtitles.noctis.voice.zealot_pyrebearer.death",
     "sounds": [
-      "noctis:voice/zealot_pyrebearer/death"
+      "noctis:voice/zealot_pyrebearer/death_1",
+      "noctis:voice/zealot_pyrebearer/death_2"
     ]
   },
   "voice.crypt_arbalist.ambient": {
     "subtitle": "subtitles.noctis.voice.crypt_arbalist.ambient",
     "sounds": [
-      "noctis:voice/crypt_arbalist/ambient"
+      "noctis:voice/crypt_arbalist/ambient_1",
+      "noctis:voice/crypt_arbalist/ambient_2"
     ]
   },
   "voice.crypt_arbalist.hurt": {
     "subtitle": "subtitles.noctis.voice.crypt_arbalist.hurt",
     "sounds": [
-      "noctis:voice/crypt_arbalist/hurt"
+      "noctis:voice/crypt_arbalist/hurt_1",
+      "noctis:voice/crypt_arbalist/hurt_2",
+      "noctis:voice/crypt_arbalist/hurt_3"
     ]
   },
   "voice.crypt_arbalist.death": {
     "subtitle": "subtitles.noctis.voice.crypt_arbalist.death",
     "sounds": [
-      "noctis:voice/crypt_arbalist/death"
+      "noctis:voice/crypt_arbalist/death_1",
+      "noctis:voice/crypt_arbalist/death_2"
     ]
   },
   "voice.pyre_archer.ambient": {
     "subtitle": "subtitles.noctis.voice.pyre_archer.ambient",
     "sounds": [
-      "noctis:voice/pyre_archer/ambient"
+      "noctis:voice/pyre_archer/ambient_1",
+      "noctis:voice/pyre_archer/ambient_2"
     ]
   },
   "voice.pyre_archer.hurt": {
     "subtitle": "subtitles.noctis.voice.pyre_archer.hurt",
     "sounds": [
-      "noctis:voice/pyre_archer/hurt"
+      "noctis:voice/pyre_archer/hurt_1",
+      "noctis:voice/pyre_archer/hurt_2",
+      "noctis:voice/pyre_archer/hurt_3"
     ]
   },
   "voice.pyre_archer.death": {
     "subtitle": "subtitles.noctis.voice.pyre_archer.death",
     "sounds": [
-      "noctis:voice/pyre_archer/death"
+      "noctis:voice/pyre_archer/death_1",
+      "noctis:voice/pyre_archer/death_2"
     ]
   },
   "voice.grave_champion.ambient": {
     "subtitle": "subtitles.noctis.voice.grave_champion.ambient",
     "sounds": [
-      "noctis:voice/grave_champion/ambient"
+      "noctis:voice/grave_champion/ambient_1",
+      "noctis:voice/grave_champion/ambient_2"
     ]
   },
   "voice.grave_champion.hurt": {
     "subtitle": "subtitles.noctis.voice.grave_champion.hurt",
     "sounds": [
-      "noctis:voice/grave_champion/hurt"
+      "noctis:voice/grave_champion/hurt_1",
+      "noctis:voice/grave_champion/hurt_2",
+      "noctis:voice/grave_champion/hurt_3"
     ]
   },
   "voice.grave_champion.death": {
     "subtitle": "subtitles.noctis.voice.grave_champion.death",
     "sounds": [
-      "noctis:voice/grave_champion/death"
+      "noctis:voice/grave_champion/death_1",
+      "noctis:voice/grave_champion/death_2"
     ]
   },
   "voice.grave_herald.ambient": {
     "subtitle": "subtitles.noctis.voice.grave_herald.ambient",
     "sounds": [
-      "noctis:voice/grave_herald/ambient"
+      "noctis:voice/grave_herald/ambient_1",
+      "noctis:voice/grave_herald/ambient_2"
     ]
   },
   "voice.grave_herald.hurt": {
     "subtitle": "subtitles.noctis.voice.grave_herald.hurt",
     "sounds": [
-      "noctis:voice/grave_herald/hurt"
+      "noctis:voice/grave_herald/hurt_1",
+      "noctis:voice/grave_herald/hurt_2",
+      "noctis:voice/grave_herald/hurt_3"
     ]
   },
   "voice.grave_herald.death": {
     "subtitle": "subtitles.noctis.voice.grave_herald.death",
     "sounds": [
-      "noctis:voice/grave_herald/death"
+      "noctis:voice/grave_herald/death_1",
+      "noctis:voice/grave_herald/death_2"
     ]
   },
   "lord.0.ambient": {
     "subtitle": "subtitles.noctis.lord.0.ambient",
     "sounds": [
-      "noctis:lord/0/ambient"
+      "noctis:lord/0/ambient_1",
+      "noctis:lord/0/ambient_2"
     ]
   },
   "lord.0.hurt": {
     "subtitle": "subtitles.noctis.lord.0.hurt",
     "sounds": [
-      "noctis:lord/0/hurt"
+      "noctis:lord/0/hurt_1",
+      "noctis:lord/0/hurt_2",
+      "noctis:lord/0/hurt_3"
     ]
   },
   "lord.0.death": {
     "subtitle": "subtitles.noctis.lord.0.death",
     "sounds": [
-      "noctis:lord/0/death"
+      "noctis:lord/0/death_1"
     ]
   },
   "lord.0.warning": {
     "subtitle": "subtitles.noctis.lord.0.warning",
     "sounds": [
-      "noctis:lord/0/warning"
+      "noctis:lord/0/warning_1",
+      "noctis:lord/0/warning_2"
     ]
   },
   "lord.0.spawn": {
     "subtitle": "subtitles.noctis.lord.0.spawn",
     "sounds": [
-      "noctis:lord/0/spawn"
+      "noctis:lord/0/spawn_1"
     ]
   },
   "lord.1.ambient": {
     "subtitle": "subtitles.noctis.lord.1.ambient",
     "sounds": [
-      "noctis:lord/1/ambient"
+      "noctis:lord/1/ambient_1",
+      "noctis:lord/1/ambient_2"
     ]
   },
   "lord.1.hurt": {
     "subtitle": "subtitles.noctis.lord.1.hurt",
     "sounds": [
-      "noctis:lord/1/hurt"
+      "noctis:lord/1/hurt_1",
+      "noctis:lord/1/hurt_2",
+      "noctis:lord/1/hurt_3"
     ]
   },
   "lord.1.death": {
     "subtitle": "subtitles.noctis.lord.1.death",
     "sounds": [
-      "noctis:lord/1/death"
+      "noctis:lord/1/death_1"
     ]
   },
   "lord.1.warning": {
     "subtitle": "subtitles.noctis.lord.1.warning",
     "sounds": [
-      "noctis:lord/1/warning"
+      "noctis:lord/1/warning_1",
+      "noctis:lord/1/warning_2"
     ]
   },
   "lord.1.spawn": {
     "subtitle": "subtitles.noctis.lord.1.spawn",
     "sounds": [
-      "noctis:lord/1/spawn"
+      "noctis:lord/1/spawn_1"
     ]
   },
   "lord.2.ambient": {
     "subtitle": "subtitles.noctis.lord.2.ambient",
     "sounds": [
-      "noctis:lord/2/ambient"
+      "noctis:lord/2/ambient_1",
+      "noctis:lord/2/ambient_2"
     ]
   },
   "lord.2.hurt": {
     "subtitle": "subtitles.noctis.lord.2.hurt",
     "sounds": [
-      "noctis:lord/2/hurt"
+      "noctis:lord/2/hurt_1",
+      "noctis:lord/2/hurt_2",
+      "noctis:lord/2/hurt_3"
     ]
   },
   "lord.2.death": {
     "subtitle": "subtitles.noctis.lord.2.death",
     "sounds": [
-      "noctis:lord/2/death"
+      "noctis:lord/2/death_1"
     ]
   },
   "lord.2.warning": {
     "subtitle": "subtitles.noctis.lord.2.warning",
     "sounds": [
-      "noctis:lord/2/warning"
+      "noctis:lord/2/warning_1",
+      "noctis:lord/2/warning_2"
     ]
   },
   "lord.2.spawn": {
     "subtitle": "subtitles.noctis.lord.2.spawn",
     "sounds": [
-      "noctis:lord/2/spawn"
+      "noctis:lord/2/spawn_1"
     ]
   },
   "lord.3.ambient": {
     "subtitle": "subtitles.noctis.lord.3.ambient",
     "sounds": [
-      "noctis:lord/3/ambient"
+      "noctis:lord/3/ambient_1",
+      "noctis:lord/3/ambient_2"
     ]
   },
   "lord.3.hurt": {
     "subtitle": "subtitles.noctis.lord.3.hurt",
     "sounds": [
-      "noctis:lord/3/hurt"
+      "noctis:lord/3/hurt_1",
+      "noctis:lord/3/hurt_2",
+      "noctis:lord/3/hurt_3"
     ]
   },
   "lord.3.death": {
     "subtitle": "subtitles.noctis.lord.3.death",
     "sounds": [
-      "noctis:lord/3/death"
+      "noctis:lord/3/death_1"
     ]
   },
   "lord.3.warning": {
     "subtitle": "subtitles.noctis.lord.3.warning",
     "sounds": [
-      "noctis:lord/3/warning"
+      "noctis:lord/3/warning_1",
+      "noctis:lord/3/warning_2"
     ]
   },
   "lord.3.spawn": {
     "subtitle": "subtitles.noctis.lord.3.spawn",
     "sounds": [
-      "noctis:lord/3/spawn"
+      "noctis:lord/3/spawn_1"
     ]
   },
   "lord.4.ambient": {
     "subtitle": "subtitles.noctis.lord.4.ambient",
     "sounds": [
-      "noctis:lord/4/ambient"
+      "noctis:lord/4/ambient_1",
+      "noctis:lord/4/ambient_2"
     ]
   },
   "lord.4.hurt": {
     "subtitle": "subtitles.noctis.lord.4.hurt",
     "sounds": [
-      "noctis:lord/4/hurt"
+      "noctis:lord/4/hurt_1",
+      "noctis:lord/4/hurt_2",
+      "noctis:lord/4/hurt_3"
     ]
   },
   "lord.4.death": {
     "subtitle": "subtitles.noctis.lord.4.death",
     "sounds": [
-      "noctis:lord/4/death"
+      "noctis:lord/4/death_1"
     ]
   },
   "lord.4.warning": {
     "subtitle": "subtitles.noctis.lord.4.warning",
     "sounds": [
-      "noctis:lord/4/warning"
+      "noctis:lord/4/warning_1",
+      "noctis:lord/4/warning_2"
     ]
   },
   "lord.4.spawn": {
     "subtitle": "subtitles.noctis.lord.4.spawn",
     "sounds": [
-      "noctis:lord/4/spawn"
+      "noctis:lord/4/spawn_1"
     ]
   },
   "lord.5.ambient": {
     "subtitle": "subtitles.noctis.lord.5.ambient",
     "sounds": [
-      "noctis:lord/5/ambient"
+      "noctis:lord/5/ambient_1",
+      "noctis:lord/5/ambient_2"
     ]
   },
   "lord.5.hurt": {
     "subtitle": "subtitles.noctis.lord.5.hurt",
     "sounds": [
-      "noctis:lord/5/hurt"
+      "noctis:lord/5/hurt_1",
+      "noctis:lord/5/hurt_2",
+      "noctis:lord/5/hurt_3"
     ]
   },
   "lord.5.death": {
     "subtitle": "subtitles.noctis.lord.5.death",
     "sounds": [
-      "noctis:lord/5/death"
+      "noctis:lord/5/death_1"
     ]
   },
   "lord.5.warning": {
     "subtitle": "subtitles.noctis.lord.5.warning",
     "sounds": [
-      "noctis:lord/5/warning"
+      "noctis:lord/5/warning_1",
+      "noctis:lord/5/warning_2"
     ]
   },
   "lord.5.spawn": {
     "subtitle": "subtitles.noctis.lord.5.spawn",
     "sounds": [
-      "noctis:lord/5/spawn"
+      "noctis:lord/5/spawn_1"
     ]
   },
   "lord.6.ambient": {
     "subtitle": "subtitles.noctis.lord.6.ambient",
     "sounds": [
-      "noctis:lord/6/ambient"
+      "noctis:lord/6/ambient_1",
+      "noctis:lord/6/ambient_2"
     ]
   },
   "lord.6.hurt": {
     "subtitle": "subtitles.noctis.lord.6.hurt",
     "sounds": [
-      "noctis:lord/6/hurt"
+      "noctis:lord/6/hurt_1",
+      "noctis:lord/6/hurt_2",
+      "noctis:lord/6/hurt_3"
     ]
   },
   "lord.6.death": {
     "subtitle": "subtitles.noctis.lord.6.death",
     "sounds": [
-      "noctis:lord/6/death"
+      "noctis:lord/6/death_1"
     ]
   },
   "lord.6.warning": {
     "subtitle": "subtitles.noctis.lord.6.warning",
     "sounds": [
-      "noctis:lord/6/warning"
+      "noctis:lord/6/warning_1",
+      "noctis:lord/6/warning_2"
     ]
   },
   "lord.6.spawn": {
     "subtitle": "subtitles.noctis.lord.6.spawn",
     "sounds": [
-      "noctis:lord/6/spawn"
+      "noctis:lord/6/spawn_1"
     ]
   },
   "lord.7.ambient": {
     "subtitle": "subtitles.noctis.lord.7.ambient",
     "sounds": [
-      "noctis:lord/7/ambient"
+      "noctis:lord/7/ambient_1",
+      "noctis:lord/7/ambient_2"
     ]
   },
   "lord.7.hurt": {
     "subtitle": "subtitles.noctis.lord.7.hurt",
     "sounds": [
-      "noctis:lord/7/hurt"
+      "noctis:lord/7/hurt_1",
+      "noctis:lord/7/hurt_2",
+      "noctis:lord/7/hurt_3"
     ]
   },
   "lord.7.death": {
     "subtitle": "subtitles.noctis.lord.7.death",
     "sounds": [
-      "noctis:lord/7/death"
+      "noctis:lord/7/death_1"
     ]
   },
   "lord.7.warning": {
     "subtitle": "subtitles.noctis.lord.7.warning",
     "sounds": [
-      "noctis:lord/7/warning"
+      "noctis:lord/7/warning_1",
+      "noctis:lord/7/warning_2"
     ]
   },
   "lord.7.spawn": {
     "subtitle": "subtitles.noctis.lord.7.spawn",
     "sounds": [
-      "noctis:lord/7/spawn"
+      "noctis:lord/7/spawn_1"
     ]
   },
   "lord.8.ambient": {
     "subtitle": "subtitles.noctis.lord.8.ambient",
     "sounds": [
-      "noctis:lord/8/ambient"
+      "noctis:lord/8/ambient_1",
+      "noctis:lord/8/ambient_2"
     ]
   },
   "lord.8.hurt": {
     "subtitle": "subtitles.noctis.lord.8.hurt",
     "sounds": [
-      "noctis:lord/8/hurt"
+      "noctis:lord/8/hurt_1",
+      "noctis:lord/8/hurt_2",
+      "noctis:lord/8/hurt_3"
     ]
   },
   "lord.8.death": {
     "subtitle": "subtitles.noctis.lord.8.death",
     "sounds": [
-      "noctis:lord/8/death"
+      "noctis:lord/8/death_1"
     ]
   },
   "lord.8.warning": {
     "subtitle": "subtitles.noctis.lord.8.warning",
     "sounds": [
-      "noctis:lord/8/warning"
+      "noctis:lord/8/warning_1",
+      "noctis:lord/8/warning_2"
     ]
   },
   "lord.8.spawn": {
     "subtitle": "subtitles.noctis.lord.8.spawn",
     "sounds": [
-      "noctis:lord/8/spawn"
+      "noctis:lord/8/spawn_1"
     ]
   },
   "sovereign.1.ambient": {
     "subtitle": "subtitles.noctis.sovereign.1.ambient",
     "sounds": [
-      "noctis:sovereign/1/ambient"
+      "noctis:sovereign/1/ambient_1",
+      "noctis:sovereign/1/ambient_2"
     ]
   },
   "sovereign.1.hurt": {
     "subtitle": "subtitles.noctis.sovereign.1.hurt",
     "sounds": [
-      "noctis:sovereign/1/hurt"
+      "noctis:sovereign/1/hurt_1",
+      "noctis:sovereign/1/hurt_2",
+      "noctis:sovereign/1/hurt_3"
     ]
   },
   "sovereign.1.death": {
     "subtitle": "subtitles.noctis.sovereign.1.death",
     "sounds": [
-      "noctis:sovereign/1/death"
+      "noctis:sovereign/1/death_1"
     ]
   },
   "sovereign.1.warning": {
     "subtitle": "subtitles.noctis.sovereign.1.warning",
     "sounds": [
-      "noctis:sovereign/1/warning"
+      "noctis:sovereign/1/warning_1",
+      "noctis:sovereign/1/warning_2"
     ]
   },
   "sovereign.1.spawn": {
     "subtitle": "subtitles.noctis.sovereign.1.spawn",
     "sounds": [
-      "noctis:sovereign/1/spawn"
+      "noctis:sovereign/1/spawn_1"
     ]
   },
   "sovereign.2.ambient": {
     "subtitle": "subtitles.noctis.sovereign.2.ambient",
     "sounds": [
-      "noctis:sovereign/2/ambient"
+      "noctis:sovereign/2/ambient_1",
+      "noctis:sovereign/2/ambient_2"
     ]
   },
   "sovereign.2.hurt": {
     "subtitle": "subtitles.noctis.sovereign.2.hurt",
     "sounds": [
-      "noctis:sovereign/2/hurt"
+      "noctis:sovereign/2/hurt_1",
+      "noctis:sovereign/2/hurt_2",
+      "noctis:sovereign/2/hurt_3"
     ]
   },
   "sovereign.2.death": {
     "subtitle": "subtitles.noctis.sovereign.2.death",
     "sounds": [
-      "noctis:sovereign/2/death"
+      "noctis:sovereign/2/death_1"
     ]
   },
   "sovereign.2.warning": {
     "subtitle": "subtitles.noctis.sovereign.2.warning",
     "sounds": [
-      "noctis:sovereign/2/warning"
+      "noctis:sovereign/2/warning_1",
+      "noctis:sovereign/2/warning_2"
     ]
   },
   "sovereign.2.spawn": {
     "subtitle": "subtitles.noctis.sovereign.2.spawn",
     "sounds": [
-      "noctis:sovereign/2/spawn"
+      "noctis:sovereign/2/spawn_1"
     ]
   },
   "sovereign.3.ambient": {
     "subtitle": "subtitles.noctis.sovereign.3.ambient",
     "sounds": [
-      "noctis:sovereign/3/ambient"
+      "noctis:sovereign/3/ambient_1",
+      "noctis:sovereign/3/ambient_2"
     ]
   },
   "sovereign.3.hurt": {
     "subtitle": "subtitles.noctis.sovereign.3.hurt",
     "sounds": [
-      "noctis:sovereign/3/hurt"
+      "noctis:sovereign/3/hurt_1",
+      "noctis:sovereign/3/hurt_2",
+      "noctis:sovereign/3/hurt_3"
     ]
   },
   "sovereign.3.death": {
     "subtitle": "subtitles.noctis.sovereign.3.death",
     "sounds": [
-      "noctis:sovereign/3/death"
+      "noctis:sovereign/3/death_1"
     ]
   },
   "sovereign.3.warning": {
     "subtitle": "subtitles.noctis.sovereign.3.warning",
     "sounds": [
-      "noctis:sovereign/3/warning"
+      "noctis:sovereign/3/warning_1",
+      "noctis:sovereign/3/warning_2"
     ]
   },
   "sovereign.3.spawn": {
     "subtitle": "subtitles.noctis.sovereign.3.spawn",
     "sounds": [
-      "noctis:sovereign/3/spawn"
+      "noctis:sovereign/3/spawn_1"
     ]
   },
   "sovereign.4.ambient": {
     "subtitle": "subtitles.noctis.sovereign.4.ambient",
     "sounds": [
-      "noctis:sovereign/4/ambient"
+      "noctis:sovereign/4/ambient_1",
+      "noctis:sovereign/4/ambient_2"
     ]
   },
   "sovereign.4.hurt": {
     "subtitle": "subtitles.noctis.sovereign.4.hurt",
     "sounds": [
-      "noctis:sovereign/4/hurt"
+      "noctis:sovereign/4/hurt_1",
+      "noctis:sovereign/4/hurt_2",
+      "noctis:sovereign/4/hurt_3"
     ]
   },
   "sovereign.4.death": {
     "subtitle": "subtitles.noctis.sovereign.4.death",
     "sounds": [
-      "noctis:sovereign/4/death"
+      "noctis:sovereign/4/death_1"
     ]
   },
   "sovereign.4.warning": {
     "subtitle": "subtitles.noctis.sovereign.4.warning",
     "sounds": [
-      "noctis:sovereign/4/warning"
+      "noctis:sovereign/4/warning_1",
+      "noctis:sovereign/4/warning_2"
     ]
   },
   "sovereign.4.spawn": {
     "subtitle": "subtitles.noctis.sovereign.4.spawn",
     "sounds": [
-      "noctis:sovereign/4/spawn"
+      "noctis:sovereign/4/spawn_1"
     ]
   },
   "sovereign.5.ambient": {
     "subtitle": "subtitles.noctis.sovereign.5.ambient",
     "sounds": [
-      "noctis:sovereign/5/ambient"
+      "noctis:sovereign/5/ambient_1",
+      "noctis:sovereign/5/ambient_2"
     ]
   },
   "sovereign.5.hurt": {
     "subtitle": "subtitles.noctis.sovereign.5.hurt",
     "sounds": [
-      "noctis:sovereign/5/hurt"
+      "noctis:sovereign/5/hurt_1",
+      "noctis:sovereign/5/hurt_2",
+      "noctis:sovereign/5/hurt_3"
     ]
   },
   "sovereign.5.death": {
     "subtitle": "subtitles.noctis.sovereign.5.death",
     "sounds": [
-      "noctis:sovereign/5/death"
+      "noctis:sovereign/5/death_1"
     ]
   },
   "sovereign.5.warning": {
     "subtitle": "subtitles.noctis.sovereign.5.warning",
     "sounds": [
-      "noctis:sovereign/5/warning"
+      "noctis:sovereign/5/warning_1",
+      "noctis:sovereign/5/warning_2"
     ]
   },
   "sovereign.5.spawn": {
     "subtitle": "subtitles.noctis.sovereign.5.spawn",
     "sounds": [
-      "noctis:sovereign/5/spawn"
+      "noctis:sovereign/5/spawn_1"
     ]
   },
   "sovereign.6.ambient": {
     "subtitle": "subtitles.noctis.sovereign.6.ambient",
     "sounds": [
-      "noctis:sovereign/6/ambient"
+      "noctis:sovereign/6/ambient_1",
+      "noctis:sovereign/6/ambient_2"
     ]
   },
   "sovereign.6.hurt": {
     "subtitle": "subtitles.noctis.sovereign.6.hurt",
     "sounds": [
-      "noctis:sovereign/6/hurt"
+      "noctis:sovereign/6/hurt_1",
+      "noctis:sovereign/6/hurt_2",
+      "noctis:sovereign/6/hurt_3"
     ]
   },
   "sovereign.6.death": {
     "subtitle": "subtitles.noctis.sovereign.6.death",
     "sounds": [
-      "noctis:sovereign/6/death"
+      "noctis:sovereign/6/death_1"
     ]
   },
   "sovereign.6.warning": {
     "subtitle": "subtitles.noctis.sovereign.6.warning",
     "sounds": [
-      "noctis:sovereign/6/warning"
+      "noctis:sovereign/6/warning_1",
+      "noctis:sovereign/6/warning_2"
     ]
   },
   "sovereign.6.spawn": {
     "subtitle": "subtitles.noctis.sovereign.6.spawn",
     "sounds": [
-      "noctis:sovereign/6/spawn"
+      "noctis:sovereign/6/spawn_1"
     ]
   },
   "sentry.1.0.ambient": {
     "subtitle": "subtitles.noctis.sentry.1.0.ambient",
     "sounds": [
-      "noctis:sentry/1/0/ambient"
+      "noctis:sentry/1/0/ambient_1",
+      "noctis:sentry/1/0/ambient_2"
     ]
   },
   "sentry.1.0.hurt": {
     "subtitle": "subtitles.noctis.sentry.1.0.hurt",
     "sounds": [
-      "noctis:sentry/1/0/hurt"
+      "noctis:sentry/1/0/hurt_1",
+      "noctis:sentry/1/0/hurt_2",
+      "noctis:sentry/1/0/hurt_3"
     ]
   },
   "sentry.1.0.death": {
     "subtitle": "subtitles.noctis.sentry.1.0.death",
     "sounds": [
-      "noctis:sentry/1/0/death"
+      "noctis:sentry/1/0/death_1",
+      "noctis:sentry/1/0/death_2"
     ]
   },
   "sentry.1.1.ambient": {
     "subtitle": "subtitles.noctis.sentry.1.1.ambient",
     "sounds": [
-      "noctis:sentry/1/1/ambient"
+      "noctis:sentry/1/1/ambient_1",
+      "noctis:sentry/1/1/ambient_2"
     ]
   },
   "sentry.1.1.hurt": {
     "subtitle": "subtitles.noctis.sentry.1.1.hurt",
     "sounds": [
-      "noctis:sentry/1/1/hurt"
+      "noctis:sentry/1/1/hurt_1",
+      "noctis:sentry/1/1/hurt_2",
+      "noctis:sentry/1/1/hurt_3"
     ]
   },
   "sentry.1.1.death": {
     "subtitle": "subtitles.noctis.sentry.1.1.death",
     "sounds": [
-      "noctis:sentry/1/1/death"
+      "noctis:sentry/1/1/death_1",
+      "noctis:sentry/1/1/death_2"
     ]
   },
   "sentry.1.2.ambient": {
     "subtitle": "subtitles.noctis.sentry.1.2.ambient",
     "sounds": [
-      "noctis:sentry/1/2/ambient"
+      "noctis:sentry/1/2/ambient_1",
+      "noctis:sentry/1/2/ambient_2"
     ]
   },
   "sentry.1.2.hurt": {
     "subtitle": "subtitles.noctis.sentry.1.2.hurt",
     "sounds": [
-      "noctis:sentry/1/2/hurt"
+      "noctis:sentry/1/2/hurt_1",
+      "noctis:sentry/1/2/hurt_2",
+      "noctis:sentry/1/2/hurt_3"
     ]
   },
   "sentry.1.2.death": {
     "subtitle": "subtitles.noctis.sentry.1.2.death",
     "sounds": [
-      "noctis:sentry/1/2/death"
+      "noctis:sentry/1/2/death_1",
+      "noctis:sentry/1/2/death_2"
     ]
   },
   "sentry.2.0.ambient": {
     "subtitle": "subtitles.noctis.sentry.2.0.ambient",
     "sounds": [
-      "noctis:sentry/2/0/ambient"
+      "noctis:sentry/2/0/ambient_1",
+      "noctis:sentry/2/0/ambient_2"
     ]
   },
   "sentry.2.0.hurt": {
     "subtitle": "subtitles.noctis.sentry.2.0.hurt",
     "sounds": [
-      "noctis:sentry/2/0/hurt"
+      "noctis:sentry/2/0/hurt_1",
+      "noctis:sentry/2/0/hurt_2",
+      "noctis:sentry/2/0/hurt_3"
     ]
   },
   "sentry.2.0.death": {
     "subtitle": "subtitles.noctis.sentry.2.0.death",
     "sounds": [
-      "noctis:sentry/2/0/death"
+      "noctis:sentry/2/0/death_1",
+      "noctis:sentry/2/0/death_2"
     ]
   },
   "sentry.2.1.ambient": {
     "subtitle": "subtitles.noctis.sentry.2.1.ambient",
     "sounds": [
-      "noctis:sentry/2/1/ambient"
+      "noctis:sentry/2/1/ambient_1",
+      "noctis:sentry/2/1/ambient_2"
     ]
   },
   "sentry.2.1.hurt": {
     "subtitle": "subtitles.noctis.sentry.2.1.hurt",
     "sounds": [
-      "noctis:sentry/2/1/hurt"
+      "noctis:sentry/2/1/hurt_1",
+      "noctis:sentry/2/1/hurt_2",
+      "noctis:sentry/2/1/hurt_3"
     ]
   },
   "sentry.2.1.death": {
     "subtitle": "subtitles.noctis.sentry.2.1.death",
     "sounds": [
-      "noctis:sentry/2/1/death"
+      "noctis:sentry/2/1/death_1",
+      "noctis:sentry/2/1/death_2"
     ]
   },
   "sentry.2.2.ambient": {
     "subtitle": "subtitles.noctis.sentry.2.2.ambient",
     "sounds": [
-      "noctis:sentry/2/2/ambient"
+      "noctis:sentry/2/2/ambient_1",
+      "noctis:sentry/2/2/ambient_2"
     ]
   },
   "sentry.2.2.hurt": {
     "subtitle": "subtitles.noctis.sentry.2.2.hurt",
     "sounds": [
-      "noctis:sentry/2/2/hurt"
+      "noctis:sentry/2/2/hurt_1",
+      "noctis:sentry/2/2/hurt_2",
+      "noctis:sentry/2/2/hurt_3"
     ]
   },
   "sentry.2.2.death": {
     "subtitle": "subtitles.noctis.sentry.2.2.death",
     "sounds": [
-      "noctis:sentry/2/2/death"
+      "noctis:sentry/2/2/death_1",
+      "noctis:sentry/2/2/death_2"
     ]
   },
   "sentry.3.0.ambient": {
     "subtitle": "subtitles.noctis.sentry.3.0.ambient",
     "sounds": [
-      "noctis:sentry/3/0/ambient"
+      "noctis:sentry/3/0/ambient_1",
+      "noctis:sentry/3/0/ambient_2"
     ]
   },
   "sentry.3.0.hurt": {
     "subtitle": "subtitles.noctis.sentry.3.0.hurt",
     "sounds": [
-      "noctis:sentry/3/0/hurt"
+      "noctis:sentry/3/0/hurt_1",
+      "noctis:sentry/3/0/hurt_2",
+      "noctis:sentry/3/0/hurt_3"
     ]
   },
   "sentry.3.0.death": {
     "subtitle": "subtitles.noctis.sentry.3.0.death",
     "sounds": [
-      "noctis:sentry/3/0/death"
+      "noctis:sentry/3/0/death_1",
+      "noctis:sentry/3/0/death_2"
     ]
   },
   "sentry.3.1.ambient": {
     "subtitle": "subtitles.noctis.sentry.3.1.ambient",
     "sounds": [
-      "noctis:sentry/3/1/ambient"
+      "noctis:sentry/3/1/ambient_1",
+      "noctis:sentry/3/1/ambient_2"
     ]
   },
   "sentry.3.1.hurt": {
     "subtitle": "subtitles.noctis.sentry.3.1.hurt",
     "sounds": [
-      "noctis:sentry/3/1/hurt"
+      "noctis:sentry/3/1/hurt_1",
+      "noctis:sentry/3/1/hurt_2",
+      "noctis:sentry/3/1/hurt_3"
     ]
   },
   "sentry.3.1.death": {
     "subtitle": "subtitles.noctis.sentry.3.1.death",
     "sounds": [
-      "noctis:sentry/3/1/death"
+      "noctis:sentry/3/1/death_1",
+      "noctis:sentry/3/1/death_2"
     ]
   },
   "sentry.3.2.ambient": {
     "subtitle": "subtitles.noctis.sentry.3.2.ambient",
     "sounds": [
-      "noctis:sentry/3/2/ambient"
+      "noctis:sentry/3/2/ambient_1",
+      "noctis:sentry/3/2/ambient_2"
     ]
   },
   "sentry.3.2.hurt": {
     "subtitle": "subtitles.noctis.sentry.3.2.hurt",
     "sounds": [
-      "noctis:sentry/3/2/hurt"
+      "noctis:sentry/3/2/hurt_1",
+      "noctis:sentry/3/2/hurt_2",
+      "noctis:sentry/3/2/hurt_3"
     ]
   },
   "sentry.3.2.death": {
     "subtitle": "subtitles.noctis.sentry.3.2.death",
     "sounds": [
-      "noctis:sentry/3/2/death"
+      "noctis:sentry/3/2/death_1",
+      "noctis:sentry/3/2/death_2"
     ]
   },
   "skill.riposte": {
     "subtitle": "subtitles.noctis.skill.riposte",
     "sounds": [
-      "noctis:skill/riposte"
+      "noctis:skill/riposte_1",
+      "noctis:skill/riposte_2"
     ]
   },
   "skill.crimson_waltz": {
     "subtitle": "subtitles.noctis.skill.crimson_waltz",
     "sounds": [
-      "noctis:skill/crimson_waltz"
+      "noctis:skill/crimson_waltz_1",
+      "noctis:skill/crimson_waltz_2"
     ]
   },
   "skill.sanguine_thrust": {
     "subtitle": "subtitles.noctis.skill.sanguine_thrust",
     "sounds": [
-      "noctis:skill/sanguine_thrust"
+      "noctis:skill/sanguine_thrust_1",
+      "noctis:skill/sanguine_thrust_2"
     ]
   },
   "skill.noble_blood": {
     "subtitle": "subtitles.noctis.skill.noble_blood",
     "sounds": [
-      "noctis:skill/noble_blood"
+      "noctis:skill/noble_blood_1",
+      "noctis:skill/noble_blood_2"
     ]
   },
   "skill.masquerade": {
     "subtitle": "subtitles.noctis.skill.masquerade",
     "sounds": [
-      "noctis:skill/masquerade"
+      "noctis:skill/masquerade_1",
+      "noctis:skill/masquerade_2"
     ]
   },
   "skill.blood_rapier": {
     "subtitle": "subtitles.noctis.skill.blood_rapier",
     "sounds": [
-      "noctis:skill/blood_rapier"
+      "noctis:skill/blood_rapier_1",
+      "noctis:skill/blood_rapier_2"
     ]
   },
   "skill.court_of_knives": {
     "subtitle": "subtitles.noctis.skill.court_of_knives",
     "sounds": [
-      "noctis:skill/court_of_knives"
+      "noctis:skill/court_of_knives_1",
+      "noctis:skill/court_of_knives_2"
     ]
   },
   "skill.dominate": {
     "subtitle": "subtitles.noctis.skill.dominate",
     "sounds": [
-      "noctis:skill/dominate"
+      "noctis:skill/dominate_1",
+      "noctis:skill/dominate_2"
     ]
   },
   "skill.exsanguine_kiss": {
     "subtitle": "subtitles.noctis.skill.exsanguine_kiss",
     "sounds": [
-      "noctis:skill/exsanguine_kiss"
+      "noctis:skill/exsanguine_kiss_1",
+      "noctis:skill/exsanguine_kiss_2"
     ]
   },
   "skill.scarlet_ballroom": {
     "subtitle": "subtitles.noctis.skill.scarlet_ballroom",
     "sounds": [
-      "noctis:skill/scarlet_ballroom"
+      "noctis:skill/scarlet_ballroom_1",
+      "noctis:skill/scarlet_ballroom_2"
     ]
   },
   "skill.vesper_guard": {
     "subtitle": "subtitles.noctis.skill.vesper_guard",
     "sounds": [
-      "noctis:skill/vesper_guard"
+      "noctis:skill/vesper_guard_1",
+      "noctis:skill/vesper_guard_2"
     ]
   },
   "skill.endless_night": {
     "subtitle": "subtitles.noctis.skill.endless_night",
     "sounds": [
-      "noctis:skill/endless_night"
+      "noctis:skill/endless_night_1",
+      "noctis:skill/endless_night_2"
     ]
   },
   "skill.plague_claw": {
     "subtitle": "subtitles.noctis.skill.plague_claw",
     "sounds": [
-      "noctis:skill/plague_claw"
+      "noctis:skill/plague_claw_1",
+      "noctis:skill/plague_claw_2"
     ]
   },
   "skill.swarm_burst": {
     "subtitle": "subtitles.noctis.skill.swarm_burst",
     "sounds": [
-      "noctis:skill/swarm_burst"
+      "noctis:skill/swarm_burst_1",
+      "noctis:skill/swarm_burst_2"
     ]
   },
   "skill.grave_step": {
     "subtitle": "subtitles.noctis.skill.grave_step",
     "sounds": [
-      "noctis:skill/grave_step"
+      "noctis:skill/grave_step_1",
+      "noctis:skill/grave_step_2"
     ]
   },
   "skill.rot_cloud": {
     "subtitle": "subtitles.noctis.skill.rot_cloud",
     "sounds": [
-      "noctis:skill/rot_cloud"
+      "noctis:skill/rot_cloud_1",
+      "noctis:skill/rot_cloud_2"
     ]
   },
   "skill.ambush": {
     "subtitle": "subtitles.noctis.skill.ambush",
     "sounds": [
-      "noctis:skill/ambush"
+      "noctis:skill/ambush_1",
+      "noctis:skill/ambush_2"
     ]
   },
   "skill.bat_storm": {
     "subtitle": "subtitles.noctis.skill.bat_storm",
     "sounds": [
-      "noctis:skill/bat_storm"
+      "noctis:skill/bat_storm_1",
+      "noctis:skill/bat_storm_2"
     ]
   },
   "skill.contagion": {
     "subtitle": "subtitles.noctis.skill.contagion",
     "sounds": [
-      "noctis:skill/contagion"
+      "noctis:skill/contagion_1",
+      "noctis:skill/contagion_2"
     ]
   },
   "skill.night_feast": {
     "subtitle": "subtitles.noctis.skill.night_feast",
     "sounds": [
-      "noctis:skill/night_feast"
+      "noctis:skill/night_feast_1",
+      "noctis:skill/night_feast_2"
     ]
   },
   "skill.catacomb_shroud": {
     "subtitle": "subtitles.noctis.skill.catacomb_shroud",
     "sounds": [
-      "noctis:skill/catacomb_shroud"
+      "noctis:skill/catacomb_shroud_1",
+      "noctis:skill/catacomb_shroud_2"
     ]
   },
   "skill.carrion_rain": {
     "subtitle": "subtitles.noctis.skill.carrion_rain",
     "sounds": [
-      "noctis:skill/carrion_rain"
+      "noctis:skill/carrion_rain_1",
+      "noctis:skill/carrion_rain_2"
     ]
   },
   "skill.deathless_sleep": {
     "subtitle": "subtitles.noctis.skill.deathless_sleep",
     "sounds": [
-      "noctis:skill/deathless_sleep"
+      "noctis:skill/deathless_sleep_1",
+      "noctis:skill/deathless_sleep_2"
     ]
   },
   "skill.nosferatu": {
     "subtitle": "subtitles.noctis.skill.nosferatu",
     "sounds": [
-      "noctis:skill/nosferatu"
+      "noctis:skill/nosferatu_1",
+      "noctis:skill/nosferatu_2"
     ]
   },
   "skill.blood_bolt": {
     "subtitle": "subtitles.noctis.skill.blood_bolt",
     "sounds": [
-      "noctis:skill/blood_bolt"
+      "noctis:skill/blood_bolt_1",
+      "noctis:skill/blood_bolt_2"
     ]
   },
   "skill.hex_of_frailty": {
     "subtitle": "subtitles.noctis.skill.hex_of_frailty",
     "sounds": [
-      "noctis:skill/hex_of_frailty"
+      "noctis:skill/hex_of_frailty_1",
+      "noctis:skill/hex_of_frailty_2"
     ]
   },
   "skill.crimson_chain": {
     "subtitle": "subtitles.noctis.skill.crimson_chain",
     "sounds": [
-      "noctis:skill/crimson_chain"
+      "noctis:skill/crimson_chain_1",
+      "noctis:skill/crimson_chain_2"
     ]
   },
   "skill.sigil_ward": {
     "subtitle": "subtitles.noctis.skill.sigil_ward",
     "sounds": [
-      "noctis:skill/sigil_ward"
+      "noctis:skill/sigil_ward_1",
+      "noctis:skill/sigil_ward_2"
     ]
   },
   "skill.boiling_blood": {
     "subtitle": "subtitles.noctis.skill.boiling_blood",
     "sounds": [
-      "noctis:skill/boiling_blood"
+      "noctis:skill/boiling_blood_1",
+      "noctis:skill/boiling_blood_2"
     ]
   },
   "skill.coven_circle": {
     "subtitle": "subtitles.noctis.skill.coven_circle",
     "sounds": [
-      "noctis:skill/coven_circle"
+      "noctis:skill/coven_circle_1",
+      "noctis:skill/coven_circle_2"
     ]
   },
   "skill.sanguine_volley": {
     "subtitle": "subtitles.noctis.skill.sanguine_volley",
     "sounds": [
-      "noctis:skill/sanguine_volley"
+      "noctis:skill/sanguine_volley_1",
+      "noctis:skill/sanguine_volley_2"
     ]
   },
   "skill.puppet_strings": {
     "subtitle": "subtitles.noctis.skill.puppet_strings",
     "sounds": [
-      "noctis:skill/puppet_strings"
+      "noctis:skill/puppet_strings_1",
+      "noctis:skill/puppet_strings_2"
     ]
   },
   "skill.moon_eclipse": {
     "subtitle": "subtitles.noctis.skill.moon_eclipse",
     "sounds": [
-      "noctis:skill/moon_eclipse"
+      "noctis:skill/moon_eclipse_1",
+      "noctis:skill/moon_eclipse_2"
     ]
   },
   "skill.hemorrhage_storm": {
     "subtitle": "subtitles.noctis.skill.hemorrhage_storm",
     "sounds": [
-      "noctis:skill/hemorrhage_storm"
+      "noctis:skill/hemorrhage_storm_1",
+      "noctis:skill/hemorrhage_storm_2"
     ]
   },
   "skill.familiar": {
     "subtitle": "subtitles.noctis.skill.familiar",
     "sounds": [
-      "noctis:skill/familiar"
+      "noctis:skill/familiar_1",
+      "noctis:skill/familiar_2"
     ]
   },
   "skill.lilith_ascendant": {
     "subtitle": "subtitles.noctis.skill.lilith_ascendant",
     "sounds": [
-      "noctis:skill/lilith_ascendant"
+      "noctis:skill/lilith_ascendant_1",
+      "noctis:skill/lilith_ascendant_2"
     ]
   },
   "skill.grave_cleave": {
     "subtitle": "subtitles.noctis.skill.grave_cleave",
     "sounds": [
-      "noctis:skill/grave_cleave"
+      "noctis:skill/grave_cleave_1",
+      "noctis:skill/grave_cleave_2"
     ]
   },
   "skill.war_cry": {
     "subtitle": "subtitles.noctis.skill.war_cry",
     "sounds": [
-      "noctis:skill/war_cry"
+      "noctis:skill/war_cry_1",
+      "noctis:skill/war_cry_2"
     ]
   },
   "skill.barrow_charge": {
     "subtitle": "subtitles.noctis.skill.barrow_charge",
     "sounds": [
-      "noctis:skill/barrow_charge"
+      "noctis:skill/barrow_charge_1",
+      "noctis:skill/barrow_charge_2"
     ]
   },
   "skill.iron_will": {
     "subtitle": "subtitles.noctis.skill.iron_will",
     "sounds": [
-      "noctis:skill/iron_will"
+      "noctis:skill/iron_will_1",
+      "noctis:skill/iron_will_2"
     ]
   },
   "skill.earthsplitter": {
     "subtitle": "subtitles.noctis.skill.earthsplitter",
     "sounds": [
-      "noctis:skill/earthsplitter"
+      "noctis:skill/earthsplitter_1",
+      "noctis:skill/earthsplitter_2"
     ]
   },
   "skill.taunt": {
     "subtitle": "subtitles.noctis.skill.taunt",
     "sounds": [
-      "noctis:skill/taunt"
+      "noctis:skill/taunt_1",
+      "noctis:skill/taunt_2"
     ]
   },
   "skill.grave_slam": {
     "subtitle": "subtitles.noctis.skill.grave_slam",
     "sounds": [
-      "noctis:skill/grave_slam"
+      "noctis:skill/grave_slam_1",
+      "noctis:skill/grave_slam_2"
     ]
   },
   "skill.deathless_legion": {
     "subtitle": "subtitles.noctis.skill.deathless_legion",
     "sounds": [
-      "noctis:skill/deathless_legion"
+      "noctis:skill/deathless_legion_1",
+      "noctis:skill/deathless_legion_2"
     ]
   },
   "skill.blood_axe": {
     "subtitle": "subtitles.noctis.skill.blood_axe",
     "sounds": [
-      "noctis:skill/blood_axe"
+      "noctis:skill/blood_axe_1",
+      "noctis:skill/blood_axe_2"
     ]
   },
   "skill.unbroken_line": {
     "subtitle": "subtitles.noctis.skill.unbroken_line",
     "sounds": [
-      "noctis:skill/unbroken_line"
+      "noctis:skill/unbroken_line_1",
+      "noctis:skill/unbroken_line_2"
     ]
   },
   "skill.reaping_whirl": {
     "subtitle": "subtitles.noctis.skill.reaping_whirl",
     "sounds": [
-      "noctis:skill/reaping_whirl"
+      "noctis:skill/reaping_whirl_1",
+      "noctis:skill/reaping_whirl_2"
     ]
   },
   "skill.revenant_king": {
     "subtitle": "subtitles.noctis.skill.revenant_king",
     "sounds": [
-      "noctis:skill/revenant_king"
+      "noctis:skill/revenant_king_1",
+      "noctis:skill/revenant_king_2"
     ]
   },
   "skill.rime_claw": {
     "subtitle": "subtitles.noctis.skill.rime_claw",
     "sounds": [
-      "noctis:skill/rime_claw"
+      "noctis:skill/rime_claw_1",
+      "noctis:skill/rime_claw_2"
     ]
   },
   "skill.glacial_roar": {
     "subtitle": "subtitles.noctis.skill.glacial_roar",
     "sounds": [
-      "noctis:skill/glacial_roar"
+      "noctis:skill/glacial_roar_1",
+      "noctis:skill/glacial_roar_2"
     ]
   },
   "skill.frost_lunge": {
     "subtitle": "subtitles.noctis.skill.frost_lunge",
     "sounds": [
-      "noctis:skill/frost_lunge"
+      "noctis:skill/frost_lunge_1",
+      "noctis:skill/frost_lunge_2"
     ]
   },
   "skill.ice_hide": {
     "subtitle": "subtitles.noctis.skill.ice_hide",
     "sounds": [
-      "noctis:skill/ice_hide"
+      "noctis:skill/ice_hide_1",
+      "noctis:skill/ice_hide_2"
     ]
   },
   "skill.shatter_strike": {
     "subtitle": "subtitles.noctis.skill.shatter_strike",
     "sounds": [
-      "noctis:skill/shatter_strike"
+      "noctis:skill/shatter_strike_1",
+      "noctis:skill/shatter_strike_2"
     ]
   },
   "skill.blizzard": {
     "subtitle": "subtitles.noctis.skill.blizzard",
     "sounds": [
-      "noctis:skill/blizzard"
+      "noctis:skill/blizzard_1",
+      "noctis:skill/blizzard_2"
     ]
   },
   "skill.icicle_lance": {
     "subtitle": "subtitles.noctis.skill.icicle_lance",
     "sounds": [
-      "noctis:skill/icicle_lance"
+      "noctis:skill/icicle_lance_1",
+      "noctis:skill/icicle_lance_2"
     ]
   },
   "skill.winter_pack": {
     "subtitle": "subtitles.noctis.skill.winter_pack",
     "sounds": [
-      "noctis:skill/winter_pack"
+      "noctis:skill/winter_pack_1",
+      "noctis:skill/winter_pack_2"
     ]
   },
   "skill.avalanche": {
     "subtitle": "subtitles.noctis.skill.avalanche",
     "sounds": [
-      "noctis:skill/avalanche"
+      "noctis:skill/avalanche_1",
+      "noctis:skill/avalanche_2"
     ]
   },
   "skill.frozen_tomb": {
     "subtitle": "subtitles.noctis.skill.frozen_tomb",
     "sounds": [
-      "noctis:skill/frozen_tomb"
+      "noctis:skill/frozen_tomb_1",
+      "noctis:skill/frozen_tomb_2"
     ]
   },
   "skill.polar_vortex": {
     "subtitle": "subtitles.noctis.skill.polar_vortex",
     "sounds": [
-      "noctis:skill/polar_vortex"
+      "noctis:skill/polar_vortex_1",
+      "noctis:skill/polar_vortex_2"
     ]
   },
   "skill.winter_king": {
     "subtitle": "subtitles.noctis.skill.winter_king",
     "sounds": [
-      "noctis:skill/winter_king"
+      "noctis:skill/winter_king_1",
+      "noctis:skill/winter_king_2"
     ]
   },
   "skill.moon_fang": {
     "subtitle": "subtitles.noctis.skill.moon_fang",
     "sounds": [
-      "noctis:skill/moon_fang"
+      "noctis:skill/moon_fang_1",
+      "noctis:skill/moon_fang_2"
     ]
   },
   "skill.pack_call": {
     "subtitle": "subtitles.noctis.skill.pack_call",
     "sounds": [
-      "noctis:skill/pack_call"
+      "noctis:skill/pack_call_1",
+      "noctis:skill/pack_call_2"
     ]
   },
   "skill.lunar_beam": {
     "subtitle": "subtitles.noctis.skill.lunar_beam",
     "sounds": [
-      "noctis:skill/lunar_beam"
+      "noctis:skill/lunar_beam_1",
+      "noctis:skill/lunar_beam_2"
     ]
   },
   "skill.hunters_pace": {
     "subtitle": "subtitles.noctis.skill.hunters_pace",
     "sounds": [
-      "noctis:skill/hunters_pace"
+      "noctis:skill/hunters_pace_1",
+      "noctis:skill/hunters_pace_2"
     ]
   },
   "skill.pounce": {
     "subtitle": "subtitles.noctis.skill.pounce",
     "sounds": [
-      "noctis:skill/pounce"
+      "noctis:skill/pounce_1",
+      "noctis:skill/pounce_2"
     ]
   },
   "skill.moonlight_pool": {
     "subtitle": "subtitles.noctis.skill.moonlight_pool",
     "sounds": [
-      "noctis:skill/moonlight_pool"
+      "noctis:skill/moonlight_pool_1",
+      "noctis:skill/moonlight_pool_2"
     ]
   },
   "skill.star_shards": {
     "subtitle": "subtitles.noctis.skill.star_shards",
     "sounds": [
-      "noctis:skill/star_shards"
+      "noctis:skill/star_shards_1",
+      "noctis:skill/star_shards_2"
     ]
   },
   "skill.alpha_mark": {
     "subtitle": "subtitles.noctis.skill.alpha_mark",
     "sounds": [
-      "noctis:skill/alpha_mark"
+      "noctis:skill/alpha_mark_1",
+      "noctis:skill/alpha_mark_2"
     ]
   },
   "skill.howl_of_the_moon": {
     "subtitle": "subtitles.noctis.skill.howl_of_the_moon",
     "sounds": [
-      "noctis:skill/howl_of_the_moon"
+      "noctis:skill/howl_of_the_moon_1",
+      "noctis:skill/howl_of_the_moon_2"
     ]
   },
   "skill.eclipse_bite": {
     "subtitle": "subtitles.noctis.skill.eclipse_bite",
     "sounds": [
-      "noctis:skill/eclipse_bite"
+      "noctis:skill/eclipse_bite_1",
+      "noctis:skill/eclipse_bite_2"
     ]
   },
   "skill.full_pack": {
     "subtitle": "subtitles.noctis.skill.full_pack",
     "sounds": [
-      "noctis:skill/full_pack"
+      "noctis:skill/full_pack_1",
+      "noctis:skill/full_pack_2"
     ]
   },
   "skill.moonwolf": {
     "subtitle": "subtitles.noctis.skill.moonwolf",
     "sounds": [
-      "noctis:skill/moonwolf"
+      "noctis:skill/moonwolf_1",
+      "noctis:skill/moonwolf_2"
     ]
   },
   "skill.gore": {
     "subtitle": "subtitles.noctis.skill.gore",
     "sounds": [
-      "noctis:skill/gore"
+      "noctis:skill/gore_1",
+      "noctis:skill/gore_2"
     ]
   },
   "skill.frenzy": {
     "subtitle": "subtitles.noctis.skill.frenzy",
     "sounds": [
-      "noctis:skill/frenzy"
+      "noctis:skill/frenzy_1",
+      "noctis:skill/frenzy_2"
     ]
   },
   "skill.bone_crusher": {
     "subtitle": "subtitles.noctis.skill.bone_crusher",
     "sounds": [
-      "noctis:skill/bone_crusher"
+      "noctis:skill/bone_crusher_1",
+      "noctis:skill/bone_crusher_2"
     ]
   },
   "skill.blood_frenzy": {
     "subtitle": "subtitles.noctis.skill.blood_frenzy",
     "sounds": [
-      "noctis:skill/blood_frenzy"
+      "noctis:skill/blood_frenzy_1",
+      "noctis:skill/blood_frenzy_2"
     ]
   },
   "skill.ravage": {
     "subtitle": "subtitles.noctis.skill.ravage",
     "sounds": [
-      "noctis:skill/ravage"
+      "noctis:skill/ravage_1",
+      "noctis:skill/ravage_2"
     ]
   },
   "skill.skull_toss": {
     "subtitle": "subtitles.noctis.skill.skull_toss",
     "sounds": [
-      "noctis:skill/skull_toss"
+      "noctis:skill/skull_toss_1",
+      "noctis:skill/skull_toss_2"
     ]
   },
   "skill.chains_of_war": {
     "subtitle": "subtitles.noctis.skill.chains_of_war",
     "sounds": [
-      "noctis:skill/chains_of_war"
+      "noctis:skill/chains_of_war_1",
+      "noctis:skill/chains_of_war_2"
     ]
   },
   "skill.bloodbath": {
     "subtitle": "subtitles.noctis.skill.bloodbath",
     "sounds": [
-      "noctis:skill/bloodbath"
+      "noctis:skill/bloodbath_1",
+      "noctis:skill/bloodbath_2"
     ]
   },
   "skill.trophy_totem": {
     "subtitle": "subtitles.noctis.skill.trophy_totem",
     "sounds": [
-      "noctis:skill/trophy_totem"
+      "noctis:skill/trophy_totem_1",
+      "noctis:skill/trophy_totem_2"
     ]
   },
   "skill.unstoppable": {
     "subtitle": "subtitles.noctis.skill.unstoppable",
     "sounds": [
-      "noctis:skill/unstoppable"
+      "noctis:skill/unstoppable_1",
+      "noctis:skill/unstoppable_2"
     ]
   },
   "skill.warband": {
     "subtitle": "subtitles.noctis.skill.warband",
     "sounds": [
-      "noctis:skill/warband"
+      "noctis:skill/warband_1",
+      "noctis:skill/warband_2"
     ]
   },
   "skill.maw_of_the_world": {
     "subtitle": "subtitles.noctis.skill.maw_of_the_world",
     "sounds": [
-      "noctis:skill/maw_of_the_world"
+      "noctis:skill/maw_of_the_world_1",
+      "noctis:skill/maw_of_the_world_2"
     ]
   },
   "skill.thorn_bolt": {
     "subtitle": "subtitles.noctis.skill.thorn_bolt",
     "sounds": [
-      "noctis:skill/thorn_bolt"
+      "noctis:skill/thorn_bolt_1",
+      "noctis:skill/thorn_bolt_2"
     ]
   },
   "skill.rejuvenate": {
     "subtitle": "subtitles.noctis.skill.rejuvenate",
     "sounds": [
-      "noctis:skill/rejuvenate"
+      "noctis:skill/rejuvenate_1",
+      "noctis:skill/rejuvenate_2"
     ]
   },
   "skill.grasping_roots": {
     "subtitle": "subtitles.noctis.skill.grasping_roots",
     "sounds": [
-      "noctis:skill/grasping_roots"
+      "noctis:skill/grasping_roots_1",
+      "noctis:skill/grasping_roots_2"
     ]
   },
   "skill.swarm_of_wasps": {
     "subtitle": "subtitles.noctis.skill.swarm_of_wasps",
     "sounds": [
-      "noctis:skill/swarm_of_wasps"
+      "noctis:skill/swarm_of_wasps_1",
+      "noctis:skill/swarm_of_wasps_2"
     ]
   },
   "skill.barkskin": {
     "subtitle": "subtitles.noctis.skill.barkskin",
     "sounds": [
-      "noctis:skill/barkskin"
+      "noctis:skill/barkskin_1",
+      "noctis:skill/barkskin_2"
     ]
   },
   "skill.wildfire_seed": {
     "subtitle": "subtitles.noctis.skill.wildfire_seed",
     "sounds": [
-      "noctis:skill/wildfire_seed"
+      "noctis:skill/wildfire_seed_1",
+      "noctis:skill/wildfire_seed_2"
     ]
   },
   "skill.stag_spirit": {
     "subtitle": "subtitles.noctis.skill.stag_spirit",
     "sounds": [
-      "noctis:skill/stag_spirit"
+      "noctis:skill/stag_spirit_1",
+      "noctis:skill/stag_spirit_2"
     ]
   },
   "skill.thornwall": {
     "subtitle": "subtitles.noctis.skill.thornwall",
     "sounds": [
-      "noctis:skill/thornwall"
+      "noctis:skill/thornwall_1",
+      "noctis:skill/thornwall_2"
     ]
   },
   "skill.storm_of_leaves": {
     "subtitle": "subtitles.noctis.skill.storm_of_leaves",
     "sounds": [
-      "noctis:skill/storm_of_leaves"
+      "noctis:skill/storm_of_leaves_1",
+      "noctis:skill/storm_of_leaves_2"
     ]
   },
   "skill.lifebloom": {
     "subtitle": "subtitles.noctis.skill.lifebloom",
     "sounds": [
-      "noctis:skill/lifebloom"
+      "noctis:skill/lifebloom_1",
+      "noctis:skill/lifebloom_2"
     ]
   },
   "skill.earthquake": {
     "subtitle": "subtitles.noctis.skill.earthquake",
     "sounds": [
-      "noctis:skill/earthquake"
+      "noctis:skill/earthquake_1",
+      "noctis:skill/earthquake_2"
     ]
   },
   "skill.elder_stag": {
     "subtitle": "subtitles.noctis.skill.elder_stag",
     "sounds": [
-      "noctis:skill/elder_stag"
+      "noctis:skill/elder_stag_1",
+      "noctis:skill/elder_stag_2"
     ]
   },
   "skill.smite": {
     "subtitle": "subtitles.noctis.skill.smite",
     "sounds": [
-      "noctis:skill/smite"
+      "noctis:skill/smite_1",
+      "noctis:skill/smite_2"
     ]
   },
   "skill.consecrate": {
     "subtitle": "subtitles.noctis.skill.consecrate",
     "sounds": [
-      "noctis:skill/consecrate"
+      "noctis:skill/consecrate_1",
+      "noctis:skill/consecrate_2"
     ]
   },
   "skill.shield_of_dawn": {
     "subtitle": "subtitles.noctis.skill.shield_of_dawn",
     "sounds": [
-      "noctis:skill/shield_of_dawn"
+      "noctis:skill/shield_of_dawn_1",
+      "noctis:skill/shield_of_dawn_2"
     ]
   },
   "skill.radiant_charge": {
     "subtitle": "subtitles.noctis.skill.radiant_charge",
     "sounds": [
-      "noctis:skill/radiant_charge"
+      "noctis:skill/radiant_charge_1",
+      "noctis:skill/radiant_charge_2"
     ]
   },
   "skill.judgment": {
     "subtitle": "subtitles.noctis.skill.judgment",
     "sounds": [
-      "noctis:skill/judgment"
+      "noctis:skill/judgment_1",
+      "noctis:skill/judgment_2"
     ]
   },
   "skill.aura_of_valor": {
     "subtitle": "subtitles.noctis.skill.aura_of_valor",
     "sounds": [
-      "noctis:skill/aura_of_valor"
+      "noctis:skill/aura_of_valor_1",
+      "noctis:skill/aura_of_valor_2"
     ]
   },
   "skill.holy_lance": {
     "subtitle": "subtitles.noctis.skill.holy_lance",
     "sounds": [
-      "noctis:skill/holy_lance"
+      "noctis:skill/holy_lance_1",
+      "noctis:skill/holy_lance_2"
     ]
   },
   "skill.sanctuary_bell": {
     "subtitle": "subtitles.noctis.skill.sanctuary_bell",
     "sounds": [
-      "noctis:skill/sanctuary_bell"
+      "noctis:skill/sanctuary_bell_1",
+      "noctis:skill/sanctuary_bell_2"
     ]
   },
   "skill.sunfire": {
     "subtitle": "subtitles.noctis.skill.sunfire",
     "sounds": [
-      "noctis:skill/sunfire"
+      "noctis:skill/sunfire_1",
+      "noctis:skill/sunfire_2"
     ]
   },
   "skill.angel_ward": {
     "subtitle": "subtitles.noctis.skill.angel_ward",
     "sounds": [
-      "noctis:skill/angel_ward"
+      "noctis:skill/angel_ward_1",
+      "noctis:skill/angel_ward_2"
     ]
   },
   "skill.dawnbreak": {
     "subtitle": "subtitles.noctis.skill.dawnbreak",
     "sounds": [
-      "noctis:skill/dawnbreak"
+      "noctis:skill/dawnbreak_1",
+      "noctis:skill/dawnbreak_2"
     ]
   },
   "skill.seraphic_form": {
     "subtitle": "subtitles.noctis.skill.seraphic_form",
     "sounds": [
-      "noctis:skill/seraphic_form"
+      "noctis:skill/seraphic_form_1",
+      "noctis:skill/seraphic_form_2"
     ]
   },
   "skill.quickdraw": {
     "subtitle": "subtitles.noctis.skill.quickdraw",
     "sounds": [
-      "noctis:skill/quickdraw"
+      "noctis:skill/quickdraw_1",
+      "noctis:skill/quickdraw_2"
     ]
   },
   "skill.fan_the_hammer": {
     "subtitle": "subtitles.noctis.skill.fan_the_hammer",
     "sounds": [
-      "noctis:skill/fan_the_hammer"
+      "noctis:skill/fan_the_hammer_1",
+      "noctis:skill/fan_the_hammer_2"
     ]
   },
   "skill.explosive_round": {
     "subtitle": "subtitles.noctis.skill.explosive_round",
     "sounds": [
-      "noctis:skill/explosive_round"
+      "noctis:skill/explosive_round_1",
+      "noctis:skill/explosive_round_2"
     ]
   },
   "skill.steady_aim": {
     "subtitle": "subtitles.noctis.skill.steady_aim",
     "sounds": [
-      "noctis:skill/steady_aim"
+      "noctis:skill/steady_aim_1",
+      "noctis:skill/steady_aim_2"
     ]
   },
   "skill.piercing_shot": {
     "subtitle": "subtitles.noctis.skill.piercing_shot",
     "sounds": [
-      "noctis:skill/piercing_shot"
+      "noctis:skill/piercing_shot_1",
+      "noctis:skill/piercing_shot_2"
     ]
   },
   "skill.caltrops": {
     "subtitle": "subtitles.noctis.skill.caltrops",
     "sounds": [
-      "noctis:skill/caltrops"
+      "noctis:skill/caltrops_1",
+      "noctis:skill/caltrops_2"
     ]
   },
   "skill.turret": {
     "subtitle": "subtitles.noctis.skill.turret",
     "sounds": [
-      "noctis:skill/turret"
+      "noctis:skill/turret_1",
+      "noctis:skill/turret_2"
     ]
   },
   "skill.ricochet": {
     "subtitle": "subtitles.noctis.skill.ricochet",
     "sounds": [
-      "noctis:skill/ricochet"
+      "noctis:skill/ricochet_1",
+      "noctis:skill/ricochet_2"
     ]
   },
   "skill.smoke_and_powder": {
     "subtitle": "subtitles.noctis.skill.smoke_and_powder",
     "sounds": [
-      "noctis:skill/smoke_and_powder"
+      "noctis:skill/smoke_and_powder_1",
+      "noctis:skill/smoke_and_powder_2"
     ]
   },
   "skill.deadeye": {
     "subtitle": "subtitles.noctis.skill.deadeye",
     "sounds": [
-      "noctis:skill/deadeye"
+      "noctis:skill/deadeye_1",
+      "noctis:skill/deadeye_2"
     ]
   },
   "skill.powder_keg": {
     "subtitle": "subtitles.noctis.skill.powder_keg",
     "sounds": [
-      "noctis:skill/powder_keg"
+      "noctis:skill/powder_keg_1",
+      "noctis:skill/powder_keg_2"
     ]
   },
   "skill.high_noon": {
     "subtitle": "subtitles.noctis.skill.high_noon",
     "sounds": [
-      "noctis:skill/high_noon"
+      "noctis:skill/high_noon_1",
+      "noctis:skill/high_noon_2"
     ]
   },
   "skill.arcane_missile": {
     "subtitle": "subtitles.noctis.skill.arcane_missile",
     "sounds": [
-      "noctis:skill/arcane_missile"
+      "noctis:skill/arcane_missile_1",
+      "noctis:skill/arcane_missile_2"
     ]
   },
   "skill.glyph_of_binding": {
     "subtitle": "subtitles.noctis.skill.glyph_of_binding",
     "sounds": [
-      "noctis:skill/glyph_of_binding"
+      "noctis:skill/glyph_of_binding_1",
+      "noctis:skill/glyph_of_binding_2"
     ]
   },
   "skill.transmute_blood": {
     "subtitle": "subtitles.noctis.skill.transmute_blood",
     "sounds": [
-      "noctis:skill/transmute_blood"
+      "noctis:skill/transmute_blood_1",
+      "noctis:skill/transmute_blood_2"
     ]
   },
   "skill.mirror_image": {
     "subtitle": "subtitles.noctis.skill.mirror_image",
     "sounds": [
-      "noctis:skill/mirror_image"
+      "noctis:skill/mirror_image_1",
+      "noctis:skill/mirror_image_2"
     ]
   },
   "skill.alchemical_flask": {
     "subtitle": "subtitles.noctis.skill.alchemical_flask",
     "sounds": [
-      "noctis:skill/alchemical_flask"
+      "noctis:skill/alchemical_flask_1",
+      "noctis:skill/alchemical_flask_2"
     ]
   },
   "skill.time_glyph": {
     "subtitle": "subtitles.noctis.skill.time_glyph",
     "sounds": [
-      "noctis:skill/time_glyph"
+      "noctis:skill/time_glyph_1",
+      "noctis:skill/time_glyph_2"
     ]
   },
   "skill.chain_lightning": {
     "subtitle": "subtitles.noctis.skill.chain_lightning",
     "sounds": [
-      "noctis:skill/chain_lightning"
+      "noctis:skill/chain_lightning_1",
+      "noctis:skill/chain_lightning_2"
     ]
   },
   "skill.homunculus": {
     "subtitle": "subtitles.noctis.skill.homunculus",
     "sounds": [
-      "noctis:skill/homunculus"
+      "noctis:skill/homunculus_1",
+      "noctis:skill/homunculus_2"
     ]
   },
   "skill.philosophers_ward": {
     "subtitle": "subtitles.noctis.skill.philosophers_ward",
     "sounds": [
-      "noctis:skill/philosophers_ward"
+      "noctis:skill/philosophers_ward_1",
+      "noctis:skill/philosophers_ward_2"
     ]
   },
   "skill.starfall": {
     "subtitle": "subtitles.noctis.skill.starfall",
     "sounds": [
-      "noctis:skill/starfall"
+      "noctis:skill/starfall_1",
+      "noctis:skill/starfall_2"
     ]
   },
   "skill.elemental_vial": {
     "subtitle": "subtitles.noctis.skill.elemental_vial",
     "sounds": [
-      "noctis:skill/elemental_vial"
+      "noctis:skill/elemental_vial_1",
+      "noctis:skill/elemental_vial_2"
     ]
   },
   "skill.magnum_opus": {
     "subtitle": "subtitles.noctis.skill.magnum_opus",
     "sounds": [
-      "noctis:skill/magnum_opus"
+      "noctis:skill/magnum_opus_1",
+      "noctis:skill/magnum_opus_2"
     ]
   },
   "skill.backstab": {
     "subtitle": "subtitles.noctis.skill.backstab",
     "sounds": [
-      "noctis:skill/backstab"
+      "noctis:skill/backstab_1",
+      "noctis:skill/backstab_2"
     ]
   },
   "skill.shadow_dash": {
     "subtitle": "subtitles.noctis.skill.shadow_dash",
     "sounds": [
-      "noctis:skill/shadow_dash"
+      "noctis:skill/shadow_dash_1",
+      "noctis:skill/shadow_dash_2"
     ]
   },
   "skill.poison_kiss": {
     "subtitle": "subtitles.noctis.skill.poison_kiss",
     "sounds": [
-      "noctis:skill/poison_kiss"
+      "noctis:skill/poison_kiss_1",
+      "noctis:skill/poison_kiss_2"
     ]
   },
   "skill.vanish": {
     "subtitle": "subtitles.noctis.skill.vanish",
     "sounds": [
-      "noctis:skill/vanish"
+      "noctis:skill/vanish_1",
+      "noctis:skill/vanish_2"
     ]
   },
   "skill.blade_flurry": {
     "subtitle": "subtitles.noctis.skill.blade_flurry",
     "sounds": [
-      "noctis:skill/blade_flurry"
+      "noctis:skill/blade_flurry_1",
+      "noctis:skill/blade_flurry_2"
     ]
   },
   "skill.garrote": {
     "subtitle": "subtitles.noctis.skill.garrote",
     "sounds": [
-      "noctis:skill/garrote"
+      "noctis:skill/garrote_1",
+      "noctis:skill/garrote_2"
     ]
   },
   "skill.shadow_clone": {
     "subtitle": "subtitles.noctis.skill.shadow_clone",
     "sounds": [
-      "noctis:skill/shadow_clone"
+      "noctis:skill/shadow_clone_1",
+      "noctis:skill/shadow_clone_2"
     ]
   },
   "skill.smoke_veil": {
     "subtitle": "subtitles.noctis.skill.smoke_veil",
     "sounds": [
-      "noctis:skill/smoke_veil"
+      "noctis:skill/smoke_veil_1",
+      "noctis:skill/smoke_veil_2"
     ]
   },
   "skill.throat_slit": {
     "subtitle": "subtitles.noctis.skill.throat_slit",
     "sounds": [
-      "noctis:skill/throat_slit"
+      "noctis:skill/throat_slit_1",
+      "noctis:skill/throat_slit_2"
     ]
   },
   "skill.deadly_poison": {
     "subtitle": "subtitles.noctis.skill.deadly_poison",
     "sounds": [
-      "noctis:skill/deadly_poison"
+      "noctis:skill/deadly_poison_1",
+      "noctis:skill/deadly_poison_2"
     ]
   },
   "skill.death_mark": {
     "subtitle": "subtitles.noctis.skill.death_mark",
     "sounds": [
-      "noctis:skill/death_mark"
+      "noctis:skill/death_mark_1",
+      "noctis:skill/death_mark_2"
     ]
   },
   "skill.phantom": {
     "subtitle": "subtitles.noctis.skill.phantom",
     "sounds": [
-      "noctis:skill/phantom"
+      "noctis:skill/phantom_1",
+      "noctis:skill/phantom_2"
     ]
   },
   "skill.hemorrhage_lance": {
     "subtitle": "subtitles.noctis.skill.hemorrhage_lance",
     "sounds": [
-      "noctis:skill/hemorrhage_lance"
+      "noctis:skill/hemorrhage_lance_1",
+      "noctis:skill/hemorrhage_lance_2"
     ]
   },
   "skill.crimson_nova": {
     "subtitle": "subtitles.noctis.skill.crimson_nova",
     "sounds": [
-      "noctis:skill/crimson_nova"
+      "noctis:skill/crimson_nova_1",
+      "noctis:skill/crimson_nova_2"
     ]
   },
   "skill.bat_form": {
     "subtitle": "subtitles.noctis.skill.bat_form",
     "sounds": [
-      "noctis:skill/bat_form"
+      "noctis:skill/bat_form_1",
+      "noctis:skill/bat_form_2"
     ]
   },
   "skill.mist_form": {
     "subtitle": "subtitles.noctis.skill.mist_form",
     "sounds": [
-      "noctis:skill/mist_form"
+      "noctis:skill/mist_form_1",
+      "noctis:skill/mist_form_2"
     ]
   },
   "skill.sanguine_shield": {
     "subtitle": "subtitles.noctis.skill.sanguine_shield",
     "sounds": [
-      "noctis:skill/sanguine_shield"
+      "noctis:skill/sanguine_shield_1",
+      "noctis:skill/sanguine_shield_2"
     ]
   },
   "skill.blood_puppet": {
     "subtitle": "subtitles.noctis.skill.blood_puppet",
     "sounds": [
-      "noctis:skill/blood_puppet"
+      "noctis:skill/blood_puppet_1",
+      "noctis:skill/blood_puppet_2"
     ]
   },
   "skill.exsanguinate": {
     "subtitle": "subtitles.noctis.skill.exsanguinate",
     "sounds": [
-      "noctis:skill/exsanguinate"
+      "noctis:skill/exsanguinate_1",
+      "noctis:skill/exsanguinate_2"
     ]
   },
   "skill.night_veil": {
     "subtitle": "subtitles.noctis.skill.night_veil",
     "sounds": [
-      "noctis:skill/night_veil"
+      "noctis:skill/night_veil_1",
+      "noctis:skill/night_veil_2"
     ]
   },
   "skill.blood_rain": {
     "subtitle": "subtitles.noctis.skill.blood_rain",
     "sounds": [
-      "noctis:skill/blood_rain"
+      "noctis:skill/blood_rain_1",
+      "noctis:skill/blood_rain_2"
     ]
   },
   "skill.gaze_of_command": {
     "subtitle": "subtitles.noctis.skill.gaze_of_command",
     "sounds": [
-      "noctis:skill/gaze_of_command"
+      "noctis:skill/gaze_of_command_1",
+      "noctis:skill/gaze_of_command_2"
     ]
   },
   "skill.thrall_call": {
     "subtitle": "subtitles.noctis.skill.thrall_call",
     "sounds": [
-      "noctis:skill/thrall_call"
+      "noctis:skill/thrall_call_1",
+      "noctis:skill/thrall_call_2"
     ]
   },
   "skill.ancient_form": {
     "subtitle": "subtitles.noctis.skill.ancient_form",
     "sounds": [
-      "noctis:skill/ancient_form"
+      "noctis:skill/ancient_form_1",
+      "noctis:skill/ancient_form_2"
     ]
   },
   "skill.maul": {
     "subtitle": "subtitles.noctis.skill.maul",
     "sounds": [
-      "noctis:skill/maul"
+      "noctis:skill/maul_1",
+      "noctis:skill/maul_2"
     ]
   },
   "skill.feral_leap": {
     "subtitle": "subtitles.noctis.skill.feral_leap",
     "sounds": [
-      "noctis:skill/feral_leap"
+      "noctis:skill/feral_leap_1",
+      "noctis:skill/feral_leap_2"
     ]
   },
   "skill.wolf_form": {
     "subtitle": "subtitles.noctis.skill.wolf_form",
     "sounds": [
-      "noctis:skill/wolf_form"
+      "noctis:skill/wolf_form_1",
+      "noctis:skill/wolf_form_2"
     ]
   },
   "skill.entangling_roots": {
     "subtitle": "subtitles.noctis.skill.entangling_roots",
     "sounds": [
-      "noctis:skill/entangling_roots"
+      "noctis:skill/entangling_roots_1",
+      "noctis:skill/entangling_roots_2"
     ]
   },
   "skill.alpha_howl": {
     "subtitle": "subtitles.noctis.skill.alpha_howl",
     "sounds": [
-      "noctis:skill/alpha_howl"
+      "noctis:skill/alpha_howl_1",
+      "noctis:skill/alpha_howl_2"
     ]
   },
   "skill.thorn_volley": {
     "subtitle": "subtitles.noctis.skill.thorn_volley",
     "sounds": [
-      "noctis:skill/thorn_volley"
+      "noctis:skill/thorn_volley_1",
+      "noctis:skill/thorn_volley_2"
     ]
   },
   "skill.moonwell": {
     "subtitle": "subtitles.noctis.skill.moonwell",
     "sounds": [
-      "noctis:skill/moonwell"
+      "noctis:skill/moonwell_1",
+      "noctis:skill/moonwell_2"
     ]
   },
   "skill.stormcaller": {
     "subtitle": "subtitles.noctis.skill.stormcaller",
     "sounds": [
-      "noctis:skill/stormcaller"
+      "noctis:skill/stormcaller_1",
+      "noctis:skill/stormcaller_2"
     ]
   },
   "skill.bark_ward": {
     "subtitle": "subtitles.noctis.skill.bark_ward",
     "sounds": [
-      "noctis:skill/bark_ward"
+      "noctis:skill/bark_ward_1",
+      "noctis:skill/bark_ward_2"
     ]
   },
   "skill.rend": {
     "subtitle": "subtitles.noctis.skill.rend",
     "sounds": [
-      "noctis:skill/rend"
+      "noctis:skill/rend_1",
+      "noctis:skill/rend_2"
     ]
   },
   "skill.spirit_pack": {
     "subtitle": "subtitles.noctis.skill.spirit_pack",
     "sounds": [
-      "noctis:skill/spirit_pack"
+      "noctis:skill/spirit_pack_1",
+      "noctis:skill/spirit_pack_2"
     ]
   },
   "skill.primal_form": {
     "subtitle": "subtitles.noctis.skill.primal_form",
     "sounds": [
-      "noctis:skill/primal_form"
+      "noctis:skill/primal_form_1",
+      "noctis:skill/primal_form_2"
     ]
   },
   "skill.bear_trap": {
     "subtitle": "subtitles.noctis.skill.bear_trap",
     "sounds": [
-      "noctis:skill/bear_trap"
+      "noctis:skill/bear_trap_1",
+      "noctis:skill/bear_trap_2"
     ]
   },
   "skill.silver_mine": {
     "subtitle": "subtitles.noctis.skill.silver_mine",
     "sounds": [
-      "noctis:skill/silver_mine"
+      "noctis:skill/silver_mine_1",
+      "noctis:skill/silver_mine_2"
     ]
   },
   "skill.hunters_mark": {
     "subtitle": "subtitles.noctis.skill.hunters_mark",
     "sounds": [
-      "noctis:skill/hunters_mark"
+      "noctis:skill/hunters_mark_1",
+      "noctis:skill/hunters_mark_2"
     ]
   },
   "skill.smoke_bomb": {
     "subtitle": "subtitles.noctis.skill.smoke_bomb",
     "sounds": [
-      "noctis:skill/smoke_bomb"
+      "noctis:skill/smoke_bomb_1",
+      "noctis:skill/smoke_bomb_2"
     ]
   },
   "skill.grapple": {
     "subtitle": "subtitles.noctis.skill.grapple",
     "sounds": [
-      "noctis:skill/grapple"
+      "noctis:skill/grapple_1",
+      "noctis:skill/grapple_2"
     ]
   },
   "skill.sentry": {
     "subtitle": "subtitles.noctis.skill.sentry",
     "sounds": [
-      "noctis:skill/sentry"
+      "noctis:skill/sentry_1",
+      "noctis:skill/sentry_2"
     ]
   },
   "skill.flash_powder": {
     "subtitle": "subtitles.noctis.skill.flash_powder",
     "sounds": [
-      "noctis:skill/flash_powder"
+      "noctis:skill/flash_powder_1",
+      "noctis:skill/flash_powder_2"
     ]
   },
   "skill.volley": {
     "subtitle": "subtitles.noctis.skill.volley",
     "sounds": [
-      "noctis:skill/volley"
+      "noctis:skill/volley_1",
+      "noctis:skill/volley_2"
     ]
   },
   "skill.holy_water": {
     "subtitle": "subtitles.noctis.skill.holy_water",
     "sounds": [
-      "noctis:skill/holy_water"
+      "noctis:skill/holy_water_1",
+      "noctis:skill/holy_water_2"
     ]
   },
   "skill.adrenaline": {
     "subtitle": "subtitles.noctis.skill.adrenaline",
     "sounds": [
-      "noctis:skill/adrenaline"
+      "noctis:skill/adrenaline_1",
+      "noctis:skill/adrenaline_2"
     ]
   },
   "skill.net_launcher": {
     "subtitle": "subtitles.noctis.skill.net_launcher",
     "sounds": [
-      "noctis:skill/net_launcher"
+      "noctis:skill/net_launcher_1",
+      "noctis:skill/net_launcher_2"
     ]
   },
   "skill.witchfire": {
     "subtitle": "subtitles.noctis.skill.witchfire",
     "sounds": [
-      "noctis:skill/witchfire"
+      "noctis:skill/witchfire_1",
+      "noctis:skill/witchfire_2"
     ]
   },
   "innate.1.0": {
     "subtitle": "subtitles.noctis.innate.1.0",
     "sounds": [
-      "noctis:innate/1/0"
+      "noctis:innate/1/0_1",
+      "noctis:innate/1/0_2"
     ]
   },
   "innate.1.1": {
     "subtitle": "subtitles.noctis.innate.1.1",
     "sounds": [
-      "noctis:innate/1/1"
+      "noctis:innate/1/1_1",
+      "noctis:innate/1/1_2"
     ]
   },
   "innate.1.2": {
     "subtitle": "subtitles.noctis.innate.1.2",
     "sounds": [
-      "noctis:innate/1/2"
+      "noctis:innate/1/2_1",
+      "noctis:innate/1/2_2"
     ]
   },
   "innate.1.3": {
     "subtitle": "subtitles.noctis.innate.1.3",
     "sounds": [
-      "noctis:innate/1/3"
+      "noctis:innate/1/3_1",
+      "noctis:innate/1/3_2"
     ]
   },
   "innate.1.4": {
     "subtitle": "subtitles.noctis.innate.1.4",
     "sounds": [
-      "noctis:innate/1/4"
+      "noctis:innate/1/4_1",
+      "noctis:innate/1/4_2"
     ]
   },
   "innate.2.0": {
     "subtitle": "subtitles.noctis.innate.2.0",
     "sounds": [
-      "noctis:innate/2/0"
+      "noctis:innate/2/0_1",
+      "noctis:innate/2/0_2"
     ]
   },
   "innate.2.1": {
     "subtitle": "subtitles.noctis.innate.2.1",
     "sounds": [
-      "noctis:innate/2/1"
+      "noctis:innate/2/1_1",
+      "noctis:innate/2/1_2"
     ]
   },
   "innate.2.2": {
     "subtitle": "subtitles.noctis.innate.2.2",
     "sounds": [
-      "noctis:innate/2/2"
+      "noctis:innate/2/2_1",
+      "noctis:innate/2/2_2"
     ]
   },
   "innate.2.3": {
     "subtitle": "subtitles.noctis.innate.2.3",
     "sounds": [
-      "noctis:innate/2/3"
+      "noctis:innate/2/3_1",
+      "noctis:innate/2/3_2"
     ]
   },
   "innate.2.4": {
     "subtitle": "subtitles.noctis.innate.2.4",
     "sounds": [
-      "noctis:innate/2/4"
+      "noctis:innate/2/4_1",
+      "noctis:innate/2/4_2"
     ]
   },
   "innate.3.0": {
     "subtitle": "subtitles.noctis.innate.3.0",
     "sounds": [
-      "noctis:innate/3/0"
+      "noctis:innate/3/0_1",
+      "noctis:innate/3/0_2"
     ]
   },
   "innate.3.1": {
     "subtitle": "subtitles.noctis.innate.3.1",
     "sounds": [
-      "noctis:innate/3/1"
+      "noctis:innate/3/1_1",
+      "noctis:innate/3/1_2"
     ]
   },
   "innate.3.2": {
     "subtitle": "subtitles.noctis.innate.3.2",
     "sounds": [
-      "noctis:innate/3/2"
+      "noctis:innate/3/2_1",
+      "noctis:innate/3/2_2"
     ]
   },
   "innate.3.3": {
     "subtitle": "subtitles.noctis.innate.3.3",
     "sounds": [
-      "noctis:innate/3/3"
+      "noctis:innate/3/3_1",
+      "noctis:innate/3/3_2"
     ]
   },
   "innate.3.4": {
     "subtitle": "subtitles.noctis.innate.3.4",
     "sounds": [
-      "noctis:innate/3/4"
+      "noctis:innate/3/4_1",
+      "noctis:innate/3/4_2"
     ]
   },
   "signature.0": {
     "subtitle": "subtitles.noctis.signature.0",
     "sounds": [
-      "noctis:signature/0"
+      "noctis:signature/0_1",
+      "noctis:signature/0_2"
     ]
   },
   "signature.1": {
     "subtitle": "subtitles.noctis.signature.1",
     "sounds": [
-      "noctis:signature/1"
+      "noctis:signature/1_1",
+      "noctis:signature/1_2"
     ]
   },
   "signature.2": {
     "subtitle": "subtitles.noctis.signature.2",
     "sounds": [
-      "noctis:signature/2"
+      "noctis:signature/2_1",
+      "noctis:signature/2_2"
     ]
   },
   "signature.3": {
     "subtitle": "subtitles.noctis.signature.3",
     "sounds": [
-      "noctis:signature/3"
+      "noctis:signature/3_1",
+      "noctis:signature/3_2"
     ]
   },
   "signature.4": {
     "subtitle": "subtitles.noctis.signature.4",
     "sounds": [
-      "noctis:signature/4"
+      "noctis:signature/4_1",
+      "noctis:signature/4_2"
     ]
   },
   "signature.5": {
     "subtitle": "subtitles.noctis.signature.5",
     "sounds": [
-      "noctis:signature/5"
+      "noctis:signature/5_1",
+      "noctis:signature/5_2"
     ]
   },
   "signature.6": {
     "subtitle": "subtitles.noctis.signature.6",
     "sounds": [
-      "noctis:signature/6"
+      "noctis:signature/6_1",
+      "noctis:signature/6_2"
     ]
   },
   "signature.7": {
     "subtitle": "subtitles.noctis.signature.7",
     "sounds": [
-      "noctis:signature/7"
+      "noctis:signature/7_1",
+      "noctis:signature/7_2"
     ]
   },
   "signature.8": {
     "subtitle": "subtitles.noctis.signature.8",
     "sounds": [
-      "noctis:signature/8"
+      "noctis:signature/8_1",
+      "noctis:signature/8_2"
     ]
   },
   "signature.9": {
     "subtitle": "subtitles.noctis.signature.9",
     "sounds": [
-      "noctis:signature/9"
+      "noctis:signature/9_1",
+      "noctis:signature/9_2"
     ]
   },
   "signature.10": {
     "subtitle": "subtitles.noctis.signature.10",
     "sounds": [
-      "noctis:signature/10"
+      "noctis:signature/10_1",
+      "noctis:signature/10_2"
     ]
   },
   "signature.11": {
     "subtitle": "subtitles.noctis.signature.11",
     "sounds": [
-      "noctis:signature/11"
+      "noctis:signature/11_1",
+      "noctis:signature/11_2"
     ]
   },
   "change.1": {
     "subtitle": "subtitles.noctis.change.1",
     "sounds": [
-      "noctis:change/1"
+      "noctis:change/1_1"
     ]
   },
   "change.2": {
     "subtitle": "subtitles.noctis.change.2",
     "sounds": [
-      "noctis:change/2"
+      "noctis:change/2_1"
     ]
   },
   "change.3": {
     "subtitle": "subtitles.noctis.change.3",
     "sounds": [
-      "noctis:change/3"
+      "noctis:change/3_1"
     ]
   },
   "vampire.feed": {
     "subtitle": "subtitles.noctis.vampire.feed",
     "sounds": [
-      "noctis:vampire/feed"
+      "noctis:vampire/feed_1",
+      "noctis:vampire/feed_2",
+      "noctis:vampire/feed_3"
     ]
   },
   "region.charnel_fields": {
@@ -4008,6 +4591,448 @@
     "subtitle": "subtitles.noctis.lord.9.warning",
     "sounds": [
       "noctis:lord/9.warning_1"
+    ]
+  },
+  "quest.accepted.t1": {
+    "subtitle": "subtitles.noctis.quest.accepted",
+    "sounds": [
+      "noctis:quest/accepted/t1_1"
+    ]
+  },
+  "quest.accepted.t2": {
+    "subtitle": "subtitles.noctis.quest.accepted",
+    "sounds": [
+      "noctis:quest/accepted/t2_1"
+    ]
+  },
+  "quest.accepted.t3": {
+    "subtitle": "subtitles.noctis.quest.accepted",
+    "sounds": [
+      "noctis:quest/accepted/t3_1"
+    ]
+  },
+  "quest.accepted.t4": {
+    "subtitle": "subtitles.noctis.quest.accepted",
+    "sounds": [
+      "noctis:quest/accepted/t4_1"
+    ]
+  },
+  "quest.accepted.t5": {
+    "subtitle": "subtitles.noctis.quest.accepted",
+    "sounds": [
+      "noctis:quest/accepted/t5_1"
+    ]
+  },
+  "quest.progress.t1": {
+    "subtitle": "subtitles.noctis.quest.progress",
+    "sounds": [
+      "noctis:quest/progress/t1_1"
+    ]
+  },
+  "quest.progress.t2": {
+    "subtitle": "subtitles.noctis.quest.progress",
+    "sounds": [
+      "noctis:quest/progress/t2_1"
+    ]
+  },
+  "quest.progress.t3": {
+    "subtitle": "subtitles.noctis.quest.progress",
+    "sounds": [
+      "noctis:quest/progress/t3_1"
+    ]
+  },
+  "quest.progress.t4": {
+    "subtitle": "subtitles.noctis.quest.progress",
+    "sounds": [
+      "noctis:quest/progress/t4_1"
+    ]
+  },
+  "quest.progress.t5": {
+    "subtitle": "subtitles.noctis.quest.progress",
+    "sounds": [
+      "noctis:quest/progress/t5_1"
+    ]
+  },
+  "quest.complete.t1": {
+    "subtitle": "subtitles.noctis.quest.complete",
+    "sounds": [
+      "noctis:quest/complete/t1_1"
+    ]
+  },
+  "quest.complete.t2": {
+    "subtitle": "subtitles.noctis.quest.complete",
+    "sounds": [
+      "noctis:quest/complete/t2_1"
+    ]
+  },
+  "quest.complete.t3": {
+    "subtitle": "subtitles.noctis.quest.complete",
+    "sounds": [
+      "noctis:quest/complete/t3_1"
+    ]
+  },
+  "quest.complete.t4": {
+    "subtitle": "subtitles.noctis.quest.complete",
+    "sounds": [
+      "noctis:quest/complete/t4_1"
+    ]
+  },
+  "quest.complete.t5": {
+    "subtitle": "subtitles.noctis.quest.complete",
+    "sounds": [
+      "noctis:quest/complete/t5_1"
+    ]
+  },
+  "quest.failed.t1": {
+    "subtitle": "subtitles.noctis.quest.failed",
+    "sounds": [
+      "noctis:quest/failed/t1_1"
+    ]
+  },
+  "quest.failed.t2": {
+    "subtitle": "subtitles.noctis.quest.failed",
+    "sounds": [
+      "noctis:quest/failed/t2_1"
+    ]
+  },
+  "quest.failed.t3": {
+    "subtitle": "subtitles.noctis.quest.failed",
+    "sounds": [
+      "noctis:quest/failed/t3_1"
+    ]
+  },
+  "quest.failed.t4": {
+    "subtitle": "subtitles.noctis.quest.failed",
+    "sounds": [
+      "noctis:quest/failed/t4_1"
+    ]
+  },
+  "quest.failed.t5": {
+    "subtitle": "subtitles.noctis.quest.failed",
+    "sounds": [
+      "noctis:quest/failed/t5_1"
+    ]
+  },
+  "dialogue.open": {
+    "subtitle": "subtitles.noctis.dialogue.open",
+    "sounds": [
+      "noctis:dialogue/open_1"
+    ]
+  },
+  "dialogue.close": {
+    "subtitle": "subtitles.noctis.dialogue.close",
+    "sounds": [
+      "noctis:dialogue/close_1"
+    ]
+  },
+  "dialogue.choice_hover": {
+    "sounds": [
+      "noctis:dialogue/choice_hover_1",
+      "noctis:dialogue/choice_hover_2",
+      "noctis:dialogue/choice_hover_3"
+    ]
+  },
+  "dialogue.choice_confirm": {
+    "sounds": [
+      "noctis:dialogue/choice_confirm_1",
+      "noctis:dialogue/choice_confirm_2"
+    ]
+  },
+  "dialogue.choice_defining": {
+    "subtitle": "subtitles.noctis.dialogue.choice_defining",
+    "sounds": [
+      "noctis:dialogue/choice_defining_1"
+    ]
+  },
+  "journal.page": {
+    "subtitle": "subtitles.noctis.journal.page",
+    "sounds": [
+      "noctis:journal/page_1",
+      "noctis:journal/page_2",
+      "noctis:journal/page_3"
+    ]
+  },
+  "journal.ink": {
+    "subtitle": "subtitles.noctis.journal.ink",
+    "sounds": [
+      "noctis:journal/ink_1",
+      "noctis:journal/ink_2",
+      "noctis:journal/ink_3"
+    ]
+  },
+  "nemesis.rank_up": {
+    "subtitle": "subtitles.noctis.nemesis.rank_up",
+    "sounds": [
+      "noctis:nemesis/rank_up_1"
+    ]
+  },
+  "nemesis.fall": {
+    "subtitle": "subtitles.noctis.nemesis.fall",
+    "sounds": [
+      "noctis:nemesis/fall_1"
+    ]
+  },
+  "nemesis.taunt.vampire": {
+    "subtitle": "subtitles.noctis.nemesis.taunt.vampire",
+    "sounds": [
+      "noctis:nemesis/taunt/vampire_1",
+      "noctis:nemesis/taunt/vampire_2",
+      "noctis:nemesis/taunt/vampire_3"
+    ]
+  },
+  "nemesis.taunt.wolf": {
+    "subtitle": "subtitles.noctis.nemesis.taunt.wolf",
+    "sounds": [
+      "noctis:nemesis/taunt/wolf_1",
+      "noctis:nemesis/taunt/wolf_2",
+      "noctis:nemesis/taunt/wolf_3"
+    ]
+  },
+  "nemesis.taunt.hunter": {
+    "subtitle": "subtitles.noctis.nemesis.taunt.hunter",
+    "sounds": [
+      "noctis:nemesis/taunt/hunter_1",
+      "noctis:nemesis/taunt/hunter_2",
+      "noctis:nemesis/taunt/hunter_3"
+    ]
+  },
+  "raid.horn.vampire.i1": {
+    "subtitle": "subtitles.noctis.raid.horn.vampire",
+    "sounds": [
+      "noctis:raid/horn/vampire/i1_1"
+    ]
+  },
+  "raid.horn.wolf.i1": {
+    "subtitle": "subtitles.noctis.raid.horn.wolf",
+    "sounds": [
+      "noctis:raid/horn/wolf/i1_1",
+      "noctis:raid/horn/wolf/i1_2"
+    ]
+  },
+  "raid.horn.hunter.i1": {
+    "subtitle": "subtitles.noctis.raid.horn.hunter",
+    "sounds": [
+      "noctis:raid/horn/hunter/i1_1"
+    ]
+  },
+  "raid.horn.vampire.i2": {
+    "subtitle": "subtitles.noctis.raid.horn.vampire",
+    "sounds": [
+      "noctis:raid/horn/vampire/i2_1"
+    ]
+  },
+  "raid.horn.wolf.i2": {
+    "subtitle": "subtitles.noctis.raid.horn.wolf",
+    "sounds": [
+      "noctis:raid/horn/wolf/i2_1",
+      "noctis:raid/horn/wolf/i2_2"
+    ]
+  },
+  "raid.horn.hunter.i2": {
+    "subtitle": "subtitles.noctis.raid.horn.hunter",
+    "sounds": [
+      "noctis:raid/horn/hunter/i2_1"
+    ]
+  },
+  "raid.horn.vampire.i3": {
+    "subtitle": "subtitles.noctis.raid.horn.vampire",
+    "sounds": [
+      "noctis:raid/horn/vampire/i3_1"
+    ]
+  },
+  "raid.horn.wolf.i3": {
+    "subtitle": "subtitles.noctis.raid.horn.wolf",
+    "sounds": [
+      "noctis:raid/horn/wolf/i3_1",
+      "noctis:raid/horn/wolf/i3_2"
+    ]
+  },
+  "raid.horn.hunter.i3": {
+    "subtitle": "subtitles.noctis.raid.horn.hunter",
+    "sounds": [
+      "noctis:raid/horn/hunter/i3_1"
+    ]
+  },
+  "status.heartbeat.low": {
+    "sounds": [
+      "noctis:status/heartbeat/low_1"
+    ]
+  },
+  "status.heartbeat.critical": {
+    "sounds": [
+      "noctis:status/heartbeat/critical_1"
+    ]
+  },
+  "blood.underwater": {
+    "sounds": [
+      "noctis:blood/underwater_1"
+    ]
+  },
+  "blood.submerge": {
+    "subtitle": "subtitles.noctis.blood.submerge",
+    "sounds": [
+      "noctis:blood/submerge_1",
+      "noctis:blood/submerge_2"
+    ]
+  },
+  "footstep.flesh": {
+    "subtitle": "subtitles.noctis.footstep.flesh",
+    "sounds": [
+      "noctis:footstep/flesh_1",
+      "noctis:footstep/flesh_2",
+      "noctis:footstep/flesh_3",
+      "noctis:footstep/flesh_4",
+      "noctis:footstep/flesh_5"
+    ]
+  },
+  "footstep.bone": {
+    "subtitle": "subtitles.noctis.footstep.bone",
+    "sounds": [
+      "noctis:footstep/bone_1",
+      "noctis:footstep/bone_2",
+      "noctis:footstep/bone_3",
+      "noctis:footstep/bone_4",
+      "noctis:footstep/bone_5"
+    ]
+  },
+  "footstep.ash": {
+    "subtitle": "subtitles.noctis.footstep.ash",
+    "sounds": [
+      "noctis:footstep/ash_1",
+      "noctis:footstep/ash_2",
+      "noctis:footstep/ash_3",
+      "noctis:footstep/ash_4",
+      "noctis:footstep/ash_5"
+    ]
+  },
+  "footstep.glass": {
+    "subtitle": "subtitles.noctis.footstep.glass",
+    "sounds": [
+      "noctis:footstep/glass_1",
+      "noctis:footstep/glass_2",
+      "noctis:footstep/glass_3",
+      "noctis:footstep/glass_4",
+      "noctis:footstep/glass_5"
+    ]
+  },
+  "gehena.choir": {
+    "subtitle": "subtitles.noctis.gehena.choir",
+    "sounds": [
+      "noctis:gehena/choir_1",
+      "noctis:gehena/choir_2",
+      "noctis:gehena/choir_3"
+    ]
+  },
+  "gehena.creak": {
+    "subtitle": "subtitles.noctis.gehena.creak",
+    "sounds": [
+      "noctis:gehena/creak_1",
+      "noctis:gehena/creak_2",
+      "noctis:gehena/creak_3"
+    ]
+  },
+  "gehena.whisper": {
+    "subtitle": "subtitles.noctis.gehena.whisper",
+    "sounds": [
+      "noctis:gehena/whisper_1",
+      "noctis:gehena/whisper_2",
+      "noctis:gehena/whisper_3"
+    ]
+  },
+  "gehena.drip": {
+    "subtitle": "subtitles.noctis.gehena.drip",
+    "sounds": [
+      "noctis:gehena/drip_1",
+      "noctis:gehena/drip_2",
+      "noctis:gehena/drip_3"
+    ]
+  },
+  "gehena.ash": {
+    "subtitle": "subtitles.noctis.gehena.ash",
+    "sounds": [
+      "noctis:gehena/ash_1",
+      "noctis:gehena/ash_2",
+      "noctis:gehena/ash_3"
+    ]
+  },
+  "gehena.glass": {
+    "subtitle": "subtitles.noctis.gehena.glass",
+    "sounds": [
+      "noctis:gehena/glass_1",
+      "noctis:gehena/glass_2",
+      "noctis:gehena/glass_3"
+    ]
+  },
+  "gehena.ice": {
+    "subtitle": "subtitles.noctis.gehena.ice",
+    "sounds": [
+      "noctis:gehena/ice_1",
+      "noctis:gehena/ice_2",
+      "noctis:gehena/ice_3"
+    ]
+  },
+  "gehena.bones": {
+    "subtitle": "subtitles.noctis.gehena.bones",
+    "sounds": [
+      "noctis:gehena/bones_1",
+      "noctis:gehena/bones_2",
+      "noctis:gehena/bones_3"
+    ]
+  },
+  "ambient.overworld_night": {
+    "sounds": [
+      {
+        "name": "noctis:ambient/overworld_night_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.limiar": {
+    "sounds": [
+      {
+        "name": "noctis:music/limiar_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.hall": {
+    "sounds": [
+      {
+        "name": "noctis:music/hall_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.combat": {
+    "sounds": [
+      {
+        "name": "noctis:music/combat_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss": {
+    "sounds": [
+      {
+        "name": "noctis:music/boss_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.menu": {
+    "sounds": [
+      {
+        "name": "noctis:music/menu_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.hunters": {
+    "sounds": [
+      {
+        "name": "noctis:music/hunters_1",
+        "stream": true
+      }
     ]
   }
 }

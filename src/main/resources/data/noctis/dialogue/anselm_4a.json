@@ -1,0 +1,75 @@
+{
+ "id": "anselm_4a",
+ "nodes": {
+  "fund": {
+   "line": "noctis.dlg.anselm_4a.fund",
+   "options": [
+    {
+     "do": [
+      "take:noctis:silver_ingot*2",
+      "esteem:+6",
+      "conscience:-1"
+     ],
+     "go": "paid",
+     "if": [
+      "item:noctis:silver_ingot*2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_4a.fund.o1",
+     "weight": "major",
+     "why": "noctis.dlg.anselm_4a.fund.o1.why"
+    },
+    {
+     "go": "sign",
+     "text": "noctis.dlg.anselm_4a.fund.o2"
+    }
+   ]
+  },
+  "next": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4a.next"
+  },
+  "paid": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4a.paid"
+  },
+  "sign": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4a.sign"
+  },
+  "start": {
+   "line": "noctis.dlg.anselm_4a.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "next",
+     "if": [
+      "flag:anselm_second_cellar"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_4a.start.o1",
+     "why": "noctis.dlg.anselm_4a.start.o1.why"
+    },
+    {
+     "go": "fund",
+     "text": "noctis.dlg.anselm_4a.start.o2"
+    },
+    {
+     "go": "sign",
+     "text": "noctis.dlg.anselm_4a.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "anselm",
+ "tags": [
+  "char:anselm",
+  "faction:dawn",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_anselm_3",
+  "needs:flag:anselm_helped"
+ ]
+}

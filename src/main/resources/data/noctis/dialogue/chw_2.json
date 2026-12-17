@@ -1,0 +1,116 @@
+{
+ "id": "chw_2",
+ "nodes": {
+  "face": {
+   "line": "noctis.dlg.chw_2.face",
+   "options": [
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "face_end",
+     "text": "noctis.dlg.chw_2.face.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "face_end": {
+   "end": true,
+   "line": "noctis.dlg.chw_2.face_end"
+  },
+  "litter": {
+   "line": "noctis.dlg.chw_2.litter",
+   "options": [
+    {
+     "do": [
+      "esteem:+4",
+      "conscience:-1"
+     ],
+     "go": "sheep",
+     "text": "noctis.dlg.chw_2.litter.o1"
+    },
+    {
+     "go": "sheep",
+     "text": "noctis.dlg.chw_2.litter.o2"
+    }
+   ]
+  },
+  "mine": {
+   "line": "noctis.dlg.chw_2.mine",
+   "options": [
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "mine_end",
+     "text": "noctis.dlg.chw_2.mine.o1"
+    }
+   ],
+   "speaker": "fenrik"
+  },
+  "mine_end": {
+   "end": true,
+   "line": "noctis.dlg.chw_2.mine_end"
+  },
+  "pay": {
+   "end": true,
+   "line": "noctis.dlg.chw_2.pay"
+  },
+  "sheep": {
+   "line": "noctis.dlg.chw_2.sheep",
+   "options": [
+    {
+     "do": [
+      "flag:chw_blamed_self",
+      "conscience:-1"
+     ],
+     "go": "mine",
+     "text": "noctis.dlg.chw_2.sheep.o1"
+    },
+    {
+     "do": [
+      "flag:chw_fenrik_faced"
+     ],
+     "go": "face",
+     "text": "noctis.dlg.chw_2.sheep.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*12",
+      "flag:chw_farmer_paid"
+     ],
+     "go": "pay",
+     "if": [
+      "item:minecraft:emerald*12"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_2.sheep.o3",
+     "why": "noctis.dlg.chw_2.sheep.o3.why"
+    }
+   ],
+   "speaker": "fenrik"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_2.start",
+   "options": [
+    {
+     "go": "sheep",
+     "text": "noctis.dlg.chw_2.start.o1"
+    },
+    {
+     "go": "litter",
+     "text": "noctis.dlg.chw_2.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "sigrun",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:sigrun",
+  "arc:2",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_1"
+ ]
+}

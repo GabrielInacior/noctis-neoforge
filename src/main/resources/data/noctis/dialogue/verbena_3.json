@@ -1,0 +1,129 @@
+{
+ "id": "verbena_3",
+ "nodes": {
+  "favour": {
+   "line": "noctis.dlg.verbena_3.favour",
+   "options": [
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "seen",
+     "text": "noctis.dlg.verbena_3.favour.o1"
+    }
+   ]
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.verbena_3.lie"
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.verbena_3.mercy"
+  },
+  "seen": {
+   "line": "noctis.dlg.verbena_3.seen",
+   "options": [
+    {
+     "go": "time",
+     "text": "noctis.dlg.verbena_3.seen.o1"
+    },
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "time",
+     "text": "noctis.dlg.verbena_3.seen.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.verbena_3.start",
+   "options": [
+    {
+     "go": "seen",
+     "text": "noctis.dlg.verbena_3.start.o1"
+    },
+    {
+     "go": "favour",
+     "text": "noctis.dlg.verbena_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:verbena_wine_told"
+     ],
+     "go": "wine",
+     "if": [
+      "flag:fenwick_wine_docile"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_3.start.o3",
+     "why": "noctis.dlg.verbena_3.start.o3.why"
+    }
+   ]
+  },
+  "time": {
+   "line": "noctis.dlg.verbena_3.time",
+   "options": [
+    {
+     "confirm": "noctis.dlg.verbena_3.time.o1.confirm",
+     "do": [
+      "flag:verbena_mercy",
+      "conscience:-1",
+      "esteem:-4",
+      "ripple:5d:set_verbena_heir"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.verbena_3.time.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:verbena_lie",
+      "quest.start:masquerade",
+      "esteem:+5"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.verbena_3.time.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:verbena_unveiled",
+      "conscience:+1",
+      "rumour:thorns_rot"
+     ],
+     "go": "walk",
+     "text": "noctis.dlg.verbena_3.time.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "walk": {
+   "end": true,
+   "line": "noctis.dlg.verbena_3.walk"
+  },
+  "wine": {
+   "line": "noctis.dlg.verbena_3.wine",
+   "options": [
+    {
+     "do": [
+      "rumour:court_wine_numb"
+     ],
+     "go": "seen",
+     "text": "noctis.dlg.verbena_3.wine.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "verbena",
+ "tags": [
+  "char:verbena",
+  "faction:thorns",
+  "arc:3",
+  "kind:arc",
+  "needs:level>=55",
+  "needs:flag:seen_verbena_2"
+ ]
+}

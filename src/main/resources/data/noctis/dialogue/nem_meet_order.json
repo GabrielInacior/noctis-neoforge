@@ -1,0 +1,122 @@
+{
+ "id": "nem_meet_order",
+ "nodes": {
+  "defied": {
+   "end": true,
+   "line": "noctis.dlg.nem_meet_order.defied"
+  },
+  "named": {
+   "line": "noctis.dlg.nem_meet_order.named",
+   "options": [
+    {
+     "do": [
+      "esteem:+2",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_meet_order.named.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "grudge:+1",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_meet_order.named.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "page": {
+   "line": "noctis.dlg.nem_meet_order.page",
+   "options": [
+    {
+     "do": [
+      "rumour:nemesis_secrets",
+      "grudge:-1",
+      "conscience:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_meet_order.page.o1"
+    },
+    {
+     "do": [
+      "rumour:nemesis_secrets",
+      "grudge:+3"
+     ],
+     "go": "defied",
+     "text": "noctis.dlg.nem_meet_order.page.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "saint": {
+   "line": "noctis.dlg.nem_meet_order.saint",
+   "options": [
+    {
+     "do": [
+      "esteem:+3",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_meet_order.saint.o1"
+    },
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "defied",
+     "text": "noctis.dlg.nem_meet_order.saint.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_meet_order.start",
+   "options": [
+    {
+     "do": [
+      "flag:nem_order_named"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.nem_meet_order.start.o1"
+    },
+    {
+     "do": [
+      "flag:nem_order_defied",
+      "grudge:+1"
+     ],
+     "go": "defied",
+     "text": "noctis.dlg.nem_meet_order.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "saint",
+     "if": [
+      "trait:devout"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_meet_order.start.o3",
+     "why": "noctis.dlg.nem_meet_order.start.o3.why"
+    },
+    {
+     "go": "page",
+     "if": [
+      "knowledge:nemesis>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_meet_order.start.o4",
+     "why": "noctis.dlg.nem_meet_order.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:order",
+  "needs:nemesis:exists",
+  "trigger:nemesis_meet"
+ ]
+}

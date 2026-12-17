@@ -1,0 +1,174 @@
+{
+ "id": "chv_4",
+ "nodes": {
+  "cut": {
+   "line": "noctis.dlg.chv_4.cut",
+   "options": [
+    {
+     "do": [
+      "flag:chv_edmund_cut",
+      "conscience:+2",
+      "ripple:5d:set_chv_edmund_letter"
+     ],
+     "go": "cut_done",
+     "text": "noctis.dlg.chv_4.cut.o1",
+     "weight": "major"
+    },
+    {
+     "go": "truth",
+     "text": "noctis.dlg.chv_4.cut.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "cut_done": {
+   "end": true,
+   "line": "noctis.dlg.chv_4.cut_done"
+  },
+  "freed": {
+   "line": "noctis.dlg.chv_4.freed",
+   "options": [
+    {
+     "do": [
+      "flag:chv_edmund_freed",
+      "conscience:-1",
+      "ripple:5d:set_chv_edmund_letter"
+     ],
+     "go": "freed_go",
+     "text": "noctis.dlg.chv_4.freed.o1",
+     "weight": "major"
+    },
+    {
+     "go": "truth",
+     "text": "noctis.dlg.chv_4.freed.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "freed_go": {
+   "end": true,
+   "line": "noctis.dlg.chv_4.freed_go"
+  },
+  "hidden": {
+   "end": true,
+   "line": "noctis.dlg.chv_4.hidden"
+  },
+  "sick": {
+   "line": "noctis.dlg.chv_4.sick",
+   "options": [
+    {
+     "go": "turn",
+     "text": "noctis.dlg.chv_4.sick.o1"
+    },
+    {
+     "go": "freed",
+     "text": "noctis.dlg.chv_4.sick.o2"
+    },
+    {
+     "do": [
+      "flag:chv_edmund_hidden",
+      "conscience:-1"
+     ],
+     "go": "hidden",
+     "text": "noctis.dlg.chv_4.sick.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chv_4.start",
+   "options": [
+    {
+     "go": "cut",
+     "text": "noctis.dlg.chv_4.start.o1"
+    },
+    {
+     "go": "truth",
+     "text": "noctis.dlg.chv_4.start.o2"
+    },
+    {
+     "go": "freed",
+     "text": "noctis.dlg.chv_4.start.o3"
+    },
+    {
+     "go": "sick",
+     "text": "noctis.dlg.chv_4.start.o4"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.chv_4.truth",
+   "options": [
+    {
+     "do": [
+      "flag:chv_edmund_hidden",
+      "conscience:-1"
+     ],
+     "go": "hidden",
+     "text": "noctis.dlg.chv_4.truth.o1",
+     "weight": "major"
+    },
+    {
+     "go": "freed",
+     "text": "noctis.dlg.chv_4.truth.o2"
+    },
+    {
+     "do": [
+      "flag:chv_edmund_hidden"
+     ],
+     "go": "veil",
+     "if": [
+      "art:night_veil"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_4.truth.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chv_4.truth.o3.why"
+    }
+   ]
+  },
+  "turn": {
+   "line": "noctis.dlg.chv_4.turn",
+   "options": [
+    {
+     "do": [
+      "flag:chv_edmund_turned",
+      "conscience:+1",
+      "esteem:vesper:-5"
+     ],
+     "go": "turned",
+     "text": "noctis.dlg.chv_4.turn.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_edmund_hidden"
+     ],
+     "go": "hidden",
+     "text": "noctis.dlg.chv_4.turn.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "turned": {
+   "end": true,
+   "line": "noctis.dlg.chv_4.turned",
+   "speaker": "narrator"
+  },
+  "veil": {
+   "end": true,
+   "line": "noctis.dlg.chv_4.veil",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "edmund",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:edmund",
+  "arc:4",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_3"
+ ]
+}

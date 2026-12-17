@@ -1,0 +1,92 @@
+{
+ "id": "ottoline_4c",
+ "nodes": {
+  "family": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4c.family"
+  },
+  "lisle": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4c.lisle"
+  },
+  "me": {
+   "line": "noctis.dlg.ottoline_4c.me",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence",
+      "flag:ottoline_collector_refused"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ottoline_4c.me.o1",
+     "weight": "major"
+    },
+    {
+     "go": "paid",
+     "if": [
+      "item:noctis:cinder_opal*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_4c.me.o2",
+     "why": "noctis.dlg.ottoline_4c.me.o2.why"
+    }
+   ]
+  },
+  "paid": {
+   "line": "noctis.dlg.ottoline_4c.paid",
+   "options": [
+    {
+     "do": [
+      "take:noctis:cinder_opal*3",
+      "esteem:vesper:+8"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ottoline_4c.paid.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.ottoline_4c.start",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+4",
+      "conscience:-1"
+     ],
+     "go": "me",
+     "text": "noctis.dlg.ottoline_4c.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2",
+      "esteem:vesper:+1"
+     ],
+     "go": "lisle",
+     "text": "noctis.dlg.ottoline_4c.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "family",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_4c.start.o3",
+     "why": "noctis.dlg.ottoline_4c.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "char:ottoline",
+  "faction:vesper",
+  "arc:4c",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_ottoline_3",
+  "needs:flag:ottoline_ledger_burned",
+  "needs:flag:ottoline_collector_due"
+ ]
+}

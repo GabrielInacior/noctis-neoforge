@@ -1,0 +1,55 @@
+{
+ "id": "witness_market_2b",
+ "nodes": {
+  "barrel": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_2b.barrel"
+  },
+  "cold": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_2b.cold"
+  },
+  "never": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_2b.never"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_market_2b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "cold",
+     "text": "noctis.dlg.witness_market_2b.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*5",
+      "conscience:-1"
+     ],
+     "go": "barrel",
+     "if": [
+      "item:minecraft:emerald*5"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_market_2b.start.o2",
+     "why": "noctis.dlg.witness_market_2b.start.o2.why"
+    },
+    {
+     "go": "never",
+     "text": "noctis.dlg.witness_market_2b.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_market",
+ "tags": [
+  "char:witness_market",
+  "faction:dawn",
+  "arc:2b",
+  "kind:masq",
+  "needs:flag:seen_witness_market_1",
+  "needs:flag:witness_market_silenced"
+ ]
+}

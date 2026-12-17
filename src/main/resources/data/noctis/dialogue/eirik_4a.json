@@ -1,0 +1,64 @@
+{
+ "id": "eirik_4a",
+ "nodes": {
+  "bury": {
+   "end": true,
+   "line": "noctis.dlg.eirik_4a.bury"
+  },
+  "recipe": {
+   "end": true,
+   "line": "noctis.dlg.eirik_4a.recipe"
+  },
+  "silent": {
+   "end": true,
+   "line": "noctis.dlg.eirik_4a.silent",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.eirik_4a.start",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+8",
+      "conscience:-1",
+      "give:noctis:rosewater_vial*3"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.eirik_4a.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:funeral",
+      "esteem:bjorn:+5"
+     ],
+     "go": "bury",
+     "text": "noctis.dlg.eirik_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "teach:honeyed_mead"
+     ],
+     "go": "recipe",
+     "if": [
+      "esteem>=25",
+      "!flag:ragnvald_exposed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.eirik_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.eirik_4a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "eirik",
+ "tags": [
+  "char:eirik",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_eirik_3",
+  "needs:flag:eirik_last_cup"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "nem_meet_house",
+ "nodes": {
+  "done": {
+   "end": true,
+   "line": "noctis.dlg.nem_meet_house.done"
+  },
+  "insult": {
+   "end": true,
+   "line": "noctis.dlg.nem_meet_house.insult"
+  },
+  "known": {
+   "line": "noctis.dlg.nem_meet_house.known",
+   "options": [
+    {
+     "do": [
+      "rumour:nemesis_secrets",
+      "conscience:+1"
+     ],
+     "go": "done",
+     "text": "noctis.dlg.nem_meet_house.known.o1"
+    },
+    {
+     "do": [
+      "esteem:+1"
+     ],
+     "go": "done",
+     "text": "noctis.dlg.nem_meet_house.known.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "proud": {
+   "line": "noctis.dlg.nem_meet_house.proud",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_insulted",
+      "grudge:+2"
+     ],
+     "go": "insult",
+     "text": "noctis.dlg.nem_meet_house.proud.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nem_meet_house.start",
+   "options": [
+    {
+     "go": "terms",
+     "text": "noctis.dlg.nem_meet_house.start.o1"
+    },
+    {
+     "do": [
+      "flag:nem_house_insulted",
+      "grudge:+1"
+     ],
+     "go": "insult",
+     "text": "noctis.dlg.nem_meet_house.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "known",
+     "if": [
+      "knowledge:nemesis>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_meet_house.start.o3",
+     "why": "noctis.dlg.nem_meet_house.start.o3.why"
+    },
+    {
+     "go": "proud",
+     "if": [
+      "trait:proud"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_meet_house.start.o4",
+     "why": "noctis.dlg.nem_meet_house.start.o4.why"
+    }
+   ]
+  },
+  "terms": {
+   "line": "noctis.dlg.nem_meet_house.terms",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_courted",
+      "esteem:+2"
+     ],
+     "go": "done",
+     "text": "noctis.dlg.nem_meet_house.terms.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_insulted",
+      "grudge:+2"
+     ],
+     "go": "insult",
+     "text": "noctis.dlg.nem_meet_house.terms.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:house",
+  "needs:nemesis:exists",
+  "trigger:nemesis_meet"
+ ]
+}

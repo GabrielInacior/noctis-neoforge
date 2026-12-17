@@ -1,0 +1,74 @@
+{
+ "id": "lysenne_pre",
+ "nodes": {
+  "confess": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_pre.confess"
+  },
+  "maren": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_pre.maren"
+  },
+  "plague": {
+   "line": "noctis.dlg.lysenne_pre.plague",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "proud",
+     "text": "noctis.dlg.lysenne_pre.plague.o1"
+    },
+    {
+     "do": [
+      "flag:lysenne_confessed"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.lysenne_pre.plague.o2"
+    }
+   ]
+  },
+  "proud": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_pre.proud"
+  },
+  "start": {
+   "line": "noctis.dlg.lysenne_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:lysenne_confessed"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.lysenne_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "maren",
+     "if": [
+      "flag:maren_pledged"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lysenne_pre.start.o2",
+     "why": "noctis.dlg.lysenne_pre.start.o2.why"
+    },
+    {
+     "go": "proud",
+     "text": "noctis.dlg.lysenne_pre.start.o3"
+    },
+    {
+     "go": "plague",
+     "text": "noctis.dlg.lysenne_pre.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "lysenne",
+ "tags": [
+  "faction:vesper",
+  "boss:lysenne",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

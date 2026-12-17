@@ -1,0 +1,106 @@
+{
+ "id": "aud_1",
+ "nodes": {
+  "breath": {
+   "end": true,
+   "line": "noctis.dlg.aud_1.breath"
+  },
+  "grows": {
+   "line": "noctis.dlg.aud_1.grows",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "owe",
+     "text": "noctis.dlg.aud_1.grows.o1"
+    },
+    {
+     "go": "still",
+     "text": "noctis.dlg.aud_1.grows.o2"
+    }
+   ]
+  },
+  "heart": {
+   "end": true,
+   "line": "noctis.dlg.aud_1.heart"
+  },
+  "owe": {
+   "end": true,
+   "line": "noctis.dlg.aud_1.owe"
+  },
+  "start": {
+   "line": "noctis.dlg.aud_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:aud_met"
+     ],
+     "go": "wound",
+     "text": "noctis.dlg.aud_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:aud_met"
+     ],
+     "go": "grows",
+     "text": "noctis.dlg.aud_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:aud_met"
+     ],
+     "go": "breath",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_1.start.o3",
+     "why": "noctis.dlg.aud_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:aud_met"
+     ],
+     "go": "heart",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_1.start.o4",
+     "why": "noctis.dlg.aud_1.start.o4.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "still": {
+   "end": true,
+   "line": "noctis.dlg.aud_1.still",
+   "speaker": "narrator"
+  },
+  "wound": {
+   "line": "noctis.dlg.aud_1.wound",
+   "options": [
+    {
+     "do": [
+      "give:minecraft:honeycomb*2"
+     ],
+     "go": "owe",
+     "text": "noctis.dlg.aud_1.wound.o1"
+    },
+    {
+     "go": "still",
+     "text": "noctis.dlg.aud_1.wound.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "aud",
+ "tags": [
+  "char:aud",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:1",
+  "trigger:talk"
+ ]
+}

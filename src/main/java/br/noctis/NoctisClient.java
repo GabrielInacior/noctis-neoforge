@@ -18,7 +18,7 @@ import org.lwjgl.glfw.GLFW;
 public class NoctisClient {
   static final Map<Entity, Mark> marks = new WeakHashMap<>();
 
-  record Mark(int path, int start, int expire, int stage, boolean active, int line) {}
+  record Mark(int path, int start, int expire, int stage, boolean active, int line, boolean solid) {}
 
   record Cast(Entity e, int path, int slot, int start) {}
 
@@ -60,6 +60,10 @@ public class NoctisClient {
   public NoctisClient(IEventBus bus) {
     bus.addListener(this::keys);
     bus.addListener(this::hud);
+    bus.addListener(DialogueClient::hud);
+    bus.addListener(NemesisClient::hud);
+    bus.addListener(NemesisClient::modifiers);
+    NemesisClient.init();
     bus.addListener(Appearance::layers);
     bus.addListener(Appearance::modifiers);
     NeoForge.EVENT_BUS.addListener(Appearance::npc);
@@ -97,6 +101,7 @@ public class NoctisClient {
     NeoForge.EVENT_BUS.addListener(PactShortcuts::attach);
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
+    SoundLoops.init();
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(this::tick);
     NeoForge.EVENT_BUS.addListener(Vitals::food);
@@ -139,6 +144,8 @@ public class NoctisClient {
     e.register(WEB);
     e.register(LIBRARY);
     e.register(GUIDE);
+    e.register(DialogueClient.JOURNAL);
+    e.register(NemesisClient.CLANS);
     e.register(CYCLE);
     e.register(PAGE_PREV);
     e.register(PAGE_NEXT);
@@ -153,8 +160,9 @@ public class NoctisClient {
     e.register(Web.Sync.TYPE, (msg, ctx) -> WebScreen.web = msg);
     e.register(Arts.Sync.TYPE, (msg, ctx) -> ArtScreen.sync = msg);
     e.register(Forms.State.TYPE, (msg, ctx) -> QuickCast.form = msg);
-    e.register(Hall.Open.TYPE, (msg, ctx) -> Minecraft.getInstance().setScreen(new HallScreen(msg.line())));
     e.register(Guide.Sync.TYPE, (msg, ctx) -> Guide.progress = msg);
+    DialogueClient.register(e);
+    NemesisClient.register(e);
   }
 
   static void receive(Ledger msg) {
@@ -213,7 +221,8 @@ public class NoctisClient {
             p.tickCount + 35,
             msg.xp(),
             msg.energy() != 0,
-            msg.seal() - 1));
+            msg.seal() - 1,
+            msg.delay() == 1));
   }
 
   static Mark mark(int id) {
@@ -242,6 +251,7 @@ public class NoctisClient {
       ArtScreen.sync=null;
       WebScreen.web=null;
       Guide.progress=null;
+      DialogueClient.reset();
       return;
     }
     QuickCast.settle();
@@ -260,6 +270,7 @@ public class NoctisClient {
       else if (WEB.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new WebScreen());}
       else if (LIBRARY.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ArtScreen(current.path()));}
       else if (GUIDE.consumeClick()) GuideScreen.open(null);
+      else if (DialogueClient.JOURNAL.consumeClick()) DialogueClient.open();
     }
     if (!mc.isPaused()) casts.removeIf(this::animate);
     if (mc.player.tickCount % 10 == 0) grade(mc);

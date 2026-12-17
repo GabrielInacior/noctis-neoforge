@@ -1,0 +1,121 @@
+{
+ "id": "witness_child_1",
+ "nodes": {
+  "dream": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_1.dream"
+  },
+  "emptied": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_1.emptied",
+   "speaker": "narrator"
+  },
+  "freed": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_1.freed"
+  },
+  "right": {
+   "line": "noctis.dlg.witness_child_1.right",
+   "options": [
+    {
+     "do": [
+      "flag:masq_witness_freed",
+      "flag:witness_child_freed",
+      "conscience:-1",
+      "ripple:3d:witness_talks"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.witness_child_1.right.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_child_silenced",
+      "give:minecraft:paper*1"
+     ],
+     "go": "dream",
+     "text": "noctis.dlg.witness_child_1.right.o2"
+    }
+   ]
+  },
+  "sleep": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_1.sleep",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_child_1.start",
+   "options": [
+    {
+     "go": "right",
+     "text": "noctis.dlg.witness_child_1.start.o1"
+    },
+    {
+     "go": "who",
+     "text": "noctis.dlg.witness_child_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_child_silenced"
+     ],
+     "go": "sleep",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_child_1.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.witness_child_1.start.o3.why"
+    },
+    {
+     "confirm": "noctis.dlg.witness_child_1.start.o4.confirm",
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_child_silenced",
+      "flag:witness_child_emptied",
+      "conscience:+3"
+     ],
+     "go": "emptied",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_child_1.start.o4",
+     "weight": "defining",
+     "why": "noctis.dlg.witness_child_1.start.o4.why"
+    }
+   ]
+  },
+  "who": {
+   "line": "noctis.dlg.witness_child_1.who",
+   "options": [
+    {
+     "do": [
+      "flag:masq_witness_freed",
+      "flag:witness_child_freed",
+      "conscience:-1"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.witness_child_1.who.o1"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_child_silenced"
+     ],
+     "go": "dream",
+     "text": "noctis.dlg.witness_child_1.who.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_child",
+ "tags": [
+  "char:witness_child",
+  "faction:dawn",
+  "arc:1",
+  "kind:masq"
+ ]
+}

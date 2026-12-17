@@ -1,0 +1,89 @@
+{
+ "id": "bjarnulf_pre",
+ "nodes": {
+  "around": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_pre.around"
+  },
+  "axe": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_pre.axe"
+  },
+  "down": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_pre.down",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.bjarnulf_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:bjarnulf_asked_axe",
+      "conscience:-1",
+      "esteem:bjorn:+4"
+     ],
+     "go": "axe",
+     "text": "noctis.dlg.bjarnulf_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "word",
+     "if": [
+      "flag:bjarnulf_spared_speech"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_pre.start.o2",
+     "why": "noctis.dlg.bjarnulf_pre.start.o2.why"
+    },
+    {
+     "go": "wall",
+     "if": [
+      "art:shield_wall"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_pre.start.o3",
+     "why": "noctis.dlg.bjarnulf_pre.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_mocked",
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "down",
+     "text": "noctis.dlg.bjarnulf_pre.start.o4"
+    }
+   ]
+  },
+  "wall": {
+   "line": "noctis.dlg.bjarnulf_pre.wall",
+   "options": [
+    {
+     "go": "around",
+     "text": "noctis.dlg.bjarnulf_pre.wall.o1"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_asked_axe",
+      "conscience:-1"
+     ],
+     "go": "axe",
+     "text": "noctis.dlg.bjarnulf_pre.wall.o2"
+    }
+   ]
+  },
+  "word": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_pre.word"
+  }
+ },
+ "speaker": "bjarnulf",
+ "tags": [
+  "faction:bjorn",
+  "boss:bjarnulf",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

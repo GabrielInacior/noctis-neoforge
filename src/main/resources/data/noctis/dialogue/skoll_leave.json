@@ -1,0 +1,52 @@
+{
+ "id": "skoll_leave",
+ "nodes": {
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.skoll_leave.no"
+  },
+  "pack": {
+   "end": true,
+   "line": "noctis.dlg.skoll_leave.pack"
+  },
+  "start": {
+   "line": "noctis.dlg.skoll_leave.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.skoll_leave.start.o1"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.skoll_leave.start.o2"
+    },
+    {
+     "go": "pack",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skoll_leave.start.o3",
+     "why": "noctis.dlg.skoll_leave.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "yes": {
+   "end": true,
+   "line": "noctis.dlg.skoll_leave.yes"
+  }
+ },
+ "speaker": "skoll",
+ "tags": [
+  "faction:frostfang",
+  "boss:skoll",
+  "phase:leave",
+  "kind:boss",
+  "needs:flag:boss_skoll_slain",
+  "trigger:boss_leave"
+ ]
+}

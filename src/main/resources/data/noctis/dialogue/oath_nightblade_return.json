@@ -1,0 +1,93 @@
+{
+ "id": "oath_nightblade_return",
+ "nodes": {
+  "heard": {
+   "line": "noctis.dlg.oath_nightblade_return.heard",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_nightblade_return.heard.o1.confirm",
+     "do": [
+      "oath:nightblade"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_nightblade_return.heard.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "plea",
+     "text": "noctis.dlg.oath_nightblade_return.heard.o2"
+    },
+    {
+     "go": "left",
+     "text": "noctis.dlg.oath_nightblade_return.heard.o3"
+    }
+   ]
+  },
+  "left": {
+   "end": true,
+   "line": "noctis.dlg.oath_nightblade_return.left"
+  },
+  "plea": {
+   "line": "noctis.dlg.oath_nightblade_return.plea",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_nightblade_return.plea.o1.confirm",
+     "do": [
+      "oath:nightblade"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_nightblade_return.plea.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "heard",
+     "text": "noctis.dlg.oath_nightblade_return.plea.o2"
+    },
+    {
+     "go": "left",
+     "text": "noctis.dlg.oath_nightblade_return.plea.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.oath_nightblade_return.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_nightblade_return.start.o1.confirm",
+     "do": [
+      "oath:nightblade"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_nightblade_return.start.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "plea",
+     "text": "noctis.dlg.oath_nightblade_return.start.o2"
+    },
+    {
+     "go": "heard",
+     "text": "noctis.dlg.oath_nightblade_return.start.o3"
+    },
+    {
+     "go": "left",
+     "text": "noctis.dlg.oath_nightblade_return.start.o4"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.oath_nightblade_return.sworn"
+  }
+ },
+ "speaker": "lamb",
+ "tags": [
+  "char:lamb",
+  "line:nightblade",
+  "kind:oath",
+  "trigger:oath",
+  "lore",
+  "phase:return",
+  "needs:flag:oath_nightblade_refused"
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "id": "chw_3",
+ "nodes": {
+  "body": {
+   "line": "noctis.dlg.chw_3.body",
+   "options": [
+    {
+     "do": [
+      "flag:chw_smelled_doubt"
+     ],
+     "go": "tar",
+     "if": [
+      "art:rend"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_3.body.o1",
+     "why": "noctis.dlg.chw_3.body.o1.why"
+    },
+    {
+     "do": [
+      "flag:chw_smelled_doubt"
+     ],
+     "go": "tar",
+     "text": "noctis.dlg.chw_3.body.o2"
+    },
+    {
+     "go": "ruling",
+     "text": "noctis.dlg.chw_3.body.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "for": {
+   "line": "noctis.dlg.chw_3.for",
+   "options": [
+    {
+     "go": "ruling",
+     "text": "noctis.dlg.chw_3.for.o1"
+    }
+   ]
+  },
+  "guest": {
+   "line": "noctis.dlg.chw_3.guest",
+   "options": [
+    {
+     "do": [
+      "flag:chw_spoke_guest",
+      "conscience:-2",
+      "esteem:frostfang:-3"
+     ],
+     "go": "for",
+     "text": "noctis.dlg.chw_3.guest.o1"
+    },
+    {
+     "go": "body",
+     "text": "noctis.dlg.chw_3.guest.o2"
+    }
+   ],
+   "speaker": "maelis"
+  },
+  "ruling": {
+   "end": true,
+   "line": "noctis.dlg.chw_3.ruling",
+   "speaker": "hrodulf"
+  },
+  "sat": {
+   "end": true,
+   "line": "noctis.dlg.chw_3.sat",
+   "speaker": "sigrun"
+  },
+  "snare": {
+   "line": "noctis.dlg.chw_3.snare",
+   "options": [
+    {
+     "go": "ruling",
+     "text": "noctis.dlg.chw_3.snare.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chw_3.start",
+   "options": [
+    {
+     "go": "guest",
+     "text": "noctis.dlg.chw_3.start.o1"
+    },
+    {
+     "go": "body",
+     "text": "noctis.dlg.chw_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:chw_spoke_war",
+      "conscience:+2",
+      "esteem:frostfang:+4"
+     ],
+     "go": "war",
+     "text": "noctis.dlg.chw_3.start.o3"
+    }
+   ]
+  },
+  "tar": {
+   "line": "noctis.dlg.chw_3.tar",
+   "options": [
+    {
+     "do": [
+      "esteem:frostfang:-2",
+      "conscience:-1"
+     ],
+     "go": "snare",
+     "text": "noctis.dlg.chw_3.tar.o1"
+    },
+    {
+     "go": "ruling",
+     "text": "noctis.dlg.chw_3.tar.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "war": {
+   "line": "noctis.dlg.chw_3.war",
+   "options": [
+    {
+     "go": "ruling",
+     "text": "noctis.dlg.chw_3.war.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "sat",
+     "text": "noctis.dlg.chw_3.war.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "ulfgar",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:ulfgar",
+  "arc:3",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_2"
+ ]
+}

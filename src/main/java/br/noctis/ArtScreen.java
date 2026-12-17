@@ -39,6 +39,35 @@ final class ArtScreen extends Screen {
     return Arts.ALL.get(s.loadout()[slot]);
   }
 
+  /** An art of another bloodline: it came from a lesson, and costs more to cast. */
+  static boolean foreign(Arts.Art a) {
+    var s = sync;
+    return s != null && a.line() >= 0 && a.line() != s.line();
+  }
+
+  /** The energy an art asks of this player before modifiers and mastery, as the screens print it. */
+  static int cost(Arts.Art a) {
+    return foreign(a) ? Math.round(a.cost() * Lessons.ENERGY) : a.cost();
+  }
+
+  static int cooldown(Arts.Art a) {
+    return foreign(a) ? Math.round(a.cooldown() * Lessons.COOLDOWN) : a.cooldown();
+  }
+
+  static boolean taught(int art) {
+    var s = sync;
+    if (s == null) return false;
+    for (int i : s.taught()) if (i == art) return true;
+    return false;
+  }
+
+  /** The foreign arts this player was taught, in the order they were learned. */
+  static List<Arts.Art> foreignArts() {
+    var s = sync;
+    if (s == null) return List.of();
+    return java.util.Arrays.stream(s.taught()).filter(i -> i >= 0 && i < Arts.ALL.size()).mapToObj(Arts.ALL::get).filter(ArtScreen::foreign).toList();
+  }
+
   static int kindColor(Arts.Kind k) {
     return switch (k) {
       case ATTACK -> 0xffe0354f;
@@ -69,8 +98,9 @@ final class ArtScreen extends Screen {
     return sync == null ? 1 : sync.level();
   }
 
-  /** An art is known once its node is taken in the Blood Web. */
+  /** An art is known once its node is taken in the Blood Web, or once somebody has taught it. */
   boolean known(int art) {
+    if (taught(art)) return true;
     var w = WebScreen.web;
     if (w == null) return false;
     int[] slots = Web.arts(pact, line());
@@ -137,8 +167,11 @@ final class ArtScreen extends Screen {
     hover = hoverSlot = hoverMod = hoverList = -1;
     int level = level();
     hoverNav = UiKit.nav(g, font, pact, 2, mx, my, 6, 5);
+    // the level takes what the shortcut tabs leave: the full label, a short one, or nothing
+    int room = width - 8 - (6 + UiKit.navWidth(font) + 6);
     String lv = TC.s("Blood Level %s", level);
-    g.text(font, lv, width - 8 - font.width(lv), 9, 0xffe3ad66, false);
+    if (font.width(lv) > room) lv = TC.s("Lv %s", level);
+    if (font.width(lv) <= room) g.text(font, lv, width - 8 - font.width(lv), 9, 0xffe3ad66, false);
 
     int split = split(), top = 26, bottom = height - 50;
     // Left: pact arts, then the bloodline's arts, as two sections of large icons in one scroll.
@@ -148,14 +181,22 @@ final class ArtScreen extends Screen {
     }
     var pactArts = Arts.of(pact).stream().filter(a -> a.line() < 0).toList();
     var ownArts = line() < 0 ? List.<Arts.Art>of() : Arts.of(pact, line()).stream().filter(a -> a.line() >= 0).toList();
+    var taken = line() < 0 ? List.<Arts.Art>of() : foreignArts();
     int gx = 10, gw = split - 20, cell = 38, cols = Math.max(1, gw / cell);
     int rowsA = (pactArts.size() + cols - 1) / cols, rowsB = Math.max(1, (ownArts.size() + cols - 1) / cols);
-    int content = 14 + rowsA * cell + 8 + 14 + rowsB * cell;
+    int rowsF = (taken.size() + cols - 1) / cols, above = taken.isEmpty() ? 0 : 13 + rowsF * cell + 8;
+    int content = above + 14 + rowsA * cell + 8 + 14 + rowsB * cell;
     maxScroll = Math.max(0, content - (bottom - top - 8));
     scroll = Math.clamp(scroll, 0, maxScroll);
     UiKit.panel(g, pact, 2, 4, top, split - 8, bottom - top + 3);
     g.enableScissor(6, top + 3, split - 6, bottom);
     int y0 = top + 6 - scroll;
+    // Foreign arts come first: there are few of them, and each one was paid for.
+    if (!taken.isEmpty()) {
+      g.text(font, TC.s("Foreign arts"), gx, y0, 0xffe3ad66, false);
+      grid(g, taken, gx, y0 + 13, cols, cell, mx, my, top + 3, bottom, level);
+      y0 += above;
+    }
     g.text(font, TC.s("Pact arts"), gx, y0, 0xffac91a2, false);
     grid(g, pactArts, gx, y0 + 13, cols, cell, mx, my, top + 3, bottom, level);
     int y1 = y0 + 13 + rowsA * cell + 8;
@@ -190,9 +231,22 @@ final class ArtScreen extends Screen {
       fit(g, a.label(), px + 46, py + 10, pw - 54, 0xffffe5b4);
       fit(g, kindName(a.kind()) + " • " + TC.s(a.archetype()), px + 46, py + 22, pw - 54, kindColor(a.kind()));
       int cy = py + 46, cx = px + 9;
-      for (String chip : new String[] {TC.s("%s energy", a.cost()), a.cooldown() + "s", open ? TC.s("Learned") : TC.s("Blood Web")}) {
+      if (foreign(a)) {
+        var from = Bloodline.LINES[a.line()];
+        g.fill(px + 9, cy - 3, px + pw - 9, cy + 9, 0xff241a2a);
+        g.fill(px + 9, cy - 3, px + 11, cy + 9, 0xff000000 | from.hue());
+        fit(g, TC.s("Foreign art • %s", from.label()), px + 15, cy - 1, pw - 28, 0xffe3ad66);
+        cy += 14;
+      }
+      String state = !open ? TC.s("Blood Web") : foreign(a) ? null : TC.s("Learned"); // the foreign bar already says it is learned
+      for (String chip : new String[] {TC.s("%s energy", cost(a)), cooldown(a) + "s", state}) {
+        if (chip == null) continue;
         int w = font.width(chip) + 8;
-        if (cx + w > px + pw - 6) break;
+        if (cx + w > px + pw - 6) {
+          if (cx == px + 9) break;
+          cx = px + 9;
+          cy += 15;
+        }
         g.fill(cx, cy, cx + w, cy + 12, 0xff241a2a);
         g.text(font, chip, cx + 4, cy + 2, chip.equals(TC.s("Blood Web")) ? 0xffe0354f : 0xffd3c1bf, false);
         cx += w + 3;
@@ -234,9 +288,18 @@ final class ArtScreen extends Screen {
             : TC.s("+%s%% damage  -%s%% cost  -%s%% cooldown", 7 * lvl, 5 * lvl, 6 * lvl);
         fit(g, perk, px + 9, yy + 18, pw - 18, 0xffac91a2);
       }
-      if (show != focus) g.text(font, TC.s("Click to select"), px + 9, bottom - 9, 0xff8a7a8a, false);
-      else if (open) g.text(font, a.kind() == Arts.Kind.FORM ? TC.s("Press 1 - 5 or click the form slot") : TC.s("Press 1 - 5 to equip"), px + 9, bottom - 9, 0xff8a7a8a, false);
-      else g.text(font, TC.s("Learn it in the Blood Web (J)"), px + 9, bottom - 9, 0xffe0354f, false);
+      if (yy > bottom - 8) {} // a long description and three modifiers fill the panel: no room for the hint
+      else {
+        String hint = show != focus ? TC.s("Click to select") : !open ? TC.s("Learn it in the Blood Web (J)") : a.kind() == Arts.Kind.FORM ? TC.s("Press 1 - 5 or click the form slot") : TC.s("Press 1 - 5 to equip");
+        int ink = show == focus && !open ? 0xffe0354f : 0xff8a7a8a;
+        // translations are longer than the English: wrap upwards from the foot of the panel while there is room, shrink otherwise
+        var rows = font.split(Component.literal(hint), pw - 18);
+        int hy = bottom - 9 - (rows.size() - 1) * 9;
+        if (rows.size() == 1 || hy >= yy - 2) for (var row : rows) {
+          g.text(font, row, px + 9, hy, ink, false);
+          hy += 9;
+        } else fit(g, hint, px + 9, bottom - 9, pw - 18, ink);
+      }
     }
 
     // Bottom: the five wheel slots, like a hotbar, and the form slot set apart on the right.
@@ -288,6 +351,14 @@ final class ArtScreen extends Screen {
       } else {
         int lv = Mastery.levelOfXp(masteryXp(idx));
         for (int k = 0; k < Mastery.MAX; k++) g.fill(x + 3 + k * 5, y + 31, x + 6 + k * 5, y + 33, k < lv ? 0xffe3ad66 : 0xff3a2a40);
+      }
+      if (foreign(a)) {
+        // A folded corner in the colour of the house it came from.
+        int hue = 0xff000000 | Bloodline.LINES[a.line()].hue();
+        for (int k = 0; k < 9; k++) {
+          g.fill(x + 1, y + 1 + k, x + 10 - k, y + 2 + k, hue);
+          g.fill(x + 9 - k, y + 1 + k, x + 10 - k, y + 2 + k, 0xffffe5b4);
+        }
       }
       int slot = slotOf(idx);
       if (slot >= 0) {

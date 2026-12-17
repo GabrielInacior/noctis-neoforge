@@ -1,0 +1,143 @@
+{
+ "id": "chh_6d",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.chh_6d.ask",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "conscience:-1"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6d.ask.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.chh_6d.ask.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "holy": {
+   "line": "noctis.dlg.chh_6d.holy",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "esteem:+3"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6d.holy.o1",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "lie": {
+   "line": "noctis.dlg.chh_6d.lie",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6d.lie.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false",
+      "quest.start:relic",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6d.lie.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chh_6d.start",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6d.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.chh_6d.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.chh_6d.start.o3"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "holy",
+     "if": [
+      "art:holy_water"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_6d.start.o4",
+     "why": "noctis.dlg.chh_6d.start.o4.why"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.chh_6d.truth",
+   "options": [
+    {
+     "go": "vials",
+     "text": "noctis.dlg.chh_6d.truth.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified",
+      "esteem:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6d.truth.o2"
+    }
+   ]
+  },
+  "vials": {
+   "line": "noctis.dlg.chh_6d.vials",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6d.vials.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "helena",
+ "tags": [
+  "char:helena",
+  "faction:dawn",
+  "arc:6d",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_5",
+  "needs:flag:chh_tomas_cure"
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "gunnhild_3",
+ "nodes": {
+  "aud": {
+   "line": "noctis.dlg.gunnhild_3.aud",
+   "options": [
+    {
+     "do": [
+      "flag:gunnhild_sang_true",
+      "rumour:bjorn_saga_false",
+      "conscience:-1"
+     ],
+     "go": "true",
+     "text": "noctis.dlg.gunnhild_3.aud.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:gunnhild_kept_saga",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.gunnhild_3.aud.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "bear": {
+   "line": "noctis.dlg.gunnhild_3.bear",
+   "options": [
+    {
+     "do": [
+      "flag:gunnhild_sang_true",
+      "rumour:bjorn_saga_false",
+      "ripple:3d:set_gunnhild_hall_asks"
+     ],
+     "go": "true",
+     "text": "noctis.dlg.gunnhild_3.bear.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:gunnhild_kept_saga",
+      "esteem:bjorn:+6"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.gunnhild_3.bear.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_3.kept"
+  },
+  "start": {
+   "line": "noctis.dlg.gunnhild_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:gunnhild_sang_true",
+      "rumour:bjorn_saga_false",
+      "esteem:bjorn:-5",
+      "conscience:+1"
+     ],
+     "go": "true",
+     "text": "noctis.dlg.gunnhild_3.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:gunnhild_kept_saga",
+      "esteem:bjorn:+4"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.gunnhild_3.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "bear",
+     "if": [
+      "flag:bjarnulf_is_his_father"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_3.start.o3",
+     "why": "noctis.dlg.gunnhild_3.start.o3.why"
+    },
+    {
+     "go": "aud",
+     "if": [
+      "flag:aud_moon_madness"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_3.start.o4",
+     "why": "noctis.dlg.gunnhild_3.start.o4.why"
+    }
+   ]
+  },
+  "true": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_3.true"
+  }
+ },
+ "speaker": "gunnhild",
+ "tags": [
+  "char:gunnhild",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_gunnhild_2"
+ ]
+}

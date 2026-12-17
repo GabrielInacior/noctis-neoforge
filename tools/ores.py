@@ -37,7 +37,7 @@ W = D / 'worldgen'
 TEX = A / 'textures'
 MC_TAGS = RES / 'data/minecraft/tags'
 C_TAGS = RES / 'data/c/tags'
-JARS = [ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar',
+JARS = [ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar',
         Path.home() / 'AppData/Roaming/PrismLauncher/libraries/com/mojang/minecraft/26.1/minecraft-26.1-client.jar']
 JAR = next((zipfile.ZipFile(j) for j in JARS if j.is_file()), None)
 
@@ -886,10 +886,7 @@ def write_template_loot():
             put(folder / (name + '.json'), {'type': 'neoforge:add_table', 'table': no('templates/' + name), 'conditions': [
                 {'condition': 'minecraft:any_of', 'terms': [{'condition': 'neoforge:loot_table_id', 'loot_table_id': x} for x in tables]}]})
             entries.append(no(name))
-    p = RES / 'data/neoforge/loot_modifiers/global_loot_modifiers.json'
-    v = read(p) if p.exists() else {'replace': False, 'entries': []}
-    v['entries'] = [e for e in v['entries'] if '_template_' not in e] + entries
-    put(p, v)
+    # NeoForge 26.1.2 loads every file in loot_modifiers/ by itself: there is no index to maintain
 
 
 # ---------------------------------------------------------------- names

@@ -1,0 +1,261 @@
+{
+ "id": "maren_audience",
+ "nodes": {
+  "debt": {
+   "line": "noctis.dlg.maren_audience.debt",
+   "options": [
+    {
+     "go": "sitting",
+     "text": "noctis.dlg.maren_audience.debt.o1"
+    },
+    {
+     "go": "dominated",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_audience.debt.o2",
+     "why": "noctis.dlg.maren_audience.debt.o2.why"
+    },
+    {
+     "do": [
+      "flag:maren_refused",
+      "conscience:-1"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.maren_audience.debt.o3"
+    }
+   ]
+  },
+  "deferred": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.deferred"
+  },
+  "described": {
+   "line": "noctis.dlg.maren_audience.described",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+6",
+      "give:noctis:fang_pendant*1"
+     ],
+     "go": "favoured",
+     "text": "noctis.dlg.maren_audience.described.o1"
+    },
+    {
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.described.o2"
+    }
+   ]
+  },
+  "dominated": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.dominated"
+  },
+  "faces": {
+   "line": "noctis.dlg.maren_audience.faces",
+   "options": [
+    {
+     "go": "frame",
+     "text": "noctis.dlg.maren_audience.faces.o1"
+    },
+    {
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.faces.o2"
+    },
+    {
+     "go": "sitting",
+     "text": "noctis.dlg.maren_audience.faces.o3"
+    }
+   ]
+  },
+  "favoured": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.favoured"
+  },
+  "frame": {
+   "line": "noctis.dlg.maren_audience.frame",
+   "options": [
+    {
+     "do": [
+      "flag:maren_knows_frame",
+      "esteem:vesper:+4"
+     ],
+     "go": "described",
+     "text": "noctis.dlg.maren_audience.frame.o1"
+    },
+    {
+     "do": [
+      "flag:maren_knows_frame"
+     ],
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.frame.o2"
+    },
+    {
+     "go": "insult",
+     "text": "noctis.dlg.maren_audience.frame.o3"
+    }
+   ]
+  },
+  "insult": {
+   "line": "noctis.dlg.maren_audience.insult",
+   "options": [
+    {
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.insult.o1"
+    },
+    {
+     "do": [
+      "esteem:vesper:-4",
+      "grudge:+4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.maren_audience.insult.o2"
+    }
+   ]
+  },
+  "kin": {
+   "line": "noctis.dlg.maren_audience.kin",
+   "options": [
+    {
+     "go": "lysenne",
+     "text": "noctis.dlg.maren_audience.kin.o1"
+    },
+    {
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.kin.o2"
+    },
+    {
+     "go": "sitting",
+     "text": "noctis.dlg.maren_audience.kin.o3"
+    }
+   ]
+  },
+  "lesson": {
+   "line": "noctis.dlg.maren_audience.lesson",
+   "options": [
+    {
+     "do": [
+      "teach:noble_blood",
+      "esteem:vesper:-5"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.maren_audience.lesson.o1"
+    },
+    {
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.lesson.o2"
+    }
+   ]
+  },
+  "lysenne": {
+   "line": "noctis.dlg.maren_audience.lysenne",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+2"
+     ],
+     "go": "debt",
+     "text": "noctis.dlg.maren_audience.lysenne.o1"
+    },
+    {
+     "go": "lesson",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_audience.lysenne.o2",
+     "why": "noctis.dlg.maren_audience.lysenne.o2.why"
+    },
+    {
+     "go": "sitting",
+     "text": "noctis.dlg.maren_audience.lysenne.o3"
+    }
+   ]
+  },
+  "pledged": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.pledged"
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.refused"
+  },
+  "sitting": {
+   "line": "noctis.dlg.maren_audience.sitting",
+   "options": [
+    {
+     "confirm": "noctis.dlg.maren_audience.sitting.o1.confirm",
+     "do": [
+      "flag:maren_pledged",
+      "esteem:vesper:+15",
+      "esteem:frostfang:-8",
+      "rumour:maren_pledge",
+      "give:noctis:blood_vial*4",
+      "conscience:+1"
+     ],
+     "go": "pledged",
+     "text": "noctis.dlg.maren_audience.sitting.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:maren_refused",
+      "esteem:vesper:-6"
+     ],
+     "go": "torn",
+     "text": "noctis.dlg.maren_audience.sitting.o2"
+    },
+    {
+     "do": [
+      "esteem:vesper:+1"
+     ],
+     "go": "deferred",
+     "text": "noctis.dlg.maren_audience.sitting.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.maren_audience.start",
+   "options": [
+    {
+     "go": "sitting",
+     "text": "noctis.dlg.maren_audience.start.o1"
+    },
+    {
+     "go": "faces",
+     "text": "noctis.dlg.maren_audience.start.o2"
+    },
+    {
+     "go": "kin",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_audience.start.o3",
+     "why": "noctis.dlg.maren_audience.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:maren_refused"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.maren_audience.start.o4"
+    }
+   ]
+  },
+  "torn": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.torn"
+  }
+ },
+ "speaker": "maren",
+ "tags": [
+  "char:maren",
+  "faction:vesper",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk"
+ ]
+}

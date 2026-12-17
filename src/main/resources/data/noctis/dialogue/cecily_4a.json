@@ -1,0 +1,56 @@
+{
+ "id": "cecily_4a",
+ "nodes": {
+  "need": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4a.need"
+  },
+  "road": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4a.road"
+  },
+  "sit": {
+   "end": true,
+   "line": "noctis.dlg.cecily_4a.sit"
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_4a.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "need",
+     "text": "noctis.dlg.cecily_4a.start.o1"
+    },
+    {
+     "go": "road",
+     "text": "noctis.dlg.cecily_4a.start.o2"
+    },
+    {
+     "do": [
+      "esteem:+6",
+      "conscience:-1"
+     ],
+     "go": "sit",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.cecily_4a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_cecily_3",
+  "needs:flag:cecily_ward_closed"
+ ]
+}

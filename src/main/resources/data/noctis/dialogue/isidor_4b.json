@@ -1,0 +1,89 @@
+{
+ "id": "isidor_4b",
+ "nodes": {
+  "gift": {
+   "line": "noctis.dlg.isidor_4b.gift",
+   "options": [
+    {
+     "do": [
+      "give:noctis:rune_ward*1"
+     ],
+     "go": "rune",
+     "text": "noctis.dlg.isidor_4b.gift.o1"
+    },
+    {
+     "do": [
+      "give:noctis:pact_upgrade_template*2"
+     ],
+     "go": "template",
+     "text": "noctis.dlg.isidor_4b.gift.o2"
+    }
+   ]
+  },
+  "north": {
+   "line": "noctis.dlg.isidor_4b.north",
+   "options": [
+    {
+     "do": [
+      "give:noctis:blank_rune*2",
+      "give:noctis:cinder_opal*2",
+      "esteem:pale:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.isidor_4b.north.o1"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:pale:+5"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.isidor_4b.north.o2"
+    }
+   ]
+  },
+  "rune": {
+   "end": true,
+   "line": "noctis.dlg.isidor_4b.rune"
+  },
+  "start": {
+   "line": "noctis.dlg.isidor_4b.start",
+   "options": [
+    {
+     "go": "gift",
+     "text": "noctis.dlg.isidor_4b.start.o1"
+    },
+    {
+     "go": "vael",
+     "text": "noctis.dlg.isidor_4b.start.o2"
+    },
+    {
+     "go": "north",
+     "if": [
+      "line:draugr"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isidor_4b.start.o3",
+     "why": "noctis.dlg.isidor_4b.start.o3.why"
+    }
+   ]
+  },
+  "template": {
+   "end": true,
+   "line": "noctis.dlg.isidor_4b.template"
+  },
+  "vael": {
+   "end": true,
+   "line": "noctis.dlg.isidor_4b.vael"
+  }
+ },
+ "speaker": "isidor",
+ "tags": [
+  "char:isidor",
+  "faction:pale",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_isidor_3",
+  "needs:flag:isidor_cured"
+ ]
+}

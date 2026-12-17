@@ -1,0 +1,112 @@
+{
+ "id": "chw_5a",
+ "nodes": {
+  "bury": {
+   "end": true,
+   "line": "noctis.dlg.chw_5a.bury"
+  },
+  "defy": {
+   "end": true,
+   "line": "noctis.dlg.chw_5a.defy"
+  },
+  "feared": {
+   "end": true,
+   "line": "noctis.dlg.chw_5a.feared"
+  },
+  "locket": {
+   "line": "noctis.dlg.chw_5a.locket",
+   "options": [
+    {
+     "go": "tell",
+     "text": "noctis.dlg.chw_5a.locket.o1"
+    },
+    {
+     "do": [
+      "flag:chw_judged",
+      "conscience:+1"
+     ],
+     "go": "bury",
+     "text": "noctis.dlg.chw_5a.locket.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "scar": {
+   "end": true,
+   "line": "noctis.dlg.chw_5a.scar",
+   "speaker": "narrator"
+  },
+  "sing": {
+   "end": true,
+   "line": "noctis.dlg.chw_5a.sing",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_5a.start",
+   "options": [
+    {
+     "go": "locket",
+     "text": "noctis.dlg.chw_5a.start.o1"
+    },
+    {
+     "do": [
+      "flag:chw_judged",
+      "conscience:+1",
+      "esteem:frostfang:+6"
+     ],
+     "go": "sing",
+     "text": "noctis.dlg.chw_5a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_judged"
+     ],
+     "go": "feared",
+     "if": [
+      "conscience>=5"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_5a.start.o3",
+     "why": "noctis.dlg.chw_5a.start.o3.why"
+    }
+   ]
+  },
+  "tell": {
+   "line": "noctis.dlg.chw_5a.tell",
+   "options": [
+    {
+     "do": [
+      "flag:chw_judged",
+      "flag:chw_bore_scar",
+      "conscience:-3",
+      "rumour:chw_carried_death"
+     ],
+     "go": "scar",
+     "text": "noctis.dlg.chw_5a.tell.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_judged",
+      "flag:chw_defied_law"
+     ],
+     "go": "defy",
+     "text": "noctis.dlg.chw_5a.tell.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:hrodulf",
+  "arc:5a",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_4",
+  "needs:flag:chw_hunted",
+  "needs:!flag:chw_judged"
+ ]
+}

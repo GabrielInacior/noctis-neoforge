@@ -1,0 +1,71 @@
+{
+ "id": "vael_leave",
+ "nodes": {
+  "break": {
+   "end": true,
+   "line": "noctis.dlg.vael_leave.break"
+  },
+  "candle": {
+   "end": true,
+   "line": "noctis.dlg.vael_leave.candle"
+  },
+  "cover": {
+   "line": "noctis.dlg.vael_leave.cover",
+   "options": [
+    {
+     "do": [
+      "rumour:vael_candle"
+     ],
+     "go": "candle",
+     "text": "noctis.dlg.vael_leave.cover.o1"
+    }
+   ]
+  },
+  "message": {
+   "end": true,
+   "line": "noctis.dlg.vael_leave.message"
+  },
+  "start": {
+   "line": "noctis.dlg.vael_leave.start",
+   "options": [
+    {
+     "do": [
+      "flag:vael_glass_covered",
+      "conscience:-1",
+      "esteem:pale:+3"
+     ],
+     "go": "cover",
+     "text": "noctis.dlg.vael_leave.start.o1"
+    },
+    {
+     "do": [
+      "flag:vael_glass_broken",
+      "conscience:+1",
+      "give:noctis:spirit_quartz*2"
+     ],
+     "go": "break",
+     "text": "noctis.dlg.vael_leave.start.o2"
+    },
+    {
+     "go": "message",
+     "if": [
+      "flag:vael_message_taken"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vael_leave.start.o3",
+     "why": "noctis.dlg.vael_leave.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "vael_reflection",
+ "tags": [
+  "char:vael_reflection",
+  "faction:pale",
+  "kind:boss",
+  "boss:vael",
+  "phase:leave",
+  "needs:flag:boss_vael_slain",
+  "trigger:boss_post"
+ ]
+}

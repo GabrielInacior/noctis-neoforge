@@ -518,7 +518,7 @@ def _silhouette(im, col=(0, 0, 0, 255)):
 def _vanilla(kind, name):
     import zipfile
     from io import BytesIO
-    jar = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+    jar = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
     with zipfile.ZipFile(jar) as z:
         return Image.open(BytesIO(z.read(f'assets/minecraft/textures/{kind}/{name}.png'))).convert('RGBA')
 

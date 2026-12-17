@@ -1,0 +1,64 @@
+{
+ "id": "hrodulf_pre",
+ "nodes": {
+  "asked": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_pre.asked"
+  },
+  "coat": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_pre.coat"
+  },
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_pre.come"
+  },
+  "start": {
+   "line": "noctis.dlg.hrodulf_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:hrodulf_stone_promised",
+      "conscience:-1"
+     ],
+     "go": "stone",
+     "text": "noctis.dlg.hrodulf_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "asked",
+     "if": [
+      "flag:hrodulf_blooded"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_pre.start.o2",
+     "why": "noctis.dlg.hrodulf_pre.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+4"
+     ],
+     "go": "coat",
+     "text": "noctis.dlg.hrodulf_pre.start.o3"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.hrodulf_pre.start.o4"
+    }
+   ]
+  },
+  "stone": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_pre.stone"
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "faction:frostfang",
+  "boss:hrodulf",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

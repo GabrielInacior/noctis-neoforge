@@ -1,0 +1,67 @@
+{
+ "id": "maren_pre",
+ "nodes": {
+  "form": {
+   "end": true,
+   "line": "noctis.dlg.maren_pre.form"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.maren_pre.kept"
+  },
+  "scorn": {
+   "end": true,
+   "line": "noctis.dlg.maren_pre.scorn"
+  },
+  "start": {
+   "line": "noctis.dlg.maren_pre.start",
+   "options": [
+    {
+     "go": "form",
+     "text": "noctis.dlg.maren_pre.start.o1"
+    },
+    {
+     "go": "sworn",
+     "if": [
+      "flag:maren_pledged"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_pre.start.o2",
+     "why": "noctis.dlg.maren_pre.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:maren_parley",
+      "esteem:vesper:+3",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.maren_pre.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:maren_scorned",
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "scorn",
+     "text": "noctis.dlg.maren_pre.start.o4",
+     "weight": "major"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.maren_pre.sworn"
+  }
+ },
+ "speaker": "maren",
+ "tags": [
+  "faction:vesper",
+  "boss:maren",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

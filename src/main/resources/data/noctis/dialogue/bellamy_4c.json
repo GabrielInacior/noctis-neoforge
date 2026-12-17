@@ -1,0 +1,70 @@
+{
+ "id": "bellamy_4c",
+ "nodes": {
+  "over": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_4c.over"
+  },
+  "poured": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_4c.poured"
+  },
+  "start": {
+   "line": "noctis.dlg.bellamy_4c.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+2",
+      "give:noctis:vintage_noble*1"
+     ],
+     "go": "poured",
+     "text": "noctis.dlg.bellamy_4c.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:bellamy_cellar_closed",
+      "conscience:-1",
+      "esteem:vesper:-6"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.bellamy_4c.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "who",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bellamy_4c.start.o3",
+     "why": "noctis.dlg.bellamy_4c.start.o3.why"
+    }
+   ]
+  },
+  "who": {
+   "line": "noctis.dlg.bellamy_4c.who",
+   "options": [
+    {
+     "do": [
+      "quest.start:bounty",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_4c.who.o1",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "bellamy",
+ "tags": [
+  "char:bellamy",
+  "faction:vesper",
+  "arc:4c",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_bellamy_3",
+  "needs:flag:bellamy_partner"
+ ]
+}

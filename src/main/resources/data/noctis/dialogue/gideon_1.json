@@ -1,0 +1,105 @@
+{
+ "id": "gideon_1",
+ "nodes": {
+  "careful": {
+   "end": true,
+   "line": "noctis.dlg.gideon_1.careful"
+  },
+  "ink": {
+   "line": "noctis.dlg.gideon_1.ink",
+   "options": [
+    {
+     "do": [
+      "esteem:penitent:+4"
+     ],
+     "go": "careful",
+     "text": "noctis.dlg.gideon_1.ink.o1"
+    },
+    {
+     "do": [
+      "grudge:+3"
+     ],
+     "go": "careful",
+     "text": "noctis.dlg.gideon_1.ink.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "nothing": {
+   "line": "noctis.dlg.gideon_1.nothing",
+   "options": [
+    {
+     "go": "own",
+     "text": "noctis.dlg.gideon_1.nothing.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "other",
+     "text": "noctis.dlg.gideon_1.nothing.o2"
+    }
+   ]
+  },
+  "other": {
+   "end": true,
+   "line": "noctis.dlg.gideon_1.other"
+  },
+  "own": {
+   "end": true,
+   "line": "noctis.dlg.gideon_1.own"
+  },
+  "sleep": {
+   "end": true,
+   "line": "noctis.dlg.gideon_1.sleep"
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_1.start",
+   "options": [
+    {
+     "go": "nothing",
+     "text": "noctis.dlg.gideon_1.start.o1"
+    },
+    {
+     "do": [
+      "esteem:penitent:+3"
+     ],
+     "go": "sleep",
+     "text": "noctis.dlg.gideon_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:gideon_ink_seen"
+     ],
+     "go": "ink",
+     "text": "noctis.dlg.gideon_1.start.o3"
+    },
+    {
+     "do": [
+      "esteem:penitent:-3",
+      "conscience:+1"
+     ],
+     "go": "yours",
+     "if": [
+      "conscience>=3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_1.start.o4",
+     "why": "noctis.dlg.gideon_1.start.o4.why"
+    }
+   ]
+  },
+  "yours": {
+   "end": true,
+   "line": "noctis.dlg.gideon_1.yours"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:1"
+ ]
+}

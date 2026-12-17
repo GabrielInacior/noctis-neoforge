@@ -224,7 +224,7 @@ ICONS = dict(codex_dawn=lambda: book('codex_dawn'), codex_frost=lambda: book('co
 
 # ---------------------------------------------------------------- sheet
 def vanilla_sprites(names):
-    jar = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+    jar = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
     out = []
     with zipfile.ZipFile(jar) as z:
         for n in names:

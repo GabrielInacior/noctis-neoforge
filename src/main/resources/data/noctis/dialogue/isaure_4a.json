@@ -1,0 +1,78 @@
+{
+ "id": "isaure_4a",
+ "nodes": {
+  "cut": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4a.cut",
+   "speaker": "narrator"
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4a.leave",
+   "speaker": "narrator"
+  },
+  "names": {
+   "line": "noctis.dlg.isaure_4a.names",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+4"
+     ],
+     "go": "cut",
+     "text": "noctis.dlg.isaure_4a.names.o1"
+    },
+    {
+     "go": "leave",
+     "text": "noctis.dlg.isaure_4a.names.o2"
+    }
+   ]
+  },
+  "read": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4a.read",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.isaure_4a.start",
+   "options": [
+    {
+     "go": "names",
+     "text": "noctis.dlg.isaure_4a.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:+6"
+     ],
+     "go": "read",
+     "if": [
+      "flag:isaure_named_dead"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_4a.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.isaure_4a.start.o2.why"
+    },
+    {
+     "go": "worth",
+     "text": "noctis.dlg.isaure_4a.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "worth": {
+   "end": true,
+   "line": "noctis.dlg.isaure_4a.worth"
+  }
+ },
+ "speaker": "isaure",
+ "tags": [
+  "char:isaure",
+  "faction:thorns",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_isaure_3",
+  "needs:flag:isaure_rising"
+ ]
+}

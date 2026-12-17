@@ -1,0 +1,118 @@
+{
+ "id": "isidor_2",
+ "nodes": {
+  "hand": {
+   "line": "noctis.dlg.isidor_2.hand",
+   "options": [
+    {
+     "go": "long",
+     "text": "noctis.dlg.isidor_2.hand.o1"
+    }
+   ]
+  },
+  "hide": {
+   "end": true,
+   "line": "noctis.dlg.isidor_2.hide"
+  },
+  "long": {
+   "line": "noctis.dlg.isidor_2.long",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_hands_hidden",
+      "quest.start:supply",
+      "esteem:pale:+3"
+     ],
+     "go": "hide",
+     "text": "noctis.dlg.isidor_2.long.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:isidor_apprentice_told",
+      "conscience:-2"
+     ],
+     "go": "tell",
+     "text": "noctis.dlg.isidor_2.long.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:isidor_apprentice_told",
+      "conscience:+3",
+      "esteem:pale:+4",
+      "grudge:+4"
+     ],
+     "go": "sell",
+     "text": "noctis.dlg.isidor_2.long.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "poultice": {
+   "line": "noctis.dlg.isidor_2.poultice",
+   "options": [
+    {
+     "do": [
+      "esteem:pale:+3"
+     ],
+     "go": "long",
+     "text": "noctis.dlg.isidor_2.poultice.o1"
+    }
+   ]
+  },
+  "sell": {
+   "end": true,
+   "line": "noctis.dlg.isidor_2.sell",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.isidor_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_hands_known",
+      "conscience:-1"
+     ],
+     "go": "hand",
+     "text": "noctis.dlg.isidor_2.start.o1"
+    },
+    {
+     "do": [
+      "flag:isidor_hands_known"
+     ],
+     "go": "long",
+     "text": "noctis.dlg.isidor_2.start.o2"
+    },
+    {
+     "do": [
+      "flag:isidor_hands_known",
+      "take:noctis:grave_dust*4"
+     ],
+     "go": "poultice",
+     "if": [
+      "item:noctis:grave_dust*4"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isidor_2.start.o3",
+     "why": "noctis.dlg.isidor_2.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "tell": {
+   "end": true,
+   "line": "noctis.dlg.isidor_2.tell",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "isidor",
+ "tags": [
+  "char:isidor",
+  "faction:pale",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_isidor_1",
+  "needs:flag:isidor_accepted"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "succession",
+ "nodes": {
+  "dominated": {
+   "end": true,
+   "line": "noctis.dlg.succession.dominated"
+  },
+  "elda": {
+   "end": true,
+   "line": "noctis.dlg.succession.elda"
+  },
+  "marta": {
+   "end": true,
+   "line": "noctis.dlg.succession.marta"
+  },
+  "neither": {
+   "end": true,
+   "line": "noctis.dlg.succession.neither"
+  },
+  "start": {
+   "line": "noctis.dlg.succession.start",
+   "options": [
+    {
+     "do": [
+      "flag:backed_elda",
+      "conscience:+1",
+      "esteem:+4",
+      "ripple:7d:succession_resolves"
+     ],
+     "go": "elda",
+     "text": "noctis.dlg.succession.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:backed_marta",
+      "conscience:-1",
+      "esteem:+4",
+      "ripple:7d:succession_resolves"
+     ],
+     "go": "marta",
+     "text": "noctis.dlg.succession.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:backed_none"
+     ],
+     "go": "neither",
+     "text": "noctis.dlg.succession.start.o3"
+    },
+    {
+     "do": [
+      "flag:backed_none",
+      "ripple:3d:succession_resolves"
+     ],
+     "go": "dominated",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.succession.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.succession.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "succession"
+ ]
+}

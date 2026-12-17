@@ -1,0 +1,124 @@
+{
+ "id": "anselm_3",
+ "nodes": {
+  "audit": {
+   "line": "noctis.dlg.anselm_3.audit",
+   "options": [
+    {
+     "do": [
+      "flag:anselm_helped",
+      "esteem:+6",
+      "conscience:-1",
+      "ripple:5d:set_anselm_second_cellar",
+      "rumour:quartermaster_ransoms"
+     ],
+     "go": "help",
+     "text": "noctis.dlg.anselm_3.audit.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:anselm_cut",
+      "give:noctis:silver_ingot*4",
+      "conscience:+1",
+      "esteem:-4"
+     ],
+     "go": "cut",
+     "text": "noctis.dlg.anselm_3.audit.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:book*1",
+      "flag:anselm_helped",
+      "esteem:+10",
+      "ripple:5d:set_anselm_second_cellar"
+     ],
+     "go": "forge",
+     "if": [
+      "item:minecraft:book*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_3.audit.o3",
+     "weight": "major",
+     "why": "noctis.dlg.anselm_3.audit.o3.why"
+    },
+    {
+     "confirm": "noctis.dlg.anselm_3.audit.o4.confirm",
+     "do": [
+      "flag:anselm_exposed",
+      "conscience:+2",
+      "esteem:-10",
+      "rumour:player_cruel"
+     ],
+     "go": "expose",
+     "text": "noctis.dlg.anselm_3.audit.o4",
+     "weight": "defining"
+    }
+   ]
+  },
+  "cut": {
+   "end": true,
+   "line": "noctis.dlg.anselm_3.cut"
+  },
+  "expose": {
+   "end": true,
+   "line": "noctis.dlg.anselm_3.expose"
+  },
+  "forge": {
+   "end": true,
+   "line": "noctis.dlg.anselm_3.forge"
+  },
+  "help": {
+   "end": true,
+   "line": "noctis.dlg.anselm_3.help"
+  },
+  "price": {
+   "line": "noctis.dlg.anselm_3.price",
+   "options": [
+    {
+     "go": "audit",
+     "text": "noctis.dlg.anselm_3.price.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.anselm_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:anselm_girl_named",
+      "conscience:-1"
+     ],
+     "go": "tilde",
+     "text": "noctis.dlg.anselm_3.start.o1"
+    },
+    {
+     "go": "price",
+     "text": "noctis.dlg.anselm_3.start.o2"
+    },
+    {
+     "go": "audit",
+     "text": "noctis.dlg.anselm_3.start.o3"
+    }
+   ]
+  },
+  "tilde": {
+   "line": "noctis.dlg.anselm_3.tilde",
+   "options": [
+    {
+     "go": "audit",
+     "text": "noctis.dlg.anselm_3.tilde.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "anselm",
+ "tags": [
+  "char:anselm",
+  "faction:dawn",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_anselm_2"
+ ]
+}

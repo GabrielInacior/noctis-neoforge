@@ -1,0 +1,127 @@
+{
+ "id": "nem_meet_pack",
+ "nodes": {
+  "dare": {
+   "end": true,
+   "line": "noctis.dlg.nem_meet_pack.dare"
+  },
+  "gone": {
+   "end": true,
+   "line": "noctis.dlg.nem_meet_pack.gone"
+  },
+  "honour": {
+   "line": "noctis.dlg.nem_meet_pack.honour",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_challenged",
+      "esteem:+4",
+      "ripple:8d:nemesis_returns"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_meet_pack.honour.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+3",
+      "grudge:+3",
+      "rumour:nemesis_secrets"
+     ],
+     "go": "dare",
+     "text": "noctis.dlg.nem_meet_pack.honour.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "scent": {
+   "line": "noctis.dlg.nem_meet_pack.scent",
+   "options": [
+    {
+     "do": [
+      "esteem:+2",
+      "conscience:-1"
+     ],
+     "go": "gone",
+     "text": "noctis.dlg.nem_meet_pack.scent.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "grudge:+1"
+     ],
+     "go": "dare",
+     "text": "noctis.dlg.nem_meet_pack.scent.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_meet_pack.start",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_scented"
+     ],
+     "go": "scent",
+     "text": "noctis.dlg.nem_meet_pack.start.o1"
+    },
+    {
+     "do": [
+      "flag:nem_pack_challenged",
+      "grudge:+1"
+     ],
+     "go": "dare",
+     "text": "noctis.dlg.nem_meet_pack.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "honour",
+     "if": [
+      "trait:honourbound"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_meet_pack.start.o3",
+     "why": "noctis.dlg.nem_meet_pack.start.o3.why"
+    },
+    {
+     "go": "trail",
+     "if": [
+      "knowledge:nemesis>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_meet_pack.start.o4",
+     "why": "noctis.dlg.nem_meet_pack.start.o4.why"
+    }
+   ]
+  },
+  "trail": {
+   "line": "noctis.dlg.nem_meet_pack.trail",
+   "options": [
+    {
+     "do": [
+      "grudge:+1"
+     ],
+     "go": "dare",
+     "text": "noctis.dlg.nem_meet_pack.trail.o1"
+    },
+    {
+     "do": [
+      "esteem:+3",
+      "conscience:-1"
+     ],
+     "go": "gone",
+     "text": "noctis.dlg.nem_meet_pack.trail.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:pack",
+  "needs:nemesis:exists",
+  "trigger:nemesis_meet"
+ ]
+}

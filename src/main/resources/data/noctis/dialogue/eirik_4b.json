@@ -1,0 +1,61 @@
+{
+ "id": "eirik_4b",
+ "nodes": {
+  "dream": {
+   "end": true,
+   "line": "noctis.dlg.eirik_4b.dream"
+  },
+  "silver": {
+   "end": true,
+   "line": "noctis.dlg.eirik_4b.silver"
+  },
+  "start": {
+   "line": "noctis.dlg.eirik_4b.start",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+6",
+      "give:noctis:rune_ward*1"
+     ],
+     "go": "woke",
+     "if": [
+      "flag:eirik_woke_him"
+     ],
+     "show": true,
+     "text": "noctis.dlg.eirik_4b.start.o1",
+     "why": "noctis.dlg.eirik_4b.start.o1.why"
+    },
+    {
+     "do": [
+      "give:noctis:silver_ingot*4",
+      "esteem:bjorn:-2",
+      "conscience:+1"
+     ],
+     "go": "silver",
+     "text": "noctis.dlg.eirik_4b.start.o2"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "ripple:4d:set_eirik_bear_dreams"
+     ],
+     "go": "dream",
+     "text": "noctis.dlg.eirik_4b.start.o3"
+    }
+   ]
+  },
+  "woke": {
+   "end": true,
+   "line": "noctis.dlg.eirik_4b.woke"
+  }
+ },
+ "speaker": "eirik",
+ "tags": [
+  "char:eirik",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_eirik_3",
+  "needs:!flag:eirik_last_cup"
+ ]
+}

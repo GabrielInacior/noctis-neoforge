@@ -1,0 +1,131 @@
+{
+ "id": "maren_post",
+ "nodes": {
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.maren_post.broken",
+   "speaker": "narrator"
+  },
+  "cast": {
+   "end": true,
+   "line": "noctis.dlg.maren_post.cast",
+   "speaker": "narrator"
+  },
+  "heir": {
+   "line": "noctis.dlg.maren_post.heir",
+   "options": [
+    {
+     "do": [
+      "give:noctis:elder_heart*1",
+      "flag:maren_face_kept",
+      "esteem:vesper:+12"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.maren_post.heir.o1"
+    },
+    {
+     "do": [
+      "flag:maren_face_broken",
+      "conscience:+2",
+      "esteem:vesper:-20",
+      "give:noctis:bloodstone*8"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.maren_post.heir.o2"
+    }
+   ]
+  },
+  "mother": {
+   "end": true,
+   "line": "noctis.dlg.maren_post.mother"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.maren_post.nothing"
+  },
+  "start": {
+   "line": "noctis.dlg.maren_post.start",
+   "options": [
+    {
+     "do": [
+      "flag:maren_face_kept",
+      "conscience:-1",
+      "esteem:vesper:+10",
+      "rumour:player_mercy"
+     ],
+     "go": "cast",
+     "text": "noctis.dlg.maren_post.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:maren_face_broken",
+      "conscience:+2",
+      "esteem:vesper:-15",
+      "grudge:+10",
+      "rumour:player_cruel"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.maren_post.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "heir",
+     "if": [
+      "flag:maren_pledged"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_post.start.o3",
+     "why": "noctis.dlg.maren_post.start.o3.why"
+    },
+    {
+     "go": "words",
+     "text": "noctis.dlg.maren_post.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "words": {
+   "line": "noctis.dlg.maren_post.words",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "flag:maren_face_kept"
+     ],
+     "go": "mother",
+     "text": "noctis.dlg.maren_post.words.o1"
+    },
+    {
+     "do": [
+      "flag:maren_face_kept",
+      "give:noctis:fang_pendant*1"
+     ],
+     "go": "young",
+     "text": "noctis.dlg.maren_post.words.o2"
+    },
+    {
+     "do": [
+      "flag:maren_face_broken",
+      "conscience:+1"
+     ],
+     "go": "nothing",
+     "text": "noctis.dlg.maren_post.words.o3"
+    }
+   ]
+  },
+  "young": {
+   "end": true,
+   "line": "noctis.dlg.maren_post.young"
+  }
+ },
+ "speaker": "maren",
+ "tags": [
+  "faction:vesper",
+  "boss:maren",
+  "phase:post",
+  "kind:boss",
+  "needs:flag:boss_maren_slain",
+  "trigger:boss_post"
+ ]
+}

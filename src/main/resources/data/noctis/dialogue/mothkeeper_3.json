@@ -1,0 +1,91 @@
+{
+ "id": "mothkeeper_3",
+ "nodes": {
+  "confess": {
+   "line": "noctis.dlg.mothkeeper_3.confess",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "rest",
+     "text": "noctis.dlg.mothkeeper_3.confess.o1"
+    },
+    {
+     "go": "stay",
+     "text": "noctis.dlg.mothkeeper_3.confess.o2"
+    }
+   ]
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.mothkeeper_3.out",
+   "speaker": "narrator"
+  },
+  "rest": {
+   "line": "noctis.dlg.mothkeeper_3.rest",
+   "options": [
+    {
+     "do": [
+      "flag:mothkeeper_at_rest",
+      "conscience:-2",
+      "give:noctis:spirit_pearl*2"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.mothkeeper_3.rest.o1",
+     "weight": "major"
+    },
+    {
+     "go": "stay",
+     "text": "noctis.dlg.mothkeeper_3.rest.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.mothkeeper_3.start",
+   "options": [
+    {
+     "go": "rest",
+     "text": "noctis.dlg.mothkeeper_3.start.o1"
+    },
+    {
+     "go": "stay",
+     "text": "noctis.dlg.mothkeeper_3.start.o2"
+    },
+    {
+     "go": "confess",
+     "if": [
+      "flag:mothkeeper_read_letter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.mothkeeper_3.start.o3",
+     "why": "noctis.dlg.mothkeeper_3.start.o3.why"
+    }
+   ]
+  },
+  "stay": {
+   "line": "noctis.dlg.mothkeeper_3.stay",
+   "options": [
+    {
+     "do": [
+      "flag:mothkeeper_stays",
+      "ripple:12d:young_remember",
+      "give:minecraft:candle*6"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.mothkeeper_3.stay.o1",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "mothkeeper",
+ "tags": [
+  "char:mothkeeper",
+  "arc:3",
+  "needs:flag:seen_mothkeeper_2",
+  "needs:flag:mothkeeper_letter",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

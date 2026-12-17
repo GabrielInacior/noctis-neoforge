@@ -1,0 +1,112 @@
+{
+ "id": "bellamy_3",
+ "nodes": {
+  "agathe": {
+   "line": "noctis.dlg.bellamy_3.agathe",
+   "options": [
+    {
+     "go": "explain",
+     "text": "noctis.dlg.bellamy_3.agathe.o1"
+    }
+   ]
+  },
+  "closed": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_3.closed"
+  },
+  "count": {
+   "line": "noctis.dlg.bellamy_3.count",
+   "options": [
+    {
+     "go": "explain",
+     "text": "noctis.dlg.bellamy_3.count.o1"
+    }
+   ]
+  },
+  "explain": {
+   "line": "noctis.dlg.bellamy_3.explain",
+   "options": [
+    {
+     "do": [
+      "flag:bellamy_cellar_closed",
+      "conscience:-1",
+      "esteem:vesper:-4",
+      "rumour:bellamy_cellar"
+     ],
+     "go": "closed",
+     "text": "noctis.dlg.bellamy_3.explain.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:bellamy_made_honest",
+      "esteem:vesper:+2"
+     ],
+     "go": "honest",
+     "text": "noctis.dlg.bellamy_3.explain.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.bellamy_3.explain.o3.confirm",
+     "do": [
+      "flag:bellamy_partner",
+      "conscience:+2",
+      "esteem:vesper:+5"
+     ],
+     "go": "partner",
+     "text": "noctis.dlg.bellamy_3.explain.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "honest": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_3.honest"
+  },
+  "partner": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_3.partner"
+  },
+  "start": {
+   "line": "noctis.dlg.bellamy_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:bellamy_infirmary_truth"
+     ],
+     "go": "explain",
+     "text": "noctis.dlg.bellamy_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:bellamy_infirmary_truth"
+     ],
+     "go": "agathe",
+     "text": "noctis.dlg.bellamy_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:bellamy_infirmary_truth",
+      "conscience:+1"
+     ],
+     "go": "count",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bellamy_3.start.o3",
+     "why": "noctis.dlg.bellamy_3.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "bellamy",
+ "tags": [
+  "char:bellamy",
+  "faction:vesper",
+  "arc:3",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_bellamy_2"
+ ]
+}

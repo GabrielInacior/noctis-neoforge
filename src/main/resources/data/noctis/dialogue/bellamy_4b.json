@@ -1,0 +1,80 @@
+{
+ "id": "bellamy_4b",
+ "nodes": {
+  "family": {
+   "line": "noctis.dlg.bellamy_4b.family",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "esteem:vesper:+4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_4b.family.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "letter": {
+   "line": "noctis.dlg.bellamy_4b.letter",
+   "options": [
+    {
+     "do": [
+      "give:noctis:vintage_noble*1",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_4b.letter.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:vesper:+3",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_4b.letter.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.bellamy_4b.start",
+   "options": [
+    {
+     "go": "letter",
+     "text": "noctis.dlg.bellamy_4b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "unread",
+     "text": "noctis.dlg.bellamy_4b.start.o2"
+    },
+    {
+     "go": "family",
+     "if": [
+      "conscience<=-1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bellamy_4b.start.o3",
+     "why": "noctis.dlg.bellamy_4b.start.o3.why"
+    }
+   ]
+  },
+  "unread": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_4b.unread"
+  }
+ },
+ "speaker": "bellamy",
+ "tags": [
+  "char:bellamy",
+  "faction:vesper",
+  "arc:4b",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_bellamy_3",
+  "needs:flag:bellamy_made_honest"
+ ]
+}

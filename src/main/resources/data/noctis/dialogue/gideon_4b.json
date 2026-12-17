@@ -1,0 +1,77 @@
+{
+ "id": "gideon_4b",
+ "nodes": {
+  "day": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4b.day"
+  },
+  "favours": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4b.favours"
+  },
+  "right": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4b.right"
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.gideon_4b.sold"
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "quest.start:funeral",
+      "rumour:player_cruel"
+     ],
+     "go": "sold",
+     "if": [
+      "flag:gideon_sold"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_4b.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.gideon_4b.start.o1.why"
+    },
+    {
+     "do": [
+      "give:minecraft:emerald*24",
+      "rumour:player_feared",
+      "conscience:+2"
+     ],
+     "go": "favours",
+     "if": [
+      "flag:gideon_player_holds"
+     ],
+     "text": "noctis.dlg.gideon_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:amends",
+      "conscience:-1"
+     ],
+     "go": "right",
+     "text": "noctis.dlg.gideon_4b.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "day",
+     "text": "noctis.dlg.gideon_4b.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:4b",
+  "needs:flag:seen_gideon_3",
+  "needs:!flag:gideon_burned"
+ ]
+}

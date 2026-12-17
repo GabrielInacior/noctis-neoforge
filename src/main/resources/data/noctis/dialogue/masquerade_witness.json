@@ -1,0 +1,96 @@
+{
+ "id": "masquerade_witness",
+ "nodes": {
+  "deny": {
+   "line": "noctis.dlg.masquerade_witness.deny",
+   "options": [
+    {
+     "do": [
+      "flag:lied_witness"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.masquerade_witness.deny.o1"
+    },
+    {
+     "do": [
+      "flag:dominated_witness",
+      "conscience:+1"
+     ],
+     "go": "dominate",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.masquerade_witness.deny.o2",
+     "weight": "major",
+     "why": "noctis.dlg.masquerade_witness.deny.o2.why"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.masquerade_witness.deny.o3"
+    }
+   ]
+  },
+  "dominate": {
+   "end": true,
+   "line": "noctis.dlg.masquerade_witness.dominate"
+  },
+  "explain": {
+   "end": true,
+   "line": "noctis.dlg.masquerade_witness.explain"
+  },
+  "kill": {
+   "end": true,
+   "line": "noctis.dlg.masquerade_witness.kill"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.masquerade_witness.lie"
+  },
+  "start": {
+   "line": "noctis.dlg.masquerade_witness.start",
+   "options": [
+    {
+     "go": "deny",
+     "text": "noctis.dlg.masquerade_witness.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "ripple:3d:witness_talks"
+     ],
+     "go": "threat",
+     "text": "noctis.dlg.masquerade_witness.start.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.masquerade_witness.start.o3.confirm",
+     "do": [
+      "conscience:+2",
+      "flag:murdered_witness"
+     ],
+     "go": "kill",
+     "text": "noctis.dlg.masquerade_witness.start.o3",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "flag:told_truth"
+     ],
+     "go": "explain",
+     "text": "noctis.dlg.masquerade_witness.start.o4",
+     "weight": "major"
+    }
+   ]
+  },
+  "threat": {
+   "end": true,
+   "line": "noctis.dlg.masquerade_witness.threat"
+  }
+ },
+ "speaker": "npc",
+ "tags": [
+  "masquerade"
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "calliope_2",
+ "nodes": {
+  "footman": {
+   "line": "noctis.dlg.calliope_2.footman",
+   "options": [
+    {
+     "do": [
+      "quest.start:masquerade",
+      "flag:calliope_girl_spared"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.calliope_2.footman.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:calliope_girl_spared",
+      "conscience:-1"
+     ],
+     "go": "spared",
+     "text": "noctis.dlg.calliope_2.footman.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "girl": {
+   "line": "noctis.dlg.calliope_2.girl",
+   "options": [
+    {
+     "do": [
+      "flag:calliope_girl_spared",
+      "conscience:-2",
+      "esteem:vesper:-2"
+     ],
+     "go": "spared",
+     "text": "noctis.dlg.calliope_2.girl.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:calliope_girl_reported",
+      "conscience:+2",
+      "esteem:vesper:+5",
+      "rumour:masq_witness_talks",
+      "ripple:5d:witness_talks"
+     ],
+     "go": "reported",
+     "text": "noctis.dlg.calliope_2.girl.o2",
+     "weight": "major"
+    },
+    {
+     "go": "footman",
+     "text": "noctis.dlg.calliope_2.girl.o3"
+    }
+   ]
+  },
+  "lilin": {
+   "line": "noctis.dlg.calliope_2.lilin",
+   "options": [
+    {
+     "go": "girl",
+     "text": "noctis.dlg.calliope_2.lilin.o1"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.calliope_2.refuse"
+  },
+  "reported": {
+   "end": true,
+   "line": "noctis.dlg.calliope_2.reported"
+  },
+  "spared": {
+   "end": true,
+   "line": "noctis.dlg.calliope_2.spared"
+  },
+  "start": {
+   "line": "noctis.dlg.calliope_2.start",
+   "options": [
+    {
+     "go": "wording",
+     "text": "noctis.dlg.calliope_2.start.o1"
+    },
+    {
+     "go": "girl",
+     "text": "noctis.dlg.calliope_2.start.o2"
+    },
+    {
+     "go": "lilin",
+     "if": [
+      "line:lilin"
+     ],
+     "show": true,
+     "text": "noctis.dlg.calliope_2.start.o3",
+     "why": "noctis.dlg.calliope_2.start.o3.why"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:vesper:-3"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.calliope_2.start.o4"
+    }
+   ]
+  },
+  "wording": {
+   "line": "noctis.dlg.calliope_2.wording",
+   "options": [
+    {
+     "go": "girl",
+     "text": "noctis.dlg.calliope_2.wording.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "char:calliope",
+  "faction:vesper",
+  "arc:2",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_calliope_1"
+ ]
+}

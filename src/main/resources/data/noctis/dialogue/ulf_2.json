@@ -1,0 +1,148 @@
+{
+ "id": "ulf_2",
+ "nodes": {
+  "arrows": {
+   "end": true,
+   "line": "noctis.dlg.ulf_2.arrows"
+  },
+  "barrel": {
+   "line": "noctis.dlg.ulf_2.barrel",
+   "options": [
+    {
+     "do": [
+      "flag:ulf_sells_to_vesper",
+      "quest.start:escort"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.ulf_2.barrel.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:ulf_sells_to_vesper",
+      "esteem:-2"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.ulf_2.barrel.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "blind": {
+   "end": true,
+   "line": "noctis.dlg.ulf_2.blind",
+   "speaker": "narrator"
+  },
+  "confess": {
+   "line": "noctis.dlg.ulf_2.confess",
+   "options": [
+    {
+     "do": [
+      "flag:ulf_sells_to_vesper",
+      "esteem:+5"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ulf_2.confess.o1"
+    },
+    {
+     "do": [
+      "flag:ulf_sells_to_vesper"
+     ],
+     "go": "arrows",
+     "text": "noctis.dlg.ulf_2.confess.o2"
+    }
+   ]
+  },
+  "haggle": {
+   "line": "noctis.dlg.ulf_2.haggle",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "conscience:+1"
+     ],
+     "go": "road",
+     "text": "noctis.dlg.ulf_2.haggle.o1",
+     "weight": "major"
+    },
+    {
+     "go": "barrel",
+     "text": "noctis.dlg.ulf_2.haggle.o2"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.ulf_2.no"
+  },
+  "road": {
+   "line": "noctis.dlg.ulf_2.road",
+   "options": [
+    {
+     "go": "barrel",
+     "text": "noctis.dlg.ulf_2.road.o1"
+    },
+    {
+     "do": [
+      "flag:ulf_blind_run",
+      "conscience:+1",
+      "esteem:+4"
+     ],
+     "go": "blind",
+     "text": "noctis.dlg.ulf_2.road.o2"
+    },
+    {
+     "go": "confess",
+     "if": [
+      "esteem>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_2.road.o3",
+     "why": "noctis.dlg.ulf_2.road.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.ulf_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "road",
+     "text": "noctis.dlg.ulf_2.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "barrel",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_2.start.o2",
+     "why": "noctis.dlg.ulf_2.start.o2.why"
+    },
+    {
+     "go": "haggle",
+     "text": "noctis.dlg.ulf_2.start.o3"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.ulf_2.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "ulf",
+ "tags": [
+  "char:ulf",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_ulf_1"
+ ]
+}

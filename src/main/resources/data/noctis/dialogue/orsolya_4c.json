@@ -1,0 +1,61 @@
+{
+ "id": "orsolya_4c",
+ "nodes": {
+  "join": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4c.join"
+  },
+  "owe": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4c.owe"
+  },
+  "pay": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4c.pay"
+  },
+  "start": {
+   "line": "noctis.dlg.orsolya_4c.start",
+   "options": [
+    {
+     "do": [
+      "give:noctis:veil_silver*8",
+      "esteem:pale:+2"
+     ],
+     "go": "pay",
+     "text": "noctis.dlg.orsolya_4c.start.o1"
+    },
+    {
+     "do": [
+      "flag:orsolya_sworn",
+      "rumour:orsolya_wakes"
+     ],
+     "go": "join",
+     "if": [
+      "esteem>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_4c.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.orsolya_4c.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:pale:+1"
+     ],
+     "go": "owe",
+     "text": "noctis.dlg.orsolya_4c.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "orsolya",
+ "tags": [
+  "char:orsolya",
+  "faction:pale",
+  "arc:4c",
+  "kind:arc",
+  "needs:flag:seen_orsolya_3",
+  "needs:flag:orsolya_waiting"
+ ]
+}

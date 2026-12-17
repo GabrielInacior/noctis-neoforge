@@ -1,0 +1,118 @@
+{
+ "id": "chv_6b",
+ "nodes": {
+  "blood": {
+   "line": "noctis.dlg.chv_6b.blood",
+   "options": [
+    {
+     "do": [
+      "flag:chv_lucan_saved",
+      "flag:chv_accounted",
+      "conscience:-2",
+      "esteem:+3"
+     ],
+     "go": "surety",
+     "text": "noctis.dlg.chv_6b.blood.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "cell": {
+   "line": "noctis.dlg.chv_6b.cell",
+   "options": [
+    {
+     "go": "confess",
+     "text": "noctis.dlg.chv_6b.cell.o1"
+    },
+    {
+     "go": "blood",
+     "if": [
+      "flag:chv_fed_sire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_6b.cell.o2",
+     "why": "noctis.dlg.chv_6b.cell.o2.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "condemn": {
+   "end": true,
+   "line": "noctis.dlg.chv_6b.condemn",
+   "speaker": "narrator"
+  },
+  "confess": {
+   "line": "noctis.dlg.chv_6b.confess",
+   "options": [
+    {
+     "do": [
+      "flag:chv_lucan_saved",
+      "flag:chv_accounted",
+      "conscience:-1",
+      "esteem:vesper:-4"
+     ],
+     "go": "surety",
+     "text": "noctis.dlg.chv_6b.confess.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_lucan_condemned",
+      "flag:chv_accounted",
+      "conscience:+1",
+      "esteem:vesper:+6"
+     ],
+     "go": "condemn",
+     "text": "noctis.dlg.chv_6b.confess.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chv_6b.start",
+   "options": [
+    {
+     "go": "cell",
+     "text": "noctis.dlg.chv_6b.start.o1"
+    },
+    {
+     "do": [
+      "flag:chv_lucan_saved",
+      "flag:chv_accounted",
+      "conscience:-1",
+      "esteem:vesper:-4"
+     ],
+     "go": "surety",
+     "text": "noctis.dlg.chv_6b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_lucan_condemned",
+      "flag:chv_accounted",
+      "conscience:+2",
+      "esteem:vesper:+6"
+     ],
+     "go": "condemn",
+     "text": "noctis.dlg.chv_6b.start.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "surety": {
+   "end": true,
+   "line": "noctis.dlg.chv_6b.surety"
+  }
+ },
+ "speaker": "seraphine",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:seraphine",
+  "arc:6b",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_5",
+  "needs:!flag:chv_has_proof",
+  "needs:!flag:chv_accounted"
+ ]
+}

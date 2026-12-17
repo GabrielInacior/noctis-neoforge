@@ -1,0 +1,61 @@
+{
+ "id": "scribe_4b",
+ "nodes": {
+  "alive": {
+   "end": true,
+   "line": "noctis.dlg.scribe_4b.alive"
+  },
+  "club": {
+   "end": true,
+   "line": "noctis.dlg.scribe_4b.club"
+  },
+  "name": {
+   "end": true,
+   "line": "noctis.dlg.scribe_4b.name"
+  },
+  "start": {
+   "line": "noctis.dlg.scribe_4b.start",
+   "options": [
+    {
+     "go": "alive",
+     "text": "noctis.dlg.scribe_4b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "ripple:7d:set_scribe_guarded"
+     ],
+     "go": "name",
+     "if": [
+      "flag:scribe_disgraced"
+     ],
+     "show": true,
+     "text": "noctis.dlg.scribe_4b.start.o2",
+     "why": "noctis.dlg.scribe_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "take:noctis:silver_ingot*1",
+      "esteem:+4"
+     ],
+     "go": "club",
+     "if": [
+      "item:noctis:silver_ingot*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.scribe_4b.start.o3",
+     "why": "noctis.dlg.scribe_4b.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "scribe",
+ "tags": [
+  "char:scribe",
+  "faction:dawn",
+  "arc:4b",
+  "kind:masq",
+  "needs:flag:seen_scribe_3",
+  "needs:flag:masq_scribe_silenced"
+ ]
+}

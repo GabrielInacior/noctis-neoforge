@@ -1,0 +1,85 @@
+{
+ "id": "fenwick_2",
+ "nodes": {
+  "ledger": {
+   "line": "noctis.dlg.fenwick_2.ledger",
+   "options": [
+    {
+     "do": [
+      "flag:fenwick_read_ledger",
+      "conscience:+1"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.fenwick_2.ledger.o1"
+    },
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "shut",
+     "text": "noctis.dlg.fenwick_2.ledger.o2"
+    }
+   ]
+  },
+  "paid": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_2.paid"
+  },
+  "pick": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_2.pick"
+  },
+  "read": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_2.read",
+   "speaker": "narrator"
+  },
+  "shut": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_2.shut"
+  },
+  "start": {
+   "line": "noctis.dlg.fenwick_2.start",
+   "options": [
+    {
+     "do": [
+      "take:noctis:nightshade*6",
+      "flag:fenwick_supplied",
+      "give:noctis:vintage_noble*2",
+      "esteem:+6"
+     ],
+     "go": "paid",
+     "if": [
+      "item:noctis:nightshade*6"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_2.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.fenwick_2.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:fenwick_supplied",
+      "quest.start:supply",
+      "esteem:+3"
+     ],
+     "go": "pick",
+     "text": "noctis.dlg.fenwick_2.start.o2"
+    },
+    {
+     "go": "ledger",
+     "text": "noctis.dlg.fenwick_2.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "fenwick",
+ "tags": [
+  "char:fenwick",
+  "faction:thorns",
+  "arc:2",
+  "kind:arc",
+  "needs:level>=55",
+  "needs:flag:seen_fenwick_1"
+ ]
+}

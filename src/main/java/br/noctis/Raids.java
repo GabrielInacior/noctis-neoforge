@@ -132,11 +132,19 @@ final class Raids extends SavedData {
     String name;
     int faction, trait, rank = 1, kills;
     boolean alive = true;
+    /**
+     * The Nemesis this lieutenant is (null for one invented outside the roster), and the traits of it that RaidForces.champion
+     * plays: a mask over the first three traits of its pact (bits 0 to 2). The roster of Nemeses is the source of truth; this
+     * object is the raid's view of one of them and is still what old calls build.
+     */
+    UUID nemesis;
+    int mask;
 
     Champion(String name, int faction, int trait, int rank, int kills, boolean alive) {
       this.name = name;
       this.faction = faction;
       this.trait = trait;
+      this.mask = 1 << Math.clamp(trait, 0, 2);
       this.rank = Math.clamp(rank, 1, 5);
       this.kills = kills;
       this.alive = alive;
@@ -150,15 +158,31 @@ final class Raids extends SavedData {
       t.putInt("r", rank);
       t.putInt("k", kills);
       t.putBoolean("a", alive);
+      if (nemesis != null) t.putString("nm", nemesis.toString());
+      t.putInt("tm", mask);
       return t;
     }
 
     static Champion load(CompoundTag t) {
-      return new Champion(t.getStringOr("n", "?"), t.getIntOr("f", 0), t.getIntOr("t", 0), t.getIntOr("r", 1), t.getIntOr("k", 0), t.getBooleanOr("a", true));
+      var c = new Champion(t.getStringOr("n", "?"), t.getIntOr("f", 0), t.getIntOr("t", 0), t.getIntOr("r", 1), t.getIntOr("k", 0), t.getBooleanOr("a", true));
+      c.nemesis = NemesisData.uuid(t.getStringOr("nm", ""));
+      c.mask = t.getIntOr("tm", c.mask) & 7;
+      return c;
     }
 
     Champion copy() {
-      return new Champion(name, faction, trait, rank, kills, alive);
+      var c = new Champion(name, faction, trait, rank, kills, alive);
+      c.nemesis = nemesis;
+      c.mask = mask;
+      return c;
+    }
+
+    /** The raid's view of a Nemesis: its name, rank and kills, and the champion traits (the first three of its pact) it carries. */
+    static Champion of(NemesisData.Rec n) {
+      var c = new Champion(n.name, n.faction, Math.max(0, NemesisTraits.coded(n.traits)), n.rank, n.kills, true);
+      c.nemesis = n.id;
+      c.mask = n.traits & 7;
+      return c;
     }
   }
 
@@ -566,6 +590,20 @@ final class Raids extends SavedData {
 
   // ------------------------------------------------------------------ queries
 
+  /** Is a raid of a faction other than {@code notFaction} fighting at this player's home now? */
+  boolean underAttack(UUID player, int notFaction) {
+    for (var r : raids) if (r.live() && player.equals(r.player) && r.phase == Phase.WAVES && r.faction != notFaction) return true;
+    return false;
+  }
+
+  /** A leader ran from the field: it is no longer counted, and the line feels it. */
+  void unitFled(net.minecraft.world.entity.Mob m) {
+    for (var r : raids) if (r.units.remove(m.getUUID())) {
+      r.morale = Math.max(0, r.morale - 25);
+      setDirty();
+    }
+  }
+
   Raid raidOf(UUID player) {
     for (var r : raids) if (r.live() && r.player.equals(player)) return r;
     return null;
@@ -618,7 +656,14 @@ final class Raids extends SavedData {
 
   /** A champion for a raid: the survivor of an earlier raid of this faction when there is one, else a new name from the pact's list. */
   Champion champion(int faction, int seed, int salt, boolean reuse) {
-    if (reuse) for (var c : roster) if (c.faction == faction && c.alive && !inUse(c.name)) return c.copy();
+    if (reuse)
+      for (var c : roster)
+        if (c.faction == faction && c.alive && !inUse(c.name)) {
+          // an invented lieutenant is never tied to the Nemesis roster, whatever the old roster remembers
+          var copy = c.copy();
+          copy.nemesis = null;
+          return copy;
+        }
     int bloc = WorldBrain.bloc(faction);
     var list = NAMES[bloc];
     for (int i = 0; i < list.length; i++) {
@@ -626,6 +671,32 @@ final class Raids extends SavedData {
       if (!inUse(name)) return new Champion(name, faction, Math.floorMod(seed >> 3, 3), 1, 0, true);
     }
     return new Champion(list[0], faction, 0, 1, 0, true);
+  }
+
+  /**
+   * The commander and the champion of a raid come from the roster of Nemeses (docs/NEMESIS.md): living, free, of the rank the strength
+   * of the raid asks for (commander 2 to 4, champion one higher), else the nearest; a fresh grunt who earns a name enters the roster
+   * only when no one is free. False when the system is off or the faction's book is full: the old invented lieutenants are used then.
+   */
+  private boolean leaders(MinecraftServer s, Raid r, long now) {
+    if (!Nemesis.enabled()) return false;
+    var d = Nemesis.data(s);
+    long t = Nemesis.clock(d, now);
+    var busy = new java.util.HashSet<UUID>();
+    for (var o : raids) {
+      if (!o.live()) continue;
+      if (o.commander != null && o.commander.nemesis != null) busy.add(o.commander.nemesis);
+      if (o.champion != null && o.champion.nemesis != null) busy.add(o.champion.nemesis);
+    }
+    int base = Math.clamp(2 + r.strength / 34, 2, 4);
+    var c = Nemesis.leader(d, r.faction, base, t, n -> busy.contains(n.id));
+    if (c == null) return false;
+    busy.add(c.id);
+    var h = Nemesis.leader(d, r.faction, base + 1, t, n -> busy.contains(n.id));
+    if (h == null) return false;
+    r.commander = Champion.of(c);
+    r.champion = Champion.of(h);
+    return true;
   }
 
   private boolean inUse(String name) {
@@ -847,9 +918,11 @@ final class Raids extends SavedData {
     r.t[3] = assault + WINDOW_LEN[bloc];
     r.strength = strengthOf(grudge, Web.level(p), o == null ? 2 : o.tier, bloc, assault);
     r.route = route(r.ox, r.oz, r.tx, r.tz, r.seed);
-    r.commander = champion(f, r.seed, 0, false);
-    r.champion = champion(f, r.seed, 1, true);
-    if (r.commander.name.equals(r.champion.name)) r.champion = champion(f, r.seed + 1, 2, false);
+    if (!leaders(s, r, now)) {
+      r.commander = champion(f, r.seed, 0, false);
+      r.champion = champion(f, r.seed, 1, true);
+      if (r.commander.name.equals(r.champion.name)) r.champion = champion(f, r.seed + 1, 2, false);
+    }
     r.px = r.ox;
     r.py = r.oy;
     r.pz = r.oz;
@@ -879,6 +952,8 @@ final class Raids extends SavedData {
         for (var r : new ArrayList<>(book.raids)) if (r.live()) book.resolve(s, b, r, Outcome.ABORTED, now, false);
         book.raids.removeIf(r -> !r.live());
       }
+      // the way out of a grudge does not depend on the raid switch: truces, atonements and duels keep their clock and emissaries still come
+      Peace.step(s, b, book, now);
       return;
     }
     long t0 = System.nanoTime();
@@ -1045,7 +1120,18 @@ final class Raids extends SavedData {
       r.strength = Math.max(10, r.strength - 4);
       delay(r, 6000, now);
     }
+    spies(s, r, captured, now);
     setDirty();
+  }
+
+  /** A spymaster's plan is only as good as its spies. */
+  void spies(MinecraftServer s, Raid r, boolean captured, long now) {
+    if (s == null || !NemesisQuirks.leads(s, r, 0, 5)) return;
+    r.strength = Math.max(10, r.strength - (captured ? 30 : 10));
+    if (captured) {
+      delay(r, 48000, now);
+      NemesisQuirks.spyCaught(s, r);
+    }
   }
 
   /** Pushes the raid back: the assault moves to the next time its pact attacks after the delay. Only the phases still to come move. */
@@ -1115,18 +1201,9 @@ final class Raids extends SavedData {
     int bloc = WorldBrain.bloc(r.faction);
     double ax = RaidForces.approach(r);
     double x = (p != null ? p.getX() : r.tx) + Math.cos(ax) * 44, z = (p != null ? p.getZ() : r.tz) + Math.sin(ax) * 44, y = p != null ? p.getY() : r.ty;
-    float pitch = .7f + stage * .12f;
-    switch (bloc) {
-      case 0 -> {
-        l.playSound(null, x, y, z, Sounds.get("gate.heartbeat"), SoundSource.HOSTILE, 5f, pitch);
-        l.playSound(null, x, y, z, Sounds.get("art.bat_swarm"), SoundSource.HOSTILE, 4f, pitch);
-      }
-      case 1 -> l.playSound(null, x, y, z, Sounds.get("art.howl"), SoundSource.HOSTILE, 6f, pitch + .2f);
-      default -> {
-        l.playSound(null, x, y, z, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 6f, pitch);
-        l.playSound(null, x, y, z, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 6f, pitch + .1f);
-      }
-    }
+    // The intensity is in the file: far warnings, the last day, then the arrival.
+    String side = bloc == 0 ? "vampire" : bloc == 1 ? "wolf" : "hunter";
+    l.playSound(null, x, y, z, Sounds.get("raid.horn." + side + ".i" + (stage <= 1 ? 1 : stage == 2 ? 2 : 3)), SoundSource.HOSTILE, 6f, 1f);
   }
 
   /** The banner of the faction at the edge of the land, 46 blocks from the home toward the staging settlement. One block, taken down when the raid is over. */
@@ -1363,8 +1440,7 @@ final class Raids extends SavedData {
     }
     // is anyone there to fight it? The ground must be loaded and a player near, else the brain settles it in its own books
     if (r.waveState == 0 && now >= r.waveAt) {
-      boolean here = p != null && p.level() == l && p.distanceToSqr(r.tx, r.ty, r.tz) < 128.0 * 128.0 || near(l, r, 128, r.tx, r.tz);
-      if (!here || !l.hasChunkAt(r.target())) {
+      if (!watched(l, r, p)) {
         resolveAbstract(s, b, r, now);
         return;
       }
@@ -1375,6 +1451,11 @@ final class Raids extends SavedData {
       int live = 0;
       boolean undefended = true;
       for (var id : r.units) if (l.getEntity(id) instanceof Mob m && m.isAlive()) live++;
+      // bodies the world cannot find are not dead ones (a death takes the body off the list): with nobody watching, their chunk is gone and the fight is settled in the books, never counted as a rout of the wave
+      if (live == 0 && !r.units.isEmpty() && !watched(l, r, p)) {
+        resolveAbstract(s, b, r, now);
+        return;
+      }
       if (p != null && p.isAlive() && p.level() == l && p.distanceToSqr(r.tx, r.ty, r.tz) < 12 * 12) undefended = false;
       int inside = 0;
       for (var id : r.units)
@@ -1407,6 +1488,12 @@ final class Raids extends SavedData {
         if (p != null) Noctis.say(p, T.tr("§7The attackers fall back. Horns call up the next wave."));
       }
     }
+  }
+
+  /** Is anyone there to see the fight at the target, with its ground loaded? Else the brain settles it in its own books. */
+  static boolean watched(ServerLevel l, Raid r, ServerPlayer p) {
+    boolean here = p != null && p.level() == l && p.distanceToSqr(r.tx, r.ty, r.tz) < 128.0 * 128.0 || near(l, r, 128, r.tx, r.tz);
+    return here && l.hasChunkAt(r.target());
   }
 
   /** A wave of the raid steps out: the first is the column itself, the others are composed afresh from a new look at the home. */
@@ -1531,6 +1618,7 @@ final class Raids extends SavedData {
         if (level != null && !abstractEnd) {
           r.loot = loot(level, r);
           r.captives = captive(b, level, r, now);
+          if (NemesisQuirks.leads(level.getServer(), r, 2, 8)) for (int extra = 0; extra < 2; extra++) r.captives += captive(b, level, r, now);
         } else if (abstractEnd) {
           r.loot = 1;
         }
@@ -1545,7 +1633,16 @@ final class Raids extends SavedData {
       }
       default -> {}
     }
-    // the roster: a lieutenant who lived grows in rank and is remembered; one who fell is struck from it
+    // the Nemesis roster: the leaders who lived earn or lose experience (the ones who fell were settled when they fell)
+    var result = switch (o) {
+      case REPELLED, TURNED_BACK -> Nemesis.Result.REPELLED;
+      case BREACHED -> Nemesis.Result.BREACHED;
+      case STALEMATE -> Nemesis.Result.STALEMATE;
+      default -> null;
+    };
+    if (result != null && Nemesis.enabled()) for (var c : new Champion[] {r.commander, r.champion}) if (c != null && c.alive && c.nemesis != null) Nemesis.raidEnd(s, c.nemesis, result, now);
+    Quests.onRaid(s, r.player, r.faction, o);
+    // the raid's own roster: a lieutenant who lived grows in rank and is remembered; one who fell is struck from it
     for (var c : new Champion[] {r.commander, r.champion}) if (c != null && (o == Outcome.REPELLED || o == Outcome.BREACHED || o == Outcome.STALEMATE || o == Outcome.TURNED_BACK)) remember(c, o == Outcome.BREACHED);
     r.phase = Phase.DONE;
     resolved++;
@@ -1749,11 +1846,19 @@ final class Raids extends SavedData {
     }
     r.morale = Math.max(0, r.morale - 3);
     if (role == Role.COMMANDER) {
-      if (r.commander != null) r.commander.alive = false;
+      if (r.commander != null) {
+        r.commander.alive = false;
+        if (r.commander.nemesis != null) Nemesis.raidDeath(l.getServer(), r.commander.nemesis, l, byPlayer ? r.player : null, m.blockPosition(), now);
+      }
       r.morale = Math.max(0, r.morale - 45);
+      if (r.commander != null && NemesisQuirks.drills(l.getServer(), r.commander.nemesis)) r.morale = Math.max(0, r.morale - 45);
     } else if (role == Role.CHAMPION) {
-      if (r.champion != null) r.champion.alive = false;
+      if (r.champion != null) {
+        r.champion.alive = false;
+        if (r.champion.nemesis != null) Nemesis.raidDeath(l.getServer(), r.champion.nemesis, l, byPlayer ? r.player : null, m.blockPosition(), now);
+      }
       r.morale = Math.max(0, r.morale - 25);
+      if (r.champion != null && NemesisQuirks.drills(l.getServer(), r.champion.nemesis)) r.morale = Math.max(0, r.morale - 25);
     }
     if (r.morale <= 25 && !r.rout && (r.phase == Phase.MARCH || r.phase == Phase.WAVES)) {
       r.rout = true;
@@ -1764,18 +1869,32 @@ final class Raids extends SavedData {
     setDirty();
   }
 
-  /** A raid body that wakes up in a world where its raid is over (or never was) leaves at once. */
+  /**
+   * A raid body that wakes up in a world where its raid is over (or never was) leaves at once. So does one that is read
+   * back from a chunk while its raid goes on but no longer lists it: the column left the world while the body's chunk was
+   * unloaded (the roster was cleared without it), and it would march beside the new column unled and uncounted. A
+   * messenger of a faction that is no longer on the books leaves the same way.
+   */
   static void onJoin(EntityJoinLevelEvent e) {
     if (e.getLevel().isClientSide() || !(e.getLevel() instanceof ServerLevel l)) return;
     var ent = e.getEntity();
     var tag = ent.getPersistentData();
     var id = tag.getStringOr("noctisRaid", "");
-    if (id.isEmpty()) id = tag.getStringOr("noctisGuest", "");
-    if (id.isEmpty()) return;
+    boolean guest = false;
+    if (id.isEmpty()) {
+      id = tag.getStringOr("noctisGuest", "");
+      guest = true;
+    }
+    if (id.isEmpty()) {
+      if (e.loadedFromDisk() && tag.getIntOr("noctisEmissary", 0) == 1 && !book(l).peace.hasEmissary(ent.getUUID(), l.getGameTime())) ent.discard();
+      return;
+    }
     try {
       var uid = UUID.fromString(id);
       var r = book(l).byId(uid);
-      if ((r == null || !r.live()) && !book(l).peace.owns(uid)) ent.discard();
+      if (r == null || !r.live()) {
+        if (!book(l).peace.owns(uid)) ent.discard();
+      } else if (e.loadedFromDisk() && !(guest ? r.guests : r.units).contains(ent.getUUID())) ent.discard();
     } catch (IllegalArgumentException ex) {
       ent.discard();
     }
@@ -1828,7 +1947,7 @@ final class Raids extends SavedData {
 
   /** Champion blows: the Blood Duellist drinks, nothing else needs the hit. */
   static void onHurt(LivingDamageEvent.Post e) {
-    if (e.getSource().getEntity() instanceof Mob m && RaidForces.unit(m)) RaidForces.onHit(m, e.getEntity(), e.getNewDamage());
+    if (e.getSource().getEntity() instanceof Mob m && RaidForces.unit(m)) RaidForces.onHit(m, e.getEntity(), e.getHealthDamage());
   }
 
   static void onIncoming(LivingIncomingDamageEvent e) {

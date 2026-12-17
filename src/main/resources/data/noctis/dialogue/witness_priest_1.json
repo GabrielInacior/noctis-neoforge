@@ -1,0 +1,119 @@
+{
+ "id": "witness_priest_1",
+ "nodes": {
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_1.broken",
+   "speaker": "narrator"
+  },
+  "doubt": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_1.doubt"
+  },
+  "feeding": {
+   "line": "noctis.dlg.witness_priest_1.feeding",
+   "options": [
+    {
+     "do": [
+      "flag:masq_witness_freed",
+      "flag:witness_priest_freed",
+      "ripple:3d:witness_talks"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.witness_priest_1.feeding.o1"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_priest_silenced",
+      "conscience:+1"
+     ],
+     "go": "doubt",
+     "text": "noctis.dlg.witness_priest_1.feeding.o2"
+    }
+   ]
+  },
+  "freed": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_1.freed"
+  },
+  "gazed": {
+   "end": true,
+   "line": "noctis.dlg.witness_priest_1.gazed"
+  },
+  "mercy": {
+   "line": "noctis.dlg.witness_priest_1.mercy",
+   "options": [
+    {
+     "do": [
+      "flag:masq_witness_freed",
+      "flag:witness_priest_freed",
+      "conscience:-1",
+      "ripple:3d:witness_talks"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.witness_priest_1.mercy.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_priest_silenced"
+     ],
+     "go": "doubt",
+     "text": "noctis.dlg.witness_priest_1.mercy.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.witness_priest_1.start",
+   "options": [
+    {
+     "go": "mercy",
+     "text": "noctis.dlg.witness_priest_1.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "feeding",
+     "text": "noctis.dlg.witness_priest_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_priest_silenced"
+     ],
+     "go": "gazed",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_priest_1.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.witness_priest_1.start.o3.why"
+    },
+    {
+     "confirm": "noctis.dlg.witness_priest_1.start.o4.confirm",
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_priest_silenced",
+      "flag:witness_priest_broken",
+      "conscience:+3",
+      "grudge:+5"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.witness_priest_1.start.o4",
+     "weight": "defining"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_priest",
+ "tags": [
+  "char:witness_priest",
+  "faction:dawn",
+  "arc:1",
+  "kind:masq"
+ ]
+}

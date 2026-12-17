@@ -247,7 +247,7 @@ final class GearEnergy {
   }
 
   static void hurt(LivingDamageEvent.Post e) {
-    if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || get(p, "path") == 0 || e.getSource().getEntity() == null) return;
+    if (!(e.getEntity() instanceof ServerPlayer p) || e.getHealthDamage() <= 0 || get(p, "path") == 0 || e.getSource().getEntity() == null) return;
     long time = p.level().getGameTime();
     if (time - data(p).getLongOr("gearhurt", -100L) < 10) return;
     double energy = Math.min(MAX_HURT, total(p).hurt);

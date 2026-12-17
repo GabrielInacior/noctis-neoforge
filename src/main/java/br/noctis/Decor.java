@@ -225,7 +225,8 @@ final class Decor {
       if (!taken.isEmpty()) return InteractionResult.SUCCESS;
       var seat = EntityType.ARMOR_STAND.create(l, EntitySpawnReason.TRIGGERED);
       if (seat == null) return InteractionResult.SUCCESS;
-      seat.snapTo(pos.getX() + .5, pos.getY() + piece.seat - .5, pos.getZ() + .5,
+      // A rider sits on the top of its vehicle, so the top of the stand goes at the seat surface.
+      seat.snapTo(pos.getX() + .5, pos.getY() + piece.seat - seat.getBbHeight(), pos.getZ() + .5,
           state.getValue(FACING).toYRot(), 0);
       seat.setInvisible(true);
       seat.setNoGravity(true);
@@ -244,7 +245,7 @@ final class Decor {
         || a.tickCount % 10 != 0
         || !a.entityTags().contains("noctis_seat")
         || a.level().isClientSide()) return;
-    var below = a.level().getBlockState(BlockPos.containing(a.getX(), a.getY() + .5, a.getZ()));
+    var below = a.level().getBlockState(BlockPos.containing(a.getX(), a.getY() + a.getBbHeight() - .2, a.getZ()));
     if (a.getPassengers().isEmpty() || !(below.getBlock() instanceof Prop)) a.discard();
   }
 }

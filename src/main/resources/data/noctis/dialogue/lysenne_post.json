@@ -1,0 +1,123 @@
+{
+ "id": "lysenne_post",
+ "nodes": {
+  "absolve": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_post.absolve",
+   "speaker": "narrator"
+  },
+  "candle": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_post.candle"
+  },
+  "liked": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_post.liked"
+  },
+  "names": {
+   "line": "noctis.dlg.lysenne_post.names",
+   "options": [
+    {
+     "do": [
+      "flag:lysenne_absolved",
+      "conscience:-2",
+      "esteem:vesper:+12",
+      "esteem:penitent:+10",
+      "rumour:player_mercy"
+     ],
+     "go": "absolve",
+     "text": "noctis.dlg.lysenne_post.names.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:lysenne_condemned",
+      "conscience:+2",
+      "rumour:player_feared"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.lysenne_post.names.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_post.nothing"
+  },
+  "penance": {
+   "line": "noctis.dlg.lysenne_post.penance",
+   "options": [
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "liked",
+     "text": "noctis.dlg.lysenne_post.penance.o1"
+    },
+    {
+     "do": [
+      "flag:lysenne_absolved",
+      "conscience:-2",
+      "esteem:vesper:+12",
+      "rumour:player_mercy"
+     ],
+     "go": "absolve",
+     "text": "noctis.dlg.lysenne_post.penance.o2"
+    }
+   ]
+  },
+  "refuse": {
+   "line": "noctis.dlg.lysenne_post.refuse",
+   "options": [
+    {
+     "go": "candle",
+     "text": "noctis.dlg.lysenne_post.refuse.o1"
+    },
+    {
+     "do": [
+      "grudge:+4"
+     ],
+     "go": "nothing",
+     "text": "noctis.dlg.lysenne_post.refuse.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.lysenne_post.start",
+   "options": [
+    {
+     "go": "names",
+     "text": "noctis.dlg.lysenne_post.start.o1"
+    },
+    {
+     "go": "penance",
+     "if": [
+      "flag:lysenne_confessed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lysenne_post.start.o2",
+     "why": "noctis.dlg.lysenne_post.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:lysenne_condemned",
+      "conscience:+2"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.lysenne_post.start.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "lysenne",
+ "tags": [
+  "faction:vesper",
+  "boss:lysenne",
+  "phase:post",
+  "kind:boss",
+  "needs:flag:boss_lysenne_slain",
+  "trigger:boss_post"
+ ]
+}

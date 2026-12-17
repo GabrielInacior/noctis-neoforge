@@ -381,11 +381,11 @@ final class Accessories {
   }
 
   static void dealt(LivingDamageEvent.Post e) {
-    if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || worn(p).isEmpty()) return;
+    if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getHealthDamage() <= 0 || worn(p).isEmpty()) return;
     double steal = stat(p, "lifesteal");
     if (steal > 0) {
       if (stat(p, "lowHpLifesteal") > 0 && p.getHealth() < p.getMaxHealth() * .3f) steal *= 2;
-      p.heal((float) (e.getNewDamage() * steal));
+      p.heal((float) (e.getHealthDamage() * steal));
     }
   }
 

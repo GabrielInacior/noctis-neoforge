@@ -1,0 +1,81 @@
+{
+ "id": "brenna_4c",
+ "nodes": {
+  "back": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4c.back"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4c.kept"
+  },
+  "liar": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4c.liar"
+  },
+  "start": {
+   "line": "noctis.dlg.brenna_4c.start",
+   "options": [
+    {
+     "go": "words",
+     "text": "noctis.dlg.brenna_4c.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "yarrow",
+     "text": "noctis.dlg.brenna_4c.start.o2"
+    },
+    {
+     "do": [
+      "give:noctis:packmate_charm*1",
+      "esteem:+10"
+     ],
+     "go": "back",
+     "if": [
+      "conscience<=-1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_4c.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.brenna_4c.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "words": {
+   "line": "noctis.dlg.brenna_4c.words",
+   "options": [
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.brenna_4c.words.o1"
+    },
+    {
+     "do": [
+      "grudge:+5"
+     ],
+     "go": "liar",
+     "text": "noctis.dlg.brenna_4c.words.o2"
+    }
+   ]
+  },
+  "yarrow": {
+   "end": true,
+   "line": "noctis.dlg.brenna_4c.yarrow"
+  }
+ },
+ "speaker": "brenna",
+ "tags": [
+  "char:brenna",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:4c",
+  "needs:flag:seen_brenna_3",
+  "needs:flag:brenna_player_hand"
+ ]
+}

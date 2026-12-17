@@ -1,0 +1,73 @@
+{
+ "id": "nyx_leave",
+ "nodes": {
+  "called": {
+   "end": true,
+   "line": "noctis.dlg.nyx_leave.called"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.nyx_leave.nothing"
+  },
+  "sing": {
+   "line": "noctis.dlg.nyx_leave.sing",
+   "options": [
+    {
+     "do": [
+      "give:noctis:spirit_quartz*3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nyx_leave.sing.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nyx_leave.start",
+   "options": [
+    {
+     "do": [
+      "flag:nyx_alto_walked",
+      "conscience:-1"
+     ],
+     "go": "walk",
+     "text": "noctis.dlg.nyx_leave.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "give:noctis:ectoplasm*3"
+     ],
+     "go": "nothing",
+     "text": "noctis.dlg.nyx_leave.start.o2"
+    },
+    {
+     "go": "sing",
+     "if": [
+      "flag:nyx_flock_kept"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nyx_leave.start.o3",
+     "why": "noctis.dlg.nyx_leave.start.o3.why"
+    }
+   ]
+  },
+  "walk": {
+   "line": "noctis.dlg.nyx_leave.walk",
+   "options": [
+    {
+     "go": "called",
+     "text": "noctis.dlg.nyx_leave.walk.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "nyx_alto",
+ "tags": [
+  "char:nyx_alto",
+  "kind:boss",
+  "boss:nyx",
+  "phase:leave",
+  "needs:flag:boss_nyx_slain",
+  "trigger:boss_post"
+ ]
+}

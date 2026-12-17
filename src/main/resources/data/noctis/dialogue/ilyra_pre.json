@@ -1,0 +1,121 @@
+{
+ "id": "ilyra_pre",
+ "nodes": {
+  "dull": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_pre.dull"
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_pre.fight"
+  },
+  "keys": {
+   "line": "noctis.dlg.ilyra_pre.keys",
+   "options": [
+    {
+     "do": [
+      "flag:ilyra_keys_confessed",
+      "conscience:-1",
+      "rumour:ilyra_thorn_brooches"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.ilyra_pre.keys.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:ilyra_keys_sold",
+      "conscience:+2",
+      "esteem:thorns:+4"
+     ],
+     "go": "sold",
+     "text": "noctis.dlg.ilyra_pre.keys.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "mercy": {
+   "line": "noctis.dlg.ilyra_pre.mercy",
+   "options": [
+    {
+     "do": [
+      "esteem:thorns:-2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.ilyra_pre.mercy.o1"
+    },
+    {
+     "go": "wish",
+     "text": "noctis.dlg.ilyra_pre.mercy.o2"
+    }
+   ]
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_pre.sold"
+  },
+  "start": {
+   "line": "noctis.dlg.ilyra_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:ilyra_amused",
+      "esteem:thorns:+2"
+     ],
+     "go": "wish",
+     "text": "noctis.dlg.ilyra_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:ilyra_offered_mercy",
+      "conscience:-1"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.ilyra_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "keys",
+     "if": [
+      "flag:isaure_frees_thralls"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ilyra_pre.start.o3",
+     "why": "noctis.dlg.ilyra_pre.start.o3.why"
+    },
+    {
+     "go": "dull",
+     "text": "noctis.dlg.ilyra_pre.start.o4"
+    }
+   ]
+  },
+  "wish": {
+   "line": "noctis.dlg.ilyra_pre.wish",
+   "options": [
+    {
+     "do": [
+      "flag:ilyra_amused"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.ilyra_pre.wish.o1"
+    },
+    {
+     "do": [
+      "grudge:+3"
+     ],
+     "go": "dull",
+     "text": "noctis.dlg.ilyra_pre.wish.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "ilyra",
+ "tags": [
+  "char:ilyra",
+  "faction:thorns",
+  "kind:boss",
+  "boss:ilyra",
+  "phase:pre",
+  "trigger:boss_pre"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "aud_4a",
+ "nodes": {
+  "card": {
+   "line": "noctis.dlg.aud_4a.card",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "relief",
+     "text": "noctis.dlg.aud_4a.card.o1"
+    },
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "relief",
+     "text": "noctis.dlg.aud_4a.card.o2"
+    }
+   ]
+  },
+  "mint": {
+   "end": true,
+   "line": "noctis.dlg.aud_4a.mint"
+  },
+  "relief": {
+   "end": true,
+   "line": "noctis.dlg.aud_4a.relief"
+  },
+  "start": {
+   "line": "noctis.dlg.aud_4a.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+4"
+     ],
+     "go": "mint",
+     "text": "noctis.dlg.aud_4a.start.o1"
+    },
+    {
+     "go": "card",
+     "text": "noctis.dlg.aud_4a.start.o2"
+    },
+    {
+     "do": [
+      "give:noctis:wildheart_salve*2"
+     ],
+     "go": "teach",
+     "if": [
+      "esteem>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aud_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.aud_4a.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "teach": {
+   "end": true,
+   "line": "noctis.dlg.aud_4a.teach",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "aud",
+ "tags": [
+  "char:aud",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_aud_3",
+  "needs:flag:aud_tea",
+  "needs:!flag:brenna_player_hand",
+  "needs:!flag:brenna_law_kept"
+ ]
+}

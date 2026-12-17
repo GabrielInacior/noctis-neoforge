@@ -119,6 +119,7 @@ final class Feeding {
     p.heal(skill(p, 1) ? 5 : 2);
     if (skill(p, 4)) buff(p, net.minecraft.world.effect.MobEffects.SPEED, 120, 1);
     Deeds.award(p, "feed");
+    Quests.onFeed(p, m);
     p.sendOverlayMessage(
         bottle
             ? T.tr("§cBlood Vial §7• %s/%s remaining", left - amount, capacity(m))

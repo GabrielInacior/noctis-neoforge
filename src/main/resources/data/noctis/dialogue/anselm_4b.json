@@ -1,0 +1,58 @@
+{
+ "id": "anselm_4b",
+ "nodes": {
+  "gaze": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4b.gaze"
+  },
+  "names": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4b.names"
+  },
+  "start": {
+   "line": "noctis.dlg.anselm_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.anselm_4b.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:amends"
+     ],
+     "go": "names",
+     "text": "noctis.dlg.anselm_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "grudge:+4"
+     ],
+     "go": "gaze",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_4b.start.o3",
+     "why": "noctis.dlg.anselm_4b.start.o3.why"
+    }
+   ]
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4b.told"
+  }
+ },
+ "speaker": "anselm",
+ "tags": [
+  "char:anselm",
+  "faction:dawn",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_anselm_3",
+  "needs:flag:anselm_exposed"
+ ]
+}

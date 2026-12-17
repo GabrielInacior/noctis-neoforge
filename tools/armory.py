@@ -27,7 +27,7 @@ RAMPS.setdefault('bronze', _BJ_BRONZE)
 ROOT = RES.parents[2]
 A = RES / 'assets/noctis'
 D = RES / 'data/noctis'
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 GALLERY = ROOT / 'docs/gallery'
 _jar = None
 

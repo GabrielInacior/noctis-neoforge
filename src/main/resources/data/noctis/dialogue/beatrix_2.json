@@ -1,0 +1,132 @@
+{
+ "id": "beatrix_2",
+ "nodes": {
+  "door": {
+   "line": "noctis.dlg.beatrix_2.door",
+   "options": [
+    {
+     "do": [
+      "flag:beatrix_hid_brother",
+      "conscience:-1"
+     ],
+     "go": "kind",
+     "text": "noctis.dlg.beatrix_2.door.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:beatrix_hid_brother",
+      "esteem:+2"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.beatrix_2.door.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "kind": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_2.kind"
+  },
+  "open": {
+   "line": "noctis.dlg.beatrix_2.open",
+   "options": [
+    {
+     "do": [
+      "flag:beatrix_hid_brother"
+     ],
+     "go": "kind",
+     "text": "noctis.dlg.beatrix_2.open.o1"
+    },
+    {
+     "do": [
+      "flag:beatrix_hid_brother",
+      "conscience:+1"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.beatrix_2.open.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "paid": {
+   "line": "noctis.dlg.beatrix_2.paid",
+   "options": [
+    {
+     "do": [
+      "flag:beatrix_hid_brother"
+     ],
+     "go": "kind",
+     "text": "noctis.dlg.beatrix_2.paid.o1"
+    },
+    {
+     "do": [
+      "flag:beatrix_hid_brother",
+      "esteem:+2"
+     ],
+     "go": "silent",
+     "text": "noctis.dlg.beatrix_2.paid.o2"
+    }
+   ]
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_2.refused"
+  },
+  "silent": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_2.silent"
+  },
+  "start": {
+   "line": "noctis.dlg.beatrix_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "flag:beatrix_crate_unopened",
+      "esteem:+4"
+     ],
+     "go": "door",
+     "text": "noctis.dlg.beatrix_2.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:escort"
+     ],
+     "go": "open",
+     "text": "noctis.dlg.beatrix_2.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "give:noctis:silver_ingot*2",
+      "quest.start:escort"
+     ],
+     "go": "paid",
+     "if": [
+      "esteem>=15"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_2.start.o3",
+     "why": "noctis.dlg.beatrix_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.beatrix_2.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "char:beatrix",
+  "faction:dawn",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_beatrix_1"
+ ]
+}

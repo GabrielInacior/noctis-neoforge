@@ -1,0 +1,170 @@
+{
+ "id": "audience_prince",
+ "nodes": {
+  "answer": {
+   "line": "noctis.dlg.audience_prince.answer",
+   "options": [
+    {
+     "do": [
+      "grudge:-2"
+     ],
+     "go": "tolerated",
+     "text": "noctis.dlg.audience_prince.answer.o1"
+    },
+    {
+     "do": [
+      "grudge:-5",
+      "esteem:+1"
+     ],
+     "go": "penalty",
+     "text": "noctis.dlg.audience_prince.answer.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.audience_prince.answer.o3.confirm",
+     "do": [
+      "grudge:+6",
+      "esteem:-6",
+      "conscience:+1"
+     ],
+     "go": "defiant",
+     "text": "noctis.dlg.audience_prince.answer.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "ask": {
+   "line": "noctis.dlg.audience_prince.ask",
+   "options": [
+    {
+     "do": [
+      "flag:safe_passage",
+      "esteem:-2"
+     ],
+     "go": "passage",
+     "text": "noctis.dlg.audience_prince.ask.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:court_seat",
+      "esteem:-4"
+     ],
+     "go": "seat",
+     "text": "noctis.dlg.audience_prince.ask.o2",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.audience_prince.ask.o3"
+    }
+   ]
+  },
+  "defiant": {
+   "end": true,
+   "line": "noctis.dlg.audience_prince.defiant"
+  },
+  "insolent": {
+   "line": "noctis.dlg.audience_prince.insolent",
+   "options": [
+    {
+     "do": [
+      "esteem:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.audience_prince.insolent.o1"
+    },
+    {
+     "confirm": "noctis.dlg.audience_prince.insolent.o2.confirm",
+     "do": [
+      "esteem:-5",
+      "grudge:+3",
+      "flag:sat_throne"
+     ],
+     "go": "sat",
+     "text": "noctis.dlg.audience_prince.insolent.o2",
+     "weight": "defining"
+    }
+   ]
+  },
+  "passage": {
+   "end": true,
+   "line": "noctis.dlg.audience_prince.passage"
+  },
+  "penalty": {
+   "end": true,
+   "line": "noctis.dlg.audience_prince.penalty"
+  },
+  "sat": {
+   "end": true,
+   "line": "noctis.dlg.audience_prince.sat"
+  },
+  "seat": {
+   "end": true,
+   "line": "noctis.dlg.audience_prince.seat"
+  },
+  "serve": {
+   "line": "noctis.dlg.audience_prince.serve",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:court_servant"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.audience_prince.serve.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.audience_prince.serve.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.audience_prince.start",
+   "options": [
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "serve",
+     "text": "noctis.dlg.audience_prince.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "if": [
+      "esteem>=10"
+     ],
+     "show": true,
+     "text": "noctis.dlg.audience_prince.start.o2",
+     "why": "noctis.dlg.audience_prince.start.o2.why"
+    },
+    {
+     "go": "answer",
+     "if": [
+      "rung>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.audience_prince.start.o3",
+     "why": "noctis.dlg.audience_prince.start.o3.why"
+    },
+    {
+     "go": "insolent",
+     "text": "noctis.dlg.audience_prince.start.o4",
+     "weight": "major"
+    }
+   ]
+  },
+  "tolerated": {
+   "end": true,
+   "line": "noctis.dlg.audience_prince.tolerated"
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "audience",
+  "vampire"
+ ]
+}

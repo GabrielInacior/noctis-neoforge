@@ -1,0 +1,266 @@
+{
+ "id": "bjarnulf_audience",
+ "nodes": {
+  "bear": {
+   "line": "noctis.dlg.bjarnulf_audience.bear",
+   "options": [
+    {
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.bear.o1"
+    },
+    {
+     "go": "notyet",
+     "text": "noctis.dlg.bjarnulf_audience.bear.o2"
+    }
+   ]
+  },
+  "chain": {
+   "line": "noctis.dlg.bjarnulf_audience.chain",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+4"
+     ],
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.chain.o1"
+    },
+    {
+     "go": "loose",
+     "text": "noctis.dlg.bjarnulf_audience.chain.o2"
+    }
+   ]
+  },
+  "flight": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_audience.flight",
+   "speaker": "narrator"
+  },
+  "hall": {
+   "line": "noctis.dlg.bjarnulf_audience.hall",
+   "options": [
+    {
+     "go": "bear",
+     "text": "noctis.dlg.bjarnulf_audience.hall.o1"
+    },
+    {
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.hall.o2"
+    }
+   ]
+  },
+  "hands": {
+   "line": "noctis.dlg.bjarnulf_audience.hands",
+   "options": [
+    {
+     "go": "chain",
+     "text": "noctis.dlg.bjarnulf_audience.hands.o1"
+    },
+    {
+     "go": "bear",
+     "text": "noctis.dlg.bjarnulf_audience.hands.o2"
+    },
+    {
+     "go": "hall",
+     "text": "noctis.dlg.bjarnulf_audience.hands.o3"
+    }
+   ]
+  },
+  "kin": {
+   "line": "noctis.dlg.bjarnulf_audience.kin",
+   "options": [
+    {
+     "go": "chain",
+     "text": "noctis.dlg.bjarnulf_audience.kin.o1"
+    },
+    {
+     "go": "lesson",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_audience.kin.o2",
+     "why": "noctis.dlg.bjarnulf_audience.kin.o2.why"
+    },
+    {
+     "go": "bear",
+     "text": "noctis.dlg.bjarnulf_audience.kin.o3"
+    }
+   ]
+  },
+  "lesson": {
+   "line": "noctis.dlg.bjarnulf_audience.lesson",
+   "options": [
+    {
+     "do": [
+      "teach:war_horn",
+      "esteem:bjorn:+4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_audience.lesson.o1"
+    },
+    {
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.lesson.o2"
+    }
+   ]
+  },
+  "loose": {
+   "line": "noctis.dlg.bjarnulf_audience.loose",
+   "options": [
+    {
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.loose.o1"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_mocked",
+      "conscience:+2",
+      "esteem:bjorn:-12",
+      "rumour:bjarnulf_chained"
+     ],
+     "go": "flight",
+     "text": "noctis.dlg.bjarnulf_audience.loose.o2"
+    }
+   ]
+  },
+  "mead": {
+   "line": "noctis.dlg.bjarnulf_audience.mead",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+6"
+     ],
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.mead.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "notyet": {
+   "line": "noctis.dlg.bjarnulf_audience.notyet",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_audience.notyet.o1"
+    },
+    {
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.notyet.o2"
+    }
+   ]
+  },
+  "paws": {
+   "line": "noctis.dlg.bjarnulf_audience.paws",
+   "options": [
+    {
+     "go": "hands",
+     "text": "noctis.dlg.bjarnulf_audience.paws.o1"
+    },
+    {
+     "go": "mead",
+     "if": [
+      "art:honeyed_mead"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_audience.paws.o2",
+     "why": "noctis.dlg.bjarnulf_audience.paws.o2.why"
+    },
+    {
+     "go": "flight",
+     "text": "noctis.dlg.bjarnulf_audience.paws.o3"
+    }
+   ]
+  },
+  "son": {
+   "line": "noctis.dlg.bjarnulf_audience.son",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "speech",
+     "text": "noctis.dlg.bjarnulf_audience.son.o1"
+    },
+    {
+     "go": "paws",
+     "text": "noctis.dlg.bjarnulf_audience.son.o2"
+    }
+   ]
+  },
+  "speech": {
+   "line": "noctis.dlg.bjarnulf_audience.speech",
+   "options": [
+    {
+     "confirm": "noctis.dlg.bjarnulf_audience.speech.o1.confirm",
+     "do": [
+      "flag:bjarnulf_spared_speech",
+      "flag:bjarnulf_word_for_son",
+      "esteem:bjorn:+15",
+      "give:minecraft:honeycomb*12",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_audience.speech.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_mocked",
+      "conscience:+1"
+     ],
+     "go": "flight",
+     "text": "noctis.dlg.bjarnulf_audience.speech.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.bjarnulf_audience.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "hands",
+     "text": "noctis.dlg.bjarnulf_audience.start.o1"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_mocked"
+     ],
+     "go": "paws",
+     "text": "noctis.dlg.bjarnulf_audience.start.o2"
+    },
+    {
+     "go": "kin",
+     "if": [
+      "line:bjorn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_audience.start.o3",
+     "why": "noctis.dlg.bjarnulf_audience.start.o3.why"
+    },
+    {
+     "go": "son",
+     "if": [
+      "flag:bjarnulf_is_his_father"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_audience.start.o4",
+     "why": "noctis.dlg.bjarnulf_audience.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "bjarnulf",
+ "tags": [
+  "char:bjarnulf",
+  "faction:bjorn",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk"
+ ]
+}

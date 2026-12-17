@@ -1,0 +1,146 @@
+{
+ "id": "chh_6c",
+ "nodes": {
+  "apple": {
+   "end": true,
+   "line": "noctis.dlg.chh_6c.apple",
+   "speaker": "narrator"
+  },
+  "deny": {
+   "line": "noctis.dlg.chh_6c.deny",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false"
+     ],
+     "go": "apple",
+     "text": "noctis.dlg.chh_6c.deny.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6c.deny.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "mark": {
+   "line": "noctis.dlg.chh_6c.mark",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "conscience:+1"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6c.mark.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false",
+      "conscience:-1"
+     ],
+     "go": "deny",
+     "text": "noctis.dlg.chh_6c.mark.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "shot": {
+   "line": "noctis.dlg.chh_6c.shot",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_false",
+      "esteem:-4"
+     ],
+     "go": "deny",
+     "text": "noctis.dlg.chh_6c.shot.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "esteem:-2"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6c.shot.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_6c.start",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6c.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false",
+      "conscience:-1"
+     ],
+     "go": "deny",
+     "text": "noctis.dlg.chh_6c.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "mark",
+     "text": "noctis.dlg.chh_6c.start.o3"
+    },
+    {
+     "go": "shot",
+     "if": [
+      "art:deadeye"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_6c.start.o4",
+     "why": "noctis.dlg.chh_6c.start.o4.why"
+    }
+   ]
+  },
+  "truth": {
+   "line": "noctis.dlg.chh_6c.truth",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "esteem:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6c.truth.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified",
+      "esteem:+1",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6c.truth.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "helena",
+ "tags": [
+  "char:helena",
+  "faction:dawn",
+  "arc:6c",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_5",
+  "needs:flag:chh_tomas_sent"
+ ]
+}

@@ -49,6 +49,7 @@ final class CreativeTabs {
     RUNES(Tab.MAIN),
     ALCHEMY(Tab.MAIN),
     MATERIALS(Tab.MAIN),
+    SCROLLS(Tab.MAIN),
     ARSENAL(Tab.WAR),
     ARMOR(Tab.WAR),
     BUILDING(Tab.BUILD),
@@ -104,6 +105,7 @@ final class CreativeTabs {
     var stack = item.getDefaultInstance();
     boolean block = item instanceof BlockItem;
     if (!block) {
+      if (item instanceof Lessons.Scroll) return Kind.SCROLLS;
       if (Accessories.BY_ID.containsKey(path) || item instanceof Accessories.Wear) return Kind.ACCESSORIES;
       if (path.startsWith("rune_") || path.equals("blank_rune")) return Kind.RUNES;
       var eq = stack.get(DataComponents.EQUIPPABLE);
@@ -168,6 +170,11 @@ final class CreativeTabs {
       rows.sort(Comparator.<Object[], String>comparing(r -> family((String) r[0])).thenComparingInt(r -> rank((String) r[0])).thenComparing(r -> (String) r[0]));
     }
     var out = new ArrayList<ItemStack>();
+    // A scroll is nothing without its art: list one for every art that can be taught, like enchanted books.
+    if (kind == Kind.SCROLLS) {
+      for (var a : Arts.ALL) if (Lessons.teachable(a)) out.add(Lessons.scroll(a));
+      return out;
+    }
     for (var r : rows) out.add(((Item) r[1]).getDefaultInstance());
     // Every rune quality, so testers need no give command.
     if (kind == Kind.RUNES) Polish.tab(out::add);

@@ -1,0 +1,55 @@
+{
+ "id": "morrow_leave",
+ "nodes": {
+  "all": {
+   "end": true,
+   "line": "noctis.dlg.morrow_leave.all"
+  },
+  "home": {
+   "end": true,
+   "line": "noctis.dlg.morrow_leave.home"
+  },
+  "stars": {
+   "end": true,
+   "line": "noctis.dlg.morrow_leave.stars"
+  },
+  "start": {
+   "line": "noctis.dlg.morrow_leave.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "stars",
+     "text": "noctis.dlg.morrow_leave.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "all",
+     "text": "noctis.dlg.morrow_leave.start.o2"
+    },
+    {
+     "go": "home",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.morrow_leave.start.o3",
+     "why": "noctis.dlg.morrow_leave.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "morrow",
+ "tags": [
+  "faction:dawn",
+  "boss:morrow",
+  "phase:leave",
+  "kind:boss",
+  "needs:flag:boss_morrow_slain",
+  "trigger:boss_leave"
+ ]
+}

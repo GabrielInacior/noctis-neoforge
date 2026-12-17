@@ -23,6 +23,32 @@ def load(p):
     return json.loads(p.read_text(encoding='utf-8'))
 
 
+PT_LITERAL = re.compile(r'[ãõçáéíóúâêôà]|\b(Casa|Ninhada|Hoste|Devastadores|Fortaleza|Ordem|Matilha|Corte|Dinastia|Sangue|Caçador)\b')
+EN_LITERAL = re.compile(r'\b(and|or|to|the|of|with|default|grudge|below|days|until|from)\b', re.I)
+
+
+def language_leaks():
+    """Literal strings that only make sense in one language. Write them as `english \u00a6 portugues` in tools/guide_src."""
+    out = []
+    def walk(o, page):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v, page)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, page)
+        elif isinstance(o, str) and o.startswith('='):
+            visible = re.sub(r'`[^`]*`', ' ', re.sub(r'\[\[[^|\]]*\|', ' ', o[1:]))
+            if PT_LITERAL.search(visible):
+                out.append('%s: Portuguese text shown in every language: %s' % (page, o[1:]))
+            elif EN_LITERAL.search(visible) and '[[' not in o:
+                out.append('%s: English text shown in every language: %s' % (page, o[1:]))
+    base = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/noctis/guide/pages'
+    for f in sorted(base.glob('*.json')):
+        walk(json.loads(f.read_text(encoding='utf-8')), f.stem)
+    return out
+
+
 def main():
     strict = '--strict' in sys.argv
     errors, warns = [], []
@@ -199,6 +225,7 @@ def main():
         (errors if strict else warns).append('picture pending: %s (%s)' % (src, ', '.join(sorted(set(pages_)))))
     for w in warns:
         print('warn:', w)
+    errors += language_leaks()
     if errors:
         print('\n'.join(errors[:120]))
         print('%d error(s)' % len(errors))

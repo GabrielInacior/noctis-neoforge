@@ -1,0 +1,143 @@
+{
+ "id": "seraph_pre",
+ "nodes": {
+  "bargain": {
+   "end": true,
+   "line": "noctis.dlg.seraph_pre.bargain"
+  },
+  "crowned": {
+   "line": "noctis.dlg.seraph_pre.crowned",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.seraph_pre.crowned.o1"
+    }
+   ]
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.seraph_pre.fight"
+  },
+  "mercy": {
+   "line": "noctis.dlg.seraph_pre.mercy",
+   "options": [
+    {
+     "do": [
+      "flag:seraph_claimed_mercy",
+      "give:noctis:spirit_pearl*3"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.seraph_pre.mercy.o1"
+    }
+   ]
+  },
+  "office": {
+   "line": "noctis.dlg.seraph_pre.office",
+   "options": [
+    {
+     "go": "mercy",
+     "if": [
+      "flag:spared_nemesis"
+     ],
+     "show": true,
+     "text": "noctis.dlg.seraph_pre.office.o1",
+     "why": "noctis.dlg.seraph_pre.office.o1.why"
+    },
+    {
+     "go": "mercy",
+     "if": [
+      "flag:wolf_ending_mercy"
+     ],
+     "show": true,
+     "text": "noctis.dlg.seraph_pre.office.o2",
+     "why": "noctis.dlg.seraph_pre.office.o2.why"
+    },
+    {
+     "go": "crowned",
+     "if": [
+      "flag:vamp_ending_throne"
+     ],
+     "show": true,
+     "text": "noctis.dlg.seraph_pre.office.o3",
+     "why": "noctis.dlg.seraph_pre.office.o3.why"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.seraph_pre.office.o4"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.seraph_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:seraph_claimed_crown",
+      "conscience:+1"
+     ],
+     "go": "crowned",
+     "text": "noctis.dlg.seraph_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "office",
+     "text": "noctis.dlg.seraph_pre.start.o2"
+    },
+    {
+     "go": "witness",
+     "if": [
+      "flag:murdered_witness"
+     ],
+     "show": true,
+     "text": "noctis.dlg.seraph_pre.start.o3",
+     "why": "noctis.dlg.seraph_pre.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:seraph_offered_service"
+     ],
+     "go": "bargain",
+     "text": "noctis.dlg.seraph_pre.start.o4",
+     "weight": "major"
+    }
+   ]
+  },
+  "witness": {
+   "line": "noctis.dlg.seraph_pre.witness",
+   "options": [
+    {
+     "do": [
+      "flag:seraph_confessed",
+      "conscience:-3"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.seraph_pre.witness.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+3",
+      "grudge:+5"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.seraph_pre.witness.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "seraph",
+ "tags": [
+  "char:seraph",
+  "kind:boss",
+  "boss:seraph",
+  "phase:pre",
+  "trigger:boss_pre"
+ ]
+}

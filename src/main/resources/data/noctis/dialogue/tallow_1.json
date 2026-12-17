@@ -1,0 +1,97 @@
+{
+ "id": "tallow_1",
+ "nodes": {
+  "cough": {
+   "end": true,
+   "line": "noctis.dlg.tallow_1.cough",
+   "speaker": "narrator"
+  },
+  "goat": {
+   "line": "noctis.dlg.tallow_1.goat",
+   "options": [
+    {
+     "go": "sack",
+     "text": "noctis.dlg.tallow_1.goat.o1"
+    },
+    {
+     "do": [
+      "trade",
+      "esteem:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.tallow_1.goat.o2"
+    }
+   ]
+  },
+  "licence": {
+   "end": true,
+   "line": "noctis.dlg.tallow_1.licence"
+  },
+  "sack": {
+   "end": true,
+   "line": "noctis.dlg.tallow_1.sack",
+   "speaker": "narrator"
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.tallow_1.sold"
+  },
+  "start": {
+   "line": "noctis.dlg.tallow_1.start",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:emerald*3",
+      "give:minecraft:bone*1",
+      "flag:tallow_met",
+      "flag:tallow_fake_bought"
+     ],
+     "go": "sold",
+     "if": [
+      "item:minecraft:emerald*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_1.start.o1",
+     "why": "noctis.dlg.tallow_1.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:tallow_met"
+     ],
+     "go": "goat",
+     "text": "noctis.dlg.tallow_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:tallow_met",
+      "esteem:-2"
+     ],
+     "go": "licence",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.tallow_1.start.o3",
+     "why": "noctis.dlg.tallow_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:tallow_met",
+      "conscience:-1"
+     ],
+     "go": "cough",
+     "text": "noctis.dlg.tallow_1.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "tallow",
+ "tags": [
+  "char:tallow",
+  "faction:ashen",
+  "kind:arc",
+  "arc:1",
+  "trigger:talk",
+  "needs:level>=55"
+ ]
+}

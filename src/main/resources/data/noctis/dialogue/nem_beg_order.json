@@ -1,0 +1,170 @@
+{
+ "id": "nem_beg_order",
+ "nodes": {
+  "finish": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_order.finish",
+   "speaker": "narrator"
+  },
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_order.go",
+   "speaker": "narrator"
+  },
+  "letter": {
+   "line": "noctis.dlg.nem_beg_order.letter",
+   "options": [
+    {
+     "do": [
+      "flag:nem_order_spared",
+      "flag:spared_nemesis",
+      "conscience:-4",
+      "rumour:nemesis_secrets"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_order.letter.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_order_finished",
+      "flag:nem_order_letter",
+      "quest.start:funeral",
+      "conscience:-1"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_order.letter.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "mine": {
+   "line": "noctis.dlg.nem_beg_order.mine",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "pray",
+     "text": "noctis.dlg.nem_beg_order.mine.o1"
+    },
+    {
+     "do": [
+      "flag:nem_order_finished",
+      "conscience:+4"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_order.mine.o2",
+     "weight": "major"
+    },
+    {
+     "go": "letter",
+     "text": "noctis.dlg.nem_beg_order.mine.o3"
+    }
+   ]
+  },
+  "pray": {
+   "line": "noctis.dlg.nem_beg_order.pray",
+   "options": [
+    {
+     "do": [
+      "flag:nem_order_finished",
+      "conscience:+1",
+      "esteem:+2"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_order.pray.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_order_spared",
+      "flag:spared_nemesis",
+      "conscience:-4",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_order.pray.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_order_finished",
+      "conscience:+5",
+      "grudge:+3"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_order.pray.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_beg_order.start",
+   "options": [
+    {
+     "go": "pray",
+     "text": "noctis.dlg.nem_beg_order.start.o1"
+    },
+    {
+     "do": [
+      "flag:nem_order_spared",
+      "flag:spared_nemesis",
+      "conscience:-3",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_order.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "mine",
+     "text": "noctis.dlg.nem_beg_order.start.o3"
+    },
+    {
+     "go": "unyield",
+     "if": [
+      "trait:unyielding"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_beg_order.start.o4",
+     "why": "noctis.dlg.nem_beg_order.start.o4.why"
+    }
+   ]
+  },
+  "unyield": {
+   "line": "noctis.dlg.nem_beg_order.unyield",
+   "options": [
+    {
+     "do": [
+      "flag:nem_order_finished",
+      "conscience:+2"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_order.unyield.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_order_spared",
+      "flag:spared_nemesis",
+      "conscience:-3",
+      "ripple:10d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_order.unyield.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:order",
+  "needs:nemesis:exists",
+  "trigger:nemesis_downed"
+ ]
+}

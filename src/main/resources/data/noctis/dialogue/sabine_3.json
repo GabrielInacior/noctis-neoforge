@@ -1,0 +1,112 @@
+{
+ "id": "sabine_3",
+ "nodes": {
+  "exposed": {
+   "end": true,
+   "line": "noctis.dlg.sabine_3.exposed",
+   "speaker": "narrator"
+  },
+  "happy": {
+   "line": "noctis.dlg.sabine_3.happy",
+   "options": [
+    {
+     "do": [
+      "flag:sabine_kept",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.sabine_3.happy.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:sabine_exposed",
+      "rumour:prior_thrall",
+      "esteem:penitent:-6"
+     ],
+     "go": "exposed",
+     "text": "noctis.dlg.sabine_3.happy.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.sabine_3.kept"
+  },
+  "mirror": {
+   "line": "noctis.dlg.sabine_3.mirror",
+   "options": [
+    {
+     "do": [
+      "flag:sabine_kept",
+      "ripple:3d:set_sabine_cell_opened",
+      "conscience:-2"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.sabine_3.mirror.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:sabine_exposed",
+      "rumour:salt_cell",
+      "conscience:+1"
+     ],
+     "go": "exposed",
+     "text": "noctis.dlg.sabine_3.mirror.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.sabine_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:sabine_kept",
+      "esteem:penitent:+8",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.sabine_3.start.o1",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.sabine_3.start.o2.confirm",
+     "do": [
+      "flag:sabine_exposed",
+      "rumour:prior_thrall",
+      "esteem:penitent:-12",
+      "grudge:+10"
+     ],
+     "go": "exposed",
+     "text": "noctis.dlg.sabine_3.start.o2",
+     "weight": "defining"
+    },
+    {
+     "go": "mirror",
+     "if": [
+      "flag:roland_loves_captive"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sabine_3.start.o3",
+     "why": "noctis.dlg.sabine_3.start.o3.why"
+    },
+    {
+     "go": "happy",
+     "text": "noctis.dlg.sabine_3.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "sabine",
+ "tags": [
+  "char:sabine",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:3",
+  "needs:flag:seen_sabine_2"
+ ]
+}

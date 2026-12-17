@@ -1,0 +1,70 @@
+{
+ "id": "oath_bjorn_own",
+ "nodes": {
+  "a": {
+   "end": true,
+   "line": "noctis.dlg.oath_bjorn_own.a"
+  },
+  "b": {
+   "end": true,
+   "line": "noctis.dlg.oath_bjorn_own.b"
+  },
+  "bye": {
+   "end": true,
+   "line": "noctis.dlg.oath_bjorn_own.bye"
+  },
+  "secret": {
+   "line": "noctis.dlg.oath_bjorn_own.secret",
+   "options": [
+    {
+     "go": "a",
+     "text": "noctis.dlg.oath_bjorn_own.secret.o1"
+    },
+    {
+     "go": "b",
+     "text": "noctis.dlg.oath_bjorn_own.secret.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.oath_bjorn_own.start",
+   "options": [
+    {
+     "go": "task",
+     "text": "noctis.dlg.oath_bjorn_own.start.o1"
+    },
+    {
+     "go": "secret",
+     "text": "noctis.dlg.oath_bjorn_own.start.o2"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.oath_bjorn_own.start.o3"
+    }
+   ]
+  },
+  "task": {
+   "line": "noctis.dlg.oath_bjorn_own.task",
+   "options": [
+    {
+     "go": "secret",
+     "text": "noctis.dlg.oath_bjorn_own.task.o1"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.oath_bjorn_own.task.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "bjarnulf",
+ "tags": [
+  "char:bjarnulf",
+  "line:bjorn",
+  "kind:oath",
+  "trigger:oath",
+  "lore",
+  "phase:own",
+  "needs:line:bjorn"
+ ]
+}

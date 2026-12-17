@@ -64,6 +64,7 @@ final class RaidTest {
       switchOff(test);
       saveLoad(test);
       caps(test);
+      brainBugs(test);
       cost(test);
     } catch (RuntimeException e) {
       check(false, "The raid test threw " + e);
@@ -74,6 +75,7 @@ final class RaidTest {
       cleanup(test);
       WorldBrain.get(s).reset();
       Raids.book(s).reset();
+      Nemesis.data(s).reset();
       Ladder.clear();
       NpcBrain.GROUPS.clear();
     }
@@ -88,6 +90,7 @@ final class RaidTest {
     cleanup(test);
     WorldBrain.get(s).reset();
     Raids.book(s).reset();
+    Nemesis.data(s).reset();
     Ladder.clear();
     NpcBrain.GROUPS.clear();
     Raids.override = true;
@@ -342,7 +345,8 @@ final class RaidTest {
     check(r.t[2] - r.t[1] == 2400, "A march of 300 blocks takes 2400 ticks: " + (r.t[2] - r.t[1]));
     check(r.route.length / 2 >= 2 && r.route.length / 2 <= Raids.WAYPOINTS && r.route[0] == home.x && r.route[r.route.length - 2] == r.tx, "The road is planned from the settlement to the target");
     check(r.commander != null && r.champion != null && !r.commander.name.equals(r.champion.name), "A named commander and champion: " + r.commander.name + ", " + r.champion.name);
-    check(java.util.Arrays.asList(Raids.NAMES[bloc]).contains(r.commander.name), "Their names come from the pact's list");
+    var rec = r.commander.nemesis == null ? null : Nemesis.data(s).get(r.commander.nemesis);
+    check(rec != null ? rec.faction == r.faction && rec.name.equals(r.commander.name) : java.util.Arrays.asList(Raids.NAMES[bloc]).contains(r.commander.name), "Their names come from the roster of Nemeses (the pact's list when the system is off)");
     // scouts
     drive(s, b, now + 1, now + 100);
     check(r.phase == Raids.Phase.SCOUTS && r.scoutsSent >= 1 && r.scoutsSent <= 3 && bodies(l) == r.scoutsSent, "Bloc " + bloc + ": " + r.scoutsSent + " scouts are sent: " + bodies(l));
@@ -373,9 +377,12 @@ final class RaidTest {
     long assault = r.t[2];
     long tt = r.t[2] - 40;
     while (r.phase == Raids.Phase.MARCH && tt < r.t[2] + 3600) {
-      drive(s, b, tt, tt + 19);
-      tt += 20;
+      drive(s, b, tt, tt);
+      tt++;
     }
+    // The column materialised at the first loaded point of the road, and the test's origin is random: near the edge of the loaded
+    // chunks its runners find no ground and only the named bodies exist. Wave 1 is counted below, so it spawns at the target instead.
+    if (r.phase == Raids.Phase.WAVES && r.column) book.dematerialise(l, r);
     drive(s, b, tt, tt + 40);
     assault = tt + 40;
     check(r.phase == Raids.Phase.WAVES && r.wave == 1, "Bloc " + bloc + ": the assault begins in wave 1: phase " + r.phase + ", wave " + r.wave);
@@ -385,7 +392,7 @@ final class RaidTest {
     boolean haveCommander = false;
     var kinds = new HashSet<String>();
     for (var id : r.units) if (l.getEntity(id) instanceof Mob m) {
-      haveCommander |= RaidForces.roleOf(m) == Role.COMMANDER && m.hasCustomName() && m.getCustomName().getString().equals(r.commander.name);
+      haveCommander |= RaidForces.roleOf(m) == Role.COMMANDER && m.hasCustomName() && m.getCustomName().getString().equals(fieldName(l, r.commander));
       kinds.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath());
     }
     var roles = new StringBuilder();
@@ -1152,6 +1159,153 @@ final class RaidTest {
     book.reset();
   }
 
+  // ------------------------------------------------------------------ the brain bug hunt
+
+  /**
+   * Bodies the world cannot see (an unloaded chunk, a player who logged out), messengers that outlive their entry, hunters whose time
+   * is up: each used to leave something behind or end a fight in the player's favour. See CHANGELOG, "Brain bug hunt".
+   */
+  static void brainBugs(GameTestHelper test) {
+    fresh(test);
+    var l = test.getLevel();
+    var s = l.getServer();
+    var b = WorldBrain.get(s);
+    var book = Raids.book(s);
+    var p = player(test, 24);
+    var base = p.blockPosition().offset(6, 0, 6);
+    town(test, FROSTFANG, 300, 0);
+    b.setGrudge(p.getUUID(), p.getPlainTextName(), FROSTFANG, 80, T0);
+    var r = book.plan(s, b, p, FROSTFANG, T0, true);
+
+    // 1. a column that left the world while its bodies' chunk was unloaded: the roster was cleared without them
+    var stray = RaidForces.spawn(l, FROSTFANG, Role.SHIELD, base, r.id, 1, null);
+    check(stray != null && !r.units.contains(stray.getUUID()), "A body of the live raid that the roster does not list");
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(stray, l, false));
+    check(!stray.isRemoved(), "Just spawned it is not on the list yet and stays");
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(stray, l, true));
+    check(stray.isRemoved(), "Read back from a chunk unlisted, it leaves instead of marching beside the new column");
+    var kept = RaidForces.spawn(l, FROSTFANG, Role.SHIELD, base, r.id, 1, null);
+    r.units.add(kept.getUUID());
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(kept, l, true));
+    check(!kept.isRemoved(), "A listed body read back from a chunk stays");
+    // a column that went to numbers with one body in an unloaded chunk, then the player comes back and the column forms again
+    r.units.clear();
+    r.phase = Raids.Phase.MARCH;
+    r.alive[Role.SHIELD.ordinal()] = 3;
+    book.dematerialise(l, r);
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(kept, l, true));
+    check(kept.isRemoved(), "The old body of a column that is only numbers now is gone when its chunk wakes");
+    // the Wayfarer of a house
+    var guest = Denizens.spawn(l, base.offset(2, 0, 0), VESPER, 3, 3);
+    guest.getPersistentData().putString("noctisGuest", r.id.toString());
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(guest, l, true));
+    check(guest.isRemoved(), "A Wayfarer the raid no longer lists leaves when read back");
+    var guest2 = Denizens.spawn(l, base.offset(2, 0, 0), VESPER, 3, 3);
+    guest2.getPersistentData().putString("noctisGuest", r.id.toString());
+    r.guests.add(guest2.getUUID());
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(guest2, l, true));
+    check(!guest2.isRemoved(), "One it still lists stays");
+    guest2.discard();
+    book.abort(s, b, r, T0 + 10);
+
+    // 2. a messenger whose entry was dropped while its chunk was unloaded stays in the world for ever
+    book.reset();
+    cleanup(test);
+    town(test, DAWN, 20, 20);
+    var em = Peace.summon(l, p, DAWN, T0);
+    check(em != null && book.peace.emissaryOf(DAWN, T0) != null, "An emissary is on the books");
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(em, l, true));
+    check(!em.isRemoved(), "Read back while on the books it stays");
+    book.peace.emissaries.clear();
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(em, l, false));
+    check(!em.isRemoved(), "An entity that is merely being added is left alone");
+    Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(em, l, true));
+    check(em.isRemoved(), "Read back after its entry was dropped, an old emissary leaves the world");
+    var em2 = Peace.summon(l, p, DAWN, T0 + 5);
+    check(em2 != null, "A new one can be sent afterwards");
+    if (em2 != null) {
+      Raids.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(em2, l, true));
+      check(!em2.isRemoved(), "And stays while it is on the books");
+      em2.discard();
+    }
+    book.peace.emissaries.clear();
+
+    // the raid switch off must not freeze the way out of a grudge: the clocks of messengers keep running
+    book.reset();
+    long at = T0 + 400 + (Raids.AT - T0 % 200 + 200) % 200; // a tick on which the peace clock runs
+    book.peace.emissaries.add(new Peace.Emissary(DAWN, java.util.UUID.randomUUID(), at - 50));
+    Raids.override = false;
+    Raids.step(s, b, at);
+    Raids.override = true;
+    check(book.peace.emissaries.isEmpty(), "With raids off the books of messengers are still kept");
+
+    // 3. a final wave whose bodies cannot be found, with nobody watching, is not a victory
+    book.reset();
+    b.setGrudge(p.getUUID(), p.getPlainTextName(), FROSTFANG, 80, T0);
+    var w = book.plan(s, b, p, FROSTFANG, T0 + 20 * Raids.DAY, true);
+    w.hearth = true;
+    w.tx += 2000;
+    w.phase = Raids.Phase.WAVES;
+    w.wave = 3;
+    w.waveState = 1;
+    w.waveAt = T0 + 20 * Raids.DAY;
+    w.t[3] = T0 + 21 * Raids.DAY;
+    w.sent[Role.SHIELD.ordinal()] = 6;
+    w.units.add(java.util.UUID.randomUUID());
+    book.tickWaves(s, b, l, w, null, T0 + 20 * Raids.DAY + 40);
+    check(!w.live() && w.abstractEnd, "Bodies the world cannot find with nobody there: the brain settles it, " + w.outcome + (w.abstractEnd ? "" : " as a fought win"));
+    book.reset();
+    b.setGrudge(p.getUUID(), p.getPlainTextName(), FROSTFANG, 80, T0);
+    var w2 = book.plan(s, b, p, FROSTFANG, T0 + 30 * Raids.DAY, true);
+    w2.hearth = true;
+    w2.tx += 2000;
+    w2.phase = Raids.Phase.WAVES;
+    w2.wave = 3;
+    w2.waveState = 1;
+    w2.waveAt = T0 + 30 * Raids.DAY;
+    w2.t[3] = T0 + 31 * Raids.DAY;
+    w2.sent[Role.SHIELD.ordinal()] = 6;
+    w2.killed[Role.SHIELD.ordinal()] = 6;
+    book.tickWaves(s, b, l, w2, null, T0 + 30 * Raids.DAY + 40);
+    check(!w2.live() && !w2.abstractEnd && w2.outcome == Raids.Outcome.REPELLED, "A wave that was really killed to the last body is still a win: " + w2.outcome);
+    book.reset();
+
+    // 4. bounty hunters whose time is up go home, wherever they stand and whatever the grudge is by then
+    fresh(test);
+    p = player(test, 24);
+    town(test, DAWN, 300, 0);
+    int sent = Ladder.sendHunters(l, p, DAWN, p.blockPosition().offset(8, 0, 0), 5, T0);
+    check(sent == 2 && hunters(l) == 2, "Two hunters are on the trail: " + hunters(l));
+    check(hunters(l) == 2 && b.rung(p.getUUID(), DAWN) == 0, "The grudge is already gone");
+    Ladder.bounties(l, p, T0 + Ladder.BOUNTY_LIFE - 100);
+    check(hunters(l) == 2, "While their time lasts they stay");
+    Ladder.bounties(l, p, T0 + Ladder.BOUNTY_LIFE + 100);
+    check(hunters(l) == 0, "Out of time and out of grudge they are discarded: " + hunters(l));
+    int again = Ladder.sendHunters(l, p, DAWN, p.blockPosition().offset(8, 0, 0), 5, T0);
+    var far = new ArrayList<net.minecraft.world.entity.Entity>();
+    for (var e : l.getAllEntities()) if (e.getPersistentData().getIntOr("noctisBounty", 0) == 1) far.add(e);
+    for (var e : far) e.snapTo(e.getX() + 400, e.getY(), e.getZ(), 0, 0);
+    Ladder.bounties(l, p, T0 + Ladder.BOUNTY_LIFE + 100);
+    check(again == 2 && hunters(l) == 0, "Hunters far from the player are sent home as well: " + hunters(l));
+    // one read back from a chunk after its time
+    Ladder.sendHunters(l, p, DAWN, p.blockPosition().offset(8, 0, 0), 5, T0);
+    Mob old = null;
+    for (var e : l.getAllEntities()) if (e instanceof Mob m && m.getPersistentData().getIntOr("noctisBounty", 0) == 1) old = m;
+    old.getPersistentData().putLong("noctisBountyUntil", l.getGameTime() - 5);
+    Ladder.onJoin(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(old, l, true));
+    check(old.isRemoved(), "A hunter read back from a chunk after its time leaves");
+    Ladder.clear();
+    for (var e : new ArrayList<net.minecraft.world.entity.Entity>() {{ for (var x : l.getAllEntities()) add(x); }})
+      if (e.getPersistentData().getIntOr("noctisBounty", 0) == 1) e.discard();
+    book.reset();
+  }
+
+  static int hunters(ServerLevel l) {
+    int n = 0;
+    for (var e : l.getAllEntities()) if (e instanceof Mob m && m.isAlive() && m.getPersistentData().getIntOr("noctisBounty", 0) == 1) n++;
+    return n;
+  }
+
   // ------------------------------------------------------------------ cost
 
   static void cost(GameTestHelper test) {
@@ -1206,5 +1360,10 @@ final class RaidTest {
     LOG.info("[RaidTest] idle planner with {} players: {} ms per tick", players.size(), String.format("%.4f", idle));
     check(idle < 0.4, "The idle planner costs " + idle + " ms per tick");
     book.reset();
+  }
+  /** A lieutenant with a Nemesis record behind it wears that record's rank title with its name. */
+  private static String fieldName(net.minecraft.server.level.ServerLevel l, Raids.Champion c) {
+    var n = c.nemesis == null || !Nemesis.enabled() ? null : Nemesis.data(l.getServer()).get(c.nemesis);
+    return n == null ? c.name : NemesisBody.title(n).getString();
   }
 }

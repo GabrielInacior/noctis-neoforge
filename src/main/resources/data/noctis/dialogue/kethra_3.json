@@ -1,0 +1,130 @@
+{
+ "id": "kethra_3",
+ "nodes": {
+  "ash": {
+   "end": true,
+   "line": "noctis.dlg.kethra_3.ash",
+   "speaker": "narrator"
+  },
+  "ask": {
+   "line": "noctis.dlg.kethra_3.ask",
+   "options": [
+    {
+     "do": [
+      "flag:kethra_sareth_burnt",
+      "conscience:-3",
+      "esteem:cinder:-4",
+      "rumour:sareth_hollow"
+     ],
+     "go": "ash",
+     "text": "noctis.dlg.kethra_3.ask.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:kethra_sareth_propped"
+     ],
+     "go": "prop",
+     "text": "noctis.dlg.kethra_3.ask.o2"
+    }
+   ]
+  },
+  "boats": {
+   "line": "noctis.dlg.kethra_3.boats",
+   "options": [
+    {
+     "go": "long",
+     "text": "noctis.dlg.kethra_3.boats.o1"
+    }
+   ]
+  },
+  "book": {
+   "line": "noctis.dlg.kethra_3.book",
+   "options": [
+    {
+     "go": "long",
+     "text": "noctis.dlg.kethra_3.book.o1"
+    }
+   ]
+  },
+  "long": {
+   "line": "noctis.dlg.kethra_3.long",
+   "options": [
+    {
+     "do": [
+      "flag:kethra_sareth_propped",
+      "rumour:sareth_hollow",
+      "esteem:cinder:+6",
+      "conscience:+1"
+     ],
+     "go": "prop",
+     "text": "noctis.dlg.kethra_3.long.o1",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.kethra_3.long.o2"
+    },
+    {
+     "confirm": "noctis.dlg.kethra_3.long.o3.confirm",
+     "do": [
+      "flag:kethra_sareth_burnt",
+      "esteem:cinder:-12",
+      "conscience:-1",
+      "grudge:+6",
+      "rumour:sareth_hollow"
+     ],
+     "go": "ash",
+     "text": "noctis.dlg.kethra_3.long.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "prop": {
+   "end": true,
+   "line": "noctis.dlg.kethra_3.prop"
+  },
+  "start": {
+   "line": "noctis.dlg.kethra_3.start",
+   "options": [
+    {
+     "go": "long",
+     "text": "noctis.dlg.kethra_3.start.o1"
+    },
+    {
+     "do": [
+      "esteem:cinder:+2"
+     ],
+     "go": "book",
+     "if": [
+      "flag:cormac_ashbook_known"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_3.start.o2",
+     "why": "noctis.dlg.kethra_3.start.o2.why"
+    },
+    {
+     "do": [
+      "esteem:cinder:+2"
+     ],
+     "go": "boats",
+     "if": [
+      "flag:thaddeus_ferries_pale"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_3.start.o3",
+     "why": "noctis.dlg.kethra_3.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "kethra",
+ "tags": [
+  "char:kethra",
+  "faction:cinder",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_kethra_2"
+ ]
+}

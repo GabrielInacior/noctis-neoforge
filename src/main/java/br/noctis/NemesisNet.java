@@ -1,0 +1,364 @@
+package br.noctis;
+
+import br.noctis.NemesisData.Rec;
+import br.noctis.NemesisData.State;
+import io.netty.buffer.ByteBuf;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/**
+ * What a client is allowed to know of the Nemesis system (docs/NEMESIS.md section 7). The server builds every page of the Clans
+ * screen for one player and leaves out what that player has not learned: a name needs knowledge 1, a trait knowledge 2, its flaw
+ * knowledge 3. Nothing is filtered on the client. {@link Plate} is the same idea for the body the player is looking at.
+ */
+final class NemesisNet {
+  private NemesisNet() {}
+
+  private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> id(String path) {
+    return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("noctis", path));
+  }
+
+  private static void text(RegistryFriendlyByteBuf b, Component c) {
+    ComponentSerialization.TRUSTED_STREAM_CODEC.encode(b, c == null ? Component.empty() : c);
+  }
+
+  private static Component text(RegistryFriendlyByteBuf b) {
+    return ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b);
+  }
+
+  private static void texts(RegistryFriendlyByteBuf b, List<Component> list) {
+    b.writeVarInt(list.size());
+    for (var c : list) text(b, c);
+  }
+
+  private static List<Component> texts(RegistryFriendlyByteBuf b) {
+    int n = Math.min(256, b.readVarInt());
+    var out = new ArrayList<Component>();
+    for (int i = 0; i < n; i++) out.add(text(b));
+    return out;
+  }
+
+  /** One trait as this player knows it. {@code flaw} is empty until knowledge 3. */
+  record Known(Component name, Component perk, Component flaw, Component tell) {}
+
+  /**
+   * One Nemesis as this player knows it. {@code rival} is the id of its rival when the player knows of the feud. {@code hidden} is how
+   * many traits it has that the player has not learned. {@code where} is empty when the player does not know where it was last seen;
+   * {@code here} says that place is in the player's dimension, so it can be tracked.
+   */
+  record Card(String id, int rank, int state, int knowledge, Component name, Component rankName, Component epithet, List<Known> traits, int hidden, List<Component> memories,
+      int kills, int scars, int seed, int mask, String rival, Component where, boolean here, int x, int z, boolean captive, boolean mine, boolean ready) {
+    void write(RegistryFriendlyByteBuf b) {
+      b.writeUtf(id);
+      b.writeVarInt(rank);
+      b.writeVarInt(state);
+      b.writeVarInt(knowledge);
+      text(b, name);
+      text(b, rankName);
+      text(b, epithet);
+      b.writeVarInt(traits.size());
+      for (var t : traits) {
+        text(b, t.name);
+        text(b, t.perk);
+        text(b, t.flaw);
+        text(b, t.tell);
+      }
+      b.writeVarInt(hidden);
+      texts(b, memories);
+      b.writeVarInt(kills);
+      b.writeVarInt(scars);
+      b.writeVarInt(seed);
+      b.writeVarInt(mask);
+      b.writeUtf(rival);
+      text(b, where);
+      b.writeBoolean(here);
+      b.writeInt(x);
+      b.writeInt(z);
+      b.writeBoolean(captive);
+      b.writeBoolean(mine);
+      b.writeBoolean(ready);
+    }
+
+    static Card read(RegistryFriendlyByteBuf b) {
+      String id = b.readUtf();
+      int rank = b.readVarInt(), state = b.readVarInt(), knowledge = b.readVarInt();
+      Component name = text(b), rankName = text(b), epithet = text(b);
+      int tn = Math.min(16, b.readVarInt());
+      var traits = new ArrayList<Known>();
+      for (int i = 0; i < tn; i++) traits.add(new Known(text(b), text(b), text(b), text(b)));
+      return new Card(id, rank, state, knowledge, name, rankName, epithet, traits, b.readVarInt(), texts(b),
+          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean());
+    }
+  }
+
+  /** A settlement of the faction. */
+  record Place(Component name, int x, int z, int tier, Component state) {}
+
+  /** How the faction stands with another one. */
+  record Tie(int faction, int value, Component state) {}
+
+  /** One page of the Clans screen: everything about one faction, for one player. */
+  record Pages(boolean open, int faction, int pact, int esteem, int grudge, int rung, List<Card> cards, List<Component> chronicle, List<Place> places, List<Tie> ties) implements CustomPacketPayload {
+    static final Type<Pages> TYPE = id("nemesis_pages");
+    static final StreamCodec<RegistryFriendlyByteBuf, Pages> CODEC = StreamCodec.of(Pages::write, Pages::read);
+
+    private static void write(RegistryFriendlyByteBuf b, Pages p) {
+      b.writeBoolean(p.open);
+      b.writeVarInt(p.faction);
+      b.writeVarInt(p.pact);
+      b.writeInt(p.esteem);
+      b.writeVarInt(p.grudge);
+      b.writeVarInt(p.rung);
+      b.writeVarInt(p.cards.size());
+      for (var c : p.cards) c.write(b);
+      texts(b, p.chronicle);
+      b.writeVarInt(p.places.size());
+      for (var s : p.places) {
+        text(b, s.name);
+        b.writeInt(s.x);
+        b.writeInt(s.z);
+        b.writeVarInt(s.tier);
+        text(b, s.state);
+      }
+      b.writeVarInt(p.ties.size());
+      for (var t : p.ties) {
+        b.writeVarInt(t.faction);
+        b.writeInt(t.value);
+        text(b, t.state);
+      }
+    }
+
+    private static Pages read(RegistryFriendlyByteBuf b) {
+      boolean open = b.readBoolean();
+      int faction = b.readVarInt(), pact = b.readVarInt(), esteem = b.readInt(), grudge = b.readVarInt(), rung = b.readVarInt();
+      int n = Math.min(64, b.readVarInt());
+      var cards = new ArrayList<Card>();
+      for (int i = 0; i < n; i++) cards.add(Card.read(b));
+      var chronicle = texts(b);
+      int pn = Math.min(64, b.readVarInt());
+      var places = new ArrayList<Place>();
+      for (int i = 0; i < pn; i++) places.add(new Place(text(b), b.readInt(), b.readInt(), b.readVarInt(), text(b)));
+      int tn = Math.min(32, b.readVarInt());
+      var ties = new ArrayList<Tie>();
+      for (int i = 0; i < tn; i++) ties.add(new Tie(b.readVarInt(), b.readInt(), text(b)));
+      return new Pages(open, faction, pact, esteem, grudge, rung, cards, chronicle, places, ties);
+    }
+
+    public Type<Pages> type() {
+      return TYPE;
+    }
+  }
+
+  /** What the player asks: a faction's page, a visit to a prisoner, or a turned Nemesis at their side. */
+  record Ask(int action, int faction, String id) implements CustomPacketPayload {
+    static final int OPEN = 0, REFRESH = 1, VISIT = 2, SUMMON = 3;
+    static final Type<Ask> TYPE = NemesisNet.id("nemesis_ask");
+    static final StreamCodec<ByteBuf, Ask> CODEC =
+        StreamCodec.composite(ByteBufCodecs.VAR_INT, Ask::action, ByteBufCodecs.VAR_INT, Ask::faction, ByteBufCodecs.stringUtf8(48), Ask::id, Ask::new);
+
+    public Type<Ask> type() {
+      return TYPE;
+    }
+  }
+
+  /** The strip over the screen for the Nemesis in front of the player. {@code entity} -1 takes it away. */
+  record Plate(int entity, Component name, Component epithet, List<Component> traits, int hidden, int rank, int color, boolean downed, boolean mine) implements CustomPacketPayload {
+    static final Type<Plate> TYPE = id("nemesis_plate");
+    static final StreamCodec<RegistryFriendlyByteBuf, Plate> CODEC =
+        StreamCodec.of(
+            (b, p) -> {
+              b.writeVarInt(p.entity + 1);
+              text(b, p.name);
+              text(b, p.epithet);
+              texts(b, p.traits);
+              b.writeVarInt(p.hidden);
+              b.writeVarInt(p.rank);
+              b.writeInt(p.color);
+              b.writeBoolean(p.downed);
+              b.writeBoolean(p.mine);
+            },
+            b -> new Plate(b.readVarInt() - 1, text(b), text(b), texts(b), b.readVarInt(), b.readVarInt(), b.readInt(), b.readBoolean(), b.readBoolean()));
+
+    static Plate none() {
+      var e = Component.empty();
+      return new Plate(-1, e, e, List.of(), 0, 0, 0, false, false);
+    }
+
+    public Type<Plate> type() {
+      return TYPE;
+    }
+  }
+
+  static void register(PayloadRegistrar r) {
+    r.playToClient(Pages.TYPE, Pages.CODEC)
+        .playToClient(Plate.TYPE, Plate.CODEC)
+        .playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> {
+          if (ctx.player() instanceof ServerPlayer p) ask(p, msg);
+        });
+  }
+
+  static void init() {
+    NeoForge.EVENT_BUS.addListener(NemesisNet::plates);
+  }
+
+  private static void send(ServerPlayer p, CustomPacketPayload payload) {
+    if (p.connection != null && p.connection.hasChannel(payload.type())) PacketDistributor.sendToPlayer(p, payload);
+  }
+
+  static void ask(ServerPlayer p, Ask msg) {
+    if (!Nemesis.enabled()) return;
+    var s = ((ServerLevel) p.level()).getServer();
+    int f = Math.clamp(msg.faction, 0, NemesisData.F - 1);
+    switch (msg.action) {
+      case Ask.OPEN, Ask.REFRESH -> send(p, pages(p, msg.faction < 0 ? firstFor(p) : f, msg.action == Ask.OPEN));
+      case Ask.VISIT -> {
+        var n = Nemesis.data(s).get(NemesisData.uuid(msg.id));
+        if (n != null) NemesisTalk.visit(p, n);
+      }
+      case Ask.SUMMON -> {
+        var n = Nemesis.data(s).get(NemesisData.uuid(msg.id));
+        if (n == null || !p.getUUID().equals(n.turned)) return;
+        if (NemesisVerbs.summon(p, n) == null) p.sendOverlayMessage(T.tr("They cannot come to you now."));
+        send(p, pages(p, n.faction, false));
+      }
+      default -> {}
+    }
+  }
+
+  /** The faction the screen opens on: the one that holds the most against the player, else the first that knows them. */
+  static int firstFor(ServerPlayer p) {
+    var d = Nemesis.data(((ServerLevel) p.level()).getServer());
+    int best = 0, score = -1;
+    for (int f = 0; f < NemesisData.F; f++) {
+      int v = 0;
+      for (var n : d.fac[f]) if (n.state != State.DEAD) v += n.knowledge(p.getUUID()) * 4 + (NemesisBody.newest(n, p.getUUID()) != null ? 12 : 0);
+      if (v > score) {
+        score = v;
+        best = f;
+      }
+    }
+    return best;
+  }
+
+  static Pages pages(ServerPlayer p, int f, boolean open) {
+    var l = (ServerLevel) p.level();
+    var s = l.getServer();
+    var d = Nemesis.data(s);
+    long now = Nemesis.clock(d, l.getGameTime());
+    Nemesis.ensureSeeded(d, f, now);
+    var brain = WorldBrain.get(s);
+    int dim = brain.dim(l.dimension().identifier());
+    var list = new ArrayList<>(d.fac[f]);
+    list.sort(Comparator.comparingInt((Rec n) -> n.state.seated() ? 0 : 1).thenComparing(n -> -n.rank).thenComparing(n -> -Nemesis.power(n)).thenComparing(n -> n.name));
+    var cards = new ArrayList<Card>();
+    for (var n : list) {
+      if (cards.size() >= 40) break;
+      // the dead and the gone are shown only to somebody who knew them
+      if (!n.state.seated() && n.knowledge(p.getUUID()) == 0 && !p.getUUID().equals(n.turned)) continue;
+      cards.add(card(d, n, p.getUUID(), now, dim));
+    }
+    var chronicle = new ArrayList<Component>();
+    for (var it = d.chronicle.descendingIterator(); it.hasNext() && chronicle.size() < 60;) {
+      var e = it.next();
+      if (e.faction == f) chronicle.add(Component.empty().append(T.tr("Day %s", e.time / Nemesis.DAY)).append("  ").append(Nemesis.line(e)));
+    }
+    var places = new ArrayList<Place>();
+    for (var st : brain.settlementsOf(f)) {
+      if (places.size() >= 24) break;
+      places.add(new Place(T.tr(WorldBrain.siteName(st.site)), st.x, st.z, st.tier, T.tr(st.state().label)));
+    }
+    var ties = new ArrayList<Tie>();
+    for (int o = 0; o < NemesisData.F; o++) if (o != f) ties.add(new Tie(o, brain.relation(f, o), T.tr(brain.stateOf(f, o).label)));
+    return new Pages(open, f, Noctis.get(p, "path"), brain.esteem(p.getUUID(), f), brain.grudge(p.getUUID(), f), brain.rung(p.getUUID(), f), cards, chronicle, places, ties);
+  }
+
+  /** One Nemesis as one player knows it. The head of a clan is no secret. */
+  static Card card(NemesisData d, Rec n, UUID player, long now, int dim) {
+    int k = n.knowledge(player);
+    boolean mine = player.equals(n.turned), captive = player.equals(n.captor);
+    if (n.rank == Nemesis.MAX_RANK && n.state.seated()) k = Math.max(k, 1);
+    if (mine || captive) k = Math.max(k, 2);
+    int bloc = n.bloc();
+    var traits = new ArrayList<Known>();
+    int[] all = NemesisTraits.of(n.traits);
+    if (k >= 2)
+      for (int bit : all) {
+        var t = NemesisTraits.POOL[bloc][bit];
+        boolean weak = k >= 3 || NemesisQuirks.found(n, player, bit);
+        traits.add(new Known(T.tr(t.name()), T.tr(t.perk()), weak ? T.tr(t.flaw()) : Component.empty(), Component.empty()));
+      }
+    var memories = new ArrayList<Component>();
+    for (var m : n.memory) if (player.equals(m.player)) memories.add(Component.empty().append(T.tr("Day %s", m.time / Nemesis.DAY)).append("  ").append(T.tr(m.kind.label)));
+    Component name = k >= 1 ? Component.literal(n.name) : T.tr("Unknown");
+    Component epithet = k >= 1 ? Nemesis.epithetText(n) : Component.empty();
+    Component where = Component.empty();
+    boolean here = false;
+    int x = 0, z = 0;
+    if (k >= 1 && n.seenDim >= 0 && n.state != State.DEAD && NemesisBody.newest(n, player) != null || (mine && n.seenDim >= 0)) {
+      var pos = BlockPos.of(n.seenPos);
+      x = pos.getX();
+      z = pos.getZ();
+      here = n.seenDim == dim;
+      long days = Math.max(0, (now - n.seenAt) / Nemesis.DAY);
+      where = days == 0 ? T.tr("Seen today near %s, %s", x, z) : T.tr("Seen %s days ago near %s, %s", days, x, z);
+    }
+    String rival = "";
+    if (k >= 2 && n.rival != null && d.get(n.rival) != null) rival = n.rival.toString();
+    boolean shown = k >= 1;
+    return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
+        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now));
+  }
+
+  // ------------------------------------------------------------------ the strip over the screen
+
+  private static final java.util.Map<UUID, Integer> SHOWN = new java.util.HashMap<>();
+
+  static void plates(ServerTickEvent.Post e) {
+    if (!Nemesis.enabled() || e.getServer().getTickCount() % 10 != 4) return;
+    if (NemesisBody.LIVE.isEmpty() && SHOWN.isEmpty()) return;
+    var s = e.getServer();
+    var d = Nemesis.data(s);
+    for (var p : s.getPlayerList().getPlayers()) {
+      var l = (ServerLevel) p.level();
+      Mob best = null;
+      double bd = 24 * 24;
+      for (var entry : NemesisBody.LIVE.entrySet()) {
+        if (!(l.getEntity(entry.getKey()) instanceof Mob m) || !m.isAlive()) continue;
+        double dist = m.distanceToSqr(p);
+        if (dist < bd) {
+          bd = dist;
+          best = m;
+        }
+      }
+      var n = best == null ? null : Nemesis.bodyOf(d, best);
+      if (n == null) {
+        if (SHOWN.remove(p.getUUID()) != null) send(p, Plate.none());
+        continue;
+      }
+      var card = card(d, n, p.getUUID(), Nemesis.clock(d, l.getGameTime()), -1);
+      var traits = new ArrayList<Component>();
+      for (var t : card.traits) traits.add(t.name);
+      int color = n.bloc() == 0 ? 0xffc0283c : n.bloc() == 1 ? 0xff6f9fc8 : 0xffd9a93c;
+      var plate = new Plate(best.getId(), Component.empty().append(card.rankName).append(" ").append(card.knowledge >= 1 ? card.name : Component.literal(n.name)), card.epithet, traits, card.hidden, n.rank, color, NemesisVerbs.downed(best), card.mine);
+      SHOWN.put(p.getUUID(), best.getId());
+      send(p, plate);
+    }
+  }
+}

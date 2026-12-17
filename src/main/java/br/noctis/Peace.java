@@ -216,6 +216,12 @@ final class Peace {
       return null;
     }
 
+    /** Is this entity one of the messengers still on the books? A body marked as an emissary that is not may not stay in the world. */
+    boolean hasEmissary(UUID entity, long now) {
+      for (var e : emissaries) if (e.entity().equals(entity) && now < e.until()) return true;
+      return false;
+    }
+
     int paidCount(UUID p, int f, long now) {
       int n = 0;
       for (var x : paid) if (x.player().equals(p) && x.faction() == f && now < x.until()) n += x.count();
@@ -423,8 +429,12 @@ final class Peace {
     if (r != Result.OK) return r;
     var item = good(f);
     int price = tributePrice(b, l, p.getUUID(), f, now);
-    if (count(p, item) < price && !p.isCreative()) return Result.NO_GOODS;
-    if (!p.isCreative()) take(p, item, price);
+    int trophy = NemesisBody.tributeSlot(p, f);
+    if (trophy >= 0) p.getInventory().getItem(trophy).shrink(1);
+    else {
+      if (count(p, item) < price && !p.isCreative()) return Result.NO_GOODS;
+      if (!p.isCreative()) take(p, item, price);
+    }
     var data = book(l).peace;
     data.paid.removeIf(x -> now >= x.until());
     if (data.paid.size() < MAX_PAID) data.paid.add(new Paid(p.getUUID(), f, 1, now + TRIBUTE_MEMORY));
@@ -852,7 +862,7 @@ final class Peace {
       if (now >= e.until() || !alive && now > e.until() - EMISSARY_LIFE + 200) data.emissaries.remove(e);
     }
     for (var p : s.getPlayerList().getPlayers()) {
-      if (p.isCreative() || p.isSpectator() || !Config.raids()) continue;
+      if (p.isCreative() || p.isSpectator() || !Config.brain()) continue;
       for (int f = 0; f < WorldBrain.F; f++) {
         int rung = b.rung(p.getUUID(), f);
         if (rung < MIN_RUNG || rung > MAX_RUNG || data.emissaryOf(f, now) != null || data.truce(p.getUUID(), f, now) != null) continue;

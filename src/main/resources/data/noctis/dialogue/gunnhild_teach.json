@@ -1,0 +1,155 @@
+{
+ "id": "gunnhild_teach",
+ "nodes": {
+  "door": {
+   "line": "noctis.dlg.gunnhild_teach.door",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.door.o1"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.gunnhild_teach.door.o2"
+    }
+   ]
+  },
+  "fear": {
+   "line": "noctis.dlg.gunnhild_teach.fear",
+   "options": [
+    {
+     "do": [
+      "teach:war_horn"
+     ],
+     "go": "horn",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gunnhild_teach.fear.o1",
+     "weight": "major",
+     "why": "noctis.dlg.gunnhild_teach.fear.o1.why"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.fear.o2"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.gunnhild_teach.fear.o3"
+    }
+   ]
+  },
+  "horn": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_teach.horn"
+  },
+  "houses": {
+   "line": "noctis.dlg.gunnhild_teach.houses",
+   "options": [
+    {
+     "go": "kings",
+     "text": "noctis.dlg.gunnhild_teach.houses.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.houses.o2"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.gunnhild_teach.houses.o3"
+    }
+   ]
+  },
+  "kings": {
+   "line": "noctis.dlg.gunnhild_teach.kings",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.kings.o1"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.gunnhild_teach.kings.o2"
+    }
+   ]
+  },
+  "ladder": {
+   "line": "noctis.dlg.gunnhild_teach.ladder",
+   "options": [
+    {
+     "go": "traits",
+     "text": "noctis.dlg.gunnhild_teach.ladder.o1"
+    },
+    {
+     "go": "fear",
+     "text": "noctis.dlg.gunnhild_teach.ladder.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.ladder.o3"
+    }
+   ]
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.gunnhild_teach.out"
+  },
+  "road": {
+   "line": "noctis.dlg.gunnhild_teach.road",
+   "options": [
+    {
+     "go": "door",
+     "text": "noctis.dlg.gunnhild_teach.road.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.road.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.gunnhild_teach.start",
+   "options": [
+    {
+     "go": "houses",
+     "text": "noctis.dlg.gunnhild_teach.start.o1"
+    },
+    {
+     "go": "road",
+     "text": "noctis.dlg.gunnhild_teach.start.o2"
+    },
+    {
+     "go": "ladder",
+     "text": "noctis.dlg.gunnhild_teach.start.o3"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.gunnhild_teach.start.o4"
+    }
+   ]
+  },
+  "traits": {
+   "line": "noctis.dlg.gunnhild_teach.traits",
+   "options": [
+    {
+     "go": "fear",
+     "text": "noctis.dlg.gunnhild_teach.traits.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.gunnhild_teach.traits.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "gunnhild",
+ "tags": [
+  "char:gunnhild",
+  "faction:bjorn",
+  "arc:9",
+  "kind:teacher",
+  "lore",
+  "needs:flag:seen_gunnhild_1"
+ ]
+}

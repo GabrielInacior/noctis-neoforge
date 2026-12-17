@@ -31,7 +31,7 @@ A = RES / 'assets/noctis'
 D = RES / 'data/noctis'
 MCT = RES / 'data/minecraft/tags'
 JAVA = (ROOT / 'src/main/java/br/noctis/Flora.java').read_text(encoding='utf8')
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 
 
 def arr(name):

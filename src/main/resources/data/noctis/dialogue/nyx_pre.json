@@ -1,0 +1,110 @@
+{
+ "id": "nyx_pre",
+ "nodes": {
+  "bargain": {
+   "end": true,
+   "line": "noctis.dlg.nyx_pre.bargain"
+  },
+  "choir": {
+   "line": "noctis.dlg.nyx_pre.choir",
+   "options": [
+    {
+     "do": [
+      "flag:nyx_promised_flock",
+      "conscience:-2"
+     ],
+     "go": "promise",
+     "text": "noctis.dlg.nyx_pre.choir.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nyx_pre.choir.o2"
+    }
+   ]
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.nyx_pre.fight"
+  },
+  "mercy": {
+   "line": "noctis.dlg.nyx_pre.mercy",
+   "options": [
+    {
+     "do": [
+      "flag:nyx_promised_flock",
+      "give:noctis:spirit_pearl*2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nyx_pre.mercy.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nyx_pre.mercy.o2"
+    }
+   ]
+  },
+  "pride": {
+   "line": "noctis.dlg.nyx_pre.pride",
+   "options": [
+    {
+     "go": "fight",
+     "text": "noctis.dlg.nyx_pre.pride.o1"
+    }
+   ]
+  },
+  "promise": {
+   "end": true,
+   "line": "noctis.dlg.nyx_pre.promise"
+  },
+  "start": {
+   "line": "noctis.dlg.nyx_pre.start",
+   "options": [
+    {
+     "go": "pride",
+     "text": "noctis.dlg.nyx_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:nyx_heard_choir",
+      "conscience:-1"
+     ],
+     "go": "choir",
+     "text": "noctis.dlg.nyx_pre.start.o2"
+    },
+    {
+     "do": [
+      "flag:nyx_offered_self"
+     ],
+     "go": "bargain",
+     "text": "noctis.dlg.nyx_pre.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "mercy",
+     "if": [
+      "conscience<=-10"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nyx_pre.start.o4",
+     "why": "noctis.dlg.nyx_pre.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "nyx",
+ "tags": [
+  "char:nyx",
+  "kind:boss",
+  "boss:nyx",
+  "phase:pre",
+  "trigger:boss_pre"
+ ]
+}

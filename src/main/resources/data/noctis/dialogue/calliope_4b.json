@@ -1,0 +1,87 @@
+{
+ "id": "calliope_4b",
+ "nodes": {
+  "drink": {
+   "line": "noctis.dlg.calliope_4b.drink",
+   "options": [
+    {
+     "do": [
+      "take:noctis:blood_vial*1",
+      "conscience:-1"
+     ],
+     "go": "wish",
+     "text": "noctis.dlg.calliope_4b.drink.o1"
+    }
+   ]
+  },
+  "enough": {
+   "end": true,
+   "line": "noctis.dlg.calliope_4b.enough"
+  },
+  "fiftythree": {
+   "line": "noctis.dlg.calliope_4b.fiftythree",
+   "options": [
+    {
+     "go": "wish",
+     "text": "noctis.dlg.calliope_4b.fiftythree.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.calliope_4b.start",
+   "options": [
+    {
+     "go": "wish",
+     "text": "noctis.dlg.calliope_4b.start.o1"
+    },
+    {
+     "go": "fiftythree",
+     "text": "noctis.dlg.calliope_4b.start.o2"
+    },
+    {
+     "go": "drink",
+     "if": [
+      "item:noctis:blood_vial*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.calliope_4b.start.o3",
+     "why": "noctis.dlg.calliope_4b.start.o3.why"
+    }
+   ]
+  },
+  "wish": {
+   "line": "noctis.dlg.calliope_4b.wish",
+   "options": [
+    {
+     "do": [
+      "flag:calliope_sister_named",
+      "conscience:-2",
+      "quest.start:funeral"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.calliope_4b.wish.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2",
+      "esteem:vesper:+3"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.calliope_4b.wish.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "char:calliope",
+  "faction:vesper",
+  "arc:4b",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_calliope_3",
+  "needs:flag:calliope_denounced"
+ ]
+}

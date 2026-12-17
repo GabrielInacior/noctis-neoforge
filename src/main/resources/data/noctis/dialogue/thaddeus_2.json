@@ -1,0 +1,127 @@
+{
+ "id": "thaddeus_2",
+ "nodes": {
+  "choose": {
+   "line": "noctis.dlg.thaddeus_2.choose",
+   "options": [
+    {
+     "do": [
+      "flag:thaddeus_partner",
+      "quest.start:escort",
+      "conscience:-2"
+     ],
+     "go": "partner",
+     "text": "noctis.dlg.thaddeus_2.choose.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:thaddeus_extorted",
+      "give:noctis:veil_silver*6",
+      "conscience:+2"
+     ],
+     "go": "extort",
+     "text": "noctis.dlg.thaddeus_2.choose.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.thaddeus_2.choose.o3.confirm",
+     "do": [
+      "flag:thaddeus_exposed",
+      "esteem:pale:+10",
+      "conscience:+3",
+      "ripple:3d:set_thaddeus_boats_burned"
+     ],
+     "go": "exposed",
+     "text": "noctis.dlg.thaddeus_2.choose.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "confess": {
+   "line": "noctis.dlg.thaddeus_2.confess",
+   "options": [
+    {
+     "go": "years",
+     "text": "noctis.dlg.thaddeus_2.confess.o1"
+    },
+    {
+     "go": "choose",
+     "text": "noctis.dlg.thaddeus_2.confess.o2"
+    }
+   ]
+  },
+  "count": {
+   "line": "noctis.dlg.thaddeus_2.count",
+   "options": [
+    {
+     "go": "choose",
+     "text": "noctis.dlg.thaddeus_2.count.o1"
+    }
+   ]
+  },
+  "exposed": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_2.exposed",
+   "speaker": "narrator"
+  },
+  "extort": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_2.extort"
+  },
+  "partner": {
+   "end": true,
+   "line": "noctis.dlg.thaddeus_2.partner"
+  },
+  "start": {
+   "line": "noctis.dlg.thaddeus_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:thaddeus_ferries_pale"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.thaddeus_2.start.o1"
+    },
+    {
+     "do": [
+      "flag:thaddeus_ferries_pale",
+      "conscience:-1"
+     ],
+     "go": "confess",
+     "text": "noctis.dlg.thaddeus_2.start.o2"
+    },
+    {
+     "do": [
+      "flag:thaddeus_ferries_pale"
+     ],
+     "go": "count",
+     "if": [
+      "art:night_veil"
+     ],
+     "show": true,
+     "text": "noctis.dlg.thaddeus_2.start.o3",
+     "why": "noctis.dlg.thaddeus_2.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "years": {
+   "line": "noctis.dlg.thaddeus_2.years",
+   "options": [
+    {
+     "go": "choose",
+     "text": "noctis.dlg.thaddeus_2.years.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "thaddeus",
+ "tags": [
+  "char:thaddeus",
+  "faction:pale",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_thaddeus_1"
+ ]
+}

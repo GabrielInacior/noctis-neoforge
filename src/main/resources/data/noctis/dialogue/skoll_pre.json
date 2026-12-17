@@ -1,0 +1,99 @@
+{
+ "id": "skoll_pre",
+ "nodes": {
+  "crown": {
+   "end": true,
+   "line": "noctis.dlg.skoll_pre.crown"
+  },
+  "dull": {
+   "line": "noctis.dlg.skoll_pre.dull",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "crown",
+     "text": "noctis.dlg.skoll_pre.dull.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.skoll_pre.dull.o2"
+    }
+   ]
+  },
+  "fire": {
+   "end": true,
+   "line": "noctis.dlg.skoll_pre.fire"
+  },
+  "gift": {
+   "end": true,
+   "line": "noctis.dlg.skoll_pre.gift"
+  },
+  "start": {
+   "line": "noctis.dlg.skoll_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:skoll_riddled",
+      "conscience:-1"
+     ],
+     "go": "fire",
+     "text": "noctis.dlg.skoll_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:skoll_riddled",
+      "conscience:+1"
+     ],
+     "go": "weak",
+     "text": "noctis.dlg.skoll_pre.start.o2"
+    },
+    {
+     "go": "stones",
+     "if": [
+      "flag:hrodulf_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skoll_pre.start.o3",
+     "why": "noctis.dlg.skoll_pre.start.o3.why"
+    },
+    {
+     "go": "dull",
+     "text": "noctis.dlg.skoll_pre.start.o4"
+    }
+   ]
+  },
+  "stones": {
+   "line": "noctis.dlg.skoll_pre.stones",
+   "options": [
+    {
+     "do": [
+      "flag:skoll_riddled",
+      "esteem:frostfang:+8"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.skoll_pre.stones.o1"
+    },
+    {
+     "go": "dull",
+     "text": "noctis.dlg.skoll_pre.stones.o2"
+    }
+   ]
+  },
+  "weak": {
+   "end": true,
+   "line": "noctis.dlg.skoll_pre.weak"
+  }
+ },
+ "speaker": "skoll",
+ "tags": [
+  "faction:frostfang",
+  "boss:skoll",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "supply_offer",
+ "nodes": {
+  "accepted": {
+   "end": true,
+   "line": "noctis.dlg.supply_offer.accepted"
+  },
+  "deliver": {
+   "end": true,
+   "line": "noctis.dlg.supply_offer.deliver"
+  },
+  "start": {
+   "line": "noctis.dlg.supply_offer.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "accepted",
+     "text": "noctis.dlg.supply_offer.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.advance:supply"
+     ],
+     "go": "deliver",
+     "if": [
+      "item:minecraft:iron_ingot*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.supply_offer.start.o2",
+     "why": "noctis.dlg.supply_offer.start.o2.why"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.supply_offer.start.o3"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.supply_offer.start.o4"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.supply_offer.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "accepted",
+     "text": "noctis.dlg.supply_offer.why.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.supply_offer.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "supply"
+ ]
+}

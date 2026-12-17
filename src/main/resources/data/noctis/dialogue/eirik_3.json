@@ -1,0 +1,106 @@
+{
+ "id": "eirik_3",
+ "nodes": {
+  "gentle": {
+   "end": true,
+   "line": "noctis.dlg.eirik_3.gentle"
+  },
+  "last": {
+   "end": true,
+   "line": "noctis.dlg.eirik_3.last"
+  },
+  "son": {
+   "line": "noctis.dlg.eirik_3.son",
+   "options": [
+    {
+     "do": [
+      "flag:eirik_last_cup",
+      "conscience:+1"
+     ],
+     "go": "last",
+     "text": "noctis.dlg.eirik_3.son.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:eirik_woke_him",
+      "quest.start:defence",
+      "conscience:-1"
+     ],
+     "go": "wake",
+     "text": "noctis.dlg.eirik_3.son.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:eirik_keeps_dosing",
+      "quest.start:supply"
+     ],
+     "go": "gentle",
+     "text": "noctis.dlg.eirik_3.son.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.eirik_3.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.eirik_3.start.o1.confirm",
+     "do": [
+      "flag:eirik_last_cup",
+      "conscience:+2"
+     ],
+     "go": "last",
+     "text": "noctis.dlg.eirik_3.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:eirik_woke_him",
+      "quest.start:defence",
+      "ripple:5d:set_eirik_bear_loud"
+     ],
+     "go": "wake",
+     "text": "noctis.dlg.eirik_3.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:mandrake*2",
+      "flag:eirik_keeps_dosing",
+      "conscience:-1"
+     ],
+     "go": "gentle",
+     "if": [
+      "item:noctis:mandrake*2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.eirik_3.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.eirik_3.start.o3.why"
+    },
+    {
+     "go": "son",
+     "if": [
+      "flag:bjarnulf_is_his_father"
+     ],
+     "show": true,
+     "text": "noctis.dlg.eirik_3.start.o4",
+     "why": "noctis.dlg.eirik_3.start.o4.why"
+    }
+   ]
+  },
+  "wake": {
+   "end": true,
+   "line": "noctis.dlg.eirik_3.wake"
+  }
+ },
+ "speaker": "eirik",
+ "tags": [
+  "char:eirik",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_eirik_2"
+ ]
+}

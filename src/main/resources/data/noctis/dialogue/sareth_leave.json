@@ -1,0 +1,74 @@
+{
+ "id": "sareth_leave",
+ "nodes": {
+  "coals": {
+   "end": true,
+   "line": "noctis.dlg.sareth_leave.coals"
+  },
+  "drink": {
+   "line": "noctis.dlg.sareth_leave.drink",
+   "options": [
+    {
+     "go": "likes",
+     "text": "noctis.dlg.sareth_leave.drink.o1"
+    }
+   ]
+  },
+  "grave": {
+   "line": "noctis.dlg.sareth_leave.grave",
+   "options": [
+    {
+     "do": [
+      "flag:sareth_cupbearer_kept"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.sareth_leave.grave.o1"
+    }
+   ]
+  },
+  "likes": {
+   "end": true,
+   "line": "noctis.dlg.sareth_leave.likes"
+  },
+  "start": {
+   "line": "noctis.dlg.sareth_leave.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:cinder:+3"
+     ],
+     "go": "drink",
+     "text": "noctis.dlg.sareth_leave.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "give:noctis:grave_dust*3"
+     ],
+     "go": "coals",
+     "text": "noctis.dlg.sareth_leave.start.o2"
+    },
+    {
+     "go": "grave",
+     "if": [
+      "flag:sareth_ashes_named"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sareth_leave.start.o3",
+     "why": "noctis.dlg.sareth_leave.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "sareth_cupbearer",
+ "tags": [
+  "char:sareth_cupbearer",
+  "faction:cinder",
+  "kind:boss",
+  "boss:sareth",
+  "phase:leave",
+  "needs:flag:boss_sareth_slain",
+  "trigger:boss_post"
+ ]
+}

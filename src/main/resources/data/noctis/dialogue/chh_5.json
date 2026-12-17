@@ -1,0 +1,152 @@
+{
+ "id": "chh_5",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.chh_5.ask",
+   "options": [
+    {
+     "do": [
+      "flag:chh_told_helena",
+      "esteem:+2"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.chh_5.ask.o1",
+     "weight": "major"
+    },
+    {
+     "go": "lie",
+     "text": "noctis.dlg.chh_5.ask.o2"
+    },
+    {
+     "go": "how",
+     "text": "noctis.dlg.chh_5.ask.o3"
+    }
+   ]
+  },
+  "edric": {
+   "end": true,
+   "line": "noctis.dlg.chh_5.edric"
+  },
+  "how": {
+   "line": "noctis.dlg.chh_5.how",
+   "options": [
+    {
+     "do": [
+      "flag:chh_told_helena",
+      "esteem:+2"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.chh_5.how.o1",
+     "weight": "major"
+    },
+    {
+     "go": "lie",
+     "text": "noctis.dlg.chh_5.how.o2"
+    }
+   ]
+  },
+  "lie": {
+   "line": "noctis.dlg.chh_5.lie",
+   "options": [
+    {
+     "do": [
+      "flag:chh_lied_helena",
+      "ripple:3d:set_chh_voss_marked"
+     ],
+     "go": "lied",
+     "text": "noctis.dlg.chh_5.lie.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_told_helena"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.chh_5.lie.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "lied": {
+   "end": true,
+   "line": "noctis.dlg.chh_5.lied"
+  },
+  "smoke": {
+   "line": "noctis.dlg.chh_5.smoke",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.chh_5.smoke.o1"
+    },
+    {
+     "go": "lie",
+     "text": "noctis.dlg.chh_5.smoke.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chh_5.start",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.chh_5.start.o1"
+    },
+    {
+     "go": "lie",
+     "text": "noctis.dlg.chh_5.start.o2"
+    },
+    {
+     "do": [
+      "flag:chh_named_edric",
+      "conscience:+2"
+     ],
+     "go": "edric",
+     "text": "noctis.dlg.chh_5.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "ripple:2d:set_chh_voss_marked"
+     ],
+     "go": "smoke",
+     "if": [
+      "art:smoke_bomb"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_5.start.o4",
+     "why": "noctis.dlg.chh_5.start.o4.why"
+    }
+   ]
+  },
+  "told": {
+   "line": "noctis.dlg.chh_5.told",
+   "options": [
+    {
+     "do": [
+      "give:noctis:inquisitor_rosary*1",
+      "rumour:hunt_inquisitor_comes"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_5.told.o1"
+    },
+    {
+     "do": [
+      "esteem:-1",
+      "rumour:hunt_inquisitor_comes"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_5.told.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "helena",
+ "tags": [
+  "char:helena",
+  "faction:dawn",
+  "arc:5",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_4"
+ ]
+}

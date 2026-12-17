@@ -1,0 +1,73 @@
+{
+ "id": "ilyra_leave",
+ "nodes": {
+  "alive": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_leave.alive"
+  },
+  "away": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_leave.away"
+  },
+  "start": {
+   "line": "noctis.dlg.ilyra_leave.start",
+   "options": [
+    {
+     "go": "stop",
+     "text": "noctis.dlg.ilyra_leave.start.o1"
+    },
+    {
+     "do": [
+      "flag:ilyra_tansy_freed",
+      "conscience:-1",
+      "quest.start:escort"
+     ],
+     "go": "away",
+     "text": "noctis.dlg.ilyra_leave.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "ugly",
+     "if": [
+      "flag:ilyra_heir_garden"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ilyra_leave.start.o3",
+     "why": "noctis.dlg.ilyra_leave.start.o3.why"
+    }
+   ]
+  },
+  "stop": {
+   "line": "noctis.dlg.ilyra_leave.stop",
+   "options": [
+    {
+     "go": "alive",
+     "text": "noctis.dlg.ilyra_leave.stop.o1"
+    }
+   ]
+  },
+  "ugly": {
+   "line": "noctis.dlg.ilyra_leave.ugly",
+   "options": [
+    {
+     "do": [
+      "give:noctis:rosewater_vial*2",
+      "esteem:thorns:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ilyra_leave.ugly.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "tansy",
+ "tags": [
+  "char:tansy",
+  "faction:thorns",
+  "kind:boss",
+  "boss:ilyra",
+  "phase:leave",
+  "needs:flag:boss_ilyra_slain",
+  "trigger:boss_post"
+ ]
+}

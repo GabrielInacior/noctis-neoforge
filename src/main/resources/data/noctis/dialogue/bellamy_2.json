@@ -1,0 +1,119 @@
+{
+ "id": "bellamy_2",
+ "nodes": {
+  "agree": {
+   "line": "noctis.dlg.bellamy_2.agree",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:bellamy_carried_crates"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_2.agree.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "crate": {
+   "line": "noctis.dlg.bellamy_2.crate",
+   "options": [
+    {
+     "go": "nine",
+     "text": "noctis.dlg.bellamy_2.crate.o1"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "agree",
+     "text": "noctis.dlg.bellamy_2.crate.o2"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "rumour:bellamy_cellar"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.bellamy_2.crate.o3"
+    }
+   ]
+  },
+  "nine": {
+   "line": "noctis.dlg.bellamy_2.nine",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "agree",
+     "text": "noctis.dlg.bellamy_2.nine.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.bellamy_2.nine.o2"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_2.refuse"
+  },
+  "start": {
+   "line": "noctis.dlg.bellamy_2.start",
+   "options": [
+    {
+     "go": "agree",
+     "text": "noctis.dlg.bellamy_2.start.o1"
+    },
+    {
+     "go": "crate",
+     "text": "noctis.dlg.bellamy_2.start.o2"
+    },
+    {
+     "go": "ulf",
+     "if": [
+      "flag:ulf_sells_to_vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bellamy_2.start.o3",
+     "why": "noctis.dlg.bellamy_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:vesper:-2"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.bellamy_2.start.o4"
+    }
+   ]
+  },
+  "ulf": {
+   "line": "noctis.dlg.bellamy_2.ulf",
+   "options": [
+    {
+     "do": [
+      "flag:bellamy_leverage",
+      "give:minecraft:emerald*6",
+      "conscience:+1"
+     ],
+     "go": "agree",
+     "text": "noctis.dlg.bellamy_2.ulf.o1",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "bellamy",
+ "tags": [
+  "char:bellamy",
+  "faction:vesper",
+  "arc:2",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_bellamy_1"
+ ]
+}

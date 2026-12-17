@@ -1,0 +1,82 @@
+{
+ "id": "topic_nemesis",
+ "nodes": {
+  "fear": {
+   "line": "noctis.dlg.topic_nemesis.fear",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.topic_nemesis.fear.o1"
+    },
+    {
+     "do": [
+      "flag:asked_nemesis"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.topic_nemesis.fear.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.topic_nemesis.start",
+   "options": [
+    {
+     "go": "where",
+     "text": "noctis.dlg.topic_nemesis.start.o1"
+    },
+    {
+     "go": "weak",
+     "if": [
+      "knowledge:nemesis>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.topic_nemesis.start.o2",
+     "why": "noctis.dlg.topic_nemesis.start.o2.why"
+    },
+    {
+     "go": "fear",
+     "text": "noctis.dlg.topic_nemesis.start.o3"
+    },
+    {
+     "do": [
+      "flag:asked_nemesis"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.topic_nemesis.start.o4"
+    }
+   ]
+  },
+  "weak": {
+   "line": "noctis.dlg.topic_nemesis.weak",
+   "options": [
+    {
+     "do": [
+      "flag:asked_nemesis"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.topic_nemesis.weak.o1"
+    }
+   ]
+  },
+  "where": {
+   "line": "noctis.dlg.topic_nemesis.where",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.topic_nemesis.where.o1"
+    },
+    {
+     "do": [
+      "flag:asked_nemesis"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.topic_nemesis.where.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "npc",
+ "tags": [
+  "topic"
+ ]
+}

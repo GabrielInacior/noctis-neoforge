@@ -1,0 +1,100 @@
+{
+ "id": "hush_1",
+ "nodes": {
+  "die": {
+   "end": true,
+   "line": "noctis.dlg.hush_1.die",
+   "speaker": "narrator"
+  },
+  "eyes": {
+   "end": true,
+   "line": "noctis.dlg.hush_1.eyes",
+   "speaker": "narrator"
+  },
+  "glad": {
+   "end": true,
+   "line": "noctis.dlg.hush_1.glad"
+  },
+  "other": {
+   "end": true,
+   "line": "noctis.dlg.hush_1.other"
+  },
+  "smell": {
+   "end": true,
+   "line": "noctis.dlg.hush_1.smell"
+  },
+  "start": {
+   "line": "noctis.dlg.hush_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:hush_met"
+     ],
+     "go": "who",
+     "text": "noctis.dlg.hush_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:hush_met",
+      "flag:hush_read_own_end"
+     ],
+     "go": "die",
+     "text": "noctis.dlg.hush_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:hush_met"
+     ],
+     "go": "smell",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_1.start.o3",
+     "why": "noctis.dlg.hush_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:hush_met",
+      "conscience:+1",
+      "esteem:-4"
+     ],
+     "go": "eyes",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_1.start.o4",
+     "why": "noctis.dlg.hush_1.start.o4.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "who": {
+   "line": "noctis.dlg.hush_1.who",
+   "options": [
+    {
+     "go": "other",
+     "text": "noctis.dlg.hush_1.who.o1"
+    },
+    {
+     "do": [
+      "esteem:+3",
+      "conscience:-1"
+     ],
+     "go": "glad",
+     "text": "noctis.dlg.hush_1.who.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "hush",
+ "tags": [
+  "char:hush",
+  "faction:ashen",
+  "kind:arc",
+  "arc:1",
+  "trigger:talk",
+  "needs:level>=55"
+ ]
+}

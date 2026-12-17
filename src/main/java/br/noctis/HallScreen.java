@@ -1,7 +1,6 @@
 package br.noctis;
 
 import java.util.List;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -10,9 +9,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The confirmation popup of an oath altar: what the bloodline plays like, its signature weapon,
- * its Eternal armour and its twelve arts, then "Swear the Oath" or "Not yet". Nothing is decided
- * until the button is pressed, and the server checks everything again.
+ * What a bloodline offers, opened from the conversation with its Elder ("Arms and arts"): how it
+ * plays, its signature weapon, its Eternal armour and its twelve arts. It decides nothing; the oath
+ * is an answer in the conversation, which waits underneath.
  */
 final class HallScreen extends Screen {
   static final int W = 304, H = 214;
@@ -29,14 +28,22 @@ final class HallScreen extends Screen {
     T.n("Gunslinger and artificer. Silver shot, turrets and traps."),
     T.n("Hermetic mage. Glyphs, rays and summoned stars."),
     T.n("Assassin. Shadow-steps, poison and strikes from behind."),
+    T.n("Shield-wall jarl. Hard to move, harder to kill, and the first blow lands like a door coming in."),
   };
   final int line;
+  final Screen back;
   float scale;
   int left, top, hover = -1;
 
-  HallScreen(int line) {
+  HallScreen(int line, Screen back) {
     super(T.tr("Oath"));
     this.line = line;
+    this.back = back;
+  }
+
+  @Override
+  public void onClose() {
+    minecraft.setScreen(back);
   }
 
   public boolean isPauseScreen() {
@@ -140,30 +147,21 @@ final class HallScreen extends Screen {
       }
     }
     paragraph(g, TC.s("Home: %s", l.s("home")), rx, 164, 134, 0xff8a7a8a, 2);
-    // Buttons.
-    boolean swear = within(x, y, 14, 188, 130, 16), no = within(x, y, 160, 188, 130, 16);
-    UiKit.panel(g, pact(), swear ? 1 : 0, 14, 186, 130, 20);
-    UiKit.panel(g, pact(), no ? 1 : 2, 160, 186, 130, 20);
-    g.centeredText(font, Component.literal(TC.s("Swear the Oath")), 79, 192, swear ? 0xffffe5b4 : hue);
-    g.centeredText(font, Component.literal(TC.s("Not yet")), 225, 192, no ? 0xffffe5b4 : 0xffac91a2);
+    boolean over = within(x, y, 62, 186, 180, 20);
+    UiKit.panel(g, pact(), over ? 1 : 2, 62, 186, 180, 20);
+    g.centeredText(font, Component.literal(UiKit.fit(font, TC.s("Back to the conversation"), 168)), W / 2, 192, over ? 0xffffe5b4 : 0xffac91a2);
     g.pose().popMatrix();
   }
 
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     int x = local(event.x(), left), y = local(event.y(), top);
     if (event.button() != 0) return true;
-    if (within(x, y, 14, 186, 130, 20)) {
-      var p = Minecraft.getInstance().player;
-      if (p != null) p.connection.sendCommand("noctis hall " + line);
-      onClose();
-    } else if (within(x, y, 160, 186, 130, 20) || !within(x, y, 0, 0, W, H)) onClose();
+    if (within(x, y, 62, 186, 180, 20) || !within(x, y, 0, 0, W, H)) onClose();
     return true;
   }
 
   public boolean keyPressed(KeyEvent e) {
     if (e.key() == 257 || e.key() == 335) {
-      var p = Minecraft.getInstance().player;
-      if (p != null) p.connection.sendCommand("noctis hall " + line);
       onClose();
       return true;
     }

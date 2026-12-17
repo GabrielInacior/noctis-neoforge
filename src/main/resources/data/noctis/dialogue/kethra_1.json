@@ -1,0 +1,113 @@
+{
+ "id": "kethra_1",
+ "nodes": {
+  "bare": {
+   "line": "noctis.dlg.kethra_1.bare",
+   "options": [
+    {
+     "go": "scar",
+     "text": "noctis.dlg.kethra_1.bare.o1"
+    },
+    {
+     "go": "talk",
+     "text": "noctis.dlg.kethra_1.bare.o2"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.kethra_1.refuse",
+   "speaker": "narrator"
+  },
+  "scar": {
+   "end": true,
+   "line": "noctis.dlg.kethra_1.scar"
+  },
+  "start": {
+   "line": "noctis.dlg.kethra_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:kethra_coal_carried",
+      "esteem:cinder:+4"
+     ],
+     "go": "bare",
+     "text": "noctis.dlg.kethra_1.start.o1"
+    },
+    {
+     "go": "tongs",
+     "text": "noctis.dlg.kethra_1.start.o2"
+    },
+    {
+     "go": "teeth",
+     "if": [
+      "art:war_cry"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_1.start.o3",
+     "why": "noctis.dlg.kethra_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:cinder:-3"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.kethra_1.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "talk": {
+   "end": true,
+   "line": "noctis.dlg.kethra_1.talk"
+  },
+  "teeth": {
+   "line": "noctis.dlg.kethra_1.teeth",
+   "options": [
+    {
+     "do": [
+      "flag:kethra_coal_carried",
+      "esteem:cinder:+6"
+     ],
+     "go": "talk",
+     "text": "noctis.dlg.kethra_1.teeth.o1"
+    },
+    {
+     "do": [
+      "flag:kethra_coal_carried",
+      "conscience:+1"
+     ],
+     "go": "talk",
+     "text": "noctis.dlg.kethra_1.teeth.o2"
+    }
+   ]
+  },
+  "tongs": {
+   "line": "noctis.dlg.kethra_1.tongs",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.kethra_1.tongs.o1"
+    },
+    {
+     "do": [
+      "flag:kethra_coal_carried"
+     ],
+     "go": "bare",
+     "text": "noctis.dlg.kethra_1.tongs.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "kethra",
+ "tags": [
+  "char:kethra",
+  "faction:cinder",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

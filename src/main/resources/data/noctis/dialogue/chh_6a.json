@@ -1,0 +1,152 @@
+{
+ "id": "chh_6a",
+ "nodes": {
+  "beads": {
+   "line": "noctis.dlg.chh_6a.beads",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6a.beads.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.chh_6a.beads.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "lie": {
+   "line": "noctis.dlg.chh_6a.lie",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6a.lie.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified",
+      "flag:chh_testimony_false",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6a.lie.o2"
+    }
+   ]
+  },
+  "list": {
+   "line": "noctis.dlg.chh_6a.list",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true",
+      "conscience:-1"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6a.list.o1",
+     "weight": "major"
+    },
+    {
+     "go": "silent",
+     "text": "noctis.dlg.chh_6a.list.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "silent": {
+   "line": "noctis.dlg.chh_6a.silent",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6a.silent.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_6a.start",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testimony_true"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chh_6a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chh_testimony_false"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.chh_6a.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "list",
+     "text": "noctis.dlg.chh_6a.start.o3"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "beads",
+     "if": [
+      "item:noctis:inquisitor_rosary*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_6a.start.o4",
+     "why": "noctis.dlg.chh_6a.start.o4.why"
+    }
+   ]
+  },
+  "tomsa": {
+   "end": true,
+   "line": "noctis.dlg.chh_6a.tomsa"
+  },
+  "truth": {
+   "line": "noctis.dlg.chh_6a.truth",
+   "options": [
+    {
+     "do": [
+      "flag:chh_testified",
+      "esteem:+4"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chh_6a.truth.o1"
+    },
+    {
+     "do": [
+      "flag:chh_testified"
+     ],
+     "go": "tomsa",
+     "text": "noctis.dlg.chh_6a.truth.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "helena",
+ "tags": [
+  "char:helena",
+  "faction:dawn",
+  "arc:6a",
+  "kind:chain",
+  "needs:pact:hunter",
+  "needs:flag:seen_chh_5",
+  "needs:flag:chh_tomas_staked"
+ ]
+}

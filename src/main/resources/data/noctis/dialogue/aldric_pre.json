@@ -1,0 +1,69 @@
+{
+ "id": "aldric_pre",
+ "nodes": {
+  "apostate": {
+   "end": true,
+   "line": "noctis.dlg.aldric_pre.apostate"
+  },
+  "name": {
+   "end": true,
+   "line": "noctis.dlg.aldric_pre.name",
+   "speaker": "narrator"
+  },
+  "parley": {
+   "end": true,
+   "line": "noctis.dlg.aldric_pre.parley"
+  },
+  "start": {
+   "line": "noctis.dlg.aldric_pre.start",
+   "options": [
+    {
+     "go": "name",
+     "if": [
+      "flag:aldric_read_name"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_pre.start.o1",
+     "why": "noctis.dlg.aldric_pre.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:aldric_parley",
+      "conscience:-1"
+     ],
+     "go": "parley",
+     "text": "noctis.dlg.aldric_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "apostate",
+     "if": [
+      "flag:aldric_blessed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_pre.start.o3",
+     "why": "noctis.dlg.aldric_pre.start.o3.why"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "way",
+     "text": "noctis.dlg.aldric_pre.start.o4"
+    }
+   ]
+  },
+  "way": {
+   "end": true,
+   "line": "noctis.dlg.aldric_pre.way"
+  }
+ },
+ "speaker": "aldric",
+ "tags": [
+  "faction:dawn",
+  "boss:aldric",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

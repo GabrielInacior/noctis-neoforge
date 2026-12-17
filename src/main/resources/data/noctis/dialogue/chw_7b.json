@@ -1,0 +1,90 @@
+{
+ "id": "chw_7b",
+ "nodes": {
+  "again": {
+   "line": "noctis.dlg.chw_7b.again",
+   "options": [
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:-3"
+     ],
+     "go": "feed",
+     "text": "noctis.dlg.chw_7b.again.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "broke": {
+   "end": true,
+   "line": "noctis.dlg.chw_7b.broke",
+   "speaker": "narrator"
+  },
+  "feed": {
+   "end": true,
+   "line": "noctis.dlg.chw_7b.feed",
+   "speaker": "narrator"
+  },
+  "keep": {
+   "end": true,
+   "line": "noctis.dlg.chw_7b.keep"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_7b.start",
+   "options": [
+    {
+     "go": "again",
+     "text": "noctis.dlg.chw_7b.start.o1"
+    },
+    {
+     "go": "two",
+     "text": "noctis.dlg.chw_7b.start.o2"
+    },
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:-1"
+     ],
+     "go": "keep",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_7b.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chw_7b.start.o3.why"
+    }
+   ]
+  },
+  "two": {
+   "line": "noctis.dlg.chw_7b.two",
+   "options": [
+    {
+     "go": "again",
+     "text": "noctis.dlg.chw_7b.two.o1"
+    },
+    {
+     "do": [
+      "flag:chw_after_done",
+      "conscience:+4",
+      "esteem:frostfang:+3"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.chw_7b.two.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "ulfgar",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:ulfgar",
+  "arc:7b",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_7",
+  "needs:flag:wolf_ending_mercy",
+  "needs:!flag:chw_after_done"
+ ]
+}

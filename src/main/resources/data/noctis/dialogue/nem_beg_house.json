@@ -1,0 +1,148 @@
+{
+ "id": "nem_beg_house",
+ "nodes": {
+  "coward": {
+   "line": "noctis.dlg.nem_beg_house.coward",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_spared",
+      "flag:spared_nemesis",
+      "rumour:nemesis_secrets",
+      "quest.start:hunt",
+      "ripple:4d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_house.coward.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_finished",
+      "rumour:nemesis_secrets",
+      "conscience:+3"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_house.coward.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "finish": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_house.finish",
+   "speaker": "narrator"
+  },
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_house.go"
+  },
+  "many": {
+   "line": "noctis.dlg.nem_beg_house.many",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_spared",
+      "flag:spared_nemesis",
+      "conscience:-4",
+      "rumour:nemesis_secrets",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_house.many.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_finished",
+      "conscience:+2"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_house.many.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nem_beg_house.start",
+   "options": [
+    {
+     "go": "what",
+     "text": "noctis.dlg.nem_beg_house.start.o1"
+    },
+    {
+     "do": [
+      "flag:nem_house_spared",
+      "flag:spared_nemesis",
+      "conscience:-3",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_house.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "many",
+     "text": "noctis.dlg.nem_beg_house.start.o3"
+    },
+    {
+     "go": "coward",
+     "if": [
+      "trait:coward"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_beg_house.start.o4",
+     "why": "noctis.dlg.nem_beg_house.start.o4.why"
+    }
+   ]
+  },
+  "sun": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_house.sun",
+   "speaker": "narrator"
+  },
+  "what": {
+   "line": "noctis.dlg.nem_beg_house.what",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_finished",
+      "esteem:+2"
+     ],
+     "go": "finish",
+     "text": "noctis.dlg.nem_beg_house.what.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_spared",
+      "flag:spared_nemesis",
+      "conscience:-3",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.nem_beg_house.what.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_finished",
+      "conscience:+5",
+      "grudge:+4"
+     ],
+     "go": "sun",
+     "text": "noctis.dlg.nem_beg_house.what.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:house",
+  "needs:nemesis:exists",
+  "trigger:nemesis_downed"
+ ]
+}

@@ -30,6 +30,10 @@ LANGS=['pt_br','es_es','fr_fr','de_de','it_it','ru_ru','zh_cn','ja_jp']
 # The Guide book (tools/guide_build.py) has about 2500 keys of body text. Only pt_br must have all of them; the other
 # languages carry the interface strings and the page titles/summaries, and Minecraft falls back to en_us for the rest.
 GUIDE_PREFIX='noctis.guide.'
+# Dialogue and quest text (tools/dialogue_build.py) is authored in English and Brazilian Portuguese first; the other six languages fall back to en_us for now.
+DIALOGUE_PREFIXES=('noctis.dlg.','noctis.quest.')
+# Dialogue lines that are the same in every language: a character answering with a proper name, or Latin.
+SAME_DIALOGUE={'noctis.dlg.aldric_pre.start.o1','noctis.dlg.vharn_leave.name.o1','noctis.quest.succession.order.title.1'}
 
 # Words that are the mod's own proper names (kept untranslated in every language). A value made only of these
 # words, digits, section codes, placeholders and punctuation may equal the English value.
@@ -56,6 +60,12 @@ ALLOW.update(['noctis.art.avalanche.name','noctis.art.garrote.name','noctis.art.
 # 4. Guide page titles that are boss names (never translated, see 2.) or words spelled the same in Portuguese
 ALLOW.update('noctis.guide.%s.title'%i for i in 'aldric bjarnulf fenrath hrodulf kael maren nyx vharn fiend_wendigo crimes'.split())
 ALLOW.add('noctis.t.habitat.8b10276278')
+# 5. names of the dialogue characters (Dialogue.java), the metre unit of the quest tracker, and "creepers", which is the Portuguese word too
+ALLOW.update('noctis.t.'+k for k in '''baba_rada.4959db6d9d jarl_bjarnulf.2d86343aaf aud_winterwort.8326571056 bellamy_crowe.96d753b567 brenna_coldpaw.0ffe6c2229 calliope_rook.69db55a531 cassian_thorne.1c317ee087
+cormac_embers.b8f8ce6a05 eirik_honeybeard.a2d14dc382 fenrik.7a236c4846 fenwick_thistledown.7a2633a612 gunnhild_oathsinger.a22ba24dcc hrodulf.7be1db95df hush.ab8d73d813
+isaure_quill.7bf93d6202 isidor_vell.2936b6f25f jarl_ragnvald_bearclaw.c4a48f9d88 kethra_ashfall.5fe8f565b0 lady_verbena.874e4ec35f lucan_ravenscar.bd3f602b00
+maelis_dusk.c0ed66d6fb ottoline_vane.189457c1a2 sigrun_redmaw.1f7d18d531 thaddeus_mourne.c6d34347be tomas_calloway.df07fe66ba ulf_tally_stick.9749297c0d
+ulfgar_frostjaw.694d431259 s_m.11a0754d5b creepers.69d98870a5'''.split())
 # Values in these key prefixes are always accepted when identical (loanwords that are the same in Portuguese).
 ALLOW_PREFIX=()
 # Languages other than pt_br: identical-to-English is only an error for keys listed here (new content).
@@ -106,7 +116,7 @@ def check_value(k,en,v,l,problems,warns):
     for ch in '•·—':
         if en.count(ch)!=v.count(ch):
             (problems if l=='pt_br' else warns).append((k,'count of %r: %d vs %d'%(ch,v.count(ch),en.count(ch))))
-    if v==en and en.strip() and not only_names(en) and k not in ALLOW and not k.startswith(ALLOW_PREFIX):
+    if v==en and en.strip() and not only_names(en) and k not in ALLOW and k not in SAME_DIALOGUE and not k.startswith(ALLOW_PREFIX):
         if l=='pt_br' or k in STRICT_KEYS_SINCE:problems.append((k,'identical to English'))
     if len(en)<=24 and len(v)>1.3*len(en)+3 and v!=en and not k.startswith(('block.','item.','entity.','subtitles.')):warns.append((k,'long label %d vs %d: %r'%(len(v),len(en),v)))
 
@@ -114,7 +124,7 @@ def run(l,en,d,keys=None,full=True):
     problems=[];warns=[]
     if full:
         for k in en:
-            if k not in d and not (k.startswith(GUIDE_PREFIX) and l!='pt_br'):problems.append((k,'missing'))
+            if k not in d and not ((k.startswith(GUIDE_PREFIX) or k.startswith(DIALOGUE_PREFIXES)) and l!='pt_br'):problems.append((k,'missing'))
         for k in d:
             if k not in en:problems.append((k,'not in en_us'))
     for k in (keys if keys is not None else d):

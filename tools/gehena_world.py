@@ -17,7 +17,7 @@ RES = ROOT / 'src/main/resources'
 D = RES / 'data/noctis'
 W = D / 'worldgen'
 A = RES / 'assets/noctis'
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 G = 'noctis:gehena/'
 WRITTEN = []
 # The only vanilla block states allowed in Gehena terrain and features.

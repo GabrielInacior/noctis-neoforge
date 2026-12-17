@@ -1,0 +1,101 @@
+{
+ "id": "isaure_1",
+ "nodes": {
+  "brooch": {
+   "end": true,
+   "line": "noctis.dlg.isaure_1.brooch"
+  },
+  "forge": {
+   "end": true,
+   "line": "noctis.dlg.isaure_1.forge"
+  },
+  "kneel": {
+   "end": true,
+   "line": "noctis.dlg.isaure_1.kneel"
+  },
+  "measure": {
+   "line": "noctis.dlg.isaure_1.measure",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "brooch",
+     "text": "noctis.dlg.isaure_1.measure.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.isaure_1.measure.o2"
+    }
+   ]
+  },
+  "name": {
+   "line": "noctis.dlg.isaure_1.name",
+   "options": [
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "brooch",
+     "text": "noctis.dlg.isaure_1.name.o1"
+    },
+    {
+     "go": "forge",
+     "text": "noctis.dlg.isaure_1.name.o2"
+    }
+   ]
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.isaure_1.out"
+  },
+  "start": {
+   "line": "noctis.dlg.isaure_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:isaure_met",
+      "flag:isaure_kind",
+      "conscience:-1",
+      "esteem:+3"
+     ],
+     "go": "name",
+     "text": "noctis.dlg.isaure_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:isaure_met"
+     ],
+     "go": "measure",
+     "text": "noctis.dlg.isaure_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:isaure_met",
+      "conscience:+1",
+      "esteem:thorns:+2",
+      "grudge:+5"
+     ],
+     "go": "kneel",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isaure_1.start.o3",
+     "why": "noctis.dlg.isaure_1.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "isaure",
+ "tags": [
+  "char:isaure",
+  "faction:thorns",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

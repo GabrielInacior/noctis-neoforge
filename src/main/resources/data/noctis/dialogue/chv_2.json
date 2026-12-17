@@ -1,0 +1,176 @@
+{
+ "id": "chv_2",
+ "nodes": {
+  "brute": {
+   "line": "noctis.dlg.chv_2.brute",
+   "options": [
+    {
+     "do": [
+      "flag:chv_fed_criminal",
+      "flag:chv_fed_killed",
+      "conscience:+1",
+      "esteem:+1"
+     ],
+     "go": "brute_dead",
+     "text": "noctis.dlg.chv_2.brute.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_fed_criminal"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.chv_2.brute.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "brute_dead": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.brute_dead"
+  },
+  "horse": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.horse",
+   "speaker": "narrator"
+  },
+  "porter": {
+   "line": "noctis.dlg.chv_2.porter",
+   "options": [
+    {
+     "do": [
+      "flag:chv_fed_stranger"
+     ],
+     "go": "porter_lives",
+     "text": "noctis.dlg.chv_2.porter.o1"
+    },
+    {
+     "do": [
+      "flag:chv_fed_stranger",
+      "flag:chv_fed_killed",
+      "conscience:+2"
+     ],
+     "go": "porter_dies",
+     "text": "noctis.dlg.chv_2.porter.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_fed_stranger",
+      "conscience:-1"
+     ],
+     "go": "porter_lives",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_2.porter.o3",
+     "why": "noctis.dlg.chv_2.porter.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "porter_dies": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.porter_dies"
+  },
+  "porter_lives": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.porter_lives"
+  },
+  "refuse": {
+   "line": "noctis.dlg.chv_2.refuse",
+   "options": [
+    {
+     "do": [
+      "flag:chv_fed_animal",
+      "conscience:-1",
+      "esteem:vesper:-2"
+     ],
+     "go": "horse",
+     "text": "noctis.dlg.chv_2.refuse.o1"
+    },
+    {
+     "do": [
+      "flag:chv_fed_sire",
+      "esteem:+3"
+     ],
+     "go": "wrist",
+     "text": "noctis.dlg.chv_2.refuse.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "sea_end": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.sea_end"
+  },
+  "sea_keep": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.sea_keep"
+  },
+  "seamstress": {
+   "line": "noctis.dlg.chv_2.seamstress",
+   "options": [
+    {
+     "do": [
+      "flag:chv_fed_volunteer",
+      "conscience:-1"
+     ],
+     "go": "sea_keep",
+     "text": "noctis.dlg.chv_2.seamstress.o1"
+    },
+    {
+     "do": [
+      "flag:chv_fed_volunteer",
+      "flag:chv_fed_killed"
+     ],
+     "go": "sea_end",
+     "text": "noctis.dlg.chv_2.seamstress.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_2.start",
+   "options": [
+    {
+     "go": "porter",
+     "text": "noctis.dlg.chv_2.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "brute",
+     "text": "noctis.dlg.chv_2.start.o2"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "seamstress",
+     "text": "noctis.dlg.chv_2.start.o3"
+    },
+    {
+     "go": "refuse",
+     "text": "noctis.dlg.chv_2.start.o4"
+    }
+   ]
+  },
+  "wrist": {
+   "end": true,
+   "line": "noctis.dlg.chv_2.wrist"
+  }
+ },
+ "speaker": "lucan",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:lucan",
+  "arc:2",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_1"
+ ]
+}

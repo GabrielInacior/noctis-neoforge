@@ -1,0 +1,128 @@
+{
+ "id": "sareth_pre",
+ "nodes": {
+  "bargain": {
+   "line": "noctis.dlg.sareth_pre.bargain",
+   "options": [
+    {
+     "do": [
+      "flag:sareth_took_wages",
+      "conscience:+1",
+      "give:noctis:cinder_opal*3"
+     ],
+     "go": "wages",
+     "text": "noctis.dlg.sareth_pre.bargain.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.sareth_pre.bargain.o2"
+    }
+   ]
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.sareth_pre.fight"
+  },
+  "names": {
+   "line": "noctis.dlg.sareth_pre.names",
+   "options": [
+    {
+     "do": [
+      "flag:sareth_read_names",
+      "conscience:-1",
+      "esteem:cinder:-4",
+      "rumour:sareth_names_read"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.sareth_pre.names.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.sareth_pre.names.o2"
+    }
+   ]
+  },
+  "read": {
+   "end": true,
+   "line": "noctis.dlg.sareth_pre.read"
+  },
+  "rest": {
+   "line": "noctis.dlg.sareth_pre.rest",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:cinder:+3"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.sareth_pre.rest.o1"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.sareth_pre.rest.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.sareth_pre.start",
+   "options": [
+    {
+     "do": [
+      "grudge:+1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.sareth_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:sareth_offered_rest",
+      "conscience:-1"
+     ],
+     "go": "rest",
+     "text": "noctis.dlg.sareth_pre.start.o2"
+    },
+    {
+     "go": "names",
+     "if": [
+      "flag:cormac_ashbook_known"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sareth_pre.start.o3",
+     "why": "noctis.dlg.sareth_pre.start.o3.why"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "bargain",
+     "text": "noctis.dlg.sareth_pre.start.o4"
+    }
+   ]
+  },
+  "wages": {
+   "end": true,
+   "line": "noctis.dlg.sareth_pre.wages"
+  }
+ },
+ "speaker": "sareth",
+ "tags": [
+  "char:sareth",
+  "faction:cinder",
+  "kind:boss",
+  "boss:sareth",
+  "phase:pre",
+  "trigger:boss_pre"
+ ]
+}

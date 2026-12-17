@@ -1,0 +1,119 @@
+{
+ "id": "double_2",
+ "nodes": {
+  "back": {
+   "end": true,
+   "line": "noctis.dlg.double_2.back"
+  },
+  "gaze": {
+   "line": "noctis.dlg.double_2.gaze",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "hour",
+     "text": "noctis.dlg.double_2.gaze.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.double_2.gaze.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "hour": {
+   "line": "noctis.dlg.double_2.hour",
+   "options": [
+    {
+     "do": [
+      "flag:double_traded_hour"
+     ],
+     "go": "back",
+     "text": "noctis.dlg.double_2.hour.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:double_traded_hour",
+      "conscience:-1"
+     ],
+     "go": "late",
+     "text": "noctis.dlg.double_2.hour.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "late": {
+   "line": "noctis.dlg.double_2.late",
+   "options": [
+    {
+     "do": [
+      "give:noctis:mirror_lotus*1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.double_2.late.o1"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.double_2.no"
+  },
+  "start": {
+   "line": "noctis.dlg.double_2.start",
+   "options": [
+    {
+     "go": "hour",
+     "text": "noctis.dlg.double_2.start.o1"
+    },
+    {
+     "go": "what",
+     "text": "noctis.dlg.double_2.start.o2"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.double_2.start.o3"
+    },
+    {
+     "go": "gaze",
+     "if": [
+      "art:gaze_of_command"
+     ],
+     "show": true,
+     "text": "noctis.dlg.double_2.start.o4",
+     "why": "noctis.dlg.double_2.start.o4.why"
+    }
+   ]
+  },
+  "what": {
+   "line": "noctis.dlg.double_2.what",
+   "options": [
+    {
+     "go": "hour",
+     "text": "noctis.dlg.double_2.what.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.double_2.what.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "double",
+ "tags": [
+  "char:double",
+  "arc:2",
+  "needs:flag:seen_double_1",
+  "needs:!flag:double_broken",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

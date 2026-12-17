@@ -7,9 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +36,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -56,16 +52,19 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Hall of Oaths: a pocket dimension, one hall per pact, where a bound player who has no
- * bloodline yet chooses one. Four oath altars stand before stained-glass windows, each with a
- * showcase of the bloodline's Eternal armour and signature weapon; using an altar opens a
- * confirmation screen that previews the bloodline, and swearing returns the player to the exact
- * place they left. Binding a pact sends the player here at once; the Grimoire and /noctis hall
- * bring a player back to choose later.
+ * The Hall of Oaths: a pocket dimension, one hall per pact, where a bound player chooses a
+ * bloodline. The oath altars stand before stained-glass windows, each with a showcase of the
+ * bloodline's Eternal armour and signature weapon and the great form of its Elder; using an altar
+ * opens a conversation with that Elder ({@link Elders}), and the oath is taken there, as a
+ * confirmed answer. Swearing returns the player to the exact place they left once the Elder has
+ * spoken. Binding a pact sends the player here at once; the Grimoire and /noctis hall bring a
+ * player back, and a sworn player may come back to speak with their own Elder.
  *
  * <p>Safety: the return position is stored per player before leaving; the hall cannot be broken,
- * built in or fallen out of; damage and hunger are off inside; only schoolless players of the
- * matching pact can swear; and a stored position that is gone falls back to the world spawn.
+ * built in or fallen out of; damage is off inside (and hunger and wounds are mended only for
+ * players who have no bloodline yet); only schoolless players of the matching pact can swear, only
+ * from a conversation at that bloodline's altar; and a stored position that is gone falls back to
+ * the world spawn.
  */
 final class Hall {
   static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("noctis", "hall"));
@@ -157,7 +156,7 @@ final class Hall {
     events.addListener(Hall::hurt);
   }
 
-  /** An oath altar: faces the hall, and opens the preview of its bloodline when used. */
+  /** An oath altar: faces the hall, and opens the conversation with its bloodline's Elder when used. */
   static final class Altar extends Block {
     static final VoxelShape SHAPE = Block.box(0, 0, 1, 16, 13, 15);
 
@@ -186,12 +185,12 @@ final class Hall {
         say(p, T.tr("§7These altars belong to another pact."));
         return InteractionResult.SUCCESS;
       }
-      if (Bloodline.line(p) >= 0) {
+      if (Bloodline.line(p) >= 0 && Bloodline.line(p) != line) {
         say(p, T.tr("§7You are already sworn to %s.", Bloodline.LINES[Bloodline.line(p)].title()));
         return InteractionResult.SUCCESS;
       }
       level.playSound(null, pos, Sounds.get("hall.altar"), net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
-      if (p.connection != null && p.connection.hasChannel(Open.TYPE)) PacketDistributor.sendToPlayer(p, new Open(line));
+      if (DialogueNet.reachable(p)) Elders.open(p, line, pos);
       return InteractionResult.SUCCESS;
     }
   }
@@ -217,21 +216,11 @@ final class Hall {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
       if (player instanceof ServerPlayer p && level.dimension() == KEY) {
-        say(p, T.tr("§7You leave the Hall without an oath. Your blood has no school yet; open the Pact Menu or use /noctis hall to return."));
+        if (schoolless(p)) say(p, T.tr("§7You leave the Hall without an oath. Your blood has no school yet; open the Pact Menu or use /noctis hall to return."));
+        else say(p, T.tr("§7You leave the Hall."));
         leave(p);
       }
       return InteractionResult.SUCCESS;
-    }
-  }
-
-  // ------------------------------------------------------------------ network
-
-  record Open(int line) implements CustomPacketPayload {
-    static final Type<Open> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "hall_open"));
-    static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((b, o) -> b.writeVarInt(o.line), b -> new Open(b.readVarInt()));
-
-    public Type<Open> type() {
-      return TYPE;
     }
   }
 
@@ -241,9 +230,19 @@ final class Hall {
     return get(p, "path") != 0 && Bloodline.line(p) < 0;
   }
 
-  /** Sends a schoolless player to their pact's hall, remembering where they were. */
+  /** Was the player hurt by something in the last ten seconds? A sworn player may not slip out of a fight into the Hall. */
+  static boolean fighting(ServerPlayer p) {
+    return p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < 200;
+  }
+
+  /** Sends a bound player to their pact's hall, remembering where they were: to choose an oath, or to speak with their Elder. */
   static boolean enter(ServerPlayer p) {
-    if (!schoolless(p) || p.level().dimension() == KEY || p.isSpectator() || !p.isAlive()) return false;
+    if (get(p, "path") == 0 || p.level().dimension() == KEY || p.isSpectator() || !p.isAlive()) return false;
+    boolean sworn = !schoolless(p);
+    if (sworn && fighting(p)) {
+      say(p, T.tr("§7You cannot withdraw to the Hall in the middle of a fight."));
+      return false;
+    }
     var hall = p.level().getServer().getLevel(KEY);
     if (hall == null) {
       say(p, T.tr("§7The Hall of Oaths is not open in this world."));
@@ -272,9 +271,14 @@ final class Hall {
     p.level().playSound(null, p.blockPosition(), Sounds.get("hall.enter"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
     // A title that rises, holds and fades, so the player knows what to do without a wall of chat.
     p.connection.send(new ClientboundSetTitlesAnimationPacket(20, 100, 40));
-    p.connection.send(new ClientboundSetSubtitleTextPacket(T.tr("§7Walk to an altar and use it to see what the bloodline offers")));
-    p.connection.send(new ClientboundSetTitleTextPacket(T.tr("§d✦ Choose your Oath ✦")));
-    say(p, T.tr("§d✦ The Hall of Oaths §7• Your blood has no school yet."));
+    if (sworn) {
+      p.connection.send(new ClientboundSetSubtitleTextPacket(T.tr("§7Your Elder is waiting at the altar of your bloodline")));
+      p.connection.send(new ClientboundSetTitleTextPacket(T.tr("§d✦ The Hall of Oaths ✦")));
+    } else {
+      p.connection.send(new ClientboundSetSubtitleTextPacket(T.tr("§7Walk to an altar and use it to speak with the bloodline's Elder")));
+      p.connection.send(new ClientboundSetTitleTextPacket(T.tr("§d✦ Choose your Oath ✦")));
+      say(p, T.tr("§d✦ The Hall of Oaths §7• Your blood has no school yet."));
+    }
     return true;
   }
 
@@ -316,12 +320,15 @@ final class Hall {
     for (String k : new String[] {"hallDim", "hallX", "hallY", "hallZ", "hallYaw", "hallPitch"}) tag.remove(k);
   }
 
-  /** The confirmation: sworn here, the player returns to where they left. */
-  static void choose(ServerPlayer p, int line) {
-    if (p.level().dimension() != KEY || line < 0 || line >= Bloodline.LINES.length) return;
-    if (!Bloodline.swear(p, line)) return;
+  /**
+   * Takes the oath of a bloodline in the Hall. Answers only to a confirmed option of a conversation at that bloodline's altar
+   * ({@link Elders#swearing}); what swearing does is {@link Bloodline#swear}'s alone. The player goes home when the conversation ends.
+   */
+  static boolean choose(ServerPlayer p, int line) {
+    if (!Elders.swearing(p, line)) return false;
+    if (!Bloodline.swear(p, line)) return false;
     p.level().playSound(null, p.blockPosition(), Sounds.get("hall.swear"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
-    leave(p);
+    return true;
   }
 
   // ------------------------------------------------------------------ rules of the hall
@@ -343,16 +350,19 @@ final class Hall {
       }
     }
     if (p.tickCount % 10 == 0) {
-      p.getFoodData().setFoodLevel(20);
-      p.setHealth(p.getMaxHealth());
+      // only the unsworn are looked after: the Hall is not a free infirmary for a sworn visitor
+      if (schoolless(p)) {
+        p.getFoodData().setFoodLevel(20);
+        p.setHealth(p.getMaxHealth());
+      }
       int pact = Math.max(1, get(p, "path"));
-      // Never let anyone fall out of the hall, nor linger in it with an oath already sworn.
+      // Never let anyone fall out of the hall, nor stay in it without a pact.
       if (p.getY() < FLOOR - 4) p.teleportTo((ServerLevel) p.level(), originX(pact) + .5, FLOOR + 1, SPAWN_Z, Set.of(), 180, 0, true);
-      if (get(p, "path") == 0 || Bloodline.line(p) >= 0) leave(p);
+      if (get(p, "path") == 0) leave(p);
     }
   }
 
-  static void breaking(BlockEvent.BreakEvent e) {
+  static void breaking(net.neoforged.neoforge.event.level.block.BreakBlockEvent e) {
     if (e.getLevel() instanceof Level l && l.dimension() == KEY && !e.getPlayer().isCreative()) e.setCanceled(true);
   }
 

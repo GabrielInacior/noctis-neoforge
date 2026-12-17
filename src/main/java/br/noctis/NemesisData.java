@@ -1,0 +1,493 @@
+package br.noctis;
+
+import com.mojang.serialization.Codec;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+
+/**
+ * The record book of the Nemesis system (docs/NEMESIS.md section 1): every named individual of the nine factions as data,
+ * living or dead, the capped chronicle, and the bookkeeping of the daily tick. One per server, stored with the overworld
+ * ({@code data/noctis_nemesis.dat}). The engine that changes it is {@link Nemesis}; the text and tables are in
+ * {@link NemesisTraits}. Everything here is server-thread only and bounded: 200 chronicle entries, 12 memories and 64
+ * known players per Nemesis, and a cap of Nemeses per faction (the oldest dead or exiled go first). Every saved field has a
+ * default, so a missing or damaged entry reads as a fresh one and never throws.
+ */
+final class NemesisData extends SavedData {
+  static final int VERSION = 1, F = WorldBrain.F, CHRONICLE = 200, MEMORIES = 12, KNOWN = 64;
+
+  /** Where a Nemesis stands. DEAD and EXILED hold no seat of the Order chart; the others do. */
+  enum State {
+    ALIVE(T.n("Alive")),
+    WOUNDED(T.n("Wounded")),
+    HIDING(T.n("Hiding")),
+    CAPTIVE(T.n("Captive")),
+    DEAD(T.n("Dead")),
+    EXILED(T.n("Exiled"));
+    final String label;
+
+    State(String label) {
+      this.label = label;
+    }
+
+    static State of(int i) {
+      return i >= 0 && i < values().length ? values()[i] : ALIVE;
+    }
+
+    /** Does it hold a seat in the chart? */
+    boolean seated() {
+      return this != DEAD && this != EXILED;
+    }
+  }
+
+  /** What a Nemesis remembers of a player. Append only: the ordinal is saved. */
+  enum Mem {
+    KILLED_YOU(T.n("killed you")),
+    YOU_FLED(T.n("you fled from it")),
+    SPARED(T.n("you spared it")),
+    HUMILIATED(T.n("you humiliated it")),
+    YOU_KILLED_KIN(T.n("you killed its kin")),
+    BETRAYED(T.n("you betrayed it")),
+    FAVOUR(T.n("you did it a favour"));
+    final String label;
+
+    Mem(String label) {
+      this.label = label;
+    }
+
+    static Mem of(int i) {
+      return values()[Math.floorMod(i, values().length)];
+    }
+  }
+
+  /** Chronicle kinds. Append only: the ordinal is saved. */
+  enum Chron {
+    NAMED,
+    PROMOTED,
+    USURPED,
+    KILLED_PLAYER,
+    DROVE_OFF,
+    SLAIN,
+    FELL_RAID,
+    DUEL_DEAD,
+    DUEL_WON,
+    EXILED,
+    HIDES,
+    SLAIN_OTHER;
+
+    static Chron of(int i) {
+      return values()[Math.floorMod(i, values().length)];
+    }
+  }
+
+  /** Earned epithets, strongest first. Append only: the ordinal is saved. */
+  enum Epithet {
+    NONE,
+    SLAYER,
+    USURPER,
+    SCARRED,
+    UNBROKEN,
+    WARLORD;
+
+    static Epithet of(int i) {
+      return i >= 0 && i < values().length ? values()[i] : NONE;
+    }
+  }
+
+  /** One memory: what happened, with whom, when and where. */
+  static final class Memory {
+    Mem kind = Mem.KILLED_YOU;
+    UUID player;
+    long time, pos;
+
+    Memory() {}
+
+    Memory(Mem kind, UUID player, long time, long pos) {
+      this.kind = kind;
+      this.player = player;
+      this.time = time;
+      this.pos = pos;
+    }
+
+    CompoundTag save() {
+      var t = new CompoundTag();
+      t.putInt("k", kind.ordinal());
+      if (player != null) t.putString("p", player.toString());
+      t.putLong("t", time);
+      t.putLong("x", pos);
+      return t;
+    }
+
+    static Memory load(CompoundTag t) {
+      var m = new Memory();
+      m.kind = Mem.of(t.getIntOr("k", 0));
+      m.player = uuid(t.getStringOr("p", ""));
+      m.time = t.getLongOr("t", 0);
+      m.pos = t.getLongOr("x", 0);
+      return m;
+    }
+  }
+
+  /** One line of the chronicle. {@code a} and {@code b} are names, {@code n} a rank. */
+  static final class Entry {
+    long time;
+    Chron kind = Chron.NAMED;
+    int faction, n;
+    String a = "", b = "";
+
+    Entry() {}
+
+    Entry(long time, Chron kind, int faction, String a, String b, int n) {
+      this.time = time;
+      this.kind = kind;
+      this.faction = faction;
+      this.a = a;
+      this.b = b;
+      this.n = n;
+    }
+
+    CompoundTag save() {
+      var t = new CompoundTag();
+      t.putLong("t", time);
+      t.putInt("k", kind.ordinal());
+      t.putInt("f", faction);
+      t.putString("a", a);
+      t.putString("b", b);
+      t.putInt("n", n);
+      return t;
+    }
+
+    static Entry load(CompoundTag t) {
+      var e = new Entry();
+      e.time = t.getLongOr("t", 0);
+      e.kind = Chron.of(t.getIntOr("k", 0));
+      e.faction = Math.clamp(t.getIntOr("f", 0), 0, F - 1);
+      e.a = t.getStringOr("a", "");
+      e.b = t.getStringOr("b", "");
+      e.n = t.getIntOr("n", 0);
+      return e;
+    }
+  }
+
+  /** A named individual. */
+  static final class Rec {
+    UUID id = UUID.randomUUID();
+    int faction;
+    String name = "?";
+    Epithet epithet = Epithet.NONE;
+    /** Argument of the epithet (the name of the player it killed). */
+    String epithetArg = "";
+    int rank = 1, xp, kills, won, lost, raids, scars, fear, traits, seed, bounty;
+    State state = State.ALIVE;
+    /** When a wounded or hiding Nemesis is back. */
+    long until;
+    /** Who or what killed it, when, and how: 0 unknown, 1 a player, 2 a raid, 3 a duel, 4 an operator. */
+    String by = "";
+    long diedAt;
+    int how;
+    boolean usurper;
+    UUID rival, home, entity;
+    /** The player who holds it captive, the player it was turned by, and the player it wants to defect to. */
+    UUID captor, turned, defect;
+    /** When a turned Nemesis last answered a call, and when it last sent word. */
+    long summoned, informed;
+    /** When it last killed anything. */
+    long fed;
+    /** The weaknesses each player has seen work, one bit per trait. */
+    final Map<UUID, Integer> found = new LinkedHashMap<>();
+    long born, ranked;
+    /** Last seen: position, time, dimension index (-1 never). */
+    long seenPos, seenAt;
+    int seenDim = -1;
+    /** What the players know of it, 0 to 3, by player. */
+    final Map<UUID, Integer> known = new LinkedHashMap<>();
+    final ArrayDeque<Memory> memory = new ArrayDeque<>();
+
+    int bloc() {
+      return WorldBrain.bloc(faction);
+    }
+
+    boolean alive() {
+      return state != State.DEAD;
+    }
+
+    int knowledge(UUID player) {
+      return known.getOrDefault(player, 0);
+    }
+
+    CompoundTag save() {
+      var t = new CompoundTag();
+      t.putString("id", id.toString());
+      t.putInt("f", faction);
+      t.putString("n", name);
+      t.putInt("ep", epithet.ordinal());
+      t.putString("ea", epithetArg);
+      t.putIntArray("v", new int[] {rank, xp, kills, won, lost, raids, scars, fear, traits, seed, bounty, state.ordinal(), how, usurper ? 1 : 0, seenDim});
+      t.putLong("until", until);
+      t.putString("by", by);
+      t.putLong("died", diedAt);
+      if (rival != null) t.putString("rv", rival.toString());
+      if (home != null) t.putString("hm", home.toString());
+      if (entity != null) t.putString("en", entity.toString());
+      if (captor != null) t.putString("cp", captor.toString());
+      if (turned != null) t.putString("tn", turned.toString());
+      if (defect != null) t.putString("df", defect.toString());
+      if (summoned != 0) t.putLong("sm", summoned);
+      if (informed != 0) t.putLong("in", informed);
+      if (fed != 0) t.putLong("fd", fed);
+      var fs = new ListTag();
+      found.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
+        var c = new CompoundTag();
+        c.putString("p", e.getKey().toString());
+        c.putInt("b", e.getValue());
+        fs.add(c);
+      });
+      if (!found.isEmpty()) t.put("found", fs);
+      t.putLong("born", born);
+      t.putLong("rk", ranked);
+      t.putLong("sp", seenPos);
+      t.putLong("sa", seenAt);
+      var ks = new ListTag();
+      known.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
+        var c = new CompoundTag();
+        c.putString("p", e.getKey().toString());
+        c.putInt("k", e.getValue());
+        ks.add(c);
+      });
+      t.put("known", ks);
+      var ms = new ListTag();
+      for (var m : memory) ms.add(m.save());
+      t.put("mem", ms);
+      return t;
+    }
+
+    static Rec load(CompoundTag t) {
+      var r = new Rec();
+      var id = uuid(t.getStringOr("id", ""));
+      if (id != null) r.id = id;
+      r.faction = Math.clamp(t.getIntOr("f", 0), 0, F - 1);
+      r.name = t.getStringOr("n", "?");
+      r.epithet = Epithet.of(t.getIntOr("ep", 0));
+      r.epithetArg = t.getStringOr("ea", "");
+      int[] v = t.getIntArray("v").orElse(new int[0]);
+      r.rank = Math.clamp(at(v, 0, 1), 1, 6);
+      r.xp = Math.max(0, at(v, 1, 0));
+      r.kills = Math.max(0, at(v, 2, 0));
+      r.won = Math.max(0, at(v, 3, 0));
+      r.lost = Math.max(0, at(v, 4, 0));
+      r.raids = Math.max(0, at(v, 5, 0));
+      r.scars = Math.clamp(at(v, 6, 0), 0, 99);
+      r.fear = Math.clamp(at(v, 7, 0), 0, 100);
+      r.traits = at(v, 8, 0) & ((1 << NemesisTraits.COUNT) - 1);
+      r.seed = at(v, 9, 0);
+      r.bounty = Math.max(0, at(v, 10, 0));
+      r.state = State.of(at(v, 11, 0));
+      r.how = at(v, 12, 0);
+      r.usurper = at(v, 13, 0) == 1;
+      r.seenDim = at(v, 14, -1);
+      r.until = t.getLongOr("until", 0);
+      r.by = t.getStringOr("by", "");
+      r.diedAt = t.getLongOr("died", 0);
+      r.rival = uuid(t.getStringOr("rv", ""));
+      r.home = uuid(t.getStringOr("hm", ""));
+      r.entity = uuid(t.getStringOr("en", ""));
+      r.captor = uuid(t.getStringOr("cp", ""));
+      r.turned = uuid(t.getStringOr("tn", ""));
+      r.defect = uuid(t.getStringOr("df", ""));
+      r.summoned = t.getLongOr("sm", 0);
+      r.informed = t.getLongOr("in", 0);
+      r.fed = t.getLongOr("fd", 0);
+      for (var x : t.getListOrEmpty("found"))
+        if (x instanceof CompoundTag c && r.found.size() < KNOWN) {
+          var p = uuid(c.getStringOr("p", ""));
+          if (p != null) r.found.put(p, c.getIntOr("b", 0) & ((1 << NemesisTraits.COUNT) - 1));
+        }
+      r.born = t.getLongOr("born", 0);
+      r.ranked = t.getLongOr("rk", 0);
+      r.seenPos = t.getLongOr("sp", 0);
+      r.seenAt = t.getLongOr("sa", 0);
+      for (var x : t.getListOrEmpty("known"))
+        if (x instanceof CompoundTag c && r.known.size() < KNOWN) {
+          var p = uuid(c.getStringOr("p", ""));
+          if (p != null) r.known.put(p, Math.clamp(c.getIntOr("k", 0), 0, 3));
+        }
+      for (var x : t.getListOrEmpty("mem")) if (x instanceof CompoundTag c && r.memory.size() < MEMORIES) r.memory.addLast(Memory.load(c));
+      return r;
+    }
+
+    private static int at(int[] v, int i, int def) {
+      return i < v.length ? v[i] : def;
+    }
+  }
+
+  static UUID uuid(String s) {
+    try {
+      return s.isEmpty() ? null : UUID.fromString(s);
+    } catch (IllegalArgumentException e) {
+      return null;
+    }
+  }
+
+  // ------------------------------------------------------------------ the book
+
+  /** All Nemeses by id, and by faction in the order they were made. */
+  final Map<UUID, Rec> byId = new LinkedHashMap<>();
+  @SuppressWarnings("unchecked")
+  final List<Rec>[] fac = new List[F];
+  final ArrayDeque<Entry> chronicle = new ArrayDeque<>();
+  /** The day each faction's daily work last ran, and whether its chart has been drawn. */
+  final long[] lastDay = new long[F];
+  final boolean[] seeded = new boolean[F];
+  /** Factions with a vacancy waiting for the next free tick (bit mask). */
+  int pend;
+  /** The seed of the world's dice, how often it has been rolled, and the days the sim command skipped (in ticks). */
+  long seed = 0x4e656d65736973L, roll, skew;
+
+  NemesisData() {
+    for (int i = 0; i < F; i++) fac[i] = new ArrayList<>();
+  }
+
+  static final Codec<NemesisData> CODEC = CompoundTag.CODEC.xmap(NemesisData::fromTag, NemesisData::toTag);
+  static final SavedDataType<NemesisData> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("noctis", "nemesis"), () -> new NemesisData(), CODEC);
+
+  static NemesisData of(MinecraftServer s) {
+    return s.getDataStorage().computeIfAbsent(TYPE);
+  }
+
+  /** A fresh source of random numbers from the world's dice: the same seed and the same history roll the same numbers. */
+  Random rnd() {
+    long z = seed + (roll++) * 0x9E3779B97F4A7C15L;
+    z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+    z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+    return new Random(z ^ (z >>> 31));
+  }
+
+  void reset() {
+    byId.clear();
+    for (var l : fac) l.clear();
+    chronicle.clear();
+    java.util.Arrays.fill(lastDay, 0);
+    java.util.Arrays.fill(seeded, false);
+    pend = 0;
+    roll = 0;
+    skew = 0;
+    setDirty();
+  }
+
+  Rec add(Rec r) {
+    byId.put(r.id, r);
+    fac[r.faction].add(r);
+    setDirty();
+    return r;
+  }
+
+  /** Strikes a record out of the book and out of every rivalry. */
+  void remove(Rec r) {
+    byId.remove(r.id);
+    fac[r.faction].remove(r);
+    for (var o : fac[r.faction]) if (r.id.equals(o.rival)) o.rival = null;
+    setDirty();
+  }
+
+  Rec get(UUID id) {
+    return id == null ? null : byId.get(id);
+  }
+
+  /** By id, else by exact name (any case), else by the only name that starts with the text. */
+  Rec find(String text) {
+    var id = uuid(text);
+    if (id != null && byId.containsKey(id)) return byId.get(id);
+    Rec prefix = null;
+    int hits = 0;
+    for (var r : byId.values()) {
+      if (r.name.equalsIgnoreCase(text)) return r;
+      if (r.name.toLowerCase(java.util.Locale.ROOT).startsWith(text.toLowerCase(java.util.Locale.ROOT))) {
+        prefix = r;
+        hits++;
+      }
+    }
+    return hits == 1 ? prefix : null;
+  }
+
+  boolean nameTaken(String name) {
+    for (var r : byId.values()) if (r.name.equalsIgnoreCase(name)) return true;
+    return false;
+  }
+
+  /** How many hold a rank's seat in a faction. */
+  int seated(int f, int rank) {
+    int n = 0;
+    for (var r : fac[f]) if (r.rank == rank && r.state.seated()) n++;
+    return n;
+  }
+
+  int count(int f, State s) {
+    int n = 0;
+    for (var r : fac[f]) if (r.state == s) n++;
+    return n;
+  }
+
+  /** Writes a line in the chronicle, the oldest forgotten past 200. */
+  void log(long now, Chron kind, int faction, String a, String b, int n) {
+    chronicle.addLast(new Entry(now, kind, faction, a, b, n));
+    while (chronicle.size() > CHRONICLE) chronicle.removeFirst();
+    setDirty();
+  }
+
+  // ------------------------------------------------------------------ save
+
+  static CompoundTag toTag(NemesisData d) {
+    var t = new CompoundTag();
+    t.putInt("version", VERSION);
+    var rs = new ListTag();
+    for (var l : d.fac) for (var r : l) rs.add(r.save());
+    t.put("recs", rs);
+    var cs = new ListTag();
+    for (var e : d.chronicle) cs.add(e.save());
+    t.put("chronicle", cs);
+    t.putLongArray("lastDay", d.lastDay);
+    int s = 0;
+    for (int i = 0; i < F; i++) if (d.seeded[i]) s |= 1 << i;
+    t.putInt("seeded", s);
+    t.putInt("pend", d.pend);
+    t.putLong("seed", d.seed);
+    t.putLong("roll", d.roll);
+    t.putLong("skew", d.skew);
+    return t;
+  }
+
+  static NemesisData fromTag(CompoundTag t) {
+    var d = new NemesisData();
+    if (t.getIntOr("version", 0) != VERSION) return d;
+    for (var x : t.getListOrEmpty("recs"))
+      if (x instanceof CompoundTag c) {
+        var r = Rec.load(c);
+        if (!d.byId.containsKey(r.id)) {
+          d.byId.put(r.id, r);
+          d.fac[r.faction].add(r);
+        }
+      }
+    // rivals that no longer exist are forgotten
+    for (var r : d.byId.values()) if (r.rival != null && !d.byId.containsKey(r.rival)) r.rival = null;
+    for (var x : t.getListOrEmpty("chronicle")) if (x instanceof CompoundTag c && d.chronicle.size() < CHRONICLE) d.chronicle.addLast(Entry.load(c));
+    long[] ld = t.getLongArray("lastDay").orElse(new long[0]);
+    for (int i = 0; i < F && i < ld.length; i++) d.lastDay[i] = ld[i];
+    int s = t.getIntOr("seeded", 0);
+    for (int i = 0; i < F; i++) d.seeded[i] = (s & (1 << i)) != 0;
+    d.pend = t.getIntOr("pend", 0) & ((1 << F) - 1);
+    d.seed = t.getLongOr("seed", d.seed);
+    d.roll = t.getLongOr("roll", 0);
+    d.skew = t.getLongOr("skew", 0);
+    return d;
+  }
+}

@@ -1,0 +1,145 @@
+{
+ "id": "chv_6a",
+ "nodes": {
+  "aloud": {
+   "end": true,
+   "line": "noctis.dlg.chv_6a.aloud",
+   "speaker": "narrator"
+  },
+  "confess": {
+   "line": "noctis.dlg.chv_6a.confess",
+   "options": [
+    {
+     "do": [
+      "flag:chv_cassian_given",
+      "flag:chv_accounted",
+      "esteem:vesper:+5"
+     ],
+     "go": "given",
+     "text": "noctis.dlg.chv_6a.confess.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_cassian_ran",
+      "flag:chv_accounted",
+      "conscience:-2",
+      "esteem:vesper:-3"
+     ],
+     "go": "ran",
+     "text": "noctis.dlg.chv_6a.confess.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "lucan"
+  },
+  "dead": {
+   "end": true,
+   "line": "noctis.dlg.chv_6a.dead",
+   "speaker": "narrator"
+  },
+  "given": {
+   "end": true,
+   "line": "noctis.dlg.chv_6a.given"
+  },
+  "owned": {
+   "end": true,
+   "line": "noctis.dlg.chv_6a.owned",
+   "speaker": "narrator"
+  },
+  "ran": {
+   "end": true,
+   "line": "noctis.dlg.chv_6a.ran",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_6a.start",
+   "options": [
+    {
+     "go": "writ",
+     "text": "noctis.dlg.chv_6a.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_6a.start.o2"
+    },
+    {
+     "do": [
+      "flag:chv_cassian_dead",
+      "flag:chv_accounted",
+      "conscience:+2",
+      "grudge:+3"
+     ],
+     "go": "dead",
+     "text": "noctis.dlg.chv_6a.start.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.chv_6a.why",
+   "options": [
+    {
+     "go": "confess",
+     "text": "noctis.dlg.chv_6a.why.o1"
+    },
+    {
+     "go": "writ",
+     "text": "noctis.dlg.chv_6a.why.o2"
+    }
+   ]
+  },
+  "writ": {
+   "line": "noctis.dlg.chv_6a.writ",
+   "options": [
+    {
+     "do": [
+      "flag:chv_cassian_given",
+      "flag:chv_accounted",
+      "esteem:vesper:+5"
+     ],
+     "go": "given",
+     "text": "noctis.dlg.chv_6a.writ.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_cassian_owned",
+      "flag:chv_accounted",
+      "conscience:+1"
+     ],
+     "go": "owned",
+     "text": "noctis.dlg.chv_6a.writ.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_cassian_given",
+      "flag:chv_accounted",
+      "esteem:vesper:+7"
+     ],
+     "go": "aloud",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_6a.writ.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chv_6a.writ.o3.why"
+    }
+   ],
+   "speaker": "cassian"
+  }
+ },
+ "speaker": "cassian",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:cassian",
+  "arc:6a",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_5",
+  "needs:flag:chv_has_proof",
+  "needs:!flag:chv_accounted"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "mothkeeper_1",
+ "nodes": {
+  "carry": {
+   "line": "noctis.dlg.mothkeeper_1.carry",
+   "options": [
+    {
+     "do": [
+      "give:minecraft:candle*3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.mothkeeper_1.carry.o1"
+    }
+   ]
+  },
+  "if": {
+   "line": "noctis.dlg.mothkeeper_1.if",
+   "options": [
+    {
+     "do": [
+      "flag:mothkeeper_helped",
+      "conscience:-1",
+      "rumour:moths_lamp"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.mothkeeper_1.if.o1",
+     "weight": "major"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.mothkeeper_1.if.o2"
+    }
+   ]
+  },
+  "moths": {
+   "line": "noctis.dlg.mothkeeper_1.moths",
+   "options": [
+    {
+     "do": [
+      "flag:mothkeeper_helped",
+      "conscience:-2",
+      "rumour:moths_lamp"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.mothkeeper_1.moths.o1",
+     "weight": "major"
+    },
+    {
+     "go": "if",
+     "text": "noctis.dlg.mothkeeper_1.moths.o2"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.mothkeeper_1.moths.o3"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.mothkeeper_1.no"
+  },
+  "start": {
+   "line": "noctis.dlg.mothkeeper_1.start",
+   "options": [
+    {
+     "go": "visit",
+     "text": "noctis.dlg.mothkeeper_1.start.o1"
+    },
+    {
+     "go": "moths",
+     "text": "noctis.dlg.mothkeeper_1.start.o2"
+    },
+    {
+     "go": "unsure",
+     "text": "noctis.dlg.mothkeeper_1.start.o3"
+    },
+    {
+     "go": "strigoi",
+     "if": [
+      "line:strigoi"
+     ],
+     "show": true,
+     "text": "noctis.dlg.mothkeeper_1.start.o4",
+     "why": "noctis.dlg.mothkeeper_1.start.o4.why"
+    }
+   ]
+  },
+  "strigoi": {
+   "line": "noctis.dlg.mothkeeper_1.strigoi",
+   "options": [
+    {
+     "go": "moths",
+     "text": "noctis.dlg.mothkeeper_1.strigoi.o1"
+    }
+   ]
+  },
+  "unsure": {
+   "line": "noctis.dlg.mothkeeper_1.unsure",
+   "options": [
+    {
+     "go": "moths",
+     "text": "noctis.dlg.mothkeeper_1.unsure.o1"
+    }
+   ]
+  },
+  "visit": {
+   "line": "noctis.dlg.mothkeeper_1.visit",
+   "options": [
+    {
+     "go": "moths",
+     "text": "noctis.dlg.mothkeeper_1.visit.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "mothkeeper",
+ "tags": [
+  "char:mothkeeper",
+  "arc:1",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

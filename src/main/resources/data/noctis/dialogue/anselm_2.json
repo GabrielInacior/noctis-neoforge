@@ -1,0 +1,115 @@
+{
+ "id": "anselm_2",
+ "nodes": {
+  "carry": {
+   "end": true,
+   "line": "noctis.dlg.anselm_2.carry"
+  },
+  "clerk": {
+   "line": "noctis.dlg.anselm_2.clerk",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:anselm_purse_carried",
+      "conscience:-1"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.anselm_2.clerk.o1",
+     "weight": "major"
+    },
+    {
+     "go": "fatten",
+     "text": "noctis.dlg.anselm_2.clerk.o2"
+    }
+   ]
+  },
+  "fatten": {
+   "line": "noctis.dlg.anselm_2.fatten",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:anselm_purse_carried"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.anselm_2.fatten.o1"
+    },
+    {
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.anselm_2.fatten.o2"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.anselm_2.refuse"
+  },
+  "start": {
+   "line": "noctis.dlg.anselm_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:anselm_purse_carried",
+      "esteem:+3"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.anselm_2.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "rumour:calliope_leaks"
+     ],
+     "go": "clerk",
+     "if": [
+      "flag:calliope_sells_names"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_2.start.o2",
+     "why": "noctis.dlg.anselm_2.start.o2.why"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.anselm_2.start.o3"
+    },
+    {
+     "do": [
+      "esteem:-2"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.anselm_2.start.o4"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.anselm_2.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "flag:anselm_purse_carried"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.anselm_2.why.o1"
+    },
+    {
+     "go": "refuse",
+     "text": "noctis.dlg.anselm_2.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "anselm",
+ "tags": [
+  "char:anselm",
+  "faction:dawn",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_anselm_1"
+ ]
+}

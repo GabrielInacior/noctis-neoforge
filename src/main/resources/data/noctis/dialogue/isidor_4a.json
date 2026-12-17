@@ -1,0 +1,80 @@
+{
+ "id": "isidor_4a",
+ "nodes": {
+  "first": {
+   "end": true,
+   "line": "noctis.dlg.isidor_4a.first"
+  },
+  "jutka": {
+   "end": true,
+   "line": "noctis.dlg.isidor_4a.jutka",
+   "speaker": "narrator"
+  },
+  "mine": {
+   "end": true,
+   "line": "noctis.dlg.isidor_4a.mine"
+  },
+  "sit": {
+   "line": "noctis.dlg.isidor_4a.sit",
+   "options": [
+    {
+     "do": [
+      "esteem:pale:+3"
+     ],
+     "go": "first",
+     "text": "noctis.dlg.isidor_4a.sit.o1"
+    },
+    {
+     "do": [
+      "conscience:-2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.isidor_4a.sit.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.isidor_4a.start",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_jutka_master",
+      "conscience:-2",
+      "esteem:pale:+5"
+     ],
+     "go": "jutka",
+     "text": "noctis.dlg.isidor_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:isidor_last_blade",
+      "give:noctis:rune_aegis*1",
+      "conscience:+1"
+     ],
+     "go": "mine",
+     "text": "noctis.dlg.isidor_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "sit",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isidor_4a.start.o3",
+     "why": "noctis.dlg.isidor_4a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "isidor",
+ "tags": [
+  "char:isidor",
+  "faction:pale",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_isidor_3",
+  "needs:!flag:isidor_cured"
+ ]
+}

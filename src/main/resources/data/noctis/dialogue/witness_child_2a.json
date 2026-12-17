@@ -1,0 +1,57 @@
+{
+ "id": "witness_child_2a",
+ "nodes": {
+  "charm": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_2a.charm"
+  },
+  "hunt": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_2a.hunt"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_child_2a.start",
+   "options": [
+    {
+     "go": "told",
+     "text": "noctis.dlg.witness_child_2a.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:masquerade",
+      "esteem:+3"
+     ],
+     "go": "hunt",
+     "text": "noctis.dlg.witness_child_2a.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:garlic_charm*1",
+      "conscience:-1"
+     ],
+     "go": "charm",
+     "if": [
+      "item:noctis:garlic_charm*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_child_2a.start.o3",
+     "why": "noctis.dlg.witness_child_2a.start.o3.why"
+    }
+   ]
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_2a.told"
+  }
+ },
+ "speaker": "witness_child",
+ "tags": [
+  "char:witness_child",
+  "faction:dawn",
+  "arc:2a",
+  "kind:masq",
+  "needs:flag:seen_witness_child_1",
+  "needs:flag:witness_child_freed"
+ ]
+}

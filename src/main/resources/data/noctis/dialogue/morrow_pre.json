@@ -1,0 +1,98 @@
+{
+ "id": "morrow_pre",
+ "nodes": {
+  "aldric": {
+   "line": "noctis.dlg.morrow_pre.aldric",
+   "options": [
+    {
+     "do": [
+      "flag:morrow_refused_light",
+      "conscience:-2",
+      "esteem:dawn:+6"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.morrow_pre.aldric.o1"
+    },
+    {
+     "do": [
+      "flag:morrow_accepted_light"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.morrow_pre.aldric.o2"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.morrow_pre.refuse"
+  },
+  "sleep": {
+   "line": "noctis.dlg.morrow_pre.sleep",
+   "options": [
+    {
+     "do": [
+      "flag:morrow_refused_light"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.morrow_pre.sleep.o1"
+    },
+    {
+     "do": [
+      "flag:morrow_accepted_light",
+      "conscience:+2"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.morrow_pre.sleep.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.morrow_pre.start",
+   "options": [
+    {
+     "go": "sleep",
+     "text": "noctis.dlg.morrow_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:morrow_accepted_light",
+      "conscience:+1"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.morrow_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "aldric",
+     "if": [
+      "flag:aldric_read_name"
+     ],
+     "show": true,
+     "text": "noctis.dlg.morrow_pre.start.o3",
+     "why": "noctis.dlg.morrow_pre.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:morrow_refused_light",
+      "conscience:-1"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.morrow_pre.start.o4",
+     "weight": "major"
+    }
+   ]
+  },
+  "yes": {
+   "end": true,
+   "line": "noctis.dlg.morrow_pre.yes"
+  }
+ },
+ "speaker": "morrow",
+ "tags": [
+  "faction:dawn",
+  "boss:morrow",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

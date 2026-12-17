@@ -1,0 +1,87 @@
+{
+ "id": "anselm_1",
+ "nodes": {
+  "bless": {
+   "end": true,
+   "line": "noctis.dlg.anselm_1.bless"
+  },
+  "candles": {
+   "line": "noctis.dlg.anselm_1.candles",
+   "options": [
+    {
+     "do": [
+      "esteem:+3"
+     ],
+     "go": "bless",
+     "text": "noctis.dlg.anselm_1.candles.o1"
+    },
+    {
+     "do": [
+      "grudge:+1"
+     ],
+     "go": "nosign",
+     "text": "noctis.dlg.anselm_1.candles.o2"
+    }
+   ]
+  },
+  "nosign": {
+   "end": true,
+   "line": "noctis.dlg.anselm_1.nosign"
+  },
+  "start": {
+   "line": "noctis.dlg.anselm_1.start",
+   "options": [
+    {
+     "go": "supplies",
+     "text": "noctis.dlg.anselm_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:anselm_saw_candles"
+     ],
+     "go": "candles",
+     "if": [
+      "conscience>=1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_1.start.o2",
+     "why": "noctis.dlg.anselm_1.start.o2.why"
+    },
+    {
+     "go": "bless",
+     "text": "noctis.dlg.anselm_1.start.o3"
+    },
+    {
+     "do": [
+      "esteem:-1"
+     ],
+     "go": "nosign",
+     "text": "noctis.dlg.anselm_1.start.o4"
+    }
+   ]
+  },
+  "supplies": {
+   "line": "noctis.dlg.anselm_1.supplies",
+   "options": [
+    {
+     "do": [
+      "trade"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.anselm_1.supplies.o1"
+    },
+    {
+     "go": "candles",
+     "text": "noctis.dlg.anselm_1.supplies.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "anselm",
+ "tags": [
+  "char:anselm",
+  "faction:dawn",
+  "arc:1",
+  "kind:arc"
+ ]
+}

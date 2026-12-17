@@ -1,0 +1,75 @@
+{
+ "id": "calliope_4a",
+ "nodes": {
+  "bait": {
+   "end": true,
+   "line": "noctis.dlg.calliope_4a.bait"
+  },
+  "boring": {
+   "line": "noctis.dlg.calliope_4a.boring",
+   "options": [
+    {
+     "do": [
+      "flag:calliope_sister_named",
+      "conscience:-1"
+     ],
+     "go": "clio",
+     "text": "noctis.dlg.calliope_4a.boring.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.calliope_4a.boring.o2"
+    }
+   ]
+  },
+  "clio": {
+   "end": true,
+   "line": "noctis.dlg.calliope_4a.clio"
+  },
+  "policy": {
+   "end": true,
+   "line": "noctis.dlg.calliope_4a.policy"
+  },
+  "start": {
+   "line": "noctis.dlg.calliope_4a.start",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+2"
+     ],
+     "go": "boring",
+     "text": "noctis.dlg.calliope_4a.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:defence",
+      "conscience:+1"
+     ],
+     "go": "bait",
+     "text": "noctis.dlg.calliope_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "policy",
+     "if": [
+      "flag:calliope_edited"
+     ],
+     "show": true,
+     "text": "noctis.dlg.calliope_4a.start.o3",
+     "why": "noctis.dlg.calliope_4a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "char:calliope",
+  "faction:vesper",
+  "arc:4a",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_calliope_3",
+  "needs:flag:calliope_secret_kept"
+ ]
+}

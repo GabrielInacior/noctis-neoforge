@@ -1,0 +1,87 @@
+{
+ "id": "orsolya_4a",
+ "nodes": {
+  "benedek": {
+   "line": "noctis.dlg.orsolya_4a.benedek",
+   "options": [
+    {
+     "go": "count",
+     "text": "noctis.dlg.orsolya_4a.benedek.o1"
+    }
+   ]
+  },
+  "count": {
+   "line": "noctis.dlg.orsolya_4a.count",
+   "options": [
+    {
+     "do": [
+      "give:noctis:veil_silver_ring*1",
+      "rumour:orsolya_wakes",
+      "esteem:pale:+5"
+     ],
+     "go": "ring",
+     "text": "noctis.dlg.orsolya_4a.count.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "teach:deathless_sleep",
+      "rumour:orsolya_wakes"
+     ],
+     "go": "lesson",
+     "text": "noctis.dlg.orsolya_4a.count.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:pale:+2",
+      "rumour:orsolya_wakes"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.orsolya_4a.count.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "lesson": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4a.lesson"
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4a.mercy"
+  },
+  "ring": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4a.ring"
+  },
+  "start": {
+   "line": "noctis.dlg.orsolya_4a.start",
+   "options": [
+    {
+     "go": "count",
+     "text": "noctis.dlg.orsolya_4a.start.o1"
+    },
+    {
+     "go": "benedek",
+     "if": [
+      "flag:orsolya_keeper_spared"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_4a.start.o2",
+     "why": "noctis.dlg.orsolya_4a.start.o2.why"
+    }
+   ]
+  }
+ },
+ "speaker": "orsolya",
+ "tags": [
+  "char:orsolya",
+  "faction:pale",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_orsolya_3",
+  "needs:flag:orsolya_sworn"
+ ]
+}

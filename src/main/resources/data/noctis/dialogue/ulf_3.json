@@ -1,0 +1,127 @@
+{
+ "id": "ulf_3",
+ "nodes": {
+  "bought": {
+   "end": true,
+   "line": "noctis.dlg.ulf_3.bought"
+  },
+  "choice": {
+   "line": "noctis.dlg.ulf_3.choice",
+   "options": [
+    {
+     "do": [
+      "flag:ulf_kept",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.ulf_3.choice.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*16",
+      "flag:ulf_bought_out",
+      "conscience:-2",
+      "esteem:+10"
+     ],
+     "go": "bought",
+     "if": [
+      "item:minecraft:emerald*16"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_3.choice.o2",
+     "weight": "major",
+     "why": "noctis.dlg.ulf_3.choice.o2.why"
+    },
+    {
+     "do": [
+      "flag:ulf_cut",
+      "give:minecraft:emerald*6",
+      "conscience:+2",
+      "esteem:-6"
+     ],
+     "go": "cut",
+     "text": "noctis.dlg.ulf_3.choice.o3",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.ulf_3.choice.o4.confirm",
+     "do": [
+      "flag:ulf_exposed",
+      "conscience:+1",
+      "rumour:frost_tally_vesper",
+      "esteem:+2"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.ulf_3.choice.o4",
+     "weight": "defining"
+    }
+   ]
+  },
+  "count": {
+   "line": "noctis.dlg.ulf_3.count",
+   "options": [
+    {
+     "do": [
+      "flag:ulf_sells_to_vesper",
+      "conscience:-1"
+     ],
+     "go": "choice",
+     "text": "noctis.dlg.ulf_3.count.o1"
+    },
+    {
+     "do": [
+      "flag:ulf_sells_to_vesper",
+      "conscience:+1"
+     ],
+     "go": "choice",
+     "text": "noctis.dlg.ulf_3.count.o2"
+    }
+   ]
+  },
+  "cut": {
+   "end": true,
+   "line": "noctis.dlg.ulf_3.cut"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.ulf_3.kept"
+  },
+  "start": {
+   "line": "noctis.dlg.ulf_3.start",
+   "options": [
+    {
+     "go": "count",
+     "text": "noctis.dlg.ulf_3.start.o1"
+    },
+    {
+     "go": "count",
+     "text": "noctis.dlg.ulf_3.start.o2"
+    },
+    {
+     "go": "choice",
+     "if": [
+      "flag:ulf_sells_to_vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_3.start.o3",
+     "why": "noctis.dlg.ulf_3.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.ulf_3.told"
+  }
+ },
+ "speaker": "ulf",
+ "tags": [
+  "char:ulf",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_ulf_2"
+ ]
+}

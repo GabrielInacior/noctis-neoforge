@@ -1,0 +1,124 @@
+{
+ "id": "ferryman_3",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.ferryman_3.ask",
+   "options": [
+    {
+     "confirm": "noctis.dlg.ferryman_3.ask.o1.confirm",
+     "do": [
+      "flag:ferryman_took_oar"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.ferryman_3.ask.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.ferryman_3.ask.o2"
+    }
+   ]
+  },
+  "before": {
+   "line": "noctis.dlg.ferryman_3.before",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.ferryman_3.before.o1"
+    },
+    {
+     "do": [
+      "conscience:-2"
+     ],
+     "go": "jonah",
+     "text": "noctis.dlg.ferryman_3.before.o2"
+    }
+   ]
+  },
+  "bought": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_3.bought",
+   "speaker": "narrator"
+  },
+  "buy": {
+   "line": "noctis.dlg.ferryman_3.buy",
+   "options": [
+    {
+     "do": [
+      "flag:ferryman_bought_back",
+      "conscience:+3"
+     ],
+     "go": "bought",
+     "text": "noctis.dlg.ferryman_3.buy.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ask",
+     "text": "noctis.dlg.ferryman_3.buy.o2"
+    }
+   ]
+  },
+  "jonah": {
+   "line": "noctis.dlg.ferryman_3.jonah",
+   "options": [
+    {
+     "do": [
+      "give:noctis:spirit_pearl*2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ferryman_3.jonah.o1",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.ferryman_3.jonah.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_3.no"
+  },
+  "start": {
+   "line": "noctis.dlg.ferryman_3.start",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.ferryman_3.start.o1"
+    },
+    {
+     "go": "before",
+     "text": "noctis.dlg.ferryman_3.start.o2"
+    },
+    {
+     "go": "buy",
+     "if": [
+      "flag:ferryman_paid_name"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_3.start.o3",
+     "why": "noctis.dlg.ferryman_3.start.o3.why"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_3.sworn"
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "char:ferryman",
+  "arc:3",
+  "needs:flag:seen_ferryman_2",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

@@ -441,6 +441,11 @@ final class WebScreen extends Screen {
         lines.add(Component.literal(TC.s("Active art  •  %s  •  %s", ArtScreen.kindName(a.kind()), TC.s(Web.SPOKES[n.spoke()]))).withColor(0xac91a2));
         for (var s : font.split(Component.literal(a.text()), 220)) lines.add(Component.literal(toText(s)).withColor(0xd3c1bf));
         lines.add(Component.literal(TC.s("%s energy  •  %ss", a.cost(), a.cooldown())).withColor(0xd3c1bf));
+        if (a.kind() == Arts.Kind.FORM && NoctisClient.current != null) {
+          double k = a.id().equals("ancient_form") || a.id().equals("primal_form") ? 1.5 : 1;
+          String gain = FormStats.describe(pact(), line(), NoctisClient.current.stage(), k);
+          for (var s : font.split(Component.literal(TC.s("While it lasts: %s", gain)), 220)) lines.add(Component.literal(toText(s)).withColor(0x9cdeb2));
+        }
       }
     } else {
       int t = Web.TALENT_OF.get(n.id()), f = pact();

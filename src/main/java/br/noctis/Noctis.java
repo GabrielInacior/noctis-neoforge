@@ -148,6 +148,14 @@ public class Noctis {
     NpcBrain.init();
     Ladder.init();
     Raids.init();
+    Nemesis.init();
+    NemesisBody.init();
+    NemesisVerbs.init();
+    NemesisTalk.init();
+    NemesisNet.init();
+    Quests.init();
+    Dialogue.init();
+    Lessons.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);
     registerTab(bus);
@@ -383,19 +391,9 @@ public class Noctis {
             .executes(
                 c -> {
                   var p = c.getSource().getPlayerOrException();
-                  if (!Hall.enter(p)) say(p, T.tr("§7The Hall of Oaths opens to a bound player who has not sworn a bloodline yet."));
+                  if (!Hall.enter(p) && get(p, "path") == 0) say(p, T.tr("§7The Hall of Oaths opens to a player bound to a pact."));
                   return 1;
-                })
-            .then(
-                net.minecraft.commands.Commands.argument(
-                        "line", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 11))
-                    .executes(
-                        c -> {
-                          Hall.choose(
-                              c.getSource().getPlayerOrException(),
-                              com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "line"));
-                          return 1;
-                        })));
+                }));
     cmd.then(
         literal("respec")
             .executes(
@@ -507,6 +505,7 @@ public class Noctis {
           put(p, "trials", 0);
           put(p, "line", 0);
           data(p).remove("web");
+          data(p).remove("taught");
           put(p, "royals", 0);
           put(p, "gateStage", 0);
           put(p, "alchemy", 0);
@@ -518,7 +517,7 @@ public class Noctis {
           data(p).remove("end");
           scale(p, 0);
           data(p).remove("cool");
-          Ledger.form(p, 0);
+          Ledger.form(p);
           if (!p.isCreative()) p.getItemInHand(hand).shrink(1);
           p.level()
               .sendParticles(
@@ -641,11 +640,11 @@ public class Noctis {
     }
     if (!on && data(p).contains("end")) {
       data(p).remove("end");
-      Ledger.form(p, 0);
+      Ledger.form(p);
     }
     if (p.tickCount % 10 != 0) return;
     if (p.tickCount % 20 == 0) {
-      Ledger.form(p, on ? f : 0);
+      Ledger.form(p);
       PassiveEnergy.tick(p);
       Forms.tick(p);
     }
@@ -673,7 +672,7 @@ public class Noctis {
     }
     if (f == 1) {
       if (!p.isCreative() && !p.isSpectator()) {
-        if (p.tickCount % 600 == 0) gain(p, -1);
+        if (p.tickCount % 600 == 0) gain(p, -1 - Quests.extraHunger(p));
         var food = p.getFoodData();
         if (get(p, "power") > 0) {
           if (food.getFoodLevel() < 18) gain(p, -1);

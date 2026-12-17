@@ -1,0 +1,80 @@
+{
+ "id": "ottoline_4b",
+ "nodes": {
+  "alone": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4b.alone"
+  },
+  "exile": {
+   "line": "noctis.dlg.ottoline_4b.exile",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:emerald*24",
+      "flag:ottoline_exiled",
+      "conscience:-1"
+     ],
+     "go": "sailed",
+     "text": "noctis.dlg.ottoline_4b.exile.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "alone",
+     "text": "noctis.dlg.ottoline_4b.exile.o2"
+    }
+   ]
+  },
+  "sailed": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4b.sailed"
+  },
+  "start": {
+   "line": "noctis.dlg.ottoline_4b.start",
+   "options": [
+    {
+     "do": [
+      "flag:ottoline_sunrise_witnessed",
+      "conscience:-1",
+      "quest.start:funeral"
+     ],
+     "go": "witness",
+     "text": "noctis.dlg.ottoline_4b.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "alone",
+     "text": "noctis.dlg.ottoline_4b.start.o2"
+    },
+    {
+     "go": "exile",
+     "if": [
+      "item:minecraft:emerald*24"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_4b.start.o3",
+     "why": "noctis.dlg.ottoline_4b.start.o3.why"
+    }
+   ]
+  },
+  "witness": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4b.witness"
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "char:ottoline",
+  "faction:vesper",
+  "arc:4b",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_ottoline_3",
+  "needs:flag:ottoline_exposed"
+ ]
+}

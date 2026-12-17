@@ -700,11 +700,7 @@ def loot():
             type='neoforge:add_table', table=tbl,
             conditions=[dict(condition='minecraft:any_of', terms=[dict(condition='neoforge:loot_table_id', loot_table_id=i) for i in ids])]))
         names.append('noctis:' + name)
-    # global list: keep the entries that other generators wrote
-    p = RES / 'data/neoforge/loot_modifiers/global_loot_modifiers.json'
-    v = read_json(p, dict(replace=False, entries=[]))
-    v['entries'] = list(dict.fromkeys(v['entries'] + names))
-    put(p, v)
+    # NeoForge 26.1.2 loads every file in loot_modifiers/ by itself: there is no index to maintain
     # monster drops: Gravebound is code, but the blank rune and cures also drop from the Noctis fiends' chests.
 
 

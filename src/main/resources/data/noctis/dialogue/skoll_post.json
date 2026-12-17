@@ -1,0 +1,98 @@
+{
+ "id": "skoll_post",
+ "nodes": {
+  "answer": {
+   "line": "noctis.dlg.skoll_post.answer",
+   "options": [
+    {
+     "do": [
+      "flag:skoll_sun_left",
+      "conscience:-1"
+     ],
+     "go": "peace",
+     "text": "noctis.dlg.skoll_post.answer.o1"
+    }
+   ]
+  },
+  "cruel": {
+   "end": true,
+   "line": "noctis.dlg.skoll_post.cruel",
+   "speaker": "narrator"
+  },
+  "hunger": {
+   "end": true,
+   "line": "noctis.dlg.skoll_post.hunger"
+  },
+  "peace": {
+   "end": true,
+   "line": "noctis.dlg.skoll_post.peace",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.skoll_post.start",
+   "options": [
+    {
+     "go": "there",
+     "text": "noctis.dlg.skoll_post.start.o1"
+    },
+    {
+     "go": "answer",
+     "if": [
+      "flag:skoll_riddled"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skoll_post.start.o2",
+     "why": "noctis.dlg.skoll_post.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+3",
+      "esteem:frostfang:-15",
+      "grudge:+10",
+      "rumour:player_feared"
+     ],
+     "go": "cruel",
+     "text": "noctis.dlg.skoll_post.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "there": {
+   "line": "noctis.dlg.skoll_post.there",
+   "options": [
+    {
+     "do": [
+      "flag:skoll_sun_left",
+      "conscience:-2",
+      "esteem:frostfang:+10",
+      "esteem:dawn:+6",
+      "rumour:player_mercy"
+     ],
+     "go": "peace",
+     "text": "noctis.dlg.skoll_post.there.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:skoll_hunger_taken",
+      "conscience:+2",
+      "esteem:frostfang:+15",
+      "esteem:dawn:-15"
+     ],
+     "go": "hunger",
+     "text": "noctis.dlg.skoll_post.there.o2",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "skoll",
+ "tags": [
+  "faction:frostfang",
+  "boss:skoll",
+  "phase:post",
+  "kind:boss",
+  "needs:flag:boss_skoll_slain",
+  "trigger:boss_post"
+ ]
+}

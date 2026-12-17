@@ -24,7 +24,29 @@ Press `L`. The library lists the arts you have learned. ¦ Aperte `L`. A bibliot
 - Forms go in the sixth, the form slot, which the form key (`V`) casts. ¦ Formas vão no sexto espaço, o de forma, que a tecla de forma (`V`) lança.
 - Every bloodline art offers three modifiers; pick one in the library and change it freely. The modifiers are Potency, Expanse, Echo, Swift, Frugal, Leech, Linger, Hemorrhage, Frostbite, Searing, Venom and Shatter. ¦ Toda arte de linhagem oferece três modificadores; escolha um na biblioteca e troque quando quiser. Os modificadores são Potência, Extensão, Eco, Veloz, Frugal, Sanguessuga, Persistência, Hemorragia, Geladura, Abrasador, Veneno e Estilhaçar.
 - The library shows the mastery level of each art and what that level gives. ¦ A biblioteca mostra o nível de maestria de cada arte e o que esse nível concede.
-!tip Arts you have not learned show a red "Blood Web" tag. Take their node in the Web (`J`) to learn them. ¦ Artes que você ainda não aprendeu mostram uma etiqueta vermelha "Blood Web". Tome o nó delas na Teia (`J`) para aprendê-las.
+!tip Arts you have not learned show a red "Blood Web" tag. Take their node in the Web (`J`) to learn them. ¦ Artes que você ainda não aprendeu mostram uma etiqueta vermelha "Teia de Sangue". Tome o nó delas na Teia (`J`) para aprendê-las.
+
+@page foreign_arts | cat=arts | icon=art_scroll | see=art_library,art_casting,oaths
+title: Arts of Another Bloodline ¦ Artes de outra linhagem
+summary: Buy Art Scrolls from the scholars of other houses and cast what their blood casts. ¦ Compre Pergaminhos de Arte dos eruditos de outras casas e lance o que o sangue deles lança.
+A bloodline does not keep every secret. The scholars of a house sell **Art Scrolls** of that house's bloodline arts to outsiders it has come to trust. A bloodline that no house is patron of is taught by the houses of its pact. ¦ Uma linhagem não guarda todos os segredos. Os eruditos de uma casa vendem **Pergaminhos de Arte** com as artes da linhagem dessa casa a quem é de fora e ganhou a confiança dela. Uma linhagem que não tem casa padroeira é ensinada pelas casas do pacto dela.
+# How to learn one ¦ Como aprender uma
+- Swear an [[oaths|oath]] first. Blood with no school cannot hold a foreign art. ¦ Jure primeiro um [[oaths|juramento]]. Sangue sem escola não retém uma arte alheia.
+- Earn standing with the house, then find a scholar of that house and ask to see its wares. Scrolls you may buy are at the top. ¦ Ganhe prestígio com a casa, encontre um erudito dela e peça para ver as mercadorias. Os pergaminhos que você pode comprar ficam no alto.
+- If nothing is for sale yet, the scholar tells you what is missing: standing, Blood Level or a more senior teacher. ¦ Se ainda não houver nada à venda, o erudito diz o que falta: prestígio, Nível de Sangue ou um mestre mais graduado.
+- Right-click the scroll to read it. The art appears under Foreign arts in the [[art_library|Art Library]] (`L`), ready to bind. ¦ Clique com o botão direito no pergaminho para lê-lo. A arte aparece em Artes de fora na [[art_library|Biblioteca de Artes]] (`L`), pronta para equipar.
+# What a lesson asks for ¦ O que uma lição pede
+The rank of an art comes from the Blood Level at which its own bloodline learns it. You also need a Blood Level ten above that level. ¦ O grau de uma arte vem do Nível de Sangue em que a própria linhagem a aprende. Você também precisa de um Nível de Sangue dez acima desse.
+T| Rank ¦ Grau | Its own level ¦ Nível de origem | Standing ¦ Prestígio | Price ¦ Preço
+R| 1 | 1 to 6 ¦ 1 a 6 | 10 | 12 emeralds ¦ 12 esmeraldas
+R| 2 | 7 to 14 ¦ 7 a 14 | 25 | 32 emeralds, 2 ichor ¦ 32 esmeraldas, 2 icores
+R| 3 | 15 to 26 ¦ 15 a 26 | 40 | 8 emerald blocks, 4 ichor ¦ 8 blocos de esmeralda, 4 icores
+R| 4 | 27 to 40 ¦ 27 a 40 | 60 | 13 emerald blocks, 8 ichor ¦ 13 blocos de esmeralda, 8 icores
+R| 5 | 41 and above ¦ 41 ou mais | 80 | 20 emerald blocks, 12 ichor ¦ 20 blocos de esmeralda, 12 icores
+# Rules ¦ Regras
+- A foreign art costs half again as much energy and its cooldown is a third longer. ¦ Uma arte de fora custa metade a mais de energia e a recarga dela é um terço maior.
+- Forms belong to their clan's blood and are never taught. ¦ Formas pertencem ao sangue do clã e nunca são ensinadas.
+- What you have read survives death and a reset of the Blood Web. An Elixir of Oblivion makes you forget it. ¦ O que você leu sobrevive à morte e à redefinição da Teia de Sangue. Um Elixir do Esquecimento faz você esquecer.
 
 @page arts_vampire | cat=arts | icon=calice | see=pact_vampire,art_casting
 title: Common Arts of the Vampire ¦ Artes comuns do Vampiro

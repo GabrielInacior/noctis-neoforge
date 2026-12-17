@@ -1,0 +1,78 @@
+{
+ "id": "cormac_4a",
+ "nodes": {
+  "advance": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4a.advance"
+  },
+  "mine": {
+   "line": "noctis.dlg.cormac_4a.mine",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_name_added"
+     ],
+     "go": "advance",
+     "text": "noctis.dlg.cormac_4a.mine.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-3"
+     ],
+     "go": "spare",
+     "text": "noctis.dlg.cormac_4a.mine.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "paper": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4a.paper"
+  },
+  "sleep": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4a.sleep"
+  },
+  "spare": {
+   "end": true,
+   "line": "noctis.dlg.cormac_4a.spare"
+  },
+  "start": {
+   "line": "noctis.dlg.cormac_4a.start",
+   "options": [
+    {
+     "go": "mine",
+     "text": "noctis.dlg.cormac_4a.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:paper*32",
+      "esteem:cinder:+5",
+      "give:noctis:cinder_charm*1"
+     ],
+     "go": "paper",
+     "if": [
+      "item:minecraft:paper*32"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cormac_4a.start.o2",
+     "why": "noctis.dlg.cormac_4a.start.o2.why"
+    },
+    {
+     "go": "sleep",
+     "text": "noctis.dlg.cormac_4a.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "cormac",
+ "tags": [
+  "char:cormac",
+  "faction:cinder",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_cormac_3",
+  "needs:flag:cormac_read_aloud"
+ ]
+}

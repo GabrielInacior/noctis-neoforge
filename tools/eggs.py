@@ -103,7 +103,7 @@ def gallery():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from ui import Font
     font = Font()
-    jar = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+    jar = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
     van = []
     if jar.is_file():
         with zipfile.ZipFile(jar) as z:

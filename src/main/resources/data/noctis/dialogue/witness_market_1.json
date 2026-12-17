@@ -1,0 +1,103 @@
+{
+ "id": "witness_market_1",
+ "nodes": {
+  "bought": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_1.bought"
+  },
+  "dominated": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_1.dominated"
+  },
+  "freed": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_1.freed"
+  },
+  "lamp": {
+   "line": "noctis.dlg.witness_market_1.lamp",
+   "options": [
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_market_silenced",
+      "conscience:+2",
+      "rumour:player_feared"
+     ],
+     "go": "scared",
+     "text": "noctis.dlg.witness_market_1.lamp.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:masq_witness_freed",
+      "flag:witness_market_freed",
+      "ripple:3d:witness_talks"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.witness_market_1.lamp.o2"
+    }
+   ]
+  },
+  "scared": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_1.scared"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_market_1.start",
+   "options": [
+    {
+     "go": "lamp",
+     "text": "noctis.dlg.witness_market_1.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*10",
+      "flag:masq_witness_silenced",
+      "flag:witness_market_silenced"
+     ],
+     "go": "bought",
+     "if": [
+      "item:minecraft:emerald*10"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_market_1.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.witness_market_1.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:masq_witness_silenced",
+      "flag:witness_market_silenced",
+      "conscience:+1"
+     ],
+     "go": "dominated",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_market_1.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.witness_market_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:masq_witness_freed",
+      "flag:witness_market_freed",
+      "ripple:3d:witness_talks",
+      "conscience:-1"
+     ],
+     "go": "freed",
+     "text": "noctis.dlg.witness_market_1.start.o4",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_market",
+ "tags": [
+  "char:witness_market",
+  "faction:dawn",
+  "arc:1",
+  "kind:masq"
+ ]
+}

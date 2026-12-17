@@ -1,0 +1,154 @@
+{
+ "id": "ragnvald_2",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.ragnvald_2.ask",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "stair",
+     "text": "noctis.dlg.ragnvald_2.ask.o1"
+    },
+    {
+     "go": "refused",
+     "text": "noctis.dlg.ragnvald_2.ask.o2"
+    }
+   ]
+  },
+  "bought": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_2.bought",
+   "speaker": "narrator"
+  },
+  "named": {
+   "line": "noctis.dlg.ragnvald_2.named",
+   "options": [
+    {
+     "do": [
+      "flag:ragnvald_sworn",
+      "esteem:bjorn:+6"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.ragnvald_2.named.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:ragnvald_bought",
+      "give:noctis:silver_ingot*6",
+      "esteem:bjorn:-6",
+      "conscience:+1"
+     ],
+     "go": "bought",
+     "if": [
+      "conscience>=1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_2.named.o2",
+     "weight": "major",
+     "why": "noctis.dlg.ragnvald_2.named.o2.why"
+    },
+    {
+     "go": "unsworn",
+     "text": "noctis.dlg.ragnvald_2.named.o3"
+    }
+   ]
+  },
+  "push": {
+   "line": "noctis.dlg.ragnvald_2.push",
+   "options": [
+    {
+     "do": [
+      "flag:ragnvald_sworn",
+      "esteem:bjorn:+8"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.ragnvald_2.push.o1",
+     "weight": "major"
+    },
+    {
+     "go": "unsworn",
+     "text": "noctis.dlg.ragnvald_2.push.o2"
+    }
+   ]
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_2.refused"
+  },
+  "stair": {
+   "line": "noctis.dlg.ragnvald_2.stair",
+   "options": [
+    {
+     "do": [
+      "flag:bjarnulf_is_his_father"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.ragnvald_2.stair.o1"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_is_his_father",
+      "conscience:-1"
+     ],
+     "go": "push",
+     "text": "noctis.dlg.ragnvald_2.stair.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.ragnvald_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply"
+     ],
+     "go": "stair",
+     "text": "noctis.dlg.ragnvald_2.start.o1"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.ragnvald_2.start.o2"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+3"
+     ],
+     "go": "stair",
+     "if": [
+      "line:bloodmaw"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_2.start.o3",
+     "why": "noctis.dlg.ragnvald_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-4"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.ragnvald_2.start.o4"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_2.sworn"
+  },
+  "unsworn": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_2.unsworn"
+  }
+ },
+ "speaker": "ragnvald",
+ "tags": [
+  "char:ragnvald",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_ragnvald_1"
+ ]
+}

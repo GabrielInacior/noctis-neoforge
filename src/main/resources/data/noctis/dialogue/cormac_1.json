@@ -1,0 +1,99 @@
+{
+ "id": "cormac_1",
+ "nodes": {
+  "give": {
+   "end": true,
+   "line": "noctis.dlg.cormac_1.give"
+  },
+  "light": {
+   "line": "noctis.dlg.cormac_1.light",
+   "options": [
+    {
+     "go": "lowest",
+     "text": "noctis.dlg.cormac_1.light.o1"
+    },
+    {
+     "do": [
+      "esteem:cinder:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.cormac_1.light.o2"
+    }
+   ]
+  },
+  "lowest": {
+   "end": true,
+   "line": "noctis.dlg.cormac_1.lowest"
+  },
+  "made": {
+   "line": "noctis.dlg.cormac_1.made",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_name_given",
+      "conscience:-2"
+     ],
+     "go": "give",
+     "text": "noctis.dlg.cormac_1.made.o1"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.cormac_1.made.o2"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.cormac_1.no"
+  },
+  "start": {
+   "line": "noctis.dlg.cormac_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_name_given",
+      "conscience:-1",
+      "esteem:cinder:+3"
+     ],
+     "go": "give",
+     "text": "noctis.dlg.cormac_1.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "made",
+     "text": "noctis.dlg.cormac_1.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:lantern*1",
+      "esteem:cinder:+4"
+     ],
+     "go": "light",
+     "if": [
+      "item:minecraft:lantern*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cormac_1.start.o3",
+     "why": "noctis.dlg.cormac_1.start.o3.why"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.cormac_1.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "cormac",
+ "tags": [
+  "char:cormac",
+  "faction:cinder",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

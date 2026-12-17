@@ -1922,7 +1922,7 @@ def tag(path, ids):
 def vanilla_items():
     """Ids of every vanilla item, to catch typos in recipes."""
     import zipfile
-    jar = Path(__file__).resolve().parents[1] / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+    jar = Path(__file__).resolve().parents[1] / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
     if not jar.exists():
         return None
     with zipfile.ZipFile(jar) as z:
@@ -2067,7 +2067,7 @@ def write():
 import zipfile
 R3_ROOT = Path(__file__).resolve().parents[1]
 R3_RES = R3_ROOT / 'src/main/resources/assets'
-JAR = R3_ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = R3_ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 _jar = None
 _tex = {}
 FACE_SHADE = dict(up=1.0, down=.5, north=.8, south=.8, east=.6, west=.6)

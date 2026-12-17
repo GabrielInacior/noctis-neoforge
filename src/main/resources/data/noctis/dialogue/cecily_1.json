@@ -1,0 +1,92 @@
+{
+ "id": "cecily_1",
+ "nodes": {
+  "delight": {
+   "end": true,
+   "line": "noctis.dlg.cecily_1.delight"
+  },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.cecily_1.later"
+  },
+  "says": {
+   "end": true,
+   "line": "noctis.dlg.cecily_1.says"
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:cecily_patient",
+      "esteem:+3"
+     ],
+     "go": "sting",
+     "text": "noctis.dlg.cecily_1.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.cecily_1.start.o2"
+    },
+    {
+     "do": [
+      "grudge:+1"
+     ],
+     "go": "delight",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_1.start.o3",
+     "why": "noctis.dlg.cecily_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-1"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.cecily_1.start.o4"
+    }
+   ]
+  },
+  "sting": {
+   "line": "noctis.dlg.cecily_1.sting",
+   "options": [
+    {
+     "go": "says",
+     "text": "noctis.dlg.cecily_1.sting.o1"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.cecily_1.sting.o2"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.cecily_1.why",
+   "options": [
+    {
+     "do": [
+      "flag:cecily_patient"
+     ],
+     "go": "sting",
+     "text": "noctis.dlg.cecily_1.why.o1"
+    },
+    {
+     "do": [
+      "rumour:hospice_cure_lie"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.cecily_1.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "arc:1",
+  "kind:arc"
+ ]
+}

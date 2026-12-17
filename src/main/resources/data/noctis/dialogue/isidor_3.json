@@ -1,0 +1,112 @@
+{
+ "id": "isidor_3",
+ "nodes": {
+  "broke": {
+   "end": true,
+   "line": "noctis.dlg.isidor_3.broke",
+   "speaker": "narrator"
+  },
+  "cured": {
+   "end": true,
+   "line": "noctis.dlg.isidor_3.cured",
+   "speaker": "narrator"
+  },
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.isidor_3.go"
+  },
+  "have": {
+   "line": "noctis.dlg.isidor_3.have",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_cured",
+      "esteem:pale:+6",
+      "conscience:-2"
+     ],
+     "go": "cured",
+     "text": "noctis.dlg.isidor_3.have.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "broke",
+     "text": "noctis.dlg.isidor_3.have.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "how": {
+   "line": "noctis.dlg.isidor_3.how",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_cure_started",
+      "quest.start:relic",
+      "conscience:-1"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.isidor_3.how.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:isidor_cure_started",
+      "quest.start:relic",
+      "conscience:+3"
+     ],
+     "go": "prisoner",
+     "text": "noctis.dlg.isidor_3.how.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.isidor_3.no"
+  },
+  "prisoner": {
+   "end": true,
+   "line": "noctis.dlg.isidor_3.prisoner"
+  },
+  "start": {
+   "line": "noctis.dlg.isidor_3.start",
+   "options": [
+    {
+     "go": "how",
+     "text": "noctis.dlg.isidor_3.start.o1"
+    },
+    {
+     "do": [
+      "take:noctis:mirror_silver*3"
+     ],
+     "go": "have",
+     "if": [
+      "item:noctis:mirror_silver*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isidor_3.start.o2",
+     "why": "noctis.dlg.isidor_3.start.o2.why"
+    },
+    {
+     "do": [
+      "esteem:pale:-2"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.isidor_3.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "isidor",
+ "tags": [
+  "char:isidor",
+  "faction:pale",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_isidor_2",
+  "needs:flag:isidor_hands_known"
+ ]
+}

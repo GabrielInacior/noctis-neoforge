@@ -1,0 +1,119 @@
+{
+ "id": "nem_defect_pack",
+ "nodes": {
+  "lone": {
+   "line": "noctis.dlg.nem_defect_pack.lone",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_runner",
+      "conscience:-2",
+      "give:noctis:beast_pelt*4"
+     ],
+     "go": "run",
+     "text": "noctis.dlg.nem_defect_pack.lone.o1",
+     "weight": "major"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.nem_defect_pack.lone.o2"
+    }
+   ]
+  },
+  "look": {
+   "line": "noctis.dlg.nem_defect_pack.look",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_runner",
+      "conscience:-3",
+      "esteem:+3"
+     ],
+     "go": "run",
+     "text": "noctis.dlg.nem_defect_pack.look.o1",
+     "weight": "major"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.nem_defect_pack.look.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "no": {
+   "line": "noctis.dlg.nem_defect_pack.no",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_refused",
+      "ripple:9d:nemesis_returns"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_defect_pack.no.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "run": {
+   "end": true,
+   "line": "noctis.dlg.nem_defect_pack.run"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_defect_pack.start",
+   "options": [
+    {
+     "go": "look",
+     "text": "noctis.dlg.nem_defect_pack.start.o1"
+    },
+    {
+     "go": "what",
+     "text": "noctis.dlg.nem_defect_pack.start.o2"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.nem_defect_pack.start.o3"
+    },
+    {
+     "go": "lone",
+     "if": [
+      "trait:lonewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_defect_pack.start.o4",
+     "why": "noctis.dlg.nem_defect_pack.start.o4.why"
+    }
+   ]
+  },
+  "what": {
+   "line": "noctis.dlg.nem_defect_pack.what",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_runner",
+      "rumour:nemesis_secrets",
+      "quest.start:hunt"
+     ],
+     "go": "run",
+     "text": "noctis.dlg.nem_defect_pack.what.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_refused",
+      "rumour:nemesis_secrets",
+      "conscience:+4"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.nem_defect_pack.what.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:pack",
+  "needs:nemesis:exists",
+  "trigger:nemesis_defect"
+ ]
+}

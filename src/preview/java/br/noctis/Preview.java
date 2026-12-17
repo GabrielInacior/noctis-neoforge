@@ -325,7 +325,7 @@ public final class Preview {
             data(p).remove("end");
             put(p, "path", 0);
             scale(p, 0);
-            Ledger.form(p, 0);
+            Ledger.form(p);
           });
       mc.options.setCameraType(CameraType.FIRST_PERSON);
       mc.options.fov().set(60);

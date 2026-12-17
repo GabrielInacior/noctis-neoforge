@@ -1,0 +1,99 @@
+{
+ "id": "chv_8a",
+ "nodes": {
+  "drawing": {
+   "line": "noctis.dlg.chv_8a.drawing",
+   "options": [
+    {
+     "do": [
+      "flag:chv_throne_enforced",
+      "flag:vamp_chain_done",
+      "conscience:+4",
+      "esteem:vesper:+6"
+     ],
+     "go": "signed",
+     "text": "noctis.dlg.chv_8a.drawing.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_throne_spared",
+      "flag:vamp_chain_done",
+      "conscience:-2",
+      "esteem:vesper:-5"
+     ],
+     "go": "statute",
+     "text": "noctis.dlg.chv_8a.drawing.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.chv_8a.later"
+  },
+  "signed": {
+   "end": true,
+   "line": "noctis.dlg.chv_8a.signed"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_8a.start",
+   "options": [
+    {
+     "do": [
+      "flag:chv_throne_enforced",
+      "flag:vamp_chain_done",
+      "conscience:+3",
+      "esteem:vesper:+6"
+     ],
+     "go": "signed",
+     "text": "noctis.dlg.chv_8a.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "drawing",
+     "text": "noctis.dlg.chv_8a.start.o2"
+    },
+    {
+     "do": [
+      "flag:chv_throne_spared",
+      "flag:vamp_chain_done",
+      "conscience:-2"
+     ],
+     "go": "vanish",
+     "if": [
+      "art:masquerade"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_8a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chv_8a.start.o3.why"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.chv_8a.start.o4"
+    }
+   ]
+  },
+  "statute": {
+   "end": true,
+   "line": "noctis.dlg.chv_8a.statute"
+  },
+  "vanish": {
+   "end": true,
+   "line": "noctis.dlg.chv_8a.vanish"
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:ottoline",
+  "arc:8a",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_7",
+  "needs:flag:vamp_ending_throne",
+  "needs:!flag:vamp_chain_done"
+ ]
+}

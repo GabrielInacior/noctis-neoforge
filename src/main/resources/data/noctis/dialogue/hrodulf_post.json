@@ -1,0 +1,160 @@
+{
+ "id": "hrodulf_post",
+ "nodes": {
+  "funny": {
+   "line": "noctis.dlg.hrodulf_post.funny",
+   "options": [
+    {
+     "go": "pack",
+     "text": "noctis.dlg.hrodulf_post.funny.o1"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:frostfang:+8"
+     ],
+     "go": "wait",
+     "text": "noctis.dlg.hrodulf_post.funny.o2"
+    }
+   ]
+  },
+  "glove": {
+   "line": "noctis.dlg.hrodulf_post.glove",
+   "options": [
+    {
+     "do": [
+      "esteem:frostfang:+6",
+      "esteem:vesper:+10",
+      "quest.start:funeral",
+      "give:noctis:elder_heart*1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_post.glove.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-10",
+      "esteem:vesper:+15",
+      "grudge:+6"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_post.glove.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "myth": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_post.myth"
+  },
+  "pack": {
+   "line": "noctis.dlg.hrodulf_post.pack",
+   "options": [
+    {
+     "go": "glove",
+     "if": [
+      "flag:hrodulf_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_post.pack.o1",
+     "why": "noctis.dlg.hrodulf_post.pack.o1.why"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "esteem:frostfang:+12",
+      "give:noctis:wolfking_torc*1"
+     ],
+     "go": "myth",
+     "text": "noctis.dlg.hrodulf_post.pack.o2"
+    }
+   ]
+  },
+  "pelt": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_post.pelt",
+   "speaker": "narrator"
+  },
+  "place": {
+   "line": "noctis.dlg.hrodulf_post.place",
+   "options": [
+    {
+     "do": [
+      "flag:hrodulf_stone_laid",
+      "quest.start:funeral",
+      "give:noctis:wolfking_torc*1",
+      "esteem:frostfang:+18",
+      "conscience:-1",
+      "rumour:player_mercy"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_post.place.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-8",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_post.place.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.hrodulf_post.start",
+   "options": [
+    {
+     "go": "funny",
+     "text": "noctis.dlg.hrodulf_post.start.o1"
+    },
+    {
+     "go": "place",
+     "if": [
+      "flag:hrodulf_stone_promised"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_post.start.o2",
+     "why": "noctis.dlg.hrodulf_post.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:hrodulf_pelt_taken",
+      "conscience:+2",
+      "esteem:frostfang:-25",
+      "grudge:+15",
+      "give:noctis:beast_pelt*6",
+      "rumour:player_cruel"
+     ],
+     "go": "pelt",
+     "text": "noctis.dlg.hrodulf_post.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:frostfang:+8"
+     ],
+     "go": "wait",
+     "text": "noctis.dlg.hrodulf_post.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "wait": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_post.wait",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "faction:frostfang",
+  "boss:hrodulf",
+  "phase:post",
+  "kind:boss",
+  "needs:flag:boss_hrodulf_slain",
+  "trigger:boss_post"
+ ]
+}

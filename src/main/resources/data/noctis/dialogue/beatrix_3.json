@@ -1,0 +1,104 @@
+{
+ "id": "beatrix_3",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.beatrix_3.ask",
+   "options": [
+    {
+     "go": "cell",
+     "text": "noctis.dlg.beatrix_3.ask.o1"
+    }
+   ]
+  },
+  "cell": {
+   "line": "noctis.dlg.beatrix_3.cell",
+   "options": [
+    {
+     "do": [
+      "flag:beatrix_brother_staked",
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "stake",
+     "text": "noctis.dlg.beatrix_3.cell.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:beatrix_brother_kept",
+      "esteem:+8",
+      "conscience:-1"
+     ],
+     "go": "keep",
+     "text": "noctis.dlg.beatrix_3.cell.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:beatrix_brother_kept",
+      "esteem:+10"
+     ],
+     "go": "sleep",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.beatrix_3.cell.o3",
+     "weight": "major",
+     "why": "noctis.dlg.beatrix_3.cell.o3.why"
+    },
+    {
+     "confirm": "noctis.dlg.beatrix_3.cell.o4.confirm",
+     "do": [
+      "flag:beatrix_reported",
+      "conscience:+2",
+      "esteem:-15",
+      "rumour:hale_hidden_brother"
+     ],
+     "go": "report",
+     "text": "noctis.dlg.beatrix_3.cell.o4",
+     "weight": "defining"
+    }
+   ]
+  },
+  "keep": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_3.keep"
+  },
+  "report": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_3.report"
+  },
+  "sleep": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_3.sleep",
+   "speaker": "narrator"
+  },
+  "stake": {
+   "end": true,
+   "line": "noctis.dlg.beatrix_3.stake",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.beatrix_3.start",
+   "options": [
+    {
+     "go": "cell",
+     "text": "noctis.dlg.beatrix_3.start.o1"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.beatrix_3.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "char:beatrix",
+  "faction:dawn",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_beatrix_2"
+ ]
+}

@@ -165,13 +165,21 @@ final class Flora {
 
   static final net.minecraft.world.level.material.PushReaction DESTROY = net.minecraft.world.level.material.PushReaction.DESTROY;
 
+  static final SoundType FLESH_STEP = steps("footstep.flesh", SoundType.SCULK), BONE_STEP = steps("footstep.bone", SoundType.BONE_BLOCK),
+      ASH_STEP = steps("footstep.ash", SoundType.SOUL_SAND), ICE_STEP = steps("footstep.glass", SoundType.GLASS);
+
+  /** A vanilla sound type with one of our footsteps. */
+  static SoundType steps(String id, SoundType base) {
+    return new net.neoforged.neoforge.common.util.DeferredSoundType(1, 1, base::getBreakSound, () -> Sounds.get(id), base::getPlaceSound, base::getHitSound, base::getFallSound);
+  }
+
   /** The ground pass: soils, sands, frost, rock, crystal blocks, flesh and bone, gore dressing, glowing plants and ores. */
   static void ground() {
     for (int i = 0; i < SODS.length; i++) {
       String id = SODS[i];
       boolean gore = id.startsWith("gore"), glow = id.startsWith("glimmer") || id.startsWith("cinder");
       MapColor c = new MapColor[] {MapColor.CRIMSON_NYLIUM, MapColor.COLOR_GRAY, MapColor.TERRACOTTA_WHITE, MapColor.COLOR_LIGHT_BLUE, MapColor.COLOR_BLACK, MapColor.CRIMSON_HYPHAE}[i];
-      reg(id, Block::new, p -> p.mapColor(c).strength(.6f).sound(gore ? SoundType.SCULK : SoundType.GRASS).lightLevel(s -> glow ? 3 : 0));
+      reg(id, Block::new, p -> p.mapColor(c).strength(.6f).sound(gore ? FLESH_STEP : SoundType.GRASS).lightLevel(s -> glow ? 3 : 0));
     }
     for (int i = 0; i < LOAMS.length; i++) {
       MapColor c = new MapColor[] {MapColor.TERRACOTTA_RED, MapColor.TERRACOTTA_BLACK, MapColor.TERRACOTTA_LIGHT_GRAY, MapColor.TERRACOTTA_CYAN, MapColor.TERRACOTTA_GRAY, MapColor.TERRACOTTA_BROWN}[i];
@@ -182,15 +190,15 @@ final class Flora {
       boolean gravel = SANDS[i].endsWith("gravel"), ash = SANDS[i].startsWith("ash");
       MapColor c = new MapColor[] {MapColor.COLOR_RED, MapColor.SAND, MapColor.COLOR_GRAY, MapColor.SNOW, MapColor.COLOR_ORANGE, MapColor.COLOR_BLACK}[i];
       reg(SANDS[i], p -> new ColoredFallingBlock(dust, p), p -> p.mapColor(c).strength(gravel ? .6f : .5f)
-          .sound(gravel ? SoundType.GRAVEL : ash ? SoundType.SOUL_SAND : SoundType.SAND));
+          .sound(gravel ? SoundType.GRAVEL : ash ? ASH_STEP : SoundType.SAND));
     }
     reg("rime_snow_block", Block::new, p -> p.mapColor(MapColor.SNOW).strength(.2f).sound(SoundType.SNOW));
     reg("rime_snow", SnowLayerBlock::new, p -> p.mapColor(MapColor.SNOW).replaceable().forceSolidOff().randomTicks().strength(.1f)
         .sound(SoundType.SNOW).isViewBlocking((s, l, q) -> s.getValue(SnowLayerBlock.LAYERS) >= 8).pushReaction(DESTROY));
-    reg("sorrow_ice", HalfTransparentBlock::new, p -> p.mapColor(MapColor.ICE).friction(.98f).strength(.5f).sound(SoundType.GLASS).noOcclusion()
+    reg("sorrow_ice", HalfTransparentBlock::new, p -> p.mapColor(MapColor.ICE).friction(.98f).strength(.5f).sound(ICE_STEP).noOcclusion()
         .isRedstoneConductor((s, l, q) -> false).isValidSpawn((s, l, q, e) -> false));
-    reg("packed_sorrow_ice", Block::new, p -> p.mapColor(MapColor.ICE).friction(.98f).strength(.5f).sound(SoundType.GLASS));
-    reg("wailing_ice", Block::new, p -> p.mapColor(MapColor.COLOR_PURPLE).friction(.989f).strength(2.8f).sound(SoundType.GLASS).lightLevel(s -> 4));
+    reg("packed_sorrow_ice", Block::new, p -> p.mapColor(MapColor.ICE).friction(.98f).strength(.5f).sound(ICE_STEP));
+    reg("wailing_ice", Block::new, p -> p.mapColor(MapColor.COLOR_PURPLE).friction(.989f).strength(2.8f).sound(ICE_STEP).lightLevel(s -> 4));
     for (String id : ROCKS) {
       switch (id) {
         case "abyssal_slate" -> reg(id, RotatedPillarBlock::new, p -> p.mapColor(MapColor.DEEPSLATE).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
@@ -214,8 +222,8 @@ final class Flora {
     for (String id : FLESH) {
       boolean bone = id.startsWith("bone") || id.startsWith("vertebra") || id.startsWith("skull") || id.startsWith("marrow");
       int light = id.equals("pustule_block") ? 13 : id.equals("veined_flesh") ? 5 : id.equals("marrow_block") ? 3 : 0;
-      UnaryOperator<BlockBehaviour.Properties> props = p -> (bone ? p.mapColor(MapColor.SAND).strength(2).requiresCorrectToolForDrops().sound(SoundType.BONE_BLOCK)
-          : p.mapColor(MapColor.CRIMSON_HYPHAE).strength(.8f).sound(id.equals("pustule_block") ? SoundType.SHROOMLIGHT : SoundType.SCULK)).lightLevel(s -> light);
+      UnaryOperator<BlockBehaviour.Properties> props = p -> (bone ? p.mapColor(MapColor.SAND).strength(2).requiresCorrectToolForDrops().sound(BONE_STEP)
+          : p.mapColor(MapColor.CRIMSON_HYPHAE).strength(.8f).sound(id.equals("pustule_block") ? SoundType.SHROOMLIGHT : FLESH_STEP)).lightLevel(s -> light);
       reg(id, id.equals("sinew_block") || id.equals("bone_mass") || id.equals("vertebra_block") ? RotatedPillarBlock::new : Block::new, props);
     }
     for (String id : GORE_PLANTS) {

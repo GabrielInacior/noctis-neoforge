@@ -1,0 +1,93 @@
+{
+ "id": "oath_moonhowl_return",
+ "nodes": {
+  "heard": {
+   "line": "noctis.dlg.oath_moonhowl_return.heard",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_moonhowl_return.heard.o1.confirm",
+     "do": [
+      "oath:moonhowl"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_moonhowl_return.heard.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "plea",
+     "text": "noctis.dlg.oath_moonhowl_return.heard.o2"
+    },
+    {
+     "go": "left",
+     "text": "noctis.dlg.oath_moonhowl_return.heard.o3"
+    }
+   ]
+  },
+  "left": {
+   "end": true,
+   "line": "noctis.dlg.oath_moonhowl_return.left"
+  },
+  "plea": {
+   "line": "noctis.dlg.oath_moonhowl_return.plea",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_moonhowl_return.plea.o1.confirm",
+     "do": [
+      "oath:moonhowl"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_moonhowl_return.plea.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "heard",
+     "text": "noctis.dlg.oath_moonhowl_return.plea.o2"
+    },
+    {
+     "go": "left",
+     "text": "noctis.dlg.oath_moonhowl_return.plea.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.oath_moonhowl_return.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_moonhowl_return.start.o1.confirm",
+     "do": [
+      "oath:moonhowl"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.oath_moonhowl_return.start.o1",
+     "weight": "defining"
+    },
+    {
+     "go": "plea",
+     "text": "noctis.dlg.oath_moonhowl_return.start.o2"
+    },
+    {
+     "go": "heard",
+     "text": "noctis.dlg.oath_moonhowl_return.start.o3"
+    },
+    {
+     "go": "left",
+     "text": "noctis.dlg.oath_moonhowl_return.start.o4"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.oath_moonhowl_return.sworn"
+  }
+ },
+ "speaker": "oona",
+ "tags": [
+  "char:oona",
+  "line:moonhowl",
+  "kind:oath",
+  "trigger:oath",
+  "lore",
+  "phase:return",
+  "needs:flag:oath_moonhowl_refused"
+ ]
+}

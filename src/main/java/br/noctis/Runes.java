@@ -454,16 +454,16 @@ final class Runes {
   /** Lifesteal for the attacker and reactive armor runes for the victim. */
   static void struck(LivingDamageEvent.Post e) {
     var victim = e.getEntity();
-    if (victim.level().isClientSide() || e.getNewDamage() <= 0) return;
+    if (victim.level().isClientSide() || e.getHealthDamage() <= 0) return;
     if (e.getSource().getDirectEntity() instanceof LivingEntity attacker && attacker != victim) {
       double leech = held(attacker, LEECH), claret = held(attacker, CLARET);
-      if (leech > 0) attacker.heal((float) (e.getNewDamage() * a(LEECH) / 100 * leech));
-      if (claret > 0) attacker.heal((float) (e.getNewDamage() * a(CLARET) / 100 * claret));
+      if (leech > 0) attacker.heal((float) (e.getHealthDamage() * a(LEECH) / 100 * leech));
+      if (claret > 0) attacker.heal((float) (e.getHealthDamage() * a(CLARET) / 100 * claret));
       double ember = worn(victim, EMBER), rime = worn(victim, RIME), thorn = worn(victim, THORN);
       if (ember > 0) attacker.igniteForSeconds((float) (b(EMBER) * ember));
       if (rime > 0) buff(attacker, MobEffects.SLOWNESS, (int) (b(RIME) * rime * 20), 0);
       if (thorn > 0 && victim.level() instanceof ServerLevel l)
-        attacker.hurtServer(l, victim.damageSources().thorns(victim), Math.max(1, (float) (e.getNewDamage() * b(THORN) / 100 * thorn)));
+        attacker.hurtServer(l, victim.damageSources().thorns(victim), Math.max(1, (float) (e.getHealthDamage() * b(THORN) / 100 * thorn)));
     }
   }
 

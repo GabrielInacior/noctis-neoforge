@@ -40,7 +40,7 @@
      "Quick wheel of the five equipped arts"
     ],
     [
-     "=Keypad `1` to `5`",
+     "Keypad `1` to `5`",
      "Cast equipped slot 1 to 5 directly"
     ],
     [
@@ -48,15 +48,15 @@
      "Cycle tabs in Noctis menus"
     ],
     [
-     "=`Left` and `Right`",
+     "`Left` and `Right`",
      "Previous or next page in book menus"
     ],
     [
-     "=`1` to `5`",
+     "`1` to `5`",
      "Pick a slot inside menus and the wheel"
     ],
     [
-     "=`F` and `R`",
+     "`F` and `R`",
      "In the Blood Web: show the whole map, recentre"
     ]
    ]
@@ -78,11 +78,11 @@
    ],
    "rows": [
     [
-     "=`/` or `Ctrl` + `F`",
+     "`/` or `Ctrl` + `F`",
      "Focus the search box"
     ],
     [
-     "=`Alt` + `Left` or `Right`",
+     "`Alt` + `Left` or `Right`",
      "Back and forward in history"
     ],
     [
@@ -90,7 +90,7 @@
      "Scroll the page"
     ],
     [
-     "=`Left` and `Right`",
+     "`Left` and `Right`",
      "Previous and next page"
     ],
     [

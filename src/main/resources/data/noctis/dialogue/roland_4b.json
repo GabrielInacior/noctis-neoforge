@@ -1,0 +1,77 @@
+{
+ "id": "roland_4b",
+ "nodes": {
+  "alone": {
+   "end": true,
+   "line": "noctis.dlg.roland_4b.alone",
+   "speaker": "narrator"
+  },
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.roland_4b.go"
+  },
+  "law": {
+   "end": true,
+   "line": "noctis.dlg.roland_4b.law"
+  },
+  "start": {
+   "line": "noctis.dlg.roland_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:penitent:+6",
+      "give:noctis:rune_umbra*1"
+     ],
+     "go": "alone",
+     "if": [
+      "flag:roland_ended_her"
+     ],
+     "show": true,
+     "text": "noctis.dlg.roland_4b.start.o1",
+     "why": "noctis.dlg.roland_4b.start.o1.why"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+5"
+     ],
+     "go": "law",
+     "if": [
+      "flag:roland_reported"
+     ],
+     "show": true,
+     "text": "noctis.dlg.roland_4b.start.o2",
+     "why": "noctis.dlg.roland_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "ripple:7d:set_roland_reads"
+     ],
+     "go": "ten",
+     "text": "noctis.dlg.roland_4b.start.o3"
+    },
+    {
+     "go": "go",
+     "text": "noctis.dlg.roland_4b.start.o4"
+    }
+   ]
+  },
+  "ten": {
+   "end": true,
+   "line": "noctis.dlg.roland_4b.ten",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "roland",
+ "tags": [
+  "char:roland",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:4b",
+  "needs:flag:seen_roland_3",
+  "needs:!flag:roland_freed_her"
+ ]
+}

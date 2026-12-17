@@ -1,0 +1,103 @@
+{
+ "id": "chv_8b",
+ "nodes": {
+  "church": {
+   "line": "noctis.dlg.chv_8b.church",
+   "options": [
+    {
+     "do": [
+      "flag:chv_unmasked_answered",
+      "flag:vamp_chain_done",
+      "conscience:-2",
+      "esteem:vesper:-5"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.chv_8b.church.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_unmasked_answered",
+      "flag:vamp_chain_done"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.chv_8b.church.o2"
+    },
+    {
+     "do": [
+      "flag:chv_unmasked_ruled",
+      "flag:vamp_chain_done",
+      "conscience:+2"
+     ],
+     "go": "fear",
+     "text": "noctis.dlg.chv_8b.church.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "fear": {
+   "end": true,
+   "line": "noctis.dlg.chv_8b.fear"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.chv_8b.lie"
+  },
+  "paper": {
+   "end": true,
+   "line": "noctis.dlg.chv_8b.paper",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_8b.start",
+   "options": [
+    {
+     "go": "church",
+     "text": "noctis.dlg.chv_8b.start.o1"
+    },
+    {
+     "do": [
+      "flag:chv_unmasked_ruled",
+      "flag:vamp_chain_done",
+      "conscience:+3"
+     ],
+     "go": "fear",
+     "text": "noctis.dlg.chv_8b.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chv_unmasked_answered",
+      "flag:vamp_chain_done",
+      "conscience:-1"
+     ],
+     "go": "paper",
+     "if": [
+      "flag:masq_scribe_printed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_8b.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.chv_8b.start.o3.why"
+    }
+   ]
+  },
+  "truth": {
+   "end": true,
+   "line": "noctis.dlg.chv_8b.truth",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "edmund",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:edmund",
+  "arc:8b",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_7",
+  "needs:flag:vamp_ending_unmasked",
+  "needs:!flag:vamp_chain_done"
+ ]
+}

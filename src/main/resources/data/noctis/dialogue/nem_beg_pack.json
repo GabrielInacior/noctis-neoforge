@@ -1,0 +1,150 @@
+{
+ "id": "nem_beg_pack",
+ "nodes": {
+  "cubs": {
+   "line": "noctis.dlg.nem_beg_pack.cubs",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_spared",
+      "flag:spared_nemesis",
+      "conscience:-5",
+      "esteem:+5",
+      "rumour:nemesis_secrets"
+     ],
+     "go": "up",
+     "text": "noctis.dlg.nem_beg_pack.cubs.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_finished",
+      "flag:nem_pack_cubs"
+     ],
+     "go": "promise",
+     "text": "noctis.dlg.nem_beg_pack.cubs.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "den": {
+   "line": "noctis.dlg.nem_beg_pack.den",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_finished",
+      "conscience:+3",
+      "grudge:+2"
+     ],
+     "go": "take",
+     "text": "noctis.dlg.nem_beg_pack.den.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_spared",
+      "flag:spared_nemesis",
+      "conscience:-1",
+      "rumour:nemesis_secrets",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "up",
+     "text": "noctis.dlg.nem_beg_pack.den.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "promise": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_pack.promise",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_beg_pack.start",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_spared",
+      "flag:spared_nemesis",
+      "conscience:-3",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "up",
+     "text": "noctis.dlg.nem_beg_pack.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_finished",
+      "conscience:+2"
+     ],
+     "go": "take",
+     "text": "noctis.dlg.nem_beg_pack.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "who",
+     "text": "noctis.dlg.nem_beg_pack.start.o3"
+    },
+    {
+     "go": "cubs",
+     "if": [
+      "trait:cubguard"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_beg_pack.start.o4",
+     "why": "noctis.dlg.nem_beg_pack.start.o4.why"
+    }
+   ]
+  },
+  "take": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_pack.take",
+   "speaker": "narrator"
+  },
+  "up": {
+   "end": true,
+   "line": "noctis.dlg.nem_beg_pack.up"
+  },
+  "who": {
+   "line": "noctis.dlg.nem_beg_pack.who",
+   "options": [
+    {
+     "do": [
+      "flag:nem_pack_spared",
+      "flag:spared_nemesis",
+      "conscience:-4",
+      "ripple:6d:nemesis_returns"
+     ],
+     "go": "up",
+     "text": "noctis.dlg.nem_beg_pack.who.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_pack_finished",
+      "flag:nem_pack_cubs",
+      "conscience:+1"
+     ],
+     "go": "promise",
+     "text": "noctis.dlg.nem_beg_pack.who.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "den",
+     "text": "noctis.dlg.nem_beg_pack.who.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:pack",
+  "needs:nemesis:exists",
+  "trigger:nemesis_downed"
+ ]
+}

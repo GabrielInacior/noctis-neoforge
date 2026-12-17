@@ -1,0 +1,115 @@
+{
+ "id": "isidor_1",
+ "nodes": {
+  "buy": {
+   "end": true,
+   "line": "noctis.dlg.isidor_1.buy"
+  },
+  "fit": {
+   "end": true,
+   "line": "noctis.dlg.isidor_1.fit"
+  },
+  "hair": {
+   "line": "noctis.dlg.isidor_1.hair",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_accepted",
+      "esteem:pale:+4"
+     ],
+     "go": "fit",
+     "text": "noctis.dlg.isidor_1.hair.o1"
+    },
+    {
+     "do": [
+      "esteem:pale:-3"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.isidor_1.hair.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "hard": {
+   "line": "noctis.dlg.isidor_1.hard",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_accepted",
+      "conscience:-1"
+     ],
+     "go": "fit",
+     "text": "noctis.dlg.isidor_1.hard.o1"
+    },
+    {
+     "do": [
+      "esteem:pale:-2"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.isidor_1.hard.o2"
+    }
+   ]
+  },
+  "look": {
+   "line": "noctis.dlg.isidor_1.look",
+   "options": [
+    {
+     "do": [
+      "flag:isidor_accepted",
+      "esteem:pale:+2"
+     ],
+     "go": "fit",
+     "text": "noctis.dlg.isidor_1.look.o1"
+    },
+    {
+     "go": "buy",
+     "text": "noctis.dlg.isidor_1.look.o2"
+    }
+   ]
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.isidor_1.out"
+  },
+  "start": {
+   "line": "noctis.dlg.isidor_1.start",
+   "options": [
+    {
+     "go": "hard",
+     "text": "noctis.dlg.isidor_1.start.o1"
+    },
+    {
+     "do": [
+      "esteem:pale:+2"
+     ],
+     "go": "look",
+     "text": "noctis.dlg.isidor_1.start.o2"
+    },
+    {
+     "go": "hair",
+     "if": [
+      "art:iron_will"
+     ],
+     "show": true,
+     "text": "noctis.dlg.isidor_1.start.o3",
+     "why": "noctis.dlg.isidor_1.start.o3.why"
+    },
+    {
+     "do": [
+      "trade"
+     ],
+     "go": "buy",
+     "text": "noctis.dlg.isidor_1.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "isidor",
+ "tags": [
+  "char:isidor",
+  "faction:pale",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

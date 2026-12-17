@@ -31,7 +31,7 @@ BB = ROOT / 'blockbench'
 ASSETS = ROOT / 'src/main/resources/assets/noctis'
 PIECES = ['helmet', 'chestplate', 'leggings', 'boots']
 TIER_NAME = ['Initiate', 'Adept', 'Ascendant', 'Exalted', 'Eternal']
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 
 # ---------------------------------------------------------------- colour
 

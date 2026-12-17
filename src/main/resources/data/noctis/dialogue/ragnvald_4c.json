@@ -1,0 +1,72 @@
+{
+ "id": "ragnvald_4c",
+ "nodes": {
+  "father": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4c.father"
+  },
+  "horn": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4c.horn"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4c.nothing"
+  },
+  "start": {
+   "line": "noctis.dlg.ragnvald_4c.start",
+   "options": [
+    {
+     "do": [
+      "teach:war_horn",
+      "esteem:bjorn:+4"
+     ],
+     "go": "horn",
+     "text": "noctis.dlg.ragnvald_4c.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "ripple:7d:set_ragnvald_father_free"
+     ],
+     "go": "father",
+     "text": "noctis.dlg.ragnvald_4c.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "quest.start:defence",
+      "esteem:bjorn:+8"
+     ],
+     "go": "war",
+     "if": [
+      "esteem>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ragnvald_4c.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.ragnvald_4c.start.o3.why"
+    },
+    {
+     "go": "nothing",
+     "text": "noctis.dlg.ragnvald_4c.start.o4"
+    }
+   ]
+  },
+  "war": {
+   "end": true,
+   "line": "noctis.dlg.ragnvald_4c.war"
+  }
+ },
+ "speaker": "ragnvald",
+ "tags": [
+  "char:ragnvald",
+  "faction:bjorn",
+  "kind:arc",
+  "arc:4c",
+  "needs:flag:seen_ragnvald_3",
+  "needs:flag:ragnvald_claims",
+  "needs:!flag:ragnvald_exposed"
+ ]
+}

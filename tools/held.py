@@ -1560,7 +1560,7 @@ dqob
     gp = (sx + 1.0, 34.5)
     org = place(c, gp, m)
     socks = [to_model(org, p) for p in ((sx + 1.0, top), (sx + 1.0, H - 3), (sx + 1.0, 21.5))]
-    return Weapon(id, m, to_model(org, gp), 'sword', sockets=socks, tweak=long_hold(tp_scale=.8, fp_scale=.62))
+    return Weapon(id, m, to_model(org, gp), 'sword', sockets=socks, tweak=long_hold(tp_scale=.8, fp_scale=.62, tp_x=(0, .57, -.82)))  # blade hooks forward, away from the holder
 
 
 
@@ -1597,12 +1597,12 @@ def aim(ref, q, ctx, y_dir, x_hint, scale=1.0, shift=(0, 0, 0), pose='item'):
     return (uneuler(W), list(shift), scale)
 
 
-def long_hold(tp_scale=1.0, fp_scale=0.72, fp_shift=(0, 0, 0)):
+def long_hold(tp_scale=1.0, fp_scale=0.72, fp_shift=(0, 0, 0), tp_x=(0, -.57, .82)):
     """Polearms: shaft raised forward at about 55 degrees in third person, the head leaning toward
     the crosshair in first person."""
     q = rz(-45)
     return {
-        'thirdperson_righthand': aim(HANDHELD, q, 'thirdperson_righthand', (0, .82, .57), (0, -.57, .82), tp_scale),
+        'thirdperson_righthand': aim(HANDHELD, q, 'thirdperson_righthand', (0, .82, .57), tp_x, tp_scale),
         'firstperson_righthand': aim(HANDHELD, q, 'firstperson_righthand', (-.42, 1, -.32), (1, .3, 0), fp_scale, fp_shift),
     }
 

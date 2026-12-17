@@ -1,0 +1,119 @@
+{
+ "id": "bjarnulf_post",
+ "nodes": {
+  "axe": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_post.axe",
+   "speaker": "narrator"
+  },
+  "chain": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_post.chain",
+   "speaker": "narrator"
+  },
+  "hall": {
+   "line": "noctis.dlg.bjarnulf_post.hall",
+   "options": [
+    {
+     "do": [
+      "esteem:bjorn:+18",
+      "quest.start:funeral",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_post.hall.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-10",
+      "quest.start:succession",
+      "conscience:+1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_post.hall.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.bjarnulf_post.start",
+   "options": [
+    {
+     "do": [
+      "flag:bjarnulf_axe_given",
+      "conscience:-1",
+      "esteem:bjorn:+12",
+      "rumour:mead_sleep"
+     ],
+     "go": "axe",
+     "text": "noctis.dlg.bjarnulf_post.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "sworn",
+     "if": [
+      "flag:bjarnulf_asked_axe"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_post.start.o2",
+     "why": "noctis.dlg.bjarnulf_post.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_chain_kept",
+      "conscience:+2",
+      "esteem:bjorn:-20",
+      "give:minecraft:iron_ingot*16",
+      "rumour:player_cruel"
+     ],
+     "go": "chain",
+     "text": "noctis.dlg.bjarnulf_post.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "hall",
+     "text": "noctis.dlg.bjarnulf_post.start.o4"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "sworn": {
+   "line": "noctis.dlg.bjarnulf_post.sworn",
+   "options": [
+    {
+     "do": [
+      "flag:bjarnulf_axe_given",
+      "quest.start:funeral",
+      "give:noctis:elder_heart*1",
+      "esteem:bjorn:+15",
+      "rumour:mead_sleep"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_post.sworn.o1"
+    },
+    {
+     "do": [
+      "flag:bjarnulf_axe_given",
+      "conscience:-1",
+      "give:noctis:elder_heart*1",
+      "give:noctis:rune_aegis*2",
+      "rumour:mead_sleep"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_post.sworn.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "bjarnulf",
+ "tags": [
+  "faction:bjorn",
+  "boss:bjarnulf",
+  "phase:post",
+  "kind:boss",
+  "needs:flag:boss_bjarnulf_slain",
+  "trigger:boss_post"
+ ]
+}

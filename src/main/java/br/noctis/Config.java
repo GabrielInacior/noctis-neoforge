@@ -52,6 +52,35 @@ final class Config {
       B.comment("Blood Level a player needs before a faction will really march on them (earlier they only hang war banners).")
           .defineInRange("raidMinLevel", 18, 1, 100);
 
+  static final ModConfigSpec.BooleanValue NEMESIS =
+      B.comment(
+              "The Nemesis system (docs/NEMESIS.md): named individuals of the nine factions who rise through a rank chart,",
+              "lead raids, remember the player and are replaced when they fall. Set false to stop the engine and the raid hook.")
+          .define("nemesis", true);
+
+  static final ModConfigSpec.DoubleValue NEMESIS_SPEED =
+      B.comment("Multiplies the experience a Nemesis earns, so ranks change slower (0.25) or faster (4.0). 1.0 is the designed pace.")
+          .defineInRange("nemesisPromotionSpeed", 1.0, 0.25, 4.0);
+
+  static final ModConfigSpec.IntValue NEMESIS_MAX =
+      B.comment(
+              "Most Nemeses (living and remembered dead) one faction keeps. The chart has 21 seats, so this is never",
+              "below 22; the oldest dead or exiled are forgotten first.")
+          .defineInRange("nemesisMaxPerFaction", 24, 22, 64);
+
+  static final ModConfigSpec.BooleanValue QUESTS =
+      B.comment(
+              "The quest engine (docs/DIALOGUE.md): offers, objectives, decisions with ripples, the conscience axis and the rewards of",
+              "quests. Set false to stop every quest hook and tick (the saved quests stay as they are).")
+          .define("quests", true);
+
+  static final ModConfigSpec.DoubleValue QUEST_XP =
+      B.comment("Scales the daily limit on the Blood XP quests can pay (20 percent of the level at 1.0). 0.25 to 4.0.")
+          .defineInRange("questXpCap", 1.0, 0.25, 4.0);
+
+  static final ModConfigSpec.BooleanValue MENU_MUSIC =
+      B.comment("Play the Noctis theme on the title screen instead of the Minecraft menu music.").define("menuMusic", true);
+
   static final ModConfigSpec SPEC = B.build();
 
   static double spacing() {
@@ -115,6 +144,46 @@ final class Config {
       return RAID_LEVEL.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 18;
+    }
+  }
+
+  static boolean nemesis() {
+    try {
+      return NEMESIS.get() && WORLD_BRAIN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double nemesisSpeed() {
+    try {
+      return NEMESIS_SPEED.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static int nemesisMax() {
+    try {
+      return NEMESIS_MAX.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 24;
+    }
+  }
+
+  static boolean quests() {
+    try {
+      return QUESTS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double questXp() {
+    try {
+      return QUEST_XP.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
     }
   }
 }

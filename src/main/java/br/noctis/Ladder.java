@@ -23,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
@@ -75,15 +76,20 @@ final class Ladder {
   static final Map<UUID, Integer> OPEN = new HashMap<>();
   static final Map<UUID, long[]> WARNED = new HashMap<>();
 
+  /** Every bounty hunter that is loaded, whoever they hunt and wherever they stand, so that the ones whose time is up can always be found and sent home. */
+  static final List<Mob> HUNTING = new ArrayList<>();
+
   static void clear() {
     NEXT_BOUNTY.clear();
     CHALLENGED.clear();
     OPEN.clear();
     WARNED.clear();
+    HUNTING.clear();
   }
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
+    bus.addListener(Ladder::onJoin);
     bus.addListener(Ladder::onHurt);
     bus.addListener(Ladder::onDeath);
     bus.addListener(Ladder::onOpen);
@@ -137,6 +143,13 @@ final class Ladder {
   }
 
   // ------------------------------------------------------------------ the deeds, from the game's events
+
+  /** A bounty hunter read back from a chunk: one whose time ran out while it was away leaves at once, the others are listed again. */
+  static void onJoin(EntityJoinLevelEvent e) {
+    if (!e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof Mob m) || m.getPersistentData().getIntOr("noctisBounty", 0) != 1) return;
+    if (l.getGameTime() > m.getPersistentData().getLongOr("noctisBountyUntil", 0)) m.discard();
+    else if (!HUNTING.contains(m)) HUNTING.add(m);
+  }
 
   static void onHurt(LivingDamageEvent.Post e) {
     if (!(e.getEntity().level() instanceof ServerLevel l) || !(e.getSource().getEntity() instanceof ServerPlayer p) || !Config.brain()) return;
@@ -301,6 +314,11 @@ final class Ladder {
   }
 
   static Meet meet(ServerPlayer p, Denizens.Denizen d, boolean night) {
+    return meet(p, d, night, line -> Noctis.say(p, line));
+  }
+
+  /** The same, with what the resident says handed to {@code out} (the dialogue screen) instead of the chat. */
+  static Meet meet(ServerPlayer p, Denizens.Denizen d, boolean night, java.util.function.Consumer<Component> out) {
     var l = (ServerLevel) p.level();
     var b = WorldBrain.get(l);
     long now = l.getGameTime();
@@ -312,12 +330,11 @@ final class Ladder {
     int rung = Peace.effectiveRung(l, p, f, b.rung(p.getUUID(), f), now);
     int formReact = NpcBrain.inForm(p) ? NpcBrain.formReaction(bloc, Noctis.get(p, "path")) : 0;
     if (formReact == 2 || m.fear >= 80 && m.worst(p.getUUID()) != null) {
-      Noctis.say(p, T.tr("%s §7• “Stay away from me!”", name));
+      out.accept(T.tr("%s §7• “Stay away from me!”", name));
       return Meet.AFRAID;
     }
     if (rung >= 3) {
-      Noctis.say(
-          p,
+      out.accept(
           switch (bloc) {
             case 0 -> T.tr("%s §7• “The house has no business with you. Leave.”", name);
             case 1 -> T.tr("%s §7• “The pack has no meat for you. Go.”", name);
@@ -326,12 +343,12 @@ final class Ladder {
       return Meet.REFUSED;
     }
     if (d.role() == 4 && rung >= 1 && !p.isShiftKeyDown()) {
-      Noctis.say(p, T.tr("%s §7• “No contracts for those in disfavour.”", name));
+      out.accept(T.tr("%s §7• “No contracts for those in disfavour.”", name));
       return Meet.REFUSED;
     }
     boolean nocturnal = bloc == 0 && (d.role() == 4 || d.rank() >= 3);
     if (nocturnal && m.slot == NpcBrain.Slot.REST && m.alert == 0 && !night) {
-      Noctis.say(p, T.tr("%s §7• “Return at dusk. The house sleeps.”", name));
+      out.accept(T.tr("%s §7• “Return at dusk. The house sleeps.”", name));
       return Meet.RESTING;
     }
     var worst = m.worst(p.getUUID());
@@ -340,18 +357,17 @@ final class Ladder {
     if (now >= m.greetAt) {
       m.greetAt = now + 1200;
       if (worst != null)
-        Noctis.say(
-            p,
+        out.accept(
             switch (worst.kind()) {
               case HARMED -> T.tr("%s §7• “You. I remember what you did.”", name);
               case CRIME -> T.tr("%s §7• “I saw what you did. I have not forgotten.”", name);
               case FORM -> T.tr("%s §7• “I saw what you become. Keep your distance.”", name);
               default -> T.tr("%s §7• “I saw you at that throat. Do not come near me.”", name);
             });
-      else if (traded) Noctis.say(p, T.tr("%s §7• “Good to see you again. Your coin is always welcome.”", name));
+      else if (traded) out.accept(T.tr("%s §7• “Good to see you again. Your coin is always welcome.”", name));
       else if (rung == 0 && b.esteem(p.getUUID(), f) >= 25) {
         var line = rumourFor(l, f, p, now);
-        Noctis.say(p, line == null ? T.tr("%s §7• “Nothing stirs worth the telling.”", name) : T.tr("%s §7• “%s”", name, line));
+        out.accept(line == null ? T.tr("%s §7• “Nothing stirs worth the telling.”", name) : T.tr("%s §7• “%s”", name, line));
       }
     }
     return Meet.OK;
@@ -605,6 +621,7 @@ final class Ladder {
    * {@link #BOUNTY_LIFE} ticks, and the ones already there are told whom to chase.
    */
   static void bounties(ServerLevel l, ServerPlayer p, long now) {
+    sendHome(now);
     var b = WorldBrain.get(l);
     if (p.isCreative() || p.isSpectator() || l.getDifficulty() == Difficulty.PEACEFUL) return;
     for (int f = 0; f < WorldBrain.F; f++) {
@@ -625,6 +642,21 @@ final class Ladder {
       if (pos == null) continue;
       next[f] = now + BOUNTY_COOLDOWN[Math.min(7, rung)];
       sendHunters(l, p, f, pos, rung, now);
+    }
+  }
+
+  /**
+   * Bounty hunters never despawn by themselves, so every one that is loaded is on a list and is removed when its time is up,
+   * whether or not the player it hunts is still on the Bounty rung, in the same level or within reach. Dead and unloaded ones drop off the list.
+   */
+  static void sendHome(long now) {
+    for (int i = HUNTING.size() - 1; i >= 0; i--) {
+      var m = HUNTING.get(i);
+      if (m.isRemoved()) HUNTING.remove(i);
+      else if (now > m.getPersistentData().getLongOr("noctisBountyUntil", 0)) {
+        m.discard();
+        HUNTING.remove(i);
+      }
     }
   }
 
@@ -669,6 +701,7 @@ final class Ladder {
       tag.putLong("noctisBountyUntil", now + BOUNTY_LIFE);
       m.setPersistenceRequired();
       m.setTarget(p);
+      HUNTING.add(m);
       n++;
     }
     if (n > 0) {

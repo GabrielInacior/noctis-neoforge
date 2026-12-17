@@ -1,0 +1,543 @@
+package br.noctis;
+
+import br.noctis.NemesisData.State;
+import br.noctis.NemesisNet.Ask;
+import br.noctis.NemesisNet.Card;
+import br.noctis.NemesisNet.Pages;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * The Clans screen (docs/NEMESIS.md section 7): the nine factions on a rail at the left, and for the one chosen its Order as a
+ * pyramid of seats, the file on one Nemesis, its land, its feuds and its chronicle. Everything shown comes from the server already
+ * cut to what this player knows ({@link NemesisNet}); the screen only lays it out.
+ */
+final class ClansScreen extends Screen {
+  private static final int GOLD = 0xffe3ad66, TEXT = 0xffe8dbe2, MUTED = 0xff9d8894, FAINT = 0xff6e5a66, RED = 0xffc0283c, LINE = 0xff4a3442;
+  static final String[] TABS = {T.n("Order"), T.n("File"), T.n("Land"), T.n("Feuds"), T.n("Chronicle")};
+
+  private Pages pages;
+  int tab;
+  String selected = "";
+  private int scroll, scrollMax, age;
+  private int pact;
+  // layout
+  private int x0, y0, w, h, rail, cx, cy, cw, ch;
+  private boolean wide;
+
+  private record Hit(int x, int y, int w, int h, Runnable run) {}
+
+  private final List<Hit> hits = new ArrayList<>();
+  private final Map<String, LivingEntity> bodies = new HashMap<>();
+  private List<Component> tip;
+
+  ClansScreen(Pages pages) {
+    super(Component.literal(""));
+    this.pages = pages;
+  }
+
+  void update(Pages p) {
+    boolean other = p.faction() != pages.faction();
+    pages = p;
+    if (other) {
+      scroll = 0;
+      selected = "";
+      bodies.clear();
+      if (tab == 1) tab = 0;
+    }
+  }
+
+  /** For the capture scene: show a tab, and optionally the file of the first Nemesis that has a name. */
+  void show(int tab, boolean pick) {
+    this.tab = tab;
+    scroll = 0;
+    if (pick) {
+      Card best = null;
+      for (var c : pages.cards()) if (c.knowledge() >= 1 && (best == null || c.knowledge() + c.memories().size() > best.knowledge() + best.memories().size())) best = c;
+      if (best != null) selected = best.id();
+    }
+  }
+
+  @Override
+  public boolean isPauseScreen() {
+    return false;
+  }
+
+  @Override
+  public boolean isInGameUi() {
+    return true;
+  }
+
+  @Override
+  protected void init() {
+    pact = NoctisClient.current == null ? 1 : Math.max(1, NoctisClient.current.path());
+    w = Math.min(width - 8, 620);
+    h = Math.min(height - 8, 340);
+    x0 = (width - w) / 2;
+    y0 = (height - h) / 2;
+    wide = w >= 430;
+    rail = wide ? Math.min(132, w / 4) : 26;
+    cx = x0 + rail + 14;
+    cy = y0 + 45;
+    cw = x0 + w - 10 - cx;
+    ch = y0 + h - 10 - cy;
+  }
+
+  @Override
+  public void tick() {
+    if (++age % 60 == 0) ask(Ask.REFRESH, pages.faction(), "");
+  }
+
+  private static void ask(int action, int faction, String id) {
+    ClientPacketDistributor.sendToServer(new Ask(action, faction, id));
+  }
+
+  static int color(int faction) {
+    var code = Denizens.FACTIONS[faction].color();
+    var f = code.length() > 1 ? ChatFormatting.getByCode(code.charAt(1)) : null;
+    Integer c = f == null ? null : f.getColor();
+    int rgb = c == null ? 0xc0283c : c;
+    // the darkest chat colours vanish on the panel
+    int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+    if (r + g + b < 260) {
+      r = r + (255 - r) / 3;
+      g = g + (255 - g) / 3;
+      b = b + (255 - b) / 3;
+    }
+    return 0xff000000 | r << 16 | g << 8 | b;
+  }
+
+  @Override
+  public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
+    g.fill(0, 0, width, height, 0xb0060309);
+  }
+
+  @Override
+  public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    hits.clear();
+    tip = null;
+    UiKit.panel(g, pact, 0, x0, y0, w, h);
+    factions(g, mx, my);
+    int f = pages.faction();
+    var faction = Denizens.FACTIONS[f];
+    String title = faction.title().getString();
+    g.text(font, UiKit.fit(font, title, cw), cx, y0 + 10, color(f), false);
+    String standing = TC.s("Esteem %s  ·  Grudge %s", pages.esteem(), pages.grudge());
+    int tw = font.width(title);
+    if (tw + font.width(standing) + 16 < cw) g.text(font, standing, cx + cw - font.width(standing), y0 + 10, pages.grudge() >= 40 ? RED : MUTED, false);
+    tabs(g, mx, my);
+    g.enableScissor(cx, cy, cx + cw, cy + ch);
+    switch (tab) {
+      case 0 -> order(g, mx, my);
+      case 1 -> file(g, mx, my);
+      case 2 -> land(g);
+      case 3 -> feuds(g);
+      default -> chronicle(g);
+    }
+    g.disableScissor();
+    if (tab != 0) UiKit.scrollbar(g, cx + cw + 3, cy, ch, scroll, scrollMax, ch);
+    if (tip != null) tooltip(g, mx, my);
+  }
+
+  private void factions(GuiGraphicsExtractor g, int mx, int my) {
+    int n = Denizens.FACTIONS.length;
+    int step = Math.min(26, (h - 20) / n);
+    int y = y0 + 10;
+    g.fill(x0 + rail + 7, y0 + 10, x0 + rail + 8, y0 + h - 10, LINE);
+    for (int f = 0; f < n; f++) {
+      int x = x0 + 8, size = Math.min(step - 3, 20);
+      boolean on = f == pages.faction(), over = inside(mx, my, x, y, rail - 4, step - 1);
+      if (on || over) g.fill(x - 2, y - 2, x + rail - 4, y + size + 2, on ? 0x40e3ad66 : 0x20e3ad66);
+      int c = color(f);
+      g.fill(x, y, x + size, y + size, c);
+      g.fill(x + 1, y + 1, x + size - 1, y + size - 1, 0xff160f1b);
+      String name = Denizens.FACTIONS[f].title().getString();
+      String initial = initial(name);
+      g.centeredText(font, Component.literal(initial), x + size / 2, y + (size - 8) / 2, c);
+      if (wide) {
+        g.text(font, UiKit.fit(font, name, rail - size - 12), x + size + 5, y + (size - 8) / 2, on ? 0xffffe5b4 : over ? TEXT : MUTED, false);
+      } else if (over) tip = List.of(Component.literal(name));
+      int id = f;
+      hits.add(new Hit(x - 2, y - 2, rail - 2, step, () -> {
+        DialogueClient.sound("journal.page", .5f, 1);
+        ask(Ask.REFRESH, id, "");
+      }));
+      y += step;
+    }
+  }
+
+  /** The first letter of the word that tells a faction apart: "House Vesper" is V. */
+  private static String initial(String name) {
+    var words = name.strip().split("\\s+");
+    String best = words[0];
+    for (var word : words) if (word.length() > 3 && !word.equalsIgnoreCase("house") && !word.equalsIgnoreCase("casa") && !word.equalsIgnoreCase("order") && !word.equalsIgnoreCase("ordem") && !word.equalsIgnoreCase("pack") && !word.equalsIgnoreCase("alcateia")) {
+      best = word;
+      break;
+    }
+    return best.isEmpty() ? "?" : best.substring(0, 1).toUpperCase();
+  }
+
+  private void tabs(GuiGraphicsExtractor g, int mx, int my) {
+    int x = cx, y = y0 + 23;
+    int total = 0;
+    for (var t : TABS) total += font.width(TC.s(t)) + 12;
+    int pad = total + (TABS.length - 1) * 3 > cw ? 4 : 12;
+    for (int i = 0; i < TABS.length; i++) {
+      String label = TC.s(TABS[i]);
+      int bw = font.width(label) + pad;
+      if (pad == 4) bw = Math.min(bw, (cw - (TABS.length - 1) * 2) / TABS.length);
+      boolean over = inside(mx, my, x, y, bw, 16);
+      UiKit.panel(g, pact, i == tab ? 1 : over ? 0 : 2, x, y, bw, 16);
+      g.centeredText(font, Component.literal(UiKit.fit(font, label, bw - 3)), x + bw / 2, y + 4, i == tab || over ? 0xffffe5b4 : MUTED);
+      int id = i;
+      hits.add(new Hit(x, y, bw, 16, () -> {
+        DialogueClient.sound("journal.page", .4f, 1.1f);
+        tab = id;
+        scroll = 0;
+      }));
+      x += bw + (pad == 4 ? 2 : 3);
+    }
+  }
+
+  // ------------------------------------------------------------------ the pyramid
+
+  private void order(GuiGraphicsExtractor g, int mx, int my) {
+    int f = pages.faction(), c = color(f);
+    int bloc = WorldBrain.bloc(f);
+    int rows = Nemesis.MAX_RANK;
+    int rowH = ch / rows;
+    int labelW = 0;
+    for (int r = 1; r <= rows; r++) labelW = Math.max(labelW, font.width(Nemesis.rankName(bloc, r).getString()) + 6);
+    if (labelW > cw / 4 || cw < 330) labelW = 0;
+    int avail = cw - labelW;
+    int size = Math.max(14, Math.min(rowH - 3, avail / 8 - 3));
+    var placed = new HashMap<String, int[]>();
+    boolean known = false, fledglings = false;
+    for (var card : pages.cards()) {
+      known |= card.knowledge() > 0 && card.rank() < Nemesis.MAX_RANK;
+      fledglings |= card.rank() == 1 && State.of(card.state()).seated();
+    }
+    for (int r = rows; r >= 1; r--) {
+      int y = cy + (rows - r) * rowH + (rowH - size) / 2;
+      var here = new ArrayList<Card>();
+      for (var card : pages.cards()) if (card.rank() == r && State.of(card.state()).seated()) here.add(card);
+      int seats = r == 1 ? Math.min(8, Math.max(here.size(), 1)) : Nemesis.SEATS[r];
+      int shown = Math.min(8, Math.max(seats, here.size()));
+      int rowW = shown * (size + 3) - 3;
+      int x = cx + labelW + (avail - rowW) / 2;
+      // on an empty page the bottom row belongs to the line that explains it
+      if (labelW > 0 && (r > 1 || known || fledglings)) g.text(font, Nemesis.rankName(bloc, r), cx, y + (size - 8) / 2, MUTED, false);
+      for (int i = 0; i < shown; i++) {
+        int sx = x + i * (size + 3);
+        if (i < here.size()) {
+          var card = here.get(i);
+          seat(g, card, sx, y, size, c, mx, my);
+          placed.put(card.id(), new int[] {sx, y});
+        } else if (r > 1) {
+          outline(g, sx, y, size, size, LINE);
+          if (inside(mx, my, sx, y, size, size)) tip = List.of(Component.literal(TC.s("Empty seat")), Nemesis.rankName(bloc, r).copy().withColor(MUTED & 0xffffff));
+        }
+      }
+    }
+    if (!known && !fledglings) {
+      var lines = font.split(Component.literal(TC.s("You know none of them yet. A name is learned face to face, or by dying to one.")), Math.max(20, cw - 8));
+      int ty = cy + (rows - 1) * rowH + Math.max(0, (rowH - lines.size() * 10) / 2);
+      for (var line : lines) {
+        g.text(font, line, cx + (cw - font.width(line)) / 2, ty, MUTED, false);
+        ty += 10;
+      }
+    }
+    // feuds inside a rank
+    for (var card : pages.cards()) {
+      var a = placed.get(card.id());
+      var b = card.rival().isEmpty() ? null : placed.get(card.rival());
+      if (a == null || b == null || a[1] != b[1] || a[0] > b[0]) continue;
+      int y = a[1] + size + 1;
+      g.fill(a[0] + size / 2, y, b[0] + size / 2 + 1, y + 1, RED);
+      g.fill(a[0] + size / 2, y - 2, a[0] + size / 2 + 1, y, RED);
+      g.fill(b[0] + size / 2, y - 2, b[0] + size / 2 + 1, y, RED);
+    }
+  }
+
+  private void seat(GuiGraphicsExtractor g, Card card, int x, int y, int size, int c, int mx, int my) {
+    boolean over = inside(mx, my, x, y, size, size);
+    var state = State.of(card.state());
+    g.fill(x, y, x + size, y + size, over ? GOLD : card.id().equals(selected) ? GOLD : c);
+    g.fill(x + 1, y + 1, x + size - 1, y + size - 1, card.knowledge() > 0 ? 0xff1d1423 : 0xff0d090f);
+    if (card.knowledge() > 0) {
+      var e = body(card);
+      if (e != null) InventoryScreen.renderEntityInInventoryFollowsAngle(g, x + 1, y + 1, x + size - 1, y + size - 1, Math.max(6, (int) (size * .72f)), .55f, -.25f, -.05f, e);
+    } else g.centeredText(font, Component.literal("?"), x + size / 2, y + (size - 8) / 2, FAINT);
+    int m = Math.max(3, size / 7);
+    switch (state) {
+      case WOUNDED -> g.fill(x + size - m - 1, y + 1, x + size - 1, y + m + 1, RED);
+      case HIDING -> g.fill(x + size - m - 1, y + 1, x + size - 1, y + m + 1, FAINT);
+      case CAPTIVE -> {
+        for (int bx = x + size / 4; bx < x + size - 1; bx += Math.max(3, size / 4)) g.fill(bx, y + 1, bx + 1, y + size - 1, 0xb0b8a8b0);
+      }
+      default -> {}
+    }
+    if (card.mine()) g.fill(x + 1, y + 1, x + m + 1, y + m + 1, GOLD);
+    if (over) {
+      var lines = new ArrayList<Component>();
+      lines.add(card.name().copy().withColor(c & 0xffffff));
+      lines.add(card.rankName());
+      if (!card.epithet().getString().isBlank()) lines.add(card.epithet().copy().withColor(MUTED & 0xffffff));
+      if (state != State.ALIVE) lines.add(Component.literal(TC.s(state.label)).withColor(RED & 0xffffff));
+      if (card.mine()) lines.add(Component.literal(TC.s("Yours")).withColor(GOLD & 0xffffff));
+      tip = lines;
+    }
+    hits.add(new Hit(x, y, size, size, () -> {
+      DialogueClient.sound("journal.page", .5f, 1);
+      selected = card.id();
+      tab = 1;
+      scroll = 0;
+    }));
+  }
+
+  private LivingEntity body(Card card) {
+    return bodies.computeIfAbsent(card.id() + ":" + card.rank() + ":" + card.scars(), k -> {
+      var level = Minecraft.getInstance().level;
+      int f = pages.faction(), bloc = WorldBrain.bloc(f);
+      EntityType<?> type;
+      if (bloc == 2) type = (card.mask() & (1 << 5)) != 0 ? EntityType.PILLAGER : EntityType.VINDICATOR;
+      else {
+        int i = Fiends.indexOf(NemesisBody.kind(bloc, card.rank()));
+        if (i < 0) return null;
+        type = Fiends.HOLDERS.get(i).get();
+      }
+      if (!(type.create(level, EntitySpawnReason.LOAD) instanceof LivingEntity e)) return null;
+      String ins = NemesisBody.INSERT + f + ":" + card.rank() + ":" + card.scars() + ":" + card.seed() + ":" + card.mask();
+      e.setCustomName(Component.literal(" ").withStyle(s -> s.withInsertion(ins)));
+      return e;
+    });
+  }
+
+  // ------------------------------------------------------------------ the file on one of them
+
+  private Card chosen() {
+    for (var card : pages.cards()) if (card.id().equals(selected)) return card;
+    return null;
+  }
+
+  private void file(GuiGraphicsExtractor g, int mx, int my) {
+    var card = chosen();
+    if (card == null) {
+      paragraph(g, TC.s("Choose a face in the Order to read what you know of them."), cx, cy + 8, cw, MUTED);
+      scrollMax = 0;
+      return;
+    }
+    int c = color(pages.faction());
+    int pw = wide ? Math.min(150, cw / 3) : Math.min(92, cw / 3);
+    int ph = Math.min(ch - 4, pw * 3 / 2);
+    UiKit.panel(g, pact, 2, cx, cy + 2, pw, ph);
+    if (card.knowledge() > 0) {
+      var e = body(card);
+      if (e != null) InventoryScreen.renderEntityInInventoryFollowsAngle(g, cx + 4, cy + 6, cx + pw - 4, cy + ph - 2, (int) ((ph - 18) / Math.max(2f, e.getBbHeight() + .2f)), .0625f, -.25f, -.05f, e);
+    } else g.centeredText(font, Component.literal("?"), cx + pw / 2, cy + ph / 2 - 4, FAINT);
+
+    int tx = cx + pw + 10, tw = cx + cw - tx - 6;
+    int y = cy + 4 - scroll, top = y;
+    y = paragraph(g, card.name().getString(), tx, y, tw, c);
+    y = paragraph(g, card.rankName().getString(), tx, y, tw, TEXT);
+    for (int i = 0; i < Nemesis.MAX_RANK; i++) g.fill(tx + i * 7, y + 1, tx + i * 7 + 4, y + 5, i < card.rank() ? c : 0x40ffffff);
+    y += 11;
+    if (!card.epithet().getString().isBlank()) y = paragraph(g, card.epithet().getString(), tx, y, tw, MUTED);
+    var state = State.of(card.state());
+    String line = TC.s(state.label);
+    if (card.kills() > 0) line += "  ·  " + TC.s("Lives taken: %s", card.kills());
+    if (card.scars() > 0) line += "  ·  " + TC.s("Scars: %s", card.scars());
+    y = paragraph(g, line, tx, y, tw, state == State.ALIVE ? MUTED : RED);
+    if (card.mine()) y = paragraph(g, TC.s("They answer to you."), tx, y, tw, GOLD);
+    if (card.captive()) y = paragraph(g, TC.s("They are your prisoner."), tx, y, tw, GOLD);
+    if (!card.rival().isEmpty())
+      for (var o : pages.cards()) if (o.id().equals(card.rival())) y = paragraph(g, TC.s("At feud with %s", o.name().getString()), tx, y, tw, RED);
+
+    int bx = tx, by = y + 3;
+    boolean any = false;
+    if (card.here() && !card.where().getString().isBlank()) {
+      boolean on = card.id().equals(NemesisClient.trackId);
+      bx = button(g, mx, my, on ? TC.s("Stop tracking") : TC.s("Track"), bx, by, () -> {
+        if (card.id().equals(NemesisClient.trackId)) NemesisClient.trackId = null;
+        else NemesisClient.track(card.id(), card.name().getString(), card.x(), card.z());
+      });
+      any = true;
+    }
+    if (card.captive()) {
+      bx = button(g, mx, my, TC.s("Visit the cell"), bx, by, () -> {
+        onClose();
+        ask(Ask.VISIT, pages.faction(), card.id());
+      });
+      any = true;
+    }
+    if (card.mine() && card.ready()) {
+      bx = button(g, mx, my, TC.s("Call them"), bx, by, () -> {
+        onClose();
+        ask(Ask.SUMMON, pages.faction(), card.id());
+      });
+      any = true;
+    }
+    if (any) y = by + 21;
+
+    if (!card.where().getString().isBlank()) y = paragraph(g, card.where().getString(), tx, y + 2, tw, MUTED);
+    y = head(g, TC.s("Traits"), tx, y + 5, tw);
+    for (var t : card.traits()) {
+      y = paragraph(g, t.name().getString(), tx, y + 2, tw, TEXT);
+      y = paragraph(g, t.perk().getString(), tx + 6, y, tw - 6, MUTED);
+      if (t.flaw().getString().isBlank()) y = paragraph(g, TC.s("Weakness unknown. Catch it out in a fight, or take them alive."), tx + 6, y, tw - 6, FAINT);
+      else y = paragraph(g, TC.s("Weakness: %s", t.flaw().getString()), tx + 6, y, tw - 6, GOLD);
+    }
+    for (int i = 0; i < card.hidden(); i++) y = paragraph(g, TC.s("?  A trait you have not seen yet"), tx, y + 2, tw, FAINT);
+    y = head(g, TC.s("Between you"), tx, y + 5, tw);
+    if (card.memories().isEmpty()) y = paragraph(g, TC.s("Nothing has happened between you yet."), tx, y + 2, tw, FAINT);
+    for (var m : card.memories()) y = paragraph(g, m.getString(), tx, y + 2, tw, TEXT);
+    scrollMax = Math.max(0, y - top - ch + 12);
+    scroll = Math.min(scroll, scrollMax);
+  }
+
+  private int button(GuiGraphicsExtractor g, int mx, int my, String label, int x, int y, Runnable run) {
+    int bw = font.width(label) + 16;
+    boolean over = inside(mx, my, x, y, bw, 18) && my >= cy && my < cy + ch;
+    UiKit.panel(g, pact, over ? 1 : 0, x, y, bw, 18);
+    g.centeredText(font, Component.literal(label), x + bw / 2, y + 5, over ? 0xffffe5b4 : TEXT);
+    if (y >= cy - 9 && y < cy + ch - 9) hits.add(new Hit(x, y, bw, 18, run));
+    return x + bw + 4;
+  }
+
+  private int head(GuiGraphicsExtractor g, String text, int x, int y, int tw) {
+    g.text(font, UiKit.fit(font, text, tw), x, y, GOLD, false);
+    g.fill(x, y + 10, x + tw, y + 11, LINE);
+    return y + 13;
+  }
+
+  // ------------------------------------------------------------------ land, feuds, chronicle
+
+  private void land(GuiGraphicsExtractor g) {
+    int y = cy + 6 - scroll, top = y;
+    if (pages.places().isEmpty()) y = paragraph(g, TC.s("No settlement of theirs has been found yet."), cx, y, cw, FAINT);
+    for (var p : pages.places()) {
+      y = paragraph(g, p.name().getString(), cx, y, cw - 6, TEXT);
+      y = paragraph(g, TC.s("%s  ·  near %s, %s", p.state().getString(), p.x(), p.z()), cx + 6, y, cw - 12, MUTED) + 6;
+    }
+    scrollMax = Math.max(0, y - top - ch + 12);
+  }
+
+  private void feuds(GuiGraphicsExtractor g) {
+    int y = cy + 6 - scroll, top = y;
+    for (var t : pages.ties()) {
+      String name = Denizens.FACTIONS[t.faction()].title().getString();
+      String state = t.state().getString();
+      int sw = font.width(state);
+      g.text(font, UiKit.fit(font, name, cw - sw - 16), cx, y, color(t.faction()), false);
+      g.text(font, state, cx + cw - 6 - sw, y, t.value() < 0 ? RED : MUTED, false);
+      int bw = cw - 6, mid = cx + bw / 2;
+      g.fill(cx, y + 11, cx + bw, y + 14, 0xff1d1423);
+      int v = Math.clamp(t.value(), -100, 100) * (bw / 2) / 100;
+      if (v < 0) g.fill(mid + v, y + 11, mid, y + 14, RED);
+      else if (v > 0) g.fill(mid, y + 11, mid + v, y + 14, 0xff6fa36a);
+      g.fill(mid, y + 10, mid + 1, y + 15, MUTED);
+      y += 22;
+    }
+    scrollMax = Math.max(0, y - top - ch + 12);
+  }
+
+  private void chronicle(GuiGraphicsExtractor g) {
+    int y = cy + 6 - scroll, top = y;
+    if (pages.chronicle().isEmpty()) y = paragraph(g, TC.s("Nothing has been written about them yet."), cx, y, cw, FAINT);
+    for (var line : pages.chronicle()) y = paragraph(g, line.getString(), cx, y, cw - 6, TEXT) + 5;
+    scrollMax = Math.max(0, y - top - ch + 12);
+  }
+
+  // ------------------------------------------------------------------ helpers
+
+  private int paragraph(GuiGraphicsExtractor g, String text, int x, int y, int tw, int color) {
+    for (FormattedCharSequence row : font.split(Component.literal(text), Math.max(20, tw))) {
+      if (y > cy - 10 && y < cy + ch) g.text(font, row, x, y, color, false);
+      y += 10;
+    }
+    return y;
+  }
+
+  private void outline(GuiGraphicsExtractor g, int x, int y, int bw, int bh, int color) {
+    for (int i = 0; i < bw; i += 4) {
+      g.fill(x + i, y, x + Math.min(i + 2, bw), y + 1, color);
+      g.fill(x + i, y + bh - 1, x + Math.min(i + 2, bw), y + bh, color);
+    }
+    for (int i = 0; i < bh; i += 4) {
+      g.fill(x, y + i, x + 1, y + Math.min(i + 2, bh), color);
+      g.fill(x + bw - 1, y + i, x + bw, y + Math.min(i + 2, bh), color);
+    }
+  }
+
+  private void tooltip(GuiGraphicsExtractor g, int mx, int my) {
+    int tw = 0;
+    for (var line : tip) tw = Math.max(tw, font.width(line));
+    int bw = tw + 10, bh = tip.size() * 10 + 6;
+    int x = Math.min(mx + 10, width - bw - 2), y = Math.min(my + 10, height - bh - 2);
+    g.fill(x, y, x + bw, y + bh, 0xf0120b17);
+    outline(g, x, y, bw, bh, GOLD);
+    int ty = y + 4;
+    for (var line : tip) {
+      g.text(font, line, x + 5, ty, TEXT, false);
+      ty += 10;
+    }
+  }
+
+  private static boolean inside(double mx, double my, int x, int y, int bw, int bh) {
+    return mx >= x && mx < x + bw && my >= y && my < y + bh;
+  }
+
+  @Override
+  public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+    for (int i = hits.size() - 1; i >= 0; i--) {
+      var hit = hits.get(i);
+      if (inside(event.x(), event.y(), hit.x, hit.y, hit.w, hit.h)) {
+        hit.run.run();
+        return true;
+      }
+    }
+    return super.mouseClicked(event, twice);
+  }
+
+  @Override
+  public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+    scroll = Math.clamp(scroll - (int) (sy * 16), 0, Math.max(0, scrollMax));
+    return true;
+  }
+
+  @Override
+  public boolean keyPressed(KeyEvent e) {
+    if (NemesisClient.CLANS.matches(e)) {
+      onClose();
+      return true;
+    }
+    int k = e.key();
+    if (k == GLFW.GLFW_KEY_LEFT || k == GLFW.GLFW_KEY_RIGHT) {
+      tab = Math.floorMod(tab + (k == GLFW.GLFW_KEY_RIGHT ? 1 : -1), TABS.length);
+      scroll = 0;
+      return true;
+    }
+    if (k == GLFW.GLFW_KEY_UP || k == GLFW.GLFW_KEY_DOWN) {
+      int n = Denizens.FACTIONS.length;
+      ask(Ask.REFRESH, Math.floorMod(pages.faction() + (k == GLFW.GLFW_KEY_DOWN ? 1 : -1), n), "");
+      return true;
+    }
+    return super.keyPressed(e);
+  }
+}

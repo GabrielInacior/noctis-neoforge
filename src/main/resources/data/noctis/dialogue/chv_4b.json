@@ -1,0 +1,106 @@
+{
+ "id": "chv_4b",
+ "nodes": {
+  "ask_burn": {
+   "line": "noctis.dlg.chv_4b.ask_burn",
+   "options": [
+    {
+     "do": [
+      "flag:chv_letter_burned",
+      "conscience:+1"
+     ],
+     "go": "burned",
+     "text": "noctis.dlg.chv_4b.ask_burn.o1",
+     "weight": "major"
+    },
+    {
+     "go": "read",
+     "text": "noctis.dlg.chv_4b.ask_burn.o2"
+    }
+   ]
+  },
+  "burned": {
+   "end": true,
+   "line": "noctis.dlg.chv_4b.burned",
+   "speaker": "narrator"
+  },
+  "caught": {
+   "line": "noctis.dlg.chv_4b.caught",
+   "options": [
+    {
+     "do": [
+      "esteem:+1"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.chv_4b.caught.o1"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.chv_4b.no"
+  },
+  "read": {
+   "line": "noctis.dlg.chv_4b.read",
+   "options": [
+    {
+     "do": [
+      "flag:chv_letter_answered",
+      "conscience:-1"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.chv_4b.read.o1"
+    },
+    {
+     "do": [
+      "flag:chv_letter_answered",
+      "conscience:+1"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.chv_4b.read.o2"
+    },
+    {
+     "go": "ask_burn",
+     "text": "noctis.dlg.chv_4b.read.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chv_4b.start",
+   "options": [
+    {
+     "go": "read",
+     "text": "noctis.dlg.chv_4b.start.o1"
+    },
+    {
+     "go": "ask_burn",
+     "text": "noctis.dlg.chv_4b.start.o2"
+    },
+    {
+     "go": "caught",
+     "if": [
+      "flag:chv_fed_sire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_4b.start.o3",
+     "why": "noctis.dlg.chv_4b.start.o3.why"
+    }
+   ]
+  },
+  "yes": {
+   "end": true,
+   "line": "noctis.dlg.chv_4b.yes"
+  }
+ },
+ "speaker": "lucan",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:lucan",
+  "arc:4b",
+  "needs:pact:vampire",
+  "needs:flag:seen_chv_4",
+  "needs:flag:chv_edmund_letter"
+ ]
+}

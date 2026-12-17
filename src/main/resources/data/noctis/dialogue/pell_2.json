@@ -1,0 +1,125 @@
+{
+ "id": "pell_2",
+ "nodes": {
+  "after": {
+   "line": "noctis.dlg.pell_2.after",
+   "options": [
+    {
+     "do": [
+      "flag:pell_hidden",
+      "quest.start:escort",
+      "esteem:cinder:-4",
+      "conscience:-2"
+     ],
+     "go": "hide",
+     "text": "noctis.dlg.pell_2.after.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:pell_returned",
+      "esteem:cinder:+5",
+      "conscience:+2"
+     ],
+     "go": "stay",
+     "text": "noctis.dlg.pell_2.after.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "did": {
+   "line": "noctis.dlg.pell_2.did",
+   "options": [
+    {
+     "go": "after",
+     "text": "noctis.dlg.pell_2.did.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "hide": {
+   "end": true,
+   "line": "noctis.dlg.pell_2.hide"
+  },
+  "named": {
+   "line": "noctis.dlg.pell_2.named",
+   "options": [
+    {
+     "do": [
+      "rumour:cinder_pyres",
+      "grudge:+3"
+     ],
+     "go": "after",
+     "text": "noctis.dlg.pell_2.named.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.pell_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:pell_pyres_known",
+      "conscience:-1"
+     ],
+     "go": "after",
+     "text": "noctis.dlg.pell_2.start.o1"
+    },
+    {
+     "do": [
+      "flag:pell_pyres_known",
+      "conscience:+2"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.pell_2.start.o2"
+    },
+    {
+     "go": "victim",
+     "if": [
+      "art:grave_step"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pell_2.start.o3",
+     "why": "noctis.dlg.pell_2.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "stay": {
+   "end": true,
+   "line": "noctis.dlg.pell_2.stay"
+  },
+  "victim": {
+   "line": "noctis.dlg.pell_2.victim",
+   "options": [
+    {
+     "do": [
+      "flag:pell_pyres_known",
+      "conscience:-3",
+      "esteem:cinder:-8"
+     ],
+     "go": "after",
+     "text": "noctis.dlg.pell_2.victim.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:pell_pyres_known"
+     ],
+     "go": "did",
+     "text": "noctis.dlg.pell_2.victim.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "pell",
+ "tags": [
+  "char:pell",
+  "faction:cinder",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_pell_1"
+ ]
+}

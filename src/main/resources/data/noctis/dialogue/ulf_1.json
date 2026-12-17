@@ -1,0 +1,94 @@
+{
+ "id": "ulf_1",
+ "nodes": {
+  "goods": {
+   "line": "noctis.dlg.ulf_1.goods",
+   "options": [
+    {
+     "do": [
+      "trade"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ulf_1.goods.o1"
+    },
+    {
+     "go": "still",
+     "text": "noctis.dlg.ulf_1.goods.o2"
+    }
+   ]
+  },
+  "privy": {
+   "end": true,
+   "line": "noctis.dlg.ulf_1.privy"
+  },
+  "start": {
+   "line": "noctis.dlg.ulf_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:ulf_met"
+     ],
+     "go": "goods",
+     "text": "noctis.dlg.ulf_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:ulf_met"
+     ],
+     "go": "sticks",
+     "text": "noctis.dlg.ulf_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:ulf_met"
+     ],
+     "go": "still",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ulf_1.start.o3",
+     "why": "noctis.dlg.ulf_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:ulf_met",
+      "esteem:+2"
+     ],
+     "go": "privy",
+     "text": "noctis.dlg.ulf_1.start.o4"
+    }
+   ]
+  },
+  "sticks": {
+   "line": "noctis.dlg.ulf_1.sticks",
+   "options": [
+    {
+     "do": [
+      "esteem:+3",
+      "conscience:-1"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ulf_1.sticks.o1"
+    },
+    {
+     "go": "still",
+     "text": "noctis.dlg.ulf_1.sticks.o2"
+    }
+   ]
+  },
+  "still": {
+   "end": true,
+   "line": "noctis.dlg.ulf_1.still",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "ulf",
+ "tags": [
+  "char:ulf",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:1",
+  "trigger:talk"
+ ]
+}

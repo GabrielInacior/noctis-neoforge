@@ -90,9 +90,22 @@ final class Wonders {
     }
   }
 
+  /**
+   * Where a landmark of {@code len} blocks along one axis starts, given that coordinate of its origin: centred on the origin and never
+   * flush with the low edge of the chunk. A feature may write one chunk beyond its own, and a ribcage grown one way from an origin
+   * near the far edge reached two ("Detected setBlock in a far chunk").
+   */
+  static int start(int coord, int len) {
+    return (coord & ~15) + Math.max(1, coord & 15) - len / 2;
+  }
+
+  static BlockPos anchor(WorldGenLevel l, BlockPos origin, boolean xAxis, int len) {
+    int y = ground(l, origin).getY();
+    return xAxis ? new BlockPos(start(origin.getX(), len), y, origin.getZ()) : new BlockPos(origin.getX(), y, start(origin.getZ(), len));
+  }
+
   /** The skeleton of something enormous, half sunk in the ground. */
   static boolean ribcage(WorldGenLevel l, BlockPos origin, RandomSource r) {
-    var base = ground(l, origin);
     String bio = biome(l, origin);
     boolean gore = bio.contains("charnel") || bio.contains("thorn") || bio.contains("sanguine");
     boolean xAxis = r.nextBoolean();
@@ -100,6 +113,7 @@ final class Wonders {
     var spineBone = axis("vertebra_block", along);
     var rib = axis("bone_mass", Direction.Axis.Y);
     int len = 14 + r.nextInt(10), height = 9 + r.nextInt(5);
+    var base = anchor(l, origin, xAxis, len);
     for (int i = 0; i < len; i++) {
       var spine = base.offset(xAxis ? i : 0, height - (int) (Math.abs(i - len / 2.0) / 3), xAxis ? 0 : i).below(2);
       force(l, spine, spineBone);
@@ -370,10 +384,10 @@ final class Wonders {
 
   /** A giant femur lying half sunk in the ground, cracked open on its marrow. */
   static boolean fallenBone(WorldGenLevel l, BlockPos origin, RandomSource r) {
-    var base = ground(l, origin).below();
     boolean xAxis = r.nextBoolean();
     var along = xAxis ? Direction.Axis.X : Direction.Axis.Z;
     int len = 10 + r.nextInt(8);
+    var base = anchor(l, origin, xAxis, len).below();
     int crack = 3 + r.nextInt(Math.max(1, len - 6));
     for (int i = 0; i < len; i++) {
       boolean end = i < 2 || i >= len - 2;

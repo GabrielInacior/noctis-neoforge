@@ -18,8 +18,9 @@
   {
    "t": "ul",
    "items": [
-    "Walk an aisle and use its altar to preview the bloodline. Confirm to swear and return to the exact place you left.",
-    "The stone beside the central crossing lets you leave undecided. Come back any time with the Atlas or the command `/noctis hall`."
+    "Walk an aisle and use its altar to speak with the bloodline's Elder. Ask what the blood gives, what it costs, what the Elder wants and what they think of the other lines; **Arms and arts** shows the weapon, the armour and the arts.",
+    "The oath is one of your answers, and it asks you to confirm. Once the Elder has had the last word you return to the exact place you left. Walk away instead and you can hear another Elder; one you turned down will remember it.",
+    "The stone beside the central crossing lets you leave. Come back any time with the Atlas or the command `/noctis hall`, also after you have sworn, to speak with your own Elder (not in the middle of a fight)."
    ]
   },
   {

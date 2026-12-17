@@ -1,0 +1,111 @@
+{
+ "id": "vharn_pre",
+ "nodes": {
+  "deal": {
+   "end": true,
+   "line": "noctis.dlg.vharn_pre.deal"
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.vharn_pre.fight"
+  },
+  "fire": {
+   "line": "noctis.dlg.vharn_pre.fire",
+   "options": [
+    {
+     "do": [
+      "flag:vharn_deal_struck",
+      "conscience:+2",
+      "give:noctis:ember_core*2"
+     ],
+     "go": "deal",
+     "text": "noctis.dlg.vharn_pre.fire.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vharn_pre.fire.o2"
+    }
+   ]
+  },
+  "grievance": {
+   "line": "noctis.dlg.vharn_pre.grievance",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "grudge:+1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vharn_pre.grievance.o1"
+    },
+    {
+     "do": [
+      "grudge:+3"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.vharn_pre.grievance.o2"
+    }
+   ]
+  },
+  "pride": {
+   "line": "noctis.dlg.vharn_pre.pride",
+   "options": [
+    {
+     "go": "fight",
+     "text": "noctis.dlg.vharn_pre.pride.o1"
+    }
+   ]
+  },
+  "quarter": {
+   "end": true,
+   "line": "noctis.dlg.vharn_pre.quarter"
+  },
+  "start": {
+   "line": "noctis.dlg.vharn_pre.start",
+   "options": [
+    {
+     "go": "pride",
+     "text": "noctis.dlg.vharn_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:vharn_heard_grievance",
+      "conscience:-1"
+     ],
+     "go": "grievance",
+     "text": "noctis.dlg.vharn_pre.start.o2"
+    },
+    {
+     "do": [
+      "flag:vharn_offered_quarter",
+      "conscience:-1"
+     ],
+     "go": "quarter",
+     "text": "noctis.dlg.vharn_pre.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "fire",
+     "if": [
+      "art:witchfire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vharn_pre.start.o4",
+     "why": "noctis.dlg.vharn_pre.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "vharn",
+ "tags": [
+  "char:vharn",
+  "kind:boss",
+  "boss:vharn",
+  "phase:pre",
+  "trigger:boss_pre"
+ ]
+}

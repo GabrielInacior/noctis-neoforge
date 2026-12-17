@@ -1,0 +1,64 @@
+{
+ "id": "bellamy_4a",
+ "nodes": {
+  "answer": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_4a.answer"
+  },
+  "bread": {
+   "line": "noctis.dlg.bellamy_4a.bread",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:emerald*16",
+      "flag:bellamy_bread_paid",
+      "conscience:-2",
+      "esteem:vesper:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bellamy_4a.bread.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.bellamy_4a.start",
+   "options": [
+    {
+     "go": "bread",
+     "if": [
+      "item:minecraft:emerald*16"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bellamy_4a.start.o1",
+     "why": "noctis.dlg.bellamy_4a.start.o1.why"
+    },
+    {
+     "go": "truth",
+     "text": "noctis.dlg.bellamy_4a.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "answer",
+     "text": "noctis.dlg.bellamy_4a.start.o3"
+    }
+   ]
+  },
+  "truth": {
+   "end": true,
+   "line": "noctis.dlg.bellamy_4a.truth"
+  }
+ },
+ "speaker": "bellamy",
+ "tags": [
+  "char:bellamy",
+  "faction:vesper",
+  "arc:4a",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_bellamy_3",
+  "needs:flag:bellamy_cellar_closed"
+ ]
+}

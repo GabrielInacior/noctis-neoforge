@@ -1,0 +1,84 @@
+{
+ "id": "verbena_4a",
+ "nodes": {
+  "burnt": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4a.burnt"
+  },
+  "heir": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4a.heir"
+  },
+  "letter": {
+   "line": "noctis.dlg.verbena_4a.letter",
+   "options": [
+    {
+     "do": [
+      "esteem:thorns:+10",
+      "give:noctis:royal_garnet*2",
+      "quest.start:rivalry"
+     ],
+     "go": "heir",
+     "if": [
+      "flag:verbena_heir"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_4a.letter.o1",
+     "weight": "major",
+     "why": "noctis.dlg.verbena_4a.letter.o1.why"
+    },
+    {
+     "do": [
+      "esteem:thorns:-3",
+      "conscience:-1"
+     ],
+     "go": "burnt",
+     "text": "noctis.dlg.verbena_4a.letter.o2"
+    }
+   ]
+  },
+  "root": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4a.root"
+  },
+  "rose": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4a.rose"
+  },
+  "start": {
+   "line": "noctis.dlg.verbena_4a.start",
+   "options": [
+    {
+     "go": "letter",
+     "text": "noctis.dlg.verbena_4a.start.o1"
+    },
+    {
+     "do": [
+      "give:noctis:bloodrose_petal*3"
+     ],
+     "go": "rose",
+     "text": "noctis.dlg.verbena_4a.start.o2"
+    },
+    {
+     "go": "root",
+     "if": [
+      "line:thornhide"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_4a.start.o3",
+     "why": "noctis.dlg.verbena_4a.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "verbena",
+ "tags": [
+  "char:verbena",
+  "faction:thorns",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_verbena_3",
+  "needs:flag:verbena_mercy"
+ ]
+}

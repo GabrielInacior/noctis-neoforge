@@ -137,13 +137,13 @@ final class Arts {
   static int cost(ServerPlayer p, Art a) {
     var s = a.line < 0 ? null : Spellcraft.of(a.id);
     var mod = s == null ? null : Spellcraft.mod(p, s);
-    return Math.round(a.cost * (mod == Spellcraft.Mod.FRUGAL ? .6f : 1));
+    return Math.round(a.cost * (mod == Spellcraft.Mod.FRUGAL ? .6f : 1) * (Lessons.foreign(p, a) ? Lessons.ENERGY : 1));
   }
 
   static int cooldown(ServerPlayer p, Art a) {
     var s = a.line < 0 ? null : Spellcraft.of(a.id);
     var mod = s == null ? null : Spellcraft.mod(p, s);
-    return Math.round(a.cooldown * (mod == Spellcraft.Mod.SWIFT ? .65f : 1));
+    return Math.round(a.cooldown * (mod == Spellcraft.Mod.SWIFT ? .65f : 1) * (Lessons.foreign(p, a) ? Lessons.COOLDOWN : 1));
   }
 
   static int index(String id) {
@@ -154,12 +154,15 @@ final class Arts {
   /** Loadout slot value: -1 keeps the innate art, otherwise an index into ALL. */
   static int slot(ServerPlayer p, int i) {
     int v = data(p).getIntOr("loadout" + i, -1);
-    return v >= 0 && v < ALL.size() && ALL.get(v).kind != Kind.FORM && ALL.get(v).pact == get(p, "path") && (ALL.get(v).line < 0 || ALL.get(v).line == Bloodline.line(p)) ? v : -1;
+    if (v < 0 || v >= ALL.size() || ALL.get(v).kind == Kind.FORM) return -1;
+    var a = ALL.get(v);
+    return Lessons.native_(p, a) || Lessons.usable(p, a) ? v : -1;
   }
 
   static boolean unlocked(ServerPlayer p, Art a) {
-    // Arts are learned by taking their node in the Blood Web.
-    return a.pact == get(p, "path") && (a.line < 0 || a.line == Bloodline.line(p)) && Web.knows(p, ALL.indexOf(a));
+    // Arts are learned by taking their node in the Blood Web, or from a lesson; foreign arts only from a lesson.
+    if (Lessons.native_(p, a)) return Web.knows(p, ALL.indexOf(a)) || Lessons.knows(p, a);
+    return Lessons.usable(p, a);
   }
 
   static void equip(ServerPlayer p, int slot, int art) {
@@ -752,7 +755,7 @@ final class Arts {
 
   // ------------------------------------------------------------------ network
 
-  record Sync(int[] loadout, int level, int line, int[] mods, int form, int[] mastery) implements CustomPacketPayload {
+  record Sync(int[] loadout, int level, int line, int[] mods, int form, int[] mastery, int[] taught) implements CustomPacketPayload {
     static final Type<Sync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "arts"));
     static final StreamCodec<FriendlyByteBuf, Sync> CODEC =
         StreamCodec.of((b, s) -> {
@@ -762,7 +765,8 @@ final class Arts {
           b.writeVarIntArray(s.mods);
           b.writeVarInt(s.form + 1);
           b.writeVarIntArray(s.mastery);
-        }, b -> new Sync(b.readVarIntArray(), b.readVarInt(), b.readVarInt() - 1, b.readVarIntArray(), b.readVarInt() - 1, b.readVarIntArray()));
+          b.writeVarIntArray(s.taught);
+        }, b -> new Sync(b.readVarIntArray(), b.readVarInt(), b.readVarInt() - 1, b.readVarIntArray(), b.readVarInt() - 1, b.readVarIntArray(), b.readVarIntArray()));
 
     public Type<Sync> type() {
       return TYPE;
@@ -774,6 +778,6 @@ final class Arts {
     for (int i = 0; i < 5; i++) slots[i] = slot(p, i);
     int[] mods = new int[ALL.size()];
     for (int i = 0; i < ALL.size(); i++) mods[i] = ALL.get(i).line < 0 ? -1 : data(p).getIntOr("mod." + ALL.get(i).id, -1);
-    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(p, new Sync(slots, Web.level(p), Bloodline.line(p), mods, Forms.slot(p), Mastery.snapshot(p)));
+    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(p, new Sync(slots, Web.level(p), Bloodline.line(p), mods, Forms.slot(p), Mastery.snapshot(p), Lessons.indices(p)));
   }
 }

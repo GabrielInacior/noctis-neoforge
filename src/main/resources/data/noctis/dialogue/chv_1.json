@@ -1,0 +1,156 @@
+{
+ "id": "chv_1",
+ "nodes": {
+  "doubt": {
+   "end": true,
+   "line": "noctis.dlg.chv_1.doubt"
+  },
+  "hate": {
+   "line": "noctis.dlg.chv_1.hate",
+   "options": [
+    {
+     "go": "rules",
+     "text": "noctis.dlg.chv_1.hate.o1"
+    }
+   ]
+  },
+  "heart": {
+   "line": "noctis.dlg.chv_1.heart",
+   "options": [
+    {
+     "go": "rules",
+     "text": "noctis.dlg.chv_1.heart.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_1.heart.o2"
+    }
+   ]
+  },
+  "planned": {
+   "line": "noctis.dlg.chv_1.planned",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_1.planned.o1"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "rules",
+     "text": "noctis.dlg.chv_1.planned.o2"
+    }
+   ]
+  },
+  "rules": {
+   "line": "noctis.dlg.chv_1.rules",
+   "options": [
+    {
+     "do": [
+      "flag:vamp_initiated",
+      "esteem:vesper:+3",
+      "give:noctis:blood_vial*2"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.chv_1.rules.o1"
+    },
+    {
+     "do": [
+      "flag:vamp_initiated",
+      "conscience:-1"
+     ],
+     "go": "doubt",
+     "text": "noctis.dlg.chv_1.rules.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.chv_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:chv_defiant_first"
+     ],
+     "go": "unasked",
+     "text": "noctis.dlg.chv_1.start.o1"
+    },
+    {
+     "go": "heart",
+     "text": "noctis.dlg.chv_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:chv_grateful_first",
+      "conscience:+1"
+     ],
+     "go": "thanks",
+     "text": "noctis.dlg.chv_1.start.o3"
+    },
+    {
+     "go": "planned",
+     "if": [
+      "line:lilin"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chv_1.start.o4",
+     "why": "noctis.dlg.chv_1.start.o4.why"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.chv_1.sworn"
+  },
+  "thanks": {
+   "line": "noctis.dlg.chv_1.thanks",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_1.thanks.o1"
+    },
+    {
+     "go": "rules",
+     "text": "noctis.dlg.chv_1.thanks.o2"
+    }
+   ]
+  },
+  "unasked": {
+   "line": "noctis.dlg.chv_1.unasked",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.chv_1.unasked.o1"
+    },
+    {
+     "go": "hate",
+     "text": "noctis.dlg.chv_1.unasked.o2"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.chv_1.why",
+   "options": [
+    {
+     "go": "rules",
+     "text": "noctis.dlg.chv_1.why.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "rules",
+     "text": "noctis.dlg.chv_1.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "lucan",
+ "tags": [
+  "kind:chain",
+  "faction:vesper",
+  "char:lucan",
+  "arc:1",
+  "needs:pact:vampire"
+ ]
+}

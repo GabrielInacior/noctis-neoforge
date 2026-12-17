@@ -68,6 +68,7 @@ final class Foundry {
     for (String id : METALS) items.put(id, ITEMS.registerSimpleItem(id, p -> p));
     items.put("blood_vial", ITEMS.registerItem("blood_vial", p -> new Vial(p.stacksTo(16))));
     items.put("ichor", ITEMS.registerSimpleItem("ichor", p -> p));
+    for (String id : NemesisBody.TROPHIES) items.put(id, ITEMS.registerSimpleItem(id, p -> p.stacksTo(16)));
     items.put(
         "silver_brand",
         ITEMS.registerSimpleItem("silver_brand", p -> p.sword(ToolMaterial.IRON, 3.5f, -2.4f)));

@@ -2,6 +2,7 @@
 
 ## 0.3.2 authoring order
 
+- `scroll_icons.py` draws the four 16x16 Art Scroll icons (plain and one per pact) and writes their models and the `items/art_scroll.json` select on custom model data. `--sheet out.png --vanilla <client.jar>` renders them next to vanilla paper and books for review. The client scene for the whole feature is `-PnoctisShowcase=lessons`.
 - `decor.py` provides base decor. Follow with `court.py` and its heraldry helpers, `joinery.py` for HallPieces and 75 props, and `lancets.py` for connected glass. `glyphs.py` produces spell sprites. `eggs.py` reads Fiends, Dread, Eggs and Denizens and paints the 86 spawn eggs as vanilla 26.1 portrait eggs from `egg_portraits.py` (one oval, one outline rule, 16 portrait archetypes, the `SPEC` and `FOLK` tables with each creature's colours). Run it whenever the creature list changes and add the new creature to `SPEC`.
 - Only rebuild landmarks from their source when needed. After rebuilding original templates, run `finish_landmarks.py` on the fresh landmarks, then `city_details.py`. The latter accepts a template name such as `blood_cathedral`. Run `road_camps.py` for camps and `wards.py` last for the modular city pools. Do not run the legacy world generator over hand-finished NBT without reapplying the finishing passes.
 - `python tools/dungeons.py ivory_colossus --no-gallery` rebuilds an individual dungeon. The emitter calls `arena_finish.py` for the 16 supported arenas. Use a fresh export to change profiles. Preserve DataVersion 4786, block entities, jigsaw connectors and the foundation beneath Y=1. Use `NOCTIS_DUNGEON_SCRATCH` to redirect intermediate renders.
@@ -23,6 +24,19 @@ Install Python dependencies with `python -m pip install -r tools/requirements.tx
 - `gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=menus` records menus. Omit the showcase property for the flat-world architecture run. The preview creates a separate development save and exits after the last shot. See [Testing](TESTING.md).
 
 `python tools/ores.py` writes ores, materials, templates, the smithing ladder, Overworld and Nether ore features and template loot ([PROGRESSION](PROGRESSION.md)); `--gallery` refreshes `docs/gallery/ores-0.3.png`. Run `python tools/gehena_world.py` after it.
+
+## Sounds and music (16/12/2026)
+
+All audio comes from `tools/sounds.py` and its modules: `snd_voices.py` (+ `snd_creatures.py`), `snd_spells.py`, `snd_world.py`, `snd_music.py` (+ `snd_instruments.py`), shared DSP in `snd_core.py`. Each module has `register(add)` and may override an id of the older table inside `sounds.py`. Needs numpy, scipy, soundfile, pyloudnorm and ffmpeg with libvorbis; matplotlib only for `--sheet`. Run from the repository root; on Windows set `PYTHONIOENCODING=utf-8`.
+
+- `python tools/sounds.py --jobs 12` renders what changed, rewrites `sounds.json`, deletes files nothing references and checks the Java ids. A render with nothing cached took about 7 minutes on the machine used (12 jobs). The cache is `build/sound_cache.json`, keyed by the module's source.
+- `--prefix voice.ghoul` or `--only id,id` renders a subset and leaves `sounds.json` alone; add `--review DIR` to keep the WAVs.
+- Deterministic: each file is seeded from its path. The `ambient.*` and `region.*` loops are frozen and only rendered when their file is missing or with `--force`; do not pass `--force` on a full run unless you mean to re-render them.
+- `python tools/sound_audit.py --root src/main/resources/assets/noctis --out metrics.json --md report.md` measures duration, peak, active RMS, edge steps and spectral similarity. It measures; it does not judge how things sound.
+- Loudness of one-shots is set per class (`snd_core.CLASS_RMS`), music per track (`Song.render(lufs)`).
+- `tools/sound_meta.json` (spell schools and shapes) and `tools/sound_ids.json` (spell ids) are inputs of `snd_spells.py`; a new spell needs an entry in both (`tools/sound_meta.py` scans the Java tables).
+- Subtitles of the events added in this pass: `python tools/sound_lang.py`. New events and their Java hooks: `docs/SOUND_HOOKS.md`.
+- `tools/oath_audio.py` is superseded and refuses to run without `--legacy`.
 
 ## The Guide book (16/12/2026)
 
@@ -216,3 +230,5 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 - Both write to `run/lint/` and use multiprocessing, so run them from a file, not from a heredoc on Windows. Run both before every structure commit.
 - `python tools/solid_repair.py [word] [--dry]`: the obvious fixes for what `structure_lint.py` reports: loose blocks removed, one-block wall holes filled, doors beside an opening walled up, half beds removed. Stairs and big floor or ceiling holes are not touched: they need a look. Order: `prop_lint --fix`, `support_lint --fix` (repeat until both say 0), `solid_repair`, `structure_repair`, then `check.py` and `check_dungeons.py`. An explicit `minecraft:air` in a template is empty space; a neighbour outside the piece is unknown and never a defect.
 - `python tools/facade.py [word] [--dry]`: facade pass. Adds pilasters (contrast-block shaft, flared base stair, overhanging capital stair) to long plain exterior walls, guarded against doors, windows, lights, piece borders and missing stairs. Run it on a template once; it is not idempotent in the sense that a second run on the same wall finds the pilasters as obstacles and adds nothing new. Run `prop_lint`, `support_lint` and `structure_lint` afterwards.
+- `python tools/dialogue_build.py [--check]`: validates and compiles the dialogue sources in `tools/dialogue_src` (`tones.py` for rule-built lines, `scenes_*.py` for scenes written in English and Brazilian Portuguese side by side) into `data/noctis/dialogue/*.json` and the `noctis.dlg.*` keys of `en_us.json` and `pt_br.json`. The validator rejects dead ends, unreachable nodes, a node with no always-available option, a defining choice without a confirm text, a visible locked option without a reason, bad conditions or effects, mismatched slots between the two languages, over-long text and fewer than four variants of a tone line. Do not run it while Gradle or `tools/i18n.py` writes the language files. Only `en_us` and `pt_br` are required for `noctis.dlg.*` and `noctis.quest.*` (`tools/i18n_check.py`).
+- `python tools/nemesis_sim.py [days] [seeds]` and `python tools/quest_sim.py`: offline simulations that tune the Nemesis constants and the quest reward shares before they are written in Java (docs/NEMESIS.md section 9, docs/DIALOGUE.md section 7).

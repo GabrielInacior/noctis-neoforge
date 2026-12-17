@@ -1,0 +1,102 @@
+{
+ "id": "ottoline_4a",
+ "nodes": {
+  "afford": {
+   "line": "noctis.dlg.ottoline_4a.afford",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+5",
+      "conscience:-1"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.ottoline_4a.afford.o1",
+     "weight": "major"
+    },
+    {
+     "go": "owed",
+     "text": "noctis.dlg.ottoline_4a.afford.o2"
+    }
+   ]
+  },
+  "curio": {
+   "line": "noctis.dlg.ottoline_4a.curio",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:vesper:+3"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.ottoline_4a.curio.o1",
+     "weight": "major"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.ottoline_4a.curio.o2"
+    }
+   ]
+  },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4a.later"
+  },
+  "owed": {
+   "line": "noctis.dlg.ottoline_4a.owed",
+   "options": [
+    {
+     "do": [
+      "give:noctis:sanguine_signet*1",
+      "esteem:vesper:-2"
+     ],
+     "go": "taken",
+     "text": "noctis.dlg.ottoline_4a.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:vesper:+6"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.ottoline_4a.owed.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.ottoline_4a.start",
+   "options": [
+    {
+     "go": "afford",
+     "text": "noctis.dlg.ottoline_4a.start.o1"
+    },
+    {
+     "go": "owed",
+     "text": "noctis.dlg.ottoline_4a.start.o2"
+    },
+    {
+     "go": "curio",
+     "if": [
+      "flag:ottoline_noticed_tallow"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_4a.start.o3",
+     "why": "noctis.dlg.ottoline_4a.start.o3.why"
+    }
+   ]
+  },
+  "taken": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_4a.taken"
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "char:ottoline",
+  "faction:vesper",
+  "arc:4a",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_ottoline_3",
+  "needs:flag:ottoline_secret_kept"
+ ]
+}

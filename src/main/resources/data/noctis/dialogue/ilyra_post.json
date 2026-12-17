@@ -1,0 +1,110 @@
+{
+ "id": "ilyra_post",
+ "nodes": {
+  "nobles": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_post.nobles"
+  },
+  "none": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_post.none"
+  },
+  "root": {
+   "line": "noctis.dlg.ilyra_post.root",
+   "options": [
+    {
+     "do": [
+      "give:noctis:rune_thorn*1"
+     ],
+     "go": "seed",
+     "text": "noctis.dlg.ilyra_post.root.o1"
+    }
+   ]
+  },
+  "seed": {
+   "line": "noctis.dlg.ilyra_post.seed",
+   "options": [
+    {
+     "confirm": "noctis.dlg.ilyra_post.seed.o1.confirm",
+     "do": [
+      "flag:ilyra_heir_garden",
+      "conscience:-2",
+      "esteem:thorns:-8",
+      "ripple:5d:set_ilyra_garden_answered",
+      "rumour:ilyra_scullion_court"
+     ],
+     "go": "thralls",
+     "text": "noctis.dlg.ilyra_post.seed.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:ilyra_heir_court",
+      "conscience:+1",
+      "esteem:thorns:+10",
+      "give:noctis:royal_garnet*3"
+     ],
+     "go": "nobles",
+     "text": "noctis.dlg.ilyra_post.seed.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:ilyra_heir_none",
+      "conscience:+1",
+      "esteem:thorns:-4"
+     ],
+     "go": "none",
+     "text": "noctis.dlg.ilyra_post.seed.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.ilyra_post.start",
+   "options": [
+    {
+     "go": "surprised",
+     "text": "noctis.dlg.ilyra_post.start.o1"
+    },
+    {
+     "go": "seed",
+     "text": "noctis.dlg.ilyra_post.start.o2"
+    },
+    {
+     "go": "root",
+     "if": [
+      "line:thornhide"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ilyra_post.start.o3",
+     "why": "noctis.dlg.ilyra_post.start.o3.why"
+    }
+   ]
+  },
+  "surprised": {
+   "line": "noctis.dlg.ilyra_post.surprised",
+   "options": [
+    {
+     "go": "seed",
+     "text": "noctis.dlg.ilyra_post.surprised.o1"
+    }
+   ]
+  },
+  "thralls": {
+   "end": true,
+   "line": "noctis.dlg.ilyra_post.thralls"
+  }
+ },
+ "speaker": "ilyra",
+ "tags": [
+  "char:ilyra",
+  "faction:thorns",
+  "kind:boss",
+  "boss:ilyra",
+  "phase:post",
+  "needs:flag:boss_ilyra_slain",
+  "trigger:boss_post"
+ ]
+}

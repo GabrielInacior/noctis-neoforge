@@ -1,0 +1,59 @@
+{
+ "id": "witness_market_2a",
+ "nodes": {
+  "away": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_2a.away"
+  },
+  "charm": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_2a.charm"
+  },
+  "point": {
+   "end": true,
+   "line": "noctis.dlg.witness_market_2a.point"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_market_2a.start",
+   "options": [
+    {
+     "do": [
+      "rumour:masq_witness_talks"
+     ],
+     "go": "point",
+     "text": "noctis.dlg.witness_market_2a.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:masquerade",
+      "esteem:+2"
+     ],
+     "go": "away",
+     "text": "noctis.dlg.witness_market_2a.start.o2"
+    },
+    {
+     "do": [
+      "take:noctis:veil_charm*1",
+      "flag:masq_witness_silenced"
+     ],
+     "go": "charm",
+     "if": [
+      "item:noctis:veil_charm*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_market_2a.start.o3",
+     "why": "noctis.dlg.witness_market_2a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_market",
+ "tags": [
+  "char:witness_market",
+  "faction:dawn",
+  "arc:2a",
+  "kind:masq",
+  "needs:flag:seen_witness_market_1",
+  "needs:flag:witness_market_freed"
+ ]
+}

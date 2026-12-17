@@ -1,0 +1,139 @@
+{
+ "id": "nem_taunt_house",
+ "nodes": {
+  "back": {
+   "line": "noctis.dlg.nem_taunt_house.back",
+   "options": [
+    {
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_house.back.o1"
+    },
+    {
+     "do": [
+      "ripple:3d:nemesis_returns"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.nem_taunt_house.back.o2"
+    }
+   ]
+  },
+  "fight": {
+   "end": true,
+   "line": "noctis.dlg.nem_taunt_house.fight"
+  },
+  "glove": {
+   "line": "noctis.dlg.nem_taunt_house.glove",
+   "options": [
+    {
+     "go": "said",
+     "text": "noctis.dlg.nem_taunt_house.glove.o1"
+    },
+    {
+     "go": "back",
+     "text": "noctis.dlg.nem_taunt_house.glove.o2"
+    }
+   ]
+  },
+  "glutton": {
+   "line": "noctis.dlg.nem_taunt_house.glutton",
+   "options": [
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_house.glutton.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.nem_taunt_house.later"
+  },
+  "left": {
+   "line": "noctis.dlg.nem_taunt_house.left",
+   "options": [
+    {
+     "do": [
+      "esteem:+2",
+      "conscience:+1"
+     ],
+     "go": "fight",
+     "text": "noctis.dlg.nem_taunt_house.left.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "said": {
+   "line": "noctis.dlg.nem_taunt_house.said",
+   "options": [
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "back",
+     "text": "noctis.dlg.nem_taunt_house.said.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "troubled",
+     "text": "noctis.dlg.nem_taunt_house.said.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.nem_taunt_house.start",
+   "options": [
+    {
+     "go": "glove",
+     "text": "noctis.dlg.nem_taunt_house.start.o1"
+    },
+    {
+     "go": "back",
+     "text": "noctis.dlg.nem_taunt_house.start.o2"
+    },
+    {
+     "go": "glutton",
+     "if": [
+      "trait:gluttonous"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_taunt_house.start.o3",
+     "why": "noctis.dlg.nem_taunt_house.start.o3.why"
+    },
+    {
+     "go": "left",
+     "if": [
+      "knowledge:nemesis>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_taunt_house.start.o4",
+     "why": "noctis.dlg.nem_taunt_house.start.o4.why"
+    }
+   ]
+  },
+  "troubled": {
+   "line": "noctis.dlg.nem_taunt_house.troubled",
+   "options": [
+    {
+     "do": [
+      "rumour:nemesis_secrets"
+     ],
+     "go": "back",
+     "text": "noctis.dlg.nem_taunt_house.troubled.o1"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:house",
+  "needs:nemesis:exists",
+  "trigger:nemesis_taunt"
+ ]
+}

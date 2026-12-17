@@ -1,0 +1,83 @@
+{
+ "id": "verbena_4c",
+ "nodes": {
+  "cold": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4c.cold"
+  },
+  "enjoy": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4c.enjoy"
+  },
+  "sell": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4c.sell"
+  },
+  "sick": {
+   "line": "noctis.dlg.verbena_4c.sick",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "quest.start:amends"
+     ],
+     "go": "truth",
+     "text": "noctis.dlg.verbena_4c.sick.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "cold",
+     "text": "noctis.dlg.verbena_4c.sick.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.verbena_4c.start",
+   "options": [
+    {
+     "do": [
+      "esteem:thorns:+8",
+      "give:noctis:royal_garnet*1"
+     ],
+     "go": "enjoy",
+     "text": "noctis.dlg.verbena_4c.start.o1"
+    },
+    {
+     "go": "sick",
+     "text": "noctis.dlg.verbena_4c.start.o2"
+    },
+    {
+     "do": [
+      "give:minecraft:emerald*24",
+      "conscience:+1",
+      "esteem:thorns:+3"
+     ],
+     "go": "sell",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.verbena_4c.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.verbena_4c.start.o3.why"
+    }
+   ]
+  },
+  "truth": {
+   "end": true,
+   "line": "noctis.dlg.verbena_4c.truth"
+  }
+ },
+ "speaker": "verbena",
+ "tags": [
+  "char:verbena",
+  "faction:thorns",
+  "arc:4c",
+  "kind:arc",
+  "needs:flag:seen_verbena_3",
+  "needs:flag:verbena_unveiled"
+ ]
+}

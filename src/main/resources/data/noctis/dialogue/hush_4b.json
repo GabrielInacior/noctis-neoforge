@@ -1,0 +1,79 @@
+{
+ "id": "hush_4b",
+ "nodes": {
+  "bear": {
+   "end": true,
+   "line": "noctis.dlg.hush_4b.bear",
+   "speaker": "narrator"
+  },
+  "door": {
+   "end": true,
+   "line": "noctis.dlg.hush_4b.door",
+   "speaker": "narrator"
+  },
+  "fun": {
+   "line": "noctis.dlg.hush_4b.fun",
+   "options": [
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "bear",
+     "text": "noctis.dlg.hush_4b.fun.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "bear",
+     "text": "noctis.dlg.hush_4b.fun.o2"
+    }
+   ]
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.hush_4b.leave"
+  },
+  "start": {
+   "line": "noctis.dlg.hush_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "fun",
+     "text": "noctis.dlg.hush_4b.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:+4"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.hush_4b.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "door",
+     "if": [
+      "flag:hush_read_own_end"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hush_4b.start.o3",
+     "why": "noctis.dlg.hush_4b.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "hush",
+ "tags": [
+  "char:hush",
+  "faction:ashen",
+  "kind:arc",
+  "arc:4b",
+  "needs:flag:seen_hush_3",
+  "needs:!flag:hush_warned_skarn"
+ ]
+}

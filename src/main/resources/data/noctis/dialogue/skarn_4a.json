@@ -1,0 +1,80 @@
+{
+ "id": "skarn_4a",
+ "nodes": {
+  "eat": {
+   "end": true,
+   "line": "noctis.dlg.skarn_4a.eat",
+   "speaker": "narrator"
+  },
+  "gone": {
+   "line": "noctis.dlg.skarn_4a.gone",
+   "options": [
+    {
+     "do": [
+      "quest.start:supply",
+      "esteem:+5"
+     ],
+     "go": "eat",
+     "text": "noctis.dlg.skarn_4a.gone.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "hard",
+     "text": "noctis.dlg.skarn_4a.gone.o2"
+    }
+   ]
+  },
+  "hard": {
+   "end": true,
+   "line": "noctis.dlg.skarn_4a.hard"
+  },
+  "me": {
+   "end": true,
+   "line": "noctis.dlg.skarn_4a.me"
+  },
+  "start": {
+   "line": "noctis.dlg.skarn_4a.start",
+   "options": [
+    {
+     "go": "gone",
+     "text": "noctis.dlg.skarn_4a.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1",
+      "esteem:+6"
+     ],
+     "go": "eat",
+     "text": "noctis.dlg.skarn_4a.start.o2"
+    },
+    {
+     "do": [
+      "quest.start:succession",
+      "conscience:+1"
+     ],
+     "go": "me",
+     "if": [
+      "level>=70"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skarn_4a.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.skarn_4a.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "skarn",
+ "tags": [
+  "char:skarn",
+  "faction:ashen",
+  "kind:arc",
+  "arc:4a",
+  "needs:flag:seen_skarn_3",
+  "needs:flag:skarn_king_lie_exposed"
+ ]
+}

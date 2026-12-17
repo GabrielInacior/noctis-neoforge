@@ -1,0 +1,135 @@
+{
+ "id": "cecily_3",
+ "nodes": {
+  "brother": {
+   "line": "noctis.dlg.cecily_3.brother",
+   "options": [
+    {
+     "go": "none",
+     "text": "noctis.dlg.cecily_3.brother.o1"
+    }
+   ]
+  },
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.cecily_3.burn",
+   "speaker": "narrator"
+  },
+  "close": {
+   "end": true,
+   "line": "noctis.dlg.cecily_3.close"
+  },
+  "continue": {
+   "end": true,
+   "line": "noctis.dlg.cecily_3.continue"
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.cecily_3.mercy"
+  },
+  "none": {
+   "line": "noctis.dlg.cecily_3.none",
+   "options": [
+    {
+     "do": [
+      "flag:cecily_ward_closed",
+      "conscience:-2",
+      "esteem:+4",
+      "quest.start:amends"
+     ],
+     "go": "close",
+     "text": "noctis.dlg.cecily_3.none.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:cecily_cure_continues",
+      "conscience:+2",
+      "esteem:+6",
+      "ripple:6d:set_cecily_lie_published"
+     ],
+     "go": "continue",
+     "text": "noctis.dlg.cecily_3.none.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:cecily_ward_closed",
+      "conscience:+1",
+      "esteem:+2"
+     ],
+     "go": "mercy",
+     "if": [
+      "art:holy_water"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_3.none.o3",
+     "weight": "major",
+     "why": "noctis.dlg.cecily_3.none.o3.why"
+    },
+    {
+     "confirm": "noctis.dlg.cecily_3.none.o4.confirm",
+     "do": [
+      "flag:cecily_ward_burned",
+      "esteem:-12",
+      "grudge:+10",
+      "rumour:hospice_cure_lie"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.cecily_3.none.o4",
+     "weight": "defining"
+    }
+   ],
+   "speaker": "cecily"
+  },
+  "start": {
+   "line": "noctis.dlg.cecily_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:cecily_saw_ward"
+     ],
+     "go": "none",
+     "text": "noctis.dlg.cecily_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:cecily_saw_ward"
+     ],
+     "go": "volunteer",
+     "text": "noctis.dlg.cecily_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:cecily_saw_ward",
+      "flag:cecily_nathaniel"
+     ],
+     "go": "brother",
+     "if": [
+      "flag:beatrix_hid_brother"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cecily_3.start.o3",
+     "why": "noctis.dlg.cecily_3.start.o3.why"
+    }
+   ]
+  },
+  "volunteer": {
+   "line": "noctis.dlg.cecily_3.volunteer",
+   "options": [
+    {
+     "go": "none",
+     "text": "noctis.dlg.cecily_3.volunteer.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "char:cecily",
+  "faction:dawn",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_cecily_2"
+ ]
+}

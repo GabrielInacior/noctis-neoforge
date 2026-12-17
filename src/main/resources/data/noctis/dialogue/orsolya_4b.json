@@ -1,0 +1,92 @@
+{
+ "id": "orsolya_4b",
+ "nodes": {
+  "band": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4b.band",
+   "speaker": "narrator"
+  },
+  "fifty": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4b.fifty"
+  },
+  "holds": {
+   "end": true,
+   "line": "noctis.dlg.orsolya_4b.holds"
+  },
+  "mist": {
+   "line": "noctis.dlg.orsolya_4b.mist",
+   "options": [
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.orsolya_4b.mist.o1"
+    },
+    {
+     "do": [
+      "conscience:-2",
+      "esteem:pale:-6"
+     ],
+     "go": "band",
+     "text": "noctis.dlg.orsolya_4b.mist.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "sorry": {
+   "line": "noctis.dlg.orsolya_4b.sorry",
+   "options": [
+    {
+     "do": [
+      "grudge:+3",
+      "ripple:5d:set_orsolya_scratching"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.orsolya_4b.sorry.o1"
+    },
+    {
+     "go": "fifty",
+     "text": "noctis.dlg.orsolya_4b.sorry.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.orsolya_4b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "holds",
+     "text": "noctis.dlg.orsolya_4b.start.o1"
+    },
+    {
+     "go": "sorry",
+     "text": "noctis.dlg.orsolya_4b.start.o2"
+    },
+    {
+     "go": "mist",
+     "if": [
+      "art:mist_form"
+     ],
+     "show": true,
+     "text": "noctis.dlg.orsolya_4b.start.o3",
+     "why": "noctis.dlg.orsolya_4b.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "orsolya",
+ "tags": [
+  "char:orsolya",
+  "faction:pale",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_orsolya_3",
+  "needs:flag:orsolya_betrayed"
+ ]
+}

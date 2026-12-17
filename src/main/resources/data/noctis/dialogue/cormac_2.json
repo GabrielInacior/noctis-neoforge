@@ -1,0 +1,133 @@
+{
+ "id": "cormac_2",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.cormac_2.ask",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_ashbook_known"
+     ],
+     "go": "know",
+     "text": "noctis.dlg.cormac_2.ask.o1"
+    }
+   ]
+  },
+  "charm": {
+   "line": "noctis.dlg.cormac_2.charm",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_ashbook_known",
+      "esteem:cinder:+2"
+     ],
+     "go": "know",
+     "text": "noctis.dlg.cormac_2.charm.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "copy": {
+   "end": true,
+   "line": "noctis.dlg.cormac_2.copy",
+   "speaker": "narrator"
+  },
+  "know": {
+   "line": "noctis.dlg.cormac_2.know",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:book*3",
+      "flag:cormac_book_copied",
+      "conscience:-2",
+      "rumour:ashbook"
+     ],
+     "go": "copy",
+     "if": [
+      "item:minecraft:book*3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cormac_2.know.o1",
+     "weight": "major",
+     "why": "noctis.dlg.cormac_2.know.o1.why"
+    },
+    {
+     "do": [
+      "esteem:cinder:+3"
+     ],
+     "go": "write",
+     "text": "noctis.dlg.cormac_2.know.o2"
+    },
+    {
+     "do": [
+      "give:noctis:cinder_opal*6",
+      "conscience:+3",
+      "grudge:+5"
+     ],
+     "go": "threat",
+     "text": "noctis.dlg.cormac_2.know.o3",
+     "weight": "major"
+    }
+   ]
+  },
+  "open": {
+   "line": "noctis.dlg.cormac_2.open",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_ashbook_known"
+     ],
+     "go": "know",
+     "text": "noctis.dlg.cormac_2.open.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.cormac_2.start",
+   "options": [
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "open",
+     "text": "noctis.dlg.cormac_2.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "ask",
+     "text": "noctis.dlg.cormac_2.start.o2"
+    },
+    {
+     "go": "charm",
+     "if": [
+      "item:noctis:veil_charm*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cormac_2.start.o3",
+     "why": "noctis.dlg.cormac_2.start.o3.why"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "threat": {
+   "end": true,
+   "line": "noctis.dlg.cormac_2.threat",
+   "speaker": "narrator"
+  },
+  "write": {
+   "end": true,
+   "line": "noctis.dlg.cormac_2.write"
+  }
+ },
+ "speaker": "cormac",
+ "tags": [
+  "char:cormac",
+  "faction:cinder",
+  "arc:2",
+  "kind:arc",
+  "needs:flag:seen_cormac_1"
+ ]
+}

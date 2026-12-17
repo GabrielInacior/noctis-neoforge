@@ -1,0 +1,105 @@
+{
+ "id": "sabine_2",
+ "nodes": {
+  "cell": {
+   "line": "noctis.dlg.sabine_2.cell",
+   "options": [
+    {
+     "do": [
+      "flag:sabine_cup_given",
+      "quest.start:amends"
+     ],
+     "go": "who",
+     "text": "noctis.dlg.sabine_2.cell.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:sabine_cup_given",
+      "esteem:penitent:+6",
+      "conscience:-1"
+     ],
+     "go": "jug",
+     "text": "noctis.dlg.sabine_2.cell.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "jug": {
+   "end": true,
+   "line": "noctis.dlg.sabine_2.jug"
+  },
+  "start": {
+   "line": "noctis.dlg.sabine_2.start",
+   "options": [
+    {
+     "do": [
+      "take:noctis:blood_vial*1"
+     ],
+     "go": "cell",
+     "if": [
+      "item:noctis:blood_vial*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.sabine_2.start.o1",
+     "why": "noctis.dlg.sabine_2.start.o1.why"
+    },
+    {
+     "do": [
+      "conscience:-2"
+     ],
+     "go": "cell",
+     "text": "noctis.dlg.sabine_2.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.sabine_2.start.o3"
+    },
+    {
+     "do": [
+      "flag:sabine_cup_refused",
+      "conscience:+2",
+      "esteem:penitent:+3"
+     ],
+     "go": "thirsty",
+     "text": "noctis.dlg.sabine_2.start.o4",
+     "weight": "major"
+    }
+   ]
+  },
+  "thirsty": {
+   "end": true,
+   "line": "noctis.dlg.sabine_2.thirsty"
+  },
+  "who": {
+   "end": true,
+   "line": "noctis.dlg.sabine_2.who"
+  },
+  "why": {
+   "line": "noctis.dlg.sabine_2.why",
+   "options": [
+    {
+     "go": "cell",
+     "text": "noctis.dlg.sabine_2.why.o1"
+    },
+    {
+     "do": [
+      "flag:sabine_cup_refused"
+     ],
+     "go": "thirsty",
+     "text": "noctis.dlg.sabine_2.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "sabine",
+ "tags": [
+  "char:sabine",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:2",
+  "needs:flag:seen_sabine_1"
+ ]
+}

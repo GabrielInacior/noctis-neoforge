@@ -1,0 +1,134 @@
+{
+ "id": "chw_7",
+ "nodes": {
+  "exile": {
+   "end": true,
+   "line": "noctis.dlg.chw_7.exile",
+   "speaker": "narrator"
+  },
+  "howl": {
+   "line": "noctis.dlg.chw_7.howl",
+   "options": [
+    {
+     "confirm": "noctis.dlg.chw_7.howl.o1.confirm",
+     "do": [
+      "flag:wolf_ending_law",
+      "flag:wolf_chain_done",
+      "conscience:+2",
+      "esteem:frostfang:+15",
+      "rumour:wolf_moot_law"
+     ],
+     "go": "law",
+     "text": "noctis.dlg.chw_7.howl.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.chw_7.howl.o2.confirm",
+     "do": [
+      "flag:wolf_ending_mercy",
+      "flag:wolf_chain_done",
+      "conscience:-3",
+      "esteem:frostfang:+5"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.chw_7.howl.o2",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.chw_7.howl.o3.confirm",
+     "do": [
+      "flag:wolf_ending_exile",
+      "flag:wolf_chain_done",
+      "esteem:frostfang:-10"
+     ],
+     "go": "exile",
+     "text": "noctis.dlg.chw_7.howl.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "wait",
+     "text": "noctis.dlg.chw_7.howl.o4"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "law": {
+   "end": true,
+   "line": "noctis.dlg.chw_7.law",
+   "speaker": "narrator"
+  },
+  "letter": {
+   "line": "noctis.dlg.chw_7.letter",
+   "options": [
+    {
+     "do": [
+      "esteem:frostfang:+3"
+     ],
+     "go": "howl",
+     "text": "noctis.dlg.chw_7.letter.o1"
+    }
+   ]
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.chw_7.mercy",
+   "speaker": "narrator"
+  },
+  "sigrun": {
+   "line": "noctis.dlg.chw_7.sigrun",
+   "options": [
+    {
+     "go": "howl",
+     "text": "noctis.dlg.chw_7.sigrun.o1"
+    }
+   ],
+   "speaker": "sigrun"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_7.start",
+   "options": [
+    {
+     "go": "sigrun",
+     "text": "noctis.dlg.chw_7.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.chw_7.start.o2"
+    },
+    {
+     "go": "letter",
+     "if": [
+      "flag:chw_truce_terms"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_7.start.o3",
+     "why": "noctis.dlg.chw_7.start.o3.why"
+    }
+   ]
+  },
+  "wait": {
+   "end": true,
+   "line": "noctis.dlg.chw_7.wait"
+  },
+  "why": {
+   "line": "noctis.dlg.chw_7.why",
+   "options": [
+    {
+     "go": "howl",
+     "text": "noctis.dlg.chw_7.why.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:hrodulf",
+  "arc:7",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_6a",
+  "needs:flag:chw_reckoned",
+  "needs:!flag:wolf_chain_done"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "drunk_4a",
+ "nodes": {
+  "boy": {
+   "end": true,
+   "line": "noctis.dlg.drunk_4a.boy"
+  },
+  "drink": {
+   "end": true,
+   "line": "noctis.dlg.drunk_4a.drink"
+  },
+  "send": {
+   "end": true,
+   "line": "noctis.dlg.drunk_4a.send"
+  },
+  "start": {
+   "line": "noctis.dlg.drunk_4a.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence",
+      "esteem:+4"
+     ],
+     "go": "send",
+     "text": "noctis.dlg.drunk_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "drink",
+     "text": "noctis.dlg.drunk_4a.start.o2"
+    },
+    {
+     "do": [
+      "take:noctis:garlic_charm*1",
+      "conscience:-1"
+     ],
+     "go": "boy",
+     "if": [
+      "item:noctis:garlic_charm*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.drunk_4a.start.o3",
+     "why": "noctis.dlg.drunk_4a.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "drunk",
+ "tags": [
+  "char:drunk",
+  "faction:dawn",
+  "arc:4a",
+  "kind:masq",
+  "needs:flag:seen_drunk_3",
+  "needs:flag:masq_drunk_believed"
+ ]
+}

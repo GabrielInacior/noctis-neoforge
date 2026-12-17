@@ -1,0 +1,54 @@
+{
+ "id": "lysenne_leave",
+ "nodes": {
+  "blood": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_leave.blood"
+  },
+  "lonely": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_leave.lonely"
+  },
+  "monster": {
+   "end": true,
+   "line": "noctis.dlg.lysenne_leave.monster"
+  },
+  "start": {
+   "line": "noctis.dlg.lysenne_leave.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "lonely",
+     "text": "noctis.dlg.lysenne_leave.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "monster",
+     "text": "noctis.dlg.lysenne_leave.start.o2"
+    },
+    {
+     "go": "blood",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lysenne_leave.start.o3",
+     "why": "noctis.dlg.lysenne_leave.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "lysenne",
+ "tags": [
+  "faction:vesper",
+  "boss:lysenne",
+  "phase:leave",
+  "kind:boss",
+  "needs:flag:boss_lysenne_slain",
+  "trigger:boss_leave"
+ ]
+}

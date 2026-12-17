@@ -377,3 +377,13 @@ Marks: **implemented** = code exists and compiles; **tested** = covered by `Raid
 - **Cursed ruin** as an atonement: the cleansing uses monsters near the settlement; a ruin with a boss needs the dungeon list.
 - The Nemesis system that promotes roster champions; an NPC brain RAID alarm; wounded raiders limping home; raids in other dimensions than the one the player stands in when planned.
 
+
+## 13. Nemesis phase 1 (Claude, 17/12/2026)
+
+The Nemesis layer (design in `docs/NEMESIS.md`) sits on top of the brain; phase 1 is built and tested, with no bodies or screen.
+
+- **What it reads and writes**: `Raids.plan` (through the private `leaders`) asks `Nemesis.leader` for the commander (rank 2 to 4 by raid strength) and the champion (one rank higher) of the raiding faction, never a Nemesis that is already out in another raid; if the system is off or the faction's book is full, the old invented champion is used. `Raids.unitDied` reports the death of a roster commander or champion (`Nemesis.raidDeath`), and `Raids.resolve` reports the result (`Nemesis.raidEnd`: won, breached, stalemate, repelled) before the old `remember` lines. `Nemesis.init()` (called from `Noctis` after `Raids.init()`) registers its own listeners for the tick, `LivingDeathEvent` and the hurt event: a player killed by a faction body (guard, bounty hunter, raider with a faction tag) advances that body as a Nemesis; a roster body killed by the player adds a grudge of `(rank - 2) * 3` and a rumour for rank 3 and above.
+- **What it does not touch**: territory, economy, diplomacy, the escalation ladder, `NpcBrain`, `Peace` (duel champions are still invented, phase 4).
+- **Cost**: one faction per once-a-second check, at most one day of catch-up per check, so no single big tick; 0.0001 ms per tick measured, the slowest check 0.05 to 0.08 ms.
+- **Config**: `nemesis` (also needs `worldBrain`), `nemesisPromotionSpeed`, `nemesisMaxPerFaction`. Commands: `/noctis nemesis list|inspect|promote|kill|spawn|reset|sim|cost`.
+- **Open**: the pace of promotion and the weight of raid xp are tuned against a model; the first client session decides them.

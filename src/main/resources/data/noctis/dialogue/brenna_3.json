@@ -1,0 +1,173 @@
+{
+ "id": "brenna_3",
+ "nodes": {
+  "alone": {
+   "end": true,
+   "line": "noctis.dlg.brenna_3.alone"
+  },
+  "aud": {
+   "line": "noctis.dlg.brenna_3.aud",
+   "options": [
+    {
+     "go": "plea",
+     "text": "noctis.dlg.brenna_3.aud.o1"
+    },
+    {
+     "do": [
+      "flag:brenna_law_kept",
+      "conscience:+1",
+      "esteem:+4",
+      "rumour:frost_law_cub"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.brenna_3.aud.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.brenna_3.aud.o3.confirm",
+     "do": [
+      "flag:brenna_player_hand",
+      "conscience:+2",
+      "esteem:+8",
+      "rumour:frost_law_cub"
+     ],
+     "go": "hand",
+     "text": "noctis.dlg.brenna_3.aud.o3",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:brenna_law_kept",
+      "esteem:-2"
+     ],
+     "go": "alone",
+     "text": "noctis.dlg.brenna_3.aud.o4"
+    }
+   ]
+  },
+  "broken": {
+   "end": true,
+   "line": "noctis.dlg.brenna_3.broken"
+  },
+  "hand": {
+   "end": true,
+   "line": "noctis.dlg.brenna_3.hand"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.brenna_3.kept"
+  },
+  "plea": {
+   "line": "noctis.dlg.brenna_3.plea",
+   "options": [
+    {
+     "do": [
+      "flag:brenna_law_broken",
+      "conscience:-2",
+      "esteem:+6"
+     ],
+     "go": "broken",
+     "if": [
+      "flag:ulf_sells_to_vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_3.plea.o1",
+     "weight": "major",
+     "why": "noctis.dlg.brenna_3.plea.o1.why"
+    },
+    {
+     "do": [
+      "flag:brenna_law_broken",
+      "conscience:-1"
+     ],
+     "go": "broken",
+     "if": [
+      "level>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_3.plea.o2",
+     "weight": "major",
+     "why": "noctis.dlg.brenna_3.plea.o2.why"
+    },
+    {
+     "do": [
+      "flag:brenna_law_broken",
+      "conscience:-1",
+      "esteem:-3"
+     ],
+     "go": "broken",
+     "text": "noctis.dlg.brenna_3.plea.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:brenna_law_kept",
+      "rumour:frost_law_cub"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.brenna_3.plea.o4"
+    }
+   ]
+  },
+  "son": {
+   "line": "noctis.dlg.brenna_3.son",
+   "options": [
+    {
+     "go": "aud",
+     "text": "noctis.dlg.brenna_3.son.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "aud",
+     "text": "noctis.dlg.brenna_3.son.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.brenna_3.start",
+   "options": [
+    {
+     "go": "son",
+     "text": "noctis.dlg.brenna_3.start.o1"
+    },
+    {
+     "go": "son",
+     "if": [
+      "flag:brenna_saw_boot"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_3.start.o2",
+     "why": "noctis.dlg.brenna_3.start.o2.why"
+    },
+    {
+     "go": "stay",
+     "text": "noctis.dlg.brenna_3.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "stay": {
+   "line": "noctis.dlg.brenna_3.stay",
+   "options": [
+    {
+     "go": "son",
+     "text": "noctis.dlg.brenna_3.stay.o1"
+    },
+    {
+     "go": "aud",
+     "text": "noctis.dlg.brenna_3.stay.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "brenna",
+ "tags": [
+  "char:brenna",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:3",
+  "needs:flag:seen_brenna_2"
+ ]
+}

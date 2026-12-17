@@ -1,0 +1,2674 @@
+{
+ "ashen": {
+  "bargain": [
+   "noctis.dlg.tone.ashen.bargain.1",
+   "noctis.dlg.tone.ashen.bargain.2",
+   "noctis.dlg.tone.ashen.bargain.3",
+   "noctis.dlg.tone.ashen.bargain.4",
+   "noctis.dlg.tone.ashen.bargain.5",
+   "noctis.dlg.tone.ashen.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.ashen.farewell.1",
+   "noctis.dlg.tone.ashen.farewell.2",
+   "noctis.dlg.tone.ashen.farewell.3",
+   "noctis.dlg.tone.ashen.farewell.4",
+   "noctis.dlg.tone.ashen.farewell.5",
+   "noctis.dlg.tone.ashen.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.ashen.gossip.1",
+   "noctis.dlg.tone.ashen.gossip.2",
+   "noctis.dlg.tone.ashen.gossip.3",
+   "noctis.dlg.tone.ashen.gossip.4",
+   "noctis.dlg.tone.ashen.gossip.5",
+   "noctis.dlg.tone.ashen.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.ashen.grateful.1",
+   "noctis.dlg.tone.ashen.grateful.2",
+   "noctis.dlg.tone.ashen.grateful.3",
+   "noctis.dlg.tone.ashen.grateful.4",
+   "noctis.dlg.tone.ashen.grateful.5",
+   "noctis.dlg.tone.ashen.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.ashen.greet.1",
+   "noctis.dlg.tone.ashen.greet.2",
+   "noctis.dlg.tone.ashen.greet.3",
+   "noctis.dlg.tone.ashen.greet.4",
+   "noctis.dlg.tone.ashen.greet.5",
+   "noctis.dlg.tone.ashen.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.ashen.hostile.1",
+   "noctis.dlg.tone.ashen.hostile.2",
+   "noctis.dlg.tone.ashen.hostile.3",
+   "noctis.dlg.tone.ashen.hostile.4",
+   "noctis.dlg.tone.ashen.hostile.5",
+   "noctis.dlg.tone.ashen.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.ashen.lore_gehena.1",
+   "noctis.dlg.tone.ashen.lore_gehena.2",
+   "noctis.dlg.tone.ashen.lore_gehena.3",
+   "noctis.dlg.tone.ashen.lore_gehena.4",
+   "noctis.dlg.tone.ashen.lore_gehena.5",
+   "noctis.dlg.tone.ashen.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.ashen.moon_full.1",
+   "noctis.dlg.tone.ashen.moon_full.2",
+   "noctis.dlg.tone.ashen.moon_full.3",
+   "noctis.dlg.tone.ashen.moon_full.4",
+   "noctis.dlg.tone.ashen.moon_full.5",
+   "noctis.dlg.tone.ashen.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.ashen.night.1",
+   "noctis.dlg.tone.ashen.night.2",
+   "noctis.dlg.tone.ashen.night.3",
+   "noctis.dlg.tone.ashen.night.4",
+   "noctis.dlg.tone.ashen.night.5",
+   "noctis.dlg.tone.ashen.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.ashen.pity.1",
+   "noctis.dlg.tone.ashen.pity.2",
+   "noctis.dlg.tone.ashen.pity.3",
+   "noctis.dlg.tone.ashen.pity.4",
+   "noctis.dlg.tone.ashen.pity.5",
+   "noctis.dlg.tone.ashen.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.ashen.refuse.1",
+   "noctis.dlg.tone.ashen.refuse.2",
+   "noctis.dlg.tone.ashen.refuse.3",
+   "noctis.dlg.tone.ashen.refuse.4",
+   "noctis.dlg.tone.ashen.refuse.5",
+   "noctis.dlg.tone.ashen.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.ashen.rumour_nemesis.1",
+   "noctis.dlg.tone.ashen.rumour_nemesis.2",
+   "noctis.dlg.tone.ashen.rumour_nemesis.3",
+   "noctis.dlg.tone.ashen.rumour_nemesis.4",
+   "noctis.dlg.tone.ashen.rumour_nemesis.5",
+   "noctis.dlg.tone.ashen.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.ashen.rumour_raid.1",
+   "noctis.dlg.tone.ashen.rumour_raid.2",
+   "noctis.dlg.tone.ashen.rumour_raid.3",
+   "noctis.dlg.tone.ashen.rumour_raid.4",
+   "noctis.dlg.tone.ashen.rumour_raid.5",
+   "noctis.dlg.tone.ashen.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.ashen.rumour_war.1",
+   "noctis.dlg.tone.ashen.rumour_war.2",
+   "noctis.dlg.tone.ashen.rumour_war.3",
+   "noctis.dlg.tone.ashen.rumour_war.4",
+   "noctis.dlg.tone.ashen.rumour_war.5",
+   "noctis.dlg.tone.ashen.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.ashen.secret.1",
+   "noctis.dlg.tone.ashen.secret.2",
+   "noctis.dlg.tone.ashen.secret.3",
+   "noctis.dlg.tone.ashen.secret.4",
+   "noctis.dlg.tone.ashen.secret.5",
+   "noctis.dlg.tone.ashen.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.ashen.town.1",
+   "noctis.dlg.tone.ashen.town.2",
+   "noctis.dlg.tone.ashen.town.3",
+   "noctis.dlg.tone.ashen.town.4",
+   "noctis.dlg.tone.ashen.town.5",
+   "noctis.dlg.tone.ashen.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.ashen.trade_open.1",
+   "noctis.dlg.tone.ashen.trade_open.2",
+   "noctis.dlg.tone.ashen.trade_open.3",
+   "noctis.dlg.tone.ashen.trade_open.4",
+   "noctis.dlg.tone.ashen.trade_open.5",
+   "noctis.dlg.tone.ashen.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.ashen.warn.1",
+   "noctis.dlg.tone.ashen.warn.2",
+   "noctis.dlg.tone.ashen.warn.3",
+   "noctis.dlg.tone.ashen.warn.4",
+   "noctis.dlg.tone.ashen.warn.5",
+   "noctis.dlg.tone.ashen.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.ashen.work_ask.1",
+   "noctis.dlg.tone.ashen.work_ask.2",
+   "noctis.dlg.tone.ashen.work_ask.3",
+   "noctis.dlg.tone.ashen.work_ask.4",
+   "noctis.dlg.tone.ashen.work_ask.5",
+   "noctis.dlg.tone.ashen.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.ashen.work_none.1",
+   "noctis.dlg.tone.ashen.work_none.2",
+   "noctis.dlg.tone.ashen.work_none.3",
+   "noctis.dlg.tone.ashen.work_none.4",
+   "noctis.dlg.tone.ashen.work_none.5",
+   "noctis.dlg.tone.ashen.work_none.6"
+  ]
+ },
+ "bjorn": {
+  "bargain": [
+   "noctis.dlg.tone.bjorn.bargain.1",
+   "noctis.dlg.tone.bjorn.bargain.2",
+   "noctis.dlg.tone.bjorn.bargain.3",
+   "noctis.dlg.tone.bjorn.bargain.4",
+   "noctis.dlg.tone.bjorn.bargain.5",
+   "noctis.dlg.tone.bjorn.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.bjorn.farewell.1",
+   "noctis.dlg.tone.bjorn.farewell.2",
+   "noctis.dlg.tone.bjorn.farewell.3",
+   "noctis.dlg.tone.bjorn.farewell.4",
+   "noctis.dlg.tone.bjorn.farewell.5",
+   "noctis.dlg.tone.bjorn.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.bjorn.gossip.1",
+   "noctis.dlg.tone.bjorn.gossip.2",
+   "noctis.dlg.tone.bjorn.gossip.3",
+   "noctis.dlg.tone.bjorn.gossip.4",
+   "noctis.dlg.tone.bjorn.gossip.5",
+   "noctis.dlg.tone.bjorn.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.bjorn.grateful.1",
+   "noctis.dlg.tone.bjorn.grateful.2",
+   "noctis.dlg.tone.bjorn.grateful.3",
+   "noctis.dlg.tone.bjorn.grateful.4",
+   "noctis.dlg.tone.bjorn.grateful.5",
+   "noctis.dlg.tone.bjorn.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.bjorn.greet.1",
+   "noctis.dlg.tone.bjorn.greet.2",
+   "noctis.dlg.tone.bjorn.greet.3",
+   "noctis.dlg.tone.bjorn.greet.4",
+   "noctis.dlg.tone.bjorn.greet.5",
+   "noctis.dlg.tone.bjorn.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.bjorn.hostile.1",
+   "noctis.dlg.tone.bjorn.hostile.2",
+   "noctis.dlg.tone.bjorn.hostile.3",
+   "noctis.dlg.tone.bjorn.hostile.4",
+   "noctis.dlg.tone.bjorn.hostile.5",
+   "noctis.dlg.tone.bjorn.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.bjorn.lore_gehena.1",
+   "noctis.dlg.tone.bjorn.lore_gehena.2",
+   "noctis.dlg.tone.bjorn.lore_gehena.3",
+   "noctis.dlg.tone.bjorn.lore_gehena.4",
+   "noctis.dlg.tone.bjorn.lore_gehena.5",
+   "noctis.dlg.tone.bjorn.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.bjorn.moon_full.1",
+   "noctis.dlg.tone.bjorn.moon_full.2",
+   "noctis.dlg.tone.bjorn.moon_full.3",
+   "noctis.dlg.tone.bjorn.moon_full.4",
+   "noctis.dlg.tone.bjorn.moon_full.5",
+   "noctis.dlg.tone.bjorn.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.bjorn.night.1",
+   "noctis.dlg.tone.bjorn.night.2",
+   "noctis.dlg.tone.bjorn.night.3",
+   "noctis.dlg.tone.bjorn.night.4",
+   "noctis.dlg.tone.bjorn.night.5",
+   "noctis.dlg.tone.bjorn.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.bjorn.pity.1",
+   "noctis.dlg.tone.bjorn.pity.2",
+   "noctis.dlg.tone.bjorn.pity.3",
+   "noctis.dlg.tone.bjorn.pity.4",
+   "noctis.dlg.tone.bjorn.pity.5",
+   "noctis.dlg.tone.bjorn.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.bjorn.refuse.1",
+   "noctis.dlg.tone.bjorn.refuse.2",
+   "noctis.dlg.tone.bjorn.refuse.3",
+   "noctis.dlg.tone.bjorn.refuse.4",
+   "noctis.dlg.tone.bjorn.refuse.5",
+   "noctis.dlg.tone.bjorn.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.bjorn.rumour_nemesis.1",
+   "noctis.dlg.tone.bjorn.rumour_nemesis.2",
+   "noctis.dlg.tone.bjorn.rumour_nemesis.3",
+   "noctis.dlg.tone.bjorn.rumour_nemesis.4",
+   "noctis.dlg.tone.bjorn.rumour_nemesis.5",
+   "noctis.dlg.tone.bjorn.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.bjorn.rumour_raid.1",
+   "noctis.dlg.tone.bjorn.rumour_raid.2",
+   "noctis.dlg.tone.bjorn.rumour_raid.3",
+   "noctis.dlg.tone.bjorn.rumour_raid.4",
+   "noctis.dlg.tone.bjorn.rumour_raid.5",
+   "noctis.dlg.tone.bjorn.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.bjorn.rumour_war.1",
+   "noctis.dlg.tone.bjorn.rumour_war.2",
+   "noctis.dlg.tone.bjorn.rumour_war.3",
+   "noctis.dlg.tone.bjorn.rumour_war.4",
+   "noctis.dlg.tone.bjorn.rumour_war.5",
+   "noctis.dlg.tone.bjorn.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.bjorn.secret.1",
+   "noctis.dlg.tone.bjorn.secret.2",
+   "noctis.dlg.tone.bjorn.secret.3",
+   "noctis.dlg.tone.bjorn.secret.4",
+   "noctis.dlg.tone.bjorn.secret.5",
+   "noctis.dlg.tone.bjorn.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.bjorn.town.1",
+   "noctis.dlg.tone.bjorn.town.2",
+   "noctis.dlg.tone.bjorn.town.3",
+   "noctis.dlg.tone.bjorn.town.4",
+   "noctis.dlg.tone.bjorn.town.5",
+   "noctis.dlg.tone.bjorn.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.bjorn.trade_open.1",
+   "noctis.dlg.tone.bjorn.trade_open.2",
+   "noctis.dlg.tone.bjorn.trade_open.3",
+   "noctis.dlg.tone.bjorn.trade_open.4",
+   "noctis.dlg.tone.bjorn.trade_open.5",
+   "noctis.dlg.tone.bjorn.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.bjorn.warn.1",
+   "noctis.dlg.tone.bjorn.warn.2",
+   "noctis.dlg.tone.bjorn.warn.3",
+   "noctis.dlg.tone.bjorn.warn.4",
+   "noctis.dlg.tone.bjorn.warn.5",
+   "noctis.dlg.tone.bjorn.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.bjorn.work_ask.1",
+   "noctis.dlg.tone.bjorn.work_ask.2",
+   "noctis.dlg.tone.bjorn.work_ask.3",
+   "noctis.dlg.tone.bjorn.work_ask.4",
+   "noctis.dlg.tone.bjorn.work_ask.5",
+   "noctis.dlg.tone.bjorn.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.bjorn.work_none.1",
+   "noctis.dlg.tone.bjorn.work_none.2",
+   "noctis.dlg.tone.bjorn.work_none.3",
+   "noctis.dlg.tone.bjorn.work_none.4",
+   "noctis.dlg.tone.bjorn.work_none.5",
+   "noctis.dlg.tone.bjorn.work_none.6"
+  ]
+ },
+ "cinder": {
+  "bargain": [
+   "noctis.dlg.tone.cinder.bargain.1",
+   "noctis.dlg.tone.cinder.bargain.2",
+   "noctis.dlg.tone.cinder.bargain.3",
+   "noctis.dlg.tone.cinder.bargain.4",
+   "noctis.dlg.tone.cinder.bargain.5",
+   "noctis.dlg.tone.cinder.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.cinder.farewell.1",
+   "noctis.dlg.tone.cinder.farewell.2",
+   "noctis.dlg.tone.cinder.farewell.3",
+   "noctis.dlg.tone.cinder.farewell.4",
+   "noctis.dlg.tone.cinder.farewell.5",
+   "noctis.dlg.tone.cinder.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.cinder.gossip.1",
+   "noctis.dlg.tone.cinder.gossip.2",
+   "noctis.dlg.tone.cinder.gossip.3",
+   "noctis.dlg.tone.cinder.gossip.4",
+   "noctis.dlg.tone.cinder.gossip.5",
+   "noctis.dlg.tone.cinder.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.cinder.grateful.1",
+   "noctis.dlg.tone.cinder.grateful.2",
+   "noctis.dlg.tone.cinder.grateful.3",
+   "noctis.dlg.tone.cinder.grateful.4",
+   "noctis.dlg.tone.cinder.grateful.5",
+   "noctis.dlg.tone.cinder.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.cinder.greet.1",
+   "noctis.dlg.tone.cinder.greet.2",
+   "noctis.dlg.tone.cinder.greet.3",
+   "noctis.dlg.tone.cinder.greet.4",
+   "noctis.dlg.tone.cinder.greet.5",
+   "noctis.dlg.tone.cinder.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.cinder.hostile.1",
+   "noctis.dlg.tone.cinder.hostile.2",
+   "noctis.dlg.tone.cinder.hostile.3",
+   "noctis.dlg.tone.cinder.hostile.4",
+   "noctis.dlg.tone.cinder.hostile.5",
+   "noctis.dlg.tone.cinder.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.cinder.lore_gehena.1",
+   "noctis.dlg.tone.cinder.lore_gehena.2",
+   "noctis.dlg.tone.cinder.lore_gehena.3",
+   "noctis.dlg.tone.cinder.lore_gehena.4",
+   "noctis.dlg.tone.cinder.lore_gehena.5",
+   "noctis.dlg.tone.cinder.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.cinder.moon_full.1",
+   "noctis.dlg.tone.cinder.moon_full.2",
+   "noctis.dlg.tone.cinder.moon_full.3",
+   "noctis.dlg.tone.cinder.moon_full.4",
+   "noctis.dlg.tone.cinder.moon_full.5",
+   "noctis.dlg.tone.cinder.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.cinder.night.1",
+   "noctis.dlg.tone.cinder.night.2",
+   "noctis.dlg.tone.cinder.night.3",
+   "noctis.dlg.tone.cinder.night.4",
+   "noctis.dlg.tone.cinder.night.5",
+   "noctis.dlg.tone.cinder.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.cinder.pity.1",
+   "noctis.dlg.tone.cinder.pity.2",
+   "noctis.dlg.tone.cinder.pity.3",
+   "noctis.dlg.tone.cinder.pity.4",
+   "noctis.dlg.tone.cinder.pity.5",
+   "noctis.dlg.tone.cinder.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.cinder.refuse.1",
+   "noctis.dlg.tone.cinder.refuse.2",
+   "noctis.dlg.tone.cinder.refuse.3",
+   "noctis.dlg.tone.cinder.refuse.4",
+   "noctis.dlg.tone.cinder.refuse.5",
+   "noctis.dlg.tone.cinder.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.cinder.rumour_nemesis.1",
+   "noctis.dlg.tone.cinder.rumour_nemesis.2",
+   "noctis.dlg.tone.cinder.rumour_nemesis.3",
+   "noctis.dlg.tone.cinder.rumour_nemesis.4",
+   "noctis.dlg.tone.cinder.rumour_nemesis.5",
+   "noctis.dlg.tone.cinder.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.cinder.rumour_raid.1",
+   "noctis.dlg.tone.cinder.rumour_raid.2",
+   "noctis.dlg.tone.cinder.rumour_raid.3",
+   "noctis.dlg.tone.cinder.rumour_raid.4",
+   "noctis.dlg.tone.cinder.rumour_raid.5",
+   "noctis.dlg.tone.cinder.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.cinder.rumour_war.1",
+   "noctis.dlg.tone.cinder.rumour_war.2",
+   "noctis.dlg.tone.cinder.rumour_war.3",
+   "noctis.dlg.tone.cinder.rumour_war.4",
+   "noctis.dlg.tone.cinder.rumour_war.5",
+   "noctis.dlg.tone.cinder.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.cinder.secret.1",
+   "noctis.dlg.tone.cinder.secret.2",
+   "noctis.dlg.tone.cinder.secret.3",
+   "noctis.dlg.tone.cinder.secret.4",
+   "noctis.dlg.tone.cinder.secret.5",
+   "noctis.dlg.tone.cinder.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.cinder.town.1",
+   "noctis.dlg.tone.cinder.town.2",
+   "noctis.dlg.tone.cinder.town.3",
+   "noctis.dlg.tone.cinder.town.4",
+   "noctis.dlg.tone.cinder.town.5",
+   "noctis.dlg.tone.cinder.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.cinder.trade_open.1",
+   "noctis.dlg.tone.cinder.trade_open.2",
+   "noctis.dlg.tone.cinder.trade_open.3",
+   "noctis.dlg.tone.cinder.trade_open.4",
+   "noctis.dlg.tone.cinder.trade_open.5",
+   "noctis.dlg.tone.cinder.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.cinder.warn.1",
+   "noctis.dlg.tone.cinder.warn.2",
+   "noctis.dlg.tone.cinder.warn.3",
+   "noctis.dlg.tone.cinder.warn.4",
+   "noctis.dlg.tone.cinder.warn.5",
+   "noctis.dlg.tone.cinder.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.cinder.work_ask.1",
+   "noctis.dlg.tone.cinder.work_ask.2",
+   "noctis.dlg.tone.cinder.work_ask.3",
+   "noctis.dlg.tone.cinder.work_ask.4",
+   "noctis.dlg.tone.cinder.work_ask.5",
+   "noctis.dlg.tone.cinder.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.cinder.work_none.1",
+   "noctis.dlg.tone.cinder.work_none.2",
+   "noctis.dlg.tone.cinder.work_none.3",
+   "noctis.dlg.tone.cinder.work_none.4",
+   "noctis.dlg.tone.cinder.work_none.5",
+   "noctis.dlg.tone.cinder.work_none.6"
+  ]
+ },
+ "dawn": {
+  "bargain": [
+   "noctis.dlg.tone.dawn.bargain.1",
+   "noctis.dlg.tone.dawn.bargain.2",
+   "noctis.dlg.tone.dawn.bargain.3",
+   "noctis.dlg.tone.dawn.bargain.4",
+   "noctis.dlg.tone.dawn.bargain.5",
+   "noctis.dlg.tone.dawn.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.dawn.farewell.1",
+   "noctis.dlg.tone.dawn.farewell.2",
+   "noctis.dlg.tone.dawn.farewell.3",
+   "noctis.dlg.tone.dawn.farewell.4",
+   "noctis.dlg.tone.dawn.farewell.5",
+   "noctis.dlg.tone.dawn.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.dawn.gossip.1",
+   "noctis.dlg.tone.dawn.gossip.2",
+   "noctis.dlg.tone.dawn.gossip.3",
+   "noctis.dlg.tone.dawn.gossip.4",
+   "noctis.dlg.tone.dawn.gossip.5",
+   "noctis.dlg.tone.dawn.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.dawn.grateful.1",
+   "noctis.dlg.tone.dawn.grateful.2",
+   "noctis.dlg.tone.dawn.grateful.3",
+   "noctis.dlg.tone.dawn.grateful.4",
+   "noctis.dlg.tone.dawn.grateful.5",
+   "noctis.dlg.tone.dawn.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.dawn.greet.1",
+   "noctis.dlg.tone.dawn.greet.2",
+   "noctis.dlg.tone.dawn.greet.3",
+   "noctis.dlg.tone.dawn.greet.4",
+   "noctis.dlg.tone.dawn.greet.5",
+   "noctis.dlg.tone.dawn.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.dawn.hostile.1",
+   "noctis.dlg.tone.dawn.hostile.2",
+   "noctis.dlg.tone.dawn.hostile.3",
+   "noctis.dlg.tone.dawn.hostile.4",
+   "noctis.dlg.tone.dawn.hostile.5",
+   "noctis.dlg.tone.dawn.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.dawn.lore_gehena.1",
+   "noctis.dlg.tone.dawn.lore_gehena.2",
+   "noctis.dlg.tone.dawn.lore_gehena.3",
+   "noctis.dlg.tone.dawn.lore_gehena.4",
+   "noctis.dlg.tone.dawn.lore_gehena.5",
+   "noctis.dlg.tone.dawn.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.dawn.moon_full.1",
+   "noctis.dlg.tone.dawn.moon_full.2",
+   "noctis.dlg.tone.dawn.moon_full.3",
+   "noctis.dlg.tone.dawn.moon_full.4",
+   "noctis.dlg.tone.dawn.moon_full.5",
+   "noctis.dlg.tone.dawn.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.dawn.night.1",
+   "noctis.dlg.tone.dawn.night.2",
+   "noctis.dlg.tone.dawn.night.3",
+   "noctis.dlg.tone.dawn.night.4",
+   "noctis.dlg.tone.dawn.night.5",
+   "noctis.dlg.tone.dawn.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.dawn.pity.1",
+   "noctis.dlg.tone.dawn.pity.2",
+   "noctis.dlg.tone.dawn.pity.3",
+   "noctis.dlg.tone.dawn.pity.4",
+   "noctis.dlg.tone.dawn.pity.5",
+   "noctis.dlg.tone.dawn.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.dawn.refuse.1",
+   "noctis.dlg.tone.dawn.refuse.2",
+   "noctis.dlg.tone.dawn.refuse.3",
+   "noctis.dlg.tone.dawn.refuse.4",
+   "noctis.dlg.tone.dawn.refuse.5",
+   "noctis.dlg.tone.dawn.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.dawn.rumour_nemesis.1",
+   "noctis.dlg.tone.dawn.rumour_nemesis.2",
+   "noctis.dlg.tone.dawn.rumour_nemesis.3",
+   "noctis.dlg.tone.dawn.rumour_nemesis.4",
+   "noctis.dlg.tone.dawn.rumour_nemesis.5",
+   "noctis.dlg.tone.dawn.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.dawn.rumour_raid.1",
+   "noctis.dlg.tone.dawn.rumour_raid.2",
+   "noctis.dlg.tone.dawn.rumour_raid.3",
+   "noctis.dlg.tone.dawn.rumour_raid.4",
+   "noctis.dlg.tone.dawn.rumour_raid.5",
+   "noctis.dlg.tone.dawn.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.dawn.rumour_war.1",
+   "noctis.dlg.tone.dawn.rumour_war.2",
+   "noctis.dlg.tone.dawn.rumour_war.3",
+   "noctis.dlg.tone.dawn.rumour_war.4",
+   "noctis.dlg.tone.dawn.rumour_war.5",
+   "noctis.dlg.tone.dawn.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.dawn.secret.1",
+   "noctis.dlg.tone.dawn.secret.2",
+   "noctis.dlg.tone.dawn.secret.3",
+   "noctis.dlg.tone.dawn.secret.4",
+   "noctis.dlg.tone.dawn.secret.5",
+   "noctis.dlg.tone.dawn.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.dawn.town.1",
+   "noctis.dlg.tone.dawn.town.2",
+   "noctis.dlg.tone.dawn.town.3",
+   "noctis.dlg.tone.dawn.town.4",
+   "noctis.dlg.tone.dawn.town.5",
+   "noctis.dlg.tone.dawn.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.dawn.trade_open.1",
+   "noctis.dlg.tone.dawn.trade_open.2",
+   "noctis.dlg.tone.dawn.trade_open.3",
+   "noctis.dlg.tone.dawn.trade_open.4",
+   "noctis.dlg.tone.dawn.trade_open.5",
+   "noctis.dlg.tone.dawn.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.dawn.warn.1",
+   "noctis.dlg.tone.dawn.warn.2",
+   "noctis.dlg.tone.dawn.warn.3",
+   "noctis.dlg.tone.dawn.warn.4",
+   "noctis.dlg.tone.dawn.warn.5",
+   "noctis.dlg.tone.dawn.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.dawn.work_ask.1",
+   "noctis.dlg.tone.dawn.work_ask.2",
+   "noctis.dlg.tone.dawn.work_ask.3",
+   "noctis.dlg.tone.dawn.work_ask.4",
+   "noctis.dlg.tone.dawn.work_ask.5",
+   "noctis.dlg.tone.dawn.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.dawn.work_none.1",
+   "noctis.dlg.tone.dawn.work_none.2",
+   "noctis.dlg.tone.dawn.work_none.3",
+   "noctis.dlg.tone.dawn.work_none.4",
+   "noctis.dlg.tone.dawn.work_none.5",
+   "noctis.dlg.tone.dawn.work_none.6"
+  ]
+ },
+ "frostfang": {
+  "bargain": [
+   "noctis.dlg.tone.frostfang.bargain.1",
+   "noctis.dlg.tone.frostfang.bargain.2",
+   "noctis.dlg.tone.frostfang.bargain.3",
+   "noctis.dlg.tone.frostfang.bargain.4",
+   "noctis.dlg.tone.frostfang.bargain.5",
+   "noctis.dlg.tone.frostfang.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.frostfang.farewell.1",
+   "noctis.dlg.tone.frostfang.farewell.2",
+   "noctis.dlg.tone.frostfang.farewell.3",
+   "noctis.dlg.tone.frostfang.farewell.4",
+   "noctis.dlg.tone.frostfang.farewell.5",
+   "noctis.dlg.tone.frostfang.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.frostfang.gossip.1",
+   "noctis.dlg.tone.frostfang.gossip.2",
+   "noctis.dlg.tone.frostfang.gossip.3",
+   "noctis.dlg.tone.frostfang.gossip.4",
+   "noctis.dlg.tone.frostfang.gossip.5",
+   "noctis.dlg.tone.frostfang.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.frostfang.grateful.1",
+   "noctis.dlg.tone.frostfang.grateful.2",
+   "noctis.dlg.tone.frostfang.grateful.3",
+   "noctis.dlg.tone.frostfang.grateful.4",
+   "noctis.dlg.tone.frostfang.grateful.5",
+   "noctis.dlg.tone.frostfang.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.frostfang.greet.1",
+   "noctis.dlg.tone.frostfang.greet.2",
+   "noctis.dlg.tone.frostfang.greet.3",
+   "noctis.dlg.tone.frostfang.greet.4",
+   "noctis.dlg.tone.frostfang.greet.5",
+   "noctis.dlg.tone.frostfang.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.frostfang.hostile.1",
+   "noctis.dlg.tone.frostfang.hostile.2",
+   "noctis.dlg.tone.frostfang.hostile.3",
+   "noctis.dlg.tone.frostfang.hostile.4",
+   "noctis.dlg.tone.frostfang.hostile.5",
+   "noctis.dlg.tone.frostfang.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.frostfang.lore_gehena.1",
+   "noctis.dlg.tone.frostfang.lore_gehena.2",
+   "noctis.dlg.tone.frostfang.lore_gehena.3",
+   "noctis.dlg.tone.frostfang.lore_gehena.4",
+   "noctis.dlg.tone.frostfang.lore_gehena.5",
+   "noctis.dlg.tone.frostfang.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.frostfang.moon_full.1",
+   "noctis.dlg.tone.frostfang.moon_full.2",
+   "noctis.dlg.tone.frostfang.moon_full.3",
+   "noctis.dlg.tone.frostfang.moon_full.4",
+   "noctis.dlg.tone.frostfang.moon_full.5",
+   "noctis.dlg.tone.frostfang.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.frostfang.night.1",
+   "noctis.dlg.tone.frostfang.night.2",
+   "noctis.dlg.tone.frostfang.night.3",
+   "noctis.dlg.tone.frostfang.night.4",
+   "noctis.dlg.tone.frostfang.night.5",
+   "noctis.dlg.tone.frostfang.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.frostfang.pity.1",
+   "noctis.dlg.tone.frostfang.pity.2",
+   "noctis.dlg.tone.frostfang.pity.3",
+   "noctis.dlg.tone.frostfang.pity.4",
+   "noctis.dlg.tone.frostfang.pity.5",
+   "noctis.dlg.tone.frostfang.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.frostfang.refuse.1",
+   "noctis.dlg.tone.frostfang.refuse.2",
+   "noctis.dlg.tone.frostfang.refuse.3",
+   "noctis.dlg.tone.frostfang.refuse.4",
+   "noctis.dlg.tone.frostfang.refuse.5",
+   "noctis.dlg.tone.frostfang.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.frostfang.rumour_nemesis.1",
+   "noctis.dlg.tone.frostfang.rumour_nemesis.2",
+   "noctis.dlg.tone.frostfang.rumour_nemesis.3",
+   "noctis.dlg.tone.frostfang.rumour_nemesis.4",
+   "noctis.dlg.tone.frostfang.rumour_nemesis.5",
+   "noctis.dlg.tone.frostfang.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.frostfang.rumour_raid.1",
+   "noctis.dlg.tone.frostfang.rumour_raid.2",
+   "noctis.dlg.tone.frostfang.rumour_raid.3",
+   "noctis.dlg.tone.frostfang.rumour_raid.4",
+   "noctis.dlg.tone.frostfang.rumour_raid.5",
+   "noctis.dlg.tone.frostfang.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.frostfang.rumour_war.1",
+   "noctis.dlg.tone.frostfang.rumour_war.2",
+   "noctis.dlg.tone.frostfang.rumour_war.3",
+   "noctis.dlg.tone.frostfang.rumour_war.4",
+   "noctis.dlg.tone.frostfang.rumour_war.5",
+   "noctis.dlg.tone.frostfang.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.frostfang.secret.1",
+   "noctis.dlg.tone.frostfang.secret.2",
+   "noctis.dlg.tone.frostfang.secret.3",
+   "noctis.dlg.tone.frostfang.secret.4",
+   "noctis.dlg.tone.frostfang.secret.5",
+   "noctis.dlg.tone.frostfang.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.frostfang.town.1",
+   "noctis.dlg.tone.frostfang.town.2",
+   "noctis.dlg.tone.frostfang.town.3",
+   "noctis.dlg.tone.frostfang.town.4",
+   "noctis.dlg.tone.frostfang.town.5",
+   "noctis.dlg.tone.frostfang.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.frostfang.trade_open.1",
+   "noctis.dlg.tone.frostfang.trade_open.2",
+   "noctis.dlg.tone.frostfang.trade_open.3",
+   "noctis.dlg.tone.frostfang.trade_open.4",
+   "noctis.dlg.tone.frostfang.trade_open.5",
+   "noctis.dlg.tone.frostfang.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.frostfang.warn.1",
+   "noctis.dlg.tone.frostfang.warn.2",
+   "noctis.dlg.tone.frostfang.warn.3",
+   "noctis.dlg.tone.frostfang.warn.4",
+   "noctis.dlg.tone.frostfang.warn.5",
+   "noctis.dlg.tone.frostfang.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.frostfang.work_ask.1",
+   "noctis.dlg.tone.frostfang.work_ask.2",
+   "noctis.dlg.tone.frostfang.work_ask.3",
+   "noctis.dlg.tone.frostfang.work_ask.4",
+   "noctis.dlg.tone.frostfang.work_ask.5",
+   "noctis.dlg.tone.frostfang.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.frostfang.work_none.1",
+   "noctis.dlg.tone.frostfang.work_none.2",
+   "noctis.dlg.tone.frostfang.work_none.3",
+   "noctis.dlg.tone.frostfang.work_none.4",
+   "noctis.dlg.tone.frostfang.work_none.5",
+   "noctis.dlg.tone.frostfang.work_none.6"
+  ]
+ },
+ "house": {
+  "bargain": [
+   "noctis.dlg.tone.house.bargain.1",
+   "noctis.dlg.tone.house.bargain.2",
+   "noctis.dlg.tone.house.bargain.3",
+   "noctis.dlg.tone.house.bargain.4",
+   "noctis.dlg.tone.house.bargain.5",
+   "noctis.dlg.tone.house.bargain.6"
+  ],
+  "curse_off": [
+   "noctis.dlg.tone.house.curse_off.1",
+   "noctis.dlg.tone.house.curse_off.2",
+   "noctis.dlg.tone.house.curse_off.3",
+   "noctis.dlg.tone.house.curse_off.4",
+   "noctis.dlg.tone.house.curse_off.5",
+   "noctis.dlg.tone.house.curse_off.6"
+  ],
+  "day": [
+   "noctis.dlg.tone.house.day.1",
+   "noctis.dlg.tone.house.day.2",
+   "noctis.dlg.tone.house.day.3",
+   "noctis.dlg.tone.house.day.4",
+   "noctis.dlg.tone.house.day.5",
+   "noctis.dlg.tone.house.day.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.house.farewell.1",
+   "noctis.dlg.tone.house.farewell.2",
+   "noctis.dlg.tone.house.farewell.3",
+   "noctis.dlg.tone.house.farewell.4",
+   "noctis.dlg.tone.house.farewell.5",
+   "noctis.dlg.tone.house.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.house.gossip.1",
+   "noctis.dlg.tone.house.gossip.2",
+   "noctis.dlg.tone.house.gossip.3",
+   "noctis.dlg.tone.house.gossip.4",
+   "noctis.dlg.tone.house.gossip.5",
+   "noctis.dlg.tone.house.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.house.grateful.1",
+   "noctis.dlg.tone.house.grateful.2",
+   "noctis.dlg.tone.house.grateful.3",
+   "noctis.dlg.tone.house.grateful.4",
+   "noctis.dlg.tone.house.grateful.5",
+   "noctis.dlg.tone.house.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.house.greet.1",
+   "noctis.dlg.tone.house.greet.2",
+   "noctis.dlg.tone.house.greet.3",
+   "noctis.dlg.tone.house.greet.4",
+   "noctis.dlg.tone.house.greet.5",
+   "noctis.dlg.tone.house.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.house.hostile.1",
+   "noctis.dlg.tone.house.hostile.2",
+   "noctis.dlg.tone.house.hostile.3",
+   "noctis.dlg.tone.house.hostile.4",
+   "noctis.dlg.tone.house.hostile.5",
+   "noctis.dlg.tone.house.hostile.6"
+  ],
+  "lore_bloodline": [
+   "noctis.dlg.tone.house.lore_bloodline.1",
+   "noctis.dlg.tone.house.lore_bloodline.2",
+   "noctis.dlg.tone.house.lore_bloodline.3",
+   "noctis.dlg.tone.house.lore_bloodline.4",
+   "noctis.dlg.tone.house.lore_bloodline.5",
+   "noctis.dlg.tone.house.lore_bloodline.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.house.lore_gehena.1",
+   "noctis.dlg.tone.house.lore_gehena.2",
+   "noctis.dlg.tone.house.lore_gehena.3",
+   "noctis.dlg.tone.house.lore_gehena.4",
+   "noctis.dlg.tone.house.lore_gehena.5",
+   "noctis.dlg.tone.house.lore_gehena.6"
+  ],
+  "lore_hunters": [
+   "noctis.dlg.tone.house.lore_hunters.1",
+   "noctis.dlg.tone.house.lore_hunters.2",
+   "noctis.dlg.tone.house.lore_hunters.3",
+   "noctis.dlg.tone.house.lore_hunters.4",
+   "noctis.dlg.tone.house.lore_hunters.5",
+   "noctis.dlg.tone.house.lore_hunters.6"
+  ],
+  "lore_limiar": [
+   "noctis.dlg.tone.house.lore_limiar.1",
+   "noctis.dlg.tone.house.lore_limiar.2",
+   "noctis.dlg.tone.house.lore_limiar.3",
+   "noctis.dlg.tone.house.lore_limiar.4",
+   "noctis.dlg.tone.house.lore_limiar.5",
+   "noctis.dlg.tone.house.lore_limiar.6"
+  ],
+  "lore_masquerade": [
+   "noctis.dlg.tone.house.lore_masquerade.1",
+   "noctis.dlg.tone.house.lore_masquerade.2",
+   "noctis.dlg.tone.house.lore_masquerade.3",
+   "noctis.dlg.tone.house.lore_masquerade.4",
+   "noctis.dlg.tone.house.lore_masquerade.5",
+   "noctis.dlg.tone.house.lore_masquerade.6"
+  ],
+  "lore_wolves": [
+   "noctis.dlg.tone.house.lore_wolves.1",
+   "noctis.dlg.tone.house.lore_wolves.2",
+   "noctis.dlg.tone.house.lore_wolves.3",
+   "noctis.dlg.tone.house.lore_wolves.4",
+   "noctis.dlg.tone.house.lore_wolves.5",
+   "noctis.dlg.tone.house.lore_wolves.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.house.moon_full.1",
+   "noctis.dlg.tone.house.moon_full.2",
+   "noctis.dlg.tone.house.moon_full.3",
+   "noctis.dlg.tone.house.moon_full.4",
+   "noctis.dlg.tone.house.moon_full.5",
+   "noctis.dlg.tone.house.moon_full.6"
+  ],
+  "moon_new": [
+   "noctis.dlg.tone.house.moon_new.1",
+   "noctis.dlg.tone.house.moon_new.2",
+   "noctis.dlg.tone.house.moon_new.3",
+   "noctis.dlg.tone.house.moon_new.4",
+   "noctis.dlg.tone.house.moon_new.5",
+   "noctis.dlg.tone.house.moon_new.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.house.night.1",
+   "noctis.dlg.tone.house.night.2",
+   "noctis.dlg.tone.house.night.3",
+   "noctis.dlg.tone.house.night.4",
+   "noctis.dlg.tone.house.night.5",
+   "noctis.dlg.tone.house.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.house.pity.1",
+   "noctis.dlg.tone.house.pity.2",
+   "noctis.dlg.tone.house.pity.3",
+   "noctis.dlg.tone.house.pity.4",
+   "noctis.dlg.tone.house.pity.5",
+   "noctis.dlg.tone.house.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.house.refuse.1",
+   "noctis.dlg.tone.house.refuse.2",
+   "noctis.dlg.tone.house.refuse.3",
+   "noctis.dlg.tone.house.refuse.4",
+   "noctis.dlg.tone.house.refuse.5",
+   "noctis.dlg.tone.house.refuse.6"
+  ],
+  "rumour_famine": [
+   "noctis.dlg.tone.house.rumour_famine.1",
+   "noctis.dlg.tone.house.rumour_famine.2",
+   "noctis.dlg.tone.house.rumour_famine.3",
+   "noctis.dlg.tone.house.rumour_famine.4",
+   "noctis.dlg.tone.house.rumour_famine.5",
+   "noctis.dlg.tone.house.rumour_famine.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.house.rumour_nemesis.1",
+   "noctis.dlg.tone.house.rumour_nemesis.2",
+   "noctis.dlg.tone.house.rumour_nemesis.3",
+   "noctis.dlg.tone.house.rumour_nemesis.4",
+   "noctis.dlg.tone.house.rumour_nemesis.5",
+   "noctis.dlg.tone.house.rumour_nemesis.6"
+  ],
+  "rumour_peace": [
+   "noctis.dlg.tone.house.rumour_peace.1",
+   "noctis.dlg.tone.house.rumour_peace.2",
+   "noctis.dlg.tone.house.rumour_peace.3",
+   "noctis.dlg.tone.house.rumour_peace.4",
+   "noctis.dlg.tone.house.rumour_peace.5",
+   "noctis.dlg.tone.house.rumour_peace.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.house.rumour_raid.1",
+   "noctis.dlg.tone.house.rumour_raid.2",
+   "noctis.dlg.tone.house.rumour_raid.3",
+   "noctis.dlg.tone.house.rumour_raid.4",
+   "noctis.dlg.tone.house.rumour_raid.5",
+   "noctis.dlg.tone.house.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.house.rumour_war.1",
+   "noctis.dlg.tone.house.rumour_war.2",
+   "noctis.dlg.tone.house.rumour_war.3",
+   "noctis.dlg.tone.house.rumour_war.4",
+   "noctis.dlg.tone.house.rumour_war.5",
+   "noctis.dlg.tone.house.rumour_war.6"
+  ],
+  "rumour_wealth": [
+   "noctis.dlg.tone.house.rumour_wealth.1",
+   "noctis.dlg.tone.house.rumour_wealth.2",
+   "noctis.dlg.tone.house.rumour_wealth.3",
+   "noctis.dlg.tone.house.rumour_wealth.4",
+   "noctis.dlg.tone.house.rumour_wealth.5",
+   "noctis.dlg.tone.house.rumour_wealth.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.house.secret.1",
+   "noctis.dlg.tone.house.secret.2",
+   "noctis.dlg.tone.house.secret.3",
+   "noctis.dlg.tone.house.secret.4",
+   "noctis.dlg.tone.house.secret.5",
+   "noctis.dlg.tone.house.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.house.town.1",
+   "noctis.dlg.tone.house.town.2",
+   "noctis.dlg.tone.house.town.3",
+   "noctis.dlg.tone.house.town.4",
+   "noctis.dlg.tone.house.town.5",
+   "noctis.dlg.tone.house.town.6"
+  ],
+  "trade_buy": [
+   "noctis.dlg.tone.house.trade_buy.1",
+   "noctis.dlg.tone.house.trade_buy.2",
+   "noctis.dlg.tone.house.trade_buy.3",
+   "noctis.dlg.tone.house.trade_buy.4",
+   "noctis.dlg.tone.house.trade_buy.5",
+   "noctis.dlg.tone.house.trade_buy.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.house.trade_open.1",
+   "noctis.dlg.tone.house.trade_open.2",
+   "noctis.dlg.tone.house.trade_open.3",
+   "noctis.dlg.tone.house.trade_open.4",
+   "noctis.dlg.tone.house.trade_open.5",
+   "noctis.dlg.tone.house.trade_open.6"
+  ],
+  "trade_poor": [
+   "noctis.dlg.tone.house.trade_poor.1",
+   "noctis.dlg.tone.house.trade_poor.2",
+   "noctis.dlg.tone.house.trade_poor.3",
+   "noctis.dlg.tone.house.trade_poor.4",
+   "noctis.dlg.tone.house.trade_poor.5",
+   "noctis.dlg.tone.house.trade_poor.6"
+  ],
+  "trade_sell": [
+   "noctis.dlg.tone.house.trade_sell.1",
+   "noctis.dlg.tone.house.trade_sell.2",
+   "noctis.dlg.tone.house.trade_sell.3",
+   "noctis.dlg.tone.house.trade_sell.4",
+   "noctis.dlg.tone.house.trade_sell.5",
+   "noctis.dlg.tone.house.trade_sell.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.house.warn.1",
+   "noctis.dlg.tone.house.warn.2",
+   "noctis.dlg.tone.house.warn.3",
+   "noctis.dlg.tone.house.warn.4",
+   "noctis.dlg.tone.house.warn.5",
+   "noctis.dlg.tone.house.warn.6"
+  ],
+  "weather": [
+   "noctis.dlg.tone.house.weather.1",
+   "noctis.dlg.tone.house.weather.2",
+   "noctis.dlg.tone.house.weather.3",
+   "noctis.dlg.tone.house.weather.4",
+   "noctis.dlg.tone.house.weather.5",
+   "noctis.dlg.tone.house.weather.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.house.work_ask.1",
+   "noctis.dlg.tone.house.work_ask.2",
+   "noctis.dlg.tone.house.work_ask.3",
+   "noctis.dlg.tone.house.work_ask.4",
+   "noctis.dlg.tone.house.work_ask.5",
+   "noctis.dlg.tone.house.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.house.work_none.1",
+   "noctis.dlg.tone.house.work_none.2",
+   "noctis.dlg.tone.house.work_none.3",
+   "noctis.dlg.tone.house.work_none.4",
+   "noctis.dlg.tone.house.work_none.5",
+   "noctis.dlg.tone.house.work_none.6"
+  ],
+  "work_thanks": [
+   "noctis.dlg.tone.house.work_thanks.1",
+   "noctis.dlg.tone.house.work_thanks.2",
+   "noctis.dlg.tone.house.work_thanks.3",
+   "noctis.dlg.tone.house.work_thanks.4",
+   "noctis.dlg.tone.house.work_thanks.5",
+   "noctis.dlg.tone.house.work_thanks.6"
+  ]
+ },
+ "order": {
+  "bargain": [
+   "noctis.dlg.tone.order.bargain.1",
+   "noctis.dlg.tone.order.bargain.2",
+   "noctis.dlg.tone.order.bargain.3",
+   "noctis.dlg.tone.order.bargain.4",
+   "noctis.dlg.tone.order.bargain.5",
+   "noctis.dlg.tone.order.bargain.6"
+  ],
+  "curse_off": [
+   "noctis.dlg.tone.order.curse_off.1",
+   "noctis.dlg.tone.order.curse_off.2",
+   "noctis.dlg.tone.order.curse_off.3",
+   "noctis.dlg.tone.order.curse_off.4",
+   "noctis.dlg.tone.order.curse_off.5",
+   "noctis.dlg.tone.order.curse_off.6"
+  ],
+  "day": [
+   "noctis.dlg.tone.order.day.1",
+   "noctis.dlg.tone.order.day.2",
+   "noctis.dlg.tone.order.day.3",
+   "noctis.dlg.tone.order.day.4",
+   "noctis.dlg.tone.order.day.5",
+   "noctis.dlg.tone.order.day.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.order.farewell.1",
+   "noctis.dlg.tone.order.farewell.2",
+   "noctis.dlg.tone.order.farewell.3",
+   "noctis.dlg.tone.order.farewell.4",
+   "noctis.dlg.tone.order.farewell.5",
+   "noctis.dlg.tone.order.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.order.gossip.1",
+   "noctis.dlg.tone.order.gossip.2",
+   "noctis.dlg.tone.order.gossip.3",
+   "noctis.dlg.tone.order.gossip.4",
+   "noctis.dlg.tone.order.gossip.5",
+   "noctis.dlg.tone.order.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.order.grateful.1",
+   "noctis.dlg.tone.order.grateful.2",
+   "noctis.dlg.tone.order.grateful.3",
+   "noctis.dlg.tone.order.grateful.4",
+   "noctis.dlg.tone.order.grateful.5",
+   "noctis.dlg.tone.order.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.order.greet.1",
+   "noctis.dlg.tone.order.greet.2",
+   "noctis.dlg.tone.order.greet.3",
+   "noctis.dlg.tone.order.greet.4",
+   "noctis.dlg.tone.order.greet.5",
+   "noctis.dlg.tone.order.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.order.hostile.1",
+   "noctis.dlg.tone.order.hostile.2",
+   "noctis.dlg.tone.order.hostile.3",
+   "noctis.dlg.tone.order.hostile.4",
+   "noctis.dlg.tone.order.hostile.5",
+   "noctis.dlg.tone.order.hostile.6"
+  ],
+  "lore_bloodline": [
+   "noctis.dlg.tone.order.lore_bloodline.1",
+   "noctis.dlg.tone.order.lore_bloodline.2",
+   "noctis.dlg.tone.order.lore_bloodline.3",
+   "noctis.dlg.tone.order.lore_bloodline.4",
+   "noctis.dlg.tone.order.lore_bloodline.5",
+   "noctis.dlg.tone.order.lore_bloodline.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.order.lore_gehena.1",
+   "noctis.dlg.tone.order.lore_gehena.2",
+   "noctis.dlg.tone.order.lore_gehena.3",
+   "noctis.dlg.tone.order.lore_gehena.4",
+   "noctis.dlg.tone.order.lore_gehena.5",
+   "noctis.dlg.tone.order.lore_gehena.6"
+  ],
+  "lore_hunters": [
+   "noctis.dlg.tone.order.lore_hunters.1",
+   "noctis.dlg.tone.order.lore_hunters.2",
+   "noctis.dlg.tone.order.lore_hunters.3",
+   "noctis.dlg.tone.order.lore_hunters.4",
+   "noctis.dlg.tone.order.lore_hunters.5",
+   "noctis.dlg.tone.order.lore_hunters.6"
+  ],
+  "lore_limiar": [
+   "noctis.dlg.tone.order.lore_limiar.1",
+   "noctis.dlg.tone.order.lore_limiar.2",
+   "noctis.dlg.tone.order.lore_limiar.3",
+   "noctis.dlg.tone.order.lore_limiar.4",
+   "noctis.dlg.tone.order.lore_limiar.5",
+   "noctis.dlg.tone.order.lore_limiar.6"
+  ],
+  "lore_masquerade": [
+   "noctis.dlg.tone.order.lore_masquerade.1",
+   "noctis.dlg.tone.order.lore_masquerade.2",
+   "noctis.dlg.tone.order.lore_masquerade.3",
+   "noctis.dlg.tone.order.lore_masquerade.4",
+   "noctis.dlg.tone.order.lore_masquerade.5",
+   "noctis.dlg.tone.order.lore_masquerade.6"
+  ],
+  "lore_wolves": [
+   "noctis.dlg.tone.order.lore_wolves.1",
+   "noctis.dlg.tone.order.lore_wolves.2",
+   "noctis.dlg.tone.order.lore_wolves.3",
+   "noctis.dlg.tone.order.lore_wolves.4",
+   "noctis.dlg.tone.order.lore_wolves.5",
+   "noctis.dlg.tone.order.lore_wolves.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.order.moon_full.1",
+   "noctis.dlg.tone.order.moon_full.2",
+   "noctis.dlg.tone.order.moon_full.3",
+   "noctis.dlg.tone.order.moon_full.4",
+   "noctis.dlg.tone.order.moon_full.5",
+   "noctis.dlg.tone.order.moon_full.6"
+  ],
+  "moon_new": [
+   "noctis.dlg.tone.order.moon_new.1",
+   "noctis.dlg.tone.order.moon_new.2",
+   "noctis.dlg.tone.order.moon_new.3",
+   "noctis.dlg.tone.order.moon_new.4",
+   "noctis.dlg.tone.order.moon_new.5",
+   "noctis.dlg.tone.order.moon_new.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.order.night.1",
+   "noctis.dlg.tone.order.night.2",
+   "noctis.dlg.tone.order.night.3",
+   "noctis.dlg.tone.order.night.4",
+   "noctis.dlg.tone.order.night.5",
+   "noctis.dlg.tone.order.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.order.pity.1",
+   "noctis.dlg.tone.order.pity.2",
+   "noctis.dlg.tone.order.pity.3",
+   "noctis.dlg.tone.order.pity.4",
+   "noctis.dlg.tone.order.pity.5",
+   "noctis.dlg.tone.order.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.order.refuse.1",
+   "noctis.dlg.tone.order.refuse.2",
+   "noctis.dlg.tone.order.refuse.3",
+   "noctis.dlg.tone.order.refuse.4",
+   "noctis.dlg.tone.order.refuse.5",
+   "noctis.dlg.tone.order.refuse.6"
+  ],
+  "rumour_famine": [
+   "noctis.dlg.tone.order.rumour_famine.1",
+   "noctis.dlg.tone.order.rumour_famine.2",
+   "noctis.dlg.tone.order.rumour_famine.3",
+   "noctis.dlg.tone.order.rumour_famine.4",
+   "noctis.dlg.tone.order.rumour_famine.5",
+   "noctis.dlg.tone.order.rumour_famine.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.order.rumour_nemesis.1",
+   "noctis.dlg.tone.order.rumour_nemesis.2",
+   "noctis.dlg.tone.order.rumour_nemesis.3",
+   "noctis.dlg.tone.order.rumour_nemesis.4",
+   "noctis.dlg.tone.order.rumour_nemesis.5",
+   "noctis.dlg.tone.order.rumour_nemesis.6"
+  ],
+  "rumour_peace": [
+   "noctis.dlg.tone.order.rumour_peace.1",
+   "noctis.dlg.tone.order.rumour_peace.2",
+   "noctis.dlg.tone.order.rumour_peace.3",
+   "noctis.dlg.tone.order.rumour_peace.4",
+   "noctis.dlg.tone.order.rumour_peace.5",
+   "noctis.dlg.tone.order.rumour_peace.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.order.rumour_raid.1",
+   "noctis.dlg.tone.order.rumour_raid.2",
+   "noctis.dlg.tone.order.rumour_raid.3",
+   "noctis.dlg.tone.order.rumour_raid.4",
+   "noctis.dlg.tone.order.rumour_raid.5",
+   "noctis.dlg.tone.order.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.order.rumour_war.1",
+   "noctis.dlg.tone.order.rumour_war.2",
+   "noctis.dlg.tone.order.rumour_war.3",
+   "noctis.dlg.tone.order.rumour_war.4",
+   "noctis.dlg.tone.order.rumour_war.5",
+   "noctis.dlg.tone.order.rumour_war.6"
+  ],
+  "rumour_wealth": [
+   "noctis.dlg.tone.order.rumour_wealth.1",
+   "noctis.dlg.tone.order.rumour_wealth.2",
+   "noctis.dlg.tone.order.rumour_wealth.3",
+   "noctis.dlg.tone.order.rumour_wealth.4",
+   "noctis.dlg.tone.order.rumour_wealth.5",
+   "noctis.dlg.tone.order.rumour_wealth.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.order.secret.1",
+   "noctis.dlg.tone.order.secret.2",
+   "noctis.dlg.tone.order.secret.3",
+   "noctis.dlg.tone.order.secret.4",
+   "noctis.dlg.tone.order.secret.5",
+   "noctis.dlg.tone.order.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.order.town.1",
+   "noctis.dlg.tone.order.town.2",
+   "noctis.dlg.tone.order.town.3",
+   "noctis.dlg.tone.order.town.4",
+   "noctis.dlg.tone.order.town.5",
+   "noctis.dlg.tone.order.town.6"
+  ],
+  "trade_buy": [
+   "noctis.dlg.tone.order.trade_buy.1",
+   "noctis.dlg.tone.order.trade_buy.2",
+   "noctis.dlg.tone.order.trade_buy.3",
+   "noctis.dlg.tone.order.trade_buy.4",
+   "noctis.dlg.tone.order.trade_buy.5",
+   "noctis.dlg.tone.order.trade_buy.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.order.trade_open.1",
+   "noctis.dlg.tone.order.trade_open.2",
+   "noctis.dlg.tone.order.trade_open.3",
+   "noctis.dlg.tone.order.trade_open.4",
+   "noctis.dlg.tone.order.trade_open.5",
+   "noctis.dlg.tone.order.trade_open.6"
+  ],
+  "trade_poor": [
+   "noctis.dlg.tone.order.trade_poor.1",
+   "noctis.dlg.tone.order.trade_poor.2",
+   "noctis.dlg.tone.order.trade_poor.3",
+   "noctis.dlg.tone.order.trade_poor.4",
+   "noctis.dlg.tone.order.trade_poor.5",
+   "noctis.dlg.tone.order.trade_poor.6"
+  ],
+  "trade_sell": [
+   "noctis.dlg.tone.order.trade_sell.1",
+   "noctis.dlg.tone.order.trade_sell.2",
+   "noctis.dlg.tone.order.trade_sell.3",
+   "noctis.dlg.tone.order.trade_sell.4",
+   "noctis.dlg.tone.order.trade_sell.5",
+   "noctis.dlg.tone.order.trade_sell.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.order.warn.1",
+   "noctis.dlg.tone.order.warn.2",
+   "noctis.dlg.tone.order.warn.3",
+   "noctis.dlg.tone.order.warn.4",
+   "noctis.dlg.tone.order.warn.5",
+   "noctis.dlg.tone.order.warn.6"
+  ],
+  "weather": [
+   "noctis.dlg.tone.order.weather.1",
+   "noctis.dlg.tone.order.weather.2",
+   "noctis.dlg.tone.order.weather.3",
+   "noctis.dlg.tone.order.weather.4",
+   "noctis.dlg.tone.order.weather.5",
+   "noctis.dlg.tone.order.weather.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.order.work_ask.1",
+   "noctis.dlg.tone.order.work_ask.2",
+   "noctis.dlg.tone.order.work_ask.3",
+   "noctis.dlg.tone.order.work_ask.4",
+   "noctis.dlg.tone.order.work_ask.5",
+   "noctis.dlg.tone.order.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.order.work_none.1",
+   "noctis.dlg.tone.order.work_none.2",
+   "noctis.dlg.tone.order.work_none.3",
+   "noctis.dlg.tone.order.work_none.4",
+   "noctis.dlg.tone.order.work_none.5",
+   "noctis.dlg.tone.order.work_none.6"
+  ],
+  "work_thanks": [
+   "noctis.dlg.tone.order.work_thanks.1",
+   "noctis.dlg.tone.order.work_thanks.2",
+   "noctis.dlg.tone.order.work_thanks.3",
+   "noctis.dlg.tone.order.work_thanks.4",
+   "noctis.dlg.tone.order.work_thanks.5",
+   "noctis.dlg.tone.order.work_thanks.6"
+  ]
+ },
+ "pack": {
+  "bargain": [
+   "noctis.dlg.tone.pack.bargain.1",
+   "noctis.dlg.tone.pack.bargain.2",
+   "noctis.dlg.tone.pack.bargain.3",
+   "noctis.dlg.tone.pack.bargain.4",
+   "noctis.dlg.tone.pack.bargain.5",
+   "noctis.dlg.tone.pack.bargain.6"
+  ],
+  "curse_off": [
+   "noctis.dlg.tone.pack.curse_off.1",
+   "noctis.dlg.tone.pack.curse_off.2",
+   "noctis.dlg.tone.pack.curse_off.3",
+   "noctis.dlg.tone.pack.curse_off.4",
+   "noctis.dlg.tone.pack.curse_off.5",
+   "noctis.dlg.tone.pack.curse_off.6"
+  ],
+  "day": [
+   "noctis.dlg.tone.pack.day.1",
+   "noctis.dlg.tone.pack.day.2",
+   "noctis.dlg.tone.pack.day.3",
+   "noctis.dlg.tone.pack.day.4",
+   "noctis.dlg.tone.pack.day.5",
+   "noctis.dlg.tone.pack.day.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.pack.farewell.1",
+   "noctis.dlg.tone.pack.farewell.2",
+   "noctis.dlg.tone.pack.farewell.3",
+   "noctis.dlg.tone.pack.farewell.4",
+   "noctis.dlg.tone.pack.farewell.5",
+   "noctis.dlg.tone.pack.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.pack.gossip.1",
+   "noctis.dlg.tone.pack.gossip.2",
+   "noctis.dlg.tone.pack.gossip.3",
+   "noctis.dlg.tone.pack.gossip.4",
+   "noctis.dlg.tone.pack.gossip.5",
+   "noctis.dlg.tone.pack.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.pack.grateful.1",
+   "noctis.dlg.tone.pack.grateful.2",
+   "noctis.dlg.tone.pack.grateful.3",
+   "noctis.dlg.tone.pack.grateful.4",
+   "noctis.dlg.tone.pack.grateful.5",
+   "noctis.dlg.tone.pack.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.pack.greet.1",
+   "noctis.dlg.tone.pack.greet.2",
+   "noctis.dlg.tone.pack.greet.3",
+   "noctis.dlg.tone.pack.greet.4",
+   "noctis.dlg.tone.pack.greet.5",
+   "noctis.dlg.tone.pack.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.pack.hostile.1",
+   "noctis.dlg.tone.pack.hostile.2",
+   "noctis.dlg.tone.pack.hostile.3",
+   "noctis.dlg.tone.pack.hostile.4",
+   "noctis.dlg.tone.pack.hostile.5",
+   "noctis.dlg.tone.pack.hostile.6"
+  ],
+  "lore_bloodline": [
+   "noctis.dlg.tone.pack.lore_bloodline.1",
+   "noctis.dlg.tone.pack.lore_bloodline.2",
+   "noctis.dlg.tone.pack.lore_bloodline.3",
+   "noctis.dlg.tone.pack.lore_bloodline.4",
+   "noctis.dlg.tone.pack.lore_bloodline.5",
+   "noctis.dlg.tone.pack.lore_bloodline.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.pack.lore_gehena.1",
+   "noctis.dlg.tone.pack.lore_gehena.2",
+   "noctis.dlg.tone.pack.lore_gehena.3",
+   "noctis.dlg.tone.pack.lore_gehena.4",
+   "noctis.dlg.tone.pack.lore_gehena.5",
+   "noctis.dlg.tone.pack.lore_gehena.6"
+  ],
+  "lore_hunters": [
+   "noctis.dlg.tone.pack.lore_hunters.1",
+   "noctis.dlg.tone.pack.lore_hunters.2",
+   "noctis.dlg.tone.pack.lore_hunters.3",
+   "noctis.dlg.tone.pack.lore_hunters.4",
+   "noctis.dlg.tone.pack.lore_hunters.5",
+   "noctis.dlg.tone.pack.lore_hunters.6"
+  ],
+  "lore_limiar": [
+   "noctis.dlg.tone.pack.lore_limiar.1",
+   "noctis.dlg.tone.pack.lore_limiar.2",
+   "noctis.dlg.tone.pack.lore_limiar.3",
+   "noctis.dlg.tone.pack.lore_limiar.4",
+   "noctis.dlg.tone.pack.lore_limiar.5",
+   "noctis.dlg.tone.pack.lore_limiar.6"
+  ],
+  "lore_masquerade": [
+   "noctis.dlg.tone.pack.lore_masquerade.1",
+   "noctis.dlg.tone.pack.lore_masquerade.2",
+   "noctis.dlg.tone.pack.lore_masquerade.3",
+   "noctis.dlg.tone.pack.lore_masquerade.4",
+   "noctis.dlg.tone.pack.lore_masquerade.5",
+   "noctis.dlg.tone.pack.lore_masquerade.6"
+  ],
+  "lore_wolves": [
+   "noctis.dlg.tone.pack.lore_wolves.1",
+   "noctis.dlg.tone.pack.lore_wolves.2",
+   "noctis.dlg.tone.pack.lore_wolves.3",
+   "noctis.dlg.tone.pack.lore_wolves.4",
+   "noctis.dlg.tone.pack.lore_wolves.5",
+   "noctis.dlg.tone.pack.lore_wolves.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.pack.moon_full.1",
+   "noctis.dlg.tone.pack.moon_full.2",
+   "noctis.dlg.tone.pack.moon_full.3",
+   "noctis.dlg.tone.pack.moon_full.4",
+   "noctis.dlg.tone.pack.moon_full.5",
+   "noctis.dlg.tone.pack.moon_full.6"
+  ],
+  "moon_new": [
+   "noctis.dlg.tone.pack.moon_new.1",
+   "noctis.dlg.tone.pack.moon_new.2",
+   "noctis.dlg.tone.pack.moon_new.3",
+   "noctis.dlg.tone.pack.moon_new.4",
+   "noctis.dlg.tone.pack.moon_new.5",
+   "noctis.dlg.tone.pack.moon_new.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.pack.night.1",
+   "noctis.dlg.tone.pack.night.2",
+   "noctis.dlg.tone.pack.night.3",
+   "noctis.dlg.tone.pack.night.4",
+   "noctis.dlg.tone.pack.night.5",
+   "noctis.dlg.tone.pack.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.pack.pity.1",
+   "noctis.dlg.tone.pack.pity.2",
+   "noctis.dlg.tone.pack.pity.3",
+   "noctis.dlg.tone.pack.pity.4",
+   "noctis.dlg.tone.pack.pity.5",
+   "noctis.dlg.tone.pack.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.pack.refuse.1",
+   "noctis.dlg.tone.pack.refuse.2",
+   "noctis.dlg.tone.pack.refuse.3",
+   "noctis.dlg.tone.pack.refuse.4",
+   "noctis.dlg.tone.pack.refuse.5",
+   "noctis.dlg.tone.pack.refuse.6"
+  ],
+  "rumour_famine": [
+   "noctis.dlg.tone.pack.rumour_famine.1",
+   "noctis.dlg.tone.pack.rumour_famine.2",
+   "noctis.dlg.tone.pack.rumour_famine.3",
+   "noctis.dlg.tone.pack.rumour_famine.4",
+   "noctis.dlg.tone.pack.rumour_famine.5",
+   "noctis.dlg.tone.pack.rumour_famine.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.pack.rumour_nemesis.1",
+   "noctis.dlg.tone.pack.rumour_nemesis.2",
+   "noctis.dlg.tone.pack.rumour_nemesis.3",
+   "noctis.dlg.tone.pack.rumour_nemesis.4",
+   "noctis.dlg.tone.pack.rumour_nemesis.5",
+   "noctis.dlg.tone.pack.rumour_nemesis.6"
+  ],
+  "rumour_peace": [
+   "noctis.dlg.tone.pack.rumour_peace.1",
+   "noctis.dlg.tone.pack.rumour_peace.2",
+   "noctis.dlg.tone.pack.rumour_peace.3",
+   "noctis.dlg.tone.pack.rumour_peace.4",
+   "noctis.dlg.tone.pack.rumour_peace.5",
+   "noctis.dlg.tone.pack.rumour_peace.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.pack.rumour_raid.1",
+   "noctis.dlg.tone.pack.rumour_raid.2",
+   "noctis.dlg.tone.pack.rumour_raid.3",
+   "noctis.dlg.tone.pack.rumour_raid.4",
+   "noctis.dlg.tone.pack.rumour_raid.5",
+   "noctis.dlg.tone.pack.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.pack.rumour_war.1",
+   "noctis.dlg.tone.pack.rumour_war.2",
+   "noctis.dlg.tone.pack.rumour_war.3",
+   "noctis.dlg.tone.pack.rumour_war.4",
+   "noctis.dlg.tone.pack.rumour_war.5",
+   "noctis.dlg.tone.pack.rumour_war.6"
+  ],
+  "rumour_wealth": [
+   "noctis.dlg.tone.pack.rumour_wealth.1",
+   "noctis.dlg.tone.pack.rumour_wealth.2",
+   "noctis.dlg.tone.pack.rumour_wealth.3",
+   "noctis.dlg.tone.pack.rumour_wealth.4",
+   "noctis.dlg.tone.pack.rumour_wealth.5",
+   "noctis.dlg.tone.pack.rumour_wealth.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.pack.secret.1",
+   "noctis.dlg.tone.pack.secret.2",
+   "noctis.dlg.tone.pack.secret.3",
+   "noctis.dlg.tone.pack.secret.4",
+   "noctis.dlg.tone.pack.secret.5",
+   "noctis.dlg.tone.pack.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.pack.town.1",
+   "noctis.dlg.tone.pack.town.2",
+   "noctis.dlg.tone.pack.town.3",
+   "noctis.dlg.tone.pack.town.4",
+   "noctis.dlg.tone.pack.town.5",
+   "noctis.dlg.tone.pack.town.6"
+  ],
+  "trade_buy": [
+   "noctis.dlg.tone.pack.trade_buy.1",
+   "noctis.dlg.tone.pack.trade_buy.2",
+   "noctis.dlg.tone.pack.trade_buy.3",
+   "noctis.dlg.tone.pack.trade_buy.4",
+   "noctis.dlg.tone.pack.trade_buy.5",
+   "noctis.dlg.tone.pack.trade_buy.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.pack.trade_open.1",
+   "noctis.dlg.tone.pack.trade_open.2",
+   "noctis.dlg.tone.pack.trade_open.3",
+   "noctis.dlg.tone.pack.trade_open.4",
+   "noctis.dlg.tone.pack.trade_open.5",
+   "noctis.dlg.tone.pack.trade_open.6"
+  ],
+  "trade_poor": [
+   "noctis.dlg.tone.pack.trade_poor.1",
+   "noctis.dlg.tone.pack.trade_poor.2",
+   "noctis.dlg.tone.pack.trade_poor.3",
+   "noctis.dlg.tone.pack.trade_poor.4",
+   "noctis.dlg.tone.pack.trade_poor.5",
+   "noctis.dlg.tone.pack.trade_poor.6"
+  ],
+  "trade_sell": [
+   "noctis.dlg.tone.pack.trade_sell.1",
+   "noctis.dlg.tone.pack.trade_sell.2",
+   "noctis.dlg.tone.pack.trade_sell.3",
+   "noctis.dlg.tone.pack.trade_sell.4",
+   "noctis.dlg.tone.pack.trade_sell.5",
+   "noctis.dlg.tone.pack.trade_sell.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.pack.warn.1",
+   "noctis.dlg.tone.pack.warn.2",
+   "noctis.dlg.tone.pack.warn.3",
+   "noctis.dlg.tone.pack.warn.4",
+   "noctis.dlg.tone.pack.warn.5",
+   "noctis.dlg.tone.pack.warn.6"
+  ],
+  "weather": [
+   "noctis.dlg.tone.pack.weather.1",
+   "noctis.dlg.tone.pack.weather.2",
+   "noctis.dlg.tone.pack.weather.3",
+   "noctis.dlg.tone.pack.weather.4",
+   "noctis.dlg.tone.pack.weather.5",
+   "noctis.dlg.tone.pack.weather.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.pack.work_ask.1",
+   "noctis.dlg.tone.pack.work_ask.2",
+   "noctis.dlg.tone.pack.work_ask.3",
+   "noctis.dlg.tone.pack.work_ask.4",
+   "noctis.dlg.tone.pack.work_ask.5",
+   "noctis.dlg.tone.pack.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.pack.work_none.1",
+   "noctis.dlg.tone.pack.work_none.2",
+   "noctis.dlg.tone.pack.work_none.3",
+   "noctis.dlg.tone.pack.work_none.4",
+   "noctis.dlg.tone.pack.work_none.5",
+   "noctis.dlg.tone.pack.work_none.6"
+  ],
+  "work_thanks": [
+   "noctis.dlg.tone.pack.work_thanks.1",
+   "noctis.dlg.tone.pack.work_thanks.2",
+   "noctis.dlg.tone.pack.work_thanks.3",
+   "noctis.dlg.tone.pack.work_thanks.4",
+   "noctis.dlg.tone.pack.work_thanks.5",
+   "noctis.dlg.tone.pack.work_thanks.6"
+  ]
+ },
+ "pale": {
+  "bargain": [
+   "noctis.dlg.tone.pale.bargain.1",
+   "noctis.dlg.tone.pale.bargain.2",
+   "noctis.dlg.tone.pale.bargain.3",
+   "noctis.dlg.tone.pale.bargain.4",
+   "noctis.dlg.tone.pale.bargain.5",
+   "noctis.dlg.tone.pale.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.pale.farewell.1",
+   "noctis.dlg.tone.pale.farewell.2",
+   "noctis.dlg.tone.pale.farewell.3",
+   "noctis.dlg.tone.pale.farewell.4",
+   "noctis.dlg.tone.pale.farewell.5",
+   "noctis.dlg.tone.pale.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.pale.gossip.1",
+   "noctis.dlg.tone.pale.gossip.2",
+   "noctis.dlg.tone.pale.gossip.3",
+   "noctis.dlg.tone.pale.gossip.4",
+   "noctis.dlg.tone.pale.gossip.5",
+   "noctis.dlg.tone.pale.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.pale.grateful.1",
+   "noctis.dlg.tone.pale.grateful.2",
+   "noctis.dlg.tone.pale.grateful.3",
+   "noctis.dlg.tone.pale.grateful.4",
+   "noctis.dlg.tone.pale.grateful.5",
+   "noctis.dlg.tone.pale.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.pale.greet.1",
+   "noctis.dlg.tone.pale.greet.2",
+   "noctis.dlg.tone.pale.greet.3",
+   "noctis.dlg.tone.pale.greet.4",
+   "noctis.dlg.tone.pale.greet.5",
+   "noctis.dlg.tone.pale.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.pale.hostile.1",
+   "noctis.dlg.tone.pale.hostile.2",
+   "noctis.dlg.tone.pale.hostile.3",
+   "noctis.dlg.tone.pale.hostile.4",
+   "noctis.dlg.tone.pale.hostile.5",
+   "noctis.dlg.tone.pale.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.pale.lore_gehena.1",
+   "noctis.dlg.tone.pale.lore_gehena.2",
+   "noctis.dlg.tone.pale.lore_gehena.3",
+   "noctis.dlg.tone.pale.lore_gehena.4",
+   "noctis.dlg.tone.pale.lore_gehena.5",
+   "noctis.dlg.tone.pale.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.pale.moon_full.1",
+   "noctis.dlg.tone.pale.moon_full.2",
+   "noctis.dlg.tone.pale.moon_full.3",
+   "noctis.dlg.tone.pale.moon_full.4",
+   "noctis.dlg.tone.pale.moon_full.5",
+   "noctis.dlg.tone.pale.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.pale.night.1",
+   "noctis.dlg.tone.pale.night.2",
+   "noctis.dlg.tone.pale.night.3",
+   "noctis.dlg.tone.pale.night.4",
+   "noctis.dlg.tone.pale.night.5",
+   "noctis.dlg.tone.pale.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.pale.pity.1",
+   "noctis.dlg.tone.pale.pity.2",
+   "noctis.dlg.tone.pale.pity.3",
+   "noctis.dlg.tone.pale.pity.4",
+   "noctis.dlg.tone.pale.pity.5",
+   "noctis.dlg.tone.pale.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.pale.refuse.1",
+   "noctis.dlg.tone.pale.refuse.2",
+   "noctis.dlg.tone.pale.refuse.3",
+   "noctis.dlg.tone.pale.refuse.4",
+   "noctis.dlg.tone.pale.refuse.5",
+   "noctis.dlg.tone.pale.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.pale.rumour_nemesis.1",
+   "noctis.dlg.tone.pale.rumour_nemesis.2",
+   "noctis.dlg.tone.pale.rumour_nemesis.3",
+   "noctis.dlg.tone.pale.rumour_nemesis.4",
+   "noctis.dlg.tone.pale.rumour_nemesis.5",
+   "noctis.dlg.tone.pale.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.pale.rumour_raid.1",
+   "noctis.dlg.tone.pale.rumour_raid.2",
+   "noctis.dlg.tone.pale.rumour_raid.3",
+   "noctis.dlg.tone.pale.rumour_raid.4",
+   "noctis.dlg.tone.pale.rumour_raid.5",
+   "noctis.dlg.tone.pale.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.pale.rumour_war.1",
+   "noctis.dlg.tone.pale.rumour_war.2",
+   "noctis.dlg.tone.pale.rumour_war.3",
+   "noctis.dlg.tone.pale.rumour_war.4",
+   "noctis.dlg.tone.pale.rumour_war.5",
+   "noctis.dlg.tone.pale.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.pale.secret.1",
+   "noctis.dlg.tone.pale.secret.2",
+   "noctis.dlg.tone.pale.secret.3",
+   "noctis.dlg.tone.pale.secret.4",
+   "noctis.dlg.tone.pale.secret.5",
+   "noctis.dlg.tone.pale.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.pale.town.1",
+   "noctis.dlg.tone.pale.town.2",
+   "noctis.dlg.tone.pale.town.3",
+   "noctis.dlg.tone.pale.town.4",
+   "noctis.dlg.tone.pale.town.5",
+   "noctis.dlg.tone.pale.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.pale.trade_open.1",
+   "noctis.dlg.tone.pale.trade_open.2",
+   "noctis.dlg.tone.pale.trade_open.3",
+   "noctis.dlg.tone.pale.trade_open.4",
+   "noctis.dlg.tone.pale.trade_open.5",
+   "noctis.dlg.tone.pale.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.pale.warn.1",
+   "noctis.dlg.tone.pale.warn.2",
+   "noctis.dlg.tone.pale.warn.3",
+   "noctis.dlg.tone.pale.warn.4",
+   "noctis.dlg.tone.pale.warn.5",
+   "noctis.dlg.tone.pale.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.pale.work_ask.1",
+   "noctis.dlg.tone.pale.work_ask.2",
+   "noctis.dlg.tone.pale.work_ask.3",
+   "noctis.dlg.tone.pale.work_ask.4",
+   "noctis.dlg.tone.pale.work_ask.5",
+   "noctis.dlg.tone.pale.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.pale.work_none.1",
+   "noctis.dlg.tone.pale.work_none.2",
+   "noctis.dlg.tone.pale.work_none.3",
+   "noctis.dlg.tone.pale.work_none.4",
+   "noctis.dlg.tone.pale.work_none.5",
+   "noctis.dlg.tone.pale.work_none.6"
+  ]
+ },
+ "penitent": {
+  "bargain": [
+   "noctis.dlg.tone.penitent.bargain.1",
+   "noctis.dlg.tone.penitent.bargain.2",
+   "noctis.dlg.tone.penitent.bargain.3",
+   "noctis.dlg.tone.penitent.bargain.4",
+   "noctis.dlg.tone.penitent.bargain.5",
+   "noctis.dlg.tone.penitent.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.penitent.farewell.1",
+   "noctis.dlg.tone.penitent.farewell.2",
+   "noctis.dlg.tone.penitent.farewell.3",
+   "noctis.dlg.tone.penitent.farewell.4",
+   "noctis.dlg.tone.penitent.farewell.5",
+   "noctis.dlg.tone.penitent.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.penitent.gossip.1",
+   "noctis.dlg.tone.penitent.gossip.2",
+   "noctis.dlg.tone.penitent.gossip.3",
+   "noctis.dlg.tone.penitent.gossip.4",
+   "noctis.dlg.tone.penitent.gossip.5",
+   "noctis.dlg.tone.penitent.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.penitent.grateful.1",
+   "noctis.dlg.tone.penitent.grateful.2",
+   "noctis.dlg.tone.penitent.grateful.3",
+   "noctis.dlg.tone.penitent.grateful.4",
+   "noctis.dlg.tone.penitent.grateful.5",
+   "noctis.dlg.tone.penitent.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.penitent.greet.1",
+   "noctis.dlg.tone.penitent.greet.2",
+   "noctis.dlg.tone.penitent.greet.3",
+   "noctis.dlg.tone.penitent.greet.4",
+   "noctis.dlg.tone.penitent.greet.5",
+   "noctis.dlg.tone.penitent.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.penitent.hostile.1",
+   "noctis.dlg.tone.penitent.hostile.2",
+   "noctis.dlg.tone.penitent.hostile.3",
+   "noctis.dlg.tone.penitent.hostile.4",
+   "noctis.dlg.tone.penitent.hostile.5",
+   "noctis.dlg.tone.penitent.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.penitent.lore_gehena.1",
+   "noctis.dlg.tone.penitent.lore_gehena.2",
+   "noctis.dlg.tone.penitent.lore_gehena.3",
+   "noctis.dlg.tone.penitent.lore_gehena.4",
+   "noctis.dlg.tone.penitent.lore_gehena.5",
+   "noctis.dlg.tone.penitent.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.penitent.moon_full.1",
+   "noctis.dlg.tone.penitent.moon_full.2",
+   "noctis.dlg.tone.penitent.moon_full.3",
+   "noctis.dlg.tone.penitent.moon_full.4",
+   "noctis.dlg.tone.penitent.moon_full.5",
+   "noctis.dlg.tone.penitent.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.penitent.night.1",
+   "noctis.dlg.tone.penitent.night.2",
+   "noctis.dlg.tone.penitent.night.3",
+   "noctis.dlg.tone.penitent.night.4",
+   "noctis.dlg.tone.penitent.night.5",
+   "noctis.dlg.tone.penitent.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.penitent.pity.1",
+   "noctis.dlg.tone.penitent.pity.2",
+   "noctis.dlg.tone.penitent.pity.3",
+   "noctis.dlg.tone.penitent.pity.4",
+   "noctis.dlg.tone.penitent.pity.5",
+   "noctis.dlg.tone.penitent.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.penitent.refuse.1",
+   "noctis.dlg.tone.penitent.refuse.2",
+   "noctis.dlg.tone.penitent.refuse.3",
+   "noctis.dlg.tone.penitent.refuse.4",
+   "noctis.dlg.tone.penitent.refuse.5",
+   "noctis.dlg.tone.penitent.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.penitent.rumour_nemesis.1",
+   "noctis.dlg.tone.penitent.rumour_nemesis.2",
+   "noctis.dlg.tone.penitent.rumour_nemesis.3",
+   "noctis.dlg.tone.penitent.rumour_nemesis.4",
+   "noctis.dlg.tone.penitent.rumour_nemesis.5",
+   "noctis.dlg.tone.penitent.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.penitent.rumour_raid.1",
+   "noctis.dlg.tone.penitent.rumour_raid.2",
+   "noctis.dlg.tone.penitent.rumour_raid.3",
+   "noctis.dlg.tone.penitent.rumour_raid.4",
+   "noctis.dlg.tone.penitent.rumour_raid.5",
+   "noctis.dlg.tone.penitent.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.penitent.rumour_war.1",
+   "noctis.dlg.tone.penitent.rumour_war.2",
+   "noctis.dlg.tone.penitent.rumour_war.3",
+   "noctis.dlg.tone.penitent.rumour_war.4",
+   "noctis.dlg.tone.penitent.rumour_war.5",
+   "noctis.dlg.tone.penitent.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.penitent.secret.1",
+   "noctis.dlg.tone.penitent.secret.2",
+   "noctis.dlg.tone.penitent.secret.3",
+   "noctis.dlg.tone.penitent.secret.4",
+   "noctis.dlg.tone.penitent.secret.5",
+   "noctis.dlg.tone.penitent.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.penitent.town.1",
+   "noctis.dlg.tone.penitent.town.2",
+   "noctis.dlg.tone.penitent.town.3",
+   "noctis.dlg.tone.penitent.town.4",
+   "noctis.dlg.tone.penitent.town.5",
+   "noctis.dlg.tone.penitent.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.penitent.trade_open.1",
+   "noctis.dlg.tone.penitent.trade_open.2",
+   "noctis.dlg.tone.penitent.trade_open.3",
+   "noctis.dlg.tone.penitent.trade_open.4",
+   "noctis.dlg.tone.penitent.trade_open.5",
+   "noctis.dlg.tone.penitent.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.penitent.warn.1",
+   "noctis.dlg.tone.penitent.warn.2",
+   "noctis.dlg.tone.penitent.warn.3",
+   "noctis.dlg.tone.penitent.warn.4",
+   "noctis.dlg.tone.penitent.warn.5",
+   "noctis.dlg.tone.penitent.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.penitent.work_ask.1",
+   "noctis.dlg.tone.penitent.work_ask.2",
+   "noctis.dlg.tone.penitent.work_ask.3",
+   "noctis.dlg.tone.penitent.work_ask.4",
+   "noctis.dlg.tone.penitent.work_ask.5",
+   "noctis.dlg.tone.penitent.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.penitent.work_none.1",
+   "noctis.dlg.tone.penitent.work_none.2",
+   "noctis.dlg.tone.penitent.work_none.3",
+   "noctis.dlg.tone.penitent.work_none.4",
+   "noctis.dlg.tone.penitent.work_none.5",
+   "noctis.dlg.tone.penitent.work_none.6"
+  ]
+ },
+ "rumour": {
+  "aldric_doubt": [
+   "noctis.dlg.tone.rumour.aldric_doubt.1",
+   "noctis.dlg.tone.rumour.aldric_doubt.2",
+   "noctis.dlg.tone.rumour.aldric_doubt.3",
+   "noctis.dlg.tone.rumour.aldric_doubt.4"
+  ],
+  "ashbook": [
+   "noctis.dlg.tone.rumour.ashbook.1",
+   "noctis.dlg.tone.rumour.ashbook.2",
+   "noctis.dlg.tone.rumour.ashbook.3",
+   "noctis.dlg.tone.rumour.ashbook.4"
+  ],
+  "ashen_relic": [
+   "noctis.dlg.tone.rumour.ashen_relic.1",
+   "noctis.dlg.tone.rumour.ashen_relic.2",
+   "noctis.dlg.tone.rumour.ashen_relic.3",
+   "noctis.dlg.tone.rumour.ashen_relic.4"
+  ],
+  "aud_mad": [
+   "noctis.dlg.tone.rumour.aud_mad.1",
+   "noctis.dlg.tone.rumour.aud_mad.2",
+   "noctis.dlg.tone.rumour.aud_mad.3",
+   "noctis.dlg.tone.rumour.aud_mad.4"
+  ],
+  "bellamy_cellar": [
+   "noctis.dlg.tone.rumour.bellamy_cellar.1",
+   "noctis.dlg.tone.rumour.bellamy_cellar.2",
+   "noctis.dlg.tone.rumour.bellamy_cellar.3",
+   "noctis.dlg.tone.rumour.bellamy_cellar.4"
+  ],
+  "bjarnulf_chained": [
+   "noctis.dlg.tone.rumour.bjarnulf_chained.1",
+   "noctis.dlg.tone.rumour.bjarnulf_chained.2",
+   "noctis.dlg.tone.rumour.bjarnulf_chained.3",
+   "noctis.dlg.tone.rumour.bjarnulf_chained.4"
+  ],
+  "bjorn_saga_false": [
+   "noctis.dlg.tone.rumour.bjorn_saga_false.1",
+   "noctis.dlg.tone.rumour.bjorn_saga_false.2",
+   "noctis.dlg.tone.rumour.bjorn_saga_false.3",
+   "noctis.dlg.tone.rumour.bjorn_saga_false.4"
+  ],
+  "blood_moon_omen": [
+   "noctis.dlg.tone.rumour.blood_moon_omen.1",
+   "noctis.dlg.tone.rumour.blood_moon_omen.2",
+   "noctis.dlg.tone.rumour.blood_moon_omen.3",
+   "noctis.dlg.tone.rumour.blood_moon_omen.4"
+  ],
+  "calliope_leaks": [
+   "noctis.dlg.tone.rumour.calliope_leaks.1",
+   "noctis.dlg.tone.rumour.calliope_leaks.2",
+   "noctis.dlg.tone.rumour.calliope_leaks.3",
+   "noctis.dlg.tone.rumour.calliope_leaks.4"
+  ],
+  "chw_carried_death": [
+   "noctis.dlg.tone.rumour.chw_carried_death.1",
+   "noctis.dlg.tone.rumour.chw_carried_death.2",
+   "noctis.dlg.tone.rumour.chw_carried_death.3",
+   "noctis.dlg.tone.rumour.chw_carried_death.4"
+  ],
+  "cinder_pyres": [
+   "noctis.dlg.tone.rumour.cinder_pyres.1",
+   "noctis.dlg.tone.rumour.cinder_pyres.2",
+   "noctis.dlg.tone.rumour.cinder_pyres.3",
+   "noctis.dlg.tone.rumour.cinder_pyres.4"
+  ],
+  "confessions_book": [
+   "noctis.dlg.tone.rumour.confessions_book.1",
+   "noctis.dlg.tone.rumour.confessions_book.2",
+   "noctis.dlg.tone.rumour.confessions_book.3",
+   "noctis.dlg.tone.rumour.confessions_book.4"
+  ],
+  "court_wine_numb": [
+   "noctis.dlg.tone.rumour.court_wine_numb.1",
+   "noctis.dlg.tone.rumour.court_wine_numb.2",
+   "noctis.dlg.tone.rumour.court_wine_numb.3",
+   "noctis.dlg.tone.rumour.court_wine_numb.4"
+  ],
+  "ferryman_toll": [
+   "noctis.dlg.tone.rumour.ferryman_toll.1",
+   "noctis.dlg.tone.rumour.ferryman_toll.2",
+   "noctis.dlg.tone.rumour.ferryman_toll.3",
+   "noctis.dlg.tone.rumour.ferryman_toll.4"
+  ],
+  "frost_law_cub": [
+   "noctis.dlg.tone.rumour.frost_law_cub.1",
+   "noctis.dlg.tone.rumour.frost_law_cub.2",
+   "noctis.dlg.tone.rumour.frost_law_cub.3",
+   "noctis.dlg.tone.rumour.frost_law_cub.4"
+  ],
+  "frost_tally_vesper": [
+   "noctis.dlg.tone.rumour.frost_tally_vesper.1",
+   "noctis.dlg.tone.rumour.frost_tally_vesper.2",
+   "noctis.dlg.tone.rumour.frost_tally_vesper.3",
+   "noctis.dlg.tone.rumour.frost_tally_vesper.4"
+  ],
+  "hale_hidden_brother": [
+   "noctis.dlg.tone.rumour.hale_hidden_brother.1",
+   "noctis.dlg.tone.rumour.hale_hidden_brother.2",
+   "noctis.dlg.tone.rumour.hale_hidden_brother.3",
+   "noctis.dlg.tone.rumour.hale_hidden_brother.4"
+  ],
+  "hospice_cure_lie": [
+   "noctis.dlg.tone.rumour.hospice_cure_lie.1",
+   "noctis.dlg.tone.rumour.hospice_cure_lie.2",
+   "noctis.dlg.tone.rumour.hospice_cure_lie.3",
+   "noctis.dlg.tone.rumour.hospice_cure_lie.4"
+  ],
+  "hrodulf_scar": [
+   "noctis.dlg.tone.rumour.hrodulf_scar.1",
+   "noctis.dlg.tone.rumour.hrodulf_scar.2",
+   "noctis.dlg.tone.rumour.hrodulf_scar.3",
+   "noctis.dlg.tone.rumour.hrodulf_scar.4"
+  ],
+  "hunt_inquisitor_comes": [
+   "noctis.dlg.tone.rumour.hunt_inquisitor_comes.1",
+   "noctis.dlg.tone.rumour.hunt_inquisitor_comes.2",
+   "noctis.dlg.tone.rumour.hunt_inquisitor_comes.3",
+   "noctis.dlg.tone.rumour.hunt_inquisitor_comes.4"
+  ],
+  "ilyra_scullion_court": [
+   "noctis.dlg.tone.rumour.ilyra_scullion_court.1",
+   "noctis.dlg.tone.rumour.ilyra_scullion_court.2",
+   "noctis.dlg.tone.rumour.ilyra_scullion_court.3",
+   "noctis.dlg.tone.rumour.ilyra_scullion_court.4"
+  ],
+  "ilyra_thorn_brooches": [
+   "noctis.dlg.tone.rumour.ilyra_thorn_brooches.1",
+   "noctis.dlg.tone.rumour.ilyra_thorn_brooches.2",
+   "noctis.dlg.tone.rumour.ilyra_thorn_brooches.3",
+   "noctis.dlg.tone.rumour.ilyra_thorn_brooches.4"
+  ],
+  "kings_bargain": [
+   "noctis.dlg.tone.rumour.kings_bargain.1",
+   "noctis.dlg.tone.rumour.kings_bargain.2",
+   "noctis.dlg.tone.rumour.kings_bargain.3",
+   "noctis.dlg.tone.rumour.kings_bargain.4"
+  ],
+  "maren_pledge": [
+   "noctis.dlg.tone.rumour.maren_pledge.1",
+   "noctis.dlg.tone.rumour.maren_pledge.2",
+   "noctis.dlg.tone.rumour.maren_pledge.3",
+   "noctis.dlg.tone.rumour.maren_pledge.4"
+  ],
+  "masq_drunk_tales": [
+   "noctis.dlg.tone.rumour.masq_drunk_tales.1",
+   "noctis.dlg.tone.rumour.masq_drunk_tales.2",
+   "noctis.dlg.tone.rumour.masq_drunk_tales.3",
+   "noctis.dlg.tone.rumour.masq_drunk_tales.4"
+  ],
+  "masq_scribe_story": [
+   "noctis.dlg.tone.rumour.masq_scribe_story.1",
+   "noctis.dlg.tone.rumour.masq_scribe_story.2",
+   "noctis.dlg.tone.rumour.masq_scribe_story.3",
+   "noctis.dlg.tone.rumour.masq_scribe_story.4"
+  ],
+  "masq_witness_talks": [
+   "noctis.dlg.tone.rumour.masq_witness_talks.1",
+   "noctis.dlg.tone.rumour.masq_witness_talks.2",
+   "noctis.dlg.tone.rumour.masq_witness_talks.3",
+   "noctis.dlg.tone.rumour.masq_witness_talks.4"
+  ],
+  "mead_sleep": [
+   "noctis.dlg.tone.rumour.mead_sleep.1",
+   "noctis.dlg.tone.rumour.mead_sleep.2",
+   "noctis.dlg.tone.rumour.mead_sleep.3",
+   "noctis.dlg.tone.rumour.mead_sleep.4"
+  ],
+  "mirror_double_warns": [
+   "noctis.dlg.tone.rumour.mirror_double_warns.1",
+   "noctis.dlg.tone.rumour.mirror_double_warns.2",
+   "noctis.dlg.tone.rumour.mirror_double_warns.3",
+   "noctis.dlg.tone.rumour.mirror_double_warns.4"
+  ],
+  "moths_lamp": [
+   "noctis.dlg.tone.rumour.moths_lamp.1",
+   "noctis.dlg.tone.rumour.moths_lamp.2",
+   "noctis.dlg.tone.rumour.moths_lamp.3",
+   "noctis.dlg.tone.rumour.moths_lamp.4"
+  ],
+  "nemesis_secrets": [
+   "noctis.dlg.tone.rumour.nemesis_secrets.1",
+   "noctis.dlg.tone.rumour.nemesis_secrets.2",
+   "noctis.dlg.tone.rumour.nemesis_secrets.3",
+   "noctis.dlg.tone.rumour.nemesis_secrets.4"
+  ],
+  "nyx_choir_sold": [
+   "noctis.dlg.tone.rumour.nyx_choir_sold.1",
+   "noctis.dlg.tone.rumour.nyx_choir_sold.2",
+   "noctis.dlg.tone.rumour.nyx_choir_sold.3",
+   "noctis.dlg.tone.rumour.nyx_choir_sold.4"
+  ],
+  "orsolya_wakes": [
+   "noctis.dlg.tone.rumour.orsolya_wakes.1",
+   "noctis.dlg.tone.rumour.orsolya_wakes.2",
+   "noctis.dlg.tone.rumour.orsolya_wakes.3",
+   "noctis.dlg.tone.rumour.orsolya_wakes.4"
+  ],
+  "ottoline_bankrupt": [
+   "noctis.dlg.tone.rumour.ottoline_bankrupt.1",
+   "noctis.dlg.tone.rumour.ottoline_bankrupt.2",
+   "noctis.dlg.tone.rumour.ottoline_bankrupt.3",
+   "noctis.dlg.tone.rumour.ottoline_bankrupt.4"
+  ],
+  "pale_deserters": [
+   "noctis.dlg.tone.rumour.pale_deserters.1",
+   "noctis.dlg.tone.rumour.pale_deserters.2",
+   "noctis.dlg.tone.rumour.pale_deserters.3",
+   "noctis.dlg.tone.rumour.pale_deserters.4"
+  ],
+  "player_cruel": [
+   "noctis.dlg.tone.rumour.player_cruel.1",
+   "noctis.dlg.tone.rumour.player_cruel.2",
+   "noctis.dlg.tone.rumour.player_cruel.3",
+   "noctis.dlg.tone.rumour.player_cruel.4"
+  ],
+  "player_feared": [
+   "noctis.dlg.tone.rumour.player_feared.1",
+   "noctis.dlg.tone.rumour.player_feared.2",
+   "noctis.dlg.tone.rumour.player_feared.3",
+   "noctis.dlg.tone.rumour.player_feared.4"
+  ],
+  "player_mercy": [
+   "noctis.dlg.tone.rumour.player_mercy.1",
+   "noctis.dlg.tone.rumour.player_mercy.2",
+   "noctis.dlg.tone.rumour.player_mercy.3",
+   "noctis.dlg.tone.rumour.player_mercy.4"
+  ],
+  "prior_thrall": [
+   "noctis.dlg.tone.rumour.prior_thrall.1",
+   "noctis.dlg.tone.rumour.prior_thrall.2",
+   "noctis.dlg.tone.rumour.prior_thrall.3",
+   "noctis.dlg.tone.rumour.prior_thrall.4"
+  ],
+  "quartermaster_ransoms": [
+   "noctis.dlg.tone.rumour.quartermaster_ransoms.1",
+   "noctis.dlg.tone.rumour.quartermaster_ransoms.2",
+   "noctis.dlg.tone.rumour.quartermaster_ransoms.3",
+   "noctis.dlg.tone.rumour.quartermaster_ransoms.4"
+  ],
+  "salt_cell": [
+   "noctis.dlg.tone.rumour.salt_cell.1",
+   "noctis.dlg.tone.rumour.salt_cell.2",
+   "noctis.dlg.tone.rumour.salt_cell.3",
+   "noctis.dlg.tone.rumour.salt_cell.4"
+  ],
+  "sareth_hollow": [
+   "noctis.dlg.tone.rumour.sareth_hollow.1",
+   "noctis.dlg.tone.rumour.sareth_hollow.2",
+   "noctis.dlg.tone.rumour.sareth_hollow.3",
+   "noctis.dlg.tone.rumour.sareth_hollow.4"
+  ],
+  "sareth_names_read": [
+   "noctis.dlg.tone.rumour.sareth_names_read.1",
+   "noctis.dlg.tone.rumour.sareth_names_read.2",
+   "noctis.dlg.tone.rumour.sareth_names_read.3",
+   "noctis.dlg.tone.rumour.sareth_names_read.4"
+  ],
+  "sareth_propped_king": [
+   "noctis.dlg.tone.rumour.sareth_propped_king.1",
+   "noctis.dlg.tone.rumour.sareth_propped_king.2",
+   "noctis.dlg.tone.rumour.sareth_propped_king.3",
+   "noctis.dlg.tone.rumour.sareth_propped_king.4"
+  ],
+  "seraph_new_office": [
+   "noctis.dlg.tone.rumour.seraph_new_office.1",
+   "noctis.dlg.tone.rumour.seraph_new_office.2",
+   "noctis.dlg.tone.rumour.seraph_new_office.3",
+   "noctis.dlg.tone.rumour.seraph_new_office.4"
+  ],
+  "seraph_shut": [
+   "noctis.dlg.tone.rumour.seraph_shut.1",
+   "noctis.dlg.tone.rumour.seraph_shut.2",
+   "noctis.dlg.tone.rumour.seraph_shut.3",
+   "noctis.dlg.tone.rumour.seraph_shut.4"
+  ],
+  "seraph_stirs": [
+   "noctis.dlg.tone.rumour.seraph_stirs.1",
+   "noctis.dlg.tone.rumour.seraph_stirs.2",
+   "noctis.dlg.tone.rumour.seraph_stirs.3",
+   "noctis.dlg.tone.rumour.seraph_stirs.4"
+  ],
+  "seraph_unjudged": [
+   "noctis.dlg.tone.rumour.seraph_unjudged.1",
+   "noctis.dlg.tone.rumour.seraph_unjudged.2",
+   "noctis.dlg.tone.rumour.seraph_unjudged.3",
+   "noctis.dlg.tone.rumour.seraph_unjudged.4"
+  ],
+  "skarn_king_lie": [
+   "noctis.dlg.tone.rumour.skarn_king_lie.1",
+   "noctis.dlg.tone.rumour.skarn_king_lie.2",
+   "noctis.dlg.tone.rumour.skarn_king_lie.3",
+   "noctis.dlg.tone.rumour.skarn_king_lie.4"
+  ],
+  "thorns_rot": [
+   "noctis.dlg.tone.rumour.thorns_rot.1",
+   "noctis.dlg.tone.rumour.thorns_rot.2",
+   "noctis.dlg.tone.rumour.thorns_rot.3",
+   "noctis.dlg.tone.rumour.thorns_rot.4"
+  ],
+  "thralls_keys": [
+   "noctis.dlg.tone.rumour.thralls_keys.1",
+   "noctis.dlg.tone.rumour.thralls_keys.2",
+   "noctis.dlg.tone.rumour.thralls_keys.3",
+   "noctis.dlg.tone.rumour.thralls_keys.4"
+  ],
+  "vael_candle": [
+   "noctis.dlg.tone.rumour.vael_candle.1",
+   "noctis.dlg.tone.rumour.vael_candle.2",
+   "noctis.dlg.tone.rumour.vael_candle.3",
+   "noctis.dlg.tone.rumour.vael_candle.4"
+  ],
+  "vael_cold_bed": [
+   "noctis.dlg.tone.rumour.vael_cold_bed.1",
+   "noctis.dlg.tone.rumour.vael_cold_bed.2",
+   "noctis.dlg.tone.rumour.vael_cold_bed.3",
+   "noctis.dlg.tone.rumour.vael_cold_bed.4"
+  ],
+  "vael_ferry_refused": [
+   "noctis.dlg.tone.rumour.vael_ferry_refused.1",
+   "noctis.dlg.tone.rumour.vael_ferry_refused.2",
+   "noctis.dlg.tone.rumour.vael_ferry_refused.3",
+   "noctis.dlg.tone.rumour.vael_ferry_refused.4"
+  ],
+  "vamp_prince_fell": [
+   "noctis.dlg.tone.rumour.vamp_prince_fell.1",
+   "noctis.dlg.tone.rumour.vamp_prince_fell.2",
+   "noctis.dlg.tone.rumour.vamp_prince_fell.3",
+   "noctis.dlg.tone.rumour.vamp_prince_fell.4"
+  ],
+  "vharn_cold_citadel": [
+   "noctis.dlg.tone.rumour.vharn_cold_citadel.1",
+   "noctis.dlg.tone.rumour.vharn_cold_citadel.2",
+   "noctis.dlg.tone.rumour.vharn_cold_citadel.3",
+   "noctis.dlg.tone.rumour.vharn_cold_citadel.4"
+  ],
+  "wolf_moot_law": [
+   "noctis.dlg.tone.rumour.wolf_moot_law.1",
+   "noctis.dlg.tone.rumour.wolf_moot_law.2",
+   "noctis.dlg.tone.rumour.wolf_moot_law.3",
+   "noctis.dlg.tone.rumour.wolf_moot_law.4"
+  ]
+ },
+ "thorns": {
+  "bargain": [
+   "noctis.dlg.tone.thorns.bargain.1",
+   "noctis.dlg.tone.thorns.bargain.2",
+   "noctis.dlg.tone.thorns.bargain.3",
+   "noctis.dlg.tone.thorns.bargain.4",
+   "noctis.dlg.tone.thorns.bargain.5",
+   "noctis.dlg.tone.thorns.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.thorns.farewell.1",
+   "noctis.dlg.tone.thorns.farewell.2",
+   "noctis.dlg.tone.thorns.farewell.3",
+   "noctis.dlg.tone.thorns.farewell.4",
+   "noctis.dlg.tone.thorns.farewell.5",
+   "noctis.dlg.tone.thorns.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.thorns.gossip.1",
+   "noctis.dlg.tone.thorns.gossip.2",
+   "noctis.dlg.tone.thorns.gossip.3",
+   "noctis.dlg.tone.thorns.gossip.4",
+   "noctis.dlg.tone.thorns.gossip.5",
+   "noctis.dlg.tone.thorns.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.thorns.grateful.1",
+   "noctis.dlg.tone.thorns.grateful.2",
+   "noctis.dlg.tone.thorns.grateful.3",
+   "noctis.dlg.tone.thorns.grateful.4",
+   "noctis.dlg.tone.thorns.grateful.5",
+   "noctis.dlg.tone.thorns.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.thorns.greet.1",
+   "noctis.dlg.tone.thorns.greet.2",
+   "noctis.dlg.tone.thorns.greet.3",
+   "noctis.dlg.tone.thorns.greet.4",
+   "noctis.dlg.tone.thorns.greet.5",
+   "noctis.dlg.tone.thorns.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.thorns.hostile.1",
+   "noctis.dlg.tone.thorns.hostile.2",
+   "noctis.dlg.tone.thorns.hostile.3",
+   "noctis.dlg.tone.thorns.hostile.4",
+   "noctis.dlg.tone.thorns.hostile.5",
+   "noctis.dlg.tone.thorns.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.thorns.lore_gehena.1",
+   "noctis.dlg.tone.thorns.lore_gehena.2",
+   "noctis.dlg.tone.thorns.lore_gehena.3",
+   "noctis.dlg.tone.thorns.lore_gehena.4",
+   "noctis.dlg.tone.thorns.lore_gehena.5",
+   "noctis.dlg.tone.thorns.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.thorns.moon_full.1",
+   "noctis.dlg.tone.thorns.moon_full.2",
+   "noctis.dlg.tone.thorns.moon_full.3",
+   "noctis.dlg.tone.thorns.moon_full.4",
+   "noctis.dlg.tone.thorns.moon_full.5",
+   "noctis.dlg.tone.thorns.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.thorns.night.1",
+   "noctis.dlg.tone.thorns.night.2",
+   "noctis.dlg.tone.thorns.night.3",
+   "noctis.dlg.tone.thorns.night.4",
+   "noctis.dlg.tone.thorns.night.5",
+   "noctis.dlg.tone.thorns.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.thorns.pity.1",
+   "noctis.dlg.tone.thorns.pity.2",
+   "noctis.dlg.tone.thorns.pity.3",
+   "noctis.dlg.tone.thorns.pity.4",
+   "noctis.dlg.tone.thorns.pity.5",
+   "noctis.dlg.tone.thorns.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.thorns.refuse.1",
+   "noctis.dlg.tone.thorns.refuse.2",
+   "noctis.dlg.tone.thorns.refuse.3",
+   "noctis.dlg.tone.thorns.refuse.4",
+   "noctis.dlg.tone.thorns.refuse.5",
+   "noctis.dlg.tone.thorns.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.thorns.rumour_nemesis.1",
+   "noctis.dlg.tone.thorns.rumour_nemesis.2",
+   "noctis.dlg.tone.thorns.rumour_nemesis.3",
+   "noctis.dlg.tone.thorns.rumour_nemesis.4",
+   "noctis.dlg.tone.thorns.rumour_nemesis.5",
+   "noctis.dlg.tone.thorns.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.thorns.rumour_raid.1",
+   "noctis.dlg.tone.thorns.rumour_raid.2",
+   "noctis.dlg.tone.thorns.rumour_raid.3",
+   "noctis.dlg.tone.thorns.rumour_raid.4",
+   "noctis.dlg.tone.thorns.rumour_raid.5",
+   "noctis.dlg.tone.thorns.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.thorns.rumour_war.1",
+   "noctis.dlg.tone.thorns.rumour_war.2",
+   "noctis.dlg.tone.thorns.rumour_war.3",
+   "noctis.dlg.tone.thorns.rumour_war.4",
+   "noctis.dlg.tone.thorns.rumour_war.5",
+   "noctis.dlg.tone.thorns.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.thorns.secret.1",
+   "noctis.dlg.tone.thorns.secret.2",
+   "noctis.dlg.tone.thorns.secret.3",
+   "noctis.dlg.tone.thorns.secret.4",
+   "noctis.dlg.tone.thorns.secret.5",
+   "noctis.dlg.tone.thorns.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.thorns.town.1",
+   "noctis.dlg.tone.thorns.town.2",
+   "noctis.dlg.tone.thorns.town.3",
+   "noctis.dlg.tone.thorns.town.4",
+   "noctis.dlg.tone.thorns.town.5",
+   "noctis.dlg.tone.thorns.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.thorns.trade_open.1",
+   "noctis.dlg.tone.thorns.trade_open.2",
+   "noctis.dlg.tone.thorns.trade_open.3",
+   "noctis.dlg.tone.thorns.trade_open.4",
+   "noctis.dlg.tone.thorns.trade_open.5",
+   "noctis.dlg.tone.thorns.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.thorns.warn.1",
+   "noctis.dlg.tone.thorns.warn.2",
+   "noctis.dlg.tone.thorns.warn.3",
+   "noctis.dlg.tone.thorns.warn.4",
+   "noctis.dlg.tone.thorns.warn.5",
+   "noctis.dlg.tone.thorns.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.thorns.work_ask.1",
+   "noctis.dlg.tone.thorns.work_ask.2",
+   "noctis.dlg.tone.thorns.work_ask.3",
+   "noctis.dlg.tone.thorns.work_ask.4",
+   "noctis.dlg.tone.thorns.work_ask.5",
+   "noctis.dlg.tone.thorns.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.thorns.work_none.1",
+   "noctis.dlg.tone.thorns.work_none.2",
+   "noctis.dlg.tone.thorns.work_none.3",
+   "noctis.dlg.tone.thorns.work_none.4",
+   "noctis.dlg.tone.thorns.work_none.5",
+   "noctis.dlg.tone.thorns.work_none.6"
+  ]
+ },
+ "vesper": {
+  "bargain": [
+   "noctis.dlg.tone.vesper.bargain.1",
+   "noctis.dlg.tone.vesper.bargain.2",
+   "noctis.dlg.tone.vesper.bargain.3",
+   "noctis.dlg.tone.vesper.bargain.4",
+   "noctis.dlg.tone.vesper.bargain.5",
+   "noctis.dlg.tone.vesper.bargain.6"
+  ],
+  "farewell": [
+   "noctis.dlg.tone.vesper.farewell.1",
+   "noctis.dlg.tone.vesper.farewell.2",
+   "noctis.dlg.tone.vesper.farewell.3",
+   "noctis.dlg.tone.vesper.farewell.4",
+   "noctis.dlg.tone.vesper.farewell.5",
+   "noctis.dlg.tone.vesper.farewell.6"
+  ],
+  "gossip": [
+   "noctis.dlg.tone.vesper.gossip.1",
+   "noctis.dlg.tone.vesper.gossip.2",
+   "noctis.dlg.tone.vesper.gossip.3",
+   "noctis.dlg.tone.vesper.gossip.4",
+   "noctis.dlg.tone.vesper.gossip.5",
+   "noctis.dlg.tone.vesper.gossip.6"
+  ],
+  "grateful": [
+   "noctis.dlg.tone.vesper.grateful.1",
+   "noctis.dlg.tone.vesper.grateful.2",
+   "noctis.dlg.tone.vesper.grateful.3",
+   "noctis.dlg.tone.vesper.grateful.4",
+   "noctis.dlg.tone.vesper.grateful.5",
+   "noctis.dlg.tone.vesper.grateful.6"
+  ],
+  "greet": [
+   "noctis.dlg.tone.vesper.greet.1",
+   "noctis.dlg.tone.vesper.greet.2",
+   "noctis.dlg.tone.vesper.greet.3",
+   "noctis.dlg.tone.vesper.greet.4",
+   "noctis.dlg.tone.vesper.greet.5",
+   "noctis.dlg.tone.vesper.greet.6"
+  ],
+  "hostile": [
+   "noctis.dlg.tone.vesper.hostile.1",
+   "noctis.dlg.tone.vesper.hostile.2",
+   "noctis.dlg.tone.vesper.hostile.3",
+   "noctis.dlg.tone.vesper.hostile.4",
+   "noctis.dlg.tone.vesper.hostile.5",
+   "noctis.dlg.tone.vesper.hostile.6"
+  ],
+  "lore_gehena": [
+   "noctis.dlg.tone.vesper.lore_gehena.1",
+   "noctis.dlg.tone.vesper.lore_gehena.2",
+   "noctis.dlg.tone.vesper.lore_gehena.3",
+   "noctis.dlg.tone.vesper.lore_gehena.4",
+   "noctis.dlg.tone.vesper.lore_gehena.5",
+   "noctis.dlg.tone.vesper.lore_gehena.6"
+  ],
+  "moon_full": [
+   "noctis.dlg.tone.vesper.moon_full.1",
+   "noctis.dlg.tone.vesper.moon_full.2",
+   "noctis.dlg.tone.vesper.moon_full.3",
+   "noctis.dlg.tone.vesper.moon_full.4",
+   "noctis.dlg.tone.vesper.moon_full.5",
+   "noctis.dlg.tone.vesper.moon_full.6"
+  ],
+  "night": [
+   "noctis.dlg.tone.vesper.night.1",
+   "noctis.dlg.tone.vesper.night.2",
+   "noctis.dlg.tone.vesper.night.3",
+   "noctis.dlg.tone.vesper.night.4",
+   "noctis.dlg.tone.vesper.night.5",
+   "noctis.dlg.tone.vesper.night.6"
+  ],
+  "pity": [
+   "noctis.dlg.tone.vesper.pity.1",
+   "noctis.dlg.tone.vesper.pity.2",
+   "noctis.dlg.tone.vesper.pity.3",
+   "noctis.dlg.tone.vesper.pity.4",
+   "noctis.dlg.tone.vesper.pity.5",
+   "noctis.dlg.tone.vesper.pity.6"
+  ],
+  "refuse": [
+   "noctis.dlg.tone.vesper.refuse.1",
+   "noctis.dlg.tone.vesper.refuse.2",
+   "noctis.dlg.tone.vesper.refuse.3",
+   "noctis.dlg.tone.vesper.refuse.4",
+   "noctis.dlg.tone.vesper.refuse.5",
+   "noctis.dlg.tone.vesper.refuse.6"
+  ],
+  "rumour_nemesis": [
+   "noctis.dlg.tone.vesper.rumour_nemesis.1",
+   "noctis.dlg.tone.vesper.rumour_nemesis.2",
+   "noctis.dlg.tone.vesper.rumour_nemesis.3",
+   "noctis.dlg.tone.vesper.rumour_nemesis.4",
+   "noctis.dlg.tone.vesper.rumour_nemesis.5",
+   "noctis.dlg.tone.vesper.rumour_nemesis.6"
+  ],
+  "rumour_raid": [
+   "noctis.dlg.tone.vesper.rumour_raid.1",
+   "noctis.dlg.tone.vesper.rumour_raid.2",
+   "noctis.dlg.tone.vesper.rumour_raid.3",
+   "noctis.dlg.tone.vesper.rumour_raid.4",
+   "noctis.dlg.tone.vesper.rumour_raid.5",
+   "noctis.dlg.tone.vesper.rumour_raid.6"
+  ],
+  "rumour_war": [
+   "noctis.dlg.tone.vesper.rumour_war.1",
+   "noctis.dlg.tone.vesper.rumour_war.2",
+   "noctis.dlg.tone.vesper.rumour_war.3",
+   "noctis.dlg.tone.vesper.rumour_war.4",
+   "noctis.dlg.tone.vesper.rumour_war.5",
+   "noctis.dlg.tone.vesper.rumour_war.6"
+  ],
+  "secret": [
+   "noctis.dlg.tone.vesper.secret.1",
+   "noctis.dlg.tone.vesper.secret.2",
+   "noctis.dlg.tone.vesper.secret.3",
+   "noctis.dlg.tone.vesper.secret.4",
+   "noctis.dlg.tone.vesper.secret.5",
+   "noctis.dlg.tone.vesper.secret.6"
+  ],
+  "town": [
+   "noctis.dlg.tone.vesper.town.1",
+   "noctis.dlg.tone.vesper.town.2",
+   "noctis.dlg.tone.vesper.town.3",
+   "noctis.dlg.tone.vesper.town.4",
+   "noctis.dlg.tone.vesper.town.5",
+   "noctis.dlg.tone.vesper.town.6"
+  ],
+  "trade_open": [
+   "noctis.dlg.tone.vesper.trade_open.1",
+   "noctis.dlg.tone.vesper.trade_open.2",
+   "noctis.dlg.tone.vesper.trade_open.3",
+   "noctis.dlg.tone.vesper.trade_open.4",
+   "noctis.dlg.tone.vesper.trade_open.5",
+   "noctis.dlg.tone.vesper.trade_open.6"
+  ],
+  "warn": [
+   "noctis.dlg.tone.vesper.warn.1",
+   "noctis.dlg.tone.vesper.warn.2",
+   "noctis.dlg.tone.vesper.warn.3",
+   "noctis.dlg.tone.vesper.warn.4",
+   "noctis.dlg.tone.vesper.warn.5",
+   "noctis.dlg.tone.vesper.warn.6"
+  ],
+  "work_ask": [
+   "noctis.dlg.tone.vesper.work_ask.1",
+   "noctis.dlg.tone.vesper.work_ask.2",
+   "noctis.dlg.tone.vesper.work_ask.3",
+   "noctis.dlg.tone.vesper.work_ask.4",
+   "noctis.dlg.tone.vesper.work_ask.5",
+   "noctis.dlg.tone.vesper.work_ask.6"
+  ],
+  "work_none": [
+   "noctis.dlg.tone.vesper.work_none.1",
+   "noctis.dlg.tone.vesper.work_none.2",
+   "noctis.dlg.tone.vesper.work_none.3",
+   "noctis.dlg.tone.vesper.work_none.4",
+   "noctis.dlg.tone.vesper.work_none.5",
+   "noctis.dlg.tone.vesper.work_none.6"
+  ]
+ }
+}

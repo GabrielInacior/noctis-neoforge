@@ -1,0 +1,176 @@
+{
+ "id": "fenwick_teach",
+ "nodes": {
+  "brews": {
+   "line": "noctis.dlg.fenwick_teach.brews",
+   "options": [
+    {
+     "go": "tox",
+     "text": "noctis.dlg.fenwick_teach.brews.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.brews.o2"
+    }
+   ]
+  },
+  "bye": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_teach.bye"
+  },
+  "decoct": {
+   "line": "noctis.dlg.fenwick_teach.decoct",
+   "options": [
+    {
+     "go": "brews",
+     "text": "noctis.dlg.fenwick_teach.decoct.o1"
+    },
+    {
+     "go": "tox",
+     "text": "noctis.dlg.fenwick_teach.decoct.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.decoct.o3"
+    }
+   ]
+  },
+  "ichor": {
+   "line": "noctis.dlg.fenwick_teach.ichor",
+   "options": [
+    {
+     "go": "press",
+     "text": "noctis.dlg.fenwick_teach.ichor.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.ichor.o2"
+    }
+   ]
+  },
+  "master": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_teach.master"
+  },
+  "noble": {
+   "line": "noctis.dlg.fenwick_teach.noble",
+   "options": [
+    {
+     "go": "survive",
+     "text": "noctis.dlg.fenwick_teach.noble.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.noble.o2"
+    }
+   ]
+  },
+  "press": {
+   "line": "noctis.dlg.fenwick_teach.press",
+   "options": [
+    {
+     "do": [
+      "teach:boiling_blood",
+      "esteem:+2"
+     ],
+     "go": "master",
+     "if": [
+      "line:lilin",
+      "esteem>=35",
+      "!flag:fenwick_tested"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_teach.press.o1",
+     "weight": "major",
+     "why": "noctis.dlg.fenwick_teach.press.o1.why"
+    },
+    {
+     "go": "sample",
+     "if": [
+      "flag:fenwick_tested"
+     ],
+     "text": "noctis.dlg.fenwick_teach.press.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.press.o3"
+    }
+   ]
+  },
+  "sample": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_teach.sample"
+  },
+  "start": {
+   "line": "noctis.dlg.fenwick_teach.start",
+   "options": [
+    {
+     "go": "vintage",
+     "text": "noctis.dlg.fenwick_teach.start.o1"
+    },
+    {
+     "go": "decoct",
+     "text": "noctis.dlg.fenwick_teach.start.o2"
+    },
+    {
+     "go": "ichor",
+     "text": "noctis.dlg.fenwick_teach.start.o3"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.fenwick_teach.start.o4"
+    }
+   ]
+  },
+  "survive": {
+   "line": "noctis.dlg.fenwick_teach.survive",
+   "options": [
+    {
+     "go": "noble",
+     "text": "noctis.dlg.fenwick_teach.survive.o1"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.survive.o2"
+    }
+   ]
+  },
+  "tox": {
+   "line": "noctis.dlg.fenwick_teach.tox",
+   "options": [
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.tox.o1"
+    },
+    {
+     "go": "bye",
+     "text": "noctis.dlg.fenwick_teach.tox.o2"
+    }
+   ]
+  },
+  "vintage": {
+   "line": "noctis.dlg.fenwick_teach.vintage",
+   "options": [
+    {
+     "go": "noble",
+     "text": "noctis.dlg.fenwick_teach.vintage.o1"
+    },
+    {
+     "go": "survive",
+     "text": "noctis.dlg.fenwick_teach.vintage.o2"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.fenwick_teach.vintage.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "fenwick",
+ "tags": [
+  "char:fenwick",
+  "faction:thorns",
+  "kind:teacher",
+  "lore"
+ ]
+}

@@ -289,6 +289,11 @@ final class Denizens {
   }
 
   static void talk(ServerPlayer p, Denizen d) {
+    talk(p, d, line -> say(p, line));
+  }
+
+  /** Takes or reports on the noble's house contract; what is said goes to {@code out} (the chat, or the dialogue screen). */
+  static void talk(ServerPlayer p, Denizen d, java.util.function.Consumer<Component> out) {
     int faction = d.faction();
     var q = quest(p, faction);
     var f = FACTIONS[faction];
@@ -302,7 +307,7 @@ final class Denizens {
       tag.putInt("rank", d.rank());
       tag.putString("title", "");
       data(p).put(questKey(faction), tag);
-      say(p, T.tr("%s §7• Contract: §f%s§7. Return to any noble of %s.", T.col(f.color, d.getName()), questTitle(tag), f.title()));
+      out.accept(T.tr("%s §7• Contract: §f%s§7. Return to any noble of %s.", T.col(f.color, d.getName()), questTitle(tag), f.title()));
       return;
     }
     int type = q.getIntOr("type", 0), need = q.getIntOr("need", 1), have = q.getIntOr("have", 0);
@@ -321,12 +326,12 @@ final class Denizens {
         }
         have = need;
       } else {
-        say(p, T.tr("§7Contract: %s (%s / %s)", questTitle(q), count, need));
+        out.accept(T.tr("§7Contract: %s (%s / %s)", questTitle(q), count, need));
         return;
       }
     }
     if (have < need) {
-      say(p, T.tr("§7Contract: %s (%s / %s)", questTitle(q), have, need));
+      out.accept(T.tr("§7Contract: %s (%s / %s)", questTitle(q), have, need));
       return;
     }
     // Reward scales with the rank of the noble who issued it.
@@ -341,7 +346,7 @@ final class Denizens {
     if (p.getRandom().nextInt(4) < rank) Foundry.reward(p, Foundry.item(rank >= 4 ? "eclipse_shard" : rank >= 3 ? "gehenite_ingot" : "blank_rune"));
     put(p, "contracts", get(p, "contracts") + 1);
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.2f);
-    say(p, T.tr("%s §7• Contract fulfilled. Standing +%s, emeralds and Blood XP.", f.title(), 8 + 3 * rank));
+    out.accept(T.tr("%s §7• Contract fulfilled. Standing +%s, emeralds and Blood XP.", f.title(), 8 + 3 * rank));
     Deeds.award(p, "contract");
     Ladder.contractDone(p, faction, rank);
   }
@@ -437,6 +442,12 @@ final class Denizens {
     protected void customServerAiStep(ServerLevel level) {
       super.customServerAiStep(level);
       NpcBrain.step(this, level, level.getGameTime());
+      // somebody is talking to this resident: stand and face them
+      var listener = Dialogue.listener(this);
+      if (listener != null) {
+        getNavigation().stop();
+        getLookControl().setLookAt(listener, 30, 30);
+      }
     }
 
     @Override
@@ -467,6 +478,11 @@ final class Denizens {
       if (hand != InteractionHand.MAIN_HAND || isTrading() || !isAlive()) return super.mobInteract(player, hand);
       if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
       if (Raids.guestTalk(p, this) || Peace.parley(p, this)) return InteractionResult.SUCCESS;
+      // Talking opens the dialogue screen (Dialogue). Sneaking goes straight to the wares, as it always did.
+      if (!p.isShiftKeyDown() && DialogueNet.reachable(p)) {
+        Dialogue.open(p, this);
+        return InteractionResult.SUCCESS;
+      }
       var f = FACTIONS[faction()];
       int tier = tier(p, faction());
       if (tier < 0) {
@@ -483,6 +499,15 @@ final class Denizens {
         talk(p, this);
         return InteractionResult.SUCCESS;
       }
+      trade(p);
+      return InteractionResult.SUCCESS;
+    }
+
+    /** Opens the trading screen for a customer the resident has agreed to serve. */
+    void trade(ServerPlayer p) {
+      var f = FACTIONS[faction()];
+      int tier = tier(p, faction());
+      if (tier < 0 || isTrading()) return;
       int blood = Web.level(p);
       if (tier != offeredTier || blood != offeredLevel) {
         getOffers().clear();
@@ -490,14 +515,15 @@ final class Denizens {
         offeredLevel = blood;
         updateTrades((ServerLevel) level());
       }
+      // A scholar's lessons depend on who is asking, so they are laid out again for every customer.
+      for (var line : Lessons.prepare(this, p)) say(p, line);
       if (getOffers().isEmpty()) {
         say(p, T.tr("§7Earn more standing with %s to trade here.", f.title()));
-        return InteractionResult.SUCCESS;
+        return;
       }
       Ladder.reprice(p, this);
       setTradingPlayer(p);
       openTradingScreen(p, getDisplayName(), Math.min(5, tier + 1));
-      return InteractionResult.SUCCESS;
     }
 
     @Override

@@ -72,8 +72,9 @@ summary: How a bound player picks a bloodline, and what an oath changes. ¦ Como
 img: oaths/vesper | The vampire hall: one altar per bloodline. ¦ O salão dos vampiros: um altar por linhagem.
 # The Hall ¦ O Salão
 Binding a pact sends you to the Hall of Oaths, a pocket dimension with one hall per pact. Four aisles (five for the werewolves) lead to an altar for each bloodline, with a showcase of that bloodline's Eternal armour and weapon and the great form of its elder. Damage and hunger are off in the Hall, and it cannot be broken or built in. ¦ Firmar um pacto leva você ao Salão dos Juramentos, uma dimensão de bolso com um salão por pacto. Quatro corredores (cinco para os lobisomens) levam a um altar para cada linhagem, com uma vitrine da armadura Eterna e da arma da linhagem e a grande forma de seu ancião. Dano e fome ficam desligados no Salão, e ele não pode ser quebrado nem usado para construir.
-- Walk an aisle and use its altar to preview the bloodline. Confirm to swear and return to the exact place you left. ¦ Percorra um corredor e use o altar para ver a linhagem. Confirme para jurar e voltar ao lugar exato de onde saiu.
-- The stone beside the central crossing lets you leave undecided. Come back any time with the Atlas or the command `/noctis hall`. ¦ A pedra ao lado do cruzamento central permite sair sem decidir. Volte quando quiser com o Atlas ou o comando `/noctis hall`.
+- Walk an aisle and use its altar to speak with the bloodline's Elder. Ask what the blood gives, what it costs, what the Elder wants and what they think of the other lines; **Arms and arts** shows the weapon, the armour and the arts. ¦ Percorra um corredor e use o altar para falar com o Ancião da linhagem. Pergunte o que o sangue dá, o que ele custa, o que o Ancião quer e o que pensa das outras linhagens; **Armas e artes** mostra a arma, a armadura e as artes.
+- The oath is one of your answers, and it asks you to confirm. Once the Elder has had the last word you return to the exact place you left. Walk away instead and you can hear another Elder; one you turned down will remember it. ¦ O juramento é uma das suas respostas, e pede confirmação. Depois que o Ancião dá a última palavra, você volta ao lugar exato de onde saiu. Se preferir ir embora, pode ouvir outro Ancião; aquele que você recusou vai se lembrar.
+- The stone beside the central crossing lets you leave. Come back any time with the Atlas or the command `/noctis hall`, also after you have sworn, to speak with your own Elder (not in the middle of a fight). ¦ A pedra ao lado do cruzamento central permite sair. Volte quando quiser com o Atlas ou o comando `/noctis hall`, inclusive depois de jurar, para falar com o seu próprio Ancião (não no meio de uma luta).
 # The Oath item ¦ O item Juramento
 Each bloodline also has an Oath book you can craft: paper, the pact mineral and a bloodline reagent. Using it swears you at once, without visiting the Hall. ¦ Cada linhagem também tem um livro de Juramento que você pode fabricar: papel, o mineral do pacto e um reagente da linhagem. Usá-lo jura você na hora, sem visitar o Salão.
 recipe: oath_vesper
@@ -98,18 +99,18 @@ R| `V` | Transform into your bound form ¦ Transformar-se na sua forma equipada
 R| `R` | Cast the selected art ¦ Lançar a arte selecionada
 R| `G` | Toggle scroll mode: choose the art with the mouse wheel ¦ Alternar o modo de rolagem: escolha a arte com a roda do mouse
 R| `X` | Quick wheel of the five equipped arts ¦ Roda rápida das cinco artes equipadas
-R| Keypad `1` to `5` | Cast equipped slot 1 to 5 directly ¦ Lançar diretamente o espaço equipado de 1 a 5
+R| Keypad `1` to `5` ¦ Teclado numérico, `1` a `5` | Cast equipped slot 1 to 5 directly ¦ Lançar diretamente o espaço equipado de 1 a 5
 R| `Tab` | Cycle tabs in Noctis menus ¦ Alternar abas nos menus de Noctis
-R| `Left` and `Right` | Previous or next page in book menus ¦ Página anterior ou seguinte nos menus de livro
-R| `1` to `5` | Pick a slot inside menus and the wheel ¦ Escolher um espaço dentro dos menus e da roda
-R| `F` and `R` | In the Blood Web: show the whole map, recentre ¦ Na Teia de Sangue: mostrar o mapa inteiro, recentrar
+R| `Left` and `Right` ¦ `Esquerda` e `Direita` | Previous or next page in book menus ¦ Página anterior ou seguinte nos menus de livro
+R| `1` to `5` ¦ `1` a `5` | Pick a slot inside menus and the wheel ¦ Escolher um espaço dentro dos menus e da roda
+R| `F` and `R` ¦ `F` e `R` | In the Blood Web: show the whole map, recentre ¦ Na Teia de Sangue: mostrar o mapa inteiro, recentrar
 !tip The mod menus are linked by a navigation bar at the top: Pact Menu, Blood Web, Arts and Guide. ¦ Os menus do mod são ligados por uma barra de navegação no topo: Menu do Pacto, Teia de Sangue, Artes e Guia.
 # In this Guide ¦ Neste Guia
 T| Key ¦ Tecla | Action ¦ Ação
-R| `/` or `Ctrl` + `F` | Focus the search box ¦ Focar a caixa de busca
-R| `Alt` + `Left` or `Right` | Back and forward in history ¦ Voltar e avançar no histórico
+R| `/` or `Ctrl` + `F` ¦ `/` ou `Ctrl` + `F` | Focus the search box ¦ Focar a caixa de busca
+R| `Alt` + `Left` or `Right` ¦ `Alt` + `Esquerda` ou `Direita` | Back and forward in history ¦ Voltar e avançar no histórico
 R| `Page Up`, `Page Down`, `Home`, `End` | Scroll the page ¦ Rolar a página
-R| `Left` and `Right` | Previous and next page ¦ Página anterior e seguinte
+R| `Left` and `Right` ¦ `Esquerda` e `Direita` | Previous and next page ¦ Página anterior e seguinte
 R| `B` | Bookmark the open page ¦ Marcar a página aberta
 R| `Esc` | Clear the search, then close ¦ Limpar a busca e depois fechar
 

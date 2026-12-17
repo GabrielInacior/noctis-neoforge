@@ -1,0 +1,139 @@
+{
+ "id": "gideon_2",
+ "nodes": {
+  "carry": {
+   "end": true,
+   "line": "noctis.dlg.gideon_2.carry"
+  },
+  "fool": {
+   "end": true,
+   "line": "noctis.dlg.gideon_2.fool"
+  },
+  "list": {
+   "line": "noctis.dlg.gideon_2.list",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_carried",
+      "quest.start:relic",
+      "esteem:penitent:+8"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.gideon_2.list.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "rumour:confessions_book"
+     ],
+     "go": "fool",
+     "text": "noctis.dlg.gideon_2.list.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "safer": {
+   "line": "noctis.dlg.gideon_2.safer",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_carried",
+      "quest.start:relic"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.gideon_2.safer.o1",
+     "weight": "major"
+    },
+    {
+     "go": "fool",
+     "text": "noctis.dlg.gideon_2.safer.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_carried",
+      "quest.start:relic",
+      "esteem:penitent:+6"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.gideon_2.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "what",
+     "text": "noctis.dlg.gideon_2.start.o2"
+    },
+    {
+     "go": "list",
+     "if": [
+      "flag:bellamy_infirmary_truth"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_2.start.o3",
+     "why": "noctis.dlg.gideon_2.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:penitent:-4"
+     ],
+     "go": "fool",
+     "text": "noctis.dlg.gideon_2.start.o4"
+    }
+   ]
+  },
+  "what": {
+   "line": "noctis.dlg.gideon_2.what",
+   "options": [
+    {
+     "go": "safer",
+     "text": "noctis.dlg.gideon_2.what.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "you",
+     "text": "noctis.dlg.gideon_2.what.o2"
+    },
+    {
+     "go": "fool",
+     "text": "noctis.dlg.gideon_2.what.o3"
+    }
+   ]
+  },
+  "you": {
+   "line": "noctis.dlg.gideon_2.you",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_carried",
+      "quest.start:relic",
+      "esteem:penitent:+10"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.gideon_2.you.o1",
+     "weight": "major"
+    },
+    {
+     "go": "fool",
+     "text": "noctis.dlg.gideon_2.you.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:2",
+  "needs:flag:seen_gideon_1"
+ ]
+}

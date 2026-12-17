@@ -1,0 +1,168 @@
+{
+ "id": "chh_1",
+ "nodes": {
+  "creed": {
+   "line": "noctis.dlg.chh_1.creed",
+   "options": [
+    {
+     "go": "oath",
+     "text": "noctis.dlg.chh_1.creed.o1"
+    }
+   ]
+  },
+  "date": {
+   "line": "noctis.dlg.chh_1.date",
+   "options": [
+    {
+     "go": "oath",
+     "text": "noctis.dlg.chh_1.date.o1"
+    }
+   ]
+  },
+  "dry": {
+   "line": "noctis.dlg.chh_1.dry",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_sworn",
+      "esteem:+2"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.chh_1.dry.o1",
+     "weight": "major"
+    }
+   ],
+   "speaker": "tomas"
+  },
+  "name": {
+   "line": "noctis.dlg.chh_1.name",
+   "options": [
+    {
+     "go": "dry",
+     "text": "noctis.dlg.chh_1.name.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "warm",
+     "text": "noctis.dlg.chh_1.name.o2"
+    }
+   ],
+   "speaker": "tomas"
+  },
+  "oath": {
+   "line": "noctis.dlg.chh_1.oath",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_sworn",
+      "esteem:+3"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.chh_1.oath.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hunt_sworn",
+      "conscience:-1"
+     ],
+     "go": "quiet",
+     "text": "noctis.dlg.chh_1.oath.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "quiet": {
+   "end": true,
+   "line": "noctis.dlg.chh_1.quiet"
+  },
+  "start": {
+   "line": "noctis.dlg.chh_1.start",
+   "options": [
+    {
+     "go": "name",
+     "text": "noctis.dlg.chh_1.start.o1"
+    },
+    {
+     "go": "turn",
+     "text": "noctis.dlg.chh_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:chh_carved_date"
+     ],
+     "go": "date",
+     "text": "noctis.dlg.chh_1.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:+2"
+     ],
+     "go": "creed",
+     "if": [
+      "flag:oath_creed"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chh_1.start.o4",
+     "why": "noctis.dlg.chh_1.start.o4.why"
+    }
+   ]
+  },
+  "sworn": {
+   "end": true,
+   "line": "noctis.dlg.chh_1.sworn"
+  },
+  "turn": {
+   "line": "noctis.dlg.chh_1.turn",
+   "options": [
+    {
+     "go": "name",
+     "text": "noctis.dlg.chh_1.turn.o1"
+    },
+    {
+     "do": [
+      "esteem:+1"
+     ],
+     "go": "you",
+     "text": "noctis.dlg.chh_1.turn.o2"
+    }
+   ]
+  },
+  "warm": {
+   "line": "noctis.dlg.chh_1.warm",
+   "options": [
+    {
+     "do": [
+      "flag:hunt_sworn",
+      "esteem:+2"
+     ],
+     "go": "sworn",
+     "text": "noctis.dlg.chh_1.warm.o1",
+     "weight": "major"
+    }
+   ],
+   "speaker": "tomas"
+  },
+  "you": {
+   "line": "noctis.dlg.chh_1.you",
+   "options": [
+    {
+     "go": "name",
+     "text": "noctis.dlg.chh_1.you.o1"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "edric",
+ "tags": [
+  "char:edric",
+  "faction:dawn",
+  "arc:1",
+  "kind:chain",
+  "needs:pact:hunter"
+ ]
+}

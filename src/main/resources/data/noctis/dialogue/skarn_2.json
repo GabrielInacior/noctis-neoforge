@@ -1,0 +1,100 @@
+{
+ "id": "skarn_2",
+ "nodes": {
+  "dead": {
+   "line": "noctis.dlg.skarn_2.dead",
+   "options": [
+    {
+     "do": [
+      "quest.start:relic",
+      "flag:skarn_went_down",
+      "conscience:-1"
+     ],
+     "go": "down",
+     "text": "noctis.dlg.skarn_2.dead.o1",
+     "weight": "major"
+    },
+    {
+     "go": "no",
+     "text": "noctis.dlg.skarn_2.dead.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "down": {
+   "end": true,
+   "line": "noctis.dlg.skarn_2.down",
+   "speaker": "narrator"
+  },
+  "ever": {
+   "line": "noctis.dlg.skarn_2.ever",
+   "options": [
+    {
+     "do": [
+      "quest.start:relic",
+      "flag:skarn_went_down"
+     ],
+     "go": "down",
+     "text": "noctis.dlg.skarn_2.ever.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "grudge:+3"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.skarn_2.ever.o2"
+    }
+   ]
+  },
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.skarn_2.no"
+  },
+  "start": {
+   "line": "noctis.dlg.skarn_2.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:relic",
+      "flag:skarn_went_down"
+     ],
+     "go": "down",
+     "text": "noctis.dlg.skarn_2.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "dead",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.skarn_2.start.o2",
+     "why": "noctis.dlg.skarn_2.start.o2.why"
+    },
+    {
+     "do": [
+      "grudge:+2"
+     ],
+     "go": "ever",
+     "text": "noctis.dlg.skarn_2.start.o3"
+    },
+    {
+     "do": [
+      "esteem:-4"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.skarn_2.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "skarn",
+ "tags": [
+  "char:skarn",
+  "faction:ashen",
+  "kind:arc",
+  "arc:2",
+  "needs:flag:seen_skarn_1"
+ ]
+}

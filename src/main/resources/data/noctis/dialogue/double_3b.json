@@ -1,0 +1,99 @@
+{
+ "id": "double_3b",
+ "nodes": {
+  "again": {
+   "line": "noctis.dlg.double_3b.again",
+   "options": [
+    {
+     "do": [
+      "conscience:+3",
+      "rumour:mirror_double_warns",
+      "give:noctis:espelho*1"
+     ],
+     "go": "shards",
+     "text": "noctis.dlg.double_3b.again.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "learn",
+     "text": "noctis.dlg.double_3b.again.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "learn": {
+   "end": true,
+   "line": "noctis.dlg.double_3b.learn"
+  },
+  "shards": {
+   "end": true,
+   "line": "noctis.dlg.double_3b.shards",
+   "speaker": "narrator"
+  },
+  "sorry": {
+   "line": "noctis.dlg.double_3b.sorry",
+   "options": [
+    {
+     "do": [
+      "flag:double_reconciled",
+      "give:noctis:mirror_lotus*2"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.double_3b.sorry.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.double_3b.start",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.double_3b.start.o1"
+    },
+    {
+     "go": "again",
+     "text": "noctis.dlg.double_3b.start.o2"
+    },
+    {
+     "go": "sorry",
+     "if": [
+      "conscience<=-5"
+     ],
+     "show": true,
+     "text": "noctis.dlg.double_3b.start.o3",
+     "why": "noctis.dlg.double_3b.start.o3.why"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.double_3b.want",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "learn",
+     "text": "noctis.dlg.double_3b.want.o1",
+     "weight": "major"
+    },
+    {
+     "go": "again",
+     "text": "noctis.dlg.double_3b.want.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "double",
+ "tags": [
+  "char:double",
+  "arc:3b",
+  "needs:flag:seen_double_1",
+  "needs:flag:double_broken",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "nem_defect_house",
+ "nodes": {
+  "afraid": {
+   "line": "noctis.dlg.nem_defect_house.afraid",
+   "options": [
+    {
+     "go": "bring",
+     "text": "noctis.dlg.nem_defect_house.afraid.o1"
+    },
+    {
+     "go": "back",
+     "text": "noctis.dlg.nem_defect_house.afraid.o2"
+    }
+   ]
+  },
+  "back": {
+   "line": "noctis.dlg.nem_defect_house.back",
+   "options": [
+    {
+     "do": [
+      "ripple:8d:nemesis_returns"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.nem_defect_house.back.o1"
+    }
+   ]
+  },
+  "bring": {
+   "line": "noctis.dlg.nem_defect_house.bring",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_patron",
+      "rumour:nemesis_secrets",
+      "conscience:-1"
+     ],
+     "go": "patron",
+     "text": "noctis.dlg.nem_defect_house.bring.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_returned",
+      "conscience:+2"
+     ],
+     "go": "double",
+     "text": "noctis.dlg.nem_defect_house.bring.o2",
+     "weight": "major"
+    },
+    {
+     "go": "back",
+     "text": "noctis.dlg.nem_defect_house.bring.o3"
+    }
+   ]
+  },
+  "double": {
+   "end": true,
+   "line": "noctis.dlg.nem_defect_house.double"
+  },
+  "ledger": {
+   "line": "noctis.dlg.nem_defect_house.ledger",
+   "options": [
+    {
+     "do": [
+      "flag:nem_house_patron",
+      "rumour:nemesis_secrets",
+      "conscience:-3",
+      "esteem:+3"
+     ],
+     "go": "patron",
+     "text": "noctis.dlg.nem_defect_house.ledger.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:nem_house_patron",
+      "rumour:nemesis_secrets",
+      "quest.start:hunt",
+      "conscience:+3"
+     ],
+     "go": "patron",
+     "text": "noctis.dlg.nem_defect_house.ledger.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "patron": {
+   "end": true,
+   "line": "noctis.dlg.nem_defect_house.patron"
+  },
+  "start": {
+   "line": "noctis.dlg.nem_defect_house.start",
+   "options": [
+    {
+     "go": "afraid",
+     "text": "noctis.dlg.nem_defect_house.start.o1"
+    },
+    {
+     "go": "bring",
+     "text": "noctis.dlg.nem_defect_house.start.o2"
+    },
+    {
+     "go": "back",
+     "text": "noctis.dlg.nem_defect_house.start.o3"
+    },
+    {
+     "go": "ledger",
+     "if": [
+      "trait:spymaster"
+     ],
+     "show": true,
+     "text": "noctis.dlg.nem_defect_house.start.o4",
+     "why": "noctis.dlg.nem_defect_house.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "nemesis",
+ "tags": [
+  "kind:nemesis",
+  "tone:house",
+  "needs:nemesis:exists",
+  "trigger:nemesis_defect"
+ ]
+}

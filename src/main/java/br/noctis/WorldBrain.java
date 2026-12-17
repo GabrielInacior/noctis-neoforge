@@ -1322,7 +1322,9 @@ final class WorldBrain extends SavedData {
   }
 
   static void onTick(ServerTickEvent.Post e) {
-    if (Config.brain()) tick(e.getServer().overworld());
+    var level = e.getServer().overworld();
+    if (Config.brain()) tick(level);
+    else if (level.getGameTime() % Raids.TICK == Raids.AT) Raids.step(e.getServer(), get(level), level.getGameTime()); // raids need the brain: recall what is under way
   }
 
   /** One server tick of the brain, driven by the overworld clock. Cheap unless one of the four staggered cycles falls on this tick. */
@@ -1336,7 +1338,8 @@ final class WorldBrain extends SavedData {
     lastTick = now;
     statTicks++;
     boolean fast = now % FAST == FAST_AT, influence = now % INFLUENCE == INFLUENCE_AT, slow = now % SLOW == SLOW_AT, relations = now % RELATIONS == RELATIONS_AT;
-    boolean raids = now % Raids.TICK == Raids.AT && Config.raids();
+    // The raid tick runs with the switch off too: that is when it recalls the raids still under way (Raids.step).
+    boolean raids = now % Raids.TICK == Raids.AT;
     if (!(fast | influence | slow | relations | raids)) return;
     long t0 = System.nanoTime();
     if (fast) fastCycle(server, now);

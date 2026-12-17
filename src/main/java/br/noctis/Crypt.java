@@ -61,7 +61,7 @@ final class Crypt {
             if (glass) b = b.sound(SoundType.GLASS).isRedstoneConductor((s, l, q) -> false);
             else if (p.id.matches(".*(rack|shelf).*")) b = b.sound(SoundType.WOOD);
             else if (p.id.matches(".*(maiden|chandelier).*")) b = b.sound(SoundType.CHAIN);
-            else if (p.id.matches(".*(bone|ossuary|skull).*")) b = b.sound(SoundType.BONE_BLOCK);
+            else if (p.id.matches(".*(bone|ossuary|skull).*")) b = b.sound(Flora.BONE_STEP);
             else if (p.id.contains("treasure")) b = b.sound(SoundType.METAL);
             else b = b.sound(SoundType.STONE);
             return b;

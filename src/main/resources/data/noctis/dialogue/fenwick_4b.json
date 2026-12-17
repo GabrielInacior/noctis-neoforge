@@ -1,0 +1,76 @@
+{
+ "id": "fenwick_4b",
+ "nodes": {
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4b.burn"
+  },
+  "chart": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4b.chart"
+  },
+  "dead": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4b.dead"
+  },
+  "flee": {
+   "end": true,
+   "line": "noctis.dlg.fenwick_4b.flee"
+  },
+  "start": {
+   "line": "noctis.dlg.fenwick_4b.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "esteem:+6"
+     ],
+     "go": "flee",
+     "text": "noctis.dlg.fenwick_4b.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "dead",
+     "if": [
+      "flag:fenwick_dose_broken"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_4b.start.o2",
+     "why": "noctis.dlg.fenwick_4b.start.o2.why"
+    },
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "chart",
+     "if": [
+      "flag:fenwick_dose_tapered"
+     ],
+     "show": true,
+     "text": "noctis.dlg.fenwick_4b.start.o3",
+     "why": "noctis.dlg.fenwick_4b.start.o3.why"
+    },
+    {
+     "do": [
+      "conscience:+2",
+      "esteem:-10"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.fenwick_4b.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "fenwick",
+ "tags": [
+  "char:fenwick",
+  "faction:thorns",
+  "arc:4b",
+  "kind:arc",
+  "needs:flag:seen_fenwick_3",
+  "needs:!flag:fenwick_dose_kept"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "cormac_3",
+ "nodes": {
+  "free": {
+   "line": "noctis.dlg.cormac_3.free",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_read_aloud",
+      "rumour:ashbook",
+      "esteem:cinder:+6",
+      "conscience:-2"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.cormac_3.free.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:cormac_read_aloud",
+      "rumour:ashbook",
+      "esteem:cinder:+3",
+      "conscience:+1"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.cormac_3.free.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "kill": {
+   "line": "noctis.dlg.cormac_3.kill",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.cormac_3.kill.o1"
+    },
+    {
+     "do": [
+      "flag:cormac_book_closed",
+      "esteem:cinder:+2"
+     ],
+     "go": "shut",
+     "text": "noctis.dlg.cormac_3.kill.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "read": {
+   "end": true,
+   "line": "noctis.dlg.cormac_3.read",
+   "speaker": "narrator"
+  },
+  "shut": {
+   "end": true,
+   "line": "noctis.dlg.cormac_3.shut",
+   "speaker": "narrator"
+  },
+  "stand": {
+   "line": "noctis.dlg.cormac_3.stand",
+   "options": [
+    {
+     "do": [
+      "flag:cormac_read_aloud",
+      "rumour:ashbook",
+      "esteem:cinder:+5",
+      "conscience:-2"
+     ],
+     "go": "read",
+     "text": "noctis.dlg.cormac_3.stand.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:cormac_book_closed",
+      "conscience:+1"
+     ],
+     "go": "shut",
+     "text": "noctis.dlg.cormac_3.stand.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.cormac_3.start",
+   "options": [
+    {
+     "go": "free",
+     "if": [
+      "flag:kethra_sareth_burnt"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cormac_3.start.o1",
+     "why": "noctis.dlg.cormac_3.start.o1.why"
+    },
+    {
+     "do": [
+      "conscience:-2"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.cormac_3.start.o2"
+    },
+    {
+     "go": "kill",
+     "text": "noctis.dlg.cormac_3.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "cormac",
+ "tags": [
+  "char:cormac",
+  "faction:cinder",
+  "arc:3",
+  "kind:arc",
+  "needs:flag:seen_cormac_2",
+  "needs:flag:cormac_ashbook_known"
+ ]
+}

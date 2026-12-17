@@ -1,0 +1,127 @@
+{
+ "id": "calliope_3",
+ "nodes": {
+  "choice": {
+   "line": "noctis.dlg.calliope_3.choice",
+   "options": [
+    {
+     "do": [
+      "flag:calliope_secret_kept",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.calliope_3.choice.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:calliope_secret_kept",
+      "flag:calliope_edited",
+      "quest.start:masquerade"
+     ],
+     "go": "edited",
+     "text": "noctis.dlg.calliope_3.choice.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.calliope_3.choice.o3.confirm",
+     "do": [
+      "flag:calliope_denounced",
+      "conscience:+2",
+      "esteem:vesper:+10",
+      "rumour:calliope_leaks"
+     ],
+     "go": "denounced",
+     "text": "noctis.dlg.calliope_3.choice.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "denounced": {
+   "end": true,
+   "line": "noctis.dlg.calliope_3.denounced"
+  },
+  "edited": {
+   "end": true,
+   "line": "noctis.dlg.calliope_3.edited"
+  },
+  "girl": {
+   "line": "noctis.dlg.calliope_3.girl",
+   "options": [
+    {
+     "go": "sister",
+     "text": "noctis.dlg.calliope_3.girl.o1"
+    }
+   ]
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.calliope_3.kept"
+  },
+  "sells": {
+   "line": "noctis.dlg.calliope_3.sells",
+   "options": [
+    {
+     "go": "sister",
+     "text": "noctis.dlg.calliope_3.sells.o1"
+    },
+    {
+     "go": "girl",
+     "if": [
+      "flag:calliope_girl_spared"
+     ],
+     "text": "noctis.dlg.calliope_3.sells.o2"
+    }
+   ]
+  },
+  "sister": {
+   "line": "noctis.dlg.calliope_3.sister",
+   "options": [
+    {
+     "go": "choice",
+     "text": "noctis.dlg.calliope_3.sister.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.calliope_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:calliope_sells_names"
+     ],
+     "go": "sells",
+     "text": "noctis.dlg.calliope_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:calliope_sells_names"
+     ],
+     "go": "sells",
+     "text": "noctis.dlg.calliope_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:calliope_sells_names"
+     ],
+     "go": "sister",
+     "if": [
+      "esteem>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.calliope_3.start.o3",
+     "why": "noctis.dlg.calliope_3.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "char:calliope",
+  "faction:vesper",
+  "arc:3",
+  "kind:arc",
+  "trigger:talk",
+  "needs:flag:seen_calliope_2"
+ ]
+}

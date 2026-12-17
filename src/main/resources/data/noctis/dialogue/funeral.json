@@ -1,0 +1,53 @@
+{
+ "id": "funeral",
+ "nodes": {
+  "accepted": {
+   "end": true,
+   "line": "noctis.dlg.funeral.accepted"
+  },
+  "start": {
+   "line": "noctis.dlg.funeral.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "give:noctis:funeral_urn*1"
+     ],
+     "go": "accepted",
+     "text": "noctis.dlg.funeral.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.funeral.start.o2"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.funeral.start.o3"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.funeral.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:funeral",
+      "give:noctis:funeral_urn*1"
+     ],
+     "go": "accepted",
+     "text": "noctis.dlg.funeral.why.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.funeral.why.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "funeral"
+ ]
+}

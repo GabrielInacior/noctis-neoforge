@@ -1,0 +1,115 @@
+{
+ "id": "gorged_pre",
+ "nodes": {
+  "all": {
+   "end": true,
+   "line": "noctis.dlg.gorged_pre.all",
+   "speaker": "narrator"
+  },
+  "end_of": {
+   "end": true,
+   "line": "noctis.dlg.gorged_pre.end_of"
+  },
+  "fed": {
+   "line": "noctis.dlg.gorged_pre.fed",
+   "options": [
+    {
+     "go": "no_more",
+     "text": "noctis.dlg.gorged_pre.fed.o1"
+    },
+    {
+     "go": "mirror",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gorged_pre.fed.o2",
+     "why": "noctis.dlg.gorged_pre.fed.o2.why"
+    }
+   ]
+  },
+  "first": {
+   "line": "noctis.dlg.gorged_pre.first",
+   "options": [
+    {
+     "do": [
+      "flag:gorged_name_returned",
+      "conscience:-2"
+     ],
+     "go": "named",
+     "text": "noctis.dlg.gorged_pre.first.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+2"
+     ],
+     "go": "all",
+     "if": [
+      "art:blood_puppet"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gorged_pre.first.o2",
+     "why": "noctis.dlg.gorged_pre.first.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "end_of",
+     "text": "noctis.dlg.gorged_pre.first.o3"
+    }
+   ]
+  },
+  "mirror": {
+   "end": true,
+   "line": "noctis.dlg.gorged_pre.mirror"
+  },
+  "named": {
+   "end": true,
+   "line": "noctis.dlg.gorged_pre.named",
+   "speaker": "narrator"
+  },
+  "no_more": {
+   "end": true,
+   "line": "noctis.dlg.gorged_pre.no_more"
+  },
+  "start": {
+   "line": "noctis.dlg.gorged_pre.start",
+   "options": [
+    {
+     "go": "first",
+     "text": "noctis.dlg.gorged_pre.start.o1"
+    },
+    {
+     "do": [
+      "take:noctis:blood_vial*1",
+      "flag:gorged_fed"
+     ],
+     "go": "fed",
+     "if": [
+      "item:noctis:blood_vial*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gorged_pre.start.o2",
+     "why": "noctis.dlg.gorged_pre.start.o2.why"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "end_of",
+     "text": "noctis.dlg.gorged_pre.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "gorged_one",
+ "tags": [
+  "faction:vesper",
+  "boss:gorged_one",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre"
+ ]
+}

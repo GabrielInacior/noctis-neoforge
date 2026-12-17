@@ -1,0 +1,59 @@
+{
+ "id": "witness_child_2b",
+ "nodes": {
+  "blank": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_2b.blank",
+   "speaker": "narrator"
+  },
+  "father": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_2b.father"
+  },
+  "never": {
+   "end": true,
+   "line": "noctis.dlg.witness_child_2b.never"
+  },
+  "start": {
+   "line": "noctis.dlg.witness_child_2b.start",
+   "options": [
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "father",
+     "if": [
+      "!flag:witness_child_emptied"
+     ],
+     "text": "noctis.dlg.witness_child_2b.start.o1"
+    },
+    {
+     "do": [
+      "quest.start:amends"
+     ],
+     "go": "blank",
+     "if": [
+      "flag:witness_child_emptied"
+     ],
+     "show": true,
+     "text": "noctis.dlg.witness_child_2b.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.witness_child_2b.start.o2.why"
+    },
+    {
+     "go": "never",
+     "text": "noctis.dlg.witness_child_2b.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "witness_child",
+ "tags": [
+  "char:witness_child",
+  "faction:dawn",
+  "arc:2b",
+  "kind:masq",
+  "needs:flag:seen_witness_child_1",
+  "needs:flag:witness_child_silenced"
+ ]
+}

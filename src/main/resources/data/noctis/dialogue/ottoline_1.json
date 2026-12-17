@@ -1,0 +1,129 @@
+{
+ "id": "ottoline_1",
+ "nodes": {
+  "dominate": {
+   "line": "noctis.dlg.ottoline_1.dominate",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+1",
+      "conscience:+1"
+     ],
+     "go": "useful",
+     "text": "noctis.dlg.ottoline_1.dominate.o1"
+    },
+    {
+     "do": [
+      "esteem:vesper:-2"
+     ],
+     "go": "left",
+     "text": "noctis.dlg.ottoline_1.dominate.o2"
+    }
+   ]
+  },
+  "left": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_1.left"
+  },
+  "purpose": {
+   "line": "noctis.dlg.ottoline_1.purpose",
+   "options": [
+    {
+     "go": "third",
+     "text": "noctis.dlg.ottoline_1.purpose.o1"
+    },
+    {
+     "do": [
+      "esteem:vesper:+2"
+     ],
+     "go": "useful",
+     "text": "noctis.dlg.ottoline_1.purpose.o2"
+    }
+   ]
+  },
+  "spoons": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_1.spoons"
+  },
+  "start": {
+   "line": "noctis.dlg.ottoline_1.start",
+   "options": [
+    {
+     "go": "purpose",
+     "text": "noctis.dlg.ottoline_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:ottoline_noticed_tallow"
+     ],
+     "go": "tallow",
+     "text": "noctis.dlg.ottoline_1.start.o2"
+    },
+    {
+     "go": "dominate",
+     "if": [
+      "art:dominate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ottoline_1.start.o3",
+     "why": "noctis.dlg.ottoline_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:vesper:-3"
+     ],
+     "go": "left",
+     "text": "noctis.dlg.ottoline_1.start.o4"
+    }
+   ]
+  },
+  "tallow": {
+   "line": "noctis.dlg.ottoline_1.tallow",
+   "options": [
+    {
+     "go": "spoons",
+     "text": "noctis.dlg.ottoline_1.tallow.o1"
+    },
+    {
+     "do": [
+      "esteem:vesper:+1"
+     ],
+     "go": "useful",
+     "text": "noctis.dlg.ottoline_1.tallow.o2"
+    }
+   ]
+  },
+  "third": {
+   "line": "noctis.dlg.ottoline_1.third",
+   "options": [
+    {
+     "do": [
+      "esteem:vesper:+2"
+     ],
+     "go": "useful",
+     "text": "noctis.dlg.ottoline_1.third.o1"
+    },
+    {
+     "go": "threat",
+     "text": "noctis.dlg.ottoline_1.third.o2"
+    }
+   ]
+  },
+  "threat": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_1.threat"
+  },
+  "useful": {
+   "end": true,
+   "line": "noctis.dlg.ottoline_1.useful"
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "char:ottoline",
+  "faction:vesper",
+  "arc:1",
+  "kind:arc",
+  "trigger:talk"
+ ]
+}

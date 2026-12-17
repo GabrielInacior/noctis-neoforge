@@ -1,0 +1,131 @@
+{
+ "id": "ferryman_1",
+ "nodes": {
+  "memory": {
+   "line": "noctis.dlg.ferryman_1.memory",
+   "options": [
+    {
+     "do": [
+      "flag:ferryman_paid_memory"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.ferryman_1.memory.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.ferryman_1.memory.o2"
+    }
+   ]
+  },
+  "name": {
+   "line": "noctis.dlg.ferryman_1.name",
+   "options": [
+    {
+     "do": [
+      "flag:ferryman_paid_name",
+      "conscience:+1",
+      "rumour:ferryman_toll"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.ferryman_1.name.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.ferryman_1.name.o2"
+    }
+   ]
+  },
+  "over": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_1.over"
+  },
+  "pearl": {
+   "line": "noctis.dlg.ferryman_1.pearl",
+   "options": [
+    {
+     "do": [
+      "take:noctis:spirit_pearl*1",
+      "conscience:+1",
+      "give:noctis:spirit_quartz*3"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.ferryman_1.pearl.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "start",
+     "text": "noctis.dlg.ferryman_1.pearl.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "regret": {
+   "line": "noctis.dlg.ferryman_1.regret",
+   "options": [
+    {
+     "do": [
+      "flag:ferryman_paid_regret",
+      "conscience:+3"
+     ],
+     "go": "over",
+     "text": "noctis.dlg.ferryman_1.regret.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.ferryman_1.regret.o2"
+    },
+    {
+     "do": [
+      "flag:ferryman_refused",
+      "conscience:-1"
+     ],
+     "go": "wade",
+     "text": "noctis.dlg.ferryman_1.regret.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.ferryman_1.start",
+   "options": [
+    {
+     "go": "memory",
+     "text": "noctis.dlg.ferryman_1.start.o1"
+    },
+    {
+     "go": "name",
+     "text": "noctis.dlg.ferryman_1.start.o2"
+    },
+    {
+     "go": "regret",
+     "text": "noctis.dlg.ferryman_1.start.o3"
+    },
+    {
+     "go": "pearl",
+     "if": [
+      "item:noctis:spirit_pearl*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_1.start.o4",
+     "why": "noctis.dlg.ferryman_1.start.o4.why"
+    }
+   ]
+  },
+  "wade": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_1.wade"
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "char:ferryman",
+  "arc:1",
+  "kind:limiar",
+  "trigger:enter_place"
+ ]
+}

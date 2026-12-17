@@ -1,0 +1,159 @@
+{
+ "id": "gideon_3",
+ "nodes": {
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.gideon_3.burn",
+   "speaker": "narrator"
+  },
+  "hale": {
+   "line": "noctis.dlg.gideon_3.hale",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_burned",
+      "conscience:-2",
+      "esteem:dawn:+6"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.gideon_3.hale.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:gideon_player_holds",
+      "conscience:+2",
+      "esteem:dawn:-6"
+     ],
+     "go": "hold",
+     "text": "noctis.dlg.gideon_3.hale.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "hold": {
+   "end": true,
+   "line": "noctis.dlg.gideon_3.hold"
+  },
+  "page": {
+   "line": "noctis.dlg.gideon_3.page",
+   "options": [
+    {
+     "go": "roland",
+     "if": [
+      "flag:roland_loves_captive"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_3.page.o1",
+     "why": "noctis.dlg.gideon_3.page.o1.why"
+    },
+    {
+     "go": "hale",
+     "if": [
+      "flag:beatrix_hid_brother"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gideon_3.page.o2",
+     "why": "noctis.dlg.gideon_3.page.o2.why"
+    },
+    {
+     "do": [
+      "flag:gideon_burned",
+      "conscience:-1"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.gideon_3.page.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:gideon_player_holds",
+      "conscience:+2"
+     ],
+     "go": "hold",
+     "text": "noctis.dlg.gideon_3.page.o4",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "roland": {
+   "line": "noctis.dlg.gideon_3.roland",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_burned",
+      "conscience:-2"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.gideon_3.roland.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:gideon_player_holds",
+      "conscience:+2"
+     ],
+     "go": "hold",
+     "text": "noctis.dlg.gideon_3.roland.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "sold": {
+   "end": true,
+   "line": "noctis.dlg.gideon_3.sold"
+  },
+  "start": {
+   "line": "noctis.dlg.gideon_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:gideon_burned",
+      "conscience:-2",
+      "esteem:penitent:+8"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.gideon_3.start.o1",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.gideon_3.start.o2.confirm",
+     "do": [
+      "flag:gideon_sold",
+      "give:noctis:silver_ingot*12",
+      "rumour:confessions_book",
+      "conscience:+3",
+      "esteem:penitent:-15",
+      "grudge:+15"
+     ],
+     "go": "sold",
+     "text": "noctis.dlg.gideon_3.start.o2",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:gideon_player_holds",
+      "conscience:+1"
+     ],
+     "go": "hold",
+     "text": "noctis.dlg.gideon_3.start.o3",
+     "weight": "major"
+    },
+    {
+     "go": "page",
+     "text": "noctis.dlg.gideon_3.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "char:gideon",
+  "faction:penitent",
+  "kind:arc",
+  "needs:level>=55",
+  "arc:3",
+  "needs:flag:seen_gideon_2"
+ ]
+}

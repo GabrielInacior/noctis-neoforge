@@ -311,7 +311,7 @@ final class Grimoire extends Screen {
       if (lib != null) {
         center(
             g,
-            TC.s("%s   /   %s %s   %ss", lib.label(), lib.cost(), energy(f()), lib.cooldown()),
+            TC.s("%s   /   %s %s   %ss", lib.label(), ArtScreen.cost(lib), energy(f()), ArtScreen.cooldown(lib)),
             158,
             186,
             hue());

@@ -1,0 +1,100 @@
+{
+ "id": "pell_1",
+ "nodes": {
+  "dodge": {
+   "line": "noctis.dlg.pell_1.dodge",
+   "options": [
+    {
+     "do": [
+      "give:minecraft:candle*1",
+      "flag:pell_wick_owed",
+      "conscience:-1"
+     ],
+     "go": "friend",
+     "text": "noctis.dlg.pell_1.dodge.o1"
+    },
+    {
+     "do": [
+      "esteem:cinder:+1"
+     ],
+     "go": "sell",
+     "text": "noctis.dlg.pell_1.dodge.o2"
+    }
+   ]
+  },
+  "friend": {
+   "end": true,
+   "line": "noctis.dlg.pell_1.friend"
+  },
+  "sell": {
+   "end": true,
+   "line": "noctis.dlg.pell_1.sell"
+  },
+  "start": {
+   "line": "noctis.dlg.pell_1.start",
+   "options": [
+    {
+     "do": [
+      "trade"
+     ],
+     "go": "sell",
+     "text": "noctis.dlg.pell_1.start.o1"
+    },
+    {
+     "go": "young",
+     "text": "noctis.dlg.pell_1.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:honeycomb*8",
+      "esteem:cinder:+3"
+     ],
+     "go": "wax",
+     "if": [
+      "item:minecraft:honeycomb*8"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pell_1.start.o3",
+     "why": "noctis.dlg.pell_1.start.o3.why"
+    }
+   ]
+  },
+  "wax": {
+   "line": "noctis.dlg.pell_1.wax",
+   "options": [
+    {
+     "go": "dodge",
+     "text": "noctis.dlg.pell_1.wax.o1"
+    },
+    {
+     "do": [
+      "flag:pell_wick_owed"
+     ],
+     "go": "friend",
+     "text": "noctis.dlg.pell_1.wax.o2"
+    }
+   ]
+  },
+  "young": {
+   "line": "noctis.dlg.pell_1.young",
+   "options": [
+    {
+     "go": "dodge",
+     "text": "noctis.dlg.pell_1.young.o1"
+    },
+    {
+     "go": "sell",
+     "text": "noctis.dlg.pell_1.young.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "pell",
+ "tags": [
+  "char:pell",
+  "faction:cinder",
+  "arc:1",
+  "kind:arc",
+  "needs:level>=55"
+ ]
+}

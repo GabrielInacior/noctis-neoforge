@@ -1,0 +1,61 @@
+{
+ "id": "anselm_4c",
+ "nodes": {
+  "half": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4c.half"
+  },
+  "lighter": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4c.lighter"
+  },
+  "returned": {
+   "end": true,
+   "line": "noctis.dlg.anselm_4c.returned"
+  },
+  "start": {
+   "line": "noctis.dlg.anselm_4c.start",
+   "options": [
+    {
+     "do": [
+      "unflag:anselm_cut",
+      "flag:anselm_helped",
+      "conscience:-2",
+      "esteem:+8"
+     ],
+     "go": "returned",
+     "text": "noctis.dlg.anselm_4c.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "lighter",
+     "text": "noctis.dlg.anselm_4c.start.o2"
+    },
+    {
+     "do": [
+      "give:noctis:silver_ingot*3",
+      "esteem:-8",
+      "conscience:+1"
+     ],
+     "go": "half",
+     "if": [
+      "conscience>=2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.anselm_4c.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.anselm_4c.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "anselm",
+ "tags": [
+  "char:anselm",
+  "faction:dawn",
+  "arc:4c",
+  "kind:arc",
+  "needs:flag:seen_anselm_3",
+  "needs:flag:anselm_cut"
+ ]
+}

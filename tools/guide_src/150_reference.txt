@@ -8,22 +8,22 @@ R| `/noctis` | Opens the Pact menu ¦ Abre o menu do pacto
 R| `/noctis guide` | Opens this Guide ¦ Abre este Guia
 R| `/noctis web` | Opens the Blood Web ¦ Abre a Teia de Sangue
 R| `/noctis web <node>` | Takes the node with that number, if it is linked to your web and you have a point ¦ Pega o nó com esse número, se ele estiver ligado à sua teia e você tiver um ponto
-R| `/noctis skill1` to `skill20` | Takes the matching talent node of the Web core ¦ Pega o nó de talento correspondente do núcleo da Teia
+R| `/noctis skill1` to `skill20` ¦ `/noctis skill1` a `skill20` | Takes the matching talent node of the Web core ¦ Pega o nó de talento correspondente do núcleo da Teia
 R| `/noctis equip <slot 1-6> <art>` | Puts an art in an Art Library slot (-1 clears it) ¦ Coloca uma arte em um espaço da Biblioteca de Artes (-1 limpa)
 R| `/noctis modify <art> <mod>` | Chooses the modifier (0 to 2) of an art, or -1 to clear ¦ Escolhe o modificador (0 a 2) de uma arte, ou -1 para limpar
 R| `/noctis wheel` | Opens the quick wheel of equipped arts ¦ Abre a roda rápida das artes equipadas
-R| `/noctis cast1` to `cast5` | Casts the art in that slot ¦ Lança a arte naquele espaço
+R| `/noctis cast1` to `cast5` ¦ `/noctis cast1` a `cast5` | Casts the art in that slot ¦ Lança a arte naquele espaço
 R| `/noctis form` | Transforms or returns to the mortal shape ¦ Transforma ou volta à forma mortal
 R| `/noctis return` | In the Threshold or in Gehena, returns you toward the Overworld ¦ No Limiar ou em Gehena, leva você de volta ao Mundo Superior
-R| `/noctis hall [line]` | Enters the Hall of Oaths; with a number from 0 to 11 swears that bloodline ¦ Entra no Salão dos Juramentos; com um número de 0 a 11 jura aquela linhagem
+R| `/noctis hall` | Enters the Hall of Oaths, to choose a bloodline or to speak with your own Elder ¦ Entra no Salão dos Juramentos, para escolher uma linhagem ou falar com o seu Ancião
 R| `/noctis respec` | Resets your Web points after the cooldown (see [[web_respec|Respec]]) ¦ Reinicia seus pontos da Teia após a recarga (veja [[web_respec|Reiniciar]])
 !warn The numbers of nodes, arts and modifiers are the internal order of the game and can change between versions: use the menus unless you are scripting. ¦ Os números de nós, artes e modificadores são a ordem interna do jogo e podem mudar entre versões: use os menus, a menos que esteja criando scripts.
 # Configuration ¦ Configuração
 The file is config/noctis-common.toml, created after the first start of a world or server. Changes need a restart. ¦ O arquivo é config/noctis-common.toml, criado após a primeira partida em um mundo ou servidor. Mudanças pedem reinício.
 T| Setting ¦ Opção | Range ¦ Intervalo | Meaning ¦ Significado
-R| `structureSpacing` | 0.25 to 8, default 1 | Multiplies the distance between Noctis structures. 2 puts them twice as far apart, 0.5 packs them closer. Affects only chunks generated after the change. ¦ Multiplica a distância entre as estruturas de Noctis. 2 as põe duas vezes mais distantes, 0,5 as aproxima. Afeta apenas chunks gerados depois da mudança.
-R| `structureChance` | 0 to 1, default 1 | Chance that a chosen spot really generates. Lower it for emptier worlds without changing how far apart the structures that do appear are. ¦ Chance de um ponto escolhido realmente gerar. Reduza para mundos mais vazios sem mudar a distância entre as estruturas que aparecem.
-R| `worldBrain` | true or false, default true | Keeps the record of faction settlements, territories, relations and what each player owes each faction. Off switches it completely. ¦ Mantém o registro de assentamentos, territórios e relações das facções e do que cada jogador deve a cada facção. Desligado, a desativa por completo.
+R| `structureSpacing` | 0.25 to 8, default 1 ¦ 0,25 a 8, padrão 1 | Multiplies the distance between Noctis structures. 2 puts them twice as far apart, 0.5 packs them closer. Affects only chunks generated after the change. ¦ Multiplica a distância entre as estruturas de Noctis. 2 as põe duas vezes mais distantes, 0,5 as aproxima. Afeta apenas chunks gerados depois da mudança.
+R| `structureChance` | 0 to 1, default 1 ¦ 0 a 1, padrão 1 | Chance that a chosen spot really generates. Lower it for emptier worlds without changing how far apart the structures that do appear are. ¦ Chance de um ponto escolhido realmente gerar. Reduza para mundos mais vazios sem mudar a distância entre as estruturas que aparecem.
+R| `worldBrain` | true or false, default true ¦ true ou false, padrão true | Keeps the record of faction settlements, territories, relations and what each player owes each faction. Off switches it completely. ¦ Mantém o registro de assentamentos, territórios e relações das facções e do que cada jogador deve a cada facção. Desligado, a desativa por completo.
 # Keys and server ¦ Teclas e servidor
 All the keys are in Controls under the Noctis category: see [[controls|Controls]]. The client and the server must use the very same JAR. ¦ Todas as teclas estão em Controles na categoria Noctis: veja [[controls|Controles]]. O cliente e o servidor devem usar exatamente o mesmo JAR.
 

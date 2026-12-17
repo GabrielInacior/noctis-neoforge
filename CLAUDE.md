@@ -6,7 +6,7 @@ Use a mesma pasta C:\Project\Noctis. O commit 32af787 contém o estado compartil
 
 - Hall.java constrói o salão inicial. OathVault.java complementa os quatro braços na primeira visita e atualiza os salões antigos. A pedra magnética em (originX, 62, 0) é a marca de conclusão. Preserve os doze altares, saída, coordenadas e dados de retorno. A atualização sobrescreve partes da construção original na dimensão do salão.
 - O gerador dungeons.py chama arena_finish.py depois da divisão em peças. Execute check_dungeons.py. Não restaure os NBT antigos por cima da arena corrigida do Ivory Colossus. Ferramentas, ordem e cenas em [TOOLS](docs/TOOLS.md).
-- PactShortcuts.java usa ScreenEvent e controles configuráveis. Preserve os números dos slots, das linhagens e dos nós salvos. Todos os textos do jogo em inglês. Use JDK 25 e NeoForge 26.1.0.19-beta. Cliente e servidor devem usar o mesmo JAR.
+- PactShortcuts.java usa ScreenEvent e controles configuráveis. Preserve os números dos slots, das linhagens e dos nós salvos. Todos os textos do jogo em inglês. Use JDK 25 e NeoForge 26.1.2.130. Cliente e servidor devem usar o mesmo JAR.
 
 ## Claude, leia antes de retomar • 15/12/2026
 
@@ -28,8 +28,8 @@ O usuário conversa em português brasileiro. Todo texto visível no jogo deve p
 
 - Diretório principal em Windows — `C:\Project\Noctis`. O projeto anterior em Documents é um instantâneo antigo. Trabalhe na árvore Git atual.
 - Origem pública — https://github.com/GabrielInacior/noctis-neoforge . A branch de integração é main.
-- Minecraft Java 26.1, NeoForge 26.1.0.19-beta, ModDevGradle 2.0.150, Gradle Wrapper 9.2.1, JDK 25. Java 26 causou erro de bytecode 70 no Gradle original. Confira JAVA_HOME antes de rodar.
-- A instalação local de jogo usa `%APPDATA%\PrismLauncher\instances\26.1\minecraft\mods`. O ambiente de desenvolvimento usa run/ separado. Não abra saves pessoais para testar. Preserve uma cópia fora de mods ao trocar um JAR. Não deixe duas versões ativas.
+- Minecraft Java 26.1.2 (versão padrão desde 16/12/2026), NeoForge 26.1.2.130, ModDevGradle 2.0.150, Gradle Wrapper 9.2.1, JDK 25. Java 26 causou erro de bytecode 70 no Gradle original. Confira JAVA_HOME antes de rodar.
+- A instalação local de jogo usa `%APPDATA%\PrismLauncher\instances\Noctis 26.1.2\minecraft\mods` (o JEI desta versão precisa também do jar `mezz_config`). O ambiente de desenvolvimento usa run/ separado. Não abra saves pessoais para testar. Preserve uma cópia fora de mods ao trocar um JAR. Não deixe duas versões ativas.
 - Veja docs/TOOLS.md para os comandos dos geradores. O build normal usa os JSON, NBT e PNG versionados. Não exige Python ou Blockbench para compilar. JDK, Prism, saves e arquivos do Minecraft não devem ser enviados ao Git.
 
 ## Trabalho em paralelo
@@ -48,7 +48,7 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 | Arquivo | Contrato |
 |---|---|
 | Noctis | Entrada, registro de relíquias, talentos, comando /noctis, ticks, atributos, mordida, transformação, viagem ao Limiar e clone após morte |
-| Ledger | Payload cliente, versão 2. Valores negativos de entity identificam livro, roda e atualização de HUD. Os outros valores são IDs de entidade para forma e VFX |
+| Ledger | Payload cliente, registrador de rede versão 6 (inclui diálogo e journal; cliente e servidor precisam do mesmo JAR). Valores negativos de entity identificam livro, roda e atualização de HUD. Os outros valores são IDs de entidade para forma e VFX |
 | Grimoire / NoctisClient | Screen, atalhos K, R, V, HUD, roteamento de comandos e partículas. Servidor valida custo, requisitos e recarga |
 | PactModel / Appearance | Conversão dos rigs para ModelPart, mistura das animações, camada de pele e renderização de guardas |
 | Powers | Cinco poderes por facção, alcance, linha de visão, energia, recarga e filtragem de aliados |
@@ -63,6 +63,7 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 
 - Dados por jogador em getPersistentData().noctis. path usa 0 mortal, 1 vampiro, 2 lobisomem e 3 caçador. power é o recurso, xp é renome, tree é uma máscara de bits, seal é a bênção, wins registra os soberanos. end, cool, lock, cast0..4 e rite usam gameTime. A posição de retorno do Limiar usa x e z. O clone após morte remove end.
 - Desde a 0.3 os 20 talentos são nós do núcleo da Blood Web (Web.TALENT_OF liga o nó ao bit de "tree"); "tree" é recalculado a partir de "web" ao pegar ou resetar nós, e a flag "webcore" marca a migração única dos personagens antigos. Novos nós de Web.NODES só podem ser acrescentados no fim. As 24 artes ficam em Web.SLOT_NODE, com posição estável por pacto e linhagem (Web.arts).
+- "taught" guarda os ids das artes aprendidas de outras linhagens (Lessons). Sobrevive a morte, relog e reset da teia; o Elixir of Oblivion apaga. Arts.Sync envia os índices no último campo, `taught`.
 - Os talentos originais ocupam bits 0–3. Não reordene os 20 índices. NEED contém máscaras de pré-requisitos, 8–11 liberam poderes e 16–19 os melhoram. A primeira ativa é gratuita para quem tem pacto. O teto de pontos é 16. Teste os dois lados do protocolo, inclusive jogador sem pacto, morte e troca de dimensão.
 - IDs históricos como grimorio, calice, presa, medalha, elixir, espelho, limiar, bosque_rubro, vale_lunar, capela e circulo são intencionais. Traduza o nome exibido e preserve a chave.
 - As estruturas precisam de jigsaw size maior que zero nesta versão. O GameTest padrão desliga geração de estruturas. Para validar worldgen real use o cliente de captura natural e procure NOCTIS GENERATED, BOUNDS e FLOOR. Um template carregado sozinho não prova geração.

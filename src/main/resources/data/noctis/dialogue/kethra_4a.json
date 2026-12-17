@@ -1,0 +1,83 @@
+{
+ "id": "kethra_4a",
+ "nodes": {
+  "council": {
+   "end": true,
+   "line": "noctis.dlg.kethra_4a.council"
+  },
+  "crown": {
+   "end": true,
+   "line": "noctis.dlg.kethra_4a.crown"
+  },
+  "sleep": {
+   "line": "noctis.dlg.kethra_4a.sleep",
+   "options": [
+    {
+     "do": [
+      "give:noctis:cinder_opal_band*1",
+      "conscience:-2",
+      "esteem:cinder:+5"
+     ],
+     "go": "watch",
+     "text": "noctis.dlg.kethra_4a.sleep.o1"
+    },
+    {
+     "do": [
+      "flag:kethra_holds_pact",
+      "conscience:+2"
+     ],
+     "go": "crown",
+     "text": "noctis.dlg.kethra_4a.sleep.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.kethra_4a.start",
+   "options": [
+    {
+     "do": [
+      "flag:kethra_holds_pact",
+      "esteem:cinder:+6",
+      "conscience:+1"
+     ],
+     "go": "crown",
+     "text": "noctis.dlg.kethra_4a.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:kethra_council",
+      "esteem:cinder:+3",
+      "conscience:-2"
+     ],
+     "go": "council",
+     "text": "noctis.dlg.kethra_4a.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "sleep",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.kethra_4a.start.o3",
+     "why": "noctis.dlg.kethra_4a.start.o3.why"
+    }
+   ]
+  },
+  "watch": {
+   "end": true,
+   "line": "noctis.dlg.kethra_4a.watch",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "kethra",
+ "tags": [
+  "char:kethra",
+  "faction:cinder",
+  "arc:4a",
+  "kind:arc",
+  "needs:flag:seen_kethra_3",
+  "needs:flag:kethra_sareth_burnt"
+ ]
+}

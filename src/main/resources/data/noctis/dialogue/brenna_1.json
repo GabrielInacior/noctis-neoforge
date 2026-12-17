@@ -1,0 +1,130 @@
+{
+ "id": "brenna_1",
+ "nodes": {
+  "boot": {
+   "line": "noctis.dlg.brenna_1.boot",
+   "options": [
+    {
+     "do": [
+      "flag:brenna_met"
+     ],
+     "go": "work",
+     "text": "noctis.dlg.brenna_1.boot.o1"
+    },
+    {
+     "do": [
+      "flag:brenna_met",
+      "esteem:-2"
+     ],
+     "go": "small",
+     "text": "noctis.dlg.brenna_1.boot.o2"
+    }
+   ]
+  },
+  "hard": {
+   "end": true,
+   "line": "noctis.dlg.brenna_1.hard"
+  },
+  "kin": {
+   "line": "noctis.dlg.brenna_1.kin",
+   "options": [
+    {
+     "do": [
+      "flag:brenna_met"
+     ],
+     "go": "work",
+     "text": "noctis.dlg.brenna_1.kin.o1"
+    },
+    {
+     "do": [
+      "flag:brenna_met",
+      "conscience:-1"
+     ],
+     "go": "work",
+     "text": "noctis.dlg.brenna_1.kin.o2"
+    }
+   ]
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.brenna_1.lie"
+  },
+  "small": {
+   "end": true,
+   "line": "noctis.dlg.brenna_1.small",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.brenna_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:brenna_saw_boot"
+     ],
+     "go": "boot",
+     "text": "noctis.dlg.brenna_1.start.o1"
+    },
+    {
+     "go": "work",
+     "text": "noctis.dlg.brenna_1.start.o2"
+    },
+    {
+     "do": [
+      "esteem:+4"
+     ],
+     "go": "kin",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.brenna_1.start.o3",
+     "why": "noctis.dlg.brenna_1.start.o3.why"
+    },
+    {
+     "do": [
+      "esteem:-4"
+     ],
+     "go": "hard",
+     "text": "noctis.dlg.brenna_1.start.o4"
+    }
+   ]
+  },
+  "work": {
+   "line": "noctis.dlg.brenna_1.work",
+   "options": [
+    {
+     "do": [
+      "flag:brenna_met",
+      "esteem:+2",
+      "quest.start:hunt"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.brenna_1.work.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:brenna_met"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.brenna_1.work.o2"
+    },
+    {
+     "do": [
+      "flag:brenna_met"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.brenna_1.work.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "brenna",
+ "tags": [
+  "char:brenna",
+  "faction:frostfang",
+  "kind:arc",
+  "arc:1",
+  "trigger:talk"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "chapter_oath",
+ "nodes": {
+  "creed": {
+   "end": true,
+   "line": "noctis.dlg.chapter_oath.creed"
+  },
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.chapter_oath.mercy"
+  },
+  "none": {
+   "end": true,
+   "line": "noctis.dlg.chapter_oath.none"
+  },
+  "results": {
+   "end": true,
+   "line": "noctis.dlg.chapter_oath.results"
+  },
+  "start": {
+   "line": "noctis.dlg.chapter_oath.start",
+   "options": [
+    {
+     "do": [
+      "flag:oath_creed",
+      "conscience:+1"
+     ],
+     "go": "creed",
+     "text": "noctis.dlg.chapter_oath.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:oath_mercy",
+      "conscience:-1"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.chapter_oath.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:oath_results"
+     ],
+     "go": "results",
+     "text": "noctis.dlg.chapter_oath.start.o3",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.chapter_oath.start.o4.confirm",
+     "do": [
+      "esteem:-3"
+     ],
+     "go": "none",
+     "text": "noctis.dlg.chapter_oath.start.o4",
+     "weight": "defining"
+    }
+   ]
+  }
+ },
+ "speaker": "giver",
+ "tags": [
+  "oath",
+  "hunter"
+ ]
+}

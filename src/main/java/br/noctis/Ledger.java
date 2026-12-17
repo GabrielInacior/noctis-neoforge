@@ -75,13 +75,14 @@ record Ledger(
   }
 
   static void register(RegisterPayloadHandlersEvent e) {
-    e.registrar("5")
-        .playToClient(SpellCue.TYPE, SpellCue.CODEC)
+    var r = e.registrar("8");
+    DialogueNet.register(r);
+    NemesisNet.register(r);
+    r.playToClient(SpellCue.TYPE, SpellCue.CODEC)
         .playToClient(TYPE, CODEC)
         .playToClient(Web.Sync.TYPE, Web.Sync.CODEC)
         .playToClient(Arts.Sync.TYPE, Arts.Sync.CODEC)
         .playToClient(Forms.State.TYPE, Forms.State.CODEC)
-        .playToClient(Hall.Open.TYPE, Hall.Open.CODEC)
         .playToClient(Guide.Sync.TYPE, Guide.Sync.CODEC);
   }
 
@@ -122,12 +123,15 @@ record Ledger(
               OathStanding.pack(p, 8, 5)));
   }
 
-  static void form(ServerPlayer p, int path) {
+  /** Tells the player and everyone watching which body the player is in: xp is the rig stage, energy non-zero while transformed, delay 1 when the body shows through Invisibility. */
+  static void form(ServerPlayer p) {
+    int body = Forms.body(p);
     if (p.connection != null && p.connection.hasChannel(TYPE))
       PacketDistributor.sendToPlayersTrackingEntityAndSelf(
           p,
           new Ledger(
-              p.getId(), get(p, "path"), 0, Noctis.stage(p), path, Bloodline.line(p) + 1, 0, 0, 0));
+              p.getId(), get(p, "path"), 0, body > 0 ? body : Noctis.stage(p), body > 0 ? get(p, "path") : 0,
+              Bloodline.line(p) + 1, Forms.bodyShowsWhileInvisible(p) ? 1 : 0, 0, 0));
   }
 
   static void fx(ServerPlayer p, int index) {

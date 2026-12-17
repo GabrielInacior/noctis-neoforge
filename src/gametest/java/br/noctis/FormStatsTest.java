@@ -54,6 +54,23 @@ final class FormStatsTest {
     test.assertTrue(p.getHealth() <= p.getMaxHealth(), "health never exceeds the maximum after the form");
     test.assertTrue(!FormStats.summary(p).isEmpty(), "the chat line lists the gifts");
     checks += 9;
+    // every form has a body: a new form art that the client is never told about shows the player's own skin
+    var q = test.makeMockServerPlayerInLevel();
+    test.assertTrue(Forms.body(q) == 0, "no body without a pact");
+    for (var a : Arts.ALL) {
+      if (a.kind() != Arts.Kind.FORM) continue;
+      int line = a.line() >= 0 ? a.line() : Bloodline.linesOf(a.pact())[0];
+      put(q, "path", a.pact());
+      put(q, "line", line + 1);
+      data(q).putLong("formend", now(q) + 200);
+      data(q).putString("formart", a.id());
+      int want = a.id().equals("mist_form") ? 0 : Forms.isInnate(a) ? stage(q) : a.id().equals("bat_form") || a.id().equals("wolf_form") ? 1 : 3;
+      test.assertTrue(Forms.body(q) == want, "form " + a.id() + " is seen as stage " + want + ", got " + Forms.body(q));
+      if (!a.id().equals("mist_form")) test.assertTrue(Forms.body(q) > 0, "form " + a.id() + " changes the player's model");
+      Forms.end(q);
+      test.assertTrue(Forms.body(q) == 0, "after " + a.id() + " the player is themselves again");
+      checks += 2;
+    }
     System.out.println("NOCTIS FORMSTATS " + checks + " checks passed");
   }
 }

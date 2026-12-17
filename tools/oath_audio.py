@@ -1,3 +1,7 @@
+import sys
+if '--legacy' not in sys.argv:
+    sys.exit('oath_audio.py is superseded by tools/sounds.py (snd_voices, snd_spells) and would overwrite the new voices and spell sounds. '
+             'Pass --legacy only if you really want the old 22 kHz set back.')
 from pathlib import Path
 import re, json, zlib
 import numpy as np

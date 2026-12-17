@@ -1,0 +1,96 @@
+{
+ "id": "chw_5b",
+ "nodes": {
+  "alpha": {
+   "line": "noctis.dlg.chw_5b.alpha",
+   "options": [
+    {
+     "do": [
+      "esteem:frostfang:+4"
+     ],
+     "go": "mine",
+     "text": "noctis.dlg.chw_5b.alpha.o1"
+    }
+   ]
+  },
+  "mine": {
+   "line": "noctis.dlg.chw_5b.mine",
+   "options": [
+    {
+     "do": [
+      "flag:chw_judged",
+      "flag:chw_bore_scar",
+      "conscience:-2"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.chw_5b.mine.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:chw_judged",
+      "flag:chw_defied_law",
+      "esteem:frostfang:-6"
+     ],
+     "go": "refuse",
+     "text": "noctis.dlg.chw_5b.mine.o2",
+     "weight": "major"
+    }
+   ]
+  },
+  "refuse": {
+   "end": true,
+   "line": "noctis.dlg.chw_5b.refuse"
+  },
+  "stand": {
+   "end": true,
+   "line": "noctis.dlg.chw_5b.stand",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.chw_5b.start",
+   "options": [
+    {
+     "go": "mine",
+     "text": "noctis.dlg.chw_5b.start.o1"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "wind",
+     "text": "noctis.dlg.chw_5b.start.o2"
+    },
+    {
+     "go": "alpha",
+     "if": [
+      "art:alpha_howl"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chw_5b.start.o3",
+     "why": "noctis.dlg.chw_5b.start.o3.why"
+    }
+   ]
+  },
+  "wind": {
+   "line": "noctis.dlg.chw_5b.wind",
+   "options": [
+    {
+     "go": "mine",
+     "text": "noctis.dlg.chw_5b.wind.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "kind:chain",
+  "faction:frostfang",
+  "char:hrodulf",
+  "arc:5b",
+  "needs:pact:werewolf",
+  "needs:flag:seen_chw_4",
+  "needs:flag:chw_warned",
+  "needs:!flag:chw_judged"
+ ]
+}

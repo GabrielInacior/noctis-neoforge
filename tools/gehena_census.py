@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
 D = RES / 'data/noctis'
 W = D / 'worldgen'
-JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.0.19-beta-merged.jar'
+JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 
 SURFACE = ['thornlands', 'weeping_grove', 'sanguine_sea', 'charnel_fields', 'ivory_wastes', 'mirror_lakes', 'ember_fen',
            'obsidian_spires', 'glacier_of_sorrow', 'salt_of_ashes', 'penitent_dunes']
