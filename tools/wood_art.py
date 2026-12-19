@@ -132,6 +132,11 @@ def write_items(out=None):
     """Door item icons of every wood here (the faces come from the grids, not from the files, so the order of the passes does not matter)."""
     out = Path(out) if out else ITEM
     out.mkdir(parents=True, exist_ok=True)
+    try:
+        import tex11_doors                    # round eleven: the eight door icons are drawn by hand there, not squeezed from the faces
+        return tex11_doors.build(out)
+    except ImportError:
+        pass
     n = 0
     for w, s in SRC.items():
         if "door_top" in s and "door_bottom" in s:

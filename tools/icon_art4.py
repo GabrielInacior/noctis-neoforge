@@ -542,6 +542,8 @@ def hall_return_stone():
 
 
 for _i, _f in enumerate(ORDER):
+    if (Path(__file__).with_name("tex11_lights.py")).exists():
+        continue   # round eleven: one hand drawn form per faction (tools/tex11_lights.py); these three shared forms are kept as history
     ICONS[f"{_f}_grand_chandelier"] = (lambda f=_f, i=_i: chandelier(f, i % 3))
     ICONS[f"{_f}_oath_altar"] = (lambda f=_f, i=_i: altar(f, (i + 1) % 3))
     FAMILIES.setdefault("furnishings", []).extend([f"{_f}_grand_chandelier", f"{_f}_oath_altar"])
