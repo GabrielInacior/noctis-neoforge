@@ -408,21 +408,20 @@
 [
 "tones-",
 "span+",
-"step-",
 "cl+",
 "hue+"
 ],
-8.3
+2.75
 ],
 "block/bjorn_hall_canvas": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "cl+",
 "hue+"
 ],
-8.3
+3.59
 ],
 "block/bjorn_hall_parchment": [
 "FAIL",
@@ -439,22 +438,22 @@
 "FAIL",
 [
 "tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-10.77
+7.05
 ],
 "block/bjorn_hall_silk": [
-"PASS",
+"FAIL",
 [
-"contr-",
+"tones-",
+"ramp-",
 "cl-",
 "hue+"
 ],
-0.57
+2.02
 ],
 "block/bjorn_hall_wood": [
 "FAIL",
@@ -622,7 +621,7 @@
 "step-",
 "cl+"
 ],
-2.36
+1.34
 ],
 "block/blood_cauldron_inner": [
 "FAIL",
@@ -1858,13 +1857,12 @@
 0.89
 ],
 "block/crypt_rope": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"step-",
-"cl+"
+"ramp+"
 ],
-6.23
+0.25
 ],
 "block/crypt_rune_base": [
 "PASS",
@@ -1932,12 +1930,12 @@
 "block/crypt_velvet": [
 "FAIL",
 [
-"tones-",
+"tones+",
+"ramp+",
 "span+",
-"cl+",
 "hue+"
 ],
-8.9
+3.92
 ],
 "block/crypt_wheel": [
 "FAIL",
@@ -2040,23 +2038,21 @@
 "block/dawn_hall_binding": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
-"step-",
 "cl+",
 "hue+"
 ],
-9.56
+4.99
 ],
 "block/dawn_hall_canvas": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
-"step-",
 "cl+"
 ],
-6.42
+2.21
 ],
 "block/dawn_hall_parchment": [
 "FAIL",
@@ -2073,22 +2069,22 @@
 "block/dawn_hall_rug": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+"
+"hue+"
 ],
-5.77
+2.87
 ],
 "block/dawn_hall_silk": [
-"PASS",
+"FAIL",
 [
-"ramp+",
+"tones-",
+"span+",
 "cl-",
 "hue+"
 ],
-0.85
+1.65
 ],
 "block/dawn_hall_wood": [
 "FAIL",
@@ -2163,33 +2159,30 @@
 0.0
 ],
 "block/dawn_tent_canvas": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"ramp-",
-"contr-",
-"cl+"
+"tones-"
 ],
-5.12
+0.45
 ],
 "block/dawn_tent_fringe": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"step-",
+"ramp+",
 "cl+"
 ],
-6.6
+0.93
 ],
 "block/dawn_tent_rope": [
 "FAIL",
 [
 "tones-",
-"step-",
+"ramp+",
+"span+",
+"contr+",
 "cl+"
 ],
-6.74
+1.36
 ],
 "block/decor_antler": [
 "FAIL",
@@ -2404,15 +2397,12 @@
 5.12
 ],
 "block/decor_velvet": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"step-",
 "cl+",
 "hue+"
 ],
-6.43
+0.42
 ],
 "block/decor_violet": [
 "FAIL",
@@ -2624,19 +2614,14 @@
 "PASS",
 [
 "tones-",
-"ramp-",
-"contr+",
-"step-",
-"cl+"
+"step-"
 ],
-0.49
+0.27
 ],
 "block/druids_cauldron_herbs": [
 "PASS",
-[
-"span+"
-],
-0.09
+[],
+0.0
 ],
 "block/druids_cauldron_inner": [
 "PASS",
@@ -2651,9 +2636,10 @@
 "block/druids_cauldron_root": [
 "PASS",
 [
+"step-",
 "cl+"
 ],
-0.88
+0.61
 ],
 "block/druids_cauldron_side": [
 "PASS",
@@ -2859,13 +2845,13 @@
 "block/frost_banner": [
 "FAIL",
 [
+"tones-",
 "span+",
-"contr+",
 "step-",
 "cl+",
 "hue+"
 ],
-12.26
+11.1
 ],
 "block/frost_bricks": [
 "PASS",
@@ -2886,14 +2872,12 @@
 0.42
 ],
 "block/frost_court_crest": [
-"FAIL",
+"PASS",
 [
 "span+",
-"contr+",
-"step-",
-"hue+"
+"contr+"
 ],
-14.07
+0.87
 ],
 "block/frost_court_fire": [
 "FAIL",
@@ -2939,7 +2923,7 @@
 "cl+",
 "hue+"
 ],
-13.03
+6.94
 ],
 "block/frost_hall_binding": [
 "FAIL",
@@ -2947,51 +2931,50 @@
 "ramp+",
 "span+",
 "contr+",
-"step-"
+"cl+"
 ],
-7.08
+4.95
 ],
 "block/frost_hall_canvas": [
 "FAIL",
 [
+"ramp+",
 "span+",
-"step-",
 "cl+",
 "hue+"
 ],
-4.26
+2.41
 ],
 "block/frost_hall_parchment": [
 "FAIL",
 [
+"tones-",
 "span+",
-"contr+",
 "step-",
 "cl+",
 "hue+"
 ],
-7.05
+9.93
 ],
 "block/frost_hall_rug": [
 "FAIL",
 [
+"ramp+",
 "span+",
 "contr+",
 "step-",
 "hue+"
 ],
-6.35
+5.04
 ],
 "block/frost_hall_silk": [
 "FAIL",
 [
-"tones+",
-"ramp+",
-"span+",
-"step+",
+"tones-",
+"ramp-",
 "cl-"
 ],
-4.93
+1.57
 ],
 "block/frost_hall_wood": [
 "FAIL",
@@ -3024,20 +3007,17 @@
 [
 "hue-"
 ],
-0.13
+0.02
 ],
 "block/frost_oath_altar": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "span+",
-"contr+",
 "step-",
-"cl+",
-"hue+"
+"cl+"
 ],
-13.19
+0.53
 ],
 "block/frost_roof_trim": [
 "PASS",
@@ -3085,34 +3065,29 @@
 0.0
 ],
 "block/frost_tent_canvas": [
-"FAIL",
+"PASS",
 [
-"step-",
-"cl+",
-"hue-"
+"tones-",
+"cl+"
 ],
-5.43
+0.22
 ],
 "block/frost_tent_fringe": [
-"FAIL",
+"PASS",
 [
-"span+",
-"step-",
-"cl+",
-"hue-"
+"ramp+",
+"cl+"
 ],
-4.87
+0.6
 ],
 "block/frost_tent_rope": [
-"FAIL",
+"PASS",
 [
-"span+",
-"contr+",
-"step-",
-"cl+",
-"hue-"
+"tones-",
+"ramp+",
+"span+"
 ],
-4.46
+0.85
 ],
 "block/frost_tiles": [
 "FAIL",
@@ -3745,14 +3720,12 @@
 0.05
 ],
 "block/gore_rope": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"contr-",
-"step-",
 "cl+"
 ],
-6.26
+0.17
 ],
 "block/gore_skeleton": [
 "PASS",
@@ -5067,13 +5040,13 @@
 8.64
 ],
 "block/oxblood_velvet": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"step-",
-"cl+"
+"cl+",
+"hue+"
 ],
-6.46
+0.44
 ],
 "block/packed_sorrow_ice": [
 "PASS",
@@ -5153,12 +5126,9 @@
 "FAIL",
 [
 "tones-",
-"span+",
-"step-",
-"cl+",
-"hue+"
+"cl+"
 ],
-8.4
+1.41
 ],
 "block/polished_ashen_basalt": [
 "FAIL",
@@ -5303,14 +5273,14 @@
 1.1
 ],
 "block/rimeslate": [
-"FAIL",
+"PASS",
 [
 "span+",
-"contr+",
 "step-",
+"cl+",
 "hue-"
 ],
-6.24
+0.73
 ],
 "block/rimeslate_bricks": [
 "PASS",
@@ -5418,17 +5388,14 @@
 "block/salon_ashen_awning": [
 "FAIL",
 [
-"tones+",
 "ramp+",
-"span+",
-"cl+"
+"span+"
 ],
-2.56
+2.41
 ],
 "block/salon_ashen_books": [
 "FAIL",
 [
-"tones+",
 "ramp+",
 "span+",
 "contr+",
@@ -5436,28 +5403,25 @@
 "cl+",
 "hue+"
 ],
-5.07
+10.13
 ],
 "block/salon_ashen_carpet": [
 "FAIL",
 [
+"ramp+",
 "span+",
 "contr+",
-"cl+"
+"hue+"
 ],
-3.59
+5.17
 ],
 "block/salon_ashen_cloth": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"ramp-",
-"span-",
-"contr-",
-"cl+",
-"hue-"
+"cl+"
 ],
-3.05
+0.69
 ],
 "block/salon_ashen_glass": [
 "FAIL",
@@ -5485,39 +5449,45 @@
 "ramp+",
 "span+",
 "contr+",
-"cl+"
+"hue+"
 ],
-4.09
+7.97
 ],
 "block/salon_ashen_rug_corner": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "span+",
 "contr+",
 "step-",
 "cl+"
 ],
-2.53
+6.97
 ],
 "block/salon_ashen_rug_edge": [
 "FAIL",
 [
+"tones-",
 "ramp+",
 "span+",
 "contr+",
-"step-",
 "cl+"
 ],
-3.57
+5.84
 ],
 "block/salon_ashen_sign": [
 "FAIL",
 [
+"tones-",
 "ramp+",
 "span+",
-"cl+"
+"contr+",
+"step-",
+"cl+",
+"hue+"
 ],
-1.5
+7.76
 ],
 "block/salon_bark": [
 "PASS",
@@ -5551,13 +5521,12 @@
 "block/salon_cinder_awning": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp+",
 "span+",
-"cl+",
 "hue+"
 ],
-8.92
+5.45
 ],
 "block/salon_cinder_books": [
 "FAIL",
@@ -5576,24 +5545,21 @@
 "FAIL",
 [
 "tones-",
-"ramp-",
 "span+",
 "contr+",
-"cl+",
 "hue+"
 ],
-13.14
+7.32
 ],
 "block/salon_cinder_cloth": [
 "FAIL",
 [
 "tones-",
-"ramp-",
-"step-",
-"cl+",
+"ramp+",
+"span+",
 "hue+"
 ],
-7.47
+2.39
 ],
 "block/salon_cinder_glass": [
 "FAIL",
@@ -5621,32 +5587,17 @@
 "block/salon_cinder_rug_center": [
 "FAIL",
 [
-"tones-",
 "ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-14.2
+11.19
 ],
 "block/salon_cinder_rug_corner": [
 "FAIL",
 [
 "tones-",
-"span+",
-"contr+",
-"step-",
-"cl+",
-"hue+"
-],
-11.89
-],
-"block/salon_cinder_rug_edge": [
-"FAIL",
-[
-"tones-",
 "ramp+",
 "span+",
 "contr+",
@@ -5654,7 +5605,18 @@
 "cl+",
 "hue+"
 ],
-13.69
+9.96
+],
+"block/salon_cinder_rug_edge": [
+"FAIL",
+[
+"ramp+",
+"span+",
+"contr+",
+"cl+",
+"hue+"
+],
+8.83
 ],
 "block/salon_cinder_sign": [
 "FAIL",
@@ -5688,13 +5650,13 @@
 "block/salon_dawn_awning": [
 "FAIL",
 [
-"tones-",
 "ramp+",
 "span+",
+"contr+",
 "cl+",
 "hue+"
 ],
-8.48
+5.94
 ],
 "block/salon_dawn_books": [
 "FAIL",
@@ -5713,23 +5675,26 @@
 "FAIL",
 [
 "tones-",
+"ramp+",
 "span+",
+"contr+",
 "step-",
-"cl+",
 "hue+"
 ],
-9.34
+6.35
 ],
 "block/salon_dawn_cloth": [
 "FAIL",
 [
 "tones-",
+"ramp+",
 "span+",
+"contr+",
 "step-",
 "cl+",
 "hue+"
 ],
-7.12
+2.99
 ],
 "block/salon_dawn_glass": [
 "FAIL",
@@ -5754,32 +5719,17 @@
 "block/salon_dawn_rug_center": [
 "FAIL",
 [
-"tones-",
 "ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-15.26
+12.93
 ],
 "block/salon_dawn_rug_corner": [
 "FAIL",
 [
 "tones-",
-"span+",
-"contr+",
-"step-",
-"cl+",
-"hue+"
-],
-13.66
-],
-"block/salon_dawn_rug_edge": [
-"FAIL",
-[
-"tones-",
 "ramp+",
 "span+",
 "contr+",
@@ -5787,7 +5737,18 @@
 "cl+",
 "hue+"
 ],
-14.4
+12.3
+],
+"block/salon_dawn_rug_edge": [
+"FAIL",
+[
+"ramp+",
+"span+",
+"contr+",
+"cl+",
+"hue+"
+],
+10.81
 ],
 "block/salon_dawn_sign": [
 "FAIL",
@@ -5828,39 +5789,43 @@
 "contr+",
 "step-"
 ],
-7.58
+4.62
 ],
 "block/salon_frost_books": [
 "FAIL",
 [
-"tones+",
 "ramp+",
 "span+",
 "contr+",
 "step-",
+"cl+",
 "hue+"
 ],
-15.6
+12.06
 ],
 "block/salon_frost_carpet": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+"
+"cl+",
+"hue+"
 ],
-7.98
+5.53
 ],
 "block/salon_frost_cloth": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+"
+"cl+",
+"hue+"
 ],
-10.79
+4.5
 ],
 "block/salon_frost_glass": [
 "FAIL",
@@ -5891,17 +5856,20 @@
 "step-",
 "hue+"
 ],
-15.06
+10.83
 ],
 "block/salon_frost_rug_corner": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "span+",
 "contr+",
 "step-",
+"cl+",
 "hue+"
 ],
-10.03
+9.8
 ],
 "block/salon_frost_rug_edge": [
 "FAIL",
@@ -5909,21 +5877,22 @@
 "ramp+",
 "span+",
 "contr+",
-"step-",
+"cl+",
 "hue+"
 ],
-12.3
+8.98
 ],
 "block/salon_frost_sign": [
 "FAIL",
 [
+"tones-",
 "ramp+",
 "span+",
 "contr+",
 "step-",
 "cl+"
 ],
-8.9
+9.08
 ],
 "block/salon_globe": [
 "PASS",
@@ -5993,12 +5962,13 @@
 "block/salon_pale_awning": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp+",
 "span+",
-"cl+"
+"contr+",
+"step-"
 ],
-5.91
+5.16
 ],
 "block/salon_pale_books": [
 "FAIL",
@@ -6017,22 +5987,21 @@
 "FAIL",
 [
 "tones-",
+"ramp+",
 "span+",
+"contr+",
 "step-",
-"cl+",
 "hue+"
 ],
-7.62
+3.74
 ],
 "block/salon_pale_cloth": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"ramp-",
-"contr-",
-"cl+"
+"ramp+"
 ],
-6.53
+0.31
 ],
 "block/salon_pale_glass": [
 "FAIL",
@@ -6056,37 +6025,38 @@
 "block/salon_pale_rug_center": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "contr+",
 "step-",
-"cl+",
 "hue+"
 ],
-8.96
+5.76
 ],
 "block/salon_pale_rug_corner": [
 "FAIL",
 [
 "tones-",
-"span+",
-"step-",
-"cl+",
-"hue+"
-],
-6.88
-],
-"block/salon_pale_rug_edge": [
-"FAIL",
-[
-"tones-",
+"ramp+",
 "span+",
 "contr+",
 "step-",
 "cl+",
 "hue+"
 ],
-8.18
+8.14
+],
+"block/salon_pale_rug_edge": [
+"FAIL",
+[
+"ramp+",
+"span+",
+"contr+",
+"step-",
+"cl+",
+"hue+"
+],
+6.25
 ],
 "block/salon_pale_sign": [
 "FAIL",
@@ -6120,13 +6090,14 @@
 "block/salon_penitent_awning": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp+",
 "span+",
-"cl+",
+"contr+",
+"step-",
 "hue+"
 ],
-6.45
+3.69
 ],
 "block/salon_penitent_books": [
 "FAIL",
@@ -6143,21 +6114,20 @@
 "block/salon_penitent_carpet": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-7.0
+2.96
 ],
 "block/salon_penitent_cloth": [
 "PASS",
 [
-"tones-"
+"cl-",
+"hue+"
 ],
-1.07
+0.48
 ],
 "block/salon_penitent_glass": [
 "FAIL",
@@ -6183,32 +6153,18 @@
 "block/salon_penitent_rug_center": [
 "FAIL",
 [
-"tones-",
 "ramp+",
 "span+",
 "contr+",
 "step-",
-"cl+",
 "hue+"
 ],
-14.78
+12.83
 ],
 "block/salon_penitent_rug_corner": [
 "FAIL",
 [
 "tones-",
-"span+",
-"contr+",
-"step-",
-"cl+",
-"hue+"
-],
-13.05
-],
-"block/salon_penitent_rug_edge": [
-"FAIL",
-[
-"tones-",
 "ramp+",
 "span+",
 "contr+",
@@ -6216,7 +6172,19 @@
 "cl+",
 "hue+"
 ],
-15.71
+13.53
+],
+"block/salon_penitent_rug_edge": [
+"FAIL",
+[
+"ramp+",
+"span+",
+"contr+",
+"step-",
+"cl+",
+"hue+"
+],
+14.12
 ],
 "block/salon_penitent_sign": [
 "FAIL",
@@ -6301,13 +6269,13 @@
 "block/salon_thorn_awning": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp+",
 "span+",
-"cl+",
+"contr+",
 "hue+"
 ],
-8.8
+6.62
 ],
 "block/salon_thorn_books": [
 "FAIL",
@@ -6324,21 +6292,19 @@
 "block/salon_thorn_carpet": [
 "FAIL",
 [
-"tones-",
-"step-",
-"cl+",
+"ramp+",
+"span+",
 "hue+"
 ],
-6.93
+2.68
 ],
 "block/salon_thorn_cloth": [
 "FAIL",
 [
-"tones-",
 "span+",
 "cl+"
 ],
-7.43
+1.88
 ],
 "block/salon_thorn_glass": [
 "FAIL",
@@ -6362,15 +6328,13 @@
 "block/salon_thorn_rug_center": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-7.69
+5.49
 ],
 "block/salon_thorn_rug_corner": [
 "FAIL",
@@ -6381,18 +6345,18 @@
 "cl+",
 "hue+"
 ],
-6.84
+4.22
 ],
 "block/salon_thorn_rug_edge": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
-"step-",
+"contr+",
 "cl+",
 "hue+"
 ],
-7.04
+2.58
 ],
 "block/salon_thorn_sign": [
 "FAIL",
@@ -6423,14 +6387,11 @@
 "block/salon_vesper_awning": [
 "FAIL",
 [
-"tones-",
 "ramp+",
 "span+",
-"step-",
-"cl+",
 "hue+"
 ],
-7.31
+4.47
 ],
 "block/salon_vesper_books": [
 "FAIL",
@@ -6448,24 +6409,23 @@
 "block/salon_vesper_carpet": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-9.43
+6.19
 ],
 "block/salon_vesper_cloth": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
+"contr+",
 "cl+",
 "hue+"
 ],
-7.79
+3.22
 ],
 "block/salon_vesper_glass": [
 "FAIL",
@@ -6491,28 +6451,14 @@
 "block/salon_vesper_rug_center": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-13.92
+11.13
 ],
 "block/salon_vesper_rug_corner": [
-"FAIL",
-[
-"tones-",
-"span+",
-"contr+",
-"step-",
-"cl+",
-"hue+"
-],
-11.15
-],
-"block/salon_vesper_rug_edge": [
 "FAIL",
 [
 "tones-",
@@ -6523,7 +6469,19 @@
 "cl+",
 "hue+"
 ],
-12.77
+10.77
+],
+"block/salon_vesper_rug_edge": [
+"FAIL",
+[
+"ramp+",
+"span+",
+"contr+",
+"step-",
+"cl+",
+"hue+"
+],
+9.18
 ],
 "block/salon_vesper_sign": [
 "FAIL",
@@ -7621,22 +7579,23 @@
 "block/vesper_hall_binding": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
-"step-",
+"contr+",
 "cl+",
 "hue+"
 ],
-9.41
+5.02
 ],
 "block/vesper_hall_canvas": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
-"cl+"
+"cl+",
+"hue+"
 ],
-6.99
+2.28
 ],
 "block/vesper_hall_parchment": [
 "FAIL",
@@ -7653,22 +7612,22 @@
 "FAIL",
 [
 "tones-",
+"ramp+",
 "span+",
 "contr+",
-"step-",
-"cl+",
 "hue+"
 ],
-7.89
+4.17
 ],
 "block/vesper_hall_silk": [
-"PASS",
+"FAIL",
 [
 "tones-",
+"ramp-",
 "cl-",
 "hue+"
 ],
-0.76
+2.09
 ],
 "block/vesper_hall_wood": [
 "FAIL",
@@ -7752,34 +7711,32 @@
 0.0
 ],
 "block/vesper_tent_canvas": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"ramp-",
 "span-",
 "contr-",
 "cl+"
 ],
-5.5
+0.79
 ],
 "block/vesper_tent_fringe": [
-"FAIL",
+"PASS",
 [
 "tones-",
 "contr-",
-"step-",
 "cl+"
 ],
-6.63
+0.5
 ],
 "block/vesper_tent_rope": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"step-",
+"ramp+",
 "cl+"
 ],
-6.23
+0.53
 ],
 "block/vesper_tracery": [
 "PASS",

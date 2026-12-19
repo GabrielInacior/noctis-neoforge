@@ -1,5 +1,13 @@
 # Changelog
 
+## Texture round four: 78 cloth faces with a woven grain (19/12/2026)
+
+- **Found by the comparative:** cloth and rugs passed 5 of 115. The plain faction cloths were 3 to 6 colours in flat stripes (vanilla wool: 9 colours, 2 pixel clusters).
+- **Implemented:** `tools/tex_cloth.py` keeps each face's design (stripes, borders, rug patterns) and lays a five-level woven grain over every region (a Markov field, longer along the weft, a seed per face, gentler on dark rules). 78 faces: cloth, carpet, awning, rug centre, corner and edge, hall canvas, silk, rug and binding, tent canvas, fringe and rope, velvet, rope. The old faces are in `tools/cloth_src/`.
+- **Measured:** cloth and rugs 5 to 15 of 115 PASS; blocks overall 431 to 445 of 892. Roles corrected: ice and snow now only holds ice and snow (6 faces), the cauldron faces are metal.
+- **Where metric and eyes disagree:** the 80 patterned rugs, carpets and awnings still fail `span+` and `contr+` because a ring, border or emblem is wider than anything on plain wool; they read as woven carpet next to the wool, which is the point of a faction rug. Not counted as 1:1.
+- **Not verified:** nothing seen in the game.
+
 ## Texture round four: 26 chandelier and altar icons, the return stone, nine rings (19/12/2026)
 
 - **Found by the comparative:** the 13 grand chandelier and 13 oath altar block-item icons were 249 pixel opaque squares (a dark backdrop with a drawing on it), vanilla's block items are silhouettes. Block items passed 2 of 33.
