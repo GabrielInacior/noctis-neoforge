@@ -135,7 +135,7 @@ final class RaidTest {
   // ------------------------------------------------------------------ tables
 
   static void tables() {
-    check(Raids.Phase.values().length == 5 && Raids.Outcome.values().length == 7 && Raids.Gate.values().length == 13 && RaidForces.R == 11, "Phase, outcome, gate and role tables");
+    check(Raids.Phase.values().length == 5 && Raids.Outcome.values().length == 7 && Raids.Gate.values().length == 14 && RaidForces.R == 11, "Phase, outcome, gate and role tables");
     // composition by pact
     var seen = new HashSet<String>();
     for (int bloc = 0; bloc < 3; bloc++) {

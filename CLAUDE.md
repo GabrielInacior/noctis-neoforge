@@ -48,7 +48,7 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 | Arquivo | Contrato |
 |---|---|
 | Noctis | Entrada, registro de relíquias, talentos, comando /noctis, ticks, atributos, mordida, transformação, viagem ao Limiar e clone após morte |
-| Ledger | Payload cliente, registrador de rede versão 6 (inclui diálogo e journal; cliente e servidor precisam do mesmo JAR). Valores negativos de entity identificam livro, roda e atualização de HUD. Os outros valores são IDs de entidade para forma e VFX |
+| Ledger | Payload cliente, registrador de rede versão 10 (inclui diálogo, journal com capítulos do Compact, o arquivo do Infiltrado nas fichas de Nemesis, a linha do Ancião e a marca de herdeiro na ficha; cliente e servidor precisam do mesmo JAR). Valores negativos de entity identificam livro, roda e atualização de HUD. Os outros valores são IDs de entidade para forma e VFX |
 | Grimoire / NoctisClient | Screen, atalhos K, R, V, HUD, roteamento de comandos e partículas. Servidor valida custo, requisitos e recarga |
 | PactModel / Appearance | Conversão dos rigs para ModelPart, mistura das animações, camada de pele e renderização de guardas |
 | Powers | Cinco poderes por facção, alcance, linha de visão, energia, recarga e filtragem de aliados |

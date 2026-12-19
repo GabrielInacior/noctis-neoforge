@@ -43,9 +43,7 @@ R| Fang Hold ¦ Fortaleza Fang | 4 | Taiga, snowy taiga, grove, snowy plains ¦ 
 R| Frost Longhouse ¦ Casa Comprida da Geada | 2 | Snowy taiga, snowy plains, grove, taiga ¦ Taiga nevada, planícies nevadas, bosque, taiga
 R| Winter Lodge ¦ Alojamento de Inverno | 2 | Taiga, snowy taiga, grove, snowy plains ¦ Taiga, taiga nevada, bosque, planícies nevadas
 R| Winter Moot ¦ Assembleia de Inverno | 2 | Taiga, snowy plains ¦ Taiga, planícies nevadas
-R| Moonhowl Circle ¦ Círculo Moonhowl | 1 | Plains, meadow, snowy plains ¦ Planícies, prado, planícies nevadas
 R| Bloodmaw Camp ¦ Acampamento Bloodmaw | 1 | Badlands, savanna ¦ Terras áridas, savana
-R| Thornhide Grove ¦ Bosque Thornhide | 1 | Pine and spruce forest, jungle, forest, flower forest ¦ Floresta de pinheiros e de abetos, selva, floresta, floresta de flores
 R| Werewolf Den ¦ Covil de Lobisomens | dungeon ¦ masmorra | Taiga, snowy taiga, grove, snowy plains ¦ Taiga, taiga nevada, bosque, planícies nevadas
 Packs gather at their den every evening and hold a moot on full-moon nights. A stranger who lingers on their ground is howled at and then charged with trespass: see [[npc_schedules|Schedules]]. ¦ As matilhas se reúnem em seu covil todo anoitecer e fazem uma assembleia nas noites de lua cheia. Um estranho que se demora em suas terras é recebido com uivos e depois acusado de invasão: veja [[npc_schedules|Rotinas]].
 
@@ -66,6 +64,7 @@ summary: Bastions, hospices, watchtowers and the lonely posts of the hunters' sc
 The hunters keep order in open country and hold their own schools of the craft. ¦ Os caçadores mantêm a ordem no campo aberto e guardam suas próprias escolas do ofício.
 T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
 R| Dawn Bastion ¦ Bastião da Aurora | 3 | Plains, meadow, sunflower plains, hills ¦ Planícies, prado, planícies de girassol, colinas
+R| Penitent Monastery ¦ Mosteiro Penitente | 2 | Badlands, desert, savanna ¦ Terras áridas, deserto, savana
 R| Hunter Village ¦ Aldeia dos Caçadores | 3 | Plains, meadow, sunflower plains, savanna, hills ¦ Planícies, prado, planícies de girassol, savana, colinas
 R| Seraph Gate ¦ Portal do Serafim | 3 | Gehena, every surface biome ¦ Gehena, todo bioma de superfície
 R| Dawn Chapel ¦ Capela da Aurora | 2 | Plains, meadow, sunflower plains, forest ¦ Planícies, prado, planícies de girassol, floresta
@@ -80,20 +79,27 @@ Hunters drill by day, pray at dusk and keep two shifts of watch at night. Their 
 
 @page struct_threshold | cat=structures | icon=capela | see=limiar_world,seals,sovereigns
 title: Sites of the Threshold ¦ Sítios do Limiar
-summary: Chapel, stone circle, dais, ferry landing, mirror shrine and wraith ruin. ¦ Capela, círculo de pedras, estrado, embarcadouro, santuário do espelho e ruína espectral.
+summary: Chapel, stone circle, dais, ferry landing, mirror shrine, wraith ruin, werewolf camps, shrines, dens and the holds of the Elders. ¦ Capela, círculo de pedras, estrado, embarcadouro, santuário do espelho, ruína espectral, acampamentos, santuários e covis de lobisomens e as fortalezas dos Anciões.
 T| Site ¦ Sítio | Biomes ¦ Biomas | Use ¦ Uso
-R| Chapel ¦ Capela | Pale Heath, Shrine Downs, Silverwood ¦ Charneca Pálida, Colinas dos Santuários, Mata Prateada | The [[seals|Crimson Seal]] ¦ O [[seals|Selo Carmesim]]
-R| Stone Circle ¦ Círculo de Pedras | Shrine Downs, Wraith Moors, Pale Heath ¦ Colinas dos Santuários, Brejos dos Espectros, Charneca Pálida | The [[seals|Lunar Seal]] ¦ O [[seals|Selo Lunar]]
-R| Sovereign Dais ¦ Estrado do Soberano | Pale Heath, Shrine Downs, Wraith Moors ¦ Charneca Pálida, Colinas dos Santuários, Brejos dos Espectros | The altar of the [[sovereigns|Sovereigns]] ¦ O altar dos [[sovereigns|Soberanos]]
+R| Chapel ¦ Capela | Moon Heath, Standing Downs, Elder Wood ¦ Charneca da Lua, Colinas dos Menires, Mata Ancestral | The [[seals|Crimson Seal]] ¦ O [[seals|Selo Carmesim]]
+R| Stone Circle ¦ Círculo de Pedras | Standing Downs, Howling Moors, Moon Heath ¦ Colinas dos Menires, Brejos Uivantes, Charneca da Lua | The [[seals|Lunar Seal]] ¦ O [[seals|Selo Lunar]]
+R| Sovereign Dais ¦ Estrado do Soberano | Moon Heath, Standing Downs, Howling Moors ¦ Charneca da Lua, Colinas dos Menires, Brejos Uivantes | The altar of the [[sovereigns|Sovereigns]] ¦ O altar dos [[sovereigns|Soberanos]]
 R| Ferry Landing ¦ Embarcadouro | Mirror Shallows, Gloam Marsh, Spirit Fen ¦ Rasos do Espelho, Pântano Sombrio, Charco dos Espíritos | A chest and a Ferryman spawner ¦ Um baú e um gerador de Barqueiro
-R| Mirror Shrine ¦ Santuário do Espelho | Shrine Downs, Pale Heath, Silverwood, Spirit Fen ¦ Colinas dos Santuários, Charneca Pálida, Mata Prateada, Charco dos Espíritos | A chest and a Mirror Double spawner ¦ Um baú e um gerador de Duplo do Espelho
-R| Wraith Ruin ¦ Ruína Espectral | Wraith Moors, Glass Cliffs, Pale Heath ¦ Brejos dos Espectros, Penhascos de Vidro, Charneca Pálida | A chest and a Wailing Spirit spawner ¦ Um baú e um gerador de Espírito Lamentoso
+R| Mirror Shrine ¦ Santuário do Espelho | Standing Downs, Moon Heath, Elder Wood, Spirit Fen ¦ Colinas dos Menires, Charneca da Lua, Mata Ancestral, Charco dos Espíritos | A chest and a Mirror Double spawner ¦ Um baú e um gerador de Duplo do Espelho
+R| Pack Camp ¦ Acampamento da Matilha | Moon Heath, Standing Downs, Howling Moors, Elder Wood ¦ Charneca da Lua, Colinas dos Menires, Brejos Uivantes, Mata Ancestral | Tents, a palisade, a chest and wolf spawners ¦ Tendas, uma paliçada, um baú e geradores de lobos
+R| Moon Shrine ¦ Santuário da Lua | Howling Moors, Moon Heath, Fang Cliffs ¦ Brejos Uivantes, Charneca da Lua, Penhascos das Presas | A ring of standing stones, an altar and a chest ¦ Um círculo de pedras eretas, um altar e um baú
+R| Wolf Den ¦ Covil de Lobos | Howling Moors, Elder Wood, Fang Cliffs ¦ Brejos Uivantes, Mata Ancestral, Penhascos das Presas | A mound with a low mouth, fur and bones, a chest and wolf spawners ¦ Um monte com uma boca baixa, peles e ossos, um baú e geradores de lobos
+R| Moonhowl Circle ¦ Círculo Moonhowl | Moon Heath, Standing Downs ¦ Charneca da Lua, Colinas dos Menires | The hold of Oona ¦ A fortaleza de Oona
+R| Thornhide Grove ¦ Bosque Thornhide | Elder Wood ¦ Mata Ancestral | The hold of Hesper ¦ A fortaleza de Hesper
+R| Ashen Warren ¦ Toca Cinzenta | Howling Moors, Fang Cliffs ¦ Brejos Uivantes, Penhascos das Presas | The warren of Dagan's Ashen Pack ¦ A toca da Matilha Cinzenta de Dagan
+R| Ashen Warcamp ¦ Acampamento de Guerra Cinzento | Howling Moors, Moon Heath, Fang Cliffs ¦ Brejos Uivantes, Charneca da Lua, Penhascos das Presas | The Ashen Pack's war city ¦ A cidade de guerra da Matilha Cinzenta
+R| Wraith Ruin ¦ Ruína Espectral | Howling Moors, Fang Cliffs, Moon Heath ¦ Brejos Uivantes, Penhascos das Presas, Charneca da Lua | A chest and a Wailing Spirit spawner ¦ Um baú e um gerador de Espírito Lamentoso
 The Threshold has about three sites for every hundred by hundred chunks, so they are far apart. ¦ O Limiar tem cerca de três sítios para cada cem por cem chunks, então ficam distantes uns dos outros.
 img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
 
 @page struct_gehena | cat=structures | icon=thorn_diadem | see=gehena_world,gehena_houses
 title: Cities and Strongholds of Gehena ¦ Cidades e fortalezas de Gehena
-summary: Courts, keeps, palaces, warrens and monasteries of the five houses. ¦ Cortes, fortalezas, palácios, tocas e mosteiros das cinco casas.
+summary: Courts, keeps, palaces and the ruins of the three vampire houses. ¦ Cortes, fortalezas, palácios e as ruínas das três casas vampíricas.
 T| Place ¦ Lugar | House ¦ Casa | Rank ¦ Posto | Biomes ¦ Biomas
 R| Thorn Court ¦ Corte dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 3 | Thornlands, Weeping Grove ¦ Terras espinhosas, Bosque chorão
 R| Thorn Capital ¦ Capital dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 5 | Thornlands, Weeping Grove ¦ Terras espinhosas, Bosque chorão
@@ -101,10 +107,9 @@ R| Ivory Keep ¦ Fortaleza de Marfim | Pale Dynasty ¦ Dinastia Pálida | 3 | Iv
 R| Pale Necropolis ¦ Necrópole Pálida | Pale Dynasty ¦ Dinastia Pálida | 4 | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas
 R| Cinder Palace ¦ Palácio de Cinzas | Cinder Pact ¦ Pacto de Cinzas | 3 | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana
 R| Forge City ¦ Cidade-Forja | Cinder Pact ¦ Pacto de Cinzas | 4 | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana
-R| Ashen Warren ¦ Toca Cinzenta | Ashen Pack ¦ Matilha Cinzenta | 2 | Glacier of Sorrow, Frozen Catacombs ¦ Geleira do Pesar, Catacumbas congeladas
-R| Ashen Warcamp ¦ Acampamento de Guerra Cinzento | Ashen Pack ¦ Matilha Cinzenta | 4 | Glacier of Sorrow, Frozen Catacombs, Charnel Fields ¦ Geleira do Pesar, Catacumbas congeladas, Campos fúnebres
-R| Penitent Monastery ¦ Mosteiro Penitente | Penitent Order ¦ Ordem Penitente | 2 | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes
-R| Penitent Fortress ¦ Fortaleza Penitente | Penitent Order ¦ Ordem Penitente | 4 | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes
+R| Blood Ossuary ¦ Ossuário de Sangue | all vampire houses ¦ todas as casas vampíricas | 1 | Charnel Fields, Ivory Wastes, Frozen Catacombs, Glacier of Sorrow ¦ Campos fúnebres, Ermos de marfim, Catacumbas congeladas, Geleira do Pesar
+R| Blood Font ¦ Fonte de Sangue | all vampire houses ¦ todas as casas vampíricas | 1 | Thornlands, Weeping Grove, Ember Fen, Mirror Lakes ¦ Terras espinhosas, Bosque chorão, Brejo ardente, Lagos-espelho
+R| Vampire Graveyard ¦ Cemitério Vampírico | all vampire houses ¦ todas as casas vampíricas | 1 | Thornlands, Charnel Fields, Weeping Grove, Salt of Ashes, Penitent Dunes, Ivory Wastes ¦ Terras espinhosas, Campos fúnebres, Bosque chorão, Sal das cinzas, Dunas penitentes, Ermos de marfim
 R| Seraph Gate ¦ Portal do Serafim | Dawn Order ¦ Ordem da Aurora | 3 | Every surface biome ¦ Todo bioma de superfície
 img: gehena_cities | The great cities of Gehena. ¦ As grandes cidades de Gehena.
 Gehena chests carry an Exalted template with a 45 percent chance. A city never stands within 12 chunks of another settlement. ¦ Os baús de Gehena trazem um molde Exaltado com 45 por cento de chance. Uma cidade nunca fica a menos de 12 chunks de outro assentamento.

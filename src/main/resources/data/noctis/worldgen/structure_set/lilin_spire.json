@@ -12,6 +12,14 @@
     "salt": 30310003,
     "exclusions": [
       {
+        "other_set": "noctis:moonhowl_circle",
+        "chunk_count": 5
+      },
+      {
+        "other_set": "noctis:thornhide_grove",
+        "chunk_count": 5
+      },
+      {
         "other_set": "minecraft:villages",
         "chunk_count": 7
       },
@@ -29,15 +37,15 @@
       },
       {
         "other_set": "minecraft:desert_pyramids",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:jungle_temples",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:ruined_portals",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:giants_overworld",
@@ -57,7 +65,7 @@
       },
       {
         "other_set": "noctis:bloodmaw_camp",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:witchfinder_pyre",
@@ -65,11 +73,11 @@
       },
       {
         "other_set": "noctis:gunwarden_watchtower",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:dawn_chapel",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:bjornheim_mead_hall",
@@ -77,39 +85,35 @@
       },
       {
         "other_set": "noctis:vesper_manor",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:lantern_hospice",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:strigoi_crypt",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:frost_longhouse",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:winter_moot",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
-        "other_set": "noctis:moonhowl_circle",
+        "other_set": "noctis:penitent_monastery",
         "chunk_count": 5
       },
       {
         "other_set": "noctis:nightblade_hideout",
-        "chunk_count": 4
-      },
-      {
-        "other_set": "noctis:thornhide_grove",
         "chunk_count": 5
       },
       {
         "other_set": "noctis:draugr_barrow",
-        "chunk_count": 4
+        "chunk_count": 5
       }
     ]
   }

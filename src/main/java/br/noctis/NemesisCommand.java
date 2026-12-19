@@ -8,8 +8,10 @@ import br.noctis.NemesisData.State;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -51,9 +53,127 @@ final class NemesisCommand {
                                     .suggests((c, b) -> SharedSuggestionProvider.suggest(ids, b))
                                     .executes(c -> spawn(c.getSource(), StringArgumentType.getString(c, "faction"), 2))
                                     .then(argument("rank", IntegerArgumentType.integer(1, Nemesis.MAX_RANK)).executes(c -> spawn(c.getSource(), StringArgumentType.getString(c, "faction"), IntegerArgumentType.getInteger(c, "rank"))))))
+                    .then(
+                        literal("turn")
+                            .then(
+                                argument("faction", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(ids, b))
+                                    .then(argument("rank", IntegerArgumentType.integer(1, Nemesis.MAX_RANK - 1)).executes(c -> turn(c.getSource(), StringArgumentType.getString(c, "faction"), IntegerArgumentType.getInteger(c, "rank"))))))
                     .then(literal("reset").executes(c -> reset(c.getSource())))
                     .then(literal("sim").then(argument("days", IntegerArgumentType.integer(1, 3650)).executes(c -> sim(c.getSource(), IntegerArgumentType.getInteger(c, "days")))))
-                    .then(literal("cost").executes(c -> cost(c.getSource())))));
+                    .then(literal("cost").executes(c -> cost(c.getSource()))))
+            .then(
+                literal("compact")
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .executes(c -> compactShow(c.getSource()))
+                    .then(
+                        literal("grant")
+                            .then(
+                                argument("how", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("slain", "stolen", "given"), b))
+                                    .executes(c -> compactGrant(c.getSource(), StringArgumentType.getString(c, "how"), Seat.MAREN))
+                                    .then(
+                                        argument("elder", StringArgumentType.word())
+                                            .suggests((c, b) -> SharedSuggestionProvider.suggest(SLUGS, b))
+                                            .executes(c -> compactGrant(c.getSource(), StringArgumentType.getString(c, "how"), elder(c.getSource(), StringArgumentType.getString(c, "elder")))))))
+                    .then(literal("clear").executes(c -> compactClear(c.getSource()))))
+            .then(
+                literal("seat")
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .then(
+                        literal("summon")
+                            .executes(c -> seatSummon(c.getSource(), true))
+                            .then(literal("receiving").executes(c -> seatSummon(c.getSource(), true)))
+                            .then(literal("siege").executes(c -> seatSummon(c.getSource(), false)))
+                            .then(
+                                argument("elder", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(SLUGS, b))
+                                    .executes(c -> seatSummon(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder")), true))
+                                    .then(literal("receiving").executes(c -> seatSummon(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder")), true)))
+                                    .then(literal("siege").executes(c -> seatSummon(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder")), false)))))
+                    .then(
+                        literal("enter")
+                            .then(
+                                argument("elder", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(SLUGS, b))
+                                    .executes(c -> seatEnter(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder"))))))));
+  }
+
+  static int compactShow(CommandSourceStack src) {
+    try {
+      var p = src.getPlayerOrException();
+      var line = new StringBuilder();
+      for (int i = 0; i < Bloodline.LINES.length; i++)
+        if (Compact.how(p, i) != Compact.NONE) line.append(Bloodline.LINES[i].id()).append(' ').append(Compact.id(Compact.how(p, i))).append(" (bond ").append(Compact.bond(p, i)).append(")  ");
+      int end = Noctis.data(p).getIntOr(Verdict.ENDING, 0);
+      if (end != 0) line.append(" ending ").append(end);
+      say(src, Component.literal(line.length() == 0 ? "No Tessera yet." : line.toString().trim()));
+      return Compact.count(p);
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
+  }
+
+  static final List<String> SLUGS = List.of("maren", "rada", "naamah", "steinar");
+
+  /** The Elder a command names, or Maren (with the failure said) when the name is not one. */
+  static Seat.Spec elder(CommandSourceStack src, String slug) {
+    for (var s : Seat.ALL) if (s.slug().equals(slug.toLowerCase(Locale.ROOT))) return s;
+    fail(src, T.tr("§cNo Elder is called %s. Try maren, rada, naamah or steinar.", slug));
+    return Seat.MAREN;
+  }
+
+  static int compactGrant(CommandSourceStack src, String how, Seat.Spec elder) {
+    try {
+      var p = src.getPlayerOrException();
+      int h = Compact.howOf(how);
+      if (h == Compact.NONE) {
+        fail(src, T.tr("§cThe three paths are slain, stolen and given."));
+        return 0;
+      }
+      return Compact.award(p, elder.line(), h) ? 1 : 0;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
+  }
+
+  static int compactClear(CommandSourceStack src) {
+    try {
+      var p = src.getPlayerOrException();
+      Noctis.data(p).remove("tess");
+      Noctis.data(p).remove("bonds");
+      say(src, T.tr("§aYour Compact record is empty."));
+      return 1;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
+  }
+
+  static int seatSummon(CommandSourceStack src, boolean receiving) {
+    return seatSummon(src, Seat.MAREN, receiving);
+  }
+
+  /** Opens the Seat room of a Gehena Elder for the operator, as the key would (SeatArena). */
+  static int seatEnter(CommandSourceStack src, Seat.Spec elder) {
+    try {
+      return SeatArena.enter(src.getPlayerOrException(), elder) ? 1 : 0;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
+  }
+
+  static int seatSummon(CommandSourceStack src, Seat.Spec elder, boolean receiving) {
+    try {
+      var boss = Seat.summon(src.getPlayerOrException(), elder, receiving);
+      return boss == null ? 0 : 1;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
   }
 
   private static void say(CommandSourceStack src, Component c) {
@@ -188,6 +308,32 @@ final class NemesisCommand {
     d.log(now, NemesisData.Chron.NAMED, f, n.name, "", n.rank);
     say(src, T.tr("§aA new Nemesis: %s of %s.", Nemesis.plain(n), WorldCommand.faction(f)));
     return 1;
+  }
+
+  /** Operator: the strongest free Nemesis of a rank becomes the caller's Mole, fully known (the cheapest way to see the Mole panel). */
+  static int turn(CommandSourceStack src, String id, int rank) {
+    int f = faction(src, id);
+    if (f < 0) return 0;
+    try {
+      var p = src.getPlayerOrException();
+      var d = Nemesis.data(src.getServer());
+      long now = Nemesis.clock(d, src.getLevel().getGameTime());
+      Nemesis.ensureSeeded(d, f, now);
+      NemesisData.Rec pick = null;
+      for (var r : d.fac[f]) if (r.rank == rank && r.state.seated() && r.turned == null && (pick == null || Nemesis.power(r) > Nemesis.power(pick))) pick = r;
+      if (pick == null) {
+        fail(src, T.tr("§cNobody of that rank is free to turn."));
+        return 0;
+      }
+      Nemesis.know(pick, p.getUUID(), 3);
+      NemesisVerbs.resolve(d, pick, NemesisVerbs.Verb.TURN, p.getUUID(), p.getPlainTextName(), now, p.blockPosition().asLong());
+      pick.informed = now;
+      say(src, T.tr("§a%s is your Mole now.", Nemesis.plain(pick)));
+      return 1;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
   }
 
   static int reset(CommandSourceStack src) {

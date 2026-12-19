@@ -122,7 +122,8 @@ final class Raids extends SavedData {
     CAP,
     COOLDOWN,
     BUSY,
-    NO_ORIGIN
+    NO_ORIGIN,
+    PUPPET
   }
 
   // ------------------------------------------------------------------ data
@@ -785,6 +786,7 @@ final class Raids extends SavedData {
       if (b.rung(p.getUUID(), f) < MIN_RUNG) return Gate.RUNG;
       if (p.tickCount < 1200) return Gate.FRESH;
       if (peace.truce(p.getUUID(), f, now) != null) return Gate.TRUCE;
+      if (Mole.puppet(Nemesis.data(s), p.getUUID(), f)) return Gate.PUPPET;
     }
     if (raidOf(p.getUUID()) != null) return Gate.ACTIVE;
     if (active() >= MAX_RAIDS) return Gate.CAP;

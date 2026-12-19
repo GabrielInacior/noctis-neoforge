@@ -29,7 +29,7 @@ import org.lwjgl.glfw.GLFW;
  * cut to what this player knows ({@link NemesisNet}); the screen only lays it out.
  */
 final class ClansScreen extends Screen {
-  private static final int GOLD = 0xffe3ad66, TEXT = 0xffe8dbe2, MUTED = 0xff9d8894, FAINT = 0xff6e5a66, RED = 0xffc0283c, LINE = 0xff4a3442;
+  private static final int GREEN = 0xff9cdeb2, GOLD = 0xffe3ad66, TEXT = 0xffe8dbe2, MUTED = 0xff9d8894, FAINT = 0xff6e5a66, RED = 0xffc0283c, LINE = 0xff4a3442;
   static final String[] TABS = {T.n("Order"), T.n("File"), T.n("Land"), T.n("Feuds"), T.n("Chronicle")};
 
   private Pages pages;
@@ -72,6 +72,13 @@ final class ClansScreen extends Screen {
       for (var c : pages.cards()) if (c.knowledge() >= 1 && (best == null || c.knowledge() + c.memories().size() > best.knowledge() + best.memories().size())) best = c;
       if (best != null) selected = best.id();
     }
+  }
+
+  /** Opens a page on a chosen face (the capture scenes use it). */
+  void select(String id, int tab) {
+    selected = id;
+    this.tab = tab;
+    scroll = 0;
   }
 
   @Override
@@ -221,7 +228,13 @@ final class ClansScreen extends Screen {
     int f = pages.faction(), c = color(f);
     int bloc = WorldBrain.bloc(f);
     int rows = Nemesis.MAX_RANK;
-    int rowH = ch / rows;
+    // the Elder sits above the Prince, outside the chart: one line over the pyramid
+    String elder = pages.elder().getString();
+    var elderLines = elder.isBlank() ? List.<net.minecraft.util.FormattedCharSequence>of() : font.split(Component.literal(elder), cw);
+    int top = elderLines.isEmpty() ? 0 : 3 + 10 * Math.min(2, elderLines.size());
+    for (int i = 0; i < Math.min(2, elderLines.size()); i++) g.text(font, elderLines.get(i), cx, cy + 1 + 10 * i, elder.contains("robbed") ? RED : GOLD, false);
+    if (top > 0) g.fill(cx, cy + top - 1, cx + cw, cy + top, LINE);
+    int rowH = (ch - top) / rows;
     int labelW = 0;
     for (int r = 1; r <= rows; r++) labelW = Math.max(labelW, font.width(Nemesis.rankName(bloc, r).getString()) + 6);
     if (labelW > cw / 4 || cw < 330) labelW = 0;
@@ -234,7 +247,7 @@ final class ClansScreen extends Screen {
       fledglings |= card.rank() == 1 && State.of(card.state()).seated();
     }
     for (int r = rows; r >= 1; r--) {
-      int y = cy + (rows - r) * rowH + (rowH - size) / 2;
+      int y = cy + top + (rows - r) * rowH + (rowH - size) / 2;
       var here = new ArrayList<Card>();
       for (var card : pages.cards()) if (card.rank() == r && State.of(card.state()).seated()) here.add(card);
       int seats = r == 1 ? Math.min(8, Math.max(here.size(), 1)) : Nemesis.SEATS[r];
@@ -294,6 +307,12 @@ final class ClansScreen extends Screen {
       default -> {}
     }
     if (card.mine()) g.fill(x + 1, y + 1, x + m + 1, y + m + 1, GOLD);
+    if (card.heir()) {
+      // the heir of an abdicating Elder: a small crown in the lower left corner, three points over a band
+      int cx = x + 2, cy = y + size - m - 2, band = Math.max(1, m / 3);
+      g.fill(cx, cy + m - band, cx + m + 2, cy + m, GOLD);
+      for (int k = 0; k < 3; k++) g.fill(cx + k * ((m + 1) / 2), cy, cx + k * ((m + 1) / 2) + 1, cy + m - band, GOLD);
+    }
     if (over) {
       var lines = new ArrayList<Component>();
       lines.add(card.name().copy().withColor(c & 0xffffff));
@@ -301,6 +320,7 @@ final class ClansScreen extends Screen {
       if (!card.epithet().getString().isBlank()) lines.add(card.epithet().copy().withColor(MUTED & 0xffffff));
       if (state != State.ALIVE) lines.add(Component.literal(TC.s(state.label)).withColor(RED & 0xffffff));
       if (card.mine()) lines.add(Component.literal(TC.s("Yours")).withColor(GOLD & 0xffffff));
+      if (card.heir()) lines.add(Component.literal(TC.s("Named heir of an Elder")).withColor(GOLD & 0xffffff));
       tip = lines;
     }
     hits.add(new Hit(x, y, size, size, () -> {
@@ -366,8 +386,19 @@ final class ClansScreen extends Screen {
     y = paragraph(g, line, tx, y, tw, state == State.ALIVE ? MUTED : RED);
     if (card.mine()) y = paragraph(g, TC.s("They answer to you."), tx, y, tw, GOLD);
     if (card.captive()) y = paragraph(g, TC.s("They are your prisoner."), tx, y, tw, GOLD);
+    if (card.heir()) y = paragraph(g, TC.s("An Elder has named them heir. They will carry the blessing into the Prince's seat."), tx, y, tw, GOLD);
     if (!card.rival().isEmpty())
       for (var o : pages.cards()) if (o.id().equals(card.rival())) y = paragraph(g, TC.s("At feud with %s", o.name().getString()), tx, y, tw, RED);
+    var mole = card.mole();
+    if (mole.loyalty() >= 0) {
+      y = head(g, TC.s("Your Mole"), tx, y + 4, tw);
+      y = meter(g, TC.s("Loyalty %s", mole.loyalty()), mole.loyalty(), mole.loyalty() >= Mole.STRONG ? GREEN : mole.loyalty() >= Mole.SELLS ? GOLD : RED, tx, y, tw);
+      y = meter(g, TC.s("Watched by the clan: %s", mole.watched().getString()), mole.suspicion(), mole.suspicion() >= 50 ? RED : MUTED, tx, y, tw);
+      y = paragraph(g, mole.climb().getString(), tx, y + 2, tw, TEXT);
+      if (mole.loyalty() >= Mole.STRONG) y = paragraph(g, TC.s("Their patronage holds: they count forty points of power in the contest for the seat above."), tx, y, tw, FAINT);
+      if ((mole.orders() & Mole.STAND) != 0) y = paragraph(g, TC.s("Order in force: the clan is stood down and will not raid you."), tx, y, tw, GOLD);
+      if ((mole.orders() & Mole.OPEN) != 0) y = paragraph(g, TC.s("Order in force: the Court is sent home and the Seat is open."), tx, y, tw, GOLD);
+    }
 
     int bx = tx, by = y + 3;
     boolean any = false;
@@ -393,6 +424,37 @@ final class ClansScreen extends Screen {
       });
       any = true;
     }
+    if (mole.loyalty() >= 0) {
+      // the Mole's buttons are long: they start a new row instead of running off the page
+      var labels = new ArrayList<String>();
+      var runs = new ArrayList<Runnable>();
+      if (mole.supply()) {
+        labels.add(TC.s("Supply (%s silver)", Mole.SUPPLY_SILVER));
+        runs.add(() -> ask(Ask.SUPPLY, pages.faction(), card.id()));
+      }
+      if (!mole.frame().getString().isBlank()) {
+        labels.add(TC.s("Frame %s (%s silver)", mole.frame().getString(), Mole.FRAME_SILVER));
+        runs.add(() -> ask(Ask.FRAME, pages.faction(), card.id()));
+      }
+      if (mole.orderable()) {
+        labels.add((mole.orders() & Mole.STAND) != 0 ? TC.s("Recall the stand down") : TC.s("Order: stand down"));
+        runs.add(() -> ask(Ask.STAND_DOWN, pages.faction(), card.id()));
+        if (mole.seat()) {
+          labels.add((mole.orders() & Mole.OPEN) != 0 ? TC.s("Shut the Seat") : TC.s("Order: open the Seat"));
+          runs.add(() -> ask(Ask.OPEN_SEAT, pages.faction(), card.id()));
+        }
+      }
+      for (int i = 0; i < labels.size(); i++) {
+        String label = UiKit.fit(font, labels.get(i), tw - 16);
+        if (any && bx > tx && bx + font.width(label) + 16 > tx + tw) {
+          bx = tx;
+          by += 21;
+        }
+        bx = button(g, mx, my, label, bx, by, runs.get(i));
+        any = true;
+      }
+      any = true;
+    }
     if (any) y = by + 21;
 
     if (!card.where().getString().isBlank()) y = paragraph(g, card.where().getString(), tx, y + 2, tw, MUTED);
@@ -409,6 +471,15 @@ final class ClansScreen extends Screen {
     for (var m : card.memories()) y = paragraph(g, m.getString(), tx, y + 2, tw, TEXT);
     scrollMax = Math.max(0, y - top - ch + 12);
     scroll = Math.min(scroll, scrollMax);
+  }
+
+  /** A labelled bar from 0 to 100. */
+  private int meter(GuiGraphicsExtractor g, String label, int value, int color, int x, int y, int tw) {
+    y = paragraph(g, label, x, y, tw, color);
+    int bw = Math.min(tw, 120);
+    g.fill(x, y, x + bw, y + 4, 0xff120c16);
+    g.fill(x, y, x + bw * Math.clamp(value, 0, 100) / 100, y + 4, color);
+    return y + 7;
   }
 
   private int button(GuiGraphicsExtractor g, int mx, int my, String label, int x, int y, Runnable run) {

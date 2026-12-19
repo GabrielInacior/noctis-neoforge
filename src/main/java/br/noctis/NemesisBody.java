@@ -159,10 +159,13 @@ final class NemesisBody {
         tag.putInt("noctisNemPlate", 1);
       }
     }
-    if (RaidForces.unit(m) || tag.getIntOr("noctisNemDressed", 0) == n.rank) return;
-    tag.putInt("noctisNemDressed", n.rank);
-    set(m, Attributes.MAX_HEALTH, 30 * HEALTH[n.rank]);
-    set(m, Attributes.ATTACK_DAMAGE, 3.5 + n.rank);
+    // the Avenger of an Orphaned House (Seat#orphan) is dressed again when it is named, and hits a third harder
+    boolean avenger = n.epithet == NemesisData.Epithet.AVENGER;
+    int dressed = n.rank + (avenger ? 8 : 0);
+    if (RaidForces.unit(m) || tag.getIntOr("noctisNemDressed", 0) == dressed) return;
+    tag.putInt("noctisNemDressed", dressed);
+    set(m, Attributes.MAX_HEALTH, 30 * HEALTH[n.rank] * (avenger ? 1.2 : 1));
+    set(m, Attributes.ATTACK_DAMAGE, (3.5 + n.rank) * (avenger ? 1.35 : 1));
     m.setHealth(m.getMaxHealth());
   }
 

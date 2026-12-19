@@ -1752,6 +1752,65 @@ def lord9_warning(v):
     return reverb(x, .6, .2, .35)
 # <<< BJORNHEIM END
 
+# ---- The three Elders of Gehena (kinds 10 to 12): Baba Rada's cellar, Mother Naamah's quill and Steinar's gavel.
+
+def _elder(kind):
+    """Five voices per Elder from one recipe each, so that the three never share a throat: Rada old, dry and rooted; Naamah high, breathy
+    and ringed with glass; Steinar slow, hollow and chained."""
+    if kind == 10:
+        f_lo, f_hi, vow, rough, shift = 96, 150, ['o', 'u', 'o'], .55, .85
+    elif kind == 11:
+        f_lo, f_hi, vow, rough, shift = 260, 420, ['e', 'i', 'a'], .05, 1.15
+    else:
+        f_lo, f_hi, vow, rough, shift = 58, 92, ['a', 'o', 'u'], .35, .7
+
+    def tail(out, d):
+        if kind == 10:
+            place(out, nz(bp(noise(.5), 700, 3) * env(.5, [(0, 0), (.03, 1), (.5, 0)])), d * .3, .7)   # a board creaks
+        elif kind == 11:
+            place(out, nz(chime(hz('E6'), 1.4, .9)), d * .25, .5)
+        else:
+            place(out, nz(metal(520, .7, .35)), d * .25, .7)
+        return out
+
+    def spawn(v):
+        d = 3.0
+        g = voice(np.interp(tt(2.4), [0, .8, 2.4], [f_lo, f_hi, f_lo * .9]), 2.4, vow[0], rough=rough, shift=shift, breath=.25, sub=.5 if kind == 12 else 0)
+        g = lp(g, 4200) * env(2.4, [(0, 0), (.3, 1), (1.7, .8), (2.4, 0)])
+        out = zeros(d); place(out, nz(boom(1.6, 50 + kind, 18, .5, 3)), 0, .8); place(out, g, .5, 1)
+        return reverb(tail(out, d), 1.8, .4, .3)
+
+    def ambient(v):
+        d = 1.2
+        g = voice(np.interp(tt(d), [0, d * .5, d], [f_lo, f_lo * 1.1, f_lo * .95]), d, vow[1], rough=rough, shift=shift, breath=.35)
+        g = lp(g, 2400) * env(d, [(0, 0), (.3, 1), (d - .4, .7), (d, 0)])
+        return reverb(g, .5, .15, .3)
+
+    def hurt(v):
+        d = .5
+        g = voice(np.interp(tt(d), [0, .12, d], [f_hi * 1.2, f_hi * 1.5, f_lo]), d, 'a', rough=rough + .2, shift=shift, breath=.4)
+        g = lp(g, 4600) * env(d, [(0, 0), (.02, 1), (.3, .6), (d, 0)])
+        return reverb(g, .4, .12, .3)
+
+    def death(v):
+        d = 2.4
+        g = voice(np.interp(tt(d), [0, .4, 1.6, d], [f_hi, f_hi * 1.2, f_lo, f_lo * .6]), d, vow[2], rough=rough, shift=shift, breath=.5)
+        g = vfilt(g, np.interp(tt(d), [0, d], [4800, 360]), 'low', block=512) * env(d, [(0, 0), (.05, 1), (d * .7, .5), (d, 0)])
+        out = zeros(d + .4); place(out, nz(boom(1.2, 48, 16, .3, 3)), 1.4, .8)
+        return reverb(tail(mix(d + .4, (g, 1), (out, .7)), d), 1.8, .35, .3)
+
+    def warning(v):
+        d = .9; t = tt(d)
+        g = voice(np.interp(t, [0, .5, d], [f_lo, f_hi, f_hi * 1.1]), d, 'a', rough=rough, shift=shift, breath=.3)
+        g = lp(g, 5000) * env(d, [(0, 0), (.2, .5), (.8, 1), (d, 0)])
+        riser = vfilt(noise(d), np.interp(t, [0, d], [500, 5200]), 'band', 1.3) * (t / d) ** 2
+        return reverb(mix(d, (g, 1), (riser, .22), (lp(brown(d), 110) * (t / d), .3)), .6, .2, .35)
+    return spawn, ambient, hurt, death, warning
+
+
+_L10, _L11, _L12 = _elder(10), _elder(11), _elder(12)
+
+
 
 # ================================================================ table
 
@@ -1821,6 +1880,9 @@ SOUNDS = {
     'lord.9.spawn': (lord9_spawn, 1, 'shot'), 'lord.9.ambient': (lord9_ambient, 1, 'shot'), 'lord.9.hurt': (lord9_hurt, 1, 'shot'),
     'lord.9.death': (lord9_death, 1, 'shot'), 'lord.9.warning': (lord9_warning, 1, 'shot'),
 }
+for _k, _fns in ((10, _L10), (11, _L11), (12, _L12)):
+    for _n, _f in zip(('spawn', 'ambient', 'hurt', 'death', 'warning'), _fns):
+        SOUNDS['lord.%d.%s' % (_k, _n)] = (_f, 1, 'shot')
 
 SUBTITLES = {
     'art.blood_cast': 'Blood magic surges', 'art.blood_impact': 'Blood splatters', 'art.bat_swarm': 'Bats swarm',
@@ -1881,6 +1943,9 @@ SUBTITLES = {
     'lord.9.hurt': 'Jarl Bjarnulf, Elder of Bjornheim recoils', 'lord.9.death': 'Jarl Bjarnulf, Elder of Bjornheim falls',
     'lord.9.warning': 'Jarl Bjarnulf, Elder of Bjornheim prepares an attack',
 }
+for _k, _who in ((10, 'Baba Rada'), (11, 'Mother Naamah'), (12, 'Steinar Unpaid')):
+    for _n, _t in (('spawn', 'wakes'), ('ambient', 'mutters'), ('hurt', 'recoils'), ('death', 'falls'), ('warning', 'prepares an attack')):
+        SUBTITLES['lord.%d.%s' % (_k, _n)] = '%s %s' % (_who, _t)
 # Per-event loudness ceilings (dB RMS) for events that must sit at the level of their nearest neighbours:
 # master() normalises every shot to -3 dB peak, which would make steady voices louder than peaky ones.
 LEVEL = {

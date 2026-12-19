@@ -1,6 +1,11 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.004
+      },
+      "loop": "noctis:ambient.frost",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -20,7 +25,7 @@
         "particle": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.01
+        "probability": 0.014
       },
       {
         "particle": {
@@ -29,11 +34,11 @@
         "probability": 0.002
       }
     ],
-    "minecraft:visual/fog_color": "#8196c4",
-    "minecraft:visual/fog_end_distance": 240.0,
-    "minecraft:visual/fog_start_distance": 48.0,
-    "minecraft:visual/sky_color": "#2b3070",
-    "minecraft:visual/water_fog_color": "#1c2d66"
+    "minecraft:visual/fog_color": "#46598c",
+    "minecraft:visual/fog_end_distance": 200.0,
+    "minecraft:visual/fog_start_distance": 36.0,
+    "minecraft:visual/sky_color": "#161f58",
+    "minecraft:visual/water_fog_color": "#141f58"
   },
   "carvers": [
     "noctis:limiar/cave",
@@ -41,9 +46,9 @@
   ],
   "downfall": 0.4,
   "effects": {
-    "foliage_color": "#86b6b0",
-    "grass_color": "#74a2a4",
-    "water_color": "#5a82c8"
+    "foliage_color": "#7fa4a8",
+    "grass_color": "#6f8f98",
+    "water_color": "#3d5ca8"
   },
   "features": [
     [],
@@ -57,7 +62,12 @@
     [],
     [
       "noctis:limiar/mirror_monoliths",
-      "noctis:limiar/heath_stones"
+      "noctis:limiar/heath_stones",
+      "noctis:limiar/wolf_totems",
+      "noctis:limiar/rune_stones",
+      "noctis:limiar/kill_cairns",
+      "noctis:limiar/bone_litter",
+      "noctis:limiar/wild_hearths"
     ],
     [],
     [
@@ -83,6 +93,7 @@
     [
       "noctis:limiar/heath_trees",
       "noctis:limiar/saplings",
+      "noctis:limiar/moor_pines",
       "noctis:limiar/heath_flora",
       "noctis:limiar/lantern_flowers"
     ],

@@ -10,17 +10,17 @@
    "rows": [
     [
      "Chapel",
-     "Pale Heath, Shrine Downs, Silverwood",
+     "Moon Heath, Standing Downs, Elder Wood",
      "The [[seals|Crimson Seal]]"
     ],
     [
      "Stone Circle",
-     "Shrine Downs, Wraith Moors, Pale Heath",
+     "Standing Downs, Howling Moors, Moon Heath",
      "The [[seals|Lunar Seal]]"
     ],
     [
      "Sovereign Dais",
-     "Pale Heath, Shrine Downs, Wraith Moors",
+     "Moon Heath, Standing Downs, Howling Moors",
      "The altar of the [[sovereigns|Sovereigns]]"
     ],
     [
@@ -30,12 +30,47 @@
     ],
     [
      "Mirror Shrine",
-     "Shrine Downs, Pale Heath, Silverwood, Spirit Fen",
+     "Standing Downs, Moon Heath, Elder Wood, Spirit Fen",
      "A chest and a Mirror Double spawner"
     ],
     [
+     "Pack Camp",
+     "Moon Heath, Standing Downs, Howling Moors, Elder Wood",
+     "Tents, a palisade, a chest and wolf spawners"
+    ],
+    [
+     "Moon Shrine",
+     "Howling Moors, Moon Heath, Fang Cliffs",
+     "A ring of standing stones, an altar and a chest"
+    ],
+    [
+     "Wolf Den",
+     "Howling Moors, Elder Wood, Fang Cliffs",
+     "A mound with a low mouth, fur and bones, a chest and wolf spawners"
+    ],
+    [
+     "Moonhowl Circle",
+     "Moon Heath, Standing Downs",
+     "The hold of Oona"
+    ],
+    [
+     "Thornhide Grove",
+     "Elder Wood",
+     "The hold of Hesper"
+    ],
+    [
+     "Ashen Warren",
+     "Howling Moors, Fang Cliffs",
+     "The warren of Dagan's Ashen Pack"
+    ],
+    [
+     "Ashen Warcamp",
+     "Howling Moors, Moon Heath, Fang Cliffs",
+     "The Ashen Pack's war city"
+    ],
+    [
      "Wraith Ruin",
-     "Wraith Moors, Glass Cliffs, Pale Heath",
+     "Howling Moors, Fang Cliffs, Moon Heath",
      "A chest and a Wailing Spirit spawner"
     ]
    ]

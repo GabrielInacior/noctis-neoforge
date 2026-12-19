@@ -49,7 +49,8 @@
     {
      "confirm": "noctis.dlg.oath_lilin_first.decide.o1.confirm",
      "do": [
-      "oath:lilin"
+      "oath:lilin",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_lilin_first.decide.o1",

@@ -7,7 +7,8 @@
     {
      "confirm": "noctis.dlg.oath_moonhowl_return.heard.o1.confirm",
      "do": [
-      "oath:moonhowl"
+      "oath:moonhowl",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_moonhowl_return.heard.o1",
@@ -33,7 +34,8 @@
     {
      "confirm": "noctis.dlg.oath_moonhowl_return.plea.o1.confirm",
      "do": [
-      "oath:moonhowl"
+      "oath:moonhowl",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_moonhowl_return.plea.o1",
@@ -55,7 +57,8 @@
     {
      "confirm": "noctis.dlg.oath_moonhowl_return.start.o1.confirm",
      "do": [
-      "oath:moonhowl"
+      "oath:moonhowl",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_moonhowl_return.start.o1",

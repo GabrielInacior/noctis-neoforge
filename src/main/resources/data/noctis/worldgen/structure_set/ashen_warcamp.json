@@ -1,0 +1,28 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:ashen_warcamp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 96,
+    "separation": 60,
+    "salt": 51740010,
+    "exclusions": [
+      {
+        "other_set": "noctis:limiar_dais",
+        "chunk_count": 14
+      },
+      {
+        "other_set": "noctis:limiar_sanctuaries",
+        "chunk_count": 13
+      },
+      {
+        "other_set": "noctis:limiar_sites",
+        "chunk_count": 13
+      }
+    ]
+  }
+}

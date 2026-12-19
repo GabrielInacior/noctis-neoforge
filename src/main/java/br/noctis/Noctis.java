@@ -150,6 +150,8 @@ public class Noctis {
     Ladder.init();
     Raids.init();
     Nemesis.init();
+    QuestFamilies.init();
+    SceneTalk.init();
     NemesisBody.init();
     NemesisVerbs.init();
     NemesisTalk.init();
@@ -691,9 +693,11 @@ public class Noctis {
           && l.canSeeSky(p.blockPosition())
           && !active(p, "shroud")
           && !Alchemy.sunshield(p)
-          && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+          && !Foundry.vampireHelm(p)) {
         p.igniteForSeconds(2);
-        if (p.tickCount % (Bloodline.is(p, Bloodline.DRAUGR) ? 80 : 40) == 0)
+        // Any other helmet only slows the burn: the sun still finds the skin.
+        int period = (Bloodline.is(p, Bloodline.DRAUGR) ? 80 : 40) * (p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() ? 1 : 2);
+        if (p.tickCount % period == 0)
           p.hurtServer(l, p.damageSources().onFire(), stage(p) == 3 ? 1 : 2);
       }
     }

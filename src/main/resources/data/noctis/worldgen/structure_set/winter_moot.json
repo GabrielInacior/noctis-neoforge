@@ -29,15 +29,15 @@
       },
       {
         "other_set": "minecraft:desert_pyramids",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:jungle_temples",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:ruined_portals",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:giants_overworld",
@@ -57,7 +57,7 @@
       },
       {
         "other_set": "noctis:bloodmaw_camp",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:witchfinder_pyre",
@@ -65,11 +65,11 @@
       },
       {
         "other_set": "noctis:gunwarden_watchtower",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:dawn_chapel",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:bjornheim_mead_hall",
@@ -77,19 +77,19 @@
       },
       {
         "other_set": "noctis:vesper_manor",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:lantern_hospice",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:strigoi_crypt",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:frost_longhouse",
-        "chunk_count": 4
+        "chunk_count": 5
       }
     ]
   }

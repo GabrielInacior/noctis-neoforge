@@ -19,6 +19,7 @@
     "pad": 6,
     "depth": 40,
     "quantile": 0.5,
-    "layer": 1
+    "layer": 1,
+    "dry": true
   }
 }

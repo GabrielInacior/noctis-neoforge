@@ -36,7 +36,7 @@ CAVES = ['gloam_caverns']
 LIMIAR = SURFACE + CAVES
 LIMIAR_IDS = {'noctis:' + b for b in LIMIAR}
 VANILLA_OK = {'air', 'cave_air', 'water', 'lava', 'bedrock', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore'}
-REUSED = {'wailing_spirit', 'grave_herald', 'crypt_archer', 'grave_knight'}
+REUSED = {'wailing_spirit', 'grave_herald', 'crypt_archer', 'grave_knight', 'young_werewolf', 'wild_werewolf', 'scarred_werewolf', 'packlord_werewolf'}
 RADIUS = 3000
 read = G.read
 
@@ -323,8 +323,8 @@ def section_d(out):
     fails = list(bad)
     if res['nn_min'] < S.MIN_GAP:
         fails.append('two Limiar structures %d chunks apart (minimum wanted %d)' % (res['nn_min'], S.MIN_GAP))
-    if res['per_100x100'] > 3.0:
-        fails.append('%.2f structures per 100 x 100 chunks: the Limiar must stay sparse (Gehena has 4.4)' % res['per_100x100'])
+    if res['per_100x100'] > 7.0:
+        fails.append('%.2f structures per 100 x 100 chunks: the Limiar must stay sparse (Gehena has 4.4; the werewolf camps, shrines and dens raised the cap from 3 to 7 on 19/12/2026)' % res['per_100x100'])
     # every site must have a biome that exists
     for sid, mem in S.limiar_sets().items():
         for s, (w, hit) in mem.items():

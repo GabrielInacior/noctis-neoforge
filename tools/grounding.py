@@ -38,10 +38,16 @@ LIMITS = {
     'gallows_fort': dict(max_fill=22, max_cut=16), 'witchfinder_spire': dict(max_fill=22, max_cut=16), 'bone_colosseum': dict(max_fill=22, max_cut=16),
     'drowned_abbey': dict(max_fill=16, max_cut=12, max_wet=70), 'ivory_colossus': dict(max_fill=18, max_cut=14), 'flesh_labyrinth': dict(max_fill=18, max_cut=14),
 }
+# structures that must never start over a lake, a river or a blood pool: `ground.dry` refuses a start with a liquid column over the ground at the
+# chunk centre or four points 11 blocks round it (this replaces the old `noctis:dry_jigsaw` type of the realms pass)
+DRY = {'pack_camp', 'moon_shrine', 'wolf_den', 'moonhowl_circle', 'thornhide_grove', 'ashen_warren', 'ashen_warcamp', 'penitent_monastery',
+       'blood_ossuary', 'blood_font', 'vampire_graveyard'}
 DEFAULT = dict(max_fill=14, max_cut=12, max_wet=60, pad=6, depth=40, quantile=0.5)
 
 
 def convertible(d):
+    if d.get('type') == 'noctis:dry_jigsaw':  # retired type: same jigsaw fields, flooded-ground check now lives in `ground.dry`
+        return d.get('step') == 'surface_structures' and isinstance(d.get('start_height'), dict) and 'absolute' in d['start_height']
     if d.get('type') != 'minecraft:jigsaw':
         return False
     return (d.get('terrain_adaptation') in BEARDS and d.get('project_start_to_heightmap') == 'WORLD_SURFACE_WG'
@@ -56,6 +62,8 @@ def convert(d, name):
     g = dict(DEFAULT)
     g.update(LIMITS.get(name, {}))
     g['layer'] = max(0, layer)
+    if name in DRY:
+        g['dry'] = True
     out['ground'] = g
     return out
 
@@ -70,6 +78,8 @@ def main():
             g = dict(DEFAULT)
             g.update(LIMITS.get(f.stem, {}))
             g['layer'] = d['ground']['layer']
+            if f.stem in DRY:
+                g['dry'] = True
             if d['ground'] != g or d.get('terrain_adaptation') != 'none':
                 d['ground'] = g
                 d['terrain_adaptation'] = 'none'

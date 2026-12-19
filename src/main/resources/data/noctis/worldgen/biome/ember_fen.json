@@ -34,7 +34,7 @@
         "probability": 0.0012
       }
     ],
-    "minecraft:visual/fog_color": "#a6441c",
+    "minecraft:visual/fog_color": "#97381e",
     "minecraft:visual/fog_end_distance": 96.0,
     "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#730f11",

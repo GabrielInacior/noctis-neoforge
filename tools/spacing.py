@@ -60,10 +60,11 @@ TABLE = {
 # Gehena: a strict ranking, from the sets that matter most to the ones that matter least. Every set keeps clear of all the
 # sets above it (`exclusions`, br.noctis.Spread), so no two Gehena structures stand closer than 12 chunks, and 16 chunks
 # from a megacity. The radius is in chunks and includes the footprint of the bigger structure (a city reaches ~7 chunks).
-# Order, radius: megacities and fortresses, giant dungeons, court seats, hunter gates, sunken cathedral, monastery, warren.
+# Order, radius: megacities and fortresses, giant dungeons, court seats, hunter gates, sunken cathedral. (The warren and the monastery left
+# Gehena in the realms pass: the warren is the Limiar's, the monastery the Overworld's; tools/realms.py ranks the Limiar holds.)
 # The ranking must stay acyclic. velvet_caravan is shared with the Overworld, so it keeps its own exclusion zone too; a set
 # that exists only in Gehena is not part of the Overworld's generator state, so these exclusions cost the Overworld nothing.
-GEHENA_RANK = [('gehena_cities', 14), ('giants_gehena', 13), ('ashen_warren', 12), ('penitent_monastery', 12), ('seraph_gate', 12),
+GEHENA_RANK = [('gehena_cities', 14), ('giants_gehena', 13), ('seraph_gate', 12),
                ('sunken_cathedral', 12), ('dynasties', 12), ('velvet_caravan', 12)]
 # The Limiar: the Sovereign dais outranks the Seal sites (vigil_chapel, moon_circle), which outrank the ferry landings, shrines and ruins. Every set keeps
 # 12 chunks (14 from the dais) clear of all the sets above it, so no two Limiar structures stand closer than 12 chunks. These sets exist only in the
@@ -81,7 +82,7 @@ VANILLA_OVERWORLD = [('minecraft:villages', 5), ('minecraft:pillager_outposts', 
 OVERWORLD_RANK = [('giants_overworld', 5), ('dominions', 6), ('citadels', 4), ('depths_overworld', 5), ('sanctuaries', 3),
                   ('bloodmaw_camp', 2), ('witchfinder_pyre', 3), ('gunwarden_watchtower', 2), ('dawn_chapel', 2), ('bjornheim_mead_hall', 5),
                   ('vesper_manor', 2), ('lantern_hospice', 2), ('strigoi_crypt', 2), ('frost_longhouse', 2), ('winter_moot', 2),
-                  ('moonhowl_circle', 3), ('nightblade_hideout', 2), ('thornhide_grove', 3), ('draugr_barrow', 2), ('lilin_spire', 2),
+                  ('penitent_monastery', 3), ('nightblade_hideout', 2), ('draugr_barrow', 2), ('lilin_spire', 2),
                   ('arcanum_observatory', 3), ('bjorn_longship', 2), ('velvet_caravan', 2)]
 UNDERGROUND = {'depths_overworld'}
 SHARED = {'velvet_caravan'}  # also stands in Gehena, where the vanilla sets are not part of the world: no vanilla exclusions for it
@@ -147,37 +148,14 @@ def overworld_exclusions():
         keep = [e for e in p.get('exclusions', []) if e['other_set'].startswith('noctis:') and e['other_set'][len('noctis:'):] not in ranked]
         out = []
         if name not in UNDERGROUND and name not in SHARED:
-            out += [{'other_set': other, 'chunk_count': min(14, radius + r)} for other, r in VANILLA_OVERWORLD]
+            out += [{'other_set': other, 'chunk_count': min(14, max(5, radius + r))} for other, r in VANILLA_OVERWORLD]
         for other, r in OVERWORLD_RANK[:i]:
             if other in UNDERGROUND or (name in UNDERGROUND and other not in ('giants_overworld', 'dominions', 'citadels')):
                 continue
-            out.append({'other_set': 'noctis:' + other, 'chunk_count': min(14, radius + r)})
+            out.append({'other_set': 'noctis:' + other, 'chunk_count': min(14, max(5, radius + r))})
         p['exclusions'] = keep + out
         f.write_text(json.dumps(d, indent=2), encoding='utf-8')
 
 
 if __name__ == '__main__':
     main()
-
-
-def overworld_exclusions():
-    for i, (name, radius) in enumerate(OVERWORLD_RANK):
-        f = SETS / (name + '.json')
-        if not f.exists():
-            continue
-        d = json.loads(f.read_text(encoding='utf-8'))
-        p = d['placement']
-        p.pop('exclusion_zone', None)
-        keep = [e for e in p.get('exclusions', []) if not e['other_set'].startswith('minecraft:') and e['other_set'] != 'noctis:dominions'
-                and e['other_set'][len('noctis:'):] not in {n for n, _ in OVERWORLD_RANK}]  # the Gehena exclusions of velvet_caravan
-        out = []
-        if name not in UNDERGROUND and name not in SHARED:
-            out += [{'other_set': other, 'chunk_count': min(14, radius + r)} for other, r in VANILLA_OVERWORLD]
-        for other, r in OVERWORLD_RANK[:i]:
-            if name in UNDERGROUND and other not in ('giants_overworld', 'dominions', 'citadels'):
-                continue
-            if other in UNDERGROUND:
-                continue
-            out.append({'other_set': 'noctis:' + other, 'chunk_count': min(14, radius + r)})
-        p['exclusions'] = keep + out
-        f.write_text(json.dumps(d, indent=2), encoding='utf-8')

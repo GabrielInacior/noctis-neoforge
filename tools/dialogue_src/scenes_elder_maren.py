@@ -16,6 +16,9 @@ FLAGS = {
     'maren_scorned': 'before the Challenge the player told Maren her face would be broken',
     'maren_face_kept': 'after the Challenge the player took Maren\'s death mask and hung it in the empty frame',
     'maren_face_broken': 'after the Challenge the player broke Maren\'s death mask',
+    'compact_vesper_bond1': 'engine: the player described Maren to herself (Bond 1 of the Compact with Vesper); also raised by the bond: effect',
+    'compact_vesper_bond2': 'engine: the player set a Mirror Monolith before Maren\'s empty frame (Bond 2)',
+    'compact_vesper_bond3': 'engine: the player answered what Maren looks like and was given her Tessera (Bond 3)',
 }
 RIPPLES = {}
 RUMOURS = {
@@ -29,15 +32,22 @@ SCENES.append(S('maren_audience', 'maren', {
                  "Aproxime-se, para a luz. Há quatrocentos e dezesseis rostos nestas paredes, cada um moldado em gesso na última noite em que o dono foi interessante, e eu estava aqui decidindo se o seu seria uma aquisição ou uma despesa."), [
         O(t("Then decide. I will sit for the plaster.", "Então decida. Eu poso para o gesso."), 'sitting'),
         O(t("Who were they?", "Quem eram eles?"), 'faces'),
-        O(t("Elder. My blood knows your house.", "Anciã. O meu sangue conhece a sua casa."), 'kin', if_=['line:vesper'], show=True,
-          why=t("[House Vesper] only her own blood may claim her", "[Casa Vesper] só o sangue dela pode reclamá-la")),
-        O(t("My face stays where it is.", "O meu rosto fica onde está."), 'refused', do=['flag:maren_refused']),
+        O(t("The empty frame. I came back for it.", "A moldura vazia. Voltei por ela."), 'frame', if_=['flag:compact_vesper_bond1'], show=True,
+          why=t("[Bond] describe her to herself first", "[Laço] descreva-a para ela mesma primeiro")),
+        O(t("I did not come for a portrait. Draw.", "Não vim por um retrato. Desembainhe."), 'draw', weight='major'),
+    ]),
+    'draw': N(t("Then you came for the other thing, and I would rather it were done on the carpet than on the stairs. My Court will come when I ring; it always does. Mind the lamp.",
+                "Então veio pela outra coisa, e eu preferiria que fosse feito no tapete e não na escada. A minha Corte vem quando eu toco; sempre vem. Cuidado com o lampião."), [
+        O(t("[Draw your blade.]", "[Desembainhar a lâmina.]"), 'end', do=['fight'], weight='major'),
+        O(t("Not yet. I have more to ask.", "Ainda não. Tenho mais a perguntar."), 'start'),
     ]),
     'faces': N(t("A bishop who blessed the wine before he learned what was in it. Twin sisters who poisoned each other on the same evening, out of pure sympathy. A boy who played the harpsichord for me one winter and asked, at the end of it, to be allowed to grow old. I allowed it, and that is his face at seventy-nine.",
                  "Um bispo que abençoou o vinho antes de saber o que havia nele. Irmãs gêmeas que se envenenaram na mesma noite, por pura simpatia. Um menino que tocou cravo para mim durante um inverno e me pediu, no fim, licença para envelhecer. Eu dei, e aquele é o rosto dele aos setenta e nove."), [
         O(t("And the empty frame by the window?", "E a moldura vazia junto à janela?"), 'frame'),
         O(t("What does the house owe you, after all this time?", "O que a casa lhe deve, depois de tanto tempo?"), 'debt'),
         O(t("Cast mine, then.", "Molde o meu, então."), 'sitting'),
+        O(t("Elder. My blood knows your house.", "Anciã. O meu sangue conhece a sua casa."), 'kin', if_=['line:vesper'], show=True,
+          why=t("[House Vesper] only her own blood may claim her", "[Casa Vesper] só o sangue dela pode reclamá-la")),
     ]),
     'kin': N(t("So it does; you hold your glass by the stem, which is something I did to this family in 1611 and have never been thanked for. Lysenne taught me that blood is breeding, on her knees in a cloister with her mouth still red. I am all that is left of her manners, child, and you are a little of what is left of mine.",
                "Conhece, sim; você segura a taça pela haste, coisa que impus a esta família em 1611 e pela qual nunca me agradeceram. Lysenne me ensinou que sangue é berço, de joelhos num claustro, com a boca ainda vermelha. Eu sou o que resta dos modos dela, criança, e você é um pouco do que resta dos meus."), [
@@ -49,11 +59,30 @@ SCENES.append(S('maren_audience', 'maren', {
                  "É para o único rosto desta casa que eu nunca vi. Nós não ficamos com o próprio reflexo, como talvez tenha notado, e há trezentos e oitenta anos ninguém me descreve sem estar com medo. Quando eu acabar, alguém vai deitar o gesso sobre mim, e eu gostaria muito que não fosse um tolo."), [
         O(t("I could describe you now, and I am not afraid.", "Eu poderia descrevê-la agora, e não tenho medo."), 'described', do=['flag:maren_knows_frame', 'esteem:vesper:+4']),
         O(t("You expect to lose a challenge someday.", "A senhora espera perder um desafio, um dia."), 'debt', do=['flag:maren_knows_frame']),
+        O(t("[Set a Mirror Monolith before the empty frame.]", "[Pôr um Monólito Espelhado diante da moldura vazia.]"), 'monolith',
+          if_=['flag:compact_vesper_bond1'], show=True, do=['take:noctis:mirror_monolith*1', 'bond:vesper:2'], weight='major',
+          why=t("[Bond] you must have described her, and carry a Mirror Monolith", "[Laço] é preciso tê-la descrito e trazer um Monólito Espelhado")),
         O(t("A sad hobby for an immortal.", "Um passatempo triste para uma imortal."), 'insult'),
     ]),
+    'monolith': N(t("A mirror, standing, tall as a door and very quiet, and it shows me the room with nobody in it, which is exactly what I look like. I had forgotten. Leave it by the window; no, there, where the empty frame can see it.",
+                    "Um espelho, de pé, alto como uma porta e muito quieto, e ele me mostra o salão sem ninguém, que é exatamente o que eu pareço. Eu tinha esquecido. Deixe junto à janela; não, ali, onde a moldura vazia possa vê-lo."), [
+        O(t("Then tell me what you see in it.", "Então diga o que vê nele."), 'look'),
+    ]),
+    'look': N(t("I see a room. You have given me a mirror, so I may as well ask the one thing it cannot tell me, and you will answer with some care, because I have saved it for nearly four centuries. What do I look like?",
+                "Vejo um salão. Você me deu um espelho, então posso perguntar a única coisa que ele não sabe dizer, e você vai responder com cuidado, porque eu a guardei por quase quatro séculos. Como eu pareço?"), [
+        O(t("Like someone's mother, waiting up.", "Parece a mãe de alguém, esperando acordada."), 'gift', do=['bond:vesper:3', 'tessera:vesper:given'], weight='major'),
+        O(t("Young. Absurdly young.", "Jovem. Absurdamente jovem."), 'gift', do=['bond:vesper:3', 'tessera:vesper:given'], weight='major'),
+        O(t("Like nothing at all.", "Não parece nada."), 'nothing', do=['esteem:vesper:-8']),
+    ]),
+    'gift': N(t("Waiting up. How dreadful, and how likely. Take it from the dish: a tile of the mosaic in the Hall of Oaths, one of thirteen the First laid and the houses kept. I have held this one four hundred years and it has been cracked the whole time. Put it where it belongs, and tell the Hall that Maren gave it and was not asked.",
+                "Esperando acordada. Que horror, e que provável. Pegue da salva: uma pedra do mosaico do Salão dos Juramentos, uma das treze que o Primeiro assentou e as casas guardaram. Guardo esta há quatrocentos anos e ela esteve rachada o tempo todo. Ponha-a onde é o lugar dela, e diga ao Salão que Maren a deu e que ninguém pediu."), [
+        O(t("Take the glass from the dish.", "Pegar o vidro da salva."), 'end', do=['heir']),
+    ]),
+    'nothing': N(t("Then nobody will have to grieve for it. You have been most economical. Come back when you have found a kinder word, or a duller mirror.",
+                   "Então ninguém precisará chorar por ele. Você foi muitíssimo econômico. Volte quando tiver achado uma palavra mais gentil, ou um espelho menos nítido."), end=True),
     'described': N(t("Be careful. The last man who told me I had kind eyes is number ninety-three.",
                      "Cuidado. O último homem que me disse que eu tinha olhos bondosos é o número noventa e três."), [
-        O(t("You have patient ones.", "A senhora tem olhos pacientes."), 'favoured', do=['esteem:vesper:+6', 'give:noctis:fang_pendant*1']),
+        O(t("You have patient ones.", "A senhora tem olhos pacientes."), 'favoured', do=['esteem:vesper:+6', 'give:noctis:fang_pendant*1', 'bond:vesper:1']),
         O(t("Then I will keep the rest to myself.", "Então guardo o resto para mim."), 'debt'),
     ]),
     'favoured': N(t("Patient. Yes, I can live with patient; I have been doing so for some time. Take the pendant from the dish as you leave, and when you come to kill me, wear it, so that I may look at something of mine.",
@@ -101,11 +130,11 @@ SCENES.append(S('maren_audience', 'maren', {
     ]),
     'refused': N(t("Then keep it, and keep it well, for I am told they spoil. Should you one day come to me with a challenge instead of a courtesy, I shall have to take the likeness afterwards, and the dead are so difficult to pose.",
                    "Então fique com ele, e cuide bem, que me dizem que estragam. Se um dia vier a mim com um desafio em vez de uma cortesia, terei de tirar o retrato depois, e os mortos são tão difíceis de posicionar."), end=True),
-}, tags=['char:maren', 'faction:vesper', 'arc:1', 'kind:elder', 'lore', 'trigger:talk']))
+}, tags=['char:maren', 'faction:vesper', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
 
 SCENES.append(S('maren_pre', 'maren', {
-    'start': N(t("Bloodstone, a rose petal, ichor. You have set the table very correctly for murder, and I am touched that somebody still reads the forms.",
-                 "Pedra de sangue, uma pétala de rosa, ícor. Você pôs a mesa do assassinato com toda a correção, e me comove que alguém ainda leia o protocolo."), [
+    'start': N(t("You walked in through the front, past the footman, with your hand where I could see it. You have set the table very correctly for murder, and I am touched that somebody still reads the forms.",
+                 "Você entrou pela frente, passou pelo lacaio, com a mão onde eu pudesse ver. Pôs a mesa do assassinato com toda a correção, e me comove que alguém ainda leia o protocolo."), [
         O(t("Countess, I have come to end you.", "Condessa, vim acabar com a senhora."), 'form'),
         O(t("I swore to you once, on my back and blind.", "Eu lhe jurei uma vez, deitado e cego."), 'sworn', if_=['flag:maren_pledged'], show=True,
           why=t("[Pledged] only one who sat for her plaster", "[Juramento] só quem posou para o gesso dela")),
@@ -120,7 +149,7 @@ SCENES.append(S('maren_pre', 'maren', {
                 "Ah. Agora terei de me esforçar de verdade para matá-lo, porque, se eu perder para alguém bem-educado, ficarei insuportável por causa disso em Gehena."), end=True),
     'scorn': N(t("How very kind, to tell me in advance what sort of person I am about to drink.",
                  "Quanta gentileza, avisar de antemão que tipo de pessoa eu estou prestes a beber."), end=True),
-}, tags=['faction:vesper', 'boss:maren', 'phase:pre', 'kind:boss', 'trigger:boss_pre']))
+}, tags=['faction:vesper', 'boss:maren', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
 
 SCENES.append(S('maren_post', 'maren', {
     'start': N(t("The Countess lies against the foot of her own staircase, going to ash from the fingers upward. A basin of wet plaster stands on the side table; she had it mixed before you arrived.",
@@ -152,3 +181,18 @@ SCENES.append(S('maren_post', 'maren', {
         O(t("I am going to burn every one of them.", "Vou queimar todos eles."), 'end', do=['flag:maren_face_broken', 'conscience:+2', 'esteem:vesper:-20', 'give:noctis:bloodstone*8']),
     ]),
 }, tags=['faction:vesper', 'boss:maren', 'phase:post', 'kind:boss', 'needs:flag:boss_maren_slain', 'trigger:boss_post']))
+
+# The heist (docs/PLAN_NEMESIS_CORE.md, Phase 2): the Seat opened by the player's own Mole. She sleeps; the Tessera is in her hand.
+SCENES.append(S('maren_heist', 'maren', {
+    'start': N(t("She sleeps upright, as the old do, one hand open on the arm of the chair. In the palm lies a tile of dull red glass, and her lips are moving. \"Describe me,\" she says, to nobody. \"Describe me, and be kind about it.\" The chairs of her Court are empty, and your Prince's lamp is burning on the stair.",
+                 "Ela dorme sentada, como os velhos, com uma das mãos aberta no braço da cadeira. Na palma jaz uma pedra de vidro vermelho fosco, e os lábios dela se mexem. \"Descreva-me\", diz, para ninguém. \"Descreva-me, e com bondade.\" As cadeiras da Corte estão vazias, e o lampião do seu Príncipe arde na escada."), [
+        O(t("[Lift the Tessera from her hand.]", "[Tirar a Tessera da mão dela.]"), 'lifted', do=['heist'], weight='defining',
+          confirm=t("She will wake in ninety seconds and hunt you for seven nights. Your Prince's Order is spent. This cannot be undone.",
+                    "Ela acordará em noventa segundos e vai caçá-lo por sete noites. A Ordem do seu Príncipe se gasta. Isso não pode ser desfeito.")),
+        O(t("[Draw the shawl over her knees, and go.]", "[Cobrir os joelhos dela com o xale, e ir embora.]"), 'tucked', do=['esteem:vesper:+2', 'conscience:+1']),
+    ]),
+    'lifted': N(t("The glass is warm, and lighter than glass should be. Somewhere under the floor a bell begins, very slowly, as if it had been waiting years to be rung. In her sleep the Countess closes her hand on nothing and says, quite clearly, \"There you are.\"",
+                  "O vidro está morno, e mais leve do que vidro deveria ser. Em algum lugar sob o chão um sino começa, muito devagar, como se esperasse anos para ser tocado. Dormindo, a Condessa fecha a mão sobre o nada e diz, com toda a clareza: \"Aí está você.\""), end=True),
+    'tucked': N(t("She smiles in her sleep, which the plaster faces on the wall behind her never do. Your Prince will say nothing of this. You will not be so lucky the next time the door stands open.",
+                  "Ela sorri dormindo, coisa que os rostos de gesso na parede atrás dela nunca fazem. O seu Príncipe não dirá nada. Você não terá a mesma sorte na próxima vez que a porta estiver aberta."), end=True),
+}, tags=['char:maren', 'faction:vesper', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))

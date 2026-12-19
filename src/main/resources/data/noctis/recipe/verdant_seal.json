@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:royal_garnet",
+    "noctis:royal_garnet",
+    "noctis:royal_garnet",
+    "minecraft:ink_sac",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "noctis:verdant_seal"
+  }
+}

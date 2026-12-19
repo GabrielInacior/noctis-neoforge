@@ -46,7 +46,7 @@ final class Fx {
   /** How many props the server has placed since start-up; the GameTest uses it to see that an attack raised some. */
   static int spawned;
 
-  static final String[] PALETTES = {"crimson", "azure", "gold", "ember", "violet"};
+  static final String[] PALETTES = {"crimson", "azure", "gold", "ember", "violet", "verdant", "orchid", "iron"};
 
   static String paletteOf(String bossRig) {
     return switch (bossRig) {
@@ -54,6 +54,9 @@ final class Fx {
       case "boss_hrodulf", "boss_fenrath", "boss_bjarnulf" -> "azure";
       case "boss_aldric" -> "gold";
       case "boss_kael", "boss_vharn" -> "ember";
+      case "boss_rada" -> "verdant";
+      case "boss_naamah" -> "orchid";
+      case "boss_steinar" -> "iron";
       default -> "violet";
     };
   }

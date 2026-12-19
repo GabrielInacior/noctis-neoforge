@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gehena_census as G  # noqa: E402
 
 W, D = G.W, G.D
-LIMIAR_STRUCTURES = {'vigil_chapel', 'moon_circle', 'ferry_landing', 'mirror_shrine', 'wraith_ruin', 'sovereign_dais'}
+LIMIAR_STRUCTURES = {'vigil_chapel', 'moon_circle', 'ferry_landing', 'mirror_shrine', 'wraith_ruin', 'sovereign_dais', 'pack_camp', 'moon_shrine', 'wolf_den',
+                     'moonhowl_circle', 'thornhide_grove', 'ashen_warren', 'ashen_warcamp'}
 OLD = {'bosque_rubro', 'vale_lunar', 'ashen_moor', 'gilded_hollow', 'vein_hollows', 'moon_grotto'}
 MIN_GAP = 12
 

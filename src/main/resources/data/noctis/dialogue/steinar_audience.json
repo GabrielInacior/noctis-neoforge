@@ -1,0 +1,183 @@
+{
+ "id": "steinar_audience",
+ "nodes": {
+  "case": {
+   "line": "noctis.dlg.steinar_audience.case",
+   "options": [
+    {
+     "do": [
+      "bond:draugr:1",
+      "esteem:cinder:+5"
+     ],
+     "go": "stated",
+     "text": "noctis.dlg.steinar_audience.case.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.steinar_audience.case.o2"
+    }
+   ]
+  },
+  "draw": {
+   "line": "noctis.dlg.steinar_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.steinar_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.steinar_audience.draw.o2"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.steinar_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.steinar_audience.gift.o1"
+    }
+   ]
+  },
+  "owed": {
+   "line": "noctis.dlg.steinar_audience.owed",
+   "options": [
+    {
+     "do": [
+      "bond:draugr:3",
+      "tessera:draugr:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.steinar_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:cinder:-8"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.steinar_audience.owed.o2"
+    },
+    {
+     "do": [
+      "esteem:cinder:-4"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.steinar_audience.owed.o3"
+    }
+   ]
+  },
+  "saddle": {
+   "line": "noctis.dlg.steinar_audience.saddle",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:saddle*1",
+      "bond:draugr:2",
+      "esteem:cinder:+6"
+     ],
+     "go": "set",
+     "text": "noctis.dlg.steinar_audience.saddle.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.steinar_audience.saddle.o2"
+    }
+   ]
+  },
+  "set": {
+   "line": "noctis.dlg.steinar_audience.set",
+   "options": [
+    {
+     "go": "owed",
+     "text": "noctis.dlg.steinar_audience.set.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.steinar_audience.set.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.steinar_audience.start",
+   "options": [
+    {
+     "go": "case",
+     "text": "noctis.dlg.steinar_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.steinar_audience.start.o2"
+    },
+    {
+     "go": "saddle",
+     "if": [
+      "flag:compact_draugr_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.steinar_audience.start.o3",
+     "why": "noctis.dlg.steinar_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_draugr_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.steinar_audience.start.o4",
+     "why": "noctis.dlg.steinar_audience.start.o4.why"
+    }
+   ]
+  },
+  "stated": {
+   "line": "noctis.dlg.steinar_audience.stated",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.steinar_audience.stated.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.steinar_audience.stated.o2"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.steinar_audience.want",
+   "options": [
+    {
+     "go": "draw",
+     "text": "noctis.dlg.steinar_audience.want.o1",
+     "weight": "major"
+    },
+    {
+     "go": "case",
+     "text": "noctis.dlg.steinar_audience.want.o2"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.steinar_audience.wrong"
+  }
+ },
+ "speaker": "steinar",
+ "tags": [
+  "char:steinar",
+  "faction:cinder",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

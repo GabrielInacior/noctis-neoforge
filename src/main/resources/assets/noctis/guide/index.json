@@ -1044,7 +1044,7 @@
      "id": "struct_threshold",
      "icon": "capela",
      "title": "Sites of the Threshold",
-     "summary": "Chapel, stone circle, dais, ferry landing, mirror shrine and wraith ruin.",
+     "summary": "Chapel, stone circle, dais, ferry landing, mirror shrine, wraith ruin, werewolf camps, shrines, dens and the holds of the Elders.",
      "see": [
       "limiar_world",
       "seals",
@@ -1055,7 +1055,7 @@
      "id": "struct_gehena",
      "icon": "thorn_diadem",
      "title": "Cities and Strongholds of Gehena",
-     "summary": "Courts, keeps, palaces, warrens and monasteries of the five houses.",
+     "summary": "Courts, keeps, palaces and the ruins of the three vampire houses.",
      "see": [
       "gehena_world",
       "gehena_houses"

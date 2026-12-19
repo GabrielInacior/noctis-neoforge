@@ -29,15 +29,15 @@
       },
       {
         "other_set": "minecraft:desert_pyramids",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:jungle_temples",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:ruined_portals",
-        "chunk_count": 3
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:giants_overworld",

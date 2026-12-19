@@ -1,0 +1,45 @@
+{
+ "id": "maren_heist",
+ "nodes": {
+  "lifted": {
+   "end": true,
+   "line": "noctis.dlg.maren_heist.lifted"
+  },
+  "start": {
+   "line": "noctis.dlg.maren_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.maren_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lifted",
+     "text": "noctis.dlg.maren_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:vesper:+2",
+      "conscience:+1"
+     ],
+     "go": "tucked",
+     "text": "noctis.dlg.maren_heist.start.o2"
+    }
+   ]
+  },
+  "tucked": {
+   "end": true,
+   "line": "noctis.dlg.maren_heist.tucked"
+  }
+ },
+ "speaker": "maren",
+ "tags": [
+  "char:maren",
+  "faction:vesper",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

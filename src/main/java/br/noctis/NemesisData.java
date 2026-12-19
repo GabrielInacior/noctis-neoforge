@@ -83,7 +83,13 @@ final class NemesisData extends SavedData {
     DUEL_WON,
     EXILED,
     HIDES,
-    SLAIN_OTHER;
+    SLAIN_OTHER,
+    ELDER_FELL,
+    ELDER_GAVE,
+    FRAMED,
+    ELDER_ROBBED,
+    MOLE_FOUND,
+    ELDER_ABDICATED;
 
     static Chron of(int i) {
       return values()[Math.floorMod(i, values().length)];
@@ -97,7 +103,9 @@ final class NemesisData extends SavedData {
     USURPER,
     SCARRED,
     UNBROKEN,
-    WARLORD;
+    WARLORD,
+    /** The Prince of an Orphaned House (Seat#orphan): hits harder and carries the House's bounty on whoever killed its Elder. */
+    AVENGER;
 
     static Epithet of(int i) {
       return i >= 0 && i < values().length ? values()[i] : NONE;
@@ -201,6 +209,15 @@ final class NemesisData extends SavedData {
     UUID captor, turned, defect;
     /** When a turned Nemesis last answered a call, and when it last sent word. */
     long summoned, informed;
+    /**
+     * The Mole (docs/PLAN_NEMESIS_CORE.md, Phase 2): how much a turned Nemesis still serves its player, how closely its clan watches it
+     * (0 to 100 each), the Orders it has been given (bit 0 stand down, bit 1 open the Seat) with the rank last announced in bits 8 to 10,
+     * and the day of the last supply.
+     */
+    int loyalty, suspicion, orders;
+    /** Named by an abdicating Elder: counts a blessing in the contest for the Prince's seat. */
+    boolean heir;
+    long gifted;
     /** When it last killed anything. */
     long fed;
     /** The weaknesses each player has seen work, one bit per trait. */
@@ -245,6 +262,9 @@ final class NemesisData extends SavedData {
       if (summoned != 0) t.putLong("sm", summoned);
       if (informed != 0) t.putLong("in", informed);
       if (fed != 0) t.putLong("fd", fed);
+      if (loyalty != 0 || suspicion != 0 || orders != 0) t.putIntArray("mole", new int[] {loyalty, suspicion, orders});
+      if (gifted != 0) t.putLong("gf", gifted);
+      if (heir) t.putBoolean("hr", true);
       var fs = new ListTag();
       found.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
         var c = new CompoundTag();
@@ -307,6 +327,12 @@ final class NemesisData extends SavedData {
       r.summoned = t.getLongOr("sm", 0);
       r.informed = t.getLongOr("in", 0);
       r.fed = t.getLongOr("fd", 0);
+      int[] mole = t.getIntArray("mole").orElse(new int[0]);
+      r.loyalty = Math.clamp(at(mole, 0, 0), 0, 100);
+      r.suspicion = Math.clamp(at(mole, 1, 0), 0, 100);
+      r.orders = Math.max(0, at(mole, 2, 0)) & 0x7ff;
+      r.gifted = t.getLongOr("gf", 0);
+      r.heir = t.getBooleanOr("hr", false);
       for (var x : t.getListOrEmpty("found"))
         if (x instanceof CompoundTag c && r.found.size() < KNOWN) {
           var p = uuid(c.getStringOr("p", ""));
@@ -348,6 +374,16 @@ final class NemesisData extends SavedData {
   /** The day each faction's daily work last ran, and whether its chart has been drawn. */
   final long[] lastDay = new long[F];
   final boolean[] seeded = new boolean[F];
+  /** The state of each House's Elder (Seat.ALIVE, DEAD, ROBBED, KIN, SPENT) and the clock of the day it last changed. An Elder is not a rank of the chart. */
+  final int[] elder = new int[F];
+  final long[] elderAt = new long[F];
+  /**
+   * An Orphaned House (its Elder was killed at the Seat): the day the Prince's seat may be filled again, the day the Avenger window ends,
+   * and who the Avenger swore to find. All zero for a House that has not lost its Elder.
+   */
+  final long[] orphanUntil = new long[F];
+  final long[] avengeUntil = new long[F];
+  final java.util.UUID[] avenger = new java.util.UUID[F];
   /** Factions with a vacancy waiting for the next free tick (bit mask). */
   int pend;
   /** The seed of the world's dice, how often it has been rolled, and the days the sim command skipped (in ticks). */
@@ -377,6 +413,11 @@ final class NemesisData extends SavedData {
     for (var l : fac) l.clear();
     chronicle.clear();
     java.util.Arrays.fill(lastDay, 0);
+    java.util.Arrays.fill(elder, 0);
+    java.util.Arrays.fill(elderAt, 0);
+    java.util.Arrays.fill(orphanUntil, 0);
+    java.util.Arrays.fill(avengeUntil, 0);
+    java.util.Arrays.fill(avenger, null);
     java.util.Arrays.fill(seeded, false);
     pend = 0;
     roll = 0;
@@ -460,6 +501,13 @@ final class NemesisData extends SavedData {
     for (int i = 0; i < F; i++) if (d.seeded[i]) s |= 1 << i;
     t.putInt("seeded", s);
     t.putInt("pend", d.pend);
+    t.putIntArray("elder", d.elder);
+    t.putLongArray("elderAt", d.elderAt);
+    t.putLongArray("orphanUntil", d.orphanUntil);
+    t.putLongArray("avengeUntil", d.avengeUntil);
+    var av = new net.minecraft.nbt.ListTag();
+    for (var u : d.avenger) av.add(net.minecraft.nbt.StringTag.valueOf(u == null ? "" : u.toString()));
+    t.put("avenger", av);
     t.putLong("seed", d.seed);
     t.putLong("roll", d.roll);
     t.putLong("skew", d.skew);
@@ -485,6 +533,24 @@ final class NemesisData extends SavedData {
     int s = t.getIntOr("seeded", 0);
     for (int i = 0; i < F; i++) d.seeded[i] = (s & (1 << i)) != 0;
     d.pend = t.getIntOr("pend", 0) & ((1 << F) - 1);
+    int[] el = t.getIntArray("elder").orElse(new int[0]);
+    long[] ea = t.getLongArray("elderAt").orElse(new long[0]);
+    for (int i = 0; i < F; i++) {
+      d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 5) : 0;
+      d.elderAt[i] = i < ea.length ? ea[i] : 0;
+    }
+    long[] ou = t.getLongArray("orphanUntil").orElse(new long[0]), au = t.getLongArray("avengeUntil").orElse(new long[0]);
+    var av = t.getListOrEmpty("avenger");
+    for (int i = 0; i < F; i++) {
+      d.orphanUntil[i] = i < ou.length ? ou[i] : 0;
+      d.avengeUntil[i] = i < au.length ? au[i] : 0;
+      var id = i < av.size() ? av.getString(i).orElse("") : "";
+      try {
+        d.avenger[i] = id.isEmpty() ? null : java.util.UUID.fromString(id);
+      } catch (IllegalArgumentException ignored) {
+        d.avenger[i] = null;
+      }
+    }
     d.seed = t.getLongOr("seed", d.seed);
     d.roll = t.getLongOr("roll", 0);
     d.skew = t.getLongOr("skew", 0);

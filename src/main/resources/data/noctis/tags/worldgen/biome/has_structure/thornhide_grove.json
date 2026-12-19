@@ -1,20 +1,7 @@
 {
   "values": [
     {
-      "id": "minecraft:old_growth_pine_taiga",
-      "required": false
-    },
-    {
-      "id": "minecraft:old_growth_spruce_taiga",
-      "required": false
-    },
-    "#minecraft:is_jungle",
-    {
-      "id": "minecraft:forest",
-      "required": false
-    },
-    {
-      "id": "minecraft:flower_forest",
+      "id": "noctis:silverwood",
       "required": false
     }
   ]

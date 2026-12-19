@@ -216,6 +216,10 @@ final class Nemesis {
     n.rank = Math.clamp(rank, 1, MAX_RANK);
     n.ranked = now;
     n.usurper = usurper;
+    if (n.rank == MAX_RANK && old < MAX_RANK && now < d.avengeUntil[n.faction] && d.avenger[n.faction] != null) {
+      Seat.avenge(n, d, n.faction, d.avenger[n.faction], now);
+      remember(n, Mem.YOU_KILLED_KIN, d.avenger[n.faction], now, 0);
+    }
     if (n.rank > old) {
       d.log(now, usurper ? Chron.USURPED : Chron.PROMOTED, n.faction, n.name, "", n.rank);
       NemesisBody.rose(n);
@@ -232,10 +236,15 @@ final class Nemesis {
     d.setDirty();
   }
 
+  /** What a seat is awarded by: power, and the patronage of a player to a Mole who still serves (Mole.bonus). */
+  static double claim(Rec n) {
+    return power(n) + Mole.bonus(n) + (n.heir ? Seat.HEIR_BONUS : 0);
+  }
+
   /** The seated Nemesis of a rank with the most power and at least the experience asked for, or null. A captive is never promoted. */
   private static Rec best(List<Rec> list, int rank, int minXp) {
     Rec best = null;
-    for (var r : list) if (r.rank == rank && r.state.seated() && r.state != State.CAPTIVE && r.xp >= minXp && (best == null || power(r) > power(best))) best = r;
+    for (var r : list) if (r.rank == rank && r.state.seated() && r.state != State.CAPTIVE && r.xp >= minXp && (best == null || claim(r) > claim(best))) best = r;
     return best;
   }
 
@@ -255,6 +264,8 @@ final class Nemesis {
       last = filled;
       for (int r = MAX_RANK; r >= 2; r--) {
         while (d.seated(f, r) < SEATS[r]) {
+          // an Orphaned House leaves the Prince's seat empty for three days (Seat#orphan)
+          if (r == MAX_RANK && now < d.orphanUntil[f]) break;
           var pick = best(list, r - 1, XP[r]);
           boolean usurper = false;
           if (pick == null && r >= 3) {
@@ -317,13 +328,18 @@ final class Nemesis {
 
   /** Leaves the clan: the seat is vacant and the name stays on the record. The Prince never flees. */
   static void exile(NemesisData d, Rec n, long now) {
+    exile(d, n, now, false);
+  }
+
+  /** As {@link #exile(NemesisData, Rec, long)}; {@code framed} says that a Mole's forged proof drove it out, which the chronicle tells differently. */
+  static void exile(NemesisData d, Rec n, long now, boolean framed) {
     if (n.state == State.EXILED || n.state == State.DEAD) return;
     n.state = State.EXILED;
     n.until = now;
     n.defect = NemesisVerbs.refuge(n);
     n.usurper = false;
     unlink(d, n);
-    d.log(now, Chron.EXILED, n.faction, n.name, "", n.rank);
+    d.log(now, framed ? Chron.FRAMED : Chron.EXILED, n.faction, n.name, "", n.rank);
     d.pend |= 1 << n.faction;
     d.setDirty();
   }
@@ -384,6 +400,7 @@ final class Nemesis {
       remember(o, Mem.YOU_KILLED_KIN, player, now, pos);
       scared++;
     }
+    Mole.shaken(d, n.faction, player, 8);
     return scared;
   }
 
@@ -446,6 +463,8 @@ final class Nemesis {
         d.log(now, Chron.HIDES, f, n.name, "", n.rank);
       }
     }
+    var elder = Seat.ofFaction(f);
+    if (elder != null) Seat.succession(d, elder, now);
     if (skirmishes) skirmish(d, f, now, rng);
     if (Math.floorMod(day + f, 7) == 0) duels(d, f, now, rng);
     fill(d, f, now);
@@ -654,6 +673,7 @@ final class Nemesis {
       case SCARRED -> T.tr("the Scarred");
       case UNBROKEN -> T.tr("the Unbroken");
       case WARLORD -> T.tr("the Warlord");
+      case AVENGER -> T.tr("the Avenger");
       default -> Component.empty();
     };
   }
@@ -674,6 +694,12 @@ final class Nemesis {
       case EXILED -> T.tr("%s fled the clan.", e.a);
       case HIDES -> T.tr("%s went into hiding.", e.a);
       case SLAIN_OTHER -> T.tr("%s met their end.", e.a);
+      case ELDER_FELL -> e.b.isEmpty() ? T.tr("%s, Elder of the House, fell in the Seat.", e.a) : T.tr("%s, Elder of the House, was slain by %s.", e.a, e.b);
+      case ELDER_GAVE -> T.tr("%s, Elder of the House, gave %s a place at the table.", e.a, e.b);
+      case FRAMED -> T.tr("%s was condemned on a forged proof and fled the clan.", e.a);
+      case ELDER_ROBBED -> T.tr("%s, Elder of the House, was robbed of the Tessera in sleep by %s.", e.a, e.b);
+      case ELDER_ABDICATED -> T.tr("%s, Elder of the House, abdicated and named %s heir.", e.a, e.b);
+      case MOLE_FOUND -> e.b.isEmpty() ? T.tr("%s was found out as a traitor and fled the clan.", e.a) : T.tr("%s, a traitor, sold its master to the House and fled.", e.a);
     };
   }
 

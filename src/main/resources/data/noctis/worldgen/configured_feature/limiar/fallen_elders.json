@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:ghostwood_log",
+            "Properties": {
+              "axis": "x"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "noctis:ghostwood_log",
+            "Properties": {
+              "axis": "z"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "noctis:stripped_ghostwood_log",
+            "Properties": {
+              "axis": "x"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

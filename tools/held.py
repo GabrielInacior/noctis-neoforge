@@ -1560,7 +1560,7 @@ dqob
     gp = (sx + 1.0, 34.5)
     org = place(c, gp, m)
     socks = [to_model(org, p) for p in ((sx + 1.0, top), (sx + 1.0, H - 3), (sx + 1.0, 21.5))]
-    return Weapon(id, m, to_model(org, gp), 'sword', sockets=socks, tweak=long_hold(tp_scale=.8, fp_scale=.62, tp_x=(0, .57, -.82)))  # blade hooks forward, away from the holder
+    return Weapon(id, m, to_model(org, gp), 'sword', sockets=socks, tweak=scythe_hold(tp_scale=.8, fp_scale=.66, tp_x=(0, .57, -.82)))  # blade hooks forward, away from the holder
 
 
 
@@ -1604,6 +1604,17 @@ def long_hold(tp_scale=1.0, fp_scale=0.72, fp_shift=(0, 0, 0), tp_x=(0, -.57, .8
     return {
         'thirdperson_righthand': aim(HANDHELD, q, 'thirdperson_righthand', (0, .82, .57), tp_x, tp_scale),
         'firstperson_righthand': aim(HANDHELD, q, 'firstperson_righthand', (-.42, 1, -.32), (1, .3, 0), fp_scale, fp_shift),
+    }
+
+
+def scythe_hold(tp_scale=.8, fp_scale=.66, tp_x=(0, .57, -.82)):
+    """The five scythes. Third person is long_hold's (blade forward). First person (round six): the head comes toward the camera and
+    the snath lies flatter, so the crescent is seen almost side on and large (long_hold's upright head read as a small pickaxe head
+    next to the vanilla swing, which carries a long item away from the camera and down; the flatter snath stays in view longer)."""
+    q = rz(-45)
+    return {
+        'thirdperson_righthand': aim(HANDHELD, q, 'thirdperson_righthand', (0, .82, .57), tp_x, tp_scale),
+        'firstperson_righthand': aim(HANDHELD, q, 'firstperson_righthand', (-.6, 1, -.02), (1, .25, 0), fp_scale),
     }
 
 

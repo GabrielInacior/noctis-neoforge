@@ -13,6 +13,219 @@
 - Observed in a real client (natural generation, seed 26012026, scene `genscan`, R=260): before, 5 to 6 thousand loose blocks under the plague asylum and bone colosseum on steep ground; after, surface piece overlaps 53 to 5 and no site with a platform. Screenshots in `docs/gallery/struct-ground-*.png`.
 - Observed as numbers only: Gehena census, 0 overlaps over 91 starts and 6 seeds.
 - Not verified: the same site before and after (refused sites do not generate, so the pairs are different sites); a Gehena shot of a feature crossing a structure; other seeds in the Overworld; the raised limits for gallows_fort, witchfinder_spire and bone_colosseum (not rescanned); structures kept with beards (sunken_cathedral, Nether and End ones); that rarer hilly structures still feel right to the owner.
+## Quest families and audience scenes (19/12/2026)
+
+- Test-only: `BacklogTest`, 389 checks, 0 failed; the five families, boss parley, audience scenes and the wander meetings of the Limiar.
+- Not verified: an escort walked in the client, a defence with a real raid, a masquerade witness, a rivalry choice, a succession; the audience from a house Elder in play; multiplayer.
+
+## Realms: Limiar werewolf country and vampire Gehena (19/12/2026, branch wt/realms)
+
+- **Observed (real client, natural generation, `-PnoctisPreview -PnoctisNatural`, seeds 26012026 and 777):** the Limiar tour (eight biomes, aerial and ground) shows real relief, a night-blue palette, mixed ground, moon triliths, rune stones and totems; the Gehena tour shows the blood haze on every biome; the Pack Camp, Moon Shrine, Wolf Den, Moonhowl Circle, Thornhide Grove and Ashen Warren were found by the real generator in the Limiar (and not in Gehena); the Blood Ossuary, Blood Font and Vampire Graveyard in Gehena. `run/logs/latest.log` had 0 "Missing model" lines in both structure captures. Images: `docs/gallery/realms-*`.
+- **Observed, with caveats:** with `noctis:dry_jigsaw` no new structure rose out of water in the captured seed; before it, the Moon Shrine and Wolf Den stood on islands in flooded valleys. Structures sit on a flat pad that can stand proud of slopes (see REALMS 3c).
+- **Test-only:** `LimiarGenTest` (new site names allowed), `python tools/limiar_census.py` (OK: wolves reused, 5.4 structures per 100 x 100 chunks, no pair closer than 12 chunks), `python tools/gehena_census.py` (0 problems, no pair closer than 12 chunks), `python tools/limiar_structs_census.py` OK, `prop_lint` 0 floating props, `support_lint` none in the new templates, `check_dungeons` unchanged, `python tools/check.py` OK, `guide_check` OK.
+- **Not verified:** wolf packs spawning and the distant howl (the spawn lists are proven by census, not by standing in the Limiar at night); chests and spawners of the six new templates in a live world; the Wolf Den interior; the Penitent Monastery in its new Overworld biomes; raids and missions that still name the Ashen Warren or the Penitent Fortress as Gehena places; a Gehena house with no hostile neighbours (the Ashen and Penitent clans still send war hosts); the Fang Cliffs fog change; Portuguese strings of the new guide rows are written by hand.
+- **Open it once:** go to the Limiar at night as a werewolf, walk to a Moon Heath totem, listen for the howl, find a Pack Camp and a Wolf Den, open the chest; go to Gehena and find a Blood Ossuary; check that the Ashen Warren is only in the Limiar now.
+
+## The Compact, Phase 4 part 2: the Verdict and the Corona (19/12/2026)
+
+**Observed in a real client** (scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=verdict`, survival vampire sworn to Maren with Strigoi Slain, Lilin Stolen and Draugr Given, shots in `docs/gallery/lore-verdict-*.png`): the altar opens the Verdict with the Echo's words and the three answers marked as defining (`lore-verdict-start.png`); each one asks for confirmation with what it costs (`lore-verdict-want-confirm.png`, `lore-verdict-take-confirm.png`); "say what she wanted" gives the Tessera as Given, lights the Corona, names the ending (the Concord) and says the Echo is a portrait; "take it" closes the dialogue, the Echo stands in the nave as Maren's boss with its bar and the Hall's rule lifted (`lore-verdict-fight.png`); when it falls the Tessera is Slain, the ending is the Tyrant, the oath is broken for good and the altar answers nothing (`lore-verdict-fell-chat.png`; the "oath is broken" line scrolls off the top of the chat in the shot).
+**Test only** (`VerdictTest`): the four scripts exist with exactly three effects, each defining and confirmed; readiness needs the three others and not the sworn Elder's own, a vampire, not orphaned; each answer for each of the four Elders (state, Tessera, deafness, the Prince's memory, seven days); the endings from four Tesserae including ties, once only; the lifted rule is time bound.
+**Not verified:** the Verdict for Rada, Naamah and Steinar in a client (only Maren's altar was played); the fight itself against the three other Echoes (the kits are the Seat kits, tested in their rooms); a dedicated server and a restart in the middle of a fight (the sweep map is not saved: a stale Echo would stay until killed); the player dying in the fight (damage lifted until the time runs out); the Corona sockets in the shots (particles too high for the camera, the Phase 1 scene shows them); other languages (English copies).
+
+## The Compact, Phase 4 part 1: the three Gehena Seats, heir and Orphaned (19/12/2026)
+
+**Observed in a real client** (scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=seats`, survival vampire at Blood Level 80, shots in `docs/gallery/lore-seat-*.png`): the three pocket rooms open and build (Rada's cellar with hearth, crates, jars and webs, `lore-seat-rada-room.png`; Naamah's round Scriptorium with the amethyst ring, `lore-seat-naamah-room.png`; Steinar's barrow court), each Elder stands at home with her own "expecting you" line, a real right click opens the audience with her portrait and the bond options greyed with their reasons (`lore-seat-rada-audience.png`), and the siege (`Seat.begin`) brings the Court out of the chart with the House's own message (`lore-seat-steinar-kit-a.png`, `lore-seat-naamah-kit-b.png`, `lore-seat-rada-kit-b.png`, where Rada is buried). Not played by a human: the attacks were running while the invulnerable player stood still.
+- Weak: the Court members are the generic Nemesis bodies of the chart (skeleton and draugr rigs also stand in Naamah's room); the Court's boss bar overlaps the Elder's bar at the top; the Elder rigs are new but reuse the existing prop shapes.
+
+**Test only** (`ElderSeatTest`, `SeatTest`, `MoleTest`): the four Specs map line, faction and kind both ways; every Elder's scenes exist; the three arenas build and carry the return stone; the arena only opens in Gehena in the matching house; kill, receive, steal, abdicate and hunt state survive a save; the chosen heir (and "let the House decide"); the Orphaned delay (the Prince seat stays empty for three days, then the Avenger takes it and the memory is recorded); each ward (Maren half, Rada while buried, Naamah while reading, Steinar under 6 while the Court stands); the hunt `ahead` places in front of the player and returns false without ground; boss tables, signatures and pools are distinct for kinds 10 to 12.
+
+**Not verified:** the fights played end to end by a human (timings of the buried cycle, the glyph tell, the writ chain); the Cellar Key, Verdant Seal and Unpaid Writ in a natural Gehena world; the three rooms in a client; a dedicated server; the crown marker in the Clans pyramid in a real frame; translations other than pt_br (English copies); eggs (portraits are new, not compared with vanilla in a sheet).
+
+## The Compact, Phase 3 slice: abdication, heir and ledger (19/12/2026)
+
+**Observed in a real client** (scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=succession`, survival vampire): the gift through the engine (`Seat.gave`), a Mole at rank 5, the clock of the gift set back eight days by the scene, `Seat.succession` called once; the log reads `abdication: true heir <the Mole> elder 5`, the Clans Order tab says "has abdicated. X is her heir" (`docs/gallery/lore-heir-chart.png`) and the Journal Compact chapter lists the two chronicle lines, the Mole line and the heir (`docs/gallery/lore-heir-journal.png`; both lines read "Day 0" because the world is new). The heir is not marked on the pyramid itself.
+
+**Test only** (`SuccessionTest`): nothing before the seventh day, abdication on it, the heir is the strongest claim including a Mole's patronage, the chronicle names the heir, the blessing counts in `claim`, it happens once, the heir and the state survive a save, a dead heir is nobody's.
+
+**Not verified:** the Journal ledger in other languages, a long natural session through the real daily tick (only `Seat.succession` is called directly in the scene; the tick calls it, the test does not run the tick), a dedicated server.
+
+## The Compact, Phase 2: the Mole (19/12/2026)
+
+**Observed in a real client** (preview client, natural world, a survival vampire at Blood Level 25, difficulty normal; scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=mole`, shots in `docs/gallery/lore-mole-*.png`). The scene uses the real payloads (`Ask` for Supply, Frame and both Orders, the dialogue screen for the heist) and the real keys for the Clans screen and the Journal:
+- A rank 4 Vesper Nemesis turned in the engine becomes the Mole (loyalty 60). The File tab shows the Mole panel; Supply raises loyalty to 75 and experience by 60 (`lore-mole-file-supplied.png`); Frame names the Elder above and exiles them (`lore-mole-framed.png`, chronicle FRAMED then PROMOTED, suspicion 18).
+- The Mole, given the experience by the scene, climbs to Prince; the panel then shows the head of the clan, patronage and the two Orders; both are given and drawn as "Order in force" (`lore-mole-prince.png`, `lore-mole-orders.png`; long buttons wrap onto a second row).
+- The manor with the Order given: no Court, Maren asleep in her chair, the message "The Court has been sent home..." (`lore-mole-maren-asleep.png`). A right click opens `maren_heist` (`lore-mole-heist-scene.png`), the confirm box says it cannot be taken back (`lore-mole-heist-confirm.png`), "I am certain" gives the Tessera as Stolen (keepsake in the hotbar), the Elder Robbed, hunt 7, the bell message (`lore-mole-heist-bell.png`), and the Order is spent. Her bar and eyes come back at the end of the alarm (`lore-mole-maren-awake.png`).
+- The Journal "Compact" tab says Stolen, the robbery line, the Mole, the stand down and "She is hunting you. 7 more nights" (`lore-mole-journal.png`); the Clans screen Order tab shows the Elder line in red over the pyramid (`lore-mole-clans-robbed.png`).
+- The night hunt: `Seat.hunt` returned true outdoors, the message "Countess Maren has come for what was taken. 6 more nights" and a Field Maren with a bar (`lore-mole-night-hunt.png`; she is half hidden behind a yard prop, the framing is poor).
+- Things the scene does by hand, as its log says: the experience of the Mole before the frame and before the Prince's seat (the real daily experience is slow), the death of the Prince in the second step, the time of day and the night vision for the hunt shot.
+
+**Test only** (`MoleTest`, called from `PactTest`): patronage (+40 at loyalty 50 or more, none at 49; a rival stronger by less than the bonus loses, measured before the refill); loyalty drift, shaken by killing its own clan, sold below 20 (and the owner is hunted when it is a rank 4+ Vesper Mole), dismiss and execute clear everything; discovery rates over 20000 days per rank (3 percent at rank 1, 11 at rank 6, rising); deeds: frame needs full knowledge and a held seat above, supply once a day and the silver is taken once, the climb text; Orders: only the Prince, loyalty 50 or more, `PUPPET` gate, `Mole.seatOpen`; persistence round trip and clamping; the heist: asleep only with the Order, no Court, Stolen plus keepsake, Elder Robbed, chronicle, Order spent, hunt 7, alarm 90 s and the wake, a second lift gives nothing, the hunt once a night, the last night sets the Elder Spent, a Field kill of a Robbed Elder ends the hunt. `RaidTest`: 14 gates.
+
+**Not verified:** Portuguese and the other languages in these screens and in `maren_heist` (translated by hand, not seen); a multiplayer server with two players (the Mole is per owner in the code, never run with two); Mole exposure from the daily engine in a long natural session (only the rates are tested); GUI scales other than 3; a dedicated server with the new payload fields; a Mole of another faction (the panel works, Orders say the Elder is not behind a door); the hunt in a cave or a roof (the fallback spawn behind the player is tested only as a position).
+
+## The Compact, Phase 1: the Tessera of Vesper (19/12/2026)
+
+**Observed in a real client** (preview client, natural world, a survival vampire at Blood Level 25; scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=compact`, shots in `docs/gallery/lore-*.png`). The dialogue was clicked through the real payloads, the manor was placed with `place structure noctis:vesper_manor`:
+- The manor wakes by itself for the vampire (the countdown overlay), Maren stands receiving ("Countess Maren is expecting you. Use her to speak."); a right click on her opens the audience (`lore-maren-audience.png`).
+- Audience: bond 1 (the empty frame, described), bond 2 (a Mirror Monolith taken from the inventory), bond 3 (what the mirror shows), then the gift: Tessera in the record (`given`), keepsake in the hotbar, `elder=KIN`, esteem +25 to 35, message "Bond with the Countess, stage 3 of 3" (`lore-maren-gift.png`).
+- Hall: the four socket styles in the Vesper nave (`lore-hall-tessera-slain.png`, `-stolen.png`, `-given.png`; the empty one is four grey corners and is hard to see, see below).
+- Siege (same player, standing set to -100, chart elder reset to alive): she waits, invulnerable and with no bar, until the player is within 6 blocks; she speaks (`lore-maren-siege-scene.png`); on "draw" the Court of three Nemeses of the Vesper chart appears (Morwen Blackwood, Narcissa Black, Lucia Crane), the message names them and the ward is up (`lore-maren-court-and-ward.png`). A blow of 100 took 37 health with the Court standing and 75 with it fallen (the ward is 0.5). Killing her: Tessera `slain` and keepsake, `elder=DEAD`, chronicle 5 entries, Prince bounty 400, 4 kin memories, esteem 35 to 5 (`lore-maren-falls.png`).
+- Item icon: the Tessera shows in the hotbar and in the gift scene.
+
+**Test only** (`SeatTest`, `CompactTest`, GameTest `pactos`): the record's bit packing for all 13 lines, no overwrite, bonds never fall, bad lines refused; `award` is idempotent and gives one keepsake; Court selection on a hand-built chart (rank 5 first by power; never hidden, wounded, captive, exiled, dead or turned; a lone Prince is the last of the Court; an empty chart has none); `receives` (standing and kin memories); the `elder` array survives a tag round trip and a damaged tag is clamped; the scripts exist and carry the new effects; `bond:`, `fight` and the effects of the residents; the ward (a Field boss has none, a Seat boss takes half while a tagged Court mob lives, none after); `begin()` ends the waiting; a Field kill gives nothing and changes nothing; a Seat kill gives Slain plus the keepsake, no standing cost, Elder dead, chronicle line, Prince bounty, kin memories for rank 4 or more only, esteem down; a second vampire's kill gives the piece but does not rewrite the chart; a werewolf gets nothing; a gift sets KIN, chronicle, favours and esteem up.
+- Run with difficulty NORMAL (the fights are skipped on peaceful), as in Phase 0.
+
+**Not verified** (please look once):
+- [ ] Portuguese and the other GUI scales for the Maren scenes and the new chat lines.
+- [ ] Walking into the manor by hand at Blood Level 17 and at 18 (the silence lines are only tested by reading the code and in the scene at level 25).
+- [ ] The siege against a Court member who is elsewhere on the map (the teleport branch), and a restart in the middle of the siege.
+- [ ] Two vampires at once at the Seat; a vampire with a Tessera entering (silence line); a werewolf or hunter entering.
+- [ ] The Hall socket tile in the empty state, from a normal standing position: it is four faint grey corners. It may need to be brighter.
+- [ ] The Stolen Tessera has no way to it yet (Phase 3); only the Hall style was seen, set by `/noctis compact grant stolen`.
+- [ ] Balance: the 600-tick patience, the ward at 0.5, how long the fight lasts with three Court members.
+- [ ] Known and pre-existing: when a raid commander or a Nemesis boss bar is on screen at the same time as an Elder's, the two names overlap at the top (seen with a Dawn Order raid on Vesper).
+- Tools: `python tools/dialogue_check.py` (0 errors, 103 unreachable scenes, may only shrink), `python tools/i18n_check.py` (0 errors, eight languages), `python tools/check.py`, `python tools/guide_check.py`.
+
+## The Compact, Phase 0 (19/12/2026)
+
+- **GameTest (`CompactTest`, run from `PactTest`):** client points equal server points at levels 1, 2, 10 and 50; only the four vampire helmets shield, in every tier (iron, pumpkin and a werewolf helmet do not); an Elder killed at an altar lowers `rep1`; a sworn player cannot call their own Elder; every oath scene of the 13 lines gives the Writ; the `give:` effect reaches the inventory; the Writ rite needs Blood Level 6 and calls the pact's own Trial (kinds 4, 5, 6).
+- **Tools:** `python tools/dialogue_check.py` (0 errors, and fails on a new unreachable scene), `python tools/i18n_check.py` (0 errors, eight languages), `python tools/check.py`, `python tools/guide_check.py`.
+- **Not observed in a client:** none of the five fixes. The sun rule is covered by a test of the helmet predicate, not by watching a vampire burn in a pumpkin. Open it once: wear a pumpkin at noon as a vampire and confirm the fire and the slower damage; swear an oath and find the Writ in the inventory; use it at an altar; read the Web screen on a new character.
+
+## The Compact design (19/12/2026, design only)
+
+Nothing was built or run. The items below were **inferred from the code**; each needs one look in a client before the fix in Phase 0 of `docs/PLAN_NEMESIS_CORE.md` is trusted.
+
+- [ ] A fresh sworn vampire opens the Blood Web (`J`) and sees 0 points while the server holds 4 (`Web.Sync.points` against `Web.points`).
+- [ ] Killing Maren at a Pact Altar raises the vampire standing by 60 (`Dread.java:1345`).
+- [ ] A leather cap stops the sun from burning a vampire (`Noctis.java:693`).
+- [ ] Walking into the Strigoi Crypt at Blood Level 1 wakes the Gorged One without any offering.
+- [ ] `aldric_audience`, `*_pre`, `*_post` and the Limiar place scenes cannot be opened in game (104 of 332 scripts, see the plan).
+
+Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` section 3.
+## Texture round eleven (19/12/2026, branch wt/textures): non-equipment items
+
+Family 1 (doors) and 2 (chandeliers and altars): implemented in `tools/tex11_doors.py`, `tools/tex11_lights.py` (kit `tools/tex11_lib.py`). Observed on `docs/gallery/tex11-doors.png` and `tex11-lights.png` at 8x with a 1:1 copy next to vanilla doors, lantern and brewing stand; `compare.py` items 447 of 828 PASS (443 before). Metric note: the 26 light icons are measured against the vanilla block-item pool, which says little; the eye verdict is in the ledger. NOT verified yet: the icons in the real client (inventory, hotbar, dropped, item frame, guide pages), the placed door block next to its icon.
+
+Family 3 (vials and oils): `tools/tex11_potions.py`; observed on `docs/gallery/tex11-potions.png` next to vanilla potion, honey, experience and ominous bottles. Not yet seen in the client.
+
+Family 4 (oaths): `tools/tex11_oaths.py`; observed on `docs/gallery/tex11-oaths.png` beside vanilla paper, map and books.
+
+Family 5 (charms, seals, circlets): `tools/tex11_charms.py`; observed on `docs/gallery/tex11-charms.png` beside vanilla clock, nautilus shell, totem, goat horn. Not yet seen in the client; fang_crown and umbral_quartz_clasp are the least sure.
+
+Family 6 (tomes): `tools/tex11_books.py`; observed on `docs/gallery/tex11-books.png` beside vanilla books.
+
+Family 7 (twins: flasks, belts, rings, dancing star): `tools/tex11_flasks.py`, `tex11_belts.py`, `tex11_rings.py`, observed on `docs/gallery/tex11-rings-belts-flasks.png`. The art scrolls stay twins in silhouette (IoU 1.0) on purpose; the ingots (vanilla's one frame) and runes (four qualities of one glyph) too.
+
+Real client (`-PnoctisPreview -PnoctisShowcase=tex5`, lines `inv`, `ground`, `hotbar`; captures `docs/gallery/tex11-client-inv-a.png`, `-inv-b.png`, `-ground.png`, `-hotbar.png`): OBSERVED the 8 doors with vanilla oak and iron doors in the inventory grid and hotbar, the 26 chandeliers and altars, all vials, oaths, charms, tomes, belts, rings and the star beside vanilla potion, honey bottle, paper, written book, clock, totem and nautilus shell; the necrophage oil tooltip and the Howler's Band advancement toast render the new icons. Dropped items were shot but spin edge-on, so they say little. NOT verified: icons in an item frame, in the Guide pages, in JEI, the placed door block beside its icon in one frame (matched by feature from `block/<wood>_door_top.png`, not shot together), and the 3D held view of these items (they use `item/generated`, unchanged).
+
+## Texture round ten (19/12/2026, branch wt/textures)
+
+Family 1 (weak list and same-mask audit): implemented in `tools/blades.py`, `tools/tex9_polearms.py`, `tools/tex9_inlays.py`, `tools/mask_audit.py`. Observed on 5x and 10x sheets next to vanilla swords, hoe, axe and terracotta (`docs/gallery/tex10-blades.png`, `tex10-polearms.png`). Not yet verified in the real client: the new blades and scythes in hand (the held models in `tools/held.py` were built for the old silhouettes, see family 3), the strigoi inlay in a court.
+
+Measured after round ten (ledger weak entries included): blocks 505 of 892 PASS, items 443 of 828 (the fall from about 495 is the 101 armour and blade icons now marked weak by eye, not a regression of the art).
+
+Armour (leggings, boots, helmets, chestplate hems) and blade edges: implemented as above; observed on `docs/gallery/tex10-armour.png` and the mask sheets only. NOT verified: the worn armour layer in third person (icon and worn texture were not compared), the held blades in `tools/held.py`, left hand.
+
+Crossbows, oaths, tomes and six trinkets (owner's believability complaint): implemented in `tools/tex10_crossbows.py`, `tex10_oaths.py`, `tex10_books.py`, `tex10_trinkets.py`. Observed on 10x and 12x sheets beside vanilla (`docs/gallery/tex10-crossbows.png`). To verify in the client: the three crossbows in hand and in the hotbar through standby, three pulls and loaded (the held 3D models come from `tools/held.py` and were not changed), the nine oaths in the inventory, the five tomes in the Guide and the hotbar.
+
+## Texture round nine (19/12/2026, branch wt/textures)
+
+Weak list and family 1 (scythes, sickles, axes, lances, scrolls, guns, crossbows, blade guards, dust, seeds, charms). Implemented: `tools/tex9_polearms.py`, `tex9_scrolls.py`, `tex9_trinkets.py`, `tex8_guns.py`, `tex7_bows.py`, `blades.py`, ledger helper `tex9_ledger.py`. Measured: `compare.py` items 534 PASS, blocks 497 (before 511 and 497); the eight scythes and axes still FAIL `area+ iso- coh+` against the 51 px hoe (a scythe needs length). `check.py` and `i18n_check.py` clean. Observed on 8x to 12x sheets next to vanilla (`docs/gallery/tex9-f0-weapons.png`, `tex9-f1-scrolls-dust.png`) and in the real client (`-PnoctisShowcase=tex5`): hotbar and inventory at 1:1 with the scythes, lances, crossbow, scroll and paper beside iron axe and hoe, and the dropped items on grass seen from above; they read as what they are. Not verified in game: the held 3D models of the scythes, crossbows and guns are separate builds (`tools/held.py`) and were not changed; the dust, seeds and charm icons were redrawn after the client launched, so they were only seen on sheets; the socket overlays of the redrawn weapons in the socketing screen; the other 60 blade icons and the four rune ladders in game.
+
+Family 2 (glass, rug corners, faction inlays): implemented in `tools/tex9_glass.py`, `tex9_cloth.py`, `tex9_inlays.py`. Measured: blocks 493 of 892 PASS (497 before: the new inlays have fewer tones than glazed terracotta, the smoked glasses sit further from tinted glass), `check.py` clean except the pre-existing density-pass warning (not run, as instructed). Observed on sheets at 8x (`docs/gallery/tex9-f2-inlays.png`, `tex9-f2-glass.png`) next to vanilla glass, tinted glass, sea lantern and glazed terracotta. Real client (`-PnoctisShowcase=tex5`, `blocks over top|glass`; the first scene of a run is always shot before the panel is built, so a throwaway line goes first): the 12 inlays laid as 3 by 3 floor panels are 12 distinct mosaics beside vanilla's glazed terracotta (`docs/gallery/tex9-f2-inlays-ingame-a.png`, `-b.png`; block ids are `<line>_inlay`); the rug corners and edges on a floor show the base through the cut corners, no black squares (`tex9-f2-rugs-ingame.png`); the mirror glass is translucent silver over white and black concrete next to vanilla glass and tinted glass (`tex9-f2-glass-ingame.png`). Not verified: the smoked glass on the street lamps and shelves that use it, several rugs joined on a real floor, the inlays in a built court.
+
+Family 3 (court fires): `tools/tex9_fires.py`. Measured: blocks 505 of 892 PASS. Observed: the 8 frames of all 12 strips on the sheet (`docs/gallery/tex9-f3-fires.png`, frames 0 and 3) and in the real client as braziers laid out from above (`blocks over top <line>_brazier`). Real client: all twelve fires seen as braziers from above (`docs/gallery/tex9-f3-fires-ingame-a.png`, `-b.png`); vanilla campfire smoke covers part of the comparison row. Not verified: frost_tiles in a built street, the animation speed in motion (frametime 2 kept from round eight, only still frames were shot), the pinnacles and the fireplace, the light level each fire should cast (the textures do not change it).
+
+## Texture round eight (19/12/2026, branch wt/textures)
+
+Family 1 (nuggets, firearms, hunter's crossbow, books, court ashlars): implemented in `tools/tex8_nuggets.py`, `tex8_guns.py`, `tex8_ashlar.py`, `tex7_bows.py`, `tex7_books.py`. Measured: icons 497 of 817 and blocks 497 of 892 PASS; `check.py` and `i18n_check.py` clean. Observed on the comparison sheets at 8x and 1:1 next to vanilla (not the game yet): nuggets read as chunks beside iron, gold and copper; the guns read as guns; the hunter's crossbow reads as a crossbow with a wooden prod; the emblems of the five books read at 1:1; the 13 ashlars are 13 different bonds. Inferred: the 3D held models of the guns are unchanged, so only the inventory icon differs in hand. Not verified: any of it in the running client.
+
+Family 2 (sword lines, scythes, sickles, axes): implemented in `tools/blades.py`, `tools/tex8_polearms.py`. Measured: median blade area 90 to 81 px, items 495 of 817 PASS (weak ledger entries hold some back); `check.py` and `i18n_check.py` clean. Observed in the real client (`-PnoctisShowcase=tex5`, new `ground` scene): hotbar and inventory beside iron and diamond swords, dropped on grass, first person scythe and crossbow, third person pistol; the items read as what they are at 1:1. Not verified: every one of the 68 blades held (the held 3D models are separate and unchanged); multiplayer; all 13 ashlars in a built wall (only a flat wall row was planned, see the family 1 note).
+
+Family 3a (runes): `tools/tex8_runes.py`. Measured: 49 of 133 PASS (0 before), items 506 of 817. Observed on sheets only (8x, 1:1 and 5x all 132 beside vanilla gems and sherds); to verify in the client: a rune in each of the four qualities in hotbar and inventory, and the rune slots in the socketing screen.
+
+Family 3b (belts, three potions, umbral_quartz, rootstone): `tools/tex8_trinkets.py`. Observed on 10x sheets only. To verify in the client: the four belts in the trinket slots, the three brews in the hotbar next to a vanilla bottle, the held look of the potions (drink animation).
+
+## Texture round seven (19/12/2026, branch wt/textures)
+
+Implemented: the generators listed in CHANGELOG (`tex7_*`), roles re-paired in `tools/compare_roles.py`, the eye ledger in `compare.py`. Measured: icons 503 of 817 and blocks 491 of 892 PASS with the honest yardsticks; bows and crossbows all FAIL by metric (`iso- coh+ step+ light-`), the 11 ingot, nugget and raw icons PASS or miss by a hair, the 8 guns 7 of 8 PASS. Observed in the real client: ingots, bows, guns, books and templates in the inventory and hotbar; the hunter's crossbow held in first person (the 3D model is unchanged and reads as a crossbow) but its icon looks like a pick at 1:1. Not verified: dropped items, third person, the books and guns held, crypt_stone placed in a world (it is only on models such as the sarcophagus and broken column, there is no block of that name; the second run placed them next to vanilla stone bricks and deepslate bricks, but the screenshot was overwritten), sockets overlay alignment on the new bows and guns by eye in game, everything in the "Not done" list.
+
+
+## Texture round six, part two: flesh and bone, log ends, templates, bloodstone (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex6_flesh.py`, `tex6_logs.py` (both loaded by `finish_blocks.py`), `tex6_templates.py`, `tex6_gems.py`. Measured: blocks 490 to 498 of 892 PASS, icons 508 to 510 of 817. Observed in the real client (flat world, noon): log tops next to vanilla, bone and sinew blocks next to vanilla bone and netherrack, the four template cards and the bloodstone in the hotbar beside the vanilla netherite template, emerald and diamond. Not verified: `gore_flesh`, `gore_bone` and `gore_bone_charred` are not placeable blocks (only used inside models), so they were not seen in the world; the log tops on a placed log with the bark side next to them (the scene shows tops only); the templates in a smithing table or the creative tab; the icons in a Gehena or Limiar light.
+
+## Texture round six: glass translucency, scythes in first person (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_glass.py` (stained glass alpha 104 field, 163 frame; `sorrow_ice` alpha 190), `tools/check.py` alpha check, `tools/held.py` `scythe_hold`, `Tex5Showcase` scenes `glass` and `fps`.
+Observed in the real client (flat world, noon, `-PnoctisShowcase=tex5`): before, the 13 faction windows read as solid coloured blocks, only the white concrete column behind them showed through; after, they let the white and black columns and the sky show through the way vanilla's red and blue stained glass do beside them, with the emblem, frame and gleams still visible (`docs/gallery/tex6-glass-after-a.png`, `-b.png`, `-panes.png`). Panes connect and read as thin glass. `sorrow_ice` next to vanilla ice and packed ice: translucent, the backdrop shows. First person, standing: all five scythes show the long snath and the crescent; during the attack swing the weapon lies along the bottom of the screen with the crescent at its far end (same engine behaviour as for any long item) and now stays more readable (`tex6-scythes-fp-after.png`).
+Measured: comparative totals unchanged (blocks 490 of 892, icons 508 of 817). `python tools/check.py` and `python tools/i18n_check.py` clean.
+Not verified: glass at night with `light_emission` 15 (the windows glow by design), windows inside the real structures and against a Gehena or Limiar sky, the glass in the owner's installed jar (needs a new build), the scythes with a shield or two items in the off hand, left-handed players (the left-hand display is the mirror of the right and was computed, not seen), the swing at a different FOV or with view bobbing off.
+
+## Texture round five: planks, trapdoors, doors, metal decor, stone, codices, first look at the real game (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex5_planks.py` (hall woods, 5 planks, 8 trapdoors, 16 door faces), `tex5_metal.py` (9 faces), `tex5_grain.py` (10 stone faces), `icon_codex.py` (3 icons), `tex5_sheet.py`, `tex5_dump.py`, the preview scene `Tex5Showcase` (`-PnoctisPreview -PnoctisShowcase=tex5`, script `run/tex5.txt`), `compare.py --list`, and 24 armour icons restored from before the palette merge.
+Measured: blocks 458 to 490 of 892 PASS (19 not measured: 13 grand chandelier atlases plus 6); planks 3 to 12 of 13, trapdoors 1 to 8 of 8, doors 10 to 23 of 24, metal decor 7 to 13 of 16 measured, stone 9 to 14 of 27; icons 527 to 508 of 817 (the 19 lost on purpose, see `docs/COMPARE_NOTES.md`).
+Observed in the running game (3 client runs, all completed, the round-four hang did not recur): ores next to vanilla in daylight (read thinner than vanilla); Gehena red light and Limiar dusk, bricks, ores, crystal and flesh blocks read correctly, vanilla stone bricks in Gehena turn purple; faction stained glass renders as an opaque coloured block with raised squares; hotbar and inventory at GUI scale 3: scythes, bows, crossbows, runes, rings, books, potions and the restored armour icons are distinct and readable next to vanilla iron, diamond and netherite; the three new codices read as three different books; new planks in daylight (bonewood next to birch, cinderwood with ember specks, ghostwood vertical staves), trapdoors seen from above show frame, grain and bevelled windows. Held scythe: third person reads as a scythe; first person shows only a small grey head that reads like a pickaxe head (model angle, not texture, not changed).
+Not verified: doors placed in a wall (the scene fills blocks, so only trapdoors were seen), the four hall woods and the crypt metal faces on their own models (they are not placeable blocks, they are used by furniture models), the mournwood and bonewood planks in Gehena light, mipmapped distance look, held items other than the scythes, 24 restored armour icons worn (the armour model uses its own texture).
+
+## Texture round four: comparative, cloth, glass, ores, icons (19/12/2026, branch wt/textures)
+
+Implemented: `tools/compare.py` with `tools/compare_roles.py`, `tex_misc.py`, `tex_glass.py`, `tex_cloth.py`, `icon_lib.py`, `icon_art4.py`, `icon_quant.py`, ore changes in `tex_ore.py`. Measured: blocks 458 of 892 PASS (strict 73), icons 527 of 817 (strict 80), per family in `docs/COMPARE_REPORT.md`. Observed on sheets: `docs/gallery/tex4-*.png` and `docs/gallery/compare/`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: everything in a running client (the showcase hung once), glass transparency and emblems on a real window, lamp glow in darkness, cloth on real rugs, the new icons in the inventory and in the hand, the armour icons on the inventory armour slots.
+
+## Texture round three: crystal and metal blocks, roof trims, sapling, scythes (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_crystal.py` (8 faces, 15 companion files), roof trims in `tools/tex_roof.py` (13), `tools/tex_sapling.py`, three scythe icons in `tools/icon_art3.py`. Measured with `tools/tex_cmp.py HEAD ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-crystals-metals-ingame.png`, `tex3-roofs-eaves-ingame.png`), sheets `tex3-crystals-metals.png`, `tex3-roof-trims.png`, `tex3-sapling.png`, `tex3-icons-scythes.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: the crystal glow overlays and glossy map in darkness and with a shader, roof trims on a real eave, the scythe icons in the hand and the inventory.
+
+## Texture round three: ores, four stones, organic faces, six icons (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_ore.py` (24 ores), `tools/tex_stone3.py` (4), `tex_organic.py` (veined flesh, marrow block, profane obsidian), `tools/icon_art3.py` (grimorio, medalha, presa, bloodstone, sunstone, eclipse shard). Measured with `tools/tex_cmp.py HEAD "_ore$" ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-ores-stones-ingame.png`), sheets `tex3-*.png`. `python tools/check.py` clean. Not verified: the icons in an inventory slot and in the hand (judged on the sheet at 1x and 8x), glow overlay of veined flesh and profane obsidian in darkness, the ores inside generated veins, mipmapped distance.
+
+## Texture round three: masonry, roofs, stone bricks, trapdoors, dark sods (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_masonry.py` (26 faces), `tools/tex_roof.py` (39), `tex_stone_set.py` (10 bricks plus hollowstone, rimeslate, spirestone), `tools/tex_trapdoor.py` (8), `tex_soil.side_of` (5 dark sod sides). Measured with `tools/tex_cmp.py HEAD "<regex>" "<vanilla regex>"` (numbers in CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-*-ingame.png`), sheets `docs/gallery/tex3-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: whole roofs on a building (stairs, slabs, the eave models use `shingle_top` and `shingle_butt`), the court ashlar on the braziers and pinnacles in a structure, far mipmaps, the Gehena red light, trapdoors open and in a doorway, the cinderslate ember pixels in darkness.
+
+## Texture round two: ground covers (19/12/2026, branch wt/textures)
+
+Implemented: 4 faces (`tex_organic.py`). Observed: `docs/gallery/tex2-covers*.png`. Not verified: placement of the patches on a real surface, tint under the Gehena light.
+
+## Texture round two: faction masonry and roofs (19/12/2026, branch wt/textures)
+
+Implemented: 84 faces enriched by `tools/tex_enrich.py` (idempotent, bases in `tools/enrich_base/`). Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-masonry-roofs*.png`. Not verified: whole roofs on a building (stairs and slabs), far mipmaps, the Gehena red light.
+
+## Texture round two: bricks and organic materials (19/12/2026, branch wt/textures)
+
+Implemented: 10 stone bricks (`tex_stone_set.py`), 11 flesh, bone, ice faces (`tex_organic.py`). Measured with `tools/tex_cmp.py 99e6dded`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-bricks*.png`, `tex2-organic.png`. Not verified: stairs, slabs and walls of these bricks in a structure, the veinrock and cinderslate glow in darkness, ice transparency behaviour.
+
+## Texture round two: leaves (19/12/2026, branch wt/textures)
+
+Implemented: ten leaves from `tools/tex_leaves.py`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-leaves*.png`. Not verified: a whole tree canopy at distance, fast graphics (opaque leaves), glasswillow animation, saplings.
+
+## Texture round two: soils, sods, sands (19/12/2026, branch wt/textures)
+
+Implemented: 32 faces from `tools/tex_soil.py`. Measured with `tools/tex_cmp.py 75734eaf`. Observed: `-PnoctisShowcase=tex` (`top:` lines from above), `docs/gallery/tex2-soil-*.png`. Not verified: mipmaps, night glow, slopes, a real Gehena or Limiar landscape.
+
+## Texture round two: stone (19/12/2026, branch wt/textures)
+
+Implemented: 24 stone, slate, basalt and gravel faces from `tools/tex_stone_set.py`. Measured: `python tools/tex_cmp.py 4977598c "<regex>" "<vanilla regex>"` (cluster 4.6 to 3.6, vanilla 2.1). Observed: `-PnoctisShowcase=tex` with `run/tex_blocks.txt`, `docs/gallery/tex2-stone-*.png`. Not verified: far mipmaps, night, the glow overlays of cinderslate, hollowstone and ember gravel in darkness, stairs, slabs and walls made of these stones, structures that use them.
+
+## Texture round two: woods (19/12/2026, branch wt/textures)
+
+Implemented: planks, logs and stripped logs of eight woods painted by `tools/tex_paint.py` and `tools/wood_src_r2.py`, rimewood and sable, eight door icons. Measured: `python tools/tex_metric.py --compare c4de2fd5 --only "(ghostwood|thornwood|...)"` (cluster size 2.9, contrast 9.2, span 41 against vanilla 2.5, 13.6, 54). Observed: `-PnoctisShowcase=woods` (`docs/gallery/tex2-woods-ingame.png`) and `docs/gallery/tex2-wood-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean.
+Not verified: far mipmaps, night, Gehena red light, door item icons in an inventory (only in the sheet), rimewood and sable in a structure.
+
+## Hand-drawn woods (19/12/2026, branch wt/textures)
+
+Implemented: 64 wood faces and 8 door icons from `tools/wood_src_*.py` (see CHANGELOG). Measured: `python tools/tex_metric.py --compare <rev> --only "(ghostwood|mournwood|...)"` (cluster size 4.2 to 2.4 against vanilla 2.2). Observed: scene `-PnoctisShowcase=woods` and the sheets `docs/gallery/tex-wood-*.png`.
+
+To check in game:
+- [ ] A wall of each wood at 5, 15 and 40 blocks (mipmaps), in sun, at night and in the Limiar and Gehena light.
+- [ ] Doors open and closed, trapdoors open and closed, fence gates, buttons, plates, stairs and slabs of every wood (only the booth scene was photographed).
+- [ ] Cinderwood log and top glow (two and four pixels); stripped variants of every log.
+- [ ] Door item icons in the inventory next to a vanilla door; they are still the 2:1 squeeze of the new door.
+- [ ] `python tools/finish_blocks.py` then `git status` shows no change in the 64 faces (deterministic), `generate.py` order unchanged.
+- [ ] Judge against the owner's bar: does it still read smoother than vanilla anywhere?
 
 ## Nemesis bodies, Clans screen and choices (17/12/2026)
 

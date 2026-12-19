@@ -31,7 +31,7 @@ def elder(slug, line, d):
         return N(p(d[key]), options, end=end)
 
     def swear(go='sworn'):
-        return o('swear', go, weight='defining', do=['oath:' + line], confirm=p(d['confirm']))
+        return o('swear', go, weight='defining', do=['oath:' + line, 'give:noctis:trial_writ*1'], confirm=p(d['confirm']))
 
     decide = lambda: o('q_decide', 'decide')
     gives = lambda: o('q_gives', 'gives')

@@ -1,0 +1,160 @@
+"""Hand-authored faces of the Limiar wood (read by tools/wood_art.py, see its docstring for the grid language).
+
+GHOSTWOOD, the silver wood of the Limiar.  Pale violet-grey fibre, cool deep-violet shadows, one teal pinprick where the spirit light
+leaks out of a knot.  Identity per face:
+  planks      vertical staves (a palisade look, vanilla's planks run horizontally), a teal-cored knot in one stave, no butt joints
+  log         long fibre ridges separated by dark fissures that run in broken lengths; one fissure glows teal near the middle
+  log_top     eccentric-looking growth rings, a pale heart with a teal pith and one radial checking crack
+  stripped    smooth silk-pale wood with fibre lines that drift one column to the right every five rows
+  door        tall staves with two violet-iron straps and a teal latch; the upper half has an eight-pane spirit-glass window
+  trapdoor    three tall slits between stave rails
+Ramp 0..7 is a cool violet-grey ramp: shadow #34324a to light #ecebf4.  c, d: teal pith and its shadow.  g, h: spirit glass.
+"""
+
+# the planks, the log and the stripped log run vertically, so those grids are written column by column (a line is one x, top to bottom):
+# `cols` as the first token transposes a grid
+SRC = {}
+
+from wood_ramp import ramp
+
+SRC["ghostwood"] = dict(
+    # luminance 55 crevice, then 108..190 in steps of 12 to 20; cool violet-grey, a touch of green-grey in the lights
+    ramp=ramp([55, 108, 120, 133, 146, 159, 173, 192], dark=(18, -8, 46), light=(10, 3, -8)),
+    acc={"c": "#74c2ba", "d": "#3e8a96", "g": "#9ccdd0", "h": "#5f93a6", "i": "#d3f1f0", "r": "#8b88ac", "q": "#4e4c69"},
+    planks="""cols
+5565554566554556
+4445434454443454
+3433343233433323
+0100100010010001
+5654555655455655
+4454434544434454
+3343233343323433
+0010001000010100
+6556545565554565
+4434542c24544344
+3233341d13343332
+1001001000100100
+5545655455565455
+4344445434443445
+3332343332333433
+0010010001001001""",
+    log="""cols
+5545565445556545
+4443444544344443
+1001210011210012
+6556554566555654
+5455455455545455
+4344334434434434
+1101231001121011
+6655655665565556
+4544434454344434
+011001101dc10011
+5565455565545565
+5445545445554544
+3343343343433433
+1121001210011210
+5655565455655565
+4454444543444443""",
+    log_top="""
+0100 1010 0101 0010
+1566 5566 5655 6560
+0544 4454 4444 4451
+1542 2212 2223 2450
+0542 4454 4445 4261
+1542 4556 5554 2450
+0642 4533 3354 2451
+1542 4637 cd11 1450
+0542 4533 d354 2461
+1542 4533 3354 2450
+0642 4556 5655 2451
+1542 4445 4444 2450
+0542 2322 2222 2461
+1544 4454 4444 4450
+0556 5556 5655 6551
+1001 0101 0010 0100""",
+    stripped="""cols
+4455544455444554
+5444455544455445
+4554444554445544
+5645544455444554
+3333345445333333
+4544533333454454
+4455444554455444
+5544554445544554
+4455444333355445
+5445554445564c44
+4554445544455445
+5443333344554455
+3334454433333333
+4455446554445544
+5544554445544555
+4455445544554454""",
+    stripped_top="""
+3434 3433 4343 4343
+3566 5556 5655 6563
+4544 4454 4444 4454
+3542 2212 2223 2453
+4542 4454 4445 4264
+3542 4556 5554 2453
+4642 4533 3354 2454
+3542 4637 cd11 1453
+4542 4533 d354 2463
+3542 4533 3354 2453
+4642 4556 5655 2454
+3542 4445 4444 2453
+4542 2322 2222 2464
+3544 4454 4444 4453
+4556 5556 5655 6554
+3434 3433 4343 3433""",
+    door_top="""
+1677 6666 7666 7661
+1554 4444 4444 4551
+1540 0000 0000 0351
+1540 ggh2 2ggh 0341
+1540 ghh2 2hhh 0341
+1540 2222 2222 0341
+1540 ggh2 2ggh 0341
+1440 hhh2 2hhh 0331
+1430 hhh2 2hhh 0331
+1540 0000 0000 0351
+1655 6565 5656 5551
+1544 4344 4454 3451
+1434 4344 4544 4341
+1543 4454 3444 4431
+1444 3445 4343 3441
+1434 4544 4434 4431""".replace(" ", " "),
+    door_bottom="""
+1443 4456 4434 4451
+1434 4344 5443 4451
+1qqq qqqq qqqq qqq1
+1rir rrrr rrrr rir1
+1qqq qqqq qqqq qqq1
+1544 3454 4434 4531
+1445 4344 5443 4541
+1434 4434 5443 44c1
+1543 4544 3445 43d1
+1444 3445 4434 4441
+1434 4543 4445 4431
+1qqq qqqq qqqq qqq1
+1rir rrrr rrrr rir1
+1qqq qqqq qqqq qqq1
+1443 4456 4434 4431
+0332 3332 3332 3330""",
+    trapdoor="""
+0000 0000 0000 0000
+1665 6656 6656 6561
+1544 5445 4454 4451
+1544 ..4. .5.. 4451
+1545 ..4. .4.. 5441
+1544 ..5. .4.. 4451
+1544 ..4. .3.. 4451
+1545 ..4. .4.. 4441
+1544 ..3. .4.. 4451
+1544 ..4. .5.. 4441
+1544 4434 4544 4431
+1443 4344 3434 4331
+1334 3433 3343 3321
+1223 2322 2232 2211
+0222 2222 2222 2220
+0000 0000 0000 0000""",
+)

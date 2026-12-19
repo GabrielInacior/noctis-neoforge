@@ -12,6 +12,14 @@
     "salt": 30310011,
     "exclusions": [
       {
+        "other_set": "noctis:moonhowl_circle",
+        "chunk_count": 6
+      },
+      {
+        "other_set": "noctis:thornhide_grove",
+        "chunk_count": 6
+      },
+      {
         "other_set": "minecraft:villages",
         "chunk_count": 8
       },
@@ -29,15 +37,15 @@
       },
       {
         "other_set": "minecraft:desert_pyramids",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:jungle_temples",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "minecraft:ruined_portals",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:giants_overworld",
@@ -96,16 +104,12 @@
         "chunk_count": 5
       },
       {
-        "other_set": "noctis:moonhowl_circle",
+        "other_set": "noctis:penitent_monastery",
         "chunk_count": 6
       },
       {
         "other_set": "noctis:nightblade_hideout",
         "chunk_count": 5
-      },
-      {
-        "other_set": "noctis:thornhide_grove",
-        "chunk_count": 6
       },
       {
         "other_set": "noctis:draugr_barrow",

@@ -357,8 +357,8 @@ K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
 K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
 K| Patron ¦ Patrona | Bloodmaw Ravagers ¦ Devastadores Bloodmaw
 K| Gem ¦ Gema | Veil Silver, Iolite ¦ Prata do Véu, Iolita
-K| Places ¦ Lugares | [[struct_gehena|Ashen Warren, Ashen Warcamp]] ¦ [[struct_gehena|Toca Cinzenta, Acampamento de Guerra Cinzento]]
-Rules the Glacier of Sorrow, the Frozen Catacombs and the Charnel Fields, the hardest ground of the game. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas congeladas e os Campos fúnebres, o chão mais difícil do jogo. Não tem rei.
+K| Places ¦ Lugares | [[struct_threshold|Ashen Warren, Ashen Warcamp]] ¦ [[struct_threshold|Toca Cinzenta, Acampamento de Guerra Cinzento]]
+Keeps its warrens in the Threshold, the werewolves' country, and sends war hosts into Gehena. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas congeladas e os Campos fúnebres, o chão mais difícil do jogo. Não tem rei.
 
 @page faction_penitent | cat=factions | icon=saltpetre | see=gehena_houses,struct_gehena
 title: The Penitent Order ¦ A Ordem Penitente
@@ -367,8 +367,8 @@ K| Bloc ¦ Bloco | Hunter Federation ¦ Federação de Caçadores
 K| Pact ¦ Pacto | Hunter ¦ Caçador
 K| Patron ¦ Patrona | Arcanum
 K| Gem ¦ Gema | Cinder Opal, Saltpetre ¦ Opala de Cinzas, Salitre
-K| Places ¦ Lugares | [[struct_gehena|Penitent Monastery, Penitent Fortress]] ¦ [[struct_gehena|Mosteiro Penitente, Fortaleza Penitente]]
-Rules the Salt of Ashes and the Penitent Dunes. It stands with the Dawn Order (+25) and has no king. ¦ Governa o Sal das cinzas e as Dunas penitentes. Apoia a Ordem da Aurora (+25) e não tem rei.
+K| Places ¦ Lugares | [[struct_dawn|Penitent Monastery]] ¦ [[struct_dawn|Mosteiro Penitente]]
+Keeps its monasteries in the Overworld's dry lands and sends war hosts into Gehena. It stands with the Dawn Order (+25) and has no king. ¦ Governa o Sal das cinzas e as Dunas penitentes. Apoia a Ordem da Aurora (+25) e não tem rei.
 
 @page faction_bjorn | cat=factions | icon=bjorn_blade | see=struct_bjornheim,faction_frostfang
 title: Bjornheim Hold ¦ Forte de Bjornheim

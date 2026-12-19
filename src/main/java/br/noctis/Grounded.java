@@ -53,10 +53,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * </ol>
  *
  * <p>JSON: the jigsaw fields at the top level plus {@code "ground": {layer, max_fill, max_cut, max_wet, pad, depth, quantile, fallback}}.
- * {@code layer} is the template layer that replaces the top block of the ground (the template's G + 1, equal to minus the start height).
+ * {@code dry} (default false) refuses a start whose chunk centre, or any of four points 11 blocks from it, has a liquid column over the ground
+ * (world surface above the ocean floor), so a pack camp, a den or a hold never rises out of a lake or a blood pool; {@code max_wet} bounds the
+ * low-lying share of the rest. {@code layer} is the template layer that replaces the top block of the ground (the template's G + 1, equal to minus the start height).
  */
 final class Grounded extends Structure {
-  record Rules(int layer, int maxFill, int maxCut, int maxWet, int pad, int depth, float quantile, String fallback) {
+  record Rules(int layer, int maxFill, int maxCut, int maxWet, int pad, int depth, float quantile, String fallback, boolean dry) {
     static final Codec<Rules> CODEC =
         RecordCodecBuilder.create(
             i ->
@@ -68,7 +70,8 @@ final class Grounded extends Structure {
                         Codec.INT.optionalFieldOf("pad", 6).forGetter(Rules::pad),
                         Codec.INT.optionalFieldOf("depth", 40).forGetter(Rules::depth),
                         Codec.FLOAT.optionalFieldOf("quantile", 0.5f).forGetter(Rules::quantile),
-                        Codec.STRING.optionalFieldOf("fallback", "minecraft:stone_bricks").forGetter(Rules::fallback))
+                        Codec.STRING.optionalFieldOf("fallback", "minecraft:stone_bricks").forGetter(Rules::fallback),
+                        Codec.BOOL.optionalFieldOf("dry", false).forGetter(Rules::dry))
                     .apply(i, Rules::new));
   }
 
@@ -107,6 +110,10 @@ final class Grounded extends Structure {
 
   @Override
   public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+    if (rules.dry() && floodedAround(context)) {
+      OUTCOME.merge("flooded", 1, Integer::sum);
+      return Optional.empty();
+    }
     var stub = jigsaw.findGenerationPoint(context);
     if (stub.isEmpty()) return stub;
     // Vanilla asks for the biome after findGenerationPoint. Ask first: a site in the wrong biome is dropped anyway, and surveying it would cost
@@ -156,6 +163,18 @@ final class Grounded extends Structure {
     for (StructurePiece p : builder.build().pieces()) out.addPiece(p);
     out.addPiece(new GroundPiece(zone, true, s.floorY(), rules, flat));
     return Optional.of(new GenerationStub(stub.get().position().above(s.shift()), Either.right(out)));
+  }
+
+  /** True when the middle of the chunk or one of four points round it has a liquid column over the ground. */
+  private static boolean floodedAround(GenerationContext c) {
+    int cx = c.chunkPos().getMiddleBlockX(), cz = c.chunkPos().getMiddleBlockZ();
+    int[][] at = {{0, 0}, {11, 0}, {-11, 0}, {0, 11}, {0, -11}};
+    for (int[] d : at) {
+      int top = c.chunkGenerator().getFirstOccupiedHeight(cx + d[0], cz + d[1], Heightmap.Types.WORLD_SURFACE_WG, c.heightAccessor(), c.randomState());
+      int floor = c.chunkGenerator().getFirstOccupiedHeight(cx + d[0], cz + d[1], Heightmap.Types.OCEAN_FLOOR_WG, c.heightAccessor(), c.randomState());
+      if (top > floor) return true;
+    }
+    return false;
   }
 
   interface Ground {

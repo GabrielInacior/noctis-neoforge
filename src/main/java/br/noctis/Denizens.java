@@ -432,6 +432,7 @@ final class Denizens {
       goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, p -> p instanceof ServerPlayer sp && NpcBrain.inForm(sp) && NpcBrain.formReaction(bloc(), Noctis.get(sp, "path")) > 0,
           10, .6, .8, EntitySelector.NO_CREATIVE_OR_SPECTATOR));
       goalSelector.addGoal(2, new OpenDoorGoal(this, true));
+      goalSelector.addGoal(2, new QuestFamilies.FollowGoal(this));
       goalSelector.addGoal(3, new NpcBrain.GoToSlotGoal(this));
       goalSelector.addGoal(4, new NpcBrain.LingerGoal(this));
       goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));

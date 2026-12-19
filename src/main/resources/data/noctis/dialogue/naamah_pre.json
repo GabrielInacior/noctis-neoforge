@@ -1,0 +1,55 @@
+{
+ "id": "naamah_pre",
+ "nodes": {
+  "form": {
+   "end": true,
+   "line": "noctis.dlg.naamah_pre.form"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.naamah_pre.kept"
+  },
+  "scorn": {
+   "end": true,
+   "line": "noctis.dlg.naamah_pre.scorn"
+  },
+  "start": {
+   "line": "noctis.dlg.naamah_pre.start",
+   "options": [
+    {
+     "go": "form",
+     "text": "noctis.dlg.naamah_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:naamah_parley",
+      "esteem:thorns:+3",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.naamah_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:naamah_scorned",
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "scorn",
+     "text": "noctis.dlg.naamah_pre.start.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "naamah",
+ "tags": [
+  "faction:thorns",
+  "boss:naamah",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

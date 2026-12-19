@@ -5,6 +5,8 @@
   python tools/dialogue_check.py --stats               counts only
   python tools/dialogue_check.py --registry            (re)write docs/DIALOGUE_FLAGS.md from the sources
   python tools/dialogue_check.py --quiet               hide warnings, show errors and the summary
+  python tools/dialogue_check.py --reach               list every scene no code path can open (the whole check also fails on a new one)
+  python tools/dialogue_check.py --write-pending       rewrite tools/dialogue_src/reach_pending.txt with today's unreachable scenes
 
 Errors (exit 1): anything the library rejects; an art, trait, bloodline, item, faction or quest family id that does not
 exist; a ripple or rumour nobody can handle; a flag read that nothing sets (whole check only).
@@ -39,7 +41,7 @@ FAMILIES = ['hunt', 'rivalry', 'succession', 'defence', 'amends', 'bounty', 'sup
 FACTIONS = ['vesper', 'frostfang', 'dawn', 'thorns', 'pale', 'cinder', 'ashen', 'penitent', 'bjorn']
 PACT_TONES = ['house', 'pack', 'order']
 BOSSES = ['gorged_one', 'fenrath', 'kael', 'maren', 'hrodulf', 'aldric', 'bjarnulf', 'lysenne', 'skoll', 'morrow', 'vharn', 'nyx',
-          'ilyra', 'vael', 'sareth', 'seraph']
+          'ilyra', 'vael', 'sareth', 'seraph', 'rada', 'naamah', 'steinar']
 BASE_SPEAKERS = {'giver', 'npc', 'nemesis', 'narrator', 'player'}
 # Ripples the engine handles by name; set_<flag> and clear_<flag> are generic (the engine sets or clears the named flag).
 KNOWN_RIPPLES = {'nemesis_returns', 'succession_resolves', 'witness_talks', 'young_remember'}
@@ -51,7 +53,7 @@ MINECRAFT = {
     'amethyst_shard', 'lapis_lazuli', 'snowball', 'moss_block', 'copper_ingot', 'ink_sac', 'wither_rose', 'golden_apple', 'torch',
     'lantern', 'arrow', 'redstone', 'glowstone_dust', 'netherite_scrap', 'ender_eye', 'experience_bottle', 'sweet_berries',
     'apple', 'cooked_porkchop', 'cooked_mutton', 'milk_bucket', 'water_bucket', 'bucket', 'iron_sword', 'shield', 'name_tag',
-    'lead', 'clock', 'compass', 'spyglass', 'echo_shard', 'blaze_rod', 'ghast_tear', 'nether_star', 'totem_of_undying', 'potion'}
+    'lead', 'clock', 'compass', 'spyglass', 'echo_shard', 'blaze_rod', 'ghast_tear', 'nether_star', 'totem_of_undying', 'potion', 'saddle'}
 # Slots each quest family can fill (docs/DIALOGUE_FLAGS.md section "Quest slots"). {player} and {fact} are always available.
 FAMILY_SLOTS = {
     'hunt': 'nemesis rank place faction npc reward days', 'rivalry': 'nemesis rank place faction npc reward days',
@@ -289,7 +291,7 @@ def _eff_ids(where, e, flags, rumours):
 
 
 def check_flags(flags, scene_ids, documented, whole):
-    engine = re.compile(r'^(boss_(%s)_slain)$' % '|'.join(BOSSES))
+    engine = re.compile(r'^(boss_(%s)_slain|compact_[a-z]+_bond[1-3])$' % '|'.join(BOSSES))
     seen = re.compile(r'^seen_([a-z0-9_]+)$')
     for f, where in sorted(flags['read'].items()):
         m = seen.match(f)
@@ -481,6 +483,56 @@ DEFAULT_RIPPLE = {
 
 
 # ----------------------------------------------------------------------------------------------------------- main
+# ----------------------------------------------------------------------------------------------------------- reach
+PENDING = SRC / 'reach_pending.txt'
+
+
+def residents():
+    """Characters a resident of a faction can become (Dialogue.RESIDENTS): the only people the game lets you talk story to."""
+    src = (JAVA / 'Dialogue.java').read_text(encoding='utf8')
+    block = src[src.index('RESIDENTS = Map.of('):src.index('NAMES = new HashMap')]
+    out = set()
+    for m in re.finditer(r'new String\[\] \{([^}]*)\}', block):
+        out |= {x.strip('" ') for x in m.group(1).split(',')} - {''}
+    return out
+
+
+def unreachable(scripts):
+    """Scene ids that no code path opens, mirroring the four openers: Dialogue.nextScene and the teacher button (residents),
+    Elders.open (oath_*), NemesisTalk (nem_*), and any scene a Java opener has claimed with a wired:<opener> tag."""
+    people = residents()
+    out = []
+    for s in scripts:
+        tags = s['tags']
+        tag = lambda p: next((t[len(p):] for t in tags if t.startswith(p)), '')
+        kind, trigger, char = tag('kind:'), tag('trigger:'), tag('char:')
+        if s['id'].startswith(('oath_', 'nem_')) or any(t.startswith('wired:') for t in tags):
+            continue
+        if kind == 'teacher':
+            ok = char in people
+        elif kind in ('boss', 'nemesis'):
+            ok = False
+        elif trigger and trigger != 'talk':
+            ok = False
+        else:
+            ok = char in people
+        if not ok:
+            out.append(s['id'])
+    return sorted(out)
+
+
+def check_reach(scripts, whole):
+    dead = unreachable(scripts)
+    pending = {l.strip() for l in PENDING.read_text(encoding='utf8').splitlines() if l.strip() and not l.startswith('#')} if PENDING.exists() else set()
+    for sid in dead:
+        if sid not in pending:
+            err(f'scene {sid!r} cannot be opened by any code path (give it a resident character, claim it with a wired:<opener> tag, or open it from Java)')
+    if whole:
+        for sid in sorted(pending - set(dead)):
+            warn(f'scene {sid!r} is listed in reach_pending.txt but is reachable now: remove it from the list')
+    return dead
+
+
 def main():
     args = sys.argv[1:]
     quiet = '--quiet' in args
@@ -503,6 +555,13 @@ def main():
         speakers |= set(re.findall(r"'([a-z_]+)'", ' '.join(sorted(p.stem for p in SRC.glob('scenes_*.py')))))
         speakers |= {s['speaker'] for s in scripts}
     defining = check_scripts(scripts, speakers, rumours, flags)
+    dead = check_reach(scripts, not one)
+    if '--write-pending' in args:
+        PENDING.write_text('# Scenes no code path opens yet (tools/dialogue_check.py --reach). Shrink this list as each is wired; never grow it.\n' + '\n'.join(dead) + '\n', encoding='utf8')
+    if '--reach' in args:
+        print(f'{len(dead)} of {len(scripts)} scenes are unreachable:')
+        for sid in dead:
+            print('  ', sid)
     check_tone_texts(tones, set(tones.get('rumour', {})))
     check_quest_texts(quests)
     documented = set()

@@ -1,0 +1,55 @@
+{
+ "id": "rada_pre",
+ "nodes": {
+  "form": {
+   "end": true,
+   "line": "noctis.dlg.rada_pre.form"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.rada_pre.kept"
+  },
+  "scorn": {
+   "end": true,
+   "line": "noctis.dlg.rada_pre.scorn"
+  },
+  "start": {
+   "line": "noctis.dlg.rada_pre.start",
+   "options": [
+    {
+     "go": "form",
+     "text": "noctis.dlg.rada_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:rada_parley",
+      "esteem:pale:+3",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.rada_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:rada_scorned",
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "scorn",
+     "text": "noctis.dlg.rada_pre.start.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "rada",
+ "tags": [
+  "faction:pale",
+  "boss:rada",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

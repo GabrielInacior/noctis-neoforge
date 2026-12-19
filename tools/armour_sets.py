@@ -456,20 +456,44 @@ SETS['nightblade'] = dict(
 # tools/gear_tiers.py, shape_legs and shape_boots), and the hand maps above only carry the letters.
 # Leggings, one token per row (rows 0 to 9): F both columns of the leg, L inner column only, R outer column only (W and S exist in
 # gear_tiers.LEG_TOKEN but a third column would close the gap). The waistband (FAULD) and the tabard strip (TAB) grow with the tier.
-LEG_PROFILE = {
-    'vesper':     'FFFFFFF' + 'FFL',
-    'strigoi':    'FFFFFFF' + 'RFR',
-    'lilin':      'FFFFFFF' + 'FLL',
-    'draugr':     'FFFFFFF' + 'LFF',
-    'frost':      'FFFFFFF' + 'FFR',
-    'moonhowl':   'FFFFFFF' + 'FRF',
-    'bloodmaw':   'FFFFFFF' + 'RRF',
-    'thornhide':  'FFFFFFF' + 'FLF',
-    'dawn':       'FFFFFFF' + 'FFF',
-    'gunwarden':  'FFFFFFF' + 'LFL',
-    'arcanum':    'FFFFFFF' + 'LLF',
-    'nightblade': 'FFFFFFF' + 'FLR',
-    'bjorn':      'FFFFFFF' + 'LRL',
+LEG_PROFILE = {   # round ten: ten rows, each one of F (two cells), W (three), S (inner two), L (one), R (outer one): the silhouette of the legs from belt to cuff
+    'vesper':     'WWFFFFFFLL',    # tailcoat trousers tapering to narrow cuffs
+    'strigoi':    'WFFRRFFSSR',    # ragged and gaunt, the hems torn
+    'lilin':      'WWWWWWWWFF',    # a gown: a wide skirt narrowing to the slippers
+    'draugr':     'WWWFWWFFWW',    # plate: knee couters and heavy greaves
+    'frost':      'WWFFFFRFRL',    # straight tassets, icicle hems
+    'moonhowl':   'WWFFFWWWFF',    # fur thigh wraps, fur cuffs
+    'bloodmaw':   'WFFFFSSSSS',    # bare thick legs under a loincloth
+    'thornhide':  'WFFSSFFSSF',    # bark bands, a zigzag
+    'dawn':       'WWWWFFFWWF',    # flared tassets, straight greaves
+    'gunwarden':  'WFFFFFFFFF',    # plain straight trousers, a holster belt
+    'arcanum':    'WWSSSSSSLL',    # a slit robe narrowing to the ankle
+    'nightblade': 'WFLLLLLLFF',    # wrapped bindings, thin where they cross
+    'bjorn':      'WWWWWFFFFF',    # a fur kilt, heavy boots
+}
+# a tabard or kilt hangs between the legs down to this row at tiers 2, 3 and 4 (None: the legs stay open)
+TAB_LINE = {
+    'vesper': [None, None, None, 6, 8], 'strigoi': [None] * 5, 'lilin': [None, None, 6, 7, 8], 'draugr': [None] * 5,
+    'frost': [None, None, 4, 5, 5], 'moonhowl': [None, None, 5, 6, 6], 'bloodmaw': [None] * 5, 'thornhide': [None, None, 3, 4, 6],
+    'dawn': [None, None, 4, 5, 7], 'gunwarden': [None] * 5, 'arcanum': [None, None, 5, 7, 8], 'nightblade': [None, None, None, None, 5],
+    'bjorn': [None, None, 3, 3, 3],
+}
+# the shaft of the boots, rows 0 to 4 of the half map, x is filled (outer cell first)
+BOOT_SHAFT = {
+    'vesper': ['.xxx', '..xx', '..xx', '..xx', '..xx'], 'strigoi': ['..x.', '..xx', '..x.', '..xx', '..xx'],
+    'lilin': ['..xx', '..xx', '..xx', '..xx', '..xx'], 'draugr': ['xxxx', '.xxx', '.xxx', '..xx', '.xxx'],
+    'frost': ['.xxx', '..xx', '.xxx', '..xx', '.xxx'], 'moonhowl': ['xxxx', '.xxx', '..xx', '..xx', '.xxx'],
+    'bloodmaw': ['.xxx', '.xxx', '.xxx', '.xxx', '.xxx'], 'thornhide': ['..xx', '.xxx', '..xx', '.xxx', '..xx'],
+    'dawn': ['.xxx', '.xxx', '..xx', '..xx', '..xx'], 'gunwarden': ['xxxx', '..xx', '..xx', '..xx', '..xx'],
+    'arcanum': ['..x.', '..xx', '..xx', '.xxx', '..xx'], 'nightblade': ['...x', '..xx', '..xx', '..xx', '..xx'],
+}
+# the cheek guards and chin of the helmet, one row per tier (row 7 of the half map)
+CHIN_STYLE = {
+    'vesper': ['....', '.b..', '.bb.', '.bbb', '.bbb'], 'strigoi': ['a...', 'ab..', 'abb.', 'abbb', 'abbb'],
+    'lilin': ['....', '....', 'a...', 'ab..', 'abb.'], 'frost': ['ab..', 'abb.', 'abbb', 'abbb', 'abbb'],
+    'moonhowl': ['a...', 'ab..', 'abb.', '.bbb', 'abbb'], 'bloodmaw': ['ab..', 'abb.', 'abbb', 'abbb', 'abbb'],
+    'thornhide': ['....', 'a...', '.b..', '.bb.', 'abb.'], 'dawn': ['....', '.b..', 'ab..', 'abb.', 'abbb'],
+    'gunwarden': ['a...', 'ab..', 'abb.', 'abb.', 'abbb'], 'arcanum': ['....', '....', '.b..', '.bb.', '.bbb'],
 }
 # Boots, the foot of the half map (rows 5, 6 and 7 of the 8): A '.xxx', B 'xxxx', C '..xx' / A 'xxxx', B '.xxx' /
 # A 'xxx.', B 'xx..', C 'xxxx', D '.xx.'

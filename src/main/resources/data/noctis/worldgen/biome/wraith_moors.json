@@ -3,13 +3,13 @@
     "minecraft:audio/ambient_sounds": {
       "additions": {
         "sound": "minecraft:ambient.soul_sand_valley.additions",
-        "tick_chance": 0.0111
+        "tick_chance": 0.004
       },
-      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "loop": "noctis:ambient.frost",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
-        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "sound": "minecraft:ambient.cave",
         "tick_delay": 6000
       }
     },
@@ -25,7 +25,7 @@
         "particle": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.014
+        "probability": 0.022
       },
       {
         "particle": {
@@ -34,11 +34,11 @@
         "probability": 0.0008
       }
     ],
-    "minecraft:visual/fog_color": "#7a6c9c",
-    "minecraft:visual/fog_end_distance": 210.0,
-    "minecraft:visual/fog_start_distance": 44.0,
-    "minecraft:visual/sky_color": "#2d2f58",
-    "minecraft:visual/water_fog_color": "#252058"
+    "minecraft:visual/fog_color": "#4b4a7c",
+    "minecraft:visual/fog_end_distance": 160.0,
+    "minecraft:visual/fog_start_distance": 26.0,
+    "minecraft:visual/sky_color": "#1b1f52",
+    "minecraft:visual/water_fog_color": "#1e1c54"
   },
   "carvers": [
     "noctis:limiar/cave",
@@ -46,9 +46,9 @@
   ],
   "downfall": 0.5,
   "effects": {
-    "foliage_color": "#8aa8a8",
-    "grass_color": "#7f9a9e",
-    "water_color": "#6a6aa0"
+    "foliage_color": "#8aa2a8",
+    "grass_color": "#7a8fa0",
+    "water_color": "#4c5a9c"
   },
   "features": [
     [],
@@ -61,7 +61,13 @@
     ],
     [],
     [
-      "noctis:limiar/moor_cairns"
+      "noctis:limiar/moor_cairns",
+      "noctis:limiar/wolf_totems",
+      "noctis:limiar/wolf_statues",
+      "noctis:limiar/rune_stones",
+      "noctis:limiar/kill_cairns",
+      "noctis:limiar/bone_litter",
+      "noctis:limiar/wild_hearths"
     ],
     [],
     [
@@ -86,6 +92,7 @@
     [],
     [
       "noctis:limiar/moor_snags",
+      "noctis:limiar/moor_pines",
       "noctis:limiar/moor_flora"
     ],
     []

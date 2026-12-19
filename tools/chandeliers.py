@@ -279,7 +279,8 @@ def main():
     for line in LINES:
         bid = f'{line}_grand_chandelier'
         texture(line).save(A / f'textures/block/{bid}.png')
-        icon(line).save(A / f'textures/item/{bid}.png')
+        if not (Path(__file__).with_name('tex11_lights.py')).exists():  # round eleven draws the item icon by hand (tools/tex11_lights.py)
+            icon(line).save(A / f'textures/item/{bid}.png')
         put(A / f'models/block/{bid}.json', {'textures': {'all': f'noctis:block/{bid}', 'particle': f'noctis:block/{bid}'}, 'elements': models.get(line, model).elements})
         put(A / f'blockstates/{bid}.json', {'variants': {'': {'model': f'noctis:block/{bid}'}}})
         put(A / f'models/item/{bid}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'noctis:item/{bid}'}})

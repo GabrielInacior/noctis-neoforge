@@ -77,12 +77,12 @@ if not V.z:
 #  * jaggedness x0.3: no needle peaks; factor x1.3: the 3D noise has less say, so no overhangs and floating rock
 OW = re.compile(r'minecraft:overworld/(?!caves/)')
 CONTINENT_SHIFT = 0.2
-OFFSET_K = 0.55
+OFFSET_K = 0.82   # was 0.55 (round 1): the ranges and tors of a wolf country need real height
 TEMPERATURE_SCALE = 0.8
 LAKE_FLOOR = -0.5 - 0.07
 ISLAND_HEIGHT = 0.125
 ISLAND_SEED = 0.3
-RANGE_BOOST = 0.8
+RANGE_BOOST = 1.5   # was 0.8: ridges and cliffs stand tall over the moor
 for name in ['continents', 'erosion', 'ridges', 'ridges_folded', 'offset', 'factor', 'jaggedness', 'depth', 'sloped_cheese', 'base_3d_noise']:
     v = json.loads(OW.sub(L, json.dumps(V.json(f'worldgen/density_function/overworld/{name}.json'))))
     if name == 'continents':
@@ -103,9 +103,9 @@ for name in ['continents', 'erosion', 'ridges', 'ridges_folded', 'offset', 'fact
         v = {'type': 'minecraft:add', 'argument1': v, 'argument2': {'type': 'minecraft:mul', 'argument1': RANGE_BOOST, 'argument2': {
             'type': 'minecraft:max', 'argument1': {'type': 'minecraft:add', 'argument1': v, 'argument2': 0.38}, 'argument2': 0.0}}}
     if name == 'jaggedness':
-        v = {'type': 'minecraft:mul', 'argument1': 0.3, 'argument2': v}
+        v = {'type': 'minecraft:mul', 'argument1': 0.6, 'argument2': v}   # was 0.3: crags, not terraces
     if name == 'factor':
-        v = {'type': 'minecraft:mul', 'argument1': 1.3, 'argument2': v}
+        v = {'type': 'minecraft:mul', 'argument1': 1.2, 'argument2': v}
     put(W / 'density_function/limiar' / (name + '.json'), v)
 
 # ---------------------------------------------------------------- surface rules
@@ -180,7 +180,9 @@ surface = [
             cond(STEEP, B('gloamstone')),
             cond(DRY, seq(
                 cond(noise('surface', 0.6), B('pale_gravel')),
-                B('silver_turf'))),
+                cond(noise('surface_secondary', 0.45), B('twilight_sod')),   # green dells
+                cond(noise('surface_secondary', -1.0, -0.55), B('heather_turf')),   # a few patches of bloom
+                B('silverwood_duff'))),
             cond(noise('surface', 0.4), B('pale_gravel')),
             B('mirror_sand'))),
         cond(UNDER, B('gloam_loam')))),
@@ -190,6 +192,7 @@ surface = [
             cond(DRY, seq(
                 cond(noise('surface', -1.0, -0.8), B('pale_gravel')),   # worn paths of gravel between the shrines
                 cond(noise('surface_secondary', 0.62), B('polished_gloamstone')),   # old paving
+                cond(noise('surface', 0.3, 0.55), B('silverwood_duff')),
                 B('twilight_sod'))),
             B('mirror_sand'))),
         cond(UNDER, B('gloam_loam')))),
@@ -215,7 +218,8 @@ surface = [
             cond(DRY, seq(
                 cond(noise('surface', 0.72), B('gloamstone')),
                 cond(noise('surface', -1.0, -0.6), B('pale_gravel')),
-                B('heather_turf'))),
+                cond(noise('surface_secondary', 0.25), B('heather_turf')),
+                B('silverwood_duff'))),
             B('pale_gravel'))),
         cond(UNDER, seq(cond(noise('surface', 0.5), B('gloamstone')), B('gloam_loam'))))),
     cond(biome('glass_cliffs'), seq(
@@ -224,7 +228,8 @@ surface = [
             cond(DRY, seq(
                 cond(noise('surface', 0.45), B('mirror_sand')),
                 cond(noise('surface', -0.2, 0.3), B('pale_gravel')),
-                cond(noise('surface_secondary', 0.1), B('silver_turf')),
+                AND(yabove(104), noise('surface_secondary', -0.2), B('silver_turf')),   # the snow of the high crags
+                cond(noise('surface_secondary', 0.1), B('heather_turf')),
                 B('polished_gloamstone'))),
             B('mirror_sand'))),
         cond(UNDER, B('polished_gloamstone')))),
@@ -497,7 +502,13 @@ CF['ghostwood_willow'] = tree(trunk('cherry_trunk_placer', 6, 1, 0, branch_count
 # the moors: a leaning bare snag with three tufts of leaves
 CF['ghostwood_snag'] = tree(trunk('bending_trunk_placer', 4, 2, 0, bend_length={'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 3}, min_height_for_leaves=3),
                             {'type': 'minecraft:random_spread_foliage_placer', 'foliage_height': 2, 'leaf_placement_attempts': 5, 'offset': 0, 'radius': 2})
+# the Elder Wood: giants with a four-block trunk and a broad pine crown, older than the packs that hunt under them
+CF['ghostwood_elder'] = tree(trunk('giant_trunk_placer', 16, 4, 8), {'type': 'minecraft:mega_pine_foliage_placer', 'crown_height': UI(7, 11), 'offset': 0, 'radius': UI(3, 4)},
+                             size={'type': 'minecraft:two_layers_feature_size', 'limit': 1, 'lower_size': 1, 'upper_size': 2})
 use('heath_trees', L + 'ghostwood_tree', trees_at(1, 5))
+use('elder_giants', L + 'ghostwood_elder', trees_at(UI(1, 2), None, SOFT))
+use('elder_trees', L + 'ghostwood_tall', trees_at(UI(9, 14)))
+use('moor_pines', L + 'ghostwood_tall', trees_at(1, 3, (*SOFT, 'pale_gravel')))
 use('silverwood_trees', L + 'ghostwood_tall', trees_at(UI(5, 8)))
 use('silverwood_young', L + 'ghostwood_tree', trees_at(UI(1, 3)))
 use('marsh_willows', L + 'ghostwood_willow', trees_at(UI(1, 2), None, SOFT))
@@ -572,6 +583,33 @@ feature('shallows_glass', column([(UI(1, 3), SP('mirror_glass'))]),
 feature('shallows_stones', column([(UI(1, 2), SP('cobbled_gloamstone')), (1, SP('polished_gloamstone_slab'))]),
         [rarity(6), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, filt(all_of(AIR, blocks('mirror_sand', 'pale_gravel', offset=[0, -1, 0])))])
 
+# --- The wolf country: the marks the packs leave (totems, moon runes, kill cairns, bone litter). Blocks of the Frostfang and Bjornheim families.
+def facings(make):
+    """A random_selector over the four facings of a decor block; make(facing) is the configured feature."""
+    fs = ('north', 'east', 'south', 'west')
+    return {'type': 'minecraft:random_selector', 'config': {
+        'features': [{'chance': c, 'feature': {'feature': make(f), 'placement': []}} for f, c in zip(fs[:3], (0.25, 1 / 3, 0.5))],
+        'default': {'feature': make(fs[3]), 'placement': []}}}
+
+
+def ground_at(rar, *ground, extra=()):
+    return [rarity(rar), SQUARE, hmap('WORLD_SURFACE_WG'), BIOME, *extra, filt(all_of(AIR, blocks(*ground, offset=[0, -1, 0])))]
+
+
+PACK_GROUND = (*SOFT, 'pale_gravel', 'gloamstone')
+feature('wolf_totems', facings(lambda f: column([(1, SP('frost_totem_pole', facing=f, half='lower')), (1, SP('frost_totem_pole', facing=f, half='upper'))])),
+        ground_at(16, *PACK_GROUND))
+feature('wolf_statues', facings(lambda f: column([(1, SP('frost_wolf_statue', facing=f, half='lower')), (1, SP('frost_wolf_statue', facing=f, half='upper'))])),
+        ground_at(26, *PACK_GROUND))
+feature('rune_stones', facings(lambda f: simple(SP('frost_rune_stone', facing=f, lit=True))),
+        ground_at(5, *PACK_GROUND, extra=(count(UI(1, 2)), offset(6), hmap('WORLD_SURFACE_WG'))))
+feature('kill_cairns', column([(UI(1, 2), SP('cobbled_gloamstone')), (1, SP('bone_pile', facing='north'))]),
+        ground_at(7, *PACK_GROUND, extra=(count(UI(1, 2)), offset(6), hmap('WORLD_SURFACE_WG'))))
+feature('bone_litter', facings(lambda f: simple(SP('bone_pile', facing=f))), ground_at(2, *PACK_GROUND, extra=(count(UI(1, 3)), offset(7), hmap('WORLD_SURFACE_WG'))))
+feature('wild_hearths', facings(lambda f: simple(SP('bone_campfire', facing=f, lit=True))), ground_at(34, *SOFT))
+feature('fallen_elders', simple(WP((state('ghostwood_log', axis='x'), 1), (state('ghostwood_log', axis='z'), 1), (state('stripped_ghostwood_log', axis='x'), 1))),
+        ground_cluster('glow_caps', 4, 5, 2, *SOFT))
+
 # --- Caves: glow caps and lanterns on the floor, moss in drifts, a few pearls of quartz in the ceiling
 feature('cave_caps', flora(('glow_caps', 1),), [count(14)] + ON_FLOOR + [filt(probe('glow_caps'))])
 feature('cave_lanterns', flora(('spirit_lantern', 1),), [count(8)] + ON_FLOOR + [filt(probe('spirit_lantern'))])
@@ -619,14 +657,15 @@ STEPS = [
     g('mirror_pools', 'marsh_pools', 'deep_pools'),
     g('gloam_boulders', 'cliff_boulders', 'shore_gravel', 'shore_loam', 'shrine_plinths', 'heath_pools'),
     [],  # 3 underground structures
-    g('standing_stones', 'lamp_posts', 'mirror_monoliths', 'glass_shards', 'heath_stones', 'shrine_arches', 'shrine_lamps', 'moor_cairns', 'fen_stalks', 'shallows_glass', 'shallows_stones'),
+    g('standing_stones', 'lamp_posts', 'mirror_monoliths', 'glass_shards', 'heath_stones', 'shrine_arches', 'shrine_lamps', 'moor_cairns', 'fen_stalks', 'shallows_glass', 'shallows_stones',
+      'wolf_totems', 'wolf_statues', 'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths'),
     [],  # 5 strongholds
     g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
       'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', 'glass_veins'),
     g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps'),
     [],  # 8 fluid springs
     g('heath_trees', 'silverwood_trees', 'silverwood_young', 'marsh_willows', 'fen_willows', 'moor_snags', 'downs_trees', 'saplings',
-      'heath_flora', 'downs_flora', 'wood_flora', 'marsh_flora', 'moor_flora', 'fen_flora', 'shore_reeds', 'cliff_flora', 'lantern_flowers', 'glow_cap_rings', 'marsh_logs'),
+      'elder_giants', 'elder_trees', 'moor_pines', 'fallen_elders', 'heath_flora', 'downs_flora', 'wood_flora', 'marsh_flora', 'moor_flora', 'fen_flora', 'shore_reeds', 'cliff_flora', 'lantern_flowers', 'glow_cap_rings', 'marsh_logs'),
     [],  # 10 top layer
 ]
 ALL_FEATURES = [f for s in STEPS for f in s]
@@ -681,31 +720,38 @@ def biome_def(id, *, temp, downfall, precip, sky, fog, water, water_fog, grass, 
     }
 
 
-# Silver-blue haze over the heath and the downs, green-grey fog in the marsh, teal in the fen, close pale mist on the moors.
-biome_def('pale_heath', temp=0.5, downfall=0.4, precip=False, sky='#2b3070', fog='#8196c4', water='#5a82c8', water_fog='#1c2d66', grass='#74a2a4', foliage='#86b6b0',
-          feats=g('heath_pools', 'gloam_boulders', 'heath_trees', 'heath_flora', 'lantern_flowers', 'saplings', 'mirror_monoliths', 'heath_stones'),
-          parts=(('white_ash', 0.01), ('firefly', 0.002)), fog_start=48, fog_end=240, sound=QUIET)
-biome_def('shrine_downs', temp=0.45, downfall=0.35, precip=False, sky='#362f7c', fog='#8a84c6', water='#5a76c8', water_fog='#222e72', grass='#7aa6b4', foliage='#8fb4c0',
-          feats=g('gloam_boulders', 'shrine_plinths', 'standing_stones', 'shrine_lamps', 'shrine_arches', 'mirror_monoliths', 'downs_trees', 'downs_flora', 'lantern_flowers', 'shore_gravel'),
-          parts=(('white_ash', 0.006), ('end_rod', 0.0008)), fog_start=44, fog_end=230, sound=QUIET)
-biome_def('silverwood', temp=0.5, downfall=0.7, precip=True, sky='#243a68', fog='#436e80', water='#3a7896', water_fog='#12384a', grass='#68a090', foliage='#78b2a6',
-          feats=g('silverwood_trees', 'silverwood_young', 'wood_flora', 'glow_cap_rings', 'saplings', 'gloam_boulders'),
-          parts=(('firefly', 0.006), ('white_ash', 0.006)), fog_start=22, fog_end=140, sound=SOUL_MOOD)
-biome_def('gloam_marsh', temp=0.6, downfall=0.9, precip=True, sky='#272d5e', fog='#4c6676', water='#2f5a64', water_fog='#10282f', grass='#5d8a8a', foliage='#6aa09a',
-          feats=g('marsh_pools', 'shore_loam', 'marsh_willows', 'marsh_flora', 'marsh_logs', 'glow_cap_rings', 'standing_stones'),
-          parts=(('firefly', 0.008), ('white_ash', 0.008)), fog_start=12, fog_end=104, water_fog_end=26, sound=SOUL_MOOD)
-biome_def('wraith_moors', temp=0.3, downfall=0.5, precip=True, sky='#2d2f58', fog='#7a6c9c', water='#6a6aa0', water_fog='#252058', grass='#7f9a9e', foliage='#8aa8a8',
-          feats=g('gloam_boulders', 'moor_snags', 'moor_flora', 'moor_cairns', 'shore_gravel'),
-          parts=(('white_ash', 0.014), ('soul', 0.0008)), fog_start=44, fog_end=210, sound=SOUL_MOOD)
-biome_def('glass_cliffs', temp=0.4, downfall=0.3, precip=False, sky='#2e3c7c', fog='#8fb2e2', water='#4f80d2', water_fog='#1f3a82', grass='#80a8b0', foliage='#90b6b8',
-          feats=g('cliff_boulders', 'glass_shards', 'glass_veins', 'cliff_flora', 'mirror_monoliths', 'shore_gravel'),
-          parts=(('white_ash', 0.008), ('end_rod', 0.001)), fog_start=64, fog_end=280, sound=QUIET)
-biome_def('spirit_fen', temp=0.65, downfall=0.95, precip=True, sky='#203b5e', fog='#3a747e', water='#2f8c8e', water_fog='#0d3b41', grass='#4f9a90', foliage='#5eb0a2',
+# A moonlit wolf country (docs/REALMS.md): deep night-blue air, cold steel fog that thickens in the forest and the fen, wind in every open biome.
+WIND = {'additions': {'sound': 'minecraft:ambient.soul_sand_valley.additions', 'tick_chance': 0.004}, 'loop': 'noctis:ambient.frost',
+        'mood': {'block_search_extent': 8, 'offset': 2.0, 'sound': 'minecraft:ambient.cave', 'tick_delay': 6000}}
+WOODS = dict(SOUL_MOOD, loop='noctis:ambient.frost')
+biome_def('pale_heath', temp=0.5, downfall=0.4, precip=False, sky='#161f58', fog='#46598c', water='#3d5ca8', water_fog='#141f58', grass='#6f8f98', foliage='#7fa4a8',
+          feats=g('heath_pools', 'gloam_boulders', 'heath_trees', 'moor_pines', 'heath_flora', 'lantern_flowers', 'saplings', 'mirror_monoliths', 'heath_stones',
+                  'wolf_totems', 'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths'),
+          parts=(('white_ash', 0.014), ('firefly', 0.002)), fog_start=36, fog_end=200, sound=WIND)
+biome_def('shrine_downs', temp=0.45, downfall=0.35, precip=False, sky='#1a2060', fog='#515a92', water='#3f58b0', water_fog='#18246c', grass='#74a0ae', foliage='#86aebb',
+          feats=g('gloam_boulders', 'shrine_plinths', 'standing_stones', 'shrine_lamps', 'shrine_arches', 'mirror_monoliths', 'downs_trees', 'moor_pines', 'downs_flora',
+                  'lantern_flowers', 'shore_gravel', 'wolf_statues', 'rune_stones', 'kill_cairns', 'wild_hearths'),
+          parts=(('white_ash', 0.008), ('end_rod', 0.0008)), fog_start=34, fog_end=190, sound=WIND)
+biome_def('silverwood', temp=0.5, downfall=0.7, precip=True, sky='#12224a', fog='#26485a', water='#2f6c88', water_fog='#0f3040', grass='#5a9488', foliage='#6aa69c',
+          feats=g('elder_giants', 'elder_trees', 'silverwood_young', 'fallen_elders', 'wood_flora', 'glow_cap_rings', 'saplings', 'gloam_boulders', 'rune_stones',
+                  'kill_cairns', 'bone_litter', 'wild_hearths'),
+          parts=(('firefly', 0.009), ('white_ash', 0.006)), fog_start=12, fog_end=104, sound=WOODS)
+biome_def('gloam_marsh', temp=0.6, downfall=0.9, precip=True, sky='#1a2250', fog='#34485c', water='#2a5262', water_fog='#0e2630', grass='#5d8a8a', foliage='#6aa09a',
+          feats=g('marsh_pools', 'shore_loam', 'marsh_willows', 'marsh_flora', 'marsh_logs', 'glow_cap_rings', 'standing_stones', 'bone_litter'),
+          parts=(('firefly', 0.008), ('white_ash', 0.008)), fog_start=10, fog_end=88, water_fog_end=26, sound=SOUL_MOOD)
+biome_def('wraith_moors', temp=0.3, downfall=0.5, precip=True, sky='#1b1f52', fog='#4b4a7c', water='#4c5a9c', water_fog='#1e1c54', grass='#7a8fa0', foliage='#8aa2a8',
+          feats=g('gloam_boulders', 'moor_snags', 'moor_pines', 'moor_flora', 'moor_cairns', 'shore_gravel', 'wolf_totems', 'wolf_statues', 'rune_stones', 'kill_cairns',
+                  'bone_litter', 'wild_hearths'),
+          parts=(('white_ash', 0.022), ('soul', 0.0008)), fog_start=26, fog_end=160, sound=WIND)
+biome_def('glass_cliffs', temp=0.4, downfall=0.3, precip=False, sky='#161f58', fog='#33447e', water='#406ec8', water_fog='#1c3680', grass='#80a8b0', foliage='#90b6b8',
+          feats=g('cliff_boulders', 'glass_shards', 'glass_veins', 'cliff_flora', 'mirror_monoliths', 'shore_gravel', 'wolf_totems', 'rune_stones', 'kill_cairns'),
+          parts=(('white_ash', 0.012), ('end_rod', 0.001)), fog_start=40, fog_end=190, sound=WIND)
+biome_def('spirit_fen', temp=0.65, downfall=0.95, precip=True, sky='#16264a', fog='#2a5862', water='#2b7a80', water_fog='#0c3238', grass='#4f9a90', foliage='#5eb0a2',
           feats=g('marsh_pools', 'shore_loam', 'fen_willows', 'fen_flora', 'fen_stalks', 'lantern_flowers', 'glow_cap_rings'),
-          parts=(('glow', 0.004), ('soul', 0.0015), ('firefly', 0.006)), fog_start=8, fog_end=92, water_fog_end=22, sound=SOUL_MOOD)
-biome_def('mirror_shallows', temp=0.5, downfall=0.5, precip=False, sky='#2d3578', fog='#7a86d6', water='#9aa6f2', water_fog='#4a58b0', grass='#78a0ae', foliage='#88b0b8',
+          parts=(('glow', 0.004), ('soul', 0.0015), ('firefly', 0.006)), fog_start=8, fog_end=86, water_fog_end=22, sound=SOUL_MOOD)
+biome_def('mirror_shallows', temp=0.5, downfall=0.5, precip=False, sky='#1c2668', fog='#5c68b0', water='#8090e6', water_fog='#3a4898', grass='#78a0ae', foliage='#88b0b8',
           feats=g('shore_gravel', 'shore_reeds', 'shallows_glass', 'shallows_stones', 'mirror_monoliths'),
-          parts=(('white_ash', 0.008),), fog_start=56, fog_end=250, water_fog_end=60, sound=QUIET)
+          parts=(('white_ash', 0.008),), fog_start=48, fog_end=230, water_fog_end=60, sound=WIND)
 biome_def('gloam_caverns', temp=0.5, downfall=0.5, precip=False, sky='#2b3070', fog='#3a4078', water='#3d5a9a', water_fog='#14224e', grass='#5e8890', foliage='#6a9a9c',
           feats=g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps', 'deep_pools'), carvers=DEEP_CARVERS, sound=QUIET)
 for k, b in BIOMES.items():
@@ -815,10 +861,10 @@ put(flat, v)
 # sky otherwise; SkyClient draws the pale moon), the sunset wash is faint so that it does not tint every biome the same lavender.
 sky = read(D / 'dimension_type/evershade.json')
 sky['attributes'].update({
-    'minecraft:visual/ambient_light_color': '#2c3360', 'minecraft:visual/cloud_color': '#a07a8ccf', 'minecraft:visual/cloud_height': 171.0,
-    'minecraft:visual/fog_color': '#5762a8', 'minecraft:visual/sky_color': '#232a68', 'minecraft:visual/sun_angle': 160.0,
-    'minecraft:visual/moon_angle': 180.0, 'minecraft:visual/star_angle': 42.0, 'minecraft:visual/star_brightness': 0.9,
-    'minecraft:visual/sunrise_sunset_color': '#2a8a78d0', 'minecraft:visual/sky_light_color': '#a9b8f2', 'minecraft:visual/sky_light_factor': 0.62})
+    'minecraft:visual/ambient_light_color': '#303d70', 'minecraft:visual/cloud_color': '#8a90bccc', 'minecraft:visual/cloud_height': 171.0,
+    'minecraft:visual/fog_color': '#3a4a82', 'minecraft:visual/sky_color': '#161f58', 'minecraft:visual/sun_angle': 160.0,
+    'minecraft:visual/moon_angle': 180.0, 'minecraft:visual/star_angle': 42.0, 'minecraft:visual/star_brightness': 1.0,
+    'minecraft:visual/sunrise_sunset_color': '#2a8a78d0', 'minecraft:visual/sky_light_color': '#a4b8f0', 'minecraft:visual/sky_light_factor': 0.62})
 put(D / 'dimension_type/evershade.json', sky)
 
 # ---------------------------------------------------------------- retire the six biomes the Limiar had before (tools/world2.py rewrites them
@@ -842,8 +888,8 @@ tag = D / 'tags/worldgen/biome/is_limiar.json'
 put(tag, {'replace': False, 'values': ['noctis:' + b for b in BIOMES]})
 
 # ---------------------------------------------------------------- lang (read-modify-write, add or fix these keys only)
-NAMES = {'pale_heath': ('Pale Heath', 'Charneca Pálida'), 'shrine_downs': ('Shrine Downs', 'Colinas dos Santuários'), 'silverwood': ('Silverwood', 'Mata Prateada'),
-         'gloam_marsh': ('Gloam Marsh', 'Pântano Sombrio'), 'wraith_moors': ('Wraith Moors', 'Brejos dos Espectros'), 'glass_cliffs': ('Glass Cliffs', 'Penhascos de Vidro'),
+NAMES = {'pale_heath': ('Moon Heath', 'Charneca da Lua'), 'shrine_downs': ('Standing Downs', 'Colinas dos Menires'), 'silverwood': ('Elder Wood', 'Mata Ancestral'),
+         'gloam_marsh': ('Gloam Marsh', 'Pântano Sombrio'), 'wraith_moors': ('Howling Moors', 'Brejos Uivantes'), 'glass_cliffs': ('Fang Cliffs', 'Penhascos das Presas'),
          'spirit_fen': ('Spirit Fen', 'Charco dos Espíritos'), 'mirror_shallows': ('Mirror Shallows', 'Rasos do Espelho'), 'gloam_caverns': ('Gloam Caverns', 'Cavernas Sombrias')}
 for i, loc in enumerate(['en_us', 'pt_br']):
     p = A / 'lang' / (loc + '.json')

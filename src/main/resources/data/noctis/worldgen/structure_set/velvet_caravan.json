@@ -20,14 +20,6 @@
         "chunk_count": 13
       },
       {
-        "other_set": "noctis:ashen_warren",
-        "chunk_count": 12
-      },
-      {
-        "other_set": "noctis:penitent_monastery",
-        "chunk_count": 12
-      },
-      {
         "other_set": "noctis:seraph_gate",
         "chunk_count": 12
       },
@@ -57,7 +49,7 @@
       },
       {
         "other_set": "noctis:bloodmaw_camp",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:witchfinder_pyre",
@@ -65,11 +57,11 @@
       },
       {
         "other_set": "noctis:gunwarden_watchtower",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:dawn_chapel",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:bjornheim_mead_hall",
@@ -77,43 +69,35 @@
       },
       {
         "other_set": "noctis:vesper_manor",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:lantern_hospice",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:strigoi_crypt",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:frost_longhouse",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:winter_moot",
-        "chunk_count": 4
-      },
-      {
-        "other_set": "noctis:moonhowl_circle",
         "chunk_count": 5
       },
       {
         "other_set": "noctis:nightblade_hideout",
-        "chunk_count": 4
-      },
-      {
-        "other_set": "noctis:thornhide_grove",
         "chunk_count": 5
       },
       {
         "other_set": "noctis:draugr_barrow",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:lilin_spire",
-        "chunk_count": 4
+        "chunk_count": 5
       },
       {
         "other_set": "noctis:arcanum_observatory",
@@ -121,7 +105,7 @@
       },
       {
         "other_set": "noctis:bjorn_longship",
-        "chunk_count": 4
+        "chunk_count": 5
       }
     ]
   }

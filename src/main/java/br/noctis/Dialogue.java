@@ -76,6 +76,8 @@ final class Dialogue {
     /** A conversation with an Elder of the Hall (see Elders): the bloodline, its altar, and the state of the oath. -1 for a resident. */
     int elder = -1, portrait = -1;
     net.minecraft.core.BlockPos altar;
+    /** A conversation with a Seat boss in her own house (see Seat): the boss. The elder field is then her line. */
+    UUID boss;
     String script, node;
     boolean swearing, sworn;
     final java.util.Random rng = new java.util.Random();
@@ -227,6 +229,7 @@ final class Dialogue {
 
   /** An answer from a client. Everything it claims is checked here. */
   static Result choose(ServerPlayer p, int session, int step, int index, boolean confirmed) {
+    if (SceneTalk.owns(session)) return SceneTalk.choose(p, session, step, index, confirmed);
     var s = SESSIONS.get(p.getUUID());
     if (s == null) {
       DialogueNet.send(p, View.close());
@@ -236,6 +239,7 @@ final class Dialogue {
     if (index == Choose.LEAVE) {
       SESSIONS.remove(p.getUUID());
       Elders.ended(p, s);
+      Seat.ended(p, s);
       return Result.LEFT;
     }
     if (s.step != step) return Result.STALE;
@@ -271,11 +275,15 @@ final class Dialogue {
   static void close(ServerPlayer p) {
     var s = SESSIONS.remove(p.getUUID());
     DialogueNet.send(p, View.close());
-    if (s != null) Elders.ended(p, s);
+    if (s != null) {
+      Elders.ended(p, s);
+      Seat.ended(p, s);
+    }
   }
 
   /** Can this conversation still go on: the resident in reach, or for an Elder the player still at the altar. */
   static boolean holds(ServerPlayer p, Session s) {
+    if (s.boss != null) return Seat.holds(p, s);
     return s.elder >= 0 ? Elders.standing(p, s.elder, s.altar) : npc(p, s) != null;
   }
 
@@ -418,11 +426,12 @@ final class Dialogue {
           if (held > 0 || p.isCreative()) acts.add(act(T.tr("I brought what you asked for."), tag, () -> deliver(p, d, s, q)));
           else acts.add(locked(T.tr("I brought what you asked for."), tag, T.tr("You carry no %s. They want %s more.", item, want)));
         }
-        if (o != null && o.kind == Kind.TALK_TO)
+        if (o != null && o.kind == Kind.TALK_TO && !QuestFamilies.owns(q.template))
           acts.add(act(T.tr("I came here to say that I am sorry."), T.tr("Quest"), () -> {
             Quests.talk(p, d.getUUID(), o.key);
             reply(p, d, s, DialogueQuests.text(q, "ready"), DialogueQuests.summary(p, q), DialogueQuests.slots(p, q));
           }));
+        QuestFamilies.acts(p, d, o, q, acts);
         acts.add(act(T.tr("About the work: %s", title), T.tr("Quest"), () -> reply(p, d, s, DialogueQuests.text(q, "progress"), DialogueQuests.summary(p, q), DialogueQuests.slots(p, q))));
       }
     }
@@ -455,6 +464,7 @@ final class Dialogue {
       acts.add(act(T.tr("What is the news?"), null, () -> reply(p, d, s, line(s, tone(d, "gossip"), "{fact}"), Component.empty(), null)));
       acts.add(act(T.tr("Show me what you have."), T.tr("Trade"), () -> trade(p, d)));
     }
+    if (open) SceneTalk.acts(p, d, acts);
     acts.add(act(T.tr("Farewell."), null, () -> close(p)));
     return new Page(null, false, line, note, slots, acts);
   }

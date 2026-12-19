@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "noctis:grounded",
   "biomes": "#noctis:has_structure/ashen_warren",
   "max_distance_from_center": 116,
   "size": 1,
@@ -11,5 +11,15 @@
   "start_height": {
     "absolute": -11
   },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "ground": {
+    "max_fill": 14,
+    "max_cut": 12,
+    "max_wet": 60,
+    "pad": 6,
+    "depth": 40,
+    "quantile": 0.5,
+    "layer": 11,
+    "dry": true
+  }
 }

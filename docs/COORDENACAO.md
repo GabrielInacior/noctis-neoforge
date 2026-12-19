@@ -1,5 +1,54 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 4 (parte 2): o Veredito e a Corona
+
+- **O que**: `Verdict` (Veredito no altar do Ancião jurado: matar, trair com o segredo, dizer o que ele queria), `Elders.open` escolhe a fase `verdict`, `Hall.hurt` pergunta `Verdict.lifted`, `Lessons.refusal` fecha lições a quem foi órfão ou surdo, `Compact.award` chama `Verdict.corona` (finais Tirano, Mão Oculta, Concórdia), cena `verdict`, `VerdictTest`.
+- **Rede**: nenhuma mudança.
+- **Fora desta parte**: Cofre e os três feitos, passiva única e herança do caminho "Dada", Veredito das outras pactos, cena de volta a Gehena.
+- **Reproduzir**: `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=verdict`, `/noctis nemesis compact grant`.
+
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 4 (parte 1): Rada, Naamah, Steinar, herdeiro e Órfãos
+
+- **O que**: `Seat` generalizado por `Spec` (quatro Anciãos), `SeatArena` (salas de bolso na dimensão do Salão abertas por Cellar Key, Verdant Seal e Unpaid Writ, só em Gehena), `SeatKit` (arsenal de cada um), `SeatText`, `Dread` tipos 10 a 12, escolha do herdeiro (`@heir`), coroa na pirâmide de Clãs, Órfãos (trono vazio por 3 dias, Vingador), correção da caçada de Maren (`Seat.ahead`), itens, rigs, sons, ovos, diálogos `scenes_elder_*.py`.
+- **Rede**: registrador 9 para 10 (`NemesisNet.Card.heir`).
+- **Fora desta parte**: o Veredito no Salão (outro commit), portas físicas nas estruturas de Gehena (as estruturas são de outra árvore; hoje as chaves abrem as salas).
+- **Reproduzir**: `/noctis nemesis compact grant how elder`, `seat enter rada`, GameTest `ElderSeatTest`.
+
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 3 (fatia): abdicação, herdeiro e livro-razão
+
+- **O que**: `Seat.succession` (sete dias depois do presente a Anciã abdica; o herdeiro é a maior pretensão entre os capitães de posto 5), `Rec.heir` (+25 em disputas), estado 5 do Ancião, `Nemesis.dailyTick` chama a sucessão, linhas do livro-razão no Diário, `SuccessionTest`.
+- **Rede**: nenhum campo novo (o registrador continua em 9).
+- **Fora desta fatia**: escolha do herdeiro pelo jogador, Órfãos após a morte, missão de favor, tabela de XP de Nemesis, aberturas dos outros Anciãos; ver o plano.
+
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 2: o Infiltrado (Mole)
+
+- **O que**: `Mole` (lealdade, suspeita, patrocínio de +40, abastecer, incriminar, Ordens, descoberta, consequências do roubo), em `Seat` o sono, o alarme de 90 s, `heist`, `hunted` e `hunt` (sete noites), `Raids.Gate.PUPPET`, painel do Infiltrado e linha do Ancião na tela de Clãs, aba Compact no Diário, cena `maren_heist`, comando `/noctis nemesis turn`.
+- **Contrato de rede**: registrador 8 para 9. `NemesisNet.Card` ganhou `MoleFile`, `Pages` ganhou `elder`, `Ask` ganhou as ações 4 a 7, `DialogueNet.Journal` ganhou `compact` (lista de `Chapter`). Produtores e consumidores atualizados juntos.
+- **Reproduzir**: `python tools/dialogue_build.py`, `python tools/i18n.py`, `python tools/i18n_check.py`, `./gradlew.bat runGameTestServer`; capturas com `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=mole`.
+- **Fronteiras**: arquivos compartilhados tocados com poucas linhas: `Nemesis` (`claim`, `exile`, `playerWon`), `NemesisVerbs` (`resolve`, `daily`), `Raids` (um portão), `Dread` (`mobInteract`, `hunt`), `Ledger` (registrador), `RaidTest` (a tabela tem 14 portões).
+- **Pendências**: ver `docs/PLAN_NEMESIS_CORE.md` (seção da Fase 2: o que ficou de fora e o que é fraco). `docs/TESTING.md` diz o que foi visto no cliente.
+
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 1: a Tessera de Vesper de ponta a ponta
+
+- **O que**: `Compact` (registro por jogador: como cada Tessera foi ganha e os laços, em `noctis.tess` e `noctis.bonds`), `Seat` (Maren como Assento: recebe ou cerca; a Corte de até três Nemeses da cadeia de Vesper; escudo de 0,5 enquanto a Corte vive; consequências na cadeia: `NemesisData.elder`, crônica, bounty do Príncipe, memórias, estima), o item Tessera de Vesper, o salão mostrando o encaixe em partículas (sem payload novo: o registrar continua 8), `/noctis compact` e `/noctis seat summon`, os scripts `maren_audience` e `maren_pre` agora alcançáveis (efeitos novos `bond:`, `tessera:`, `fight`), tradução nos oito idiomas, `SeatTest`.
+- **Reproduzir**: `python tools/compact_items.py`, `python tools/dialogue_build.py`, `python tools/dialogue_check.py`, `python tools/i18n_check.py`, `./gradlew.bat runGameTestServer`; capturas com `./gradlew.bat runClient -PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=compact` (mundo normal; o mundo plano esconde a mansão abaixo do piso).
+- **Fronteiras**: arquivos compartilhados tocados com poucas linhas: `Dread` (`lair`, `hurtServer`, `mobInteract`, `customServerAiStep`, `die`), `Dialogue` (campo `boss`, `holds`, `ended`), `Hall` (uma chamada), `Foundry` (um item e `stacksTo(1)`), `NemesisData` e `Nemesis` (campo `elder`, duas crônicas no fim), `NemesisCommand`. Não mexi em `Noctis.java`.
+- **Pendências**: tudo o que a Fase 1 do plano listava e não entrou está em `docs/PLAN_NEMESIS_CORE.md` (Concord, rumor no NpcBrain, `avenger` e atraso do sucessor, `maren_post`, renderizador do salão no cliente). Ver `docs/TESTING.md` para o que foi visto no cliente.
+
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 0: cinco verdades corrigidas
+
+- **O que**: `Web.Sync.points` usa `Web.earned` (a tela mostrava 0 pontos a um personagem novo); matar um Ancião num altar não paga mais +60 de reputação (custa 25), quem jurou a um Ancião não pode chamá-lo no altar e o Ancião não caça o próprio herdeiro (`Dread`, `Rites`, `Elders.lineOfKind`); só o elmo de um conjunto vampiro (qualquer nível) protege do sol, qualquer outro elmo só reduz o dano à metade (`Foundry.vampireHelm`, `Noctis`); item novo `trial_writ` (Escrito da Prova) dado no juramento por um efeito `give:` (`Elders.give`, `oath_lib.py`) e o rito `trial_writ`; `tools/dialogue_check.py` ganhou o lint de alcance (`--reach`, `--write-pending`, `tools/dialogue_src/reach_pending.txt`); texto do Aldric unificado (439 sentenças, Alys Marrable). Novos `tools/compact_items.py` e `CompactTest` (chamado do `PactTest`). Chaves de idioma nos oito arquivos.
+- **Reproduzir**: `python tools/compact_items.py`, `python tools/dialogue_build.py`, `python tools/dialogue_check.py`, `python tools/i18n_check.py`, `./gradlew.bat runGameTestServer` (CompactTest).
+- **Fronteiras**: arquivos compartilhados tocados com poucas linhas: `Dread`, `Rites`, `Noctis`, `Foundry`, `Web`, `Elders`, `PactTest` (uma linha). Branch `wt/lore`; nada enviado.
+- **Pendências**: ver `docs/TESTING.md` (nada observado no cliente ainda); Fase 1 do plano (Tessera de Maren) em seguida.
+
+## 19/12/2026 · Claude (worktree lore) · Lore, mapa dos mundos e plano do núcleo Nemesis (só documentos)
+
+- **O que**: novos `docs/LORE.md`, `docs/WORLD_MAP.md`, `docs/PLAN_NEMESIS_CORE.md`; linhas em `README.md`, `CHANGELOG.md` e `docs/TESTING.md`. Premissa: treze Anciãos guardam cada um uma Tessera do selo do Salão; caminhos de matar, trair e fazer amizade sobre a hierarquia Nemesis; Gehena dos vampiros, Limiar dos lobisomens, caçadores no dia do Overworld.
+- **Reproduzir**: nada a rodar; os números de roteiros alcançáveis vêm de um script de leitura sobre `data/noctis/dialogue` (104 de 332), citado no plano.
+- **Fronteiras**: nenhum `.java`, dado ou ferramenta alterado; não rodei Gradle nem o jogo. Branch `wt/lore`; nada enviado.
+- **Pendências**: perguntas ao dono na seção 7 do plano; Fase 0 do plano (pontos da Teia, reputação de Ancião, elmo, Mandado da Provação, lint de alcance) é pequena e pode ser integrada sozinha.
+
 ## 17/12/2026 · Claude · Interiores, rodada 11 (só Python e NBT)
 
 - **O que**: `tools/town_access.py` (novo: porta, escada, escada de mão ou poço de escada para cada baú sem acesso nas dez cidades; modo `--singles` para os castelos), `tools/spawn_rooms.py` (novo: salas de spawner temáticas com plinto 3 x 3, lanternas, adereços e baú próprio nos castelos e catedrais), `tools/round11_images.py` (folhas antes e depois), passe de lâmpadas em todas as camadas de rua em `tools/street_pass.py`. NBT alterados: as dez cidades (root e `towns/<id>/*.nbt`), thorn_court, vesper_city, vharn_citadel, ivory_keep, ashen_warren, penitent_monastery, cinder_palace, blood_cathedral, ember_bastion, nyx_sanctum, hunter_village.

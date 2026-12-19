@@ -63,7 +63,11 @@ final class Elders {
       Noctis.say(p, T.tr("§7You are already sworn to %s.", Bloodline.LINES[sworn].title()));
       return null;
     }
-    var phase = sworn == line ? "own" : Quests.flag(p, refusedFlag(line)) ? "return" : "first";
+    if (sworn == line && Verdict.deaf(p)) {
+      Noctis.say(p, Verdict.orphaned(p) ? T.tr("§7The Echo does not answer. You struck down the Elder it was made from.") : T.tr("§7The Echo does not answer. Your secret is still raw in the room."));
+      return null;
+    }
+    var phase = sworn == line ? (Verdict.ready(p) ? "verdict" : "own") : Quests.flag(p, refusedFlag(line)) ? "return" : "first";
     var sc = DialogueScripts.get(scriptId(line, phase));
     if (sc == null) return null;
     var s = new Session();
@@ -127,9 +131,33 @@ final class Elders {
         }
         s.sworn = true;
       }
-    for (var e : o.effects()) if (e.startsWith("flag:")) Quests.setFlag(p, e.substring(5));
+    for (var e : o.effects()) {
+      if (e.startsWith("flag:")) Quests.setFlag(p, e.substring(5));
+      else if (e.startsWith("give:")) give(p, e.substring(5));
+      else if (e.startsWith("verdict:")) Verdict.take(p, s.elder, e.substring(8));
+    }
     if (o.go().equals("end")) Dialogue.close(p);
     else go(p, s, sc, o.go(), Component.empty());
+  }
+
+  /** A {@code give:<item>[*n]} effect of an Elder's answer: the gift goes into the inventory, never onto the floor of the Hall. */
+  static void give(ServerPlayer p, String spec) {
+    int star = spec.lastIndexOf('*');
+    int n = 1;
+    try {
+      if (star >= 0) n = Math.clamp(Integer.parseInt(spec.substring(star + 1)), 1, 64);
+    } catch (NumberFormatException ignored) {
+      star = -1;
+    }
+    var stack = new net.minecraft.world.item.ItemStack(Quests.itemOf(star < 0 ? spec : spec.substring(0, star)), n);
+    if (stack.isEmpty()) return;
+    Noctis.say(p, T.tr("§7You receive %s.", stack.getHoverName()));
+    Quests.give(p, stack);
+  }
+
+  /** The Elder who answers to a Dread kind: kinds 1 to 3 are the lines Vesper, Frostfang and Dawn, four lines apart. */
+  static int lineOfKind(int kind) {
+    return kind >= 1 && kind <= 3 ? (kind - 1) * 4 : -1;
   }
 
   /** Is a confirmed oath to this bloodline being taken right now, in a session at its altar? {@link Hall#choose} asks this. */
@@ -140,6 +168,7 @@ final class Elders {
 
   /** A conversation is over, however it ended. A player who swore in it goes home now, after the Elder's last words. */
   static void ended(ServerPlayer p, Session s) {
+    Verdict.after(p);
     if (s.elder < 0 || !s.sworn) return;
     s.sworn = false;
     if (Hall.inHall(p) && p.isAlive()) Hall.leave(p);

@@ -81,11 +81,20 @@ final class Showcase {
     else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
     else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);
+    else if (mode.equals("compact")) CompactShowcase.tick(mc, time);
+    else if (mode.equals("seats")) SeatsShowcase.tick(mc, time);
+    else if (mode.equals("realms")) RealmsShowcase.tick(mc, time);
+    else if (mode.equals("verdict")) VerdictShowcase.tick(mc, time);
+    else if (mode.equals("mole")) CompactShowcase.mole(mc, time);
+    else if (mode.equals("succession")) CompactShowcase.succession(mc, time);
     else if (mode.equals("lessons")) LessonsShowcase.tick(mc, time);
     else if (mode.equals("artfx")) artfx(mc, time);
     else if (mode.equals("artdefs")) artdefs(mc, time);
     else if (mode.equals("artcommon")) artcommon(mc, time);
     else if (mode.equals("craft")) PolishShowcase.craft(mc, time);
+    else if (mode.equals("woods")) WoodShowcase.tick(mc, time);
+    else if (mode.equals("tex")) TexShowcase.tick(mc, time);
+    else if (mode.equals("tex5")) Tex5Showcase.tick(mc, time);
   }
 
   // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.

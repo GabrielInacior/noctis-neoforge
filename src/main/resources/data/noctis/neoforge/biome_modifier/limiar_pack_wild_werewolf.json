@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:silverwood",
+    "noctis:wraith_moors",
+    "noctis:glass_cliffs"
+  ],
+  "spawners": {
+    "type": "noctis:wild_werewolf",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}
