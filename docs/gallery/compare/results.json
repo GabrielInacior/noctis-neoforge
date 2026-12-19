@@ -8864,22 +8864,20 @@
 "item/codex_dawn": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+"
+"area+"
 ],
-2.01
+2.38
 ],
 "item/codex_frost": [
 "FAIL",
 [
+"tones+",
 "area+",
-"iso-",
-"coh+",
+"contr+",
 "hue+",
-"light-"
+"rim+"
 ],
-2.45
+2.41
 ],
 "item/codex_vesper": [
 "FAIL",
@@ -8962,9 +8960,11 @@
 "item/dancing_star": [
 "PASS",
 [
-"hue+"
+"ramp-",
+"iso-",
+"light-"
 ],
-0.71
+0.61
 ],
 "item/dawn_blade": [
 "FAIL",
@@ -10770,13 +10770,15 @@
 6.17
 ],
 "item/gehenite_girdle": [
-"PASS",
+"FAIL",
 [
 "tones+",
 "ramp+",
-"iso-"
+"area+",
+"iso-",
+"coh+"
 ],
-0.34
+2.15
 ],
 "item/gehenite_ingot": [
 "FAIL",
@@ -11000,13 +11002,14 @@
 "item/grimorio": [
 "FAIL",
 [
+"tones+",
 "area+",
 "iso-",
 "coh+",
 "light-",
 "rim+"
 ],
-3.7
+4.13
 ],
 "item/gunwarden_blade": [
 "FAIL",
@@ -11116,11 +11119,14 @@
 0.61
 ],
 "item/howlers_band": [
-"PASS",
+"FAIL",
 [
+"tones+",
+"ramp+",
+"step-",
 "light+"
 ],
-0.26
+2.07
 ],
 "item/hrodulf_spawn_egg": [
 "PASS",
@@ -11903,14 +11909,13 @@
 "item/mender_decoction": [
 "FAIL",
 [
-"tones+",
 "ramp+",
 "area+",
+"iso-",
 "coh+",
-"step-",
-"rim-"
+"step-"
 ],
-4.68
+4.56
 ],
 "item/mirror_double_spawn_egg": [
 "PASS",
@@ -11945,14 +11950,13 @@
 1.58
 ],
 "item/moon_dust": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "ramp+",
-"contr+",
-"eye"
+"contr+"
 ],
-1.0
+0.96
 ],
 "item/moon_tooth_brooch": [
 "FAIL",
@@ -12430,9 +12434,10 @@
 "FAIL",
 [
 "tones+",
-"ramp+"
+"ramp+",
+"area+"
 ],
-1.05
+4.25
 ],
 "item/pelt_totem": [
 "FAIL",
@@ -14117,13 +14122,13 @@
 "item/sigil_tome": [
 "FAIL",
 [
-"area+",
+"area-",
 "iso-",
 "coh+",
-"hue+",
-"light-"
+"light-",
+"rim+"
 ],
-3.66
+2.79
 ],
 "item/silver_brand": [
 "FAIL",
@@ -15977,14 +15982,16 @@
 0.03
 ],
 "item/vampire_oil": [
-"PASS",
+"FAIL",
 [
-"tones-",
-"area-",
-"iso-",
-"coh+"
+"tones+",
+"ramp+",
+"area+",
+"coh+",
+"step-",
+"light+"
 ],
-1.83
+4.83
 ],
 "item/veil_charm": [
 "FAIL",
@@ -16009,10 +16016,13 @@
 [
 "tones+",
 "ramp+",
+"iso+",
+"coh-",
 "contr+",
+"hue-",
 "light+"
 ],
-1.2
+1.64
 ],
 "item/veilglass_lens": [
 "FAIL",

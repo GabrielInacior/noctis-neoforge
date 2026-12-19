@@ -100,6 +100,10 @@ Family 4 (oaths): `tools/tex11_oaths.py`; observed on `docs/gallery/tex11-oaths.
 
 Family 5 (charms, seals, circlets): `tools/tex11_charms.py`; observed on `docs/gallery/tex11-charms.png` beside vanilla clock, nautilus shell, totem, goat horn. Not yet seen in the client; fang_crown and umbral_quartz_clasp are the least sure.
 
+Family 6 (tomes): `tools/tex11_books.py`; observed on `docs/gallery/tex11-books.png` beside vanilla books.
+
+Family 7 (twins: flasks, belts, rings, dancing star): `tools/tex11_flasks.py`, `tex11_belts.py`, `tex11_rings.py`, observed on `docs/gallery/tex11-rings-belts-flasks.png`. The art scrolls stay twins in silhouette (IoU 1.0) on purpose; the ingots (vanilla's one frame) and runes (four qualities of one glyph) too.
+
 ## Texture round ten (19/12/2026, branch wt/textures)
 
 Family 1 (weak list and same-mask audit): implemented in `tools/blades.py`, `tools/tex9_polearms.py`, `tools/tex9_inlays.py`, `tools/mask_audit.py`. Observed on 5x and 10x sheets next to vanilla swords, hoe, axe and terracotta (`docs/gallery/tex10-blades.png`, `tex10-polearms.png`). Not yet verified in the real client: the new blades and scythes in hand (the held models in `tools/held.py` were built for the old silhouettes, see family 3), the strigoi inlay in a court.
