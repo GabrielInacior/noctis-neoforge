@@ -127,9 +127,32 @@ final class Elders {
         }
         s.sworn = true;
       }
-    for (var e : o.effects()) if (e.startsWith("flag:")) Quests.setFlag(p, e.substring(5));
+    for (var e : o.effects()) {
+      if (e.startsWith("flag:")) Quests.setFlag(p, e.substring(5));
+      else if (e.startsWith("give:")) give(p, e.substring(5));
+    }
     if (o.go().equals("end")) Dialogue.close(p);
     else go(p, s, sc, o.go(), Component.empty());
+  }
+
+  /** A {@code give:<item>[*n]} effect of an Elder's answer: the gift goes into the inventory, never onto the floor of the Hall. */
+  static void give(ServerPlayer p, String spec) {
+    int star = spec.lastIndexOf('*');
+    int n = 1;
+    try {
+      if (star >= 0) n = Math.clamp(Integer.parseInt(spec.substring(star + 1)), 1, 64);
+    } catch (NumberFormatException ignored) {
+      star = -1;
+    }
+    var stack = new net.minecraft.world.item.ItemStack(Quests.itemOf(star < 0 ? spec : spec.substring(0, star)), n);
+    if (stack.isEmpty()) return;
+    Noctis.say(p, T.tr("§7You receive %s.", stack.getHoverName()));
+    Quests.give(p, stack);
+  }
+
+  /** The Elder who answers to a Dread kind: kinds 1 to 3 are the lines Vesper, Frostfang and Dawn, four lines apart. */
+  static int lineOfKind(int kind) {
+    return kind >= 1 && kind <= 3 ? (kind - 1) * 4 : -1;
   }
 
   /** Is a confirmed oath to this bloodline being taken right now, in a session at its altar? {@link Hall#choose} asks this. */

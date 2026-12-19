@@ -32,6 +32,7 @@ Trials open at Blood Level 6 and the recommended level is 8. Win any one of them
 rites: trial
 - Each Trial boss has 420 to 480 health and deals 0.9 to 0.95x damage. ¦ Cada chefe de Provação tem de 420 a 480 de vida e causa de 0,9 a 0,95x de dano.
 - They drop two Pact Upgrade Templates and weapons of their kind. The first victory pays Blood XP. ¦ Eles soltam dois Moldes de Melhoria de Pacto e armas do seu tipo. A primeira vitória paga XP de Sangue.
+- Swearing an oath to an Elder gives you a **Trial Writ**. Drop it alone on a Pact Altar with four candles lit and the altar calls the Trial of your own pact, with no other offering. ¦ Jurar a um Ancião lhe dá um **Escrito da Prova**. Jogue-o sozinho num Altar do Pacto com quatro velas acesas e o altar chama a Provação do seu próprio pacto, sem outra oferenda.
 - Fights: [[gorged_one|the Gorged One]], [[fenrath|Fenrath]] and [[kael|Kael]]. ¦ Lutas: [[gorged_one|O Saciado]], [[fenrath|Fenrath]] e [[kael|Kael]].
 check: trial stage2
 
@@ -41,6 +42,7 @@ summary: Three clan elders from Blood Level 18, who also come for you when you a
 rites: elder
 At Blood Level 18 you may call an elder by rite: Maren of Vesper, Hrodulf of Frostfang or Aldric of the Dawn Order. The elders also come by themselves: at standing -60 a clan sends its elder for you by night. ¦ No Nível de Sangue 18 você pode chamar um ancião por rito: Maren de Vesper, Hrodulf de Frostfang ou Aldric da Ordem da Aurora. Os anciãos também vêm por conta própria: com reputação -60, um clã envia seu ancião atrás de você à noite.
 - Elders have 900 to 1,100 health. Each drops an **Elder Heart**, which grants one permanent extra heart. Each player can absorb three. ¦ Anciãos têm de 900 a 1.100 de vida. Cada um solta um **Coração de Ancião**, que concede um coração extra permanente. Cada jogador pode absorver três.
+- If you have sworn to an Elder, the altar will not call them against you. Calling an Elder by rite is a Field kill: it does not raise your standing with their house, it lowers it. ¦ Se você jurou a um Ancião, o altar não o chama contra você. Chamar um Ancião por rito é uma morte de Campo: não aumenta sua reputação com a casa dele, diminui.
 - A fourth elder, [[bjarnulf|Jarl Bjarnulf]], wakes in the great mead hall of Bjornheim; he is a lair boss and has no rite. ¦ Um quarto ancião, o [[bjarnulf|Jarl Bjarnulf]], desperta no grande salão de hidromel de Bjornheim; ele é um chefe de covil e não tem rito.
 check: elder
 

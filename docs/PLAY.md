@@ -2,7 +2,7 @@
 
 ## Choosing an oath
 
-Bind a pact, follow one of four aisles in the Hall of Oaths and use its altar to inspect the bloodline. Confirm to return. The stone beside the central crossing lets you leave undecided. Enter again through the Grimoire or `/noctis hall` until you swear. A vampire oath gives at least 30 seconds of sunlight protection. Find shade or put on a helmet.
+Bind a pact, follow one of four aisles in the Hall of Oaths and use its altar to inspect the bloodline. Confirm to return. The stone beside the central crossing lets you leave undecided. Enter again through the Grimoire or `/noctis hall` until you swear. A vampire oath gives at least 30 seconds of sunlight protection. Find shade or put on a vampire helmet.
 
 Open the survival inventory with **E**. The four buttons open your pact book, the Blood Web, the Art Library and the Quick Wheel. The last opens the hall before you swear. Hover for key names. **K**, **J**, **L** and **R** work in the world. Use numeric keypad **1–5** to cast your equipped slots directly or rebind them in Controls. Number keys **1–5** work in the wheel.
 
@@ -30,7 +30,7 @@ Your resource starts at 60. Stage II requires Blood Level 8 and a Trial victory 
 | Werewolf | Monster kills give 15 Fury. Food is still consumed. Darkness grants speed. | Direwolf increases size and strength. Transform in open spaces. |
 | Hunter | Monster kills give 15 Focus and another point returns every 10s. Hearts and hunger use the vanilla display. | Dawnwarden grants speed and resistance. |
 
-An unprotected vampire in the bright Overworld ignites under open sky outside rain. A helmet, shelter or Nightwing provides protection. Blood decreases by one every 30s and also replenishes food when it falls below 18. Empty Blood causes weakness and restricts hunger. The Silver Brand applies weakness and a 1.5× damage modifier to vampires or 1.8× to werewolves on direct hits.
+An unprotected vampire in the bright Overworld ignites under open sky outside rain. Only a vampire set's own helmet (Vesper, Strigoi, Lilin or Draugr, any tier), the Rite of the Shroud, a Sunshield draught, the Sunward enchantment or Nightwing form stops the burn. Any other helmet, a pumpkin included, only slows it: you still catch fire, at half the damage rate. Shelter and shade protect as before. Blood decreases by one every 30s and also replenishes food when it falls below 18. Empty Blood causes weakness and restricts hunger. The Silver Brand applies weakness and a 1.5× damage modifier to vampires or 1.8× to werewolves on direct hits.
 
 ## Skills and quick arts
 

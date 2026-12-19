@@ -1,5 +1,12 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 0: cinco verdades corrigidas
+
+- **O que**: `Web.Sync.points` usa `Web.earned` (a tela mostrava 0 pontos a um personagem novo); matar um Ancião num altar não paga mais +60 de reputação (custa 25), quem jurou a um Ancião não pode chamá-lo no altar e o Ancião não caça o próprio herdeiro (`Dread`, `Rites`, `Elders.lineOfKind`); só o elmo de um conjunto vampiro (qualquer nível) protege do sol, qualquer outro elmo só reduz o dano à metade (`Foundry.vampireHelm`, `Noctis`); item novo `trial_writ` (Escrito da Prova) dado no juramento por um efeito `give:` (`Elders.give`, `oath_lib.py`) e o rito `trial_writ`; `tools/dialogue_check.py` ganhou o lint de alcance (`--reach`, `--write-pending`, `tools/dialogue_src/reach_pending.txt`); texto do Aldric unificado (439 sentenças, Alys Marrable). Novos `tools/compact_items.py` e `CompactTest` (chamado do `PactTest`). Chaves de idioma nos oito arquivos.
+- **Reproduzir**: `python tools/compact_items.py`, `python tools/dialogue_build.py`, `python tools/dialogue_check.py`, `python tools/i18n_check.py`, `./gradlew.bat runGameTestServer` (CompactTest).
+- **Fronteiras**: arquivos compartilhados tocados com poucas linhas: `Dread`, `Rites`, `Noctis`, `Foundry`, `Web`, `Elders`, `PactTest` (uma linha). Branch `wt/lore`; nada enviado.
+- **Pendências**: ver `docs/TESTING.md` (nada observado no cliente ainda); Fase 1 do plano (Tessera de Maren) em seguida.
+
 ## 19/12/2026 · Claude (worktree lore) · Lore, mapa dos mundos e plano do núcleo Nemesis (só documentos)
 
 - **O que**: novos `docs/LORE.md`, `docs/WORLD_MAP.md`, `docs/PLAN_NEMESIS_CORE.md`; linhas em `README.md`, `CHANGELOG.md` e `docs/TESTING.md`. Premissa: treze Anciãos guardam cada um uma Tessera do selo do Salão; caminhos de matar, trair e fazer amizade sobre a hierarquia Nemesis; Gehena dos vampiros, Limiar dos lobisomens, caçadores no dia do Overworld.

@@ -39,7 +39,7 @@
   {
    "t": "callout",
    "kind": "warn",
-   "text": "Open sunlight outside rain ignites an unprotected vampire. A helmet, shelter or the Nightwing form protects you. The Rite of the Shroud (sunstone, obsidian, ichor) blocks sunburn for 5 minutes."
+   "text": "Open sunlight outside rain ignites an unprotected vampire. A vampire set's own helmet, shelter or the Nightwing form protects you; any other helmet only halves the burn. The Rite of the Shroud (sunstone, obsidian, ichor) blocks sunburn for 5 minutes."
   },
   {
    "t": "p",

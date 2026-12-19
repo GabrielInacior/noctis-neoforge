@@ -1,6 +1,6 @@
 # Plan: the Nemesis core and the Compact (Stage 2 build plan, 19/12/2026)
 
-Status: **plan only**. Nothing here is implemented. Read [LORE.md](LORE.md) (the story and the three paths) and [WORLD_MAP.md](WORLD_MAP.md) (where things live) first. The verifications in section 1 are from the code of this branch and are marked with file and line; they were read, not run.
+Status: **Phase 0 built** (19/12/2026: Web points, Elder standing, sun and helmets, Trial Writ, reach lint, Aldric text; `CompactTest`; see `docs/TESTING.md` for what was and was not observed in a client). Everything else here is plan only. Read [LORE.md](LORE.md) (the story and the three paths) and [WORLD_MAP.md](WORLD_MAP.md) (where things live) first. The verifications in section 1 are from the code of this branch and are marked with file and line; they were read, not run.
 
 ## 0. The shape of the work
 
@@ -51,7 +51,9 @@ Rules that apply to every phase (from `CLAUDE.md`): a new network field means pr
 
 ## 3. Phases
 
-### Phase 0: truth fixes (one to two days; ships alone)
+### Phase 0: truth fixes (one to two days; ships alone) - BUILT
+
+Built as designed with two small differences: the Writ is one rite that calls the Trial of the player's own pact (not three writ rites), and the regression tests live in the new `CompactTest` (called from `PactTest`) instead of `ProgressionTest`. The reach allowlist is `tools/dialogue_src/reach_pending.txt` (explicit scene ids; the list may only shrink).
 
 **What the player gets:** the Blood Web shows the right points; killing an Elder no longer pays standing; the sun means something; the first Trial can be called without a crafting marathon; the build refuses a dialogue script nobody can open.
 

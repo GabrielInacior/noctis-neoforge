@@ -7,7 +7,8 @@
     {
      "confirm": "noctis.dlg.oath_nightblade_return.heard.o1.confirm",
      "do": [
-      "oath:nightblade"
+      "oath:nightblade",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_nightblade_return.heard.o1",
@@ -33,7 +34,8 @@
     {
      "confirm": "noctis.dlg.oath_nightblade_return.plea.o1.confirm",
      "do": [
-      "oath:nightblade"
+      "oath:nightblade",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_nightblade_return.plea.o1",
@@ -55,7 +57,8 @@
     {
      "confirm": "noctis.dlg.oath_nightblade_return.start.o1.confirm",
      "do": [
-      "oath:nightblade"
+      "oath:nightblade",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_nightblade_return.start.o1",

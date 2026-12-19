@@ -50,6 +50,7 @@ final class Rites {
           new Rite("shroud", T.n("Rite of the Shroud"), 4, T.n("Sunlight cannot burn you for 5 minutes."), "noctis:sunstone", "minecraft:obsidian", "noctis:ichor"),
           new Rite("binding", T.n("Rite of Binding"), 4, T.n("Vampire only. Binds the nearest villager as a Thrall."), "minecraft:lead", "minecraft:emerald", "noctis:blood_vial"),
           new Rite("red_moon", T.n("Rite of the Red Moon"), 6, T.n("Overworld, at night. Raises the Blood Moon."), "noctis:bloodstone", "noctis:ichor", "minecraft:bone"),
+          new Rite("trial_writ", T.n("Rite of the Writ"), 4, T.n("Spends a Trial Writ. Calls the Trial of your pact with no other offering."), "noctis:trial_writ"),
           new Rite("trial_gorged", T.n("Trial of Hunger"), 4, T.n("Calls the Gorged One, a vampire lost to thirst."), "noctis:blood_vial", "noctis:vampire_fang", "noctis:grave_dust"),
           new Rite("trial_fenrath", T.n("Trial of the Wild"), 4, T.n("Calls Fenrath the Feral, a wolf with no pack."), "minecraft:bone", "noctis:beast_pelt", "noctis:beast_pelt"),
           new Rite("trial_kael", T.n("Trial of Zeal"), 4, T.n("Calls Witchfinder Kael, a hunter who burns the innocent."), "minecraft:iron_sword", "noctis:zealot_sigil", "minecraft:paper"),
@@ -189,12 +190,24 @@ final class Rites {
         if (!Dread.summon(p, pos, rite.id.equals("trial_gorged") ? 4 : rite.id.equals("trial_fenrath") ? 5 : 6))
           return false;
       }
+      case "trial_writ" -> {
+        if (Noctis.rank(p) < Noctis.TRIALS) {
+          say(p, T.tr("§7The Trials ignore anyone below Blood Level %s.", Noctis.TRIALS));
+          return false;
+        }
+        if (!Dread.summon(p, pos, 3 + get(p, "path"))) return false;
+      }
       case "elder_1", "elder_2", "elder_3" -> {
+        int elder = rite.id.charAt(6) - '0';
+        if (Bloodline.line(p) == Elders.lineOfKind(elder)) {
+          say(p, T.tr("§7You are sworn to this Elder. The altar will not be turned against the one whose heir you are."));
+          return false;
+        }
         if (Noctis.rank(p) < Noctis.ELDERS) {
           say(p, T.tr("§7An elder ignores anyone below Blood Level %s.", Noctis.ELDERS));
           return false;
         }
-        if (!Dread.summon(p, pos, rite.id.charAt(6) - '0')) return false;
+        if (!Dread.summon(p, pos, elder)) return false;
       }
       case "cinders", "void" -> {
         var need = rite.id.equals("cinders") ? Level.NETHER : Level.END;

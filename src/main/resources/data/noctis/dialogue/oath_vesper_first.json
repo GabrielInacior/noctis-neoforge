@@ -49,7 +49,8 @@
     {
      "confirm": "noctis.dlg.oath_vesper_first.decide.o1.confirm",
      "do": [
-      "oath:vesper"
+      "oath:vesper",
+      "give:noctis:trial_writ*1"
      ],
      "go": "sworn",
      "text": "noctis.dlg.oath_vesper_first.decide.o1",

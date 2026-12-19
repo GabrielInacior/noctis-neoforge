@@ -745,7 +745,7 @@ final class Web {
     int points() {
       int n = 0;
       for (long x : bits) n += Long.bitCount(x);
-      return level - (n - 1);
+      return earned(level) - (n - 1);
     }
   }
 

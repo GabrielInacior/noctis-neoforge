@@ -1,6 +1,6 @@
 # The Compact: story and lore of Noctis (design, 19/12/2026)
 
-Status: **design only**. Nothing on this page is built unless it says *exists*. It sits on top of [NEMESIS.md](NEMESIS.md), [DIALOGUE.md](DIALOGUE.md) and [GEHENA.md](GEHENA.md) and does not replace them. Where it lives is in [WORLD_MAP.md](WORLD_MAP.md); how it is built is in [PLAN_NEMESIS_CORE.md](PLAN_NEMESIS_CORE.md). In-game text stays English in the source (`T.tr`), with pt_br written at the same time.
+Status: **design; Phase 0 of the plan is built** (the +60 for killing an Elder is gone, the sun rule, the Trial Writ). Nothing else on this page is built unless it says *exists*. It sits on top of [NEMESIS.md](NEMESIS.md), [DIALOGUE.md](DIALOGUE.md) and [GEHENA.md](GEHENA.md) and does not replace them. Where it lives is in [WORLD_MAP.md](WORLD_MAP.md); how it is built is in [PLAN_NEMESIS_CORE.md](PLAN_NEMESIS_CORE.md). In-game text stays English in the source (`T.tr`), with pt_br written at the same time.
 
 Owner's brief (19/12/2026, translated): the game revolves around the Nemesis system; the lore must be clear; the goal is to gather a piece from each Elder, by killing, betraying or befriending them, to open the Hall; Gehena is for the vampires and the Limiar for the werewolves.
 

@@ -34,7 +34,7 @@ final class Foundry {
    */
   static final int[][] DEFENSE = {{2, 6, 5, 2}, {3, 8, 6, 3}, {4, 9, 7, 4}, {5, 10, 8, 5}, {5, 12, 9, 6}};
   static final float[] TOUGHNESS = {0f, 2f, 3f, 4.5f, 6f};
-  static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core"};
+  static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core", "trial_writ"};
   static final Map<String, DeferredItem<? extends Item>> items = new LinkedHashMap<>();
 
   static void register(IEventBus bus) {
@@ -255,6 +255,15 @@ final class Foundry {
       e.setAmount(e.getAmount() * (f == 1 ? 1.5f : 1.8f));
       buff(e.getEntity(), net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0);
     }
+  }
+
+  /** Only a vampire set's own helmet (any tier) keeps the sun off; any other headgear merely slows the burn. */
+  static boolean vampireHelm(Player p) {
+    var head = p.getItemBySlot(EquipmentSlot.HEAD);
+    if (head.isEmpty()) return false;
+    for (int line = 0; line < 4; line++)
+      for (String tier : TIERS) if (head.is(item(tier + SETS[line] + "_helmet"))) return true;
+    return false;
   }
 
   static void drops(ServerPlayer p) {

@@ -288,7 +288,7 @@ final class Dread {
         || l.isBrightOutside()
         || l.dimension() != Level.OVERWORLD && l.dimension() != REALM) return;
     for (int f = 1; f <= 3; f++) {
-      if (OathStanding.worst(p,f)>-60 || active(p, "elder" + f)) continue;
+      if (OathStanding.worst(p,f)>-60 || active(p, "elder" + f) || Bloodline.line(p) == Elders.lineOfKind(f)) continue;
       if (!l.getEntitiesOfClass(Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) return;
       var pos = Veil.near(l, p, 10, 6);
       if (pos == null) return;
@@ -1342,8 +1342,9 @@ final class Dread {
         if (kind == 0) say(p, T.tr("§5The Hollow Seraph is unmade. Primordial Cores forge Eternal gear."));
         else if (kind == 9) say(p, T.tr("§6%s falls. The hall stands, and the Hold will remember who held the door.", kindData().title()));
         else if (kind < 4) {
-          put(p, "rep" + kind, Noctis.get(p, "rep" + kind) + 60);
-          say(p, T.tr("§6%s falls. %s will think twice before hunting you.", kindData().title(), T.tr(Clans.NAMES[kind])));
+          // A challenge at an altar is a Field kill, not a Seat kill: the house resents it, it does not forgive it.
+          put(p, "rep" + kind, Noctis.get(p, "rep" + kind) - 25);
+          say(p, T.tr("§6%s falls. %s will not forget who called %s here.", kindData().title(), T.tr(Clans.NAMES[kind]), kindData().title()));
         } else if (kind >= 7)
           say(p, kind == 7 ? T.tr("§6%s falls. Its Cinder Heart will attune the Pilgrim Key.", kindData().title()) : T.tr("§6%s falls. Its Void Eye will attune the Pilgrim Key.", kindData().title()));
         else say(p, first ? T.tr("§6Trial complete • %s is slain. Your blood may now awaken at Blood Level %s.", kindData().title(), Noctis.STAGE_2) : T.tr("§6Trial complete • %s is slain.", kindData().title()));

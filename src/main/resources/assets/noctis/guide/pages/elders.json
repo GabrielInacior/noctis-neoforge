@@ -12,6 +12,7 @@
    "t": "ul",
    "items": [
     "Elders have 900 to 1,100 health. Each drops an **Elder Heart**, which grants one permanent extra heart. Each player can absorb three.",
+    "If you have sworn to an Elder, the altar will not call them against you. Calling an Elder by rite is a Field kill: it does not raise your standing with their house, it lowers it.",
     "A fourth elder, [[bjarnulf|Jarl Bjarnulf]], wakes in the great mead hall of Bjornheim; he is a lair boss and has no rite."
    ]
   },

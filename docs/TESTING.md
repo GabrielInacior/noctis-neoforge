@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Compact, Phase 0 (19/12/2026)
+
+- **GameTest (`CompactTest`, run from `PactTest`):** client points equal server points at levels 1, 2, 10 and 50; only the four vampire helmets shield, in every tier (iron, pumpkin and a werewolf helmet do not); an Elder killed at an altar lowers `rep1`; a sworn player cannot call their own Elder; every oath scene of the 13 lines gives the Writ; the `give:` effect reaches the inventory; the Writ rite needs Blood Level 6 and calls the pact's own Trial (kinds 4, 5, 6).
+- **Tools:** `python tools/dialogue_check.py` (0 errors, and fails on a new unreachable scene), `python tools/i18n_check.py` (0 errors, eight languages), `python tools/check.py`, `python tools/guide_check.py`.
+- **Not observed in a client:** none of the five fixes. The sun rule is covered by a test of the helmet predicate, not by watching a vampire burn in a pumpkin. Open it once: wear a pumpkin at noon as a vampire and confirm the fire and the slower damage; swear an oath and find the Writ in the inventory; use it at an altar; read the Web screen on a new character.
+
 ## The Compact design (19/12/2026, design only)
 
 Nothing was built or run. The items below were **inferred from the code**; each needs one look in a client before the fix in Phase 0 of `docs/PLAN_NEMESIS_CORE.md` is trusted.

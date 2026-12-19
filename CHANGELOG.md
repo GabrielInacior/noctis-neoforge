@@ -1,5 +1,15 @@
 # Changelog
 
+## The Compact, Phase 0: five truths fixed (19/12/2026)
+
+- **Blood Web points.** The screen counted `level - spent`; the server pays 4 starting points and a bonus every second level. A new character now sees its real points (`Web.Sync.points` uses `Web.earned`).
+- **Elders are not farmed.** Killing an Elder at an altar no longer pays +60 standing; it costs 25, because the house resents it. A player sworn to an Elder cannot call that Elder with the altar, and an Elder never hunts its own heir.
+- **The sun means something.** Only a vampire set's own helmet (any tier), the Rite of the Shroud, Sunshield or Sunward stops the burn. Any other helmet, a pumpkin included, slows it to half and still ignites you.
+- **Trial Writ.** Swearing an oath gives one (a new `give:` effect in Elders' answers). Alone on a Pact Altar with four candles it calls the Trial of your pact at Blood Level 6, with no other offering. New item with its own icon (`tools/compact_items.py`), new rite, Guide text.
+- **Reach lint.** `python tools/dialogue_check.py` now fails on a scene no code path can open. 104 of 332 scenes are listed in `tools/dialogue_src/reach_pending.txt`; the list may only shrink. `--reach` prints them.
+- Aldric's text agrees with itself (439 sentences, Alys Marrable aged fifteen).
+- Tests: `CompactTest` (new, called from `PactTest`). Status in `docs/TESTING.md`.
+
 ## The Compact: story and world design (19/12/2026, design only)
 
 - New pages: `docs/LORE.md` (premise, history, the 13 Elders, the Tessera, the oath resolved as the Verdict, kill, betray and befriend as paths on the Nemesis chart, endings), `docs/WORLD_MAP.md` (Gehena for vampires, the Limiar for werewolves, hunters on the Overworld day side, a re-homing plan that adds and does not move) and `docs/PLAN_NEMESIS_CORE.md` (eight phases, with the claims of an outside review checked against the code).
