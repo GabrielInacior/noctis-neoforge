@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/fen_delta",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 6
     },

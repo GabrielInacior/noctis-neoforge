@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/wonder_lumen_cap",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 3
     },

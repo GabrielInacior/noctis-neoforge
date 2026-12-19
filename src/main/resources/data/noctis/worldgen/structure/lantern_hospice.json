@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "noctis:grounded",
   "biomes": [
     "minecraft:plains",
     "minecraft:meadow"
@@ -13,6 +13,15 @@
   },
   "start_pool": "noctis:lantern_hospice",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_box",
-  "use_expansion_hack": false
+  "terrain_adaptation": "none",
+  "use_expansion_hack": false,
+  "ground": {
+    "max_fill": 14,
+    "max_cut": 12,
+    "max_wet": 60,
+    "pad": 6,
+    "depth": 40,
+    "quantile": 0.5,
+    "layer": 3
+  }
 }

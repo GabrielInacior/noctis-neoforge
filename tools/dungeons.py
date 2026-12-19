@@ -2119,13 +2119,12 @@ def crimson_castle():
     boss_arena(t, 64, G, 49, 13, 9, th, 1, 'south', shape='square', gallery=False)
     entrance(t, 64, G + 1, KZ2, 'south', th, 5, 7)
     t.put(64, G + 1, KZ2 + 3, th['fire'])
-    furnish(t, rooms[2:], th)
+    # the keep's rooms are made by tools/castle_maren.py (dungeon_dress.ZONES), after the shell is finished
     # chapel and barracks in the bailey
     ch = building(t, 28, 74, 50, 100, G, 1, 12, th, ['chapel|ritual'], 'gable', 'z', C('vesper_stained_glass_pane'))
     entrance(t, 39, G + 1, 74, 'north', th, 3, 6)
     br = building(t, 80, 74, 100, 100, G, 2, 7, th, ['barracks|kitchen', 'library|lab'], 'gable', 'z')
     entrance(t, 90, G + 1, 74, 'north', th, 3, 4)
-    furnish(t, ch + br, th)
     # courtyard: fountain of blood, dead trees, braziers
     t.disk(64, G, 86, 4, 'polished_blackstone_bricks')
     t.disk(64, G, 86, 3, C('blood_pool'))

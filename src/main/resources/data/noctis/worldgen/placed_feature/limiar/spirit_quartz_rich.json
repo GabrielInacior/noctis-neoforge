@@ -2,6 +2,9 @@
   "feature": "noctis:limiar/spirit_quartz_rich",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 3
     },

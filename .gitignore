@@ -45,3 +45,6 @@ tools/__pycache__/
 *.log
 
 .tools/
+
+# third-party comparison pictures stay local (docs/STRUCTURE_BENCHMARK.md)
+docs/gallery/benchmark-local/

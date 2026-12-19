@@ -1,15 +1,24 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "noctis:grounded",
   "biomes": "#noctis:has_structure/pale_necropolis",
   "max_distance_from_center": 116,
   "size": 6,
   "spawn_overrides": {},
   "start_pool": "noctis:pale_necropolis",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_box",
+  "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "start_height": {
     "absolute": -11
   },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "ground": {
+    "max_fill": 16,
+    "max_cut": 14,
+    "max_wet": 60,
+    "pad": 6,
+    "depth": 40,
+    "quantile": 0.5,
+    "layer": 11
+  }
 }

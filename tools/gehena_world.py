@@ -550,7 +550,11 @@ def feature(name, configured, placement):
         CF[name] = configured
     # Surface features (anything placed by a heightmap) keep clear of chunks a structure touches,
     # so trees, spires and wonders never grow through the cities.
-    if any(isinstance(m, dict) and m.get('type') == 'minecraft:heightmap' for m in placement):
+    # Cave decoration (lakes, pillars, spikes, crystal fields, geodes, springs) is not placed by a heightmap but cuts and fills just as much:
+    # it too keeps clear of structure chunks. Ores and seams only replace rock and stay.
+    ore_like = any(w in name for w in ('ore', 'seams', 'veins'))
+    if (any(isinstance(m, dict) and m.get('type') == 'minecraft:heightmap' for m in placement) or not ore_like) \
+            and not any(isinstance(m, dict) and m.get('type') == 'noctis:outside_structure' for m in placement):
         placement = [{'type': 'noctis:outside_structure'}] + list(placement)
     PF[name] = {'feature': (G + name) if configured is not None else configured_ref[name], 'placement': placement}
 

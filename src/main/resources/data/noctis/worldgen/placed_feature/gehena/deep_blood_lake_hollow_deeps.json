@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/deep_blood_lake_hollow_deeps",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 3
     },

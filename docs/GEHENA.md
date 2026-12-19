@@ -63,3 +63,7 @@ Distinct surface biomes within 3000 blocks of a point: 11 in every sample (befor
 ## Hand checks in game
 
 See TESTING.md, "Gehena generation".
+
+## Features stay outside structures (19/12/2026)
+
+Non-ore placed features of Gehena and the Limiar (lakes, pillars, stalactites, spikes, crystal fields, geodes, springs, deco) carry the `noctis:outside_structure` placement. Before, about 85 of them could cut through buildings. The start census itself found no overlaps (docs/GENERATION.md).

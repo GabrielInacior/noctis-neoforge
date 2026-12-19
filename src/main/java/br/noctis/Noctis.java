@@ -97,6 +97,7 @@ public class Noctis {
   public Noctis(IEventBus bus, net.neoforged.fml.ModContainer container) {
     container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Config.SPEC);
     Spread.init(bus);
+    Grounded.init(bus);
     for (int i = 0; i < IDS.length; i++) {
       int id = i;
       relics.add(ITEMS.registerItem(IDS[i], p -> new Ritual(p.stacksTo(1), id)));
@@ -135,7 +136,6 @@ public class Noctis {
     Chandeliers.init();
     Hall.init(bus);
     StructureFree.init(bus);
-    DryJigsaw.init(bus);
     Hellfire.init(bus);
     Blood.init(bus);
     Eggs.init(bus);

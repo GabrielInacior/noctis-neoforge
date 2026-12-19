@@ -503,3 +503,43 @@ The lamp-spacing step of `street_pass.py` only looked at the dominant street lay
 - The 31 + 10 + 1 pockets of unlisted cells (see 2) and the three 5-cell tower tops of vharn_citadel and the 8-cell room of vesper_city: no candidate way in without breaking a wall that a ladder, flight or door cannot hang on.
 - sunken_cathedral spawners; second and third spawners of ember_bastion, vharn_citadel and nyx_sanctum (no clear patch).
 - The `rmBare` and `rmNoFn` counts of the spawner rooms were not measured (the structures have no room log).
+
+## Twelfth batch: Countess Maren's castle as a household, and the castle kit (19/12/2026)
+
+Owner complaint: giant structures that are empty, with no loot, no rooms, no content. One structure was rebuilt with great care: `crimson_castle` (Overworld, vampire clan, boss Countess Maren). The method is a kit, so the next castle can use it. It is **not** applied to any other structure.
+
+### Measured (tools/emptiness.py crimson_castle, stitched grid of the 18 templates)
+
+| | before | after |
+|---|---|---|
+| indoor cells | 17433 | 17153 |
+| furnishing blocks per 1000 indoor cells | 24.3 | 82.1 |
+| distinct furnishing kinds | 32 | 43 |
+| soft decor per 1000 | 93.1 | 116.9 |
+| containers per 1000 / chests with loot | 1.5 / 17 | 7.0 / 41 |
+| story carriers (signs, lecterns, shelves) | not counted | 281 |
+| bare share (no furnishing within 2 cells) | 47.9% | about 41% |
+| recorded rooms | 13 | 46 |
+
+The bare share stays high on purpose-built empties: the throne hall (the boss arena, untouched), the flooded cistern, the tower shafts and the ground ring round the arena.
+
+### Pipeline
+
+- `tools/dungeons.py crimson_castle()` still builds the shell (crag, curtain wall, towers, keep, bailey buildings, dungeon). The old `furnish()` calls and the `dungeon_rooms.register('crimson_castle')` block are gone.
+- `tools/castle_maren.py dress(t, P)` is the hook (`dungeon_dress.ZONES['crimson_castle']`), run after the shell and before the lamp, chest and orientation passes. It lists rooms as rectangles per storey (`KEEP`, `CHAPEL`, `EAST0`, `EAST1`, the dungeon blocks), partitions walls between them, cuts doorways, floors, beams, furnishes each room with a function and hangs the doors last.
+- `tools/castle_kit.py` is the reusable part: `Kit.partition` (walls from a rectangle list), `opening`/`hang` (doors queued so zones see the entries), `floor`, `beams`, `zone`, `islands` (free-standing groups on a staggered grid: tables, desks, sofas, coffins, cages, stacks of shelves), `scatter`, `sign`, `lectern`, `frame` (item frames), `chest` (loot table `castle/<name>`, optional vanilla `lock` component keyed to an item), `carve` lives in castle_maren. Everything is hash-seeded so the variants of a tile agree at the seams.
+- Text: `tools/castle_lore.py` (English first, Portuguese beside it; 105 keys `noctis.misc.castle.*`, signs and book pages are translation keys). Loot: `tools/castle_loot.py` writes 20 tables under `data/noctis/loot_table/chests/castle/`. `generate.py` runs both before `dungeons.py`.
+- Regenerate: `python tools/dungeons.py crimson_castle --no-gallery`, `python tools/chandelier_dressing.py crimson_castle`, then the lint order (prop, support, prop, solid_repair, structure_repair, structure_lint, check, check_dungeons, audit_structures), then `python tools/spacing.py` and `python tools/grounding.py` because dungeons.py rewrites the structure JSON.
+
+### Rooms (template coordinates, floors y 30 / 39 / 48 / 57)
+
+- Keep, first floor: the Long Gallery round the throne hall, item frames with heads at two heights (the casts of faces) and one empty frame with its sign ("Reserved for the last sitting"), benches, candelabra, runners.
+- Keep, second floor: west stair hall, Chancery (ledgers, strongboxes), Great Hall (feast tables, high seat and braziers), east stair hall, War Room, Library, Map Room, hidden Study.
+- Keep, third floor: the Countess's wing (landing, Atelier of Casts, dressing room, oratory, bedchamber) and the east wing (Marshal's quarters with a guard post, counting house, strongroom, Treasury with three locked chests; the Marshal's chest holds the treasury key).
+- Bailey: chapel (nave with pews facing the altar, chancel, sacristy, reliquary), east range ground floor (guard hall with a guard post, armoury, kitchen, larder, barracks, stair), upper floor (dormitory, sewing room, infirmary), four courtyard strips of crates, barrels, benches, a cage, braziers.
+- Under the crag: cell hall (cages, benches, anvil, jailer's log), crypt (coffins along the south wall, gravestones, ossuary shelves, an empty alcove), vault, and a hidden cache cut into the rock south of the crypt, sealed with two blocks of cracked stone bricks that a pick opens (the jailer's log hints at it).
+- Not done: the four corner towers, the barbican guard rooms, the cistern walkways, a locked door with a lever (locks are on chests only, no redstone).
+
+### Rules the kit obeys
+
+No prop stands on a bottom slab or stair, nothing hangs from air, door fronts are reserved (cell doors found in a rectangle are reserved automatically), every piece has an access cell and `Zone.finish()` undoes pieces no one can reach. `furniture_wall` and the lint order must be 0; the four `stair_floating` roof stairs at y 67 of the keep were already there.

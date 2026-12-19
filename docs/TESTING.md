@@ -1,5 +1,25 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Merge with realms (19/12/2026)
+
+- **Observed in a real client** (scenes `genscan`, `realms`, `castlewalk`, seed 26012026, natural generation): Limiar, Gehena and Overworld scans as in the CHANGELOG (0 overlaps in both realms); pack camp, moon shrine, wolf den and the ashen warcamp found by the real generator in the Limiar and photographed; the crimson castle still generates at chunk 297,500 with its gate and great hall intact (`struct-merge-castle-*.png`, `struct-merge-limiar-*.png`).
+- **Test only:** `runGameTestServer` 4 of 4 after each merge (the Gehena exclusion test now expects at least six ranked sets and no monastery among them); `./gradlew build` jar has no preview, test or scene classes; `check.py`, `i18n.py` and `i18n_check.py` pass.
+- **Not verified:** the Ashen Warren (buried, layer 11) on `noctis:grounded` in a live world (one site accepted in the scan, not photographed); thornhide_grove and penitent_monastery produced no start in the scanned windows; wolf den interior and chests as in the realms notes; seeds other than 26012026; a dedicated server.
+- **Look at it once:** fly to a pack camp in the Limiar and check the bowl round it is not too deep; look at a moon shrine from the side for a stone skirt.
+
+## crimson_castle furnished (19/12/2026)
+
+- Observed in a real client (natural generation, seed 26012026, scene `castlewalk`, 67 cameras): the castle generated on a hill at chunk 297,500 with grounded limits fill/cut 24 (at 14 the one candidate in 700 chunks was refused, cut 22), every room photographed; `docs/gallery/struct-castle-contact-sheet.png` and `struct-castle-*.png`. Weak points seen: dark rooms, large cobwebs near walls, crypt and cell hall still wide and dim.
+- Observed as numbers: audit_structures 0 findings, dark cells 9.5%, structure_lint 0 apart from 4 roof stairs at y 67 that were already there; emptiness metric and benchmark in docs/STRUCTURE_BENCHMARK.md. Photographs before/after: `docs/gallery/struct-compare-ours-*.png` (flat world, templates placed alone).
+- Test-only: loot tables and lang keys load (client started, no errors seen); i18n_check ran.
+- Not verified: a locked treasury chest opening with the Marshal's key in the game (the `lock` component format was written from memory of the 26.1 codec); the loot of the 20 tables rolled in game; guard posts spawning Denizens in the barracks, guard hall and marshal's quarters; the pick-able cracked wall behind the crypt in survival; item frames with heads in the gallery (they are in the templates; entities were placed in the benchmark scene, check in a natural run); signs and book pages read in game; multiplayer; other seeds.
+
+## Grounded structures and spacing (19/12/2026)
+
+- GameTest: `GroundedTest` (survey accepts flat and gentle ground, refuses cliff, deep coast and a large pit; every surface structure is `noctis:grounded`). All 4 required tests pass.
+- Observed in a real client (natural generation, seed 26012026, scene `genscan`, R=260): before, 5 to 6 thousand loose blocks under the plague asylum and bone colosseum on steep ground; after, surface piece overlaps 53 to 5 and no site with a platform. Screenshots in `docs/gallery/struct-ground-*.png`.
+- Observed as numbers only: Gehena census, 0 overlaps over 91 starts and 6 seeds.
+- Not verified: the same site before and after (refused sites do not generate, so the pairs are different sites); a Gehena shot of a feature crossing a structure; other seeds in the Overworld; the raised limits for gallows_fort, witchfinder_spire and bone_colosseum (not rescanned); structures kept with beards (sunken_cathedral, Nether and End ones); that rarer hilly structures still feel right to the owner.
 ## Quest families and audience scenes (19/12/2026)
 
 - Test-only: `BacklogTest`, 389 checks, 0 failed; the five families, boss parley, audience scenes and the wander meetings of the Limiar.
