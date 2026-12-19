@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 /**
  * Preview scene {@code genscan} (never shipped): measures what natural generation really did.
  *
- * <p>Environment: NOCTIS_DIM (overworld|gehena), NOCTIS_SCAN_R (chunks from the origin, default 150), NOCTIS_FLOAT (comma list of
+ * <p>Environment: NOCTIS_DIM (overworld|gehena|limiar), NOCTIS_SCAN_R (chunks from the origin, default 150), NOCTIS_FLOAT (comma list of
  * structure ids whose surroundings are fully generated and tested for floating terrain, or "all"), NOCTIS_FLOAT_N (starts per id,
  * default 2), NOCTIS_SHOTS (1 to photograph each tested structure and its worst floating mass). Needs -PnoctisNatural -PnoctisNormal
  * and optionally -Dnoctis.seed through NOCTIS_SEED. Prints lines that start with "NOCTIS GENSCAN".
@@ -81,10 +81,11 @@ final class GenScan {
 
   static void scan(net.minecraft.server.level.ServerPlayer p) {
     var srv = p.level().getServer();
-    boolean gehena = env("NOCTIS_DIM", "overworld").equals("gehena");
-    ServerLevel level = gehena ? srv.getLevel(Gehena.KEY) : srv.getLevel(net.minecraft.world.level.Level.OVERWORLD);
+    String which = env("NOCTIS_DIM", "overworld");
+    boolean gehena = which.equals("gehena");
+    ServerLevel level = gehena ? srv.getLevel(Gehena.KEY) : which.equals("limiar") ? srv.getLevel(Noctis.REALM) : srv.getLevel(net.minecraft.world.level.Level.OVERWORLD);
     int R = Integer.parseInt(env("NOCTIS_SCAN_R", "150"));
-    String dim = gehena ? "gehena" : "overworld";
+    String dim = which.equals("limiar") ? "limiar" : gehena ? "gehena" : "overworld";
     var state = level.getChunkSource().getGeneratorState();
     var gen = level.getChunkSource().getGenerator();
     var rnd = level.getChunkSource().randomState();
