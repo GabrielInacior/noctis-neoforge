@@ -61,6 +61,9 @@ final class Flora {
   static final int[] SAND_DUST = {0x7a1420, 0xd8cfb4, 0x4a4444, 0xe4e0d8, 0xc89a4a, 0x3a2622};
   /** Snow and ice of the Glacier of Sorrow and the Frozen Catacombs. */
   static final String[] FROST = {"rime_snow_block", "rime_snow", "sorrow_ice", "packed_sorrow_ice", "wailing_ice"};
+  /** Blood-stained ground of the pale biomes (tools/gehena_blood.py): the glacier, bone desert, dunes and lake shores are vampires' country too. */
+  static final String[] BLOOD_GROUND = {"bloodrime", "frozen_blood", "stained_bone_sand", "rust_sand", "crimson_moss", "rust_sandstone", "stained_ivorite"};
+  static final int[] BLOOD_DUST = {0, 0, 0x7e5a50, 0x7e3220, 0, 0, 0};
   /** Rock that replaces deepslate, obsidian, basalt, blackstone, magma, mud and mushroom stems. */
   static final String[] ROCKS = {
     "abyssal_slate", "cobbled_abyssal_slate", "gloomglass", "weeping_gloomglass", "ashen_basalt", "polished_ashen_basalt",
@@ -191,6 +194,20 @@ final class Flora {
       MapColor c = new MapColor[] {MapColor.COLOR_RED, MapColor.SAND, MapColor.COLOR_GRAY, MapColor.SNOW, MapColor.COLOR_ORANGE, MapColor.COLOR_BLACK}[i];
       reg(SANDS[i], p -> new ColoredFallingBlock(dust, p), p -> p.mapColor(c).strength(gravel ? .6f : .5f)
           .sound(gravel ? SoundType.GRAVEL : ash ? ASH_STEP : SoundType.SAND));
+    }
+    for (int i = 0; i < BLOOD_GROUND.length; i++) {
+      String id = BLOOD_GROUND[i];
+      switch (id) {
+        case "stained_bone_sand", "rust_sand" -> {
+          var dust = new net.minecraft.util.ColorRGBA(BLOOD_DUST[i]);
+          reg(id, p -> new ColoredFallingBlock(dust, p), p -> p.mapColor(id.startsWith("rust") ? MapColor.COLOR_RED : MapColor.TERRACOTTA_PINK).strength(.5f).sound(SoundType.SAND));
+        }
+        case "bloodrime" -> reg(id, Block::new, p -> p.mapColor(MapColor.TERRACOTTA_PINK).strength(.2f).sound(SoundType.SNOW));
+        case "frozen_blood" -> reg(id, Block::new, p -> p.mapColor(MapColor.CRIMSON_NYLIUM).friction(.98f).strength(.5f).sound(ICE_STEP));
+        case "crimson_moss" -> reg(id, Block::new, p -> p.mapColor(MapColor.CRIMSON_NYLIUM).strength(.1f).sound(SoundType.MOSS));
+        case "rust_sandstone", "stained_ivorite" -> reg(id, Block::new, p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(.8f).requiresCorrectToolForDrops().sound(SoundType.STONE));
+        default -> throw new IllegalStateException(id);
+      }
     }
     reg("rime_snow_block", Block::new, p -> p.mapColor(MapColor.SNOW).strength(.2f).sound(SoundType.SNOW));
     reg("rime_snow", SnowLayerBlock::new, p -> p.mapColor(MapColor.SNOW).replaceable().forceSolidOff().randomTicks().strength(.1f)

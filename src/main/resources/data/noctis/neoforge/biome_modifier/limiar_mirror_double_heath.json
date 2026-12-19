@@ -1,7 +1,8 @@
 {
   "type": "neoforge:add_spawns",
   "biomes": [
-    "noctis:pale_heath"
+    "noctis:pale_heath",
+    "noctis:fang_thicket"
   ],
   "spawners": {
     "type": "noctis:mirror_double",

@@ -355,6 +355,7 @@
     "noctis:ghostwood_door",
     "noctis:ghostwood_trapdoor",
     "noctis:ghostwood_button",
-    "noctis:ghostwood_pressure_plate"
+    "noctis:ghostwood_pressure_plate",
+    "noctis:elderwood_log"
   ]
 }

@@ -109,6 +109,11 @@ final class Limiar {
       reg(PLANTS[i], Flora.Plant::new, p -> p.noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)
           .lightLevel(s -> light).pushReaction(PushReaction.DESTROY));
     }
+    // ---- the forests (tools/limiar_forest.py): the dark bark of the Elder trees, the moon fern and the hanging moon vine
+    reg("elderwood_log", RotatedPillarBlock::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(2.4f).sound(SoundType.WOOD));
+    reg("moon_fern", Flora.Plant::new, p -> p.noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)
+        .lightLevel(s -> 1).pushReaction(PushReaction.DESTROY));
+    reg("moon_vine", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.CAVE_VINES).lightLevel(s -> 4).pushReaction(PushReaction.DESTROY));
     reg(MOSS, CarpetBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(.1f).noOcclusion().sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY));
     // ---- glass, monolith, lamp
     reg(GLASS, TransparentBlock::new, p -> p.strength(.4f).sound(SoundType.GLASS).noOcclusion().isValidSpawn((s, l, q, e) -> false)

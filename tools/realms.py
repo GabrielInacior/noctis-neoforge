@@ -22,10 +22,10 @@ def put(p, v):
 
 # ---------------------------------------------------------------- 1. werewolf packs in the Limiar
 PACKS = {
-    'young_werewolf': (['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood'], 14, 2, 4),
-    'wild_werewolf': (['silverwood', 'wraith_moors', 'glass_cliffs'], 10, 1, 2),
-    'scarred_werewolf': (['wraith_moors', 'glass_cliffs', 'silverwood'], 5, 1, 1),
-    'packlord_werewolf': (['wraith_moors', 'silverwood'], 1, 1, 1),
+    'young_werewolf': (['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood', 'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove'], 14, 2, 4),
+    'wild_werewolf': (['silverwood', 'wraith_moors', 'glass_cliffs', 'moon_pinewood', 'fang_thicket', 'rootfall'], 10, 1, 2),
+    'scarred_werewolf': (['wraith_moors', 'glass_cliffs', 'silverwood', 'fang_thicket', 'rootfall'], 5, 1, 1),
+    'packlord_werewolf': (['wraith_moors', 'silverwood', 'fang_thicket', 'rootfall'], 1, 1, 1),
 }
 
 
@@ -40,10 +40,10 @@ def packs():
 S = D / 'worldgen/structure_set'
 TAGS = D / 'tags/worldgen/biome/has_structure'
 LIMIAR_HOLDS = {   # structure -> Limiar biomes. Oona, Hesper and Dagan sit in the borderland; the Ashen warcamp is the pack hold
-    'moonhowl_circle': ['pale_heath', 'shrine_downs'],
-    'thornhide_grove': ['silverwood'],
-    'ashen_warren': ['wraith_moors', 'glass_cliffs'],
-    'ashen_warcamp': ['wraith_moors', 'pale_heath', 'glass_cliffs'],
+    'moonhowl_circle': ['pale_heath', 'shrine_downs', 'moon_pinewood'],
+    'thornhide_grove': ['silverwood', 'rootfall', 'mist_grove'],
+    'ashen_warren': ['wraith_moors', 'glass_cliffs', 'fang_thicket'],
+    'ashen_warcamp': ['wraith_moors', 'pale_heath', 'glass_cliffs', 'fang_thicket'],
 }
 GEHENA_SETS = {'gehena_cities', 'giants_gehena', 'ashen_warren', 'seraph_gate', 'sunken_cathedral', 'dynasties', 'gehena_ruins'}
 OVERWORLD_PENITENT = ['badlands', 'eroded_badlands', 'wooded_badlands', 'desert', 'savanna', 'savanna_plateau']
@@ -56,6 +56,19 @@ LIMIAR_SPACING = {'ashen_warcamp': (96, 60, 51740010), 'ashen_warren': (80, 48, 
 
 def read(p):
     return json.loads(p.read_text(encoding='utf-8'))
+
+
+EXTRA_SPAWNS = {   # the other Limiar kinds follow the forests too (file -> forests added)
+    'limiar_lantern_moth_silverwood': ['mist_grove', 'rootfall'], 'limiar_silver_stag': ['moon_pinewood', 'mist_grove'],
+    'limiar_mirror_double_heath': ['fang_thicket'], 'limiar_mist_weaver_marsh': ['mist_grove']}
+
+
+def forest_spawns():
+    for f, extra in EXTRA_SPAWNS.items():
+        p = D / 'neoforge/biome_modifier' / (f + '.json')
+        d = read(p)
+        d['biomes'] = list(dict.fromkeys(d['biomes'] + ['noctis:' + b for b in extra]))
+        put(p, d)
 
 
 def holds():
@@ -114,6 +127,7 @@ def ruins():
 
 def main():
     packs()
+    forest_spawns()
     holds()
     ruins()
     print('realms pass done')

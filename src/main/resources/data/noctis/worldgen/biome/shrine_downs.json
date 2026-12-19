@@ -69,7 +69,9 @@
       "noctis:limiar/wolf_statues",
       "noctis:limiar/rune_stones",
       "noctis:limiar/kill_cairns",
-      "noctis:limiar/wild_hearths"
+      "noctis:limiar/wild_hearths",
+      "noctis:limiar/tors_few",
+      "noctis:limiar/pack_trails_few"
     ],
     [],
     [
@@ -96,7 +98,11 @@
       "noctis:limiar/downs_trees",
       "noctis:limiar/moor_pines",
       "noctis:limiar/downs_flora",
-      "noctis:limiar/lantern_flowers"
+      "noctis:limiar/lantern_flowers",
+      "noctis:limiar/lone_elders",
+      "noctis:limiar/moonflower_fields",
+      "noctis:limiar/elder_trees_some",
+      "noctis:limiar/pines_few"
     ],
     []
   ],

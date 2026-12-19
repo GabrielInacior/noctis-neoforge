@@ -38,10 +38,10 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "noctis:rime_snow_block",
+              "noctis:bloodrime",
+              "noctis:frozen_blood",
               "noctis:rimeslate",
-              "noctis:packed_sorrow_ice",
-              "noctis:pale_loam"
+              "noctis:charnel_loam"
             ],
             "offset": [
               0,

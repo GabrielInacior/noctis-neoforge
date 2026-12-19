@@ -29,9 +29,9 @@ S.COL[:0] = [('frost_tent', (150, 120, 90)), ('fur_block', (120, 96, 72)), ('bon
              ('frost_moon', (200, 215, 240)), ('bone_totem', (214, 206, 184)), ('sharpened_stake', (110, 84, 64)), ('frost_lamp_shroom', (120, 200, 190))]
 
 BIOMES = {
-    'pack_camp': ['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood'],
-    'moon_shrine': ['wraith_moors', 'pale_heath', 'glass_cliffs'],
-    'wolf_den': ['wraith_moors', 'silverwood', 'glass_cliffs'],
+    'pack_camp': ['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood', 'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove'],
+    'moon_shrine': ['wraith_moors', 'pale_heath', 'glass_cliffs', 'moon_pinewood', 'silverwood', 'mist_grove'],
+    'wolf_den': ['wraith_moors', 'silverwood', 'glass_cliffs', 'rootfall', 'fang_thicket', 'moon_pinewood'],
 }
 SETS = {'limiar_packs': ([('pack_camp', 3), ('moon_shrine', 2), ('wolf_den', 2)], 52, 30, 71140010)}
 G = 3
@@ -152,6 +152,13 @@ def pack_camp():
     t.put(c + 10, G + 1, c - 2, L('cobbled_gloamstone'))
     t.put(c + 10, G + 2, c - 2, L('cobbled_gloamstone'))
     t.put(c + 10, G + 3, c - 2, prop('werewolf_head_pike', 'west'))
+    # bales of fur stacked by the biggest tent, glow shrooms for the night watch, a second hide drum by the fire
+    for dx, dz, hh in ((6, 9, 2), (7, 9, 1), (6, 10, 1)):
+        for y in range(G + 1, G + 1 + hh):
+            t.put(c + dx, y, c + dz, L('fur_block'))
+    for dx, dz in ((-6, -2), (5, 5), (-9, 4), (9, -4), (0, 7)):
+        t.put(c + dx, G + 1, c + dz, prop('frost_lamp_shroom', 'north'))
+    t.put(c - 3, G + 1, c - 2, prop('hide_drum', 'east'))
     scatter(t, [(x, z) for x in range(29) for z in range(29) if 8 < math.hypot(x - c, z - c) < 12], [L('mist_moss'), L('silverbloom'), L('wisp_reed')], 10, G + 1)
     return anchor(t)
 
@@ -211,6 +218,15 @@ def moon_shrine():
         t.put(c + dx, G + 2, c + dz, prop('frost_brazier', 'north'))
     t.chest(c, G + 1, c - 3, 'dungeons/werewolf_den_rich', 'south')
     spawn(t, c + 3, G + 1, c - 2, 'scarred_werewolf', count=1, nearby=2)
+    # planters of moon flowers on the diagonals, pikes with the heads of rivals at the stair, offerings of bone round the plinth
+    for dx, dz in ((-5, 2), (5, 2), (-2, -5), (2, -5)):
+        t.put(c + dx, G + 1, c + dz, L('gloamstone_bricks'))
+        t.put(c + dx, G + 2, c + dz, L('spirit_lantern') if (dx + dz) % 2 else L('silverbloom'))
+    for dx in (-2, 2):
+        t.put(c + dx, G + 1, c + 9, L('cobbled_gloamstone'))
+        t.put(c + dx, G + 2, c + 9, prop('werewolf_head_pike', 'south'))
+    for dx, dz in ((-2, 2), (2, 2), (0, 2)):
+        t.put(c + dx, G + 1, c + dz, prop('bone_pile', r.choice(['north', 'east', 'south', 'west'])))
     scatter(t, [(x, z) for x in range(25) for z in range(25) if 8 < math.hypot(x - c, z - c) < 11.6], [L('silverbloom'), L('mist_moss'), L('wisp_reed'), L('glow_caps')], 9, G + 1)
     return anchor(t)
 
@@ -262,6 +278,27 @@ def wolf_den():
     t.put(c + 4, G + 1, c + 2, prop('frost_lamp_shroom', 'north'))
     t.chest(c, G + 1, c - 4, 'dungeons/werewolf_den_rich', 'south')
     spawn(t, c + 3, G + 1, c - 3, 'wild_werewolf', count=2, nearby=4, rng=16)
+    # the larder: an alcove cut into the west wall, with drying racks, pelts and a cache
+    for x in range(c - 9, c - 5):
+        for z in range(c - 2, c + 3):
+            t.put(x, G, z, L('gloam_peat'))
+            for y in range(G + 1, G + 4):
+                t.put(x, y, z, 'air')
+    t.put(c - 9, G + 1, c, prop('frost_drying_rack', 'east'))
+    t.put(c - 9, G + 1, c - 2, prop('frost_pelt_rack', 'east'))
+    t.put(c - 9, G + 1, c + 2, prop('frost_drying_rack', 'east'))
+    t.chest(c - 8, G + 1, c + 2, 'dungeons/werewolf_den_common', 'north')
+    t.put(c - 7, G + 1, c - 2, prop('bone_pile', 'east'))
+    t.put(c - 8, G + 1, c - 2, prop('frost_lamp_shroom', 'north'))
+    # a skull of a rival on a block of stone by each side of the chamber, bones on the floor, moon vines hanging from the roof
+    for dx, dz in ((-5, -1), (5, 0)):
+        t.put(c + dx, G + 1, c + dz, L('cobbled_gloamstone'))
+        t.put(c + dx, G + 2, c + dz, prop('wolf_skull_trophy', 'east' if dx < 0 else 'west'))
+    for dx, dz in ((-2, 1), (2, -2), (1, 2)):
+        t.put(c + dx, G + 1, c + dz, prop('bone_pile', r.choice(['north', 'east', 'south', 'west'])))
+    for dx, dz in ((-3, -3), (3, -3), (-3, 3), (3, 3), (0, -3), (-1, 3), (2, 0), (-2, 0)):
+        if math.hypot(dx, dz) < 4.0:
+            t.put(c + dx, G + 4, c + dz, L('moon_vine'))
     # standing stones and a cairn on the crown, so that the mound is a place and not a pile
     for dx, dz, h in ((-4, -3, 4), (3, -4, 3), (5, 2, 3), (-5, 3, 2)):
         top = G + 8

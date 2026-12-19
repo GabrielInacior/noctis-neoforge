@@ -7,7 +7,9 @@
         "noctis:pale_sod",
         "noctis:bone_sand",
         "noctis:ivorite",
-        "noctis:pale_loam"
+        "noctis:pale_loam",
+        "noctis:stained_bone_sand",
+        "noctis:blood_sand"
       ]
     },
     "state": {

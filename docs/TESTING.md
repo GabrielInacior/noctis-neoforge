@@ -17,6 +17,21 @@
 
 - Test-only: `BacklogTest`, 389 checks, 0 failed; the five families, boss parley, audience scenes and the wander meetings of the Limiar.
 - Not verified: an escort walked in the client, a defence with a real raid, a masquerade witness, a rivalry choice, a succession; the audience from a house Elder in play; multiplayer.
+## Realms 3: the Limiar forest (19/12/2026, branch wt/realms)
+
+- **Implemented:** five forests, eight tree generators, three blocks, plateau fixes, spawns and structures in the new biomes.
+- **Observed (real client, natural generation, seeds 26012026 and 777):** the Elder Wood and Rootfall ground views show trunks four wide, buttress roots, fallen giants and root arches; the Pinewood shows tall bare trunks under tiered crowns; the Thicket shows thorn trees with hanging vines; one `Can't keep up` warning during a six-biome tour.
+- **Not verified:** walking into a hollow trunk and through a root arch; moon vines climbed; chunk-generation time of a giant-heavy region (not measured); the Mist Grove's pools; a pack camp, Moon Shrine or Wolf Den inside a forest (the structure pass is the next commit); werewolf packs spawning in the forests; trees across chunk borders (the writer is bounded, no seam was looked for).
+- **Pads (observed, real client, seeds 26012026 and 777):** all three wolf structures stand in a clean clearing, the slopes round them blend; interiors walked with a spectator at floor level and shot from three sides. **Not verified:** a survival player walking the den, the spawners (cadence, three young wolves at the camp), structure generation at a steeper site, chest loot of the larder.
+- **Open it once:** fly over the Elder Wood and Rootfall Hollow, enter a hollow trunk, climb a moon vine, break an Elderwood Log and craft planks, check that no leaves decay after a day.
+
+## Realms 2: vampiric Gehena ground (19/12/2026, branch wt/realms)
+
+- **Implemented:** seven blood ground blocks, surface rules and features for six biomes, five new wonders (arch, gallows, dead tree, blood vein, skull heap), redder light.
+- **Observed (real client, natural generation, seeds 26012026 and 777):** glacier is a frozen blood sea, dunes read rust-red, mirror lakes show blood lakes, ivory and salt are improved but still the greyest; see REALMS 3c for what is weak.
+- **Passed:** `./gradlew build`, `runGameTestServer` (all required tests), `check.py`, `i18n_check.py` (0 errors for pt_br; other languages' errors predate this), `prop_lint`, `support_lint`, `guide_check`, jar holds no preview or test classes.
+- **Inferred / not verified:** falling Stained Bone Sand and Rust Sand under structures in play; the Catacombs floor blocks inside the actual catacomb structures; Enderman pick-up of the new blocks; performance of the veins and heaps at world scale.
+- **Open it once:** walk the glacier and the dunes, break each new block (tool needed for the stones), jump on Frozen Blood (it is slippery), check the arch's lantern and chain.
 
 ## Realms: Limiar werewolf country and vampire Gehena (19/12/2026, branch wt/realms)
 

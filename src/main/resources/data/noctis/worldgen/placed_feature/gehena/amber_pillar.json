@@ -52,8 +52,8 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "noctis:dune_sand",
-              "noctis:dunesandstone"
+              "noctis:rust_sand",
+              "noctis:rust_sandstone"
             ],
             "offset": [
               0,

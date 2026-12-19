@@ -19,9 +19,15 @@
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
-          "type": "minecraft:wax_on"
+          "type": "minecraft:crimson_spore"
         },
-        "probability": 0.006
+        "probability": 0.008
+      },
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.004
       }
     ],
     "minecraft:visual/fog_color": "#98402a",
@@ -51,7 +57,12 @@
     [
       "noctis:gehena/fallen_bones_rare",
       "noctis:gehena/ruin_pillar",
-      "noctis:gehena/amber_pillar"
+      "noctis:gehena/amber_pillar",
+      "noctis:gehena/blood_veins",
+      "noctis:gehena/gothic_arches",
+      "noctis:gehena/gallows_rare",
+      "noctis:gehena/dead_trees",
+      "noctis:gehena/skull_heaps"
     ],
     [],
     [
@@ -72,6 +83,7 @@
     [
       "noctis:gehena/dunecypress_groves",
       "noctis:gehena/dune_flora",
+      "noctis:gehena/gore_litter",
       "noctis:gehena/bone_litter_rare",
       "noctis:gehena/skull_spikes"
     ],

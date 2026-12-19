@@ -36,17 +36,17 @@ final class Purity {
     KITS.put("weeping_grove", new Kit("gravemoss_sod", "grave_loam", "blood_sand", "ember_gravel", "blood_mud", "gravemire"));
     KITS.put("sanguine_sea", new Kit("gore_sod", "charnel_loam", "blood_sand", "bone_sand", "blood_mud", "bloodcoral_rock"));
     KITS.put("charnel_fields", new Kit("gore_sod", "charnel_loam", "bone_sand", "bone_sand", "blood_mud", "abyssal_slate"));
-    KITS.put("ivory_wastes", new Kit("pale_sod", "pale_loam", "bone_sand", "bone_sand", "silver_loam", "ivorite"));
-    KITS.put("mirror_lakes", new Kit("glimmer_sod", "silver_loam", "bone_sand", "bone_sand", "silver_loam", "mirrorstone"));
+    KITS.put("ivory_wastes", new Kit("crimson_moss", "charnel_loam", "stained_bone_sand", "bone_sand", "blood_mud", "ivorite"));
+    KITS.put("mirror_lakes", new Kit("crimson_moss", "blood_mud", "stained_bone_sand", "bone_sand", "blood_mud", "mirrorstone"));
     KITS.put("ember_fen", new Kit("cinder_sod", "char_loam", "ember_gravel", "ember_gravel", "char_loam", "cinderslate"));
     KITS.put("obsidian_spires", new Kit("nightstone", "nightstone", "ash_sand", "ash_sand", "nightstone", "spirestone"));
-    KITS.put("glacier_of_sorrow", new Kit("rime_snow_block", "pale_loam", "bone_sand", "bone_sand", "pale_loam", "rimeslate"));
-    KITS.put("salt_of_ashes", new Kit("salt_sand", "salt_sand", "salt_sand", "salt_sand", "ash_sand", "saltstone"));
-    KITS.put("penitent_dunes", new Kit("pale_sod", "pale_loam", "dune_sand", "salt_sand", "pale_loam", "dunesandstone"));
+    KITS.put("glacier_of_sorrow", new Kit("bloodrime", "charnel_loam", "stained_bone_sand", "bone_sand", "blood_mud", "rimeslate"));
+    KITS.put("salt_of_ashes", new Kit("blood_sand", "charnel_loam", "blood_sand", "salt_sand", "ash_sand", "saltstone"));
+    KITS.put("penitent_dunes", new Kit("crimson_moss", "charnel_loam", "rust_sand", "blood_sand", "blood_mud", "rust_sandstone"));
     KITS.put("vein_caverns", new Kit("gore_sod", "charnel_loam", "blood_sand", "bone_sand", "blood_mud", "veinrock"));
     KITS.put("flesh_maw", new Kit("gore_sod", "charnel_loam", "blood_sand", "bone_sand", "blood_mud", "flesh_block"));
-    KITS.put("hollow_deeps", new Kit("pale_sod", "pale_loam", "bone_sand", "bone_sand", "silver_loam", "hollowstone"));
-    KITS.put("frozen_catacombs", new Kit("rime_snow_block", "pale_loam", "bone_sand", "bone_sand", "pale_loam", "catacomb_slate"));
+    KITS.put("hollow_deeps", new Kit("crimson_moss", "charnel_loam", "stained_bone_sand", "bone_sand", "blood_mud", "hollowstone"));
+    KITS.put("frozen_catacombs", new Kit("bloodrime", "charnel_loam", "stained_bone_sand", "bone_sand", "blood_mud", "catacomb_slate"));
 
     for (Block b : new Block[] {Blocks.GRASS_BLOCK, Blocks.MYCELIUM, Blocks.PODZOL, Blocks.CRIMSON_NYLIUM, Blocks.WARPED_NYLIUM, Blocks.MOSS_BLOCK})
       ROLES.put(b, Role.SOD);
@@ -89,10 +89,10 @@ final class Purity {
           case COBBLED_SLATE -> "cobbled_abyssal_slate";
           case BASALT -> "ashen_basalt";
           case SMOOTH_BASALT -> "smooth_ashen_basalt";
-          case SNOW -> "rime_snow_block";
+          case SNOW -> biome.equals("frozen_catacombs") || biome.equals("glacier_of_sorrow") ? "bloodrime" : "rime_snow_block";
           case SNOW_LAYER -> "rime_snow";
           case ICE -> "sorrow_ice";
-          case PACKED_ICE -> "packed_sorrow_ice";
+          case PACKED_ICE -> biome.equals("glacier_of_sorrow") ? "frozen_blood" : "packed_sorrow_ice";
           case BLUE_ICE -> "wailing_ice";
         });
   }

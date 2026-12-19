@@ -5,6 +5,10 @@
    "text": "Creatures of the Overworld roster that live in Gehena are scaled to the depth tier of the biome: health times 8, 12 or 16 and damage times 4, 5 or 6 for tier 1, 2 and 3. The natives are built for their tier."
   },
   {
+   "t": "p",
+   "text": "Every land of Gehena is blood country: the glacier is a frozen sea of blood, the Ivory Wastes a bone desert stained rust, the Mirror Lakes black glass around lakes of blood, the Salt of Ashes burnt flats and the Penitent Dunes drifts of dried blood. Veins of flesh run through the ground, ruined gothic arches and gallows stand over it, dead trees grip it and heaps of skulls mark where something fed."
+  },
+  {
    "t": "table",
    "head": [
     "Biome",
@@ -23,7 +27,7 @@
      "Weeping Grove",
      "Court of Thorns",
      "=1",
-     "Gravemoss sod, grave loam, gravemire"
+     "Crimson moss, gravemoss sod, grave loam, gravemire"
     ],
     [
      "Sanguine Sea",
@@ -41,19 +45,19 @@
      "Mirror Lakes",
      "Pale Dynasty",
      "=1",
-     "Glimmer sod, silver loam, mirrorstone"
+     "Crimson moss, nightstone, polished nightstone, blood mud"
     ],
     [
      "Ivory Wastes",
      "Pale Dynasty",
      "=2",
-     "Pale sod, pale loam, ivorite"
+     "Stained bone sand, stained ivorite, bone mass, charnel loam"
     ],
     [
      "Glacier of Sorrow",
      "Ashen Pack",
      "=2",
-     "Rime snow, pale loam, rimeslate"
+     "Bloodrime, frozen blood, rimeslate"
     ],
     [
      "Obsidian Spires",
@@ -65,13 +69,13 @@
      "Salt of Ashes",
      "Penitent Order",
      "=2",
-     "Salt sand, saltstone"
+     "Blood sand, ash sand, stained bone sand, saltstone"
     ],
     [
      "Penitent Dunes",
      "Penitent Order",
      "=2",
-     "Pale sod, dune sand, dunesandstone"
+     "Rust sand, blood sand, rust sandstone"
     ],
     [
      "Charnel Fields",
@@ -101,7 +105,7 @@
      "Frozen Catacombs",
      "Ashen Pack",
      "=3",
-     "Rime snow, catacomb slate"
+     "Bloodrime, frozen blood, catacomb slate"
     ]
    ]
   },
