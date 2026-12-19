@@ -7983,13 +7983,12 @@
 0.06
 ],
 "item/arcanum_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-2.66
+1.16
 ],
 "item/arcanum_grand_chandelier": [
 "FAIL",
@@ -8086,22 +8085,21 @@
 0.5
 ],
 "item/ascendant_arcanum_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "area+",
 "hue+"
 ],
-1.32
+0.81
 ],
 "item/ascendant_arcanum_helmet": [
 "PASS",
 [
 "tones+",
-"area-",
-"coh-"
+"area-"
 ],
-1.14
+0.56
 ],
 "item/ascendant_arcanum_leggings": [
 "PASS",
@@ -8140,15 +8138,14 @@
 "ramp+",
 "contr+"
 ],
-3.27
+1.24
 ],
 "item/ascendant_bjorn_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-1.5
+0.5
 ],
 "item/ascendant_bloodmaw_blade": [
 "PASS",
@@ -8173,19 +8170,16 @@
 0.05
 ],
 "item/ascendant_bloodmaw_helmet": [
-"FAIL",
+"PASS",
 [
 "ramp+"
 ],
-2.0
+1.0
 ],
 "item/ascendant_bloodmaw_leggings": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-1.5
+"PASS",
+[],
+0.0
 ],
 "item/ascendant_dawn_blade": [
 "PASS",
@@ -8216,7 +8210,7 @@
 "coh-",
 "contr+"
 ],
-2.45
+1.44
 ],
 "item/ascendant_dawn_leggings": [
 "FAIL",
@@ -8224,7 +8218,7 @@
 "tones+",
 "ramp+"
 ],
-2.5
+1.5
 ],
 "item/ascendant_draugr_blade": [
 "PASS",
@@ -8236,12 +8230,11 @@
 0.54
 ],
 "item/ascendant_draugr_boots": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-1.5
+0.5
 ],
 "item/ascendant_draugr_chestplate": [
 "PASS",
@@ -8249,24 +8242,21 @@
 "tones+",
 "area+"
 ],
-1.03
+0.53
 ],
 "item/ascendant_draugr_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "contr+"
 ],
-1.59
+0.08
 ],
 "item/ascendant_draugr_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-4.5
+0.5
 ],
 "item/ascendant_frost_blade": [
 "PASS",
@@ -8278,37 +8268,34 @@
 ],
 "item/ascendant_frost_boots": [
 "PASS",
-[
-"ramp+"
-],
-1.0
+[],
+0.0
 ],
 "item/ascendant_frost_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
+"coh+",
 "rim-"
 ],
-3.34
+0.86
 ],
 "item/ascendant_frost_helmet": [
 "FAIL",
 [
-"ramp+",
-"contr+"
-],
-4.19
-],
-"item/ascendant_frost_leggings": [
-"FAIL",
-[
 "tones+",
 "ramp+",
 "contr+"
 ],
-4.01
+1.72
+],
+"item/ascendant_frost_leggings": [
+"PASS",
+[
+"tones+"
+],
+0.5
 ],
 "item/ascendant_gunwarden_blade": [
 "PASS",
@@ -8328,13 +8315,12 @@
 1.01
 ],
 "item/ascendant_gunwarden_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+"
 ],
-1.76
+0.76
 ],
 "item/ascendant_gunwarden_helmet": [
 "PASS",
@@ -8385,15 +8371,12 @@
 "coh-",
 "contr+"
 ],
-4.44
+1.77
 ],
 "item/ascendant_lilin_leggings": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-1.5
+"PASS",
+[],
+0.0
 ],
 "item/ascendant_moonhowl_blade": [
 "FAIL",
@@ -8420,7 +8403,7 @@
 "ramp+",
 "area+"
 ],
-4.39
+1.89
 ],
 "item/ascendant_moonhowl_helmet": [
 "PASS",
@@ -8437,7 +8420,7 @@
 "ramp+",
 "contr+"
 ],
-3.01
+1.51
 ],
 "item/ascendant_nightblade_blade": [
 "PASS",
@@ -8459,18 +8442,15 @@
 "item/ascendant_nightblade_chestplate": [
 "FAIL",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-1.73
+1.23
 ],
 "item/ascendant_nightblade_helmet": [
 "PASS",
-[
-"ramp+"
-],
-1.0
+[],
+0.0
 ],
 "item/ascendant_nightblade_leggings": [
 "FAIL",
@@ -8502,7 +8482,7 @@
 "tones+",
 "ramp+"
 ],
-3.0
+1.5
 ],
 "item/ascendant_strigoi_helmet": [
 "FAIL",
@@ -8511,7 +8491,7 @@
 "ramp+",
 "contr+"
 ],
-2.29
+1.78
 ],
 "item/ascendant_strigoi_leggings": [
 "PASS",
@@ -8537,22 +8517,20 @@
 1.0
 ],
 "item/ascendant_thornhide_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-1.53
+1.03
 ],
 "item/ascendant_thornhide_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "coh-"
 ],
-2.78
+1.2
 ],
 "item/ascendant_thornhide_leggings": [
 "FAIL",
@@ -8595,16 +8573,14 @@
 "ramp+",
 "area+"
 ],
-4.63
+1.63
 ],
 "item/ascendant_vesper_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"coh-"
+"ramp+"
 ],
-2.55
+1.0
 ],
 "item/ascendant_vesper_leggings": [
 "FAIL",
@@ -8709,13 +8685,12 @@
 1.05
 ],
 "item/bjorn_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-4.1
+1.1
 ],
 "item/bjorn_folk_spawn_egg": [
 "PASS",
@@ -8735,12 +8710,11 @@
 1.95
 ],
 "item/bjorn_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-5.0
+0.5
 ],
 "item/bjorn_leggings": [
 "PASS",
@@ -8932,11 +8906,13 @@
 "item/blunderbuss": [
 "FAIL",
 [
-"iso-",
-"coh+",
-"light-"
+"tones+",
+"ramp+",
+"coh-",
+"contr+",
+"light+"
 ],
-2.4
+1.58
 ],
 "item/bone_chorister_spawn_egg": [
 "PASS",
@@ -9308,22 +9284,21 @@
 "item/double_barrel": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
-"light-"
+"iso+",
+"coh-",
+"contr+"
 ],
-4.77
+1.84
 ],
 "item/dragonmouth": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"light-"
+"tones+",
+"ramp+",
+"iso+",
+"contr+"
 ],
-3.73
+0.99
 ],
 "item/draugr_blade": [
 "PASS",
@@ -9358,21 +9333,18 @@
 2.0
 ],
 "item/draugr_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "contr+"
 ],
-1.65
+0.15
 ],
 "item/draugr_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-3.5
+0.5
 ],
 "item/draugr_oath_altar": [
 "FAIL",
@@ -9433,13 +9405,11 @@
 "FAIL",
 [
 "tones+",
-"area+",
-"iso-",
-"coh+",
-"contr-",
-"light-"
+"ramp+",
+"iso+",
+"hue+"
 ],
-4.93
+1.85
 ],
 "item/eclipse_reliquary": [
 "PASS",
@@ -9521,15 +9491,12 @@
 1.24
 ],
 "item/ember_pistol": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"area+",
-"iso-",
-"coh+",
-"light-"
+"ramp+",
+"hue+"
 ],
-4.25
+1.27
 ],
 "item/ember_toad_spawn_egg": [
 "PASS",
@@ -9564,31 +9531,27 @@
 0.17
 ],
 "item/eternal_arcanum_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
 "hue+"
 ],
-5.6
+1.09
 ],
 "item/eternal_arcanum_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "hue+"
 ],
-3.08
+0.07
 ],
 "item/eternal_arcanum_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+"
 ],
-2.5
+1.0
 ],
 "item/eternal_bjorn_blade": [
 "PASS",
@@ -9601,41 +9564,34 @@
 0.99
 ],
 "item/eternal_bjorn_boots": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-1.5
+"PASS",
+[],
+0.0
 ],
 "item/eternal_bjorn_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
-"area+",
-"hue+"
+"area+"
 ],
-8.06
+1.05
 ],
 "item/eternal_bjorn_helmet": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "coh-",
 "contr+"
 ],
-7.24
+0.64
 ],
 "item/eternal_bjorn_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
-"step+"
+"coh+"
 ],
-3.62
+1.01
 ],
 "item/eternal_bloodmaw_blade": [
 "PASS",
@@ -9649,21 +9605,17 @@
 1.11
 ],
 "item/eternal_bloodmaw_boots": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-1.5
+"PASS",
+[],
+0.0
 ],
 "item/eternal_bloodmaw_chestplate": [
 "FAIL",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-4.95
+1.45
 ],
 "item/eternal_bloodmaw_helmet": [
 "FAIL",
@@ -9671,15 +9623,14 @@
 "tones+",
 "ramp+"
 ],
-3.5
+1.5
 ],
 "item/eternal_bloodmaw_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+"
 ],
-3.5
+1.0
 ],
 "item/eternal_crown": [
 "FAIL",
@@ -9714,24 +9665,21 @@
 1.65
 ],
 "item/eternal_dawn_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
-"coh-",
 "rim-"
 ],
-4.3
+0.76
 ],
 "item/eternal_dawn_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "contr+"
 ],
-2.69
+1.19
 ],
 "item/eternal_dawn_leggings": [
 "FAIL",
@@ -9739,7 +9687,7 @@
 "tones+",
 "ramp+"
 ],
-3.5
+1.5
 ],
 "item/eternal_decoction": [
 "FAIL",
@@ -9760,37 +9708,34 @@
 0.61
 ],
 "item/eternal_draugr_boots": [
-"FAIL",
-[
-"tones+"
-],
-1.5
+"PASS",
+[],
+0.0
 ],
 "item/eternal_draugr_chestplate": [
 "FAIL",
 [
 "tones+",
 "ramp+",
-"area+"
+"area+",
+"coh-"
 ],
-3.73
+1.8
 ],
 "item/eternal_draugr_helmet": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "contr+"
 ],
-1.53
+0.52
 ],
 "item/eternal_draugr_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+"
 ],
-3.0
+1.0
 ],
 "item/eternal_frost_blade": [
 "PASS",
@@ -9803,40 +9748,32 @@
 1.1
 ],
 "item/eternal_frost_boots": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "contr+"
 ],
-2.62
+0.11
 ],
 "item/eternal_frost_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
 "rim-"
 ],
-3.9
+0.9
 ],
 "item/eternal_frost_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "contr+"
 ],
-3.62
+0.12
 ],
 "item/eternal_frost_leggings": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-3.0
+"PASS",
+[],
+0.0
 ],
 "item/eternal_gunwarden_blade": [
 "PASS",
@@ -9869,15 +9806,14 @@
 "tones+",
 "ramp+"
 ],
-2.5
+1.5
 ],
 "item/eternal_gunwarden_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-3.0
+0.5
 ],
 "item/eternal_lilin_blade": [
 "PASS",
@@ -9897,35 +9833,29 @@
 "coh-",
 "contr+"
 ],
-0.58
+0.48
 ],
 "item/eternal_lilin_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
-"coh-",
 "hue+"
 ],
-3.92
+0.81
 ],
 "item/eternal_lilin_helmet": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "contr+"
 ],
-3.7
+0.69
 ],
 "item/eternal_lilin_leggings": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-1.5
+"PASS",
+[],
+0.0
 ],
 "item/eternal_moonhowl_blade": [
 "PASS",
@@ -9950,10 +9880,10 @@
 "FAIL",
 [
 "tones+",
-"ramp+",
-"area+"
+"area+",
+"coh+"
 ],
-5.08
+1.25
 ],
 "item/eternal_moonhowl_helmet": [
 "FAIL",
@@ -9961,7 +9891,7 @@
 "tones+",
 "ramp+"
 ],
-3.5
+1.5
 ],
 "item/eternal_moonhowl_leggings": [
 "FAIL",
@@ -9969,7 +9899,7 @@
 "tones+",
 "ramp+"
 ],
-3.0
+1.5
 ],
 "item/eternal_nightblade_blade": [
 "PASS",
@@ -9986,30 +9916,25 @@
 [
 "contr+"
 ],
-0.02
+0.01
 ],
 "item/eternal_nightblade_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+"
 ],
-4.35
+0.85
 ],
 "item/eternal_nightblade_helmet": [
 "PASS",
-[
-"tones+"
-],
-0.5
+[],
+0.0
 ],
 "item/eternal_nightblade_leggings": [
 "PASS",
-[
-"tones+"
-],
-1.0
+[],
+0.0
 ],
 "item/eternal_strigoi_blade": [
 "PASS",
@@ -10024,19 +9949,16 @@
 "item/eternal_strigoi_boots": [
 "PASS",
 [
-"tones+",
 "contr+"
 ],
-0.58
+0.08
 ],
 "item/eternal_strigoi_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "area+"
 ],
-5.48
+0.48
 ],
 "item/eternal_strigoi_helmet": [
 "FAIL",
@@ -10045,15 +9967,12 @@
 "ramp+",
 "contr+"
 ],
-2.69
+1.68
 ],
 "item/eternal_strigoi_leggings": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-2.5
+"PASS",
+[],
+0.0
 ],
 "item/eternal_thornhide_blade": [
 "PASS",
@@ -10074,32 +9993,25 @@
 0.93
 ],
 "item/eternal_thornhide_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
 "area+",
-"coh-",
 "contr+"
 ],
-4.04
+0.19
 ],
 "item/eternal_thornhide_helmet": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "contr+"
 ],
-2.63
+0.62
 ],
 "item/eternal_thornhide_leggings": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-3.0
+"PASS",
+[],
+0.0
 ],
 "item/eternal_upgrade_template": [
 "FAIL",
@@ -10131,28 +10043,25 @@
 1.0
 ],
 "item/eternal_vesper_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
-"area+",
-"coh-"
+"area+"
 ],
-4.82
+0.76
 ],
 "item/eternal_vesper_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+"
+"tones+",
+"iso-"
 ],
-1.5
+0.55
 ],
 "item/eternal_vesper_leggings": [
 "PASS",
-[
-"tones+"
-],
-0.5
+[],
+0.0
 ],
 "item/exalted_arcanum_blade": [
 "FAIL",
@@ -10170,13 +10079,12 @@
 0.0
 ],
 "item/exalted_arcanum_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+"
 ],
-4.35
+0.85
 ],
 "item/exalted_arcanum_helmet": [
 "PASS",
@@ -10215,26 +10123,23 @@
 "area+",
 "hue+"
 ],
-3.96
+1.94
 ],
 "item/exalted_bjorn_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
-"step+",
 "hue+"
 ],
-3.79
+1.06
 ],
 "item/exalted_bjorn_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "hue+"
 ],
-2.51
+1.01
 ],
 "item/exalted_bloodmaw_blade": [
 "PASS",
@@ -10264,19 +10169,16 @@
 ],
 "item/exalted_bloodmaw_helmet": [
 "PASS",
-[
-"tones+"
-],
-0.5
+[],
+0.0
 ],
 "item/exalted_bloodmaw_leggings": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "hue+"
 ],
-1.55
+0.55
 ],
 "item/exalted_dawn_blade": [
 "FAIL",
@@ -10294,29 +10196,26 @@
 0.0
 ],
 "item/exalted_dawn_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-1.6
+1.1
 ],
 "item/exalted_dawn_helmet": [
 "PASS",
 [
-"ramp+",
 "contr+"
 ],
-1.15
+0.15
 ],
 "item/exalted_dawn_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-2.5
+0.5
 ],
 "item/exalted_draugr_blade": [
 "PASS",
@@ -10340,23 +10239,21 @@
 "tones+",
 "area+"
 ],
-1.13
+0.63
 ],
 "item/exalted_draugr_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-1.5
+0.5
 ],
 "item/exalted_draugr_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+"
 ],
-3.5
+1.0
 ],
 "item/exalted_frost_blade": [
 "PASS",
@@ -10374,14 +10271,13 @@
 0.0
 ],
 "item/exalted_frost_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "area+",
 "rim-"
 ],
-3.21
+1.21
 ],
 "item/exalted_frost_helmet": [
 "FAIL",
@@ -10390,15 +10286,14 @@
 "ramp+",
 "coh-"
 ],
-4.19
+1.51
 ],
 "item/exalted_frost_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-4.0
+0.5
 ],
 "item/exalted_gunwarden_blade": [
 "PASS",
@@ -10419,11 +10314,10 @@
 "item/exalted_gunwarden_chestplate": [
 "FAIL",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-2.82
+1.32
 ],
 "item/exalted_gunwarden_helmet": [
 "FAIL",
@@ -10431,7 +10325,7 @@
 "tones+",
 "ramp+"
 ],
-3.0
+1.5
 ],
 "item/exalted_gunwarden_leggings": [
 "FAIL",
@@ -10457,29 +10351,25 @@
 0.0
 ],
 "item/exalted_lilin_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
 "contr+"
 ],
-1.71
+0.71
 ],
 "item/exalted_lilin_helmet": [
-"FAIL",
-[
-"ramp+"
-],
-2.0
+"PASS",
+[],
+0.0
 ],
 "item/exalted_lilin_leggings": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+"
+"tones+"
 ],
-1.5
+0.5
 ],
 "item/exalted_moonhowl_blade": [
 "FAIL",
@@ -10506,14 +10396,12 @@
 "ramp+",
 "area+"
 ],
-4.02
+2.02
 ],
 "item/exalted_moonhowl_helmet": [
-"FAIL",
-[
-"ramp+"
-],
-2.0
+"PASS",
+[],
+0.0
 ],
 "item/exalted_moonhowl_leggings": [
 "FAIL",
@@ -10521,7 +10409,7 @@
 "tones+",
 "ramp+"
 ],
-2.0
+1.5
 ],
 "item/exalted_nightblade_blade": [
 "PASS",
@@ -10540,10 +10428,9 @@
 "item/exalted_nightblade_chestplate": [
 "PASS",
 [
-"tones+",
 "area+"
 ],
-0.76
+0.26
 ],
 "item/exalted_nightblade_helmet": [
 "PASS",
@@ -10574,21 +10461,19 @@
 0.04
 ],
 "item/exalted_strigoi_chestplate": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+",
 "area+"
 ],
-2.56
+1.06
 ],
 "item/exalted_strigoi_helmet": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "ramp+"
 ],
-2.5
+1.0
 ],
 "item/exalted_strigoi_leggings": [
 "FAIL",
@@ -10596,7 +10481,7 @@
 "tones+",
 "ramp+"
 ],
-2.5
+1.5
 ],
 "item/exalted_thornhide_blade": [
 "PASS",
@@ -10618,10 +10503,9 @@
 "PASS",
 [
 "ramp+",
-"area+",
-"coh-"
+"area+"
 ],
-1.06
+1.03
 ],
 "item/exalted_thornhide_helmet": [
 "PASS",
@@ -10636,7 +10520,7 @@
 "tones+",
 "ramp+"
 ],
-2.5
+1.5
 ],
 "item/exalted_upgrade_template": [
 "FAIL",
@@ -10664,21 +10548,18 @@
 0.0
 ],
 "item/exalted_vesper_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
 "coh-"
 ],
-3.48
+0.98
 ],
 "item/exalted_vesper_helmet": [
 "PASS",
-[
-"ramp+"
-],
-1.0
+[],
+0.0
 ],
 "item/exalted_vesper_leggings": [
 "PASS",
@@ -10792,13 +10673,14 @@
 0.77
 ],
 "item/flintlock_pistol": [
-"FAIL",
+"PASS",
 [
-"iso-",
-"coh+",
-"light-"
+"tones+",
+"ramp+",
+"iso+",
+"contr+"
 ],
-4.05
+0.63
 ],
 "item/frost_blade": [
 "PASS",
@@ -10813,14 +10695,14 @@
 0.0
 ],
 "item/frost_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+",
+"coh+",
 "rim-"
 ],
-2.21
+0.73
 ],
 "item/frost_grand_chandelier": [
 "FAIL",
@@ -10833,17 +10715,15 @@
 1.95
 ],
 "item/frost_helmet": [
-"FAIL",
-[
-"tones+",
-"ramp+"
-],
-4.0
+"PASS",
+[],
+0.0
 ],
 "item/frost_leggings": [
 "PASS",
 [
-"ramp+"
+"ramp-",
+"coh+"
 ],
 1.0
 ],
@@ -11208,15 +11088,16 @@
 0.0
 ],
 "item/grave_greatsword": [
-"PASS",
+"FAIL",
 [
 "tones+",
 "ramp+",
 "area+",
 "iso+",
+"coh-",
 "contr+"
 ],
-0.77
+1.73
 ],
 "item/grave_herald_spawn_egg": [
 "PASS",
@@ -11272,7 +11153,7 @@
 "ramp+",
 "area+"
 ],
-2.76
+1.76
 ],
 "item/gunwarden_grand_chandelier": [
 "FAIL",
@@ -11285,11 +11166,9 @@
 1.97
 ],
 "item/gunwarden_helmet": [
-"FAIL",
-[
-"ramp+"
-],
-2.0
+"PASS",
+[],
+0.0
 ],
 "item/gunwarden_leggings": [
 "FAIL",
@@ -11637,7 +11516,7 @@
 "ramp+",
 "contr+"
 ],
-3.22
+1.7
 ],
 "item/initiate_draugr_leggings": [
 "FAIL",
@@ -11930,10 +11809,8 @@
 ],
 "item/initiate_vesper_chestplate": [
 "PASS",
-[
-"ramp+"
-],
-1.0
+[],
+0.0
 ],
 "item/initiate_vesper_helmet": [
 "PASS",
@@ -12082,7 +11959,7 @@
 "tones+",
 "ramp+"
 ],
-2.5
+1.5
 ],
 "item/lilin_leggings": [
 "PASS",
@@ -12219,11 +12096,9 @@
 "item/moonhowl_glaive": [
 "PASS",
 [
-"ramp+",
-"area+",
-"iso+"
+"contr+"
 ],
-1.08
+0.0
 ],
 "item/moonhowl_grand_chandelier": [
 "FAIL",
@@ -12650,15 +12525,13 @@
 0.03
 ],
 "item/pepperbox_revolver": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"area+",
-"iso-",
-"coh+",
-"light-"
+"ramp+",
+"iso+"
 ],
-3.4
+0.63
 ],
 "item/pilgrim_key": [
 "FAIL",
@@ -12803,13 +12676,14 @@
 2.76
 ],
 "item/ripper_cleaver": [
-"FAIL",
+"PASS",
 [
+"ramp+",
+"area+",
 "iso-",
-"coh+",
-"contr+"
+"coh+"
 ],
-1.57
+0.93
 ],
 "item/rootstone": [
 "PASS",
@@ -14418,13 +14292,16 @@
 3.54
 ],
 "item/silver_brand": [
-"PASS",
+"FAIL",
 [
+"tones+",
+"ramp+",
+"iso+",
+"coh-",
 "contr+",
-"light-",
-"rim-"
+"light-"
 ],
-0.81
+3.78
 ],
 "item/silver_dust_bomb": [
 "FAIL",
@@ -14437,14 +14314,14 @@
 1.28
 ],
 "item/silver_flintlock": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"iso-",
-"coh+",
-"light-"
+"ramp+",
+"iso+",
+"coh-",
+"contr+"
 ],
-3.79
+0.54
 ],
 "item/silver_ingot": [
 "FAIL",
@@ -14498,14 +14375,16 @@
 0.07
 ],
 "item/skullsplitter": [
-"PASS",
+"FAIL",
 [
+"tones+",
 "ramp+",
+"area+",
+"iso-",
 "coh+",
-"contr+",
-"light-"
+"light+"
 ],
-1.21
+2.49
 ],
 "item/socket_arcanum_blade_0": [
 "NA",
@@ -15964,12 +15843,12 @@
 1.96
 ],
 "item/strigoi_helmet": [
-"FAIL",
+"PASS",
 [
 "ramp+",
 "contr+"
 ],
-2.18
+1.19
 ],
 "item/strigoi_leggings": [
 "FAIL",
@@ -16002,12 +15881,14 @@
 4.15
 ],
 "item/sunlance": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+"
+"ramp+",
+"iso+",
+"coh-",
+"contr+"
 ],
-0.57
+2.36
 ],
 "item/sunstone": [
 "FAIL",
@@ -16135,13 +16016,16 @@
 1.34
 ],
 "item/twin_kukris": [
-"PASS",
+"FAIL",
 [
+"tones+",
+"ramp+",
 "area+",
-"iso+",
-"contr+"
+"coh-",
+"contr+",
+"light-"
 ],
-1.12
+1.86
 ],
 "item/umbral_quartz": [
 "PASS",
@@ -16298,13 +16182,12 @@
 1.66
 ],
 "item/vesper_chestplate": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
 "area+"
 ],
-2.06
+0.56
 ],
 "item/vesper_folk_spawn_egg": [
 "PASS",
@@ -16334,11 +16217,11 @@
 1.13
 ],
 "item/vesper_helmet": [
-"FAIL",
+"PASS",
 [
 "ramp+"
 ],
-2.0
+1.0
 ],
 "item/vesper_leggings": [
 "PASS",

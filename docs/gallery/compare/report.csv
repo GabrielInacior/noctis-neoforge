@@ -897,8 +897,8 @@ item,ammunition and bombs,rune_barrow_flawless,fire_charge,FAIL,ramp+ iso- coh+ 
 item,ammunition and bombs,rune_barrow_radiant,firework_rocket,FAIL,ramp+ iso- coh+ hue+ rim+,2.67,,112,0.000,,0.777,30.886,,,15,73.608,0.065,0.430,,11,35.090,119.753,0.010,9,14
 item,ammunition and bombs,silver_dust_bomb,arrow,FAIL,ramp+ area+ iso- coh+,1.28,,136,0.009,,0.772,26.685,,,16,13.346,0.154,0.402,,9,-52.965,120.705,0.004,8,13
 item,ammunition and bombs,silver_shot,arrow,PASS,rim-,0.16,,108,0.000,,0.472,56.845,,,12,8.711,0.361,0.253,,7,-104.805,214.643,0.011,7,14
-item,axes and cleavers,ripper_cleaver,iron_axe,FAIL,iso- coh+ contr+,1.57,,81,0.000,,0.519,73.636,,,15,22.126,0.358,0.263,,10,-117.353,219.544,0.000,9,12
-item,axes and cleavers,skullsplitter,iron_axe,PASS,ramp+ coh+ contr+ light-,1.21,,75,0.000,,0.347,78.350,,,14,50.194,0.520,-0.114,,13,-97.167,200.441,0.017,11,13
+item,axes and cleavers,ripper_cleaver,iron_axe,PASS,ramp+ area+ iso- coh+,0.93,,101,0.015,,0.396,62.675,,,14,48.137,0.505,0.330,,12,-75.247,218.355,0.000,11,16
+item,axes and cleavers,skullsplitter,iron_axe,FAIL,tones+ ramp+ area+ iso- coh+ light+,2.49,,123,0.000,,0.423,60.273,,,16,38.810,0.512,0.592,,14,-91.992,228.481,0.038,12,15
 item,"block items (doors, altars, chandeliers)",arcanum_grand_chandelier,brewing_stand,FAIL,area+ iso- coh+ step-,1.97,,249,0.000,,0.896,29.229,,,16,26.047,0.040,0.204,,9,-40.230,167.552,0.002,7,16
 item,"block items (doors, altars, chandeliers)",arcanum_oath_altar,cauldron,FAIL,area+ iso- coh+ step-,2.06,,242,0.000,,0.996,23.400,,,16,48.237,0.004,0.094,,9,-66.543,177.921,0.035,8,16
 item,"block items (doors, altars, chandeliers)",bjorn_grand_chandelier,cauldron,FAIL,area+ iso- coh+ step-,1.95,,249,0.000,,0.896,27.891,,,16,42.409,0.040,0.206,,11,-35.697,184.937,0.006,7,16
@@ -970,30 +970,30 @@ item,boots,ascendant_arcanum_boots,diamond_boots,PASS,tones-,0.50,,86,0.019,,0.6
 item,boots,ascendant_bjorn_boots,chainmail_boots,PASS,ramp-,1.00,,98,0.000,,0.776,47.520,,,10,38.383,0.082,0.221,,5,-102.114,162.453,0.031,6,14
 item,boots,ascendant_bloodmaw_boots,chainmail_boots,PASS,,0.00,,98,0.000,,0.745,52.211,,,10,34.993,0.153,0.183,,7,-102.538,190.423,0.013,7,14
 item,boots,ascendant_dawn_boots,chainmail_boots,PASS,,0.00,,98,0.000,,0.796,54.574,,,10,37.646,0.143,0.139,,7,-108.990,155.998,0.000,6,14
-item,boots,ascendant_draugr_boots,chainmail_boots,FAIL,tones+ ramp+,1.50,,92,0.035,,0.783,46.792,,,10,29.459,0.130,0.119,,8,-91.790,155.816,0.014,8,14
-item,boots,ascendant_frost_boots,chainmail_boots,PASS,ramp+,1.00,,96,0.000,,0.802,50.558,,,10,32.456,0.052,0.233,,8,-123.088,200.032,0.025,6,14
+item,boots,ascendant_draugr_boots,chainmail_boots,PASS,tones+,0.50,,92,0.035,,0.783,47.159,,,10,29.451,0.130,0.122,,7,-91.771,168.438,0.014,8,14
+item,boots,ascendant_frost_boots,chainmail_boots,PASS,,0.00,,96,0.000,,0.823,50.338,,,10,32.440,0.052,0.234,,7,-123.102,204.103,0.013,6,14
 item,boots,ascendant_gunwarden_boots,chainmail_boots,PASS,ramp- iso-,1.01,,88,0.000,,0.818,46.324,,,10,29.234,0.045,0.218,,5,-108.795,181.088,0.042,6,12
 item,boots,ascendant_lilin_boots,chainmail_boots,PASS,coh-,0.05,,88,0.000,,0.523,50.095,,,10,20.913,0.227,0.167,,7,-89.467,155.165,0.014,6,14
 item,boots,ascendant_moonhowl_boots,iron_boots,PASS,iso- coh+,0.06,,92,0.000,,0.859,52.243,,,10,14.051,0.033,0.192,,7,-128.570,197.581,0.000,6,12
 item,boots,ascendant_nightblade_boots,chainmail_boots,PASS,ramp-,1.00,,82,0.020,,0.707,41.091,,,10,10.745,0.195,0.178,,5,-73.541,114.938,0.000,5,12
 item,boots,ascendant_strigoi_boots,chainmail_boots,PASS,contr+,0.12,,90,0.018,,0.667,60.030,,,10,13.749,0.200,0.144,,6,-113.533,180.510,0.035,6,14
-item,boots,ascendant_thornhide_boots,chainmail_boots,PASS,ramp+,1.00,,92,0.000,,0.565,42.538,,,10,22.080,0.196,0.160,,8,-86.608,126.672,0.014,6,14
+item,boots,ascendant_thornhide_boots,chainmail_boots,PASS,ramp+,1.00,,92,0.000,,0.565,42.446,,,10,21.620,0.196,0.154,,8,-86.651,126.672,0.014,6,14
 item,boots,ascendant_vesper_boots,chainmail_boots,PASS,,0.00,,98,0.000,,0.786,36.649,,,10,40.448,0.051,0.280,,7,-80.972,159.142,0.006,6,14
 item,boots,bjorn_boots,chainmail_boots,PASS,ramp- iso-,1.05,,94,0.000,,0.777,44.300,,,10,21.988,0.032,0.251,,5,-99.717,164.344,0.026,6,14
 item,boots,bloodmaw_boots,chainmail_boots,PASS,iso- coh+,0.17,,88,0.000,,0.875,43.082,,,9,26.913,0.011,0.164,,6,-102.682,144.651,0.000,6,14
 item,boots,dawn_boots,chainmail_boots,PASS,,0.00,,86,0.000,,0.802,53.538,,,9,26.731,0.081,0.133,,6,-120.335,161.744,0.014,6,14
 item,boots,draugr_boots,chainmail_boots,PASS,ramp- iso-,1.11,,82,0.000,,0.817,44.532,,,9,15.741,0.012,0.169,,5,-101.424,137.851,0.000,5,14
 item,boots,eternal_arcanum_boots,chainmail_boots,PASS,contr+ hue+,0.17,,96,0.000,,0.615,60.521,,,10,58.895,0.156,0.123,,7,-123.860,163.969,0.064,7,14
-item,boots,eternal_bjorn_boots,chainmail_boots,FAIL,tones+ ramp+,1.50,,108,0.000,,0.676,53.975,,,10,44.989,0.157,0.221,,8,-82.767,187.571,0.062,8,14
-item,boots,eternal_bloodmaw_boots,chainmail_boots,FAIL,tones+ ramp+,1.50,,110,0.000,,0.791,52.355,,,10,49.003,0.064,0.132,,8,-125.374,170.257,0.065,8,14
-item,boots,eternal_dawn_boots,iron_boots,FAIL,tones+ ramp+ contr+,1.65,,108,0.000,,0.815,61.104,,,10,47.306,0.111,0.102,,8,-134.874,184.600,0.028,8,14
-item,boots,eternal_draugr_boots,chainmail_boots,FAIL,tones+,1.50,,104,0.000,,0.731,54.919,,,10,44.199,0.077,0.147,,7,-121.719,186.100,0.006,10,14
-item,boots,eternal_frost_boots,iron_boots,FAIL,tones+ ramp+ contr+,2.62,,104,0.000,,0.625,60.123,,,10,43.876,0.183,0.133,,9,-135.791,189.460,0.052,8,14
+item,boots,eternal_bjorn_boots,chainmail_boots,PASS,,0.00,,108,0.000,,0.722,53.297,,,10,45.018,0.148,0.230,,7,-79.435,185.685,0.000,7,14
+item,boots,eternal_bloodmaw_boots,chainmail_boots,PASS,,0.00,,110,0.000,,0.791,52.436,,,10,48.883,0.064,0.127,,7,-125.313,170.257,0.092,7,14
+item,boots,eternal_dawn_boots,iron_boots,FAIL,tones+ ramp+ contr+,1.65,,108,0.000,,0.806,61.088,,,10,47.302,0.120,0.100,,8,-134.898,184.600,0.028,8,14
+item,boots,eternal_draugr_boots,chainmail_boots,PASS,,0.00,,104,0.000,,0.760,54.461,,,10,43.332,0.067,0.136,,6,-121.663,186.457,0.023,7,14
+item,boots,eternal_frost_boots,iron_boots,PASS,contr+,0.11,,104,0.000,,0.731,59.813,,,10,43.568,0.096,0.124,,7,-135.891,189.424,0.006,6,14
 item,boots,eternal_gunwarden_boots,chainmail_boots,PASS,contr+,0.06,,96,0.032,,0.573,57.924,,,10,51.319,0.115,0.107,,6,-127.267,176.110,0.076,7,14
-item,boots,eternal_lilin_boots,chainmail_boots,PASS,coh- contr+,0.58,,98,0.000,,0.429,64.248,,,10,53.640,0.184,0.098,,7,-121.837,168.838,0.044,7,14
+item,boots,eternal_lilin_boots,chainmail_boots,PASS,coh- contr+,0.48,,98,0.000,,0.459,64.180,,,10,53.637,0.173,0.096,,7,-121.867,173.012,0.051,7,14
 item,boots,eternal_moonhowl_boots,iron_boots,PASS,ramp+ contr+,1.09,,100,0.000,,0.690,59.068,,,10,53.337,0.090,0.106,,8,-130.455,185.073,0.030,7,14
-item,boots,eternal_nightblade_boots,chainmail_boots,PASS,contr+,0.02,,92,0.017,,0.652,56.380,,,10,53.340,0.130,0.133,,6,-112.131,163.693,0.033,5,14
-item,boots,eternal_strigoi_boots,iron_boots,PASS,tones+ contr+,0.58,,102,0.000,,0.794,58.605,,,10,44.804,0.088,0.116,,7,-134.433,172.500,0.036,8,14
+item,boots,eternal_nightblade_boots,chainmail_boots,PASS,contr+,0.01,,92,0.017,,0.663,56.249,,,10,53.339,0.120,0.137,,6,-112.154,163.693,0.060,5,14
+item,boots,eternal_strigoi_boots,iron_boots,PASS,contr+,0.08,,102,0.000,,0.794,58.660,,,10,43.962,0.088,0.114,,7,-134.476,172.500,0.065,7,14
 item,boots,eternal_thornhide_boots,chainmail_boots,PASS,coh- contr+,0.93,,100,0.000,,0.350,67.827,,,10,50.692,0.230,0.101,,6,-128.849,170.891,0.044,7,14
 item,boots,eternal_vesper_boots,chainmail_boots,PASS,ramp-,1.00,,106,0.028,,0.679,55.281,,,10,50.231,0.132,0.101,,5,-121.718,163.658,0.000,7,14
 item,boots,exalted_arcanum_boots,chainmail_boots,PASS,,0.00,,98,0.000,,0.827,37.941,,,10,19.737,0.133,0.336,,6,-78.142,165.582,0.000,5,14
@@ -1001,7 +1001,7 @@ item,boots,exalted_bjorn_boots,chainmail_boots,PASS,rim+,0.09,,104,0.000,,0.788,
 item,boots,exalted_bloodmaw_boots,chainmail_boots,PASS,coh+,0.10,,106,0.014,,0.887,34.523,,,10,40.322,0.113,0.312,,6,-66.487,158.601,0.011,7,14
 item,boots,exalted_dawn_boots,chainmail_boots,PASS,,0.00,,104,0.000,,0.731,47.098,,,10,33.861,0.173,0.254,,7,-81.447,167.415,0.000,6,14
 item,boots,exalted_draugr_boots,chainmail_boots,PASS,coh+,0.01,,100,0.000,,0.860,43.162,,,10,27.765,0.060,0.217,,7,-82.060,161.882,0.000,7,14
-item,boots,exalted_frost_boots,chainmail_boots,PASS,,0.00,,100,0.000,,0.740,47.044,,,10,17.272,0.120,0.312,,7,-92.774,187.947,0.000,7,14
+item,boots,exalted_frost_boots,chainmail_boots,PASS,,0.00,,100,0.000,,0.740,47.004,,,10,17.203,0.120,0.312,,7,-92.702,187.947,0.000,7,14
 item,boots,exalted_gunwarden_boots,chainmail_boots,PASS,coh+,0.01,,92,0.000,,0.859,38.995,,,10,21.616,0.098,0.322,,6,-72.911,165.529,0.000,5,14
 item,boots,exalted_lilin_boots,chainmail_boots,PASS,,0.00,,100,0.000,,0.690,38.277,,,10,17.478,0.170,0.330,,7,-67.997,162.723,0.025,5,14
 item,boots,exalted_moonhowl_boots,chainmail_boots,PASS,coh+,0.22,,96,0.000,,0.927,40.292,,,10,6.919,0.073,0.302,,6,-77.807,167.544,0.000,5,14
@@ -1012,11 +1012,11 @@ item,boots,exalted_vesper_boots,chainmail_boots,PASS,,0.00,,102,0.015,,0.833,32.
 item,boots,frost_boots,chainmail_boots,PASS,,0.00,,88,0.000,,0.784,50.974,,,9,22.885,0.057,0.188,,6,-123.332,183.088,0.014,7,14
 item,boots,gunwarden_boots,chainmail_boots,PASS,ramp- area- iso-,1.06,,74,0.000,,0.824,50.413,,,9,15.745,0.041,0.157,,5,-118.409,151.308,0.000,5,12
 item,boots,initiate_arcanum_boots,chainmail_boots,PASS,ramp- area-,1.19,,64,0.000,,0.797,38.404,,,7,36.509,0.078,0.172,,5,-79.642,123.529,0.000,6,14
-item,boots,initiate_bjorn_boots,chainmail_boots,PASS,step+ rim+,0.09,,86,0.000,,0.651,24.962,,,9,23.872,0.140,0.197,,6,-38.852,71.707,0.121,6,14
+item,boots,initiate_bjorn_boots,chainmail_boots,PASS,step+ rim+,0.09,,86,0.000,,0.651,24.962,,,9,23.865,0.140,0.197,,6,-38.865,71.707,0.121,6,14
 item,boots,initiate_bloodmaw_boots,chainmail_boots,PASS,iso- coh+,0.29,,80,0.000,,0.912,31.837,,,8,47.148,0.013,0.187,,6,-70.707,117.312,0.030,6,14
 item,boots,initiate_dawn_boots,chainmail_boots,PASS,,0.00,,78,0.000,,0.782,49.001,,,8,49.003,0.115,0.140,,6,-98.330,140.506,0.016,6,14
 item,boots,initiate_draugr_boots,chainmail_boots,FAIL,tones- ramp- area- iso-,2.68,,74,0.000,,0.811,29.425,,,8,33.812,0.000,0.211,,4,-61.631,110.925,0.000,4,14
-item,boots,initiate_frost_boots,chainmail_boots,FAIL,tones+ ramp+,1.50,,78,0.000,,0.756,53.172,,,8,35.842,0.090,0.202,,8,-110.163,167.344,0.000,8,14
+item,boots,initiate_frost_boots,chainmail_boots,FAIL,tones+ ramp+,1.50,,78,0.000,,0.756,53.198,,,8,35.840,0.090,0.202,,8,-110.129,167.344,0.000,8,14
 item,boots,initiate_gunwarden_boots,chainmail_boots,FAIL,tones- ramp- area- iso-,2.72,,66,0.000,,0.818,34.563,,,8,34.563,0.030,0.195,,4,-76.892,125.040,0.000,4,12
 item,boots,initiate_lilin_boots,chainmail_boots,PASS,ramp- area-,1.03,,74,0.000,,0.622,34.787,,,8,25.436,0.108,0.196,,5,-65.250,115.435,0.051,6,14
 item,boots,initiate_moonhowl_boots,chainmail_boots,FAIL,tones- ramp- area- iso- coh+,2.93,,70,0.000,,0.914,36.745,,,8,7.771,0.000,0.177,,4,-87.472,136.491,0.000,4,12
@@ -1046,71 +1046,71 @@ item,bows,yew_longbow,bow_pulling_1,FAIL,area+ iso- coh+ light-,2.22,,92,0.000,,
 item,bows,yew_longbow_pulling_0,bow_pulling_1,FAIL,area+ iso- coh+,2.04,,108,0.038,,0.398,48.557,,,16,38.093,0.267,0.252,,8,-37.638,161.661,0.026,11,16
 item,bows,yew_longbow_pulling_1,bow_pulling_1,FAIL,area+ iso- coh+,1.90,,110,0.056,,0.391,48.738,,,16,38.216,0.300,0.201,,8,-48.066,153.842,0.025,11,16
 item,bows,yew_longbow_pulling_2,bow_pulling_1,FAIL,area+ iso- coh+,2.16,,111,0.057,,0.459,49.344,,,16,38.383,0.306,0.167,,8,-46.868,149.933,0.019,10,16
-item,chestplates,arcanum_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,2.66,,148,0.017,,0.703,53.641,,,13,40.720,0.230,0.244,,9,-111.721,185.386,0.038,8,14
-item,chestplates,ascendant_arcanum_chestplate,chainmail_chestplate,FAIL,tones+ area+ hue+,1.32,,154,0.016,,0.727,48.887,,,13,60.154,0.195,0.232,,7,-105.898,179.282,0.036,9,14
-item,chestplates,ascendant_bjorn_chestplate,chainmail_chestplate,PASS,tones+ area+,0.73,,152,0.000,,0.816,40.044,,,13,36.228,0.118,0.182,,7,-120.430,217.978,0.029,8,14
+item,chestplates,arcanum_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.16,,148,0.017,,0.716,53.641,,,13,39.935,0.216,0.243,,8,-111.712,185.386,0.015,7,14
+item,chestplates,ascendant_arcanum_chestplate,chainmail_chestplate,PASS,tones+ area+ hue+,0.81,,154,0.016,,0.727,48.623,,,13,59.650,0.195,0.224,,7,-105.886,179.282,0.022,8,14
+item,chestplates,ascendant_bjorn_chestplate,chainmail_chestplate,PASS,tones+ area+,0.73,,152,0.000,,0.803,40.175,,,13,36.111,0.118,0.176,,7,-120.414,217.978,0.022,8,14
 item,chestplates,ascendant_bloodmaw_chestplate,chainmail_chestplate,PASS,coh-,0.05,,138,0.019,,0.522,55.068,,,13,35.482,0.304,0.176,,7,-119.270,199.324,0.025,7,14
 item,chestplates,ascendant_dawn_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.13,,146,0.000,,0.836,42.294,,,13,34.327,0.137,0.182,,8,-135.376,186.901,0.000,7,14
-item,chestplates,ascendant_draugr_chestplate,chainmail_chestplate,PASS,tones+ area+,1.03,,140,0.092,,0.657,46.990,,,13,26.063,0.171,0.185,,7,-98.150,205.999,0.040,9,14
-item,chestplates,ascendant_frost_chestplate,iron_chestplate,FAIL,tones+ ramp+ area+ rim-,3.34,,148,0.000,,0.797,41.132,,,13,24.104,0.149,0.166,,9,-157.637,207.099,0.052,9,14
-item,chestplates,ascendant_gunwarden_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.76,,154,0.000,,0.805,46.081,,,13,27.901,0.143,0.180,,8,-115.026,179.411,0.015,8,14
+item,chestplates,ascendant_draugr_chestplate,chainmail_chestplate,PASS,tones+ area+,0.53,,140,0.092,,0.671,46.779,,,13,25.634,0.157,0.188,,6,-98.131,200.352,0.040,8,14
+item,chestplates,ascendant_frost_chestplate,iron_chestplate,PASS,tones+ area+ coh+ rim-,0.86,,148,0.016,,0.865,40.705,,,13,23.944,0.122,0.166,,7,-157.580,204.658,0.015,8,14
+item,chestplates,ascendant_gunwarden_chestplate,chainmail_chestplate,PASS,tones+ area+,0.76,,154,0.000,,0.805,46.287,,,13,27.783,0.143,0.183,,7,-114.498,179.112,0.015,8,14
 item,chestplates,ascendant_lilin_chestplate,chainmail_chestplate,PASS,area+ contr+,0.16,,142,0.037,,0.606,59.203,,,13,16.761,0.282,0.177,,7,-127.927,186.162,0.088,7,14
-item,chestplates,ascendant_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.39,,162,0.000,,0.852,41.365,,,13,14.292,0.099,0.195,,10,-118.822,188.288,0.014,9,14
-item,chestplates,ascendant_nightblade_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.73,,152,0.017,,0.724,38.258,,,13,25.906,0.132,0.231,,8,-89.557,171.299,0.044,8,14
-item,chestplates,ascendant_strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+,3.00,,136,0.020,,0.588,54.518,,,13,12.047,0.250,0.128,,9,-103.103,180.510,0.017,9,14
-item,chestplates,ascendant_thornhide_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.53,,140,0.038,,0.571,49.700,,,13,23.846,0.286,0.152,,8,-108.295,175.861,0.041,8,14
-item,chestplates,ascendant_vesper_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.63,,146,0.036,,0.562,52.400,,,13,40.030,0.288,0.135,,10,-95.469,169.606,0.031,10,14
-item,chestplates,bjorn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.10,,144,0.068,,0.694,41.121,,,13,33.379,0.111,0.148,,10,-98.765,159.768,0.000,9,14
+item,chestplates,ascendant_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.89,,162,0.000,,0.852,41.315,,,13,13.083,0.074,0.192,,8,-118.833,191.174,0.000,8,14
+item,chestplates,ascendant_nightblade_chestplate,chainmail_chestplate,FAIL,ramp+ area+,1.23,,152,0.017,,0.724,38.431,,,13,25.770,0.132,0.232,,8,-89.614,171.299,0.015,7,14
+item,chestplates,ascendant_strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+,1.50,,136,0.020,,0.618,54.092,,,13,12.015,0.250,0.131,,8,-104.499,178.954,0.008,8,14
+item,chestplates,ascendant_thornhide_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.03,,140,0.038,,0.571,50.252,,,13,23.143,0.286,0.150,,8,-108.231,175.861,0.041,7,14
+item,chestplates,ascendant_vesper_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.63,,146,0.036,,0.575,52.135,,,13,39.747,0.288,0.137,,8,-93.649,168.307,0.024,8,14
+item,chestplates,bjorn_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.10,,144,0.068,,0.722,40.494,,,13,33.078,0.111,0.151,,8,-98.761,159.768,0.000,7,14
 item,chestplates,bloodmaw_chestplate,chainmail_chestplate,PASS,coh-,0.19,,138,0.019,,0.478,49.069,,,13,26.466,0.275,0.195,,6,-126.766,182.622,0.000,6,14
 item,chestplates,dawn_chestplate,iron_chestplate,PASS,rim-,0.06,,138,0.000,,0.754,38.598,,,13,25.230,0.159,0.171,,6,-146.824,189.432,0.032,6,14
 item,chestplates,draugr_chestplate,chainmail_chestplate,PASS,,0.00,,134,0.117,,0.612,49.233,,,13,22.609,0.284,0.158,,7,-97.527,137.851,0.017,7,14
-item,chestplates,eternal_arcanum_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,5.60,,164,0.000,,0.683,52.130,,,13,67.075,0.183,0.171,,11,-121.979,194.556,0.041,9,14
-item,chestplates,eternal_bjorn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,8.06,,172,0.014,,0.756,35.384,,,13,57.539,0.116,0.259,,12,-88.722,195.301,0.044,12,14
-item,chestplates,eternal_bloodmaw_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.95,,166,0.015,,0.614,44.970,,,13,43.740,0.241,0.198,,10,-132.201,192.596,0.040,10,14
-item,chestplates,eternal_dawn_chestplate,golden_chestplate,FAIL,tones+ ramp+ area+ coh- rim-,4.30,,148,0.000,,0.527,47.413,,,13,54.319,0.270,0.152,,9,-150.716,197.944,0.113,11,14
-item,chestplates,eternal_draugr_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,3.73,,152,0.083,,0.579,51.608,,,13,42.714,0.184,0.163,,8,-112.016,191.064,0.029,12,14
-item,chestplates,eternal_frost_chestplate,iron_chestplate,FAIL,tones+ ramp+ area+ rim-,3.90,,152,0.066,,0.697,48.373,,,13,54.162,0.171,0.155,,8,-157.541,198.146,0.095,12,14
+item,chestplates,eternal_arcanum_chestplate,chainmail_chestplate,PASS,tones+ area+ hue+,1.09,,164,0.000,,0.793,51.871,,,13,66.455,0.134,0.160,,6,-122.070,194.556,0.014,8,14
+item,chestplates,eternal_bjorn_chestplate,chainmail_chestplate,PASS,tones+ area+,1.05,,172,0.014,,0.826,32.842,,,13,56.177,0.105,0.279,,7,-85.564,193.116,0.000,8,14
+item,chestplates,eternal_bloodmaw_chestplate,chainmail_chestplate,FAIL,ramp+ area+,1.45,,166,0.015,,0.614,44.083,,,13,43.209,0.241,0.197,,8,-132.158,192.596,0.081,7,14
+item,chestplates,eternal_dawn_chestplate,golden_chestplate,PASS,tones+ area+ rim-,0.76,,148,0.017,,0.581,47.176,,,13,53.988,0.243,0.153,,7,-150.688,197.944,0.023,8,14
+item,chestplates,eternal_draugr_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh-,1.80,,152,0.099,,0.513,51.836,,,13,41.406,0.237,0.163,,8,-112.031,191.064,0.015,8,14
+item,chestplates,eternal_frost_chestplate,iron_chestplate,PASS,tones+ area+ rim-,0.90,,152,0.066,,0.763,48.004,,,13,53.488,0.158,0.156,,6,-157.511,195.864,0.029,8,14
 item,chestplates,eternal_gunwarden_chestplate,iron_chestplate,PASS,tones+ area+ rim-,0.90,,162,0.015,,0.716,40.143,,,13,43.649,0.185,0.142,,7,-142.371,194.585,0.099,8,14
-item,chestplates,eternal_lilin_chestplate,iron_chestplate,FAIL,tones+ ramp+ area+ coh- hue+,3.92,,154,0.033,,0.506,49.711,,,13,60.317,0.273,0.188,,9,-138.168,192.409,0.029,10,14
-item,chestplates,eternal_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,5.08,,174,0.014,,0.851,43.893,,,13,44.859,0.126,0.149,,9,-121.091,198.230,0.120,12,14
-item,chestplates,eternal_nightblade_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.35,,160,0.000,,0.787,37.330,,,13,51.523,0.087,0.242,,9,-105.067,191.002,0.055,11,14
-item,chestplates,eternal_strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,5.48,,168,0.000,,0.714,51.276,,,13,34.763,0.226,0.103,,10,-101.056,193.079,0.046,11,14
-item,chestplates,eternal_thornhide_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh- contr+,4.04,,148,0.071,,0.432,57.633,,,13,39.534,0.365,0.175,,9,-133.092,192.780,0.046,10,14
-item,chestplates,eternal_vesper_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh-,4.82,,154,0.017,,0.519,51.058,,,13,46.499,0.195,0.121,,9,-114.456,190.177,0.000,12,14
-item,chestplates,exalted_arcanum_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.35,,160,0.016,,0.675,49.304,,,13,45.833,0.212,0.227,,10,-91.564,165.582,0.014,9,14
-item,chestplates,exalted_bjorn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,3.96,,158,0.000,,0.785,39.527,,,13,64.301,0.139,0.197,,9,-76.705,190.582,0.071,10,14
+item,chestplates,eternal_lilin_chestplate,iron_chestplate,PASS,tones+ area+ hue+,0.81,,154,0.050,,0.610,49.409,,,13,59.959,0.221,0.181,,7,-138.114,192.409,0.081,8,14
+item,chestplates,eternal_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ area+ coh+,1.25,,174,0.014,,0.908,42.665,,,13,43.905,0.092,0.146,,7,-121.132,189.159,0.025,8,14
+item,chestplates,eternal_nightblade_chestplate,chainmail_chestplate,PASS,tones+ area+,0.85,,160,0.000,,0.775,36.806,,,13,50.464,0.100,0.240,,7,-105.230,191.002,0.069,8,14
+item,chestplates,eternal_strigoi_chestplate,chainmail_chestplate,PASS,area+,0.48,,168,0.000,,0.774,49.468,,,13,34.280,0.167,0.107,,7,-103.886,194.965,0.066,7,14
+item,chestplates,eternal_thornhide_chestplate,chainmail_chestplate,PASS,area+ contr+,0.19,,148,0.071,,0.554,56.786,,,13,38.841,0.297,0.168,,7,-133.075,192.780,0.015,7,14
+item,chestplates,eternal_vesper_chestplate,chainmail_chestplate,PASS,tones+ area+,0.76,,154,0.017,,0.545,50.548,,,13,45.250,0.156,0.123,,6,-117.084,192.063,0.051,8,14
+item,chestplates,exalted_arcanum_chestplate,chainmail_chestplate,PASS,tones+ area+,0.85,,160,0.016,,0.700,49.692,,,13,45.713,0.200,0.227,,7,-91.601,165.582,0.028,8,14
+item,chestplates,exalted_bjorn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,1.94,,158,0.000,,0.810,38.794,,,13,63.681,0.114,0.205,,8,-74.075,188.696,0.014,8,14
 item,chestplates,exalted_bloodmaw_chestplate,chainmail_chestplate,PASS,area+ coh-,0.14,,146,0.036,,0.534,49.896,,,13,33.112,0.205,0.237,,7,-91.170,162.768,0.008,6,14
-item,chestplates,exalted_dawn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.60,,144,0.018,,0.597,44.776,,,13,47.742,0.292,0.217,,8,-105.238,167.415,0.039,8,14
-item,chestplates,exalted_draugr_chestplate,chainmail_chestplate,PASS,tones+ area+,1.13,,146,0.070,,0.616,45.174,,,13,35.316,0.192,0.235,,7,-94.392,212.163,0.039,9,14
-item,chestplates,exalted_frost_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ rim-,3.21,,150,0.000,,0.773,46.288,,,13,27.980,0.160,0.201,,9,-142.609,216.282,0.097,9,14
-item,chestplates,exalted_gunwarden_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,2.82,,158,0.000,,0.753,39.219,,,13,30.424,0.133,0.187,,9,-84.928,165.529,0.011,8,14
-item,chestplates,exalted_lilin_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ contr+,1.71,,150,0.018,,0.560,56.525,,,13,27.162,0.333,0.180,,8,-96.106,162.723,0.046,8,14
-item,chestplates,exalted_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.02,,170,0.044,,0.824,38.845,,,13,12.287,0.176,0.269,,9,-98.138,187.189,0.033,10,14
-item,chestplates,exalted_nightblade_chestplate,chainmail_chestplate,PASS,tones+ area+,0.76,,154,0.000,,0.792,34.266,,,13,20.585,0.182,0.260,,7,-71.329,162.430,0.022,8,14
-item,chestplates,exalted_strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,2.56,,142,0.000,,0.577,54.548,,,13,11.248,0.239,0.157,,9,-79.983,164.333,0.032,8,14
-item,chestplates,exalted_thornhide_chestplate,chainmail_chestplate,PASS,ramp+ area+ coh-,1.06,,140,0.075,,0.529,49.044,,,13,11.813,0.286,0.206,,8,-88.759,163.621,0.016,7,14
-item,chestplates,exalted_vesper_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh-,3.48,,146,0.037,,0.425,50.151,,,13,40.308,0.315,0.193,,9,-72.964,161.594,0.024,9,14
-item,chestplates,frost_chestplate,iron_chestplate,FAIL,tones+ ramp+ area+ rim-,2.21,,144,0.000,,0.833,39.390,,,13,21.887,0.111,0.202,,8,-152.155,203.185,0.077,9,14
-item,chestplates,gunwarden_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,2.76,,154,0.017,,0.675,47.440,,,13,25.118,0.208,0.170,,9,-120.769,185.486,0.029,8,14
+item,chestplates,exalted_dawn_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.10,,144,0.035,,0.597,44.890,,,13,46.732,0.292,0.219,,8,-105.131,167.415,0.039,7,14
+item,chestplates,exalted_draugr_chestplate,chainmail_chestplate,PASS,tones+ area+,0.63,,146,0.070,,0.658,44.483,,,13,34.854,0.178,0.235,,6,-94.403,212.163,0.015,8,14
+item,chestplates,exalted_frost_chestplate,chainmail_chestplate,PASS,ramp+ area+ rim-,1.21,,150,0.000,,0.813,46.183,,,13,27.607,0.160,0.201,,8,-142.664,216.021,0.052,6,14
+item,chestplates,exalted_gunwarden_chestplate,chainmail_chestplate,FAIL,ramp+ area+,1.32,,158,0.000,,0.753,38.327,,,13,30.127,0.133,0.192,,8,-84.911,165.529,0.000,7,14
+item,chestplates,exalted_lilin_chestplate,chainmail_chestplate,PASS,tones+ area+ contr+,0.71,,150,0.018,,0.560,56.428,,,13,27.168,0.333,0.182,,7,-96.089,162.723,0.046,8,14
+item,chestplates,exalted_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,2.02,,170,0.044,,0.835,38.551,,,13,10.980,0.165,0.271,,8,-98.208,187.189,0.013,8,14
+item,chestplates,exalted_nightblade_chestplate,chainmail_chestplate,PASS,area+,0.26,,154,0.000,,0.792,34.307,,,13,20.541,0.156,0.257,,6,-71.217,162.430,0.014,7,14
+item,chestplates,exalted_strigoi_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.06,,142,0.000,,0.606,54.097,,,13,11.254,0.239,0.159,,8,-78.739,163.333,0.000,6,14
+item,chestplates,exalted_thornhide_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.03,,140,0.075,,0.557,48.603,,,13,11.347,0.286,0.210,,8,-88.747,163.621,0.016,6,14
+item,chestplates,exalted_vesper_chestplate,chainmail_chestplate,PASS,tones+ area+ coh-,0.98,,146,0.037,,0.425,50.030,,,13,40.178,0.315,0.192,,7,-71.525,160.594,0.008,8,14
+item,chestplates,frost_chestplate,iron_chestplate,PASS,tones+ area+ coh+ rim-,0.73,,144,0.000,,0.861,39.274,,,13,21.522,0.097,0.204,,7,-152.199,200.619,0.054,8,14
+item,chestplates,gunwarden_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,1.76,,154,0.017,,0.675,47.566,,,13,24.957,0.208,0.171,,8,-120.308,185.187,0.029,8,14
 item,chestplates,initiate_arcanum_chestplate,chainmail_chestplate,PASS,area+,0.13,,146,0.017,,0.781,35.368,,,13,25.380,0.164,0.217,,6,-83.333,174.898,0.000,6,14
-item,chestplates,initiate_bjorn_chestplate,chainmail_chestplate,PASS,rim+,0.08,,132,0.039,,0.727,26.277,,,13,25.973,0.167,0.162,,7,-38.950,107.517,0.103,6,14
+item,chestplates,initiate_bjorn_chestplate,chainmail_chestplate,PASS,rim+,0.08,,132,0.039,,0.727,26.254,,,13,25.869,0.167,0.162,,7,-38.940,108.752,0.094,6,14
 item,chestplates,initiate_bloodmaw_chestplate,chainmail_chestplate,PASS,ramp-,1.00,,134,0.058,,0.657,28.261,,,13,41.235,0.149,0.209,,5,-70.412,117.312,0.034,5,14
 item,chestplates,initiate_dawn_chestplate,chainmail_chestplate,PASS,,0.00,,132,0.000,,0.773,32.870,,,13,40.884,0.136,0.211,,6,-102.258,178.955,0.026,6,14
 item,chestplates,initiate_draugr_chestplate,chainmail_chestplate,PASS,tones+,0.50,,130,0.120,,0.600,41.877,,,13,30.282,0.262,0.204,,7,-80.465,144.266,0.096,8,14
-item,chestplates,initiate_frost_chestplate,chainmail_chestplate,PASS,ramp+ coh+,1.13,,138,0.000,,0.899,36.545,,,13,21.322,0.072,0.267,,8,-110.222,205.025,0.040,7,14
+item,chestplates,initiate_frost_chestplate,chainmail_chestplate,PASS,ramp+ coh+,1.13,,138,0.000,,0.899,36.744,,,13,21.316,0.072,0.264,,8,-110.153,205.025,0.040,6,14
 item,chestplates,initiate_gunwarden_chestplate,chainmail_chestplate,PASS,area+,0.13,,146,0.000,,0.836,28.854,,,13,36.374,0.123,0.251,,6,-86.071,125.040,0.000,6,14
 item,chestplates,initiate_lilin_chestplate,chainmail_chestplate,PASS,ramp-,1.00,,124,0.000,,0.710,34.882,,,13,14.850,0.226,0.318,,5,-74.328,171.702,0.037,6,14
 item,chestplates,initiate_moonhowl_chestplate,chainmail_chestplate,PASS,ramp- area+ coh+,1.04,,140,0.000,,0.857,28.452,,,13,15.111,0.114,0.221,,5,-100.410,136.491,0.024,6,14
 item,chestplates,initiate_nightblade_chestplate,chainmail_chestplate,PASS,ramp-,1.00,,118,0.000,,0.746,27.869,,,13,15.479,0.153,0.283,,5,-70.423,120.233,0.049,6,14
 item,chestplates,initiate_strigoi_chestplate,chainmail_chestplate,PASS,,0.00,,132,0.000,,0.667,31.985,,,13,24.119,0.167,0.128,,7,-65.004,120.522,0.009,6,14
 item,chestplates,initiate_thornhide_chestplate,chainmail_chestplate,PASS,,0.00,,132,0.000,,0.818,29.598,,,13,21.667,0.121,0.271,,6,-76.431,118.201,0.026,6,14
-item,chestplates,initiate_vesper_chestplate,chainmail_chestplate,PASS,ramp+,1.00,,138,0.000,,0.638,34.524,,,13,37.706,0.188,0.211,,8,-59.842,168.726,0.041,7,14
+item,chestplates,initiate_vesper_chestplate,chainmail_chestplate,PASS,,0.00,,138,0.000,,0.667,34.403,,,13,37.737,0.188,0.213,,7,-60.302,169.025,0.041,7,14
 item,chestplates,lilin_chestplate,chainmail_chestplate,PASS,,0.00,,134,0.039,,0.612,55.002,,,13,24.633,0.269,0.252,,7,-117.023,181.891,0.017,6,14
 item,chestplates,moonhowl_chestplate,iron_chestplate,PASS,tones+ rim-,0.54,,134,0.000,,0.791,36.753,,,13,11.574,0.149,0.173,,7,-144.846,189.245,0.033,8,14
 item,chestplates,nightblade_chestplate,chainmail_chestplate,PASS,,0.00,,128,0.000,,0.625,47.374,,,13,10.354,0.203,0.239,,7,-121.292,180.544,0.000,6,14
 item,chestplates,strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+,1.50,,134,0.000,,0.627,53.665,,,13,8.522,0.209,0.145,,8,-108.570,183.980,0.000,8,14
 item,chestplates,thornhide_chestplate,chainmail_chestplate,PASS,,0.00,,134,0.038,,0.672,51.104,,,13,9.945,0.224,0.188,,6,-117.546,183.268,0.000,7,14
-item,chestplates,vesper_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,2.06,,142,0.037,,0.634,50.529,,,13,37.093,0.211,0.160,,8,-93.829,180.089,0.008,9,14
+item,chestplates,vesper_chestplate,chainmail_chestplate,PASS,tones+ area+,0.56,,142,0.037,,0.648,50.389,,,13,37.180,0.211,0.165,,7,-95.691,181.388,0.008,8,14
 item,crossbows,gehenite_arbalest_arrow,crossbow_pulling_2,FAIL,area+ iso- coh+ step+ hue- rim+,2.00,,125,0.026,,0.368,42.100,,,16,14.812,0.360,0.111,,7,-21.701,163.953,0.114,9,16
 item,crossbows,gehenite_arbalest_firework,crossbow_pulling_2,PASS,area+ iso-,1.24,,125,0.039,,0.248,56.899,,,16,16.834,0.464,0.185,,8,-32.019,163.953,0.095,11,16
 item,crossbows,gehenite_arbalest_pulling_0,crossbow_pulling_2,PASS,area+ iso- hue-,0.91,,115,0.000,,0.278,42.475,,,16,13.907,0.478,0.195,,7,-34.687,163.953,0.101,10,16
@@ -1124,14 +1124,14 @@ item,crossbows,hunters_crossbow_pulling_1,crossbow_pulling_2,PASS,area+ iso- coh
 item,crossbows,hunters_crossbow_pulling_2,crossbow_pulling_2,PASS,area+ iso- coh+,1.01,,117,0.015,,0.325,70.513,,,16,26.077,0.470,0.358,,10,-66.651,227.591,0.011,9,16
 item,crossbows,hunters_crossbow_standby,crossbow_pulling_2,PASS,area+ contr+ light+,0.77,,108,0.015,,0.222,74.847,,,16,24.376,0.537,0.470,,10,-78.625,227.591,0.006,9,16
 item,crossbows,repeating_crossbow,crossbow_pulling_2,FAIL,area+ iso- coh+ light+,1.70,,125,0.012,,0.376,63.003,,,16,34.320,0.432,0.449,,9,-66.241,196.146,0.039,9,16
-item,firearms,blunderbuss,spyglass,FAIL,iso- coh+ light-,2.40,,77,0.000,,0.532,52.908,,,11,38.708,0.260,-0.074,,10,-100.759,196.146,0.024,11,15
-item,firearms,double_barrel,mace,FAIL,area+ iso- coh+ light-,4.77,,120,0.033,,0.717,48.948,,,11,38.212,0.117,-0.126,,10,-70.496,219.807,0.024,9,16
-item,firearms,dragonmouth,spyglass,FAIL,area+ iso- coh+ light-,3.73,,95,0.000,,0.653,53.217,,,10,58.501,0.221,-0.318,,10,-90.897,224.808,0.019,11,16
-item,firearms,eclipse_handcannon,flint_and_steel,FAIL,tones+ area+ iso- coh+ contr- light-,4.93,,105,0.000,,0.781,32.772,,,11,66.033,0.105,-0.155,,8,-38.064,156.516,0.022,13,16
-item,firearms,ember_pistol,crossbow_standby,FAIL,tones+ area+ iso- coh+ light-,4.25,,90,0.000,,0.733,39.995,,,10,49.065,0.111,-0.133,,9,-85.560,179.228,0.059,13,16
-item,firearms,flintlock_pistol,mace,FAIL,iso- coh+ light-,4.05,,87,0.000,,0.747,48.654,,,10,35.300,0.115,-0.134,,8,-78.862,224.808,0.007,9,16
-item,firearms,pepperbox_revolver,flint_and_steel,FAIL,tones+ area+ iso- coh+ light-,3.40,,91,0.000,,0.692,52.981,,,10,37.999,0.198,-0.066,,10,-83.939,199.150,0.019,12,14
-item,firearms,silver_flintlock,mace,FAIL,tones+ iso- coh+ light-,3.79,,88,0.000,,0.670,42.375,,,10,47.629,0.148,-0.223,,11,-91.598,215.992,0.020,12,16
+item,firearms,blunderbuss,spyglass,FAIL,tones+ ramp+ coh- contr+ light+,1.58,,77,0.022,,0.039,71.519,,,16,63.151,0.701,0.428,,14,-95.534,189.601,0.041,16,15
+item,firearms,double_barrel,mace,FAIL,iso+ coh- contr+,1.84,,78,0.021,,0.000,80.144,,,16,48.059,1.000,0.373,,11,-93.977,193.706,0.000,10,16
+item,firearms,dragonmouth,spyglass,PASS,tones+ ramp+ iso+ contr+,0.99,,83,0.019,,0.072,78.111,,,16,64.931,0.759,0.262,,12,-74.395,189.601,0.030,14,14
+item,firearms,eclipse_handcannon,mace,FAIL,tones+ ramp+ iso+ hue+,1.85,,85,0.000,,0.094,64.379,,,16,79.880,0.788,0.397,,15,-68.231,203.813,0.043,14,14
+item,firearms,ember_pistol,spyglass,PASS,ramp+ hue+,1.27,,67,0.000,,0.194,64.225,,,16,72.288,0.627,0.146,,16,-77.007,142.583,0.029,11,13
+item,firearms,flintlock_pistol,spyglass,PASS,tones+ ramp+ iso+ contr+,0.63,,75,0.000,,0.080,77.089,,,16,60.782,0.760,0.261,,12,-80.260,193.706,0.060,12,14
+item,firearms,pepperbox_revolver,mace,PASS,tones+ ramp+ iso+,0.63,,70,0.000,,0.100,61.786,,,16,60.812,0.757,0.387,,12,-79.526,177.508,0.064,13,13
+item,firearms,silver_flintlock,spyglass,PASS,ramp+ iso+ coh- contr+,0.54,,86,0.000,,0.035,76.208,,,16,56.236,0.733,0.254,,12,-99.166,192.426,0.022,10,15
 item,gems and crystals,ashen_halo,echo_shard,PASS,iso- contr+ hue+,0.64,,121,0.025,,0.579,54.483,,,12,62.444,0.207,0.272,,7,-76.071,227.943,0.075,8,15
 item,gems and crystals,bloodstone,emerald,FAIL,iso- coh+ light+ rim+,2.14,,121,0.000,,0.793,22.932,,,13,31.795,0.124,0.628,,8,53.628,170.404,0.023,7,12
 item,gems and crystals,cinder_heart,echo_shard,PASS,area+ hue+ light-,0.79,,192,0.031,,0.615,37.151,,,16,60.178,0.271,0.101,,9,-46.503,189.473,0.057,8,16
@@ -1168,56 +1168,56 @@ item,gems and crystals,veilglass_lens,echo_shard,PASS,area+ iso- coh+,0.90,,176,
 item,gems and crystals,vesper_heart,ghast_tear,PASS,iso- coh+ light+,1.13,,130,0.000,,0.823,26.754,,,13,41.872,0.115,0.567,,7,-74.982,181.942,0.000,6,14
 item,gems and crystals,void_eye,ghast_tear,FAIL,tones+ ramp+ iso+ contr+,1.88,,132,0.000,,0.356,70.537,,,12,36.676,0.553,0.215,,12,-80.967,235.979,0.021,13,16
 item,helmets,arcanum_helmet,chainmail_helmet,PASS,area-,0.03,,74,0.000,,0.662,50.027,,,10,15.251,0.176,0.316,,6,-116.887,204.570,0.000,6,10
-item,helmets,ascendant_arcanum_helmet,chainmail_helmet,PASS,tones+ area- coh-,1.14,,72,0.000,,0.514,52.309,,,10,54.972,0.347,0.272,,7,-101.790,194.846,0.041,9,10
-item,helmets,ascendant_bjorn_helmet,chainmail_helmet,FAIL,ramp+ contr+,3.27,,96,0.000,,0.583,65.445,,,11,30.258,0.271,0.269,,10,-112.367,214.533,0.024,7,10
-item,helmets,ascendant_bloodmaw_helmet,chainmail_helmet,FAIL,ramp+,2.00,,84,0.016,,0.619,54.615,,,10,33.531,0.119,0.204,,9,-108.798,202.800,0.021,7,10
-item,helmets,ascendant_dawn_helmet,chainmail_helmet,FAIL,ramp+ coh- contr+,2.45,,78,0.000,,0.449,61.714,,,10,36.419,0.346,0.234,,9,-107.716,207.675,0.000,6,10
-item,helmets,ascendant_draugr_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.59,,88,0.029,,0.693,59.014,,,10,22.656,0.216,0.136,,8,-115.462,214.533,0.000,8,10
-item,helmets,ascendant_frost_helmet,chainmail_helmet,FAIL,ramp+ contr+,4.19,,80,0.000,,0.562,62.568,,,10,24.215,0.188,0.198,,11,-133.291,232.526,0.022,7,10
-item,helmets,ascendant_gunwarden_helmet,chainmail_helmet,PASS,tones+,0.50,,80,0.000,,0.637,51.161,,,10,26.228,0.188,0.309,,7,-107.198,208.161,0.058,8,10
-item,helmets,ascendant_lilin_helmet,chainmail_helmet,FAIL,tones+ ramp+ coh- contr+,4.44,,84,0.000,,0.417,57.947,,,10,18.166,0.321,0.281,,10,-114.385,207.879,0.041,9,10
-item,helmets,ascendant_moonhowl_helmet,chainmail_helmet,PASS,ramp+ contr+,1.09,,82,0.000,,0.549,58.880,,,10,12.895,0.134,0.227,,8,-134.170,230.200,0.007,7,10
-item,helmets,ascendant_nightblade_helmet,iron_helmet,PASS,ramp+,1.00,,82,0.000,,0.659,38.464,,,10,22.739,0.146,0.369,,8,-80.756,171.299,0.049,5,10
-item,helmets,ascendant_strigoi_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,2.29,,80,0.017,,0.588,65.963,,,10,14.648,0.237,0.196,,8,-113.587,205.434,0.066,9,10
-item,helmets,ascendant_thornhide_helmet,chainmail_helmet,FAIL,tones+ ramp+ coh-,2.78,,76,0.000,,0.447,55.165,,,10,32.195,0.263,0.202,,9,-119.257,178.993,0.070,8,10
-item,helmets,ascendant_vesper_helmet,iron_helmet,FAIL,tones+ ramp+ coh-,2.55,,86,0.000,,0.523,49.571,,,10,50.838,0.174,0.274,,9,-106.544,183.854,0.074,8,10
-item,helmets,bjorn_helmet,iron_helmet,FAIL,tones+ ramp+,5.00,,90,0.000,,0.744,51.289,,,10,32.876,0.189,0.279,,10,-72.166,212.722,0.038,11,10
-item,helmets,bloodmaw_helmet,chainmail_helmet,PASS,ramp+,1.00,,84,0.033,,0.643,51.083,,,10,35.586,0.167,0.268,,8,-103.968,200.248,0.000,7,10
+item,helmets,ascendant_arcanum_helmet,chainmail_helmet,PASS,tones+ area-,0.56,,72,0.000,,0.542,52.149,,,10,54.778,0.347,0.266,,6,-107.699,183.260,0.041,8,10
+item,helmets,ascendant_bjorn_helmet,chainmail_helmet,FAIL,ramp+ contr+,1.24,,96,0.000,,0.594,64.334,,,11,29.033,0.260,0.265,,8,-115.724,205.718,0.000,6,10
+item,helmets,ascendant_bloodmaw_helmet,chainmail_helmet,PASS,ramp+,1.00,,84,0.016,,0.643,54.570,,,10,33.503,0.119,0.202,,8,-108.848,205.729,0.014,7,10
+item,helmets,ascendant_dawn_helmet,chainmail_helmet,FAIL,ramp+ coh- contr+,1.44,,78,0.000,,0.449,61.555,,,10,36.359,0.346,0.227,,8,-107.743,207.675,0.000,6,10
+item,helmets,ascendant_draugr_helmet,chainmail_helmet,PASS,contr+,0.08,,88,0.029,,0.693,58.521,,,10,22.704,0.216,0.136,,7,-117.675,207.483,0.000,7,10
+item,helmets,ascendant_frost_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.72,,80,0.000,,0.637,63.483,,,10,23.639,0.163,0.187,,8,-133.420,229.412,0.000,8,10
+item,helmets,ascendant_gunwarden_helmet,chainmail_helmet,PASS,tones+,0.50,,80,0.000,,0.637,51.135,,,10,26.187,0.188,0.309,,7,-107.177,208.161,0.058,8,10
+item,helmets,ascendant_lilin_helmet,chainmail_helmet,FAIL,tones+ ramp+ coh- contr+,1.77,,84,0.000,,0.464,57.317,,,10,17.931,0.274,0.281,,8,-112.740,203.922,0.041,8,10
+item,helmets,ascendant_moonhowl_helmet,chainmail_helmet,PASS,ramp+ contr+,1.09,,82,0.000,,0.549,58.873,,,10,12.861,0.134,0.226,,8,-134.188,230.972,0.000,7,10
+item,helmets,ascendant_nightblade_helmet,iron_helmet,PASS,,0.00,,82,0.000,,0.659,38.532,,,10,21.069,0.146,0.367,,7,-80.761,171.299,0.049,6,10
+item,helmets,ascendant_strigoi_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.78,,80,0.017,,0.588,65.827,,,10,13.759,0.237,0.196,,8,-113.612,205.434,0.044,8,10
+item,helmets,ascendant_thornhide_helmet,chainmail_helmet,PASS,ramp+ coh-,1.20,,76,0.000,,0.474,54.696,,,10,32.359,0.263,0.197,,8,-121.651,177.334,0.054,7,10
+item,helmets,ascendant_vesper_helmet,iron_helmet,PASS,ramp+,1.00,,86,0.000,,0.547,49.474,,,10,50.613,0.174,0.269,,8,-109.383,177.266,0.060,7,10
+item,helmets,bjorn_helmet,iron_helmet,PASS,tones+,0.50,,90,0.000,,0.767,50.057,,,10,32.138,0.189,0.288,,6,-76.607,203.748,0.013,8,10
+item,helmets,bloodmaw_helmet,chainmail_helmet,PASS,ramp+,1.00,,84,0.033,,0.643,50.835,,,10,35.387,0.143,0.267,,8,-103.982,200.248,0.000,7,10
 item,helmets,dawn_helmet,chainmail_helmet,PASS,contr+,0.14,,80,0.000,,0.600,60.708,,,10,18.808,0.175,0.253,,6,-114.860,211.705,0.000,6,10
-item,helmets,draugr_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.65,,88,0.044,,0.648,61.108,,,10,18.419,0.170,0.220,,8,-117.668,214.533,0.019,8,10
-item,helmets,eternal_arcanum_helmet,chainmail_helmet,FAIL,tones+ ramp+ hue+,3.08,,84,0.000,,0.690,53.340,,,10,61.518,0.095,0.243,,9,-123.429,220.839,0.061,9,10
-item,helmets,eternal_bjorn_helmet,iron_helmet,FAIL,tones+ ramp+ coh- contr+,7.24,,100,0.000,,0.480,57.764,,,11,45.927,0.240,0.287,,12,-84.501,204.921,0.034,11,10
-item,helmets,eternal_bloodmaw_helmet,golden_helmet,FAIL,tones+ ramp+,3.50,,90,0.000,,0.578,52.262,,,10,50.827,0.133,0.237,,9,-125.268,217.250,0.031,10,10
-item,helmets,eternal_dawn_helmet,golden_helmet,FAIL,tones+ ramp+ contr+,2.69,,94,0.000,,0.798,62.439,,,10,46.084,0.160,0.181,,9,-125.201,226.533,0.060,8,10
-item,helmets,eternal_draugr_helmet,golden_helmet,FAIL,tones+ ramp+ contr+,1.53,,90,0.000,,0.656,56.870,,,10,54.622,0.167,0.159,,8,-115.158,191.064,0.026,8,10
-item,helmets,eternal_frost_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,3.62,,92,0.000,,0.576,60.067,,,10,46.330,0.163,0.214,,10,-132.605,223.958,0.031,8,10
-item,helmets,eternal_gunwarden_helmet,golden_helmet,FAIL,tones+ ramp+,2.50,,86,0.000,,0.802,50.922,,,10,53.039,0.081,0.251,,8,-118.948,216.196,0.066,10,10
-item,helmets,eternal_lilin_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,3.70,,92,0.014,,0.728,62.745,,,10,47.204,0.163,0.137,,9,-104.006,216.420,0.012,10,10
-item,helmets,eternal_moonhowl_helmet,chainmail_helmet,FAIL,tones+ ramp+,3.50,,92,0.000,,0.707,55.324,,,10,49.045,0.076,0.174,,9,-127.593,226.948,0.067,10,10
-item,helmets,eternal_nightblade_helmet,chainmail_helmet,PASS,tones+,0.50,,92,0.000,,0.837,44.618,,,10,52.695,0.098,0.295,,7,-110.340,191.002,0.031,8,10
-item,helmets,eternal_strigoi_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,2.69,,88,0.000,,0.739,62.335,,,10,46.642,0.170,0.149,,8,-113.115,201.289,0.013,10,10
-item,helmets,eternal_thornhide_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,2.63,,84,0.000,,0.643,60.310,,,10,39.652,0.238,0.148,,8,-132.337,192.780,0.042,10,10
-item,helmets,eternal_vesper_helmet,chainmail_helmet,FAIL,tones+,1.50,,94,0.000,,0.638,54.148,,,10,49.810,0.064,0.175,,7,-109.315,212.771,0.000,10,10
+item,helmets,draugr_helmet,chainmail_helmet,PASS,contr+,0.15,,88,0.044,,0.693,61.245,,,10,18.183,0.170,0.222,,7,-117.650,214.533,0.006,7,10
+item,helmets,eternal_arcanum_helmet,chainmail_helmet,PASS,hue+,0.07,,84,0.000,,0.690,53.249,,,10,61.011,0.071,0.238,,7,-123.394,220.839,0.061,7,10
+item,helmets,eternal_bjorn_helmet,iron_helmet,PASS,tones+ coh- contr+,0.64,,100,0.000,,0.500,56.698,,,11,44.441,0.200,0.298,,7,-82.976,203.163,0.000,8,10
+item,helmets,eternal_bloodmaw_helmet,golden_helmet,FAIL,tones+ ramp+,1.50,,90,0.000,,0.678,52.350,,,10,50.553,0.100,0.234,,8,-125.297,217.250,0.013,8,10
+item,helmets,eternal_dawn_helmet,golden_helmet,PASS,ramp+ contr+,1.19,,94,0.000,,0.798,62.334,,,10,45.769,0.138,0.181,,8,-125.140,226.533,0.000,7,10
+item,helmets,eternal_draugr_helmet,golden_helmet,PASS,tones+ contr+,0.52,,90,0.000,,0.656,56.375,,,10,54.271,0.167,0.157,,7,-117.181,192.363,0.026,8,10
+item,helmets,eternal_frost_helmet,chainmail_helmet,PASS,contr+,0.12,,92,0.000,,0.652,59.914,,,10,45.786,0.152,0.207,,7,-132.637,223.229,0.031,7,10
+item,helmets,eternal_gunwarden_helmet,golden_helmet,FAIL,tones+ ramp+,1.50,,86,0.000,,0.814,50.827,,,10,52.777,0.070,0.253,,8,-119.073,214.471,0.020,8,10
+item,helmets,eternal_lilin_helmet,chainmail_helmet,PASS,tones+ contr+,0.69,,92,0.014,,0.772,62.359,,,10,46.802,0.098,0.131,,6,-102.049,216.420,0.012,8,10
+item,helmets,eternal_moonhowl_helmet,chainmail_helmet,FAIL,tones+ ramp+,1.50,,92,0.000,,0.739,55.272,,,10,48.514,0.065,0.173,,8,-127.559,225.305,0.000,8,10
+item,helmets,eternal_nightblade_helmet,chainmail_helmet,PASS,,0.00,,92,0.000,,0.848,44.692,,,10,51.421,0.087,0.295,,7,-110.367,191.002,0.000,7,10
+item,helmets,eternal_strigoi_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.68,,88,0.000,,0.750,62.128,,,10,45.122,0.159,0.153,,8,-113.153,201.289,0.007,8,10
+item,helmets,eternal_thornhide_helmet,chainmail_helmet,PASS,tones+ contr+,0.62,,84,0.000,,0.690,59.911,,,10,39.070,0.167,0.143,,7,-132.294,192.780,0.049,8,10
+item,helmets,eternal_vesper_helmet,chainmail_helmet,PASS,tones+ iso-,0.55,,94,0.000,,0.755,54.162,,,10,49.454,0.032,0.169,,6,-109.309,212.771,0.000,8,10
 item,helmets,exalted_arcanum_helmet,iron_helmet,PASS,,0.00,,82,0.016,,0.683,44.893,,,10,27.767,0.122,0.323,,6,-90.188,170.076,0.014,7,10
-item,helmets,exalted_bjorn_helmet,iron_helmet,FAIL,tones+ ramp+ step+ hue+,3.79,,98,0.000,,0.551,45.762,,,11,60.364,0.224,0.247,,9,-68.282,183.381,0.147,10,10
-item,helmets,exalted_bloodmaw_helmet,iron_helmet,PASS,tones+,0.50,,88,0.000,,0.727,43.015,,,10,42.553,0.114,0.325,,7,-88.269,166.910,0.033,8,10
-item,helmets,exalted_dawn_helmet,iron_helmet,PASS,ramp+ contr+,1.15,,88,0.000,,0.625,61.258,,,10,30.794,0.284,0.275,,8,-95.900,190.072,0.013,7,10
-item,helmets,exalted_draugr_helmet,chainmail_helmet,FAIL,tones+ ramp+,1.50,,92,0.014,,0.739,48.590,,,10,38.159,0.087,0.139,,8,-126.430,212.163,0.037,8,10
-item,helmets,exalted_frost_helmet,iron_helmet,FAIL,tones+ ramp+ coh-,4.19,,88,0.000,,0.477,54.066,,,10,28.130,0.182,0.227,,10,-107.130,194.153,0.052,9,10
-item,helmets,exalted_gunwarden_helmet,iron_helmet,FAIL,tones+ ramp+,3.00,,88,0.000,,0.773,45.760,,,10,42.505,0.114,0.298,,9,-94.266,170.073,0.026,9,10
-item,helmets,exalted_lilin_helmet,iron_helmet,FAIL,ramp+,2.00,,90,0.000,,0.700,42.059,,,10,18.236,0.189,0.355,,9,-85.255,166.179,0.050,7,10
-item,helmets,exalted_moonhowl_helmet,iron_helmet,FAIL,ramp+,2.00,,90,0.000,,0.789,48.849,,,10,11.439,0.100,0.275,,9,-102.112,196.583,0.032,7,10
+item,helmets,exalted_bjorn_helmet,iron_helmet,PASS,ramp+ hue+,1.06,,98,0.000,,0.582,45.021,,,11,60.263,0.194,0.255,,8,-65.215,181.196,0.000,7,10
+item,helmets,exalted_bloodmaw_helmet,iron_helmet,PASS,,0.00,,88,0.000,,0.727,42.957,,,10,42.475,0.114,0.323,,7,-89.620,163.654,0.020,7,10
+item,helmets,exalted_dawn_helmet,iron_helmet,PASS,contr+,0.15,,88,0.000,,0.648,61.115,,,10,30.899,0.284,0.272,,7,-98.588,184.941,0.000,6,10
+item,helmets,exalted_draugr_helmet,chainmail_helmet,PASS,tones+,0.50,,92,0.014,,0.750,48.445,,,10,38.094,0.076,0.138,,7,-126.522,212.163,0.037,8,10
+item,helmets,exalted_frost_helmet,iron_helmet,FAIL,tones+ ramp+ coh-,1.51,,88,0.000,,0.534,53.773,,,10,28.184,0.148,0.225,,8,-109.125,186.876,0.019,8,10
+item,helmets,exalted_gunwarden_helmet,iron_helmet,FAIL,tones+ ramp+,1.50,,88,0.000,,0.807,45.291,,,10,42.494,0.102,0.299,,8,-95.649,174.814,0.019,8,10
+item,helmets,exalted_lilin_helmet,iron_helmet,PASS,,0.00,,90,0.000,,0.722,41.662,,,10,18.088,0.167,0.356,,7,-85.330,162.723,0.013,6,10
+item,helmets,exalted_moonhowl_helmet,iron_helmet,PASS,,0.00,,90,0.000,,0.811,48.617,,,10,11.378,0.078,0.271,,7,-104.548,190.260,0.013,6,10
 item,helmets,exalted_nightblade_helmet,iron_helmet,PASS,,0.00,,88,0.000,,0.659,44.090,,,10,18.366,0.205,0.394,,7,-73.950,162.430,0.039,6,10
-item,helmets,exalted_strigoi_helmet,iron_helmet,FAIL,tones+ ramp+,2.50,,86,0.000,,0.663,52.615,,,10,17.597,0.244,0.280,,9,-84.254,201.289,0.014,8,10
-item,helmets,exalted_thornhide_helmet,iron_helmet,PASS,ramp+,1.00,,82,0.000,,0.573,51.843,,,10,11.306,0.256,0.218,,8,-96.608,163.621,0.014,7,10
-item,helmets,exalted_vesper_helmet,iron_helmet,PASS,ramp+,1.00,,90,0.015,,0.678,42.695,,,10,37.501,0.167,0.344,,8,-83.965,163.790,0.013,7,10
-item,helmets,frost_helmet,chainmail_helmet,FAIL,tones+ ramp+,4.00,,82,0.000,,0.598,53.407,,,10,29.695,0.183,0.269,,10,-115.341,208.575,0.042,9,10
-item,helmets,gunwarden_helmet,chainmail_helmet,FAIL,ramp+,2.00,,80,0.000,,0.713,47.542,,,10,29.126,0.188,0.309,,9,-96.225,205.101,0.022,7,10
+item,helmets,exalted_strigoi_helmet,iron_helmet,PASS,ramp+,1.00,,86,0.000,,0.663,52.282,,,10,17.523,0.221,0.277,,8,-85.356,197.642,0.000,7,10
+item,helmets,exalted_thornhide_helmet,iron_helmet,PASS,ramp+,1.00,,82,0.000,,0.573,51.762,,,10,11.306,0.256,0.216,,8,-97.430,164.208,0.000,6,10
+item,helmets,exalted_vesper_helmet,iron_helmet,PASS,,0.00,,90,0.015,,0.678,42.537,,,10,37.320,0.167,0.344,,7,-84.528,161.893,0.000,6,10
+item,helmets,frost_helmet,chainmail_helmet,PASS,,0.00,,82,0.000,,0.720,53.314,,,10,28.970,0.110,0.269,,6,-115.284,208.575,0.007,7,10
+item,helmets,gunwarden_helmet,chainmail_helmet,PASS,,0.00,,80,0.000,,0.762,47.367,,,10,28.964,0.163,0.308,,7,-96.216,205.101,0.014,7,10
 item,helmets,initiate_arcanum_helmet,iron_helmet,PASS,,0.00,,76,0.000,,0.789,38.938,,,10,3.102,0.158,0.358,,6,-74.838,186.708,0.031,6,10
 item,helmets,initiate_bjorn_helmet,iron_helmet,FAIL,ramp+ iso- step+ rim+,1.27,,94,0.000,,0.766,23.549,,,11,20.213,0.043,0.282,,8,-33.062,115.715,0.133,6,10
 item,helmets,initiate_bloodmaw_helmet,iron_helmet,PASS,,0.00,,82,0.017,,0.768,38.367,,,10,38.681,0.232,0.278,,6,-72.547,182.870,0.029,6,10
 item,helmets,initiate_dawn_helmet,iron_helmet,PASS,,0.00,,78,0.000,,0.641,45.482,,,10,38.898,0.231,0.325,,6,-77.443,150.304,0.000,6,10
-item,helmets,initiate_draugr_helmet,iron_helmet,FAIL,tones+ ramp+ contr+,3.22,,80,0.017,,0.662,63.391,,,10,24.680,0.212,0.168,,9,-102.389,214.533,0.000,9,10
+item,helmets,initiate_draugr_helmet,iron_helmet,FAIL,tones+ ramp+ contr+,1.70,,80,0.017,,0.662,62.924,,,10,24.433,0.212,0.169,,8,-104.612,208.124,0.000,8,10
 item,helmets,initiate_frost_helmet,chainmail_helmet,PASS,contr+,0.01,,80,0.000,,0.775,56.067,,,10,7.655,0.175,0.289,,7,-126.515,225.668,0.080,6,10
 item,helmets,initiate_gunwarden_helmet,iron_helmet,PASS,,0.00,,80,0.000,,0.800,36.579,,,10,33.601,0.075,0.352,,6,-71.618,187.136,0.029,6,10
 item,helmets,initiate_lilin_helmet,iron_helmet,PASS,,0.00,,86,0.000,,0.802,32.744,,,10,4.798,0.128,0.362,,7,-69.750,181.066,0.027,6,10
@@ -1226,12 +1226,12 @@ item,helmets,initiate_nightblade_helmet,iron_helmet,PASS,area-,0.03,,74,0.000,,0
 item,helmets,initiate_strigoi_helmet,iron_helmet,PASS,,0.00,,80,0.000,,0.725,45.863,,,10,22.066,0.225,0.222,,6,-72.704,184.423,0.029,6,10
 item,helmets,initiate_thornhide_helmet,iron_helmet,PASS,,0.00,,82,0.000,,0.829,35.758,,,10,20.047,0.146,0.356,,6,-69.757,182.814,0.028,6,10
 item,helmets,initiate_vesper_helmet,iron_helmet,PASS,,0.00,,84,0.000,,0.833,34.495,,,10,34.913,0.143,0.315,,6,-68.179,176.744,0.027,6,10
-item,helmets,lilin_helmet,chainmail_helmet,FAIL,tones+ ramp+,2.50,,90,0.000,,0.700,42.233,,,10,21.162,0.144,0.301,,9,-97.833,199.102,0.000,8,10
-item,helmets,moonhowl_helmet,chainmail_helmet,PASS,ramp+,1.00,,80,0.000,,0.562,52.874,,,10,13.214,0.188,0.303,,8,-118.360,212.163,0.036,6,10
+item,helmets,lilin_helmet,chainmail_helmet,FAIL,tones+ ramp+,1.50,,90,0.000,,0.700,42.022,,,10,20.881,0.144,0.302,,8,-96.076,199.102,0.000,8,10
+item,helmets,moonhowl_helmet,chainmail_helmet,PASS,ramp+,1.00,,80,0.000,,0.562,52.874,,,10,13.099,0.163,0.302,,8,-118.349,212.163,0.014,6,10
 item,helmets,nightblade_helmet,chainmail_helmet,PASS,,0.00,,86,0.000,,0.744,39.306,,,10,18.386,0.116,0.348,,6,-92.646,180.544,0.000,5,10
-item,helmets,strigoi_helmet,iron_helmet,FAIL,ramp+ contr+,2.18,,82,0.017,,0.671,62.252,,,10,11.456,0.207,0.220,,9,-99.011,202.687,0.000,7,10
-item,helmets,thornhide_helmet,chainmail_helmet,PASS,ramp+,1.00,,80,0.000,,0.675,50.056,,,10,7.912,0.150,0.286,,8,-107.801,184.168,0.000,7,10
-item,helmets,vesper_helmet,iron_helmet,FAIL,ramp+,2.00,,86,0.015,,0.698,47.029,,,10,28.376,0.116,0.288,,9,-97.474,195.182,0.000,7,10
+item,helmets,strigoi_helmet,iron_helmet,PASS,ramp+ contr+,1.19,,82,0.017,,0.671,62.330,,,10,10.999,0.207,0.219,,8,-99.002,202.687,0.000,7,10
+item,helmets,thornhide_helmet,chainmail_helmet,PASS,ramp+,1.00,,80,0.000,,0.675,50.093,,,10,7.522,0.150,0.286,,8,-107.791,184.168,0.000,7,10
+item,helmets,vesper_helmet,iron_helmet,PASS,ramp+,1.00,,86,0.015,,0.698,46.990,,,10,27.656,0.116,0.289,,8,-97.482,195.182,0.000,7,10
 item,"herbs, seeds and plants",bloodrose_petal,beetroot,PASS,iso- coh+,0.26,,104,0.000,,0.731,27.384,,,12,43.254,0.192,0.341,,6,-69.485,95.743,0.000,6,13
 item,"herbs, seeds and plants",bloodrose_seeds,beetroot,PASS,tones- ramp- area- iso- coh-,0.21,,30,0.000,,0.000,29.661,,,13,38.841,0.200,0.099,,3,0.000,118.645,0.000,3,12
 item,"herbs, seeds and plants",garlic,carrot,FAIL,area+ iso- coh+ hue- rim-,1.39,,128,0.020,,0.789,35.574,,,14,7.595,0.117,0.241,,8,-117.124,176.632,0.004,6,14
@@ -1261,56 +1261,56 @@ item,"ingots, nuggets and raw metal",veil_silver,iron_ingot,PASS,iso- rim-,0.14,
 item,"ingots, nuggets and raw metal",vermilion_ingot,copper_ingot,FAIL,tones+ ramp+ iso- coh+ hue+,1.69,,147,0.000,,0.850,25.224,,,12,64.211,0.068,0.325,,10,-59.121,133.729,0.060,10,16
 item,leggings,arcanum_leggings,chainmail_leggings,PASS,ramp+,1.00,,98,0.000,,0.704,44.452,,,12,28.974,0.133,0.311,,8,-113.537,185.386,0.048,7,10
 item,leggings,ascendant_arcanum_leggings,chainmail_leggings,PASS,tones+ hue+,0.54,,100,0.000,,0.760,41.208,,,12,59.275,0.100,0.339,,6,-95.609,144.269,0.070,8,10
-item,leggings,ascendant_bjorn_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,96,0.045,,0.708,52.044,,,12,43.450,0.271,0.386,,8,-108.962,205.033,0.037,8,10
-item,leggings,ascendant_bloodmaw_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.700,50.364,,,12,34.692,0.140,0.361,,8,-111.839,199.324,0.023,8,10
-item,leggings,ascendant_dawn_leggings,chainmail_leggings,FAIL,tones+ ramp+,2.50,,104,0.000,,0.731,48.087,,,12,38.258,0.154,0.216,,9,-98.208,183.396,0.000,8,10
-item,leggings,ascendant_draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,4.50,,102,0.000,,0.686,43.235,,,12,31.691,0.176,0.325,,10,-89.559,169.681,0.040,10,10
-item,leggings,ascendant_frost_leggings,iron_leggings,FAIL,tones+ ramp+ contr+,4.01,,100,0.000,,0.810,56.052,,,12,35.079,0.170,0.274,,10,-127.680,215.284,0.029,9,10
+item,leggings,ascendant_bjorn_leggings,chainmail_leggings,PASS,tones+,0.50,,96,0.045,,0.719,52.121,,,12,42.323,0.260,0.389,,6,-108.965,205.033,0.037,8,10
+item,leggings,ascendant_bloodmaw_leggings,chainmail_leggings,PASS,,0.00,,100,0.000,,0.710,50.399,,,12,34.318,0.130,0.358,,7,-111.851,194.466,0.012,7,10
+item,leggings,ascendant_dawn_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,104,0.000,,0.740,47.624,,,12,37.754,0.144,0.215,,8,-98.122,182.266,0.000,8,10
+item,leggings,ascendant_draugr_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.716,42.857,,,12,29.443,0.167,0.339,,7,-89.619,186.441,0.023,8,10
+item,leggings,ascendant_frost_leggings,iron_leggings,PASS,tones+,0.50,,100,0.000,,0.820,55.772,,,12,34.529,0.140,0.266,,7,-127.654,212.028,0.000,8,10
 item,leggings,ascendant_gunwarden_leggings,chainmail_leggings,PASS,tones+,0.50,,98,0.000,,0.786,49.944,,,12,28.093,0.194,0.331,,6,-110.005,192.219,0.054,8,10
-item,leggings,ascendant_lilin_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,98,0.000,,0.684,49.406,,,12,20.211,0.153,0.323,,8,-105.522,196.560,0.047,8,10
-item,leggings,ascendant_moonhowl_leggings,iron_leggings,FAIL,tones+ ramp+ contr+,3.01,,102,0.000,,0.686,56.198,,,12,16.081,0.157,0.302,,9,-132.423,211.142,0.011,9,10
-item,leggings,ascendant_nightblade_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,98,0.029,,0.735,38.640,,,12,34.351,0.245,0.314,,8,-83.367,171.299,0.036,8,10
-item,leggings,ascendant_strigoi_leggings,chainmail_leggings,PASS,tones+,0.50,,98,0.000,,0.714,48.517,,,12,13.967,0.224,0.335,,7,-110.328,191.895,0.048,8,10
-item,leggings,ascendant_thornhide_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,102,0.000,,0.686,43.275,,,12,29.894,0.196,0.335,,8,-97.224,175.185,0.040,8,10
+item,leggings,ascendant_lilin_leggings,chainmail_leggings,PASS,,0.00,,98,0.000,,0.714,49.540,,,12,20.157,0.143,0.319,,7,-105.459,191.418,0.018,7,10
+item,leggings,ascendant_moonhowl_leggings,iron_leggings,FAIL,tones+ ramp+ contr+,1.51,,102,0.000,,0.686,56.155,,,12,16.039,0.157,0.301,,8,-132.374,210.370,0.000,8,10
+item,leggings,ascendant_nightblade_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,98,0.029,,0.745,38.711,,,12,34.135,0.235,0.313,,8,-83.419,171.299,0.030,8,10
+item,leggings,ascendant_strigoi_leggings,chainmail_leggings,PASS,tones+,0.50,,98,0.000,,0.724,48.388,,,12,13.617,0.214,0.335,,7,-110.353,191.895,0.042,8,10
+item,leggings,ascendant_thornhide_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,102,0.000,,0.686,43.210,,,12,29.826,0.196,0.335,,8,-97.270,175.185,0.034,8,10
 item,leggings,ascendant_vesper_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.690,42.927,,,12,41.540,0.210,0.335,,8,-91.161,177.290,0.023,8,10
 item,leggings,bjorn_leggings,chainmail_leggings,PASS,,0.00,,94,0.111,,0.596,48.786,,,12,34.280,0.319,0.354,,7,-97.791,162.414,0.006,7,10
 item,leggings,bloodmaw_leggings,chainmail_leggings,PASS,,0.00,,98,0.000,,0.735,40.988,,,12,39.027,0.122,0.306,,7,-108.891,182.622,0.000,7,10
 item,leggings,dawn_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.824,45.538,,,12,42.734,0.059,0.265,,7,-128.131,189.432,0.040,8,10
-item,leggings,draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,3.50,,100,0.000,,0.710,39.403,,,12,33.994,0.130,0.295,,9,-93.431,139.957,0.035,10,10
-item,leggings,eternal_arcanum_leggings,iron_leggings,FAIL,tones+ ramp+,2.50,,104,0.000,,0.663,48.150,,,12,52.090,0.163,0.305,,9,-122.848,175.817,0.077,8,10
-item,leggings,eternal_bjorn_leggings,chainmail_leggings,FAIL,tones+ ramp+ step+,3.62,,100,0.014,,0.670,41.550,,,12,56.202,0.270,0.385,,10,-68.886,206.120,0.135,8,10
-item,leggings,eternal_bloodmaw_leggings,iron_leggings,FAIL,tones+ ramp+,3.50,,104,0.000,,0.577,47.105,,,12,48.063,0.135,0.300,,10,-127.404,170.257,0.112,8,10
-item,leggings,eternal_dawn_leggings,iron_leggings,FAIL,tones+ ramp+,3.50,,108,0.000,,0.722,50.018,,,12,46.533,0.222,0.249,,9,-129.028,184.600,0.052,10,10
-item,leggings,eternal_draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,3.00,,106,0.000,,0.670,45.294,,,12,42.743,0.085,0.295,,9,-111.614,164.354,0.027,9,10
-item,leggings,eternal_frost_leggings,iron_leggings,FAIL,tones+ ramp+,3.00,,104,0.000,,0.712,50.597,,,12,52.938,0.231,0.229,,9,-133.763,195.632,0.071,9,10
-item,leggings,eternal_gunwarden_leggings,iron_leggings,FAIL,tones+ ramp+,3.00,,102,0.000,,0.686,50.981,,,12,42.854,0.275,0.274,,9,-123.776,176.110,0.068,9,10
-item,leggings,eternal_lilin_leggings,iron_leggings,FAIL,tones+ ramp+,1.50,,102,0.013,,0.765,44.442,,,12,47.685,0.137,0.291,,8,-119.816,168.838,0.101,8,10
-item,leggings,eternal_moonhowl_leggings,iron_leggings,FAIL,tones+ ramp+,3.00,,106,0.000,,0.689,51.854,,,12,46.105,0.198,0.255,,9,-138.200,185.073,0.086,9,10
-item,leggings,eternal_nightblade_leggings,iron_leggings,PASS,tones+,1.00,,102,0.039,,0.735,47.941,,,12,47.780,0.186,0.277,,7,-113.396,165.557,0.096,9,10
-item,leggings,eternal_strigoi_leggings,iron_leggings,FAIL,tones+ ramp+,2.50,,102,0.000,,0.578,48.886,,,12,41.739,0.245,0.283,,9,-130.677,172.500,0.074,8,10
-item,leggings,eternal_thornhide_leggings,iron_leggings,FAIL,tones+ ramp+,3.00,,106,0.000,,0.717,48.377,,,12,39.838,0.226,0.286,,9,-120.935,170.891,0.092,9,10
-item,leggings,eternal_vesper_leggings,iron_leggings,PASS,tones+,0.50,,104,0.000,,0.856,42.162,,,12,41.923,0.106,0.277,,7,-116.934,164.230,0.000,8,10
-item,leggings,exalted_arcanum_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,102,0.000,,0.686,38.942,,,12,36.426,0.235,0.383,,8,-76.708,155.634,0.017,8,10
-item,leggings,exalted_bjorn_leggings,chainmail_leggings,FAIL,tones+ ramp+ hue+,2.51,,98,0.000,,0.602,42.496,,,12,57.609,0.255,0.364,,9,-66.496,190.582,0.096,8,10
-item,leggings,exalted_bloodmaw_leggings,chainmail_leggings,FAIL,tones+ ramp+ hue+,1.55,,102,0.000,,0.667,37.198,,,12,59.775,0.196,0.367,,8,-76.510,134.715,0.011,8,10
-item,leggings,exalted_dawn_leggings,chainmail_leggings,FAIL,tones+ ramp+,2.50,,106,0.012,,0.717,50.019,,,12,53.243,0.226,0.313,,8,-97.849,191.652,0.022,10,10
-item,leggings,exalted_draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,3.50,,104,0.000,,0.587,34.866,,,12,44.136,0.221,0.302,,10,-64.462,112.195,0.006,8,10
-item,leggings,exalted_frost_leggings,chainmail_leggings,FAIL,tones+ ramp+,4.00,,102,0.000,,0.725,52.349,,,12,38.106,0.216,0.205,,10,-98.901,175.707,0.039,9,10
-item,leggings,exalted_gunwarden_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.620,42.751,,,12,41.145,0.300,0.351,,8,-78.269,157.632,0.029,8,10
-item,leggings,exalted_lilin_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.700,32.038,,,12,26.668,0.240,0.378,,8,-66.369,129.520,0.046,8,10
-item,leggings,exalted_moonhowl_leggings,chainmail_leggings,FAIL,tones+ ramp+,2.00,,104,0.000,,0.615,53.048,,,12,17.757,0.250,0.311,,8,-102.015,195.131,0.017,9,10
-item,leggings,exalted_nightblade_leggings,chainmail_leggings,PASS,tones+,0.50,,100,0.014,,0.710,32.084,,,12,13.408,0.290,0.361,,7,-63.749,118.720,0.035,8,10
-item,leggings,exalted_strigoi_leggings,chainmail_leggings,FAIL,tones+ ramp+,2.50,,100,0.000,,0.610,41.743,,,12,19.527,0.310,0.345,,9,-83.855,145.922,0.000,8,10
-item,leggings,exalted_thornhide_leggings,chainmail_leggings,FAIL,tones+ ramp+,2.50,,104,0.000,,0.615,36.754,,,12,11.968,0.269,0.363,,9,-72.598,137.349,0.011,8,10
-item,leggings,exalted_vesper_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.667,29.150,,,12,44.838,0.255,0.362,,7,-58.994,107.667,0.034,8,10
-item,leggings,frost_leggings,iron_leggings,PASS,ramp+,1.00,,98,0.000,,0.837,47.862,,,12,30.517,0.122,0.237,,8,-126.221,187.152,0.036,7,10
+item,leggings,draugr_leggings,chainmail_leggings,PASS,tones+,0.50,,100,0.000,,0.700,39.358,,,12,33.785,0.140,0.295,,7,-93.563,139.932,0.018,8,10
+item,leggings,eternal_arcanum_leggings,iron_leggings,PASS,ramp+,1.00,,104,0.000,,0.673,47.963,,,12,51.822,0.154,0.294,,8,-122.831,167.154,0.044,6,10
+item,leggings,eternal_bjorn_leggings,chainmail_leggings,PASS,ramp+ coh+,1.01,,100,0.014,,0.860,38.904,,,12,55.608,0.100,0.406,,8,-64.018,202.935,0.000,6,10
+item,leggings,eternal_bloodmaw_leggings,iron_leggings,PASS,ramp+,1.00,,104,0.000,,0.577,47.584,,,12,47.773,0.115,0.297,,8,-127.362,170.257,0.061,7,10
+item,leggings,eternal_dawn_leggings,iron_leggings,FAIL,tones+ ramp+,1.50,,108,0.000,,0.722,49.632,,,12,46.025,0.204,0.250,,8,-129.012,184.600,0.042,8,10
+item,leggings,eternal_draugr_leggings,chainmail_leggings,PASS,ramp+,1.00,,106,0.000,,0.745,45.755,,,12,41.451,0.104,0.285,,8,-111.601,164.354,0.065,7,10
+item,leggings,eternal_frost_leggings,iron_leggings,PASS,,0.00,,104,0.000,,0.712,50.041,,,12,51.766,0.212,0.222,,7,-133.814,195.636,0.044,7,10
+item,leggings,eternal_gunwarden_leggings,iron_leggings,PASS,tones+,0.50,,102,0.000,,0.686,51.389,,,12,42.778,0.275,0.274,,7,-123.785,176.110,0.034,8,10
+item,leggings,eternal_lilin_leggings,iron_leggings,PASS,,0.00,,102,0.013,,0.833,43.855,,,12,47.184,0.069,0.276,,6,-119.755,158.017,0.112,6,10
+item,leggings,eternal_moonhowl_leggings,iron_leggings,FAIL,tones+ ramp+,1.50,,106,0.000,,0.698,51.803,,,12,45.680,0.189,0.251,,8,-138.292,179.845,0.032,8,10
+item,leggings,eternal_nightblade_leggings,iron_leggings,PASS,,0.00,,102,0.039,,0.814,47.530,,,12,47.494,0.167,0.269,,6,-113.432,158.091,0.040,7,10
+item,leggings,eternal_strigoi_leggings,iron_leggings,PASS,,0.00,,102,0.000,,0.588,48.034,,,12,41.614,0.216,0.275,,7,-130.726,165.517,0.074,7,10
+item,leggings,eternal_thornhide_leggings,iron_leggings,PASS,,0.00,,106,0.000,,0.774,48.090,,,12,39.233,0.170,0.272,,7,-120.967,160.968,0.103,7,10
+item,leggings,eternal_vesper_leggings,iron_leggings,PASS,,0.00,,104,0.000,,0.817,42.612,,,12,41.157,0.144,0.258,,7,-116.943,158.215,0.060,6,10
+item,leggings,exalted_arcanum_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,102,0.000,,0.686,38.887,,,12,36.397,0.235,0.382,,8,-76.671,155.634,0.011,8,10
+item,leggings,exalted_bjorn_leggings,chainmail_leggings,PASS,ramp+ hue+,1.01,,98,0.000,,0.755,41.995,,,12,57.552,0.143,0.366,,8,-64.560,189.582,0.000,7,10
+item,leggings,exalted_bloodmaw_leggings,chainmail_leggings,PASS,tones+ hue+,0.55,,102,0.000,,0.696,37.139,,,12,59.660,0.186,0.367,,7,-76.508,134.715,0.006,8,10
+item,leggings,exalted_dawn_leggings,chainmail_leggings,PASS,tones+,0.50,,106,0.012,,0.717,49.893,,,12,52.832,0.226,0.312,,7,-97.820,191.652,0.011,8,10
+item,leggings,exalted_draugr_leggings,chainmail_leggings,PASS,ramp+,1.00,,104,0.000,,0.596,35.349,,,12,43.788,0.212,0.276,,8,-64.534,112.195,0.056,7,10
+item,leggings,exalted_frost_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.745,52.391,,,12,37.456,0.176,0.199,,7,-98.821,169.586,0.034,8,10
+item,leggings,exalted_gunwarden_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.620,42.758,,,12,41.070,0.300,0.351,,8,-78.309,157.632,0.023,8,10
+item,leggings,exalted_lilin_leggings,chainmail_leggings,PASS,tones+,0.50,,100,0.000,,0.710,31.994,,,12,26.564,0.230,0.377,,7,-66.377,129.520,0.046,8,10
+item,leggings,exalted_moonhowl_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,104,0.000,,0.615,53.116,,,12,17.810,0.269,0.310,,8,-101.952,195.131,0.017,8,10
+item,leggings,exalted_nightblade_leggings,chainmail_leggings,PASS,tones+,0.50,,100,0.014,,0.720,32.016,,,12,13.444,0.280,0.361,,7,-63.671,118.720,0.035,8,10
+item,leggings,exalted_strigoi_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.610,41.692,,,12,19.431,0.310,0.344,,8,-83.736,145.922,0.000,8,10
+item,leggings,exalted_thornhide_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,104,0.000,,0.615,36.749,,,12,11.902,0.269,0.362,,8,-72.583,137.349,0.011,8,10
+item,leggings,exalted_vesper_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.667,29.129,,,12,44.737,0.255,0.362,,7,-59.042,107.667,0.039,8,10
+item,leggings,frost_leggings,iron_leggings,PASS,ramp- coh+,1.00,,98,0.000,,0.857,47.407,,,12,30.110,0.122,0.243,,5,-126.158,189.451,0.024,6,10
 item,leggings,gunwarden_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,96,0.000,,0.719,46.519,,,12,35.500,0.219,0.286,,8,-114.820,185.486,0.037,8,10
 item,leggings,initiate_arcanum_leggings,chainmail_leggings,PASS,ramp-,1.00,,96,0.000,,0.792,35.482,,,12,41.435,0.062,0.257,,5,-77.523,121.989,0.006,6,10
-item,leggings,initiate_bjorn_leggings,chainmail_leggings,PASS,step+ rim+,0.89,,92,0.033,,0.717,23.839,,,12,28.127,0.239,0.362,,7,-39.633,105.804,0.219,7,10
+item,leggings,initiate_bjorn_leggings,chainmail_leggings,PASS,step+ rim+,0.89,,92,0.033,,0.717,23.886,,,12,28.111,0.239,0.362,,7,-39.671,105.804,0.219,6,10
 item,leggings,initiate_bloodmaw_leggings,chainmail_leggings,PASS,,0.00,,96,0.000,,0.823,29.596,,,12,51.801,0.052,0.256,,6,-66.681,117.312,0.012,6,10
 item,leggings,initiate_dawn_leggings,chainmail_leggings,PASS,iso- coh+,0.29,,100,0.000,,0.910,40.756,,,12,49.789,0.010,0.222,,6,-95.520,169.411,0.006,6,10
 item,leggings,initiate_draugr_leggings,chainmail_leggings,FAIL,ramp-,2.00,,98,0.000,,0.847,25.572,,,12,40.605,0.071,0.232,,4,-55.409,110.925,0.048,6,10
-item,leggings,initiate_frost_leggings,chainmail_leggings,PASS,ramp+ coh+,1.09,,96,0.000,,0.885,43.724,,,12,40.112,0.094,0.164,,8,-93.654,148.017,0.000,6,10
+item,leggings,initiate_frost_leggings,chainmail_leggings,PASS,ramp+ coh+,1.09,,96,0.000,,0.885,43.792,,,12,40.108,0.094,0.162,,8,-93.692,148.017,0.000,5,10
 item,leggings,initiate_gunwarden_leggings,chainmail_leggings,PASS,ramp-,1.00,,94,0.000,,0.809,37.447,,,12,42.388,0.191,0.245,,5,-78.154,125.040,0.006,6,10
 item,leggings,initiate_lilin_leggings,chainmail_leggings,PASS,ramp- coh+,1.09,,94,0.000,,0.883,27.452,,,12,28.886,0.053,0.244,,5,-63.830,115.435,0.044,6,10
 item,leggings,initiate_moonhowl_leggings,chainmail_leggings,PASS,ramp- coh+,1.10,,98,0.000,,0.888,45.237,,,12,23.407,0.071,0.227,,5,-97.643,174.019,0.006,6,10
@@ -1326,8 +1326,8 @@ item,leggings,thornhide_leggings,chainmail_leggings,PASS,,0.00,,100,0.000,,0.820
 item,leggings,vesper_leggings,chainmail_leggings,PASS,ramp+,1.00,,98,0.000,,0.827,37.942,,,12,34.050,0.133,0.283,,8,-93.991,180.089,0.006,7,10
 item,other items,nemesis_claws,leather,PASS,iso- contr+,0.17,,134,0.000,,0.724,54.183,,,16,22.187,0.112,-0.019,,7,-70.124,215.066,0.009,7,14
 item,other items,presa,string,PASS,iso- contr+ rim-,0.92,,86,0.000,,0.616,55.770,,,14,23.949,0.128,-0.024,,6,-148.812,201.283,0.000,6,11
-item,polearms,moonhowl_glaive,iron_spear,PASS,ramp+ area+ iso+,1.08,,90,0.018,,0.211,71.115,,,16,26.053,0.722,0.331,,15,-93.557,184.573,0.007,10,16
-item,polearms,sunlance,stone_spear,PASS,iso- coh+,0.57,,72,0.000,,0.417,52.573,,,15,51.749,0.472,0.175,,8,-104.641,221.388,0.028,10,16
+item,polearms,moonhowl_glaive,iron_spear,PASS,contr+,0.00,,78,0.000,,0.244,71.490,,,15,51.820,0.654,0.113,,11,-91.609,226.627,0.016,10,16
+item,polearms,sunlance,golden_spear,FAIL,ramp+ iso+ coh- contr+,2.36,,72,0.000,,0.000,81.630,,,16,51.167,0.944,0.334,,14,-88.691,209.979,0.009,11,16
 item,"potions, oils and brews",antivenom_vial,water_bucket,PASS,tones- iso- coh+ hue-,1.37,,61,0.000,,0.820,36.994,,,13,12.331,0.016,0.171,,9,-98.322,127.612,0.019,5,5
 item,"potions, oils and brews",barkskin_salve,water_bucket,PASS,iso- coh+ contr- hue-,0.76,,65,0.000,,0.846,27.221,,,7,26.632,0.123,0.179,,9,-63.521,92.772,0.009,7,11
 item,"potions, oils and brews",beast_draught,experience_bottle,PASS,tones- ramp- coh+ contr- light-,1.17,,88,0.000,,0.818,25.914,,,12,35.285,0.159,-0.146,,5,-63.916,98.406,0.060,4,14
@@ -1948,7 +1948,7 @@ item,sword lines (65 blades),exalted_strigoi_blade,stone_sword,PASS,area+ contr+
 item,sword lines (65 blades),exalted_thornhide_blade,iron_sword,PASS,area+ contr+,0.96,,102,0.000,,0.265,93.589,,,16,49.772,0.559,0.171,,11,-106.245,231.758,0.012,9,16
 item,sword lines (65 blades),exalted_vesper_blade,stone_sword,PASS,area+ contr+,0.67,,90,0.085,,0.200,94.801,,,16,38.251,0.556,0.180,,10,-120.619,199.655,0.037,8,16
 item,sword lines (65 blades),frost_blade,iron_sword,PASS,contr+,0.30,,82,0.000,,0.098,82.876,,,16,40.743,0.585,0.217,,9,-115.341,189.156,0.000,11,16
-item,sword lines (65 blades),grave_greatsword,stone_sword,PASS,tones+ ramp+ area+ iso+ contr+,0.77,,94,0.055,,0.128,83.041,,,16,40.624,0.723,0.154,,12,-90.469,187.516,0.020,12,16
+item,sword lines (65 blades),grave_greatsword,iron_sword,FAIL,tones+ ramp+ area+ iso+ coh- contr+,1.73,,91,0.061,,0.033,81.954,,,16,21.374,0.923,0.235,,12,-87.734,205.720,0.007,12,16
 item,sword lines (65 blades),gunwarden_blade,stone_sword,PASS,contr+,0.15,,85,0.020,,0.259,77.026,,,16,19.202,0.576,0.107,,8,-93.663,187.516,0.059,7,16
 item,sword lines (65 blades),initiate_arcanum_blade,iron_sword,FAIL,iso+ coh- contr+ rim-,2.15,,59,0.000,,0.000,117.391,,,15,26.952,0.831,0.131,,11,-135.602,223.752,0.034,8,15
 item,sword lines (65 blades),initiate_bjorn_blade,stone_sword,PASS,iso- coh+,0.24,,58,0.000,,0.345,62.646,,,13,40.383,0.483,0.292,,10,-90.170,173.595,0.045,9,12
@@ -1966,10 +1966,10 @@ item,sword lines (65 blades),initiate_vesper_blade,stone_sword,PASS,iso+ coh- co
 item,sword lines (65 blades),lilin_blade,iron_sword,PASS,area+ iso- coh+ contr+ hue-,1.03,,92,0.000,,0.413,78.086,,,16,8.328,0.457,0.192,,8,-118.307,217.040,0.000,7,16
 item,sword lines (65 blades),moonhowl_blade,iron_sword,PASS,area+ contr+ hue- rim-,0.61,,90,0.020,,0.200,89.827,,,16,11.917,0.578,0.148,,8,-122.903,220.916,0.000,8,16
 item,sword lines (65 blades),nightblade_blade,stone_sword,PASS,tones+,0.02,,84,0.045,,0.119,65.011,,,16,40.460,0.619,0.132,,11,-88.896,201.959,0.070,12,16
-item,sword lines (65 blades),silver_brand,iron_sword,PASS,contr+ light- rim-,0.81,,87,0.149,,0.230,93.989,,,16,65.763,0.701,0.049,,10,-131.073,214.643,0.015,10,16
+item,sword lines (65 blades),silver_brand,iron_sword,FAIL,tones+ ramp+ iso+ coh- contr+ light-,3.78,,87,0.022,,0.000,90.006,,,16,60.442,1.000,0.064,,16,-110.359,213.941,0.008,14,16
 item,sword lines (65 blades),strigoi_blade,stone_sword,PASS,ramp- hue-,0.35,,88,0.064,,0.239,65.442,,,16,9.027,0.602,0.156,,6,-84.152,153.487,0.000,8,16
 item,sword lines (65 blades),thornhide_blade,stone_sword,PASS,tones+ ramp+ area+,0.71,,95,0.000,,0.137,65.635,,,16,24.217,0.632,0.229,,13,-69.637,167.315,0.026,12,16
-item,sword lines (65 blades),twin_kukris,stone_sword,PASS,area+ iso+ contr+,1.12,,102,0.000,,0.098,79.882,,,15,60.734,0.824,0.173,,10,-87.516,191.909,0.007,10,16
+item,sword lines (65 blades),twin_kukris,iron_sword,FAIL,tones+ ramp+ area+ coh- contr+ light-,1.86,,94,0.020,,0.000,76.097,,,14,44.224,0.660,0.019,,15,-106.707,213.941,0.014,13,15
 item,sword lines (65 blades),vesper_blade,stone_sword,PASS,coh- contr+,0.25,,80,0.023,,0.037,77.842,,,16,40.831,0.613,0.208,,10,-97.404,184.136,0.049,9,16
 item,upgrade templates,ascendant_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- coh+ contr+ step- hue+ light-,8.68,,112,0.022,,0.777,58.731,,,12,76.686,0.188,0.127,,9,-51.471,172.449,0.000,9,11
 item,upgrade templates,eternal_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- iso- coh+ contr+ hue+ light- rim+,6.86,,155,0.015,,0.916,60.036,,,13,67.641,0.032,0.123,,9,-31.913,204.326,0.067,9,13

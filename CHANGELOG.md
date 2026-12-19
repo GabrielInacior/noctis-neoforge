@@ -1,5 +1,13 @@
 # Changelog
 
+## Texture round four: armour palettes, six weapon silhouettes, four guns (19/12/2026)
+
+- **Implemented:** `tools/icon_quant.py` merges the two nearest tones (weighted by the pixels they cover) until an armour icon holds 8 colours; 144 of the 260 armour icons changed, silhouette, outline, light direction and emblem untouched (the change is invisible at 1x). Last stage for the armour after `gear_tiers.py` (`python tools/icon_quant.py --limit 8`).
+- **Measured** (comparative, PASS of 65): helmets 28 to 51, chestplates 30 to 53, leggings 28 to 49, boots 51 to 56 (vanilla armour holds 5 to 9 colours, ours 9 to 12 before).
+- **Implemented:** `tools/icon_art4.py` with `tools/icon_lib.py`: silver brand, twin kukris (two curved blades side by side), skullsplitter (a half-moon bit and a back spike), ripper cleaver (a slab with a hole and teeth), grave greatsword (bone guard, skull pommel), moonhowl glaive, sunlance, and four guns (ember pistol, double-barrel, eclipse handcannon, dragonmouth) as a diagonal barrel on a grip that drops straight down.
+- **Measured:** firearms 0 to 5 of 8 PASS, sword lines 59 to 56 of 68 (the silver brand and the greatsword now sit outside on one more metric), axes 1 of 2, polearms 1 of 2. Weak: the flintlock and silver flintlock keep a Y shaped cock; the sunlance head touches the right edge; `skullsplitter` is still 25 percent over vanilla's area.
+- **Not verified:** nothing seen in the game; held 3D models are separate files and were not touched.
+
 ## Texture round four: 24 ores denser (19/12/2026)
 
 - **Implemented:** `tools/tex_ore.py`: host stone from five levels with shorter runs (cluster size toward vanilla's 1.6 to 2.5), dark abyssal, blackstone, gehenite and umbral hosts lifted to luminance 50 to 70 (they were 36), more and bigger pieces per ore (dots and sparkles now 2 to 3 pixel pieces).

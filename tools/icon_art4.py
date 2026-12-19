@@ -149,82 +149,135 @@ def sunlance():
 
 
 # ---------------------------------------------------------------------------------------------------------------------- guns
-# Drawn level, muzzle to the right (a diagonal pistol read as a sword with a bent hilt).  Four of the eight guns: the other four (flintlock, silver
-# flintlock, pepperbox, blunderbuss) keep their older art.  Rows whose last pixel would touch column 15 are shifted left so the outline fits.
-GUN = {"l": "e4ecf6", "m": "a4b2c6", "d": "6a7890", "k": "3a4458", "g": "ffe27c", "G": "d8a030", "w": "b07a40", "W": "7e5128", "v": "4e3018",
-       "o": "ffb040", "O": "f06a18", "R": "d83a3c", "r": "8a1c28", "P": "8a5ae0", "p": "d4b8ff", "q": "4a2c80", "e": "3a2058", "y": "fff0a0", "t": "f2f2e6"}
+# A diagonal barrel to the upper right with a grip that drops straight down and kicks back at the butt (a diagonal grip read as a sword hilt, a
+# level gun was a 90 pixel block: the comparative measured guns at 4.9 over vanilla's area band).  One pixel wide outline, 55 to 70 pixels.
+
+WOOD3 = ("c08a50", "8a5a30", "4e3018")
 
 
-def gun(rows, y0=0):
-    rows = [r[1:] + "." if r[15] != "." and r[0] == "." else r for r in rows]
+def grip(c, x, y, cols=WOOD3, cap="e0a830", rows=4):
+    for i in range(rows):
+        xx = x if i < 2 else x - 1
+        c.px(xx, y + i, cols[0])
+        c.px(xx + 1, y + i, cols[1])
+    c.px(x - 1, y + rows, cap)
+    c.px(x, y + rows, "8a5a14")
+
+
+@icon("guns", "flintlock_pistol")
+def flintlock_pistol():
     c = Canvas()
-    c.grid(rows, GUN, y0)
+    c.band((4, 9), (13, 0), ["e4ecf6", "8896ae"])
+    c.px(8, 5, "ffe27c")
+    c.px(7, 6, "d8a030")
+    c.px(11, 2, "ffe27c")
+    c.px(12, 3, "d8a030")
+    c.px(3, 8, "d8a030")  # lock plate
+    c.px(3, 7, "6a7890")  # the cock, bent over the pan, and its flint
+    c.px(4, 7, "6a7890")
+    c.px(4, 6, "f4f0e0")
+    grip(c, 4, 10)
+    c.px(6, 11, "6a7890")  # trigger guard
+    return c.finish()
+
+
+@icon("guns", "silver_flintlock")
+def silver_flintlock():
+    c = Canvas()
+    c.band((3, 9), (12, 0), ["ffffff", "c8d4e8", "8a98b4"])
+    c.band((6, 6), (9, 3), [None, None, "e0a830"])
+    c.px(2, 8, "e0a830")
+    c.px(2, 7, "8a98b4")
+    c.px(3, 7, "8a98b4")
+    c.px(3, 6, "f4f0e0")
+    grip(c, 3, 10, cols=("dfe6f2", "a0acc4", "66748e"), cap="6aa8ff")
+    c.px(5, 11, "8a98b4")
+    c.px(6, 11, "8a98b4")
     return c.finish()
 
 
 @icon("guns", "ember_pistol")
 def ember_pistol():
-    return gun([
-        ".........oO.....",
-        "....kkkkkOokO...",
-        "..kkdddddOOoOO..",
-        "..dmmmmOoooOoo..",
-        "..kddddkOOoOO...",
-        "..kkWWwk.OO.....",
-        "...wWWv.........",
-        "...wWv..........",
-        "..wWWv..........",
-        "..GGgG..........",
-    ], 4)
+    c = Canvas()
+    c.band((6, 8), (10, 4), ["a4b2c6", "6a7890"])
+    c.rect(4, 8, 6, 9, "c8401c")
+    c.px(5, 8, "ffb040")
+    for (x, y, col) in ((10, 3, "ffd070"), (11, 2, "ff9a30"), (12, 1, "ff6a18"), (12, 3, "ffb040"), (13, 2, "e04810"), (11, 4, "ff8820"), (13, 1, "ffe090")):
+        c.px(x, y, col)
+    grip(c, 4, 10)
+    return c.finish()
+
+
+@icon("guns", "pepperbox_revolver")
+def pepperbox_revolver():
+    c = Canvas()
+    c.band((4, 9), (11, 2), ["c4d0e4", "8896b0", "586480"])
+    c.px(7, 6, "d8a030")
+    c.px(8, 5, "d8a030")
+    for (x, y) in ((12, 2), (12, 3), (13, 2)):
+        c.px(x, y, "2a3244")
+    c.px(11, 1, "e4ecf6")
+    c.px(12, 1, "c4d0e4")
+    c.px(3, 9, "d8a030")
+    grip(c, 4, 11, rows=3)
+    return c.finish()
+
+
+@icon("guns", "blunderbuss")
+def blunderbuss():
+    c = Canvas()
+    c.band((3, 10), (6, 7), ["dfe6f2", "8896ae"])
+    c.band((6, 7), (9, 4), ["dfe6f2", "a4b2c6", "6a7890"])
+    c.band((9, 4), (11, 2), ["ffffff", "c8d4e8", "a0acc4", "6a7890"])
+    c.band((11, 2), (12, 1), ["ffe27c", "d8a030", "d8a030", "8a5a14", "8a5a14"])
+    c.px(12, 3, "2a3244")
+    c.px(13, 2, "2a3244")
+    c.px(2, 10, "d8a030")
+    grip(c, 3, 11, cols=("c08a50", "8a5a30", "4e3018"), rows=3)
+    return c.finish()
 
 
 @icon("guns", "double_barrel")
 def double_barrel():
-    return gun([
-        "......llllllllll",
-        "......mmmmmmmmmm",
-        "......kkkkkkkkkk",
-        "......llllllllll",
-        "....Ggmmmmmmmmmm",
-        "...wwwddddddddkk",
-        "..wwwWWWkk......",
-        ".wwwWWWv........",
-        "wwWWWvv.........",
-        "wWWvv...........",
-    ], 4)
+    c = Canvas()
+    c.band((3, 9), (12, 0), ["e4ecf6", "8896ae"])
+    c.band((5, 9), (13, 1), ["c0ccde", "6a7890"])
+    c.px(12, 0, "3a4458")
+    c.px(13, 1, "3a4458")
+    c.px(4, 10, "d8a030")
+    c.px(5, 10, "d8a030")
+    for (x, y) in ((3, 10), (2, 11), (1, 12), (0, 13)):  # a long straight stock
+        c.px(x, y, "c08a50")
+        c.px(x + 1, y, "8a5a30")
+    c.px(0, 14, "8a5a30")
+    return c.finish()
 
 
 @icon("guns", "eclipse_handcannon")
 def eclipse_handcannon():
-    return gun([
-        "..........OoO...",
-        "......eeeeqqqOo.",
-        "....eqqqqqqPPqO.",
-        "...eqPpPqggGPPqo",
-        "...eqPqqgGqqGPqO",
-        "...eqqqqqgGGPPq.",
-        "....eeqqqqqPPq..",
-        "..GgGeeqqeeee...",
-        "..eqqe..qe......",
-        "..eqPe..........",
-        "...eee..........",
-    ], 3)
+    c = Canvas()
+    c.band((4, 9), (11, 2), ["d4b8ff", "8a5ae0", "4a2c80", "2a1850"])
+    c.crescent((8.5, 6.5), 2.4, (9.5, 5.5), 1.9, ["ffe27c", "d8a030"])
+    for (x, y, col) in ((12, 1, "ff6a18"), (12, 2, "ffb040"), (13, 1, "ffe090"), (13, 3, "ff9a30")):
+        c.px(x, y, col)
+    c.px(3, 9, "d8a030")
+    grip(c, 4, 11, cols=("6a4a9a", "3a2058", "24143c"), cap="ffe27c", rows=3)
+    return c.finish()
 
 
 @icon("guns", "dragonmouth")
 def dragonmouth():
-    return gun([
-        "...........t.t..",
-        "....kkkkkkRtRtR.",
-        "...kddddddrRRRRO",
-        "..kdmmmmmdRoyyyo",
-        "..kddddddkRRRRRO",
-        "..kkkkkkkrtRtRtR",
-        "...wWdk.....t.t.",
-        "...wWWv.........",
-        "..wWWv..........",
-        ".GgGv...........",
-    ], 4)
+    c = Canvas()
+    c.band((4, 9), (9, 4), ["dfe6f2", "8896ae"])
+    c.band((9, 3), (12, 0), ["f08a3c", "c42c30", "8a1c28"])
+    c.band((10, 5), (13, 2), ["8a1c28", "c42c30", "f08a3c"])
+    for (x, y) in ((10, 2), (11, 1), (13, 4), (14, 3)):
+        c.px(x, y, "f4f0e0")
+    c.px(11, 3, "ffe090")
+    c.px(12, 2, "ffb040")
+    c.px(3, 9, "d8a030")
+    grip(c, 4, 10)
+    return c.finish()
 
 
 def write(families=None, out=None):
