@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCK = ROOT / "src/main/resources/assets/noctis/textures/block"
 
 SPECS = {}
-for _m in ("finish_terrain", "finish_wood", "finish_stone", "finish_roof", "finish_cloth", "finish_crypt", "finish_lamps", "finish_glass", "finish_p5", "finish_p5b", "finish_p5c", "finish_p5d", "finish_limiar", "finish_p6", "finish_p6b", "finish_p6c", "finish_p7", "wood_art", "tex_stone_set", "tex_soil", "tex_leaves", "tex_organic", "tex_masonry", "tex_roof", "tex_trapdoor", "tex_ore", "tex_enrich"):
+for _m in ("finish_terrain", "finish_wood", "finish_stone", "finish_roof", "finish_cloth", "finish_crypt", "finish_lamps", "finish_glass", "finish_p5", "finish_p5b", "finish_p5c", "finish_p5d", "finish_limiar", "finish_p6", "finish_p6b", "finish_p6c", "finish_p7", "wood_art", "tex_stone_set", "tex_soil", "tex_leaves", "tex_organic", "tex_masonry", "tex_roof", "tex_trapdoor", "tex_ore", "tex_stone3", "tex_enrich"):
     try:
         _mod = __import__(_m)
     except ModuleNotFoundError as e:  # a family that is not written yet

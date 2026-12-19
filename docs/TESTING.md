@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round three: ores, four stones, organic faces, six icons (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_ore.py` (24 ores), `tools/tex_stone3.py` (4), `tex_organic.py` (veined flesh, marrow block, profane obsidian), `tools/icon_art3.py` (grimorio, medalha, presa, bloodstone, sunstone, eclipse shard). Measured with `tools/tex_cmp.py HEAD "_ore$" ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-ores-stones-ingame.png`), sheets `tex3-*.png`. `python tools/check.py` clean. Not verified: the icons in an inventory slot and in the hand (judged on the sheet at 1x and 8x), glow overlay of veined flesh and profane obsidian in darkness, the ores inside generated veins, mipmapped distance.
+
 ## Texture round three: masonry, roofs, stone bricks, trapdoors, dark sods (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex_masonry.py` (26 faces), `tools/tex_roof.py` (39), `tex_stone_set.py` (10 bricks plus hollowstone, rimeslate, spirestone), `tools/tex_trapdoor.py` (8), `tex_soil.side_of` (5 dark sod sides). Measured with `tools/tex_cmp.py HEAD "<regex>" "<vanilla regex>"` (numbers in CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-*-ingame.png`), sheets `docs/gallery/tex3-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: whole roofs on a building (stairs, slabs, the eave models use `shingle_top` and `shingle_butt`), the court ashlar on the braziers and pinnacles in a structure, far mipmaps, the Gehena red light, trapdoors open and in a doorway, the cinderslate ember pixels in darkness.
