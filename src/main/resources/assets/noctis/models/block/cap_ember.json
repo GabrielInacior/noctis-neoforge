@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "noctis:block/cap_ember",
+    "f_down": "noctis:block/cap_ember",
+    "f_up": "noctis:block/cap_ember",
+    "f_north": "noctis:block/cap_ember",
+    "f_south": "noctis:block/cap_ember",
+    "f_west": "noctis:block/cap_ember",
+    "f_east": "noctis:block/cap_ember"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#f_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#f_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#f_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#f_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#f_east",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

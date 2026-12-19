@@ -169,7 +169,7 @@ def pools(lo, hi, threshold, fluid):
 
 WATER = B('water', level=0)
 # Each surface biome: a dry top, what lies under it, and what lies on the bed of a lake. Rock shows on steep slopes.
-SODS = ('twilight_sod', 'silver_turf', 'heather_turf', 'silverwood_duff', 'gloam_peat')
+SODS = ('twilight_sod', 'silver_turf', 'heather_turf', 'silverwood_duff', 'gloam_peat', 'elder_litter', 'needle_mat', 'root_mat', 'thorn_litter', 'mist_turf', 'deep_moss')
 SURFACE_BIOMES = ('pale_heath', 'shrine_downs', 'silverwood', 'gloam_marsh', 'wraith_moors', 'glass_cliffs', 'spirit_fen', 'mirror_shallows',
                   'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove')
 # One ground cover per landscape, so a screenshot tells the biomes apart before any feature shows: silver turf on the open heath, twilight sod on
@@ -197,12 +197,14 @@ surface = [
                 B('twilight_sod'))),
             B('mirror_sand'))),
         cond(UNDER, B('gloam_loam')))),
-    cond(biome('silverwood'), seq(
+    cond(biome('silverwood'), seq(   # Elder Wood: a floor of fallen amber leaves, moss drifts in the hollows, duff where the roots break the litter, a few clearings
         cond(FLOOR, seq(
             AND(STEEP, yabove(92), B('gloamstone')),
             cond(DRY, seq(
-                cond(noise('surface', 0.62), B('twilight_sod')),   # clearings
-                B('silverwood_duff'))),
+                cond(noise('surface', 0.72), B('twilight_sod')),   # clearings
+                cond(noise('surface_secondary', 0.38), B('deep_moss')),
+                cond(noise('surface_secondary', -1.0, -0.5), B('silverwood_duff')),
+                B('elder_litter'))),
             B('gloam_loam'))),
         cond(UNDER, B('gloam_loam')))),
     cond(biome('gloam_marsh'), seq(
@@ -224,40 +226,41 @@ surface = [
                 B('silverwood_duff'))),
             B('pale_gravel'))),
         cond(UNDER, seq(cond(noise('surface', 0.6), B('gloamstone')), B('gloam_loam'))))),
-    cond(biome('moon_pinewood'), seq(   # needles on the floor, pale turf in the glades, gravel only on the crags
+    cond(biome('moon_pinewood'), seq(   # a mat of silver needles, pale turf in the glades, bare loam in thin patches, gravel only on the crags
         cond(FLOOR, seq(
             AND(STEEP, yabove(96), B('gloamstone')),
             cond(DRY, seq(
-                cond(noise('surface', 0.72), B('silver_turf')),
-                cond(noise('surface_secondary', 0.4), B('gloam_loam')),
-                B('silverwood_duff'))),
+                cond(noise('surface', 0.78), B('silver_turf')),
+                cond(noise('surface_secondary', 0.5), B('deep_moss')),
+                cond(noise('surface_secondary', -1.0, -0.55), B('gloam_loam')),
+                B('needle_mat'))),
             B('gloam_loam'))),
         cond(UNDER, B('gloam_loam')))),
-    cond(biome('fang_thicket'), seq(   # black earth and peat: nothing grows under the thorns but the thorns
+    cond(biome('fang_thicket'), seq(   # black earth, spines and dried leaves: nothing grows under the thorns but the thorns
         cond(FLOOR, seq(
             AND(STEEP, yabove(96), B('gloamstone')),
             cond(DRY, seq(
-                cond(noise('surface', 0.5), B('gloam_peat')),
-                cond(noise('surface_secondary', 0.5), B('gloam_loam')),
-                B('silverwood_duff'))),
+                cond(noise('surface', 0.45), B('gloam_peat')),
+                cond(noise('surface_secondary', 0.55), B('gloam_loam')),
+                B('thorn_litter'))),
             B('gloam_peat'))),
         cond(UNDER, B('gloam_loam')))),
-    cond(biome('rootfall'), seq(   # a floor of old roots: duff and loam, patches of turf where light falls, stone only in the ravines
+    cond(biome('rootfall'), seq(   # a floor of a web of old roots, moss in the folds, loam between, stone only in the ravines
         cond(FLOOR, seq(
             AND(STEEP, yabove(92), B('gloamstone')),
             cond(DRY, seq(
-                cond(noise('surface', 0.62), B('twilight_sod')),
-                cond(noise('surface_secondary', 0.3), B('gloam_loam')),
-                B('silverwood_duff'))),
+                cond(noise('surface', 0.66), B('deep_moss')),
+                cond(noise('surface_secondary', 0.4), B('gloam_loam')),
+                B('root_mat'))),
             B('gloam_loam'))),
         cond(UNDER, seq(cond(noise('surface', 0.7), B('gloamstone')), B('gloam_loam'))))),
-    cond(biome('mist_grove'), seq(   # soft turf and peat round the pools: the greenest ground of the Limiar
+    cond(biome('mist_grove'), seq(   # wet pale grass, moss and peat round the pools
         cond(FLOOR, seq(
             pools(60, 63, 0.45, WATER),
             cond(DRY, seq(
                 cond(noise('surface', 0.5), B('gloam_peat')),
-                cond(noise('surface_secondary', -0.1), B('twilight_sod')),
-                B('silver_turf'))),
+                cond(noise('surface_secondary', -0.1), B('deep_moss')),
+                B('mist_turf'))),
             B('gloam_peat'))),
         cond(UNDER, B('gloam_loam')))),
     cond(biome('glass_cliffs'), seq(
@@ -449,7 +452,7 @@ ON_CEIL = [SQUARE, CAVE_Y, scan('up', {'type': 'minecraft:has_sturdy_face', 'dir
 UNDERGROUND = [{'type': 'minecraft:environment_scan', 'direction_of_search': 'down', 'max_steps': 32,
                 'target_condition': all_of({'type': 'minecraft:not', 'predicate': AIR}, {'type': 'minecraft:inside_world_bounds', 'offset': [0, -5, 0]})},
                {'type': 'minecraft:surface_relative_threshold_filter', 'heightmap': 'OCEAN_FLOOR_WG', 'max_inclusive': -5}, BIOME]
-SODS = ('twilight_sod', 'silver_turf', 'heather_turf', 'silverwood_duff', 'gloam_peat')
+SODS = ('twilight_sod', 'silver_turf', 'heather_turf', 'silverwood_duff', 'gloam_peat', 'elder_litter', 'needle_mat', 'root_mat', 'thorn_litter', 'mist_turf', 'deep_moss')
 SOFT = SODS + ('gloam_loam',)
 SOLID_BELOW = {'type': 'minecraft:solid', 'offset': [0, -1, 0]}
 
@@ -504,12 +507,12 @@ KEEP_GROUND = {'type': 'minecraft:rule_based_state_provider', 'rules': []}
 SIZE = {'type': 'minecraft:two_layers_feature_size', 'limit': 1, 'lower_size': 0, 'upper_size': 1}
 
 
-def tree(trunk, foliage, size=SIZE, decorators=()):
+def tree(trunk, foliage, size=SIZE, decorators=(), leaf='ghostwood_leaves', log='ghostwood_log'):
     return {'type': 'minecraft:tree', 'config': {
         'below_trunk_provider': KEEP_GROUND, 'decorators': list(decorators), 'foliage_placer': foliage,
-        'foliage_provider': {'type': 'minecraft:simple_state_provider', 'state': LEAF('ghostwood_leaves')}, 'ignore_vines': True,
+        'foliage_provider': {'type': 'minecraft:simple_state_provider', 'state': LEAF(leaf)}, 'ignore_vines': True,
         'minimum_size': size, 'trunk_placer': trunk,
-        'trunk_provider': {'type': 'minecraft:simple_state_provider', 'state': state('ghostwood_log', axis='y')}}}
+        'trunk_provider': {'type': 'minecraft:simple_state_provider', 'state': state(log, axis='y')}}}
 
 
 def trunk(kind, base, a, b, **extra):
@@ -541,12 +544,19 @@ CF['ghostwood_snag'] = tree(trunk('bending_trunk_placer', 4, 2, 0, bend_length={
 # the Elder Wood: giants with a four-block trunk and a broad pine crown, older than the packs that hunt under them
 CF['ghostwood_elder'] = tree(trunk('giant_trunk_placer', 16, 4, 8), {'type': 'minecraft:mega_pine_foliage_placer', 'crown_height': UI(7, 11), 'offset': 0, 'radius': UI(3, 4)},
                              size={'type': 'minecraft:two_layers_feature_size', 'limit': 1, 'lower_size': 1, 'upper_size': 2})
+# the young trees of the forests wear the leaves of their forest (br.noctis.Forest.LEAF_SETS): amber in the Elder Wood, silver needles in the pines
+CF['young_amber'] = tree(trunk('straight_trunk_placer', 5, 2, 1), {'type': 'minecraft:blob_foliage_placer', 'height': 3, 'offset': 0, 'radius': 2}, leaf='amberwood_leaves', log='elderwood_log')
+CF['young_silver'] = tree(trunk('straight_trunk_placer', 7, 3, 2), {'type': 'minecraft:spruce_foliage_placer', 'offset': {'type': 'minecraft:uniform', 'min_inclusive': 0, 'max_inclusive': 1},
+                                                                  'radius': {'type': 'minecraft:uniform', 'min_inclusive': 2, 'max_inclusive': 3},
+                                                                  'trunk_height': {'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 2}},
+                          size={'type': 'minecraft:two_layers_feature_size', 'limit': 2, 'lower_size': 0, 'upper_size': 2}, leaf='silver_needles')
 use('heath_trees', L + 'ghostwood_tree', trees_at(1, 5))
 use('elder_giants', L + 'ghostwood_elder', trees_at(UI(1, 2), None, SOFT))
 use('elder_trees', L + 'ghostwood_tall', trees_at(UI(9, 14)))
 use('moor_pines', L + 'ghostwood_tall', trees_at(1, 3, (*SOFT, 'pale_gravel')))
 use('silverwood_trees', L + 'ghostwood_tall', trees_at(UI(5, 8)))
-use('silverwood_young', L + 'ghostwood_tree', trees_at(UI(1, 3)))
+use('silverwood_young', L + 'young_amber', trees_at(UI(1, 3)))
+use('pinewood_young', L + 'young_silver', trees_at(UI(2, 4)))
 use('marsh_willows', L + 'ghostwood_willow', trees_at(UI(1, 2), None, SOFT))
 use('fen_willows', L + 'ghostwood_willow', trees_at(1, 2, SOFT))
 use('moor_snags', L + 'ghostwood_snag', trees_at(1, 2, (*SOFT, 'pale_gravel')))
@@ -647,7 +657,8 @@ feature('fallen_elders', simple(WP((state('ghostwood_log', axis='x'), 1), (state
         ground_cluster('glow_caps', 4, 5, 2, *SOFT))
 
 # --- Shape and signs of the wolf country (docs/REALMS.md): tors (br.noctis.Wonders), pack trails, lone ancient trees, fields of moon flowers
-for _w in ('tor', 'pack_trail', 'elder_giant', 'elder_tree', 'moon_pine', 'rootfall_tree', 'thorn_tree', 'mist_willow', 'fallen_giant', 'root_stump'):
+for _w in ('tor', 'pack_trail', 'elder_giant', 'elder_tree', 'moon_pine', 'rootfall_tree', 'thorn_tree', 'mist_willow', 'fallen_giant', 'root_stump',
+           'giant_mushroom', 'trunk_den', 'walk_giants', 'root_cave', 'forest_brook'):
     CF['wonder_' + _w] = {'type': 'noctis:' + _w, 'config': {}}
 
 
@@ -679,6 +690,18 @@ use('fallen_giants', L + 'wonder_fallen_giant', on_surface(4))
 use('fallen_giants_few', L + 'wonder_fallen_giant', on_surface(10))
 use('root_stumps', L + 'wonder_root_stump', on_surface(None, UI(1, 2)))
 use('root_stumps_few', L + 'wonder_root_stump', on_surface(5))
+# forest works (br.noctis.ForestWorks): giant mushrooms, walkways between two giants, trunk dens, root caves, brooks
+use('mushrooms_many', L + 'wonder_giant_mushroom', on_surface(None, UI(2, 4)))
+use('mushrooms_some', L + 'wonder_giant_mushroom', on_surface(None, UI(1, 2)))
+use('mushrooms_few', L + 'wonder_giant_mushroom', on_surface(3))
+use('walk_giants', L + 'wonder_walk_giants', on_surface(11))
+use('walk_giants_few', L + 'wonder_walk_giants', on_surface(20))
+use('trunk_dens', L + 'wonder_trunk_den', on_surface(13))
+use('trunk_dens_few', L + 'wonder_trunk_den', on_surface(24))
+use('root_caves', L + 'wonder_root_cave', on_surface(12))
+use('root_caves_few', L + 'wonder_root_cave', on_surface(22))
+use('brooks', L + 'wonder_forest_brook', on_surface(6))
+use('brooks_few', L + 'wonder_forest_brook', on_surface(11))
 
 
 def patches(k, plant, n, spread, *mix):
@@ -750,7 +773,8 @@ STEPS = [
       'elder_giants', 'elder_trees', 'moor_pines', 'fallen_elders', 'heath_flora', 'downs_flora', 'wood_flora', 'marsh_flora', 'moor_flora', 'fen_flora', 'shore_reeds', 'cliff_flora', 'lantern_flowers', 'glow_cap_rings', 'marsh_logs', 'lone_elders', 'moonflower_fields',
       'giants_dense', 'giants_some', 'giants_few', 'elder_trees_big', 'elder_trees_some', 'pines_dense', 'pines_some', 'pines_few', 'rootfall_trees', 'rootfall_few',
       'thorn_trees_dense', 'thorn_trees_some', 'willows_dense', 'willows_few', 'fallen_giants', 'fallen_giants_few', 'root_stumps', 'root_stumps_few',
-      'forest_ferns', 'forest_ferns_light', 'thicket_undergrowth', 'forest_lights'),
+      'forest_ferns', 'forest_ferns_light', 'thicket_undergrowth', 'forest_lights',
+      'pinewood_young', 'mushrooms_many', 'mushrooms_some', 'mushrooms_few', 'walk_giants', 'walk_giants_few', 'trunk_dens', 'trunk_dens_few', 'root_caves', 'root_caves_few', 'brooks', 'brooks_few'),
     [],  # 10 top layer
 ]
 ALL_FEATURES = [f for s in STEPS for f in s]
@@ -779,8 +803,10 @@ QUIET = {'mood': {'block_search_extent': 8, 'offset': 2.0, 'sound': 'minecraft:a
 MUSIC = {'default': {'max_delay': 24000, 'min_delay': 12000, 'sound': 'minecraft:music.overworld.frozen_peaks'}}
 
 
-def biome_def(id, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats, carvers=SURF_CARVERS, parts=(), sound=None, fog_end=None, fog_start=0.0, water_fog_end=None):
+def biome_def(id, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats, carvers=SURF_CARVERS, parts=(), sound=None, fog_end=None, fog_start=0.0, water_fog_end=None, ambient=None):
     attrs = {'minecraft:visual/sky_color': sky, 'minecraft:visual/fog_color': fog, 'minecraft:visual/water_fog_color': water_fog}
+    if ambient:
+        attrs['minecraft:visual/ambient_light_color'] = ambient
     if fog_end:
         attrs['minecraft:visual/fog_start_distance'] = float(fog_start)
         attrs['minecraft:visual/fog_end_distance'] = float(fog_end)
@@ -817,26 +843,33 @@ biome_def('shrine_downs', temp=0.45, downfall=0.35, precip=False, sky='#1a2060',
           feats=g('gloam_boulders', 'shrine_plinths', 'standing_stones', 'shrine_lamps', 'shrine_arches', 'mirror_monoliths', 'downs_trees', 'moor_pines', 'downs_flora',
                   'lantern_flowers', 'shore_gravel', 'wolf_statues', 'rune_stones', 'kill_cairns', 'wild_hearths', 'tors_few', 'pack_trails_few', 'lone_elders', 'moonflower_fields', 'pines_few', 'elder_trees_some'),
           parts=(('white_ash', 0.008), ('end_rod', 0.0008)), fog_start=34, fog_end=190, sound=WIND)
-biome_def('silverwood', temp=0.5, downfall=0.7, precip=True, sky='#12224a', fog='#26485a', water='#2f6c88', water_fog='#0f3040', grass='#5a9488', foliage='#6aa69c',
+# Each forest has its own air (docs/REALMS.md 2d): Elder Wood a warm smoke with golden fireflies, Moonlit Pinewood a cold silver with falling flakes, Rootfall Hollow a violet haze with
+# drifting portal motes, Fang Thicket a bruised red dusk with spores, Mist Grove a close pale fog.
+biome_def('silverwood', temp=0.5, downfall=0.7, precip=True, sky='#161c44', fog='#4a4246', water='#3c6a60', water_fog='#14282a', grass='#8a7a3a', foliage='#a8862a',
           feats=g('giants_dense', 'elder_trees_big', 'silverwood_young', 'fallen_giants', 'root_stumps', 'forest_ferns', 'forest_lights', 'wood_flora',
-                  'glow_cap_rings', 'saplings', 'gloam_boulders', 'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'tors_few', 'pack_trails_few', 'moonflower_fields'),
-          parts=(('firefly', 0.011), ('white_ash', 0.006), ('glow', 0.002)), fog_start=4, fog_end=72, sound=WOODS)
-biome_def('moon_pinewood', temp=0.3, downfall=0.6, precip=True, sky='#141c54', fog='#34508a', water='#2f5a9c', water_fog='#10244c', grass='#4f8a8e', foliage='#5a9a98',
-          feats=g('pines_dense', 'giants_few', 'elder_trees_some', 'silverwood_young', 'forest_ferns_light', 'forest_lights', 'wood_flora', 'gloam_boulders', 'fallen_giants_few',
-                  'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'tors_few', 'pack_trails_few', 'moonflower_fields', 'saplings'),
-          parts=(('white_ash', 0.02), ('firefly', 0.004)), fog_start=6, fog_end=84, sound=WOODS)
-biome_def('fang_thicket', temp=0.4, downfall=0.5, precip=True, sky='#181a4c', fog='#2c3a6c', water='#2a4a82', water_fog='#0e1c44', grass='#486c80', foliage='#527c8a',
+                  'glow_cap_rings', 'saplings', 'gloam_boulders', 'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'tors_few', 'pack_trails_few', 'moonflower_fields',
+                  'mushrooms_few', 'walk_giants', 'trunk_dens', 'root_caves_few', 'brooks'),
+          parts=(('firefly', 0.016), ('white_ash', 0.004), ('glow', 0.002)), ambient='#4a3c4c', fog_start=4, fog_end=72, sound=WOODS)
+biome_def('moon_pinewood', temp=0.3, downfall=0.6, precip=True, sky='#12185e', fog='#4c6ca4', water='#3a5ca4', water_fog='#10244c', grass='#7a98b8', foliage='#9ab6d4',
+          feats=g('pines_dense', 'giants_few', 'elder_trees_some', 'pinewood_young', 'forest_ferns_light', 'forest_lights', 'wood_flora', 'gloam_boulders', 'fallen_giants_few',
+                  'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'tors_few', 'pack_trails_few', 'moonflower_fields', 'saplings',
+                  'mushrooms_few', 'walk_giants_few', 'trunk_dens_few', 'root_caves_few', 'brooks_few'),
+          parts=(('snowflake', 0.02), ('white_ash', 0.006), ('firefly', 0.003)), ambient='#3a5a98', fog_start=6, fog_end=96, sound=WOODS)
+biome_def('fang_thicket', temp=0.4, downfall=0.5, precip=True, sky='#1c1040', fog='#43263c', water='#5c2e4c', water_fog='#260c26', grass='#6a2a3a', foliage='#8a2a3a',
           feats=g('thorn_trees_dense', 'pines_some', 'giants_few', 'thicket_undergrowth', 'root_stumps_few', 'fallen_giants_few', 'forest_lights', 'bone_litter', 'kill_cairns',
-                  'rune_stones', 'wolf_totems', 'wild_hearths', 'pack_trails_few', 'marsh_logs'),
-          parts=(('white_ash', 0.012), ('soul', 0.0015), ('firefly', 0.003)), fog_start=2, fog_end=58, sound=SOUL_MOOD)
-biome_def('rootfall', temp=0.55, downfall=0.8, precip=True, sky='#131f4c', fog='#2a4a64', water='#2b6076', water_fog='#0d2a3a', grass='#4a8a74', foliage='#58a084',
+                  'rune_stones', 'wolf_totems', 'wild_hearths', 'pack_trails_few', 'marsh_logs',
+                  'mushrooms_some', 'trunk_dens_few', 'root_caves', 'brooks_few'),
+          parts=(('crimson_spore', 0.012), ('soul', 0.0015), ('firefly', 0.002)), ambient='#4a2a50', fog_start=2, fog_end=48, sound=SOUL_MOOD)
+biome_def('rootfall', temp=0.55, downfall=0.8, precip=True, sky='#1a1458', fog='#3c2e72', water='#4c3c98', water_fog='#1c1452', grass='#6a4aa0', foliage='#7e58b4',
           feats=g('rootfall_trees', 'giants_some', 'elder_trees_some', 'root_stumps', 'fallen_giants', 'forest_ferns', 'forest_lights', 'glow_cap_rings', 'saplings',
-                  'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'pack_trails_few', 'moonflower_fields', 'gloam_boulders'),
-          parts=(('glow', 0.004), ('firefly', 0.009), ('white_ash', 0.004)), fog_start=3, fog_end=66, sound=WOODS)
-biome_def('mist_grove', temp=0.6, downfall=0.9, precip=True, sky='#18265a', fog='#4a6a96', water='#3a6e98', water_fog='#12324a', grass='#5a9a96', foliage='#6ab0a8',
+                  'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'pack_trails_few', 'moonflower_fields', 'gloam_boulders',
+                  'mushrooms_many', 'walk_giants', 'trunk_dens_few', 'root_caves', 'brooks_few'),
+          parts=(('portal', 0.012), ('glow', 0.004), ('firefly', 0.006)), ambient='#3c2c80', fog_start=3, fog_end=60, sound=WOODS)
+biome_def('mist_grove', temp=0.6, downfall=0.9, precip=True, sky='#26346a', fog='#92a4bc', water='#5a8cac', water_fog='#1c4258', grass='#8ab0a8', foliage='#a8c8c0',
           feats=g('willows_dense', 'pines_some', 'elder_trees_some', 'giants_few', 'forest_ferns', 'forest_lights', 'marsh_pools', 'shore_loam', 'marsh_flora', 'glow_cap_rings',
-                  'lantern_flowers', 'fallen_giants_few', 'bone_litter', 'standing_stones', 'saplings'),
-          parts=(('firefly', 0.014), ('glow', 0.003)), fog_start=0, fog_end=52, water_fog_end=30, sound=SOUL_MOOD)
+                  'lantern_flowers', 'fallen_giants_few', 'bone_litter', 'standing_stones', 'saplings',
+                  'mushrooms_some', 'walk_giants_few', 'trunk_dens_few', 'brooks'),
+          parts=(('white_ash', 0.012), ('firefly', 0.012), ('glow', 0.003)), ambient='#5a6a94', fog_start=0, fog_end=40, water_fog_end=30, sound=SOUL_MOOD)
 biome_def('gloam_marsh', temp=0.6, downfall=0.9, precip=True, sky='#1a2250', fog='#34485c', water='#2a5262', water_fog='#0e2630', grass='#5d8a8a', foliage='#6aa09a',
           feats=g('marsh_pools', 'shore_loam', 'marsh_willows', 'marsh_flora', 'marsh_logs', 'glow_cap_rings', 'standing_stones', 'bone_litter', 'tors_few', 'pack_trails_few', 'moonflower_fields', 'willows_few', 'fallen_giants_few'),
           parts=(('firefly', 0.008), ('white_ash', 0.008)), fog_start=10, fog_end=88, water_fog_end=26, sound=SOUL_MOOD)

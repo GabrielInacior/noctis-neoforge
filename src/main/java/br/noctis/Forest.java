@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * The trees of the Limiar's forests (docs/REALMS.md): redwood-scale Elder giants with buttress roots, hollow trunks and layered crowns; moon pines;
  * Rootfall trees standing on arching roots; thorn trees; mist willows; fallen giants and root stumps. All of them are placed as features
  * ({@link Wonders#reg}); each writes at most 16 blocks away from its origin (one chunk beyond the chunk it is placed in), which {@link W} enforces.
- * Logs are {@code elderwood_log} (giants) and {@code ghostwood_log}; leaves are persistent {@code ghostwood_leaves} so a crown never decays.
+ * Logs are {@code elderwood_log} (giants) and {@code ghostwood_log}; leaves are persistent and chosen by forest ({@link W#main}), so a crown never decays.
  */
 final class Forest {
   static void init() {
@@ -25,6 +25,7 @@ final class Forest {
     Wonders.reg("mist_willow", Forest::mistWillow);
     Wonders.reg("fallen_giant", Forest::fallenGiant);
     Wonders.reg("root_stump", Forest::rootStump);
+    ForestWorks.init();
   }
 
   /** A bounded writer: nothing is written farther than 15 blocks outside the chunk of the origin, and the sky limit is respected. */
@@ -32,7 +33,13 @@ final class Forest {
     final WorldGenLevel l;
     final int minX, maxX, minZ, maxZ, top;
     final BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-    static final BlockState LEAF = Wonders.b("ghostwood_leaves").trySetValue(LeavesBlock.PERSISTENT, true);
+    /** The leaves of the forest under the origin: a main kind and an accent that shows in patches (docs/REALMS.md 2d). */
+    final BlockState main, accent;
+    final int accentPct, patchSeed;
+    /** The bark of the trunks of the forest: dark furrowed elderwood, mournwood under the Rootfall, thornwood in the thicket, pale ghostwood in the pines and the mist. */
+    final String logId;
+    /** What hangs from the crowns: moon lichen, green moss, or both. */
+    final String vineA, vineB;
 
     W(WorldGenLevel l, BlockPos o) {
       this.l = l;
@@ -41,6 +48,20 @@ final class Forest {
       minZ = (o.getZ() & ~15) - 15;
       maxZ = (o.getZ() & ~15) + 30;
       top = l.getMaxY() - 2;
+      String bio = Wonders.biome(l, o);
+      String[] set = LEAF_SETS.getOrDefault(bio, LEAF_SETS.get(""));
+      main = leafState(set[0]);
+      accent = set[1] == null ? main : leafState(set[1]);
+      accentPct = Integer.parseInt(set[2]);
+      patchSeed = (o.getX() * 73856093) ^ (o.getZ() * 19349663);
+      vineA = bio.equals("silverwood") || bio.equals("mist_grove") ? "hang_moss" : "moon_vine";
+      vineB = bio.equals("mist_grove") || bio.equals("fang_thicket") ? "moon_vine" : vineA;
+      logId = switch (bio) {
+        case "rootfall" -> "mournwood_log";
+        case "fang_thicket" -> "thornwood_log";
+        case "moon_pinewood", "mist_grove" -> "ghostwood_log";
+        default -> "elderwood_log";
+      };
     }
 
     boolean in(int x, int y, int z) {
@@ -68,7 +89,36 @@ final class Forest {
     void leaf(int x, int y, int z) {
       if (!in(x, y, z)) return;
       var cur = l.getBlockState(m.set(x, y, z));
-      if (cur.isAir() || cur.canBeReplaced()) l.setBlock(m, LEAF, 2);
+      if (cur.isAir() || cur.canBeReplaced()) l.setBlock(m, accentAt(x, y, z) ? accent : main, 2);
+    }
+
+    /** Accent leaves come in patches of about three blocks (a hash of the coarse cell) with a few stray leaves among the main kind. */
+    boolean accentAt(int x, int y, int z) {
+      if (accent == main) return false;
+      int h = ((x >> 1) * 374761393 + (y >> 1) * 668265263 + (z >> 1) * 2147483647 + patchSeed) * 1274126177;
+      h ^= h >>> 13;
+      int fine = (x * 31 + y * 17 + z * 7) & 15;
+      return Math.floorMod(h, 100) < accentPct || fine == 0 && accentPct > 0;
+    }
+
+    /** A forced write inside the window (decks, floors, furniture). */
+    void put(int x, int y, int z, BlockState s) {
+      if (in(x, y, z)) l.setBlock(m.set(x, y, z), s, 2);
+    }
+
+    BlockState at(int x, int y, int z) {
+      return in(x, y, z) ? l.getBlockState(m.set(x, y, z)) : net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState();
+    }
+
+    /** The first free cell above the true ground (leaves, logs and plants do not count as ground); MIN_VALUE outside the window. */
+    int ground(int x, int z) {
+      if (!in(x, 0, z)) return Integer.MIN_VALUE;
+      int y = l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+      for (int i = 0; i < 90 && y > l.getMinY() + 2; i++, y--) {
+        var s = l.getBlockState(m.set(x, y - 1, z));
+        if (s.isSolid() && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !s.canBeReplaced() && s.getFluidState().isEmpty()) return y;
+      }
+      return y;
     }
 
     void air(int x, int y, int z) {
@@ -100,7 +150,7 @@ final class Forest {
 
     /** A hanging vine of the Limiar from a leaf or log; the strand grows downward while the way is clear. */
     void vine(int x, int y, int z, int len) {
-      var s = Wonders.b("moon_vine");
+      var s = Wonders.b(((x * 7 + z * 13) & 1) == 0 ? vineA : vineB);
       for (int i = 0; i < len; i++) {
         if (!in(x, y - i, z)) return;
         m.set(x, y - i, z);
@@ -108,6 +158,19 @@ final class Forest {
         l.setBlock(m, s, 2);
       }
     }
+  }
+
+  /** Leaves per forest: {main, accent, percent of accent}. */
+  static final java.util.Map<String, String[]> LEAF_SETS = java.util.Map.of(
+      "", new String[] {"ghostwood_leaves", null, "0"},
+      "silverwood", new String[] {"amberwood_leaves", "russet_leaves", "28"},
+      "moon_pinewood", new String[] {"silver_needles", "ghostwood_leaves", "22"},
+      "rootfall", new String[] {"duskleaf", "plumleaf", "30"},
+      "fang_thicket", new String[] {"thornleaf", "russet_leaves", "14"},
+      "mist_grove", new String[] {"mistleaf", "ghostwood_leaves", "24"});
+
+  static BlockState leafState(String id) {
+    return Wonders.b(id).trySetValue(LeavesBlock.PERSISTENT, true);
   }
 
   static BlockState wood(String id, Direction.Axis a) {
@@ -137,13 +200,17 @@ final class Forest {
   static boolean elderGiant(WorldGenLevel l, BlockPos o, RandomSource r) {
     var g = site(l, o);
     if (g == null) return false;
-    var w = new W(l, o);
+    return giant(new W(l, o), l, g, r, -1) > 0;
+  }
+
+  /** The giant itself, at an explicit footing and inside an explicit writer window; returns its height or -1 when the site is refused. */
+  static int giant(W w, WorldGenLevel l, BlockPos g, RandomSource r, int fixedH) {
     int gx = g.getX(), gy = g.getY(), gz = g.getZ();
-    if (!firm(w, gx, gy, gz, -1, 2, -1, 2, 2)) return false;
-    int H = 56 + r.nextInt(48);
+    if (!firm(w, gx, gy, gz, -1, 2, -1, 2, 2)) return -1;
+    int H = fixedH > 0 ? fixedH : 56 + r.nextInt(48);
     H = Math.min(H, l.getMaxY() - gy - 12);
-    if (H < 40) return false;
-    var log = wood("elderwood_log", Direction.Axis.Y);
+    if (H < 40) return -1;
+    var log = wood(w.logId, Direction.Axis.Y);
     // trunk: four wide below, corners trimmed in the middle, two wide high, one at the tip; it sinks two blocks so the foot is in the earth
     for (int y = -3; y <= H; y++) {
       double t = (double) Math.max(y, 0) / H;
@@ -173,7 +240,7 @@ final class Forest {
           int sy = w.height(x, z);
           if (sy == Integer.MIN_VALUE) continue;
           for (int y = sy - 2; y < sy + hgt - 1; y++) w.root(x, y, z, log);
-          w.root(x, sy + hgt - 1, z, wood("elderwood_log", Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z));
+          w.root(x, sy + hgt - 1, z, wood(w.logId, Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z));
         }
       }
     }
@@ -208,7 +275,7 @@ final class Forest {
         bx += Math.cos(a);
         bz += Math.sin(a);
         if (s % 3 == 2) cy += r.nextInt(3) == 0 ? 1 : 0;
-        w.log((int) Math.floor(bx), cy, (int) Math.floor(bz), wood("elderwood_log", Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
+        w.log((int) Math.floor(bx), cy, (int) Math.floor(bz), wood(w.logId, Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
         if (s % 4 == 3) w.blob((int) Math.floor(bx), cy + 1, (int) Math.floor(bz), 2.3, r);
       }
       w.blob((int) Math.floor(bx), cy + 1, (int) Math.floor(bz), 3.2, r);
@@ -235,7 +302,7 @@ final class Forest {
           break;
         }
     }
-    return true;
+    return H;
   }
 
   // ------------------------------------------------------------------ Elder tree: the lesser trees of the great wood
@@ -247,7 +314,7 @@ final class Forest {
     int gx = g.getX(), gy = g.getY(), gz = g.getZ();
     if (!firm(w, gx, gy, gz, 0, 1, 0, 1, 2)) return false;
     int H = 26 + r.nextInt(21);
-    var log = wood("elderwood_log", Direction.Axis.Y);
+    var log = wood(w.logId, Direction.Axis.Y);
     for (int y = -2; y <= H; y++)
       for (int dx = 0; dx <= 1; dx++)
         for (int dz = 0; dz <= 1; dz++) {
@@ -273,7 +340,7 @@ final class Forest {
       double a = r.nextDouble() * Math.PI * 2;
       int by = cb + r.nextInt(Math.max(1, H / 3));
       for (int s = 1; s <= 4; s++) w.log(gx + (int) Math.round(Math.cos(a) * (1 + s)), gy + by, gz + (int) Math.round(Math.sin(a) * (1 + s)),
-          wood("elderwood_log", Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
+          wood(w.logId, Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
     }
     return true;
   }
@@ -320,7 +387,7 @@ final class Forest {
     if (!firm(w, gx, gy, gz, -1, 1, -1, 1, 2)) return false;
     int H = 34 + r.nextInt(29);
     H = Math.min(H, l.getMaxY() - gy - 12);
-    var log = wood("elderwood_log", Direction.Axis.Y);
+    var log = wood(w.logId, Direction.Axis.Y);
     for (int y = 4; y <= H; y++)   // the trunk starts above the ground: the arches carry it
       for (int dx = -1; dx <= 1; dx++)
         for (int dz = -1; dz <= 1; dz++) {
@@ -358,7 +425,7 @@ final class Forest {
       if (layer > 0) for (int k = 0; k < 4; k++) {
         double a = r.nextDouble() * Math.PI * 2;
         for (int s = 2; s < rad - 1; s++) w.log(gx + (int) Math.round(Math.cos(a) * s), y - 1, gz + (int) Math.round(Math.sin(a) * s),
-            wood("elderwood_log", Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
+            wood(w.logId, Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
       }
     }
     for (int i = 0; i < 14; i++) {
@@ -382,7 +449,7 @@ final class Forest {
     var w = new W(l, o);
     int gx = g.getX(), gy = g.getY(), gz = g.getZ();
     int H = 9 + r.nextInt(9);
-    var log = wood("ghostwood_log", Direction.Axis.Y);
+    var log = wood("thornwood_log", Direction.Axis.Y);
     int x = gx, z = gz;
     for (int y = -1; y <= H; y++) {
       w.root(x, gy + y, z, log);
@@ -393,7 +460,7 @@ final class Forest {
       }
       if (y > 1 && r.nextInt(4) == 0) {
         var d = Direction.from2DDataValue(r.nextInt(4));
-        w.log(x + d.getStepX(), gy + y, z + d.getStepZ(), wood("stripped_ghostwood_log", d.getAxis()));
+        w.log(x + d.getStepX(), gy + y, z + d.getStepZ(), wood("thornwood_log", d.getAxis()));
       }
     }
     int arms = 3 + r.nextInt(3);
@@ -407,7 +474,7 @@ final class Forest {
         bx += Math.cos(a);
         bz += Math.sin(a);
         if (s % 3 == 2) cy--;
-        w.log((int) Math.floor(bx), cy, (int) Math.floor(bz), wood("ghostwood_log", Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
+        w.log((int) Math.floor(bx), cy, (int) Math.floor(bz), wood("thornwood_log", Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Direction.Axis.X : Direction.Axis.Z));
       }
       w.disc((int) Math.floor(bx), cy + 1, (int) Math.floor(bz), 3.2, r, .4);
       w.disc((int) Math.floor(bx), cy, (int) Math.floor(bz), 2.2, r, .3);
@@ -464,7 +531,7 @@ final class Forest {
     int len = 12 + r.nextInt(13);
     int gx = g.getX() - (xAxis ? len / 2 : 0), gz = g.getZ() - (xAxis ? 0 : len / 2);
     int y = g.getY();
-    var log = wood("elderwood_log", xAxis ? Direction.Axis.X : Direction.Axis.Z);
+    var log = wood(w.logId, xAxis ? Direction.Axis.X : Direction.Axis.Z);
     for (int i = 0; i < len; i++) {
       int x = gx + (xAxis ? i : 0), z = gz + (xAxis ? 0 : i);
       int hh = Math.max(w.height(x, z), w.height(x + (xAxis ? 0 : 1), z + (xAxis ? 1 : 0)));
@@ -491,7 +558,7 @@ final class Forest {
     var w = new W(l, o);
     int gx = g.getX(), gy = g.getY(), gz = g.getZ();
     int h = 3 + r.nextInt(4);
-    var log = wood("elderwood_log", Direction.Axis.Y);
+    var log = wood(w.logId, Direction.Axis.Y);
     for (int y = -1; y < h; y++)
       for (int dx = 0; dx <= 1; dx++)
         for (int dz = 0; dz <= 1; dz++) if (y < h - 1 || r.nextInt(3) != 0) w.root(gx + dx, gy + y, gz + dz, log);

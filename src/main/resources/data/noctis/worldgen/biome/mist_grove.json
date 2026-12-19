@@ -20,12 +20,19 @@
         "sound": "minecraft:music.overworld.frozen_peaks"
       }
     },
+    "minecraft:visual/ambient_light_color": "#5a6a94",
     "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.012
+      },
       {
         "particle": {
           "type": "minecraft:firefly"
         },
-        "probability": 0.014
+        "probability": 0.012
       },
       {
         "particle": {
@@ -34,11 +41,11 @@
         "probability": 0.003
       }
     ],
-    "minecraft:visual/fog_color": "#4a6a96",
-    "minecraft:visual/fog_end_distance": 52.0,
+    "minecraft:visual/fog_color": "#92a4bc",
+    "minecraft:visual/fog_end_distance": 40.0,
     "minecraft:visual/fog_start_distance": 0.0,
-    "minecraft:visual/sky_color": "#18265a",
-    "minecraft:visual/water_fog_color": "#12324a",
+    "minecraft:visual/sky_color": "#26346a",
+    "minecraft:visual/water_fog_color": "#1c4258",
     "minecraft:visual/water_fog_end_distance": 30.0
   },
   "carvers": [
@@ -47,9 +54,9 @@
   ],
   "downfall": 0.9,
   "effects": {
-    "foliage_color": "#6ab0a8",
-    "grass_color": "#5a9a96",
-    "water_color": "#3a6e98"
+    "foliage_color": "#a8c8c0",
+    "grass_color": "#8ab0a8",
+    "water_color": "#5a8cac"
   },
   "features": [
     [],
@@ -97,7 +104,11 @@
       "noctis:limiar/willows_dense",
       "noctis:limiar/fallen_giants_few",
       "noctis:limiar/forest_ferns",
-      "noctis:limiar/forest_lights"
+      "noctis:limiar/forest_lights",
+      "noctis:limiar/mushrooms_some",
+      "noctis:limiar/walk_giants_few",
+      "noctis:limiar/trunk_dens_few",
+      "noctis:limiar/brooks"
     ],
     []
   ],

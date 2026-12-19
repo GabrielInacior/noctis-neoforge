@@ -20,7 +20,14 @@
         "sound": "minecraft:music.overworld.frozen_peaks"
       }
     },
+    "minecraft:visual/ambient_light_color": "#3c2c80",
     "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:portal"
+        },
+        "probability": 0.012
+      },
       {
         "particle": {
           "type": "minecraft:glow"
@@ -31,20 +38,14 @@
         "particle": {
           "type": "minecraft:firefly"
         },
-        "probability": 0.009
-      },
-      {
-        "particle": {
-          "type": "minecraft:white_ash"
-        },
-        "probability": 0.004
+        "probability": 0.006
       }
     ],
-    "minecraft:visual/fog_color": "#2a4a64",
-    "minecraft:visual/fog_end_distance": 66.0,
+    "minecraft:visual/fog_color": "#3c2e72",
+    "minecraft:visual/fog_end_distance": 60.0,
     "minecraft:visual/fog_start_distance": 3.0,
-    "minecraft:visual/sky_color": "#131f4c",
-    "minecraft:visual/water_fog_color": "#0d2a3a"
+    "minecraft:visual/sky_color": "#1a1458",
+    "minecraft:visual/water_fog_color": "#1c1452"
   },
   "carvers": [
     "noctis:limiar/cave",
@@ -52,9 +53,9 @@
   ],
   "downfall": 0.8,
   "effects": {
-    "foliage_color": "#58a084",
-    "grass_color": "#4a8a74",
-    "water_color": "#2b6076"
+    "foliage_color": "#7e58b4",
+    "grass_color": "#6a4aa0",
+    "water_color": "#4c3c98"
   },
   "features": [
     [],
@@ -103,7 +104,12 @@
       "noctis:limiar/fallen_giants",
       "noctis:limiar/root_stumps",
       "noctis:limiar/forest_ferns",
-      "noctis:limiar/forest_lights"
+      "noctis:limiar/forest_lights",
+      "noctis:limiar/mushrooms_many",
+      "noctis:limiar/walk_giants",
+      "noctis:limiar/trunk_dens_few",
+      "noctis:limiar/root_caves",
+      "noctis:limiar/brooks_few"
     ],
     []
   ],

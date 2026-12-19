@@ -22,6 +22,30 @@
       "required": false
     },
     {
+      "id": "noctis:elder_litter",
+      "required": false
+    },
+    {
+      "id": "noctis:needle_mat",
+      "required": false
+    },
+    {
+      "id": "noctis:root_mat",
+      "required": false
+    },
+    {
+      "id": "noctis:thorn_litter",
+      "required": false
+    },
+    {
+      "id": "noctis:mist_turf",
+      "required": false
+    },
+    {
+      "id": "noctis:deep_moss",
+      "required": false
+    },
+    {
       "id": "noctis:gloam_loam",
       "required": false
     },

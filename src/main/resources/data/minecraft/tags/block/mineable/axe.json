@@ -356,6 +356,11 @@
     "noctis:ghostwood_trapdoor",
     "noctis:ghostwood_button",
     "noctis:ghostwood_pressure_plate",
-    "noctis:elderwood_log"
+    "noctis:elderwood_log",
+    "noctis:fungus_stalk",
+    "noctis:cap_dusk",
+    "noctis:cap_ember",
+    "noctis:cap_pale",
+    "noctis:cap_amber"
   ]
 }
