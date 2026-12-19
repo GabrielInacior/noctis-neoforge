@@ -45,6 +45,22 @@ The Limiar is now a dark forest country. Share of the surface (GameTest census, 
 - **Biomes**: Elder Wood (`silverwood`: giants, big trees, fallen giants, stumps), Moonlit Pinewood, Fang Thicket (dense thorn trees on black peat, wisp reeds), Rootfall Hollow (arched roots, giants, glow caps), Mist Grove (willows, pools, fog from 0 to 52 blocks). Fog is 0 to 88 blocks in the forests (200 on the heath), with fireflies and glow motes. Werewolf packs, the other spirits, the three wolf structures, the holds and the sanctuaries are registered in the new biomes (`tools/realms.py`, `limiar_wolves.py`, `limiar_structures.py`). Features keep clear of chunks a structure touches (`noctis:outside_structure`), so a pack camp or shrine stands in a natural glade.
 - **Plateaus**: bare stone only above y 92 (84 in the moors) and on the crags; gravel only in small bald patches; ravine carver 0.02 from y 40 to 100; tors (`Wonders.tor`), pack trails, lone elders and moon-flower fields in the open biomes.
 
+### 2d. Forest variety and depth (owner direction 19/12/2026; implemented, observed on seeds 777 and 26012026)
+
+Phase 2 left the five forests too alike (Rootfall and Fang Thicket read the same, one flat teal leaf, a bare mint floor). Now each forest has its own leaves, trunk, floor, fog, light and particles, and the forests contain places to find.
+
+| Forest | Leaves | Trunk | Floor | Air |
+|---|---|---|---|---|
+| Elder Wood `silverwood` | `amberwood_leaves` + `russet_leaves` | `elderwood_log` | `elder_litter`, `deep_moss` | warm fog, fireflies, `hang_moss` |
+| Moonlit Pinewood `moon_pinewood` | `silver_needles` + `ghostwood_leaves` | `ghostwood_log` | `needle_mat` | blue fog to 96 blocks, snowflakes |
+| Rootfall Hollow `rootfall` | `duskleaf` + `plumleaf` | `mournwood_log` | `root_mat`, `deep_moss` | violet haze, portal motes |
+| Fang Thicket `fang_thicket` | `thornleaf` + `russet_leaves` | `thornwood_log` | `thorn_litter`, peat | plum fog to 48 blocks, crimson spores |
+| Mist Grove `mist_grove` | `mistleaf` + `ghostwood_leaves` | `ghostwood_log` | `mist_turf`, `deep_moss` | grey-blue fog 0 to 40, white ash, `hang_moss` |
+
+Works (`ForestWorks.java`, all inside the 15-block window of `Forest.W`): giant mushrooms (stalk 5 to 20, hollow dome cap per biome), trunk dens (stump 15 to 22 high, furnished chamber, ladder, deck), tree-top walkways (two giants about 18 apart, plank deck with fences and lamps, vine hatch), root caves (furnished chamber, tunnel, chest), forest brooks (winding channel into a pool). Chests use the existing `werewolf_den_*` loot tables. Preview: `WoodsShowcase` (`-PnoctisShowcase=woods`, env `NOCTIS_WOODS`, `NOCTIS_WOODS_R`). Gallery: `realms-forests-ground.jpg`, `realms-forest-works.jpg`. Chunk time 23 to 75 ms per chunk over 225 chunks (full pipeline).
+
+Weak: Fang Thicket has no walkways (no giants); the biome ambient light override is set but its effect at full brightness is not judged; mushrooms are rare (one per scan); walkways and dens use plain planks and logs, nothing hand-built.
+
 ### 2c. Structure pads and furnished wolf sites (implemented, observed on seeds 26012026 and 777)
 
 - **Merged with the structures branch (19/12/2026):** the optional `pad` of `noctis:dry_jigsaw` (`DryJigsaw.java`, `PADS` in `tools/realms.py`) is gone and so is the type. Pack camp, moon shrine and wolf den now use `noctis:grounded` like every surface structure: its survey refuses sites that are too steep, wet or in need of long pillars, it carves the hill round the footprint and fills the columns under it, and `ground.dry` (written by `tools/grounding.py`) keeps the flooded-ground check. The loam and gloamstone embankment of the old pad is not reproduced: the fill under the building takes the block it stands on. Observed in a real client on the merge branch: see CHANGELOG, 'Merge with realms'.
@@ -76,8 +92,8 @@ Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah an
 - Gehena ground is now vampiric (3 above), but: the Ivory Wastes and Salt of Ashes still read grey/dark more than red (stone terraces, bonewood trees); the Penitent Dunes keep a lot of pale dead-tree silhouettes; a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
 - Pads: the wolf-den chamber is dark (only glow shrooms and the fire pit light it); the pad was seen on two slopes only (a steeper site is refused rather than shaped, so such a pack camp simply does not generate there); the camera at `pack_camp_a` of seed 777 sat inside the wall (preview artifact).
 - Two seeds were judged by eye. The forest tour samples one place per biome, so lakes and edges decide what a seed shows; the aerial views are fogged (fog ends 52 to 88 blocks) and mostly show sky, the ground views carry the evidence.
-- Not built from the forest brief: tree-top bridges, wolf dens carved into trunks and root caves, giant mushrooms, a second leaf species (all trees share the ghostwood leaf; variety comes from shape, size and bark), rivers that cut through the forest (only ravines and the existing river valleys).
-- Cost not measured: giants and Rootfall trees write several thousand blocks each (about 0.5 per chunk in the Elder Wood); no chunk-generation timing was taken, only that the client tour showed one `Can't keep up` warning.
+- Built since (section 2d): tree-top walkways, trunk dens, root caves, giant mushrooms, a leaf set per forest, brooks. Still not built: rivers as a density feature, tree houses with rooms, boats on the pools.
+- Cost measured in 2d: 23 to 75 ms per chunk over 225 chunks around each forest (full first generation); no baseline from before the forest work exists, and a "Can't keep up" warning was seen once in the earlier tour.
 - Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
 
 ## 4. Collisions

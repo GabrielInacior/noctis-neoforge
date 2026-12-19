@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Realms 4: forest variety (19/12/2026, branch wt/realms)
+
+- **Implemented:** seven leaf blocks, six ground blocks, five mushroom blocks, `hang_moss`, per-biome leaf sets, logs, fog, light and particles, five new world features (`ForestWorks`), `WoodsShowcase` preview tool.
+- **Observed (real client, natural generation, seeds 777 and 26012026):** the five forests on the ground and from the air, dens, walkways, root caves, giant mushrooms and brooks (`docs/gallery/realms-forests-ground.jpg`, `realms-forest-works.jpg`). No "setBlock in a far chunk" warning. Chunk time 23 to 75 ms per chunk.
+- **Not verified:** climbing a walkway hatch by hand; opening the den and cave chests; stepping into a brook (does the water stay put?); fang thicket walkways (none generate there: it has no giants); a baseline chunk time from before this change.
+- **Open it once:** find a trunk den in the Elder Wood, climb its ladder to the deck, climb a walkway vine, enter a root cave in Rootfall Hollow, break a giant mushroom cap, check the leaves do not decay.
+
 ## Merge with realms (19/12/2026)
 
 - **Observed in a real client** (scenes `genscan`, `realms`, `castlewalk`, seed 26012026, natural generation): Limiar, Gehena and Overworld scans as in the CHANGELOG (0 overlaps in both realms); pack camp, moon shrine, wolf den and the ashen warcamp found by the real generator in the Limiar and photographed; the crimson castle still generates at chunk 297,500 with its gate and great hall intact (`struct-merge-castle-*.png`, `struct-merge-limiar-*.png`).

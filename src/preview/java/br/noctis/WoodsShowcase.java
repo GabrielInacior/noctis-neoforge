@@ -46,10 +46,11 @@ final class WoodsShowcase {
   }
 
   private static net.minecraft.server.level.ServerLevel lim(net.minecraft.server.level.ServerPlayer p) {
-    return p.level().getServer().getLevel(Noctis.REALM);
+    return p.level().getServer().getLevel("gehena".equals(System.getenv("NOCTIS_WOODS_DIM")) ? Gehena.KEY : Noctis.REALM);
   }
 
   private static boolean inBiome(net.minecraft.server.level.ServerLevel l, int x, int y, int z, String b) {
+    y = "gehena".equals(System.getenv("NOCTIS_WOODS_DIM")) ? l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1 : y;
     return l.getBiome(new BlockPos(x, y, z)).unwrapKey().map(k -> k.identifier().getPath().equals(b)).orElse(false);
   }
 
@@ -213,7 +214,7 @@ final class WoodsShowcase {
       int gx = at.getX() + (int) Math.round(Math.cos(ring * 2.4) * (10 + ring * 3)), gz = at.getZ() + (int) Math.round(Math.sin(ring * 2.4) * (10 + ring * 3));
       if (!inBiome(l, gx, 80, gz, biome)) continue;
       int g = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, gx, gz);
-      if (g < 65 || !l.getBlockState(pos.set(gx, g, gz)).isAir() || !l.getBlockState(pos.set(gx, g + 1, gz)).isAir() || !l.getBlockState(pos.set(gx, g + 2, gz)).isAir()) continue;
+      if (g < 40 || !l.getBlockState(pos.set(gx, g, gz)).isAir() || !l.getBlockState(pos.set(gx, g + 1, gz)).isAir() || !l.getBlockState(pos.set(gx, g + 2, gz)).isAir()) continue;
       double bestYaw = 0;
       int bestLane = -1;
       for (int a = 0; a < 16; a++) {
