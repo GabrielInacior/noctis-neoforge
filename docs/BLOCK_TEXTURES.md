@@ -96,3 +96,19 @@ Still weak (honest): our faces are calmer than vanilla's in tone count; trims an
 Pass 6 (17/12/2026): `tools/finish_p6.py` and `finish_p6b.py` rebuild the Limiar and Gehena ground, two ores, wood, bricks, metals, crystal and glass, bone, awnings, lanterns and pane tops; ghostwood leaves are in `tools/limiar_sprites.py`. Periodic faces 108 to 64 of 645 (vanilla 84 of 636). Illustration faces (coffin, crypt, signs, props, hall bindings) are intentionally unchanged. Sheets: `docs/gallery/block-density-pass6-*.png`.
 
 Pass 7 (17/12/2026): ground faces rebuilt without the blob grid (`tools/finish_p7.py`, `tools/lattice_metric.py`). Sheets: `docs/gallery/block-density-pass7-*.png`.
+
+
+## Why seven passes did not work, and the wood pilot (19/12/2026, `tools/tex_metric.py`)
+
+Implemented and measured. The earlier gate (`clean_metric.py`) rewarded clean faces. The builders (`finish_p5.planks5` and `bark5`, `finish_wood`, `finish_limiar`, `density.py`) gave every wood the same recipe in another colour: one flat tone per board with three grain runs, a ramp of eight evenly spaced tones (28 luminance apart, so no soft steps), butt joints as dark lines (planks looked like stone bricks), and doors and trapdoors made by rotating the planks and multiplying by 0.6. That passes tones, isolated pixels and coherence, and still fails what the eye reads: mean same-colour cluster size was 4.2 to 5.9 pixels where vanilla's is 2.0 to 2.8, the share of soft steps was 0.0 to 0.2 against 0.2 to 0.5, and hue shift between shadow and light was 2 to 4 against 6 to 17. Vanilla planks are four boards of four rows (three body rows and a dark gap row), no vertical joints, bodies worked pixel by pixel in four adjacent tones with horizontal runs of one to five pixels, and a darkest tone about 0.6 of the body.
+
+The pilot replaces 64 wood faces with grids written by hand (`tools/wood_art.py`, grid language in its docstring). Ramps come from `wood_ramp.ramp` (crevice at 0.62 of the body, body tones 10 to 15 apart, hue slides from shadow to light). Rule for new work: a face is accepted when it sits in vanilla's p10 to p90 on cluster size, soft steps and hue shift AND looks right in a wall next to vanilla; either alone is not enough.
+
+| (64 wood faces, median) | before | after | vanilla |
+|---|---|---|---|
+| mean cluster size | 4.2 | 2.4 | 2.2 |
+| soft steps | 0.10 | 0.30 | 0.2 |
+| hue shift | 4.1 | 9.3 | 10.7 |
+| contrast | 17.6 | 14.7 | 15.9 |
+
+Weak: planks are still 40 percent more contrasty than vanilla's, hue shift sits slightly under it, one-pixel accents read as sprinkles, `tex_metric` cannot judge material identity. Sheets: `docs/gallery/tex-wood-<wood>.png`, `tex-woods-ingame.png`. Next families, in order: Limiar and Gehena stone, soil, flora, ore, glass, lamps, bone and flesh, then the other mod blocks, then icons.

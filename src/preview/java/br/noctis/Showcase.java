@@ -83,6 +83,7 @@ final class Showcase {
     else if (mode.equals("artdefs")) artdefs(mc, time);
     else if (mode.equals("artcommon")) artcommon(mc, time);
     else if (mode.equals("craft")) PolishShowcase.craft(mc, time);
+    else if (mode.equals("woods")) WoodShowcase.tick(mc, time);
   }
 
   // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.

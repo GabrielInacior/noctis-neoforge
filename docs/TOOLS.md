@@ -1,5 +1,12 @@
 # Build and art tools
 
+## Hand-drawn woods and texture metrics (19/12/2026)
+
+- `python tools/wood_art.py [--check] [--out DIR] [wood ...]` writes the 64 hand-authored wood faces and the 8 door icons from `tools/wood_src_limiar.py`, `wood_src_gehena.py` and `wood_src_gehena2.py` (grids of ramp digits 0..7 and named accent letters; `cols` as the first line transposes; `.` is a hole; stamps and `slant` in `tools/wood_ramp.py`). `finish_blocks.py` loads it last and writes the cinderwood glow companions; density.py skips these names. Edit the grids, never the PNGs.
+- `python tools/tex_metric.py [--family planks|log-side|log-top|stripped|door|trapdoor|leaves|stone|bricks|soil|ore|glass|all] [--worst N]` compares every block face with vanilla (cluster size, soft steps, hue shift, span, contrast); `--compare REV --only REGEX` prints before (git REV) and after next to vanilla; `--pair a b` prints two faces; `--vsrc DIR` reads extracted vanilla textures.
+- `python tools/tex_sheet.py OUT.png --title T --before-rev REV --rows "label=ours|vanilla|vanilla" ...` builds a labelled sheet (before, after, vanilla at zoom, 1x tiles); `python tools/tex_grid.py [--vanilla] name...` prints a face as a letter grid with its tone luminances.
+- Capture: `-PnoctisPreview -PnoctisShowcase=woods` (three shots of four wood booths next to vanilla, flat world, noon).
+
 ## 0.3.2 authoring order
 
 - `scroll_icons.py` draws the four 16x16 Art Scroll icons (plain and one per pact) and writes their models and the `items/art_scroll.json` select on custom model data. `--sheet out.png --vanilla <client.jar>` renders them next to vanilla paper and books for review. The client scene for the whole feature is `-PnoctisShowcase=lessons`.

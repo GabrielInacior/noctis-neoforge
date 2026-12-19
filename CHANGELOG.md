@@ -1,5 +1,17 @@
 # Changelog
 
+## Woods of the Limiar and Gehena, drawn by hand (19/12/2026)
+
+Branch `wt/textures`. The owner judged the block textures "smooth, much lower pixel density than Minecraft's". The previous passes all drew every wood with one procedural builder; this one replaces the faces of the eight woods that matter first with character grids written by hand.
+
+- **Implemented:** 64 faces (planks, log, log top, stripped log and top, door top and bottom, trapdoor) for ghostwood (Limiar) and thornwood, mournwood, bonewood, glasswillow, cinderwood, frostpine, dunecypress (Gehena), plus their 8 door item icons. Sources: `tools/wood_src_limiar.py`, `wood_src_gehena.py`, `wood_src_gehena2.py`; builder `tools/wood_art.py` (loaded last by `finish_blocks.py`, so no older generator can overwrite them; density.py skips them). Each wood has its own layout: ghostwood vertical staves, thornwood slanted grain and diagonal twisted bark, mournwood drip streaks across the board gaps, bonewood lashed shafts and stacked vertebrae, glasswillow 45 degree glass slats, cinderwood char scales with two glowing cracks, frostpine clapboards with rime, dunecypress ripple grain and a sun disc.
+- **Implemented:** `tools/tex_metric.py` (craft metrics against vanilla: tones, ramp, span, contrast, soft steps, cluster size, structure share, hue shift), `tools/tex_sheet.py` (labelled before/after/vanilla sheets), `tools/tex_grid.py` (letter-grid reader), `tools/wood_ramp.py` (named ramps with a crevice tone, stamps, slant). Preview scene `-PnoctisShowcase=woods` (`WoodShowcase.java`, preview only).
+- **Measured** (64 wood faces, median; vanilla all block faces in brackets): mean cluster size 4.2 to 2.4 (2.2), share of soft tonal steps 0.10 to 0.30 (0.2), hue shift 4.1 to 9.3 (10.7), contrast 17.6 to 14.7 (15.9), span 83 to 61 (63). Faces with at most two of eight metrics outside vanilla's p10 to p90 band: 61% to 95%.
+- **Observed** in the game (flat world, daylight, next to vanilla oak, spruce, crimson, warped): `docs/gallery/tex-woods-ingame.png`. The faces hold the same density as vanilla at distance. They are calmer and more saturated than vanilla, and single-pixel accents (frost, pores, drips) read as sprinkles on a wall.
+- **Not verified:** other angles and light levels, mipmapped far view, the Gehena red light, multiplayer. Stairs, slabs, fences, buttons and plates reuse the planks, so they follow, but were not photographed apart from the booth scene. Rimewood and sable logs, all leaves, saplings and the door item icons (still the squeezed door) are not redone.
+
+![Eight woods next to vanilla in the game](docs/gallery/tex-woods-ingame.png)
+
 ## Nemesis: bodies, Clans screen, choices (17/12/2026)
 
 - Named enemies appear in the world with rank, scars and working traits, speak first and say why they came.

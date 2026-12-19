@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Hand-drawn woods (19/12/2026, branch wt/textures)
+
+Implemented: 64 wood faces and 8 door icons from `tools/wood_src_*.py` (see CHANGELOG). Measured: `python tools/tex_metric.py --compare <rev> --only "(ghostwood|mournwood|...)"` (cluster size 4.2 to 2.4 against vanilla 2.2). Observed: scene `-PnoctisShowcase=woods` and the sheets `docs/gallery/tex-wood-*.png`.
+
+To check in game:
+- [ ] A wall of each wood at 5, 15 and 40 blocks (mipmaps), in sun, at night and in the Limiar and Gehena light.
+- [ ] Doors open and closed, trapdoors open and closed, fence gates, buttons, plates, stairs and slabs of every wood (only the booth scene was photographed).
+- [ ] Cinderwood log and top glow (two and four pixels); stripped variants of every log.
+- [ ] Door item icons in the inventory next to a vanilla door; they are still the 2:1 squeeze of the new door.
+- [ ] `python tools/finish_blocks.py` then `git status` shows no change in the 64 faces (deterministic), `generate.py` order unchanged.
+- [ ] Judge against the owner's bar: does it still read smoother than vanilla anywhere?
+
 ## Nemesis bodies, Clans screen and choices (17/12/2026)
 
 - GameTest: all suites pass (NemesisBodyTest 300 checks, including an ally beaten back by a mob and finished by another player).
