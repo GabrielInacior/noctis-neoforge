@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## crimson_castle furnished (19/12/2026)
+
+- Observed in a real client (natural generation, seed 26012026, scene `castlewalk`, 67 cameras): the castle generated on a hill at chunk 297,500 with grounded limits fill/cut 24 (at 14 the one candidate in 700 chunks was refused, cut 22), every room photographed; `docs/gallery/struct-castle-contact-sheet.png` and `struct-castle-*.png`. Weak points seen: dark rooms, large cobwebs near walls, crypt and cell hall still wide and dim.
+- Observed as numbers: audit_structures 0 findings, dark cells 9.5%, structure_lint 0 apart from 4 roof stairs at y 67 that were already there; emptiness metric and benchmark in docs/STRUCTURE_BENCHMARK.md. Photographs before/after: `docs/gallery/struct-compare-ours-*.png` (flat world, templates placed alone).
+- Test-only: loot tables and lang keys load (client started, no errors seen); i18n_check ran.
+- Not verified: a locked treasury chest opening with the Marshal's key in the game (the `lock` component format was written from memory of the 26.1 codec); the loot of the 20 tables rolled in game; guard posts spawning Denizens in the barracks, guard hall and marshal's quarters; the pick-able cracked wall behind the crypt in survival; item frames with heads in the gallery (they are in the templates; entities were placed in the benchmark scene, check in a natural run); signs and book pages read in game; multiplayer; other seeds.
+
 ## Grounded structures and spacing (19/12/2026)
 
 - GameTest: `GroundedTest` (survey accepts flat and gentle ground, refuses cliff, deep coast and a large pit; every surface structure is `noctis:grounded`). All 4 required tests pass.
