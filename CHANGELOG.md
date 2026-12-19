@@ -1,5 +1,10 @@
 # Changelog
 
+## Texture round two: body variation for faction masonry and roofs (19/12/2026)
+
+- **Implemented:** `tools/tex_enrich.py`: 84 faction faces (13 factions x shingle, shingle top, shingle butt, roof trim, bricks, court ashlar, plus gloom, gravemire, ivorite, veinrock and bloodcoral bricks and amber masonry) keep their structure, accents and mortar and gain vanilla's quiet body variation: pixels inside flat runs (three or more like neighbours) move one step (6 percent, a touch warmer when lighter) in clumps from `paint_fast`, fields with lone pixels are rejected. Untouched art is kept in `tools/enrich_base/` so the pass is idempotent (delete a file there to take a new base after regenerating a face). Faces with a glow overlay are skipped.
+- **Observed** in the game (`docs/gallery/tex2-masonry-roofs-ingame.png`, sheet `tex2-masonry-roofs.png`): walls of faction bricks and roofs sit next to vanilla stone bricks, bricks and terracotta without looking like another game; the variation is subtle. **Weak:** a pass of the same kind (noise on top of art) was rejected by the owner in round one at 8 to 20 tones; this one is one step, but it is still variation over flat art, not redrawn art. Shingles remain a repeated pattern of 16 px.
+
 ## Texture round two: stone bricks, flesh, sinew, bone, coral rock, mire, ice, snow (19/12/2026)
 
 - **Implemented:** `tex_stone.bricks` (courses and joints from a per-stone layout, a different tone per brick, lit top and left, chipped corners) for ten stone bricks (gloamstone, hollowstone, mirrorstone, rimeslate, spirestone, saltstone, rosestone, catacomb slate, dune sandstone, cinderslate with its two ember pixels), and `tools/tex_organic.py` for flesh block (lumps with soft creases), sinew block and top (strands, lit tendons, rings), bloodcoral rock (pits), bone mass and top, veinrock (cracks, the glow pixel kept), gravemire, sorrow ice and packed sorrow ice (diagonal bands), rime snow. The 26 faction `*_bricks` and `*_court_ashlar` faces keep their hand-made accents and were not touched.

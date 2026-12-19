@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: faction masonry and roofs (19/12/2026, branch wt/textures)
+
+Implemented: 84 faces enriched by `tools/tex_enrich.py` (idempotent, bases in `tools/enrich_base/`). Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-masonry-roofs*.png`. Not verified: whole roofs on a building (stairs and slabs), far mipmaps, the Gehena red light.
+
 ## Texture round two: bricks and organic materials (19/12/2026, branch wt/textures)
 
 Implemented: 10 stone bricks (`tex_stone_set.py`), 11 flesh, bone, ice faces (`tex_organic.py`). Measured with `tools/tex_cmp.py 99e6dded`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-bricks*.png`, `tex2-organic.png`. Not verified: stairs, slabs and walls of these bricks in a structure, the veinrock and cinderslate glow in darkness, ice transparency behaviour.
