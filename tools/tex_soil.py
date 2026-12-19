@@ -236,7 +236,15 @@ def render(name, seed=None):
             sk = soil_levels(seed_of(name) if seed is None else seed)
         else:  # the side shows the soil block's own face
             sp, sk = pal_of(RECIPES[r["soil"]]), levels(r["soil"])
-        return side_of(tk, pal_of(top), sk, sp, r["depths"])
+        tp = [np.array(c, float) for c in pal_of(top)]
+        l3 = .299 * tp[3][0] + .587 * tp[3][1] + .114 * tp[3][2]
+        if l3 < 80:  # dark sods: the fringe was lost against a soil of the same darkness; lift it and sink the soil a little
+            f = min(1.9, 80.0 / max(l3, 20))
+            tp = [np.clip(c * f + 6, 0, 255) for c in tp]
+            sp = [np.clip(np.array(c, float) * .86, 0, 255) for c in sp]
+        tp = [tuple(int(round(v)) for v in c) for c in tp]
+        sp = [tuple(int(round(v)) for v in c) for c in sp]
+        return side_of(tk, tp, sk, sp, r["depths"])
     k = levels(name, seed)
     return P.colour(k, pal_of(r))
 
