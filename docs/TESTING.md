@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round three: crystal and metal blocks, roof trims, sapling, scythes (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_crystal.py` (8 faces, 15 companion files), roof trims in `tools/tex_roof.py` (13), `tools/tex_sapling.py`, three scythe icons in `tools/icon_art3.py`. Measured with `tools/tex_cmp.py HEAD ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-crystals-metals-ingame.png`, `tex3-roofs-eaves-ingame.png`), sheets `tex3-crystals-metals.png`, `tex3-roof-trims.png`, `tex3-sapling.png`, `tex3-icons-scythes.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: the crystal glow overlays and glossy map in darkness and with a shader, roof trims on a real eave, the scythe icons in the hand and the inventory.
+
 ## Texture round three: ores, four stones, organic faces, six icons (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex_ore.py` (24 ores), `tools/tex_stone3.py` (4), `tex_organic.py` (veined flesh, marrow block, profane obsidian), `tools/icon_art3.py` (grimorio, medalha, presa, bloodstone, sunstone, eclipse shard). Measured with `tools/tex_cmp.py HEAD "_ore$" ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-ores-stones-ingame.png`), sheets `tex3-*.png`. `python tools/check.py` clean. Not verified: the icons in an inventory slot and in the hand (judged on the sheet at 1x and 8x), glow overlay of veined flesh and profane obsidian in darkness, the ores inside generated veins, mipmapped distance.
