@@ -479,7 +479,9 @@ def feature(name, configured, placement):
     if configured is not None:
         CF[name] = configured
     # Surface features keep clear of chunks a structure touches (noctis:outside_structure): no tree grows through a shrine.
-    if any(isinstance(m, dict) and m.get('type') == 'minecraft:heightmap' for m in placement):
+    ore_like = any(w in name for w in ('ore', 'veins'))
+    if (any(isinstance(m, dict) and m.get('type') == 'minecraft:heightmap' for m in placement) or not ore_like) \
+            and not any(isinstance(m, dict) and m.get('type') == 'noctis:outside_structure' for m in placement):
         placement = [{'type': 'noctis:outside_structure'}] + list(placement)
     PF[name] = {'feature': (L + name) if configured is not None else configured_ref[name], 'placement': placement}
 

@@ -134,22 +134,7 @@ def gallery(t, r, th):
 gallery.kind = 'gallery'
 
 
-# ================================================================ crimson_castle (Countess Maren)
-# keep: four storeys of 9 over the boss hall; the first storey is a gallery ring round the hall, the next two are split at x = 64.
-# Stairs alternate: ground to F1 west, F1 to F2 east, F2 to F3 west.
-register('crimson_castle', {
-    (44, 32, 39): gallery,
-    (64, 32, 39): gallery,
-    # F2  y48: audience hall (west) and, east, the war room with the library behind a partition
-    (44, 32, 48): _room('throne_hall', 'throne_hall', nest_mobs=False, toward='north', dais=3, hall_width=7),
-    (64, 32, 48): split_room('war_room', 'war_room', 'scriptorium', 'scriptorium', at=57, top_opts=dict(chest=2), door=74),
-    # F3  y57: the countess's bedchamber with her private chapel (west); the treasury and the armoury of the vault guard (east)
-    (44, 32, 57): split_room('bedchamber', 'bedchamber', 'shrine', 'shrine', at=52, top_opts=dict(chest=3), bottom_kw=dict(altar='west'), door=54),
-    (64, 32, 57): split_room('treasury', 'treasury', 'armory', 'armory', at=52, top_opts=dict(chest=3), bottom_opts=dict(nest_mobs=None, elite=True), door=74),
-    # bailey, east building: armoury and the kitchen with its pantry below, the garrison's barracks above
-    (80, 74, 30): split_room('armory', 'armory', 'kitchen', 'kitchen', at=87, top_opts=dict(chest=1, nest_mobs=None, elite=True), bottom_opts=dict(chest=1, barrel=True), door=90),
-    (80, 74, 37): _room('barracks', 'barracks', chest=1, barrel=True),
-})
+# crimson_castle (Countess Maren) is dressed by tools/castle_maren.py
 
 
 # ================================================================ cinder_forge (the foundry under the Nether sky)

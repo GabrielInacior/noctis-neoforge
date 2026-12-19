@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/vein_floor_patch",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 36
     },

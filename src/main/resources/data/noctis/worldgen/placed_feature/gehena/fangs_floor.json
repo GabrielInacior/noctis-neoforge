@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/fangs_floor",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 40
     },

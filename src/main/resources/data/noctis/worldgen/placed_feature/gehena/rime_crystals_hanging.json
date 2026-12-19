@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/rime_crystals_hanging",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 18
     },

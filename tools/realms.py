@@ -45,6 +45,7 @@ LIMIAR_HOLDS = {   # structure -> Limiar biomes. Oona, Hesper and Dagan sit in t
     'ashen_warren': ['wraith_moors', 'glass_cliffs', 'fang_thicket'],
     'ashen_warcamp': ['wraith_moors', 'pale_heath', 'glass_cliffs', 'fang_thicket'],
 }
+GEHENA_SETS = {'gehena_cities', 'giants_gehena', 'ashen_warren', 'seraph_gate', 'sunken_cathedral', 'dynasties', 'gehena_ruins'}
 OVERWORLD_PENITENT = ['badlands', 'eroded_badlands', 'wooded_badlands', 'desert', 'savanna', 'savanna_plateau']
 # The Limiar's order (tools/spacing.py keeps dais, sanctuaries and sites; the rest is ranked here). Radius in chunks, 12 minimum clear of every set above.
 LIMIAR_RANK = [('limiar_dais', 14), ('limiar_sanctuaries', 12), ('limiar_sites', 12), ('ashen_warcamp', 13), ('ashen_warren', 12), ('moonhowl_circle', 12),
@@ -105,31 +106,13 @@ def holds():
     f = S / 'penitent_monastery.json'
     d = read(f)
     d['placement'].update({'type': 'noctis:spread', 'spacing': 72, 'separation': 40})
-    d['placement'].pop('exclusions', None)
+    # tools/spacing.py ranks the monastery among the Overworld sets; only the Gehena exclusions it used to carry go
+    d['placement']['exclusions'] = [e for e in d['placement'].get('exclusions', []) if e['other_set'][len('noctis:'):] not in GEHENA_SETS]
     f.write_text(json.dumps(d, indent=2), encoding='utf-8')
 
 
-DRY = ['pack_camp', 'moon_shrine', 'wolf_den', 'moonhowl_circle', 'thornhide_grove', 'ashen_warren', 'ashen_warcamp', 'penitent_monastery',
-       'blood_ossuary', 'blood_font', 'vampire_graveyard']
-
-
-# The round pads of the wolf structures (tools/limiar_wolves.py: layer = G, radius = the mask of t.terrain). DryJigsaw shapes the ground round them.
-PADS = {'pack_camp': dict(layer=3, radius=13.6, top='noctis:gloam_loam', body='noctis:gloam_loam', deep='noctis:gloamstone'),
-        'moon_shrine': dict(layer=3, radius=12.4, top='noctis:silverwood_duff', body='noctis:gloam_loam', deep='noctis:gloamstone'),
-        'wolf_den': dict(layer=3, radius=13.0, top='noctis:silverwood_duff', body='noctis:gloam_loam', deep='noctis:gloamstone')}
-
-
-def dry():
-    """These structures never start over water or blood: type `noctis:dry_jigsaw` (DryJigsaw.java) is a jigsaw with a flooded-ground check."""
-    for n in DRY:
-        f = D / 'worldgen/structure' / (n + '.json')
-        d = read(f)
-        if d['type'] == 'minecraft:jigsaw':
-            d['type'] = 'noctis:dry_jigsaw'
-        if n in PADS:
-            d['pad'] = dict(margin=14, slope=0.8, max_drop=12, **PADS[n])
-            d['terrain_adaptation'] = 'none'   # the beard would hang slabs of terrain under the pad; DryJigsaw's PadPiece shapes the ground instead
-        f.write_text(json.dumps(d, indent=2), encoding='utf-8')
+# The flooded-ground check of these structures (`ground.dry`) is written by tools/grounding.py, which runs after this pass; the retired
+# `noctis:dry_jigsaw` type no longer exists.
 
 
 def ruins():
@@ -147,7 +130,6 @@ def main():
     forest_spawns()
     holds()
     ruins()
-    dry()
     print('realms pass done')
 
 

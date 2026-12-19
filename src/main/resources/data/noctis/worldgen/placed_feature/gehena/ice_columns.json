@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/wonder_ice_column",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 4
     },
