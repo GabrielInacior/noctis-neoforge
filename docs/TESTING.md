@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: leaves (19/12/2026, branch wt/textures)
+
+Implemented: ten leaves from `tools/tex_leaves.py`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-leaves*.png`. Not verified: a whole tree canopy at distance, fast graphics (opaque leaves), glasswillow animation, saplings.
+
 ## Texture round two: soils, sods, sands (19/12/2026, branch wt/textures)
 
 Implemented: 32 faces from `tools/tex_soil.py`. Measured with `tools/tex_cmp.py 75734eaf`. Observed: `-PnoctisShowcase=tex` (`top:` lines from above), `docs/gallery/tex2-soil-*.png`. Not verified: mipmaps, night glow, slopes, a real Gehena or Limiar landscape.

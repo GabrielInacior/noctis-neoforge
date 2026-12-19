@@ -32,7 +32,7 @@ final class TexShowcase {
         cmd(p, "fill " + x + " " + (Y - 1) + " " + z + " " + (x + 2) + " " + (Y - 1) + " " + (z + 2) + " " + b);
       } else {
         int y = Y + (1 - row) * 4;
-        cmd(p, "fill " + x + " " + y + " " + Z0 + " " + (x + 2) + " " + (y + 2) + " " + Z0 + " " + b);
+        cmd(p, "fill " + x + " " + y + " " + Z0 + " " + (x + 2) + " " + (y + 2) + " " + Z0 + " " + b + (b.endsWith("leaves") ? "[persistent=true]" : ""));
       }
     }
     p.setGameMode(GameType.SPECTATOR);

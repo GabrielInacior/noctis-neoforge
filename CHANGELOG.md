@@ -1,5 +1,10 @@
 # Changelog
 
+## Texture round two: leaves (19/12/2026)
+
+- **Implemented:** `tools/tex_leaves.py`: ten leaves (ghostwood, thornwood, mournwood, bonewood, dunecypress, frostpine, garnet, wine, pale, cinderwood) as clusters of leaf cells, each lit at its upper left, with a dark gap of which a share is open to the sky (connected 1 to 3 pixel holes, never lone pixels). A different cell shape per tree: round, diamond, tall strands, wide fans, scales, diagonal needles. Transparent share kept near the old one (13 to 42 percent; vanilla oak 33). Cinderwood's six emissive pixels keep their positions. Seeds in `tools/tex_leaves_seeds.json`. `TexShowcase` places leaves with `persistent=true`.
+- **Observed** in the game next to vanilla oak, spruce, azalea, cherry (`docs/gallery/tex2-leaves-ingame.png`, sheet `tex2-leaves.png`): clusters read as foliage, not speckle. **Not verified:** glasswillow leaves (16 x 48 animated, not redone), saplings, tint colours, fast graphics, a full canopy on a tree. **Weak:** cells are a little more rectilinear than vanilla's curved leaf shapes.
+
 ## Texture round two: soils, sods, sands (19/12/2026)
 
 - **Implemented:** `tools/tex_soil.py` (32 recipes, seeds in `tools/tex_soil_seeds.json`): loams and mud (weak coupling, wide tone spread like vanilla dirt, hand-placed pebbles and crumbs), sod tops per kind (blades, moss, crystal facets, ash, clots), sod sides (own tones down to a wandering fringe with longer drips, a darker step, the soil's own face below), sands (fine grain, ripples, drifts). Pale, cinder, glimmer, thorn, gravemoss, gore, dusk, twilight sods and gloam peat; pale, rose, grave, charnel, char, silver, gloam loam, blood mud; bone, dune, ash, blood, salt, mirror sand. Glow pixels of cinder sod, glimmer sod and char loam keep their old positions (read from the companion files).
