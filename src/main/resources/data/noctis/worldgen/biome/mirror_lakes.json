@@ -19,9 +19,15 @@
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.012
+      },
+      {
+        "particle": {
           "type": "minecraft:end_rod"
         },
-        "probability": 0.0015
+        "probability": 0.0008
       }
     ],
     "minecraft:visual/fog_color": "#7d5378",
@@ -54,7 +60,11 @@
     [
       "noctis:gehena/floating_isles",
       "noctis:gehena/crystal_spires",
-      "noctis:gehena/colossus_trees_rare"
+      "noctis:gehena/colossus_trees_rare",
+      "noctis:gehena/blood_veins",
+      "noctis:gehena/gothic_arches",
+      "noctis:gehena/gallows_rare",
+      "noctis:gehena/dead_trees"
     ],
     [],
     [
@@ -77,7 +87,9 @@
       "noctis:gehena/ghostroot_strands",
       "noctis:gehena/mirror_flora",
       "noctis:gehena/spirit_wisps",
-      "noctis:gehena/mirror_crystals"
+      "noctis:gehena/mirror_crystals",
+      "noctis:gehena/gore_litter",
+      "noctis:gehena/crimson_flora"
     ],
     []
   ],

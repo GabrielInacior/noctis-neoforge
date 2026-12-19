@@ -23,6 +23,12 @@
           "type": "minecraft:snowflake"
         },
         "probability": 0.03
+      },
+      {
+        "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.01
       }
     ],
     "minecraft:visual/fog_color": "#724969",
@@ -53,8 +59,12 @@
     [],
     [
       "noctis:gehena/crystal_spires",
-      "noctis:gehena/colossus_trees_rare",
-      "noctis:gehena/rime_spikes"
+      "noctis:gehena/rime_spikes",
+      "noctis:gehena/blood_veins",
+      "noctis:gehena/gothic_arches",
+      "noctis:gehena/gallows_rare",
+      "noctis:gehena/dead_trees",
+      "noctis:gehena/skull_heaps"
     ],
     [],
     [
@@ -74,17 +84,12 @@
       "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:gehena/frostpine_giants",
-      "noctis:gehena/frostpine_trees",
-      "noctis:gehena/glacier_flora",
-      "noctis:gehena/rime_blooms",
-      "noctis:gehena/frost_lamps",
       "noctis:gehena/glacier_crystals",
-      "noctis:gehena/bone_litter_rare"
+      "noctis:gehena/gore_litter",
+      "noctis:gehena/bone_litter",
+      "noctis:gehena/crimson_flora"
     ],
-    [
-      "noctis:gehena/rime_cover"
-    ]
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},

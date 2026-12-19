@@ -2,7 +2,8 @@
   "type": "neoforge:add_spawns",
   "biomes": [
     "noctis:gloam_marsh",
-    "noctis:gloam_caverns"
+    "noctis:gloam_caverns",
+    "noctis:mist_grove"
   ],
   "spawners": {
     "type": "noctis:mist_weaver",

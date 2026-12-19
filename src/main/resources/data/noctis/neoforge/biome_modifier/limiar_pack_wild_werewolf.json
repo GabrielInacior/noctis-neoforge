@@ -3,7 +3,10 @@
   "biomes": [
     "noctis:silverwood",
     "noctis:wraith_moors",
-    "noctis:glass_cliffs"
+    "noctis:glass_cliffs",
+    "noctis:moon_pinewood",
+    "noctis:fang_thicket",
+    "noctis:rootfall"
   ],
   "spawners": {
     "type": "noctis:wild_werewolf",

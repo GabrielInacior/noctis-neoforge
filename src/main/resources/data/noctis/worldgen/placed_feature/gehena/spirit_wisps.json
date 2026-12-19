@@ -48,10 +48,10 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "noctis:glimmer_sod",
-              "noctis:mirrorstone",
+              "noctis:crimson_moss",
+              "noctis:nightstone",
               "noctis:ivorite",
-              "noctis:pale_sod",
+              "noctis:stained_bone_sand",
               "noctis:bone_sand"
             ],
             "offset": [

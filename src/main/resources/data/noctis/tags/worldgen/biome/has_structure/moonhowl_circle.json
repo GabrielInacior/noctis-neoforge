@@ -7,6 +7,10 @@
     {
       "id": "noctis:shrine_downs",
       "required": false
+    },
+    {
+      "id": "noctis:moon_pinewood",
+      "required": false
     }
   ]
 }

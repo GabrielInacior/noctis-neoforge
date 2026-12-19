@@ -184,11 +184,11 @@ final class Fiends {
     new Kind("grave_champion", "Grave Champion", "fiend_grave_champion", 70, 10, .25, 1.0, false, 0x6a6a7a, Trick.CHARGE, "overworld:#minecraft:is_overworld"),
     new Kind("grave_herald", "Grave Herald", "fiend_grave_herald", 40, 5, .24, 1.0, false, 0x7a8ab0, Trick.WARD, "overworld:#minecraft:is_overworld"),
     // The Limiar's own ecology (docs/LIMIAR.md): spirits of the twilight borderland, no Gehena blood and no Overworld mobs.
-    new Kind("mirror_double", "Mirror Double", "fiend_mirror_double", 38, 6, .3, 1.0, false, 0xcfe0ff, Trick.MIRROR, "limiar:shrine_downs wraith_moors pale_heath"),
+    new Kind("mirror_double", "Mirror Double", "fiend_mirror_double", 38, 6, .3, 1.0, false, 0xcfe0ff, Trick.MIRROR, "limiar:shrine_downs wraith_moors pale_heath fang_thicket"),
     new Kind("ferryman", "Ferryman Wraith", "fiend_ferryman", 52, 7, .22, 1.0, false, 0x6a7ab0, Trick.FERRY, "limiar:mirror_shallows gloam_marsh spirit_fen"),
-    new Kind("mist_weaver", "Mist Weaver", "fiend_mist_weaver", 34, 5, .26, 1.0, false, 0xb8c4d8, Trick.WEAVE, "limiar:wraith_moors gloam_marsh"),
-    new Kind("lantern_moth", "Lantern Moth", "fiend_lantern_moth", 10, 3, .34, 1.0, true, 0xc8f4d8, Trick.SWARM, "limiar:silverwood spirit_fen"),
-    new Kind("silver_stag", "Silver Stag", "fiend_silver_stag", 30, 0, .38, 1.0, false, 0xdfe9ff, Trick.OMEN, "limiar:silverwood pale_heath shrine_downs")
+    new Kind("mist_weaver", "Mist Weaver", "fiend_mist_weaver", 34, 5, .26, 1.0, false, 0xb8c4d8, Trick.WEAVE, "limiar:wraith_moors gloam_marsh mist_grove"),
+    new Kind("lantern_moth", "Lantern Moth", "fiend_lantern_moth", 10, 3, .34, 1.0, true, 0xc8f4d8, Trick.SWARM, "limiar:silverwood spirit_fen mist_grove rootfall"),
+    new Kind("silver_stag", "Silver Stag", "fiend_silver_stag", 30, 0, .38, 1.0, false, 0xdfe9ff, Trick.OMEN, "limiar:silverwood pale_heath shrine_downs moon_pinewood mist_grove")
   };
 
   /** Fiends a quest may ask for in Gehena: the Limiar's spirits never cross the mirror. */

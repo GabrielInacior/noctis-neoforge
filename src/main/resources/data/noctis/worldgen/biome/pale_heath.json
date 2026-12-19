@@ -67,7 +67,9 @@
       "noctis:limiar/rune_stones",
       "noctis:limiar/kill_cairns",
       "noctis:limiar/bone_litter",
-      "noctis:limiar/wild_hearths"
+      "noctis:limiar/wild_hearths",
+      "noctis:limiar/tors_few",
+      "noctis:limiar/pack_trails"
     ],
     [],
     [
@@ -95,7 +97,11 @@
       "noctis:limiar/saplings",
       "noctis:limiar/moor_pines",
       "noctis:limiar/heath_flora",
-      "noctis:limiar/lantern_flowers"
+      "noctis:limiar/lantern_flowers",
+      "noctis:limiar/lone_elders",
+      "noctis:limiar/moonflower_fields",
+      "noctis:limiar/giants_few",
+      "noctis:limiar/pines_few"
     ],
     []
   ],

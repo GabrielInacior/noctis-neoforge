@@ -3,7 +3,9 @@
   "biomes": [
     "noctis:silverwood",
     "noctis:pale_heath",
-    "noctis:shrine_downs"
+    "noctis:shrine_downs",
+    "noctis:moon_pinewood",
+    "noctis:mist_grove"
   ],
   "spawners": {
     "type": "noctis:silver_stag",

@@ -4,7 +4,11 @@
     "noctis:pale_heath",
     "noctis:shrine_downs",
     "noctis:wraith_moors",
-    "noctis:silverwood"
+    "noctis:silverwood",
+    "noctis:moon_pinewood",
+    "noctis:fang_thicket",
+    "noctis:rootfall",
+    "noctis:mist_grove"
   ],
   "spawners": {
     "type": "noctis:young_werewolf",

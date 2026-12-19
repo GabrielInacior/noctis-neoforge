@@ -49,7 +49,7 @@ for idx,id in enumerate(gems+charms):
 recipe('pilgrim_key','minecraft:obsidian','minecraft:gold_ingot','minecraft:ender_pearl','minecraft:amethyst_shard')
 for i in range(3):recipe(charms[i],no(gems[i]),no('ichor'),'minecraft:gold_ingot')
 recipe('eternal_crown',*[no(x) for x in charms[3:6]],'minecraft:nether_star')
-sky=read(D/'dimension_type/evershade.json');sky['attributes'].update({'minecraft:visual/sun_angle':156,'minecraft:visual/moon_angle':180.0,'minecraft:visual/sky_color':'#520709','minecraft:visual/fog_color':'#6e1417','minecraft:visual/sky_light_color':'#ee9caa','minecraft:visual/sunrise_sunset_color':'#30701018','minecraft:visual/star_brightness':.8,'minecraft:visual/cloud_color':'#a0501416'})
+sky=read(D/'dimension_type/evershade.json');sky['attributes'].update({'minecraft:visual/sun_angle':156,'minecraft:visual/moon_angle':180.0,'minecraft:visual/sky_color':'#520709','minecraft:visual/fog_color':'#6e1417','minecraft:visual/sky_light_color':'#e8808e','minecraft:visual/ambient_light_color':'#401a22','minecraft:visual/sky_light_factor':.56,'minecraft:visual/sunrise_sunset_color':'#30701018','minecraft:visual/star_brightness':.8,'minecraft:visual/cloud_color':'#a0501416'})
 put(D/'dimension_type/gehena.json',sky)
 dim=read(D/'dimension/limiar.json');dim['type']=no('gehena');table=[]
 for i,(id,base,title,sky,fog,temperature,humidity,depth,gem) in enumerate([

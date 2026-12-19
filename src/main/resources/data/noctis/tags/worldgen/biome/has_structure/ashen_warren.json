@@ -7,6 +7,10 @@
     {
       "id": "noctis:glass_cliffs",
       "required": false
+    },
+    {
+      "id": "noctis:fang_thicket",
+      "required": false
     }
   ]
 }

@@ -1163,7 +1163,7 @@ final class Showcase {
     // NOCTIS_BIOMES=a,b limits the tour; every biome gets a long wait because Gehena's chunks are heavy to generate and mesh.
     String only = System.getenv("NOCTIS_BIOMES");
     boolean lim = "limiar".equals(System.getenv("NOCTIS_DIM"));
-    final String[] BIOMES = lim ? new String[] {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "gloam_caverns"} : Showcase.BIOMES;
+    final String[] BIOMES = lim ? new String[] {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "gloam_caverns", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove"} : Showcase.BIOMES;
     final java.util.Set<String> CAVES = lim ? java.util.Set.of("gloam_caverns") : Showcase.CAVES;
     java.util.List<Integer> tour = new java.util.ArrayList<>();
     for (int i = 0; i < BIOMES.length; i++) if (only == null || java.util.Arrays.asList(only.split(",")).contains(BIOMES[i])) tour.add(i);
@@ -1187,6 +1187,33 @@ final class Showcase {
           var at = found.getFirst();
           l.getChunk(at.getX() >> 4, at.getZ() >> 4);
           boolean cave = CAVES.contains(BIOMES[b]);
+          // the closest sample can be a lake or a river of this biome: take the nearest dry column of the biome instead
+          if (!cave && lim) {
+            // forests: the candidate with the most canopy over it (leaf height above the bare ground, nine samples); the others: the first dry column
+            boolean forestB = java.util.Set.of("silverwood", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove").contains(BIOMES[b]);
+            BlockPos dry = null;
+            int bestCover = -1;
+            for (int r = 0; r <= 192; r += 16)
+              for (int k = 0; k < (r == 0 ? 1 : 12); k++) {
+                int x = at.getX() + (int) Math.round(Math.cos(k * Math.PI / 6) * r), z = at.getZ() + (int) Math.round(Math.sin(k * Math.PI / 6) * r);
+                l.getChunk(x >> 4, z >> 4);
+                int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
+                if (h <= 66 || !l.getBiome(new BlockPos(x, h - 1, z)).unwrapKey().map(kk -> kk.identifier().getPath().equals(BIOMES[b])).orElse(false)) continue;
+                int cover = 0;
+                if (forestB)
+                  for (int dx = -16; dx <= 16; dx += 16)
+                    for (int dz = -16; dz <= 16; dz += 16) {
+                      l.getChunk((x + dx) >> 4, (z + dz) >> 4);
+                      if (l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz) - l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + dx, z + dz) >= 6) cover++;
+                    }
+                if (cover > bestCover) {
+                  bestCover = cover;
+                  dry = new BlockPos(x, h, z);
+                }
+                if (!forestB && dry != null) break;
+              }
+            if (dry != null) at = dry;
+          }
           int y = cave ? at.getY() : l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ());
           System.out.println("NOCTIS BIOME " + BIOMES[b] + " at " + at.getX() + " " + y + " " + at.getZ());
           // Cave biomes: stand in the open air of the cave, looking along it.
@@ -1223,18 +1250,27 @@ final class Showcase {
               }
             System.out.println("NOCTIS CLIFF TOP " + hx + " " + hy + " " + hz);
             p.teleportTo(l, hx + 28.5, hy + 16, hz + 28.5, java.util.Set.of(), 135, 22, true);
+          } else if (lim && java.util.Set.of("silverwood", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove").contains(BIOMES[b])) {
+            // the forests are shot from above the crowns (the giants stand a hundred blocks tall): the highest column round the sample plus eight
+            int top = y;
+            for (int dx = -24; dx <= 24; dx += 8)
+              for (int dz = -24; dz <= 24; dz += 8) {
+                l.getChunk((at.getX() + dx) >> 4, (at.getZ() + dz) >> 4);
+                top = Math.max(top, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at.getX() + dx, at.getZ() + dz));
+              }
+            p.teleportTo(l, at.getX() + .5, top + 22, at.getZ() + .5, java.util.Set.of(), 35, 52, true);
           } else p.teleportTo(l, at.getX() + .5, y + (lim ? (BIOMES[b].equals("mirror_shallows") ? 60 : 22) : 14), at.getZ() + .5, java.util.Set.of(), 35, lim ? (BIOMES[b].equals("mirror_shallows") ? 45 : 30) : 28, true);
         });
       if (time == start + WAIT) shot(mc, (lim ? "limiar_" : "gehena_") + BIOMES[b]);
-      // The Limiar tour also takes a walker's view: eye height on the ground ten blocks from the sample, looking back at it.
-      if (lim && !CAVES.contains(BIOMES[b])) {
+      // Both realm tours also take a walker's view: eye height on the ground ten blocks from the sample, looking back at it.
+      if (!CAVES.contains(BIOMES[b])) {
         if (time == start + WAIT + 2)
           run(mc, p -> {
             var l = p.level();
             String want = BIOMES[b];
             java.util.function.BiPredicate<Integer, Integer> inside = (x, z) -> {
               l.getChunk(x >> 4, z >> 4);
-              int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+              int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
               return h > 63 && l.getBiome(new BlockPos(x, h - 1, z)).unwrapKey().map(k -> k.identifier().getPath().equals(want)).orElse(false);
             };
             int cx = (int) p.getX(), cz = (int) p.getZ(), bestScore = -1, bx = cx, bz = cz;
@@ -1271,8 +1307,9 @@ final class Showcase {
                 int g2 = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 boolean open = true;
                 // the lens (eye 1.7 above the ground) must see ten blocks of clear air, a metre either side: no leaf, trunk or plant in the way
-                for (int st = 0; st <= 10 && open; st++)
-                  for (int lat = -1; lat <= 1 && open; lat++) {
+                boolean forest = lim && java.util.Set.of("silverwood", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove").contains(want);   // among the trunks: a short clear lane is enough
+                for (int st = 0; st <= (forest ? 4 : 10) && open; st++)
+                  for (int lat = forest ? 0 : -1; lat <= (forest ? 0 : 1) && open; lat++) {
                     var q = new BlockPos(x + (int) Math.round(-Math.sin(ry) * st + Math.cos(ry) * lat), g2 + 1, z + (int) Math.round(Math.cos(ry) * st + Math.sin(ry) * lat));
                     open = l.getBlockState(q.above()).isAir() && l.getBlockState(q.above(2)).isAir() && l.getBlockState(q.above(3)).isAir() && !l.getBlockState(q.above()).is(net.minecraft.tags.BlockTags.LEAVES);
                   }
@@ -1283,8 +1320,12 @@ final class Showcase {
             int gy = fgy != 0 ? fgy : l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
             System.out.println("NOCTIS GROUND " + want + " at " + bx + " " + gy + " " + bz + " score " + bestScore);
             p.teleportTo(l, bx + .5, gy + 1.7, bz + .5, java.util.Set.of(), (float) bestYaw, 5, true);
+            var feet = new BlockPos(bx, gy, bz);
+            StringBuilder sb = new StringBuilder();
+            for (int dx = -6; dx <= 6; dx += 3) for (int dz = -6; dz <= 6; dz += 3) sb.append(l.getBlockState(l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, feet.offset(dx, 0, dz)).below()).getBlock().getDescriptionId().replace("block.noctis.", "")).append(' ');
+            System.out.println("NOCTIS GROUND BLOCKS " + want + " biome " + l.getBiome(feet).unwrapKey().map(k -> k.identifier().getPath()).orElse("?") + " : " + sb);
           });
-        if (time == start + WAIT + 34) shot(mc, "limiar_" + BIOMES[b] + "_ground");
+        if (time == start + WAIT + 34) shot(mc, (lim ? "limiar_" : "gehena_") + BIOMES[b] + "_ground");
       }
     }
     if (time == 20 + tour.size() * (WAIT + 40) + 10) mc.stop();

@@ -13,7 +13,10 @@
         "noctis:ivorite",
         "noctis:bone_mass",
         "noctis:gore_sod",
-        "noctis:charnel_loam"
+        "noctis:charnel_loam",
+        "noctis:stained_bone_sand",
+        "noctis:blood_sand",
+        "noctis:stained_ivorite"
       ]
     },
     "state": {

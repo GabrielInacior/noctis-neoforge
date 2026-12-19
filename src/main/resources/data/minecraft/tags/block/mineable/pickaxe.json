@@ -524,6 +524,9 @@
     "noctis:mirror_silver_ore",
     "noctis:gloamstone_bricks_stairs",
     "noctis:gloamstone_bricks_slab",
-    "noctis:gloamstone_bricks_wall"
+    "noctis:gloamstone_bricks_wall",
+    "noctis:frozen_blood",
+    "noctis:rust_sandstone",
+    "noctis:stained_ivorite"
   ]
 }

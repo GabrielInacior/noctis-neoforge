@@ -11,6 +11,18 @@
     {
       "id": "noctis:glass_cliffs",
       "required": false
+    },
+    {
+      "id": "noctis:moon_pinewood",
+      "required": false
+    },
+    {
+      "id": "noctis:silverwood",
+      "required": false
+    },
+    {
+      "id": "noctis:mist_grove",
+      "required": false
     }
   ]
 }

@@ -3,6 +3,14 @@
     {
       "id": "noctis:silverwood",
       "required": false
+    },
+    {
+      "id": "noctis:rootfall",
+      "required": false
+    },
+    {
+      "id": "noctis:mist_grove",
+      "required": false
     }
   ]
 }

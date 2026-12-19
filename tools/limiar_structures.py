@@ -23,11 +23,11 @@ st, n = S.st, S.n
 
 # ---------------------------------------------------------------- biomes and sets
 BIOMES = {
-    'vigil_chapel': ['pale_heath', 'shrine_downs', 'silverwood'],
+    'vigil_chapel': ['pale_heath', 'shrine_downs', 'silverwood', 'moon_pinewood'],
     'moon_circle': ['shrine_downs', 'wraith_moors', 'pale_heath'],
     'ferry_landing': ['mirror_shallows', 'gloam_marsh', 'spirit_fen'],
-    'mirror_shrine': ['shrine_downs', 'pale_heath', 'silverwood', 'spirit_fen'],
-    'wraith_ruin': ['wraith_moors', 'glass_cliffs', 'pale_heath'],
+    'mirror_shrine': ['shrine_downs', 'pale_heath', 'silverwood', 'spirit_fen', 'mist_grove'],
+    'wraith_ruin': ['wraith_moors', 'glass_cliffs', 'pale_heath', 'fang_thicket'],
     'sovereign_dais': ['pale_heath', 'shrine_downs', 'wraith_moors'],
 }
 # set -> (members with weights, spacing, separation, salt). Spacing is in chunks; tools/spacing.py ranks the sets and adds the exclusions.

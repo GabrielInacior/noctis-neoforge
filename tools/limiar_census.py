@@ -31,7 +31,8 @@ import gehena_census as G  # noqa: E402
 import limiar_structs_census as S  # noqa: E402
 
 ROOT, RES, D, W = G.ROOT, G.RES, G.D, G.W
-SURFACE = ['pale_heath', 'shrine_downs', 'silverwood', 'gloam_marsh', 'wraith_moors', 'glass_cliffs', 'spirit_fen', 'mirror_shallows']
+SURFACE = ['pale_heath', 'shrine_downs', 'silverwood', 'gloam_marsh', 'wraith_moors', 'glass_cliffs', 'spirit_fen', 'mirror_shallows',
+           'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove']
 CAVES = ['gloam_caverns']
 LIMIAR = SURFACE + CAVES
 LIMIAR_IDS = {'noctis:' + b for b in LIMIAR}

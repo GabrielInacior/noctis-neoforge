@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:crimson_fern"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "noctis:bloodbell"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "noctis:clotbloom"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

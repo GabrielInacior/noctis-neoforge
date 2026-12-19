@@ -15,49 +15,73 @@
    "rows": [
     [
      "Moon Heath",
-     "=20%",
+     "=3%",
      "Open, rolling",
-     "Wolf totems, rune stones, standing stones, sparse pines"
+     "Wolf totems, rune stones, standing stones, a few pines"
     ],
     [
      "Standing Downs",
-     "=18%",
+     "=6%",
      "Rolling",
      "Moon triliths, wolf statues, polished plinths, monoliths"
     ],
     [
      "Elder Wood",
-     "=17%",
+     "=18%",
      "Rolling, forested",
-     "Giant ancient ghostwood trees, fallen elders, glow-cap rings"
+     "Giant elderwood trees of 56 to 103 blocks with buttress roots and hollow trunks, fallen giants, glow-cap rings"
+    ],
+    [
+     "Moonlit Pinewood",
+     "=21%",
+     "Cold slopes",
+     "Tall moon pines with bare trunks, a few giants, fallen trunks, fireflies"
+    ],
+    [
+     "Fang Thicket",
+     "=6%",
+     "Flat, dense",
+     "Crooked thorn trees with hanging vines on black peat, wisp reeds"
+    ],
+    [
+     "Rootfall Hollow",
+     "=7%",
+     "Rugged, wet",
+     "Trees that stand on arches of root you can walk under, glow caps"
+    ],
+    [
+     "Mist Grove",
+     "=6%",
+     "Flat, wet",
+     "Willows with curtains of leaves and vines, pools, fog from zero to fifty blocks"
     ],
     [
      "Gloam Marsh",
-     "=8%",
+     "=2%",
      "Flat, wet",
      "Willows, fallen logs, peat pools"
     ],
     [
      "Howling Moors",
-     "=9%",
+     "=4%",
      "Rugged",
      "Kill cairns, bone litter, cold hearths, dead snags"
     ],
     [
      "Fang Cliffs",
-     "=9%",
+     "=3%",
      "Ranges",
      "Veins of mirror glass in the cliff faces"
     ],
     [
      "Spirit Fen",
-     "=6%",
+     "=4%",
      "Flat with many pools",
      "Lanterns on fence stalks, wisp reeds"
     ],
     [
      "Mirror Shallows",
-     "=14%",
+     "=19%",
      "Lakes and sand islands",
      "Glass shards, silver-violet water"
     ],

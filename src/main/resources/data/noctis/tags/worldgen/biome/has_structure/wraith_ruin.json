@@ -11,6 +11,10 @@
     {
       "id": "noctis:pale_heath",
       "required": false
+    },
+    {
+      "id": "noctis:fang_thicket",
+      "required": false
     }
   ]
 }

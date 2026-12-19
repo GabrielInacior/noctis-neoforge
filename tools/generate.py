@@ -28,7 +28,7 @@ if args.recreate_models:scripts.append("tools/forge_art2.py")
 subprocess.run([sys.executable,"tools/density.py","--restore"],check=True)
 # gehena_palette.py runs last: it remaps the vanilla blocks left in the Gehena templates structures.py writes.
 # i18n.py merges the Java-derived text keys into en_us.json last, so no other lang writer can drop them.
-for script in scripts+["tools/masonry.py","tools/finish_blocks.py","tools/density.py","blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
+for script in scripts+["tools/masonry.py","tools/finish_blocks.py","tools/gehena_blood.py","tools/limiar_forest.py","tools/density.py","blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
  if Path(script).exists():subprocess.run([sys.executable,script],check=True)
 
 

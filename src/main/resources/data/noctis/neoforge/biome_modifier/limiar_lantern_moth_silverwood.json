@@ -1,7 +1,9 @@
 {
   "type": "neoforge:add_spawns",
   "biomes": [
-    "noctis:silverwood"
+    "noctis:silverwood",
+    "noctis:mist_grove",
+    "noctis:rootfall"
   ],
   "spawners": {
     "type": "noctis:lantern_moth",
