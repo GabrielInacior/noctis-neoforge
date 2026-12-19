@@ -24,6 +24,7 @@ item,art_scroll,weak,upright scroll with 170 px against vanilla paper's 100; a d
 item,art_scroll_hunter,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_vampire,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_wolf,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,ascendant_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
 item,blunderbuss,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
 item,codex_dawn,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
 item,codex_frost,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
@@ -32,16 +33,20 @@ item,double_barrel,OK,"reads as a gun now (barrel, lock, grip at a right angle, 
 item,dragonmouth,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
 item,eclipse_handcannon,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
 item,ember_pistol,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,eternal_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,exalted_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
 item,flintlock_pistol,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
 item,gehenite_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,grimorio,weak,lying-book composition and size are vanilla's but the cover emblem is lost at 1:1 and the old upright tome was richer,2026-12-19
 item,mirror_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moonsteel_nugget,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,pact_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
 item,pepperbox_revolver,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
 item,raw_gehenite,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,samum,OK,"smaller (77 px against 138), lit upper left, fuse and spark; the old one was a black ball",2026-12-19
 item,sigil_tome,weak,lying-book composition and size are vanilla's but the cover emblem is lost at 1:1 and the old upright tome was richer,2026-12-19
 item,silver_flintlock,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
 item,silver_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19

@@ -160,12 +160,22 @@ def handcannon():
         glow=[(12, 3, (214, 190, 255)), (13, 3, (150, 110, 230)), (12, 4, (150, 110, 230)), (13, 2, (214, 190, 255)), (8, 8, (170, 130, 240)), (9, 7, (214, 190, 255)), (5, 11, (214, 190, 255))])
 
 
+def samum():
+    """The samum bomb: it was a 138 pixel black ball, twice vanilla's bottle; now a 9 pixel round bomb with a lit upper left, a rope fuse and a spark."""
+    iron = D.ramp("#4a4650", 5, .4, 1.7)
+    return compose(disc(7.6, 9.2, 4.6, iron), cells([(11, 4), (11, 5), (12, 3), (12, 4)], WOOD[2]),
+                   bar((9, 5), (12, 3), 1.3, WOOD),
+                   glow=[(13, 2, (255, 214, 96)), (14, 1, (255, 150, 60)), (13, 1, (255, 236, 170)), (5, 7, (150, 146, 160)), (6, 6, (180, 176, 190)), (5, 8, (110, 106, 120))])
+
+
 GUNS = {"flintlock_pistol": flintlock, "silver_flintlock": silver_flintlock, "ember_pistol": ember_pistol, "pepperbox_revolver": pepperbox,
         "blunderbuss": blunderbuss, "double_barrel": double_barrel, "dragonmouth": dragonmouth, "eclipse_handcannon": handcannon}
 
 
 def build():
-    return {n: f() for n, f in GUNS.items()}
+    d = {n: f() for n, f in GUNS.items()}
+    d["samum"] = samum()
+    return d
 
 
 if __name__ == "__main__":
