@@ -244,10 +244,90 @@ def search(names=None, count=12):
     SEEDS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True))
 
 
-NAMES = [f"{f}_shingle{v}" for f in M for v in VAR]
+# ----------------------------------------------------------------------------------------------------------------- roof trims
+# Fringe length per column under the two boards (rows 13 to 15): every faction hangs something different from its eave.
+FRINGE = {
+    "dawn": [2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 2, 2, 0, 0, 0],            # gold dentils
+    "bjorn": [0, 1, 2, 3, 2, 1, 0, 0, 1, 2, 2, 1, 0, 1, 2, 1],           # carved teeth
+    "arcanum": [1, 2, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 2, 2, 1, 0],         # scallops
+    "bloodmaw": [0, 0, 3, 0, 0, 1, 0, 0, 0, 3, 0, 0, 2, 0, 0, 1],        # blood drips
+    "frost": [0, 2, 3, 1, 0, 0, 1, 3, 3, 1, 0, 2, 0, 0, 3, 1],           # icicles
+    "gunwarden": [1] * 16,                                              # a flat riveted lip
+    "lilin": [1, 2, 1, 0, 1, 2, 2, 1, 0, 0, 1, 2, 1, 0, 1, 1],           # petals
+    "moonhowl": [0, 1, 2, 2, 1, 0, 0, 1, 2, 3, 2, 1, 0, 0, 1, 1],        # crescents
+    "nightblade": [0, 3, 0, 0, 2, 0, 0, 3, 0, 0, 0, 2, 0, 0, 3, 0],      # spikes
+    "strigoi": [1, 0, 2, 1, 0, 0, 3, 1, 0, 2, 0, 1, 1, 0, 2, 0],         # moss
+    "thornhide": [1, 2, 3, 2, 1, 3, 2, 0, 2, 3, 1, 2, 3, 2, 1, 2],       # thatch tassels
+    "vesper": [0, 1, 2, 1, 0, 2, 1, 0, 0, 1, 2, 1, 0, 2, 1, 0],          # bat wings
+    "draugr": [2, 2, 0, 2, 2, 0, 0, 3, 3, 0, 2, 0, 3, 3, 0, 0],          # bone teeth
+}
+FRINGE_COL = {"bloodmaw": 4, "strigoi": 4, "frost": 5}  # fringe drawn in a lighter tone (icicles, moss, blood)
+
+
+def trim_levels(f, lay, sd):
+    rng = np.random.default_rng(lay)
+    n = 6
+    tgt = np.zeros((16, 16))
+    fx = {}
+    ja, jb = int(rng.integers(3, 12)), int(rng.integers(3, 12))
+    while abs(ja - jb) < 4:
+        jb = int(rng.integers(3, 12))
+    for y in range(16):
+        for x in range(16):
+            if y < 4:
+                tgt[y, x] = 3.3 + (.9 if y == 0 else 0) - (.7 if y == 3 else 0)
+            elif y == 4 or y == 10:
+                fx[(x, y)] = 0 if (x + y) % 3 else 1
+            elif y < 10:
+                tgt[y, x] = 3.0 + (.9 if y == 5 else 0) - (.7 if y == 9 else 0)
+            elif y < 12:
+                tgt[y, x] = 2.4 + .6
+    for y in range(0, 4):
+        fx[(ja, y)] = 1
+    for y in range(5, 10):
+        fx[(jb, y)] = 1
+    for (x, y) in ((ja - 3, 2), (ja + 3, 2), (jb - 3, 7), (jb + 3, 7), (2, 11), (9, 11)):
+        fx[(x % 16, y)] = 5
+    L = FRINGE[f]
+    for x in range(16):
+        for j in range(4):
+            y = 12 + j
+            ln = L[x] + (1 if L[x] else 0)
+            if j < ln:
+                fx[(x, y)] = FRINGE_COL.get(f, 4) if j < ln - 1 else 2
+            else:
+                fx[(x, y)] = 0 if j == ln else 1
+    return P.paint_fast(n, 1.7, .4, sd, temp=1.0, bias=P.target_bias(tgt, 2.0, n), fixed=fx)
+
+
+def make_trim(f):
+    key = f"{f}_roof_trim"
+    ls = SEEDS.get(key, [1, 1])
+    sp = M[f]
+    pl = S.pal(lums(int(sp["body"] * .95)), *sp["keys"], sat=1.2)
+    return P.colour(trim_levels(f, ls[0], ls[1]), pl)
+
+
+NAMES = [f"{f}_shingle{v}" for f in M for v in VAR] + [f"{f}_roof_trim" for f in M]
 SPECS = {f"{f}_shingle{v}": (lambda f=f, v=v: make(f, v)) for f in M for v in VAR}
+SPECS.update({f"{f}_roof_trim": (lambda f=f: make_trim(f)) for f in M})
+
+def search_trims(count=14):
+    out = dict(SEEDS)
+    for f in M:
+        key = f"{f}_roof_trim"
+        b0 = zlib.crc32(key.encode()) % 900
+        lay = b0 % 97 + 1
+        pl = S.pal(lums(int(M[f]["body"] * .95)), *M[f]["keys"], sat=1.2)
+        sc, sd, _ = S.best_seed(lambda sd, f=f, lay=lay: trim_levels(f, lay, sd), range(b0, b0 + count), pl)
+        out[key] = [lay, sd]
+        print(f"{key:26s} layout {lay} seed {sd} score {sc:.2f}")
+    SEEDS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True))
+
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "--search":
         search(set(a[1:]) or None)
+    elif a and a[0] == "--search-trims":
+        search_trims()
