@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: ground covers (19/12/2026, branch wt/textures)
+
+Implemented: 4 faces (`tex_organic.py`). Observed: `docs/gallery/tex2-covers*.png`. Not verified: placement of the patches on a real surface, tint under the Gehena light.
+
 ## Texture round two: faction masonry and roofs (19/12/2026, branch wt/textures)
 
 Implemented: 84 faces enriched by `tools/tex_enrich.py` (idempotent, bases in `tools/enrich_base/`). Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-masonry-roofs*.png`. Not verified: whole roofs on a building (stairs and slabs), far mipmaps, the Gehena red light.

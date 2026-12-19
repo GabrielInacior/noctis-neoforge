@@ -1,5 +1,11 @@
 # Changelog
 
+## Texture round two: four ground covers (19/12/2026)
+
+- **Implemented:** `mist_moss`, `grave_moss`, `mourning_grass`, `frost_lichen` redrawn in `tools/tex_organic.py` with the soil sampler kinds moss, blades and crystal (they were speckled dots on a flat field).
+- **Measured** (medians vs moss block, crimson and warped nylium, grass top): cluster size 4.8 to 2.6 (1.4), soft steps 0.23 to 0.41 (0.32), contrast 10.1 to 8.3 (17.2, still quieter than vanilla), span 40 to 28 (49).
+- **Observed** in the game (`docs/gallery/tex2-covers-ingame.png`, sheet `tex2-covers.png`): these ids render as thin models (patches, hanging curtains), not full cubes, so they were checked as models; they read as moss, hanging strands and lichen. **Weak:** low contrast; the flowers, ferns, mushrooms and vines (about 25 plant sprites) were inspected next to vanilla and not redrawn, their silhouettes are already readable.
+
 ## Texture round two: body variation for faction masonry and roofs (19/12/2026)
 
 - **Implemented:** `tools/tex_enrich.py`: 84 faction faces (13 factions x shingle, shingle top, shingle butt, roof trim, bricks, court ashlar, plus gloom, gravemire, ivorite, veinrock and bloodcoral bricks and amber masonry) keep their structure, accents and mortar and gain vanilla's quiet body variation: pixels inside flat runs (three or more like neighbours) move one step (6 percent, a touch warmer when lighter) in clumps from `paint_fast`, fields with lone pixels are rejected. Untouched art is kept in `tools/enrich_base/` so the pass is idempotent (delete a file there to take a new base after regenerating a face). Faces with a glow overlay are skipped.

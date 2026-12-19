@@ -41,6 +41,11 @@ add("veinrock", "#58222a", (-22, -13, -5, 4, 14, 26), lambda sd: S.solid(6, sd, 
     fixed=merge(put(trace(11, 10, "rdrd"), 0), put(trace(2, 2, "ddrdd"), 0), put(trace(8, 13, "Rr"), 0))))
 EMIT["veinrock"] = [(13, 13, (199, 39, 59), 254)]
 add("gravemire", "#455548", SO.SOD_OFFS, lambda sd: SO.sod_levels(sd, "moss"))
+# ground covers (full-tile, opaque): moss kind has vanilla moss_block's soft lumps and small clumps
+add("mist_moss", "#5d8e8d", SO.SOD_OFFS, lambda sd: SO.sod_levels(sd, "moss"))
+add("grave_moss", "#4e624c", SO.SOD_OFFS, lambda sd: SO.sod_levels(sd, "moss"))
+add("mourning_grass", "#662149", SO.SOD_OFFS, lambda sd: SO.sod_levels(sd, "blades"))
+add("frost_lichen", "#608bac", SO.SOD_OFFS, lambda sd: SO.sod_levels(sd, "crystal"))
 
 
 def _ice(seed, amp=1.2, w=1.0, streaks=(), cracks=()):
