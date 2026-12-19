@@ -915,25 +915,22 @@
 0.0
 ],
 "block/bone_mass": [
-"FAIL",
+"PASS",
 [
-"tones-",
 "span-",
 "contr-",
 "cl+",
 "hue-"
 ],
-1.07
+0.37
 ],
 "block/bone_mass_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"cl+",
-"hue-"
+"tones+",
+"ramp+"
 ],
-1.23
+1.0
 ],
 "block/bone_reed": [
 "PASS",
@@ -1173,14 +1170,11 @@
 0.66
 ],
 "block/cinderwood_log_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"contr-",
-"step+"
+"cl-"
 ],
-1.95
+0.38
 ],
 "block/cinderwood_planks": [
 "PASS",
@@ -2607,12 +2601,13 @@
 0.54
 ],
 "block/dunecypress_log_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"cl+"
+"contr+",
+"step-",
+"cl-"
 ],
-2.18
+1.34
 ],
 "block/dunecypress_planks": [
 "PASS",
@@ -3506,35 +3501,29 @@
 "block/gore_bone": [
 "FAIL",
 [
-"tones+",
-"ramp+",
-"span+",
+"step-",
 "cl+",
 "hue-"
 ],
-3.75
+3.82
 ],
 "block/gore_bone_charred": [
 "FAIL",
 [
-"tones+",
-"ramp+",
 "span+",
 "contr+",
 "step-",
 "cl+"
 ],
-7.73
+4.75
 ],
 "block/gore_flesh": [
 "FAIL",
 [
-"tones+",
-"ramp+",
 "span+",
-"contr+"
+"cl+"
 ],
-5.03
+1.97
 ],
 "block/gore_hunter_coals": [
 "FAIL",
@@ -4645,13 +4634,12 @@
 0.95
 ],
 "block/mournwood_log_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"cl+",
+"cl-",
 "hue-"
 ],
-2.42
+0.44
 ],
 "block/mournwood_planks": [
 "PASS",
@@ -5144,16 +5132,12 @@
 0.85
 ],
 "block/rimewood_log_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"contr-",
-"step+",
-"cl+",
+"cl-",
 "hue-"
 ],
-6.02
+0.63
 ],
 "block/rimewood_planks": [
 "PASS",
@@ -5220,16 +5204,13 @@
 1.19
 ],
 "block/sable_log_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"contr-",
 "step+",
-"cl+",
+"cl-",
 "hue-"
 ],
-6.1
+0.79
 ],
 "block/salon_ashen_awning": [
 "FAIL",
@@ -6510,14 +6491,12 @@
 0.0
 ],
 "block/sinew_block_top": [
-"FAIL",
+"PASS",
 [
-"tones-",
 "contr-",
-"cl+",
-"hue-"
+"cl+"
 ],
-3.05
+0.92
 ],
 "block/sinew_vine": [
 "FAIL",
@@ -8317,13 +8296,13 @@
 "FAIL",
 [
 "area-",
-"coh+",
+"iso+",
 "contr+",
 "step-",
-"hue+",
-"light-"
+"light-",
+"rim-"
 ],
-8.68
+3.79
 ],
 "item/ascendant_vesper_blade": [
 "FAIL",
@@ -8663,14 +8642,13 @@
 0.21
 ],
 "item/bloodstone": [
-"FAIL",
+"PASS",
 [
 "iso-",
 "coh+",
-"light+",
-"rim+"
+"light+"
 ],
-2.14
+1.08
 ],
 "item/blunderbuss": [
 "FAIL",
@@ -9808,14 +9786,12 @@
 "FAIL",
 [
 "area-",
-"iso-",
 "coh+",
 "contr+",
-"hue+",
 "light-",
-"rim+"
+"rim-"
 ],
-6.86
+2.88
 ],
 "item/eternal_vesper_blade": [
 "PASS",
@@ -10321,13 +10297,12 @@
 "FAIL",
 [
 "area-",
-"iso+",
-"coh-",
+"coh+",
 "contr+",
 "hue-",
 "light-"
 ],
-10.09
+2.54
 ],
 "item/exalted_vesper_blade": [
 "PASS",
@@ -12274,17 +12249,13 @@
 1.27
 ],
 "item/pact_upgrade_template": [
-"FAIL",
+"PASS",
 [
 "tones-",
 "area-",
-"iso-",
-"coh+",
-"contr+",
-"step-",
-"light-"
+"contr+"
 ],
-8.28
+2.04
 ],
 "item/pale_folk_spawn_egg": [
 "PASS",
