@@ -89,6 +89,8 @@ Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` sect
 
 Family 1 (weak list and same-mask audit): implemented in `tools/blades.py`, `tools/tex9_polearms.py`, `tools/tex9_inlays.py`, `tools/mask_audit.py`. Observed on 5x and 10x sheets next to vanilla swords, hoe, axe and terracotta (`docs/gallery/tex10-blades.png`, `tex10-polearms.png`). Not yet verified in the real client: the new blades and scythes in hand (the held models in `tools/held.py` were built for the old silhouettes, see family 3), the strigoi inlay in a court.
 
+Measured after round ten (ledger weak entries included): blocks 505 of 892 PASS, items 443 of 828 (the fall from about 495 is the 101 armour and blade icons now marked weak by eye, not a regression of the art).
+
 Armour (leggings, boots, helmets, chestplate hems) and blade edges: implemented as above; observed on `docs/gallery/tex10-armour.png` and the mask sheets only. NOT verified: the worn armour layer in third person (icon and worn texture were not compared), the held blades in `tools/held.py`, left hand.
 
 Crossbows, oaths, tomes and six trinkets (owner's believability complaint): implemented in `tools/tex10_crossbows.py`, `tex10_oaths.py`, `tex10_books.py`, `tex10_trinkets.py`. Observed on 10x and 12x sheets beside vanilla (`docs/gallery/tex10-crossbows.png`). To verify in the client: the three crossbows in hand and in the hotbar through standby, three pulls and loaded (the held 3D models come from `tools/held.py` and were not changed), the nine oaths in the inventory, the five tomes in the Guide and the hotbar.
