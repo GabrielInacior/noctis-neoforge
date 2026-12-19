@@ -1,0 +1,146 @@
+{
+ "abyssal_coal_ore": [
+  "#0e0c12",
+  "#a29cb4",
+  "#625d74",
+  "#2e2b3a"
+ ],
+ "abyssal_diamond_ore": [
+  "#0e0c12",
+  "#d0fff8",
+  "#54e4dc",
+  "#16a4a8"
+ ],
+ "abyssal_gold_ore": [
+  "#201e27",
+  "#fff2a0",
+  "#f4cc34",
+  "#8a5a10"
+ ],
+ "abyssal_iron_ore": [
+  "#0e0c12",
+  "#f0cdb0",
+  "#d0a084",
+  "#9a6a50"
+ ],
+ "blackstone_cinnabar_ore": [
+  "#271f1c",
+  "#ffd2a8",
+  "#e2401c",
+  "#a01a0e"
+ ],
+ "bloodstone_ore": [
+  "#7f7f7f",
+  "#ffc0b0",
+  "#c82c44",
+  "#4a0c1c"
+ ],
+ "cinder_opal_ore": [
+  "#0e0c12",
+  "#fffac0",
+  "#f47a1c",
+  "#7a240a"
+ ],
+ "cinnabar_ore": [
+  "#502121",
+  "#ffd2a8",
+  "#e2401c",
+  "#a01a0e"
+ ],
+ "deepslate_bloodstone_ore": [
+  "#3d3d43",
+  "#ffc0b0",
+  "#c82c44",
+  "#4a0c1c"
+ ],
+ "deepslate_moonsteel_ore": [
+  "#3d3d46",
+  "#eafcff",
+  "#58a2d6",
+  "#2f629c"
+ ],
+ "deepslate_silver_ore": [
+  "#3d3d43",
+  "#ffffff",
+  "#b4c0da",
+  "#2c3450"
+ ],
+ "deepslate_sunstone_ore": [
+  "#3d3d43",
+  "#fff4a8",
+  "#f0a020",
+  "#7a3a0c"
+ ],
+ "gehenite_ore": [
+  "#160e1b",
+  "#f0e4ff",
+  "#8a68b0",
+  "#5a3a78"
+ ],
+ "hemolite_ore": [
+  "#2e1c25",
+  "#ec6a66",
+  "#bc2a36",
+  "#8c1424"
+ ],
+ "iolite_ore": [
+  "#47617c",
+  "#c0a0ff",
+  "#7450e0",
+  "#1a1040"
+ ],
+ "moonsteel_ore": [
+  "#747474",
+  "#eafcff",
+  "#74ccff",
+  "#1a3462"
+ ],
+ "royal_garnet_ore": [
+  "#0e0c12",
+  "#ffc4cf",
+  "#dc2c74",
+  "#641040"
+ ],
+ "saltpetre_ore": [
+  "#c4c0ba",
+  "#fffbe8",
+  "#d2b06a",
+  "#3e2a12"
+ ],
+ "silver_ore": [
+  "#7f7f7f",
+  "#ffffff",
+  "#b4c0da",
+  "#2c3450"
+ ],
+ "sunstone_ore": [
+  "#7f7f7f",
+  "#fff4a8",
+  "#f0a020",
+  "#7a3a0c"
+ ],
+ "umbral_quartz_ore": [
+  "#231c25",
+  "#7345a5",
+  "#7043a2",
+  "#442566"
+ ],
+ "veil_silver_ore": [
+  "#0e0c12",
+  "#f0fbff",
+  "#7c9ee2",
+  "#2e3a74"
+ ],
+ "mirror_silver_ore": [
+  "#616886",
+  "#f5f7fb",
+  "#b6bfd0",
+  "#b6bfd0"
+ ],
+ "spirit_quartz_ore": [
+  "#616886",
+  "#f1e8ff",
+  "#b9a3ee",
+  "#b9a3ee"
+ ]
+}

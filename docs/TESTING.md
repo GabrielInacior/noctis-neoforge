@@ -40,6 +40,58 @@ Nothing was built or run. The items below were **inferred from the code**; each 
 - [ ] `aldric_audience`, `*_pre`, `*_post` and the Limiar place scenes cannot be opened in game (104 of 332 scripts, see the plan).
 
 Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` section 3.
+## Texture round three: crystal and metal blocks, roof trims, sapling, scythes (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_crystal.py` (8 faces, 15 companion files), roof trims in `tools/tex_roof.py` (13), `tools/tex_sapling.py`, three scythe icons in `tools/icon_art3.py`. Measured with `tools/tex_cmp.py HEAD ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-crystals-metals-ingame.png`, `tex3-roofs-eaves-ingame.png`), sheets `tex3-crystals-metals.png`, `tex3-roof-trims.png`, `tex3-sapling.png`, `tex3-icons-scythes.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: the crystal glow overlays and glossy map in darkness and with a shader, roof trims on a real eave, the scythe icons in the hand and the inventory.
+
+## Texture round three: ores, four stones, organic faces, six icons (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_ore.py` (24 ores), `tools/tex_stone3.py` (4), `tex_organic.py` (veined flesh, marrow block, profane obsidian), `tools/icon_art3.py` (grimorio, medalha, presa, bloodstone, sunstone, eclipse shard). Measured with `tools/tex_cmp.py HEAD "_ore$" ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-ores-stones-ingame.png`), sheets `tex3-*.png`. `python tools/check.py` clean. Not verified: the icons in an inventory slot and in the hand (judged on the sheet at 1x and 8x), glow overlay of veined flesh and profane obsidian in darkness, the ores inside generated veins, mipmapped distance.
+
+## Texture round three: masonry, roofs, stone bricks, trapdoors, dark sods (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_masonry.py` (26 faces), `tools/tex_roof.py` (39), `tex_stone_set.py` (10 bricks plus hollowstone, rimeslate, spirestone), `tools/tex_trapdoor.py` (8), `tex_soil.side_of` (5 dark sod sides). Measured with `tools/tex_cmp.py HEAD "<regex>" "<vanilla regex>"` (numbers in CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-*-ingame.png`), sheets `docs/gallery/tex3-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: whole roofs on a building (stairs, slabs, the eave models use `shingle_top` and `shingle_butt`), the court ashlar on the braziers and pinnacles in a structure, far mipmaps, the Gehena red light, trapdoors open and in a doorway, the cinderslate ember pixels in darkness.
+
+## Texture round two: ground covers (19/12/2026, branch wt/textures)
+
+Implemented: 4 faces (`tex_organic.py`). Observed: `docs/gallery/tex2-covers*.png`. Not verified: placement of the patches on a real surface, tint under the Gehena light.
+
+## Texture round two: faction masonry and roofs (19/12/2026, branch wt/textures)
+
+Implemented: 84 faces enriched by `tools/tex_enrich.py` (idempotent, bases in `tools/enrich_base/`). Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-masonry-roofs*.png`. Not verified: whole roofs on a building (stairs and slabs), far mipmaps, the Gehena red light.
+
+## Texture round two: bricks and organic materials (19/12/2026, branch wt/textures)
+
+Implemented: 10 stone bricks (`tex_stone_set.py`), 11 flesh, bone, ice faces (`tex_organic.py`). Measured with `tools/tex_cmp.py 99e6dded`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-bricks*.png`, `tex2-organic.png`. Not verified: stairs, slabs and walls of these bricks in a structure, the veinrock and cinderslate glow in darkness, ice transparency behaviour.
+
+## Texture round two: leaves (19/12/2026, branch wt/textures)
+
+Implemented: ten leaves from `tools/tex_leaves.py`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-leaves*.png`. Not verified: a whole tree canopy at distance, fast graphics (opaque leaves), glasswillow animation, saplings.
+
+## Texture round two: soils, sods, sands (19/12/2026, branch wt/textures)
+
+Implemented: 32 faces from `tools/tex_soil.py`. Measured with `tools/tex_cmp.py 75734eaf`. Observed: `-PnoctisShowcase=tex` (`top:` lines from above), `docs/gallery/tex2-soil-*.png`. Not verified: mipmaps, night glow, slopes, a real Gehena or Limiar landscape.
+
+## Texture round two: stone (19/12/2026, branch wt/textures)
+
+Implemented: 24 stone, slate, basalt and gravel faces from `tools/tex_stone_set.py`. Measured: `python tools/tex_cmp.py 4977598c "<regex>" "<vanilla regex>"` (cluster 4.6 to 3.6, vanilla 2.1). Observed: `-PnoctisShowcase=tex` with `run/tex_blocks.txt`, `docs/gallery/tex2-stone-*.png`. Not verified: far mipmaps, night, the glow overlays of cinderslate, hollowstone and ember gravel in darkness, stairs, slabs and walls made of these stones, structures that use them.
+
+## Texture round two: woods (19/12/2026, branch wt/textures)
+
+Implemented: planks, logs and stripped logs of eight woods painted by `tools/tex_paint.py` and `tools/wood_src_r2.py`, rimewood and sable, eight door icons. Measured: `python tools/tex_metric.py --compare c4de2fd5 --only "(ghostwood|thornwood|...)"` (cluster size 2.9, contrast 9.2, span 41 against vanilla 2.5, 13.6, 54). Observed: `-PnoctisShowcase=woods` (`docs/gallery/tex2-woods-ingame.png`) and `docs/gallery/tex2-wood-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean.
+Not verified: far mipmaps, night, Gehena red light, door item icons in an inventory (only in the sheet), rimewood and sable in a structure.
+
+## Hand-drawn woods (19/12/2026, branch wt/textures)
+
+Implemented: 64 wood faces and 8 door icons from `tools/wood_src_*.py` (see CHANGELOG). Measured: `python tools/tex_metric.py --compare <rev> --only "(ghostwood|mournwood|...)"` (cluster size 4.2 to 2.4 against vanilla 2.2). Observed: scene `-PnoctisShowcase=woods` and the sheets `docs/gallery/tex-wood-*.png`.
+
+To check in game:
+- [ ] A wall of each wood at 5, 15 and 40 blocks (mipmaps), in sun, at night and in the Limiar and Gehena light.
+- [ ] Doors open and closed, trapdoors open and closed, fence gates, buttons, plates, stairs and slabs of every wood (only the booth scene was photographed).
+- [ ] Cinderwood log and top glow (two and four pixels); stripped variants of every log.
+- [ ] Door item icons in the inventory next to a vanilla door; they are still the 2:1 squeeze of the new door.
+- [ ] `python tools/finish_blocks.py` then `git status` shows no change in the 64 faces (deterministic), `generate.py` order unchanged.
+- [ ] Judge against the owner's bar: does it still read smoother than vanilla anywhere?
 
 ## Nemesis bodies, Clans screen and choices (17/12/2026)
 

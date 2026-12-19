@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCK = ROOT / "src/main/resources/assets/noctis/textures/block"
 
 SPECS = {}
-for _m in ("finish_terrain", "finish_wood", "finish_stone", "finish_roof", "finish_cloth", "finish_crypt", "finish_lamps", "finish_glass", "finish_p5", "finish_p5b", "finish_p5c", "finish_p5d", "finish_limiar", "finish_p6", "finish_p6b", "finish_p6c", "finish_p7"):
+for _m in ("finish_terrain", "finish_wood", "finish_stone", "finish_roof", "finish_cloth", "finish_crypt", "finish_lamps", "finish_glass", "finish_p5", "finish_p5b", "finish_p5c", "finish_p5d", "finish_limiar", "finish_p6", "finish_p6b", "finish_p6c", "finish_p7", "wood_art", "tex_stone_set", "tex_soil", "tex_leaves", "tex_organic", "tex_masonry", "tex_roof", "tex_trapdoor", "tex_ore", "tex_stone3", "tex_sapling", "tex_crystal", "tex_enrich"):
     try:
         _mod = __import__(_m)
     except ModuleNotFoundError as e:  # a family that is not written yet
@@ -58,11 +58,13 @@ def write(out=None, names=None):
             continue
         res = fn()
         rgb, emit = res if isinstance(res, tuple) else (res, [])
+        arr = np.asarray(rgb, np.uint8)
+        mode = "RGBA" if arr.ndim == 3 and arr.shape[2] == 4 else "RGB"  # wood_art doors and trapdoors keep their holes
         if emit is None:  # the builder leaves the old emission companions alone
-            Image.fromarray(np.asarray(rgb, np.uint8)).convert("RGB").save(out / f"{name}.png")
+            Image.fromarray(arr).convert(mode).save(out / f"{name}.png")
             n += 1
             continue
-        Image.fromarray(np.asarray(rgb, np.uint8)).convert("RGB").save(out / f"{name}.png")
+        Image.fromarray(arr).convert(mode).save(out / f"{name}.png")
         if emit:
             companions(out, name, emit)
         else:
@@ -85,3 +87,6 @@ if __name__ == "__main__":
         out = args[args.index("--out") + 1]
     names = {a for a in args if not a.startswith("--") and a != out}
     print(f"finish_blocks: {write(out, names or None)} faces written")
+    if out is None and not names:
+        import wood_art  # noqa: PLC0415  door item icons come from the same grids as the door faces
+        print(f"finish_blocks: {wood_art.write_items()} door icons written")

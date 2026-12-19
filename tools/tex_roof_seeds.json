@@ -1,0 +1,210 @@
+{
+ "arcanum_roof_trim": [
+  17,
+  411
+ ],
+ "arcanum_shingle": [
+  9,
+  17
+ ],
+ "arcanum_shingle_butt": [
+  23,
+  798
+ ],
+ "arcanum_shingle_top": [
+  84,
+  568
+ ],
+ "bjorn_roof_trim": [
+  68,
+  853
+ ],
+ "bjorn_shingle": [
+  6,
+  781
+ ],
+ "bjorn_shingle_butt": [
+  59,
+  738
+ ],
+ "bjorn_shingle_top": [
+  1,
+  490
+ ],
+ "bloodmaw_roof_trim": [
+  38,
+  48
+ ],
+ "bloodmaw_shingle": [
+  76,
+  757
+ ],
+ "bloodmaw_shingle_butt": [
+  10,
+  595
+ ],
+ "bloodmaw_shingle_top": [
+  92,
+  778
+ ],
+ "dawn_roof_trim": [
+  53,
+  547
+ ],
+ "dawn_shingle": [
+  50,
+  446
+ ],
+ "dawn_shingle_butt": [
+  52,
+  148
+ ],
+ "dawn_shingle_top": [
+  63,
+  170
+ ],
+ "draugr_roof_trim": [
+  65,
+  367
+ ],
+ "draugr_shingle": [
+  46,
+  726
+ ],
+ "draugr_shingle_butt": [
+  93,
+  103
+ ],
+ "draugr_shingle_top": [
+  47,
+  437
+ ],
+ "frost_roof_trim": [
+  21,
+  604
+ ],
+ "frost_shingle": [
+  33,
+  809
+ ],
+ "frost_shingle_butt": [
+  38,
+  231
+ ],
+ "frost_shingle_top": [
+  21,
+  125
+ ],
+ "gunwarden_roof_trim": [
+  65,
+  76
+ ],
+ "gunwarden_shingle": [
+  63,
+  848
+ ],
+ "gunwarden_shingle_butt": [
+  59,
+  59
+ ],
+ "gunwarden_shingle_top": [
+  86,
+  766
+ ],
+ "lilin_roof_trim": [
+  80,
+  278
+ ],
+ "lilin_shingle": [
+  29,
+  710
+ ],
+ "lilin_shingle_butt": [
+  26,
+  219
+ ],
+ "lilin_shingle_top": [
+  63,
+  741
+ ],
+ "moonhowl_roof_trim": [
+  3,
+  597
+ ],
+ "moonhowl_shingle": [
+  92,
+  93
+ ],
+ "moonhowl_shingle_butt": [
+  17,
+  17
+ ],
+ "moonhowl_shingle_top": [
+  53,
+  351
+ ],
+ "nightblade_roof_trim": [
+  19,
+  25
+ ],
+ "nightblade_shingle": [
+  86,
+  378
+ ],
+ "nightblade_shingle_butt": [
+  62,
+  63
+ ],
+ "nightblade_shingle_top": [
+  60,
+  157
+ ],
+ "strigoi_roof_trim": [
+  16,
+  895
+ ],
+ "strigoi_shingle": [
+  89,
+  579
+ ],
+ "strigoi_shingle_butt": [
+  48,
+  830
+ ],
+ "strigoi_shingle_top": [
+  39,
+  719
+ ],
+ "thornhide_roof_trim": [
+  60,
+  354
+ ],
+ "thornhide_shingle": [
+  90,
+  477
+ ],
+ "thornhide_shingle_butt": [
+  77,
+  464
+ ],
+ "thornhide_shingle_top": [
+  90,
+  579
+ ],
+ "vesper_roof_trim": [
+  48,
+  738
+ ],
+ "vesper_shingle": [
+  13,
+  692
+ ],
+ "vesper_shingle_butt": [
+  2,
+  486
+ ],
+ "vesper_shingle_top": [
+  12,
+  884
+ ]
+}
