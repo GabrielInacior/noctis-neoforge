@@ -1055,15 +1055,14 @@
 2.71
 ],
 "block/bonewood_trapdoor": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"ramp-",
+"tones+",
+"span+",
 "step-",
-"cl+",
 "hue-"
 ],
-5.58
+0.88
 ],
 "block/bounty_board": [
 "FAIL",
@@ -1237,15 +1236,14 @@
 "block/cinderwood_trapdoor": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp-",
 "span-",
 "contr-",
 "step+",
-"cl+",
 "hue-"
 ],
-7.64
+4.96
 ],
 "block/cinnabar_ore": [
 "PASS",
@@ -1326,21 +1324,16 @@
 1.45
 ],
 "block/coffin_draugr_lining": [
-"FAIL",
-[
-"step-",
-"cl+"
-],
-5.02
+"PASS",
+[],
+0.0
 ],
 "block/coffin_draugr_pillow": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"cl+"
+"contr-"
 ],
-5.45
+0.11
 ],
 "block/coffin_draugr_plank": [
 "FAIL",
@@ -1412,22 +1405,19 @@
 1.59
 ],
 "block/coffin_lilin_lining": [
-"FAIL",
+"PASS",
 [
-"step-",
-"cl+"
+"ramp+"
 ],
-5.03
+0.67
 ],
 "block/coffin_lilin_pillow": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"step-",
+"ramp+",
 "cl+"
 ],
-5.36
+0.76
 ],
 "block/coffin_lilin_plank": [
 "FAIL",
@@ -1488,24 +1478,18 @@
 0.48
 ],
 "block/coffin_pine_lining": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"cl+",
-"hue-"
+"ramp+"
 ],
-5.13
+0.33
 ],
 "block/coffin_pine_pillow": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"step-",
-"cl+"
+"ramp+"
 ],
-5.22
+1.0
 ],
 "block/coffin_pine_plank": [
 "PASS",
@@ -1564,21 +1548,17 @@
 0.43
 ],
 "block/coffin_strigoi_lining": [
-"FAIL",
-[
-"cl+"
-],
-5.0
+"PASS",
+[],
+0.0
 ],
 "block/coffin_strigoi_pillow": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"step-",
+"ramp+",
 "cl+"
 ],
-5.49
+0.92
 ],
 "block/coffin_strigoi_plank": [
 "FAIL",
@@ -1647,21 +1627,19 @@
 1.08
 ],
 "block/coffin_vesper_lining": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"cl+"
+"ramp+"
 ],
-5.07
+0.33
 ],
 "block/coffin_vesper_pillow": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"cl+"
+"ramp+",
+"contr-"
 ],
-5.44
+0.43
 ],
 "block/coffin_vesper_plank": [
 "FAIL",
@@ -2302,11 +2280,10 @@
 "block/decor_hide": [
 "FAIL",
 [
-"tones-",
-"step-",
-"cl+"
+"ramp+",
+"span+"
 ],
-5.25
+1.35
 ],
 "block/decor_iron": [
 "PASS",
@@ -2388,13 +2365,11 @@
 0.33
 ],
 "block/decor_teal": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"cl+"
+"ramp+"
 ],
-5.12
+1.0
 ],
 "block/decor_velvet": [
 "PASS",
@@ -2405,12 +2380,11 @@
 0.42
 ],
 "block/decor_violet": [
-"FAIL",
+"PASS",
 [
-"contr-",
-"cl+"
+"ramp+"
 ],
-5.17
+1.0
 ],
 "block/decor_water": [
 "PASS",
@@ -2420,10 +2394,11 @@
 "block/decor_wax": [
 "FAIL",
 [
-"step-",
-"cl+"
+"ramp+",
+"span+",
+"contr+"
 ],
-5.02
+1.49
 ],
 "block/deepslate_bloodstone_ore": [
 "PASS",
@@ -2716,14 +2691,10 @@
 "block/dunecypress_trapdoor": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"contr-",
-"step-",
-"cl+",
-"hue-"
+"tones+",
+"step-"
 ],
-6.66
+1.1
 ],
 "block/dunesandstone": [
 "FAIL",
@@ -3148,14 +3119,10 @@
 "block/frostpine_trapdoor": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"span-",
-"contr-",
-"cl+",
-"hue-"
+"tones+",
+"ramp-"
 ],
-4.64
+1.05
 ],
 "block/fur_block": [
 "FAIL",
@@ -3331,14 +3298,10 @@
 "block/ghostwood_trapdoor": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"span-",
-"contr-",
-"cl+",
+"tones+",
 "hue-"
 ],
-6.24
+1.33
 ],
 "block/gilded_nightstone": [
 "FAIL",
@@ -3410,14 +3373,12 @@
 "block/glasswillow_trapdoor": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"contr-",
+"tones+",
+"span+",
 "step-",
-"cl+",
 "hue-"
 ],
-6.12
+1.36
 ],
 "block/glimmer_sod": [
 "PASS",
@@ -4182,11 +4143,10 @@
 [
 "ramp+",
 "span+",
-"step-",
-"cl+",
+"contr+",
 "hue+"
 ],
-6.82
+4.39
 ],
 "block/hunting_spoils_spear": [
 "FAIL",
@@ -4811,14 +4771,14 @@
 "block/mournwood_trapdoor": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp-",
 "span-",
 "contr-",
-"cl+",
+"step+",
 "hue-"
 ],
-7.29
+2.49
 ],
 "block/night_road": [
 "PASS",
@@ -7340,13 +7300,12 @@
 "block/thornwood_trapdoor": [
 "FAIL",
 [
-"tones-",
+"tones+",
 "ramp-",
 "span-",
-"contr-",
-"cl+"
+"step+"
 ],
-4.31
+1.43
 ],
 "block/twilight_sod_side": [
 "PASS",

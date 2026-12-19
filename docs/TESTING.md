@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round four: comparative, cloth, glass, ores, icons (19/12/2026, branch wt/textures)
+
+Implemented: `tools/compare.py` with `tools/compare_roles.py`, `tex_misc.py`, `tex_glass.py`, `tex_cloth.py`, `icon_lib.py`, `icon_art4.py`, `icon_quant.py`, ore changes in `tex_ore.py`. Measured: blocks 458 of 892 PASS (strict 73), icons 527 of 817 (strict 80), per family in `docs/COMPARE_REPORT.md`. Observed on sheets: `docs/gallery/tex4-*.png` and `docs/gallery/compare/`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: everything in a running client (the showcase hung once), glass transparency and emblems on a real window, lamp glow in darkness, cloth on real rugs, the new icons in the inventory and in the hand, the armour icons on the inventory armour slots.
+
 ## Texture round three: crystal and metal blocks, roof trims, sapling, scythes (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex_crystal.py` (8 faces, 15 companion files), roof trims in `tools/tex_roof.py` (13), `tools/tex_sapling.py`, three scythe icons in `tools/icon_art3.py`. Measured with `tools/tex_cmp.py HEAD ...` (CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-crystals-metals-ingame.png`, `tex3-roofs-eaves-ingame.png`), sheets `tex3-crystals-metals.png`, `tex3-roof-trims.png`, `tex3-sapling.png`, `tex3-icons-scythes.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: the crystal glow overlays and glossy map in darkness and with a shader, roof trims on a real eave, the scythe icons in the hand and the inventory.

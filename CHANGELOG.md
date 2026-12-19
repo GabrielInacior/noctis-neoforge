@@ -1,5 +1,11 @@
 # Changelog
 
+## Texture round four: soft decor and trapdoors (19/12/2026)
+
+- **Implemented:** `tools/tex_cloth.py` also grains the coffin pillows and linings, decor hide, violet, teal and wax and the hunting spoils hide (15 faces), and the 8 trapdoors (a three-level vertical wood grain over the old frame, holes kept).
+- **Measured:** soft decor 0 to 12 of 20 PASS, trapdoors 0 to 1 of 8 (five more within 0.3 of the threshold, all `tones+`), blocks 445 to 458 of 892.
+- **Weak:** the trapdoors still lack vanilla's dark frame outline and lit inner edge. Not verified in the game.
+
 ## Texture round four: 78 cloth faces with a woven grain (19/12/2026)
 
 - **Found by the comparative:** cloth and rugs passed 5 of 115. The plain faction cloths were 3 to 6 colours in flat stripes (vanilla wool: 9 colours, 2 pixel clusters).
