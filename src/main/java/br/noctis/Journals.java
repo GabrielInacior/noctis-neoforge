@@ -123,7 +123,7 @@ final class Journals {
     var made = new ArrayList<Made>();
     for (var d : b.decisions) made.add(new Made(d.time / Quest.DAY + 1, d.weight.ordinal(), Component.translatable(d.option), outcome(b, d)));
     java.util.Collections.reverse(made);
-    return new Journal(open, b.pinned, b.conscience, Quests.conscienceName(b.conscience), entries, made);
+    return new Journal(open, b.pinned, b.conscience, Quests.conscienceName(b.conscience), entries, made, Compact.chapters(p));
   }
 
   private static Entry entry(ServerPlayer p, Quest q, long now) {

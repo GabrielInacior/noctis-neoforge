@@ -22,7 +22,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  */
 final class JournalScreen extends Screen {
   private static final int TEXT = 0xffe8dccf, MUTED = 0xffac91a2, GOLD = 0xffe3ad66, GREEN = 0xff9cdeb2, RED = 0xffff8d8d;
-  private static final String[] TABS = {T.n("Active"), T.n("Ready"), T.n("Finished"), T.n("Choices")};
+  private static final String[] TABS = {T.n("Active"), T.n("Ready"), T.n("Finished"), T.n("Choices"), T.n("Compact")};
 
   private record Para(FormattedCharSequence text, int color, int indent, int gap, int bar, int of) {}
 
@@ -64,8 +64,18 @@ final class JournalScreen extends Screen {
     return s == State.READY ? 1 : s.finished() ? 2 : 0;
   }
 
+  /** The tabs that are one column of text and not a list of quests. */
+  private boolean text() {
+    return tab >= 3;
+  }
+
   private int count(int t) {
     if (t == 3) return data.made().size();
+    if (t == 4) {
+      int won = 0;
+      for (var c : data.compact()) if (c.how() != 0) won++;
+      return won;
+    }
     int n = 0;
     for (var e : data.entries()) if (tabOf(e) == t) n++;
     return n;
@@ -100,7 +110,7 @@ final class JournalScreen extends Screen {
     y0 = (height - h) / 2;
     bodyY = y0 + 48;
     bodyH = h - 48 - 12;
-    listW = tab == 3 ? 0 : Math.clamp(w * 35 / 100, 104, 160);
+    listW = text() ? 0 : Math.clamp(w * 35 / 100, 104, 160);
     rx = x0 + 12 + (listW > 0 ? listW + 10 : 0);
     rw = x0 + w - 14 - rx;
     var list = shown();
@@ -108,6 +118,7 @@ final class JournalScreen extends Screen {
     listScroll = Math.min(listScroll, listMax);
     detail.clear();
     if (tab == 3) choices();
+    else if (tab == 4) compact();
     else {
       var e = current();
       if (e != null) {
@@ -122,7 +133,7 @@ final class JournalScreen extends Screen {
   }
 
   private int viewH() {
-    var e = tab == 3 ? null : current();
+    var e = text() ? null : current();
     return bodyH - (e != null && live(e) ? 26 : 0);
   }
 
@@ -178,13 +189,29 @@ final class JournalScreen extends Screen {
     }
   }
 
+  /** The Compact: one chapter for each Elder of the player's pact, and what is known of the road to each Tessera. */
+  private void compact() {
+    if (data.compact().isEmpty()) add(TC.s("Bind a pact, and the Hall will tell you whose heir you are."), MUTED, 0, 0);
+    for (var c : data.compact()) {
+      String how = switch (c.how()) {
+        case 1 -> TC.s("Tessera: Slain");
+        case 2 -> TC.s("Tessera: Stolen");
+        case 3 -> TC.s("Tessera: Given");
+        default -> TC.s("No Tessera");
+      };
+      add(TextFill.fill(c.name(), java.util.Map.of()) + "  ·  " + how, c.how() == 0 ? GOLD : c.how() == 1 ? RED : c.how() == 2 ? MUTED : GREEN, 0, 10);
+      add(TextFill.fill(c.state(), java.util.Map.of()), MUTED, 6, 1);
+      for (var l : c.lines()) add("• " + TextFill.fill(l, java.util.Map.of()), TEXT, 6, 2);
+    }
+  }
+
   @Override
   public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
     g.fill(0, 0, width, height, 0x90080510);
   }
 
   private int tabW() {
-    return (w - 24 - 9) / 4;
+    return (w - 24 - 3 * (TABS.length - 1)) / TABS.length;
   }
 
   @Override
@@ -192,7 +219,7 @@ final class JournalScreen extends Screen {
     UiKit.panel(g, pact, 0, x0, y0, w, h);
     g.centeredText(font, Component.literal(TC.s("Journal")), x0 + w / 2, y0 + 10, GOLD);
     int tw = tabW();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < TABS.length; i++) {
       int tx = x0 + 12 + i * (tw + 3);
       boolean over = !asking && over(mx, my, tx, y0 + 24, tw, 18);
       UiKit.panel(g, pact, i == tab ? 1 : over ? 0 : 2, tx, y0 + 24, tw, 18);
@@ -201,9 +228,9 @@ final class JournalScreen extends Screen {
       if (n > 0 && font.width(label + " " + n) <= tw - 8) label += " " + n;
       g.centeredText(font, Component.literal(UiKit.fit(font, label, tw - 8)), tx + tw / 2, y0 + 29, i == tab || over ? 0xffffe5b4 : MUTED);
     }
-    if (tab != 3) list(g, mx, my);
-    var e = tab == 3 ? null : current();
-    if (tab != 3 && e == null) {
+    if (!text()) list(g, mx, my);
+    var e = text() ? null : current();
+    if (!text() && e == null) {
       String empty = tab == 0 ? TC.s("No quests yet. Speak to the people of a faction and ask them for work.") : tab == 1 ? TC.s("Nothing is waiting to be turned in.") : TC.s("Nothing finished yet.");
       int y = bodyY + 20;
       for (var line : font.split(Component.literal(empty), rw - 8)) {
@@ -314,7 +341,7 @@ final class JournalScreen extends Screen {
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     if (event.button() != 0) return true;
     double mx = event.x(), my = event.y();
-    var e = tab == 3 ? null : current();
+    var e = text() ? null : current();
     if (asking && e != null) {
       var b = askButtons(e);
       if (over(mx, my, b[0] + 12, b[1], b[2], 20)) asking = false;
@@ -325,12 +352,12 @@ final class JournalScreen extends Screen {
       return true;
     }
     int tw = tabW();
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < TABS.length; i++)
       if (over(mx, my, x0 + 12 + i * (tw + 3), y0 + 24, tw, 18)) {
         select(i);
         return true;
       }
-    if (tab != 3 && over(mx, my, x0 + 12, bodyY, listW, bodyH)) {
+    if (!text() && over(mx, my, x0 + 12, bodyY, listW, bodyH)) {
       int i = (int) ((my - bodyY + listScroll) / 26);
       var list = shown();
       if (i >= 0 && i < list.size() && !list.get(i).id().equals(selected)) {
@@ -352,7 +379,7 @@ final class JournalScreen extends Screen {
   @Override
   public boolean mouseScrolled(double mx, double my, double sx, double sy) {
     int by = (int) Math.round(-sy * 12);
-    if (tab != 3 && mx < rx - 4) listScroll = Math.clamp(listScroll + by, 0, listMax);
+    if (!text() && mx < rx - 4) listScroll = Math.clamp(listScroll + by, 0, listMax);
     else textScroll = Math.clamp(textScroll + by, 0, textMax);
     return true;
   }
@@ -369,10 +396,10 @@ final class JournalScreen extends Screen {
       return true;
     }
     if (k == 263 || k == 262) {
-      select(Math.floorMod(tab + (k == 262 ? 1 : -1), 4));
+      select(Math.floorMod(tab + (k == 262 ? 1 : -1), TABS.length));
       return true;
     }
-    if ((k == 264 || k == 265) && tab != 3) {
+    if ((k == 264 || k == 265) && !text()) {
       var list = shown();
       if (!list.isEmpty()) {
         int i = Math.max(0, list.indexOf(current()));

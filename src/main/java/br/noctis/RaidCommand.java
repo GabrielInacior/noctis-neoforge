@@ -112,6 +112,7 @@ final class RaidCommand {
       case COOLDOWN -> T.tr("the cooldown has not run out");
       case BUSY -> T.tr("the faction is busy with a bigger war");
       case NO_ORIGIN -> T.tr("the faction has no settlement in range");
+      case PUPPET -> T.tr("its Prince is the player's Mole and has stood the clan down");
       default -> T.tr("ready");
     };
   }

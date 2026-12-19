@@ -1,5 +1,13 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 2: o Infiltrado (Mole)
+
+- **O que**: `Mole` (lealdade, suspeita, patrocínio de +40, abastecer, incriminar, Ordens, descoberta, consequências do roubo), em `Seat` o sono, o alarme de 90 s, `heist`, `hunted` e `hunt` (sete noites), `Raids.Gate.PUPPET`, painel do Infiltrado e linha do Ancião na tela de Clãs, aba Compact no Diário, cena `maren_heist`, comando `/noctis nemesis turn`.
+- **Contrato de rede**: registrador 8 para 9. `NemesisNet.Card` ganhou `MoleFile`, `Pages` ganhou `elder`, `Ask` ganhou as ações 4 a 7, `DialogueNet.Journal` ganhou `compact` (lista de `Chapter`). Produtores e consumidores atualizados juntos.
+- **Reproduzir**: `python tools/dialogue_build.py`, `python tools/i18n.py`, `python tools/i18n_check.py`, `./gradlew.bat runGameTestServer`; capturas com `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=mole`.
+- **Fronteiras**: arquivos compartilhados tocados com poucas linhas: `Nemesis` (`claim`, `exile`, `playerWon`), `NemesisVerbs` (`resolve`, `daily`), `Raids` (um portão), `Dread` (`mobInteract`, `hunt`), `Ledger` (registrador), `RaidTest` (a tabela tem 14 portões).
+- **Pendências**: ver `docs/PLAN_NEMESIS_CORE.md` (seção da Fase 2: o que ficou de fora e o que é fraco). `docs/TESTING.md` diz o que foi visto no cliente.
+
 ## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 1: a Tessera de Vesper de ponta a ponta
 
 - **O que**: `Compact` (registro por jogador: como cada Tessera foi ganha e os laços, em `noctis.tess` e `noctis.bonds`), `Seat` (Maren como Assento: recebe ou cerca; a Corte de até três Nemeses da cadeia de Vesper; escudo de 0,5 enquanto a Corte vive; consequências na cadeia: `NemesisData.elder`, crônica, bounty do Príncipe, memórias, estima), o item Tessera de Vesper, o salão mostrando o encaixe em partículas (sem payload novo: o registrar continua 8), `/noctis compact` e `/noctis seat summon`, os scripts `maren_audience` e `maren_pre` agora alcançáveis (efeitos novos `bond:`, `tessera:`, `fight`), tradução nos oito idiomas, `SeatTest`.

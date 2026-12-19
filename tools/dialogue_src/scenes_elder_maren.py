@@ -179,3 +179,18 @@ SCENES.append(S('maren_post', 'maren', {
         O(t("I am going to burn every one of them.", "Vou queimar todos eles."), 'end', do=['flag:maren_face_broken', 'conscience:+2', 'esteem:vesper:-20', 'give:noctis:bloodstone*8']),
     ]),
 }, tags=['faction:vesper', 'boss:maren', 'phase:post', 'kind:boss', 'needs:flag:boss_maren_slain', 'trigger:boss_post']))
+
+# The heist (docs/PLAN_NEMESIS_CORE.md, Phase 2): the Seat opened by the player's own Mole. She sleeps; the Tessera is in her hand.
+SCENES.append(S('maren_heist', 'maren', {
+    'start': N(t("She sleeps upright, as the old do, one hand open on the arm of the chair. In the palm lies a tile of dull red glass, and her lips are moving. \"Describe me,\" she says, to nobody. \"Describe me, and be kind about it.\" The chairs of her Court are empty, and your Prince's lamp is burning on the stair.",
+                 "Ela dorme sentada, como os velhos, com uma das mãos aberta no braço da cadeira. Na palma jaz uma pedra de vidro vermelho fosco, e os lábios dela se mexem. \"Descreva-me\", diz, para ninguém. \"Descreva-me, e com bondade.\" As cadeiras da Corte estão vazias, e o lampião do seu Príncipe arde na escada."), [
+        O(t("[Lift the Tessera from her hand.]", "[Tirar a Tessera da mão dela.]"), 'lifted', do=['heist'], weight='defining',
+          confirm=t("She will wake in ninety seconds and hunt you for seven nights. Your Prince's Order is spent. This cannot be undone.",
+                    "Ela acordará em noventa segundos e vai caçá-lo por sete noites. A Ordem do seu Príncipe se gasta. Isso não pode ser desfeito.")),
+        O(t("[Draw the shawl over her knees, and go.]", "[Cobrir os joelhos dela com o xale, e ir embora.]"), 'tucked', do=['esteem:vesper:+2', 'conscience:+1']),
+    ]),
+    'lifted': N(t("The glass is warm, and lighter than glass should be. Somewhere under the floor a bell begins, very slowly, as if it had been waiting years to be rung. In her sleep the Countess closes her hand on nothing and says, quite clearly, \"There you are.\"",
+                  "O vidro está morno, e mais leve do que vidro deveria ser. Em algum lugar sob o chão um sino começa, muito devagar, como se esperasse anos para ser tocado. Dormindo, a Condessa fecha a mão sobre o nada e diz, com toda a clareza: \"Aí está você.\""), end=True),
+    'tucked': N(t("She smiles in her sleep, which the plaster faces on the wall behind her never do. Your Prince will say nothing of this. You will not be so lucky the next time the door stands open.",
+                  "Ela sorri dormindo, coisa que os rostos de gesso na parede atrás dela nunca fazem. O seu Príncipe não dirá nada. Você não terá a mesma sorte na próxima vez que a porta estiver aberta."), end=True),
+}, tags=['char:maren', 'faction:vesper', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))

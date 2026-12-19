@@ -64,7 +64,8 @@ final class NemesisNet {
    * {@code here} says that place is in the player's dimension, so it can be tracked.
    */
   record Card(String id, int rank, int state, int knowledge, Component name, Component rankName, Component epithet, List<Known> traits, int hidden, List<Component> memories,
-      int kills, int scars, int seed, int mask, String rival, Component where, boolean here, int x, int z, boolean captive, boolean mine, boolean ready) {
+      int kills, int scars, int seed, int mask, String rival, Component where, boolean here, int x, int z, boolean captive, boolean mine, boolean ready,
+      MoleFile mole) {
     void write(RegistryFriendlyByteBuf b) {
       b.writeUtf(id);
       b.writeVarInt(rank);
@@ -94,6 +95,7 @@ final class NemesisNet {
       b.writeBoolean(captive);
       b.writeBoolean(mine);
       b.writeBoolean(ready);
+      mole.write(b);
     }
 
     static Card read(RegistryFriendlyByteBuf b) {
@@ -104,7 +106,35 @@ final class NemesisNet {
       var traits = new ArrayList<Known>();
       for (int i = 0; i < tn; i++) traits.add(new Known(text(b), text(b), text(b), text(b)));
       return new Card(id, rank, state, knowledge, name, rankName, epithet, traits, b.readVarInt(), texts(b),
-          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean());
+          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), MoleFile.read(b));
+    }
+  }
+
+  /**
+   * What the player may read and do about a Nemesis that is their Mole (docs/PLAN_NEMESIS_CORE.md, Phase 2). {@code loyalty} is -1 for
+   * everyone else. {@code frame} names the one a forged proof would drive out and is empty when none can be; {@code orders} is the
+   * Orders in force (bit 0 stand down, bit 1 open the Seat) and {@code orderable} says the Mole may be given Orders at all.
+   */
+  record MoleFile(int loyalty, int suspicion, Component watched, Component climb, Component frame, boolean supply, boolean orderable, int orders, boolean seat) {
+    static final MoleFile NONE = new MoleFile(-1, 0, Component.empty(), Component.empty(), Component.empty(), false, false, 0, false);
+
+    void write(RegistryFriendlyByteBuf b) {
+      b.writeVarInt(loyalty + 1);
+      if (loyalty < 0) return;
+      b.writeVarInt(suspicion);
+      text(b, watched);
+      text(b, climb);
+      text(b, frame);
+      b.writeBoolean(supply);
+      b.writeBoolean(orderable);
+      b.writeVarInt(orders);
+      b.writeBoolean(seat);
+    }
+
+    static MoleFile read(RegistryFriendlyByteBuf b) {
+      int loyalty = b.readVarInt() - 1;
+      if (loyalty < 0) return NONE;
+      return new MoleFile(loyalty, b.readVarInt(), text(b), text(b), text(b), b.readBoolean(), b.readBoolean(), b.readVarInt(), b.readBoolean());
     }
   }
 
@@ -115,7 +145,7 @@ final class NemesisNet {
   record Tie(int faction, int value, Component state) {}
 
   /** One page of the Clans screen: everything about one faction, for one player. */
-  record Pages(boolean open, int faction, int pact, int esteem, int grudge, int rung, List<Card> cards, List<Component> chronicle, List<Place> places, List<Tie> ties) implements CustomPacketPayload {
+  record Pages(boolean open, int faction, int pact, int esteem, int grudge, int rung, Component elder, List<Card> cards, List<Component> chronicle, List<Place> places, List<Tie> ties) implements CustomPacketPayload {
     static final Type<Pages> TYPE = id("nemesis_pages");
     static final StreamCodec<RegistryFriendlyByteBuf, Pages> CODEC = StreamCodec.of(Pages::write, Pages::read);
 
@@ -126,6 +156,7 @@ final class NemesisNet {
       b.writeInt(p.esteem);
       b.writeVarInt(p.grudge);
       b.writeVarInt(p.rung);
+      text(b, p.elder);
       b.writeVarInt(p.cards.size());
       for (var c : p.cards) c.write(b);
       texts(b, p.chronicle);
@@ -148,6 +179,7 @@ final class NemesisNet {
     private static Pages read(RegistryFriendlyByteBuf b) {
       boolean open = b.readBoolean();
       int faction = b.readVarInt(), pact = b.readVarInt(), esteem = b.readInt(), grudge = b.readVarInt(), rung = b.readVarInt();
+      var elder = text(b);
       int n = Math.min(64, b.readVarInt());
       var cards = new ArrayList<Card>();
       for (int i = 0; i < n; i++) cards.add(Card.read(b));
@@ -158,7 +190,7 @@ final class NemesisNet {
       int tn = Math.min(32, b.readVarInt());
       var ties = new ArrayList<Tie>();
       for (int i = 0; i < tn; i++) ties.add(new Tie(b.readVarInt(), b.readInt(), text(b)));
-      return new Pages(open, faction, pact, esteem, grudge, rung, cards, chronicle, places, ties);
+      return new Pages(open, faction, pact, esteem, grudge, rung, elder, cards, chronicle, places, ties);
     }
 
     public Type<Pages> type() {
@@ -168,7 +200,7 @@ final class NemesisNet {
 
   /** What the player asks: a faction's page, a visit to a prisoner, or a turned Nemesis at their side. */
   record Ask(int action, int faction, String id) implements CustomPacketPayload {
-    static final int OPEN = 0, REFRESH = 1, VISIT = 2, SUMMON = 3;
+    static final int OPEN = 0, REFRESH = 1, VISIT = 2, SUMMON = 3, SUPPLY = 4, FRAME = 5, STAND_DOWN = 6, OPEN_SEAT = 7;
     static final Type<Ask> TYPE = NemesisNet.id("nemesis_ask");
     static final StreamCodec<ByteBuf, Ask> CODEC =
         StreamCodec.composite(ByteBufCodecs.VAR_INT, Ask::action, ByteBufCodecs.VAR_INT, Ask::faction, ByteBufCodecs.stringUtf8(48), Ask::id, Ask::new);
@@ -238,6 +270,13 @@ final class NemesisNet {
         if (NemesisVerbs.summon(p, n) == null) p.sendOverlayMessage(T.tr("They cannot come to you now."));
         send(p, pages(p, n.faction, false));
       }
+      case Ask.SUPPLY, Ask.FRAME, Ask.STAND_DOWN, Ask.OPEN_SEAT -> {
+        var n = Nemesis.data(s).get(NemesisData.uuid(msg.id));
+        if (n == null || !p.getUUID().equals(n.turned)) return;
+        var why = Mole.deed(p, n, msg.action);
+        if (why != null) p.sendOverlayMessage(why);
+        send(p, pages(p, n.faction, false));
+      }
       default -> {}
     }
   }
@@ -286,7 +325,7 @@ final class NemesisNet {
     }
     var ties = new ArrayList<Tie>();
     for (int o = 0; o < NemesisData.F; o++) if (o != f) ties.add(new Tie(o, brain.relation(f, o), T.tr(brain.stateOf(f, o).label)));
-    return new Pages(open, f, Noctis.get(p, "path"), brain.esteem(p.getUUID(), f), brain.grudge(p.getUUID(), f), brain.rung(p.getUUID(), f), cards, chronicle, places, ties);
+    return new Pages(open, f, Noctis.get(p, "path"), brain.esteem(p.getUUID(), f), brain.grudge(p.getUUID(), f), brain.rung(p.getUUID(), f), Compact.elderLine(d, f), cards, chronicle, places, ties);
   }
 
   /** One Nemesis as one player knows it. The head of a clan is no secret. */
@@ -323,7 +362,17 @@ final class NemesisNet {
     if (k >= 2 && n.rival != null && d.get(n.rival) != null) rival = n.rival.toString();
     boolean shown = k >= 1;
     return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
-        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now));
+        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now),
+        mine ? mole(d, n, player, now) : MoleFile.NONE);
+  }
+
+  /** The Mole's file for its player: the numbers, the climb, what can be done today. */
+  static MoleFile mole(NemesisData d, Rec n, UUID player, long now) {
+    var framed = Mole.cannotFrame(d, n, player) == null ? Mole.above(d, n) : null;
+    boolean orderable = n.rank == Nemesis.MAX_RANK && n.loyalty >= Mole.STRONG;
+    boolean supply = n.gifted == 0 || now - n.gifted >= Nemesis.DAY;
+    return new MoleFile(n.loyalty, n.suspicion, Mole.watched(n.suspicion), Mole.climb(d, n), framed == null ? Component.empty() : Nemesis.plain(framed), supply, orderable, n.orders & 0xff,
+        n.faction == Seat.FACTION);
   }
 
   // ------------------------------------------------------------------ the strip over the screen

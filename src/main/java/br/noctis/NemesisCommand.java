@@ -53,6 +53,12 @@ final class NemesisCommand {
                                     .suggests((c, b) -> SharedSuggestionProvider.suggest(ids, b))
                                     .executes(c -> spawn(c.getSource(), StringArgumentType.getString(c, "faction"), 2))
                                     .then(argument("rank", IntegerArgumentType.integer(1, Nemesis.MAX_RANK)).executes(c -> spawn(c.getSource(), StringArgumentType.getString(c, "faction"), IntegerArgumentType.getInteger(c, "rank"))))))
+                    .then(
+                        literal("turn")
+                            .then(
+                                argument("faction", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(ids, b))
+                                    .then(argument("rank", IntegerArgumentType.integer(1, Nemesis.MAX_RANK - 1)).executes(c -> turn(c.getSource(), StringArgumentType.getString(c, "faction"), IntegerArgumentType.getInteger(c, "rank"))))))
                     .then(literal("reset").executes(c -> reset(c.getSource())))
                     .then(literal("sim").then(argument("days", IntegerArgumentType.integer(1, 3650)).executes(c -> sim(c.getSource(), IntegerArgumentType.getInteger(c, "days")))))
                     .then(literal("cost").executes(c -> cost(c.getSource()))))
@@ -261,6 +267,32 @@ final class NemesisCommand {
     d.log(now, NemesisData.Chron.NAMED, f, n.name, "", n.rank);
     say(src, T.tr("§aA new Nemesis: %s of %s.", Nemesis.plain(n), WorldCommand.faction(f)));
     return 1;
+  }
+
+  /** Operator: the strongest free Nemesis of a rank becomes the caller's Mole, fully known (the cheapest way to see the Mole panel). */
+  static int turn(CommandSourceStack src, String id, int rank) {
+    int f = faction(src, id);
+    if (f < 0) return 0;
+    try {
+      var p = src.getPlayerOrException();
+      var d = Nemesis.data(src.getServer());
+      long now = Nemesis.clock(d, src.getLevel().getGameTime());
+      Nemesis.ensureSeeded(d, f, now);
+      NemesisData.Rec pick = null;
+      for (var r : d.fac[f]) if (r.rank == rank && r.state.seated() && r.turned == null && (pick == null || Nemesis.power(r) > Nemesis.power(pick))) pick = r;
+      if (pick == null) {
+        fail(src, T.tr("§cNobody of that rank is free to turn."));
+        return 0;
+      }
+      Nemesis.know(pick, p.getUUID(), 3);
+      NemesisVerbs.resolve(d, pick, NemesisVerbs.Verb.TURN, p.getUUID(), p.getPlainTextName(), now, p.blockPosition().asLong());
+      pick.informed = now;
+      say(src, T.tr("§a%s is your Mole now.", Nemesis.plain(pick)));
+      return 1;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
   }
 
   static int reset(CommandSourceStack src) {

@@ -237,6 +237,7 @@ final class NemesisVerbs {
         n.captor = null;
         n.turned = null;
         n.defect = null;
+        Mole.end(n);
         Nemesis.playerWon(d, n, player, pname, now, pos, n.seenDim);
       }
       case SPARE -> {
@@ -259,6 +260,7 @@ final class NemesisVerbs {
         n.fear = Math.min(100, n.fear + 30);
         Nemesis.remember(n, Mem.HUMILIATED, player, now, pos);
         Nemesis.know(n, player, 3);
+        Mole.shaken(d, n.faction, player, 6);
         d.pend |= 1 << n.faction;
       }
       case CAPTURE -> {
@@ -269,12 +271,14 @@ final class NemesisVerbs {
         n.defect = null;
         n.until = now;
         Nemesis.know(n, player, 2);
+        Mole.shaken(d, n.faction, player, 6);
       }
       case TURN -> {
         n.captor = null;
         n.defect = null;
         if (n.state != State.EXILED) n.state = State.ALIVE;
         n.turned = player;
+        Mole.begin(n);
         n.fear = 0;
         n.memory.removeIf(x -> player.equals(x.player) && x.kind != Mem.FAVOUR);
         Nemesis.remember(n, Mem.FAVOUR, player, now, pos);
@@ -299,6 +303,7 @@ final class NemesisVerbs {
         if (n.state != State.EXILED) Nemesis.exile(d, n, now);
         n.defect = null;
         n.turned = null;
+        Mole.end(n);
       }
     }
     d.pend |= 1 << n.faction;
@@ -453,18 +458,25 @@ final class NemesisVerbs {
     else if (attacker instanceof Player && victim instanceof Mob m && attacker.getUUID().toString().equals(m.getPersistentData().getStringOr(ALLY, ""))) e.setCanceled(true);
   }
 
-  /** The chance that a day ends with a turned Nemesis found out by its own clan. */
-  static final double DISCOVERED = .08;
-
-  /** Once a day for every turned Nemesis: it sends word, or it is found out and comes running. Returns true when it was found out. */
+  /**
+   * Once a day for every turned Nemesis: its loyalty drifts, and it sends word, or is found out by its clan (3 to 11 percent by rank, plus
+   * suspicion), or sells its master when the loyalty is gone. A Mole that is lost is exiled and runs to its player. Returns whether it was
+   * lost, and {@link #sold} says how.
+   */
   static boolean dayOf(NemesisData d, Rec n, long now, java.util.Random rng) {
+    return mole(d, n, now, rng) != Mole.Day.KEPT;
+  }
+
+  static Mole.Day mole(NemesisData d, Rec n, long now, java.util.Random rng) {
     n.informed = now;
-    if (n.state != State.EXILED && rng.nextDouble() < DISCOVERED) {
+    var day = Mole.day(d, n, now, rng);
+    if (day != Mole.Day.KEPT) {
       var owner = n.turned;
       n.turned = null;
+      Mole.end(n);
       Nemesis.exile(d, n, now);
       n.defect = owner;
-      return true;
+      return day;
     }
     var pool = new java.util.ArrayList<Rec>();
     for (var o : d.fac[n.faction]) if (o != n && o.state.seated() && o.knowledge(n.turned) < 3) pool.add(o);
@@ -473,7 +485,7 @@ final class NemesisVerbs {
       Nemesis.know(o, n.turned, o.knowledge(n.turned) + 1);
     }
     d.setDirty();
-    return false;
+    return day;
   }
 
   static void daily(ServerTickEvent.Post e) {
@@ -496,8 +508,18 @@ final class NemesisVerbs {
           n.informed = now;
           continue;
         }
-        if (dayOf(d, n, now, d.rnd())) Noctis.say(p, T.tr("§c%s has been found out. They are looking for you.", NemesisBody.title(n)));
-        else Noctis.say(p, T.tr("§7A note under a stone, in a hand you know: %s has sent word of its clan.", NemesisBody.title(n)));
+        var day = mole(d, n, now, d.rnd());
+        if (day == Mole.Day.KEPT) {
+          if (Mole.announced(n) < n.rank) {
+            Mole.announce(n);
+            Noctis.say(p, T.tr("§6A note under a stone: %s has taken the rank of %s. %s", NemesisBody.title(n), Nemesis.rankName(n.bloc(), n.rank), Mole.climb(d, n)));
+          } else Noctis.say(p, T.tr("§7A note under a stone, in a hand you know: %s has sent word of its clan. Loyalty %s.", NemesisBody.title(n), n.loyalty));
+          if (n.loyalty < 35) Noctis.say(p, T.tr("§e%s is growing cold. A supply of silver would warm them.", NemesisBody.title(n)));
+        } else {
+          boolean sold = day == Mole.Day.SOLD;
+          Mole.exposed(s, d, p, n, sold, now);
+          Noctis.say(p, sold ? T.tr("§c%s no longer believes in you, and has sold your name to its clan. They are looking for you.", NemesisBody.title(n)) : T.tr("§c%s has been found out. They are looking for you.", NemesisBody.title(n)));
+        }
       }
   }
 }

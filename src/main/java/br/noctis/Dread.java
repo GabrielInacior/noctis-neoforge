@@ -304,6 +304,7 @@ final class Dread {
         || l.getDifficulty() == Difficulty.PEACEFUL
         || l.isBrightOutside()
         || l.dimension() != Level.OVERWORLD && l.dimension() != REALM) return;
+    if (l instanceof ServerLevel sl && Seat.hunt(p, sl)) return;
     for (int f = 1; f <= 3; f++) {
       if (OathStanding.worst(p,f)>-60 || active(p, "elder" + f) || Bloodline.line(p) == Elders.lineOfKind(f)) continue;
       if (!l.getEntitiesOfClass(Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) return;
@@ -494,7 +495,7 @@ final class Dread {
     @Override
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
       if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && Seat.waiting(this)) {
-        if (Seat.mayWake(sp) || sp.isCreative()) Seat.talk(sp, this, "maren_audience");
+        if (Seat.mayWake(sp) || sp.isCreative()) Seat.talk(sp, this, Seat.asleep(this) ? "maren_heist" : "maren_audience");
         return net.minecraft.world.InteractionResult.SUCCESS;
       }
       return super.mobInteract(player, hand);
