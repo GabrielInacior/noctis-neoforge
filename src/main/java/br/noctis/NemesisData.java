@@ -88,7 +88,8 @@ final class NemesisData extends SavedData {
     ELDER_GAVE,
     FRAMED,
     ELDER_ROBBED,
-    MOLE_FOUND;
+    MOLE_FOUND,
+    ELDER_ABDICATED;
 
     static Chron of(int i) {
       return values()[Math.floorMod(i, values().length)];
@@ -212,6 +213,8 @@ final class NemesisData extends SavedData {
      * and the day of the last supply.
      */
     int loyalty, suspicion, orders;
+    /** Named by an abdicating Elder: counts a blessing in the contest for the Prince's seat. */
+    boolean heir;
     long gifted;
     /** When it last killed anything. */
     long fed;
@@ -259,6 +262,7 @@ final class NemesisData extends SavedData {
       if (fed != 0) t.putLong("fd", fed);
       if (loyalty != 0 || suspicion != 0 || orders != 0) t.putIntArray("mole", new int[] {loyalty, suspicion, orders});
       if (gifted != 0) t.putLong("gf", gifted);
+      if (heir) t.putBoolean("hr", true);
       var fs = new ListTag();
       found.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
         var c = new CompoundTag();
@@ -326,6 +330,7 @@ final class NemesisData extends SavedData {
       r.suspicion = Math.clamp(at(mole, 1, 0), 0, 100);
       r.orders = Math.max(0, at(mole, 2, 0)) & 0x7ff;
       r.gifted = t.getLongOr("gf", 0);
+      r.heir = t.getBooleanOr("hr", false);
       for (var x : t.getListOrEmpty("found"))
         if (x instanceof CompoundTag c && r.found.size() < KNOWN) {
           var p = uuid(c.getStringOr("p", ""));
@@ -514,7 +519,7 @@ final class NemesisData extends SavedData {
     int[] el = t.getIntArray("elder").orElse(new int[0]);
     long[] ea = t.getLongArray("elderAt").orElse(new long[0]);
     for (int i = 0; i < F; i++) {
-      d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 4) : 0;
+      d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 5) : 0;
       d.elderAt[i] = i < ea.length ? ea[i] : 0;
     }
     d.seed = t.getLongOr("seed", d.seed);

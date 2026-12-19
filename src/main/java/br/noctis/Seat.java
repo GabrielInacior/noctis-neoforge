@@ -42,7 +42,9 @@ final class Seat {
   static final int SIEGE_PATIENCE = 600;
   static final int COURT_MAX = 3, STANDING_RECEIVES = 25, KIN_LIMIT = 2;
   /** Elder states in the chart (NemesisData#elder). */
-  static final int ALIVE = 0, DEAD = 1, ROBBED = 2, KIN = 3, SPENT = 4;
+  static final int ALIVE = 0, DEAD = 1, ROBBED = 2, KIN = 3, SPENT = 4, ABDICATED = 5;
+  /** Days from a gift to the abdication, and the power an heir counts in the contest for the Prince's seat. */
+  static final int ABDICATE_DAYS = 7, HEIR_BONUS = 25;
 
   static boolean is(Dread.Boss b) {
     return b.getPersistentData().getIntOr(SEAT, 0) == 1;
@@ -345,6 +347,31 @@ final class Seat {
       }
     }
     return true;
+  }
+
+  /**
+   * What the chart does about an Elder. A gift (KIN) is followed by an abdication seven days later: the House's strongest
+   * captain of rank 5 (a Mole's patronage counts) is named heir and carries her blessing into the contest for the Prince's seat.
+   * Returns whether something happened.
+   */
+  static boolean succession(NemesisData d, long now) {
+    if (d.elder[FACTION] != KIN || now < d.elderAt[FACTION] + ABDICATE_DAYS * Nemesis.DAY) return false;
+    Rec heir = null;
+    for (int k = Nemesis.MAX_RANK - 1; k >= 4 && heir == null; k--) {
+      for (var r : d.fac[FACTION]) if (r.rank == k && r.state.seated() && r.state != State.CAPTIVE && (heir == null || Nemesis.claim(r) > Nemesis.claim(heir))) heir = r;
+    }
+    for (var r : d.fac[FACTION]) r.heir = false;
+    if (heir != null) heir.heir = true;
+    d.elder[FACTION] = ABDICATED;
+    d.elderAt[FACTION] = now;
+    d.log(now, NemesisData.Chron.ELDER_ABDICATED, FACTION, "Maren", heir == null ? "" : heir.name, 0);
+    d.setDirty();
+    return true;
+  }
+
+  static Rec heir(NemesisData d, int faction) {
+    for (var r : d.fac[faction]) if (r.heir && r.state != State.DEAD) return r;
+    return null;
   }
 
   static Rec best(NemesisData d, int rank) {

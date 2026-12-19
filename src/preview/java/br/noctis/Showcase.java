@@ -80,6 +80,7 @@ final class Showcase {
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);
     else if (mode.equals("compact")) CompactShowcase.tick(mc, time);
     else if (mode.equals("mole")) CompactShowcase.mole(mc, time);
+    else if (mode.equals("succession")) CompactShowcase.succession(mc, time);
     else if (mode.equals("lessons")) LessonsShowcase.tick(mc, time);
     else if (mode.equals("artfx")) artfx(mc, time);
     else if (mode.equals("artdefs")) artdefs(mc, time);

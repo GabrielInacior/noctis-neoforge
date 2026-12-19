@@ -118,6 +118,10 @@ final class Compact {
       case Seat.DEAD -> T.tr("%s, Elder of the House, is dead. The Seat is a bare room.", name);
       case Seat.ROBBED -> T.tr("%s, Elder of the House, was robbed of her Tessera. She is awake, and she knows who.", name);
       case Seat.KIN -> T.tr("%s, Elder of the House, has named you kin and sits at her table, waiting for her heir.", name);
+      case Seat.ABDICATED -> {
+        var heir = Seat.heir(d, faction);
+        yield heir == null ? T.tr("%s, Elder of the House, has abdicated and keeps her chair by the fire.", name) : T.tr("%s, Elder of the House, has abdicated. %s is her heir.", name, heir.name);
+      }
       case Seat.SPENT -> T.tr("%s, Elder of the House, has given up the chase and keeps to her chair.", name);
       default -> T.tr("%s, Elder of the House, keeps her Seat at the manor, above the Prince.", name);
     };
@@ -155,6 +159,11 @@ final class Compact {
         }
         if (bond(p, line) > 0 && how == NONE) lines.add(T.tr("Bond with the Countess: stage %s of 3.", bond(p, line)));
         if (f >= 0) moleLines(p, d, f, lines);
+        // the ledger: what the chart recorded of the Elder, in order
+        if (f >= 0)
+          for (var e : d.chronicle)
+            if (e.faction == f && (e.kind == NemesisData.Chron.ELDER_FELL || e.kind == NemesisData.Chron.ELDER_GAVE || e.kind == NemesisData.Chron.ELDER_ROBBED || e.kind == NemesisData.Chron.ELDER_ABDICATED))
+              lines.add(T.tr("Day %s: %s", e.time / Nemesis.DAY, Nemesis.line(e)));
         int nights = Noctis.data(p).getIntOr(Seat.HUNT, 0);
         if (nights > 0) lines.add(T.tr("She is hunting you. %s more nights before the House gives it up.", nights));
       } else {

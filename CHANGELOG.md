@@ -1,5 +1,14 @@
 # Changelog
 
+## The Compact, Phase 3 (slice): the abdication, the heir and the Journal ledger (19/12/2026)
+
+Only the part of Phase 3 that closes the Befriend path and gives the Journal a real ledger is built; the rest stays in the plan. Status per item is in `docs/TESTING.md`.
+
+- **Abdication.** Seven in-game days after Maren gives the Tessera (Elder state KIN), the chart's daily tick (`Seat.succession`, called from `Nemesis.dailyTick`) makes her abdicate: new Elder state `ABDICATED` (5), chronicle line "abdicated at her table and named X her heir".
+- **The heir.** The strongest claim among the House's captains of rank 5 (then 4) is named heir (`Rec.heir`, saved). An heir counts +25 power (`Seat.HEIR_BONUS`) in every contest for a seat, on top of any Mole patronage, so a Mole of yours at rank 5 is very likely to be the heir and then the next Prince. The Clans screen Elder line and the Journal name the heir.
+- **The ledger.** The Journal "Compact" chapter for Vesper now lists the chronicle of her Seat in order, with the day: fell, gave, was robbed, abdicated.
+- **Not built (kept in the plan):** a player's choice between two heirs (the heir is chosen by the chart, the player's lever is the Mole and the Elder's standing), Orphaned effects after a kill, the favour quest, the usurper refill delay, the Nemesis experience table, the boss openers of the other Elders, the thirteen rows.
+- Tests: `SuccessionTest` (new, from `PactTest`). Network: no payload field changed (the Elder line is a server-written text), the registrar stays at 9.
 ## The Compact, Phase 2: the Mole (19/12/2026)
 
 The second path to a Tessera is real: a turned Nemesis of House Vesper can be helped up the chart, becomes Prince, opens the manor while Maren sleeps, and you lift the Tessera from her hand. Status per item is in `docs/TESTING.md` (observed in the client / test only / not verified).

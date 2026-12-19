@@ -120,7 +120,9 @@ Built: `Mole.java` (loyalty, suspicion, patronage, supply, frame, orders, discov
 
 **End of phase:** a vampire can finish Vesper by any of the three paths.
 
-### Phase 3: the Court, succession and the Ledger
+### Phase 3: the Court, succession and the Ledger - ONLY A SLICE BUILT (19/12/2026)
+
+Built: the abdication seven days after a gift, the heir (`Rec.heir`, +25 in contests, saved), Elder state 5, the Elder line and the Journal ledger (chronicle of the Seat with days), `SuccessionTest`, capture scene `succession`. **Not built:** the player's choice of heir (the chart chooses by claim; a Mole counts), Orphaned effects after a kill, the favour quest, the Avenger and the refill delay, the Nemesis XP table, the openers for the other Elders, the thirteen rows. The plan as written, for reference:
 
 **What the player gets:** the Kill and Befriend paths gain their full tails; the Nemesis system pays; every awake Elder's boss scenes open; the Journal has a Compact tab.
 

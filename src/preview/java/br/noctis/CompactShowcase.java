@@ -35,6 +35,14 @@ final class CompactShowcase {
   private static boolean mole;
   private static String moleId = "";
 
+  /** -PnoctisShowcase=succession: the gift, the seventh day, the abdication and the heir. */
+  private static boolean succession;
+
+  static void succession(Minecraft mc, int time) {
+    succession = true;
+    tick(mc, time);
+  }
+
   static void mole(Minecraft mc, int time) {
     mole = true;
     tick(mc, time);
@@ -165,6 +173,46 @@ final class CompactShowcase {
 
   private static NemesisData.Rec moleOf(ServerPlayer p) {
     return Nemesis.data(p.level().getServer()).get(NemesisData.uuid(moleId));
+  }
+
+  private static void successionSteps(Minecraft mc) {
+    server(mc, 20, p -> {
+      p.getInventory().clearContent();
+      var d = Nemesis.data(p.level().getServer());
+      NemesisData.Rec pick = null;
+      for (var r : d.fac[Seat.FACTION]) if (r.rank == 5 && r.state.seated() && (pick == null || Nemesis.power(r) > Nemesis.power(pick))) pick = r;
+      // the Mole is the second captain of rank 5, so that the choice of the heir is not the obvious one
+      NemesisData.Rec other = null;
+      for (var r : d.fac[Seat.FACTION]) if (r.rank == 5 && r != pick && r.state.seated()) other = r;
+      Nemesis.know(other, p.getUUID(), 3);
+      NemesisVerbs.resolve(d, other, NemesisVerbs.Verb.TURN, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, level.getGameTime()), 0);
+      moleId = other.id.toString();
+      log("captains of rank 5: " + pick.name + " power " + Nemesis.power(pick) + ", Mole " + other.name + " power " + Nemesis.power(other) + " claim " + Nemesis.claim(other));
+      Seat.gave(level, p);
+      Compact.set(p, 0, Compact.GIVEN);
+    });
+    clansKey(mc, 20);
+    clansShow(mc, 30, 0);
+    shot(mc, 30, "kin_chart");
+    after(5, () -> mc.setScreen(null));
+    server(mc, 10, p -> {
+      var d = Nemesis.data(p.level().getServer());
+      long now = Nemesis.clock(d, level.getGameTime());
+      d.elderAt[Seat.FACTION] = now - 8 * Nemesis.DAY;
+      log("abdication: " + Seat.succession(d, now) + " heir " + (Seat.heir(d, Seat.FACTION) == null ? "none" : Seat.heir(d, Seat.FACTION).name) + " elder " + d.elder[Seat.FACTION]);
+    });
+    clansKey(mc, 20);
+    clansShow(mc, 30, 0);
+    shot(mc, 30, "heir_chart");
+    after(5, () -> mc.setScreen(null));
+    after(10, () -> net.minecraft.client.KeyMapping.click(DialogueClient.JOURNAL.getKey()));
+    after(30, () -> {
+      if (mc.screen instanceof JournalScreen j) j.select(4);
+      else log("no Journal");
+    });
+    shot(mc, 30, "heir_journal");
+    after(5, () -> mc.setScreen(null));
+    after(40, () -> log("done"));
   }
 
   private static void moleSteps(Minecraft mc) {
@@ -352,10 +400,14 @@ final class CompactShowcase {
       p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
       look(p, level, marker.getX() - 38, marker.getY() + 34, marker.getZ() - 46, marker.getX() + 6, marker.getY() + 4, marker.getZ() + 8);
     });
-    if (!mole) shot(mc, 60, "manor_air");
+    if (!mole && !succession) shot(mc, 60, "manor_air");
     server(mc, 5, p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL));
     if (mole) {
       moleSteps(mc);
+      return;
+    }
+    if (succession) {
+      successionSteps(mc);
       return;
     }
 

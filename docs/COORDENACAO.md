@@ -1,5 +1,11 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 3 (fatia): abdicação, herdeiro e livro-razão
+
+- **O que**: `Seat.succession` (sete dias depois do presente a Anciã abdica; o herdeiro é a maior pretensão entre os capitães de posto 5), `Rec.heir` (+25 em disputas), estado 5 do Ancião, `Nemesis.dailyTick` chama a sucessão, linhas do livro-razão no Diário, `SuccessionTest`.
+- **Rede**: nenhum campo novo (o registrador continua em 9).
+- **Fora desta fatia**: escolha do herdeiro pelo jogador, Órfãos após a morte, missão de favor, tabela de XP de Nemesis, aberturas dos outros Anciãos; ver o plano.
+
 ## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 2: o Infiltrado (Mole)
 
 - **O que**: `Mole` (lealdade, suspeita, patrocínio de +40, abastecer, incriminar, Ordens, descoberta, consequências do roubo), em `Seat` o sono, o alarme de 90 s, `heist`, `hunted` e `hunt` (sete noites), `Raids.Gate.PUPPET`, painel do Infiltrado e linha do Ancião na tela de Clãs, aba Compact no Diário, cena `maren_heist`, comando `/noctis nemesis turn`.

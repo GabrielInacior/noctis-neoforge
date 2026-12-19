@@ -1,5 +1,13 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Compact, Phase 3 slice: abdication, heir and ledger (19/12/2026)
+
+**Observed in a real client** (scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=succession`, survival vampire): the gift through the engine (`Seat.gave`), a Mole at rank 5, the clock of the gift set back eight days by the scene, `Seat.succession` called once; the log reads `abdication: true heir <the Mole> elder 5`, the Clans Order tab says "has abdicated. X is her heir" (`docs/gallery/lore-heir-chart.png`) and the Journal Compact chapter lists the two chronicle lines, the Mole line and the heir (`docs/gallery/lore-heir-journal.png`; both lines read "Day 0" because the world is new). The heir is not marked on the pyramid itself.
+
+**Test only** (`SuccessionTest`): nothing before the seventh day, abdication on it, the heir is the strongest claim including a Mole's patronage, the chronicle names the heir, the blessing counts in `claim`, it happens once, the heir and the state survive a save, a dead heir is nobody's.
+
+**Not verified:** the Journal ledger in other languages, a long natural session through the real daily tick (only `Seat.succession` is called directly in the scene; the tick calls it, the test does not run the tick), a dedicated server.
+
 ## The Compact, Phase 2: the Mole (19/12/2026)
 
 **Observed in a real client** (preview client, natural world, a survival vampire at Blood Level 25, difficulty normal; scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=mole`, shots in `docs/gallery/lore-mole-*.png`). The scene uses the real payloads (`Ask` for Supply, Frame and both Orders, the dialogue screen for the heist) and the real keys for the Clans screen and the Journal:

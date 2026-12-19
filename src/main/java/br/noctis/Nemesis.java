@@ -234,7 +234,7 @@ final class Nemesis {
 
   /** What a seat is awarded by: power, and the patronage of a player to a Mole who still serves (Mole.bonus). */
   static double claim(Rec n) {
-    return power(n) + Mole.bonus(n);
+    return power(n) + Mole.bonus(n) + (n.heir ? Seat.HEIR_BONUS : 0);
   }
 
   /** The seated Nemesis of a rank with the most power and at least the experience asked for, or null. A captive is never promoted. */
@@ -457,6 +457,7 @@ final class Nemesis {
         d.log(now, Chron.HIDES, f, n.name, "", n.rank);
       }
     }
+    if (f == Seat.FACTION) Seat.succession(d, now);
     if (skirmishes) skirmish(d, f, now, rng);
     if (Math.floorMod(day + f, 7) == 0) duels(d, f, now, rng);
     fill(d, f, now);
@@ -689,6 +690,7 @@ final class Nemesis {
       case ELDER_GAVE -> T.tr("%s, Elder of the House, gave %s her place at the table.", e.a, e.b);
       case FRAMED -> T.tr("%s was condemned on a forged proof and fled the clan.", e.a);
       case ELDER_ROBBED -> T.tr("%s, Elder of the House, was robbed of her Tessera in her sleep by %s.", e.a, e.b);
+      case ELDER_ABDICATED -> T.tr("%s, Elder of the House, abdicated at her table and named %s her heir.", e.a, e.b);
       case MOLE_FOUND -> e.b.isEmpty() ? T.tr("%s was found out as a traitor and fled the clan.", e.a) : T.tr("%s, a traitor, sold its master to the House and fled.", e.a);
     };
   }

@@ -481,6 +481,7 @@ public final class PactTest {
     CompactTest.run(test);
     SeatTest.run(test);
     MoleTest.run(test);
+    SuccessionTest.run(test);
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     NemesisTest.run(test, p);
