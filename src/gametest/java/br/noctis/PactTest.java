@@ -476,6 +476,7 @@ public final class PactTest {
     PolishTest.run(test, p);
     ProgressionTest.run(test, p);
     GehenaGenTest.run(test);
+    GroundedTest.run(test);
     LimiarGenTest.run(test);
     WorldBrainTest.run(test, p);
     NpcBrainTest.run(test, p);

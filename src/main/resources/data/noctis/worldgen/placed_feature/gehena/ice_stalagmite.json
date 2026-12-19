@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/ice_stalagmite",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 30
     },

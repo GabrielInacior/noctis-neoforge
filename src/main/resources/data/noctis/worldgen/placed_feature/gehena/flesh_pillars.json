@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/wonder_flesh_pillar",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 5
     },

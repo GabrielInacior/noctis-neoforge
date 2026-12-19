@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Grounded structures and spacing (19/12/2026)
+
+- GameTest: `GroundedTest` (survey accepts flat and gentle ground, refuses cliff, deep coast and a large pit; every surface structure is `noctis:grounded`). All 4 required tests pass.
+- Observed in a real client (natural generation, seed 26012026, scene `genscan`, R=260): before, 5 to 6 thousand loose blocks under the plague asylum and bone colosseum on steep ground; after, surface piece overlaps 53 to 5 and no site with a platform. Screenshots in `docs/gallery/struct-ground-*.png`.
+- Observed as numbers only: Gehena census, 0 overlaps over 91 starts and 6 seeds.
+- Not verified: the same site before and after (refused sites do not generate, so the pairs are different sites); a Gehena shot of a feature crossing a structure; other seeds in the Overworld; the raised limits for gallows_fort, witchfinder_spire and bone_colosseum (not rescanned); structures kept with beards (sunken_cathedral, Nether and End ones); that rarer hilly structures still feel right to the owner.
+
 ## Nemesis bodies, Clans screen and choices (17/12/2026)
 
 - GameTest: all suites pass (NemesisBodyTest 300 checks, including an ally beaten back by a mob and finished by another player).

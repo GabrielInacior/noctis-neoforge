@@ -107,17 +107,22 @@ final class GehenaGenTest {
         .setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.X), Purity.target(net.minecraft.world.level.block.Blocks.BASALT, "thornlands"));
     test.assertTrue(swapped.getBlock() != net.minecraft.world.level.block.Blocks.BASALT, "Purity swap");
 
-    // Structure sets: a strict ranking, every exclusion within the vanilla limit and naming a real Gehena set.
+    // Structure sets: a strict ranking, every exclusion within the vanilla limit and naming a real set. The Gehena sets keep 12 to 16 chunks clear
+    // of each other; the Overworld sets keep 5 to 14 (their footprint radii, tools/spacing.py) clear of each other and of the vanilla sets.
     var sets = test.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
     int ranked = 0;
     for (var entry : sets.entrySet()) {
       if (!(entry.getValue().placement() instanceof Spread s) || s.exclusions.isEmpty()) continue;
-      ranked++;
+      boolean inGehena = s.exclusions.stream().anyMatch(z -> z.otherSet().unwrapKey().orElseThrow().identifier().getPath().equals("gehena_cities"));
+      if (inGehena) ranked++;
       for (var zone : s.exclusions) {
-        test.assertTrue(zone.chunkCount() >= 12 && zone.chunkCount() <= 16, "Gehena exclusion radius " + entry.getKey());
-        test.assertTrue(sets.containsKey(zone.otherSet().unwrapKey().orElseThrow()), "Exclusion names a set that does not exist");
-        test.assertTrue(!(((Spread) sets.getValue(zone.otherSet().unwrapKey().orElseThrow()).placement()).exclusions
-            .stream().anyMatch(z -> z.otherSet().unwrapKey().orElseThrow().equals(entry.getKey()))), "Exclusion cycle at " + entry.getKey());
+        var other = zone.otherSet().unwrapKey().orElseThrow();
+        boolean gehenaZone = inGehena && other.identifier().getNamespace().equals("noctis") && Set.of("gehena_cities", "giants_gehena", "ashen_warren", "penitent_monastery",
+            "seraph_gate", "sunken_cathedral", "dynasties").contains(other.identifier().getPath());
+        test.assertTrue(gehenaZone ? zone.chunkCount() >= 12 && zone.chunkCount() <= 16 : zone.chunkCount() >= 5 && zone.chunkCount() <= 16, "Exclusion radius " + entry.getKey());
+        test.assertTrue(sets.containsKey(other), "Exclusion names a set that does not exist");
+        if (sets.getValue(other).placement() instanceof Spread o)
+          test.assertTrue(o.exclusions.stream().noneMatch(z -> z.otherSet().unwrapKey().orElseThrow().equals(entry.getKey())), "Exclusion cycle at " + entry.getKey());
       }
     }
     test.assertTrue(ranked >= 7, "Gehena structure sets with exclusions: " + ranked);

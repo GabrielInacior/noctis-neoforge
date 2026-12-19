@@ -1,5 +1,12 @@
 # Changelog
 
+## Generation: structures follow the ground, no more floating dirt (19/12/2026)
+
+- New structure type `noctis:grounded`: surveys the real ground under the footprint, sets the floor at its median, refuses sites that would need too much fill or cut or are mostly water, carves terrain above the floor and fills the columns below down to solid ground. 48 surface structures converted; they no longer use the vanilla beard that built slabs of dirt in the air. Observed on seed 26012026: 25 hilly sites had up to 6677 loose blocks before; shots in `docs/gallery/struct-ground-*.png`.
+- Overworld spacing: ranking and exclusions against each other and against vanilla villages, outposts, mansions, ruins and portals. Surface piece overlaps in a 260 chunk scan: 53 to 5. Cost: hilly and coastal sites are refused, structures are rarer (467 to 177 starts in that scan).
+- Gehena: no start overlapped another (census, 0 overlaps, nearest 13 chunks). About 85 underground features lacked the outside-structure rule and cut through buildings; fixed. See docs/GENERATION.md.
+- Tests: GroundedTest in the GameTest suite, `tools/grounding.py --check` in `check.py`, preview scene `genscan`.
+
 ## Nemesis: bodies, Clans screen, choices (17/12/2026)
 
 - Named enemies appear in the world with rank, scars and working traits, speak first and say why they came.

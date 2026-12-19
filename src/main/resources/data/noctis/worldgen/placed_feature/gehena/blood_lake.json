@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/blood_lake",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },

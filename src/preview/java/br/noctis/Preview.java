@@ -106,7 +106,7 @@ public final class Preview {
                   LevelSettings.DifficultySettings.DEFAULT,
                   true,
                   WorldDataConfiguration.DEFAULT),
-              new WorldOptions(26012026L, Boolean.getBoolean("noctis.natural"), false),
+              new WorldOptions(System.getenv("NOCTIS_SEED") == null ? 26012026L : Long.parseLong(System.getenv("NOCTIS_SEED")), Boolean.getBoolean("noctis.natural"), false),
               Boolean.getBoolean("noctis.normal") ? WorldPresets::createNormalWorldDimensions : WorldPresets::createFlatWorldDimensions,
               mc.screen);
     }

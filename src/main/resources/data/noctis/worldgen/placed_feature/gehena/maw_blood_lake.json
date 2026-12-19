@@ -2,6 +2,9 @@
   "feature": "noctis:gehena/maw_blood_lake",
   "placement": [
     {
+      "type": "noctis:outside_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },
