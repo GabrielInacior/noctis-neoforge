@@ -1,5 +1,13 @@
 # Changelog
 
+## Texture round four: 26 chandelier and altar icons, the return stone, nine rings (19/12/2026)
+
+- **Found by the comparative:** the 13 grand chandelier and 13 oath altar block-item icons were 249 pixel opaque squares (a dark backdrop with a drawing on it), vanilla's block items are silhouettes. Block items passed 2 of 33.
+- **Implemented:** `tools/icon_art4.py`: three chandelier forms (cross bar, ring on three chains, two tiers) and three altar forms (basin on a column, slab with gem and candles, tripod brazier) dealt over the 13 factions with the faction's own metal and flame colour (`FAC`), a standing stone for the hall return stone, and nine rings (garnet, iolite, king's, sanguine, silver seal, howler's band, cinder opal, vermilion, veil silver) each with a shaded band, a hole and a head of its own.
+- **Measured:** block items 2 to 22 of 34 PASS; rings and charms 15 to 18 of 74 (the metrics there want mottled, flatter-outlined sprites, see below).
+- **Tried and reverted:** softening the near-black rim of 211 charm, book and rune icons to a dark shade of their own colour (vanilla's rim is -45 against ours -100). The sheets looked better, the comparative went down by 6 PASS (other metrics moved), so it was not kept. The metrics and the eye disagree on this one.
+- **Not verified:** nothing seen in the game.
+
 ## Texture round four: armour palettes, six weapon silhouettes, four guns (19/12/2026)
 
 - **Implemented:** `tools/icon_quant.py` merges the two nearest tones (weighted by the pixels they cover) until an armour icon holds 8 colours; 144 of the 260 armour icons changed, silhouette, outline, light direction and emblem untouched (the change is invisible at 1x). Last stage for the armour after `gear_tiers.py` (`python tools/icon_quant.py --limit 8`).

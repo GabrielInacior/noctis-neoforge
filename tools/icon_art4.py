@@ -421,6 +421,132 @@ def nemesis_signet():
     return c.finish()
 
 
+# ---------------------------------------------------------------------------------------------------------------------- chandeliers and altars
+# The 26 block item icons were 249 pixel opaque squares (a dark backdrop with a drawing on it); vanilla's block items are silhouettes on nothing.  Three
+# chandelier forms and three altar forms, dealt out over the 13 factions with the faction's own metal and flame colour.
+FAC = {  # metal light, metal mid, metal dark, flame or gem
+    "arcanum": ("d8d0b4", "a29a84", "6a6454", "22c3b5"), "bjorn": ("e8bc5c", "c0903f", "86652c", "2f6bb8"), "bloodmaw": ("b09a80", "88745e", "5f5142", "d0561c"),
+    "dawn": ("e8e4d8", "a9a497", "7a766b", "f5c542"), "draugr": ("7a7c88", "4f5058", "37383e", "a8321e"), "frost": ("b8c8dc", "8390a2", "5c6571", "5fc6ff"),
+    "gunwarden": ("a89c88", "7b7164", "564f46", "c98a3a"), "lilin": ("9a98b8", "6b6a82", "4b4a5b", "8a3ff0"), "moonhowl": ("c0c4dc", "8d8fa5", "636474", "b9c8ff"),
+    "nightblade": ("a8283c", "741724", "511019", "7a6af0"), "strigoi": ("a8a48c", "787564", "545246", "8fc44a"), "thornhide": ("a88850", "786037", "544326", "6ac43a"),
+    "vesper": ("a47c40", "74562c", "513c1f", "e0283c"),
+}
+ORDER = list(FAC)
+
+
+def candle(c, x, y, flame, h=2):
+    for i in range(h):
+        c.px(x, y + i, "fff6dc" if i == 0 else "d8cdae")
+    c.px(x, y - 1, flame)
+    if h > 1:
+        c.px(x, y - 2, "ffe890") if False else None
+
+
+def chandelier(f, form):
+    lt, md, dk, fl = FAC[f]
+    c = Canvas()
+    if form == 0:  # a cross bar with five candles and a drop finial
+        c.line((8, 1), (8, 3), dk)
+        c.rect(2, 6, 13, 6, md)
+        c.rect(2, 7, 13, 7, dk)
+        c.rect(2, 6, 13, 6, md)
+        c.band((2, 6), (13, 6), [lt], dy=0)
+        for x in (3, 5, 8, 10, 12):
+            candle(c, x, 4, fl)
+        c.line((8, 7), (8, 11), md)
+        c.px(7, 12, lt)
+        c.px(8, 12, md)
+        c.px(8, 13, dk)
+        c.px(9, 12, dk)
+    elif form == 1:  # a ring with four candles, three chains rising to one hook
+        c.line((8, 1), (8, 2), dk)
+        c.line((8, 2), (3, 6), dk)
+        c.line((8, 2), (12, 6), dk)
+        for (x, y, col) in ((3, 7, lt), (4, 8, lt), (5, 9, md), (7, 10, md), (9, 10, dk), (11, 9, dk), (12, 8, dk), (13, 7, md)):
+            c.px(x, y, col)
+        c.band((4, 7), (11, 7), [md])
+        for x in (4, 7, 9, 12):
+            candle(c, x, 5, fl, 1)
+        c.px(8, 11, lt)
+        c.px(8, 12, md)
+        c.px(8, 13, dk)
+    else:  # two tiers: three candles over five
+        c.line((8, 1), (8, 3), dk)
+        c.rect(5, 5, 11, 5, lt)
+        c.rect(5, 6, 11, 6, md)
+        for x in (5, 8, 11):
+            candle(c, x, 3, fl, 1)
+        c.line((8, 7), (8, 8), md)
+        c.rect(1, 9, 14, 9, lt)
+        c.rect(1, 10, 14, 10, dk)
+        for x in (2, 5, 8, 11, 13):
+            candle(c, x, 7, fl, 1)
+        c.px(8, 11, md)
+        c.px(8, 12, md)
+        c.px(7, 13, md)
+        c.px(9, 13, dk)
+    return c.finish()
+
+
+def altar(f, form):
+    lt, md, dk, fl = FAC[f]
+    stone = ("8c8890", "5e5a62", "3e3a44")
+    c = Canvas()
+    if form == 0:  # a basin on a column
+        c.rect(6, 8, 9, 12, stone[1])
+        c.rect(6, 8, 6, 12, stone[0])
+        c.rect(9, 8, 9, 12, stone[2])
+        c.rect(3, 13, 12, 14, stone[1])
+        c.rect(3, 13, 12, 13, stone[0])
+        c.rect(3, 14, 12, 14, stone[2])
+        c.poly([(2, 5), (13, 5), (11, 8), (4, 8)], [lt, md, dk])
+        c.rect(4, 4, 11, 4, fl)  # the rite: a lit surface
+        c.rect(5, 3, 10, 3, fl)
+        c.px(7, 2, fl)
+        c.px(8, 2, "ffffff")
+    elif form == 1:  # a slab with a gem and two candles
+        c.rect(2, 9, 13, 10, stone[0])
+        c.rect(2, 10, 13, 10, stone[1])
+        c.rect(3, 11, 12, 14, stone[1])
+        c.rect(3, 11, 3, 14, stone[0])
+        c.rect(12, 11, 12, 14, stone[2])
+        c.rect(4, 14, 11, 14, stone[2])
+        c.poly([(8, 4), (10, 7), (8, 9), (6, 7)], [fl, md, dk], rim="ffffff")
+        candle(c, 3, 7, fl)
+        candle(c, 12, 7, fl)
+        c.px(2, 9, lt)
+    else:  # a tripod brazier
+        c.line((4, 14), (6, 9), dk)
+        c.line((11, 14), (9, 9), dk)
+        c.line((8, 14), (8, 9), md)
+        c.rect(3, 14, 12, 14, dk)
+        c.poly([(3, 6), (12, 6), (10, 9), (5, 9)], [lt, md, dk])
+        for (x, y, col) in ((8, 1, "ffffff"), (7, 2, fl), (8, 2, fl), (6, 3, fl), (7, 3, "ffffff"), (8, 3, fl), (9, 3, fl), (5, 4, fl), (6, 4, fl), (7, 4, fl), (8, 4, fl), (9, 4, fl), (10, 4, fl), (6, 5, md), (9, 5, fl)):
+            c.px(x, y, col)
+    return c.finish()
+
+
+@icon("furnishings", "hall_return_stone")
+def hall_return_stone():
+    c = Canvas()
+    c.poly([(4, 14), (4, 4), (6, 1), (10, 1), (12, 4), (12, 14)], ["a8aab8", "787a8c", "56586a", "3a3c4c"], rim="d4d6e2")  # an upright standing stone
+    c.rect(3, 14, 13, 14, "3a3c4c")
+    c.rect(2, 15, 13, 15, "262838") if False else None
+    for (x, y) in ((8, 4), (8, 5), (8, 6), (7, 5), (9, 5), (8, 8), (7, 9), (9, 9), (8, 10), (8, 11)):  # a gold glyph: a cross over a chevron
+        c.px(x, y, "ffd24a")
+    c.px(8, 5, "fff6b0")
+    c.px(8, 10, "fff6b0")
+    for (x, y) in ((6, 12), (10, 12)):
+        c.px(x, y, "e0a030")
+    return c.finish()
+
+
+for _i, _f in enumerate(ORDER):
+    ICONS[f"{_f}_grand_chandelier"] = (lambda f=_f, i=_i: chandelier(f, i % 3))
+    ICONS[f"{_f}_oath_altar"] = (lambda f=_f, i=_i: altar(f, (i + 1) % 3))
+    FAMILIES.setdefault("furnishings", []).extend([f"{_f}_grand_chandelier", f"{_f}_oath_altar"])
+
+
 def write(families=None, out=None):
     out = Path(out) if out else ITEM
     out.mkdir(parents=True, exist_ok=True)

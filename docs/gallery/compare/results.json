@@ -7991,14 +7991,14 @@
 1.16
 ],
 "item/arcanum_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"iso+",
+"contr+",
+"step-",
+"rim-"
 ],
-1.97
+0.71
 ],
 "item/arcanum_helmet": [
 "PASS",
@@ -8015,14 +8015,12 @@
 1.0
 ],
 "item/arcanum_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"step-",
+"light+"
 ],
-2.06
+0.48
 ],
 "item/art_scroll": [
 "FAIL",
@@ -8702,12 +8700,10 @@
 "item/bjorn_grand_chandelier": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"iso+",
+"contr+"
 ],
-1.95
+1.17
 ],
 "item/bjorn_helmet": [
 "PASS",
@@ -8722,14 +8718,13 @@
 0.0
 ],
 "item/bjorn_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"step-",
+"hue+",
+"light+"
 ],
-2.06
+0.55
 ],
 "item/blank_rune": [
 "FAIL",
@@ -8832,14 +8827,12 @@
 0.19
 ],
 "item/bloodmaw_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
+"contr+",
 "step-"
 ],
-2.0
+0.41
 ],
 "item/bloodmaw_helmet": [
 "PASS",
@@ -8854,14 +8847,14 @@
 0.0
 ],
 "item/bloodmaw_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
 "iso-",
 "coh+",
-"step-"
+"step-",
+"light+"
 ],
-2.16
+0.56
 ],
 "item/bloodrose_clasp": [
 "FAIL",
@@ -9226,12 +9219,12 @@
 "item/dawn_grand_chandelier": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"iso+",
+"contr+",
+"step-",
+"rim-"
 ],
-1.91
+1.26
 ],
 "item/dawn_helmet": [
 "PASS",
@@ -9250,12 +9243,11 @@
 "item/dawn_oath_altar": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"ramp+",
+"step-",
+"light+"
 ],
-2.14
+1.01
 ],
 "item/dawn_sigil": [
 "FAIL",
@@ -9325,14 +9317,12 @@
 0.0
 ],
 "item/draugr_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"iso+",
+"contr+"
 ],
-2.0
+0.9
 ],
 "item/draugr_helmet": [
 "PASS",
@@ -9349,14 +9339,11 @@
 0.5
 ],
 "item/draugr_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"light+"
 ],
-2.0
+0.37
 ],
 "item/drowned_sailor_spawn_egg": [
 "PASS",
@@ -10709,14 +10696,12 @@
 0.73
 ],
 "item/frost_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
+"contr+",
 "step-"
 ],
-1.95
+0.62
 ],
 "item/frost_helmet": [
 "PASS",
@@ -10746,14 +10731,14 @@
 2.16
 ],
 "item/frost_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
 "iso-",
 "coh+",
-"step-"
+"step-",
+"light+"
 ],
-2.24
+0.96
 ],
 "item/frost_wight_spawn_egg": [
 "PASS",
@@ -11162,14 +11147,13 @@
 1.76
 ],
 "item/gunwarden_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
+"iso+",
+"contr+",
 "step-"
 ],
-1.97
+0.92
 ],
 "item/gunwarden_helmet": [
 "PASS",
@@ -11185,14 +11169,13 @@
 1.5
 ],
 "item/gunwarden_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"ramp+",
+"step-",
+"light+"
 ],
-2.24
+0.78
 ],
 "item/hall_return_stone": [
 "FAIL",
@@ -11200,9 +11183,10 @@
 "area+",
 "iso-",
 "coh+",
-"step-"
+"step-",
+"light+"
 ],
-3.39
+1.35
 ],
 "item/hellfire_bucket": [
 "PASS",
@@ -11947,12 +11931,10 @@
 "item/lilin_grand_chandelier": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"iso+",
+"contr+"
 ],
-2.0
+1.12
 ],
 "item/lilin_helmet": [
 "FAIL",
@@ -11968,14 +11950,11 @@
 0.0
 ],
 "item/lilin_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"light+"
 ],
-2.18
+0.34
 ],
 "item/mandrake": [
 "PASS",
@@ -12102,14 +12081,12 @@
 0.0
 ],
 "item/moonhowl_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
+"contr+",
 "step-"
 ],
-1.88
+0.54
 ],
 "item/moonhowl_helmet": [
 "PASS",
@@ -12124,14 +12101,14 @@
 0.0
 ],
 "item/moonhowl_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
 "iso-",
 "coh+",
-"step-"
+"step-",
+"light+"
 ],
-2.17
+0.89
 ],
 "item/moonpetal": [
 "FAIL",
@@ -12246,14 +12223,13 @@
 0.0
 ],
 "item/nightblade_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
+"iso+",
+"contr+",
 "step-"
 ],
-1.86
+0.64
 ],
 "item/nightblade_helmet": [
 "PASS",
@@ -12266,14 +12242,13 @@
 0.0
 ],
 "item/nightblade_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"ramp+",
+"step-",
+"light+"
 ],
-2.11
+0.45
 ],
 "item/nightshade": [
 "PASS",
@@ -15871,12 +15846,11 @@
 "item/strigoi_grand_chandelier": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
+"iso+",
+"contr+",
 "step-"
 ],
-1.96
+1.48
 ],
 "item/strigoi_helmet": [
 "PASS",
@@ -15895,14 +15869,12 @@
 1.5
 ],
 "item/strigoi_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"step-",
+"light+"
 ],
-2.16
+0.73
 ],
 "item/sunburst_pin": [
 "FAIL",
@@ -15995,14 +15967,12 @@
 0.0
 ],
 "item/thornhide_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
+"contr+",
 "step-"
 ],
-1.96
+0.4
 ],
 "item/thornhide_helmet": [
 "PASS",
@@ -16017,14 +15987,14 @@
 0.0
 ],
 "item/thornhide_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
 "iso-",
 "coh+",
-"step-"
+"step-",
+"light+"
 ],
-2.24
+0.79
 ],
 "item/thornroot_staff": [
 "PASS",
@@ -16234,14 +16204,11 @@
 0.32
 ],
 "item/vesper_grand_chandelier": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"coh+",
-"step-"
+"contr+"
 ],
-3.24
+0.54
 ],
 "item/vesper_heart": [
 "PASS",
@@ -16278,14 +16245,14 @@
 1.12
 ],
 "item/vesper_oath_altar": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
+"ramp+",
 "coh+",
-"contr-"
+"contr+",
+"step-"
 ],
-3.42
+0.72
 ],
 "item/vharn_spawn_egg": [
 "PASS",
