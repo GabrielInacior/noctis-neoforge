@@ -149,6 +149,59 @@ def sunstone():
     return im
 
 
+SHAFT = {6: 10, 7: 9, 8: 8, 9: 7, 10: 6, 11: 5, 12: 4, 13: 3}  # row: first column of the three pixel shaft (the diagonal every Noctis long weapon shares)
+
+
+def _shaft(im, cols, wrap=None, wrap_rows=()):
+    a, b, c = cols
+    for y, x0 in SHAFT.items():
+        for i, col in enumerate((a, b, c)):
+            if wrap and y in wrap_rows:
+                col = wrap[i]
+            im.putpixel((x0 + i, y), tuple(int(col[k:k + 2], 16) for k in (0, 2, 4)) + (255,))
+    for x, col in ((11, a), (12, b), (13, c)):
+        im.putpixel((x, 5), tuple(int(col[k:k + 2], 16) for k in (0, 2, 4)) + (255,))
+    for x in (3, 4):
+        im.putpixel((x, 14), tuple(int(c_[k:k + 2], 16) for k in (0, 2, 4)) + (255,)) if (c_ := c) else None
+
+
+def _scythe(shaft, blades, extra=(), wrap=None, wrap_rows=()):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    _shaft(im, shaft, wrap, wrap_rows)
+    for b in blades:
+        im.alpha_composite(b)
+    for (x, y, c) in extra:
+        im.putpixel((x, y), tuple(int(c[k:k + 2], 16) for k in (0, 2, 4)) + (255,))
+    return im
+
+
+def reaper_scythe():
+    """Pale reaper: one long thin crescent hanging to the left with a hooked tip, a bone-white shaft and a skull for the pommel."""
+    blade = _poly([(13.5, 3), (9.5, 1), (5, 1), (1.5, 3.5), (0.5, 8), (1.8, 8.5), (2.6, 5.4), (6, 3.6), (9.5, 3.8), (13.5, 5)],
+                  ["f4f4f6", "c8c8d0", "9a9aa6", "6a6a78"], "1a1a22", edge="ffffff")
+    skull = [(3, 14, "e8e0c8"), (4, 14, "e8e0c8"), (2, 15, "b8ac8a"), (3, 15, "1a1410"), (4, 15, "1a1410"), (5, 15, "b8ac8a")]
+    return _scythe(("e8e0c8", "b8ac8a", "6a5f48"), [blade], skull)
+
+
+def sanguine_scythe():
+    """Blood scythe: a toothed crescent with a counter-blade on the other side of the socket, a red cloth wrap and a dripping edge."""
+    left = _poly([(13.5, 3), (9, 1), (5, 1.3), (2, 3.6), (1, 8), (2.4, 6.5), (3.2, 5.4), (4.2, 6.2), (5.2, 4.6), (6.4, 5.6), (7.6, 4.2), (9, 5.2), (11, 4.4), (13.5, 5)],
+                 ["f0b8ac", "d8605c", "a83040", "6a1c26"], "260810", edge="ffd0c4")
+    right = _poly([(13, 3), (14.5, 0.8), (15.8, 3), (15.2, 6.5), (13.8, 5)], ["d8605c", "a83040", "6a1c26"], "260810")
+    drip = [(1, 9, "c62f48"), (1, 10, "8e1c30"), (7, 6, "c62f48")]
+    return _scythe(("6d4b22", "4f3517", "2b1a0a"), [left, right], drip, ("c62f48", "8e1c30", "5a1020"), (8, 9, 12))
+
+
+def gehenite_reaper():
+    """Gehenite war scythe: a straight heavy blade pointing left, a back spike, a violet gem in the socket (no curve at all)."""
+    blade = _poly([(13.5, 3.5), (6, 1.5), (0.5, 3), (4, 5.2), (13.5, 6)], ["8a72b8", "5a4a82", "3a2d5a", "1e1530"], "0b0813", edge="b8a0e0")
+    spike = _poly([(12.5, 3.5), (15.5, 0.3), (15, 4.2), (13, 6)], ["6a5a92", "3a2d5a", "1e1530"], "0b0813", edge="b8a0e0")
+    gem = [(12, 4, "e0b0ff"), (12, 5, "9a5ae0"), (11, 4, "b070f0")]
+    return _scythe(("5a4a78", "3a2d55", "1e1530"), [blade, spike], gem)
+
+
+SCYTHES = {"reaper_scythe": reaper_scythe, "sanguine_scythe": sanguine_scythe, "gehenite_reaper": gehenite_reaper}
+
 GEM_ART = {
     "sunstone": sunstone,
     "bloodstone": lambda: _poly([(2.5, 9.5), (3, 4.5), (7, 1.5), (12.5, 2.5), (14.5, 8), (12.5, 13), (6, 14.5)],
@@ -159,6 +212,8 @@ GEM_ART = {
 
 
 def render(name):
+    if name in SCYTHES:
+        return SCYTHES[name]()
     if name in GEM_ART:
         return GEM_ART[name]()
     pal, rows = ICONS[name]
@@ -173,7 +228,7 @@ def render(name):
 
 
 def write():
-    names = list(ICONS) + list(GEM_ART)
+    names = list(ICONS) + list(GEM_ART) + list(SCYTHES)
     for n in names:
         render(n).save(ITEM / f"{n}.png")
     return len(names)
