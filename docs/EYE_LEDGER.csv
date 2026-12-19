@@ -70,11 +70,8 @@ item,ascendant_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel
 item,ascendant_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
 item,ascendant_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,ascension_sigil,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
-item,barkskin_salve,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
-item,beast_draught,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
 item,beast_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
-item,blaze_sash,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
 item,blood_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
 item,bloodrose_clasp,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
@@ -87,7 +84,6 @@ item,cinnabar,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven 
 item,codex_dawn,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
 item,codex_frost,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
 item,codex_vesper,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
-item,crimson_cincture,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
 item,crimson_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,dawn_sigil,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
@@ -141,7 +137,6 @@ item,gehenite_arbalest_pulling_0,OK,"round eight: prod is a wooden arc with iron
 item,gehenite_arbalest_pulling_1,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,gehenite_arbalest_pulling_2,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,gehenite_arbalest_standby,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
-item,gehenite_girdle,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
 item,gehenite_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,gehenite_reaper,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,gehenite_warbow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
@@ -201,7 +196,6 @@ item,oath_thornhide,OK,"faction oath charter, own silhouette per faction, seen a
 item,oath_vesper,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,owlsight_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,pact_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
-item,pelt_girdle,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
 item,pepperbox_revolver,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,presa,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,raw_gehenite,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
@@ -211,7 +205,6 @@ item,reaper_scythe,OK,"round eight: redrawn on vanilla's tool construction (one 
 item,repeating_crossbow,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,rimeheart_amulet,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,ripper_cleaver,weak,round eight: reads as a cleaver but the head is a flat grey slab; area 70 against the axe's 60,2026-12-19
-item,rootstone,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
 item,rosewater_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,royal_garnet,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,royal_vintage,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
@@ -232,7 +225,6 @@ item,sunburst_pin,OK,"faction oath charter, own silhouette per faction, seen at 
 item,sunlance,weak,not redrawn in round eight: sunlance and moonclaw still FAIL the metric and were not touched,2026-12-19
 item,sunstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
-item,umbral_quartz,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
 item,vampire_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,veil_charm,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,veil_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
@@ -243,7 +235,6 @@ item,vintage_mist,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-
 item,vintage_noble,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,vintage_sire,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,void_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
-item,wildheart_salve,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
 item,wolfsbane_flask,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,yew_longbow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
 item,rune_vitae,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
@@ -378,4 +369,13 @@ item,rune_shade,OK,"round eight: own silhouette, grained stone, glyph with a dro
 item,rune_shade_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
 item,rune_shade_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
 item,rune_shade_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
-item,blank_rune,OK,"round eight: unmarked slab with the same grain and bevel plus chisel guide ticks",2026-12-19
+item,blank_rune,OK,round eight: unmarked slab with the same grain and bevel plus chisel guide ticks,2026-12-19
+item,barkskin_salve,OK,"round eight: bark pot with moss on the lid; was a tin lid; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,beast_draught,OK,"round eight: corked flask with a fang in the red liquid; was a log; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,blaze_sash,OK,"round eight: belt loop of flame scales with spikes; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,crimson_cincture,OK,"round eight: belt loop with a gold ruby buckle; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,gehenite_girdle,OK,"round eight: iron belt loop with a purple gem; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,pelt_girdle,OK,"round eight: belt loop with a bone buckle and fur tufts; was a flat bar the full icon width; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,rootstone,OK,"round eight: mossy stone knuckle bound by roots; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,umbral_quartz,OK,"round eight: two-prism crystal cluster with a dark base; was a flat hexagon; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,wildheart_salve,OK,"round eight: tied jar of green salve; was a ball; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19

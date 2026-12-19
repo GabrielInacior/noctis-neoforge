@@ -9,6 +9,11 @@ Family 1, the weak list of round seven (the orchestrator's review):
 - **Eye ledger.** 13 ashlars, 6 guns, 13 crossbow frames, 5 books, 2 nuggets set to OK; dragonmouth and eclipse_handcannon stay weak (muddy stock, lumpy muzzle).
 - **Not done in this family:** in-game check (see the end of this section for where it was done).
 
+Family 3b, belts, weak potions, two gems (`tools/tex8_trinkets.py`):
+
+- **Implemented.** pelt_girdle, crimson_cincture, blaze_sash and gehenite_girdle were flat bars the full width of the icon; now each is a belt laid in a loop with its own front plate (bone, gold ruby, flame-gold, iron with a violet gem), a hanging tail, fur tufts on the pelt and spikes on the blaze sash. beast_draught (a log) is a corked flask with a fang in the liquid, wildheart_salve (a ball) a tied jar of green salve, barkskin_salve (a tin lid) a bark pot with moss. umbral_quartz is a two-prism cluster on a dark base, rootstone a mossy knuckle bound by roots.
+- **Measured / ledger.** Items 506 to 511 of 817 PASS. The nine are OK by eye at 10x beside vanilla's lead, saddle, bottles, amethyst, quartz and lapis. Still not touched: grave_dust and the dust icons (they read, only the metric flags them), the remaining rings, charms and trinkets (54 FAIL), glass beyond the emblem windows, flesh and bone, pustule, ossuary wall, patterned cloth.
+
 Family 3a, runes (129 icons plus blank_rune):
 
 - **Implemented.** `tools/tex8_runes.py` (glyphs and 33 silhouettes from `runes6.py`): tablets 6 percent larger, a grained body of neighbouring tones, an outline in the stone's own dark step (lighter on the lit side) instead of near black, a one pixel drop shadow under every glyph pixel, qualities rebuilt on top (cracked, flawless, radiant). Glyphs redrawn bolder for aegis (shield with a cross), gloam (crescent), shade (eye), feather (quill), ward (algiz), tide (waves); hex, barrow, powder and sigil glyphs brightened (they sank into the violet stone at 1:1). `blank_rune` is an unmarked slab with chisel ticks. Yardstick: 13 cut-stone runes against vanilla's small gems, the other 20 tablets against sherds and templates.

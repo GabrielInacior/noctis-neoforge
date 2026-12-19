@@ -8333,24 +8333,23 @@
 "item/barkskin_salve": [
 "FAIL",
 [
-"tones-",
-"iso-",
-"coh+",
-"step-",
-"eye"
-],
-1.25
-],
-"item/beast_draught": [
-"FAIL",
-[
-"tones-",
 "ramp-",
 "area+",
 "coh+",
-"light-"
+"contr-",
+"hue-"
 ],
-3.3
+2.07
+],
+"item/beast_draught": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+",
+"light+"
+],
+1.19
 ],
 "item/beast_oil": [
 "PASS",
@@ -8449,10 +8448,10 @@
 [
 "tones+",
 "ramp+",
-"area+",
-"hue+"
+"hue+",
+"rim-"
 ],
-1.18
+1.8
 ],
 "item/bloated_corpse_spawn_egg": [
 "PASS",
@@ -8860,14 +8859,13 @@
 0.7
 ],
 "item/crimson_cincture": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "ramp+",
-"area+",
-"hue+"
+"iso-"
 ],
-2.67
+0.34
 ],
 "item/crimson_scythe": [
 "FAIL",
@@ -10664,15 +10662,13 @@
 1.99
 ],
 "item/gehenite_girdle": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "ramp+",
-"area+",
-"contr+",
-"rim-"
+"iso-"
 ],
-1.25
+0.34
 ],
 "item/gehenite_ingot": [
 "FAIL",
@@ -12277,11 +12273,9 @@
 "FAIL",
 [
 "tones+",
-"ramp+",
-"area+",
-"contr+"
+"ramp+"
 ],
-3.02
+1.05
 ],
 "item/pelt_totem": [
 "FAIL",
@@ -12478,12 +12472,12 @@
 4.34
 ],
 "item/rootstone": [
-"FAIL",
+"PASS",
 [
-"hue-",
-"eye"
+"iso-",
+"coh+"
 ],
-1.0
+0.23
 ],
 "item/rose_oath": [
 "PASS",
@@ -15714,14 +15708,13 @@
 1.86
 ],
 "item/umbral_quartz": [
-"FAIL",
+"PASS",
 [
 "iso-",
 "coh+",
-"hue-",
-"eye"
+"hue-"
 ],
-1.0
+1.09
 ],
 "item/umbral_quartz_clasp": [
 "PASS",
@@ -16031,14 +16024,13 @@
 "FAIL",
 [
 "tones-",
-"area-",
+"area+",
+"iso-",
 "coh+",
 "step-",
-"hue-",
-"rim-",
-"eye"
+"rim-"
 ],
-1.92
+2.81
 ],
 "item/willow_wretch_spawn_egg": [
 "PASS",
