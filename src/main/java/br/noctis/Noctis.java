@@ -150,6 +150,8 @@ public class Noctis {
     Ladder.init();
     Raids.init();
     Nemesis.init();
+    QuestFamilies.init();
+    SceneTalk.init();
     NemesisBody.init();
     NemesisVerbs.init();
     NemesisTalk.init();

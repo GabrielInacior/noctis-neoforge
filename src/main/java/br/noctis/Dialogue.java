@@ -229,6 +229,7 @@ final class Dialogue {
 
   /** An answer from a client. Everything it claims is checked here. */
   static Result choose(ServerPlayer p, int session, int step, int index, boolean confirmed) {
+    if (SceneTalk.owns(session)) return SceneTalk.choose(p, session, step, index, confirmed);
     var s = SESSIONS.get(p.getUUID());
     if (s == null) {
       DialogueNet.send(p, View.close());
@@ -425,11 +426,12 @@ final class Dialogue {
           if (held > 0 || p.isCreative()) acts.add(act(T.tr("I brought what you asked for."), tag, () -> deliver(p, d, s, q)));
           else acts.add(locked(T.tr("I brought what you asked for."), tag, T.tr("You carry no %s. They want %s more.", item, want)));
         }
-        if (o != null && o.kind == Kind.TALK_TO)
+        if (o != null && o.kind == Kind.TALK_TO && !QuestFamilies.owns(q.template))
           acts.add(act(T.tr("I came here to say that I am sorry."), T.tr("Quest"), () -> {
             Quests.talk(p, d.getUUID(), o.key);
             reply(p, d, s, DialogueQuests.text(q, "ready"), DialogueQuests.summary(p, q), DialogueQuests.slots(p, q));
           }));
+        QuestFamilies.acts(p, d, o, q, acts);
         acts.add(act(T.tr("About the work: %s", title), T.tr("Quest"), () -> reply(p, d, s, DialogueQuests.text(q, "progress"), DialogueQuests.summary(p, q), DialogueQuests.slots(p, q))));
       }
     }
@@ -462,6 +464,7 @@ final class Dialogue {
       acts.add(act(T.tr("What is the news?"), null, () -> reply(p, d, s, line(s, tone(d, "gossip"), "{fact}"), Component.empty(), null)));
       acts.add(act(T.tr("Show me what you have."), T.tr("Trade"), () -> trade(p, d)));
     }
+    if (open) SceneTalk.acts(p, d, acts);
     acts.add(act(T.tr("Farewell."), null, () -> close(p)));
     return new Page(null, false, line, note, slots, acts);
   }

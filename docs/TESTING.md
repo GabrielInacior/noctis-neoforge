@@ -1,5 +1,10 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Quest families and audience scenes (19/12/2026)
+
+- Test-only: `BacklogTest`, 389 checks, 0 failed; the five families, boss parley, audience scenes and the wander meetings of the Limiar.
+- Not verified: an escort walked in the client, a defence with a real raid, a masquerade witness, a rivalry choice, a succession; the audience from a house Elder in play; multiplayer.
+
 ## Realms: Limiar werewolf country and vampire Gehena (19/12/2026, branch wt/realms)
 
 - **Observed (real client, natural generation, `-PnoctisPreview -PnoctisNatural`, seeds 26012026 and 777):** the Limiar tour (eight biomes, aerial and ground) shows real relief, a night-blue palette, mixed ground, moon triliths, rune stones and totems; the Gehena tour shows the blood haze on every biome; the Pack Camp, Moon Shrine, Wolf Den, Moonhowl Circle, Thornhide Grove and Ashen Warren were found by the real generator in the Limiar (and not in Gehena); the Blood Ossuary, Blood Font and Vampire Graveyard in Gehena. `run/logs/latest.log` had 0 "Missing model" lines in both structure captures. Images: `docs/gallery/realms-*`.

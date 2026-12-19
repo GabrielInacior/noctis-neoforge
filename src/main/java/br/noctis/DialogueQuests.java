@@ -27,14 +27,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /**
  * The generator of the playable slice (docs/DIALOGUE.md, phase D4): it turns what the world knows about a resident's faction into a
  * quest offer, and puts into the world what the quest points at (the body of a Nemesis target, a lost relic) when the player gets
- * there. The families that can be finished today are {@link #FAMILIES}; the other five of the design need systems that do not exist
- * yet (a following escort, a raid on demand, scripted witnesses and seats). Also the words of a quest: the text bank variant of each
+ * there. The five families that need more than that (an escort, a siege, a witness, two kinds of choice) have their mechanics in
+ * {@link QuestFamilies}. Also the words of a quest: the text bank variant of each
  * part, its slots, the objective lines and the reward line.
  */
 final class DialogueQuests {
   private DialogueQuests() {}
 
-  static final List<String> FAMILIES = List.of("hunt", "bounty", "supply", "cull", "relic", "funeral", "amends");
+  static final List<String> FAMILIES = List.of("hunt", "bounty", "supply", "cull", "relic", "funeral", "amends", "escort", "defence", "masquerade", "rivalry", "succession");
   private static final String[] TONE = {"house", "pack", "order"};
 
   /** Creatures a cull may name, with the plural the texts need. */
@@ -107,6 +107,7 @@ final class DialogueQuests {
     if (Web.level(p) > 12) out.put("relic", role == 3 ? 8 : 3);
     if (mourned(s, f) != null) out.put("funeral", (role == 3 ? 6 : 2) + Math.max(0, -conscience) * 2);
     if (brain.grudge(p.getUUID(), f) >= 10) out.put("amends", 14 + Math.max(0, -conscience) * 3);
+    QuestFamilies.weights(p, d, out);
     return out;
   }
 
@@ -151,6 +152,7 @@ final class DialogueQuests {
   /** An offer of one family from this resident, or null when the world or the player has nothing to build it from. */
   static Quest offer(ServerPlayer p, Denizen d, String family) {
     if (!Quests.enabled() || !FAMILIES.contains(family)) return null;
+    if (QuestFamilies.owns(family)) return QuestFamilies.offer(p, d, family);
     var s = Quests.server(p);
     var brain = WorldBrain.get(s);
     int f = d.faction();
@@ -282,6 +284,7 @@ final class DialogueQuests {
     m.put("days", Component.literal(Integer.toString(Math.max(1, q.days))));
     m.put("reward", reward(q));
     m.put("fact", T.tr("Nobody who knows more is willing to say it."));
+    QuestFamilies.slots(q, m);
     return m;
   }
 
@@ -302,6 +305,8 @@ final class DialogueQuests {
 
   /** One objective as the Journal and the tracker show it (without the counter). */
   static Component describe(Quest q, Objective o) {
+    var own = QuestFamilies.describe(q, o);
+    if (own != null) return own;
     return switch (o.kind) {
       case KILL_MOB -> T.tr("Slay %s", plural(o.key));
       case DELIVER_ITEM -> T.tr("Bring %s to %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName(), giver(q));
@@ -336,6 +341,7 @@ final class DialogueQuests {
 
   /** Once a second for a player with a book: the body of a hunted Nemesis and a lost relic appear when the player comes near. */
   static void tickPlayer(MinecraftServer s, ServerPlayer p, QuestData.Book b, long now) {
+    QuestFamilies.tick(s, p, b, now);
     for (var q : b.quests) {
       if (q.state != State.ACTIVE || q.param("radius").isEmpty()) continue;
       var o = current(q);
