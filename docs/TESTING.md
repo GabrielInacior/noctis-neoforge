@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round six: glass translucency, scythes in first person (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_glass.py` (stained glass alpha 104 field, 163 frame; `sorrow_ice` alpha 190), `tools/check.py` alpha check, `tools/held.py` `scythe_hold`, `Tex5Showcase` scenes `glass` and `fps`.
+Observed in the real client (flat world, noon, `-PnoctisShowcase=tex5`): before, the 13 faction windows read as solid coloured blocks, only the white concrete column behind them showed through; after, they let the white and black columns and the sky show through the way vanilla's red and blue stained glass do beside them, with the emblem, frame and gleams still visible (`docs/gallery/tex6-glass-after-a.png`, `-b.png`, `-panes.png`). Panes connect and read as thin glass. `sorrow_ice` next to vanilla ice and packed ice: translucent, the backdrop shows. First person, standing: all five scythes show the long snath and the crescent; during the attack swing the weapon lies along the bottom of the screen with the crescent at its far end (same engine behaviour as for any long item) and now stays more readable (`tex6-scythes-fp-after.png`).
+Measured: comparative totals unchanged (blocks 490 of 892, icons 508 of 817). `python tools/check.py` and `python tools/i18n_check.py` clean.
+Not verified: glass at night with `light_emission` 15 (the windows glow by design), windows inside the real structures and against a Gehena or Limiar sky, the glass in the owner's installed jar (needs a new build), the scythes with a shield or two items in the off hand, left-handed players (the left-hand display is the mirror of the right and was computed, not seen), the swing at a different FOV or with view bobbing off.
+
 ## Texture round five: planks, trapdoors, doors, metal decor, stone, codices, first look at the real game (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex5_planks.py` (hall woods, 5 planks, 8 trapdoors, 16 door faces), `tex5_metal.py` (9 faces), `tex5_grain.py` (10 stone faces), `icon_codex.py` (3 icons), `tex5_sheet.py`, `tex5_dump.py`, the preview scene `Tex5Showcase` (`-PnoctisPreview -PnoctisShowcase=tex5`, script `run/tex5.txt`), `compare.py --list`, and 24 armour icons restored from before the palette merge.

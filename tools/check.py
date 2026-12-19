@@ -137,6 +137,64 @@ if dm.is_file():
   assert png_size(base)==png_size(cur),('density changed the size of',stem)
  if stale:print(f"WARNING {len(stale)} block textures changed since the density pass (run python tools/density.py):",', '.join(stale[:6]))
  else:print(f"{len(man)} block textures densified and up to date")
+# Glass keeps its translucency (round six): a stained-glass window drawn at alpha 170 to 240 under a translucent render type read as an opaque coloured block
+# in the game.  Vanilla's stained glass is alpha 102 on 191 of 256 pixels with a 163 frame, and vanilla ice is alpha 190 everywhere.
+import zlib
+def png_alpha(p):
+ """Alpha channel of an 8-bit PNG as a list of 256..n values (standard library only); None when the file has no alpha at all."""
+ b=p.read_bytes();assert b[:8]==b'\x89PNG\r\n\x1a\n',p
+ i,idat,plte,trns=8,b'',b'',b''
+ while i<len(b):
+  n=int.from_bytes(b[i:i+4],'big');t=b[i+4:i+8];d=b[i+8:i+8+n];i+=12+n
+  if t==b'IHDR':w,h,depth,ct=int.from_bytes(d[:4],'big'),int.from_bytes(d[4:8],'big'),d[8],d[9]
+  elif t==b'IDAT':idat+=d
+  elif t==b'PLTE':plte=d
+  elif t==b'tRNS':trns=d
+ if ct in (0,2):return None
+ assert depth==8 or ct==3,(p,depth,ct)
+ bpp={4:2,6:4,3:1}[ct];row=w*bpp if depth==8 else (w*depth+7)//8
+ raw=zlib.decompress(idat);out=[];prev=bytearray(row);pos=0
+ for _ in range(h):
+  f=raw[pos];line=bytearray(raw[pos+1:pos+1+row]);pos+=1+row
+  for x in range(row):
+   a=line[x-bpp] if x>=bpp else 0;c=prev[x-bpp] if x>=bpp else 0;u=prev[x]
+   if f==1:line[x]=(line[x]+a)&255
+   elif f==2:line[x]=(line[x]+u)&255
+   elif f==3:line[x]=(line[x]+(a+u)//2)&255
+   elif f==4:
+    pa,pb,pc=abs(u-c),abs(a-c),abs(a+u-2*c);line[x]=(line[x]+(a if pa<=pb and pa<=pc else u if pb<=pc else c))&255
+  prev=line
+  if ct==6:out+=line[3::4]
+  elif ct==4:out+=line[1::2]
+  elif depth==8:out+=[trns[v] if v<len(trns) else 255 for v in line]
+  else:
+   bits=[(line[k//(8//depth)]>>(8-depth*(k%(8//depth)+1)))&(2**depth-1) for k in range(w)]
+   out+=[trns[v] if v<len(trns) else 255 for v in bits]
+ return out
+bad=[]
+for p in sorted((a/'textures/block').glob('*.png')):
+ n=p.stem
+ stained=re.fullmatch(r'[a-z]+_stained_glass',n);edge=re.fullmatch(r'[a-z]+_stained_glass_pane_top',n)
+ if not (stained or edge or n=='sorrow_ice'):continue
+ al=png_alpha(p)
+ if al is None:bad.append((n,'no alpha channel'));continue
+ part=[v for v in al if 0<v<255]
+ if not part:bad.append((n,'no translucent pixel'))
+ elif stained and (sum(1 for v in al if 60<=v<=135)<len(al)*4//10 or max(al)>200):bad.append((n,'under 40 percent of the pixels at vanilla stained-glass alpha (60 to 135), or a pixel above 200; it would read opaque'))
+ elif n=='sorrow_ice' and max(al)>200:bad.append((n,'ice must stay at vanilla ice alpha (190)'))
+# every texture a translucent block model draws, other than particle and cutout props, keeps the same promise when it is named glass
+for m in sorted((a/'models/block').glob('*.json')):
+ j=read(m)
+ if j.get('render_type')!='minecraft:translucent':continue
+ for k,v in j.get('textures',{}).items():
+  tn=v.split(':')[-1].split('/')[-1]
+  if k=='particle' or not re.search(r'glass|_ice$|chalice|_moon$|_sun$',tn) or tn in ('mirror_glass',):continue
+  f=a/'textures/block'/(tn+'.png')
+  if f.is_file():
+   al=png_alpha(f)
+   if al is None or not any(0<x<255 for x in al):bad.append((m.stem+' uses '+tn,'translucent render type on a texture with no translucent pixel'))
+assert not bad,('glass or ice that would render opaque',sorted(set(bad))[:12])
+print('glass and ice textures translucent where vanilla\'s are')
 if len(sys.argv)>1:
  with zipfile.ZipFile(sys.argv[1]) as jar:
   assert not jar.testzip()

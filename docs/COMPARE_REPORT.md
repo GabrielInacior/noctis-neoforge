@@ -151,13 +151,13 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | block | salon_ashen_glass_off | glass and panes | tinted_glass | ramp+ span+ contr+ step+ | 9.8 |
 | block | salon_frost_rug_corner | cloth and rugs | gray_wool | tones- ramp+ span+ contr+ step- cl+ hue+ | 9.8 |
 | block | vesper_banner | cloth and rugs | red_wool | tones- span+ contr+ step- cl+ hue+ | 9.6 |
-| block | bjorn_stained_glass | glass and panes | red_stained_glass | span+ contr+ cl- | 9.5 |
 | item | rune_gale_flawless | runes | netherite_upgrade_smithing_template | ramp+ area- contr+ hue- light- rim- | 9.5 |
 | item | rune_thorn_flawless | runes | netherite_upgrade_smithing_template | tones- ramp+ area- contr+ hue- light- rim- | 9.5 |
 | block | salon_cinder_sign | cloth and rugs | brown_wool | tones- span+ step- cl+ hue+ | 9.5 |
 | block | ice_stalactite | ice and snow | snow | span+ step- cl+ | 9.4 |
 | block | ice_stalagmite | ice and snow | snow | span+ step- cl+ | 9.4 |
 | item | rune_venom_flawless | runes | angler_pottery_sherd | ramp+ area- contr+ rim- | 9.4 |
+| block | bjorn_stained_glass | glass and panes | red_stained_glass | span+ contr+ cl- | 9.3 |
 | item | rune_sol_flawless | runes | netherite_upgrade_smithing_template | area- contr+ step- hue+ light- rim- | 9.3 |
 | block | salon_thorn_sign | cloth and rugs | gray_wool | tones- span+ step- cl+ hue+ | 9.2 |
 | block | salon_vesper_rug_edge | cloth and rugs | brown_wool | ramp+ span+ contr+ step- cl+ hue+ | 9.2 |
@@ -167,7 +167,6 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | item | rune_lunar_radiant | runes | angler_pottery_sherd | ramp+ area- contr+ step- hue+ rim+ | 9.0 |
 | block | salon_frost_rug_edge | cloth and rugs | gray_wool | ramp+ span+ contr+ cl+ hue+ | 9.0 |
 | block | salon_penitent_sign | cloth and rugs | brown_wool | tones- span+ contr+ step- cl+ hue+ | 9.0 |
-| block | lilin_stained_glass | glass and panes | glass_pane_top | span+ contr+ hue+ | 8.9 |
 | block | spiritwisp_block | saplings, crops, plants | sweet_berry_bush_stage3 | tones+ ramp+ span+ contr+ step+ cl- | 8.9 |
 | block | dawn_banner | cloth and rugs | brown_wool | tones- span+ step- cl+ hue+ | 8.8 |
 | block | salon_cinder_rug_edge | cloth and rugs | brown_wool | ramp+ span+ contr+ cl+ hue+ | 8.8 |
@@ -177,6 +176,7 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | item | rune_thorn | runes | netherite_upgrade_smithing_template | tones- ramp- area- contr+ hue- light- rim- | 8.7 |
 | item | ascendant_upgrade_template | upgrade templates | netherite_upgrade_smithing_template | area- coh+ contr+ step- hue+ light- | 8.7 |
 | item | rune_sanguis_flawless | runes | angler_pottery_sherd | tones+ ramp+ area- iso+ contr+ step- hue+ light- rim- | 8.7 |
+| block | lilin_stained_glass | glass and panes | glass_pane_top | span+ contr+ step+ hue+ | 8.7 |
 | block | ossuary_wall | bricks and ashlar | tuff_bricks | span+ contr+ step- hue+ | 8.6 |
 | block | vesper_hall_parchment | cloth and rugs | brown_wool | tones- span+ contr+ step- cl+ | 8.6 |
 | block | velvet_throne_crest | cloth and rugs | red_wool | tones- span+ step- cl+ hue+ | 8.5 |
@@ -194,6 +194,7 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | block | salon_ashen_rug_center | cloth and rugs | brown_wool | ramp+ span+ contr+ hue+ | 8.0 |
 | item | rune_gale | runes | netherite_upgrade_smithing_template | tones- area- contr+ step- hue- light- rim- | 8.0 |
 | block | salon_frost_glass_off | glass and panes | tinted_glass | ramp+ span+ contr+ hue+ | 8.0 |
+| block | grave_stained_glass | glass and panes | glass_pane_top | span+ contr+ step+ cl- | 7.9 |
 | block | bjorn_hall_parchment | cloth and rugs | brown_wool | tones- span+ contr+ step- cl+ | 7.9 |
 | block | dawn_hall_parchment | cloth and rugs | brown_wool | tones- span+ contr+ step- cl+ hue+ | 7.9 |
 | item | rune_venom | runes | netherite_upgrade_smithing_template | tones- area- contr+ rim- | 7.8 |
@@ -211,21 +212,20 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | block | strigoi_banner | cloth and rugs | brown_wool | tones- span+ step- cl+ | 7.5 |
 | block | moonhowl_banner | cloth and rugs | white_wool | tones- span+ step- cl+ hue+ | 7.5 |
 | block | blood_cauldron_bottom | metal and mineral blocks | netherite_block | tones- ramp- span- contr- cl+ hue- | 7.4 |
+| block | frost_stained_glass | glass and panes | glass_pane_top | span+ contr+ step+ | 7.4 |
 | item | rune_feather | runes | netherite_upgrade_smithing_template | area- coh+ contr+ step- hue- light- rim- | 7.4 |
 | item | rune_sol_radiant | runes | angler_pottery_sherd | area- contr+ hue+ light- rim+ | 7.4 |
 | item | rune_fang_cracked | runes | netherite_upgrade_smithing_template | area- coh- contr+ hue- light- rim- | 7.3 |
 | block | salon_cinder_carpet | cloth and rugs | brown_wool | tones- span+ contr+ hue+ | 7.3 |
 | item | eternal_bjorn_helmet | helmets | iron_helmet | tones+ ramp+ coh- contr+ | 7.2 |
-| block | grave_stained_glass | glass and panes | glass_pane_top | span+ contr+ | 7.2 |
 | item | rune_leech_cracked | runes | netherite_upgrade_smithing_template | area- iso+ coh- contr+ hue- light- rim- | 7.1 |
 | item | rune_haste_flawless | runes | angler_pottery_sherd | ramp+ area- contr+ step- light- rim- | 7.1 |
 | block | skull_spike | flesh, bone and organic | netherrack | ramp+ span+ step- cl+ | 7.1 |
-| block | dawn_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 7.1 |
+| block | dawn_stained_glass | glass and panes | red_stained_glass | span+ contr+ cl- | 7.1 |
 | block | bjorn_hall_rug | cloth and rugs | gray_wool | tones- ramp+ span+ contr+ hue+ | 7.1 |
 | item | rune_vitae | runes | angler_pottery_sherd | tones- area- iso- contr+ hue+ light- rim- | 7.0 |
 | block | salon_ashen_rug_corner | cloth and rugs | black_wool | tones- ramp+ span+ contr+ step- cl+ | 7.0 |
 | block | salon_runedim | furniture, signs and decor | smithing_table_front | tones- ramp- span- contr- step- cl+ hue- | 6.9 |
-| block | frost_stained_glass | glass and panes | glass_pane_top | span+ contr+ | 6.9 |
 | item | eternal_upgrade_template | upgrade templates | netherite_upgrade_smithing_template | area- iso- coh+ contr+ hue+ light- rim+ | 6.9 |
 | item | rune_leech | runes | netherite_upgrade_smithing_template | tones- area- contr+ rim- | 6.8 |
 | item | rune_thorn_radiant | runes | angler_pottery_sherd | tones- ramp+ area- hue+ light+ rim+ | 6.8 |
@@ -238,19 +238,26 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | block | howl_stone_side | stone | tuff | span+ cl+ hue+ | 6.6 |
 | block | salon_thorn_awning | cloth and rugs | red_wool | tones+ ramp+ span+ contr+ hue+ | 6.6 |
 | item | rune_shade_radiant | runes | angler_pottery_sherd | area- iso- contr+ step- hue+ rim+ | 6.6 |
-| block | draugr_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 6.6 |
+| block | vesper_stained_glass | glass and panes | red_stained_glass | span+ contr+ step+ | 6.6 |
+| block | moonhowl_stained_glass | glass and panes | glass_pane_top | span+ contr+ step+ | 6.6 |
 | item | rune_sigil | runes | netherite_upgrade_smithing_template | area- iso+ contr+ light- rim- | 6.6 |
 | item | rune_lupus_flawless | runes | netherite_upgrade_smithing_template | ramp+ area- contr+ light- rim- | 6.6 |
 | item | rune_tide_flawless | runes | netherite_upgrade_smithing_template | ramp+ area- contr+ rim- | 6.5 |
+| block | draugr_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 6.5 |
 | item | rune_stag_radiant | runes | angler_pottery_sherd | area- iso+ contr+ hue+ rim+ | 6.5 |
+| block | bloodmaw_stained_glass | glass and panes | red_stained_glass | span+ contr+ step+ | 6.5 |
+| block | nightblade_stained_glass | glass and panes | glass_pane_top | span+ contr+ step+ | 6.5 |
 | block | alchemists_bench_vials | wooden furniture | oak_planks | step- cl+ hue+ | 6.5 |
+| block | gunwarden_stained_glass | glass and panes | red_stained_glass | span+ contr+ step+ | 6.4 |
+| block | arcanum_stained_glass | glass and panes | tinted_glass | span+ contr+ step+ | 6.4 |
 | block | salon_dawn_carpet | cloth and rugs | white_wool | tones- ramp+ span+ contr+ step- hue+ | 6.4 |
+| block | thornhide_stained_glass | glass and panes | red_stained_glass | span+ contr+ step+ | 6.3 |
 | block | reliquary_side | furniture, signs and decor | loom_front | span+ contr+ step- cl+ hue+ | 6.3 |
 | block | salon_pale_rug_edge | cloth and rugs | gray_wool | ramp+ span+ contr+ step- cl+ hue+ | 6.3 |
-| block | strigoi_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 6.2 |
 | item | rune_frenzy_flawless | runes | netherite_upgrade_smithing_template | ramp+ area- contr+ step- hue+ rim- | 6.2 |
 | block | salon_vesper_carpet | cloth and rugs | red_wool | ramp+ span+ contr+ hue+ | 6.2 |
 | item | rune_vitae_cracked | runes | netherite_upgrade_smithing_template | tones- area- iso- contr+ light- | 6.2 |
+| block | strigoi_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 6.1 |
 | item | rune_gale_radiant | runes | angler_pottery_sherd | ramp+ area- contr+ hue+ | 6.1 |
 | block | sable_log_top | log ends | dark_oak_log_top | tones- span- contr- step+ cl+ hue- | 6.1 |
 | block | sanguine_anvil_top | metal and mineral blocks | netherite_block | tones- ramp- span- contr- cl+ | 6.1 |
@@ -260,26 +267,19 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 | item | codex_frost | books, tomes and scrolls | paper | tones+ ramp+ area+ contr+ light+ rim- | 5.9 |
 | block | salon_dawn_awning | cloth and rugs | white_wool | ramp+ span+ contr+ cl+ hue+ | 5.9 |
 | item | rune_lupus_radiant | runes | angler_pottery_sherd | ramp+ area- iso- contr+ hue+ light- rim+ | 5.9 |
-| block | vesper_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 5.9 |
 | item | rune_ember_cracked | runes | netherite_upgrade_smithing_template | tones- area- contr+ light- rim- | 5.9 |
 | item | rune_umbra_flawless | runes | netherite_upgrade_smithing_template | area- iso- coh+ contr+ step- rim- | 5.9 |
 | item | rune_haste | runes | angler_pottery_sherd | tones- area- iso- contr+ step- light- rim- | 5.9 |
 | block | velvet_throne_dais | cloth and rugs | brown_wool | tones- cl+ | 5.9 |
 | block | salon_ashen_rug_edge | cloth and rugs | gray_wool | tones- ramp+ span+ contr+ cl+ | 5.8 |
 | item | rune_briar_flawless | runes | netherite_upgrade_smithing_template | ramp+ area- contr+ step- rim- | 5.8 |
-| block | moonhowl_stained_glass | glass and panes | glass_pane_top | span+ contr+ | 5.8 |
-| block | bloodmaw_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 5.8 |
 | block | salon_pale_rug_center | cloth and rugs | gray_wool | ramp+ span+ contr+ step- hue+ | 5.8 |
 | item | rune_sanguis | runes | netherite_upgrade_smithing_template | area- hue+ light- rim- | 5.8 |
 | item | rune_briar_radiant | runes | angler_pottery_sherd | ramp+ area- contr+ step- hue+ rim+ | 5.7 |
 | item | rune_venom_radiant | runes | angler_pottery_sherd | area- contr+ hue+ rim+ | 5.7 |
 | item | rune_frenzy_radiant | runes | angler_pottery_sherd | area- contr+ step- hue+ rim+ | 5.7 |
-| block | nightblade_stained_glass | glass and panes | glass_pane_top | span+ contr+ | 5.7 |
 | item | rune_leech_radiant | runes | angler_pottery_sherd | area- hue+ light+ rim+ | 5.6 |
 | item | eternal_arcanum_chestplate | chestplates | chainmail_chestplate | tones+ ramp+ area+ hue+ | 5.6 |
-| block | gunwarden_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 5.6 |
-| block | arcanum_stained_glass | glass and panes | glass_pane_top | span+ contr+ | 5.6 |
-| block | thornhide_stained_glass | glass and panes | red_stained_glass | span+ contr+ | 5.5 |
 | block | salon_frost_carpet | cloth and rugs | gray_wool | tones- ramp+ span+ contr+ cl+ hue+ | 5.5 |
 | item | rune_ember | runes | angler_pottery_sherd | area- contr+ hue+ light- rim- | 5.5 |
 | block | obsidian_stalactite | furniture, signs and decor | smithing_table_front | tones- ramp- span- contr- cl+ | 5.5 |
@@ -784,3 +784,4 @@ The rule is: the metric serves the eye. Where they disagree the eye wins, the di
 7. **Patterned rugs, banners, books of cloth** fail `span+` against plain wool; they are pictures. **Faction stained glass** is an emblem, vanilla's is one flat colour.
 8. **Ores** read thinner than vanilla's in the real game although the metric passes: coverage is not gated.
 9. **Illustrated stones** (howl stone side and top, bloodstone block, gilded nightstone, profane obsidian): the emblem or glow pixels are the design; vanilla stone is the wrong yardstick.
+10. **Faction stained glass (round six).** The emblem windows still FAIL `span+ contr+` against vanilla's flat glass. Left as drawn: in the real client they are translucent like vanilla's (alpha 104 field, 163 frame) and the emblem carries the faction. The metric measures RGB only, so it cannot see the alpha that makes glass glass; `tools/check.py` now checks the alpha directly. Round four's version was drawn to the metric and still rendered as an opaque block in the game: the metric alone is not enough for glass.

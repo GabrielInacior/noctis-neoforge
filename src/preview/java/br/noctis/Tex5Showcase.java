@@ -13,9 +13,10 @@ import net.minecraft.world.level.GameType;
 
 /** Capture scene for the texture round-five review, driven by run/tex5.txt (one shot per line, '#' comments):
  *  "blocks <over|gehena|limiar> <wall|top> id id ..." builds 3x3 panels (ids starting "m:" are vanilla) on a platform in that dimension;
+ *  "blocks over glass ids" is a wall of 3x3 panels with white concrete behind the left column and black behind the right one (translucency check);
  *  "hotbar item1 .. item9" fills the hotbar with noctis items (or m:vanilla) in survival and shoots the HUD;
  *  "inv item1 .. itemN" fills the inventory and opens the inventory screen;
- *  "held fp|tp item" holds one item and shoots first person or third person (front).
+ *  "held fp|fps|tp item" (fps = first person with an attack swing, two extra shots) holds one item and shoots first person or third person (front).
  *  -PnoctisShowcase=tex5. Never shipped. */
 final class Tex5Showcase {
   static final int PY = 200, Z0 = 20;
@@ -58,6 +59,7 @@ final class Tex5Showcase {
   static void build(ServerPlayer p, String[] t) {
     String d = t[1];
     boolean top = t[2].equals("top");
+    boolean glass = t[2].equals("glass");
     int Y = baseY(d);
     String in = "execute in " + dimId(d) + " run ";
     cmd(p, in + "fill -20 " + (Y - 1) + " 10 40 " + (Y + 10) + " 45 air");
@@ -65,7 +67,12 @@ final class Tex5Showcase {
     for (int i = 3; i < t.length; i++) {
       int k = i - 3, col = k % 4, row = k / 4, x = col * 4 - 8;
       String b = item(t[i]);
-      if (top) {
+      if (glass) {
+        int y = Y + (1 - row) * 4;
+        cmd(p, in + "fill " + x + " " + y + " " + (Z0 + 1) + " " + x + " " + (y + 2) + " " + (Z0 + 1) + " minecraft:white_concrete");
+        cmd(p, in + "fill " + (x + 2) + " " + y + " " + (Z0 + 1) + " " + (x + 2) + " " + (y + 2) + " " + (Z0 + 1) + " minecraft:black_concrete");
+        cmd(p, in + "fill " + x + " " + y + " " + Z0 + " " + (x + 2) + " " + (y + 2) + " " + Z0 + " " + b);
+      } else if (top) {
         int z = Z0 + row * 4;
         cmd(p, in + "fill " + x + " " + (Y - 1) + " " + z + " " + (x + 2) + " " + (Y - 1) + " " + (z + 2) + " " + b);
       } else {
@@ -136,7 +143,8 @@ final class Tex5Showcase {
         if (!inv && time == s0 + 60) Showcase.run(mc, p -> p.getInventory().setSelectedSlot(1));
         if (!inv && time == s0 + 90) Showcase.shot(mc, name + "_b");
       } else if (kind.equals("held")) {
-        boolean fp = t[1].equals("fp");
+        boolean fp = t[1].startsWith("fp");
+        boolean swing = t[1].equals("fps");
         if (time == s0) Showcase.run(mc, p -> {
           go(p, "over", 0.5, -60, 0.5, 200, 15);
           p.setGameMode(GameType.SURVIVAL);
@@ -148,7 +156,10 @@ final class Tex5Showcase {
           mc.options.setCameraType(fp ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_FRONT);
           mc.options.hideGui = !fp ? true : false;
         }
+        if (swing && time == s0 + 40) mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        if (swing && time == s0 + 42) Showcase.shot(mc, name + "_b");
         if (time == s0 + 45) Showcase.shot(mc, name);
+        if (swing && time == s0 + 47) Showcase.shot(mc, name + "_c");
       }
     }
     if (time == 40 + lines.size() * 200 + 20) mc.stop();

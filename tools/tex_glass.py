@@ -27,6 +27,10 @@ SRC = Path(__file__).with_name("glass_src")
 FACTIONS = ["arcanum", "bjorn", "bloodmaw", "dawn", "draugr", "frost", "gunwarden", "lilin", "moonhowl", "nightblade", "strigoi", "thornhide", "vesper"]
 
 
+# Vanilla's alpha: field 102 (40 percent), frame 163, gleam 155.  Round four had 172 to 238 and the windows read as opaque blocks in the game (round five).
+A_FIELD, A_FRAME, A_GLEAM, A_EMBLEM = 104, 163, 156, 150
+
+
 def lum(a):
     return a[..., 0] * .299 + a[..., 1] * .587 + a[..., 2] * .114
 
@@ -59,7 +63,10 @@ def stained(name):
     chroma = (flat.max(axis=1) - flat.min(axis=1)) * (L.ravel() + 40)
     field = flat[np.argsort(chroma)[-40:]].mean(axis=0)  # the face's own most saturated colour: the tint of this faction's glass
     f = lum(field[None, :])[0]
-    field = np.clip(field * (138 / max(f, 1)), 0, 255)  # vanilla's stained glass sits at luminance 110 to 170
+    sat = (field.max() - field.min()) / max(field.max(), 1)
+    if sat < .5:  # vanilla's dyes sit at saturation 0.5 to 0.88 (grey is the only dull one); a dull faction tint gets pushed out so it still tints the light
+        field = f + (field - f) * min(1.9, .5 / max(sat, .05))
+    field = np.clip(field * (118 / max(lum(field[None, :])[0], 1)), 0, 255)  # vanilla's 16 dyes run from luminance 80 (red, blue) to 209 (yellow), median 118; the look comes from the alpha blend
     crop = L[3:13, 3:13]
     lv = np.zeros((10, 10), int)
     lv[crop >= np.percentile(crop, 72)] = 1
@@ -72,19 +79,19 @@ def stained(name):
                         lv[y + dy, x + dx] = -1
     out = np.zeros((16, 16, 4), np.uint8)
     out[..., :3] = field.astype(np.uint8)
-    out[..., 3] = 172
+    out[..., 3] = A_FIELD
     lit, dark = tint(field, 17), tint(field, -19)
     for y in range(16):
         for x in range(16):
             if x in (0, 15) or y in (0, 15):
-                out[y, x, 3] = 215 if (x == 0 or y == 0) else 200  # the frame lives in the alpha channel, as vanilla's does
+                out[y, x, 3] = A_FRAME  # the frame lives in the alpha channel, as vanilla's does
     for (x, y) in ((2, 5), (3, 4), (4, 3), (11, 12), (12, 11), (13, 10)):  # the gleams
-        out[y, x, 3] = 238
+        out[y, x, 3] = A_GLEAM
     for y in range(10):
         for x in range(10):
             if lv[y, x]:
                 out[y + 3, x + 3, :3] = (lit if lv[y, x] > 0 else dark).astype(np.uint8)
-                out[y + 3, x + 3, 3] = 215
+                out[y + 3, x + 3, 3] = A_EMBLEM if lv[y, x] > 0 else A_EMBLEM - 12
     return out, field
 
 
@@ -93,8 +100,8 @@ def pane_top(name):
     out = np.zeros((16, 16, 4), np.uint8)
     for y in range(16):
         out[y, 7:9, :3] = field.astype(np.uint8)
-        out[y, 7, 3] = 255
-        out[y, 8, 3] = 215
+        out[y, 7, 3] = 235
+        out[y, 8, 3] = 200
     return out
 
 
@@ -121,8 +128,17 @@ def lantern(name):
     return P.colour(k, pl)
 
 
+def sorrow_ice():
+    """Sorrow ice is drawn in tex_organic; vanilla's ice is RGBA with alpha 190 on every pixel, ours was alpha 255 under a translucent render type and read as a solid block (round six)."""
+    import tex_organic
+    res = tex_organic.SPECS["sorrow_ice"]()
+    rgb, emit = res if isinstance(res, tuple) else (res, [])
+    rgb = np.asarray(rgb, np.uint8)
+    return np.dstack([rgb[..., :3], np.full((16, 16), 190, np.uint8)]), emit
+
+
 def build_all():
-    SP = {}
+    SP = {"sorrow_ice": sorrow_ice}
     for f in FACTIONS + ["grave"]:
         if (SRC / f"{f}_stained_glass.png").exists():
             SP[f"{f}_stained_glass"] = (lambda f=f: (stained(f)[0], None))
