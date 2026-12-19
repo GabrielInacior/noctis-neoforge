@@ -1,5 +1,11 @@
 # Changelog
 
+## Texture round four: 24 ores denser (19/12/2026)
+
+- **Implemented:** `tools/tex_ore.py`: host stone from five levels with shorter runs (cluster size toward vanilla's 1.6 to 2.5), dark abyssal, blackstone, gehenite and umbral hosts lifted to luminance 50 to 70 (they were 36), more and bigger pieces per ore (dots and sparkles now 2 to 3 pixel pieces).
+- **Measured** (comparative, ores): PASS 3 to 15 of 24 (strict 1). Still failing: gehenite, saltpetre, cinder opal, abyssal coal, umbral quartz (soft steps, ramp too short on the dark hosts).
+- **Observed** on `docs/gallery/tex4-ores.png` (all 24 next to iron, deepslate iron, diamond, gold, redstone, lapis): the density is now close to vanilla's, the dark ores are still the weakest. Not seen in the game.
+
 ## Texture round four: the Minecraft comparative, faction glass, raw silver, lamps, gehenite, vertebra, howl stone (19/12/2026)
 
 - **Implemented:** `tools/compare.py` and `tools/compare_roles.py`, the gate for all texture and icon work: every block face and item icon is matched to a vanilla role, measured against vanilla's p10 to p90 band for that role and given PASS or FAIL (PASS = no further from the band than 90 percent of vanilla's own textures of that role). Sheets (ours and the counterpart at 8x and 1:1) in `docs/gallery/compare/` (`index.html`, `report.csv`), totals and the FAIL list worst first in `docs/COMPARE_REPORT.md`.

@@ -2,44 +2,40 @@
 "block/abyssal_coal_ore": [
 "FAIL",
 [
-"ramp-",
 "span-",
 "contr-",
 "step+",
 "cl+",
 "hue-"
 ],
-3.68
+1.64
 ],
 "block/abyssal_diamond_ore": [
 "FAIL",
 [
-"ramp-",
 "span+",
 "contr+",
-"step+",
-"cl+"
+"step+"
 ],
-2.48
+1.4
 ],
 "block/abyssal_gold_ore": [
-"FAIL",
+"PASS",
 [
-"ramp-",
 "span+",
 "step+",
 "cl+"
 ],
-2.14
+0.75
 ],
 "block/abyssal_iron_ore": [
-"FAIL",
+"PASS",
 [
 "ramp-",
 "step+",
 "cl+"
 ],
-1.86
+0.91
 ],
 "block/abyssal_slate": [
 "FAIL",
@@ -539,14 +535,14 @@
 0.0
 ],
 "block/blackstone_cinnabar_ore": [
-"FAIL",
+"PASS",
 [
 "ramp-",
-"span+",
+"span-",
 "step+",
 "cl+"
 ],
-3.01
+0.97
 ],
 "block/blood_basin_blood": [
 "PASS",
@@ -943,10 +939,8 @@
 ],
 "block/bloodstone_ore": [
 "PASS",
-[
-"cl+"
-],
-0.4
+[],
+0.0
 ],
 "block/bone_mass": [
 "FAIL",
@@ -1149,10 +1143,10 @@
 "block/cinder_opal_ore": [
 "FAIL",
 [
-"step+",
-"cl+"
+"span+",
+"step+"
 ],
-1.75
+1.46
 ],
 "block/cinder_sod": [
 "PASS",
@@ -1255,14 +1249,12 @@
 7.64
 ],
 "block/cinnabar_ore": [
-"FAIL",
+"PASS",
 [
-"ramp-",
-"span+",
-"step+",
+"span-",
 "cl+"
 ],
-1.9
+0.22
 ],
 "block/clotbloom": [
 "PASS",
@@ -2444,40 +2436,36 @@
 5.02
 ],
 "block/deepslate_bloodstone_ore": [
-"FAIL",
+"PASS",
 [
-"ramp-",
 "span-",
-"step+",
-"cl+"
+"step+"
 ],
-1.86
+0.49
 ],
 "block/deepslate_moonsteel_ore": [
-"FAIL",
+"PASS",
 [
 "step+",
 "cl+"
 ],
-1.09
+0.68
 ],
 "block/deepslate_silver_ore": [
-"FAIL",
+"PASS",
 [
-"ramp-",
-"step+",
-"cl+"
+"contr+",
+"step+"
 ],
-1.95
+0.52
 ],
 "block/deepslate_sunstone_ore": [
-"FAIL",
+"PASS",
 [
-"ramp-",
-"step+",
-"cl+"
+"span+",
+"step+"
 ],
-1.58
+0.83
 ],
 "block/dining_table_top": [
 "FAIL",
@@ -3288,7 +3276,7 @@
 "cl+",
 "hue-"
 ],
-4.57
+2.76
 ],
 "block/ghost_bloom": [
 "FAIL",
@@ -4087,7 +4075,7 @@
 "step+",
 "cl+"
 ],
-2.86
+1.4
 ],
 "block/hemomancy_blood": [
 "PASS",
@@ -4257,13 +4245,12 @@
 9.39
 ],
 "block/iolite_ore": [
-"FAIL",
+"PASS",
 [
 "span-",
-"contr-",
 "cl+"
 ],
-1.11
+0.66
 ],
 "block/ivorite": [
 "PASS",
@@ -4561,12 +4548,12 @@
 0.07
 ],
 "block/mirror_silver_ore": [
-"FAIL",
+"PASS",
 [
 "cl+",
 "hue-"
 ],
-1.24
+0.94
 ],
 "block/mirrorstone": [
 "FAIL",
@@ -4773,12 +4760,11 @@
 0.32
 ],
 "block/moonsteel_ore": [
-"FAIL",
+"PASS",
 [
-"ramp+",
 "cl+"
 ],
-1.51
+0.58
 ],
 "block/mourning_grass": [
 "PASS",
@@ -5385,14 +5371,13 @@
 0.46
 ],
 "block/royal_garnet_ore": [
-"FAIL",
+"PASS",
 [
-"ramp-",
-"contr-",
+"span-",
 "step+",
 "cl+"
 ],
-2.65
+0.99
 ],
 "block/runeforge_side": [
 "PASS",
@@ -6601,12 +6586,12 @@
 "FAIL",
 [
 "tones-",
-"ramp-",
 "span+",
+"contr+",
 "step-",
 "cl+"
 ],
-2.46
+2.12
 ],
 "block/saltstone": [
 "PASS",
@@ -6668,13 +6653,12 @@
 0.14
 ],
 "block/silver_ore": [
-"PASS",
+"FAIL",
 [
 "ramp+",
-"contr+",
-"cl+"
+"contr+"
 ],
-1.0
+1.01
 ],
 "block/silver_turf_side": [
 "PASS",
@@ -6835,7 +6819,7 @@
 "cl+",
 "hue-"
 ],
-0.61
+0.2
 ],
 "block/spiritwisp_block": [
 "FAIL",
@@ -7158,12 +7142,11 @@
 2.11
 ],
 "block/sunstone_ore": [
-"FAIL",
+"PASS",
 [
-"ramp+",
-"cl+"
+"span+"
 ],
-1.27
+0.23
 ],
 "block/thorn_bramble": [
 "PASS",
@@ -7427,10 +7410,9 @@
 "ramp-",
 "span-",
 "contr-",
-"step+",
-"cl+"
+"step+"
 ],
-2.55
+1.57
 ],
 "block/vanity_mirror_front": [
 "FAIL",
@@ -7464,7 +7446,7 @@
 "step+",
 "cl+"
 ],
-3.15
+1.37
 ],
 "block/vein_crystal": [
 "FAIL",
