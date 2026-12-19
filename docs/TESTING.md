@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: soils, sods, sands (19/12/2026, branch wt/textures)
+
+Implemented: 32 faces from `tools/tex_soil.py`. Measured with `tools/tex_cmp.py 75734eaf`. Observed: `-PnoctisShowcase=tex` (`top:` lines from above), `docs/gallery/tex2-soil-*.png`. Not verified: mipmaps, night glow, slopes, a real Gehena or Limiar landscape.
+
 ## Texture round two: stone (19/12/2026, branch wt/textures)
 
 Implemented: 24 stone, slate, basalt and gravel faces from `tools/tex_stone_set.py`. Measured: `python tools/tex_cmp.py 4977598c "<regex>" "<vanilla regex>"` (cluster 4.6 to 3.6, vanilla 2.1). Observed: `-PnoctisShowcase=tex` with `run/tex_blocks.txt`, `docs/gallery/tex2-stone-*.png`. Not verified: far mipmaps, night, the glow overlays of cinderslate, hollowstone and ember gravel in darkness, stairs, slabs and walls made of these stones, structures that use them.
