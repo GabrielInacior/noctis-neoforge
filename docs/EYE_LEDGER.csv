@@ -20,13 +20,22 @@ block,strigoi_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_b
 block,thornhide_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
 block,vermilion_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
 block,vesper_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+item,art_scroll,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,art_scroll_hunter,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,art_scroll_vampire,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,art_scroll_wolf,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,codex_dawn,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
+item,codex_frost,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
+item,codex_vesper,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
 item,gehenite_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,grimorio,weak,lying-book composition and size are vanilla's but the cover emblem is lost at 1:1 and the old upright tome was richer,2026-12-19
 item,mirror_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moonsteel_nugget,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_gehenite,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,sigil_tome,weak,lying-book composition and size are vanilla's but the cover emblem is lost at 1:1 and the old upright tome was richer,2026-12-19
 item,silver_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,silver_nugget,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,veil_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
