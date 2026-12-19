@@ -71,13 +71,15 @@ glowing("cinderslate", [(3, 3, (0xd6, 0x5d, 0x15), 254), (11, 10, (0xd6, 0x5d, 0
 
 # --- rimeslate: frozen blue slate, frost along the strata -----------------------------------------------------------------------
 RIME = ("#26354a", "#566b84", "#aec4da")
-FROST = merge(*[put([(x, y) for x in range(x0, x1)], 6) for (x0, x1, y) in ((2, 6, 1), (9, 13, 5), (0, 3, 9), (7, 12, 12), (13, 16, 12))])
+FROST = merge(put(trace(1, 1, "RRRrR"), 6), put(trace(10, 4, "Rr"), 6), put(trace(12, 5, "RR"), 5), put(trace(0, 9, "RRR"), 6), put(trace(6, 12, "RRRRRRL"), 6),
+              put(trace(7, 13, "RR"), 5), put([(14, 13)], 6), put([(5, 6)], 5), put([(11, 9), (12, 9), (12, 10)], 5))
 add("rimeslate", [50, 66, 82, 98, 114, 132, 176], RIME,
     lambda sd: S.strata(7, sd, [(3, .3), (2, -.9), (4, .6), (3, -.5), (4, .4)], None, fixed=FROST))
 
 # --- hollowstone: pale porous stone with pits, two pale motes -------------------------------------------------------------------
 HOLL = ("#667080", "#909caa", "#d0deec")
-PITS = merge(*[put([(x, y), (x + 1, y)], 0) for (x, y) in ((4, 2), (12, 5), (7, 8), (2, 13))], *[put([(x, y + 1), (x + 1, y + 1)], 1) for (x, y) in ((4, 2), (12, 5), (7, 8), (2, 13))])
+PITS = merge(put([(4, 2), (5, 2), (5, 3)], 0), put([(5, 4)], 1), put([(12, 5)], 0), put([(12, 6), (13, 6)], 1), put([(7, 8), (8, 8), (9, 8)], 0),
+             put([(8, 9), (9, 9)], 1), put([(2, 13), (2, 14)], 0), put([(3, 14)], 1), put([(14, 11)], 0), put([(10, 0)], 0))
 add("hollowstone", [112, 128, 142, 154, 166, 182], HOLL,
     lambda sd: S.solid(6, sd, [.08, .16, .26, .26, .16, .08], .8, .8, 2.0, fixed=merge(PITS, {(1, 11): 0, (10, 13): 0})))
 glowing("hollowstone", [(1, 11, (0xea, 0xf6, 0xff), 220), (10, 13, (0xea, 0xf6, 0xff), 220)])
@@ -89,7 +91,7 @@ add("mirrorstone", [168, 180, 192, 204, 218], MIR,
 
 # --- spirestone: violet-black shards ------------------------------------------------------------------------------------------------
 SPIRE = ("#0a0612", "#2a1e3c", "#5c4a7c")
-add("spirestone", [28, 36, 44, 52, 62, 76], SPIRE, lambda sd: S.columns(6, sd, "3344 5443 3454 4334", jh=.3, jv=1.4, temp=1.7, step=.6))
+add("spirestone", [44, 52, 60, 68, 78, 92], SPIRE, lambda sd: S.columns(6, sd, "3344 5443 3454 4334", jh=.3, jv=1.4, temp=1.7, step=.6))
 
 # --- saltstone: crusted white with a few crystal glints -------------------------------------------------------------------------------
 SALT = ("#8e8a86", "#c1bdb7", "#f4f2ee")
@@ -132,12 +134,11 @@ BR = {
     "dunesandstone_bricks": (160, SAND, ([4, 4, 4, 4], [[8, 8], [4, 8, 4], [8, 8], [4, 8, 4]])),
     "cinderslate_bricks": (46, CIN, ([4, 4, 4, 4], [[8, 8], [4, 8, 4], [8, 8], [4, 8, 4]])),
 }
+BR_LIFT = {"spirestone_bricks": 64, "cinderslate_bricks": 66, "catacomb_slate_bricks": 76, "rimeslate_bricks": 90, "gloamstone_bricks": 118}
 for _n, (_b, _keys, (_h, _w)) in BR.items():
-    _pl = [_b - 52, _b - 30, _b - 11, _b, _b + 11, _b + 24]
-    if _n == "cinderslate_bricks":
-        _pl = [14, 26, 38, 47, 57, 69]
-    if _b < 60:
-        _pl = [int(v * .55 + _b * .45) if i < 2 else v for i, v in enumerate(_pl)]
+    # round three: the mortar sits at most 34 luminance under the body (vanilla stone bricks 37), near-black bricks are lifted to a readable body
+    import tex_masonry as _TM
+    _pl = _TM.lums(BR_LIFT.get(_n, _b), 34)
     add(_n, _pl, _keys, (lambda sd, _h=_h, _w=_w: S.bricks(6, sd, _h, _w, base=3.3, lit=1.1, jitter=.8, temp=1.15)))
 
 FACES = list(LAY)
