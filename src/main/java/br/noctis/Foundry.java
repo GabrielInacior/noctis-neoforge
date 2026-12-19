@@ -34,7 +34,7 @@ final class Foundry {
    */
   static final int[][] DEFENSE = {{2, 6, 5, 2}, {3, 8, 6, 3}, {4, 9, 7, 4}, {5, 10, 8, 5}, {5, 12, 9, 6}};
   static final float[] TOUGHNESS = {0f, 2f, 3f, 4.5f, 6f};
-  static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core", "trial_writ"};
+  static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core", "trial_writ", "tessera_vesper"};
   static final Map<String, DeferredItem<? extends Item>> items = new LinkedHashMap<>();
 
   static void register(IEventBus bus) {
@@ -72,7 +72,7 @@ final class Foundry {
     items.put(
         "silver_brand",
         ITEMS.registerSimpleItem("silver_brand", p -> p.sword(ToolMaterial.IRON, 3.5f, -2.4f)));
-    for (String id : MATERIALS) items.put(id, ITEMS.registerSimpleItem(id, p -> p));
+    for (String id : MATERIALS) items.put(id, ITEMS.registerSimpleItem(id, p -> id.startsWith("tessera_") ? p.stacksTo(1).rarity(Rarity.RARE) : p));
     for (String clan : SETS)
       for (int tier = 0; tier < TIERS.length; tier++) {
         String set = TIERS[tier] + clan;

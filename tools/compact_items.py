@@ -65,8 +65,32 @@ def writ():
     return c.outline().rows()
 
 
+def tessera_vesper():
+    """A tessera is one tile of the broken mosaic of the Hall. Vesper's is a chamfered crimson tile with a gold chalice, cracked
+    from corner to corner (the break is the point: the Corona is broken, and each piece is one of its tiles)."""
+    c = Canvas()
+    c.rect(2, 2, 13, 13, '3')
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        c.put(x, y, '.')
+    c.rect(3, 2, 12, 2, '5').rect(2, 3, 2, 12, '4').rect(3, 13, 12, 13, '1').rect(13, 3, 13, 12, '1')   # the bevel
+    c.rect(4, 4, 11, 11, '2')                                                                                   # the field
+    # the chalice: bowl, stem, foot
+    for x0, x1, y in ((5, 10, 5), (5, 10, 6), (6, 9, 7), (7, 8, 8)):
+        c.rect(x0, y, x1, y, 'd')
+    c.rect(5, 5, 10, 5, 'e').put(7, 6, 'f').put(8, 6, 'e')
+    c.rect(7, 9, 8, 9, 'c').rect(6, 10, 9, 10, 'd').rect(6, 10, 9, 10, 'd')
+    c.rect(6, 10, 9, 10, 'c').put(7, 10, 'd').put(8, 10, 'd')
+    # the crack, corner to corner, with a lit edge
+    for i, (x, y) in enumerate(((3, 11), (4, 10), (5, 11), (6, 12), (11, 4), (12, 3))):
+        pass
+    for x, y in ((3, 12), (4, 11), (4, 10), (5, 9), (11, 6), (11, 5), (12, 4), (12, 3)):
+        c.put(x, y, '0')
+    return c.outline().rows()
+
+
 ITEMS = {
     'trial_writ': ('Trial Writ', 'Escrito da Prova'),
+    'tessera_vesper': ('Tessera of Vesper', 'Tessera de Vesper'),
 }
 
 
@@ -83,7 +107,7 @@ def item(id, en, pt):
 
 
 def main():
-    images = {'trial_writ': draw(writ(), 'parch', 'blood')}
+    images = {'trial_writ': draw(writ(), 'parch', 'blood'), 'tessera_vesper': draw(tessera_vesper(), 'crimson', 'gold')}
     for id, im in images.items():
         save('item', id, im)
         item(id, *ITEMS[id])

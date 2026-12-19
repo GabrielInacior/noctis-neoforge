@@ -83,7 +83,9 @@ final class NemesisData extends SavedData {
     DUEL_WON,
     EXILED,
     HIDES,
-    SLAIN_OTHER;
+    SLAIN_OTHER,
+    ELDER_FELL,
+    ELDER_GAVE;
 
     static Chron of(int i) {
       return values()[Math.floorMod(i, values().length)];
@@ -348,6 +350,9 @@ final class NemesisData extends SavedData {
   /** The day each faction's daily work last ran, and whether its chart has been drawn. */
   final long[] lastDay = new long[F];
   final boolean[] seeded = new boolean[F];
+  /** The state of each House's Elder (Seat.ALIVE, DEAD, ROBBED, KIN, SPENT) and the clock of the day it last changed. An Elder is not a rank of the chart. */
+  final int[] elder = new int[F];
+  final long[] elderAt = new long[F];
   /** Factions with a vacancy waiting for the next free tick (bit mask). */
   int pend;
   /** The seed of the world's dice, how often it has been rolled, and the days the sim command skipped (in ticks). */
@@ -377,6 +382,8 @@ final class NemesisData extends SavedData {
     for (var l : fac) l.clear();
     chronicle.clear();
     java.util.Arrays.fill(lastDay, 0);
+    java.util.Arrays.fill(elder, 0);
+    java.util.Arrays.fill(elderAt, 0);
     java.util.Arrays.fill(seeded, false);
     pend = 0;
     roll = 0;
@@ -460,6 +467,8 @@ final class NemesisData extends SavedData {
     for (int i = 0; i < F; i++) if (d.seeded[i]) s |= 1 << i;
     t.putInt("seeded", s);
     t.putInt("pend", d.pend);
+    t.putIntArray("elder", d.elder);
+    t.putLongArray("elderAt", d.elderAt);
     t.putLong("seed", d.seed);
     t.putLong("roll", d.roll);
     t.putLong("skew", d.skew);
@@ -485,6 +494,12 @@ final class NemesisData extends SavedData {
     int s = t.getIntOr("seeded", 0);
     for (int i = 0; i < F; i++) d.seeded[i] = (s & (1 << i)) != 0;
     d.pend = t.getIntOr("pend", 0) & ((1 << F) - 1);
+    int[] el = t.getIntArray("elder").orElse(new int[0]);
+    long[] ea = t.getLongArray("elderAt").orElse(new long[0]);
+    for (int i = 0; i < F; i++) {
+      d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 4) : 0;
+      d.elderAt[i] = i < ea.length ? ea[i] : 0;
+    }
     d.seed = t.getLongOr("seed", d.seed);
     d.roll = t.getLongOr("roll", 0);
     d.skew = t.getLongOr("skew", 0);

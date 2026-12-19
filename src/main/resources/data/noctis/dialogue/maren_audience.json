@@ -37,7 +37,8 @@
     {
      "do": [
       "esteem:vesper:+6",
-      "give:noctis:fang_pendant*1"
+      "give:noctis:fang_pendant*1",
+      "bond:vesper:1"
      ],
      "go": "favoured",
      "text": "noctis.dlg.maren_audience.described.o1"
@@ -51,6 +52,23 @@
   "dominated": {
    "end": true,
    "line": "noctis.dlg.maren_audience.dominated"
+  },
+  "draw": {
+   "line": "noctis.dlg.maren_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.maren_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.maren_audience.draw.o2"
+    }
+   ]
   },
   "faces": {
    "line": "noctis.dlg.maren_audience.faces",
@@ -66,6 +84,15 @@
     {
      "go": "sitting",
      "text": "noctis.dlg.maren_audience.faces.o3"
+    },
+    {
+     "go": "kin",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_audience.faces.o4",
+     "why": "noctis.dlg.maren_audience.faces.o4.why"
     }
    ]
   },
@@ -92,10 +119,28 @@
      "text": "noctis.dlg.maren_audience.frame.o2"
     },
     {
+     "do": [
+      "take:noctis:mirror_monolith*1",
+      "bond:vesper:2"
+     ],
+     "go": "monolith",
+     "if": [
+      "flag:compact_vesper_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_audience.frame.o3",
+     "weight": "major",
+     "why": "noctis.dlg.maren_audience.frame.o3.why"
+    },
+    {
      "go": "insult",
-     "text": "noctis.dlg.maren_audience.frame.o3"
+     "text": "noctis.dlg.maren_audience.frame.o4"
     }
    ]
+  },
+  "gift": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.gift"
   },
   "insult": {
    "line": "noctis.dlg.maren_audience.insult",
@@ -148,6 +193,36 @@
     }
    ]
   },
+  "look": {
+   "line": "noctis.dlg.maren_audience.look",
+   "options": [
+    {
+     "do": [
+      "bond:vesper:3",
+      "tessera:vesper:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.maren_audience.look.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "bond:vesper:3",
+      "tessera:vesper:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.maren_audience.look.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:vesper:-8"
+     ],
+     "go": "nothing",
+     "text": "noctis.dlg.maren_audience.look.o3"
+    }
+   ]
+  },
   "lysenne": {
    "line": "noctis.dlg.maren_audience.lysenne",
    "options": [
@@ -172,6 +247,19 @@
      "text": "noctis.dlg.maren_audience.lysenne.o3"
     }
    ]
+  },
+  "monolith": {
+   "line": "noctis.dlg.maren_audience.monolith",
+   "options": [
+    {
+     "go": "look",
+     "text": "noctis.dlg.maren_audience.monolith.o1"
+    }
+   ]
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.maren_audience.nothing"
   },
   "pledged": {
    "end": true,
@@ -227,20 +315,18 @@
      "text": "noctis.dlg.maren_audience.start.o2"
     },
     {
-     "go": "kin",
+     "go": "frame",
      "if": [
-      "line:vesper"
+      "flag:compact_vesper_bond1"
      ],
      "show": true,
      "text": "noctis.dlg.maren_audience.start.o3",
      "why": "noctis.dlg.maren_audience.start.o3.why"
     },
     {
-     "do": [
-      "flag:maren_refused"
-     ],
-     "go": "refused",
-     "text": "noctis.dlg.maren_audience.start.o4"
+     "go": "draw",
+     "text": "noctis.dlg.maren_audience.start.o4",
+     "weight": "major"
     }
    ]
   },
@@ -256,6 +342,7 @@
   "arc:1",
   "kind:elder",
   "lore",
-  "trigger:talk"
+  "trigger:talk",
+  "wired:seat"
  ]
 }

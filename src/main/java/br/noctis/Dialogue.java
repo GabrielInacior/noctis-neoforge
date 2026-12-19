@@ -76,6 +76,8 @@ final class Dialogue {
     /** A conversation with an Elder of the Hall (see Elders): the bloodline, its altar, and the state of the oath. -1 for a resident. */
     int elder = -1, portrait = -1;
     net.minecraft.core.BlockPos altar;
+    /** A conversation with a Seat boss in her own house (see Seat): the boss. The elder field is then her line. */
+    UUID boss;
     String script, node;
     boolean swearing, sworn;
     final java.util.Random rng = new java.util.Random();
@@ -236,6 +238,7 @@ final class Dialogue {
     if (index == Choose.LEAVE) {
       SESSIONS.remove(p.getUUID());
       Elders.ended(p, s);
+      Seat.ended(p, s);
       return Result.LEFT;
     }
     if (s.step != step) return Result.STALE;
@@ -271,11 +274,15 @@ final class Dialogue {
   static void close(ServerPlayer p) {
     var s = SESSIONS.remove(p.getUUID());
     DialogueNet.send(p, View.close());
-    if (s != null) Elders.ended(p, s);
+    if (s != null) {
+      Elders.ended(p, s);
+      Seat.ended(p, s);
+    }
   }
 
   /** Can this conversation still go on: the resident in reach, or for an Elder the player still at the altar. */
   static boolean holds(ServerPlayer p, Session s) {
+    if (s.boss != null) return Seat.holds(p, s);
     return s.elder >= 0 ? Elders.standing(p, s.elder, s.altar) : npc(p, s) != null;
   }
 

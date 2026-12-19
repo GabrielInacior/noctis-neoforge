@@ -1,5 +1,28 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Compact, Phase 1: the Tessera of Vesper (19/12/2026)
+
+**Observed in a real client** (preview client, natural world, a survival vampire at Blood Level 25; scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=compact`, shots in `docs/gallery/lore-*.png`). The dialogue was clicked through the real payloads, the manor was placed with `place structure noctis:vesper_manor`:
+- The manor wakes by itself for the vampire (the countdown overlay), Maren stands receiving ("Countess Maren is expecting you. Use her to speak."); a right click on her opens the audience (`lore-maren-audience.png`).
+- Audience: bond 1 (the empty frame, described), bond 2 (a Mirror Monolith taken from the inventory), bond 3 (what the mirror shows), then the gift: Tessera in the record (`given`), keepsake in the hotbar, `elder=KIN`, esteem +25 to 35, message "Bond with the Countess, stage 3 of 3" (`lore-maren-gift.png`).
+- Hall: the four socket styles in the Vesper nave (`lore-hall-tessera-slain.png`, `-stolen.png`, `-given.png`; the empty one is four grey corners and is hard to see, see below).
+- Siege (same player, standing set to -100, chart elder reset to alive): she waits, invulnerable and with no bar, until the player is within 6 blocks; she speaks (`lore-maren-siege-scene.png`); on "draw" the Court of three Nemeses of the Vesper chart appears (Morwen Blackwood, Narcissa Black, Lucia Crane), the message names them and the ward is up (`lore-maren-court-and-ward.png`). A blow of 100 took 37 health with the Court standing and 75 with it fallen (the ward is 0.5). Killing her: Tessera `slain` and keepsake, `elder=DEAD`, chronicle 5 entries, Prince bounty 400, 4 kin memories, esteem 35 to 5 (`lore-maren-falls.png`).
+- Item icon: the Tessera shows in the hotbar and in the gift scene.
+
+**Test only** (`SeatTest`, `CompactTest`, GameTest `pactos`): the record's bit packing for all 13 lines, no overwrite, bonds never fall, bad lines refused; `award` is idempotent and gives one keepsake; Court selection on a hand-built chart (rank 5 first by power; never hidden, wounded, captive, exiled, dead or turned; a lone Prince is the last of the Court; an empty chart has none); `receives` (standing and kin memories); the `elder` array survives a tag round trip and a damaged tag is clamped; the scripts exist and carry the new effects; `bond:`, `fight` and the effects of the residents; the ward (a Field boss has none, a Seat boss takes half while a tagged Court mob lives, none after); `begin()` ends the waiting; a Field kill gives nothing and changes nothing; a Seat kill gives Slain plus the keepsake, no standing cost, Elder dead, chronicle line, Prince bounty, kin memories for rank 4 or more only, esteem down; a second vampire's kill gives the piece but does not rewrite the chart; a werewolf gets nothing; a gift sets KIN, chronicle, favours and esteem up.
+- Run with difficulty NORMAL (the fights are skipped on peaceful), as in Phase 0.
+
+**Not verified** (please look once):
+- [ ] Portuguese and the other GUI scales for the Maren scenes and the new chat lines.
+- [ ] Walking into the manor by hand at Blood Level 17 and at 18 (the silence lines are only tested by reading the code and in the scene at level 25).
+- [ ] The siege against a Court member who is elsewhere on the map (the teleport branch), and a restart in the middle of the siege.
+- [ ] Two vampires at once at the Seat; a vampire with a Tessera entering (silence line); a werewolf or hunter entering.
+- [ ] The Hall socket tile in the empty state, from a normal standing position: it is four faint grey corners. It may need to be brighter.
+- [ ] The Stolen Tessera has no way to it yet (Phase 3); only the Hall style was seen, set by `/noctis compact grant stolen`.
+- [ ] Balance: the 600-tick patience, the ward at 0.5, how long the fight lasts with three Court members.
+- [ ] Known and pre-existing: when a raid commander or a Nemesis boss bar is on screen at the same time as an Elder's, the two names overlap at the top (seen with a Dawn Order raid on Vesper).
+- Tools: `python tools/dialogue_check.py` (0 errors, 103 unreachable scenes, may only shrink), `python tools/i18n_check.py` (0 errors, eight languages), `python tools/check.py`, `python tools/guide_check.py`.
+
 ## The Compact, Phase 0 (19/12/2026)
 
 - **GameTest (`CompactTest`, run from `PactTest`):** client points equal server points at levels 1, 2, 10 and 50; only the four vampire helmets shield, in every tier (iron, pumpkin and a werewolf helmet do not); an Elder killed at an altar lowers `rep1`; a sworn player cannot call their own Elder; every oath scene of the 13 lines gives the Writ; the `give:` effect reaches the inventory; the Writ rite needs Blood Level 6 and calls the pact's own Trial (kinds 4, 5, 6).

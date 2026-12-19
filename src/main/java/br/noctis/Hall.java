@@ -349,6 +349,7 @@ final class Hall {
         if (p.tickCount % 18 == 0) l.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + .2, m.getZ(), 2, .9, .1, .9, .02);
       }
     }
+    if (p.level() instanceof ServerLevel hall) Compact.hall(p, hall);
     if (p.tickCount % 10 == 0) {
       // only the unsworn are looked after: the Hall is not a free infirmary for a sworn visitor
       if (schoolless(p)) {

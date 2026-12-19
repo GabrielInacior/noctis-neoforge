@@ -291,7 +291,7 @@ def _eff_ids(where, e, flags, rumours):
 
 
 def check_flags(flags, scene_ids, documented, whole):
-    engine = re.compile(r'^(boss_(%s)_slain)$' % '|'.join(BOSSES))
+    engine = re.compile(r'^(boss_(%s)_slain|compact_[a-z]+_bond[1-3])$' % '|'.join(BOSSES))
     seen = re.compile(r'^seen_([a-z0-9_]+)$')
     for f, where in sorted(flags['read'].items()):
         m = seen.match(f)

@@ -674,6 +674,8 @@ final class Nemesis {
       case EXILED -> T.tr("%s fled the clan.", e.a);
       case HIDES -> T.tr("%s went into hiding.", e.a);
       case SLAIN_OTHER -> T.tr("%s met their end.", e.a);
+      case ELDER_FELL -> e.b.isEmpty() ? T.tr("%s, Elder of the House, fell in her own hall.", e.a) : T.tr("%s, Elder of the House, was slain by %s.", e.a, e.b);
+      case ELDER_GAVE -> T.tr("%s, Elder of the House, gave %s her place at the table.", e.a, e.b);
     };
   }
 

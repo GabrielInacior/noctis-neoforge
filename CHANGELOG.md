@@ -1,5 +1,21 @@
 # Changelog
 
+## The Compact, Phase 1: the Tessera of Vesper, end to end (19/12/2026)
+
+A vampire of Blood Level 18 or more can now reach Maren's court, break it or befriend her, and carry the first Tessera to the Hall. Status per item is in `docs/TESTING.md` (observed in the client / test only / not verified).
+
+- **The record.** `Compact` keeps, per player and per line, how the Tessera was won (none, slain, stolen, given) and the bond (0 to 3) in `noctis.tess` and `noctis.bonds`. A path is never overwritten by a second one; a bond never falls. It survives death (the clone copies the compound) and the Elixir of Oblivion does not touch it. Only `tessera_vesper` exists as an item; the other twelve come with their phases.
+- **Maren's Seat.** `Seat` turns the Vesper Manor boss into the Seat of the House. The manor wakes only for a vampire of Blood Level 18 or more who does not hold the Tessera yet, and the others read a line that says why it is quiet. If her standing and the chart allow it (the House "receives" you), she waits and you speak to her by using her. Otherwise she knows your face: when you come within reach she speaks, then draws; the Court (up to three Nemeses of the Vesper chart, rank 5 first, then 4, then 6; only those who are alive, free and not turned) comes out of the chart and the ward halves every blow while one of them stands.
+- **Three ways to the Tessera.** Slain: kill her in her own House (the piece is cracked and red in the Hall). Given: bond one (describe her to herself), two (set a Mirror Monolith before the empty frame), three (what the mirror shows), then she gives it. Stolen is in the record and the Hall but has no way to it yet (Phase 3).
+- **What the chart does.** Killing her with the chart standing: the Elder is dead in `NemesisData.elder`, a chronicle line, the Prince and every seated Nemesis of rank 4 or more remember whose hand it was (the Prince also gets a 400 bounty), esteem -30. Being given the Tessera makes the Elder kin: a favour for the best of the House, esteem +25. It happens once; a second player's kill still gives the piece.
+- **The Hall.** Each nave shows a tile of the mosaic in its socket (particles, no new payload): empty (four grey corners), cracked red, veiled dark, clear gold. Appears every five ticks for the player standing in the Hall.
+- **Keepsake item.** Tessera of Vesper (`tools/compact_items.py`), a chamfered crimson tile with a gold chalice and a crack. The record is the truth; the item is the souvenir.
+- **Commands.** `/noctis compact` (show), `/noctis compact grant slain|stolen|given`, `/noctis compact clear`, `/noctis seat summon [receiving|siege]` (operators).
+- **Dialogue.** `maren_audience` and `maren_pre` are now reachable (`wired:seat`; 103 unreachable scenes left in `reach_pending.txt`). New effects in the dialogue language: `bond:<line>:<1-3>`, `tessera:<line>:<slain|stolen|given>`, `fight`.
+- **Not in this phase (planned, see the plan):** Concord, Shade timing and refill delay, a rumour in the NpcBrain, `maren_post`, a client-drawn Hall renderer, the other twelve Tesserae. Deviations from the plan are listed in `docs/PLAN_NEMESIS_CORE.md`.
+- Tests: `SeatTest` (new, called from `PactTest`) and more cases in `CompactTest`.
+- Network: no new payload, so the registrar stays at 8.
+
 ## The Compact, Phase 0: five truths fixed (19/12/2026)
 
 - **Blood Web points.** The screen counted `level - spent`; the server pays 4 starting points and a bonus every second level. A new character now sees its real points (`Web.Sync.points` uses `Web.earned`).

@@ -228,6 +228,18 @@ final class Dread {
         candidate -> candidate.isAlive() && !candidate.isCreative() && !candidate.isSpectator()
           && get(candidate,"path") != 0 && candidate.distanceToSqr(a)<=196);
     var state = a.getPersistentData();
+    if (kind == Seat.KIND && !visitors.isEmpty()) {
+      // The Seat stirs only for those it can be taken from; for the rest it says why it is silent, once a second.
+      var fit = visitors.stream().filter(Seat::mayWake).toList();
+      if (fit.isEmpty()) {
+        if (l.getEntitiesOfClass(Boss.class, a.getBoundingBox().inflate(64)).isEmpty())
+          for (var v : visitors) {
+            var why = Seat.silence(v);
+            if (why != null) v.sendOverlayMessage(why);
+          }
+        visitors = List.of();
+      } else visitors = fit;
+    }
     if (visitors.isEmpty() || !l.getEntitiesOfClass(Boss.class, a.getBoundingBox().inflate(64)).isEmpty()) {
       wakePulse(state,l.getGameTime(),false);
       return;
@@ -246,6 +258,11 @@ final class Dread {
     }
     var boss = spawn(l, a.blockPosition(), kind, sp);
     if (boss == null) return;
+    if (kind == Seat.KIND) {
+      // Vesper Manor is a Seat: its marker stays, so that every vampire who lacks the Tessera finds the Countess at home.
+      Seat.arrive(l, boss, sp);
+      return;
+    }
     for (var other : l.players())
       if (other.distanceToSqr(a) < 4096) say(other, T.tr("§5%s wakes in its lair.", KINDS[kind].title()));
     a.discard();
@@ -470,7 +487,17 @@ final class Dread {
       }
       boolean kill = source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL);
       float resolve = Math.min(1, 1024f / kindData().hp());
-      return super.hurtServer(level, source, kill ? damage : Math.min(damage, 80) * resolve);
+      return super.hurtServer(level, source, kill ? damage : Seat.ward(this, Math.min(damage, 80) * resolve));
+    }
+
+    /** A Seat boss that is waiting can be spoken to: use her. */
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+      if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && Seat.waiting(this)) {
+        if (Seat.mayWake(sp) || sp.isCreative()) Seat.talk(sp, this, "maren_audience");
+        return net.minecraft.world.InteractionResult.SUCCESS;
+      }
+      return super.mobInteract(player, hand);
     }
 
     List<ServerPlayer> foes(ServerLevel l) {
@@ -1191,6 +1218,12 @@ final class Dread {
     @Override
     protected void customServerAiStep(ServerLevel l) {
       super.customServerAiStep(l);
+      if (Seat.waiting(this)) {
+        setTarget(null);
+        getNavigation().stop();
+        Seat.siegeTick(this, l);
+        return;
+      }
       bar().setProgress(getHealth() / getMaxHealth());
       var foes = foes(l);
       if (getTarget() == null || !getTarget().isAlive() || tickCount % 100 == 0)
@@ -1294,6 +1327,7 @@ final class Dread {
       if (bar != null) bar.removeAllPlayers();
       if (!(level() instanceof ServerLevel l)) return;
       int kind = kind();
+      Seat.fell(this, l, source);
       if (kind == 0) {
         drop(l, "primordial_core", 3);
         drop(l, "eclipse_shard", 4);
@@ -1343,8 +1377,9 @@ final class Dread {
         else if (kind == 9) say(p, T.tr("§6%s falls. The hall stands, and the Hold will remember who held the door.", kindData().title()));
         else if (kind < 4) {
           // A challenge at an altar is a Field kill, not a Seat kill: the house resents it, it does not forgive it.
-          put(p, "rep" + kind, Noctis.get(p, "rep" + kind) - 25);
-          say(p, T.tr("§6%s falls. %s will not forget who called %s here.", kindData().title(), T.tr(Clans.NAMES[kind]), kindData().title()));
+          if (!Seat.is(this)) put(p, "rep" + kind, Noctis.get(p, "rep" + kind) - 25);
+          if (Seat.is(this)) say(p, T.tr("§6%s falls in her own House. The chart of Vesper will remember whose hand it was.", kindData().title()));
+          else say(p, T.tr("§6%s falls. %s will not forget who called %s here.", kindData().title(), T.tr(Clans.NAMES[kind]), kindData().title()));
         } else if (kind >= 7)
           say(p, kind == 7 ? T.tr("§6%s falls. Its Cinder Heart will attune the Pilgrim Key.", kindData().title()) : T.tr("§6%s falls. Its Void Eye will attune the Pilgrim Key.", kindData().title()));
         else say(p, first ? T.tr("§6Trial complete • %s is slain. Your blood may now awaken at Blood Level %s.", kindData().title(), Noctis.STAGE_2) : T.tr("§6Trial complete • %s is slain.", kindData().title()));

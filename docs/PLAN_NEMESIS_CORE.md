@@ -1,6 +1,6 @@
 # Plan: the Nemesis core and the Compact (Stage 2 build plan, 19/12/2026)
 
-Status: **Phase 0 built** (19/12/2026: Web points, Elder standing, sun and helmets, Trial Writ, reach lint, Aldric text; `CompactTest`; see `docs/TESTING.md` for what was and was not observed in a client). Everything else here is plan only. Read [LORE.md](LORE.md) (the story and the three paths) and [WORLD_MAP.md](WORLD_MAP.md) (where things live) first. The verifications in section 1 are from the code of this branch and are marked with file and line; they were read, not run.
+Status: **Phases 0 and 1 built** (19/12/2026). Phase 0: Web points, Elder standing, sun and helmets, Trial Writ, reach lint, Aldric text. Phase 1, as a slice: the Tessera of Vesper end to end (deviations in its section). Tests are `CompactTest` and `SeatTest`; `docs/TESTING.md` says what was observed in a client and what was not. Phases 2 to 7 are plan only. Read [LORE.md](LORE.md) (the story and the three paths) and [WORLD_MAP.md](WORLD_MAP.md) (where things live) first. The verifications in section 1 are from the code of this branch and are marked with file and line; they were read, not run.
 
 ## 0. The shape of the work
 
@@ -66,7 +66,19 @@ Built as designed with two small differences: the Writ is one rite that calls th
 | Reach lint | `tools/dialogue_check.py` (`--reach`, fails on a script with no opener) with an allowlist for the groups in section 1 until their phase | the check itself | run it; it lists the 104 |
 | Aldric text | `scenes_oath_hunter.py`, `scenes_elder_aldric.py` | `dialogue_check.py` | read both scenes |
 
-### Phase 1: the First Tessera (Vesper; small, playable alone)
+### Phase 1: the First Tessera (Vesper; small, playable alone) - BUILT AS A SLICE (19/12/2026)
+
+**Built and played in the client (see `docs/TESTING.md`):** the record, the keepsake item, the Seat with receiving and siege modes, the Court and the ward, the audience with three bonds, the given and slain paths, the chart consequences, the Hall display, the commands, `SeatTest`.
+
+**Where the build differs from the table below, and why:**
+- The record is a pair of numbers in the player's own data (`noctis.tess`, `noctis.bonds`), not in `QuestData`. It travels with the death clone and needs no second store.
+- Only `tessera_vesper` is registered as an item (not thirteen); the other twelve come with their phases. The tool is `tools/compact_items.py`, not `tessera.py`.
+- The Hall display is particles drawn by the server for the player in the Hall (`Compact.hall`), not a client renderer. So there is **no `CompactSync` payload and the registrar stays at 8**. A renderer can replace it later without touching the record.
+- Consequences are lighter than designed: Elder state (`NemesisData.elder`, saved and clamped), a chronicle line, `YOU_KILLED_KIN` memory and a 400 bounty on the Prince for a kill, a `FAVOUR` memory for a gift, esteem -30 and +25. **Not built:** the usurper `avenger`, the three-day refill delay, the grudge to rung 5, Concord, the NpcBrain rumour, `maren_post`.
+- The manor wakes for a vampire of Blood Level 18 or more who does not hold the Tessera yet (a simplified Shade rule); everyone else reads a line saying why it is quiet. This changes Maren's lair for kind 1 only.
+- The siege starts when the player is within 6 blocks (the lair wakes at 14, the screen holds at 8), or after thirty seconds. The Court bodies are marked as engaged so that none stops the fight to introduce itself.
+- Added `/noctis seat summon [receiving|siege]` for operators (the plan named `tp`).
+- The bond-2 offering is a Mirror Monolith taken from the inventory in the dialogue (`take:`), not a Relic-family quest.
 
 **What the player gets:** a vampire at Blood Level 18 walks into Vesper Manor and meets Maren. If they have dismantled her house, or came as an enemy, it is the Siege: a Court of up to three Nemeses and an Elder who takes half damage while any of them stands. If they came as a friend, it is an audience with three bonds. Either way they leave with the **Tessera of Vesper**, the Hall's Vesper socket lights (cracked and red, or clear and steady), and Vesper's chart changes in two different ways. Betrayal says "your house has no one you own yet".
 

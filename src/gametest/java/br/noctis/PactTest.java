@@ -479,6 +479,7 @@ public final class PactTest {
     LimiarGenTest.run(test);
     WorldBrainTest.run(test, p);
     CompactTest.run(test);
+    SeatTest.run(test);
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     NemesisTest.run(test, p);
