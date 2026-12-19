@@ -1,5 +1,12 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Lore, mapa dos mundos e plano do núcleo Nemesis (só documentos)
+
+- **O que**: novos `docs/LORE.md`, `docs/WORLD_MAP.md`, `docs/PLAN_NEMESIS_CORE.md`; linhas em `README.md`, `CHANGELOG.md` e `docs/TESTING.md`. Premissa: treze Anciãos guardam cada um uma Tessera do selo do Salão; caminhos de matar, trair e fazer amizade sobre a hierarquia Nemesis; Gehena dos vampiros, Limiar dos lobisomens, caçadores no dia do Overworld.
+- **Reproduzir**: nada a rodar; os números de roteiros alcançáveis vêm de um script de leitura sobre `data/noctis/dialogue` (104 de 332), citado no plano.
+- **Fronteiras**: nenhum `.java`, dado ou ferramenta alterado; não rodei Gradle nem o jogo. Branch `wt/lore`; nada enviado.
+- **Pendências**: perguntas ao dono na seção 7 do plano; Fase 0 do plano (pontos da Teia, reputação de Ancião, elmo, Mandado da Provação, lint de alcance) é pequena e pode ser integrada sozinha.
+
 ## 17/12/2026 · Claude · Interiores, rodada 11 (só Python e NBT)
 
 - **O que**: `tools/town_access.py` (novo: porta, escada, escada de mão ou poço de escada para cada baú sem acesso nas dez cidades; modo `--singles` para os castelos), `tools/spawn_rooms.py` (novo: salas de spawner temáticas com plinto 3 x 3, lanternas, adereços e baú próprio nos castelos e catedrais), `tools/round11_images.py` (folhas antes e depois), passe de lâmpadas em todas as camadas de rua em `tools/street_pass.py`. NBT alterados: as dez cidades (root e `towns/<id>/*.nbt`), thorn_court, vesper_city, vharn_citadel, ivory_keep, ashen_warren, penitent_monastery, cinder_palace, blood_cathedral, ember_bastion, nyx_sanctum, hunter_village.

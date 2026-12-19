@@ -1,5 +1,10 @@
 # Changelog
 
+## The Compact: story and world design (19/12/2026, design only)
+
+- New pages: `docs/LORE.md` (premise, history, the 13 Elders, the Tessera, the oath resolved as the Verdict, kill, betray and befriend as paths on the Nemesis chart, endings), `docs/WORLD_MAP.md` (Gehena for vampires, the Limiar for werewolves, hunters on the Overworld day side, a re-homing plan that adds and does not move) and `docs/PLAN_NEMESIS_CORE.md` (eight phases, with the claims of an outside review checked against the code).
+- Nothing in the game changed. Status: **designed**, not built, not run. The checks of the review are read from the code (file and line in the plan), not observed in a client.
+
 ## Nemesis: bodies, Clans screen, choices (17/12/2026)
 
 - Named enemies appear in the world with rank, scars and working traits, speak first and say why they came.

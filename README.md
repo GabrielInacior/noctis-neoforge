@@ -41,6 +41,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 ## Project index
 
 - [Gehena generation](docs/GEHENA.md): the census, biome climate, ground, spawns and structure spacing of the Gehena dimension.
+- [The Compact: story and lore](docs/LORE.md), [what lives where](docs/WORLD_MAP.md) and [the Nemesis core build plan](docs/PLAN_NEMESIS_CORE.md): the design for the Elders' Tesserae, the three paths (kill, betray, befriend), Gehena for vampires and the Limiar for werewolves. Design only.
 - [The Limiar](docs/LIMIAR.md): role, biomes, exclusive blocks, spirits, sparse structures and sky of the Threshold dimension.
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).

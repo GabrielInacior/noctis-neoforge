@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Compact design (19/12/2026, design only)
+
+Nothing was built or run. The items below were **inferred from the code**; each needs one look in a client before the fix in Phase 0 of `docs/PLAN_NEMESIS_CORE.md` is trusted.
+
+- [ ] A fresh sworn vampire opens the Blood Web (`J`) and sees 0 points while the server holds 4 (`Web.Sync.points` against `Web.points`).
+- [ ] Killing Maren at a Pact Altar raises the vampire standing by 60 (`Dread.java:1345`).
+- [ ] A leather cap stops the sun from burning a vampire (`Noctis.java:693`).
+- [ ] Walking into the Strigoi Crypt at Blood Level 1 wakes the Gorged One without any offering.
+- [ ] `aldric_audience`, `*_pre`, `*_post` and the Limiar place scenes cannot be opened in game (104 of 332 scripts, see the plan).
+
+Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` section 3.
+
 ## Nemesis bodies, Clans screen and choices (17/12/2026)
 
 - GameTest: all suites pass (NemesisBodyTest 300 checks, including an ally beaten back by a mob and finished by another player).
