@@ -312,6 +312,9 @@ def write_reports(all_rows, selfs, files, skipped, prev):
     L += ["", "## FAIL list, worst first", "", "| kind | name | family | counterpart | failing metrics | score |", "|---|---|---|---|---|---|"]
     for r in sorted((r for r in all_rows if r["verdict"] == "FAIL"), key=lambda r: -r["score"]):
         L.append(f"| {r['kind']} | {r['name']} | {r['family']} | {r['ref']} | {' '.join(r['fails'])} | {r['score']:.1f} |")
+    notes = ROOT / "docs/COMPARE_NOTES.md"
+    if notes.exists():
+        L += ["", notes.read_text(encoding="utf8").rstrip()]
     (ROOT / "docs/COMPARE_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf8")
     # html index
     H = ["<!doctype html><meta charset=utf-8><title>Noctis vs Minecraft comparative</title>",

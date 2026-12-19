@@ -95,6 +95,7 @@ final class Tex5Showcase {
         cmd(p, "gamerule advance_time false");
         cmd(p, "time set 6000");
         cmd(p, "difficulty peaceful");
+        cmd(p, "gamerule send_command_feedback false");
         cmd(p, "weather clear");
       });
     if (time == 22) {
