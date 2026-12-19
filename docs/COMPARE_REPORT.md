@@ -775,7 +775,7 @@ Not measured (not 16 pixels wide): blood_flow, dawn_sun, frost_moon, gore_altar,
 
 | | textures | looked at | OK | weak | bad | metric PASS but eye weak or bad (kept FAIL) | not looked at |
 |---|---|---|---|---|---|---|---|
-| blocks | 873 | 50 | 49 | 1 | 0 | 0 | 823 |
+| blocks | 873 | 62 | 61 | 1 | 0 | 0 | 811 |
 | items | 817 | 328 | 310 | 18 | 0 | 11 | 489 |
 
 ## Where the eye and the metric disagree (hand-kept; `tools/compare.py` copies this file into the report)
