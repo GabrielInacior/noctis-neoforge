@@ -1,5 +1,12 @@
 # Changelog
 
+## Texture round five: planks, trapdoors and doors in vanilla's technique (19/12/2026)
+
+- **Found by the comparative and by eye:** planks passed 3 of 13 (the four hall woods were blurred mush), trapdoors 1 of 8 (a flat plank with a blob for a window), doors 10 of 16 (flat body, emblem on top). Vanilla planks read off `dark_oak_planks`: four boards of four rows, row 0 the lit edge, rows 1 and 2 the body in three adjacent tones, row 3 the dark gap, one short dark end mark per board.
+- **Implemented:** `tools/tex5_planks.py` paints each row with its own tone distribution (a short-memory chain, runs of one to five pixels) from a seven tone ramp built with vanilla's ratios and a cool shadow, warm light. Layouts: boards across, staves, lap siding with boards of five and six rows, parquet. Used for the 4 hall woods and 5 planks (ghostwood, mournwood, rimewood, bonewood, cinderwood; glasswillow kept as drawn because the 45 degree layout read as a lattice), for 8 trapdoors (two pixel frame, each wood's own window shape kept, shadow above and left of every window, lit lip below and right) and 16 door faces (emblems and ironwork kept from `tools/tex5_src/`, only the flat body replaced). `tools/tex5_sheet.py` draws before, now and vanilla.
+- **Measured:** planks 3 to 12 of 13 PASS, trapdoors 1 to 8 of 8, doors 10 to 23 of 24 (`frostpine_door_top` fails `tones+ span+`), blocks 458 to 479 of 892.
+- **Weak:** cinderwood has no glow overlay on its boards (it never had); ghostwood is busier than before; the window shapes are still each wood's own design, not vanilla's 2 x 2. Sheets `docs/gallery/tex5-planks.png` and `tex5-trapdoors-doors.png`. In-game look: see the next entry.
+
 ## Texture round five: eyes over the metric, the first look at the real game (19/12/2026)
 
 - **Armour icons:** round four merged 144 armour icons down to 8 colours to move the comparative. Checked at 8x against the originals and vanilla armour: the 120 that lost one to three tones are indistinguishable, but the 24 that lost four to six (the elite tiers and the frost set: light-blue visors, gold bands on boots, highlight steps on chestplates) came out flatter. Those 24 are restored from before the merge and listed in `KEEP` in `tools/icon_quant.py` so the quantiser never touches them again. Cost: icons PASS 527 to 508 (they fail `tones+` again). The metric is not adjusted; the disagreement is written in `docs/COMPARE_REPORT.md`.
