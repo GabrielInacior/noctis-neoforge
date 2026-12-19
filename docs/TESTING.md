@@ -6,7 +6,7 @@ Family 1 (nuggets, firearms, hunter's crossbow, books, court ashlars): implement
 
 Family 2 (sword lines, scythes, sickles, axes): implemented in `tools/blades.py`, `tools/tex8_polearms.py`. Measured: median blade area 90 to 81 px, items 495 of 817 PASS (weak ledger entries hold some back); `check.py` and `i18n_check.py` clean. Observed in the real client (`-PnoctisShowcase=tex5`, new `ground` scene): hotbar and inventory beside iron and diamond swords, dropped on grass, first person scythe and crossbow, third person pistol; the items read as what they are at 1:1. Not verified: every one of the 68 blades held (the held 3D models are separate and unchanged); multiplayer; all 13 ashlars in a built wall (only a flat wall row was planned, see the family 1 note).
 
-Family 3a (runes): `tools/tex8_runes.py`. Measured: 40 of 129 PASS (0 before), items 506 of 817. Observed on sheets only (8x, 1:1 and 5x all 132 beside vanilla gems and sherds); to verify in the client: a rune in each of the four qualities in hotbar and inventory, and the rune slots in the socketing screen.
+Family 3a (runes): `tools/tex8_runes.py`. Measured: 49 of 133 PASS (0 before), items 506 of 817. Observed on sheets only (8x, 1:1 and 5x all 132 beside vanilla gems and sherds); to verify in the client: a rune in each of the four qualities in hotbar and inventory, and the rune slots in the socketing screen.
 
 ## Texture round seven (19/12/2026, branch wt/textures)
 

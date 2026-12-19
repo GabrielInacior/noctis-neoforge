@@ -12,7 +12,7 @@ Family 1, the weak list of round seven (the orchestrator's review):
 Family 3a, runes (129 icons plus blank_rune):
 
 - **Implemented.** `tools/tex8_runes.py` (glyphs and 33 silhouettes from `runes6.py`): tablets 6 percent larger, a grained body of neighbouring tones, an outline in the stone's own dark step (lighter on the lit side) instead of near black, a one pixel drop shadow under every glyph pixel, qualities rebuilt on top (cracked, flawless, radiant). Glyphs redrawn bolder for aegis (shield with a cross), gloam (crescent), shade (eye), feather (quill), ward (algiz), tide (waves); hex, barrow, powder and sigil glyphs brightened (they sank into the violet stone at 1:1). `blank_rune` is an unmarked slab with chisel ticks. Yardstick: 13 cut-stone runes against vanilla's small gems, the other 20 tablets against sherds and templates.
-- **Measured.** Runes 0 of 129 PASS to 40 of 129 PASS; items 497 to 506 of 817 PASS. The tablets still FAIL `area- contr+` (a rune is 128 px against a sherd's 157, and the glyph colour is the meaning).
+- **Measured.** Runes 0 of 133 PASS to 49 of 133 PASS; items 497 to 506 of 817 PASS. The tablets still FAIL `area- contr+` (a rune is 128 px against a sherd's 157, and the glyph colour is the meaning).
 - **Eye ledger.** All 129 runes and blank_rune looked at one by one at 8x and 1:1 next to amethyst and echo shards, emerald, diamond, lapis, quartz and pottery sherds: OK. Not looked at in the real game yet beyond the inventory scenes of family 2.
 
 Family 2, sword lines, scythes, sickles and axes (the orchestrator's order: shrink overfilled silhouettes, vanilla-style outline and shade, keep identity):
