@@ -134,12 +134,12 @@
 "block/arcanum_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"span-",
-"cl+",
-"eye"
+"span+",
+"contr+",
+"step-",
+"cl+"
 ],
-1.0
+2.78
 ],
 "block/arcanum_court_crest": [
 "PASS",
@@ -322,14 +322,13 @@
 0.26
 ],
 "block/bjorn_court_ashlar": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
-"cl+",
-"eye"
+"tones+",
+"contr+",
+"step-"
 ],
-1.0
+0.67
 ],
 "block/bjorn_court_crest": [
 "FAIL",
@@ -752,13 +751,12 @@
 0.02
 ],
 "block/bloodmaw_court_ashlar": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"contr-",
+"step-",
 "cl+"
 ],
-1.2
+0.46
 ],
 "block/bloodmaw_court_crest": [
 "PASS",
@@ -1886,13 +1884,13 @@
 "block/dawn_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"span-",
-"contr-",
+"tones+",
+"contr+",
+"step-",
 "cl+",
-"eye"
+"hue+"
 ],
-1.0
+2.78
 ],
 "block/dawn_court_crest": [
 "PASS",
@@ -2375,15 +2373,12 @@
 0.0
 ],
 "block/draugr_court_ashlar": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"contr-",
-"cl+",
-"eye"
+"tones+",
+"cl+"
 ],
-1.0
+0.68
 ],
 "block/draugr_court_crest": [
 "PASS",
@@ -2746,12 +2741,10 @@
 "block/frost_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"span-",
-"contr-",
-"eye"
+"tones+",
+"span-"
 ],
-1.0
+1.52
 ],
 "block/frost_court_crest": [
 "PASS",
@@ -3729,13 +3722,13 @@
 "block/gunwarden_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"span-",
-"contr-",
-"cl+",
-"eye"
+"tones+",
+"ramp+",
+"span+",
+"contr+",
+"step-"
 ],
-1.0
+3.53
 ],
 "block/gunwarden_court_crest": [
 "FAIL",
@@ -4117,14 +4110,12 @@
 0.03
 ],
 "block/lilin_court_ashlar": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"contr-",
-"eye"
+"tones+",
+"span-"
 ],
-1.0
+0.67
 ],
 "block/lilin_court_crest": [
 "PASS",
@@ -4405,12 +4396,11 @@
 "block/moonhowl_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"span-",
-"contr-",
+"tones+",
+"step-",
 "cl+"
 ],
-1.41
+1.47
 ],
 "block/moonhowl_court_crest": [
 "FAIL",
@@ -4658,14 +4648,12 @@
 0.36
 ],
 "block/nightblade_court_ashlar": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"span-",
-"cl+",
-"eye"
+"contr+",
+"step-"
 ],
-1.0
+0.73
 ],
 "block/nightblade_court_crest": [
 "PASS",
@@ -6600,15 +6588,13 @@
 0.0
 ],
 "block/strigoi_court_ashlar": [
-"FAIL",
+"PASS",
 [
-"tones-",
+"tones+",
 "span-",
-"contr-",
-"cl+",
-"eye"
+"cl+"
 ],
-1.0
+0.77
 ],
 "block/strigoi_court_crest": [
 "FAIL",
@@ -6941,11 +6927,11 @@
 "block/thornhide_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"cl+",
-"eye"
+"tones+",
+"step-",
+"cl+"
 ],
-1.0
+1.78
 ],
 "block/thornhide_court_crest": [
 "FAIL",
@@ -7287,13 +7273,11 @@
 "block/vesper_court_ashlar": [
 "FAIL",
 [
-"tones-",
-"span-",
-"contr-",
-"cl+",
-"eye"
+"tones+",
+"step-",
+"cl+"
 ],
-1.0
+1.27
 ],
 "block/vesper_court_crest": [
 "PASS",
@@ -8624,16 +8608,14 @@
 1.08
 ],
 "item/blunderbuss": [
-"PASS",
+"FAIL",
 [
-"ramp+",
-"area-",
-"step+",
-"hue+",
-"light-",
-"rim-"
+"iso-",
+"coh+",
+"contr-",
+"hue+"
 ],
-2.19
+3.06
 ],
 "item/bone_chorister_spawn_egg": [
 "PASS",
@@ -8844,22 +8826,25 @@
 0.29
 ],
 "item/codex_dawn": [
-"FAIL",
+"PASS",
 [
 "area-",
 "iso-",
-"hue+"
+"hue+",
+"rim+"
 ],
-2.31
+0.87
 ],
 "item/codex_frost": [
 "FAIL",
 [
 "area-",
 "iso-",
-"contr+"
+"contr+",
+"step+",
+"rim+"
 ],
-2.32
+1.21
 ],
 "item/codex_vesper": [
 "FAIL",
@@ -8867,9 +8852,9 @@
 "area-",
 "iso-",
 "coh+",
-"light-"
+"step+"
 ],
-2.46
+1.77
 ],
 "item/countess_maren_spawn_egg": [
 "PASS",
@@ -9028,25 +9013,27 @@
 1.2
 ],
 "item/double_barrel": [
-"PASS",
+"FAIL",
 [
-"ramp+",
-"area-",
-"step+",
-"hue+",
-"light-",
-"rim-"
-],
-2.39
-],
-"item/dragonmouth": [
-"PASS",
-[
-"ramp+",
+"area+",
+"iso-",
+"coh+",
+"contr-",
 "hue+",
 "light-"
 ],
-1.41
+4.46
+],
+"item/dragonmouth": [
+"FAIL",
+[
+"iso-",
+"coh+",
+"hue+",
+"light-",
+"eye"
+],
+2.38
 ],
 "item/draugr_blade": [
 "PASS",
@@ -9145,13 +9132,15 @@
 0.65
 ],
 "item/eclipse_handcannon": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"ramp+",
-"rim-"
+"iso-",
+"coh+",
+"contr-",
+"step+",
+"light-"
 ],
-0.89
+4.76
 ],
 "item/eclipse_reliquary": [
 "PASS",
@@ -9235,14 +9224,15 @@
 0.61
 ],
 "item/ember_pistol": [
-"PASS",
+"FAIL",
 [
-"area-",
+"iso-",
 "coh+",
-"step+",
-"hue+"
+"contr-",
+"hue+",
+"light-"
 ],
-2.03
+5.23
 ],
 "item/ember_toad_spawn_egg": [
 "PASS",
@@ -10443,16 +10433,14 @@
 1.52
 ],
 "item/flintlock_pistol": [
-"PASS",
+"FAIL",
 [
-"tones-",
-"ramp+",
-"area-",
 "iso-",
 "coh+",
+"contr-",
 "hue+"
 ],
-1.41
+4.39
 ],
 "item/frost_blade": [
 "PASS",
@@ -10621,26 +10609,22 @@
 "FAIL",
 [
 "ramp+",
-"area+",
-"iso-",
 "coh+",
+"contr+",
 "step+",
 "light-"
 ],
-2.76
+2.66
 ],
 "item/gehenite_arbalest_firework": [
 "FAIL",
 [
-"area+",
-"iso-",
 "coh+",
-"contr-",
 "step+",
 "hue+",
 "light-"
 ],
-4.36
+4.19
 ],
 "item/gehenite_arbalest_pulling_0": [
 "FAIL",
@@ -10649,44 +10633,40 @@
 "iso-",
 "coh+",
 "contr-",
-"step+",
-"hue+"
+"step+"
 ],
-3.98
+2.49
 ],
 "item/gehenite_arbalest_pulling_1": [
 "FAIL",
 [
 "ramp+",
-"area+",
-"iso-",
-"coh+",
-"step+"
+"contr+",
+"step+",
+"light-"
 ],
-2.78
+2.57
 ],
 "item/gehenite_arbalest_pulling_2": [
 "FAIL",
 [
 "ramp+",
-"area+",
-"iso-",
 "coh+",
+"contr+",
 "step+",
 "light-"
 ],
-2.76
+2.66
 ],
 "item/gehenite_arbalest_standby": [
-"FAIL",
+"PASS",
 [
 "tones-",
-"iso-",
 "coh+",
-"contr-",
-"step+"
+"step+",
+"light+"
 ],
-3.87
+1.99
 ],
 "item/gehenite_girdle": [
 "FAIL",
@@ -10922,9 +10902,9 @@
 "iso-",
 "coh+",
 "contr+",
-"rim-"
+"step+"
 ],
-3.63
+3.02
 ],
 "item/gunwarden_blade": [
 "PASS",
@@ -11051,82 +11031,76 @@
 "FAIL",
 [
 "ramp+",
-"area+",
 "iso-",
 "coh+",
+"contr+",
 "step+",
-"light-",
-"rim+"
+"hue+"
 ],
-5.13
+4.46
 ],
 "item/hunters_crossbow_firework": [
 "FAIL",
 [
 "ramp+",
-"area+",
 "iso-",
 "coh+",
+"contr+",
 "step+",
 "hue+",
-"light-",
-"rim+"
+"light-"
 ],
-6.15
+5.11
 ],
 "item/hunters_crossbow_pulling_0": [
 "FAIL",
 [
 "tones-",
 "ramp+",
-"area+",
 "iso-",
 "coh+",
 "step+",
-"hue+",
-"light-"
+"hue+"
 ],
-5.3
+3.92
 ],
 "item/hunters_crossbow_pulling_1": [
 "FAIL",
 [
 "ramp+",
-"area+",
 "iso-",
 "coh+",
+"contr+",
 "step+",
-"hue+",
-"light-"
+"hue+"
 ],
-4.77
+4.52
 ],
 "item/hunters_crossbow_pulling_2": [
 "FAIL",
 [
 "ramp+",
-"area+",
 "iso-",
 "coh+",
+"contr+",
 "step+",
-"light-",
-"rim+"
+"hue+"
 ],
-5.13
+4.46
 ],
 "item/hunters_crossbow_standby": [
 "FAIL",
 [
 "tones-",
 "ramp+",
-"area+",
 "iso-",
 "coh+",
-"contr-",
 "step+",
-"hue+"
+"hue+",
+"light+",
+"rim-"
 ],
-5.62
+4.71
 ],
 "item/hunters_token": [
 "FAIL",
@@ -11982,10 +11956,10 @@
 "item/moonsteel_nugget": [
 "PASS",
 [
-"tones-",
-"area-"
+"area-",
+"iso-"
 ],
-0.74
+0.04
 ],
 "item/mourner_spawn_egg": [
 "PASS",
@@ -12343,15 +12317,12 @@
 0.03
 ],
 "item/pepperbox_revolver": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"ramp+",
-"area-",
-"coh+",
-"rim-"
+"iso-",
+"coh+"
 ],
-0.38
+2.96
 ],
 "item/pilgrim_key": [
 "FAIL",
@@ -12473,16 +12444,14 @@
 "FAIL",
 [
 "ramp+",
-"area+",
 "iso-",
 "coh+",
-"contr-",
 "step+",
 "hue+",
 "light+",
 "rim-"
 ],
-4.84
+4.1
 ],
 "item/rime_heart": [
 "FAIL",
@@ -14148,9 +14117,9 @@
 "iso-",
 "coh+",
 "contr+",
-"hue+"
+"step+"
 ],
-3.27
+2.43
 ],
 "item/silver_brand": [
 "FAIL",
@@ -14175,16 +14144,12 @@
 1.28
 ],
 "item/silver_flintlock": [
-"PASS",
+"FAIL",
 [
-"area-",
 "iso-",
-"coh+",
-"contr+",
-"hue+",
-"rim-"
+"coh+"
 ],
-0.94
+2.58
 ],
 "item/silver_ingot": [
 "PASS",
@@ -14200,9 +14165,10 @@
 "PASS",
 [
 "tones-",
-"area-"
+"area-",
+"iso-"
 ],
-0.74
+0.51
 ],
 "item/silver_seal_ring": [
 "PASS",

@@ -20,7 +20,7 @@ import tex7_draw as D
 ROOT = Path(__file__).resolve().parents[1]
 ITEM = ROOT / "src/main/resources/assets/noctis/textures/item"
 L_, T_, R_, B_ = (0.0, 5.2), (9.2, 0.6), (15.8, 5.4), (6.6, 10.0)  # the cover parallelogram
-THICK = 3.9
+THICK = 4.8
 
 
 def inside(px, py):
@@ -34,12 +34,12 @@ def inside(px, py):
     return (0 <= u <= 1 and 0 <= v <= 1), u, v
 
 
-EMBLEMS = {
-    "sun": ["..b..", ".bab.", "babab", ".bab."],
-    "snow": ["..b..", "b.a.b", ".bab.", "..b.."],
-    "drop": ["..a..", ".aba.", ".aaa.", "..a.."],
-    "moon": [".aaa.", "aa.b.", "aa...", ".aaa."],
-    "ring": [".aaa.", "a.b.a", "a...a", ".aaa."],
+EMBLEMS = {  # round eight: seven by five, bold, so that the emblem still reads at 1:1
+    "sun": ["..b.b..", ".baaab.", "baabaab", ".baaab.", "..b.b.."],
+    "snow": ["b..a..b", ".b.a.b.", "aaabaaa", ".b.a.b.", "b..a..b"],
+    "drop": ["...a...", "..aba..", ".aabaa.", ".aaaaa.", "..aaa.."],
+    "moon": ["..aaa..", ".aa..b.", "aa.bbb.", ".aa..b.", "..aaa.."],
+    "ring": ["..aaa..", ".a.b.a.", "abbbbba", ".a.b.a.", "..aaa.."],
 }
 
 
@@ -56,7 +56,7 @@ def book(cover, page, trim, emblem, ecol, extra=(), spine_trim=True, wear=()):
             for d in (1, 2, 3):
                 ok, u, v = inside(x + .5, y + .5 - d * THICK / 3)
                 if ok:
-                    cells[(x, y)] = ("pages" if (x + .5) < B_[0] + (y - 8) * .1 else "side", u, v)
+                    cells[(x, y)] = ("pages" if d == 1 else "side", u, v)
                     break
     shape = set(cells)
     edge = D.outline_of(shape)
@@ -74,7 +74,7 @@ def book(cover, page, trim, emblem, ecol, extra=(), spine_trim=True, wear=()):
         elif face == "pages":
             c[(x, y)] = page[0] if (y + x // 2) % 3 else D.shade(page[0], .92)
         else:
-            c[(x, y)] = page[1] if (y + x // 2) % 3 else D.shade(page[1], .85)
+            c[(x, y)] = D.shade(cover[1], 1.0 if (x + y) % 3 else .9)  # the shaded leather thickness
     # bevel: a lit row along the upper left edges of the cover, a shaded row along the lower right
     for (x, y), (face, u, v) in cells.items():
         if face != "cover" or (x, y) in edge:
@@ -93,7 +93,7 @@ def book(cover, page, trim, emblem, ecol, extra=(), spine_trim=True, wear=()):
         for i, ch in enumerate(row):
             if ch == ".":
                 continue
-            x, y = 5 + i + (1 if j >= 2 else 0) - (1 if j == 0 else 0), 4 + j
+            x, y = 4 + i, 3 + j
             if (x, y) in cells:
                 if (x + 1, y + 1) in cells and cells[(x + 1, y + 1)][0] == "cover":
                     c[(x + 1, y + 1)] = D.shade(cover[0], .8)
@@ -114,7 +114,7 @@ def build():
     out["codex_dawn"] = book(D.ramp("#d8c08a", 5, .5, 1.15), ((246, 236, 206), (200, 184, 150)), gold, "sun", ((214, 140, 30), (255, 224, 110)),
                              extra=[(9, 0, (255, 230, 120)), (10, 0, (255, 230, 120)), (12, 1, (255, 200, 90)), (7, 1, (255, 200, 90))])
     # codex frost: ice-blue cover, silver trim, a crystal standing on the top corner
-    out["codex_frost"] = book(D.ramp("#7ab4dc", 5, .4, 1.3), ((236, 246, 255), (170, 196, 224)), silv, "snow", ((60, 110, 186), (230, 248, 255)),
+    out["codex_frost"] = book(D.ramp("#7ab4dc", 5, .4, 1.3), ((236, 246, 255), (170, 196, 224)), silv, "snow", ((28, 66, 150), (240, 250, 255)),
                               extra=[(9, 0, (200, 240, 255)), (10, 0, (255, 255, 255)), (10, 1, (160, 216, 250)), (9, 1, (255, 255, 255))])
     # codex vesper: oxblood leather, a hanging chain and clasp, a blood drop
     out["codex_vesper"] = book(D.ramp("#9a2c3c", 5, .4, 1.3), ((232, 216, 196), (176, 150, 130)), ((196, 168, 112), (110, 80, 52)), "drop", ((250, 90, 90), (255, 190, 170)),
