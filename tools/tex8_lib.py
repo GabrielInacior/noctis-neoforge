@@ -60,7 +60,7 @@ def pad(rows):
     return rows + ["." * 16] * (16 - len(rows))
 
 
-def outlined(rows, pal, k=0.5, keep=()):
+def outlined(rows, pal, k=0.5, keep=(), lit=1.0):
     """Draw `rows` as the body, then add an outline OUTSIDE it: every empty pixel 4-adjacent to a painted one becomes the darkest neighbour times k, so the
     body keeps its full width and the border is the dark step of the part it encloses (vanilla's technique).  Returns an RGBA array.  Characters in
     `keep` are not outlined (glows that should fade into the air)."""
@@ -78,9 +78,10 @@ def outlined(rows, pal, k=0.5, keep=()):
                     c = a[yy, xx, :3].astype(float)
                     Ll = c @ (.299, .587, .114)
                     if best is None or Ll < best[0]:
-                        best = (Ll, c)
+                        best = (Ll, c, dx == 1 or dy == 1)
             if best:
-                out[y, x] = (*[int(v) for v in best[1] * k], 255)
+                f = k * (lit if best[2] else 1.0)  # an outline pixel to the left of or above its body is on the lit side
+                out[y, x] = (*[int(min(255, v * f)) for v in best[1]], 255)
     return out
 
 

@@ -50,40 +50,87 @@ block,thornhide_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel 
 block,vermilion_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
 block,vesper_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 item,antivenom_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,art_scroll,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_hunter,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_vampire,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_wolf,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,ascendant_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,ascendant_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_draugr_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,ascendant_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,ascendant_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,ascension_sigil,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,barkskin_salve,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
 item,beast_draught,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
 item,beast_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,blaze_sash,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
 item,blood_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
 item,bloodrose_clasp,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,bloodstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,blunderbuss,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,bone_recurve,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
+item,carrion_sickle,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,cinder_opal,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,cinnabar,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,codex_dawn,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
 item,codex_frost,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
 item,codex_vesper,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
 item,crimson_cincture,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
+item,crimson_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
+item,dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,dawn_sigil,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,double_barrel,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,dragonmouth,weak,"round eight: reads as a gun, but the stock is a muddy dark mass and the muzzle shape is a lump at 1:1",2026-12-19
+item,draugr_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,eclipse_handcannon,weak,"round eight: reads as a gun, but the stock is a muddy dark mass and the muzzle shape is a lump at 1:1",2026-12-19
 item,eclipse_shard,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,elder_draught,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,elixir,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,ember_pistol,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
+item,eternal_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,eternal_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,eternal_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,eternal_draugr_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,eternal_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_moonhowl_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,eternal_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_thornhide_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
 item,eternal_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,eternal_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,exalted_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_draugr_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,exalted_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,exalted_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,exalted_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,feverfew_tincture,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,flintlock_pistol,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
+item,frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,garlic_charm,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,garlic_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,garlic_flask,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
@@ -96,9 +143,11 @@ item,gehenite_arbalest_pulling_2,OK,"round eight: prod is a wooden arc with iron
 item,gehenite_arbalest_standby,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,gehenite_girdle,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
 item,gehenite_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,gehenite_reaper,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,gehenite_warbow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
 item,grave_dust,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
 item,grimorio,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
+item,gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,hemolite,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,hunters_crossbow,weak,"stock and prod now read as a crossbow at 8x, but in the real inventory at 1:1 the hunter's crossbow still looks like a pick or hammer; vanilla's prod is flatter and wider",2026-12-19
 item,hunters_crossbow_arrow,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
@@ -109,16 +158,34 @@ item,hunters_crossbow_pulling_2,OK,"round eight: prod is a wooden arc with iron 
 item,hunters_crossbow_standby,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,hunters_token,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,ichor,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,initiate_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_bloodmaw_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_draugr_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,iolite,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
+item,last_night,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
+item,lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,mender_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,mirror_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moon_draught,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,moon_dust,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,moon_tooth_brooch,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,moonclaw,weak,not redrawn in round eight: sunlance and moonclaw still FAIL the metric and were not touched,2026-12-19
+item,moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moonsteel_nugget,OK,"round eight: redrawn as a small lopsided chunk with a notched silhouette, lit upper left and a cool shade, compared at 12x with vanilla's iron, gold and copper nuggets",2026-12-19
 item,necrophage_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,nemesis_badge,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,oath_arcanum,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,oath_bjorn,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,oath_bloodmaw,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
@@ -140,29 +207,37 @@ item,presa,OK,"faction oath charter, own silhouette per faction, seen at 7x besi
 item,raw_gehenite,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,reaper_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,repeating_crossbow,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,rimeheart_amulet,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,ripper_cleaver,weak,round eight: reads as a cleaver but the head is a flat grey slab; area 70 against the axe's 60,2026-12-19
 item,rootstone,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
 item,rosewater_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,royal_garnet,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,royal_vintage,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,saltpetre,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,samum,OK,"smaller (77 px against 138), lit upper left, fuse and spark; the old one was a black ball",2026-12-19
+item,sanguine_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,sigil_tome,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
 item,silver_flintlock,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,silver_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,silver_nugget,OK,"round eight: redrawn as a small lopsided chunk with a notched silhouette, lit upper left and a cool shade, compared at 12x with vanilla's iron, gold and copper nuggets",2026-12-19
+item,skullsplitter,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,spirit_quartz,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,spiritstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,starfall_bow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
 item,stormheart_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,sunburst_pin,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,sunlance,weak,not redrawn in round eight: sunlance and moonclaw still FAIL the metric and were not touched,2026-12-19
 item,sunstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
+item,thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,umbral_quartz,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
 item,vampire_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,veil_charm,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,veil_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,vermilion_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,vintage_eclipse,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,vintage_mist,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,vintage_noble,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19

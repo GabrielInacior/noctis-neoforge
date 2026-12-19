@@ -16,6 +16,7 @@ import net.minecraft.world.level.GameType;
  *  "blocks over glass ids" is a wall of 3x3 panels with white concrete behind the left column and black behind the right one (translucency check);
  *  "hotbar item1 .. item9" fills the hotbar with noctis items (or m:vanilla) in survival and shoots the HUD;
  *  "inv item1 .. itemN" fills the inventory and opens the inventory screen;
+ *  "ground item1 .. item9" drops the items on the grass in a row (no pickup, no despawn) and shoots them from above (round eight);
  *  "held fp|fps|tp item" (fps = first person with an attack swing, two extra shots) holds one item and shoots first person or third person (front).
  *  -PnoctisShowcase=tex5. Never shipped. */
 final class Tex5Showcase {
@@ -142,6 +143,21 @@ final class Tex5Showcase {
         if (inv && time == s0 + 50) mc.setScreen(null);
         if (!inv && time == s0 + 60) Showcase.run(mc, p -> p.getInventory().setSelectedSlot(1));
         if (!inv && time == s0 + 90) Showcase.shot(mc, name + "_b");
+      } else if (kind.equals("ground")) {
+        mc.options.hideGui = true;
+        if (time == s0) Showcase.run(mc, p -> {
+          p.setGameMode(GameType.SPECTATOR);
+          go(p, "over", 0.5, -60, 0.5, 0, 0);
+        });
+        if (time == s0 + 10) Showcase.run(mc, p -> {
+          for (int i = 1; i < t.length && i < 10; i++) {
+            double x = 0.5 + (i - 5) * 0.75;
+            cmd(p, "summon item " + x + " -60.5 20.5 {Item:{id:\"" + item(t[i]) + "\",count:1},Age:-32768,PickupDelay:32767,Motion:[0.0,0.0,0.0]}");
+          }
+        });
+        if (time == s0 + 30) Showcase.run(mc, p -> go(p, "over", 0.5, -58.9, 18.6, 0, 52));
+        if (time == s0 + 31) mc.options.setCameraType(CameraType.FIRST_PERSON);
+        if (time == s0 + 90) Showcase.shot(mc, name);
       } else if (kind.equals("held")) {
         boolean fp = t[1].startsWith("fp");
         boolean swing = t[1].equals("fps");
