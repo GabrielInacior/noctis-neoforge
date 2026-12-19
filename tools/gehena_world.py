@@ -1090,7 +1090,7 @@ ECOLOGY = {
     'weeping_grove': {'ghoul': (30, 1, 3), 'swamp_ghoul': (25, 1, 2), 'wailing_spirit': (20, 1, 2), 'gravedigger': (8, 1, 1),
                       'bloated_corpse': (12, 1, 2)},
     'sanguine_sea': {'vampire_bat': (30, 2, 4), 'wailing_spirit': (15, 1, 2), 'bloated_corpse': (20, 1, 2)},
-    'charnel_fields': {'wild_werewolf': (35, 1, 2), 'young_werewolf': (40, 2, 3), 'scarred_werewolf': (10, 1, 1), 'feral_scout': (15, 1, 2),
+    'charnel_fields': {'ghoul': (35, 1, 3), 'vampire_bat': (35, 2, 4), 'feral_vampire': (20, 1, 2), 'feral_scout': (15, 1, 2), 'bloated_corpse': (15, 1, 2),
                        'plague_zombie': (25, 1, 3), 'grave_knight': (10, 1, 1), 'gravedigger': (8, 1, 1)},
     'ivory_wastes': {'crypt_archer': (30, 1, 2), 'crypt_arbalist': (12, 1, 1), 'grave_knight': (12, 1, 1), 'grave_herald': (8, 1, 1),
                      'feral_vampire': (15, 1, 2)},
@@ -1098,23 +1098,24 @@ ECOLOGY = {
     'ember_fen': {'vampire_bat': (25, 3, 5), 'feral_vampire': (20, 1, 2), 'pyre_archer': (15, 1, 2), 'plague_hulk': (6, 1, 1)},
     'obsidian_spires': {'vampire_bat': (40, 3, 5), 'feral_vampire': (15, 1, 2), 'vampire_matriarch': (4, 1, 1), 'crypt_arbalist': (12, 1, 1),
                         'grave_champion': (3, 1, 1)},
-    'glacier_of_sorrow': {'wendigo': (25, 1, 1), 'wild_werewolf': (35, 1, 2), 'young_werewolf': (40, 2, 3), 'scarred_werewolf': (10, 1, 1),
-                          'packlord_werewolf': (3, 1, 1)},
-    'salt_of_ashes': {'zealot_hunter': (30, 1, 2), 'zealot_marksman': (25, 1, 2), 'zealot_pyrebearer': (10, 1, 1), 'pyre_archer': (20, 1, 2),
+    'glacier_of_sorrow': {'wendigo': (25, 1, 1), 'vampire_bat': (40, 2, 4), 'feral_vampire': (25, 1, 2), 'ghoul': (20, 1, 2), 'vampire_matriarch': (3, 1, 1)},
+    'salt_of_ashes': {'feral_vampire': (30, 1, 2), 'feral_scout': (25, 1, 3), 'vampire_bat': (30, 2, 4), 'pyre_archer': (20, 1, 2),
                       'grave_herald': (8, 1, 1)},
-    'penitent_dunes': {'zealot_hunter': (30, 1, 2), 'zealot_marksman': (25, 1, 2), 'zealot_pyrebearer': (12, 1, 1), 'pyre_archer': (25, 1, 2),
+    'penitent_dunes': {'feral_vampire': (30, 1, 2), 'feral_scout': (25, 1, 3), 'vampire_bat': (25, 2, 4), 'vampire_matriarch': (3, 1, 1), 'pyre_archer': (25, 1, 2),
                        'plague_doctor': (8, 1, 1)},
     'vein_caverns': {'vampire_bat': (60, 3, 5), 'feral_vampire': (20, 1, 2), 'feral_brute': (6, 1, 1), 'plague_zombie': (15, 1, 3)},
     'flesh_maw': {'bloated_corpse': (30, 1, 2), 'plague_zombie': (25, 1, 3), 'plague_hulk': (6, 1, 1), 'plague_doctor': (10, 1, 1)},
     'hollow_deeps': {'wailing_spirit': (30, 1, 2), 'grave_knight': (8, 1, 1), 'crypt_archer': (15, 1, 2), 'crypt_arbalist': (10, 1, 1),
                      'grave_herald': (6, 1, 1)},
     'frozen_catacombs': {'grave_knight': (15, 1, 1), 'grave_champion': (3, 1, 1), 'crypt_archer': (20, 1, 2), 'wailing_spirit': (15, 1, 2),
-                         'wendigo': (10, 1, 1), 'young_werewolf': (15, 2, 3)},
+                         'wendigo': (10, 1, 1), 'vampire_bat': (20, 2, 3)},
 }
 _overworld_kinds = set(re.findall(r'new Kind\("([a-z_]+)", "[^"]*", "[^"]*", [^,]+, [^,]+, [^,]+, [^,]+, (?:true|false), [^,]+, Trick\.\w+, "overworld:', _fiends))
 _hosted = {k for e in ECOLOGY.values() for k in e}
 assert set(ECOLOGY) == set(NATIVES) and all(len(NATIVES[b]) + len(ECOLOGY[b]) >= 6 for b in NATIVES), 'every biome needs six kinds'
-assert _overworld_kinds == _hosted, ('Overworld fiends no Gehena biome hosts', _overworld_kinds - _hosted, 'not Overworld fiends', _hosted - _overworld_kinds)
+# The pacts' own creatures are homed elsewhere (docs/REALMS.md): the wolves in the Limiar (tools/realms.py), the zealots in the Overworld.
+REHOMED = {'wild_werewolf', 'young_werewolf', 'scarred_werewolf', 'packlord_werewolf', 'zealot_hunter', 'zealot_marksman', 'zealot_pyrebearer'}
+assert _overworld_kinds - REHOMED == _hosted, ('Overworld fiends no Gehena biome hosts', _overworld_kinds - REHOMED - _hosted, 'not Overworld fiends', _hosted - _overworld_kinds)
 BIOMES = {}
 sys.path.insert(0, str(ROOT / 'tools'))
 from palette import HOUSES as _HOUSES  # read-only import of the canonical house colours
@@ -1133,6 +1134,8 @@ BLOOD_SKY, SKY_RED = '#780c10', 0.8
 LEAN = {'sky': 0.18, 'fog': 0.4, 'water': 0.3, 'water_fog': 0.25, 'grass': 0.3, 'foliage': 0.4}
 EXACT_WATER = {'sanguine_sea': '#5a0610', 'mirror_lakes': '#9fb7ff'}  # colours fixed by the design brief (mirror_lakes is now pulled to blood too)
 BLOOD_WATER, BLOOD_FOG = '#7a0a1a', '#3a0208'
+BLOOD_HAZE = '#6a1224'
+HAZE = {'ivory_wastes': .55, 'mirror_lakes': .55, 'glacier_of_sorrow': .6, 'frozen_catacombs': .45, 'salt_of_ashes': .55, 'penitent_dunes': .5, 'hollow_deeps': .35, 'ember_fen': .25}
 
 
 def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats,
@@ -1141,6 +1144,9 @@ def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, 
     dom = HOUSE[house]['dominant']
     sky, fog, water_fog, grass, foliage = (tint(tint(sky, dom, LEAN['sky']), BLOOD_SKY, SKY_RED), tint(fog, dom, LEAN['fog']), tint(water_fog, dom, LEAN['water_fog']),
                                            tint(grass, dom, LEAN['grass']), tint(foliage, dom, LEAN['foliage']))
+    # The cold and bleached lands (the Pale Dynasty's winter, the bone wastes, the salt and sun-scorched dunes) lie under the same blood-dusk as the rest:
+    # their fog leans toward the blood haze so that no region of Gehena looks like another world (docs/REALMS.md).
+    fog = tint(fog, BLOOD_HAZE, HAZE.get(id, 0))
     # Whatever its biome, the liquid of Gehena is blood: the water colours (fog under the surface, tint of
     # particles) lean hard to red, and only slightly to the house colour so every biome keeps its own value.
     water = tint(EXACT_WATER.get(id) or tint(water, dom, LEAN['water']), BLOOD_WATER, 0.8)
@@ -1199,7 +1205,7 @@ biome_def('sanguine_sea', 0, temp=0.5, downfall=0.5, precip=True, sky='#2a040c',
           grass='#6a1a24', foliage='#8a1a2a', water_fog_end=24, parts=[('crimson_spore', 0.004), ('underwater', 0.02)], sound=nether_ambience('crimson_forest'),
           carvers=[G + 'cavern', G + 'canyon'],
           feats=g('blood_reef', 'sea_vents', 'blood_growth', 'shore_flora', 'gore_litter', 'hemolite_ore'))
-biome_def('charnel_fields', 3, temp=0.9, downfall=0.4, precip=True, sky='#2a0a0e', fog='#5a2a26', water='#5a0a14', water_fog='#2a0408',
+biome_def('charnel_fields', 1, temp=0.9, downfall=0.4, precip=True, sky='#2a0a0e', fog='#5a2a26', water='#5a0a14', water_fog='#2a0408',
           grass='#6a2a2a', foliage='#7a2020', fog_end=112, parts=[('crimson_spore', 0.01), ('white_ash', 0.008), ('sculk_soul', 0.0006)],
           sound=nether_ambience('soul_sand_valley'),
           feats=g('ribcages', 'fallen_bones', 'blood_falls', 'floating_isles', 'blood_pools', 'flesh_mounds', 'pustule_mounds', 'bone_outcrop',
@@ -1239,21 +1245,21 @@ biome_def('obsidian_spires', 2, temp=1.2, downfall=0.0, precip=True, sky='#14081
           grass='#3a2a4a', foliage='#4a2a5a', parts=[('falling_obsidian_tear', 0.004), ('flame', 0.0015)], sound=nether_ambience('nether_wastes'),
           feats=g('obsidian_spike', 'spire_shard', 'crystal_spires', 'floating_isles', 'spire_flora', 'void_orchids', 'obsidian_stalactites',
                   'obsidian_stalagmites', 'void_crystals', 'void_crystals_hanging', 'ember_crystals', 'umbral_quartz_ore', 'umbral_quartz_spires'))
-biome_def('glacier_of_sorrow', 3, temp=0.2, downfall=0.6, precip=False, sky='#1a2a44', fog='#6a8ab0', water='#3a5a9a', water_fog='#102040',
+biome_def('glacier_of_sorrow', 1, temp=0.2, downfall=0.6, precip=False, sky='#1a2a44', fog='#6a8ab0', water='#3a5a9a', water_fog='#102040',
           grass='#80a0b0', foliage='#90b0c0', parts=[('snowflake', 0.03)], sound=CAVE_MOOD,
           feats=g('ice_sheet', 'glacier_ice_patch', 'rime_spikes', 'crystal_spires', 'colossus_trees_rare', 'frostpine_giants', 'frostpine_trees',
                   'glacier_flora', 'rime_blooms', 'glacier_crystals', 'frost_lamps', 'bone_litter_rare', 'rime_cover', 'iolite_ore'),
           extra={'minecraft:gameplay/snow_golem_melts': False})
-biome_def('frozen_catacombs', 3, temp=0.2, downfall=0.5, precip=False, sky='#0a1020', fog='#203048', water='#2a4a7a', water_fog='#0a1a30',
+biome_def('frozen_catacombs', 1, temp=0.2, downfall=0.5, precip=False, sky='#0a1020', fog='#203048', water='#2a4a7a', water_fog='#0a1a30',
           grass='#6a7a8a', foliage='#7a8a9a', parts=[('snowflake', 0.01), ('ash', 0.006)], sound=CAVE_MOOD, carvers=DEEP_CARVERS,
           feats=g('ice_lake', 'ice_columns', 'rime_crystal_field', 'ice_stalagmite', 'icicle', 'crypt_pillar', 'snow_cover', 'bone_pile',
                   'ice_stalactites', 'ice_spikes_floor', 'bone_stalactites', 'rime_crystals', 'rime_crystals_hanging', 'rime_vine_ceiling',
                   'frost_lamps_deep', 'catacomb_lichen', 'cave_bones'))
-biome_def('salt_of_ashes', 4, temp=2.0, downfall=0.0, precip=False, sky='#2a2228', fog='#7a6e6a', water='#4a4a50', water_fog='#1e1e22',
+biome_def('salt_of_ashes', 2, temp=2.0, downfall=0.0, precip=False, sky='#2a2228', fog='#7a6e6a', water='#4a4a50', water_fog='#1e1e22',
           grass='#8a8070', foliage='#7a7060', fog_end=128, parts=[('white_ash', 0.06), ('wax_on', 0.0015)], sound=nether_ambience('soul_sand_valley'),
           feats=g('bone_outcrop', 'bone_rib', 'ribcages_rare', 'fallen_bones_rare', 'soul_fire', 'bonewood_dead', 'salt_flora', 'salt_lanterns',
                   'bone_litter', 'bone_spikes', 'saltpetre_ore'))
-biome_def('penitent_dunes', 4, temp=2.0, downfall=0.0, precip=False, sky='#3a1e14', fog='#a0703a', water='#4a6a80', water_fog='#14202a',
+biome_def('penitent_dunes', 2, temp=2.0, downfall=0.0, precip=False, sky='#3a1e14', fog='#a0703a', water='#4a6a80', water_fog='#14202a',
           grass='#b09a50', foliage='#a08a40', parts=[('wax_on', 0.006)],
           feats=g('ruin_pillar', 'amber_pillar', 'fallen_bones_rare', 'dunecypress_groves', 'dune_flora', 'bone_litter_rare', 'skull_spikes'))
 

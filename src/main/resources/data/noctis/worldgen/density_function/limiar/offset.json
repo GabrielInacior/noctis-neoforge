@@ -6,10 +6,10 @@
       "type": "minecraft:max",
       "argument1": {
         "type": "minecraft:add",
-        "argument1": -0.225,
+        "argument1": -0.09,
         "argument2": {
           "type": "minecraft:mul",
-          "argument1": 0.55,
+          "argument1": 0.82,
           "argument2": {
             "type": "minecraft:flat_cache",
             "argument": {
@@ -1545,10 +1545,10 @@
         "type": "minecraft:max",
         "argument1": {
           "type": "minecraft:add",
-          "argument1": -0.225,
+          "argument1": -0.09,
           "argument2": {
             "type": "minecraft:mul",
-            "argument1": 0.55,
+            "argument1": 0.82,
             "argument2": {
               "type": "minecraft:flat_cache",
               "argument": {
@@ -3104,10 +3104,10 @@
       "type": "minecraft:max",
       "argument1": {
         "type": "minecraft:add",
-        "argument1": -0.225,
+        "argument1": -0.09,
         "argument2": {
           "type": "minecraft:mul",
-          "argument1": 0.55,
+          "argument1": 0.82,
           "argument2": {
             "type": "minecraft:flat_cache",
             "argument": {
@@ -4638,7 +4638,7 @@
   },
   "argument2": {
     "type": "minecraft:mul",
-    "argument1": 0.8,
+    "argument1": 1.5,
     "argument2": {
       "type": "minecraft:max",
       "argument1": {
@@ -4649,10 +4649,10 @@
             "type": "minecraft:max",
             "argument1": {
               "type": "minecraft:add",
-              "argument1": -0.225,
+              "argument1": -0.09,
               "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 0.55,
+                "argument1": 0.82,
                 "argument2": {
                   "type": "minecraft:flat_cache",
                   "argument": {
@@ -6188,10 +6188,10 @@
               "type": "minecraft:max",
               "argument1": {
                 "type": "minecraft:add",
-                "argument1": -0.225,
+                "argument1": -0.09,
                 "argument2": {
                   "type": "minecraft:mul",
-                  "argument1": 0.55,
+                  "argument1": 0.82,
                   "argument2": {
                     "type": "minecraft:flat_cache",
                     "argument": {
@@ -7747,10 +7747,10 @@
             "type": "minecraft:max",
             "argument1": {
               "type": "minecraft:add",
-              "argument1": -0.225,
+              "argument1": -0.09,
               "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 0.55,
+                "argument1": 0.82,
                 "argument2": {
                   "type": "minecraft:flat_cache",
                   "argument": {

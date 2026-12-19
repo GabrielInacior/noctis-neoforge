@@ -11,14 +11,6 @@
     {
       "structure": "noctis:cinder_forge_city",
       "weight": 1
-    },
-    {
-      "structure": "noctis:ashen_warcamp",
-      "weight": 1
-    },
-    {
-      "structure": "noctis:penitent_fortress",
-      "weight": 1
     }
   ],
   "placement": {

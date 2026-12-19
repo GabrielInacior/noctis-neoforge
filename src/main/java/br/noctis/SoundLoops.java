@@ -79,6 +79,15 @@ final class SoundLoops {
 
     for (var loop : LOOPS) loop.ensure(mc);
 
+    // The Limiar is the werewolves' country: every few minutes a pack howls somewhere out in the dark, far enough to be heard and not seen.
+    if (l.dimension().identifier().toString().equals("noctis:limiar") && --oneShot <= 0) {
+      var rng = l.getRandom();
+      oneShot = 1500 + rng.nextInt(3000);
+      double a = rng.nextDouble() * Math.PI * 2, d = 36 + rng.nextDouble() * 30;
+      var at = BlockPos.containing(p.getX() + Math.cos(a) * d, p.getY() + 4, p.getZ() + Math.sin(a) * d);
+      l.playLocalSound(at, Sounds.get("art.howl"), SoundSource.AMBIENT, 4.5f, .72f + rng.nextFloat() * .18f, false);
+    }
+
     if (l.dimension().identifier().toString().equals("noctis:gehena") && --oneShot <= 0) {
       var rng = l.getRandom();
       oneShot = 400 + rng.nextInt(1000);

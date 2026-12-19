@@ -7,8 +7,34 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 58,
-    "separation": 19,
-    "salt": 30310008
+    "spacing": 72,
+    "separation": 44,
+    "salt": 30310008,
+    "exclusions": [
+      {
+        "other_set": "noctis:limiar_dais",
+        "chunk_count": 14
+      },
+      {
+        "other_set": "noctis:limiar_sanctuaries",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:limiar_sites",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:ashen_warcamp",
+        "chunk_count": 13
+      },
+      {
+        "other_set": "noctis:ashen_warren",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:moonhowl_circle",
+        "chunk_count": 12
+      }
+    ]
   }
 }

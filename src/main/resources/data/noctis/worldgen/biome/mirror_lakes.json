@@ -24,7 +24,7 @@
         "probability": 0.0015
       }
     ],
-    "minecraft:visual/fog_color": "#94a3de",
+    "minecraft:visual/fog_color": "#7d5378",
     "minecraft:visual/sky_color": "#6d1723",
     "minecraft:visual/water_fog_color": "#542b39",
     "minecraft:visual/water_fog_end_distance": 160.0

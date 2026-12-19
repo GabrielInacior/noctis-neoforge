@@ -135,6 +135,7 @@ public class Noctis {
     Chandeliers.init();
     Hall.init(bus);
     StructureFree.init(bus);
+    DryJigsaw.init(bus);
     Hellfire.init(bus);
     Blood.init(bus);
     Eggs.init(bus);

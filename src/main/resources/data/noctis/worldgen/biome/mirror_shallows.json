@@ -1,6 +1,11 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.004
+      },
+      "loop": "noctis:ambient.frost",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -23,11 +28,11 @@
         "probability": 0.008
       }
     ],
-    "minecraft:visual/fog_color": "#7a86d6",
-    "minecraft:visual/fog_end_distance": 250.0,
-    "minecraft:visual/fog_start_distance": 56.0,
-    "minecraft:visual/sky_color": "#2d3578",
-    "minecraft:visual/water_fog_color": "#4a58b0",
+    "minecraft:visual/fog_color": "#5c68b0",
+    "minecraft:visual/fog_end_distance": 230.0,
+    "minecraft:visual/fog_start_distance": 48.0,
+    "minecraft:visual/sky_color": "#1c2668",
+    "minecraft:visual/water_fog_color": "#3a4898",
     "minecraft:visual/water_fog_end_distance": 60.0
   },
   "carvers": [
@@ -38,7 +43,7 @@
   "effects": {
     "foliage_color": "#88b0b8",
     "grass_color": "#78a0ae",
-    "water_color": "#9aa6f2"
+    "water_color": "#8090e6"
   },
   "features": [
     [],

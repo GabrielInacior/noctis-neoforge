@@ -1,6 +1,6 @@
 {
   "type": "minecraft:mul",
-  "argument1": 1.3,
+  "argument1": 1.2,
   "argument2": {
     "type": "minecraft:flat_cache",
     "argument": {

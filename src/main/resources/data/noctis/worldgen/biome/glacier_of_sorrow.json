@@ -25,9 +25,9 @@
         "probability": 0.03
       }
     ],
-    "minecraft:visual/fog_color": "#778ca7",
-    "minecraft:visual/sky_color": "#69161d",
-    "minecraft:visual/water_fog_color": "#380e18"
+    "minecraft:visual/fog_color": "#724969",
+    "minecraft:visual/sky_color": "#6a1721",
+    "minecraft:visual/water_fog_color": "#39101d"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -35,9 +35,9 @@
   ],
   "downfall": 0.6,
   "effects": {
-    "foliage_color": "#8ea3b0",
-    "grass_color": "#839ba9",
-    "water_color": "#721d34"
+    "foliage_color": "#96b3d9",
+    "grass_color": "#89a7c8",
+    "water_color": "#73203a"
   },
   "features": [
     [],
@@ -119,25 +119,25 @@
         "weight": 25
       },
       {
-        "type": "noctis:wild_werewolf",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 35
-      },
-      {
-        "type": "noctis:young_werewolf",
-        "maxCount": 3,
+        "type": "noctis:vampire_bat",
+        "maxCount": 4,
         "minCount": 2,
         "weight": 40
       },
       {
-        "type": "noctis:scarred_werewolf",
-        "maxCount": 1,
+        "type": "noctis:feral_vampire",
+        "maxCount": 2,
         "minCount": 1,
-        "weight": 10
+        "weight": 25
       },
       {
-        "type": "noctis:packlord_werewolf",
+        "type": "noctis:ghoul",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "noctis:vampire_matriarch",
         "maxCount": 1,
         "minCount": 1,
         "weight": 3

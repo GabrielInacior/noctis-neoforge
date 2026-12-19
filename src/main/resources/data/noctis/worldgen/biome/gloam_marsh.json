@@ -34,11 +34,11 @@
         "probability": 0.008
       }
     ],
-    "minecraft:visual/fog_color": "#4c6676",
-    "minecraft:visual/fog_end_distance": 104.0,
-    "minecraft:visual/fog_start_distance": 12.0,
-    "minecraft:visual/sky_color": "#272d5e",
-    "minecraft:visual/water_fog_color": "#10282f",
+    "minecraft:visual/fog_color": "#34485c",
+    "minecraft:visual/fog_end_distance": 88.0,
+    "minecraft:visual/fog_start_distance": 10.0,
+    "minecraft:visual/sky_color": "#1a2250",
+    "minecraft:visual/water_fog_color": "#0e2630",
     "minecraft:visual/water_fog_end_distance": 26.0
   },
   "carvers": [
@@ -49,7 +49,7 @@
   "effects": {
     "foliage_color": "#6aa09a",
     "grass_color": "#5d8a8a",
-    "water_color": "#2f5a64"
+    "water_color": "#2a5262"
   },
   "features": [
     [],
@@ -62,7 +62,8 @@
     ],
     [],
     [
-      "noctis:limiar/standing_stones"
+      "noctis:limiar/standing_stones",
+      "noctis:limiar/bone_litter"
     ],
     [],
     [

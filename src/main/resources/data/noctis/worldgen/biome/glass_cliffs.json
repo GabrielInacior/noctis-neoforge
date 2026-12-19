@@ -1,6 +1,11 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.004
+      },
+      "loop": "noctis:ambient.frost",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -20,7 +25,7 @@
         "particle": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.008
+        "probability": 0.012
       },
       {
         "particle": {
@@ -29,11 +34,11 @@
         "probability": 0.001
       }
     ],
-    "minecraft:visual/fog_color": "#8fb2e2",
-    "minecraft:visual/fog_end_distance": 280.0,
-    "minecraft:visual/fog_start_distance": 64.0,
-    "minecraft:visual/sky_color": "#2e3c7c",
-    "minecraft:visual/water_fog_color": "#1f3a82"
+    "minecraft:visual/fog_color": "#33447e",
+    "minecraft:visual/fog_end_distance": 190.0,
+    "minecraft:visual/fog_start_distance": 40.0,
+    "minecraft:visual/sky_color": "#161f58",
+    "minecraft:visual/water_fog_color": "#1c3680"
   },
   "carvers": [
     "noctis:limiar/cave",
@@ -43,7 +48,7 @@
   "effects": {
     "foliage_color": "#90b6b8",
     "grass_color": "#80a8b0",
-    "water_color": "#4f80d2"
+    "water_color": "#406ec8"
   },
   "features": [
     [],
@@ -57,7 +62,10 @@
     [],
     [
       "noctis:limiar/mirror_monoliths",
-      "noctis:limiar/glass_shards"
+      "noctis:limiar/glass_shards",
+      "noctis:limiar/wolf_totems",
+      "noctis:limiar/rune_stones",
+      "noctis:limiar/kill_cairns"
     ],
     [],
     [
