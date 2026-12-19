@@ -24,9 +24,9 @@
         "probability": 0.006
       }
     ],
-    "minecraft:visual/fog_color": "#ba8a3c",
-    "minecraft:visual/sky_color": "#721512",
-    "minecraft:visual/water_fog_color": "#3d0f10"
+    "minecraft:visual/fog_color": "#98402a",
+    "minecraft:visual/sky_color": "#731211",
+    "minecraft:visual/water_fog_color": "#3e0c0e"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -34,9 +34,9 @@
   ],
   "downfall": 0.0,
   "effects": {
-    "foliage_color": "#ba9940",
-    "grass_color": "#bea14b",
-    "water_color": "#79212b"
+    "foliage_color": "#c67d32",
+    "grass_color": "#c88c41",
+    "water_color": "#7b1d29"
   },
   "features": [
     [],
@@ -104,22 +104,28 @@
         "weight": 30
       },
       {
-        "type": "noctis:zealot_hunter",
+        "type": "noctis:feral_vampire",
         "maxCount": 2,
         "minCount": 1,
         "weight": 30
       },
       {
-        "type": "noctis:zealot_marksman",
-        "maxCount": 2,
+        "type": "noctis:feral_scout",
+        "maxCount": 3,
         "minCount": 1,
         "weight": 25
       },
       {
-        "type": "noctis:zealot_pyrebearer",
+        "type": "noctis:vampire_bat",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 25
+      },
+      {
+        "type": "noctis:vampire_matriarch",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 12
+        "weight": 3
       },
       {
         "type": "noctis:pyre_archer",

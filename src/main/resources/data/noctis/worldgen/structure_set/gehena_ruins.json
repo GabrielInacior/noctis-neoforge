@@ -1,0 +1,48 @@
+{
+  "structures": [
+    {
+      "structure": "noctis:blood_ossuary",
+      "weight": 2
+    },
+    {
+      "structure": "noctis:blood_font",
+      "weight": 2
+    },
+    {
+      "structure": "noctis:vampire_graveyard",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "noctis:spread",
+    "spacing": 48,
+    "separation": 28,
+    "salt": 51740020,
+    "exclusions": [
+      {
+        "other_set": "noctis:gehena_cities",
+        "chunk_count": 14
+      },
+      {
+        "other_set": "noctis:giants_gehena",
+        "chunk_count": 13
+      },
+      {
+        "other_set": "noctis:seraph_gate",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:sunken_cathedral",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:dynasties",
+        "chunk_count": 12
+      },
+      {
+        "other_set": "noctis:velvet_caravan",
+        "chunk_count": 12
+      }
+    ]
+  }
+}

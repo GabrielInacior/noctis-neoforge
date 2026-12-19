@@ -9,7 +9,7 @@
   },
   {
    "t": "p",
-   "text": "The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. Almost nobody lives here: the land holds ritual sites, spirits and wraiths, never a city or a clan stronghold."
+   "text": "The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. This is the werewolves' country: wolf packs roam the heaths and the elder wood, standing stones and moon shrines mark old pack ground, and the three werewolf Elders keep their holds here. Spirits and wraiths are the rarer, eerier layer."
   },
   {
    "t": "h",
@@ -38,7 +38,7 @@
   },
   {
    "t": "p",
-   "text": "Only spirits: Wailing Spirits everywhere, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and the neutral Silver Stag. No Overworld monster spawns. See the [[bestiary_limiar_overview|Threshold bestiary]]."
+   "text": "Wolves and spirits: young, wild, scarred and pack-lord werewolves hunt in packs, and Wailing Spirits, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and the neutral Silver Stag drift between them. No other Overworld monster spawns. See the [[bestiary_limiar_overview|Threshold bestiary]]."
   },
   {
    "t": "h",
@@ -66,6 +66,14 @@
     [
      "Ferry Landing, Mirror Shrine, Wraith Ruin",
      "Ritual sites with a chest and a themed spawner"
+    ],
+    [
+     "Pack Camp, Moon Shrine, Wolf Den",
+     "Werewolf ground: tents and a palisade, a ring of standing stones, a mound with a low mouth; chests and wolf spawners"
+    ],
+    [
+     "Moonhowl Circle, Thornhide Grove, Ashen Warren, Ashen Warcamp",
+     "The holds of the werewolf Elders and the Ashen Pack: they are the hardest places of the Threshold"
     ]
    ]
   },

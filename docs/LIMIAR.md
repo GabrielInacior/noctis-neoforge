@@ -4,6 +4,8 @@ Status words: **implemented** = in the files, **tested** = GameTest or census pa
 
 Owner's complaint (16/12/2026, translated): the Limiar is bad, badly made and crowded with Gehena megacities; give it exclusive blocks, careful textures, its own monsters (it still has Overworld mobs) and a clear role that is different from Gehena.
 
+> **Role change, 19/12/2026 (branch wt/realms, see [REALMS](REALMS.md)).** The Limiar is now the **werewolves' country**: wolf packs, pack camps, moon shrines, dens, the holds of Oona, Hesper and Dagan and the Ashen Pack, howls on the wind. The lines below that say nobody lives here, that the land never holds a clan stronghold, that it has only spirits, or that the five biomes are called Pale Heath, Shrine Downs, Silverwood, Wraith Moors and Glass Cliffs describe the 17/12 state; the biomes are now Moon Heath, Standing Downs, Elder Wood, Howling Moors and Fang Cliffs (same ids), the shrine gate is a moon trilith, and the terrain, sky and ground colours were redone.
+
 ## Role
 
 The Limiar is the **liminal twilight borderland between the mortal world and Gehena**: a mirror-world of the Overworld under a permanent dusk. Pale moon, silver mist, still mirror-water, ghost-lit marshes, ruined shrines and chapels, stone circles, ferry landings and standing mirror monoliths. Almost nobody lives here. It is where oaths are sworn and tested.

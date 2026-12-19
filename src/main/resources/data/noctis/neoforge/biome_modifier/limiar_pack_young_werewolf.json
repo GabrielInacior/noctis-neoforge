@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:pale_heath",
+    "noctis:shrine_downs",
+    "noctis:wraith_moors",
+    "noctis:silverwood"
+  ],
+  "spawners": {
+    "type": "noctis:young_werewolf",
+    "weight": 14,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

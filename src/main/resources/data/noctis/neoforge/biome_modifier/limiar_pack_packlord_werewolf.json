@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:wraith_moors",
+    "noctis:silverwood"
+  ],
+  "spawners": {
+    "type": "noctis:packlord_werewolf",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

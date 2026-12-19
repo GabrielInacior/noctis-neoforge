@@ -27,7 +27,7 @@ final class LimiarGenTest {
 
   static final String[] SURFACE = {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows"};
   /** The wraith-kin of the other dimensions that the Limiar also haunts. */
-  static final Set<String> REUSED = Set.of("wailing_spirit", "grave_herald", "crypt_archer", "grave_knight");
+  static final Set<String> REUSED = Set.of("wailing_spirit", "grave_herald", "crypt_archer", "grave_knight", "young_werewolf", "wild_werewolf", "scarred_werewolf", "packlord_werewolf");
 
   static Identifier id(String path) {
     return Identifier.fromNamespaceAndPath("noctis", path);
@@ -138,7 +138,7 @@ final class LimiarGenTest {
     for (String s : new String[] {"limiar_dais", "limiar_sanctuaries", "limiar_sites"})
       test.assertTrue(sets.containsKey(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE_SET, id(s))), "Structure set missing: " + s);
     var structures = test.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE);
-    var limiarSites = Set.of("ferry_landing", "mirror_shrine", "wraith_ruin", "sovereign_dais", "vigil_chapel", "moon_circle");
+    var limiarSites = Set.of("ferry_landing", "mirror_shrine", "wraith_ruin", "sovereign_dais", "vigil_chapel", "moon_circle", "pack_camp", "moon_shrine", "wolf_den", "moonhowl_circle", "thornhide_grove", "ashen_warren", "ashen_warcamp");
     for (var entry : structures.entrySet()) {
       var key = entry.getKey().identifier();
       if (!key.getNamespace().equals("noctis")) continue;

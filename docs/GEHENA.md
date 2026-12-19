@@ -4,6 +4,8 @@ Owner's complaint: only the orange and red biomes appear, structures stand next 
 
 Status words: **implemented** = in the files, **tested** = GameTest or census passes, **to see in game** = not yet seen in a client.
 
+> **Vampire pass, 19/12/2026 (branch wt/realms, see [REALMS](REALMS.md)).** Gehena is the vampires' world: the three vampire houses now rule every biome (Charnel Fields, Glacier of Sorrow and Frozen Catacombs to the Pale Dynasty, Salt of Ashes and Penitent Dunes to the Cinder Pact), the cold and bleached biomes carry a blood haze in the fog, wolves and zealots are gone from the ecologies, the Ashen and Penitent holds left (Limiar and Overworld), and three vampire ruins were added (blood ossuary, blood font, vampire graveyard, set `gehena_ruins`). The text below is the 16/12 diagnosis.
+
 ## Diagnosis (before)
 
 | Finding | Measured |

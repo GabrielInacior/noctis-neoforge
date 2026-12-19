@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "noctis:thornlands",
+      "required": false
+    },
+    {
+      "id": "noctis:weeping_grove",
+      "required": false
+    },
+    {
+      "id": "noctis:ember_fen",
+      "required": false
+    },
+    {
+      "id": "noctis:mirror_lakes",
+      "required": false
+    }
+  ]
+}

@@ -26,7 +26,10 @@ final class Gehena {
   /** Body of each house: 1 vampire, 2 werewolf, 3 hunter. Decides rig, AI and silver. */
   static final int[] HOUSE_CLAN = {1, 1, 1, 2, 3};
   static final String[] HOUSE_COLOR = {"§5", "§9", "§6", "§7", "§e"};
-  /** Gehena biomes and the house that rules each one. */
+  /**
+   * Gehena biomes and the house that rules each one. Only the three vampire houses rule land here (docs/REALMS.md): the Ashen Pack is the werewolves' and keeps
+   * its homes in the Limiar, the Penitent Order is the hunters' and keeps its home in the Overworld; both appear in Gehena only as war hosts (raids, quests).
+   */
   static final Map<String, Integer> BIOMES =
       Map.ofEntries(
           Map.entry("thornlands", 0),
@@ -34,16 +37,16 @@ final class Gehena {
           Map.entry("sanguine_sea", 0),
           Map.entry("vein_caverns", 0),
           Map.entry("flesh_maw", 0),
-          Map.entry("charnel_fields", 3),
+          Map.entry("charnel_fields", 1),
           Map.entry("ivory_wastes", 1),
           Map.entry("hollow_deeps", 1),
           Map.entry("mirror_lakes", 1),
           Map.entry("ember_fen", 2),
           Map.entry("obsidian_spires", 2),
-          Map.entry("glacier_of_sorrow", 3),
-          Map.entry("frozen_catacombs", 3),
-          Map.entry("salt_of_ashes", 4),
-          Map.entry("penitent_dunes", 4));
+          Map.entry("glacier_of_sorrow", 1),
+          Map.entry("frozen_catacombs", 1),
+          Map.entry("salt_of_ashes", 2),
+          Map.entry("penitent_dunes", 2));
   static final String[] KINGS = {"Ilyra the First", "Vael of the Hollow", "Sareth the Unburnt"}; // nameplates: Appearance matches them
   static final String[] DROPS = {"thorn_diadem", "hollow_eye", "ashen_halo"};
   static final String[] CHARMS = {

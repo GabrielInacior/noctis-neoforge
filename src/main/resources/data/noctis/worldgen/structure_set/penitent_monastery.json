@@ -7,22 +7,8 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 44,
-    "separation": 24,
-    "salt": 30340005,
-    "exclusions": [
-      {
-        "other_set": "noctis:gehena_cities",
-        "chunk_count": 14
-      },
-      {
-        "other_set": "noctis:giants_gehena",
-        "chunk_count": 13
-      },
-      {
-        "other_set": "noctis:ashen_warren",
-        "chunk_count": 12
-      }
-    ]
+    "spacing": 72,
+    "separation": 40,
+    "salt": 30340005
   }
 }

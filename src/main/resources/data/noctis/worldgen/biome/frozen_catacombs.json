@@ -30,9 +30,9 @@
         "probability": 0.006
       }
     ],
-    "minecraft:visual/fog_color": "#4a5668",
-    "minecraft:visual/sky_color": "#671118",
-    "minecraft:visual/water_fog_color": "#370d15"
+    "minecraft:visual/fog_color": "#5d4060",
+    "minecraft:visual/sky_color": "#67131b",
+    "minecraft:visual/water_fog_color": "#380f1a"
   },
   "carvers": [
     "noctis:gehena/cavern",
@@ -43,9 +43,9 @@
   ],
   "downfall": 0.5,
   "effects": {
-    "foliage_color": "#808c9a",
-    "grass_color": "#74808e",
-    "water_color": "#701b2f"
+    "foliage_color": "#899cc2",
+    "grass_color": "#7a8cad",
+    "water_color": "#711d35"
   },
   "features": [
     [],
@@ -156,10 +156,10 @@
         "weight": 10
       },
       {
-        "type": "noctis:young_werewolf",
+        "type": "noctis:vampire_bat",
         "maxCount": 3,
         "minCount": 2,
-        "weight": 15
+        "weight": 20
       }
     ],
     "underground_water_creature": [],

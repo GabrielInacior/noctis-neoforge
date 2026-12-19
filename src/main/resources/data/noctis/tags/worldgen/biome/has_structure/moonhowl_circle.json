@@ -1,19 +1,11 @@
 {
   "values": [
     {
-      "id": "minecraft:plains",
+      "id": "noctis:pale_heath",
       "required": false
     },
     {
-      "id": "minecraft:meadow",
-      "required": false
-    },
-    {
-      "id": "minecraft:sunflower_plains",
-      "required": false
-    },
-    {
-      "id": "minecraft:snowy_plains",
+      "id": "noctis:shrine_downs",
       "required": false
     }
   ]

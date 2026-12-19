@@ -1,5 +1,18 @@
 # Changelog
 
+## Realms: the Limiar becomes the werewolf country, Gehena becomes the vampires' world (19/12/2026, branch wt/realms)
+
+Audit, plan and status in [docs/REALMS.md](docs/REALMS.md). Status per item is in `docs/TESTING.md`.
+
+- **Limiar terrain, palette and names.** Noise constants raised (offset 0.82, range boost 1.5, jaggedness 0.6) so the land has ridges and tors instead of terraces; night-blue sky, fog and ambient light; the ground is a mix (needle duff, sod dells, heather blooms) instead of flat patches of mint or lavender; moon-silver only on the high crags. Biome display names: Moon Heath, Standing Downs, Elder Wood, Howling Moors, Fang Cliffs (ids unchanged).
+- **Werewolf country.** New features: wolf totems, wolf statues, rune stones, kill cairns, bone litter, cold hearths, fallen elders, giant ancient trees. The shrine gate is a moon trilith (`LimiarArch`). The four werewolf fiends spawn in the Limiar in packs (`tools/realms.py` writes the biome modifiers); a distant howl plays every one to three minutes (`SoundLoops`), cold wind loops in the biomes.
+- **Three new structures** (`tools/limiar_wolves.py`, set `limiar_packs`): Pack Camp, Moon Shrine, Wolf Den. The holds of Oona (Moonhowl Circle), Hesper (Thornhide Grove), Dagan (Ashen Warren) and the Ashen Warcamp now generate only in the Limiar, with Limiar spacing and exclusions.
+- **Gehena is vampire only.** Charnel Fields, Glacier of Sorrow, Frozen Catacombs belong to the Pale Dynasty; Salt of Ashes and Penitent Dunes to the Cinder Pact; blood haze in the fog of the cold and bleached biomes; wolves and zealots removed from the ecologies (ghouls, vampire bats, feral vampires and matriarchs instead); `penitent_monastery` moves to the Overworld's dry lands; `penitent_fortress` leaves the sets.
+- **Three vampire ruins** (`tools/gehena_vampires.py`, set `gehena_ruins`): Blood Ossuary, Blood Font, Vampire Graveyard.
+- **`noctis:dry_jigsaw`** (`DryJigsaw.java`): a jigsaw structure that does not start over water or blood; used by the new and moved structures.
+- **Tools and preview.** `-PnoctisSeed=<long>` for the preview world; scene `realms` (`NOCTIS_STRUCTS`) shoots any structure the real generator makes. `limiar_census.py` allows the wolves and raises the density cap to 7 per 100 x 100 chunks.
+- **Guide** pages for the Limiar, the houses, the structure tables and two faction pages updated. Network: no payload changed.
+
 ## The Compact, Phase 4 (part 2): the Verdict and the Corona (19/12/2026)
 
 A vampire can now finish the story. Status per item is in `docs/TESTING.md`.

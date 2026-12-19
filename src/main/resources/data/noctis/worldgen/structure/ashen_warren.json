@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "noctis:dry_jigsaw",
   "biomes": "#noctis:has_structure/ashen_warren",
   "max_distance_from_center": 116,
   "size": 1,

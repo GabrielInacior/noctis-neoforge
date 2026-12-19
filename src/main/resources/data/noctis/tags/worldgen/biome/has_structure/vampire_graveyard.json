@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "noctis:thornlands",
+      "required": false
+    },
+    {
+      "id": "noctis:charnel_fields",
+      "required": false
+    },
+    {
+      "id": "noctis:weeping_grove",
+      "required": false
+    },
+    {
+      "id": "noctis:salt_of_ashes",
+      "required": false
+    },
+    {
+      "id": "noctis:penitent_dunes",
+      "required": false
+    },
+    {
+      "id": "noctis:ivory_wastes",
+      "required": false
+    }
+  ]
+}

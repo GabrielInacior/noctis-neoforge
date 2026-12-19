@@ -1,15 +1,15 @@
 {
   "values": [
     {
-      "id": "noctis:glacier_of_sorrow",
+      "id": "noctis:wraith_moors",
       "required": false
     },
     {
-      "id": "noctis:frozen_catacombs",
+      "id": "noctis:pale_heath",
       "required": false
     },
     {
-      "id": "noctis:charnel_fields",
+      "id": "noctis:glass_cliffs",
       "required": false
     }
   ]

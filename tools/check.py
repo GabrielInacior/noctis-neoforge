@@ -97,7 +97,7 @@ for p in files(root/'blockbench','bbmodel'):
  assert (a/'textures/entity'/(p.stem+'.png')).is_file()
 world=d/'worldgen'
 names={s['structure'][7:] for p in files(world/'structure_set') for s in read(p)['structures']}
-assert names=={p.stem for p in files(world/'structure')}-{'capela','circulo'}  # the old Overworld Seal sites: tools/world2.py still writes them, the Limiar uses vigil_chapel and moon_circle (tools/limiar_structures.py)
+assert names=={p.stem for p in files(world/'structure')}-{'capela','circulo'}-{'penitent_fortress'}  # penitent_fortress left the structure sets on 19/12/2026 (docs/REALMS.md), the asset is kept; the old Overworld Seal sites: tools/world2.py still writes them, the Limiar uses vigil_chapel and moon_circle (tools/limiar_structures.py)
 for k in names:
  assert (d/'structure'/(k+'.nbt')).is_file()
  assert (world/'template_pool'/(k+'.json')).is_file()

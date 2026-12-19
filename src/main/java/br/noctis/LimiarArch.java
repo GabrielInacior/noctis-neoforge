@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -12,9 +11,9 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * A gate of the old liturgy, the signature of the Shrine Downs (docs/LIMIAR.md): two pillars of polished gloamstone on cobbled feet,
- * a tie beam of ghostwood, a long cap of slabs and a spirit lamp hanging in the middle. Placed on level ground only; the pillars reach the
- * ground even on a slope, so the arch never floats.
+ * A trilith of the old moon-rites, the signature of the Standing Downs (docs/REALMS.md): two thick uprights of cobbled and polished gloamstone, a
+ * heavy lintel across them, a smaller capstone, a spirit lamp under the lintel and a lit moon rune on the ground between the uprights. Placed on level
+ * ground only; the uprights reach the ground even on a slope, so the stones never float.
  */
 final class LimiarArch extends Feature<NoneFeatureConfiguration> {
   LimiarArch() {
@@ -27,35 +26,38 @@ final class LimiarArch extends Feature<NoneFeatureConfiguration> {
     var random = ctx.random();
     BlockPos o = ctx.origin();
     Direction along = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
+    Direction across = along.getClockWise();
     int span = 2 + random.nextInt(2);
-    BlockPos[] feet = {o.relative(along, -span), o.relative(along, span)};
     int base = Integer.MAX_VALUE, top = Integer.MIN_VALUE;
-    for (BlockPos f : feet) {
-      int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, f.getX(), f.getZ());
-      var ground = level.getBlockState(new BlockPos(f.getX(), y - 1, f.getZ()));
-      if (!ground.is(Fiends.LIMIAR_GROUND) || !level.getFluidState(new BlockPos(f.getX(), y, f.getZ())).isEmpty()) return false;
-      base = Math.min(base, y);
-      top = Math.max(top, y);
-    }
-    if (top - base > 2) return false;
-    Block post = Flora.block("polished_gloamstone"), foot = Flora.block("cobbled_gloamstone"), cap = Flora.block("polished_gloamstone_slab"),
-        beam = Flora.block("ghostwood_planks"), lamp = Flora.block("spirit_lamp"), chiseled = Flora.block("chiseled_gloamstone");
-    int height = 5;
-    for (BlockPos f : feet) {
-      int gy = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, f.getX(), f.getZ());
-      for (int y = base - 3; y < gy; y++) set(level, new BlockPos(f.getX(), y, f.getZ()), foot.defaultBlockState());
-      for (int h = 0; h < height; h++) {
-        BlockState s = h == 0 ? foot.defaultBlockState() : h == height - 1 ? chiseled.defaultBlockState() : post.defaultBlockState();
-        set(level, new BlockPos(f.getX(), base + h, f.getZ()), s);
+    for (int side = -1; side <= 1; side += 2)
+      for (int w = 0; w < 2; w++) {
+        BlockPos f = o.relative(along, side * span).relative(across, w);
+        int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, f.getX(), f.getZ());
+        var ground = level.getBlockState(new BlockPos(f.getX(), y - 1, f.getZ()));
+        if (!ground.is(Fiends.LIMIAR_GROUND) || !level.getFluidState(new BlockPos(f.getX(), y, f.getZ())).isEmpty()) return false;
+        base = Math.min(base, y);
+        top = Math.max(top, y);
       }
-    }
-    for (int i = -span - 1; i <= span + 1; i++) {
-      BlockPos c = o.relative(along, i);
-      // the tie beam sits one block under the cap and runs between the pillars; the cap overhangs by one block on each side
-      if (Math.abs(i) <= span) set(level, new BlockPos(c.getX(), base + height - 2, c.getZ()), beam.defaultBlockState());
-      set(level, new BlockPos(c.getX(), base + height, c.getZ()), cap.defaultBlockState().setValue(SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.BOTTOM));
-    }
-    set(level, new BlockPos(o.getX(), base + height - 3, o.getZ()), lamp.defaultBlockState());
+    if (top - base > 2) return false;
+    Block rough = Flora.block("cobbled_gloamstone"), post = Flora.block("polished_gloamstone"), cap = Flora.block("gloamstone"), lamp = Flora.block("spirit_lamp"),
+        rune = Flora.block("frost_rune_stone");
+    int height = 5;
+    for (int side = -1; side <= 1; side += 2)
+      for (int w = 0; w < 2; w++) {
+        BlockPos f = o.relative(along, side * span).relative(across, w);
+        int gy = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, f.getX(), f.getZ());
+        for (int y = base - 3; y < gy; y++) set(level, new BlockPos(f.getX(), y, f.getZ()), rough.defaultBlockState());
+        for (int h = 0; h < height; h++) set(level, new BlockPos(f.getX(), base + h, f.getZ()), (h == 0 || (h + w + side) % 3 == 0 ? rough : post).defaultBlockState());
+      }
+    // the lintel overhangs the uprights by one block at each end, two blocks wide; a capstone sits on its middle
+    for (int i = -span - 1; i <= span + 1; i++)
+      for (int w = 0; w < 2; w++) set(level, o.relative(along, i).relative(across, w).atY(base + height), (Math.abs(i) <= span ? post : rough).defaultBlockState());
+    for (int i = -1; i <= 1; i++) set(level, o.relative(along, i).relative(across, random.nextInt(2)).atY(base + height + 1), cap.defaultBlockState());
+    set(level, o.relative(across, 0).atY(base + height - 1), lamp.defaultBlockState());
+    BlockPos r = o.relative(across, 1).atY(base);
+    if (level.getBlockState(r).isAir() && level.getBlockState(r.below()).is(Fiends.LIMIAR_GROUND))
+      setBlock(level, r, rune.defaultBlockState().trySetValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, along)
+          .trySetValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, true));
     return true;
   }
 

@@ -40,11 +40,11 @@
         "probability": 0.006
       }
     ],
-    "minecraft:visual/fog_color": "#3a747e",
-    "minecraft:visual/fog_end_distance": 92.0,
+    "minecraft:visual/fog_color": "#2a5862",
+    "minecraft:visual/fog_end_distance": 86.0,
     "minecraft:visual/fog_start_distance": 8.0,
-    "minecraft:visual/sky_color": "#203b5e",
-    "minecraft:visual/water_fog_color": "#0d3b41",
+    "minecraft:visual/sky_color": "#16264a",
+    "minecraft:visual/water_fog_color": "#0c3238",
     "minecraft:visual/water_fog_end_distance": 22.0
   },
   "carvers": [
@@ -55,7 +55,7 @@
   "effects": {
     "foliage_color": "#5eb0a2",
     "grass_color": "#4f9a90",
-    "water_color": "#2f8c8e"
+    "water_color": "#2b7a80"
   },
   "features": [
     [],

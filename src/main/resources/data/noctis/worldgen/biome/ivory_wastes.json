@@ -30,7 +30,7 @@
         "probability": 0.006
       }
     ],
-    "minecraft:visual/fog_color": "#929acb",
+    "minecraft:visual/fog_color": "#7c4f6f",
     "minecraft:visual/sky_color": "#6a141f",
     "minecraft:visual/water_fog_color": "#3d111f"
   },

@@ -5,7 +5,7 @@
         "sound": "minecraft:ambient.soul_sand_valley.additions",
         "tick_chance": 0.0111
       },
-      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "loop": "noctis:ambient.frost",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -25,7 +25,7 @@
         "particle": {
           "type": "minecraft:firefly"
         },
-        "probability": 0.006
+        "probability": 0.009
       },
       {
         "particle": {
@@ -34,11 +34,11 @@
         "probability": 0.006
       }
     ],
-    "minecraft:visual/fog_color": "#436e80",
-    "minecraft:visual/fog_end_distance": 140.0,
-    "minecraft:visual/fog_start_distance": 22.0,
-    "minecraft:visual/sky_color": "#243a68",
-    "minecraft:visual/water_fog_color": "#12384a"
+    "minecraft:visual/fog_color": "#26485a",
+    "minecraft:visual/fog_end_distance": 104.0,
+    "minecraft:visual/fog_start_distance": 12.0,
+    "minecraft:visual/sky_color": "#12224a",
+    "minecraft:visual/water_fog_color": "#0f3040"
   },
   "carvers": [
     "noctis:limiar/cave",
@@ -46,9 +46,9 @@
   ],
   "downfall": 0.7,
   "effects": {
-    "foliage_color": "#78b2a6",
-    "grass_color": "#68a090",
-    "water_color": "#3a7896"
+    "foliage_color": "#6aa69c",
+    "grass_color": "#5a9488",
+    "water_color": "#2f6c88"
   },
   "features": [
     [],
@@ -59,7 +59,12 @@
       "noctis:limiar/gloam_boulders"
     ],
     [],
-    [],
+    [
+      "noctis:limiar/rune_stones",
+      "noctis:limiar/kill_cairns",
+      "noctis:limiar/bone_litter",
+      "noctis:limiar/wild_hearths"
+    ],
     [],
     [
       "noctis:limiar/pale_gravel_veins",
@@ -82,9 +87,11 @@
     [],
     [],
     [
-      "noctis:limiar/silverwood_trees",
       "noctis:limiar/silverwood_young",
       "noctis:limiar/saplings",
+      "noctis:limiar/elder_giants",
+      "noctis:limiar/elder_trees",
+      "noctis:limiar/fallen_elders",
       "noctis:limiar/wood_flora",
       "noctis:limiar/glow_cap_rings"
     ],

@@ -58,6 +58,7 @@ neoForge {
             if (project.hasProperty('noctisNormal')) systemProperty 'noctis.normal','true'
             if (project.hasProperty('noctisPerf')) systemProperty 'noctis.perf','true'
             if (project.hasProperty('noctisShowcase')) systemProperty 'noctis.showcase', project.property('noctisShowcase')
+            if (project.hasProperty('noctisSeed')) systemProperty 'noctis.seed', project.property('noctisSeed')
             if (project.hasProperty('noctisWorld')) systemProperty 'noctis.world', project.property('noctisWorld')
             if (project.hasProperty('noctisDebugFog')) systemProperty 'noctis.debugfog', 'true'
             if (project.hasProperty('noctisIds')) systemProperty 'noctis.ids', project.property('noctisIds')
