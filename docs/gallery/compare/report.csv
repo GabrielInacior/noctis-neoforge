@@ -1,62 +1,48 @@
 kind,family,name,counterpart,verdict,failing,score,aniso,area,chk,cl,coh,contr,edge,flat,h,hue,iso,light,lowf,ramp,rim,span,step,tones,w
 block,bricks and ashlar,arcanum_bricks,stone_bricks,PASS,span-,0.01,0.403,256,,2.723,,14.564,0.314,0.020,,13.898,,0.185,0.070,7,,44.000,0.332,7,
-block,bricks and ashlar,arcanum_court_ashlar,stone_bricks,PASS,tones- span- cl+,0.58,0.902,256,,3.160,,10.074,0.271,0.023,,0.000,,0.054,0.111,6,,36.000,0.340,6,
-block,bricks and ashlar,arcanum_court_inlay,stone_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl- hue+,11.16,0.022,256,,1.695,,36.665,0.617,0.004,,78.341,,-0.048,0.071,9,,102.078,0.104,15,
+block,bricks and ashlar,arcanum_court_ashlar,stone_bricks,FAIL,tones- span- cl+ eye,1.00,0.902,256,,3.160,,10.074,0.271,0.023,,0.000,,0.054,0.111,6,,36.000,0.340,6,
 block,bricks and ashlar,bjorn_bricks,tuff_bricks,PASS,hue+,0.26,0.829,256,,2.783,,13.561,0.287,0.031,,17.922,,-0.135,0.142,7,,56.000,0.355,8,
-block,bricks and ashlar,bjorn_court_ashlar,tuff_bricks,PASS,tones- contr- cl+,0.27,0.284,256,,3.084,,9.914,0.256,0.008,,0.494,,0.090,0.142,6,,48.000,0.363,6,
-block,bricks and ashlar,bjorn_court_inlay,deepslate_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,13.50,1.497,256,,3.606,,40.512,0.566,0.000,,79.544,,0.161,0.113,9,,168.993,0.012,12,
+block,bricks and ashlar,bjorn_court_ashlar,tuff_bricks,FAIL,tones- contr- cl+ eye,1.00,0.284,256,,3.084,,9.914,0.256,0.008,,0.494,,0.090,0.142,6,,48.000,0.363,6,
 block,bricks and ashlar,bloodcoral_rock_bricks,deepslate_bricks,FAIL,cl+ hue+,2.01,1.174,256,,4.571,,11.859,0.244,0.008,,20.636,,0.165,0.105,5,,49.211,0.314,9,
 block,bricks and ashlar,bloodmaw_bricks,deepslate_bricks,PASS,span-,0.02,0.514,256,,2.415,,15.048,0.316,0.004,,7.533,,0.102,0.140,7,,43.626,0.371,8,
 block,bricks and ashlar,bloodmaw_court_ashlar,tuff_bricks,FAIL,tones- contr- cl+,1.20,0.055,256,,3.879,,8.823,0.227,0.051,,2.981,,0.267,0.224,6,,47.811,0.318,6,
-block,bricks and ashlar,bloodmaw_court_inlay,bricks,FAIL,tones+ span+ contr+ step- cl- hue+,12.87,0.007,256,,1.741,,57.577,0.609,0.031,,57.409,,0.051,0.089,8,,156.787,0.090,14,
 block,bricks and ashlar,catacomb_slate_bricks,deepslate_bricks,PASS,tones- span-,0.25,0.122,256,,2.485,,12.806,0.305,0.004,,0.996,,-0.034,0.064,6,,41.402,0.359,6,
 block,bricks and ashlar,cinderslate_bricks,polished_blackstone_bricks,PASS,tones- span-,0.39,0.526,256,,2.783,,11.225,0.314,0.012,,10.612,,-0.058,0.084,6,,36.299,0.334,6,
-block,bricks and ashlar,crypt_slab,tuff_bricks,FAIL,tones- ramp- span- contr- step- cl+,4.58,0.045,256,,5.953,,8.702,0.260,0.035,,0.393,,0.368,0.215,4,,33.527,0.270,4,
-block,bricks and ashlar,crypt_stone,deepslate_bricks,FAIL,step- cl+,2.56,0.611,256,,5.224,,15.304,0.324,0.020,,1.051,,0.073,0.068,8,,55.581,0.209,9,
+block,bricks and ashlar,crypt_stone,tuff_bricks,FAIL,step- cl+,1.58,0.225,256,,4.491,,12.021,0.307,0.012,,2.217,,0.273,0.263,6,,45.282,0.256,9,
 block,bricks and ashlar,dawn_bricks,stone_bricks,PASS,cl+ hue+,0.36,0.632,256,,3.012,,13.535,0.301,0.016,,18.958,,-0.053,0.069,6,,56.217,0.322,7,
-block,bricks and ashlar,dawn_court_ashlar,stone_bricks,PASS,tones- span- contr- cl+,0.91,0.135,256,,3.241,,8.057,0.234,0.098,,1.086,,-0.053,0.241,6,,36.402,0.320,6,
-block,bricks and ashlar,dawn_court_inlay,stone_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl- hue+,11.61,0.011,256,,1.652,,43.613,0.609,0.004,,53.609,,-0.055,0.150,9,,111.673,0.119,18,
+block,bricks and ashlar,dawn_court_ashlar,stone_bricks,FAIL,tones- span- contr- cl+ eye,1.00,0.135,256,,3.241,,8.057,0.234,0.098,,1.086,,-0.053,0.241,6,,36.402,0.320,6,
 block,bricks and ashlar,draugr_bricks,deepslate_bricks,PASS,,0.00,0.475,256,,2.844,,13.504,0.303,0.035,,12.133,,-0.083,0.144,6,,55.755,0.324,7,
-block,bricks and ashlar,draugr_court_ashlar,deepslate_bricks,PASS,tones- span- contr- cl+,0.75,0.243,256,,3.160,,8.755,0.242,0.125,,0.998,,0.080,0.194,6,,35.641,0.309,6,
-block,bricks and ashlar,draugr_court_inlay,deepslate_bricks,FAIL,tones+ span+ contr+ step- cl- hue+,10.84,0.007,256,,1.778,,37.587,0.578,0.031,,61.962,,0.045,0.107,6,,125.631,0.080,16,
+block,bricks and ashlar,draugr_court_ashlar,deepslate_bricks,FAIL,tones- span- contr- cl+ eye,1.00,0.243,256,,3.160,,8.755,0.242,0.125,,0.998,,0.080,0.194,6,,35.641,0.309,6,
 block,bricks and ashlar,dunesandstone_bricks,bricks,PASS,tones-,0.17,0.786,256,,2.415,,14.475,0.314,0.004,,5.076,,0.174,0.100,6,,55.941,0.381,6,
 block,bricks and ashlar,frost_bricks,tuff_bricks,PASS,span+ contr+ cl+,0.56,0.425,256,,3.012,,20.188,0.295,0.039,,4.231,,0.033,0.120,7,,84.180,0.314,7,
-block,bricks and ashlar,frost_court_ashlar,tuff_bricks,PASS,tones- span- contr-,0.42,0.617,256,,2.813,,9.810,0.266,0.055,,3.053,,0.065,0.112,6,,35.847,0.354,6,
-block,bricks and ashlar,frost_court_inlay,stone_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl- hue+,13.35,0.001,256,,1.718,,65.437,0.602,0.000,,40.428,,0.046,0.130,9,,176.533,0.131,17,
+block,bricks and ashlar,frost_court_ashlar,tuff_bricks,FAIL,tones- span- contr- eye,1.00,0.617,256,,2.813,,9.810,0.266,0.055,,3.053,,0.065,0.112,6,,35.847,0.354,6,
 block,bricks and ashlar,frost_tiles,stone_bricks,FAIL,tones+ step- cl+,3.38,0.358,256,,5.689,,11.239,0.285,0.133,,5.787,,0.535,0.553,8,,80.036,0.172,10,
 block,bricks and ashlar,gloamstone_bricks,stone_bricks,PASS,tones- cl+,0.20,0.725,256,,3.012,,13.764,0.303,0.008,,0.492,,-0.006,0.120,6,,56.060,0.334,6,
 block,bricks and ashlar,gloom_bricks,polished_blackstone_bricks,FAIL,tones+ span- cl+,1.54,0.690,256,,3.938,,10.694,0.270,0.000,,1.811,,0.155,0.124,5,,40.798,0.330,11,
 block,bricks and ashlar,gravemire_bricks,polished_blackstone_bricks,PASS,span- cl+,0.54,0.881,256,,3.282,,11.144,0.344,0.000,,4.786,,0.109,0.137,5,,35.533,0.277,9,
 block,bricks and ashlar,gunwarden_bricks,tuff_bricks,PASS,hue+,0.45,0.853,256,,2.560,,13.831,0.287,0.012,,20.602,,0.128,0.091,7,,44.544,0.387,8,
-block,bricks and ashlar,gunwarden_court_ashlar,tuff_bricks,PASS,tones- span- contr- cl+,0.79,0.041,256,,3.325,,9.495,0.258,0.051,,1.191,,0.238,0.218,6,,36.245,0.324,6,
-block,bricks and ashlar,gunwarden_court_inlay,tuff_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl- hue+,13.05,0.008,256,,1.741,,57.541,0.609,0.008,,46.641,,0.046,0.135,10,,171.257,0.113,14,
+block,bricks and ashlar,gunwarden_court_ashlar,tuff_bricks,FAIL,tones- span- contr- cl+ eye,1.00,0.041,256,,3.325,,9.495,0.258,0.051,,1.191,,0.238,0.218,6,,36.245,0.324,6,
 block,bricks and ashlar,hollowstone_bricks,stone_bricks,PASS,tones- cl+,0.27,0.405,256,,3.084,,12.286,0.268,0.051,,0.500,,-0.131,0.106,6,,56.174,0.336,6,
 block,bricks and ashlar,ivorite_bricks,stone_bricks,FAIL,tones+ step- cl+,2.17,0.620,256,,4.339,,17.068,0.373,0.004,,2.473,,0.068,0.120,7,,66.843,0.213,11,
 block,bricks and ashlar,lilin_bricks,deepslate_bricks,PASS,cl+,0.03,0.171,256,,3.012,,13.634,0.287,0.062,,3.925,,0.124,0.140,7,,56.140,0.303,7,
-block,bricks and ashlar,lilin_court_ashlar,deepslate_bricks,PASS,tones- span- contr-,0.47,0.566,256,,2.723,,9.520,0.250,0.023,,1.992,,-0.003,0.101,6,,35.684,0.383,6,
-block,bricks and ashlar,lilin_court_inlay,tuff_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl- hue+,11.05,0.011,256,,1.707,,57.583,0.609,0.004,,23.118,,0.050,0.082,9,,157.053,0.111,15,
+block,bricks and ashlar,lilin_court_ashlar,deepslate_bricks,FAIL,tones- span- contr- eye,1.00,0.566,256,,2.723,,9.520,0.250,0.023,,1.992,,-0.003,0.101,6,,35.684,0.383,6,
 block,bricks and ashlar,mirrorstone_bricks,stone_bricks,PASS,tones- span-,0.18,0.805,256,,2.813,,12.006,0.266,0.012,,1.400,,-0.122,0.111,6,,43.957,0.375,6,
 block,bricks and ashlar,moonhowl_bricks,tuff_bricks,PASS,,0.00,0.732,256,,2.876,,16.106,0.332,0.000,,5.839,,-0.006,0.138,7,,56.200,0.314,7,
 block,bricks and ashlar,moonhowl_court_ashlar,tuff_bricks,FAIL,tones- span- contr- cl+,1.41,0.049,256,,3.710,,7.769,0.215,0.125,,2.158,,0.117,0.130,6,,36.271,0.301,6,
-block,bricks and ashlar,moonhowl_court_inlay,stone_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl-,11.70,0.003,256,,1.730,,64.860,0.582,0.008,,13.848,,0.042,0.166,11,,197.189,0.139,14,
 block,bricks and ashlar,nightblade_bricks,deepslate_bricks,PASS,tones- cl+ hue+,0.36,0.751,256,,3.084,,11.685,0.291,0.012,,15.481,,0.102,0.134,6,,50.869,0.326,6,
-block,bricks and ashlar,nightblade_court_ashlar,deepslate_bricks,PASS,tones- span- cl+,0.47,0.520,256,,3.012,,10.167,0.285,0.020,,1.578,,0.098,0.157,6,,34.869,0.332,6,
-block,bricks and ashlar,nightblade_court_inlay,polished_blackstone_bricks,FAIL,tones+ span+ contr+ step- cl- hue+,8.16,0.003,256,,1.707,,20.951,0.594,0.020,,68.326,,0.047,0.188,8,,101.750,0.123,16,
+block,bricks and ashlar,nightblade_court_ashlar,deepslate_bricks,FAIL,tones- span- cl+ eye,1.00,0.520,256,,3.012,,10.167,0.285,0.020,,1.578,,0.098,0.157,6,,34.869,0.332,6,
 block,bricks and ashlar,ossuary_wall,tuff_bricks,FAIL,span+ contr+ step- hue+,8.64,0.429,256,,2.560,,50.309,0.604,0.016,,14.471,,0.228,0.198,7,,183.477,0.061,7,
 block,bricks and ashlar,rimeslate_bricks,deepslate_bricks,PASS,tones-,0.17,0.685,256,,2.753,,14.338,0.344,0.000,,3.057,,0.174,0.108,6,,55.847,0.309,6,
 block,bricks and ashlar,saltstone_bricks,stone_bricks,PASS,tones-,0.17,0.720,256,,2.723,,14.492,0.311,0.012,,0.477,,-0.005,0.127,6,,56.587,0.352,6,
 block,bricks and ashlar,spirestone_bricks,deepslate_bricks,PASS,tones- span- contr- cl+,0.58,0.385,256,,3.048,,9.324,0.264,0.043,,3.322,,-0.135,0.065,6,,34.977,0.346,6,
 block,bricks and ashlar,strigoi_bricks,deepslate_bricks,PASS,,0.00,0.859,256,,2.844,,13.670,0.299,0.004,,5.449,,0.043,0.089,7,,47.330,0.348,8,
-block,bricks and ashlar,strigoi_court_ashlar,deepslate_bricks,PASS,tones- span- contr- cl+,0.82,0.127,256,,3.282,,9.157,0.236,0.074,,1.865,,-0.122,0.270,6,,35.430,0.338,6,
-block,bricks and ashlar,strigoi_court_inlay,tuff_bricks,FAIL,tones+ span+ contr+ step- cl- hue+,12.06,0.003,256,,1.684,,55.524,0.578,0.000,,20.704,,0.044,0.122,8,,188.361,0.119,17,
+block,bricks and ashlar,strigoi_court_ashlar,deepslate_bricks,FAIL,tones- span- contr- cl+ eye,1.00,0.127,256,,3.282,,9.157,0.236,0.074,,1.865,,-0.122,0.270,6,,35.430,0.338,6,
 block,bricks and ashlar,sun_tiles,stone_bricks,FAIL,tones+ ramp+ span+ step- cl+,2.41,1.118,256,,3.710,,16.954,0.447,0.023,,7.509,,0.074,0.151,9,,91.536,0.113,10,
 block,bricks and ashlar,thornhide_bricks,tuff_bricks,PASS,cl+,0.10,0.514,256,,3.084,,14.388,0.281,0.039,,5.622,,-0.151,0.099,7,,55.882,0.297,8,
-block,bricks and ashlar,thornhide_court_ashlar,tuff_bricks,PASS,tones- cl+,0.42,0.507,256,,3.241,,11.374,0.287,0.031,,3.777,,0.143,0.092,6,,47.811,0.314,6,
-block,bricks and ashlar,thornhide_court_inlay,deepslate_bricks,FAIL,tones+ span+ contr+ step- cl- hue+,11.54,0.001,256,,1.753,,45.187,0.609,0.023,,32.848,,0.042,0.148,7,,176.517,0.094,17,
+block,bricks and ashlar,thornhide_court_ashlar,tuff_bricks,FAIL,tones- cl+ eye,1.00,0.507,256,,3.241,,11.374,0.287,0.031,,3.777,,0.143,0.092,6,,47.811,0.314,6,
 block,bricks and ashlar,veinrock_bricks,nether_bricks,FAIL,tones+ contr-,1.26,0.458,256,,2.612,,9.216,0.227,0.012,,10.849,,0.188,0.390,7,,49.222,0.436,13,
 block,bricks and ashlar,vesper_bricks,tuff_bricks,PASS,hue+,0.13,0.732,256,,2.485,,13.203,0.303,0.012,,16.114,,0.185,0.097,6,,55.495,0.367,7,
-block,bricks and ashlar,vesper_court_ashlar,tuff_bricks,PASS,tones- span- contr- cl+,0.60,0.690,256,,3.122,,9.513,0.271,0.039,,1.252,,0.112,0.057,6,,35.897,0.326,6,
-block,bricks and ashlar,vesper_court_inlay,deepslate_bricks,FAIL,tones+ ramp+ span+ contr+ step- cl- hue+,13.77,0.003,256,,1.778,,49.834,0.609,0.008,,60.377,,0.058,0.066,10,,139.971,0.090,17,
+block,bricks and ashlar,vesper_court_ashlar,tuff_bricks,FAIL,tones- span- contr- cl+ eye,1.00,0.690,256,,3.122,,9.513,0.271,0.039,,1.252,,0.112,0.057,6,,35.897,0.326,6,
 block,cloth and rugs,arcanum_banner,gray_wool,FAIL,tones- span+ step- cl+ hue+,11.39,0.255,130,,6.400,,15.524,0.254,0.305,,80.672,,0.149,0.102,5,,70.917,0.107,9,
 block,cloth and rugs,bjorn_banner,gray_wool,FAIL,tones- ramp+ span+ contr+ step- cl+ hue+,15.09,0.198,140,,3.606,,32.780,0.430,0.258,,84.498,,0.211,0.127,10,,184.666,0.031,10,
 block,cloth and rugs,bjorn_hall_binding,gray_wool,FAIL,tones- span+ cl+ hue+,2.75,0.360,256,,1.571,,18.588,0.291,0.000,,22.044,,0.148,0.207,7,,104.889,0.508,15,
@@ -172,6 +158,19 @@ block,cloth and rugs,vesper_hall_silk,red_wool,FAIL,tones- ramp- cl- hue+,2.09,0
 block,cloth and rugs,vesper_tent_canvas,red_wool,PASS,tones- span- contr- cl+,0.79,0.384,256,,1.430,,5.949,0.086,0.000,,7.559,,-0.067,0.043,4,,19.735,0.676,14,
 block,cloth and rugs,vesper_tent_fringe,red_wool,PASS,tones- contr- cl+,0.50,0.131,256,,1.620,,6.987,0.139,0.004,,9.668,,0.155,0.429,7,,37.820,0.635,21,
 block,cloth and rugs,vesper_tent_rope,brown_wool,PASS,tones- ramp+ cl+,0.53,0.054,256,,1.463,,15.468,0.438,0.008,,9.380,,0.032,0.083,9,,54.199,0.391,17,
+block,court inlays (mosaic tiles),arcanum_court_inlay,orange_glazed_terracotta,PASS,contr+ step-,0.20,0.022,256,,1.695,,36.665,0.617,0.004,,78.341,,-0.048,0.071,9,,102.078,0.104,15,
+block,court inlays (mosaic tiles),bjorn_court_inlay,cyan_glazed_terracotta,FAIL,span+ contr+ step- cl+,3.31,1.497,256,,3.606,,40.512,0.566,0.000,,79.544,,0.161,0.113,9,,168.993,0.012,12,
+block,court inlays (mosaic tiles),bloodmaw_court_inlay,orange_glazed_terracotta,FAIL,span+ contr+ step-,1.70,0.007,256,,1.741,,57.577,0.609,0.031,,57.409,,0.051,0.089,8,,156.787,0.090,14,
+block,court inlays (mosaic tiles),dawn_court_inlay,orange_glazed_terracotta,PASS,tones+ contr+ step-,0.80,0.011,256,,1.652,,43.613,0.609,0.004,,53.609,,-0.055,0.150,9,,111.673,0.119,18,
+block,court inlays (mosaic tiles),draugr_court_inlay,cyan_glazed_terracotta,PASS,contr+ step-,0.38,0.007,256,,1.778,,37.587,0.578,0.031,,61.962,,0.045,0.107,6,,125.631,0.080,16,
+block,court inlays (mosaic tiles),frost_court_inlay,cyan_glazed_terracotta,FAIL,tones+ span+ contr+ step-,2.36,0.001,256,,1.718,,65.437,0.602,0.000,,40.428,,0.046,0.130,9,,176.533,0.131,17,
+block,court inlays (mosaic tiles),gunwarden_court_inlay,orange_glazed_terracotta,FAIL,span+ contr+ step-,1.78,0.008,256,,1.741,,57.541,0.609,0.008,,46.641,,0.046,0.135,10,,171.257,0.113,14,
+block,court inlays (mosaic tiles),lilin_court_inlay,purple_glazed_terracotta,FAIL,span+ contr+ step-,1.59,0.011,256,,1.707,,57.583,0.609,0.004,,23.118,,0.050,0.082,9,,157.053,0.111,15,
+block,court inlays (mosaic tiles),moonhowl_court_inlay,cyan_glazed_terracotta,FAIL,ramp+ span+ contr+ hue-,2.71,0.003,256,,1.730,,64.860,0.582,0.008,,13.848,,0.042,0.166,11,,197.189,0.139,14,
+block,court inlays (mosaic tiles),nightblade_court_inlay,purple_glazed_terracotta,PASS,step-,0.07,0.003,256,,1.707,,20.951,0.594,0.020,,68.326,,0.047,0.188,8,,101.750,0.123,16,
+block,court inlays (mosaic tiles),strigoi_court_inlay,cyan_glazed_terracotta,FAIL,tones+ span+ contr+ step-,2.00,0.003,256,,1.684,,55.524,0.578,0.000,,20.704,,0.044,0.122,8,,188.361,0.119,17,
+block,court inlays (mosaic tiles),thornhide_court_inlay,cyan_glazed_terracotta,FAIL,tones+ span+ contr+ step-,1.35,0.001,256,,1.753,,45.187,0.609,0.023,,32.848,,0.042,0.148,7,,176.517,0.094,17,
+block,court inlays (mosaic tiles),vesper_court_inlay,purple_glazed_terracotta,FAIL,tones+ contr+ step-,1.20,0.003,256,,1.778,,49.834,0.609,0.008,,60.377,,0.058,0.066,10,,139.971,0.090,17,
 block,"crystals, quartz and gems",pale_crystal,calcite,PASS,tones- span+ step- cl+ hue+,0.30,0.654,103,,5.447,,19.973,0.342,0.430,,19.926,,0.151,0.127,4,,111.792,0.008,4,
 block,"crystals, quartz and gems",pale_crystal_block,ice,PASS,,0.00,0.044,256,,2.462,,14.133,0.439,0.051,,8.753,,0.054,0.211,5,,40.828,0.207,5,
 block,"crystals, quartz and gems",rime_crystal,ice,FAIL,tones- span+ contr+ step- cl+ hue+,1.85,0.878,106,,6.244,,30.066,0.355,0.371,,31.909,,0.110,0.059,4,,148.103,0.004,4,
@@ -585,6 +584,7 @@ block,ores,spirit_quartz_ore,diamond_ore,PASS,cl+ hue-,0.20,0.253,256,,1.816,,31
 block,ores,sunstone_ore,iron_ore,PASS,span+,0.23,0.091,256,,1.684,,31.055,0.674,0.000,,58.715,,-0.045,0.068,10,,166.733,0.088,12,
 block,ores,umbral_quartz_ore,deepslate_iron_ore,FAIL,ramp- span- contr- step+,1.57,0.039,256,,1.652,,12.741,0.400,0.004,,15.741,,-0.041,0.061,7,,41.813,0.379,11,
 block,ores,veil_silver_ore,deepslate_iron_ore,FAIL,tones- ramp- step+ cl+,1.37,0.293,256,,1.984,,26.439,0.363,0.004,,26.841,,0.097,0.057,7,,104.572,0.365,8,
+block,plain stone faces (slabs),crypt_slab,deepslate,FAIL,tones+ contr- cl+,3.67,0.062,256,,3.160,,9.671,0.283,0.020,,0.683,,0.253,0.256,6,,41.826,0.314,12,
 block,planks,bjorn_hall_wood,spruce_planks,PASS,contr- step+ cl+,0.69,1.297,256,,2.151,,10.100,0.262,0.000,,13.224,,0.205,0.034,5,,43.152,0.451,7,
 block,planks,bonewood_planks,birch_planks,PASS,span+ cl-,0.08,1.109,256,,1.939,,19.556,0.463,0.004,,11.432,,0.108,0.025,7,,76.435,0.277,7,
 block,planks,cinderwood_planks,crimson_planks,PASS,span- contr- step+ cl-,1.07,1.215,256,,1.882,,8.993,0.248,0.000,,11.920,,0.169,0.016,5,,36.252,0.500,7,
@@ -897,8 +897,8 @@ item,ammunition and bombs,rune_barrow_flawless,fire_charge,FAIL,ramp+ iso- coh+ 
 item,ammunition and bombs,rune_barrow_radiant,firework_rocket,FAIL,ramp+ iso- coh+ hue+ rim+,2.67,,112,0.000,,0.777,30.886,,,15,73.608,0.065,0.430,,11,35.090,119.753,0.010,9,14
 item,ammunition and bombs,silver_dust_bomb,arrow,FAIL,ramp+ area+ iso- coh+,1.28,,136,0.009,,0.772,26.685,,,16,13.346,0.154,0.402,,9,-52.965,120.705,0.004,8,13
 item,ammunition and bombs,silver_shot,arrow,PASS,rim-,0.16,,108,0.000,,0.472,56.845,,,12,8.711,0.361,0.253,,7,-104.805,214.643,0.011,7,14
-item,axes and cleavers,ripper_cleaver,iron_axe,PASS,ramp+ area+ iso- coh+,0.93,,101,0.015,,0.396,62.675,,,14,48.137,0.505,0.330,,12,-75.247,218.355,0.000,11,16
-item,axes and cleavers,skullsplitter,iron_axe,FAIL,tones+ ramp+ area+ iso- coh+ light+,2.49,,123,0.000,,0.423,60.273,,,16,38.810,0.512,0.592,,14,-91.992,228.481,0.038,12,15
+item,axes and cleavers,ripper_cleaver,iron_axe,FAIL,tones+ ramp+ area+ iso- coh+ step-,9.23,,101,0.015,,0.396,62.675,,,14,48.137,0.505,0.330,,12,-75.247,218.355,0.000,11,16
+item,axes and cleavers,skullsplitter,iron_axe,FAIL,tones+ ramp+ area+ iso- coh+ light+,12.83,,123,0.000,,0.423,60.273,,,16,38.810,0.512,0.592,,14,-91.992,228.481,0.038,12,15
 item,"block items (doors, altars, chandeliers)",arcanum_grand_chandelier,brewing_stand,PASS,iso+ contr+ step- rim-,0.71,,105,0.000,,0.457,59.122,,,15,43.589,0.410,0.082,,8,-88.065,165.400,0.028,12,14
 item,"block items (doors, altars, chandeliers)",arcanum_oath_altar,brewing_stand,PASS,step- light+,0.48,,126,0.000,,0.690,41.830,,,12,27.732,0.294,0.404,,12,-60.172,227.628,0.005,12,14
 item,"block items (doors, altars, chandeliers)",bjorn_grand_chandelier,brewing_stand,FAIL,iso+ contr+,1.17,,98,0.060,,0.316,62.080,,,15,58.869,0.520,0.041,,7,-57.022,149.925,0.048,8,13
@@ -932,16 +932,13 @@ item,"block items (doors, altars, chandeliers)",strigoi_oath_altar,brewing_stand
 item,"block items (doors, altars, chandeliers)",thornhide_grand_chandelier,brewing_stand,PASS,contr+ step-,0.40,,140,0.000,,0.564,52.167,,,15,23.596,0.321,0.172,,8,-57.937,217.116,0.017,10,16
 item,"block items (doors, altars, chandeliers)",thornhide_oath_altar,brewing_stand,PASS,iso- coh+ step- light+,0.79,,135,0.000,,0.800,27.539,,,15,30.776,0.096,0.451,,10,-62.169,128.304,0.013,13,12
 item,"block items (doors, altars, chandeliers)",thornwood_door,brewing_stand,FAIL,iso- coh+ contr- step+,1.34,,140,0.000,,0.950,10.128,,,14,12.426,0.021,0.052,,6,-17.375,39.307,0.270,6,10
-item,"books, tomes and scrolls",art_scroll,knowledge_book,FAIL,area+ iso- contr+ rim-,1.62,,170,0.000,,0.718,49.659,,,14,19.964,0.000,0.005,,9,-119.292,204.638,0.000,9,16
-item,"books, tomes and scrolls",art_scroll_hunter,knowledge_book,FAIL,tones+ area+ contr+ hue+ rim-,2.58,,176,0.000,,0.727,65.327,,,16,53.448,0.205,0.139,,10,-88.713,190.838,0.052,13,16
-item,"books, tomes and scrolls",art_scroll_vampire,enchanted_book,FAIL,tones+ ramp+ area+ contr+,1.97,,178,0.000,,0.697,53.461,,,16,36.276,0.112,0.095,,11,-83.811,225.027,0.000,12,16
-item,"books, tomes and scrolls",art_scroll_wolf,knowledge_book,FAIL,tones+ ramp+ area+ contr+ rim-,3.18,,180,0.029,,0.661,73.361,,,16,38.548,0.139,0.121,,12,-105.838,191.571,0.038,11,16
-item,"books, tomes and scrolls",codex_dawn,knowledge_book,FAIL,tones+ ramp+ area+ contr+,5.40,,181,0.030,,0.470,55.057,,,16,39.667,0.276,0.076,,15,-83.857,191.595,0.067,22,16
-item,"books, tomes and scrolls",codex_frost,paper,FAIL,tones+ ramp+ area+ contr+ light+ rim-,5.95,,229,0.066,,0.712,40.712,,,16,40.693,0.253,0.336,,17,-93.510,191.145,0.028,20,15
-item,"books, tomes and scrolls",codex_vesper,enchanted_book,FAIL,tones+ ramp+ area+,3.70,,179,0.020,,0.654,40.264,,,14,44.289,0.190,-0.043,,16,-59.272,170.617,0.012,17,15
-item,"books, tomes and scrolls",grimorio,knowledge_book,FAIL,tones+ area+ contr+ hue+ light- rim-,1.29,,168,0.000,,0.798,49.098,,,14,58.934,0.119,-0.195,,9,-89.795,212.289,0.039,10,12
-item,"books, tomes and scrolls",rose_oath,book,PASS,tones+ area- contr+ light+,0.86,,91,0.034,,0.571,40.955,,,14,44.525,0.275,0.457,,10,-64.352,175.286,0.067,10,10
-item,"books, tomes and scrolls",sigil_tome,knowledge_book,FAIL,tones+ ramp+ area+ contr+ hue+,3.54,,204,0.000,,0.721,40.711,,,15,88.188,0.270,0.154,,13,-68.746,159.144,0.005,14,14
+item,"block items (doors, altars, chandeliers)",vesper_grand_chandelier,brewing_stand,PASS,iso+ contr+ step-,0.73,,105,0.000,,0.410,52.289,,,15,35.879,0.457,0.144,,9,-69.118,178.432,0.017,11,14
+item,"block items (doors, altars, chandeliers)",vesper_oath_altar,brewing_stand,PASS,step- light+,0.32,,126,0.000,,0.690,43.179,,,12,32.944,0.294,0.329,,12,-59.380,227.628,0.009,12,14
+item,books and tomes,codex_dawn,writable_book,FAIL,area- iso- hue+,2.31,,135,0.029,,0.474,45.334,,,14,42.629,0.194,0.118,,12,-50.061,139.116,0.059,12,16
+item,books and tomes,codex_frost,writable_book,FAIL,area- iso- contr+,2.32,,135,0.009,,0.481,55.734,,,14,24.432,0.252,0.064,,14,-63.867,177.145,0.042,12,16
+item,books and tomes,codex_vesper,writable_book,FAIL,area- iso- coh+ light-,2.46,,137,0.000,,0.584,45.235,,,13,33.505,0.182,-0.130,,12,-60.685,186.720,0.029,13,16
+item,books and tomes,grimorio,writable_book,FAIL,area- iso- coh+ contr+ rim-,3.63,,132,0.000,,0.553,60.730,,,13,15.188,0.189,0.005,,11,-84.534,213.025,0.026,12,16
+item,books and tomes,sigil_tome,knowledge_book,FAIL,area- iso- coh+ contr+ hue+,3.27,,135,0.029,,0.600,61.232,,,14,43.168,0.201,0.009,,13,-68.291,187.448,0.050,11,16
 item,boots,arcanum_boots,chainmail_boots,PASS,area-,0.06,,72,0.000,,0.681,49.322,,,8,21.964,0.125,0.171,,6,-107.537,151.036,0.017,6,14
 item,boots,ascendant_arcanum_boots,diamond_boots,PASS,tones-,0.50,,86,0.019,,0.686,43.930,,,10,43.269,0.174,0.143,,6,-92.065,136.322,0.000,4,14
 item,boots,ascendant_bjorn_boots,chainmail_boots,PASS,ramp-,1.00,,98,0.000,,0.776,47.520,,,10,38.383,0.082,0.221,,5,-102.114,162.453,0.031,6,14
@@ -1007,22 +1004,24 @@ item,boots,nightblade_boots,chainmail_boots,PASS,area-,0.13,,68,0.000,,0.706,49.
 item,boots,strigoi_boots,chainmail_boots,PASS,ramp-,1.00,,80,0.000,,0.838,49.540,,,9,5.483,0.087,0.158,,5,-113.404,147.975,0.000,5,14
 item,boots,thornhide_boots,chainmail_boots,PASS,coh-,0.04,,82,0.000,,0.524,47.677,,,9,9.484,0.256,0.105,,7,-97.201,145.839,0.000,6,14
 item,boots,vesper_boots,chainmail_boots,PASS,,0.00,,84,0.000,,0.726,44.724,,,9,28.068,0.083,0.171,,7,-88.356,136.981,0.000,6,14
-item,bows,bone_recurve,bow_pulling_1,PASS,contr+ hue- light-,0.50,,85,0.023,,0.106,84.052,,,16,7.520,0.566,0.083,,8,-68.398,214.880,0.085,7,16
-item,bows,bone_recurve_pulling_0,bow_pulling_1,PASS,area+ contr+,0.57,,102,0.000,,0.118,78.635,,,16,20.901,0.529,0.257,,9,-68.310,205.888,0.042,10,16
-item,bows,bone_recurve_pulling_1,bow_pulling_1,PASS,area+ contr+,0.58,,104,0.021,,0.231,77.045,,,16,20.704,0.538,0.251,,9,-77.404,205.888,0.055,10,16
-item,bows,bone_recurve_pulling_2,bow_pulling_1,PASS,area+ iso- contr+,0.68,,105,0.021,,0.181,76.450,,,16,20.586,0.495,0.260,,9,-77.740,205.888,0.054,10,16
-item,bows,gehenite_warbow,bow,PASS,area+ iso- light- rim+,0.70,,94,0.000,,0.064,49.741,,,16,16.865,0.506,-0.148,,9,-26.563,163.953,0.042,8,16
-item,bows,gehenite_warbow_pulling_0,bow,PASS,area+ iso- rim+,1.16,,111,0.017,,0.144,48.871,,,16,39.187,0.441,0.144,,10,-9.329,163.953,0.037,11,16
-item,bows,gehenite_warbow_pulling_1,bow_pulling_1,FAIL,area+ iso- light- rim+,1.53,,114,0.017,,0.254,48.033,,,16,39.166,0.430,0.011,,10,-5.282,163.953,0.047,11,16
-item,bows,gehenite_warbow_pulling_2,bow_pulling_1,FAIL,area+ iso- light- rim+,1.84,,116,0.016,,0.250,48.915,,,16,39.138,0.405,-0.104,,10,-13.902,163.953,0.046,11,16
-item,bows,starfall_bow,bow_pulling_1,FAIL,area+ iso- contr+ light-,2.02,,89,0.000,,0.270,94.307,,,16,49.578,0.293,-0.056,,8,-97.951,214.643,0.008,8,16
-item,bows,starfall_bow_pulling_0,bow_pulling_1,FAIL,area+ iso- contr+ light-,1.94,,106,0.000,,0.255,81.559,,,16,51.708,0.330,-0.045,,11,-82.845,214.643,0.013,10,16
-item,bows,starfall_bow_pulling_1,bow_pulling_1,FAIL,area+ iso- coh+ contr+ light-,2.13,,108,0.019,,0.361,80.885,,,16,52.433,0.343,-0.074,,11,-87.371,214.643,0.013,10,16
-item,bows,starfall_bow_pulling_2,bow_pulling_1,FAIL,area+ iso- coh+ contr+ light-,2.26,,109,0.019,,0.339,80.968,,,16,52.299,0.312,-0.090,,11,-86.415,214.643,0.013,10,16
-item,bows,yew_longbow,bow_pulling_1,FAIL,area+ iso- coh+ light-,2.22,,92,0.000,,0.446,46.292,,,16,37.475,0.256,-0.086,,8,-53.097,112.717,0.069,8,16
-item,bows,yew_longbow_pulling_0,bow_pulling_1,FAIL,area+ iso- coh+,2.04,,108,0.038,,0.398,48.557,,,16,38.093,0.267,0.252,,8,-37.638,161.661,0.026,11,16
-item,bows,yew_longbow_pulling_1,bow_pulling_1,FAIL,area+ iso- coh+,1.90,,110,0.056,,0.391,48.738,,,16,38.216,0.300,0.201,,8,-48.066,153.842,0.025,11,16
-item,bows,yew_longbow_pulling_2,bow_pulling_1,FAIL,area+ iso- coh+,2.16,,111,0.057,,0.459,49.344,,,16,38.383,0.306,0.167,,8,-46.868,149.933,0.019,10,16
+item,bows,bone_recurve,bow_pulling_1,FAIL,tones- ramp+ area- coh- contr+ step+ hue- light- rim-,10.40,,75,0.000,,0.040,52.142,,,15,18.639,0.529,0.148,,15,-55.163,132.661,0.241,2,15
+item,bows,bone_recurve_pulling_0,bow_pulling_1,FAIL,tones- ramp+ area- coh- contr+ step+ hue- light- rim-,10.00,,86,0.075,,0.035,46.649,,,15,17.636,0.474,0.030,,17,-55.391,134.552,0.246,4,15
+item,bows,bone_recurve_pulling_1,bow_pulling_1,FAIL,tones- ramp+ coh- contr+ step+ hue- light- rim-,9.85,,89,0.077,,0.101,47.915,,,15,17.880,0.476,0.062,,17,-59.367,134.552,0.241,4,15
+item,bows,bone_recurve_pulling_2,bow_pulling_1,FAIL,tones- ramp+ coh- contr+ step+ hue- light- rim-,8.46,,95,0.077,,0.200,44.824,,,15,18.221,0.411,0.116,,17,-60.040,134.552,0.226,4,15
+item,bows,gehenite_warbow,bow_pulling_1,FAIL,tones- iso- coh+ contr- step+ hue- light- rim-,11.02,,91,0.000,,0.615,32.092,,,16,15.627,0.149,0.112,,13,-36.647,115.488,0.379,2,16
+item,bows,gehenite_warbow_pulling_0,bow_pulling_1,FAIL,tones- ramp+ iso- coh+ contr- step+ hue- light-,10.29,,102,0.056,,0.520,31.464,,,16,14.490,0.177,0.028,,15,-21.948,129.547,0.336,4,16
+item,bows,gehenite_warbow_pulling_1,bow_pulling_1,FAIL,tones- ramp+ iso- coh+ contr- step+ hue- light-,10.10,,105,0.055,,0.505,32.327,,,16,14.644,0.225,-0.045,,15,-20.417,129.425,0.340,4,16
+item,bows,gehenite_warbow_pulling_2,bow_pulling_1,FAIL,tones- ramp+ iso- coh+ contr- step+ hue- light-,10.83,,111,0.055,,0.586,30.690,,,16,14.899,0.179,-0.167,,15,-17.896,129.180,0.323,4,16
+item,bows,starfall_bow,bow_pulling_1,FAIL,tones- area- iso- contr+ step+ hue+ light- rim-,10.86,,75,0.000,,0.333,41.993,,,15,60.563,0.279,-0.047,,13,-46.952,106.560,0.298,1,15
+item,bows,starfall_bow_pulling_0,bow_pulling_1,FAIL,tones- area- iso- contr+ step+ hue+ light- rim-,7.90,,86,0.075,,0.256,39.770,,,15,52.167,0.308,-0.017,,13,-35.928,105.750,0.307,3,15
+item,bows,starfall_bow_pulling_1,bow_pulling_1,FAIL,tones- iso- contr+ step+ hue+ light- rim-,8.13,,89,0.077,,0.315,39.775,,,15,52.843,0.366,-0.088,,13,-34.838,105.750,0.319,3,15
+item,bows,starfall_bow_pulling_2,bow_pulling_1,FAIL,tones- iso- step+ hue+ light-,8.36,,95,0.077,,0.337,37.209,,,15,53.858,0.289,-0.196,,13,-31.828,105.750,0.298,3,15
+item,bows,yew_longbow,bow_pulling_1,FAIL,tones- area- iso- step+ light- rim-,5.84,,76,0.000,,0.329,36.758,,,15,36.605,0.290,-0.197,,10,-43.561,101.915,0.283,1,15
+item,bows,yew_longbow_pulling_0,bow_pulling_1,FAIL,tones- area- iso- step+ hue+ light-,4.41,,86,0.051,,0.291,36.653,,,15,39.023,0.260,-0.008,,13,-32.270,123.712,0.250,3,15
+item,bows,yew_longbow_pulling_1,bow_pulling_1,FAIL,tones- iso- step+ hue+ light-,4.19,,89,0.053,,0.348,38.498,,,15,38.963,0.321,-0.051,,13,-33.223,121.021,0.246,3,15
+item,bows,yew_longbow_pulling_2,bow_pulling_1,FAIL,tones- iso- step+ hue+ light-,4.28,,95,0.053,,0.368,35.973,,,15,38.826,0.247,-0.113,,13,-31.906,115.638,0.230,3,15
+item,buckets,blood_bucket,lava_bucket,FAIL,coh+ contr- step+ light-,1.60,,146,0.008,,0.760,30.792,,,14,39.801,0.158,-0.240,,11,-70.845,187.723,0.098,13,12
+item,buckets,hellfire_bucket,lava_bucket,PASS,,0.00,,146,0.050,,0.726,40.122,,,14,39.502,0.205,-0.102,,10,-87.269,163.805,0.030,11,12
 item,chestplates,arcanum_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.16,,148,0.017,,0.716,53.641,,,13,39.935,0.216,0.243,,8,-111.712,185.386,0.015,7,14
 item,chestplates,ascendant_arcanum_chestplate,chainmail_chestplate,PASS,tones+ area+ hue+,0.81,,154,0.016,,0.727,48.623,,,13,59.650,0.195,0.224,,7,-105.886,179.282,0.022,8,14
 item,chestplates,ascendant_bjorn_chestplate,chainmail_chestplate,PASS,tones+ area+,0.73,,152,0.000,,0.803,40.175,,,13,36.111,0.118,0.176,,7,-120.414,217.978,0.022,8,14
@@ -1088,32 +1087,40 @@ item,chestplates,nightblade_chestplate,chainmail_chestplate,PASS,,0.00,,128,0.00
 item,chestplates,strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+,1.50,,134,0.000,,0.627,53.665,,,13,8.522,0.209,0.145,,8,-108.570,183.980,0.000,8,14
 item,chestplates,thornhide_chestplate,chainmail_chestplate,PASS,,0.00,,134,0.038,,0.672,51.104,,,13,9.945,0.224,0.188,,6,-117.546,183.268,0.000,7,14
 item,chestplates,vesper_chestplate,chainmail_chestplate,PASS,tones+ area+,0.56,,142,0.037,,0.648,50.389,,,13,37.180,0.211,0.165,,7,-95.691,181.388,0.008,8,14
-item,crossbows,gehenite_arbalest_arrow,crossbow_pulling_2,FAIL,area+ iso- coh+ step+ hue- rim+,2.00,,125,0.026,,0.368,42.100,,,16,14.812,0.360,0.111,,7,-21.701,163.953,0.114,9,16
-item,crossbows,gehenite_arbalest_firework,crossbow_pulling_2,PASS,area+ iso-,1.24,,125,0.039,,0.248,56.899,,,16,16.834,0.464,0.185,,8,-32.019,163.953,0.095,11,16
-item,crossbows,gehenite_arbalest_pulling_0,crossbow_pulling_2,PASS,area+ iso- hue-,0.91,,115,0.000,,0.278,42.475,,,16,13.907,0.478,0.195,,7,-34.687,163.953,0.101,10,16
-item,crossbows,gehenite_arbalest_pulling_1,crossbow_pulling_2,FAIL,area+ iso- coh+ step+ hue-,1.63,,123,0.027,,0.350,41.516,,,16,13.868,0.423,0.144,,7,-30.962,163.953,0.126,10,16
-item,crossbows,gehenite_arbalest_pulling_2,crossbow_pulling_2,FAIL,area+ iso- coh+ step+ hue- rim+,2.00,,125,0.026,,0.368,42.100,,,16,14.812,0.360,0.111,,7,-21.701,163.953,0.114,9,16
-item,crossbows,gehenite_arbalest_standby,crossbow_pulling_2,PASS,area+ step+ hue-,0.72,,114,0.014,,0.184,47.778,,,16,13.698,0.553,0.215,,7,-32.132,163.953,0.113,10,16
-item,crossbows,hunters_crossbow_arrow,crossbow_pulling_2,PASS,area+ iso- coh+,1.01,,117,0.015,,0.325,70.513,,,16,26.077,0.470,0.358,,10,-66.651,227.591,0.011,9,16
-item,crossbows,hunters_crossbow_firework,crossbow_pulling_2,PASS,tones+ ramp+ area+ contr+,1.14,,117,0.030,,0.231,74.821,,,16,39.866,0.547,0.364,,12,-71.419,227.591,0.038,12,16
-item,crossbows,hunters_crossbow_pulling_0,crossbow_pulling_2,PASS,area+ contr+ light+,0.75,,109,0.000,,0.303,74.392,,,16,24.501,0.514,0.451,,10,-58.058,227.591,0.006,9,16
-item,crossbows,hunters_crossbow_pulling_1,crossbow_pulling_2,PASS,area+ iso- coh+,0.84,,117,0.015,,0.325,71.408,,,16,25.516,0.504,0.388,,10,-80.611,227.591,0.011,10,16
-item,crossbows,hunters_crossbow_pulling_2,crossbow_pulling_2,PASS,area+ iso- coh+,1.01,,117,0.015,,0.325,70.513,,,16,26.077,0.470,0.358,,10,-66.651,227.591,0.011,9,16
-item,crossbows,hunters_crossbow_standby,crossbow_pulling_2,PASS,area+ contr+ light+,0.77,,108,0.015,,0.222,74.847,,,16,24.376,0.537,0.470,,10,-78.625,227.591,0.006,9,16
-item,crossbows,repeating_crossbow,crossbow_pulling_2,FAIL,area+ iso- coh+ light+,1.70,,125,0.012,,0.376,63.003,,,16,34.320,0.432,0.449,,9,-66.241,196.146,0.039,9,16
-item,firearms,blunderbuss,spyglass,FAIL,tones+ ramp+ coh- contr+ light+,1.58,,77,0.022,,0.039,71.519,,,16,63.151,0.701,0.428,,14,-95.534,189.601,0.041,16,15
-item,firearms,double_barrel,mace,FAIL,iso+ coh- contr+,1.84,,78,0.021,,0.000,80.144,,,16,48.059,1.000,0.373,,11,-93.977,193.706,0.000,10,16
-item,firearms,dragonmouth,spyglass,PASS,tones+ ramp+ iso+ contr+,0.99,,83,0.019,,0.072,78.111,,,16,64.931,0.759,0.262,,12,-74.395,189.601,0.030,14,14
-item,firearms,eclipse_handcannon,mace,FAIL,tones+ ramp+ iso+ hue+,1.85,,85,0.000,,0.094,64.379,,,16,79.880,0.788,0.397,,15,-68.231,203.813,0.043,14,14
-item,firearms,ember_pistol,spyglass,PASS,ramp+ hue+,1.27,,67,0.000,,0.194,64.225,,,16,72.288,0.627,0.146,,16,-77.007,142.583,0.029,11,13
-item,firearms,flintlock_pistol,spyglass,PASS,tones+ ramp+ iso+ contr+,0.63,,75,0.000,,0.080,77.089,,,16,60.782,0.760,0.261,,12,-80.260,193.706,0.060,12,14
-item,firearms,pepperbox_revolver,mace,PASS,tones+ ramp+ iso+,0.63,,70,0.000,,0.100,61.786,,,16,60.812,0.757,0.387,,12,-79.526,177.508,0.064,13,13
-item,firearms,silver_flintlock,spyglass,PASS,ramp+ iso+ coh- contr+,0.54,,86,0.000,,0.035,76.208,,,16,56.236,0.733,0.254,,12,-99.166,192.426,0.022,10,15
-item,gems and crystals,ashen_halo,echo_shard,PASS,iso- contr+ hue+,0.64,,121,0.025,,0.579,54.483,,,12,62.444,0.207,0.272,,7,-76.071,227.943,0.075,8,15
+item,crossbows,gehenite_arbalest_arrow,crossbow_firework,FAIL,ramp+ area+ iso- coh+ step+ light-,2.76,,128,0.014,,0.602,33.598,,,15,35.557,0.227,0.215,,14,-32.475,153.757,0.143,7,16
+item,crossbows,gehenite_arbalest_firework,crossbow_firework,FAIL,area+ iso- coh+ contr- step+ hue+ light-,4.36,,128,0.014,,0.602,31.549,,,15,45.614,0.227,0.190,,13,-28.197,123.187,0.143,7,16
+item,crossbows,gehenite_arbalest_pulling_0,crossbow_firework,FAIL,tones- iso- coh+ contr- step+ hue+,3.98,,124,0.014,,0.629,27.540,,,15,37.725,0.177,0.301,,13,-32.868,123.187,0.153,5,16
+item,crossbows,gehenite_arbalest_pulling_1,crossbow_firework,FAIL,ramp+ area+ iso- coh+ step+,2.78,,128,0.013,,0.617,34.306,,,15,35.739,0.211,0.235,,14,-32.160,153.757,0.138,7,16
+item,crossbows,gehenite_arbalest_pulling_2,crossbow_firework,FAIL,ramp+ area+ iso- coh+ step+ light-,2.76,,128,0.014,,0.602,33.598,,,15,35.557,0.227,0.215,,14,-32.475,153.757,0.143,7,16
+item,crossbows,gehenite_arbalest_standby,crossbow_firework,FAIL,tones- iso- coh+ contr- step+,3.87,,120,0.014,,0.617,27.695,,,15,37.135,0.193,0.335,,13,-33.293,123.187,0.156,5,16
+item,crossbows,hunters_crossbow_arrow,crossbow_arrow,FAIL,ramp+ area+ iso- coh+ step+ light- rim+,5.13,,135,0.024,,0.644,36.217,,,15,37.586,0.207,0.099,,17,-8.564,169.582,0.201,7,16
+item,crossbows,hunters_crossbow_firework,crossbow_arrow,FAIL,ramp+ area+ iso- coh+ step+ hue+ light- rim+,6.15,,135,0.024,,0.644,33.950,,,15,43.368,0.207,0.062,,16,-7.146,169.582,0.201,7,16
+item,crossbows,hunters_crossbow_pulling_0,crossbow_arrow,FAIL,tones- ramp+ area+ iso- coh+ step+ hue+ light-,5.30,,131,0.000,,0.649,34.020,,,15,38.490,0.153,0.201,,17,-17.917,169.582,0.200,5,16
+item,crossbows,hunters_crossbow_pulling_1,crossbow_arrow,FAIL,ramp+ area+ iso- coh+ step+ hue+ light-,4.77,,134,0.023,,0.619,36.093,,,15,37.789,0.201,0.131,,17,-10.109,169.582,0.191,7,16
+item,crossbows,hunters_crossbow_pulling_2,crossbow_arrow,FAIL,ramp+ area+ iso- coh+ step+ light- rim+,5.13,,135,0.024,,0.644,36.217,,,15,37.586,0.207,0.099,,17,-8.564,169.582,0.201,7,16
+item,crossbows,hunters_crossbow_standby,crossbow_arrow,FAIL,tones- ramp+ area+ iso- coh+ contr- step+ hue+,5.62,,128,0.000,,0.664,31.508,,,15,38.912,0.167,0.234,,17,-23.763,147.147,0.208,5,16
+item,crossbows,repeating_crossbow,crossbow_arrow,FAIL,ramp+ area+ iso- coh+ contr- step+ hue+ light+ rim-,4.84,,137,0.000,,0.606,31.742,,,15,40.620,0.193,0.414,,15,-46.696,137.079,0.155,6,16
+item,"crowns, belts and torcs",ashen_halo,lead,PASS,tones+ contr+ hue+,0.59,,121,0.025,,0.579,54.483,,,12,62.444,0.207,0.272,,7,-76.071,227.943,0.075,8,15
+item,"crowns, belts and torcs",bandolier_belt,lead,PASS,ramp+ iso+ hue+ rim-,0.59,,95,0.000,,0.211,48.181,,,15,53.295,0.495,0.056,,8,-91.011,187.114,0.019,7,16
+item,"crowns, belts and torcs",blaze_sash,saddle,FAIL,tones+ ramp+ area+ hue+,1.18,,159,0.000,,0.717,44.378,,,15,65.444,0.245,0.178,,8,-84.386,181.373,0.000,8,16
+item,"crowns, belts and torcs",crimson_cincture,lead,FAIL,tones+ ramp+ area+ hue+,2.67,,146,0.000,,0.671,44.435,,,13,47.032,0.219,0.271,,11,-55.441,196.513,0.126,14,16
+item,"crowns, belts and torcs",eternal_crown,golden_helmet,PASS,area+ iso- coh+ rim-,0.59,,154,0.000,,0.805,49.196,,,13,43.667,0.117,0.037,,7,-100.610,184.697,0.007,7,16
+item,"crowns, belts and torcs",fang_crown,leather_helmet,PASS,area+ iso- coh+ light- rim-,0.89,,154,0.000,,0.805,39.470,,,13,8.155,0.078,-0.071,,5,-113.974,175.926,0.000,5,16
+item,"crowns, belts and torcs",gehenite_girdle,leather_helmet,FAIL,tones+ ramp+ area+ contr+ rim-,1.25,,138,0.000,,0.659,64.393,,,13,29.144,0.225,0.152,,8,-103.327,197.688,0.033,9,16
+item,"crowns, belts and torcs",pelt_girdle,lead,FAIL,tones+ ramp+ area+ contr+,3.02,,156,0.008,,0.571,55.202,,,13,32.134,0.353,0.266,,11,-55.431,183.121,0.025,15,16
+item,"crowns, belts and torcs",thorn_diadem,iron_chain,PASS,area+,0.12,,138,0.000,,0.623,29.571,,,11,23.469,0.159,-0.055,,7,-42.080,120.210,0.000,7,16
+item,"crowns, belts and torcs",wolfking_torc,golden_helmet,FAIL,tones+ ramp+ iso+ contr+ hue+ rim-,3.22,,118,0.000,,0.381,69.426,,,11,74.807,0.500,0.227,,10,-122.530,209.679,0.030,11,16
+item,firearms,blunderbuss,crossbow_standby,PASS,ramp+ area- step+ hue+ light- rim-,2.19,,59,0.000,,0.136,44.772,,,13,45.138,0.525,-0.112,,13,-58.280,143.390,0.083,9,16
+item,firearms,double_barrel,flint_and_steel,PASS,ramp+ area- step+ hue+ light- rim-,2.39,,64,0.029,,0.188,44.188,,,13,50.529,0.625,-0.051,,14,-61.669,143.079,0.073,10,15
+item,firearms,dragonmouth,crossbow_standby,PASS,ramp+ hue+ light-,1.41,,68,0.000,,0.309,46.963,,,14,46.723,0.544,0.030,,14,-30.900,187.364,0.050,10,13
+item,firearms,eclipse_handcannon,mace,PASS,tones+ ramp+ rim-,0.89,,88,0.000,,0.295,42.234,,,15,27.334,0.500,0.363,,13,-60.694,131.491,0.035,13,13
+item,firearms,ember_pistol,flint_and_steel,PASS,area- coh+ step+ hue+,2.03,,65,0.028,,0.354,45.528,,,14,63.649,0.492,0.425,,11,-55.012,147.277,0.070,10,12
+item,firearms,flintlock_pistol,flint_and_steel,PASS,tones- ramp+ area- iso- coh+ hue+,1.41,,59,0.000,,0.356,45.694,,,14,45.735,0.441,0.291,,12,-53.134,133.620,0.023,7,13
+item,firearms,pepperbox_revolver,mace,PASS,tones+ ramp+ area- coh+ rim-,0.38,,65,0.026,,0.323,43.065,,,13,34.183,0.523,0.286,,12,-57.951,128.944,0.029,12,11
+item,firearms,silver_flintlock,flint_and_steel,PASS,area- iso- coh+ contr+ hue+ rim-,0.94,,67,0.000,,0.358,54.290,,,15,41.923,0.433,0.198,,11,-59.410,144.651,0.020,9,14
 item,gems and crystals,bloodstone,echo_shard,PASS,iso- coh+ light+,1.08,,142,0.000,,0.866,23.575,,,14,27.187,0.092,0.438,,8,-75.504,145.208,0.008,7,12
 item,gems and crystals,cinder_heart,echo_shard,PASS,area+ hue+ light-,0.79,,192,0.031,,0.615,37.151,,,16,60.178,0.271,0.101,,9,-46.503,189.473,0.057,8,16
 item,gems and crystals,cinder_opal,ghast_tear,PASS,iso- coh+ hue+,1.12,,120,0.010,,0.875,25.629,,,12,56.486,0.125,0.287,,8,-96.054,131.573,0.019,5,12
-item,gems and crystals,cinder_opal_band,echo_shard,FAIL,tones+ ramp+ hue+ light+,1.64,,120,0.000,,0.642,42.483,,,14,64.761,0.242,0.655,,12,-73.594,225.694,0.020,13,13
 item,gems and crystals,cinnabar,echo_shard,PASS,contr+ hue+,0.55,,116,0.000,,0.328,54.392,,,13,62.566,0.431,0.249,,6,-77.180,153.143,0.000,6,16
 item,gems and crystals,cursed_bone,ghast_tear,FAIL,iso+ contr+ rim-,1.96,,82,0.000,,0.329,80.730,,,15,30.945,0.573,0.187,,10,-146.086,210.550,0.008,6,16
 item,gems and crystals,dancing_star,ghast_tear,PASS,hue+,0.71,,136,0.000,,0.662,39.698,,,16,78.655,0.250,0.246,,10,-65.614,212.564,0.008,9,13
@@ -1125,23 +1132,19 @@ item,gems and crystals,ember_heart,emerald,PASS,iso+ contr+ hue+,0.98,,127,0.021
 item,gems and crystals,hemolite,echo_shard,PASS,iso- coh+ contr- hue+,0.97,,110,0.000,,0.827,20.713,,,14,51.515,0.118,0.345,,7,-57.425,102.593,0.000,6,12
 item,gems and crystals,hollow_eye,lapis_lazuli,PASS,iso- coh+,1.17,,116,0.000,,0.888,47.041,,,10,31.164,0.078,0.294,,6,-85.435,219.487,0.102,7,16
 item,gems and crystals,iolite,lapis_lazuli,PASS,iso- coh+,0.79,,106,0.000,,0.708,24.343,,,14,22.670,0.047,0.330,,7,-72.445,120.568,0.000,5,12
-item,gems and crystals,iolite_ring,ghast_tear,FAIL,tones+ ramp+ contr+,1.26,,124,0.000,,0.556,54.871,,,15,23.899,0.331,0.170,,12,-72.581,215.370,0.005,14,13
-item,gems and crystals,moon_tooth_brooch,ghast_tear,FAIL,contr+ hue+ rim-,1.42,,78,0.000,,0.603,72.022,,,15,56.373,0.346,0.280,,10,-137.458,216.018,0.000,8,11
 item,gems and crystals,moonclaw,ghast_tear,FAIL,contr+ hue+ light- rim-,2.41,,85,0.000,,0.412,86.890,,,14,60.831,0.494,0.001,,9,-137.686,223.365,0.000,9,16
 item,gems and crystals,nyx_tear,echo_shard,PASS,tones- iso- coh+ contr-,0.94,,104,0.013,,0.798,20.209,,,13,22.427,0.144,0.256,,6,-55.186,68.744,0.000,4,12
 item,gems and crystals,primordial_core,amethyst_shard,FAIL,iso- coh+ hue+ light+ rim-,1.23,,134,0.000,,0.716,34.354,,,13,71.096,0.134,0.464,,8,-121.358,206.170,0.000,7,14
 item,gems and crystals,rime_heart,echo_shard,FAIL,ramp+ area+ hue+ light+,1.51,,158,0.016,,0.608,29.798,,,16,83.732,0.253,0.591,,11,-56.893,159.548,0.000,10,15
-item,gems and crystals,rootstone,echo_shard,PASS,hue-,0.19,,126,0.095,,0.611,40.147,,,13,2.119,0.310,0.314,,6,-65.600,110.891,0.000,7,12
+item,gems and crystals,rootstone,echo_shard,FAIL,hue- eye,1.00,,126,0.095,,0.611,40.147,,,13,2.119,0.310,0.314,,6,-65.600,110.891,0.000,7,12
 item,gems and crystals,royal_garnet,amethyst_shard,FAIL,iso- coh+ contr-,1.58,,108,0.000,,0.954,19.718,,,12,41.791,0.046,0.315,,7,-72.524,112.403,0.000,6,10
 item,gems and crystals,seraph_feather,ghast_tear,PASS,contr+ hue+ rim-,0.35,,104,0.027,,0.442,49.995,,,16,50.182,0.462,0.264,,9,-132.899,211.030,0.051,8,15
 item,gems and crystals,spirit_pearl,ghast_tear,PASS,iso- light+ rim-,0.55,,96,0.014,,0.646,43.922,,,12,20.339,0.104,0.449,,6,-113.762,184.394,0.000,6,12
 item,gems and crystals,spirit_quartz,amethyst_shard,PASS,iso- coh+ rim-,0.89,,93,0.000,,0.796,39.398,,,13,19.748,0.140,0.331,,6,-125.889,188.082,0.024,6,9
 item,gems and crystals,spiritstone,ghast_tear,PASS,iso- coh+ rim-,1.11,,86,0.000,,0.802,40.293,,,12,11.387,0.105,0.275,,6,-132.018,188.371,0.007,5,12
 item,gems and crystals,sunstone,ghast_tear,FAIL,tones- ramp- iso- coh+ hue+ light- rim-,2.48,,76,0.000,,0.842,46.447,,,14,52.236,0.158,0.039,,4,-174.000,196.654,0.000,4,14
-item,gems and crystals,umbral_quartz,lapis_lazuli,PASS,iso- coh+ hue-,0.85,,70,0.000,,0.757,35.650,,,12,5.415,0.100,0.293,,7,-98.125,150.586,0.000,6,8
-item,gems and crystals,umbral_quartz_clasp,echo_shard,PASS,contr+ hue- light-,0.84,,104,0.000,,0.596,53.636,,,14,8.422,0.365,-0.149,,9,-40.450,192.455,0.072,10,10
+item,gems and crystals,umbral_quartz,lapis_lazuli,FAIL,iso- coh+ hue- eye,1.00,,70,0.000,,0.757,35.650,,,12,5.415,0.100,0.293,,7,-98.125,150.586,0.000,6,8
 item,gems and crystals,vampire_fang,ghast_tear,PASS,contr+ light- rim-,0.43,,86,0.000,,0.372,53.983,,,15,20.767,0.372,0.103,,10,-119.306,210.550,0.007,8,11
-item,gems and crystals,veilglass_lens,echo_shard,PASS,area+ iso- coh+,0.90,,176,0.028,,0.807,32.746,,,16,39.691,0.170,0.405,,8,-72.903,162.710,0.000,10,16
 item,gems and crystals,vesper_heart,ghast_tear,PASS,iso- coh+ light+,1.13,,130,0.000,,0.823,26.754,,,13,41.872,0.115,0.567,,7,-74.982,181.942,0.000,6,14
 item,gems and crystals,void_eye,ghast_tear,FAIL,tones+ ramp+ iso+ contr+,1.88,,132,0.000,,0.356,70.537,,,12,36.676,0.553,0.215,,12,-80.967,235.979,0.021,13,16
 item,helmets,arcanum_helmet,chainmail_helmet,PASS,area-,0.03,,74,0.000,,0.662,50.027,,,10,15.251,0.176,0.316,,6,-116.887,204.570,0.000,6,10
@@ -1219,23 +1222,25 @@ item,"herbs, seeds and plants",moonpetal,carrot,FAIL,tones+ ramp+ iso+ contr+ ri
 item,"herbs, seeds and plants",moonpetal_seeds,carrot,FAIL,tones- ramp- area- iso+ coh- contr+,2.76,,32,0.000,,0.000,72.156,,,12,9.523,1.000,0.143,,3,0.000,144.312,0.000,3,12
 item,"herbs, seeds and plants",nightshade,sweet_berries,PASS,contr- step+,0.66,,91,0.125,,0.341,15.027,,,14,11.784,0.500,0.272,,6,-8.084,53.461,0.448,7,12
 item,"herbs, seeds and plants",nightshade_seeds,sweet_berries,PASS,tones- ramp- area-,0.04,,35,0.000,,0.429,32.593,,,13,16.278,0.286,0.175,,3,-6.899,111.286,0.000,3,12
+item,"herbs, seeds and plants",rose_oath,sweet_berries,PASS,tones+ ramp+ light+,0.25,,91,0.034,,0.571,40.955,,,14,44.525,0.275,0.457,,10,-64.352,175.286,0.067,10,10
 item,"herbs, seeds and plants",wolfsbane,sweet_berries,PASS,iso+,0.09,,64,0.000,,0.250,36.878,,,15,23.278,0.562,0.186,,7,-34.552,90.624,0.073,9,10
 item,"herbs, seeds and plants",wolfsbane_sachet,sweet_berries,PASS,coh+,0.06,,108,0.025,,0.667,33.387,,,15,16.199,0.241,0.190,,7,-68.462,142.047,0.011,9,10
 item,"herbs, seeds and plants",wolfsbane_seeds,beetroot,PASS,tones- ramp- area- iso- coh- hue-,0.15,,35,0.000,,0.000,32.784,,,15,8.818,0.200,0.187,,3,0.000,131.138,0.000,3,12
-item,"ingots, nuggets and raw metal",gehenite_ingot,netherite_scrap,FAIL,tones+ iso- coh+,1.09,,147,0.017,,0.912,22.938,,,12,11.791,0.048,0.333,,8,-28.779,118.257,0.094,10,16
-item,"ingots, nuggets and raw metal",grave_dust,netherite_scrap,PASS,,0.00,,113,0.023,,0.549,40.563,,,12,15.128,0.310,0.244,,8,-73.206,154.811,0.000,8,14
-item,"ingots, nuggets and raw metal",mirror_silver,iron_ingot,PASS,iso- coh+,0.54,,96,0.000,,0.906,48.596,,,9,8.937,0.094,0.220,,6,-116.871,187.400,0.000,6,13
+item,"ingots, nuggets and raw metal",gehenite_ingot,netherite_scrap,FAIL,tones+ ramp+ iso-,1.14,,134,0.009,,0.731,30.495,,,12,31.895,0.164,0.382,,9,-64.027,153.197,0.067,11,16
+item,"ingots, nuggets and raw metal",grave_dust,netherite_scrap,FAIL,eye,1.00,,113,0.023,,0.549,40.563,,,12,15.128,0.310,0.244,,8,-73.206,154.811,0.000,8,14
+item,"ingots, nuggets and raw metal",mirror_silver,iron_ingot,FAIL,tones+ ramp+ iso- coh+,1.61,,134,0.009,,0.851,30.845,,,12,27.501,0.075,0.349,,10,-93.894,163.540,0.067,10,16
 item,"ingots, nuggets and raw metal",moon_dust,iron_ingot,PASS,tones+ ramp+ contr+,0.96,,118,0.012,,0.424,60.609,,,15,43.332,0.339,0.248,,9,-114.661,216.018,0.020,10,14
-item,"ingots, nuggets and raw metal",moonsteel,raw_iron,PASS,iso- light+,0.14,,90,0.000,,0.667,47.596,,,12,34.161,0.133,0.489,,6,-107.988,216.018,0.000,6,12
-item,"ingots, nuggets and raw metal",moonsteel_nugget,raw_iron,PASS,tones- area-,0.44,,38,0.040,,0.368,52.218,,,6,32.770,0.474,0.388,,6,-106.460,171.549,0.000,5,8
-item,"ingots, nuggets and raw metal",raw_gehenite,netherite_scrap,PASS,light+,0.07,,104,0.000,,0.673,19.547,,,11,31.524,0.231,0.492,,8,-40.853,90.624,0.038,6,14
-item,"ingots, nuggets and raw metal",raw_moonsteel,raw_iron,PASS,iso-,0.02,,110,0.000,,0.609,40.761,,,11,34.935,0.155,0.351,,6,-83.072,163.701,0.000,6,14
-item,"ingots, nuggets and raw metal",raw_silver,raw_iron,PASS,,0.00,,108,0.024,,0.361,45.707,,,11,6.995,0.343,0.229,,6,-86.642,168.804,0.000,6,15
+item,"ingots, nuggets and raw metal",moonsteel,raw_iron,FAIL,tones+ ramp+ iso- coh+,1.12,,134,0.009,,0.813,41.660,,,12,26.785,0.097,0.344,,9,-89.637,198.746,0.029,10,16
+item,"ingots, nuggets and raw metal",moonsteel_nugget,netherite_scrap,PASS,tones- area-,0.74,,44,0.000,,0.705,38.665,,,7,23.168,0.205,0.203,,7,-67.392,117.950,0.000,4,8
+item,"ingots, nuggets and raw metal",raw_gehenite,netherite_scrap,PASS,tones- iso- coh+ light-,0.64,,114,0.022,,0.789,18.251,,,10,29.297,0.105,0.149,,6,-47.417,68.932,0.030,5,14
+item,"ingots, nuggets and raw metal",raw_moonsteel,raw_iron,PASS,tones- iso- coh+ light-,0.52,,116,0.022,,0.750,35.096,,,11,28.059,0.147,0.118,,7,-71.676,100.422,0.005,5,14
+item,"ingots, nuggets and raw metal",raw_silver,raw_iron,PASS,tones- iso- coh+ light-,0.99,,117,0.011,,0.915,31.659,,,11,3.997,0.068,0.159,,6,-75.697,110.673,0.005,5,14
 item,"ingots, nuggets and raw metal",saltpetre,raw_iron,PASS,contr+ light- rim-,0.62,,106,0.000,,0.340,71.221,,,12,8.166,0.415,0.126,,6,-128.574,201.320,0.000,6,15
-item,"ingots, nuggets and raw metal",silver_ingot,iron_ingot,FAIL,tones+ ramp+ iso- coh+,1.33,,147,0.000,,0.864,34.639,,,12,13.334,0.054,0.350,,9,-104.032,210.686,0.019,10,16
-item,"ingots, nuggets and raw metal",silver_nugget,raw_iron,PASS,tones- area-,0.44,,38,0.040,,0.368,53.122,,,6,7.132,0.474,0.389,,6,-111.746,175.680,0.000,5,8
-item,"ingots, nuggets and raw metal",veil_silver,iron_ingot,PASS,iso- rim-,0.14,,80,0.000,,0.562,49.573,,,9,27.865,0.113,0.339,,6,-119.498,219.487,0.000,6,14
-item,"ingots, nuggets and raw metal",vermilion_ingot,copper_ingot,FAIL,tones+ ramp+ iso- coh+ hue+,1.69,,147,0.000,,0.850,25.224,,,12,64.211,0.068,0.325,,10,-59.121,133.729,0.060,10,16
+item,"ingots, nuggets and raw metal",silver_ingot,iron_ingot,PASS,tones+ ramp+ iso- coh+,0.76,,134,0.009,,0.813,37.865,,,12,4.728,0.097,0.348,,9,-108.107,186.479,0.033,9,16
+item,"ingots, nuggets and raw metal",silver_nugget,raw_iron,PASS,tones- area-,0.74,,44,0.000,,0.727,37.426,,,7,3.650,0.182,0.279,,6,-84.335,136.217,0.000,4,8
+item,"ingots, nuggets and raw metal",veil_silver,iron_ingot,PASS,tones+ ramp+ iso- coh+,0.69,,129,0.010,,0.806,37.858,,,12,10.444,0.116,0.291,,9,-86.457,187.358,0.022,9,16
+item,"ingots, nuggets and raw metal",vermilion_ingot,copper_ingot,FAIL,tones+ ramp+ iso- coh+,1.18,,134,0.009,,0.836,37.837,,,12,50.718,0.090,0.305,,9,-80.583,157.598,0.008,10,16
+item,keys,pilgrim_key,lead,FAIL,ramp- iso- coh+ contr+ step-,1.63,,97,0.000,,0.711,48.680,,,16,45.329,0.041,0.095,,4,-94.415,144.409,0.000,4,10
 item,leggings,arcanum_leggings,chainmail_leggings,PASS,ramp+,1.00,,98,0.000,,0.704,44.452,,,12,28.974,0.133,0.311,,8,-113.537,185.386,0.048,7,10
 item,leggings,ascendant_arcanum_leggings,chainmail_leggings,PASS,tones+ hue+,0.54,,100,0.000,,0.760,41.208,,,12,59.275,0.100,0.339,,6,-95.609,144.269,0.070,8,10
 item,leggings,ascendant_bjorn_leggings,chainmail_leggings,PASS,tones+,0.50,,96,0.045,,0.719,52.121,,,12,42.323,0.260,0.389,,6,-108.965,205.033,0.037,8,10
@@ -1302,112 +1307,76 @@ item,leggings,strigoi_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,96,0.0
 item,leggings,thornhide_leggings,chainmail_leggings,PASS,,0.00,,100,0.000,,0.820,43.500,,,12,8.513,0.120,0.283,,7,-108.249,183.268,0.000,6,10
 item,leggings,vesper_leggings,chainmail_leggings,PASS,ramp+,1.00,,98,0.000,,0.827,37.942,,,12,34.050,0.133,0.283,,8,-93.991,180.089,0.006,7,10
 item,other items,nemesis_claws,leather,PASS,iso- contr+,0.17,,134,0.000,,0.724,54.183,,,16,22.187,0.112,-0.019,,7,-70.124,215.066,0.009,7,14
-item,polearms,moonhowl_glaive,iron_spear,PASS,contr+,0.00,,78,0.000,,0.244,71.490,,,15,51.820,0.654,0.113,,11,-91.609,226.627,0.016,10,16
-item,polearms,sunlance,golden_spear,FAIL,ramp+ iso+ coh- contr+,2.36,,72,0.000,,0.000,81.630,,,16,51.167,0.944,0.334,,14,-88.691,209.979,0.009,11,16
-item,"potions, oils and brews",antivenom_vial,water_bucket,PASS,tones- iso- coh+ hue-,1.37,,61,0.000,,0.820,36.994,,,13,12.331,0.016,0.171,,9,-98.322,127.612,0.019,5,5
-item,"potions, oils and brews",barkskin_salve,water_bucket,PASS,iso- coh+ contr- hue-,0.76,,65,0.000,,0.846,27.221,,,7,26.632,0.123,0.179,,9,-63.521,92.772,0.009,7,11
-item,"potions, oils and brews",beast_draught,experience_bottle,PASS,tones- ramp- coh+ contr- light-,1.17,,88,0.000,,0.818,25.914,,,12,35.285,0.159,-0.146,,5,-63.916,98.406,0.060,4,14
-item,"potions, oils and brews",beast_oil,experience_bottle,PASS,coh+,0.02,,66,0.083,,0.682,34.453,,,10,31.913,0.318,0.260,,7,-57.525,98.916,0.009,7,9
-item,"potions, oils and brews",blood_bucket,water_bucket,PASS,coh+ step+ light-,0.93,,146,0.008,,0.760,30.792,,,14,39.801,0.158,-0.240,,11,-70.845,187.723,0.098,13,12
-item,"potions, oils and brews",blood_vial,water_bucket,PASS,contr+,0.18,,62,0.000,,0.484,46.619,,,12,68.365,0.333,0.243,,11,14.740,207.561,0.000,9,8
-item,"potions, oils and brews",elder_draught,potion,PASS,coh+ rim-,0.13,,71,0.000,,0.718,41.511,,,11,34.845,0.174,0.085,,10,-107.835,171.962,0.008,8,12
-item,"potions, oils and brews",elixir,water_bucket,FAIL,iso+ coh- contr+,1.75,,63,0.000,,0.286,55.588,,,12,46.268,0.533,0.157,,11,-25.900,206.436,0.000,9,9
-item,"potions, oils and brews",eternal_decoction,splash_potion,FAIL,iso- coh+ contr- light+,1.98,,82,0.000,,0.878,21.883,,,14,93.374,0.026,0.486,,7,32.206,129.741,0.008,7,13
-item,"potions, oils and brews",feverfew_tincture,potion,PASS,contr-,0.77,,58,0.000,,0.621,18.572,,,13,87.066,0.172,0.036,,9,-20.648,150.585,0.054,6,8
-item,"potions, oils and brews",garlic_decoction,splash_potion,PASS,iso- coh+ rim-,1.02,,86,0.045,,0.884,43.643,,,10,31.422,0.116,0.038,,10,-153.053,216.745,0.026,9,9
-item,"potions, oils and brews",garlic_flask,splash_potion,PASS,iso- coh+ hue- rim-,1.44,,93,0.000,,0.946,39.185,,,12,25.359,0.054,0.177,,8,-140.017,178.088,0.031,10,11
-item,"potions, oils and brews",hellfire_bucket,water_bucket,PASS,coh+,0.13,,146,0.050,,0.726,40.122,,,14,39.502,0.205,-0.102,,10,-87.269,163.805,0.030,11,12
-item,"potions, oils and brews",ichor,water_bucket,PASS,contr-,0.16,,77,0.000,,0.649,27.366,,,13,43.642,0.205,0.229,,10,35.070,149.224,0.026,12,10
-item,"potions, oils and brews",mender_decoction,water_bucket,PASS,iso- coh+,1.00,,78,0.000,,0.923,35.795,,,12,68.559,0.077,0.137,,11,-80.179,173.749,0.015,8,7
-item,"potions, oils and brews",moon_draught,splash_potion,PASS,iso- coh+ contr+ rim-,0.65,,82,0.000,,0.793,44.321,,,12,46.328,0.110,-0.005,,9,-125.472,205.904,0.007,7,9
-item,"potions, oils and brews",necrophage_oil,experience_bottle,PASS,iso- coh+,1.26,,95,0.000,,0.958,36.444,,,11,28.531,0.042,0.131,,11,-103.773,206.903,0.035,9,9
-item,"potions, oils and brews",owlsight_decoction,experience_bottle,PASS,contr+ rim-,0.85,,74,0.000,,0.649,54.810,,,12,88.053,0.270,0.048,,10,-119.829,197.778,0.008,6,9
-item,"potions, oils and brews",rosewater_vial,splash_potion,PASS,coh+ rim-,0.40,,75,0.000,,0.800,43.391,,,13,51.472,0.173,0.012,,10,-115.941,171.962,0.031,8,9
-item,"potions, oils and brews",royal_vintage,water_bucket,PASS,iso- coh+ step+,0.75,,68,0.000,,0.809,37.508,,,12,78.271,0.136,0.325,,10,-38.302,184.585,0.090,7,12
-item,"potions, oils and brews",samum,water_bucket,PASS,coh+ contr- hue-,1.07,,138,0.009,,0.754,18.159,,,16,23.978,0.159,0.304,,9,-13.915,57.362,0.024,7,13
-item,"potions, oils and brews",stormheart_decoction,water_bucket,PASS,tones- coh+ contr+,0.87,,52,0.000,,0.827,49.065,,,13,58.929,0.173,0.018,,10,-101.658,210.729,0.011,5,4
-item,"potions, oils and brews",vampire_oil,water_bucket,PASS,iso- coh+ step+,1.42,,56,0.000,,0.875,37.660,,,13,59.743,0.089,-0.076,,10,-52.749,171.786,0.108,7,6
-item,"potions, oils and brews",vintage_eclipse,water_bucket,PASS,coh+ contr+ step+,0.22,,64,0.000,,0.719,44.226,,,10,60.431,0.188,0.215,,10,-41.306,214.955,0.073,8,9
-item,"potions, oils and brews",vintage_mist,water_bucket,FAIL,iso- coh+ contr+ hue- rim-,1.92,,57,0.000,,0.947,45.972,,,13,7.773,0.018,0.059,,7,-125.705,164.613,0.042,6,5
-item,"potions, oils and brews",vintage_noble,water_bucket,FAIL,iso- coh+ step+,1.66,,60,0.000,,0.867,30.271,,,13,75.523,0.100,0.094,,9,-51.408,118.143,0.129,7,6
-item,"potions, oils and brews",vintage_sire,water_bucket,PASS,iso- coh+,0.82,,84,0.000,,0.821,43.649,,,11,71.074,0.060,0.184,,8,-33.050,158.046,0.061,10,10
-item,"potions, oils and brews",void_oil,water_bucket,PASS,coh+,0.31,,68,0.000,,0.794,39.795,,,12,28.532,0.176,0.024,,8,-91.468,182.840,0.009,7,7
-item,"potions, oils and brews",wildheart_salve,experience_bottle,PASS,coh+ hue- rim-,0.44,,60,0.000,,0.817,33.188,,,8,23.862,0.183,0.126,,7,-106.481,165.608,0.010,6,9
-item,"potions, oils and brews",wolfsbane_flask,water_bucket,PASS,iso-,0.33,,63,0.000,,0.667,38.437,,,11,55.022,0.079,0.142,,11,-87.173,171.962,0.028,7,9
-item,"rings, charms and trinkets",alchemist_satchel,spyglass,FAIL,tones- iso- coh+ contr- step- rim+,1.61,,128,0.000,,0.836,15.334,,,14,23.544,0.087,0.305,,8,-12.746,111.133,0.000,5,12
-item,"rings, charms and trinkets",ascension_sigil,nautilus_shell,FAIL,area+ iso- coh+ contr+ hue+ rim-,2.79,,150,0.016,,0.673,56.497,,,13,86.808,0.100,0.165,,8,-120.489,199.836,0.059,9,14
-item,"rings, charms and trinkets",bandolier_belt,spyglass,PASS,contr+ rim-,0.45,,95,0.000,,0.211,48.181,,,15,53.295,0.495,0.056,,8,-91.011,187.114,0.019,7,16
-item,"rings, charms and trinkets",beast_pelt,spyglass,PASS,area+ contr+ rim-,0.51,,150,0.019,,0.507,43.313,,,15,17.215,0.267,0.210,,8,-92.567,160.994,0.016,6,16
-item,"rings, charms and trinkets",blaze_sash,spyglass,FAIL,area+ coh+ contr+ step- hue+,1.02,,159,0.000,,0.717,44.378,,,15,65.444,0.245,0.178,,8,-84.386,181.373,0.000,8,16
-item,"rings, charms and trinkets",blood_moon_pendant,spyglass,PASS,ramp+ contr+,0.77,,113,0.014,,0.566,54.206,,,15,50.017,0.381,0.312,,11,-50.760,190.494,0.022,12,15
-item,"rings, charms and trinkets",bloodrose_clasp,spyglass,FAIL,tones+ ramp+ contr+ step- rim-,2.03,,121,0.000,,0.603,61.524,,,14,47.483,0.298,0.311,,12,-107.659,198.909,0.000,13,13
-item,"rings, charms and trinkets",bone_ward,spyglass,FAIL,area+ contr+ step- rim-,1.97,,139,0.000,,0.424,67.297,,,16,15.010,0.307,0.098,,7,-117.509,210.550,0.000,7,14
-item,"rings, charms and trinkets",calice,spyglass,FAIL,iso- coh+ contr+ step- rim-,1.02,,97,0.000,,0.680,48.413,,,13,48.682,0.196,0.026,,9,-102.782,204.785,0.000,10,11
-item,"rings, charms and trinkets",cinder_charm,spyglass,FAIL,iso- coh+ hue+ rim-,1.50,,106,0.000,,0.689,27.695,,,14,95.878,0.085,-0.002,,8,-87.676,110.774,0.027,7,12
-item,"rings, charms and trinkets",crimson_cincture,spyglass,PASS,tones+ ramp+ area+ iso- coh+ contr+,0.99,,146,0.000,,0.671,44.435,,,13,47.032,0.219,0.271,,11,-55.441,196.513,0.126,14,16
-item,"rings, charms and trinkets",dawn_sigil,spyglass,FAIL,iso- coh+ contr+ step- hue+ rim-,2.34,,98,0.016,,0.867,45.328,,,10,68.272,0.094,0.055,,10,-132.151,203.123,0.000,9,14
-item,"rings, charms and trinkets",dawn_sun,spyglass,FAIL,tones- ramp- area+ coh+ contr+ step- hue+ rim-,2.68,,148,0.045,,0.669,51.810,,,16,63.811,0.277,0.066,,5,-141.932,174.866,0.000,5,16
-item,"rings, charms and trinkets",eclipse_reliquary,heart_of_the_sea,PASS,area-,0.15,,66,0.022,,0.379,35.574,,,11,22.191,0.348,-0.014,,9,-72.412,149.503,0.018,9,8
-item,"rings, charms and trinkets",ember_pact,spyglass,FAIL,iso- coh+ contr+ hue+ light+ rim-,1.27,,117,0.000,,0.701,42.727,,,14,63.173,0.128,0.516,,10,-103.270,216.867,0.014,9,12
-item,"rings, charms and trinkets",espelho,spyglass,PASS,iso- hue+ light+,0.22,,123,0.010,,0.577,29.575,,,15,63.506,0.228,0.438,,10,-57.279,208.786,0.050,11,12
-item,"rings, charms and trinkets",eternal_crown,bell,FAIL,area+ iso- coh+ contr+ step- rim-,1.85,,154,0.000,,0.805,49.196,,,13,43.667,0.117,0.037,,7,-100.610,184.697,0.007,7,16
-item,"rings, charms and trinkets",fang_crown,nautilus_shell,FAIL,tones- ramp- area+ iso- coh+ step- hue- rim-,2.56,,154,0.000,,0.805,39.470,,,13,8.155,0.078,-0.071,,5,-113.974,175.926,0.000,5,16
-item,"rings, charms and trinkets",fang_pendant,spyglass,PASS,ramp+ area- contr+ step-,0.27,,74,0.026,,0.514,43.199,,,16,42.831,0.297,0.054,,11,-78.130,170.315,0.009,10,10
-item,"rings, charms and trinkets",fetish_bear,spyglass,PASS,contr+ rim-,0.53,,78,0.019,,0.551,45.813,,,15,20.136,0.321,-0.144,,10,-102.167,192.343,0.016,10,8
-item,"rings, charms and trinkets",fetish_stag,spyglass,FAIL,contr+ step- rim-,3.12,,83,0.100,,0.265,91.892,,,15,20.807,0.470,0.162,,8,-120.061,182.973,0.000,8,13
-item,"rings, charms and trinkets",fetish_wolf,spyglass,FAIL,contr+ rim-,1.68,,81,0.000,,0.284,64.240,,,15,25.557,0.420,-0.054,,8,-117.384,195.729,0.016,11,11
-item,"rings, charms and trinkets",frost_moon,heart_of_the_sea,FAIL,tones- ramp- iso- coh+ contr+ step- light+ rim-,2.16,,103,0.000,,0.777,50.022,,,15,40.434,0.107,0.392,,6,-113.055,224.364,0.000,5,14
-item,"rings, charms and trinkets",garlic_charm,nautilus_shell,FAIL,ramp- iso- coh+ contr+ step- rim-,2.81,,82,0.000,,0.720,53.190,,,14,17.548,0.113,-0.008,,6,-156.338,206.353,0.000,7,10
-item,"rings, charms and trinkets",garnet_signet,spyglass,FAIL,tones+ ramp+ area+ iso- coh+ contr+,1.93,,143,0.000,,0.699,53.842,,,16,50.699,0.203,0.244,,13,-81.560,187.180,0.041,13,13
-item,"rings, charms and trinkets",gehenite_girdle,heart_of_the_sea,FAIL,area+ iso- coh+ contr+ rim-,1.65,,138,0.000,,0.659,64.393,,,13,29.144,0.225,0.152,,8,-103.327,197.688,0.033,9,16
-item,"rings, charms and trinkets",ghostlight_locket,spyglass,FAIL,coh+ contr+ step- hue+ rim-,1.96,,123,0.033,,0.618,51.190,,,14,100.131,0.252,0.124,,10,-118.745,202.193,0.009,10,15
-item,"rings, charms and trinkets",grave_charm,heart_of_the_sea,FAIL,iso- coh+ hue-,1.28,,88,0.000,,0.864,37.060,,,13,6.810,0.045,0.133,,7,-84.158,122.092,0.013,6,8
-item,"rings, charms and trinkets",hall_return_stone,spyglass,FAIL,area+ iso- coh+ step- light+,1.35,,157,0.016,,0.783,39.978,,,16,48.747,0.178,0.595,,9,-70.668,189.385,0.004,9,13
-item,"rings, charms and trinkets",howlers_band,heart_of_the_sea,PASS,coh+ light+,0.10,,119,0.000,,0.613,32.881,,,15,17.035,0.252,0.440,,9,-50.931,128.688,0.031,8,13
-item,"rings, charms and trinkets",hunters_token,nautilus_shell,FAIL,iso- coh+ step- light+ rim+,1.75,,99,0.000,,0.788,31.721,,,15,50.011,0.167,0.707,,7,4.477,182.383,0.000,6,11
-item,"rings, charms and trinkets",inquisitor_rosary,spyglass,PASS,contr+ step- light- rim-,0.82,,89,0.045,,0.326,52.341,,,15,47.677,0.539,-0.296,,10,-91.328,192.507,0.000,10,12
-item,"rings, charms and trinkets",kings_signet,spyglass,FAIL,area+ iso- coh+ contr+,1.11,,141,0.000,,0.780,50.867,,,15,50.305,0.191,0.085,,10,-70.172,176.995,0.012,11,13
-item,"rings, charms and trinkets",medalha,totem_of_undying,PASS,step- rim-,0.31,,106,0.000,,0.491,40.647,,,15,41.334,0.302,-0.003,,7,-98.600,173.949,0.000,8,10
-item,"rings, charms and trinkets",nemesis_badge,nautilus_shell,FAIL,area+ iso- coh+ contr+ hue+ rim-,2.90,,178,0.007,,0.910,46.539,,,15,60.917,0.045,0.288,,8,-116.881,191.808,0.043,8,14
-item,"rings, charms and trinkets",nemesis_signet,heart_of_the_sea,PASS,area+ iso- coh+ light+,0.87,,137,0.010,,0.781,21.244,,,15,36.172,0.131,0.444,,7,-33.801,85.366,0.102,9,13
-item,"rings, charms and trinkets",oath_arcanum,nautilus_shell,FAIL,ramp- iso- coh+ contr+ rim-,3.01,,120,0.000,,0.692,53.502,,,14,42.246,0.092,0.192,,6,-170.510,211.442,0.028,6,14
-item,"rings, charms and trinkets",oath_bjorn,spyglass,FAIL,area+ iso- coh+ contr+ step- rim-,1.02,,149,0.062,,0.711,43.578,,,14,35.656,0.141,0.131,,9,-90.349,187.948,0.008,11,14
-item,"rings, charms and trinkets",oath_bloodmaw,nautilus_shell,FAIL,area+ iso- coh+ contr+ step- rim-,3.30,,175,0.049,,0.829,63.585,,,14,21.783,0.103,0.060,,8,-116.943,187.901,0.003,9,14
-item,"rings, charms and trinkets",oath_dawn,nautilus_shell,FAIL,area+ iso- coh+ contr+ rim-,2.63,,144,0.040,,0.764,54.777,,,14,43.181,0.181,0.114,,8,-159.341,205.742,0.090,8,14
-item,"rings, charms and trinkets",oath_draugr,nautilus_shell,FAIL,area+ iso- coh+ contr+ step- rim-,2.84,,149,0.025,,0.765,62.619,,,14,15.274,0.114,0.063,,8,-128.220,198.840,0.000,10,14
-item,"rings, charms and trinkets",oath_frost,nautilus_shell,FAIL,area+ iso- coh+ contr+ rim-,3.52,,159,0.000,,0.925,51.951,,,14,34.247,0.063,0.266,,9,-160.243,211.442,0.028,7,14
-item,"rings, charms and trinkets",oath_gunwarden,nautilus_shell,FAIL,area+ coh+ contr+ rim-,3.07,,152,0.000,,0.691,70.600,,,14,14.704,0.270,0.168,,10,-152.597,211.328,0.037,7,13
-item,"rings, charms and trinkets",oath_lilin,nautilus_shell,FAIL,iso- coh+ contr+ rim-,2.42,,134,0.000,,0.843,57.346,,,15,46.513,0.052,-0.029,,10,-114.033,204.175,0.013,11,13
-item,"rings, charms and trinkets",oath_moonhowl,nautilus_shell,FAIL,ramp- area+ iso- coh+ contr+ step- rim-,3.87,,168,0.000,,0.952,44.354,,,14,26.918,0.036,0.177,,6,-166.427,211.442,0.007,7,14
-item,"rings, charms and trinkets",oath_nightblade,spyglass,FAIL,ramp+ iso+ contr+ rim-,2.73,,76,0.059,,0.263,89.337,,,13,24.614,0.553,-0.015,,11,-98.108,224.752,0.071,7,13
-item,"rings, charms and trinkets",oath_strigoi,nautilus_shell,FAIL,iso- coh+ contr+ rim-,2.47,,125,0.000,,0.856,51.040,,,14,23.783,0.096,0.242,,9,-141.106,186.890,0.018,7,12
-item,"rings, charms and trinkets",oath_thornhide,spyglass,FAIL,ramp+ contr+ step- rim-,2.01,,119,0.012,,0.588,63.366,,,16,18.615,0.277,-0.075,,12,-113.898,192.982,0.010,10,12
-item,"rings, charms and trinkets",oath_vesper,spyglass,FAIL,area+ iso- coh+ contr+ rim-,1.39,,140,0.027,,0.757,48.256,,,12,25.642,0.129,0.315,,10,-100.468,202.407,0.092,10,15
-item,"rings, charms and trinkets",packmate_charm,nautilus_shell,FAIL,contr+ step- rim-,1.27,,94,0.000,,0.521,61.359,,,16,26.910,0.287,0.029,,8,-100.196,210.550,0.007,6,11
-item,"rings, charms and trinkets",pelt_girdle,spyglass,FAIL,tones+ ramp+ area+ contr+,1.65,,156,0.008,,0.571,55.202,,,13,32.134,0.353,0.266,,11,-55.431,183.121,0.025,15,16
-item,"rings, charms and trinkets",pelt_totem,spyglass,FAIL,tones+ ramp+ contr+,1.25,,120,0.037,,0.467,48.964,,,16,25.859,0.450,-0.025,,13,-56.628,168.026,0.020,13,15
-item,"rings, charms and trinkets",pilgrim_key,spyglass,FAIL,tones- ramp- iso- coh+ contr+ step- rim-,2.54,,97,0.000,,0.711,48.680,,,16,45.329,0.041,0.095,,4,-94.415,144.409,0.000,4,10
-item,"rings, charms and trinkets",presa,nautilus_shell,FAIL,ramp- iso- coh+ contr+ step- rim-,2.51,,86,0.000,,0.616,55.770,,,14,23.949,0.128,-0.024,,6,-148.812,201.283,0.000,6,11
-item,"rings, charms and trinkets",rimeheart_amulet,nautilus_shell,FAIL,ramp+ contr+ rim-,2.76,,79,0.019,,0.241,63.524,,,15,37.571,0.532,0.174,,14,-123.824,215.298,0.023,11,10
-item,"rings, charms and trinkets",sanguine_signet,spyglass,PASS,tones+ ramp+ contr+ light+,0.83,,110,0.028,,0.473,45.463,,,15,45.138,0.345,0.582,,11,-58.166,193.637,0.022,13,13
-item,"rings, charms and trinkets",sigil_bats,heart_of_the_sea,FAIL,tones- ramp- iso- coh+,1.46,,107,0.000,,0.804,34.142,,,12,53.099,0.121,0.115,,5,-68.285,182.606,0.061,5,14
-item,"rings, charms and trinkets",sigil_mist,nautilus_shell,FAIL,tones- ramp- iso- coh+ contr+ step- rim-,2.61,,95,0.099,,0.684,58.223,,,10,18.482,0.168,0.202,,5,-124.748,211.828,0.000,5,13
-item,"rings, charms and trinkets",silver_seal_ring,nautilus_shell,FAIL,area+ iso- coh+ contr+ light+ rim-,1.55,,140,0.000,,0.736,51.406,,,15,14.953,0.150,0.473,,10,-99.205,211.654,0.013,12,13
-item,"rings, charms and trinkets",sunburst_pin,spyglass,FAIL,tones- ramp- area- coh+ contr+ rim-,4.15,,66,0.000,,0.712,67.765,,,15,58.557,0.254,0.051,,4,-165.635,191.251,0.036,4,14
-item,"rings, charms and trinkets",thorn_diadem,spyglass,PASS,area+ iso- coh+ step-,0.39,,138,0.000,,0.623,29.571,,,11,23.469,0.159,-0.055,,7,-42.080,120.210,0.000,7,16
-item,"rings, charms and trinkets",veil_charm,nautilus_shell,FAIL,tones- ramp- contr+ step- rim-,3.12,,132,0.078,,0.515,83.063,,,15,21.176,0.364,0.178,,6,-123.573,189.449,0.000,5,16
-item,"rings, charms and trinkets",veil_silver_ring,nautilus_shell,FAIL,ramp+ coh+ contr+ step- light+ rim-,2.07,,105,0.000,,0.638,62.199,,,15,28.573,0.248,0.505,,12,-103.880,214.355,0.006,12,11
-item,"rings, charms and trinkets",vein_charm,spyglass,PASS,ramp- area+ iso- coh+ step-,0.85,,138,0.036,,0.739,24.098,,,13,51.213,0.188,-0.048,,6,-67.776,121.397,0.000,6,16
-item,"rings, charms and trinkets",vermilion_band,spyglass,PASS,tones+ iso- coh+ step- light+,0.64,,129,0.000,,0.667,36.853,,,14,51.533,0.194,0.511,,10,-54.319,184.468,0.009,13,13
-item,"rings, charms and trinkets",vesper_chalice,spyglass,FAIL,tones- ramp- iso- coh+ contr+ step- rim-,1.66,,130,0.010,,0.662,56.338,,,15,55.959,0.154,0.060,,6,-91.588,173.822,0.000,5,12
-item,"rings, charms and trinkets",vesper_grand_chandelier,spyglass,PASS,contr+,0.54,,105,0.000,,0.410,52.289,,,15,35.879,0.457,0.144,,9,-69.118,178.432,0.017,11,14
-item,"rings, charms and trinkets",vesper_moon,spyglass,FAIL,tones- ramp- iso- coh+ step-,1.12,,124,0.000,,0.710,22.932,,,12,36.298,0.226,0.144,,5,-51.838,86.632,0.000,4,16
-item,"rings, charms and trinkets",vesper_oath_altar,spyglass,PASS,ramp+ coh+ contr+ step-,0.72,,126,0.000,,0.690,43.179,,,12,32.944,0.294,0.329,,12,-59.380,227.628,0.009,12,14
-item,"rings, charms and trinkets",warding_lantern,spyglass,FAIL,ramp+ contr+ hue+,1.05,,86,0.000,,0.500,45.444,,,14,64.772,0.407,-0.017,,13,-55.396,182.013,0.049,11,8
-item,"rings, charms and trinkets",wither_rose_pin,heart_of_the_sea,PASS,tones+ contr+ hue-,0.43,,119,0.000,,0.504,43.541,,,14,10.605,0.311,-0.041,,10,-48.859,149.166,0.044,14,12
-item,"rings, charms and trinkets",wolfking_torc,spyglass,FAIL,contr+ hue+ rim-,2.36,,118,0.000,,0.381,69.426,,,11,74.807,0.500,0.227,,10,-122.530,209.679,0.030,11,16
-item,"rings, charms and trinkets",zealot_sigil,spyglass,FAIL,tones- ramp- area- iso- coh+ contr+ step- hue+,2.52,,56,0.000,,0.714,50.537,,,10,62.935,0.154,0.017,,4,-78.980,120.366,0.000,4,10
-item,"rings, charms and trinkets",zealots_seal,spyglass,PASS,area+ iso- coh+ contr+ step- rim-,0.92,,150,0.008,,0.713,44.917,,,14,54.722,0.193,0.362,,10,-89.327,186.005,0.007,12,15
+item,"pendants, charms and brooches",ascension_sigil,nautilus_shell,FAIL,iso- coh+ contr+ hue+ rim-,1.42,,150,0.016,,0.673,56.497,,,13,86.808,0.100,0.165,,8,-120.489,199.836,0.059,9,14
+item,"pendants, charms and brooches",blood_moon_pendant,compass_00,PASS,tones+ ramp+ contr+,0.56,,113,0.014,,0.566,54.206,,,15,50.017,0.381,0.312,,11,-50.760,190.494,0.022,12,15
+item,"pendants, charms and brooches",bloodrose_clasp,nautilus_shell,FAIL,tones+ ramp+ contr+ rim-,1.49,,121,0.000,,0.603,61.524,,,14,47.483,0.298,0.311,,12,-107.659,198.909,0.000,13,13
+item,"pendants, charms and brooches",cinder_charm,compass_00,PASS,iso- coh+ hue+,0.98,,106,0.000,,0.689,27.695,,,14,95.878,0.085,-0.002,,8,-87.676,110.774,0.027,7,12
+item,"pendants, charms and brooches",dawn_sigil,clock_00,FAIL,iso- coh+ hue+ rim-,1.71,,98,0.016,,0.867,45.328,,,10,68.272,0.094,0.055,,10,-132.151,203.123,0.000,9,14
+item,"pendants, charms and brooches",dawn_sun,clock_00,FAIL,ramp- coh+ contr+ hue+ rim-,1.20,,148,0.045,,0.669,51.810,,,16,63.811,0.277,0.066,,5,-141.932,174.866,0.000,5,16
+item,"pendants, charms and brooches",ember_pact,clock_00,PASS,iso- coh+ hue+ light+ rim-,0.61,,117,0.000,,0.701,42.727,,,14,63.173,0.128,0.516,,10,-103.270,216.867,0.014,9,12
+item,"pendants, charms and brooches",fang_pendant,compass_00,PASS,ramp+,0.25,,74,0.026,,0.514,43.199,,,16,42.831,0.297,0.054,,11,-78.130,170.315,0.009,10,10
+item,"pendants, charms and brooches",frost_moon,heart_of_the_sea,PASS,iso- coh+ contr+ rim-,0.95,,103,0.000,,0.777,50.022,,,15,40.434,0.107,0.392,,6,-113.055,224.364,0.000,5,14
+item,"pendants, charms and brooches",garlic_charm,nautilus_shell,FAIL,iso- coh+ contr+ rim-,1.53,,82,0.000,,0.720,53.190,,,14,17.548,0.113,-0.008,,6,-156.338,206.353,0.000,7,10
+item,"pendants, charms and brooches",ghostlight_locket,nautilus_shell,FAIL,contr+ hue+ rim-,1.21,,123,0.033,,0.618,51.190,,,14,100.131,0.252,0.124,,10,-118.745,202.193,0.009,10,15
+item,"pendants, charms and brooches",grave_charm,compass_00,FAIL,iso- coh+ hue-,1.10,,88,0.000,,0.864,37.060,,,13,6.810,0.045,0.133,,7,-84.158,122.092,0.013,6,8
+item,"pendants, charms and brooches",hunters_token,nautilus_shell,FAIL,coh+ light+ rim+,1.43,,99,0.000,,0.788,31.721,,,15,50.011,0.167,0.707,,7,4.477,182.383,0.000,6,11
+item,"pendants, charms and brooches",inquisitor_rosary,compass_00,PASS,iso+ coh- contr+ light- rim-,0.73,,89,0.045,,0.326,52.341,,,15,47.677,0.539,-0.296,,10,-91.328,192.507,0.000,10,12
+item,"pendants, charms and brooches",medalha,clock_00,PASS,rim-,0.13,,106,0.000,,0.491,40.647,,,15,41.334,0.302,-0.003,,7,-98.600,173.949,0.000,8,10
+item,"pendants, charms and brooches",moon_tooth_brooch,ender_eye,FAIL,contr+ rim-,1.50,,78,0.000,,0.603,72.022,,,15,56.373,0.346,0.280,,10,-137.458,216.018,0.000,8,11
+item,"pendants, charms and brooches",nemesis_badge,nautilus_shell,FAIL,area+ iso- coh+ rim-,1.66,,178,0.007,,0.910,46.539,,,15,60.917,0.045,0.288,,8,-116.881,191.808,0.043,8,14
+item,"pendants, charms and brooches",packmate_charm,nautilus_shell,PASS,contr+ rim-,0.55,,94,0.000,,0.521,61.359,,,16,26.910,0.287,0.029,,8,-100.196,210.550,0.007,6,11
+item,"pendants, charms and brooches",presa,nautilus_shell,FAIL,iso- contr+ rim-,1.24,,86,0.000,,0.616,55.770,,,14,23.949,0.128,-0.024,,6,-148.812,201.283,0.000,6,11
+item,"pendants, charms and brooches",rimeheart_amulet,nautilus_shell,FAIL,ramp+ iso+ coh- contr+ rim-,2.50,,79,0.019,,0.241,63.524,,,15,37.571,0.532,0.174,,14,-123.824,215.298,0.023,11,10
+item,"pendants, charms and brooches",sigil_bats,compass_00,PASS,ramp- iso- coh+,0.88,,107,0.000,,0.804,34.142,,,12,53.099,0.121,0.115,,5,-68.285,182.606,0.061,5,14
+item,"pendants, charms and brooches",sigil_mist,nautilus_shell,FAIL,ramp- coh+ contr+ rim-,1.17,,95,0.099,,0.684,58.223,,,10,18.482,0.168,0.202,,5,-124.748,211.828,0.000,5,13
+item,"pendants, charms and brooches",sunburst_pin,compass_00,FAIL,tones- ramp- coh+ contr+ rim-,2.62,,66,0.000,,0.712,67.765,,,15,58.557,0.254,0.051,,4,-165.635,191.251,0.036,4,14
+item,"pendants, charms and brooches",umbral_quartz_clasp,compass_00,PASS,contr+ hue- light-,0.26,,104,0.000,,0.596,53.636,,,14,8.422,0.365,-0.149,,9,-40.450,192.455,0.072,10,10
+item,"pendants, charms and brooches",veil_charm,nautilus_shell,FAIL,contr+ rim-,1.65,,132,0.078,,0.515,83.063,,,15,21.176,0.364,0.178,,6,-123.573,189.449,0.000,5,16
+item,"pendants, charms and brooches",vein_charm,compass_00,PASS,coh+,0.28,,138,0.036,,0.739,24.098,,,13,51.213,0.188,-0.048,,6,-67.776,121.397,0.000,6,16
+item,"pendants, charms and brooches",vesper_moon,compass_00,PASS,tones- ramp- coh+,0.55,,124,0.000,,0.710,22.932,,,12,36.298,0.226,0.144,,5,-51.838,86.632,0.000,4,16
+item,"pendants, charms and brooches",wither_rose_pin,compass_00,PASS,tones+,0.48,,119,0.000,,0.504,43.541,,,14,10.605,0.311,-0.041,,10,-48.859,149.166,0.044,14,12
+item,polearms,moonhowl_glaive,iron_spear,PASS,area+ contr+ light-,0.95,,78,0.000,,0.244,71.490,,,15,51.820,0.654,0.113,,11,-91.609,226.627,0.016,10,16
+item,polearms,sunlance,golden_spear,FAIL,ramp+ iso+ coh- contr+,4.71,,72,0.000,,0.000,81.630,,,16,51.167,0.944,0.334,,14,-88.691,209.979,0.009,11,16
+item,"potions, oils and brews",antivenom_vial,ominous_bottle,FAIL,tones- area- iso- coh+ hue- rim-,3.09,,61,0.000,,0.820,36.994,,,13,12.331,0.016,0.171,,9,-98.322,127.612,0.019,5,5
+item,"potions, oils and brews",barkskin_salve,mushroom_stew,FAIL,tones- iso- coh+ step- eye,1.25,,65,0.000,,0.846,27.221,,,7,26.632,0.123,0.179,,9,-63.521,92.772,0.009,7,11
+item,"potions, oils and brews",beast_draught,mushroom_stew,FAIL,tones- ramp- area+ coh+ light-,3.30,,88,0.000,,0.818,25.914,,,12,35.285,0.159,-0.146,,5,-63.916,98.406,0.060,4,14
+item,"potions, oils and brews",beast_oil,mushroom_stew,PASS,tones- coh+ step-,0.60,,66,0.083,,0.682,34.453,,,10,31.913,0.318,0.260,,7,-57.525,98.916,0.009,7,9
+item,"potions, oils and brews",blood_vial,ominous_bottle,PASS,ramp+ area- contr+ step-,0.44,,62,0.000,,0.484,46.619,,,12,68.365,0.333,0.243,,11,14.740,207.561,0.000,9,8
+item,"potions, oils and brews",elder_draught,dragon_breath,PASS,coh+ step- rim-,0.59,,71,0.000,,0.718,41.511,,,11,34.845,0.174,0.085,,10,-107.835,171.962,0.008,8,12
+item,"potions, oils and brews",elixir,ominous_bottle,PASS,ramp+ iso+ coh- contr+ step-,1.65,,63,0.000,,0.286,55.588,,,12,46.268,0.533,0.157,,11,-25.900,206.436,0.000,9,9
+item,"potions, oils and brews",eternal_decoction,dragon_breath,FAIL,tones- iso- coh+ contr- step- hue+ light+,2.46,,82,0.000,,0.878,21.883,,,14,93.374,0.026,0.486,,7,32.206,129.741,0.008,7,13
+item,"potions, oils and brews",feverfew_tincture,dragon_breath,PASS,tones- area- contr- hue+,1.52,,58,0.000,,0.621,18.572,,,13,87.066,0.172,0.036,,9,-20.648,150.585,0.054,6,8
+item,"potions, oils and brews",garlic_decoction,honey_bottle,PASS,area+ iso- coh+ rim-,1.78,,86,0.045,,0.884,43.643,,,10,31.422,0.116,0.038,,10,-153.053,216.745,0.026,9,9
+item,"potions, oils and brews",garlic_flask,honey_bottle,FAIL,area+ iso- coh+ rim-,2.52,,93,0.000,,0.946,39.185,,,12,25.359,0.054,0.177,,8,-140.017,178.088,0.031,10,11
+item,"potions, oils and brews",ichor,ominous_bottle,PASS,tones+ coh+,0.92,,77,0.000,,0.649,27.366,,,13,43.642,0.205,0.229,,10,35.070,149.224,0.026,12,10
+item,"potions, oils and brews",mender_decoction,honey_bottle,PASS,ramp+ iso- coh+ step- rim-,1.54,,78,0.000,,0.923,35.795,,,12,68.559,0.077,0.137,,11,-80.179,173.749,0.015,8,7
+item,"potions, oils and brews",moon_draught,dragon_breath,PASS,tones- iso- coh+ contr+ step- rim-,1.58,,82,0.000,,0.793,44.321,,,12,46.328,0.110,-0.005,,9,-125.472,205.904,0.007,7,9
+item,"potions, oils and brews",necrophage_oil,experience_bottle,FAIL,ramp+ area+ iso- coh+ rim-,2.64,,95,0.000,,0.958,36.444,,,11,28.531,0.042,0.131,,11,-103.773,206.903,0.035,9,9
+item,"potions, oils and brews",owlsight_decoction,experience_bottle,FAIL,tones- coh+ contr+ step- hue+ rim-,2.07,,74,0.000,,0.649,54.810,,,12,88.053,0.270,0.048,,10,-119.829,197.778,0.008,6,9
+item,"potions, oils and brews",rosewater_vial,honey_bottle,PASS,coh+ rim-,0.88,,75,0.000,,0.800,43.391,,,13,51.472,0.173,0.012,,10,-115.941,171.962,0.031,8,9
+item,"potions, oils and brews",royal_vintage,mushroom_stew,PASS,tones- iso- coh+ hue+,1.11,,68,0.000,,0.809,37.508,,,12,78.271,0.136,0.325,,10,-38.302,184.585,0.090,7,12
+item,"potions, oils and brews",samum,ominous_bottle,PASS,tones- ramp+ coh+ contr- light+,1.15,,77,0.000,,0.753,19.307,,,13,32.933,0.195,0.365,,11,-31.044,129.691,0.024,7,12
+item,"potions, oils and brews",stormheart_decoction,ominous_bottle,FAIL,tones- area- coh+ contr+ step- rim-,2.98,,52,0.000,,0.827,49.065,,,13,58.929,0.173,0.018,,10,-101.658,210.729,0.011,5,4
+item,"potions, oils and brews",vampire_oil,mushroom_stew,PASS,tones- area- iso- coh+,1.83,,56,0.000,,0.875,37.660,,,13,59.743,0.089,-0.076,,10,-52.749,171.786,0.108,7,6
+item,"potions, oils and brews",vintage_eclipse,mushroom_stew,PASS,coh+ contr+,0.28,,64,0.000,,0.719,44.226,,,10,60.431,0.188,0.215,,10,-41.306,214.955,0.073,8,9
+item,"potions, oils and brews",vintage_mist,ominous_bottle,FAIL,tones- area- iso- coh+ contr+ hue- rim-,3.63,,57,0.000,,0.947,45.972,,,13,7.773,0.018,0.059,,7,-125.705,164.613,0.042,6,5
+item,"potions, oils and brews",vintage_noble,mushroom_stew,PASS,tones- area- iso- coh+ hue+,1.56,,60,0.000,,0.867,30.271,,,13,75.523,0.100,0.094,,9,-51.408,118.143,0.129,7,6
+item,"potions, oils and brews",vintage_sire,mushroom_stew,PASS,area+ iso- coh+,1.11,,84,0.000,,0.821,43.649,,,11,71.074,0.060,0.184,,8,-33.050,158.046,0.061,10,10
+item,"potions, oils and brews",void_oil,ominous_bottle,PASS,tones- coh+ step- rim-,1.11,,68,0.000,,0.794,39.795,,,12,28.532,0.176,0.024,,8,-91.468,182.840,0.009,7,7
+item,"potions, oils and brews",wildheart_salve,experience_bottle,FAIL,tones- area- coh+ step- hue- rim- eye,1.92,,60,0.000,,0.817,33.188,,,8,23.862,0.183,0.126,,7,-106.481,165.608,0.010,6,9
+item,"potions, oils and brews",wolfsbane_flask,ominous_bottle,PASS,tones- ramp+ iso- coh+ rim-,1.18,,63,0.000,,0.667,38.437,,,11,55.022,0.079,0.142,,11,-87.173,171.962,0.028,7,9
+item,rings and bands,cinder_opal_band,iron_chain,FAIL,tones+ ramp+ light+,1.33,,120,0.000,,0.642,42.483,,,14,64.761,0.242,0.655,,12,-73.594,225.694,0.020,13,13
+item,rings and bands,garnet_signet,copper_nugget,PASS,tones+ ramp+ coh+ contr+,0.93,,143,0.000,,0.699,53.842,,,16,50.699,0.203,0.244,,13,-81.560,187.180,0.041,13,13
+item,rings and bands,howlers_band,iron_chain,PASS,light+,0.26,,119,0.000,,0.613,32.881,,,15,17.035,0.252,0.440,,9,-50.931,128.688,0.031,8,13
+item,rings and bands,iolite_ring,iron_nugget,PASS,tones+ ramp+ contr+ step-,0.89,,124,0.000,,0.556,54.871,,,15,23.899,0.331,0.170,,12,-72.581,215.370,0.005,14,13
+item,rings and bands,kings_signet,copper_nugget,PASS,coh+,0.19,,141,0.000,,0.780,50.867,,,15,50.305,0.191,0.085,,10,-70.172,176.995,0.012,11,13
+item,rings and bands,nemesis_signet,iron_chain,PASS,iso- coh+ light+,0.57,,137,0.010,,0.781,21.244,,,15,36.172,0.131,0.444,,7,-33.801,85.366,0.102,9,13
+item,rings and bands,sanguine_signet,iron_chain,FAIL,tones+ ramp+ light+,1.01,,110,0.028,,0.473,45.463,,,15,45.138,0.345,0.582,,11,-58.166,193.637,0.022,13,13
+item,rings and bands,silver_seal_ring,iron_nugget,PASS,tones+ iso- coh+ contr+ light+,0.63,,140,0.000,,0.736,51.406,,,15,14.953,0.150,0.473,,10,-99.205,211.654,0.013,12,13
+item,rings and bands,veil_silver_ring,iron_nugget,FAIL,tones+ ramp+ contr+ light+,1.20,,105,0.000,,0.638,62.199,,,15,28.573,0.248,0.505,,12,-103.880,214.355,0.006,12,11
+item,rings and bands,vermilion_band,copper_nugget,PASS,tones+ light+,0.69,,129,0.000,,0.667,36.853,,,14,51.533,0.194,0.511,,10,-54.319,184.468,0.009,13,13
+item,rings and bands,zealot_sigil,copper_nugget,PASS,tones- ramp- iso- coh+ step-,0.21,,56,0.000,,0.714,50.537,,,10,62.935,0.154,0.017,,4,-78.980,120.366,0.000,4,10
+item,rings and bands,zealots_seal,copper_nugget,PASS,tones+ coh+ light+,0.32,,150,0.008,,0.713,44.917,,,14,54.722,0.193,0.362,,10,-89.327,186.005,0.007,12,15
 item,runes,blank_rune,netherite_upgrade_smithing_template,FAIL,tones- ramp- area- iso- coh+ step- hue- rim-,5.02,,132,0.009,,0.909,17.593,,,12,0.149,0.061,0.505,,6,-71.216,110.891,0.000,6,12
 item,runes,rune_aegis,netherite_upgrade_smithing_template,FAIL,area- contr+ hue- light- rim-,4.51,,126,0.029,,0.786,29.534,,,13,13.829,0.119,0.290,,7,-95.144,163.648,0.035,8,12
 item,runes,rune_aegis_cracked,netherite_upgrade_smithing_template,FAIL,area- contr+ hue- light- rim-,4.31,,125,0.030,,0.608,34.559,,,13,10.437,0.200,0.276,,8,-66.669,162.609,0.009,10,12
@@ -1537,12 +1506,29 @@ item,runes,rune_ward,netherite_upgrade_smithing_template,PASS,tones- area- iso- 
 item,runes,rune_ward_cracked,netherite_upgrade_smithing_template,PASS,area- iso- contr+ step- light- rim-,3.64,,129,0.047,,0.767,33.703,,,14,26.293,0.093,0.168,,7,-49.951,162.609,0.004,8,10
 item,runes,rune_ward_flawless,netherite_upgrade_smithing_template,FAIL,area- iso- contr+ rim-,4.55,,130,0.028,,0.800,29.393,,,14,38.869,0.108,0.344,,9,-108.920,171.407,0.017,9,10
 item,runes,rune_ward_radiant,angler_pottery_sherd,PASS,area- iso- hue+ light+ rim+,3.09,,134,0.028,,0.821,17.059,,,16,87.466,0.062,0.646,,9,-13.395,118.996,0.076,9,12
-item,scythes and sickles,carrion_sickle,iron_hoe,PASS,,0.00,,70,0.000,,0.257,70.547,,,15,17.413,0.514,0.105,,8,-91.940,153.487,0.000,9,13
-item,scythes and sickles,crimson_scythe,iron_hoe,PASS,area+ iso- coh+,0.94,,92,0.000,,0.424,60.584,,,15,38.797,0.424,0.357,,9,-100.173,183.985,0.014,9,16
-item,scythes and sickles,gehenite_reaper,iron_hoe,PASS,iso- coh+ hue- rim+,1.20,,70,0.000,,0.443,48.884,,,14,13.538,0.471,0.396,,8,20.060,164.321,0.000,7,14
-item,scythes and sickles,last_night,iron_hoe,PASS,iso- coh+ hue- light+ rim-,0.86,,88,0.000,,0.341,68.908,,,15,10.266,0.432,0.506,,8,-129.706,241.935,0.015,9,16
-item,scythes and sickles,reaper_scythe,iron_hoe,PASS,iso- coh+ contr+ rim+,0.82,,72,0.000,,0.333,79.055,,,15,21.351,0.444,0.194,,7,-5.465,228.088,0.000,6,13
-item,scythes and sickles,sanguine_scythe,iron_hoe,FAIL,iso- coh+ light+ rim+,1.77,,81,0.000,,0.457,40.695,,,13,35.681,0.469,0.710,,10,11.459,202.803,0.017,9,15
+item,scrolls and papers,art_scroll,skull_banner_pattern,FAIL,area+ iso- contr+ light- rim- eye,1.24,,170,0.000,,0.718,49.659,,,14,19.964,0.000,0.005,,9,-119.292,204.638,0.000,9,16
+item,scrolls and papers,art_scroll_hunter,written_book,FAIL,tones+ area+ contr+ hue+,3.00,,176,0.000,,0.727,65.327,,,16,53.448,0.205,0.139,,10,-88.713,190.838,0.052,13,16
+item,scrolls and papers,art_scroll_vampire,written_book,FAIL,tones+ ramp+ area+ contr+ hue+ eye,1.60,,178,0.000,,0.697,53.461,,,16,36.276,0.112,0.095,,11,-83.811,225.027,0.000,12,16
+item,scrolls and papers,art_scroll_wolf,skull_banner_pattern,FAIL,tones+ ramp+ area+ contr+ hue+ rim-,3.07,,180,0.029,,0.661,73.361,,,16,38.548,0.139,0.121,,12,-105.838,191.571,0.038,11,16
+item,scrolls and papers,oath_arcanum,skull_banner_pattern,FAIL,iso- contr+ hue+ rim-,2.74,,120,0.000,,0.692,53.502,,,14,42.246,0.092,0.192,,6,-170.510,211.442,0.028,6,14
+item,scrolls and papers,oath_bjorn,written_book,PASS,tones+ hue+,0.59,,149,0.062,,0.711,43.578,,,14,35.656,0.141,0.131,,9,-90.349,187.948,0.008,11,14
+item,scrolls and papers,oath_bloodmaw,skull_banner_pattern,PASS,area+ iso- contr+ rim-,1.58,,175,0.049,,0.829,63.585,,,14,21.783,0.103,0.060,,8,-116.943,187.901,0.003,9,14
+item,scrolls and papers,oath_dawn,skull_banner_pattern,FAIL,contr+ step+ hue+ rim-,2.66,,144,0.040,,0.764,54.777,,,14,43.181,0.181,0.114,,8,-159.341,205.742,0.090,8,14
+item,scrolls and papers,oath_draugr,skull_banner_pattern,PASS,tones+ contr+ rim-,1.90,,149,0.025,,0.765,62.619,,,14,15.274,0.114,0.063,,8,-128.220,198.840,0.000,10,14
+item,scrolls and papers,oath_frost,skull_banner_pattern,PASS,iso- coh+ contr+ hue+ rim-,2.23,,159,0.000,,0.925,51.951,,,14,34.247,0.063,0.266,,9,-160.243,211.442,0.028,7,14
+item,scrolls and papers,oath_gunwarden,skull_banner_pattern,FAIL,contr+ rim-,2.63,,152,0.000,,0.691,70.600,,,14,14.704,0.270,0.168,,10,-152.597,211.328,0.037,7,13
+item,scrolls and papers,oath_lilin,skull_banner_pattern,PASS,tones+ iso- contr+ hue+ light- rim-,2.45,,134,0.000,,0.843,57.346,,,15,46.513,0.052,-0.029,,10,-114.033,204.175,0.013,11,13
+item,scrolls and papers,oath_moonhowl,skull_banner_pattern,PASS,area+ iso- coh+ rim-,2.36,,168,0.000,,0.952,44.354,,,14,26.918,0.036,0.177,,6,-166.427,211.442,0.007,7,14
+item,scrolls and papers,oath_nightblade,written_book,FAIL,ramp+ area- iso+ coh- contr+ light- rim-,3.20,,76,0.059,,0.263,89.337,,,13,24.614,0.553,-0.015,,11,-98.108,224.752,0.071,7,13
+item,scrolls and papers,oath_strigoi,skull_banner_pattern,PASS,iso- coh+ contr+ rim-,1.47,,125,0.000,,0.856,51.040,,,14,23.783,0.096,0.242,,9,-141.106,186.890,0.018,7,12
+item,scrolls and papers,oath_thornhide,written_book,PASS,tones+ ramp+ contr+ light- rim-,2.28,,119,0.012,,0.588,63.366,,,16,18.615,0.277,-0.075,,12,-113.898,192.982,0.010,10,12
+item,scrolls and papers,oath_vesper,written_book,PASS,tones+ contr+ step+ light+ rim-,0.77,,140,0.027,,0.757,48.256,,,12,25.642,0.129,0.315,,10,-100.468,202.407,0.092,10,15
+item,scythes and sickles,carrion_sickle,iron_hoe,FAIL,tones+ area+ iso- coh+ contr+ step- hue- light-,4.11,,70,0.000,,0.257,70.547,,,15,17.413,0.514,0.105,,8,-91.940,153.487,0.000,9,13
+item,scythes and sickles,crimson_scythe,iron_hoe,FAIL,tones+ area+ iso- coh+,8.42,,92,0.000,,0.424,60.584,,,15,38.797,0.424,0.357,,9,-100.173,183.985,0.014,9,16
+item,scythes and sickles,gehenite_reaper,iron_hoe,FAIL,area+ iso- coh+ step- hue- rim+,6.23,,70,0.000,,0.443,48.884,,,14,13.538,0.471,0.396,,8,20.060,164.321,0.000,7,14
+item,scythes and sickles,last_night,iron_hoe,FAIL,tones+ area+ iso- coh+ hue- light+ rim-,7.76,,88,0.000,,0.341,68.908,,,15,10.266,0.432,0.506,,8,-129.706,241.935,0.015,9,16
+item,scythes and sickles,reaper_scythe,iron_hoe,FAIL,tones- area+ iso- coh+ contr+ step- light- rim+,6.37,,72,0.000,,0.333,79.055,,,15,21.351,0.444,0.194,,7,-5.465,228.088,0.000,6,13
+item,scythes and sickles,sanguine_scythe,iron_hoe,FAIL,tones+ ramp+ area+ iso- coh+ light+ rim+,8.88,,81,0.000,,0.457,40.695,,,13,35.681,0.469,0.710,,10,11.459,202.803,0.017,9,15
 item,sockets (no vanilla analogue),socket_arcanum_blade_0,,NA,,0.00,,3,0.000,,0.000,85.000,,,2,0.000,1.000,0.926,,3,0.000,94.500,0.000,0,2
 item,sockets (no vanilla analogue),socket_arcanum_blade_1,,NA,,0.00,,3,0.000,,0.000,85.000,,,2,0.000,1.000,0.926,,3,0.000,94.500,0.000,0,2
 item,sockets (no vanilla analogue),socket_arcanum_blade_2,,NA,,0.00,,3,0.000,,0.000,85.000,,,2,0.000,1.000,0.926,,3,0.000,94.500,0.000,0,2
@@ -1901,7 +1887,7 @@ item,spawn eggs,young_werewolf_spawn_egg,wolf_spawn_egg,PASS,ramp+ contr+,0.53,,
 item,spawn eggs,zealot_hunter_spawn_egg,zombie_spawn_egg,PASS,ramp+ iso- coh+,0.45,,138,0.009,,0.754,38.125,,,14,62.059,0.188,0.216,,15,-36.416,177.228,0.106,16,14
 item,spawn eggs,zealot_marksman_spawn_egg,zombie_spawn_egg,PASS,tones+ iso- coh+,0.48,,138,0.018,,0.746,33.455,,,14,27.601,0.181,0.012,,13,-39.767,160.768,0.167,18,14
 item,spawn eggs,zealot_pyrebearer_spawn_egg,zombie_spawn_egg,PASS,ramp+,0.09,,136,0.009,,0.662,38.842,,,15,57.623,0.221,0.160,,15,-37.507,141.539,0.188,15,12
-item,staves,hemomancer_staff,stick,PASS,,0.00,,67,0.000,,0.149,42.270,,,15,36.965,0.612,0.306,,10,-93.102,167.688,0.000,9,13
+item,staves,hemomancer_staff,fishing_rod,PASS,,0.00,,67,0.000,,0.149,42.270,,,15,36.965,0.612,0.306,,10,-93.102,167.688,0.000,9,13
 item,staves,thornroot_staff,stick,PASS,,0.00,,60,0.000,,0.167,55.215,,,15,22.115,0.700,0.120,,8,-71.744,167.315,0.000,6,12
 item,sword lines (65 blades),arcanum_blade,iron_sword,FAIL,tones+ ramp+ iso+ contr+ rim-,1.62,,67,0.000,,0.090,101.579,,,15,49.222,0.731,0.159,,13,-142.720,216.981,0.039,12,15
 item,sword lines (65 blades),ascendant_arcanum_blade,iron_sword,FAIL,tones+ ramp+ iso+ contr+ rim-,2.00,,70,0.000,,0.129,102.295,,,16,70.013,0.757,0.160,,14,-141.952,216.981,0.047,12,16
@@ -1971,7 +1957,21 @@ item,sword lines (65 blades),strigoi_blade,stone_sword,PASS,ramp- hue-,0.35,,88,
 item,sword lines (65 blades),thornhide_blade,stone_sword,PASS,tones+ ramp+ area+,0.71,,95,0.000,,0.137,65.635,,,16,24.217,0.632,0.229,,13,-69.637,167.315,0.026,12,16
 item,sword lines (65 blades),twin_kukris,iron_sword,FAIL,tones+ ramp+ area+ coh- contr+ light-,1.86,,94,0.020,,0.000,76.097,,,14,44.224,0.660,0.019,,15,-106.707,213.941,0.014,13,15
 item,sword lines (65 blades),vesper_blade,stone_sword,PASS,coh- contr+,0.25,,80,0.023,,0.037,77.842,,,16,40.831,0.613,0.208,,10,-97.404,184.136,0.049,9,16
-item,upgrade templates,ascendant_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- iso+ contr+ step- light- rim-,3.79,,144,0.017,,0.604,39.024,,,14,38.295,0.326,0.229,,7,-58.979,159.256,0.000,8,11
-item,upgrade templates,eternal_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- coh+ contr+ light- rim-,2.88,,144,0.017,,0.708,31.620,,,14,61.532,0.222,0.119,,8,-55.932,185.489,0.068,8,11
-item,upgrade templates,exalted_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- coh+ contr+ hue- light-,2.54,,144,0.017,,0.715,27.183,,,14,17.177,0.243,0.190,,8,-51.028,147.320,0.004,8,11
-item,upgrade templates,pact_upgrade_template,netherite_upgrade_smithing_template,PASS,tones- area- contr+,2.04,,144,0.058,,0.618,27.105,,,14,40.264,0.285,0.341,,7,-54.018,111.912,0.046,7,11
+item,"totems, fetishes and wards",beast_pelt,goat_horn,PASS,area+,0.18,,150,0.019,,0.507,43.313,,,15,17.215,0.267,0.210,,8,-92.567,160.994,0.016,6,16
+item,"totems, fetishes and wards",bone_ward,armadillo_scute,PASS,area+ contr+ rim-,0.73,,139,0.000,,0.424,67.297,,,16,15.010,0.307,0.098,,7,-117.509,210.550,0.000,7,14
+item,"totems, fetishes and wards",fetish_bear,armadillo_scute,FAIL,tones+ ramp+ light- rim-,1.64,,78,0.019,,0.551,45.813,,,15,20.136,0.321,-0.144,,10,-102.167,192.343,0.016,10,8
+item,"totems, fetishes and wards",fetish_stag,goat_horn,FAIL,iso+ coh- contr+ rim-,1.53,,83,0.100,,0.265,91.892,,,15,20.807,0.470,0.162,,8,-120.061,182.973,0.000,8,13
+item,"totems, fetishes and wards",fetish_wolf,goat_horn,FAIL,tones+ contr+ light- rim-,1.81,,81,0.000,,0.284,64.240,,,15,25.557,0.420,-0.054,,8,-117.384,195.729,0.016,11,11
+item,"totems, fetishes and wards",hall_return_stone,armadillo_scute,FAIL,tones+ ramp+ area+ coh+ hue+ light+,2.02,,157,0.016,,0.783,39.978,,,16,48.747,0.178,0.595,,9,-70.668,189.385,0.004,9,13
+item,"totems, fetishes and wards",pelt_totem,goat_horn,FAIL,tones+ ramp+ light-,3.22,,120,0.037,,0.467,48.964,,,16,25.859,0.450,-0.025,,13,-56.628,168.026,0.020,13,15
+item,upgrade templates,ascendant_upgrade_template,netherite_upgrade_smithing_template,PASS,area- iso- coh+ contr+ light- rim-,1.72,,164,0.000,,0.878,28.574,,,14,33.150,0.110,0.280,,8,-54.864,146.580,0.066,8,12
+item,upgrade templates,eternal_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- iso- coh+ contr+ light-,2.50,,164,0.000,,0.963,25.258,,,14,57.627,0.037,0.142,,7,-49.387,178.745,0.066,8,12
+item,upgrade templates,exalted_upgrade_template,netherite_upgrade_smithing_template,PASS,area- iso- coh+ hue- light-,2.35,,164,0.000,,0.939,18.552,,,14,15.610,0.061,0.233,,7,-47.244,138.397,0.070,8,12
+item,upgrade templates,pact_upgrade_template,netherite_upgrade_smithing_template,PASS,tones- area- iso- coh+,1.47,,164,0.029,,0.884,16.438,,,14,37.670,0.104,0.436,,8,-52.048,95.684,0.119,7,12
+item,"vessels, lanterns and mirrors",alchemist_satchel,bundle,FAIL,tones- iso- coh+ contr- step-,1.38,,128,0.000,,0.836,15.334,,,14,23.544,0.087,0.305,,8,-12.746,111.133,0.000,5,12
+item,"vessels, lanterns and mirrors",calice,spyglass,PASS,coh+ contr+ step- rim-,0.83,,97,0.000,,0.680,48.413,,,13,48.682,0.196,0.026,,9,-102.782,204.785,0.000,10,11
+item,"vessels, lanterns and mirrors",eclipse_reliquary,soul_lantern,PASS,,0.00,,66,0.022,,0.379,35.574,,,11,22.191,0.348,-0.014,,9,-72.412,149.503,0.018,9,8
+item,"vessels, lanterns and mirrors",espelho,lantern,PASS,tones+ ramp+ light+,0.28,,123,0.010,,0.577,29.575,,,15,63.506,0.228,0.438,,10,-57.279,208.786,0.050,11,12
+item,"vessels, lanterns and mirrors",veilglass_lens,bundle,FAIL,area+ iso- coh+ step- light+,1.03,,176,0.028,,0.807,32.746,,,16,39.691,0.170,0.405,,8,-72.903,162.710,0.000,10,16
+item,"vessels, lanterns and mirrors",vesper_chalice,bundle,FAIL,tones- ramp- iso- contr+ step- rim-,1.86,,130,0.010,,0.662,56.338,,,15,55.959,0.154,0.060,,6,-91.588,173.822,0.000,5,12
+item,"vessels, lanterns and mirrors",warding_lantern,bundle,FAIL,tones+ ramp+ contr+,1.63,,86,0.000,,0.500,45.444,,,14,64.772,0.407,-0.017,,13,-55.396,182.013,0.049,11,8

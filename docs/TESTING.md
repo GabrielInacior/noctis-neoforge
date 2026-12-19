@@ -77,6 +77,11 @@ Nothing was built or run. The items below were **inferred from the code**; each 
 - [ ] `aldric_audience`, `*_pre`, `*_post` and the Limiar place scenes cannot be opened in game (104 of 332 scripts, see the plan).
 
 Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` section 3.
+## Texture round seven (19/12/2026, branch wt/textures)
+
+Implemented: the generators listed in CHANGELOG (`tex7_*`), roles re-paired in `tools/compare_roles.py`, the eye ledger in `compare.py`. Measured: icons 503 of 817 and blocks 491 of 892 PASS with the honest yardsticks; bows and crossbows all FAIL by metric (`iso- coh+ step+ light-`), the 11 ingot, nugget and raw icons PASS or miss by a hair, the 8 guns 7 of 8 PASS. Observed in the real client: ingots, bows, guns, books and templates in the inventory and hotbar; the hunter's crossbow held in first person (the 3D model is unchanged and reads as a crossbow) but its icon looks like a pick at 1:1. Not verified: dropped items, third person, the books and guns held, crypt_stone placed in a world (it is only on models such as the sarcophagus and broken column, there is no block of that name; the second run placed them next to vanilla stone bricks and deepslate bricks, but the screenshot was overwritten), sockets overlay alignment on the new bows and guns by eye in game, everything in the "Not done" list.
+
+
 ## Texture round six, part two: flesh and bone, log ends, templates, bloodstone (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex6_flesh.py`, `tex6_logs.py` (both loaded by `finish_blocks.py`), `tex6_templates.py`, `tex6_gems.py`. Measured: blocks 490 to 498 of 892 PASS, icons 508 to 510 of 817. Observed in the real client (flat world, noon): log tops next to vanilla, bone and sinew blocks next to vanilla bone and netherrack, the four template cards and the bloodstone in the hotbar beside the vanilla netherite template, emerald and diamond. Not verified: `gore_flesh`, `gore_bone` and `gore_bone_charred` are not placeable blocks (only used inside models), so they were not seen in the world; the log tops on a placed log with the bark side next to them (the scene shows tops only); the templates in a smithing table or the creative tab; the icons in a Gehena or Limiar light.

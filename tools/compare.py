@@ -83,6 +83,20 @@ def load_ours(kind):
     return out, skipped
 
 
+# ----------------------------------------------------------------------------------------------------------------------------- eye ledger
+LEDGER = ROOT / "docs/EYE_LEDGER.csv"
+
+
+def load_ledger():
+    """{(kind, name): (eye, note, when)}: what a person saw next to the vanilla counterpart (OK / weak / bad).  The last row for a texture wins.
+    A texture marked weak or bad stays FAIL even when the metric passes (owner's rule, 19/12/2026)."""
+    out = {}
+    if LEDGER.exists():
+        for r in csv.DictReader(open(LEDGER, encoding="utf8")):
+            out[(r["kind"], r["name"])] = (r["eye"], r["note"], r["when"])
+    return out
+
+
 # ----------------------------------------------------------------------------------------------------------------------------- metrics
 def extras(a, op):
     L = lum(a[..., :3].astype(float))
@@ -182,7 +196,11 @@ def judge(m, band, gate):
 
 
 # ----------------------------------------------------------------------------------------------------------------------------- run
+LEDGER_DATA = {}
+
+
 def analyse(kind):
+    LEDGER_DATA.update(load_ledger())
     table = R.BLOCKS if kind == "block" else R.ITEMS
     gate = BGATE if kind == "block" else IGATE
     meas = bmeasure if kind == "block" else imeasure
@@ -208,6 +226,10 @@ def analyse(kind):
         pool, band = bands[ri]
         fails, score = judge(m, band, gate)
         verdict = "PASS" if score <= thr[ri] else "FAIL"
+        eye = LEDGER_DATA.get((kind, name))
+        if eye and eye[0] in ("weak", "bad") and verdict == "PASS":
+            verdict, fails = "FAIL", fails + ["eye"]
+            score = max(score, 1.0)
         cands = [r for r in refs if r in V] or [n for n in pool[:6]]
         mc = mean_colour(a)
         ref = min(cands, key=lambda r: float(np.linalg.norm(mean_colour(V[r]) - mc))) if cands else ""
@@ -312,6 +334,15 @@ def write_reports(all_rows, selfs, files, skipped, prev):
     L += ["", "## FAIL list, worst first", "", "| kind | name | family | counterpart | failing metrics | score |", "|---|---|---|---|---|---|"]
     for r in sorted((r for r in all_rows if r["verdict"] == "FAIL"), key=lambda r: -r["score"]):
         L.append(f"| {r['kind']} | {r['name']} | {r['family']} | {r['ref']} | {' '.join(r['fails'])} | {r['score']:.1f} |")
+    led = load_ledger()
+    L += ["", "## Eye ledger (what a person looked at next to the vanilla counterpart; `docs/EYE_LEDGER.csv`)", "",
+          "| | textures | looked at | OK | weak | bad | metric PASS but eye weak or bad (kept FAIL) | not looked at |", "|---|---|---|---|---|---|---|---|"]
+    for kind in ("block", "item"):
+        rs = [r for r in all_rows if r["kind"] == kind and r["verdict"] != "NA"]
+        e = [led.get((kind, r["name"])) for r in rs]
+        cnt = {k: sum(1 for x in e if x and x[0] == k) for k in ("OK", "weak", "bad")}
+        kept = sum(1 for r in rs if "eye" in r["fails"])
+        L.append(f"| {kind}s | {len(rs)} | {sum(cnt.values())} | {cnt['OK']} | {cnt['weak']} | {cnt['bad']} | {kept} | {len(rs) - sum(cnt.values())} |")
     notes = ROOT / "docs/COMPARE_NOTES.md"
     if notes.exists():
         L += ["", notes.read_text(encoding="utf8").rstrip()]

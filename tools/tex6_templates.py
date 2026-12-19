@@ -16,23 +16,35 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ITEM = ROOT / "src/main/resources/assets/noctis/textures/item"
 
-CARD = """\
-................
-....AAAAAAAAA...
-...ABCCCCCCBCA..
-...ACCCBCBBBBD..
-...DBBBBEABBBD..
-...DBBAEAEBBAD..
-...DBAEAAAEAED..
-...DAEAAAAAEAD..
-...DBCCAAACCBD..
-...DCBCAAACBBD..
-...DBBBAAABCAD..
-...DABBCCCBBED..
-...DEABBAAAAED..
-....DEEAAEDDD...
-.....DDDDD......
-................"""
+def card_rows():
+    """Round seven: the card is 12 by 14 like vanilla's (165 pixels against the 144 of round six), the corners cut by one cell, a lit top and left, the body
+    stepping from light to shade along the diagonal, a dark right and bottom edge."""
+    g = [["."] * 16 for _ in range(16)]
+    for y in range(1, 15):
+        for x in range(2, 14):
+            corner = (y in (1, 14)) and (x in (2, 13))
+            if corner:
+                continue
+            if y in (1, 14) or x in (2, 13):
+                g[y][x] = "D"
+                continue
+            d = (x - 3) + (y - 2)
+            g[y][x] = "C" if d <= 3 else "B" if d <= 9 else "A" if d <= 15 else "E"
+    for x in range(3, 13):
+        if g[2][x] != ".":
+            g[2][x] = "C" if x < 9 else "B"
+    for y in range(2, 14):
+        g[y][3] = "C" if y < 8 else "B"
+    for y in range(2, 14):
+        if g[y][12] in "AE":
+            g[y][12] = "E"
+    for x in range(3, 13):
+        if g[13][x] in "AE":
+            g[13][x] = "E"
+    return ["".join(r) for r in g]
+
+
+CARD = "\n".join(card_rows())
 # the card: A mid, B light-mid, C light, D outline, E shadow; the emblem is stamped over rows 4 to 11
 EMBLEMS = {
     "ascendant": ["..g..", "g.h.g", ".hgh.", "g.h.g", "..g.."],
@@ -55,6 +67,7 @@ def rgb(h):
 
 def build(tier):
     pal = {k: rgb(v) for k, v in PALETTES[tier].items()}
+    pal["D"] = tuple(int(round(a * .45 + b * .55)) for a, b in zip(pal["D"][:3], pal["E"][:3])) + (255,)  # round seven: the outline is the shade step, not black
     im = Image.new("RGBA", (16, 16))
     for y, row in enumerate(CARD.split("\n")):
         for x, c in enumerate(row):
