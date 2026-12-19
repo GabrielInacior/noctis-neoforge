@@ -1,0 +1,66 @@
+{
+ "id": "oath_strigoi_verdict",
+ "nodes": {
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.oath_strigoi_verdict.later"
+  },
+  "secret": {
+   "end": true,
+   "line": "noctis.dlg.oath_strigoi_verdict.secret"
+  },
+  "start": {
+   "line": "noctis.dlg.oath_strigoi_verdict.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_strigoi_verdict.start.o1.confirm",
+     "do": [
+      "verdict:kill"
+     ],
+     "go": "take",
+     "text": "noctis.dlg.oath_strigoi_verdict.start.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.oath_strigoi_verdict.start.o2.confirm",
+     "do": [
+      "verdict:betray"
+     ],
+     "go": "secret",
+     "text": "noctis.dlg.oath_strigoi_verdict.start.o2",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.oath_strigoi_verdict.start.o3.confirm",
+     "do": [
+      "verdict:befriend"
+     ],
+     "go": "want",
+     "text": "noctis.dlg.oath_strigoi_verdict.start.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.oath_strigoi_verdict.start.o4"
+    }
+   ]
+  },
+  "take": {
+   "end": true,
+   "line": "noctis.dlg.oath_strigoi_verdict.take"
+  },
+  "want": {
+   "end": true,
+   "line": "noctis.dlg.oath_strigoi_verdict.want"
+  }
+ },
+ "speaker": "rada",
+ "tags": [
+  "char:rada",
+  "line:strigoi",
+  "kind:oath",
+  "trigger:oath",
+  "lore",
+  "phase:verdict"
+ ]
+}

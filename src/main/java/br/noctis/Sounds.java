@@ -46,6 +46,9 @@ final class Sounds {
     "form.bear.idle", "form.bear.growl", "form.bear.hurt", "form.bear.death", "form.bear.step", "form.bear.roar",
     "npc.norse.ambient", "npc.norse.hurt", "npc.norse.death", "npc.norse.yes", "npc.norse.no",
     "lord.9.spawn", "lord.9.ambient", "lord.9.hurt", "lord.9.death", "lord.9.warning",
+    "lord.10.spawn", "lord.10.ambient", "lord.10.hurt", "lord.10.death", "lord.10.warning",
+    "lord.11.spawn", "lord.11.ambient", "lord.11.hurt", "lord.11.death", "lord.11.warning",
+    "lord.12.spawn", "lord.12.ambient", "lord.12.hurt", "lord.12.death", "lord.12.warning",
     // quests, Nemesis, raid horns, listener loops, footsteps and music (docs/SOUND_HOOKS.md)
     "quest.accepted.t1","quest.accepted.t2","quest.accepted.t3","quest.accepted.t4","quest.accepted.t5",
     "quest.progress.t1","quest.progress.t2","quest.progress.t3","quest.progress.t4","quest.progress.t5",

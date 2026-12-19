@@ -180,7 +180,7 @@ final class MoleTest {
     test.assertTrue(Mole.cannotOrder(prince, owner, Mole.STAND) != null, "Only the head of a clan gives orders");
     prince.rank = 6;
     test.assertTrue(Mole.cannotOrder(prince, owner, Mole.STAND) == null && Mole.cannotOrder(prince, owner, Mole.OPEN) == null, "A loyal Prince takes both Orders");
-    prince.faction = 3;
+    prince.faction = 1;
     test.assertTrue(Mole.cannotOrder(prince, owner, Mole.OPEN) != null && Mole.cannotOrder(prince, owner, Mole.STAND) == null, "Only a House with a Seat can open one");
     prince.faction = Seat.FACTION;
     prince.loyalty = 30;
@@ -262,9 +262,19 @@ final class MoleTest {
     Noctis.data(p).putInt(Seat.HUNT, 2);
     var guard = level.getEntitiesOfClass(Dread.Boss.class, p.getBoundingBox().inflate(96));
     for (var g : guard) g.discard();
+    // the hunt needs somewhere to stand in front of the player: a floor of stone under the open air around them
+    for (int dx = -30; dx <= 30; dx++)
+      for (int dz = -30; dz <= 30; dz++) {
+        var floor = p.blockPosition().offset(dx, -1, dz);
+        level.setBlock(floor, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+        level.setBlock(floor.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+        level.setBlock(floor.above(2), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+      }
     test.assertTrue(Seat.hunt(p, level), "On the night she comes");
     var hunter = level.getEntitiesOfClass(Dread.Boss.class, p.getBoundingBox().inflate(96)).stream().findFirst().orElse(null);
-    test.assertTrue(hunter != null && !Seat.is(hunter) && Noctis.data(p).getIntOr(Seat.HUNT, 0) == 1, "a Field boss, and a night is spent");
+    test.assertTrue(hunter != null, "a boss comes");
+    test.assertTrue(!Seat.is(hunter), "a Field boss");
+    test.assertTrue(Noctis.data(p).getIntOr(Seat.HUNT, 0) == 1, "and a night is spent: " + Noctis.data(p).getIntOr(Seat.HUNT, 0));
     test.assertTrue(!Seat.hunt(p, level), "Not twice in one night");
     hunter.discard();
     Noctis.data(p).putLong(Seat.HUNT_NEXT, 0);

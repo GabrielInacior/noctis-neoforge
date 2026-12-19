@@ -1,0 +1,63 @@
+{
+ "id": "naamah_heist",
+ "nodes": {
+  "blot": {
+   "end": true,
+   "line": "noctis.dlg.naamah_heist.blot"
+  },
+  "noise": {
+   "end": true,
+   "line": "noctis.dlg.naamah_heist.noise"
+  },
+  "start": {
+   "line": "noctis.dlg.naamah_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.naamah_heist.start.o1.confirm",
+     "do": [
+      "steal"
+     ],
+     "go": "wait",
+     "text": "noctis.dlg.naamah_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "rouse"
+     ],
+     "go": "noise",
+     "text": "noctis.dlg.naamah_heist.start.o2"
+    },
+    {
+     "do": [
+      "rouse"
+     ],
+     "go": "noise",
+     "text": "noctis.dlg.naamah_heist.start.o3"
+    },
+    {
+     "do": [
+      "esteem:thorns:+2",
+      "conscience:+1"
+     ],
+     "go": "blot",
+     "text": "noctis.dlg.naamah_heist.start.o4"
+    }
+   ]
+  },
+  "wait": {
+   "end": true,
+   "line": "noctis.dlg.naamah_heist.wait"
+  }
+ },
+ "speaker": "naamah",
+ "tags": [
+  "char:naamah",
+  "faction:thorns",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "id": "rada_audience",
+ "nodes": {
+  "bakery": {
+   "line": "noctis.dlg.rada_audience.bakery",
+   "options": [
+    {
+     "do": [
+      "flag:rada_crust",
+      "bond:strigoi:1",
+      "esteem:pale:+5"
+     ],
+     "go": "crust",
+     "text": "noctis.dlg.rada_audience.bakery.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.rada_audience.bakery.o2"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.rada_audience.bakery.o3"
+    }
+   ]
+  },
+  "crust": {
+   "line": "noctis.dlg.rada_audience.crust",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.rada_audience.crust.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.rada_audience.crust.o2"
+    }
+   ]
+  },
+  "draw": {
+   "line": "noctis.dlg.rada_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.rada_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.rada_audience.draw.o2"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.rada_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.rada_audience.gift.o1"
+    }
+   ]
+  },
+  "hatch": {
+   "line": "noctis.dlg.rada_audience.hatch",
+   "options": [
+    {
+     "do": [
+      "vigil"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.rada_audience.hatch.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.rada_audience.hatch.o2"
+    }
+   ]
+  },
+  "owed": {
+   "line": "noctis.dlg.rada_audience.owed",
+   "options": [
+    {
+     "do": [
+      "flag:rada_paid",
+      "bond:strigoi:3",
+      "tessera:strigoi:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.rada_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:pale:-6"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.rada_audience.owed.o2"
+    },
+    {
+     "do": [
+      "esteem:pale:-3"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.rada_audience.owed.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.rada_audience.start",
+   "options": [
+    {
+     "go": "bakery",
+     "text": "noctis.dlg.rada_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.rada_audience.start.o2"
+    },
+    {
+     "go": "hatch",
+     "if": [
+      "flag:compact_strigoi_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.rada_audience.start.o3",
+     "why": "noctis.dlg.rada_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_strigoi_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.rada_audience.start.o4",
+     "why": "noctis.dlg.rada_audience.start.o4.why"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.rada_audience.want",
+   "options": [
+    {
+     "go": "draw",
+     "text": "noctis.dlg.rada_audience.want.o1",
+     "weight": "major"
+    },
+    {
+     "go": "bakery",
+     "text": "noctis.dlg.rada_audience.want.o2"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.rada_audience.want.o3"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.rada_audience.wrong"
+  }
+ },
+ "speaker": "rada",
+ "tags": [
+  "char:rada",
+  "faction:pale",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

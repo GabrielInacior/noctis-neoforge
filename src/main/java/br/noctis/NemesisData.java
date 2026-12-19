@@ -103,7 +103,9 @@ final class NemesisData extends SavedData {
     USURPER,
     SCARRED,
     UNBROKEN,
-    WARLORD;
+    WARLORD,
+    /** The Prince of an Orphaned House (Seat#orphan): hits harder and carries the House's bounty on whoever killed its Elder. */
+    AVENGER;
 
     static Epithet of(int i) {
       return i >= 0 && i < values().length ? values()[i] : NONE;
@@ -375,6 +377,13 @@ final class NemesisData extends SavedData {
   /** The state of each House's Elder (Seat.ALIVE, DEAD, ROBBED, KIN, SPENT) and the clock of the day it last changed. An Elder is not a rank of the chart. */
   final int[] elder = new int[F];
   final long[] elderAt = new long[F];
+  /**
+   * An Orphaned House (its Elder was killed at the Seat): the day the Prince's seat may be filled again, the day the Avenger window ends,
+   * and who the Avenger swore to find. All zero for a House that has not lost its Elder.
+   */
+  final long[] orphanUntil = new long[F];
+  final long[] avengeUntil = new long[F];
+  final java.util.UUID[] avenger = new java.util.UUID[F];
   /** Factions with a vacancy waiting for the next free tick (bit mask). */
   int pend;
   /** The seed of the world's dice, how often it has been rolled, and the days the sim command skipped (in ticks). */
@@ -406,6 +415,9 @@ final class NemesisData extends SavedData {
     java.util.Arrays.fill(lastDay, 0);
     java.util.Arrays.fill(elder, 0);
     java.util.Arrays.fill(elderAt, 0);
+    java.util.Arrays.fill(orphanUntil, 0);
+    java.util.Arrays.fill(avengeUntil, 0);
+    java.util.Arrays.fill(avenger, null);
     java.util.Arrays.fill(seeded, false);
     pend = 0;
     roll = 0;
@@ -491,6 +503,11 @@ final class NemesisData extends SavedData {
     t.putInt("pend", d.pend);
     t.putIntArray("elder", d.elder);
     t.putLongArray("elderAt", d.elderAt);
+    t.putLongArray("orphanUntil", d.orphanUntil);
+    t.putLongArray("avengeUntil", d.avengeUntil);
+    var av = new net.minecraft.nbt.ListTag();
+    for (var u : d.avenger) av.add(net.minecraft.nbt.StringTag.valueOf(u == null ? "" : u.toString()));
+    t.put("avenger", av);
     t.putLong("seed", d.seed);
     t.putLong("roll", d.roll);
     t.putLong("skew", d.skew);
@@ -521,6 +538,18 @@ final class NemesisData extends SavedData {
     for (int i = 0; i < F; i++) {
       d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 5) : 0;
       d.elderAt[i] = i < ea.length ? ea[i] : 0;
+    }
+    long[] ou = t.getLongArray("orphanUntil").orElse(new long[0]), au = t.getLongArray("avengeUntil").orElse(new long[0]);
+    var av = t.getListOrEmpty("avenger");
+    for (int i = 0; i < F; i++) {
+      d.orphanUntil[i] = i < ou.length ? ou[i] : 0;
+      d.avengeUntil[i] = i < au.length ? au[i] : 0;
+      var id = i < av.size() ? av.getString(i).orElse("") : "";
+      try {
+        d.avenger[i] = id.isEmpty() ? null : java.util.UUID.fromString(id);
+      } catch (IllegalArgumentException ignored) {
+        d.avenger[i] = null;
+      }
     }
     d.seed = t.getLongOr("seed", d.seed);
     d.roll = t.getLongOr("roll", 0);

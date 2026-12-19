@@ -154,6 +154,8 @@ final class Hall {
     events.addListener(Hall::breaking);
     events.addListener(Hall::placing);
     events.addListener(Hall::hurt);
+    SeatArena.init();
+    Verdict.init();
   }
 
   /** An oath altar: faces the hall, and opens the conversation with its bloodline's Elder when used. */
@@ -216,7 +218,9 @@ final class Hall {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
       if (player instanceof ServerPlayer p && level.dimension() == KEY) {
-        if (schoolless(p)) say(p, T.tr("§7You leave the Hall without an oath. Your blood has no school yet; open the Pact Menu or use /noctis hall to return."));
+        if (SeatArena.at(p.getX())) {
+          say(p, T.tr("§7You step back through the door."));
+        } else if (schoolless(p)) say(p, T.tr("§7You leave the Hall without an oath. Your blood has no school yet; open the Pact Menu or use /noctis hall to return."));
         else say(p, T.tr("§7You leave the Hall."));
         leave(p);
       }
@@ -334,7 +338,7 @@ final class Hall {
   // ------------------------------------------------------------------ rules of the hall
 
   static boolean inHall(net.minecraft.world.entity.Entity e) {
-    return e.level().dimension() == KEY;
+    return e.level().dimension() == KEY && !SeatArena.at(e.getX());
   }
 
   static void tick(PlayerTickEvent.Post e) {
@@ -372,7 +376,7 @@ final class Hall {
   }
 
   static void hurt(LivingIncomingDamageEvent e) {
-    if (e.getEntity() instanceof Player p && inHall(p)) e.setCanceled(true);
+    if (e.getEntity() instanceof Player p && inHall(p) && !Verdict.lifted(p)) e.setCanceled(true);
   }
 
   // ------------------------------------------------------------------ building

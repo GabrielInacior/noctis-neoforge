@@ -1,0 +1,57 @@
+{
+ "id": "steinar_heist",
+ "nodes": {
+  "caught": {
+   "end": true,
+   "line": "noctis.dlg.steinar_heist.caught"
+  },
+  "lamp": {
+   "end": true,
+   "line": "noctis.dlg.steinar_heist.lamp"
+  },
+  "receipt": {
+   "end": true,
+   "line": "noctis.dlg.steinar_heist.receipt"
+  },
+  "start": {
+   "line": "noctis.dlg.steinar_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.steinar_heist.start.o1.confirm",
+     "do": [
+      "take:minecraft:paper*1",
+      "steal"
+     ],
+     "go": "receipt",
+     "text": "noctis.dlg.steinar_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "rouse"
+     ],
+     "go": "caught",
+     "text": "noctis.dlg.steinar_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:cinder:+2",
+      "conscience:+1"
+     ],
+     "go": "lamp",
+     "text": "noctis.dlg.steinar_heist.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "steinar",
+ "tags": [
+  "char:steinar",
+  "faction:cinder",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

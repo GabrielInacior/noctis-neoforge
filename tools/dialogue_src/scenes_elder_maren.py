@@ -75,7 +75,9 @@ SCENES.append(S('maren_audience', 'maren', {
         O(t("Like nothing at all.", "Não parece nada."), 'nothing', do=['esteem:vesper:-8']),
     ]),
     'gift': N(t("Waiting up. How dreadful, and how likely. Take it from the dish: a tile of the mosaic in the Hall of Oaths, one of thirteen the First laid and the houses kept. I have held this one four hundred years and it has been cracked the whole time. Put it where it belongs, and tell the Hall that Maren gave it and was not asked.",
-                "Esperando acordada. Que horror, e que provável. Pegue da salva: uma pedra do mosaico do Salão dos Juramentos, uma das treze que o Primeiro assentou e as casas guardaram. Guardo esta há quatrocentos anos e ela esteve rachada o tempo todo. Ponha-a onde é o lugar dela, e diga ao Salão que Maren a deu e que ninguém pediu."), end=True),
+                "Esperando acordada. Que horror, e que provável. Pegue da salva: uma pedra do mosaico do Salão dos Juramentos, uma das treze que o Primeiro assentou e as casas guardaram. Guardo esta há quatrocentos anos e ela esteve rachada o tempo todo. Ponha-a onde é o lugar dela, e diga ao Salão que Maren a deu e que ninguém pediu."), [
+        O(t("Take the glass from the dish.", "Pegar o vidro da salva."), 'end', do=['heir']),
+    ]),
     'nothing': N(t("Then nobody will have to grieve for it. You have been most economical. Come back when you have found a kinder word, or a duller mirror.",
                    "Então ninguém precisará chorar por ele. Você foi muitíssimo econômico. Volte quando tiver achado uma palavra mais gentil, ou um espelho menos nítido."), end=True),
     'described': N(t("Be careful. The last man who told me I had kind eyes is number ninety-three.",

@@ -307,6 +307,12 @@ final class ClansScreen extends Screen {
       default -> {}
     }
     if (card.mine()) g.fill(x + 1, y + 1, x + m + 1, y + m + 1, GOLD);
+    if (card.heir()) {
+      // the heir of an abdicating Elder: a small crown in the lower left corner, three points over a band
+      int cx = x + 2, cy = y + size - m - 2, band = Math.max(1, m / 3);
+      g.fill(cx, cy + m - band, cx + m + 2, cy + m, GOLD);
+      for (int k = 0; k < 3; k++) g.fill(cx + k * ((m + 1) / 2), cy, cx + k * ((m + 1) / 2) + 1, cy + m - band, GOLD);
+    }
     if (over) {
       var lines = new ArrayList<Component>();
       lines.add(card.name().copy().withColor(c & 0xffffff));
@@ -314,6 +320,7 @@ final class ClansScreen extends Screen {
       if (!card.epithet().getString().isBlank()) lines.add(card.epithet().copy().withColor(MUTED & 0xffffff));
       if (state != State.ALIVE) lines.add(Component.literal(TC.s(state.label)).withColor(RED & 0xffffff));
       if (card.mine()) lines.add(Component.literal(TC.s("Yours")).withColor(GOLD & 0xffffff));
+      if (card.heir()) lines.add(Component.literal(TC.s("Named heir of an Elder")).withColor(GOLD & 0xffffff));
       tip = lines;
     }
     hits.add(new Hit(x, y, size, size, () -> {
@@ -379,6 +386,7 @@ final class ClansScreen extends Screen {
     y = paragraph(g, line, tx, y, tw, state == State.ALIVE ? MUTED : RED);
     if (card.mine()) y = paragraph(g, TC.s("They answer to you."), tx, y, tw, GOLD);
     if (card.captive()) y = paragraph(g, TC.s("They are your prisoner."), tx, y, tw, GOLD);
+    if (card.heir()) y = paragraph(g, TC.s("An Elder has named them heir. They will carry the blessing into the Prince's seat."), tx, y, tw, GOLD);
     if (!card.rival().isEmpty())
       for (var o : pages.cards()) if (o.id().equals(card.rival())) y = paragraph(g, TC.s("At feud with %s", o.name().getString()), tx, y, tw, RED);
     var mole = card.mole();

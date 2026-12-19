@@ -36,7 +36,7 @@ final class Eggs {
       var k = Fiends.KINDS[i];
       ALL.add(new Egg(k.id() + "_spawn_egg", Fiends.HOLDERS.get(i), new CompoundTag(), k.color(), darker(k.color())));
     }
-    String[] bossIds = {"hollow_seraph", "countess_maren", "hrodulf", "grandmaster_aldric", "gorged_one", "fenrath", "kael", "vharn", "nyx", "jarl_bjarnulf"};
+    String[] bossIds = {"hollow_seraph", "countess_maren", "hrodulf", "grandmaster_aldric", "gorged_one", "fenrath", "kael", "vharn", "nyx", "jarl_bjarnulf", "baba_rada", "mother_naamah", "steinar_unpaid"};
     for (int i = 0; i < Dread.KINDS.length; i++) {
       var tag = new CompoundTag();
       tag.putInt("DreadKind", i);

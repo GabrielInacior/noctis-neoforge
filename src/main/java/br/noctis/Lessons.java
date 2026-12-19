@@ -119,6 +119,7 @@ final class Lessons {
   /** {@code free} skips what has to be earned (standing, Blood Level): a creative player reading a scroll. */
   static Component refusal(ServerPlayer p, Arts.Art a, int teacherRank, boolean free) {
     if (Bloodline.line(p) < 0) return T.tr("§7Swear an Oath first: blood with no school cannot hold a foreign art.");
+    if (Verdict.lessonsClosed(p)) return T.tr("§7The scholars of your line will not teach you: the Echo closed its door on you.");
     if (!teachable(a)) return T.tr("§7That art is bound to its clan's blood and cannot be taught.");
     if (!foreign(p, a)) return T.tr("§7That is already your own art.");
     if (knows(p, a)) return T.tr("§7You already know %s.", a.title());

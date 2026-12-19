@@ -63,7 +63,11 @@ final class Elders {
       Noctis.say(p, T.tr("§7You are already sworn to %s.", Bloodline.LINES[sworn].title()));
       return null;
     }
-    var phase = sworn == line ? "own" : Quests.flag(p, refusedFlag(line)) ? "return" : "first";
+    if (sworn == line && Verdict.deaf(p)) {
+      Noctis.say(p, Verdict.orphaned(p) ? T.tr("§7The Echo does not answer. You struck down the Elder it was made from.") : T.tr("§7The Echo does not answer. Your secret is still raw in the room."));
+      return null;
+    }
+    var phase = sworn == line ? (Verdict.ready(p) ? "verdict" : "own") : Quests.flag(p, refusedFlag(line)) ? "return" : "first";
     var sc = DialogueScripts.get(scriptId(line, phase));
     if (sc == null) return null;
     var s = new Session();
@@ -130,6 +134,7 @@ final class Elders {
     for (var e : o.effects()) {
       if (e.startsWith("flag:")) Quests.setFlag(p, e.substring(5));
       else if (e.startsWith("give:")) give(p, e.substring(5));
+      else if (e.startsWith("verdict:")) Verdict.take(p, s.elder, e.substring(8));
     }
     if (o.go().equals("end")) Dialogue.close(p);
     else go(p, s, sc, o.go(), Component.empty());
@@ -163,6 +168,7 @@ final class Elders {
 
   /** A conversation is over, however it ended. A player who swore in it goes home now, after the Elder's last words. */
   static void ended(ServerPlayer p, Session s) {
+    Verdict.after(p);
     if (s.elder < 0 || !s.sworn) return;
     s.sworn = false;
     if (Hall.inHall(p) && p.isAlive()) Hall.leave(p);

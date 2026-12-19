@@ -1,0 +1,55 @@
+{
+ "id": "steinar_pre",
+ "nodes": {
+  "form": {
+   "end": true,
+   "line": "noctis.dlg.steinar_pre.form"
+  },
+  "kept": {
+   "end": true,
+   "line": "noctis.dlg.steinar_pre.kept"
+  },
+  "scorn": {
+   "end": true,
+   "line": "noctis.dlg.steinar_pre.scorn"
+  },
+  "start": {
+   "line": "noctis.dlg.steinar_pre.start",
+   "options": [
+    {
+     "go": "form",
+     "text": "noctis.dlg.steinar_pre.start.o1"
+    },
+    {
+     "do": [
+      "flag:steinar_parley",
+      "esteem:cinder:+3",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "text": "noctis.dlg.steinar_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:steinar_scorned",
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "scorn",
+     "text": "noctis.dlg.steinar_pre.start.o3",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "steinar",
+ "tags": [
+  "faction:cinder",
+  "boss:steinar",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

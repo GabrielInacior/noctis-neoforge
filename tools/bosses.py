@@ -2361,10 +2361,228 @@ def bjarnulf():
     return r
 
 
-BOSSES = [seraph, maren, hrodulf, aldric, gorged, fenrath, kael, vharn, nyx, bjarnulf]
+# ---------------------------------------------------------------- 11-13. The three Elders of Gehena (Phase 4)
+# Baba Rada (Strigoi), Mother Naamah (Lilin) and Steinar Unpaid (Draugr). Three silhouettes, not three palettes: a hunched root-bound
+# crone with a sickle and a clay jar; a tall veiled scribe whose sentence turns around her as plates of glyphs and a pen of light; a
+# barrow-iron farmer in chains and a yoke with a gavel the size of a fence post.
+
+def elder_clips(r, hunch=0, walk_legs=False, long_sleeves=True):
+    """The clips the three share: idle, walk, strike, awaken and the five attack poses. Bone names are common to all three."""
+    B = r.base
+    for s, k in ((-1, 'R'), (1, 'L')):
+        B['arm' + k] = mirror(s, (-8, 0, 7)); B['fore' + k] = (-22, 0, 0)
+    B['chest'] = (hunch, 0, 0); B['head'] = (-hunch * .7 - 2, 0, 0)
+    r.clip('idle', 3.4, [(0, {}), (.5, merge({'chest': (-3, 0, 0), 'head': (2, 6, 0)}, sides('arm', (0, 0, 3)))), (1, {})], True)
+    if walk_legs:
+        r.clip('walk', 1.3, [(0, {'legR': (-24, 0, 0), 'legL': (24, 0, 0), 'shinR': (6, 0, 0), 'shinL': (-30, 0, 0), 'body': (0, 0, 3)}),
+                             (.5, {'legR': (24, 0, 0), 'legL': (-24, 0, 0), 'shinR': (-30, 0, 0), 'shinL': (6, 0, 0), 'body': (0, 0, -3)}),
+                             (1, {'legR': (-24, 0, 0), 'legL': (24, 0, 0), 'shinR': (6, 0, 0), 'shinL': (-30, 0, 0), 'body': (0, 0, 3)})], True)
+    else:
+        r.clip('walk', 1.3, [(0, {'skirt1': (5, 0, 0), 'skirt2': (-5, 0, 0), 'body': (0, 0, 3)}), (.5, {'skirt1': (-5, 0, 0), 'skirt2': (5, 0, 0), 'body': (0, 0, -3)}),
+                             (1, {'skirt1': (5, 0, 0), 'skirt2': (-5, 0, 0), 'body': (0, 0, 3)})], True)
+    r.clip('strike', .5, [(0, {}), (.35, {'armR': (-140, 0, -15), 'chest': (-6, -25, 0)}), (.6, {'armR': (-50, 0, 35), 'handR': (-20, 0, 0), 'chest': (10, 25, 0)}), (1, {})])
+    r.clip('awaken', .8, [(0, merge({'chest': (24, 0, 0), 'head': (30, 0, 0)}, sides('arm', (-40, 0, -20)))), (.6, {'chest': (-8, 0, 0), 'head': (-10, 0, 0)}), (1, {})])
+    grab = merge({'armR': (-95, 0, -8), 'foreR': (10, 0, 0), 'armL': (-35, 0, -45), 'foreL': (-70, 0, 0), 'chest': (8, 15, 0), 'head': (8, -10, 0)})
+    pull = merge({'armR': (-40, 0, -25), 'foreR': (-80, 0, 0), 'armL': (-15, 0, 30), 'chest': (-14, -10, 0), 'head': (-24, 0, 0)})
+    r.attack('drain', [(0, {}), (.2, shake(grab, -20)), (.42, grab), (.5, shake(grab, 6)), (.6, pull), (.68, shake(pull, 4)), (.8, pull), (1, {})])
+    up = merge(sides('arm', (-165, 0, 25)), sides('fore', (24, 0, 0)), {'head': (-30, 0, 0), 'chest': (-12, 0, 0)})
+    down = merge(sides('arm', (-35, 0, 70)), {'head': (10, 0, 0), 'chest': (10, 0, 0)})
+    r.attack('rain', [(0, {}), (.2, shake(up, 30)), (.45, up), (.55, shake(up, -5)), (.64, down), (.82, down), (1, {})])
+    coil = merge({'chest': (20, 0, 0), 'head': (-14, 0, 0)}, sides('arm', (-40, 0, -30)))
+    rush = merge({'chest': (34, 0, 0), 'head': (-30, 0, 0)}, sides('arm', (45, 0, 22)))
+    r.attack('dash', [(0, {}), (.25, shake(coil, 6)), (.45, coil), (.55, rush), (.85, rush), (1, {})])
+    spread = merge(sides('arm', (-25, 0, 62)), sides('fore', (-40, 0, 0)), {'head': (-12, 0, 0)})
+    lift = merge(sides('arm', (-150, 0, 35)), sides('fore', (20, 0, 0)), {'head': (-30, 0, 0), 'chest': (-10, 0, 0)})
+    r.attack('summon', [(0, {}), (.2, shake(spread, -20)), (.45, spread), (.5, shake(spread, 5)), (.6, lift), (.8, lift), (1, {})])
+    over = merge(sides('arm', (-175, 0, -10)), sides('fore', (10, 0, 0)), {'chest': (-16, 0, 0), 'head': (-10, 0, 0)})
+    smash = merge(sides('arm', (-55, 0, 6)), {'chest': (34, 0, 0), 'head': (-30, 0, 0)})
+    r.attack('slam', [(0, {}), (.2, shake(over, 25)), (.42, over), (.5, shake(over, -5)), (.6, smash), (.76, smash), (1, {})])
+    curl = merge(sides('arm', (-110, 0, 55)), sides('fore', (-30, 0, 0)), {'head': (-20, 0, 0), 'chest': (-8, 0, 0)})
+    r.attack('eclipse', [(0, {}), (.25, shake(curl, 8)), (.5, curl), (.6, shake(curl, 3)), (.9, curl), (1, {})])
+
+
+def rada():
+    r = Rig('boss_rada', 1101)
+    shawl = Mat('shawl', '3d5a2c', 'tatter', stitch='8a9a5a')
+    dress = Mat('dress', '5b4632', 'cloth', stitch='a88a5a')
+    apron = Mat('apron', 'b8a888', 'cloth')
+    skin = Mat('skin', 'b8a98a', 'skin')
+    scarf = Mat('scarf', '2a3a22', 'cloth', stitch='6a8a4a')
+    bark = Mat('bark', '4a3626', 'hide')
+    wood = Mat('wood', '6b4a2a', 'wood')
+    blade = Mat('blade', 'a8b0a0', 'metal')
+    clay = Mat('clay', '9a5a38', 'cloth')
+    eye = Mat('eye', 'd6ffa0', 'glow')
+    r.bone('body', (0, 12, 0))
+    r.box('body', dress, 0, 11, 0, 8, 5, 5)
+    prev = 'body'
+    for k, (y, h, w, d) in enumerate([(5, 6, 10, 7), (0, 5, 12, 9)]):
+        n = 'skirt%d' % (k + 1)
+        r.bone(n, (0, y + h, 0), prev)
+        r.box(n, dress, 0, y, 0, w, h, d, deco={'front': lambda F: [F.px(i, j, apron) for j in range(F.h) for i in range(F.w // 2 - 2, F.w // 2 + 2)]} if k == 0 else None)
+        prev = n
+    # the hem is root: bark ends and knuckles of root trail on the boards
+    for i, x in enumerate((-5, -2, 1, 4)):
+        r.box('skirt2', bark, x, -2, 1 + (i % 2) * 2, 2, 3, 2)
+    r.bone('chest', (0, 15, 0), 'body')
+    r.box('chest', dress, 0, 15, 0, 8, 5, 5)
+    r.box('chest', shawl, 0, 19, 0, 11, 3, 7)
+    r.box('chest', shawl, 0, 15, 3.5, 11, 5, 1)
+    r.box('chest', shawl, 0, 13, 3.5, 9, 2, 1)
+    # the roots of her back: four twisted limbs that climb past the shoulder
+    for i, (x, y, h) in enumerate(((-4, 15, 9), (-1, 16, 11), (2, 16, 10), (5, 15, 8))):
+        r.box('chest', bark, x, y, 3.2 + (i % 2), 2, h, 2)
+    r.box('chest', bark, -3, 24, 3.4, 2, 3, 2); r.box('chest', bark, 3, 25, 3.8, 2, 3, 2)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('arm' + k, (s * 5.5, 20, 0), 'chest')
+        r.box('arm' + k, shawl, s * 5.7, 14, 0, 3, 7, 3)
+        r.bone('fore' + k, (s * 5.7, 14, 0), 'arm' + k)
+        r.box('fore' + k, dress, s * 5.7, 8, 0, 3, 6, 3)
+        r.bone('hand' + k, (s * 5.7, 8, 0), 'fore' + k)
+        r.box('hand' + k, skin, s * 5.7, 5, 0, 2, 3, 2)
+        for dx in (-.5, .5): r.box('hand' + k, skin, s * 5.7 + dx, 2, -.5, 1, 3, 1)
+    # the sickle (right) and the jar with a green light in it (left)
+    r.box('handR', wood, -5.7, -3, 0, 1, 10, 1)
+    r.box('handR', blade, -5.7, 6, -1, 1, 2, 4); r.box('handR', blade, -5.7, 8, -4, 1, 2, 3); r.box('handR', blade, -5.7, 6, -5, 1, 2, 1)
+    r.box('handL', clay, 5.7, -2, -2, 5, 5, 5); r.box('handL', eye, 5.7, 3, -1, 3, 1, 3)
+    r.bone('head', (0, 22, 0.5), 'chest')
+
+    def face(F):
+        F.rect(0, 0, F.w, 2, scarf)
+        F.px(1, 3, eye); F.px(4, 3, eye); F.px(0, 3, -1); F.px(5, 3, -1)
+        F.px(3, 4, -.7); F.px(2, 5, -1.2); F.px(3, 5, -1.2)
+    r.box('head', skin, 0, 22, 0.5, 6, 6, 6, deco={'front': face})
+    r.box('head', skin, 0, 24, -3, 2, 3, 2)
+    r.box('head', scarf, 0, 26, 0.5, 8, 4, 8, deco={'front': lambda F: F.rect(0, F.h - 1, F.w, 1, (scarf, 1))})
+    r.box('head', scarf, 0, 21, 3, 8, 7, 2)
+    r.box('head', Mat('grey', 'c8c8c0', 'hair'), 0, 21, 3.8, 3, 4, 1)
+    elder_clips(r, hunch=16)
+    return r
+
+
+def naamah():
+    r = Rig('boss_naamah', 1102)
+    robe = Mat('robe', '3a1f56', 'cloth', stitch='d86cc8')
+    robed = Mat('robed', '241238', 'cloth')
+    veil = Mat('veil', 'b88ad8', 'lace')
+    gold = Mat('gold', 'd9b24a', 'gold')
+    skin = Mat('skin', 'e6d2d0', 'skin')
+    hair = Mat('hair', '120a1c', 'hair')
+    glyph = Mat('glyph', 'e8b4ff', 'glow')
+    ink = Mat('ink', '16101e', 'plain')
+    r.bone('body', (0, 14, 0))
+    r.box('body', robed, 0, 13, 0, 6, 3, 4)
+    prev = 'body'
+    for k, (y, h, w, d) in enumerate([(7, 6, 8, 6), (0, 7, 10, 8)]):
+        n = 'skirt%d' % (k + 1)
+        r.bone(n, (0, y + h, 0), prev)
+        r.box(n, robe, 0, y, 0, w, h, d, deco={'front': lambda F: [F.px(F.w // 2, j, gold) for j in range(F.h)]})
+        prev = n
+    r.box('skirt2', gold, 0, 0, 0, 10, 1, 8)
+    r.bone('chest', (0, 16, 0), 'body')
+    r.box('chest', robe, 0, 16, 0, 7, 6, 4, deco={'front': lambda F: [F.px(F.w // 2, j, gold) for j in range(F.h)]})
+    r.box('chest', ink, 0, 21, 0, 9, 3, 5)
+    # a stole of writing: three lines of glyph-light down the front
+    r.box('chest', glyph, -2, 17, -2.3, 1, 5, 1); r.box('chest', glyph, 0, 18, -2.3, 1, 4, 1); r.box('chest', glyph, 2, 17, -2.3, 1, 5, 1)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('arm' + k, (s * 5, 22, 0), 'chest')
+        r.box('arm' + k, robe, s * 5.2, 15, 0, 3, 8, 3)
+        r.bone('fore' + k, (s * 5.2, 15, 0), 'arm' + k)
+        r.box('fore' + k, robed, s * 5.2, 8, 0, 4, 7, 4)
+        r.box('fore' + k, veil, s * 5.2, 7, 0, 5, 3, 5)
+        r.bone('hand' + k, (s * 5.2, 8, 0), 'fore' + k)
+        r.box('hand' + k, skin, s * 5.2, 5, 0, 2, 3, 2)
+        for dx in (-.5, .5): r.box('hand' + k, skin, s * 5.2 + dx, 2, 0, 1, 3, 1)
+    # the quill she writes with: a long pen of light in the right hand
+    r.box('handR', gold, -5.2, 0, -2, 1, 1, 8); r.box('handR', glyph, -5.2, 0, -9, 1, 1, 2); r.box('handR', Mat('feather', 'f0e0ff', 'lace'), -5.2, 2, 2, 1, 6, 3)
+    # four plates of glyphs that turn about her (bone 'plates' spins in the idle)
+    r.bone('plates', (0, 24, 0), 'chest')
+    for i in range(4):
+        a = i * math.pi / 2
+        x, z = round(math.sin(a) * 11), round(math.cos(a) * 11)
+        r.box('plates', glyph if i % 2 == 0 else gold, x, 22 + (i % 2) * 5, z, 4, 5, 1)
+    r.bone('head', (0, 23, 0.5), 'chest')
+
+    def face(F):
+        F.rect(0, 0, F.w, 1, hair)
+        F.px(1, 3, glyph); F.px(4, 3, glyph); F.px(0, 2, hair); F.px(5, 2, hair)
+        F.px(2, 5, '8a2a5a'); F.px(3, 5, '8a2a5a'); F.px(3, 4, -.5)
+    r.box('head', skin, 0, 23, 0.5, 6, 7, 6, deco={'front': face, 'left': lambda F: F.rect(0, 0, F.w, 2, hair), 'right': lambda F: F.rect(0, 0, F.w, 2, hair)})
+    r.box('head', hair, 0, 24, 3.6, 7, 8, 1)
+    r.box('head', hair, 0, 29.5, 0.5, 7, 2, 7)
+    r.box('head', veil, 0, 22, -3.4, 8, 6, 1)
+    r.box('head', gold, 0, 30, -3, 8, 1, 1)
+    for dx in (-3, 0, 3): r.box('head', gold, dx, 31, -3, 1, 2, 1)
+    elder_clips(r, hunch=-2)
+    return r
+
+
+def steinar():
+    r = Rig('boss_steinar', 1103)
+    grey = Mat('grey', '6a7a72', 'ash')
+    greyd = Mat('greyd', '4a5852', 'ash')
+    cloth = Mat('cloth', '5a5048', 'tatter', stitch='8a7a62')
+    iron = Mat('iron', '5a6070', 'metal')
+    chain = Mat('chain', '9aa4b4', 'chain')
+    bone = Mat('bone', 'd8ccac', 'bone', ring=3)
+    wood = Mat('wood', '5a3e24', 'wood')
+    leather = Mat('strap', '4a3428', 'leather')
+    eye = Mat('eye', 'c8e8ff', 'glow')
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('leg' + k, (s * 4, 16, 0))
+        r.box('leg' + k, cloth, s * 4, 9, 0, 4, 7, 5)
+        r.bone('shin' + k, (s * 4, 9, 0), 'leg' + k)
+        r.box('shin' + k, greyd, s * 4, 2, 0, 3, 7, 4)
+        r.box('shin' + k, chain, s * 4, 2, 0, 5, 1, 5)
+        r.box('shin' + k, leather, s * 4, 0, -1, 4, 2, 6)
+    r.bone('body', (0, 16, 0))
+    r.box('body', cloth, 0, 14, 0, 9, 3, 6)
+    r.box('body', leather, 0, 16, 0, 10, 2, 7)
+    r.bone('chest', (0, 18, 0), 'body')
+    r.box('chest', grey, 0, 18, 0, 10, 7, 6)
+    # ribs show through where the cloth rotted off, and a barrow-iron breastplate takes the rest
+    def plate(F):
+        for j in range(F.h):
+            F.px(F.w // 2, j, (iron, -.5))
+        for j in (1, 3, 5):
+            for i in range(1, F.w - 1): F.px(i, j, (bone, -.3), keep=True)
+    r.box('chest', iron, 0, 19, -2.6, 8, 6, 1, deco={'front': plate})
+    r.box('chest', iron, 0, 25, 0, 14, 2, 7)       # the yoke: a heavy beam across the shoulders
+    r.box('chest', wood, 0, 26.5, 0, 18, 2, 3)
+    for s in (-1, 1):
+        r.box('chest', chain, s * 8.5, 18, 0, 1, 8, 1)  # chains from the yoke to the hips
+        r.box('chest', iron, s * 9, 25, 0, 2, 5, 2)    # and the hooks at its ends
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('arm' + k, (s * 6.5, 24, 0), 'chest')
+        r.box('arm' + k, greyd, s * 6.7, 17, 0, 3, 8, 3)
+        r.box('arm' + k, iron, s * 6.7, 20, 0, 4, 3, 4)
+        r.bone('fore' + k, (s * 6.7, 17, 0), 'arm' + k)
+        r.box('fore' + k, grey, s * 6.7, 10, 0, 3, 7, 3)
+        r.box('fore' + k, chain, s * 6.7, 11, 0, 4, 1, 4); r.box('fore' + k, chain, s * 6.7, 14, 0, 4, 1, 4)
+        r.bone('hand' + k, (s * 6.7, 10, 0), 'fore' + k)
+        r.box('hand' + k, greyd, s * 6.7, 7, 0, 3, 3, 3)
+    # the gavel: a fence post with an iron head, carried in the right hand
+    r.box('handR', wood, -6.7, 0, -1, 2, 2, 14)
+    r.box('handR', iron, -6.7, -2, -8, 5, 6, 6)
+    r.box('handR', chain, -6.7, 4, -5, 1, 1, 6)
+    r.bone('head', (0, 25, 0), 'chest')
+
+    def face(F):
+        F.px(1, 3, eye); F.px(4, 3, eye); F.px(0, 3, -1); F.px(5, 3, -1)
+        F.rect(1, 5, 4, 1, (greyd, -1)); F.px(2, 6, bone); F.px(3, 6, bone)
+        F.px(0, 1, greyd); F.px(5, 1, greyd)
+    r.box('head', grey, 0, 25, 0, 6, 7, 6, deco={'front': face})
+    r.box('head', cloth, 0, 31, 0, 8, 2, 8)
+    r.box('head', iron, 0, 30, -3.2, 8, 1, 1)
+    for s in (-1, 1): r.box('head', bone, s * 4.5, 29, 0, 1, 4, 2)
+    elder_clips(r, hunch=6, walk_legs=True)
+    return r
+
+
+BOSSES = [seraph, maren, hrodulf, aldric, gorged, fenrath, kael, vharn, nyx, bjarnulf, rada, naamah, steinar]
 NAMES = ['The Hollow Seraph', 'Countess Maren', 'Hrodulf', 'Grandmaster Aldric', 'The Gorged One', 'Fenrath the Feral', 'Witchfinder Kael',
-         'Vharn, Cinder Tyrant', 'Nyx, Void Shepherd', 'Jarl Bjarnulf, Bear-Jarl']
-IDS = ['boss_' + n for n in ('seraph', 'maren', 'hrodulf', 'aldric', 'gorged', 'fenrath', 'kael', 'vharn', 'nyx', 'bjarnulf')]
+         'Vharn, Cinder Tyrant', 'Nyx, Void Shepherd', 'Jarl Bjarnulf, Bear-Jarl', 'Baba Rada', 'Mother Naamah', 'Steinar Unpaid']
+IDS = ['boss_' + n for n in ('seraph', 'maren', 'hrodulf', 'aldric', 'gorged', 'fenrath', 'kael', 'vharn', 'nyx', 'bjarnulf', 'rada', 'naamah', 'steinar')]
 
 # ================================================================ Gehena fiends
 # Ten regular mobs (rig ids fiend_<kind>), 1 to 2.2 blocks tall before the Java scale. Same contract

@@ -1,0 +1,169 @@
+{
+ "id": "naamah_audience",
+ "nodes": {
+  "draw": {
+   "line": "noctis.dlg.naamah_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.naamah_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.naamah_audience.draw.o2"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.naamah_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.naamah_audience.gift.o1"
+    }
+   ]
+  },
+  "object": {
+   "line": "noctis.dlg.naamah_audience.object",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.naamah_audience.object.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.naamah_audience.object.o2"
+    }
+   ]
+  },
+  "sentence": {
+   "line": "noctis.dlg.naamah_audience.sentence",
+   "options": [
+    {
+     "do": [
+      "bond:lilin:1",
+      "esteem:thorns:+5"
+     ],
+     "go": "object",
+     "text": "noctis.dlg.naamah_audience.sentence.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.naamah_audience.sentence.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.naamah_audience.start",
+   "options": [
+    {
+     "go": "sentence",
+     "text": "noctis.dlg.naamah_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.naamah_audience.start.o2"
+    },
+    {
+     "go": "teach",
+     "if": [
+      "flag:compact_lilin_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.naamah_audience.start.o3",
+     "why": "noctis.dlg.naamah_audience.start.o3.why"
+    },
+    {
+     "go": "verb",
+     "if": [
+      "flag:compact_lilin_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.naamah_audience.start.o4",
+     "why": "noctis.dlg.naamah_audience.start.o4.why"
+    }
+   ]
+  },
+  "teach": {
+   "line": "noctis.dlg.naamah_audience.teach",
+   "options": [
+    {
+     "do": [
+      "read"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.naamah_audience.teach.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.naamah_audience.teach.o2"
+    }
+   ]
+  },
+  "verb": {
+   "line": "noctis.dlg.naamah_audience.verb",
+   "options": [
+    {
+     "do": [
+      "flag:naamah_wrote",
+      "bond:lilin:3",
+      "tessera:lilin:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.naamah_audience.verb.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:thorns:-5"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.naamah_audience.verb.o2"
+    },
+    {
+     "do": [
+      "esteem:thorns:-8"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.naamah_audience.verb.o3"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.naamah_audience.want",
+   "options": [
+    {
+     "go": "draw",
+     "text": "noctis.dlg.naamah_audience.want.o1",
+     "weight": "major"
+    },
+    {
+     "go": "sentence",
+     "text": "noctis.dlg.naamah_audience.want.o2"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.naamah_audience.wrong"
+  }
+ },
+ "speaker": "naamah",
+ "tags": [
+  "char:naamah",
+  "faction:thorns",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}
