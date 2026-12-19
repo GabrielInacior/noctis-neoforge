@@ -340,6 +340,7 @@ def main():
     ap.add_argument("--family")
     ap.add_argument("--only")
     ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--list", action="store_true", help="print one line per measured texture (verdict, failing metrics, score)")
     a = ap.parse_args()
     prev = {}
     if (OUT / "results.json").exists():
@@ -364,6 +365,9 @@ def main():
                 files[(kind, lab)] = fl
     if not a.only and not a.family and not a.kind:
         write_reports(all_rows, selfs, files, skipped, prev)
+    if a.list:
+        for r in sorted(all_rows, key=lambda r: -r["score"]):
+            print(f"{r['verdict']:5} {r['kind']}/{r['name']:34} {r['ref']:26} {' '.join(r['fails'])}  {r['score']:.1f}")
     t = defaultdict(int)
     for r in all_rows:
         t[(r["kind"], r["verdict"])] += 1

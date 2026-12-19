@@ -21,6 +21,16 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ITEM = ROOT / "src/main/resources/assets/noctis/textures/item"
 ARMOUR = r"_(helmet|chestplate|leggings|boots)$"
+# Eye over metric (round five, 19/12/2026): merging these 24 icons from 12 to 14 tones down to 8 flattened the shading the owner asked for (the light blue
+# of the frost visors, the gold bands of the elite boots, the highlight steps of the elite chestplates).  They keep their richer palette on purpose and
+# stay FAIL on `tones+` in tools/compare.py.  Do not add them back by running the quantiser over everything.
+KEEP = {
+    "ascendant_bjorn_helmet", "ascendant_draugr_leggings", "ascendant_frost_helmet", "ascendant_frost_leggings", "bjorn_helmet",
+    "eternal_arcanum_chestplate", "eternal_bjorn_chestplate", "eternal_bjorn_helmet", "eternal_draugr_boots", "eternal_draugr_chestplate",
+    "eternal_draugr_leggings", "eternal_frost_boots", "eternal_frost_chestplate", "eternal_frost_helmet", "eternal_frost_leggings",
+    "eternal_moonhowl_chestplate", "eternal_nightblade_chestplate", "eternal_strigoi_chestplate", "eternal_thornhide_chestplate",
+    "eternal_vesper_chestplate", "exalted_draugr_leggings", "exalted_frost_helmet", "exalted_frost_leggings", "frost_helmet",
+}
 
 
 def quantise(a, limit):
@@ -65,7 +75,7 @@ def main():
     pats = [x for x in args if not x.startswith("--") and not x.isdigit()] or [ARMOUR]
     n = 0
     for p in sorted(ITEM.glob("*.png")):
-        if not any(re.search(r, p.stem) for r in pats) or p.stem.endswith("_s"):
+        if not any(re.search(r, p.stem) for r in pats) or p.stem.endswith("_s") or p.stem in KEEP:
             continue
         im = Image.open(p).convert("RGBA")
         if im.size != (16, 16):

@@ -1,5 +1,11 @@
 # Changelog
 
+## Texture round five: eyes over the metric, the first look at the real game (19/12/2026)
+
+- **Armour icons:** round four merged 144 armour icons down to 8 colours to move the comparative. Checked at 8x against the originals and vanilla armour: the 120 that lost one to three tones are indistinguishable, but the 24 that lost four to six (the elite tiers and the frost set: light-blue visors, gold bands on boots, highlight steps on chestplates) came out flatter. Those 24 are restored from before the merge and listed in `KEEP` in `tools/icon_quant.py` so the quantiser never touches them again. Cost: icons PASS 527 to 508 (they fail `tones+` again). The metric is not adjusted; the disagreement is written in `docs/COMPARE_REPORT.md`.
+- **Implemented:** `src/preview/java/br/noctis/Tex5Showcase.java` (`-PnoctisPreview -PnoctisShowcase=tex5`, script in `run/tex5.txt`): blocks in a flat world, in Gehena and in the Limiar next to vanilla; hotbar, inventory screen, first and third person holds. `tools/compare.py --list` prints one line per measured texture.
+- **Observed in the game (first time for round four):** the client runs to the end (the hang did not recur). Ores read thinner than vanilla's; faction stained glass is an opaque coloured block; held scythe in first person reads as a small pickaxe-like head, in third person as a scythe. Details in `docs/TESTING.md`.
+
 ## Texture round four: soft decor and trapdoors (19/12/2026)
 
 - **Implemented:** `tools/tex_cloth.py` also grains the coffin pillows and linings, decor hide, violet, teal and wax and the hunting spoils hide (15 faces), and the 8 trapdoors (a three-level vertical wood grain over the old frame, holes kept).
