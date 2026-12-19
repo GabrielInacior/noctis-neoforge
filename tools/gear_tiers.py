@@ -466,7 +466,8 @@ def shape_legs(half, line, tier):
     rows = [list(r) for r in half]
     for y, r in enumerate(rows):
         tok = LEG_TOKEN[prof[y]]
-        want = [tok[0] == '1', tok[1] == '1', tok[2] == '1' or y <= FAULD[tier] or y == 0, y <= FAULD[tier] or y == 0 or (TAB[tier] is not None and y <= TAB[tier])]
+        tab = TAB_LINE.get(line, TAB)[tier]
+        want = [tok[0] == '1', tok[1] == '1', tok[2] == '1' or y <= FAULD[tier] or y == 0, y <= FAULD[tier] or y == 0 or (tab is not None and y <= tab)]
         for x in range(4):
             if want[x]:
                 if r[x] in '.':
@@ -490,6 +491,13 @@ def shape_boots(half, line, tier):
                     rows[y][x] = _fill(rows[y], x, 'a' if y == 7 else 'b')
             else:
                 rows[y][x] = '.'
+    for y, pat in enumerate(BOOT_SHAFT.get(line, [])):
+        for x in range(4):
+            if pat[x] == 'x':
+                if rows[y][x] == '.':
+                    rows[y][x] = _fill(rows[y], x, 'b')
+            else:
+                rows[y][x] = '.'
     for y in range(BOOT_TOP[tier]):
         rows[y] = ['.'] * 4
     top = BOOT_TOP[tier]
@@ -509,7 +517,7 @@ def shape_helmet(half, line, tier):
     if line not in SETS:
         return half
     if line not in OWN_CHIN:
-        half = half[:7] + [CHIN_ROW[tier]] + half[8:]
+        half = half[:7] + [CHIN_STYLE.get(line, CHIN_ROW)[tier]] + half[8:]
     # a helmet is never squat: eight filled rows (ten with the outline) against ten columns; a plain one gets a cheek flap row
     filled = [i for i, r in enumerate(half) if r.strip('.')]
     if len(filled) < 8 and not half[8].strip('.') and not half[0].strip('.'):
@@ -590,9 +598,9 @@ def boots(line, tier):
 
 
 try:
-    from armour_sets import SETS, LEG_PROFILE, BOOT_FOOT  # noqa: E402  the bloodlines' own drawings
+    from armour_sets import SETS, LEG_PROFILE, BOOT_FOOT, TAB_LINE, BOOT_SHAFT, CHIN_STYLE  # noqa: E402  the bloodlines' own drawings
 except ImportError:
-    SETS, LEG_PROFILE, BOOT_FOOT = {}, {}, {}
+    SETS, LEG_PROFILE, BOOT_FOOT, TAB_LINE, BOOT_SHAFT, CHIN_STYLE = {}, {}, {}, {}, {}, {}
 
 MAKE = {'helmet': helmet, 'chestplate': chest, 'leggings': legs, 'boots': boots}
 

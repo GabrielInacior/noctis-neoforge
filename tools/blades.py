@@ -421,6 +421,13 @@ SIG = dict(vesper=sig_vesper, strigoi=sig_strigoi, lilin=sig_lilin, draugr=sig_d
 OWN_ETERNAL = set(SIG) - {'strigoi'}
 
 
+# round ten: the Ascendant tier changes the edge geometry (notches and swells along the blade), the Exalted and Eternal add their SIG feature
+EDGE = dict(vesper=[(22, -2, 'L')], strigoi=[(20, 2, 'D')], lilin=[(18, -2, 'L'), (22, -2, 'L')], draugr=[(18, 2, 'D'), (20, -2, 'L')],
+            frost=[(20, -2, 'L'), (24, 2, 'L')], moonhowl=[(18, 2, 'D'), (22, 2, 'D')], bloodmaw=[(24, -2, 'L')], thornhide=[(20, -2, 'L')],
+            dawn=[(18, -2, 'L'), (20, -2, 'L'), (22, -2, 'L')], gunwarden=[(24, -2, 'L')], arcanum=[(22, -2, 'W'), (22, 2, 'W')],
+            nightblade=[(22, 2, 'D'), (24, -2, 'L')])
+
+
 def paint(cells, mats):
     """Fill, then a dark outline around the whole shape (the lit up-left sides one step lighter, as in vanilla)."""
     im = Image.new('RGBA', (16, 16))
@@ -464,6 +471,9 @@ def blade(line, tier):
     global _LINE
     _LINE = line
     sw = DESIGN[line](tier)
+    if tier >= 2:
+        for a, c, ch in EDGE[line]:
+            sw.at(a, '%d%s' % (c, ch))
     if tier >= 3:
         SIG[line](sw, tier)
     return paint(sw.cells(), materials(line, tier))
