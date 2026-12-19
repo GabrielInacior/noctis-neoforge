@@ -85,6 +85,10 @@ Nothing was built or run. The items below were **inferred from the code**; each 
 - [ ] `aldric_audience`, `*_pre`, `*_post` and the Limiar place scenes cannot be opened in game (104 of 332 scripts, see the plan).
 
 Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` section 3.
+## Texture round ten (19/12/2026, branch wt/textures)
+
+Family 1 (weak list and same-mask audit): implemented in `tools/blades.py`, `tools/tex9_polearms.py`, `tools/tex9_inlays.py`, `tools/mask_audit.py`. Observed on 5x and 10x sheets next to vanilla swords, hoe, axe and terracotta (`docs/gallery/tex10-blades.png`, `tex10-polearms.png`). Not yet verified in the real client: the new blades and scythes in hand (the held models in `tools/held.py` were built for the old silhouettes, see family 3), the strigoi inlay in a court.
+
 ## Texture round nine (19/12/2026, branch wt/textures)
 
 Weak list and family 1 (scythes, sickles, axes, lances, scrolls, guns, crossbows, blade guards, dust, seeds, charms). Implemented: `tools/tex9_polearms.py`, `tex9_scrolls.py`, `tex9_trinkets.py`, `tex8_guns.py`, `tex7_bows.py`, `blades.py`, ledger helper `tex9_ledger.py`. Measured: `compare.py` items 534 PASS, blocks 497 (before 511 and 497); the eight scythes and axes still FAIL `area+ iso- coh+` against the 51 px hoe (a scythe needs length). `check.py` and `i18n_check.py` clean. Observed on 8x to 12x sheets next to vanilla (`docs/gallery/tex9-f0-weapons.png`, `tex9-f1-scrolls-dust.png`) and in the real client (`-PnoctisShowcase=tex5`): hotbar and inventory at 1:1 with the scythes, lances, crossbow, scroll and paper beside iron axe and hoe, and the dropped items on grass seen from above; they read as what they are. Not verified in game: the held 3D models of the scythes, crossbows and guns are separate builds (`tools/held.py`) and were not changed; the dust, seeds and charm icons were redrawn after the client launched, so they were only seen on sheets; the socket overlays of the redrawn weapons in the socketing screen; the other 60 blade icons and the four rune ladders in game.

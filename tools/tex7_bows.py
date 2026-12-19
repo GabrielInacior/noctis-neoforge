@@ -206,6 +206,11 @@ def crossbow(style, state, bolt=None):
 
 
 def crossbow_images():
+    import tex10_crossbows  # round ten: the crossbows are drawn there (stock, trigger, stirrup, magazine), see its docstring
+    return tex10_crossbows.images()
+
+
+def crossbow_images_round7():
     out = {}
     for n, style in (("hunters_crossbow", "hunter"), ("gehenite_arbalest", "arbalest")):
         out[n + "_standby"] = crossbow(style, "standby")

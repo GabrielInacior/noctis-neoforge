@@ -72,10 +72,13 @@ def strigoi(u, v):
         return "j"
     if 4.2 <= r < 5.4:
         return "l" if u + v < 0 else "m"
-    for s in (1, -1):
-        t = s * v          # distance from the middle towards the ring along the fang
-        if 1.8 <= t < 4.4 and abs(u) < (t - 1.8) * .55 + .2:
+    for s in (1, -1):           # round ten: two long fangs with a wide base (round nine's were a one pixel scratch), and a short tooth either side of the gem
+        t = s * v
+        if 1.7 <= t < 4.4 and abs(u) < (t - 1.7) * .62 + .5:
             return "h" if u < 0 else "l"
+        t = s * u
+        if 2.0 <= t < 3.8 and abs(v) < (t - 2.0) * .35 + .3:
+            return "m"
     return None
 
 
