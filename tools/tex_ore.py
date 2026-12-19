@@ -55,28 +55,28 @@ KIND = {
 LAYOUT_KEY = {"deepslate_silver_ore": "silver_ore", "deepslate_bloodstone_ore": "bloodstone_ore", "deepslate_sunstone_ore": "sunstone_ore",
               "deepslate_moonsteel_ore": "moonsteel_ore", "blackstone_cinnabar_ore": "cinnabar_ore"}
 # host luminance overrides (the near-black hosts are lifted) and their stone grain
-HOST_L = {"abyssal_coal_ore": 36, "abyssal_diamond_ore": 36, "abyssal_gold_ore": 38, "abyssal_iron_ore": 36, "cinder_opal_ore": 34,
-          "gehenite_ore": 34, "royal_garnet_ore": 36, "veil_silver_ore": 38, "umbral_quartz_ore": 40, "blackstone_cinnabar_ore": 36,
-          "hemolite_ore": 44, "cinnabar_ore": 62}
+HOST_L = {"abyssal_coal_ore": 66, "abyssal_diamond_ore": 58, "abyssal_gold_ore": 54, "abyssal_iron_ore": 52, "cinder_opal_ore": 50,
+          "gehenite_ore": 64, "royal_garnet_ore": 64, "veil_silver_ore": 66, "umbral_quartz_ore": 68, "blackstone_cinnabar_ore": 52,
+          "hemolite_ore": 68, "cinnabar_ore": 70}
 
 SHAPES = {
     "lumps": [[".##.", "####", "####", ".##."], ["###", "####", "####", ".##"], [".###.", "#####", "#####", ".###."], ["##.", "###", "###", ".#."]],
     "shards": [["#..", "##.", ".##", "..#", "..#"], ["..#", ".##", "##.", "#..", "#.."], ["#.", "##", ".#", ".#"], [".#", "##", "#.", "#."]],
     "nuggets": [[".##", "###", "##."], ["##.", "###", ".#."], ["###", "###"], ["##", "##"]],
     "pods": [[".#####.", "#######", "######."], ["######", ".#####", "..##.."], ["#####.", ".#####"], ["##", "##"], ["##."]],
-    "dots": [["##", "#."], [".#", "##"], ["#"], ["##"], ["#", "#"]],
+    "dots": [["###", "##."], [".##", "###"], ["##", "##"], ["##", "#."], ["#", "#"]],
     "teardrops": [[".#.", "###", "###", ".#."], ["##", "##", "##", ".#"], [".#", "##", "##", ".#"], ["##", "##", ".#"]],
-    "sparkles": [[".#.", "###", ".#."], [".#.", "###", ".#."], ["#"], ["#"]],
+    "sparkles": [[".#.", "###", ".#."], [".##.", "####", ".##."], [".#.", "###", ".#."], ["#"], ["#"]],
     "gems": [[".##.", "####", "####", ".##."], ["###.", "####", "####", ".###"]],
     "plates": [["#####", "#####", ".####"], ["####", "####"], ["######", ".#####"], ["###", "###"]],
     "crust": [["####", ".##."], ["###", "###"], ["##", "#."], ["#"]],
 }
-COUNT = {"lumps": (6, 0), "shards": (8, 2), "nuggets": (5, 3), "pods": (3, 4), "dots": (11, 3), "teardrops": (7, 0), "sparkles": (4, 4),
-         "veins": (1, 0), "gems": (3, 1), "plates": (4, 3), "crust": (5, 6)}
+COUNT = {"lumps": (8, 1), "shards": (10, 3), "nuggets": (7, 4), "pods": (4, 5), "dots": (9, 4), "teardrops": (9, 1), "sparkles": (6, 4),
+         "veins": (1, 0), "gems": (4, 2), "plates": (6, 4), "crust": (7, 7)}
 
 
 def host_levels(name, sd):
-    return S.solid(5, sd, [.16, .3, .3, .16, .08], 1.9, .15, 2.2)
+    return S.solid(5, sd, [.2, .26, .26, .18, .1], 1.05, .55, 2.5)
 
 
 def host_pal(name):
@@ -85,7 +85,7 @@ def host_pal(name):
     tgt = HOST_L.get(name, L)
     h = np.clip(h * (tgt / max(L, 1)), 0, 255)
     k = max(tgt, 50) / 100.0
-    lums = [max(6, int(tgt + d * k)) for d in (-17, -8, 0, 9, 18)]
+    lums = [max(6, int(tgt + d * k)) for d in (-22, -11, 0, 11, 22)]
     dk = tuple(np.clip(h * .55, 0, 255))
     lt = tuple(np.clip(h + (255 - h) * .38, 0, 255))
     return S.rgbs(ramp3(lums, "#%02x%02x%02x" % tuple(int(v) for v in dk), "#%02x%02x%02x" % tuple(int(v) for v in h), "#%02x%02x%02x" % tuple(int(v) for v in lt), sat=.95))

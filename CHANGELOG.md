@@ -54,6 +54,50 @@ A vampire of Blood Level 18 or more can now reach Maren's court, break it or bef
 
 - New pages: `docs/LORE.md` (premise, history, the 13 Elders, the Tessera, the oath resolved as the Verdict, kill, betray and befriend as paths on the Nemesis chart, endings), `docs/WORLD_MAP.md` (Gehena for vampires, the Limiar for werewolves, hunters on the Overworld day side, a re-homing plan that adds and does not move) and `docs/PLAN_NEMESIS_CORE.md` (eight phases, with the claims of an outside review checked against the code).
 - Nothing in the game changed. Status: **designed**, not built, not run. The checks of the review are read from the code (file and line in the plan), not observed in a client.
+## Texture round four: soft decor and trapdoors (19/12/2026)
+
+- **Implemented:** `tools/tex_cloth.py` also grains the coffin pillows and linings, decor hide, violet, teal and wax and the hunting spoils hide (15 faces), and the 8 trapdoors (a three-level vertical wood grain over the old frame, holes kept).
+- **Measured:** soft decor 0 to 12 of 20 PASS, trapdoors 0 to 1 of 8 (five more within 0.3 of the threshold, all `tones+`), blocks 445 to 458 of 892.
+- **Weak:** the trapdoors still lack vanilla's dark frame outline and lit inner edge. Not verified in the game.
+
+## Texture round four: 78 cloth faces with a woven grain (19/12/2026)
+
+- **Found by the comparative:** cloth and rugs passed 5 of 115. The plain faction cloths were 3 to 6 colours in flat stripes (vanilla wool: 9 colours, 2 pixel clusters).
+- **Implemented:** `tools/tex_cloth.py` keeps each face's design (stripes, borders, rug patterns) and lays a five-level woven grain over every region (a Markov field, longer along the weft, a seed per face, gentler on dark rules). 78 faces: cloth, carpet, awning, rug centre, corner and edge, hall canvas, silk, rug and binding, tent canvas, fringe and rope, velvet, rope. The old faces are in `tools/cloth_src/`.
+- **Measured:** cloth and rugs 5 to 15 of 115 PASS; blocks overall 431 to 445 of 892. Roles corrected: ice and snow now only holds ice and snow (6 faces), the cauldron faces are metal.
+- **Where metric and eyes disagree:** the 80 patterned rugs, carpets and awnings still fail `span+` and `contr+` because a ring, border or emblem is wider than anything on plain wool; they read as woven carpet next to the wool, which is the point of a faction rug. Not counted as 1:1.
+- **Not verified:** nothing seen in the game.
+
+## Texture round four: 26 chandelier and altar icons, the return stone, nine rings (19/12/2026)
+
+- **Found by the comparative:** the 13 grand chandelier and 13 oath altar block-item icons were 249 pixel opaque squares (a dark backdrop with a drawing on it), vanilla's block items are silhouettes. Block items passed 2 of 33.
+- **Implemented:** `tools/icon_art4.py`: three chandelier forms (cross bar, ring on three chains, two tiers) and three altar forms (basin on a column, slab with gem and candles, tripod brazier) dealt over the 13 factions with the faction's own metal and flame colour (`FAC`), a standing stone for the hall return stone, and nine rings (garnet, iolite, king's, sanguine, silver seal, howler's band, cinder opal, vermilion, veil silver) each with a shaded band, a hole and a head of its own.
+- **Measured:** block items 2 to 22 of 34 PASS; rings and charms 15 to 18 of 74 (the metrics there want mottled, flatter-outlined sprites, see below).
+- **Tried and reverted:** softening the near-black rim of 211 charm, book and rune icons to a dark shade of their own colour (vanilla's rim is -45 against ours -100). The sheets looked better, the comparative went down by 6 PASS (other metrics moved), so it was not kept. The metrics and the eye disagree on this one.
+- **Not verified:** nothing seen in the game.
+
+## Texture round four: armour palettes, six weapon silhouettes, four guns (19/12/2026)
+
+- **Implemented:** `tools/icon_quant.py` merges the two nearest tones (weighted by the pixels they cover) until an armour icon holds 8 colours; 144 of the 260 armour icons changed, silhouette, outline, light direction and emblem untouched (the change is invisible at 1x). Last stage for the armour after `gear_tiers.py` (`python tools/icon_quant.py --limit 8`).
+- **Measured** (comparative, PASS of 65): helmets 28 to 51, chestplates 30 to 53, leggings 28 to 49, boots 51 to 56 (vanilla armour holds 5 to 9 colours, ours 9 to 12 before).
+- **Implemented:** `tools/icon_art4.py` with `tools/icon_lib.py`: silver brand, twin kukris (two curved blades side by side), skullsplitter (a half-moon bit and a back spike), ripper cleaver (a slab with a hole and teeth), grave greatsword (bone guard, skull pommel), moonhowl glaive, sunlance, and four guns (ember pistol, double-barrel, eclipse handcannon, dragonmouth) as a diagonal barrel on a grip that drops straight down.
+- **Measured:** firearms 0 to 5 of 8 PASS, sword lines 59 to 56 of 68 (the silver brand and the greatsword now sit outside on one more metric), axes 1 of 2, polearms 1 of 2. Weak: the flintlock and silver flintlock keep a Y shaped cock; the sunlance head touches the right edge; `skullsplitter` is still 25 percent over vanilla's area.
+- **Not verified:** nothing seen in the game; held 3D models are separate files and were not touched.
+
+## Texture round four: 24 ores denser (19/12/2026)
+
+- **Implemented:** `tools/tex_ore.py`: host stone from five levels with shorter runs (cluster size toward vanilla's 1.6 to 2.5), dark abyssal, blackstone, gehenite and umbral hosts lifted to luminance 50 to 70 (they were 36), more and bigger pieces per ore (dots and sparkles now 2 to 3 pixel pieces).
+- **Measured** (comparative, ores): PASS 3 to 15 of 24 (strict 1). Still failing: gehenite, saltpetre, cinder opal, abyssal coal, umbral quartz (soft steps, ramp too short on the dark hosts).
+- **Observed** on `docs/gallery/tex4-ores.png` (all 24 next to iron, deepslate iron, diamond, gold, redstone, lapis): the density is now close to vanilla's, the dark ores are still the weakest. Not seen in the game.
+
+## Texture round four: the Minecraft comparative, faction glass, raw silver, lamps, gehenite, vertebra, howl stone (19/12/2026)
+
+- **Implemented:** `tools/compare.py` and `tools/compare_roles.py`, the gate for all texture and icon work: every block face and item icon is matched to a vanilla role, measured against vanilla's p10 to p90 band for that role and given PASS or FAIL (PASS = no further from the band than 90 percent of vanilla's own textures of that role). Sheets (ours and the counterpart at 8x and 1:1) in `docs/gallery/compare/` (`index.html`, `report.csv`), totals and the FAIL list worst first in `docs/COMPARE_REPORT.md`.
+- **Measured** before any painting: blocks 390 PASS of 886 measured (54 strict, no metric outside the band), items 440 PASS of 817 measured (59 strict); 267 socket overlays have no vanilla analogue.
+- **Implemented:** `tools/tex_misc.py` (raw silver, spirit lamp, lantern fungus, thornglow bulb, gehenite block, vertebra block and top, howl stone side and top with the old glyph kept, glasswillow leaves with three sparkle frames and the mcmeta unchanged) and `tools/tex_glass.py` (13 faction stained glass faces, 14 pane edges, 13 lantern glass faces). Stained glass is one tint in RGB as in vanilla (frame and gleams live in alpha) with the faction emblem cut to two tones plus a drop shadow; pane edges are vanilla's two pixel strip; lantern glass is a seven tone glow with the old symbol. Old glass faces are kept in `tools/glass_src/`.
+- **Measured** (glass, after): glass and panes PASS 0 to 14 of 45 (the pane edges pass strictly; the emblem faces still fail span and contrast on purpose, vanilla's stained glass is a flat colour and 13 flat colours would be the same block recoloured), lantern glass 2 to 13 of 21.
+- **Observed** on sheets only (`docs/gallery/tex4-blocks-lamps-bone.png`, `docs/gallery/compare/`). The in-game check of round four stalled (client hung while loading) and is **not verified**.
+
 ## Texture round three: five crystal blocks and three metal blocks (19/12/2026)
 
 - **Implemented:** `tools/tex_crystal.py`: pale, rime, void, vein and ember crystal blocks are facet cells from the cobble sampler (prisms, diagonal ice shards, big violet planes, cracked rubies, molten lumps; one tone off per cell, lit toward the upper left, a rim only one or two tones darker, three glint crosses each) instead of outlined drawings with near-black lines and white highlight lines. Moonsteel, silver and vermilion blocks are plates from the brick sampler (bevel, brushed streaks, rivets as a dark pixel with a lit neighbour, a layout each). The `_s`, `_glow` and `_glow_s` companions of the crystals are rewritten from the new tones (old smoothness 235 kept; brightest 26 to 44 percent form the overlay and emit at 254, next tier 190, the rest 110; ember keeps only the overlay) as a side effect of the spec function, so run it against the real texture folder.
