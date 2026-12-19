@@ -59,6 +59,18 @@ add("sorrow_ice", "#6e7bbd", OI, lambda sd: _ice(sd, streaks=[(2, 3, "rrrr"), (9
 add("packed_sorrow_ice", "#7987cc", OI, lambda sd: _ice(sd, amp=1.5, w=.8, streaks=[(5, 1, "rrrr"), (1, 9, "rrr"), (11, 6, "rrrr")], cracks=[(8, 3, "rdr"), (3, 12, "rrd")]))
 add("rime_snow_block", "#e7f0f8", (-9, -5, -2, 1, 4), lambda sd: S.solid(5, sd, [.12, .3, .32, .18, .08], .6, .6, 1.9), sat=.8)
 
+# round three: the illustrated organic faces that round two left (their glow pixels keep their positions and colours)
+_VF = SO.emit_from_files("veined_flesh")
+EMIT["veined_flesh"] = [(x, y, c or (255, 58, 74), e) for x, y, c, e in _VF]
+add("veined_flesh", "#951d33", O6, lambda sd: S.cobble(6, sd, [(2, 2), (9, 1), (14, 5), (5, 8), (11, 10), (1, 12), (8, 14)], mortar=(1, 0, 0), base=3.2, light=1.0, jh=.5, jv=.5, temp=1.5,
+    tone_jitter=.6, fixed={(x, y): 0 for x, y, _, _ in _VF}))
+add("marrow_block", "#d8c08a", (-34, -21, -9, 3, 14, 26), lambda sd: S.solid(6, sd, [.08, .14, .22, .26, .2, .1], .7, .7, 1.9,
+    fixed=merge(*[put([(x, y), (x + 1, y), (x, y + 1)], 0) for (x, y) in ((3, 2), (10, 4), (6, 9), (13, 12), (1, 13))], *[put([(x + 1, y + 1)], 1) for (x, y) in ((3, 2), (10, 4), (6, 9), (13, 12), (1, 13))])))
+_PO = SO.emit_from_files("profane_obsidian")
+EMIT["profane_obsidian"] = [(x, y, c or (199, 39, 59), e) for x, y, c, e in _PO]
+add("profane_obsidian", "#2a1d40", (-22, -13, -5, 3, 16, 38), lambda sd: S.solid(6, sd, [.24, .3, .22, .13, .08, .03], 1.2, 1.2, 1.5,
+    fixed={(x, y): 0 for x, y, _, _ in _PO}))
+
 FACES = list(REC)
 
 
