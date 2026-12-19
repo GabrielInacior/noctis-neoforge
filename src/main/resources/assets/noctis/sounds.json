@@ -5034,5 +5034,95 @@
         "stream": true
       }
     ]
+  },
+  "lord.10.spawn": {
+    "subtitle": "subtitles.noctis.lord.10.spawn",
+    "sounds": [
+      "noctis:lord/10.spawn_1"
+    ]
+  },
+  "lord.10.ambient": {
+    "subtitle": "subtitles.noctis.lord.10.ambient",
+    "sounds": [
+      "noctis:lord/10.ambient_1"
+    ]
+  },
+  "lord.10.hurt": {
+    "subtitle": "subtitles.noctis.lord.10.hurt",
+    "sounds": [
+      "noctis:lord/10.hurt_1"
+    ]
+  },
+  "lord.10.death": {
+    "subtitle": "subtitles.noctis.lord.10.death",
+    "sounds": [
+      "noctis:lord/10.death_1"
+    ]
+  },
+  "lord.10.warning": {
+    "subtitle": "subtitles.noctis.lord.10.warning",
+    "sounds": [
+      "noctis:lord/10.warning_1"
+    ]
+  },
+  "lord.11.spawn": {
+    "subtitle": "subtitles.noctis.lord.11.spawn",
+    "sounds": [
+      "noctis:lord/11.spawn_1"
+    ]
+  },
+  "lord.11.ambient": {
+    "subtitle": "subtitles.noctis.lord.11.ambient",
+    "sounds": [
+      "noctis:lord/11.ambient_1"
+    ]
+  },
+  "lord.11.hurt": {
+    "subtitle": "subtitles.noctis.lord.11.hurt",
+    "sounds": [
+      "noctis:lord/11.hurt_1"
+    ]
+  },
+  "lord.11.death": {
+    "subtitle": "subtitles.noctis.lord.11.death",
+    "sounds": [
+      "noctis:lord/11.death_1"
+    ]
+  },
+  "lord.11.warning": {
+    "subtitle": "subtitles.noctis.lord.11.warning",
+    "sounds": [
+      "noctis:lord/11.warning_1"
+    ]
+  },
+  "lord.12.spawn": {
+    "subtitle": "subtitles.noctis.lord.12.spawn",
+    "sounds": [
+      "noctis:lord/12.spawn_1"
+    ]
+  },
+  "lord.12.ambient": {
+    "subtitle": "subtitles.noctis.lord.12.ambient",
+    "sounds": [
+      "noctis:lord/12.ambient_1"
+    ]
+  },
+  "lord.12.hurt": {
+    "subtitle": "subtitles.noctis.lord.12.hurt",
+    "sounds": [
+      "noctis:lord/12.hurt_1"
+    ]
+  },
+  "lord.12.death": {
+    "subtitle": "subtitles.noctis.lord.12.death",
+    "sounds": [
+      "noctis:lord/12.death_1"
+    ]
+  },
+  "lord.12.warning": {
+    "subtitle": "subtitles.noctis.lord.12.warning",
+    "sounds": [
+      "noctis:lord/12.warning_1"
+    ]
   }
 }

@@ -71,7 +71,11 @@ final class NemesisCommand {
                             .then(
                                 argument("how", StringArgumentType.word())
                                     .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("slain", "stolen", "given"), b))
-                                    .executes(c -> compactGrant(c.getSource(), StringArgumentType.getString(c, "how")))))
+                                    .executes(c -> compactGrant(c.getSource(), StringArgumentType.getString(c, "how"), Seat.MAREN))
+                                    .then(
+                                        argument("elder", StringArgumentType.word())
+                                            .suggests((c, b) -> SharedSuggestionProvider.suggest(SLUGS, b))
+                                            .executes(c -> compactGrant(c.getSource(), StringArgumentType.getString(c, "how"), elder(c.getSource(), StringArgumentType.getString(c, "elder")))))))
                     .then(literal("clear").executes(c -> compactClear(c.getSource()))))
             .then(
                 literal("seat")
@@ -80,7 +84,19 @@ final class NemesisCommand {
                         literal("summon")
                             .executes(c -> seatSummon(c.getSource(), true))
                             .then(literal("receiving").executes(c -> seatSummon(c.getSource(), true)))
-                            .then(literal("siege").executes(c -> seatSummon(c.getSource(), false))))));
+                            .then(literal("siege").executes(c -> seatSummon(c.getSource(), false)))
+                            .then(
+                                argument("elder", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(SLUGS, b))
+                                    .executes(c -> seatSummon(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder")), true))
+                                    .then(literal("receiving").executes(c -> seatSummon(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder")), true)))
+                                    .then(literal("siege").executes(c -> seatSummon(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder")), false)))))
+                    .then(
+                        literal("enter")
+                            .then(
+                                argument("elder", StringArgumentType.word())
+                                    .suggests((c, b) -> SharedSuggestionProvider.suggest(SLUGS, b))
+                                    .executes(c -> seatEnter(c.getSource(), elder(c.getSource(), StringArgumentType.getString(c, "elder"))))))));
   }
 
   static int compactShow(CommandSourceStack src) {
@@ -97,7 +113,16 @@ final class NemesisCommand {
     }
   }
 
-  static int compactGrant(CommandSourceStack src, String how) {
+  static final List<String> SLUGS = List.of("maren", "rada", "naamah", "steinar");
+
+  /** The Elder a command names, or Maren (with the failure said) when the name is not one. */
+  static Seat.Spec elder(CommandSourceStack src, String slug) {
+    for (var s : Seat.ALL) if (s.slug().equals(slug.toLowerCase(Locale.ROOT))) return s;
+    fail(src, T.tr("§cNo Elder is called %s. Try maren, rada, naamah or steinar.", slug));
+    return Seat.MAREN;
+  }
+
+  static int compactGrant(CommandSourceStack src, String how, Seat.Spec elder) {
     try {
       var p = src.getPlayerOrException();
       int h = Compact.howOf(how);
@@ -105,7 +130,7 @@ final class NemesisCommand {
         fail(src, T.tr("§cThe three paths are slain, stolen and given."));
         return 0;
       }
-      return Compact.award(p, Seat.LINE, h) ? 1 : 0;
+      return Compact.award(p, elder.line(), h) ? 1 : 0;
     } catch (CommandSyntaxException e) {
       fail(src, T.tr("§cOnly a player can ask."));
       return 0;
@@ -126,8 +151,22 @@ final class NemesisCommand {
   }
 
   static int seatSummon(CommandSourceStack src, boolean receiving) {
+    return seatSummon(src, Seat.MAREN, receiving);
+  }
+
+  /** Opens the Seat room of a Gehena Elder for the operator, as the key would (SeatArena). */
+  static int seatEnter(CommandSourceStack src, Seat.Spec elder) {
     try {
-      var boss = Seat.summon(src.getPlayerOrException(), receiving);
+      return SeatArena.enter(src.getPlayerOrException(), elder) ? 1 : 0;
+    } catch (CommandSyntaxException e) {
+      fail(src, T.tr("§cOnly a player can ask."));
+      return 0;
+    }
+  }
+
+  static int seatSummon(CommandSourceStack src, Seat.Spec elder, boolean receiving) {
+    try {
+      var boss = Seat.summon(src.getPlayerOrException(), elder, receiving);
       return boss == null ? 0 : 1;
     } catch (CommandSyntaxException e) {
       fail(src, T.tr("§cOnly a player can ask."));

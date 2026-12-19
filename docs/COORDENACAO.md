@@ -1,5 +1,12 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 4 (parte 1): Rada, Naamah, Steinar, herdeiro e Órfãos
+
+- **O que**: `Seat` generalizado por `Spec` (quatro Anciãos), `SeatArena` (salas de bolso na dimensão do Salão abertas por Cellar Key, Verdant Seal e Unpaid Writ, só em Gehena), `SeatKit` (arsenal de cada um), `SeatText`, `Dread` tipos 10 a 12, escolha do herdeiro (`@heir`), coroa na pirâmide de Clãs, Órfãos (trono vazio por 3 dias, Vingador), correção da caçada de Maren (`Seat.ahead`), itens, rigs, sons, ovos, diálogos `scenes_elder_*.py`.
+- **Rede**: registrador 9 para 10 (`NemesisNet.Card.heir`).
+- **Fora desta parte**: o Veredito no Salão (outro commit), portas físicas nas estruturas de Gehena (as estruturas são de outra árvore; hoje as chaves abrem as salas).
+- **Reproduzir**: `/noctis nemesis compact grant how elder`, `seat enter rada`, GameTest `ElderSeatTest`.
+
 ## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 3 (fatia): abdicação, herdeiro e livro-razão
 
 - **O que**: `Seat.succession` (sete dias depois do presente a Anciã abdica; o herdeiro é a maior pretensão entre os capitães de posto 5), `Rec.heir` (+25 em disputas), estado 5 do Ancião, `Nemesis.dailyTick` chama a sucessão, linhas do livro-razão no Diário, `SuccessionTest`.

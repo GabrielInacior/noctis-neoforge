@@ -133,6 +133,10 @@ Built: the abdication seven days after a gift, the heir (`Rec.heir`, +25 in cont
 
 **Tests:** `NemesisTest` for the XP table; `QuestTest` for the Succession family; `DialogueTest` for each opener; `tools/dialogue_check.py --reach` allowlist shrinks to place and Masquerade scenes.
 
+### Phase 4 progress (19/12/2026)
+
+Part 1 is built: the three Seats as code-built pocket rooms opened by keys (no change to Gehena structure NBT, which another worktree owns; the physical door is the weak spot), the three Elder kits, the three paths for each, the heir choice, the crown mark, the Orphaned effects and the Maren hunt fix. Part 2 (the Verdict, the Corona completing, the Vault) is listed below and is described in `docs/TESTING.md` as it lands. Weak spots: prop shapes reuse existing Fx shapes with new palettes; the tile glyph icons for the new items are murky at 16 px.
+
 ### Phase 4: the vampire pact complete
 
 **What the player gets:** the three Gehena Seats, the three sleeping Elders, the Verdict, the Vault and the ending. A vampire can finish the story.

@@ -22,7 +22,7 @@ final class Compact {
 
   static final int NONE = 0, SLAIN = 1, STOLEN = 2, GIVEN = 3;
   /** The lines whose Tessera can be earned today, as bloodline ids. Each gets an item {@code tessera_<id>}. */
-  static final String[] OBTAINABLE = {"vesper"};
+  static final String[] OBTAINABLE = {"vesper", "strigoi", "lilin", "draugr"};
 
   static String id(int how) {
     return switch (how) {
@@ -107,23 +107,25 @@ final class Compact {
 
   /** The Elder of a faction's House, or null when it has none that is built yet. Phase 4 and later fill in the others. */
   static String elderName(int faction) {
-    return faction == Seat.FACTION ? "Countess Maren" : null;
+    var s = Seat.ofFaction(faction);
+    return s == null ? null : s.name();
   }
 
   /** One line under the Order of a Clans screen: where the House's Elder stands. Empty when the House has no Elder in the game yet. */
   static Component elderLine(NemesisData d, int faction) {
     var name = elderName(faction);
     if (name == null) return Component.empty();
+    Component who = T.tr(name);
     return switch (d.elder[faction]) {
-      case Seat.DEAD -> T.tr("%s, Elder of the House, is dead. The Seat is a bare room.", name);
-      case Seat.ROBBED -> T.tr("%s, Elder of the House, was robbed of her Tessera. She is awake, and she knows who.", name);
-      case Seat.KIN -> T.tr("%s, Elder of the House, has named you kin and sits at her table, waiting for her heir.", name);
+      case Seat.DEAD -> T.tr("%s, Elder of the House, is dead. The Seat is a bare room.", who);
+      case Seat.ROBBED -> T.tr("%s, Elder of the House, was robbed of the Tessera. The Elder is awake, and knows who.", who);
+      case Seat.KIN -> T.tr("%s, Elder of the House, has named you kin and waits at the table for an heir.", who);
       case Seat.ABDICATED -> {
         var heir = Seat.heir(d, faction);
-        yield heir == null ? T.tr("%s, Elder of the House, has abdicated and keeps her chair by the fire.", name) : T.tr("%s, Elder of the House, has abdicated. %s is her heir.", name, heir.name);
+        yield heir == null ? T.tr("%s, Elder of the House, has abdicated and keeps a chair by the fire.", who) : T.tr("%s, Elder of the House, has abdicated. %s is the heir.", who, heir.name);
       }
-      case Seat.SPENT -> T.tr("%s, Elder of the House, has given up the chase and keeps to her chair.", name);
-      default -> T.tr("%s, Elder of the House, keeps her Seat at the manor, above the Prince.", name);
+      case Seat.SPENT -> T.tr("%s, Elder of the House, has given up the chase and keeps to the chair.", who);
+      default -> T.tr("%s, Elder of the House, keeps the Seat above the Prince.", who);
     };
   }
 
@@ -144,20 +146,21 @@ final class Compact {
       var lines = new java.util.ArrayList<Component>();
       Component state;
       if (obtainable(line)) {
-        int f = line == Seat.LINE ? Seat.FACTION : -1;
+        var elder = Seat.ofLine(line);
+        int f = elder == null ? -1 : elder.faction();
         state = f < 0 ? Component.empty() : elderLine(d, f);
         if (how != NONE)
           lines.add(switch (how) {
             case SLAIN -> T.tr("You broke the Tessera from the Seat after a siege. It is cracked and red in the Hall.");
-            case STOLEN -> T.tr("You lifted the Tessera from her hand while she slept. It is veiled in the Hall.");
-            default -> T.tr("She gave you the Tessera freely. It is clear and steady in the Hall.");
+            case STOLEN -> T.tr("You lifted the Tessera while the Elder slept. It is veiled in the Hall.");
+            default -> T.tr("The Elder gave you the Tessera freely. It is clear and steady in the Hall.");
           });
         else {
-          lines.add(T.tr("Kill: break the Court of her House and strike her down at the Seat."));
-          lines.add(T.tr("Betray: turn a Nemesis of her House, help it to the Prince's seat, and have it open the Seat while she sleeps."));
-          lines.add(T.tr("Befriend: be held in esteem, and give her three things: your words, a mirror, and the answer she asks."));
+          lines.add(T.tr("Kill: break the Court of the House and strike the Elder down at the Seat."));
+          lines.add(T.tr("Betray: turn a Nemesis of the House, help it to the Prince's seat, and have it open the Seat while the Elder sleeps."));
+          lines.add(chapterBefriend(line));
         }
-        if (bond(p, line) > 0 && how == NONE) lines.add(T.tr("Bond with the Countess: stage %s of 3.", bond(p, line)));
+        if (bond(p, line) > 0 && how == NONE) lines.add(T.tr("Bond with %s: stage %s of 3.", T.tr(ELDERS[line]), bond(p, line)));
         if (f >= 0) moleLines(p, d, f, lines);
         // the ledger: what the chart recorded of the Elder, in order
         if (f >= 0)
@@ -165,7 +168,7 @@ final class Compact {
             if (e.faction == f && (e.kind == NemesisData.Chron.ELDER_FELL || e.kind == NemesisData.Chron.ELDER_GAVE || e.kind == NemesisData.Chron.ELDER_ROBBED || e.kind == NemesisData.Chron.ELDER_ABDICATED))
               lines.add(T.tr("Day %s: %s", e.time / Nemesis.DAY, Nemesis.line(e)));
         int nights = Noctis.data(p).getIntOr(Seat.HUNT, 0);
-        if (nights > 0) lines.add(T.tr("She is hunting you. %s more nights before the House gives it up.", nights));
+        if (nights > 0) lines.add(T.tr("The Elder is hunting you. %s more nights before the House gives it up.", nights));
       } else {
         state = T.tr("The Seat of %s is not open yet.", T.tr(ELDERS[line]));
         lines.add(T.tr("Its road will be written when its House is built."));
@@ -173,6 +176,16 @@ final class Compact {
       out.add(new DialogueNet.Chapter(line, how, bond(p, line), T.tr(ELDERS[line]), state, lines));
     }
     return out;
+  }
+
+  /** What the Journal says of the third road, in the words of each Elder's own asking. */
+  static Component chapterBefriend(int line) {
+    return switch (line) {
+      case 1 -> T.tr("Befriend: be held in esteem, tell her the truth about the cellar, hold her hatch for a night, and answer what she is owed.");
+      case 2 -> T.tr("Befriend: be held in esteem, read three sentences with her, and answer the word she cannot write.");
+      case 3 -> T.tr("Befriend: be held in esteem, bring him the saddle for the horse he must never find, and say aloud what he is owed.");
+      default -> T.tr("Befriend: be held in esteem, and give her three things: your words, a mirror, and the answer she asks.");
+    };
   }
 
   /** What the Journal tells of a player's Mole in a House: who, how high, how loyal, how watched, and what is next. */

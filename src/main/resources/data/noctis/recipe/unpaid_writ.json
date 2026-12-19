@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:cinder_opal",
+    "noctis:cinder_opal",
+    "noctis:cinder_opal",
+    "minecraft:paper",
+    "minecraft:iron_chain"
+  ],
+  "result": {
+    "id": "noctis:unpaid_writ"
+  }
+}

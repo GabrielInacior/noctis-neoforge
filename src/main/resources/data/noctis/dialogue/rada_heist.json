@@ -1,0 +1,45 @@
+{
+ "id": "rada_heist",
+ "nodes": {
+  "bread": {
+   "end": true,
+   "line": "noctis.dlg.rada_heist.bread"
+  },
+  "crouch": {
+   "end": true,
+   "line": "noctis.dlg.rada_heist.crouch"
+  },
+  "start": {
+   "line": "noctis.dlg.rada_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.rada_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "crouch",
+     "text": "noctis.dlg.rada_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:pale:+2",
+      "conscience:+1"
+     ],
+     "go": "bread",
+     "text": "noctis.dlg.rada_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "rada",
+ "tags": [
+  "char:rada",
+  "faction:pale",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

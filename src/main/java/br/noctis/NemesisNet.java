@@ -65,7 +65,7 @@ final class NemesisNet {
    */
   record Card(String id, int rank, int state, int knowledge, Component name, Component rankName, Component epithet, List<Known> traits, int hidden, List<Component> memories,
       int kills, int scars, int seed, int mask, String rival, Component where, boolean here, int x, int z, boolean captive, boolean mine, boolean ready,
-      MoleFile mole) {
+      boolean heir, MoleFile mole) {
     void write(RegistryFriendlyByteBuf b) {
       b.writeUtf(id);
       b.writeVarInt(rank);
@@ -95,6 +95,7 @@ final class NemesisNet {
       b.writeBoolean(captive);
       b.writeBoolean(mine);
       b.writeBoolean(ready);
+      b.writeBoolean(heir);
       mole.write(b);
     }
 
@@ -106,7 +107,7 @@ final class NemesisNet {
       var traits = new ArrayList<Known>();
       for (int i = 0; i < tn; i++) traits.add(new Known(text(b), text(b), text(b), text(b)));
       return new Card(id, rank, state, knowledge, name, rankName, epithet, traits, b.readVarInt(), texts(b),
-          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), MoleFile.read(b));
+          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readBoolean(), MoleFile.read(b));
     }
   }
 
@@ -362,7 +363,7 @@ final class NemesisNet {
     if (k >= 2 && n.rival != null && d.get(n.rival) != null) rival = n.rival.toString();
     boolean shown = k >= 1;
     return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
-        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now),
+        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
         mine ? mole(d, n, player, now) : MoleFile.NONE);
   }
 
@@ -372,7 +373,7 @@ final class NemesisNet {
     boolean orderable = n.rank == Nemesis.MAX_RANK && n.loyalty >= Mole.STRONG;
     boolean supply = n.gifted == 0 || now - n.gifted >= Nemesis.DAY;
     return new MoleFile(n.loyalty, n.suspicion, Mole.watched(n.suspicion), Mole.climb(d, n), framed == null ? Component.empty() : Nemesis.plain(framed), supply, orderable, n.orders & 0xff,
-        n.faction == Seat.FACTION);
+        Seat.ofFaction(n.faction) != null);
   }
 
   // ------------------------------------------------------------------ the strip over the screen

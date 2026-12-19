@@ -1,5 +1,20 @@
 # Changelog
 
+## The Compact, Phase 4 (part 1): Rada, Naamah and Steinar, the heir and the Orphaned (19/12/2026)
+
+The three other vampire Elders now have Seats you can reach, a Court from their chart, three paths and a kit of their own; the Phase 3 loose ends are real; the Maren hunt no longer spawns behind you. The Verdict in the Hall is a later commit. Status per item is in `docs/TESTING.md`.
+
+- **One framework, four Elders.** `Seat` is generalised by a `Spec` (line, faction, kind, slug, gate): Maren (Vesper), Baba Rada (Strigoi, Pale Dynasty, line 1), Mother Naamah (Lilin, Court of Thorns, line 2) and Steinar Unpaid (Draugr, Cinder Pact, line 3). Receiving, siege and sleeping modes, the Court of up to three chart Nemeses, the Mole's Open order, the heist, the 90 s alarm and the seven-night hunt all work for each. `Compact.OBTAINABLE` now lists the four vampire lines.
+- **Each Seat is its own place and fight** (`SeatArena`, `SeatKit`, `SeatText`, `Dread` kinds 10 to 12). Gehena keys open pocket rooms in the Hall dimension: the Cellar Key (Rada's cellar, boards and roots), the Verdant Seal (Naamah's round Scriptorium) and the Unpaid Writ (Steinar's barrow court). Keys only turn in Gehena, in the matching house's lands, and not in peaceful.
+  - **Rada** buries herself and is invulnerable while under the floor, rises for a short window (longer for each Court member that falls), attacks with Cellar Roots (marked boards that split). Heist: crouch over her and stay still while five boards creak. Bond: hold her hatch through three waves of Husks and Strays (the vigil), then say what she is owed.
+  - **Naamah** cannot be hurt while she reads; her Sentence draws rings of glyphs and the one that differs is the verb; standing on it opens her for a window. Heist: write the word "Wait". Bond: read three sentences with her (three non-lethal rings), then answer the word she cannot write.
+  - **Steinar** sits behind the bench: while his Court stands, hits under 6 damage do nothing. His Writ is a chain you break by running it slack. Heist: a forged receipt. Bond: bring the saddle for the horse he must not find, then say what he is owed.
+- **Phase 3 loose ends.** Befriending asks which captain should be heir (`@heir` page; "Let the House decide" keeps the old rule). The Clans pyramid marks the named heir with a crown (Card gains `heir`; registrar 9 to 10; Journal and tooltip text). Killing an Elder leaves its Prince seat empty three days (the House mourns), the Prince who then rises is the Avenger (new epithet, +20% health, +35% damage, a bounty on you, the House's grudge), and the Orphaned memory is recorded on promotion.
+- **The Maren hunt fix.** The night hunt used to fall back to a spot behind the player. `Seat.ahead` now looks for a standable cell in front of the player (rays at 14 to 26 blocks across the facing arc); if none exists the night is skipped and tried again.
+- **Items and art.** Cellar Key, Verdant Seal, Unpaid Writ, three Tesserae (Strigoi, Lilin, Draugr), three boss rigs with textures and glow maps, 63 new effect sprites (verdant, orchid and iron palettes), 15 voices (`lord.10` to `lord.12`), three spawn eggs.
+- Commands: `/noctis nemesis compact grant <how> [elder]`, `seat summon [elder] [receiving|siege]`, `seat enter <elder>`.
+- Tests: `ElderSeatTest` (new), `SeatTest`, `MoleTest` (hunt needs ground in front; the Open order only for a House with a Seat), `PactTest` boss tables. Network: Ledger registrar 10 (cliente e servidor precisam do mesmo JAR). Other languages carry English for the new strings (pt_br is complete).
+
 ## The Compact, Phase 3 (slice): the abdication, the heir and the Journal ledger (19/12/2026)
 
 Only the part of Phase 3 that closes the Befriend path and gives the Journal a real ledger is built; the rest stays in the plan. Status per item is in `docs/TESTING.md`.

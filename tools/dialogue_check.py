@@ -41,7 +41,7 @@ FAMILIES = ['hunt', 'rivalry', 'succession', 'defence', 'amends', 'bounty', 'sup
 FACTIONS = ['vesper', 'frostfang', 'dawn', 'thorns', 'pale', 'cinder', 'ashen', 'penitent', 'bjorn']
 PACT_TONES = ['house', 'pack', 'order']
 BOSSES = ['gorged_one', 'fenrath', 'kael', 'maren', 'hrodulf', 'aldric', 'bjarnulf', 'lysenne', 'skoll', 'morrow', 'vharn', 'nyx',
-          'ilyra', 'vael', 'sareth', 'seraph']
+          'ilyra', 'vael', 'sareth', 'seraph', 'rada', 'naamah', 'steinar']
 BASE_SPEAKERS = {'giver', 'npc', 'nemesis', 'narrator', 'player'}
 # Ripples the engine handles by name; set_<flag> and clear_<flag> are generic (the engine sets or clears the named flag).
 KNOWN_RIPPLES = {'nemesis_returns', 'succession_resolves', 'witness_talks', 'young_remember'}
@@ -53,7 +53,7 @@ MINECRAFT = {
     'amethyst_shard', 'lapis_lazuli', 'snowball', 'moss_block', 'copper_ingot', 'ink_sac', 'wither_rose', 'golden_apple', 'torch',
     'lantern', 'arrow', 'redstone', 'glowstone_dust', 'netherite_scrap', 'ender_eye', 'experience_bottle', 'sweet_berries',
     'apple', 'cooked_porkchop', 'cooked_mutton', 'milk_bucket', 'water_bucket', 'bucket', 'iron_sword', 'shield', 'name_tag',
-    'lead', 'clock', 'compass', 'spyglass', 'echo_shard', 'blaze_rod', 'ghast_tear', 'nether_star', 'totem_of_undying', 'potion'}
+    'lead', 'clock', 'compass', 'spyglass', 'echo_shard', 'blaze_rod', 'ghast_tear', 'nether_star', 'totem_of_undying', 'potion', 'saddle'}
 # Slots each quest family can fill (docs/DIALOGUE_FLAGS.md section "Quest slots"). {player} and {fact} are always available.
 FAMILY_SLOTS = {
     'hunt': 'nemesis rank place faction npc reward days', 'rivalry': 'nemesis rank place faction npc reward days',

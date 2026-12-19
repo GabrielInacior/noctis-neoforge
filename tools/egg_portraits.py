@@ -840,6 +840,27 @@ def boss(g, o):
         g.put(9, 3, 'g')
         g.put(9, 2, 'g')
         g.put(6, 3, 'g')
+    elif k == 'rada':  # a kerchiefed crone over a hearthstone, roots reaching from the rim
+        a_hood(g, dict(point=1))
+        g.rect(6, 6, 9, 8, 'm')
+        g.put(7, 7, 'g')
+        g.put(8, 7, 'g')
+        for x in (2, 5, 9, 12):
+            g.rect(x, 12, x, 14, 'a')
+        g.rect(3, 13, 12, 13, 'a')
+    elif k == 'naamah':  # a veiled lector with a quill: a pale oval face under a verdigris veil
+        a_vamp(g, dict(crown=0))
+        g.rect(3, 3, 12, 3, 'a')
+        g.rect(7, 5, 8, 6, 'g')
+        g.rect(12, 8, 12, 14, 'A')
+        g.put(13, 7, 'g')
+    elif k == 'steinar':  # an iron-banded judge's cap and a gavel
+        a_helm(g, dict(gorget=1))
+        g.rect(3, 4, 12, 4, 'A')
+        g.rect(2, 11, 5, 12, 'a')
+        g.rect(3, 12, 3, 14, 'A')
+        g.put(7, 8, 'g')
+        g.put(9, 8, 'g')
     elif k == 'bjarnulf':  # a horned jarl with a braided beard
         folk(g, dict(hat='horned', beard=1))
         g.rect(5, 11, 10, 13, 'a')
@@ -984,6 +1005,9 @@ SPEC = {
     'vharn': S('boss', '#3c3030', '#d8a850', '#ff6a1e', k='vharn'),
     'nyx': S('boss', '#32284c', '#ece4b4', '#a888ff', k='nyx'),
     'jarl_bjarnulf': S('boss', '#38485c', '#a07030', '#3f7fd0', k='bjarnulf'),
+    'baba_rada': S('boss', '#6a5a78', '#a89060', '#c4e87a', k='rada'),
+    'mother_naamah': S('boss', '#3c6a62', '#d8c8a0', '#8ff0d4', k='naamah'),
+    'steinar_unpaid': S('boss', '#4a4a52', '#b08850', '#ff7a30', k='steinar'),
 }
 # Folk (one egg per faction): the faction colour is the tunic, the headgear tells the factions apart
 FOLK = {

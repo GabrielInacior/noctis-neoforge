@@ -155,7 +155,7 @@ final class Mole {
     if (!player.equals(n.turned) || !is(n)) return T.tr("They are not yours.");
     if (n.rank < Nemesis.MAX_RANK) return T.tr("Only the head of a clan can give a clan orders.");
     if (n.loyalty < STRONG) return T.tr("Their loyalty is too thin for them to risk an order for you.");
-    if (bit == OPEN && n.faction != Seat.FACTION) return T.tr("The Elder of this clan does not sit behind a door the Prince can open yet.");
+    if (bit == OPEN && Seat.ofFaction(n.faction) == null) return T.tr("The Elder of this clan does not sit behind a door the Prince can open yet.");
     return null;
   }
 
@@ -235,7 +235,8 @@ final class Mole {
   static void exposed(MinecraftServer s, NemesisData d, ServerPlayer p, Rec n, boolean sold, long now) {
     d.log(now, Chron.MOLE_FOUND, n.faction, n.name, sold ? "sold" : "", n.rank);
     WorldBrain.get(s).shiftGrudge(p.getUUID(), p.getPlainTextName(), n.faction, 12, p.level().getGameTime());
-    if (n.faction == Seat.FACTION && d.elder[n.faction] == Seat.ALIVE && n.rank >= 4 && Noctis.get(p, "path") == 1) Seat.hunted(p, 3);
+    var elder = Seat.ofFaction(n.faction);
+    if (elder != null && d.elder[n.faction] == Seat.ALIVE && n.rank >= 4 && Noctis.get(p, "path") == 1) Seat.hunted(p, elder, 3);
     d.setDirty();
   }
 

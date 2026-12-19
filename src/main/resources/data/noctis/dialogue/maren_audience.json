@@ -139,8 +139,16 @@
    ]
   },
   "gift": {
-   "end": true,
-   "line": "noctis.dlg.maren_audience.gift"
+   "line": "noctis.dlg.maren_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.maren_audience.gift.o1"
+    }
+   ]
   },
   "insult": {
    "line": "noctis.dlg.maren_audience.insult",

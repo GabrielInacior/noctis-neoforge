@@ -1,5 +1,13 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Compact, Phase 4 part 1: the three Gehena Seats, heir and Orphaned (19/12/2026)
+
+**Observed in a real client:** see the screenshot list in the entry below once the capture scenes are run (`-PnoctisShowcase=elders`, `lore-elder-*.png`); until then nothing in this section is observed.
+
+**Test only** (`ElderSeatTest`, `SeatTest`, `MoleTest`): the four Specs map line, faction and kind both ways; every Elder's scenes exist; the three arenas build and carry the return stone; the arena only opens in Gehena in the matching house; kill, receive, steal, abdicate and hunt state survive a save; the chosen heir (and "let the House decide"); the Orphaned delay (the Prince seat stays empty for three days, then the Avenger takes it and the memory is recorded); each ward (Maren half, Rada while buried, Naamah while reading, Steinar under 6 while the Court stands); the hunt `ahead` places in front of the player and returns false without ground; boss tables, signatures and pools are distinct for kinds 10 to 12.
+
+**Not verified:** the fights played end to end by a human (timings of the buried cycle, the glyph tell, the writ chain); the Cellar Key, Verdant Seal and Unpaid Writ in a natural Gehena world; the three rooms in a client; a dedicated server; the crown marker in the Clans pyramid in a real frame; translations other than pt_br (English copies); eggs (portraits are new, not compared with vanilla in a sheet).
+
 ## The Compact, Phase 3 slice: abdication, heir and ledger (19/12/2026)
 
 **Observed in a real client** (scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=succession`, survival vampire): the gift through the engine (`Seat.gave`), a Mole at rank 5, the clock of the gift set back eight days by the scene, `Seat.succession` called once; the log reads `abdication: true heir <the Mole> elder 5`, the Clans Order tab says "has abdicated. X is her heir" (`docs/gallery/lore-heir-chart.png`) and the Journal Compact chapter lists the two chronicle lines, the Mole line and the heir (`docs/gallery/lore-heir-journal.png`; both lines read "Day 0" because the world is new). The heir is not marked on the pyramid itself.
