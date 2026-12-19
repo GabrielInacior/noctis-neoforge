@@ -94,6 +94,12 @@ Checklist of the build itself, per phase, is in `docs/PLAN_NEMESIS_CORE.md` sect
 
 Family 1 (doors) and 2 (chandeliers and altars): implemented in `tools/tex11_doors.py`, `tools/tex11_lights.py` (kit `tools/tex11_lib.py`). Observed on `docs/gallery/tex11-doors.png` and `tex11-lights.png` at 8x with a 1:1 copy next to vanilla doors, lantern and brewing stand; `compare.py` items 447 of 828 PASS (443 before). Metric note: the 26 light icons are measured against the vanilla block-item pool, which says little; the eye verdict is in the ledger. NOT verified yet: the icons in the real client (inventory, hotbar, dropped, item frame, guide pages), the placed door block next to its icon.
 
+Family 3 (vials and oils): `tools/tex11_potions.py`; observed on `docs/gallery/tex11-potions.png` next to vanilla potion, honey, experience and ominous bottles. Not yet seen in the client.
+
+Family 4 (oaths): `tools/tex11_oaths.py`; observed on `docs/gallery/tex11-oaths.png` beside vanilla paper, map and books.
+
+Family 5 (charms, seals, circlets): `tools/tex11_charms.py`; observed on `docs/gallery/tex11-charms.png` beside vanilla clock, nautilus shell, totem, goat horn. Not yet seen in the client; fang_crown and umbral_quartz_clasp are the least sure.
+
 ## Texture round ten (19/12/2026, branch wt/textures)
 
 Family 1 (weak list and same-mask audit): implemented in `tools/blades.py`, `tools/tex9_polearms.py`, `tools/tex9_inlays.py`, `tools/mask_audit.py`. Observed on 5x and 10x sheets next to vanilla swords, hoe, axe and terracotta (`docs/gallery/tex10-blades.png`, `tex10-polearms.png`). Not yet verified in the real client: the new blades and scythes in hand (the held models in `tools/held.py` were built for the old silhouettes, see family 3), the strigoi inlay in a court.

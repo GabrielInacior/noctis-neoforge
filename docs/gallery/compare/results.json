@@ -7667,14 +7667,11 @@
 "item/antivenom_vial": [
 "FAIL",
 [
-"tones-",
-"area-",
-"iso-",
-"coh+",
-"hue-",
+"area+",
+"step-",
 "rim-"
 ],
-3.09
+2.13
 ],
 "item/arcanum_blade": [
 "FAIL",
@@ -8340,11 +8337,12 @@
 "FAIL",
 [
 "tones+",
-"contr+",
+"ramp+",
+"iso+",
 "hue+",
-"eye"
+"light-"
 ],
-1.0
+4.95
 ],
 "item/baba_rada_spawn_egg": [
 "PASS",
@@ -10402,15 +10400,15 @@
 0.5
 ],
 "item/fang_crown": [
-"PASS",
+"FAIL",
 [
+"tones+",
+"ramp+",
 "area+",
 "iso-",
-"coh+",
-"light-",
-"rim-"
+"light+"
 ],
-0.89
+2.91
 ],
 "item/fang_pendant": [
 "PASS",
@@ -10669,12 +10667,13 @@
 "item/garlic_flask": [
 "FAIL",
 [
+"tones+",
+"ramp+",
 "area+",
-"iso-",
 "coh+",
 "rim-"
 ],
-2.52
+5.13
 ],
 "item/garnet_signet": [
 "PASS",
@@ -11904,14 +11903,14 @@
 "item/mender_decoction": [
 "FAIL",
 [
+"tones+",
 "ramp+",
-"iso-",
+"area+",
 "coh+",
 "step-",
-"rim-",
-"eye"
+"rim-"
 ],
-1.54
+4.68
 ],
 "item/mirror_double_spawn_egg": [
 "PASS",
@@ -12111,13 +12110,14 @@
 "item/necrophage_oil": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "area+",
-"iso-",
 "coh+",
+"step-",
 "rim-"
 ],
-2.64
+4.4
 ],
 "item/nemesis_badge": [
 "FAIL",
@@ -12130,13 +12130,11 @@
 1.66
 ],
 "item/nemesis_claws": [
-"FAIL",
+"PASS",
 [
-"iso-",
-"contr+",
-"eye"
+"ramp+"
 ],
-1.0
+0.05
 ],
 "item/nemesis_signet": [
 "PASS",
@@ -12328,18 +12326,15 @@
 2.36
 ],
 "item/oath_nightblade": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"area-",
-"iso+",
-"coh-",
-"step+",
+"ramp+",
+"iso-",
 "hue+",
-"light+",
 "rim+"
 ],
-4.59
+2.54
 ],
 "item/oath_strigoi": [
 "PASS",
@@ -12354,12 +12349,11 @@
 "item/oath_thornhide": [
 "PASS",
 [
-"ramp+",
-"area-",
-"light+",
-"rim+"
+"tones+",
+"area+",
+"rim-"
 ],
-1.44
+1.62
 ],
 "item/oath_vesper": [
 "PASS",
@@ -14114,10 +14108,11 @@
 "item/sigil_mist": [
 "FAIL",
 [
-"contr+",
-"eye"
+"tones+",
+"ramp+",
+"light+"
 ],
-1.0
+2.11
 ],
 "item/sigil_tome": [
 "FAIL",
@@ -15658,14 +15653,15 @@
 "item/stormheart_decoction": [
 "FAIL",
 [
-"tones-",
-"area-",
-"coh+",
+"tones+",
+"ramp+",
+"area+",
 "contr+",
 "step-",
+"hue+",
 "rim-"
 ],
-2.98
+3.93
 ],
 "item/strigoi_blade": [
 "FAIL",
@@ -15729,13 +15725,12 @@
 "item/sunburst_pin": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"coh+",
-"contr+",
-"rim-"
+"tones+",
+"ramp+",
+"coh-",
+"hue+"
 ],
-2.62
+2.55
 ],
 "item/sunlance": [
 "FAIL",
@@ -15812,11 +15807,13 @@
 0.44
 ],
 "item/thorn_diadem": [
-"PASS",
+"FAIL",
 [
-"area+"
+"tones+",
+"ramp+",
+"iso+"
 ],
-0.12
+1.43
 ],
 "item/thorn_stalker_spawn_egg": [
 "PASS",
@@ -15942,12 +15939,10 @@
 "item/umbral_quartz_clasp": [
 "FAIL",
 [
-"contr+",
-"hue-",
-"light-",
-"eye"
+"tones+",
+"ramp+"
 ],
-1.0
+1.48
 ],
 "item/unpaid_writ": [
 "FAIL",
@@ -16179,15 +16174,13 @@
 "item/vintage_mist": [
 "FAIL",
 [
-"tones-",
-"area-",
-"iso-",
-"coh+",
+"tones+",
+"ramp+",
+"area+",
 "contr+",
-"hue-",
-"rim-"
+"step-"
 ],
-3.63
+5.46
 ],
 "item/vintage_noble": [
 "PASS",
@@ -16428,23 +16421,18 @@
 "item/zealot_sigil": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"iso-",
-"coh+",
-"step-",
-"eye"
+"tones+",
+"ramp+",
+"light+"
 ],
-1.0
+1.83
 ],
 "item/zealots_seal": [
 "FAIL",
 [
 "tones+",
-"coh+",
-"light+",
-"eye"
+"ramp+"
 ],
-1.0
+1.11
 ]
 }
