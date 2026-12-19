@@ -34,7 +34,7 @@ LIMITS = {
     'thorn_capital': dict(max_fill=16, max_cut=14), 'pale_necropolis': dict(max_fill=16, max_cut=14), 'cinder_forge_city': dict(max_fill=16, max_cut=14),
     'ashen_warcamp': dict(max_fill=16, max_cut=14), 'penitent_fortress': dict(max_fill=16, max_cut=14),
     # giants with a baked crag or a deep foundation tolerate more fill under the template
-    'crimson_castle': dict(max_fill=18, max_cut=14), 'black_cathedral': dict(max_fill=18, max_cut=14), 'plague_asylum': dict(max_fill=18, max_cut=14),
+    'crimson_castle': dict(max_fill=24, max_cut=24), 'black_cathedral': dict(max_fill=18, max_cut=14), 'plague_asylum': dict(max_fill=18, max_cut=14),
     'gallows_fort': dict(max_fill=22, max_cut=16), 'witchfinder_spire': dict(max_fill=22, max_cut=16), 'bone_colosseum': dict(max_fill=22, max_cut=16),
     'drowned_abbey': dict(max_fill=16, max_cut=12, max_wet=70), 'ivory_colossus': dict(max_fill=18, max_cut=14), 'flesh_labyrinth': dict(max_fill=18, max_cut=14),
 }

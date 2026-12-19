@@ -59,6 +59,7 @@ final class Showcase {
     else if (mode.equals("retouch")) RetouchShowcase.tick(mc, time);
     else if (mode.equals("structs")) StructShowcase.tick(mc, time);
     else if (mode.equals("genscan")) GenScan.tick(mc, time);
+    else if (mode.equals("castlewalk")) CastleWalk.tick(mc, time);
     else if (mode.equals("gehena")) gehena(mc, time);
     else if (mode.equals("lstructs")) limiarStructs(mc, time);
     else if (mode.equals("fiends")) fiends(mc, time);

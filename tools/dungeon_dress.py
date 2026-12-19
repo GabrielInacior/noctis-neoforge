@@ -522,7 +522,8 @@ def install(DECO):
     dungeon_auto.install(DECO)
 
 
-ZONES = dict(black_cathedral=black_cathedral, bone_basilica=bone_basilica, void_cathedral=void_cathedral, drowned_abbey=drowned_abbey, ivory_colossus=ivory_colossus)
+import castle_maren  # noqa: E402
+ZONES = dict(crimson_castle=castle_maren.dress, black_cathedral=black_cathedral, bone_basilica=bone_basilica, void_cathedral=void_cathedral, drowned_abbey=drowned_abbey, ivory_colossus=ivory_colossus)
 import dungeon_rooms  # noqa: E402,F401  registers the authored rooms in OVERRIDE
 SOUL = {'catacomb', 'asylum', 'flesh', 'void', 'glacial'}
 FURN = re.compile(r'(chair|armchair|stool|(^|_)bench|settle|(^|_)pew|throne|sofa|couch|(^|_)table|desk|(^|_)bed($|_)|barrel|wardrobe|(^|_)shelf|bookcase|bookshelf|'

@@ -16,8 +16,8 @@
   },
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "ground": {
-    "max_fill": 18,
-    "max_cut": 14,
+    "max_fill": 24,
+    "max_cut": 24,
     "max_wet": 60,
     "pad": 6,
     "depth": 40,

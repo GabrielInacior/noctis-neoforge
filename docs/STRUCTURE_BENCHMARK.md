@@ -1,0 +1,34 @@
+# Structure benchmark: how furnished are we next to other dungeon mods? (19/12/2026)
+
+Owner request: compare our giant structures with the builds of well known structure mods, study the principles, never copy. This page is the measured comparison. **Observed** = measured by script on real files; **not done** = said so.
+
+## Method
+
+- Downloaded into a scratch folder outside the repository (Windows temp scratchpad): When Dungeons Arise 2.1.68 (Minecraft 1.21.1, NeoForge jar), Dungeons and Taverns 6.2.0 (datapack zip, Minecraft 26.3/26.4 line) and YUNG's Better Dungeons 6.1.1 (26.1.2 NeoForge jar). Not downloaded: Integrated Dungeons and Structures and Repurposed Structures (no build found under the Modrinth slugs tried), Ice and Fire and Dungeon Crawl (not attempted, budget). Nothing of theirs is in the repo, in our jar or in our build; only the numbers below are kept.
+- `python tools/structure_benchmark.py <label> <folder or .nbt> ...` reads every template in place and applies the same name-based rules as `tools/emptiness.py` (furnishing, soft decor, containers, story carriers) to each template alone: roofed standing cells (floor, two free cells, ceiling within 13), counts per 1000 of those cells, lights, share of cells with nothing within a 5x4x5 box. Different block names are matched by the same regular expressions, so a mod that uses unusual blocks for furniture is under-counted; a mod that uses many bookshelves for walls is over-counted.
+- Our row is `crimson_castle` (18 templates) before (commit 82b1d53b) and after this rework.
+
+## Numbers (per 1000 indoor cells; templates with at least 60 indoor cells, largest-only rows in brackets)
+
+| set | furnishing | soft decor | containers | story carriers | lights | bare share | distinct furnishing kinds per template (mean) |
+|---|---|---|---|---|---|---|---|
+| Noctis crimson_castle before | 23.6 | 90.4 | 1.5 | 2.7 | 45.5 | 51% | 5.2 |
+| **Noctis crimson_castle after** | **77.5** | **135.3** | **7.1** | **14.6** | **58.8** | **45%** | **9.7** |
+| When Dungeons Arise (877 templates) | 77.0 [94.0] | 123.4 [135.7] | 5.0 [3.0] | 75.4 [92.0] | 30.9 [22.2] | 69% [70%] | 1.9 [4.0] |
+| Dungeons and Taverns (5226 templates) | 20.2 [23.5] | 147.7 [83.4] | 4.3 [2.6] | 12.2 [17.5] | 14.7 [15.4] | 70% [70%] | 0.8 [2.6] |
+| YUNG's Better Dungeons (227 small pieces) | 10.8 | 78.0 | 10.8 | 0 | 0.4 | 91% | 0.2 |
+
+Reading it honestly:
+
+- Before the rework we sat at the level of Dungeons and Taverns for furnishing (about 24 per 1000 cells) and far under When Dungeons Arise. After it we match WDA on furnishing, pass it on containers, lights, variety of furniture and bare share, and are about level on soft decor.
+- Our weak spot is story carriers: WDA counts about five times ours (bookshelf walls, signs). Our number counts lecterns, signs and bookshelves; the castle has 14.6 per 1000, WDA 75. More wall shelving and signs would close that, and it was not done.
+- YUNG's pieces are small corridors and rooms that the mod fills with code (spawners, loot, random props at generation time), so a static template count says little about them. Dungeons and Taverns is built from many small roofed props over tiny rooms; its low furnishing figure reflects that most volumes are thin shells.
+- The metric is name-based and static. It does not see lighting quality, silhouette, layout or how the pieces feel when walked. It was not a substitute for walking the structures; **no in-game walk of the other mods was done** (no 1.21.1 NeoForge instance was set up; budget). The contact sheets in `docs/gallery/struct-*` show only our castle.
+
+## Principles taken (and applied in `tools/castle_kit.py`)
+
+1. Layers: big furniture, then small things (candles, pots, urns, bones, cobwebs, framed items) on cells that touch a wall or a piece, never in the walking line (`Kit.layers`).
+2. A room has a job and proof of it: signs at the door, a lectern book that says what happened there, a chest with loot of that trade (`tools/castle_loot.py`), a guard post in the barracks.
+3. Floors with a field and an accent, ceiling beams, hanging lights on a grid (`Kit.floor`, `Kit.beams`, `Kit.lights`), so no room is a flat box.
+4. Set pieces per room type (high table and braziers in the hall, coffins and an empty alcove in the crypt, the gallery of casts with one empty frame) rather than the same scatter everywhere.
+5. Secrets and gates: a locked chest keyed by an item found elsewhere, a cracked wall behind the crypt, a hidden study.
