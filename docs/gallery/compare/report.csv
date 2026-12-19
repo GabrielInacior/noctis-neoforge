@@ -181,24 +181,24 @@ block,"crystals, quartz and gems",vein_crystal,amethyst_block,FAIL,tones- span+ 
 block,"crystals, quartz and gems",vein_crystal_block,amethyst_block,PASS,,0.00,0.077,256,,2.639,,13.339,0.396,0.035,,7.491,,0.120,0.202,5,,41.120,0.234,5,
 block,"crystals, quartz and gems",void_crystal,amethyst_block,FAIL,tones- span+ contr+ step- cl+,1.10,0.701,103,,5.447,,30.301,0.350,0.430,,8.974,,-0.060,0.106,4,,169.708,0.000,4,
 block,"crystals, quartz and gems",void_crystal_block,amethyst_block,PASS,hue-,0.14,0.165,256,,2.586,,13.712,0.365,0.047,,2.173,,0.085,0.208,5,,56.037,0.256,5,
-block,doors,bonewood_door_bottom,oak_door_bottom,PASS,,0.00,0.294,256,,2.783,,16.380,0.312,0.016,,15.374,,0.007,0.046,6,,69.191,0.305,8,
-block,doors,bonewood_door_top,oak_door_bottom,FAIL,tones- ramp- hue-,1.06,1.078,256,,3.556,,16.698,0.256,0.062,,3.996,,-0.056,0.237,5,,87.376,0.285,7,
-block,doors,cinderwood_door_bottom,dark_oak_door_bottom,FAIL,ramp- span- contr- step+,2.08,0.568,256,,2.349,,6.958,0.098,0.023,,13.637,,-0.038,0.141,5,,16.267,0.561,8,
-block,doors,cinderwood_door_top,dark_oak_door_bottom,FAIL,span- contr- step+,1.39,0.317,256,,3.368,,5.730,0.133,0.004,,12.243,,0.119,0.052,6,,20.751,0.459,9,
-block,doors,dunecypress_door_bottom,oak_door_bottom,PASS,step+,0.12,1.049,256,,2.639,,14.906,0.262,0.020,,17.487,,0.006,0.025,6,,73.656,0.373,9,
-block,doors,dunecypress_door_top,oak_door_bottom,PASS,hue+,0.31,0.838,256,,3.325,,14.081,0.254,0.020,,26.122,,0.060,0.014,6,,91.409,0.330,8,
-block,doors,frostpine_door_bottom,oak_door_bottom,PASS,span- hue-,0.52,0.033,256,,2.977,,15.870,0.348,0.043,,5.912,,0.041,0.065,6,,32.135,0.270,8,
-block,doors,frostpine_door_top,oak_door_bottom,PASS,span+,0.35,0.049,256,,3.241,,19.155,0.312,0.008,,9.259,,0.090,0.095,7,,125.540,0.291,10,
-block,doors,ghostwood_door_bottom,oak_door_bottom,PASS,ramp- hue-,0.36,1.883,256,,3.160,,21.274,0.316,0.008,,8.820,,0.022,0.005,5,,72.817,0.299,8,
-block,doors,ghostwood_door_top,oak_door_bottom,PASS,cl+,0.19,0.022,256,,4.000,,14.019,0.242,0.020,,16.636,,-0.025,0.089,7,,70.517,0.316,10,
-block,doors,glasswillow_door_bottom,oak_door_bottom,FAIL,tones- ramp- step+ hue-,1.53,0.851,256,,2.438,,11.188,0.232,0.008,,2.288,,0.044,0.038,5,,51.049,0.430,7,
-block,doors,glasswillow_door_top,oak_door_bottom,PASS,,0.00,0.739,256,,3.459,,15.562,0.287,0.023,,10.196,,0.051,0.184,6,,79.223,0.281,10,
-block,doors,mournwood_door_bottom,spruce_door_bottom,FAIL,tones- ramp- span- contr- step+ hue-,1.95,0.723,256,,2.943,,8.520,0.209,0.020,,4.635,,0.053,0.072,5,,20.983,0.406,7,
-block,doors,mournwood_door_top,spruce_door_bottom,PASS,span- contr- cl+,0.45,0.596,256,,3.710,,8.579,0.250,0.035,,15.673,,0.123,0.100,6,,36.037,0.293,9,
-block,doors,thornwood_door_bottom,spruce_door_bottom,FAIL,tones- ramp- span- contr- step+ hue-,1.60,0.953,256,,2.370,,8.514,0.262,0.023,,7.570,,0.060,0.016,5,,25.143,0.391,7,
-block,doors,thornwood_door_top,spruce_door_bottom,PASS,ramp- span- contr-,0.58,0.878,256,,3.657,,9.128,0.234,0.016,,9.387,,0.081,0.030,5,,43.791,0.336,8,
-block,"flesh, bone and organic",bone_mass,bone_block_side,FAIL,tones- span- contr- cl+ hue-,1.07,0.501,256,,4.063,,5.931,0.107,0.055,,2.455,,0.077,0.157,4,,18.028,0.422,4,
-block,"flesh, bone and organic",bone_mass_top,brain_coral_block,FAIL,tones- contr- cl+ hue-,1.23,0.058,256,,4.414,,5.229,0.064,0.102,,2.558,,-0.019,0.153,4,,27.142,0.439,4,
+block,doors,bonewood_door_bottom,oak_door_bottom,PASS,,0.00,0.498,256,,2.246,,21.728,0.520,0.000,,17.548,,-0.001,0.046,9,,78.542,0.164,11,
+block,doors,bonewood_door_top,oak_door_bottom,PASS,hue-,0.01,0.933,256,,2.813,,20.847,0.436,0.055,,9.035,,-0.105,0.251,9,,91.613,0.150,10,
+block,doors,cinderwood_door_bottom,spruce_door_bottom,PASS,span- cl-,0.22,0.520,256,,1.600,,17.445,0.463,0.000,,14.013,,-0.037,0.094,7,,45.220,0.311,10,
+block,doors,cinderwood_door_top,spruce_door_bottom,PASS,span- step+,0.06,0.870,256,,2.000,,13.637,0.361,0.000,,12.937,,-0.113,0.076,6,,45.220,0.348,10,
+block,doors,dunecypress_door_bottom,oak_door_bottom,PASS,tones+ ramp+ contr+,0.68,0.764,256,,2.286,,22.429,0.514,0.000,,20.975,,0.066,0.054,10,,78.382,0.160,12,
+block,doors,dunecypress_door_top,oak_door_bottom,PASS,ramp+ contr+ hue+,0.94,0.815,256,,2.226,,23.761,0.523,0.016,,28.291,,0.000,0.052,10,,91.409,0.150,11,
+block,doors,frostpine_door_bottom,oak_door_bottom,PASS,span- hue-,0.32,0.129,256,,2.286,,17.979,0.443,0.035,,6.216,,0.020,0.069,9,,41.913,0.240,11,
+block,doors,frostpine_door_top,oak_door_bottom,FAIL,tones+ span+,1.02,0.116,256,,2.265,,21.575,0.406,0.000,,9.920,,0.064,0.113,9,,125.540,0.264,13,
+block,doors,ghostwood_door_bottom,oak_door_bottom,PASS,contr+ hue-,0.61,0.643,256,,2.032,,28.612,0.521,0.000,,8.599,,0.013,0.019,9,,76.344,0.193,10,
+block,doors,ghostwood_door_top,oak_door_bottom,PASS,tones+ ramp+,0.67,0.526,256,,2.783,,21.329,0.451,0.000,,16.713,,-0.041,0.066,10,,68.606,0.182,12,
+block,doors,glasswillow_door_bottom,oak_door_bottom,PASS,hue-,0.33,1.066,256,,2.000,,15.849,0.385,0.000,,4.849,,0.004,0.025,6,,55.371,0.328,9,
+block,doors,glasswillow_door_top,oak_door_bottom,PASS,tones+,0.67,0.933,256,,2.226,,20.881,0.447,0.000,,10.707,,0.029,0.183,7,,82.083,0.240,13,
+block,doors,mournwood_door_bottom,spruce_door_bottom,PASS,hue-,0.18,1.189,256,,2.438,,18.346,0.422,0.000,,6.744,,0.028,0.033,7,,58.053,0.244,10,
+block,doors,mournwood_door_top,spruce_door_bottom,PASS,tones+,0.33,0.987,256,,2.393,,18.303,0.426,0.012,,15.034,,0.022,0.092,8,,67.993,0.221,12,
+block,doors,thornwood_door_bottom,spruce_door_bottom,PASS,span-,0.02,1.030,256,,2.169,,12.131,0.350,0.000,,15.180,,0.008,0.073,6,,46.500,0.338,9,
+block,doors,thornwood_door_top,spruce_door_bottom,PASS,span-,0.13,0.825,256,,2.438,,12.366,0.328,0.000,,14.587,,0.004,0.071,7,,40.243,0.326,10,
+block,"flesh, bone and organic",bone_mass,brain_coral_block,PASS,span- contr- cl+ hue-,0.37,0.413,256,,3.606,,7.091,0.152,0.047,,3.184,,0.072,0.118,5,,18.028,0.406,5,
+block,"flesh, bone and organic",bone_mass_top,brain_coral_block,PASS,tones+ ramp+,1.00,0.025,256,,2.226,,11.830,0.311,0.035,,7.700,,-0.044,0.257,8,,52.024,0.355,10,
 block,"flesh, bone and organic",bone_stalactite,brain_coral_block,FAIL,span+ step- cl+ hue-,4.47,0.738,100,,9.481,,12.158,0.250,0.473,,2.578,,0.181,0.506,6,,110.647,0.004,6,
 block,"flesh, bone and organic",bone_stalagmite,brain_coral_block,FAIL,span+ step- cl+ hue-,4.47,0.738,100,,9.481,,12.158,0.250,0.473,,2.578,,0.138,0.506,6,,110.647,0.004,6,
 block,"flesh, bone and organic",bone_totem_pole,netherrack,PASS,step- hue+,0.36,0.564,256,,2.535,,18.740,0.594,0.000,,42.856,,0.087,0.040,6,,62.189,0.078,7,
@@ -209,15 +209,15 @@ block,"flesh, bone and organic",decor_bone,brain_coral_block,PASS,span+ hue-,0.2
 block,"flesh, bone and organic",flesh_block,netherrack,PASS,,0.00,0.047,256,,2.438,,12.455,0.293,0.051,,15.167,,-0.059,0.149,6,,46.020,0.350,6,
 block,"flesh, bone and organic",flesh_growth,netherrack,FAIL,step- cl+,2.27,0.318,115,,6.919,,19.812,0.342,0.309,,17.235,,0.187,0.076,5,,53.614,0.039,5,
 block,"flesh, bone and organic",flesh_stalagmite,netherrack,FAIL,step- cl+,3.08,0.643,94,,8.258,,10.885,0.246,0.492,,18.058,,0.144,0.328,7,,63.824,0.023,8,
-block,"flesh, bone and organic",gore_bone,bone_block_side,FAIL,tones+ ramp+ span+ cl+ hue-,3.75,0.942,256,,4.571,,20.337,0.377,0.027,,3.492,,0.179,0.191,11,,94.890,0.129,12,
-block,"flesh, bone and organic",gore_bone_charred,brain_coral_block,FAIL,tones+ ramp+ span+ contr+ step- cl+,7.73,0.027,256,,3.282,,41.208,0.523,0.012,,16.004,,0.087,0.329,14,,183.413,0.062,14,
-block,"flesh, bone and organic",gore_flesh,netherrack,FAIL,tones+ ramp+ span+ contr+,5.03,0.143,256,,2.723,,37.299,0.498,0.035,,23.479,,-0.068,0.079,10,,148.545,0.117,13,
+block,"flesh, bone and organic",gore_bone,bone_block_side,FAIL,step- cl+ hue-,3.82,1.404,256,,9.481,,14.816,0.354,0.074,,1.788,,0.192,0.247,4,,76.103,0.039,5,
+block,"flesh, bone and organic",gore_bone_charred,brain_coral_block,FAIL,span+ contr+ step- cl+,4.75,0.084,256,,8.533,,24.064,0.410,0.074,,13.288,,0.066,0.415,7,,149.613,0.000,7,
+block,"flesh, bone and organic",gore_flesh,netherrack,FAIL,span+ cl+,1.97,0.297,256,,6.244,,15.652,0.279,0.121,,13.862,,-0.049,0.259,5,,92.899,0.137,6,
 block,"flesh, bone and organic",marrow_block,bone_block_side,PASS,,0.00,0.020,256,,2.393,,11.795,0.264,0.023,,5.243,,0.047,0.123,6,,47.985,0.383,6,
 block,"flesh, bone and organic",marrowlight,brain_coral_block,FAIL,step- cl+ hue+,2.04,0.158,73,,6.400,,15.087,0.264,0.480,,35.885,,0.160,0.140,6,,67.032,0.041,6,
 block,"flesh, bone and organic",rib_bones,brain_coral_block,FAIL,span+ step- cl+,5.15,0.126,81,,9.143,,19.359,0.248,0.316,,4.710,,0.213,0.207,4,,174.924,0.078,5,
 block,"flesh, bone and organic",scattered_bones,bone_block_side,FAIL,contr- step- cl+ hue-,3.57,0.261,45,,9.143,,7.027,0.174,0.559,,3.354,,0.018,0.114,5,,29.858,0.053,5,
 block,"flesh, bone and organic",sinew_block,netherrack,PASS,,0.00,0.711,256,,3.084,,10.856,0.240,0.012,,7.954,,0.016,0.116,6,,45.203,0.385,6,
-block,"flesh, bone and organic",sinew_block_top,netherrack,FAIL,tones- contr- cl+ hue-,3.05,0.135,256,,7.529,,4.038,0.021,0.359,,3.698,,-0.002,0.260,4,,24.132,0.293,4,
+block,"flesh, bone and organic",sinew_block_top,brain_coral_block,PASS,contr- cl+,0.92,0.046,256,,4.741,,6.688,0.195,0.199,,7.424,,-0.020,0.231,4,,30.008,0.236,7,
 block,"flesh, bone and organic",skeleton_remains,bone_block_side,FAIL,cl+ hue-,1.42,0.001,71,,5.689,,11.638,0.230,0.441,,3.648,,-0.025,0.066,5,,29.858,0.102,5,
 block,"flesh, bone and organic",skull_pile,netherrack,FAIL,ramp+ span+ contr+,5.18,0.026,256,,2.065,,63.528,0.609,0.000,,15.334,,0.116,0.073,8,,183.477,0.115,8,
 block,"flesh, bone and organic",skull_spike,netherrack,FAIL,ramp+ span+ step- cl+,7.12,0.280,67,,11.130,,18.235,0.215,0.605,,12.156,,0.319,0.321,8,,190.296,0.000,8,
@@ -360,31 +360,31 @@ block,"furniture, signs and decor",weapon_rack_arms,loom_front,FAIL,step- cl+,1.
 block,"furniture, signs and decor",wine_rack_front,smithing_table_front,PASS,,0.00,0.195,256,,2.535,,23.276,0.594,0.000,,31.806,,0.313,0.051,12,,83.124,0.102,17,
 block,"furniture, signs and decor",wine_rack_side,smithing_table_front,PASS,cl+,0.35,0.585,256,,5.224,,18.741,0.527,0.004,,21.539,,0.413,0.238,6,,58.783,0.055,7,
 block,glass and panes,alchemists_bench_glass,glass_pane_top,FAIL,tones+ ramp+ span+ contr+ hue+,17.50,0.322,256,,17.067,,17.411,0.277,0.277,,46.927,,0.731,0.557,6,,124.022,0.023,7,
-block,glass and panes,arcanum_stained_glass,glass_pane_top,FAIL,span+ contr+,5.57,0.000,256,,85.333,,1.798,0.090,0.723,,0.000,,0.124,0.305,3,,30.587,0.000,3,
-block,glass and panes,arcanum_stained_glass_pane_top,glass_pane_top,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,bjorn_stained_glass,red_stained_glass,FAIL,span+ contr+ cl-,9.54,0.000,256,,10.240,,6.320,0.250,0.512,,0.399,,0.000,0.042,3,,31.114,0.000,3,
+block,glass and panes,arcanum_stained_glass,tinted_glass,FAIL,span+ contr+ step+,6.36,0.000,130,,25.600,,2.172,0.066,0.262,,0.000,,0.128,0.231,3,,29.000,0.172,4,
+block,glass and panes,arcanum_stained_glass_pane_top,tinted_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
+block,glass and panes,bjorn_stained_glass,red_stained_glass,FAIL,span+ contr+ cl-,9.33,0.001,151,,8.258,,6.074,0.203,0.078,,0.497,,0.000,0.043,3,,29.701,0.047,4,
 block,glass and panes,bjorn_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,bloodmaw_stained_glass,red_stained_glass,FAIL,span+ contr+,5.78,0.000,256,,85.333,,2.038,0.090,0.723,,0.393,,0.124,0.310,3,,34.701,0.000,3,
+block,glass and panes,bloodmaw_stained_glass,red_stained_glass,FAIL,span+ contr+ step+,6.52,0.000,130,,25.600,,2.352,0.066,0.262,,0.000,,0.129,0.225,3,,32.000,0.172,4,
 block,glass and panes,bloodmaw_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,dawn_stained_glass,red_stained_glass,FAIL,span+ contr+,7.10,0.144,256,,15.059,,3.544,0.188,0.605,,0.000,,0.004,0.025,3,,30.587,0.000,3,
+block,glass and panes,dawn_stained_glass,red_stained_glass,FAIL,span+ contr+ cl-,7.07,0.142,113,,11.130,,3.497,0.186,0.145,,0.390,,0.005,0.029,3,,29.000,0.002,4,
 block,glass and panes,dawn_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
 block,glass and panes,decor_crimson_glass,red_stained_glass,FAIL,ramp+ span+ contr+ step+ hue+,11.71,0.000,256,,28.444,,4.583,0.109,0.391,,6.464,,0.183,0.122,4,,16.702,0.141,4,
-block,glass and panes,draugr_stained_glass,red_stained_glass,FAIL,span+ contr+,6.58,0.000,256,,36.571,,2.946,0.125,0.695,,0.344,,0.101,0.140,3,,31.299,0.000,3,
+block,glass and panes,draugr_stained_glass,red_stained_glass,FAIL,span+ contr+,6.54,0.000,122,,17.067,,2.911,0.102,0.215,,0.437,,0.101,0.127,3,,29.587,0.023,4,
 block,glass and panes,draugr_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,frost_stained_glass,glass_pane_top,FAIL,span+ contr+,6.89,0.167,256,,18.286,,3.309,0.152,0.664,,0.000,,-0.007,0.138,3,,32.000,0.000,3,
+block,glass and panes,frost_stained_glass,glass_pane_top,FAIL,span+ contr+ step+,7.39,0.162,119,,15.059,,3.344,0.104,0.230,,0.416,,-0.006,0.119,3,,30.000,0.172,4,
 block,glass and panes,frost_stained_glass_pane_top,glass_pane_top,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
 block,glass and panes,gloomglass,tinted_glass,FAIL,tones+ ramp+ span+ contr+ step+ cl- hue+,14.16,0.108,256,,7.529,,11.355,0.236,0.098,,2.255,,0.283,0.205,6,,56.994,0.223,8,
-block,glass and panes,grave_stained_glass,glass_pane_top,FAIL,span+ contr+,7.23,0.091,256,,19.692,,3.691,0.166,0.652,,0.000,,0.025,0.043,3,,32.587,0.000,3,
+block,glass and panes,grave_stained_glass,glass_pane_top,FAIL,span+ contr+ step+ cl-,7.93,0.060,127,,12.800,,3.817,0.119,0.207,,0.435,,0.027,0.036,3,,31.587,0.186,4,
 block,glass and panes,grave_stained_glass_pane_top,glass_pane_top,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,gunwarden_stained_glass,red_stained_glass,FAIL,span+ contr+,5.58,0.000,256,,85.333,,1.804,0.090,0.723,,0.393,,0.124,0.308,3,,30.701,0.000,3,
+block,glass and panes,gunwarden_stained_glass,red_stained_glass,FAIL,span+ contr+ step+,6.41,0.000,130,,25.600,,2.180,0.062,0.262,,0.000,,0.130,0.199,3,,29.000,0.176,4,
 block,glass and panes,gunwarden_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,lilin_stained_glass,glass_pane_top,FAIL,span+ contr+ hue+,8.90,0.000,256,,85.333,,2.011,0.090,0.723,,6.688,,0.128,0.267,3,,34.062,0.000,3,
+block,glass and panes,lilin_stained_glass,glass_pane_top,FAIL,span+ contr+ step+ hue+,8.67,0.000,130,,25.600,,2.511,0.066,0.262,,4.848,,0.130,0.209,3,,33.817,0.172,4,
 block,glass and panes,lilin_stained_glass_pane_top,glass_pane_top,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
 block,glass and panes,mirror_glass,glass,FAIL,tones+ ramp+ span+ contr+ hue+,16.06,0.000,76,,19.692,,16.632,0.273,0.387,,7.889,,0.575,0.278,6,,103.432,0.000,6,
 block,glass and panes,mirror_glass_pane_top,glass_pane_top,FAIL,span+ contr+ hue+,11.06,13.630,32,,64.000,,6.340,0.094,0.750,,4.069,,0.027,0.250,3,,101.443,0.000,3,
-block,glass and panes,moonhowl_stained_glass,glass_pane_top,FAIL,span+ contr+,5.79,0.000,256,,36.571,,2.048,0.098,0.785,,0.000,,0.102,0.220,3,,30.587,0.000,3,
+block,glass and panes,moonhowl_stained_glass,glass_pane_top,FAIL,span+ contr+ step+,6.58,0.000,118,,18.286,,2.381,0.078,0.285,,0.352,,0.104,0.188,3,,30.114,0.176,4,
 block,glass and panes,moonhowl_stained_glass_pane_top,glass_pane_top,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,nightblade_stained_glass,glass_pane_top,FAIL,span+ contr+,5.66,0.000,256,,85.333,,1.899,0.090,0.723,,0.393,,0.125,0.302,3,,32.299,0.000,3,
+block,glass and panes,nightblade_stained_glass,glass_pane_top,FAIL,span+ contr+ step+,6.52,0.000,130,,25.600,,2.352,0.066,0.262,,0.000,,0.129,0.225,3,,32.000,0.172,4,
 block,glass and panes,nightblade_stained_glass_pane_top,glass_pane_top,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
 block,glass and panes,salon_ashen_glass_off,tinted_glass,FAIL,ramp+ span+ contr+ step+,9.82,1.183,256,,18.286,,5.498,0.160,0.199,,0.675,,-0.009,0.191,4,,31.772,0.178,4,
 block,glass and panes,salon_cinder_glass_off,tinted_glass,FAIL,ramp+ span+ contr+ step+ cl- hue+,11.56,0.000,256,,7.529,,6.087,0.125,0.211,,2.384,,-0.073,0.209,4,,33.267,0.262,4,
@@ -395,13 +395,13 @@ block,glass and panes,salon_pale_glass_off,tinted_glass,FAIL,ramp+ span+ contr+ 
 block,glass and panes,salon_penitent_glass_off,tinted_glass,FAIL,ramp+ span+ contr+ step+ hue+,11.42,1.984,256,,14.222,,6.891,0.199,0.117,,2.316,,0.010,0.124,4,,32.142,0.174,4,
 block,glass and panes,salon_thorn_glass_off,tinted_glass,FAIL,ramp+ span+ contr+,10.50,1.959,256,,14.222,,7.354,0.283,0.113,,0.000,,0.003,0.126,4,,34.065,0.094,4,
 block,glass and panes,salon_vesper_glass_off,tinted_glass,FAIL,ramp+ span+ contr+ step+ hue+,12.28,0.045,256,,14.222,,6.954,0.195,0.145,,3.731,,0.019,0.129,4,,33.338,0.172,4,
-block,glass and panes,strigoi_stained_glass,red_stained_glass,FAIL,span+ contr+,6.25,0.576,256,,32.000,,2.571,0.102,0.738,,0.396,,0.085,0.159,3,,29.000,0.018,3,
+block,glass and panes,strigoi_stained_glass,red_stained_glass,FAIL,span+ contr+,6.15,0.575,116,,32.000,,2.458,0.102,0.738,,0.268,,0.085,0.157,3,,27.701,0.018,3,
 block,glass and panes,strigoi_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
-block,glass and panes,thornhide_stained_glass,red_stained_glass,FAIL,span+ contr+,5.54,0.000,256,,85.333,,1.759,0.090,0.723,,0.235,,0.125,0.296,3,,29.886,0.000,3,
+block,glass and panes,thornhide_stained_glass,red_stained_glass,FAIL,span+ contr+ step+,6.33,0.000,130,,25.600,,2.098,0.062,0.262,,0.235,,0.129,0.215,3,,27.701,0.176,4,
 block,glass and panes,thornhide_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
 block,glass and panes,vanity_mirror_front,tinted_glass,FAIL,tones+ ramp+ span+ contr+ cl- hue+,18.37,0.766,256,,5.447,,20.438,0.504,0.000,,22.508,,0.424,0.212,7,,69.936,0.070,8,
 block,glass and panes,vanity_mirror_glass,red_stained_glass,FAIL,tones+ ramp+ span+ contr+ cl- hue+,17.88,0.204,256,,3.765,,28.659,0.527,0.125,,70.429,,-0.063,0.238,6,,131.351,0.012,8,
-block,glass and panes,vesper_stained_glass,red_stained_glass,FAIL,span+ contr+,5.93,0.338,256,,36.571,,2.204,0.098,0.785,,0.235,,0.075,0.160,3,,32.886,0.000,3,
+block,glass and panes,vesper_stained_glass,red_stained_glass,FAIL,span+ contr+ step+,6.61,0.288,117,,16.000,,2.413,0.078,0.301,,0.348,,0.084,0.144,3,,30.701,0.176,4,
 block,glass and panes,vesper_stained_glass_pane_top,red_stained_glass,PASS,,0.00,0.000,32,,256.000,,0.000,0.000,1.000,,0.000,,0.000,0.000,1,,0.000,0.000,1,
 block,glass and panes,weeping_gloomglass,tinted_glass,FAIL,tones+ ramp+ span+ contr+ step+ cl- hue+,19.99,0.839,256,,3.821,,23.174,0.238,0.094,,38.126,,-0.050,0.195,7,,119.549,0.268,9,
 block,ice and snow,ice_stalactite,snow,FAIL,span+ step- cl+,9.39,1.165,100,,21.333,,8.494,0.211,0.484,,14.495,,0.165,0.434,6,,79.604,0.004,6,
@@ -482,14 +482,14 @@ block,leaves,pale_leaves,spruce_leaves,PASS,span- step+,0.27,0.170,214,,1.882,,1
 block,leaves,thornwood_leaves,azalea_leaves,FAIL,span- contr- step+,1.19,0.016,178,,2.032,,13.631,0.371,0.004,,16.920,,0.025,0.091,5,,45.847,0.346,6,
 block,leaves,wine_leaves,azalea_leaves,PASS,,0.00,0.081,224,,2.016,,18.798,0.506,0.004,,11.845,,-0.043,0.061,5,,58.736,0.211,6,
 block,log ends,bonewood_log_top,birch_log_top,PASS,step+ cl-,1.19,0.215,256,,1.869,,15.518,0.258,0.000,,12.969,,0.056,0.537,9,,130.379,0.459,9,
-block,log ends,cinderwood_log_top,dark_oak_log_top,FAIL,tones- span- contr- step+,1.95,0.112,256,,2.462,,8.232,0.156,0.000,,22.283,,-0.014,0.286,6,,32.050,0.518,7,
-block,log ends,dunecypress_log_top,birch_log_top,FAIL,tones- cl+,2.18,0.081,256,,2.876,,17.060,0.365,0.031,,8.611,,0.003,0.076,6,,102.047,0.238,6,
+block,log ends,cinderwood_log_top,dark_oak_log_top,PASS,cl-,0.38,0.108,256,,2.000,,12.838,0.371,0.004,,22.689,,0.002,0.104,6,,41.181,0.336,10,
+block,log ends,dunecypress_log_top,birch_log_top,PASS,contr+ step- cl-,1.34,0.104,256,,1.816,,31.488,0.635,0.000,,26.931,,-0.008,0.041,9,,114.541,0.105,9,
 block,log ends,frostpine_log_top,oak_log_top,PASS,tones- hue-,0.59,0.098,256,,2.207,,14.136,0.391,0.000,,6.209,,0.009,0.036,8,,73.341,0.273,8,
 block,log ends,ghostwood_log_top,birch_log_top,PASS,tones- hue-,1.04,0.146,256,,2.207,,18.801,0.504,0.000,,7.542,,0.011,0.105,7,,91.490,0.211,7,
 block,log ends,glasswillow_log_top,birch_log_top,PASS,tones- step+ hue-,1.36,0.072,256,,2.462,,16.149,0.262,0.000,,3.185,,-0.014,0.126,7,,101.892,0.387,7,
-block,log ends,mournwood_log_top,dark_oak_log_top,FAIL,tones- cl+ hue-,2.42,0.059,256,,2.909,,9.455,0.281,0.012,,4.074,,0.001,0.281,6,,41.678,0.324,6,
-block,log ends,rimewood_log_top,oak_log_top,FAIL,tones- span- contr- step+ cl+ hue-,6.02,0.035,256,,4.197,,5.095,0.141,0.043,,1.529,,-0.003,0.084,5,,22.217,0.377,5,
-block,log ends,sable_log_top,dark_oak_log_top,FAIL,tones- span- contr- step+ cl+ hue-,6.10,0.136,256,,4.063,,5.223,0.107,0.020,,0.297,,-0.028,0.102,5,,21.766,0.434,5,
+block,log ends,mournwood_log_top,dark_oak_log_top,PASS,cl- hue-,0.44,0.119,256,,2.048,,12.096,0.361,0.004,,4.354,,0.018,0.130,6,,44.272,0.334,11,
+block,log ends,rimewood_log_top,oak_log_top,PASS,cl- hue-,0.63,0.003,256,,1.954,,20.784,0.426,0.004,,4.241,,-0.020,0.046,9,,82.621,0.285,9,
+block,log ends,sable_log_top,dark_oak_log_top,PASS,step+ cl- hue-,0.79,0.137,256,,1.954,,12.214,0.332,0.004,,4.574,,-0.019,0.071,7,,47.653,0.389,9,
 block,log ends,thornwood_log_top,spruce_log_top,PASS,tones- cl+,1.12,0.087,256,,2.844,,15.557,0.326,0.000,,14.654,,-0.005,0.020,8,,59.553,0.314,8,
 block,log sides,bonewood_log,oak_log,PASS,cl+,0.35,1.517,256,,3.282,,9.867,0.199,0.012,,2.287,,-0.088,0.084,6,,52.501,0.414,6,
 block,log sides,cinderwood_log,spruce_log,PASS,span- step+ cl+,0.66,0.370,256,,3.556,,8.266,0.143,0.004,,22.245,,0.019,0.073,5,,24.267,0.480,7,
@@ -532,35 +532,35 @@ block,metal and mineral blocks,strigoi_court_metal,copper_block,PASS,tones- ramp
 block,metal and mineral blocks,thornhide_court_metal,netherite_block,PASS,ramp- span- contr- cl+,0.89,0.934,256,,5.020,,5.613,0.129,0.168,,13.727,,-0.010,0.277,5,,34.970,0.311,9,
 block,metal and mineral blocks,vermilion_block,copper_block,PASS,tones- ramp-,0.32,1.206,256,,3.325,,16.305,0.455,0.004,,12.336,,0.182,0.054,5,,70.648,0.170,5,
 block,metal and mineral blocks,vesper_court_metal,copper_block,PASS,span- cl+,0.08,0.939,256,,4.063,,7.482,0.209,0.164,,9.616,,0.279,0.381,7,,39.009,0.262,11,
-block,metal decor,arcanum_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.97,0.042,128,,5.689,,19.020,0.303,0.383,,50.608,,0.194,0.725,14,,156.772,0.033,20,
-block,metal decor,bjorn_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,8.86,0.007,144,,5.333,,20.811,0.352,0.301,,62.437,,0.097,0.768,12,,171.027,0.020,22,
-block,metal decor,bloodmaw_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.32,0.291,128,,5.689,,20.166,0.316,0.383,,33.468,,-0.069,0.734,13,,171.530,0.020,20,
-block,metal decor,crypt_chandelier,iron_bars,FAIL,tones- ramp- step-,1.14,1.083,256,,4.923,,9.992,0.418,0.305,,0.687,,0.323,0.166,4,,58.581,0.000,4,
+block,metal decor,crypt_chandelier,iron_bars,PASS,contr+ cl-,0.37,0.000,256,,1.306,,17.827,0.500,0.000,,4.387,,-0.000,0.298,6,,71.310,0.375,6,
 block,metal decor,crypt_gold,gold_block,PASS,cl+,0.23,0.953,256,,5.689,,9.087,0.240,0.164,,14.195,,-0.031,0.202,6,,61.110,0.197,8,
-block,metal decor,crypt_iron,iron_bars,FAIL,tones+ ramp+,1.53,0.159,256,,3.459,,12.705,0.359,0.027,,16.354,,0.011,0.053,10,,41.487,0.195,12,
-block,metal decor,crypt_pipe,cut_copper,FAIL,tones- ramp- span+ contr+ step- cl+ hue+,3.64,3.441,256,,7.111,,31.370,0.539,0.000,,31.197,,0.046,0.006,4,,121.836,0.000,4,
-block,metal decor,crypt_pipe_mouth,cut_copper,FAIL,span+ contr+ step- cl+ hue+,3.94,1.717,256,,6.095,,35.519,0.535,0.004,,40.477,,0.177,0.088,6,,169.364,0.000,6,
+block,metal decor,crypt_iron,iron_bars,PASS,,0.00,0.319,256,,2.462,,17.496,0.480,0.008,,19.980,,0.321,0.150,7,,64.605,0.221,9,
+block,metal decor,crypt_pipe,cut_copper,PASS,tones- contr+ step- hue+,0.53,0.749,256,,3.048,,18.279,0.547,0.000,,24.310,,-0.082,0.002,5,,55.496,0.092,5,
+block,metal decor,crypt_pipe_mouth,cut_copper,FAIL,span+ contr+ step- hue+,1.96,0.638,256,,2.844,,26.693,0.531,0.000,,38.141,,-0.035,0.241,7,,137.606,0.117,7,
 block,metal decor,crypt_spikes,iron_bars,PASS,tones+ ramp+,0.60,0.016,256,,3.606,,17.088,0.387,0.023,,20.694,,-0.011,0.013,9,,62.551,0.164,10,
-block,metal decor,dawn_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.07,0.016,128,,5.689,,19.197,0.307,0.383,,33.920,,0.191,0.731,14,,142.176,0.029,20,
-block,metal decor,decor_blackiron,iron_bars,FAIL,tones- ramp- span- cl+,4.05,0.011,256,,13.474,,4.970,0.088,0.121,,0.326,,0.478,0.260,3,,22.114,0.316,4,
-block,metal decor,decor_brass,copper_block,FAIL,step- cl+,2.78,5.286,256,,12.190,,10.895,0.395,0.000,,7.314,,-0.008,0.048,6,,57.867,0.064,6,
+block,metal decor,decor_blackiron,iron_bars,PASS,,0.00,1.080,256,,4.830,,12.828,0.344,0.055,,5.178,,0.371,0.224,7,,51.897,0.195,7,
+block,metal decor,decor_brass,cut_copper,FAIL,tones- ramp- contr+ step- cl+ hue+,3.41,1.732,256,,11.130,,18.563,0.516,0.000,,25.635,,0.109,0.056,4,,65.225,0.025,4,
 block,metal decor,decor_bronze,copper_block,PASS,contr+ step-,0.86,0.008,256,,2.510,,27.723,0.525,0.051,,14.034,,-0.039,0.059,6,,89.683,0.090,6,
-block,metal decor,decor_chain,iron_bars,FAIL,tones- ramp- step- cl+,2.40,0.298,256,,8.533,,12.100,0.357,0.000,,1.137,,-0.025,0.099,4,,75.809,0.000,4,
+block,metal decor,decor_chain,iron_bars,PASS,span+ contr+,0.55,0.635,256,,3.012,,20.207,0.191,0.273,,3.005,,0.028,0.127,6,,117.000,0.293,6,
 block,metal decor,decor_gold,gold_block,PASS,cl+,0.23,0.095,256,,5.689,,11.072,0.217,0.066,,10.437,,0.291,0.170,7,,50.226,0.295,7,
 block,metal decor,decor_iron,iron_bars,PASS,tones- cl+,0.71,0.489,256,,6.095,,7.082,0.160,0.035,,0.465,,0.428,0.224,5,,25.114,0.340,5,
-block,metal decor,decor_silver,iron_bars,FAIL,tones+ cl+,1.19,1.117,256,,5.565,,8.606,0.207,0.172,,2.865,,-0.188,0.583,7,,69.303,0.213,12,
+block,metal decor,decor_silver,iron_bars,PASS,cl+,0.90,0.686,256,,7.529,,13.438,0.301,0.078,,3.992,,0.345,0.209,6,,69.643,0.178,6,
 block,metal decor,decor_steel,iron_bars,PASS,tones+,0.33,1.611,256,,4.414,,10.641,0.273,0.094,,8.588,,-0.194,0.164,8,,77.453,0.211,10,
-block,metal decor,draugr_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.19,0.408,128,,5.689,,20.469,0.311,0.383,,37.145,,-0.028,0.776,11,,188.128,0.025,20,
-block,metal decor,frost_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,6.94,0.246,128,,5.689,,19.260,0.307,0.383,,34.276,,-0.110,0.707,12,,166.568,0.023,20,
 block,metal decor,gilded_trim,gold_block,FAIL,ramp+ cl+ hue+,1.85,2.639,256,,5.120,,13.722,0.299,0.004,,60.454,,-0.383,0.378,9,,89.498,0.260,9,
 block,metal decor,gore_iron,iron_bars,PASS,tones+ hue+,0.60,0.387,256,,4.063,,10.849,0.375,0.027,,29.915,,0.015,0.087,7,,56.292,0.133,10,
-block,metal decor,gunwarden_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.13,0.315,128,,5.689,,19.585,0.322,0.383,,27.194,,-0.101,0.743,14,,160.208,0.014,20,
-block,metal decor,lilin_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,6.99,0.331,128,,5.689,,20.443,0.312,0.383,,24.080,,-0.071,0.737,13,,176.262,0.023,20,
-block,metal decor,moonhowl_grand_chandelier,iron_block,FAIL,tones+ ramp+ span+ contr+ step- cl+,5.94,0.253,128,,5.689,,18.799,0.270,0.383,,18.539,,-0.130,0.709,11,,158.919,0.064,20,
-block,metal decor,nightblade_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.95,0.486,128,,5.689,,21.122,0.305,0.383,,44.859,,0.017,0.804,12,,197.847,0.031,20,
-block,metal decor,strigoi_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+,7.68,0.305,128,,5.689,,19.784,0.324,0.383,,9.811,,-0.089,0.766,16,,171.075,0.012,20,
-block,metal decor,thornhide_grand_chandelier,iron_bars,FAIL,tones+ ramp+ span+ contr+ step- cl+,6.90,0.356,128,,5.689,,19.777,0.318,0.383,,18.950,,-0.061,0.785,13,,172.473,0.016,20,
-block,metal decor,vesper_grand_chandelier,cut_copper,FAIL,tones+ ramp+ span+ contr+ step- cl+ hue+,7.36,0.359,128,,5.689,,21.312,0.318,0.383,,33.045,,-0.039,0.736,12,,187.647,0.018,20,
+block,model atlas (not measured),arcanum_grand_chandelier,,NA,,0.00,0.042,128,,5.689,,19.020,0.303,0.383,,50.608,,0.194,0.725,14,,156.772,0.033,20,
+block,model atlas (not measured),bjorn_grand_chandelier,,NA,,0.00,0.007,144,,5.333,,20.811,0.352,0.301,,62.437,,0.097,0.768,12,,171.027,0.020,22,
+block,model atlas (not measured),bloodmaw_grand_chandelier,,NA,,0.00,0.291,128,,5.689,,20.166,0.316,0.383,,33.468,,-0.069,0.734,13,,171.530,0.020,20,
+block,model atlas (not measured),dawn_grand_chandelier,,NA,,0.00,0.016,128,,5.689,,19.197,0.307,0.383,,33.920,,0.191,0.731,14,,142.176,0.029,20,
+block,model atlas (not measured),draugr_grand_chandelier,,NA,,0.00,0.408,128,,5.689,,20.469,0.311,0.383,,37.145,,-0.028,0.776,11,,188.128,0.025,20,
+block,model atlas (not measured),frost_grand_chandelier,,NA,,0.00,0.246,128,,5.689,,19.260,0.307,0.383,,34.276,,-0.110,0.707,12,,166.568,0.023,20,
+block,model atlas (not measured),gunwarden_grand_chandelier,,NA,,0.00,0.315,128,,5.689,,19.585,0.322,0.383,,27.194,,-0.101,0.743,14,,160.208,0.014,20,
+block,model atlas (not measured),lilin_grand_chandelier,,NA,,0.00,0.331,128,,5.689,,20.443,0.312,0.383,,24.080,,-0.071,0.737,13,,176.262,0.023,20,
+block,model atlas (not measured),moonhowl_grand_chandelier,,NA,,0.00,0.253,128,,5.689,,18.799,0.270,0.383,,18.539,,-0.130,0.709,11,,158.919,0.064,20,
+block,model atlas (not measured),nightblade_grand_chandelier,,NA,,0.00,0.486,128,,5.689,,21.122,0.305,0.383,,44.859,,0.017,0.804,12,,197.847,0.031,20,
+block,model atlas (not measured),strigoi_grand_chandelier,,NA,,0.00,0.305,128,,5.689,,19.784,0.324,0.383,,9.811,,-0.089,0.766,16,,171.075,0.012,20,
+block,model atlas (not measured),thornhide_grand_chandelier,,NA,,0.00,0.356,128,,5.689,,19.777,0.318,0.383,,18.950,,-0.061,0.785,13,,172.473,0.016,20,
+block,model atlas (not measured),vesper_grand_chandelier,,NA,,0.00,0.359,128,,5.689,,21.312,0.318,0.383,,33.045,,-0.039,0.736,12,,187.647,0.018,20,
 block,ores,abyssal_coal_ore,deepslate_iron_ore,FAIL,span- contr- step+ cl+ hue-,1.64,0.032,256,,2.016,,14.834,0.344,0.023,,2.168,,0.013,0.144,8,,51.510,0.359,12,
 block,ores,abyssal_diamond_ore,deepslate_iron_ore,FAIL,span+ contr+ step+,1.40,0.239,256,,1.684,,34.653,0.357,0.008,,39.351,,-0.074,0.138,8,,198.417,0.408,11,
 block,ores,abyssal_gold_ore,deepslate_iron_ore,PASS,span+ step+ cl+,0.75,0.129,256,,1.730,,28.887,0.338,0.004,,58.233,,-0.021,0.076,8,,157.530,0.424,11,
@@ -585,19 +585,19 @@ block,ores,spirit_quartz_ore,diamond_ore,PASS,cl+ hue-,0.20,0.253,256,,1.816,,31
 block,ores,sunstone_ore,iron_ore,PASS,span+,0.23,0.091,256,,1.684,,31.055,0.674,0.000,,58.715,,-0.045,0.068,10,,166.733,0.088,12,
 block,ores,umbral_quartz_ore,deepslate_iron_ore,FAIL,ramp- span- contr- step+,1.57,0.039,256,,1.652,,12.741,0.400,0.004,,15.741,,-0.041,0.061,7,,41.813,0.379,11,
 block,ores,veil_silver_ore,deepslate_iron_ore,FAIL,tones- ramp- step+ cl+,1.37,0.293,256,,1.984,,26.439,0.363,0.004,,26.841,,0.097,0.057,7,,104.572,0.365,8,
-block,planks,bjorn_hall_wood,dark_oak_planks,FAIL,tones+ span- contr- step+ cl- hue-,10.25,0.055,256,,1.062,,4.761,0.021,0.000,,4.047,,-0.253,0.310,5,,26.043,0.811,39,
-block,planks,bonewood_planks,birch_planks,FAIL,span+ contr+ cl+ hue-,2.71,2.004,256,,3.012,,21.936,0.367,0.000,,3.953,,0.125,0.026,5,,82.262,0.246,7,
-block,planks,cinderwood_planks,dark_oak_planks,FAIL,tones- ramp- span- contr- step+ cl+ hue-,6.73,1.194,256,,2.844,,5.146,0.059,0.020,,1.942,,0.050,0.178,4,,17.783,0.559,6,
-block,planks,dawn_hall_wood,dark_oak_planks,FAIL,tones+ contr- step+ cl-,8.42,0.476,256,,1.045,,9.312,0.238,0.000,,11.172,,0.200,0.131,7,,50.175,0.693,21,
+block,planks,bjorn_hall_wood,spruce_planks,PASS,contr- step+ cl+,0.69,1.297,256,,2.151,,10.100,0.262,0.000,,13.224,,0.205,0.034,5,,43.152,0.451,7,
+block,planks,bonewood_planks,birch_planks,PASS,span+ cl-,0.08,1.109,256,,1.939,,19.556,0.463,0.004,,11.432,,0.108,0.025,7,,76.435,0.277,7,
+block,planks,cinderwood_planks,crimson_planks,PASS,span- contr- step+ cl-,1.07,1.215,256,,1.882,,8.993,0.248,0.000,,11.920,,0.169,0.016,5,,36.252,0.500,7,
+block,planks,dawn_hall_wood,spruce_planks,PASS,cl+ hue+,0.96,1.418,256,,2.032,,16.141,0.420,0.000,,21.834,,0.079,0.023,5,,63.394,0.309,7,
 block,planks,dunecypress_planks,birch_planks,PASS,cl+,0.91,1.726,256,,2.438,,20.341,0.385,0.008,,8.261,,0.109,0.036,5,,73.656,0.289,7,
-block,planks,frost_hall_wood,dark_oak_planks,FAIL,tones+ contr- step+ cl-,8.83,0.622,256,,1.045,,7.898,0.156,0.000,,8.142,,-0.011,0.120,7,,43.501,0.748,25,
+block,planks,frost_hall_wood,spruce_planks,PASS,contr- step+ cl+,0.64,1.229,256,,2.048,,10.528,0.230,0.000,,9.814,,0.170,0.097,5,,49.102,0.496,7,
 block,planks,frostpine_planks,crimson_planks,PASS,cl+ hue-,1.33,2.106,256,,2.612,,16.879,0.432,0.000,,6.098,,0.097,0.062,5,,55.053,0.232,7,
-block,planks,ghostwood_planks,oak_planks,FAIL,tones- ramp- cl+ hue-,4.17,1.747,256,,2.753,,17.568,0.381,0.000,,3.848,,0.089,0.039,4,,63.430,0.270,6,
+block,planks,ghostwood_planks,oak_planks,PASS,span+,0.05,1.231,256,,1.984,,20.199,0.490,0.000,,9.995,,0.176,0.028,7,,77.807,0.242,7,
 block,planks,glasswillow_planks,birch_planks,FAIL,cl+ hue-,1.59,0.022,256,,2.415,,17.084,0.283,0.062,,0.788,,-0.026,0.205,5,,74.223,0.352,7,
-block,planks,mournwood_planks,crimson_planks,FAIL,span- contr- cl+ hue-,3.07,1.400,256,,2.943,,9.090,0.271,0.004,,2.350,,0.146,0.049,5,,32.201,0.359,7,
-block,planks,rimewood_planks,oak_planks,FAIL,cl+ hue-,1.97,1.284,256,,2.783,,14.841,0.336,0.020,,3.618,,0.133,0.074,5,,61.847,0.299,7,
+block,planks,mournwood_planks,crimson_planks,PASS,contr- step+ cl- hue-,1.11,0.952,256,,1.855,,10.468,0.297,0.000,,2.180,,0.137,0.027,5,,45.283,0.453,7,
+block,planks,rimewood_planks,oak_planks,PASS,cl- hue-,0.69,1.235,256,,1.896,,18.859,0.455,0.008,,2.330,,0.182,0.034,5,,73.821,0.281,7,
 block,planks,thornwood_planks,crimson_planks,PASS,span- contr- cl+,1.28,1.636,256,,2.510,,10.689,0.352,0.004,,10.119,,0.161,0.143,5,,39.307,0.303,7,
-block,planks,vesper_hall_wood,dark_oak_planks,FAIL,tones+ span- contr- step+ cl-,9.83,0.073,256,,1.085,,5.368,0.043,0.000,,7.428,,-0.059,0.144,5,,29.298,0.834,25,
+block,planks,vesper_hall_wood,crimson_planks,PASS,span- contr- step+ cl-,1.30,0.248,256,,1.910,,8.891,0.201,0.000,,14.071,,0.077,0.038,5,,34.352,0.549,7,
 block,roof shingles and trims,arcanum_roof_trim,deepslate_tiles,PASS,tones- step- cl+,0.80,1.024,256,,3.241,,13.712,0.383,0.039,,14.034,,0.217,0.097,6,,54.442,0.186,6,
 block,roof shingles and trims,arcanum_shingle,deepslate_tiles,PASS,tones- step-,0.14,0.648,256,,1.925,,25.241,0.523,0.027,,15.637,,0.006,0.015,6,,67.203,0.180,6,
 block,roof shingles and trims,arcanum_shingle_butt,deepslate_tiles,PASS,tones-,0.05,0.519,256,,2.306,,20.219,0.404,0.090,,13.919,,-0.114,0.061,6,,67.203,0.227,6,
@@ -776,32 +776,32 @@ block,"soft decor (fur, hide, lining)",hunting_spoils_hide,brown_wool,FAIL,ramp+
 block,"soft decor (fur, hide, lining)",hunting_spoils_spear,brown_wool,FAIL,span+ contr+ step- cl+ hue+,10.23,0.492,256,,7.314,,25.276,0.562,0.000,,52.505,,0.413,0.655,7,,168.050,0.000,7,
 block,"soft decor (fur, hide, lining)",thornhide_court_crest,brown_wool,FAIL,span+ contr+ step- cl+ hue+,8.16,0.190,256,,3.821,,45.918,0.422,0.023,,29.794,,0.066,0.146,6,,171.218,0.119,16,
 block,"soft decor (fur, hide, lining)",thornhide_oath_altar,hay_block_side,FAIL,ramp+ span+ contr+ step- cl+ hue+,9.06,0.212,128,,4.741,,20.492,0.330,0.379,,19.300,,-0.169,0.773,13,,180.133,0.033,18,
-block,stone,abyssal_slate,blackstone,FAIL,span- contr- cl+ hue-,1.73,1.258,256,,3.556,,5.408,0.148,0.016,,0.513,,0.078,0.168,5,,14.114,0.424,5,
-block,stone,abyssal_slate_top,blackstone,FAIL,ramp- span- contr- step+ cl+ hue-,2.02,0.069,256,,3.200,,4.934,0.043,0.039,,0.467,,0.157,0.132,3,,18.114,0.547,5,
+block,stone,abyssal_slate,blackstone,PASS,tones+ span- contr- hue-,1.21,0.653,256,,2.000,,9.696,0.326,0.004,,1.535,,-0.164,0.289,7,,34.783,0.385,12,
+block,stone,abyssal_slate_top,blackstone,PASS,span- contr- step+ hue-,0.70,0.016,256,,2.327,,7.717,0.174,0.035,,0.793,,0.097,0.090,6,,29.598,0.486,8,
 block,stone,alchemists_bench_stone,tuff,FAIL,ramp+ span+ cl+,2.51,0.142,256,,4.923,,25.001,0.488,0.016,,2.219,,0.513,0.216,8,,105.630,0.076,8,
 block,stone,bloodcoral_rock,deepslate,PASS,span- contr-,0.12,0.059,256,,2.535,,10.758,0.232,0.031,,12.258,,-0.001,0.127,6,,36.330,0.398,6,
 block,stone,bloodstone_block,tuff,FAIL,tones+ ramp+ span+ cl+ hue+,4.86,0.008,256,,5.120,,24.763,0.400,0.094,,32.088,,0.188,0.157,9,,119.009,0.078,9,
-block,stone,catacomb_slate,deepslate,FAIL,span- contr- cl+ hue-,1.67,1.773,256,,4.129,,7.262,0.158,0.023,,0.588,,0.031,0.064,5,,29.228,0.395,5,
+block,stone,catacomb_slate,deepslate,PASS,tones+ span- contr- step+ hue-,1.19,1.319,256,,2.393,,8.853,0.199,0.008,,1.348,,-0.052,0.109,5,,30.772,0.475,11,
 block,stone,cinderslate,blackstone,PASS,contr- cl+ hue-,0.56,0.469,256,,3.160,,9.550,0.256,0.020,,0.493,,0.080,0.135,6,,41.299,0.332,6,
 block,stone,cobbled_abyssal_slate,blackstone,PASS,span- hue-,0.18,0.002,256,,2.370,,12.036,0.326,0.016,,0.810,,0.000,0.115,6,,36.766,0.346,6,
 block,stone,crypt_column,andesite,FAIL,tones+ ramp+ span+ cl+,2.11,1.695,256,,3.879,,24.826,0.496,0.008,,3.410,,0.203,0.040,9,,102.284,0.070,9,
-block,stone,decor_gloomstone,deepslate,FAIL,contr- cl+ hue-,5.14,0.915,256,,11.130,,10.155,0.258,0.051,,1.116,,0.399,0.392,6,,52.646,0.184,7,
-block,stone,decor_granite,deepslate,FAIL,cl+,5.00,0.824,256,,11.636,,13.589,0.262,0.047,,3.311,,0.282,0.299,6,,67.032,0.197,7,
-block,stone,decor_marble,andesite,FAIL,contr- cl+ hue-,3.26,1.117,256,,6.737,,6.878,0.170,0.250,,1.926,,0.110,0.281,5,,52.142,0.193,7,
+block,stone,decor_gloomstone,blackstone,FAIL,tones+ contr- cl+ hue-,2.27,0.812,256,,4.000,,10.033,0.254,0.039,,1.748,,0.391,0.394,7,,53.358,0.299,13,
+block,stone,decor_granite,deepslate,FAIL,tones+ cl+,2.30,0.599,256,,3.413,,16.889,0.326,0.031,,3.133,,0.302,0.291,7,,78.217,0.264,15,
+block,stone,decor_marble,andesite,FAIL,tones+ ramp+ contr- cl+,1.82,0.670,256,,4.197,,11.169,0.291,0.180,,4.266,,0.093,0.196,8,,61.512,0.160,10,
 block,stone,gilded_nightstone,blackstone,FAIL,tones+ ramp+ span+ hue+,9.99,0.143,256,,2.226,,24.945,0.312,0.012,,53.983,,0.058,0.154,11,,178.480,0.365,20,
 block,stone,hemomancy_stone,deepslate,PASS,contr- cl+ hue+,0.84,0.152,256,,2.876,,9.447,0.227,0.051,,21.734,,-0.077,0.322,6,,47.035,0.373,7,
 block,stone,hollowstone,andesite,PASS,hue-,0.11,0.002,256,,2.327,,14.160,0.426,0.020,,0.595,,0.022,0.139,6,,69.989,0.240,6,
-block,stone,howl_stone_bottom,deepslate,FAIL,tones- span- contr- cl+ hue-,3.25,0.022,256,,5.447,,4.572,0.039,0.176,,1.217,,-0.168,0.171,4,,20.516,0.375,4,
+block,stone,howl_stone_bottom,deepslate,FAIL,span- contr- cl+ hue-,1.54,0.107,256,,3.556,,5.247,0.074,0.102,,1.138,,-0.041,0.115,4,,20.402,0.432,6,
 block,stone,howl_stone_side,tuff,FAIL,span+ cl+ hue+,6.63,0.038,256,,7.111,,20.390,0.305,0.145,,37.611,,0.284,0.244,7,,145.475,0.137,8,
 block,stone,howl_stone_top,tuff,FAIL,span+ cl+ hue+,8.05,0.021,256,,9.846,,17.325,0.256,0.074,,33.594,,0.460,0.291,6,,145.475,0.205,7,
-block,stone,mirrorstone,andesite,FAIL,tones- span- contr- cl+ hue-,4.93,0.108,256,,7.758,,3.519,0.029,0.473,,1.453,,0.135,0.161,4,,23.957,0.223,4,
+block,stone,mirrorstone,andesite,FAIL,span- contr- cl+ hue-,2.32,0.009,256,,5.333,,6.523,0.246,0.344,,1.895,,0.184,0.092,5,,37.028,0.096,5,
 block,stone,nightstone,blackstone,PASS,span- contr- step+ cl+ hue-,0.59,0.532,256,,2.753,,6.870,0.158,0.070,,1.598,,-0.041,0.119,5,,30.684,0.447,5,
-block,stone,polished_nightstone,blackstone,FAIL,span- contr- step+ cl+ hue-,2.18,0.104,256,,3.938,,4.027,0.033,0.117,,1.094,,0.307,0.132,5,,12.342,0.471,5,
+block,stone,polished_nightstone,blackstone,PASS,tones+ span- contr- step+ cl+ hue-,0.69,0.044,256,,2.753,,6.899,0.170,0.047,,1.132,,0.075,0.267,6,,31.886,0.439,9,
 block,stone,profane_obsidian,blackstone,FAIL,tones- span- contr- cl+,2.99,0.216,256,,5.333,,4.748,0.096,0.156,,9.593,,0.008,0.211,4,,24.831,0.350,4,
 block,stone,rimeslate,tuff,PASS,span+ step- cl+ hue-,0.73,1.349,256,,3.122,,19.695,0.621,0.004,,1.478,,0.021,0.103,6,,93.989,0.000,6,
 block,stone,salon_stone,tuff,FAIL,tones+ ramp+ cl+ hue-,3.74,0.067,256,,3.821,,14.853,0.426,0.039,,0.849,,-0.100,0.225,11,,67.467,0.131,14,
 block,stone,saltstone,andesite,PASS,hue-,0.12,0.051,256,,2.133,,15.657,0.459,0.008,,0.451,,0.017,0.129,6,,70.000,0.230,6,
-block,stone,spirestone,deepslate,FAIL,span- contr- cl+ hue-,2.57,0.382,256,,4.741,,4.373,0.074,0.164,,1.313,,0.090,0.077,5,,15.695,0.385,5,
+block,stone,spirestone,deepslate,PASS,span- contr- cl+ hue-,1.31,0.182,256,,3.556,,6.821,0.166,0.129,,1.301,,-0.029,0.099,6,,25.364,0.352,8,
 block,stone,veinrock,blackstone,PASS,,0.00,0.046,256,,2.510,,11.399,0.326,0.008,,8.090,,-0.079,0.124,6,,48.182,0.330,6,
 block,stripped logs,stripped_bonewood_log,stripped_oak_log,PASS,tones- cl+ hue-,0.18,0.401,256,,2.943,,6.887,0.154,0.062,,1.797,,0.019,0.165,6,,24.744,0.451,6,
 block,stripped logs,stripped_bonewood_log_top,stripped_oak_log,PASS,tones-,0.20,0.016,256,,2.393,,8.714,0.139,0.004,,3.891,,0.056,0.310,5,,25.075,0.496,5,
@@ -819,14 +819,14 @@ block,stripped logs,stripped_mournwood_log,stripped_dark_oak_log,PASS,tones- cl+
 block,stripped logs,stripped_mournwood_log_top,stripped_dark_oak_log,FAIL,tones- cl+,1.02,0.066,256,,3.710,,7.274,0.203,0.004,,3.483,,0.008,0.175,6,,31.923,0.369,6,
 block,stripped logs,stripped_thornwood_log,stripped_spruce_log,PASS,tones- cl+,0.57,0.575,256,,3.325,,7.342,0.191,0.051,,5.090,,-0.150,0.141,6,,25.121,0.395,6,
 block,stripped logs,stripped_thornwood_log_top,stripped_spruce_log,PASS,tones-,0.20,0.136,256,,2.349,,7.951,0.287,0.004,,6.160,,-0.000,0.080,5,,32.513,0.367,5,
-block,trapdoors,bonewood_trapdoor,oak_trapdoor,PASS,tones+ span+ step- hue-,0.88,0.256,208,,2.723,,18.327,0.486,0.047,,4.407,,-0.008,0.069,8,,93.653,0.105,11,
-block,trapdoors,cinderwood_trapdoor,dark_oak_trapdoor,FAIL,tones+ ramp- span- contr- step+ hue-,4.96,0.002,214,,2.349,,3.915,0.039,0.035,,1.707,,0.242,0.108,3,,21.381,0.559,13,
-block,trapdoors,dunecypress_trapdoor,oak_trapdoor,FAIL,tones+ step-,1.10,0.247,226,,2.510,,16.097,0.502,0.047,,7.729,,-0.019,0.087,7,,82.539,0.127,13,
-block,trapdoors,frostpine_trapdoor,oak_trapdoor,FAIL,tones+ ramp-,1.05,0.240,240,,2.349,,12.271,0.383,0.016,,6.718,,0.077,0.075,6,,60.128,0.270,13,
-block,trapdoors,ghostwood_trapdoor,oak_trapdoor,FAIL,tones+ hue-,1.33,0.221,214,,2.438,,12.861,0.400,0.008,,1.516,,-0.065,0.126,7,,53.299,0.217,13,
-block,trapdoors,glasswillow_trapdoor,oak_trapdoor,FAIL,tones+ span+ step- hue-,1.36,0.062,213,,2.081,,17.899,0.564,0.008,,4.326,,0.048,0.075,7,,88.276,0.121,13,
-block,trapdoors,mournwood_trapdoor,dark_oak_trapdoor,FAIL,tones+ ramp- span- contr- step+ hue-,2.49,0.298,228,,2.246,,7.232,0.166,0.004,,2.452,,0.182,0.219,6,,31.678,0.506,13,
-block,trapdoors,thornwood_trapdoor,spruce_trapdoor,FAIL,tones+ ramp- span- step+,1.43,0.155,236,,1.954,,10.385,0.268,0.027,,11.015,,0.065,0.177,6,,41.101,0.449,13,
+block,trapdoors,bonewood_trapdoor,oak_trapdoor,PASS,,0.00,0.463,208,,2.485,,14.843,0.416,0.047,,10.898,,-0.111,0.062,7,,76.435,0.168,8,
+block,trapdoors,cinderwood_trapdoor,spruce_trapdoor,PASS,ramp- hue-,0.08,0.375,214,,2.169,,10.390,0.330,0.035,,5.997,,-0.066,0.042,6,,45.220,0.297,8,
+block,trapdoors,dunecypress_trapdoor,oak_trapdoor,PASS,span+ contr+,0.41,0.391,226,,2.116,,21.518,0.455,0.039,,18.242,,-0.094,0.063,7,,91.969,0.182,8,
+block,trapdoors,frostpine_trapdoor,spruce_trapdoor,PASS,ramp- hue-,0.07,0.325,240,,1.829,,15.342,0.385,0.000,,6.237,,-0.099,0.071,6,,59.532,0.322,8,
+block,trapdoors,ghostwood_trapdoor,oak_trapdoor,PASS,hue-,0.04,0.334,214,,2.188,,16.888,0.400,0.000,,5.888,,-0.062,0.032,7,,71.523,0.229,8,
+block,trapdoors,glasswillow_trapdoor,oak_trapdoor,PASS,span+ contr+ step- hue-,0.60,0.521,213,,2.349,,21.029,0.475,0.004,,3.564,,-0.091,0.056,7,,93.882,0.146,8,
+block,trapdoors,mournwood_trapdoor,spruce_trapdoor,PASS,ramp- step+ hue-,0.43,0.281,228,,2.098,,11.452,0.262,0.004,,3.109,,-0.072,0.049,6,,49.326,0.402,8,
+block,trapdoors,thornwood_trapdoor,spruce_trapdoor,PASS,ramp- step+ cl-,0.79,0.431,236,,1.641,,11.990,0.338,0.016,,17.735,,-0.079,0.084,5,,46.500,0.400,8,
 block,wooden furniture,alchemists_bench_copper,oak_planks,FAIL,cl+,1.21,0.127,256,,4.414,,31.285,0.482,0.027,,23.361,,0.482,0.170,7,,151.544,0.080,7,
 block,wooden furniture,alchemists_bench_side,dark_oak_planks,FAIL,step- cl+,1.82,0.395,256,,5.120,,18.877,0.490,0.023,,21.561,,0.199,0.267,9,,81.072,0.057,10,
 block,wooden furniture,alchemists_bench_top,barrel_side,FAIL,cl+,2.05,0.411,256,,5.447,,19.669,0.469,0.004,,26.026,,0.447,0.198,7,,81.072,0.072,9,
@@ -936,9 +936,9 @@ item,"books, tomes and scrolls",art_scroll,knowledge_book,FAIL,area+ iso- contr+
 item,"books, tomes and scrolls",art_scroll_hunter,knowledge_book,FAIL,tones+ area+ contr+ hue+ rim-,2.58,,176,0.000,,0.727,65.327,,,16,53.448,0.205,0.139,,10,-88.713,190.838,0.052,13,16
 item,"books, tomes and scrolls",art_scroll_vampire,enchanted_book,FAIL,tones+ ramp+ area+ contr+,1.97,,178,0.000,,0.697,53.461,,,16,36.276,0.112,0.095,,11,-83.811,225.027,0.000,12,16
 item,"books, tomes and scrolls",art_scroll_wolf,knowledge_book,FAIL,tones+ ramp+ area+ contr+ rim-,3.18,,180,0.029,,0.661,73.361,,,16,38.548,0.139,0.121,,12,-105.838,191.571,0.038,11,16
-item,"books, tomes and scrolls",codex_dawn,knowledge_book,FAIL,contr+ hue+ rim-,2.06,,152,0.008,,0.691,58.963,,,14,61.089,0.164,0.016,,7,-142.507,226.840,0.037,8,16
-item,"books, tomes and scrolls",codex_frost,paper,FAIL,contr+ rim-,2.55,,152,0.033,,0.678,63.464,,,14,28.550,0.178,0.010,,7,-168.251,221.665,0.055,6,16
-item,"books, tomes and scrolls",codex_vesper,enchanted_book,FAIL,ramp+ contr+ light- rim-,1.81,,152,0.000,,0.625,68.295,,,14,39.679,0.217,-0.118,,11,-108.245,244.680,0.062,9,16
+item,"books, tomes and scrolls",codex_dawn,knowledge_book,FAIL,tones+ ramp+ area+ contr+,5.40,,181,0.030,,0.470,55.057,,,16,39.667,0.276,0.076,,15,-83.857,191.595,0.067,22,16
+item,"books, tomes and scrolls",codex_frost,paper,FAIL,tones+ ramp+ area+ contr+ light+ rim-,5.95,,229,0.066,,0.712,40.712,,,16,40.693,0.253,0.336,,17,-93.510,191.145,0.028,20,15
+item,"books, tomes and scrolls",codex_vesper,enchanted_book,FAIL,tones+ ramp+ area+,3.70,,179,0.020,,0.654,40.264,,,14,44.289,0.190,-0.043,,16,-59.272,170.617,0.012,17,15
 item,"books, tomes and scrolls",grimorio,knowledge_book,FAIL,tones+ area+ contr+ hue+ light- rim-,1.29,,168,0.000,,0.798,49.098,,,14,58.934,0.119,-0.195,,9,-89.795,212.289,0.039,10,12
 item,"books, tomes and scrolls",rose_oath,book,PASS,tones+ area- contr+ light+,0.86,,91,0.034,,0.571,40.955,,,14,44.525,0.275,0.457,,10,-64.352,175.286,0.067,10,10
 item,"books, tomes and scrolls",sigil_tome,knowledge_book,FAIL,tones+ ramp+ area+ contr+ hue+,3.54,,204,0.000,,0.721,40.711,,,15,88.188,0.270,0.154,,13,-68.746,159.144,0.005,14,14
@@ -964,8 +964,8 @@ item,boots,eternal_arcanum_boots,chainmail_boots,PASS,contr+ hue+,0.17,,96,0.000
 item,boots,eternal_bjorn_boots,chainmail_boots,PASS,,0.00,,108,0.000,,0.722,53.297,,,10,45.018,0.148,0.230,,7,-79.435,185.685,0.000,7,14
 item,boots,eternal_bloodmaw_boots,chainmail_boots,PASS,,0.00,,110,0.000,,0.791,52.436,,,10,48.883,0.064,0.127,,7,-125.313,170.257,0.092,7,14
 item,boots,eternal_dawn_boots,iron_boots,FAIL,tones+ ramp+ contr+,1.65,,108,0.000,,0.806,61.088,,,10,47.302,0.120,0.100,,8,-134.898,184.600,0.028,8,14
-item,boots,eternal_draugr_boots,chainmail_boots,PASS,,0.00,,104,0.000,,0.760,54.461,,,10,43.332,0.067,0.136,,6,-121.663,186.457,0.023,7,14
-item,boots,eternal_frost_boots,iron_boots,PASS,contr+,0.11,,104,0.000,,0.731,59.813,,,10,43.568,0.096,0.124,,7,-135.891,189.424,0.006,6,14
+item,boots,eternal_draugr_boots,chainmail_boots,FAIL,tones+,1.50,,104,0.000,,0.731,54.919,,,10,44.199,0.077,0.147,,7,-121.719,186.100,0.006,10,14
+item,boots,eternal_frost_boots,iron_boots,FAIL,tones+ ramp+ contr+,2.62,,104,0.000,,0.625,60.123,,,10,43.876,0.183,0.133,,9,-135.791,189.460,0.052,8,14
 item,boots,eternal_gunwarden_boots,chainmail_boots,PASS,contr+,0.06,,96,0.032,,0.573,57.924,,,10,51.319,0.115,0.107,,6,-127.267,176.110,0.076,7,14
 item,boots,eternal_lilin_boots,chainmail_boots,PASS,coh- contr+,0.48,,98,0.000,,0.459,64.180,,,10,53.637,0.173,0.096,,7,-121.867,173.012,0.051,7,14
 item,boots,eternal_moonhowl_boots,iron_boots,PASS,ramp+ contr+,1.09,,100,0.000,,0.690,59.068,,,10,53.337,0.090,0.106,,8,-130.455,185.073,0.030,7,14
@@ -1041,19 +1041,19 @@ item,chestplates,bjorn_chestplate,chainmail_chestplate,PASS,ramp+ area+,1.10,,14
 item,chestplates,bloodmaw_chestplate,chainmail_chestplate,PASS,coh-,0.19,,138,0.019,,0.478,49.069,,,13,26.466,0.275,0.195,,6,-126.766,182.622,0.000,6,14
 item,chestplates,dawn_chestplate,iron_chestplate,PASS,rim-,0.06,,138,0.000,,0.754,38.598,,,13,25.230,0.159,0.171,,6,-146.824,189.432,0.032,6,14
 item,chestplates,draugr_chestplate,chainmail_chestplate,PASS,,0.00,,134,0.117,,0.612,49.233,,,13,22.609,0.284,0.158,,7,-97.527,137.851,0.017,7,14
-item,chestplates,eternal_arcanum_chestplate,chainmail_chestplate,PASS,tones+ area+ hue+,1.09,,164,0.000,,0.793,51.871,,,13,66.455,0.134,0.160,,6,-122.070,194.556,0.014,8,14
-item,chestplates,eternal_bjorn_chestplate,chainmail_chestplate,PASS,tones+ area+,1.05,,172,0.014,,0.826,32.842,,,13,56.177,0.105,0.279,,7,-85.564,193.116,0.000,8,14
+item,chestplates,eternal_arcanum_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,5.60,,164,0.000,,0.683,52.130,,,13,67.075,0.183,0.171,,11,-121.979,194.556,0.041,9,14
+item,chestplates,eternal_bjorn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,8.06,,172,0.014,,0.756,35.384,,,13,57.539,0.116,0.259,,12,-88.722,195.301,0.044,12,14
 item,chestplates,eternal_bloodmaw_chestplate,chainmail_chestplate,FAIL,ramp+ area+,1.45,,166,0.015,,0.614,44.083,,,13,43.209,0.241,0.197,,8,-132.158,192.596,0.081,7,14
 item,chestplates,eternal_dawn_chestplate,golden_chestplate,PASS,tones+ area+ rim-,0.76,,148,0.017,,0.581,47.176,,,13,53.988,0.243,0.153,,7,-150.688,197.944,0.023,8,14
-item,chestplates,eternal_draugr_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh-,1.80,,152,0.099,,0.513,51.836,,,13,41.406,0.237,0.163,,8,-112.031,191.064,0.015,8,14
-item,chestplates,eternal_frost_chestplate,iron_chestplate,PASS,tones+ area+ rim-,0.90,,152,0.066,,0.763,48.004,,,13,53.488,0.158,0.156,,6,-157.511,195.864,0.029,8,14
+item,chestplates,eternal_draugr_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,3.73,,152,0.083,,0.579,51.608,,,13,42.714,0.184,0.163,,8,-112.016,191.064,0.029,12,14
+item,chestplates,eternal_frost_chestplate,iron_chestplate,FAIL,tones+ ramp+ area+ rim-,3.90,,152,0.066,,0.697,48.373,,,13,54.162,0.171,0.155,,8,-157.541,198.146,0.095,12,14
 item,chestplates,eternal_gunwarden_chestplate,iron_chestplate,PASS,tones+ area+ rim-,0.90,,162,0.015,,0.716,40.143,,,13,43.649,0.185,0.142,,7,-142.371,194.585,0.099,8,14
 item,chestplates,eternal_lilin_chestplate,iron_chestplate,PASS,tones+ area+ hue+,0.81,,154,0.050,,0.610,49.409,,,13,59.959,0.221,0.181,,7,-138.114,192.409,0.081,8,14
-item,chestplates,eternal_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ area+ coh+,1.25,,174,0.014,,0.908,42.665,,,13,43.905,0.092,0.146,,7,-121.132,189.159,0.025,8,14
-item,chestplates,eternal_nightblade_chestplate,chainmail_chestplate,PASS,tones+ area+,0.85,,160,0.000,,0.775,36.806,,,13,50.464,0.100,0.240,,7,-105.230,191.002,0.069,8,14
-item,chestplates,eternal_strigoi_chestplate,chainmail_chestplate,PASS,area+,0.48,,168,0.000,,0.774,49.468,,,13,34.280,0.167,0.107,,7,-103.886,194.965,0.066,7,14
-item,chestplates,eternal_thornhide_chestplate,chainmail_chestplate,PASS,area+ contr+,0.19,,148,0.071,,0.554,56.786,,,13,38.841,0.297,0.168,,7,-133.075,192.780,0.015,7,14
-item,chestplates,eternal_vesper_chestplate,chainmail_chestplate,PASS,tones+ area+,0.76,,154,0.017,,0.545,50.548,,,13,45.250,0.156,0.123,,6,-117.084,192.063,0.051,8,14
+item,chestplates,eternal_moonhowl_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,5.08,,174,0.014,,0.851,43.893,,,13,44.859,0.126,0.149,,9,-121.091,198.230,0.120,12,14
+item,chestplates,eternal_nightblade_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,4.35,,160,0.000,,0.787,37.330,,,13,51.523,0.087,0.242,,9,-105.067,191.002,0.055,11,14
+item,chestplates,eternal_strigoi_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+,5.48,,168,0.000,,0.714,51.276,,,13,34.763,0.226,0.103,,10,-101.056,193.079,0.046,11,14
+item,chestplates,eternal_thornhide_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh- contr+,4.04,,148,0.071,,0.432,57.633,,,13,39.534,0.365,0.175,,9,-133.092,192.780,0.046,10,14
+item,chestplates,eternal_vesper_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ coh-,4.82,,154,0.017,,0.519,51.058,,,13,46.499,0.195,0.121,,9,-114.456,190.177,0.000,12,14
 item,chestplates,exalted_arcanum_chestplate,chainmail_chestplate,PASS,tones+ area+,0.85,,160,0.016,,0.700,49.692,,,13,45.713,0.200,0.227,,7,-91.601,165.582,0.028,8,14
 item,chestplates,exalted_bjorn_chestplate,chainmail_chestplate,FAIL,tones+ ramp+ area+ hue+,1.94,,158,0.000,,0.810,38.794,,,13,63.681,0.114,0.205,,8,-74.075,188.696,0.014,8,14
 item,chestplates,exalted_bloodmaw_chestplate,chainmail_chestplate,PASS,area+ coh-,0.14,,146,0.036,,0.534,49.896,,,13,33.112,0.205,0.237,,7,-91.170,162.768,0.008,6,14
@@ -1110,7 +1110,7 @@ item,firearms,flintlock_pistol,spyglass,PASS,tones+ ramp+ iso+ contr+,0.63,,75,0
 item,firearms,pepperbox_revolver,mace,PASS,tones+ ramp+ iso+,0.63,,70,0.000,,0.100,61.786,,,16,60.812,0.757,0.387,,12,-79.526,177.508,0.064,13,13
 item,firearms,silver_flintlock,spyglass,PASS,ramp+ iso+ coh- contr+,0.54,,86,0.000,,0.035,76.208,,,16,56.236,0.733,0.254,,12,-99.166,192.426,0.022,10,15
 item,gems and crystals,ashen_halo,echo_shard,PASS,iso- contr+ hue+,0.64,,121,0.025,,0.579,54.483,,,12,62.444,0.207,0.272,,7,-76.071,227.943,0.075,8,15
-item,gems and crystals,bloodstone,emerald,FAIL,iso- coh+ light+ rim+,2.14,,121,0.000,,0.793,22.932,,,13,31.795,0.124,0.628,,8,53.628,170.404,0.023,7,12
+item,gems and crystals,bloodstone,echo_shard,PASS,iso- coh+ light+,1.08,,142,0.000,,0.866,23.575,,,14,27.187,0.092,0.438,,8,-75.504,145.208,0.008,7,12
 item,gems and crystals,cinder_heart,echo_shard,PASS,area+ hue+ light-,0.79,,192,0.031,,0.615,37.151,,,16,60.178,0.271,0.101,,9,-46.503,189.473,0.057,8,16
 item,gems and crystals,cinder_opal,ghast_tear,PASS,iso- coh+ hue+,1.12,,120,0.010,,0.875,25.629,,,12,56.486,0.125,0.287,,8,-96.054,131.573,0.019,5,12
 item,gems and crystals,cinder_opal_band,echo_shard,FAIL,tones+ ramp+ hue+ light+,1.64,,120,0.000,,0.642,42.483,,,14,64.761,0.242,0.655,,12,-73.594,225.694,0.020,13,13
@@ -1146,11 +1146,11 @@ item,gems and crystals,vesper_heart,ghast_tear,PASS,iso- coh+ light+,1.13,,130,0
 item,gems and crystals,void_eye,ghast_tear,FAIL,tones+ ramp+ iso+ contr+,1.88,,132,0.000,,0.356,70.537,,,12,36.676,0.553,0.215,,12,-80.967,235.979,0.021,13,16
 item,helmets,arcanum_helmet,chainmail_helmet,PASS,area-,0.03,,74,0.000,,0.662,50.027,,,10,15.251,0.176,0.316,,6,-116.887,204.570,0.000,6,10
 item,helmets,ascendant_arcanum_helmet,chainmail_helmet,PASS,tones+ area-,0.56,,72,0.000,,0.542,52.149,,,10,54.778,0.347,0.266,,6,-107.699,183.260,0.041,8,10
-item,helmets,ascendant_bjorn_helmet,chainmail_helmet,FAIL,ramp+ contr+,1.24,,96,0.000,,0.594,64.334,,,11,29.033,0.260,0.265,,8,-115.724,205.718,0.000,6,10
+item,helmets,ascendant_bjorn_helmet,chainmail_helmet,FAIL,ramp+ contr+,3.27,,96,0.000,,0.583,65.445,,,11,30.258,0.271,0.269,,10,-112.367,214.533,0.024,7,10
 item,helmets,ascendant_bloodmaw_helmet,chainmail_helmet,PASS,ramp+,1.00,,84,0.016,,0.643,54.570,,,10,33.503,0.119,0.202,,8,-108.848,205.729,0.014,7,10
 item,helmets,ascendant_dawn_helmet,chainmail_helmet,FAIL,ramp+ coh- contr+,1.44,,78,0.000,,0.449,61.555,,,10,36.359,0.346,0.227,,8,-107.743,207.675,0.000,6,10
 item,helmets,ascendant_draugr_helmet,chainmail_helmet,PASS,contr+,0.08,,88,0.029,,0.693,58.521,,,10,22.704,0.216,0.136,,7,-117.675,207.483,0.000,7,10
-item,helmets,ascendant_frost_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.72,,80,0.000,,0.637,63.483,,,10,23.639,0.163,0.187,,8,-133.420,229.412,0.000,8,10
+item,helmets,ascendant_frost_helmet,chainmail_helmet,FAIL,ramp+ contr+,4.19,,80,0.000,,0.562,62.568,,,10,24.215,0.188,0.198,,11,-133.291,232.526,0.022,7,10
 item,helmets,ascendant_gunwarden_helmet,chainmail_helmet,PASS,tones+,0.50,,80,0.000,,0.637,51.135,,,10,26.187,0.188,0.309,,7,-107.177,208.161,0.058,8,10
 item,helmets,ascendant_lilin_helmet,chainmail_helmet,FAIL,tones+ ramp+ coh- contr+,1.77,,84,0.000,,0.464,57.317,,,10,17.931,0.274,0.281,,8,-112.740,203.922,0.041,8,10
 item,helmets,ascendant_moonhowl_helmet,chainmail_helmet,PASS,ramp+ contr+,1.09,,82,0.000,,0.549,58.873,,,10,12.861,0.134,0.226,,8,-134.188,230.972,0.000,7,10
@@ -1158,16 +1158,16 @@ item,helmets,ascendant_nightblade_helmet,iron_helmet,PASS,,0.00,,82,0.000,,0.659
 item,helmets,ascendant_strigoi_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,1.78,,80,0.017,,0.588,65.827,,,10,13.759,0.237,0.196,,8,-113.612,205.434,0.044,8,10
 item,helmets,ascendant_thornhide_helmet,chainmail_helmet,PASS,ramp+ coh-,1.20,,76,0.000,,0.474,54.696,,,10,32.359,0.263,0.197,,8,-121.651,177.334,0.054,7,10
 item,helmets,ascendant_vesper_helmet,iron_helmet,PASS,ramp+,1.00,,86,0.000,,0.547,49.474,,,10,50.613,0.174,0.269,,8,-109.383,177.266,0.060,7,10
-item,helmets,bjorn_helmet,iron_helmet,PASS,tones+,0.50,,90,0.000,,0.767,50.057,,,10,32.138,0.189,0.288,,6,-76.607,203.748,0.013,8,10
+item,helmets,bjorn_helmet,iron_helmet,FAIL,tones+ ramp+,5.00,,90,0.000,,0.744,51.289,,,10,32.876,0.189,0.279,,10,-72.166,212.722,0.038,11,10
 item,helmets,bloodmaw_helmet,chainmail_helmet,PASS,ramp+,1.00,,84,0.033,,0.643,50.835,,,10,35.387,0.143,0.267,,8,-103.982,200.248,0.000,7,10
 item,helmets,dawn_helmet,chainmail_helmet,PASS,contr+,0.14,,80,0.000,,0.600,60.708,,,10,18.808,0.175,0.253,,6,-114.860,211.705,0.000,6,10
 item,helmets,draugr_helmet,chainmail_helmet,PASS,contr+,0.15,,88,0.044,,0.693,61.245,,,10,18.183,0.170,0.222,,7,-117.650,214.533,0.006,7,10
 item,helmets,eternal_arcanum_helmet,chainmail_helmet,PASS,hue+,0.07,,84,0.000,,0.690,53.249,,,10,61.011,0.071,0.238,,7,-123.394,220.839,0.061,7,10
-item,helmets,eternal_bjorn_helmet,iron_helmet,PASS,tones+ coh- contr+,0.64,,100,0.000,,0.500,56.698,,,11,44.441,0.200,0.298,,7,-82.976,203.163,0.000,8,10
+item,helmets,eternal_bjorn_helmet,iron_helmet,FAIL,tones+ ramp+ coh- contr+,7.24,,100,0.000,,0.480,57.764,,,11,45.927,0.240,0.287,,12,-84.501,204.921,0.034,11,10
 item,helmets,eternal_bloodmaw_helmet,golden_helmet,FAIL,tones+ ramp+,1.50,,90,0.000,,0.678,52.350,,,10,50.553,0.100,0.234,,8,-125.297,217.250,0.013,8,10
 item,helmets,eternal_dawn_helmet,golden_helmet,PASS,ramp+ contr+,1.19,,94,0.000,,0.798,62.334,,,10,45.769,0.138,0.181,,8,-125.140,226.533,0.000,7,10
 item,helmets,eternal_draugr_helmet,golden_helmet,PASS,tones+ contr+,0.52,,90,0.000,,0.656,56.375,,,10,54.271,0.167,0.157,,7,-117.181,192.363,0.026,8,10
-item,helmets,eternal_frost_helmet,chainmail_helmet,PASS,contr+,0.12,,92,0.000,,0.652,59.914,,,10,45.786,0.152,0.207,,7,-132.637,223.229,0.031,7,10
+item,helmets,eternal_frost_helmet,chainmail_helmet,FAIL,tones+ ramp+ contr+,3.62,,92,0.000,,0.576,60.067,,,10,46.330,0.163,0.214,,10,-132.605,223.958,0.031,8,10
 item,helmets,eternal_gunwarden_helmet,golden_helmet,FAIL,tones+ ramp+,1.50,,86,0.000,,0.814,50.827,,,10,52.777,0.070,0.253,,8,-119.073,214.471,0.020,8,10
 item,helmets,eternal_lilin_helmet,chainmail_helmet,PASS,tones+ contr+,0.69,,92,0.014,,0.772,62.359,,,10,46.802,0.098,0.131,,6,-102.049,216.420,0.012,8,10
 item,helmets,eternal_moonhowl_helmet,chainmail_helmet,FAIL,tones+ ramp+,1.50,,92,0.000,,0.739,55.272,,,10,48.514,0.065,0.173,,8,-127.559,225.305,0.000,8,10
@@ -1180,7 +1180,7 @@ item,helmets,exalted_bjorn_helmet,iron_helmet,PASS,ramp+ hue+,1.06,,98,0.000,,0.
 item,helmets,exalted_bloodmaw_helmet,iron_helmet,PASS,,0.00,,88,0.000,,0.727,42.957,,,10,42.475,0.114,0.323,,7,-89.620,163.654,0.020,7,10
 item,helmets,exalted_dawn_helmet,iron_helmet,PASS,contr+,0.15,,88,0.000,,0.648,61.115,,,10,30.899,0.284,0.272,,7,-98.588,184.941,0.000,6,10
 item,helmets,exalted_draugr_helmet,chainmail_helmet,PASS,tones+,0.50,,92,0.014,,0.750,48.445,,,10,38.094,0.076,0.138,,7,-126.522,212.163,0.037,8,10
-item,helmets,exalted_frost_helmet,iron_helmet,FAIL,tones+ ramp+ coh-,1.51,,88,0.000,,0.534,53.773,,,10,28.184,0.148,0.225,,8,-109.125,186.876,0.019,8,10
+item,helmets,exalted_frost_helmet,iron_helmet,FAIL,tones+ ramp+ coh-,4.19,,88,0.000,,0.477,54.066,,,10,28.130,0.182,0.227,,10,-107.130,194.153,0.052,9,10
 item,helmets,exalted_gunwarden_helmet,iron_helmet,FAIL,tones+ ramp+,1.50,,88,0.000,,0.807,45.291,,,10,42.494,0.102,0.299,,8,-95.649,174.814,0.019,8,10
 item,helmets,exalted_lilin_helmet,iron_helmet,PASS,,0.00,,90,0.000,,0.722,41.662,,,10,18.088,0.167,0.356,,7,-85.330,162.723,0.013,6,10
 item,helmets,exalted_moonhowl_helmet,iron_helmet,PASS,,0.00,,90,0.000,,0.811,48.617,,,10,11.378,0.078,0.271,,7,-104.548,190.260,0.013,6,10
@@ -1188,7 +1188,7 @@ item,helmets,exalted_nightblade_helmet,iron_helmet,PASS,,0.00,,88,0.000,,0.659,4
 item,helmets,exalted_strigoi_helmet,iron_helmet,PASS,ramp+,1.00,,86,0.000,,0.663,52.282,,,10,17.523,0.221,0.277,,8,-85.356,197.642,0.000,7,10
 item,helmets,exalted_thornhide_helmet,iron_helmet,PASS,ramp+,1.00,,82,0.000,,0.573,51.762,,,10,11.306,0.256,0.216,,8,-97.430,164.208,0.000,6,10
 item,helmets,exalted_vesper_helmet,iron_helmet,PASS,,0.00,,90,0.015,,0.678,42.537,,,10,37.320,0.167,0.344,,7,-84.528,161.893,0.000,6,10
-item,helmets,frost_helmet,chainmail_helmet,PASS,,0.00,,82,0.000,,0.720,53.314,,,10,28.970,0.110,0.269,,6,-115.284,208.575,0.007,7,10
+item,helmets,frost_helmet,chainmail_helmet,FAIL,tones+ ramp+,4.00,,82,0.000,,0.598,53.407,,,10,29.695,0.183,0.269,,10,-115.341,208.575,0.042,9,10
 item,helmets,gunwarden_helmet,chainmail_helmet,PASS,,0.00,,80,0.000,,0.762,47.367,,,10,28.964,0.163,0.308,,7,-96.216,205.101,0.014,7,10
 item,helmets,initiate_arcanum_helmet,iron_helmet,PASS,,0.00,,76,0.000,,0.789,38.938,,,10,3.102,0.158,0.358,,6,-74.838,186.708,0.031,6,10
 item,helmets,initiate_bjorn_helmet,iron_helmet,FAIL,ramp+ iso- step+ rim+,1.27,,94,0.000,,0.766,23.549,,,11,20.213,0.043,0.282,,8,-33.062,115.715,0.133,6,10
@@ -1241,8 +1241,8 @@ item,leggings,ascendant_arcanum_leggings,chainmail_leggings,PASS,tones+ hue+,0.5
 item,leggings,ascendant_bjorn_leggings,chainmail_leggings,PASS,tones+,0.50,,96,0.045,,0.719,52.121,,,12,42.323,0.260,0.389,,6,-108.965,205.033,0.037,8,10
 item,leggings,ascendant_bloodmaw_leggings,chainmail_leggings,PASS,,0.00,,100,0.000,,0.710,50.399,,,12,34.318,0.130,0.358,,7,-111.851,194.466,0.012,7,10
 item,leggings,ascendant_dawn_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,104,0.000,,0.740,47.624,,,12,37.754,0.144,0.215,,8,-98.122,182.266,0.000,8,10
-item,leggings,ascendant_draugr_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.716,42.857,,,12,29.443,0.167,0.339,,7,-89.619,186.441,0.023,8,10
-item,leggings,ascendant_frost_leggings,iron_leggings,PASS,tones+,0.50,,100,0.000,,0.820,55.772,,,12,34.529,0.140,0.266,,7,-127.654,212.028,0.000,8,10
+item,leggings,ascendant_draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,4.50,,102,0.000,,0.686,43.235,,,12,31.691,0.176,0.325,,10,-89.559,169.681,0.040,10,10
+item,leggings,ascendant_frost_leggings,iron_leggings,FAIL,tones+ ramp+ contr+,4.01,,100,0.000,,0.810,56.052,,,12,35.079,0.170,0.274,,10,-127.680,215.284,0.029,9,10
 item,leggings,ascendant_gunwarden_leggings,chainmail_leggings,PASS,tones+,0.50,,98,0.000,,0.786,49.944,,,12,28.093,0.194,0.331,,6,-110.005,192.219,0.054,8,10
 item,leggings,ascendant_lilin_leggings,chainmail_leggings,PASS,,0.00,,98,0.000,,0.714,49.540,,,12,20.157,0.143,0.319,,7,-105.459,191.418,0.018,7,10
 item,leggings,ascendant_moonhowl_leggings,iron_leggings,FAIL,tones+ ramp+ contr+,1.51,,102,0.000,,0.686,56.155,,,12,16.039,0.157,0.301,,8,-132.374,210.370,0.000,8,10
@@ -1258,8 +1258,8 @@ item,leggings,eternal_arcanum_leggings,iron_leggings,PASS,ramp+,1.00,,104,0.000,
 item,leggings,eternal_bjorn_leggings,chainmail_leggings,PASS,ramp+ coh+,1.01,,100,0.014,,0.860,38.904,,,12,55.608,0.100,0.406,,8,-64.018,202.935,0.000,6,10
 item,leggings,eternal_bloodmaw_leggings,iron_leggings,PASS,ramp+,1.00,,104,0.000,,0.577,47.584,,,12,47.773,0.115,0.297,,8,-127.362,170.257,0.061,7,10
 item,leggings,eternal_dawn_leggings,iron_leggings,FAIL,tones+ ramp+,1.50,,108,0.000,,0.722,49.632,,,12,46.025,0.204,0.250,,8,-129.012,184.600,0.042,8,10
-item,leggings,eternal_draugr_leggings,chainmail_leggings,PASS,ramp+,1.00,,106,0.000,,0.745,45.755,,,12,41.451,0.104,0.285,,8,-111.601,164.354,0.065,7,10
-item,leggings,eternal_frost_leggings,iron_leggings,PASS,,0.00,,104,0.000,,0.712,50.041,,,12,51.766,0.212,0.222,,7,-133.814,195.636,0.044,7,10
+item,leggings,eternal_draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,3.00,,106,0.000,,0.670,45.294,,,12,42.743,0.085,0.295,,9,-111.614,164.354,0.027,9,10
+item,leggings,eternal_frost_leggings,iron_leggings,FAIL,tones+ ramp+,3.00,,104,0.000,,0.712,50.597,,,12,52.938,0.231,0.229,,9,-133.763,195.632,0.071,9,10
 item,leggings,eternal_gunwarden_leggings,iron_leggings,PASS,tones+,0.50,,102,0.000,,0.686,51.389,,,12,42.778,0.275,0.274,,7,-123.785,176.110,0.034,8,10
 item,leggings,eternal_lilin_leggings,iron_leggings,PASS,,0.00,,102,0.013,,0.833,43.855,,,12,47.184,0.069,0.276,,6,-119.755,158.017,0.112,6,10
 item,leggings,eternal_moonhowl_leggings,iron_leggings,FAIL,tones+ ramp+,1.50,,106,0.000,,0.698,51.803,,,12,45.680,0.189,0.251,,8,-138.292,179.845,0.032,8,10
@@ -1271,8 +1271,8 @@ item,leggings,exalted_arcanum_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50
 item,leggings,exalted_bjorn_leggings,chainmail_leggings,PASS,ramp+ hue+,1.01,,98,0.000,,0.755,41.995,,,12,57.552,0.143,0.366,,8,-64.560,189.582,0.000,7,10
 item,leggings,exalted_bloodmaw_leggings,chainmail_leggings,PASS,tones+ hue+,0.55,,102,0.000,,0.696,37.139,,,12,59.660,0.186,0.367,,7,-76.508,134.715,0.006,8,10
 item,leggings,exalted_dawn_leggings,chainmail_leggings,PASS,tones+,0.50,,106,0.012,,0.717,49.893,,,12,52.832,0.226,0.312,,7,-97.820,191.652,0.011,8,10
-item,leggings,exalted_draugr_leggings,chainmail_leggings,PASS,ramp+,1.00,,104,0.000,,0.596,35.349,,,12,43.788,0.212,0.276,,8,-64.534,112.195,0.056,7,10
-item,leggings,exalted_frost_leggings,chainmail_leggings,PASS,tones+,0.50,,102,0.000,,0.745,52.391,,,12,37.456,0.176,0.199,,7,-98.821,169.586,0.034,8,10
+item,leggings,exalted_draugr_leggings,chainmail_leggings,FAIL,tones+ ramp+,3.50,,104,0.000,,0.587,34.866,,,12,44.136,0.221,0.302,,10,-64.462,112.195,0.006,8,10
+item,leggings,exalted_frost_leggings,chainmail_leggings,FAIL,tones+ ramp+,4.00,,102,0.000,,0.725,52.349,,,12,38.106,0.216,0.205,,10,-98.901,175.707,0.039,9,10
 item,leggings,exalted_gunwarden_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,100,0.000,,0.620,42.758,,,12,41.070,0.300,0.351,,8,-78.309,157.632,0.023,8,10
 item,leggings,exalted_lilin_leggings,chainmail_leggings,PASS,tones+,0.50,,100,0.000,,0.710,31.994,,,12,26.564,0.230,0.377,,7,-66.377,129.520,0.046,8,10
 item,leggings,exalted_moonhowl_leggings,chainmail_leggings,FAIL,tones+ ramp+,1.50,,104,0.000,,0.615,53.116,,,12,17.810,0.269,0.310,,8,-101.952,195.131,0.017,8,10
@@ -1971,7 +1971,7 @@ item,sword lines (65 blades),strigoi_blade,stone_sword,PASS,ramp- hue-,0.35,,88,
 item,sword lines (65 blades),thornhide_blade,stone_sword,PASS,tones+ ramp+ area+,0.71,,95,0.000,,0.137,65.635,,,16,24.217,0.632,0.229,,13,-69.637,167.315,0.026,12,16
 item,sword lines (65 blades),twin_kukris,iron_sword,FAIL,tones+ ramp+ area+ coh- contr+ light-,1.86,,94,0.020,,0.000,76.097,,,14,44.224,0.660,0.019,,15,-106.707,213.941,0.014,13,15
 item,sword lines (65 blades),vesper_blade,stone_sword,PASS,coh- contr+,0.25,,80,0.023,,0.037,77.842,,,16,40.831,0.613,0.208,,10,-97.404,184.136,0.049,9,16
-item,upgrade templates,ascendant_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- coh+ contr+ step- hue+ light-,8.68,,112,0.022,,0.777,58.731,,,12,76.686,0.188,0.127,,9,-51.471,172.449,0.000,9,11
-item,upgrade templates,eternal_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- iso- coh+ contr+ hue+ light- rim+,6.86,,155,0.015,,0.916,60.036,,,13,67.641,0.032,0.123,,9,-31.913,204.326,0.067,9,13
-item,upgrade templates,exalted_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- iso+ coh- contr+ hue- light-,10.09,,108,0.024,,0.389,59.719,,,14,21.690,0.444,0.103,,10,-38.445,156.160,0.095,9,12
-item,upgrade templates,pact_upgrade_template,netherite_upgrade_smithing_template,FAIL,tones- area- iso- coh+ contr+ step- light-,8.28,,119,0.000,,0.849,57.784,,,13,48.432,0.151,0.148,,8,-44.530,184.786,0.000,7,11
+item,upgrade templates,ascendant_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- iso+ contr+ step- light- rim-,3.79,,144,0.017,,0.604,39.024,,,14,38.295,0.326,0.229,,7,-58.979,159.256,0.000,8,11
+item,upgrade templates,eternal_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- coh+ contr+ light- rim-,2.88,,144,0.017,,0.708,31.620,,,14,61.532,0.222,0.119,,8,-55.932,185.489,0.068,8,11
+item,upgrade templates,exalted_upgrade_template,netherite_upgrade_smithing_template,FAIL,area- coh+ contr+ hue- light-,2.54,,144,0.017,,0.715,27.183,,,14,17.177,0.243,0.190,,8,-51.028,147.320,0.004,8,11
+item,upgrade templates,pact_upgrade_template,netherite_upgrade_smithing_template,PASS,tones- area- contr+,2.04,,144,0.058,,0.618,27.105,,,14,40.264,0.285,0.341,,7,-54.018,111.912,0.046,7,11

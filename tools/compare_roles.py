@@ -14,6 +14,9 @@ WOOD_O = r"(ghostwood|mournwood|glasswillow|bonewood|cinderwood|dunecypress|fros
 
 # ---------------------------------------------------------------------------------------------------------------------------------- blocks
 BLOCKS = [
+    # Round five (19/12/2026): the 13 grand chandelier textures are UV atlases (several model parts packed on one sheet, half of it empty), not block faces;
+    # measured against a block they only produced noise.  They are not measured (NA), not counted as PASS.
+    ("model atlas (not measured)", r"_grand_chandelier$", None, []),
     ("planks", r"_planks$|_hall_wood$", rf"^{WOOD_V}_planks$", ["oak_planks", "spruce_planks", "dark_oak_planks", "birch_planks", "crimson_planks"]),
     ("stripped logs", r"^stripped_.*_log(_top)?$", rf"^stripped_{WOOD_V}_(log|stem)(_top)?$", ["stripped_oak_log", "stripped_spruce_log", "stripped_dark_oak_log", "stripped_oak_log_top"]),
     ("log ends", r"_log_top$", rf"^{WOOD_V}_(log|stem)_top$", ["oak_log_top", "spruce_log_top", "dark_oak_log_top", "birch_log_top"]),

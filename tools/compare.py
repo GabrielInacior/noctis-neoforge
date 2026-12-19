@@ -312,6 +312,9 @@ def write_reports(all_rows, selfs, files, skipped, prev):
     L += ["", "## FAIL list, worst first", "", "| kind | name | family | counterpart | failing metrics | score |", "|---|---|---|---|---|---|"]
     for r in sorted((r for r in all_rows if r["verdict"] == "FAIL"), key=lambda r: -r["score"]):
         L.append(f"| {r['kind']} | {r['name']} | {r['family']} | {r['ref']} | {' '.join(r['fails'])} | {r['score']:.1f} |")
+    notes = ROOT / "docs/COMPARE_NOTES.md"
+    if notes.exists():
+        L += ["", notes.read_text(encoding="utf8").rstrip()]
     (ROOT / "docs/COMPARE_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf8")
     # html index
     H = ["<!doctype html><meta charset=utf-8><title>Noctis vs Minecraft comparative</title>",
@@ -340,6 +343,7 @@ def main():
     ap.add_argument("--family")
     ap.add_argument("--only")
     ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--list", action="store_true", help="print one line per measured texture (verdict, failing metrics, score)")
     a = ap.parse_args()
     prev = {}
     if (OUT / "results.json").exists():
@@ -364,6 +368,9 @@ def main():
                 files[(kind, lab)] = fl
     if not a.only and not a.family and not a.kind:
         write_reports(all_rows, selfs, files, skipped, prev)
+    if a.list:
+        for r in sorted(all_rows, key=lambda r: -r["score"]):
+            print(f"{r['verdict']:5} {r['kind']}/{r['name']:34} {r['ref']:26} {' '.join(r['fails'])}  {r['score']:.1f}")
     t = defaultdict(int)
     for r in all_rows:
         t[(r["kind"], r["verdict"])] += 1
