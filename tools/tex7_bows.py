@@ -139,13 +139,15 @@ def crossbow(style, state, bolt=None):
         steel = D.ramp("#8d9bb0", 5, .45, 1.3)
         wood = D.ramp("#7a4c26", 5, .45, 1.45)
         dwood = D.ramp("#4e3320", 5, .42, 1.5)
-        lp = dict(o=D.shade(dwood[0], .8), d=dwood[1], m=dwood[2], l=dwood[3])
-        sp = dict(o=D.shade(wood[0], .8), d=wood[1], m=wood[2], l=wood[3])
+        prod = D.ramp("#a8703a", 5, .45, 1.4)
+        lp = dict(o=D.shade(prod[0], .8), d=prod[1], m=prod[2], l=prod[3])
+        sp = dict(o=D.shade(dwood[0], .8), d=dwood[1], m=dwood[2], l=dwood[3])
         pts = D.curve_points(10.8, 10.8, 9.6, 9.6, 2.3, 90, 180)
-        limbc = D.limb(pts, 2.3, .25, (0, 15))
-        axis, wid = ((5, 7), (14, 14)), 8
+        limbc = D.limb(pts, 2.1, .4, (0, 15))
+        axis, wid = ((3, 3), (14, 14)), 4
         extra = {}
-        acc = dict(wraps=[(0.0, 0.14, {"o": (60, 66, 78), "l": (190, 200, 214), "m": (150, 160, 176), "d": (100, 110, 126)}), (0.86, 1.0, {"o": (60, 66, 78), "l": (190, 200, 214), "m": (150, 160, 176), "d": (100, 110, 126)}), (0.44, 0.56, {"o": (60, 66, 78), "l": (190, 200, 214), "m": (150, 160, 176), "d": (100, 110, 126)})])
+        iron = {"o": (44, 48, 60), "l": (118, 126, 142), "m": (88, 96, 112), "d": (62, 68, 82)}
+        acc = dict(wraps=[(0.0, 0.09, iron), (0.91, 1.0, iron), (0.46, 0.54, {"o": (60, 48, 40), "l": (206, 200, 186), "m": (170, 164, 150), "d": (120, 112, 100)})])
         scol, bolt_col = (206, 200, 186), ((120, 84, 50), (180, 186, 196), (224, 220, 200))
     elif style == "arbalest":
         obs = D.ramp("#5a4478", 5, .42, 1.6)
@@ -154,7 +156,7 @@ def crossbow(style, state, bolt=None):
         sp = dict(o=D.shade(dark[0], .85), d=dark[1], m=dark[2], l=dark[3])
         pts = D.curve_points(10.4, 10.4, 9.9, 9.9, 3.1, 90, 180, flick=1.4)
         limbc = D.limb(pts, 2.4, .4, (0, 15))
-        axis, wid = ((5, 6), (14, 14)), 8
+        axis, wid = ((3, 3), (14, 14)), 5
         extra = {}
         acc = dict(wraps=[(0.42, 0.58, {"o": (50, 24, 80), "l": (206, 140, 255), "m": (156, 96, 226), "d": (96, 54, 160)})])
         scol, bolt_col = (170, 130, 220), ((112, 84, 140), (200, 160, 255), (236, 220, 255))
@@ -165,7 +167,7 @@ def crossbow(style, state, bolt=None):
         sp = dict(o=D.shade(wood[0], .8), d=wood[1], m=wood[2], l=wood[3])
         pts = D.curve_points(10.8, 10.8, 9.4, 9.4, 2.2, 90, 180)
         limbc = D.limb(pts, 2.0, .3, (0, 15))
-        axis, wid = ((5, 7), (14, 14)), 8
+        axis, wid = ((3, 3), (14, 14)), 4
         extra = {}
         for yy in range(5, 9):  # the magazine: a box above the stock, a brass strap across it
             for xx in range(10, 14):

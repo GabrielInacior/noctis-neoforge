@@ -1,27 +1,27 @@
 kind,name,eye,note,when
 block,arcanum_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,arcanum_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,arcanum_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,arcanum_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,bjorn_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,bjorn_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,bjorn_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,bjorn_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,bloodcoral_rock_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,bloodmaw_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,bloodmaw_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,bloodmaw_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,bloodmaw_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,catacomb_slate_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,cinderslate_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,crypt_slab,OK,"plain dressed stone with a light mottle (owner: good by eye); metric flatter than vanilla stone (tones+ contr- cl+), eye wins",2026-12-19
 block,crypt_stone,OK,"rebuilt by hand: courses, lit/shade bevel, cracks, chips, soft mortar; next to stone_bricks and deepslate_bricks at 8x and 1:1",2026-12-19
 block,dawn_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,dawn_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,dawn_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,dawn_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,draugr_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,draugr_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,draugr_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,draugr_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,dunesandstone_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,frost_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,frost_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,frost_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,frost_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,frost_tiles,weak,"flat pale blocks, bevel and mortar too faint next to stone_bricks",2026-12-19
 block,gehenite_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
@@ -29,86 +29,158 @@ block,gloamstone_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to it
 block,gloom_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,gravemire_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,gunwarden_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,gunwarden_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,gunwarden_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,gunwarden_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,hollowstone_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,ivorite_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,lilin_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,lilin_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,lilin_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,lilin_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,mirrorstone_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
 block,moonhowl_bricks,OK,seen on the comparison sheet at 8x and 1:1 next to its vanilla brick,2026-12-19
-block,moonhowl_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,moonhowl_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,moonhowl_court_inlay,OK,"mosaic tile, well drawn; yardstick moved to glazed terracotta",2026-12-19
 block,moonsteel_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
-block,nightblade_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,nightblade_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,raw_moonsteel_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
 block,raw_silver_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
 block,silver_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
-block,strigoi_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
-block,thornhide_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,strigoi_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
+block,thornhide_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 block,vermilion_block,OK,"material consistency with the round seven ingot checked at 8x (same colour family, own pattern)",2026-12-19
-block,vesper_court_ashlar,weak,"seen at 8x next to stone_bricks and deepslate_bricks: flat plates, mortar barely visible, no bevel (a hand rebuild with bevels, cracks and chips was tried and rejected: all thirteen became one layout in thirteen colours and failed cl+ step-)",2026-12-19
+block,vesper_court_ashlar,OK,"round eight: own masonry layout, vanilla bevel and mortar; compared at 8x and 1:1 with stone_bricks and deepslate_bricks",2026-12-19
 item,antivenom_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,art_scroll,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_hunter,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_vampire,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
 item,art_scroll_wolf,weak,upright scroll with 170 px against vanilla paper's 100; a diagonal redraw was tried and rejected (rollers and ribbon unreadable),2026-12-19
+item,ascendant_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,ascendant_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_draugr_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,ascendant_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,ascendant_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,ascendant_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,ascension_sigil,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
-item,barkskin_salve,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
-item,beast_draught,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
 item,beast_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
-item,blaze_sash,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
+item,bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,blood_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
 item,bloodrose_clasp,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,bloodstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
-item,blunderbuss,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,blunderbuss,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,bone_recurve,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
+item,carrion_sickle,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,cinder_opal,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,cinnabar,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
-item,codex_dawn,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
-item,codex_frost,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
-item,codex_vesper,OK,"lying-book composition like vanilla's (cover face, page edges below, dark outline), 127 px against vanilla's ~115; emblem small at 1:1",2026-12-19
-item,crimson_cincture,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
+item,codex_dawn,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
+item,codex_frost,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
+item,codex_vesper,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
+item,crimson_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
+item,dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,dawn_sigil,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
-item,double_barrel,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
-item,dragonmouth,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
-item,eclipse_handcannon,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,double_barrel,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
+item,dragonmouth,weak,"round eight: reads as a gun, but the stock is a muddy dark mass and the muzzle shape is a lump at 1:1",2026-12-19
+item,draugr_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eclipse_handcannon,weak,"round eight: reads as a gun, but the stock is a muddy dark mass and the muzzle shape is a lump at 1:1",2026-12-19
 item,eclipse_shard,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,elder_draught,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,elixir,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
-item,ember_pistol,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,ember_pistol,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
+item,eternal_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,eternal_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,eternal_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,eternal_draugr_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,eternal_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_moonhowl_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,eternal_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,eternal_thornhide_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
 item,eternal_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,eternal_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_bloodmaw_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,exalted_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_draugr_blade,weak,round eight: broad forte and wings still heavier than vanilla's guard (94 to 106 px against the iron sword's 84),2026-12-19
+item,exalted_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,exalted_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,exalted_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
+item,exalted_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,feverfew_tincture,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
-item,flintlock_pistol,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,flintlock_pistol,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
+item,frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,garlic_charm,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,garlic_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,garlic_flask,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,gehenite_arbalest,weak,"stock and prod now read as a crossbow at 8x, but in the real inventory at 1:1 the hunter's crossbow still looks like a pick or hammer; vanilla's prod is flatter and wider",2026-12-19
-item,gehenite_arbalest_standby,weak,"stock and prod now read as a crossbow at 8x, but in the real inventory at 1:1 the hunter's crossbow still looks like a pick or hammer; vanilla's prod is flatter and wider",2026-12-19
-item,gehenite_girdle,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
+item,gehenite_arbalest_arrow,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,gehenite_arbalest_firework,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,gehenite_arbalest_pulling_0,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,gehenite_arbalest_pulling_1,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,gehenite_arbalest_pulling_2,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,gehenite_arbalest_standby,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,gehenite_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,gehenite_reaper,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,gehenite_warbow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
 item,grave_dust,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
-item,grimorio,weak,lying-book composition and size are vanilla's but the cover emblem is lost at 1:1 and the old upright tome was richer,2026-12-19
+item,grimorio,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
+item,gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,hemolite,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,hunters_crossbow,weak,"stock and prod now read as a crossbow at 8x, but in the real inventory at 1:1 the hunter's crossbow still looks like a pick or hammer; vanilla's prod is flatter and wider",2026-12-19
-item,hunters_crossbow_standby,weak,"stock and prod now read as a crossbow at 8x, but in the real inventory at 1:1 the hunter's crossbow still looks like a pick or hammer; vanilla's prod is flatter and wider",2026-12-19
+item,hunters_crossbow_arrow,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,hunters_crossbow_firework,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,hunters_crossbow_pulling_0,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,hunters_crossbow_pulling_1,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,hunters_crossbow_pulling_2,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
+item,hunters_crossbow_standby,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,hunters_token,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,ichor,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,initiate_arcanum_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_bjorn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_bloodmaw_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_dawn_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_draugr_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_frost_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_gunwarden_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
+item,initiate_vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,iolite,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
+item,last_night,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
+item,lilin_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,mender_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,mirror_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,moon_draught,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,moon_dust,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,moon_tooth_brooch,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,moonclaw,weak,not redrawn in round eight: sunlance and moonclaw still FAIL the metric and were not touched,2026-12-19
+item,moonhowl_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
-item,moonsteel_nugget,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,moonsteel_nugget,OK,"round eight: redrawn as a small lopsided chunk with a notched silhouette, lit upper left and a cool shade, compared at 12x with vanilla's iron, gold and copper nuggets",2026-12-19
 item,necrophage_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,nemesis_badge,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,nightblade_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,oath_arcanum,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,oath_bjorn,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,oath_bloodmaw,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
@@ -124,40 +196,198 @@ item,oath_thornhide,OK,"faction oath charter, own silhouette per faction, seen a
 item,oath_vesper,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,owlsight_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,pact_upgrade_template,OK,"12 by 14 card like vanilla's (164 px against 165), lit top left, outline is the shade step; emblems stay distinct",2026-12-19
-item,pelt_girdle,weak,"area 145 to 160 against the belt pool's 100: overfilled, not redrawn",2026-12-19
-item,pepperbox_revolver,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,pepperbox_revolver,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,presa,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,raw_gehenite,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_moonsteel,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,raw_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
-item,repeating_crossbow,weak,"stock and prod now read as a crossbow at 8x, but in the real inventory at 1:1 the hunter's crossbow still looks like a pick or hammer; vanilla's prod is flatter and wider",2026-12-19
+item,reaper_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
+item,repeating_crossbow,OK,"round eight: prod is a wooden arc with iron caps and a pale strap, the stock runs on vanilla's diagonal; no longer reads as a pick at 1:1",2026-12-19
 item,rimeheart_amulet,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
-item,rootstone,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
+item,ripper_cleaver,weak,round eight: reads as a cleaver but the head is a flat grey slab; area 70 against the axe's 60,2026-12-19
 item,rosewater_vial,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,royal_garnet,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,royal_vintage,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,saltpetre,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,samum,OK,"smaller (77 px against 138), lit upper left, fuse and spark; the old one was a black ball",2026-12-19
-item,sigil_tome,weak,lying-book composition and size are vanilla's but the cover emblem is lost at 1:1 and the old upright tome was richer,2026-12-19
-item,silver_flintlock,OK,"reads as a gun now (barrel, lock, grip at a right angle, guard); the old icons were diagonal blades with a hilt",2026-12-19
+item,sanguine_scythe,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
+item,sigil_tome,OK,"round eight: seven by five bold emblem, pages strip along the lower edge, leather thickness; the emblem reads at 1:1 next to vanilla's books",2026-12-19
+item,silver_flintlock,OK,"round eight: a gun in its own silhouette, body three pixels thick, lit/shade ramps, outline outside the body, quantised to 11 tones; checked at 12x and 1:1 beside the iron pickaxe, spyglass and mace",2026-12-19
 item,silver_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
-item,silver_nugget,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,silver_nugget,OK,"round eight: redrawn as a small lopsided chunk with a notched silhouette, lit upper left and a cool shade, compared at 12x with vanilla's iron, gold and copper nuggets",2026-12-19
+item,skullsplitter,OK,"round eight: redrawn on vanilla's tool construction (one pixel handle on the diagonal, head of its own, outline outside the body); crescents from superellipse arcs; 87 to 100 px against 90 to 120 before (worst skullsplitter 123 to 97)",2026-12-19
 item,spirit_quartz,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,spiritstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
 item,starfall_bow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
 item,stormheart_decoction,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
+item,strigoi_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,sunburst_pin,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
+item,sunlance,weak,not redrawn in round eight: sunlance and moonclaw still FAIL the metric and were not touched,2026-12-19
 item,sunstone,OK,seen at 8x and 1:1 next to vanilla gems and dusts (round seven sheet),2026-12-19
-item,umbral_quartz,weak,"small or dark blob next to vanilla's gems, not redrawn",2026-12-19
+item,thornhide_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,vampire_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,veil_charm,OK,"faction oath charter, own silhouette per faction, seen at 7x beside clock, compass and banner patterns",2026-12-19
 item,veil_silver,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
 item,vermilion_ingot,OK,"round seven: vanilla ingot composition (bar on the diagonal, lit top, darker long side); checked at 8x and 1:1 against iron/gold/copper/netherite ingot",2026-12-19
+item,vesper_blade,OK,"round eight: guard rows, wing tips and pommel trimmed (median 90 to 81 px, iron sword 84), outline now the dark step of the metal; seen on the sheet at 8x and 1:1 beside iron_sword and diamond_sword; identity (silhouette per line) kept",2026-12-19
 item,vintage_eclipse,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,vintage_mist,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,vintage_noble,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,vintage_sire,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,void_oil,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
-item,wildheart_salve,weak,"does not read as a potion or jar next to vanilla bottles (log, ball, lid)",2026-12-19
 item,wolfsbane_flask,OK,filled vial next to vanilla's filled bottles at 8x,2026-12-19
 item,yew_longbow,OK,"own silhouette each, belly up-left, string on the diagonal; seen in the real inventory",2026-12-19
+item,rune_vitae,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_vitae_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_vitae_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_vitae_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fang,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fang_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fang_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fang_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aegis,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aegis_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aegis_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aegis_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gale,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gale_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gale_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gale_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_leech,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_leech_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_leech_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_leech_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ember,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ember_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ember_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ember_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_rime,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_rime_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_rime_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_rime_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_thorn,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_thorn_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_thorn_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_thorn_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_umbra,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_umbra_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_umbra_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_umbra_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_haste,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_haste_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_haste_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_haste_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ward,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ward_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ward_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_ward_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fortune,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fortune_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fortune_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_fortune_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sanguis,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sanguis_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sanguis_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sanguis_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lupus,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lupus_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lupus_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lupus_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sol,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sol_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sol_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sol_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_venom,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_venom_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_venom_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_venom_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_stag,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_stag_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_stag_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_stag_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_tide,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_tide_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_tide_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_tide_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_feather,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_feather_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_feather_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_feather_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gloam,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gloam_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gloam_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_gloam_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_brand,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_brand_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_brand_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_brand_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_claret,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_claret_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_claret_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_claret_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_miasma,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_miasma_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_miasma_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_miasma_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hex,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hex_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hex_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hex_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_barrow,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_barrow_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_barrow_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_barrow_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hoarfrost,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hoarfrost_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hoarfrost_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_hoarfrost_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lunar,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lunar_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lunar_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_lunar_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_frenzy,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_frenzy_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_frenzy_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_frenzy_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_briar,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_briar_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_briar_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_briar_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aurora,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aurora_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aurora_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_aurora_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_powder,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_powder_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_powder_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_powder_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sigil,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sigil_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sigil_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_sigil_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_shade,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_shade_cracked,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_shade_flawless,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,rune_shade_radiant,OK,"round eight: own silhouette, grained stone, glyph with a drop shadow; compared with vanilla gems and sherds at 8x and 1:1",2026-12-19
+item,blank_rune,OK,round eight: unmarked slab with the same grain and bevel plus chisel guide ticks,2026-12-19
+item,barkskin_salve,OK,"round eight: bark pot with moss on the lid; was a tin lid; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,beast_draught,OK,"round eight: corked flask with a fang in the red liquid; was a log; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,blaze_sash,OK,"round eight: belt loop of flame scales with spikes; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,crimson_cincture,OK,"round eight: belt loop with a gold ruby buckle; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,gehenite_girdle,OK,"round eight: iron belt loop with a purple gem; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,pelt_girdle,OK,"round eight: belt loop with a bone buckle and fur tufts; was a flat bar the full icon width; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,rootstone,OK,"round eight: mossy stone knuckle bound by roots; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,umbral_quartz,OK,"round eight: two-prism crystal cluster with a dark base; was a flat hexagon; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+item,wildheart_salve,OK,"round eight: tied jar of green salve; was a ball; seen at 10x beside vanilla lead, saddle, bottles and shards",2026-12-19
+block,bjorn_banner,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,bloodmaw_banner,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,frost_banner,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,arcanum_banner,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,salon_penitent_rug_center,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,salon_dawn_rug_center,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,salon_vesper_rug_corner,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,salon_dawn_books,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,salon_frost_books,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,gloomglass,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,mirror_glass,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19
+block,weeping_gloomglass,OK,"round eight audit: a designed pattern (banner, rug, books, glass) measured against flat wool or glass, so span+ contr+ are the design; looked at 8x beside the vanilla face, reads as its object, no recolour of a vanilla look",2026-12-19

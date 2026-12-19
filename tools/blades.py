@@ -103,8 +103,7 @@ class Sword:
             return
         if kind == 'disc':
             self.at(4, '-2b 0c 2e')
-        self.at(3, '-1b 1e')
-        self.at(2, '0c')
+        self.at(2, '0c')   # round eight: the ball pommel is the one cell knob (vanilla's grip ends in a point), the disc keeps its two rows
 
     def tip(self):
         self.at(28, '0W')
@@ -120,11 +119,7 @@ def finish(s, tier, gem=(12, 0), pom=(2, 0), ex3=(), ex4=(), glow=True):
         s.at(gem[0], '%dj' % gem[1])
         if pom:
             s.at(pom[0], '%dJ' % pom[1])
-        # the gilt pommel cap: a disc on the ball, a collar on the disc
-        if (4, -2) in s.p:
-            s.at(5, '-1b 1e')
-        elif (3, -1) in s.p and (4, -2) not in s.p:
-            s.at(4, '-2b 2e')
+        # round eight: the gilt pommel cap (an extra row and a collar) is gone; the gem alone marks the tier
     if tier >= 3:
         if glow:
             for (a, c), (m, lv) in list(s.p.items()):
@@ -133,7 +128,7 @@ def finish(s, tier, gem=(12, 0), pom=(2, 0), ex3=(), ex4=(), glow=True):
         for a, c, ch in ex3:
             s.at(a, '%d%s' % (c, ch))
     if tier >= 4:
-        for a, c, ch in ex4:
+        for a, c, ch in list(ex4)[:2]:   # round eight: one wing tip per side (the second row made the Eternal guard 20 percent heavier than vanilla's)
             s.at(a, '%d%s' % (c, ch))
     return s
 
@@ -147,10 +142,8 @@ def vesper(t):
     s.blade(14, 15, '3')
     s.bar(13, 5, t0=3)
     s.at(12, '0c')
-    s.at(11, '-1b 1e')
-    s.at(10, '0c')
     s.g(1, 14, '-4a 4c')
-    s.grip(4, 9)
+    s.grip(4, 10)
     s.pommel()
     return finish(s, t, ex3=[(13, -7, 'b'), (13, 7, 'e')], ex4=[(13, -7, 'a'), (13, 7, 'c'), (14, -6, 'a'), (14, 6, 'c')])
 
@@ -172,13 +165,11 @@ def lilin(t):
     s.tip()
     s.blade(17, 26, '3')
     s.at(16, '-2b 0f 2e')
-    s.at(15, '-3b -1c 1e 3e')
-    s.at(14, '-4b 4e')
-    s.g(1, 13, '-5b 5e')
-    s.at(12, '-4b 4e')
-    s.at(11, '-3c 3e')
-    s.at(10, '-2c 2e')
-    s.grip(4, 9)
+    s.at(15, '-3b 3e')
+    s.g(1, 14, '-4b 4e')
+    s.at(13, '-3c 3e')
+    s.at(12, '-2c 0c 2e')
+    s.grip(4, 11)
     s.pommel()
     return finish(s, t, ex3=[(16, -4, 'b'), (16, 4, 'e')], ex4=[(17, -5, 'a'), (17, 5, 'c')])
 
@@ -187,20 +178,20 @@ def draugr(t):
     s = Sword(t)
     s.tip()
     s.blade(14, 26, '3')
-    s.blade(14, 19, '5')
+    s.blade(16, 17, '5')
     s.bar(13, 5, t0=3)
     s.at(12, '-4b 4e')
     s.g(1, 11, '-5c 5e')
     s.grip(4, 10)
     s.pommel('disc')
-    return finish(s, t, ex3=[(10, -6, 'b'), (10, 6, 'e')], ex4=[(9, -7, 'b'), (9, 7, 'e')])
+    return finish(s, t, ex3=[(12, -6, 'b'), (12, 6, 'e')], ex4=[(11, -7, 'b'), (11, 7, 'e')])
 
 
 def frost(t):
     s = Sword(t)
     s.tip()
     s.blade(14, 26, '3')
-    s.blade(19, 24, '5')
+    s.blade(20, 23, '5')
     s.at(25, '-1W 1L')
     s.at(26, '0W')
     s.bar(13, 3, t0=1)
@@ -227,7 +218,7 @@ def moonhowl(t):
 def bloodmaw(t):
     s = Sword(t)
     s.blade(14, 25, '3')
-    s.blade(20, 25, '5')
+    s.blade(22, 23, '5')
     for a in (16, 18, 20, 22, 24):      # a blooded fuller on the iron
         s.at(a, '0z')
     s.at(26, '-2L 0W 2L')
@@ -244,7 +235,7 @@ def thornhide(t):
     s = Sword(t)
     s.tip()
     s.blade(14, 26, '3')
-    for a, c in ((18, -2), (22, -2), (20, 2), (24, 2)):
+    for a, c in ((18, -2), (22, -2), (24, 2)):
         s.at(a, '%d%s' % (c, 'L' if c < 0 else 'D'))
     s.at(13, '-3b -1c 1e 3e')
     s.at(14, '-4b 4e')
@@ -335,7 +326,9 @@ def paint(cells, mats):
                 if prev is None or k < prev[1]:
                     edge[n] = (m, k)
     for (x, y), (m, k) in edge.items():
-        c = rgb(mats[m][0])
+        # round eight: vanilla's outline is the dark step of the material (rim -69 against our -115): mix the darkest tone with the next one
+        c0, c1 = rgb(mats[m][0]), rgb(mats[m][1])
+        c = tuple(int(c0[i] * .55 + c1[i] * .45) for i in range(3)) + (255,)
         if k:
             c = tuple(min(255, int(v * 1.45) + 6) for v in c[:3]) + (255,)
         im.putpixel((x, y), c)
