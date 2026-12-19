@@ -7723,50 +7723,41 @@
 0.48
 ],
 "item/art_scroll": [
-"FAIL",
+"PASS",
 [
-"area+",
-"iso-",
-"contr+",
-"light-",
-"rim-",
-"eye"
+"tones+",
+"ramp+",
+"coh+"
 ],
-1.24
+1.05
 ],
 "item/art_scroll_hunter": [
 "FAIL",
 [
 "tones+",
-"area+",
-"contr+",
-"hue+"
+"ramp+",
+"hue+",
+"light+"
 ],
-3.0
+3.19
 ],
 "item/art_scroll_vampire": [
-"FAIL",
+"PASS",
 [
 "tones+",
-"ramp+",
-"area+",
-"contr+",
-"hue+",
-"eye"
+"ramp+"
 ],
-1.6
+1.5
 ],
 "item/art_scroll_wolf": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "ramp+",
-"area+",
-"contr+",
 "hue+",
-"rim-"
+"light+"
 ],
-3.07
+1.71
 ],
 "item/ascendant_arcanum_blade": [
 "FAIL",
@@ -7851,13 +7842,12 @@
 0.5
 ],
 "item/ascendant_bloodmaw_blade": [
-"FAIL",
+"PASS",
 [
 "ramp+",
-"area+",
 "contr+"
 ],
-1.45
+1.38
 ],
 "item/ascendant_bloodmaw_boots": [
 "PASS",
@@ -7925,10 +7915,9 @@
 "item/ascendant_draugr_blade": [
 "PASS",
 [
-"ramp+",
-"area+"
+"ramp+"
 ],
-0.36
+0.25
 ],
 "item/ascendant_draugr_boots": [
 "PASS",
@@ -8084,7 +8073,7 @@
 "contr+",
 "hue+"
 ],
-1.18
+1.2
 ],
 "item/ascendant_moonhowl_boots": [
 "PASS",
@@ -8201,10 +8190,9 @@
 "PASS",
 [
 "tones+",
-"ramp+",
-"area+"
+"ramp+"
 ],
-0.74
+0.52
 ],
 "item/ascendant_thornhide_boots": [
 "PASS",
@@ -8319,6 +8307,14 @@
 "hue+"
 ],
 0.59
+],
+"item/baba_rada_spawn_egg": [
+"PASS",
+[
+"iso-",
+"coh+"
+],
+0.99
 ],
 "item/bandolier_belt": [
 "PASS",
@@ -8510,14 +8506,12 @@
 0.44
 ],
 "item/bloodmaw_blade": [
-"FAIL",
+"PASS",
 [
 "ramp+",
-"area+",
-"contr+",
-"eye"
+"contr+"
 ],
-1.01
+0.95
 ],
 "item/bloodmaw_boots": [
 "PASS",
@@ -8718,14 +8712,23 @@
 "item/carrion_sickle": [
 "FAIL",
 [
-"tones-",
+"tones+",
+"ramp+",
 "area+",
-"iso-",
-"coh+",
-"contr-",
-"light-"
+"iso+",
+"coh-",
+"step+",
+"rim+"
 ],
-7.28
+7.51
+],
+"item/cellar_key": [
+"FAIL",
+[
+"contr+",
+"hue-"
+],
+1.61
 ],
 "item/censer_monk_spawn_egg": [
 "FAIL",
@@ -8876,10 +8879,10 @@
 "iso-",
 "coh+",
 "contr-",
-"step+",
+"light+",
 "rim+"
 ],
-11.58
+8.76
 ],
 "item/crypt_arbalist_spawn_egg": [
 "PASS",
@@ -9023,22 +9026,23 @@
 "item/dragonmouth": [
 "FAIL",
 [
+"area+",
 "iso-",
 "coh+",
+"contr-",
 "hue+",
-"light-",
-"eye"
+"light-"
 ],
-2.38
+3.49
 ],
 "item/draugr_blade": [
 "PASS",
 [
 "tones+",
-"area+",
+"coh-",
 "hue-"
 ],
-0.16
+0.14
 ],
 "item/draugr_boots": [
 "PASS",
@@ -9130,13 +9134,12 @@
 "item/eclipse_handcannon": [
 "FAIL",
 [
+"area+",
 "iso-",
 "coh+",
-"contr-",
-"step+",
-"light-"
+"contr-"
 ],
-4.76
+3.84
 ],
 "item/eclipse_reliquary": [
 "PASS",
@@ -9329,14 +9332,13 @@
 1.01
 ],
 "item/eternal_bloodmaw_blade": [
-"FAIL",
+"PASS",
 [
 "ramp+",
 "area+",
-"contr+",
-"eye"
+"contr+"
 ],
-1.0
+0.88
 ],
 "item/eternal_bloodmaw_boots": [
 "PASS",
@@ -9435,14 +9437,13 @@
 2.46
 ],
 "item/eternal_draugr_blade": [
-"FAIL",
+"PASS",
 [
 "ramp+",
 "area+",
-"contr+",
-"eye"
+"contr+"
 ],
-1.0
+0.54
 ],
 "item/eternal_draugr_boots": [
 "FAIL",
@@ -9601,16 +9602,14 @@
 0.0
 ],
 "item/eternal_moonhowl_blade": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "ramp+",
 "area+",
-"contr+",
-"rim-",
-"eye"
+"contr+"
 ],
-1.06
+0.99
 ],
 "item/eternal_moonhowl_boots": [
 "PASS",
@@ -9721,15 +9720,14 @@
 0.0
 ],
 "item/eternal_thornhide_blade": [
-"FAIL",
+"PASS",
 [
 "tones+",
 "ramp+",
 "area+",
-"contr+",
-"eye"
+"contr+"
 ],
-1.01
+0.79
 ],
 "item/eternal_thornhide_boots": [
 "PASS",
@@ -9894,14 +9892,14 @@
 1.01
 ],
 "item/exalted_bloodmaw_blade": [
-"FAIL",
+"PASS",
 [
 "ramp+",
 "area+",
 "contr+",
-"eye"
+"rim-"
 ],
-1.06
+0.98
 ],
 "item/exalted_bloodmaw_boots": [
 "PASS",
@@ -9970,13 +9968,12 @@
 0.5
 ],
 "item/exalted_draugr_blade": [
-"FAIL",
+"PASS",
 [
 "area+",
-"contr+",
-"eye"
+"contr+"
 ],
-1.0
+0.22
 ],
 "item/exalted_draugr_boots": [
 "PASS",
@@ -10125,13 +10122,12 @@
 "item/exalted_moonhowl_blade": [
 "PASS",
 [
-"area+",
 "iso-",
 "coh+",
 "contr+",
 "rim-"
 ],
-0.61
+0.81
 ],
 "item/exalted_moonhowl_boots": [
 "PASS",
@@ -10238,10 +10234,9 @@
 "PASS",
 [
 "ramp+",
-"area+",
 "contr+"
 ],
-1.11
+0.92
 ],
 "item/exalted_thornhide_boots": [
 "FAIL",
@@ -10601,65 +10596,71 @@
 "item/gehenite_arbalest_arrow": [
 "FAIL",
 [
-"ramp+",
+"iso-",
 "coh+",
 "contr+",
 "step+",
-"light-"
+"light-",
+"rim-"
 ],
-2.66
+2.7
 ],
 "item/gehenite_arbalest_firework": [
 "FAIL",
 [
+"iso-",
 "coh+",
+"contr+",
 "step+",
 "hue+",
 "light-"
 ],
-4.19
+4.22
 ],
 "item/gehenite_arbalest_pulling_0": [
-"FAIL",
+"PASS",
 [
 "tones-",
 "iso-",
 "coh+",
-"contr-",
 "step+"
 ],
-2.49
+1.82
 ],
 "item/gehenite_arbalest_pulling_1": [
 "FAIL",
 [
-"ramp+",
+"iso-",
+"coh+",
 "contr+",
 "step+",
-"light-"
+"light-",
+"rim-"
 ],
-2.57
+2.73
 ],
 "item/gehenite_arbalest_pulling_2": [
 "FAIL",
 [
-"ramp+",
+"iso-",
 "coh+",
 "contr+",
 "step+",
-"light-"
+"light-",
+"rim-"
 ],
-2.66
+2.7
 ],
 "item/gehenite_arbalest_standby": [
 "PASS",
 [
 "tones-",
+"iso-",
 "coh+",
 "step+",
-"light+"
+"rim-"
 ],
-1.99
+1.44
 ],
 "item/gehenite_girdle": [
 "PASS",
@@ -10689,9 +10690,10 @@
 "coh+",
 "contr-",
 "hue-",
+"light+",
 "rim+"
 ],
-12.82
+10.61
 ],
 "item/gehenite_warbow": [
 "FAIL",
@@ -10842,20 +10844,21 @@
 0.09
 ],
 "item/grave_charm": [
-"FAIL",
+"PASS",
 [
-"iso-",
-"coh+",
-"hue-"
+"tones+",
+"ramp+",
+"coh+"
 ],
-1.1
+0.68
 ],
 "item/grave_dust": [
-"FAIL",
+"PASS",
 [
-"eye"
+"ramp+",
+"light+"
 ],
-1.0
+0.99
 ],
 "item/grave_greatsword": [
 "FAIL",
@@ -11030,7 +11033,7 @@
 "step+",
 "hue+"
 ],
-4.46
+3.99
 ],
 "item/hunters_crossbow_firework": [
 "FAIL",
@@ -11040,22 +11043,19 @@
 "coh+",
 "contr+",
 "step+",
-"hue+",
-"light-"
+"hue+"
 ],
-5.11
+4.98
 ],
 "item/hunters_crossbow_pulling_0": [
 "FAIL",
 [
 "tones-",
-"ramp+",
 "iso-",
 "coh+",
-"step+",
-"hue+"
+"step+"
 ],
-3.92
+2.62
 ],
 "item/hunters_crossbow_pulling_1": [
 "FAIL",
@@ -11067,7 +11067,7 @@
 "step+",
 "hue+"
 ],
-4.52
+3.89
 ],
 "item/hunters_crossbow_pulling_2": [
 "FAIL",
@@ -11079,21 +11079,19 @@
 "step+",
 "hue+"
 ],
-4.46
+3.99
 ],
 "item/hunters_crossbow_standby": [
 "FAIL",
 [
 "tones-",
-"ramp+",
 "iso-",
 "coh+",
 "step+",
 "hue+",
-"light+",
-"rim-"
+"light+"
 ],
-4.71
+2.67
 ],
 "item/hunters_token": [
 "FAIL",
@@ -11204,7 +11202,7 @@
 [
 "contr+"
 ],
-0.42
+0.48
 ],
 "item/initiate_bloodmaw_boots": [
 "PASS",
@@ -11536,8 +11534,10 @@
 ],
 "item/initiate_thornhide_blade": [
 "PASS",
-[],
-0.0
+[
+"contr+"
+],
+0.02
 ],
 "item/initiate_thornhide_boots": [
 "PASS",
@@ -11680,16 +11680,16 @@
 "item/last_night": [
 "FAIL",
 [
+"tones+",
+"ramp+",
 "area+",
 "iso-",
 "coh+",
 "contr-",
-"step+",
-"hue-",
 "light+",
 "rim+"
 ],
-8.4
+13.92
 ],
 "item/lilin_blade": [
 "PASS",
@@ -11827,12 +11827,15 @@
 "item/moonclaw": [
 "FAIL",
 [
+"tones+",
+"ramp+",
+"iso+",
+"coh-",
 "contr+",
 "hue+",
-"light-",
-"rim-"
+"light+"
 ],
-2.41
+2.1
 ],
 "item/moonhowl_blade": [
 "PASS",
@@ -11840,7 +11843,7 @@
 "contr+",
 "hue-"
 ],
-0.36
+0.38
 ],
 "item/moonhowl_boots": [
 "FAIL",
@@ -11912,14 +11915,13 @@
 "item/moonpetal_seeds": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"area-",
+"ramp+",
 "iso+",
 "coh-",
-"contr+"
+"contr+",
+"rim-"
 ],
-2.76
+2.96
 ],
 "item/moonsteel": [
 "FAIL",
@@ -11938,6 +11940,17 @@
 "iso-"
 ],
 0.04
+],
+"item/mother_naamah_spawn_egg": [
+"FAIL",
+[
+"tones+",
+"ramp+",
+"iso-",
+"coh+",
+"contr+"
+],
+1.04
 ],
 "item/mourner_spawn_egg": [
 "PASS",
@@ -12406,15 +12419,15 @@
 "item/reaper_scythe": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "area+",
 "iso-",
 "coh+",
 "step-",
-"hue-",
-"light+"
+"hue-"
 ],
-9.39
+9.16
 ],
 "item/repeating_crossbow": [
 "FAIL",
@@ -12463,13 +12476,16 @@
 "item/ripper_cleaver": [
 "FAIL",
 [
+"tones+",
 "ramp+",
+"area+",
 "iso-",
 "coh+",
 "contr-",
-"light+"
+"light+",
+"rim+"
 ],
-4.34
+13.59
 ],
 "item/rootstone": [
 "PASS",
@@ -13899,10 +13915,10 @@
 "area+",
 "iso-",
 "coh+",
-"contr-",
-"light+"
+"light+",
+"rim+"
 ],
-12.95
+10.51
 ],
 "item/sanguine_signet": [
 "FAIL",
@@ -13948,14 +13964,11 @@
 0.88
 ],
 "item/sigil_mist": [
-"FAIL",
+"PASS",
 [
-"ramp-",
-"coh+",
-"contr+",
-"rim-"
+"contr+"
 ],
-1.17
+0.14
 ],
 "item/sigil_tome": [
 "FAIL",
@@ -14055,12 +14068,11 @@
 "tones+",
 "ramp+",
 "area+",
-"iso-",
 "coh+",
-"light+",
-"rim+"
+"step+",
+"light+"
 ],
-9.84
+10.88
 ],
 "item/socket_arcanum_blade_0": [
 "NA",
@@ -15486,6 +15498,14 @@
 ],
 8.36
 ],
+"item/steinar_unpaid_spawn_egg": [
+"PASS",
+[
+"iso-",
+"coh+"
+],
+0.43
+],
 "item/stormheart_decoction": [
 "FAIL",
 [
@@ -15570,10 +15590,9 @@
 [
 "ramp+",
 "iso+",
-"coh-",
-"contr+"
+"coh-"
 ],
-4.71
+3.17
 ],
 "item/sunstone": [
 "FAIL",
@@ -15604,6 +15623,42 @@
 ],
 1.16
 ],
+"item/tessera_draugr": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.46
+],
+"item/tessera_lilin": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.42
+],
+"item/tessera_strigoi": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.49
+],
+"item/tessera_vesper": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.44
+],
 "item/thorn_diadem": [
 "PASS",
 [
@@ -15623,10 +15678,9 @@
 "PASS",
 [
 "tones+",
-"ramp+",
-"area+"
+"ramp+"
 ],
-0.49
+0.27
 ],
 "item/thornhide_boots": [
 "PASS",
@@ -15695,6 +15749,17 @@
 ],
 1.34
 ],
+"item/trial_writ": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+",
+"light+",
+"rim-"
+],
+0.97
+],
 "item/twin_kukris": [
 "FAIL",
 [
@@ -15724,6 +15789,15 @@
 "light-"
 ],
 0.26
+],
+"item/unpaid_writ": [
+"FAIL",
+[
+"iso-",
+"coh+",
+"rim-"
+],
+1.02
 ],
 "item/vampire_bat_spawn_egg": [
 "PASS",
@@ -15808,6 +15882,13 @@
 "PASS",
 [],
 0.0
+],
+"item/verdant_seal": [
+"PASS",
+[
+"coh+"
+],
+0.19
 ],
 "item/vermilion_band": [
 "PASS",

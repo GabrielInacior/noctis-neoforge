@@ -171,7 +171,7 @@ def lilin(t):
     s.at(12, '-2c 0c 2e')
     s.grip(4, 11)
     s.pommel()
-    return finish(s, t, ex3=[(16, -4, 'b'), (16, 4, 'e')], ex4=[(17, -5, 'a'), (17, 5, 'c')])
+    return finish(s, t, ex3=[(16, -2, 'b'), (16, 2, 'e')], ex4=[(17, -3, 'a'), (17, 3, 'c')])
 
 
 def draugr(t):
@@ -179,12 +179,12 @@ def draugr(t):
     s.tip()
     s.blade(14, 26, '3')
     s.blade(16, 17, '5')
-    s.bar(13, 5, t0=3)
+    s.bar(13, 3, t0=3)
     s.at(12, '-4b 4e')
-    s.g(1, 11, '-5c 5e')
+    s.g(1, 11, '-3c 3e')
     s.grip(4, 10)
     s.pommel('disc')
-    return finish(s, t, ex3=[(12, -6, 'b'), (12, 6, 'e')], ex4=[(11, -7, 'b'), (11, 7, 'e')])
+    return finish(s, t, ex3=[(14, -4, 'b'), (14, 4, 'e')], ex4=[(11, -5, 'b'), (11, 5, 'e')])  # round nine: a narrower forte (was bar 5, wings at 6 and 7)
 
 
 def frost(t):
@@ -208,11 +208,11 @@ def moonhowl(t):
     s.at(13, '-3b -1c 1e 3e')
     s.at(14, '-4b 4e')
     s.at(15, '-5a 5c')
-    s.g(1, 16, '-6a 6c')
+    s.g(1, 16, '-4a 4c')
     s.at(12, '0c')
     s.grip(4, 11)
     s.pommel()
-    return finish(s, t, ex3=[(17, -5, 'b'), (17, 5, 'e')], ex4=[(18, -6, 'a'), (18, 6, 'c')])
+    return finish(s, t, ex3=[(17, -3, 'b'), (17, 3, 'e')], ex4=[(18, -4, 'a'), (18, 4, 'c')])  # round nine: slimmer horns
 
 
 def bloodmaw(t):
@@ -223,12 +223,12 @@ def bloodmaw(t):
         s.at(a, '0z')
     s.at(26, '-2L 0W 2L')
     s.at(27, '-1W 1L')
-    s.bar(13, 5, t0=3)
+    s.bar(13, 3, t0=3)
     s.g(1, 14, '-4b 4e')
-    s.at(12, '-4b 0c 4e')
+    s.at(12, '-2c 2e')
     s.grip(4, 11)
     s.pommel('disc')
-    return finish(s, t, ex3=[(15, -5, 'b'), (15, 5, 'e')], ex4=[(16, -6, 'a'), (16, 6, 'c')])
+    return finish(s, t, ex3=[(15, -3, 'b'), (15, 3, 'e')], ex4=[(16, -4, 'a'), (16, 4, 'c')])  # round nine: the forte no longer outweighs the blade
 
 
 def thornhide(t):
@@ -239,13 +239,12 @@ def thornhide(t):
         s.at(a, '%d%s' % (c, 'L' if c < 0 else 'D'))
     s.at(13, '-3b -1c 1e 3e')
     s.at(14, '-4b 4e')
-    s.at(12, '-4b 4e')
     s.g(1, 15, '-3c 3e')
     s.grip(4, 11)
     for a in (5, 9):
         s.at(a, '-1j')
     s.pommel()
-    return finish(s, t, ex3=[(16, -4, 'b'), (16, 4, 'e')], ex4=[(17, -5, 'a'), (17, 5, 'c')])
+    return finish(s, t, ex3=[(16, -2, 'b'), (16, 2, 'e')], ex4=[(17, -3, 'a'), (17, 3, 'c')])
 
 
 def dawn(t):

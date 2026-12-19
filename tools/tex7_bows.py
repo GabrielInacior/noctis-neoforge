@@ -124,8 +124,11 @@ def stock(cells_axis, width, pal, extra=None):
     face is lit, the right face shaded; the outline is applied by the caller."""
     (x0, y0), (x1, y1) = cells_axis
     out = {}
-    for i, (x, y) in enumerate(D.line((x0, y0), (x1, y1))):
+    line = D.line((x0, y0), (x1, y1))
+    for i, (x, y) in enumerate(line):
         w = 5 if i < 2 else width
+        if width >= 7:  # round nine: a stock that grows towards the butt (3, 5, then 7 cells), like vanilla's
+            w = 3 if i < len(line) // 3 else 5 if i < 2 * len(line) // 3 else 7
         for dx in range(-(w // 2), w // 2 + 1):
             out[(x + dx, y)] = "l" if dx < 0 else "d" if dx == w // 2 and w > 3 else "m" if dx <= 1 else "d"
     for k, v in (extra or {}).items():
@@ -143,8 +146,8 @@ def crossbow(style, state, bolt=None):
         lp = dict(o=D.shade(prod[0], .8), d=prod[1], m=prod[2], l=prod[3])
         sp = dict(o=D.shade(dwood[0], .8), d=dwood[1], m=dwood[2], l=dwood[3])
         pts = D.curve_points(10.8, 10.8, 9.6, 9.6, 2.3, 90, 180)
-        limbc = D.limb(pts, 2.1, .4, (0, 15))
-        axis, wid = ((3, 3), (14, 14)), 4
+        limbc = D.limb(pts, 1.5, .35, (0, 15))  # round nine: a thin prod and a stock that starts at the grip, so it no longer reads as a pick
+        axis, wid = ((5, 5), (14, 14)), 7
         extra = {}
         iron = {"o": (44, 48, 60), "l": (118, 126, 142), "m": (88, 96, 112), "d": (62, 68, 82)}
         acc = dict(wraps=[(0.0, 0.09, iron), (0.91, 1.0, iron), (0.46, 0.54, {"o": (60, 48, 40), "l": (206, 200, 186), "m": (170, 164, 150), "d": (120, 112, 100)})])
@@ -155,8 +158,8 @@ def crossbow(style, state, bolt=None):
         lp = dict(o=D.shade(obs[0], .9), d=obs[1], m=obs[2], l=obs[3])
         sp = dict(o=D.shade(dark[0], .85), d=dark[1], m=dark[2], l=dark[3])
         pts = D.curve_points(10.4, 10.4, 9.9, 9.9, 3.1, 90, 180, flick=1.4)
-        limbc = D.limb(pts, 2.4, .4, (0, 15))
-        axis, wid = ((3, 3), (14, 14)), 5
+        limbc = D.limb(pts, 1.8, .35, (0, 15))
+        axis, wid = ((5, 5), (14, 14)), 7
         extra = {}
         acc = dict(wraps=[(0.42, 0.58, {"o": (50, 24, 80), "l": (206, 140, 255), "m": (156, 96, 226), "d": (96, 54, 160)})])
         scol, bolt_col = (170, 130, 220), ((112, 84, 140), (200, 160, 255), (236, 220, 255))
