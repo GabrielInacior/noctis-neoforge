@@ -1,5 +1,8 @@
 # Build and art tools
 
+## Sampler and review strips (texture round two, 19/12/2026)
+
+- `tools/tex_paint.py` samples a face as tone levels on a 16x16 torus (`paint(shares_or_n, jh, jv, seed, temp, bias, fixed)`), `tools/tex_bark.py` adds fissure traces, bark and board layouts, `tools/wood_src_r2.py` holds the wood palettes (`wood_ramp.ramp3`), seeds and identity features; `python tools/wood_art.py` then `python tools/finish_blocks.py <names>` writes the faces. `tools/tex_try.py` (`strip(out, [(label, rgb_or_vanilla_name)])`) renders quick 4x4 walls next to vanilla.
 ## Hand-drawn woods and texture metrics (19/12/2026)
 
 - `python tools/wood_art.py [--check] [--out DIR] [wood ...]` writes the 64 hand-authored wood faces and the 8 door icons from `tools/wood_src_limiar.py`, `wood_src_gehena.py` and `wood_src_gehena2.py` (grids of ramp digits 0..7 and named accent letters; `cols` as the first line transposes; `.` is a hole; stamps and `slant` in `tools/wood_ramp.py`). `finish_blocks.py` loads it last and writes the cinderwood glow companions; density.py skips these names. Edit the grids, never the PNGs.

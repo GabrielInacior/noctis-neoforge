@@ -1,5 +1,10 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: woods (19/12/2026, branch wt/textures)
+
+Implemented: planks, logs and stripped logs of eight woods painted by `tools/tex_paint.py` and `tools/wood_src_r2.py`, rimewood and sable, eight door icons. Measured: `python tools/tex_metric.py --compare c4de2fd5 --only "(ghostwood|thornwood|...)"` (cluster size 2.9, contrast 9.2, span 41 against vanilla 2.5, 13.6, 54). Observed: `-PnoctisShowcase=woods` (`docs/gallery/tex2-woods-ingame.png`) and `docs/gallery/tex2-wood-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean.
+Not verified: far mipmaps, night, Gehena red light, door item icons in an inventory (only in the sheet), rimewood and sable in a structure.
+
 ## Hand-drawn woods (19/12/2026, branch wt/textures)
 
 Implemented: 64 wood faces and 8 door icons from `tools/wood_src_*.py` (see CHANGELOG). Measured: `python tools/tex_metric.py --compare <rev> --only "(ghostwood|mournwood|...)"` (cluster size 4.2 to 2.4 against vanilla 2.2). Observed: scene `-PnoctisShowcase=woods` and the sheets `docs/gallery/tex-wood-*.png`.

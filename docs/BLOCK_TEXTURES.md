@@ -112,3 +112,8 @@ The pilot replaces 64 wood faces with grids written by hand (`tools/wood_art.py`
 | contrast | 17.6 | 14.7 | 15.9 |
 
 Weak: planks are still 40 percent more contrasty than vanilla's, hue shift sits slightly under it, one-pixel accents read as sprinkles, `tex_metric` cannot judge material identity. Sheets: `docs/gallery/tex-wood-<wood>.png`, `tex-woods-ingame.png`. Next families, in order: Limiar and Gehena stone, soil, flora, ore, glass, lamps, bone and flesh, then the other mod blocks, then icons.
+
+
+## Round two (19/12/2026): the sampler (Implemented, Measured, Observed in game)
+
+Round one's hand grids fixed the layout of planks but the bodies were typed digit by digit and came out flat. Round two keeps hand-placed STRUCTURE (fissures, joints, knots, stubs, gaps) and lets a small Markov random field on the torus (`tools/tex_paint.py`) fill the BODY the way an artist works: neighbours prefer the same or the adjacent tone, horizontal and vertical coupling differ, tone shares are fixed first. A sampled stone with coupling 2.2 horizontal, 0 vertical, temperature 2.4 reproduces vanilla stone's numbers (cluster 3.3, anisotropy 1.0) and reads as stone in a wall. Palettes come from three key colours (shadow, body, light), so hue slides the way vanilla's does. Woods: see CHANGELOG. Weak: hue shift and contrast below vanilla's median after the palettes were compressed; tops still blocky. Next, in order: stone, soil, flora, ore, glass, lamps, bone and flesh, leaves and saplings, other blocks, item icons.

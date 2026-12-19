@@ -41,12 +41,20 @@ for _m in ("wood_src_limiar", "wood_src_gehena", "wood_src_gehena2"):
         if e.name != _m:
             raise
 
+try:  # round two (19/12/2026): palettes per face and the bark grids, applied over the round-one grids
+    import wood_src_r2
+    wood_src_r2.apply(SRC)
+except ModuleNotFoundError as e:
+    if e.name != "wood_src_r2":
+        raise
+
 FACES = {  # grid key -> texture name
     "planks": "{w}_planks", "log": "{w}_log", "log_top": "{w}_log_top",
     "stripped": "stripped_{w}_log", "stripped_top": "stripped_{w}_log_top",
     "door_top": "{w}_door_top", "door_bottom": "{w}_door_bottom", "trapdoor": "{w}_trapdoor",
 }
 HOLES_OK = {"door_top", "door_bottom", "trapdoor"}
+RAMP_OF = {"door_top": "planks", "door_bottom": "planks", "trapdoor": "planks"}  # a wood may carry its own `ramp_<face>`; doors follow the planks
 
 
 def hexrgb(h):
@@ -62,7 +70,7 @@ def parse(wood, key, text):
         rows = ["".join(r[y] for r in rows[1:]) for y in range(len(rows[1]))] if len(rows) > 1 else rows
     if len(rows) != 16 or any(len(r) != 16 for r in rows):
         raise ValueError(f"{wood}.{key}: grid must be 16x16, got {len(rows)} rows of {sorted({len(r) for r in rows})}")
-    ramp = [hexrgb(c) for c in spec["ramp"]]
+    ramp = [hexrgb(c) for c in spec.get("ramp_" + RAMP_OF.get(key, key), spec["ramp"])]
     acc = {k: hexrgb(v) for k, v in spec.get("acc", {}).items()}
     out = np.zeros((16, 16, 4), np.uint8)
     glow = []
@@ -127,7 +135,12 @@ def write_items(out=None):
     n = 0
     for w, s in SRC.items():
         if "door_top" in s and "door_bottom" in s:
-            door_icon(parse(w, "door_top", s["door_top"])[0], parse(w, "door_bottom", s["door_bottom"])[0]).save(out / f"{w}_door.png")
+            try:
+                import wood_src_r2
+                from PIL import Image
+                Image.fromarray(wood_src_r2.door_icon(w, SRC)).save(out / f"{w}_door.png")  # round two: hand-drawn icon grids
+            except (ImportError, KeyError):
+                door_icon(parse(w, "door_top", s["door_top"])[0], parse(w, "door_bottom", s["door_bottom"])[0]).save(out / f"{w}_door.png")
             n += 1
     return n
 

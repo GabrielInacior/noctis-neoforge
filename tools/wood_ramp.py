@@ -59,3 +59,23 @@ def slant(base, step=-1):
         r = base[(-step * y) % len(base):] + base[:(-step * y) % len(base)] if step else base
         rows.append((r * 2)[:16])
     return "\n".join(rows)
+
+
+def ramp3(lums, dark, mid, light, sat=1.0):
+    """Ramp through three key colours (hex or rgb): tones darker than `mid` interpolate dark..mid, lighter ones mid..light, then every
+    tone is moved to exactly the asked luminance.  The key colours carry the hue of shadow, body and light the way vanilla's do."""
+    def rgb(c):
+        return tuple(int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) if isinstance(c, str) else tuple(c)
+    d, m, l = rgb(dark), rgb(mid), rgb(light)
+    lu = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    out = []
+    for L in lums:
+        if L <= lu(m):
+            t = 0 if lu(m) == lu(d) else max(0.0, min(1.0, (L - lu(d)) / (lu(m) - lu(d))))
+            v = [a + (b - a) * t for a, b in zip(d, m)]
+        else:
+            t = 0 if lu(l) == lu(m) else max(0.0, min(1.0, (L - lu(m)) / (lu(l) - lu(m))))
+            v = [a + (b - a) * t for a, b in zip(m, l)]
+        k = lu(v)
+        out.append(_hex([L + sat * (c - k) for c in v]))
+    return out

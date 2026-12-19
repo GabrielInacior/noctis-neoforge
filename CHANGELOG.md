@@ -1,5 +1,17 @@
 # Changelog
 
+## Texture round two: woods redone with a sampler (19/12/2026)
+
+Branch `wt/textures`. Owner review of round one: logs and stripped logs nearly flat, one-pixel accents read as sprinkles, planks 40 percent too contrasty and too saturated (thornwood salmon, ghostwood lilac, dunecypress close to oak), door item icons still a squeezed texture, rimewood and sable not redone.
+
+- **Implemented:** `tools/tex_paint.py` (Gibbs sampler of tone levels on the 16x16 torus: coupling on the level distance gives soft steps, separate horizontal and vertical couplings give grain, tone shares or a hand bias map fix the tones, hand-placed pixels stay fixed), `tools/tex_bark.py` (fissure traces, bark lanes, board layouts), `tools/wood_src_r2.py` (palettes per face from three key colours via `wood_ramp.ramp3`, painted planks, logs and stripped logs of the eight woods, rimewood planks and log, sable log, end grain for those two, eight hand-drawn 10 x 14 door icons in vanilla's footprint), `tools/tex_try.py` (review strips). `wood_art.py` loads the round-two module and takes a ramp per face (`ramp_planks`, `ramp_log`, ...).
+- Planks: four boards (or staves, slats, clapboards) of one dark gap row each, bodies sampled in horizontal runs with a top-lit gradient, end joints staggered. Logs: lanes around hand-placed fissures plus one identity feature per wood (spirit knot, thorn stubs, hanging strands, bone knuckles, bubbles, ember cracks, rime edge, slow spiral). The stripped logs carry hand-typed lane tones.
+- **Measured** (64 Limiar and Gehena wood faces, median; vanilla planks, logs, doors and trapdoors in brackets): cluster size 2.45 to 2.94 (2.5), soft steps 0.35 to 0.36 (0.28), contrast 13.8 to 9.2 (13.6), span 57 to 41 (54), hue shift 8.1 to 4.4 (11.2). Planks alone: contrast 22.6 to 17.0 (15.5), span 89 to 59 (58), hue 10.0 to 3.9 (9.6). Stripped logs: cluster 2.2 to 2.9 (2.8), contrast 11.0 to 6.9 (7.1).
+- **Observed** in the game (flat world, daylight, next to vanilla oak, spruce, crimson, warped): `docs/gallery/tex2-woods-ingame.png`; per wood before, after and vanilla: `docs/gallery/tex2-wood-<wood>.png`. The planks now read as planks and the logs as bark next to vanilla; no accent reads as sprinkle except the cinderwood ember cracks (two per tile) and the ghostwood teal pith.
+- **Not verified:** far mipmaps, night, the Gehena light, stairs and slabs apart from the booth, multiplayer. **Weak:** hue shift and contrast are now below vanilla's median (the palettes were desaturated and compressed to cure round one, a little too far), end-grain tops are still blocky square rings (vanilla's are finer), trapdoors are flatter than vanilla's, leaves and saplings are not redone.
+
+![Eight woods next to vanilla in the game, round two](docs/gallery/tex2-woods-ingame.png)
+
 ## Woods of the Limiar and Gehena, drawn by hand (19/12/2026)
 
 Branch `wt/textures`. The owner judged the block textures "smooth, much lower pixel density than Minecraft's". The previous passes all drew every wood with one procedural builder; this one replaces the faces of the eight woods that matter first with character grids written by hand.
