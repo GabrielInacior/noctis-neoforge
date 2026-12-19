@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Merge with realms (19/12/2026)
+
+- **Observed in a real client** (scenes `genscan`, `realms`, `castlewalk`, seed 26012026, natural generation): Limiar, Gehena and Overworld scans as in the CHANGELOG (0 overlaps in both realms); pack camp, moon shrine, wolf den and the ashen warcamp found by the real generator in the Limiar and photographed; the crimson castle still generates at chunk 297,500 with its gate and great hall intact (`struct-merge-castle-*.png`, `struct-merge-limiar-*.png`).
+- **Test only:** `runGameTestServer` 4 of 4 after each merge (the Gehena exclusion test now expects at least six ranked sets and no monastery among them); `./gradlew build` jar has no preview, test or scene classes; `check.py`, `i18n.py` and `i18n_check.py` pass.
+- **Not verified:** the Ashen Warren (buried, layer 11) on `noctis:grounded` in a live world (one site accepted in the scan, not photographed); thornhide_grove and penitent_monastery produced no start in the scanned windows; wolf den interior and chests as in the realms notes; seeds other than 26012026; a dedicated server.
+- **Look at it once:** fly to a pack camp in the Limiar and check the bowl round it is not too deep; look at a moon shrine from the side for a stone skirt.
+
 ## crimson_castle furnished (19/12/2026)
 
 - Observed in a real client (natural generation, seed 26012026, scene `castlewalk`, 67 cameras): the castle generated on a hill at chunk 297,500 with grounded limits fill/cut 24 (at 14 the one candidate in 700 chunks was refused, cut 22), every room photographed; `docs/gallery/struct-castle-contact-sheet.png` and `struct-castle-*.png`. Weak points seen: dark rooms, large cobwebs near walls, crypt and cell hall still wide and dim.
