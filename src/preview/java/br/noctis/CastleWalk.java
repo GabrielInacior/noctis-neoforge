@@ -98,7 +98,9 @@ final class CastleWalk {
               var st = e.getValue();
               var key = reg.getKey(e.getKey());
               if (key == null || !key.getPath().equals(want) || !st.isValid() || !st.getChunkPos().equals(pc)) continue;
-              if (st.getPieces().get(0) instanceof PoolElementStructurePiece pe) {
+              PoolElementStructurePiece pe = null;
+              for (var pc2 : st.getPieces()) if (pc2 instanceof PoolElementStructurePiece q) { pe = q; break; }
+              if (pe != null) {
                 first = pe;
                 var bb = st.getBoundingBox();
                 System.out.println("NOCTIS CASTLE start " + want + " chunk " + pc.x() + "," + pc.z() + " box " + bb.minX() + "," + bb.minY() + "," + bb.minZ() + " to " + bb.maxX() + "," + bb.maxY() + "," + bb.maxZ()

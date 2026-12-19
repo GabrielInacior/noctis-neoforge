@@ -32,3 +32,11 @@ Reading it honestly:
 3. Floors with a field and an accent, ceiling beams, hanging lights on a grid (`Kit.floor`, `Kit.beams`, `Kit.lights`), so no room is a flat box.
 4. Set pieces per room type (high table and braziers in the hall, coffins and an empty alcove in the crypt, the gallery of casts with one empty frame) rather than the same scatter everywhere.
 5. Secrets and gates: a locked chest keyed by an item found elsewhere, a cracked wall behind the crypt, a hidden study.
+
+## Photographs (`tools/bench_scene.py`, preview scene `benchwalk`, `tools/bench_sheets.py`)
+
+Same client, same flat world, same noon, same camera rules: a template is read from disk and placed, the camera stands in a corner of a room looking at its middle, 1280x800.
+
+- Ours before and after use the same camera in the same spot (rooms of the castle kit; the before files come from commit 82b1d53b). Committed: `docs/gallery/struct-compare-ours-<room>.png` (hall, library, crypt, treasury, kitchen, cell, corridor, exterior).
+- Four-column sheets and `struct-compare-overview.png` (ours before | ours after | When Dungeons Arise | Dungeons and Taverns) are written to `docs/gallery/benchmark-local/`, which is git-ignored because they contain other mods' work. The owner can open them locally.
+- **Weak points, honestly.** (1) The after rooms are clearly fuller in the hall and library; the crypt, cell and treasury differ less, they are dark and the cell hall is still mostly a corridor of cages. (2) The other mods' pictures are unreliable: rooms were picked automatically from the biggest templates by what they contain, the camera is in a corner, and templates are placed alone, without the rest of their structure, their custom blocks (When Dungeons Arise uses its own) and entities (1.21.1 files are not run through the data fixer), so several of their shots are empty, dark or show a wall. Treat the numbers table above as the comparison and these shots as a rough look. A fair photo comparison needs rooms chosen by hand in each mod's own instance. (3) No natural-generation walk of the other mods was done.
