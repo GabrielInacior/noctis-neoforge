@@ -25,9 +25,15 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCK = ROOT / "src/main/resources/assets/noctis/textures/block"
 BASE = Path(__file__).with_name("enrich_base")
 FACTIONS = "dawn bjorn arcanum bloodmaw frost gunwarden lilin moonhowl nightblade strigoi thornhide vesper draugr".split()
-NAMES = sorted(
+try:  # faces redrawn from the sampler in round three are not enriched on top
+    import tex_masonry
+    import tex_roof
+    REDRAWN = set(tex_masonry.NAMES) | set(tex_roof.NAMES)
+except ModuleNotFoundError:
+    REDRAWN = set()
+NAMES = sorted(n for n in (
     [f"{f}_{k}" for f in FACTIONS for k in ("shingle", "shingle_top", "shingle_butt", "roof_trim", "bricks", "court_ashlar")]
-    + ["gloom_bricks", "gravemire_bricks", "ivorite_bricks", "veinrock_bricks", "bloodcoral_rock_bricks", "amber_masonry"])
+    + ["gloom_bricks", "gravemire_bricks", "ivorite_bricks", "veinrock_bricks", "bloodcoral_rock_bricks", "amber_masonry"]) if n not in REDRAWN)
 
 
 def lum(a):

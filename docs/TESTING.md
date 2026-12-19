@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round three: masonry, roofs, stone bricks, trapdoors, dark sods (19/12/2026, branch wt/textures)
+
+Implemented: `tools/tex_masonry.py` (26 faces), `tools/tex_roof.py` (39), `tex_stone_set.py` (10 bricks plus hollowstone, rimeslate, spirestone), `tools/tex_trapdoor.py` (8), `tex_soil.side_of` (5 dark sod sides). Measured with `tools/tex_cmp.py HEAD "<regex>" "<vanilla regex>"` (numbers in CHANGELOG). Observed: `-PnoctisShowcase=tex` (`docs/gallery/tex3-*-ingame.png`), sheets `docs/gallery/tex3-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean. Not verified: whole roofs on a building (stairs, slabs, the eave models use `shingle_top` and `shingle_butt`), the court ashlar on the braziers and pinnacles in a structure, far mipmaps, the Gehena red light, trapdoors open and in a doorway, the cinderslate ember pixels in darkness.
+
 ## Texture round two: ground covers (19/12/2026, branch wt/textures)
 
 Implemented: 4 faces (`tex_organic.py`). Observed: `docs/gallery/tex2-covers*.png`. Not verified: placement of the patches on a real surface, tint under the Gehena light.
