@@ -30,7 +30,7 @@ img: structures_overworld | Landmarks of the Overworld. ¦ Marcos do Mundo Super
 title: The Threshold ¦ O Limiar
 summary: A twilight borderland of mirrors, pale moons and spirits, between the mortal world and Gehena. ¦ Uma região crepuscular de espelhos, luas pálidas e espíritos, entre o mundo mortal e Gehena.
 img: limiar_surface | The Threshold: eight biomes under a permanent dusk. ¦ O Limiar: oito biomas sob um crepúsculo permanente.
-The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. Almost nobody lives here: the land holds ritual sites, spirits and wraiths, never a city or a clan stronghold. ¦ O Limiar é um mundo-espelho do Mundo Superior sob um crepúsculo azul-violeta permanente. Uma lua pálida paira no céu e névoa prateada cobre a água. Quase ninguém vive aqui: a terra guarda sítios rituais, espíritos e espectros, nunca uma cidade ou fortaleza de clã.
+The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. This is the werewolves' country: wolf packs roam the heaths and the elder wood, standing stones and moon shrines mark old pack ground, and the three werewolf Elders keep their holds here. Spirits and wraiths are the rarer, eerier layer. ¦ O Limiar é um mundo-espelho do Mundo Superior sob um crepúsculo azul-violeta permanente. Uma lua pálida paira no céu e névoa prateada cobre a água. Quase ninguém vive aqui: a terra guarda sítios rituais, espíritos e espectros, nunca uma cidade ou fortaleza de clã.
 # Why go ¦ Por que ir
 - Take a [[seals|Seal]] at the chapel or the stone circle (Blood Level 2). ¦ Receba um [[seals|Selo]] na capela ou no círculo de pedras (Nível de Sangue 2).
 - Swear and visit the Hall of Oaths, and fight the [[trials|Trials]]. ¦ Jure e visite o Salão dos Juramentos, e lute as [[trials|Provações]].
@@ -39,13 +39,15 @@ The Threshold is a mirror-world of the Overworld under a permanent blue-violet d
 # How to enter ¦ Como entrar
 Craft the [[threshold_mirror|Threshold Mirror]], use it in the Overworld and use it again to return. If you lose it, `/noctis return` brings you back. ¦ Fabrique o [[threshold_mirror|Espelho do Limiar]], use-o no Mundo Superior e use-o de novo para voltar. Se o perder, `/noctis return` traz você de volta.
 # What lives here ¦ O que vive aqui
-Only spirits: Wailing Spirits everywhere, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and the neutral Silver Stag. No Overworld monster spawns. See the [[bestiary_limiar_overview|Threshold bestiary]]. ¦ Só espíritos: Espíritos Lamentosos em toda parte, Duplos do Espelho, Espectros Barqueiros, Tecelões de Névoa, Mariposas-Lanterna e o neutro Cervo Prateado. Nenhum monstro do Mundo Superior nasce aqui. Veja o [[bestiary_limiar_overview|bestiário do Limiar]].
+Wolves and spirits: young, wild, scarred and pack-lord werewolves hunt in packs, and Wailing Spirits, Mirror Doubles, Ferryman Wraiths, Mist Weavers, Lantern Moths and the neutral Silver Stag drift between them. No other Overworld monster spawns. See the [[bestiary_limiar_overview|Threshold bestiary]]. ¦ Só espíritos: Espíritos Lamentosos em toda parte, Duplos do Espelho, Espectros Barqueiros, Tecelões de Névoa, Mariposas-Lanterna e o neutro Cervo Prateado. Nenhum monstro do Mundo Superior nasce aqui. Veja o [[bestiary_limiar_overview|bestiário do Limiar]].
 # Sites ¦ Sítios
 T| Site ¦ Sítio | What it is ¦ O que é
 R| Chapel ¦ Capela | The Crimson Seal is taken here ¦ O Selo Carmesim é recebido aqui
 R| Stone Circle ¦ Círculo de Pedras | The Lunar Seal is taken here ¦ O Selo Lunar é recebido aqui
 R| Sovereign Dais ¦ Estrado do Soberano | The altar where the Sovereigns are summoned ¦ O altar onde os Soberanos são invocados
 R| Ferry Landing, Mirror Shrine, Wraith Ruin ¦ Embarcadouro, Santuário do Espelho, Ruína Espectral | Ritual sites with a chest and a themed spawner ¦ Sítios rituais com um baú e um gerador temático
+R| Pack Camp, Moon Shrine, Wolf Den ¦ Acampamento da Matilha, Santuário da Lua, Covil de Lobos | Werewolf ground: tents and a palisade, a ring of standing stones, a mound with a low mouth; chests and wolf spawners ¦ Terreno de lobisomens: tendas e paliçada, um círculo de pedras eretas, um monte com uma boca baixa; baús e geradores de lobos
+R| Moonhowl Circle, Thornhide Grove, Ashen Warren, Ashen Warcamp ¦ Círculo Moonhowl, Bosque Thornhide, Toca Cinzenta, Acampamento de Guerra Cinzento | The holds of the werewolf Elders and the Ashen Pack: they are the hardest places of the Threshold ¦ As fortalezas dos Anciões lobisomens e da Matilha Cinzenta: são os lugares mais duros do Limiar
 img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
 
 @page limiar_biomes | cat=world | icon=spirit_pearl | see=limiar_world
@@ -53,12 +55,12 @@ title: Biomes of the Threshold ¦ Biomas do Limiar
 summary: Eight surface biomes and the Gloam Caverns beneath. ¦ Oito biomas de superfície e as Cavernas Sombrias embaixo.
 Each biome has its own ground, relief and signature feature, so you can tell them apart at a glance. ¦ Cada bioma tem seu solo, relevo e característica marcante, então dá para distingui-los num relance.
 T| Biome ¦ Bioma | Share ¦ Parte | Relief ¦ Relevo | Signature ¦ Marca
-R| Pale Heath ¦ Charneca Pálida | 20% | Flat, open ¦ Plano e aberto | Standing stones, mirror pools, sparse trees ¦ Pedras eretas, poças-espelho, árvores esparsas
-R| Shrine Downs ¦ Colinas dos Santuários | 18% | Rolling ¦ Ondulado | Stone gates, lamp posts, polished plinths, monoliths ¦ Portões de pedra, postes de lâmpada, plintos polidos, monólitos
-R| Silverwood ¦ Mata Prateada | 17% | Rolling, forested ¦ Ondulado e florestal | Dense ghostwood conifers, glow-cap rings ¦ Coníferas de madeira-fantasma densas, anéis de cogumelos luminosos
+R| Moon Heath ¦ Charneca da Lua | 20% | Open, rolling ¦ Aberto e ondulado | Wolf totems, rune stones, standing stones, sparse pines ¦ Totens de lobo, pedras rúnicas, pedras eretas, pinheiros esparsos
+R| Standing Downs ¦ Colinas dos Menires | 18% | Rolling ¦ Ondulado | Moon triliths, wolf statues, polished plinths, monoliths ¦ Triliths da lua, estátuas de lobo, plintos polidos, monólitos
+R| Elder Wood ¦ Mata Ancestral | 17% | Rolling, forested ¦ Ondulado e florestal | Giant ancient ghostwood trees, fallen elders, glow-cap rings ¦ Árvores ancestrais gigantes de madeira-fantasma, anciãs caídas, anéis de cogumelos luminosos
 R| Gloam Marsh ¦ Pântano Sombrio | 8% | Flat, wet ¦ Plano e úmido | Willows, fallen logs, peat pools ¦ Salgueiros, troncos caídos, poças de turfa
-R| Wraith Moors ¦ Brejos dos Espectros | 9% | Rugged ¦ Acidentado | Dead snags, cairns, boulders ¦ Troncos mortos, pedras empilhadas, rochedos
-R| Glass Cliffs ¦ Penhascos de Vidro | 9% | Ranges ¦ Cordilheiras | Veins of mirror glass in the cliff faces ¦ Veios de vidro-espelho nas faces dos penhascos
+R| Howling Moors ¦ Brejos Uivantes | 9% | Rugged ¦ Acidentado | Kill cairns, bone litter, cold hearths, dead snags ¦ Montes de caça, ossos espalhados, fogueiras frias, troncos mortos
+R| Fang Cliffs ¦ Penhascos das Presas | 9% | Ranges ¦ Cordilheiras | Veins of mirror glass in the cliff faces ¦ Veios de vidro-espelho nas faces dos penhascos
 R| Spirit Fen ¦ Charco dos Espíritos | 6% | Flat with many pools ¦ Plano com muitas poças | Lanterns on fence stalks, wisp reeds ¦ Lanternas em hastes de cerca, juncos-fogo-fátuo
 R| Mirror Shallows ¦ Rasos do Espelho | 14% | Lakes and sand islands ¦ Lagos e ilhas de areia | Glass shards, silver-violet water ¦ Cacos de vidro, água prata-violeta
 R| Gloam Caverns ¦ Cavernas Sombrias | below ¦ abaixo | Caves ¦ Cavernas | Glow-caps, lanterns, moss ¦ Cogumelos luminosos, lanternas, musgo
@@ -151,9 +153,9 @@ summary: Court of Thorns, Pale Dynasty, Cinder Pact, Ashen Pack and Penitent Ord
 Every biome belongs to a house. A house is a faction with its own people, cities, standing and grudge: see [[factions_overview|Factions and Society]]. ¦ Todo bioma pertence a uma casa. Uma casa é uma facção com suas próprias pessoas, cidades, reputação e rancor: veja [[factions_overview|Facções e sociedade]].
 T| House ¦ Casa | Body ¦ Corpo | Ruling biomes ¦ Biomas | Seat ¦ Sede | King ¦ Rei
 R| Court of Thorns ¦ Corte dos Espinhos | Vampire ¦ Vampiro | Thornlands, Weeping Grove, Sanguine Sea, Vein Caverns, The Maw ¦ Terras espinhosas, Bosque chorão, Mar sanguíneo, Cavernas venosas, A Goela | Thorn Court, Thorn Capital ¦ Corte dos Espinhos, Capital dos Espinhos | Ilyra the First ¦ Ilyra, a Primeira
-R| Pale Dynasty ¦ Dinastia Pálida | Vampire ¦ Vampiro | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas | Ivory Keep, Pale Necropolis ¦ Fortaleza de Marfim, Necrópole Pálida | Vael of the Hollow ¦ Vael do Oco
-R| Cinder Pact ¦ Pacto de Cinzas | Vampire ¦ Vampiro | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana | Cinder Palace, Forge City ¦ Palácio de Cinzas, Cidade-Forja | Sareth the Unburnt ¦ Sareth, a Incombusta
-R| Ashen Pack ¦ Matilha Cinzenta | Werewolf ¦ Lobisomem | Glacier of Sorrow, Frozen Catacombs, Charnel Fields ¦ Geleira do Pesar, Catacumbas congeladas, Campos fúnebres | Ashen Warren, Ashen Warcamp ¦ Toca Cinzenta, Acampamento de Guerra Cinzento | none ¦ nenhum
-R| Penitent Order ¦ Ordem Penitente | Hunter ¦ Caçador | Salt of Ashes, Penitent Dunes ¦ Sal das cinzas, Dunas penitentes | Penitent Monastery, Penitent Fortress ¦ Mosteiro Penitente, Fortaleza Penitente | none ¦ nenhum
+R| Pale Dynasty ¦ Dinastia Pálida | Vampire ¦ Vampiro | Ivory Wastes, Mirror Lakes, Hollow Deeps, Glacier of Sorrow, Frozen Catacombs, Charnel Fields ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas, Geleira do Pesar, Catacumbas congeladas, Campos fúnebres | Ivory Keep, Pale Necropolis ¦ Fortaleza de Marfim, Necrópole Pálida | Vael of the Hollow ¦ Vael do Oco
+R| Cinder Pact ¦ Pacto de Cinzas | Vampire ¦ Vampiro | Ember Fen, Obsidian Spires, Salt of Ashes, Penitent Dunes ¦ Brejo ardente, Pináculos de obsidiana, Sal das cinzas, Dunas penitentes | Cinder Palace, Forge City ¦ Palácio de Cinzas, Cidade-Forja | Sareth the Unburnt ¦ Sareth, a Incombusta
+R| Ashen Pack ¦ Matilha Cinzenta | Werewolf ¦ Lobisomem | none: its home is the Threshold ¦ nenhum: seu lar é o Limiar | Ashen Warren, Ashen Warcamp ¦ Toca Cinzenta, Acampamento de Guerra Cinzento | none ¦ nenhum
+R| Penitent Order ¦ Ordem Penitente | Hunter ¦ Caçador | none: its home is the Overworld's dry lands ¦ nenhum: seu lar são as terras secas do Mundo Superior | Penitent Monastery ¦ Mosteiro Penitente, Fortaleza Penitente | none ¦ nenhum
 The Court of Thorns and the Pale Dynasty spare vampires in good standing. The ruling gem of each house is Royal Garnet, Veil Silver and Cinder Opal; the Ashen Pack and the Penitent Order trade in their neighbours' gems. ¦ A Corte dos Espinhos e a Dinastia Pálida poupam vampiros em boa reputação. A gema governante de cada casa é a Granada Real, a Prata do Véu e a Opala de Cinzas; a Matilha Cinzenta e a Ordem Penitente negociam com as gemas das vizinhas.
 Each king is challenged at a Pact Altar with a local gem in the offhand. See [[kings|Kings of Gehena]]. ¦ Cada rei é desafiado em um Altar do Pacto com uma gema local na mão secundária. Veja [[kings|Reis de Gehena]].

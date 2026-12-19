@@ -738,6 +738,9 @@
 "catacomb_slate_bricks": [
 "catacomb_slate_bricks"
 ],
+"cellar_key": [
+"cellar_key"
+],
 "chained_skeleton": [
 "gore/chained_skeleton"
 ],
@@ -3710,6 +3713,9 @@
 "umbral_quartz_clasp": [
 "umbral_quartz_clasp"
 ],
+"unpaid_writ": [
+"unpaid_writ"
+],
 "vampire_head_pike": [
 "gore/vampire_head_pike"
 ],
@@ -3756,6 +3762,9 @@
 ],
 "velvet_throne": [
 "velvet_throne"
+],
+"verdant_seal": [
+"verdant_seal"
 ],
 "vermilion_band": [
 "vermilion_band"

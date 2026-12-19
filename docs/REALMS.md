@@ -1,0 +1,72 @@
+# REALMS: the Limiar is the werewolves' world, Gehena is the vampires'
+
+Owner brief (Dec 2026): supercharge the Limiar into a well-themed werewolf dimension and make it much prettier; make Gehena unmistakably vampiric. Clans, missions and items must separate cleanly between the two. This page is the audit, the plan and the status. Labels: **implemented** (in the data/code of this branch), **observed** (seen in the real client with natural generation), **test-only** (only a GameTest/census), **not verified**.
+
+Generators: `tools/limiar_world.py` (terrain, palette, features, biomes), `tools/limiar_wolves.py` (pack camp, moon shrine, wolf den), `tools/gehena_world.py` (Gehena biomes, ecology, houses), `tools/gehena_vampires.py` (blood ossuary, blood font, vampire graveyard), `tools/realms.py` (post-process: wolf spawns, structure re-homing, spacing). Order: `limiar_world`, `gehena_world`, `towns`, `spacing`, `limiar_wolves`, `gehena_vampires`, `realms`.
+
+## 1. Audit (seed 26012026, real client, before)
+
+Captures are kept in `docs/gallery/realms-before-limiar.jpg` and `realms-before-gehena.jpg` (contact sheets).
+
+**Limiar**
+- Palette: pastel mint, lavender and white in large flat patches of one ground colour (a mint "golf course", lavender heather). It read as a fairy meadow, not a wolf country.
+- Terrain: low terraced relief with big flat plateaus (the Glass Cliffs and Mirror Shallows shots show contour-line steps); sparse small trees; no silhouettes on the horizon.
+- Sky and fog: flat violet dusk, no moon presence, fog too far to hide chunk edges.
+- Landmarks: torii-like shrine gates (Japanese, nothing to do with wolves). No structures, no packs, no dens met on the tour.
+- Fauna: only spirits (mirror double, ferryman and kin). No wolves, no pack content, nothing that howls. The docs said "nobody lives here".
+- Sound: soul-sand-valley base sounds and `music.limiar`; no wind, no howl.
+- Resources: the clan minerals (bloodstone, moonsteel, sunstone) all generate; left shared because the rites of bloodline levels 6 to 8 need them, noted below.
+
+**Gehena**
+- Strongly vampiric already: Thornlands, Charnel Fields, Weeping Grove, Sanguine Sea, Obsidian Spires (blood sea, bone forests, crimson light).
+- Not vampiric: Ivory Wastes (bleached white, blue-grey sky), Glacier of Sorrow (blue ice), Mirror Lakes (white/blue), Salt of Ashes (beige), Penitent Dunes (orange sand).
+- Other pacts' content living in Gehena: houses 4 and 5 (Ashen Pack and Penitent Order) ruled Charnel Fields, Glacier, Frozen Catacombs, Salt of Ashes and Penitent Dunes; wolf and hunter fiends in those ecologies; the structures `ashen_warcamp`, `ashen_warren`, `penitent_fortress`, `penitent_monastery` in the Gehena sets; native patrols of the wolf and hunter clans.
+
+## 2. Limiar: the werewolf country (implemented; terrain/palette/features observed on seed 26012026)
+
+- **Names**: Moon Heath, Standing Downs, Elder Wood, Howling Moors, Fang Cliffs (ids unchanged: `pale_heath`, `shrine_downs`, `silverwood`, `wraith_moors`, `glass_cliffs`; the water and cave biomes keep theirs).
+- **Terrain with shape**: offset 0.82, range boost 1.5, jaggedness 0.6, factor 1.2 (was 0.55 / 0.8 / 0.3 / 1.3). Ridges, tors and valleys instead of terraces.
+- **Palette**: deeper night-blue sky, fog and ambient light (`sky #161f58`, `fog #3a4a82`, ambient `#303d70`), full star brightness, shorter fog so ridgelines fade into dark. The ground is no longer a flat patch of one colour: needle duff as the base, sod dells, heather blooms, moon-silver only on the high crags.
+- **Wolf-country features** (placed by the biomes, vegetation and local-modification steps): `wolf_totems` and `wolf_statues` (existing `frost_totem_pole`, `frost_wolf_statue`), `rune_stones`, `kill_cairns` (stakes, skulls, bone), `bone_litter`, `wild_hearths` (cold bone campfires), `fallen_elders`, and giant `elder_giants`/`elder_trees`/`moor_pines` (mega trunk, wide crown) for a real ancient forest.
+- **Landmarks**: the shrine gate (`LimiarArch`) is now a **moon trilith**: two thick standing stones with a lintel, a capstone, a spirit lamp under it and a lit rune stone at its foot.
+- **Structures** (three new, `tools/limiar_wolves.py`, set `limiar_packs`): *Pack Camp* (palisade of ghostwood stakes, frost-hide tents, bone campfire, drum, pelt racks, totem, chest, wolf spawners), *Moon Shrine* (ring of eight standing stones with spirit lamps, a moon altar, offering chest), *Wolf Den* (a heather-skinned mound with a low mouth, a straw-and-fur chamber, bones, cairn and totem at the entrance, loot from `werewolf_den`).
+- **Holds re-homed to the Limiar**: Moonhowl Circle (Oona), Thornhide Grove (Hesper), Ashen Warren (Dagan) and the Ashen Warcamp now stand only in Limiar biomes (`tools/realms.py`: biome tags plus a `noctis:spread` set each, ranked after the Limiar's own sites so nothing overlaps).
+- **Fauna**: the four werewolf fiends (young, wild, scarred, packlord) spawn in the Limiar by biome modifier, in packs; spirits stay as the rarer, eerier layer.
+- **Sound**: the biomes loop `noctis:ambient.frost` (cold wind) and a distant `art.howl` plays every one to three minutes in the dimension (`SoundLoops`).
+
+Not verified: wolf-only crafting inputs, quest/Nemesis hooks (see section 5), and the three seats' pocket rooms are unchanged.
+
+## 3. Gehena: the vampires' world (implemented; palette observed for the already-red biomes)
+
+- **Houses**: only the three vampire houses rule land (`Gehena.BIOMES`): Charnel Fields, Glacier of Sorrow and Frozen Catacombs now belong to the Pale Dynasty; Salt of Ashes and Penitent Dunes to the Cinder Pact. The Ashen Pack and Penitent Order remain in `HOUSES` only as war hosts for raids and missions.
+- **Blood haze**: the cold and bleached biomes (Ivory Wastes, Mirror Lakes, Glacier, Frozen Catacombs, Salt, Dunes, Hollow Deeps, Ember Fen) now carry a blood-dusk fog tint (`gehena_world.py` `HAZE`), so no region reads as another world.
+- **Fauna**: wolves and zealots removed from Gehena ecologies; replaced by ghouls, vampire bats, feral vampires and matriarchs. `gehena_world.py` keeps the asserts that every other Overworld fiend is hosted.
+- **Structures**: `ashen_warcamp` and `ashen_warren` moved to the Limiar, `penitent_monastery` to the Overworld's dry lands (badlands, desert, savanna), `penitent_fortress` left out of the sets (asset kept). New: *Blood Ossuary* (ivorite mausoleum with a blood basin, bone throne, standing coffins, ghoul spawner), *Blood Font* (ruined fountain court of blood, weeping statues), *Vampire Graveyard* (walled burying ground, crosses, urns, coffin alcove), set `gehena_ruins`.
+
+Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah and Steinar stay where WORLD_MAP.md puts them.
+
+## 3b. Gallery (real client, natural generation)
+
+- Limiar after: `realms-limiar-after-a.jpg`, `realms-limiar-after-b.jpg` (seed 26012026), `realms-limiar-seed777.jpg` (second seed). Structures: `realms-limiar-structures.jpg` (pack camp, moon shrine, wolf den); templates: `realms-limiar-wolves.png`.
+- Gehena after: `realms-gehena-after.jpg`; structures `realms-gehena-structures.jpg`; templates `realms-gehena-vampires.png`.
+- The Fang Cliffs fog was darkened after the capture of `realms-limiar-after-b.jpg` (it still shows the washed-out haze); not re-captured.
+
+## 3c. Known weak points (honest list)
+
+- The new structures stand on a flat round pad that can sit proud of sloping ground (a short vertical skirt of stone shows on the low side). A blended skirt or a per-structure terrain fit is the next step.
+- The Wolf Den mouth and chamber were checked in the template render and the GameTest data, not walked through in the client.
+- Gehena's Glacier of Sorrow, Mirror Lakes, Ivory Wastes and Penitent Dunes keep their white, blue and orange ground under the new blood haze; the ground itself is not yet vampiric (blood-stained snow, bone-white with crimson veins).
+- Only the first four seeds' worth of terrain was judged by eye (two seeds); the Moors and the Marsh still show large grey gravel plateaus.
+- Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
+
+## 4. Collisions
+
+Every re-homed set has `exclusions` against the Limiar's own order (dais, sanctuaries, sites, then warcamp, warren, circle, grove, packs); Gehena sets lost their exclusions against the moved warren and monastery. `LimiarGenTest` and the census scripts count the new sites. The structures worktree may carry its own Gehena spacing: if both land, re-run `tools/spacing.py` then `tools/realms.py` and keep the latter's output for the holds listed above.
+
+## 5. Plan, in order
+
+1. Seat markers: Oona/Hesper/Dagan Seats inside the Limiar holds; vampire Seats in the Gehena courts (WORLD_MAP.md Phase 5).
+2. Faction home for missions (`Faction.home`), `REACH_PLACE` scenes for the Limiar places.
+3. Werewolf-only crafting inputs from Limiar drops (fur, fang, moon-silver) and moving the clan minerals' rites to Limiar-first.
+4. More wolf kinds with their own tricks, Nemesis hooks for packlords.
+5. Vampire-only resources in Gehena (blood-gem tier) and a blood-court estate (large structure).

@@ -24,29 +24,29 @@
     [
      "Pale Dynasty",
      "Vampire",
-     "Ivory Wastes, Mirror Lakes, Hollow Deeps",
+     "Ivory Wastes, Mirror Lakes, Hollow Deeps, Glacier of Sorrow, Frozen Catacombs, Charnel Fields",
      "Ivory Keep, Pale Necropolis",
      "Vael of the Hollow"
     ],
     [
      "Cinder Pact",
      "Vampire",
-     "Ember Fen, Obsidian Spires",
+     "Ember Fen, Obsidian Spires, Salt of Ashes, Penitent Dunes",
      "Cinder Palace, Forge City",
      "Sareth the Unburnt"
     ],
     [
      "Ashen Pack",
      "Werewolf",
-     "Glacier of Sorrow, Frozen Catacombs, Charnel Fields",
+     "none: its home is the Threshold",
      "Ashen Warren, Ashen Warcamp",
      "none"
     ],
     [
      "Penitent Order",
      "Hunter",
-     "Salt of Ashes, Penitent Dunes",
-     "Penitent Monastery, Penitent Fortress",
+     "none: its home is the Overworld's dry lands",
+     "Penitent Monastery",
      "none"
     ]
    ]

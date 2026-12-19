@@ -46,28 +46,22 @@
      "Ember Fen, Obsidian Spires"
     ],
     [
-     "Ashen Warren",
-     "Ashen Pack",
-     "=2",
-     "Glacier of Sorrow, Frozen Catacombs"
+     "Blood Ossuary",
+     "all vampire houses",
+     "=1",
+     "Charnel Fields, Ivory Wastes, Frozen Catacombs, Glacier of Sorrow"
     ],
     [
-     "Ashen Warcamp",
-     "Ashen Pack",
-     "=4",
-     "Glacier of Sorrow, Frozen Catacombs, Charnel Fields"
+     "Blood Font",
+     "all vampire houses",
+     "=1",
+     "Thornlands, Weeping Grove, Ember Fen, Mirror Lakes"
     ],
     [
-     "Penitent Monastery",
-     "Penitent Order",
-     "=2",
-     "Salt of Ashes, Penitent Dunes"
-    ],
-    [
-     "Penitent Fortress",
-     "Penitent Order",
-     "=4",
-     "Salt of Ashes, Penitent Dunes"
+     "Vampire Graveyard",
+     "all vampire houses",
+     "=1",
+     "Thornlands, Charnel Fields, Weeping Grove, Salt of Ashes, Penitent Dunes, Ivory Wastes"
     ],
     [
      "Seraph Gate",
