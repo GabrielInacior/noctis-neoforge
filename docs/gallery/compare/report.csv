@@ -776,32 +776,32 @@ block,"soft decor (fur, hide, lining)",hunting_spoils_hide,brown_wool,FAIL,ramp+
 block,"soft decor (fur, hide, lining)",hunting_spoils_spear,brown_wool,FAIL,span+ contr+ step- cl+ hue+,10.23,0.492,256,,7.314,,25.276,0.562,0.000,,52.505,,0.413,0.655,7,,168.050,0.000,7,
 block,"soft decor (fur, hide, lining)",thornhide_court_crest,brown_wool,FAIL,span+ contr+ step- cl+ hue+,8.16,0.190,256,,3.821,,45.918,0.422,0.023,,29.794,,0.066,0.146,6,,171.218,0.119,16,
 block,"soft decor (fur, hide, lining)",thornhide_oath_altar,hay_block_side,FAIL,ramp+ span+ contr+ step- cl+ hue+,9.06,0.212,128,,4.741,,20.492,0.330,0.379,,19.300,,-0.169,0.773,13,,180.133,0.033,18,
-block,stone,abyssal_slate,blackstone,FAIL,span- contr- cl+ hue-,1.73,1.258,256,,3.556,,5.408,0.148,0.016,,0.513,,0.078,0.168,5,,14.114,0.424,5,
-block,stone,abyssal_slate_top,blackstone,FAIL,ramp- span- contr- step+ cl+ hue-,2.02,0.069,256,,3.200,,4.934,0.043,0.039,,0.467,,0.157,0.132,3,,18.114,0.547,5,
+block,stone,abyssal_slate,blackstone,PASS,tones+ span- contr- hue-,1.21,0.653,256,,2.000,,9.696,0.326,0.004,,1.535,,-0.164,0.289,7,,34.783,0.385,12,
+block,stone,abyssal_slate_top,blackstone,PASS,span- contr- step+ hue-,0.70,0.016,256,,2.327,,7.717,0.174,0.035,,0.793,,0.097,0.090,6,,29.598,0.486,8,
 block,stone,alchemists_bench_stone,tuff,FAIL,ramp+ span+ cl+,2.51,0.142,256,,4.923,,25.001,0.488,0.016,,2.219,,0.513,0.216,8,,105.630,0.076,8,
 block,stone,bloodcoral_rock,deepslate,PASS,span- contr-,0.12,0.059,256,,2.535,,10.758,0.232,0.031,,12.258,,-0.001,0.127,6,,36.330,0.398,6,
 block,stone,bloodstone_block,tuff,FAIL,tones+ ramp+ span+ cl+ hue+,4.86,0.008,256,,5.120,,24.763,0.400,0.094,,32.088,,0.188,0.157,9,,119.009,0.078,9,
-block,stone,catacomb_slate,deepslate,FAIL,span- contr- cl+ hue-,1.67,1.773,256,,4.129,,7.262,0.158,0.023,,0.588,,0.031,0.064,5,,29.228,0.395,5,
+block,stone,catacomb_slate,deepslate,PASS,tones+ span- contr- step+ hue-,1.19,1.319,256,,2.393,,8.853,0.199,0.008,,1.348,,-0.052,0.109,5,,30.772,0.475,11,
 block,stone,cinderslate,blackstone,PASS,contr- cl+ hue-,0.56,0.469,256,,3.160,,9.550,0.256,0.020,,0.493,,0.080,0.135,6,,41.299,0.332,6,
 block,stone,cobbled_abyssal_slate,blackstone,PASS,span- hue-,0.18,0.002,256,,2.370,,12.036,0.326,0.016,,0.810,,0.000,0.115,6,,36.766,0.346,6,
 block,stone,crypt_column,andesite,FAIL,tones+ ramp+ span+ cl+,2.11,1.695,256,,3.879,,24.826,0.496,0.008,,3.410,,0.203,0.040,9,,102.284,0.070,9,
-block,stone,decor_gloomstone,deepslate,FAIL,contr- cl+ hue-,5.14,0.915,256,,11.130,,10.155,0.258,0.051,,1.116,,0.399,0.392,6,,52.646,0.184,7,
-block,stone,decor_granite,deepslate,FAIL,cl+,5.00,0.824,256,,11.636,,13.589,0.262,0.047,,3.311,,0.282,0.299,6,,67.032,0.197,7,
-block,stone,decor_marble,andesite,FAIL,contr- cl+ hue-,3.26,1.117,256,,6.737,,6.878,0.170,0.250,,1.926,,0.110,0.281,5,,52.142,0.193,7,
+block,stone,decor_gloomstone,blackstone,FAIL,tones+ contr- cl+ hue-,2.27,0.812,256,,4.000,,10.033,0.254,0.039,,1.748,,0.391,0.394,7,,53.358,0.299,13,
+block,stone,decor_granite,deepslate,FAIL,tones+ cl+,2.30,0.599,256,,3.413,,16.889,0.326,0.031,,3.133,,0.302,0.291,7,,78.217,0.264,15,
+block,stone,decor_marble,andesite,FAIL,tones+ ramp+ contr- cl+,1.82,0.670,256,,4.197,,11.169,0.291,0.180,,4.266,,0.093,0.196,8,,61.512,0.160,10,
 block,stone,gilded_nightstone,blackstone,FAIL,tones+ ramp+ span+ hue+,9.99,0.143,256,,2.226,,24.945,0.312,0.012,,53.983,,0.058,0.154,11,,178.480,0.365,20,
 block,stone,hemomancy_stone,deepslate,PASS,contr- cl+ hue+,0.84,0.152,256,,2.876,,9.447,0.227,0.051,,21.734,,-0.077,0.322,6,,47.035,0.373,7,
 block,stone,hollowstone,andesite,PASS,hue-,0.11,0.002,256,,2.327,,14.160,0.426,0.020,,0.595,,0.022,0.139,6,,69.989,0.240,6,
-block,stone,howl_stone_bottom,deepslate,FAIL,tones- span- contr- cl+ hue-,3.25,0.022,256,,5.447,,4.572,0.039,0.176,,1.217,,-0.168,0.171,4,,20.516,0.375,4,
+block,stone,howl_stone_bottom,deepslate,FAIL,span- contr- cl+ hue-,1.54,0.107,256,,3.556,,5.247,0.074,0.102,,1.138,,-0.041,0.115,4,,20.402,0.432,6,
 block,stone,howl_stone_side,tuff,FAIL,span+ cl+ hue+,6.63,0.038,256,,7.111,,20.390,0.305,0.145,,37.611,,0.284,0.244,7,,145.475,0.137,8,
 block,stone,howl_stone_top,tuff,FAIL,span+ cl+ hue+,8.05,0.021,256,,9.846,,17.325,0.256,0.074,,33.594,,0.460,0.291,6,,145.475,0.205,7,
-block,stone,mirrorstone,andesite,FAIL,tones- span- contr- cl+ hue-,4.93,0.108,256,,7.758,,3.519,0.029,0.473,,1.453,,0.135,0.161,4,,23.957,0.223,4,
+block,stone,mirrorstone,andesite,FAIL,span- contr- cl+ hue-,2.32,0.009,256,,5.333,,6.523,0.246,0.344,,1.895,,0.184,0.092,5,,37.028,0.096,5,
 block,stone,nightstone,blackstone,PASS,span- contr- step+ cl+ hue-,0.59,0.532,256,,2.753,,6.870,0.158,0.070,,1.598,,-0.041,0.119,5,,30.684,0.447,5,
-block,stone,polished_nightstone,blackstone,FAIL,span- contr- step+ cl+ hue-,2.18,0.104,256,,3.938,,4.027,0.033,0.117,,1.094,,0.307,0.132,5,,12.342,0.471,5,
+block,stone,polished_nightstone,blackstone,PASS,tones+ span- contr- step+ cl+ hue-,0.69,0.044,256,,2.753,,6.899,0.170,0.047,,1.132,,0.075,0.267,6,,31.886,0.439,9,
 block,stone,profane_obsidian,blackstone,FAIL,tones- span- contr- cl+,2.99,0.216,256,,5.333,,4.748,0.096,0.156,,9.593,,0.008,0.211,4,,24.831,0.350,4,
 block,stone,rimeslate,tuff,PASS,span+ step- cl+ hue-,0.73,1.349,256,,3.122,,19.695,0.621,0.004,,1.478,,0.021,0.103,6,,93.989,0.000,6,
 block,stone,salon_stone,tuff,FAIL,tones+ ramp+ cl+ hue-,3.74,0.067,256,,3.821,,14.853,0.426,0.039,,0.849,,-0.100,0.225,11,,67.467,0.131,14,
 block,stone,saltstone,andesite,PASS,hue-,0.12,0.051,256,,2.133,,15.657,0.459,0.008,,0.451,,0.017,0.129,6,,70.000,0.230,6,
-block,stone,spirestone,deepslate,FAIL,span- contr- cl+ hue-,2.57,0.382,256,,4.741,,4.373,0.074,0.164,,1.313,,0.090,0.077,5,,15.695,0.385,5,
+block,stone,spirestone,deepslate,PASS,span- contr- cl+ hue-,1.31,0.182,256,,3.556,,6.821,0.166,0.129,,1.301,,-0.029,0.099,6,,25.364,0.352,8,
 block,stone,veinrock,blackstone,PASS,,0.00,0.046,256,,2.510,,11.399,0.326,0.008,,8.090,,-0.079,0.124,6,,48.182,0.330,6,
 block,stripped logs,stripped_bonewood_log,stripped_oak_log,PASS,tones- cl+ hue-,0.18,0.401,256,,2.943,,6.887,0.154,0.062,,1.797,,0.019,0.165,6,,24.744,0.451,6,
 block,stripped logs,stripped_bonewood_log_top,stripped_oak_log,PASS,tones-,0.20,0.016,256,,2.393,,8.714,0.139,0.004,,3.891,,0.056,0.310,5,,25.075,0.496,5,
@@ -936,9 +936,9 @@ item,"books, tomes and scrolls",art_scroll,knowledge_book,FAIL,area+ iso- contr+
 item,"books, tomes and scrolls",art_scroll_hunter,knowledge_book,FAIL,tones+ area+ contr+ hue+ rim-,2.58,,176,0.000,,0.727,65.327,,,16,53.448,0.205,0.139,,10,-88.713,190.838,0.052,13,16
 item,"books, tomes and scrolls",art_scroll_vampire,enchanted_book,FAIL,tones+ ramp+ area+ contr+,1.97,,178,0.000,,0.697,53.461,,,16,36.276,0.112,0.095,,11,-83.811,225.027,0.000,12,16
 item,"books, tomes and scrolls",art_scroll_wolf,knowledge_book,FAIL,tones+ ramp+ area+ contr+ rim-,3.18,,180,0.029,,0.661,73.361,,,16,38.548,0.139,0.121,,12,-105.838,191.571,0.038,11,16
-item,"books, tomes and scrolls",codex_dawn,knowledge_book,FAIL,contr+ hue+ rim-,2.06,,152,0.008,,0.691,58.963,,,14,61.089,0.164,0.016,,7,-142.507,226.840,0.037,8,16
-item,"books, tomes and scrolls",codex_frost,paper,FAIL,contr+ rim-,2.55,,152,0.033,,0.678,63.464,,,14,28.550,0.178,0.010,,7,-168.251,221.665,0.055,6,16
-item,"books, tomes and scrolls",codex_vesper,enchanted_book,FAIL,ramp+ contr+ light- rim-,1.81,,152,0.000,,0.625,68.295,,,14,39.679,0.217,-0.118,,11,-108.245,244.680,0.062,9,16
+item,"books, tomes and scrolls",codex_dawn,knowledge_book,FAIL,tones+ ramp+ area+ contr+,5.40,,181,0.030,,0.470,55.057,,,16,39.667,0.276,0.076,,15,-83.857,191.595,0.067,22,16
+item,"books, tomes and scrolls",codex_frost,paper,FAIL,tones+ ramp+ area+ contr+ light+ rim-,5.95,,229,0.066,,0.712,40.712,,,16,40.693,0.253,0.336,,17,-93.510,191.145,0.028,20,15
+item,"books, tomes and scrolls",codex_vesper,enchanted_book,FAIL,tones+ ramp+ area+,3.70,,179,0.020,,0.654,40.264,,,14,44.289,0.190,-0.043,,16,-59.272,170.617,0.012,17,15
 item,"books, tomes and scrolls",grimorio,knowledge_book,FAIL,tones+ area+ contr+ hue+ light- rim-,1.29,,168,0.000,,0.798,49.098,,,14,58.934,0.119,-0.195,,9,-89.795,212.289,0.039,10,12
 item,"books, tomes and scrolls",rose_oath,book,PASS,tones+ area- contr+ light+,0.86,,91,0.034,,0.571,40.955,,,14,44.525,0.275,0.457,,10,-64.352,175.286,0.067,10,10
 item,"books, tomes and scrolls",sigil_tome,knowledge_book,FAIL,tones+ ramp+ area+ contr+ hue+,3.54,,204,0.000,,0.721,40.711,,,15,88.188,0.270,0.154,,13,-68.746,159.144,0.005,14,14

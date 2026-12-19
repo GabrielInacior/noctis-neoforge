@@ -38,26 +38,24 @@
 0.91
 ],
 "block/abyssal_slate": [
-"FAIL",
+"PASS",
 [
+"tones+",
 "span-",
 "contr-",
-"cl+",
 "hue-"
 ],
-1.73
+1.21
 ],
 "block/abyssal_slate_top": [
-"FAIL",
+"PASS",
 [
-"ramp-",
 "span-",
 "contr-",
 "step+",
-"cl+",
 "hue-"
 ],
-2.02
+0.7
 ],
 "block/alchemists_bench_copper": [
 "FAIL",
@@ -1051,14 +1049,15 @@
 0.0
 ],
 "block/catacomb_slate": [
-"FAIL",
+"PASS",
 [
+"tones+",
 "span-",
 "contr-",
-"cl+",
+"step+",
 "hue-"
 ],
-1.67
+1.19
 ],
 "block/catacomb_slate_bricks": [
 "PASS",
@@ -2190,11 +2189,12 @@
 "block/decor_gloomstone": [
 "FAIL",
 [
+"tones+",
 "contr-",
 "cl+",
 "hue-"
 ],
-5.14
+2.27
 ],
 "block/decor_gold": [
 "PASS",
@@ -2206,9 +2206,10 @@
 "block/decor_granite": [
 "FAIL",
 [
+"tones+",
 "cl+"
 ],
-5.0
+2.3
 ],
 "block/decor_hide": [
 "FAIL",
@@ -2248,11 +2249,12 @@
 "block/decor_marble": [
 "FAIL",
 [
+"tones+",
+"ramp+",
 "contr-",
-"cl+",
-"hue-"
+"cl+"
 ],
-3.26
+1.82
 ],
 "block/decor_oak": [
 "FAIL",
@@ -4020,13 +4022,12 @@
 "block/howl_stone_bottom": [
 "FAIL",
 [
-"tones-",
 "span-",
 "contr-",
 "cl+",
 "hue-"
 ],
-3.25
+1.54
 ],
 "block/howl_stone_side": [
 "FAIL",
@@ -4391,13 +4392,12 @@
 "block/mirrorstone": [
 "FAIL",
 [
-"tones-",
 "span-",
 "contr-",
 "cl+",
 "hue-"
 ],
-4.93
+2.32
 ],
 "block/mirrorstone_bricks": [
 "PASS",
@@ -4998,15 +4998,16 @@
 1.44
 ],
 "block/polished_nightstone": [
-"FAIL",
+"PASS",
 [
+"tones+",
 "span-",
 "contr-",
 "step+",
 "cl+",
 "hue-"
 ],
-2.18
+0.69
 ],
 "block/profane_obsidian": [
 "FAIL",
@@ -6571,14 +6572,14 @@
 0.99
 ],
 "block/spirestone": [
-"FAIL",
+"PASS",
 [
 "span-",
 "contr-",
 "cl+",
 "hue-"
 ],
-2.57
+1.31
 ],
 "block/spirestone_bricks": [
 "PASS",
@@ -8852,29 +8853,33 @@
 "item/codex_dawn": [
 "FAIL",
 [
-"contr+",
-"hue+",
-"rim-"
+"tones+",
+"ramp+",
+"area+",
+"contr+"
 ],
-2.06
+5.4
 ],
 "item/codex_frost": [
 "FAIL",
 [
+"tones+",
+"ramp+",
+"area+",
 "contr+",
+"light+",
 "rim-"
 ],
-2.55
+5.95
 ],
 "item/codex_vesper": [
 "FAIL",
 [
+"tones+",
 "ramp+",
-"contr+",
-"light-",
-"rim-"
+"area+"
 ],
-1.81
+3.7
 ],
 "item/countess_maren_spawn_egg": [
 "PASS",

@@ -1,10 +1,15 @@
 # Changelog
 
+## Texture round five: flat stone gets grain, the three codices get their own books (19/12/2026)
+
+- **Stone (blocks):** `tools/tex5_grain.py` keeps each flat face's design (courses, blocks, joints) and lays a three level Markov mottle over every region, longer along the row than down the column (vanilla stone's dashes), with an absolute step for the near-black slates where a ratio does nothing. 10 faces (the two abyssal slates, catacomb slate, spirestone, polished nightstone, decor marble, granite, gloomstone, mirrorstone, howl stone bottom). Stone 9 to 14 of 27 PASS. The illustrated stones (howl stone side and top, bloodstone block, gilded nightstone, profane obsidian) were looked at and left: their emblems and glow pixels are the design, and vanilla stone is the wrong yardstick. `salon_stone` was tried and reverted. Eyes: the grain helps the dark slates and the marble; it blurs the courses of `abyssal_slate` a little and `catacomb_slate` barely changed. Sheet `docs/gallery/tex5-stone.png`.
+- **Codices (icons):** `codex_dawn`, `codex_frost` and `codex_vesper` were vanilla's `knowledge_book` silhouette in three colours. `tools/icon_codex.py` draws three shapes: an open book with a sun over the gutter, an upright tome with a white fur spine, a snowflake and a fang clasp, and a slanted crimson tome chained shut with a gem. They still FAIL (`tones+ ramp+ area+`, they carry more tones and more area than vanilla's book): here the eye and the metric disagree on purpose, the owner asked for gradients and many worked pixels. The fang clasp of the frost codex is hard to read at 1:1. Sheet `docs/gallery/tex5-codices.png`.
+
 ## Texture round five: metal decor with bevelled plates (19/12/2026)
 
 - **Found by the comparative and by eye:** metal decor passed 7 of 29. Thirteen of the failures were the grand chandelier textures, which are UV atlases (several model parts on one sheet), not block faces: they are now role `model atlas (not measured)` in `tools/compare_roles.py` (NA, stated reason in the file, not counted as PASS). The rest were flat fills or muddy fields: `decor_blackiron`, `crypt_iron`, `decor_silver`, `decor_chain`, `crypt_chandelier`.
 - **Implemented:** `tools/tex5_metal.py` reads vanilla's `iron_block` and `copper_block`: a one pixel bevel (lit top and left, shadowed bottom and right) around a soft diagonal ramp that steps one tone at a time with short runs. Plates, flutes (`decor_brass`, the two crypt pipes with dark mouths), rusted rivets (`crypt_iron`), a chain of alternating links on a dark backing, a diagonal forged lattice. `gilded_trim` was tried and reverted (the cream band is its identity).
-- **Measured:** metal decor 7 of 29 to 13 of 16 PASS measured (13 atlases NA); blocks 479 to 492 of 879 measured. Still FAIL: `decor_brass` (`tones- ramp-` fewer tones than copper), `crypt_pipe_mouth`, `gilded_trim`. Sheet `docs/gallery/tex5-metal-decor.png`.
+- **Measured:** metal decor 7 of 29 to 13 of 16 PASS measured (13 atlases NA); blocks 479 to 485 of 892 (19 not measured). Still FAIL: `decor_brass` (`tones- ramp-` fewer tones than copper), `crypt_pipe_mouth`, `gilded_trim`. Sheet `docs/gallery/tex5-metal-decor.png`.
 
 ## Texture round five: planks, trapdoors and doors in vanilla's technique (19/12/2026)
 
