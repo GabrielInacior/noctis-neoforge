@@ -150,15 +150,11 @@
 0.75
 ],
 "block/arcanum_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-",
-"hue+"
+"step-"
 ],
-3.67
+0.03
 ],
 "block/arcanum_court_inlay": [
 "FAIL",
@@ -767,14 +763,13 @@
 0.9
 ],
 "block/bloodmaw_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"span+",
+"step-",
+"hue+"
 ],
-4.14
+0.96
 ],
 "block/bloodmaw_court_inlay": [
 "FAIL",
@@ -1902,13 +1897,13 @@
 0.16
 ],
 "block/dawn_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"step+",
-"cl-"
+"span+",
+"step-",
+"hue+"
 ],
-3.15
+0.53
 ],
 "block/dawn_court_inlay": [
 "FAIL",
@@ -2389,14 +2384,12 @@
 0.64
 ],
 "block/draugr_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"step-",
+"hue+"
 ],
-4.12
+0.56
 ],
 "block/draugr_court_inlay": [
 "FAIL",
@@ -2757,15 +2750,13 @@
 0.87
 ],
 "block/frost_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-",
-"hue+"
+"span+",
+"contr+",
+"step-"
 ],
-3.45
+0.48
 ],
 "block/frost_court_inlay": [
 "FAIL",
@@ -2960,11 +2951,13 @@
 "block/frost_tiles": [
 "FAIL",
 [
-"tones+",
+"span+",
+"contr+",
 "step-",
-"cl+"
+"cl+",
+"hue+"
 ],
-3.38
+7.01
 ],
 "block/frostpine_door_bottom": [
 "PASS",
@@ -3745,14 +3738,13 @@
 1.08
 ],
 "block/gunwarden_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"span+",
+"step-",
+"hue+"
 ],
-4.22
+0.66
 ],
 "block/gunwarden_court_inlay": [
 "FAIL",
@@ -4131,14 +4123,13 @@
 0.27
 ],
 "block/lilin_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"span+",
+"contr+",
+"step-"
 ],
-4.14
+0.25
 ],
 "block/lilin_court_inlay": [
 "FAIL",
@@ -4419,13 +4410,13 @@
 1.32
 ],
 "block/moonhowl_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"step+",
-"cl-"
+"span+",
+"contr+",
+"step-"
 ],
-3.15
+0.79
 ],
 "block/moonhowl_court_inlay": [
 "FAIL",
@@ -4672,14 +4663,12 @@
 0.34
 ],
 "block/nightblade_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"span+",
+"contr+"
 ],
-3.38
+0.84
 ],
 "block/nightblade_court_inlay": [
 "FAIL",
@@ -6636,14 +6625,12 @@
 1.08
 ],
 "block/strigoi_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"span+",
+"step-"
 ],
-4.37
+0.35
 ],
 "block/strigoi_court_inlay": [
 "FAIL",
@@ -6976,14 +6963,13 @@
 8.16
 ],
 "block/thornhide_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"span+",
+"step-",
+"hue+"
 ],
-4.98
+0.83
 ],
 "block/thornhide_court_inlay": [
 "FAIL",
@@ -7317,14 +7303,12 @@
 0.35
 ],
 "block/vesper_court_fire": [
-"FAIL",
+"PASS",
 [
-"tones+",
-"ramp+",
-"step+",
-"cl-"
+"step-",
+"hue+"
 ],
-3.4
+0.04
 ],
 "block/vesper_court_inlay": [
 "FAIL",
