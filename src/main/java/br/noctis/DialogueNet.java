@@ -142,7 +142,13 @@ final class DialogueNet {
   /** A recorded major or defining decision. */
   record Made(long day, int weight, Component text, Component outcome) {}
 
-  record Journal(boolean open, String pinned, int conscience, Component conscienceName, List<Entry> entries, List<Made> made) implements CustomPacketPayload {
+  /**
+   * One Elder of the player's pact in the Compact tab: how the Tessera was won ({@code how} 0 to 3, see Compact), the stage of the bond, the
+   * Elder's name, where the House stands in one line, and what the player knows of the road (the Mole, the heir, the hunt).
+   */
+  record Chapter(int line, int how, int bond, Component name, Component state, List<Component> lines) {}
+
+  record Journal(boolean open, String pinned, int conscience, Component conscienceName, List<Entry> entries, List<Made> made, List<Chapter> compact) implements CustomPacketPayload {
     static final Type<Journal> TYPE = id("journal");
     static final StreamCodec<RegistryFriendlyByteBuf, Journal> CODEC = StreamCodec.of(Journal::write, Journal::read);
 
@@ -182,6 +188,16 @@ final class DialogueNet {
         text(b, m.text);
         text(b, m.outcome);
       }
+      b.writeVarInt(j.compact.size());
+      for (var c : j.compact) {
+        b.writeVarInt(c.line);
+        b.writeVarInt(c.how);
+        b.writeVarInt(c.bond);
+        text(b, c.name);
+        text(b, c.state);
+        b.writeVarInt(c.lines.size());
+        for (var l : c.lines) text(b, l);
+      }
     }
 
     private static Journal read(RegistryFriendlyByteBuf b) {
@@ -206,7 +222,17 @@ final class DialogueNet {
       int mn = Math.min(256, b.readVarInt());
       var made = new ArrayList<Made>();
       for (int i = 0; i < mn; i++) made.add(new Made(b.readLong(), b.readVarInt(), text(b), text(b)));
-      return new Journal(open, pinned, conscience, name, entries, made);
+      int chn = Math.min(16, b.readVarInt());
+      var compact = new ArrayList<Chapter>();
+      for (int i = 0; i < chn; i++) {
+        int line = b.readVarInt(), how = b.readVarInt(), bond = b.readVarInt();
+        Component cname = text(b), state = text(b);
+        int ln = Math.min(32, b.readVarInt());
+        var lines = new ArrayList<Component>();
+        for (int k = 0; k < ln; k++) lines.add(text(b));
+        compact.add(new Chapter(line, how, bond, cname, state, lines));
+      }
+      return new Journal(open, pinned, conscience, name, entries, made, compact);
     }
 
     public Type<Journal> type() {

@@ -1,6 +1,6 @@
 # Plan: the Nemesis core and the Compact (Stage 2 build plan, 19/12/2026)
 
-Status: **Phases 0 and 1 built** (19/12/2026). Phase 0: Web points, Elder standing, sun and helmets, Trial Writ, reach lint, Aldric text. Phase 1, as a slice: the Tessera of Vesper end to end (deviations in its section). Tests are `CompactTest` and `SeatTest`; `docs/TESTING.md` says what was observed in a client and what was not. Phases 2 to 7 are plan only. Read [LORE.md](LORE.md) (the story and the three paths) and [WORLD_MAP.md](WORLD_MAP.md) (where things live) first. The verifications in section 1 are from the code of this branch and are marked with file and line; they were read, not run.
+Status: **Phases 0, 1 and 2 built** (19/12/2026; Phase 2 as a slice, see its section). Phase 0: Web points, Elder standing, sun and helmets, Trial Writ, reach lint, Aldric text. Phase 1, as a slice: the Tessera of Vesper end to end (deviations in its section). Tests are `CompactTest` and `SeatTest`; `docs/TESTING.md` says what was observed in a client and what was not. Phases 2 to 7 are plan only. Read [LORE.md](LORE.md) (the story and the three paths) and [WORLD_MAP.md](WORLD_MAP.md) (where things live) first. The verifications in section 1 are from the code of this branch and are marked with file and line; they were read, not run.
 
 ## 0. The shape of the work
 
@@ -100,7 +100,9 @@ Built as designed with two small differences: the Writ is one rite that calls th
 
 **Cheapest way to see it:** `/noctis compact grant vesper slain|given`, `/noctis seat vesper tp`, `/noctis nemesis spawn vesper 5` twice to build a Court, the Preview scene `compact` with zero and one lit sockets in the Hall.
 
-### Phase 2: the Mole (Betray)
+### Phase 2: the Mole (Betray) - BUILT AS A SLICE (19/12/2026)
+
+Built: `Mole.java` (loyalty, suspicion, patronage, supply, frame, orders, discovery, heist consequences), `Seat.heist/alarm/hunt/hunted`, `Gate.PUPPET`, Clans screen Mole panel and Elder line, Journal Compact tab, `maren_heist`, `/noctis nemesis turn`, `MoleTest`. Registrar 8 to 9. **Deviations from the plan below:** no `compact_reliquary` block (using the sleeping Elder opens `maren_heist`, a script with one confirm option, which keeps the heist inside the Elder's own room and needs no new block, model or texture); `Verb.FRAME` is not a verb of the talk system but a Clans-screen action (`Mole.frame`, 12 silver); no appease option for the hunt (seven nights, or kill her in the Field); no Field Elder raid column on counter-coup (an exposed Vesper Mole of rank 4+ starts a three-night hunt instead); the Elder's Orders exist only for Vesper (`Mole.cannotOrder` says so for the others); recruit caps were not touched. The Journal tab lists the four Tesserae of the player's pact, not all 13. **Weak:** the experience that lets a Mole climb comes from the existing daily chart simulation, so the climb is slow in real time (the capture scene sets the experience by hand, as the log says); the hunt spawns the Field Maren behind the player if no surface is found within five tries; the numbers in `Mole` (start 60, 3 to 11 percent) have not been tuned against a long simulation. The original plan, for reference:
 
 **What the player gets:** they can turn a Vesper Nemesis, help it climb, frame its superiors, watch it become Prince, give it Orders, and rob Maren while she sleeps. Maren then hunts them at night.
 
@@ -118,7 +120,9 @@ Built as designed with two small differences: the Writ is one rite that calls th
 
 **End of phase:** a vampire can finish Vesper by any of the three paths.
 
-### Phase 3: the Court, succession and the Ledger
+### Phase 3: the Court, succession and the Ledger - ONLY A SLICE BUILT (19/12/2026)
+
+Built: the abdication seven days after a gift, the heir (`Rec.heir`, +25 in contests, saved), Elder state 5, the Elder line and the Journal ledger (chronicle of the Seat with days), `SuccessionTest`, capture scene `succession`. **Not built:** the player's choice of heir (the chart chooses by claim; a Mole counts), Orphaned effects after a kill, the favour quest, the Avenger and the refill delay, the Nemesis XP table, the openers for the other Elders, the thirteen rows. The plan as written, for reference:
 
 **What the player gets:** the Kill and Befriend paths gain their full tails; the Nemesis system pays; every awake Elder's boss scenes open; the Journal has a Compact tab.
 

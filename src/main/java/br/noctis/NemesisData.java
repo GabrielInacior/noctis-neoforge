@@ -85,7 +85,11 @@ final class NemesisData extends SavedData {
     HIDES,
     SLAIN_OTHER,
     ELDER_FELL,
-    ELDER_GAVE;
+    ELDER_GAVE,
+    FRAMED,
+    ELDER_ROBBED,
+    MOLE_FOUND,
+    ELDER_ABDICATED;
 
     static Chron of(int i) {
       return values()[Math.floorMod(i, values().length)];
@@ -203,6 +207,15 @@ final class NemesisData extends SavedData {
     UUID captor, turned, defect;
     /** When a turned Nemesis last answered a call, and when it last sent word. */
     long summoned, informed;
+    /**
+     * The Mole (docs/PLAN_NEMESIS_CORE.md, Phase 2): how much a turned Nemesis still serves its player, how closely its clan watches it
+     * (0 to 100 each), the Orders it has been given (bit 0 stand down, bit 1 open the Seat) with the rank last announced in bits 8 to 10,
+     * and the day of the last supply.
+     */
+    int loyalty, suspicion, orders;
+    /** Named by an abdicating Elder: counts a blessing in the contest for the Prince's seat. */
+    boolean heir;
+    long gifted;
     /** When it last killed anything. */
     long fed;
     /** The weaknesses each player has seen work, one bit per trait. */
@@ -247,6 +260,9 @@ final class NemesisData extends SavedData {
       if (summoned != 0) t.putLong("sm", summoned);
       if (informed != 0) t.putLong("in", informed);
       if (fed != 0) t.putLong("fd", fed);
+      if (loyalty != 0 || suspicion != 0 || orders != 0) t.putIntArray("mole", new int[] {loyalty, suspicion, orders});
+      if (gifted != 0) t.putLong("gf", gifted);
+      if (heir) t.putBoolean("hr", true);
       var fs = new ListTag();
       found.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
         var c = new CompoundTag();
@@ -309,6 +325,12 @@ final class NemesisData extends SavedData {
       r.summoned = t.getLongOr("sm", 0);
       r.informed = t.getLongOr("in", 0);
       r.fed = t.getLongOr("fd", 0);
+      int[] mole = t.getIntArray("mole").orElse(new int[0]);
+      r.loyalty = Math.clamp(at(mole, 0, 0), 0, 100);
+      r.suspicion = Math.clamp(at(mole, 1, 0), 0, 100);
+      r.orders = Math.max(0, at(mole, 2, 0)) & 0x7ff;
+      r.gifted = t.getLongOr("gf", 0);
+      r.heir = t.getBooleanOr("hr", false);
       for (var x : t.getListOrEmpty("found"))
         if (x instanceof CompoundTag c && r.found.size() < KNOWN) {
           var p = uuid(c.getStringOr("p", ""));
@@ -497,7 +519,7 @@ final class NemesisData extends SavedData {
     int[] el = t.getIntArray("elder").orElse(new int[0]);
     long[] ea = t.getLongArray("elderAt").orElse(new long[0]);
     for (int i = 0; i < F; i++) {
-      d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 4) : 0;
+      d.elder[i] = i < el.length ? Math.clamp(el[i], 0, 5) : 0;
       d.elderAt[i] = i < ea.length ? ea[i] : 0;
     }
     d.seed = t.getLongOr("seed", d.seed);

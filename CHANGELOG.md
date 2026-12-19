@@ -1,5 +1,29 @@
 # Changelog
 
+## The Compact, Phase 3 (slice): the abdication, the heir and the Journal ledger (19/12/2026)
+
+Only the part of Phase 3 that closes the Befriend path and gives the Journal a real ledger is built; the rest stays in the plan. Status per item is in `docs/TESTING.md`.
+
+- **Abdication.** Seven in-game days after Maren gives the Tessera (Elder state KIN), the chart's daily tick (`Seat.succession`, called from `Nemesis.dailyTick`) makes her abdicate: new Elder state `ABDICATED` (5), chronicle line "abdicated at her table and named X her heir".
+- **The heir.** The strongest claim among the House's captains of rank 5 (then 4) is named heir (`Rec.heir`, saved). An heir counts +25 power (`Seat.HEIR_BONUS`) in every contest for a seat, on top of any Mole patronage, so a Mole of yours at rank 5 is very likely to be the heir and then the next Prince. The Clans screen Elder line and the Journal name the heir.
+- **The ledger.** The Journal "Compact" chapter for Vesper now lists the chronicle of her Seat in order, with the day: fell, gave, was robbed, abdicated.
+- **Not built (kept in the plan):** a player's choice between two heirs (the heir is chosen by the chart, the player's lever is the Mole and the Elder's standing), Orphaned effects after a kill, the favour quest, the usurper refill delay, the Nemesis experience table, the boss openers of the other Elders, the thirteen rows.
+- Tests: `SuccessionTest` (new, from `PactTest`). Network: no payload field changed (the Elder line is a server-written text), the registrar stays at 9.
+## The Compact, Phase 2: the Mole (19/12/2026)
+
+The second path to a Tessera is real: a turned Nemesis of House Vesper can be helped up the chart, becomes Prince, opens the manor while Maren sleeps, and you lift the Tessera from her hand. Status per item is in `docs/TESTING.md` (observed in the client / test only / not verified).
+
+- **Loyalty is a value.** `Mole` (new) gives every turned Nemesis `loyalty` (starts at 60), `suspicion` and `orders` (saved in `Rec`, clamped on load). Loyalty drifts down `1 + rank/3` a day; killing or humiliating its clan shakes it; below 20 it sells the player's name to its clan and flees. A note under a stone reports each rank it climbs and warns under 35.
+- **Patronage.** In the contest for a seat, a Mole with loyalty 50 or more counts +40 power (`Nemesis.claim`). The gap is computed before the chart refills (tested both sides of 50).
+- **Real actions to climb.** Supply (8 silver, once a day: +15 loyalty, +60 experience), Frame (12 silver, needs full knowledge of the Nemesis above: it is exiled by a forged proof, the chronicle says so), and removing the rank above by any other hand. The climb is slow on purpose: experience comes from the chart's own daily XP.
+- **Discovery.** Each day a Mole is found out with chance 3 to 11 percent by rank (plus a share of suspicion). A found Mole flees; a Vesper Mole of rank 4 or more that is found sends Maren hunting the player for three nights.
+- **Orders (Prince Mole only, loyalty 50 or more).** Stand down (the clan will not raid the owner: new raid gate `PUPPET`) and Open the Seat (the Court is sent home, Maren sleeps in her chair with the Tessera in her open hand). Each Order draws suspicion.
+- **The heist.** Using the sleeping Countess opens `maren_heist`; lifting the tile gives the Tessera as *Stolen* (veiled in the Hall), marks the Elder *Robbed*, spends the Order, rings a bell for 90 seconds (then she wakes) and sets a seven-night hunt: once a night a Field Maren walks out of the dark near the thief (`Seat.hunt` via `Dread.hunt`). Kill her in the Field and the hunt ends and the Elder is dead; survive seven nights and she is spent.
+- **Readable.** The Clans screen (I) shows the Elder line above the chart and a Mole panel in the File tab (loyalty and suspicion meters, climb text, patronage text, Supply, Frame, the two Orders). The Journal (N) has a fifth tab, *Compact*, with the four Tesserae lines of your pact and the Mole and hunt lines.
+- **Commands.** `/noctis nemesis turn <faction> <rank>` makes the strongest free Nemesis of that rank your Mole (operators).
+- **Slice.** No `compact_reliquary` block (the sleeping Elder is the interaction), no appease option, no Field Elder column on counter-coup, only Vesper has an Elder with a Seat; see `docs/PLAN_NEMESIS_CORE.md`.
+- Tests: `MoleTest` (new, from `PactTest`). Network: `NemesisNet` Card gains `MoleFile`, Pages gains `elder`, `DialogueNet.Journal` gains `compact`; the registrar goes from 8 to 9 (cliente e servidor precisam do mesmo JAR).
+
 ## The Compact, Phase 1: the Tessera of Vesper, end to end (19/12/2026)
 
 A vampire of Blood Level 18 or more can now reach Maren's court, break it or befriend her, and carry the first Tessera to the Hall. Status per item is in `docs/TESTING.md` (observed in the client / test only / not verified).

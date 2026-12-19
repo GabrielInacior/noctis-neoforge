@@ -4,6 +4,7 @@ import static br.noctis.Noctis.*;
 
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -100,6 +101,88 @@ final class Compact {
     if (how != SLAIN) Web.gainXp(p, (int) Math.round(Web.need(Web.level(p)) * Web.BOSS_SHARE));
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), SoundSource.PLAYERS, 1.2f, 1.3f);
     return true;
+  }
+
+  // ------------------------------------------------------------------ the Elders in the chart
+
+  /** The Elder of a faction's House, or null when it has none that is built yet. Phase 4 and later fill in the others. */
+  static String elderName(int faction) {
+    return faction == Seat.FACTION ? "Countess Maren" : null;
+  }
+
+  /** One line under the Order of a Clans screen: where the House's Elder stands. Empty when the House has no Elder in the game yet. */
+  static Component elderLine(NemesisData d, int faction) {
+    var name = elderName(faction);
+    if (name == null) return Component.empty();
+    return switch (d.elder[faction]) {
+      case Seat.DEAD -> T.tr("%s, Elder of the House, is dead. The Seat is a bare room.", name);
+      case Seat.ROBBED -> T.tr("%s, Elder of the House, was robbed of her Tessera. She is awake, and she knows who.", name);
+      case Seat.KIN -> T.tr("%s, Elder of the House, has named you kin and sits at her table, waiting for her heir.", name);
+      case Seat.ABDICATED -> {
+        var heir = Seat.heir(d, faction);
+        yield heir == null ? T.tr("%s, Elder of the House, has abdicated and keeps her chair by the fire.", name) : T.tr("%s, Elder of the House, has abdicated. %s is her heir.", name, heir.name);
+      }
+      case Seat.SPENT -> T.tr("%s, Elder of the House, has given up the chase and keeps to her chair.", name);
+      default -> T.tr("%s, Elder of the House, keeps her Seat at the manor, above the Prince.", name);
+    };
+  }
+
+  // ------------------------------------------------------------------ the Journal
+
+  /** The Elders by bloodline line (docs/LORE.md section 5). */
+  static final String[] ELDERS = {T.n("Countess Maren"), T.n("Baba Rada"), T.n("Mother Naamah"), T.n("Steinar Unpaid"), T.n("Hrodulf"), T.n("Oona Who Answers"), T.n("Dagan the Lean"), T.n("Hesper Rootbound"), T.n("Grandmaster Aldric"), T.n("Marshal Dorcas Reed"), T.n("Magister Quell"), T.n("Mister Lamb")};
+
+  /** The chapters of the Compact tab: one for each Elder of the player's pact, in the order of the Hall's arms. */
+  static java.util.List<DialogueNet.Chapter> chapters(ServerPlayer p) {
+    var out = new java.util.ArrayList<DialogueNet.Chapter>();
+    int pact = get(p, "path");
+    if (pact < 1 || pact > 3) return out;
+    var d = Nemesis.data(((ServerLevel) p.level()).getServer());
+    for (int k = 0; k < 4; k++) {
+      int line = (pact - 1) * 4 + k;
+      int how = how(p, line);
+      var lines = new java.util.ArrayList<Component>();
+      Component state;
+      if (obtainable(line)) {
+        int f = line == Seat.LINE ? Seat.FACTION : -1;
+        state = f < 0 ? Component.empty() : elderLine(d, f);
+        if (how != NONE)
+          lines.add(switch (how) {
+            case SLAIN -> T.tr("You broke the Tessera from the Seat after a siege. It is cracked and red in the Hall.");
+            case STOLEN -> T.tr("You lifted the Tessera from her hand while she slept. It is veiled in the Hall.");
+            default -> T.tr("She gave you the Tessera freely. It is clear and steady in the Hall.");
+          });
+        else {
+          lines.add(T.tr("Kill: break the Court of her House and strike her down at the Seat."));
+          lines.add(T.tr("Betray: turn a Nemesis of her House, help it to the Prince's seat, and have it open the Seat while she sleeps."));
+          lines.add(T.tr("Befriend: be held in esteem, and give her three things: your words, a mirror, and the answer she asks."));
+        }
+        if (bond(p, line) > 0 && how == NONE) lines.add(T.tr("Bond with the Countess: stage %s of 3.", bond(p, line)));
+        if (f >= 0) moleLines(p, d, f, lines);
+        // the ledger: what the chart recorded of the Elder, in order
+        if (f >= 0)
+          for (var e : d.chronicle)
+            if (e.faction == f && (e.kind == NemesisData.Chron.ELDER_FELL || e.kind == NemesisData.Chron.ELDER_GAVE || e.kind == NemesisData.Chron.ELDER_ROBBED || e.kind == NemesisData.Chron.ELDER_ABDICATED))
+              lines.add(T.tr("Day %s: %s", e.time / Nemesis.DAY, Nemesis.line(e)));
+        int nights = Noctis.data(p).getIntOr(Seat.HUNT, 0);
+        if (nights > 0) lines.add(T.tr("She is hunting you. %s more nights before the House gives it up.", nights));
+      } else {
+        state = T.tr("The Seat of %s is not open yet.", T.tr(ELDERS[line]));
+        lines.add(T.tr("Its road will be written when its House is built."));
+      }
+      out.add(new DialogueNet.Chapter(line, how, bond(p, line), T.tr(ELDERS[line]), state, lines));
+    }
+    return out;
+  }
+
+  /** What the Journal tells of a player's Mole in a House: who, how high, how loyal, how watched, and what is next. */
+  static void moleLines(ServerPlayer p, NemesisData d, int faction, java.util.List<Component> lines) {
+    var m = Mole.of(d, p.getUUID(), faction);
+    if (m == null) return;
+    lines.add(T.tr("Your Mole is %s: loyalty %s, %s.", NemesisBody.title(m), m.loyalty, Mole.watched(m.suspicion)));
+    lines.add(Mole.climb(d, m));
+    if (Mole.order(m, Mole.STAND)) lines.add(T.tr("The clan stands down and will not raid you."));
+    if (Mole.order(m, Mole.OPEN)) lines.add(T.tr("The Court has been sent home. The Seat is open."));
   }
 
   // ------------------------------------------------------------------ the Hall

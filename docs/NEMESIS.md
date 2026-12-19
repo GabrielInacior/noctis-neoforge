@@ -135,6 +135,15 @@ The ecosystem was simulated offline (nine factions, 300 days, 5 seeds) before an
 - **Not confirmed**: everything in a client (the death hook is tested by posting the events, a chat line may read badly); whether the pace is right for a player; a restart in the middle of a raid with a Nemesis commander (the id is saved with the raid, the reload path is covered only by the round trip test of the data).
 - Decisions I made that the owner may want to change: six ranks with fixed seats per rank; twelve traits per pact; the Trophy as the one item that links combat to Peace; Nemesis data kept at world level (shared by all players on a server) with the *knowledge* per player.
 
+### Compact Phase 2 (19/12/2026): the Mole
+
+- **Record.** `Rec.loyalty` (0 to 100, 60 when turned), `suspicion` (0 to 100), `orders` (bit 1 stand down, bit 2 open the Seat, bits 8 to 10 the last rank announced), `gifted` (the day of the last supply). Saved as `"mole"` and `"gf"`, clamped on load. Everything lives in `Mole`.
+- **Chart.** `Nemesis.claim(Rec) = power + Mole.bonus`: +40 while loyalty is 50 or more. `exile(d,n,now,framed)` writes a FRAMED chronicle line. New chronicle kinds appended: FRAMED, ELDER_ROBBED, MOLE_FOUND.
+- **Daily.** `NemesisVerbs.daily` calls `Mole.day` for each turned Nemesis: drift, suspicion decay, found-out chance by rank, sold below loyalty 20. `Mole.exposed` records MOLE_FOUND, adds grudge, and a Vesper Mole of rank 4+ puts the owner under a three-night hunt.
+- **Orders** reach the world through `Raids.Gate.PUPPET` (no raid on the owner) and `Seat.arrive` (Maren asleep, no Court).
+- **Screen.** `NemesisNet.Card.mole` (a `MoleFile`) and `Pages.elder`; `Ask` actions 4 to 7. Registrar 9.
+- Not simulated: `tools/nemesis_sim.py` does not know loyalty yet.
+
 ### Compact Phase 1 (19/12/2026): the Court and the Seat of Vesper
 
 - **What the chart gives the Seat.** `Seat.pickCourt` takes up to three Nemeses of the Vesper chart for Maren's Court: rank 5 first, then 4, then the Prince (6), by `power`, and only records that are `ALIVE`, not turned and not held by a captor. The bodies come from `NemesisBody.find` (teleported to her hall if they live elsewhere) or `NemesisBody.spawn`. They are tagged `noctisCourt` and marked engaged so that `NemesisBody.think` does not stop the fight for their speak-first scene. A Nemesis that dies in her Court dies as in any fight.

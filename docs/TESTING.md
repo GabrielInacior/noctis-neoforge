@@ -1,5 +1,27 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Compact, Phase 3 slice: abdication, heir and ledger (19/12/2026)
+
+**Observed in a real client** (scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=succession`, survival vampire): the gift through the engine (`Seat.gave`), a Mole at rank 5, the clock of the gift set back eight days by the scene, `Seat.succession` called once; the log reads `abdication: true heir <the Mole> elder 5`, the Clans Order tab says "has abdicated. X is her heir" (`docs/gallery/lore-heir-chart.png`) and the Journal Compact chapter lists the two chronicle lines, the Mole line and the heir (`docs/gallery/lore-heir-journal.png`; both lines read "Day 0" because the world is new). The heir is not marked on the pyramid itself.
+
+**Test only** (`SuccessionTest`): nothing before the seventh day, abdication on it, the heir is the strongest claim including a Mole's patronage, the chronicle names the heir, the blessing counts in `claim`, it happens once, the heir and the state survive a save, a dead heir is nobody's.
+
+**Not verified:** the Journal ledger in other languages, a long natural session through the real daily tick (only `Seat.succession` is called directly in the scene; the tick calls it, the test does not run the tick), a dedicated server.
+
+## The Compact, Phase 2: the Mole (19/12/2026)
+
+**Observed in a real client** (preview client, natural world, a survival vampire at Blood Level 25, difficulty normal; scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=mole`, shots in `docs/gallery/lore-mole-*.png`). The scene uses the real payloads (`Ask` for Supply, Frame and both Orders, the dialogue screen for the heist) and the real keys for the Clans screen and the Journal:
+- A rank 4 Vesper Nemesis turned in the engine becomes the Mole (loyalty 60). The File tab shows the Mole panel; Supply raises loyalty to 75 and experience by 60 (`lore-mole-file-supplied.png`); Frame names the Elder above and exiles them (`lore-mole-framed.png`, chronicle FRAMED then PROMOTED, suspicion 18).
+- The Mole, given the experience by the scene, climbs to Prince; the panel then shows the head of the clan, patronage and the two Orders; both are given and drawn as "Order in force" (`lore-mole-prince.png`, `lore-mole-orders.png`; long buttons wrap onto a second row).
+- The manor with the Order given: no Court, Maren asleep in her chair, the message "The Court has been sent home..." (`lore-mole-maren-asleep.png`). A right click opens `maren_heist` (`lore-mole-heist-scene.png`), the confirm box says it cannot be taken back (`lore-mole-heist-confirm.png`), "I am certain" gives the Tessera as Stolen (keepsake in the hotbar), the Elder Robbed, hunt 7, the bell message (`lore-mole-heist-bell.png`), and the Order is spent. Her bar and eyes come back at the end of the alarm (`lore-mole-maren-awake.png`).
+- The Journal "Compact" tab says Stolen, the robbery line, the Mole, the stand down and "She is hunting you. 7 more nights" (`lore-mole-journal.png`); the Clans screen Order tab shows the Elder line in red over the pyramid (`lore-mole-clans-robbed.png`).
+- The night hunt: `Seat.hunt` returned true outdoors, the message "Countess Maren has come for what was taken. 6 more nights" and a Field Maren with a bar (`lore-mole-night-hunt.png`; she is half hidden behind a yard prop, the framing is poor).
+- Things the scene does by hand, as its log says: the experience of the Mole before the frame and before the Prince's seat (the real daily experience is slow), the death of the Prince in the second step, the time of day and the night vision for the hunt shot.
+
+**Test only** (`MoleTest`, called from `PactTest`): patronage (+40 at loyalty 50 or more, none at 49; a rival stronger by less than the bonus loses, measured before the refill); loyalty drift, shaken by killing its own clan, sold below 20 (and the owner is hunted when it is a rank 4+ Vesper Mole), dismiss and execute clear everything; discovery rates over 20000 days per rank (3 percent at rank 1, 11 at rank 6, rising); deeds: frame needs full knowledge and a held seat above, supply once a day and the silver is taken once, the climb text; Orders: only the Prince, loyalty 50 or more, `PUPPET` gate, `Mole.seatOpen`; persistence round trip and clamping; the heist: asleep only with the Order, no Court, Stolen plus keepsake, Elder Robbed, chronicle, Order spent, hunt 7, alarm 90 s and the wake, a second lift gives nothing, the hunt once a night, the last night sets the Elder Spent, a Field kill of a Robbed Elder ends the hunt. `RaidTest`: 14 gates.
+
+**Not verified:** Portuguese and the other languages in these screens and in `maren_heist` (translated by hand, not seen); a multiplayer server with two players (the Mole is per owner in the code, never run with two); Mole exposure from the daily engine in a long natural session (only the rates are tested); GUI scales other than 3; a dedicated server with the new payload fields; a Mole of another faction (the panel works, Orders say the Elder is not behind a door); the hunt in a cave or a roof (the fallback spawn behind the player is tested only as a position).
+
 ## The Compact, Phase 1: the Tessera of Vesper (19/12/2026)
 
 **Observed in a real client** (preview client, natural world, a survival vampire at Blood Level 25; scene `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=compact`, shots in `docs/gallery/lore-*.png`). The dialogue was clicked through the real payloads, the manor was placed with `place structure noctis:vesper_manor`:

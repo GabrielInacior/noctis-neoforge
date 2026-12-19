@@ -33,14 +33,25 @@ final class Seat {
   /** Maren: the Dread kind, the bloodline line and the Nemesis faction of House Vesper. */
   static final int KIND = 1, LINE = 0, FACTION = 0;
   static final String SEAT = "noctisSeat", WAIT = "noctisWait", COURT = "noctisCourt";
-  static final String SIEGE = "noctis_seat_siege";
+  static final String SIEGE = "noctis_seat_siege", ASLEEP = "noctisAsleep", ALARM = "noctisAlarm";
+  /** The ninety seconds between the lifted Tessera and the waking Elder. */
+  static final int ALARM_TICKS = 1800;
+  /** Player data: nights left of the Robbed Elder's hunt, and the time the next one may begin. */
+  static final String HUNT = "seatHunt", HUNT_NEXT = "seatHuntNext";
+  static final int HUNT_NIGHTS = 7;
   static final int SIEGE_PATIENCE = 600;
   static final int COURT_MAX = 3, STANDING_RECEIVES = 25, KIN_LIMIT = 2;
   /** Elder states in the chart (NemesisData#elder). */
-  static final int ALIVE = 0, DEAD = 1, ROBBED = 2, KIN = 3, SPENT = 4;
+  static final int ALIVE = 0, DEAD = 1, ROBBED = 2, KIN = 3, SPENT = 4, ABDICATED = 5;
+  /** Days from a gift to the abdication, and the power an heir counts in the contest for the Prince's seat. */
+  static final int ABDICATE_DAYS = 7, HEIR_BONUS = 25;
 
   static boolean is(Dread.Boss b) {
     return b.getPersistentData().getIntOr(SEAT, 0) == 1;
+  }
+
+  static boolean asleep(Dread.Boss b) {
+    return b.getPersistentData().getIntOr(ASLEEP, 0) == 1;
   }
 
   static boolean waiting(Dread.Boss b) {
@@ -106,7 +117,22 @@ final class Seat {
 
   /** A Seat boss has just been made by the lair or by a command. She waits: no attack, no blow, no bar, until she is spoken to or drawn on. */
   static void arrive(ServerLevel l, Dread.Boss b, ServerPlayer visitor) {
-    arrive(l, b, visitor, receives(Nemesis.data(l.getServer()), visitor));
+    var d = Nemesis.data(l.getServer());
+    // a Prince who is the visitor's own Mole has sent the Court home: the Countess is alone, and asleep
+    if (d.elder[FACTION] == ALIVE && Mole.seatOpen(d, visitor.getUUID(), FACTION)) sleep(b, visitor);
+    else arrive(l, b, visitor, receives(d, visitor));
+  }
+
+  /** The Seat opened by a Mole: the Elder sleeps in her chair and the Tessera is in her open hand. */
+  static void sleep(Dread.Boss b, ServerPlayer visitor) {
+    var tag = b.getPersistentData();
+    tag.putInt(SEAT, 1);
+    tag.putInt(WAIT, 1);
+    tag.putInt(ASLEEP, 1);
+    b.setInvulnerable(true);
+    b.setTarget(null);
+    b.bar().setVisible(false);
+    Noctis.say(visitor, T.tr("§dThe Court has been sent home. Countess Maren sleeps in her chair with a glass tile in her open hand. Use her to lift it."));
   }
 
   /** As above, with the mode decided by the caller: the lair decides by standing, the operator's command by what it was asked. */
@@ -131,6 +157,7 @@ final class Seat {
    * and draws when the patience runs out so that a player who walked away does not leave her standing for ever.
    */
   static void siegeTick(Dread.Boss b, ServerLevel l) {
+    if (alarm(b, l)) return;
     int until = b.getPersistentData().getIntOr(SIEGE, 0);
     if (until == 0) return;
     if (b.tickCount >= until) {
@@ -140,6 +167,25 @@ final class Seat {
     if (b.tickCount % 10 != 0 || Dialogue.SESSIONS.values().stream().anyMatch(s -> b.getUUID().equals(s.boss))) return;
     var near = l.getNearestPlayer(b, Dialogue.REACH - 2);
     if (near instanceof ServerPlayer sp && !sp.isCreative() && !sp.isSpectator()) talk(sp, b, "maren_pre");
+  }
+
+  /** The ninety seconds after the heist: a bell under the manor, and then she wakes. Returns true while it runs. */
+  static boolean alarm(Dread.Boss b, ServerLevel l) {
+    int at = b.getPersistentData().getIntOr(ALARM, 0);
+    if (at == 0) return false;
+    if (b.tickCount < at) {
+      if (b.tickCount % 80 == 0) l.playSound(null, b.blockPosition(), net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.HOSTILE, 2.5f, .6f);
+      if (b.tickCount % 20 == 0) l.sendParticles(new DustParticleOptions(0xd0283c, 1.2f), b.getX(), b.getY() + 1.4, b.getZ(), 10, 1.2, .8, 1.2, 0);
+      return true;
+    }
+    var tag = b.getPersistentData();
+    tag.remove(ALARM);
+    tag.putInt(WAIT, 0);
+    tag.putInt(ASLEEP, 0);
+    b.setInvulnerable(false);
+    b.bar().setVisible(true);
+    for (var p : l.players()) if (p.distanceToSqr(b) < 4096) Noctis.say(p, T.tr("§cCountess Maren opens her eyes, and her hand is empty."));
+    return false;
   }
 
   /** Operator command: the Countess, at home in front of the player, receiving or defending her House. */
@@ -203,17 +249,25 @@ final class Seat {
 
   // ------------------------------------------------------------------ the Elder falls
 
-  /** A Seat boss has died. Every vampire of the blood near her who has not got her Tessera gets it, and the chart changes once. */
+  /**
+   * Maren has died. At her Seat every vampire of the blood near her who has not got her Tessera gets it, and the chart changes once.
+   * In the Field nothing is given; but a Field kill ends the hunt of a Robbed Elder, and the chart learns it.
+   */
   static void fell(Dread.Boss b, ServerLevel l, DamageSource source) {
-    if (!is(b)) return;
+    if (b.kind() != KIND) return;
+    boolean seat = is(b);
     var d = Nemesis.data(l.getServer());
     ServerPlayer first = null;
-    for (var p : l.players()) {
-      if (p.distanceToSqr(b) > 4096 || Noctis.get(p, "path") != 1) continue;
-      if (Compact.award(p, LINE, Compact.SLAIN) && first == null) first = p;
-    }
+    if (seat)
+      for (var p : l.players()) {
+        if (p.distanceToSqr(b) > 4096 || Noctis.get(p, "path") != 1) continue;
+        if (Compact.award(p, LINE, Compact.SLAIN) && first == null) first = p;
+      }
     var killer = source.getEntity() instanceof ServerPlayer k ? k : first;
-    if (d.elder[FACTION] != ALIVE) return;
+    boolean robbed = d.elder[FACTION] == ROBBED;
+    if (!seat && (!robbed || killer == null || Noctis.data(killer).getIntOr(HUNT, 0) <= 0)) return;
+    if (killer != null) Noctis.data(killer).putInt(HUNT, 0);
+    if (d.elder[FACTION] != ALIVE && !robbed) return;
     d.elder[FACTION] = DEAD;
     long now = Nemesis.clock(d, l.getGameTime());
     d.elderAt[FACTION] = now;
@@ -229,6 +283,95 @@ final class Seat {
     var s = l.getServer();
     WorldBrain.get(s).adjustEsteem(killer.getUUID(), killer.getPlainTextName(), FACTION, -30, Quests.clock(s));
     d.setDirty();
+  }
+
+  // ------------------------------------------------------------------ the heist and the hunt
+
+  /**
+   * The Tessera is lifted from the sleeping Elder: it is Stolen at once, she is Robbed, the Prince's Order is spent, the bell rings and she
+   * wakes in ninety seconds. For seven nights she will come for the thief wherever the night is (Field fights: no Tessera, the House
+   * has nothing left to give).
+   */
+  static void heist(ServerPlayer p, Dread.Boss b) {
+    if (!asleep(b) || !(p.level() instanceof ServerLevel l)) return;
+    if (!Compact.award(p, LINE, Compact.STOLEN)) return;
+    var d = Nemesis.data(l.getServer());
+    long now = Nemesis.clock(d, l.getGameTime());
+    if (d.elder[FACTION] == ALIVE) {
+      d.elder[FACTION] = ROBBED;
+      d.elderAt[FACTION] = now;
+      d.log(now, NemesisData.Chron.ELDER_ROBBED, FACTION, "Maren", p.getPlainTextName(), 0);
+    }
+    var mole = Mole.of(d, p.getUUID(), FACTION);
+    if (mole != null) {
+      mole.orders &= ~Mole.OPEN;
+      mole.loyalty = Math.min(100, mole.loyalty + 10);
+    }
+    hunted(p, HUNT_NIGHTS);
+    b.getPersistentData().putInt(ALARM, b.tickCount + ALARM_TICKS);
+    l.playSound(null, b.blockPosition(), net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.HOSTILE, 3f, .5f);
+    Noctis.say(p, T.tr("§cA bell begins to ring somewhere under the manor. Countess Maren will wake in ninety seconds, and she will know who was in the room."));
+    d.setDirty();
+  }
+
+  /** Nights the Countess will hunt this player: the larger of what is owed and what is asked. */
+  static void hunted(ServerPlayer p, int nights) {
+    var tag = Noctis.data(p);
+    tag.putInt(HUNT, Math.max(tag.getIntOr(HUNT, 0), nights));
+    tag.putLong(HUNT_NEXT, Math.min(tag.getLongOr(HUNT_NEXT, Noctis.now(p)), Noctis.now(p)));
+  }
+
+  /**
+   * One night's hunt (called from Dread#hunt on the night check): the Countess is made in the dark near the thief, once a night, until the
+   * nights are spent. The last night closes the case: the House has no more to send.
+   */
+  static boolean hunt(ServerPlayer p, ServerLevel l) {
+    var tag = Noctis.data(p);
+    int nights = tag.getIntOr(HUNT, 0);
+    if (nights <= 0 || tag.getLongOr(HUNT_NEXT, 0) > Noctis.now(p)) return false;
+    if (!l.getEntitiesOfClass(Dread.Boss.class, p.getBoundingBox().inflate(96)).isEmpty()) return false;
+    var pos = Veil.near(l, p, 10, 6);
+    for (int i = 0; i < 5 && pos == null; i++) pos = Veil.near(l, p, 10, 6);
+    // under a roof or in a cave there is no surface to walk out of: she steps out of the dark behind the player
+    if (pos == null) pos = p.blockPosition().relative(p.getDirection().getOpposite(), 6);
+    tag.putInt(HUNT, nights - 1);
+    tag.putLong(HUNT_NEXT, Noctis.now(p) + 24000);
+    Dread.spawn(l, pos, KIND, p);
+    Noctis.say(p, nights > 1 ? T.tr("§cCountess Maren has come for what was taken. %s more nights before the House gives it up.", nights - 1) : T.tr("§cCountess Maren comes for the last time. The House has nothing more to send."));
+    if (nights == 1) {
+      var d = Nemesis.data(l.getServer());
+      if (d.elder[FACTION] == ROBBED) {
+        d.elder[FACTION] = SPENT;
+        d.elderAt[FACTION] = Nemesis.clock(d, l.getGameTime());
+        d.setDirty();
+      }
+    }
+    return true;
+  }
+
+  /**
+   * What the chart does about an Elder. A gift (KIN) is followed by an abdication seven days later: the House's strongest
+   * captain of rank 5 (a Mole's patronage counts) is named heir and carries her blessing into the contest for the Prince's seat.
+   * Returns whether something happened.
+   */
+  static boolean succession(NemesisData d, long now) {
+    if (d.elder[FACTION] != KIN || now < d.elderAt[FACTION] + ABDICATE_DAYS * Nemesis.DAY) return false;
+    Rec heir = null;
+    for (int k = Nemesis.MAX_RANK - 1; k >= 4 && heir == null; k--) {
+      for (var r : d.fac[FACTION]) if (r.rank == k && r.state.seated() && r.state != State.CAPTIVE && (heir == null || Nemesis.claim(r) > Nemesis.claim(heir))) heir = r;
+    }
+    for (var r : d.fac[FACTION]) r.heir = false;
+    if (heir != null) heir.heir = true;
+    d.elder[FACTION] = ABDICATED;
+    d.elderAt[FACTION] = now;
+    d.log(now, NemesisData.Chron.ELDER_ABDICATED, FACTION, "Maren", heir == null ? "" : heir.name, 0);
+    d.setDirty();
+    return true;
+  }
+
+  static Rec heir(NemesisData d, int faction) {
+    for (var r : d.fac[faction]) if (r.heir && r.state != State.DEAD) return r;
+    return null;
   }
 
   static Rec best(NemesisData d, int rank) {
@@ -326,7 +469,10 @@ final class Seat {
       return;
     }
     boolean fight = false;
-    for (var e : o.effects()) fight |= apply(p, e);
+    for (var e : o.effects()) {
+      if (e.equals("heist")) heist(p, b);
+      else fight |= apply(p, e);
+    }
     if (fight) {
       Dialogue.close(p);
       begin(b);

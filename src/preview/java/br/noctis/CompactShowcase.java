@@ -31,6 +31,22 @@ final class CompactShowcase {
   private static BlockPos marker = BlockPos.ZERO;
   private static ServerLevel level;
   private static Dread.Boss maren;
+  /** -PnoctisShowcase=mole: the same manor, the second path (the Mole) instead of the first and the third. */
+  private static boolean mole;
+  private static String moleId = "";
+
+  /** -PnoctisShowcase=succession: the gift, the seventh day, the abdication and the heir. */
+  private static boolean succession;
+
+  static void succession(Minecraft mc, int time) {
+    succession = true;
+    tick(mc, time);
+  }
+
+  static void mole(Minecraft mc, int time) {
+    mole = true;
+    tick(mc, time);
+  }
 
   static void tick(Minecraft mc, int time) {
     if (!built) {
@@ -137,6 +153,201 @@ final class CompactShowcase {
     shot(mc, 30, "hall_" + id);
   }
 
+  // ------------------------------------------------------------------ the Mole
+
+  private static void ask(Minecraft mc, int wait, int action) {
+    after(wait, () -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new NemesisNet.Ask(action, Seat.FACTION, moleId)));
+  }
+
+  private static void clansKey(Minecraft mc, int wait) {
+    after(wait, () -> net.minecraft.client.KeyMapping.click(NemesisClient.CLANS.getKey()));
+  }
+
+  private static void clansShow(Minecraft mc, int wait, int tab) {
+    after(wait, () -> {
+      if (mc.screen instanceof ClansScreen s) s.select(moleId, tab);
+      else log("no Clans screen");
+    });
+  }
+
+
+  private static NemesisData.Rec moleOf(ServerPlayer p) {
+    return Nemesis.data(p.level().getServer()).get(NemesisData.uuid(moleId));
+  }
+
+  private static void successionSteps(Minecraft mc) {
+    server(mc, 20, p -> {
+      p.getInventory().clearContent();
+      var d = Nemesis.data(p.level().getServer());
+      NemesisData.Rec pick = null;
+      for (var r : d.fac[Seat.FACTION]) if (r.rank == 5 && r.state.seated() && (pick == null || Nemesis.power(r) > Nemesis.power(pick))) pick = r;
+      // the Mole is the second captain of rank 5, so that the choice of the heir is not the obvious one
+      NemesisData.Rec other = null;
+      for (var r : d.fac[Seat.FACTION]) if (r.rank == 5 && r != pick && r.state.seated()) other = r;
+      Nemesis.know(other, p.getUUID(), 3);
+      NemesisVerbs.resolve(d, other, NemesisVerbs.Verb.TURN, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, level.getGameTime()), 0);
+      moleId = other.id.toString();
+      log("captains of rank 5: " + pick.name + " power " + Nemesis.power(pick) + ", Mole " + other.name + " power " + Nemesis.power(other) + " claim " + Nemesis.claim(other));
+      Seat.gave(level, p);
+      Compact.set(p, 0, Compact.GIVEN);
+    });
+    clansKey(mc, 20);
+    clansShow(mc, 30, 0);
+    shot(mc, 30, "kin_chart");
+    after(5, () -> mc.setScreen(null));
+    server(mc, 10, p -> {
+      var d = Nemesis.data(p.level().getServer());
+      long now = Nemesis.clock(d, level.getGameTime());
+      d.elderAt[Seat.FACTION] = now - 8 * Nemesis.DAY;
+      log("abdication: " + Seat.succession(d, now) + " heir " + (Seat.heir(d, Seat.FACTION) == null ? "none" : Seat.heir(d, Seat.FACTION).name) + " elder " + d.elder[Seat.FACTION]);
+    });
+    clansKey(mc, 20);
+    clansShow(mc, 30, 0);
+    shot(mc, 30, "heir_chart");
+    after(5, () -> mc.setScreen(null));
+    after(10, () -> net.minecraft.client.KeyMapping.click(DialogueClient.JOURNAL.getKey()));
+    after(30, () -> {
+      if (mc.screen instanceof JournalScreen j) j.select(4);
+      else log("no Journal");
+    });
+    shot(mc, 30, "heir_journal");
+    after(5, () -> mc.setScreen(null));
+    after(40, () -> log("done"));
+  }
+
+  private static void moleSteps(Minecraft mc) {
+    // ---- turn a captain of Vesper, and watch him from the Clans screen
+    server(mc, 20, p -> {
+      p.getInventory().clearContent();
+      Quests.give(p, new net.minecraft.world.item.ItemStack(Foundry.item("silver_ingot"), 40));
+      var d = Nemesis.data(p.level().getServer());
+      NemesisData.Rec pick = null;
+      for (var r : d.fac[Seat.FACTION]) if (r.rank == 4 && r.state.seated() && (pick == null || Nemesis.power(r) > Nemesis.power(pick))) pick = r;
+      Nemesis.know(pick, p.getUUID(), 3);
+      NemesisVerbs.resolve(d, pick, NemesisVerbs.Verb.TURN, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, level.getGameTime()), 0);
+      moleId = pick.id.toString();
+      var m = moleOf(p);
+      log("mole " + (m == null ? "none" : m.name + " rank " + m.rank + " loyalty " + m.loyalty + " xp " + m.xp));
+      // the player has met the clan: its other captains are known by sight
+      for (var r : d.fac[Seat.FACTION]) if (r.rank >= 4) Nemesis.know(r, p.getUUID(), 2);
+    });
+    clansKey(mc, 30);
+    clansShow(mc, 40, 1);
+    shot(mc, 40, "mole_file_new");
+    ask(mc, 5, NemesisNet.Ask.SUPPLY);
+    clansShow(mc, 30, 1);
+    shot(mc, 30, "mole_file_supplied");
+    server(mc, 5, p -> {
+      var m = moleOf(p);
+      log("after the supply: loyalty " + m.loyalty + " suspicion " + m.suspicion + " xp " + m.xp);
+      m.xp = Nemesis.XP[5] + 10;
+    });
+    ask(mc, 20, NemesisNet.Ask.FRAME);
+    clansShow(mc, 30, 1);
+    shot(mc, 30, "mole_framed");
+    server(mc, 120, p -> {
+      var m = moleOf(p);
+      var d = Nemesis.data(p.level().getServer());
+      log("after the proof: rank " + m.rank + " suspicion " + m.suspicion + " chronicle " + d.chronicle.stream().map(e -> e.kind.name()).toList());
+      // the Prince falls to somebody else's hand; the Mole is ready for the seat
+      var prince = Seat.best(d, 6);
+      if (prince != null) {
+        Nemesis.kill(d, prince, Nemesis.clock(d, level.getGameTime()), 2, "");
+        d.pend |= 1 << Seat.FACTION;
+      }
+      m.xp = Nemesis.XP[6] + 10;
+    });
+    clansShow(mc, 120, 0);
+    shot(mc, 40, "mole_prince_order");
+    server(mc, 5, p -> {
+      var m = moleOf(p);
+      log("the Mole's rank is now " + m.rank + " orders " + m.orders);
+      m.loyalty = 78;
+    });
+    clansShow(mc, 100, 1);
+    shot(mc, 40, "mole_prince_file");
+    ask(mc, 5, NemesisNet.Ask.STAND_DOWN);
+    ask(mc, 20, NemesisNet.Ask.OPEN_SEAT);
+    clansShow(mc, 40, 1);
+    shot(mc, 40, "mole_orders");
+    after(5, () -> mc.setScreen(null));
+
+    // ---- the Seat: asleep
+    server(mc, 20, p -> {
+      var b = boss(level);
+      if (b != null) b.discard();
+      put(p, "blevel", 25);
+      data(p).remove("tess");
+      data(p).remove(Seat.HUNT);
+      Nemesis.data(p.level().getServer()).elder[Seat.FACTION] = Seat.ALIVE;
+      look(p, level, marker.getX() + .5, marker.getY() + .2, marker.getZ() + 40.5, marker.getX() + .5, marker.getY() + 1.6, marker.getZ() + .5);
+    });
+    server(mc, 60, p -> look(p, level, marker.getX() + .5, marker.getY() + .2, marker.getZ() + 9.5, marker.getX() + .5, marker.getY() + 1.6, marker.getZ() + .5));
+    after(110, () -> log("boss: " + (boss(level) == null ? "none" : "waiting=" + Seat.waiting(boss(level)) + " asleep=" + Seat.asleep(boss(level)) + " court=" + Seat.courtLeft(boss(level)))));
+    shot(mc, 5, "maren_asleep");
+    use(mc, 10);
+    shot(mc, 120, "heist_scene");
+    answer(mc, 5, "maren_heist.start.o1");
+    shot(mc, 100, "heist_confirm");
+    after(5, () -> {
+      if (mc.screen instanceof DialogueScreen s) s.confirm(true);
+      else log("no confirm box");
+    });
+    shot(mc, 100, "heist_lifted");
+    leave(mc, 5);
+    server(mc, 20, p -> {
+      var d = Nemesis.data(p.level().getServer());
+      log("after the heist: tessera=" + Compact.id(Compact.how(p, 0)) + " item=" + p.getInventory().countItem(Foundry.item("tessera_vesper")) + " elder=" + d.elder[0] + " hunt=" + data(p).getIntOr(Seat.HUNT, 0)
+          + " alarm=" + (boss(level) == null ? -1 : boss(level).getPersistentData().getIntOr(Seat.ALARM, 0)));
+    });
+    shot(mc, 30, "heist_bell");
+    server(mc, 5, p -> {
+      var b = boss(level);
+      if (b != null) b.tickCount = b.getPersistentData().getIntOr(Seat.ALARM, 0) - 20;
+    });
+    shot(mc, 60, "maren_wakes");
+    server(mc, 5, p -> {
+      var b = boss(level);
+      if (b != null) look(p, level, b.getX() - 1, b.getY() + 2.4, b.getZ() + 7, b.getX(), b.getY() + 1.4, b.getZ());
+    });
+    shot(mc, 20, "maren_awake");
+
+    // ---- the Journal and the Clans screen afterwards
+    server(mc, 20, p -> {
+      var b = boss(level);
+      if (b != null) b.discard();
+      p.teleportTo(level, marker.getX() + .5, marker.getY() + 1, marker.getZ() + 20.5, Set.of(), 180, 0, true);
+    });
+    after(10, () -> net.minecraft.client.KeyMapping.click(DialogueClient.JOURNAL.getKey()));
+    after(30, () -> {
+      if (mc.screen instanceof JournalScreen j) j.select(4);
+      else log("no Journal");
+    });
+    shot(mc, 30, "journal_compact");
+    after(5, () -> mc.setScreen(null));
+    clansKey(mc, 20);
+    clansShow(mc, 40, 0);
+    shot(mc, 40, "clans_robbed");
+    after(5, () -> mc.setScreen(null));
+
+    // ---- the night hunt: a Field Countess near the thief, out in the open
+    server(mc, 20, p -> {
+      int gx = marker.getX() - 40, gz = marker.getZ() - 40;
+      int gy = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, gx, gz);
+      p.teleportTo(level, gx + .5, gy, gz + .5, Set.of(), 0, 8, true);
+      p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 4000, 0, false, false));
+      cmd(p, "time set 14500");
+      data(p).putLong(Seat.HUNT_NEXT, 0);
+      data(p).putInt(Seat.HUNT, 7);
+      boolean came = Seat.hunt(p, level);
+      log("night hunt came=" + came + " nights left=" + data(p).getIntOr(Seat.HUNT, 0) + " elder=" + Nemesis.data(p.level().getServer()).elder[0]);
+      var b = boss(level);
+      if (b != null) look(p, level, b.getX() + 2, b.getY() + 2.6, b.getZ() + 9, b.getX(), b.getY() + 1.4, b.getZ());
+    });
+    shot(mc, 60, "night_hunt");
+    after(60, () -> log("done"));
+  }
+
   private static void build(Minecraft mc) {
     server(mc, 1, p -> {
       cmd(p, "gamerule advance_time false");
@@ -189,8 +400,16 @@ final class CompactShowcase {
       p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
       look(p, level, marker.getX() - 38, marker.getY() + 34, marker.getZ() - 46, marker.getX() + 6, marker.getY() + 4, marker.getZ() + 8);
     });
-    shot(mc, 60, "manor_air");
+    if (!mole && !succession) shot(mc, 60, "manor_air");
     server(mc, 5, p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL));
+    if (mole) {
+      moleSteps(mc);
+      return;
+    }
+    if (succession) {
+      successionSteps(mc);
+      return;
+    }
 
     // ---- the manor wakes for a vampire who walks in: Maren is expecting her
     server(mc, 10, p -> look(p, level, marker.getX() + .5, marker.getY() + .2, marker.getZ() + 9.5, marker.getX() + .5, marker.getY() + 1.6, marker.getZ() + .5));

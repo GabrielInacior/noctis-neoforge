@@ -120,7 +120,7 @@ final class SeatTest {
     var bad = NemesisData.toTag(d);
     bad.putIntArray("elder", new int[] {99, -4});
     var clamped = NemesisData.fromTag(bad);
-    test.assertTrue(clamped.elder[0] == 4 && clamped.elder[1] == 0, "A damaged state is clamped");
+    test.assertTrue(clamped.elder[0] == Seat.ABDICATED && clamped.elder[1] == 0, "A damaged state is clamped");
   }
 
   private static void scripts(GameTestHelper test, ServerPlayer p) {
