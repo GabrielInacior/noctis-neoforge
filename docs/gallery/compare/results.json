@@ -8436,11 +8436,13 @@
 "area-",
 "iso-",
 "coh+",
+"contr+",
 "step-",
 "hue-",
+"light-",
 "rim-"
 ],
-5.08
+4.7
 ],
 "item/blaze_sash": [
 "FAIL",
@@ -12527,24 +12529,25 @@
 "item/rune_aegis": [
 "FAIL",
 [
+"tones-",
 "area-",
+"iso-",
+"coh+",
 "contr+",
-"hue-",
 "light-",
 "rim-"
 ],
-4.77
+4.38
 ],
 "item/rune_aegis_cracked": [
 "FAIL",
 [
 "area-",
 "contr+",
-"hue-",
 "light-",
 "rim-"
 ],
-4.6
+3.35
 ],
 "item/rune_aegis_flawless": [
 "FAIL",
@@ -12552,20 +12555,22 @@
 "ramp+",
 "area-",
 "contr+",
-"hue-",
 "light-",
 "rim-"
 ],
-7.01
+6.04
 ],
 "item/rune_aegis_radiant": [
 "FAIL",
 [
+"ramp+",
 "area-",
+"iso-",
+"coh+",
 "contr+",
 "hue+"
 ],
-3.28
+2.25
 ],
 "item/rune_aurora": [
 "FAIL",
@@ -12574,83 +12579,83 @@
 "contr+",
 "hue+"
 ],
-2.42
+2.04
 ],
 "item/rune_aurora_cracked": [
 "PASS",
 [
-"coh-",
-"step+",
 "hue+"
 ],
-0.44
+0.13
 ],
 "item/rune_aurora_flawless": [
 "FAIL",
 [
-"tones+",
 "coh-",
 "contr+",
-"hue+",
-"rim-"
+"hue+"
 ],
-2.75
+2.62
 ],
 "item/rune_aurora_radiant": [
 "FAIL",
 [
-"tones+",
-"coh-",
 "contr+",
 "hue+",
 "rim+"
 ],
-3.17
+2.65
 ],
 "item/rune_barrow": [
 "FAIL",
 [
+"ramp+",
+"area+",
 "iso-",
 "coh+",
-"contr-",
 "hue+"
 ],
-1.08
+1.66
 ],
 "item/rune_barrow_cracked": [
-"PASS",
+"FAIL",
 [
+"tones+",
+"ramp+",
+"area+",
 "iso-",
 "coh+"
 ],
-0.89
+1.19
 ],
 "item/rune_barrow_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
+"area+",
 "iso-",
 "coh+",
 "hue+"
 ],
-1.63
+2.57
 ],
 "item/rune_barrow_radiant": [
 "FAIL",
 [
 "ramp+",
+"area+",
 "iso-",
 "coh+",
 "hue+",
 "rim+"
 ],
-2.67
+2.06
 ],
 "item/rune_brand": [
 "FAIL",
 [
-"tones-",
-"area-",
+"ramp-",
 "iso-",
 "coh+",
 "contr+",
@@ -12658,23 +12663,23 @@
 "light-",
 "rim-"
 ],
-2.9
+2.22
 ],
 "item/rune_brand_cracked": [
-"PASS",
+"FAIL",
 [
-"area-",
+"tones+",
 "contr+",
 "light-",
 "rim-"
 ],
-2.15
+2.44
 ],
 "item/rune_brand_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
-"area-",
 "iso-",
 "coh+",
 "contr+",
@@ -12682,19 +12687,18 @@
 "light-",
 "rim-"
 ],
-4.05
+5.95
 ],
 "item/rune_brand_radiant": [
 "PASS",
 [
-"area-",
+"area+",
 "iso-",
 "coh+",
 "hue+",
-"light+",
 "rim+"
 ],
-1.22
+0.86
 ],
 "item/rune_briar": [
 "FAIL",
@@ -12702,18 +12706,17 @@
 "tones-",
 "area-",
 "contr+",
-"rim-"
+"step-"
 ],
-3.88
+3.37
 ],
 "item/rune_briar_cracked": [
 "FAIL",
 [
-"ramp-",
 "area-",
 "light-"
 ],
-3.25
+2.75
 ],
 "item/rune_briar_flawless": [
 "FAIL",
@@ -12724,47 +12727,42 @@
 "step-",
 "rim-"
 ],
-6.09
+5.88
 ],
 "item/rune_briar_radiant": [
 "FAIL",
 [
-"ramp+",
 "area-",
 "contr+",
 "step-",
 "hue+",
 "rim+"
 ],
-5.96
+5.36
 ],
 "item/rune_claret": [
 "FAIL",
 [
 "tones-",
-"area-",
-"iso-",
-"coh+",
-"hue+",
-"rim-"
-],
-3.78
-],
-"item/rune_claret_cracked": [
-"FAIL",
-[
 "ramp-",
 "area-",
 "iso-",
 "coh+",
+"hue+"
+],
+2.63
+],
+"item/rune_claret_cracked": [
+"PASS",
+[
+"area-",
 "light-"
 ],
-2.97
+1.05
 ],
 "item/rune_claret_flawless": [
 "FAIL",
 [
-"ramp+",
 "area-",
 "iso-",
 "coh+",
@@ -12772,21 +12770,19 @@
 "hue+",
 "rim-"
 ],
-4.24
+2.65
 ],
 "item/rune_claret_radiant": [
 "FAIL",
 [
-"ramp+",
 "area-",
 "iso-",
 "coh+",
-"contr+",
 "step-",
 "hue+",
 "rim+"
 ],
-5.09
+3.47
 ],
 "item/rune_ember": [
 "FAIL",
@@ -12795,36 +12791,38 @@
 "coh+",
 "hue+"
 ],
-1.75
+1.48
 ],
 "item/rune_ember_cracked": [
 "PASS",
 [
-"iso-"
+"iso-",
+"coh+",
+"hue+"
 ],
-0.29
+0.32
 ],
 "item/rune_ember_flawless": [
 "FAIL",
 [
 "tones+",
+"ramp+",
 "iso-",
+"coh+",
 "hue+"
 ],
-1.75
+1.65
 ],
 "item/rune_ember_radiant": [
 "FAIL",
 [
-"tones+",
 "iso-",
 "coh+",
-"contr-",
 "hue+",
 "light+",
 "rim+"
 ],
-2.19
+1.99
 ],
 "item/rune_fang": [
 "PASS",
@@ -12832,27 +12830,27 @@
 "iso-",
 "hue-"
 ],
-0.34
+0.41
 ],
 "item/rune_fang_cracked": [
 "PASS",
 [
-"tones+",
 "iso-",
 "hue-"
 ],
-0.45
+0.43
 ],
 "item/rune_fang_flawless": [
-"PASS",
+"FAIL",
 [
 "tones+",
+"ramp+",
 "iso-",
 "contr+",
 "hue-",
 "rim-"
 ],
-0.71
+1.24
 ],
 "item/rune_fang_radiant": [
 "FAIL",
@@ -12863,65 +12861,58 @@
 "hue+",
 "rim+"
 ],
-1.52
+1.9
 ],
 "item/rune_feather": [
 "PASS",
-[
-"iso-",
-"coh+",
-"hue-"
-],
-1.01
+[],
+0.0
 ],
 "item/rune_feather_cracked": [
 "PASS",
 [
 "tones+",
-"iso-",
-"hue-"
+"light+"
 ],
-0.57
+0.39
 ],
 "item/rune_feather_flawless": [
 "PASS",
 [
 "tones+",
-"iso-",
-"coh+",
-"hue-",
-"rim-"
+"contr+"
 ],
-0.86
+0.13
 ],
 "item/rune_feather_radiant": [
 "FAIL",
 [
-"iso-",
-"coh+",
 "hue+",
 "light+",
 "rim+"
 ],
-1.7
+1.54
 ],
 "item/rune_fortune": [
 "PASS",
 [
+"ramp-",
 "iso-",
 "coh+",
+"contr+",
 "rim-"
 ],
-1.89
+1.9
 ],
 "item/rune_fortune_cracked": [
 "PASS",
 [
+"tones+",
 "contr+",
 "light-",
 "rim-"
 ],
-1.39
+1.45
 ],
 "item/rune_fortune_flawless": [
 "FAIL",
@@ -12931,9 +12922,10 @@
 "iso-",
 "coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-4.13
+4.15
 ],
 "item/rune_fortune_radiant": [
 "PASS",
@@ -12941,33 +12933,31 @@
 "area+",
 "iso-",
 "coh+",
-"hue+",
-"light+"
+"hue+"
 ],
-1.13
+1.31
 ],
 "item/rune_frenzy": [
-"FAIL",
+"PASS",
 [
-"tones-",
 "area-",
 "contr+",
-"hue+",
-"rim-"
+"step-",
+"hue+"
 ],
-4.21
+2.14
 ],
 "item/rune_frenzy_cracked": [
-"FAIL",
+"PASS",
 [
-"ramp-",
 "area-"
 ],
-3.53
+1.59
 ],
 "item/rune_frenzy_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "area-",
 "contr+",
@@ -12975,7 +12965,7 @@
 "hue+",
 "rim-"
 ],
-6.45
+4.82
 ],
 "item/rune_frenzy_radiant": [
 "FAIL",
@@ -12986,35 +12976,34 @@
 "hue+",
 "rim+"
 ],
-5.88
+4.38
 ],
 "item/rune_gale": [
 "PASS",
 [
-"iso-",
-"coh+"
+"iso-"
 ],
-0.42
+0.18
 ],
 "item/rune_gale_cracked": [
-"FAIL",
+"PASS",
 [
 "iso-",
-"coh+",
-"step+"
+"step+",
+"hue-"
 ],
-1.2
+0.71
 ],
 "item/rune_gale_flawless": [
 "PASS",
 [
 "tones+",
+"ramp+",
 "iso-",
 "coh+",
-"contr+",
-"rim-"
+"contr+"
 ],
-0.66
+0.94
 ],
 "item/rune_gale_radiant": [
 "FAIL",
@@ -13022,10 +13011,9 @@
 "iso-",
 "coh+",
 "hue+",
-"light+",
 "rim+"
 ],
-1.66
+1.37
 ],
 "item/rune_gloam": [
 "FAIL",
@@ -13035,7 +13023,7 @@
 "contr+",
 "rim-"
 ],
-4.14
+3.36
 ],
 "item/rune_gloam_cracked": [
 "FAIL",
@@ -13043,44 +13031,40 @@
 "area-",
 "contr+",
 "step-",
-"hue-",
-"light-",
-"rim-"
+"light-"
 ],
-4.71
+3.32
 ],
 "item/rune_gloam_flawless": [
 "FAIL",
 [
+"ramp+",
 "area-",
 "contr+",
 "rim-"
 ],
-5.17
+4.84
 ],
 "item/rune_gloam_radiant": [
-"FAIL",
+"PASS",
 [
 "area-",
 "iso-",
 "hue+",
-"light+",
 "rim+"
 ],
-3.03
+2.13
 ],
 "item/rune_haste": [
 "FAIL",
 [
 "tones-",
 "area-",
-"iso-",
 "contr+",
-"step-",
 "light-",
 "rim-"
 ],
-6.16
+4.51
 ],
 "item/rune_haste_cracked": [
 "FAIL",
@@ -13090,7 +13074,7 @@
 "light-",
 "rim-"
 ],
-4.72
+3.4
 ],
 "item/rune_haste_flawless": [
 "FAIL",
@@ -13098,11 +13082,10 @@
 "ramp+",
 "area-",
 "contr+",
-"step-",
 "light-",
 "rim-"
 ],
-7.49
+6.87
 ],
 "item/rune_haste_radiant": [
 "FAIL",
@@ -13111,74 +13094,85 @@
 "iso-",
 "coh+",
 "contr+",
-"hue+"
+"hue+",
+"rim+"
 ],
-3.35
+2.42
 ],
 "item/rune_hex": [
 "FAIL",
 [
 "area-",
+"iso+",
+"contr+",
+"step-",
 "light-",
 "rim-"
 ],
-2.9
+6.18
 ],
 "item/rune_hex_cracked": [
 "FAIL",
 [
 "area-",
-"light-"
+"iso+",
+"contr+",
+"hue-",
+"light-",
+"rim-"
 ],
-2.59
+3.88
 ],
 "item/rune_hex_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "area-",
+"iso+",
 "contr+",
+"step-",
+"hue-",
 "light-",
 "rim-"
 ],
-5.33
+10.0
 ],
 "item/rune_hex_radiant": [
 "FAIL",
 [
-"ramp+",
 "area-",
 "contr+",
-"step-",
 "hue+",
+"light-",
 "rim+"
 ],
-6.95
+6.57
 ],
 "item/rune_hoarfrost": [
 "PASS",
 [
 "hue+"
 ],
-0.46
+0.27
 ],
 "item/rune_hoarfrost_cracked": [
 "PASS",
 [
-"step+",
-"light-"
+"tones+",
+"rim+"
 ],
-0.48
+0.06
 ],
 "item/rune_hoarfrost_flawless": [
-"FAIL",
+"PASS",
 [
+"tones+",
 "ramp+",
 "contr+",
-"hue+",
-"rim-"
+"hue+"
 ],
-1.25
+0.86
 ],
 "item/rune_hoarfrost_radiant": [
 "FAIL",
@@ -13187,26 +13181,29 @@
 "hue+",
 "rim+"
 ],
-2.64
+2.55
 ],
 "item/rune_leech": [
 "PASS",
-[],
-0.0
+[
+"iso-"
+],
+0.02
 ],
 "item/rune_leech_cracked": [
 "PASS",
 [
 "hue-"
 ],
-0.02
+0.03
 ],
 "item/rune_leech_flawless": [
 "PASS",
 [
-"tones+"
+"tones+",
+"ramp+"
 ],
-0.04
+0.75
 ],
 "item/rune_leech_radiant": [
 "FAIL",
@@ -13217,151 +13214,156 @@
 "light+",
 "rim+"
 ],
-1.87
+1.5
 ],
 "item/rune_lunar": [
 "PASS",
 [
+"iso-",
 "coh+"
 ],
-0.01
+0.56
 ],
 "item/rune_lunar_cracked": [
 "PASS",
-[],
-0.0
+[
+"tones+",
+"iso-"
+],
+0.29
 ],
 "item/rune_lunar_flawless": [
 "PASS",
 [
 "tones+",
 "ramp+",
+"iso-",
 "contr+"
 ],
-0.42
+0.71
 ],
 "item/rune_lunar_radiant": [
 "FAIL",
 [
-"contr+",
+"iso-",
+"coh+",
 "hue+",
 "rim+"
 ],
-2.07
+2.52
 ],
 "item/rune_lupus": [
 "FAIL",
 [
 "area-",
-"iso-",
-"coh+",
 "contr+",
+"step-",
 "light-",
 "rim-"
 ],
-5.08
+3.9
 ],
 "item/rune_lupus_cracked": [
-"FAIL",
+"PASS",
 [
 "area-",
 "contr+",
-"light-",
-"rim-"
+"hue-",
+"light-"
 ],
-2.64
+1.84
 ],
 "item/rune_lupus_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "area-",
 "contr+",
 "light-",
 "rim-"
 ],
-6.99
+6.86
 ],
 "item/rune_lupus_radiant": [
 "FAIL",
 [
 "ramp+",
 "area-",
-"iso-",
 "contr+",
 "hue+",
 "light-",
 "rim+"
 ],
-6.28
+4.5
 ],
 "item/rune_miasma": [
-"FAIL",
+"PASS",
 [
-"tones-",
-"area-",
-"coh+",
+"contr+",
 "rim-"
 ],
-3.22
+0.61
 ],
 "item/rune_miasma_cracked": [
 "PASS",
 [
-"area-",
-"iso-",
+"tones+",
+"contr+",
 "light-"
 ],
-2.18
+0.58
 ],
 "item/rune_miasma_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
-"area-",
 "contr+",
 "rim-"
 ],
-5.15
+3.87
 ],
 "item/rune_miasma_radiant": [
-"FAIL",
+"PASS",
 [
-"ramp+",
-"area-",
+"area+",
+"iso-",
 "contr+",
-"step-",
 "hue+",
 "rim+"
 ],
-4.6
+1.98
 ],
 "item/rune_powder": [
 "FAIL",
 [
-"tones-",
 "area-",
 "iso-",
 "coh+",
+"contr+",
+"step-",
 "hue+",
 "light-",
 "rim-"
 ],
-3.67
+3.49
 ],
 "item/rune_powder_cracked": [
-"FAIL",
+"PASS",
 [
 "area-",
 "iso-",
-"coh+",
-"light-"
+"contr+",
+"light-",
+"rim-"
 ],
-2.28
+1.29
 ],
 "item/rune_powder_flawless": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "area-",
 "iso-",
@@ -13371,20 +13373,20 @@
 "light-",
 "rim-"
 ],
-5.63
+5.33
 ],
 "item/rune_powder_radiant": [
-"FAIL",
+"PASS",
 [
 "area-",
 "iso-",
 "coh+",
 "contr+",
-"step-",
 "hue+",
+"light-",
 "rim+"
 ],
-3.74
+2.17
 ],
 "item/rune_rime": [
 "FAIL",
@@ -13392,20 +13394,18 @@
 "area-",
 "contr+",
 "step-",
-"light-",
 "rim-"
 ],
-5.55
+4.74
 ],
 "item/rune_rime_cracked": [
 "FAIL",
 [
 "area-",
 "contr+",
-"light-",
-"rim-"
+"light-"
 ],
-4.48
+3.35
 ],
 "item/rune_rime_flawless": [
 "FAIL",
@@ -13417,7 +13417,7 @@
 "light-",
 "rim-"
 ],
-8.53
+10.17
 ],
 "item/rune_rime_radiant": [
 "FAIL",
@@ -13426,164 +13426,163 @@
 "contr+",
 "hue+"
 ],
-3.82
+3.59
 ],
 "item/rune_sanguis": [
 "FAIL",
 [
+"iso-",
 "contr-",
 "hue+"
 ],
-1.36
+1.48
 ],
 "item/rune_sanguis_cracked": [
 "PASS",
 [
 "contr-",
-"step+",
-"hue+"
+"hue+",
+"light+",
+"rim+"
 ],
-0.58
+0.3
 ],
 "item/rune_sanguis_flawless": [
 "FAIL",
 [
 "tones+",
+"iso-",
 "hue+"
 ],
-1.36
+1.3
 ],
 "item/rune_sanguis_radiant": [
 "FAIL",
 [
-"tones+",
+"iso-",
+"contr-",
 "hue+",
 "rim+"
 ],
-1.86
+2.04
 ],
 "item/rune_shade": [
 "FAIL",
 [
 "area-",
-"iso-",
-"light-",
-"rim-"
+"contr+",
+"step-",
+"light-"
 ],
-4.69
+4.63
 ],
 "item/rune_shade_cracked": [
 "FAIL",
 [
-"ramp-",
 "area-",
-"iso-",
+"contr+",
+"hue-",
 "light-"
 ],
-4.76
+4.25
 ],
 "item/rune_shade_flawless": [
+"FAIL",
+[
+"ramp+",
+"area-",
+"contr+",
+"light-",
+"rim-"
+],
+7.26
+],
+"item/rune_shade_radiant": [
+"FAIL",
+[
+"area-",
+"contr+",
+"hue+",
+"rim+"
+],
+5.06
+],
+"item/rune_sigil": [
+"FAIL",
+[
+"area-",
+"contr+",
+"hue+",
+"light-",
+"rim-"
+],
+7.59
+],
+"item/rune_sigil_cracked": [
+"FAIL",
+[
+"area-",
+"contr+",
+"light-"
+],
+4.17
+],
+"item/rune_sigil_flawless": [
 "FAIL",
 [
 "tones+",
 "ramp+",
 "area-",
 "contr+",
-"rim-"
-],
-7.87
-],
-"item/rune_shade_radiant": [
-"FAIL",
-[
-"area-",
-"iso-",
-"contr+",
-"step-",
-"hue+",
-"rim+"
-],
-6.79
-],
-"item/rune_sigil": [
-"FAIL",
-[
-"area-",
-"iso+",
-"contr+",
 "light-",
 "rim-"
 ],
-7.07
-],
-"item/rune_sigil_cracked": [
-"FAIL",
-[
-"ramp-",
-"area-",
-"iso+",
-"contr+",
-"light-"
-],
-5.27
-],
-"item/rune_sigil_flawless": [
-"FAIL",
-[
-"ramp+",
-"area-",
-"iso+",
-"contr+",
-"step-",
-"light-",
-"rim-"
-],
-10.47
+10.25
 ],
 "item/rune_sigil_radiant": [
 "FAIL",
 [
-"ramp+",
 "area-",
-"iso+",
 "contr+",
 "hue+",
+"light-",
 "rim+"
 ],
-9.24
+7.01
 ],
 "item/rune_sol": [
 "FAIL",
 [
 "area-",
 "contr+",
-"hue+",
-"light-",
-"rim-"
-],
-8.34
-],
-"item/rune_sol_cracked": [
-"FAIL",
-[
-"area-",
-"contr+",
-"light-",
-"rim-"
-],
-4.52
-],
-"item/rune_sol_flawless": [
-"FAIL",
-[
-"area-",
-"contr+",
 "step-",
 "hue+",
 "light-",
 "rim-"
 ],
-9.89
+6.71
+],
+"item/rune_sol_cracked": [
+"FAIL",
+[
+"tones+",
+"ramp+",
+"area-",
+"contr+",
+"light-"
+],
+4.16
+],
+"item/rune_sol_flawless": [
+"FAIL",
+[
+"tones+",
+"area-",
+"contr+",
+"light-",
+"rim-"
+],
+9.59
 ],
 "item/rune_sol_radiant": [
 "FAIL",
@@ -13594,89 +13593,92 @@
 "light-",
 "rim+"
 ],
-7.87
+6.46
 ],
 "item/rune_stag": [
 "PASS",
 [
 "hue+"
 ],
-0.23
+0.09
 ],
 "item/rune_stag_cracked": [
 "PASS",
-[
-"coh-"
-],
-0.16
+[],
+0.0
 ],
 "item/rune_stag_flawless": [
 "PASS",
 [
-"contr+",
-"hue+",
-"rim-"
+"tones+",
+"ramp+",
+"hue+"
 ],
-0.27
+0.54
 ],
 "item/rune_stag_radiant": [
-"PASS",
-[
-"hue+",
-"rim+"
-],
-0.84
-],
-"item/rune_thorn": [
-"PASS",
-[
-"iso-",
-"step+",
-"hue-"
-],
-0.7
-],
-"item/rune_thorn_cracked": [
-"PASS",
-[
-"iso-",
-"hue-",
-"light-"
-],
-0.66
-],
-"item/rune_thorn_flawless": [
-"PASS",
-[
-"iso-",
-"hue-"
-],
-0.39
-],
-"item/rune_thorn_radiant": [
 "FAIL",
 [
 "iso-",
 "coh+",
-"contr-",
 "step+",
 "hue+",
 "light+",
 "rim+"
 ],
-2.7
+2.04
+],
+"item/rune_thorn": [
+"PASS",
+[
+"ramp-",
+"iso-",
+"hue-"
+],
+0.61
+],
+"item/rune_thorn_cracked": [
+"PASS",
+[
+"tones+",
+"coh-",
+"contr+",
+"hue-",
+"light-"
+],
+0.44
+],
+"item/rune_thorn_flawless": [
+"PASS",
+[
+"tones+",
+"ramp+",
+"hue-"
+],
+0.69
+],
+"item/rune_thorn_radiant": [
+"FAIL",
+[
+"tones+",
+"iso-",
+"hue+",
+"light+",
+"rim+"
+],
+1.63
 ],
 "item/rune_tide": [
 "FAIL",
 [
 "tones-",
+"ramp-",
 "area-",
-"coh+",
 "contr+",
 "light-",
 "rim-"
 ],
-5.19
+6.71
 ],
 "item/rune_tide_cracked": [
 "FAIL",
@@ -13686,7 +13688,7 @@
 "light-",
 "rim-"
 ],
-5.49
+5.14
 ],
 "item/rune_tide_flawless": [
 "FAIL",
@@ -13694,128 +13696,124 @@
 "ramp+",
 "area-",
 "contr+",
+"step-",
 "light-",
 "rim-"
 ],
-6.85
+7.74
 ],
 "item/rune_tide_radiant": [
 "FAIL",
 [
+"ramp-",
 "area-",
+"iso-",
 "contr+",
-"hue+",
-"light+",
-"rim+"
+"hue+"
 ],
-4.22
+4.4
 ],
 "item/rune_umbra": [
 "FAIL",
 [
-"tones-",
 "area-",
-"iso-",
-"coh+",
 "contr+",
+"light-",
 "rim-"
 ],
-5.3
+3.14
 ],
 "item/rune_umbra_cracked": [
 "FAIL",
 [
 "area-",
 "contr+",
+"hue-",
 "light-",
 "rim-"
 ],
-4.99
+3.99
 ],
 "item/rune_umbra_flawless": [
 "FAIL",
 [
+"ramp+",
 "area-",
-"iso-",
-"coh+",
 "contr+",
 "step-",
 "rim-"
 ],
-6.13
+5.61
 ],
 "item/rune_umbra_radiant": [
-"FAIL",
+"PASS",
 [
 "area-",
 "iso-",
-"coh+",
 "hue+",
-"light+",
-"rim+"
+"light+"
 ],
-4.3
+1.62
 ],
 "item/rune_venom": [
 "PASS",
 [
-"iso-",
-"coh+"
+"iso-"
 ],
-0.38
+0.03
 ],
 "item/rune_venom_cracked": [
 "PASS",
-[
-"iso-"
-],
-0.08
+[],
+0.0
 ],
 "item/rune_venom_flawless": [
 "PASS",
 [
-"iso-",
-"rim-"
+"tones+",
+"ramp+",
+"contr+"
 ],
-0.27
+0.74
 ],
 "item/rune_venom_radiant": [
 "FAIL",
 [
 "iso-",
-"coh+",
+"step+",
 "hue+",
 "light+",
 "rim+"
 ],
-1.62
+1.38
 ],
 "item/rune_vitae": [
-"FAIL",
+"PASS",
 [
 "iso-",
-"coh+",
 "hue+"
 ],
-1.25
+0.76
 ],
 "item/rune_vitae_cracked": [
 "PASS",
 [
+"tones+",
 "iso-",
-"coh+"
+"light-",
+"rim+"
 ],
-0.53
+0.43
 ],
 "item/rune_vitae_flawless": [
 "PASS",
 [
+"tones+",
+"ramp+",
 "iso-",
-"coh+",
-"step+",
 "hue+"
 ],
-1.0
+1.05
 ],
 "item/rune_vitae_radiant": [
 "FAIL",
@@ -13828,51 +13826,48 @@
 "light+",
 "rim+"
 ],
-2.57
+3.21
 ],
 "item/rune_ward": [
-"FAIL",
+"PASS",
 [
-"tones-",
 "area-",
-"iso-",
 "coh+",
 "contr+",
 "rim-"
 ],
-4.02
+1.64
 ],
 "item/rune_ward_cracked": [
 "FAIL",
 [
+"ramp+",
 "area-",
-"iso-",
 "contr+",
-"step-",
-"light-",
-"rim-"
+"light-"
 ],
-3.92
+2.6
 ],
 "item/rune_ward_flawless": [
 "FAIL",
 [
+"tones+",
+"ramp+",
 "area-",
-"iso-",
 "contr+",
 "rim-"
 ],
-4.78
+5.0
 ],
 "item/rune_ward_radiant": [
-"FAIL",
+"PASS",
 [
-"area-",
 "iso-",
+"contr+",
 "hue+",
-"light+"
+"rim+"
 ],
-3.1
+0.96
 ],
 "item/salt_husk_spawn_egg": [
 "PASS",
