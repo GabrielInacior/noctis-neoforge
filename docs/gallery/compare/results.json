@@ -161,12 +161,12 @@
 3.67
 ],
 "block/arcanum_court_inlay": [
-"PASS",
+"FAIL",
 [
-"contr+",
-"step-"
+"step-",
+"cl+"
 ],
-0.2
+3.89
 ],
 "block/arcanum_court_metal": [
 "PASS",
@@ -779,11 +779,13 @@
 "block/bloodmaw_court_inlay": [
 "FAIL",
 [
+"tones-",
 "span+",
 "contr+",
-"step-"
+"step-",
+"cl+"
 ],
-1.7
+3.25
 ],
 "block/bloodmaw_court_metal": [
 "PASS",
@@ -1909,13 +1911,11 @@
 3.15
 ],
 "block/dawn_court_inlay": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"contr+",
-"step-"
+"cl+"
 ],
-0.8
+1.94
 ],
 "block/dawn_court_metal": [
 "PASS",
@@ -2399,12 +2399,14 @@
 4.12
 ],
 "block/draugr_court_inlay": [
-"PASS",
+"FAIL",
 [
+"span+",
 "contr+",
-"step-"
+"step-",
+"cl+"
 ],
-0.38
+2.36
 ],
 "block/draugr_court_metal": [
 "PASS",
@@ -2768,12 +2770,14 @@
 "block/frost_court_inlay": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "span+",
 "contr+",
-"step-"
+"step-",
+"cl+",
+"hue-"
 ],
-2.36
+4.41
 ],
 "block/frost_court_metal": [
 "FAIL",
@@ -3753,11 +3757,13 @@
 "block/gunwarden_court_inlay": [
 "FAIL",
 [
+"tones-",
 "span+",
 "contr+",
-"step-"
+"step-",
+"cl+"
 ],
-1.78
+3.48
 ],
 "block/gunwarden_court_metal": [
 "PASS",
@@ -4139,9 +4145,10 @@
 [
 "span+",
 "contr+",
-"step-"
+"cl+",
+"hue-"
 ],
-1.59
+3.5
 ],
 "block/lilin_court_metal": [
 "FAIL",
@@ -4296,9 +4303,10 @@
 "ramp+",
 "span+",
 "contr+",
+"cl-",
 "hue+"
 ],
-16.06
+19.34
 ],
 "block/mirror_glass_pane_top": [
 "FAIL",
@@ -4422,12 +4430,13 @@
 "block/moonhowl_court_inlay": [
 "FAIL",
 [
-"ramp+",
 "span+",
 "contr+",
+"step-",
+"cl+",
 "hue-"
 ],
-2.71
+5.51
 ],
 "block/moonhowl_court_metal": [
 "FAIL",
@@ -4673,11 +4682,13 @@
 3.38
 ],
 "block/nightblade_court_inlay": [
-"PASS",
+"FAIL",
 [
-"step-"
+"tones-",
+"span-",
+"cl+"
 ],
-0.07
+1.37
 ],
 "block/nightblade_court_metal": [
 "PASS",
@@ -5219,12 +5230,15 @@
 "block/salon_ashen_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
-"step+"
+"step+",
+"cl-",
+"hue+"
 ],
-9.82
+17.47
 ],
 "block/salon_ashen_rug_center": [
 "FAIL",
@@ -5246,7 +5260,7 @@
 "step-",
 "cl+"
 ],
-6.97
+6.28
 ],
 "block/salon_ashen_rug_edge": [
 "FAIL",
@@ -5257,7 +5271,7 @@
 "contr+",
 "cl+"
 ],
-5.84
+4.96
 ],
 "block/salon_ashen_sign": [
 "FAIL",
@@ -5358,6 +5372,7 @@
 "block/salon_cinder_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
@@ -5365,7 +5380,7 @@
 "cl-",
 "hue+"
 ],
-11.56
+17.9
 ],
 "block/salon_cinder_rug_center": [
 "FAIL",
@@ -5388,7 +5403,7 @@
 "cl+",
 "hue+"
 ],
-9.96
+8.61
 ],
 "block/salon_cinder_rug_edge": [
 "FAIL",
@@ -5399,7 +5414,7 @@
 "cl+",
 "hue+"
 ],
-8.83
+8.6
 ],
 "block/salon_cinder_sign": [
 "FAIL",
@@ -5491,13 +5506,15 @@
 "block/salon_dawn_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
+"step+",
 "cl-",
 "hue+"
 ],
-10.17
+16.62
 ],
 "block/salon_dawn_rug_center": [
 "FAIL",
@@ -5520,7 +5537,7 @@
 "cl+",
 "hue+"
 ],
-12.3
+11.55
 ],
 "block/salon_dawn_rug_edge": [
 "FAIL",
@@ -5531,7 +5548,7 @@
 "cl+",
 "hue+"
 ],
-10.81
+10.06
 ],
 "block/salon_dawn_sign": [
 "FAIL",
@@ -5623,12 +5640,15 @@
 "block/salon_frost_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
+"step+",
+"cl-",
 "hue+"
 ],
-7.95
+17.67
 ],
 "block/salon_frost_rug_center": [
 "FAIL",
@@ -5652,7 +5672,7 @@
 "cl+",
 "hue+"
 ],
-9.8
+8.27
 ],
 "block/salon_frost_rug_edge": [
 "FAIL",
@@ -5663,7 +5683,7 @@
 "cl+",
 "hue+"
 ],
-8.98
+7.66
 ],
 "block/salon_frost_sign": [
 "FAIL",
@@ -5726,13 +5746,14 @@
 "block/salon_mirror": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
 "cl-",
 "hue+"
 ],
-15.54
+20.36
 ],
 "block/salon_moss": [
 "PASS",
@@ -5798,12 +5819,15 @@
 "block/salon_pale_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
-"cl-"
+"step+",
+"cl-",
+"hue+"
 ],
-10.24
+14.84
 ],
 "block/salon_pale_rug_center": [
 "FAIL",
@@ -5822,12 +5846,11 @@
 "tones-",
 "ramp+",
 "span+",
-"contr+",
 "step-",
 "cl+",
 "hue+"
 ],
-8.14
+4.84
 ],
 "block/salon_pale_rug_edge": [
 "FAIL",
@@ -5835,11 +5858,10 @@
 "ramp+",
 "span+",
 "contr+",
-"step-",
 "cl+",
 "hue+"
 ],
-6.25
+4.03
 ],
 "block/salon_pale_sign": [
 "FAIL",
@@ -5925,13 +5947,15 @@
 "block/salon_penitent_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
 "step+",
+"cl-",
 "hue+"
 ],
-11.42
+17.61
 ],
 "block/salon_penitent_rug_center": [
 "FAIL",
@@ -5955,7 +5979,7 @@
 "cl+",
 "hue+"
 ],
-13.53
+10.58
 ],
 "block/salon_penitent_rug_edge": [
 "FAIL",
@@ -5967,7 +5991,7 @@
 "cl+",
 "hue+"
 ],
-14.12
+12.46
 ],
 "block/salon_penitent_sign": [
 "FAIL",
@@ -6102,11 +6126,15 @@
 "block/salon_thorn_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
-"contr+"
+"contr+",
+"step+",
+"cl-",
+"hue+"
 ],
-10.5
+16.25
 ],
 "block/salon_thorn_rug_center": [
 "FAIL",
@@ -6128,7 +6156,7 @@
 "cl+",
 "hue+"
 ],
-4.22
+3.51
 ],
 "block/salon_thorn_rug_edge": [
 "FAIL",
@@ -6139,7 +6167,7 @@
 "cl+",
 "hue+"
 ],
-2.58
+1.91
 ],
 "block/salon_thorn_sign": [
 "FAIL",
@@ -6223,13 +6251,15 @@
 "block/salon_vesper_glass_off": [
 "FAIL",
 [
+"tones+",
 "ramp+",
 "span+",
 "contr+",
 "step+",
+"cl-",
 "hue+"
 ],
-12.28
+18.24
 ],
 "block/salon_vesper_rug_center": [
 "FAIL",
@@ -6252,7 +6282,7 @@
 "cl+",
 "hue+"
 ],
-10.77
+8.93
 ],
 "block/salon_vesper_rug_edge": [
 "FAIL",
@@ -6264,7 +6294,7 @@
 "cl+",
 "hue+"
 ],
-9.18
+8.64
 ],
 "block/salon_vesper_sign": [
 "FAIL",
@@ -6618,12 +6648,13 @@
 "block/strigoi_court_inlay": [
 "FAIL",
 [
-"tones+",
 "span+",
 "contr+",
-"step-"
+"step-",
+"cl+",
+"hue-"
 ],
-2.0
+3.16
 ],
 "block/strigoi_court_metal": [
 "PASS",
@@ -6957,12 +6988,11 @@
 "block/thornhide_court_inlay": [
 "FAIL",
 [
-"tones+",
 "span+",
 "contr+",
-"step-"
+"cl+"
 ],
-1.35
+1.13
 ],
 "block/thornhide_court_metal": [
 "PASS",
@@ -7299,11 +7329,9 @@
 "block/vesper_court_inlay": [
 "FAIL",
 [
-"tones+",
-"contr+",
-"step-"
+"cl+"
 ],
-1.2
+2.09
 ],
 "block/vesper_court_metal": [
 "PASS",
