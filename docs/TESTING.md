@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: bricks and organic materials (19/12/2026, branch wt/textures)
+
+Implemented: 10 stone bricks (`tex_stone_set.py`), 11 flesh, bone, ice faces (`tex_organic.py`). Measured with `tools/tex_cmp.py 99e6dded`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-bricks*.png`, `tex2-organic.png`. Not verified: stairs, slabs and walls of these bricks in a structure, the veinrock and cinderslate glow in darkness, ice transparency behaviour.
+
 ## Texture round two: leaves (19/12/2026, branch wt/textures)
 
 Implemented: ten leaves from `tools/tex_leaves.py`. Observed: `-PnoctisShowcase=tex`, `docs/gallery/tex2-leaves*.png`. Not verified: a whole tree canopy at distance, fast graphics (opaque leaves), glasswillow animation, saplings.

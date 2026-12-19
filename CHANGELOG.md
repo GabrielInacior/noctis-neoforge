@@ -1,5 +1,11 @@
 # Changelog
 
+## Texture round two: stone bricks, flesh, sinew, bone, coral rock, mire, ice, snow (19/12/2026)
+
+- **Implemented:** `tex_stone.bricks` (courses and joints from a per-stone layout, a different tone per brick, lit top and left, chipped corners) for ten stone bricks (gloamstone, hollowstone, mirrorstone, rimeslate, spirestone, saltstone, rosestone, catacomb slate, dune sandstone, cinderslate with its two ember pixels), and `tools/tex_organic.py` for flesh block (lumps with soft creases), sinew block and top (strands, lit tendons, rings), bloodcoral rock (pits), bone mass and top, veinrock (cracks, the glow pixel kept), gravemire, sorrow ice and packed sorrow ice (diagonal bands), rime snow. The 26 faction `*_bricks` and `*_court_ashlar` faces keep their hand-made accents and were not touched.
+- **Measured** (medians; vanilla bricks in brackets): bricks cluster size 5.6 to 2.8 (2.4), structure share 0.16 to 0.07, contrast 13.9 to 19.0 (12.5, now louder than vanilla), soft steps 0.20 to 0.19 (0.39). Organic materials (vs netherrack, bone block, ice, snow, mud, moss, tuff, blackstone): cluster 5.95 to 2.72 (2.54), soft steps 0.17 to 0.40 (0.44), span 48 to 36 (37).
+- **Observed** in the game next to vanilla stone, deepslate, nether and clay bricks, netherrack, bone block, ice, packed ice (`docs/gallery/tex2-bricks-organic-ingame.png`, sheets `tex2-bricks.png`, `tex2-organic.png`). **Weak:** brick mortar is a little too contrasty, spirestone and cinderslate bricks are nearly black, sinew top and bone top are plain, `veined_flesh`, `marrow_block`, `ossuary_wall`, `pustule_block`, `gehenite_block` and `vertebra_block` (illustrated faces) are not redone.
+
 ## Texture round two: leaves (19/12/2026)
 
 - **Implemented:** `tools/tex_leaves.py`: ten leaves (ghostwood, thornwood, mournwood, bonewood, dunecypress, frostpine, garnet, wine, pale, cinderwood) as clusters of leaf cells, each lit at its upper left, with a dark gap of which a share is open to the sky (connected 1 to 3 pixel holes, never lone pixels). A different cell shape per tree: round, diamond, tall strands, wide fans, scales, diagonal needles. Transparent share kept near the old one (13 to 42 percent; vanilla oak 33). Cinderwood's six emissive pixels keep their positions. Seeds in `tools/tex_leaves_seeds.json`. `TexShowcase` places leaves with `persistent=true`.

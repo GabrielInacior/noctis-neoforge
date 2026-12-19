@@ -196,3 +196,44 @@ def recipe(name, fn=None):
 
 def render(name):
     return RECIPES[name]()
+
+
+def bricks(n, seed, heights, widths, mortar=(0, 0, 1), jitter=.6, base=None, chips=2, jh=.8, jv=.5, temp=1.5, fixed=None, lit=.7):
+    """Masonry: courses of bricks (the last row of each course is the mortar bed), vertical joints from `widths` (one list per course),
+    each brick a little different in tone, lit at its top and left, shaded at its bottom and right, a couple of chipped corners."""
+    assert sum(heights) == 16 and all(sum(w) == 16 for w in widths), (heights, widths)
+    rng = np.random.default_rng(seed + 11)
+    base = (n - 1) / 2.0 + 0.5 if base is None else base
+    tgt = np.zeros((16, 16))
+    fx = dict(fixed or {})
+    y0 = 0
+    bid = 0
+    corners = []
+    for h, ws in zip(heights, widths):
+        x0 = 0
+        for w in ws:
+            j = rng.normal(0, jitter)
+            for y in range(y0, y0 + h - 1):
+                for x in range(x0, x0 + w):
+                    t = base + j
+                    if y == y0:
+                        t += lit
+                    if y == y0 + h - 2:
+                        t -= lit * .7
+                    if x == x0:
+                        t += lit * .5
+                    if x == x0 + w - 1:
+                        t -= lit * .5
+                    tgt[y, x] = t
+            for y in range(y0, y0 + h):
+                fx[(x0 % 16, y)] = int(mortar[int(rng.integers(len(mortar)))]) if y < y0 + h - 1 else fx.get((x0 % 16, y), 0)
+            corners.append((x0, y0))
+            x0 += w
+            bid += 1
+        for x in range(16):
+            fx[(x, y0 + h - 1)] = int(mortar[int(rng.integers(len(mortar)))])
+        y0 += h
+    for _ in range(chips):
+        cx, cy = corners[int(rng.integers(len(corners)))]
+        fx[((cx + 1) % 16, (cy) % 16)] = 1
+    return P.paint_fast(n, jh, jv, seed, temp=temp, bias=P.target_bias(tgt, 1.5, n), fixed=fx)

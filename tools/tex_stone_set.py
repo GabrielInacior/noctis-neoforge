@@ -117,6 +117,29 @@ add("ember_gravel", [32, 42, 52, 62, 72, 84, 98, 112], EMB,
     lambda sd: S.solid(8, sd, [.06, .12, .17, .2, .18, .13, .09, .05], .35, .35, 2.1, fixed={(12, 3): 0, (7, 14): 0}))
 glowing("ember_gravel", [(12, 3, (0xd6, 0x5d, 0x15), 254), (7, 14, (0xa6, 0x3a, 0x0b), 170)])
 
+
+# --- masonry of the stones above: one layout each (course heights incl. the mortar bed, widths per course) ----------------------
+STD = ([4, 4, 4, 4], [[8, 8], [4, 8, 4], [8, 8], [4, 8, 4]])
+BR = {
+    "gloamstone_bricks": (115, GLOAM, STD),
+    "hollowstone_bricks": (135, HOLL, ([5, 5, 6], [[10, 6], [6, 10], [8, 8]])),
+    "mirrorstone_bricks": (190, MIR, ([4, 4, 4, 4], [[6, 10], [10, 6], [8, 8], [12, 4]])),
+    "rimeslate_bricks": (86, RIME, STD),
+    "spirestone_bricks": (40, SPIRE, ([5, 5, 6], [[8, 8], [4, 8, 4], [8, 8]])),
+    "saltstone_bricks": (188, SALT, ([4, 4, 4, 4], [[5, 6, 5], [8, 8], [6, 10], [4, 8, 4]])),
+    "rosestone_bricks": (124, ROSE, STD),
+    "catacomb_slate_bricks": (70, CAT, ([4, 4, 4, 4], [[4, 4, 4, 4], [2, 4, 4, 4, 2], [4, 4, 4, 4], [2, 4, 4, 4, 2]])),
+    "dunesandstone_bricks": (160, SAND, ([4, 4, 4, 4], [[8, 8], [4, 8, 4], [8, 8], [4, 8, 4]])),
+    "cinderslate_bricks": (46, CIN, ([4, 4, 4, 4], [[8, 8], [4, 8, 4], [8, 8], [4, 8, 4]])),
+}
+for _n, (_b, _keys, (_h, _w)) in BR.items():
+    _pl = [_b - 52, _b - 30, _b - 11, _b, _b + 11, _b + 24]
+    if _n == "cinderslate_bricks":
+        _pl = [14, 26, 38, 47, 57, 69]
+    if _b < 60:
+        _pl = [int(v * .55 + _b * .45) if i < 2 else v for i, v in enumerate(_pl)]
+    add(_n, _pl, _keys, (lambda sd, _h=_h, _w=_w: S.bricks(6, sd, _h, _w, base=3.3, lit=1.1, jitter=.8, temp=1.15)))
+
 FACES = list(LAY)
 
 
@@ -131,12 +154,14 @@ def render(name, seed=None):
     return P.colour(k, pl)
 
 
-def search(names=None, seeds=range(1, 17)):
+def search(names=None, count=16):
+    import zlib
     """Pick and store the seed whose face is closest to the vanilla stone band (cluster size, soft steps, structure share)."""
     out = dict(SEEDS)
     for n in names or FACES:
         pl, mk = LAY[n]
-        s, sd, _ = S.best_seed(mk, seeds, pl)
+        b0 = zlib.crc32(n.encode()) % 900
+        s, sd, _ = S.best_seed(mk, range(b0, b0 + count), pl)
         out[n] = sd
         print(f"{n:28s} seed {sd} score {s:.2f}")
     SEEDS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True))
@@ -146,10 +171,20 @@ def search(names=None, seeds=range(1, 17)):
 def spec(n):
     rgb = render(n)
     if n in EMIT:
+        if n == "cinderslate_bricks":  # the ember sits in the mortar: a dim ember in the body, the overlay carries the glow
+            for x, y, c, e in EMIT[n]:
+                rgb[y, x] = tuple(int(v * .6) for v in c)
         return rgb, EMIT[n]
     return rgb
 
 
+def _emit_bricks():
+    import tex_soil as SO
+    pts = SO.emit_from_files("cinderslate_bricks")
+    EMIT["cinderslate_bricks"] = [(x, y, (0xd6, 0x5d, 0x15), e) for x, y, _, e in pts]
+
+
+_emit_bricks()
 SPECS = {n: (lambda n=n: spec(n)) for n in FACES}
 
 if __name__ == "__main__":
