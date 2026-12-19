@@ -1,5 +1,13 @@
 # Changelog
 
+## Texture round two: stone, slate, basalt, gravel (19/12/2026)
+
+- **Implemented:** `tools/tex_stone.py` (face kinds: sampled solid, strata, columns, cobble cells, polished, rings; `paint_fast` checkerboard sampler, 100 times faster) and `tools/tex_stone_set.py` (24 recipes with palettes from three key colours, hand-placed seams, cracks, pits, frost lines, gleams and ember cracks, seeds picked by metric and stored in `tools/tex_stone_seeds.json`). Faces: gloamstone, cobbled and polished gloamstone; nightstone, polished nightstone; abyssal slate (side, top), cobbled abyssal slate; ashen basalt (side, top), polished (side, top), smooth; cinderslate (ember cracks, glow companions regenerated), rimeslate, hollowstone, mirrorstone, spirestone, saltstone, rosestone, catacomb slate, dune sandstone, pale gravel, ember gravel. Registered last in `finish_blocks.py`. New preview scene `-PnoctisShowcase=tex` (`TexShowcase.java`, reads `run/tex_blocks.txt`, `m:` prefix = vanilla) for any block review. `tools/tex_cmp.py` prints medians before / after / vanilla.
+- **Measured** (24 faces, medians; vanilla stone-like faces in brackets): cluster size 4.6 to 3.6 (2.1), structure share lowf 0.26 to 0.13 (0.11), soft steps 0.27 to 0.36 (0.21), contrast 7.7 to 7.1 (16.9), span 46 to 30 (66). Contrast and span stay far under vanilla because most of these stones are dark by design (the same relative contrast is smaller in absolute luminance).
+- **Observed** in the game next to vanilla stone, cobblestone, deepslate, blackstone, basalt, tuff, granite, calcite, sandstone, gravel (`docs/gallery/tex2-stone-ingame.png`, sheets `tex2-stone-a.png`, `tex2-stone-b.png`): the cobbles read as cobbles, the plain stones as stone with horizontal dashes, the strata as slate. **Weak:** clusters still larger than vanilla's, the dark stones (nightstone, abyssal, spirestone) are close to black, `chiseled_gloamstone`, `crypt_stone`, `hemomancy_stone`, `howl_stone` and every `*_bricks` face are not redone, the hollowstone motes and rimeslate frost dashes are regular.
+
+![Stone next to vanilla in the game](docs/gallery/tex2-stone-ingame.png)
+
 ## Texture round two: woods redone with a sampler (19/12/2026)
 
 Branch `wt/textures`. Owner review of round one: logs and stripped logs nearly flat, one-pixel accents read as sprinkles, planks 40 percent too contrasty and too saturated (thornwood salmon, ghostwood lilac, dunecypress close to oak), door item icons still a squeezed texture, rimewood and sable not redone.

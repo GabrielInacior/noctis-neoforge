@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round two: stone (19/12/2026, branch wt/textures)
+
+Implemented: 24 stone, slate, basalt and gravel faces from `tools/tex_stone_set.py`. Measured: `python tools/tex_cmp.py 4977598c "<regex>" "<vanilla regex>"` (cluster 4.6 to 3.6, vanilla 2.1). Observed: `-PnoctisShowcase=tex` with `run/tex_blocks.txt`, `docs/gallery/tex2-stone-*.png`. Not verified: far mipmaps, night, the glow overlays of cinderslate, hollowstone and ember gravel in darkness, stairs, slabs and walls made of these stones, structures that use them.
+
 ## Texture round two: woods (19/12/2026, branch wt/textures)
 
 Implemented: planks, logs and stripped logs of eight woods painted by `tools/tex_paint.py` and `tools/wood_src_r2.py`, rimewood and sable, eight door icons. Measured: `python tools/tex_metric.py --compare c4de2fd5 --only "(ghostwood|thornwood|...)"` (cluster size 2.9, contrast 9.2, span 41 against vanilla 2.5, 13.6, 54). Observed: `-PnoctisShowcase=woods` (`docs/gallery/tex2-woods-ingame.png`) and `docs/gallery/tex2-wood-*.png`. `python tools/check.py` and `python tools/i18n_check.py` clean.

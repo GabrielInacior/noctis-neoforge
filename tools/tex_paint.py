@@ -115,3 +115,45 @@ def target_bias(tgt, weight, n):
     """Cost map pulling each pixel toward the level `tgt[y, x]` (float map): weight x |level - tgt|."""
     lv = np.arange(n)[None, None, :]
     return weight * np.abs(lv - np.asarray(tgt, float)[:, :, None])
+
+
+def paint_fast(shares, jh=1.0, jv=1.0, seed=0, temp=1.0, sweeps=60, jd=0.0, bias=None, fixed=None, rounds=5):
+    """Same model as `paint`, sampled with checkerboard sweeps (all pixels of one parity at once; valid because the couplings are to the four
+    neighbours): about 100 times faster, a different random stream.  The woods were drawn with `paint` and keep it so their seeds stay valid;
+    everything from the stone pass on uses this one."""
+    free = isinstance(shares, int)
+    n = shares if free else len(shares)
+    tgt = np.full(n, 1.0 / n) if free else np.asarray(shares, float)
+    tgt = tgt / tgt.sum()
+    prior = np.zeros(n) if free else -np.log(tgt)
+    rng = np.random.default_rng(seed)
+    lv = np.arange(n)[None, None, :]
+    k = rng.choice(n, size=(S, S), p=tgt)
+    fixed = fixed or {}
+    fm = np.zeros((S, S), bool)
+    for (x, y), v in fixed.items():
+        k[y, x] = v
+        fm[y, x] = True
+    par = (np.add.outer(np.arange(S), np.arange(S)) % 2)
+    for r in range(rounds):
+        for sw in range(sweeps // rounds):
+            for q in (0, 1):
+                kl, kr = np.roll(k, 1, 1)[..., None], np.roll(k, -1, 1)[..., None]
+                ku, kd = np.roll(k, 1, 0)[..., None], np.roll(k, -1, 0)[..., None]
+                cost = jh * (np.abs(lv - kl) + np.abs(lv - kr)) + jv * (np.abs(lv - ku) + np.abs(lv - kd)) + prior[None, None, :]
+                if jd:
+                    for dy, dx in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                        cost = cost + jd * np.abs(lv - np.roll(np.roll(k, -dy, 0), -dx, 1)[..., None])
+                if bias is not None:
+                    cost = cost + bias
+                p = np.exp(-(cost - cost.min(axis=2, keepdims=True)) / temp)
+                p /= p.sum(axis=2, keepdims=True)
+                u = rng.random((S, S, 1))
+                new = (p.cumsum(axis=2) < u).sum(axis=2).clip(0, n - 1)
+                m = (par == q) & ~fm
+                k = np.where(m, new, k)
+        if free:
+            continue
+        have = np.bincount(k.ravel(), minlength=n) / (S * S)
+        prior += 0.8 * (np.log(have + 0.02) - np.log(tgt))
+    return k
