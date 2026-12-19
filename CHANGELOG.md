@@ -1,5 +1,11 @@
 # Changelog
 
+## Texture round five: metal decor with bevelled plates (19/12/2026)
+
+- **Found by the comparative and by eye:** metal decor passed 7 of 29. Thirteen of the failures were the grand chandelier textures, which are UV atlases (several model parts on one sheet), not block faces: they are now role `model atlas (not measured)` in `tools/compare_roles.py` (NA, stated reason in the file, not counted as PASS). The rest were flat fills or muddy fields: `decor_blackiron`, `crypt_iron`, `decor_silver`, `decor_chain`, `crypt_chandelier`.
+- **Implemented:** `tools/tex5_metal.py` reads vanilla's `iron_block` and `copper_block`: a one pixel bevel (lit top and left, shadowed bottom and right) around a soft diagonal ramp that steps one tone at a time with short runs. Plates, flutes (`decor_brass`, the two crypt pipes with dark mouths), rusted rivets (`crypt_iron`), a chain of alternating links on a dark backing, a diagonal forged lattice. `gilded_trim` was tried and reverted (the cream band is its identity).
+- **Measured:** metal decor 7 of 29 to 13 of 16 PASS measured (13 atlases NA); blocks 479 to 492 of 879 measured. Still FAIL: `decor_brass` (`tones- ramp-` fewer tones than copper), `crypt_pipe_mouth`, `gilded_trim`. Sheet `docs/gallery/tex5-metal-decor.png`.
+
 ## Texture round five: planks, trapdoors and doors in vanilla's technique (19/12/2026)
 
 - **Found by the comparative and by eye:** planks passed 3 of 13 (the four hall woods were blurred mush), trapdoors 1 of 8 (a flat plank with a blob for a window), doors 10 of 16 (flat body, emblem on top). Vanilla planks read off `dark_oak_planks`: four boards of four rows, row 0 the lit edge, rows 1 and 2 the body in three adjacent tones, row 3 the dark gap, one short dark end mark per board.
