@@ -6,10 +6,20 @@
   "spawn_overrides": {},
   "start_pool": "noctis:pack_camp",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_box",
+  "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "start_height": {
     "absolute": -4
   },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "pad": {
+    "margin": 14,
+    "slope": 0.8,
+    "max_drop": 12,
+    "layer": 3,
+    "radius": 13.6,
+    "top": "noctis:gloam_loam",
+    "body": "noctis:gloam_loam",
+    "deep": "noctis:gloamstone"
+  }
 }

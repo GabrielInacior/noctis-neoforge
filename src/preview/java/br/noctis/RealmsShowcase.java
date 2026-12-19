@@ -17,7 +17,8 @@ import net.minecraft.world.level.GameType;
 final class RealmsShowcase {
   private RealmsShowcase() {}
 
-  private static final int SLOT = 320;
+  private static final int SLOT = 480;
+  private static int floorY;
   private static int cx, cz;
   private static boolean big, huge;
 
@@ -65,6 +66,8 @@ final class RealmsShowcase {
           System.out.println("NOCTIS REALM " + ids[idx] + " " + loc + " box " + (box == null ? "?" : box.getXSpan() + "x" + h + "x" + box.getZSpan()));
           cx = c.getX();
           cz = c.getZ();
+          floorY = starts.isEmpty() || starts.getFirst().getPieces().isEmpty() ? l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, cx, cz)
+              : starts.getFirst().getPieces().get(0).getBoundingBox().minY() + 4;   // the template's floor layer is G = 3 above its bottom; the walker stands on it
           big = box != null && ids[idx].matches("moonhowl_circle|thornhide_grove|ashen_warren|ashen_warcamp");
           huge = ids[idx].equals("ashen_warcamp");
           p.teleportTo(l, cx, 200, cz, java.util.Set.of(), 0f, 0f, true);
@@ -73,6 +76,14 @@ final class RealmsShowcase {
       if (t == 160) Showcase.shot(mc, "realms_" + ids[idx] + "_a");
       if (t == 190) aim(mc, 1, dist());
       if (t == 250) Showcase.shot(mc, "realms_" + ids[idx] + "_b");
+      // inside: the walker stands in the middle of the template and turns to north, south and west (the den's larder)
+      for (int k = 0; k < 3; k++) {
+        float yaw = new float[] {180f, 0f, 90f}[k];
+        String tag = new String[] {"c", "d", "e"}[k];
+        if (t == 290 + k * 60)
+          Showcase.run(mc, p -> p.teleportTo(p.level(), cx + .5, floorY + .05, cz + .5, java.util.Set.of(), yaw, 8f, true));
+        if (t == 330 + k * 60) Showcase.shot(mc, "realms_" + ids[idx] + "_" + tag);
+      }
     }
     if (time > 60 + ids.length * SLOT + 40) mc.stop();
   }
