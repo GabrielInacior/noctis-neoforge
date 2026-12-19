@@ -280,6 +280,147 @@ def dragonmouth():
     return c.finish()
 
 
+# ---------------------------------------------------------------------------------------------------------------------- rings
+# Nine rings that were one icon in nine colours.  A band is an ellipse ring shaded along the diagonal (lit upper left, shadow lower right, a dark inner
+# wall); what sits on top (the head) is drawn by hand and differs in shape, size and material.
+
+
+def band(c, tones, cx=8, cy=10.5, rx=5.4, ry=4.7, th=.3, inner="none"):
+    n = len(tones)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+            if (1 - th) ** 2 <= d <= 1.0:
+                t = ((x - cx) / rx + (y - cy) / ry) / 2.0  # -1 upper left, +1 lower right
+                k = min(n - 1, max(0, int((t + 1) / 2 * n)))
+                c.px(x, y, tones[k])
+            elif d < (1 - th) ** 2 and d > (1 - th - .32) ** 2 and inner != "none" and x >= cx - 1 and y <= cy + 1 and (x - cx) + (y - cy) < 2:
+                c.px(x, y, inner if inner != "auto" else tones[-1])  # the inner wall in shadow, upper right
+
+
+GOLD4 = ["fff0a0", "ffd24a", "e0a030", "9a6a18"]
+SILVER4 = ["ffffff", "d4dcea", "98a6bc", "5c6a82"]
+IRON4 = ["8a92a6", "5e667a", "3e4458", "262a3a"]
+
+
+@icon("rings", "garnet_signet")
+def garnet_signet():
+    c = Canvas()
+    band(c, GOLD4)
+    c.poly([(5, 2), (11, 2), (12, 6), (4, 6)], ["ff9aa8", "d8304c", "9a1430", "6a0c20"], rim="ffc4cc")  # a square cut garnet in a bezel
+    c.rect(4, 1, 11, 1, "ffd24a")
+    c.px(4, 6, "e0a030")
+    c.px(11, 6, "9a6a18")
+    c.px(6, 3, "ffffff")
+    return c.finish()
+
+
+@icon("rings", "iolite_ring")
+def iolite_ring():
+    c = Canvas()
+    band(c, SILVER4, th=.26)
+    c.crescent((8, 5), 3.0, (8, 9), 0, ["e4c8ff", "a868f0", "6a34b8", "3e1a78"])  # a round violet stone on prongs
+    for x in (4, 12):
+        c.px(x, 6, "d4dcea")
+        c.px(x, 5, "98a6bc")
+    c.px(7, 4, "ffffff")
+    return c.finish()
+
+
+@icon("rings", "kings_signet")
+def kings_signet():
+    c = Canvas()
+    band(c, GOLD4, th=.36, rx=5.6)
+    c.rect(4, 2, 11, 6, "e0a030")  # a flat seal plate with a crown cut into it
+    c.rect(4, 2, 11, 2, "ffe27c")
+    c.rect(4, 6, 11, 6, "9a6a18")
+    for (x, y) in ((5, 5), (6, 4), (7, 5), (8, 3), (9, 5), (10, 4), (11, 5)):
+        pass
+    for (x, y) in ((5, 5), (6, 5), (7, 5), (8, 5), (9, 5), (10, 5), (5, 4), (7, 4), (8, 4), (10, 4), (7, 3), (8, 3), (6, 4), (9, 4)):
+        c.px(x, y, "5a1a22")
+    for (x, y) in ((5, 3), (8, 2)):
+        c.px(x, y, "c4303c")
+    return c.finish()
+
+
+@icon("rings", "sanguine_signet")
+def sanguine_signet():
+    c = Canvas()
+    band(c, IRON4)
+    c.poly([(8, 1), (11, 5), (8, 7), (5, 5)], ["ff9a9a", "d4263c", "8a1020", "560a14"], rim="ffc0c0")  # a blood drop
+    c.px(7, 4, "ffffff")
+    c.px(8, 8, "d4263c")  # a drip down the band
+    return c.finish()
+
+
+@icon("rings", "silver_seal_ring")
+def silver_seal_ring():
+    c = Canvas()
+    band(c, SILVER4, th=.3)
+    c.poly([(4, 2), (12, 2), (13, 5), (11, 7), (5, 7), (3, 5)], ["f4f8ff", "c4cede", "8a98b0", "5c6a82"], rim="ffffff")  # an oval seal
+    for (x, y) in ((8, 3), (8, 4), (8, 5), (7, 4), (9, 4)):
+        c.px(x, y, "56627a")  # a cross
+    return c.finish()
+
+
+@icon("rings", "howlers_band")
+def howlers_band():
+    c = Canvas()
+    band(c, IRON4, th=.34, rx=5.6)
+    for (x, y, col) in ((4, 5, "8a92a6"), (4, 4, "8a92a6"), (5, 3, "5e667a"), (5, 4, "5e667a"), (5, 5, "5e667a"), (11, 5, "3e4458"), (11, 4, "5e667a"), (10, 3, "5e667a"), (10, 4, "5e667a"), (10, 5, "3e4458")):
+        c.px(x, y, col)  # two ears
+    c.px(5, 2, "8a92a6")
+    c.px(10, 2, "5e667a")
+    c.px(8, 6, "ffe27c")  # one amber eye between them
+    return c.finish()
+
+
+@icon("rings", "cinder_opal_band")
+def cinder_opal_band():
+    c = Canvas()
+    band(c, ["8a7a74", "5a4a46", "3a2c2a", "241a1a"], th=.34)
+    c.poly([(5, 3), (11, 3), (12, 6), (8, 8), (4, 6)], ["ffe090", "ff9a30", "d8501c", "8a2410"], rim="fff0b0")
+    for (x, y) in ((7, 4), (9, 6)):
+        c.px(x, y, "3a1408")  # a crack in the stone
+    c.px(6, 4, "ffffff")
+    return c.finish()
+
+
+@icon("rings", "vermilion_band")
+def vermilion_band():
+    c = Canvas()
+    band(c, ["ff8a64", "d8381c", "a02010", "5a0e08"], th=.36, rx=5.4)
+    c.rect(4, 3, 11, 3, "ffd24a")  # a gold edge on the top and one at the foot
+    c.rect(4, 4, 11, 5, "c42c18")
+    c.rect(4, 5, 11, 5, "8a1a0c")
+    c.px(8, 4, "ffe27c")
+    return c.finish()
+
+
+@icon("rings", "veil_silver_ring")
+def veil_silver_ring():
+    c = Canvas()
+    band(c, ["f4f8ff", "c8d4e8", "92a2bc", "56627a"], th=.22, rx=5.0, ry=4.4)
+    c.poly([(8, 1), (11, 4), (8, 7), (5, 4)], ["d8fff8", "7ad8d0", "38a0a0", "1e6a78"], rim="ffffff")  # a diamond of teal glass
+    c.px(7, 3, "ffffff")
+    return c.finish()
+
+
+@icon("rings", "nemesis_signet")
+def nemesis_signet():
+    c = Canvas()
+    band(c, ["5a5666", "3a3646", "262230", "14101c"])
+    c.rect(4, 2, 11, 6, "262230")
+    c.rect(4, 2, 11, 2, "5a5666")
+    for i in range(5):  # a crimson X
+        c.px(5 + i * 1.2 // 1 if False else 5 + i + (1 if i > 2 else 0), 2 + i, "d4263c")
+    for (x, y) in ((10, 3), (9, 4), (7, 4), (6, 3), (8, 4)):
+        c.px(x, y, "d4263c")
+    for (x, y) in ((6, 3), (10, 3)):
+        c.px(x, y, "ff8a8a")
+    return c.finish()
+
+
 def write(families=None, out=None):
     out = Path(out) if out else ITEM
     out.mkdir(parents=True, exist_ok=True)

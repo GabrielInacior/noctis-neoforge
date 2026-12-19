@@ -8985,14 +8985,15 @@
 0.25
 ],
 "item/calice": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"area-",
+"iso-",
+"coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-0.92
+1.02
 ],
 "item/carrion_sickle": [
 "PASS",
@@ -9055,13 +9056,14 @@
 1.12
 ],
 "item/cinder_opal_band": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
-"hue+"
+"tones+",
+"ramp+",
+"hue+",
+"light+"
 ],
-1.06
+1.64
 ],
 "item/cinderwood_door": [
 "FAIL",
@@ -9483,12 +9485,14 @@
 "item/ember_pact": [
 "FAIL",
 [
+"iso-",
+"coh+",
 "contr+",
 "hue+",
 "light+",
 "rim-"
 ],
-1.24
+1.27
 ],
 "item/ember_pistol": [
 "PASS",
@@ -9506,11 +9510,11 @@
 "item/espelho": [
 "PASS",
 [
-"tones+",
+"iso-",
 "hue+",
 "light+"
 ],
-1.16
+0.22
 ],
 "item/eternal_arcanum_blade": [
 "PASS",
@@ -10842,12 +10846,14 @@
 "item/garnet_signet": [
 "FAIL",
 [
+"tones+",
+"ramp+",
+"area+",
 "iso-",
 "coh+",
-"contr+",
-"rim-"
+"contr+"
 ],
-1.15
+1.93
 ],
 "item/gehenite_arbalest_arrow": [
 "FAIL",
@@ -11239,14 +11245,12 @@
 0.61
 ],
 "item/howlers_band": [
-"FAIL",
+"PASS",
 [
-"iso-",
 "coh+",
-"contr+",
-"rim-"
+"light+"
 ],
-1.01
+0.1
 ],
 "item/hrodulf_spawn_egg": [
 "PASS",
@@ -11844,14 +11848,13 @@
 0.79
 ],
 "item/iolite_ring": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
-"contr+",
-"light-"
+"tones+",
+"ramp+",
+"contr+"
 ],
-1.17
+1.26
 ],
 "item/ivory_ghoul_spawn_egg": [
 "FAIL",
@@ -11883,14 +11886,12 @@
 "item/kings_signet": [
 "FAIL",
 [
+"area+",
 "iso-",
 "coh+",
-"contr+",
-"step-",
-"hue+",
-"rim-"
+"contr+"
 ],
-2.4
+1.11
 ],
 "item/lantern_angler_spawn_egg": [
 "FAIL",
@@ -11910,15 +11911,15 @@
 0.04
 ],
 "item/last_night": [
-"FAIL",
+"PASS",
 [
-"area-",
-"coh-",
-"contr+",
+"iso-",
+"coh+",
+"hue-",
 "light+",
 "rim-"
 ],
-2.89
+0.86
 ],
 "item/lilin_blade": [
 "PASS",
@@ -11997,10 +11998,10 @@
 "item/medalha": [
 "PASS",
 [
-"contr+",
+"step-",
 "rim-"
 ],
-0.25
+0.31
 ],
 "item/mender_decoction": [
 "PASS",
@@ -12221,10 +12222,9 @@
 "area+",
 "iso-",
 "coh+",
-"contr+",
-"step-"
+"light+"
 ],
-0.81
+0.87
 ],
 "item/nightblade_blade": [
 "PASS",
@@ -12313,46 +12313,60 @@
 "item/oath_arcanum": [
 "FAIL",
 [
+"ramp-",
 "iso-",
+"coh+",
 "contr+",
 "rim-"
 ],
-2.18
+3.01
 ],
 "item/oath_bjorn": [
-"PASS",
+"FAIL",
 [
-"tones+",
+"area+",
+"iso-",
+"coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-0.71
+1.02
 ],
 "item/oath_bloodmaw": [
 "FAIL",
 [
 "area+",
+"iso-",
+"coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-1.99
+3.3
 ],
 "item/oath_dawn": [
 "FAIL",
 [
+"area+",
+"iso-",
+"coh+",
 "contr+",
 "rim-"
 ],
-2.02
+2.63
 ],
 "item/oath_draugr": [
 "FAIL",
 [
-"tones+",
+"area+",
+"iso-",
+"coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-1.99
+2.84
 ],
 "item/oath_frost": [
 "FAIL",
@@ -12361,31 +12375,74 @@
 "iso-",
 "coh+",
 "contr+",
-"light+",
 "rim-"
 ],
-2.4
+3.52
 ],
 "item/oath_gunwarden": [
 "FAIL",
 [
+"area+",
+"coh+",
 "contr+",
 "rim-"
 ],
-2.55
+3.07
 ],
 "item/oath_lilin": [
 "FAIL",
 [
-"tones+",
 "iso-",
 "coh+",
 "contr+",
 "rim-"
 ],
-1.87
+2.42
 ],
 "item/oath_moonhowl": [
+"FAIL",
+[
+"ramp-",
+"area+",
+"iso-",
+"coh+",
+"contr+",
+"step-",
+"rim-"
+],
+3.87
+],
+"item/oath_nightblade": [
+"FAIL",
+[
+"ramp+",
+"iso+",
+"contr+",
+"rim-"
+],
+2.73
+],
+"item/oath_strigoi": [
+"FAIL",
+[
+"iso-",
+"coh+",
+"contr+",
+"rim-"
+],
+2.47
+],
+"item/oath_thornhide": [
+"FAIL",
+[
+"ramp+",
+"contr+",
+"step-",
+"rim-"
+],
+2.01
+],
+"item/oath_vesper": [
 "FAIL",
 [
 "area+",
@@ -12394,49 +12451,7 @@
 "contr+",
 "rim-"
 ],
-2.42
-],
-"item/oath_nightblade": [
-"FAIL",
-[
-"ramp+",
-"area-",
-"iso+",
-"coh-",
-"contr+",
-"rim-"
-],
-3.46
-],
-"item/oath_strigoi": [
-"FAIL",
-[
-"coh+",
-"contr+",
-"light+",
-"rim-"
-],
-1.58
-],
-"item/oath_thornhide": [
-"FAIL",
-[
-"tones+",
-"ramp+",
-"contr+",
-"rim-"
-],
-2.15
-],
-"item/oath_vesper": [
-"PASS",
-[
-"tones+",
-"contr+",
-"light+",
-"rim-"
-],
-1.03
+1.39
 ],
 "item/obsidian_sentinel_spawn_egg": [
 "PASS",
@@ -12577,13 +12592,16 @@
 0.0
 ],
 "item/presa": [
-"PASS",
+"FAIL",
 [
+"ramp-",
 "iso-",
+"coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-0.92
+2.51
 ],
 "item/primordial_core": [
 "FAIL",
@@ -13812,32 +13830,41 @@
 6.57
 ],
 "item/rune_sigil_cracked": [
-"PASS",
+"FAIL",
 [
-"step+"
+"ramp-",
+"area-",
+"iso+",
+"contr+",
+"light-"
 ],
-0.11
+4.97
 ],
 "item/rune_sigil_flawless": [
-"PASS",
+"FAIL",
 [
 "ramp+",
+"area-",
+"iso+",
 "contr+",
-"light+",
+"step-",
+"light-",
 "rim-"
 ],
-1.09
+9.83
 ],
 "item/rune_sigil_radiant": [
 "FAIL",
 [
-"tones+",
+"ramp+",
+"area-",
+"iso+",
 "contr+",
+"step-",
 "hue+",
-"light+",
 "rim+"
 ],
-2.97
+8.77
 ],
 "item/rune_sol": [
 "FAIL",
@@ -14234,10 +14261,12 @@
 "item/sanguine_signet": [
 "PASS",
 [
-"iso-",
-"coh+"
+"tones+",
+"ramp+",
+"contr+",
+"light+"
 ],
-0.73
+0.83
 ],
 "item/scarred_werewolf_spawn_egg": [
 "PASS",
@@ -14265,20 +14294,27 @@
 0.48
 ],
 "item/sigil_bats": [
-"PASS",
+"FAIL",
 [
-"hue+"
+"tones-",
+"ramp-",
+"iso-",
+"coh+"
 ],
-0.03
+1.46
 ],
 "item/sigil_mist": [
 "FAIL",
 [
-"area-",
+"tones-",
+"ramp-",
+"iso-",
+"coh+",
 "contr+",
+"step-",
 "rim-"
 ],
-1.55
+2.61
 ],
 "item/sigil_tome": [
 "FAIL",
@@ -14344,14 +14380,14 @@
 "item/silver_seal_ring": [
 "FAIL",
 [
+"area+",
 "iso-",
 "coh+",
 "contr+",
-"step-",
-"hue-",
+"light+",
 "rim-"
 ],
-2.82
+1.55
 ],
 "item/silver_shot": [
 "PASS",
@@ -16099,15 +16135,14 @@
 "item/veil_silver_ring": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"area-",
+"ramp+",
+"coh+",
 "contr+",
-"hue-",
+"step-",
 "light+",
 "rim-"
 ],
-3.13
+2.07
 ],
 "item/veilglass_lens": [
 "PASS",
@@ -16137,12 +16172,13 @@
 "item/vermilion_band": [
 "PASS",
 [
-"tones-",
-"ramp-",
+"tones+",
 "iso-",
-"step-"
+"coh+",
+"step-",
+"light+"
 ],
-0.9
+0.64
 ],
 "item/vermilion_ingot": [
 "FAIL",
