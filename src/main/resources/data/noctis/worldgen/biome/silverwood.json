@@ -25,18 +25,24 @@
         "particle": {
           "type": "minecraft:firefly"
         },
-        "probability": 0.009
+        "probability": 0.011
       },
       {
         "particle": {
           "type": "minecraft:white_ash"
         },
         "probability": 0.006
+      },
+      {
+        "particle": {
+          "type": "minecraft:glow"
+        },
+        "probability": 0.002
       }
     ],
     "minecraft:visual/fog_color": "#26485a",
-    "minecraft:visual/fog_end_distance": 104.0,
-    "minecraft:visual/fog_start_distance": 12.0,
+    "minecraft:visual/fog_end_distance": 72.0,
+    "minecraft:visual/fog_start_distance": 4.0,
     "minecraft:visual/sky_color": "#12224a",
     "minecraft:visual/water_fog_color": "#0f3040"
   },
@@ -63,7 +69,9 @@
       "noctis:limiar/rune_stones",
       "noctis:limiar/kill_cairns",
       "noctis:limiar/bone_litter",
-      "noctis:limiar/wild_hearths"
+      "noctis:limiar/wild_hearths",
+      "noctis:limiar/tors_few",
+      "noctis:limiar/pack_trails_few"
     ],
     [],
     [
@@ -89,11 +97,15 @@
     [
       "noctis:limiar/silverwood_young",
       "noctis:limiar/saplings",
-      "noctis:limiar/elder_giants",
-      "noctis:limiar/elder_trees",
-      "noctis:limiar/fallen_elders",
       "noctis:limiar/wood_flora",
-      "noctis:limiar/glow_cap_rings"
+      "noctis:limiar/glow_cap_rings",
+      "noctis:limiar/moonflower_fields",
+      "noctis:limiar/giants_dense",
+      "noctis:limiar/elder_trees_big",
+      "noctis:limiar/fallen_giants",
+      "noctis:limiar/root_stumps",
+      "noctis:limiar/forest_ferns",
+      "noctis:limiar/forest_lights"
     ],
     []
   ],

@@ -15,6 +15,22 @@
     {
       "id": "noctis:silverwood",
       "required": false
+    },
+    {
+      "id": "noctis:moon_pinewood",
+      "required": false
+    },
+    {
+      "id": "noctis:fang_thicket",
+      "required": false
+    },
+    {
+      "id": "noctis:rootfall",
+      "required": false
+    },
+    {
+      "id": "noctis:mist_grove",
+      "required": false
     }
   ]
 }

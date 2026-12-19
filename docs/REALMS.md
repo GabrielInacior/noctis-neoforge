@@ -36,6 +36,15 @@ Captures are kept in `docs/gallery/realms-before-limiar.jpg` and `realms-before-
 
 Not verified: wolf-only crafting inputs, quest/Nemesis hooks (see section 5), and the three seats' pocket rooms are unchanged.
 
+## 2b. Limiar: the primeval forest (owner direction 19/12/2026; implemented, observed on seeds 26012026 and 777)
+
+The Limiar is now a dark forest country. Share of the surface (GameTest census, 6000 x 6000 blocks): Moonlit Pinewood 21.3%, Elder Wood 17.9%, Rootfall Hollow 7.2%, Fang Thicket 6.4%, Mist Grove 5.7% (58% of everything, 72% of the dry land); lakes 19%; Standing Downs 6.0%, Spirit Fen 4.4%, Howling Moors 3.9%, Moon Heath 2.6%, Fang Cliffs 2.6%, Gloam Marsh 2.1% are the edges. The mapping is `surface_biome` in `tools/limiar_world.py`.
+
+- **Trees** (`Forest.java`, features registered through `Wonders`): *Elder giant* (56 to 103 blocks, trunk four wide narrowing to two, 5 to 8 buttress roots that follow the ground, stepped crown of tiers with open layers so light falls in shafts, branches with leaf clumps, moon vines, 40% hollow with a door and a lamp); *Elder tree* (26 to 46); *Moon pine* (28 to 54, bare trunk under the first tier); *Rootfall tree* (34 to 62, three-wide trunk standing on six to eight arches of root you can walk under, flat layered crown, hanging vines); *Thorn tree* (crooked, spikes of wood, flat plates of leaves); *Mist willow* (curtains of leaves and vines); *fallen giants* (12 to 24 blocks, mossy) and *root stumps*. Every tree writes at most 15 blocks outside the chunk of its origin (`Forest.W`), leaves are persistent so crowns never decay.
+- **New blocks** (`tools/limiar_forest.py`, drawn from rules, nothing recoloured): `elderwood_log` (furrowed dark bark, rings on the ends, crafts into ghostwood planks), `moon_fern` (undergrowth), `moon_vine` (climbable hanging lichen).
+- **Biomes**: Elder Wood (`silverwood`: giants, big trees, fallen giants, stumps), Moonlit Pinewood, Fang Thicket (dense thorn trees on black peat, wisp reeds), Rootfall Hollow (arched roots, giants, glow caps), Mist Grove (willows, pools, fog from 0 to 52 blocks). Fog is 0 to 88 blocks in the forests (200 on the heath), with fireflies and glow motes. Werewolf packs, the other spirits, the three wolf structures, the holds and the sanctuaries are registered in the new biomes (`tools/realms.py`, `limiar_wolves.py`, `limiar_structures.py`). Features keep clear of chunks a structure touches (`noctis:outside_structure`), so a pack camp or shrine stands in a natural glade.
+- **Plateaus**: bare stone only above y 92 (84 in the moors) and on the crags; gravel only in small bald patches; ravine carver 0.02 from y 40 to 100; tors (`Wonders.tor`), pack trails, lone elders and moon-flower fields in the open biomes.
+
 ## 3. Gehena: the vampires' world (implemented; palette observed for the already-red biomes)
 
 - **Houses**: only the three vampire houses rule land (`Gehena.BIOMES`): Charnel Fields, Glacier of Sorrow and Frozen Catacombs now belong to the Pale Dynasty; Salt of Ashes and Penitent Dunes to the Cinder Pact. The Ashen Pack and Penitent Order remain in `HOUSES` only as war hosts for raids and missions.
@@ -49,6 +58,7 @@ Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah an
 
 ## 3b. Gallery (real client, natural generation)
 
+- Forests (owner direction): `realms-limiar-forest-before-after.jpg` (four rows, before left, after right), `realms-limiar-forests-ground.jpg` (all five forests on the ground, two seeds).
 - Limiar after: `realms-limiar-after-a.jpg`, `realms-limiar-after-b.jpg` (seed 26012026), `realms-limiar-seed777.jpg` (second seed). Structures: `realms-limiar-structures.jpg` (pack camp, moon shrine, wolf den); templates: `realms-limiar-wolves.png`.
 - Gehena after: `realms-gehena-after.jpg`; vampiric ground: `realms-gehena-blood-aerial.jpg` and `realms-gehena-blood-ground.jpg` (seed 777, eight biomes; seed 26012026 judged by eye, not kept); structures `realms-gehena-structures.jpg`; templates `realms-gehena-vampires.png`.
 - The Fang Cliffs fog was darkened after the capture of `realms-limiar-after-b.jpg` (it still shows the washed-out haze); not re-captured.
@@ -58,7 +68,9 @@ Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah an
 - The new structures stand on a flat round pad that can sit proud of sloping ground (a short vertical skirt of stone shows on the low side). A blended skirt or a per-structure terrain fit is the next step.
 - The Wolf Den mouth and chamber were checked in the template render and the GameTest data, not walked through in the client.
 - Gehena ground is now vampiric (3 above), but: the Ivory Wastes and Salt of Ashes still read grey/dark more than red (stone terraces, bonewood trees); the Penitent Dunes keep a lot of pale dead-tree silhouettes; a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
-- Only the first four seeds' worth of terrain was judged by eye (two seeds); the Moors and the Marsh still show large grey gravel plateaus.
+- Two seeds were judged by eye. The forest tour samples one place per biome, so lakes and edges decide what a seed shows; the aerial views are fogged (fog ends 52 to 88 blocks) and mostly show sky, the ground views carry the evidence.
+- Not built from the forest brief: tree-top bridges, wolf dens carved into trunks and root caves, giant mushrooms, a second leaf species (all trees share the ghostwood leaf; variety comes from shape, size and bark), rivers that cut through the forest (only ravines and the existing river valleys).
+- Cost not measured: giants and Rootfall trees write several thousand blocks each (about 0.5 per chunk in the Elder Wood); no chunk-generation timing was taken, only that the client tour showed one `Can't keep up` warning.
 - Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
 
 ## 4. Collisions

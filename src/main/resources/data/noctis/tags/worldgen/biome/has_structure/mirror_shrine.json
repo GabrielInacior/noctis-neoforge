@@ -15,6 +15,10 @@
     {
       "id": "noctis:spirit_fen",
       "required": false
+    },
+    {
+      "id": "noctis:mist_grove",
+      "required": false
     }
   ]
 }

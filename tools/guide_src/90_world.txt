@@ -52,17 +52,21 @@ img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
 
 @page limiar_biomes | cat=world | icon=spirit_pearl | see=limiar_world
 title: Biomes of the Threshold ¦ Biomas do Limiar
-summary: Eight surface biomes and the Gloam Caverns beneath. ¦ Oito biomas de superfície e as Cavernas Sombrias embaixo.
+summary: Twelve surface biomes, five of them forests, and the Gloam Caverns beneath. ¦ Doze biomas de superfície, cinco deles florestas, e as Cavernas Sombrias embaixo.
 Each biome has its own ground, relief and signature feature, so you can tell them apart at a glance. ¦ Cada bioma tem seu solo, relevo e característica marcante, então dá para distingui-los num relance.
 T| Biome ¦ Bioma | Share ¦ Parte | Relief ¦ Relevo | Signature ¦ Marca
-R| Moon Heath ¦ Charneca da Lua | 20% | Open, rolling ¦ Aberto e ondulado | Wolf totems, rune stones, standing stones, sparse pines ¦ Totens de lobo, pedras rúnicas, pedras eretas, pinheiros esparsos
-R| Standing Downs ¦ Colinas dos Menires | 18% | Rolling ¦ Ondulado | Moon triliths, wolf statues, polished plinths, monoliths ¦ Triliths da lua, estátuas de lobo, plintos polidos, monólitos
-R| Elder Wood ¦ Mata Ancestral | 17% | Rolling, forested ¦ Ondulado e florestal | Giant ancient ghostwood trees, fallen elders, glow-cap rings ¦ Árvores ancestrais gigantes de madeira-fantasma, anciãs caídas, anéis de cogumelos luminosos
-R| Gloam Marsh ¦ Pântano Sombrio | 8% | Flat, wet ¦ Plano e úmido | Willows, fallen logs, peat pools ¦ Salgueiros, troncos caídos, poças de turfa
-R| Howling Moors ¦ Brejos Uivantes | 9% | Rugged ¦ Acidentado | Kill cairns, bone litter, cold hearths, dead snags ¦ Montes de caça, ossos espalhados, fogueiras frias, troncos mortos
-R| Fang Cliffs ¦ Penhascos das Presas | 9% | Ranges ¦ Cordilheiras | Veins of mirror glass in the cliff faces ¦ Veios de vidro-espelho nas faces dos penhascos
-R| Spirit Fen ¦ Charco dos Espíritos | 6% | Flat with many pools ¦ Plano com muitas poças | Lanterns on fence stalks, wisp reeds ¦ Lanternas em hastes de cerca, juncos-fogo-fátuo
-R| Mirror Shallows ¦ Rasos do Espelho | 14% | Lakes and sand islands ¦ Lagos e ilhas de areia | Glass shards, silver-violet water ¦ Cacos de vidro, água prata-violeta
+R| Moon Heath ¦ Charneca da Lua | 3% | Open, rolling ¦ Aberto e ondulado | Wolf totems, rune stones, standing stones, a few pines ¦ Totens de lobo, pedras rúnicas, pedras eretas, poucos pinheiros
+R| Standing Downs ¦ Colinas dos Menires | 6% | Rolling ¦ Ondulado | Moon triliths, wolf statues, polished plinths, monoliths ¦ Triliths da lua, estátuas de lobo, plintos polidos, monólitos
+R| Elder Wood ¦ Mata Ancestral | 18% | Rolling, forested ¦ Ondulado e florestal | Giant elderwood trees of 56 to 103 blocks with buttress roots and hollow trunks, fallen giants, glow-cap rings ¦ Árvores gigantes de madeira-ancestral de 56 a 103 blocos com raízes-botaréu e troncos ocos, gigantes caídos, anéis de cogumelos luminosos
+R| Moonlit Pinewood ¦ Pinhal Lunar | 21% | Cold slopes ¦ Encostas frias | Tall moon pines with bare trunks, a few giants, fallen trunks, fireflies ¦ Pinheiros lunares altos de troncos nus, alguns gigantes, troncos caídos, vaga-lumes
+R| Fang Thicket ¦ Matagal das Presas | 6% | Flat, dense ¦ Plano e denso | Crooked thorn trees with hanging vines on black peat, wisp reeds ¦ Árvores de espinhos tortas com trepadeiras sobre turfa negra, juncos-fogo-fátuo
+R| Rootfall Hollow ¦ Vale das Raízes | 7% | Rugged, wet ¦ Acidentado e úmido | Trees that stand on arches of root you can walk under, glow caps ¦ Árvores sobre arcos de raiz por onde se anda, cogumelos luminosos
+R| Mist Grove ¦ Bosque de Névoa | 6% | Flat, wet ¦ Plano e úmido | Willows with curtains of leaves and vines, pools, fog from zero to fifty blocks ¦ Salgueiros com cortinas de folhas e trepadeiras, poças, névoa de zero a cinquenta blocos
+R| Gloam Marsh ¦ Pântano Sombrio | 2% | Flat, wet ¦ Plano e úmido | Willows, fallen logs, peat pools ¦ Salgueiros, troncos caídos, poças de turfa
+R| Howling Moors ¦ Brejos Uivantes | 4% | Rugged ¦ Acidentado | Kill cairns, bone litter, cold hearths, dead snags ¦ Montes de caça, ossos espalhados, fogueiras frias, troncos mortos
+R| Fang Cliffs ¦ Penhascos das Presas | 3% | Ranges ¦ Cordilheiras | Veins of mirror glass in the cliff faces ¦ Veios de vidro-espelho nas faces dos penhascos
+R| Spirit Fen ¦ Charco dos Espíritos | 4% | Flat with many pools ¦ Plano com muitas poças | Lanterns on fence stalks, wisp reeds ¦ Lanternas em hastes de cerca, juncos-fogo-fátuo
+R| Mirror Shallows ¦ Rasos do Espelho | 19% | Lakes and sand islands ¦ Lagos e ilhas de areia | Glass shards, silver-violet water ¦ Cacos de vidro, água prata-violeta
 R| Gloam Caverns ¦ Cavernas Sombrias | below ¦ abaixo | Caves ¦ Cavernas | Glow-caps, lanterns, moss ¦ Cogumelos luminosos, lanternas, musgo
 The shares are those of the world generator's climate. ¦ As partes são as do clima do gerador de mundo.
 

@@ -11,6 +11,10 @@
     {
       "id": "noctis:silverwood",
       "required": false
+    },
+    {
+      "id": "noctis:moon_pinewood",
+      "required": false
     }
   ]
 }

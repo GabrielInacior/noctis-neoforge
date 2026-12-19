@@ -63,181 +63,19 @@
               "parameters": {
                 "temperature": [
                   -1.0,
-                  -0.48
-                ],
-                "humidity": [
-                  -0.09,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.48
-                ],
-                "humidity": [
-                  -0.09,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.48
-                ],
-                "humidity": [
-                  -0.09,
-                  1.0
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.22
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.22
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.22
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
                   -0.02
                 ],
                 "humidity": [
-                  -0.09,
-                  0.11
+                  -1.0,
+                  -0.09
                 ],
                 "continentalness": [
                   -0.19,
                   1.2
                 ],
                 "erosion": [
-                  -0.2,
-                  0.45
+                  0.45,
+                  1.0
                 ],
                 "weirdness": [
                   -1.0,
@@ -255,16 +93,16 @@
                   -0.02
                 ],
                 "humidity": [
-                  -0.09,
-                  0.11
+                  -1.0,
+                  -0.09
                 ],
                 "continentalness": [
                   -0.19,
                   1.2
                 ],
                 "erosion": [
-                  -0.2,
-                  0.45
+                  0.45,
+                  1.0
                 ],
                 "weirdness": [
                   0.05,
@@ -282,87 +120,6 @@
                   -0.02
                 ],
                 "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  1.0
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  1.0
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  1.0
-                ],
-                "humidity": [
                   -1.0,
                   -0.09
                 ],
@@ -373,87 +130,6 @@
                 "erosion": [
                   0.45,
                   1.0
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  0.17,
-                  1.0
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  0.17,
-                  1.0
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:pale_heath",
-              "parameters": {
-                "temperature": [
-                  0.17,
-                  1.0
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
                 ],
                 "weirdness": [
                   -0.05,
@@ -545,7 +221,601 @@
               }
             },
             {
-              "biome": "noctis:shrine_downs",
+              "biome": "noctis:silverwood",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.55
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:silverwood",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.55
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:silverwood",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:silverwood",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:silverwood",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  1.0
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.55
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.55
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  1.0
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  -0.22
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  -0.22
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  -0.22
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  0.17,
+                  1.0
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  0.17,
+                  1.0
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moon_pinewood",
+              "parameters": {
+                "temperature": [
+                  0.17,
+                  1.0
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:fang_thicket",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:fang_thicket",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:fang_thicket",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:fang_thicket",
               "parameters": {
                 "temperature": [
                   -0.02,
@@ -572,7 +842,7 @@
               }
             },
             {
-              "biome": "noctis:shrine_downs",
+              "biome": "noctis:fang_thicket",
               "parameters": {
                 "temperature": [
                   -0.02,
@@ -599,23 +869,23 @@
               }
             },
             {
-              "biome": "noctis:shrine_downs",
+              "biome": "noctis:fang_thicket",
               "parameters": {
                 "temperature": [
                   -0.02,
                   1.0
                 ],
                 "humidity": [
-                  -0.09,
-                  0.11
+                  -1.0,
+                  -0.09
                 ],
                 "continentalness": [
                   -0.19,
                   1.2
                 ],
                 "erosion": [
-                  -0.2,
-                  0.45
+                  0.45,
+                  1.0
                 ],
                 "weirdness": [
                   -1.0,
@@ -626,104 +896,23 @@
               }
             },
             {
-              "biome": "noctis:shrine_downs",
+              "biome": "noctis:fang_thicket",
               "parameters": {
                 "temperature": [
                   -0.02,
                   1.0
                 ],
                 "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:shrine_downs",
-              "parameters": {
-                "temperature": [
-                  -0.02,
-                  1.0
-                ],
-                "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:silverwood",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  1.0
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
                   -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:silverwood",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  1.0
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
+                  -0.09
                 ],
                 "continentalness": [
                   -0.19,
                   1.2
                 ],
                 "erosion": [
-                  -0.2,
-                  0.45
+                  0.45,
+                  1.0
                 ],
                 "weirdness": [
                   0.05,
@@ -734,23 +923,23 @@
               }
             },
             {
-              "biome": "noctis:silverwood",
+              "biome": "noctis:fang_thicket",
               "parameters": {
                 "temperature": [
-                  -0.22,
+                  -0.02,
                   1.0
                 ],
                 "humidity": [
-                  0.11,
-                  1.0
+                  -1.0,
+                  -0.09
                 ],
                 "continentalness": [
                   0.55,
                   1.2
                 ],
                 "erosion": [
-                  -0.2,
-                  0.45
+                  0.45,
+                  1.0
                 ],
                 "weirdness": [
                   -0.05,
@@ -761,14 +950,14 @@
               }
             },
             {
-              "biome": "noctis:silverwood",
+              "biome": "noctis:rootfall",
               "parameters": {
                 "temperature": [
-                  -0.02,
+                  -0.22,
                   1.0
                 ],
                 "humidity": [
-                  0.11,
+                  -0.09,
                   1.0
                 ],
                 "continentalness": [
@@ -788,14 +977,14 @@
               }
             },
             {
-              "biome": "noctis:silverwood",
+              "biome": "noctis:rootfall",
               "parameters": {
                 "temperature": [
-                  -0.02,
+                  -0.22,
                   1.0
                 ],
                 "humidity": [
-                  0.11,
+                  -0.09,
                   1.0
                 ],
                 "continentalness": [
@@ -809,6 +998,357 @@
                 "weirdness": [
                   0.05,
                   1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:rootfall",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -1.0,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.55
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.03
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.03
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.02
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  0.03,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.02
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  0.03,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.02
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  -0.02
+                ],
+                "humidity": [
+                  -1.0,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.55
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  -0.02
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.03
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  -0.02
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -0.19,
+                  0.03
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_grove",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
                 ],
                 "depth": 0.0,
                 "offset": 0.0
@@ -818,8 +1358,8 @@
               "biome": "noctis:gloam_marsh",
               "parameters": {
                 "temperature": [
-                  -1.0,
-                  -0.02
+                  -0.48,
+                  -0.22
                 ],
                 "humidity": [
                   -1.0,
@@ -854,11 +1394,11 @@
                 ],
                 "continentalness": [
                   -0.19,
-                  1.2
+                  0.03
                 ],
                 "erosion": [
-                  -0.2,
-                  0.45
+                  0.45,
+                  1.0
                 ],
                 "weirdness": [
                   -1.0,
@@ -881,6 +1421,60 @@
                 ],
                 "continentalness": [
                   -0.19,
+                  0.03
+                ],
+                "erosion": [
+                  0.45,
+                  1.0
+                ],
+                "weirdness": [
+                  0.05,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:wraith_moors",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -1.0,
+                  -0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:wraith_moors",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
                   1.2
                 ],
                 "erosion": [
@@ -896,131 +1490,50 @@
               }
             },
             {
-              "biome": "noctis:gloam_marsh",
+              "biome": "noctis:wraith_moors",
               "parameters": {
                 "temperature": [
-                  -0.48,
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  0.45
+                ],
+                "weirdness": [
+                  -0.05,
+                  0.05
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:wraith_moors",
+              "parameters": {
+                "temperature": [
+                  -1.0,
                   -0.22
                 ],
                 "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:gloam_marsh",
-              "parameters": {
-                "temperature": [
-                  -0.48,
-                  -0.02
-                ],
-                "humidity": [
-                  -0.09,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
                   -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:gloam_marsh",
-              "parameters": {
-                "temperature": [
-                  -0.48,
-                  -0.02
-                ],
-                "humidity": [
-                  -0.09,
-                  1.0
+                  -0.09
                 ],
                 "continentalness": [
                   -0.19,
-                  1.2
+                  0.55
                 ],
                 "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:gloam_marsh",
-              "parameters": {
-                "temperature": [
-                  -0.48,
-                  -0.02
-                ],
-                "humidity": [
-                  -0.09,
-                  1.0
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  0.45,
-                  1.0
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
                   -1.0,
-                  -0.48
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
+                  -0.2
                 ],
                 "weirdness": [
                   -1.0,
@@ -1035,61 +1548,7 @@
               "parameters": {
                 "temperature": [
                   -1.0,
-                  -0.48
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.48
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -0.2,
-                  0.45
-                ],
-                "weirdness": [
-                  -0.05,
-                  0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.02
+                  -0.22
                 ],
                 "humidity": [
                   -1.0,
@@ -1097,303 +1556,6 @@
                 ],
                 "continentalness": [
                   -0.19,
-                  0.03
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.02
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  -0.19,
-                  0.03
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.02
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  0.03
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  -0.02
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  -0.19,
-                  0.03
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  1.0
-                ],
-                "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  -0.19,
-                  0.03
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  1.0
-                ],
-                "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  -0.19,
-                  0.03
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  -0.02
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  0.03,
-                  0.55
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  -0.02
-                ],
-                "humidity": [
-                  -1.0,
-                  -0.09
-                ],
-                "continentalness": [
-                  0.03,
-                  0.55
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  -0.02
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  0.03,
-                  0.55
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  -0.02
-                ],
-                "humidity": [
-                  0.11,
-                  1.0
-                ],
-                "continentalness": [
-                  0.03,
-                  0.55
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  1.0
-                ],
-                "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  0.03,
-                  0.55
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
-                  -0.05
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:wraith_moors",
-              "parameters": {
-                "temperature": [
-                  -0.22,
-                  1.0
-                ],
-                "humidity": [
-                  -0.09,
-                  0.11
-                ],
-                "continentalness": [
-                  0.03,
                   0.55
                 ],
                 "erosion": [
@@ -1413,14 +1575,41 @@
               "parameters": {
                 "temperature": [
                   -1.0,
-                  -0.22
+                  1.0
                 ],
                 "humidity": [
                   -1.0,
-                  1.0
+                  0.11
                 ],
                 "continentalness": [
-                  0.03,
+                  0.55,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:glass_cliffs",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  -0.02
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -0.19,
                   0.55
                 ],
                 "erosion": [
@@ -1439,15 +1628,15 @@
               "biome": "noctis:glass_cliffs",
               "parameters": {
                 "temperature": [
-                  -1.0,
-                  -0.22
+                  -0.22,
+                  -0.02
                 ],
                 "humidity": [
                   -1.0,
-                  1.0
+                  -0.09
                 ],
                 "continentalness": [
-                  0.03,
+                  -0.19,
                   0.55
                 ],
                 "erosion": [
@@ -1456,33 +1645,6 @@
                 ],
                 "weirdness": [
                   0.05,
-                  1.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "noctis:glass_cliffs",
-              "parameters": {
-                "temperature": [
-                  -1.0,
-                  1.0
-                ],
-                "humidity": [
-                  -1.0,
-                  1.0
-                ],
-                "continentalness": [
-                  0.55,
-                  1.2
-                ],
-                "erosion": [
-                  -1.0,
-                  -0.2
-                ],
-                "weirdness": [
-                  -1.0,
                   1.0
                 ],
                 "depth": 0.0,
@@ -1524,7 +1686,7 @@
                   1.0
                 ],
                 "humidity": [
-                  -0.09,
+                  0.11,
                   1.0
                 ],
                 "continentalness": [
@@ -1551,7 +1713,7 @@
                   1.0
                 ],
                 "humidity": [
-                  -0.09,
+                  0.11,
                   1.0
                 ],
                 "continentalness": [
@@ -1578,7 +1740,7 @@
                   1.0
                 ],
                 "humidity": [
-                  -0.09,
+                  0.11,
                   1.0
                 ],
                 "continentalness": [

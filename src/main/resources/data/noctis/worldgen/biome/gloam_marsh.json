@@ -63,7 +63,9 @@
     [],
     [
       "noctis:limiar/standing_stones",
-      "noctis:limiar/bone_litter"
+      "noctis:limiar/bone_litter",
+      "noctis:limiar/tors_few",
+      "noctis:limiar/pack_trails_few"
     ],
     [],
     [
@@ -90,7 +92,10 @@
       "noctis:limiar/marsh_willows",
       "noctis:limiar/marsh_flora",
       "noctis:limiar/glow_cap_rings",
-      "noctis:limiar/marsh_logs"
+      "noctis:limiar/marsh_logs",
+      "noctis:limiar/moonflower_fields",
+      "noctis:limiar/willows_few",
+      "noctis:limiar/fallen_giants_few"
     ],
     []
   ],

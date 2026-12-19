@@ -29,9 +29,9 @@ S.COL[:0] = [('frost_tent', (150, 120, 90)), ('fur_block', (120, 96, 72)), ('bon
              ('frost_moon', (200, 215, 240)), ('bone_totem', (214, 206, 184)), ('sharpened_stake', (110, 84, 64)), ('frost_lamp_shroom', (120, 200, 190))]
 
 BIOMES = {
-    'pack_camp': ['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood'],
-    'moon_shrine': ['wraith_moors', 'pale_heath', 'glass_cliffs'],
-    'wolf_den': ['wraith_moors', 'silverwood', 'glass_cliffs'],
+    'pack_camp': ['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood', 'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove'],
+    'moon_shrine': ['wraith_moors', 'pale_heath', 'glass_cliffs', 'moon_pinewood', 'silverwood', 'mist_grove'],
+    'wolf_den': ['wraith_moors', 'silverwood', 'glass_cliffs', 'rootfall', 'fang_thicket', 'moon_pinewood'],
 }
 SETS = {'limiar_packs': ([('pack_camp', 3), ('moon_shrine', 2), ('wolf_den', 2)], 52, 30, 71140010)}
 G = 3

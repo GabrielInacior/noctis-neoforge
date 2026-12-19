@@ -28,7 +28,7 @@
     "lava_level": {
       "above_bottom": 8
     },
-    "probability": 0.008,
+    "probability": 0.02,
     "replaceable": "#noctis:limiar_carver_replaceables",
     "shape": {
       "distance_factor": {
@@ -44,7 +44,7 @@
       "thickness": {
         "type": "minecraft:trapezoid",
         "min": 0.0,
-        "max": 6.0,
+        "max": 5.0,
         "plateau": 3.0
       },
       "vertical_radius_center_factor": 0.0,
@@ -59,10 +59,10 @@
     "y": {
       "type": "minecraft:uniform",
       "min_inclusive": {
-        "absolute": 10
+        "absolute": 40
       },
       "max_inclusive": {
-        "absolute": 70
+        "absolute": 100
       }
     },
     "yScale": 3.0

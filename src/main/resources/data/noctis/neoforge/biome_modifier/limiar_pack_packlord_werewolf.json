@@ -2,7 +2,9 @@
   "type": "neoforge:add_spawns",
   "biomes": [
     "noctis:wraith_moors",
-    "noctis:silverwood"
+    "noctis:silverwood",
+    "noctis:fang_thicket",
+    "noctis:rootfall"
   ],
   "spawners": {
     "type": "noctis:packlord_werewolf",

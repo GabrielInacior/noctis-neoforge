@@ -40,6 +40,7 @@ final class Wonders {
     reg("skull_heap", Wonders::skullHeap);
     reg("tor", Wonders::tor);
     reg("pack_trail", Wonders::packTrail);
+    Forest.init();
   }
 
   interface Placer {

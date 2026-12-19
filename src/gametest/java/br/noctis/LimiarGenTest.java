@@ -25,7 +25,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 final class LimiarGenTest {
   private LimiarGenTest() {}
 
-  static final String[] SURFACE = {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows"};
+  static final String[] SURFACE = {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove"};
   /** The wraith-kin of the other dimensions that the Limiar also haunts. */
   static final Set<String> REUSED = Set.of("wailing_spirit", "grave_herald", "crypt_archer", "grave_knight", "young_werewolf", "wild_werewolf", "scarred_werewolf", "packlord_werewolf");
 
@@ -87,7 +87,7 @@ final class LimiarGenTest {
         }
       test.assertTrue(kinds.size() >= 3, "Limiar biome with fewer than 3 kinds of spirit: " + name + " " + kinds);
     }
-    test.assertTrue(checked == 9, "Limiar biomes: " + checked);
+    test.assertTrue(checked == 13, "Limiar biomes: " + checked);
     for (String own : ownKinds) {
       var egg = BuiltInRegistries.ITEM.getValue(id(own + "_spawn_egg"));
       test.assertTrue(egg != Items.AIR, "Spawn egg missing for " + own);
@@ -96,7 +96,7 @@ final class LimiarGenTest {
     // The blocks exist: soil is dirt for the saplings, gloamstone hosts the vanilla ores and is carved like stone.
     for (String b : new String[] {"twilight_sod", "silver_turf", "heather_turf", "silverwood_duff", "gloam_peat", "gloam_loam", "pale_gravel", "mirror_sand", "gloamstone", "cobbled_gloamstone", "polished_gloamstone", "gloamstone_bricks",
         "chiseled_gloamstone", "ghostwood_log", "stripped_ghostwood_log", "ghostwood_planks", "ghostwood_leaves", "ghostwood_sapling", "silverbloom", "wisp_reed", "spirit_lantern",
-        "glow_caps", "mist_moss", "mirror_glass", "mirror_glass_pane", "mirror_monolith", "spirit_lamp", "spirit_quartz_ore", "mirror_silver_ore"})
+        "glow_caps", "mist_moss", "mirror_glass", "mirror_glass_pane", "mirror_monolith", "spirit_lamp", "spirit_quartz_ore", "mirror_silver_ore", "elderwood_log", "moon_fern", "moon_vine"})
       test.assertTrue(Flora.block(b) != net.minecraft.world.level.block.Blocks.AIR && BuiltInRegistries.ITEM.getValue(id(b)) != Items.AIR, "Limiar block or item missing: " + b);
     for (String i : new String[] {"spirit_quartz", "mirror_silver", "spirit_pearl"})
       test.assertTrue(BuiltInRegistries.ITEM.getValue(id(i)) != Items.AIR, "Limiar material missing: " + i);
@@ -122,6 +122,8 @@ final class LimiarGenTest {
     craft(test, recipes, level, "ghostwood_trapdoor", 2, "ghostwood_planks", "###", "###");
     craft(test, recipes, level, "mirror_glass_pane", 16, "mirror_glass", "###", "###");
     var planks = recipes.getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(1, 1, List.of(new ItemStack(BuiltInRegistries.ITEM.getValue(id("ghostwood_log"))))), level);
+    var elder = recipes.getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(1, 1, List.of(new ItemStack(BuiltInRegistries.ITEM.getValue(id("elderwood_log"))))), level);
+    test.assertTrue(elder.isPresent(), "An elderwood log makes planks");
     test.assertTrue(planks.isPresent() && planks.get().value().assemble(CraftingInput.of(1, 1, List.of(new ItemStack(BuiltInRegistries.ITEM.getValue(id("ghostwood_log")))))).getCount() == 4
         && planks.get().value().assemble(CraftingInput.of(1, 1, List.of(new ItemStack(BuiltInRegistries.ITEM.getValue(id("ghostwood_log")))))).is(BuiltInRegistries.ITEM.getValue(id("ghostwood_planks"))), "A ghostwood log makes four planks");
     var glass = recipes.getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(3, 2, List.of(new ItemStack(Items.GLASS), new ItemStack(Items.GLASS), new ItemStack(Items.GLASS),
