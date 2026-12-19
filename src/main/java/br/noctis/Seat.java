@@ -345,6 +345,7 @@ final class Seat {
   static void fell(Dread.Boss b, ServerLevel l, DamageSource source) {
     var s = of(b);
     if (s == null) return;
+    Verdict.fell(b, l);
     boolean seat = is(b);
     var d = Nemesis.data(l.getServer());
     ServerPlayer first = null;
@@ -485,7 +486,7 @@ final class Seat {
         int x = (int) Math.floor(p.getX() + Math.cos(a) * ring), z = (int) Math.floor(p.getZ() + Math.sin(a) * ring);
         for (int dy = 4; dy >= -6; dy--) {
           var at = new BlockPos(x, (int) Math.floor(p.getY()) + dy, z);
-          if (!l.isLoaded(at) || !l.getBlockState(at).isAir() || !l.getBlockState(at.above()).isAir() || !l.getBlockState(at.below()).blocksMotion() || !l.getFluidState(at.below()).isEmpty()) continue;
+          if (!l.isLoaded(at) || !l.isPositionEntityTicking(at) || !l.getBlockState(at).isAir() || !l.getBlockState(at.above()).isAir() || !l.getBlockState(at.below()).blocksMotion() || !l.getFluidState(at.below()).isEmpty()) continue;
           double score = 1 - Math.abs(k) / 6.0 - ring / 40.0;
           if (score > top) {
             top = score;
@@ -510,9 +511,11 @@ final class Seat {
     var s = hunter(p);
     var pos = ahead(l, p);
     if (pos == null) return false;
+    var boss = Dread.spawn(l, pos, s.kind(), p);
+    // a place where the world refuses a new entity does not spend the night
+    if (boss == null || boss.isRemoved()) return false;
     tag.putInt(HUNT, nights - 1);
     tag.putLong(HUNT_NEXT, Noctis.now(p) + 24000);
-    Dread.spawn(l, pos, s.kind(), p);
     Noctis.say(p, nights > 1 ? SeatText.hunt(s, nights - 1) : SeatText.huntLast(s));
     if (nights == 1) {
       var d = Nemesis.data(l.getServer());

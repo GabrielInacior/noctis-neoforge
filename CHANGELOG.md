@@ -1,5 +1,17 @@
 # Changelog
 
+## The Compact, Phase 4 (part 2): the Verdict and the Corona (19/12/2026)
+
+A vampire can now finish the story. Status per item is in `docs/TESTING.md`.
+
+- **The Verdict** (`Verdict`, scripts `oath_vesper|strigoi|lilin|draugr_verdict` in `tools/dialogue_src/scenes_verdict.py`). A vampire sworn to an Elder who holds the other three Tesserae and not that Elder's own finds the Verdict, in place of the usual talk, at that Elder's altar in the Hall. The Echo speaks in the Elder's voice; each Elder has her own secret (the girl in the stable, the loaf on the step, the word "we", the horse that was a gift) and her own want. Three defining, confirmed answers:
+  - **Take it** (patricide): after the Echo's last words it steps down as the Elder's own boss, with the Elder's own kit, in the Hall; the Hall's damage rule is lifted for 10 minutes or until the fight ends (`Hall.hurt` asks `Verdict.lifted`). The Tessera is Slain; the oath is broken for good: the Echo never answers again (`orphaned`), the scholars of the line refuse foreign lessons (`Lessons.refusal`), the House is Orphaned as for any kill (empty Prince seat, Avenger, bounty). The fight is swept if the player leaves, dies or logs out.
+  - **Use the secret**: Tessera Stolen, the Elder is marked Robbed, the Prince remembers who knew and carries a bounty, the Echo is deaf for seven days (lessons closed too).
+  - **Say what she wanted**: Tessera Given, the House is kin (abdication follows as in Phase 3), esteem with the House, the Echo is a portrait.
+- **The Corona** completes when the fourth Tessera is held, however it came (`Compact.award` calls `Verdict.corona`): a message, a sound, a boss-share of experience, the flag `compact_vampire_done` and an ending read from the four (two or more Slain: the Tyrant; else two or more Stolen: the Hidden Hand; else the Concord), stored as `compactEnd` and shown by `/noctis nemesis compact show`.
+- **Not built (kept in the plan):** the Vault and its three deeds (Reign, Release, Mend), the unique passive and the heirloom of the Given path, a Manifest portrait that changes, the Verdict for the other Elders' pacts, the Gehena homecoming scene. The tally epithet is only the ending name.
+- Tests: `VerdictTest` (new). Network: no payload changed (registrar stays 10). Other languages carry English for the new strings.
+
 ## The Compact, Phase 4 (part 1): Rada, Naamah and Steinar, the heir and the Orphaned (19/12/2026)
 
 The three other vampire Elders now have Seats you can reach, a Court from their chart, three paths and a kit of their own; the Phase 3 loose ends are real; the Maren hunt no longer spawns behind you. The Verdict in the Hall is a later commit. Status per item is in `docs/TESTING.md`.

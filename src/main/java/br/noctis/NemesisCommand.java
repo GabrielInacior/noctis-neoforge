@@ -105,6 +105,8 @@ final class NemesisCommand {
       var line = new StringBuilder();
       for (int i = 0; i < Bloodline.LINES.length; i++)
         if (Compact.how(p, i) != Compact.NONE) line.append(Bloodline.LINES[i].id()).append(' ').append(Compact.id(Compact.how(p, i))).append(" (bond ").append(Compact.bond(p, i)).append(")  ");
+      int end = Noctis.data(p).getIntOr(Verdict.ENDING, 0);
+      if (end != 0) line.append(" ending ").append(end);
       say(src, Component.literal(line.length() == 0 ? "No Tessera yet." : line.toString().trim()));
       return Compact.count(p);
     } catch (CommandSyntaxException e) {

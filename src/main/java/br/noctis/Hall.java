@@ -155,6 +155,7 @@ final class Hall {
     events.addListener(Hall::placing);
     events.addListener(Hall::hurt);
     SeatArena.init();
+    Verdict.init();
   }
 
   /** An oath altar: faces the hall, and opens the conversation with its bloodline's Elder when used. */
@@ -375,7 +376,7 @@ final class Hall {
   }
 
   static void hurt(LivingIncomingDamageEvent e) {
-    if (e.getEntity() instanceof Player p && inHall(p)) e.setCanceled(true);
+    if (e.getEntity() instanceof Player p && inHall(p) && !Verdict.lifted(p)) e.setCanceled(true);
   }
 
   // ------------------------------------------------------------------ building

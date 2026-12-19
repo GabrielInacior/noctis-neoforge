@@ -100,6 +100,7 @@ final class Compact {
     // a Slain Tessera was already paid by the kill itself; the quiet paths pay the boss share here, once
     if (how != SLAIN) Web.gainXp(p, (int) Math.round(Web.need(Web.level(p)) * Web.BOSS_SHARE));
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), SoundSource.PLAYERS, 1.2f, 1.3f);
+    Verdict.corona(p);
     return true;
   }
 

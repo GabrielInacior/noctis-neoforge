@@ -483,6 +483,7 @@ public final class PactTest {
     MoleTest.run(test);
     SuccessionTest.run(test);
     ElderSeatTest.run(test);
+    VerdictTest.run(test);
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     NemesisTest.run(test, p);

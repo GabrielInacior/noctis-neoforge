@@ -263,8 +263,8 @@ final class MoleTest {
     var guard = level.getEntitiesOfClass(Dread.Boss.class, p.getBoundingBox().inflate(96));
     for (var g : guard) g.discard();
     // the hunt needs somewhere to stand in front of the player: a floor of stone under the open air around them
-    for (int dx = -16; dx <= 16; dx++)
-      for (int dz = -16; dz <= 16; dz++) {
+    for (int dx = -30; dx <= 30; dx++)
+      for (int dz = -30; dz <= 30; dz++) {
         var floor = p.blockPosition().offset(dx, -1, dz);
         level.setBlock(floor, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
         level.setBlock(floor.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);

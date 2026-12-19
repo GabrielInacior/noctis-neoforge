@@ -1,5 +1,12 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 4 (parte 2): o Veredito e a Corona
+
+- **O que**: `Verdict` (Veredito no altar do Ancião jurado: matar, trair com o segredo, dizer o que ele queria), `Elders.open` escolhe a fase `verdict`, `Hall.hurt` pergunta `Verdict.lifted`, `Lessons.refusal` fecha lições a quem foi órfão ou surdo, `Compact.award` chama `Verdict.corona` (finais Tirano, Mão Oculta, Concórdia), cena `verdict`, `VerdictTest`.
+- **Rede**: nenhuma mudança.
+- **Fora desta parte**: Cofre e os três feitos, passiva única e herança do caminho "Dada", Veredito das outras pactos, cena de volta a Gehena.
+- **Reproduzir**: `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=verdict`, `/noctis nemesis compact grant`.
+
 ## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 4 (parte 1): Rada, Naamah, Steinar, herdeiro e Órfãos
 
 - **O que**: `Seat` generalizado por `Spec` (quatro Anciãos), `SeatArena` (salas de bolso na dimensão do Salão abertas por Cellar Key, Verdant Seal e Unpaid Writ, só em Gehena), `SeatKit` (arsenal de cada um), `SeatText`, `Dread` tipos 10 a 12, escolha do herdeiro (`@heir`), coroa na pirâmide de Clãs, Órfãos (trono vazio por 3 dias, Vingador), correção da caçada de Maren (`Seat.ahead`), itens, rigs, sons, ovos, diálogos `scenes_elder_*.py`.
