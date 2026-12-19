@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -32,6 +33,13 @@ final class Wonders {
     reg("rime_spike", Wonders::rimeSpike);
     reg("flesh_pillar", Wonders::fleshPillar);
     reg("fallen_bone", Wonders::fallenBone);
+    reg("gothic_arch", Wonders::gothicArch);
+    reg("gallows", Wonders::gallows);
+    reg("dead_tree", Wonders::deadTree);
+    reg("blood_vein", Wonders::bloodVein);
+    reg("skull_heap", Wonders::skullHeap);
+    reg("tor", Wonders::tor);
+    reg("pack_trail", Wonders::packTrail);
   }
 
   interface Placer {
@@ -151,11 +159,11 @@ final class Wonders {
     String bio = biome(l, origin);
     String top, soil, rock, crystal;
     if (bio.contains("ivory")) {
-      top = "pale_sod"; soil = "pale_loam"; rock = "ivorite"; crystal = "pale_crystal";
+      top = "crimson_moss"; soil = "charnel_loam"; rock = "ivorite"; crystal = "vein_crystal";
     } else if (bio.contains("spire")) {
       top = "nightstone"; soil = "spirestone"; rock = "gloomglass"; crystal = "void_crystal";
     } else if (bio.contains("mirror")) {
-      top = "glimmer_sod"; soil = "silver_loam"; rock = "mirrorstone"; crystal = "pale_crystal";
+      top = "crimson_moss"; soil = "blood_mud"; rock = "nightstone"; crystal = "vein_crystal";
     } else if (bio.contains("charnel")) {
       top = "gore_sod"; soil = "charnel_loam"; rock = "bone_mass"; crystal = "vein_crystal";
     } else {
@@ -174,18 +182,18 @@ final class Wonders {
           for (int k = 1; k <= 1 + r.nextInt(4); k++) set(l, center.offset(x, -depth - k, z), b(r.nextBoolean() ? "ghostroot" : bio.contains("charnel") ? "sinew_vine" : "blood_vine"));
       }
     set(l, center.above(), b(crystal));
-    set(l, center.offset(1, 1, -1), b(bio.contains("spire") ? "void_orchid" : bio.contains("ivory") ? "marrowlight" : bio.contains("mirror") ? "mirror_lotus" : "bloodbell"));
+    set(l, center.offset(1, 1, -1), b(bio.contains("spire") ? "void_orchid" : bio.contains("ivory") ? "marrowlight" : "bloodbell"));
     return true;
   }
 
   /** A tall spire of glowing crystal ringed with smaller shards. */
   static boolean spire(WorldGenLevel l, BlockPos origin, RandomSource r) {
     String bio = biome(l, origin);
-    String crystal = bio.contains("vein") || bio.contains("thorn") || bio.contains("sanguine") || bio.contains("maw") ? "vein"
-        : bio.contains("frozen") || bio.contains("glacier") ? "rime" : bio.contains("ember") ? "ember" : bio.contains("spire") ? "void" : "pale";
+    String crystal = bio.contains("vein") || bio.contains("thorn") || bio.contains("sanguine") || bio.contains("maw") || bio.contains("glacier") || bio.contains("mirror")
+        || bio.contains("dune") || bio.contains("salt") ? "vein" : bio.contains("frozen") ? "rime" : bio.contains("ember") ? "ember" : bio.contains("spire") ? "void" : "pale";
     var block = b(crystal + "_crystal_block");
     var collar = b(crystal.equals("void") ? "weeping_gloomglass" : crystal.equals("ember") ? "ember_magma" : crystal.equals("rime") ? "wailing_ice"
-        : crystal.equals("vein") ? "veined_flesh" : "hollowstone");
+        : crystal.equals("vein") ? (bio.contains("glacier") ? "frozen_blood" : "veined_flesh") : "hollowstone");
     var base = ground(l, origin);
     int h = 10 + r.nextInt(14);
     for (int y = -2; y < h; y++) {
@@ -345,10 +353,10 @@ final class Wonders {
         for (int z = -rad; z <= rad; z++) {
           double d = Math.sqrt(x * x + z * z);
           if (d > w + r.nextDouble() * .4) continue;
-          force(l, base.offset(cx + x, y, cz + z), d < .7 && y % 4 != 3 ? b("wailing_ice") : b("packed_sorrow_ice"));
+          force(l, base.offset(cx + x, y, cz + z), d < .7 && y % 4 != 3 ? b("vein_crystal_block") : b("frozen_blood"));
         }
     }
-    for (int i = 0; i < 5; i++) dress(l, base.offset(r.nextInt(9) - 4, 1, r.nextInt(9) - 4), b(r.nextBoolean() ? "rime_crystal" : "rime_bloom"));
+    for (int i = 0; i < 5; i++) dress(l, base.offset(r.nextInt(9) - 4, 1, r.nextInt(9) - 4), b(r.nextBoolean() ? "vein_crystal" : "clotbloom"));
     return true;
   }
 
@@ -402,6 +410,233 @@ final class Wonders {
       if (Math.abs(i - crack) <= 1) force(l, base.offset(xAxis ? i : 0, 1, xAxis ? 0 : i), b("marrow_block"));
     }
     strew(l, base.offset(xAxis ? len / 2 : 0, 1, xAxis ? 0 : len / 2), r, len / 2 + 2, 10, biome(l, origin).contains("charnel"));
+    return true;
+  }
+
+  /** The stone of a biome's masonry: ruins in every region are built of the rock the region is cut from. */
+  static String stone(String bio) {
+    return bio.contains("weeping") ? "gravemire" : bio.contains("sanguine") ? "bloodcoral_rock" : bio.contains("charnel") ? "catacomb_slate"
+        : bio.contains("ivory") ? "ivorite" : bio.contains("mirror") ? "veinrock" : bio.contains("ember") ? "cinderslate" : bio.contains("spire") ? "spirestone"
+        : bio.contains("salt") ? "saltstone" : "rosestone";
+  }
+
+  static String deadWood(String bio) {
+    return bio.contains("ivory") || bio.contains("salt") ? "bonewood" : bio.contains("dune") ? "dunecypress" : bio.contains("weeping") ? "mournwood"
+        : bio.contains("ember") ? "cinderwood" : "thornwood";
+  }
+
+  /** A pointed arch of a fallen cathedral: two clustered piers, a ring of stairs-and-blocks, half of it gone, a chain and a lantern at the apex. */
+  static boolean gothicArch(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    String bio = biome(l, origin), st = stone(bio);
+    boolean xAxis = r.nextBoolean();
+    var base = anchor(l, origin, xAxis, 9).offset(xAxis ? 1 : 0, 0, xAxis ? 0 : 1);
+    if (!l.getBlockState(base.below()).isSolid()) return false;
+    var bricks = b(st + "_bricks");
+    var plain = b(st);
+    int span = 6, h = 6 + r.nextInt(2);
+    boolean ruinedRight = r.nextInt(3) > 0;
+    int[][] ring = {{1, -1}, {1, 0}, {2, 0}, {2, 1}, {3, 1}, {3, 2}, {4, 1}, {4, 0}, {5, 0}, {5, -1}};
+    for (int side = 0; side < 2; side++) {
+      int u0 = side == 0 ? 0 : span;
+      int top = side == 1 && ruinedRight ? h - 2 - r.nextInt(2) : h;
+      for (int w = 0; w < 2; w++)
+        for (int y = -3; y < top; y++) {
+          var p = base.offset(xAxis ? u0 : w, y, xAxis ? w : u0);
+          force(l, p, y == top - 1 || y < 1 ? plain : y % 3 == 2 ? plain : bricks);
+        }
+    }
+    int apexU = -1;
+    for (int[] c : ring) {
+      boolean gone = (ruinedRight && c[0] >= 3 && (c[0] > 3 || r.nextInt(3) > 0)) || (r.nextInt(5) == 0 && c[1] > 0);
+      if (gone) continue;
+      for (int w = 0; w < 2; w++) {
+        var p = base.offset(xAxis ? c[0] : w, h + c[1], xAxis ? w : c[0]);
+        force(l, p, c[1] == 2 || c[1] == 1 && c[0] == 3 ? plain : bricks);
+        if (r.nextInt(4) == 0) set(l, p.below(), b("blood_vine"));
+      }
+      if (c[0] == 3 && c[1] == 1) apexU = c[0];
+    }
+    if (apexU >= 0) {
+      var a = base.offset(xAxis ? apexU : 0, h, xAxis ? 0 : apexU);
+      force(l, a, Blocks.IRON_CHAIN.defaultBlockState());
+      force(l, a.below(), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+    }
+    strew(l, base.offset(xAxis ? 3 : 1, 0, xAxis ? 1 : 3), r, 5, 7, true);
+    return true;
+  }
+
+  /** A gallows: post and beam of black timber, two chains, a lantern on one and a cage of skulls on the other. */
+  static boolean gallows(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    var base = ground(l, origin);
+    if (!l.getBlockState(base.below()).isSolid()) return false;
+    String wood = deadWood(biome(l, origin));
+    var d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+    int h = 6 + r.nextInt(2);
+    for (int y = -2; y < h; y++) force(l, base.above(y), axis(wood + "_log", Direction.Axis.Y));
+    for (int i = 1; i <= 4; i++) force(l, base.above(h).relative(d, i), axis(wood + "_log", d.getAxis()));
+    force(l, base.above(h), axis(wood + "_log", Direction.Axis.Y));
+    force(l, base.above(h - 1).relative(d), b(wood + "_stairs").trySetValue(net.minecraft.world.level.block.StairBlock.FACING, d.getOpposite())
+        .trySetValue(net.minecraft.world.level.block.StairBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+    var chain = Blocks.IRON_CHAIN.defaultBlockState();
+    var lamp = base.above(h).relative(d, 2);
+    for (int j = 1; j <= 3; j++) force(l, lamp.below(j), chain);
+    force(l, lamp.below(4), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+    var cage = base.above(h).relative(d, 4);
+    for (int j = 1; j <= 2; j++) force(l, cage.below(j), chain);
+    force(l, cage.below(3), b("skull_pile"));
+    for (var q : Direction.Plane.HORIZONTAL) dress(l, base.relative(q, 1 + r.nextInt(2)), b(r.nextBoolean() ? "scattered_bones" : "blood_splatter"));
+    dress(l, base.relative(d.getClockWise(), 2), b("skeleton_remains"));
+    return true;
+  }
+
+  /** A bare, twisted tree: a leaning trunk, hooked limbs, roots gripping the ground and a few vines of blood. */
+  static boolean deadTree(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    var base = ground(l, origin);
+    if (!l.getBlockState(base.below()).isSolid()) return false;
+    String bio = biome(l, origin), wood = deadWood(bio);
+    int h = 5 + r.nextInt(6);
+    int cx = base.getX(), cz = base.getZ(), dx = r.nextInt(3) - 1, dz = r.nextInt(3) - 1;
+    for (int y = -1; y < h; y++) {
+      if (y > 1 && y % 3 == 0 && r.nextInt(2) == 0) {
+        force(l, new BlockPos(cx, base.getY() + y, cz), axis(wood + "_log", Direction.Axis.Y));
+        if (r.nextBoolean()) cx += dx; else cz += dz;
+      }
+      force(l, new BlockPos(cx, base.getY() + y, cz), axis(wood + "_log", Direction.Axis.Y));
+    }
+    var top = new BlockPos(cx, base.getY() + h - 1, cz);
+    // a thick foot: the trunk spreads over a second block for its first two layers
+    var foot = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+    for (int y = 0; y < 2; y++) set(l, base.above(y).relative(foot), axis(wood + "_log", Direction.Axis.Y));
+    // limbs: they leave the trunk low and climb, hooking upward; the crown splits in two
+    for (int k = 0, n = 4 + r.nextInt(3); k < n; k++) {
+      var d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+      var q = new BlockPos(top.getX(), base.getY() + 2 + r.nextInt(Math.max(1, h - 2)), top.getZ());
+      int len = 2 + r.nextInt(4);
+      for (int i = 1; i <= len; i++) {
+        q = q.relative(d);
+        set(l, q, axis(wood + "_log", d.getAxis()));
+        if (i > 1 && r.nextInt(5) < 3) {
+          q = q.above();
+          set(l, q, axis(wood + "_log", Direction.Axis.Y));
+        }
+        if (i == len && r.nextInt(3) == 0) set(l, q.below(), b("blood_vine"));
+      }
+    }
+    for (int i = 1; i <= 2; i++) set(l, top.above(i), axis(wood + "_log", Direction.Axis.Y));
+    for (var d : Direction.Plane.HORIZONTAL)
+      if (r.nextInt(3) > 0) {
+        var q = base.relative(d);
+        var g = ground(l, q);
+        if (l.getBlockState(g.below()).isSolid()) set(l, g, axis(wood + "_log", d.getAxis()));
+      }
+    dress(l, base.relative(Direction.Plane.HORIZONTAL.getRandomDirection(r), 2), b(r.nextBoolean() ? "crimson_fern" : "scattered_bones"));
+    return true;
+  }
+
+  /** A vein of the world: a ribbon of veined flesh winding over the ground for a few dozen blocks, with blood on its edges. */
+  static boolean bloodVein(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    int minX = (origin.getX() & ~15) - 14, maxX = (origin.getX() & ~15) + 29, minZ = (origin.getZ() & ~15) - 14, maxZ = (origin.getZ() & ~15) + 29;
+    double x = origin.getX(), z = origin.getZ(), a = r.nextDouble() * Math.PI * 2;
+    int n = 22 + r.nextInt(22), wide = r.nextInt(3) == 0 ? 1 : 0;
+    String bio = biome(l, origin);
+    var core = b("veined_flesh");
+    var rim = b(bio.contains("dune") || bio.contains("salt") ? "blood_sand" : "blood_mud");
+    for (int i = 0; i < n; i++) {
+      a += (r.nextDouble() - .5) * .7;
+      x += Math.cos(a);
+      z += Math.sin(a);
+      int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+      if (bx < minX || bx > maxX || bz < minZ || bz > maxZ) break;
+      for (int ox = -wide; ox <= wide; ox++)
+        for (int oz = -wide; oz <= wide; oz++) {
+          var g = ground(l, new BlockPos(bx + ox, 0, bz + oz)).below();
+          var cur = l.getBlockState(g);
+          if (!cur.isSolid() || cur.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock || cur.is(Blocks.BEDROCK)) continue;
+          force(l, g, core);
+        }
+      for (int side = -1; side <= 1; side += 2) {
+        if (r.nextInt(3) != 0) continue;
+        int sx = bx + (int) Math.round(-Math.sin(a) * (2 + wide) * side), sz = bz + (int) Math.round(Math.cos(a) * (2 + wide) * side);
+        if (sx < minX || sx > maxX || sz < minZ || sz > maxZ) continue;
+        var g = ground(l, new BlockPos(sx, 0, sz));
+        var cur = l.getBlockState(g.below());
+        if (cur.isSolid() && !(cur.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock)) {
+          force(l, g.below(), rim);
+          if (r.nextInt(2) == 0) dress(l, g, b("blood_splatter"));
+        }
+      }
+    }
+    return true;
+  }
+
+  /** A heap of skulls and bone, left where something fed for a long time. */
+  static boolean skullHeap(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    var base = ground(l, origin);
+    if (!l.getBlockState(base.below()).isSolid()) return false;
+    int rad = 3 + r.nextInt(2);
+    for (int y = -1; y <= rad; y++) {
+      int w = rad - Math.max(0, y);
+      for (int x = -w; x <= w; x++)
+        for (int z = -w; z <= w; z++) {
+          if (x * x + z * z > w * w + 1 || (y > 0 && r.nextInt(5) == 0)) continue;
+          force(l, base.offset(x, y, z), y < 1 && r.nextInt(3) == 0 ? axis("bone_mass", Direction.Axis.Y) : b(r.nextInt(6) == 0 ? "marrow_block" : "skull_pile"));
+        }
+    }
+    dress(l, base.above(rad + 1), b("skull_spike"));
+    strew(l, base, r, rad + 3, 9, true);
+    return true;
+  }
+
+  /** A tor of the wolf country: tiers of dark stone piled like a cairn made by the land itself, capped with heather and lit with lantern flowers. */
+  static boolean tor(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    var base = ground(l, origin);
+    if (!l.getBlockState(base.below()).isSolid()) return false;
+    var dark = b("gloamstone");
+    var cobbled = b("cobbled_gloamstone");
+    int tiers = 3 + r.nextInt(3), rad = 3 + r.nextInt(2), cx = 0, cz = 0, y = -2;
+    for (int t = 0; t < tiers; t++) {
+      int h = (t == 0 ? 4 : 2) + r.nextInt(2), rr = Math.max(1, rad - t);
+      cx += r.nextInt(3) - 1;
+      cz += r.nextInt(3) - 1;
+      for (int dy = 0; dy < h; dy++)
+        for (int x = -rr; x <= rr; x++)
+          for (int z = -rr; z <= rr; z++) {
+            if (x * x + z * z > rr * rr + 1 || (dy > 0 && r.nextInt(7) == 0)) continue;
+            force(l, base.offset(cx + x, y + dy, cz + z), r.nextInt(4) == 0 ? cobbled : dark);
+          }
+      y += h - 1;
+    }
+    var cap = base.offset(cx, y + 1, cz);
+    force(l, cap, b("heather_turf"));
+    for (int i = 0; i < 4; i++) {
+      var q = base.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4);
+      dress(l, q, b(r.nextInt(3) == 0 ? "spirit_lantern" : "silverbloom"));
+      if (r.nextInt(3) == 0) dress(l, q.offset(1, 0, 0), b("bone_pile"));
+    }
+    return true;
+  }
+
+  /** A pack trail: a worn ribbon of loam and gravel the wolves have trodden between dens, with a bone dropped here and there. */
+  static boolean packTrail(WorldGenLevel l, BlockPos origin, RandomSource r) {
+    int minX = (origin.getX() & ~15) - 14, maxX = (origin.getX() & ~15) + 29, minZ = (origin.getZ() & ~15) - 14, maxZ = (origin.getZ() & ~15) + 29;
+    double x = origin.getX(), z = origin.getZ(), a = r.nextDouble() * Math.PI * 2;
+    int n = 26 + r.nextInt(18);
+    var loam = b("gloam_loam");
+    var gravel = b("pale_gravel");
+    for (int i = 0; i < n; i++) {
+      a += (r.nextDouble() - .5) * .5;
+      x += Math.cos(a);
+      z += Math.sin(a);
+      int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+      if (bx < minX || bx > maxX || bz < minZ || bz > maxZ) break;
+      for (int ox = 0; ox <= 1; ox++) {
+        var g = ground(l, new BlockPos(bx + ox, 0, bz)).below();
+        var cur = l.getBlockState(g);
+        if (!cur.isSolid() || cur.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock || cur.is(Blocks.BEDROCK) || cur.getFluidState().isSource()) continue;
+        force(l, g, r.nextInt(3) == 0 ? gravel : loam);
+      }
+      if (i % 7 == 3) dress(l, ground(l, new BlockPos(bx + 2, 0, bz)), b(r.nextBoolean() ? "bone_pile" : "scattered_bones"));
+    }
     return true;
   }
 }

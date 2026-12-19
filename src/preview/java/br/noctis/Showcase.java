@@ -1226,15 +1226,15 @@ final class Showcase {
           } else p.teleportTo(l, at.getX() + .5, y + (lim ? (BIOMES[b].equals("mirror_shallows") ? 60 : 22) : 14), at.getZ() + .5, java.util.Set.of(), 35, lim ? (BIOMES[b].equals("mirror_shallows") ? 45 : 30) : 28, true);
         });
       if (time == start + WAIT) shot(mc, (lim ? "limiar_" : "gehena_") + BIOMES[b]);
-      // The Limiar tour also takes a walker's view: eye height on the ground ten blocks from the sample, looking back at it.
-      if (lim && !CAVES.contains(BIOMES[b])) {
+      // Both realm tours also take a walker's view: eye height on the ground ten blocks from the sample, looking back at it.
+      if (!CAVES.contains(BIOMES[b])) {
         if (time == start + WAIT + 2)
           run(mc, p -> {
             var l = p.level();
             String want = BIOMES[b];
             java.util.function.BiPredicate<Integer, Integer> inside = (x, z) -> {
               l.getChunk(x >> 4, z >> 4);
-              int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+              int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
               return h > 63 && l.getBiome(new BlockPos(x, h - 1, z)).unwrapKey().map(k -> k.identifier().getPath().equals(want)).orElse(false);
             };
             int cx = (int) p.getX(), cz = (int) p.getZ(), bestScore = -1, bx = cx, bz = cz;
@@ -1283,8 +1283,12 @@ final class Showcase {
             int gy = fgy != 0 ? fgy : l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
             System.out.println("NOCTIS GROUND " + want + " at " + bx + " " + gy + " " + bz + " score " + bestScore);
             p.teleportTo(l, bx + .5, gy + 1.7, bz + .5, java.util.Set.of(), (float) bestYaw, 5, true);
+            var feet = new BlockPos(bx, gy, bz);
+            StringBuilder sb = new StringBuilder();
+            for (int dx = -6; dx <= 6; dx += 3) for (int dz = -6; dz <= 6; dz += 3) sb.append(l.getBlockState(l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, feet.offset(dx, 0, dz)).below()).getBlock().getDescriptionId().replace("block.noctis.", "")).append(' ');
+            System.out.println("NOCTIS GROUND BLOCKS " + want + " biome " + l.getBiome(feet).unwrapKey().map(k -> k.identifier().getPath()).orElse("?") + " : " + sb);
           });
-        if (time == start + WAIT + 34) shot(mc, "limiar_" + BIOMES[b] + "_ground");
+        if (time == start + WAIT + 34) shot(mc, (lim ? "limiar_" : "gehena_") + BIOMES[b] + "_ground");
       }
     }
     if (time == 20 + tour.size() * (WAIT + 40) + 10) mc.stop();

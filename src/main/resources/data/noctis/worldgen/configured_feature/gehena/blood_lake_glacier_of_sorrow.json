@@ -4,7 +4,7 @@
     "barrier": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "noctis:rimeslate"
+        "Name": "noctis:frozen_blood"
       }
     },
     "fluid": {

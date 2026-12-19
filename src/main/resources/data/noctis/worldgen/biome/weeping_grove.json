@@ -62,7 +62,11 @@
     ],
     [],
     [
-      "noctis:gehena/colossus_trees"
+      "noctis:gehena/colossus_trees",
+      "noctis:gehena/blood_veins_few",
+      "noctis:gehena/gothic_arches_rare",
+      "noctis:gehena/gallows_rare",
+      "noctis:gehena/dead_trees_few"
     ],
     [],
     [
@@ -89,7 +93,8 @@
       "noctis:gehena/grove_flora",
       "noctis:gehena/wisp_lilies",
       "noctis:gehena/lantern_fungi",
-      "noctis:gehena/bone_litter_rare"
+      "noctis:gehena/bone_litter_rare",
+      "noctis:gehena/crimson_flora"
     ],
     []
   ],

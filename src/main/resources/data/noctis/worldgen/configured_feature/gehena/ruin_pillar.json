@@ -12,7 +12,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "noctis:dunesandstone_bricks"
+            "Name": "noctis:rosestone_bricks"
           }
         }
       },
@@ -25,7 +25,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "noctis:dunesandstone"
+            "Name": "noctis:rosestone"
           }
         }
       },
@@ -46,7 +46,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "noctis:dunesandstone_brick_slab",
+            "Name": "noctis:rosestone_brick_slab",
             "Properties": {
               "type": "bottom",
               "waterlogged": "false"

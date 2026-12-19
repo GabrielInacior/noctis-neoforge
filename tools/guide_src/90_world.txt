@@ -128,22 +128,23 @@ img: gehena_cities | The great cities of Gehena. ¦ As grandes cidades de Gehena
 title: Biomes of Gehena ¦ Biomas de Gehena
 summary: Eleven surface biomes and four cave biomes, their house, ground and depth tier. ¦ Onze biomas de superfície e quatro de caverna, sua casa, solo e nível de profundidade.
 Creatures of the Overworld roster that live in Gehena are scaled to the depth tier of the biome: health times 8, 12 or 16 and damage times 4, 5 or 6 for tier 1, 2 and 3. The natives are built for their tier. ¦ As criaturas do elenco do Mundo Superior que vivem em Gehena são escaladas pelo nível de profundidade do bioma: vida vezes 8, 12 ou 16 e dano vezes 4, 5 ou 6 nos níveis 1, 2 e 3. Os nativos já nascem prontos para seu nível.
+Every land of Gehena is blood country: the glacier is a frozen sea of blood, the Ivory Wastes a bone desert stained rust, the Mirror Lakes black glass around lakes of blood, the Salt of Ashes burnt flats and the Penitent Dunes drifts of dried blood. Veins of flesh run through the ground, ruined gothic arches and gallows stand over it, dead trees grip it and heaps of skulls mark where something fed. ¦ Toda terra de Gehena é terra de sangue: a geleira é um mar de sangue congelado, os Ermos de marfim um deserto de ossos manchado de ferrugem, os Lagos-espelho vidro negro em volta de lagos de sangue, o Sal das cinzas planícies queimadas e as Dunas penitentes montes de sangue seco. Veias de carne correm pelo chão, arcos góticos em ruínas e forcas se erguem sobre ele, árvores mortas o agarram e pilhas de caveiras marcam onde algo se alimentou.
 T| Biome ¦ Bioma | House ¦ Casa | Tier ¦ Nível | Ground ¦ Solo
 R| Thornlands ¦ Terras espinhosas | Court of Thorns ¦ Corte dos Espinhos | 1 | Thorn sod, rose loam, rosestone ¦ Relva de espinhos, terra rosa, pedra-rosa
-R| Weeping Grove ¦ Bosque chorão | Court of Thorns ¦ Corte dos Espinhos | 1 | Gravemoss sod, grave loam, gravemire ¦ Relva de musgo-tumular, terra tumular, lamaçal-tumular
+R| Weeping Grove ¦ Bosque chorão | Court of Thorns ¦ Corte dos Espinhos | 1 | Crimson moss, gravemoss sod, grave loam, gravemire ¦ Musgo carmesim, relva de musgo-tumular, terra tumular, lamaçal-tumular
 R| Sanguine Sea ¦ Mar sanguíneo | Court of Thorns ¦ Corte dos Espinhos | 1 | Gore sod, charnel loam, bloodcoral rock ¦ Relva sangrenta, terra de carniça, rocha de coral-sangue
 R| Ember Fen ¦ Brejo ardente | Cinder Pact ¦ Pacto de Cinzas | 1 | Cinder sod, char loam, cinderslate ¦ Relva de cinzas, terra carbonizada, ardósia de cinzas
-R| Mirror Lakes ¦ Lagos-espelho | Pale Dynasty ¦ Dinastia Pálida | 1 | Glimmer sod, silver loam, mirrorstone ¦ Relva cintilante, terra prateada, pedra-espelho
-R| Ivory Wastes ¦ Ermos de marfim | Pale Dynasty ¦ Dinastia Pálida | 2 | Pale sod, pale loam, ivorite ¦ Relva pálida, terra pálida, ivorite
-R| Glacier of Sorrow ¦ Geleira do Pesar | Ashen Pack ¦ Matilha Cinzenta | 2 | Rime snow, pale loam, rimeslate ¦ Neve de geada, terra pálida, ardósia da geada
+R| Mirror Lakes ¦ Lagos-espelho | Pale Dynasty ¦ Dinastia Pálida | 1 | Crimson moss, nightstone, polished nightstone, blood mud ¦ Musgo carmesim, pedra-noturna, pedra-noturna polida, lama de sangue
+R| Ivory Wastes ¦ Ermos de marfim | Pale Dynasty ¦ Dinastia Pálida | 2 | Stained bone sand, stained ivorite, bone mass, charnel loam ¦ Areia de osso manchada, marfim manchado, massa óssea, terra de carniça
+R| Glacier of Sorrow ¦ Geleira do Pesar | Ashen Pack ¦ Matilha Cinzenta | 2 | Bloodrime, frozen blood, rimeslate ¦ Geada de sangue, sangue congelado, ardósia da geada
 R| Obsidian Spires ¦ Pináculos de obsidiana | Cinder Pact ¦ Pacto de Cinzas | 2 | Nightstone, ash sand, spirestone ¦ Pedra-noturna, areia de cinzas, pedra de pináculo
-R| Salt of Ashes ¦ Sal das cinzas | Penitent Order ¦ Ordem Penitente | 2 | Salt sand, saltstone ¦ Areia de sal, pedra de sal
-R| Penitent Dunes ¦ Dunas penitentes | Penitent Order ¦ Ordem Penitente | 2 | Pale sod, dune sand, dunesandstone ¦ Relva pálida, areia de duna, arenito de duna
+R| Salt of Ashes ¦ Sal das cinzas | Penitent Order ¦ Ordem Penitente | 2 | Blood sand, ash sand, stained bone sand, saltstone ¦ Areia de sangue, areia de cinzas, areia de osso manchada, pedra de sal
+R| Penitent Dunes ¦ Dunas penitentes | Penitent Order ¦ Ordem Penitente | 2 | Rust sand, blood sand, rust sandstone ¦ Areia ferrugem, areia de sangue, arenito ferrugem
 R| Charnel Fields ¦ Campos fúnebres | Ashen Pack ¦ Matilha Cinzenta | 3 | Gore sod, bone sand, abyssal slate ¦ Relva sangrenta, areia de ossos, ardósia abissal
 R| Vein Caverns ¦ Cavernas venosas | Court of Thorns ¦ Corte dos Espinhos | 3 | Veinrock ¦ Rocha venosa
 R| The Maw ¦ A Goela | Court of Thorns ¦ Corte dos Espinhos | 3 | Flesh blocks ¦ Blocos de carne
 R| Hollow Deeps ¦ Profundezas ocas | Pale Dynasty ¦ Dinastia Pálida | 3 | Hollowstone ¦ Pedra oca
-R| Frozen Catacombs ¦ Catacumbas congeladas | Ashen Pack ¦ Matilha Cinzenta | 3 | Rime snow, catacomb slate ¦ Neve de geada, ardósia de catacumba
+R| Frozen Catacombs ¦ Catacumbas congeladas | Ashen Pack ¦ Matilha Cinzenta | 3 | Bloodrime, frozen blood, catacomb slate ¦ Geada de sangue, sangue congelado, ardósia de catacumba
 The deeper the tier, the stronger every creature. The Charnel Fields and the four caves are the hardest places of the game. ¦ Quanto mais fundo o nível, mais forte toda criatura. Os Campos fúnebres e as quatro cavernas são os lugares mais difíceis do jogo.
 img: gehena_blocks | Blocks of Gehena. ¦ Blocos de Gehena.
 

@@ -49,6 +49,7 @@
             "type": "minecraft:matching_blocks",
             "blocks": [
               "noctis:gravemoss_sod",
+              "noctis:crimson_moss",
               "noctis:grave_loam",
               "noctis:blood_mud",
               "noctis:gravemire"

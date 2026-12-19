@@ -48,8 +48,10 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "noctis:mirrorstone",
-              "noctis:silver_loam"
+              "noctis:nightstone",
+              "noctis:polished_nightstone",
+              "noctis:blood_mud",
+              "noctis:crimson_moss"
             ],
             "offset": [
               0,

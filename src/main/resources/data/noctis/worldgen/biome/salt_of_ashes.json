@@ -64,7 +64,12 @@
     [
       "noctis:gehena/ribcages_rare",
       "noctis:gehena/fallen_bones_rare",
-      "noctis:gehena/bone_rib"
+      "noctis:gehena/bone_rib",
+      "noctis:gehena/blood_veins",
+      "noctis:gehena/gothic_arches",
+      "noctis:gehena/gallows_rare",
+      "noctis:gehena/dead_trees",
+      "noctis:gehena/skull_heaps"
     ],
     [],
     [
@@ -88,6 +93,7 @@
       "noctis:gehena/salt_flora",
       "noctis:gehena/salt_lanterns",
       "noctis:gehena/soul_fire",
+      "noctis:gehena/gore_litter",
       "noctis:gehena/bone_litter",
       "noctis:gehena/bone_spikes"
     ],

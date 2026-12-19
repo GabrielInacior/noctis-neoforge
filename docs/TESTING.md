@@ -1,5 +1,13 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Realms 2: vampiric Gehena ground (19/12/2026, branch wt/realms)
+
+- **Implemented:** seven blood ground blocks, surface rules and features for six biomes, five new wonders (arch, gallows, dead tree, blood vein, skull heap), redder light.
+- **Observed (real client, natural generation, seeds 26012026 and 777):** glacier is a frozen blood sea, dunes read rust-red, mirror lakes show blood lakes, ivory and salt are improved but still the greyest; see REALMS 3c for what is weak.
+- **Passed:** `./gradlew build`, `runGameTestServer` (all required tests), `check.py`, `i18n_check.py` (0 errors for pt_br; other languages' errors predate this), `prop_lint`, `support_lint`, `guide_check`, jar holds no preview or test classes.
+- **Inferred / not verified:** falling Stained Bone Sand and Rust Sand under structures in play; the Catacombs floor blocks inside the actual catacomb structures; Enderman pick-up of the new blocks; performance of the veins and heaps at world scale.
+- **Open it once:** walk the glacier and the dunes, break each new block (tool needed for the stones), jump on Frozen Blood (it is slippery), check the arch's lantern and chain.
+
 ## Realms: Limiar werewolf country and vampire Gehena (19/12/2026, branch wt/realms)
 
 - **Observed (real client, natural generation, `-PnoctisPreview -PnoctisNatural`, seeds 26012026 and 777):** the Limiar tour (eight biomes, aerial and ground) shows real relief, a night-blue palette, mixed ground, moon triliths, rune stones and totems; the Gehena tour shows the blood haze on every biome; the Pack Camp, Moon Shrine, Wolf Den, Moonhowl Circle, Thornhide Grove and Ashen Warren were found by the real generator in the Limiar (and not in Gehena); the Blood Ossuary, Blood Font and Vampire Graveyard in Gehena. `run/logs/latest.log` had 0 "Missing model" lines in both structure captures. Images: `docs/gallery/realms-*`.

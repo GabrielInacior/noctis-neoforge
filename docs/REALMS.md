@@ -43,19 +43,21 @@ Not verified: wolf-only crafting inputs, quest/Nemesis hooks (see section 5), an
 - **Fauna**: wolves and zealots removed from Gehena ecologies; replaced by ghouls, vampire bats, feral vampires and matriarchs. `gehena_world.py` keeps the asserts that every other Overworld fiend is hosted.
 - **Structures**: `ashen_warcamp` and `ashen_warren` moved to the Limiar, `penitent_monastery` to the Overworld's dry lands (badlands, desert, savanna), `penitent_fortress` left out of the sets (asset kept). New: *Blood Ossuary* (ivorite mausoleum with a blood basin, bone throne, standing coffins, ghoul spawner), *Blood Font* (ruined fountain court of blood, weeping statues), *Vampire Graveyard* (walled burying ground, crosses, urns, coffin alcove), set `gehena_ruins`.
 
+- **Vampiric ground (commit 1, `tools/gehena_blood.py`, `tools/gehena_world.py`)**: seven new blocks graded from the pale ones by luminance onto a blood ramp: Bloodrime, Frozen Blood, Stained Bone Sand, Rust Sand, Rust Sandstone, Crimson Moss, Stained Ivorite. Glacier = a frozen sea of blood (bloodrime plains, frozen-blood plates, veined flesh cracks, dead trees, no blue frostpines); Ivory Wastes = stained bone desert crossed by flesh veins; Mirror Lakes = polished nightstone shores and crimson moss around lakes of blood; Salt of Ashes = ash and blood sand; Penitent Dunes = rust sand and rust sandstone. New set pieces (Java `Wonders`): ruined gothic arch with chain and hanging lantern, gallows with chained lanterns, dead trees (twisted trunk, climbing limbs, blood vine), blood veins (ribbon of veined flesh with blood mud rim), skull heaps. Structures converted at generation use the same blocks (`Purity` kits). The dimension's light is redder and dimmer (`sky_light_color #e8808e`, `ambient_light_color #401a22`), and the fog tint keeps its haze.
+
 Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah and Steinar stay where WORLD_MAP.md puts them.
 
 ## 3b. Gallery (real client, natural generation)
 
 - Limiar after: `realms-limiar-after-a.jpg`, `realms-limiar-after-b.jpg` (seed 26012026), `realms-limiar-seed777.jpg` (second seed). Structures: `realms-limiar-structures.jpg` (pack camp, moon shrine, wolf den); templates: `realms-limiar-wolves.png`.
-- Gehena after: `realms-gehena-after.jpg`; structures `realms-gehena-structures.jpg`; templates `realms-gehena-vampires.png`.
+- Gehena after: `realms-gehena-after.jpg`; vampiric ground: `realms-gehena-blood-aerial.jpg` and `realms-gehena-blood-ground.jpg` (seed 777, eight biomes; seed 26012026 judged by eye, not kept); structures `realms-gehena-structures.jpg`; templates `realms-gehena-vampires.png`.
 - The Fang Cliffs fog was darkened after the capture of `realms-limiar-after-b.jpg` (it still shows the washed-out haze); not re-captured.
 
 ## 3c. Known weak points (honest list)
 
 - The new structures stand on a flat round pad that can sit proud of sloping ground (a short vertical skirt of stone shows on the low side). A blended skirt or a per-structure terrain fit is the next step.
 - The Wolf Den mouth and chamber were checked in the template render and the GameTest data, not walked through in the client.
-- Gehena's Glacier of Sorrow, Mirror Lakes, Ivory Wastes and Penitent Dunes keep their white, blue and orange ground under the new blood haze; the ground itself is not yet vampiric (blood-stained snow, bone-white with crimson veins).
+- Gehena ground is now vampiric (3 above), but: the Ivory Wastes and Salt of Ashes still read grey/dark more than red (stone terraces, bonewood trees); the Penitent Dunes keep a lot of pale dead-tree silhouettes; a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
 - Only the first four seeds' worth of terrain was judged by eye (two seeds); the Moors and the Marsh still show large grey gravel plateaus.
 - Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
 

@@ -6,19 +6,20 @@
     "noctis:bloodcoral_rock",
     "noctis:catacomb_slate",
     "noctis:cinderslate",
-    "noctis:dunesandstone",
     "noctis:gloomglass",
     "noctis:gravemire",
     "noctis:hollowstone",
     "noctis:ivorite",
-    "noctis:mirrorstone",
     "noctis:nightstone",
     "noctis:rimeslate",
     "noctis:rosestone",
+    "noctis:rust_sandstone",
     "noctis:saltstone",
     "noctis:spirestone",
     "noctis:veinrock",
     "noctis:rime_snow_block",
-    "noctis:packed_sorrow_ice"
+    "noctis:packed_sorrow_ice",
+    "noctis:bloodrime",
+    "noctis:frozen_blood"
   ]
 }

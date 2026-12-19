@@ -76,7 +76,7 @@ final class CreativeTabs {
           + "|_crystal$|gravemire$|^bone_mass|_icicle|silverbloom|clotbloom|thorn_bramble|ghostroot|gravecap|void_orchid|veinkelp|lumen_stem"
           + "|rimeslate$|veinrock$|catacomb_slate$|cinderslate$|^cobbled_abyssal|abyssal_slate|ashen_basalt|rime_snow|rosestone$|ivorite$|hollowstone$"
           + "|dunesandstone$|saltstone$|spirestone$|mirrorstone$|nightstone$|gloamstone$|mirror_sand|veined_flesh|pustule_block|sinew_block|flesh_block"
-          + "|packed_sorrow_ice|sorrow_ice|wailing_ice|marrow_block|vertebra_block|rib_bones|flesh_growth|eyestalk|marrowlight|frost_lichen).*");
+          + "|bloodrime|frozen_blood|rust_sandstone$|packed_sorrow_ice|sorrow_ice|wailing_ice|marrow_block|vertebra_block|rib_bones|flesh_growth|eyestalk|marrowlight|frost_lichen).*");
   private static final Pattern FURNITURE = Pattern.compile(
       ".*(banner|altar|statue|rack|bookcase|carpet|rug_|_rug$|sign$|stall|table|desk|bench|armchair|hutch|lectern|curtain|plinth|pillar"
           + "|corbel|capital|cross|coffin|stand$|chair|throne|bed$|bedroll|pew_|totem|shelf|barrel|cage|bell|fountain|well$|monolith"
