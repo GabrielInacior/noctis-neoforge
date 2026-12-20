@@ -1505,6 +1505,7 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Natural generation: a lectern in a natural placement of each structure (rotation), and in multiplayer, two players reading the same lectern.
 - [ ] Judge the book texts: some entries of the phase 6 pools are near duplicates and sit on one page now.
 - [x] Observed (part B): `book_pass` on the six dungeon-engine buildings; `audit_structures.py` 10 findings (the same as 4ddc9681; an intermediate run showed 17 because lecterns stood outside the recorded rooms: fixed by the room filter); `check_dungeons.py` 21 dungeons, 348 templates reachable; `prop_lint`/`support_lint` 0.
+- [x] Observed (client): before/after of one hall wall in cinder_palace, `docs/gallery/struct-p7-wall-before-after.png` (six notices gone, the rest of the room unchanged).
 - [ ] Walk a dungeon-engine building with the pass applied (plague_asylum, black_cathedral): is a lectern in each tile with a room? Are the label signs enough to know a ward from a store?
 - [ ] werewolf_den: six volumes (moot, tun2, pool, cask/misc, seat2) have no lectern; decide whether to add the rooms to `tools/rooms_log` or relax the room filter there.
 - [ ] A regeneration with `tools/regen_structure.sh` ends with the pass (new line): run it on one structure in a throw-away tree and check the sign count stays under 25.
