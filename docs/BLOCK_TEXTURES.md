@@ -197,6 +197,27 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13d (20/12/2026): eleven flesh and bone faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+The critic rejected eleven faces of 13c; my eye agreed with all (see CHANGELOG). `python tools/tex13_flesh.py [--out DIR] [name ...]` (same generator) redraws them. Before = 7557a783.
+
+| Face | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| bone_mass | bone_block side | two columns of upright femurs, lobed knuckles with a notch, lit shaft, dark joint, offset half a tile | OK, reads as stacked bones |
+| bone_mass_top | bone_block top | four long bones in section (rim, spongy ring, marrow cavity), staggered | OK, busy from above |
+| marrow_block | honeycomb, sandstone | peach fat, lit cap, four caramel drips | weak: fat or caramel more than marrow |
+| decor_bone | bone_block side | four horizontal bones, two sinew cords, staggered knuckle joints | OK |
+| gore_bone | bone_block side | bands 4, 3, 5, 4 px, one blood smear and a drip | OK |
+| gore_bone_charred | bone_block side | the same bands in charcoal, ash edges, a crack and an ember | OK |
+| gore_flesh | netherrack, nether wart | wavy diagonal grain of seven red fibres, one fat thread | weak: busy, unused by models |
+| sinew_block_top | crimson stem top | eight domed fibre bundles, no grid | weak: pink cobble |
+| wolf_skull_front, wolf_skull_snout | bone_block side | brow ridges, deep sockets with a dim glint, nasal ridge; nostrils and two fangs | OK on the sheet, a few pixels in game |
+| wolf_skull_plaque | spruce planks | smoked red-brown flat boards, staggered butts, three bone pegs | OK |
+
+Tried and dropped in 13d: Voronoi cancellous mesh with cream walls (giraffe print), glossy globules with dark crevices (golden cobble), peach globules with speckle highlights, peach fat with a capillary (diagonal noise), butter drips (sandstone in game; the peach and caramel ramp fixed it), herringbone and waves (the 13c versions).
+
+Sheets: `docs/gallery/round13d-flesh-bone-before-after-1..2.png`; in game `docs/gallery/round13d-flesh-ingame-1..3.png`. Looked at and left alone: flesh_block, sinew_block, decor_hide, bone_totem_pole, decor_granite (context). Inferred, not tested: the three faces of 13c that this pass did not touch stay byte-identical (checked by running the generator twice).
+
 ## Round 13c (20/12/2026): flesh, bone and organic (Implemented, Observed on sheets and in game)
 
 Owner direction: compare every texture of the family with vanilla one by one (bone_block, netherrack, nether wart, sculk, dripstone, honeycomb, coral) with my own eyes at 8x, 1:1 and as a 3x3 wall. `python tools/tex13_flesh.py [--out DIR] [name ...]` rewrites the 14 faces below; vanilla's bone block is four near tones in vertical bands, so the new bone faces are calm (two to four tones, one pixel joint, light from the upper left) and their identity is structure, not speckle.

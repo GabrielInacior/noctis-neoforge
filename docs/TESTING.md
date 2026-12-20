@@ -1,5 +1,15 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 13d: eleven flesh and bone faces redrawn (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13d-flesh-bone-before-after-1..2.png`): none of the eleven faces shows a lone speckle, a gradient or a row of identical dashes; the walls tile without a seam.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13d-flesh-ingame-1..3.png`): bone_mass reads as stacked bones, marrow_block as peach fat with drips (no longer sandstone), bone_mass_top and sinew_block_top from above as cut bone ends and pink cobble.
+- [x] Reproducible: `python tools/tex13_flesh.py` twice gives identical PNGs and leaves scattered_bones, crypt_bones and skull_pile unchanged.
+- [ ] Wolf skull trophy and bone totem up close: the new face (brow, dim glints), muzzle (nostrils, fangs) and the smoked plaque with bone pegs.
+- [ ] gore_bone and gore_bone_charred on the bone campfire logs, ribcage, bone pile and gibbet (thin bars, automatic uv).
+- [ ] decor_bone on the ashen bone table, bookcase and chandelier in a lit room; marrow_block and bone_mass inside Gehena fang geodes in a natural world.
+- [ ] gore_flesh has no model: confirm it is unused before spending more time on it.
+
 ## Texture round 13c: flesh, bone and organic (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round13-flesh-bone-before-after-1..2.png`): the 14 redrawn faces have a clear structure with no lone speckle; the 3x3 walls of the full-block faces tile without a seam (gore_bone_charred was a plaid before).

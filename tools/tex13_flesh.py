@@ -4,23 +4,24 @@ Vanilla's bone block is calm: four near tones in vertical bands, nothing else.  
 gore_bone) or diagonal hatching (decor_bone, the wolf skull), and the full-block flesh faces had coarse camouflage patches.  Every face below has its
 OWN structure, drawn on a tone grid (0 darkest .. 7 lightest, light from the upper left) and painted with a ramp:
 
-    bone_mass       fused cranial plates (4 to 8 px) with a 1 px zig-zag suture between them, lit upper left edge, shaded lower right edge
-    bone_mass_top   the cut face: a two-pixel compact rim around spongy tissue (dark pores in a lit mesh)
-    marrow_block    soft marrow: round lumps with a lit crown and a dark seam, no speckle
-    decor_bone      herringbone parquet of bone splints (lit edge, body, shade, 1 px gap), two splints of a darker bone
-    gore_bone       dirty bone: three calm vertical shafts (vanilla's bands) with a dried-blood run and one pore (used on 1.5 to 3 px bars)
-    gore_bone_charred  the same shafts burnt: soot over the lower half, ash on the lit edge, one crack
-    gore_flesh      raw muscle: horizontal bands with a lit top edge, a dark crease between them and one pale fat streak
-    sinew_block_top the cut face of a tendon bundle: four rounded bundles with a lit rim and fibre ends
-    wolf_skull_front / wolf_skull_snout   the 6 x 6 face the trophy and the totem map (uv 5,4 to 11,10), with brow, sockets and blue glints
+    bone_mass       (13d) stacked femurs standing upright: two columns offset half a tile, lobed knuckles with a notch, a lit shaft, a dark joint
+    bone_mass_top   (13d) the cut end: four long bones in section (lit rim, spongy ring, marrow cavity), staggered like the side
+    marrow_block    (13d) rendered marrow fat: butter body, lit cap and four slow drips of a deeper tone, no cells and no speckle
+    decor_bone      (13d) four horizontal bones lashed with two upright sinew cords, a knuckle joint staggered per bone
+    gore_bone       (13d) vanilla-style bands (4, 3, 5, 4 px) with one long dried-blood smear and a short drip (used on 1.5 to 3 px bars)
+    gore_bone_charred  (13d) the same bands in charcoal with ash-grey lit edges, one jagged crack and one ember
+    gore_flesh      (13d) raw meat: wavy diagonal grain of seven fibres in their own reds and one thread of pale fat
+    sinew_block_top (13d) the ends of the tendon strands: eight domed bundles packed without a grid, pale gristle cores, dark gaps
+    wolf_skull_front / wolf_skull_snout   (13d) the 6 x 6 face the trophy and the totem map (uv 5,4 to 11,10): brow ridges, deep sockets with a dim glint,
+                    nasal ridge; the 3 x 3.5 muzzle has bridge, nostrils, jaw and two fangs
     scattered_bones a femur with knuckles, a rib and a vertebra on the ground, each with an outline
     crypt_bones     a heap on dark earth: a skull, a femur and rib arcs
     skull_pile      skulls in three offset rows, each with a lit crown, sockets, nose and teeth
-    wolf_skull_plaque  three standing boards of dark oak with a hewn lit edge
+    wolf_skull_plaque  (13d) three flat boards of smoked red-brown timber, staggered butt joints and three bone pegs
 
     python tools/tex13_flesh.py [--out DIR] [name ...]
 
-Order: after tex6_flesh.py, tex_organic.py and density.py (they write some of the same names).  Deterministic (seeded).
+Round 13d redrew eleven of these faces (see the list above).  Order: after tex6_flesh.py, tex_organic.py and density.py (they write some of the same names).  Deterministic (seeded).
 """
 import sys
 from pathlib import Path
@@ -30,7 +31,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK = ROOT / "src/main/resources/assets/noctis/textures/block"
-OUT = {}
 
 
 def hexc(h):
@@ -69,7 +69,8 @@ def wrap(a, dy, dx):
 
 # ---------------------------------------------------------------- tone rampsRAMPS
 BONE = ["4a4234", "675d4a", "857a60", "a09473", "b8ab88", "cdc19d", "e1d7b6", "efe7cb"]
-MARROW = ["8c7852", "a08a5e", "b39b6c", "c6ac79", "d6bb86", "e4cb96", "f0daa8", "f8e8bd"]
+MARROWF2 = ["6a3a24", "8c5233", "ad6a40", "cc8650", "e3a566", "f0c283", "f8dba6", "fdefca"]
+PLAQ = ["22160e", "33231a", "47332a", "5e4638", "7a5c48", "957259", "ae8c70", "c8a688"]
 DECOR = ["5f523b", "8d7b5c", "a99a74", "bcab85", "c9b992", "d6c8a2", "e2d5b0", "f0e6c6"]
 GORE = ["5f5240", "86795f", "a19478", "b8aa8a", "c9bc9b", "d8cbab", "e9ddbf", "f5ecd2"]
 SOOT = ["211f1d", "332f2b", "4a443d", "685f53", "8a7f6e", "a89c87", "c4b9a2", "dcd2bb"]
@@ -119,250 +120,250 @@ def sutures(lab):
     return s
 
 
-# ---------------------------------------------------------------- bone_mass
-def crackle(seed, sites, amp, tones=(5, 6), ay=1.0, sut=4):
-    """Aged ivory: flat plates in two near tones and a one pixel ragged suture (tone `sut`) between them; the pixel after a suture is lit."""
-    lab, own = voronoi(sites, amp, seed, ay=ay)
-    s = sutures(lab)
-    g = np.zeros((16, 16), int)
-    for i in range(len(sites)):
-        g[lab == i] = tones[i % 2]
-    up, lf = wrap(s, 1, 0), wrap(s, 0, 1)
-    g[(up | lf) & ~s & (g == 5)] = 6
-    g[s] = sut
-    return g
+# ---------------------------------------------------------------- round 13d: the eleven faces the critic judged weak
+def digits(rows):
+    return np.array([[int(c) for c in r] for r in rows])
 
 
 def bone_mass():
-    """Cut ivory with long ragged sutures: three tall plates (ay .4 makes the cells run vertically like the shafts of vanilla's bone block), two near
-    tones, one pixel suture a tone below the body."""
-    g = crackle(11, [(2, 8), (8, 3), (13, 12)], 1.1, ay=.4)
+    """Stacked long bones standing upright: two columns of femurs 7 px wide (a dark column on the left of each), a knuckle with two lobes and a notch
+    at both ends, a 5 px shaft lit in the middle and shaded on the right, a dark joint where one bone ends and the next begins; the right column is
+    the left one shifted half a tile, so the knuckles never line up.  One pore on the shaft.  Vanilla's bone block is plain bands; this is its own."""
+    cell = ["11773661", "17663654", "15443443", "11565431"] + ["11676541"] * 8 + ["17663654", "16553554", "11442431", "11111111"]
+    assert len(cell) == 16, len(cell)
+    c = digits(cell)
+    c[7, 4] = 4
+    c[8, 4] = 3
+    g = np.zeros((16, 16), int)
+    g[:, 0:8] = c
+    g[:, 8:16] = np.roll(c, 8, 0)
     return paint(g, BONE)
+
+
+def disc(g, cx, cy, r):
+    """One cut long bone: a lit compact rim (7 at the upper left, 3 at the lower right), the spongy ring, a darker marrow cavity."""
+    for y in range(16):
+        for x in range(16):
+            dx = (x + .5 - cx + 8) % 16 - 8
+            dy = (y + .5 - cy + 8) % 16 - 8
+            d = np.hypot(dx, dy)
+            if d > r:
+                continue
+            lit = -(dx + dy) / (d + 1e-9) * (d / r)
+            if d > r - 1.1:
+                t = 6 if lit > .45 else (3 if lit < -.45 else 5)
+                if lit > .8:
+                    t = 7
+            elif d > r - 2.3:
+                t = 5 if lit > -.2 else 4
+            else:
+                t = 3 if lit > -.3 else 2
+            g[y, x] = t
 
 
 def bone_mass_top():
-    """The cut face: the same ivory with the sutures running across (ay 2.4), a lit one pixel rim and a ring one tone below the body inside it."""
-    g = crackle(6, [(8, 2), (3, 8), (12, 13)], 1.8, ay=2.4)
-    yy, xx = np.mgrid[0:16, 0:16]
-    edge = np.minimum(np.minimum(xx, 15 - xx), np.minimum(yy, 15 - yy))
-    g[edge == 0] = 6
-    g[(edge == 0) & ((xx == 15) | (yy == 15))] = 4
-    g[edge == 1] = 4
+    """The cut end of the stack: four long bones in section, staggered like the side (two across), each a lit rim, spongy ring and marrow cavity
+    on a dark packed fill."""
+    g = np.full((16, 16), 1, int)
+    for cx, cy in ((4, 4), (12, 4), (0, 12), (8, 12)):
+        disc(g, cx, cy, 3.9)
+    g[g == 1] = 2
     return paint(g, BONE)
 
 
-# ---------------------------------------------------------------- marrow_block
+
 def marrow_block():
-    """Marbled marrow: five wavy ribbons (lit top row, two body rows, a shaded row) whose waves differ in phase and height, so the block reads as
-    soft butter-yellow fat and not as stone cells; one pale ribbon and one dull one break the rhythm."""
-    g = np.zeros((16, 16), int)
-    phases = [0.0, 1.9, 3.6, 5.1, 2.7]
-    amps = [1.3, 1.7, 1.2, 1.6, 1.4]
-    ks = [1, 2, 1, 1, 2]
-    base = [5, 4, 5, 4, 5]
-    for i in range(5):
-        y0 = i * 16 / 5.0
-        for x in range(16):
-            yc = y0 + amps[i] * np.sin(2 * np.pi * ks[i] * x / 16.0 + phases[i])
-            for dy in range(-1, 5):
-                y = int(round(yc)) + dy
-                t = {-1: 3, 0: base[i] + 1, 1: base[i], 2: base[i], 3: base[i] - 1, 4: 3}[dy]
-                g[y % 16, x] = t
-    return paint(g, MARROW)
-
-
-# ---------------------------------------------------------------- decor_bone
-def decor_bone(seed=7):
-    """Herringbone splints: u runs along the diagonal; a splint is 6 px of band (lit, body, body, body, shade) plus a 1 px gap."""
-    g = np.zeros((16, 16), int)
-    dark = {(0, 1), (1, 2)}          # two splints are an older bone
-    for y in range(16):
-        for x in range(16):
-            half = 0 if x < 8 else 1
-            u = (y + x) if half == 0 else (y + 15 - x)
-            k = u % 7
-            band = u // 7
-            tone = {0: 6, 1: 5, 2: 5, 3: 5, 4: 4, 5: 3, 6: 1}[k]
-            if (half, band % 3) in dark and 0 < k < 6:
-                tone -= 1
-            g[y, x] = tone
-    return paint(g, DECOR)
-
-
-# ---------------------------------------------------------------- gore_bone
-def shafts(widths, tones, gap_every=None):
-    g = np.zeros((16, 16), int)
-    x = 0
-    for w, t in zip(widths, tones):
-        for i in range(w):
-            col = x + i
-            if col >= 16:
-                break
-            g[:, col] = t[min(i, len(t) - 1)] if isinstance(t, (list, tuple)) else t
-        x += w
-    return g
-
-
-def gore_bone(seed=4):
-    """Dirty bone for thin bars (1.5 to 3 px, automatic uv): a calm body with long fine streaks, lit ones and shaded ones, never a patch; one dried blood run."""
-    rng = np.random.default_rng(seed)
+    """Rendered marrow fat: a pale butter body in two near tones, a lit cap at the top edge of the tile and four slow drips of a deeper tone with a lit left
+    edge and a rounded tip (different widths and lengths, none reaches the seam), so the tile reads as soft melted fat and not as stone cells."""
     g = np.full((16, 16), 5, int)
-    cols = [1, 4, 6, 9, 11, 14]
-    for i, x in enumerate(cols):
-        y0 = int(rng.integers(0, 16))
-        l = int(rng.integers(7, 11))
-        for k in range(l):
-            g[(y0 + k) % 16, x] = 6 if i % 2 == 0 else 4
-    for x, y0, l in ((2, 9, 4), (8, 2, 3), (13, 6, 4)):
-        for k in range(l):
-            g[(y0 + k) % 16, x] = 4
-    g[:, 0] = 6
-    g[:, 15] = 4
-    g[3:6, 7] = 100
-    g[6, 7] = 101
-    g[12, 10] = 2
-    return paint(g, GORE, {100: "8e5a4c", 101: "6f3f36"})
-
-
-def gore_bone_charred(seed=4):
-    """The same three shafts burnt where the fire sat: a band of soot across the middle of the tile (so the tile repeats without a seam), two tones
-    darker with a ragged one pixel edge, ash (one tone lighter) on the lit edge of each shaft above and below it, and one crack through the soot."""
-    g = np.zeros((16, 16), int)
-    g[:, :] = 4
-    g[:, 0] = 5
-    g[:, 15] = 3
-    for x, t in ((3, 3), (6, 5), (9, 3), (12, 5)):
-        g[:, x] = t
-    top = [4, 5, 4, 3, 4, 5, 4, 4, 3, 4, 5, 4, 3, 4, 4, 3]       # first soot row per column
-    bot = [12, 11, 12, 12, 13, 12, 11, 12, 12, 13, 12, 11, 12, 12, 13, 12]
+    cap = [4, 3, 4, 5, 4, 3, 3, 4, 5, 4, 3, 4, 4, 3, 4, 5]          # rows of the lit cap per column
     for x in range(16):
+        g[0:cap[x], x] = 6
+        g[cap[x] - 1, x] = 7 if cap[x] > 3 else 6
+    drips = [(0, 3, 10), (5, 3, 7), (10, 2, 12), (13, 3, 8)]          # x, width, length from the cap
+    for x0, w, ln in drips:
+        for i in range(w):
+            x = (x0 + i) % 16
+            y1 = cap[x] + ln - (2 if i in (0, w - 1) and w > 2 else 0)
+            for y in range(cap[x] - 1, min(y1, 15)):
+                g[y, x] = 3 if i == w - 1 else (4 if i > 0 else 5)
+            if i == 0:
+                for y in range(cap[x] + 1, min(y1, 15) - 1):
+                    g[y, x] = 6
+    return paint(g, MARROWF2, None)
+
+
+
+def decor_bone():
+    """Bone staves lashed together: four horizontal bones (3 px: lit, body, shade; 1 px dark joint under each) with a knuckle where one bone ends
+    and the next begins (a lit bulge and a dark notch, staggered per row) and two upright cords of sinew."""
+    g = np.zeros((16, 16), int)
+    joints = [7, 15, 8, 0]
+    for r in range(4):
+        y0 = r * 4
+        g[y0] = 6
+        g[y0 + 1] = 5
+        g[y0 + 2] = 4
+        g[y0 + 3] = 1
+        jx = joints[r]
+        g[y0:y0 + 3, jx] = 1
+        for dx in (-1, 1):
+            xx = (jx + dx) % 16
+            g[y0, xx] = 7 if dx < 0 else 5
+            g[y0 + 2, xx] = 3
+        g[y0, jx] = 1
+    for x0 in (3, 11):
         for y in range(16):
-            if top[x] <= y < bot[x]:
-                g[y, x] -= 2
-                if top[x] + 2 <= y < bot[x] - 1:
-                    g[y, x] -= 1
-            elif x in (0, 6, 12):
-                g[y, x] += 1
-    g = np.clip(g, 0, 7)
-    for y, x in ((6, 4), (7, 4), (8, 5), (9, 5), (10, 5)):
+            g[y, x0] = 100 if g[y, x0] != 1 or y % 4 != 3 else 101
+            g[y, x0 + 1] = 101
+        for y in (1, 9):
+            g[y, x0] = 102
+    return paint(g, DECOR, {100: "a98458", 101: "6e5233", 102: "c9a574"})
+
+
+def gore_bone():
+    """Bone bars (1.5 to 3 px wide, auto uv): bands like vanilla bone block (lit edge, body, shade) in widths 4, 3, 5, 4, ONE long smear of dried
+    blood with a drip and one short drip on the first band; no pores, no speckle."""
+    g = np.zeros((16, 16), int)
+    bands = [(0, 4), (4, 3), (7, 5), (12, 4)]
+    for x0, w in bands:
+        for i in range(w):
+            g[:, x0 + i] = 6 if i == 0 else (4 if i == w - 1 else 5)
+    # dried blood: smear down the body of the third band, ending in a drip; plus a drip on the first
+    for y in range(3, 11):
+        g[y, 8] = 100
+        if y < 8:
+            g[y, 9] = 101 if y > 4 else 100
+    g[11, 8] = 101
+    g[12, 8] = 101
+    g[6, 1] = 100; g[7, 1] = 100; g[8, 1] = 101
+    return paint(g, GORE, {100: "8e4a42", 101: "6a332e"})
+
+
+def gore_bone_charred():
+    """Burnt bone: the same four bands as gore_bone in charcoal (ash-grey lit edge, body, shade), calm, and one jagged crack with a single ember."""
+    g = np.zeros((16, 16), int)
+    bands = [(0, 4), (4, 3), (7, 5), (12, 4)]
+    for x0, w in bands:
+        for i in range(w):
+            g[:, x0 + i] = 4 if i == 0 else (1 if i == w - 1 else 2)
+    for x, y in ((9, 4), (9, 5), (10, 6), (10, 7), (9, 8), (9, 9)):
         g[y, x] = 0
-    return paint(g, SOOT)
+    g[6, 10] = 100
+    return paint(g, SOOT, {100: "c9602a"})
 
 
-# ---------------------------------------------------------------- gore_flesh
-def gore_flesh(seed=6):
-    rng = np.random.default_rng(seed)
+def gore_flesh():
+    """Raw meat: grain running down-right (it wraps) with a gentle wave, seven fibres 1 to 3 px wide each in its own red (lit edge, shaded edge),
+    a low frequency tone drift and one thread of pale fat along the grain.  flesh_block is lumps and sinew_block vertical strands; this is grain."""
     g = np.zeros((16, 16), int)
-    bands = [(0, 4), (4, 4), (8, 3), (11, 5)]          # horizontal muscle bands (start, rows)
-    base = [4, 3, 4, 3]
-    for (y0, h), b in zip(bands, base):
-        for i in range(h):
-            y = y0 + i
-            for x in range(16):
-                t = b
-                if i == 0:
-                    t = b + 1
-                elif i == h - 1:
-                    t = 1 if h > 3 else 2
-                g[y, x] = t
-    # fibres: short runs one tone off along the row
-    for y in range(16):
-        if g[y, 0] in (1, 2):
-            continue
-        x = int(rng.integers(0, 16))
-        for _ in range(3):
-            l = int(rng.integers(3, 6))
-            d = int(rng.choice([-1, 1]))
-            for i in range(l):
-                xx = (x + i) % 16
-                if g[y, xx] > 2:
-                    g[y, xx] = np.clip(g[y, xx] + d, 3, 6)
-            x = (x + int(rng.integers(5, 9))) % 16
-    # a pale fat streak and one gristle fleck
-    for i in range(7):
-        g[6 + (i // 3), 3 + i] = 7 if i % 2 == 0 else 6
-    return paint(g, MEAT)
-
-
-# ---------------------------------------------------------------- sinew_block_top
-def sinew_block_top():
-    """The cut end of a wound tendon: octagonal growth rings like a log top (a pale core, rings of two tones split by a thread line one tone down),
-    lit upper left, shaded lower right, inside a lit rim."""
-    g = np.zeros((16, 16), int)
+    widths = [3, 2, 3, 2, 2, 3, 1]
+    tones = [4, 3, 5, 3, 4, 3, 2]
+    fib = np.zeros(16, int)
+    u0 = 0
+    for k, (w, t) in enumerate(zip(widths, tones)):
+        fib[u0:u0 + w] = k
+        u0 += w
     for y in range(16):
         for x in range(16):
-            dx, dy = x - 7.5, y - 7.5
-            d = max(abs(dx), abs(dy), (abs(dx) + abs(dy)) * .75)
-            if d < 1.8:
-                base = 5
-            elif d < 3.3:
-                base = 4
-            elif d < 4.3:
-                base = 3
-            elif d < 5.6:
-                base = 5
-            elif d < 6.6:
-                base = 3
-            else:
-                base = 4
-            lit, sh = dx + dy < -.8, dx + dy > .8
-            g[y, x] = base + (1 if lit and base > 2 else (-1 if sh and base > 2 else 0))
-    ar = np.arange(16)
-    edge = np.minimum(np.minimum(ar[None, :], 15 - ar[None, :]), np.minimum(ar[:, None], 15 - ar[:, None]))
-    g[edge == 0] = 6
-    g[(edge == 0) & ((ar[None, :] == 15) | (ar[:, None] == 15))] = 3
-    return paint(np.clip(g, 0, 7), SINEW)
+            wp = int(round(1.6 * np.sin(2 * np.pi * (x + 2 * y) / 16.0 + 0.7)))
+            u = (x - y + wp) % 16
+            k = fib[u]
+            t = tones[k]
+            if fib[u - 1] != k:
+                t += 1
+            if fib[(u + 1) % 16] != k:
+                t -= 1
+            g[y, x] = t
+    nz = noise(5, 1.0)
+    g[(nz > .55) & (g > 2)] -= 1
+    g[(nz < -.6) & (g < 6)] += 1
+    for y in range(3, 8):
+        g[y, (6 + y + int(round(1.6 * np.sin(2 * np.pi * (6 + y + 2 * y) / 16.0 + 0.7)))) % 16] = 7 if y < 6 else 6
+    return paint(np.clip(g, 0, 7), MEAT)
 
 
-# ---------------------------------------------------------------- hand-drawn sprites
+def sinew_block_top():
+    """The cut end of a tendon: eight fibre bundles of different sizes packed without a grid (periodic Voronoi), each a dome with a lit upper left, a
+    shaded lower right and a pale gristle core, separated by a dark one pixel gap.  Its side is taut vertical strands; this is their ends."""
+    sites = [(3, 2), (9, 1), (14, 4), (6, 7), (11, 9), (2, 10), (7, 13), (14, 14)]
+    lab, own = voronoi(sites, 1.0, 41, weights=[0, .6, 0, .4, 0, .5, 0, .3])
+    s = sutures(lab)
+    g = np.zeros((16, 16), int)
+    yy, xx = np.mgrid[0:16, 0:16]
+    for i, (sx, sy) in enumerate(sites):
+        m = lab == i
+        dx = (xx - sx + 8) % 16 - 8
+        dy = (yy - sy + 8) % 16 - 8
+        t = 4 - (dx + dy) / 4.5 - np.clip(own / 3.2 - .55, 0, 1) * 1.5
+        g[m] = np.clip(np.round(t), 2, 6).astype(int)[m]
+        for ddx, ddy in ((0, 0), (1, 0)):
+            if lab[(sy + ddy) % 16, (sx + ddx) % 16] == i:
+                g[(sy + ddy) % 16, (sx + ddx) % 16] = 7
+    g[s] = 0
+    return paint(g, SINEW)
+
+
 def wolf_skull_front():
-    """Fills the whole tile with skull bone; the trophy maps x5..11 y4..10, the totem x5..11 y4..8 (a 6 x 6 face, brow at the top)."""
-    rows = [
-        "5555555555555555",
-        "5555555555555555",
-        "5566666666666655",
-        "5666777777776665",
-        "5667777777777665",   # y=4 brow ridge
-        "5664LL4554LL4665",   # y=5 sockets
-        "5664DD4554DD4665",   # y=6
-        "5554444444444555",   # y=7
-        "5553444334443555",   # y=8
-        "5553344334433555",   # y=9
-        "5444444444444455",
-        "5444444444444455",
-        "5544444444444455",
-        "5544444444444455",
-        "5544444444444455",
-        "5544444444444455",
+    """The 6 x 6 window the trophy and totem map (x5..10, y4..9): lit brow ridges over two deep sockets (a dim cold glint at the bottom of each),
+    a lit nasal ridge, cheek bone shaded to the lower right; the snout box hides the lower middle.  The rest of the tile is plain bone."""
+    g = np.full((16, 16), 5, int)
+    face = [
+        [4, 7, 6, 6, 7, 3],
+        [5, 100, 7, 6, 100, 4],
+        [4, 101, 6, 5, 101, 3],
+        [4, 3, 6, 5, 3, 3],
+        [3, 4, 5, 5, 4, 2],
+        [3, 3, 4, 4, 3, 2],
     ]
-    lg = {"5": 5, "6": 6, "7": 7, "4": 4, "3": 3, "L": 101, "D": 100}
-    # the face is the 6 x 6 window at x5..10, y4..9: put it in the middle of the rows above
-    rows = [r[:16] for r in rows]
-    return paint(from_rows(rows, lg), DECOR, {100: "2e261c", 101: "7fd0ff"})
+    for dy in range(6):
+        for dx in range(6):
+            g[4 + dy, 5 + dx] = face[dy][dx]
+    g[1, 3:13] = 6; g[2, 2:14] = 6
+    return paint(g, DECOR, {100: "2a2118", 101: "3b4a55"})
 
 
 def wolf_skull_snout():
-    """Trophy maps x6..9, y7.5..11; totem x6..9, y7.5..10."""
-    rows = [
-        "5555555555555555",
-        "5555555555555555",
-        "5566666666666655",
-        "5666777777776665",
-        "5667777777777665",
-        "5664444444444665",
-        "5664444444444665",
-        "5554777777444555",   # y=7 lit nose bridge (x6..9)
-        "55544DD44444 555".replace(" ", "4"),
-        "5554677776444555",
-        "5554734374444555",
-        "5554444444444555",
-        "5544444444444455",
-        "5544444444444455",
-        "5544444444444455",
-        "5544444444444455",
+    """The 3 x 3.5 px muzzle (x6..8, y7.5..11): lit bridge, two nostrils split by a septum, the jaw, and two fangs with a gap."""
+    g = np.full((16, 16), 5, int)
+    face = [
+        [6, 7, 5],
+        [5, 6, 4],
+        [100, 4, 100],
+        [6, 5, 4],
+        [7, 100, 7],
     ]
-    lg = {"5": 5, "6": 6, "7": 7, "4": 4, "3": 3, "D": 100}
-    return paint(from_rows(rows, lg), DECOR, {100: "2e261c"})
+    for dy in range(5):
+        for dx in range(3):
+            g[7 + dy, 6 + dx] = face[dy][dx]
+    g[1, 3:13] = 6; g[2, 2:14] = 6
+    return paint(g, DECOR, {100: "2a2118"})
+
+
+def wolf_skull_plaque():
+    """The mount board of the trophy: smoked red-brown boards laid flat (5, 5 and 6 px, a dark joint on top of each, lit upper edge, shaded
+    lower edge), butt joints staggered, and three bone pegs.  Not the oak of the rest of the town."""
+    g = np.zeros((16, 16), int)
+    boards = [(0, 5, 6), (5, 5, 12), (10, 6, 2)]
+    for y0, h, bx in boards:
+        for i in range(h):
+            y = y0 + i
+            t = 1 if i == 0 else (6 if i == 1 else (3 if i == h - 1 else 4))
+            g[y, :] = t if t != 4 else (5 if i == 2 and h == 6 else 4)
+        for i in range(1, h):
+            g[y0 + i, bx] = 1
+            if i == 1:
+                g[y0 + i, (bx + 1) % 16] = 7
+    for y0, h, bx in boards:
+        for k, (dx, l, d) in enumerate(((3, 4, -1), (9, 3, 1))):
+            y = y0 + 2 + (k if h == 6 else 0)
+            for i in range(l):
+                x = (dx + i + bx) % 16
+                if g[y, x] in (4, 5):
+                    g[y, x] += d
+    for x, y in ((4, 2), (11, 7), (4, 12)):
+        g[y, x] = 7; g[y, x + 1] = 6; g[y + 1, x] = 5; g[y + 1, x + 1] = 3
+    return paint(g, PLAQ)
 
 
 # ---------------------------------------------------------------- sprites on a canvas
@@ -466,35 +467,6 @@ def skull_pile():
 
 
 SKULLP = ["0f0c09", "2c241b", "4e4333", "7a6c52", "a99a78", "c9ba94", "e0d3ae", "f2e9c9"]
-
-
-def wolf_skull_plaque():
-    """Standing boards of dark oak (5, 6, 5 px) with a lit left edge, a dark joint, a few short grain runs one tone off and one chip per board end."""
-    g = np.zeros((16, 16), int)
-    bounds = [(0, 5), (5, 6), (11, 5)]
-    for bi, (x0, w) in enumerate(bounds):
-        for i in range(w):
-            x = x0 + i
-            t = 4
-            if i == 0:
-                t = 1               # joint
-            elif i == 1:
-                t = 5               # lit hewn edge
-            elif i == w - 1:
-                t = 3
-            g[:, x] = t
-    runs = [(3, 3, 3), (3, 9, 2), (7, 2, 4), (8, 11, 3), (12, 4, 3), (13, 10, 4)]
-    for x, y, l in runs:
-        for i in range(l):
-            if g[(y + i) % 16, x] == 4:
-                g[(y + i) % 16, x] = 3
-    for x, y in ((3, 6), (9, 13), (13, 1)):      # chips: a lit pixel under a dark one
-        g[y, x] = 2
-        g[y + 1, x] = 5
-    return paint(g, DARKOAK)
-
-
-DARKOAK = ["2a1a10", "3b2616", "52361f", "6b4a2d", "845d39", "a0764a", "b88c5a", "cfa46e"]
 
 
 TEX = {
