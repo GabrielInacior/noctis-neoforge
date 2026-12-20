@@ -1,5 +1,13 @@
 # Changelog
 
+## Atlas 2: compass and HUD cleanup (20/12/2026, branch wt/atlas)
+
+- **Implemented, observed in a client capture (flat preview world, en_us):** the compass strip at the top centre (`CompassHud`, `CompassMath`, `CompassBake`, icons by `tools/atlas_icons.py`), with quest, Nemesis, place, death, bed and custom markers, edge clamp and distance for the quest in focus, the nearest 3 discovered places, the "Discovered: <place>" line, key `O` and `config/noctis-atlas.toml`. A small `Lv N` readout.
+- **Removed (finding):** the thing in place of the experience bar was vanilla 26.1's Locator Bar, not mod code. It is cancelled and the vanilla experience bar is drawn instead (`CompassHud.locator`); see docs/ATLAS.md section 2.
+- **Changed:** the Track button of the Nemesis dossier (`ClansScreen`) now tracks through the Atlas (server-held, shown on the compass and later the map); the old top-left tracking line stays in `NemesisClient` but is never set.
+- **Checked:** `AtlasCompassTest` in the required GameTest (math, wrap-around, fade, the baked strip including the seam and the pt_br letters, nearest places, benchmark). Compass arithmetic 474 ns a frame for 16 markers, 5 Hz refresh 5.3 us for 4096 places, strip bake 64 us (75 KB).
+- **To test:** multiplayer, a boss bar plus the compass, BOTTOM placement, resource pack reload, a very narrow window, the jumpable-mount case, other mods' cutscene cameras.
+
 ## Atlas 1: quest journal with tracking (20/12/2026, branch wt/atlas)
 
 First of five parts of the compass and world map ([docs/ATLAS.md](docs/ATLAS.md)).

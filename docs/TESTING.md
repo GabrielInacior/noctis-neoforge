@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Atlas 2: compass (20/12/2026, branch wt/atlas)
+
+- **Implemented and passing:** `AtlasCompassTest` (bearing and offset in all four facings, wrap at 0 and 180, source x never leaves the picture, fade monotone, baked strip seam, letters at the four points, pt_br letters, tick lengths, nearest places against brute force).
+- **Observed:** preview scene `atlas` (flat world): compass at yaw 15, -50 and 150 with three followed quests, a tracked Nemesis and four places; the Discovered line; the experience bar stays untouched.
+- **To test by a person:** boss fight with the compass (it moves under the bars), `O` toggle, BOTTOM placement, language switch without restart, F1, a cutscene mod, a horse.
+
 ## Atlas 1: quest tracking (20/12/2026, branch wt/atlas)
 
 - **Implemented and passing:** `AtlasTest` inside the required `pactos` GameTest: place table (ids unique, every structure JSON has a place, key packing at the extremes), follow rules (cap 5, order, auto-follow, prune, save and load, damaged data), groups, the `Waypoints` query for area and Gehena objectives, toggle and cap through `AtlasServer`, death and custom markers, Nemesis tracking with age uncertainty, payload round trips.

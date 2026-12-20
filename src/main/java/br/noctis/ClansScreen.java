@@ -403,11 +403,9 @@ final class ClansScreen extends Screen {
     int bx = tx, by = y + 3;
     boolean any = false;
     if (card.here() && !card.where().getString().isBlank()) {
-      boolean on = card.id().equals(NemesisClient.trackId);
-      bx = button(g, mx, my, on ? TC.s("Stop tracking") : TC.s("Track"), bx, by, () -> {
-        if (card.id().equals(NemesisClient.trackId)) NemesisClient.trackId = null;
-        else NemesisClient.track(card.id(), card.name().getString(), card.x(), card.z());
-      });
+      // The Atlas tracks the Nemesis: the server keeps it, the compass and the world map show it (docs/ATLAS.md section 5).
+      boolean on = card.id().equals(AtlasClient.state.tracked());
+      bx = button(g, mx, my, on ? TC.s("Stop tracking") : TC.s("Track"), bx, by, () -> AtlasClient.ask(new AtlasNet.Act(on ? AtlasNet.Act.UNTRACK : AtlasNet.Act.TRACK, card.id(), 0, 0, 0)));
       any = true;
     }
     if (card.captive()) {

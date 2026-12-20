@@ -48,6 +48,7 @@ final class AtlasTest {
       payloads(test);
       discovery();
       settings();
+      AtlasCompassTest.run();
     } catch (RuntimeException e) {
       check(false, "The Atlas test threw " + e);
       LOG.error("[AtlasTest] exception", e);
