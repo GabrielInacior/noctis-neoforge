@@ -212,7 +212,7 @@ def walkable(sc):
     return w, solid, free, ceil
 
 
-_PASS = re.compile(r'(carpet|candle|lantern|banner|rug|torch|button|lever|sign|pressure|rod|_door|fence_gate|trapdoor|grass|fern|flower|bush|vine|plant|kelp|sage|crust|bone|blood|spilled|pool|drip|rail|ladder)')
+_PASS = re.compile(r'(carpet|candle|lantern|banner|rug|torch|button|lever|sign|pressure|rod|_door|fence_gate|trapdoor|grass|fern|flower|bush|vine|plant|kelp|sage|crust|bone_pile|scattered_bones|rib_bones|bone_reed|blood_pool|blood_splatter|blood_drip|blood_vine|spilled_blood|^blood$|bloodrose|bloodbell|pool|drip|rail|ladder)')
 _NOPASS = re.compile(r'(fence|wall$|bars|pane|chain)')
 _NOFLOOR = re.compile(r'(leaves|carpet|candle|lantern|banner|torch|button|lever|sign|rod|chain|bars|pane)')
 _STEP = re.compile(r'(stairs|slab)')
@@ -330,21 +330,21 @@ def reversed_stairs(sc):
     return res
 
 
-def reach_findings(sc, out):
-    """Adds unreach_floor (indoor standing cells nobody can walk to, grouped in clumps of 4 or more), unreach_chest and unreach_spawner."""
-    stand, roofed, seen = reach_map(sc)
-    solid_full = walkable(sc)[1]
-    indoor = stand & roofed
-    lost = indoor & ~seen
-    out['unreach_floor'] = []
-    out['unreach_chest'] = []
-    n_lost = int(lost.sum())
-    if int(seen.sum()) < 20:
-        return dict(indoor=int(indoor.sum()), lost=n_lost, reached=int(seen.sum()))
-    # clumps of unreached cells
+ROOF_EXEMPT = True                  # exterior stair and slab ledges (roof slopes, eaves, buttress trim) are reported as `rib_floor`, not as rooms
+
+
+def unreached_clumps(sc, stand, roofed, seen):
+    """[(cells, 'floor' | 'rib')]: the clumps (4 cells or more) of indoor standing cells that the flood fill did not reach. A clump whose floor is mostly
+    thin (a wall top, parapet, pillar cap or ledge) is a `rib`; the rest are rooms and floors that need a way in (tools/connect_floors.py builds it)."""
     from collections import deque
+    solid_full = walkable(sc)[1]
+    lost = (stand & roofed) & ~seen
     sx, sy, sz = sc.size
     todo = {tuple(int(v) for v in c) for c in np.argwhere(lost)}
+    res = []
+    # open sky: no block at or above the cell (the outside round the building); a roof ledge is a standing cell with such a column within two cells sideways
+    sky = ~np.logical_or.accumulate((solid_full & ~sc.rock)[:, ::-1, :], axis=1)[:, ::-1, :]
+    steps = np.array([bool(_STEP.search(nm)) for nm in sc.names] + [False])[sc.g]
     while todo:
         c = todo.pop()
         grp = [c]
@@ -365,10 +365,35 @@ def reach_findings(sc, out):
         zs_ = [g[2] for g in grp]
         sup = [sum(1 for dx_, dz_ in HORIZ if 0 <= a + dx_ < sx and 0 <= c2 + dz_ < sz and b > 0 and bool(solid_full[a + dx_, b - 1, c2 + dz_])) for (a, b, c2) in grp]
         narrow = (min(max(xs_) - min(xs_), max(zs_) - min(zs_)) <= 1) or (sum(sup) / len(sup) <= 2.3)     # a wall top, parapet, pillar cap or ledge: thin support, not a floor
-        if len(grp) >= 4 and fullb >= 4 and fullb >= 0.5 * len(grp) and not narrow:
-            out['unreach_floor'].append(('cells=%d' % len(grp),) + min(grp))
+        # an exterior roof ledge (the slopes and eaves under a higher roof): mostly stair or slab blocks, open sky within two cells sideways. Not a room.
+        stepfl = sum(1 for (a, b, c2) in grp if b > 0 and bool(steps[a, b - 1, c2]))
+        outside = sum(1 for (a, b, c2) in grp if bool(sky[max(0, a - 2):a + 3, b, max(0, c2 - 2):c2 + 3].any()))
+        roof = ROOF_EXEMPT and outside >= 0.5 * len(grp) and (stepfl >= 0.5 * len(grp) or min(g[1] for g in grp) >= 28)
+        if len(grp) >= 4 and fullb >= 4 and fullb >= 0.5 * len(grp) and not narrow and not roof:
+            res.append((grp, 'floor'))
         elif len(grp) >= 4:
+            res.append((grp, 'rib'))
+    return res
+
+
+def reach_findings(sc, out):
+    """Adds unreach_floor (indoor standing cells nobody can walk to, grouped in clumps of 4 or more), unreach_chest and unreach_spawner."""
+    stand, roofed, seen = reach_map(sc)
+    solid_full = walkable(sc)[1]
+    indoor = stand & roofed
+    lost = indoor & ~seen
+    out['unreach_floor'] = []
+    out['unreach_chest'] = []
+    n_lost = int(lost.sum())
+    if int(seen.sum()) < 20:
+        return dict(indoor=int(indoor.sum()), lost=n_lost, reached=int(seen.sum()))
+    # clumps of unreached cells
+    for grp, kind in unreached_clumps(sc, stand, roofed, seen):
+        if kind == 'floor':
+            out['unreach_floor'].append(('cells=%d' % len(grp),) + min(grp))
+        else:
             out.setdefault('rib_floor', []).append(('cells=%d' % len(grp),) + min(grp))
+    sx, sy, sz = sc.size
     for pos in sc.tiles:
         x, y, z = pos
         if not CONTAINER.search(sc.name_at(x, y, z)):

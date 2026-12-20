@@ -74,9 +74,108 @@ def close_views(t, prefixes):
     return out
 
 
+class View:
+    """The template as arrays for camera placement: `free[x, y, z]` (a cell the eye can be in or look through) and `stand` (two free cells over a solid one)."""
+
+    def __init__(self, sid):
+        import audit_structures as A
+        sc = A.Scene(sid)
+        self.sid = sid
+        w, solid, free, ceil = A.walkable(sc)
+        import numpy as np
+        blood = np.array([nm == 'blood' for nm in sc.names] + [False])[sc.g]      # a drowned nave: the fluid is a place a camera can float in
+        self.free = free | sc.rock | blood                  # an unlisted cell under a roof is open air for the audit and for the preview scene alike
+        self.solid = solid & ~sc.rock & ~blood
+        self.size = sc.size
+        self.stand = w
+
+    def ok(self, x, y, z):
+        sx, sy, sz = self.size
+        return 0 <= x < sx and 0 <= y < sy and 0 <= z < sz
+
+    def clear(self, x, y, z):
+        return self.ok(x, y, z) and bool(self.free[x, y, z]) and not bool(self.solid[x, y, z])
+
+    def ray(self, a, b, step=.5):
+        """True when nothing solid lies between the points a and b (cell centres)."""
+        d = [b[i] - a[i] for i in range(3)]
+        n = max(2, int(math.sqrt(sum(v * v for v in d)) / step))
+        for i in range(1, n):
+            p = [a[k] + d[k] * i / n for k in range(3)]
+            if not self.clear(int(math.floor(p[0])), int(math.floor(p[1])), int(math.floor(p[2]))):
+                return False
+        return True
+
+    def eye_ok(self, x, y, z, near_max=1):
+        """A camera at the feet cell (x, y, z): head room, a floor under it and no wall touching it (a camera in a corner shows a wall)."""
+        if not (self.clear(x, y, z) and self.clear(x, y + 1, z) and self.ok(x, y - 1, z) and self.solid[x, y - 1, z]):
+            return False
+        near = sum(1 for dx in (-1, 0, 1) for dz in (-1, 0, 1) if not self.clear(x + dx, y + 1, z + dz))
+        return near <= near_max
+
+    def openness(self, x, y, z, rays=16, reach=9):
+        """How far the eye at the feet cell sees on average over a ring of rays (a room beats a corner)."""
+        tot = 0
+        for k in range(rays):
+            ang = 2 * math.pi * k / rays
+            dx, dz = math.cos(ang), math.sin(ang)
+            r = 0
+            while r < reach and self.clear(int(math.floor(x + .5 + dx * (r + 1))), y + 1, int(math.floor(z + .5 + dz * (r + 1)))):
+                r += 1
+            tot += r
+        return tot / rays
+
+
+def front_view(v, pos, fc, y_off=0):
+    """The best camera in front of a notice: strict (no wall touching the camera), then with up to three wall cells touching it (a notice in a narrow room)."""
+    return front_view_at(v, pos, fc, 1) or front_view_at(v, pos, fc, 3)
+
+
+def front_view_at(v, pos, fc, near_max):
+    """A camera in front of a sign or a lectern: 1.6 to 3.4 cells out and up to 1.5 aside, a free cell with a clear line to the block and the most open surroundings."""
+    x, y, z = pos
+    dx, dz = FACE[fc]
+    px, pz = -dz, dx
+    best = None
+    for dist in (2.3, 1.8, 2.8, 3.4, 1.4):
+        for side in (0, -1, 1, -2, 2):
+            cx, cz = x + dx * dist + px * side * .6, z + dz * dist + pz * side * .6
+            for fy in (y - 1, y - 2, y):
+                if not v.eye_ok(int(math.floor(cx)), fy, int(math.floor(cz)), near_max):
+                    continue
+                if not v.ray((cx, fy + 1.6, cz), (x + .5, y + .55, z + .5)):
+                    continue
+                sc_ = v.openness(int(math.floor(cx)), fy, int(math.floor(cz))) - abs(dist - 2.3) - abs(side) * .3
+                if best is None or sc_ > best[0]:
+                    best = (sc_, cx, fy, cz)
+        if best and best[0] > 3:
+            break
+    return best
+
+
+def wide_view(v, pos, fc):
+    """A wide camera for the room round a notice: among the free cells 3 to 9 cells away on the notice's floor, the one that sees the notice's wall and the most room."""
+    x, y, z = pos
+    dx, dz = FACE[fc]
+    best = None
+    fy = y - 1
+    for r in range(3, 10):
+        for ang in range(-60, 61, 15):
+            a = math.atan2(dz, dx) + math.radians(ang)
+            cx, cz = x + .5 + math.cos(a) * r, z + .5 + math.sin(a) * r
+            ix, iz = int(math.floor(cx)), int(math.floor(cz))
+            if not v.eye_ok(ix, fy, iz) or not v.ray((cx, fy + 1.6, cz), (x + .5, y + .5, z + .5)):
+                continue
+            sc_ = v.openness(ix, fy, iz) * 1.0 - abs(r - 6) * .4
+            if best is None or sc_ > best[0]:
+                best = (sc_, cx, fy, cz)
+    return best
+
+
 def story_main(sid, out, n=10):
-    """Cameras for a single template that tools/story_pass.py hung notices on: every lectern and about n signs, each 2.3 cells in front, plus wide views from the
-    floors the notices stand on. The start origin is 0 0 (the template is its own start piece)."""
+    """Cameras for a single template that tools/story_pass.py hung notices on: every lectern and about n signs, each in front of its block, plus wide views from the
+    floors the notices stand on. Every camera stands on a free cell with head room and no wall touching it, with an unobstructed line to what it shows (View). The
+    start origin is 0 0 (the template is its own start piece)."""
     import nbtlib as nb
     import gore_dressing as GD
     f = nb.load(Path(__file__).resolve().parents[1] / f'src/main/resources/data/noctis/structure/{sid}.nbt')
@@ -88,19 +187,33 @@ def story_main(sid, out, n=10):
         if nbt is None or prefix not in repr(nbt):
             continue
         pos = tuple(int(v) for v in b['pos'])
-        fc = [x[7:] for x in pal[int(b['state'])].split('|')[-1].split(',') if x.startswith('facing=')]
-        (lecterns if 'lectern' in str(nbt['id']) else signs).append((pos, fc[0] if fc else 'south'))
+        parts = pal[int(b['state'])].split('|')[-1].split(',')
+        fc = [x[7:] for x in parts if x.startswith('facing=')]
+        rot = [int(x[9:]) for x in parts if x.startswith('rotation=')]      # a standing sign faces by rotation (0 south, 4 west, 8 north, 12 east)
+        face = fc[0] if fc else ROT_FACE.get(round(rot[0] / 4) * 4 % 16, 'south') if rot else 'south'
+        (lecterns if 'lectern' in str(nbt['id']) else signs).append((pos, face))
+    # signs spread over the whole template (by position, not by file order) so the sheet shows different rooms
+    signs.sort(key=lambda s: (s[0][1] // 6, s[0][0] // 8, s[0][2] // 8))
     pick = lecterns + signs[::max(1, len(signs) // n)][:n]
-    lines = []
+    v = View(sid)
+    lines, skipped, wides = [], 0, []
     for i, ((x, y, z), fc) in enumerate(pick):
-        dx, dz = FACE[fc]
         kind = 'lectern' if i < len(lecterns) else 'sign'
-        lines.append(look(f'story_{kind}{i}', x + .5 + dx * 2.3, y - .8, z + .5 + dz * 2.3, x + .5, y + .55, z + .5))
+        fv = front_view(v, (x, y, z), fc)
+        if fv is None:
+            skipped += 1
+            continue
+        _, cx, fy, cz = fv
+        lines.append(look(f'story_{kind}{i}', cx, fy, cz, x + .5, y + .55, z + .5))
         if i % 3 == 0:
-            lines.append(look(f'story_wide{i}', x + .5 + dx * 5.5, y - .2, z + .5 + dz * 5.5, x + .5, y - .2, z + .5))
+            wv = wide_view(v, (x, y, z), fc)
+            if wv and all(abs(wv[1] - w[0]) + abs(wv[3] - w[1]) > 6 or abs(wv[2] - w[2]) > 3 for w in wides):
+                _, wx, wy, wz = wv
+                wides.append((wx, wz, wy))
+                lines.append(look(f'story_wide{i}', wx, wy, wz, x + .5, y - .2, z + .5))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    print(len(lines), 'waypoints ->', out, ' start origin (0, 0)')
+    print(len(lines), 'waypoints ->', out, f'({skipped} notices had no free view)  start origin (0, 0)')
 
 
 def start_origin(t, dims):

@@ -16,6 +16,9 @@ import single_rooms as SR  # noqa: E402
 ZONES = {
     # the tower's three landings are its working rooms: study (lectern, shelves), alchemy (brewing stand, cauldron, barrels), enchanting (table, shelves, lamps)
     'lilin_spire': [(12, 12, 16, 16, 11, 'scriptorium', {}), (12, 12, 16, 16, 21, 'laboratory', {}), (12, 12, 16, 16, 31, 'shrine', {})],
+    # the watchtower's third storey was an empty 11 x 11 room
+    # the war room (map table, desk, braziers, rugs, a lectern), the garrison's mess on the ground storey, the bunk storey filled up (floor blocks at y 25, 9 and 17)
+    'gunwarden_watchtower': [(13, 8, 21, 16, 25, 'war_room', {}), (13, 8, 21, 16, 9, 'scriptorium', {}), (13, 8, 21, 16, 17, 'barracks', {})],
 }
 
 

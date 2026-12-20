@@ -50,14 +50,22 @@ FIXES = {'dawn_chapel': [((21, 11, 41), 'air')], 'vesper_manor': [((24, 21, 9), 
          'circulo': ([((5, 0, z), 'calcite') for z in (2, 3, 4, 6, 8)] + [((x, 0, 5), 'calcite') for x in (2, 3, 4, 6, 7, 8)]
                      + [((x, 0, z), 'amethyst_block') for x in (4, 6) for z in (4, 6)]
                      + [((x, 1, z), 'amethyst_cluster|facing=up,waterlogged=false') for x in (4, 6) for z in (4, 6)]),
+         # velvet_caravan: the smugglers' barrel sat in solid dirt under a trapdoor. A three by three cellar now opens under the hatch (one block to the west), a ladder
+         # down, the barrel against the east wall
+         'velvet_caravan': ([((x, y, z), 'air') for x in (16, 17, 18) for z in (17, 18, 19) for y in (1, 2)] + [((16, 1, 18), 'ladder|facing=east'), ((16, 2, 18), 'ladder|facing=east'),
+                            ((17, 3, 18), 'dark_oak_planks'), ((16, 3, 18), 'dark_oak_trapdoor|facing=west')]),
          'thorn_court': ([((x, 3, 27), 'air') for x in range(38, 51)] + [((x, 2, 27), 'polished_blackstone_brick_stairs|facing=north,half=bottom,shape=straight') for x in range(38, 51)]
                          + [((x, 3, 26), 'polished_blackstone_brick_stairs|facing=north,half=bottom,shape=straight') for x in range(38, 51)])}
 
 
+POST = {'velvet_caravan': [((16, 4, 18), 'air')],      # the cell over the cellar hatch stays free
+        'gunwarden_watchtower': [((23, 27, 11), 'air')]}   # a hanging lantern the war room put in a wall niche with nothing above it
+
 # block entities carried to a better cell after the audit: (old cell, new cell, state of the new cell, state the old cell becomes).
 # A spawner of the longship sat in the stern gunwale (shut in); a chest of the watchtower stood in the middle of the floor.
 MOVES = {'bjorn_longship': [((13, 11, 15), (16, 11, 13), None, 'spruce_planks')],
-         'gunwarden_watchtower': [((19, 18, 16), (20, 18, 15), 'chest|facing=west,type=single', 'air')]}
+         'gunwarden_watchtower': [((19, 18, 16), (20, 18, 15), 'chest|facing=west,type=single', 'air')],
+         'velvet_caravan': [((17, 2, 18), (18, 1, 18), 'barrel|facing=up', 'air')]}
 
 
 def move_entities(f, name):
@@ -179,6 +187,8 @@ def dress(name):
         if t.b.get(q) == 'stone':
             del t.b[q]
     # doorways last, after the fill of unlisted cells is undone: steps, no plants, hand cuts, nothing in either doorway cell
+    for pos, k in POST.get(name, []):                      # cells a lamp or a prop must not take (run after the lamps)
+        t.b[pos] = k
     FD.add_sills(t)                   # a door onto ground one block lower gets a step
     FD.clear_doorways(t)                                   # plants and hedges never stand in a doorway
     FD.manual_cuts(t, name)                                # lamp posts and props never close a hand-cut door again
@@ -250,6 +260,9 @@ def dress(name):
         import cathedral_build as CB
         LF.lift(name)
         print('  crypt cells:', CB.crypt(name))
+    import connect_floors as CF                      # a way in (stairs, ladder or door) to every floor the flood fill cannot reach
+    for line in CF.apply(name, quiet=True)[0]:
+        print('  connect:', line)
     import story_pass as STP                         # the notices and lecterns of tools/rich_<id>.py (a structure without a profile is left alone)
     STP.apply(name, quiet=True)
     print(f'{name:24s} lamps={placed:<4} dark left={left:<4} oriented={n_orient} rooms={len(rooms_done)} chests kept={kept} turned={turned} moved={moved} stuck={stuck} cells changed={count}', flush=True)

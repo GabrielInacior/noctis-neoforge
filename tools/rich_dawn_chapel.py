@@ -61,4 +61,4 @@ BOOKS = [
         ('Mother, they let us hold the silver today. It is heavier than I thought. The knight beside me said it is meant to be, so that you remember who it is for.',
          'Mãe, hoje nos deixaram segurar a prata. É mais pesada do que eu pensava. O cavaleiro ao meu lado disse que deve ser assim, para você lembrar para quem ela serve.')]),
 ]
-LORE, STORY = build(SID, NOTES, BOOKS, notes=120, wood='spruce', gap=2, seed=7)
+LORE, STORY = build(SID, NOTES, BOOKS, notes=150, wood='spruce', gap=2, seed=7)
