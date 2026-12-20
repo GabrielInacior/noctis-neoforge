@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "noctis:moon_fern"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "noctis:mist_moss"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "noctis:glow_caps"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "noctis:spirit_lantern"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "noctis:silverbloom"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

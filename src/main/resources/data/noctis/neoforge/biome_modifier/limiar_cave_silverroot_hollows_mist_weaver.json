@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:silverroot_hollows"
+  ],
+  "spawners": {
+    "type": "noctis:mist_weaver",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

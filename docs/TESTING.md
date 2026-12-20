@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Limiar caves (20/12/2026, branch wt/limiar)
+
+- **Implemented (generated, builds, `runGameTestServer` with the new expectations):** six cave biomes, five blocks, about 60 cave features, four set pieces with books, spawns, guide page, census. See `docs/LIMIAR.md` section Caves.
+- **Observed (capture client, `NOCTIS_DIM=limiar ... -PnoctisShowcase=caves -PnoctisNatural`, seeds 26012026, 777, 4242; gallery `limiar-caves-*.jpg`):** all five new cave biomes rendered at least once per seed with their own blocks; census of material boxes lists no vanilla block but ores and water (and `limiar_census.py b` finds none outside the allowance); pieces found per 1,600 block search: Spirit Spring 14 to 37, Hunter's Camp 10 to 14, Stone Hollow 1 to 6, Wolf Warren 0 to 2 (Wolf Warren is rare because the Bone Warrens are narrow: raise its rarity if it should be met); moon shaft funnel and the bore seen from rim and from below on seed 26012026; blocks that did stand floating (props beyond the Hunter's Camp floor disc) were found by `prop_lint` and fixed (0 floaters after).
+- **Not yet seen or inferred:** nobody walked a cave on foot; reachability of the chests in the pieces is not tested (the pieces are cleared and levelled, so it is inferred); the Wolf Warren spawner and the cave spawn lists were not watched in play; wild light level and fog thickness (Mist Halls fog end 36) should be judged in the real client brightness setting; sound and particles are configured, not heard; whether 6 cave biomes make the borders too frequent (a crossing every few hundred blocks) is unmeasured in play.
+- **To test in game:** (1) dig down from several surface biomes and confirm the cave kind follows the country above; (2) find a moon shaft from the surface and climb it (the rim is a ring of stones with a lamp); (3) read the four lecterns (title, author, pages, pt_br), (4) open every piece chest and kill the warren spawner; (5) look for flooded or sealed cave pockets and for floating blocks in the roots, mushrooms and crystals; (6) check light: Silverroot Hollows and Bone Warrens may need a torch; (7) multiplayer: the same jar on client and server, no new network fields were added.
+
 ## Structures phase 6, part C: natural worldgen, drowned nave, benchmark (20/12/2026, branch wt/structures2)
 
 - [x] Observed (flat world, 8,568 server ticks): the sunken_cathedral vestry stays at 0 fluid cells; the nave settles at 16,594 and no more.

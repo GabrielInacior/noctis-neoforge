@@ -1787,14 +1787,284 @@
               }
             },
             {
-              "biome": "noctis:gloam_caverns",
+              "biome": "noctis:bone_warrens",
               "parameters": {
                 "temperature": [
                   -1.0,
+                  -0.22
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_halls",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  -0.02
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  -0.2
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:gloam_caverns",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  -0.02
+                ],
+                "humidity": [
+                  -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -0.2,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moonshaft_caverns",
+              "parameters": {
+                "temperature": [
+                  -0.02,
                   1.0
                 ],
                 "humidity": [
                   -1.0,
+                  -0.09
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:bone_warrens",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mist_halls",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  -0.22
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mirror_grotto",
+              "parameters": {
+                "temperature": [
+                  -0.22,
+                  0.17
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:moonshaft_caverns",
+              "parameters": {
+                "temperature": [
+                  0.17,
+                  1.0
+                ],
+                "humidity": [
+                  -0.09,
+                  0.11
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:mirror_grotto",
+              "parameters": {
+                "temperature": [
+                  -1.0,
+                  -0.48
+                ],
+                "humidity": [
+                  0.11,
+                  1.0
+                ],
+                "continentalness": [
+                  -1.2,
+                  1.2
+                ],
+                "erosion": [
+                  -1.0,
+                  1.0
+                ],
+                "weirdness": [
+                  -1.0,
+                  1.0
+                ],
+                "depth": [
+                  0.2,
+                  1.1
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "noctis:silverroot_hollows",
+              "parameters": {
+                "temperature": [
+                  -0.48,
+                  1.0
+                ],
+                "humidity": [
+                  0.11,
                   1.0
                 ],
                 "continentalness": [

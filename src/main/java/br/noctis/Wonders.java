@@ -41,6 +41,7 @@ final class Wonders {
     reg("tor", Wonders::tor);
     reg("pack_trail", Wonders::packTrail);
     Forest.init();
+    CaveWorks.init();
   }
 
   interface Placer {

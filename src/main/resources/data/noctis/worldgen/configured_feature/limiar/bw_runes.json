@@ -1,0 +1,88 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.25,
+        "feature": {
+          "feature": {
+            "type": "minecraft:simple_block",
+            "config": {
+              "to_place": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "noctis:frost_rune_stone",
+                  "Properties": {
+                    "facing": "north",
+                    "lit": "true"
+                  }
+                }
+              }
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.3333333333333333,
+        "feature": {
+          "feature": {
+            "type": "minecraft:simple_block",
+            "config": {
+              "to_place": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "noctis:frost_rune_stone",
+                  "Properties": {
+                    "facing": "east",
+                    "lit": "true"
+                  }
+                }
+              }
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "minecraft:simple_block",
+            "config": {
+              "to_place": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "noctis:frost_rune_stone",
+                  "Properties": {
+                    "facing": "south",
+                    "lit": "true"
+                  }
+                }
+              }
+            }
+          },
+          "placement": []
+        }
+      }
+    ],
+    "default": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "noctis:frost_rune_stone",
+              "Properties": {
+                "facing": "west",
+                "lit": "true"
+              }
+            }
+          }
+        }
+      },
+      "placement": []
+    }
+  }
+}

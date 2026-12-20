@@ -30,6 +30,9 @@
     "minecraft:diamond_ore",
     "noctis:bloodstone_ore",
     "noctis:moonsteel_ore",
-    "noctis:sunstone_ore"
+    "noctis:sunstone_ore",
+    "noctis:rooted_loam",
+    "noctis:moonlime",
+    "noctis:moon_crystal_block"
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:bone_warrens"
+  ],
+  "spawners": {
+    "type": "noctis:packlord_werewolf",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

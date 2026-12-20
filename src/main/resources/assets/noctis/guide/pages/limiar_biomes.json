@@ -89,13 +89,13 @@
      "Gloam Caverns",
      "below",
      "Caves",
-     "Glow-caps, lanterns, moss"
+     "Quiet blue halls: glow-caps, lanterns, moss"
     ]
    ]
   },
   {
    "t": "p",
-   "text": "The shares are those of the world generator's climate."
+   "text": "The shares are those of the world generator's climate. The caves have their own page: [[limiar_caves|Caves of the Threshold]]."
   }
  ]
 }

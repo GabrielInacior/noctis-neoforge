@@ -33,7 +33,7 @@ import limiar_structs_census as S  # noqa: E402
 ROOT, RES, D, W = G.ROOT, G.RES, G.D, G.W
 SURFACE = ['pale_heath', 'shrine_downs', 'silverwood', 'gloam_marsh', 'wraith_moors', 'glass_cliffs', 'spirit_fen', 'mirror_shallows',
            'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove']
-CAVES = ['gloam_caverns']
+CAVES = ['gloam_caverns', 'silverroot_hollows', 'moonshaft_caverns', 'mirror_grotto', 'mist_halls', 'bone_warrens']
 LIMIAR = SURFACE + CAVES
 LIMIAR_IDS = {'noctis:' + b for b in LIMIAR}
 VANILLA_OK = {'air', 'cave_air', 'water', 'lava', 'bedrock', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore'}
@@ -118,6 +118,7 @@ def section_a(out, seeds=3):
     ug = Counter(np.array(names)[G.pick_biome(ents, G.Router(settings, 1000).climate(x, z), 0.6)].tolist())
     print('   underground (depth 0.6): ' + ', '.join('%s %.0f%%' % (b, ug[b] / x.size * 100) for b in CAVES))
     fails = ['biome never appears: ' + b for b in missing]
+    fails += ['cave biome under 2%% of the underground: %s %.1f%%' % (b, ug[b] / x.size * 100) for b in CAVES if ug[b] / x.size < 0.02]
     fails += ['biome in under 1%% of every 6000 window: %s' % b for b, v in miss.items() if v > 25]
     if top[1] > 30:
         fails.append('one biome covers %.0f%%' % top[1])

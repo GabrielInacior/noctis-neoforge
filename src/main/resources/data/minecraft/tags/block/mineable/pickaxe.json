@@ -527,6 +527,9 @@
     "noctis:gloamstone_bricks_wall",
     "noctis:frozen_blood",
     "noctis:rust_sandstone",
-    "noctis:stained_ivorite"
+    "noctis:stained_ivorite",
+    "noctis:moonlime",
+    "noctis:moon_crystal",
+    "noctis:moon_crystal_block"
   ]
 }

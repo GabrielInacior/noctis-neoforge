@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "noctis:gloamstone"
+    "noctis:gloamstone",
+    "noctis:moonlime",
+    "noctis:cobbled_gloamstone",
+    "noctis:polished_gloamstone"
   ]
 }

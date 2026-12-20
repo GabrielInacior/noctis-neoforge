@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:mist_halls"
+  ],
+  "spawners": {
+    "type": "noctis:crypt_archer",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}
