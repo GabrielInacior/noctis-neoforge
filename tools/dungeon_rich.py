@@ -186,8 +186,8 @@ def run_spec(kit, z, spec, lore, pk):
         sign_at_door(kit, z, lore, spec['sign'], spec.get('wood', 'dark_oak'))
     if lore and lore.notes:
         area = (z.x2 - z.x1 - 1) * (z.z2 - z.z1 - 1)
-        wall_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('notes', max(3, min(22, area // 12))), spec.get('wood', 'dark_oak'))
-        floor_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('placards', area // 30 if area >= 60 else 0), spec.get('wood', 'dark_oak'))
+        wall_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('notes', max(3, min(lore.note_cap, area // lore.note_div))), spec.get('wood', 'dark_oak'))
+        floor_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('placards', area // lore.placard_div if area >= 60 else 0), spec.get('wood', 'dark_oak'))
     if spec.get('lights', 4):
         kit.lights(z, pitch=spec.get('lights', 4), big=spec.get('big', False))
     kit.layers(z, spec.get('layers', 'living'), density=spec.get('density', .07), webs=spec.get('webs', True), frames=spec.get('frames', 1), seed=K.h3(z.x1, z.y, z.z1) % 31)

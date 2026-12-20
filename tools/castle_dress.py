@@ -250,6 +250,8 @@ def dress(name):
         import cathedral_build as CB
         LF.lift(name)
         print('  crypt cells:', CB.crypt(name))
+    import story_pass as STP                         # the notices and lecterns of tools/rich_<id>.py (a structure without a profile is left alone)
+    STP.apply(name, quiet=True)
     print(f'{name:24s} lamps={placed:<4} dark left={left:<4} oriented={n_orient} rooms={len(rooms_done)} chests kept={kept} turned={turned} moved={moved} stuck={stuck} cells changed={count}', flush=True)
 
 

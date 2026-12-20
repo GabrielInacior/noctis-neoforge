@@ -40,6 +40,8 @@ SAME_DIALOGUE={'noctis.dlg.aldric_pre.start.o1','noctis.dlg.vharn_leave.name.o1'
 PROPER=set('''noctis gehena vesper strigoi lilin draugr frostfang moonhowl bloodmaw thornhide gunwarden gunwardens
 arcanum nightblade nightblades bjornheim bjorn sol nyx vharn maren kael aldric bjarnulf hrodulf fenrath lysenne
 morrow lupinus sanguinis aurorae'''.split())
+# the pack's own names on the signs of the werewolf den (tools/den_tales.py): people, not words
+PROPER.update('''aldren anselm aska bran cob dagny dagrun dray edda eirik eyvind fenja ferrow garrick gisla hakon haldane hild ingrun iris ivar jorun josefa karl kolbein lena marit moll njal orm ostrow penn piotr quill runa rurik rusk sand sigrid tomas torvald ulf vane wend wick'''.split())
 # Keys whose value may stay identical to English (reason in the comment). Extend with care and explain why.
 ALLOW=set()
 # 1. coined weapon names and Codex book names: kept in every language (docs/GLOSSARY.md, "Still English by design")

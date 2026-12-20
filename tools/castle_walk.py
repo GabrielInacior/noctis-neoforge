@@ -30,6 +30,79 @@ OUTSIDE = {
 }
 
 
+FACE = {'south': (0, 1), 'west': (-1, 0), 'north': (0, -1), 'east': (1, 0)}
+ROT_FACE = {0: 'south', 4: 'west', 8: 'north', 12: 'east'}
+
+
+def close_views(t, prefixes):
+    """One camera 2.3 cells in front of the first sign whose first line key contains each prefix (`--close seat1,hunter3,lectern`): reads the sign, its stake and
+    what stands round it. 'lectern' and 'frame' pick the first of those instead."""
+    out = []
+    for pre in prefixes:
+        hit = None
+        for pos, v in sorted(t.tiles.items()):
+            blk = t.b.get(pos, '')
+            if pre == 'lectern' and str(v.get('id')).endswith('lectern'):
+                hit = (pos, blk)
+            elif str(v.get('id')).endswith('sign'):
+                m0 = v['front_text']['messages'][0]
+                key = str(m0.get('translate', '')) if hasattr(m0, 'get') else ''
+                if f'.sign.{pre}.' in key or key.endswith(f'.sign.{pre}.1'):
+                    hit = (pos, blk)
+            if hit:
+                break
+        if pre == 'frame' and t.ent:
+            for e in t.ent:
+                if str(e['nbt']['id']).endswith('item_frame'):
+                    p = [int(v) for v in e['blockPos']]
+                    f = {3: 'south', 2: 'north', 5: 'east', 4: 'west'}.get(int(e['nbt']['Facing']), 'south')
+                    dx, dz = FACE[f]
+                    out.append((f'close_{pre}', (p[0] + .5 + dx * 2.3, p[1] + .1, p[2] + .5 + dz * 2.3), (p[0] + .5, p[1] + 1.5, p[2] + .5)))
+                    break
+            continue
+        if not hit:
+            continue
+        (x, y, z), blk = hit
+        f = None
+        for part in blk.split('|')[-1].split(','):
+            if part.startswith('facing='):
+                f = part[7:]
+            if part.startswith('rotation='):
+                f = ROT_FACE.get(round(int(part[9:]) / 4) * 4 % 16, 'south')
+        dx, dz = FACE.get(f or 'south')
+        out.append((f'close_{pre}', (x + .5 + dx * 2.3, y + .1, z + .5 + dz * 2.3), (x + .5, y + 1.55, z + .5)))
+    return out
+
+
+def story_main(sid, out, n=10):
+    """Cameras for a single template that tools/story_pass.py hung notices on: every lectern and about n signs, each 2.3 cells in front, plus wide views from the
+    floors the notices stand on. The start origin is 0 0 (the template is its own start piece)."""
+    import nbtlib as nb
+    import gore_dressing as GD
+    f = nb.load(Path(__file__).resolve().parents[1] / f'src/main/resources/data/noctis/structure/{sid}.nbt')
+    pal = [GD.state_key(c) for c in f['palette']]
+    prefix = f'noctis.misc.{sid}.'
+    signs, lecterns = [], []
+    for b in f['blocks']:
+        nbt = b.get('nbt')
+        if nbt is None or prefix not in repr(nbt):
+            continue
+        pos = tuple(int(v) for v in b['pos'])
+        fc = [x[7:] for x in pal[int(b['state'])].split('|')[-1].split(',') if x.startswith('facing=')]
+        (lecterns if 'lectern' in str(nbt['id']) else signs).append((pos, fc[0] if fc else 'south'))
+    pick = lecterns + signs[::max(1, len(signs) // n)][:n]
+    lines = []
+    for i, ((x, y, z), fc) in enumerate(pick):
+        dx, dz = FACE[fc]
+        kind = 'lectern' if i < len(lecterns) else 'sign'
+        lines.append(look(f'story_{kind}{i}', x + .5 + dx * 2.3, y - .8, z + .5 + dz * 2.3, x + .5, y + .55, z + .5))
+        if i % 3 == 0:
+            lines.append(look(f'story_wide{i}', x + .5 + dx * 5.5, y - .2, z + .5 + dz * 5.5, x + .5, y - .2, z + .5))
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(len(lines), 'waypoints ->', out, ' start origin (0, 0)')
+
+
 def start_origin(t, dims):
     TILE = D.TILE
     nt = [max(1, math.ceil(d / TILE)) for d in dims]
@@ -40,21 +113,32 @@ def start_origin(t, dims):
     return k[0] * ts[0], k[1] * ts[2]
 
 
-def main(sid, out):
+def main(sid, out, close=None):
     D.CTX.update(v=0, grid=None)
     t = D.make(sid)
     lines = []
     seen = {}
-    for kind, x1, z1, x2, z2, fy in t.kit.rooms_made:
+    made = list(t.kit.rooms_made)
+    if not made and getattr(t.kit, 'plan', None):          # a structure dressed through rooms.Plan zones (the cathedral): its recorded zones
+        made = [(z.kind, z.x1, z.z1, z.x2, z.z2, z.y) for z in t.kit.plan.zones if z.kind != 'sanctuary']
+    for kind, x1, z1, x2, z2, fy in made:
         n = seen[kind] = seen.get(kind, 0) + 1
         w, d = x2 - x1 + 1, z2 - z1 + 1
         cx, cz = (x1 + x2) / 2 + .5, (z1 + z2) / 2 + .5
         if kind == 'tower':
             lines.append(look(f'{kind}_{fy}_{x1}_{z1}_0', cx - 2.2, fy + 1.1, cz - 2.2, cx + 2, fy + 1.4, cz + 2))
             continue
+        if kind.startswith('cave_'):         # a blob cavern: four cameras on the rim at 0.62 of the radius, each looking across the middle at the opposite rim
+            hx, hz = (x2 - x1) / 2, (z2 - z1) / 2
+            for i, ang in enumerate((math.radians(a) for a in (45, 135, 225, 315))):
+                px, pz = cx + math.cos(ang) * hx * .62, cz + math.sin(ang) * hz * .62
+                lines.append(look(f'{kind}_{fy}_{x1}_{z1}_{i}', px, fy + 1.1, pz, cx - math.cos(ang) * hx * .3, fy + 1.4, cz - math.sin(ang) * hz * .3))
+            continue
         corners = [(x1 + 1.5, z1 + 1.5)] + ([(x2 - .5, z2 - .5)] if w * d > 150 else [])
         for i, (px, pz) in enumerate(corners):
             lines.append(look(f'{kind}_{fy}_{x1}_{z1}_{i}', px, fy + 1.1, pz, cx, fy + 1.6, cz))
+    for name, c, tg in close_views(t, close or []):
+        lines.append(look(name, *c, *tg))
     for name, c, tg in OUTSIDE.get(sid, ()):
         lines.append(look(name, *c, *tg))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -65,5 +149,15 @@ def main(sid, out):
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:]]
+    cl = None
+    story = '--story' in a
+    a = [x for x in a if x != '--story']
+    if '--close' in a:
+        i = a.index('--close')
+        cl = a[i + 1].split(',')
+        del a[i:i + 2]
     sid = a[0] if a else 'crimson_castle'
-    main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt')
+    if story:
+        story_main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt')
+        sys.exit(0)
+    main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt', cl)

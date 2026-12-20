@@ -67,6 +67,19 @@ final class CastleWalk {
     var srv = p.level().getServer();
     ServerLevel level = srv.getLevel(GenScan.env("NOCTIS_WALK_DIM", "overworld").equals("nether") ? net.minecraft.world.level.Level.NETHER : net.minecraft.world.level.Level.OVERWORLD);
     TARGET = level;
+    String place = GenScan.env("NOCTIS_WALK_PLACE", "");
+    if (!place.isEmpty()) {          // a single template placed in the flat world at (0, -60, 0): waypoints are template coordinates, no rotation
+      var tpl = level.getStructureManager().get(net.minecraft.resources.Identifier.parse("noctis:" + place)).orElseThrow();
+      BlockPos at = new BlockPos(0, -60, 0);
+      tpl.placeInWorld(level, at, at, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true), level.getRandom(), 18);
+      for (String line : Files.readAllLines(Path.of(GenScan.env("NOCTIS_WAYPOINTS", "build/cc/waypoints.txt")))) {
+        String[] f = line.trim().split("\\s+");
+        if (f.length < 6) continue;
+        VIEWS.add(new View(f[0], at.getX() + Double.parseDouble(f[1]), at.getY() + Double.parseDouble(f[2]), at.getZ() + Double.parseDouble(f[3]), Float.parseFloat(f[4]), Float.parseFloat(f[5])));
+      }
+      System.out.println("NOCTIS CASTLE views " + VIEWS.size());
+      return;
+    }
     var cmd = srv.getCommands();
     var src = srv.createCommandSourceStack();
     cmd.performPrefixedCommand(src, "gamerule advance_time false");

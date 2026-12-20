@@ -708,6 +708,51 @@ Seen (client, natural world, seed 26012026, 26 cameras, `docs/gallery/struct-p3-
 
 Not verified: the outer door and the way in from the porch (the walk test starts on the nave floor); the belfry towers by their new doorways in play; what puts water in the treasury.
 
+## Fifteenth batch: story carriers to the target, one structure per commit (20/12/2026, branch wt/structures2)
+
+Same owner direction as the fourteenth batch (carriers per 1000 indoor cells: Lost Castle 52, Moog 69, When Dungeons Arise 75). The benchmark is `python tools/structure_benchmark.py <id> src/main/resources/data/noctis/structure/dungeons/<id> --min-indoor 100`, run on the same folder before and after (it counts signs, lecterns, bookshelves and chiseled bookshelves; item frames, banners and named chests are not in that count, they are added for the eye). Commits in order: werewolf_den, gallows_fort, black_cathedral, then the rest of the list.
+
+### Hrodulf's Den (werewolf_den), phase 4
+
+The den's wealth is the pack's own record of itself. Nothing is for show but the Taken. What changed, by cavern:
+
+- **moot:** a seat plaque at each of the twelve log benches (Marit eldest, Ingrun skald, Hild keeps the tally, Ulf has no vote, Fenja the quiet one), six vote stakes by the speaking post (frost 1: for nine, against three; war on the longhouse: Hrodulf no), a tag on each of the eight trophy skulls, three racks of rolled hides, two more lecterns (The Count of Howls, Hild; The Three Wars, Hrodulf), a named chest, message stones with item frames, six more notices.
+- **whelping:** a name stake for each of nine pups (Aska first born, Bran bites boots, Hakon the smallest), the nursery rules (milk ledger, who bit Bran, count them in and out), three tokens at Liv's cairn (one flower a year, never two; Hrodulf lifts her cairn each spring, once), two lecterns (The Count of Teeth, Sigrid; The Story Each Night, Runa).
+- **larder:** a tag on every hook, rack and cask ("Deer. Hung nine days.", "Elk. The good one. Ask Ingrun.", "Bear. Do not ask who."), the smoker labels (smoker three: do not open, Ingrun is in), The Tally of Meat, two named barrels (Cold Store, Ingrun's Salt).
+- **moon pool:** a rune beside each of ten rune stones (the open door, the bitten hand, the wolf who turned back), eight offerings with names ("For Tove. Lost at the ford.", "For whoever is next."), The Pool's Last Answers (Oona) and What We Leave (Marit).
+- **hoard (the Taken):** a plaque on every rack: Piotr Vane crossbow, Edda Wick iron axe, Josefa Quill silver shot lost at the pool; the kin's notices; What the Kin Ask; two named chests (Kept for Their Kin, Do Not Wear).
+- **tunnels and vault:** twelve tunnel signs ("Two howls means turn back."), Hrodulf's own notes and a lectern (The Heap) in the vault.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`, same command) | 18.5 | 58.6 |
+| furnishing / decor / containers per 1000 (benchmark) | 36.7 / 143.8 / 4.5 | 44.1 / 140.2 / 4.3 |
+| lights per 1000 (benchmark) | 73.6 | 72.8 |
+| bare share (benchmark) | 33.7% | 30.8% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 47.6, 18, 79, 20.3%, 85.2 | 54.9, 19, 256, 17.8%, 86.3 |
+| `walk_check`: rooms reached, containers lost | 6 / 6, 1 of 38 (the moot chest in rock) | 6 / 6, 0 of 38 |
+
+Seen (client, `docs/gallery/struct-p4-den-rooms-a.png`, `-b.png`, `-close-a.png`, `-close-b.png`): the signs, frames, racks, lecterns and chests read at arm's length and sit where the pack would put them; every cavern is flooded (the unexplained world water; another agent investigates), which hides floors in the wide views. Weak: the whelping cavern's beds are mostly under water in the photographs; the tunnel camera ended outside above the entry ramp.
+
+Not verified: the named chests' title in the container screen (`components.minecraft:custom_name` with a translate component; the client log shows no error, nobody opened one); the stakes in play (they stand on cave floor, they do not block walking); the frames on the message stones survive a reload.
+
+### Gallows Hill (gallows_fort), phase 4
+
+The rooms stay as phase 3 built them (barracks, stores, silverworks, archive, chapel, muster hall, laboratory, watch room, cells, interrogation, four round towers and two gatehouses). This pass says more on their walls: `LORE.note_div = 8`, `note_cap = 30`, `placard_div = 20`, 24 new notices (`q_*` in `tools/rich_gallows_fort.py`: bunk 14, pay day, powder, stakes counted twice, scars shown to the quartermaster, the stove for the sick, the ledger closed at dusk, lime in the ditch, bread, silver shot counted when fired, ropes, prayers at dawn and dusk, nine vigil candles, the lectern book not to be borrowed, holy water blessed on Sundays, "Unwell? See Sister Veda. Not the cook.", keys on the watched hook, crying is not evidence, one bucket a prisoner, quills sharpened on Thursdays, dust the thousands first, originals burned, the map not to scale), and the tower floors take the profile's notices (a note per 10 cells, up to 8).
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`, `--min-indoor 100`) | 39.4 | 72.1 |
+| furnishing / decor / containers per 1000 (benchmark) | 81.8 / 202.3 / 12.9 | 80.6 / 202.3 / 13.4 |
+| lights per 1000 (benchmark) | 82.9 | 82.2 |
+| bare share (benchmark) | 29.0% | 27.3% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 77.8, 38, 200, 25.9%, 94.8 | 76.6, 39, 345, 25.1%, 95.0 |
+| `walk_check` | 40 / 40 rooms, 0 of 91 containers lost | 40 / 40, 28 / 28 named, 0 of 92 |
+
+Seen (client, seed 26012026, fort at chunk -138,-193, 54 cameras, `docs/gallery/struct-p4-fort-a.png`, `-b.png`, `-c.png`): barracks with red runners, bunks, barrels and notices; the forge hall's sign and anvil stands; the laboratory's white runner, shelves and a standing placard ("The book on the lectern is not to be borrowed"); torture chamber with its red runner, hanging lanterns and standing placards ("Confess early. The line grows by noon."); tower notices ("Bunk 14: Pike. Snores. Do not wake.", "Duty roster on the left. Read it.", "Pay day is the first of the month. Not today."). **Weak:** the default cameras sit in a corner behind a prop in half the rooms (barracks, prison, chapel), three tower cameras ended outside the tower, the library and watch-room cameras ended outside the walls; the benchmark gain is signs, not new furniture, and notices repeat in the big rooms.
+
+Also in this commit: the asylum's `furniture_wall` 8 to 0 (see CHANGELOG).
+
 ## Water in the rooms (20/12/2026, branch wt/water)
 
 Owner report and a previous agent's unresolved finding: water sheets and waterfalls inside the werewolf den's caverns and a column of water in the black cathedral's treasury, in a natural world (seed 26012026), none of it in the templates. Labels: **proven** (experiment), **inferred**, **to test**.
@@ -723,3 +768,55 @@ Owner report and a previous agent's unresolved finding: water sheets and waterfa
 **Other structures with underground rooms** (the rich profiles): crimson_castle, gallows_fort, plague_asylum and witchfinder_spire had no water in their air but did carry waterlogged blocks from the world (asylum 45, colosseum 41); all are 0 now apart from what their NBT writes. blood_citadel stands in the Nether, which has no aquifers (not probed).
 
 **Honest gaps.** The dry result is a server probe and two sets of client cameras, not play. The den's bounding box still counts about 52000 water blocks round the caves (the lake and aquifer it is cut into; 614 template air cells touch unwritten cells); sealing those with a stone shell is a possible further hardening and was not needed to make the rooms dry. A structure that already exists in an old world keeps its water. The dark region at the lower left of the den photographs is unloaded terrain around the structure in the capture scene, not a template fault.
+
+### Black Cathedral (black_cathedral), phase 4
+
+House Vesper's public church of Saint Vesper the Unlit, kept open so the pale can be seen to pray. Phase 3 gave it pews, a vestry, a scriptorium and a baptistery; the aisles and chapels stayed grey and open. This pass gives each chapel a saint, a litany on a lectern, tombs and booths, and labels the working rooms. Words: `tools/cathedral_tales.py`; placement: `tools/rich_black_cathedral.py` (`more`, `against`, `label`, `inlay`).
+
+| room | now holds |
+|---|---|
+| seven side chapels | a dedication over the altar, a written litany on a lectern beside it, sarcophagi with inscriptions, confessional booths in the south ones, floor inlay |
+| nave and choir | standing pew plaques every other row (fourteen families), stall labels (cantor, succentor, acolyte, "the tone-deaf") |
+| scriptorium | five vestry desks and two penitent desks, each labelled with the copyist and the work, scroll racks |
+| sacristy (two) | labelled vestment presses, candle racks, extra bookcases and wardrobes |
+| baptistery | font entries ("Named: a girl. Her mother asked."), confessional booths, tombs, candle racks |
+| ossuary room | labelled ossuary shelves (rows by who they kept), three tombs |
+| crossing | four more tombs along the walls |
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (benchmark) | 37.9 | 50.5 |
+| furnishing / decor / containers per 1000 | 59.7 / 170.0 / 2.0 | 64.5 / 170.4 / 2.0 |
+| lights per 1000, bare share | 56.0, 51.3% | 56.3, 51.1% |
+| `emptiness`: furnishing, kinds, carriers, bare | not measured | 87.4, 25, 450, 37.4% |
+| `walk_check` | OK | 22 / 22 rooms, 18 / 18 named, 0 of 28 containers lost |
+
+Seen (client, seed 26012026, 40 cameras, `docs/gallery/struct-p4-cathedral-a.png`, `-b.png`, `-c.png`): the checker floor and inlay lattice read clearly; standing plaques on the pew ends ("Hymn 14. Quietly."), a litany lectern between two tombs under the stained windows, "Booth 1 / Brother Tomas / Tue and Thu", "Treasurer Vane. Counted it all, missed himself.", the scriptorium desks with names. No water seen inside any room in these captures. **Weak:** the vault above the furniture is still bare stone (the cause of the 51% bare share); several default cameras ended against a pier; the south chapels are still large for what stands in them; booths sit in rooms that are not churches' usual place for them.
+
+### Eleven single-file structures, phase 4: the story pass
+
+The singles (one `.nbt` each, furnished by `castle_dress.py`) carried almost no readable text: the benchmark gave 0.0 to 39.2 carriers per 1000 indoor cells. `tools/story_pass.py` is a generic pass over the finished template, driven by a `STORY` dict in `tools/rich_<id>.py` (notices wanted, books and their purposes, sign wood, spacing, seed) and the profile's `LORE` (English and Portuguese signs and books; `tools/story_lore.py` builds both from compact tables and wraps every line to the 90 pixel sign width).
+
+How it places things:
+
+1. It reads the template with `sgrid` and `structure_lint.Grid`, strips its own earlier notices (a sign or lectern whose block entity names `noctis.misc.<id>.`), and finds standing cells: passable air or carpet over a wall-grade floor (not grass, dirt, leaves), two cells of head room, a roof within three to nine cells, a wall block behind at the sign height and below it, and a passable, floored cell in front.
+2. It keeps only cells the audit's reachability fill can reach from the ground (steps, stairs, ladders), so no notice hangs in a sealed hollow.
+3. It picks the room's purpose from the furniture within a few cells (beds: sleep; bookcases, desks: study; altars, pews: holy; chests, barrels: store; weapon racks, armour stands: war; coffins, tombs: crypt; tables, kitchens: feast; else hall) and draws the next text of that purpose from a shuffled deck, skipping a text that already hangs within fourteen cells.
+4. Spacing is `gap` cells apart. Lecterns (with `has_book` and a written book) go beside matching furniture, three per structure where the rooms allow.
+
+| structure | carriers per 1000 before | after | notices / lecterns | bare before / after |
+|---|---|---|---|---|
+| vesper_manor | 39.2 | 55.5 | 45 / 3 | 29.9% / 26.5% |
+| blood_cathedral | 12.1 | 54.4 | 126 / 3 | 33.9% / 28.0% |
+| thorn_court | 28.8 | 56.7 | 160 / 3 | 32.5% / 26.1% |
+| cinder_palace | 0.0 | 62.7 | 190 / 3 | 38.9% / 27.6% |
+| vharn_citadel | 2.6 | 62.3 | 90 / 3 | 52.2% / 38.4% |
+| penitent_monastery | 12.1 | 57.1 | 135 / 3 | 42.0% / 26.6% |
+| dawn_chapel | 5.8 | 46.5 | 62 / 3 | 37.8% / 35.0% |
+| dawn_bastion | 20.6 | 54.2 | 60 / 3 | 14.1% / 9.5% |
+| seraph_gate | 7.7 | 55.3 | 85 / 2 | 6.5% / 5.8% |
+| gunwarden_watchtower | 11.8 | 15.4 | 3 / 2 | 48.7% / 46.4% |
+| sunken_cathedral | 0.0 | 22.4 | 2 / 2 | 73.1% / 73.1% |
+
+Seen (client, flat world with the template placed by `NOCTIS_WALK_PLACE`, 15 to 18 cameras each, `docs/gallery/struct-p4-singles-<id>.png`): signs read at one to two cells ("Wipe the rim. Always the rim.", "Armour is oiled, not inherited.", "Light is a duty, not a gift.", "Hats to the steward. Manes too."), lectern books are open and visible, notices sit on plain wall between furniture. Weak spots: several cameras look at a lectern or sign from inside a corner or a pillar, the dawn_chapel has two notices a cell apart on one pier, the manor's first camera sits inside a wall, and the sunken_cathedral photographs show a drowned, dark vault with only two reachable notices (it is meant to be underwater; the world-water issue is another agent's task and was not touched). gunwarden_watchtower and sunken_cathedral remain under 50 carriers: the first has four wall cells with a free floor in front, the second has no walls to hang on. Not fixed here, all pre-existing: the `unreach_floor` clumps (upper storeys and hollows with no stair), the penitent bookcase facing into a blackstone block (`furniture_wall` 1), and the two shut chests in the dawn_bastion.
+

@@ -19,6 +19,7 @@ class Lore:
         self.sid, self.signs, self.books, self.lines = sid, signs, books, lines or {}
         self.notes = notes or {}
         self.prefix = f'noctis.misc.{sid}.'
+        self.note_div, self.note_cap, self.placard_div = 12, 22, 30      # wall notes = area // note_div (at most note_cap), placards = area // placard_div; a profile may raise the density
 
     def sign_keys(self, sid):
         return [f'{self.prefix}sign.{sid}.{i}' for i in range(1, len(self.signs[sid][0]) + 1)]
@@ -49,6 +50,8 @@ def profiles():
     for p in sorted(HERE.glob('rich_*.py')):
         m = importlib.import_module(p.stem)
         if hasattr(m, 'LORE'):
+            from story_lore import fit_signs          # no sign line may be wider than the sign (90 pixels): it would be cut off in the world
+            fit_signs(m.LORE)
             yield m
 
 

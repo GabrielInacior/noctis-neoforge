@@ -238,6 +238,9 @@ def floor_plan(prog, tw, i, z):
         tw.sign(z, spec['sign'])
     if spec.get('rug'):
         z.carpet([(x, zz) for x, zz in z.mask if abs(x - tw.cx) <= 1 and abs(zz - tw.cz) <= 1], spec['rug'])
+    if getattr(tw.lore, 'notes', None):          # the notices of the structure's profile on the walls of every tower floor
+        import dungeon_rich as DR
+        DR.wall_notes(kit, z, tw.lore, spec.get('layers', 'service'), spec.get('notes', max(2, min(8, len(z.cells()) // 10))), spec.get('wood', 'dark_oak'), seed=i)
     if spec.get('lights', True):
         kit.lights(z, pitch=3)
     kit.layers(z, spec.get('layers', 'service'), density=spec.get('density', .09), webs=False, frames=spec.get('frames', 0), seed=i)

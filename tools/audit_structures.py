@@ -95,7 +95,7 @@ class Scene:
             pal = [dict(p.get('Properties', {})) for p in start['palette']]
             for b in start['blocks']:
                 nb = b.get('nbt')
-                if nb is not None and str(nb.get('id')) == 'minecraft:jigsaw' and str(nb['target']) in jig:
+                if nb is not None and str(nb.get('id')) == 'minecraft:jigsaw' and str(nb['target']) in jig and 'orientation' in pal[int(b['state'])]:
                     k, pb = jig[str(nb['target'])]
                     ori = str(pal[int(b['state'])]['orientation']).split('_')[0]
                     dv = DIRV[ori]

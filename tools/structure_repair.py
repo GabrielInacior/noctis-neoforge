@@ -6,7 +6,8 @@
 
 Fixes (each is exact and local; a template is rewritten only when something in it changes):
   bed_reversed      a bed whose head lies on the wrong side of its foot: both halves turn to face the right way
-  furniture_wall    a seat or cabinet that looks into a wall: turned toward free air, with its back to the wall when there is one
+  furniture_wall    a seat or cabinet that looks into a wall: turned toward free air, with its back to the wall when there is one; when it has no free side at all
+                    and the block in front is rubble the generator dropped (gravel, bones, a stray wall block in a corner heap), that block is removed
 
 Run python tools/pane_fix.py afterwards if you also moved panes. Idempotent.
 """
@@ -21,6 +22,7 @@ import sgrid  # noqa: E402
 
 DIRS = L.DIRS
 OPP = L.OPP
+RUBBLE = ('gravel', 'skeleton_remains', 'bone_pile', 'scattered_bones', 'mud_bricks', 'cobblestone', 'cracked_stone_bricks', 'coarse_dirt', 'packed_mud')
 
 
 def plan(path):
@@ -62,6 +64,9 @@ def plan(path):
             if best:
                 edits[p] = {'facing': best[1]}
                 kinds['furn'] += 1
+            elif g.name(q).split(':')[-1] in RUBBLE and g.name((q[0], q[1] - 1, q[2])) is not None and q not in edits:
+                edits[q] = {'__block__': 'minecraft:air'}         # a rubble block in front of furniture with nowhere to turn: the heap loses that block
+                kinds['furn'] += 1
     return path, edits, kinds
 
 
@@ -80,6 +85,13 @@ def write(path, edits):
         pos = tuple(int(v) for v in b['pos'])
         patch = edits.get(pos)
         if not patch:
+            continue
+        if patch.get('__block__'):
+            if 'minecraft:air' not in index:
+                pal.append(nb.Compound(Name=nb.String('minecraft:air')))
+                index['minecraft:air'] = len(pal) - 1
+            b['state'] = nb.Int(index['minecraft:air'])
+            n += 1
             continue
         c = pal[int(b['state'])]
         name = str(c['Name'])
