@@ -56,6 +56,15 @@ def ramp(base, shade=None, light=None, k=1.0):
 
 def wall(spec, with_ramp=False):
     pal = ramp(spec["base"], spec.get("shade"), spec.get("light"), spec.get("k", 1.0) * KB)
+    mr = spec.get("mratio")
+    if mr:
+        # round twelve, owner pass (20/12/2026): the joint sits at a fixed share of the body tone (vanilla stone bricks 0.70, tuff 0.61, deepslate 0.55)
+        # instead of the ramp's darkest tone, so the mortar stays close to the brick and the wall does not read as a dark grid
+        body_c = pal[spec.get("body", 3)]
+        m = np.clip(body_c * mr, 0, 255)
+        pal[0] = m * 0.92
+        pal[1] = m
+        pal[2] = np.clip(body_c * (mr + (1 - mr) * .5), 0, 255)
     rng = random.Random(spec.get("seed", 1))
     img = np.zeros((16, 16, 3))
     tone = np.full((16, 16), 3, int)

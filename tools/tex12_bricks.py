@@ -276,10 +276,39 @@ EMIT = {
 }
 
 
+# owner pass (20/12/2026): "the bricks are wider and the joints are closer in tone to the body in Minecraft; Noctis's are too dark".
+# Plain brick bases and crypt_stone get vanilla's two courses of 8 rows with wide bricks, and a joint at 0.62 to 0.74 of the body tone.
+WIDE = [
+    [(8, 0, [16]), (8, 0, [8, 8])],
+    [(8, 0, [11, 5]), (8, 0, [5, 11])],
+    [(8, 0, [8, 8]), (8, 4, [8, 8])],
+]
+KEEP_COURSES = {"gloom_bricks"}
+
+
+def wide_names():
+    return sorted(n for n in SPECS if n.endswith("_bricks") or n == "crypt_stone")
+
+
 def build(name):
     if name == "ossuary_wall":
         return ossuary()
-    return K.wall(SPECS[name])
+    sp = dict(SPECS[name])
+    if name in wide_names():
+        i = wide_names().index(name)
+        if name not in KEEP_COURSES:
+            sp["courses"] = WIDE[i % 3]
+        sp["mort"] = 0
+        sp["grain"] = min(sp.get("grain", 1.3), 0.35 if lum_of(sp) > 150 else 0.6)
+        sp["k"] = min(sp.get("k", 1.0), 0.95 if lum_of(sp) > 110 else 1.1)
+        sp["hnoise"] = 0.12
+        sp["mnoise"] = 0.15
+        sp["mratio"] = sp.get("mratio", 0.74 if lum_of(sp) > 110 else 0.66)
+    return K.wall(sp)
+
+
+def lum_of(sp):
+    return K.lum(K.h2c(sp["base"]))
 
 
 def main():

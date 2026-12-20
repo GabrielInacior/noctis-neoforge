@@ -1,5 +1,11 @@
 # Changelog
 
+## Bricks: wide bricks and softer joints (20/12/2026)
+
+- **Owner feedback:** "the bricks in Minecraft are wider and the joints are closer in tone to the main colour; Noctis's are much too dark."
+- **Implemented:** `tools/tex12_kit.py` gets a `mratio` option (joint tone as a share of the body tone); `tools/tex12_bricks.py` draws the 27 `*_bricks` bases and `crypt_stone` on vanilla's two courses of 8 rows (three wide layouts: 16, 11+5, 8+8 offset), joint at 0.66 to 0.74 of the body (vanilla stone 0.70, tuff 0.61, deepslate 0.55; vesper had 0.36), less contrast and grain on light materials. Court ashlars, tiles and the ossuary wall are unchanged.
+- **Observed:** old/new wall sheet (`docs/gallery/round12c-bricks-wide-old-new.png`) and an in-game panel beside vanilla (`round12c-bricks-wide-ingame.png`). **Weak:** motifs now sit in 8 px courses (bjorn's mark is chopped, dawn's gold repeats per brick); not judged on structures.
+
 ## The Compact, Phase 6: the hunter Seats (19/12/2026, branch wt/lore6)
 
 The four hunter Elders are playable Seats, so the hunter Corona can be finished. Each has its own ward, signature attack, voice, rig, egg, Tessera, heirloom and passive, and a different road of friendship.

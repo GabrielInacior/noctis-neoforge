@@ -1,5 +1,9 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Wide bricks (20/12/2026)
+
+- Implemented and observed (sheets, one in-game panel). To test: walk a castle and a town built from each brick set and check joint tone against vanilla stone bricks; the bjorn and dawn motifs; the `_s` emission maps of cinderslate and veinrock (unchanged coordinates).
+
 ## OpenAI item icons (19/12/2026)
 
 - Implemented: 107 non-equipment icons replaced (tools/oai_picks.json), borders recoloured. Observed: inventory capture, 36 icons at 1:1.
