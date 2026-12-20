@@ -589,3 +589,119 @@ Castle: all four curtain towers and the barbican are lit and furnished on every 
 ### Not done / not verified
 
 Nobody played the structures: the treasury key opening the chests, loot rolling from a placed chest, guard posts spawning guards and the cracked walls breaking are verified only as data (GameTest `RichLootTest` rolls every table and tests the keys against the vanilla lock), not by walking. The generators' own lighting still leaves the cistern and tower stair shafts dim. Werewolf Den (cave-built, no room rectangles) needs a separate cave engine and was not touched. Vampire manors/cathedrals, Gehena keeps, hunter forts other than Gallows Hill remain at the older density (see the emptiness ranking). No "before" photographs of the fort and asylum exist; the numbers and the older `interiors-*.png` plan images are the only comparison.
+
+## Fourteenth batch: story carriers, walk test, light, six structures (20/12/2026, branch wt/structures2)
+
+Owner direction (20/12/2026): "structures must not lose to When Dungeons Arise, Dungeons and Taverns, YUNG's"; the gap measured after round 13 was story carriers (20, 17 and 28 per 1000 indoor cells against 75), light and reachability. This batch gives every touched structure its own identity (rooms, story, loot, one set piece), measured before and after with the same two tools, and a walk test that stops us claiming rooms nobody can reach. One structure per commit. Commits: castle (with the shared engine), gallows_fort, plague_asylum, werewolf_den, blood_citadel, black_cathedral.
+
+### Engine and tools added in this batch
+
+- `python tools/walk_check.py <id>... [--json out] [--verbose]` stitches the jigsaw pieces (`audit_structures.Scene`), opens the secret walls named in `SECRET` (cracked blocks a pickaxe breaks), floods the standing cells from `ENTRANCE` with the walking rule of the audit (steps of one block, stairs and slabs climb, doors, trapdoors and ladders pass, iron bars and fences stop) and fails when a named room (`NAMED`), any logged room or any chest, barrel or lectern has no reached cell beside it (water cells touching a reached cell count for swimmers). Coordinates are template coordinates; a grid that starts left of the start piece (blood_citadel) is shifted. `ROCK_OPEN` turns the audit's "unwritten cell under something solid is rock" model off for structures that stand on lava or open ground. It is a model of walking: no keys, no levers, no jumps over gaps, doors counted open.
+- `Kit.unshut()` (`tools/castle_kit.py`): a chest, barrel or lectern with no standing cell beside it loses its furniture neighbours (not tile blocks, doors, windows or bars, and the stack above them); a plain barrel that stays shut is removed. Called after `kit.hang()` in `dungeon_rich.enrich` and again in `dungeon_dress.dress` after the lamp posts (a lamp post had shut containers in again).
+- `Kit.post_sign()` (standing placards on a full block: a sign on a post, for caves and open halls), `dungeon_rich.wall_notes()` (scans every free wall cell of a zone, signs at least three cells apart, a deck of note ids so no room repeats a text) and `floor_notes()` (placards on free cells that touch a wall or a piece, four cells apart). Themes (`war`, `service`, `holy`, `crypt`, `living`) come from each profile's `Lore(..., notes={theme: [sign ids]})`; counts come from the zone area (`area // 12` wall notes, up to 22; `area // 30` placards from 60 cells).
+- `dungeon_rich.thin_lights(t, gap)` with a profile's `LANTERN_GAP` removes hanging lanterns closer than `gap` cells (the asylum had hundreds); the spec keys `clear` (take away the generator's first furniture layer) and `walls2` (a second wall sequence) exist for rooms the generator dressed with the wrong things.
+- Measuring: `python tools/structure_benchmark.py <label> <folder> [--min-indoor N]` (committed templates were extracted with `git archive HEAD <folder>` into a scratch directory outside the repository for the "before" numbers) and `python tools/emptiness.py <id>`.
+- `tools/spring_proof.py`: rewrites wall and ceiling blocks that vanilla's fluid springs could turn into a fluid source. A precaution; it did not remove the unexplained water seen in the werewolf den and the black cathedral's treasury.
+- `CastleWalk` (preview only): lists the pieces of the found start (`NOCTIS PIECES n`) and, with `NOCTIS_WATER_PROBE=1`, prints every water block inside the piece boxes (`NW x y z S|F block`), to compare with a template.
+
+### Crimson Castle (crimson_castle; Countess Maren, Overworld)
+
+What changed: about thirty more notices (`tools/castle_lore.py`, themes war, service, holy, crypt, living) hung by `castle_maren.layer` on every room (`area // 13`, up to 18) plus standing placards in the big ones; the cistern landings are 9 x 7 with 2-wide bridges and three chain lamps each, and a 2-wide well of water at x 73..74, z 53 over the diver's cache pit so the cache can be reached swimming; defects found by the walk test: the keep's stair flights were swallowed by the corner-tower ring, the arena's south wall was solid (gate x 62..66, z 63 opened), the gallery strips were split (arches at (64, 34) and (64, 61)), the hut's east door (x 61, z 98..100) opened into a wall, and the foot of keep flight 3 had air behind it (landing at (45..46, 48, 33)).
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 23.0 | 48.3 |
+| furnishing / decor / containers per 1000 (benchmark) | 85.3 / 165.4 / 8.1 | 82.2 / 164.3 / 8.8 |
+| lights per 1000 (benchmark) | 78.9 | 76.8 |
+| bare share (benchmark) | 32.5% | 31.9% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 90.7, 47, 344, 24.4%, 95.1 | 88.0, 46, 759, 23.7%, 95.3 |
+| `walk_check`: rooms reached, named targets, containers lost | 85 problems | 77 / 77, 31 / 31, 0 of 177 |
+
+Seen (client, seed 26012026, 12 cameras, `docs/gallery/struct-p3-castle-a.png`, `-b.png`): the great hall, library and treasury are lit and inhabited; the study is tight and furnished; the tower shows a sign, a ladder, lanterns and props; the arena gate opens onto the braziers of the arena; the four cistern landings are wide, checkered and lit but only three to five props each, the weakest rooms of the castle. The signs of the study showed their translation keys because `en_us.json` had not been regenerated at that moment; it is in this commit.
+
+Not verified: the diver's cache by swimming; the treasury key; walking the keep stairs in play.
+
+### Gallows Hill (gallows_fort), phase 3
+
+What changed: laboratory rewritten (`clear`, polished andesite and stone brick floor, beams, `walls2` bays of alchemist shelves, hutches and holy-water fonts, islands of cauldrons, a desk, a bench and a lamp, two dispensary chests, a runner); 36 notices (n_duty ... n_pen: bell counts, carts, hangings at noon, "pay the hangman first", salt on the sill) merged into the war, service, holy, crypt and living themes; `yard_doors()` cuts four 2-wide doorways (x 24 and 88, z 22/23 and 89/90, y 23..25) and one in the library partition (x 44..45, z 38). `LANTERN_GAP` 5.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 22.0 | 37.5 |
+| furnishing / decor / containers per 1000 (benchmark) | 65.6 / 263.2 / 10.2 | 62.2 / 183.5 / 9.9 |
+| lights per 1000 (benchmark) | 95.5 | 69.0 |
+| bare share (benchmark) | 24.7% | 28.0% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 83.5, 40, 92, 26.1%, 94.8 | 77.8, 38, 200, 25.9%, 94.8 |
+| `walk_check` | three corner towers, one library strip shut | 40 / 40 rooms, 28 / 28 named, 0 of 91 containers lost |
+
+Soft decor fell on purpose (the hanging lanterns and cobwebs of the generator were thinned); the gap to 50 carriers per 1000 stays open for the stores, the yard and the towers, which still hold more props than words.
+
+### Plague Asylum (plague_asylum), phase 3
+
+What changed: 32 notices (n_bed ... n_shut: the toll, the door that was never locked, pills at six, hair, the bath, lullabies, the lime pit) in the service, crypt, living and holy themes; fewer hanging lanterns (`LANTERN_GAP` 6, measured lights per 1000 85.0 to 58.0); the exit hut's trench is floored (x 111..117, z 28) so the shaft to the drowned treasury is walkable.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 23.9 | 61.7 |
+| furnishing / decor / containers per 1000 (benchmark) | 90.4 / 333.3 / 5.8 | 84.5 / 228.1 / 5.8 |
+| lights per 1000 (benchmark) | 85.0 | 58.0 |
+| bare share (benchmark) | 14.5% | 21.9% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 106.8, 35, 455, 8.3%, 98.3 | 99.8, 35, 1187, 7.7%, 98.5 |
+| `walk_check` | treasury, shaft and 8 chests shut off | 42 / 42 rooms, 23 / 23 named, 0 of 110 containers lost |
+| `structure_lint` ceiling_hole / floor_hole / stair_floating / furniture_wall | 764 / 133 / 6 / 3 | 764 / 133 / 6 / 8 |
+
+Seen (client, `docs/gallery/struct-p3-asylum.png`): the operating theatres have their mortuary slabs on tiles and read as theatres (slabs on tables, cauldrons, cobwebs), the wards are rows of beds with chairs and tea tables, the library has shelves, desks and a lectern; lanterns are still plentiful (about twenty in a view) but no longer a forest. The signs of the first theatre showed translation keys because `en_us.json` had not been regenerated at the time (merged in this commit).
+
+`furniture_wall` 8 (the committed state had 3) sits in the variants t1_0_0 and t2_0_0 and the start piece: a chapel pew, a desk or a bookcase facing a wall or gravel. `structure_repair` leaves them. Open.
+
+### Hrodulf's Den (werewolf_den), phase 3
+
+The den has no rooms: five blob caverns (`t.caves`, now recorded by `dungeons.werewolf_den`) connected by tunnels, a hoard vault behind the throne cavern and a curtain wall at the mouth. The rich profile (`tools/rich_werewolf_den.py`) dresses each cavern by recipe instead of by room: the moot (tiers of rock seats, braziers, a throne place, pack notices), the whelping cavern (straw beds, Liv's cairn with a sign "Here lies Liv."), the larder (hanging meat, salting troughs, barrels, ribcages), the moon pool (a pool, bone rings, watch posts) and the hoard (heaps, racks, armour stands). Props stand on the rim of the cave, never in its centre; notices are standing placards (a sign on a post) because a cave has no wall to hang on; 10 per cave, one per pack text, five themes (moot, whelping, larder, pool, hoard) in the pack's voice (counts of the dead, who eats first, the moon calendar). Hrodulf's hoard vault gets a lectern, racks and eight notices. `LANTERN_GAP` 5, soul lanterns and braziers for light.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 0.0 | 16.1 |
+| furnishing / decor / containers per 1000 (benchmark) | 16.7 / 71.3 / 2.9 | 31.4 / 135.6 / 4.0 |
+| lights per 1000 (benchmark) | 39.5 | 74.7 |
+| bare share (benchmark) | 51.4% | 33.5% |
+| `emptiness`: indoor, furnishing, kinds, carriers, bare, rooms, score | 3988, 23.3, 13, 0, 41.2%, 0, 56.1 | 3990, 47.6, 18, 79, 20.3%, 6, 85.2 |
+
+Seen (client, `docs/gallery/struct-p3-den.png`): props, braziers, bones and furs, cobwebs and the hanging meat of the larder read well from inside the caves. **Defect seen, not solved:** in the moot, whelping, larder and hoard caverns a sheet of water covers the floor and waterfalls run down from the ceiling at one or two spots, although the template has no water outside the pool cave (83 blocks in t0_0_1 and t0_0_2, no waterlogged block in the den's caverns). What I ruled out: (1) missing tiles: all 18 pieces (start plus 17 tiles) are placed at the seed's den (`NOCTIS PIECES 18`); (2) vanilla springs on exposed wall rock: `tools/spring_proof.py` replaced that rock and the water stayed (re-photographed, `build/cc/den_b1.png` equivalent in the gallery sheet); (3) template air cells that are open to the outside except at y 53 to 57 near the mouth (analysis of the stitched grid). What I found with a preview probe (`NOCTIS_WATER_PROBE=1`, CastleWalk): of 52091 water blocks inside the den's bounding box all are source blocks and 43180 lie in cells the template does not write (a lake and aquifer around it); no water block lies in a cell the template calls air. That contradicts what the cameras show and I could not reconcile them (a probe moment earlier than the water spread, or a variant tile with a different shape, are untested guesses). Next step if someone continues: dump the block states along a vertical line through the moot centre at the moment of the screenshot, and photograph the den in a flat world, where there are no lakes or aquifers.
+
+Not verified: the walk test (the burrow mouth is a cut in the ground pad; `walk_check werewolf_den` starts inside it because the model cannot jump the three block drop); carriers are 16.1 per 1000, far below 50: a cave of mostly empty volume needs props that point at the pack's story, not more signs; nobody played the den.
+
+### Blood Citadel (blood_citadel), phase 3: "The Red Abbey"
+
+Lore not in docs/LORE.md; invented to be consistent with it: an abbey of Lysenne's blood tithe, abandoned after a plague year. Each room carries its own story: barracks (Captain Vesna Kroll's orders, bunks counted by the watch), prison block and torture chamber (Warden Oswin Hale's bleeding rota: who gave how much, when), crypt hall (the sisters, Sister Imelda), treasury (Treasurer Halloran's tithe ledger), library (two levels; Sister Perpetua's plague year), chapel (Mother Agathe's red mass), armoury, antechamber (Abbess Lysenne's letter). Set piece: the bleeding hall of the prison block. 30 wall notes (b_*) and the loot tables `tithe`, `guard`, `donor`, `sisters`, `archive`, `chapel`, `bleeding`, `antechamber`. `LANTERN_GAP` 6.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 9.4 | 52.9 |
+| furnishing / decor / containers per 1000 (benchmark) | 43.9 / 134.9 / 2.3 | 92.7 / 284.5 / 8.0 |
+| lights per 1000 (benchmark) | 57.3 | 97.8 |
+| bare share (benchmark) | 41.8% | 25.5% |
+| `emptiness`: indoor, furnishing, kinds, containers, carriers, bare, rooms, score | 8169, 47.6, 28, 2.0, 93, 34.2%, 10, 78.2 | 8161, 92.1, 38, 6.9, 442, 19.3%, 20, 96.1 |
+| `walk_check` | keep shut off (flights swallowed by the corner towers) | 20 / 20 rooms, 0 containers lost |
+
+`walk_check` needs the entrance on the causeway over the lava moat (z 112 to 120) and `ROCK_OPEN` (the audit models an unwritten cell under something solid as rock, which walls in the porches of a structure that stands on open ground). The Nether's lava, fire and mob rules are not modelled.
+
+Seen (client, Nether, seed 26012026, found at chunk 23,22, 10 cameras, `docs/gallery/struct-p3-citadel-a.png`, `-b.png`; `castlewalk` takes `NOCTIS_WALK_DIM=nether` for this): barracks with rows of red beds, tables and notices, a lit crypt hall with sarcophagi and chairs, a treasury of gold piles and chests, the torture chamber's red carpet with anvils and nether wart, the library with shelves, desks and a lectern, the chapel with pews and a checkered floor, the prison block with iron-bar cells, and the armoury, upper library and antechamber with chandeliers and brazier rows. Every room is lit; several cameras ended up against a prop or a spawner cage, so the sheets show props in the foreground more than whole rooms.
+
+Not verified: the re-laid keep stairs by eye (not in a camera; the walk test passes), the exterior from the causeway, ghast and piglin interference, the lava moat in play.
+
+### Black Cathedral (black_cathedral), phase 3: Saint Vesper the Unlit
+
+Lore not in docs/LORE.md; invented to be consistent with it: the cathedral where the Quiet Rule (the Masquerade's first draft) was kept: confession is the feeding, the font is where the unlit are named, and the ossuary is the ledger of the ones who spoke. Rooms: sacristy (vestry notices, "One toll per confession. No more."), scriptorium (the copyists; Brother Anselm Reed), baptistery (the font, Deacon Corvin Pale), ossuary room and ossuary hall (Brother Tomas the Quiet), crypt hall, treasury, library, belfries in the twin towers, side chapel. Pieces by recipe from `rich_black_cathedral.KINDS`; chests per kind in `CHESTS`; 24 notes by wall and floor. `LANTERN_GAP` default.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 6.8 | 39.8 |
+| furnishing / decor / containers per 1000 (benchmark) | 65.1 / 143.4 / 1.8 | 66.2 / 150.3 / 2.3 |
+| lights per 1000 (benchmark) | 50.2 | 57.7 |
+| bare share (benchmark) | 53.8% | 49.6% |
+| `emptiness`: indoor, furnishing, kinds, containers, carriers, bare, rooms, score | 6393, 78.5, 22, 2.3, 70, 47.0%, 22, 80.1 | 6398, 79.7, 24, 3.0, 339, 38.0%, 22, 84.9 |
+| `walk_check` | closed twin towers, library pocket | 22 / 22 rooms, 18 / 18 named, 0 containers lost |
+
+Seen (client, natural world, seed 26012026, 26 cameras, `docs/gallery/struct-p3-cathedral-a.png`, `-b.png`): the nave with its red carpet and pews, the choir with its rose window and checkered floor, sacristy (a table with chairs, purple rug, notice signs), scriptorium (a long table, shelves, standing notices), baptistery (font and notices), ossuary room (a table of bones with notices), crypt and ossuary hall (a candle-lit chest, skull piles, dark and lit by hanging lanterns and candles), library (a desk and lectern, spruce floor), belfry (floor, signs, a bell stand), the facade from the front and the west side. **Defects seen:** the underground treasury shows a column of blue water inside the room (the same unexplained water as in the werewolf den; the template has no water; `tools/spring_proof.py` did not remove it: re-photographed after the regeneration, gallery sheet `struct-p3-cathedral-b.png`); one camera ended inside a wall (dark frame, the camera, not the template); the interior stone-and-brick surfaces are flat and grey, the nave's side aisles are bare and carry the fewest props, which is what the 49.6% bare share and 39.8 carriers per 1000 say: this is still the weakest of the six interiors.
+
+Not verified: the outer door and the way in from the porch (the walk test starts on the nave floor); the belfry towers by their new doorways in play; what puts water in the treasury.

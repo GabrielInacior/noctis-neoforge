@@ -30,6 +30,7 @@ final class CastleWalk {
   static volatile boolean done;
   static final List<View> VIEWS = Collections.synchronizedList(new ArrayList<>());
   static int t0 = -1;
+  static volatile ServerLevel TARGET;
 
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = true;
@@ -56,7 +57,7 @@ final class CastleWalk {
         Showcase.run(mc, p -> {
           p.getAbilities().flying = true;
           p.onUpdateAbilities();
-          p.teleportTo(p.level(), v.x(), v.y(), v.z(), Set.of(), v.yaw(), v.pitch(), true);
+          p.teleportTo(TARGET != null ? TARGET : (ServerLevel) p.level(), v.x(), v.y(), v.z(), Set.of(), v.yaw(), v.pitch(), true);
         });
       if (ph == 75) Showcase.shot(mc, "castlewalk_" + v.name());
     }
@@ -64,7 +65,8 @@ final class CastleWalk {
 
   static void prepare(net.minecraft.server.level.ServerPlayer p) throws Exception {
     var srv = p.level().getServer();
-    ServerLevel level = srv.getLevel(net.minecraft.world.level.Level.OVERWORLD);
+    ServerLevel level = srv.getLevel(GenScan.env("NOCTIS_WALK_DIM", "overworld").equals("nether") ? net.minecraft.world.level.Level.NETHER : net.minecraft.world.level.Level.OVERWORLD);
+    TARGET = level;
     var cmd = srv.getCommands();
     var src = srv.createCommandSourceStack();
     cmd.performPrefixedCommand(src, "gamerule advance_time false");
@@ -107,6 +109,26 @@ final class CastleWalk {
                     + " rotation " + pe.getRotation() + " pos " + pe.getPosition());
                 for (int x = bb.minX() >> 4; x <= bb.maxX() >> 4; x++)
                   for (int z = bb.minZ() >> 4; z <= bb.maxZ() >> 4; z++) level.getChunk(x, z, ChunkStatus.FULL);
+                int np = 0;
+                for (var pp : st.getPieces()) { np++; var b2 = pp.getBoundingBox(); System.out.println("NOCTIS PIECE " + b2.minX() + "," + b2.minY() + "," + b2.minZ() + " to " + b2.maxX() + "," + b2.maxY() + "," + b2.maxZ()); }
+                System.out.println("NOCTIS PIECES " + np);
+                if (GenScan.env("NOCTIS_WATER_PROBE", "").equals("1")) {
+                  int nw = 0, ns = 0, nIn = 0;
+                  var mp = new BlockPos.MutableBlockPos();
+                  for (int x = bb.minX(); x <= bb.maxX(); x++)
+                    for (int y = bb.minY(); y <= bb.maxY(); y++)
+                      for (int z = bb.minZ(); z <= bb.maxZ(); z++) {
+                        mp.set(x, y, z);
+                        var fs = level.getFluidState(mp);
+                        if (!fs.is(net.minecraft.tags.FluidTags.WATER)) continue;
+                        nw++;
+                        boolean inPiece = false;
+                        for (var pp : st.getPieces()) if (pp.getBoundingBox().isInside(mp)) { inPiece = true; break; }
+                        if (fs.isSource()) ns++;
+                        if (inPiece && nIn++ < 90000) System.out.println("NW " + x + " " + y + " " + z + (fs.isSource() ? " S " : " F ") + level.getBlockState(mp).getBlock().getDescriptionId());
+                      }
+                  System.out.println("NOCTIS WATER total " + nw + " sources " + ns);
+                }
                 break outer;
               }
             }

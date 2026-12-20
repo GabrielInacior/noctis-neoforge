@@ -2594,8 +2594,10 @@ def werewolf_den():
     caverns = [((62, G - 8, 46), (14, 7, 12)), ((30, G - 14, 40), (12, 6, 11)), ((94, G - 16, 42), (12, 7, 12)),
                ((32, G - 26, 86), (13, 7, 12)), ((92, G - 28, 88), (12, 7, 12)), ((62, G - 40, 92), (20, 12, 18))]
     floors = []
+    t.caves = []
     for i, ((cx, cy, cz), (rx, ry, rz)) in enumerate(caverns[:-1]):
         floors.append(blob(t, cx, cy, cz, rx, ry, rz, th, seed=i * 5))
+        t.caves.append((cx, cy, cz, rx, ry, rz, floors[-1], i))
     burrow(t, (62, floors[0] + 1 - 1, 46), (30, floors[1], 40), 2, th)
     burrow(t, (62, floors[0], 46), (94, floors[2], 42), 2, th)
     burrow(t, (30, floors[1], 40), (32, floors[3], 86), 2, th)

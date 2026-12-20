@@ -43,6 +43,9 @@ def pick_at(mix, x, y, z):
     return mix[-1][0]
 
 
+FURN_NAME = re.compile(r'(rack|stand|shelf|bookcase|hutch|crate|cabinet|desk|table|chair|bench|_bed|pew|stack|pile|wardrobe|cupboard|dresser|stove|bin|barrel|lantern)$')
+
+
 class Kit:
     def __init__(s, t, plan, fh=9, style='vesper'):
         s.t, s.plan, s.fh, s.style = t, plan, fh, style
@@ -166,6 +169,19 @@ class Kit:
         if not isair(s.t.at(x, y, z)) or not S.full_cube(s.t.at(x - dx, y, z - dz) or 'air'):
             return False
         s.t.put(x, y, z, f'{wood}_wall_sign|facing={facing}')
+        lines = [s._msg(k) if k else Compound(text=String('')) for k in (list(keys) + ['', '', '', ''])[:4]]
+        blank = [Compound(text=String('')) for _ in range(4)]
+        s.t.tiles[(x, y, z)] = Compound(id=String('minecraft:sign'), is_waxed=Byte(1),
+                                        front_text=Compound(messages=List[Compound](lines), color=String('white'), has_glowing_text=Byte(1 if glow else 0)),
+                                        back_text=Compound(messages=List[Compound](blank), color=String('black'), has_glowing_text=Byte(0)))
+        s.lore_n += 1
+        return True
+
+    def post_sign(s, x, y, z, rot, keys, wood='dark_oak', glow=False):
+        """A standing sign on the full block below the air cell (x, y, z); rot is the vanilla rotation 0..15 (0 faces south). Each key is a translation key."""
+        if not isair(s.t.at(x, y, z)) or not S.full_cube(s.t.at(x, y - 1, z) or 'air'):
+            return False
+        s.t.put(x, y, z, f'{wood}_sign|rotation={rot}')
         lines = [s._msg(k) if k else Compound(text=String('')) for k in (list(keys) + ['', '', '', ''])[:4]]
         blank = [Compound(text=String('')) for _ in range(4)]
         s.t.tiles[(x, y, z)] = Compound(id=String('minecraft:sign'), is_waxed=Byte(1),
@@ -438,4 +454,48 @@ class Kit:
             for zz in range(z.z1 + 2, z.z2 - 1, pitch):
                 if R.hang_light(z, x, zz, big=big):
                     n += 1
+        return n
+
+    # ------------------------------------------------------------------ a last look at the containers
+    def unshut(s):
+        """A chest or barrel whose four neighbours are all taken (a later rack or crate stood next to it) cannot be opened: the first neighbour that is a
+        piece of furniture (not a wall) is removed. Found by tools/walk_check.py. Returns the number of containers freed."""
+        t = s.t
+        n = 0
+        passable = lambda k: isair(k) or (k is not None and 'carpet' in k)
+        spots = {p for p, v in t.tiles.items() if str(v.get('id')) in ('minecraft:chest', 'minecraft:barrel')}
+        spots |= {p for p, k in t.b.items() if k.split('|')[0].split(':')[-1] in ('chest', 'barrel')}
+        for (x, y, z) in sorted(spots):
+            nbrs = [(x + dx, z + dz) for dx, dz in DIRS.values()]
+            def roomy(a, b):
+                # an air cell with floor that opens into at least four such cells (a one-cell pocket between racks is not a way in)
+                seen_, todo = {(a, b)}, [(a, b)]
+                while todo and len(seen_) < 4:
+                    p_, q_ = todo.pop()
+                    for dx, dz in DIRS.values():
+                        c = (p_ + dx, q_ + dz)
+                        if c not in seen_ and c != (x, z) and passable(t.at(c[0], y, c[1])) and S.full_cube(t.at(c[0], y - 1, c[1]) or 'air'):
+                            seen_.add(c)
+                            todo.append(c)
+                return len(seen_) >= 4
+
+            if any(passable(t.at(a, y, b)) and S.full_cube(t.at(a, y - 1, b) or 'air') and roomy(a, b) for a, b in nbrs):
+                continue
+            for a, b in nbrs:
+                k = t.at(a, y, b)
+                if k and (a, y, b) not in t.tiles and (not R.is_wall(k) or FURN_NAME.search(R.base(k))) and not isair(k) and 'door' not in k and 'window' not in k and 'bars' not in k and 'pane' not in k:
+                    t.put(a, y, b, 'air')
+                    for yy in range(y + 1, y + 4):          # the rest of a stack (a second bookshelf, the upper half of a tall piece) must not be left floating
+                        up = t.at(a, yy, b)
+                        if up and not isair(up) and (R.base(k) == R.base(up) or R.is_tall(R.base(up)) or FURN_NAME.search(R.base(up))):
+                            t.put(a, yy, b, 'air')
+                        else:
+                            break
+                    n += 1
+                    if S.full_cube(t.at(a, y - 1, b) or 'air') and roomy(a, b):
+                        break
+            else:
+                # still shut in after taking the furniture round it away: a plain barrel (a decorative one, no loot) goes, a loot container stays
+                if (x, y, z) not in t.tiles and (x, y, z) in t.b and not any(passable(t.at(a, y, b)) and S.full_cube(t.at(a, y - 1, b) or 'air') for a, b in nbrs):
+                    t.b[(x, y, z)] = 'air'
         return n

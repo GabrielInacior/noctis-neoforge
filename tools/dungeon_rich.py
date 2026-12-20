@@ -14,6 +14,7 @@ A profile (tools/rich_*.py) is a module with:
     extra(kit, P, lore)   optional: yards, set pieces, anything outside the rooms
 """
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -22,6 +23,11 @@ import rooms as R  # noqa: E402
 import castle_kit as K  # noqa: E402
 from rooms import OPP, isair, have  # noqa: E402
 
+OPP_DIRS = list(R.DIRS.items())
+FURN_BLOCK = re.compile(r'(bookcase|bookshelf|shelf|rack|stand|hutch|cabinet|wardrobe|fireplace|hearth|statue|case|crate|barrel|banner|mirror|clock|desk|pew|bed|urn|niche|forge|furnace|anvil)')
+
+CLEAR = re.compile(r'(table|dining|(^|_)slab$|rib_bones|bone_pile|_carpet|candle|desk|chair|(^|_)bench|stool|bookshelf|cauldron|brewing|shelf|hutch|bedroll|flower_pot|decorated_pot|skull|'
+                   r'(^|_)bed$|rack|crate|barrel|urn|pedestal|anvil|grindstone|lectern|frame|sign)')
 SKIP = {'flooded', 'puzzle', 'trap', 'collapsed', 'vault', 'hall', 'none', ''}
 
 
@@ -53,6 +59,70 @@ def sign_at_door(kit, z, lore, sid, wood='dark_oak'):
     return False
 
 
+def wall_notes(kit, z, lore, theme, n, wood='dark_oak', seed=0):
+    """Small notices at eye height on free wall cells of the room (bed numbers, orders, warnings from lore.notes[theme]); at least 3 cells apart."""
+    ids = lore.notes.get(theme) if lore else None
+    if not ids or n <= 0:
+        return 0
+    rng = random.Random(K.h3(z.x1, z.y, z.z1) + 977 + seed)
+    cells = []
+    for x, zz in z.cells():
+        if (x, zz) in z.hard or not isair(kit.t.at(x, z.y + 2, zz)):
+            continue
+        for d, (dx, dz) in OPP_DIRS:
+            # a bare wall block behind the cell at eye height (furniture of one block may stand below the notice)
+            k = kit.t.at(x + dx, z.y + 2, zz + dz)
+            if k and R.is_wall(k) and not R.is_window(k) and FURN_BLOCK.search(R.base(k)) is None:
+                cells.append((x, zz, {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}[d]))
+    rng.shuffle(cells)
+    placed, deck = [], []
+    for x, zz, d in cells:
+        if len(placed) >= n:
+            break
+        if any(abs(x - a) + abs(zz - b) < 3 for a, b in placed):
+            continue
+        if not deck:
+            deck = list(ids)
+            rng.shuffle(deck)
+        sid = deck.pop()                   # every notice of a theme once before any is repeated in this room
+        if kit.sign(x, z.y + 2, zz, d, lore.sign_keys(sid), wood):
+            placed.append((x, zz))
+    return len(placed)
+
+
+def floor_notes(kit, z, lore, theme, n, wood='dark_oak', seed=0):
+    """Standing placards (a sign on a post) on free floor cells that touch a wall or a piece, so a room whose walls are all furniture still says something:
+    a bed number, a bay label, a warning. At least 4 cells apart, never in a door front or in the walking line (a cell touching a wall or a piece only)."""
+    ids = lore.notes.get(theme) if lore else None
+    if not ids or n <= 0:
+        return 0
+    rng = random.Random(K.h3(z.x1, z.y, z.z1) + 4177 + seed)
+    t = kit.t
+    cells = []
+    for x, zz in z.cells():
+        if (x, zz) in z.hard or not z.free(x, zz, 1):
+            continue
+        near = [(dx, dz) for dx, dz in R.DIRS.values() if not isair(t.at(x + dx, z.y + 1, zz + dz)) or (x + dx, z.y, zz + dz) in z.plan.occ]
+        if near and isair(t.at(x, z.y + 2, zz)):
+            cells.append((x, zz, near[0]))
+    rng.shuffle(cells)
+    placed, deck = [], []
+    for x, zz, (dx, dz) in cells:
+        if len(placed) >= n:
+            break
+        if any(abs(x - a) + abs(zz - b) < 4 for a, b in placed):
+            continue
+        if not deck:
+            deck = list(ids)
+            rng.shuffle(deck)
+        sid = deck.pop()
+        rot = {(0, -1): 0, (1, 0): 4, (0, 1): 8, (-1, 0): 12}[(dx, dz)]        # the placard faces away from what it stands against: 0 south, 4 west, 8 north, 12 east
+        if kit.post_sign(x, z.y + 1, zz, rot, lore.sign_keys(sid), wood):
+            z.plan.occ.add((x, z.y, zz))
+            placed.append((x, zz))
+    return len(placed)
+
+
 def run_spec(kit, z, spec, lore, pk):
     """One room: the spec is a dict (all keys optional), in this order of work:
     shelves=(sides, gap)  floor=(field, accent, step)  beams=True  walls=(seq, sides, pitch)  islands=(kinds, pitch, inset)  centre=kind
@@ -61,6 +131,14 @@ def run_spec(kit, z, spec, lore, pk):
     P = z.P
     t = kit.t
     rect = (z.x1, z.z1, z.x2, z.z2)
+    if spec.get('clear'):
+        # the generator's first layer (a dissection table, a few shelves) is taken away so the room is built by its own profile only; chests, spawners,
+        # lights, chains and the wainscot stay
+        for (x, zz) in z.cells():
+            for y in range(z.y + 1, z.y + 4):
+                k = t.at(x, y, zz)
+                if k and not isair(k) and CLEAR.search(R.base(k)) and (x, y, zz) not in t.tiles:
+                    t.b[(x, y, zz)] = 'air'
     if spec.get('floor'):
         f, a, step = spec['floor']
         kit.floor(rect, z.y, f, a, step)
@@ -71,6 +149,9 @@ def run_spec(kit, z, spec, lore, pk):
         kit.shelf_wall(z, sides, 2, gap=gap)
     if spec.get('walls'):
         seq, sides, pitch = spec['walls']
+        wall_bays(z, [pk.get(s, s) if isinstance(s, str) else s for s in seq], sides or ('north', 'south', 'west', 'east'), pitch)
+    if spec.get('walls2'):
+        seq, sides, pitch = spec['walls2']
         wall_bays(z, [pk.get(s, s) if isinstance(s, str) else s for s in seq], sides or ('north', 'south', 'west', 'east'), pitch)
     if spec.get('scatter'):
         items, n = spec['scatter']
@@ -103,6 +184,10 @@ def run_spec(kit, z, spec, lore, pk):
             z.carpet([(x, zz) for zz in range(z.z1 + 1, z.z2) for x in (cx - 1, cx, cx + 1)], col)
     if spec.get('sign'):
         sign_at_door(kit, z, lore, spec['sign'], spec.get('wood', 'dark_oak'))
+    if lore and lore.notes:
+        area = (z.x2 - z.x1 - 1) * (z.z2 - z.z1 - 1)
+        wall_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('notes', max(3, min(22, area // 12))), spec.get('wood', 'dark_oak'))
+        floor_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('placards', area // 30 if area >= 60 else 0), spec.get('wood', 'dark_oak'))
     if spec.get('lights', 4):
         kit.lights(z, pitch=spec.get('lights', 4), big=spec.get('big', False))
     kit.layers(z, spec.get('layers', 'living'), density=spec.get('density', .07), webs=spec.get('webs', True), frames=spec.get('frames', 1), seed=K.h3(z.x1, z.y, z.z1) % 31)
@@ -136,6 +221,27 @@ def room_zone(kit, P, r, kind):
             if c not in seen:
                 z.hard.add(c)
     return z
+
+
+def thin_lights(t, gap):
+    """Hanging lanterns were tiled on a grid by the generator, the kit and the chandelier pass together (the asylum had 943 and 2588 chains: a ceiling
+    carpeted with lamps). Keep a lantern only when no kept one hangs within `gap` cells on the plane (and 3 levels): the chain above a removed lantern goes
+    with it. The lamp-post pass that runs afterwards (dungeon_dress, LIGHT_MIN) puts a post wherever a cell is left too dark."""
+    hung = sorted((k for k, v in t.b.items() if str(v).startswith(('lantern', 'soul_lantern', 'minecraft:lantern', 'minecraft:soul_lantern')) and 'hanging=true' in str(v)),
+                  key=lambda p: (p[0] * 7 + p[2] * 13, p[1]))
+    kept = []
+    removed = 0
+    for (x, y, z) in hung:
+        if any(abs(x - a) + abs(z - c) < gap and abs(y - b) <= 3 for a, b, c in kept):
+            t.b[(x, y, z)] = 'air'
+            yy = y + 1
+            while 'chain' in str(t.b.get((x, yy, z), '')):
+                t.b[(x, yy, z)] = 'air'
+                yy += 1
+            removed += 1
+        else:
+            kept.append((x, y, z))
+    return removed
 
 
 def enrich(t, P, name):
@@ -178,6 +284,8 @@ def enrich(t, P, name):
     for z in zones:
         z.finish()
     kit.hang()
+    kit.unshut()
+    thin_lights(kit.t, getattr(prof, 'LANTERN_GAP', 5))
     # a generator's wall decal (blood smear, cobweb) at head height may now sit above one of our chests: clear it, a chest needs its lid free
     for (x, y, zz), v in list(kit.t.tiles.items()):
         if str(v.get('id')) in ('minecraft:chest', 'minecraft:barrel'):

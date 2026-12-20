@@ -524,9 +524,9 @@ def install(DECO):
 
 import castle_maren  # noqa: E402
 import dungeon_rich  # noqa: E402
-ZONES = dict(crimson_castle=castle_maren.dress, gallows_fort=lambda t, P: dungeon_rich.enrich(t, P, 'gallows_fort'), plague_asylum=lambda t, P: dungeon_rich.enrich(t, P, 'plague_asylum'), black_cathedral=black_cathedral, bone_basilica=bone_basilica, void_cathedral=void_cathedral, drowned_abbey=drowned_abbey, ivory_colossus=ivory_colossus)
+ZONES = dict(crimson_castle=castle_maren.dress, gallows_fort=lambda t, P: dungeon_rich.enrich(t, P, 'gallows_fort'), plague_asylum=lambda t, P: dungeon_rich.enrich(t, P, 'plague_asylum'), werewolf_den=lambda t, P: __import__('rich_werewolf_den').dress(t, P), blood_citadel=lambda t, P: dungeon_rich.enrich(t, P, 'blood_citadel'), black_cathedral=lambda t, P: (black_cathedral(t, P), __import__('rich_black_cathedral').post(t, P)), bone_basilica=bone_basilica, void_cathedral=void_cathedral, drowned_abbey=drowned_abbey, ivory_colossus=ivory_colossus)
 import dungeon_rooms  # noqa: E402,F401  registers the authored rooms in OVERRIDE
-LIGHT_MIN = {'crimson_castle': 6, 'gallows_fort': 5, 'plague_asylum': 5}      # structures whose rooms must reach this block light everywhere (the rest only avoid level 0)
+LIGHT_MIN = {'crimson_castle': 6, 'gallows_fort': 5, 'plague_asylum': 5, 'werewolf_den': 5, 'blood_citadel': 5, 'black_cathedral': 5}      # structures whose rooms must reach this block light everywhere (the rest only avoid level 0)
 SOUL = {'catacomb', 'asylum', 'flesh', 'void', 'glacial'}
 FURN = re.compile(r'(chair|armchair|stool|(^|_)bench|settle|(^|_)pew|throne|sofa|couch|(^|_)table|desk|(^|_)bed($|_)|barrel|wardrobe|(^|_)shelf|bookcase|bookshelf|'
                   r'cabinet|crate|lectern|piano|coffin|sarcophag|fireplace|cauldron|anvil|statue|(^|_)rack|mirror|clock|brazier|altar|hutch|bedroll|(^|_)cot$|'
@@ -601,6 +601,10 @@ def dress(t, name):
     props = R.orient_props(t)
     spawn = R.spawner_dais(t, P)
     lamps = R.lamp_posts(t, P, style, soul=key in SOUL, thr=LIGHT_MIN.get(name, 1), spacing=6 if LIGHT_MIN.get(name, 1) > 1 else 8)
+    if getattr(t, 'kit', None) is not None:
+        t.kit.unshut()                 # a lamp post or a turned prop may have shut a container in again (tools/walk_check.py)
+    import spring_proof
+    spring_proof.apply(t, 'cave' if name == 'werewolf_den' else 'brick')     # no vanilla water or lava spring may start in our walls (tools/spring_proof.py)
     n_rooms = record(t, P, name) if D.CTX.get('v', 0) == 0 else 0
     t.dress_stats = dict(chests=chests, props=props, spawners=spawn, lamps=lamps, rooms=n_rooms, zones=len(P.zones))
     return P
