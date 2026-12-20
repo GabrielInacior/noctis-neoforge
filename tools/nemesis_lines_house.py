@@ -309,7 +309,7 @@ LINES = {
         ("A duel. Honest steel, no servants. Will you meet me?", "Um duelo. Aço honesto, sem criados. Você me enfrenta?"),
         ("The Court insists on formalities. So: single combat, if you dare.", "A Corte insiste em formalidades. Então: combate singular, se ousar."),
         ("Let us settle this like people with ancestors.", "Resolvamos isto como gente que tem ancestrais."),
-        ("I have a wager for you, %1$s. My %6$s against your nerve.", "Tenho uma aposta para você, %1$s. Meu %6$s contra a sua coragem."),
+        ("I have a wager for you, %1$s: %6$s, against your nerve.", "Tenho uma aposta para você, %1$s: %6$s, contra a sua coragem."),
     ],
     'ambush': [
         ("You come here often, %1$s. So did my scouts. Do sit.", "Você vem sempre aqui, %1$s. Meus batedores também. Sente-se."),

@@ -411,7 +411,7 @@ final class NemesisNet {
     var persona = new ArrayList<Component>();
     persona.add(NemesisPersona.style(n));
     persona.add(T.tr("Carries %s.", NemesisPersona.weapon(n)));
-    persona.add(T.tr("Speaks with a habit of: %s", NemesisPersona.voice(n)));
+    persona.add(T.tr("Opens with \"%s\"", NemesisPersona.voice(n)));
     var pr = NemesisPersona.of(n);
     if (k >= 2) {
       persona.add(T.tr("Loves %s.", T.tr(NemesisPersona.LOVES[n.bloc()][pr.love()])));
@@ -434,7 +434,7 @@ final class NemesisNet {
       var rival = d.get(n.rival);
       if (rival != null && n.feud) ties.add(T.tr("Sworn to settle it with %s.", rival.name));
       int pupils = NemesisLife.proteges(d, n);
-      if (pupils > 0) ties.add(T.tr("Trains %s younger ones.", pupils));
+      if (pupils > 0) ties.add(pupils == 1 ? T.tr("Trains one younger.") : T.tr("Trains %s younger ones.", pupils));
       var v = d.get(n.vow);
       if (v != null && v.state != State.DEAD) ties.add(T.tr("Has sworn vengeance on %s.", v.name));
       if (k >= 3) {
@@ -449,7 +449,7 @@ final class NemesisNet {
       if (e.faction == n.faction && (e.a.equals(n.name) || e.b.equals(n.name))) timeline.add(Component.empty().append(T.tr("Day %s", e.time / Nemesis.DAY)).append("  ").append(Nemesis.line(e)));
     }
     Component find = Component.empty();
-    if (n.state.seated() && k >= 2) find = T.tr("Keeps to %s, and is most often abroad %s.", NemesisLife.place(n), n.bloc() == 2 ? T.tr("by day") : T.tr("after dark"));
+    if (n.state.seated() && k >= 2) find = T.tr("Home: %s. Most often abroad %s.", NemesisLife.place(n), n.bloc() == 2 ? T.tr("by day") : T.tr("after dark"));
     if (n.state == State.DEAD && n.graveDim >= 0 && k >= 2) {
       var g = BlockPos.of(n.grave);
       find = T.tr("Buried near %s, %s.", g.getX(), g.getZ());

@@ -523,6 +523,6 @@ final class NemesisLife {
   static Component place(Rec n) {
     hearth.assign(n);
     var p = hearth.place(n);
-    return p != null ? p : T.tr("the wilds");
+    return p != null ? p : T.tr("the Wilds");
   }
 }

@@ -308,7 +308,7 @@ LINES = {
         ("Fight me fair, %1$s. No tricks, no pack. Teeth only.", "Lute comigo limpo, %1$s. Sem truques, sem alcateia. Só dentes."),
         ("I call you out. Before the stone. Before the pack. Say yes.", "Eu chamo você. Diante da pedra. Diante da alcateia. Diga sim."),
         ("One against one. The loser leaves the ground.", "Um contra um. O perdedor deixa o chão."),
-        ("My %6$s against whatever you carry. Come.", "Meu %6$s contra o que você carregar. Venha."),
+        ("Whatever you carry, I carry %6$s. Come.", "Seja lá o que você carregue, eu carrego %6$s. Venha."),
         ("If you are what they say, you will not run.", "Se você é o que dizem, não vai correr."),
     ],
     'ambush': [

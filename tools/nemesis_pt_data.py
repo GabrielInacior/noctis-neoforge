@@ -47,9 +47,9 @@ PT.update({
  # tics
  "Ah.": "Ah, sei.", "Hah.": "Há!", "Heh.": "Hê.", "Hm.": "Hum.", "Hold.": "Pare.", "Hrr.": "Grr.", "Listen.": "Escute.",
  "Mm.": "Hmm.", "Praise be.": "Louvado seja.", "Tut.": "Tsc.", "Know this:": "Saiba disto:", "Mark me:": "Marque bem:",
- "It is written:": "Está escrito:", "Aye,": "Sim,", "Brother,": "Irmão,", "By the moon,": "Pela lua,", "Child,": "Criança,",
- "Darling,": "Querido,", "Mortal,": "Ei, mortal,", "My dear,": "Meu caro,", "Nose up,": "Nariz ao vento,", "Pup,": "Filhote,",
- "Quietly now,": "Calma agora,", "Sinner,": "Pecador,",
+ "It is written:": "Está escrito:", "Aye.": "Sim.", "Brother.": "Irmão.", "By the moon.": "Pela lua.", "Child.": "Criança.",
+ "Darling.": "Querido.", "Mortal.": "Ei, mortal.", "My dear.": "Meu caro.", "Nose up.": "Nariz ao vento.", "Pup.": "Filhote.",
+ "Quietly now.": "Calma agora.", "Sinner.": "Pecador.",
  # loves
  "a cub it raised": "um filhote que criou",
  "a cage, any cage": "uma jaula, qualquer jaula",
@@ -326,3 +326,9 @@ PT.update({
 })
 
 PT.update({"Buried near %s, %s.": "Enterrado perto de %s, %s."})
+
+PT.update({'Opens with "%s"': 'Começa dizendo "%s"', "Trains one younger.": "Treina um mais jovem."})
+
+PT.update({"Home: %s. Most often abroad %s.": "Pouso: %s. Costuma andar por aí %s."})
+
+PT.update({"the Wilds": "Terras Ermas"})

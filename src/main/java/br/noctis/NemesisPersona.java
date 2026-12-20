@@ -21,9 +21,9 @@ final class NemesisPersona {
 
   /** What it says first: a clipped interjection in front of a line. */
   static final String[][] VOICE = {
-    {T.n("Hm."), T.n("Darling,"), T.n("Ah."), T.n("Tut."), T.n("Mortal,"), T.n("My dear,"), T.n("Quietly now,"), T.n("Mm.")},
-    {T.n("Heh."), T.n("Pup,"), T.n("Listen."), T.n("Hrr."), T.n("By the moon,"), T.n("Aye,"), T.n("Nose up,"), T.n("Hah.")},
-    {T.n("Child,"), T.n("Brother,"), T.n("Mark me:"), T.n("It is written:"), T.n("Sinner,"), T.n("Hold."), T.n("Know this:"), T.n("Praise be.")}
+    {T.n("Hm."), T.n("Darling."), T.n("Ah."), T.n("Tut."), T.n("Mortal."), T.n("My dear."), T.n("Quietly now."), T.n("Mm.")},
+    {T.n("Heh."), T.n("Pup."), T.n("Listen."), T.n("Hrr."), T.n("By the moon."), T.n("Aye."), T.n("Nose up."), T.n("Hah.")},
+    {T.n("Child."), T.n("Brother."), T.n("Mark me:"), T.n("It is written:"), T.n("Sinner."), T.n("Hold."), T.n("Know this:"), T.n("Praise be.")}
   };
 
   /** The weapon it is known by, with an article, as it is named in a line ("it carries %s"). */

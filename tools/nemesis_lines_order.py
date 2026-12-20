@@ -308,7 +308,7 @@ LINES = {
         ("By the rules of the Order, I challenge you to a trial by combat.", "Pelas regras da Ordem, desafio você a um julgamento por combate."),
         ("A formal duel, %1$s. Seconds are not required.", "Um duelo formal, %1$s. Não são necessários padrinhos."),
         ("Let the sword decide. It has never lied to me.", "Que a espada decida. Nunca mentiu para mim."),
-        ("My %6$s against your conscience. Do you accept?", "Meu %6$s contra sua consciência. Aceita?"),
+        ("Against your conscience I set %6$s. Do you accept?", "Contra a sua consciência eu ponho %6$s. Aceita?"),
         ("Witnesses are present. The terms are yours to name.", "Há testemunhas. Os termos são seus."),
     ],
     'ambush': [
