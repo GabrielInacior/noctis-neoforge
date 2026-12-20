@@ -85,6 +85,7 @@ final class Showcase {
     else if (mode.equals("seats")) SeatsShowcase.tick(mc, time);
     else if (mode.equals("realms")) RealmsShowcase.tick(mc, time);
     else if (mode.equals("woods")) WoodsShowcase.tick(mc, time);
+    else if (mode.equals("night")) NightShowcase.tick(mc, time);
     else if (mode.equals("verdict")) VerdictShowcase.tick(mc, time);
     else if (mode.equals("mole")) CompactShowcase.mole(mc, time);
     else if (mode.equals("succession")) CompactShowcase.succession(mc, time);

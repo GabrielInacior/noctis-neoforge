@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Realms 7: night in the Limiar (19/12/2026, branch wt/realms)
+
+- **Implemented:** `LimiarAmbience` (distant howls), retuned wolf packs and Wailing Spirit weight, preview scene `night`.
+- **Observed (real client, seed 777, Elder Wood only):** census numbers and three wolf shots, one Mist Grove shot (`docs/gallery/realms-limiar-night.jpg`).
+- **Not verified:** by ear: the howl volume at 40 to 75 blocks (range is 5 x 16 blocks); other biomes; a second seed; a multiplayer server (the howl is server-side and per player).
+- **Open it once:** stand in the Limiar for two minutes with and without the werewolf pact and note how often a howl is heard and whether it comes from a believable direction.
+
 ## Realms 6: wolf hooks (19/12/2026, branch wt/realms)
 
 - **Implemented:** `Faction.home`, realm-aware quarry/wants/hunt targets, Limiar relic destinations, three wolf sites in `WorldBrain`, Limiar reagents for three werewolf lines.

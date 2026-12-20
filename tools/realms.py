@@ -22,10 +22,10 @@ def put(p, v):
 
 # ---------------------------------------------------------------- 1. werewolf packs in the Limiar
 PACKS = {
-    'young_werewolf': (['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood', 'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove'], 14, 2, 4),
+    'young_werewolf': (['pale_heath', 'shrine_downs', 'wraith_moors', 'silverwood', 'moon_pinewood', 'fang_thicket', 'rootfall', 'mist_grove'], 14, 3, 5),
     'wild_werewolf': (['silverwood', 'wraith_moors', 'glass_cliffs', 'moon_pinewood', 'fang_thicket', 'rootfall'], 10, 1, 2),
-    'scarred_werewolf': (['wraith_moors', 'glass_cliffs', 'silverwood', 'fang_thicket', 'rootfall'], 5, 1, 1),
-    'packlord_werewolf': (['wraith_moors', 'silverwood', 'fang_thicket', 'rootfall'], 1, 1, 1),
+    'scarred_werewolf': (['wraith_moors', 'glass_cliffs', 'silverwood', 'fang_thicket', 'rootfall'], 8, 1, 1),
+    'packlord_werewolf': (['wraith_moors', 'silverwood', 'fang_thicket', 'rootfall'], 2, 1, 1),
 }
 
 

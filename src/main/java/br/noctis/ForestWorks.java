@@ -34,6 +34,7 @@ final class ForestWorks {
     Wonders.reg("walk_giants", ForestWorks::walkGiants);
     Wonders.reg("root_cave", ForestWorks::rootCave);
     Wonders.reg("forest_brook", ForestWorks::brook);
+    LimiarAmbience.init();
   }
 
   // ------------------------------------------------------------------ small helpers

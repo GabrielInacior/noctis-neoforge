@@ -9,7 +9,7 @@
   ],
   "spawners": {
     "type": "noctis:scarred_werewolf",
-    "weight": 5,
+    "weight": 8,
     "minCount": 1,
     "maxCount": 1
   }

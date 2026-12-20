@@ -8,7 +8,7 @@
   ],
   "spawners": {
     "type": "noctis:packlord_werewolf",
-    "weight": 1,
+    "weight": 2,
     "minCount": 1,
     "maxCount": 1
   }

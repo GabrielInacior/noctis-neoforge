@@ -1,5 +1,12 @@
 # Changelog
 
+## Realms 7: night in the Limiar (19/12/2026, branch wt/realms)
+
+- **Observed** (real client, wolf-pact player, Elder Wood, seed 777, 4800 ticks, preview scene `night`): the Limiar had 20 werewolves on average within 128 blocks, none scarred or packlord, 22 Wailing Spirits, and no howl. See `docs/REALMS.md` 2e and `docs/gallery/realms-limiar-night.jpg`.
+- **Tuned:** Wailing Spirit spawn weight 40 to 12; Young Werewolf groups 3 to 5, Scarred weight 8, Packlord weight 2 (`tools/realms.py`, the four `limiar_*` biome modifiers); new `LimiarAmbience` (a pack howls out of sight every 45 to 120 seconds, twice as often for a wolf-pact player). After: 27 werewolves on average, scarred wolves present, 10 spirits, 7 howls in four minutes.
+- Guide: the Threshold page mentions the howls. New preview scene `night` (`NightShowcase`, never in the jar).
+- **Not verified:** the howl by ear (only counted); other biomes and seeds; whether three-to-five groups still stay together for more than a few seconds (they scatter); Peaceful difficulty (no hostile spawns, the howl still plays).
+
 ## Realms 6: wolf hooks for missions and crafting (19/12/2026, branch wt/realms)
 
 - **Faction home**: `Denizens.Faction` has a `home` (realms its people live in) with `livesIn(realm)`, and `Denizens.realm(level)` names a level's realm. Hunts only name a Nemesis of a faction that lives where the giver stands. Kill quests and gathering quests follow the realm: Gehena's fiends and blood goods in Gehena, the Limiar's spirits, stray wolves and goods (spirit pearls, spirit quartz, mirror silver, silverbloom, pelts) in the Limiar.

@@ -61,6 +61,16 @@ Works (`ForestWorks.java`, all inside the 15-block window of `Forest.W`): giant 
 
 Weak: Fang Thicket has no walkways (no giants); the biome ambient light override is set but its effect at full brightness is not judged; mushrooms are rare (one per scan); walkways and dens use plain planks and logs, nothing hand-built.
 
+### 2e. Night in the Limiar: observation and tuning (implemented; observed on seed 777, one biome)
+
+The Limiar has a fixed twilight (`has_fixed_time`), so there is no day and night to compare: "night" here means the permanent dusk. A wolf-pact player (invulnerable, survival, normal difficulty) stood in the Elder Wood and was watched for 4800 ticks (four minutes) with the preview scene `night` (`NightShowcase`, env `NOCTIS_NIGHT_BIOME`, `NOCTIS_NIGHT_TICKS`), which prints one census line every 200 ticks.
+
+- **Before** (23 lines, 128-block radius): 20 werewolves on average (almost all young, a wild one or two, never a scarred wolf or a packlord), 22 Wailing Spirits (the most common creature of the dimension: weight 40 in every Limiar biome), 15 to 26 Lantern Moths, 5 new creatures per 10 seconds on average (59 at the start: chunk-generation spawns), and no howl at all: the Limiar had no wolf sound of its own.
+- **Tuned**: Wailing Spirit weight 40 to 12 (`limiar_wailing_spirit.json`); Young Werewolf packs 2 to 4 become 3 to 5, Scarred weight 5 to 8, Packlord 1 to 2 (`tools/realms.py` `PACKS`); a new `LimiarAmbience`: a pack howls out of sight every 45 to 120 seconds, 40 to 75 blocks away (twice as often for a wolf-pact player), using the Howl art's voice.
+- **After** (23 lines): 27 werewolves on average, Scarred Werewolves now always present (1 to 3), 10 Wailing Spirits, 5.5 new creatures per 10 seconds, 7 howls in four minutes (one per 34 seconds for the wolf-pact player).
+- **Seen** (`docs/gallery/realms-limiar-night.jpg`): two young wolves and a scarred wolf among the trunks of the Elder Wood; the Mist Grove's grey-blue fog over a pool. A wandering Limiar NPC (the Mothkeeper) opened a dialogue on the player during the first run, so the Limiar's wander meetings do fire in play.
+- **Weak**: the "packs" are not packs once they walk: 27 wolves form 17 groups when grouped by 14 blocks, so most spawn in twos and threes and scatter; the howl is not heard in the capture (the preview records no sound), only counted; one biome and one seed; the spirits and moths were not tuned; the first screenshot of each run (the sky) was wasted.
+
 ### 2c. Structure pads and furnished wolf sites (implemented, observed on seeds 26012026 and 777)
 
 - **Merged with the structures branch (19/12/2026):** the optional `pad` of `noctis:dry_jigsaw` (`DryJigsaw.java`, `PADS` in `tools/realms.py`) is gone and so is the type. Pack camp, moon shrine and wolf den now use `noctis:grounded` like every surface structure: its survey refuses sites that are too steep, wet or in need of long pillars, it carves the hill round the footprint and fills the columns under it, and `ground.dry` (written by `tools/grounding.py`) keeps the flooded-ground check. The loam and gloamstone embankment of the old pad is not reproduced: the fill under the building takes the block it stands on. Observed in a real client on the merge branch: see CHANGELOG, 'Merge with realms'.
