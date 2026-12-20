@@ -1,0 +1,51 @@
+"""The Sunken Cathedral (sunken_cathedral): a church of Gehena that the sanguine sea took and kept.
+
+The congregation drowned at a Mass and the notices still say what they said that morning, a little warped by tide: hymn numbers, collections, a rota for candles that
+float. Dry bureaucracy of a parish, waterlogged. Hung by tools/story_pass.py.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from story_lore import build  # noqa: E402
+
+SID = 'sunken_cathedral'
+NOTES = {
+    'hall': [
+        (['Mass at the', 'tenth bell.', 'The tide permitting.'], ['Missa ao décimo', 'sino. A maré', 'permitindo.']),
+        (['Please do not', 'hold your breath.', 'It is noted.'], ['Por favor, não', 'prenda a respiração.', 'Isso é notado.']),
+        (['The nave is wet.', 'Walk slowly.'], ['A nave está', 'molhada. Ande', 'devagar.']),
+        (['Collection after', 'the sermon.', 'Salt accepted.'], ['Coleta após o', 'sermão. Sal', 'aceito.']),
+        (['Hymn 7: the', 'one about rising.'], ['Hino 7: o que', 'fala de', 'subir.']),
+    ],
+    'holy': [
+        (['The Host is kept', 'dry. Somehow.'], ['A hóstia é mantida', 'seca. De', 'algum modo.']),
+        (['Candles float on', 'the feast of', 'Saint Brine.'], ['Velas flutuam na', 'festa de São', 'Salmoura.']),
+        (['Pray upward.'], ['Reze para', 'cima.']),
+        (['The font is', 'full. It was', 'always full.'], ['A pia está cheia.', 'Sempre', 'esteve.']),
+    ],
+    'study': [
+        (['The parish', 'register is', 'swollen.'], ['O registro', 'paroquial', 'está inchado.']),
+        (['Baptisms: many.', 'Burials: also', 'many. Same day.'], ['Batismos: muitos.', 'Enterros: muitos', 'também. Mesmo dia.']),
+    ],
+    'store': [
+        (['Casks of brine.', 'Do not taste.'], ['Barris de salmoura.', 'Não', 'prove.']),
+        (['Wine: sealed in', 'wax against the', 'sea.'], ['Vinho: selado em', 'cera contra o', 'mar.']),
+    ],
+    'crypt': [
+        (['Those who did', 'not rise.', 'Be gentle.'], ['Os que não', 'subiram.', 'Seja gentil.']),
+        (['The sea is a', 'sexton too.'], ['O mar também é', 'sacristão.']),
+    ],
+    'sleep': [
+        (['The choir slept', 'here. They still', 'do.'], ['O coro dormia', 'aqui. Ainda', 'dorme.']),
+    ],
+}
+BOOKS = [
+    ('sermon', 'holy', 'The Last Sermon', 'Father Marrow', [
+        ('I had prepared a sermon on patience. The first wave came through the west doors during the second hymn. I did not change the sermon. I finished it, and they listened, and I think it was the best attended and the best heard I ever gave.',
+         'Eu preparara um sermão sobre paciência. A primeira onda atravessou as portas do oeste durante o segundo hino. Não mudei o sermão. Terminei-o, e eles ouviram, e acho que foi o mais concorrido e o mais bem ouvido que já proferi.')]),
+    ('register', 'study', 'The Parish Register', 'Clerk Ines', [
+        ('The water has had the ink. I can read most of the names by the shape the paper kept. The last entry is in my own hand, and it says only: all present.',
+         'A água levou a tinta. Consigo ler a maioria dos nomes pelo formato que o papel guardou. A última entrada é de minha letra, e diz apenas: todos presentes.')]),
+]
+LORE, STORY = build(SID, NOTES, BOOKS, notes=60, wood='crimson', gap=3, seed=11)

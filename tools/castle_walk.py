@@ -74,6 +74,35 @@ def close_views(t, prefixes):
     return out
 
 
+def story_main(sid, out, n=10):
+    """Cameras for a single template that tools/story_pass.py hung notices on: every lectern and about n signs, each 2.3 cells in front, plus wide views from the
+    floors the notices stand on. The start origin is 0 0 (the template is its own start piece)."""
+    import nbtlib as nb
+    import gore_dressing as GD
+    f = nb.load(Path(__file__).resolve().parents[1] / f'src/main/resources/data/noctis/structure/{sid}.nbt')
+    pal = [GD.state_key(c) for c in f['palette']]
+    prefix = f'noctis.misc.{sid}.'
+    signs, lecterns = [], []
+    for b in f['blocks']:
+        nbt = b.get('nbt')
+        if nbt is None or prefix not in repr(nbt):
+            continue
+        pos = tuple(int(v) for v in b['pos'])
+        fc = [x[7:] for x in pal[int(b['state'])].split('|')[-1].split(',') if x.startswith('facing=')]
+        (lecterns if 'lectern' in str(nbt['id']) else signs).append((pos, fc[0] if fc else 'south'))
+    pick = lecterns + signs[::max(1, len(signs) // n)][:n]
+    lines = []
+    for i, ((x, y, z), fc) in enumerate(pick):
+        dx, dz = FACE[fc]
+        kind = 'lectern' if i < len(lecterns) else 'sign'
+        lines.append(look(f'story_{kind}{i}', x + .5 + dx * 2.3, y - .8, z + .5 + dz * 2.3, x + .5, y + .55, z + .5))
+        if i % 3 == 0:
+            lines.append(look(f'story_wide{i}', x + .5 + dx * 5.5, y - .2, z + .5 + dz * 5.5, x + .5, y - .2, z + .5))
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(len(lines), 'waypoints ->', out, ' start origin (0, 0)')
+
+
 def start_origin(t, dims):
     TILE = D.TILE
     nt = [max(1, math.ceil(d / TILE)) for d in dims]
@@ -121,9 +150,14 @@ def main(sid, out, close=None):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:]]
     cl = None
+    story = '--story' in a
+    a = [x for x in a if x != '--story']
     if '--close' in a:
         i = a.index('--close')
         cl = a[i + 1].split(',')
         del a[i:i + 2]
     sid = a[0] if a else 'crimson_castle'
+    if story:
+        story_main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt')
+        sys.exit(0)
     main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt', cl)

@@ -122,6 +122,8 @@ def _register():
         S['ch_' + cid] = (en, pt)
         LORE.books['lit_' + cid] = (title, author, [CT.LITANIES[cid]])
     LORE.note_div, LORE.note_cap, LORE.placard_div = 6, 36, 16
+    from story_lore import fit_signs
+    fit_signs(LORE)
 
 
 _register()

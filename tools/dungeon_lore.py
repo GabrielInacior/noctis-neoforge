@@ -50,6 +50,8 @@ def profiles():
     for p in sorted(HERE.glob('rich_*.py')):
         m = importlib.import_module(p.stem)
         if hasattr(m, 'LORE'):
+            from story_lore import fit_signs          # no sign line may be wider than the sign (90 pixels): it would be cut off in the world
+            fit_signs(m.LORE)
             yield m
 
 

@@ -793,3 +793,30 @@ House Vesper's public church of Saint Vesper the Unlit, kept open so the pale ca
 
 Seen (client, seed 26012026, 40 cameras, `docs/gallery/struct-p4-cathedral-a.png`, `-b.png`, `-c.png`): the checker floor and inlay lattice read clearly; standing plaques on the pew ends ("Hymn 14. Quietly."), a litany lectern between two tombs under the stained windows, "Booth 1 / Brother Tomas / Tue and Thu", "Treasurer Vane. Counted it all, missed himself.", the scriptorium desks with names. No water seen inside any room in these captures. **Weak:** the vault above the furniture is still bare stone (the cause of the 51% bare share); several default cameras ended against a pier; the south chapels are still large for what stands in them; booths sit in rooms that are not churches' usual place for them.
 
+### Eleven single-file structures, phase 4: the story pass
+
+The singles (one `.nbt` each, furnished by `castle_dress.py`) carried almost no readable text: the benchmark gave 0.0 to 39.2 carriers per 1000 indoor cells. `tools/story_pass.py` is a generic pass over the finished template, driven by a `STORY` dict in `tools/rich_<id>.py` (notices wanted, books and their purposes, sign wood, spacing, seed) and the profile's `LORE` (English and Portuguese signs and books; `tools/story_lore.py` builds both from compact tables and wraps every line to the 90 pixel sign width).
+
+How it places things:
+
+1. It reads the template with `sgrid` and `structure_lint.Grid`, strips its own earlier notices (a sign or lectern whose block entity names `noctis.misc.<id>.`), and finds standing cells: passable air or carpet over a wall-grade floor (not grass, dirt, leaves), two cells of head room, a roof within three to nine cells, a wall block behind at the sign height and below it, and a passable, floored cell in front.
+2. It keeps only cells the audit's reachability fill can reach from the ground (steps, stairs, ladders), so no notice hangs in a sealed hollow.
+3. It picks the room's purpose from the furniture within a few cells (beds: sleep; bookcases, desks: study; altars, pews: holy; chests, barrels: store; weapon racks, armour stands: war; coffins, tombs: crypt; tables, kitchens: feast; else hall) and draws the next text of that purpose from a shuffled deck, skipping a text that already hangs within fourteen cells.
+4. Spacing is `gap` cells apart. Lecterns (with `has_book` and a written book) go beside matching furniture, three per structure where the rooms allow.
+
+| structure | carriers per 1000 before | after | notices / lecterns | bare before / after |
+|---|---|---|---|---|
+| vesper_manor | 39.2 | 55.5 | 45 / 3 | 29.9% / 26.5% |
+| blood_cathedral | 12.1 | 54.4 | 126 / 3 | 33.9% / 28.0% |
+| thorn_court | 28.8 | 56.7 | 160 / 3 | 32.5% / 26.1% |
+| cinder_palace | 0.0 | 62.7 | 190 / 3 | 38.9% / 27.6% |
+| vharn_citadel | 2.6 | 62.3 | 90 / 3 | 52.2% / 38.4% |
+| penitent_monastery | 12.1 | 57.1 | 135 / 3 | 42.0% / 26.6% |
+| dawn_chapel | 5.8 | 46.5 | 62 / 3 | 37.8% / 35.0% |
+| dawn_bastion | 20.6 | 54.2 | 60 / 3 | 14.1% / 9.5% |
+| seraph_gate | 7.7 | 55.3 | 85 / 2 | 6.5% / 5.8% |
+| gunwarden_watchtower | 11.8 | 15.4 | 3 / 2 | 48.7% / 46.4% |
+| sunken_cathedral | 0.0 | 22.4 | 2 / 2 | 73.1% / 73.1% |
+
+Seen (client, flat world with the template placed by `NOCTIS_WALK_PLACE`, 15 to 18 cameras each, `docs/gallery/struct-p4-singles-<id>.png`): signs read at one to two cells ("Wipe the rim. Always the rim.", "Armour is oiled, not inherited.", "Light is a duty, not a gift.", "Hats to the steward. Manes too."), lectern books are open and visible, notices sit on plain wall between furniture. Weak spots: several cameras look at a lectern or sign from inside a corner or a pillar, the dawn_chapel has two notices a cell apart on one pier, the manor's first camera sits inside a wall, and the sunken_cathedral photographs show a drowned, dark vault with only two reachable notices (it is meant to be underwater; the world-water issue is another agent's task and was not touched). gunwarden_watchtower and sunken_cathedral remain under 50 carriers: the first has four wall cells with a free floor in front, the second has no walls to hang on. Not fixed here, all pre-existing: the `unreach_floor` clumps (upper storeys and hollows with no stair), the penitent bookcase facing into a blackstone block (`furniture_wall` 1), and the two shut chests in the dawn_bastion.
+
