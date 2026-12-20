@@ -834,3 +834,7 @@ ember_bastion, lilin_spire, frost_longhouse, winter_lodge, winter_moot, lantern_
 
 Where the pass changed. A notice needs a wall behind it, and open camps have none: tents (wool, tent roofs on poles), a grove (logs and leaves), a chapel with a stair roof. The pass now treats stairs, slabs, tent roofs and leaves as a roof, wool, slate and ice as wall blocks, and (`posts=True`) stands a sign on a full block beside a pole, fence, log or wall, facing the open side. Standing signs are carriers like wall signs and obey the support rules (full floor block, two cells of air above). The six structures that got ways in during commit A were re-passed to use the new cells (blood_cathedral 54.4 to 69.7, dawn_chapel 46.5 to 52.5, seraph_gate 55.3 to 63.6).
 
+## Sixteenth batch, part 3: structures phase 5, commit C (20/12/2026): the tower and the drowned church
+
+gunwarden_watchtower: three storeys of 121 cells, one empty, one with a single table. The three rooms are furnished through `single_zones.ZONES` (the recipes `war_room`, `feast_hall`, `barracks` over the storey's 9 x 9 floor) and the notices follow. sunken_cathedral: the one dry place of a drowned nave is the sanctuary; it is now really dry (sealed shell, crimson door) and holds the altar, the throne set in its north wall, a bone pile, a lantern and two lecterns (the three chests of the template stand elsewhere). Under the blood the notices hang on walls and pew ends at floor level (y 2 to 4). The pass's three new options (`flooded`, `ymax`, `book_boxes`) are documented in `docs/TOOLS.md`.
+

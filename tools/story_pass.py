@@ -6,7 +6,7 @@ A single template (a manor, a cathedral, a court, a palace) is dressed by castle
 finished template, finds every standing cell with a continuous wall behind it, decides what the room is for from the furniture round it (beds, shelves, altars, tables,
 weapons, coffins, chests), and hangs a notice from the profile's pool for that purpose, at eye height, four or more cells from the last one on the same storey. A few written
 books stand on lecterns against walls near the matching furniture. The profile is tools/rich_<id>.py: `LORE` (a dungeon_lore.Lore whose `notes` map a purpose to sign ids),
-and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `posts=True` also stands signs on the ground beside posts, tent poles and logs
+and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `flooded=True` (a drowned structure: blood counts as air, no roof needed), `ymax` (highest standing cell), `book_boxes={book id: box}`; `posts=True` also stands signs on the ground beside posts, tent poles and logs
 (open camps and groves have no walls to hang a notice on).
 
 Idempotent: every earlier sign or lectern whose text keys start with `noctis.misc.<id>.` is removed first. Nothing but air cells and the profile's own earlier blocks are touched;
@@ -111,10 +111,18 @@ def roofish(g, p):
     return wallblock(g, p) or (n is not None and bool(re.search(r'(_stairs|_slab|tent_roof|_leaves)$', n)))
 
 
+FLOODED = False                       # STORY flooded=True: a drowned structure, the fluid counts as the air a visitor swims through
+
+
+def airy(g, p):
+    """Air, or (in a drowned structure) the blood a visitor swims through."""
+    return g.air(p) or (FLOODED and g.name(p) == 'blood')
+
+
 def passable(g, p):
     """Air, or a carpet / rug lying on the floor: a cell a player stands in."""
     n = g.name(p)
-    return g.air(p) or (n is not None and n.endswith('carpet'))
+    return airy(g, p) or (n is not None and n.endswith('carpet'))
 
 
 def analyse(g, sx, sy, sz):
@@ -132,10 +140,10 @@ def analyse(g, sx, sy, sz):
             for y in range(1, sy - 5):
                 if not passable(g, (x, y, z)) or not (wallblock(g, (x, y - 1, z)) or (g.name((x, y - 1, z)) or '').endswith('_slab')) or g.name((x, y - 1, z)) is None or OUTDOOR_FLOOR.search(g.name((x, y - 1, z))):
                     continue
-                if not (g.air((x, y + 1, z)) and g.air((x, y + 2, z))):
+                if not (airy(g, (x, y + 1, z)) and airy(g, (x, y + 2, z))):
                     continue
                 # covered: a full block within 9 cells above (indoors)
-                if not any(roofish(g, (x, y + k, z)) for k in range(3, 10)):
+                if not FLOODED and not any(roofish(g, (x, y + k, z)) for k in range(3, 10)):
                     continue
                 for f, (dx, dz) in DIRS.items():
                     bx, bz = x - dx, z - dz
@@ -194,6 +202,8 @@ def apply(sid, quiet=False):
     if prof is None or not hasattr(prof, 'STORY'):
         return None
     st = prof.STORY
+    global FLOODED
+    FLOODED = bool(st.get('flooded'))
     lore = prof.LORE
     path = STRUCT / (sid + '.nbt')
     import nbtlib as nb
@@ -205,6 +215,9 @@ def apply(sid, quiet=False):
     g = L.Grid(size, pal, blocks)
     furn, cells = analyse(g, sx, sy, sz)
     # only where a player can walk: the audit's own reachability fill (steps, stairs, ladders) from the open-sky ground
+    ymax = st.get('ymax')                                         # a drowned nave: notices only where a visitor reads them (floor level)
+    if ymax is not None:
+        cells = [c for c in cells if c[1] <= ymax]
     n_all = len(cells)
     try:
         import audit_structures as AS
@@ -235,10 +248,13 @@ def apply(sid, quiet=False):
     # lecterns first: against a wall, near the furniture of their purpose
     for bid, want_purpose in books:
         title, author, _ = lore.books[bid]
+        box = st.get('book_boxes', {}).get(bid)                 # a book that must stand in one room: (x1, y1, z1, x2, y2, z2)
         for x, y, z, fc in cells:
             if (x, y, z) in taken or purpose_at(furn, x, y, z) != want_purpose:
                 continue
-            if not (g.air((x + 1, y, z)) or g.air((x - 1, y, z)) or g.air((x, y, z + 1)) or g.air((x, y, z - 1))):
+            if box and not (box[0] <= x <= box[3] and box[1] <= y <= box[4] and box[2] <= z <= box[5]):
+                continue
+            if not (airy(g, (x + 1, y, z)) or airy(g, (x - 1, y, z)) or airy(g, (x, y, z + 1)) or airy(g, (x, y, z - 1))):
                 continue
             taken.add((x, y, z))
             taken.add((x, y + 1, z))

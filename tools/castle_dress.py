@@ -58,7 +58,8 @@ FIXES = {'dawn_chapel': [((21, 11, 41), 'air')], 'vesper_manor': [((24, 21, 9), 
                          + [((x, 3, 26), 'polished_blackstone_brick_stairs|facing=north,half=bottom,shape=straight') for x in range(38, 51)])}
 
 
-POST = {'velvet_caravan': [((16, 4, 18), 'air')]}      # the cell over the cellar hatch stays free
+POST = {'velvet_caravan': [((16, 4, 18), 'air')],      # the cell over the cellar hatch stays free
+        'gunwarden_watchtower': [((23, 27, 11), 'air')]}   # a hanging lantern the war room put in a wall niche with nothing above it
 
 # block entities carried to a better cell after the audit: (old cell, new cell, state of the new cell, state the old cell becomes).
 # A spawner of the longship sat in the stern gunwale (shut in); a chest of the watchtower stood in the middle of the floor.
