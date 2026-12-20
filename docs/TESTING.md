@@ -1167,6 +1167,18 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
 - [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
 
+## Textures round 12g: stone and plain stone faces (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12-stone-before-after-1..3.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-stone-ingame-1..4.png`): the nightstone family beside blackstone, polished_blackstone, deepslate and stone; gilded_nightstone, profane_obsidian, mirrorstone and howl_stone beside gold_ore, obsidian, calcite and stone_bricks; veinrock, raw_silver_block, gehenite_block and bloodcoral_rock beside netherrack, raw_iron_block, netherite_block and deepslate; broken_column, bat_gargoyle, holy_water_font and bone_totem beside quartz_pillar, diorite, granite and smooth_stone.
+- [x] Reproducible: `python tools/tex12_stone.py` rewrites the committed PNGs (two runs give identical files).
+- [ ] veinrock and profane_obsidian at night: the glow overlay shows only the vein and crack pixels (`_glow.png`, `_s.png`, `_glow_s.png` were rewritten) and nothing else.
+- [ ] Stairs, slabs and walls of veinrock and spirestone beside their full blocks.
+- [ ] howl_stone on a placed block: side wolf head, top ring and plain bottom line up at the edges; the head reads as a wolf (it may read as a fox).
+- [ ] decor_marble, decor_granite and decor_gloomstone on the holy water font, pale statues, bone totem and bat gargoyle at normal distance (the client panel is too small to judge).
+- [ ] broken_column with the new crypt_column and crypt_column_break.
+- [ ] gilded_nightstone, hemomancy_stone (alchemy) and salon_stone (frost hearth, ashen bone table) in their structures.
+- [ ] Re-run `python tools/compare.py` for the metric (not done).
+
 ## Textures round 12f: planks and woods after a critic review (19/12/2026)
 
 - [x] Observed on sheets (`docs/gallery/round12f-*-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12f-ingame-1..4.png`): seven planks beside birch, crimson, dark oak, pale oak, spruce, bamboo, cherry and oak; alchemist's bench, log bench, bounty board, cobwebbed shelf and the coffins as small models.

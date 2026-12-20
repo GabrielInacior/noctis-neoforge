@@ -900,3 +900,36 @@ block,coffin_lilin_door_hi,OK,"round 12f: base brightened, overlay unchanged; co
 block,coffin_strigoi_lidh,OK,"round 12f: base brightened, overlay unchanged; consistent with the plank",2026-12-19
 block,coffin_draugr_side,OK,"round 12f: darker iron ramp for the bands and chain, cream base unchanged; consistent with the lids",2026-12-19
 block,coffin_draugr_door_hi,OK,round 12f: darker iron ramp for the cross and chain; consistent with the lids,2026-12-19
+block,salon_stone,OK,"round 12g: redrawn; beside stone: calm horizontal lilac strokes of three tones, no blotches; a little more contrast than stone, which suits a cool salon floor",2026-12-19
+block,nightstone,OK,"round 12g: redrawn; beside blackstone: grouped blue-black clusters; cooler and bluer than the warm blackstone, no black holes",2026-12-19
+block,polished_nightstone,OK,"round 12g: redrawn; beside polished_blackstone: lit top row and left column, darker bottom row and right column, fine body; the dark edge is a little heavier on a 3x3 wall",2026-12-19
+block,spirestone,OK,"round 12g: redrawn; beside deepslate: vertical violet strokes, calm; low contrast but reads as one stone",2026-12-19
+block,abyssal_slate_top,OK,"round 12g: redrawn; beside blackstone: grey violet clusters, calmer than the old grain; matches the layered side loosely",2026-12-19
+block,hemomancy_stone,OK,round 12g: redrawn; beside deepslate: purple body with five short blood veins in different places; the veins still make diagonal rows on a 3x3 wall,2026-12-19
+block,gilded_nightstone,OK,round 12g: redrawn; beside gold_ore: six gold clusters of different shapes in a shadow ring on dark stone; no longer a grid of identical nuggets,2026-12-19
+block,profane_obsidian,OK,"round 12g: redrawn; beside obsidian: near one tone with violet arcs and four crimson cracks, glow pixels follow; the cracks repeat as diagonal rows on a large wall",2026-12-19
+block,mirrorstone,OK,round 12g: redrawn; beside calcite: bevelled polished slab with two diagonal sheens that run across tiles; reads a little as ice or glass,2026-12-19
+block,decor_marble,OK,"round 12g: redrawn; beside diorite: soft cream cloud with two grey veins, a swatch for statues and fonts instead of bricks; veins are straight-ish diagonals",2026-12-19
+block,decor_granite,OK,"round 12g: redrawn; beside granite: dense four-tone blue grey speckle with two-pixel grains, no courses; a bit mushy at 1:1",2026-12-19
+block,decor_gloomstone,OK,"round 12g: redrawn; beside blackstone: calm dark violet strokes, no brick pattern on small model parts",2026-12-19
+block,crypt_column,OK,"round 12g: redrawn; beside quartz_pillar: four fluted drums of four pixels with a few dark weathering streaks; cleaner than the old speckle, perhaps too clean for a crypt",2026-12-19
+block,crypt_column_break,OK,round 12g: redrawn; beside quartz_pillar: the same fluting above a jagged fracture and a rough darker face,2026-12-19
+block,howl_stone_side,weak,"round 12g: redrawn; beside stone_bricks: chiselled slab with a wolf head and fangs, readable at 16 px but it reads a little as a fox or a bat; much better than the old blue blob",2026-12-19
+block,howl_stone_top,OK,round 12g: redrawn; beside stone_bricks: same slab as the side with a moon ring and lit centre; the ring is slightly lopsided,2026-12-19
+block,howl_stone_bottom,OK,"round 12g: redrawn; beside stone_bricks: the same chiselled slab without a glyph, no more speckle",2026-12-19
+block,veinrock,OK,"round 12g: redrawn; beside netherrack: dark maroon rock with three glowing veins (overlay and emission maps rewritten); no longer a netherrack lookalike, veins read as dots when far away",2026-12-19
+block,raw_silver_block,OK,round 12g: redrawn; beside raw_iron_block: five lit and shaded lumps with dark seams; the white pixels are gone,2026-12-19
+block,gehenite_block,OK,"round 12g: redrawn; beside netherite_block: four bevelled violet plates with the ingot's crimson vein; no longer netherite's frame-in-frame layout, but the vein is a bold diagonal on every tile",2026-12-19
+block,bloodcoral_rock,OK,"round 12g: redrawn; beside deepslate and its bricks: dusty rose with five pores, no longer saturated red; still close to a clay block",2026-12-19
+block,alchemists_bench_stone,OK,"round 12g: left alone; beside smooth_stone: one bevelled blue grey slab with a hairline crack, reads as well as vanilla",2026-12-19
+block,crypt_slab,OK,round 12g: left alone; beside stone and deepslate: dark purple dressed stone with a light bevel; blotchier than vanilla but the owner approved it,2026-12-19
+block,bloodstone_block,OK,"round 12g: left alone; beside redstone_block and emerald_block: a bevelled ruby block with two diagonal glints, clean and distinct from both",2026-12-19
+block,raw_moonsteel_block,OK,"round 12g: left alone; beside raw_iron_block: sharp blue crystal facets, clean, not a recolour of the raw silver lumps",2026-12-19
+block,hollowstone,OK,"round 12g: left alone; beside andesite: soft blue grey clusters, calm",2026-12-19
+block,saltstone,OK,"round 12g: left alone; beside diorite and andesite: off-white soft clusters, calmer than diorite",2026-12-19
+block,abyssal_slate,OK,"round 12g: left alone; beside deepslate: dark layered violet grey strata, reads as slate",2026-12-19
+block,catacomb_slate,OK,round 12g: left alone; beside deepslate: fine horizontal blue grey layers; low contrast but calm,2026-12-19
+block,cinderslate,OK,"round 12g: left alone; beside blackstone: dark layers with vertical cracks, own character",2026-12-19
+block,rimeslate,OK,round 12g: left alone; beside tuff and deepslate: blue slate with pale rime dashes on the strata,2026-12-19
+block,cobbled_abyssal_slate,OK,round 12g: left alone; beside cobbled_deepslate: dark rounded cobbles with a clear dark seam,2026-12-19
+block,cobbled_gloamstone,OK,round 12g: left alone; beside cobblestone: blue grey rounded cobbles with a clear seam,2026-12-19

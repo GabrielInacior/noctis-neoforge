@@ -197,6 +197,30 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 12g (19/12/2026): stone and plain stone faces (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_stone.py [--out DIR] [name ...]` (deterministic). Before = the commit before this one. Sheets: `docs/gallery/round12-stone-before-after-1..3.png`; in game `docs/gallery/round12-stone-ingame-1..4.png`.
+
+| face | what changed | vanilla beside it |
+|---|---|---|
+| salon_stone | calm horizontal lilac strokes, no blotches | stone |
+| nightstone, abyssal_slate_top | grouped clusters, blue black and grey violet, no black holes | blackstone |
+| polished_nightstone | lit top row and left column, darker bottom row and right column, fine body | polished_blackstone |
+| spirestone | vertical strokes, violet | deepslate |
+| hemomancy_stone | five short blood veins in different places | deepslate |
+| gilded_nightstone | six gold clusters of different shapes with a shadow ring | gold_ore |
+| profane_obsidian (+ glow maps) | obsidian arcs, four crimson cracks, four glow pixels | obsidian |
+| veinrock (+ glow maps) | dark maroon rock, three glowing veins | netherrack |
+| mirrorstone | bevelled polished slab, two diagonal sheens continuing across tiles | calcite |
+| decor_marble, decor_granite, decor_gloomstone | swatch materials (veined marble, blue speckled granite, calm violet stone) instead of brick patterns on small model parts | diorite, granite, blackstone |
+| crypt_column, crypt_column_break | four flutes of four pixels; fracture and rough face | quartz_pillar |
+| howl_stone_side, _top, _bottom | one shared chiselled slab; wolf head with fangs; moon ring; plain underside | stone_bricks |
+| raw_silver_block | five lit and shaded lumps with dark seams | raw_iron_block |
+| gehenite_block | four bevelled plates and the crimson vein of the ingot | netherite_block |
+| bloodcoral_rock | dusty rose, five pores | deepslate |
+
+Left alone: alchemists_bench_stone, crypt_slab, bloodstone_block, raw_moonsteel_block, hollowstone, saltstone, abyssal_slate, catacomb_slate, cinderslate, rimeslate, cobbled_abyssal_slate, cobbled_gloamstone. Still weak: see CHANGELOG round 12g. Inferred, not tested: stairs, slabs and walls follow the base texture.
+
 ## Round 12f (19/12/2026): planks and woods after a critic review (Implemented, Observed on sheets and in game)
 
 Same generators as 12e (`tex12_planks.py`, `tex12_coffins.py`, `tex12_furniture.py`). Before = 622806b3. Sheets: `docs/gallery/round12f-planks-a-before-after.png`, `round12f-planks-b-before-after.png`, `round12f-coffins-before-after.png`, `round12f-coffins-faces-before-after.png`, `round12f-furniture-before-after.png`; in game `round12f-ingame-1..4.png`.
