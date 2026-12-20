@@ -1515,3 +1515,14 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Walk a dungeon-engine building with the pass applied (plague_asylum, black_cathedral): is a lectern in each tile with a room? Are the label signs enough to know a ward from a store?
 - [ ] werewolf_den: six volumes (moot, tun2, pool, cask/misc, seat2) have no lectern; decide whether to add the rooms to `tools/rooms_log` or relax the room filter there.
 - [ ] A regeneration with `tools/regen_structure.sh` ends with the pass (new line): run it on one structure in a throw-away tree and check the sign count stays under 25.
+
+## Structures phase 8: furnishings that make sense (20/12/2026, branch wt/structures2)
+
+- [x] Observed: `python tools/coherence_lint.py --check` hard defects at the baseline (bed open 6, the rest 0); `python tools/coherence_fix.py` is idempotent (a second run changes 0 blocks apart from the thorn_court tables, which it places and takes back); `audit_structures.py` 14 findings (parent commit 14); `check_dungeons.py` 21 dungeons, 348 templates; `prop_lint`, `support_lint` 0; `./gradlew build`, `runGameTestServer` ("All 4 required tests passed"), jar without Preview classes.
+- [x] Observed (client, flat world, stitched copies): plague asylum ward (beds in rows, trunks at the foot), bone colosseum barracks (rows, refectory at one end), werewolf den hoard vault; `docs/gallery/struct-coh-*.png`.
+- [ ] Walk the plague asylum wards, the crimson castle cell hall and the torture chambers in a natural world: are they too empty? Decide whether they need middle pieces (a rack with a brazier and a table, a cage block).
+- [ ] Walk the 4 variant tiles of a regenerated dungeon (bone colosseum, silver mine, basalt prison): the lint reads only the base tiles.
+- [ ] Look for a lectern relocated by `coherence_fix` (cinder_palace, ivory_keep, lilin_spire, penitent_monastery, seraph_gate, thorn_court, thornhide_grove, gunwarden_watchtower): is the book readable from its new cell, and is its room still the right one for the book?
+- [ ] Count the small tea tables and bedside tables the repair added (about 40): do any block a door or a ladder in the game (the audit's flood fill says no)?
+- [ ] vesper_castle bastion: four identical 18-bed rooms, a settlement piece, not changed; thorn_court and vesper_city lone armchairs.
+- [ ] After any regeneration: `bash tools/regen_structure.sh <id>` runs the repair; for the single-file buildings run `python tools/coherence_fix.py <id>` yourself.

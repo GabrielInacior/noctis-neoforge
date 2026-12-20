@@ -935,3 +935,80 @@ How it works (details in `tools/book_pass.py` and `tools/book_lore.py`): the not
 **Seen** in a client (flat world): eight books read on screen, `docs/gallery/struct-p7-books-1.png`. **Not seen:** any pt_br page, the lectern rooms (the room-level cameras found no free view), natural placement.
 
 **Part B (same day): the dungeon-engine buildings.** Per placement (base tiles plus the start file), signs before and after and volume lecterns: plague_asylum 778 to 16 and 9, blood_citadel 321 to 9 and 11, black_cathedral 368 to 7 and 19, crimson_castle 464 to 23 and 9, gallows_fort 276 to 17 and 8, werewolf_den 222 to 9 and 18. Lecterns only inside a recorded room; one `--dry` run shows what a pass would do. `tools/book_pass.py <id> --hints` drops the "cold draught" sign among bookcases (functional signs stay). The numbers of all 29 buildings are in `docs/STRUCTURE_BENCHMARK.md` (phase 7). The generators now emit 0 to 3 notices per room (`Lore.note_div` 80), so the pass reduces what a regeneration produces. **Not seen:** a lectern room of any dungeon-engine building in a client; Portuguese pages.
+
+
+## Twenty-first batch: structures phase 8, do the furnishings make sense? (20/12/2026)
+
+Owner question: are the decorations and furniture in the structures a pile of random props? The coherence audit (scratch report of 20/12/2026) said: mostly no, but there were rooms that were. This batch fixes them where the generator owns them and adds a lint so they cannot come back. **Implemented and measured** (`python tools/coherence_lint.py`, 71 structures outside the settlements; before = the committed templates of this branch's parent, after = this commit, both read with the same lint):
+
+| structure | bed open | mount air | faces wall | rack open | chair orphan | loose box | scattered | single piece | kind mismatch |
+|---|---|---|---|---|---|---|---|---|---|
+| plague_asylum | 46 to 0 | 0 | 3 to 0 | 0 | 2 to 0 | 14 to 0 | 109 to 16 | 1 to 0 | 0 to 2 |
+| vesper_city | 0 | 0 | 0 | 0 | 14 to 8 | 8 to 0 | 17 to 11 | 0 | 0 |
+| gunwarden_watchtower | 6 to 2 | 2 to 0 | 3 to 0 | 4 to 0 | 0 | 3 to 0 | 6 to 4 | 0 | 0 |
+| bjornheim_mead_hall | 0 | 0 | 0 | 10 to 0 | 0 | 7 to 0 | 15 to 13 | 0 | 0 |
+| basalt_prison | 9 to 0 | 0 | 0 | 0 | 0 | 7 to 0 | 10 to 8 | 0 | 0 |
+| gallows_fort | 0 to 1 | 0 | 2 to 0 | 0 | 0 | 14 to 0 | 18 to 3 | 1 | 0 |
+| thorn_court | 0 | 0 | 6 to 0 | 0 | 8 | 0 | 14 | 0 | 0 |
+| crimson_castle | 0 | 0 | 1 to 0 | 0 | 4 to 0 | 9 to 0 | 25 to 11 | 6 to 2 | 1 |
+| silver_mine | 0 | 0 | 0 | 0 | 0 | 13 to 0 | 12 to 7 | 0 | 0 |
+| vesper_manor | 1 to 0 | 5 to 0 | 1 to 0 | 0 | 3 to 0 | 0 | 6 to 4 | 0 | 0 |
+| fang_hold | 0 | 0 | 0 | 0 | 4 | 5 to 0 | 13 to 8 | 0 | 0 |
+| bloodmaw_camp | 3 to 0 | 1 to 0 | 0 | 4 to 0 | 0 | 0 | 7 to 3 | 0 | 0 |
+| werewolf_den | 1 to 0 | 2 to 0 | 1 to 0 | 1 to 0 | 0 | 3 to 0 | 3 to 2 | 0 | 0 |
+| nightblade_hideout | 1 | 1 to 0 | 0 | 1 to 0 | 4 to 2 | 0 | 1 to 0 | 0 | 0 |
+| blood_citadel | 0 | 0 | 0 | 0 | 0 | 7 to 0 | 9 to 1 | 0 | 0 |
+| ember_bastion | 2 to 0 | 0 | 2 to 0 | 0 | 2 to 0 | 0 | 4 to 3 | 0 | 0 |
+| frost_longhouse | 0 | 2 to 0 | 0 | 4 to 0 | 0 | 0 | 6 | 0 | 0 |
+| hunter_village | 0 | 0 | 0 | 0 | 2 | 4 to 0 | 7 to 3 | 0 | 0 |
+| penitent_monastery | 0 | 0 | 5 to 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| cinder_palace | 0 | 0 | 1 to 0 | 0 | 0 | 4 to 3 | 0 | 0 | 0 |
+| ivory_keep | 0 | 0 | 2 to 0 | 0 | 0 | 2 to 0 | 5 to 4 | 0 | 0 |
+| lilin_spire | 0 | 0 | 4 to 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| sunken_cathedral | 0 | 4 to 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| vharn_citadel | 0 | 2 to 0 | 1 to 0 | 0 | 1 | 0 | 5 | 0 | 0 |
+| witchfinder_spire | 3 to 2 | 0 | 0 | 0 | 1 to 0 | 0 | 2 to 1 | 0 | 0 |
+| hunters_last_stand | 0 | 2 to 0 | 1 to 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pack_camp | 3 to 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| seraph_gate | 1 to 0 | 0 | 2 to 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| thornhide_grove | 0 | 0 | 3 to 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| winter_moot | 0 | 3 to 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bone_colosseum | 0 | 0 | 0 | 0 | 1 to 0 | 2 to 0 | 5 to 2 | 0 | 0 |
+| flesh_labyrinth | 0 | 0 | 0 | 0 | 0 | 3 to 0 | 4 to 1 | 0 | 0 |
+| ashen_warren | 0 | 0 | 0 | 0 | 0 | 2 to 0 | 4 to 2 | 0 | 0 |
+| draugr_barrow | 0 | 0 | 0 | 2 to 0 | 0 | 0 | 0 | 0 | 0 |
+| witchfinder_pyre | 0 | 1 to 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| wolf_den | 2 to 0 | 0 | 0 | 0 | 0 | 0 | 2 to 0 | 0 | 0 |
+| glacial_catacombs | 0 | 0 | 0 | 0 | 2 to 0 | 0 | 5 to 3 | 0 | 0 |
+| blood_cathedral | 1 to 0 | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 0 | 0 |
+| blood_font | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| blood_ossuary | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| capela | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| circulo | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| moon_circle | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| moon_shrine | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| vampire_graveyard | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 3 | 0 | 0 |
+| vesper_blood_shrine | 0 | 1 to 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| vigil_chapel | 0 | 0 | 0 | 0 | 0 | 1 to 0 | 1 to 0 | 0 | 0 |
+| void_observatory | 0 | 0 | 1 to 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| black_cathedral | 0 | 1 to 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
+| sunken_catacombs | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 3 to 0 |
+| **all 71 structures** | **79 to 6** | **27 to 0** | **39 to 0** | **26 to 0** | **49 to 26** | **116 to 3** | **380 to 192** | **13 to 8** | **4 to 3** |
+
+Columns: `bed open` a bed with nothing beside it, `mount air` a wall sign or banner on air, `faces wall` a lectern or chair looking into a wall, `rack open` a wall rack with air behind it, `chair orphan` a chair looking at bare floor with no table within three cells, `loose box` a chest or barrel touching nothing, `scattered` a functional piece with no wall beside it and no other piece within two cells, `single piece` a recorded room of 30 cells or more with at most one functional piece, `kind mismatch` a recorded room whose declared kind has no anchor piece while another function does. The first four are hard defects (`tools/coherence_baseline.json`, `tools/check.py` fails if one rises). Signs 288 to 285 and lecterns with a book 290 to 290 (no volume was lost: a lectern is turned or moved, never removed). The lint was also corrected against the audit: the frost drying and pelt racks are free-standing frames and the wine rack is a full cube (they were counted as wall racks), and a flooded hall has no walls of blood or water (sunken_cathedral lecterns).
+
+**What changed in the generators** (the rule: a room is laid out by what it is for, not scattered):
+
+- `tools/castle_kit.py`: `islands()` is no longer a staggered lattice of random groups. It dispatches by kind: `bed_rows` (beds along the long walls, heads to the wall, a trunk at the foot, a bedside hutch in every second gap, one more head-to-head strip down the middle in a wide hall, a lane cell as every bed's access), `seat_rows` (tables and desks in an aligned grid with the chairs facing them), `stack_rows` (library stacks), `centre_line` (slabs, dummies, stakes down the middle with flank pieces), `wall_line` (benches, crates, barrels, anvils, cauldrons, statues, cages in an even rhythm against the walls, facing the room) and, for a yard open to the sky, `_open_rows`/`_run` (a row of three settles facing one way, a run of barrels, an anvil with its quenching cauldron). `scatter()` and `layers()` take `function=`: the floor litter comes from `FUNC_LAYERS[function]` (flower pots, decorated pots and brass candlesticks only in a bedchamber, cobwebs only where the room is abandoned), the item frames from `FUNC_FRAMES[function]` (maps and compasses in a war room, tools in a forge, food in a kitchen, nothing for an unknown function: no more milk bucket on a wall).
+- `tools/rooms.py`: `barracks()` is driven by `BARRACKS[dungeon]`: beds in rows with trunks, the mess (tables with chairs facing them) at ONE short end only, the dungeon's own props on the opposite short wall, an optional line of dummies or candles down the middle. Bone colosseum, both catacombs, witchfinder spire, drowned abbey, silver mine and gallows fort have their own entry. The old hall of 16 to 18 beds, 16 tables and 32 chairs in one room is gone. `bed_pair(side=)` lets the bed be entered from the lane when a trunk stands at its foot (the first run put the trunk on the access cell and the flood fill removed every bed).
+- `tools/rich_plague_asylum.py`: every role has a function and a kind (`FUNCTION`, `KIND`), the wards are bedroll rows, the surgery has slabs down the middle with cauldrons, no weapon racks or anvils in a hospital. `tools/castle_maren.py`: the cell hall is cages and benches only. `tools/rich_werewolf_den.py`: frames hold what the cave is for (the hoard keeps swords, shields, compasses, clocks; the larder keeps meat), the hoard vault is trunks, hutches, weapon racks and armour stands, no pelt racks or ribcage among them. `tools/rich_gallows_fort.py`: the laboratory has jars and a shelf, no flower pots. `tools/dungeon_ring.py`: the cells of the basalt prison are not clones any more (five variants, a pallet, a long-dead prisoner, an empty cell with its bucket). `tools/dungeons.py`: the six floating soul lanterns of the basalt prison stand on the rail or the floor; the sunken catacombs no longer offer a kitchen made of ossuary shelves or a library of sarcophagi.
+- `tools/coherence_fix.py` (new, runs after `book_pass.py` in `tools/regen_structure.sh`, idempotent): on the stitched structure it turns a lectern or chair to a side where it works, slides a wall rack that stands one or two cells off its wall back to it, takes away a banner or sign on nothing and a rack with no back, moves a lectern that is buried in rock or walled in to the nearest wall cell of its floor (the book travels with it), moves a loose chest or barrel to the nearest wall (with the lantern that stood on it), puts a bedside table by a bed that touches nothing and a small tea table in front of a chair that faces bare floor. The tables are taken back for a structure if the audit's flood fill finds a room cut off afterwards (thorn_court needed that). The single-file buildings and the three towns it touched (vesper_city, hunter_village, fang_hold) were repaired in place, not regenerated; run `python tools/coherence_fix.py <id>` after `castle_dress.py` or `story_pass.py` for them.
+
+**Seen** (client, flat world, temporary stitched copies of the buildings placed side by side by `tools/stitch_template.py`, cameras from `tools/room_cams.py`, before on the left and after on the right in every sheet): `docs/gallery/struct-coh-asylum-ward.png`, `struct-coh-asylum-torture.png`, `struct-coh-castle-cell-hall.png`, `struct-coh-colosseum-barracks.png`, `struct-coh-werewolf-hoard.png`.
+
+- Plague asylum ward: clearly better. Before, beds stood at every angle with barrels and armchairs between them; after, two rows of beds head to the wall with a trunk at each foot and a clear lane in the middle.
+- Bone colosseum barracks: better. Rows of beds with trunks, the refectory table block at the far end, a line of training dummies down the middle. Weak: the hall is 25 cells wide and the middle is a very large empty floor.
+- Plague asylum torture chamber and crimson castle cell hall: calmer but **emptier**. The cauldrons, cages and racks now stand along the walls in a rhythm and the aisle is clear, but a person standing in the middle sees a big bare floor and the pieces far away. This is the weakest result of the batch: these two rooms need work stations in the middle (a rack with its brazier and a table, a cage block) instead of nothing.
+- Werewolf hoard vault: slightly better (trunks and racks, no ribcage). The hoard cave keeps its ring of skull piles, ribcages and braziers, which reads as a trophy heap and was not changed much; the frames and lore are the same.
+
+**Not done or not verified:** the vesper_castle bastion with four identical 18-bed rooms (a settlement piece, its generator was not found in this batch); the ember_bastion and thorn_court lone armchairs now have a small table but no lectern or shelf (26 chair orphans remain, 8 in thorn_court and 8 in vesper_city); `scattered` is 192 (from 380) and is only a report; the plague asylum log still lists two rooms whose declared kind (torture chamber, prison block) differs from what the profile put in them (`kind mismatch` 2: a bathhouse and a pharmacy; the profile sets the zone kind but the log keeps the generator slot too); the 6 beds that touch nothing (gunwarden, witchfinder spire, nightblade, gallows fort) found no free cell for a bedside table; the grindstones of the astral observatory are the lens-grinding benches of the generator, not random props (the audit flagged them); the 4 tile variants under `v/` of each dungeon were not linted (the lint reads the base tiles); no natural-world capture and no pt_br text was touched. The audit total stays at 14 findings (the same as the parent commit; the documented ceiling of 10 was already exceeded there by sovereign_dais, blood_font and blood_ossuary, which this batch did not touch).

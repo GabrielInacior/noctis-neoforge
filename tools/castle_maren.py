@@ -436,7 +436,9 @@ def carve(kit, x1, z1, x2, z2, fy, h=6, floor='polished_blackstone_bricks'):
 def cell_hall(kit, z):
     P = z.P
     R.RECIPES['prison_block'](z)
-    kit.islands(z, ['cage', 'bench', 'crates', 'barrels', 'cauldron', 'anvil'], pitch=3, inset=2, seed=31)
+    # the cells, the guard desk and the instruments are the recipe's; the rest of the hall is a waiting row: transit cages and the jailer's benches along the walls
+    # (it had seven anvils, thirteen cauldrons and a lattice of crates in a room with seven cells)
+    kit.islands(z, ['cage', 'bench'], pitch=5, inset=2, seed=31)
     kit.chest(z, 'cell', near=(z.x1, z.z2))
     kit.lectern_in(z, z.x2 - 1, z.z1 + 1, 'south', "The Jailer's Log", 'Tobias Grim', L.book_keys('jailer'))
     z.asked += 8
@@ -488,7 +490,7 @@ def layer(kit, z, kind):
     if kind not in ('courtyard', 'gallery'):
         DR.wall_notes(kit, z, L, theme, max(2, min(NOTE_CAP, len(z.cells()) // NOTE_AREA)), 'dark_oak' if theme != 'holy' else 'spruce', seed=z.x1 + z.z1)
         DR.floor_notes(kit, z, L, theme, (len(z.cells()) // 30 if len(z.cells()) >= 60 else 0), 'dark_oak' if theme != 'holy' else 'spruce', seed=z.x1 + z.z1)
-    return kit.layers(z, THEME.get(kind, 'living'), density=DENSITY.get(kind, .08), frames=1 if kind in ('courtyard',) else 2)
+    return kit.layers(z, THEME.get(kind, 'living'), density=DENSITY.get(kind, .08), frames=1 if kind in ('courtyard',) else 2, function=kind)
 
 
 # ============================================================ the program

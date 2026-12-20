@@ -46,6 +46,108 @@ def pick_at(mix, x, y, z):
 FURN_NAME = re.compile(r'(rack|stand|shelf|bookcase|hutch|crate|cabinet|desk|table|chair|bench|_bed|pew|stack|pile|wardrobe|cupboard|dresser|stove|bin|barrel|lantern)$')
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------
+# Function-keyed sets (docs/INTERIORS_STRUCTURES.md, "coherence"): what a room is FOR decides which small things, wall pieces and framed items it may hold.
+# A flower pot belongs in a bedchamber or a conservatory, never in a laboratory, a cell or a crypt; a map in a frame belongs in a war room or a library, never in a kitchen.
+FUNC_OF_KIND = dict(
+    ward='ward', surgery='surgery', laboratory='lab', lab='lab', pharmacy='lab', barracks='barracks', refectory='dining', feast_hall='dining', dining='dining', kitchen='kitchen',
+    larder='kitchen', cellar='kitchen', scriptorium='library', library='library', star_library='library', orrery_room='library', study='library', foreman_office='library',
+    war_room='war_room', map_room='war_room', watch_room='guard', guard_hall='guard', armory='armory', armoury='armory', forge_hall='forge', quench_hall='forge', ore_store='store',
+    crypt_hall='crypt', crypt='crypt', ossuary_hall='crypt', ossuary_room='crypt', prison_block='prison', cell_hall='prison', beast_pen='prison', torture_chamber='torture',
+    ritual_chamber='ritual', treasury='treasury', vault='treasury', strongroom='treasury', antechamber='hall', throne_hall='hall', nave='chapel', side_chapel='chapel', chapel='chapel',
+    shrine='chapel', sacristy='chapel', baptistery='chapel', reliquary='chapel', oratory='chapel', crossing='chapel', bedchamber='bedchamber', dressing_room='bedchamber',
+    dormitory='sleeping', sleeping='sleeping', infirmary='ward', atelier='lab', courtyard='yard', yard='yard', gallery='gallery', chancery='library', counting_house='library',
+    hoard_vault='hoard', marshal='war_room', great_hall='hall', stair_hall='hall', landing='hall', cache='treasury', sewing_room='bedchamber', kennel='prison')
+
+# floor litter: (block, weight). `candle` expands to a random candle cluster.
+FUNC_LAYERS = dict(
+    bedchamber=[('candle', 4), ('minecraft:flower_pot', 2), ('noctis:brass_candlestick', 2), ('minecraft:decorated_pot', 1)],
+    sleeping=[('candle', 3), ('noctis:street_sack_pile', 1)],
+    ward=[('candle', 1), ('noctis:street_sack_pile', 2)],
+    surgery=[('candle', 2), ('noctis:scattered_bones', 1), ('noctis:spilled_blood', 1)],
+    lab=[('candle', 3), ('minecraft:decorated_pot', 2), ('noctis:scattered_bones', 1)],
+    barracks=[('barrel|facing=up', 2), ('candle', 1), ('noctis:street_sack_pile', 1)],
+    dining=[('candle', 4), ('minecraft:decorated_pot', 1)],
+    kitchen=[('noctis:street_sack_pile', 3), ('barrel|facing=up', 2), ('minecraft:hay_block|axis=y', 1), ('minecraft:composter|level=3', 1), ('minecraft:decorated_pot', 2)],
+    library=[('candle', 5), ('minecraft:cobweb', 1)],
+    war_room=[('candle', 3), ('barrel|facing=up', 1)],
+    guard=[('barrel|facing=up', 2), ('candle', 1), ('minecraft:grindstone|face=floor,facing=north', 1)],
+    armory=[('barrel|facing=up', 2), ('candle', 1), ('minecraft:grindstone|face=floor,facing=north', 2)],
+    forge=[('barrel|facing=up', 2), ('minecraft:cauldron', 1), ('minecraft:grindstone|face=floor,facing=north', 1)],
+    store=[('noctis:street_sack_pile', 3), ('barrel|facing=up', 2), ('minecraft:hay_block|axis=y', 1)],
+    crypt=[('noctis:scattered_bones', 4), ('noctis:skull_pile', 2), ('noctis:crypt_urn', 2), ('noctis:spilled_blood', 1), ('candle', 2), ('minecraft:cobweb', 3)],
+    prison=[('noctis:scattered_bones', 3), ('noctis:spilled_blood', 1), ('minecraft:hay_block|axis=y', 2), ('minecraft:cobweb', 2)],
+    torture=[('noctis:scattered_bones', 3), ('noctis:spilled_blood', 3), ('minecraft:cauldron', 1), ('minecraft:cobweb', 1)],
+    ritual=[('candle', 4), ('noctis:skull_candles', 2), ('noctis:scattered_bones', 1), ('noctis:spilled_blood', 1)],
+    treasury=[('candle', 3), ('noctis:crypt_urn', 1), ('minecraft:cobweb', 1)],
+    chapel=[('candle', 5), ('noctis:brass_candlestick', 2), ('noctis:skull_candles', 1)],
+    hall=[('candle', 3), ('noctis:brass_candlestick', 1)],
+    gallery=[('candle', 3)],
+    yard=[('noctis:street_sack_pile', 2), ('barrel|facing=up', 2), ('minecraft:hay_block|axis=y', 1)],
+    hoard=[('noctis:scattered_bones', 3), ('noctis:skull_pile', 2), ('noctis:bone_pile', 1), ('candle', 1)],
+    den=[('noctis:scattered_bones', 3), ('noctis:bone_pile', 2), ('minecraft:hay_block|axis=y', 2), ('candle', 1)],
+    pool=[('candle', 5), ('noctis:skull_candles', 2), ('noctis:crypt_urn', 1)])
+# the older theme names (rich profiles say layers='crypt' without naming a function): the same tables minus the things that never belonged to the theme
+THEME_FUNC = dict(living='hall', service='store', crypt='crypt', holy='chapel', war='guard')
+# cobwebs gather where a room is abandoned or dusty, not where people still work
+WEBBY = {'hoard', 'crypt', 'prison', 'torture', 'library', 'treasury', 'ritual', 'store', 'lab', 'hall'}
+
+# what may hang in an item frame in each kind of room (a frame with nothing that suits the room is not placed at all)
+FUNC_FRAMES = dict(
+    library=['minecraft:book', 'minecraft:paper', 'minecraft:feather', 'minecraft:map', 'minecraft:compass', 'minecraft:clock'],
+    war_room=['minecraft:map', 'minecraft:compass', 'minecraft:spyglass', 'minecraft:paper', 'minecraft:clock'],
+    guard=['minecraft:shield', 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:map', 'minecraft:spyglass'],
+    armory=['minecraft:shield', 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:iron_axe', 'minecraft:crossbow'],
+    barracks=['minecraft:shield', 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:clock'],
+    forge=['minecraft:iron_pickaxe', 'minecraft:iron_axe', 'minecraft:shears', 'minecraft:flint_and_steel', 'minecraft:iron_ingot'],
+    kitchen=['minecraft:bread', 'minecraft:apple', 'minecraft:cooked_beef', 'minecraft:baked_potato', 'minecraft:cooked_chicken'],
+    lab=['minecraft:glass_bottle', 'minecraft:spider_eye', 'minecraft:fermented_spider_eye', 'minecraft:book', 'minecraft:paper'],
+    surgery=['minecraft:shears', 'minecraft:glass_bottle', 'minecraft:spider_eye', 'minecraft:paper'],
+    ward=['minecraft:clock', 'minecraft:paper', 'minecraft:glass_bottle'],
+    chapel=['minecraft:book', 'minecraft:candle', 'minecraft:glass_bottle', 'minecraft:gold_nugget'],
+    crypt=['minecraft:bone', 'minecraft:skeleton_skull', 'minecraft:paper'],
+    prison=['minecraft:tripwire_hook', 'minecraft:paper', 'minecraft:name_tag', 'minecraft:iron_nugget'],
+    torture=['minecraft:tripwire_hook', 'minecraft:paper', 'minecraft:shears', 'minecraft:iron_nugget'],
+    treasury=['minecraft:gold_ingot', 'minecraft:emerald', 'minecraft:clock', 'minecraft:compass', 'minecraft:name_tag'],
+    bedchamber=['minecraft:clock', 'minecraft:book', 'minecraft:feather', 'minecraft:glass_bottle'],
+    dining=['minecraft:bread', 'minecraft:apple', 'minecraft:clock'],
+    hall=['minecraft:clock', 'minecraft:compass', 'minecraft:map'],
+    hoard=['minecraft:iron_sword', 'minecraft:shield', 'minecraft:compass', 'minecraft:clock', 'minecraft:spyglass'])
+
+# the names a function allows in a wall scatter (an item that does not match is dropped)
+FUNC_ALLOW = dict(
+    lab=re.compile(r'(brewing|cauldron|alchemist|bench|decorated_pot|scroll|shelf|font|hutch|candle)'),
+    ward=re.compile(r'(hutch|font|scroll|barrel|candle|mirror|settle)'),
+    surgery=re.compile(r'(brewing|cauldron|alchemist|bench|shelf|scroll|font|candle|mirror)'),
+    bedchamber=re.compile(r'(flower_pot|decorated_pot|candlestick|candle|mirror|clock|wardrobe|hutch|trunk)'),
+    kitchen=re.compile(r'(barrel|smoker|cauldron|crate|sack|decorated_pot|wine_rack|hutch)'),
+    crypt=re.compile(r'(urn|bones|skull|candle|ossuary|coffin|sarcophag|reliquary|gravestone|banner)'),
+    prison=re.compile(r'(cage|bone|barrel|chain|pike|iron_maiden|rack|cauldron|skull)'),
+    torture=re.compile(r'(rack|maiden|cage|pike|cauldron|anvil|bone|barrel|skull|blood)'),
+    forge=re.compile(r'(anvil|grindstone|barrel|cauldron|ingot|bellows|hearth|crate|tool_wall)'),
+    armory=re.compile(r'(rack|armour|armor|weapon|grindstone|anvil|barrel|crate|banner|dummy)'),
+    guard=re.compile(r'(rack|armour|armor|weapon|grindstone|barrel|crate|banner|dummy|notice|map)'),
+    barracks=re.compile(r'(rack|armour|armor|weapon|barrel|crate|banner|trunk|hutch|bench|settle)'),
+    library=re.compile(r'(book|scroll|globe|desk|lectern|candle|map|alchemist|shelf)'),
+    chapel=re.compile(r'(candle|candlestick|statue|banner|reliquary|font|crucifix|votive|kneeler|urn|niche)'),
+    store=re.compile(r'(barrel|crate|sack|trunk|hutch|wine|decorated_pot|shelf|rack)'),
+    treasury=re.compile(r'(trunk|chest|plinth|hutch|armour|armor|weapon|urn|candle|banner)'),
+    hoard=re.compile(r'(trunk|chest|plinth|hutch|armour|armor|weapon|skull|bone|treasure)'))
+
+
+def item_name(it):
+    """The block name an item of a scatter list stands for (a prop name, a ('v', state) pair or a ('banner', y))."""
+    if isinstance(it, tuple):
+        return 'banner' if it[0] == 'banner' else str(it[1])
+    return str(it or '')
+
+
+# kinds of `Kit.islands` and where they stand in a room
+SEAT_KINDS = {'table', 'long_table', 'desk', 'sofa'}
+WALL_KINDS = {'bench', 'crates', 'barrels', 'cage', 'coffin', 'grave', 'ossuary', 'anvil', 'cauldron', 'statue', 'brazier', 'candelabra', 'plinth', 'lamp'}
+CENTRE_PROPS = re.compile(r'(mortuary_slab|training_dummy|well$|stake)')
+
+
 class Kit:
     def __init__(s, t, plan, fh=9, style='vesper'):
         s.t, s.plan, s.fh, s.style = t, plan, fh, style
@@ -273,8 +375,14 @@ class Kit:
             s.t.put(x, y, zz, st('ladder', facing=facing))
 
     # ------------------------------------------------------------------ clutter
-    def scatter(s, z, items, n, seed=0):
-        """Up to n small props from `items` (a Noctis prop name, ('v', state) with {f} for the facing, or ('banner', y)) along the walls of zone z."""
+    def scatter(s, z, items, n, seed=0, function=None):
+        """Up to n small props from `items` (a Noctis prop name, ('v', state) with {f} for the facing, or ('banner', y)) along the walls of zone z.
+        With `function` (a key of FUNC_ALLOW) an item that does not belong in that room is dropped before anything is placed: a flower pot never reaches a laboratory."""
+        if function is not None:
+            allow = FUNC_ALLOW.get(function)
+            items = [it for it in items if allow is None or allow.search(item_name(it))]
+            if not items:
+                return 0
         rng = random.Random(h3(z.x1, z.z1, z.y) + seed)
         slots = z.wall_slots(1, window_ok=False)
         rng.shuffle(slots)
@@ -343,13 +451,14 @@ class Kit:
                 return True
             return False
         if kind == 'barrels':
-            n = 0
-            for dx, dz in ((0, 0), (1, 0), (0, 1)):
-                if rng.random() < .8 and z.put(x + dx, zz + dz, 'barrel|facing=up'):
-                    n += 1
-            if n:
-                z.access.append((x - 1, zz, ('b', x, zz)))
-            return n > 0
+            if not (z.free(x, zz, 1) and z.free(x + 1, zz, 1)):
+                return False
+            z.put(x, zz, 'barrel|facing=up')
+            z.put(x + 1, zz, 'barrel|facing=up')
+            if z.free(x, zz + 1, 1) and rng.random() < .5:
+                z.put(x, zz + 1, 'barrel|facing=up')
+            z.access.append((x - 1, zz, ('b', x, zz)))
+            return True
         if kind == 'crates':
             n = 0
             for dx, dz in ((0, 0), (1, 0)):
@@ -377,43 +486,308 @@ class Kit:
             return z.piece(x, zz, name, f, access=z.ahead(x, zz, f))
         return False
 
+    # ------------------------------------------------------------------ rows and bays (the replacement of the random island lattice)
+    TRUNK = dict(vesper='vesper_trunk', dawn='dawn_trunk', frost='frost_trunk', bjorn='bjorn_trunk', pale='dawn_trunk', penitent='dawn_trunk', cinder='dawn_trunk',
+                 thorn='vesper_trunk', ashen='frost_trunk')
+    HUTCH = dict(vesper='vesper_hutch', dawn='dawn_hutch', frost='frost_hutch', pale='dawn_hutch', penitent='dawn_hutch', cinder='dawn_hutch', thorn='vesper_hutch', ashen='frost_hutch')
+
+    def _wall_behind(s, z, x, zz, d):
+        wx, wz = z.ahead(x, zz, d)
+        return R.is_wall(s.t.at(wx, z.y + 1, wz)) and R.is_wall(s.t.at(wx, z.y + 2, wz))
+
+    def bed_rows(s, z, mid=None, pitch=3, trunk=True, bedside=True, end_gap=2, limit=999, heads=None):
+        """A sleeping hall laid out the way a ward or a dormitory is: the beds stand in rows along the long walls with their heads to the wall, every second gap
+        between two beds holds a bedside hutch against the wall (the other gap is the lane to the bed), a trunk stands at the foot of each bed, and when the
+        room is wide enough one more strip of beds runs down the middle head to head, with trunks at both outer feet and an aisle each side. Every bed has a
+        lane cell as its access. Returns the number of beds."""
+        t = s.t
+        ax = z.long_axis()
+        sides = heads or (('north', 'south') if ax == 'x' else ('west', 'east'))
+        cross = (z.z2 - z.z1 + 1) if ax == 'x' else (z.x2 - z.x1 + 1)
+        if mid is None:
+            mid = cross >= 16
+        trunk_name = s.TRUNK.get(z.style, 'dawn_trunk')
+        hutch_name = s.HUTCH.get(z.style, 'dawn_hutch')
+        n = 0
+        col = {'vesper': 'red', 'thorn': 'purple', 'pale': 'white', 'frost': 'light_blue', 'dawn': 'orange', 'cinder': 'gray', 'penitent': 'brown', 'ashen': 'black'}.get(z.style, 'red')
+
+        def bed(x, zz, head, lane, need_wall):
+            f = OPP[head]
+            fx, fz = z.ahead(x, zz, f)
+            if need_wall and not s._wall_behind(z, x, zz, head):
+                return False
+            if not (z.free(x, zz) and z.free(fx, fz)):
+                return False
+            tx, tz = z.ahead(fx, fz, f)
+            has_trunk = trunk and have(trunk_name) and z.free(tx, tz) and (tx, tz) not in z.hard
+            # the lane beside the bed (the cell next to its foot, along the row) is where the bed is reached from
+            lx, lz = fx + lane[0], fz + lane[1]
+            if not (z.free(lx, lz) or (lx, lz) in z.hard):
+                return False
+            z.put(x, zz, st(col + '_bed', facing=f, part='head', occupied=False), pid=('bed', x, zz))
+            z.put(fx, fz, st(col + '_bed', facing=f, part='foot', occupied=False), pid=('bed', x, zz), access=(lx, lz))
+            if has_trunk:
+                z.piece(tx, tz, trunk_name, f, access=z.ahead(tx, tz, f))
+            return True
+
+        for d in sides:
+            e = z.edge(d, 0)
+            lane = (1, 0) if ax == 'x' else (0, 1)
+            i, k = end_gap, 0
+            while i < len(e) - end_gap and n < limit:
+                x, zz = e[i]
+                if (x, zz) in z.hard:
+                    i += 1
+                    continue
+                if bed(x, zz, d, lane, True):
+                    n += 1
+                    k += 1
+                    if bedside and pitch >= 3 and k % 2 == 1 and i + 1 < len(e) - end_gap:
+                        hx, hz = e[i + 1]
+                        if have(hutch_name) and z.free(hx, hz) and (hx, hz) not in z.hard and s._wall_behind(z, hx, hz, d):
+                            z.piece(hx, hz, hutch_name, OPP[d], access=z.ahead(hx, hz, OPP[d]))
+                    i += pitch
+                else:
+                    i += 1
+        if mid:
+            cc = ((z.z1 + z.z2) // 2) if ax == 'x' else ((z.x1 + z.x2) // 2)
+            lane = (1, 0) if ax == 'x' else (0, 1)
+            lo, hi = (z.x1, z.x2) if ax == 'x' else (z.z1, z.z2)
+            i, k = lo + end_gap, 0
+            while i <= hi - end_gap and n < limit:
+                # two beds head to head: the first has its head at cc (foot toward the first long wall), the second at cc + 1 (foot toward the other)
+                if ax == 'x':
+                    cells = [((i, cc), sides[1]), ((i, cc + 1), sides[0])]
+                else:
+                    cells = [((cc, i), sides[1]), ((cc + 1, i), sides[0])]
+                got = 0
+                for (x, zz), head in cells:
+                    if bed(x, zz, head, lane, False):
+                        got += 1
+                n += got
+                i += pitch if got else 1
+        return n
+
+    def seat_rows(s, z, kinds, pitch=4, inset=3, limit=8, rng=None):
+        """Table groups (a table with the chairs round it facing it, a desk with its armchair, two armchairs over a tea table) on an aligned grid down the middle of
+        the room, one group every `pitch + 3` cells along the long axis, the rows `5` apart across it."""
+        rng = rng or random.Random(h3(z.x1, z.z1, z.y))
+        ax = z.long_axis()
+        lo, hi = (z.x1 + inset, z.x2 - inset) if ax == 'x' else (z.z1 + inset, z.z2 - inset)
+        c1, c2 = (z.z1 + inset, z.z2 - inset) if ax == 'x' else (z.x1 + inset, z.x2 - inset)
+        rows = max(1, (c2 - c1 + 1) // 5)
+        mid = (c1 + c2) // 2
+        offs = [mid + (j - (rows - 1) / 2) * 5 for j in range(rows)]
+        n, k = 0, 0
+        step = 3 + pitch
+        for u in range(lo, hi + 1, step):
+            for o in offs:
+                if n >= limit:
+                    return n
+                kind = kinds[k % len(kinds)]
+                k += 1
+                x, zz = (u, int(o)) if ax == 'x' else (int(o), u)
+                if kind in ('table', 'long_table'):
+                    ok = R.table_set(z, x, zz, ax, 3 if kind == 'table' else 5, chairs=True)
+                elif kind == 'desk':
+                    ok = s.island(z, 'desk', x, zz, rng)
+                else:
+                    ok = s.island(z, 'sofa', x, zz, rng)
+                n += 1 if ok else 0
+        return n
+
+    def stack_rows(s, z, pitch=3, inset=2, limit=99):
+        """Library stacks: rows of two-high bookshelves across the room, an aisle between rows and a gap in the middle of every row."""
+        ax = z.long_axis()
+        lo, hi = (z.x1 + inset, z.x2 - inset) if ax == 'x' else (z.z1 + inset, z.z2 - inset)
+        c1, c2 = (z.z1 + inset, z.z2 - inset) if ax == 'x' else (z.x1 + inset, z.x2 - inset)
+        mid = (c1 + c2) // 2
+        n = 0
+        for u in range(lo, hi + 1, pitch + 1):
+            for c in range(c1, c2 + 1):
+                if abs(c - mid) <= 1 or n >= limit:
+                    continue
+                x, zz = (u, c) if ax == 'x' else (c, u)
+                if z.free(x, zz, 2) and z.put(x, zz, 'bookshelf', upper='bookshelf', access=(x + (0 if ax == 'x' else 1), zz + (1 if ax == 'x' else 0))):
+                    n += 1
+        return n
+
+    def wall_line(s, z, kinds, pitch=3, inset=0, limit=99, rng=None, sides=None):
+        """Free-standing pieces that stand against the walls in an even rhythm: every `pitch` cells along each long wall (then the short ones) the next kind of
+        `kinds` in turn, facing the room. A cell that is taken or in a doorway is skipped, the rhythm continues."""
+        rng = rng or random.Random(h3(z.x1, z.z1, z.y))
+        ax = z.long_axis()
+        order = sides or (('north', 'south', 'west', 'east') if ax == 'x' else ('west', 'east', 'north', 'south'))
+        n, k = 0, 0
+        for d in order:
+            e = z.edge(d, inset)
+            i = 1 + (h3(z.x1, z.z1, ord(d[0])) % pitch)
+            while i < len(e) - 1 and n < limit:
+                x, zz = e[i]
+                kind = kinds[k % len(kinds)]
+                if s._wall_kind(z, kind, x, zz, d, rng):
+                    n += 1
+                    k += 1
+                    i += pitch
+                else:
+                    i += 1
+        return n
+
+    def _wall_kind(s, z, kind, x, zz, d, rng):
+        f = OPP[d]
+        P = z.P
+        if not z.free(x, zz, 1) or (x, zz) in z.hard or not s._wall_behind(z, x, zz, d):
+            return False
+        acc = z.ahead(x, zz, f)
+        if kind == 'bench':
+            return z.piece(x, zz, 'vesper_settle' if have('vesper_settle') else P['chair'], f, access=acc)
+        if kind == 'crates':
+            return z.piece(x, zz, rng.choice(('street_crate_stack', 'street_sack_pile')), f, access=acc)
+        if kind == 'barrels':
+            return z.put(x, zz, 'barrel|facing=up', access=acc)
+        if kind == 'anvil':
+            return z.put(x, zz, st('anvil', facing=R.LEFT[f]), access=acc)
+        if kind == 'cauldron':
+            return z.put(x, zz, 'cauldron', access=acc)
+        if kind == 'brazier':
+            return z.piece(x, zz, P['brazier'], 'north', access=acc)
+        if kind == 'candelabra':
+            return z.piece(x, zz, P['candelabra'], 'north', access=acc)
+        if kind == 'statue':
+            return z.piece(x, zz, P['statue'], f, access=acc)
+        if kind == 'lamp':
+            return z.light_post(x, zz)
+        if kind == 'plinth':
+            return R.pedestal(z, x, zz, B('treasure_pile', 'north') if have('treasure_pile') else candle('', 3, True), access=acc) if z.free(x, zz, 2) else False
+        if kind in ('coffin', 'grave', 'cage', 'ossuary'):
+            name = dict(coffin='vesper_standing_coffin', grave='vesper_cross_gravestone', cage='street_prisoner_cage', ossuary='pale_ossuary_shelf')[kind]
+            return have(name) and z.piece(x, zz, name, f, access=acc)
+        if kind.startswith('prop:'):
+            name = kind[5:]
+            return have(name) and z.piece(x, zz, name, f, access=acc)
+        return False
+
+    def centre_line(s, z, name, pitch=4, flank=None, inset=3, limit=99):
+        """One prop in a straight line down the middle of the room (operating tables, a row of stakes, training dummies), every `pitch` cells, each with the
+        `flank` prop on both sides along the line when given (skull candles by a slab)."""
+        ax = z.long_axis()
+        cx, cz = z.center()
+        lo, hi = (z.x1 + inset, z.x2 - inset) if ax == 'x' else (z.z1 + inset, z.z2 - inset)
+        n = 0
+        for u in range(lo, hi + 1, pitch):
+            if n >= limit:
+                break
+            x, zz = (u, cz) if ax == 'x' else (cx, u)
+            if z.piece(x, zz, name, 'north', access=(x, zz + 2) if ax == 'x' else (x + 2, zz)):
+                n += 1
+                if flank:
+                    for dx, dz in ((0, -1), (0, 1)) if ax == 'x' else ((-1, 0), (1, 0)):
+                        z.piece(x + dx, zz + dz, flank, 'north')
+        return n
+
+    def open_air(s, z):
+        """A yard or a forecourt: fewer than a third of the cells of its rim have a wall behind them."""
+        hit = tot = 0
+        for d in ('north', 'south', 'west', 'east'):
+            for x, zz in z.edge(d, 0):
+                tot += 1
+                hit += 1 if s._wall_behind(z, x, zz, d) else 0
+        return tot > 0 and hit < tot / 3
+
+    def _open_rows(s, z, uniq, pitch, inset, limit, rng):
+        """The same kinds in a yard: aligned rows, one kind to a row, every piece in a row facing the same way and the rows facing each other (a training yard,
+        a market row), never a lattice of random facings."""
+        class Fixed(random.Random):
+            def __init__(self, f, *a):
+                super().__init__(*a)
+                self.f = f
+
+            def choice(self, seq):
+                seq = list(seq)
+                if self.f in seq:
+                    return self.f
+                if 'x' in seq:
+                    return 'x'
+                return seq[0]
+        n = 0
+        for j, zz in enumerate(range(z.z1 + inset, z.z2 - inset + 1, pitch)):
+            kind = uniq[j % len(uniq)]
+            fr = Fixed('north' if j % 2 == 0 else 'south', j)
+            for x in range(z.x1 + inset, z.x2 - inset + 1, pitch + 1):
+                if n >= limit:
+                    return n
+                if s._run(z, kind, x, zz, 'north' if j % 2 == 0 else 'south', fr):
+                    n += 1
+        return n
+
+    def _run(s, z, kind, x, zz, f, rng):
+        """One short run of a kind in a yard: pieces side by side so that nothing stands alone (three settles in a line facing the same way, three barrels, a pair of
+        crate stacks, an anvil with its quenching cauldron), instead of one lone prop in the open. Falls back to the single group for the other kinds."""
+        P = z.P
+        if kind == 'bench':
+            n = sum(1 for dx in range(3) if z.piece(x + dx, zz, 'vesper_settle' if have('vesper_settle') else P['chair'], f, access=z.ahead(x + dx, zz, f)))
+            return n > 0
+        if kind == 'barrels':
+            if z.free(x, zz, 1) and z.free(x + 1, zz, 1) and z.free(x + 2, zz, 1):
+                for dx in range(3):
+                    z.put(x + dx, zz, 'barrel|facing=up', access=z.ahead(x + dx, zz, f))
+                return True
+            return False
+        if kind == 'anvil':
+            if z.free(x, zz, 1) and z.free(x + 1, zz, 1):
+                z.put(x, zz, st('anvil', facing=R.LEFT[f]), access=z.ahead(x, zz, f))
+                z.put(x + 1, zz, 'cauldron', access=z.ahead(x + 1, zz, f))
+                return True
+            return False
+        return s.island(z, kind, x, zz, rng)
+
     def islands(s, z, kinds, pitch=4, inset=3, seed=0, limit=99):
-        """Free-standing groups on a staggered grid, `inset` cells from the walls (the wall cells and the aisle beside them stay free)."""
+        """What used to be a staggered lattice of random groups is now a layout with rules, by what each kind IS: beds in rows with their heads to the long walls
+        (bed_rows), tables and desks in an aligned grid with the chairs facing them (seat_rows), library stacks in rows (stack_rows), single props down the middle
+        line (centre_line: slabs, dummies, stakes), and everything else in an even rhythm against the walls (wall_line). `pitch` is the spacing, `inset` the
+        distance of a seat group from the wall. Returns the number of pieces and groups placed."""
         rng = random.Random(h3(z.x1, z.z1, z.y) + seed * 7)
+        uniq = list(dict.fromkeys(kinds))
         placed = 0
-        x0, z0 = z.x1 + inset, z.z1 + inset
-        for j, zz in enumerate(range(z0, z.z2 - inset + 1, pitch)):
-            for i, x in enumerate(range(x0 + (2 if j % 2 else 0), z.x2 - inset + 1, pitch + 1)):
-                if placed >= limit:
-                    return placed
-                kind = kinds[rng.randrange(len(kinds))]
-                if s.island(z, kind, x, zz, rng):
-                    placed += 1
-                    z.items += 0
+        if s.open_air(z):
+            return s._open_rows(z, uniq, pitch, inset, limit, rng)
+        if 'bedroll' in uniq:
+            placed += s.bed_rows(z, pitch=3, limit=limit)
+        seats = [k for k in uniq if k in SEAT_KINDS]
+        if seats:
+            placed += s.seat_rows(z, seats, pitch=pitch, inset=inset, limit=max(2, len(z.cells()) // 60), rng=rng)
+        if 'stacks' in uniq:
+            placed += s.stack_rows(z, pitch=max(2, pitch - 1), inset=max(2, inset - 1), limit=limit)
+        centre = [k[5:] for k in uniq if k.startswith('prop:') and CENTRE_PROPS.search(k[5:]) and have(k[5:])]
+        for name in centre:
+            placed += s.centre_line(z, name, pitch=pitch + 1, flank='skull_candles' if 'slab' in name and have('skull_candles') else None, inset=inset, limit=limit)
+        wallk = [k for k in uniq if (k in WALL_KINDS or k.startswith('prop:')) and k[5:] not in centre]
+        if wallk:
+            placed += s.wall_line(z, wallk, pitch=max(3, pitch), limit=max(4, min(limit, len(z.cells()) // 14)), rng=rng)
         return placed
 
     # ------------------------------------------------------------------ layers of small things
-    LAYER_FLOOR = dict(
-        living=[('candle', 4), ('minecraft:flower_pot', 2), ('noctis:brass_candlestick', 2), ('noctis:crypt_urn', 1), ('minecraft:decorated_pot', 2), ('minecraft:cobweb', 1)],
-        service=[('noctis:street_sack_pile', 3), ('barrel|facing=up', 2), ('candle', 2), ('minecraft:hay_block|axis=y', 1), ('minecraft:composter|level=3', 1), ('minecraft:decorated_pot', 2)],
-        crypt=[('noctis:scattered_bones', 4), ('noctis:skull_pile', 2), ('noctis:crypt_urn', 2), ('noctis:spilled_blood', 1), ('candle', 2), ('minecraft:cobweb', 3)],
-        holy=[('candle', 5), ('noctis:brass_candlestick', 2), ('noctis:crypt_urn', 1), ('noctis:skull_candles', 1)],
-        war=[('barrel|facing=up', 2), ('candle', 2), ('noctis:scattered_bones', 1), ('minecraft:grindstone|face=floor,facing=north', 1), ('minecraft:decorated_pot', 1)])
-    FRAME_ITEMS = ['minecraft:clock', 'minecraft:compass', 'minecraft:book', 'minecraft:bone', 'minecraft:paper', 'minecraft:feather', 'minecraft:spyglass',
-                   'minecraft:glass_bottle', 'minecraft:golden_apple', 'minecraft:map', 'minecraft:name_tag', 'minecraft:shield', 'minecraft:iron_sword', 'minecraft:bow']
-
-    def layers(s, z, theme='living', density=.07, webs=True, frames=2, seed=0):
-        """The last pass over a furnished room: small things on free floor cells that touch a wall or a piece (so they read as clutter, never as litter in
-        the walking line), cobwebs in the ceiling corners and a few item frames on bare wall. Deterministic, reserved cells and door fronts are left alone."""
+    # theme names of the older profiles keep working: the theme picks the function whose litter fits it (FUNC_LAYERS), never the old fixed lists with pots and webs for all
+    def layers(s, z, theme='living', density=.07, webs=True, frames=2, seed=0, function=None):
+        """The last pass over a furnished room: small things on free floor cells that touch a wall or a piece (so they read as clutter, never as litter in the
+        walking line), cobwebs in the ceiling corners of rooms that are dusty or abandoned, and a few item frames on bare wall holding something that suits the room.
+        `function` (a key of FUNC_LAYERS, or a recipe kind through FUNC_OF_KIND) says what the room is for; without one the theme decides. Deterministic, reserved cells and
+        door fronts are left alone."""
+        func = FUNC_OF_KIND.get(function, function) if function else None
+        if func not in FUNC_LAYERS:
+            func = FUNC_OF_KIND.get(getattr(z, 'kind', None), None)
+        if func not in FUNC_LAYERS:
+            func = THEME_FUNC.get(theme, 'hall')
         rng = random.Random(h3(z.x1, z.z1, z.y) + 101 + seed)
         t = s.t
-        table = s.LAYER_FLOOR.get(theme, s.LAYER_FLOOR['living'])
+        table = [(k, w) for k, w in FUNC_LAYERS[func] if k != 'minecraft:cobweb']
         cells = []
         for x in range(z.x1, z.x2 + 1):
             for zz in range(z.z1, z.z2 + 1):
                 if (x, zz) in z.hard or not z.free(x, zz, 1):
                     continue
-                touch = any(not isair(t.at(x + dx, z.y + 1, zz + dz)) or (x + dx, z.y, zz + dz) in z.plan.occ for dx, dz in DIRS.values())
+                touch = any((not isair(t.at(x + dx, z.y + 1, zz + dz)) and 'carpet' not in (t.at(x + dx, z.y + 1, zz + dz) or '')) or (x + dx, z.y, zz + dz) in z.plan.occ
+                            for dx, dz in DIRS.values())
                 if touch and isair(t.at(x, z.y + 2, zz)):
                     cells.append((x, zz))
         rng.shuffle(cells)
@@ -426,22 +800,24 @@ class Kit:
                 k = candle('', rng.randint(1, 4), True)
             if z.put(x, zz, k, pid=('lay', x, zz)):
                 n += 1
-        if webs:
+        if webs and func in WEBBY:
             top = z.y + s.fh - 2
             for cx, cz in ((z.x1, z.z1), (z.x2, z.z1), (z.x1, z.z2), (z.x2, z.z2)):
                 if rng.random() < .35 and isair(t.at(cx, top, cz)) and is_wall(t.at(cx, top + 1, cz)):
                     t.put(cx, top, cz, 'minecraft:cobweb')
                     n += 1
         placed = 0
-        for d in ('north', 'south', 'west', 'east'):
-            for i, (x, zz) in enumerate(z.edge(d, 0)):
-                if placed >= frames:
-                    break
-                wx, wz = z.ahead(x, zz, d)
-                if (x, zz) in z.hard or not is_wall(t.at(wx, z.y + 3, wz)) or not isair(t.at(x, z.y + 3, zz)) or not isair(t.at(x, z.y + 2, zz)) or not isair(t.at(x, z.y + 1, zz)):
-                    continue
-                if h3(x, z.y, zz) % 7 == 0 and s.frame(x, z.y + 3, zz, OPP[d], rng.choice(s.FRAME_ITEMS)):
-                    placed += 1
+        items = FUNC_FRAMES.get(func, [])
+        if items:
+            for d in ('north', 'south', 'west', 'east'):
+                for i, (x, zz) in enumerate(z.edge(d, 0)):
+                    if placed >= frames:
+                        break
+                    wx, wz = z.ahead(x, zz, d)
+                    if (x, zz) in z.hard or not is_wall(t.at(wx, z.y + 3, wz)) or not isair(t.at(x, z.y + 3, zz)) or not isair(t.at(x, z.y + 2, zz)) or not isair(t.at(x, z.y + 1, zz)):
+                        continue
+                    if h3(x, z.y, zz) % 7 == 0 and s.frame(x, z.y + 3, zz, OPP[d], items[(placed + h3(x, z.y, zz)) % len(items)]):
+                        placed += 1
         return n + placed
 
     def rug(s, z, cx, cz, w, d, color):
