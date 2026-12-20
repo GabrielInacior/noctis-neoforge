@@ -215,3 +215,6 @@ assert r.returncode==0,r.stdout+r.stderr
 import subprocess
 _r=subprocess.run([sys.executable,str(root/'tools/grounding.py'),'--check'],capture_output=True,text=True)
 assert _r.returncode==0,_r.stdout+_r.stderr
+# Structures do not take the world's water into their blocks (waterlogged stairs and lanterns made water pour into underground rooms; tools/waterproof.py).
+_r=subprocess.run([sys.executable,str(root/'tools/waterproof.py'),'--check'],capture_output=True,text=True)
+assert _r.returncode==0,_r.stdout+_r.stderr
