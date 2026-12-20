@@ -27,8 +27,9 @@ if args.recreate_models:scripts.append("tools/forge_art2.py")
 # reads a densified face, and the pass itself runs after every generator that writes a block texture, before the Blockbench export.
 subprocess.run([sys.executable,"tools/density.py","--restore"],check=True)
 # gehena_palette.py runs last: it remaps the vanilla blocks left in the Gehena templates structures.py writes.
+# tex17_*.py (round 17, block textures) run after density.py so a full regeneration does not overwrite them; they write the same names as tex12..16.
 # i18n.py merges the Java-derived text keys into en_us.json last, so no other lang writer can drop them.
-for script in scripts+["tools/masonry.py","tools/finish_blocks.py","tools/gehena_blood.py","tools/limiar_forest.py","tools/limiar_forest2.py","tools/density.py","blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
+for script in scripts+["tools/masonry.py","tools/finish_blocks.py","tools/gehena_blood.py","tools/limiar_forest.py","tools/limiar_forest2.py","tools/density.py","tools/tex17_stone.py","tools/tex17_wood.py","tools/tex17_metal.py","blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
  if Path(script).exists():subprocess.run([sys.executable,script],check=True)
 
 
