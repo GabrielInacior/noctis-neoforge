@@ -45,7 +45,8 @@ def close_views(t, prefixes):
             if pre == 'lectern' and str(v.get('id')).endswith('lectern'):
                 hit = (pos, blk)
             elif str(v.get('id')).endswith('sign'):
-                key = str(v['front_text']['messages'][0].get('translate', ''))
+                m0 = v['front_text']['messages'][0]
+                key = str(m0.get('translate', '')) if hasattr(m0, 'get') else ''
                 if f'.sign.{pre}.' in key or key.endswith(f'.sign.{pre}.1'):
                     hit = (pos, blk)
             if hit:
@@ -88,7 +89,10 @@ def main(sid, out, close=None):
     t = D.make(sid)
     lines = []
     seen = {}
-    for kind, x1, z1, x2, z2, fy in t.kit.rooms_made:
+    made = list(t.kit.rooms_made)
+    if not made and getattr(t.kit, 'plan', None):          # a structure dressed through rooms.Plan zones (the cathedral): its recorded zones
+        made = [(z.kind, z.x1, z.z1, z.x2, z.z2, z.y) for z in t.kit.plan.zones if z.kind != 'sanctuary']
+    for kind, x1, z1, x2, z2, fy in made:
         n = seen[kind] = seen.get(kind, 0) + 1
         w, d = x2 - x1 + 1, z2 - z1 + 1
         cx, cz = (x1 + x2) / 2 + .5, (z1 + z2) / 2 + .5

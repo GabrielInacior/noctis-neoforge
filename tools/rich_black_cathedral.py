@@ -7,12 +7,16 @@ booths and entered in the vestry's Book of Feedings. Notices are in the voice of
 Books sit on lecterns in the scriptorium, the vestry, the baptistery, the ossuary and the crossing.
 """
 import random
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dungeon_lore import Lore  # noqa: E402
 from castle_loot import item, pool  # noqa: E402
+import cathedral_tales as CT  # noqa: E402
+import castle_kit as K  # noqa: E402
+import rooms as R  # noqa: E402
 
 SID = 'black_cathedral'
 STYLE = 'vesper'
@@ -90,6 +94,39 @@ LORE.signs.update({
     'k_dust': (['Dust is only', 'dust. Do not', 'speak to it.'], ['Pó é só pó.', 'Não fale', 'com ele.']),
 })
 
+
+def _split(line):
+    return re.split(r'(?<=\.) ', line)
+
+
+def _register():
+    """The pew plaques, stall labels, booth hours, tombs, desks, vestry presses, font entries, ossuary rows and chapel dedications of cathedral_tales."""
+    S = LORE.signs
+    for i, (fam, en, pt) in enumerate(CT.PEWS):
+        S[f'pw{i}'] = ([f'{fam} pew.'] + _split(en), [f'Banco {fam}.'] + _split(pt))
+    for i, (en, pt) in enumerate(CT.STALLS):
+        S[f'st{i}'] = (['Stall:', en], ['Cadeira:', pt])
+    for i, (n, en, pt, he, hp) in enumerate(CT.CONFESS):
+        S[f'cf{i}'] = ([f'Booth {n}', en, he], [f'Cabine {n}', pt, hp])
+    for i, (en, pt) in enumerate(CT.TOMBS):
+        S[f'tb{i}'] = (en, pt)
+    for i, (en, pt, we, wp) in enumerate(CT.DESKS):
+        S[f'dk{i}'] = ([en, we], [pt, wp])
+    for i, (en, pt) in enumerate(CT.VESTS):
+        S[f'vs{i}'] = (en, pt)
+    for i, (en, pt) in enumerate(CT.FONT):
+        S[f'fn{i}'] = (en, pt)
+    for i, (en, pt) in enumerate(CT.OSSUARY):
+        S[f'os{i}'] = (en, pt)
+    for cid, en, pt, title, author in CT.CHAPELS:
+        S['ch_' + cid] = (en, pt)
+        LORE.books['lit_' + cid] = (title, author, [CT.LITANIES[cid]])
+    LORE.note_div, LORE.note_cap, LORE.placard_div = 6, 36, 16
+
+
+_register()
+N_PEW, N_STALL, N_CONF, N_TOMB, N_DESK, N_VEST, N_FONT, N_OSS = (len(x) for x in (CT.PEWS, CT.STALLS, CT.CONFESS, CT.TOMBS, CT.DESKS, CT.VESTS, CT.FONT, CT.OSSUARY))
+
 LOOT = {
     'vestry': [pool([item('minecraft:candle', 10, 2, 6), item('minecraft:bread', 8, 1, 3), item('noctis:garlic_braid', 3), item('minecraft:book', 6), item('minecraft:glass_bottle', 6, 1, 3),
                      item('minecraft:gold_nugget', 8, 3, 8), item('noctis:blood_vial', 5, 1, 2), item('minecraft:amethyst_shard', 4, 1, 3)], 3, 5)],
@@ -141,6 +178,155 @@ def tower_doors(t):
             t.b[(x, y, 56)] = 'air'
 
 
+OPPD = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
+
+
+def _sign_over(kit, z, x, zz, f, sid, wood, dys=(3, 2, 4)):
+    for dy in dys:
+        if kit.sign(x, z.y + dy, zz, f, LORE.sign_keys(sid), wood):
+            return True
+    return False
+
+
+def near_chest(kit, z, x, zz, r=2):
+    """A chest or barrel within r cells: its front and sides stay clear (rooms.settle_chests moves a chest whose front is taken)."""
+    for dx in range(-r, r + 1):
+        for dz in range(-r, r + 1):
+            if abs(dx) + abs(dz) <= r and re.search(r'(chest|barrel)', kit.t.at(x + dx, z.y + 1, zz + dz) or ''):
+                return True
+    return False
+
+
+GROW = 2
+
+
+def against(kit, z, name, n, sids, wood, rng, gap=4, dys=(3, 2, 4)):
+    """n copies of a prop against the walls of the zone, each with a notice over it (the next of sids). The transept rooms are slices of one open hall and the
+    recorded rectangle stops a cell or two short of the real walls, so post() grows every such rectangle by GROW cells first (the same in every variant,
+    because the audit reads one rooms log for all of them)."""
+    placed = []
+    slots = z.wall_slots(2 if name in TALL else 1, window_ok=False)
+    for x, zz, d in slots:
+        if len(placed) >= n:
+            break
+        if any(abs(x - a) + abs(zz - b) < gap for a, b in placed) or near_chest(kit, z, x, zz):
+            continue
+        f = OPPD[d]
+        ax, az = z.ahead(x, zz, f)
+        if (ax, az) in z.hard or not z.piece(x, zz, name, f, access=(ax, az)):
+            continue
+        placed.append((x, zz))
+        if sids:
+            _sign_over(kit, z, x, zz, f, sids[(len(placed) - 1) % len(sids)], wood, dys)
+    return placed
+
+
+TALL = ('penitent_confessional', 'vesper_wardrobe', 'pale_ossuary_shelf', 'vesper_bookcase', 'vesper_standing_coffin')
+
+
+def label(kit, z, pat, sids, wood, gap=4, dys=(2, 3), n=99, key=lambda x, zz: (x, zz)):
+    """A notice over every existing prop whose block name matches pat (it hangs on the wall behind, so only wall-backed ones count)."""
+    rx = re.compile(pat)
+    placed = []
+    for x, zz in sorted(z.cells(), key=lambda c: (c[1], c[0])):
+        if len(placed) >= n:
+            break
+        b = kit.t.at(x, z.y + 1, zz) or ''
+        if not rx.search(b):
+            continue
+        m = re.search(r'facing=(\w+)', b)
+        if any(abs(x - a) + abs(zz - c) < gap for a, c in placed):
+            continue
+        for f in ([m.group(1)] if m else ['north', 'south', 'west', 'east']):
+            if _sign_over(kit, z, x, zz, f, sids[len(placed) % len(sids)], wood, dys):
+                placed.append((x, zz))
+                break
+    return placed
+
+
+def inlay(z, rng, block='polished_blackstone_bricks'):
+    """A border one cell in from the walls and a lattice every 4 cells, laid in the floor where nothing stands."""
+    cells = []
+    for x, zz in z.cells():
+        edge = min(x - z.x1, z.x2 - x, zz - z.z1, z.z2 - zz)
+        if edge == 1 or ((x - z.x1) % 4 == 2 and (zz - z.z1) % 4 == 2) or edge == 3 and (x + zz) % 2 == 0:
+            cells.append((x, zz))
+    R.floor_inlay(z, cells, block)
+    R.floor_inlay(z, [c for c in cells if rng.random() < .25], 'cracked_polished_blackstone_bricks')
+
+
+def more(kit, z, ctx):
+    """What the kinds of room still lacked: dedications, litany lecterns, tombs with inscriptions, confessional booths, scriptorium desks, pew plaques and
+    stall labels, vestry presses, font entries and ossuary rows. Runs after the chests so nothing here takes their wall slot."""
+    kind = z.kind
+    wood = 'dark_oak' if THEME.get(kind, 'holy') != 'holy' else 'spruce'
+    rng = random.Random(K.h3(z.x1, z.y, z.z1) + 4242)
+    n0 = z.items
+    keep = list(z.access)             # the chests of the first pass were never flood-checked: only this pass's pieces are
+    z.access = []
+    if kind in ('side_chapel', 'baptistery', 'ossuary_room', 'scriptorium', 'sacristy'):
+        inlay(z, rng)
+    if kind == 'side_chapel':
+        ci = ctx['chapel']
+        ctx['chapel'] += 1
+        cid, *_ = CT.CHAPELS[ci % len(CT.CHAPELS)]
+        # the altar: the dedication over it and the litany on a lectern beside
+        alt = [(x, zz) for x, zz in z.cells() if 'altar' in (kit.t.at(x, z.y + 1, zz) or '')]
+        if alt:
+            ax, az = alt[0]
+            f = re.search(r'facing=(\w+)', kit.t.at(ax, z.y + 1, az)).group(1)
+            _sign_over(kit, z, ax, az, f, 'ch_' + cid, wood, (2, 4, 5))
+            ox, oz = (0, 1) if f in ('west', 'east') else (1, 0)
+            for k in (3, -3, 4, -4, 2, -2):
+                x, zz = ax + ox * k + (DIRS_STEP[f][0]), az + oz * k + (DIRS_STEP[f][1])
+                if not near_chest(kit, z, x, zz) and kit.lectern_in(z, x, zz, f, LORE.books['lit_' + cid][0], LORE.books['lit_' + cid][1], LORE.book_keys('lit_' + cid)):
+                    break
+        against(kit, z, 'sarcophagus', 3, [f'tb{(ci * 3 + k) % N_TOMB}' for k in range(3)], wood, rng, gap=5, dys=(2, 3, 4))
+        if z.z1 >= 90 or ci % 2:
+            against(kit, z, 'penitent_confessional', 2, [f'cf{(ci * 2 + k) % N_CONF}' for k in range(2)], wood, rng, gap=5)
+    elif kind == 'baptistery':
+        label(kit, z, r'holy_water_font', [f'fn{i}' for i in range(N_FONT)], wood, gap=2, dys=(2, 3, 4))
+        against(kit, z, 'penitent_confessional', 3, [f'cf{i}' for i in range(3)], wood, rng, gap=5)
+        against(kit, z, 'sarcophagus', 2, ['tb4', 'tb9'], wood, rng, gap=5, dys=(2, 3, 4))
+        against(kit, z, 'vesper_wardrobe', 2, ['vs2', 'vs3'], wood, rng, gap=4)
+        for k in range(N_FONT):
+            ok = against(kit, z, 'penitent_candle_rack', 1, [f'fn{k}'], wood, rng, gap=3, dys=(2, 3))
+    elif kind == 'ossuary_room':
+        against(kit, z, 'pale_ossuary_shelf', 5, [f'os{i}' for i in range(N_OSS)], wood, rng, gap=3)
+        against(kit, z, 'sarcophagus', 3, ['tb0', 'tb6', 'tb10'], wood, rng, gap=4, dys=(2, 3, 4))
+    elif kind == 'scriptorium':
+        against(kit, z, z.P['desk'], 5, [f'dk{i}' for i in range(N_DESK)], wood, rng, gap=3, dys=(2, 3))
+        against(kit, z, 'penitent_scriptorium_desk', 2, ['dk5', 'dk6'], wood, rng, gap=3, dys=(2, 3))
+        against(kit, z, 'library_scroll_rack', 2, ['dk7', 'dk3'], wood, rng, gap=3, dys=(2, 3))
+    elif kind == 'sacristy':
+        label(kit, z, r'vesper_wardrobe', [f'vs{i}' for i in range(N_VEST)], wood, gap=2, dys=(3, 4))
+        against(kit, z, 'vesper_wardrobe', 3, [f'vs{i}' for i in range(N_VEST - 3, N_VEST)], wood, rng, gap=3, dys=(3, 4))
+        against(kit, z, 'penitent_candle_rack', 2, ['cf1', 'cf3'], wood, rng, gap=3, dys=(2, 3))
+        against(kit, z, 'vesper_bookcase', 2, ['dk0', 'dk4'], wood, rng, gap=3, dys=(3, 4))
+    elif kind == 'nave':
+        # pew plaques: a standing sign beside the outer end of every other pew row, in the strip between the pews and the arcade
+        for zz in range(z.z1, z.z2 + 1):
+            if (zz - z.z1) % 2:
+                continue
+            for x, rot in ((z.x1 - 1, 12), (z.x2 + 1, 4)):
+                if 'pew' in (kit.t.at(x + (1 if rot == 12 else -1), z.y + 1, zz) or ''):
+                    kit.post_sign(x, z.y + 1, zz, rot, LORE.sign_keys(f'pw{(zz + x) % N_PEW}'), wood)
+    elif kind == 'choir':
+        k = 0
+        for zz in range(z.z1, z.z2 + 1):
+            for x, rot in ((z.x1 - 1, 12), (z.x2 + 1, 4)):
+                if 'pew' in (kit.t.at(x + (1 if rot == 12 else -1), z.y + 1, zz) or '') and kit.post_sign(x, z.y + 1, zz, rot, LORE.sign_keys(f'st{k % N_STALL}'), wood):
+                    k += 1
+    elif kind == 'crossing':
+        against(kit, z, 'sarcophagus', 4, ['tb5', 'tb7', 'tb2', 'tb11'], wood, rng, gap=5, dys=(2, 3, 4))
+    z.finish()
+    z.access = keep + z.access
+    return z.items - n0
+
+
+DIRS_STEP = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}     # one step in the direction an altar faces
+
+
 def post(t, P):
     """Run after dungeon_dress.black_cathedral: notices, placards, one book and one sign per kind, on the zones the pass recorded."""
     import castle_kit as K
@@ -149,6 +335,7 @@ def post(t, P):
     tower_doors(t)
     kit = K.Kit(t, P, style=STYLE)
     done_book, done_sign = set(), set()
+    ctx = {'chapel': 0}
     for z in list(P.zones):
         kind = z.kind
         cells = len(z.cells())
@@ -170,5 +357,10 @@ def post(t, P):
                 if kit.lectern_in(z, x, zz, f, title, author, LORE.book_keys(bid)):
                     done_book.add(kind)
                     break
+    for z in list(P.zones):
+        if z.kind not in ('nave', 'choir', 'sanctuary', 'belfry'):
+            z.x1, z.z1, z.x2, z.z2 = z.x1 - GROW, z.z1 - GROW, z.x2 + GROW, z.z2 + GROW
+    for z in list(P.zones):
+        more(kit, z, ctx)
     kit.unshut()
     t.kit = kit

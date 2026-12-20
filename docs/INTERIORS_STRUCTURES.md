@@ -768,3 +768,28 @@ Owner report and a previous agent's unresolved finding: water sheets and waterfa
 **Other structures with underground rooms** (the rich profiles): crimson_castle, gallows_fort, plague_asylum and witchfinder_spire had no water in their air but did carry waterlogged blocks from the world (asylum 45, colosseum 41); all are 0 now apart from what their NBT writes. blood_citadel stands in the Nether, which has no aquifers (not probed).
 
 **Honest gaps.** The dry result is a server probe and two sets of client cameras, not play. The den's bounding box still counts about 52000 water blocks round the caves (the lake and aquifer it is cut into; 614 template air cells touch unwritten cells); sealing those with a stone shell is a possible further hardening and was not needed to make the rooms dry. A structure that already exists in an old world keeps its water. The dark region at the lower left of the den photographs is unloaded terrain around the structure in the capture scene, not a template fault.
+
+### Black Cathedral (black_cathedral), phase 4
+
+House Vesper's public church of Saint Vesper the Unlit, kept open so the pale can be seen to pray. Phase 3 gave it pews, a vestry, a scriptorium and a baptistery; the aisles and chapels stayed grey and open. This pass gives each chapel a saint, a litany on a lectern, tombs and booths, and labels the working rooms. Words: `tools/cathedral_tales.py`; placement: `tools/rich_black_cathedral.py` (`more`, `against`, `label`, `inlay`).
+
+| room | now holds |
+|---|---|
+| seven side chapels | a dedication over the altar, a written litany on a lectern beside it, sarcophagi with inscriptions, confessional booths in the south ones, floor inlay |
+| nave and choir | standing pew plaques every other row (fourteen families), stall labels (cantor, succentor, acolyte, "the tone-deaf") |
+| scriptorium | five vestry desks and two penitent desks, each labelled with the copyist and the work, scroll racks |
+| sacristy (two) | labelled vestment presses, candle racks, extra bookcases and wardrobes |
+| baptistery | font entries ("Named: a girl. Her mother asked."), confessional booths, tombs, candle racks |
+| ossuary room | labelled ossuary shelves (rows by who they kept), three tombs |
+| crossing | four more tombs along the walls |
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (benchmark) | 37.9 | 50.5 |
+| furnishing / decor / containers per 1000 | 59.7 / 170.0 / 2.0 | 64.5 / 170.4 / 2.0 |
+| lights per 1000, bare share | 56.0, 51.3% | 56.3, 51.1% |
+| `emptiness`: furnishing, kinds, carriers, bare | not measured | 87.4, 25, 450, 37.4% |
+| `walk_check` | OK | 22 / 22 rooms, 18 / 18 named, 0 of 28 containers lost |
+
+Seen (client, seed 26012026, 40 cameras, `docs/gallery/struct-p4-cathedral-a.png`, `-b.png`, `-c.png`): the checker floor and inlay lattice read clearly; standing plaques on the pew ends ("Hymn 14. Quietly."), a litany lectern between two tombs under the stained windows, "Booth 1 / Brother Tomas / Tue and Thu", "Treasurer Vane. Counted it all, missed himself.", the scriptorium desks with names. No water seen inside any room in these captures. **Weak:** the vault above the furniture is still bare stone (the cause of the 51% bare share); several default cameras ended against a pier; the south chapels are still large for what stands in them; booths sit in rooms that are not churches' usual place for them.
+
