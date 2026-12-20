@@ -197,6 +197,23 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13 glass (20/12/2026): faction windows, salon and lantern glass, mirrors (Implemented, Observed on sheets and in game)
+
+`python tools/tex13_glass.py [--out DIR] [name ...]` writes 74 PNGs. Vanilla's craft: stained glass is one flat dye in RGB with its look in the alpha plane (field 102, frame 163, gleam 155) and a clean one pixel frame; its pane edge is a two column strip at alpha 230. Before = bc793834.
+
+| Faces | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| 14 `<faction>_stained_glass` | the matching dye's stained glass | tint F at alpha 104, frame lit top left and shaded bottom right at 163, vanilla's gleam, 12 by 12 emblem in a second colour at alpha 190 with lit and shaded edges (arcanum octagram, bjorn bear paw, bloodmaw claws, dawn sun, draugr skull, frost snowflake, gunwarden gear, lilin crescent and star, moonhowl moon, nightblade daggers, strigoi maw, thornhide leaves, vesper rose, grave quarry lattice) | OK; strigoi and thornhide weak (small) |
+| 14 `<faction>_stained_glass_pane_top` | the dye's pane top | two columns, four near tones, alpha 230 | OK |
+| 8 `salon_<house>_glass` | sea lantern, glowstone, shroomlight, redstone lamp | radial glow of five calm bands, own lead pattern per house (ashen flutes, cinder cracks, dawn sunburst, frost shards, pale quatrefoil, penitent cross, thorn crown, vesper lancet) | OK; thorn weak |
+| 8 `salon_<house>_glass_off` | tinted glass | smoke of the lit pane, pattern kept, glint at the upper left | OK |
+| 13 `<faction>_lantern_glass` | redstone lamp, glowstone, sea lantern | calm pane, four halo steps round the faction's flame (emission pixels unchanged), bevelled frame | OK; thornhide weak |
+| mirror_glass, salon_mirror, mirror_glass_pane_top | glass, glass pane top | three diagonal silver bands, bevel, two glints; salon mirror opaque in a bronze double frame | OK |
+
+Tints (field F): arcanum teal, bjorn rune blue, bloodmaw orange-red, dawn gold, draugr slate, frost ice blue, gunwarden brown, lilin violet, moonhowl night blue, nightblade indigo, strigoi bile olive, thornhide forest green, vesper crimson, grave purple. Tried and dropped: moonhowl with dark craters (read as a skull beside draugr), nightblade daggers drawn from a distance function (an insect), cinder cracks in a symmetric set (a horned face), a thorn diamond lattice (a checkerboard of diagonal pixels), the paw with round toes (arcs).
+
+Sheets: `docs/gallery/round13-glass-stained-1..2.png`, `round13-glass-panetops.png`, `round13-glass-salon-1.png`, `round13-glass-salon-off.png`, `round13-glass-lantern-1..2.png`, `round13-glass-mirrors.png`; in game `docs/gallery/round13-glass-ingame-1..5.png`. Looked at and left alone: alchemists_bench_glass, decor_crimson_glass, vanity_mirror_front, weeping_gloomglass; weak and not redrawn: vanity_mirror_glass, gloomglass. Inferred, not tested: the stained glass panes and the lanterns take their textures from these faces by model, so no model changed.
+
 ## Round 13d (20/12/2026): eleven flesh and bone faces redrawn after a critic review (Implemented, Observed on sheets and in game)
 
 The critic rejected eleven faces of 13c; my eye agreed with all (see CHANGELOG). `python tools/tex13_flesh.py [--out DIR] [name ...]` (same generator) redraws them. Before = 7557a783.

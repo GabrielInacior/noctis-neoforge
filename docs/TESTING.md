@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 13 glass: faction windows, salon and lantern glass, mirrors (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13-glass-*.png`): every faction window has its own emblem and tint; none of the 14 shares a silhouette; the salon panes have eight different lead patterns; the mirror shows three clean bands and no dither.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-glass-ingame-1..5.png`): the emblems read over white and black concrete next to vanilla stained glass, the translucent field lets the background through, the mirror glass reads as silver glass beside clear glass.
+- [x] `python tools/check.py` passes (stained faces: at least 40 percent of the pixels at alpha 60 to 135, none above 200).
+- [x] Reproducible: `python tools/tex13_glass.py` twice gives identical PNGs.
+- [ ] Salon lamp panes lit and dark in a street lamp, forge hearth, armour stand and lamp upper halves (small uv crops: the lead patterns may be cut off).
+- [ ] Faction windows as panes (the pane model shows the face on a 2 pixel thick slab; the edge strip is the new two column strip) in a real building of each society, at night with torches behind, and in a lancet window with a stone frame.
+- [ ] Lantern panes at close range on all 13 lanterns, standing and hanging; confirm the glow pixels still sit on the emission map in a labPBR shader pack.
+- [ ] `_s` maps of the 14 stained glass faces (new: alpha 120 on the emblem, 190 on its core) in a shader pack; vanilla rendering ignores them.
+- [ ] Mirror glass panes and the salon mirror in a room (vesper standing mirror, pale wall mirror, vanity).
+
 ## Texture round 13d: eleven flesh and bone faces redrawn (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round13d-flesh-bone-before-after-1..2.png`): none of the eleven faces shows a lone speckle, a gradient or a row of identical dashes; the walls tile without a seam.
