@@ -154,6 +154,41 @@ LORE.notes['crypt'] += ['n_rope', 'n_hang', 'n_pyre', 'n_ash', 'n_mark']
 LORE.notes['living'] += ['n_pen', 'n_doubt', 'n_tithe', 'n_vial', 'n_pyre']
 
 
+# phase 4 (20/12/2026): a second wave of notices, and a higher density (a note every 8 cells of floor instead of every 12)
+LORE.signs.update({
+    'q_bunk': (['Bunk 14:', 'Pike. Snores.', 'Do not wake.'], ['Beliche 14:', 'Pike. Ronca.', 'Não acorde.']),
+    'q_pay': (['Pay day is the', 'first of the', 'month. Not today.'], ['Dia de soldo:', 'primeiro do mês.', 'Hoje não.']),
+    'q_powder': (['No flame', 'within ten', 'paces. Ten.'], ['Sem chama a', 'dez passos.', 'Dez.']),
+    'q_count': (['Count the stakes', 'twice. Then', 'again.'], ['Conte as estacas', 'duas vezes. E', 'de novo.']),
+    'q_scar': (['Show your scars', 'to the quarter-', 'master.'], ['Mostre as cicatrizes', 'ao', 'intendente.']),
+    'q_cold': (['The stove is', 'for the sick.', 'Not for you.'], ['O fogão é para', 'os doentes.', 'Não para você.']),
+    'q_ledger': (['Ledger closed', 'at dusk. No', 'exceptions.'], ['Livro fecha ao', 'anoitecer. Sem', 'exceção.']),
+    'q_lime': (['Lime in the', 'ditch. Every', 'week.'], ['Cal na vala.', 'Toda', 'semana.']),
+    'q_bread': (['Bread: two a', 'day. Hunters', 'three.'], ['Pão: dois por', 'dia. Caçadores', 'três.']),
+    'q_shot': (['Silver shot', 'is counted', 'when fired.'], ['Bala de prata', 'é contada', 'ao disparar.']),
+    'q_rope': (['Ropes are for', 'work. Not', 'for confessions.'], ['Cordas são para', 'trabalho. Não', 'para confissões.']),
+    'q_pray': (['Pray at', 'dawn. Pray at', 'dusk. Eat.'], ['Reze ao', 'amanhecer. Reze ao', 'anoitecer. Coma.']),
+    'q_vigil': (['Vigil: nine', 'candles. Not', 'ten.'], ['Vigília: nove', 'velas. Não', 'dez.']),
+    'q_bible': (['The book on the', 'lectern is not', 'to be borrowed.'], ['O livro no', 'atril não se', 'empresta.']),
+    'q_font': (['Holy water is', 'blessed on', 'Sundays.'], ['Água benta é', 'abençoada', 'aos domingos.']),
+    'q_unwell': (['Unwell? See', 'Sister Veda.', 'Not the cook.'], ['Doente? Procure', 'a Irmã Veda.', 'Não o cozinheiro.']),
+    'q_keys': (['Keys return to', 'the hook. The', 'hook is watched.'], ['Chaves voltam ao', 'gancho. O gancho', 'é vigiado.']),
+    'q_cry': (['Crying is not', 'evidence.'], ['Choro não é', 'prova.']),
+    'q_water': (['One bucket a', 'prisoner. No', 'more.'], ['Um balde por', 'prisioneiro.', 'Não mais.']),
+    'q_confess': (['Confess early.', 'The line grows', 'by noon.'], ['Confesse cedo.', 'A fila cresce', 'ao meio-dia.']),
+    'q_quill': (['Quills are', 'sharpened on', 'Thursdays.'], ['Penas se afiam', 'às', 'quintas.']),
+    'q_dust': (['Dust the 1,000s', 'first. They are', 'oldest.'], ['Tire o pó dos', 'milhares primeiro.', 'São os mais velhos.']),
+    'q_copy': (['Copies are made.', 'Originals are', 'burned. Ask why.'], ['Faz-se cópia.', 'Originais são', 'queimados.']),
+    'q_map': (['The map is', 'not to scale.', 'The hills are.'], ['O mapa não está', 'em escala.', 'Os morros, sim.']),
+})
+LORE.notes['war'] += ['q_bunk', 'q_pay', 'q_powder', 'q_count', 'q_shot', 'q_rope']
+LORE.notes['service'] += ['q_scar', 'q_cold', 'q_bread', 'q_count', 'q_keys', 'q_lime']
+LORE.notes['holy'] += ['q_pray', 'q_vigil', 'q_bible', 'q_font', 'q_unwell', 'q_confess']
+LORE.notes['crypt'] += ['q_cry', 'q_water', 'q_keys', 'q_lime', 'q_rope', 'q_confess']
+LORE.notes['living'] += ['q_ledger', 'q_quill', 'q_dust', 'q_copy', 'q_map', 'q_unwell']
+LORE.note_div, LORE.note_cap, LORE.placard_div = 8, 30, 20
+
+
 LOOT = {
     'armoury': [pool([item('minecraft:iron_sword', 6), item('minecraft:iron_axe', 4), item('minecraft:crossbow', 6), item('minecraft:arrow', 12, 8, 24), item('minecraft:shield', 5),
                       item('minecraft:chainmail_chestplate', 4), item('minecraft:chainmail_helmet', 5), item('minecraft:chainmail_boots', 5), item('noctis:silver_shot', 8, 2, 8),

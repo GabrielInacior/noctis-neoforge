@@ -734,3 +734,20 @@ Seen (client, `docs/gallery/struct-p4-den-rooms-a.png`, `-b.png`, `-close-a.png`
 
 Not verified: the named chests' title in the container screen (`components.minecraft:custom_name` with a translate component; the client log shows no error, nobody opened one); the stakes in play (they stand on cave floor, they do not block walking); the frames on the message stones survive a reload.
 
+### Gallows Hill (gallows_fort), phase 4
+
+The rooms stay as phase 3 built them (barracks, stores, silverworks, archive, chapel, muster hall, laboratory, watch room, cells, interrogation, four round towers and two gatehouses). This pass says more on their walls: `LORE.note_div = 8`, `note_cap = 30`, `placard_div = 20`, 24 new notices (`q_*` in `tools/rich_gallows_fort.py`: bunk 14, pay day, powder, stakes counted twice, scars shown to the quartermaster, the stove for the sick, the ledger closed at dusk, lime in the ditch, bread, silver shot counted when fired, ropes, prayers at dawn and dusk, nine vigil candles, the lectern book not to be borrowed, holy water blessed on Sundays, "Unwell? See Sister Veda. Not the cook.", keys on the watched hook, crying is not evidence, one bucket a prisoner, quills sharpened on Thursdays, dust the thousands first, originals burned, the map not to scale), and the tower floors take the profile's notices (a note per 10 cells, up to 8).
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`, `--min-indoor 100`) | 39.4 | 72.1 |
+| furnishing / decor / containers per 1000 (benchmark) | 81.8 / 202.3 / 12.9 | 80.6 / 202.3 / 13.4 |
+| lights per 1000 (benchmark) | 82.9 | 82.2 |
+| bare share (benchmark) | 29.0% | 27.3% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 77.8, 38, 200, 25.9%, 94.8 | 76.6, 39, 345, 25.1%, 95.0 |
+| `walk_check` | 40 / 40 rooms, 0 of 91 containers lost | 40 / 40, 28 / 28 named, 0 of 92 |
+
+Seen (client, seed 26012026, fort at chunk -138,-193, 54 cameras, `docs/gallery/struct-p4-fort-a.png`, `-b.png`, `-c.png`): barracks with red runners, bunks, barrels and notices; the forge hall's sign and anvil stands; the laboratory's white runner, shelves and a standing placard ("The book on the lectern is not to be borrowed"); torture chamber with its red runner, hanging lanterns and standing placards ("Confess early. The line grows by noon."); tower notices ("Bunk 14: Pike. Snores. Do not wake.", "Duty roster on the left. Read it.", "Pay day is the first of the month. Not today."). **Weak:** the default cameras sit in a corner behind a prop in half the rooms (barracks, prison, chapel), three tower cameras ended outside the tower, the library and watch-room cameras ended outside the walls; the benchmark gain is signs, not new furniture, and notices repeat in the big rooms.
+
+Also in this commit: the asylum's `furniture_wall` 8 to 0 (see CHANGELOG).
+
