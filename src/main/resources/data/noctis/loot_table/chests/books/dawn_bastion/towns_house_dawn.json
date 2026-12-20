@@ -1,0 +1,214 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/towns/house_dawn"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Silver Issue Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.silver.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.silver.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.silver.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.silver.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.silver.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_bastion.vol.silver.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_bastion.vol.silver.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Orders Written by the Dead",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.6"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.orders.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_bastion.vol.orders.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_bastion.vol.orders.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Relief Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.6"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.relief.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_bastion.vol.relief.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_bastion.vol.relief.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Drill and Bolt",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.drill.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.drill.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.drill.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.drill.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.drill.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_bastion.vol.drill.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_bastion.vol.drill.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_bastion.vol.drill.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

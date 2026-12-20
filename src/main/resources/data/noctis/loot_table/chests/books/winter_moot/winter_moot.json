@@ -1,0 +1,67 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/winter_moot"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Round of the Stone",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.winter_moot.vol.stone.1"
+          },
+          {
+           "translate": "noctis.misc.winter_moot.vol.stone.2"
+          },
+          {
+           "translate": "noctis.misc.winter_moot.vol.stone.3"
+          },
+          {
+           "translate": "noctis.misc.winter_moot.vol.stone.4"
+          },
+          {
+           "translate": "noctis.misc.winter_moot.vol.stone.5"
+          },
+          {
+           "translate": "noctis.misc.winter_moot.vol.stone.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.winter_moot.vol.stone.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.winter_moot.vol.stone.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

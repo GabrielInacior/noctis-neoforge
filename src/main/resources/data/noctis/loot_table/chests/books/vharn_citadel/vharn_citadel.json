@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/vharn_citadel"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "What the Fire Forgot",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.forget.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.forget.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.forget.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.forget.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.forget.5"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.forget.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.forget.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.forget.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Oaths at the Anvil",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.anvil.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.anvil.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.anvil.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.anvil.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.anvil.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.anvil.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.anvil.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Drill of the Draugr",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.drill.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.drill.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Standing Spoon",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.stew.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.stew.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.stew.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.stew.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.stew.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.stew.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.stew.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

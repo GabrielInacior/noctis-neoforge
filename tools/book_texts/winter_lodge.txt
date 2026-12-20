@@ -1,0 +1,55 @@
+# Winter Lodge (Overworld): a wanderers' lodge; Keeper Ulla warms first and asks one thing (docs/LORE.md section 13). Lodges are the stops of Oona, Hesper, Dorcas and Lamb (section 5).
+
+=== wall  [hall]
+title: The Wall Register | O Registro da Parede
+author: Piet Lowe, wanderer | Piet Lowe, andarilho
+[en]
+THE WALL REGISTER
+Copied from the wall of the lodge, before the winter took the plaster
+
+Piet Lowe, passing through. Wanderers: sign the wall. A lodge is a roof and a rule. This is a copy of what was on the wall, so that something would be left of it.
+---
+"Wet boots by the fire." Under it, in four hands: "Wet boots by the fire." Wanderers are not original, but we are consistent.
+
+"The door is never barred. Never unwatched."
+---
+The watch was Ulla. I slept easily every night I was here and I did not sleep easily anywhere else.
+
+Names, in order of the wall. Anselm, going south. A woman who signed with a bird.
+---
+A man called Lamb, who signed three times, once for each night, and put a small tidy tick beside each. Someone who wrote only: "I was warm."
+
+Beneath all of them, in a neat low hand, a line that I think is the keeper's:
+---
+"Asked one thing. Kept the answer. Never repeated it."
+
+I was asked my one thing on the first night. I answered. I cannot tell you what I said. It has been taken off me as neatly as a wet coat, and I do not miss it.
+---
+Wood in, wood out. Two to a bed, wolves first. One pot, one ladle. Share.
+
+If you sign, sign small. The wall is for a great many.
+[pt]
+O REGISTRO DA PAREDE
+Copiado da parede do abrigo, antes que o inverno levasse o reboco
+
+Piet Lowe, de passagem. Andarilhos: assinem a parede. Um abrigo é um teto e uma regra. Esta é uma cópia do que havia na parede, para que algo dela ficasse.
+---
+"Botas molhadas junto ao fogo." Embaixo, em quatro letras: "Botas molhadas junto ao fogo." Andarilhos não são originais, mas somos consistentes.
+
+"A porta nunca é trancada. Nunca sem vigia."
+---
+A vigia era Ulla. Dormi tranquilo todas as noites que passei aqui e não dormi tranquilo em nenhum outro lugar.
+
+Nomes, na ordem da parede. Anselm, rumo ao sul. Uma mulher que assinou com um pássaro.
+---
+Um homem chamado Lamb, que assinou três vezes, uma por noite, e pôs um pequeno traço arrumado ao lado de cada. Alguém que escreveu apenas: "Estive aquecido."
+
+Abaixo de todos, numa letra baixa e limpa, uma linha que acho que é da guardiã:
+---
+"Perguntei uma coisa. Guardei a resposta. Nunca a repeti."
+
+Fizeram-me minha pergunta na primeira noite. Respondi. Não sei dizer o que falei. Foi tirado de mim tão limpo quanto um casaco molhado, e não sinto falta.
+---
+Lenha que entra, lenha que sai. Dois por cama, lobos primeiro. Uma panela, uma concha. Dividam.
+
+Se assinar, assine pequeno. A parede é para muitos.

@@ -73,7 +73,9 @@ final class CastleWalk {
         var acc = net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.fromItem(stack);
         if (acc == null) { System.out.println("NOCTIS BOOK not a book " + v.name()); return; }
         mc.setScreen(new net.minecraft.client.gui.screens.inventory.BookViewScreen(acc));
-        System.out.println("NOCTIS BOOK " + v.name() + " pages=" + acc.getPageCount() + " at " + at.getX() + "," + at.getY() + "," + at.getZ());
+        System.out.println("NOCTIS BOOK " + v.name() + " pages=" + acc.getPageCount() + " at " + at.getX() + "," + at.getY() + "," + at.getZ()
+            + " name=[" + stack.getHoverName().getString() + "] lang=" + mc.options.languageCode + " lore=" + stack.getOrDefault(net.minecraft.core.component.DataComponents.LORE, net.minecraft.world.item.component.ItemLore.EMPTY).lines().stream().map(net.minecraft.network.chat.Component::getString).toList()
+            + " title=[" + stack.getOrDefault(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, net.minecraft.world.item.component.WrittenBookContent.EMPTY).title().raw() + "]");
       });
     });
   }

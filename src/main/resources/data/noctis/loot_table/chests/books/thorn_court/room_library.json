@@ -1,0 +1,220 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/room_library"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Rose Register",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.1"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.2"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.3"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.4"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.5"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.6"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.7"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.roses.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thorn_court.vol.roses.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thorn_court.vol.roses.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Guest-Room Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.1"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.2"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.3"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.4"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.5"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.6"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.guestroom.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thorn_court.vol.guestroom.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thorn_court.vol.guestroom.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Gifts Awaiting Thanks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thorn_court.vol.gifts.1"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.gifts.2"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.gifts.3"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.gifts.4"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.gifts.5"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.gifts.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thorn_court.vol.gifts.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thorn_court.vol.gifts.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Dark Supper",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thorn_court.vol.suppers.1"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.suppers.2"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.suppers.3"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.suppers.4"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.suppers.5"
+          },
+          {
+           "translate": "noctis.misc.thorn_court.vol.suppers.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thorn_court.vol.suppers.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thorn_court.vol.suppers.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

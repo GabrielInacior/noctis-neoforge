@@ -1,0 +1,302 @@
+# Gunwarden Watchtower (Overworld, Gunwardens): Marshal Dorcas Reed's tower; she is "away" or on the roof (wanderer Elder; docs/LORE.md section 5 and 13). One shot, the right thing; wildflowers on the north sill with small claw marks beneath, left alone.
+# The authored books (Reed's On the Shot and Range Cards; Gunner Tam's watch, wind and powder books) stay. These volumes: the roof spotter, the drill-gunner, the sill, the kettle, a recruit's notebook, the silver ball.
+
+=== roof  [hall]
+title: Notes from the Roof | Notas do Telhado
+author: Spotter Adair Loch | Observador Adair Loch
+[en]
+NOTES FROM THE ROOF
+The spotter's chair, the north parapet
+
+Adair Loch, spotter. Reed is on the roof. Do not startle her. The lamp is lit for travellers, and for her.
+---
+THE STAIRS. A hundred and four from the yard to the roof door. Thirty-one on the first flight, because the builder was a man of strong opinions. Count them; they count you. Do not lean on the parapet. It is old, and so is the man who says it is safe.
+---
+On the hundred and fourth, stop. Let your breath settle. She will know you are there. She will not turn.
+
+WHAT SHE DOES. Nothing, for most of the night. She sits by the north parapet with the rifle across her knees and watches the road.
+---
+When something moves she is utterly still. When nothing moves she is utterly still. I have tried to tell the difference and I cannot.
+
+The wind tells you first. Listen. She listens better than the wind speaks.
+---
+Keep your voice down: sound carries to the pass.
+
+ONCE a figure came to the bend of the road at the third hour, walking slowly, not hunting. The sights were on it for four minutes. I stopped breathing at the second.
+---
+Reed lowered the rifle. "Not tonight," she said. I asked how she knew. "I did not know. I did not have to." She drank her tea and said no more.
+
+Wait. Then wait more. It is the whole of the craft and I have been at it eight winters.
+---
+The best shot I ever saw was the one she did not take. I wrote the date, and the hour, and I keep that page in my left boot.
+[pt]
+NOTAS DO TELHADO
+A cadeira do observador, o parapeito norte
+
+Adair Loch, observador. Reed está no telhado. Não a assuste. A lâmpada é acesa para os viajantes, e para ela.
+---
+OS DEGRAUS. Cento e quatro do pátio à porta do telhado. Trinta e um no primeiro lance, porque o construtor era homem de opiniões firmes. Conte-os; eles contam você. Não se apoie no parapeito. É velho, e quem diz que é seguro também.
+---
+No cento e quatro, pare. Deixe o fôlego assentar. Ela saberá que você está aí. Não se virará.
+
+O QUE ELA FAZ. Nada, na maior parte da noite. Senta junto ao parapeito norte com o rifle sobre os joelhos e vigia a estrada.
+---
+Quando algo se move, fica completamente imóvel. Quando nada se move, fica completamente imóvel. Tentei notar a diferença e não consigo.
+
+O vento avisa primeiro. Escute. Ela escuta melhor do que o vento fala.
+---
+Fale baixo: o som chega ao desfiladeiro.
+
+UMA VEZ um vulto chegou à curva da estrada na terceira hora, andando devagar, sem caçar. A mira ficou nele por quatro minutos. Parei de respirar no segundo.
+---
+Reed baixou o rifle. "Hoje não," disse. Perguntei como sabia. "Não sabia. Não precisei." Bebeu o chá e não disse mais.
+
+Espere. Depois espere mais. É todo o ofício e estou nele há oito invernos.
+---
+O melhor tiro que vi foi o que ela não deu. Anotei a data e a hora, e guardo essa página na bota esquerda.
+
+=== breath  [war hall]
+title: Breath and Trigger | Fôlego e Gatilho
+author: Drill-gunner Bryce Tallow | Instrutor de Tiro Bryce Tallow
+[en]
+BREATH AND TRIGGER
+The drills of the lower range
+
+Bryce Tallow, drill-gunner. Breathe out. Then squeeze. Check the sight. Check it again. Hands steady, powder dry, flint sharp. Targets are paper. Practice is not.
+---
+THE SEQUENCE. One, load on the wall, never in the yard. Two, settle the cheek. Three, breathe in, breathe out, and at the bottom of the breath, stop. Four, squeeze, do not pull. Five, afterwards, do not look at the target. Look at the sky.
+---
+The sky is the only honest witness a gunwarden has.
+
+RIFLES stay on the rack. Loaded on the wall.
+---
+I have shot a man in the leg in my time with a rifle loaded in the hall, and I would like it noted that he forgave me, and that I did not forgive myself, and that the second fact is the more instructive.
+---
+DO NOT SHOOT what you cannot name. I tell recruits this and they ask for a list. There is no list. A name is the thing you know about it that is not its shape. If all you know is the shape, wait for more.
+
+The wind tells you first. The light tells you second.
+---
+The name tells you last, and if it does not come, you have been spared.
+
+THE LAST LESSON. After the final drill I ask each recruit to put the rifle down, unloaded, and walk out of the range without it. Most turn back at the door. A few do not.
+---
+Those are the ones Reed takes to the roof.
+[pt]
+FÔLEGO E GATILHO
+Os treinos do campo baixo
+
+Bryce Tallow, instrutor de tiro. Expire. Depois aperte. Confira a mira. Confira de novo. Mãos firmes, pólvora seca, pederneira afiada. Alvos são de papel. O treino não é.
+---
+A SEQUÊNCIA. Um, carregue na muralha, nunca no pátio. Dois, assente a face. Três, inspire, expire, e no fundo da expiração, pare. Quatro, aperte, não puxe. Cinco, depois, não olhe o alvo. Olhe o céu.
+---
+O céu é a única testemunha honesta de um Gunwarden.
+
+RIFLES ficam no suporte. Carregados na muralha.
+---
+Já acertei um homem na perna com um rifle carregado no salão, e quero que conste que ele me perdoou, que eu não me perdoei, e que o segundo fato é o mais instrutivo.
+---
+NÃO ATIRE no que não sabe nomear. Digo isso aos recrutas e pedem uma lista. Não há lista. Um nome é o que você sabe do alvo que não é a forma dele. Se só sabe a forma, espere mais.
+
+O vento avisa primeiro. A luz, em segundo.
+---
+O nome, por último, e se não vier, você foi poupado.
+
+A ÚLTIMA LIÇÃO. Depois do último treino peço a cada recruta que ponha o rifle no chão, descarregado, e saia do campo sem ele. A maioria volta à porta. Alguns não.
+---
+Esses são os que Reed leva ao telhado.
+
+=== silverball  [war]
+title: The Silver Ball | A Bala de Prata
+author: Gunwarden Sabine Orrick | Gunwarden Sabine Orrick
+[en]
+THE SILVER BALL
+One per shooter, one per night
+---
+Sabine Orrick, gunwarden. Silver ball: one per shooter, one per night. Counted in the evening, counted back in the morning. If you fire it, the Marshal will ask you to say what it was. If you do not, she will ask you why not.
+---
+THE WEIGHT. A silver ball is no heavier than lead, but it feels heavier, and so it should. A man who carries lead carries a tool. A man who carries silver carries a decision.
+---
+I carry mine in a twist of cloth against the left ribs. I know exactly where it is every moment of the night, like a second pulse.
+
+THE RULE is old and has one exception, and the exception is not written.
+---
+It was told to me on the roof by Reed herself, with the lamp turned low: "If you fire it, fire for the thing, not the fear. If you are not sure which, keep it."
+
+In nine winters I have returned the ball every morning. I am not ashamed of it.
+---
+A DREAM I have written down. I am at the north parapet and the ball is in my palm and there is a small grey shape on the sill, among the flowers, looking at me. It does not move. It wants nothing. I wake before I decide.
+
+I do not tell the Marshal.
+---
+She has her own sill.
+
+SPARE POWDER, a spare flint, and nothing else. Lead, powder, patches. If you want more than that you are asking the tower for something it does not have, and the tower will answer, in its way, by taking what you do.
+[pt]
+A BALA DE PRATA
+Uma por atirador, uma por noite
+---
+Sabine Orrick, gunwarden. Bala de prata: uma por atirador, uma por noite. Contada à noite, devolvida de manhã. Se você a dispara, a Marechal pede que diga o que era. Se não, pergunta por quê.
+---
+O PESO. Uma bala de prata não pesa mais que uma de chumbo, mas parece pesar, e deve. Quem carrega chumbo carrega uma ferramenta. Quem carrega prata carrega uma decisão.
+---
+Carrego a minha num trapo contra as costelas esquerdas. Sei exatamente onde está a cada instante da noite, como um segundo pulso.
+
+A REGRA é antiga e tem uma exceção, e a exceção não está escrita.
+---
+Contou-me no telhado a própria Reed, com a lâmpada baixa: "Se atirar, atire pela coisa, não pelo medo. Se não sabe qual, guarde."
+
+Em nove invernos devolvi a bala toda manhã. Não me envergonho.
+---
+UM SONHO que anotei. Estou no parapeito norte e a bala está na palma e há uma pequena forma cinza no peitoril, entre as flores, olhando para mim. Não se mexe. Não quer nada. Acordo antes de decidir.
+
+Não conto à Marechal.
+---
+Ela tem seu próprio peitoril.
+
+PÓLVORA E PEDERNEIRA de reserva, e nada mais. Chumbo, pólvora, buchas. Se você quer mais do que isso, pede à torre algo que ela não tem, e a torre responderá, a seu modo, tomando o que você tem.
+
+=== sill  [hall]
+title: The North Sill | O Peitoril Norte
+author: Mender Hettie Brant | Zeladora Hettie Brant
+[en]
+THE NORTH SILL
+A cleaner's account, not to be read to the Marshal
+
+Hettie Brant, mender of the tower. A flower on the north sill. Do not move it. I dust round it. Every cleaner who has held this post has dusted round it, and none was told to.
+---
+THE FLOWERS are small, blue and white, and they do not wilt. I have never seen them replaced, nor watered, nor wrapped. The petals are the same on a dry day as on a wet. In frost they bend, as living things do, and in the morning they have straightened.
+---
+I have a theory. It is a bad one. I will not write it.
+
+THE MARKS under them are low on the stone, three short scratches, close together, as a small hand would make climbing up to look. I measured them once.
+---
+They are the width of a child's fingers. They are not a child's fingers.
+
+I do not clean them. They are not dirt.
+
+THE MARSHAL comes to the sill at dawn when the others are at breakfast.
+---
+She stands very still, looking at the flowers. Once I saw her lift one hand, and lower it, and say a word that sounded like a name.
+
+I withdrew to the stairs. I am a mender. I mend. There are some things a person should be left to break.
+---
+KEEP your voice down. Sound carries to the pass, and some things in the pass are listening for it. If you must speak, speak to the sill. I do, sometimes. It is better than most of the men I have worked for.
+[pt]
+O PEITORIL NORTE
+O relato de uma zeladora, para não ser lido à Marechal
+
+Hettie Brant, zeladora da torre. Uma flor no peitoril norte. Não a mova. Espano ao redor. Toda zeladora que teve este posto espanou ao redor, e nenhuma foi mandada.
+---
+AS FLORES são pequenas, azuis e brancas, e não murcham. Nunca vi trocadas, nem regadas, nem embrulhadas. As pétalas são iguais em dia seco e em dia molhado. Na geada se curvam, como os seres vivos, e de manhã se endireitaram.
+---
+Tenho uma teoria. É ruim. Não a escreverei.
+
+AS MARCAS sob elas são baixas na pedra, três arranhões curtos, juntos, como faria uma mão pequena ao subir para olhar. Medi uma vez.
+---
+Têm a largura de dedos de criança. Não são dedos de criança.
+
+Não as limpo. Não são sujeira.
+
+A MARECHAL vem ao peitoril ao amanhecer, quando os outros tomam o desjejum.
+---
+Fica muito quieta, olhando as flores. Uma vez a vi erguer uma mão, baixá-la e dizer uma palavra que soou como um nome.
+
+Recuei para a escada. Sou zeladora. Conserto. Há coisas que uma pessoa deve ficar livre para quebrar.
+---
+FALE BAIXO. O som chega ao desfiladeiro, e algumas coisas lá estão atentas a ele. Se precisar falar, fale ao peitoril. Eu falo, às vezes. É melhor do que a maioria dos homens para quem trabalhei.
+
+=== kettle  [feast sleep]
+title: The Kettle Rota | A Escala da Chaleira
+author: Cook-gunner Maisie Coll | Cozinheira-atiradora Maisie Coll
+[en]
+THE KETTLE ROTA
+Eat while it is quiet
+
+Maisie Coll, cook and gunner, in that order on days and the reverse at night. Eat while it is quiet. Tea is hot: do not spill on the map. Sleep light. Wake easy. Bunk by watch. Boots on.
+---
+THE TEA. Seventeen cups in the morning, three of them for the roof, left at the top of the stair and never seen to be taken. The cups return washed. I stopped asking who. The tea is better since.
+---
+I put one extra sugar in the last cup. It comes back with a small flower in the saucer. I have six.
+
+THE BUNKS. Three watches, three rows. First watch sleeps while the second keeps the wall, third watch dreams of the first.
+---
+I have slept in all three. The third is the best, and the worst, because it is the only one with a window.
+
+Sleep light. It is not a fault. It is the craft.
+
+THE KITCHEN has one rule and it is mine. Nobody eats on the wall.
+---
+Food on the wall is a reason to look down. If a gunwarden must eat at the post, she eats a biscuit, and she eats it looking at the road, and she does not enjoy it.
+
+I have been told this makes me unpopular. I have been told it by men with full stomachs.
+---
+If you are here for the winter, learn the kettle. It sings a note a quarter-tone flat when the north wind turns. It has sung that note four times in my years. Twice, there was a shape at the treeline. I do not say they are connected. I say I have never boiled it dry.
+[pt]
+A ESCALA DA CHALEIRA
+Coma enquanto está quieto
+
+Maisie Coll, cozinheira e atiradora, nessa ordem de dia e o inverso à noite. Coma enquanto está quieto. O chá está quente: não derrame no mapa. Durma leve. Acorde fácil. Beliche por turno. Botas calçadas.
+---
+O CHÁ. Dezessete xícaras de manhã, três delas para o telhado, deixadas no alto da escada e nunca vistas sendo levadas. As xícaras voltam lavadas. Parei de perguntar quem. O chá melhorou desde então.
+---
+Ponho um açúcar a mais na última xícara. Volta com uma florzinha no pires. Tenho seis.
+
+OS BELICHES. Três turnos, três fileiras. O primeiro dorme enquanto o segundo guarda a muralha, o terceiro sonha com o primeiro.
+---
+Dormi nos três. O terceiro é o melhor, e o pior, porque é o único com janela.
+
+Durma leve. Não é defeito. É o ofício.
+
+A COZINHA tem uma regra e é minha. Ninguém come na muralha.
+---
+Comida na muralha é motivo para olhar para baixo. Se uma gunwarden precisa comer no posto, come um biscoito, olhando a estrada, sem apreciar.
+
+Disseram-me que isso me torna impopular. Disseram homens de barriga cheia.
+---
+Se está aqui para o inverno, aprenda a chaleira. Ela canta uma nota um quarto de tom abaixo quando vira o vento norte. Cantou assim quatro vezes em meus anos. Duas, havia um vulto na orla do bosque. Não digo que estão ligados. Digo que nunca a deixei ferver seca.
+
+=== notebook  [study]
+title: A Recruit's Notebook | Caderno de um Recruta
+author: Recruit Pol Nestor | Recruta Pol Nestor
+[en]
+A RECRUIT'S NOTEBOOK
+Wind, light, distance. In that order.
+
+Pol Nestor, recruit, first month. I have been told to write down what I am taught, so that I will know later what I thought then. This is mine. It is not very good.
+---
+Day four. Wind, light, distance. In that order. I asked why not distance first. Gunner Tam said, "Because distance is just arithmetic, and arithmetic does not lie to you. Wind does." I wrote that on my hand.
+---
+Day nine. Held the rifle for an hour without firing. My arms shook. Reed watched from the stair and said nothing. Afterwards she said, "Good. You are afraid of it. Keep that."
+---
+Day fourteen. First shot at paper, eighty paces, hit the stump instead. Laughed. Tallow did not laugh. He said, "Now do it again, and again, until you are bored." I did. I was. It was the best thing anyone has taught me.
+---
+Day nineteen. On the roof for the first time. I did not speak. I did not need to. The Marshal was already looking at me. The roof is colder than the yard by one coat. I brought two and wished for three.
+---
+Day twenty-six. I asked Reed what she is waiting for. She said, "The right thing." I asked what that is. She said, "I will know." I asked what happens if she does not. She said, "Then I have spent my life well."
+---
+I think she meant it. I think that is the saddest and the most beautiful thing I have heard.
+
+Day thirty. Marksman test tomorrow. I am afraid. I am keeping it.
+---
+I have put the notebook under my pillow, which is a thing that recruits do, and I will not write on it again until I am something else.
+[pt]
+CADERNO DE UM RECRUTA
+Vento, luz, distância. Nessa ordem.
+
+Pol Nestor, recruta, primeiro mês. Mandaram-me anotar o que me ensinam, para saber depois o que pensava então. Este é o meu. Não é muito bom.
+---
+Dia quatro. Vento, luz, distância. Nessa ordem. Perguntei por que não distância primeiro. O Artilheiro Tam disse: "Porque distância é só aritmética, e aritmética não mente. O vento mente." Escrevi na mão.
+---
+Dia nove. Segurei o rifle por uma hora sem atirar. Os braços tremeram. Reed olhava da escada e não disse nada. Depois disse: "Bom. Tem medo dele. Guarde isso."
+---
+Dia quatorze. Primeiro tiro no papel, oitenta passos, acertei o toco. Ri. Tallow não riu. Disse: "Agora faça de novo, e de novo, até se entediar." Fiz. Entediei-me. Foi a melhor coisa que alguém me ensinou.
+---
+Dia dezenove. No telhado pela primeira vez. Não falei. Não precisei. A Marechal já me olhava. O telhado é mais frio que o pátio por um casaco. Levei dois e quis três.
+---
+Dia vinte e seis. Perguntei a Reed o que ela espera. Disse: "A coisa certa." Perguntei qual é. Disse: "Saberei." Perguntei o que acontece se não souber. Disse: "Então gastei bem a vida."
+---
+Acho que falava sério. Acho que é a coisa mais triste e mais bela que já ouvi.
+
+Dia trinta. Teste de atirador amanhã. Tenho medo. Estou guardando.
+---
+Pus o caderno sob o travesseiro, o que recrutas fazem, e não escreverei nele até ser outra coisa.

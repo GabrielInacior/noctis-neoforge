@@ -1,0 +1,511 @@
+# Gallows Fort (Dawn Order, dungeon engine): barracks, quartermaster, silverworks, Archive of the Fires (Ledgers 1 to 3008), chapel, muster hall, dispensary, watch room, holding cells ("Not guilty until counted"), interrogation ("The Order asks twice"), gunwardens, powder store, marksmen, bell tower, witchfinder tower, silver vault, gatehouse, portcullis winch.
+# Sets: war (barracks/muster/watch/marksmen/powder), service (quartermaster/silverworks/dispensary/vault), holy (chapel/bell), crypt (cells and interrogation), living (archive and scriptorium).
+# Authored profile books (rota, quartermaster, silver, ledger, sermon, muster, dispenser, orders, jailer, witchfinder, gunwarden, bell, gate) stay. These add other hands.
+
+=== barracks  [war]
+title: The Bunk Book | O Livro dos Beliches
+author: Corporal Hollis Venn | Cabo Hollis Venn
+[en]
+THE BUNK BOOK
+Barracks of the fort, lower hall
+
+Hollis Venn, corporal. One bunk, one trunk, one prayer. Boots at the foot. Lights out at the ninth bell. If you snore, you are posted to the gate, where the wind will cover for you.
+---
+THE ROW. Sixty bunks, fifty-one men. The nine empty ones are not for new recruits. They are not for anyone. We make them each morning with the others, tight corners, a fold at the head, and nobody has ever been told to.
+---
+Nobody sleeps in them. A man tried, once, on a cold night. He moved back by dawn and would not say why.
+
+THE TRUNKS hold a spare shirt, a spare vow, and whatever a man cannot say aloud.
+---
+Inspection is on Sundays and consists of the sergeant looking at each trunk and not opening it. It is the most respectful thing the Order does.
+
+I have seen a trunk with nothing in it but a child's shoe. I said, "Good order." The sergeant said, "Aye."
+---
+THE HOURS. Dawn muster, noon drill, dusk silver count, ninth bell lights out. In between we eat, clean, and wait to be told what we are guarding. It has never been explained. It has never been needed. The fort is the thing, and the thing is the fort.
+---
+A BEDTIME RULE of mine. Before you sleep, say the number to yourself, the one painted over the Archive door. Three thousand and eight. You do not have to think about it. You only have to be able to say it.
+---
+In my experience the men who can say it sleep, and the men who cannot do not, and the rest of the Order is made of the second kind.
+[pt]
+O LIVRO DOS BELICHES
+Caserna do forte, salão baixo
+
+Hollis Venn, cabo. Um beliche, um baú, uma prece. Botas ao pé. Luzes apagadas ao nono sino. Quem ronca é posto no portão, onde o vento o encobre.
+---
+A FILEIRA. Sessenta beliches, cinquenta e um homens. Os nove vazios não são para recrutas. Não são para ninguém. Fazemos todos os dias com os outros, cantos firmes, uma dobra à cabeceira, e nunca mandaram.
+---
+Ninguém dorme neles. Um homem tentou, uma vez, numa noite fria. Voltou ao seu antes do amanhecer e não quis dizer por quê.
+
+OS BAÚS guardam uma camisa de reserva, um voto de reserva e o que o homem não consegue dizer em voz alta.
+---
+A inspeção é aos domingos e consiste no sargento olhar cada baú e não abrir. É o gesto mais respeitoso da Ordem.
+
+Já vi um baú sem nada além de um sapato de criança. Disse: "Em ordem." O sargento disse: "Sim."
+---
+AS HORAS. Chamada ao amanhecer, exercício ao meio-dia, contagem da prata ao anoitecer, luzes apagadas ao nono sino. Entre isso comemos, limpamos e esperamos que digam o que guardamos. Nunca foi explicado. Nunca foi preciso. O forte é a coisa, e a coisa é o forte.
+---
+UMA REGRA minha para dormir. Antes de dormir, diga o número a si mesmo, o que está pintado sobre a porta do Arquivo. Três mil e oito. Não precisa pensar. Só precisa conseguir dizer.
+---
+Na minha experiência quem consegue dizer dorme, quem não consegue não dorme, e o resto da Ordem é feito do segundo tipo.
+
+=== marksmen  [war]
+title: The Marksmen's Wall | A Muralha dos Atiradores
+author: Marksman Jude Casper | Atirador Jude Casper
+[en]
+THE MARKSMEN'S WALL
+Firing step, east curtain
+
+Jude Casper, marksman. Wind, light, distance: in that order, always. The Gunwardens, who share our wall, say it with more poetry. I say it with more practice.
+---
+THE STEP. A ledge of stone, two paces wide, waist-high parapet, and loopholes the width of a hand. Eleven marksmen on the east curtain. A man is posted by the draught that finds him, since the draught decides what the bullet will do.
+---
+Do not squint. A squint is a man deciding in advance. Let the target arrive.
+
+THE SILVER is counted into your hand at dusk, one ball, and counted out of it at dawn. If it is gone, you say at what. If at nothing, you say why.
+---
+The Order forgives the first and studies the second.
+
+My ball is in a leather twist against my chest. I know it by weight. I have never fired it.
+
+THE GUNWARDENS across the yard are a different breed.
+---
+Quiet, a little odd, and they leave tea on the parapet for no one. The rifle-woman in the grey coat, the one who passes through in autumn, says our whole trade is the pause before the shot. I say it is the shot. We have not resolved it.
+---
+A NIGHT in the third week of frost, a light moved on the road below. A man on the step beside me raised his rifle. I said, "Wait." He said, "For what?" I said, "For it to be more than a light." It was a lantern, on a cart, with a child on the seat.
+---
+He lowered the rifle. We did not speak of it. Eleven men on a wall, and ten of us looked at our boots.
+[pt]
+A MURALHA DOS ATIRADORES
+Banqueta de tiro, cortina leste
+
+Jude Casper, atirador. Vento, luz, distância: nessa ordem, sempre. Os Gunwardens, que dividem nossa muralha, dizem com mais poesia. Eu digo com mais prática.
+---
+A BANQUETA. Uma saliência de pedra, dois passos de largura, parapeito à cintura e seteiras da largura de uma mão. Onze atiradores na cortina leste. O homem é posto pela corrente de ar que o acha, pois a corrente decide o que a bala fará.
+---
+Não franza. Franzir é o homem decidindo de antemão. Deixe o alvo chegar.
+
+A PRATA é contada em sua mão ao anoitecer, uma bala, e contada de volta ao amanhecer. Se sumiu, diga em quê. Se em nada, diga por quê.
+---
+A Ordem perdoa a primeira e estuda a segunda.
+
+Minha bala está num trapo de couro contra o peito. Conheço pelo peso. Nunca disparei.
+
+OS GUNWARDENS do outro lado do pátio são outra raça.
+---
+Quietos, meio estranhos, deixam chá no parapeito para ninguém. A mulher do rifle de casaco cinza, a que passa no outono, diz que todo o nosso ofício é a pausa antes do tiro. Eu digo que é o tiro. Não resolvemos.
+---
+UMA NOITE na terceira semana de geada, uma luz se mexeu na estrada lá embaixo. O homem ao meu lado ergueu o rifle. Eu disse: "Espere." Ele perguntou: "Pelo quê?" Respondi: "Até ser mais que uma luz." Era uma lanterna, numa carroça, com uma criança no banco.
+---
+Ele baixou o rifle. Não falamos disso. Onze homens numa muralha, e dez de nós olharam as botas.
+
+=== powder  [war service]
+title: The Powder Store Count | A Contagem da Pólvora
+author: Powder-keeper Ambrose Teel | Paioleiro Ambrose Teel
+[en]
+THE POWDER STORE COUNT
+No flame past the green door
+---
+Ambrose Teel, powder-keeper. No flame past the green door. No iron past the green door. No quarrel past the green door either, and the Order has pointed out that this is not the usual list. It is mine.
+---
+THE KEGS. Forty, in sand, each on a wooden cradle, each chalked with a date and a number. The oldest are a decade old and as good as the day they were packed, which is more than I can say for the men who packed them.
+---
+Wet powder is the fort's one real enemy. Not the siege. Not the dark. The damp.
+
+MY SHOES are felt, because iron nails strike sparks. I have worn felt for nineteen years and have not had a spark.
+---
+I mention it because the sergeant calls it fussy, and the sergeant has still all his fingers and I will not say how.
+
+I count each keg by touching it. If it is warm, I leave. I have left twice.
+---
+THE OTHER STORE is the small chest in the back wall. It holds silver for the Gunwardens, balls cast in a mould the shape of a tear. I do not touch it. A man who touches silver for the Gunwardens is a man who ends up asked to do their business, and I would rather count kegs.
+---
+The chest sometimes hums. I have been told this is the draught.
+
+LAST ENTRY. At the turn of winter I found a handful of wildflowers on the lid of a keg. Small, blue, and soaked in dew, on a store where nothing grows. I did not move them. Nobody has owned to leaving them.
+---
+I count the kegs, and I count the flowers, and I note the difference, and it is always the same: one.
+[pt]
+A CONTAGEM DA PÓLVORA
+Nenhuma chama além da porta verde
+---
+Ambrose Teel, paioleiro. Nenhuma chama além da porta verde. Nenhum ferro além da porta verde. Nenhum virote além da porta verde também, e a Ordem notou que esta não é a lista usual. É a minha.
+---
+OS BARRIS. Quarenta, na areia, cada um num berço de madeira, cada um marcado a giz com data e número. Os mais velhos têm uma década e estão tão bons quanto no dia em que foram empacotados, o que é mais do que posso dizer dos homens que os empacotaram.
+---
+Pólvora molhada é o único inimigo real do forte. Não o cerco. Não o escuro. A umidade.
+
+MEUS SAPATOS são de feltro, porque pregos de ferro fazem faísca. Uso feltro há dezenove anos e nunca tive uma.
+---
+Menciono porque o sargento chama de frescura, e o sargento ainda tem todos os dedos e não direi como.
+
+Conto cada barril tocando nele. Se está morno, saio. Saí duas vezes.
+---
+O OUTRO DEPÓSITO é o baú pequeno na parede dos fundos. Guarda prata para os Gunwardens, balas fundidas num molde em forma de lágrima. Não toco. Quem toca prata dos Gunwardens acaba pedido para os negócios deles, e prefiro contar barris.
+---
+O baú às vezes zumbe. Disseram que é a corrente de ar.
+
+ÚLTIMA ENTRADA. No virar do inverno achei um punhado de flores silvestres na tampa de um barril. Pequenas, azuis, molhadas de orvalho, num depósito onde nada cresce. Não mexi. Ninguém assumiu.
+---
+Conto os barris, e conto as flores, e anoto a diferença, e é sempre a mesma: uma.
+
+=== dispensary  [service]
+title: The Dispensary Shelf | A Prateleira da Botica
+author: Apothecary Lorne Pascoe | Boticário Lorne Pascoe
+[en]
+THE DISPENSARY SHELF
+Salves, draughts and a second opinion
+
+Lorne Pascoe, apothecary. Salves on the left, draughts on the right, silver water in the middle and not for drinking. Each jar is labelled by the hand of the last man who was wrong about it.
+---
+THE CUSTOM of the fort. A man who is hurt comes to the dispensary before the chaplain, so that his body is mended before his soul is asked. The Order thinks this backwards. The chaplain, who has more sense than the Order, does not.
+---
+I treat sprains, splinters, chilblains and, once a season, a man who has fallen in love. There is no jar for the last. I give him tea.
+
+THE DRAUGHT FOR SLEEP is mostly poppy, mostly harmless, and issued by the spoon.
+---
+It is for the men from the cells, the turnkeys, the clerks of the Archive. They come at night and say nothing and I hand them the spoon and I say nothing and that is the whole of our conversation.
+---
+The Archive clerks take the most. I have stopped being surprised.
+
+SILVER WATER is a thin brine over a silver coin, for washing wounds from the Order's enemies. I have been told it clears the wound of what is not meant to heal.
+---
+I wash wounds. I have not seen what it clears. I note that my hands are very cold afterwards, which may be the water.
+
+A SECOND OPINION. If a man is brought in from the cells, I treat him as I would any man. I record his hurts in the chart.
+---
+The chart goes to the jailer, and the jailer takes it to the chaplain, and what the chaplain does with it I do not know. I do know that three times, a prisoner I treated was not in the cell the following week. I have chosen to believe he was released.
+[pt]
+A PRATELEIRA DA BOTICA
+Unguentos, poções e uma segunda opinião
+
+Lorne Pascoe, boticário. Unguentos à esquerda, poções à direita, água de prata no meio e não para beber. Cada pote é rotulado pela mão do último homem que errou sobre ele.
+---
+O COSTUME do forte. O homem ferido vai à botica antes do capelão, para que o corpo seja consertado antes de a alma ser perguntada. A Ordem acha o contrário. O capelão, que tem mais juízo que a Ordem, não.
+---
+Trato entorses, farpas, frieiras e, uma vez por estação, um homem que se apaixonou. Não há pote para o último. Dou chá.
+
+A POÇÃO DO SONO é quase só papoula, quase inofensiva, entregue em colher.
+---
+É para os homens das celas, os carcereiros, os escrivães do Arquivo. Vêm à noite e não dizem nada e eu lhes dou a colher e não digo nada e essa é toda a nossa conversa.
+---
+Os escrivães do Arquivo tomam mais. Parei de me surpreender.
+
+A ÁGUA DE PRATA é uma salmoura rala sobre uma moeda de prata, para lavar ferimentos de inimigos da Ordem. Disseram que limpa a ferida do que não deve sarar.
+---
+Lavo feridas. Não vi o que limpa. Noto que minhas mãos ficam muito frias depois, o que pode ser a água.
+
+UMA SEGUNDA OPINIÃO. Se trazem um homem das celas, trato como a qualquer homem. Anoto suas feridas na ficha.
+---
+A ficha vai ao carcereiro, o carcereiro leva ao capelão, e o que o capelão faz com ela não sei. Sei que três vezes um prisioneiro que tratei não estava na cela na semana seguinte. Escolhi acreditar que foi solto.
+
+=== vault  [service war]
+title: The Silver Vault Key | A Chave do Cofre de Prata
+author: Vault-warden Priscilla Garn | Guardiã do Cofre Priscilla Garn
+[en]
+THE SILVER VAULT KEY
+Three keys, three hands, one door
+
+Priscilla Garn, vault-warden. Three keys, three hands, one door. I hold the middle key, which is the heaviest, though they are made alike. That is the whole of what I may say.
+---
+THE DOOR. Iron, banded with silver, and silent on its hinges. It was oiled the day the fort was raised and has not been oiled since, and I do not know how that is possible. When it opens, there is a smell of cold metal, like a coin held in the mouth.
+---
+I go in twice a day, at the second bell and the ninth. I touch nothing. I count.
+
+WHAT IS INSIDE I may list: bars, shot, shields, and a small casket of rings the Order does not call jewellery.
+---
+The casket has a lock of its own. The key is not among my three.
+
+Once the casket was open an inch. I closed it. I wrote "closed" in the book. I have not written anything since about the casket.
+---
+THE ROLL says the vault holds three hundred bars. I count three hundred and one. Each morning I report it, and each morning I am told the Quartermaster will look into it, and each morning the Quartermaster looks into it and finds three hundred.
+---
+I have begun to think the extra bar is not silver, and does not want to be counted.
+
+THE LAST RULE. Never go in at night. Not for fire, not for siege. The bell of the fort may sound, the gate may fall, the sky may break: you wait for the second bell.
+---
+Whoever wrote that rule was afraid of something and did not say what. I follow it without needing to know.
+[pt]
+A CHAVE DO COFRE DE PRATA
+Três chaves, três mãos, uma porta
+
+Priscilla Garn, guardiã do cofre. Três chaves, três mãos, uma porta. Guardo a chave do meio, que é a mais pesada, embora sejam iguais. Isso é tudo que posso dizer.
+---
+A PORTA. Ferro, com bandas de prata, silenciosa nas dobradiças. Foi untada no dia em que o forte foi erguido e não foi desde então, e não sei como é possível. Quando abre, há um cheiro de metal frio, como moeda na boca.
+---
+Entro duas vezes ao dia, ao segundo sino e ao nono. Não toco nada. Conto.
+
+O QUE HÁ DENTRO posso listar: barras, munição, escudos e um pequeno cofrinho de anéis que a Ordem não chama de joias.
+---
+O cofrinho tem fechadura própria. A chave não está entre as minhas três.
+
+Uma vez o cofrinho estava aberto um dedo. Fechei. Anotei "fechado" no livro. Não escrevi mais nada sobre o cofrinho.
+---
+O ROL diz que o cofre guarda trezentas barras. Conto trezentas e uma. Toda manhã relato, e toda manhã me dizem que o Intendente verá, e toda manhã o Intendente vê e acha trezentas.
+---
+Comecei a pensar que a barra extra não é prata, e não quer ser contada.
+
+A ÚLTIMA REGRA. Nunca entre à noite. Nem por incêndio, nem por cerco. O sino do forte pode soar, o portão pode cair, o céu pode quebrar: espera-se o segundo sino.
+---
+Quem escreveu essa regra temia algo e não disse o quê. Eu a cumpro sem precisar saber.
+
+=== chapel  [holy]
+title: Notes of the Sexton | Notas do Sacristão
+author: Sexton Gilbert Moyle | Sacristão Gilbert Moyle
+[en]
+NOTES OF THE SEXTON
+The Chapel of the Dawn, fort chapel
+
+Gilbert Moyle, sexton. The chapel is small and the sermons are short. The fort has little patience for long prayer, and the Order, which does, is a day's ride away and does not visit.
+---
+THE CANDLES. One for each who was read, nine hundred in the chapel rack, the rest in the Archive. I trim them on Thursdays. I do not light them. A candle that is lit is a vow, and a vow lit by a sexton is overstepping.
+---
+The chaplain lights them. He lights them slowly, and speaks, and I stand at the back and do not listen.
+
+THE BELL TOWER above us sounds the hours, and when a verdict is carried out it sounds once more.
+---
+I know the tune of those days. It is not a sad tune. It is a flat one. A bell does not know what it rings for, and that is its mercy.
+
+I have climbed the stair a thousand times and never once seen the ringer's face.
+---
+WHAT THE SOLDIERS ASK. "Is it a sin to doubt?" I say that it is not, if you kneel after. "And if you cannot kneel?" Then stand, and let your legs ask what your head will not. I learned that from an older sexton, who learned it from the Grandmaster, or says he did.
+---
+The soldiers like it. They go out with the look of men who have been told it is allowed.
+
+THE LAST PEW is kept empty. It is not on any plan. It was here before the chapel, they say, and the walls were built around it. I sit there on Sundays when everyone has gone.
+---
+I have never felt alone in it. I have never asked who else is.
+[pt]
+NOTAS DO SACRISTÃO
+A Capela da Aurora, capela do forte
+
+Gilbert Moyle, sacristão. A capela é pequena e os sermões curtos. O forte tem pouca paciência para preces longas, e a Ordem, que tem, fica a um dia de cavalgada e não visita.
+---
+AS VELAS. Uma para cada um que foi lido, novecentas no suporte da capela, o resto no Arquivo. Apareio às quintas. Não acendo. Vela acesa é voto, e voto aceso por sacristão é excesso.
+---
+O capelão acende. Acende devagar, e fala, e fico ao fundo e não escuto.
+
+A TORRE DO SINO acima de nós dá as horas, e quando um veredito é cumprido soa mais uma vez.
+---
+Conheço a melodia desses dias. Não é triste. É chata. Um sino não sabe por que toca, e essa é a misericórdia dele.
+
+Subi a escada mil vezes e nunca vi o rosto do sineiro.
+---
+O QUE OS SOLDADOS PERGUNTAM. "É pecado duvidar?" Digo que não, se ajoelhar depois. "E se não consegue?" Então fique de pé, e deixe as pernas perguntarem o que a cabeça não pergunta. Aprendi com um sacristão mais velho, que aprendeu com o Grão-Mestre, ou diz que sim.
+---
+Os soldados gostam. Saem com cara de quem ouviu que é permitido.
+
+O ÚLTIMO BANCO é mantido vazio. Não está em planta nenhuma. Estava aqui antes da capela, dizem, e as paredes foram erguidas em volta. Sento lá aos domingos quando todos saíram.
+---
+Nunca me senti sozinho. Nunca perguntei quem mais está.
+
+=== cells  [crypt]
+title: Tally of the Holding Cells | Contagem das Celas
+author: Turnkey Fenwick Dray | Carcereiro Fenwick Dray
+[en]
+TALLY OF THE HOLDING CELLS
+Not guilty until counted
+---
+Fenwick Dray, turnkey. Not guilty until counted. That is painted on the wall above my desk and I have never known whether it is comfort or warning. Each prisoner gets one bucket and one blanket. Ropes are counted at noon, since noon is when hangings are done.
+---
+THE CELLS. Nine, in a row, each with a slit window at the height of a standing man's chin. The prisoners stand, because the benches are too cold to sit. I do not stop them. A man is allowed his dignity in a cell.
+---
+Crying is not evidence. I say this to new guards, and they nod, and I watch them find out why.
+
+THE ROPES. Six, coiled on a hook by the stair. I count them at noon and at dusk, and every day it is six.
+---
+I have the sense that if I counted seven I would be asked to find a seventh neck, and I have therefore become very good at six.
+
+THE BUCKETS are emptied at dawn. It is the worst job in the fort and I give it to no one.
+---
+A man who has emptied a prisoner's bucket knows the prisoner in a way no interrogator ever will, and I would rather my guards knew than guessed.
+
+One bucket a prisoner. One. The Order is precise, and I am precise, and that is the whole of our mercy.
+---
+A PRISONER once asked me the number of the day. I said, "Tuesday." He said, "No. The number." I understood. I looked at the archive door across the yard, at the figure painted over it, and said, "Three thousand and eight."
+---
+He nodded and thanked me and asked for his blanket. The next morning I counted six ropes and nine cells, and the third was empty, and the bucket had been emptied, and I did not see by whom.
+[pt]
+CONTAGEM DAS CELAS
+Inocente até ser contado
+---
+Fenwick Dray, carcereiro. Inocente até ser contado. Está pintado na parede sobre minha mesa e nunca soube se é consolo ou aviso. Cada preso recebe um balde e um cobertor. As cordas são contadas ao meio-dia, pois é quando os enforcamentos são feitos.
+---
+AS CELAS. Nove, em fila, cada uma com uma fresta à altura do queixo de um homem de pé. Os presos ficam de pé, porque os bancos são frios demais para sentar. Não os impeço. O homem tem direito à dignidade numa cela.
+---
+Choro não é prova. Digo isso aos guardas novos, eles assentem, e vejo-os descobrirem por quê.
+
+AS CORDAS. Seis, enroladas num gancho junto à escada. Conto ao meio-dia e ao anoitecer, e todo dia são seis.
+---
+Tenho a impressão de que, se contasse sete, pediriam que eu achasse um sétimo pescoço, e portanto me tornei muito bom em seis.
+
+OS BALDES são esvaziados ao amanhecer. É o pior serviço do forte e não o dou a ninguém.
+---
+Quem esvaziou o balde de um preso conhece o preso como nenhum interrogador conhecerá, e prefiro que meus guardas conheçam a que adivinhem.
+
+Um balde por preso. Um. A Ordem é precisa, e eu sou preciso, e essa é toda a nossa misericórdia.
+---
+UM PRESO uma vez me perguntou o número do dia. Disse: "Terça." Ele disse: "Não. O número." Entendi. Olhei a porta do arquivo do outro lado do pátio, a cifra pintada sobre ela, e disse: "Três mil e oito."
+---
+Ele assentiu, agradeceu e pediu o cobertor. Na manhã seguinte contei seis cordas e nove celas, e a terceira estava vazia, e o balde esvaziado, e não vi por quem.
+
+=== twice  [crypt holy]
+title: The Order Asks Twice | A Ordem Pergunta Duas Vezes
+author: Interrogation Clerk Agnes Sibley | Escrivã de Interrogatório Agnes Sibley
+[en]
+THE ORDER ASKS TWICE
+Minutes of the interrogation room
+
+Agnes Sibley, clerk of the room. The Order asks twice. I write down both. I write the first answer in black, the second in red, and in four years I have seen very few that differ.
+---
+THE ROOM is small, dry, and well lit, which surprised me. I had expected a cellar. It is a pleasant room, with a high window and a table with a good lamp. The inquisitor sits on one side. The accused sits on the other. I sit at the corner and write.
+---
+It is the lamp I remember. It is a very honest lamp.
+
+THE FIRST QUESTION is always the same: what is your name? The second question is always the same: what is your name? That is what twice means.
+---
+The Order wants to see if a man says it the same way when he thinks the first answer was a trap.
+
+Most do. Honest men answer the same. Frightened men answer the same. The Order, I note, does not distinguish.
+---
+THE WITCHFINDER comes to the door at the end of the day. I stand. I give him the minutes. He reads them, in black and in red, and puts one finger on a line, and asks me, "Did he hesitate?" I say what I saw.
+---
+He says, "Write that." I write it. The hesitation becomes a sentence, and the sentence goes to the Archive, and from the Archive to the fire.
+
+I have thought about this a great deal.
+---
+LAST NIGHT a woman answered the first time, and then, the second time, said nothing. She looked at me. I wrote "silent." The witchfinder did not read the line. He put his finger on the page, far below, and said, "No, here." I do not know what he saw. I know it was not in the minutes.
+---
+I know I did not write it.
+[pt]
+A ORDEM PERGUNTA DUAS VEZES
+Atas da sala de interrogatório
+
+Agnes Sibley, escrivã da sala. A Ordem pergunta duas vezes. Escrevo as duas. A primeira resposta em preto, a segunda em vermelho, e em quatro anos vi poucas que diferem.
+---
+A SALA é pequena, seca e bem iluminada, o que me surpreendeu. Esperava um porão. É uma sala agradável, com janela alta e uma mesa com boa lamparina. O inquisidor senta de um lado. O acusado, do outro. Eu, na quina, e escrevo.
+---
+É da lamparina que me lembro. É uma lamparina muito honesta.
+
+A PRIMEIRA PERGUNTA é sempre a mesma: qual é seu nome? A segunda pergunta é sempre a mesma: qual é seu nome? É isso que duas vezes quer dizer.
+---
+A Ordem quer ver se o homem diz do mesmo jeito quando acha que a primeira resposta foi armadilha.
+
+A maioria diz. Homens honestos respondem igual. Homens assustados respondem igual. A Ordem, noto, não distingue.
+---
+O CAÇADOR DE BRUXAS vem à porta ao fim do dia. Fico de pé. Entrego as atas. Ele as lê, em preto e em vermelho, e põe um dedo numa linha e pergunta se ele hesitou. Digo o que vi.
+---
+Ele manda escrever. Escrevo. A hesitação vira frase, a frase vai ao Arquivo, e do Arquivo ao fogo.
+
+Pensei nisso muito.
+---
+ONTEM À NOITE uma mulher respondeu na primeira vez e, na segunda, não disse nada. Olhou para mim. Escrevi "silêncio." O caçador de bruxas não leu a linha. Pôs o dedo na página, bem abaixo, e disse que era ali. Não sei o que ele viu. Sei que não estava nas atas.
+---
+Sei que eu não escrevi.
+
+=== scriptorium  [living]
+title: Quills Sharpened on Thursdays | Penas Apontadas às Quintas
+author: Scribe Quentin Oakhurst | Escriba Quentin Oakhurst
+[en]
+QUILLS SHARPENED ON THURSDAYS
+The Archive of the Fires, scriptorium
+---
+Quentin Oakhurst, scribe. Ink is kept dry. Quills are sharpened on Thursdays. Copy, never abridge. Originals are burned. The copy is the record. That is the whole of the rule, and I was told it kindly on my first day.
+---
+THE DESK. Forty in the long room, forty lamps, and a quill on each. I sit at the thirty-first. Ink in a horn, sand in a box, a knife for the points. Our work is to take a verdict, in whatever hand it arrived, and make it fair.
+---
+A fair verdict is not a true one.
+
+THE LEDGERS. One to three thousand and eight, shelved by number on the south wall, each in a plain grey cover with a white label.
+
+They are heavier than they look.
+---
+I have lifted them all, in my time. I have not read them all.
+
+A THURSDAY. I was sharpening when I noticed that the ledger on the high shelf, the last, had a thin leaf of different paper tucked between its final pages. It was a margin, copied.
+---
+A line of small writing, darker than the rest, a number and then a short word.
+
+I did not read the word. I put the leaf back, and sharpened four quills very slowly.
+
+The scriptorium was quiet for a long time after.
+---
+WHAT WE DO NOT SAY. Between copy and fire, there is a night. The original lies on the desk, under a lamp, and I sit across from it. It is a hand I will never meet. Some are neat. Some are shaking. Some have a smear where a tear fell and was blotted.
+---
+I always burn them at dawn. I never burn them at night. It seems the least I can do.
+[pt]
+PENAS APONTADAS ÀS QUINTAS
+O Arquivo das Fogueiras, scriptorium
+---
+Quentin Oakhurst, escriba. A tinta é mantida seca. As penas são apontadas às quintas. Copie, nunca abrevie. Os originais são queimados. A cópia é o registro. Essa é toda a regra, e me disseram com gentileza no primeiro dia.
+---
+A MESA. Quarenta na sala longa, quarenta lamparinas, uma pena em cada. Sento na trigésima primeira. Tinta num chifre, areia numa caixa, uma faca para as pontas. Nosso trabalho é pegar um veredito, na letra com que chegou, e deixá-lo limpo.
+---
+Um veredito limpo não é um verdadeiro.
+
+OS LIVROS. Do um ao três mil e oito, em prateleira por número na parede sul, cada um numa capa cinza simples com etiqueta branca.
+
+São mais pesados do que parecem.
+---
+Levantei todos, em meu tempo. Não os li todos.
+
+UMA QUINTA. Apontava quando notei que o livro da prateleira alta, o último, tinha uma folha fina de papel diferente entre as últimas páginas. Era uma margem, copiada.
+---
+Uma linha de letra miúda, mais escura que o resto, um número e uma palavra curta.
+
+Não li a palavra. Pus a folha de volta e apontei quatro penas bem devagar.
+
+O scriptorium ficou calado por muito tempo depois.
+---
+O QUE NÃO DIZEMOS. Entre a cópia e o fogo há uma noite. O original fica na mesa, sob uma lamparina, e sento diante dele. É uma letra que nunca conhecerei. Algumas são limpas. Algumas tremem. Algumas têm uma mancha onde caiu uma lágrima e foi seca.
+---
+Sempre queimo ao amanhecer. Nunca à noite. Parece o mínimo que posso fazer.
+
+=== shelf  [living service]
+title: The Shelf Keeper's Book | O Livro da Guardiã das Estantes
+author: Shelf-keeper Roswitha Lund | Guardiã das Estantes Roswitha Lund
+[en]
+THE SHELF KEEPER'S BOOK
+Dust, damp and the order of things
+
+Roswitha Lund, shelf-keeper. I do not read the ledgers. I dust them. That was the arrangement and I have kept it for thirty years, and the dust, I assure you, has been very informative.
+---
+THE DAMP is the archive's enemy, as powder is the fort's. It creeps in at the north wall in the thaw and goes for the lowest shelves first. The oldest ledgers, the earliest burnings, rot first, and the Order's custom is to copy them out before they go.
+---
+I have copied Ledger 3 four times. It is always the same ledger. It is always a little shorter.
+
+THE ORDER OF THINGS. By number, never by name. An index of names exists.
+---
+It is kept in the lower drawer of the long desk, and it is consulted only by the witchfinder, and each time he puts it back it is a different thickness.
+
+I do not look. I am a shelf-keeper. I keep shelves. It is a very good thing to be.
+---
+THE CANDLE on the last shelf is mine. It is lit on the first of the month. It burns for the whole of the day. It is not on the roll. The scribes think it is for the damp. The clerks think it is for the dead.
+---
+I do not tell them it is for the one at the end of the row, the one who is not on any list I keep, and who is, as I understand it, in the margin.
+
+IF YOU ARE LOST in the long room, follow the numbers down. They get smaller. At one, there is a small door. It is not locked.
+---
+Behind it is a very small room, with a very small desk, and on the desk a single sheet. It says: "Begin." I do not know who begins what. I have never gone in. I sweep the step.
+[pt]
+O LIVRO DA GUARDIÃ DAS ESTANTES
+Pó, umidade e a ordem das coisas
+
+Roswitha Lund, guardiã das estantes. Não leio os livros. Espano. Esse foi o acordo e o mantenho há trinta anos, e o pó, garanto, foi muito informativo.
+---
+A UMIDADE é a inimiga do arquivo, como a pólvora do forte. Entra pela parede norte no degelo e vai primeiro às prateleiras de baixo. Os livros mais velhos, as primeiras fogueiras, apodrecem primeiro, e o costume da Ordem é copiá-los antes que se vão.
+---
+Copiei o Livro 3 quatro vezes. É sempre o mesmo livro. É sempre um pouco mais curto.
+
+A ORDEM DAS COISAS. Por número, nunca por nome. Existe um índice de nomes.
+---
+Fica na gaveta de baixo da mesa longa, e só o caçador de bruxas o consulta, e cada vez que o devolve tem outra espessura.
+
+Não olho. Sou guardiã de estantes. Guardo estantes. É uma coisa muito boa de ser.
+---
+A VELA da última prateleira é minha. Acende-se no dia primeiro do mês. Arde o dia todo. Não está no rol. Os escribas acham que é para a umidade. Os escrivães acham que é para os mortos.
+---
+Não digo que é para quem está no fim da fila, quem não está em nenhuma lista que guardo, e que está, pelo que entendo, na margem.
+
+SE SE PERDER na sala longa, siga os números para baixo. Ficam menores. No um, há uma portinha. Não está trancada.
+---
+Atrás há uma sala muito pequena, com uma mesa muito pequena, e na mesa uma única folha. Diz: "Comece." Não sei quem começa o quê. Nunca entrei. Varro o degrau.

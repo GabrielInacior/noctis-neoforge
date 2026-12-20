@@ -1521,3 +1521,15 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Walk a dungeon-engine building with the pass applied (plague_asylum, black_cathedral): is a lectern in each tile with a room? Are the label signs enough to know a ward from a store?
 - [ ] werewolf_den: six volumes (moot, tun2, pool, cask/misc, seat2) have no lectern; decide whether to add the rooms to `tools/rooms_log` or relax the room filter there.
 - [ ] A regeneration with `tools/regen_structure.sh` ends with the pass (new line): run it on one structure in a throw-away tree and check the sign count stays under 25.
+
+## Structures phase 7, part C: authored books, loot books, shelf books (20/12/2026)
+
+- [x] Observed (build): `./gradlew.bat build`; `runGameTestServer` "All 4 required tests passed :)" with `BookLootTest` (57 wrapper tables load, roll 12 times, hand out volume copies: three pages or more, generation 1, blank author, translatable name and page keys); jar check 0; `check.py`; `i18n.py`; `i18n_check.py` pt_br 0 errors; `guide_check.py`; `check_dungeons.py`; `audit_structures.py` 10 findings; `prop_lint.py` and `support_lint.py` 0; `tools/check_books.py` 246 volumes, 1,445 pages, 0 errors.
+- [x] Observed (client, preview scene): 13 books of 8 structures in en_us and 6 books of 4 structures in pt_br opened from lecterns, title page and two content pages each (`docs/gallery/books-en-1.png`, `books-en-2.png`, `books-pt-1.png`); the log prints the item name, lore and lang. No raw key, no clipped line, accents render.
+- [ ] Open a chest of a library, a treasury or a vault in a world (natural generation) and take the book out: name and byline in the language of the client, "Copy of original", opens with all pages.
+- [ ] Hover a lifted book in the inventory in pt_br and en_us; the vanilla English "by X" line must not appear.
+- [ ] Look at a chiseled bookshelf of vesper_manor or ivory_keep in a world: full slots drawn, books can be taken out and put back.
+- [ ] Switch the language while a book is open and read the next page (pages are keys; the screen resolves them when drawn).
+- [ ] Read all 246 volumes: voice, repeated facts, contradictions of docs/LORE.md, Portuguese that sounds translated. Start with the nine weakest named in the CHANGELOG.
+- [ ] werewolf_den and gunwarden_watchtower: the nine volumes with no lectern come only from chests; find one in a world.
+- [ ] A regeneration of a template followed by `book_pass.py` then `book_loot.py` then `check_books.py` ends with 0 errors (run in a throw-away tree).

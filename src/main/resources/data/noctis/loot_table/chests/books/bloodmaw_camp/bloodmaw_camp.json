@@ -1,0 +1,208 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/bloodmaw_camp"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Second Tally",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.second.1"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.second.2"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.second.3"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.second.4"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.second.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.bloodmaw_camp.vol.second.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.bloodmaw_camp.vol.second.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Standing Orders of the Camp",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.orders.1"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.orders.2"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.orders.3"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.orders.4"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.orders.5"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.orders.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.bloodmaw_camp.vol.orders.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.bloodmaw_camp.vol.orders.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rations and Boots",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.rations.1"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.rations.2"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.rations.3"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.rations.4"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.rations.5"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.rations.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.bloodmaw_camp.vol.rations.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.bloodmaw_camp.vol.rations.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Horn and the Threes",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.march.1"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.march.2"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.march.3"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.march.4"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.march.5"
+          },
+          {
+           "translate": "noctis.misc.bloodmaw_camp.vol.march.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.bloodmaw_camp.vol.march.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.bloodmaw_camp.vol.march.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

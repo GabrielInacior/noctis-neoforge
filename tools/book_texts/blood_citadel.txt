@@ -1,0 +1,528 @@
+# Blood Citadel / the Red Abbey (Nether): the house of forty women Lysenne ran in the plague year; the keepers took the tithe road out of the mortal world and Vharn, who holds the road, let them stand in the Nether (docs/LORE.md section 13, "to confirm with the owner"). The Abbess is not here; her seat is dusted; the doors were never shut.
+# Cast: Captain Vesna Kroll, Warden Oswin Hale, Mother Agathe, Treasurer Halloran, Sister Imelda, Sister Perpetua, Abbess Lysenne (authored books). New voices below.
+
+=== rounds  [war]
+title: The Night Rounds | A Ronda da Noite
+author: Captain Vesna Kroll | Capitã Vesna Kroll
+[en]
+THE NIGHT ROUNDS
+Tithe-Guard, by the captain
+
+Vesna Kroll. Walk the row once an hour. Say good evening to the quiet ones. Good evening is an order.
+---
+THE ROW. Forty cells, doors open, the sleepers inside. You walk it with your halberd upright and your boots slow. If a sleeper stirs, you say good evening.
+---
+If a sleeper does not stir, you say it anyway, and louder, for the sake of whoever may be listening and has not decided yet.
+
+Report a cold hand to the Prioress. Do not report a warm one. A warm hand needs nobody.
+---
+THE VEINS are closed before drill. The blades are for the doors, not for donors, and doors here are never shut, so the blades are for the idea of doors. It is a fine point. I have yet to meet a recruit who understood it before his second winter.
+---
+RELIEVE the watch quietly. Two on the stair, two on the roof, none at the door. The watch is a courtesy to the sleepers; they do not need guarding, but they should know somebody is awake.
+
+Somebody in this house should still say good evening.
+---
+A NOTE for my successor. In the fourth year a sleeper answered me. A voice from the sixth cell said: good evening, captain. I went to the sixth cell and the sleeper was asleep. I now say good evening a little louder than the others, in case the first reply was a favour.
+[pt]
+A RONDA DA NOITE
+Guarda do Dízimo, pela capitã
+
+Vesna Kroll. Percorra a fileira uma vez por hora. Diga boa noite aos quietos. Boa noite é uma ordem.
+---
+A FILEIRA. Quarenta celas, portas abertas, os adormecidos dentro. Você a percorre com a alabarda erguida e as botas lentas. Se um dorminhoco se mexe, diga boa noite.
+---
+Se não se mexe, diga mesmo assim, e mais alto, por quem possa estar ouvindo e ainda não decidiu.
+
+Avise à Priora sobre mão fria. Não avise sobre mão quente. Mão quente não precisa de ninguém.
+---
+AS VEIAS são fechadas antes do treino. As lâminas são para as portas, não para os doadores, e as portas aqui nunca são fechadas, então as lâminas são para a ideia de portas. É um ponto sutil. Ainda não conheci recruta que o entendesse antes do segundo inverno.
+---
+RENDA a guarda em silêncio. Dois na escada, dois no telhado, nenhum na porta. A guarda é uma cortesia aos adormecidos; eles não precisam de proteção, mas devem saber que alguém está acordado.
+
+Alguém nesta casa ainda deve dizer boa noite.
+---
+UMA NOTA para meu sucessor. No quarto ano um adormecido me respondeu. Uma voz da sexta cela disse: boa noite, capitã. Fui à sexta cela e o dorminhoco dormia. Agora digo boa noite um pouco mais alto que os outros, caso a primeira resposta tenha sido um favor.
+
+=== doors  [war]
+title: A Sentry's Diary | Diário de uma Sentinela
+author: Sentry Aldo Verrick | Sentinela Aldo Verrick
+[en]
+A SENTRY'S DIARY
+Sixth year of the road
+
+Aldo Verrick, sentry. No keys. The doors were never shut. Salt the sill. Nothing here needs keeping out.
+---
+The first week I asked the sergeant what we were guarding against. He took me up to the roof and showed me the Nether: a red plain, no wall, no moat, and a single road going east. He said: that is what we are guarding against. I said it was not very much. He said it was the point.
+---
+The Abbey's doors are open. That is the defence. Anything that wishes to come in is welcome to, and anything that comes in finds forty rooms of the sleeping and the scent of honey, and decides, nearly every time, that it did not come for this.
+---
+Halberds on the wall. Prayers on the floor.
+
+THE HOUR OF THE STAIR. Two on the stair, one hums. The humming is not a rule. It began years ago and has been kept up by habit, and if you stop the others look at you as though you have forgotten a name.
+---
+A raider came to the gate once. He stood in the open arch for a quarter hour, then took off his helm and asked if he could sit. We gave him water. He gave us his sword, which we hung in the armoury, steel being for the doors.
+---
+Last night I was relieved and went down by the long row. Every cell had its sleeper. Every sleeper had a cloth, changed that Friday.
+---
+I counted forty and counted forty again, and thought: I should like to be counted that carefully, by someone, at some hour. I went to bed.
+[pt]
+DIÁRIO DE UMA SENTINELA
+Sexto ano da estrada
+
+Aldo Verrick, sentinela. Sem chaves. As portas nunca foram fechadas. Sal na soleira. Nada aqui precisa ser mantido do lado de fora.
+---
+Na primeira semana perguntei ao sargento contra o que montávamos guarda. Ele me levou ao telhado e me mostrou o Nether: uma planície vermelha, sem muro, sem fosso, e uma só estrada rumo ao leste. Disse: é contra isso. Eu disse que não era muita coisa. Ele disse que era esse o ponto.
+---
+As portas da Abadia estão abertas. Essa é a defesa. Qualquer coisa que queira entrar é bem-vinda, e o que entra encontra quarenta quartos de adormecidos e cheiro de mel, e decide, quase sempre, que não veio por isso.
+---
+Alabardas na parede. Orações no chão.
+
+A HORA DA ESCADA. Dois na escada, um cantarola. Não é regra. Começou anos atrás e é mantida por hábito, e se você para os outros o olham como quem esqueceu um nome.
+---
+Um saqueador veio ao portão uma vez. Ficou no arco aberto por um quarto de hora, depois tirou o elmo e perguntou se podia sentar. Demos água. Ele nos deu a espada, que pendurei na armaria, o aço sendo para as portas.
+---
+Ontem à noite fui rendido e desci pela fileira longa. Cada cela com seu adormecido. Cada adormecido com seu pano, trocado naquela sexta.
+---
+Contei quarenta e contei quarenta de novo, e pensei: gostaria de ser contado com tanto cuidado, por alguém, a alguma hora. Fui dormir.
+
+=== wagon  [war living]
+title: The Tithe Wagon | A Carroça do Dízimo
+author: Wagoner Bryn Colley | Carroceira Bryn Colley
+[en]
+THE TITHE WAGON
+Third bell, every third day
+
+Bryn Colley, wagoner. The tithe wagon leaves at the third bell. Say nothing of the road.
+---
+THE ROAD is one day east. Vharn's road. I do not say its name in the Abbey, because the Prioress does not, and I do not say it on the road, because the road is listening. I say: the road.
+---
+You will see the Citadel on the first rise, a ring of fire against the red. Do not stare. It stares well enough on its own.
+
+WHAT I CARRY: vials, sealed in straw. Ingots, wrapped in the Abbey's red linen.
+---
+A cask of honey for the Citadel's smith, who is polite about it and does not say what it is for. Sometimes a letter. The letter is never answered, but it is always taken.
+---
+Letters from the Overworld go unanswered. I have carried four hundred. I have carried four back.
+
+THE RETURN. I bring the Abbey a sack of coal, a sack of ash, and whatever the Citadel's Gate-keepers have decided to send.
+---
+They sent a candle once. It lit without a flame, and the Prioress put it in the chapel and has not been the same since.
+
+Do not leave the Abbey by the road. The road leaves the Abbey; that is a different thing.
+---
+In my first year a boy asked to ride on the wagon, out of the Abbey, east. He sat beside me for six hours. At the second rise he said: I have changed my mind, and got down, and walked back. I asked if he wanted a lift. He said no, that he wanted to arrive on his own feet. He is a sentry now.
+[pt]
+A CARROÇA DO DÍZIMO
+Terceiro sino, a cada três dias
+
+Bryn Colley, carroceira. A carroça do dízimo parte no terceiro sino. Não diga nada sobre a estrada.
+---
+A ESTRADA fica a um dia a leste. A estrada de Vharn. Não digo o nome dela na Abadia, porque a Priora não diz, e não o digo na estrada, porque a estrada escuta. Digo: a estrada.
+---
+Você verá a Cidadela na primeira subida, um anel de fogo contra o vermelho. Não encare. Ela encara bem sozinha.
+
+O QUE LEVO: frascos, selados em palha. Lingotes, embrulhados no linho vermelho da Abadia.
+---
+Um barril de mel para o ferreiro da Cidadela, que é educado e não diz para que serve. Às vezes uma carta. A carta nunca é respondida, mas sempre é aceita.
+---
+Cartas do mundo de cima ficam sem resposta. Já levei quatrocentas. Trouxe quatro de volta.
+
+A VOLTA. Trago à Abadia um saco de carvão, um saco de cinza, e o que os guardiões do Portão decidiram mandar.
+---
+Uma vez mandaram uma vela. Acendeu sem chama, e a Priora a pôs na capela e nunca mais foi a mesma.
+
+Não saia da Abadia pela estrada. A estrada é que sai da Abadia; é outra coisa.
+---
+No meu primeiro ano um rapaz pediu para ir na carroça, para fora da Abadia, rumo ao leste. Sentou ao meu lado seis horas. Na segunda subida disse: mudei de ideia, e desceu, e voltou a pé. Perguntei se queria carona. Disse que não, que queria chegar sobre os próprios pés. Hoje é sentinela.
+
+=== cups  [service]
+title: Book of the Cups | O Livro das Taças
+author: Cup-keeper Ravenna Oake | Guardiã das Taças Ravenna Oake
+[en]
+BOOK OF THE CUPS
+Left shelf, right shelf
+
+Ravenna Oake. Cups are boiled after every use. Count the cups back in. All of them.
+---
+BLUE CUP: the old. Green: the young. Never the other way round. The old need the warm of the blue, the young the cool of the green, and the one time the shelves were swapped a boy of twenty-two spent a night hearing his own grandmother.
+---
+Cups on the left shelf. Warm the cup in both hands before it is given.
+
+THE ROUTINE. Water first. Always water first. Then the cup, then the cloth, then the honey, which is for the one who gave and is sweetest at the start of the night.
+---
+A clean cloth for each donor. I do not say this to be proud. I say it because I have seen the alternative, in the plague year ledgers, and it is dreadful.
+---
+THE COUNT. Forty cups on the shelf. Forty back. If one is missing, I do not shout and I do not search: I wait, and by dawn it is in its place, washed. Once it was in the wrong place and washed in a way I did not do. I use that cup for the Abbess's seat. It is the only one nobody drinks from.
+---
+Warm the cup. Say thank you. Wait. That is all of my craft, and I have kept it for twenty-two years, and it has the unnerving quality of being enough.
+[pt]
+O LIVRO DAS TAÇAS
+Prateleira esquerda, prateleira direita
+
+Ravenna Oake. Taças são fervidas após cada uso. Conte as taças na volta. Todas.
+---
+TAÇA AZUL: os velhos. Verde: os jovens. Nunca o contrário. Os velhos precisam do calor da azul, os jovens do frescor da verde, e na única vez em que as prateleiras foram trocadas um rapaz de vinte e dois anos passou uma noite ouvindo a própria avó.
+---
+Taças na prateleira esquerda. Aqueça a taça nas duas mãos antes de dar.
+
+A ROTINA. Primeiro a água. Sempre a água primeiro. Depois a taça, depois o pano, depois o mel, que é de quem deu e é mais doce no começo da noite.
+---
+Um pano limpo para cada doador. Não digo isto por orgulho. Digo porque vi a alternativa, nos livros do ano da peste, e é terrível.
+---
+A CONTAGEM. Quarenta taças na prateleira. Quarenta de volta. Se falta uma, não grito e não procuro: espero, e ao amanhecer ela está no lugar, lavada. Uma vez estava no lugar errado e lavada de um jeito que eu não lavo. Uso-a no assento da Abadessa. Ninguém bebe dela.
+---
+Aqueça a taça. Agradeça. Espere. Esse é todo o meu ofício, e o guardo há vinte e dois anos, e tem a qualidade inquietante de ser o bastante.
+
+=== linen  [service]
+title: The Laundry Book | O Livro da Lavanderia
+author: Laundress Dorrit Spane | Lavadeira Dorrit Spane
+[en]
+THE LAUNDRY BOOK
+Linen is red so nobody has to look
+
+Dorrit Spane, laundress. Wash. Then wash again. Then pray. The prayer is optional. The second washing is not.
+---
+THE RED LINEN. Everything here is dyed red at the pot, sheets, cloths, aprons, the sleepers' cuffs. I was told the first year that it saves labour. I was told the second that it saves looking. I was told the third, by the Prioress, that I would find out which, and she was right.
+---
+CHANGING. Linen is changed at the fourth bell. A cloth for each lid, changed on Fridays; a cloth for each donor, changed between each. It is a great many cloths.
+---
+I have a system, and the system has a name, and the name is Lola, my assistant, who is the only person here who hums while she works.
+
+THE FIFTH ROW. On Fridays I carry a folded cloth to the fifth row and lay it on a lid that has nobody under it.
+---
+I was told to. I do it. The cloth is always warm when I lift it again the next week, and I have stopped wondering why.
+
+Quiet. They are sleeping. I do not rattle the pails.
+[pt]
+O LIVRO DA LAVANDERIA
+O linho é vermelho para ninguém ter de olhar
+
+Dorrit Spane, lavadeira. Lave. Depois lave de novo. Depois reze. A reza é opcional. A segunda lavagem, não.
+---
+O LINHO VERMELHO. Tudo aqui é tingido de vermelho no tacho, lençóis, panos, aventais, punhos dos adormecidos. No primeiro ano me disseram que poupa trabalho. No segundo, que poupa olhar. No terceiro, a Priora disse que eu descobriria qual, e tinha razão.
+---
+TROCAS. O linho é trocado ao quarto sino. Um pano para cada lápide, trocado às sextas; um pano para cada doador, trocado entre um e outro. São muitos panos.
+---
+Tenho um sistema, e o sistema tem um nome, e o nome é Lola, minha ajudante, a única pessoa aqui que cantarola enquanto trabalha.
+
+A QUINTA FILEIRA. Nas sextas levo um pano dobrado à quinta fileira e o deponho numa lápide sem ninguém embaixo.
+---
+Mandaram. Eu faço. O pano está sempre quente quando o levanto na semana seguinte, e deixei de me perguntar por quê.
+
+Silêncio. Estão dormindo. Não faço barulho com os baldes.
+
+=== bread  [service]
+title: The Baker's Honey | O Mel do Padeiro
+author: Baker Tobin Marl | Padeiro Tobin Marl
+[en]
+THE BAKER'S HONEY
+Bread after. Never before.
+
+Tobin Marl, baker. The bread is for the one who gave. Honey for after, the sweetest first. Nobody is asked twice in a night.
+---
+THE RULE OF THE LOAF. A donor comes in grey and goes out pink. The bread has to be warm enough to make the pink last. If it is cold, they sit on the step outside and do not leave. I have found them there at dawn, still holding the heel.
+---
+SIT THEM DOWN. Then ask. I was not trained to say it; the Prioress taught me. A man who is asked while standing says yes to anything. A man who is asked sitting says yes to what he means.
+
+Three a night. Nobody twice before the moon turns.
+---
+THE HONEY comes from the Citadel's road, in a cask the wagoner brings. It is the colour of the Abbess's eyes, I am told, though no one here has seen them in years. I make a thin cake of it. People who have given are always cold, and the cake is hot.
+---
+The bread for the sleepers is baked every day. It is never eaten. It is left on the sill, and in the morning the sill is clean.
+
+I used to ask the donors why they came.
+---
+I stopped when I realised that all the answers were the same: nobody asked me, and then someone did.
+[pt]
+O MEL DO PADEIRO
+Pão depois. Nunca antes.
+
+Tobin Marl, padeiro. O pão é de quem deu. Mel para depois, o mais doce primeiro. Ninguém é pedido duas vezes numa noite.
+---
+A REGRA DO PÃO. O doador entra cinzento e sai rosado. O pão precisa estar quente o bastante para o rosado durar. Se está frio, sentam no degrau lá fora e não vão embora. Já os achei ali ao amanhecer, ainda segurando a casca.
+---
+SENTE-OS. Depois pergunte. Não fui treinado para dizer; a Priora me ensinou. Um homem perguntado de pé diz sim a qualquer coisa. Um homem perguntado sentado diz sim ao que quer dizer.
+
+Três por noite. Ninguém duas vezes antes da lua virar.
+---
+O MEL vem da estrada da Cidadela, num barril que a carroceira traz. É da cor dos olhos da Abadessa, me dizem, embora ninguém aqui os veja há anos. Faço com ele um bolo fino. Quem deu sempre está com frio, e o bolo está quente.
+---
+O pão dos adormecidos é assado todo dia. Nunca é comido. Fica no parapeito, e de manhã o parapeito está limpo.
+
+Eu costumava perguntar aos doadores por que vinham.
+---
+Parei quando percebi que todas as respostas eram a mesma: ninguém me perguntou, e então alguém perguntou.
+
+=== bells  [holy]
+title: The Hours of the Abbey | As Horas da Abadia
+author: Mother Agathe | Madre Agathe
+[en]
+THE HOURS OF THE ABBEY
+Kept by the Mother
+
+Mother Agathe. First bell: wake. Second bell: kneel. The second is the real one.
+---
+FIRST BELL is for the body. You wake, you stand, you remember your name. If you cannot, you are helped, and it is no shame; the house has seen the plague year and it has long since stopped asking for more of anyone than they have.
+---
+SECOND BELL is the real one. Kneel with both knees at the rail. The floor is warm. Do not ask why.
+
+PRIME is at the second bell, and you are silent.
+---
+Compline is sung low, so the sleepers can listen. Between them the day is yours, and you may do with it what the house permits, which is nearly everything and nearly always the same.
+---
+THE ALTAR is a table. The table is open. I have said so every Sunday for thirty years, and every Sunday someone stares at me as though I had said something new.
+
+Give freely. Be asked kindly. Bless the cup. Do not bless the hunger.
+---
+That last is the line the Abbess wrote herself, and it is the only one I have never been able to teach.
+
+THE ABBESS'S SEAT is empty. It is dusted. I dust it myself, with my sleeve, each Friday. It is a plain chair. It is warm to the touch, and the warmth is not mine.
+[pt]
+AS HORAS DA ABADIA
+Guardadas pela Madre
+
+Madre Agathe. Primeiro sino: acordar. Segundo sino: ajoelhar. O segundo é o verdadeiro.
+---
+O PRIMEIRO SINO é para o corpo. Você acorda, levanta, lembra seu nome. Se não consegue, é ajudado, e não há vergonha; a casa viu o ano da peste e há muito deixou de exigir de alguém mais do que tem.
+---
+O SEGUNDO SINO é o verdadeiro. Ajoelhe com os dois joelhos junto à grade. O chão é quente. Não pergunte por quê.
+
+PRIMA é no segundo sino, e você fica em silêncio.
+---
+Completas são cantadas baixo, para que os adormecidos escutem. Entre elas o dia é seu, e você faz dele o que a casa permite, que é quase tudo e quase sempre igual.
+---
+O ALTAR é uma mesa. A mesa está aberta. Digo isso todo domingo há trinta anos, e todo domingo alguém me encara como se eu tivesse dito algo novo.
+
+Dê livremente. Seja pedido com gentileza. Abençoe a taça. Não abençoe a fome.
+---
+Essa última é a linha que a própria Abadessa escreveu, e a única que nunca consegui ensinar.
+
+O ASSENTO DA ABADESSA está vazio. É espanado. Eu mesma o espano, com a manga, toda sexta. É uma cadeira simples. É quente ao toque, e o calor não é meu.
+
+=== candles  [holy]
+title: Candle Ledger | O Livro das Velas
+author: Sister Candida Ayre | Irmã Candida Ayre
+[en]
+THE CANDLE LEDGER
+One for each who gave
+
+Sister Candida Ayre, candle-keeper. A candle for each who gave and went home. A candle for each who gave and did not. We keep the tithe. We do not keep the givers.
+---
+THE FIRST KIND burns on the left wall, white, and is lit the night a donor goes home. There are thousands. They go out by morning, and the wax that remains is the colour of bread. I do not clear it: I lay a new candle in the ring and leave the old to be.
+---
+THE SECOND KIND burns on the right wall, red, and is lit for those who gave and did not go home. I have not counted them. The Prioress has, and she told me the number, and I told her I would forget it by morning, and she said that was kind of me.
+---
+The choir is in the walls. Listen. They sing the red candles by name.
+
+THE LAW is plain. We keep the tithe. We do not keep the givers.
+---
+If you hear a Sister say we do, take her to the Prioress; she is wrong, and she is probably tired, and she will want to hear it from someone who is not.
+
+Kneel at the rail. The floor is warm.
+---
+LAST WINTER, a candle on the right wall lit itself with nobody in the chapel. It was a red one. Underneath was a name I did not know. I looked for the name in all the registers and found it in none, then in the plague year book, on the last page, in the Abbess's own hand.
+[pt]
+O LIVRO DAS VELAS
+Uma para cada quem deu
+
+Irmã Candida Ayre, guardiã das velas. Uma vela para cada quem deu e foi para casa. Uma vela para cada quem deu e não foi. Guardamos o dízimo. Não guardamos os doadores.
+---
+A PRIMEIRA ESPÉCIE arde na parede esquerda, branca, e é acesa na noite em que um doador volta para casa. São milhares. Apagam até de manhã, e a cera que sobra tem a cor de pão. Não a limpo: ponho uma vela nova no anel e deixo a velha ficar.
+---
+A SEGUNDA ESPÉCIE arde na parede direita, vermelha, e é acesa por quem deu e não foi para casa. Não as contei. A Priora contou, e me disse o número, e eu disse que o esqueceria até de manhã, e ela disse que era gentileza minha.
+---
+O coro está nas paredes. Escute. Eles cantam as velas vermelhas pelo nome.
+
+A LEI é clara. Guardamos o dízimo. Não guardamos os doadores.
+---
+Se ouvir uma Irmã dizer que guardamos, leve-a à Priora; está errada, provavelmente cansada, e vai querer ouvir de alguém que não esteja.
+
+Ajoelhe-se na grade. O chão é quente.
+---
+NO INVERNO PASSADO uma vela da parede direita se acendeu sozinha, sem ninguém na capela. Era vermelha. Embaixo havia um nome que eu não conhecia. Procurei em todos os registros e não achei, e depois no livro do ano da peste, na última página, na letra da própria Abadessa.
+
+=== choir  [holy]
+title: The Choir in the Walls | O Coro nas Paredes
+author: Precentor Lucien Fell | Precentor Lucien Fell
+[en]
+THE CHOIR IN THE WALLS
+Notes of the precentor
+
+Lucien Fell, precentor. Compline is sung low. The sleepers listen. This is a practical note on how.
+---
+THE VOICES. Eleven live sisters, nineteen retired, and the walls. The walls sing the tenor. It is a pleasant line, supple, a little sad, and it begins half a beat before ours, which is why we have learned to breathe a little early.
+---
+Do not look for the source. The last precentor tried, with a lamp and a plumbline, and went home in the spring.
+
+WHAT THEY SING.
+---
+The antiphon of the second bell, in a language I do not know, and which the older sisters say is the language the Abbess used when she was alone with the sick. I wrote down its sounds. Mother Agathe read my page and went white, and then she asked if she could keep it.
+---
+THE REST. Between hymns the walls are silent, but it is a listening silence; a silence with a face. I have tested it with a wrong note. Nothing happened. The next morning I found a tuning-fork on my desk that I had not left, and it was perfectly in tune.
+---
+For the precentor to come: sing low. Sing as though somebody just fell asleep. If you must raise your voice, do it for the Gloria, and apologise afterwards, to the wall on your left.
+[pt]
+O CORO NAS PAREDES
+Notas do precentor
+
+Lucien Fell, precentor. Completas são cantadas baixo. Os adormecidos escutam. Esta é uma nota prática sobre como.
+---
+AS VOZES. Onze irmãs vivas, dezenove aposentadas, e as paredes. As paredes cantam o tenor. É uma linha agradável, flexível, um pouco triste, e começa meio tempo antes da nossa, por isso aprendemos a respirar um pouco cedo.
+---
+Não procure a fonte. O último precentor tentou, com lamparina e prumo, e voltou para casa na primavera.
+
+O QUE CANTAM.
+---
+A antífona do segundo sino, numa língua que não conheço, e que as irmãs mais velhas dizem ser a língua que a Abadessa usava a sós com os doentes. Anotei seus sons. Madre Agathe leu minha página e empalideceu, e depois perguntou se podia ficar com ela.
+---
+O RESTO. Entre os hinos as paredes se calam, mas é um silêncio que escuta; um silêncio com rosto. Testei com uma nota errada. Nada aconteceu. Na manhã seguinte achei em minha mesa um diapasão que eu não deixara, e estava perfeitamente afinado.
+---
+Ao precentor que vier: cante baixo. Cante como se alguém tivesse acabado de adormecer. Se precisar levantar a voz, faça-o no Glória, e peça desculpas depois, à parede da sua esquerda.
+
+=== niches  [crypt]
+title: The Plague Niches | Os Nichos da Peste
+author: Sister Imelda | Irmã Imelda
+[en]
+THE PLAGUE NICHES
+Sixth row, and the rest
+
+Sister Imelda, gravekeeper. They are only resting. The plague year in forty niches. Names are cut small. A finger will do.
+---
+HOW TO READ A NICHE. You do not read it with the eyes; the letters are too small. You lay a finger in the cut and follow it. I teach new sisters in their first week. By the second, they are reading faster than I do, with their eyes shut.
+---
+Do not count the niches aloud. It disturbs them.
+
+THE ROWS. First to fourth: the dead of the plague year, in the order they gave.
+---
+Fifth: kept open for the Abbess, with a cloth changed on Fridays. Sixth: no candle. She is expected. I do not say who. I say only that the lid is the right size, and the Sisters have never been able to make that out.
+---
+THE QUIET ONES. They are not asleep. They are being kind. I have heard the cloth shifted on a lid I had just smoothed, and gone to look, and found the cloth shifted back, tucked, a hospital corner. They teach us what the house is for.
+---
+Rest. The house is open. Someone may need it. I say this at the end of each day to the sixth row, which is where the dark begins. It has never answered. Last night, when I turned, I found the candle I had put out was lit.
+[pt]
+OS NICHOS DA PESTE
+A sexta fileira, e o resto
+
+Irmã Imelda, guardiã dos túmulos. Eles estão apenas descansando. O ano da peste em quarenta nichos. Os nomes são cortados pequenos. Um dedo basta.
+---
+COMO LER UM NICHO. Não se lê com os olhos; as letras são pequenas demais. Põe-se um dedo no corte e segue-se. Ensino as irmãs novas na primeira semana. Na segunda, já leem mais rápido que eu, de olhos fechados.
+---
+Não conte os nichos em voz alta. Perturba-os.
+
+AS FILEIRAS. Da primeira à quarta: os mortos do ano da peste, na ordem em que deram.
+---
+A quinta: mantida aberta para a Abadessa, com um pano trocado às sextas. A sexta: sem vela. Ela é esperada. Não digo quem. Digo só que a lápide tem o tamanho certo, e as Irmãs nunca conseguiram entender isso.
+---
+OS QUIETOS. Não dormem. Estão sendo gentis. Já ouvi o pano mexer numa lápide que eu acabara de alisar, e fui olhar, e achei o pano de volta, dobrado em canto de hospital. Eles nos ensinam para que serve a casa.
+---
+Descansem. A casa está aberta. Alguém pode precisar. Digo isto ao fim de cada dia à sexta fileira, onde a escuridão começa. Nunca respondeu. Ontem à noite, ao me virar, vi acesa a vela que eu apagara.
+
+=== ruth  [crypt living]
+title: Sister Ruth's Ward Book | O Caderno da Irmã Ruth
+author: Sister Ruth | Irmã Ruth
+[en]
+THE LONG WARD
+Sister Ruth, her book
+
+Third row, second niche. This was found in the apron pocket and bound by Sister Imelda, who did not ask permission of anyone who could refuse.
+---
+Day 40. The fever broke at dawn. I held the basin for the Abbess for six hours and she did not stop. I thought the sick looked quieter. She said: they look relieved. I said it was the same. She said: no.
+---
+Day 61. She asks them first. Each one. She kneels beside the cot and says: may I? Nobody refuses. I do not know whether they would be able to. I have started to ask myself the question before I go to sleep, and I have not been able to answer.
+
+Day 90.
+---
+The fever is gone from the town. They come in the evening now, in ones and twos, and sit in the ward, and are glad. I keep the ledger. The ledger says three a night, a cup each, bread after. It does not say why they come back. I think it is because nobody has ever asked them for so little.
+---
+Day 91. I asked the Abbess what we are. She said: we are a house with the door open. I said: that is not an answer. She said: it is the only one that has kept anyone alive.
+
+Somebody should be counting. I will.
+[pt]
+A ALA LONGA
+Irmã Ruth, seu caderno
+
+Terceira fileira, segundo nicho. Isto foi achado no bolso do avental e encadernado pela Irmã Imelda, que não pediu licença a ninguém que pudesse recusar.
+---
+Dia 40. A febre cedeu ao amanhecer. Segurei a bacia para a Abadessa por seis horas e ela não parou. Achei que os doentes ficaram mais quietos. Ela disse: estão aliviados. Eu disse que era a mesma coisa. Ela disse: não.
+---
+Dia 61. Ela pergunta primeiro. A cada um. Ajoelha-se ao lado do leito e diz: posso? Ninguém recusa. Não sei se poderiam. Comecei a me fazer a pergunta antes de dormir, e não consegui responder.
+
+Dia 90.
+---
+A febre sumiu da cidade. Vêm ao anoitecer agora, um a um, dois a dois, e sentam na ala, e ficam contentes. Eu guardo o livro. O livro diz três por noite, uma taça cada, pão depois. Não diz por que voltam. Acho que é porque ninguém jamais lhes pediu tão pouco.
+---
+Dia 91. Perguntei à Abadessa o que somos. Ela disse: somos uma casa com a porta aberta. Eu disse: isso não é resposta. Ela disse: é a única que manteve alguém vivo.
+
+Alguém deve estar contando. Eu conto.
+
+=== assay  [living]
+title: The Assayer's Ledger | O Livro do Ensaiador
+author: Assayer Quillon Hobb | Ensaiador Quillon Hobb
+[en]
+THE ASSAYER'S LEDGER
+Vials by the pound, ingots by the pair
+
+Quillon Hobb, assayer. Gloves on; the paper is old. Vials are weighed. So are ingots. The sum is not the point.
+---
+THIS QUARTER. Four hundred and ten vials, thirty-eight ingots, one pair of spectacles that the owner is asking for. Mr. Halloran enters the spectacles under Sundries, which he does not weigh. I weigh them anyway, in the evenings, when no one is watching. They weigh as spectacles.
+---
+THE METHOD. A vial weighs what it weighs on the left pan. On the right goes the Abbey's iron weight, which is not a weight but a decision, and the scales settle between them to an honest number. I have assayed the tithe for sixteen years and the scales have never lied about a vial.
+---
+ABOUT THE SUM. Mr. Halloran says it is not the point. I agree. The point is that somebody should be counting. But I should like to say, in a margin nobody reads, that the sum is, very slightly, going up. No one has asked for it to. The Abbey takes only what is given, and it is given more.
+---
+Keep the door. Someone may need it. It is a rule for the cellar, and I do not understand why the cellar has it, until I look at the figures.
+[pt]
+O LIVRO DO ENSAIADOR
+Frascos por libra, lingotes por par
+
+Quillon Hobb, ensaiador. Luvas calçadas; o papel é velho. Frascos são pesados. Lingotes também. A soma não é o ponto.
+---
+ESTE TRIMESTRE. Quatrocentos e dez frascos, trinta e oito lingotes, um par de óculos que o dono está pedindo. O Sr. Halloran lança os óculos em Diversos, que ele não pesa. Eu peso assim mesmo, à noite, quando ninguém vê. Pesam como óculos.
+---
+O MÉTODO. Um frasco pesa o que pesa no prato esquerdo. No direito vai o peso de ferro da Abadia, que não é um peso mas uma decisão, e a balança se assenta entre eles num número honesto. Ensaio o dízimo há dezesseis anos e a balança nunca mentiu sobre um frasco.
+---
+SOBRE A SOMA. O Sr. Halloran diz que não é o ponto. Concordo. O ponto é que alguém deve estar contando. Mas gostaria de dizer, numa margem que ninguém lê, que a soma está, muito levemente, subindo. Ninguém pediu que subisse. A Abadia só toma o que lhe é dado, e lhe é dado mais.
+---
+Guarde a porta. Alguém pode precisar. É uma regra para a adega, e não entendo por que a adega a tem, até olhar os números.
+
+=== returners  [living]
+title: Count of the Returners | A Contagem dos que Voltam
+author: Prioress Clemence Aubry | Priora Clemence Aubry
+[en]
+COUNT OF THE RETURNERS
+Read aloud on Sundays
+
+Clemence Aubry, Prioress. Count the ones who came back for bread. Somebody should be counting.
+---
+THE FIGURES. Of every hundred donors, thirty come back once. Twelve come back twice. Four come back for the rest of their lives, and sit in the ward in the evening, in the light of the red lamps, and talk about nothing. They are my favourite. I do not say so aloud.
+---
+ABOUT THE ROTA. The rota is full. It was always full. I do not say it is a good thing that a house should be full. I say it is the house's nature, as it is a river's to be wet.
+---
+The Plague Year, day forty to day ninety. I read those pages on the last Sunday of the month, and nobody leaves the chapel until they are done.
+
+THE QUESTION they bring me, most often, is: what happens when she comes back?
+---
+I say: she opens the door. They say: it is already open. I say: then she will walk in, and sit, and ask whether we have kept the cups.
+
+I have never told them what I will answer.
+---
+I think of the Abbess, whom I never met, on some road, in the long dusk. I think of her counting. I think it is the one thing that she and I have in common, that neither of us can stop, and that neither of us wants to.
+[pt]
+A CONTAGEM DOS QUE VOLTAM
+Lida em voz alta aos domingos
+
+Clemence Aubry, Priora. Conte os que voltaram pelo pão. Alguém deve estar contando.
+---
+OS NÚMEROS. De cada cem doadores, trinta voltam uma vez. Doze voltam duas. Quatro voltam pelo resto da vida, e sentam na ala à noite, à luz das lâmpadas vermelhas, e falam de nada. São meus preferidos. Não digo em voz alta.
+---
+SOBRE A ESCALA. A escala está cheia. Sempre esteve cheia. Não digo que seja bom que uma casa esteja cheia. Digo que é a natureza da casa, como é a do rio ser molhado.
+---
+O Ano da Peste, do dia quarenta ao dia noventa. Leio essas páginas no último domingo do mês, e ninguém sai da capela até terminarem.
+
+A PERGUNTA que mais me trazem é: o que acontece quando ela voltar?
+---
+Digo: ela abre a porta. Dizem: já está aberta. Digo: então ela entrará, e sentará, e perguntará se mantivemos as taças.
+
+Nunca lhes disse o que responderei.
+---
+Penso na Abadessa, que nunca conheci, em alguma estrada, no longo crepúsculo. Penso nela contando. Penso que é a única coisa que ela e eu temos em comum, que nenhuma das duas consegue parar, e que nenhuma das duas quer.

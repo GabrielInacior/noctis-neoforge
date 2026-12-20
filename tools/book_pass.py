@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import audit_interiors as AI  # noqa: E402
 import audit_structures as AS  # noqa: E402
+import book_items as BI  # noqa: E402
 import book_lore as BL  # noqa: E402
 import gore_dressing as GD  # noqa: E402
 import nbtlib as nb  # noqa: E402
@@ -212,7 +213,29 @@ def sites(f, hide, sid, organic, flooded, relax=0, fscene=None):
 
 
 def lectern_nbt(title, author, keys):
-    return SP.lectern_nbt(title, author, keys)
+    """A lectern holding the written book of `keys` (pages) with a name and a byline that follow the client's language (tools/book_items.py); `author` is kept for the callers."""
+    return Compound(id=String('minecraft:lectern'), Book=BI.stack(title, keys), Page=Int(0))
+
+
+def relocalise(f):
+    """Every lectern of the file that still holds a book of plain English title and author (the profile's own books, built by castle_kit or story_pass) is rewritten with the
+    translatable name and byline of tools/book_items. Returns how many were rewritten."""
+    n = 0
+    for b in f['blocks']:
+        nbt = b.get('nbt')
+        if nbt is None or str(nbt.get('id')) != 'minecraft:lectern' or 'Book' not in nbt:
+            continue
+        comps = nbt['Book']['components']
+        if 'minecraft:custom_name' in comps:
+            continue
+        c = comps['minecraft:written_book_content']
+        keys = [str(p['raw']['translate']) for p in c['pages']]
+        if not keys or not BI.PAGE_KEY.match(keys[0]):
+            continue
+        title = str(c['title']['raw'])
+        nbt['Book'] = BI.stack(title, keys)
+        n += 1
+    return n
 
 
 def process(path, src, vols, cap, anchors_in, force_sites, dry=False):
@@ -366,6 +389,7 @@ def process(path, src, vols, cap, anchors_in, force_sites, dry=False):
                 f['blocks'].append(blk)
             blk['state'] = Int(idx)
             blk['nbt'] = lectern_nbt(v['title'], v['author'], BL.vol_keys(src, v))
+    res['relocalised'] = relocalise(f)
     GD.save(f, path)
     return res, None
 

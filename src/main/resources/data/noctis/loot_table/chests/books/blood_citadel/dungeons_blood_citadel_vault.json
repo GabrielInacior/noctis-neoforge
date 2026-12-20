@@ -1,0 +1,214 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/blood_citadel_vault"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Choir in the Walls",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.choir.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.choir.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Count of the Returners",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.returners.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.returners.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Night Rounds",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.rounds.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.rounds.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.rounds.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.rounds.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.rounds.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.rounds.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.rounds.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.rounds.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Tithe Wagon",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.6"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.wagon.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.wagon.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.wagon.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

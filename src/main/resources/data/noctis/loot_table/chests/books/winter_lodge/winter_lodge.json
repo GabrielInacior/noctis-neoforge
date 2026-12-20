@@ -1,0 +1,67 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:winter_lodge"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Wall Register",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.winter_lodge.vol.wall.1"
+          },
+          {
+           "translate": "noctis.misc.winter_lodge.vol.wall.2"
+          },
+          {
+           "translate": "noctis.misc.winter_lodge.vol.wall.3"
+          },
+          {
+           "translate": "noctis.misc.winter_lodge.vol.wall.4"
+          },
+          {
+           "translate": "noctis.misc.winter_lodge.vol.wall.5"
+          },
+          {
+           "translate": "noctis.misc.winter_lodge.vol.wall.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.winter_lodge.vol.wall.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.winter_lodge.vol.wall.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

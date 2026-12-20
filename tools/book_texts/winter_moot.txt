@@ -1,0 +1,39 @@
+# Winter Moot (Overworld): the ring where the wolf packs meet on the dark of the moon (docs/LORE.md section 13: Marit the Eldest, the rules of the moot; carved post).
+
+=== stone  [hall holy]
+title: The Round of the Stone | A Volta da Pedra
+author: Hild, counter of howls | Hild, contadora de uivos
+[en]
+THE ROUND OF THE STONE
+How a moot is counted
+
+Hild, who counts the howls. The stone passes left. Who holds the stone holds the floor. Speak once. Listen twice.
+---
+THE ORDER. Every pack speaks in the order it arrived, not in the order it is feared. A pack that comes late speaks last, however loud. That is the whole of fairness, and it is enough to start three wars over.
+---
+THE STONE. Smooth, grey, the size of a loaf. It is passed from hand to hand and never thrown. It was thrown once. The post has the mark. Nobody is willing to say whose head it met.
+---
+THE VOTE. Votes are counted in howls. One howl for, none for against. The silence is the vote against, and it is the harder to count: you must listen to what is not there.
+
+I have counted a silence of forty. I have never counted a silence of forty-one.
+---
+UNDER A CLOUD nothing is decided. If the moon is hidden, we wait. We have waited four nights, shivering in a ring, watching a sky as grey as the stone, and when it cleared the question had answered itself.
+---
+BREAD comes after the vote, not before. A moot that eats first will vote with its stomach. Whatever is agreed is carved on the post; what is not agreed is carried home and carved on nothing.
+[pt]
+A VOLTA DA PEDRA
+Como se conta um moot
+
+Hild, que conta os uivos. A pedra passa para a esquerda. Quem segura a pedra tem a palavra. Fale uma vez. Escute duas.
+---
+A ORDEM. Cada alcateia fala na ordem em que chegou, não na ordem em que é temida. Quem chega tarde fala por último, por mais alto que seja. Isso é toda a justiça, e basta para começar três guerras.
+---
+A PEDRA. Lisa, cinza, do tamanho de um pão. Passa de mão em mão e nunca é jogada. Foi jogada uma vez. O poste tem a marca. Ninguém quer dizer em cuja cabeça bateu.
+---
+A VOTAÇÃO. Votos são contados em uivos. Um uivo a favor, nenhum contra. O silêncio é o voto contra, e é o mais difícil de contar: é preciso ouvir o que não está lá.
+
+Já contei um silêncio de quarenta. Nunca contei um de quarenta e um.
+---
+SOB NUVEM nada se decide. Se a lua está escondida, esperamos. Esperamos quatro noites, tiritando em roda, olhando um céu tão cinza quanto a pedra, e quando clareou a pergunta já tinha se respondido.
+---
+O PÃO vem depois da votação, não antes. Um moot que come primeiro vota com o estômago. O que se acorda é entalhado no poste; o que não se acorda é levado para casa e entalhado em nada.

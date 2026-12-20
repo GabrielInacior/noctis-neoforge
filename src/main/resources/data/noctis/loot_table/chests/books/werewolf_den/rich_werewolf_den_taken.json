@@ -1,0 +1,261 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/werewolf_den/taken"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes on the Smokers",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.smoker.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.smoker.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes on the Trophies",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.trophies.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.trophies.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.trophies.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.trophies.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.trophies.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.trophies.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.trophies.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.trophies.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "What the Kin Were Told",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.claims.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.claims.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.claims.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.claims.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.claims.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.claims.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.claims.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.claims.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Newcomer at the Moot",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.chronicle.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.chronicle.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Roll of Pups",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pups.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pups.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pups.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pups.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pups.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pups.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.pups.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.pups.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

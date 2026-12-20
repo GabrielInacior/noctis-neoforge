@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/sunken_cathedral"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Tide Table",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.tide.1"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.tide.2"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.tide.3"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.tide.4"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.tide.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.sunken_cathedral.vol.tide.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.sunken_cathedral.vol.tide.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Pews Are Full",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.pews.1"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.pews.2"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.pews.3"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.pews.4"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.pews.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.sunken_cathedral.vol.pews.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.sunken_cathedral.vol.pews.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Ledger of the Waxed Casks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.wax.1"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.wax.2"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.wax.3"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.wax.4"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.wax.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.sunken_cathedral.vol.wax.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.sunken_cathedral.vol.wax.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Order of the Wet Mass",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.service.1"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.service.2"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.service.3"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.service.4"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.service.5"
+          },
+          {
+           "translate": "noctis.misc.sunken_cathedral.vol.service.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.sunken_cathedral.vol.service.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.sunken_cathedral.vol.service.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

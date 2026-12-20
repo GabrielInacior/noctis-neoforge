@@ -1,0 +1,340 @@
+# Blood Cathedral (Overworld, House Vesper's cathedral): the Mass of the Cup, always willing; Cardinal Orsini, Brother Lysander (Book of Cups: 304 entries, 290 taken, 14 refused), Sexton Bram; Saint Vesper the Unlit (docs/LORE.md section 13).
+# Voices: an acolyte's order of communion, a porter's key book, a verger's nave guide, a glazier, a rubric-keeper, a candle-keeper for the refused, a copyist, a dormitory master, a cellarer, the refectory cook, a gravewalker.
+
+=== communion  [hall]
+title: Order of the Dusk Mass | Ordem da Missa do Crepúsculo
+author: Acolyte Tobin Wray | Acólito Tobin Wray
+[en]
+ORDER OF THE DUSK MASS
+for new acolytes, copied in a trembling hand
+
+Tobin Wray, acolyte of the second year. Communion is at dusk, not before. Wine, bread, silence, in that order. If you forget the order, do the silence.
+---
+BEFORE. Wash the hands. Wipe the rim, always the rim. The chalice is washed seven times, then used. Hoods up in the nave, for faces are rude, and hats off, for hats are rude too. Both rules apply and you will not be thanked for understanding either.
+---
+THE CUP is not passed. It is offered. You hold it out and you do not move your arm, however long the person takes. I once held it for an hour and a quarter. The Cardinal stood nearby and did not look at me once, which was the kindest thing anyone has done for me.
+---
+IF THEY TAKE IT, you say nothing. If they refuse it, you say nothing, and you write the name small, and you light the candle. Taken or refused, both are written. There is no shame in a refusal here. There is only the book, and the book is very patient.
+---
+AFTER. Silence before the cup, silence after. The bell tolls for the ones not named. I tried once to count how many that is, and the Cardinal said, kindly, that I would find it an unsuitable arithmetic.
+[pt]
+ORDEM DA MISSA DO CREPÚSCULO
+para novos acólitos, copiada com a mão trêmula
+
+Tobin Wray, acólito do segundo ano. A comunhão é ao crepúsculo, não antes. Vinho, pão, silêncio, nessa ordem. Se esquecer a ordem, faça o silêncio.
+---
+ANTES. Lave as mãos. Limpe a borda, sempre a borda. O cálice é lavado sete vezes, depois usado. Capuzes erguidos na nave, pois rostos são rudes, e chapéus tirados, pois chapéus também são rudes. As duas regras valem e ninguém vai agradecer por você entender nenhuma.
+---
+O CÁLICE não é passado. É oferecido. Você o estende e não move o braço, por mais que a pessoa demore. Uma vez o segurei por uma hora e um quarto. O Cardeal ficou por perto e não me olhou uma só vez, o que foi a coisa mais gentil que alguém já fez por mim.
+---
+SE ACEITAREM, você não diz nada. Se recusarem, você não diz nada, escreve o nome pequeno e acende a vela. Aceito ou recusado, ambos são escritos. Não há vergonha em recusar aqui. Há só o livro, e o livro é muito paciente.
+---
+DEPOIS. Silêncio antes do cálice, silêncio depois. O sino dobra pelos que não foram nomeados. Tentei uma vez contar quantos são, e o Cardeal disse, gentil, que eu acharia a aritmética imprópria.
+
+=== keys  [hall war]
+title: The Porter's Key Book | O Livro de Chaves do Porteiro
+author: Porter Hugh Sallow | Porteiro Hugh Sallow
+[en]
+THE PORTER'S BOOK
+Keys, silver and candles at the door
+
+Hugh Sallow, porter. Silver is left with the porter. Keys return to Lysander. The watch carries a candle, not a blade. I carry the lot, and I am very tired.
+---
+SILVER. Every visitor leaves it with me: a ring, a knife, a coin. I tag each and put it in the small press by the stair. Nobody has ever collected theirs. Not out of forgetfulness. I think they simply find, on leaving, that they no longer need it.
+---
+KEYS. There are nine, and eight are in my care. The ninth is the vestry key, and it returns to Brother Lysander each dusk. Ask Lysander for the key, or ask nothing. I have found that asking nothing opens more doors.
+---
+THE WATCH. Two men on the north stair with candles, no blades. Guard the cup. Do not touch the cup. They are told the first rule at their posting and the second rule on the first night, when one of them reaches for it. It has happened four times.
+---
+A NOTE FOR MY SUCCESSOR. The vault carries every whisper. If you stand at the porter's desk at the end of the third bell you will hear what was said in the nave at the first. Do not repeat it. Write it down and burn the page. That is the whole of discretion.
+[pt]
+O LIVRO DO PORTEIRO
+Chaves, prata e velas na porta
+
+Hugh Sallow, porteiro. A prata fica com o porteiro. As chaves voltam a Lysander. A guarda leva uma vela, não uma lâmina. Eu carrego tudo isso, e estou muito cansado.
+---
+PRATA. Todo visitante a deixa comigo: um anel, uma faca, uma moeda. Etiqueto cada uma e ponho no pequeno armário junto à escada. Ninguém nunca veio buscar a sua. Não por esquecimento. Acho que, ao sair, descobrem que não precisam mais dela.
+---
+CHAVES. São nove, e oito estão comigo. A nona é a da sacristia, e volta ao Irmão Lysander a cada crepúsculo. Peça a chave a Lysander, ou não peça nada. Descobri que não pedir nada abre mais portas.
+---
+A GUARDA. Dois homens na escada norte com velas, sem lâminas. Guardar o cálice. Não tocar o cálice. Dizem-lhes a primeira regra na nomeação e a segunda na primeira noite, quando um deles estende a mão. Aconteceu quatro vezes.
+---
+UMA NOTA PARA MEU SUCESSOR. A abóbada carrega cada sussurro. Se ficar na mesa do porteiro ao fim do terceiro sino, ouvirá o que se disse na nave no primeiro. Não repita. Escreva e queime a página. É toda a discrição.
+
+=== nave  [hall]
+title: A Verger's Walk | O Passeio do Vigário
+author: Verger Linnet Pryce | Vigária Linnet Pryce
+[en]
+A VERGER'S WALK
+through the nave, for those who ask
+
+Linnet Pryce, verger. Take the left aisle, for the right is for the cup. Do not cross the chancel. Do not count the pews: they count you.
+---
+THE PEWS are narrow, and doubt is narrower. Each is dedicated to a refusal, with a small brass plate on the end; the plates are very worn, because people touch them as they pass, and I do not think they know they do.
+---
+THE PILLARS lean closer at night. I have measured them. By morning they are upright. I leave a candle at the foot of each and it is a comfort, if not an explanation.
+---
+THE PULPIT was carved from a gallows. It was an honest tree and a dishonest use, and the Cardinal preaches from it in order to put the matter right. The choir loft is closed. The singing is not.
+---
+IN THE NORTH WALL is a niche with no body in it. It is Saint Vesper the Unlit, who kept her lamp out so that the first of the house could not be found. Empty, by design. We pray to it. It is the one prayer I am sure is heard, because there is no one there to be distracted.
+---
+BLESS yourself with the left hand, since the right is busy. Take a candle, leave a name. Nobody leaves unchanged. Most return, and they are always a little surprised to find the pews exactly where they left them, only closer.
+[pt]
+O PASSEIO DA VIGÁRIA
+pela nave, para quem pergunta
+
+Linnet Pryce, vigária. Siga pela nave esquerda, pois a direita é para o cálice. Não cruze o presbitério. Não conte os bancos: eles contam você.
+---
+OS BANCOS são estreitos, e a dúvida é mais estreita. Cada um é dedicado a uma recusa, com uma plaquinha de latão na ponta; as plaquinhas estão muito gastas, porque as pessoas as tocam ao passar, e não creio que saibam.
+---
+OS PILARES se inclinam mais perto à noite. Eu os medi. De manhã estão aprumados. Deixo uma vela ao pé de cada um, e é um conforto, se não uma explicação.
+---
+O PÚLPITO foi esculpido de uma forca. Era uma árvore honesta e um uso desonesto, e o Cardeal prega nele para corrigir o assunto. O coro está fechado. O canto não.
+---
+NA PAREDE NORTE há um nicho sem corpo. É Santa Vesper, a Apagada, que manteve a lamparina apagada para que a primeira da casa não fosse achada. Vazio, de propósito. Rezamos a ele. É a única oração de que estou certa que é ouvida, pois não há ninguém lá para se distrair.
+---
+SANTIFIQUE-SE com a mão esquerda, pois a direita está ocupada. Leve uma vela, deixe um nome. Ninguém sai sem mudar. A maioria volta, e sempre se surpreende ao achar os bancos exatamente onde estavam, só que mais perto.
+
+=== glass  [hall]
+title: On the Glass | Sobre os Vitrais
+author: Glazier Odo Merrin | Vidraceiro Odo Merrin
+[en]
+ON THE GLASS
+A glazier's account of the cathedral windows
+
+Odo Merrin, glazier, forty years in lead. Bloodstained glass keeps the afternoon out. That is what I am paid to do, and I do it very well.
+---
+THE WINDOWS were red before the Mass. People assume it is the other way about. I have the original glazing contract and it specifies red, not in pigment but in a line scratched into the margin: "as it will be."
+---
+THE WOUNDS. The Cardinal calls the windows the cathedral's wounds, and he is a man who weighs his words. I mend them each spring. I use only the lead my father used, and I have found that the glass is always slightly warm under the putty.
+---
+ONE PANE, in the third bay, I cannot make red. I have tried every glass and every fire. It stays a very pale rose, like the inside of a shell. The sexton says it is the window that was there first. I put a new lead round it every year, so that it knows it is kept.
+---
+AT NOON the light through the south bay falls upon the floor in a shape. By the second bell it has crossed the aisle and fallen across a pew. By the third it is on the altar. I do not know what it is the shape of. I have drawn it. I keep the drawing under my bench.
+[pt]
+SOBRE OS VITRAIS
+O relato de um vidraceiro sobre as janelas da catedral
+
+Odo Merrin, vidraceiro, quarenta anos no chumbo. Vidro manchado de sangue mantém a tarde do lado de fora. É o que me pagam para fazer, e faço muito bem.
+---
+AS JANELAS eram vermelhas antes da Missa. As pessoas supõem o contrário. Tenho o contrato original de vidraçaria e ele especifica vermelho, não em pigmento, mas numa linha riscada na margem: "como será."
+---
+AS FERIDAS. O Cardeal chama as janelas de feridas da catedral, e ele é um homem que pesa as palavras. Eu as remendo toda primavera. Uso só o chumbo que meu pai usava, e descobri que o vidro está sempre um pouco morno sob o betume.
+---
+UM VIDRO, na terceira baía, não consigo deixar vermelho. Já tentei todo vidro e todo forno. Fica de um rosa muito pálido, como o interior de uma concha. O sacristão diz que é a janela que estava aqui primeiro. Ponho chumbo novo nela todo ano, para que saiba que é cuidada.
+---
+AO MEIO-DIA a luz da baía sul cai no chão em certa forma. No segundo sino já atravessou a nave e caiu sobre um banco. No terceiro está no altar. Não sei de que é a forma. Desenhei-a. Guardo o desenho sob minha bancada.
+
+=== rubrics  [holy]
+title: Rubrics of the Cup | Rubricas do Cálice
+author: Brother Cassius Venn | Irmão Cassius Venn
+[en]
+RUBRICS OF THE CUP
+The small print of the great rite
+
+Cassius Venn, rubricist. The rite is willing, or it is not the rite. These are the small rules that hold the great one up, as splints hold a bone.
+---
+THE KNEE. Kneel on the left knee, for the right knee is the cup's. Be exact. I have known a man to be told twice and still kneel on the right, and the cup was very still afterward, and he went home early.
+---
+THE NAME. Say the name of the one who offered, softly. If there was no one who offered, the rite has not begun, and you must stop, even if the bell is ringing and the Cardinal has put on his stole.
+---
+THE ALTAR is not touched. It touches back. I do not mean this as a figure. A deacon of my year laid a palm upon it to steady himself and it was a week before he could close that hand.
+---
+SILENCE before the cup. Silence after. And a hymn is sung only by those who remember the words, which is why, in practice, the hymn is sung by very few and very softly, and is the loveliest sound in the house.
+---
+If a rubric seems cruel, read it again, slowly. It is almost always a kindness dressed as a rule. The exceptions I keep in a separate, smaller book, which I carry on my person and do not lend.
+[pt]
+RUBRICAS DO CÁLICE
+As letras miúdas do grande rito
+
+Cassius Venn, rubricista. O rito é voluntário, ou não é o rito. Estas são as pequenas regras que sustentam a grande, como talas sustentam um osso.
+---
+O JOELHO. Ajoelhe-se sobre o joelho esquerdo, pois o direito é do cálice. Seja exato. Conheci um homem avisado duas vezes que ainda assim se ajoelhou sobre o direito, e o cálice ficou muito quieto depois, e ele foi para casa mais cedo.
+---
+O NOME. Diga o nome de quem ofereceu, suavemente. Se não houve quem oferecesse, o rito não começou, e você deve parar, mesmo que o sino toque e o Cardeal tenha posto a estola.
+---
+O ALTAR não é tocado. Ele toca de volta. Não digo como figura de linguagem. Um diácono do meu ano pôs a palma nele para se firmar e passou-se uma semana antes de ele poder fechar aquela mão.
+---
+SILÊNCIO antes do cálice. Silêncio depois. E o hino é cantado só por quem lembra a letra, razão pela qual, na prática, é cantado por muito poucos e muito baixinho, e é o som mais belo da casa.
+---
+Se uma rubrica parecer cruel, leia de novo, devagar. É quase sempre uma gentileza vestida de regra. As exceções guardo num livro separado, menor, que carrego comigo e não empresto.
+
+=== refused  [holy]
+title: Candles for the Refused | Velas para os que Recusaram
+author: Sister Marguerite Lowe | Irmã Marguerite Lowe
+[en]
+CANDLES FOR THE REFUSED
+Sister Marguerite Lowe, candle-keeper
+
+A candle for each name that was given. Light a candle for the one who refused. That is my office. It is the only office here that is sometimes thanked.
+---
+THE FOURTEEN. In the Book of Cups there are fourteen refusals, and Brother Lysander writes the names small. I write them large, on small strips, and set a candle by each strip. It is not a rebuke to Lysander. It is a second reading.
+---
+WHO THEY WERE. A baker who said, I would like to, but I have a loaf in. A student who said nothing, and wept, and was walked home. A woman who looked at the cup a long time and said, I think this is a different cup. She was right, I believe. It is never the same cup.
+---
+THE CARDINAL comes at midnight to each of the fourteen and stands by the candle. He says nothing. He is the only one in the house I have seen grieve over a refusal rather than a loss. I asked him why. He said, "Because it was the rite working."
+---
+IF YOU REFUSE, you will find a candle lit at your name the next dusk. Do not be alarmed. It is not a summons. It is a welcome, and no one will ask you again, and no one will think any less of you, and you may return whenever you like.
+[pt]
+VELAS PARA OS QUE RECUSARAM
+Irmã Marguerite Lowe, guardiã das velas
+
+Uma vela para cada nome que foi dado. Acenda uma vela para quem recusou. É o meu ofício. É o único ofício aqui que às vezes é agradecido.
+---
+OS QUATORZE. No Livro dos Cálices há quatorze recusas, e o Irmão Lysander escreve os nomes pequenos. Eu os escrevo grandes, em tiras pequenas, e ponho uma vela junto a cada tira. Não é uma censura a Lysander. É uma segunda leitura.
+---
+QUEM ERAM. Uma padeira que disse: gostaria, mas tenho um pão no forno. Um estudante que não disse nada, e chorou, e foi levado para casa. Uma mulher que olhou muito tempo para o cálice e disse: acho que este é outro cálice. Tinha razão, creio. Nunca é o mesmo cálice.
+---
+O CARDEAL vem à meia-noite a cada um dos quatorze e fica junto à vela. Não diz nada. É o único da casa que vi lamentar uma recusa em vez de uma perda. Perguntei-lhe por quê. Disse: "Porque era o rito funcionando."
+---
+SE RECUSAR, encontrará uma vela acesa em seu nome no crepúsculo seguinte. Não se alarme. Não é uma convocação. É uma acolhida, e ninguém vai pedir de novo, e ninguém vai pensar menos de você, e pode voltar quando quiser.
+
+=== copyists  [study]
+title: Copyist's Rules | Regras do Copista
+author: Copyist Ned Garrow | Copista Ned Garrow
+[en]
+COPYIST'S RULES
+The scriptorium, below the vestry
+
+Ned Garrow, copyist, left hand. Names are written small, and so are the dates. Corrections go in the margin, in pencil. We use the red ink. We do not ask.
+---
+THE INK. It is dark red and slow to dry. It smells, faintly, of the vestry on a damp day. The pot is filled by someone I have never seen, at a time when I am at supper. I take it as a courtesy. Ask nothing about it.
+---
+THE INDEX is incomplete on purpose. A full index lets a reader find a single name without reading the rest, and the Cardinal holds that it is better to read than to find. I have never been able to say if I agree. I have never been able to say it aloud, either.
+---
+PRESSED FLOWERS lie between certain pages. Do not remove them. I once did, a violet, from page two hundred and six, and I was struck by what was written on the opposite leaf. I put the violet back at once, and it was warm.
+---
+THE LECTERN in the corner is for the unwilling. It has never been used. I dust it every Friday. I do not know what I would do if someone came to it. I have decided I would fetch the Cardinal, and then I would fetch a chair.
+[pt]
+REGRAS DO COPISTA
+O scriptorium, abaixo da sacristia
+
+Ned Garrow, copista, mão esquerda. Nomes são escritos pequenos, e as datas também. Correções vão na margem, a lápis. Usamos a tinta vermelha. Não perguntamos.
+---
+A TINTA. É vermelho-escura e demora a secar. Cheira, de leve, à sacristia num dia úmido. O pote é enchido por alguém que nunca vi, na hora em que estou na ceia. Tomo como cortesia. Não pergunte nada sobre isso.
+---
+O ÍNDICE é incompleto de propósito. Um índice completo deixa o leitor achar um nome sem ler o resto, e o Cardeal sustenta que é melhor ler que achar. Nunca soube dizer se concordo. Nunca soube dizer em voz alta, tampouco.
+---
+FLORES PRENSADAS jazem entre certas páginas. Não as remova. Uma vez removi uma violeta da página duzentos e seis, e fiquei impressionado com o que estava escrito na folha oposta. Pus a violeta de volta na hora, e estava morna.
+---
+O ATRIL do canto é para os não voluntários. Nunca foi usado. Espano-o toda sexta. Não sei o que faria se alguém viesse a ele. Decidi que chamaria o Cardeal, e depois buscaria uma cadeira.
+
+=== cells  [sleep]
+title: The Cell Book | O Livro das Celas
+author: Dormitory-master Osmund Grey | Mestre do Dormitório Osmund Grey
+[en]
+THE CELL BOOK
+Acolytes' cells and sextons' beds
+
+Osmund Grey, dormitory-master. Sextons sleep by day, after Compline: do not wake them. Cells of the acolytes: knock, wait, knock again. Candle out by the second bell.
+---
+THE COTS are narrow, and the prayers are not. Bring your own blanket, but not your own bed. The straw is changed monthly. The blankets are not, for each has a name stitched in it, and I will not unpick a name.
+---
+CELL 4 was never occupied. It is cleaned daily. I clean it myself. There is a cot, a stool and a hook, and on the hook a coat that is the right size for a boy of fifteen. It has been the right size for fifty years.
+---
+CELL 9 is still warm. I wrote that on the card, and the porter laughed, and the porter does not laugh. The acolyte who slept there left in the night, and the bed was warm at dawn. It has been warm every dawn since. We do not use the cell.
+---
+A RULE of my own: no acolyte sleeps alone in a bad month. The Mass wakes things. Two to a cell, back to back, boots under the bed. And if you hear anyone knock three times from the empty cell, you will not answer. You will count, and you will wait for the fourth.
+[pt]
+O LIVRO DAS CELAS
+Celas de acólitos e camas de sacristãos
+
+Osmund Grey, mestre do dormitório. Sacristãos dormem de dia, depois das Completas: não os acorde. Celas dos acólitos: bata, espere, bata de novo. Vela apagada no segundo sino.
+---
+AS CAMAS são estreitas, e as orações não. Traga seu próprio cobertor, mas não sua própria cama. A palha é trocada todo mês. Os cobertores não, pois cada um tem um nome bordado, e não desfaço um nome.
+---
+A CELA 4 nunca foi ocupada. É limpa diariamente. Eu mesmo a limpo. Há uma cama, um banco e um gancho, e no gancho um casaco do tamanho certo para um rapaz de quinze anos. Tem sido do tamanho certo há cinquenta anos.
+---
+A CELA 9 ainda está quente. Escrevi no cartão, e o porteiro riu, e o porteiro não ri. O acólito que dormia lá partiu à noite, e a cama estava morna ao amanhecer. Está morna todo amanhecer desde então. Não usamos a cela.
+---
+UMA REGRA minha: nenhum acólito dorme sozinho em mês ruim. A Missa acorda coisas. Dois por cela, costas com costas, botas sob a cama. E se ouvir alguém bater três vezes da cela vazia, não responda. Conte, e espere a quarta.
+
+=== cellar  [store]
+title: The Cellar of the Mass | A Adega da Missa
+author: Cellarer Piers Hollin | Adegueiro Piers Hollin
+[en]
+THE CELLARER'S BOOK
+Wine, bread, linen and a great many cups
+
+Piers Hollin, cellarer. The wine is for the Mass. Count it. Wine is blessed, then counted: I find it is the order that keeps the number honest.
+---
+CANDLES are tallow, never wax. Wax is for the dead. I have been asked to say who decided this and I can only say that it was in the book when I came, in a very old hand, with a line beneath it, underscored twice.
+---
+THE LINEN. Altar cloths are folded in thirds, not halves. Halves make a cross, and one does not wish to be seen making a cross at the cup. The vestment press holds black, red and white. Never grey. I have never asked what grey is for.
+---
+SPARE CUPS. Thirty-one, wrapped in cloth in the long chest. Do not ask why so many. The Book of Cups says the cup is never the same cup, and I am the one who must provide them. I count thirty-one. On Sundays I count thirty.
+---
+THE INCENSE is by the cask. Smell before you open: if it smells of anything other than itself, close it and tell the Cardinal. The cellar is kept cold, for the wine, and also because it is easier to keep a secret in the cold.
+[pt]
+O LIVRO DO ADEGUEIRO
+Vinho, pão, linho e muitos cálices
+
+Piers Hollin, adegueiro. O vinho é para a Missa. Conte. O vinho é benzido, depois contado: acho que é a ordem que mantém o número honesto.
+---
+AS VELAS são de sebo, nunca de cera. Cera é para os mortos. Pediram-me que dissesse quem decidiu isso e só posso dizer que estava no livro quando cheguei, numa letra muito antiga, com uma linha sob a frase, sublinhada duas vezes.
+---
+O LINHO. Toalhas de altar são dobradas em três, não em dois. Duas dobras fazem uma cruz, e não se quer ser visto fazendo cruz ao cálice. O armário de vestes guarda preto, vermelho e branco. Nunca cinza. Nunca perguntei para que serve o cinza.
+---
+CÁLICES DE RESERVA. Trinta e um, embrulhados em pano no baú comprido. Não pergunte por que tantos. O Livro dos Cálices diz que o cálice nunca é o mesmo, e sou eu quem deve fornecê-los. Conto trinta e um. Aos domingos conto trinta.
+---
+O INCENSO fica junto ao barril. Cheire antes de abrir: se cheirar a qualquer coisa além de si mesmo, feche e avise o Cardeal. A adega é mantida fria, pelo vinho, e também porque é mais fácil guardar um segredo no frio.
+
+=== refectory  [feast war]
+title: Red Soup | A Sopa Vermelha
+author: Brother Cook Mattis | Irmão Cozinheiro Mattis
+[en]
+RED SOUP
+Brother Mattis, refectory cook
+
+The refectory is for those who came back. Bread is broken after the cup, not before. Grace is said low, said fast, said twice.
+---
+THE SOUP is red. It is only beet. I have said this to the novices on their first night, and each looks at me with the same face, and I say it again, slower: it is only beet. I grow it myself, in the yard behind the north wall, in good dark soil.
+---
+THE BREAD. Rye, dense, the colour of a stone. Bread is for the guests, and the guests do not eat it. I put it out each evening and each morning it is gone, and the crumbs are never on the floor. The dog will not go near the table.
+---
+GRACE twice, because once is what we owe and twice is what we mean. It is said fast so that the soup does not cool, and low so that the walls do not hear, and the walls always do, and they have never once complained of the soup.
+---
+THE WATCH eats last and carries a candle in to the table, and leaves the blade at the door. Silver stays at the door, no exceptions, not even for the Cardinal's spoon, which he has asked me not to mention. He eats with a wooden one, like the rest of us, and says it is better.
+[pt]
+SOPA VERMELHA
+Irmão Mattis, cozinheiro do refeitório
+
+O refeitório é para quem voltou. O pão é partido depois do cálice, não antes. A graça é dita baixa, dita rápida, dita duas vezes.
+---
+A SOPA é vermelha. É só beterraba. Disse isso aos noviços na primeira noite, e cada um me olha com a mesma cara, e digo de novo, mais devagar: é só beterraba. Planto eu mesmo, no quintal atrás do muro norte, em boa terra escura.
+---
+O PÃO. Centeio, denso, da cor de uma pedra. O pão é para os hóspedes, e os hóspedes não o comem. Ponho-o toda noite e toda manhã sumiu, e as migalhas nunca estão no chão. O cão não se aproxima da mesa.
+---
+A GRAÇA duas vezes, porque uma é o que devemos e duas é o que queremos dizer. É dita rápido para que a sopa não esfrie, e baixo para que as paredes não ouçam, e as paredes sempre ouvem, e nunca reclamaram da sopa.
+---
+A GUARDA come por último e leva uma vela à mesa, e deixa a lâmina na porta. Prata fica na porta, sem exceção, nem para a colher do Cardeal, que me pediu que não mencionasse. Ele come com uma de madeira, como os demais, e diz que é melhor.
+
+=== rowthree  [crypt]
+title: Row Three | A Fileira Três
+author: Gravewalker Tib Cade | Coveiro-Andante Tib Cade
+[en]
+ROW THREE
+Notes of the gravewalker, who walks the crypt after dusk
+
+Tib Cade. Do not lean on the lid. It is not shut. They took the cup and did not put it down, and so they lie here, and I walk among them with a lamp.
+---
+ROW ONE and Row Two have names, cut clean, with the year. Pale flowers for the pale, weekly. I bring them myself. I do not know whether anyone has ever come to see them. I think the flowers are for the cut names rather than the visitors.
+---
+ROW THREE has no names. That is the lesson, says the Cardinal. I asked what the lesson is, and he said, "That you asked." I have thought about it for eleven years and I still do not know whether it was an answer or a rebuke or a kindness.
+---
+FLOWERS for the ones who asked to stop. There is a small plot at the end, where eleven lie. The Mass did not fail them; they were allowed to stop. I think they are the happiest of the dead. At any rate they are the least restless.
+---
+A CHILD'S CUP stands on the lowest step. Left there by whom, I do not know. It is a small tin thing, dented, the sort a boy drinks milk from. It is always clean and always half full. I do not drink from it. I do not let the sexton clean it. We have an understanding about it, he and I.
+[pt]
+FILEIRA TRÊS
+Notas do coveiro-andante, que percorre a cripta depois do crepúsculo
+
+Tib Cade. Não se apoie na tampa. Ela não está fechada. Pegaram o cálice e não o largaram, e por isso jazem aqui, e eu ando entre eles com uma lamparina.
+---
+A FILEIRA UM e a Fileira Dois têm nomes, cortados limpos, com o ano. Flores pálidas para os pálidos, toda semana. Eu mesmo as trago. Não sei se alguém já veio vê-las. Acho que as flores são para os nomes cortados, mais que para os visitantes.
+---
+A FILEIRA TRÊS não tem nomes. Essa é a lição, diz o Cardeal. Perguntei qual é a lição, e ele disse: "Que você perguntou." Pensei nisso por onze anos e ainda não sei se foi uma resposta, uma repreensão ou uma gentileza.
+---
+FLORES para os que pediram para parar. Há um pequeno canteiro no fim, onde onze jazem. A Missa não falhou com eles; foi-lhes permitido parar. Acho que são os mais felizes dos mortos. Em todo caso, são os menos inquietos.
+---
+UM COPO DE CRIANÇA fica no degrau mais baixo. Deixado por quem, não sei. É uma coisinha de lata, amassada, dessas em que um menino bebe leite. Está sempre limpo e sempre pela metade. Não bebo dele. Não deixo o sacristão limpar. Temos um acordo sobre isso, ele e eu.

@@ -1,0 +1,368 @@
+# Seraph Gate (Gehena): the gate where the Hollow Seraph kept the road before the wardens; Warden Isak keeps the Register of Passage; tolls are paid in names; the Gate sighs at dusk; a woman once entered under one name and left under another (profile books: register, wardens). The Gehena Elders are asleep; the wardens speak of the Court in the present tense (docs/LORE.md section 13).
+# Voices: a toll-keeper's receipts, a gatewoman's dusk log, a lamp-warden's oil book, a night-watch rota, a feather-sexton's sermon fragment, a registrar's second hand, a bunk-sergeant's shift talk, a pilgrim's letter never sent.
+
+=== tolls  [hall store]
+title: Receipts in Names | Recibos em Nomes
+author: Toll-keeper Perrin Ashe | Pedageiro Perrin Ashe
+[en]
+RECEIPTS IN NAMES
+The toll-house, by the keeper
+
+Perrin Ashe, toll-keeper. The toll is a name. Say it once, clearly. Do not say it twice.
+---
+THE FORM. A traveller gives a name, and I write it in the left column. The Gate opens, or it does not. If it opens, I write a tick in the right column. If it does not, I write a small cross and the traveller is asked, kindly, whether he would like to try another.
+---
+Most have another. Some have three.
+
+WHAT A NAME IS WORTH. A true name opens the Gate wide. A borrowed one opens it a hand's breadth, and the traveller must pass sideways.
+---
+A made-up one opens it just long enough to be refused, which is, I have come to think, the Gate's idea of a joke.
+
+I do not ask which kind I have been given. I write what I hear.
+---
+THE JAR. Names that were given and then regretted are kept in the jar behind my desk, on slips, folded small. They are not returned. That is the toll. The jar has been emptied twice by the Warden, who carried it up the stair and came down without it, and did not say where it went.
+---
+A word for the new keeper: when someone gives you a name that makes the lamp lean, write it slowly and do not look up. The Gate listens harder when it is watched.
+
+I have been keeper eleven years. My own name is in the jar. I do not remember which slip.
+[pt]
+RECIBOS EM NOMES
+A casa do pedágio, pelo pedageiro
+
+Perrin Ashe, pedageiro. O pedágio é um nome. Diga uma vez, com clareza. Não diga duas.
+---
+A FORMA. O viajante dá um nome, e eu o escrevo na coluna da esquerda. O Portão abre, ou não. Se abre, escrevo um sinal na coluna da direita. Se não, escrevo uma cruzinha e pergunto ao viajante, gentilmente, se quer tentar outro.
+---
+A maioria tem outro. Alguns têm três.
+
+O QUE VALE UM NOME. Um nome verdadeiro abre o Portão por inteiro. Um emprestado o abre a um palmo, e o viajante deve passar de lado.
+---
+Um inventado o abre só o tempo de ser recusado, o que, acho, é a ideia de piada do Portão.
+
+Não pergunto qual espécie me deram. Escrevo o que ouço.
+---
+O POTE. Nomes dados e depois lamentados ficam no pote atrás da minha mesa, em tirinhas dobradas. Não são devolvidos. Esse é o pedágio. O pote foi esvaziado duas vezes pelo Guardião, que o levou escada acima e desceu sem ele, e não disse para onde foi.
+---
+Uma palavra ao novo pedageiro: quando alguém lhe der um nome que faça a lâmpada se inclinar, escreva devagar e não levante os olhos. O Portão escuta mais quando é observado.
+
+Sou pedageiro há onze anos. Meu nome está no pote. Não lembro qual tirinha.
+
+=== dusk  [hall]
+title: The Gate at Dusk | O Portão ao Anoitecer
+author: Gatewoman Hester Quill | Porteira Hester Quill
+[en]
+THE GATE AT DUSK
+A log of sighs
+
+Hester Quill, gatewoman. The Gate sighs at dusk. Do not answer it. This is my log of the times I have.
+---
+FIRST YEAR. I answered once: good evening. The sigh stopped. So did the lamps.
+
+For the length of a held breath I stood in a hall with nothing in it but my voice, and then the Gate sighed again, longer, and I understood I had been forgiven.
+---
+THIRD YEAR. A traveller asked what the sigh meant. I said: relief. He said: from what. I said: from being asked to hold up, all day, a road that wants only to lie down. He laughed. The Gate did not, and he stopped.
+
+NINTH YEAR. The sigh has changed.
+---
+It used to rise and fall in the one breath. Now it falls twice. Like someone who has set a thing down and then, thinking better of it, picks it up.
+
+I have told the Warden. He wrote it in the Register, and then, I noticed, crossed it out.
+---
+THIS YEAR. I shall answer again. Not out of politeness. I have decided to say good evening and see what the Gate does with a woman who has been standing in its doorway for eleven years without once asking what it is for.
+[pt]
+O PORTÃO AO ANOITECER
+Um registro de suspiros
+
+Hester Quill, porteira. O Portão suspira ao anoitecer. Não responda. Este é o meu registro das vezes em que respondi.
+---
+PRIMEIRO ANO. Respondi uma vez: boa noite. O suspiro parou. As lâmpadas pararam.
+
+Por um fôlego contido fiquei num salão sem nada além da minha voz, e então o Portão suspirou de novo, mais longo, e entendi que fora perdoada.
+---
+TERCEIRO ANO. Um viajante perguntou o que o suspiro significava. Disse: alívio. Ele disse: de quê. Disse: de ser pedido que sustente, o dia todo, uma estrada que só quer deitar. Ele riu. O Portão não, e ele parou.
+
+NONO ANO. O suspiro mudou.
+---
+Antes subia e descia num só fôlego. Agora cai duas vezes. Como alguém que largou uma coisa e, pensando melhor, a pega de novo.
+
+Avisei o Guardião. Ele anotou no Registro, e depois, reparei, riscou.
+---
+ESTE ANO. Vou responder de novo. Não por educação. Decidi dizer boa noite e ver o que o Portão faz com uma mulher que está há onze anos na sua porta sem nunca perguntar para que ele serve.
+
+=== lamps  [store hall]
+title: The Lamp-Oil Book | O Livro do Óleo
+author: Lamp-warden Fenn Tarrow | Guardião das Lâmpadas Fenn Tarrow
+[en]
+THE LAMP-OIL BOOK
+Oil for the lamps. Not for the door.
+
+Fenn Tarrow, lamp-warden. Oil is for the lamps. Not for the door. I have had to write that on a card.
+---
+THE ROUND. Twelve lamps in the hall, six on the stair, one over the great door that has not needed oil in my time and is trimmed anyway. I fill it from a cruet. The cruet is always full again by morning. I have stopped filling it on principle.
+---
+WHAT BURNS. Lamp oil is pressed from the dark seeds of Gehena's thorn, and it burns amber, a little sweet, and leaves a sheen on the glass. A lamp trimmed with good oil will outlast the one who trimmed it. I have trimmed three that outlasted their wardens.
+---
+I have a certain feeling about that.
+
+THE DOOR. A new warden once oiled the hinges of the great door, to quiet it. The door was quieter for a night.
+---
+The next dusk it groaned, long and low, as if it had been waiting all day to say something and had been interrupted.
+
+We took the oil off. The door has been honest since.
+---
+Ask for the spare wicks before the long night. They are in the left drawer, under the ledger. The ledger is in the right drawer. This is the only joke I know and I have told it every year to every new hand. They laugh. The lamps, I think, do too.
+[pt]
+O LIVRO DO ÓLEO
+Óleo para as lâmpadas. Não para a porta.
+
+Fenn Tarrow, guardião das lâmpadas. O óleo é para as lâmpadas. Não para a porta. Tive de escrever isso num cartão.
+---
+A RONDA. Doze lâmpadas no salão, seis na escada, uma sobre a grande porta que não precisou de óleo no meu tempo e é aparada assim mesmo. Encho de uma almotolia. A almotolia está sempre cheia de novo de manhã. Parei de encher por princípio.
+---
+O QUE ARDE. O óleo é prensado das sementes escuras do espinho de Gehena, e arde âmbar, um pouco doce, e deixa um brilho no vidro. Uma lâmpada aparada com bom óleo dura mais que quem a aparou. Aparei três que duraram mais que seus guardiões.
+---
+Tenho um certo sentimento quanto a isso.
+
+A PORTA. Um guardião novo uma vez untou as dobradiças da grande porta, para silenciá-la. A porta ficou calada uma noite.
+---
+No crepúsculo seguinte gemeu, longa e baixa, como se tivesse esperado o dia inteiro para dizer algo e sido interrompida.
+
+Tiramos o óleo. A porta é honesta desde então.
+---
+Peça os pavios sobressalentes antes da noite longa. Estão na gaveta esquerda, debaixo do livro. O livro está na gaveta direita. É a única piada que sei, e a conto todo ano a toda mão nova. Elas riem. As lâmpadas, acho, também.
+
+=== rota  [war]
+title: The Night Rota | A Escala da Noite
+author: Sergeant Doran Veil | Sargento Doran Veil
+[en]
+THE NIGHT ROTA
+Gate-guard, by the sergeant
+
+Doran Veil, sergeant. Hold the Gate. Do not hold it shut. The difference will come to you in your second winter.
+---
+POSTS. Two at the great door. One on the stair. One at the sill of the east arch, where the draught is, because the draught is the only thing at this Gate that tells the truth about the weather.
+---
+Relief is at the bell. If the relief does not come, do not abandon the post. Ring the bell yourself, and wait to be told whom you rang for.
+
+RULES OF CHALLENGE. You ask the name.
+---
+You do not ask the second name. You do not ask the third. The Gate keeps the register; we keep the doors, and we have long since learned which of those is the harder.
+---
+A traveller who will not give a name is not turned away. He is walked to the Warden, politely, at an even pace, on the left.
+
+SPEARS stand upright. A spear laid down in the hall is a spear that has given up.
+---
+We have had one, once, and the owner was relieved of it by the Warden, who held it for an hour at the arch and then handed it back with a look.
+
+There is a small feather in the wax over the door. Do not touch it. Do not point at it. Salute it, if you must, but not on shift.
+---
+LAST NOTE. Four of us stood the door on the night of the long dusk. Two went in. Two stayed. Nobody tells it the same way, and nobody has asked me to settle it, and I am grateful.
+[pt]
+A ESCALA DA NOITE
+Guarda do Portão, pelo sargento
+
+Doran Veil, sargento. Guarde o Portão. Não o guarde fechado. A diferença virá a você no segundo inverno.
+---
+POSTOS. Dois na grande porta. Um na escada. Um na soleira do arco leste, onde bate o vento, porque o vento é a única coisa neste Portão que diz a verdade sobre o clima.
+---
+A rendição é ao sino. Se a rendição não vier, não abandone o posto. Toque você mesmo o sino, e espere que lhe digam por quem tocou.
+
+REGRAS DE DESAFIO. Você pergunta o nome.
+---
+Não pergunta o segundo nome. Nem o terceiro. O Portão guarda o registro; nós guardamos as portas, e há muito aprendemos qual das duas é mais difícil.
+---
+Um viajante que não dá nome não é mandado embora. É conduzido ao Guardião, com educação, em passo regular, pela esquerda.
+
+LANÇAS ficam em pé. Uma lança deitada no salão é uma lança que desistiu.
+---
+Tivemos uma, uma vez, e o dono foi aliviado dela pelo Guardião, que a segurou uma hora no arco e depois a devolveu com um olhar.
+
+Há uma pequena pena na cera sobre a porta. Não toque. Não aponte. Saúde-a, se precisar, mas não em serviço.
+---
+ÚLTIMA NOTA. Quatro de nós guardavam a porta na noite do longo crepúsculo. Dois entraram. Dois ficaram. Ninguém conta igual, e ninguém me pediu que acertasse, e agradeço.
+
+=== feather  [holy]
+title: The Wax Feather | A Pena de Cera
+author: Sexton Ambrose Hale | Sacristão Ambrose Hale
+[en]
+THE WAX FEATHER
+A sermon, in fragments
+
+Ambrose Hale, sexton. Do not touch the feather. Do not say it was a wing. Say only: it was kept.
+---
+FRAGMENT ONE. The Hollow Seraph kept the road before us. She kept it faithfully, and when she was relieved, nothing remained of her but a little wax in the shape of a feather, which the first Warden set above the door, to say: here, someone held this, and then set it down.
+---
+FRAGMENT TWO. A seraph is a thing made to burn without being consumed. She burned, for a very long time. Then one morning she was merely warm. Then merely a shape. Then a shape that was hollow, and kind, and had nothing left to be afraid of.
+---
+We do not know what she was afraid of. That is the part we keep.
+
+FRAGMENT THREE. If the feather drips, a traveller is near who has been refused somewhere else. It has dripped four times in my years.
+---
+Each time I found the traveller at the door. Each time I did not ask them what they had been refused, and each time I thought they were grateful.
+
+Do not light a candle beneath it. It is not a mood to be encouraged.
+---
+FRAGMENT FOUR, which I have not preached. A man once asked me what the Gate was for. I said: to keep the road. He said: from what. I said: that is a question for a better priest. He said: you are the only one here. I have thought of that every morning since.
+[pt]
+A PENA DE CERA
+Um sermão, em fragmentos
+
+Ambrose Hale, sacristão. Não toque na pena. Não diga que era uma asa. Diga só: foi guardada.
+---
+FRAGMENTO UM. O Serafim Oco guardou a estrada antes de nós. Guardou-a fielmente, e quando foi rendida, nada restou dela senão um pouco de cera em forma de pena, que o primeiro Guardião pôs sobre a porta, para dizer: aqui alguém segurou isto, e depois o largou.
+---
+FRAGMENTO DOIS. Um serafim é uma coisa feita para arder sem se consumir. Ela ardeu, por muito tempo. Depois certa manhã estava apenas morna. Depois apenas uma forma. Depois uma forma que era oca, e gentil, e não tinha mais nada a temer.
+---
+Não sabemos do que ela temia. Essa é a parte que guardamos.
+
+FRAGMENTO TRÊS. Se a pena pinga, há por perto um viajante que foi recusado em outro lugar. Pingou quatro vezes em meus anos.
+---
+Cada vez achei o viajante à porta. Cada vez não perguntei o que lhe fora recusado, e cada vez achei que ficaram gratos.
+
+Não acenda vela embaixo. Não é um humor a ser encorajado.
+---
+FRAGMENTO QUATRO, que não preguei. Um homem uma vez me perguntou para que servia o Portão. Disse: para guardar a estrada. Ele disse: de quê. Disse: pergunta para um sacerdote melhor. Ele disse: você é o único aqui. Penso nisso toda manhã desde então.
+
+=== hands  [study]
+title: The Two Hands | As Duas Letras
+author: Registrar Wystan Moor | Escrivão Wystan Moor
+[en]
+THE TWO HANDS
+On the Register of Passage
+
+Wystan Moor, registrar. The Register is written in two hands. The Warden's. And one I have not been able to identify.
+---
+THE FIRST HAND is Warden Isak's: upright, a little heavy, in the brown ink he mixes himself. It records who came, who went, who was both. It never corrects. If a line is wrong, a second line is added beneath it and the first is left standing.
+---
+THE SECOND HAND is small and slanted, in an ink that is not brown but the grey of old ash. It appears at the bottom of certain pages, and only on the nights the Gate has done something the Warden did not enter. It adds one word. The words, in order, are: Seen. Kept.
+---
+Open. Forgiven. Late. Not yet.
+
+I have copied them out. I cannot make a sentence of them. I have tried.
+
+THE WOMAN who entered under one name and left under another is in both hands. The Warden wrote her in.
+---
+The second hand wrote beside her, in the margin, the one word: Both. The Warden has looked at it and said it is a correction, and I have not argued, because I do not believe he believes it.
+
+FOR THE NEXT REGISTRAR. Do not erase.
+---
+Do not enter beside the second hand. Do not ask it to explain itself. I have, once, with a very small note, and the next morning the note was gone and in its place stood a line I will not copy: a single word, my own name, in a hand I now recognise.
+[pt]
+AS DUAS LETRAS
+Sobre o Registro de Passagem
+
+Wystan Moor, escrivão. O Registro é escrito com duas letras. A do Guardião. E uma que não consegui identificar.
+---
+A PRIMEIRA LETRA é a do Guardião Isak: reta, um pouco pesada, na tinta marrom que ele mesmo mistura. Registra quem veio, quem foi, quem foi ambos. Nunca corrige. Se uma linha está errada, acrescenta-se uma segunda embaixo e a primeira permanece.
+---
+A SEGUNDA LETRA é pequena e inclinada, numa tinta que não é marrom mas cinza de cinza velha. Aparece ao pé de certas páginas, e só nas noites em que o Portão fez algo que o Guardião não registrou. Acrescenta uma palavra. As palavras, em ordem, são: Visto. Guardado.
+---
+Aberto. Perdoado. Tarde. Ainda não.
+
+Copiei-as. Não consigo fazer uma frase. Tentei.
+
+A MULHER que entrou sob um nome e saiu sob outro está nas duas letras. O Guardião a escreveu.
+---
+A segunda letra escreveu ao lado, na margem, uma só palavra: Ambos. O Guardião olhou e disse que é uma correção, e não discuti, porque não creio que ele creia.
+
+PARA O PRÓXIMO ESCRIVÃO. Não apague.
+---
+Não escreva ao lado da segunda letra. Não peça que ela se explique. Eu pedi, uma vez, com um bilhetinho, e de manhã o bilhete tinha sumido e em seu lugar havia uma linha que não copiarei: uma só palavra, meu próprio nome, numa letra que agora reconheço.
+
+=== bunks  [sleep]
+title: Shifts at the Gate | Turnos no Portão
+author: Bunk-sergeant Gilda Roake | Sargento de Alojamento Gilda Roake
+[en]
+SHIFTS AT THE GATE
+Wardens sleep in shifts. The Gate does not.
+
+Gilda Roake, bunk-sergeant. Wardens sleep in shifts. The Gate does not. Sleep as if somebody else were awake. Somebody is.
+---
+THE BUNKS are warm from the last shift and cold by the time you wake. I have never worked out how both are true. Boots under the bed. Lamp turned low, not out; the dark here is not an enemy, but it is inquisitive.
+---
+Wake for the bell. If the bell does not ring, wake anyway. Something has been decided without you.
+
+THE DREAMS in this dormitory are shared out among the bunks, and nobody has been able to say who allots them.
+---
+A good sleeper will dream the road: white dust, a long dry afternoon, and a figure at the far end who does not come nearer. A restless one dreams the Gate.
+
+I dream the Gate. I would not recommend it. It is very polite.
+---
+A RULE I did not write: nobody sleeps in the last bunk by the east window. It has been empty longer than my service. The sheet is changed. The blanket is folded.
+---
+In the morning the folds are sometimes undone, very neatly, as if by someone who had slept well and did not wish to disturb the room.
+
+When you leave, make your bunk. The next sleeper will thank you in their dream. I have been thanked.
+---
+It is a very light sort of thanks, like a hand laid on a shoulder for the length of a breath. I have never turned round.
+
+If you are ever the one who sleeps in the east bunk, I would be glad to hear that you slept well.
+[pt]
+TURNOS NO PORTÃO
+Guardiões dormem em turnos. O Portão não.
+
+Gilda Roake, sargento de alojamento. Guardiões dormem em turnos. O Portão não. Durma como se outro estivesse acordado. Alguém está.
+---
+OS BELICHES estão mornos do último turno e frios quando você acorda. Nunca descobri como as duas coisas são verdade. Botas debaixo da cama. Lamparina baixa, não apagada; o escuro aqui não é inimigo, mas é curioso.
+---
+Acorde com o sino. Se o sino não tocar, acorde assim mesmo. Algo foi decidido sem você.
+
+OS SONHOS neste dormitório são repartidos entre os beliches, e ninguém soube dizer quem os distribui.
+---
+Um bom dorminhoco sonha a estrada: poeira branca, uma tarde longa e seca, e uma figura no fim que não chega mais perto. Um inquieto sonha o Portão.
+
+Eu sonho o Portão. Não recomendaria. É muito educado.
+---
+UMA REGRA que não escrevi: ninguém dorme no último beliche junto à janela leste. Está vazio há mais tempo que meu serviço. O lençol é trocado. A coberta é dobrada.
+---
+De manhã as dobras às vezes estão desfeitas, muito direitinho, como por alguém que dormiu bem e não quis perturbar o quarto.
+
+Ao sair, arrume o beliche. O próximo dorminhoco agradecerá em sonho. Já fui agradecida.
+---
+É um agradecimento levíssimo, como uma mão pousada no ombro pelo tempo de um fôlego. Nunca me virei.
+
+Se um dia for você a dormir no beliche leste, ficarei contente de saber que dormiu bem.
+
+=== letter  [study hall]
+title: A Letter Not Sent | Uma Carta Não Enviada
+author: Pilgrim Anselm Drake | Peregrino Anselm Drake
+[en]
+A LETTER NOT SENT
+Found under the east bench
+
+Anselm Drake, pilgrim. To whoever keeps the next Gate. I am writing this in the hall because I cannot yet write it anywhere else.
+---
+I came to be let through under my own name. The Gate did not open. I tried my mother's name. It opened a hand's breadth and I could not make myself go through.
+
+I have sat on this bench three days, deciding which of us should walk on.
+
+---
+A woman comes each evening and sits two benches away. Last night I asked if she had ever been let through. She said: twice. I asked how. She said: I gave different names, and the Gate was satisfied I was lying about neither.
+
+---
+I think a name is a door, and the Gate does not mind how many a person has, if each is true. I have only had the one.
+
+I am going to go and find the others. If you read this, I have gone to look. Do not follow.
+
+---
+P.S. The feather over the door dripped this evening, just once, as I was writing the last line. I took it as an answer. I would like to think it was.
+[pt]
+UMA CARTA NÃO ENVIADA
+Achada sob o banco leste
+
+Anselm Drake, peregrino. A quem guardar o próximo Portão. Escrevo isto no salão porque ainda não consigo escrever em outro lugar.
+---
+Vim passar sob meu próprio nome. O Portão não abriu. Tentei o nome de minha mãe. Abriu a um palmo e não consegui passar.
+
+Há três dias estou neste banco, decidindo qual de nós deve seguir.
+
+---
+Uma mulher vem toda tarde e senta dois bancos adiante. Ontem perguntei se alguma vez a deixaram passar. Disse: duas vezes. Perguntei como. Disse: dei nomes diferentes, e o Portão se contentou por eu não mentir em nenhum.
+
+---
+Acho que um nome é uma porta, e o Portão não se importa com quantas alguém tem, se cada uma é verdadeira. Só tive uma.
+
+Vou procurar as outras. Se ler isto, fui procurar. Não me siga.
+
+---
+P.S. A pena sobre a porta pingou esta tarde, só uma vez, quando eu escrevia a última linha. Tomei como resposta. Gostaria de pensar que foi.

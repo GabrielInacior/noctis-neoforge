@@ -1,0 +1,290 @@
+# Dawn Bastion (Overworld, Dawn Order): a road fortress under Captain Reeve; Chaplain Odo hears doubt at dusk, Quartermaster Hale counts everything twice. Nothing has come down the road yet; nobody says what is expected (docs/LORE.md section 13: Dawn Order, nine candles, 3,008).
+# Voices: a sentry's relief diary, the beacon-keeper, a drill sergeant, a vigil knight, a clerk copying standing orders, an under-quartermaster issuing silver.
+
+=== relief  [hall]
+title: The Relief Book | O Livro da Rendição
+author: Sentry Joss Marlen | Sentinela Joss Marlen
+[en]
+THE RELIEF BOOK
+North wall, third post
+
+Joss Marlen, sentry. Check your relief. They are tired too. Every post has a name. Know yours. Mine is the Third, and it knows me better than my mother did.
+---
+Night of the new moon. Relief late. It is always late. I stood an extra hour and counted the stars to keep awake. There are more than the Order's roll allows.
+---
+Nothing at the wall. Nothing at the wall is also a report, so I wrote it down, and the officer read it twice and looked pleased.
+
+Night after. Relief late again. The man who relieves me is called Pettigrew.
+---
+He arrives with a lantern and a reason, as the rule says, and the reason is always the same: his boots.
+
+I have begun to suspect that his boots are the real garrison of this Bastion.
+---
+Watch the road, they say. The road watches back. Tonight a light came to the bend in the trees and stopped. I put my hand on the bolt-thrower. It was a lantern on a cart. The carter waved. I waved. He drove on.
+
+Report to the watch officer. Then report.
+---
+I did both. They were both a waste of good breath.
+
+Standing orders were written by the dead, the officer says. I asked how they could know about the cart. He said, "They knew about carts."
+---
+I think that is the best answer I have been given in the Order, and I do not believe he meant to give it.
+[pt]
+O LIVRO DA RENDIÇÃO
+Muralha norte, terceiro posto
+
+Joss Marlen, sentinela. Confira quem o rende. Eles também estão cansados. Todo posto tem nome. Conheça o seu. O meu é o Terceiro, e me conhece melhor do que minha mãe conhecia.
+---
+Noite de lua nova. A rendição atrasou. Atrasa sempre. Fiquei uma hora a mais e contei estrelas para não dormir. Há mais do que o rol da Ordem permite.
+---
+Nada na muralha. Nada na muralha também é um relatório, então anotei, e o oficial leu duas vezes e pareceu satisfeito.
+
+Noite seguinte. Rendição atrasada de novo. O homem que me rende se chama Pettigrew.
+---
+Chega com uma lanterna e um motivo, como manda a regra, e o motivo é sempre o mesmo: as botas dele.
+
+Começo a desconfiar que as botas dele são a verdadeira guarnição deste Bastião.
+---
+Vigie a estrada, dizem. A estrada vigia de volta. Hoje uma luz chegou à curva das árvores e parou. Pus a mão na balista. Era uma lanterna numa carroça. O carroceiro acenou. Acenei. Ele seguiu.
+
+Apresente-se ao oficial de vigia. Depois, relate.
+---
+Fiz as duas coisas. As duas foram desperdício de bom fôlego.
+
+As ordens permanentes foram escritas pelos mortos, diz o oficial. Perguntei como podiam saber da carroça. Ele disse: "Eles sabiam de carroças."
+---
+Acho que é a melhor resposta que já recebi na Ordem, e não creio que ele quisesse dá-la.
+
+=== beacon  [hall]
+title: The Beacon Log | O Diário do Farol
+author: Beacon-keeper Wil Tarn | Faroleiro Wil Tarn
+[en]
+THE BEACON LOG
+Trimmed at noon, lit at dusk
+
+Wil Tarn, keeper of the beacon. Light it at dusk, not before. Trim it at noon. Salute it as you pass. It outranks you, and so does the fuel.
+---
+The beacon is a basin of pitch and resin on the highest roof. It has been lit every dusk since the Bastion was raised. In that time it has been seen by a great many travellers and answered by none.
+
+I find that restful.
+---
+A lamp that nobody answers asks nothing.
+
+The Bastion's last alarm was a goat. I lit the beacon early, a good half hour before dusk, because something white was moving on the ridge. Captain Reeve climbed up in his shirt, looked, and said, "That is a goat."
+---
+The goat is now on the roll. It is paid in oats and treated with caution.
+
+Lighting rule. One flame to catch, one to keep, one in reserve. Never leave it to the wind.
+---
+A beacon that goes out at midnight is a question, and the Order does not like questions it has not written.
+
+I have kept it alight eleven years. I do not know who is meant to see it. I only know the road does.
+---
+Doubt goes to the chaplain, not the wall. I took mine to the chaplain once. He said, "Is the beacon lit?" I said it was. He said, "Then you have done what is asked." It is the only comfort I have found that is also true.
+[pt]
+O DIÁRIO DO FAROL
+Aparado ao meio-dia, aceso ao anoitecer
+
+Wil Tarn, faroleiro. Acenda ao anoitecer, não antes. Apare ao meio-dia. Saúde ao passar. Ele tem patente acima da sua, e o combustível também.
+---
+O farol é uma bacia de piche e resina no telhado mais alto. Foi aceso todo anoitecer desde que o Bastião foi erguido. Nesse tempo foi visto por muitos viajantes e respondido por nenhum.
+
+Acho isso tranquilizador.
+---
+Uma lâmpada que ninguém responde não pede nada.
+
+O último alarme do Bastião foi uma cabra. Acendi o farol cedo, meia hora antes do anoitecer, porque algo branco se mexia na crista. O Capitão Reeve subiu de camisa, olhou e disse: "Aquilo é uma cabra."
+---
+A cabra agora consta no rol. Recebe aveia e é tratada com cautela.
+
+Regra de acender. Uma chama para pegar, uma para manter, uma de reserva. Nunca o deixe ao vento.
+---
+Farol que apaga à meia-noite é uma pergunta, e a Ordem não gosta de perguntas que não escreveu.
+
+Mantenho-o aceso há onze anos. Não sei quem deve vê-lo. Sei só que a estrada vê.
+---
+A dúvida vai ao capelão, não à muralha. Levei a minha ao capelão uma vez. Ele perguntou: "O farol está aceso?" Respondi que sim. Ele disse: "Então você fez o que se pede." É o único consolo que achei que também é verdadeiro.
+
+=== drill  [war sleep]
+title: Drill and Bolt | Treino e Virote
+author: Sergeant Ottoline Brack | Sargento Ottoline Brack
+[en]
+DRILL AND BOLT
+Sergeant Brack's book for new hands
+
+Ottoline Brack, drill sergeant. Drill, then dinner. Never the reverse. Silver on the left, steel on the right. Arrows counted in, counted out.
+---
+THE WALL is the Order. Stand behind it. Stand at ease, stand ready, stand. If you can do all three at once you are a sergeant. If you can do one you are a sentry. If you cannot stand, see the chaplain.
+---
+Check the chain on the gate at each bell. I have never known it slip. I check it anyway. That is the whole of discipline.
+
+THE BOLT-THROWER is oiled by the senior hand and loaded by the junior.
+---
+The senior hand is whoever has been here longest, which this season is a man called Dob who has not spoken since the thaw.
+
+Silver quarrels: ten per sentry. They are not for shooting at shadows. Not every shadow needs a bolt.
+---
+BUNKS are assigned, not chosen. Boots and bolts by the bunk. Dawn does not wait, and neither does the relief, and neither do I. I wake the hall with a spoon on a pot. A spoon is quicker than a horn, and a pot is cheaper.
+---
+LAST WORD. The men ask me what we are drilling for. I tell them, "For the day the drill is the only thing you remember." They think it is a rousing line. I mean it as a warning.
+[pt]
+TREINO E VIROTE
+O livro da Sargento Brack para recrutas
+
+Ottoline Brack, sargento de treino. Treino, depois jantar. Nunca o contrário. Prata à esquerda, aço à direita. Flechas contadas na entrada, contadas na saída.
+---
+A MURALHA é a Ordem. Fique atrás dela. Descansar, preparar, firme. Quem faz as três ao mesmo tempo é sargento. Quem faz uma é sentinela. Quem não consegue ficar de pé procure o capelão.
+---
+Confira a corrente do portão a cada sino. Nunca a vi escorregar. Confiro assim mesmo. Isso é toda a disciplina.
+
+A BALISTA é untada pelo mais antigo e carregada pelo mais novo.
+---
+O mais antigo é quem está aqui há mais tempo, que nesta estação é um homem chamado Dob, que não fala desde o degelo.
+
+Virotes de prata: dez por sentinela. Não são para atirar em sombras. Nem toda sombra merece um virote.
+---
+OS BELICHES são designados, não escolhidos. Botas e virotes junto ao beliche. A aurora não espera, e a rendição também não, e eu também não. Acordo o salão com uma colher numa panela. Colher é mais rápida que trompa, e panela é mais barata.
+---
+ÚLTIMA PALAVRA. Os homens perguntam para que treinamos. Respondo: "Para o dia em que o treino for a única coisa de que se lembrem." Acham uma frase empolgante. Eu digo como aviso.
+
+=== candles  [holy]
+title: The Nine Candles | As Nove Velas
+author: Knight Bertrand Ilsey | Cavaleiro Bertrand Ilsey
+[en]
+THE NINE CANDLES
+A knight of the vigil, his account
+
+Bertrand Ilsey, knight. Vigil: nine knights. One candle each. Nine candles, one per knight. I write this in the hour after my own watch, when the wax is still warm and so am I.
+---
+THE VIGIL is held in the small chapel under the east stair. Nine of us, nine stools, nine candles on a bare table. A knight takes the candle that is nearest to him and does not look at the others. No one speaks. The hour goes by like a river under ice.
+---
+THE CUSTOM was explained to me by the man I replaced. Nine candles: one for the innocent the Order found among its three thousand, and eight for the nights it did not read the sentence twice.
+---
+I asked him which was which. He said that is exactly what we are meant not to know.
+
+LAST NIGHT my candle was the shortest. I thought it a small thing until I saw the others turn, one by one, to look. Nobody said it. I was given a bowl of broth and told to sleep.
+---
+I slept. I dreamed of a bare table with nine candles, and I could not tell which was mine.
+
+TO WHOEVER TAKES MY STOOL. Do not choose. Take the one that is nearest. If the candle burns low, let it. If it gutters, do not relight it.
+---
+And if you find a tenth on the table when you arrive, say nothing, and leave it where it is.
+[pt]
+AS NOVE VELAS
+Um cavaleiro da vigília, seu relato
+
+Bertrand Ilsey, cavaleiro. Vigília: nove cavaleiros. Uma vela cada. Nove velas, uma por cavaleiro. Escrevo isto na hora após minha vigília, quando a cera ainda está morna e eu também.
+---
+A VIGÍLIA é feita na capela pequena sob a escada leste. Nove de nós, nove bancos, nove velas numa mesa nua. O cavaleiro pega a vela mais próxima e não olha as outras. Ninguém fala. A hora passa como um rio sob o gelo.
+---
+O COSTUME me foi explicado por quem substituí. Nove velas: uma pelo inocente que a Ordem achou entre seus três mil, e oito pelas noites em que não leu a sentença duas vezes.
+---
+Perguntei qual era qual. Ele disse que é exatamente o que não devemos saber.
+
+NA ÚLTIMA NOITE minha vela era a mais curta. Achei pouca coisa até ver os outros se virarem, um a um, para olhar. Ninguém disse nada. Deram-me uma tigela de caldo e mandaram dormir.
+---
+Dormi. Sonhei com uma mesa nua e nove velas, e não soube dizer qual era a minha.
+
+A QUEM TOMAR MEU BANCO. Não escolha. Pegue a mais próxima. Se a vela baixar, deixe. Se bruxulear, não reacenda.
+---
+E se achar uma décima na mesa ao chegar, não diga nada e deixe onde está.
+
+=== orders  [study feast hall]
+title: Orders Written by the Dead | Ordens Escritas pelos Mortos
+author: Clerk Mattias Orne | Escrivão Mattias Orne
+[en]
+ORDERS WRITTEN BY THE DEAD
+Standing orders of the Bastion, copied fair
+---
+Mattias Orne, clerk. Reports are dated, signed, true. These orders were written by the dead, and I have copied them unaltered, with notes where the living have objected.
+---
+Order the first. The Bastion holds. That is the order. Note in the margin: it has held, but nobody can recall against what.
+
+Order the second. Roll call at first light, not later. Note: later is what we call it when we are alone.
+---
+Order the fourth. Orders are posted. Questions go to the chaplain. Note: the chaplain has asked that this be amended to read, "Questions go somewhere else."
+
+Order the sixth. Mess at dawn and dusk.
+---
+Note: there is also mess at noon, but it is not an order. It is a mercy.
+
+Order the ninth. The Bastion holds, or the Order does not. The ink of this line is different from the rest. It is browner. I have held it to the light.
+---
+It was written on a different day, in a hurry, by someone whose hand shook.
+
+I have not told the Captain.
+
+The last order has no number. It reads: "When the road is empty, believe it." I do not know who wrote it.
+---
+It is in a good hand, a patient hand, a hand that had seen a long road emptied.
+
+I have copied it as I found it. I find I cannot decide whether it is advice or a threat.
+[pt]
+ORDENS ESCRITAS PELOS MORTOS
+Ordens permanentes do Bastião, copiadas a limpo
+---
+Mattias Orne, escrivão. Relatórios são datados, assinados, verdadeiros. Estas ordens foram escritas pelos mortos, e as copiei sem alterar, com notas onde os vivos objetaram.
+---
+Primeira ordem. O Bastião resiste. Essa é a ordem. Nota na margem: resistiu, mas ninguém lembra contra o quê.
+
+Segunda ordem. Chamada ao primeiro raio de luz, não depois. Nota: depois é como chamamos quando estamos sozinhos.
+---
+Quarta ordem. As ordens são afixadas. Perguntas vão ao capelão. Nota: o capelão pediu que se emende para: "Perguntas vão a outro lugar."
+
+Sexta ordem. Rancho ao amanhecer e ao anoitecer.
+---
+Nota: há também rancho ao meio-dia, mas não é ordem. É misericórdia.
+
+Nona ordem. O Bastião resiste, ou a Ordem não. A tinta desta linha é diferente do resto. É mais marrom. Segurei contra a luz.
+---
+Foi escrita em outro dia, com pressa, por alguém cuja mão tremia.
+
+Não contei ao Capitão.
+
+A última ordem não tem número. Diz: "Quando a estrada estiver vazia, acredite." Não sei quem escreveu.
+---
+É uma letra boa, paciente, de quem viu uma longa estrada esvaziar.
+
+Copiei como achei. Não consigo decidir se é conselho ou ameaça.
+
+=== silver  [store]
+title: The Silver Issue Book | O Livro da Prata
+author: Under-quartermaster Pip Hobart | Subintendente Pip Hobart
+[en]
+THE SILVER ISSUE BOOK
+Shot, shields and spare patience
+
+Pip Hobart, under-quartermaster, for Quartermaster Hale, who counts everything twice. I count it once, then wait for him to count it again, and we compare.
+---
+SILVER SHOT is issued one by one. A man signs, I count the pellet into his palm, he counts it back into mine to check it is whole, and then I count it into his palm again. The whole thing takes four minutes. It is very reassuring.
+
+Take only what the roll says.
+---
+SPARE SHIELDS. Forty. Thirty-eight are good. Two are for the winter when someone will say, "Why did we keep these?" and be answered by a very quiet hall.
+
+Spare patience: none on the roll. Quartermaster Hale says patience is not issued but earned.
+---
+I earn mine in the stores.
+
+LAST AUDIT. Silver: three hundred and twelve pieces, as in the Roll, and one more, small, bent, found at the back of the shelf in a twist of cloth. I entered it as a surplus. Hale crossed it out and wrote "returned."
+---
+I asked who it was returned by. He said, "It was never lent." Then he went to wash his hands.
+[pt]
+O LIVRO DA PRATA
+Munição, escudos e paciência de reserva
+
+Pip Hobart, subintendente, para o Intendente Hale, que conta tudo duas vezes. Eu conto uma, depois espero que ele conte de novo, e comparamos.
+---
+A MUNIÇÃO DE PRATA é entregue uma a uma. O homem assina, conto o projétil na palma dele, ele o devolve para conferir se está inteiro, e então o conto de novo na palma dele. Tudo leva quatro minutos. É muito tranquilizador.
+
+Leve só o que o rol diz.
+---
+ESCUDOS DE RESERVA. Quarenta. Trinta e oito estão bons. Dois são para o inverno em que alguém perguntar: "Por que guardamos isto?" e receber um salão muito quieto.
+
+Paciência de reserva: nenhuma no rol. O Intendente Hale diz que paciência não se entrega, se conquista.
+---
+Eu conquisto a minha no depósito.
+
+ÚLTIMA AUDITORIA. Prata: trezentas e doze peças, como no Rol, e mais uma, pequena, torta, achada no fundo da prateleira num trapo. Registrei como sobra. Hale riscou e escreveu "devolvida."
+---
+Perguntei por quem foi devolvida. Ele disse: "Nunca foi emprestada." Depois foi lavar as mãos.

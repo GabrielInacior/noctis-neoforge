@@ -1,0 +1,214 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/seraph_gate"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Two Hands",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.seraph_gate.vol.hands.1"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.hands.2"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.hands.3"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.hands.4"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.hands.5"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.hands.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.seraph_gate.vol.hands.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.seraph_gate.vol.hands.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Shifts at the Gate",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.1"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.2"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.3"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.4"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.5"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.6"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.bunks.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.seraph_gate.vol.bunks.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.seraph_gate.vol.bunks.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Night Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.1"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.2"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.3"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.4"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.5"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.6"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.rota.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.seraph_gate.vol.rota.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.seraph_gate.vol.rota.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Letter Not Sent",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.seraph_gate.vol.letter.1"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.letter.2"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.letter.3"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.letter.4"
+          },
+          {
+           "translate": "noctis.misc.seraph_gate.vol.letter.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.seraph_gate.vol.letter.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.seraph_gate.vol.letter.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

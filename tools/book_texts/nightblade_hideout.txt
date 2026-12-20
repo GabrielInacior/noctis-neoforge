@@ -1,0 +1,248 @@
+# Nightblade Hideout (Overworld, Nightblades): a hideout behind an ordinary dinner table; no names, only jobs; Mister Lamb "is not in, he is never in" (wanderer Elder, away; docs/LORE.md section 5 and 13). Lamb's authored book (stopped whistling) stays.
+# Voices: the cook, the ledger-keeper, the knife-counter, a fence, a new hand's first week, the cellar-door fitter.
+
+=== potatoes  [hall]
+title: Pass the Potatoes | Passe as Batatas
+author: Cook Wren Dabney | Cozinheira Wren Dabney
+[en]
+PASS THE POTATOES
+The kitchen book of the long table
+
+Wren Dabney, cook. Pass the potatoes. That is the whole of the password and nobody has ever got it wrong, because nobody has ever said it to a stranger.
+---
+THE TABLE seats fourteen and is laid for fifteen. The extra place is Mister Lamb's. He is not in. He is never in. I set a knife, a spoon and a plate, and I clear them untouched, and the plate is somehow always a little warmer than the others.
+---
+I do not ask. A cook who asks is soon a cook without a kitchen.
+
+THE KETTLE is always on. If it is off, someone has gone out, and the rule is that you do not eat until they are back.
+---
+We have sat down to cold soup three times in my years. We ate it cold. Nobody complained. Cold soup is the sound of a household that is waiting.
+
+NO NAMES at the table, only jobs.
+---
+The tall one is the Door. The quiet one is the Second Stair. The woman with the scar through her eyebrow is the Pantry, which I find a very strange thing to be called, and she finds a very strange thing to be asked about.
+---
+I am the Pot. It suits me. I am hot, round, and full of what people do not say.
+
+THE LAST SUPPER OF THE MONTH is potatoes, always, with a good deal of butter. Nobody speaks of why.
+---
+There was a night years ago, I am told, when potatoes were all that was in the larder, and a job came back that did not go well, and the table was laid, and they sat, and the one who had come back began to eat, and the one beside him passed the dish.
+---
+That is all it was. It is also why we say it.
+[pt]
+PASSE AS BATATAS
+O livro de cozinha da mesa comprida
+
+Wren Dabney, cozinheira. Passe as batatas. Essa é toda a senha e ninguém nunca errou, porque ninguém nunca a disse a um estranho.
+---
+A MESA acomoda catorze e está posta para quinze. O lugar extra é do Senhor Lamb. Ele não está. Nunca está. Ponho faca, colher e prato, e recolho tudo intocado, e o prato é sempre um pouco mais morno que os outros.
+---
+Não pergunto. Cozinheira que pergunta logo fica sem cozinha.
+
+A CHALEIRA está sempre no fogo. Se está fora, alguém saiu, e a regra é que não se come até voltar.
+---
+Sentamos à sopa fria três vezes em meus anos. Comemos fria. Ninguém reclamou. Sopa fria é o som de uma casa que espera.
+
+SEM NOMES à mesa, só ofícios.
+---
+O alto é a Porta. O quieto é o Segundo Degrau. A mulher com a cicatriz na sobrancelha é a Despensa, o que acho um nome estranhíssimo, e ela acha estranhíssimo ser perguntada.
+---
+Eu sou a Panela. Me serve. Sou quente, redonda e cheia do que as pessoas não dizem.
+
+A ÚLTIMA CEIA DO MÊS é batata, sempre, com bastante manteiga. Ninguém diz por quê.
+---
+Houve uma noite, anos atrás, dizem, em que só havia batata na despensa, e um serviço voltou mal, e a mesa foi posta, e sentaram, e quem voltara começou a comer, e quem estava ao lado passou o prato.
+---
+Foi só isso. É também por isso que dizemos.
+
+=== jobs  [war hall]
+title: Ledger of Jobs | Livro de Serviços
+author: Bookkeeper Odell Prink | Contador Odell Prink
+[en]
+LEDGER OF JOBS
+Who, when, and whether better
+
+Odell Prink, bookkeeper. The ledger records who, when, and whether better. No names, only jobs. No jobs, only results. No results, only the next page.
+---
+ENTRY, the first of the quarter. The Door, a merchant's cellar, two hours past midnight. Fee: forty. Result: better. The merchant's cellar is now a more honest cellar.
+---
+Entry, the second. The Second Stair, a ledger, a magistrate. Fee: sixty. Result: better, though the magistrate does not know it, and the Second Stair advises he not be told.
+---
+ENTRY, the sixth. The Pantry, a man at a dinner. Fee: none. I have written "none" and under it, in pencil, because I will not let ink do it: "she asked to."
+
+I do not know what the man had done. I know the page is warm when I turn it.
+---
+THE RULE for the ledger. Never write the name. Never write the street. Write the weather. "Rain" says more than a hundred words, because rain is when we are best hidden, and so rain is when the work is done.
+---
+A good knife has a sad story. A good ledger has none. I try to keep mine plain.
+
+THE LAST COLUMN, headed "better," is the one I am asked about. Better for whom? I used to say, for us. Then for the street.
+---
+Now I write a small mark and say nothing, because the honest answer is that I do not know, and the dishonest one is that I do.
+
+Mister Lamb reads the ledger when he is not in. The pages turn on their own. I have stopped being surprised.
+[pt]
+LIVRO DE SERVIÇOS
+Quem, quando e se melhorou
+
+Odell Prink, contador. O livro registra quem, quando e se melhorou. Sem nomes, só ofícios. Sem ofícios, só resultados. Sem resultados, só a próxima página.
+---
+ENTRADA, primeira do trimestre. A Porta, adega de um comerciante, duas horas depois da meia-noite. Taxa: quarenta. Resultado: melhor. A adega do comerciante agora é uma adega mais honesta.
+---
+Entrada, segunda. O Segundo Degrau, um livro-caixa, um magistrado. Taxa: sessenta. Resultado: melhor, embora o magistrado não saiba, e o Segundo Degrau aconselha que não lhe digam.
+---
+ENTRADA, sexta. A Despensa, um homem num jantar. Taxa: nenhuma. Escrevi "nenhuma" e embaixo, a lápis, porque não deixo a tinta fazer isso: "ela pediu."
+
+Não sei o que o homem fez. Sei que a página está morna quando a viro.
+---
+A REGRA do livro. Nunca escreva o nome. Nunca escreva a rua. Escreva o tempo. "Chuva" diz mais do que cem palavras, porque chuva é quando melhor nos escondemos, e portanto quando o serviço é feito.
+---
+Uma boa faca tem uma história triste. Um bom livro-caixa não tem nenhuma. Tento manter o meu simples.
+
+A ÚLTIMA COLUNA, intitulada "melhor," é a que me perguntam. Melhor para quem? Eu dizia: para nós. Depois: para a rua.
+---
+Agora faço uma marquinha e não digo nada, porque a resposta honesta é que não sei, e a desonesta é que sei.
+
+O Senhor Lamb lê o livro quando não está. As páginas viram sozinhas. Parei de me surpreender.
+
+=== count  [store war]
+title: Knives In, Knives Out | Facas na Entrada e na Saída
+author: Armourer Hesper Quill | Armeiro Hesper Quill
+[en]
+KNIVES IN, KNIVES OUT
+The rack by the cellar stairs
+---
+Hesper Quill, armourer. Daggers left, poisons right. Count knives in and out. A knife that does not come back is a question, and a question in this house is a thing that gets answered by morning.
+---
+THE RACK. Left, thirty daggers on pegs, each by its owner's job, never by name. Right, the poison shelf, behind a curtain, with vials the colour of small mistakes. Nothing is locked. Locks are an invitation. A curtain is a courtesy.
+---
+Hang each blade the way you would want to find it in the dark.
+
+THE COUNT is done twice, at dusk and at dawn, and I do it with my eyes shut, by touch, because a man who cannot find his knife in the dark has no business owning one.
+---
+I know every handle. This one is worn smooth by a thumb. This one has a tiny nick in the pommel where its owner learned to fear it.
+
+A GOOD KNIFE has a sad story.
+---
+Ask me for the stories and I shall give you, in order: the one that was a grandfather's; the one a girl sold to eat; the one that came back from a job a little lighter and was never carried again. I keep that one at the end of the rack and do not clean it.
+---
+Some blades are best left as they are.
+
+RULE. If a blade is missing in the morning and the thief is known, say nothing. If the thief is not known, say nothing louder. In both cases, the knife comes back by supper, and a pot of tea with it, and no one can say who made the tea.
+[pt]
+FACAS NA ENTRADA E NA SAÍDA
+O suporte junto à escada da adega
+---
+Hesper Quill, armeiro. Adagas à esquerda, venenos à direita. Conte as facas na entrada e na saída. Faca que não volta é uma pergunta, e pergunta nesta casa é coisa que se responde até a manhã.
+---
+O SUPORTE. À esquerda, trinta adagas em pinos, cada uma pelo serviço do dono, nunca pelo nome. À direita, a prateleira dos venenos, atrás de uma cortina, com frascos da cor de pequenos erros. Nada é trancado. Trancas são convite. Cortina é cortesia.
+---
+Pendure cada lâmina como gostaria de achá-la no escuro.
+
+A CONTAGEM é feita duas vezes, ao anoitecer e ao amanhecer, e faço de olhos fechados, pelo tato, porque quem não acha a faca no escuro não deve possuir uma.
+---
+Conheço cada cabo. Este é gasto liso por um polegar. Este tem um entalhe no pomo onde o dono aprendeu a temê-lo.
+
+UMA BOA FACA tem uma história triste.
+---
+Peça-me as histórias e darei, em ordem: a que foi de um avô; a que uma moça vendeu para comer; a que voltou de um serviço um pouco mais leve e nunca mais foi levada. Guardo essa no fim do suporte e não a limpo.
+---
+Algumas lâminas é melhor deixar como estão.
+
+REGRA. Se uma lâmina some de manhã e o ladrão é conhecido, não diga nada. Se não é, diga nada mais alto. Nos dois casos, a faca volta até a ceia, e um bule de chá com ela, e ninguém sabe quem fez o chá.
+
+=== cellar  [sleep store]
+title: The Door That Sticks | A Porta que Emperra
+author: Joiner Barnaby Fenn | Marceneiro Barnaby Fenn
+[en]
+THE DOOR THAT STICKS
+A joiner's note on the cellar door
+
+Barnaby Fenn, joiner. The cellar door sticks on purpose. I made it so. Knock, wait, knock once. Anyone who comes in without the knock comes in slowly, and slowly is how we like them.
+---
+THE FITTING. A fine door, good oak, hung on three hinges, and I planed the bottom edge a quarter-inch proud of the stone so that it drags. It makes a sound like a cough. Anyone below the stairs hears it and knows to be somewhere else.
+---
+The kettle is on. The kettle is always on. It is the second alarm.
+
+THE BUNKS beyond are narrow and clean, with a blanket folded at each foot as a soldier folds one, and a pair of boots under each, toes to the wall, ready to run.
+---
+I am told it is a habit. I am told this by people who have slept in their boots for years.
+
+I have built every bunk. None creaks. That, too, was on purpose.
+---
+THE STORE under the stair keeps a sack of flour, a sack of salt, two kegs, and a trunk I am not to open. I have not opened it. It has a good lock, which is my own work, and I am proud of that, and I would be prouder of it if I knew what it kept.
+---
+Someone knocked on it once, from the inside. I sat on the stair until it stopped.
+
+IF YOU ARE NEW. Knock. Wait. Knock once. Say nothing, even if the door opens. A voice will ask you something, very mildly, about potatoes. You will know the answer.
+---
+It is the only thing in this house that is simple.
+[pt]
+A PORTA QUE EMPERRA
+Nota de um marceneiro sobre a porta da adega
+
+Barnaby Fenn, marceneiro. A porta da adega emperra de propósito. Fiz assim. Bata, espere, bata uma vez. Quem entra sem a batida entra devagar, e devagar é como gostamos deles.
+---
+O ENCAIXE. Uma bela porta, bom carvalho, em três dobradiças, e aplainei a borda de baixo um quarto de polegada acima da pedra para que arraste. Faz um som de tosse. Quem está abaixo da escada ouve e sabe que deve estar em outro lugar.
+---
+A chaleira está no fogo. A chaleira está sempre no fogo. É o segundo alarme.
+
+OS BELICHES lá dentro são estreitos e limpos, com um cobertor dobrado ao pé de cada um como dobra um soldado, e um par de botas embaixo de cada, bico na parede, prontas para correr.
+---
+Dizem que é hábito. Dizem-me isso pessoas que dormiram de botas por anos.
+
+Fiz todos os beliches. Nenhum range. Isso também foi de propósito.
+---
+O DEPÓSITO sob a escada guarda um saco de farinha, um de sal, dois barris e um baú que não devo abrir. Não abri. Tem uma boa fechadura, obra minha, e me orgulho, e me orgulharia mais se soubesse o que guarda.
+---
+Alguém bateu nele uma vez, por dentro. Fiquei sentado na escada até parar.
+
+SE É NOVATO. Bata. Espere. Bata uma vez. Não diga nada, mesmo que a porta abra. Uma voz vai lhe perguntar algo, bem suavemente, sobre batatas. Você saberá a resposta.
+---
+É a única coisa simples nesta casa.
+
+=== firstweek  [study hall]
+title: A New Hand's First Week | A Primeira Semana de um Novato
+author: Hand Ilka Broom | Novata Ilka Broom
+[en]
+A NEW HAND'S FIRST WEEK
+Written for whoever comes after
+---
+Ilka Broom, new hand. I was told to write it down, so that you will not have to ask. Not names. Jobs. I am the Mop. Do not laugh. Everyone is something here, and what they are is what they were willing to be.
+---
+FIRST NIGHT. I was brought in by the kitchen door, given soup, and shown a bunk. Nobody asked who I was or what I had done. A woman with a scar through her eyebrow said, "Eat," and I ate, and she said, "Good," and that was the entire interview.
+---
+I have been interviewed by magistrates. This was kinder.
+
+THIRD DAY. I learned the rack. Daggers left, poisons right. I learned that a good knife has a sad story and that I am not to ask for it.
+---
+I learned the knock, and the wait, and the one knock more. I learned to sit with my back to a wall and a view of both doors.
+
+I learned that Mister Lamb is not in. I asked when he would be. They looked at me kindly. I did not ask again.
+---
+FIFTH DAY. A job. Mine was to stand in a doorway and be forgettable. I am very good at it. I stood for six hours. A man walked past and did not see me. I felt a thing I cannot name. It was not pride. It was perhaps relief at being, for once, of use without being known.
+---
+SEVENTH DAY. At supper, someone passed me the potatoes. I passed them on. A man across the table nodded, very slightly, and I understood that I had been given a name after all, though no one had said it.
+---
+If you are reading this, you are in. Eat. Say nothing. Listen to the kettle. It will tell you when to run.
+[pt]
+A PRIMEIRA SEMANA DE UM NOVATO
+Escrito para quem vier depois
+---
+Ilka Broom, novata. Mandaram escrever, para você não precisar perguntar. Nada de nomes. Ofícios. Eu sou o Esfregão. Não ria. Todos aqui são alguma coisa, e o que são é o que aceitaram ser.
+---
+PRIMEIRA NOITE. Fui trazida pela porta da cozinha, recebi sopa e me mostraram um beliche. Ninguém perguntou quem eu era ou o que fiz. Uma mulher com cicatriz na sobrancelha disse: "Coma," e comi, e ela disse: "Bom," e essa foi a entrevista inteira.
+---
+Já fui interrogada por magistrados. Isto foi mais gentil.
+
+TERCEIRO DIA. Aprendi o suporte. Adagas à esquerda, venenos à direita. Aprendi que uma boa faca tem uma história triste e que não devo pedi-la.
+---
+Aprendi a batida, a espera e a batida a mais. Aprendi a sentar de costas para a parede com vista para as duas portas.
+
+Aprendi que o Senhor Lamb não está. Perguntei quando estaria. Olharam-me com bondade. Não perguntei de novo.
+---
+QUINTO DIA. Um serviço. O meu era ficar numa porta e ser esquecível. Sou muito boa nisso. Fiquei seis horas. Um homem passou e não me viu. Senti algo que não sei nomear. Não era orgulho. Talvez alívio por, uma vez, ser útil sem ser conhecida.
+---
+SÉTIMO DIA. Na ceia, alguém me passou as batatas. Passei adiante. Um homem do outro lado da mesa assentiu, de leve, e entendi que afinal ganhei um nome, embora ninguém o tenha dito.
+---
+Se você lê isto, você entrou. Coma. Não diga nada. Escute a chaleira. Ela avisa quando correr.

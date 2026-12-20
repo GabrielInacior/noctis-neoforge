@@ -1,0 +1,205 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/lilin_spire"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Courtesies Counted",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lilin_spire.vol.courtesies.1"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.courtesies.2"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.courtesies.3"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.courtesies.4"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.courtesies.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lilin_spire.vol.courtesies.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lilin_spire.vol.courtesies.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Callers' Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lilin_spire.vol.callers.1"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.callers.2"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.callers.3"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.callers.4"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.callers.5"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.callers.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lilin_spire.vol.callers.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lilin_spire.vol.callers.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Drafts for the Sun",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.1"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.2"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.3"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.4"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.5"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.6"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.drafts.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lilin_spire.vol.drafts.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lilin_spire.vol.drafts.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Lined Curtains",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lilin_spire.vol.curtains.1"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.curtains.2"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.curtains.3"
+          },
+          {
+           "translate": "noctis.misc.lilin_spire.vol.curtains.4"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lilin_spire.vol.curtains.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lilin_spire.vol.curtains.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
