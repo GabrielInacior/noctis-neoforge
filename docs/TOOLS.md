@@ -9,6 +9,9 @@
 - **Order rule:** `mob17_build.py` must run after every older generator that writes the same rigs (`bosses.py`, `fiends2.py`, `forms.py`, `townsfolk.py`) and before `blockbench/export.py`; `mob17_guards.py` runs after `forge_art2.py` (it marks the bbmodels it dressed, so a second run does nothing). Do not run `fiends2.py main` after it without re-running `mob17_build.py` (it would overwrite the skins).
 - Marks: `mob17_marks_bosses.py`, `mob17_marks_fiends.py` (`THEME`, `auto`, hand marks), `mob17_marks_npcs.py`; vocabulary in `mob17_lib.py`. Box addresses for a new mark: `python tools/mob17_parts.py boss_maren` (bone, nth, material, size). Glow texels are never covered by family marks.
 - Review: `python tools/mob17_sheet.py OUT.png name... --after DIR [--before DIR] [--S 9] [--close 0.5]` (before | after; `MOB17_YAW`), `python tools/mob17_metrics.py BEFORE_DIR AFTER_DIR --csv OUT.csv` (flat, edge, tones). In the game: `-PnoctisPreview -PnoctisShowcase=mobs` with `NOCTIS_MOBS=ref,fiends,bosses,npcs,minions,clans`, `NOCTIS_MOBS_ROW`, `NOCTIS_MOBS_TAG`, `NOCTIS_MOBS_ZOOM` (`src/preview/java/br/noctis/MobsShowcase.java`, never in the JAR).
+## World brain simulation (20/12/2026)
+
+`python tools/brain_sim.py [--days 365] [--seeds 7,11,23] [--report] [--no-run]` runs the realm headless in the GameTest server (`./gradlew.bat runGameTestServer -PnoctisSimOnly -PnoctisSimDays=N -PnoctisSimSeed=a,b -PnoctisSimOut=FILE`; needs JAVA_HOME), reads the JSON and prints tables of wars, sieges, treaties, events per day, caravans, settlements start to end, days short of food and cost per system. Exit 1 when an invariant is broken. `--report` writes `docs/data/brain_sim.json`. `-PnoctisRealmOnly` runs only `RealmTest` (about 1 minute). `python tools/i18n_realm_pt.py` merges the Portuguese for the realm strings after `python tools/i18n.py`. In game: `/noctis world simulate <days>` and `/noctis world cost`.
 
 ## Ingots, raw metal and nuggets (20/12/2026)
 

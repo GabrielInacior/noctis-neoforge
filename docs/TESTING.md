@@ -17,6 +17,12 @@
 - To test in play: stand within 3 blocks of each boss (the 512 atlases) in daylight and at night: no UV seam or smeared texel, face and marks read, glow marks (eyes, cracks, runes) light up and nothing flickers; fiends: glow eyes still glow (ghoul, mourner, charnel_crow, mirror_double, lantern_moth changed their glow texels); a clan raid: the three roles at 10 blocks (expected: hard to tell apart); F5 and third person on the player forms (untouched).
 - Known weak: guard roles, translucent creatures, lantern_moth wings, the auto marks on some limbs, no per-fiend look beside vanilla for all 72 (see the ledger).
 - Not touched: minions, player forms, traits, armour layers.
+## The living world (20/12/2026, branch wt/brain)
+
+- Implemented and run: `RealmTest` (42,811 checks, 0 failed), `BrainSimTest`, `python tools/brain_sim.py` (365 days, seeds 7, 11 and 23, every invariant held), WorldBrainTest, NpcBrainTest and RaidTest unchanged. Observed: sim tables and costs in [FACTION_AI](FACTION_AI.md) section 14.
+- To test in play (nobody has): `/noctis world simulate 30` then `chronicle 20`; walk into a faction's land and read the action bar; open the Clans screen (default key I), tab World, and compare it with `/noctis world relations`, `wars`, `parties`; find a caravan on a road (they pass near towns at day), kill the guards, take the cart, and watch `/noctis world economy` and the chronicle; let a war host reach a town and watch the smoke; check that natural monsters keep away from the caravan (32 blocks) and in Order land; reload the world in the middle of a siege and check it continues; dedicated server with two players: the World tab and the payload (registrar 11) on both.
+- Observed in a client (preview scene `realm`): World tab (en, pt_br), caravan, war host and burning town; gallery `docs/gallery/realm-*.png`. Not observed: the border announce, a siege before a real mod town, a real worldgen seed.
+- Known weak: the packs lack steel more often than other goods; Vesper snowballed to 12 towns in one 365-day seed (seed 11); the bodies were only tested with a mock player.
 
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 

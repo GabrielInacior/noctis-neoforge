@@ -75,9 +75,10 @@ record Ledger(
   }
 
   static void register(RegisterPayloadHandlersEvent e) {
-    var r = e.registrar("10");
+    var r = e.registrar("11");
     DialogueNet.register(r);
     NemesisNet.register(r);
+    RealmNet.register(r);
     r.playToClient(SpellCue.TYPE, SpellCue.CODEC)
         .playToClient(TYPE, CODEC)
         .playToClient(Web.Sync.TYPE, Web.Sync.CODEC)

@@ -30,12 +30,14 @@ import org.lwjgl.glfw.GLFW;
  */
 final class ClansScreen extends Screen {
   private static final int GREEN = 0xff9cdeb2, GOLD = 0xffe3ad66, TEXT = 0xffe8dbe2, MUTED = 0xff9d8894, FAINT = 0xff6e5a66, RED = 0xffc0283c, LINE = 0xff4a3442;
-  static final String[] TABS = {T.n("Order"), T.n("File"), T.n("Land"), T.n("Feuds"), T.n("Chronicle")};
+  static final String[] TABS = {T.n("Order"), T.n("File"), T.n("Land"), T.n("Feuds"), T.n("Chronicle"), T.n("World")};
+  static final int WORLD = 5;
 
   private Pages pages;
   int tab;
   String selected = "";
-  private int scroll, scrollMax, age;
+  int scroll;
+  private int scrollMax, age;
   private int pact;
   // layout
   private int x0, y0, w, h, rail, cx, cy, cw, ch;
@@ -109,6 +111,7 @@ final class ClansScreen extends Screen {
   @Override
   public void tick() {
     if (++age % 60 == 0) ask(Ask.REFRESH, pages.faction(), "");
+    if (tab == WORLD && age % 40 == 1) ClientPacketDistributor.sendToServer(new RealmNet.Ask(0));
   }
 
   private static void ask(int action, int faction, String id) {
@@ -155,6 +158,7 @@ final class ClansScreen extends Screen {
       case 1 -> file(g, mx, my);
       case 2 -> land(g);
       case 3 -> feuds(g);
+      case WORLD -> world(g, mx, my);
       default -> chronicle(g);
     }
     g.disableScissor();
@@ -217,6 +221,7 @@ final class ClansScreen extends Screen {
         DialogueClient.sound("journal.page", .4f, 1.1f);
         tab = id;
         scroll = 0;
+        if (id == WORLD) ClientPacketDistributor.sendToServer(new RealmNet.Ask(0));
       }));
       x += bw + (pad == 4 ? 2 : 3);
     }
@@ -533,6 +538,142 @@ final class ClansScreen extends Screen {
     if (pages.chronicle().isEmpty()) y = paragraph(g, TC.s("Nothing has been written about them yet."), cx, y, cw, FAINT);
     for (var line : pages.chronicle()) y = paragraph(g, line.getString(), cx, y, cw - 6, TEXT) + 5;
     scrollMax = Math.max(0, y - top - ch + 12);
+  }
+
+  // ------------------------------------------------------------------ the living world
+
+  private static final String[] GOOD_LETTER = {"F", "B", "S", "$", "R"};
+  private static final int[] VERDICT = {0xffc0283c, 0xffd49a3c, 0xff9d8894, 0xff6fa36a};
+
+  /** A faction colour dimmed for a cell of the map. */
+  private static int dim(int faction, int pct) {
+    int c = color(faction);
+    return 0xff000000 | (c >> 16 & 255) * pct / 100 << 16 | (c >> 8 & 255) * pct / 100 << 8 | (c & 255) * pct / 100;
+  }
+
+  private void world(GuiGraphicsExtractor g, int mx, int my) {
+    var s = RealmNet.last;
+    int y = cy + 4 - scroll, top = y;
+    if (s == null) {
+      paragraph(g, TC.s("Reading the lay of the land..."), cx, y, cw, FAINT);
+      scrollMax = 0;
+      return;
+    }
+    // the map: the ground around you, 64 blocks to a cell
+    int cell = Math.clamp((Math.min(cw / 2 + 20, 230)) / RealmNet.SIDE, 4, 9);
+    int size = cell * RealmNet.SIDE;
+    int ox = cx, oy = y;
+    g.fill(ox - 1, oy - 1, ox + size + 1, oy + size + 1, LINE);
+    g.fill(ox, oy, ox + size, oy + size, 0xff120a16);
+    for (int i = 0; i < RealmNet.SIDE; i++)
+      for (int j = 0; j < RealmNet.SIDE; j++) {
+        int v = s.grid()[j * RealmNet.SIDE + i] & 63;
+        int owner = (v & 31) - 1;
+        if (owner < 0) continue;
+        int x1 = ox + i * cell, y1 = oy + j * cell;
+        g.fill(x1, y1, x1 + cell, y1 + cell, dim(owner, (v & 32) != 0 ? 62 : 48));
+        // a border where the neighbour belongs to somebody else
+        int e = i + 1 < RealmNet.SIDE ? (s.grid()[j * RealmNet.SIDE + i + 1] & 31) - 1 : owner, so = j + 1 < RealmNet.SIDE ? (s.grid()[(j + 1) * RealmNet.SIDE + i] & 31) - 1 : owner;
+        if (e != owner) g.fill(x1 + cell - 1, y1, x1 + cell, y1 + cell, e < 0 ? 0xff2b1c28 : dim(owner, 105));
+        if (so != owner) g.fill(x1, y1 + cell - 1, x1 + cell, y1 + cell, so < 0 ? 0xff2b1c28 : dim(owner, 105));
+        // contested ground is hatched
+        if ((v & 32) != 0) for (int k = 0; k < cell; k += 2) g.fill(x1 + k, y1 + (k % cell), x1 + k + 1, y1 + (k % cell) + 1, GOLD);
+      }
+    double scale = cell / 64.0;
+    long x0w = (long) (s.cx() - RealmNet.RADIUS) * 64, z0w = (long) (s.cz() - RealmNet.RADIUS) * 64;
+    for (var m : s.marks()) {
+      int px = ox + (int) ((m.x() - x0w) * scale), py = oy + (int) ((m.z() - z0w) * scale);
+      int sz = m.tier() >= 4 ? 4 : m.tier() >= 3 ? 3 : 2;
+      boolean fire = m.state() == WorldBrain.SState.BURNING.ordinal() || m.state() == WorldBrain.SState.BESIEGED.ordinal(), fallen = m.state() == WorldBrain.SState.FALLEN.ordinal();
+      g.fill(px - sz / 2 - 1, py - sz / 2 - 1, px - sz / 2 + sz + 1, py - sz / 2 + sz + 1, 0xff0c060e);
+      g.fill(px - sz / 2, py - sz / 2, px - sz / 2 + sz, py - sz / 2 + sz, fallen ? 0xff4a3442 : fire ? 0xffe8742c : 0xffe8dbe2);
+      if (fire && (age / 10) % 2 == 0) g.fill(px - 1, py - sz / 2 - 3, px + 1, py - sz / 2 - 1, RED);
+    }
+    for (var p : s.parties()) {
+      int px = ox + (int) ((p.x() - x0w) * scale), py = oy + (int) ((p.z() - z0w) * scale);
+      int col = p.kind() == Parties.WARBAND ? RED : p.kind() == Parties.RELIEF ? GREEN : GOLD;
+      g.fill(px - 1, py - 2, px + 1, py + 2, col);
+      g.fill(px - 2, py - 1, px + 2, py + 1, col);
+    }
+    int mid = ox + RealmNet.RADIUS * cell + cell / 2, midy = oy + RealmNet.RADIUS * cell + cell / 2;
+    g.fill(mid - 3, midy, mid + 4, midy + 1, 0xffffffff);
+    g.fill(mid, midy - 3, mid + 1, midy + 4, 0xffffffff);
+    // beside the map: where you stand and what it costs
+    int sx = ox + size + 12, sw = cx + cw - sx - 6;
+    int ty = y;
+    if (sw > 60) {
+      if (s.here() >= 0) {
+        g.text(font, UiKit.fit(font, TC.s("Here: %s", Denizens.FACTIONS[s.here()].title().getString()), sw), sx, ty, color(s.here()), false);
+        ty += 12;
+        ty = side(g, TC.s("Tolls %s%%  ·  prices %s%%", s.toll(), s.price()), sx, ty, sw, s.toll() >= 10 ? GOLD : MUTED);
+        ty = side(g, s.rung() >= 3 ? TC.s("They are hunting you here.") : s.rung() >= 1 ? TC.s("They watch you here.") : TC.s("They have no quarrel with you."), sx, ty, sw, s.rung() >= 3 ? RED : MUTED);
+      } else {
+        ty = side(g, TC.s("Nobody holds this ground."), sx, ty, sw, MUTED);
+      }
+      ty += 6;
+      ty = side(g, TC.s("Key: hatched ground is fought over; orange towns burn or are besieged; gold, green and red marks are caravans, relief columns and war hosts."), sx, ty, sw, FAINT);
+      ty += 6;
+      g.text(font, TC.s("Under way"), sx, ty, GOLD, false);
+      ty += 11;
+      if (s.events().isEmpty()) ty = side(g, TC.s("Nothing stirs."), sx, ty, sw, FAINT);
+      for (var e : s.events()) ty = side(g, e.getString(), sx, ty, sw, TEXT) + 2;
+    }
+    y = Math.max(oy + size, ty) + 10;
+    // the nine at a glance
+    g.text(font, TC.s("The nine"), cx, y, GOLD, false);
+    y += 12;
+    for (int f = 0; f < s.rows().size(); f++) {
+      var r = s.rows().get(f);
+      g.text(font, UiKit.fit(font, Denizens.FACTIONS[f].title().getString(), 120), cx, y, color(f), false);
+      int x = cx + 126;
+      g.text(font, TC.s("%s towns", r.holds()), x, y, MUTED, false);
+      x += 54;
+      g.text(font, TC.s("%s%% strength", r.strength()), x, y, MUTED, false);
+      x += 70;
+      for (int k = 0; k < Realm.G; k++) {
+        if (k == Realm.BLOOD && WorldBrain.bloc(f) != 0) continue;
+        g.text(font, GOOD_LETTER[k], x, y, VERDICT[r.store()[k]], false);
+        x += 9;
+      }
+      x += 8;
+      String mood = WorldBrain.Stance.values()[Math.clamp(r.stance(), 0, WorldBrain.Stance.values().length - 1)].label;
+      String line = TC.s(mood) + (r.wars() > 0 ? TC.s(" · at war") : "") + (r.toll() >= 10 ? TC.s(" · tolls %s%%", r.toll()) : "");
+      if (x < cx + cw) g.text(font, UiKit.fit(font, line, cx + cw - x - 6), x, y, r.wars() > 0 ? RED : MUTED, false);
+      y += 11;
+    }
+    y += 6;
+    g.text(font, TC.s("Treaties"), cx, y, GOLD, false);
+    y += 12;
+    if (s.treaties().isEmpty()) y = paragraph(g, TC.s("No treaty stands."), cx, y, cw, FAINT);
+    for (var t : s.treaties())
+      y = paragraph(g, TC.s("%s: %s and %s, %s days left", TC.s(Realm.TREATY_NAME[t.kind()]), Denizens.FACTIONS[t.a()].title().getString(), Denizens.FACTIONS[t.b()].title().getString(), t.days()), cx, y, cw - 6, TEXT);
+    y += 6;
+    g.text(font, TC.s("Wars and sieges"), cx, y, GOLD, false);
+    y += 12;
+    if (s.wars().isEmpty() && s.sieges().isEmpty()) y = paragraph(g, TC.s("Nobody is fighting."), cx, y, cw, FAINT);
+    for (var w : s.wars())
+      y = paragraph(g, TC.s("%s against %s: %s, day %s (%s)", Denizens.FACTIONS[w.a()].title().getString(), Denizens.FACTIONS[w.b()].title().getString(), TC.s(Realm.GOAL_NAME[w.goal()]), w.days(), w.score() > 15 ? TC.s("the attacker leads") : w.score() < -15 ? TC.s("the defender leads") : TC.s("undecided")), cx, y, cw - 6, RED);
+    for (var w : s.sieges())
+      y = paragraph(g, TC.s("%s: %s, %s against %s", w.target().getString(), TC.s(Realm.SIEGE_PHASE[w.phase()]), Denizens.FACTIONS[w.attacker()].title().getString(), Denizens.FACTIONS[w.defender()].title().getString()), cx, y, cw - 6, TEXT);
+    y += 6;
+    g.text(font, TC.s("On the roads"), cx, y, GOLD, false);
+    y += 12;
+    if (s.parties().isEmpty()) y = paragraph(g, TC.s("Nobody is on the road."), cx, y, cw, FAINT);
+    for (var p : s.parties()) y = paragraph(g, TC.s("%s of %s: %s to %s, %s%% of the way", TC.s(Parties.KIND_NAME[p.kind()]), Denizens.FACTIONS[p.faction()].title().getString(), p.from().getString(), p.to().getString(), p.percent()), cx, y, cw - 6, TEXT);
+    y += 6;
+    g.text(font, TC.s("Chronicle of the realm"), cx, y, GOLD, false);
+    y += 12;
+    if (s.chronicle().isEmpty()) y = paragraph(g, TC.s("Nothing has been written yet."), cx, y, cw, FAINT);
+    for (var line : s.chronicle()) y = paragraph(g, line.getString(), cx, y, cw - 6, MUTED) + 3;
+    scrollMax = Math.max(0, y - top - ch + 12);
+  }
+
+  private int side(GuiGraphicsExtractor g, String text, int x, int y, int tw, int color) {
+    for (FormattedCharSequence row : font.split(Component.literal(text), Math.max(20, tw))) {
+      g.text(font, row, x, y, color, false);
+      y += 10;
+    }
+    return y;
   }
 
   // ------------------------------------------------------------------ helpers

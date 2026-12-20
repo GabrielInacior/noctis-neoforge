@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Under the people and the guards there is a realm that runs by the day, with no player needed. Every settlement makes what it is built for and eats what its people need; the surplus goes to the faction's treasury; what a town lacks is carried to it. When a faction runs short it raises its tolls, then its prices, and in the end it goes to war for what it needs."
+  },
+  {
+   "t": "h",
+   "text": "Reading it"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The **World** tab of the Clans screen (default key `I`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm.",
+    "Walking into land held by a faction tells you whose it is, and whether they watch you, hunt you, or are at war.",
+    "Merchants ask more when their faction lacks food or blood, or is at war; and less when it has plenty.",
+    "People tell what they have heard: the further a tale has come, the less sure they sound, and a lie sounds as sure as news from first hand."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What changes because of you"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A crime in a town makes its people restless and angers its faction; friends of the victim hear of it.",
+    "Cut a caravan and the town it fed grows short of food a few days later. Escort one and its faction pays you, and thinks better of you.",
+    "Break a siege and the town keeps its walls; leave it and the town may burn, change hands, or be abandoned, and its guard posts change with it."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Operators can read all of it with `/noctis world economy`, `relations`, `treaties`, `wars`, `parties`, `director`, `chronicle`, `whispers`, `cost`, and run `simulate <days>` on a copy of the world."
+  }
+ ]
+}

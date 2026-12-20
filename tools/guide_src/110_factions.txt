@@ -269,7 +269,7 @@ R| Vampires ¦ Vampiros | Dusk ¦ Anoitecer | Few, strong ¦ Poucos, fortes | Wa
 R| Werewolves ¦ Lobisomens | Nightfall ¦ Cair da noite | Many, fast ¦ Muitos, rápidos | Howl rally, moon phase ¦ Chamado por uivo, fase da lua
 R| Hunters ¦ Caçadores | First light ¦ Primeira luz | Steady line ¦ Linha constante | Nets, snares, priests ¦ Redes, laços, sacerdotes
 
-@page faction_relations | cat=factions | icon=hollow_eye | see=factions_overview
+@page faction_relations | cat=factions | icon=hollow_eye | see=factions_overview,living_world,wars_treaties
 title: How Factions Treat Each Other ¦ Como as facções tratam umas às outras
 summary: Wars, tensions, accords and alliances between the nine. ¦ Guerras, tensões, acordos e alianças entre as nove.
 The factions have relations among themselves from -100 to 100, which drift one point back toward their base every minute: ¦ As facções têm relações entre si de -100 a 100, que voltam um ponto por minuto rumo à sua base:
@@ -281,6 +281,56 @@ R| 25 and up ¦ 25 em diante | Accord ¦ Acordo
 R| 60 and up ¦ 60 em diante | Alliance ¦ Aliança
 Base values: vampire courts among themselves -8, werewolf packs -10 and hunter orders +30. Vampires against werewolves -40, and every pact against the hunters -70. House Vesper and Frostfang are at -35, Vesper and the Court of Thorns at -25, Frostfang and Bjornheim at +30 and the Dawn Order and the Penitent Order at +25. ¦ Valores base: cortes vampíricas entre si -8, matilhas de lobisomens -10 e ordens de caçadores +30. Vampiros contra lobisomens -40, e todo pacto contra os caçadores -70. Casa Vesper e Frostfang estão em -35, Vesper e Corte dos Espinhos em -25, Frostfang e Bjornheim em +30 e Ordem da Aurora e Ordem Penitente em +25.
 Each settlement is a source of influence over its surroundings; the land belongs to the faction with the most. Operators can read the map with `/noctis world regions`. ¦ Cada assentamento é uma fonte de influência sobre os arredores; a terra pertence à facção que tiver mais. Operadores podem ler o mapa com `/noctis world regions`.
+
+@page living_world | cat=factions | icon=hollow_eye | see=faction_relations,caravans_supply,wars_treaties
+title: The Living World ¦ O mundo vivo
+summary: Food, blood and steel move between settlements, factions bargain and fight, and the world tells its own stories while you are away. ¦ Comida, sangue e aço circulam entre os assentamentos, as facções negociam e lutam, e o mundo conta as próprias histórias enquanto você está longe.
+Under the people and the guards there is a realm that runs by the day, with no player needed. Every settlement makes what it is built for and eats what its people need; the surplus goes to the faction's treasury; what a town lacks is carried to it. When a faction runs short it raises its tolls, then its prices, and in the end it goes to war for what it needs. ¦ Sob o povo e os guardas existe um reino que anda dia após dia, sem precisar de jogador. Cada assentamento produz aquilo para que foi feito e consome o que seu povo precisa; o excedente vai para o tesouro da facção; o que falta a uma vila é levado até ela. Quando uma facção fica sem algo, ela sobe os pedágios, depois os preços, e por fim vai à guerra pelo que precisa.
+# Reading it ¦ Lendo o mundo
+- The **World** tab of the Clans screen (default key `I`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm. ¦ A aba **Mundo** da tela de Clãs (tecla padrão `I`) mostra o chão ao seu redor, quem o domina, onde é disputado, as caravanas e hostes na estrada, tratados, guerras, cercos e a crônica do reino.
+- Walking into land held by a faction tells you whose it is, and whether they watch you, hunt you, or are at war. ¦ Entrar em terras de uma facção diz de quem elas são, e se te vigiam, te caçam ou estão em guerra.
+- Merchants ask more when their faction lacks food or blood, or is at war; and less when it has plenty. ¦ Mercadores cobram mais quando a facção está sem comida ou sangue, ou em guerra; e menos quando tem de sobra.
+- People tell what they have heard: the further a tale has come, the less sure they sound, and a lie sounds as sure as news from first hand. ¦ As pessoas contam o que ouviram: quanto mais longe a história veio, menos certeza demonstram, e uma mentira soa tão segura quanto uma notícia de primeira mão.
+# What changes because of you ¦ O que muda por sua causa
+- A crime in a town makes its people restless and angers its faction; friends of the victim hear of it. ¦ Um crime numa vila deixa o povo inquieto e irrita a facção; os amigos da vítima ficam sabendo.
+- Cut a caravan and the town it fed grows short of food a few days later. Escort one and its faction pays you, and thinks better of you. ¦ Corte uma caravana e a vila que ela abastecia fica sem comida alguns dias depois. Escolte uma e a facção te paga, e pensa melhor de você.
+- Break a siege and the town keeps its walls; leave it and the town may burn, change hands, or be abandoned, and its guard posts change with it. ¦ Quebre um cerco e a vila mantém suas muralhas; deixe-o e a vila pode queimar, mudar de dono ou ser abandonada, e seus postos de guarda mudam junto.
+!tip Operators can read all of it with `/noctis world economy`, `relations`, `treaties`, `wars`, `parties`, `director`, `chronicle`, `whispers`, `cost`, and run `simulate <days>` on a copy of the world. ¦ Operadores podem ler tudo com `/noctis world economy`, `relations`, `treaties`, `wars`, `parties`, `director`, `chronicle`, `whispers`, `cost`, e rodar `simulate <dias>` numa cópia do mundo.
+
+@page caravans_supply | cat=factions | icon=emerald | see=living_world,wars_treaties,standing
+title: Supply and Caravans ¦ Suprimentos e caravanas
+summary: What each settlement makes and eats, how caravans carry it, and what happens when the road is cut. ¦ O que cada assentamento produz e consome, como as caravanas levam isso, e o que acontece quando a estrada é cortada.
+Every settlement is a market, a farm, a fortress, a shrine, a forge, a camp or an outpost, and each kind makes different goods: food, blood, steel, silver and relics. The courts make and drink blood; the packs hunt; the Order forges steel and silver. Part of what a town eats it raises itself, whatever it is for. ¦ Todo assentamento é um mercado, uma fazenda, uma fortaleza, um santuário, uma forja, um acampamento ou um posto, e cada tipo produz bens diferentes: comida, sangue, aço, prata e relíquias. As cortes fazem e bebem sangue; as matilhas caçam; a Ordem forja aço e prata. Parte do que uma vila come ela mesma produz, seja qual for sua função.
+T| Good ¦ Bem | Who needs it ¦ Quem precisa | When it runs out ¦ Quando acaba
+R| Food ¦ Comida | Everybody ¦ Todos | The town starves: morale drops, the garrison deserts, output falls ¦ A vila passa fome: a moral cai, a guarnição deserta, a produção diminui
+R| Blood ¦ Sangue | The Night Courts ¦ As Cortes da Noite | Feasts stop; the court turns on mortals ¦ Os banquetes cessam; a corte se volta contra os mortais
+R| Steel ¦ Aço | Garrisons and repairs ¦ Guarnições e reparos | No new soldiers; walls stay broken ¦ Sem novos soldados; as muralhas ficam quebradas
+R| Silver ¦ Prata | Wages and trade ¦ Salários e comércio | Trade caravans are not paid for ¦ Caravanas de comércio ficam sem pagamento
+# Caravans ¦ Caravanas
+A **relief caravan** leaves the capital for a town that is running short. A **trade caravan** goes between the capitals of two factions that are not at war, when one has more than it keeps and the other lacks it. They walk the real road, at the speed of a cart, and when you are near you see them: a caravaneer with guards. ¦ Uma **caravana de socorro** sai da capital para uma vila que está ficando sem algo. Uma **caravana de comércio** vai entre as capitais de duas facções que não estão em guerra, quando uma tem mais do que guarda e a outra precisa. Elas andam pela estrada de verdade, na velocidade de uma carroça, e quando você está perto as vê: um caravaneiro com guardas.
+- Far from you, a caravan is only a number on a road; the wilds, enemy land and enemy parties can cost it members or the whole load. ¦ Longe de você, uma caravana é só um número numa estrada; os ermos, terras inimigas e grupos inimigos podem custar membros ou toda a carga.
+- Kill the guards and take the cart and its goods are yours; that faction will hear of it. ¦ Mate os guardas e tome a carroça, e os bens são seus; aquela facção vai saber disso.
+- Walk beside one to its end and it pays you silver, and its faction thinks better of you. ¦ Ande ao lado de uma até o fim e ela te paga prata, e a facção pensa melhor de você.
+- Prices and tolls rise with what a faction lacks. Natural monsters keep away from the road while a caravan is on it. ¦ Preços e pedágios sobem com o que a facção não tem. Monstros naturais ficam longe da estrada enquanto há uma caravana nela.
+
+@page wars_treaties | cat=factions | icon=silver_brand | see=living_world,faction_relations,making_peace
+title: Wars, Treaties and Sieges ¦ Guerras, tratados e cercos
+summary: How factions declare war for a reason, march on a town, and make peace on terms. ¦ Como as facções declaram guerra por um motivo, marcham sobre uma vila e fazem paz com condições.
+A faction goes to war when it wants something (food, blood, land, revenge, the end of the unclean), is angry or hungry enough, and has a neighbour it can reach. Every war has a goal that decides what a victory is worth. ¦ Uma facção vai à guerra quando quer algo (comida, sangue, terra, vingança, o fim dos impuros), está irritada ou faminta o bastante e tem um vizinho ao alcance. Toda guerra tem um objetivo que decide quanto vale uma vitória.
+T| Goal ¦ Objetivo | If the town falls ¦ Se a vila cair
+R| Plunder ¦ Saque | The stores are taken and the town burns ¦ Os estoques são tomados e a vila queima
+R| Claim land / drive them out / make them kneel ¦ Tomar terras / expulsá-los / fazê-los se ajoelhar | The town changes hands; its posts are manned by the conqueror ¦ A vila muda de dono; seus postos passam a ser guarnecidos pelo conquistador
+R| Purge the unclean ¦ Purgar os impuros | The town is abandoned and the Order takes its relics ¦ A vila é abandonada e a Ordem toma suas relíquias
+R| Revenge ¦ Vingança | The same as a claim, and the old grudge is paid ¦ O mesmo que uma tomada, e o velho rancor é pago
+# A siege ¦ Um cerco
+It is staged: the host **musters** for a day, **marches** along the road (it can be ambushed, or its supplies cut), **besieges** the town while the town starves and the defenders thin, and in the end **storms** it, or gives up. Allies of the town may send a **relief column**. A faction that is down to its last two towns is never besieged: it kneels instead. ¦ É encenado: a hoste **se reúne** por um dia, **marcha** pela estrada (pode ser emboscada, ou ter os suprimentos cortados), **sitia** a vila enquanto ela passa fome e os defensores diminuem, e por fim **toma-a de assalto**, ou desiste. Aliados da vila podem enviar uma **coluna de socorro**. Uma facção reduzida às suas duas últimas vilas nunca é sitiada: ela se ajoelha.
+# Treaties ¦ Tratados
+- A **truce** stops a war for a few days; **accords** open trade and passage; an **alliance** brings a friend into your wars. ¦ Uma **trégua** interrompe uma guerra por alguns dias; **acordos** abrem comércio e passagem; uma **aliança** traz um amigo para as suas guerras.
+- The loser of a war pays **tribute**: so much of what it has most, for ten days. ¦ Quem perde uma guerra paga **tributo**: tanto do que tem mais, por dez dias.
+- Two courts may be bound by a **marriage**, which warms them and ends, now and then, in scandal. ¦ Duas cortes podem ser unidas por um **casamento**, que as aproxima e acaba, de vez em quando, em escândalo.
+- A treaty ends on its day, or when it is broken; border **incidents** wear a truce out, and the one that gave the last offence is the breaker. ¦ Um tratado acaba no seu dia, ou quando é rompido; **incidentes** de fronteira desgastam uma trégua, e quem deu a última ofensa é o rompedor.
+# Stories ¦ Histórias
+The world also starts stories from its own state: plague where people starve, a festival where there is bread, a coup where a court is afraid and angry, a blood feast where the courts are fat, a hunt moot where the packs are hungry, a muster where the Order sees the unclean at its border. They are announced first (an omen shown to those near) and written to the realm's chronicle after. ¦ O mundo também começa histórias a partir do próprio estado: peste onde há fome, festival onde há pão, golpe onde uma corte tem medo e raiva, banquete de sangue onde as cortes estão fartas, assembleia de caça onde as matilhas passam fome, convocação onde a Ordem vê os impuros na fronteira. Elas são anunciadas antes (um presságio mostrado a quem está perto) e escritas na crônica do reino depois.
 
 @page faction_vesper | cat=factions | icon=bloodstone | see=struct_vesper,faction_thorns
 title: House Vesper ¦ Casa Vesper
