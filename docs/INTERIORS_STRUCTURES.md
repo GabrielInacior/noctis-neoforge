@@ -866,3 +866,36 @@ Seen: not yet photographed in this part. Not verified: the texts in a client in 
 Why gunwarden stays under 50: 19 of its 61 wall cells are reachable; the rest sit in the upper floors and on roof ribs that the audit reports as ribs (no way up). Padding with outdoor posts would raise the number and say nothing about the building, so it was not done. A way to the second floor would be the next step.
 
 `story_pass.py` options added: `organic=True` (moss, grass and dirt floors count where the cell is enclosed) and `shelves=N` (two-high bookshelf stacks placed on free wall cells only where the surrounding walkable cells stay connected; cells recorded in `tools/story_shelves.json` so a rerun removes them first).
+
+## Nineteenth batch: structures phase 6 / Part C (20/12/2026): natural worldgen, drowned nave, benchmark
+
+**Natural worldgen of 22 structures on two seeds (observed, preview scene `castlewalk`, `-PnoctisNatural -PnoctisNormal`, seeds 26012026 and 777, `NOCTIS_SCAN_R=500`).** Each cell is seed 26012026 / seed 777. Buried = explicit air cells of the template that are solid in the world (of `air` cells); chests = chests reached by walking from the terrain four cells outside the footprint (doors, gates, ladders, steps of one block, drops of three) over chests in the footprint; barrels are left out.
+
+| structure (dimension) | placed | buried air cells | flooded | chests reached by walking |
+|---|---|---|---|---|
+| ember_bastion (Overworld) | yes / yes | 3 / 3 (of 51,763) | 0 | 5 of 5 / 5 of 5 |
+| frost_longhouse | yes / yes | 6 / 5 (birch logs of a tree) | 0 | 3 of 3 / 3 of 3 |
+| gunwarden_watchtower | yes / yes | 0 / 0 | 0 | 2 of 2 / 2 of 2 |
+| dawn_chapel | yes / yes | 0 / 0 | 0 | 3 of 3 / 3 of 3 |
+| lilin_spire | yes / yes | 0 / 0 | 0 | 1 of 1 / 1 of 1 |
+| nightblade_hideout | yes / yes | 66 / 0 | 0 | 2 of 2 / 2 of 2 |
+| bloodmaw_camp | yes / yes | 0 / 8 | 0 | 2 of 3 / 2 of 3 |
+| penitent_monastery | yes / yes | 0 / 0 | 0 | 6 of 7 / 6 of 7 |
+| lantern_hospice, winter_moot, winter_lodge | yes / yes | 0 / 0 | 0 | no chests (barrels reached) |
+| vesper_manor | yes / yes | 241 / 225 (dark oak and mushroom trees in the interior, 0.5%) | 0 | 4 of 4 / 4 of 4 |
+| dawn_bastion | yes / yes | 0 / 0 | 0 | 20 of 20 / 20 of 20 |
+| thorn_court (Gehena) | yes / yes | 0 / 0 | 0 | **10 of 22** / 21 of 22 |
+| ivory_keep | yes / yes | 219 / 219 (foundation fill under raised floors by `Grounded`, intended) | 0 | 6 of 6 / 6 of 6 |
+| cinder_palace | yes / yes | 0 / 0 | 0 | 4 of 4 / 4 of 4 |
+| seraph_gate | yes / yes | 0 / 0 | 0 | **2 of 4** / **2 of 4** |
+| sunken_cathedral | yes / yes | 0 / 0 | the nave is blood by design | not measurable (underwater) |
+| thornhide_grove (Limiar) | yes / yes | 0 / 0 | 0 | 1 of 1 / 1 of 1 |
+| ashen_warren (Limiar) | yes / yes | 0 / 0 | 0 | 6 of 6 / 6 of 6 |
+| vharn_citadel (Nether) | yes / yes | 0 / 0 | 0 | not measurable (ceiling-height ground) |
+| void_observatory (End) | yes / yes | 0 / 0 | 0 | 0 of 2: a floating island, reached only by flight (design) |
+
+What the run says: every structure was found, placed and had its chunks generated without a generation error; `Grounded` refused some candidate sites for the right reasons (`cut`, `wet`, `fill`) and accepted others. No structure was flooded (apart from the drowned nave) and none was buried beyond a few dozen cells of tree intrusion; the ivory_keep figure is the foundation fill. The weak points are the entrances on steep ground (thorn_court on seed 26012026: 46 to 129 blocks of relief round the footprint, none of its ground-floor chests reached) and the same chests of seraph_gate, penitent_monastery and bloodmaw_camp on both seeds. A flat-ground model of the same walk reaches those chests, so it is either a gap of the walk (custom blocks, odd steps) or a step in the template; it was not resolved and nothing was changed for it. **Not seen:** no photograph of any of these natural placements (the probe prints numbers); the walk is an approximation (it knows doors, gates, trapdoors, ladders, stairs and slabs by tag and by name, not every custom block).
+
+**Sunken Cathedral.** Dry vestry: 0 fluid cells in the vestry box at every probe over 8,568 server ticks in a flat world while the nave held 16,594 (the door shut). Readable captures: see `docs/gallery/struct-p6-sunken-readable.png` and the CHANGELOG; under the blood a camera sees fog, drained the notices read.
+
+**Benchmark.** Table in `docs/STRUCTURE_BENCHMARK.md`, section "After phase 6": large buildings 62.2 story carriers per 1000 indoor cells (phase 5 end 61.2), When Dungeons Arise 75.4, Moog's Voyager Structures 61.9; furnishing 355.9 against 128.9 at most for the foreign sets.

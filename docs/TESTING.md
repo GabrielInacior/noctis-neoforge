@@ -1,5 +1,15 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures phase 6, part C: natural worldgen, drowned nave, benchmark (20/12/2026, branch wt/structures2)
+
+- [x] Observed (flat world, 8,568 server ticks): the sunken_cathedral vestry stays at 0 fluid cells; the nave settles at 16,594 and no more.
+- [x] Observed on 44 natural placements (22 structures, seeds 26012026 and 777, preview scene `castlewalk`): no generation error, none flooded, none buried beyond tree intrusions; table in docs/INTERIORS_STRUCTURES.md (nineteenth batch).
+- [x] Measured: foreign benchmark re-run, table in docs/STRUCTURE_BENCHMARK.md.
+- [ ] In game: walk into thorn_court on a steep slope (seed 26012026, chunk 97,107, overworld coordinates of the Gehena dimension) and check that the gate reaches the ground; seraph_gate (chunk 21,3 on seed 26012026) chests at the top and in the lower level; penitent_monastery chest at the top of the tower; bloodmaw_camp's far chest.
+- [ ] In game: open the sunken_cathedral vestry door from the nave and watch whether blood follows the player in (the flat-world test never opens the door).
+- [ ] In game: swim up to a wall notice in the sunken nave and read it; confirm that the fog really prevents reading it at a distance.
+- [ ] Photograph natural placements (none was taken in this part).
+
 ## Structures phase 6, part B: thornhide library, gunwarden shed, void balcony (20/12/2026, branch wt/structures2)
 
 - [x] Implemented and measured by script: thornhide_grove 42.8 to 62.4 carriers per 1000, gunwarden_watchtower 34.5 to 45.5 (goal 50 not reached), void_observatory `unreach_chest` fixed; `audit_structures.py` 0 findings for all three; `prop_lint` and `support_lint` clean; build, `runGameTestServer` (All 4 required tests passed) and the jar check (0 forbidden classes).

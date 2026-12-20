@@ -30,6 +30,24 @@ final class CastleWalk {
   static volatile boolean done;
   static final List<View> VIEWS = Collections.synchronizedList(new ArrayList<>());
   static int t0 = -1;
+  /** NOCTIS_WALK_LIGHT=1: night vision and conduit power on the camera, so a drowned interior is readable. */
+  static final boolean LIGHT = GenScan.env("NOCTIS_WALK_LIGHT", "").equals("1");
+  /** NOCTIS_DRY_TICKS: keep the world running this many ticks after the last view. NOCTIS_DRY_PROBE="x1 y1 z1 x2 y2 z2; ...": template boxes whose fluid cells are counted (placed template mode, origin 0,-60,0). */
+  static final int DRY_TICKS = Integer.parseInt(GenScan.env("NOCTIS_DRY_TICKS", "0"));
+  static final int[][] DRY_BOX = dryBox();
+
+  static int[][] dryBox() {
+    String v = GenScan.env("NOCTIS_DRY_PROBE", "");
+    if (v.isEmpty()) return null;
+    String[] boxes = v.split(";");
+    int[][] res = new int[boxes.length][6];
+    int[] base = {0, -60, 0};
+    for (int j = 0; j < boxes.length; j++) {
+      String[] f = boxes[j].trim().split("\\s+");
+      for (int i = 0; i < 6; i++) res[j][i] = Integer.parseInt(f[i]) + base[i % 3];
+    }
+    return res;
+  }
   static volatile ServerLevel TARGET;
 
   static void tick(Minecraft mc, int time) {
@@ -37,6 +55,10 @@ final class CastleWalk {
     if (time == 20) {
       Showcase.run(mc, p -> {
         p.setGameMode(GameType.SPECTATOR);
+        if (LIGHT) {
+          p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 1000000, 0, false, false));
+          p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.CONDUIT_POWER, 1000000, 0, false, false));
+        }
         try {
           prepare(p);
         } catch (Throwable t) {
@@ -48,8 +70,25 @@ final class CastleWalk {
     if (done && t0 < 0) t0 = time;
     if (t0 >= 0) {
       int k = (time - t0) / 90, ph = (time - t0) % 90;
+      if (DRY_BOX != null && time % 200 == 0)                           // NOCTIS_DRY_PROBE: count the fluid cells in each box every 10 seconds of server time
+        Showcase.run(mc, p -> {
+          var lv = TARGET != null ? TARGET : (ServerLevel) p.level();
+          var mp = new BlockPos.MutableBlockPos();
+          StringBuilder sb = new StringBuilder("NOCTIS DRY t=" + (time - t0));
+          for (int[] bx : DRY_BOX) {
+            int n = 0;
+            for (int x = bx[0]; x <= bx[3]; x++)
+              for (int y = bx[1]; y <= bx[4]; y++)
+                for (int z = bx[2]; z <= bx[5]; z++) {
+                  mp.set(x, y, z);
+                  if (!lv.getFluidState(mp).isEmpty()) n++;
+                }
+            sb.append(" fluid_cells=").append(n);
+          }
+          System.out.println(sb);
+        });
       if (k >= VIEWS.size()) {
-        if (time - t0 > VIEWS.size() * 90 + 10) mc.stop();
+        if (time - t0 > VIEWS.size() * 90 + 10 + DRY_TICKS) mc.stop();
         return;
       }
       var v = VIEWS.get(k);
@@ -63,15 +102,233 @@ final class CastleWalk {
     }
   }
 
+  /**
+   * NOCTIS_NATURAL_PROBE=1: what natural generation did to a single-template structure. Prints "NOCTIS PROBE id": the template's explicit air cells (rooms) and how many of
+   * them are solid (buried) or fluid (flooded) in the world, the lower doors of the building with the terrain surface two cells in front of each (dy = surface - door floor:
+   * 0 is level with the ground; above 1 the door is sunk; below -2 it is hung over a drop), and the surface relief round the footprint.
+   */
+  static void probe(ServerLevel level, String id, PoolElementStructurePiece pe, net.minecraft.world.level.levelgen.structure.BoundingBox bb) {
+    var tpl = level.getStructureManager().get(net.minecraft.resources.Identifier.parse("noctis:" + id)).orElse(null);
+    if (tpl == null) {
+      System.out.println("NOCTIS PROBE " + id + " no single template");
+      return;
+    }
+    var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setRotation(pe.getRotation()).setMirror(Mirror.NONE);
+    var airs = tpl.filterBlocks(pe.getPosition(), settings, net.minecraft.world.level.block.Blocks.AIR);
+    var fb = tpl.getBoundingBox(settings, pe.getPosition());
+    for (int x = (fb.minX() >> 4) - 1; x <= (fb.maxX() >> 4) + 1; x++)           // the ring of chunks round the footprint, so the surface heights below are real terrain
+      for (int z = (fb.minZ() >> 4) - 1; z <= (fb.maxZ() >> 4) + 1; z++) level.getChunk(x, z, ChunkStatus.FULL);
+    int buried = 0, flooded = 0;
+    StringBuilder buriedList = new StringBuilder();
+    int[] byBand = new int[4];                                                  // buried air by height above the piece origin: <4, 4..11, 12..23, 24+
+    for (var info : airs) {
+      var st = level.getBlockState(info.pos());
+      if (!level.getFluidState(info.pos()).isEmpty()) flooded++;
+      else if (!st.isAir() && st.isSolidRender()) {
+        buried++;
+        if (buried <= 6) buriedList.append(" [").append(info.pos().getX() - pe.getPosition().getX()).append(',').append(info.pos().getY() - pe.getPosition().getY()).append(',')
+            .append(info.pos().getZ() - pe.getPosition().getZ()).append(' ').append(st.getBlock().getDescriptionId().replace("block.", "")).append(']');
+        int h = info.pos().getY() - pe.getPosition().getY();
+        byBand[h < 4 ? 0 : h < 12 ? 1 : h < 24 ? 2 : 3]++;
+      }
+    }
+    StringBuilder doors = new StringBuilder();
+    int nd = 0, sunk = 0, hung = 0;
+    var mp = new BlockPos.MutableBlockPos();
+    int base = pe.getPosition().getY();
+    double cx = (fb.minX() + fb.maxX()) / 2.0, cz = (fb.minZ() + fb.maxZ()) / 2.0;
+    for (int x = fb.minX(); x <= fb.maxX(); x++)
+      for (int z = fb.minZ(); z <= fb.maxZ(); z++)
+        for (int y = base - 2; y <= base + 6; y++) {
+          mp.set(x, y, z);
+          var st = level.getBlockState(mp);
+          if (!st.is(net.minecraft.tags.BlockTags.DOORS) || st.getValue(net.minecraft.world.level.block.DoorBlock.HALF) != net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER) continue;
+          var dir = st.getValue(net.minecraft.world.level.block.DoorBlock.FACING);
+          int sg = ((x + dir.getStepX() - cx) * dir.getStepX() + (z + dir.getStepZ() - cz) * dir.getStepZ()) >= 0 ? 1 : -1;      // the side of the door that faces away from the centre
+          int fx = x + dir.getStepX() * 3 * sg, fz = z + dir.getStepZ() * 3 * sg;
+          if (fx >= fb.minX() + 1 && fx <= fb.maxX() - 1 && fz >= fb.minZ() + 1 && fz <= fb.maxZ() - 1) continue;         // not an outer door: three cells out is still inside the footprint
+          int dy = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, fx, fz) - y;
+          nd++;
+          if (dy > 1) sunk++;
+          if (dy < -2) hung++;
+          if (nd <= 10) doors.append(" [").append(x - fb.minX()).append(',').append(y - base).append(',').append(z - fb.minZ()).append(" dy=").append(dy).append(']');
+        }
+    // openings in the outer wall at ground level: a two-high passable gap on the footprint's edge, solid above one of its tangent neighbours, passable one cell inward and solid
+    // underfoot; the surface three cells out is compared with the floor (dy as for doors). An arch or a gate counts like a door.
+    int no = 0, osunk = 0, ohung = 0, olevel = 0;
+    StringBuilder ops = new StringBuilder();
+    java.util.TreeMap<Integer, Integer> dyHist = new java.util.TreeMap<>();
+    for (int x = fb.minX(); x <= fb.maxX(); x++)
+      for (int z = fb.minZ(); z <= fb.maxZ(); z++) {
+        boolean edgeX = x == fb.minX() || x == fb.maxX(), edgeZ = z == fb.minZ() || z == fb.maxZ();
+        if (edgeX == edgeZ && !edgeX) continue;
+        if (edgeX && edgeZ) continue;
+        int ox = edgeX ? (x == fb.minX() ? -1 : 1) : 0, oz = edgeZ ? (z == fb.minZ() ? -1 : 1) : 0;      // outward step
+        for (int y = base; y <= base + 3; y++) {
+          mp.set(x, y, z);
+          if (!pass(level, mp) || !pass(level, mp.set(x, y + 1, z))) continue;
+          if (!level.getBlockState(mp.set(x, y - 1, z)).blocksMotion()) continue;
+          if (!pass(level, mp.set(x - ox, y, z - oz)) || !pass(level, mp.set(x - ox, y + 1, z - oz))) continue;
+          int tx = oz != 0 ? 1 : 0, tz = ox != 0 ? 1 : 0;
+          if (!(level.getBlockState(mp.set(x + tx, y + 1, z + tz)).blocksMotion() || level.getBlockState(mp.set(x - tx, y + 1, z - tz)).blocksMotion())) continue;
+          int dy = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x + ox * 3, z + oz * 3) - y;
+          no++;
+          if (dy > 1) osunk++; else if (dy < -2) ohung++; else olevel++;
+          dyHist.merge(dy, 1, Integer::sum);
+          if (no <= 6) ops.append(" [").append(x - fb.minX()).append(',').append(y - base).append(',').append(z - fb.minZ()).append(" dy=").append(dy).append(']');
+          break;
+        }
+      }
+    System.out.println(walk(level, id, fb, base));
+    int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+    for (int x = fb.minX() - 4; x <= fb.maxX() + 4; x += 4)
+      for (int z = fb.minZ() - 4; z <= fb.maxZ() + 4; z += 4) {
+        int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+        lo = Math.min(lo, h);
+        hi = Math.max(hi, h);
+      }
+    boolean wet = level.getFluidState(new BlockPos((int) cx, base + 2, (int) cz)).is(net.minecraft.tags.FluidTags.WATER);
+    System.out.println("NOCTIS PROBE " + id + " air=" + airs.size() + " buried=" + buried + " bands(<4,<12,<24,24+)=" + Arrays.toString(byBand) + buriedList + " flooded=" + flooded + " doors=" + nd + " sunk=" + sunk + " hung=" + hung + doors
+        + " openings=" + no + " (level " + olevel + ", sunk " + osunk + ", hung " + ohung + ", dy histogram " + dyHist + ")" + ops
+        + " ground_round_footprint=" + lo + ".." + hi + " origin_y=" + base + " centre_wet=" + wet);
+  }
+
+  /**
+   * Walks the real world from outside: a flood fill over standing cells (two free cells, solid or a ladder underfoot) from the terrain ring four cells round the footprint,
+   * through doors, gates and trapdoors, up steps of one block, down drops of three and up and down ladders. Prints how many of the chests (and barrels) inside the footprint it
+   * reached: the entrances and the stairs as natural generation left them, which the template-only audit cannot see.
+   */
+  static String walk(ServerLevel level, String id, net.minecraft.world.level.levelgen.structure.BoundingBox fb, int base) {
+    int x0 = fb.minX() - 8, x1 = fb.maxX() + 8, z0 = fb.minZ() - 8, z1 = fb.maxZ() + 8, y0 = base - 12, y1 = Math.min(fb.maxY() + 2, level.getMaxY() - 2);
+    int sx = x1 - x0 + 1, sy = y1 - y0 + 1, sz = z1 - z0 + 1;
+    boolean[] seen = new boolean[sx * sy * sz];
+    ArrayDeque<int[]> q = new ArrayDeque<>();
+    var mp = new BlockPos.MutableBlockPos();
+    for (int x = x0 + 4; x <= x1 - 4; x++)
+      for (int z = z0 + 4; z <= z1 - 4; z++) {
+        boolean ring = x == x0 + 4 || x == x1 - 4 || z == z0 + 4 || z == z1 - 4;
+        if (!ring) continue;
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+        if (y < y0 || y > y1 - 3 || !standable(level, mp.set(x, y, z))) continue;
+        seen[((x - x0) * sy + (y - y0)) * sz + (z - z0)] = true;
+        q.add(new int[] {x, y, z});
+      }
+    int starts = q.size(), n = 0;
+    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.isEmpty()) {
+      int[] c = q.poll();
+      n++;
+      if (climb(level, mp.set(c[0], c[1], c[2]))) {                              // up and down a ladder column
+        for (int dy = -1; dy <= 1; dy += 2) {
+          int ny = c[1] + dy;
+          if (ny < y0 || ny > y1 || !pass(level, mp.set(c[0], ny, c[2])) || !pass(level, mp.set(c[0], ny + 1, c[2]))) continue;
+          int k = ((c[0] - x0) * sy + (ny - y0)) * sz + (c[2] - z0);
+          if (!seen[k]) { seen[k] = true; q.add(new int[] {c[0], ny, c[2]}); }
+        }
+      }
+      for (int[] d : dirs) {
+        int nx = c[0] + d[0], nz = c[2] + d[1];
+        if (nx < x0 || nx > x1 || nz < z0 || nz > z1) continue;
+        for (int dy = 1; dy >= -3; dy--) {
+          int ny = c[1] + dy;
+          if (ny < y0 || ny > y1 - 2) continue;
+          if (!standable(level, mp.set(nx, ny, nz))) continue;
+          if (dy == 1 && !stepBlock(level, mp.set(nx, ny - 1, nz)) && !pass(level, mp.set(c[0], c[1] + 2, c[2]))) continue;   // a full block needs a jump (head room); a stair or slab does not
+          int k = ((nx - x0) * sy + (ny - y0)) * sz + (nz - z0);
+          if (!seen[k]) { seen[k] = true; q.add(new int[] {nx, ny, nz}); }
+          break;
+        }
+      }
+    }
+    int chests = 0, reached = 0, barrels = 0, barrelsReached = 0, inside = 0;
+    StringBuilder lost = new StringBuilder();
+    for (int x = fb.minX(); x <= fb.maxX(); x++)
+      for (int z = fb.minZ(); z <= fb.maxZ(); z++)
+        for (int y = y0; y <= y1; y++) if (seen[((x - x0) * sy + (y - y0)) * sz + (z - z0)]) inside++;
+    for (int x = fb.minX(); x <= fb.maxX(); x++)
+      for (int z = fb.minZ(); z <= fb.maxZ(); z++)
+        for (int y = Math.max(y0, base - 8); y <= y1 - 2; y++) {
+          var st = level.getBlockState(mp.set(x, y, z));
+          if (!(st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock) && !st.is(net.minecraft.world.level.block.Blocks.BARREL)) continue;
+          boolean barrel = st.is(net.minecraft.world.level.block.Blocks.BARREL);
+          if (barrel) barrels++; else chests++;
+          boolean ok = false;
+          for (int dx = -1; dx <= 1 && !ok; dx++)
+            for (int dz = -1; dz <= 1 && !ok; dz++)
+              for (int dy = -1; dy <= 1 && !ok; dy++) {
+                int nx = x + dx, ny = y + dy, nz = z + dz;
+                if (nx < x0 || nx > x1 || nz < z0 || nz > z1 || ny < y0 || ny > y1) continue;
+                ok = seen[((nx - x0) * sy + (ny - y0)) * sz + (nz - z0)];
+              }
+          if (ok) { if (barrel) barrelsReached++; else reached++; }
+          else if (!barrel && lost.length() < 200) lost.append(" [").append(x - fb.minX()).append(',').append(y - base).append(',').append(z - fb.minZ()).append(']');
+        }
+    return "NOCTIS WALK " + id + " starts=" + starts + " standing_cells=" + n + " inside_standing=" + inside + " chests=" + chests + " reached=" + reached + " barrels=" + barrels + " reached=" + barrelsReached + " chests_unreached" + lost;
+  }
+
+  static boolean stepBlock(ServerLevel level, BlockPos pos) {
+    var st = level.getBlockState(pos);
+    return st.is(net.minecraft.tags.BlockTags.STAIRS) || st.is(net.minecraft.tags.BlockTags.SLABS) || st.getBlock().getDescriptionId().contains("stair") || st.getBlock().getDescriptionId().contains("slab");
+  }
+
+  static boolean climb(ServerLevel level, BlockPos pos) {
+    var st = level.getBlockState(pos);
+    return st.is(net.minecraft.tags.BlockTags.CLIMBABLE) || st.getBlock().getDescriptionId().contains("ladder");
+  }
+
+  /** Two free cells (doors, gates and trapdoors count as free) with a solid block or a ladder at the feet. */
+  static boolean standable(ServerLevel level, BlockPos.MutableBlockPos pos) {
+    if (!pass(level, pos)) return false;
+    int x = pos.getX(), y = pos.getY(), z = pos.getZ();
+    if (!pass(level, pos.set(x, y + 1, z))) return false;
+    if (climb(level, pos.set(x, y, z))) return true;
+    var below = level.getBlockState(pos.set(x, y - 1, z));
+    return below.blocksMotion() || below.is(net.minecraft.tags.BlockTags.SLABS) || below.is(net.minecraft.tags.BlockTags.STAIRS);
+  }
+
+  static boolean pass(ServerLevel level, BlockPos pos) {
+    var st = level.getBlockState(pos);
+    String d = st.getBlock().getDescriptionId();
+    if (st.is(net.minecraft.tags.BlockTags.DOORS) || st.is(net.minecraft.tags.BlockTags.FENCE_GATES) || st.is(net.minecraft.tags.BlockTags.TRAPDOORS) || d.contains("door") || d.contains("gate") || d.contains("hatch") || d.contains("portcullis"))
+      return level.getFluidState(pos).isEmpty();
+    return !st.blocksMotion() && level.getFluidState(pos).isEmpty();
+  }
+
+
   static void prepare(net.minecraft.server.level.ServerPlayer p) throws Exception {
     var srv = p.level().getServer();
-    ServerLevel level = srv.getLevel(GenScan.env("NOCTIS_WALK_DIM", "overworld").equals("nether") ? net.minecraft.world.level.Level.NETHER : net.minecraft.world.level.Level.OVERWORLD);
+    ServerLevel level = levelOf(srv, GenScan.env("NOCTIS_WALK_DIM", "overworld"));
     TARGET = level;
     String place = GenScan.env("NOCTIS_WALK_PLACE", "");
+    if (place.contains(",")) {       // several templates, probe only: placed 200 cells apart in the flat world, each walked from outside (NOCTIS WALK lines)
+      int i = 0;
+      for (String id : place.split(",")) {
+        var t2 = level.getStructureManager().get(net.minecraft.resources.Identifier.parse("noctis:" + id.trim())).orElseThrow();
+        BlockPos at2 = new BlockPos(i++ * 200, -60, 0);
+        var ps = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true);
+        t2.placeInWorld(level, at2, at2, ps, level.getRandom(), 18);
+        System.out.println(walk(level, id.trim() + "(flat)", t2.getBoundingBox(ps, at2), at2.getY()));
+      }
+      return;
+    }
     if (!place.isEmpty()) {          // a single template placed in the flat world at (0, -60, 0): waypoints are template coordinates, no rotation
       var tpl = level.getStructureManager().get(net.minecraft.resources.Identifier.parse("noctis:" + place)).orElseThrow();
       BlockPos at = new BlockPos(0, -60, 0);
       tpl.placeInWorld(level, at, at, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true), level.getRandom(), 18);
+      if (GenScan.env("NOCTIS_WALK_DRAIN", "").equals("1")) {        // a drowned interior photographed as if drained: every fluid cell of the template's box becomes air (capture only)
+        var sz = tpl.getSize();
+        var mp = new BlockPos.MutableBlockPos();
+        int n = 0;
+        for (int x = 0; x < sz.getX(); x++)
+          for (int y = 0; y < sz.getY(); y++)
+            for (int z = 0; z < sz.getZ(); z++) {
+              mp.set(at.getX() + x, at.getY() + y, at.getZ() + z);
+              if (level.getFluidState(mp).isEmpty()) continue;
+              level.setBlock(mp, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 18);
+              n++;
+            }
+        System.out.println("NOCTIS DRAINED " + n);
+      }
       for (String line : Files.readAllLines(Path.of(GenScan.env("NOCTIS_WAYPOINTS", "build/cc/waypoints.txt")))) {
         String[] f = line.trim().split("\\s+");
         if (f.length < 6) continue;
@@ -85,8 +342,20 @@ final class CastleWalk {
     cmd.performPrefixedCommand(src, "gamerule advance_time false");
     cmd.performPrefixedCommand(src, "time set 6000");
     cmd.performPrefixedCommand(src, "difficulty peaceful");
-    String want = GenScan.env("NOCTIS_WALK_ID", "crimson_castle");
     int R = Integer.parseInt(GenScan.env("NOCTIS_SCAN_R", "400"));
+    String[] ids = GenScan.env("NOCTIS_WALK_ID", "crimson_castle").split(",");         // several ids: probe only (NOCTIS_NATURAL_PROBE=1), no cameras
+    for (String want : ids) {                                                         // "gehena:thorn_court": the dimension before the colon (overworld, nether, end, limiar, gehena)
+      int c = want.indexOf(':');
+      locate(c < 0 ? level : levelOf(srv, want.substring(0, c).trim()), (c < 0 ? want : want.substring(c + 1)).trim(), R, ids.length == 1);
+    }
+  }
+
+  static ServerLevel levelOf(net.minecraft.server.MinecraftServer srv, String dim) {
+    return srv.getLevel(dim.equals("nether") ? net.minecraft.world.level.Level.NETHER : dim.equals("end") ? net.minecraft.world.level.Level.END : dim.equals("limiar") ? Noctis.REALM
+        : dim.equals("gehena") ? Gehena.KEY : net.minecraft.world.level.Level.OVERWORLD);
+  }
+
+  static void locate(ServerLevel level, String want, int R, boolean views) throws Exception {
     var state = level.getChunkSource().getGeneratorState();
     long seed = state.getLevelSeed();
     var reg = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
@@ -125,6 +394,7 @@ final class CastleWalk {
                 int np = 0;
                 for (var pp : st.getPieces()) { np++; var b2 = pp.getBoundingBox(); System.out.println("NOCTIS PIECE " + b2.minX() + "," + b2.minY() + "," + b2.minZ() + " to " + b2.maxX() + "," + b2.maxY() + "," + b2.maxZ()); }
                 System.out.println("NOCTIS PIECES " + np);
+                if (GenScan.env("NOCTIS_NATURAL_PROBE", "").equals("1")) probe(level, want, pe, bb);
                 if (GenScan.env("NOCTIS_WATER_PROBE", "").equals("1")) {
                   int nw = 0, ns = 0, nIn = 0;
                   var mp = new BlockPos.MutableBlockPos();
@@ -150,9 +420,10 @@ final class CastleWalk {
     System.out.println("NOCTIS CASTLE outcomes " + Grounded.OUTCOME);
     for (var r : Grounded.REFUSED) if (r.contains(want)) System.out.println("NOCTIS CASTLE refused " + r);
     if (first == null) {
-      System.out.println("NOCTIS CASTLE none found within " + R);
+      System.out.println("NOCTIS CASTLE none found within " + R + " for " + want);
       return;
     }
+    if (!views) return;
     double sx = Double.parseDouble(GenScan.env("NOCTIS_START_X", "43")), sz = Double.parseDouble(GenScan.env("NOCTIS_START_Z", "43"));
     BlockPos origin = first.getPosition();
     Rotation rot = first.getRotation();
