@@ -22,37 +22,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Cask Marks",
+         "title": "Seats of the Moot",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.werewolf_den.vol.casks.1"
+           "translate": "noctis.misc.werewolf_den.vol.seats.1"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.casks.2"
+           "translate": "noctis.misc.werewolf_den.vol.seats.2"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.casks.3"
+           "translate": "noctis.misc.werewolf_den.vol.seats.3"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.casks.4"
+           "translate": "noctis.misc.werewolf_den.vol.seats.4"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.casks.5"
-          },
-          {
-           "translate": "noctis.misc.werewolf_den.vol.casks.6"
+           "translate": "noctis.misc.werewolf_den.vol.seats.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.werewolf_den.vol.casks.title",
+         "translate": "noctis.misc.werewolf_den.vol.seats.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.werewolf_den.vol.casks.by",
+          "translate": "noctis.misc.werewolf_den.vol.seats.by",
           "italic": false,
           "color": "gray"
          }

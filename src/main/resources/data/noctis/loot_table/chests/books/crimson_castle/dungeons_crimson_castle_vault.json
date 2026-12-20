@@ -22,34 +22,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Left at the Gatehouse",
+         "title": "Dust the Casts on Friday",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.silver.1"
+           "translate": "noctis.misc.castle.vol.casts.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.silver.2"
+           "translate": "noctis.misc.castle.vol.casts.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.silver.3"
+           "translate": "noctis.misc.castle.vol.casts.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.silver.4"
+           "translate": "noctis.misc.castle.vol.casts.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.silver.5"
+           "translate": "noctis.misc.castle.vol.casts.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.silver.title",
+         "translate": "noctis.misc.castle.vol.casts.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.silver.by",
+          "translate": "noctis.misc.castle.vol.casts.by",
           "italic": false,
           "color": "gray"
          }
@@ -67,37 +67,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Linen and Shrouds",
+         "title": "The Silent Drill",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.linen.1"
+           "translate": "noctis.misc.castle.vol.drill.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.2"
+           "translate": "noctis.misc.castle.vol.drill.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.3"
+           "translate": "noctis.misc.castle.vol.drill.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.4"
+           "translate": "noctis.misc.castle.vol.drill.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.5"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.linen.6"
+           "translate": "noctis.misc.castle.vol.drill.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.linen.title",
+         "translate": "noctis.misc.castle.vol.drill.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.linen.by",
+          "translate": "noctis.misc.castle.vol.drill.by",
           "italic": false,
           "color": "gray"
          }
@@ -115,37 +112,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Cellar and the Candles",
+         "title": "The Oratory Hours",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.cellar.1"
+           "translate": "noctis.misc.castle.vol.oratory.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.2"
+           "translate": "noctis.misc.castle.vol.oratory.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.3"
+           "translate": "noctis.misc.castle.vol.oratory.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.4"
+           "translate": "noctis.misc.castle.vol.oratory.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.5"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.cellar.6"
+           "translate": "noctis.misc.castle.vol.oratory.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.cellar.title",
+         "translate": "noctis.misc.castle.vol.oratory.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.cellar.by",
+          "translate": "noctis.misc.castle.vol.oratory.by",
           "italic": false,
           "color": "gray"
          }

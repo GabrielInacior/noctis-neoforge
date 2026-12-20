@@ -27,7 +27,7 @@ OPP_DIRS = list(R.DIRS.items())
 FURN_BLOCK = re.compile(r'(bookcase|bookshelf|shelf|rack|stand|hutch|cabinet|wardrobe|fireplace|hearth|statue|case|crate|barrel|banner|mirror|clock|desk|pew|bed|urn|niche|forge|furnace|anvil)')
 
 CLEAR = re.compile(r'(table|dining|(^|_)slab$|rib_bones|bone_pile|_carpet|candle|desk|chair|(^|_)bench|stool|bookshelf|cauldron|brewing|shelf|hutch|bedroll|flower_pot|decorated_pot|skull|'
-                   r'(^|_)bed$|rack|crate|barrel|urn|pedestal|anvil|grindstone|lectern|frame|sign)')
+                   r'(^|_)bed$|rack|crate|barrel|urn|pedestal|anvil|grindstone|lectern|frame|sign|maiden|chained_skeleton|gibbet|prisoner_cage|mortuary|ribcage|holy_water)')
 SKIP = {'flooded', 'puzzle', 'trap', 'collapsed', 'vault', 'hall', 'none', ''}
 
 
@@ -147,6 +147,10 @@ def run_spec(kit, z, spec, lore, pk):
     if spec.get('shelves'):
         sides, gap = spec['shelves']
         kit.shelf_wall(z, sides, 2, gap=gap)
+    if spec.get('islands') and 'bedroll' in spec['islands'][0]:
+        # beds first: their heads need the long walls, the bays and hutches fill what is left of them
+        kit.bed_rows(z, pitch=3)
+        spec = dict(spec, islands=([k for k in spec['islands'][0] if k != 'bedroll'], spec['islands'][1], spec['islands'][2]))
     if spec.get('walls'):
         seq, sides, pitch = spec['walls']
         wall_bays(z, [pk.get(s, s) if isinstance(s, str) else s for s in seq], sides or ('north', 'south', 'west', 'east'), pitch)
@@ -155,7 +159,8 @@ def run_spec(kit, z, spec, lore, pk):
         wall_bays(z, [pk.get(s, s) if isinstance(s, str) else s for s in seq], sides or ('north', 'south', 'west', 'east'), pitch)
     if spec.get('scatter'):
         items, n = spec['scatter']
-        kit.scatter(z, [pk.get(i, i) if isinstance(i, str) else i for i in items if not isinstance(i, str) or ':' in i or have(pk.get(i, i)) or i in pk], n, seed=3)
+        kit.scatter(z, [pk.get(i, i) if isinstance(i, str) else i for i in items if not isinstance(i, str) or ':' in i or have(pk.get(i, i)) or i in pk], n, seed=3,
+                    function=K.FUNC_OF_KIND.get(spec.get('function') or z.kind, spec.get('function')))
     if spec.get('islands'):
         kinds, pitch, inset = spec['islands']
         kit.islands(z, kinds, pitch=pitch, inset=inset, seed=K.h3(z.x1, z.y, z.z1) % 97)
@@ -190,7 +195,8 @@ def run_spec(kit, z, spec, lore, pk):
         floor_notes(kit, z, lore, spec.get('layers', 'living'), spec.get('placards', area // lore.placard_div if area >= 60 else 0), spec.get('wood', 'dark_oak'))
     if spec.get('lights', 4):
         kit.lights(z, pitch=spec.get('lights', 4), big=spec.get('big', False))
-    kit.layers(z, spec.get('layers', 'living'), density=spec.get('density', .07), webs=spec.get('webs', True), frames=spec.get('frames', 1), seed=K.h3(z.x1, z.y, z.z1) % 31)
+    kit.layers(z, spec.get('layers', 'living'), density=spec.get('density', .07), webs=spec.get('webs', True), frames=spec.get('frames', 1), seed=K.h3(z.x1, z.y, z.z1) % 31,
+               function=spec.get('function'))
     z.asked += spec.get('asked', 8)
 
 
@@ -261,6 +267,8 @@ def enrich(t, P, name):
         if spec is None:
             continue
         z = room_zone(kit, P, r, kind)
+        if isinstance(spec, dict) and spec.get('kind'):
+            z.kind = spec['kind']         # the log says what the room IS (a bathhouse, a records room), not which generator slot it came from
         if callable(spec):
             spec(kit, z, lore)
         else:

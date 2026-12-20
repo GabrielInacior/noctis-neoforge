@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:loot_table",
-     "value": "noctis:chests/castle/library"
+     "value": "noctis:chests/rich/plague_asylum/ward"
     }
    ]
   },
@@ -22,37 +22,37 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Linen and Shrouds",
+         "title": "The Laundress's Book",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.linen.1"
+           "translate": "noctis.misc.plague_asylum.vol.linen.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.2"
+           "translate": "noctis.misc.plague_asylum.vol.linen.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.3"
+           "translate": "noctis.misc.plague_asylum.vol.linen.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.4"
+           "translate": "noctis.misc.plague_asylum.vol.linen.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.5"
+           "translate": "noctis.misc.plague_asylum.vol.linen.5"
           },
           {
-           "translate": "noctis.misc.castle.vol.linen.6"
+           "translate": "noctis.misc.plague_asylum.vol.linen.6"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.linen.title",
+         "translate": "noctis.misc.plague_asylum.vol.linen.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.linen.by",
+          "translate": "noctis.misc.plague_asylum.vol.linen.by",
           "italic": false,
           "color": "gray"
          }
@@ -70,37 +70,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Cellar and the Candles",
+         "title": "Candles of the Asylum Chapel",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.cellar.1"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.2"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.3"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.4"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.5"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.cellar.6"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.cellar.title",
+         "translate": "noctis.misc.plague_asylum.vol.chapel.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.cellar.by",
+          "translate": "noctis.misc.plague_asylum.vol.chapel.by",
           "italic": false,
           "color": "gray"
          }
@@ -118,34 +115,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Oratory Hours",
+         "title": "Orders for the Night Nurses",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.oratory.1"
+           "translate": "noctis.misc.plague_asylum.vol.night.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.oratory.2"
+           "translate": "noctis.misc.plague_asylum.vol.night.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.oratory.3"
+           "translate": "noctis.misc.plague_asylum.vol.night.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.oratory.4"
+           "translate": "noctis.misc.plague_asylum.vol.night.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.oratory.5"
+           "translate": "noctis.misc.plague_asylum.vol.night.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.oratory.title",
+         "translate": "noctis.misc.plague_asylum.vol.night.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.oratory.by",
+          "translate": "noctis.misc.plague_asylum.vol.night.by",
           "italic": false,
           "color": "gray"
          }
@@ -163,34 +160,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Chancery Outbook",
+         "title": "Strap and Key Rota",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.letters.1"
+           "translate": "noctis.misc.plague_asylum.vol.straps.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.letters.2"
+           "translate": "noctis.misc.plague_asylum.vol.straps.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.letters.3"
+           "translate": "noctis.misc.plague_asylum.vol.straps.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.letters.4"
+           "translate": "noctis.misc.plague_asylum.vol.straps.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.letters.5"
+           "translate": "noctis.misc.plague_asylum.vol.straps.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.letters.title",
+         "translate": "noctis.misc.plague_asylum.vol.straps.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.letters.by",
+          "translate": "noctis.misc.plague_asylum.vol.straps.by",
           "italic": false,
           "color": "gray"
          }

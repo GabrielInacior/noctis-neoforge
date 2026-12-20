@@ -75,6 +75,7 @@ class Scene:
         if not files:
             d = nbtlib.load(S / (sid + '.nbt'))
             pcs.append(((0, 0, 0), d))
+            s.pieces = [((0, 0, 0), S / (sid + '.nbt'), tuple(int(v) for v in d['size']))]
         else:
             loaded = []
             for f in files:
@@ -105,6 +106,7 @@ class Scene:
                     break
             assert so is not None, sid
             pcs = [(origins[k], d) for k, d in loaded] + [(so, start)]
+            s.pieces = [(origins[k], f, tuple(int(v) for v in d['size'])) for f, (k, d) in zip(files, loaded)] + [(so, S / (sid + '.nbt'), tuple(int(v) for v in start['size']))]
             s.start_origin = so
             s.start_size = tuple(int(v) for v in start['size'])
         lo = [min(o[i] + min([int(b['pos'][i]) for b in d['blocks']] + [0]) for o, d in pcs) for i in range(3)]

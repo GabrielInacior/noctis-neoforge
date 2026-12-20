@@ -13,15 +13,15 @@
    "undone": 0
   },
   {
-   "kind": "library",
+   "kind": "crypt_hall",
    "x1": 12,
    "z1": 60,
    "x2": 38,
    "z2": 84,
    "y1": 48,
    "y2": 56,
-   "pieces": 52,
-   "asked": 23,
+   "pieces": 28,
+   "asked": 0,
    "undone": 0
   },
   {
@@ -37,14 +37,14 @@
    "undone": 0
   },
   {
-   "kind": "kitchen",
+   "kind": "ossuary_hall",
    "x1": 52,
    "z1": 98,
    "x2": 84,
    "z2": 124,
    "y1": 48,
    "y2": 57,
-   "pieces": 28,
+   "pieces": 57,
    "asked": 0,
    "undone": 0
   },
@@ -68,7 +68,7 @@
    "z2": 40,
    "y1": 48,
    "y2": 56,
-   "pieces": 89,
+   "pieces": 43,
    "asked": 0,
    "undone": 0
   },
@@ -85,15 +85,15 @@
    "undone": 0
   },
   {
-   "kind": "kitchen",
+   "kind": "hall",
    "x1": 98,
    "z1": 66,
    "x2": 124,
    "z2": 88,
    "y1": 32,
    "y2": 40,
-   "pieces": 19,
-   "asked": 0,
+   "pieces": 105,
+   "asked": 1,
    "undone": 0
   },
   {
@@ -121,14 +121,14 @@
    "undone": 0
   },
   {
-   "kind": "prison_block",
+   "kind": "barracks",
    "x1": 12,
    "z1": 100,
    "x2": 40,
    "z2": 126,
    "y1": 32,
    "y2": 39,
-   "pieces": 19,
+   "pieces": 37,
    "asked": 0,
    "undone": 0
   },

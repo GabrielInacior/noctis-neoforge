@@ -107,10 +107,25 @@ def ring_cells(t, cx, cz, y, k, in_sector, th, tier):
                 sx, sz = P(17, 2)
                 t.spawn(sx, y + 1, sz, count=2, near=4)
             else:
-                bed(-2)
-                if not prop('chained_skeleton', 19, 2, inward):
-                    put(19, 2, 'cauldron')
-                put(16, 2.5, 'cauldron')
+                v = (i * 3 + k) % 5      # the wedges are not clones: a cot and a chained prisoner, a straw pallet, a prisoner long dead, a cell with its bucket and nothing else
+                if v == 1:
+                    put(18, -1.5, 'hay_block|axis=x')
+                    put(18, 1.5, 'hay_block|axis=x')
+                    if not prop('chained_skeleton', 19, 2, inward):
+                        put(19, 2, 'cauldron')
+                    put(16, 2.5, 'cauldron')
+                elif v == 3:
+                    bed(-2)
+                    put(19, 2, C_BONES)
+                    put(17, 2.5, 'noctis:skull_pile') if R.have('skull_pile') else None
+                elif v == 4:
+                    bed(-2)
+                    put(16, 2.5, 'cauldron')
+                else:
+                    bed(-2)
+                    if not prop('chained_skeleton', 19, 2, inward):
+                        put(19, 2, 'cauldron')
+                    put(16, 2.5, 'cauldron')
             if theme == 'deathrow':
                 prop('penitent_candle_rack', 19.5, 0, inward) if not broken else None
                 if i % 6 == 3:   # the effects of the condemned, kept in the last cells

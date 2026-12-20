@@ -22,34 +22,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Rounds of the Asylum",
+         "title": "Candles of the Asylum Chapel",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.plague_asylum.vol.rounds.1"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.1"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.rounds.2"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.2"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.rounds.3"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.3"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.rounds.4"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.4"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.rounds.5"
+           "translate": "noctis.misc.plague_asylum.vol.chapel.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.plague_asylum.vol.rounds.title",
+         "translate": "noctis.misc.plague_asylum.vol.chapel.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.plague_asylum.vol.rounds.by",
+          "translate": "noctis.misc.plague_asylum.vol.chapel.by",
           "italic": false,
           "color": "gray"
          }
@@ -118,34 +118,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Strap and Key Rota",
+         "title": "Rounds of the Asylum",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.plague_asylum.vol.straps.1"
+           "translate": "noctis.misc.plague_asylum.vol.rounds.1"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.straps.2"
+           "translate": "noctis.misc.plague_asylum.vol.rounds.2"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.straps.3"
+           "translate": "noctis.misc.plague_asylum.vol.rounds.3"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.straps.4"
+           "translate": "noctis.misc.plague_asylum.vol.rounds.4"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.straps.5"
+           "translate": "noctis.misc.plague_asylum.vol.rounds.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.plague_asylum.vol.straps.title",
+         "translate": "noctis.misc.plague_asylum.vol.rounds.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.plague_asylum.vol.straps.by",
+          "translate": "noctis.misc.plague_asylum.vol.rounds.by",
           "italic": false,
           "color": "gray"
          }
@@ -163,34 +163,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Remarks of the Drainman",
+         "title": "Letters Read Twice",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.plague_asylum.vol.drain.1"
+           "translate": "noctis.misc.plague_asylum.vol.post.1"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.drain.2"
+           "translate": "noctis.misc.plague_asylum.vol.post.2"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.drain.3"
+           "translate": "noctis.misc.plague_asylum.vol.post.3"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.drain.4"
+           "translate": "noctis.misc.plague_asylum.vol.post.4"
           },
           {
-           "translate": "noctis.misc.plague_asylum.vol.drain.5"
+           "translate": "noctis.misc.plague_asylum.vol.post.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.plague_asylum.vol.drain.title",
+         "translate": "noctis.misc.plague_asylum.vol.post.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.plague_asylum.vol.drain.by",
+          "translate": "noctis.misc.plague_asylum.vol.post.by",
           "italic": false,
           "color": "gray"
          }
