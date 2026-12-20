@@ -249,5 +249,17 @@ def main():
     print(len(keys()), 'keys,', n, 'written to pt_br.json')
 
 
+class _Shim:
+    """A Lore-like view of this module for tools/lore_phase6.extend (phase 6: more distinct notices per theme)."""
+    sid, signs = 'crimson_castle', SIGNS
+
+
+_Shim.notes = notes
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lore_phase6  # noqa: E402
+lore_phase6.extend(_Shim)
+
+
 if __name__ == '__main__':
     main()

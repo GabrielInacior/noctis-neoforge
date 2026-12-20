@@ -842,3 +842,15 @@ gunwarden_watchtower: three storeys of 121 cells, one empty, one with a single t
 
 The sheets of phase 4 were 2 to 3 MB each and several cameras stood in corners or inside walls. Cameras are now chosen against the template and the sheets are compressed (see the CHANGELOG for what the eight new sheets show and what they do not: the drowned nave of sunken_cathedral is too dark to read, frost_longhouse is dim). Gallery: `docs/gallery/struct-p5-<id>.png` and `struct-p5-sunken-vestry.png`.
 
+
+## Seventeenth batch: structures phase 6 (20/12/2026, branch wt/structures2)
+
+### Part A: lore reconciled and signs that do not repeat
+
+Owner direction: "honest eye on captures is the bar". Phases 4 and 5 gave the single-file buildings words, but (1) the words introduced people and rules that docs/LORE.md did not carry, and (2) a big building hung the same few notices three or four times (ember_bastion: 110 notices from 36 texts; vharn_citadel: 90 from 11; the pool of a room was a shuffled deck of its purpose, and most cells have no furniture nearby, so the purpose was `hall` and the deck only 3 to 10 texts).
+
+**Lore.** `docs/LORE.md` section 13 lists every invented name (Quartermaster Gunnar Ash, Sergeant Tove, Skald Ingrun, Marit the Eldest, Steward Ilse Marrow, Keeper Ulla, Sister Maud, Brother Tobias, Scout Brenna, Penitent Edrin and the cathedral, court and bastion voices), rule (the Lodge Rule, the rules of the moot, hospice cot 4, the vigil's nine candles, the Bloodmaw scout's tally) and place (the Red Abbey, Saint Vesper the Unlit, the Quiet Rule which is already canon as the vampire chain) with where it is read and what canon it leans on. The one structural rule it adds: the Elders of Gehena sleep, and their houses speak of them in the present tense because saying "asleep" is forbidden. Seven contradictions were edited in `tools/lore_phase5.py` and `tools/rich_vharn_citadel.py` and the structures regenerated. Status: **implemented in text, canon-proposed, to confirm with the owner.**
+
+**Repetition.** `tools/lore_phase6*.py` hold 889 more bilingual notices in the voice of each building (the Host's debts, the Court's courtesies, the cup, the Gate's count, the grove's graves, the Abbey's tithe, the asylum's regimen); `story_lore.build` merges them; `story_pass.py` draws the least used text of the room's pool; `tools/sign_variety.py` does the same in place for the dungeon-engine buildings. Numbers are in the CHANGELOG table: for example vharn_citadel 11 to 63 distinct texts among 90 signs (most repeated 16 times to 2), cinder_palace 26 to 114 among 190, thornhide_grove 5 to 33 among 39. Carriers per 1000 indoor cells are unchanged (the number of notices is the same), except vesper_manor 45 to 60 notices.
+
+Seen: not yet photographed in this part. Not verified: the texts in a client in either language; the wrap of each sign in game (checked by the sign-width function only).

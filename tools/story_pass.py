@@ -37,6 +37,7 @@ PURPOSE = {
     'crypt': re.compile(r'(coffin|sarcophagus|skull|bone|gravestone|ossuary|urn|mortuary)'),
     'feast': re.compile(r'(table|chair|settle|stool|fireplace|campfire|smoker|cauldron|brazier|harpsichord|piano|tea)'),
 }
+GENERAL = ('war', 'feast', 'study', 'store')            # purposes whose notices read well in a room with no furniture of its own
 OUTDOOR_FLOOR = re.compile(r'^(grass_block|dirt|podzol|coarse_dirt|rooted_dirt|mud|moss_block|gravel|sand|red_sand|mycelium|snow|snow_block|.*_leaves)$')
 SOLIDISH = re.compile(r'(glass|pane|bars|door|trapdoor|fence|gate|ladder|vine|lantern|chain|banner|sign|torch|candle|carpet)')
 
@@ -251,7 +252,6 @@ def apply(sid, quiet=False):
     gap = st.get('gap', 4)
     wood = st.get('wood', 'dark_oak')
     placed, taken = [], set()
-    decks = {}
     where = {}
     want = st.get('notes', 40)
     books = list(st.get('books', []))
@@ -283,15 +283,14 @@ def apply(sid, quiet=False):
                 continue
             purpose = purpose_at(furn, x, y, z)
             ids = list(lore.notes.get(purpose) or lore.notes.get('hall') or next(iter(lore.notes.values())))
-            if len(ids) < 5:                                        # a purpose with few notices borrows the hall's, so a room does not repeat itself
-                ids += [i for i in lore.notes.get('hall', ()) if i not in ids]
-            deck = decks.setdefault(purpose, [])
-            if not deck:
-                deck.extend(ids)
-                rng.shuffle(deck)
-            # the first text of the shuffled deck that does not already hang within 14 cells (the same notice twice in one room reads as a mistake)
-            pick = next((i for i, c in enumerate(deck) if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))), 0)
-            sid_ = deck.pop(pick)
+            ids += [i for i in lore.notes.get('hall', ()) if i not in ids]          # the building's general voice is always in the pool of a room
+            if purpose == 'hall':                                                   # no furniture nearby: a corridor or a yard takes the general notices of the whole building
+                ids += [i for p in GENERAL for i in lore.notes.get(p, ()) if i not in ids]
+            # the least used text of the pool that does not already hang within 14 cells (the same notice twice in one room reads as a mistake); ties are shuffled
+            near = [c for c in ids if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))]
+            near = near or ids
+            low = min(len(where.get(c, ())) for c in near)
+            sid_ = rng.choice([c for c in near if len(where.get(c, ())) == low])
             where.setdefault(sid_, []).append((x, y, z))
             placed.append((x, y, z))
             taken.add((x, y, z))

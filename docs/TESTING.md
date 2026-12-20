@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures phase 6, part A: lore and repeated signs (20/12/2026, branch wt/structures2)
+
+- [x] Implemented: `docs/LORE.md` section 13; 889 new notices; `story_pass.py` least-used selection; `tools/sign_variety.py` for blood_citadel, plague_asylum, crimson_castle. Verified by script: `python tools/i18n_check.py` pt_br 0 errors, every new sign wraps within four lines of 90 pixels.
+- [ ] In game: walk three of the large buildings (cinder_palace, blood_cathedral, vharn_citadel) and check that two neighbouring signs are never the same and that no line is cut off or mixes English with Portuguese.
+- [ ] Switch the language to pt_br and read the signs of thorn_court and ashen_warren: accents, no cut line, same meaning as the English.
+- [ ] Ask the owner to confirm or rename section 13 of the lore (the Red Abbey, the Penitent Order, the rule of the sleeping Elders).
+
 ## Texture round 16: weak woods, brick motifs, pressed metal (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round16-woods.png`, `-stone.png`, `-metal.png`, `-soft.png`, before | now with 3 x 3 walls at 3x) and in a real client (`-PnoctisShowcase=tex5`, `round16-planks-ingame.png`, `-bricks-ingame.png`, `-metal-ingame.png`, view mirrored, top row ours in reverse order, vanilla underneath): 36 faces redrawn; verdicts in `docs/EYE_LEDGER.csv`.

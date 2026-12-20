@@ -1,5 +1,34 @@
 # Changelog
 
+## Structures phase 6, part A: lore reconciled, signs that do not repeat (20/12/2026, branch wt/structures2)
+
+- **Lore (implemented):** the people, rules and places that phases 3 to 5 invented are now recorded in `docs/LORE.md` section 13 as canon-proposed (who, where it is read, what it depends on, what is to confirm). It adds the rule of the sleeping Elders (the houses of Naamah, Rada and Steinar never say "asleep"; their notices use the present tense or "the year before he slept") and fixes seven contradictions in the texts: Sergeant Tove talking to a sleeping Steinar; "Ask Steinar" / "Tell Steinar" (now the Regent); "Hrodulf is out hunting" in the hall of an awake boss (now "hears insults on Mondays"); the vigil's nine candles against Aldric's 3,008 (one innocent, eight we did not read twice); one "Warden Isak" in two worlds (the Nether citadel's warden is Eskil); an English line without its Portuguese; "Naamah writes" (in her sleep). The Red Abbey and the Penitent Order are marked to confirm.
+- **Repetition (implemented):** 2 to 3 times as many distinct notices per large structure (`tools/lore_phase6.py`, `lore_phase6b.py`, `lore_phase6c.py`, `lore_phase6d.py`, 889 new bilingual texts of at most four sign lines, pt_br written beside the English). `story_lore.build` merges them into every story-pass profile; `story_pass.py` now picks the least used text of the room's pool (its purpose plus the building's general `hall` pool, and in a room with no furniture also war, feast, study and store) instead of cycling a shuffled deck, so a text hangs a second time only after every text of the pool has been used. For the three dungeon-engine buildings (`blood_citadel`, `plague_asylum`, `crimson_castle`) the new tool `tools/sign_variety.py` swaps the repeated signs of the finished template for unused notices of the same theme without moving a block (`lore_phase6.extend` adds the notices to the profile, so a regeneration draws from them too).
+- **Measured** (`distinct` texts among the placed signs, and the most repeated text; same templates before and after, carriers per 1000 unchanged except vesper_manor 45 to 60 notices):
+
+| structure | signs | distinct before | distinct after | most repeated before | after |
+|---|---|---|---|---|---|
+| vharn_citadel | 90 | 11 | 63 | 16 | 2 |
+| cinder_palace | 190 | 26 | 114 | 22 | 2 |
+| blood_cathedral | 167 | 25 | 107 | 16 | 2 |
+| thorn_court | 160 | 27 | 89 | 16 | 3 |
+| penitent_monastery | 135 | 21 | 82 | 17 | 2 |
+| blood_citadel | 141 | 29 | 76 | 9 | 3 |
+| plague_asylum | 121 | 29 | 63 | 10 | 3 |
+| seraph_gate | 100 | 15 | 66 | 17 | 2 |
+| ashen_warren | 99 | 13 | 48 | 13 | 3 |
+| ember_bastion | 110 | 34 | 78 | 8 | 2 |
+| frost_longhouse | 86 | 21 | 61 | 9 | 2 |
+| dawn_chapel | 71 | 11 | 46 | 12 | 2 |
+| sunken_cathedral | 70 | 10 | 44 | 9 | 2 |
+| crimson_castle | 57 | 11 | 23 | 13 | 3 |
+| dawn_bastion | 60 | 14 | 34 | 10 | 2 |
+| thornhide_grove | 39 | 5 | 33 | 13 | 2 |
+| black_cathedral | 91 | 39 | 39 | 7 | 7 (not touched: its repeats are pew plaques of the families) |
+
+- **Honest limits:** a building with 160 notices still shows each text about twice (ratio signs per distinct text 1.4 to 2.5); crimson_castle (2.5), black_cathedral (2.3) and ashen_warren (2.1) are the weakest. The texts were read for fit on a sign (they all wrap to at most four lines of 90 pixels) but only a handful were seen on a wall in game in this commit. Stale translation keys of the old texts remain in the lang files until the next i18n sweep.
+- **Not seen yet:** the new texts in a client (the screenshots of the later parts of this batch show some of them).
+
 ## Textures round 16: honest review of the weak ones, brick motifs cut into the stone, pressed metal (20/12/2026, branch wt/textures)
 
 - **Owner feedback carried over:** round 15 left ghostwood (marble), decor_mahogany (dull), decor_marble (vein every 16 px), bjorn's paw (a blue dot), decor_oak (knots as a lattice) and the wide-brick motifs (bjorn mark, dawn's gold) as weak; metal blocks and court metals read as framed plates; 114 of 595 faces still showed a frame by `tools/tex_edges.py`.

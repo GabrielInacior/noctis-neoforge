@@ -247,3 +247,7 @@ def extra(kit, P, lore):
     kit.layers(z, 'service', density=.04, webs=False, frames=0, seed=1)
     zones.append(z)
     return zones
+
+
+import lore_phase6  # noqa: E402  (phase 6: more distinct notices per theme)
+lore_phase6.extend(LORE)

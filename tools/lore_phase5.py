@@ -46,8 +46,8 @@ table('ember_bastion', {
         ('Mutton, forty pounds, owed by the second company. Coal, six sacks, owed to the first. A grey horse, one, owed by nobody, because nobody will say who gave it. The Host carries every line and closes none.',
          'Carneiro, quarenta libras, devido pela segunda companhia. Carvão, seis sacos, devido à primeira. Um cavalo cinzento, um, devido por ninguém, porque ninguém diz quem o deu. A Hoste carrega cada linha e não fecha nenhuma.')]),
     ('horse', 'war', 'A Sergeant\'s Note', 'Sergeant Tove', [
-        ('We keep the last stall empty and the hay fresh. Steinar says it is for the horse. I asked what horse and he said the one that will come, and then he looked at the road for a long time, the way you look at a bill.',
-         'Mantemos a última baia vazia e o feno fresco. Steinar diz que é para o cavalo. Perguntei que cavalo e ele disse o que virá, e então olhou a estrada por muito tempo, do jeito que se olha uma conta.')])],
+        ('We keep the last stall empty and the hay fresh. The year before he slept, Steinar told me it is for the horse. I asked what horse and he said the one that will come, and then he looked at the road for a long time, the way you look at a bill.',
+         'Mantemos a última baia vazia e o feno fresco. No ano antes de adormecer, Steinar me disse que é para o cavalo. Perguntei que cavalo e ele disse o que virá, e então olhou a estrada por muito tempo, do jeito que se olha uma conta.')])],
     notes=110, wood='spruce', gap=2, seed=11, posts=True)
 
 table('lilin_spire', {
@@ -55,7 +55,7 @@ table('lilin_spire', {
              'The Court is/pleased to see you./Smile.|A Corte está feliz/em vê-lo./Sorria.',
              'Roses are not/admired aloud.|Rosas não se/admiram em voz alta.',
              'Courtesy is a/staircase. Count/the steps.|Cortesia é uma escada./Conte os degraus.'],
-    'study': ['Mother Naamah/writes. Quietly.|A Mãe Naamah/escreve. Em silêncio.',
+    'study': ['Mother Naamah writes/in her sleep.|A Mãe Naamah escreve/dormindo.',
               'The verb is still/missing.|O verbo ainda/está faltando.',
               'Letters to the sun/leave at dawn.|Cartas ao sol/saem ao amanhecer.'],
     'holy': ['Pray to the sun/in writing only.|Reze ao sol/somente por escrito.',
@@ -163,7 +163,7 @@ table('vigil_chapel', {
     'holy': ['Vigil from dusk/to dawn.|Vigília do crepúsculo/à aurora.',
              'One candle,/one name.|Uma vela,/um nome.',
              'Do not sit./Watch.|Não sente./Vigie.',
-             'Nine candles for/the ones we got/wrong.|Nove velas para/os que erramos.'],
+             'Nine candles: one/innocent, eight/we did not read twice.|Nove velas: um/inocente, oito que/não lemos duas vezes.'],
     'hall': ['Knock softly./Someone is/watching.|Bata de leve./Alguém está/vigiando.',
              'Leave your/weapon at the/door. Not your doubt.|Deixe a arma/na porta. Não a/dúvida.'],
 }, [('vigil', 'holy', 'The Vigil Book', 'Brother Tobias', [
@@ -244,15 +244,15 @@ def more(sid, rows):
 
 
 more('ember_bastion', {
-    'hall': ['Ask Steinar what/he is owed. Once.|Pergunte a Steinar o que/lhe devem. Uma vez.',
-             'Marked: Paid.|Marcado: Pago./Ninguém viu isso.',
+    'hall': ['Ask the Regent what/Steinar is owed. Once.|Pergunte ao Regente o que/devem a Steinar. Uma vez.',
+             'Marked: Paid./Nobody saw it.|Marcado: Pago./Ninguém viu isso.',
              'Paid in full is a/rumour. We carry on.|Quitado é um boato./Seguimos em frente.',
              'Rider at the gate?/Count the horses.|Cavaleiro no portão?/Conte os cavalos.',
              'The Host is not a/mob. We are a/creditor.|A Hoste não é turba./Somos credores.'],
     'war': ['Parade at dawn./Debts at dusk.|Parada ao amanhecer./Dívidas ao anoitecer.',
             'The wall owes us/a good winter.|A muralha nos deve/um bom inverno.',
             'Sharpen it for the/one who did not pay.|Afie-a para quem/não pagou.',
-            'Grey hoof-prints?/Tell Steinar.|Pegadas cinzentas?/Avise Steinar.'],
+            'Grey hoof-prints?/Tell the Regent.|Pegadas cinzentas?/Avise o Regente.'],
     'store': ['Coal for the forge,/not the hearth.|Carvão para a forja,/não para a lareira.',
               'Barrels are the/Host\'s. So are you.|Os barris são da Hoste./Você também.',
               'Oil: seven jars./Mark each one.|Óleo: sete jarras./Marque cada uma.'],
@@ -264,7 +264,7 @@ more('ember_bastion', {
               'Rolls: names, sums,/and one grey line.|Rolos: nomes, somas/e uma linha cinza.'],
 })
 more('frost_longhouse', {
-    'hall': ['Hrodulf is out/hunting an insult.|Hrodulf saiu para/caçar um insulto.',
+    'hall': ['Hrodulf hears/insults on Mondays.|Hrodulf ouve insultos/às segundas.',
              'Cousins: Friday./Count the beds.|Primos: sexta./Conte as camas.',
              'Honest war, honest/peace. No third thing.|Guerra honesta, paz/honesta. Nada mais.',
              'He wants one wolf/insultable by Monday.|Ele quer um lobo/insultável até segunda.'],
