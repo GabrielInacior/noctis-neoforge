@@ -197,6 +197,25 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13b (20/12/2026): ten planks redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+Critic verdicts: bonewood bad, ghostwood bad, mournwood bad, decor_sable bad; thornwood, frostpine, rimewood, decor_oak, decor_mahogany, salon_plank_rough weak. My eye agreed on all ten (noise at 16 px, stripes, repeated accents, three woods on one stave recipe). `python tools/tex13_planks.py [--out DIR] [name ...]` (same generator, deterministic) now draws these ten with the CRISP engine; the other nine faces of round 13 are unchanged. Before = commit 14436e30.
+
+| Wood | Counterpart | Structure | Own mark |
+|---|---|---|---|
+| bonewood_planks | birch | 4 boards of 4 rows, wide knuckle ends | two marrow slits |
+| thornwood_planks | crimson, mangrove | boards of 3, 5, 4, 4 rows | one dark thorn spike out of a joint, one thorn knot |
+| ghostwood_planks | pale oak, birch | standing staves of 6, 3, 4, 3 px, butt joints | pale mist patches that start at each butt |
+| frostpine_planks | spruce | boards of 5, 6, 5 rows | every lit row is frost, one dark pine knot |
+| mournwood_planks | dark oak | boards of 6, 4, 6 rows, darker toward the joint | dark butt ends with no pale tail |
+| rimewood_planks | spruce | driftwood of 3, 5, 3, 5 rows | one long split, no white caps |
+| decor_oak | oak | standing staves of 5, 6, 5 px | one long lit run (polish) |
+| decor_mahogany | dark oak | beaded boards (lit bead, dark groove, body) | bead and groove |
+| decor_sable | dark oak | two wide lacquered boards, 7 and 9 rows | long fine grain lines |
+| salon_plank_rough | oak | wide hewn boards, 5, 5, 6 rows | two chips, three splits |
+
+Sheets: `docs/gallery/round13b-planks-before-after-1..2.png` (before, now, vanilla); in game `docs/gallery/round13b-planks-ingame-1..2.png`. Observed weak: ghostwood, thornwood (sparse lattice), mournwood, salon_plank_rough. Tried and dropped: diagonal planks for mournwood (read as twill fabric).
+
 ## Round 13 (20/12/2026): planks without a repeating accent (Implemented, Observed on sheets and in game)
 
 Family "planks" (9 `*_planks` plus 6 decor woods; stairs and slabs reuse the PNGs). Method: each wood was set beside its vanilla counterpart at 10x and as a 5x5 wall (`python tools/tex13_wall.py OUT.png [--dir DIR] name:vanilla ...`), by eye first. Vanilla planks are four boards of four rows, a lit top row, a three-tone body in runs of one to four pixels, a dark joint row, end marks that never line up, and no repeating accent; round 12 painted one loud mark per wood and a wall showed a lattice of it. `tools/tex13_planks.py` samples rows with vanilla's counted weights and a flatter crimson-and-oak ramp (contrast scale per wood), and draws every accent within two tones of the board.

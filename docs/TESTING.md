@@ -1,5 +1,13 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 13b: ten planks redrawn (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13b-planks-before-after-1..2.png`): a 5x5 wall of each of the ten reads as planks (clear 1 px joint, calm body, short end marks), no dashes or dot grid, no wallpaper stripes except the deliberate standing staves of ghostwood and decor_oak.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13b-planks-ingame-1..2.png`): the six planks plus thornwood stairs and mournwood slab beside vanilla planks; frostpine reads as icy spruce, rimewood as clean grey driftwood, thornwood shows its dark spike, ghostwood still reads a little as birch bark.
+- [x] Reproducible: `python tools/tex13_planks.py` twice gives identical PNGs and leaves the nine other round 13 faces unchanged.
+- [ ] Decor woods (decor_oak, decor_mahogany, decor_sable) and salon_plank_rough on furniture, pews, bookcases and salons in game (not shot).
+- [ ] A bone, thorn, ghost or mourn house wall at distance and in torch light.
+
 ## Texture round thirteen: planks (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round13-planks-before-after.png`, `round13-decor-planks-before-after.png`): a 5x5 wall of each of the nine planks shows no lattice of pale ticks, wisps, embers or caps; boards read as four clean rows with a 1 px joint.

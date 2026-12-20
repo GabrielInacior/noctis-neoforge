@@ -15,6 +15,18 @@ dark joint row, end marks that never line up) and gives each species its own STR
     mournwood  vertical staves of 3, 5, 4, 4 px; a darker streak in one stave and dark butt ends with no pale tail
     rimewood   driftwood boards (3, 5, 3, 5 rows), long grain scratches one tone under the body, two frost caps one tone over the lit row
 
+Round 13b (20/12/2026): a critic judged ten of these not good (bonewood, thornwood, ghostwood, frostpine, mournwood, rimewood, decor_oak, decor_mahogany,
+decor_sable, salon_plank_rough); the eye agreed.  The random-chain engine above still churned the body through three tones, which at 16 px reads as grain
+noise and, turned on its side, as wallpaper stripes.  Those ten now use the CRISP engine (`engine="crisp"` in SPEC): every board is a PROFILE of rows
+(lit, body, joint, bead, groove), each row is one base tone with sparse one-step runs (vanilla birch: 7 7 7 6 7 7 7 7, joint 5 5 5 6 5), end marks are two
+body pixels one tone down with one lit pixel beside them, and the structure differs per wood:
+
+    bonewood   birch-clean 4 x 4 boards with knuckle ends         thornwood   3, 5, 4, 4 boards, dark thorn spikes growing out of two joints
+    ghostwood  vertical staves of 4 px with butt joints, each stave fades paler toward its butt     mournwood  diagonal planks, dark butt ends
+    frostpine  boards of 5, 6, 5 rows whose lit rows are all frost  rimewood    driftwood 3, 5, 3, 5, one frost cap, one long split
+    decor_oak  standing staves of 5, 6, 5 px, polished         decor_mahogany  beaded boards (lit bead, dark groove, two body rows)
+    decor_sable  two wide lacquered boards (7 and 9 rows) with long fine grain      salon_plank_rough  wide split boards with chips and a hewn lit edge
+
     python tools/tex13_planks.py [--out DIR] [name ...]
 
 Order: run AFTER density.py, finish_p5c/p5d, tex5_planks.py, tex12_planks.py and court.py (they write the same names).  Deterministic (seeded).
@@ -131,6 +143,82 @@ def tint(c, to, a):
     return tuple(int(round(c[i] * (1 - a) + to[i] * a)) for i in range(3))
 
 
+# ------------------------------------------------------------------------------------------------------------------------ crisp engine (round 13b)
+# row kind -> (base tone, [(deviant tone, share)]); tone indices into ramp7 (0 darkest .. 6 lightest)
+CR = {"L": (6, [(5, .22)]), "b": (5, [(4, .2), (6, .07)]), "J": (2, [(1, .22), (3, .12)]), "G": (1, [(0, .2)]), "B": (6, [(5, .2)]), "d": (4, [(3, .2), (5, .1)])}
+
+
+def crisp_row(rng, kind, w, S):
+    base, devs = S.get("tones", {}).get(kind, CR[kind])
+    gap = S.get("gap", (2, 6))
+    out, q = [], sum(p for _, p in devs) * S.get("devk", 1.8)
+    while len(out) < w:
+        out += [base] * int(rng.integers(gap[0], gap[1] + 1))
+        if rng.random() < q:
+            r, acc, pick = rng.random() * sum(p for _, p in devs), 0, devs[0][0]
+            for t, p in devs:
+                acc += p
+                if r <= acc:
+                    pick = t
+                    break
+            out += [pick] * int(rng.integers(1, 4))
+    return out[:w]
+
+
+def crisp_board(rng, S, prof, ends, w=16):
+    a = np.array([crisp_row(rng, k, w, S) for k in prof], int)
+    body = [i for i, k in enumerate(prof) if k == "b"]
+    for x in ends:
+        x %= w
+        for n, r in enumerate(body[:2]):
+            a[r, x] = max(1, a[r, x] - S.get("endd", 1) - (n == 1 and S.get("endd2", 0)))
+            if S.get("end2", False):
+                a[r, (x + 1) % w] = a[r, x]
+        if S.get("endlit", True) and body:
+            a[body[0], (x + (3 if S.get("end2", False) else 1)) % w] = min(6, a[body[0], x] + S.get("endl", 2))
+        if S.get("endjoint", False):
+            a[-1, x] = max(0, a[-1, x] - 1)
+    return a
+
+
+def crisp_layout(S, rng):
+    """Boards stacked along y (a board is a list of row letters); `fade` shifts the body tone along a board from its first end mark."""
+    rows = []
+    for prof, ends in S["boards"]:
+        a = crisp_board(rng, S, prof, ends)
+        f = S.get("fade")
+        if f:
+            e = ends[0]
+            for x in range(16):
+                t = (x - e) % 16
+                d = f[0] if t < f[2] else (f[1] if t >= f[3] else 0)
+                for r, k in enumerate(prof):
+                    if k == "b":
+                        a[r, x] = min(6, max(1, a[r, x] + d))
+        rows.append(a)
+    T = np.vstack(rows)
+    assert T.shape[0] == 16, (T.shape, S["boards"])
+    return T
+
+
+def crisp_diag(S, rng):
+    """Diagonal planks: pixel (x, y) is in band (x + y) % 16 // 4 at row p = (x + y) % 4 and runs along s = (x - y) % 16."""
+    bands = [crisp_board(rng, S, prof, ends) for prof, ends in S["boards"]]
+    T = np.zeros((16, 16), int)
+    for y in range(16):
+        for x in range(16):
+            d = (x + y) % 16
+            T[y, x] = bands[d // 4][d % 4, (x - y) % 16]
+    return T
+
+
+def crisp(S, rng):
+    T = crisp_diag(S, rng) if S.get("diag") else crisp_layout(S, rng)
+    if S.get("post"):
+        S["post"](T, S)
+    return T
+
+
 # ------------------------------------------------------------------------------------------------------------------------ accents
 # Each takes (T, img, rp, S) on the horizontal canvas (T = tone grid, img = RGBA) and returns img.  Staves are drawn horizontally and turned afterwards.
 def bone(T, img, rp, S):
@@ -237,39 +325,123 @@ def plain(T, img, rp, S):
     return img
 
 
+# ------------------------------------------------------------------------------------------------------------------------ round 13b: tone-grid marks (post) and colour marks (motif)
+def line(T, y, x0, n, tone):
+    for i in range(n):
+        T[y % 16, (x0 + i) % 16] = tone
+
+
+def post_bone(T, S):
+    """Marrow: two short slits, a dark pair one tone under the body with a lit pixel after it."""
+    for (x, y) in ((1, 5), (9, 13)):
+        line(T, y, x, 3, 3)
+
+
+def post_thorn(T, S):
+    """Two thorns grow out of joints into the board above: a dark base on the joint, a dark shaft, a darker tip, and the board's lit tone beside the shaft."""
+    for (x, yj, h) in ((5, 11, 4),):
+        # a triangle that narrows as it rises: width 5, 3, 1 (and 1), the left flank lit, the right flank shaded
+        for i in range(h):
+            half = max(0, (h - 1 - i) // 2 + (1 if i == 0 else 0)) if h > 3 else max(0, 1 - i)
+            line(T, yj - i, x - half, 2 * half + 1, 0 if i < h - 1 else 1)
+            if i:
+                T[yj - i, x - half - 1] = 6 if i < h - 1 else T[yj - i, x - half - 1]
+                T[yj - i, x + half + 1] = 3 if i < h - 1 else T[yj - i, x + half + 1]
+    # a thorn knot in the wide board: a dark pair over a dark pixel, lit pixel on its upper left
+    line(T, 5, 12, 2, 2)
+    line(T, 6, 12, 1, 1)
+    line(T, 4, 11, 1, 6)
+
+
+def post_frost(T, S):
+    """A pine knot: two tones under the body, two pixels wide, with a lit pixel to its right."""
+    line(T, 7, 9, 2, 3)
+    line(T, 8, 9, 2, 3)
+    line(T, 7, 9, 1, 2)
+
+
+def post_rime(T, S):
+    """One long split, a thin line one tone under the body in the wide lower board."""
+    line(T, 13, 3, 8, 4)
+    line(T, 13, 11, 1, 3)
+
+
+def post_oak(T, S):
+    """Polish: one long lit run in the body of the wide stave (canvas row, turned later)."""
+    line(T, 8, 3, 8, 6)
+
+
+def post_sable(T, S):
+    """Lacquer: each wide board carries two long fine grain lines, one tone under the body, never at the same height twice."""
+    for (y, x, n) in ((2, 1, 9), (5, 8, 7), (10, 4, 10), (13, 0, 6)):
+        line(T, y, x, n, 4)
+
+
+def post_rough(T, S):
+    """Hewn wood: two chips (a dark bar with a notch under it) and three hand-split lines, one per board."""
+    for (x, y) in ((11, 2), (4, 13)):
+        line(T, y, x, 3, 3)
+        line(T, y + 1, x + 1, 1, 3)
+    line(T, 3, 1, 6, 4)
+    line(T, 8, 8, 5, 4)
+    line(T, 12, 7, 6, 4)
+
+
+def frostrows(T, img, rp, S):
+    """Rime: every lit row is frost (pale blue, the lightest of the ramp pushed toward ice); body pixels stay wood.  A row, never a dash."""
+    pale, pale2 = hexc("#bfd8e6"), hexc("#9dbdd2")
+    y = 0
+    for prof, _ in S["boards"]:
+        for x in range(16):
+            img[y, x, :3] = tint(rp[6], pale, .62) if T[y, x] == 6 else tint(rp[5], pale2, .45)
+        y += len(prof)
+    return img
+
+
+def rimecap(T, img, rp, S):
+    """One frost cap, four pixels on the lit row of the first wide board."""
+    for i in range(4):
+        img[3, (8 + i) % 16, :3] = tint(rp[6], hexc("#e6f1f8"), .5)
+    return img
+
+
 SPEC = {
-    "bonewood_planks": dict(base=(214, 202, 166), cool=-1.0, warm=.6, k=0.55, hs=[4, 4, 4, 4], ends=[[3], [11], [6], [14]], bo=[0, 1, 0, -1], motif=bone, seed=131,
-                            mix=[0, 0, 1, -1, 1, -1, 0], bodylen=(1, 4), joint=[0, 1, 1, 0, 2], top=[6, 6, 6, 5, 5, 4], echo=.4),
-    "thornwood_planks": dict(base=(120, 52, 54), cool=1.3, warm=.2, k=.85, hs=[3, 5, 4, 4], ends=[[12], [5, 13], [9], [2]], bo=[1, 0, -1, 0], stay=.5, row=dict(body=[0, 0, .04, .3, .42, .24, 0]), motif=thorn, seed=132,
-                             mix=[0, 0, 1, -1, 1, -1], bodylen=(1, 5), echo=.3),
     "cinderwood_planks": dict(base=(82, 62, 52), cool=.8, warm=1.0, k=1.1, hs=[4, 3, 5, 4], ends=[[6], [13], [2], [10]], bo=[0, 0, 0, 0], stay=.6, row=dict(body=[0, 0, .02, .3, .5, .18, 0]), motif=cinder, seed=133,
                               mix=[0, 0, 1, -1, 1, -1], bodylen=(1, 4), joint=[0, 1, 1, 0, 1], softend=True, echo=.35),
-    "ghostwood_planks": dict(base=(172, 168, 198), cool=.7, warm=.5, k=0.55, hs=[3, 5, 2, 4, 2], ends=[[7], [1], [12], [4], [9]], bo=[0, 1, -1, 0, 1], kind="v", motif=ghost, seed=134,
-                             mix=[0, 0, 0, 1, -1, 1], bodylen=(2, 6), joint=[1, 2, 2, 1, 2], softend=True, echo=.4),
     "dunecypress_planks": dict(base=(208, 160, 110), cool=.7, warm=1.0, k=0.8, hs=[5, 5, 6], ends=[[10], [3], [13]], bo=[0, 0, 0], stay=.5, motif=dune, seed=135,
                                mix=[0, 0, 1, -1, 1, -1], bodylen=(1, 5), echo=.3),
-    "frostpine_planks": dict(base=(104, 144, 172), cool=.9, warm=.6, k=0.68, hs=[5, 6, 5], ends=[[4], [12], [8]], bo=[0, 0, 0], stay=.45, endtone=(3, 3), motif=frost, seed=136,
-                             mix=[0, 0, 1, -1, 1, -1], bodylen=(1, 5), echo=.3),
     "glasswillow_planks": dict(base=(128, 198, 196), cool=.8, warm=.8, k=0.75, hs=[4, 4, 4, 4], ends=[[9], [2], [13], [6]], bo=[1, 0, 0, -1], motif=willow, seed=137,
                                mix=[0, 0, 1, -1, 1, -1], bodylen=(2, 6), joint=[1, 1, 2, 1, 2], softend=True, echo=.35, step={0: (3, 7), 2: (9, 6)}),
-    "mournwood_planks": dict(base=(116, 92, 148), cool=1.3, warm=.6, k=1.0, hs=[3, 5, 4, 4], kind="v", ends=[[2], [9], [5], [13]], bo=[0, -1, 1, 0], motif=mourn, seed=138,
-                             mix=[0, 0, 1, -1, 1, -1], bodylen=(1, 5), endlit=False, echo=.3),
-    "rimewood_planks": dict(base=(166, 146, 122), cool=1.3, warm=.4, k=0.72, hs=[3, 5, 3, 5], ends=[[3], [11], [6], [1]], bo=[0, 0, 0, 0], stay=.42, motif=rime, seed=139,
-                            mix=[0, 0, 1, -1, 1, -1], bodylen=(1, 5), echo=.3),
     # decor woods (Dawn oak, Vesper mahogany, Sable) and the rough salon plank: the same craft, no accent, boards lie and panels stand
     "decor_oak_boards": dict(base=(148, 98, 52), cool=1.0, warm=1.0, k=1.0, hs=[4, 4, 4, 4], ends=[[4], [11], [7], [1]], bo=[0, 1, 0, -1], stay=.5, motif=plain, seed=141),
-    "decor_oak": dict(base=(140, 92, 48), cool=1.0, warm=1.0, k=1.0, hs=[5, 6, 5], kind="v", ends=[[9], [3], [12]], bo=[0, 1, 0], stay=.5, motif=plain, seed=142),
     "decor_mahogany_boards": dict(base=(118, 50, 38), cool=1.2, warm=.8, k=1.0, hs=[5, 5, 6], ends=[[12], [5], [9]], bo=[1, 0, 0], stay=.5, motif=plain, seed=143),
-    "decor_mahogany": dict(base=(110, 46, 36), cool=1.2, warm=.8, k=1.0, hs=[4, 4, 4, 4], kind="v", ends=[[2], [10], [6], [13]], bo=[0, -1, 1, 0], stay=.5, motif=plain, seed=144),
-    "decor_sable": dict(base=(78, 58, 96), cool=1.3, warm=.9, k=1.2, hs=[5, 3, 4, 4], kind="v", ends=[[9], [2], [13], [6]], bo=[0, 1, -1, 0], stay=.5, motif=plain, seed=148),
-    "salon_plank_rough": dict(base=(142, 112, 78), cool=1.0, warm=.8, k=1.0, hs=[5, 5, 6], ends=[[6], [10], [3]], bo=[0, 1, -1], stay=.35, motif=plain, seed=147),
+    "bonewood_planks": dict(engine="crisp", base=(214, 202, 166), cool=-1.0, warm=.6, k=.6, seed=231, boards=[("LbbJ", [3]), ("LbbJ", [11]), ("LbbJ", [6]), ("LbbJ", [14])],
+                            end2=True, endd=1, post=post_bone, motif=plain),
+    "thornwood_planks": dict(engine="crisp", base=(124, 50, 54), cool=1.3, warm=.2, k=.85, seed=232, boards=[("LbJ", [12]), ("LbbbJ", [5, 13]), ("LbbJ", [9]), ("LbbJ", [2])],
+                             post=post_thorn, motif=plain),
+    "ghostwood_planks": dict(engine="crisp", base=(172, 168, 198), cool=.7, warm=.5, k=.6, seed=234, kind="v", boards=[("LbbbbJ", [7]), ("LbJ", [1]), ("LbbJ", [12]), ("LbJ", [4])],
+                             fade=(-1, 1, 5, 11), motif=plain),
+    "frostpine_planks": dict(engine="crisp", base=(104, 144, 172), cool=.9, warm=.6, k=.68, seed=236, boards=[("LbbbJ", [4]), ("LbbbbJ", [12]), ("LbbbJ", [8])],
+                             tones={"L": (6, [(5, .08)])}, post=post_frost, motif=frostrows),
+    "mournwood_planks": dict(engine="crisp", base=(116, 92, 148), cool=1.3, warm=.6, k=.9, seed=238, boards=[("LbbddJ", [3]), ("LbdJ", [10]), ("LbbddJ", [6])],
+                             endlit=False, endd=2, motif=plain),
+    "rimewood_planks": dict(engine="crisp", base=(168, 152, 132), cool=1.2, warm=.5, k=.62, seed=239, boards=[("LbJ", [3]), ("LbbbJ", [11]), ("LbJ", [6]), ("LbbbJ", [1])],
+                            post=post_rime, motif=plain),
+    "decor_oak": dict(engine="crisp", base=(140, 92, 48), cool=1.0, warm=1.0, k=.9, seed=242, kind="v", boards=[("LbbbJ", [9]), ("LbbbbJ", [3]), ("LbbbJ", [12])],
+                      tones={"L": (6, [(5, .08)])}, devk=1.0, post=post_oak, motif=plain),
+    "decor_mahogany": dict(engine="crisp", base=(110, 46, 36), cool=1.2, warm=.8, k=1.0, seed=244, boards=[("GBbbb", [12]), ("GBbbb", [5]), ("GBbbbb", [9])],
+                           motif=plain),
+    "decor_sable": dict(engine="crisp", base=(80, 58, 100), cool=1.3, warm=.9, k=1.3, seed=248, boards=[("LbbbbbJ", [9]), ("LbbbbbbbJ", [2])],
+                        gap=(4, 9), devk=.5, post=post_sable, motif=plain),
+    "salon_plank_rough": dict(engine="crisp", base=(142, 112, 78), cool=1.0, warm=.8, k=1.0, seed=247, boards=[("LbbbJ", [6]), ("LbbbJ", [10]), ("LbbbbJ", [3])],
+                              tones={"L": (6, [(5, .22)])}, gap=(2, 5), devk=1.3, post=post_rough, motif=plain),
 }
 
 
 def wood(name):
     S = SPEC[name]
     rng = np.random.default_rng(S["seed"])
-    T = layout(S, rng)
+    T = crisp(S, rng) if S.get("engine") == "crisp" else layout(S, rng)
     rp = ramp7(S)
     img = np.zeros((16, 16, 4), np.uint8)
     for t in range(7):
