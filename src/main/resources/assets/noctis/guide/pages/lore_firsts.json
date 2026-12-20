@@ -1,0 +1,61 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Every pact had a founder, called its **First**. The Firsts began the curses and refused to swear to any rule, so the Compact could not bind them with a law. It bound them with a place instead: the Threshold."
+  },
+  {
+   "t": "table",
+   "head": [
+    "First",
+    "Pact",
+    "Defining trait",
+    "In play"
+   ],
+   "rows": [
+    [
+     "Lysenne, the Red Abbess",
+     "Vampire",
+     "Fed through a plague year and never stopped",
+     "Sovereign of the Threshold"
+    ],
+    [
+     "Skoll, the Winter King",
+     "Werewolf",
+     "Waits to devour a sun that never finishes setting",
+     "Sovereign of the Threshold"
+    ],
+    [
+     "Morrow, the Last Dawn",
+     "Hunter",
+     "A morning with no idea of \"enough\"",
+     "Sovereign of the Threshold"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Beating the three Sovereigns at Blood Level 28 is the wall in front of Stage III: [[sovereigns|the Sovereigns]].",
+    "Werewolves guard the Threshold because the Firsts are kept there: that is why the Threshold is the werewolves' borderland, not the vampires'.",
+    "A First is dead and bound. An **Elder** is alive and keeps a Tessera. Do not confuse them: see [[lore_words|the glossary]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "sovereigns"
+  },
+  {
+   "t": "link",
+   "page": "limiar_world"
+  }
+ ]
+}

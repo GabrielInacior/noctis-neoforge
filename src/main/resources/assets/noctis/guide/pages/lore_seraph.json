@@ -1,0 +1,27 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The Compact built fourteen seats, but only thirteen were ever sat in. The fourteenth belonged to a judge who would decide if the thirteen could not agree. The judge never came back. The **Hollow Seraph**, the judge's steward, still keeps the office, the road to it and the Seraph Gate in Gehena."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The Seraph is the last boss of the progression at Blood Level 90: [[seraph|The Hollow Seraph]].",
+    "Its gate and the empty seat are why Gehena has an unfinished feel: the story has a place for an ending that has not been told yet."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "seraph"
+  }
+ ]
+}

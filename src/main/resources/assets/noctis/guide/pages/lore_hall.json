@@ -1,0 +1,101 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The Hall is where you swear your oath and where the story's progress is shown. It has one arm per bloodline of your pact, and above its crossing hangs the **Corona**, a broken ring of light with one socket per arm. Putting a Tessera in a socket is how the Hall records that you won that Elder's piece of the seal."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Your pact",
+    "Arms and sockets"
+   ],
+   "rows": [
+    [
+     "Vampire",
+     "=4"
+    ],
+    [
+     "Werewolf",
+     "=5"
+    ],
+    [
+     "Hunter",
+     "=4"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The thirteen Tesserae"
+  },
+  {
+   "t": "items",
+   "ids": [
+    "tessera_vesper",
+    "tessera_strigoi",
+    "tessera_lilin",
+    "tessera_draugr",
+    "tessera_frost",
+    "tessera_moonhowl",
+    "tessera_bloodmaw",
+    "tessera_thornhide",
+    "tessera_bjorn",
+    "tessera_dawn",
+    "tessera_gunwarden",
+    "tessera_arcanum",
+    "tessera_nightblade"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each Tessera is a tile of glass in the colour of one bloodline. You only need the Tesserae of **your own pact**, not all thirteen."
+  },
+  {
+   "t": "h",
+   "text": "Three ways a Tessera is won"
+  },
+  {
+   "t": "p",
+   "text": "A Tessera remembers how you got it, and its socket lights in a different colour for each."
+  },
+  {
+   "t": "table",
+   "head": [
+    "State",
+    "Meaning",
+    "Explained on"
+   ],
+   "rows": [
+    [
+     "Slain",
+     "Taken from the Elder in a fight at their Seat",
+     "[[lore_cracking|The Cracking]]"
+    ],
+    [
+     "Stolen",
+     "Taken through a Nemesis you turned (a Mole)",
+     "[[lore_cracking|The Cracking]]"
+    ],
+    [
+     "Given",
+     "Handed over freely by an Elder you befriended",
+     "[[lore_cracking|The Cracking]]"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Why not give the Tesserae at the oath? The oath is the key to the lock; the road to each Tessera is the game."
+  },
+  {
+   "t": "link",
+   "page": "lore_cracking"
+  }
+ ]
+}

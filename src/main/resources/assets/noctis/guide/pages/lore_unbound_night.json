@@ -1,0 +1,68 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Noctis assumes a world that once had no pacts. Three separate curses existed with no rule limiting them: the hunger for blood, the madness of the moon, and the zeal that arose to fight both and ended up as dangerous as they were."
+  },
+  {
+   "t": "h",
+   "text": "The three curses and their pacts"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Curse",
+    "Becomes the pact of",
+    "Your resource"
+   ],
+   "rows": [
+    [
+     "Hunger for blood",
+     "Vampire",
+     "Blood"
+    ],
+    [
+     "Madness of the moon",
+     "Werewolf",
+     "Fury"
+    ],
+    [
+     "Zeal that burns",
+     "Hunter",
+     "Focus"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why Gehena matters"
+  },
+  {
+   "t": "p",
+   "text": "Gehena is where the vampires say it all began: the first Blood Moon fell there and the first houses grew in its red light. That is why Gehena's houses behave like very old institutions and why the dimension is the last big destination of the game."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your resource (Blood, Fury or Focus) is the curse you carry. The Compact's rules are what keep it from consuming you.",
+    "The three trials (the Gorged One, Fenrath, Kael) show what each curse does with no rule: [[lore_trials|read that page]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "gehena_world"
+  },
+  {
+   "t": "link",
+   "page": "lore_firsts"
+  }
+ ]
+}

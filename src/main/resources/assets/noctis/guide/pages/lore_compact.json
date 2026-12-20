@@ -1,0 +1,69 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The **Compact** is the bargain that created the pacts. Thirteen survivors built the Hall of Oaths outside every world and agreed on one law per curse. Binding a relic in the game means taking up one of those laws."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Law",
+    "Pact",
+    "What it says",
+    "Where it shows"
+   ],
+   "rows": [
+    [
+     "The Quiet Rule",
+     "Vampire",
+     "Feed, but never be seen to",
+     "Veil exposure and the Masquerade"
+    ],
+    [
+     "The Law of the Hunt",
+     "Werewolf",
+     "The change is a debt owed to the pack",
+     "Fury, pack standing and raids"
+    ],
+    [
+     "The Silver Rule",
+     "Hunter",
+     "Look twice, and read the sentence twice",
+     "Hunters' standing and bounties"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Who the thirteen were"
+  },
+  {
+   "t": "p",
+   "text": "They were not saints and not chosen: they were the people who had suffered a curse and kept their minds, which was rare enough to make them the only ones trusted with the job. Each is the patriarch or matriarch of one of the thirteen bloodlines, and each is an **Elder**."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your oath at the Hall makes you the heir of one Elder: [[oaths|choosing an oath]].",
+    "Only an heir can take that Elder's Tessera (see [[lore_hall|the Hall]]).",
+    "Two people refused the Compact and were cast out: [[lore_exiles|the Exiles]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "oaths"
+  },
+  {
+   "t": "link",
+   "page": "lore_hall"
+  }
+ ]
+}

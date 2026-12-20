@@ -36,6 +36,11 @@
   {
    "t": "p",
    "text": "Its nobles keep the night. The house reacts to a breach of the Masquerade with twice the loss of esteem. At war with Frostfang (-35) and at odds with the Court of Thorns (-25)."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: House Vesper is the Mother House of the vampires and teaches the Quiet Rule. See [[lore_houses|the Mother Houses]]."
   }
  ]
 }

@@ -23,6 +23,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Fenrath is a werewolf the Compact failed to save: what the moon does with no law. See [[lore_trials|the three trials explained]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

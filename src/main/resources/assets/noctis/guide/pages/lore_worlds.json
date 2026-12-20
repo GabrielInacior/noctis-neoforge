@@ -1,0 +1,56 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "World",
+    "Role in the story",
+    "Gameplay"
+   ],
+   "rows": [
+    [
+     "The Hall",
+     "The Compact's house, outside every world",
+     "Oaths, Echoes, Corona"
+    ],
+    [
+     "The Overworld",
+     "The mortal day, home of the Mother Houses and the Masquerade",
+     "First stages, factions, towns"
+    ],
+    [
+     "The Threshold",
+     "The borderland where the Firsts are bound and werewolves keep watch",
+     "Sovereigns, caves, spirits"
+    ],
+    [
+     "The Nether",
+     "Vharn's realm",
+     "Stage IV, Red Abbey"
+    ],
+    [
+     "The End",
+     "Nyx's realm",
+     "Stage IV"
+    ],
+    [
+     "=Gehena",
+     "The Cradle: the vampires' homeland and the empty fourteenth seat",
+     "Stages V and VI"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Hunters have no cursed land of their own: their country is the Overworld by day."
+  },
+  {
+   "t": "link",
+   "page": "world_overview"
+  },
+  {
+   "t": "link",
+   "page": "gehena_world"
+  }
+ ]
+}

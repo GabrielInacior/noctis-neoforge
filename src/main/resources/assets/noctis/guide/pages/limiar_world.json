@@ -12,6 +12,11 @@
    "text": "The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. This is the werewolves' country: wolf packs roam the heaths and the elder wood, standing stones and moon shrines mark old pack ground, and the three werewolf Elders keep their holds here. Spirits and wraiths are the rarer, eerier layer."
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Threshold is where the Compact bound the three Firsts, and the werewolves keep watch. See [[lore_worlds|what each world is]]."
+  },
+  {
    "t": "h",
    "text": "Why go"
   },

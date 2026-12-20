@@ -1,0 +1,85 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This chapter explains the story. It does not tell it: the in-world voices (letters, notices, rule books, sermons) are found in the books on lecterns and in chests all over the world, and the characters speak for themselves in dialogue. Here you get the facts those voices assume you already know."
+  },
+  {
+   "t": "h",
+   "text": "The story in five sentences"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Long ago three curses (blood, moon, zeal) ran unchecked and ruined the world.",
+    "Thirteen people who survived them without losing their minds built the Hall of Oaths and sealed the curses under rules, the **Pacts**.",
+    "Each of the thirteen, the **Elders**, kept a piece of that seal, a **Tessera**.",
+    "The Elders are now old and breaking, so the seal is cracking.",
+    "You bind a pact, become the heir of one Elder, and your job is to carry your pact's Tesserae back to the Hall."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How the story maps onto what you do"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Story element",
+    "What it is in play",
+    "Page"
+   ],
+   "rows": [
+    [
+     "The Pacts",
+     "The three relics: vampire, werewolf, hunter",
+     "[[lore_compact|The Compact]]"
+    ],
+    [
+     "The Hall",
+     "The room where you choose your oath",
+     "[[lore_hall|The Hall]]"
+    ],
+    [
+     "The Elders",
+     "Thirteen characters and their lairs",
+     "[[lore_elders_vampire|Vampire]], [[lore_elders_werewolf|werewolf]], [[lore_elders_hunter|hunter]]"
+    ],
+    [
+     "The Firsts",
+     "The three Sovereigns at Blood Level 28",
+     "[[lore_firsts|The Three Firsts]]"
+    ],
+    [
+     "The Exiles",
+     "The bosses of the Nether and the End",
+     "[[lore_exiles|The Exiles]]"
+    ],
+    [
+     "The Mother Houses",
+     "The three starting factions",
+     "[[lore_houses|The Mother Houses]]"
+    ],
+    [
+     "=Gehena",
+     "The late-game dimension and its courts",
+     "[[lore_gehena_courts|The Courts of Gehena]]"
+    ],
+    [
+     "The Nemeses",
+     "The named enemies between you and each Elder",
+     "[[lore_cracking|The Cracking]]"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Spoilers: this chapter names every Elder and what they ask for. It never reveals the secrets an Elder tells you in dialogue, and the last page unlocks at Blood Level 55."
+  },
+  {
+   "t": "index",
+   "cat": "lore"
+  }
+ ]
+}

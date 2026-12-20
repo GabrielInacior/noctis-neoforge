@@ -24,6 +24,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Aldric is the awake Elder of the Dawn bloodline and leads the Dawn Order. His Tessera lies at the Dawn Chapel. See [[lore_elders_hunter|the hunter Elders]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

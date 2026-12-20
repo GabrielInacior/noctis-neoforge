@@ -23,6 +23,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Vharn refused to give up his fire, so the Compact cast him out to the Nether. He and Nyx once kept the Gate to Gehena. See [[lore_exiles|the Exiles]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

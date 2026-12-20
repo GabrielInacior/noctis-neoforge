@@ -5,6 +5,11 @@
    "text": "Three rulers wait at the Sovereign Dais of the Threshold. Beat all three to enter Stage III and gain 20 energy capacity (the Crown of Twilight)."
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Sovereigns are the three Firsts, the founders of the pacts. They refused to swear to any law, so the Compact bound them at the Threshold. See [[lore_firsts|the Three Firsts]]."
+  },
+  {
    "t": "h",
    "text": "Summoning"
   },

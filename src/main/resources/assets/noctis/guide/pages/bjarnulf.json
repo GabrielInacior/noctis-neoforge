@@ -23,6 +23,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Bjarnulf is the awake Elder of the Bjorn bloodline. His Tessera lies at the Bjornheim mead hall. See [[lore_elders_werewolf|the werewolf Elders]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

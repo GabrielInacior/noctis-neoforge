@@ -12,6 +12,11 @@
    "text": "Gehena is a realm of blood and ember, hostile and massive. Blood Level 55 and up."
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Gehena is the Cradle, where the vampires say it all began. See [[lore_unbound_night|before the Pacts]]."
+  },
+  {
    "t": "h",
    "text": "Rules of the land"
   },

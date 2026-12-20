@@ -1,0 +1,86 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Five bloodlines swear the Law of the Hunt. Two Elders are awake bosses with a lair. The other three are **wanderers**: they have no clan of their own, so you reach them through a lodge, a rumour or a trail rather than through a chart."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Elder",
+    "Bloodline",
+    "Kind",
+    "Seat",
+    "What they ask"
+   ],
+   "rows": [
+    [
+     "=Hrodulf",
+     "=Frost",
+     "Awake, boss",
+     "Frost Longhouse",
+     "One wolf who can be insulted on a Monday and still have his cousins on the Friday"
+    ],
+    [
+     "Oona Who Answers",
+     "=Moonhowl",
+     "Wanderer",
+     "Moonhowl Circle",
+     "Someone living to tell her she is wrong"
+    ],
+    [
+     "Dagan the Lean",
+     "=Bloodmaw",
+     "Awake, clan",
+     "Ashen Warren",
+     "Wolves in every country"
+    ],
+    [
+     "Hesper Rootbound",
+     "=Thornhide",
+     "Wanderer",
+     "Thornhide Grove",
+     "Something planted wherever people were killed"
+    ],
+    [
+     "=Jarl Bjarnulf",
+     "=Bjorn",
+     "Awake, boss",
+     "Bjornheim Mead Hall",
+     "Someone strong enough to come down the stairs before his son does"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What a lodge is"
+  },
+  {
+   "t": "p",
+   "text": "A lodge is a wanderers' shelter on the road. A traveller is warmed first and asked a single question afterwards. In play, lodges are where you learn where a wandering Elder was last seen."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Hrodulf and Bjarnulf are fought at Blood Level 18: [[hrodulf|Hrodulf]], [[bjarnulf|Bjarnulf]].",
+    "Frostfang and Bjornheim are playable factions with their own standing: [[factions_overview|factions]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "hrodulf"
+  },
+  {
+   "t": "link",
+   "page": "bjarnulf"
+  }
+ ]
+}

@@ -31,6 +31,7 @@ title: The Threshold ¦ O Limiar
 summary: A twilight borderland of mirrors, pale moons and spirits, between the mortal world and Gehena. ¦ Uma região crepuscular de espelhos, luas pálidas e espíritos, entre o mundo mortal e Gehena.
 img: limiar_surface | The Threshold: eight biomes under a permanent dusk. ¦ O Limiar: oito biomas sob um crepúsculo permanente.
 The Threshold is a mirror-world of the Overworld under a permanent blue-violet dusk. A pale moon hangs in the sky and silver mist lies on the water. This is the werewolves' country: wolf packs roam the heaths and the elder wood, standing stones and moon shrines mark old pack ground, and the three werewolf Elders keep their holds here. Spirits and wraiths are the rarer, eerier layer. ¦ O Limiar é um mundo-espelho do Mundo Superior sob um crepúsculo azul-violeta permanente. Uma lua pálida paira no céu e névoa prateada cobre a água. Quase ninguém vive aqui: a terra guarda sítios rituais, espíritos e espectros, nunca uma cidade ou fortaleza de clã.
+!lore Story: the Threshold is where the Compact bound the three Firsts, and the werewolves keep watch. See [[lore_worlds|what each world is]]. ¦ História: o Limiar é onde o Pacto prendeu os três Primeiros, e os lobisomens vigiam. Veja [[lore_worlds|o que cada mundo é]].
 # Why go ¦ Por que ir
 - Take a [[seals|Seal]] at the chapel or the stone circle (Blood Level 2). ¦ Receba um [[seals|Selo]] na capela ou no círculo de pedras (Nível de Sangue 2).
 - Swear and visit the Hall of Oaths, and fight the [[trials|Trials]]. ¦ Jure e visite o Salão dos Juramentos, e lute as [[trials|Provações]].
@@ -93,6 +94,7 @@ All the lore down here is in books, not on signs: read the lecterns. ¦ Toda a h
 @page nether_end | cat=world | icon=cinder_heart | see=vharn,nyx,world_overview
 title: The Nether and the End ¦ O Nether e o End
 summary: What Noctis adds to the two vanilla dimensions: ore, citadels and the keys of Gehena. ¦ O que Noctis adiciona às duas dimensões vanilla: minério, cidadelas e as chaves de Gehena.
+!lore Story: Vharn and Nyx were cast out of the Compact to the two ends of the road to Gehena. See [[lore_exiles|the Exiles]]. ¦ História: Vharn e Nyx foram expulsos do Pacto para as duas pontas da estrada até Gehena. Veja [[lore_exiles|os Exilados]].
 # The Nether (Blood Level 25 to 60) ¦ O Nether (Nível de Sangue 25 a 60)
 - Cinnabar ore in every biome, the metal of Ascendant gear: [[ores_nether_gehena|Nether and Gehena ores]]. ¦ Minério de cinábrio em todo bioma, o metal do equipamento Ascendente: [[ores_nether_gehena|minérios do Nether e de Gehena]].
 - **Vharn's Citadel**, home of the tyrant [[vharn|Vharn]] (Blood Level 40). ¦ A **Cidadela de Vharn**, lar do tirano [[vharn|Vharn]] (Nível de Sangue 40).
@@ -135,6 +137,7 @@ title: Gehena ¦ Gehena
 summary: The homeland of vampires and werewolves: blood seas, hellfire, five houses and the hardest creatures. ¦ A terra natal de vampiros e lobisomens: mares de sangue, fogo infernal, cinco casas e as criaturas mais difíceis.
 img: gehena_views | Gehena: thorn woods, blood seas and glaciers. ¦ Gehena: florestas de espinhos, mares de sangue e geleiras.
 Gehena is a realm of blood and ember, hostile and massive. Blood Level 55 and up. ¦ Gehena é um reino de sangue e brasa, hostil e imenso. Nível de Sangue 55 em diante.
+!lore Story: Gehena is the Cradle, where the vampires say it all began. See [[lore_unbound_night|before the Pacts]]. ¦ História: Gehena é o Berço, onde os vampiros dizem que tudo começou. Veja [[lore_unbound_night|antes dos Pactos]].
 # Rules of the land ¦ Regras da terra
 - **Blood replaces water.** Gehena has no water: lakes, seas and streams are blood. It behaves like water (you can swim, and boats float) and vampires can drink it. Water you pour in becomes blood. ¦ **Sangue no lugar da água.** Gehena não tem água: lagos, mares e riachos são sangue. Ele se comporta como água (dá para nadar e barcos flutuam) e vampiros podem bebê-lo. Água que você despeja vira sangue.
 - **Hellfire replaces lava.** It burns and hurts what falls in, but it flows crimson and violet. ¦ **Fogo infernal no lugar da lava.** Ele queima e fere o que cai nele, mas corre carmesim e violeta.

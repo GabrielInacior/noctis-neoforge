@@ -32,6 +32,11 @@
   {
    "t": "p",
    "text": "Rules the Thornlands, the Weeping Grove, the Sanguine Sea, the Vein Caverns and the Maw. It spares vampires in good standing."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Court of Thorns is regent over Mother Naamah (Lilin). See [[lore_gehena_courts|the Courts of Gehena]]."
   }
  ]
 }

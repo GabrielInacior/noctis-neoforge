@@ -1,0 +1,49 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The three trials are people the Compact failed to save: each is what a pact's curse does when its law is dropped. Beating yours proves you can hold your curse, and it is the gate to the Elders."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Trial",
+    "Pact",
+    "The failure",
+    "Page"
+   ],
+   "rows": [
+    [
+     "The Gorged One",
+     "Vampire",
+     "Lost to hunger",
+     "[[gorged_one|The Gorged One]]"
+    ],
+    [
+     "=Fenrath",
+     "Werewolf",
+     "Lost to the moon",
+     "=[[fenrath|Fenrath]]"
+    ],
+    [
+     "=Kael",
+     "Hunter",
+     "Lost to zeal",
+     "=[[kael|Kael]]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Trials are at Blood Levels 6 to 8, before any Elder. How to start them is on [[trials|the Trials page]]."
+  },
+  {
+   "t": "link",
+   "page": "trials"
+  }
+ ]
+}

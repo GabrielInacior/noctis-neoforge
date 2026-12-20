@@ -24,6 +24,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Gorged One is a vampire the Compact failed to save: what the blood hunger does with no law. See [[lore_trials|the three trials explained]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

@@ -1,0 +1,80 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Four bloodlines swear the Quiet Rule. One Elder is awake and fights you in person; the other three are held by regents. What an Elder **asks for** is also the way to befriend them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Elder",
+    "Bloodline",
+    "State",
+    "Seat",
+    "What they ask"
+   ],
+   "rows": [
+    [
+     "Countess Maren",
+     "=Vesper",
+     "Awake, boss",
+     "Vesper Manor",
+     "One of her blood strong enough to stop fearing her"
+    ],
+    [
+     "=Baba Rada",
+     "=Strigoi",
+     "Held by a regent",
+     "Pale Necropolis",
+     "A house of the living kept safe and unseen"
+    ],
+    [
+     "Mother Naamah",
+     "=Lilin",
+     "Held by a regent",
+     "Court of Thorns",
+     "The verb that finishes one sentence she has written for centuries"
+    ],
+    [
+     "Steinar Unpaid",
+     "=Draugr",
+     "Held by a regent",
+     "Cinder Palace",
+     "Men who never let a thing go and never find the grey horse"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What \"held by a regent\" means"
+  },
+  {
+   "t": "p",
+   "text": "Rada, Naamah and Steinar live in Gehena and do not appear as fighters until their regents (the Princes of the Gehena houses) fall. The houses never say the word \"asleep\": people there speak of the Elder in the present tense. Treat that as a clue to what the regents are protecting."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Maren is the Vesper boss at Blood Level 18: [[maren|Countess Maren]].",
+    "The other three need you to cross Gehena first: [[lore_gehena_courts|the Courts of Gehena]].",
+    "Befriending, robbing or killing them is explained in [[lore_cracking|the Cracking]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "maren"
+  },
+  {
+   "t": "link",
+   "page": "kings"
+  }
+ ]
+}
