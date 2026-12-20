@@ -106,6 +106,54 @@ LORE = Lore(SID, {
     ]),
 }, {})
 
+
+# small notices hung on the walls of every room of a theme (tools/dungeon_rich.wall_notes)
+LORE.signs.update({
+    'n_bed': (['Bed numbers', 'are not names.'], ['Números de cama', 'não são nomes.']),
+    'n_wash': (['Wash hands.', 'Wash again.'], ['Lave as mãos.', 'Lave de novo.']),
+    'n_meal': (['Meals at six.', 'Broth only.'], ['Refeição às seis.', 'Só caldo.']),
+    'n_quiet': (['Quiet,', 'please.'], ['Silêncio,', 'por favor.']),
+    'n_staff': (['Staff only', 'after dark.'], ['Só funcionários', 'depois do escuro.']),
+    'n_nofeed': (['Do not feed', 'the patients.'], ['Não alimente', 'os pacientes.']),
+    'n_straps': (['Straps on', 'before talking.'], ['Correias antes', 'de conversar.']),
+    'n_cold': (['Cold bath:', 'one hour.'], ['Banho frio:', 'uma hora.']),
+    'n_knock': (['Knock first.', 'Then step', 'back.'], ['Bata primeiro.', 'Depois', 'recue.']),
+    'n_count': (['Count the', 'drawers.'], ['Conte as', 'gavetas.']),
+    'n_ledger': (['Initial every', 'entry.'], ['Rubrique cada', 'registro.']),
+    'n_clock': (['The clock is', 'always right.'], ['O relógio está', 'sempre certo.']),
+    'n_keys': (['Keys return', 'to Matron.'], ['Chaves voltam', 'à Matrona.']),
+    'n_pray': (['Prayer is', 'permitted.'], ['A oração é', 'permitida.']),
+    'n_amen': (['Amen is not', 'a headcount.'], ['Amém não é', 'contagem.']),
+    'n_visit': (['Visiting:', 'never.'], ['Visitas:', 'nunca.']),
+})
+LORE.notes = {'service': ['n_bed', 'n_wash', 'n_meal', 'n_quiet', 'n_staff', 'n_nofeed', 'n_visit'], 'crypt': ['n_straps', 'n_cold', 'n_knock', 'n_count', 'n_wash'],
+              'living': ['n_ledger', 'n_clock', 'n_keys', 'n_quiet', 'n_visit'], 'holy': ['n_pray', 'n_amen', 'n_quiet']}
+
+LORE.signs.update({
+    'n_pym': (['Dr Pym sees', 'no one before', 'noon.'], ['Dr. Pym não vê', 'ninguém antes', 'do meio-dia.']),
+    'n_slate': (['Slates are', 'wiped at', 'dawn.'], ['Lousas são', 'limpas ao', 'amanhecer.']),
+    'n_toll': (['Count the', 'bells. Do not', 'count back.'], ['Conte os', 'sinos. Não', 'conte de volta.']),
+    'n_door': (['Doors lock', 'from the', 'outside.'], ['Portas trancam', 'por', 'fora.']),
+    'n_pill': (['Dose by', 'weight, not', 'by plea.'], ['Dose por', 'peso, não por', 'súplica.']),
+    'n_hair': (['Hair is cut', 'on arrival.'], ['O cabelo é cortado', 'na chegada.']),
+    'n_bath': (['Baths are', 'for the cold,', 'not the clean.'], ['Banhos são', 'para o frio,', 'não limpeza.']),
+    'n_lull': (['Lullaby hour:', 'eight. Hum', 'in tune.'], ['Hora da canção:', 'oito. Cante', 'afinado.']),
+    'n_post': (['Post is read', 'by Matron', 'first.'], ['A correspondência', 'é lida pela', 'Matrona antes.']),
+    'n_names': (['Patients have', 'numbers. Forget', 'the rest.'], ['Pacientes têm', 'números. Esqueça', 'o resto.']),
+    'n_moon': (['Full moon:', 'double straps.'], ['Lua cheia:', 'correias duplas.']),
+    'n_lime': (['Lime the', 'floor after.'], ['Cal no chão', 'depois.']),
+    'n_cough': (['Cough into', 'the cloth.', 'Burn it.'], ['Tussa no', 'pano. Queime', 'depois.']),
+    'n_hush2': (['Screams are', 'weather.', 'Do not log.'], ['Gritos são', 'clima.', 'Não registre.']),
+    'n_ward': (['Ward 4 is', 'not on the', 'plan.'], ['A ala 4 não', 'consta da', 'planta.']),
+    'n_shut': (['Shutters stay', 'shut by', 'order.'], ['Janelas ficam', 'fechadas por', 'ordem.']),
+})
+LORE.notes['service'] += ['n_slate', 'n_hair', 'n_bath', 'n_lime', 'n_cough']
+LORE.notes['crypt'] += ['n_door', 'n_pill', 'n_moon', 'n_hush2', 'n_ward', 'n_toll']
+LORE.notes['living'] += ['n_pym', 'n_post', 'n_names', 'n_shut', 'n_ward', 'n_lull']
+LORE.notes['holy'] += ['n_lull', 'n_toll', 'n_names', 'n_hush2']
+
+LANTERN_GAP = 6
+
 LOOT = {
     'ward': [pool([item('minecraft:paper', 8, 2, 5), item('minecraft:glass_bottle', 8, 1, 4), item('minecraft:white_wool', 8, 2, 6), item('minecraft:bread', 8, 1, 3), item('minecraft:milk_bucket', 3),
                    item('minecraft:golden_carrot', 4, 1, 2), item('minecraft:string', 6, 2, 5), item('minecraft:bone_meal', 6, 2, 6)], 2, 4)],
@@ -187,6 +235,12 @@ TOWERS = []
 
 def extra(kit, P, lore):
     """Outside: the two graveyards are the generator's; add benches, lamps and a notice board to the forecourt strip in front of the clock tower."""
+    # tools/walk_check.py: the ruined chapel over the exit shaft (exit_hut at x 114, z 25) has a one-wide, three-deep trench at z 28 between its door and the
+    # shaft room, so on foot nobody reaches the shaft, the drowned treasury under it or its eight chests. The trench is floored.
+    for x in range(111, 118):
+        for y in (20, 21, 22):
+            if kit.t.at(x, y, 28) in (None, 'air'):
+                kit.t.put(x, y, 28, 'cobbled_deepslate' if y < 22 else 'stone_bricks')
     zones = []
     z = kit.zone((50, 69, 70, 76), 22, 'forecourt', h=8)
     kit.islands(z, ['bench', 'lamp', 'prop:dawn_notice_board', 'bench', 'lamp'], pitch=4, inset=1, seed=3)

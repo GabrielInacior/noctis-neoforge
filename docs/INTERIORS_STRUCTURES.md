@@ -635,3 +635,21 @@ What changed: laboratory rewritten (`clear`, polished andesite and stone brick f
 | `walk_check` | three corner towers, one library strip shut | 40 / 40 rooms, 28 / 28 named, 0 of 91 containers lost |
 
 Soft decor fell on purpose (the hanging lanterns and cobwebs of the generator were thinned); the gap to 50 carriers per 1000 stays open for the stores, the yard and the towers, which still hold more props than words.
+
+### Plague Asylum (plague_asylum), phase 3
+
+What changed: 32 notices (n_bed ... n_shut: the toll, the door that was never locked, pills at six, hair, the bath, lullabies, the lime pit) in the service, crypt, living and holy themes; fewer hanging lanterns (`LANTERN_GAP` 6, measured lights per 1000 85.0 to 58.0); the exit hut's trench is floored (x 111..117, z 28) so the shaft to the drowned treasury is walkable.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 23.9 | 61.7 |
+| furnishing / decor / containers per 1000 (benchmark) | 90.4 / 333.3 / 5.8 | 84.5 / 228.1 / 5.8 |
+| lights per 1000 (benchmark) | 85.0 | 58.0 |
+| bare share (benchmark) | 14.5% | 21.9% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 106.8, 35, 455, 8.3%, 98.3 | 99.8, 35, 1187, 7.7%, 98.5 |
+| `walk_check` | treasury, shaft and 8 chests shut off | 42 / 42 rooms, 23 / 23 named, 0 of 110 containers lost |
+| `structure_lint` ceiling_hole / floor_hole / stair_floating / furniture_wall | 764 / 133 / 6 / 3 | 764 / 133 / 6 / 8 |
+
+Seen (client, `docs/gallery/struct-p3-asylum.png`): the operating theatres have their mortuary slabs on tiles and read as theatres (slabs on tables, cauldrons, cobwebs), the wards are rows of beds with chairs and tea tables, the library has shelves, desks and a lectern; lanterns are still plentiful (about twenty in a view) but no longer a forest. The signs of the first theatre showed translation keys because `en_us.json` had not been regenerated at the time (merged in this commit).
+
+`furniture_wall` 8 (the committed state had 3) sits in the variants t1_0_0 and t2_0_0 and the start piece: a chapel pew, a desk or a bookcase facing a wall or gravel. `structure_repair` leaves them. Open.
