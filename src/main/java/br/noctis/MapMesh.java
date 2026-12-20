@@ -21,9 +21,9 @@ final class MapMesh {
   static final int SKIRT = 24;
   /** Canopy (leaves) rises this far above the ground, so a forest reads as a mass. */
   static final int CANOPY_LIFT = 1;
-  static final int FOG = 0xff0b0810;
+  static final int FOG = 0xff15110e;
   /** How much the relief is stretched in the picture (and in the light). */
-  static final float EXAGGERATION = 1.7f;
+  static final float EXAGGERATION = 1.35f;
 
   /** A built mesh. {@code vb} holds {@code vertices} vertices of {@link #VERTEX_BYTES}; {@code ib} holds {@code indices} short indices; {@code minY}, {@code maxY} bound the heights. */
   record Mesh(int step, int vertices, int indices, byte[] vb, short[] ib, int minY, int maxY, int known) {
@@ -105,7 +105,7 @@ final class MapMesh {
     // heights and colours of the grid with one ring around it (for the normals)
     float[] h = new float[pad * pad];
     int[] base = new int[pad * pad];
-    boolean[] known = new boolean[pad * pad];
+    boolean[] known = new boolean[pad * pad], wet = new boolean[pad * pad];
     var foot = new int[step * step];
     int[] meanColor = {0};
     int knownCount = 0;
@@ -123,6 +123,7 @@ final class MapMesh {
         int k = j * pad + i;
         if (MapSample.known(s)) {
           known[k] = true;
+          wet[k] = MapSample.water(s);
           h[k] = MapSample.height(s) + (MapSample.canopy(s) ? CANOPY_LIFT : 0);
           base[k] = step == 1 || meanColor[0] == 0 ? MapSample.base(s) : meanColor[0];
           if (i >= 1 && i <= side && j >= 1 && j <= side) knownCount++;
@@ -139,6 +140,18 @@ final class MapMesh {
         int i0 = Math.max(0, i - 1), i1 = Math.min(pad - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(pad - 1, j + 1);
         hb[j * pad + i] = (h[j0 * pad + i0] + 2 * h[j0 * pad + i] + h[j0 * pad + i1] + 2 * h[j * pad + i0] + 4 * h[j * pad + i] + 2 * h[j * pad + i1] + h[j1 * pad + i0] + 2 * h[j1 * pad + i] + h[j1 * pad + i1]) / 16f;
       }
+    // the relief itself is softened too (a map is a painting of the land, not a dump of every block): land takes the blurred height,
+    // water keeps its flat surface, and a steep cliff keeps most of its edge
+    float[] ph = new float[pad * pad];
+    for (int k = 0; k < ph.length; k++) {
+      if (wet[k] || !known[k]) {
+        ph[k] = h[k];
+        continue;
+      }
+      float d = Math.abs(h[k] - hb[k]);
+      float keep = Math.min(0.55f, d / 24f);
+      ph[k] = hb[k] + (h[k] - hb[k]) * keep;
+    }
     var vb = new byte[vertexCount(step) * VERTEX_BYTES];
     var buf = java.nio.ByteBuffer.wrap(vb).order(java.nio.ByteOrder.nativeOrder());
     float stepBlocks = step * MapSample.STEP;
@@ -163,7 +176,7 @@ final class MapMesh {
           if (!known[k + pad]) unknown++;
           if (unknown > 0) color = MapSample.mix(color, FOG, unknown * 18);
         } else color = FOG;
-        float y = h[k];
+        float y = ph[k];
         buf.putFloat(bx0 + i * stepBlocks).putFloat(y).putFloat(bz0 + j * stepBlocks);
         putColor(buf, color);
         int yi = Math.round(y);
@@ -219,6 +232,9 @@ final class MapMesh {
     for (int j = 0; j < n; j++)
       for (int i = 0; i < n; i++) {
         short a = (short) (j * side + i), b = (short) (a + 1), c = (short) (a + side), d = (short) (c + 1);
+        // a cell with no explored corner is not drawn at all: the haze of the screen shows through, instead of a block of fog with cliffs
+        int k0 = (j + 1) * pad + i + 1;
+        if (!known[k0] && !known[k0 + 1] && !known[k0 + pad] && !known[k0 + pad + 1]) continue;
         if (((i + j) & 1) == 0) {
           ib[p++] = a;
           ib[p++] = c;
@@ -258,6 +274,14 @@ final class MapMesh {
           }
         }
         short b0 = (short) (skirt + e * side + t), b1 = (short) (b0 + 1);
+        int ka = switch (e) {
+          case 0 -> (1) * pad + t + 1;
+          case 1 -> (n + 1) * pad + t + 1;
+          case 2 -> (t + 1) * pad + 1;
+          default -> (t + 1) * pad + n + 1;
+        };
+        int kb = ka + (e < 2 ? 1 : pad);
+        if (!known[ka] && !known[kb]) continue;
         // wound so the face looks outward for the north and west edges and inward for the others; the map is drawn without culling, so either is seen
         ib[p++] = top0;
         ib[p++] = b0;
@@ -286,6 +310,15 @@ final class MapMesh {
       return;
     }
     boolean[] have = known.clone();
+    // what is too far from anything known takes the mean of what is known in this tile (a flat sea of fog, not a cliff to a fixed height)
+    float mean = 0;
+    int cnt = 0;
+    for (int k = 0; k < h.length; k++)
+      if (known[k]) {
+        mean += h[k];
+        cnt++;
+      }
+    mean /= cnt;
     for (int pass = 0; pass < 8; pass++) {
       boolean left = false;
       float[] next = h.clone();
@@ -315,7 +348,7 @@ final class MapMesh {
       have = nh;
       if (!left) break;
     }
-    for (int k = 0; k < h.length; k++) if (!have[k]) h[k] = 40f;
+    for (int k = 0; k < h.length; k++) if (!have[k]) h[k] = mean;
   }
 
   /** Light of a slope, in 1/256: ambient plus a lambert term from the north west. A flat patch is about 250. */

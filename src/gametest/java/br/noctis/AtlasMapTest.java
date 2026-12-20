@@ -338,12 +338,30 @@ final class AtlasMapTest {
         float x = buf.getFloat(v), y = buf.getFloat(v + 4), z = buf.getFloat(v + 8);
         int s = all.applyAsInt(64 + i * 2, -64 + j * 2);
         float want = MapSample.height(MapMesh.merge(new int[] {all.applyAsInt(64 + i * 2 - 1, -64 + j * 2 - 1), all.applyAsInt(64 + i * 2, -64 + j * 2 - 1), all.applyAsInt(64 + i * 2 - 1, -64 + j * 2), s}, 4));
-        if (x != 128 + i * 4 || z != -128 + j * 4 || Math.abs(y - want) > 1.01f) {
+        if (x != 128 + i * 4 || z != -128 + j * 4 || Math.abs(y - want) > 4.5f) {
           heights = false;
           break;
         }
       }
-    check(heights, "Vertices stand at the merged height of their footprint, in world coordinates");
+    check(heights, "Vertices stand within a few blocks of the merged height of their footprint (the relief is softened), in world coordinates");
+    // the softening: a jagged field comes out smoother than it went in, and a cliff keeps most of its edge
+    IntBinaryOperator jag = (lx, lz) -> MapSample.pack(70 + ((lx * 7 + lz * 13) % 5) * 2, MapColor.GRASS.id, false, 0, false);
+    var jm = MapMesh.build(jag, 0, 0, 1);
+    var jb = java.nio.ByteBuffer.wrap(jm.vb()).order(java.nio.ByteOrder.nativeOrder());
+    double rough = 0, rawRough = 0;
+    for (int j = 1; j < 64; j++)
+      for (int i = 1; i < 64; i++) {
+        float y0 = jb.getFloat(((j * 65) + i - 1) * 16 + 4), y1 = jb.getFloat(((j * 65) + i) * 16 + 4), y2 = jb.getFloat(((j * 65) + i + 1) * 16 + 4);
+        rough += Math.abs(y0 - 2 * y1 + y2);
+        int s0 = MapSample.height(jag.applyAsInt(i - 1, j)), s1 = MapSample.height(jag.applyAsInt(i, j)), s2 = MapSample.height(jag.applyAsInt(i + 1, j));
+        rawRough += Math.abs(s0 - 2 * s1 + s2);
+      }
+    check(rough < rawRough * 0.7, "The relief is smoother than the raw heights: " + rough + " against " + rawRough);
+    // a cell whose four corners are unexplored is not drawn, and a tile with nothing known draws nothing
+    var nothing = MapMesh.build(terrain(0, 0, 0, 0), 0, 0, 2);
+    check(nothing.indices() == 0, "A tile nobody explored has no triangles: " + nothing.indices());
+    var partial = MapMesh.build(terrain(-100, -100, 32, 64), 0, 0, 2);
+    check(partial.indices() > 0 && partial.indices() < MapMesh.indexCount(2), "A half explored tile draws only the cells it knows: " + partial.indices() + " of " + MapMesh.indexCount(2));
     // LOD merge
     int a = MapSample.pack(60, 3, false, 0, false), b = MapSample.pack(64, 3, false, 0, false), w = MapSample.pack(62, 5, true, 10, false);
     int mg = MapMesh.merge(new int[] {a, b, a, b}, 4);
@@ -389,8 +407,8 @@ final class AtlasMapTest {
     check(opaque, "Every pixel is opaque");
     var none = MapFlat.render(terrain(0, 0, 0, 0), 0, 0);
     boolean fog = true;
-    for (int p : none) fog &= p == MapMesh.FOG;
-    check(fog, "An unexplored flat tile is fog");
+    for (int p : none) fog &= p == 0;
+    check(fog, "An unexplored flat tile is transparent, so the haze of the screen shows");
     // flat ground has the same colour in both modes
     IntBinaryOperator flatLand = (lx, lz) -> MapSample.pack(70, MapColor.GRASS.id, false, 0, false);
     var m = MapMesh.build(flatLand, 0, 0, 1);

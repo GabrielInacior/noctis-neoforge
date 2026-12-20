@@ -224,10 +224,11 @@ final class MapTiles {
   private void upload(Tile t, MapMesh.Mesh m) {
     var device = RenderSystem.getDevice();
     var vbuf = MemoryUtil.memAlloc(m.vb().length);
-    var ibuf = MemoryUtil.memAlloc(m.indices() * 2);
+    var ibuf = MemoryUtil.memAlloc(Math.max(1, m.indices()) * 2);
     try {
       vbuf.put(m.vb()).flip();
       for (int i = 0; i < m.indices(); i++) ibuf.putShort(m.ib()[i]);
+      if (m.indices() == 0) ibuf.putShort((short) 0); // a tile whose cells are all unexplored draws nothing, but the buffer is never empty
       ibuf.flip();
       var vb = device.createBuffer(() -> "noctis atlas vertices", GpuBuffer.USAGE_VERTEX, vbuf);
       var ib = device.createBuffer(() -> "noctis atlas indices", GpuBuffer.USAGE_INDEX, ibuf);

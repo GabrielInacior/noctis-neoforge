@@ -126,7 +126,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
           int step = MapMesh.lodFor(tileScreenPixels(cam, (float) Math.sqrt(cx * cx + cy * cy + cz * cz)) * px, scene.quality);
           int prio = ring * 10 + Math.abs(dx) + Math.abs(dz);
           tile = scene.tiles.want(tx, tz, step, prio);
-          if (tile != null && tile.vb != null) {
+          if (tile != null && tile.vb != null && tile.indexCount > 0) {
             if (n < visible.length) visible[n++] = tile;
             if (n >= cap) break outer;
           }

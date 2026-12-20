@@ -19,7 +19,7 @@ final class MapFlat {
       for (int i = 0; i < SIZE; i++) {
         int s = at.applyAsInt(ox + i, oz + j);
         if (!MapSample.known(s)) {
-          out[j * SIZE + i] = MapMesh.FOG;
+          out[j * SIZE + i] = 0; // transparent: the haze of the screen shows, no tile outline
           continue;
         }
         int h = MapSample.height(s) + (MapSample.canopy(s) ? MapMesh.CANOPY_LIFT : 0);

@@ -17,7 +17,7 @@ final class Atlas {
 
   static final int OVERWORLD = 0, NETHER = 1, END = 2, LIMIAR = 3, GEHENA = 4, HALL = 5, OTHER = 6, DIMS = 7;
   static final String[] DIM_ID = {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end", "noctis:limiar", "noctis:gehena", "noctis:hall"};
-  static final String[] DIM_NAME = {T.n("Overworld"), T.n("Nether"), T.n("The End"), T.n("Limiar"), T.n("Gehena"), T.n("The Hall"), T.n("Elsewhere")};
+  static final String[] DIM_NAME = {T.n("Overworld"), T.n("Nether"), T.n("The End"), T.n("The Threshold"), T.n("Gehena"), T.n("The Hall"), T.n("Elsewhere")};
   private static final Map<String, Integer> DIM_OF = new HashMap<>();
 
   static {

@@ -32,6 +32,10 @@ final class MapScreen extends Screen {
   private static final MapCamera[] LAST = new MapCamera[Atlas.DIMS];
   static final double[][] LAST_AT = new double[Atlas.DIMS][];
 
+  /** Benchmark hooks of the capture client: frames drawn, and degrees the heading turns every frame (so every frame renders the relief anew). */
+  static long frames;
+  static float spin;
+
   final MapCamera cam;
   private MapStore store;
   private MapTiles tiles;
@@ -189,12 +193,43 @@ final class MapScreen extends Screen {
 
   @Override
   public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
-    g.fillGradient(0, 0, width, height, 0xff1a141f, 0xff0b0810);
+    // what the map does not know is a dusk-brown haze, darker toward the corners, like the clouds round the edge of an old map
+    g.fillGradient(0, 0, width, height, 0xff231d17, 0xff120f0c);
+  }
+
+  /** The aged paper frame and the soft shadow inside it: drawn after the relief, before the markers. 8 fills and 4 gradients, no texture. */
+  private void frame(GuiGraphicsExtractor g) {
+    int sh = Math.max(18, Math.min(width, height) / 12);
+    g.fillGradient(0, 0, width, sh, 0xc0120d0a, 0x00120d0a);
+    g.fillGradient(0, height - sh, width, height, 0x00120d0a, 0xd0120d0a);
+    // sides: a horizontal gradient is drawn as a few strips (fillGradient is vertical only)
+    for (int i = 0; i < sh; i += 2) {
+      int a = (int) (0xb0 * (1 - i / (float) sh));
+      int c = a << 24 | 0x120d0a;
+      g.fill(i, sh, i + 2, height - sh, c);
+      g.fill(width - i - 2, sh, width - i, height - sh, c);
+    }
+    int paper = 0xffcdb98e, edge = 0xff7a6644, ink = 0xff3a2e1c;
+    int b = 5;
+    g.fill(0, 0, width, b, paper);
+    g.fill(0, height - b, width, height, paper);
+    g.fill(0, 0, b, height, paper);
+    g.fill(width - b, 0, width, height, paper);
+    g.fill(b, b, width - b, b + 1, edge);
+    g.fill(b, height - b - 1, width - b, height - b, edge);
+    g.fill(b, b, b + 1, height - b, edge);
+    g.fill(width - b - 1, b, width - b, height - b, edge);
+    g.fill(0, 0, width, 1, ink);
+    g.fill(0, height - 1, width, height, ink);
+    g.fill(0, 0, 1, height, ink);
+    g.fill(width - 1, 0, width, height, ink);
   }
 
   @Override
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     var mc = Minecraft.getInstance();
+    frames++;
+    if (spin != 0) cam.yaw += spin;
     if (markersFor != AtlasClient.version || markersDim != dim) rebuild();
     cam.width = width;
     cam.height = height;
@@ -207,6 +242,7 @@ final class MapScreen extends Screen {
       var area = new net.minecraft.client.gui.navigation.ScreenRectangle(0, 0, width, height);
       g.submitPictureInPictureRenderState(new MapRenderer.View(0, 0, width, height, area, scene, stamp));
     }
+    frame(g);
     drawMarkers(g, mx, my);
     chrome(g, mx, my);
     if (changed) explored = (int) Math.min(Integer.MAX_VALUE, store.chunkCount());
@@ -278,6 +314,7 @@ final class MapScreen extends Screen {
       int a = m.type() == Waypoints.Type.NEMESIS ? Math.max(90, 255 - m.age() * 12) : 255;
       icon(g, m.big(), m.icon(), Math.round(pt[0]), Math.round(pt[1]), CompassMath.withAlpha(m.color(), i == hover ? 255 : a), i == hover);
     }
+    labels(g);
     // the player
     if (dim == Atlas.dim(mc.level) && cam.project(mc.player.getX(), (flat ? 0 : (mc.player.getY() * MapMesh.EXAGGERATION)), mc.player.getZ(), pt)) {
       var pose = g.pose();
@@ -286,6 +323,37 @@ final class MapScreen extends Screen {
       pose.rotate((float) Math.toRadians(mc.player.getYRot() + 180f - cam.yaw));
       g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.BIG, -CompassHud.CB / 2, -CompassHud.CB / 2, Atlas.I_PLAYER * CompassHud.CB, 0, CompassHud.CB, CompassHud.CB, CompassHud.SHEET_B, CompassHud.CB, 0xfff0e8d8);
       pose.popMatrix();
+    }
+  }
+
+  /** Rectangles of the labels already placed this frame (x0, y0, x1, y1), so two names never overprint. */
+  private final int[] taken = new int[4 * 40];
+
+  /**
+   * Names beside the places, like the map of Skyrim: the nearest ones to the camera target first, at most 14, none over another, none when the
+   * view is too far out to read them. The text is the string the marker already holds, nothing is built here.
+   */
+  private void labels(GuiGraphicsExtractor g) {
+    if (cam.dist > (flat ? 1500 : 1000) || markers.isEmpty()) return;
+    int n = 0, shown = 0;
+    // markers are few (a few dozen); the order of the list is places first, so a quick pass in list order with the collision test is enough
+    for (int i = 0; i < markers.size() && shown < 14; i++) {
+      var m = markers.get(i);
+      if (m.label().isEmpty()) continue;
+      if (!at(m, pt)) continue;
+      int w = font.width(m.label()), x = Math.round(pt[0]) + (m.big() ? 9 : 7), y = Math.round(pt[1]) - 4;
+      if (x < 6 || y < 28 || x + w > width - 6 || y > height - 22) continue;
+      boolean clash = false;
+      for (int k = 0; k < n; k += 4) if (x < taken[k + 2] && x + w > taken[k] && y < taken[k + 3] && y + 9 > taken[k + 1]) clash = true;
+      if (clash) continue;
+      if (n + 4 <= taken.length) {
+        taken[n++] = x - 1;
+        taken[n++] = y - 1;
+        taken[n++] = x + w + 1;
+        taken[n++] = y + 10;
+      }
+      g.text(font, m.label(), x, y, 0xfff4e8cc, true);
+      shown++;
     }
   }
 

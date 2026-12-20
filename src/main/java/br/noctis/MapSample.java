@@ -70,26 +70,26 @@ final class MapSample {
     if (id == 0) return 0xff2a2430;
     int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
     int grey = (r * 30 + g * 59 + b * 11) / 100;
-    // 18 percent toward the grey, then 14 percent toward a warm sepia
-    r = r + (grey - r) * 18 / 100;
-    g = g + (grey - g) * 18 / 100;
-    b = b + (grey - b) * 18 / 100;
-    r = r + (222 - r) * 14 / 100;
-    g = g + (196 - g) * 14 / 100;
-    b = b + (150 - b) * 14 / 100;
+    // 42 percent toward the grey, a touch darker, then 20 percent toward a warm sepia: the land of an old painted map, not lime and neon
+    r = (r + (grey - r) * 42 / 100) * 92 / 100;
+    g = (g + (grey - g) * 42 / 100) * 92 / 100;
+    b = (b + (grey - b) * 42 / 100) * 92 / 100;
+    r = r + (214 - r) * 20 / 100;
+    g = g + (190 - g) * 20 / 100;
+    b = b + (146 - b) * 20 / 100;
     return 0xff000000 | r << 16 | g << 8 | b;
   }
 
   /** Water: a deep blue-green fading to a paler shallow colour by depth (0 to 40 blocks). */
   static int waterColor(int depth) {
     int d = Math.clamp(depth, 0, 40);
-    int r = 78 - d * 50 / 40, g = 128 - d * 70 / 40, b = 150 - d * 60 / 40;
+    int r = 92 - d * 52 / 40, g = 126 - d * 66 / 40, b = 138 - d * 56 / 40;
     return 0xff000000 | r << 16 | g << 8 | b;
   }
 
   /** The colour of a sample before light: its ground colour, or the water tinted by the bed. */
   static int base(int s) {
-    if (!known(s)) return 0xff0b0810;
+    if (!known(s)) return 0xff15110e;
     if (!water(s)) return PALETTE[color(s)];
     int w = waterColor(depth(s)), bed = PALETTE[color(s)];
     int t = Math.max(0, 40 - depth(s)) * 22 / 40; // up to 22 percent of the bed shows through shallow water

@@ -138,7 +138,77 @@ final class AtlasShowcase {
       long dt = System.nanoTime() - c0;
       System.out.println("NOCTIS ATLAS CLOSED resident=" + MapScreen.resident() + " per tick " + (dt / n) + " ns (map capture step and the free check; the sweep every 20th tick included)");
     }
-    if (time == open + 295) mc.stop();
+    // ---- the benchmark: wall clock over counters, vsync off, the same view turning every frame; one pass per quality
+    int b0 = open + 295;
+    if (time == b0) {
+      mc.options.enableVsync().set(false);
+      mc.options.framerateLimit().set(260);
+      mc.setScreen(null);
+      Showcase.run(mc, p -> p.teleportTo(p.level(), 40.5, 150, 60.5, java.util.Set.of(), 20, 30, true));
+    }
+    if (time == b0 + 20) benchStart(mc);
+    if (time == b0 + 120) benchReport(mc, "world, compass only");
+    var qs = AtlasConfig.Quality.values();
+    for (int i = 0; i < qs.length; i++) {
+      int t = b0 + 130 + i * 260;
+      if (time == t) {
+        System.gc();
+        heap0 = used();
+        AtlasConfig.MAP_QUALITY.set(qs[i]);
+        mc.setScreen(new MapScreen());
+        MapScreen.spin = 0f;
+      }
+      if (time == t + 5 && mc.screen instanceof MapScreen m) {
+        m.cam.x = 40;
+        m.cam.z = 60;
+        m.cam.pitch = 48;
+        m.cam.dist = 380;
+        m.cam.touch();
+      }
+      if (time == t + 90 && mc.screen instanceof MapScreen m) {
+        MapScreen.spin = 0.6f;
+        benchStart(mc);
+      }
+      if (time == t + 230 && mc.screen instanceof MapScreen m) {
+        benchReport(mc, "map " + qs[i]);
+        MapScreen.spin = 0f;
+        System.out.println("NOCTIS ATLAS BENCH " + qs[i] + " draw " + m.stats());
+        var tiles = MapScreen.sharedTiles();
+        System.out.println("NOCTIS ATLAS BENCH " + qs[i] + " tiles " + (tiles == null ? "none" : tiles.stats()) + "; java heap +" + (used() - heap0) / 1024 + " KB while open");
+        mc.setScreen(null);
+      }
+    }
+    if (time == b0 + 130 + qs.length * 260 + 140) {
+      System.out.println("NOCTIS ATLAS BENCH after closing: resident=" + MapScreen.resident() + ", java heap +" + (used() - heap0) / 1024 + " KB over the last start");
+      mc.stop();
+    }
+  }
+
+  static long heap0, wall0, frames0, mapFrames0, cFrames0, cNanos0, cAlloc0, cRef0, cRefN0;
+
+  static long used() {
+    var rt = Runtime.getRuntime();
+    return rt.totalMemory() - rt.freeMemory();
+  }
+
+  static void benchStart(Minecraft mc) {
+    CompassHud.profile = true;
+    wall0 = System.nanoTime();
+    mapFrames0 = MapScreen.frames;
+    cFrames0 = CompassHud.profFrames;
+    cNanos0 = CompassHud.profNanos;
+    cAlloc0 = CompassHud.profAlloc;
+    cRef0 = CompassHud.profRefreshes;
+    cRefN0 = CompassHud.profRefreshNanos;
+  }
+
+  static void benchReport(Minecraft mc, String label) {
+    double secs = (System.nanoTime() - wall0) / 1e9;
+    long mf = MapScreen.frames - mapFrames0, cf = CompassHud.profFrames - cFrames0, ref = CompassHud.profRefreshes - cRef0;
+    String line = String.format("NOCTIS ATLAS BENCH %s: %.1f s, map frames %d (%.0f per second, %.2f ms each)", label, secs, mf, mf / secs, mf == 0 ? 0 : 1000 * secs / mf);
+    if (cf > 0)
+      line += String.format("; compass frames %d: %.0f ns and %.1f bytes allocated a frame (draw only, whole layer), refresh %d times, %.1f us each", cf, (CompassHud.profNanos - cNanos0) / (double) cf, (CompassHud.profAlloc - cAlloc0) / (double) cf, ref, ref == 0 ? 0 : (CompassHud.profRefreshNanos - cRefN0) / 1000.0 / ref);
+    System.out.println(line);
   }
 
   static void tick(Minecraft mc, int time) {
@@ -191,6 +261,20 @@ final class AtlasShowcase {
       });
     if (time == 160) DialogueClient.open();
     if (time == 200) Showcase.shot(mc, "atlas_journal");
-    if (time == 210) mc.stop();
+    // the experience bar against the vanilla Locator Bar: survival, ten levels, and a mob that transmits a waypoint (the thing that makes vanilla show the locator)
+    if (time == 205) mc.setScreen(null);
+    if (time == 210)
+      Showcase.run(mc, p -> {
+        p.setGameMode(GameType.SURVIVAL);
+        p.giveExperienceLevels(12);
+        p.teleportTo(p.level(), .5, -60, .5, java.util.Set.of(), 10, 4, true);
+        var s = p.level().getServer();
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "execute at @p run summon minecraft:zombie ^ ^ ^6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:waypoint_transmit_range\",base:200}]}");
+      });
+    if (time == 260) {
+      System.out.println("NOCTIS ATLAS LOCATOR waypoints=" + mc.player.connection.getWaypointManager().hasWaypoints() + " level=" + mc.player.experienceLevel);
+      Showcase.shot(mc, "atlas_hud_survival");
+    }
+    if (time == 265) mc.stop();
   }
 }

@@ -67,11 +67,12 @@ final class MapCamera {
       proj.setOrtho(-half * aspect, half * aspect, -half, half, -far(), far());
     } else proj.setPerspective((float) Math.toRadians(fov), aspect, near(), far());
     model.identity().scale(1f, ex, 1f);
-    vp.set(proj).mul(view).mul(model);
+    // projection and picking work in the stretched space (heights times the exaggeration); only the mesh, which holds raw heights, takes the model matrix
+    vp.set(proj).mul(view);
     inv.set(vp).invert();
   }
 
-  /** The matrix that takes a vertex of the mesh to clip space: projection, view and the height stretch. */
+  /** The matrix that takes a point of the stretched space (x, height times the exaggeration, z) to clip space: projection and view. Used to cull tiles and to project markers. */
   Matrix4f viewProjection() {
     update();
     return vp;

@@ -44,13 +44,36 @@ final class CompassHud {
   private static String foundLine = "";
   private static long foundShown = Long.MIN_VALUE;
 
+  // ---- counters for the benchmark (docs/ATLAS.md section 6); off unless the capture client turns them on, then two clock reads a frame
+  static boolean profile;
+  static long profFrames, profNanos, profAlloc, profRefreshes, profRefreshNanos;
+  private static com.sun.management.ThreadMXBean mx;
+
   /** Called on the layer; {@code partial} is the frame's fraction of a tick. */
   static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {
+    if (profile) {
+      if (mx == null) mx = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+      long id = Thread.currentThread().threadId(), a0 = mx.getThreadAllocatedBytes(id), t0 = System.nanoTime();
+      drawFrame(g, delta);
+      profNanos += System.nanoTime() - t0;
+      profAlloc += mx.getThreadAllocatedBytes(id) - a0;
+      profFrames++;
+    } else drawFrame(g, delta);
+  }
+
+  private static void drawFrame(GuiGraphicsExtractor g, DeltaTracker delta) {
     var mc = Minecraft.getInstance();
     if (!visible(mc)) return;
     var p = mc.player;
     long now = mc.level.getGameTime();
-    if (now - refreshed >= 4 || now < refreshed || AtlasClient.version != seen) refresh(mc, now);
+    if (now - refreshed >= 4 || now < refreshed || AtlasClient.version != seen) {
+      long r0 = profile ? System.nanoTime() : 0;
+      refresh(mc, now);
+      if (profile) {
+        profRefreshes++;
+        profRefreshNanos += System.nanoTime() - r0;
+      }
+    }
     if (tex == null) return;
     float partial = delta.getGameTimeDeltaPartialTick(false);
     float yaw = p.getViewYRot(partial);
@@ -127,14 +150,21 @@ final class CompassHud {
       a = a * (half - Math.abs(off) + 2) / (CompassMath.FADE + 2);
       if (a < 16) return;
     }
-    int cell = big[i] ? CB : CS;
-    int x = x0 + w / 2 + off - cell / 2, y = y0 + H + 1;
+    // the mark sits on the strip, centred on its height, and grows smoothly as you come near: 9 px far away, 15 px within 48 blocks
+    // (from the small sheet below 12 px, from the big one above, so the pixels stay crisp)
+    float near01 = Math.clamp((160f - Math.max(dist[i], 0)) / 112f, 0f, 1f);
+    int size = i == focusIndex ? CB : CS + Math.round((CB - CS) * near01);
+    boolean bigSheet = size >= 12;
+    int cell = bigSheet ? CB : CS;
+    int x = x0 + w / 2 + off - size / 2, y = y0 + (H - size) / 2 + 1;
     int tint = CompassMath.withAlpha(color[i], clamped ? 200 : a);
     int ic = icon[i];
-    g.blit(RenderPipelines.GUI_TEXTURED, big[i] ? BIG : SMALL, x, y, ic * cell, 0, cell, cell, big[i] ? SHEET_B : SHEET_S, cell, tint);
+    // a soft dark disc behind the mark keeps it readable over snow and clouds
+    g.fill(x + 1, y + size / 2 - 1, x + size - 1, y + size / 2 + 2, CompassMath.withAlpha(0xff000000, a / 5));
+    g.blit(RenderPipelines.GUI_TEXTURED, bigSheet ? BIG : SMALL, x, y, ic * cell, 0, size, size, cell, cell, bigSheet ? SHEET_B : SHEET_S, cell, tint);
     if (i == focusIndex && !focusText.isEmpty()) {
       var font = Minecraft.getInstance().font;
-      g.centeredText(font, focusText, x + cell / 2, y + cell + 1, CompassMath.withAlpha(0xffe9d9b8, a));
+      g.centeredText(font, focusText, x + size / 2, y0 + H + 2, CompassMath.withAlpha(0xffe9d9b8, a));
     }
   }
 
