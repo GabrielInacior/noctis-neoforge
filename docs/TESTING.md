@@ -1,5 +1,18 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 16: weak woods, brick motifs, pressed metal (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round16-woods.png`, `-stone.png`, `-metal.png`, `-soft.png`, before | now with 3 x 3 walls at 3x) and in a real client (`-PnoctisShowcase=tex5`, `round16-planks-ingame.png`, `-bricks-ingame.png`, `-metal-ingame.png`, view mirrored, top row ours in reverse order, vanilla underneath): 36 faces redrawn; verdicts in `docs/EYE_LEDGER.csv`.
+- [x] Reproducible: `python tools/tex16_wood.py`, `tex16_stone.py`, `tex16_metal.py` and `tex16_soft.py` run twice give identical PNGs. `python tools/check.py` (density warning harmless), `i18n_check.py` (pt_br 0 errors), `guide_check.py` and `./gradlew build` pass; the JAR holds no Showcase or Preview class.
+- [x] Measured: `tools/tex_edges.py` 114 to 99 framed; `tools/compare.py` blocks PASS 487 to 491 (6 gained, 2 lost), items unchanged.
+- [ ] The five weak faces (decor_oak, decor_marble, decor_gold, vermilion_block, salon_plank_rough) on a built wall at 1:1; redraw if they stay weak.
+- [ ] Court metals (dawn, frost, arcanum) on pinnacles, braziers, capitals and pews; decor_gold, decor_brass, decor_silver, decor_blackiron and salon_copper on bookcases, wells, crucibles and the forge hearth (swatches judged on sheets only).
+- [ ] salon_ashen_carpet as a floor, decor_violet on its furniture, alchemists_bench_stone on the bench, hemomancy_gold on the table.
+- [ ] A moonhowl, strigoi, arcanum, dawn, thornhide and sun-tile house wall at distance and in torch light (mica flecks, blood in the mortar, the cut rune).
+- [ ] A bjorn and a dawn pinnacle at 1:1 for the paw and the gold thread (court ashlars are only on small models).
+- [ ] Triage not redrawn: coffin trims, rug centres, sign plates, sarcophagus and mirror monolith faces, blood basin top, crypt_rune_base (frames that are the object); say if one should be a seamless face.
+- [ ] Re-run `python tools/compare.py` after any further face.
+
 ## Texture round 15: planks, court ashlars, stone faces (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round15-planks-sheet-1..2.png`, `-ashlar-sheet-1..2.png`, `-stone-sheet.png`, before-after tiled 3 x 3): ten planks with different structure, 12 court ashlars with 12 different bonds and no plaque, six stone faces without a frame; compared one by one beside polished_andesite, stone_bricks, quartz, calcite, oak, spruce, birch, dark oak and pale oak.
