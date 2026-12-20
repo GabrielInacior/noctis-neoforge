@@ -14,8 +14,10 @@ HERE = Path(__file__).resolve().parent
 
 
 class Lore:
-    def __init__(self, sid, signs, books, lines=None):
+    def __init__(self, sid, signs, books, lines=None, notes=None):
+        """notes: {layer theme: [sign ids]}: the small notices (bed numbers, orders, warnings) that run_spec hangs on the walls of every room of that theme."""
         self.sid, self.signs, self.books, self.lines = sid, signs, books, lines or {}
+        self.notes = notes or {}
         self.prefix = f'noctis.misc.{sid}.'
 
     def sign_keys(self, sid):

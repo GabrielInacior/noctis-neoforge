@@ -343,49 +343,62 @@ def dress_cistern(kit, P):
     for x in range(CX1 + 3, CX2, 4):
         if abs(x - cx) > 1:
             lamps += hang(t, x, cz, top)
-    # landings: four 5x5 platforms in the corners, each a store with a job
-    landings = [((CX1 + 1, CZ1 + 1, CX1 + 5, CZ1 + 5), 'sluice'), ((CX2 - 5, CZ1 + 1, CX2 - 1, CZ1 + 5), 'stores'), ((CX1 + 1, CZ2 - 5, CX1 + 5, CZ2 - 1), 'diver'), ((CX2 - 5, CZ2 - 5, CX2 - 1, CZ2 - 1), 'lamp')]
+    # landings: four 9x7 platforms in the corners, each a store with a job, lit by lanterns on chains, lamp posts and braziers (the first version was 5x5 and dim)
+    W, D = 9, 7
+    landings = [((CX1 + 1, CZ1 + 1, CX1 + W, CZ1 + D), 'sluice'), ((CX2 - W, CZ1 + 1, CX2 - 1, CZ1 + D), 'stores'),
+                ((CX1 + 1, CZ2 - D, CX1 + W, CZ2 - 1), 'diver'), ((CX2 - W, CZ2 - D, CX2 - 1, CZ2 - 1), 'lamp')]
     for rect, kind in landings:
         x1, z1, x2, z2 = rect
         for x in range(x1, x2 + 1):
             for z in range(z1, z2 + 1):
                 if t.at(x, DY, z) == 'water':
                     t.put(x, DY, z, 'polished_blackstone_bricks' if (x + z) % 2 else 'stone_bricks')
-        # a short bridge from the landing to the nearest arm
+        # a two-wide bridge from the landing to the nearest arm
         if kind in ('sluice', 'diver'):
             xs = range(x2 + 1, cx - 1)
         else:
             xs = range(cx + 2, x1)
         zc = (z1 + z2) // 2
         for x in xs:
-            for dz in (0,):
-                if t.at(x, DY, zc) == 'water':
-                    t.put(x, DY, zc, 'polished_blackstone_bricks')
+            for dz in (0, 1):
+                if t.at(x, DY, zc + dz) == 'water':
+                    t.put(x, DY, zc + dz, 'polished_blackstone_bricks')
         z = kit.zone(rect, DY, 'cistern_' + kind, h=8)
         zones.append(z)
         if kind == 'sluice':
-            kit.scatter(z, have_all(['street_barrel_stack', 'weapon_rack', 'gothic_candelabra']), 4, seed=1)
-            for dx, dz in ((1, 1), (3, 3)):
+            kit.scatter(z, have_all(['street_barrel_stack', 'weapon_rack', 'gothic_candelabra', 'dawn_ammunition_crates']), 6, seed=1)
+            for dx, dz in ((2, 2), (6, 4)):
                 z.put(x1 + dx, z1 + dz, 'grindstone|face=floor,facing=north')
+            kit.islands(z, ['barrels', 'lamp', 'crates'], pitch=3, inset=2, seed=11)
             kit.lectern_in(z, x1 + 3, z1, 'south', "A Cistern Keeper's Notes", 'Hob Tillet', L.book_keys('cistern'))
             kit.sign(x1 + 2, DY + 3, z1 - 1, 'south', L.sign_keys('sluice'), 'dark_oak') if not isair(t.at(x1 + 2, DY + 3, z1 - 1)) else None
         elif kind == 'stores':
-            kit.scatter(z, have_all(['street_crate_stack', 'street_barrel_stack', 'street_sack_pile', BARREL]), 6, seed=2)
+            kit.scatter(z, have_all(['street_crate_stack', 'street_barrel_stack', 'street_sack_pile', BARREL]), 9, seed=2)
+            kit.islands(z, ['crates', 'barrels', 'lamp', 'brazier'], pitch=3, inset=2, seed=12)
             kit.chest(z, 'cistern_store', near=(x2, z1), barrel=True)
         elif kind == 'diver':
-            kit.scatter(z, have_all(['skeleton_remains', 'bone_pile', 'crypt_urn']), 3, seed=3)
+            kit.scatter(z, have_all(['skeleton_remains', 'bone_pile', 'crypt_urn', 'scattered_bones']), 6, seed=3)
+            kit.islands(z, ['lamp', 'ossuary', 'brazier', 'grave'], pitch=3, inset=2, seed=13)
             kit.chest(z, 'diver', near=(x1, z2))
             kit.lectern_in(z, x1 + 2, z2, 'north', "A Diver's Last Page", 'Unsigned', L.book_keys('diver'))
         else:
-            kit.scatter(z, have_all(['gothic_candelabra', 'street_crate_stack', BARREL]), 4, seed=4)
+            kit.scatter(z, have_all(['gothic_candelabra', 'street_crate_stack', BARREL, 'bloodfire_brazier']), 7, seed=4)
+            kit.islands(z, ['lamp', 'candelabra', 'crates', 'brazier'], pitch=3, inset=2, seed=14)
             kit.chest(z, 'cistern_store', near=(x1, z1), barrel=True)
-        hang(t, (x1 + x2) // 2, (z1 + z2) // 2, DY + 10)
+        for px, pz in (((x1 + x2) // 2, (z1 + z2) // 2), (x1 + 2, z1 + 2), (x2 - 2, z2 - 2)):
+            hang(t, px, pz, DY + 10, soul=False)
         kit.layers(z, 'service', density=.08, webs=False, frames=0, seed=7)
+    # tools/walk_check.py: the diver's cache (a chest in a 3 x 3 x 3 flooded pit under the west landing, x 72..74, z 52..54, y 9..11) was shut in by the landing
+    # floor. A two-wide well in the floor, flush with it, lets a swimmer dive to the chest.
+    for x in (73, 74):
+        for y in (12,):
+            if t.at(x, y, 53) not in (None, 'air', 'water'):
+                t.put(x, y, 53, 'water')
     return zones
 
 
-def hang(t, x, z, top):
-    """A chain from the ceiling and a lantern at its foot, over the causeway."""
+def hang(t, x, z, top, soul=True):
+    """A chain from the ceiling and a lantern at its foot, over the causeway (a soul lantern) or a landing (a plain lantern, light 15)."""
     y = top
     while y < top + 6 and isair(t.at(x, y, z)):
         y += 1
@@ -396,5 +409,5 @@ def hang(t, x, z, top):
             return 0
     for yy in range(y - 1, y - 4, -1):
         t.put(x, yy, z, 'iron_chain|axis=y')
-    t.put(x, y - 4, z, 'soul_lantern|hanging=true')
+    t.put(x, y - 4, z, ('soul_lantern' if soul else 'lantern') + '|hanging=true')
     return 1

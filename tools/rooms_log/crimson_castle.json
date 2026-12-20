@@ -8,9 +8,9 @@
    "z2": 38,
    "y1": 39,
    "y2": 48,
-   "pieces": 59,
-   "asked": 62,
-   "undone": 3
+   "pieces": 61,
+   "asked": 63,
+   "undone": 2
   },
   {
    "kind": "gallery",
@@ -20,9 +20,9 @@
    "z2": 65,
    "y1": 39,
    "y2": 48,
-   "pieces": 57,
+   "pieces": 59,
    "asked": 62,
-   "undone": 5
+   "undone": 3
   },
   {
    "kind": "gallery",
@@ -45,8 +45,8 @@
    "y1": 39,
    "y2": 48,
    "pieces": 45,
-   "asked": 49,
-   "undone": 4
+   "asked": 50,
+   "undone": 5
   },
   {
    "kind": "stair_hall",
@@ -68,8 +68,8 @@
    "z2": 44,
    "y1": 48,
    "y2": 57,
-   "pieces": 69,
-   "asked": 78,
+   "pieces": 67,
+   "asked": 76,
    "undone": 9
   },
   {
@@ -80,9 +80,9 @@
    "z2": 65,
    "y1": 48,
    "y2": 57,
-   "pieces": 130,
-   "asked": 131,
-   "undone": 1
+   "pieces": 127,
+   "asked": 129,
+   "undone": 2
   },
   {
    "kind": "stair_hall",
@@ -92,9 +92,9 @@
    "z2": 44,
    "y1": 48,
    "y2": 57,
-   "pieces": 9,
-   "asked": 11,
-   "undone": 2
+   "pieces": 7,
+   "asked": 10,
+   "undone": 3
   },
   {
    "kind": "war_room",
@@ -104,9 +104,9 @@
    "z2": 44,
    "y1": 48,
    "y2": 57,
-   "pieces": 63,
-   "asked": 66,
-   "undone": 3
+   "pieces": 61,
+   "asked": 65,
+   "undone": 4
   },
   {
    "kind": "library",
@@ -116,9 +116,9 @@
    "z2": 58,
    "y1": 48,
    "y2": 57,
-   "pieces": 95,
-   "asked": 103,
-   "undone": 8
+   "pieces": 90,
+   "asked": 101,
+   "undone": 11
   },
   {
    "kind": "map_room",
@@ -128,9 +128,9 @@
    "z2": 65,
    "y1": 48,
    "y2": 57,
-   "pieces": 25,
-   "asked": 29,
-   "undone": 4
+   "pieces": 22,
+   "asked": 28,
+   "undone": 6
   },
   {
    "kind": "study",
@@ -140,8 +140,8 @@
    "z2": 65,
    "y1": 48,
    "y2": 57,
-   "pieces": 15,
-   "asked": 18,
+   "pieces": 14,
+   "asked": 17,
    "undone": 3
   },
   {
@@ -164,9 +164,9 @@
    "z2": 44,
    "y1": 57,
    "y2": 66,
-   "pieces": 73,
-   "asked": 79,
-   "undone": 6
+   "pieces": 68,
+   "asked": 78,
+   "undone": 10
   },
   {
    "kind": "dressing_room",
@@ -176,8 +176,8 @@
    "z2": 56,
    "y1": 57,
    "y2": 66,
-   "pieces": 25,
-   "asked": 25,
+   "pieces": 24,
+   "asked": 24,
    "undone": 0
   },
   {
@@ -188,9 +188,9 @@
    "z2": 62,
    "y1": 57,
    "y2": 66,
-   "pieces": 9,
+   "pieces": 7,
    "asked": 11,
-   "undone": 2
+   "undone": 4
   },
   {
    "kind": "bedchamber",
@@ -200,9 +200,9 @@
    "z2": 65,
    "y1": 57,
    "y2": 66,
-   "pieces": 68,
-   "asked": 70,
-   "undone": 2
+   "pieces": 60,
+   "asked": 69,
+   "undone": 9
   },
   {
    "kind": "marshal",
@@ -212,9 +212,9 @@
    "z2": 44,
    "y1": 57,
    "y2": 66,
-   "pieces": 55,
-   "asked": 59,
-   "undone": 4
+   "pieces": 50,
+   "asked": 57,
+   "undone": 7
   },
   {
    "kind": "counting_house",
@@ -224,9 +224,9 @@
    "z2": 44,
    "y1": 57,
    "y2": 66,
-   "pieces": 16,
-   "asked": 18,
-   "undone": 2
+   "pieces": 13,
+   "asked": 17,
+   "undone": 4
   },
   {
    "kind": "strongroom",
@@ -236,9 +236,9 @@
    "z2": 49,
    "y1": 57,
    "y2": 66,
-   "pieces": 30,
-   "asked": 32,
-   "undone": 2
+   "pieces": 27,
+   "asked": 31,
+   "undone": 4
   },
   {
    "kind": "treasury",
@@ -248,9 +248,9 @@
    "z2": 65,
    "y1": 57,
    "y2": 66,
-   "pieces": 61,
-   "asked": 63,
-   "undone": 2
+   "pieces": 60,
+   "asked": 61,
+   "undone": 1
   },
   {
    "kind": "nave",
@@ -260,9 +260,9 @@
    "z2": 91,
    "y1": 30,
    "y2": 42,
-   "pieces": 128,
-   "asked": 129,
-   "undone": 1
+   "pieces": 125,
+   "asked": 127,
+   "undone": 2
   },
   {
    "kind": "sacristy",
@@ -273,8 +273,8 @@
    "y1": 30,
    "y2": 42,
    "pieces": 35,
-   "asked": 38,
-   "undone": 3
+   "asked": 37,
+   "undone": 2
   },
   {
    "kind": "reliquary",
@@ -284,9 +284,9 @@
    "z2": 99,
    "y1": 30,
    "y2": 42,
-   "pieces": 29,
-   "asked": 29,
-   "undone": 0
+   "pieces": 26,
+   "asked": 28,
+   "undone": 2
   },
   {
    "kind": "stair_room",
@@ -308,9 +308,9 @@
    "z2": 83,
    "y1": 30,
    "y2": 37,
-   "pieces": 41,
-   "asked": 43,
-   "undone": 2
+   "pieces": 37,
+   "asked": 41,
+   "undone": 4
   },
   {
    "kind": "armoury",
@@ -320,9 +320,9 @@
    "z2": 92,
    "y1": 30,
    "y2": 37,
-   "pieces": 27,
+   "pieces": 23,
    "asked": 29,
-   "undone": 2
+   "undone": 6
   },
   {
    "kind": "kitchen",
@@ -332,9 +332,9 @@
    "z2": 92,
    "y1": 30,
    "y2": 37,
-   "pieces": 21,
-   "asked": 28,
-   "undone": 7
+   "pieces": 19,
+   "asked": 27,
+   "undone": 8
   },
   {
    "kind": "barracks",
@@ -344,9 +344,9 @@
    "z2": 99,
    "y1": 30,
    "y2": 37,
-   "pieces": 21,
-   "asked": 26,
-   "undone": 5
+   "pieces": 19,
+   "asked": 25,
+   "undone": 6
   },
   {
    "kind": "larder",
@@ -356,9 +356,9 @@
    "z2": 99,
    "y1": 30,
    "y2": 37,
-   "pieces": 14,
-   "asked": 28,
-   "undone": 14
+   "pieces": 16,
+   "asked": 21,
+   "undone": 5
   },
   {
    "kind": "stair_room",
@@ -368,9 +368,9 @@
    "z2": 84,
    "y1": 37,
    "y2": 44,
-   "pieces": 6,
+   "pieces": 5,
    "asked": 6,
-   "undone": 0
+   "undone": 1
   },
   {
    "kind": "dormitory",
@@ -380,9 +380,9 @@
    "z2": 84,
    "y1": 37,
    "y2": 44,
-   "pieces": 56,
-   "asked": 60,
-   "undone": 4
+   "pieces": 50,
+   "asked": 59,
+   "undone": 9
   },
   {
    "kind": "sewing_room",
@@ -392,9 +392,9 @@
    "z2": 99,
    "y1": 37,
    "y2": 44,
-   "pieces": 51,
+   "pieces": 52,
    "asked": 59,
-   "undone": 8
+   "undone": 7
   },
   {
    "kind": "infirmary",
@@ -404,9 +404,9 @@
    "z2": 99,
    "y1": 37,
    "y2": 44,
-   "pieces": 43,
-   "asked": 48,
-   "undone": 5
+   "pieces": 39,
+   "asked": 46,
+   "undone": 7
   },
   {
    "kind": "cell_hall",
@@ -416,9 +416,9 @@
    "z2": 55,
    "y1": 12,
    "y2": 20,
-   "pieces": 114,
-   "asked": 125,
-   "undone": 11
+   "pieces": 116,
+   "asked": 123,
+   "undone": 7
   },
   {
    "kind": "crypt",
@@ -428,9 +428,9 @@
    "z2": 89,
    "y1": 12,
    "y2": 20,
-   "pieces": 159,
-   "asked": 162,
-   "undone": 3
+   "pieces": 155,
+   "asked": 163,
+   "undone": 8
   },
   {
    "kind": "vault",
@@ -440,9 +440,9 @@
    "z2": 89,
    "y1": 12,
    "y2": 20,
-   "pieces": 62,
-   "asked": 64,
-   "undone": 2
+   "pieces": 55,
+   "asked": 62,
+   "undone": 7
   },
   {
    "kind": "cache",
@@ -452,8 +452,8 @@
    "z2": 98,
    "y1": 12,
    "y2": 18,
-   "pieces": 18,
-   "asked": 20,
+   "pieces": 17,
+   "asked": 19,
    "undone": 2
   },
   {
@@ -796,49 +796,49 @@
    "kind": "cistern_sluice",
    "x1": 72,
    "z1": 32,
-   "x2": 76,
-   "z2": 36,
+   "x2": 80,
+   "z2": 38,
    "y1": 12,
    "y2": 20,
-   "pieces": 5,
-   "asked": 5,
-   "undone": 0
+   "pieces": 6,
+   "asked": 7,
+   "undone": 1
   },
   {
    "kind": "cistern_stores",
-   "x1": 94,
+   "x1": 90,
    "z1": 32,
    "x2": 98,
-   "z2": 36,
+   "z2": 38,
    "y1": 12,
    "y2": 20,
-   "pieces": 2,
-   "asked": 3,
+   "pieces": 4,
+   "asked": 5,
    "undone": 1
   },
   {
    "kind": "cistern_diver",
    "x1": 72,
-   "z1": 50,
-   "x2": 76,
+   "z1": 48,
+   "x2": 80,
    "z2": 54,
    "y1": 12,
    "y2": 20,
-   "pieces": 2,
-   "asked": 3,
-   "undone": 1
+   "pieces": 6,
+   "asked": 6,
+   "undone": 0
   },
   {
    "kind": "cistern_lamp",
-   "x1": 94,
-   "z1": 50,
+   "x1": 90,
+   "z1": 48,
    "x2": 98,
    "z2": 54,
    "y1": 12,
    "y2": 20,
-   "pieces": 0,
-   "asked": 0,
-   "undone": 0
+   "pieces": 5,
+   "asked": 6,
+   "undone": 1
   },
   {
    "kind": "courtyard",
@@ -884,7 +884,7 @@
    "z2": 56,
    "y1": 12,
    "y2": 20,
-   "pieces": 69,
+   "pieces": 71,
    "asked": 0,
    "undone": 0
   },
@@ -896,7 +896,7 @@
    "z2": 56,
    "y1": 12,
    "y2": 22,
-   "pieces": 5,
+   "pieces": 13,
    "asked": 1,
    "undone": 0
   },
@@ -908,7 +908,7 @@
    "z2": 90,
    "y1": 12,
    "y2": 20,
-   "pieces": 157,
+   "pieces": 155,
    "asked": 0,
    "undone": 0
   },
@@ -920,7 +920,7 @@
    "z2": 90,
    "y1": 12,
    "y2": 20,
-   "pieces": 56,
+   "pieces": 49,
    "asked": 0,
    "undone": 0
   }

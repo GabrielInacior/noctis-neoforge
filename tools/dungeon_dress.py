@@ -601,6 +601,10 @@ def dress(t, name):
     props = R.orient_props(t)
     spawn = R.spawner_dais(t, P)
     lamps = R.lamp_posts(t, P, style, soul=key in SOUL, thr=LIGHT_MIN.get(name, 1), spacing=6 if LIGHT_MIN.get(name, 1) > 1 else 8)
+    if getattr(t, 'kit', None) is not None:
+        t.kit.unshut()                 # a lamp post or a turned prop may have shut a container in again (tools/walk_check.py)
+    import spring_proof
+    spring_proof.apply(t, 'cave' if name == 'werewolf_den' else 'brick')     # no vanilla water or lava spring may start in our walls (tools/spring_proof.py)
     n_rooms = record(t, P, name) if D.CTX.get('v', 0) == 0 else 0
     t.dress_stats = dict(chests=chests, props=props, spawners=spawn, lamps=lamps, rooms=n_rooms, zones=len(P.zones))
     return P

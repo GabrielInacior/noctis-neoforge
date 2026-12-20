@@ -352,7 +352,7 @@ def kitchen(kit, z):
 
 def larder(kit, z):
     P = z.P
-    walls(kit, z, [BARREL, 'street_crate_stack', 'street_sack_pile', BARREL, 'vesper_hutch'], pitch=1)
+    walls(kit, z, [BARREL, 'street_crate_stack', 'street_sack_pile', BARREL, 'vesper_hutch'], pitch=2)
     kit.islands(z, ['barrels', 'crates', 'barrels'], pitch=3, inset=1, seed=23)
     kit.chest(z, 'larder', near=(z.x1, z.z1), barrel=True)
     kit.chest(z, 'cellar', near=(z.x2, z.z2), barrel=True)
@@ -478,10 +478,16 @@ def secret_cache(kit, z):
 
 THEME = dict(crypt='crypt', cell_hall='crypt', cache='crypt', vault='holy', kitchen='service', larder='service', barracks='war', armoury='war', guard_hall='war',
              war_room='war', marshal='war', strongroom='war', dormitory='service', courtyard='service', nave='holy', sacristy='holy', reliquary='holy', oratory='holy')
+NOTE_CAP, NOTE_AREA = 18, 13           # notes per room: area // 13, at most 18 (tools/dungeon_rich.wall_notes)
 DENSITY = dict(courtyard=.05, nave=.03, crypt=.05, cell_hall=.06, gallery=.04, great_hall=.05)
 
 
 def layer(kit, z, kind):
+    import dungeon_rich as DR
+    theme = THEME.get(kind, 'living')
+    if kind not in ('courtyard', 'gallery'):
+        DR.wall_notes(kit, z, L, theme, max(2, min(NOTE_CAP, len(z.cells()) // NOTE_AREA)), 'dark_oak' if theme != 'holy' else 'spruce', seed=z.x1 + z.z1)
+        DR.floor_notes(kit, z, L, theme, (len(z.cells()) // 30 if len(z.cells()) >= 60 else 0), 'dark_oak' if theme != 'holy' else 'spruce', seed=z.x1 + z.z1)
     return kit.layers(z, THEME.get(kind, 'living'), density=DENSITY.get(kind, .08), frames=1 if kind in ('courtyard',) else 2)
 
 
@@ -569,6 +575,9 @@ def keep_gallery(kit, P):
     fy = 39
     rects = [(45, 33, 83, 38), (45, 60, 83, 65), (45, 39, 53, 59), (75, 39, 83, 59)]
     zones = []
+    # the keep's middle wall (x 64) splits the gallery in two: an arched way through each strip (walk_check.py found the east half cut off)
+    kit.opening(64, 34, fy, 'z', 3, h=4, kind='arch')
+    kit.opening(64, 61, fy, 'z', 3, h=4, kind='arch')
     for r, name in zip(rects, ('north', 'south', 'west', 'east')):
         kit.beams(r, fy)
         z = kit.zone(r, fy, 'gallery')
@@ -598,8 +607,51 @@ def secret(kit):
     return [z]
 
 
+def keep_circulation(kit):
+    """The keep's way up and in, which the shell never finished (found by tools/walk_check.py, 19/12/2026): the first three steps of each of the three
+    storey flights (x 45-46 at y 30 and y 48, x 82-83 at y 39) were swallowed by a corner tower of the keep, and the foot of the flight stood inside the
+    tower, shut behind its two-block ring. The steps are laid again through the ring, a two-block doorway joins the stair hall to the foot of the
+    flight, and the throne hall's south wall gets the gate it was always supposed to have (boss arena, 5 wide)."""
+    t = kit.t
+    S = K.S
+    sb = 'polished_blackstone'
+    for fy, sx, ring in ((30, 45, (47, 48)), (39, 82, (80, 81)), (48, 45, (47, 48))):
+        for k in range(0, 4):
+            for w in (0, 1):
+                x, y, z = sx + w, fy + 1 + k, 34 + k
+                t.put(x, y, z, S.stairs(sb, 'south'))
+                if k:
+                    t.put(x, fy + k, z, 'polished_blackstone')
+                for hh in range(1, 4):
+                    t.put(x, y + hh, z, 'air')
+        for x in ring:
+            for y in range(fy + 1, fy + 4):
+                t.put(x, y, 34, 'air')
+        for w in (0, 1):            # the foot of the flight has a landing behind it (the audit, and a player turning back, must not step into the tower's hollow)
+            if t.at(sx + w, fy, 33) in (None, 'air'):
+                t.put(sx + w, fy, 33, sb)
+    # the stair hut over the way down to the crypt stood against the curtain wall with its only door (south) opening into the wall: a second door in its
+    # east wall, onto the bailey
+    for z in range(98, 101):
+        for y in range(G + 1, G + 5):
+            t.put(61, y, z, 'air')
+    for z in (97, 101):
+        for y in range(G + 1, G + 5):
+            t.put(61, y, z, 'polished_blackstone_bricks')
+    # the throne hall gate: south wall of the arena
+    for x in range(62, 67):
+        for y in range(G + 1, G + 6):
+            t.put(x, y, 63, 'air')
+    for x in (61, 67):
+        for y in range(G + 1, G + 6):
+            t.put(x, y, 63, 'polished_blackstone_bricks' if y < G + 5 else 'noctis:gloom_bricks')
+    for x in range(62, 67):
+        t.put(x, G + 6, 63, 'chiseled_polished_blackstone' if x in (62, 66) else 'polished_blackstone_bricks')
+
+
 def dress(t, P):
     kit = K.Kit(t, P)
+    keep_circulation(kit)
     zones = []
     gz, n_frames = keep_gallery(kit, P)
     zones += gz
@@ -620,5 +672,6 @@ def dress(t, P):
     for z in zones:
         z.finish()
     kit.hang()
+    kit.unshut()
     t.kit = kit
     kit.frames = n_frames

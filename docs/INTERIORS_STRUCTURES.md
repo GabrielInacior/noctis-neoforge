@@ -589,3 +589,34 @@ Castle: all four curtain towers and the barbican are lit and furnished on every 
 ### Not done / not verified
 
 Nobody played the structures: the treasury key opening the chests, loot rolling from a placed chest, guard posts spawning guards and the cracked walls breaking are verified only as data (GameTest `RichLootTest` rolls every table and tests the keys against the vanilla lock), not by walking. The generators' own lighting still leaves the cistern and tower stair shafts dim. Werewolf Den (cave-built, no room rectangles) needs a separate cave engine and was not touched. Vampire manors/cathedrals, Gehena keeps, hunter forts other than Gallows Hill remain at the older density (see the emptiness ranking). No "before" photographs of the fort and asylum exist; the numbers and the older `interiors-*.png` plan images are the only comparison.
+
+## Fourteenth batch: story carriers, walk test, light, six structures (20/12/2026, branch wt/structures2)
+
+Owner direction (20/12/2026): "structures must not lose to When Dungeons Arise, Dungeons and Taverns, YUNG's"; the gap measured after round 13 was story carriers (20, 17 and 28 per 1000 indoor cells against 75), light and reachability. This batch gives every touched structure its own identity (rooms, story, loot, one set piece), measured before and after with the same two tools, and a walk test that stops us claiming rooms nobody can reach. One structure per commit. Commits: castle (with the shared engine), gallows_fort, plague_asylum, werewolf_den, blood_citadel, black_cathedral.
+
+### Engine and tools added in this batch
+
+- `python tools/walk_check.py <id>... [--json out] [--verbose]` stitches the jigsaw pieces (`audit_structures.Scene`), opens the secret walls named in `SECRET` (cracked blocks a pickaxe breaks), floods the standing cells from `ENTRANCE` with the walking rule of the audit (steps of one block, stairs and slabs climb, doors, trapdoors and ladders pass, iron bars and fences stop) and fails when a named room (`NAMED`), any logged room or any chest, barrel or lectern has no reached cell beside it (water cells touching a reached cell count for swimmers). Coordinates are template coordinates; a grid that starts left of the start piece (blood_citadel) is shifted. `ROCK_OPEN` turns the audit's "unwritten cell under something solid is rock" model off for structures that stand on lava or open ground. It is a model of walking: no keys, no levers, no jumps over gaps, doors counted open.
+- `Kit.unshut()` (`tools/castle_kit.py`): a chest, barrel or lectern with no standing cell beside it loses its furniture neighbours (not tile blocks, doors, windows or bars, and the stack above them); a plain barrel that stays shut is removed. Called after `kit.hang()` in `dungeon_rich.enrich` and again in `dungeon_dress.dress` after the lamp posts (a lamp post had shut containers in again).
+- `Kit.post_sign()` (standing placards on a full block: a sign on a post, for caves and open halls), `dungeon_rich.wall_notes()` (scans every free wall cell of a zone, signs at least three cells apart, a deck of note ids so no room repeats a text) and `floor_notes()` (placards on free cells that touch a wall or a piece, four cells apart). Themes (`war`, `service`, `holy`, `crypt`, `living`) come from each profile's `Lore(..., notes={theme: [sign ids]})`; counts come from the zone area (`area // 12` wall notes, up to 22; `area // 30` placards from 60 cells).
+- `dungeon_rich.thin_lights(t, gap)` with a profile's `LANTERN_GAP` removes hanging lanterns closer than `gap` cells (the asylum had hundreds); the spec keys `clear` (take away the generator's first furniture layer) and `walls2` (a second wall sequence) exist for rooms the generator dressed with the wrong things.
+- Measuring: `python tools/structure_benchmark.py <label> <folder> [--min-indoor N]` (committed templates were extracted with `git archive HEAD <folder>` into a scratch directory outside the repository for the "before" numbers) and `python tools/emptiness.py <id>`.
+- `tools/spring_proof.py`: rewrites wall and ceiling blocks that vanilla's fluid springs could turn into a fluid source. A precaution; it did not remove the unexplained water seen in the werewolf den and the black cathedral's treasury.
+- `CastleWalk` (preview only): lists the pieces of the found start (`NOCTIS PIECES n`) and, with `NOCTIS_WATER_PROBE=1`, prints every water block inside the piece boxes (`NW x y z S|F block`), to compare with a template.
+
+### Crimson Castle (crimson_castle; Countess Maren, Overworld)
+
+What changed: about thirty more notices (`tools/castle_lore.py`, themes war, service, holy, crypt, living) hung by `castle_maren.layer` on every room (`area // 13`, up to 18) plus standing placards in the big ones; the cistern landings are 9 x 7 with 2-wide bridges and three chain lamps each, and a 2-wide well of water at x 73..74, z 53 over the diver's cache pit so the cache can be reached swimming; defects found by the walk test: the keep's stair flights were swallowed by the corner-tower ring, the arena's south wall was solid (gate x 62..66, z 63 opened), the gallery strips were split (arches at (64, 34) and (64, 61)), the hut's east door (x 61, z 98..100) opened into a wall, and the foot of keep flight 3 had air behind it (landing at (45..46, 48, 33)).
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 23.0 | 48.3 |
+| furnishing / decor / containers per 1000 (benchmark) | 85.3 / 165.4 / 8.1 | 82.2 / 164.3 / 8.8 |
+| lights per 1000 (benchmark) | 78.9 | 76.8 |
+| bare share (benchmark) | 32.5% | 31.9% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 90.7, 47, 344, 24.4%, 95.1 | 88.0, 46, 759, 23.7%, 95.3 |
+| `walk_check`: rooms reached, named targets, containers lost | 85 problems | 77 / 77, 31 / 31, 0 of 177 |
+
+Seen (client, seed 26012026, 12 cameras, `docs/gallery/struct-p3-castle-a.png`, `-b.png`): the great hall, library and treasury are lit and inhabited; the study is tight and furnished; the tower shows a sign, a ladder, lanterns and props; the arena gate opens onto the braziers of the arena; the four cistern landings are wide, checkered and lit but only three to five props each, the weakest rooms of the castle. The signs of the study showed their translation keys because `en_us.json` had not been regenerated at that moment; it is in this commit.
+
+Not verified: the diver's cache by swimming; the treasury key; walking the keep stairs in play.

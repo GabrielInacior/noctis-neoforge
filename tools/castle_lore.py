@@ -45,6 +45,48 @@ SIGNS = {
     'hall_door': (['The Throne', 'Hall', 'Knock, then', 'kneel'], ['O Salão', 'do Trono', 'Bata, depois', 'ajoelhe-se']),
 }
 
+# small notices hung at eye height in every room of a theme (tools/dungeon_rich.wall_notes); the castle's own voices: the steward's counting, the Marshal's
+# orders, the cook, the seamstresses, the plaster-room (docs/LORE.md: four hundred and seventeen faces)
+SIGNS.update({
+    'n_417': (['Cast no. 417', 'dried well.', 'Dust on Friday.'], ['Molde n.º 417', 'secou bem.', 'Espane na sexta.']),
+    'n_face': (['Do not look', 'a mask in', 'the eyes.'], ['Não encare', 'uma máscara', 'nos olhos.']),
+    'n_plaster': (['Plaster: nine', 'barrels. Again.'], ['Gesso: nove', 'tonéis. De novo.']),
+    'n_knock': (['Knock twice.', 'Then wait.'], ['Bata duas vezes.', 'Depois espere.']),
+    'n_dusk': (['Dinner at', 'dusk. Be', 'seated.'], ['Jantar ao', 'anoitecer. Esteja', 'sentado.']),
+    'n_wine': (['41 casks.', 'Who counted?'], ['41 barris.', 'Quem contou?']),
+    'n_candle': (['Candles: 300.', 'Not one more.'], ['Velas: 300.', 'Nem uma a mais.']),
+    'n_june': (['The sums have', 'not closed', 'since June.'], ['As contas não', 'fecham desde', 'junho.']),
+    'n_copy': (['One key, one', 'copy. Ask', 'neither.'], ['Uma chave, uma', 'cópia. Não', 'pergunte.']),
+    'n_rooks': (['Rooks hold', 'the wall.', 'Wolves, the road.'], ['Torres seguram', 'a muralha.', 'Lobos, a estrada.']),
+    'n_post': (['Post relief', 'at the bell.'], ['Troca de posto', 'ao sino.']),
+    'n_silver': (['No silver', 'past this', 'line.'], ['Sem prata', 'além desta', 'linha.']),
+    'n_whet': (['Whet your', 'own blade.'], ['Afie sua', 'própria lâmina.']),
+    'n_names': (['Give your name', 'at the gate.', 'It is kept.'], ['Dê seu nome', 'no portão.', 'Ele é guardado.']),
+    'n_cook': (['Do not ask', 'the cook', 'what is in it.'], ['Não pergunte', 'à cozinheira', 'o que leva.']),
+    'n_linen': (['Linen and', 'shrouds are', 'one order.'], ['Linho e', 'mortalhas são', 'uma encomenda.']),
+    'n_hush': (['Quiet hours', 'begin at', 'sundown.'], ['Silêncio', 'começa ao', 'pôr do sol.']),
+    'n_basin': (['Basin is for', 'hands. Only', 'hands.'], ['A bacia é para', 'mãos. Só', 'mãos.']),
+    'n_cellar': (['Cellar key', 'stays with', 'the cook.'], ['A chave da adega', 'fica com a', 'cozinheira.']),
+    'n_pray': (['She prays', 'to no one.', 'Do not ask.'], ['Ela reza', 'a ninguém.', 'Não pergunte.']),
+    'n_vesper': (['Saint Vesper,', 'keep the', 'dark kind.'], ['São Vesper,', 'guarde a', 'escuridão gentil.']),
+    'n_bones': (['They were', 'counted. They', 'are still ours.'], ['Foram', 'contados. Ainda', 'são nossos.']),
+    'n_dive': (['Third dive.', 'Do not drink', 'the water.'], ['Terceiro mergulho.', 'Não beba', 'a água.']),
+    'n_sit': (['Sit still.', 'The wax is', 'warm.'], ['Fique quieto.', 'A cera está', 'quente.']),
+    'n_ink': (['Mind the ink.', 'Maps are not', 'toys.'], ['Cuidado com a', 'tinta. Mapas', 'não são brinquedo.']),
+    'n_seal': (['Seals are', 'broken by', 'the owner.'], ['Selos só', 'quebram pelo', 'dono.']),
+    'n_pick': (['A cracked wall', 'is only a', 'wall.'], ['Parede rachada', 'é só uma', 'parede.']),
+    'n_empty': (['One frame is', 'still empty.'], ['Uma moldura', 'ainda está vazia.']),
+    'n_ledger': (['Items, not', 'excuses.'], ['Itens, não', 'desculpas.']),
+    'n_fire': (['Hearth out', 'before bed.'], ['Apague a lareira', 'antes de dormir.']),
+})
+notes = {
+    'war': ['n_rooks', 'n_post', 'n_silver', 'n_whet', 'n_names', 'n_pick', 'n_copy'],
+    'service': ['n_cook', 'n_linen', 'n_hush', 'n_basin', 'n_cellar', 'n_wine', 'n_candle', 'n_fire', 'n_plaster'],
+    'holy': ['n_pray', 'n_vesper', 'n_bones', 'n_candle', 'n_417'],
+    'crypt': ['n_bones', 'n_dive', 'n_417', 'n_vesper', 'n_face'],
+    'living': ['n_417', 'n_face', 'n_plaster', 'n_knock', 'n_dusk', 'n_june', 'n_copy', 'n_ink', 'n_seal', 'n_sit', 'n_empty', 'n_ledger', 'n_wine'],
+}
+
 # book id -> (title, author, [(English page, Portuguese page)])
 BOOKS = {
     'ledger': ("The Steward's Ledger", 'Osric Vane', [

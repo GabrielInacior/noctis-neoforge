@@ -1,5 +1,13 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures phase 3 (20/12/2026, branch wt/structures2)
+
+- **Implemented:** `tools/walk_check.py`, `Kit.unshut`, `Kit.post_sign`, note and placard engine, castle fixes (see CHANGELOG, "Structures phase 3").
+- **Observed (numbers):** `walk_check crimson_castle` OK (77 of 77 rooms, 31 of 31 named targets, 0 of 177 containers lost; 85 problems before the fixes); `audit_structures` 0 findings; `structure_benchmark` carriers 23.0 to 48.3 per 1000.
+- **Observed (client):** 12 spectator cameras of the castle (seed 26012026, chunk 297,500, `NOCTIS_SCAN_R` 1500): cistern landings lit but sparse, tower, study, treasury, hall, library, courtyard, arena gate. `docs/gallery/struct-p3-castle-a.png` and `-b.png`.
+- **Inferred:** the stair flights of the keep work for a player because the audit's stair rule is the vanilla one; the diver's cache is reachable by swimming (the walk test counts water beside a reached cell).
+- **To test in play:** walk from the barbican gate to the treasury with the marshal's key, to the study through the cracked wall, to the top of every tower, through the arena's south gate; swim to the diver's chest; read the signs (their text is English; pt_br is merged).
+
 ## OpenAI item icons (19/12/2026)
 
 - Implemented: 107 non-equipment icons replaced (tools/oai_picks.json), borders recoloured. Observed: inventory capture, 36 icons at 1:1.
