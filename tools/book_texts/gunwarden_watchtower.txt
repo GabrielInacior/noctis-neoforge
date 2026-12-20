@@ -157,7 +157,7 @@ PÓLVORA E PEDERNEIRA de reserva, e nada mais. Chumbo, pólvora, buchas. Se voc�
 
 === sill  [hall]
 title: The North Sill | O Peitoril Norte
-author: Mender Hettie Brant | Zeladora Hettie Brant
+author: Mender Hettie Brant | Hettie Brant, que conserta
 [en]
 THE NORTH SILL
 A cleaner's account, not to be read to the Marshal
@@ -183,9 +183,9 @@ I withdrew to the stairs. I am a mender. I mend. There are some things a person 
 KEEP your voice down. Sound carries to the pass, and some things in the pass are listening for it. If you must speak, speak to the sill. I do, sometimes. It is better than most of the men I have worked for.
 [pt]
 O PEITORIL NORTE
-O relato de uma zeladora, para não ser lido à Marechal
+O relato de quem zela, para não ser lido à Marechal
 
-Hettie Brant, zeladora da torre. Uma flor no peitoril norte. Não a mova. Espano ao redor. Toda zeladora que teve este posto espanou ao redor, e nenhuma foi mandada.
+Hettie Brant, que zela pela torre. Uma flor no peitoril norte. Não a mova. Espano ao redor. Quem teve este posto espanou ao redor, e ninguém foi mandado.
 ---
 AS FLORES são pequenas, azuis e brancas, e não murcham. Nunca vi trocadas, nem regadas, nem embrulhadas. As pétalas são iguais em dia seco e em dia molhado. Na geada se curvam, como os seres vivos, e de manhã se endireitaram.
 ---
@@ -201,13 +201,13 @@ A MARECHAL vem ao peitoril ao amanhecer, quando os outros tomam o desjejum.
 ---
 Fica muito quieta, olhando as flores. Uma vez a vi erguer uma mão, baixá-la e dizer uma palavra que soou como um nome.
 
-Recuei para a escada. Sou zeladora. Conserto. Há coisas que uma pessoa deve ficar livre para quebrar.
+Recuei para a escada. Eu conserto. Há coisas que uma pessoa deve ficar livre para quebrar.
 ---
 FALE BAIXO. O som chega ao desfiladeiro, e algumas coisas lá estão atentas a ele. Se precisar falar, fale ao peitoril. Eu falo, às vezes. É melhor do que a maioria dos homens para quem trabalhei.
 
 === kettle  [feast sleep]
 title: The Kettle Rota | A Escala da Chaleira
-author: Cook-gunner Maisie Coll | Cozinheira-atiradora Maisie Coll
+author: Cook-gunner Maisie Coll | Maisie Coll, da cozinha e do tiro
 [en]
 THE KETTLE ROTA
 Eat while it is quiet
@@ -235,7 +235,7 @@ If you are here for the winter, learn the kettle. It sings a note a quarter-tone
 A ESCALA DA CHALEIRA
 Coma enquanto está quieto
 
-Maisie Coll, cozinheira e atiradora, nessa ordem de dia e o inverso à noite. Coma enquanto está quieto. O chá está quente: não derrame no mapa. Durma leve. Acorde fácil. Beliche por turno. Botas calçadas.
+Maisie Coll, que cozinha e atira, nessa ordem de dia e o inverso à noite. Coma enquanto está quieto. O chá está quente: não derrame no mapa. Durma leve. Acorde fácil. Beliche por turno. Botas calçadas.
 ---
 O CHÁ. Dezessete xícaras de manhã, três delas para o telhado, deixadas no alto da escada e nunca vistas sendo levadas. As xícaras voltam lavadas. Parei de perguntar quem. O chá melhorou desde então.
 ---

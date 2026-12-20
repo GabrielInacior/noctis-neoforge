@@ -107,7 +107,7 @@ A dúvida vai ao capelão, não à muralha. Levei a minha ao capelão uma vez. E
 
 === drill  [war sleep]
 title: Drill and Bolt | Treino e Virote
-author: Sergeant Ottoline Brack | Sargento Ottoline Brack
+author: Sergeant Ottoline Brack | Ottoline Brack, de treino
 [en]
 DRILL AND BOLT
 Sergeant Brack's book for new hands
@@ -129,9 +129,9 @@ BUNKS are assigned, not chosen. Boots and bolts by the bunk. Dawn does not wait,
 LAST WORD. The men ask me what we are drilling for. I tell them, "For the day the drill is the only thing you remember." They think it is a rousing line. I mean it as a warning.
 [pt]
 TREINO E VIROTE
-O livro da Sargento Brack para recrutas
+O livro de Brack para recrutas
 
-Ottoline Brack, sargento de treino. Treino, depois jantar. Nunca o contrário. Prata à esquerda, aço à direita. Flechas contadas na entrada, contadas na saída.
+Ottoline Brack, que treina. Treino, depois jantar. Nunca o contrário. Prata à esquerda, aço à direita. Flechas contadas na entrada, contadas na saída.
 ---
 A MURALHA é a Ordem. Fique atrás dela. Descansar, preparar, firme. Quem faz as três ao mesmo tempo é sargento. Quem faz uma é sentinela. Quem não consegue ficar de pé procure o capelão.
 ---

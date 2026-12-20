@@ -37,7 +37,7 @@ Não o gesso. A parede da cozinha que dá para o ateliê tem uma película de p�
 
 === linen  [service]
 title: Linen and Shrouds | Linho e Mortalhas
-author: Seamstress Dorrit Maple | Costureira Dorrit Maple
+author: Seamstress Dorrit Maple | Dorrit Maple, da agulha
 [en]
 LINEN AND SHROUDS
 Sewing-room order book
@@ -61,7 +61,7 @@ I have wondered whether this is a message for me.
 LINHO E MORTALHAS
 Livro de encomendas da costura
 
-Dorrit Maple, costureira. Linho e mortalhas são uma só encomenda. Linho à esquerda. Mortalhas à direita. A encomenda é feita pela mesma mão.
+Dorrit Maple, da agulha. Linho e mortalhas são uma só encomenda. Linho à esquerda. Mortalhas à direita. A encomenda é feita pela mesma mão.
 ---
 ESTE TRIMESTRE. Lençóis, 40. Fronhas, 62. Toalhas para o Grande Salão, 18, cada uma com a pequena marca vermelha no canto que não devo explicar. Mortalhas, 14. As catorze foram cortadas no comprimento de pessoas que a casa não conheceu.
 ---
@@ -121,7 +121,7 @@ Deixei onde está, sob um pano limpo, e à noite o pano está dobrado para trás
 
 === casts  [living crypt]
 title: Dust the Casts on Friday | Espane os Moldes na Sexta
-author: Plasterer Cecily Marne | Gesseira Cecily Marne
+author: Plasterer Cecily Marne | Cecily Marne, do gesso
 [en]
 DUST THE CASTS ON FRIDAY
 Atelier of Casts, the plasterer's book
@@ -137,7 +137,7 @@ DO NOT look a mask in the eyes. Do not hold one to the light. The cold in the lo
 THE EMPTY FRAME is hers. Do not sit in it. I have prepared the plaster for her face three times. Each time she has come to the door of the atelier, looked at the barrel, and gone away. The plaster has set in the barrel. It is nine barrels, again, and the ninth is for her.
 [pt]
 ESPANE OS MOLDES NA SEXTA
-O ateliê de moldes, o livro da gesseira
+O ateliê de moldes, o livro de quem molda
 
 Cecily Marne. Fique quieto. A cera está morna. Gesso: nove tonéis, de novo. Espane os moldes na sexta. Com delicadeza.
 ---
@@ -215,7 +215,7 @@ A única regra que eu acrescentaria, se arautos pudessem ter regra: não se sent
 
 === drill  [war]
 title: The Silent Drill | O Treino Silencioso
-author: Drillmaster Ruth Garrow | Mestra de Armas Ruth Garrow
+author: Drillmaster Ruth Garrow | Ruth Garrow, de armas
 [en]
 THE SILENT DRILL
 Yard orders
@@ -233,7 +233,7 @@ One thing for the new men: a cracked wall is only a wall. I have been asked abou
 O TREINO SILENCIOSO
 Ordens do pátio
 
-Ruth Garrow, mestra de armas. O treino é silencioso. A guarda também. Torres na muralha ao anoitecer. Lobos no pátio. Afie sua própria lâmina.
+Ruth Garrow, de armas. O treino é silencioso. A guarda também. Torres na muralha ao anoitecer. Lobos no pátio. Afie sua própria lâmina.
 ---
 POR QUE SILENCIOSO. Um grito chega à serra, onde os Caçadores contam nossas janelas, e um treino que se ouve é um treino que se copia. Treinamos por sinais de mão, e o sinal muda a cada mês, e o único homem que sabe o próximo é quem o fez, e sou eu.
 ---
@@ -343,7 +343,7 @@ Mantenho o banco na altura certa para uma pessoa menor. A Condessa não pergunta
 
 === cold  [crypt]
 title: Keeping the Cold | Guardando o Frio
-author: Cold-keeper Sunniva Drake | Guardiã do Frio Sunniva Drake
+author: Cold-keeper Sunniva Drake | Sunniva Drake, do Frio
 [en]
 KEEPING THE COLD
 Notes for the lower chapel and the bone-room
@@ -363,7 +363,7 @@ THE LOWER CHAPEL. Pray in it, not to it. The wall at the south end has a crack i
 GUARDANDO O FRIO
 Notas para a capela baixa e a sala dos ossos
 
-Sunniva Drake, guardiã do frio. Silêncio. Os moldes estão secando. Reze na capela baixa. Não a ela. Os ossos são contados. Ainda são nossos.
+Sunniva Drake, que guarda o frio. Silêncio. Os moldes estão secando. Reze na capela baixa. Não a ela. Os ossos são contados. Ainda são nossos.
 ---
 O FRIO é mantido por venezianas no lado norte e um braseiro que não acendo. Impede os rostos de mudarem. Impede outras coisas também, e decidi não perguntar quais.
 ---

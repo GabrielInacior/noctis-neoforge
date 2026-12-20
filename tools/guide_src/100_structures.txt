@@ -79,7 +79,7 @@ Hunters drill by day, pray at dusk and keep two shifts of watch at night. Their 
 
 @page struct_threshold | cat=structures | icon=capela | see=limiar_world,seals,sovereigns
 title: Sites of the Threshold ¦ Sítios do Limiar
-summary: Chapel, stone circle, dais, ferry landing, mirror shrine, wraith ruin, werewolf camps, shrines, dens and the holds of the Elders. ¦ Capela, círculo de pedras, estrado, embarcadouro, santuário do espelho, ruína espectral, acampamentos, santuários e covis de lobisomens e as fortalezas dos Anciões.
+summary: Chapel, stone circle, dais, ferry landing, mirror shrine, wraith ruin, werewolf camps, shrines, dens and the holds of the Elders. ¦ Capela, círculo de pedras, estrado, embarcadouro, santuário do espelho, ruína espectral, acampamentos, santuários e covis de lobisomens e as fortalezas dos Anciãos.
 T| Site ¦ Sítio | Biomes ¦ Biomas | Use ¦ Uso
 R| Chapel ¦ Capela | Moon Heath, Standing Downs, Elder Wood ¦ Charneca da Lua, Colinas dos Menires, Mata Ancestral | The [[seals|Crimson Seal]] ¦ O [[seals|Selo Carmesim]]
 R| Stone Circle ¦ Círculo de Pedras | Standing Downs, Howling Moors, Moon Heath ¦ Colinas dos Menires, Brejos Uivantes, Charneca da Lua | The [[seals|Lunar Seal]] ¦ O [[seals|Selo Lunar]]

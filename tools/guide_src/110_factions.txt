@@ -366,7 +366,7 @@ K| Patron ¦ Patrona | Bloodmaw Ravagers ¦ Devastadores Bloodmaw
 K| Gem ¦ Gema | Veil Silver, Iolite ¦ Prata do Véu, Iolita
 K| Places ¦ Lugares | [[struct_threshold|Ashen Warren, Ashen Warcamp]] ¦ [[struct_threshold|Toca Cinzenta, Acampamento de Guerra Cinzento]]
 Keeps its warrens in the Threshold, the werewolves' country, and sends war hosts into Gehena. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas congeladas e os Campos fúnebres, o chão mais difícil do jogo. Não tem rei.
-!lore Story: the Ashen Pack is the clan of Dagan the Lean (Bloodmaw), living in the ruins of Gehena. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: o Bando Cinzento é o clã de Dagan, o Magro (Bloodmaw), que vive nas ruínas de Gehena. Veja [[lore_elders_werewolf|os Anciões lobisomens]].
+!lore Story: the Ashen Pack is the clan of Dagan the Lean (Bloodmaw), living in the ruins of Gehena. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: o Bando Cinzento é o clã de Dagan, o Magro (Bloodmaw), que vive nas ruínas de Gehena. Veja [[lore_elders_werewolf|os Anciãos lobisomens]].
 
 @page faction_penitent | cat=factions | icon=saltpetre | see=gehena_houses,struct_gehena
 title: The Penitent Order ¦ A Ordem Penitente
@@ -389,7 +389,7 @@ K| Mineral ¦ Mineral | Moonsteel ¦ Aço-lunar
 K| Places ¦ Lugares | [[struct_bjornheim|Steading, Longship, Mead Hall]] ¦ [[struct_bjornheim|Herdade, Drakkar, Salão de Hidromel]]
 K| Lair boss ¦ Chefe do covil | [[bjarnulf|Jarl Bjarnulf]] ¦ [[bjarnulf|Jarl Bjarnulf]]
 Its folk have their own titles (Trader, Axewright, Mead-brewer, Skald, Jarl) and ranks (Thrall, Karl, Housecarl, Jarl, High Jarl). Allied with Frostfang (+30). ¦ Seu povo tem títulos próprios (Mercador, Axewright, Mead-brewer, Skald, Jarl) e postos próprios (Thrall, Karl, Housecarl, Jarl, High Jarl). Aliado de Frostfang (+30).
-!lore Story: Bjornheim Hold is the clan of Jarl Bjarnulf (Bjorn). See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: o Forte de Bjornheim é o clã do Jarl Bjarnulf (Bjorn). Veja [[lore_elders_werewolf|os Anciões lobisomens]].
+!lore Story: Bjornheim Hold is the clan of Jarl Bjarnulf (Bjorn). See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: o Forte de Bjornheim é o clã do Jarl Bjarnulf (Bjorn). Veja [[lore_elders_werewolf|os Anciãos lobisomens]].
 
 @page nemesis_overview | cat=factions | icon=nemesis_signet | see=nemesis_beaten,raids_overview,grudge_ladder
 title: Nemeses and the Clans ¦ Nêmesis e os Clãs

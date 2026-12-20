@@ -3,7 +3,7 @@
 
 === potatoes  [hall]
 title: Pass the Potatoes | Passe as Batatas
-author: Cook Wren Dabney | Cozinheira Wren Dabney
+author: Cook Wren Dabney | Wren Dabney, da cozinha
 [en]
 PASS THE POTATOES
 The kitchen book of the long table
@@ -33,11 +33,11 @@ That is all it was. It is also why we say it.
 PASSE AS BATATAS
 O livro de cozinha da mesa comprida
 
-Wren Dabney, cozinheira. Passe as batatas. Essa é toda a senha e ninguém nunca errou, porque ninguém nunca a disse a um estranho.
+Wren Dabney, da cozinha. Passe as batatas. Essa é toda a senha e ninguém nunca errou, porque ninguém nunca a disse a um estranho.
 ---
 A MESA acomoda catorze e está posta para quinze. O lugar extra é do Senhor Lamb. Ele não está. Nunca está. Ponho faca, colher e prato, e recolho tudo intocado, e o prato é sempre um pouco mais morno que os outros.
 ---
-Não pergunto. Cozinheira que pergunta logo fica sem cozinha.
+Não pergunto. Quem cozinha e pergunta logo fica sem cozinha.
 
 A CHALEIRA está sempre no fogo. Se está fora, alguém saiu, e a regra é que não se come até voltar.
 ---
@@ -47,7 +47,7 @@ SEM NOMES à mesa, só ofícios.
 ---
 O alto é a Porta. O quieto é o Segundo Degrau. A mulher com a cicatriz na sobrancelha é a Despensa, o que acho um nome estranhíssimo, e ela acha estranhíssimo ser perguntada.
 ---
-Eu sou a Panela. Me serve. Sou quente, redonda e cheia do que as pessoas não dizem.
+Eu sou a Panela. Combina comigo. Sou quente, redonda e cheia do que as pessoas não dizem.
 
 A ÚLTIMA CEIA DO MÊS é batata, sempre, com bastante manteiga. Ninguém diz por quê.
 ---
@@ -202,8 +202,8 @@ SE É NOVATO. Bata. Espere. Bata uma vez. Não diga nada, mesmo que a porta abra
 É a única coisa simples nesta casa.
 
 === firstweek  [study hall]
-title: A New Hand's First Week | A Primeira Semana de um Novato
-author: Hand Ilka Broom | Novata Ilka Broom
+title: A New Hand's First Week | A Primeira Semana da Mão Nova
+author: Hand Ilka Broom | Ilka Broom, mão nova
 [en]
 A NEW HAND'S FIRST WEEK
 Written for whoever comes after
@@ -229,7 +229,7 @@ If you are reading this, you are in. Eat. Say nothing. Listen to the kettle. It 
 A PRIMEIRA SEMANA DE UM NOVATO
 Escrito para quem vier depois
 ---
-Ilka Broom, novata. Mandaram escrever, para você não precisar perguntar. Nada de nomes. Ofícios. Eu sou o Esfregão. Não ria. Todos aqui são alguma coisa, e o que são é o que aceitaram ser.
+Ilka Broom, mão nova. Mandaram escrever, para você não precisar perguntar. Nada de nomes. Ofícios. Eu sou o Esfregão. Não ria. Todos aqui são alguma coisa, e o que são é o que aceitaram ser.
 ---
 PRIMEIRA NOITE. Fui trazida pela porta da cozinha, recebi sopa e me mostraram um beliche. Ninguém perguntou quem eu era ou o que fiz. Uma mulher com cicatriz na sobrancelha disse: "Coma," e comi, e ela disse: "Bom," e essa foi a entrevista inteira.
 ---

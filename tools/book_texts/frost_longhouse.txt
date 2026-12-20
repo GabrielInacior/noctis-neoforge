@@ -3,7 +3,7 @@
 
 === monday  [hall]
 title: The Insult Log | O Registro de Insultos
-author: Bera Stonehand, keeper | Bera Mãodepedra, guardiã
+author: Bera Stonehand, keeper | Bera Mãodepedra, que guarda o registro
 [en]
 THE INSULT LOG
 Kept for the high seat
@@ -21,7 +21,7 @@ THE RULE. What is said on Monday is washed out by Friday, when the cousins come.
 O REGISTRO DE INSULTOS
 Guardado para o assento alto
 
-Bera Mãodepedra, guardiã. Brigas são levadas para fora. O tempo fica dentro. Insultos são escritos aqui, por dia, para que o assento alto os pese.
+Bera Mãodepedra, que guarda o registro. Brigas são levadas para fora. O tempo fica dentro. Insultos são escritos aqui, por dia, para que o assento alto os pese.
 ---
 SEGUNDA. Hrodulf ouve insultos no assento alto. Um insulto honesto vale dez gentilezas, diz ele, e quer dizer. O insultado fica de pé. O insultador fica de pé. Ninguém senta até um rir ou ir embora.
 ---
@@ -101,7 +101,7 @@ Erga o chifre na primeira neve. O chifre é erguido às vigas para que bebam. N�
 
 === horn  [feast]
 title: The Horn Rota | A Escala do Chifre
-author: Aska the Horn-bearer | Aska, a Portadora do Chifre
+author: Aska the Horn-bearer | Aska, do Chifre
 [en]
 THE HORN ROTA
 Who drinks, who pours, who is silent
@@ -125,7 +125,7 @@ Quietly.
 A ESCALA DO CHIFRE
 Quem bebe, quem serve, quem se cala
 
-Aska, portadora do chifre. O chifre passa para a esquerda. Passe-o, não o guarde. Hidromel é para quem voltou. Cerveja é para o tempo. Hidromel para as notícias.
+Aska, que leva o chifre. O chifre passa para a esquerda. Passe-o, não o guarde. Hidromel é para quem voltou. Cerveja é para o tempo. Hidromel para as notícias.
 ---
 PRIMEIRO CHIFRE. Bebe o mais velho, depois o mais barulhento. A escalda canta depois do segundo chifre, nunca antes. A escalda é alimentada primeiro; canções custam caro.
 
@@ -143,7 +143,7 @@ Baixinho.
 
 === salt  [store]
 title: The Winter Count | A Contagem do Inverno
-author: Gudrun the Salter | Gudrun, a Salgadora
+author: Gudrun the Salter | Gudrun, do Sal
 [en]
 THE WINTER COUNT
 The larder and the north wall
@@ -163,7 +163,7 @@ CANDLE STUBS are saved for the stones. Not for reading. For the small stone by t
 A CONTAGEM DO INVERNO
 A despensa e o muro norte
 
-Gudrun, salgadora. A carne de inverno é para o inverno. Conte os ganchos na primeira neve, e de novo na segunda. Quem conta só uma vez é poeta.
+Gudrun, que salga. A carne de inverno é para o inverno. Conte os ganchos na primeira neve, e de novo na segunda. Quem conta só uma vez é poeta.
 ---
 A CEVADA, empilhada contra o muro norte. Dura porque faz frio, e o frio dura porque não acendemos o lado norte. Não acenda o lado norte.
 
@@ -207,11 +207,11 @@ A CERVEJA é para o tempo, o hidromel para as notícias. Fabrico pelo tempo. Boa
 
 O último inverno foi os dois. É o melhor hidromel que já fiz e não gosto dele.
 ---
-Se está lendo isto e foi mandado abrir o vermelho, largue a torneira. Pergunte a Marit, a Anciã. Ela dirá o que disser. Faça como ela disser.
+Se está lendo isto e mandaram você abrir o vermelho, largue a torneira. Pergunte a Marit, a Anciã. Ela dirá o que disser. Faça como ela disser.
 
 === cradle  [sleep]
 title: The Cradle Rota | A Escala do Berço
-author: Nurse Jorun | Ama Jorun
+author: Nurse Jorun | Jorun, que cuida do berço
 [en]
 THE CRADLE ROTA
 Hearth, loft and the small cot
@@ -231,7 +231,7 @@ Furs are shared. So is the draught. If you wake in the night and the cradle is s
 A ESCALA DO BERÇO
 Lareira, sótão e a caminha
 
-Jorun, ama. Peles junto ao fogo para os jovens. A cama de caixa junto ao fogo é dos velhos. Primos dormem no sótão, em fileiras. Silêncio depois do terceiro chifre.
+Jorun, que cuida do berço. Peles junto ao fogo para os jovens. A cama de caixa junto ao fogo é dos velhos. Primos dormem no sótão, em fileiras. Silêncio depois do terceiro chifre.
 ---
 RONCAR é uma forma de lealdade. Quem ronca avisa à casa que está aqui. Se um homem não ronca, mandamos alguém ver. Isso já salvou três vidas e arruinou um casamento.
 ---
@@ -375,7 +375,7 @@ QUANDO ENTRAR do frio e a alcateia perguntar se está bem, diga que sim. Quando 
 
 === skald  [feast hall]
 title: What Was Not Sung | O que Não Foi Cantado
-author: Skald Ingrun | Escalda Ingrun
+author: Skald Ingrun | Ingrun, da Harpa
 [en]
 WHAT WAS NOT SUNG
 A skald's draft, burned twice and kept once
@@ -397,9 +397,9 @@ It is the nearest he comes to thanking me.
 Advice for skalds to come: do not sing the cairn. Do not let anyone ask you to. If a child asks, hum. Humming is not lying. It is the song's shadow, and shadows may fall where songs may not.
 [pt]
 O QUE NÃO FOI CANTADO
-Um rascunho de escalda, queimado duas vezes e guardado uma
+Um rascunho de quem canta, queimado duas vezes e guardado uma
 ---
-Ingrun, escalda do assento alto. Estes são os versos que não canto. Escrevo-os para que existam em outro lugar além da minha garganta.
+Ingrun, da harpa do assento alto. Estes são os versos que não canto. Escrevo-os para que existam em outro lugar além da minha garganta.
 
 A PRIMEIRA GUERRA. Um insulto que foi pago. A segunda, uma dívida que não foi. A terceira, uma manhã.
 ---
@@ -413,4 +413,4 @@ Quando chego ao lugar onde ele entraria, largo a harpa e derramo o chifre no ch�
 ---
 É o mais perto que chega de agradecer.
 
-Conselho às escaldas futuras: não cantem o monte de pedras. Não deixem que peçam. Se uma criança pedir, cantarolem. Cantarolar não é mentir. É a sombra da canção, e sombras podem cair onde canções não podem.
+Conselho a quem vier: não cantem o monte de pedras. Não deixem que peçam. Se uma criança pedir, cantarolem. Cantarolar não é mentir. É a sombra da canção, e sombras podem cair onde canções não podem.

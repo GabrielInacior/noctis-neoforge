@@ -97,7 +97,7 @@ The elder of House Vesper. She drains, pierces and summons. Called by the Challe
 - **Thorns** is a spiral of thorns: slip between the arms. ¦ **Espinhos** é uma espiral de espinhos: passe entre os braços.
 - **Drain** feeds her; keep out of her line of sight. ¦ **Dreno** a alimenta; fique fora da linha de visão dela.
 - She dives from phase two and in phase three she summons minions: kill them first. ¦ Ela mergulha a partir da fase dois e na fase três invoca lacaios: mate-os primeiro.
-!lore Story: Maren is the awake Elder of the Vesper bloodline and one of the thirteen who built the Hall. Her Tessera lies at Vesper Manor, her Seat. See [[lore_elders_vampire|the vampire Elders]]. ¦ História: Maren é a Anciã desperta da linhagem Vesper e uma das treze que construíram o Salão. Sua Tessera fica na Mansão Vesper, sua Sede. Veja [[lore_elders_vampire|os Anciões vampiros]].
+!lore Story: Maren is the awake Elder of the Vesper bloodline and one of the thirteen who built the Hall. Her Tessera lies at Vesper Manor, her Seat. See [[lore_elders_vampire|the vampire Elders]]. ¦ História: Maren é a Anciã desperta da linhagem Vesper e uma das treze que construíram o Salão. Sua Tessera fica na Mansão Vesper, sua Sede. Veja [[lore_elders_vampire|os Anciãos vampiros]].
 # Rewards ¦ Recompensas
 An Elder Heart, four Vampire Fangs, two Gehenite Ingots, an Eclipse Shard, a Rune of Sanguis, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Fang Pendant or the Blood Moon Pendant. ¦ Um Coração de Ancião, quatro Presas de Vampiro, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Sanguis, um Molde Ascendente, 55 por cento de chance de equipamento Ascendente e chance do Pingente de Presa ou do Pingente da Lua de Sangue.
 rites: elder_1
@@ -111,7 +111,7 @@ The alpha of the great pack. Called by the Challenge of Frostfang (two Moonsteel
 - **Frost Run**: sidestep the charge, then the icicles. ¦ **Corrida Gélida**: desvie da investida e depois dos pingentes de gelo.
 - **Howl** slows and weakens everyone close: stay away when you hear it. ¦ **Uivo** retarda e enfraquece todos por perto: fique longe quando ouvir.
 - He leaps to marked spots from phase two and, in phase three, summons minions. ¦ Ele salta a pontos marcados a partir da fase dois e, na fase três, invoca lacaios.
-!lore Story: Hrodulf is the awake Elder of the Frost bloodline. His Tessera lies at the Frost Longhouse, his Seat. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: Hrodulf é o Ancião desperto da linhagem Frost. Sua Tessera fica na Casa Longa Gélida, sua Sede. Veja [[lore_elders_werewolf|os Anciões lobisomens]].
+!lore Story: Hrodulf is the awake Elder of the Frost bloodline. His Tessera lies at the Frost Longhouse, his Seat. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: Hrodulf é o Ancião desperto da linhagem Frost. Sua Tessera fica na Casa Longa Gélida, sua Sede. Veja [[lore_elders_werewolf|os Anciãos lobisomens]].
 # Rewards ¦ Recompensas
 An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune of Lupus, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Wolfking Torc or a Pelt Totem. ¦ Um Coração de Ancião, quatro Peles de Fera, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Lupus, um Molde Ascendente, 55 por cento de chance de equipamento Ascendente e chance do Torque do Rei Lobo ou de um Totem de Pelagem.
 rites: elder_2
@@ -125,7 +125,7 @@ The grandmaster of the Dawn Order, a holy zealot with fire and light. Called by 
 - **Consecration** fills the ground with holy light: stay out of it. ¦ **Consagração** enche o chão de luz sagrada: fique fora dela.
 - **Volley** bolts set you on fire from phase one; **Lances** strike marked spots from phase two. ¦ Disparos de **Salva** incendeiam você desde a fase um; **Lanças** atingem pontos marcados a partir da fase dois.
 - In phase three he shakes the ground with a ring: jump it. ¦ Na fase três ele abala o chão com um anel: pule por cima.
-!lore Story: Aldric is the awake Elder of the Dawn bloodline and leads the Dawn Order. His Tessera lies at the Dawn Chapel. See [[lore_elders_hunter|the hunter Elders]]. ¦ História: Aldric é o Ancião desperto da linhagem Dawn e lidera a Ordem da Aurora. Sua Tessera fica na Capela da Aurora. Veja [[lore_elders_hunter|os Anciões caçadores]].
+!lore Story: Aldric is the awake Elder of the Dawn bloodline and leads the Dawn Order. His Tessera lies at the Dawn Chapel. See [[lore_elders_hunter|the hunter Elders]]. ¦ História: Aldric é o Ancião desperto da linhagem Dawn e lidera a Ordem da Aurora. Sua Tessera fica na Capela da Aurora. Veja [[lore_elders_hunter|os Anciãos caçadores]].
 # Rewards ¦ Recompensas
 An Elder Heart, four Zealot Sigils, two Gehenite Ingots, an Eclipse Shard, a Rune of Sol, an Ascendant Template, a 55 percent chance of Ascendant gear and a chance of the Zealot's Seal or the Inquisitor Rosary. ¦ Um Coração de Ancião, quatro Sigilos do Zelote, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Sol, um Molde Ascendente, 55 por cento de chance de equipamento Ascendente e chance do Selo do Zelote ou do Rosário do Inquisidor.
 rites: elder_3
@@ -138,7 +138,7 @@ img: shot_boss_bjarnulf | Jarl Bjarnulf in the mead hall. ¦ Jarl Bjarnulf no sa
 The fourth elder has no rite: he wakes when you enter the lair in the mead hall of Bjornheim. ¦ O quarto ancião não tem rito: ele desperta quando você entra no covil no salão de hidromel de Bjornheim.
 - **Axe Hurl**: avoid the impact, then jump the shockwave. ¦ **Machado Arremessado**: evite o impacto e depois pule a onda de choque.
 - Leaps, howls from phase two and, in phase three, a ring and a rain of bombs. ¦ Saltos, uivos a partir da fase dois e, na fase três, um anel e uma chuva de bombas.
-!lore Story: Bjarnulf is the awake Elder of the Bjorn bloodline. His Tessera lies at the Bjornheim mead hall. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: Bjarnulf é o Ancião desperto da linhagem Bjorn. Sua Tessera fica no salão de hidromel de Bjornheim. Veja [[lore_elders_werewolf|os Anciões lobisomens]].
+!lore Story: Bjarnulf is the awake Elder of the Bjorn bloodline. His Tessera lies at the Bjornheim mead hall. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: Bjarnulf é o Ancião desperto da linhagem Bjorn. Sua Tessera fica no salão de hidromel de Bjornheim. Veja [[lore_elders_werewolf|os Anciãos lobisomens]].
 # Rewards ¦ Recompensas
 An Elder Heart, four Beast Pelts, two Gehenite Ingots, an Eclipse Shard, a Rune of Aegis, six honeycombs and an Ascendant Template; 55 percent chance of Ascendant gear. ¦ Um Coração de Ancião, quatro Peles de Fera, dois Lingotes de Gehenita, um Fragmento do Eclipse, uma Runa de Aegis, seis favos de mel e um Molde Ascendente; 55 por cento de chance de equipamento Ascendente.
 check: elder
@@ -188,7 +188,7 @@ img: shot_boss_vharn | Vharn and his geysers. ¦ Vharn e seus gêiseres.
 Called by the Rite of Cinders in the Nether (two Blaze Rods, Magma Cream and Ichor), or fought in his citadel. His Cinder Heart attunes the Pilgrim Key. ¦ Chamado pelo Rito das Cinzas no Nether (duas Varas de Blaze, Creme de Magma e Ícor), ou lutado em sua cidadela. O Coração de Cinzas dele sintoniza a Chave do Peregrino.
 - **Fissure** is a line of geysers: leave the line before they reach you. ¦ **Fissura** é uma linha de gêiseres: saia da linha antes que eles alcancem você.
 - Rain bombs, leaps and, in phase three, a shockwave ring. ¦ Bombas de chuva, saltos e, na fase três, um anel de choque.
-!lore Story: Vharn refused to give up his fire, so the Compact cast him out to the Nether. He and Nyx once kept the Gate to Gehena. See [[lore_exiles|the Exiles]]. ¦ História: Vharn recusou-se a abrir mão do seu fogo, então o Pacto o expulsou para o Nether. Ele e Nyx guardaram o Portão para Gehena. Veja [[lore_exiles|os Exilados]].
+!lore Story: Vharn refused to give up his fire, so the Compact cast him out to the Nether. He and Nyx once kept the Gate to Gehena. See [[lore_exiles|the Exiles]]. ¦ História: Vharn recusou-se a abrir mão do seu fogo, então o Pacto o expulsou para o Nether. Ele e Nyx já guardaram o Portão para Gehena. Veja [[lore_exiles|os Exilados]].
 # Rewards ¦ Recompensas
 The Cinder Heart, four Ember Cores, four Ichor, two Blank Runes, two Ascendant Templates, a 45 percent chance of Exalted gear and a chance of the Ember Heart or a Bone Ward. First victory: 15 Blood XP. ¦ O Coração de Cinzas, quatro Núcleos de Brasa, quatro Ícor, duas Runas em Branco, dois Moldes Ascendentes, 45 por cento de chance de equipamento Exaltado e chance do Coração de Brasa ou de um Resguardo de Osso. Primeira vitória: 15 de XP de Sangue.
 rites: cinders
@@ -203,7 +203,7 @@ Called by the Rite of the Void in the End (an Eye of Ender, two Chorus Fruit and
 - **Void Rift**: break away before it closes. ¦ **Fenda do Vazio**: afaste-se antes que ela se feche.
 - At 66 and 33 percent she raises the ward: kill the choir to break it, or wait thirty seconds. ¦ Aos 66 e 33 por cento ela ergue a proteção: mate o coro para quebrá-la, ou espere trinta segundos.
 - Dives, drains and, in phase three, bombs. ¦ Mergulhos, drenos e, na fase três, bombas.
-!lore Story: Nyx refused to stop gathering those the Compact left to fall, so the Compact cast them out to the End. They and Vharn once kept the Gate to Gehena. See [[lore_exiles|the Exiles]]. ¦ História: Nyx recusou-se a parar de acolher os que o Pacto deixou cair, então o Pacto o expulsou para o End. Nyx e Vharn guardaram o Portão para Gehena. Veja [[lore_exiles|os Exilados]].
+!lore Story: Nyx refused to stop gathering those the Compact left to fall, so the Compact cast them out to the End. They and Vharn once kept the Gate to Gehena. See [[lore_exiles|the Exiles]]. ¦ História: Nyx recusou-se a parar de acolher os que o Pacto deixou cair, então o Pacto expulsou Nyx para o End. Nyx e Vharn já guardaram o Portão para Gehena. Veja [[lore_exiles|os Exilados]].
 # Rewards ¦ Recompensas
 The Void Eye, four Ectoplasm, two Eclipse Shards, two Blank Runes, an Exalted Template, a 45 percent chance of Exalted gear and a chance of the Ghostlight Locket or the Blood Moon Pendant. ¦ O Olho do Vazio, quatro Ectoplasmas, dois Fragmentos do Eclipse, duas Runas em Branco, um Molde Exaltado, 45 por cento de chance de equipamento Exaltado e chance do Medalhão de Luz Fantasma ou do Pingente da Lua de Sangue.
 rites: void

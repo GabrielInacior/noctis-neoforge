@@ -25,7 +25,7 @@ link: lore_overview
 title: Your First Night ¦ Sua primeira noite
 summary: What to do from the moment you enter the world until you are bound to a pact. ¦ O que fazer desde que você entra no mundo até estar preso a um pacto.
 # You are not bound yet ¦ Você ainda não está preso a um pacto
-You begin as a mortal with a Noctis Atlas in your pack (it is given once, at your first login; craft another with a book and black dye). A mortal has no energy, no arts and no web. Everything starts with a pact. ¦ Você começa como mortal com um Atlas de Noctis na mochila (ele é dado uma vez, no primeiro login; fabrique outro com um livro e tinta preta). Um mortal não tem energia, artes nem teia. Tudo começa com um pacto.
+You begin as a mortal with a Noctis Atlas in your pack (it is given once, at your first login; craft another with a book and black dye). A mortal has no energy, no arts and no web. Everything starts with a pact. ¦ Você começa como mortal com um Atlas de Noctis na mochila (ele é entregue uma vez, no primeiro login; fabrique outro com um livro e tinta preta). Um mortal não tem energia, artes nem teia. Tudo começa com um pacto.
 recipe: grimorio
 # What to do ¦ O que fazer
 - Gather the ingredients of a relic. They are all vanilla: see [[first_relic|the first relic]]. ¦ Reúna os ingredientes de uma relíquia. São todos itens do jogo base: veja [[first_relic|a primeira relíquia]].

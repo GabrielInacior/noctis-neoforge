@@ -3,7 +3,7 @@
 
 === count  [hall sleep]
 title: The Dusk Count | A Contagem do Entardecer
-author: Brindle, pup-minder | Brindle, guardiã dos filhotes
+author: Brindle, pup-minder | Brindle, que cuida dos filhotes
 [en]
 THE DUSK COUNT
 Pups, by the warm wall
@@ -41,7 +41,7 @@ Os filhotes perguntam aonde foram os outros. Dizemos: caçando. Têm idade para 
 
 === door  [hall]
 title: Rules of the Door | Regras da Porta
-author: Thresh the Doorward | Thresh, o Guarda da Porta
+author: Thresh the Doorward | Thresh, da Porta
 [en]
 RULES OF THE DOOR
 as kept at the threshold
@@ -67,7 +67,7 @@ I have thought about it every night since.
 REGRAS DA PORTA
 como são mantidas na soleira
 
-Thresh, guarda da porta. Ninguém dorme na porta. Ninguém. Eu me sento lá, e não durmo, e não conto o que faço como dormir.
+Thresh, da porta. Ninguém dorme na porta. Ninguém. Eu me sento lá, e não durmo, e não conto o que faço como dormir.
 ---
 A CINZA na soleira é do fogo antigo. Passe por cima, não pise. Não a lave. O visitante é farejado e deve ter paciência: a alcateia decide, e a alcateia é lenta, e tem razão.
 
@@ -87,7 +87,7 @@ Penso nisso toda noite desde então.
 
 === scent  [war hall]
 title: Scent Book of the Hunt | Livro de Rastros da Caça
-author: Hunter Ferrow | Caçador Ferrow
+author: Hunter Ferrow | Ferrow, que caça
 [en]
 SCENT BOOK OF THE HUNT
 Ferrow, for the ones who follow
@@ -129,7 +129,7 @@ Se acertei, poupei um mau. De qualquer modo, uma corda foi poupada de um pescoç
 
 === lean  [store]
 title: The Lean-Moon Larder | A Despensa da Lua Magra
-author: Mossa the Larder-keeper | Mossa, a Despenseira
+author: Mossa the Larder-keeper | Mossa, da Despensa
 [en]
 THE LEAN-MOON LARDER
 Bones, fat, flour and salt
@@ -161,7 +161,7 @@ OSSOS para os meses magros. Gordura é para o inverno, osso é para sempre. Pote
 
 CARNE DEFUMADA. A alcateia primeiro.
 ---
-Depois a despenseira, que precisa viver para cuidar da despensa.
+Depois quem guarda a despensa, que precisa viver para guardá-la.
 
 PEIXE SALGADO para a lua magra. Sacos de farinha de bolota, secos. O caldeirão de gordura esfria até de manhã e nunca o vi cheio.
 ---
@@ -209,7 +209,7 @@ Foi o vento por dezenove invernos. Quero que me digam que será o vento por mais
 
 === smalldoor  [sleep]
 title: The Small Den | A Toca Pequena
-author: Old Hesta | Velha Hesta
+author: Old Hesta | Hesta dos Muitos Invernos
 [en]
 THE SMALL DEN
 Do not open it
@@ -235,13 +235,13 @@ Do not open it. If you must, open it slowly, and say a name first.
 A TOCA PEQUENA
 Não a abra
 
-Velha Hesta. A menor toca guarda a regra mais antiga. Fica no fim do corredor, baixa, com um couro por porta. Não abra a toca pequena.
+Hesta, de muitos invernos. A menor toca guarda a regra mais antiga. Fica no fim do corredor, baixa, com um couro por porta. Não abra a toca pequena.
 ---
-Sou velha o bastante para poder dizer o que guarda. Não guarda nada. É uma toca do tamanho de um lobo enrolado em volta de outro menor, com palha, um só osso, e uma coberta trocada a cada lua nova por uma mão que nunca é a mesma duas vezes.
+Tenho idade bastante para poder dizer o que guarda. Não guarda nada. É uma toca do tamanho de um lobo enrolado em volta de outro menor, com palha, um só osso, e uma coberta trocada a cada lua nova por uma mão que nunca é a mesma duas vezes.
 ---
 Ninguém dorme lá.
 
-A REGRA MAIS ANTIGA está escrita no lintel em marcas de garra: CONTE. Abaixo, em letra mais nova, alguém acrescentou: DE NOVO.
+A REGRA MAIS ANTIGA está escrita na verga em marcas de garra: CONTE. Abaixo, em letra mais nova, alguém acrescentou: DE NOVO.
 
 Dizem aos jovens que ali se deitou a primeira mãe da alcateia.
 ---
@@ -255,7 +255,7 @@ Não abra. Se precisar, abra devagar, e diga um nome antes.
 
 === stone  [holy]
 title: The Stone and the Bone | A Pedra e o Osso
-author: Bone-speaker Ull | Ull, falador dos ossos
+author: Bone-speaker Ull | Ull, voz dos ossos
 [en]
 THE STONE AND THE BONE
 Rites of the lean moon
@@ -283,7 +283,7 @@ If the moon asks who opened the door, I have prepared a silence of some length.
 A PEDRA E O OSSO
 Ritos da lua magra
 
-Ull, falador dos ossos. Deponha um osso na pedra. Um osso deposto é uma promessa cumprida. Ossos na pedra, uma vez por lua. Uive pelos que não voltaram.
+Ull, voz dos ossos. Deixe um osso na pedra. Um osso deixado é uma promessa cumprida. Ossos na pedra, uma vez por lua. Uive pelos que não voltaram.
 ---
 A PEDRA é cinza, plana, e mais velha que o Covil. Está no círculo do fogo antigo. A cada lua cada membro da alcateia deposita um osso nela, e a cada lua os ossos somem até de manhã. Nunca achamos quem os leva.
 ---
@@ -305,7 +305,7 @@ Se a lua perguntar quem abriu a porta, preparei um silêncio de bom tamanho.
 
 === broth  [feast]
 title: The Shared Kill | A Caça Dividida
-author: Torun the Cook | Torun, a Cozinheira
+author: Torun the Cook | Torun, da Cozinha
 [en]
 THE SHARED KILL
 Rules of the fire
@@ -331,9 +331,9 @@ Dagan eats at the end of the table with his back to the wall and his eyes on the
 A CAÇA DIVIDIDA
 Regras do fogo
 
-Torun, cozinheira. Divida a caça, não o crédito. A caça é dividida. O luto é dividido. Coma depressa. Coma junto.
+Torun, da cozinha. Divida a caça, não o crédito. A caça é dividida. O luto é dividido. Coma depressa. Coma junto.
 ---
-CALDO para os fracos, tutano para os jovens. Sente com as costas na parede. Uma alcateia que come de costas para o salão é uma alcateia que parou de escutar, e não a alimento.
+CALDO para os fracos, tutano para os jovens. Sente-se com as costas na parede. Uma alcateia que come de costas para o salão é uma alcateia que parou de escutar, e não a alimento.
 
 OS MAGROS COMEM POR ÚLTIMO. Sabem e não se importam.
 ---
@@ -351,7 +351,7 @@ Dagan come na ponta da mesa, de costas para a parede e os olhos na porta. Em dez
 
 === country  [hall]
 title: Wolves in Every Country | Lobos em Cada País
-author: Runner Kes | Mensageira Kes
+author: Runner Kes | Kes, que leva as mensagens
 [en]
 WOLVES IN EVERY COUNTRY
 Reports brought to the Warren
@@ -373,7 +373,7 @@ I would not know how to ask.
 LOBOS EM CADA PAÍS
 Relatos trazidos ao Covil
 
-Kes, mensageira. A alcateia caça em todos os países. Lobos em cada porta. Dagan quer um em cada. Levo-lhe notícia dos que restam.
+Kes, que leva as mensagens. A alcateia caça em todos os países. Lobos em cada porta. Dagan quer um em cada. Levo-lhe notícia dos que restam.
 ---
 O SUL. Uma loba tem uma loja numa cidade ribeirinha. Vende facas e não esconde, e ninguém pergunta. Diz que sente falta da lua e não da alcateia. Trouxe de volta a primeira parte e não a segunda.
 ---
@@ -389,7 +389,7 @@ Não saberia como perguntar.
 
 === teeth  [war]
 title: Teeth, Claws, Talk | Dentes, Garras, Conversa
-author: Fang-teacher Roskel | Mestre de Presas Roskel
+author: Fang-teacher Roskel | Roskel, que ensina as presas
 [en]
 TEETH, CLAWS, TALK
 A teacher's order of fighting
@@ -409,9 +409,9 @@ It ends with nothing. I have not found how it ends.
 For the next fang-teacher. Teach the young to bite. Teach them when not to. Teach them that the second lesson is harder, and that most of us never finish it.
 [pt]
 DENTES, GARRAS, CONVERSA
-A ordem de luta de uma mestra
+A ordem de luta de quem ensina as presas
 ---
-Roskel, mestra de presas. Dentes, depois garras, depois conversa. Rastro, depois silêncio, depois mandíbula. A pedra cinza é onde se afiam as presas. Não em osso; a pedra é mais gentil com o dente.
+Roskel, que ensina as presas. Dentes, depois garras, depois conversa. Rastro, depois silêncio, depois mandíbula. A pedra cinza é onde se afiam as presas. Não em osso; a pedra é mais gentil com o dente.
 ---
 AS CICATRIZES são contadas junto ao fogo. Não para se gabar, mas para saber a quem perguntar. Um lobo com onze cicatrizes tem onze lugares na alcateia onde aprendeu a não ir. Um lobo sem nenhuma não aprendeu nada e precisa ser vigiado.
 ---
@@ -423,4 +423,4 @@ O QUE NÃO ENSINO. Não ensino como guardar uma porta por dentro. Não sabia que
 ---
 Termina em nada. Não achei como termina.
 
-Para o próximo mestre de presas. Ensine os jovens a morder. Ensine quando não. Ensine que a segunda lição é mais difícil, e que a maioria de nós nunca a termina.
+Para quem ensinar as presas depois de mim. Ensine os jovens a morder. Ensine quando não. Ensine que a segunda lição é mais difícil, e que a maioria de nós nunca a termina.

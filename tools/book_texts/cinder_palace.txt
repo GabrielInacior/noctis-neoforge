@@ -38,7 +38,7 @@ O PRÍNCIPE. Está sentado quando está sentado. Não o anuncie. Se as brasas es
 
 Elogios ao Príncipe são cobrados.
 ---
-A CADEIRA ao lado da dele é de Steinar. É mantida. Acumula pó. Não é varrida, e ninguém a espana, e ainda assim o pó não sobe acima do assento. Não sente nela. Não pergunte de quem é o pó.
+A CADEIRA ao lado da dele é de Steinar. É mantida. Acumula pó. Não é varrida, e ninguém a espana, e ainda assim o pó não sobe acima do assento. Não se sente nela. Não pergunte de quem é o pó.
 ---
 SAÍDA. Ninguém foi convocado aqui para ouvir boas notícias. Se for convocado e a notícia for boa, diga em voz alta na escada, para que a escada ouça.
 
@@ -46,7 +46,7 @@ O Palácio paga suas dívidas. Pergunte as de quem.
 
 === receipts  [hall]
 title: The Book of Receipts | O Livro dos Recibos
-author: Doorkeeper Wynn Marsh | Porteira Wynn Marsh
+author: Doorkeeper Wynn Marsh | Wynn Marsh, da porta
 [en]
 RECEIPTS ISSUED AT THE DOOR
 The Cinder Palace, third quarter
@@ -70,7 +70,7 @@ A DEBT IS A DOOR. Mind who opens it. Every door in the Palace owes a door elsewh
 RECIBOS EMITIDOS NA PORTA
 O Palácio das Brasas, terceiro trimestre
 
-Wynn Marsh, porteira. Tudo o que se dá na porta é registrado. Presentes são registrados. Dívidas são herdadas.
+Wynn Marsh, da porta. Tudo o que se dá na porta é registrado. Presentes são registrados. Dívidas são herdadas.
 ---
 Um par de luvas, de lã, deixado por um peregrino. Recibo 1411. Devido ao peregrino: um par de luvas, de lã, na volta.
 
@@ -87,8 +87,8 @@ Nunca vi um recibo riscado.
 UMA DÍVIDA É UMA PORTA. Cuidado com quem a abre. Toda porta do Palácio deve uma porta em outro lugar. Não guardo a chave de nenhuma, e o Palácio não tem reserva.
 
 === stair  [hall]
-title: The Housemaid's Rota | A Escala da Criada
-author: Housemaid Nell Cray | Criada Nell Cray
+title: The Housemaid's Rota | A Escala da Criadagem
+author: Housemaid Nell Cray | Nell Cray, da criadagem
 [en]
 NELL CRAY, HER ROTA
 The great stair and the east passage
@@ -216,7 +216,7 @@ As ordens são lidas duas vezes. A segunda leitura é a que vale.
 
 === banners  [war]
 title: The Banner Roll | O Rol dos Estandartes
-author: Banner-Master Odalys Wren | Mestra dos Estandartes Odalys Wren
+author: Banner-Master Odalys Wren | Odalys Wren, dos Estandartes
 [en]
 THE BANNER ROLL
 Banner-bearers are chosen by debt.
@@ -392,7 +392,7 @@ Bati uma vez. Recomendo uma vez.
 
 === coffins  [sleep]
 title: Register of Coffin-Beds | Registro dos Caixões-Leito
-author: Coffin-Warden Thessaly Ode | Guardiã dos Caixões Thessaly Ode
+author: Coffin-Warden Thessaly Ode | Thessaly Ode, dos Caixões
 [en]
 REGISTER OF COFFIN-BEDS
 East to west, by order of grievance
@@ -640,7 +640,7 @@ No fim do terceiro salão fica o nicho. Contei. Está vazio. É um a mais que a 
 
 === niche  [crypt]
 title: The Empty Niche | O Nicho Vazio
-author: Digger Alda Finch | Coveira Alda Finch
+author: Digger Alda Finch | Alda Finch, que cava
 [en]
 THE EMPTY NICHE
 A digger's account
@@ -662,9 +662,9 @@ If you find the man who forgives, bring him here. Show him the place. Do not say
 Sareth sits when the coals are low. Perhaps this is why.
 [pt]
 O NICHO VAZIO
-O relato de uma coveira
+O relato de quem cava
 
-Alda Finch, coveira. Cavo onde o contador de túmulos aponta. Uma vez ele apontou para uma parede.
+Alda Finch, que cava. Cavo onde o contador de túmulos aponta. Uma vez ele apontou para uma parede.
 ---
 Um nicho é mantido vazio para o homem que perdoa. Foi aberto com o primeiro salão por coveiros que não sabiam seu nome, um lugar do tamanho de um homem alto que se curva.
 

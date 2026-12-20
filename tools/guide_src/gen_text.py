@@ -28,7 +28,7 @@ CAT_SUMMARY = {
     'start': ('Your first night, the controls and the first relic.', 'Sua primeira noite, os controles e a primeira relíquia.'),
     'pacts': ('Vampire, werewolf or hunter: what each one gives and costs.', 'Vampiro, lobisomem ou caçador: o que cada um dá e cobra.'),
     'bloodlines': ('The thirteen bloodlines sworn on top of a pact.', 'As treze linhagens juradas sobre um pacto.'),
-    'lore': ('The story explained: the Firsts, the Compact, the Hall, the Elders and the Cracking, and where each shows in play.', 'A história explicada: os Primeiros, o Pacto, o Salão, os Anciões e a Rachadura, e onde cada um aparece no jogo.'),
+    'lore': ('The story explained: the Firsts, the Compact, the Hall, the Elders and the Cracking, and where each shows in play.', 'A história explicada: os Primeiros, o Pacto, o Salão, os Anciãos e a Rachadura, e onde cada um aparece no jogo.'),
     'progress': ('Blood Levels, stages and the road from the first night to the Seraph.', 'Níveis de Sangue, estágios e o caminho da primeira noite até o Serafim.'),
     'web': ('Spend points on attributes, passives, arts and forms.', 'Gaste pontos em atributos, passivas, artes e formas.'),
     'arts': ('How arts are cast, the common arts of each pact, forms and mastery.', 'Como as artes são lançadas, as artes comuns de cada pacto, formas e maestria.'),

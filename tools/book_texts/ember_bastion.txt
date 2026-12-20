@@ -53,7 +53,7 @@ Dia 18. Selo novo do Palácio. O de Sareth é o único que conta. Temos dois. Um
 
 === yard  [war]
 title: Captain's Yard Rota | Escala do Pátio
-author: Captain Dessa Holt | Capitã Dessa Holt
+author: Captain Dessa Holt | Dessa Holt, no comando
 [en]
 YARD ROTA
 Second Company, the Bastion
@@ -77,7 +77,7 @@ For the new men: the wall owes us a good winter. It has owed it three years. So 
 ESCALA DO PÁTIO
 Segunda Companhia, o Bastião
 
-Afixada pela Capitã Dessa Holt. Leia antes da segunda trompa. Depois dela você está atrasado, e atraso é dívida.
+Afixada por Dessa Holt, no comando. Leia antes da segunda trompa. Depois dela você está atrasado, e atraso é dívida.
 ---
 ALVORADA. Parada no pátio. Armadura é assinada, depois vestida. Perdeu uma fivela? Procure junto ao poço.
 
@@ -177,7 +177,7 @@ Cama por posto de dívida. Não por idade. Nunca por preferência.
 ---
 BELICHES 1 A 11. De quem mais deve e menos reclama. Botas calçadas: o cavalo pode vir. O sargento conta você na entrada e na saída, sem dizer o número.
 
-BELICHE 12. Não pago. Não sente nele. Se as cobertas estiverem quentes, avise só a mim.
+BELICHE 12. Não pago. Não se sente nele. Se as cobertas estiverem quentes, avise só a mim.
 ---
 O homem do beliche 12 era um lanceiro chamado Orrin. Levou uma tigela da sopa da Hoste por cima do muro a uma mulher da aldeia e nunca voltou pelo portão. A dívida era uma tigela. A Hoste não a riscou. A Hoste não risca.
 ---
@@ -191,7 +191,7 @@ Duas vezes por ano acho as botas de Orrin do lado errado da cama. Viro-as de vol
 
 === slate  [feast]
 title: The Kitchen Slate | A Lousa da Cozinha
-author: Cook Bettan Vole | Cozinheira Bettan Vole
+author: Cook Bettan Vole | Bettan Vole, da cozinha
 [en]
 THE KITCHEN SLATE
 copied off the board each month, because the chalk wipes and the debts do not
@@ -217,7 +217,7 @@ A bowl left at the east door went back empty three nights running. The dogs woul
 A LOUSA DA COZINHA
 copiada do quadro todo mês, porque o giz se apaga e as dívidas não
 
-Bettan Vole, cozinheira. Seu caderno.
+Bettan Vole, da cozinha. Seu caderno.
 ---
 A CEIA É SALGADA COM CONTAS. Mingau não é caridade, é adiantamento. Assado aos domingos. O resto é mingau. Quem chamar de sopa segura a concha enquanto eu termino.
 

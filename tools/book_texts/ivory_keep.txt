@@ -2,8 +2,8 @@
 # Voices: a doorward, a roof-counter, a keeper on the architecture of silence, the ledger-keeper, a chandler, a baker.
 
 === knock  [hall]
-title: The Doorward's Book | O Livro da Porteira
-author: Doorward Ysmay Cole | Porteira Ysmay Cole
+title: The Doorward's Book | O Livro da Porta
+author: Doorward Ysmay Cole | Ysmay Cole, da porta
 [en]
 THE DOORWARD'S BOOK
 Ivory Keep, the outer door
@@ -24,7 +24,7 @@ LAST WEEK a man knocked twice, and I opened, and nobody was at the door. On the 
 ---
 I know the custom: it is Rada's house, and the bread is for the house. I took it in. Within the hour a tall woman came and asked, in great embarrassment, if she might have it back.
 [pt]
-O LIVRO DA PORTEIRA
+O LIVRO DA PORTA
 Fortaleza de Marfim, a porta externa
 
 Ysmay Cole. Bata duas vezes. Sabemos quem dorme. Estranhos, limpem os pés: os que dormem têm o sono leve.
@@ -45,7 +45,7 @@ Conheço o costume: é a casa de Rada, e o pão é para a casa. Levei para dentr
 
 === roofs  [hall]
 title: The Roof Count | A Contagem dos Telhados
-author: Roof-counter Anwen Thole | Contadora de Telhados Anwen Thole
+author: Roof-counter Anwen Thole | Anwen Thole, dos Telhados
 [en]
 THE ROOF COUNT
 A survey from the top of the keep
@@ -67,7 +67,7 @@ THE KEEP is quiet so that the houses can sleep. I think of myself as the lid on 
 A CONTAGEM DOS TELHADOS
 Um levantamento do alto da fortaleza
 
-Anwen Thole, contadora de telhados. A Mordoma conta telhados, não cabeças. Quarenta casas, quarenta razões para ficar quieto. Eu conto o que ela não nomeia.
+Anwen Thole, que conta telhados. A Mordoma conta telhados, não cabeças. Quarenta casas, quarenta razões para ficar quieto. Eu conto o que ela não nomeia.
 ---
 DO TOPO da torre mais alta vejo a cidade e seus telhados. Ardósia, palha, telha, alguns de turfa. Cada um dos quarenta tem uma pequena marca branca sob a cumeeira, riscada a giz uma vez por ano. Não é um número de casa.
 ---
@@ -109,7 +109,7 @@ AS PAREDES são de pedra pálida, grossas, sem janelas nos andares baixos. Os pi
 ---
 As portas são penduradas em couro, não em ferro. A fortaleza foi construída não para manter coisas fora, mas para manter o som dentro, e essa foi a tarefa mais difícil.
 ---
-A FORTALEZA É QUIETA para que as casas possam dormir. Não disse melhor, e não vou tentar. As casas não estão aqui, mas jazem sob a fortaleza como um dorminhoco sob um cobertor, e o cobertor deve ser pesado o bastante para ficar sem o acordar.
+A FORTALEZA É QUIETA para que as casas possam dormir. Não disse melhor, e não vou tentar. As casas não estão aqui, mas jazem sob a fortaleza como um dorminhoco sob um cobertor, e o cobertor deve ser pesado o bastante para ficar sem acordá-lo.
 ---
 AS JANELAS de cima estão fechadas. Por favor, mantenha-as assim. Uma vez abri uma por causa do ar e a ala oeste toda despertou numa pequena e terrível quietude, do tipo que segue uma pergunta. Fechei. O ar está ruim desde então, e acho que não me importo.
 ---
@@ -151,7 +151,7 @@ A REGRA do livro é que nada jamais é riscado. Uma casa que parte é registrada
 
 === candles  [holy store]
 title: A Candle for Each Door | Uma Vela para Cada Porta
-author: Chandler Isaure Dunn | Velista Isaure Dunn
+author: Chandler Isaure Dunn | Isaure Dunn, das velas
 [en]
 A CANDLE FOR EACH DOOR
 The chandler's book
@@ -173,9 +173,9 @@ THE LAST CANDLE in the basket has no door. I light it nightly, in the chapel, by
 On the nights I am too tired, I find it burning anyway.
 [pt]
 UMA VELA PARA CADA PORTA
-O livro da velista
+O livro de quem faz as velas
 
-Isaure Dunn, velista. Pão, sal, velas, nessa ordem. Uma vela para cada porta que mantivemos fechada.
+Isaure Dunn, que faz as velas. Pão, sal, velas, nessa ordem. Uma vela para cada porta que mantivemos fechada.
 ---
 QUANTAS. Quarenta portas abaixo, quarenta velas. São de sebo com um fio de cera branca, e só se acendem quando a porta é testada. Levo-as numa cesta do tamanho de um caixão de criança, e deposito no degrau mais baixo de cada escada, apagadas.
 ---
@@ -189,7 +189,7 @@ Uma vez as inverti e uma rua inteira acordou com fome.
 
 A ÚLTIMA VELA da cesta não tem porta. Acendo-a toda noite, na capela, junto ao nicho vazio, pela porta que não soubemos guardar. Queima muito baixo. Nunca apagou.
 ---
-Nas noites em que estou cansada demais, acho-a acesa assim mesmo.
+Nas noites em que o cansaço é demais, acho-a acesa assim mesmo.
 
 === bread  [hall crypt]
 title: The Heel of Bread | A Ponta de Pão

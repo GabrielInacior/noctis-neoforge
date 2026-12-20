@@ -59,7 +59,7 @@ na letra da Condessa, guardadas na escrivaninha pequena
 
 Acendo uma vela para cada uma que não termino. O mordomo conta as velas. Nunca me perguntou para que servem. Estimo-o mais que rubis.
 ---
-A UMA FILHA que não tive. Querida, você teria odiado esta casa. É quieta demais e limpa demais, e os retratos a teriam perturbado à noite. Eu deveria ter deixado você dizer. Deveriam ter-me dito.
+A UMA FILHA que não tive. Querida, você teria odiado esta casa. É quieta demais e limpa demais, e os retratos a teriam perturbado à noite. Eu deveria ter deixado você dizer. Deveriam ter me dito.
 ---
 À MENINA DE NOVE ANOS. Você perguntou se doía. Não disse nada, e depois perguntei ao cavalo, o que foi covarde, e você viu. Escrevi isto onze vezes. Nas outras dez eu respondia. Nesta só agradeço. Perdoe, escrevo bem pequeno quando estou insegura.
 ---
@@ -223,7 +223,7 @@ ACENDA uma vela pelos que não foram perguntados. Eu acendo. É uma fileira muit
 
 === bars  [war hall]
 title: Barred From Within | Trancado por Dentro
-author: Watch-Captain Ione Brass | Capitã da Guarda Ione Brass
+author: Watch-Captain Ione Brass | Ione Brass, da Guarda
 [en]
 BARRED FROM WITHIN
 The watch book of Vesper Manor
@@ -245,7 +245,7 @@ IF YOU come to rob the house, be warned: the most valuable thing here is not the
 TRANCADO POR DENTRO
 O livro da guarda da Mansão Vesper
 
-Ione Brass, capitã de uma guarda que é quase só ornamento. Os guardas se revezam de hora em hora. A prata fica na vitrine. Por enquanto.
+Ione Brass, no comando de uma guarda que é quase só ornamento. Os guardas se revezam de hora em hora. A prata fica na vitrine. Por enquanto.
 ---
 AS PORTAS são trancadas por dentro. Pergunte por que não por fora. Fui contratada para defender esta casa da escuridão, e me mostraram a porta lateral e disseram que a escuridão não tinha pressa.
 ---

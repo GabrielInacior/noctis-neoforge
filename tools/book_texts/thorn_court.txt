@@ -203,7 +203,7 @@ Se ela se aproxima do fim, não sei se devo encadernar com mais cuidado ou menos
 
 === sun  [study]
 title: Letters to the Sun | Cartas ao Sol
-author: Courier Lark Venn | Mensageira Lark Venn
+author: Courier Lark Venn | Lark Venn, que leva as cartas
 [en]
 LETTERS TO THE SUN
 Outgoing, by dawn
@@ -233,7 +233,7 @@ If you are ever sent in my place: hold it high, hold it steady, and do not read 
 CARTAS AO SOL
 Saídas, ao amanhecer
 
-Lark Venn, mensageira. As cartas ao sol saem ao amanhecer, seladas em cera de espinho. Cada palavra que o sol disse está copiada à mão no livro seguinte.
+Lark Venn, que leva as cartas. As cartas ao sol saem ao amanhecer, seladas em cera de espinho. Cada palavra que o sol disse está copiada à mão no livro seguinte.
 ---
 A ROTA. Do estúdio, escada verde abaixo, pelo jardim até o muro leste. Ergo a carta e espero que ela pegue. Não queima. Fica pálida, depois some, e volto de mãos vazias e um pouco mais quente do que saí.
 ---
@@ -299,7 +299,7 @@ QUANDO O CONVIDADO SE VAI o jantar é servido, à cadeira vazia, por inteiro. É
 
 === guestroom  [sleep]
 title: The Guest-Room Book | O Livro dos Quartos de Hóspede
-author: Housekeeper Orla Finnegan | Governanta Orla Finnegan
+author: Housekeeper Orla Finnegan | Orla Finnegan, da casa
 [en]
 THE GUEST-ROOM BOOK
 The garden wing
@@ -323,7 +323,7 @@ Linen is changed at noon. The old sheets are burned in the garden, where the ros
 O LIVRO DOS QUARTOS DE HÓSPEDE
 A ala do jardim
 
-Orla Finnegan, governanta. O quarto de hóspede está sempre pronto. Sempre. Nunca descobri para quem.
+Orla Finnegan, que cuida da casa. O quarto de hóspede está sempre pronto. Sempre. Nunca descobri para quem.
 ---
 AS CORTINAS são forradas de espinhos por fora, de seda por dentro. Abra com delicadeza e pelo lado da seda. Não feche a cortina da cama à noite; os espinhos cantam, e cantam melhor quando podem ver você.
 ---
@@ -391,7 +391,7 @@ OS NÃO CHORADOS são os que foram recusados e não choraram. O jardim é para e
 
 === gifts  [store]
 title: Gifts Awaiting Thanks | Presentes sem Agradecimento
-author: Clerk Tamsin Arlo | Escriturária Tamsin Arlo
+author: Clerk Tamsin Arlo | Tamsin Arlo, que registra
 [en]
 GIFTS AWAITING THANKS
 The seed vault and the side hall
@@ -415,7 +415,7 @@ One gift I have not entered. It arrived without a name: a single stem, no bloom,
 PRESENTES SEM AGRADECIMENTO
 O cofre de sementes e o salão lateral
 
-Tamsin Arlo, escriturária. Presentes são recebidos, não abertos. Não leve nada. Não dê nada. Todo mundo quebra a regra por educação.
+Tamsin Arlo, que registra. Presentes são recebidos, não abertos. Não leve nada. Não dê nada. Todo mundo quebra a regra por educação.
 ---
 A LISTA. Uma caixa de música que toca a melodia errada. Um queijo. Duas espadas, presentes de um embaixador, que ficam expostas e nunca são sacadas. Um quadro da Princesa criança, que ela virou para a parede, e que eu viro de volta toda manhã. Ela o vira de novo ao meio-dia.
 ---
@@ -467,7 +467,7 @@ Ajoelhe-se ao espinho, não à rosa. Escrevi isso na porta quando cheguei, e ris
 
 === answered  [crypt]
 title: The Book of the Answered | O Livro dos Respondidos
-author: Rosekeeper Rowena Marrow | Guardiã das Rosas Rowena Marrow
+author: Rosekeeper Rowena Marrow | Rowena Marrow, das Rosas
 [en]
 THE BOOK OF THE ANSWERED
 The crypt of the Court
@@ -495,7 +495,7 @@ There is a stone, newly cut, with no word on it and a rose already lying. I have
 O LIVRO DOS RESPONDIDOS
 A cripta da Corte
 
-Rowena Marrow, guardiã das rosas. Os que responderam a Naamah, e foram respondidos. Uma só rosa jaz em cada pedra. Nunca está fresca.
+Rowena Marrow, que guarda as rosas. Os que responderam a Naamah, e foram respondidos. Uma só rosa jaz em cada pedra. Nunca está fresca.
 ---
 O QUE É SER RESPONDIDO. Naamah pergunta, à sua maneira, uma coisa a quem se aproxima da sentença: o que você poria onde vai o verbo? A maioria dos hóspedes não diz nada. Alguns oferecem uma palavra.
 ---
@@ -517,7 +517,7 @@ Há uma pedra, recém-cortada, sem palavra, e uma rosa já deitada. Não me diss
 
 === guard  [war]
 title: The Gracious Guard | A Guarda Graciosa
-author: Captain Elowen Stray | Capitã Elowen Stray
+author: Captain Elowen Stray | Elowen Stray, no comando
 [en]
 THE GRACIOUS GUARD
 Standing orders
@@ -541,7 +541,7 @@ Sleep until summoned. I have not been. Neither, so far as I know, has the Prince
 A GUARDA GRACIOSA
 Ordens permanentes
 
-Elowen Stray, capitã. A guarda é graciosa. A guarda está armada. Lâminas são sacadas só para serem admiradas.
+Elowen Stray, no comando. A guarda é graciosa. A guarda está armada. Lâminas são sacadas só para serem admiradas.
 ---
 DESARME NO ARCO. Não discuta. O hóspede entrega a lâmina com uma reverência, e a guarda devolve uma melhor, que também está na mão da guarda e que o hóspede não pode levar. Chama-se hospitalidade.
 ---

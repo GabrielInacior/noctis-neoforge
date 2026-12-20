@@ -190,8 +190,8 @@ Luvas. Manuseio com colher, luva e um pedido de desculpas, nessa ordem, e o pedi
 Hesper me disse, antes da primeira geada, para guardar um pouco de cicuta. Perguntei para quê. Disse que contaria na primavera. Guardei. Está no terceiro jarro da esquerda. Não tem rótulo. Não acho que deveria precisar.
 
 === hedges  [war sleep]
-title: Notes of the Hedge-Keeper | Notas da Guarda da Sebe
-author: Burr, hedge-keeper | Burr, guarda da sebe
+title: Notes of the Hedge-Keeper | Notas de Quem Cuida da Sebe
+author: Burr, hedge-keeper | Burr, que cuida da sebe
 [en]
 NOTES OF THE HEDGE-KEEPER
 Thorns, snares and a place to sleep
@@ -212,7 +212,7 @@ Shake out the ticks. The ferns are a gift; the ticks are a counter-gift, and the
 ---
 At the edge, where the hedge meets the old road, there is a gap I have never been able to close. Each spring I plant it and each winter it opens. It is the width of one person. I have stopped trying. I think it is a door, and I think someone keeps it.
 [pt]
-NOTAS DA GUARDA DA SEBE
+NOTAS DE QUEM CUIDA DA SEBE
 Espinhos, laços e um lugar para dormir
 ---
 Burr, que cuida das sebes. Sebes de espinhos são cultivadas, não construídas. Não construo nada. Persuado, e ela cresce na direção que pedi, quase sempre.

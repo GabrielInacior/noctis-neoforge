@@ -95,7 +95,7 @@ Dagan me disse onde soá-la, e onde nunca. Não me disse por quê. Não pergunto
 
 === rations  [store sleep]
 title: Rations and Boots | Rações e Botas
-author: Provider Ine | Provedora Ine
+author: Provider Ine | Ine, que provê
 [en]
 RATIONS AND BOOTS
 Provider's book of the march
@@ -119,7 +119,7 @@ Whoever stays, eats. Whoever eats, marches. Lean packs march faster. That is the
 RAÇÕES E BOTAS
 O livro do provedor da marcha
 
-Ine, provedora. Bloodmaw toma o que conta. Esta é a minha contagem, e é mais curta do que alguém gostaria.
+Ine, que provê. Bloodmaw toma o que conta. Esta é a minha contagem, e é mais curta do que alguém gostaria.
 ---
 CARNE PARA A MARCHA PRIMEIRO. Uma tira de carne seca, uma por dia por lobo, tomada e não guardada. Pegue uma tira, deixe um osso: o osso é o recibo, e uma alcateia que deixa ossos tem uma dívida que não pode crescer.
 ---
@@ -137,7 +137,7 @@ Quem fica, come. Quem come, marcha. Alcateias magras marcham mais rápido. Essa 
 
 === second  [hall]
 title: The Second Tally | A Segunda Contagem
-author: Cress, apprentice scout | Cress, batedora aprendiz
+author: Cress, apprentice scout | Cress, aprendiz de batedor
 [en]
 THE SECOND TALLY
 An apprentice answers Brenna
@@ -159,9 +159,9 @@ I put them under Alive.
 Count the fires, then the men. Brenna counts the other thing. When I am scout I will count it too, and the pack will have to learn a new column. I think they will manage. Lean packs learn fast.
 [pt]
 A SEGUNDA CONTAGEM
-Uma aprendiz responde a Brenna
+Quem aprende responde a Brenna
 
-Cress, batedora, terceiro ano. A contagem de Brenna está afixada junto à tenda grande. Esta é a que está ao lado, que ninguém afixou. Nomeie a aldeia mais próxima. Não nomeie a próxima.
+Cress, aprendiz de batedor, terceiro ano. A contagem de Brenna está afixada junto à tenda grande. Esta é a que está ao lado, que ninguém afixou. Nomeie a aldeia mais próxima. Não nomeie a próxima.
 ---
 A PRIMEIRA ALDEIA. Vazia, disseram. A lareira estava quente. O pão estava na mesa. A porta não estava fechada. Brenna escreveu: vazia. Escrevi abaixo, bem pequeno: alguém saiu com pressa e pretendia voltar.
 ---
@@ -175,4 +175,4 @@ Anotei a cabra, a mulher e o leite.
 ---
 Pus tudo sob Vivos.
 
-Conte as fogueiras, depois os homens. Brenna conta a outra coisa. Quando eu for batedora, contarei também, e a alcateia terá de aprender uma coluna nova. Acho que vão conseguir. Alcateias magras aprendem rápido.
+Conte as fogueiras, depois os homens. Brenna conta a outra coisa. Quando eu deixar de ser aprendiz, contarei também, e a alcateia terá de aprender uma coluna nova. Acho que vão conseguir. Alcateias magras aprendem rápido.
