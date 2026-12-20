@@ -3,6 +3,7 @@ package br.noctis;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -31,6 +32,10 @@ final class CaveShowcase {
   static volatile ServerLevel TARGET;
   static int t0 = -1;
   static final boolean LIGHT = GenScan.env("NOCTIS_WALK_LIGHT", "").equals("1");
+  /** NOCTIS_CAVE_STATS=1: print the numbers (light, water, decoration, biome changes) of every spot and take no pictures. */
+  /** NOCTIS_CAVE_WET=1 keeps the spots under lakes (default: they are skipped, the aquifers of a lake flood the caves within 12 blocks of its floor, as in vanilla). */
+  static final boolean DRYONLY = !GenScan.env("NOCTIS_CAVE_WET", "").equals("1");
+  static final boolean STATS = GenScan.env("NOCTIS_CAVE_STATS", "").equals("1");
 
   static float yawOf(double dx, double dz) {
     return (float) Math.toDegrees(Math.atan2(dz, dx)) - 90f;
@@ -65,6 +70,20 @@ final class CaveShowcase {
         });
       if (ph == 100) Showcase.shot(mc, "caves_" + v.name());
     }
+  }
+
+  /** What a camera at (x, y, z) would see along a direction: blocks that are decoration or light (no collision, or emitting) in a corridor 9 wide and 6 high, 3 to 26 cells out. */
+  static double richness(ServerLevel l, BlockPos.MutableBlockPos mp, int x, int y, int z, double a) {
+    double dx = Math.cos(a), dz = Math.sin(a), score = 0;
+    for (int n = 3; n <= 26; n++)
+      for (int w = -4; w <= 4; w++)
+        for (int h = 0; h <= 6; h++) {
+          int px = (int) Math.floor(x + .5 + dx * n - dz * w), pz = (int) Math.floor(z + .5 + dz * n + dx * w);
+          var st = l.getBlockState(mp.set(px, y + h, pz));
+          if (st.isAir() || !st.getFluidState().isEmpty()) continue;
+          if (st.getCollisionShape(l, mp).isEmpty() || st.getLightEmission() > 0) score += 1.0;
+        }
+    return score;
   }
 
   static boolean air(ServerLevel l, BlockPos.MutableBlockPos mp, int x, int y, int z) {
@@ -107,7 +126,7 @@ final class CaveShowcase {
           }
       System.out.println("NOCTIS CAVE " + dim + " " + target + " candidates " + cands.size());
       List<double[]> chosen = new ArrayList<>();
-      int tried = 0;
+      int tried = 0, wetSkipped = 0;
       for (int[] c : cands) {
         if (chosen.size() >= per || tried++ > 60) break;
         boolean near = false;
@@ -124,6 +143,15 @@ final class CaveShowcase {
               if (below.isAir() || !below.getFluidState().isEmpty()) continue;
               if (!dry(l, mp, x, y, z) || !dry(l, mp, x, y + 1, z)) continue;
               if (!l.getBiome(mp.set(x, y + 1, z)).is(key)) continue;
+              if (DRYONLY && l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) != l.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z)) continue;
+              if (DRYONLY) {                                              // a flooded spot (a cave that opens near a lake is filled to sea level, as in vanilla) is not a picture of the cave
+                int wet = 0;
+                for (int wx = -6; wx <= 6 && wet < 40; wx += 2) for (int wz = -6; wz <= 6 && wet < 40; wz += 2) for (int wy = -2; wy <= 8; wy += 2) if (!dry(l, mp, x + wx, y + wy, z + wz)) wet++;
+                if (wet >= 6) {
+                  wetSkipped++;
+                  continue;
+                }
+              }   // a lake roofs it: the aquifers flood what lies within 12 blocks of a lake floor
               double[] lens = new double[8];
               for (int d = 0; d < 8; d++) {
                 double a = d * Math.PI / 4, dx = Math.cos(a), dz = Math.sin(a);
@@ -138,12 +166,18 @@ final class CaveShowcase {
               double score = s[7] + s[6] + 0.6 * up;
               if (s[7] >= 12 && score > bestScore) {
                 bestScore = score;
-                int bd = 0;
-                for (int d = 1; d < 8; d++) if (lens[d] > lens[bd]) bd = d;
-                int sd = -1;
+                // the two directions with the most to look at: dressing (non-solid or light-emitting blocks) in a corridor 9 wide, but a run of at least 8 air cells
+                int bd = -1, sd = -1;
+                double[] rich = new double[8];
+                for (int d = 0; d < 8; d++) rich[d] = lens[d] < 8 ? -1 : richness(l, mp, x, y, z, d * Math.PI / 4);
+                for (int d = 0; d < 8; d++) if (rich[d] >= 0 && (bd < 0 || rich[d] > rich[bd])) bd = d;
+                if (bd < 0) {
+                  bd = 0;
+                  for (int d = 1; d < 8; d++) if (lens[d] > lens[bd]) bd = d;
+                }
                 for (int d = 0; d < 8; d++) {
                   int off = Math.min((d - bd + 8) % 8, (bd - d + 8) % 8);
-                  if (off >= 2 && (sd < 0 || lens[d] > lens[sd])) sd = d;
+                  if (off >= 2 && rich[d] >= 0 && (sd < 0 || rich[d] > rich[sd])) sd = d;
                 }
                 best = new double[] {x + .5, y, z + .5, bd * 45.0, sd < 0 ? (bd + 4) % 8 * 45.0 : sd * 45.0, up};
               }
@@ -168,12 +202,14 @@ final class CaveShowcase {
           for (int q = 0; q < Math.min(8, top.size()); q++) sb.append(top.get(q).getKey().replace("noctis:", "")).append('=').append(top.get(q).getValue()).append(' ');
           System.out.println("NOCTIS CAVE " + dim + " " + target + " #" + i + " at " + (int) best[0] + " " + (int) best[1] + " " + (int) best[2]
               + " up=" + (int) best[5] + " blockLight=" + l.getBrightness(LightLayer.BLOCK, mp) + " skyLight=" + l.getBrightness(LightLayer.SKY, mp) + " mat: " + sb);
+          stats(l, dim, target, i, (int) best[0], (int) best[1], (int) best[2], key, source, sampler);
           double ex = best[0], ey = best[1] + 0.01, ez = best[2];
-          VIEWS.add(new View(dim + "_" + target + "_" + i + "a", ex, ey, ez, yawOf(Math.cos(Math.toRadians(best[3])), Math.sin(Math.toRadians(best[3]))), 5f));
-          VIEWS.add(new View(dim + "_" + target + "_" + i + "b", ex, ey, ez, yawOf(Math.cos(Math.toRadians(best[4])), Math.sin(Math.toRadians(best[4]))), 3f));
-          VIEWS.add(new View(dim + "_" + target + "_" + i + "c", ex, ey, ez, yawOf(Math.cos(Math.toRadians(best[3])), Math.sin(Math.toRadians(best[3]))), -38f));
+          if (!STATS) VIEWS.add(new View(dim + "_" + target + "_" + i + "a", ex, ey, ez, yawOf(Math.cos(Math.toRadians(best[3])), Math.sin(Math.toRadians(best[3]))), 5f));
+          if (!STATS) VIEWS.add(new View(dim + "_" + target + "_" + i + "b", ex, ey, ez, yawOf(Math.cos(Math.toRadians(best[4])), Math.sin(Math.toRadians(best[4]))), 3f));
+          if (!STATS) VIEWS.add(new View(dim + "_" + target + "_" + i + "c", ex, ey, ez, yawOf(Math.cos(Math.toRadians(best[3])), Math.sin(Math.toRadians(best[3]))), -38f));
         }
       }
+      System.out.println("NOCTIS CAVE " + dim + " " + target + " flooded sample positions skipped " + wetSkipped + " over " + Math.min(tried, 60) + " candidate cells");
       if (chosen.isEmpty()) System.out.println("NOCTIS CAVE " + dim + " " + target + " MISSING");
     }
     if (ent > 0) entrances(l, ox, oz, radius, ent, dim);
@@ -181,13 +217,92 @@ final class CaveShowcase {
     if (shf > 0) shafts(l, ox, oz, Integer.parseInt(GenScan.env("NOCTIS_PIECE_R", "20")), shf, dim);
     int pcs = Integer.parseInt(GenScan.env("NOCTIS_CAVE_PIECES", "0"));
     if (pcs > 0) pieces(l, ox, oz, Integer.parseInt(GenScan.env("NOCTIS_PIECE_R", "20")), pcs, dim);
+    if (STATS) VIEWS.clear();
+  }
+
+
+  /**
+   * The numbers behind a cave spot, over a 41 x 41 block window from 6 under to 20 over the spot: dry air cells, the share of them whose block light is at least 1, 4 and 8,
+   * the mean block light, water cells, decoration (non-solid, non-fluid blocks), light-emitting blocks, distinct blocks, and the number of times the biome changes along
+   * four lines of 200 blocks at the height of the spot (per 100 blocks).
+   */
+  static void stats(ServerLevel l, String dim, String target, int i, int x0, int y0, int z0, ResourceKey<net.minecraft.world.level.biome.Biome> key,
+      net.minecraft.world.level.biome.BiomeSource source, net.minecraft.world.level.biome.Climate.Sampler sampler) {
+    var mp = new BlockPos.MutableBlockPos();
+    int air = 0, l1 = 0, l4 = 0, l8 = 0, water = 0, decor = 0, emit = 0, own = 0;
+    long sum = 0;
+    Set<String> kinds = new HashSet<>();
+    Map<String, Integer> waterKinds = new TreeMap<>();
+    Map<String, Integer> exposed = new TreeMap<>();
+    for (int cx = (x0 - 20) >> 4; cx <= (x0 + 20) >> 4; cx++) for (int cz = (z0 - 20) >> 4; cz <= (z0 + 20) >> 4; cz++) l.getChunk(cx, cz);
+    for (int x = x0 - 20; x <= x0 + 20; x++)
+      for (int z = z0 - 20; z <= z0 + 20; z++)
+        for (int y = y0 - 6; y <= y0 + 20; y++) {
+          mp.set(x, y, z);
+          var st = l.getBlockState(mp);
+          if (!st.getFluidState().isEmpty()) {
+            water++;
+            String kind = (st.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock ? "liquid:" : "waterlogged:") + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath()
+                + "@y" + (y / 8 * 8);
+            waterKinds.merge(kind, 1, Integer::sum);
+            continue;
+          }
+          if (st.isAir()) {
+            // only count air that belongs to the cave: it has rock within 6 cells over it
+            boolean roofed = false;
+            for (int u = 1; u <= 6 && !roofed; u++) roofed = !air(l, mp, x, y + u, z);
+            if (!roofed) continue;
+            if (!l.getBiome(mp).is(key)) continue;
+            air++;
+            int b = l.getBrightness(LightLayer.BLOCK, mp);
+            sum += b;
+            if (b >= 1) l1++;
+            if (b >= 4) l4++;
+            if (b >= 8) l8++;
+            continue;
+          }
+          boolean open = false;
+          for (Direction dd : Direction.values()) if (l.getBlockState(mp.relative(dd)).isAir()) {
+            open = true;
+            break;
+          }
+          if (open) exposed.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath(), 1, Integer::sum);
+          if (st.getLightEmission() > 0) {
+            for (Direction dd : Direction.values()) if (l.getBlockState(mp.relative(dd)).isAir()) {
+              emit++;
+              break;
+            }
+          }
+          if (st.getCollisionShape(l, mp).isEmpty()) decor++;
+          if (st.getCollisionShape(l, mp).isEmpty() || st.getLightEmission() > 0) kinds.add(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath());
+        }
+    var topE = new ArrayList<>(exposed.entrySet());
+    topE.sort((a, b) -> b.getValue() - a.getValue());
+    System.out.println("NOCTIS CAVESTAT exposed " + target + " #" + i + " " + topE.subList(0, Math.min(18, topE.size())));
+    if (!waterKinds.isEmpty()) System.out.println("NOCTIS CAVESTAT water " + target + " #" + i + " " + waterKinds);
+    int flips = 0, samples = 0;
+    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    for (int[] d : dirs) {
+      String prev = null;
+      for (int k = 0; k <= 50; k++) {
+        String b = source.getNoiseBiome(QuartPos.fromBlock(x0 + d[0] * k * 4), QuartPos.fromBlock(y0), QuartPos.fromBlock(z0 + d[1] * k * 4), sampler).unwrapKey().map(q -> q.identifier().getPath()).orElse("?");
+        if (prev != null && !prev.equals(b)) flips++;
+        samples++;
+        prev = b;
+      }
+    }
+    System.out.printf(Locale.ROOT, "NOCTIS CAVESTAT %s %s #%d at %d %d %d lake=%s air=%d light>=1 %.0f%% >=4 %.0f%% >=8 %.0f%% mean=%.1f water=%d decor=%d emitters=%d kinds=%d biomeChanges/100blocks=%.1f%n",
+        dim, target, i, x0, y0, z0, l.getHeight(Heightmap.Types.WORLD_SURFACE, x0, z0) != l.getHeight(Heightmap.Types.OCEAN_FLOOR, x0, z0) ? "yes" : "no", air, air == 0 ? 0 : 100.0 * l1 / air, air == 0 ? 0 : 100.0 * l4 / air, air == 0 ? 0 : 100.0 * l8 / air, air == 0 ? 0 : (double) sum / air, water,
+        decor, emit, kinds.size(), flips * 100.0 / 800.0);
   }
 
   /** Moon shafts: a column whose surface (leaves ignored) lies far under the ground six blocks away on all four sides is a bore; photographed from outside and from the cave below. */
+  static final boolean SHAFT_ANY = "1".equals(System.getenv("NOCTIS_SHAFT_ANY"));
+
   static void shafts(ServerLevel l, int ox, int oz, int rc, int want, String dim) {
     var mp = new BlockPos.MutableBlockPos();
     List<int[]> found = new ArrayList<>();
-    int[][] d4 = {{6, 0}, {-6, 0}, {0, 6}, {0, -6}};
+    int[][] d4 = {{10, 0}, {-10, 0}, {0, 10}, {0, -10}};
     for (int r = 0; r <= rc && found.size() < want; r++)
       for (int cx = -r; cx <= r && found.size() < want; cx++)
         for (int cz = -r; cz <= r && found.size() < want; cz++) {
@@ -200,6 +315,8 @@ final class CaveShowcase {
               boolean deep = true;
               for (int[] d : d4) if (l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + d[0], z + d[1]) < h + 12) deep = false;
               if (!deep) continue;
+              String bb = l.getBiome(mp.set(x, h - 2, z)).unwrapKey().map(q -> q.identifier().getPath()).orElse("?");
+              if (!SHAFT_ANY && !(bb.equals("silverroot_hollows") || bb.equals("moonshaft_caverns") || bb.equals("mirror_grotto") || bb.equals("mist_halls") || bb.equals("bone_warrens") || bb.equals("gloam_caverns"))) continue;   // a bore that ends in a cave biome, not a natural sink of the forest
               boolean near = false;
               for (int[] f : found) if (Math.hypot(f[0] - x, f[2] - z) < 80) near = true;
               if (!near) found.add(new int[] {x, h, z});
@@ -208,10 +325,13 @@ final class CaveShowcase {
     int i = 0;
     for (int[] f : found) {
       i++;
-      int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, f[0] + 6, f[2]);
+      int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, f[0] + 10, f[2]);
       System.out.println("NOCTIS CAVE " + dim + " shaft #" + i + " bottom y " + f[1] + " rim y " + top + " at " + f[0] + " " + f[2]
           + " biome " + l.getBiome(mp.set(f[0], f[1] - 2, f[2])).unwrapKey().map(q -> q.identifier().getPath()).orElse("?"));
-      VIEWS.add(new View(dim + "_shaft_" + i + "a", f[0] + .5 + 13, top + 7.0, f[2] + .5, yawOf(-1, 0), 22f));
+      int roof = l.getHeight(Heightmap.Types.WORLD_SURFACE, f[0] + 17, f[2]);                                              // over the canopy, never inside it
+      VIEWS.add(new View(dim + "_shaft_" + i + "a", f[0] + .5 + 17, Math.max(top + 8.0, roof + 4.0), f[2] + .5, yawOf(-1, 0), 22f));
+      // straight down from over the canopy: the opening in it and the disc of light on the floor
+      VIEWS.add(new View(dim + "_shaft_" + i + "d", f[0] + .5, Math.max(roof, top) + 12.0, f[2] + .5, yawOf(1, 0), 89f));
       VIEWS.add(new View(dim + "_shaft_" + i + "b", f[0] + .5, top + 1.5, f[2] + .5, yawOf(1, 0), 60f));
       VIEWS.add(new View(dim + "_shaft_" + i + "c", f[0] + .5, f[1] + 1.0, f[2] + .5, yawOf(1, 0), -75f));
     }
@@ -238,6 +358,9 @@ final class CaveShowcase {
               case "A Pilgrim's Note" -> "spirit_spring";
               case "The Oath of the Hollow" -> "stone_hollow";
               case "A Hunter's Journal" -> "hunter_camp";
+              case "The Moon Rite" -> "moon_shrine";
+              case "The Foreman's Ledger" -> "hunter_mine";
+              case "The Hollow Keeper" -> "spirit_hollow";
               default -> null;
             };
             if (id == null) continue;
@@ -317,7 +440,8 @@ final class CaveShowcase {
       double ox2 = x + dx * (n + 11) + .5, oz2 = z + dz * (n + 11) + .5;
       int gy = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) ox2, (int) oz2);
       System.out.println("NOCTIS CAVE " + dim + " entrance #" + i + " at " + x + " " + y + " " + z + " dir " + dx + "," + dz + " outer ground " + gy);
-      VIEWS.add(new View(dim + "_entrance_" + i + "a", ox2, Math.max(gy, y) + 2.0, oz2, yawOf(-dx, -dz), 8f));
+      int roof = l.getHeight(Heightmap.Types.WORLD_SURFACE, (int) ox2, (int) oz2);
+      VIEWS.add(new View(dim + "_entrance_" + i + "a", ox2, Math.max(gy, roof) + 4.0, oz2, yawOf(-dx, -dz), 14f));
       VIEWS.add(new View(dim + "_entrance_" + i + "b", x + dx * (n + 3) + .5, y + .01, z + dz * (n + 3) + .5, yawOf(-dx, -dz), 2f));
     }
     if (found.isEmpty()) System.out.println("NOCTIS CAVE " + dim + " entrance MISSING");

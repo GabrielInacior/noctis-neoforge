@@ -47,9 +47,7 @@
   },
   "features": [
     [],
-    [
-      "noctis:limiar/deep_pools"
-    ],
+    [],
     [
       "noctis:limiar/shore_gravel"
     ],

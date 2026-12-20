@@ -20,6 +20,12 @@
           "data": {
             "Name": "noctis:silverbloom"
           },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "noctis:glow_caps"
+          },
           "weight": 1
         }
       ]

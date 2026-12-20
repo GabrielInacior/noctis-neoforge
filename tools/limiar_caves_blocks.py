@@ -43,39 +43,36 @@ def put(im, x, y, c):
 
 # ------------------------------------------------------------------ rooted loam
 def rooted_loam():
+    """Calm earth with a few pale roots running down it. Low contrast between neighbours (two close tones with soft clumps), roots as short vertical strands that jog by a pixel, a shadow
+    pixel beside each, a speck of pale mould. A wall of this reads as packed earth with roots in it, never as a pattern."""
     rnd = random.Random(7101)
-    loam = ramp('#3a3144', '#4b3e51', '#57495b', '#625163', '#6e5d6d')
+    loam = ramp('#3d3347', '#473b50', '#514457', '#5b4d60', '#665668')
+    # soft clumps: a coarse field of tones, each 3x3 cell nudged by one step
+    coarse = [[rnd.choice((1, 2, 2, 3, 3)) for _ in range(6)] for _ in range(6)]
     im = Image.new('RGBA', (N, N))
     for y in range(N):
         for x in range(N):
-            im.putpixel((x, y), loam[[0, 1, 1, 2, 2, 2, 3, 3, 4][rnd.randrange(9)]])
-    # roots: two thin pale strands that wander across the tile and wrap round it (a lit pixel, a shadow below), and a couple of short hair roots. The rest stays loam,
-    # so a wall of this block reads as earth with roots in it and not as a pattern.
-    root = ramp('#5c5470', '#7e7694', '#a49cba')
-    shade = hx('#2a2234')
-    starts = [(2, 5, (1, 1))]
-    paths = []
-    for x, y, (dx, dy) in starts:
+            t = coarse[(y * 6) // N][(x * 6) // N] + (1 if rnd.random() < .12 else -1 if rnd.random() < .14 else 0)
+            im.putpixel((x, y), loam[max(0, min(4, t))])
+    root = ramp('#6a6080', '#8a82a2', '#a9a2c2')
+    shade = hx('#352b3e')
+    for x0, y0, ln in ((3, 1, 8), (9, 6, 9), (13, 0, 6)):
+        x = x0
         pts = []
-        for s_ in range(rnd.randint(8, 10)):
-            if rnd.random() < .25:
-                dy = rnd.choice((-1, 0, 1))
-                dx = 1 if dy else 1
-            x, y = (x + dx) % N, (y + dy) % N
+        for i in range(ln):
+            y = (y0 + i) % N
+            if i and rnd.random() < .28:
+                x = (x + rnd.choice((-1, 1))) % N
             pts.append((x, y))
-        paths.append(pts)
-    for pts in paths:
-        for x, y in pts:
-            put(im, x, (y + 1) % N, shade)
-    for pts in paths:
-        for i, (x, y) in enumerate(pts):
-            put(im, x, y, root[2] if i % 4 == 0 else root[1])
-    for pts in paths:                     # hair roots
-        x, y = pts[len(pts) // 2]
-        for j in range(1, 3):
-            put(im, (x + j) % N, (y + 1 + j) % N, root[0])
-    for _ in range(3):                    # a pale fleck of the mould that feeds on them
-        put(im, rnd.randrange(N), rnd.randrange(N), hx('#7ad8c0'))
+        for x_, y_ in pts:
+            put(im, (x_ + 1) % N, y_, shade)
+        for i, (x_, y_) in enumerate(pts):
+            put(im, x_, y_, root[1] if i % 3 else root[2])
+        x_, y_ = pts[len(pts) // 2]                       # one hair root off the strand
+        put(im, (x_ - 1) % N, (y_ + 1) % N, root[0])
+        put(im, (x_ - 2) % N, (y_ + 2) % N, root[0])
+    for _ in range(2):                                     # the mould that feeds on them
+        put(im, rnd.randrange(N), rnd.randrange(N), hx('#6fc4b0'))
     return im
 
 
@@ -113,9 +110,9 @@ def moonlime():
 def silver_root():
     rnd = random.Random(7103)
     im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
-    dark, mid, lit, hi = ramp('#4a4256', '#7e7690', '#b8b4cc', '#eceaf8')
+    dark, mid, lit, hi = ramp('#2e2838', '#4c4462', '#6e668a', '#9690b0')       # dark strands: the beads at the tips are the lights, the roots are the shadow they hang in
     bead_c = ramp('#2c8c80', '#6af0d0', '#d8fff4')
-    strands = [(3, 11), (7, 15), (10, 8), (13, 12)]
+    strands = [(3, 11), (8, 15), (12, 9)]
     for x0, ln in strands:
         x = x0
         for y in range(ln):
@@ -279,7 +276,7 @@ def build():
     F.loot_self('moonlime')
     F.btag('minecraft:mineable/pickaxe', 'moonlime')
     silver_root().save(TEX / 'block/silver_root.png')
-    F.simple_block('silver_root', F.cross(no('block/silver_root'), emission=2), loot=False)
+    F.simple_block('silver_root', F.cross(no('block/silver_root'), emission=8), loot=False)
     F.loot_shears('silver_root')
     F.btag('minecraft:mineable/hoe', 'silver_root')
     F.btag('minecraft:replaceable_by_trees', 'silver_root')

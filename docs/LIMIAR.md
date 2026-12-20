@@ -134,6 +134,31 @@ Set pieces (feature, not jigsaw: a jigsaw has a fixed height and would sit in ro
 | Spirit Spring | Moonshaft, Mirror Grotto | still pool in polished stone, islet with a mirror monolith, four spirit lamps, silverblooms, offerings chest | "A Pilgrim's Note" |
 | Stone Hollow | Mist Halls | oath dais with an altar, four cold braziers, four menhirs and a trilithon, a cache | "The Oath of the Hollow" |
 | Hunter's Camp | most caves, rare | a Dawn hunter's last camp: cold fire, three log benches, bedroll, ammunition crates, rifle rack, skeleton, chest | "A Hunter's Journal" (Anselm) |
+| Moon Shrine | Moonshaft, Mirror Grotto, Mist Halls | a ring of eight menhirs with lintels round a pool with an islet monolith and crystals, two chests | "The Moon Rite" (the Keeper of Stones) |
+| Hunter's Mine | most caves, rare | a collapsed hunter's mine: timber gate and frames, a fallen frame, rubble, an ore face of mirror silver and spirit quartz, tool store, chest, lantern | "The Foreman's Ledger" (Osric) |
+| Spirit Hollow | Silverroot Hollows | an elderwood ring wall and dome, silver roots, a pool with four lamps and a ghostwood sapling, a chest | "The Hollow Keeper" (unsigned) |
+
+### Second pass (20/12/2026): lit, layered, with real mouths
+
+Owner brief: "beautiful caves like Gehena's, but different". Gehena's caves glow red; the Limiar's glow cold: teal root beads, violet crystal, white caps, mirror water. Same rule as Gehena for pictures: a cave is judged without night vision at default brightness.
+
+| Cave | What was added | Light now (mean, share of air at light 4 or more) | Still weak |
+|---|---|---|---|
+| Silverroot Hollows | Silver Root light 8, pale and dusk cap glow veins, root curtains, mushroom groves, pillars and arches of root, floor pools, spires, calmer Rooted Loam | 1.1 to 2.1, 13 to 25 percent (was 0.2 to 0.5, 0 to 5) | roots read busy at a distance |
+| Moonshaft Caverns | crystal mounds and drips, glow veins of crystal block, spires, arches, pools, moon shafts with a lit floor disc | 0.6 to 2.3, 7 to 26 (was 0.0 to 0.6, 0 to 7) | outside crystal fields it is large plain lilac stone |
+| Mirror Grotto | mirror pools with reeds, crystal mounds and drips, glass shard arches, `grotto` rooms | 1.4 to 2.6, 17 to 30 (was 0.0 to 1.3, up to 20) | lakeside flooding |
+| Mist Halls | spires, crystal mounds and drips, lamp columns, root sheets, glow veins, groves, more fog layers | 1.1 to 1.8, 12 to 18 (was 0.1, 1) | dim between features, cameras often face a wall |
+| Bone Warrens | frost lamp shroom veins, groves, spires, root sheets, bone bands | 0.3 to 0.7, 5 to 10 (was 0.0 to 0.1, 2) | narrow tunnels, still dark |
+
+Method: `NOCTIS_CAVE_STATS=1` (preview client, no pictures) prints per spot the air cells, the mean block light and shares at light 1, 4 and 8, water, decoration, emitters next to air, the blocks exposed to air and biome flips per 100 blocks along four 200 block lines; seed 777, three spots per cave. The Gehena figures, taken the same way, are Vein Caverns 1.7 to 2.7 and 38 to 52 percent, Flesh Maw about 2, Hollow Deeps 0.8 to 1.1, Frozen Catacombs 0.1 to 0.4; the Limiar's best caves now sit in the same range and its worst below it.
+
+Features (`CaveDress.java`, placed at step 7, tools in `limiar_caves.py`): `root_curtain` (hanging sheet from the roof), `crystal_mound` and `crystal_drip` (Block of Moon Crystal with clusters), `cave_pool` (designed pool, rim, reeds, lanterns, optional islet), `mushroom_grove`, `spire_floor` and `spire_ceil` (tapered or waisted columns in the cave's rock), `cave_arch`. Glow veins are ore veins of a glowing block replacing the wall rock (tag `limiar_glow_hosts`), step 6, y -40 to 80. The cave rock is banded (`strata()` in `limiar_caves.py`) and the `grotto` carver (`cave(0.045, ...)`) cuts mid-size round rooms.
+
+Water: `fluid_level_floodedness` is -1 and the underground `deep_pools` lake is gone, so no random deep flooding. Designed pools: `cave_pool`, spring and shrine pieces. Left as vanilla: a cave within about 12 blocks below the surface of any column that is a lake or sea within about 48 blocks is filled up to sea level by the aquifer; that is up to 4,600 water blocks in a measuring box (Mirror Grotto #3 and Mist Halls #3 on seed 777). Structures use `tools/waterproof.py` as before. To remove it entirely a custom aquifer would be needed (not done).
+
+Mouths: `moon_shaft` (`CaveWorks.moonShaft`): bore of radius 2.0 to 3.3, a funnel to a crater at the top, canopy leaves and logs cleared above, a floor disc, hanging roots, moss and vines on the bore wall, and a rim per cave (elderwood stubs with fern in Silverroot, mirror glass shards in Mirror Grotto, a cobbled cairn with a bone pile in Bone Warrens, dressed stones with a spirit lamp elsewhere). Step 10, `rarity 2` per cave biome. At least four were found inside 24 chunks of the origin on seeds 777 and 4242 and they appear as a hole in the canopy from straight above and at the rim; they are invisible from a distance through the forest canopy. The cliff mouth (the `mouth` carver) and rock arches are old and were not redesigned.
+
+Pieces: the Wolf Warren is `rarity 2` with a floor tolerance of 18 (16 and 27 within 24 chunks on seeds 26012026 and 4242); every piece's site test now accepts a quarter of the footprint cells as not flat (was an eighth), so pieces appear more often.
 
 Page text is in translation keys (`noctis.cave.<piece>.<n>`, English and Brazilian Portuguese); the book title and author are plain English strings, which is what a vanilla written book allows (known limit: they do not translate).
 

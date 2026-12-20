@@ -15,23 +15,23 @@
         "sound": "minecraft:music.overworld.frozen_peaks"
       }
     },
-    "minecraft:visual/ambient_light_color": "#7a86c4",
+    "minecraft:visual/ambient_light_color": "#8a96d6",
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
           "type": "minecraft:end_rod"
         },
-        "probability": 0.0016
+        "probability": 0.003
       },
       {
         "particle": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.006
+        "probability": 0.01
       }
     ],
-    "minecraft:visual/fog_color": "#3c4688",
-    "minecraft:visual/fog_end_distance": 84.0,
+    "minecraft:visual/fog_color": "#4a5498",
+    "minecraft:visual/fog_end_distance": 60.0,
     "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#2a3480",
     "minecraft:visual/water_fog_color": "#1c2c78"
@@ -41,7 +41,8 @@
     "noctis:limiar/ravine",
     "noctis:limiar/mouth",
     "noctis:limiar/hall",
-    "noctis:limiar/chimney"
+    "noctis:limiar/chimney",
+    "noctis:limiar/grotto"
   ],
   "downfall": 0.2,
   "effects": {
@@ -51,9 +52,7 @@
   },
   "features": [
     [],
-    [
-      "noctis:limiar/deep_pools"
-    ],
+    [],
     [],
     [
       "noctis:limiar/ms_geodes"
@@ -77,20 +76,31 @@
       "noctis:limiar/bloodstone_ore",
       "noctis:limiar/moonsteel_ore",
       "noctis:limiar/sunstone_ore",
+      "noctis:limiar/ms_glow",
       "noctis:limiar/ms_glass"
     ],
     [
       "noctis:limiar/piece_hunter_camp",
-      "noctis:limiar/ms_shafts",
+      "noctis:limiar/piece_moon_shrine",
+      "noctis:limiar/piece_hunter_mine",
       "noctis:limiar/ms_crystal_floor",
       "noctis:limiar/ms_crystal_ceil",
+      "noctis:limiar/ms_mounds",
+      "noctis:limiar/ms_drips",
+      "noctis:limiar/ms_spires_floor",
+      "noctis:limiar/ms_spires_ceil",
       "noctis:limiar/ms_stalactites",
       "noctis:limiar/ms_stalagmites",
+      "noctis:limiar/ms_arches",
+      "noctis:limiar/ms_pools",
+      "noctis:limiar/ms_sheets",
       "noctis:limiar/ms_flora"
     ],
     [],
     [],
-    []
+    [
+      "noctis:limiar/ms_shafts"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},

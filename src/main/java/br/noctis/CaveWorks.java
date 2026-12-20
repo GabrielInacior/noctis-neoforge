@@ -28,6 +28,10 @@ final class CaveWorks {
     Wonders.reg("piece_spirit_spring", (l, o, r) -> piece(l, o, r, "spirit_spring", 7, 6, "mirror_sand"));
     Wonders.reg("piece_stone_hollow", (l, o, r) -> piece(l, o, r, "stone_hollow", 7, 7, "gloamstone"));
     Wonders.reg("piece_hunter_camp", (l, o, r) -> piece(l, o, r, "hunter_camp", 6, 5, "gloam_loam"));
+    Wonders.reg("piece_moon_shrine", (l, o, r) -> piece(l, o, r, "moon_shrine", 8, 8, "mirror_sand"));
+    Wonders.reg("piece_hunter_mine", (l, o, r) -> piece(l, o, r, "hunter_mine", 8, 6, "gloam_loam"));
+    Wonders.reg("piece_spirit_hollow", (l, o, r) -> piece(l, o, r, "spirit_hollow", 8, 10, "rooted_loam"));
+    CaveDress.init();
   }
 
   // ------------------------------------------------------------------ set pieces
@@ -61,7 +65,7 @@ final class CaveWorks {
         else if (w.up(x + dx, fy, z + dz, height + 2) < Math.min(height + 1, 3)) bad++;
         if (!w.in(x + dx, y0, z + dz)) return false;
       }
-    if (bad > cells / 8) return false;
+    if (bad > cells / 4) return false;
     // liquids anywhere in the volume refuse the site
     for (int dx = -radius; dx <= radius; dx += 2)
       for (int dz = -radius; dz <= radius; dz += 2)
@@ -249,8 +253,9 @@ final class CaveWorks {
   }
 
   // ------------------------------------------------------------------ moon shafts
-  /** A well of rock opened from the ceiling of a cave up to the open sky: a bore two to four blocks across that widens into a funnel at the top, so moonlight falls into the cave. Under the beam the
-   *  floor turns to silver turf, with moss, ferns and flowers. It never opens under water. */
+  /** A well of rock opened from the ceiling of a cave up to the open sky: a bore three to six blocks across that widens into a funnel at the top, so moonlight falls into the cave as a disc on the
+   *  floor. Under the beam the floor turns to silver turf, with moss, ferns and flowers. The forest that grew over the mouth is cut back. Each cave dresses its mouth in its own way (a ring of
+   *  dressed stones and a lamp, elderwood roots hung with silver roots, glass shards, cairns of the warren). It never opens under water. Placed at the top-layer step, after the trees. */
   static boolean moonShaft(WorldGenLevel l, BlockPos o, RandomSource r) {
     var w = new Win(l, o);
     int x = o.getX(), y0 = o.getY(), z = o.getZ();
@@ -259,20 +264,20 @@ final class CaveWorks {
     if (up < 3) return false;
     int yc = y0 + up;                                                       // the first solid cell above
     int top = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
-    if (top != l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z)) return false;   // water on top
     int len = top - yc;
     if (len < 5 || len > 120) return false;
-    for (int[] d : new int[][] {{0, 0}, {2, 0}, {-2, 0}, {0, 2}, {0, -2}}) {                            // under a canopy or a trunk the top is a tree, not ground
+    String bio = Wonders.biome(l, o);
+    for (int[] d : new int[][] {{0, 0}, {2, 0}, {-2, 0}, {0, 2}, {0, -2}}) {                            // water on top: no
       var t = w.at(x + d[0], top - 1, z + d[1]);
-      if (t.is(BlockTags.LEAVES) || t.is(BlockTags.LOGS) || !t.getFluidState().isEmpty()) return false;
+      if (!t.getFluidState().isEmpty() || !w.at(x + d[0], top, z + d[1]).getFluidState().isEmpty()) return false;
     }
     for (int[] d : new int[][] {{6, 0}, {-6, 0}, {0, 6}, {0, -6}})
-      if (!w.in(x + d[0], 70, z + d[1]) || l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x + d[0], z + d[1]) != l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x + d[0], z + d[1])) return false;
-    double base = 1.6 + r.nextDouble() * 1.1, phase = r.nextDouble() * 6.3;
+      if (!w.in(x + d[0], 70, z + d[1]) || !w.at(x + d[0], l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x + d[0], z + d[1]), z + d[1]).getFluidState().isEmpty()) return false;
+    double base = 2.0 + r.nextDouble() * 1.3, phase = r.nextDouble() * 6.3;
     double[] radius = new double[len + 2];
     for (int i = 0; i < radius.length; i++) {
       int fromTop = len + 1 - i;
-      radius[i] = base + .55 * Math.sin(i * .45 + phase) + (fromTop < 5 ? (5 - fromTop) * .45 : 0) + (i < 3 ? (3 - i) * .35 : 0);
+      radius[i] = base + .55 * Math.sin(i * .45 + phase) + (fromTop < 6 ? (6 - fromTop) * .55 : 0) + (i < 3 ? (3 - i) * .4 : 0);
     }
     // the bore may not touch a fluid, bedrock or the edge of the window
     for (int i = 0; i < radius.length; i++) {
@@ -295,32 +300,61 @@ final class CaveWorks {
           w.put(x + dx, yc + i, z + dz, Blocks.AIR.defaultBlockState());
         }
     }
-    // the lit patch under the beam
-    var turf = Wonders.b("silver_turf");
-    for (int dx = -4; dx <= 4; dx++)
-      for (int dz = -4; dz <= 4; dz++) {
-        double d = Math.hypot(dx, dz);
-        if (d > 3.6 + (((dx * 7 + dz * 13) & 3) == 0 ? .6 : 0) || !w.air(x + dx, y0, z + dz) || !w.rock(x + dx, y0 - 1, z + dz)) continue;
-        w.put(x + dx, y0 - 1, z + dz, d < 2.4 || r.nextInt(3) > 0 ? turf : Wonders.b("deep_moss"));
-        if (r.nextInt(3) > 0) w.fill(x + dx, y0, z + dz, Wonders.b(new String[] {"mist_moss", "silverbloom", "moon_fern", "silverbloom", "mist_moss"}[r.nextInt(5)]));
-      }
-    // the mouth: a ring of dressed stones on the ground round the funnel and a lamp post, so that a well in the moor reads as made and not as a hole
     int topR = (int) Math.ceil(radius[len + 1]) + 2;
-    for (int i = 0; i < 6; i++) {
-      double a = phase + i * Math.PI / 3 + (r.nextDouble() - .5) * .4;
+    // the forest that grew over the mouth: leaves and trunks inside the funnel and a ring round it are cut away
+    for (int dx = -topR - 3; dx <= topR + 3; dx++)
+      for (int dz = -topR - 3; dz <= topR + 3; dz++) {
+        double d = Math.hypot(dx, dz);
+        if (d > topR + 3) continue;
+        int px = x + dx, pz = z + dz;
+        for (int y = top; y <= top + 40; y++) {
+          if (!w.in(px, y, pz)) break;
+          var s = w.at(px, y, pz);
+          if (s.is(BlockTags.LEAVES) || (d <= topR && s.is(BlockTags.LOGS))) w.put(px, y, pz, Blocks.AIR.defaultBlockState());
+        }
+      }
+    // the lit patch under the beam: a disc wide as the bore, edged with moss
+    var turf = Wonders.b(bio.equals("silverroot_hollows") ? "deep_moss" : "silver_turf");
+    int disc = (int) Math.ceil(base + 2.2);
+    for (int dx = -disc; dx <= disc; dx++)
+      for (int dz = -disc; dz <= disc; dz++) {
+        double d = Math.hypot(dx, dz);
+        if (d > base + 1.6 + (((dx * 7 + dz * 13) & 3) == 0 ? .8 : 0) || !w.air(x + dx, y0, z + dz) || !w.rock(x + dx, y0 - 1, z + dz)) continue;
+        w.put(x + dx, y0 - 1, z + dz, d < base + .6 || r.nextInt(3) > 0 ? turf : Wonders.b("deep_moss"));
+        if (r.nextInt(3) > 0) w.fill(x + dx, y0, z + dz, Wonders.b(new String[] {"mist_moss", "silverbloom", "moon_fern", "silverbloom", "mist_moss", "silverbloom"}[r.nextInt(6)]));
+      }
+    // the mouth, dressed by the cave it opens into
+    for (int i = 0; i < 7; i++) {
+      double a = phase + i * Math.PI * 2 / 7 + (r.nextDouble() - .5) * .4;
       int px = x + (int) Math.round(Math.cos(a) * topR), pz = z + (int) Math.round(Math.sin(a) * topR);
       int gy = l.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, px, pz);
       if (!w.in(px, gy, pz) || !w.air(px, gy, pz) || !w.rock(px, gy - 1, pz) || w.at(px, gy - 1, pz).is(BlockTags.LEAVES)) continue;
       int h = 1 + r.nextInt(2);
-      for (int k = 0; k < h; k++) w.fill(px, gy + k, pz, Wonders.b(k == h - 1 ? "polished_gloamstone" : "cobbled_gloamstone"));
-      if (i == 0) w.fill(px, gy + h, pz, Wonders.b("spirit_lamp"));
+      switch (bio) {
+        case "silverroot_hollows" -> {                                      // root stubs of the forest standing at the rim, a lamp-flower between
+          for (int k = 0; k < h + 1; k++) w.fill(px, gy + k, pz, Wonders.axis("elderwood_log", Direction.Axis.Y));
+          if (i % 2 == 0) w.fill(px, gy + h + 1, pz, Wonders.b("moon_fern"));
+        }
+        case "mirror_grotto" -> {                                           // shards of mirror glass
+          for (int k = 0; k < h + 1; k++) w.fill(px, gy + k, pz, Wonders.b("mirror_glass"));
+        }
+        case "bone_warrens" -> {                                            // a cairn and a bone
+          w.fill(px, gy, pz, Wonders.b("cobbled_gloamstone"));
+          if (r.nextBoolean()) w.fill(px, gy + 1, pz, ForestWorks.prop("bone_pile", Direction.from2DDataValue(r.nextInt(4))));
+        }
+        default -> {                                                        // dressed stones; the first one carries a lamp
+          for (int k = 0; k < h; k++) w.fill(px, gy + k, pz, Wonders.b(k == h - 1 ? "polished_gloamstone" : "cobbled_gloamstone"));
+          if (i == 0 || (bio.equals("mist_halls") && i == 3)) w.fill(px, gy + h, pz, Wonders.b("spirit_lamp"));
+        }
+      }
     }
-    // roots and lichen on the walls of the lower bore
-    for (int i = 0; i < 8; i++) {
+    // roots, lichen and moss on the walls of the bore, going down into the cave
+    for (int i = 0; i < 12; i++) {
       double a = r.nextDouble() * Math.PI * 2;
       int px = x + (int) Math.round(Math.cos(a) * (base + 1.4)), pz = z + (int) Math.round(Math.sin(a) * (base + 1.4));
       for (int y = yc; y < yc + 4; y++) if (w.air(px, y, pz) && w.rock(px, y + 1, pz)) {
-        for (int k = 0, n = 1 + r.nextInt(4); k < n; k++) w.fill(px, y - k, pz, Wonders.b(r.nextBoolean() ? "silver_root" : "hang_moss"));
+        String hang = bio.equals("bone_warrens") ? "moon_vine" : bio.equals("mist_halls") ? "hang_moss" : (r.nextBoolean() ? "silver_root" : "hang_moss");
+        for (int k = 0, n = 1 + r.nextInt(bio.equals("silverroot_hollows") ? 7 : 4); k < n; k++) w.fill(px, y - k, pz, Wonders.b(hang));
         break;
       }
     }
