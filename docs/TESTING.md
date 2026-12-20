@@ -1167,6 +1167,15 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
 - [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
 
+## Textures round 12d: six court faces redrawn (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12d-court-redraw-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12d-court-ingame-inlays.png`, `-fittings.png`): bloodmaw, draugr and nightblade inlays read as claws, shield and dagger at 1:1.
+- [x] Reproducible: `python tools/tex12_court.py` leaves the other 11 faces of round 12c byte for byte unchanged.
+- [ ] Walk a built court and confirm the three inlays read at distance and in torch light.
+- [ ] frost_court_metal, lilin_court_metal and bjorn_court_wood on a hutch, pillar, brazier and desk: the in-game shot shows them small.
+- [ ] bjorn_court_wood nails: confirm they do not read as stray speckles on a large wall.
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
 ## Textures round 12c: court inlays and fittings (19/12/2026)
 
 - [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-court-ingame-1..3.png`): the 13 inlay blocks as 3x3 floors beside vanilla glazed terracotta and polished blackstone read as bevelled mosaic tiles with one motif each; the fittings beside cut copper and dark oak.

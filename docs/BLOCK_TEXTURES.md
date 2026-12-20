@@ -197,6 +197,21 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 12d (19/12/2026): six court faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_court.py` (same generator, new painters `paint_bloodmaw`, `paint_draugr`, `paint_nightblade`, `round12d_frost`, `diamond_plate`, `bjorn_planks`). Before and after: `docs/gallery/round12d-court-redraw-before-after.png` (columns: before = 90288f46, now, vanilla; 8x and 3x3). In game: `docs/gallery/round12d-court-ingame-inlays.png`, `round12d-court-ingame-fittings.png`.
+
+| face | what it is now | vanilla beside it |
+|---|---|---|
+| bloodmaw_court_inlay | three bone claw slashes (lit left px, shaded right px, tapering) with a blood drip under each, near-black red-brown field | brown glazed terracotta |
+| draugr_court_inlay | round shield: pewter rim, rust-red boards with two joints, ember boss, teal-black field | gray glazed terracotta |
+| nightblade_court_inlay | one dagger, steel blade, crimson guard, violet pommel, warm grey field, muted crimson frame | red glazed terracotta |
+| frost_court_metal | mid-blue bevelled plates, near-white lit edge, navy joint, one snowflake on the long plate | iron block |
+| lilin_court_metal | quilted bevelled diamonds, one per tile | polished blackstone |
+| bjorn_court_wood | clinker strakes with one nail before each butt joint | dark oak planks |
+
+Still weak: see CHANGELOG round 12d.
+
 ## Round 12c (19/12/2026): court inlays and fittings (Implemented, Observed on sheets and in game)
 
 `python tools/tex12_court.py [--out DIR] [name ...]` writes 17 faces. Inlays: edge line, 2-tone bevel ring, one calm field, a 12 by 12 motif mask shaded by neighbours (lit upper left, dark lower right, 1 px drop shadow), jewels lit top-left. The vanilla counterpart is glazed terracotta (a bold motif of 3 to 4 tones with a crisp line, no noise).

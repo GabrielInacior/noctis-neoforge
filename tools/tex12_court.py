@@ -49,6 +49,7 @@ def soc(name, field, edge, fd, fl, body, second, jewel, **kw):
 
 
 MASKS = {}
+CUSTOM = {}      # society -> painter(t, S) for the tiles drawn by hand (round 12d)
 
 
 def mask(name, rows):
@@ -150,7 +151,10 @@ def frame(S):
 def tile(name):
     S = SOC[name]
     t = frame(S)
-    shade_motif(t, MASKS[name], S)
+    if name in CUSTOM:
+        CUSTOM[name](t, S)
+    else:
+        shade_motif(t, MASKS[name], S)
     return t
 
 
@@ -168,9 +172,9 @@ soc("frost", "#1c2638", "#0a0e1a", "#3a4a64", "#a8bcd2", ["#5a7090", "#8aa4c0", 
 soc("gunwarden", "#2a1e1c", "#100a0a", "#4a3c34", "#a09074", ["#8a4a20", "#c0702c", "#e8a050", "#ffd08a"], ["#4a4036", "#706452", "#a29678", "#d2c8a8"], "#ffc040")
 soc("lilin", "#160f28", "#08040f", "#34305a", "#8e92bc", ["#4a4670", "#7472a0", "#a8acd2", "#dde4f8"], None, "#b878ff")
 soc("moonhowl", "#222640", "#0c0e1c", "#3c4264", "#9ea2c4", ["#9a9ec4", "#c8cce4", "#eceefa", "#ffffff"], ["#1a1e3a", "#2a3056", "#3c4470", "#5a6498"], "#bcd0ff")
-soc("nightblade", "#120e1c", "#06040c", "#3a1822", "#c04050", ["#6a1020", "#a41830", "#d0304c", "#ff6a80"], ["#4a4a66", "#767a9a", "#a8aec8", "#e4e8f8"], "#7a6cff")
-soc("draugr", "#14121c", "#06050a", "#2c2c38", "#7c8090", ["#4a4c5a", "#7c808e", "#a8aebc", "#dce2f0"], ["#22242e", "#34384a", "#4a5068", "#666e8a"], "#ff7a3a")
-soc("bloodmaw", "#1c1212", "#0a0606", "#3c2a22", "#9a7c62", ["#7a644c", "#a89478", "#d2c0a0", "#f0e4c8"], None, "#d8281c")
+soc("nightblade", "#2e2a3c", "#0a0810", "#3a1a28", "#a04458", ["#6a1020", "#a41830", "#d0304c", "#ff6a80"], ["#6a7090", "#aab2cc", "#e0e6f6", "#ffffff"], "#8a7cff")
+soc("draugr", "#182a28", "#070e0e", "#2c4642", "#8aa6a0", ["#58646a", "#9aa4a8", "#d8e0e0", "#f4fafa"], ["#5a2416", "#8e3c24", "#b45230", "#d0703c"], "#ffa83a")
+soc("bloodmaw", "#261614", "#0a0606", "#4a2c22", "#a88a6c", ["#7a6a52", "#b8a888", "#e8dcc0", "#fff6dc"], None, "#c02418")
 soc("arcanum", "#625c52", "#2a261f", "#8a6a2c", "#e0c47c", ["#8a6020", "#b88a30", "#dcb458", "#fae8a8"], ["#4a4036", "#74685a", "#a09484", "#d0c6b4"], "#4affe8")
 
 # ---- motifs (12 x 12) -------------------------------------------------------------------------------------------------------------------
@@ -325,63 +329,7 @@ for y, row in enumerate(PAW):
     MASKS["moonhowl"][y] = "".join(r)
 
 
-def nightblade(u, v):
-    """Two daggers crossed, points up: steel blades crossing high, crimson guards and grips below, a violet stone in each pommel."""
-    best = None
-    for s in (1, -1):
-        t = (u * s + v) / math.sqrt(2)          # along the dagger, the point at negative t
-        p = (u * s - v) / math.sqrt(2)
-        if -5.8 <= t < 2.5 and abs(p) < .3 + .62 * (t + 5.8) / 8.3:
-            best = "y"
-        elif 2.5 <= t < 3.5 and abs(p) < 2.1:
-            best = "x"
-        elif 3.5 <= t < 5.0 and abs(p) < .6:
-            best = "x"
-        elif 5.0 <= t < 6.0 and abs(p) < .95:
-            best = "j"
-    return best
-
-
-fmask("nightblade", nightblade)
-
-
-def draugr(u, v):
-    """A round shield: iron rim, dark boards with two joints, an iron boss with an ember."""
-    r, a = pol(u, v)
-    if r > 5.7:
-        return None
-    if r < 1.5:
-        return "j"
-    if r < 2.7:
-        return "x"
-    if r >= 4.4:
-        return "x"
-    if 2.2 <= abs(u) < 2.9:
-        return "c"
-    return "y"
-
-
-fmask("draugr", draugr)
-
-
-def bloodmaw(u, v):
-    """Three claw slashes from the upper left to the lower right, each tapering at both ends; blood runs from the middle one."""
-    s = (u + v) / math.sqrt(2)
-    p = (u - v) / math.sqrt(2)
-    for k, off in enumerate((-3.4, 0.0, 3.4)):
-        q = p - off
-        L = 6.2 - abs(off) * .35
-        if abs(s) < L:
-            w = .1 + .85 * math.cos(math.pi / 2 * s / L)
-            if abs(q) < w:
-                return "x"
-    for dx, dy in ((4.5, 3.9), (1.2, 4.6), (-2.1, 5.1)):
-        if abs(u - dx) < .6 and abs(v - dy) < .6:
-            return "j"
-    return None
-
-
-fmask("bloodmaw", bloodmaw)
+# nightblade, draugr and bloodmaw are painted by hand below (round 12d)
 mask("arcanum", [
     # an octagram drawn in line (a square over a diamond) around a rune stone: the light, thin counterpart of dawn's solid sun
     ".....xx.....",
@@ -442,6 +390,216 @@ def bjorn_inlay():
     return png(t)
 
 
+# ---- round 12d: tiles painted by hand pixel by pixel (the mask shader made 2 px strokes noisy) ---------------------------------------------------
+def put(t, x, y, c):
+    """Set mask-grid pixel (x, y) (0..11, the grid sits at 2, 2 on the tile) if it lies on the tile."""
+    if 0 <= x < 12 and 0 <= y < 12:
+        t[y + 2, x + 2] = c
+
+
+def shadow_of(t, cells, S, k=.7):
+    for (x, y) in cells:
+        for dx, dy in ((1, 1),):
+            if (x + dx, y + dy) not in cells and 0 <= x + dx < 12 and 0 <= y + dy < 12:
+                put(t, x + dx, y + dy, S["field"] * k)
+
+
+def paint_bloodmaw(t, S):
+    """Three bone claw slashes from the upper left to the lower right, two px wide (lit left px, shaded right px), tapering to one px at each
+    end, with a gap of dark field between them; a blood drip hangs from the end of each."""
+    L, M, D, H = S["body"][2], S["body"][1], S["body"][0], S["body"][3]
+    blood, blood_d = S["jewel"], S["jewel"] * .55
+    cells = {}
+    for d, y0, y1 in ((-3, 3, 8), (0, 1, 9), (3, 0, 6)):
+        for y in range(y0, y1 + 1):
+            x = y + d
+            if y == y0:
+                cells[(x, y)] = H
+            elif y == y1:
+                cells[(x + 1, y)] = D
+            else:
+                cells[(x, y)] = L
+                cells[(x + 1, y)] = M
+    shadow_of(t, set(cells), S, .6)
+    for (x, y), c in cells.items():
+        put(t, x, y, c)
+    # a drip hangs from the end of each slash: a bright head, a darker tail
+    for (x, y, n) in ((6, 9, 3), (10, 10, 2), (10, 7, 2)):
+        for i in range(n):
+            put(t, x, y + i, blood if i < n - 1 else blood_d)
+        put(t, x, y, mix(blood, np.array([255, 255, 255.]), .25))
+
+
+CUSTOM["bloodmaw"] = paint_bloodmaw
+
+
+def paint_draugr(t, S):
+    """A round shield: a pewter rim lit on the upper left, three rust-red boards (the middle one lighter) split by two dark joints, a pewter boss
+    with an ember in its middle.  The teal field makes it the only warm shape on the tile."""
+    rim_l, rim_m, rim_d, rim_h = S["body"][2], S["body"][1], S["body"][0], S["body"][3]
+    wd, wm, wl, wh = S["second"]
+    ember = S["jewel"]
+    cells = set()
+    for y in range(12):
+        for x in range(12):
+            u, v = x + .5 - 6, y + .5 - 6
+            r = math.hypot(u, v)
+            if r > 5.8:
+                continue
+            cells.add((x, y))
+            if r >= 4.7:
+                c = rim_h if u + v < -4.2 else rim_l if u + v < -.5 else rim_m if u + v < 3.2 else rim_d
+            elif r < 2.1:
+                c = rim_l if u + v < -.6 else rim_d if u + v > .6 else rim_m
+                if r < 1.1:
+                    c = ember if u + v < 0.5 else ember * .78
+                    if (x, y) == (5, 5):
+                        c = mix(ember, np.array([255, 255, 255.]), .5)
+            else:
+                c = wh if abs(u) < 1.9 else wm
+                if 1.9 <= abs(u) < 2.9:
+                    c = wd
+                elif abs(u) >= 2.9 and u < 0:
+                    c = wl
+                if r < 2.9 and v > 0 and abs(u) < 1.9:
+                    c = wm
+            put(t, x, y, c)
+    shadow_of(t, cells, S, .6)
+
+
+CUSTOM["draugr"] = paint_draugr
+
+
+def paint_nightblade(t, S):
+    """One dagger, point up, the way vanilla's sword reads: a four px steel blade (lit edge, bright ridge, shaded edge) tapering to a two px point,
+    a crimson crossguard with a bevel, a leather grip and a violet pommel stone.  (The crossed daggers of round 12c were too thin and jumbled
+    at the hilts.)"""
+    bl, bm, bd, bh = S["second"][2], S["second"][1], S["second"][0], S["second"][3]
+    gl, gm, gd = S["body"][2], S["body"][1], S["body"][0]
+    cells = {}
+    for y in range(7):
+        if y == 0:
+            cells[(5, y)] = bh
+            cells[(6, y)] = bm
+        else:
+            cells[(4, y)] = bl
+            cells[(5, y)] = bh if y < 6 else bl
+            cells[(6, y)] = bm
+            cells[(7, y)] = bd
+    for x in range(1, 11):
+        cells[(x, 7)] = gl if x < 4 else gm if x < 8 else gd
+    cells[(1, 7)] = S["body"][3]
+    for x in (3, 4, 7, 8):
+        cells[(x, 8)] = gd
+    for y, (a, b) in ((8, (hx("#8a6248"), hx("#5a3a2a"))), (9, (hx("#6a4634"), hx("#3e261c"))), (10, (hx("#8a6248"), hx("#5a3a2a")))):
+        cells[(5, y)] = a
+        cells[(6, y)] = b
+    j = S["jewel"]
+    cells[(5, 11)] = mix(j, np.array([255, 255, 255.]), .5)
+    cells[(6, 11)] = j * .6
+    shadow_of(t, set(cells), S, .6)
+    for (x, y), c in cells.items():
+        put(t, x, y, c)
+
+
+CUSTOM["nightblade"] = paint_nightblade
+
+
+def plate_course(t, y0, h, widths, off, pal, rivet=None):
+    """Bevelled plates in one course: lit top row and left column, a body of one tone, a dark inner row and column, a joint of the darkest tone."""
+    L, B, D, J = pal
+    x0 = off
+    for w in widths:
+        for dy in range(h):
+            for dx in range(w):
+                x, y = (x0 + dx) % 16, y0 + dy
+                if dy == h - 1 or dx == w - 1:
+                    c = J
+                elif dy == h - 2 or dx == w - 2:
+                    c = D
+                elif dy == 0 or dx == 0:
+                    c = L
+                else:
+                    c = B
+                t[y, x] = c
+        x0 += w
+
+
+def round12d_frost():
+    """Frozen steel: two courses of bevelled plates (lit top and left, a dark inner row, a darker joint), the lower one a single long plate that
+    carries the only accent, a snowflake of two tones.  Mid blue body against a near white edge, so it keeps its contrast beside iron_block."""
+    t = np.zeros((16, 16, 3))
+    pal = [hx("#e4f2ff"), hx("#86a8d2"), hx("#4a6894"), hx("#1c2c4e")]
+    plate_course(t, 0, 6, [8, 8], 0, pal)
+    plate_course(t, 6, 10, [16], 0, pal)
+    bright, soft, tip = hx("#f4fbff"), hx("#c4dcf4"), hx("#a8c8ea")
+    star = ["t.s.t", ".sbs.", "sbbbs", ".sbs.", "t.s.t"]
+    tone = {"b": bright, "s": soft, "t": tip}
+    for dy, row in enumerate(star):
+        for dx, ch in enumerate(row):
+            if ch in tone:
+                t[8 + dy, 5 + dx] = tone[ch]
+    return png(t)
+
+
+def diamond_plate(base, shade, light, joint):
+    """Lilin's fitting is quilted, not plated: bevelled diamonds (a lattice with a sixteen px diagonal: one whole diamond and four corners per tile), each with a lit
+    upper left edge, a shaded lower right edge, a calm body and a one px joint of the darkest tone between them.  No lettering, no crescent copy."""
+    L, B, D, J = hx(light), hx(base), hx(shade), hx(joint)
+    cs = [(8 * i, 8 * j) for i in range(-2, 4) for j in range(-2, 4) if (i + j) % 2 == 0]
+    t = np.zeros((16, 16, 3))
+    for y in range(16):
+        for x in range(16):
+            px, py = x + .5, y + .5
+            ds = sorted((abs(px - cx) + abs(py - cy), cx, cy) for cx, cy in cs)
+            d1, cx, cy = ds[0]
+            d2 = ds[1][0]
+            if d2 - d1 < 1.5:
+                c = J
+            elif d1 > 5.0:
+                c = L if (px - cx) + (py - cy) < 0 else D
+            else:
+                c = B
+            t[y, x] = c
+    return png(t)
+
+
+def bjorn_planks():
+    """Clinker strakes, the way Bjornheim clads its halls: four boards 4 px high, each with a lit top row, two rows of body with a short grain
+    streak, a dark seam; one butt joint per board (never stacked) with one iron nail before it.  Nothing else."""
+    pal = K.ramp("#6a4428", "#1c0e08", "#c09462", .95)
+    nail = hx("#a89a86")
+    t = np.zeros((16, 16, 3))
+    joints = (10, 3, 14, 7)
+    grain = {0: ((2, 2, 3), (6, 1, 2)), 1: ((8, 1, 3), (13, 2, 2)), 2: ((5, 2, 3), (9, 1, 2)), 3: ((1, 1, 3), (11, 2, 3))}
+    for i in range(4):
+        y0 = i * 4
+        j = joints[i]
+        for dy in range(4):
+            for x in range(16):
+                c = pal[5] if dy == 0 else pal[3] if dy in (1, 2) else pal[1]
+                if x == j:
+                    c = pal[0]
+                elif x == (j + 1) % 16 and dy < 3:
+                    c = pal[5] if dy == 0 else pal[4]
+                t[y0 + dy, x] = c
+        for (gx, gy, gl) in grain[i]:
+            for k in range(gl):
+                x = (gx + k) % 16
+                if x not in (j, (j + 1) % 16):
+                    t[y0 + gy, x] = pal[2]
+        t[y0 + 1, (j - 2) % 16] = nail
+    return png(t)
+
+
+def round12d():
+    out = {}
+    out["frost_court_metal"] = round12d_frost()
+    out["lilin_court_metal"] = diamond_plate("#7a62b0", "#46347c", "#b8a4e8", "#1a1032")
+    out["bjorn_court_wood"] = bjorn_planks()
+    return out
+
+
 # ---- court fittings: plates, flutes and staves, drawn with the round twelve brick engine --------------------------------------------------------
 METAL = {}
 WOOD = {}
@@ -451,19 +609,7 @@ def metal(name, **kw):
     METAL[name] = kw
 
 
-metal("frost_court_metal", base="#a6bcd6", shade="#2a3858", light="#f6fcff", seed=31, mort=0, hl=2, k=1.15, grain=0, var=0, hnoise=0, mnoise=0,
-      courses=[(8, 0, [16]), (8, 0, [8, 8])],
-      # hoarfrost: a rime band under the lit top edge with a fringe hanging from it, a hairline crack across the lower plates
-      stamps=[(1, 1, ["55565556555655", "..44....4...44", "..4.........4."], {}),
-              (3, 10, ["2"], {}), (4, 11, ["2"], {}), (5, 11, ["1"], {}), (5, 12, ["2"], {}), (6, 13, ["1"], {}),
-              (10, 11, ["2"], {}), (11, 12, ["1"], {}), (11, 13, ["2"], {})])
-CRESCENT = [".66.", "6...", "6...", "6...", ".55."]
-metal("lilin_court_metal", base="#5e4e8a", shade="#140c2c", light="#d4c8f4", seed=32, mort=0, hl=2, k=1.2, grain=0, var=0, hnoise=0, mnoise=0,
-      courses=[(8, 0, [16]), (8, 0, [8, 8])],
-      stamps=[(3, 1, CRESCENT, {}), (10, 1, CRESCENT, {}), (2, 9, CRESCENT, {}), (10, 9, CRESCENT, {})])
 METAL_FLUTED = dict(base="#9ea4c0", shade="#2a2e4c", light="#f4f6ff", seed=33, mort=0, hl=2, k=1.0, grain=0, var=0, hnoise=0, mnoise=0, courses=[(4, 0, [16])] * 4)
-WOOD_BJORN = dict(base="#5e3c24", shade="#1a0e08", light="#b48a5a", seed=34, mort=0, hl=2, k=1.0, grain=1.3,
-                  courses=[(5, 0, [10, 6]), (5, 5, [8, 8]), (6, 0, [6, 10])])
 
 
 def fittings():
@@ -485,13 +631,6 @@ def fittings():
             a[y, x] = pal[6]
             a[y + 1, x] = pal[0]
     out["moonhowl_court_metal"] = png(a)
-    w = K.wall(WOOD_BJORN).astype(float).transpose(1, 0, 2).copy()
-    wp = K.ramp(WOOD_BJORN["base"], WOOD_BJORN["shade"], WOOD_BJORN["light"], 1.0 * K.KB)
-    for (x, y, n, tone) in ((2, 2, 4, 2), (3, 8, 3, 4), (7, 1, 3, 4), (8, 8, 4, 2), (12, 3, 4, 2), (13, 9, 3, 4), (4, 12, 3, 2), (11, 13, 2, 4)):
-        for i in range(n):
-            if tuple(w[(y + i) % 16, x]) == tuple(wp[3]):
-                w[(y + i) % 16, x] = wp[tone]
-    out["bjorn_court_wood"] = png(w)
     return out
 
 
@@ -499,6 +638,7 @@ def build_all():
     out = build()
     out["bjorn_court_inlay"] = bjorn_inlay()
     out.update(fittings())
+    out.update(round12d())
     return out
 
 

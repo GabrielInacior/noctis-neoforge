@@ -809,3 +809,9 @@ block,nightblade_court_metal,OK,round 12c: looked at beside netherite_block: sla
 block,strigoi_court_metal,weak,"round 12c: looked at beside copper_block: brown blotches without a joint; not in this family list, not redrawn",2026-12-19
 block,thornhide_court_metal,OK,round 12c: looked at beside netherite_block: brass planks with a vine; left alone,2026-12-19
 block,vesper_court_metal,OK,round 12c: looked at beside copper_block: gold plates with a rosette; left alone,2026-12-19
+block,bloodmaw_court_inlay,weak,"round 12d: redrawn; beside brown_glazed_terracotta: three bone claw slashes, lit left px and shaded right px, with a blood drip under each; reads as claws at 1:1; the drips are only 2 to 3 px",2026-12-19
+block,draugr_court_inlay,OK,"round 12d: redrawn; beside gray_glazed_terracotta: pewter-rimmed round shield with rust-red boards and an ember boss on teal-black; warm shape on a cold field, clear at 1:1",2026-12-19
+block,nightblade_court_inlay,OK,"round 12d: redrawn; beside red_glazed_terracotta: one steel dagger with a crimson guard and violet pommel on warm grey; reads like vanilla's sword; frame muted",2026-12-19
+block,frost_court_metal,OK,"round 12d: redrawn; beside iron_block: mid-blue bevelled plates with near-white lit edges and one snowflake on the long plate; contrast now matches iron block; no speckle",2026-12-19
+block,lilin_court_metal,weak,"round 12d: redrawn; beside polished_blackstone: quilted bevelled diamonds in violet; the letter C is gone; busier than blackstone and only seen on furniture",2026-12-19
+block,bjorn_court_wood,weak,"round 12d: redrawn; beside dark_oak_planks: clinker strakes, lit top rows, one butt joint per board and one nail before it; reads as planks; the nails can look like lone speckles",2026-12-19
