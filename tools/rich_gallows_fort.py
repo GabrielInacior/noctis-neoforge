@@ -102,6 +102,58 @@ LORE = Lore(SID, {
     ]),
 }, {})
 
+
+# small notices hung on the walls of every room of a theme (tools/dungeon_rich.wall_notes)
+LORE.signs.update({
+    'n_duty': (['Duty roster', 'on the left.', 'Read it.'], ['Escala de serviço', 'à esquerda.', 'Leia.']),
+    'n_oil': (['Oil is for', 'lamps only.'], ['Óleo é só', 'para lâmpadas.']),
+    'n_boots': (['Boots by', 'the bed.'], ['Botas junto', 'à cama.']),
+    'n_silver': (['Silver count:', 'ask Edda.'], ['Conta da prata:', 'fale com Edda.']),
+    'n_drill': (['Drill at', 'first light.'], ['Treino ao', 'primeiro raio.']),
+    'n_orders': (['Orders are', 'not opinions.'], ['Ordens não são', 'opiniões.']),
+    'n_rack': (['Rack your', 'own arms.'], ['Guarde as', 'suas armas.']),
+    'n_watch': (['No sleeping', 'on watch.'], ['Proibido dormir', 'de vigia.']),
+    'n_sign': (['Sign for it.', 'Sign again.'], ['Assine por isso.', 'Assine de novo.']),
+    'n_rats': (['Rats pay', 'rent in', 'traps.'], ['Ratos pagam', 'aluguel em', 'armadilhas.']),
+    'n_stakes': (['Stakes: 300', 'Garlic: ask.'], ['Estacas: 300', 'Alho: pergunte.']),
+    'n_kneel': (['Kneel,', 'then speak.'], ['Ajoelhe-se,', 'depois fale.']),
+    'n_candle': (['One candle', 'per sin.'], ['Uma vela', 'por pecado.']),
+    'n_names': (['Names of the', 'burned: see', 'the archive.'], ['Nomes dos', 'queimados: veja', 'o arquivo.']),
+    'n_cell': (['Do not talk', 'to prisoners.'], ['Não fale com', 'os prisioneiros.']),
+    'n_asks': (['The Order', 'asks twice.'], ['A Ordem', 'pergunta duas vezes.']),
+    'n_dawn': (['Count them', 'at dawn.'], ['Conte-os', 'ao amanhecer.']),
+    'n_quiet': (['Silence.', 'Ledgers', 'at work.'], ['Silêncio.', 'Registros', 'em andamento.']),
+    'n_ink': (['Ink is not', 'for drinking.'], ['Tinta não é', 'para beber.']),
+    'n_flame': (['No flame', 'near paper.'], ['Sem chama', 'perto do papel.']),
+})
+LORE.notes = {'war': ['n_duty', 'n_oil', 'n_boots', 'n_drill', 'n_orders', 'n_rack', 'n_watch'], 'service': ['n_silver', 'n_sign', 'n_rats', 'n_stakes', 'n_oil'],
+              'holy': ['n_kneel', 'n_candle', 'n_names'], 'crypt': ['n_cell', 'n_asks', 'n_dawn'], 'living': ['n_quiet', 'n_ink', 'n_flame', 'n_silver']}
+
+LORE.signs.update({
+    'n_pyre': (['3,008 fires', 'lit. One', 'was wrong.'], ['3.008 fogueiras', 'acesas. Uma', 'estava errada.']),
+    'n_ash': (['Ash goes in', 'the blue urn.'], ['Cinzas vão na', 'urna azul.']),
+    'n_rope': (['Ropes are', 'counted at', 'dusk.'], ['Cordas são', 'contadas ao', 'anoitecer.']),
+    'n_bell': (['One bell:', 'wolves. Two:', 'the Order.'], ['Um sino:', 'lobos. Dois:', 'a Ordem.']),
+    'n_fast': (['Fast day.', 'Water and', 'doubt.'], ['Dia de jejum.', 'Água e', 'dúvida.']),
+    'n_cart': (['Carts leave', 'before the', 'crowd wakes.'], ['Carroças saem', 'antes da', 'multidão acordar.']),
+    'n_hang': (['Hangings at', 'noon. Wear', 'grey.'], ['Enforcamentos ao', 'meio-dia. Use', 'cinza.']),
+    'n_pay': (['Pay the', 'hangman', 'first.'], ['Pague o', 'carrasco', 'primeiro.']),
+    'n_lamp': (['Fill your', 'own lamp.'], ['Encha a sua', 'lâmpada.']),
+    'n_mend': (['Mend before', 'you march.'], ['Remende antes', 'de marchar.']),
+    'n_tithe': (['The tithe is', 'a tenth. Of', 'everything.'], ['O dízimo é', 'um décimo. De', 'tudo.']),
+    'n_vial': (['Holy water:', 'one vial a', 'man.'], ['Água benta:', 'um frasco', 'por homem.']),
+    'n_mark': (['Mark the', 'door of the', 'bitten.'], ['Marque a', 'porta dos', 'mordidos.']),
+    'n_doubt': (['Doubt is', 'entered in', 'the ledger.'], ['A dúvida é', 'anotada no', 'livro.']),
+    'n_salt': (['Salt the', 'sill. Every', 'night.'], ['Sal na', 'soleira. Toda', 'noite.']),
+    'n_pen': (['Pens are', 'not weapons.', 'Mostly.'], ['Penas não são', 'armas.', 'Quase.']),
+})
+LORE.notes['war'] += ['n_bell', 'n_cart', 'n_mend', 'n_lamp', 'n_salt', 'n_mark']
+LORE.notes['service'] += ['n_ash', 'n_fast', 'n_pay', 'n_lamp', 'n_tithe']
+LORE.notes['holy'] += ['n_vial', 'n_fast', 'n_doubt', 'n_pyre', 'n_tithe']
+LORE.notes['crypt'] += ['n_rope', 'n_hang', 'n_pyre', 'n_ash', 'n_mark']
+LORE.notes['living'] += ['n_pen', 'n_doubt', 'n_tithe', 'n_vial', 'n_pyre']
+
+
 LOOT = {
     'armoury': [pool([item('minecraft:iron_sword', 6), item('minecraft:iron_axe', 4), item('minecraft:crossbow', 6), item('minecraft:arrow', 12, 8, 24), item('minecraft:shield', 5),
                       item('minecraft:chainmail_chestplate', 4), item('minecraft:chainmail_helmet', 5), item('minecraft:chainmail_boots', 5), item('noctis:silver_shot', 8, 2, 8),
@@ -149,9 +201,12 @@ KINDS = {
     'library@74,26,22': dict(floor=STONE, beams=True, walls=(['dawn_notice_board', 'library_map_table', 'dawn_bookcase', 'weapon_rack', 'dawn_desk'], None, 2),
                              islands=(['desk', 'table', 'bench'], 4, 3), chests=[T('armoury')], sign='muster', book=('Muster Orders', 'Captain Roan Ashby', 'muster'),
                              carpet=('red_carpet', 'runner'), layers='war', density=.06, asked=14),
-    'laboratory': dict(floor=('polished_andesite', 'stone_bricks', 4), walls=(['library_alchemist_shelf', 'dawn_hutch', 'holy_water_font', 'library_scroll_rack'], None, 2),
-                       islands=(['cauldron', 'desk', 'cauldron'], 4, 3), chests=[T('dispensary')], sign='dispensary', book=('Dispensary Notes', 'Sister Veda', 'dispenser'),
-                       layers='living', density=.06, asked=10),
+    'laboratory': dict(clear=True, floor=('polished_andesite', 'stone_bricks', 4), beams=True,
+                       walls=(['library_alchemist_shelf', ('v', 'brewing_stand'), 'alchemists_bench', 'dawn_hutch', ('v', 'cauldron'), 'library_scroll_rack'], ('west', 'east'), 1),
+                       walls2=(['holy_water_font', 'library_alchemist_shelf', 'dawn_hutch', ('v', 'brewing_stand')], ('north', 'south'), 2),
+                       islands=(['cauldron', 'desk', 'cauldron', 'bench', 'lamp'], 3, 3), scatter=([('v', 'flower_pot'), 'brass_candlestick', ('v', 'decorated_pot|facing=north,cracked=false,waterlogged=false')], 10),
+                       chests=[T('dispensary'), T('dispensary')], sign='dispensary', book=('Dispensary Notes', 'Sister Veda', 'dispenser'),
+                       carpet=('white_carpet', 'runner'), layers='living', density=.07, asked=16),
     'watch_room': dict(floor=STONE, walls=(['weapon_rack', 'dawn_rifle_rack', 'dawn_notice_board', 'dawn_armour_stand', BARREL], None, 2), islands=(['table', 'bench', 'brazier'], 4, 3),
                        chests=[T('watch')], sign='watch', book=('Orders of the Watch', 'Captain Roan Ashby', 'orders'), layers='war', density=.06, asked=10),
     'prison_block': dict(walls=(['street_prisoner_cage', 'hunter_head_pike', BARREL, 'bone_pile'], None, 3), islands=(['cage', 'bench', 'crates'], 4, 3), chests=[T('confiscated')],
@@ -162,7 +217,7 @@ KINDS = {
 
 # ------------------------------------------------------------------ the towers (round towers on the curtain, the gatehouses)
 TW_GUN = [
-    dict(props=['dawn_rifle_rack', 'dawn_ammunition_crates', 'dawn_gunsmith_bench', BARREL, 'weapon_rack'], centre=['table'], chest=T('armoury'), sign='gunnery', layers='war'),
+    dict(props=['dawn_rifle_rack', 'dawn_ammunition_crates', 'dawn_gunsmith_bench', BARREL, 'weapon_rack'], centre=['bench'], chest=T('armoury'), sign='gunnery', layers='war'),
     dict(props=[BARREL, 'dawn_ammunition_crates', BARREL, 'street_crate_stack', 'dawn_trunk'], centre=['barrels'], chest=T('stores'), sign='powder', layers='service'),
     dict(props=['dawn_rifle_rack', 'weapon_rack', 'dawn_armour_stand', 'dawn_ammunition_crates'], centre=['prop:dawn_training_dummy'], book=("A Gunwarden's Prayer", 'Marksman Teague', 'gunwarden'), sign='sniper', layers='war'),
     dict(props=['hunter_brazier', 'weapon_rack', 'dawn_armour_stand'], layers='war', density=.04),
@@ -217,7 +272,25 @@ YARDS = [
 ]
 
 
+def yard_doors(kit):
+    """Walk test (tools/walk_check.py): the generator's find_door found no way into two corner towers and cut the other two onto the open hillside outside
+    the curtain, so from the yard three of the four towers (and their four floors, ten chests) could not be entered. Each tower gets a doorway on its
+    yard side, two wide and three high, through the one-block shell of the diagonal that faces the fort's centre."""
+    t = kit.t
+    for tx, zs in ((24, (22, 23)), (88, (22, 23)), (24, (89, 90)), (88, (89, 90))):
+        for z in zs:
+            for y in (G + 1, G + 2, G + 3):
+                if t.at(tx, y, z) not in (None, 'air'):
+                    t.put(tx, y, z, 'air')
+    # the library's south strip (x 39..49, z 39..41, upper floor) was walled off by the generator's partition: a two-wide doorway in it
+    for x in (44, 45):
+        for y in (G + 8, G + 9, G + 10):
+            if t.at(x, y, 38) not in (None, 'air'):
+                t.put(x, y, 38, 'air')
+
+
 def extra(kit, P, lore):
+    yard_doors(kit)
     zones = []
     for rect, kind, items, pitch, inset, sid in YARDS:
         z = kit.zone(rect, G, 'yard_' + kind, h=8)

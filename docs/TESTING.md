@@ -7,6 +7,7 @@
 - **Observed (client):** 12 spectator cameras of the castle (seed 26012026, chunk 297,500, `NOCTIS_SCAN_R` 1500): cistern landings lit but sparse, tower, study, treasury, hall, library, courtyard, arena gate. `docs/gallery/struct-p3-castle-a.png` and `-b.png`.
 - **Inferred:** the stair flights of the keep work for a player because the audit's stair rule is the vanilla one; the diver's cache is reachable by swimming (the walk test counts water beside a reached cell).
 - **To test in play:** walk from the barbican gate to the treasury with the marshal's key, to the study through the cracked wall, to the top of every tower, through the arena's south gate; swim to the diver's chest; read the signs (their text is English; pt_br is merged).
+- **gallows_fort:** `walk_check gallows_fort` OK (40 of 40 rooms, 28 of 28 named, 0 of 91 containers lost); carriers 22.0 to 37.5 per 1000; lights 95.5 to 69.0 per 1000; `audit_structures` 0 findings. Re-photographed in the client after the laboratory and tower fixes (`docs/gallery/struct-p3-fort.png`). **To test in play:** walk the yard to all four corner towers and up their ladders; open the dispensary chests; read the notices.
 
 ## OpenAI item icons (19/12/2026)
 

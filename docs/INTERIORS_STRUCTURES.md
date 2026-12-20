@@ -620,3 +620,18 @@ What changed: about thirty more notices (`tools/castle_lore.py`, themes war, ser
 Seen (client, seed 26012026, 12 cameras, `docs/gallery/struct-p3-castle-a.png`, `-b.png`): the great hall, library and treasury are lit and inhabited; the study is tight and furnished; the tower shows a sign, a ladder, lanterns and props; the arena gate opens onto the braziers of the arena; the four cistern landings are wide, checkered and lit but only three to five props each, the weakest rooms of the castle. The signs of the study showed their translation keys because `en_us.json` had not been regenerated at that moment; it is in this commit.
 
 Not verified: the diver's cache by swimming; the treasury key; walking the keep stairs in play.
+
+### Gallows Hill (gallows_fort), phase 3
+
+What changed: laboratory rewritten (`clear`, polished andesite and stone brick floor, beams, `walls2` bays of alchemist shelves, hutches and holy-water fonts, islands of cauldrons, a desk, a bench and a lamp, two dispensary chests, a runner); 36 notices (n_duty ... n_pen: bell counts, carts, hangings at noon, "pay the hangman first", salt on the sill) merged into the war, service, holy, crypt and living themes; `yard_doors()` cuts four 2-wide doorways (x 24 and 88, z 22/23 and 89/90, y 23..25) and one in the library partition (x 44..45, z 38). `LANTERN_GAP` 5.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 22.0 | 37.5 |
+| furnishing / decor / containers per 1000 (benchmark) | 65.6 / 263.2 / 10.2 | 62.2 / 183.5 / 9.9 |
+| lights per 1000 (benchmark) | 95.5 | 69.0 |
+| bare share (benchmark) | 24.7% | 28.0% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 83.5, 40, 92, 26.1%, 94.8 | 77.8, 38, 200, 25.9%, 94.8 |
+| `walk_check` | three corner towers, one library strip shut | 40 / 40 rooms, 28 / 28 named, 0 of 91 containers lost |
+
+Soft decor fell on purpose (the hanging lanterns and cobwebs of the generator were thinned); the gap to 50 carriers per 1000 stays open for the stores, the yard and the towers, which still hold more props than words.

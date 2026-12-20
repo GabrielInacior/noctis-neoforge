@@ -9,8 +9,8 @@
    "y1": 22,
    "y2": 29,
    "pieces": 21,
-   "asked": 24,
-   "undone": 3
+   "asked": 23,
+   "undone": 2
   },
   {
    "kind": "prison_block",
@@ -20,9 +20,9 @@
    "z2": 85,
    "y1": 22,
    "y2": 29,
-   "pieces": 47,
-   "asked": 49,
-   "undone": 2
+   "pieces": 42,
+   "asked": 47,
+   "undone": 5
   },
   {
    "kind": "barracks",
@@ -32,9 +32,9 @@
    "z2": 41,
    "y1": 22,
    "y2": 29,
-   "pieces": 36,
+   "pieces": 31,
    "asked": 42,
-   "undone": 6
+   "undone": 11
   },
   {
    "kind": "chapel",
@@ -44,9 +44,9 @@
    "z2": 41,
    "y1": 22,
    "y2": 29,
-   "pieces": 15,
-   "asked": 15,
-   "undone": 0
+   "pieces": 12,
+   "asked": 14,
+   "undone": 2
   },
   {
    "kind": "library",
@@ -56,9 +56,9 @@
    "z2": 41,
    "y1": 22,
    "y2": 29,
-   "pieces": 15,
-   "asked": 17,
-   "undone": 2
+   "pieces": 12,
+   "asked": 16,
+   "undone": 4
   },
   {
    "kind": "forge_hall",
@@ -68,9 +68,9 @@
    "z2": 41,
    "y1": 29,
    "y2": 36,
-   "pieces": 17,
+   "pieces": 16,
    "asked": 19,
-   "undone": 2
+   "undone": 3
   },
   {
    "kind": "torture_chamber",
@@ -80,9 +80,9 @@
    "z2": 85,
    "y1": 29,
    "y2": 36,
-   "pieces": 43,
-   "asked": 46,
-   "undone": 3
+   "pieces": 45,
+   "asked": 47,
+   "undone": 2
   },
   {
    "kind": "library",
@@ -104,9 +104,9 @@
    "z2": 41,
    "y1": 29,
    "y2": 36,
-   "pieces": 23,
-   "asked": 23,
-   "undone": 0
+   "pieces": 26,
+   "asked": 30,
+   "undone": 4
   },
   {
    "kind": "watch_room",
@@ -116,9 +116,9 @@
    "z2": 41,
    "y1": 29,
    "y2": 36,
-   "pieces": 28,
-   "asked": 31,
-   "undone": 3
+   "pieces": 25,
+   "asked": 30,
+   "undone": 5
   },
   {
    "kind": "tower",
@@ -128,9 +128,9 @@
    "z2": 26,
    "y1": 22,
    "y2": 26,
-   "pieces": 16,
-   "asked": 22,
-   "undone": 6
+   "pieces": 13,
+   "asked": 17,
+   "undone": 4
   },
   {
    "kind": "tower",
@@ -380,7 +380,7 @@
    "z2": 42,
    "y1": 22,
    "y2": 29,
-   "pieces": 53,
+   "pieces": 48,
    "asked": 0,
    "undone": 0
   },
@@ -392,7 +392,7 @@
    "z2": 42,
    "y1": 29,
    "y2": 36,
-   "pieces": 24,
+   "pieces": 23,
    "asked": 0,
    "undone": 0
   },
@@ -404,7 +404,7 @@
    "z2": 42,
    "y1": 29,
    "y2": 36,
-   "pieces": 29,
+   "pieces": 28,
    "asked": 6,
    "undone": 0
   },
@@ -416,7 +416,7 @@
    "z2": 42,
    "y1": 22,
    "y2": 29,
-   "pieces": 20,
+   "pieces": 21,
    "asked": 6,
    "undone": 0
   },
@@ -440,7 +440,7 @@
    "z2": 42,
    "y1": 29,
    "y2": 36,
-   "pieces": 21,
+   "pieces": 10,
    "asked": 0,
    "undone": 0
   },
@@ -452,7 +452,7 @@
    "z2": 42,
    "y1": 29,
    "y2": 36,
-   "pieces": 37,
+   "pieces": 30,
    "asked": 0,
    "undone": 0
   },
@@ -464,7 +464,7 @@
    "z2": 86,
    "y1": 22,
    "y2": 29,
-   "pieces": 23,
+   "pieces": 22,
    "asked": 0,
    "undone": 0
   },
@@ -476,7 +476,7 @@
    "z2": 86,
    "y1": 29,
    "y2": 36,
-   "pieces": 43,
+   "pieces": 44,
    "asked": 0,
    "undone": 0
   }
