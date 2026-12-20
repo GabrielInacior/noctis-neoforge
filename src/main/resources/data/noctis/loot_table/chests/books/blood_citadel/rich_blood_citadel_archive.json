@@ -1,0 +1,211 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/blood_citadel/archive"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Choir in the Walls",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.choir.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.choir.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Candle Ledger",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.candles.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.candles.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.candles.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.candles.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.candles.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.candles.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.candles.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.candles.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Book of the Cups",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.cups.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.cups.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.cups.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.cups.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.cups.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.cups.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.cups.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.cups.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Count of the Returners",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.returners.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.returners.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.returners.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

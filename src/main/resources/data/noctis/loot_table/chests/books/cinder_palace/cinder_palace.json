@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/cinder_palace"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Cellarer's Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.cinder_palace.vol.cellar.1"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.cellar.2"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.cellar.3"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.cellar.4"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.cellar.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.cinder_palace.vol.cellar.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.cinder_palace.vol.cellar.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Empty Niche",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.cinder_palace.vol.niche.1"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.niche.2"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.niche.3"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.niche.4"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.niche.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.cinder_palace.vol.niche.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.cinder_palace.vol.niche.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Register of Coffin-Beds",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.cinder_palace.vol.coffins.1"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.coffins.2"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.coffins.3"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.coffins.4"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.coffins.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.cinder_palace.vol.coffins.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.cinder_palace.vol.coffins.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Banner Roll",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.cinder_palace.vol.banners.1"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.banners.2"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.banners.3"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.banners.4"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.banners.5"
+          },
+          {
+           "translate": "noctis.misc.cinder_palace.vol.banners.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.cinder_palace.vol.banners.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.cinder_palace.vol.banners.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

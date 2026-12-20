@@ -1,0 +1,211 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/vesper_manor"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Footman's Door Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vesper_manor.vol.door.1"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.door.2"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.door.3"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.door.4"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.door.5"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.door.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vesper_manor.vol.door.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vesper_manor.vol.door.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Steward's Accounts",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vesper_manor.vol.accounts.1"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.accounts.2"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.accounts.3"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.accounts.4"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.accounts.5"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.accounts.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vesper_manor.vol.accounts.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vesper_manor.vol.accounts.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Dinner at Nine",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vesper_manor.vol.table.1"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.table.2"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.table.3"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.table.4"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.table.5"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.table.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vesper_manor.vol.table.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vesper_manor.vol.table.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Chapel Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vesper_manor.vol.chapel.1"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.chapel.2"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.chapel.3"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.chapel.4"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.chapel.5"
+          },
+          {
+           "translate": "noctis.misc.vesper_manor.vol.chapel.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vesper_manor.vol.chapel.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vesper_manor.vol.chapel.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

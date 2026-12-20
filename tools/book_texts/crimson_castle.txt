@@ -1,0 +1,376 @@
+# Crimson Castle (dungeon-engine building): Countess Maren's castle. Four hundred and seventeen plaster casts, one empty frame in the Long Gallery that is hers; Steward Osric Vane's sums have not closed since June; Marshal Caius Vell; Brother Aldwin preaches to a congregation that does not breathe (castle_lore.py, docs/LORE.md section 5: Maren's want and her secret, the girl who asked if feeding hurt her).
+# Awake Elder: Maren is spoken of in the present tense. Voices: an under-cook, a seamstress, a cellarer, a plasterer, a chancery clerk, a herald, a drillmaster, a watchman, a sacristan, a lady's maid, a cold-keeper.
+
+=== kitchen  [service]
+title: What the Cook Will Not Say | O que a Cozinheira Não Diz
+author: Under-cook Wat Penrose | Ajudante de Cozinha Wat Penrose
+[en]
+WHAT THE COOK WILL NOT SAY
+A kitchen boy's notes
+
+Wat Penrose, under-cook. The cook is not to be thanked. Do not ask the cook what is in it. This is all I have been taught in four years, and I have written it down.
+---
+BREAD for the household. Pudding for the Countess. Salt, not sugar, for the Countess's tea, because sugar she says is a lie that sweetens, and salt is only what it is. I salt it myself, from the left jar. The right jar I am not to touch, and I have not.
+---
+GUESTS who stay past the third course go to Mother Hesk, not to me. I carry nothing to them after the third. I have carried the dishes back, once, untouched, and the guest was not at the table. His chair was warm and his napkin was folded in four.
+---
+Do not carry a tray past the nursery door. I do not know what the nursery holds. I know that the door is oak and iron and has a very small handle, and that in the evenings somebody inside is humming a tune I half know.
+
+Wipe the mould.
+---
+Not the plaster. The kitchen wall that backs on the atelier has a skin of plaster dust, and under the dust a pale smear that the cook calls mould. Do not wipe the plaster. I wiped it once. The cook looked at me for a long time and then gave me a pudding to carry, which I think was a kindness.
+[pt]
+O QUE A COZINHEIRA NÃO DIZ
+Notas de um ajudante de cozinha
+
+Wat Penrose, ajudante de cozinha. A cozinheira não deve ser agradecida. Não pergunte à cozinheira o que há na comida. É tudo o que me ensinaram em quatro anos, e anotei.
+---
+PÃO para a casa. Pudim para a Condessa. Sal, não açúcar, no chá da Condessa, porque o açúcar, diz ela, é uma mentira que adoça, e o sal é só o que é. Eu mesmo salgo, do pote da esquerda. O da direita não devo tocar, e não toquei.
+---
+HÓSPEDES que ficam além do terceiro prato vão à Mãe Hesk, não a mim. Não levo nada a eles depois do terceiro. Uma vez levei os pratos de volta, intactos, e o hóspede não estava à mesa. A cadeira estava morna e o guardanapo dobrado em quatro.
+---
+Não passe com uma bandeja diante da porta do berçário. Não sei o que o berçário guarda. Sei que a porta é de carvalho e ferro e tem uma maçaneta muito pequena, e que à noite alguém lá dentro cantarola uma melodia que quase conheço.
+
+Limpe o mofo.
+---
+Não o gesso. A parede da cozinha que dá para o ateliê tem uma película de pó de gesso, e sob o pó uma mancha pálida que a cozinheira chama de mofo. Não limpe o gesso. Limpei uma vez. A cozinheira me olhou muito tempo e depois me deu um pudim para levar, o que acho que foi gentileza.
+
+=== linen  [service]
+title: Linen and Shrouds | Linho e Mortalhas
+author: Seamstress Dorrit Maple | Costureira Dorrit Maple
+[en]
+LINEN AND SHROUDS
+Sewing-room order book
+
+Dorrit Maple, seamstress. Linen and shrouds are one order. Linen on the left. Shrouds on the right. The order is placed by the same hand.
+---
+THIS QUARTER. Sheets, 40. Pillow slips, 62. Table linen for the Great Hall, 18 cloths, each with the small red mark at the corner that I am not to explain. Shrouds, 14. The fourteen were cut to the lengths of persons the household has not met.
+---
+MY RULE is to cut the shroud as I would cut the sheet: with a little over, for the sleeper turns. The Countess's order came in a hand I did not know and said: cut them exact. I cut them exact.
+---
+They were collected in the night, and by morning there was a thread on the floor that did not match any thread of mine.
+
+The basin is for hands. Only hands. I once saw a girl wash her face in it and be taken out of the room by Mother Hesk.
+---
+I do not know where she went. The girl was kind. I hope to hear that she was fed.
+
+Quiet hours begin at sundown. We sew in the dark, by touch, and what we make is always better than what we make by light.
+---
+I have wondered whether this is a message for me.
+[pt]
+LINHO E MORTALHAS
+Livro de encomendas da costura
+
+Dorrit Maple, costureira. Linho e mortalhas são uma só encomenda. Linho à esquerda. Mortalhas à direita. A encomenda é feita pela mesma mão.
+---
+ESTE TRIMESTRE. Lençóis, 40. Fronhas, 62. Toalhas para o Grande Salão, 18, cada uma com a pequena marca vermelha no canto que não devo explicar. Mortalhas, 14. As catorze foram cortadas no comprimento de pessoas que a casa não conheceu.
+---
+MINHA REGRA é cortar a mortalha como cortaria o lençol: com um pouco a mais, pois quem dorme se vira. A encomenda da Condessa veio numa letra que não conheci e dizia: cortem exatas. Cortei exatas.
+---
+Foram recolhidas à noite, e de manhã havia uma linha no chão que não era de nenhuma das minhas.
+
+A bacia é para as mãos. Só as mãos. Uma vez vi uma moça lavar o rosto nela e ser levada da sala pela Mãe Hesk.
+---
+Não sei aonde foi. A moça era gentil. Espero saber que foi alimentada.
+
+As horas de silêncio começam ao pôr do sol. Costuramos no escuro, pelo tato, e o que fazemos assim sempre é melhor do que o que fazemos à luz.
+---
+Já me perguntei se é um recado para mim.
+
+=== cellar  [service]
+title: The Cellar and the Candles | A Adega e as Velas
+author: Cellarer Piers Lovell | Adegueiro Piers Lovell
+[en]
+THE CELLAR AND THE CANDLES
+Counts, as given to the Steward
+
+Piers Lovell, cellarer. Wine casks, counted. Candles, counted. Faces, counted. Cellar key stays with the cook. The door is locked; check it twice.
+---
+WINE. Forty-one casks. The Steward's book says forty-one. Mine says forty-one. Between the two books lies a forty-second cask that neither of us has counted, and that is why the books agree.
+---
+CANDLES. Three hundred, not one more. They are drawn each dusk from the second shelf and each dawn accounted for as stubs. The stubs come back, three hundred, in a single heap, none burned to the same height.
+---
+I have asked who burns them down, and nobody in the house admits to it.
+
+HEARTH out before bed. Scrub the stair at dawn. Spare lanterns on the stair; do not carry fire. These I put to the household as my own wishes. They are the Marshal's.
+---
+Fire in the lower rooms is a poor idea, he says, with the sort of pause a man leaves when he is deciding not to say why.
+
+One thing for the Steward. The cask I have not counted sounds like water when I knock. It is warm. It has no lees.
+---
+I have left it where it stands, under a clean cloth, and at night the cloth is folded back.
+[pt]
+A ADEGA E AS VELAS
+Contagens, como entregues ao Mordomo
+
+Piers Lovell, adegueiro. Barris de vinho, contados. Velas, contadas. Rostos, contados. A chave da adega fica com a cozinheira. A porta está trancada; confira duas vezes.
+---
+VINHO. Quarenta e um barris. O livro do Mordomo diz quarenta e um. O meu diz quarenta e um. Entre os dois livros há um quadragésimo segundo barril que nenhum de nós contou, e é por isso que os livros concordam.
+---
+VELAS. Trezentas, nem uma a mais. São retiradas a cada anoitecer da segunda prateleira e a cada amanhecer contadas como tocos. Os tocos voltam, trezentos, num só monte, nenhum queimado até a mesma altura.
+---
+Perguntei quem as queima, e ninguém da casa admite.
+
+LAREIRA apagada antes de dormir. Esfregue a escada ao amanhecer. Lanternas de reserva na escada; não carregue fogo. Apresento isso à casa como desejos meus. São do Marechal.
+---
+Fogo nos andares baixos é má ideia, diz ele, com a pausa de quem decide não dizer por quê.
+
+Uma coisa para o Mordomo. O barril que não contei soa como água quando bato. Está morno. Não tem borra.
+---
+Deixei onde está, sob um pano limpo, e à noite o pano está dobrado para trás.
+
+=== casts  [living crypt]
+title: Dust the Casts on Friday | Espane os Moldes na Sexta
+author: Plasterer Cecily Marne | Gesseira Cecily Marne
+[en]
+DUST THE CASTS ON FRIDAY
+Atelier of Casts, the plasterer's book
+
+Cecily Marne. Sit still. The wax is warm. Plaster: nine barrels, again. Dust the casts on Friday. Gently.
+---
+THE METHOD. Oil the face. Lay the straws at the nostrils so the sitter may breathe. Pour the plaster thin, then thick, then wait. Four hundred and seventeen faces have sat for me and not one has complained, which says more about the plaster than about the sitters.
+---
+THE COUNT is four hundred and seventeen. I remember who laughed, the Countess says, and I know who it was: the stable-lad, who laughed so hard the straws jumped out. We poured him again, and he laughed again, and in the cast he is laughing yet.
+---
+DO NOT look a mask in the eyes. Do not hold one to the light. The cold in the lower room keeps the faces from changing, and the Countess will not have them changing. She says a face that changes was never sat for properly.
+---
+THE EMPTY FRAME is hers. Do not sit in it. I have prepared the plaster for her face three times. Each time she has come to the door of the atelier, looked at the barrel, and gone away. The plaster has set in the barrel. It is nine barrels, again, and the ninth is for her.
+[pt]
+ESPANE OS MOLDES NA SEXTA
+O ateliê de moldes, o livro da gesseira
+
+Cecily Marne. Fique quieto. A cera está morna. Gesso: nove tonéis, de novo. Espane os moldes na sexta. Com delicadeza.
+---
+O MÉTODO. Unte o rosto. Ponha as palhas nas narinas para que o modelo respire. Derrame o gesso ralo, depois grosso, depois espere. Quatrocentos e dezessete rostos posaram para mim e nenhum reclamou, o que diz mais do gesso que dos modelos.
+---
+A CONTAGEM é quatrocentos e dezessete. Lembro quem riu, diz a Condessa, e sei quem foi: o cavalariço, que riu tanto que as palhas saltaram. Derramamos de novo, e ele riu de novo, e no molde ainda ri.
+---
+NÃO encare uma máscara nos olhos. Não a segure contra a luz. O frio do porão faz os rostos não mudarem, e a Condessa não os quer mudando. Diz que um rosto que muda nunca posou direito.
+---
+A MOLDURA VAZIA é dela. Não se sente nela. Preparei o gesso para o rosto dela três vezes. Em cada uma ela veio à porta do ateliê, olhou o tonel e foi embora. O gesso endureceu no tonel. São nove tonéis, de novo, e o nono é dela.
+
+=== letters  [living]
+title: The Chancery Outbook | O Livro de Saídas da Chancelaria
+author: Clerk Bertrand Foy | Escrivão Bertrand Foy
+[en]
+THE CHANCERY OUTBOOK
+Letters out at dawn
+
+Bertrand Foy, clerk of the chancery. Letters go out at dawn. Nothing comes in. Seals are broken by the owner. Items, not excuses.
+---
+OUT, THIS WEEK. To the Prior at the Penitent Monastery: a polite note about a missing name. To a magistrate of the lower town: a dinner at dusk, to which he will not come. To the Hunters' captain at the ford: a list of our windows, as counted by him.
+---
+We thank him for the effort.
+
+IN. Nothing. There has been nothing in since the winter of the bell tower. I have asked the gate; the gate says the post comes, and that it is received, and that it is burned in the kitchen grate. I have not found the grate.
+---
+SEALS. A broken seal is an offence only if the breaker is not the owner. I broke one once, my own, and the Steward fined me one candle. The Steward's own sums have not closed since June, and nobody has fined him anything, though I have heard of a certain letter he wrote to himself.
+---
+THE COUNTESS receives on Thursdays. Nobody has told me what she does with the rest of the week. I know only that her hours are written down, in her hand, each night, in the margin of the ledger, in red, and that the margin is full.
+[pt]
+O LIVRO DE SAÍDAS DA CHANCELARIA
+Cartas que saem ao amanhecer
+
+Bertrand Foy, escrivão da chancelaria. Cartas saem ao amanhecer. Nada entra. Selos são quebrados pelo dono. Itens, não desculpas.
+---
+SAÍDAS DESTA SEMANA. Ao Prior do Mosteiro Penitente: um bilhete educado sobre um nome ausente. A um magistrado da cidade baixa: um jantar ao anoitecer, a que ele não virá. Ao capitão dos Caçadores no vau: uma lista de nossas janelas, como contadas por ele.
+---
+Agradecemos o esforço.
+
+ENTRADAS. Nenhuma. Nada entra desde o inverno da torre do sino. Perguntei ao portão; o portão diz que o correio chega, que é recebido, e que é queimado na grelha da cozinha. Não achei a grelha.
+---
+SELOS. Selo quebrado só é ofensa se quem quebra não é o dono. Quebrei um uma vez, meu, e o Mordomo me multou em uma vela. As contas do próprio Mordomo não fecham desde junho, e ninguém o multou em nada, embora eu tenha ouvido falar de certa carta que ele escreveu a si mesmo.
+---
+A CONDESSA recebe às quintas. Ninguém me disse o que faz no resto da semana. Sei só que suas horas são anotadas, na letra dela, toda noite, na margem do livro-razão, em vermelho, e que a margem está cheia.
+
+=== herald  [living]
+title: The Herald's Thursday | A Quinta do Arauto
+author: Herald Evander Cole | Arauto Evander Cole
+[en]
+THE HERALD'S THURSDAY
+How the Countess is received
+
+Evander Cole, herald. Knock twice. Then wait. Dinner at dusk. Be seated. The gallery is long. Walk it slowly.
+---
+THE ORDER. Visitors are brought by the east stair to the Long Gallery, where they are asked to walk its length alone. Four hundred and seventeen faces watch. It is intended to be done slowly. It takes eleven minutes to cross and some visitors take an hour.
+---
+THE KNOCK is twice. The door does not open after the first. After the second, a pause, long enough for a visitor to think of going. Then the door opens and the visitor is no longer thinking of going.
+---
+DINNER at dusk. The Countess sits at the head and takes nothing. The guests are served: bread, roast, the pudding. Nobody ever asks what she drinks, and nobody ever sees. It is rude to look. It is ruder not to.
+---
+The one rule I would add if the herald were permitted a rule: do not sit in the empty frame in the gallery. A visitor once sat in it, as a joke. The Countess watched from the door. She said nothing, and the next Thursday she receives nobody, and I do not know what that visitor became.
+[pt]
+A QUINTA DO ARAUTO
+Como a Condessa é recebida
+
+Evander Cole, arauto. Bata duas vezes. Depois espere. Jantar ao anoitecer. Esteja sentado. A galeria é longa. Percorra-a devagar.
+---
+A ORDEM. Os visitantes são levados pela escada leste até a Galeria Longa, onde lhes pedem que a percorram sozinhos. Quatrocentos e dezessete rostos observam. A intenção é que seja devagar. Leva onze minutos para cruzar e alguns visitantes levam uma hora.
+---
+A BATIDA é dupla. A porta não abre depois da primeira. Depois da segunda, uma pausa, longa o bastante para o visitante pensar em ir embora. Então a porta abre e o visitante já não pensa em ir.
+---
+O JANTAR ao anoitecer. A Condessa senta à cabeceira e não toma nada. Os convidados são servidos: pão, assado, o pudim. Ninguém pergunta o que ela bebe, e ninguém vê. É rude olhar. É mais rude não olhar.
+---
+A única regra que eu acrescentaria, se arautos pudessem ter regra: não se sente na moldura vazia da galeria. Um visitante sentou nela, de brincadeira. A Condessa olhava da porta. Nada disse, e na quinta seguinte não recebeu ninguém, e não sei no que aquele visitante se tornou.
+
+=== drill  [war]
+title: The Silent Drill | O Treino Silencioso
+author: Drillmaster Ruth Garrow | Mestra de Armas Ruth Garrow
+[en]
+THE SILENT DRILL
+Yard orders
+
+Ruth Garrow, drillmaster. The drill is silent. So is the guard. Rooks on the wall at dusk. Wolves in the yard. Whet your own blade.
+---
+WHY SILENT. A shout carries to the ridge, where the Hunters count our windows, and a drill that can be heard is a drill that can be copied. We drill by hand-sign, and the hand-sign changes each month, and the only man who knows the next one is the one who made it, and I am he.
+---
+ROOKS hold the wall. Wolves, the road. This is the Marshal's phrase and I have trained to it for six years. A rook stands still and is struck. A wolf runs and is not. I teach the two together and the recruit who learns both is a soldier. The one who learns only one is a good man.
+---
+POST relief at the bell. The Marshal inspects at the second bell. Whoever opens the east door answers for it, and nobody has opened the east door in my time, and I would like it known that the guard at the east door is not asleep. He is, in the old sense, waiting.
+---
+One thing for the new men: a cracked wall is only a wall. I have been asked about the second window and I have not told them. What a recruit does not know he cannot say under questioning, and we have been questioned.
+[pt]
+O TREINO SILENCIOSO
+Ordens do pátio
+
+Ruth Garrow, mestra de armas. O treino é silencioso. A guarda também. Torres na muralha ao anoitecer. Lobos no pátio. Afie sua própria lâmina.
+---
+POR QUE SILENCIOSO. Um grito chega à serra, onde os Caçadores contam nossas janelas, e um treino que se ouve é um treino que se copia. Treinamos por sinais de mão, e o sinal muda a cada mês, e o único homem que sabe o próximo é quem o fez, e sou eu.
+---
+TORRES seguram a muralha. Lobos, a estrada. É a frase do Marechal e treino por ela há seis anos. A torre fica parada e é golpeada. O lobo corre e não é. Ensino as duas juntas e o recruta que aprende ambas é soldado. O que aprende só uma é um bom homem.
+---
+RENDIÇÃO ao sino. O Marechal inspeciona ao segundo sino. Quem abrir a porta leste responde por isso, e ninguém abriu a porta leste em meu tempo, e quero que se saiba que o guarda da porta leste não dorme. Está, no sentido antigo, à espera.
+---
+Uma coisa aos novatos: muralha rachada é só muralha. Perguntaram-me sobre a segunda janela e não contei. O que o recruta não sabe ele não pode dizer sob interrogatório, e já fomos interrogados.
+
+=== silver  [war]
+title: Left at the Gatehouse | Deixado na Guarita
+author: Watchman Eben Strake | Vigia Eben Strake
+[en]
+LEFT AT THE GATEHOUSE
+A watchman's list
+
+Eben Strake, watchman at the gate. Silver is left at the gatehouse. Give your name at the gate. It is kept. No silver past this line.
+---
+THIS MONTH. Left at the gatehouse by those who came in: three knives, a bracelet, a spoon, a pair of spectacles with silver rims, a locket with a lock of hair, and a bell the size of a thimble. Each is tagged. Each is returned on leaving, and nobody has left.
+---
+NAMES. They are kept in the gate book, in my hand, alongside the date and the colour of the visitor's eyes. I write the eyes first because they change less than the names. A man who gives a false name at the gate gives a true one, in his eyes, and I look at the eyes.
+---
+HUNTERS count our windows from the ridge. I count their fires. There are forty-one windows and, last night, forty-one fires, in a ring, quite still. It was a courtesy. It was also a message, and I am deciding which.
+---
+Marshal Vell takes no visitors. I took him a cup of tea in the dark. He drank it and said: Eben, is the second window still thin? I said I had not been told which window was the second. He looked at me and said: good.
+[pt]
+DEIXADO NA GUARITA
+A lista de um vigia
+
+Eben Strake, vigia do portão. A prata é deixada na guarita. Dê seu nome no portão. Ele é guardado. Nenhuma prata além desta linha.
+---
+ESTE MÊS. Deixados na guarita por quem entrou: três facas, uma pulseira, uma colher, óculos de aros de prata, um medalhão com um cacho de cabelo e um sino do tamanho de um dedal. Cada um tem etiqueta. Cada um é devolvido na saída, e ninguém saiu.
+---
+NOMES. São guardados no livro do portão, na minha letra, junto com a data e a cor dos olhos do visitante. Escrevo os olhos primeiro porque mudam menos que os nomes. O homem que dá nome falso no portão dá um verdadeiro, nos olhos, e eu olho os olhos.
+---
+OS CAÇADORES contam nossas janelas da serra. Conto suas fogueiras. Eram quarenta e uma janelas e, ontem à noite, quarenta e uma fogueiras, em anel, bem quietas. Foi cortesia. Foi também recado, e estou decidindo qual.
+---
+O Marechal Vell não recebe visitas. Levei-lhe um chá no escuro. Bebeu e disse: Eben, a segunda janela ainda está fina? Disse que não me disseram qual era a segunda janela. Olhou-me e disse: bom.
+
+=== niche  [holy]
+title: Saint Vesper's Niche | O Nicho de São Vesper
+author: Sacristan Pascal Lorne | Sacristão Pascal Lorne
+[en]
+SAINT VESPER'S NICHE
+Notes for those who light the one candle
+
+Pascal Lorne, sacristan of the chapel. Saint Vesper has a niche. Do not fill it. Light one candle, not two. Saint Vesper, keep the dark kind.
+---
+THE NICHE is in the north wall, between the third and fourth window, a space of a body's length, and it is empty. By design. It was cut empty. The mason said the saint insisted. I asked which saint, and he said the one whose body is not there.
+---
+THE CANDLE. One. A second candle is a request, and the Saint has not answered the first. I have seen guests light two, and the second gutters before the first has caught, as if the air in the niche had drawn a breath.
+
+BROTHER ALDWIN preaches at dusk.
+---
+Attend. His congregation does not breathe and listens beautifully. He preaches on mercy, which they have none of, and on patience, which they have all of, and the Countess sits in the front pew and corrects his Latin and, I believe, is the only one who enjoys it.
+---
+They were counted. They are still ours. This I chalk on the sacristy wall each evening, and each morning it is rubbed off by a hand I do not see, and each evening I chalk it again, and I do not mind. It is an old argument, and I think it is only ours.
+[pt]
+O NICHO DE SÃO VESPER
+Notas para quem acende a única vela
+
+Pascal Lorne, sacristão da capela. São Vesper tem um nicho. Não o preencha. Acenda uma vela, não duas. São Vesper, mantenha gentil a escuridão.
+---
+O NICHO fica na parede norte, entre a terceira e a quarta janela, um vão do comprimento de um corpo, e está vazio. De propósito. Foi cortado vazio. O pedreiro disse que o santo insistiu. Perguntei qual santo, e ele disse: aquele cujo corpo não está lá.
+---
+A VELA. Uma. A segunda vela é um pedido, e o Santo não respondeu ao primeiro. Vi hóspedes acenderem duas, e a segunda tremula antes que a primeira pegue, como se o ar do nicho tivesse respirado.
+
+O IRMÃO ALDWIN prega ao anoitecer.
+---
+Compareça. Sua congregação não respira e escuta lindamente. Ele prega sobre a misericórdia, que não têm, e sobre a paciência, que têm toda, e a Condessa senta no primeiro banco e corrige seu latim e, acredito, é a única que gosta.
+---
+Foram contados. Ainda são nossos. Isto escrevo a giz na parede da sacristia a cada tarde, e a cada manhã é apagado por uma mão que não vejo, e a cada tarde escrevo de novo, e não me importo. É uma discussão antiga, e acho que é só nossa.
+
+=== oratory  [holy]
+title: The Oratory Hours | As Horas do Oratório
+author: Lady's Maid Perrine Oakes | Dama de Companhia Perrine Oakes
+[en]
+THE ORATORY HOURS
+Who keeps the Countess's room warm
+
+Perrine Oakes, lady's maid. She prays to no one. Do not ask. The oratory is cold by choice. Be quiet about it.
+---
+THE ROOM is small, bare, with a single stool and a prie-dieu worn smooth on one side. I clean it each morning before she wakes, which is to say each evening, and I find the prie-dieu warm on the worn side and cold on the other, as if someone kneeling had been moved off it by a hand.
+---
+She prays to no one. I have asked once, long ago, and she told me with great kindness that it is a habit, like a hand on the rail of a stair one has climbed ten thousand times. She said: I like to know where the rail is.
+---
+In the spring a girl of nine came to the castle with a basket of eggs. She asked the Countess, at the door, whether it hurt her when she fed. The Countess did not answer the girl. She stood in the oratory a long hour.
+---
+I have not been told what was said in it, and what was said was said to no one.
+
+I keep the stool at the right height for a smaller person. The Countess does not ask why. Neither of us says it.
+[pt]
+AS HORAS DO ORATÓRIO
+Quem mantém aquecido o quarto da Condessa
+
+Perrine Oakes, dama de companhia. Ela reza a ninguém. Não pergunte. O oratório é frio por escolha. Fique em silêncio sobre isso.
+---
+O QUARTO é pequeno, nu, com um só banco e um genuflexório gasto liso de um lado. Limpo-o toda manhã antes que ela acorde, isto é, toda tarde, e acho o genuflexório morno no lado gasto e frio no outro, como se alguém ajoelhado tivesse sido afastado por uma mão.
+---
+Ela reza a ninguém. Perguntei uma vez, há muito, e ela me disse com grande gentileza que é um hábito, como a mão no corrimão de uma escada subida dez mil vezes. Disse: gosto de saber onde está o corrimão.
+---
+Na primavera uma menina de nove anos veio ao castelo com uma cesta de ovos. Perguntou à Condessa, na porta, se doía quando ela se alimentava. A Condessa não respondeu à menina. Ficou no oratório uma longa hora.
+---
+Não me contaram o que se disse nele, e o que se disse foi dito a ninguém.
+
+Mantenho o banco na altura certa para uma pessoa menor. A Condessa não pergunta por quê. Nenhuma de nós o diz.
+
+=== cold  [crypt]
+title: Keeping the Cold | Guardando o Frio
+author: Cold-keeper Sunniva Drake | Guardiã do Frio Sunniva Drake
+[en]
+KEEPING THE COLD
+Notes for the lower chapel and the bone-room
+
+Sunniva Drake, keeper of the cold. Quiet. The casts are drying. Pray in the lower chapel. Not to it. The bones are counted. They are still ours.
+---
+THE COLD is kept by shutters on the north side and a brazier I do not light. It keeps the faces from changing. It keeps other things, too, and I have decided not to ask which.
+---
+THE COUNT. Four hundred and seventeen casts, and none for her. I lay my hand on each as I pass, to learn if it is still. They are, nearly all, and one on the third shelf has begun, slightly, to look like a person I know.
+
+THE BONES.
+---
+Three shelves in the bone-room: the servants who left, the guests who stayed, those never listed. I counted them for a year. The three counts agreed on the last day of every month. On the first of the next they disagreed by one, always, in the third column.
+---
+THE LOWER CHAPEL. Pray in it, not to it. The wall at the south end has a crack in it, and the draught from the crack smells of a cellar, and of a well, and of a very long road under hills. I have asked the Steward to have it mended. He says the sums are not closed. I take that as consent.
+[pt]
+GUARDANDO O FRIO
+Notas para a capela baixa e a sala dos ossos
+
+Sunniva Drake, guardiã do frio. Silêncio. Os moldes estão secando. Reze na capela baixa. Não a ela. Os ossos são contados. Ainda são nossos.
+---
+O FRIO é mantido por venezianas no lado norte e um braseiro que não acendo. Impede os rostos de mudarem. Impede outras coisas também, e decidi não perguntar quais.
+---
+A CONTAGEM. Quatrocentos e dezessete moldes, e nenhum para ela. Ponho a mão em cada um ao passar, para saber se está quieto. Estão, quase todos, e um na terceira prateleira começou, de leve, a parecer uma pessoa que conheço.
+
+OS OSSOS.
+---
+Três prateleiras na sala dos ossos: os criados que partiram, os hóspedes que ficaram, os nunca listados. Contei durante um ano. As três contagens concordavam no último dia de cada mês. No primeiro do seguinte discordavam por um, sempre, na terceira coluna.
+---
+A CAPELA BAIXA. Reze nela, não a ela. A parede do extremo sul tem uma rachadura, e a corrente que vem dela cheira a adega, a poço e a uma estrada muito longa sob colinas. Pedi ao Mordomo que mandasse consertar. Ele diz que as contas não fecharam. Tomo como consentimento.

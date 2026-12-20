@@ -1,0 +1,362 @@
+# Dawn Chapel (Overworld, Dawn Order): Grandmaster Aldric's seat (awake boss, lair kind 3). 3,008 burnings, one of them wrong; one margin note in a different ink; candles and hymns for each; the knights doubt and kneel (docs/LORE.md section 5, section 13).
+# Voices: a verger's petition book, a clerk of Friday doubts, a cantor counting hymns, a copyist's margin notes, a reader's table, a squire-instructor, a lamp-warden, an almoner.
+
+=== petitions  [hall]
+title: The Petitioners' Book | O Livro dos Suplicantes
+author: Verger Cassian Dole | Sacristão Cassian Dole
+[en]
+THE PETITIONERS' BOOK
+The east door, at first light
+
+Cassian Dole, verger. Enter by the east door. Leave by the east door. The Grandmaster hears the first petitioner at dawn and does not hear the second until the first has gone.
+---
+THE ORDER OF WAITING. Penitents wait on the left. The sure wait on the right. The doubtful sit where they like, and are watched, since doubt is the one thing the Order cannot count.
+---
+Count the pews. Subtract one. The missing pew is kept in the vestry. It was taken out the year a man asked why the sure sit so close to the door.
+---
+THE GRANDMASTER is at prayer. Wait for the light. When the sun reaches the third window, the bell is struck once and Aldric comes out, his face grey, his hands very clean. He says, "Come as you are," and then, "Leave as you read."
+---
+Nobody has ever asked what that means. We all assume it.
+
+LAST WEEK. A farmer asked if a man could be sorry for something he had not done.
+---
+Aldric thought for a long time. "Yes," he said. "That is the oldest kind." The farmer wept, and was given bread, and went home to his wife.
+
+I wrote it down. I do not know why. It was not an answer. It was a verdict.
+---
+Bring your doubts. Leave your sword. I enforce the second with a rack by the door. The first I enforce with silence. You would be surprised which is harder.
+[pt]
+O LIVRO DOS SUPLICANTES
+A porta leste, ao primeiro raio de luz
+
+Cassian Dole, sacristão. Entre pela porta leste. Saia pela porta leste. O Grão-Mestre ouve o primeiro suplicante ao amanhecer e não ouve o segundo até o primeiro ter partido.
+---
+A ORDEM DA ESPERA. Penitentes esperam à esquerda. Os convictos esperam à direita. Os duvidosos sentam onde querem, e são vigiados, pois a dúvida é a única coisa que a Ordem não sabe contar.
+---
+Conte os bancos. Subtraia um. O banco que falta está guardado na sacristia. Foi retirado no ano em que um homem perguntou por que os convictos sentam tão perto da porta.
+---
+O GRÃO-MESTRE está em oração. Espere a luz. Quando o sol alcança a terceira janela, o sino soa uma vez e Aldric sai, o rosto cinzento, as mãos muito limpas. Diz: "Venha como está," e depois: "Saia como leu."
+---
+Ninguém nunca perguntou o que significa. Todos presumimos.
+
+SEMANA PASSADA. Um fazendeiro perguntou se um homem pode se arrepender do que não fez.
+---
+Aldric pensou muito. "Pode," disse. "É o tipo mais antigo." O fazendeiro chorou, recebeu pão e voltou para a esposa.
+
+Anotei. Não sei por quê. Não foi uma resposta. Foi um veredito.
+---
+Traga suas dúvidas. Deixe sua espada. Garanto a segunda com um suporte na porta. A primeira, com silêncio. Você se surpreenderia com qual é mais difícil.
+
+=== friday  [hall]
+title: Friday Doubts | As Dúvidas de Sexta
+author: Brother Emeric Dask | Irmão Emeric Dask
+[en]
+FRIDAY DOUBTS
+Read aloud, unsigned, in the nave
+
+Emeric Dask, brother. Doubt is not a sin. Silence about it is. On Fridays the doubts are read aloud. They are written on slips and dropped in a bowl. I read them. I do not read them well.
+---
+First slip: "Does the silver burn what is guilty, or does it burn what is hurt?" A hush. Aldric said only, "Read the next."
+
+Second slip: "I have not slept since the second Sunday." Someone coughed. The cough was unsigned, and I count it as a doubt.
+---
+Third slip: "Why do we pray at the east wall when the sun rises somewhere else for the dead?" There was a laugh, an honest one. Aldric laughed too, a short dry sound, as of a hinge.
+
+Fourth slip: "How many?" Nothing else. A single word. Nobody breathed.
+---
+Aldric rose and said, "Three thousand and eight." He sat down. It was the whole sermon. Afterwards the knights went about as though they had been struck lightly on the head, and the hymnals were put away in silence.
+---
+I keep the slips. The bowl is emptied into the lower vault, with the rolls of the burned.
+
+Advice for the next reader. Do not read the slips in a voice. Read them flat. Let the doubt carry the sentence, not you.
+---
+If one is signed, burn it unread, which is the Order's way of saying thank you.
+[pt]
+AS DÚVIDAS DE SEXTA
+Lidas em voz alta, sem assinatura, na nave
+
+Emeric Dask, irmão. Dúvida não é pecado. Silêncio sobre ela é. Às sextas as dúvidas são lidas em voz alta. São escritas em papeizinhos e jogadas numa tigela. Eu as leio. Não as leio bem.
+---
+Primeiro papel: "A prata queima o que é culpado ou o que está ferido?" Um silêncio. Aldric só disse: "Leia o próximo."
+
+Segundo papel: "Não durmo desde o segundo domingo." Alguém tossiu. A tosse era anônima, e conto como dúvida.
+---
+Terceiro papel: "Por que rezamos na parede leste se o sol nasce em outro lugar para os mortos?" Houve uma risada, honesta. Aldric riu também, um som curto e seco, de dobradiça.
+
+Quarto papel: "Quantos?" Nada mais. Uma só palavra. Ninguém respirou.
+---
+Aldric se levantou e disse: "Três mil e oito." Sentou-se. Foi o sermão inteiro. Depois os cavaleiros andaram como se tivessem levado um golpe leve na cabeça, e os hinários foram guardados em silêncio.
+---
+Guardo os papéis. A tigela é esvaziada no cofre inferior, com os rolos dos queimados.
+
+Conselho ao próximo leitor. Não leia os papéis com voz. Leia chato. Deixe a dúvida carregar a frase, não você.
+---
+Se um estiver assinado, queime sem ler, que é o jeito da Ordem de dizer obrigado.
+
+=== hymns  [holy]
+title: The Count of Hymns | A Contagem dos Hinos
+author: Cantor Odette Sarr | Cantora Odette Sarr
+[en]
+THE COUNT OF HYMNS
+Candles, verses and the arrears
+
+Odette Sarr, cantor. A candle for each one burned. A hymn for each of the three thousand. We are behind. This is my account of how far.
+---
+THE SUM. Three thousand and eight burnings, three thousand and eight candles, and hymns for two thousand six hundred and four. That leaves four hundred and four unsung. At two a week, I shall finish in the year the sun is a different colour.
+---
+Pray for the knights. They need it more than the accused.
+
+THE METHOD. Each hymn is eight lines, with a name in the third. When the name is not known, the line is left a breath long.
+---
+There are eleven hundred of those breaths, and they are my favourite part of the service.
+
+I have been told to fill them. I have been told by someone who did not come to sing.
+---
+THE ONE I LEAVE. In the register, entry 3,008 has no hymn, and I do not write one. I do not hold the candle. I do not say the name. I stand in the choir and breathe a very long breath, and the whole choir does the same, and it is not in the rubric.
+---
+The Grandmaster has heard. He has not said anything.
+
+Light a candle for the one who was not guilty. We do. We do it every night. Faith is what you pick up off the floor, and some nights what I pick up is wax.
+[pt]
+A CONTAGEM DOS HINOS
+Velas, versos e o atraso
+
+Odette Sarr, cantora. Uma vela para cada queimado. Um hino para cada um dos três mil. Estamos atrasados. Este é meu relato de quanto.
+---
+A SOMA. Três mil e oito queimados, três mil e oito velas, e hinos para dois mil seiscentos e quatro. Faltam quatrocentos e quatro por cantar. A dois por semana, termino no ano em que o sol tiver outra cor.
+---
+Rezem pelos cavaleiros. Eles precisam mais do que os acusados.
+
+O MÉTODO. Cada hino tem oito versos, com um nome no terceiro. Quando o nome é desconhecido, o verso fica uma respiração de comprimento.
+---
+São mil e cem dessas respirações, e são minha parte favorita do serviço.
+
+Mandaram-me preenchê-las. Mandou quem não veio cantar.
+---
+A QUE DEIXO. No registro, a entrada 3.008 não tem hino, e não escrevo um. Não seguro a vela. Não digo o nome. Fico no coro e respiro uma respiração muito longa, e o coro todo faz o mesmo, e não está na rubrica.
+---
+O Grão-Mestre ouviu. Não disse nada.
+
+Acenda uma vela por quem não era culpado. Acendemos. Todas as noites. A fé é o que se apanha do chão, e em algumas noites o que apanho é cera.
+
+=== margins  [study]
+title: Notes in the Margin | Notas na Margem
+author: Copyist Timon Ashgrove | Copista Timon Ashgrove
+[en]
+NOTES IN THE MARGIN
+A copyist's remarks on the Grandmaster's pages
+---
+Timon Ashgrove, copyist. Aldric's sermons are copied, never abridged. This is what I find in the margins of the thirty winters, and what I have been told not to copy.
+---
+THE NUMBER. On every page, in the lower corner, small: 3,008. It is in the same brown ink for twenty-nine winters. In the thirtieth, in the corner of one leaf, a second 3,008, a little darker, a little smaller, as if written by someone who was afraid to take up room.
+---
+I held the leaf to the light. The ink is not the same. I have not told him I noticed.
+
+THE HAND. The Grandmaster writes quickly and crosses nothing out.
+---
+Then, once, on a page about mercy, there is a word scraped off the vellum with a knife, and a new word written, and the new word is "again."
+
+I do not copy erasures. I copied this one.
+---
+THE RULE for copyists is that we do not interpret. I copy the number. I copy the ink as best I can, with a darker pen. I send the copy to the lower vault, where it will sit among the rolls, and perhaps in a hundred years a reader will find two numbers, the same, and know them for what they are.
+---
+For my successor. Do not ask which entry. He will not say. He has not said to any of us, and he will not say to you. If you find out, burn what you found, and copy only the number.
+[pt]
+NOTAS NA MARGEM
+Observações de um copista sobre as páginas do Grão-Mestre
+---
+Timon Ashgrove, copista. Os sermões de Aldric são copiados, nunca abreviados. Isto é o que acho nas margens de trinta invernos, e o que me mandaram não copiar.
+---
+O NÚMERO. Em toda página, no canto inferior, pequeno: 3.008. Está na mesma tinta marrom por vinte e nove invernos. No trigésimo, no canto de uma folha, um segundo 3.008, um pouco mais escuro, um pouco menor, como se escrito por alguém com medo de ocupar espaço.
+---
+Segurei a folha contra a luz. A tinta não é a mesma. Não contei a ele que percebi.
+
+A MÃO. O Grão-Mestre escreve depressa e não risca nada.
+---
+Então, uma vez, numa página sobre misericórdia, há uma palavra raspada do velino com uma faca, e uma palavra nova escrita, e a palavra nova é "de novo."
+
+Não copio rasuras. Esta copiei.
+---
+A REGRA dos copistas é não interpretar. Copio o número. Copio a tinta como posso, com uma pena mais escura. Mando a cópia ao cofre inferior, onde ficará entre os rolos, e talvez em cem anos um leitor ache dois números iguais e saiba o que são.
+---
+Ao meu sucessor. Não pergunte qual entrada. Ele não dirá. Não disse a nenhum de nós, e não dirá a você. Se descobrir, queime o que achou e copie só o número.
+
+=== readers  [study]
+title: The Readers' Table | A Mesa dos Leitores
+author: Sister Ysolde Karn | Irmã Ysolde Karn
+[en]
+THE READERS' TABLE
+Rules and complaints of the reading room
+
+Ysolde Karn, reader. Writs are read twice by two different knights. The Grandmaster reads last, and slowest. Read the verdict twice, then once more. The Order burns what it has read.
+---
+THE TWO KNIGHTS. One reads aloud, one reads in silence. If they disagree, a third reads, and if he agrees with neither a fourth is sent for, and it has taken as many as six. We call that a Tuesday.
+---
+The rolls of the burned are kept in the lower vault, and I have the key, and the key is heavier than it looks.
+
+WHAT A READER LEARNS. That a sentence has weather. That the same word, read twice, can fall like a feather or a stone.
+---
+I once read a verdict aloud in the morning and it said "guilty." I read it again at dusk, to be sure, and it said "tired."
+
+I reported both. The second was accepted.
+---
+THE COMPLAINT. Reading by candle ruins the eyes. Reading by day invites doubt. Reading at dawn is reserved for the Grandmaster. That leaves the hour after supper, when the room is full of men who would rather be asleep and a few who would rather be anywhere.
+---
+I ask for a lamp that does not gutter. I am told the lamp is a sin of comfort. I am told this by a man with a very good lamp.
+
+Do not trust a verdict read only once. I have said it to every new reader. They nod. They do not believe me until they have found one.
+---
+Then they come to my table, and sit very still, and I put the kettle on.
+[pt]
+A MESA DOS LEITORES
+Regras e queixas da sala de leitura
+
+Ysolde Karn, leitora. Escritos são lidos duas vezes por dois cavaleiros diferentes. O Grão-Mestre lê por último, e mais devagar. Leia o veredito duas vezes, e depois mais uma. A Ordem queima o que leu.
+---
+OS DOIS CAVALEIROS. Um lê em voz alta, outro em silêncio. Se discordam, um terceiro lê, e se ele não concorda com nenhum, chama-se um quarto, e já foram até seis. Chamamos isso de terça-feira.
+---
+Os rolos dos queimados ficam no cofre inferior, e eu tenho a chave, e a chave pesa mais do que parece.
+
+O QUE UM LEITOR APRENDE. Que uma sentença tem clima. Que a mesma palavra, lida duas vezes, pode cair como pena ou como pedra.
+---
+Certa vez li um veredito em voz alta de manhã e dizia "culpado." Li de novo ao anoitecer, para ter certeza, e dizia "cansado."
+
+Relatei os dois. O segundo foi aceito.
+---
+A QUEIXA. Ler à vela arruína a vista. Ler de dia convida a dúvida. Ler ao amanhecer é reservado ao Grão-Mestre. Sobra a hora depois da ceia, quando a sala está cheia de homens que prefeririam dormir e alguns que prefeririam estar em qualquer lugar.
+---
+Peço uma lamparina que não bruxuleie. Dizem que a lamparina é pecado de conforto. Dizem-me isso com uma lamparina muito boa.
+
+Não confie num veredito lido uma só vez. Digo isso a todo leitor novo. Eles assentem. Não acreditam até achar um.
+---
+Então vêm à minha mesa, sentam bem quietos, e eu ponho a chaleira no fogo.
+
+=== squires  [war]
+title: Primer for Squires | Cartilha dos Escudeiros
+author: Dame Ruvenna Sorel | Dama Ruvenna Sorel
+[en]
+PRIMER FOR SQUIRES
+Dame Ruvenna Sorel, instructor
+---
+Squires: hold the line. Then ask. Observe first, ask later. I have taught nine winters of squires, and the order of those two verbs is the only lesson any of them ever remembered.
+---
+THE WEAPONS. Silver edges. Steel hearts. Wooden stakes. Stakes are for the proven, not the accused. A squire who confuses the two does not get a second chance, because the one on the stake does not.
+---
+Banners are changed at the equinox. The faith is not. Write that on your hand.
+
+THE LINE. Hold it. Then ask who drew it. If the answer is a knight, ask the knight.
+---
+If the answer is a dead man, ask the Grandmaster, who is the nearest we have to a dead man's reader.
+
+If the answer is "no one," ask what you are standing in front of.
+---
+SILVER. You will be handed silver and it will be heavier than you thought. Piotr wrote his mother about it, and I let him, because a boy who writes home about a weight has understood the weight.
+---
+A knight told him it is meant to be heavy, so that you remember who it is for. The knight was right and also incomplete.
+
+WHAT I ADD. It is heavy so that you remember who it is not for. Think of the girl. I will not say which. Every squire has a different one.
+[pt]
+CARTILHA DOS ESCUDEIROS
+Dama Ruvenna Sorel, instrutora
+---
+Escudeiros: mantenham a linha. Depois perguntem. Observem primeiro, perguntem depois. Ensinei nove invernos de escudeiros, e a ordem desses dois verbos é a única lição que algum deles lembrou.
+---
+AS ARMAS. Fios de prata. Corações de aço. Estacas de madeira. Estacas são para os provados, não para os acusados. Escudeiro que confunde as duas não ganha segunda chance, porque quem está na estaca também não.
+---
+Estandartes são trocados no equinócio. A fé não. Escreva isso na mão.
+
+A LINHA. Mantenha-a. Depois pergunte quem a traçou. Se a resposta é um cavaleiro, pergunte ao cavaleiro.
+---
+Se é um morto, pergunte ao Grão-Mestre, que é o mais perto que temos de um leitor de mortos.
+
+Se a resposta é "ninguém," pergunte diante do que você está parado.
+---
+A PRATA. Vão lhe dar prata e será mais pesada do que pensava. Piotr escreveu à mãe sobre isso, e deixei, porque um rapaz que escreve para casa sobre um peso entendeu o peso.
+---
+Um cavaleiro lhe disse que é pesada para você lembrar para quem é. O cavaleiro tinha razão e também ficou incompleto.
+
+O QUE ACRESCENTO. É pesada para você lembrar para quem não é. Pense na menina. Não direi qual. Cada escudeiro tem uma diferente.
+
+=== lamps  [sleep]
+title: The Lamp Book | O Livro das Lamparinas
+author: Lamp-warden Fitch Bellamy | Zelador das Lâmpadas Fitch Bellamy
+[en]
+THE LAMP BOOK
+The dormitory, all night
+---
+Fitch Bellamy, lamp-warden. The dormitory lamp is never put out. Lamps are lit all night, for the ones who wake. Knights sleep in their mail. Squires, in their boots.
+---
+THE RULE. Forty lamps, forty hours of oil in each, one warden. I walk the rows between midnight and the first bell with a taper and a can. I say nothing. A man who wakes and sees a warden knows nothing is wrong.
+---
+A man who wakes and sees no one has a worse night.
+
+WHO WAKES. Eleven in the last month. Nine wake and see the lamp and go back to sleep. One sits up and prays. One sits up and says nothing, and looks at the lamp, and then at me, and then at the lamp.
+---
+I trimmed his wick. It seemed polite.
+
+THE LAMP AT THE END, by the east window. It is not on the roll. It burns without oil, or with oil I have never seen added. I have trimmed it for six winters and have never found it low.
+---
+Wake for the first light. Doubt before breakfast. It is the warden's privilege to see which comes first.
+
+Spare surcoats are white, then grey. Grey is what white becomes after a winter in this Order. I have never been issued a new one.
+---
+I am told it is a courtesy: nobody here is meant to look new.
+[pt]
+O LIVRO DAS LAMPARINAS
+O dormitório, a noite toda
+---
+Fitch Bellamy, zelador das lâmpadas. A lamparina do dormitório nunca é apagada. As lamparinas ficam acesas a noite toda, para quem acorda. Cavaleiros dormem de cota. Escudeiros, de botas.
+---
+A REGRA. Quarenta lamparinas, quarenta horas de óleo em cada, um zelador. Percorro as fileiras entre a meia-noite e o primeiro sino com um pavio e uma lata. Não digo nada. Quem acorda e vê um zelador sabe que nada está errado.
+---
+Quem acorda e não vê ninguém tem uma noite pior.
+
+QUEM ACORDA. Onze no último mês. Nove acordam, veem a lamparina e voltam a dormir. Um senta e reza. Um senta e não diz nada, e olha a lamparina, depois eu, depois a lamparina.
+---
+Aparei o pavio dele. Pareceu educado.
+
+A LAMPARINA DO FIM, junto à janela leste. Não está no rol. Arde sem óleo, ou com óleo que nunca vi ser posto. Apareio-a há seis invernos e nunca a achei baixa.
+---
+Acorde ao primeiro raio de luz. Dúvida antes do desjejum. É privilégio do zelador ver qual vem primeiro.
+
+As túnicas de reserva são brancas, depois cinzentas. Cinza é o que o branco vira depois de um inverno nesta Ordem. Nunca recebi uma nova.
+---
+Dizem que é cortesia: ninguém aqui deve parecer novo.
+
+=== larder  [store feast]
+title: Grace and Candles | Graça e Velas
+author: Almoner Bess Harrow | Esmoler Bess Harrow
+[en]
+GRACE AND CANDLES
+Stores of the chapel
+
+Bess Harrow, almoner. Grace is said by the youngest. Bread, broth, and a moment's grace. No wine before the verdict. Candles by the crate: one per knight, one per doubt.
+---
+THE CRATES. Candles, four hundred. Hymnals, sixty. Spare surcoats, forty. Bread, a hundred loaves a week, of which eleven reach the hall warm.
+---
+I count one candle per knight, and one per doubt. The doubts outnumber the knights. I order accordingly.
+
+THE YOUNGEST says grace. This month a boy of ten said it so quickly that nobody knew whether it had been said.
+---
+The Grandmaster said, "Again, slowly." The boy began, and stopped, and said, "Thank you for the bread, and for the one who did not get any." Nobody ate for a minute.
+---
+NO WINE before the verdict. After the verdict there is wine, which is a mercy to the innocent and a punishment to the rest. I have poured both from the same jug. I do not know which a cup holds until it is drunk.
+---
+ALMS. A tenth of the bread goes out the east door. A candle goes with it, unlit. The poor are not fooled. They light it themselves, and a good many of them come back to say what they prayed.
+[pt]
+GRAÇA E VELAS
+Despensa da capela
+
+Bess Harrow, esmoler. A graça é dita pelo mais novo. Pão, caldo e um momento de graça. Nada de vinho antes do veredito. Velas por caixa: uma por cavaleiro, uma por dúvida.
+---
+AS CAIXAS. Velas, quatrocentas. Hinários, sessenta. Túnicas de reserva, quarenta. Pão, cem pães por semana, dos quais onze chegam mornos.
+---
+Uma vela por cavaleiro e uma por dúvida. As dúvidas superam os cavaleiros. Peço de acordo.
+
+O MAIS NOVO diz a graça. Este mês um menino de dez anos disse-a tão depressa que ninguém soube se foi dita.
+---
+O Grão-Mestre disse: "De novo, devagar." O menino começou, parou, e disse: "Obrigado pelo pão, e por quem não recebeu." Ninguém comeu por um minuto.
+---
+NADA DE VINHO antes do veredito. Depois do veredito há vinho, que é misericórdia para o inocente e castigo para o resto. Servi os dois da mesma jarra. Não sei o que o copo guarda até ser bebido.
+---
+ESMOLAS. Um décimo do pão sai pela porta leste. Uma vela vai junto, apagada. Os pobres não se enganam. Acendem sozinhos, e muitos voltam para contar o que rezaram.

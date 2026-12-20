@@ -1,0 +1,640 @@
+# Black Cathedral (Overworld, House Vesper's public church): the Quiet Rule read at Mass, the Book of Feedings, the font that gives one name, Saint Vesper the Unlit (an empty niche), the ossuary (count 4,112; recount 4,113), the child of the parish whose mother asked that it not hurt (docs/LORE.md section 13; tools/cathedral_tales.py).
+# Nineteen volumes of a church's paper: pew register and arrears, stall books, confessional rota, two books of tombs, desk books, vestry press, two font books, two ossuary books, hearing-Mass primer, hymn fourteen, vestry keys and wine, scriptorium hours, the crypt rule.
+
+=== pw1  [pw]
+title: The Pew Register | Registro dos Bancos
+author: Sacristan Isidore | Sacristão Isidore
+[en]
+THE PEW REGISTER
+Which family keeps which pew, and what is owed on it
+---
+Isidore, sacristan. Fourteen pews are kept. Each is a family's and each is paid in a coin of its own, which I do not always call a coin. The third pew is kept for the family.
+---
+VANE. Kept. The first pew on the left, since before the roof. Rent: the Rule read aloud, annually, by one of the name. The Vane pew has never once been empty on a Sunday.
+---
+PALE: kept, and paid, the only pew I have never had to chase, and the only one I find myself a little afraid of for that reason. REED. Kept. A copyist's family, paid in pages.
+---
+CORVIN: kept, quiet: they pay in the habit of not asking. MOURNE. Kept. They pay in flowers for a grave that is not here. ASHBY. Kept, late: the family comes in at the second hymn and is not reproached.
+---
+ISIDORE. Kept, mine, empty. I pay in the keeping. CALLOWAY. Kept, hooded: they come in the hoods of the faith and are not counted at the door. THORN. Kept, and sharp in the pew, but never in the offering.
+---
+WICK. Kept, pale. ROOK. Kept. HALE. Kept, unlit: a family that came to the church and left the lamp outside. QUILL. Kept, and they sing. MARROW. Kept, and third, which is a thing I will explain at the foot of the page.
+---
+THE TOTAL. Fourteen pews, fourteen kept, and the count in the register is fifteen. I have recounted. The fifteenth is the narrow one by the south pillar, where no one sits, and I have written nothing against it. It is warm by morning. I mention it only so that I will have mentioned it.
+[pt]
+REGISTRO DOS BANCOS
+Qual família guarda qual banco, e o que se deve por ele
+---
+Isidore, sacristão. Catorze bancos são guardados. Cada um é de uma família e cada um é pago numa moeda própria, que nem sempre chamo de moeda. O terceiro banco é guardado para a família.
+---
+VANE. Guardado. O primeiro banco à esquerda, desde antes do telhado. Aluguel: a Regra lida em voz alta, anualmente, por alguém do nome. O banco dos Vane nunca esteve vazio num domingo.
+---
+PALE: guardado e pago, o único banco que nunca precisei cobrar, e o único de que, por isso mesmo, tenho um pouco de medo. REED. Guardado. Família de copistas, paga em páginas.
+---
+CORVIN: guardado, quieto: pagam no hábito de não perguntar. MOURNE. Guardado. Pagam em flores por um túmulo que não está aqui. ASHBY. Guardado, atrasado: a família chega no segundo hino e não é repreendida.
+---
+ISIDORE. Guardado, meu, vazio. Pago na guarda. CALLOWAY. Guardado, encapuzado: vêm nos capuzes da fé e não são contados à porta. THORN. Guardado, e afiado no banco, mas nunca na oferta.
+---
+WICK. Guardado, pálido. ROOK. Guardado. HALE. Guardado, apagado: família que veio à igreja e deixou a lamparina do lado de fora. QUILL. Guardado, e cantam. MARROW. Guardado, e terceiro, coisa que explicarei ao pé da página.
+---
+O TOTAL. Catorze bancos, catorze guardados, e a contagem no registro é quinze. Recontei. O décimo quinto é o estreito junto ao pilar sul, onde ninguém se senta, e não escrevi nada contra ele. Amanhece morno. Menciono só para tê-lo mencionado.
+
+=== pw2  [pw]
+title: Pew Arrears | Atrasados dos Bancos
+author: Bishop Ambrose Vane | Bispo Ambrose Vane
+[en]
+PEW ARREARS
+The Bishop's own letters to the families
+---
+Ambrose Vane, Bishop. I write to the heads of the pews in my own hand, as the Sacristan's is too gentle to be believed. Some of what follows is a reproach. Most is a thanks.
+---
+TO THE HALES. You have kept your pew, and not once lit it. A lamp is not decoration. It is a signature. I ask only that you bring one next Sunday, so that the pew may be known to be yours and not merely occupied.
+---
+TO THE CALLOWAYS. I note that your hoods are worn higher this year. I take no offence, but the usher cannot tell your family from the shadows, and has twice seated a pillar beside you. Please lower the hoods by a hand's width, or raise the pillar.
+---
+TO THE WICKS. You are very pale. It is not a complaint, but the congregation has begun to ask whether you are well. If you cannot say, then say nothing, and I will answer, "Yes, thank God," in my best Sunday voice.
+---
+TO THE MARROWS. Your pew is the third. You will know what that means. I do not need to tell you that the family has been counted, that it is a small number, and that the church is glad of every one. Please do not sit alone. There is a girl's chair beside yours. Use it.
+[pt]
+ATRASADOS DOS BANCOS
+As cartas do próprio Bispo às famílias
+---
+Ambrose Vane, Bispo. Escrevo aos chefes dos bancos de próprio punho, pois o do Sacristão é gentil demais para ser acreditado. Parte do que segue é censura. A maior parte é agradecimento.
+---
+AOS HALE. Vocês mantiveram o banco e não acenderam a lamparina nenhuma vez. Uma lamparina não é enfeite. É uma assinatura. Peço apenas que tragam uma no próximo domingo, para que o banco seja reconhecido como seu e não apenas ocupado.
+---
+AOS CALLOWAY. Noto que os capuzes estão mais altos este ano. Não me ofendo, mas o porteiro não distingue sua família das sombras, e já sentou duas vezes um pilar ao lado de vocês. Por favor, baixem os capuzes um palmo, ou ergam o pilar.
+---
+AOS WICK. Estão muito pálidos. Não é uma queixa, mas a congregação começou a perguntar se estão bem. Se não puderem dizer, não digam nada, e eu responderei: "Sim, graças a Deus", com minha melhor voz de domingo.
+---
+AOS MARROW. O banco de vocês é o terceiro. Sabem o que isso significa. Não preciso dizer que a família foi contada, que é um número pequeno, e que a igreja se alegra por cada um. Por favor, não se sentem sozinhos. Há uma cadeira de menina ao lado da sua. Usem-na.
+
+=== st1  [st]
+title: Stall Assignments | Designação dos Assentos
+author: Brother Edric | Irmão Edric
+[en]
+STALL ASSIGNMENTS
+Who sits where in the choir
+---
+Brother Edric. The stalls run along the north side, from the east end, in the order of authority and then of volume. I was asked to write it down so that nobody would have to be told twice.
+---
+THE CANTOR sits first, and carries the tone. The SUCCENTOR beside him carries what he drops. The PRECENTOR sits above both and says what is to be sung, which is the only mercy in the arrangement, since the Cantor tends to sing what he likes.
+---
+THE SUB-DEACON next, who reads the lesson standing up. The DEACON, who reads it sitting down. The READER, who does not read it at all but turns his head solemnly when it is read. Choirs are hard to explain to the visitors.
+---
+THE ACOLYTE sits lowest, nearest the aisle, so that he may leave quickly to fetch whatever is next. He has been known to leave when nothing was next, and to return with a candle, and nobody has ever liked to say that it was not needed.
+---
+A NOTE for the new Cantor. The stalls are not a ranking of holiness. They are a ranking of who can be heard from the nave. If you wish to be holy, sit anywhere. If you wish to be heard, sit in the first.
+---
+If you wish to be forgiven, ask the second, who is always near the door.
+[pt]
+DESIGNAÇÃO DOS ASSENTOS
+Quem se senta onde no coro
+---
+Irmão Edric. As cadeiras do coro correm pelo lado norte, do extremo leste, na ordem de autoridade e depois de volume. Pediram-me que escrevesse para que ninguém precisasse ser avisado duas vezes.
+---
+O CHANTRE senta primeiro, e leva o tom. O SUBCHANTRE ao lado leva o que ele deixa cair. O PRECENTOR senta acima dos dois e diz o que será cantado, a única misericórdia do arranjo, já que o Chantre tende a cantar o que gosta.
+---
+O SUBDIÁCONO depois, que lê a lição de pé. O DIÁCONO, que a lê sentado. O LEITOR, que não a lê de modo algum, mas vira a cabeça solenemente quando é lida. Coros são difíceis de explicar aos visitantes.
+---
+O ACÓLITO senta mais baixo, perto da nave, para poder sair depressa e buscar o que vier em seguida. Já se sabe que saiu quando nada vinha, e voltou com uma vela, e ninguém jamais quis dizer que não era necessária.
+---
+UMA NOTA para o novo Chantre. As cadeiras não são uma hierarquia de santidade. São uma hierarquia de quem se ouve da nave. Se quer ser santo, sente-se onde quiser. Se quer ser ouvido, na primeira.
+---
+Se quer ser perdoado, pergunte ao segundo, que fica sempre perto da porta.
+
+=== st2  [st]
+title: The One Who Hums | A que Cantarola
+author: Sister Hale | Irmã Hale
+[en]
+THE ONE WHO HUMS
+Notes on the lower stalls, by one of them
+---
+Sister Hale, copyist of hymns and a very poor soprano. The last four stalls are the ones nobody planned: the one who hums, the page-turner, the tone-deaf, and a fourth that stands empty and is sometimes occupied.
+---
+THE ONE WHO HUMS is Brother Pell's cousin, a man of seventy, who has hummed for fifty years and does not know it. It is not a tune. It is a low, steady, contented sound, like a kettle in another room.
+---
+The choir finds that it tunes by him. The Cantor has asked him to stop. He has not noticed.
+
+THE PAGE-TURNER turns exactly when it is wanted, and never has a book.
+---
+I have asked how he knows. He told me that he listens for the place where the music takes a breath. Then he turned, and I looked, and the page was blank. He said that was what the breath was.
+
+THE TONE-DEAF sits with great honesty.
+---
+He does not mouth the words or fake the tune: he sings, loudly and wrongly, and the choir lets him. When asked why, the Bishop replied that God has enough of the correct, and would like a little of the sincere.
+
+THE FOURTH STALL has no name on its brass.
+---
+Hymns are copied clean in my scriptorium, and each night I find a mark beside the last line of Hymn Fourteen: a small, careful tick, in an ink I do not own. I have never seen who sits there. I have stopped asking, and begun to sing a little louder, for the sake of the room.
+[pt]
+A QUE CANTAROLA
+Notas sobre as cadeiras baixas, por uma delas
+---
+Irmã Hale, copista de hinos e péssima soprano. As quatro últimas cadeiras são as que ninguém planejou: a que cantarola, o virador de páginas, o desafinado, e uma quarta que fica vazia e às vezes é ocupada.
+---
+A QUE CANTAROLA é primo do Irmão Pell, um homem de setenta anos, que cantarola há cinquenta e não sabe. Não é uma melodia. É um som baixo, constante, contente, como uma chaleira em outro cômodo.
+---
+O coro descobre que se afina por ele. O Chantre pediu que parasse. Ele não notou.
+
+O VIRADOR DE PÁGINAS vira exatamente quando é preciso, e nunca tem livro.
+---
+Perguntei como sabe. Disse que escuta o lugar onde a música respira. Então virou, e olhei, e a página estava em branco. Ele disse que era isso que a respiração era.
+
+O DESAFINADO senta com grande honestidade.
+---
+Não finge a letra nem a melodia: canta, alto e errado, e o coro deixa. Quando perguntaram por quê, o Bispo respondeu que Deus já tem bastante do correto e gostaria de um pouco do sincero.
+
+A QUARTA CADEIRA não tem nome no latão.
+---
+Hinos são copiados a limpo em meu scriptorium, e toda noite acho uma marca junto à última linha do Hino Catorze: um traço pequeno e cuidadoso, numa tinta que não é minha. Nunca vi quem se senta lá. Parei de perguntar e comecei a cantar um pouco mais alto, pelo bem da sala.
+
+=== cf  [cf]
+title: Confessional Rota | Escala dos Confessionários
+author: Deacon Corvin Pale | Diácono Corvin Pale
+[en]
+CONFESSIONAL ROTA
+Whose booth is open on which day
+
+Corvin Pale, deacon. You may lie to God. You may not lie to the booth, and it will be you who finds out which one is which. One toll per confession; no more.
+---
+BOOTH ONE. Brother Tomas, Tuesdays and Thursdays. He says nothing, but he listens in a way that is its own sermon. Penitents leave quieter than they entered and often cannot say why.
+---
+BOOTH TWO is mine: Mondays and Wednesdays. I ask three questions, always the same, and the third is the one people argue with. I do not ask which of them is meant.
+---
+BOOTH THREE. Sister Imelda, Fridays, after dusk. She hears the confessions of the very tired, and she gives penance in the form of rest. It is a dreadful penance. There have been requests to repeat it.
+---
+BOOTH FOUR is the Bishop's, by request only. The request must be made in the nave, in the left aisle, aloud. Booth five is Brother Anselm's: never, ask. Booth six is the Sacristan's, Sundays, and it is the only one I have not entered. I am told it is the kindest. I am told it is the worst.
+[pt]
+ESCALA DOS CONFESSIONÁRIOS
+Qual cabine está aberta em qual dia
+
+Corvin Pale, diácono. Pode mentir a Deus. Não pode mentir à cabine, e será você quem descobrirá qual é qual. Uma badalada por confissão; nenhuma a mais.
+---
+CABINE UM. Irmão Tomas, terças e quintas. Não diz nada, mas escuta de um jeito que é seu próprio sermão. Os penitentes saem mais quietos do que entraram e muitas vezes não sabem dizer por quê.
+---
+A CABINE DOIS é minha: segundas e quartas. Faço três perguntas, sempre as mesmas, e a terceira é a que as pessoas discutem. Não pergunto de qual delas se trata.
+---
+CABINE TRÊS. Irmã Imelda, sextas, depois do anoitecer. Ouve as confissões dos muito cansados, e dá penitência na forma de descanso. É uma penitência terrível. Houve pedidos para repeti-la.
+---
+A CABINE QUATRO é do Bispo, só a pedido. O pedido deve ser feito na nave, no corredor esquerdo, em voz alta. A cinco é do Irmão Anselm: nunca, pergunte. A seis é do Sacristão, domingos, e é a única em que não entrei. Dizem-me que é a mais gentil. Dizem-me que é a pior.
+
+=== tb1  [tb]
+title: Book of Tombs I | Livro dos Túmulos I
+author: Brother Tomas the Quiet | Irmão Tomas, o Quieto
+[en]
+BOOK OF TOMBS I
+The clergy's tombs, copied for those who cannot go down
+---
+Tomas the Quiet. I walk the crypt on Sundays and copy each inscription into this book, for those who may not descend. It is a long task, and it has never been finished, and the dead do not mind the delay.
+---
+ABBOT HALE. "Here lies Abbot Hale, who kept the Rule and the keys." He kept both, and lost neither, and I am told that when his coffin was carried down the keys were put in with him, and were found, the next morning, on the porter's hook.
+---
+SISTER IMELDA. "She never looked at the font." It is a short stone and the letters are cut deep, as by one who has been asked to be brief. She is alive, I note. She asked for it to be cut now, so that she might see it done.
+---
+DEACON PALE. "Named four hundred. Was named once." His stone is the oldest in the row. It does not say by whom. I have a theory that the second sentence is the wiser of the two.
+
+BROTHER EDRIC. "He asked. The answer is below." I have lifted the lid.
+---
+I will not write what is below. It is not unkind. It is simply not what he expected, and that was, I think, the point of it.
+[pt]
+LIVRO DOS TÚMULOS I
+Os túmulos do clero, copiados para quem não pode descer
+---
+Tomas, o Quieto. Percorro a cripta aos domingos e copio cada inscrição neste livro, para os que não podem descer. É uma tarefa longa, nunca terminada, e os mortos não se importam com o atraso.
+---
+ABADE HALE. "Aqui jaz o Abade Hale, que guardou a Regra e as chaves." Guardou ambas, e não perdeu nenhuma, e dizem que quando levaram o caixão as chaves foram postas com ele, e foram achadas, na manhã seguinte, no gancho do porteiro.
+---
+IRMÃ IMELDA. "Nunca olhou para a pia." É uma pedra curta e as letras são fundas, como cortadas por quem pediu brevidade. Ela está viva, noto. Pediu que fosse entalhada agora, para ver pronta.
+---
+DIÁCONO PALE. "Nomeou quatrocentos. Foi nomeado uma vez." Sua pedra é a mais antiga da fileira. Não diz por quem. Tenho uma teoria de que a segunda frase é a mais sábia das duas.
+
+IRMÃO EDRIC. "Perguntou. A resposta está abaixo." Levantei a tampa.
+---
+Não escreverei o que há abaixo. Não é cruel. Simplesmente não é o que ele esperava, e esse era, creio, o sentido.
+
+=== tb2  [tb]
+title: Book of Tombs II | Livro dos Túmulos II
+author: Brother Anselm Reed | Irmão Anselm Reed
+[en]
+BOOK OF TOMBS II
+The stranger stones, copied by a copyist
+---
+Anselm Reed. My brother Tomas copies the clergy. I copy the others: the ones with no office, the ones whose stones are the shortest and the oddest. It is the more interesting half, and the harder to be honest about.
+---
+"BISHOP AMBROSE THE ELDER. His rule is read still." A child of the parish: "Her mother asked it not hurt." SAINT VESPER THE UNLIT: "Empty. By design." These three stand together, near the stair, and the middle one is the smallest and the cleanest. Someone washes it.
+---
+"COPYIST REED. Corrected once. Burned for it." I am a Reed, and this is my grandfather. I was told the story as a warning and have since read it as an invitation. I have corrected nothing, ever. I have only copied, a little differently each time.
+---
+"TREASURER VANE. Counted it all. Missed himself." It is the funniest stone in the crypt. It is also the saddest, and I have copied it in a hand that does not know which. "THE BELL-RINGER. One toll per sin. He ran out." He did not die, I think. He rings still.
+---
+LAST, a stone with one word: "UNNAMED. Fed the font. Rest." It is the only stone in the crypt on which fresh flowers appear without being brought. I leave them. If you stand there a long moment you will find your hands are folded, and that you did not fold them.
+[pt]
+LIVRO DOS TÚMULOS II
+As pedras estranhas, copiadas por um copista
+---
+Anselm Reed. Meu irmão Tomas copia o clero. Eu copio os outros: os sem ofício, aqueles cujas pedras são as mais curtas e estranhas. É a metade mais interessante, e a mais difícil de ser honesto sobre.
+---
+"BISPO AMBROSE, O VELHO. Sua regra ainda é lida." Uma criança da paróquia: "A mãe pediu que não doesse." SANTA VESPER, A APAGADA: "Vazio. De propósito." Estas três ficam juntas, perto da escada, e a do meio é a menor e a mais limpa. Alguém a lava.
+---
+"COPISTA REED. Corrigiu uma vez. Queimado por isso." Sou um Reed, e este é meu avô. Contaram-me a história como aviso e desde então li como convite. Nunca corrigi nada. Só copiei, um pouco diferente a cada vez.
+---
+"TESOUREIRO VANE. Contou tudo. Esqueceu-se de si." É a pedra mais engraçada da cripta. É também a mais triste, e copiei-a numa letra que não sabe qual. "O SINEIRO. Uma badalada por pecado. Ficou sem." Não morreu, creio. Toca ainda.
+---
+POR ÚLTIMO, uma pedra com uma palavra: "SEM NOME. Alimentou a pia. Descanse." É a única pedra da cripta onde aparecem flores frescas sem que alguém as traga. Eu as deixo. Se ficar ali um longo momento, achará suas mãos postas, e que não foi você quem as pôs.
+
+=== dk1  [dk]
+title: Scriptorium Desks | Mesas do Scriptorium
+author: Brother Wick | Irmão Wick
+[en]
+THE DESK BOOK
+Whose desk holds which work
+
+Brother Wick, who keeps the scriptorium rota. Copy, do not correct. Eight desks, eight works. Each is described below, as far as it is wise to describe it.
+---
+DESK ONE. Brother Anselm: the Psalter, volume three. Volumes one and two are on desk eight, in someone else's hand. Volume four has never been found, though three clerks have been told off for losing it.
+---
+DESK TWO. Mine. The feast calendar, which is mostly fasts, as the church tends to feel more at home in that half of the year. DESK THREE. Sister Hale: hymns, clean copy, in a very beautiful hand that she would have preferred to use for something else.
+---
+DESK FOUR. Brother Edric: the Quiet Rule. Edric is not here today, nor yesterday. His ink is still wet, and his chair is still warm. DESK FIVE. Brother Quill: the names of the lit, a short book, and kept very carefully short.
+---
+DESK SIX. Sister Ashby: marginalia. Burn after reading. DESK SEVEN. Brother Tomas: the ledger, third copy. The first and second were found to disagree with each other, and the third was written to settle it, and it disagrees with both.
+---
+DESK EIGHT. Deacon Corvin: the naming rolls. They are kept on the desk nearest the door, so that a name may be taken quickly. If a desk is empty, do not sit at it. The scriptorium is generous with chairs and very particular about who uses them.
+[pt]
+O LIVRO DAS MESAS
+De quem é cada mesa e qual obra guarda
+
+Irmão Wick, que guarda a escala do scriptorium. Copie, não corrija. Oito mesas, oito obras. Cada uma é descrita abaixo, até onde é prudente descrever.
+---
+MESA UM. Irmão Anselm: o Saltério, volume três. Os volumes um e dois estão na mesa oito, em outra letra. O volume quatro nunca foi achado, embora três escribas tenham sido repreendidos por perdê-lo.
+---
+MESA DOIS. Minha. O calendário de festas, que é quase todo de jejuns, pois a igreja tende a se sentir mais à vontade nessa metade do ano. MESA TRÊS. Irmã Hale: hinos, cópia limpa, numa letra belíssima que ela preferiria usar para outra coisa.
+---
+MESA QUATRO. Irmão Edric: a Regra Silenciosa. Edric não está hoje, nem ontem. Sua tinta ainda está molhada, e sua cadeira ainda está morna. MESA CINCO. Irmão Quill: os nomes dos acesos, um livro curto, mantido muito cuidadosamente curto.
+---
+MESA SEIS. Irmã Ashby: marginália. Queime depois de ler. MESA SETE. Irmão Tomas: o livro-caixa, terceira cópia. A primeira e a segunda discordavam entre si, e a terceira foi escrita para resolver, e discorda das duas.
+---
+MESA OITO. Diácono Corvin: os róis de nomeação. Ficam na mesa mais perto da porta, para que um nome possa ser tomado depressa. Se uma mesa estiver vazia, não se sente nela. O scriptorium é generoso com cadeiras e muito exigente sobre quem as usa.
+
+=== dk2  [dk]
+title: Marginalia, to Burn | Marginália, para Queimar
+author: Sister Ashby | Irmã Ashby
+[en]
+MARGINALIA, TO BURN
+The notes I make where no one looks
+---
+Sister Ashby. Desk six. Corrections are for the Bishop, and I have none to make. These are what I write in the margins, in pencil, to be burned at the end of the quarter, as the rule asks. I have been burning them for eleven years. I find I write the same ones again.
+---
+BESIDE A PSALM. "He did not mean it that way. Or perhaps he did." BESIDE A LITURGY. "The pause here is for the breath of the room." BESIDE THE QUIET RULE. "First: nobody is seen to feed. Second: nobody is seen to be hungry. Who is the third for?"
+---
+BESIDE THE BOOK OF FEEDINGS, which I am not meant to read, I wrote: "A child. Her mother asked." I rubbed it out. The next morning it was there again, in darker pencil, and underneath, in a hand I know: "Thank you for writing it."
+---
+ON A BLANK LEAF at the back, which every copyist is given, I wrote my own name, and underneath it the name I had before the font. Then I wrote them one after the other, one line apiece. The second line has grown very faint. The first is stronger every day.
+---
+THE FIRE. At the quarter's end I carry the notes to the brazier in the vestry and burn them, one by one. They burn very quickly. The last always burns a little brighter than the others. I have stopped pretending that this is the draught.
+[pt]
+MARGINÁLIA, PARA QUEIMAR
+As notas que faço onde ninguém olha
+---
+Irmã Ashby. Mesa seis. Correções são para o Bispo, e não tenho nenhuma a fazer. Isto é o que escrevo nas margens, a lápis, para queimar no fim do trimestre, como pede a regra. Queimo-as há onze anos. Descubro que escrevo as mesmas de novo.
+---
+AO LADO DE UM SALMO. "Ele não quis dizer assim. Ou talvez quisesse." AO LADO DE UMA LITURGIA. "A pausa aqui é para a respiração da sala." AO LADO DA REGRA SILENCIOSA. "Primeiro: ninguém é visto alimentando. Segundo: ninguém é visto com fome. Para quem é o terceiro?"
+---
+AO LADO DO LIVRO DAS ALIMENTAÇÕES, que não devo ler, escrevi: "Uma criança. A mãe pediu." Apaguei. Na manhã seguinte estava de novo, a lápis mais escuro, e embaixo, numa letra que conheço: "Obrigado por escrever."
+---
+NUMA FOLHA EM BRANCO no fim, que todo copista recebe, escrevi meu próprio nome, e embaixo o nome que tinha antes da pia. Depois escrevi um após o outro, uma linha cada. A segunda linha ficou muito tênue. A primeira é mais forte a cada dia.
+---
+O FOGO. No fim do trimestre levo as notas ao braseiro da sacristia e as queimo, uma a uma. Queimam muito depressa. A última sempre queima um pouco mais forte que as outras. Parei de fingir que é a corrente de ar.
+
+=== vs  [vs]
+title: The Vestry Press List | Lista do Armário da Sacristia
+author: Sister Imelda | Irmã Imelda
+[en]
+THE VESTRY PRESS LIST
+What is in the press, and what is not to be touched
+---
+Sister Imelda, who mends. Bishop's vestments: do not touch. Choir robes: count them. Hoods, black: size, any. Albs for the Naming. Wine stains: cold water, then prayer.
+---
+THE BISHOP'S VESTMENTS hang on the right, in tissue, and are never moved. They have been worn exactly as often as they have been taken out, and it is a number I do not share. Do not touch them. If you must, wash first, and then ask forgiveness of the cloth.
+---
+THE CHOIR ROBES, thirty-one. Count them. On Sundays I count thirty, and on one Sunday in the year I count thirty-two. I have chosen not to mention it to the Sacristan, who would then have to write it down, and who writes very slowly.
+---
+HOODS, black. Size: any. They fit whoever puts them on. I have seen the same hood fit a child of nine and a very large man, in the same hour, and neither complained. I mend the hems. I mend them on the left side, as the right is the side that is watched.
+---
+THE STOLES for the dead and the nearly. The surplices, white, are not for the unlit. If a surplice has gone grey in the press, it goes into the font water for a night. I do not do it myself. I give it to the Deacon, who does it, and says that the water is very quiet afterward.
+[pt]
+LISTA DO ARMÁRIO DA SACRISTIA
+O que há no armário, e o que não se deve tocar
+---
+Irmã Imelda, que remenda. Vestes do Bispo: não toque. Túnicas do coro: conte-as. Capuzes, pretos: tamanho, qualquer. Albas para a Nomeação. Manchas de vinho: água fria, depois oração.
+---
+AS VESTES DO BISPO ficam à direita, em papel de seda, e nunca são movidas. Foram usadas exatamente tantas vezes quantas foram tiradas, e é um número que não divulgo. Não toque. Se precisar, lave as mãos, e depois peça perdão ao pano.
+---
+AS TÚNICAS DO CORO, trinta e uma. Conte-as. Aos domingos conto trinta, e em um domingo do ano conto trinta e duas. Escolhi não mencionar ao Sacristão, que então teria de escrever, e escreve muito devagar.
+---
+CAPUZES, pretos. Tamanho: qualquer. Servem a quem os veste. Já vi o mesmo capuz servir a uma criança de nove anos e a um homem muito grande, na mesma hora, e nenhum reclamou. Remendo as bainhas. Remendo do lado esquerdo, pois o direito é o lado que se vigia.
+---
+AS ESTOLAS para os mortos e os quase. As sobrepelizes, brancas, não são para os apagados. Se uma sobrepeliz ficou cinza no armário, vai para a água da pia por uma noite. Eu mesma não faço. Entrego ao Diácono, que faz, e diz que a água fica muito quieta depois.
+
+=== fn1  [fn]
+title: Book of the Font | Livro da Pia
+author: Deacon Corvin Pale | Diácono Corvin Pale
+[en]
+BOOK OF THE FONT
+The names given, and what the water answered
+
+Corvin Pale, deacon. The font is filled at dusk. Do not drink. One name only, given once. The old name is poured out with the water, and we do not keep the old names. It is kinder.
+---
+EDRIC WICK, first frost. He was a tall boy and had to bend, and he said afterward that the water was like being forgiven by a river. He asked to be named a second time. The water would not oblige. He became Edric, and was content, and I think a little sorry.
+---
+A GIRL. Her mother asked it not hurt. I wrote it down so, as the book is for what was asked. The water, I am told, was very still. When it was poured out, it did not go all at once, but lingered at the drain in a manner I did not like, and then went with a kind of sigh.
+---
+TOMAS. He wept. Not for sorrow: he said it was merely that the water was warm and he had not been warm in years. He has been very quiet since. I think that is his way of being grateful, and I think he would be shocked to be told.
+---
+NONE. The water refused. I have written this four times in my career, and every time I have sat with the person afterward and said, "It is not a verdict. It is only the water." Every time they have said, "I know," and they have always been lying, and I have always let them.
+[pt]
+LIVRO DA PIA
+Os nomes dados, e o que a água respondeu
+
+Corvin Pale, diácono. A pia é enchida ao anoitecer. Não beba. Um só nome, dado uma vez. O nome antigo é derramado com a água, e não guardamos os nomes antigos. É mais gentil.
+---
+EDRIC WICK, primeira geada. Era um rapaz alto e precisou se curvar, e disse depois que a água era como ser perdoado por um rio. Pediu para ser nomeado uma segunda vez. A água não consentiu. Tornou-se Edric, e ficou contente, e creio que um pouco triste.
+---
+UMA MENINA. A mãe pediu que não doesse. Escrevi assim, pois o livro é para o que foi pedido. A água, dizem-me, estava muito parada. Quando foi derramada, não foi toda de uma vez, mas demorou-se no ralo de um modo que não gostei, e depois se foi com uma espécie de suspiro.
+---
+TOMAS. Chorou. Não de tristeza: disse que era apenas que a água estava morna e ele não se aquecia havia anos. Tem sido muito quieto desde então. Acho que é a sua maneira de agradecer, e acho que se chocaria se lhe dissessem.
+---
+NENHUM. A água recusou. Escrevi isso quatro vezes na carreira, e a cada vez sentei com a pessoa depois e disse: "Não é um veredito. É só a água." A cada vez disseram: "Eu sei," e sempre mentiam, e sempre deixei.
+
+=== fn2  [fn]
+title: The Unnamed Font Book | O Livro da Pia sem Nome
+author: Brother Quill | Irmão Quill
+[en]
+THE UNNAMED FONT BOOK
+Entries that did not fit the Deacon's
+
+Brother Quill. These are the christenings the Deacon found difficult to enter, and which I keep in a thin book of my own, with an exact and stubborn hand.
+---
+INES CALLOWAY. Cold water. The Calloways came to the church in hoods and wished the water cold, so as not to feel the old name leave. It left. The water was cold for a week afterward, in the basin, in July.
+---
+THE FERRYMAN. Named at dusk, on the river steps, where the font is not. The water was brought in a bucket. He said it was the only water he had ever trusted. He has not been seen since, though his boat is still tied up at the landing, and wet.
+---
+A MONK, who had one already. He had been named in another house, in another country, in another century. He wished to be named again, to be sure. The Deacon asked if he was sure. He was not, and was named. He is the only man I have known to be christened for the sake of the doubt.
+---
+ULLA. Her old name is in the drain. I will not say what it was. I looked at the grating, and the grating looked back, and a very faint voice said it, once, in a tone of enormous relief. I wrote down "Ulla" and nothing more, and I have not slept well in the cold weeks since.
+[pt]
+O LIVRO DA PIA SEM NOME
+Entradas que não coube no do Diácono
+
+Irmão Quill. São os batismos que o Diácono achou difíceis de registrar, e que guardo num livro fino meu, com letra exata e teimosa.
+---
+INES CALLOWAY. Água fria. Os Calloway vieram à igreja encapuzados e quiseram a água fria, para não sentir o nome antigo partir. Partiu. A água ficou fria por uma semana depois, na bacia, em julho.
+---
+O BARQUEIRO. Nomeado ao anoitecer, nos degraus do rio, onde não há pia. A água foi trazida num balde. Disse que era a única água em que já confiou. Não foi mais visto, embora seu barco continue amarrado no cais, e molhado.
+---
+UM MONGE, que já tinha um. Fora nomeado em outra casa, em outro país, em outro século. Quis ser nomeado de novo, para ter certeza. O Diácono perguntou se tinha certeza. Não tinha, e foi nomeado. É o único homem que conheci batizado por causa da dúvida.
+---
+ULLA. Seu nome antigo está no ralo. Não direi qual era. Olhei a grade, e a grade olhou de volta, e uma voz muito tênue o disse, uma vez, num tom de enorme alívio. Escrevi "Ulla" e nada mais, e não durmo bem nas semanas frias desde então.
+
+=== os1  [os]
+title: Ossuary Rows | Fileiras do Ossuário
+author: Brother Tomas the Quiet | Irmão Tomas, o Quieto
+[en]
+OSSUARY ROWS
+How the bones are laid, and why
+
+Tomas the Quiet. Here lie the ones who kept it. Skulls to the left, long bones to the right, and the little ones in the box by the door, because I could not make them lie in a row.
+---
+ROW FOURTEEN is the Quiet. They are the ones who kept the Rule so well that nobody remembers their faces. I have laid them in order of silence. ROW FIFTEEN is the Louder, the ones who were noisy, and they lie more comfortably, and I am envious.
+---
+ROW NINE is those who asked. It is a short row and a long one, in the way of rows: only eleven, but they take a great deal of room. I lay each of them with the skull turned slightly to the door. It is not the rule. It is simply the way they seem to prefer.
+---
+THE BOX BY THE DOOR is not for gifts. I paint it fresh each year, in a pale green, because green is a colour that has never had to be afraid. People drop coins in. I take them out at night and give them to the girl at the bakery, who does not ask whose they are.
+---
+ROW THREE is the unnamed. I laid them as I found them, which was all together, in a heap, and then I could not bear it and made them a row. I count them on All Souls. Dust here is only dust. Do not speak to it. It will answer, but it will not tell you anything new.
+[pt]
+FILEIRAS DO OSSUÁRIO
+Como os ossos são dispostos, e por quê
+
+Tomas, o Quieto. Aqui jazem os que a guardaram. Crânios à esquerda, ossos longos à direita, e os pequenos na caixa junto à porta, porque não consegui fazê-los deitar em fileira.
+---
+A FILEIRA CATORZE é a dos Quietos. São os que guardaram a Regra tão bem que ninguém lembra seus rostos. Dispus por ordem de silêncio. A FILEIRA QUINZE é a dos Barulhentos, os que faziam ruído, e jazem mais à vontade, e tenho inveja.
+---
+A FILEIRA NOVE é a dos que perguntaram. É uma fileira curta e longa, à maneira das fileiras: só onze, mas ocupam muito espaço. Deito cada um com o crânio voltado um pouco para a porta. Não é a regra. É apenas como parecem preferir.
+---
+A CAIXA JUNTO À PORTA não é para presentes. Pinto-a de novo todo ano, de verde-pálido, porque verde é uma cor que nunca precisou ter medo. As pessoas jogam moedas. Retiro-as à noite e dou à moça da padaria, que não pergunta de quem são.
+---
+A FILEIRA TRÊS é a dos sem nome. Dispus como achei, todos juntos, num monte, e depois não suportei e fiz uma fileira. Conto-os no Dia de Finados. O pó aqui é só pó. Não fale com ele. Ele responderá, mas não lhe dirá nada novo.
+
+=== os2  [os]
+title: The Recount | A Recontagem
+author: Sacristan Isidore | Sacristão Isidore
+[en]
+THE RECOUNT
+A sacristan's tally of the ossuary, taken at All Souls
+---
+Isidore. The count stands at 4,112. I have written it fourteen times in this book, and each time, on the line below, I have written the recount: 4,113. I do not claim an error. I record a fact: there is one more than there was.
+---
+THE METHOD is simple. Tomas counts the skulls, I count the long bones, and we meet at the box by the door to compare. We have never disagreed on skulls. We have never agreed on long bones, and have come to treat the difference as a sort of conversation.
+---
+THE EXTRA ONE I have tried to find. I have gone row by row, in the dark, by touch, and each time the number is right, and the sum is wrong by one. The only place with room is the narrow place by the south pillar, and nobody is there. I have lit a candle for it, in case.
+---
+WHAT TOMAS SAYS. "A cathedral grows by the one it is built to keep." He said it in his voice, which is a very ordinary voice, and I put it in the book. It is not a comfort. It is a fact, and facts are what the book is for.
+---
+FOR THE NEXT COUNT. Do not subtract. If it is 4,113, write 4,113. If it is 4,114, I should like to be told, quietly, before the Bishop. I will make tea.
+[pt]
+A RECONTAGEM
+A conta de um sacristão do ossuário, feita no Dia de Finados
+---
+Isidore. A contagem está em 4.112. Escrevi-a catorze vezes neste livro, e a cada vez, na linha de baixo, escrevi a recontagem: 4.113. Não alego erro. Registro um fato: há um a mais do que havia.
+---
+O MÉTODO é simples. Tomas conta os crânios, eu conto os ossos longos, e nos encontramos junto à caixa da porta para comparar. Nunca discordamos nos crânios. Nunca concordamos nos ossos longos, e passamos a tratar a diferença como uma espécie de conversa.
+---
+O A MAIS tentei achar. Percorri fileira por fileira, no escuro, no tato, e a cada vez o número está certo e a soma errada por um. O único lugar com espaço é o estreito junto ao pilar sul, e ninguém está lá. Acendi uma vela por ele, por via das dúvidas.
+---
+O QUE DIZ TOMAS. "Uma catedral cresce pelo que foi construída para guardar." Disse-o com sua voz, que é muito comum, e pus no livro. Não é um consolo. É um fato, e fatos são o que o livro é para.
+---
+PARA A PRÓXIMA CONTAGEM. Não subtraia. Se for 4.113, escreva 4.113. Se for 4.114, gostaria de ser avisado, baixinho, antes do Bispo. Farei chá.
+
+=== holy1  [holy]
+title: The Hearer's Primer | A Cartilha de quem Ouve
+author: The Bellringer | O Sineiro
+[en]
+THE HEARER'S PRIMER
+How to attend the Mass, by the man who rings it
+---
+The Bellringer, for visitors. Hats off. Hoods stay. Whispers carry; choose them. Amen is said once. I tell you this from the belfry, where I hear everything, and where it all arrives a little late.
+---
+HOW TO SIT. Upright, as if the pew were a long conversation. The third pew is kept for the family, and you will be told so by an usher in a voice you will not want to hear twice. Do not light a candle, or blow one out: candles are not to be blown out, for they are not yours to end.
+---
+HOW TO SPEAK. Whispers carry, so choose them. Mouth the words of the hymn; do not say them. The Bishop does not like to hear a visitor say what the congregation only thinks, and the congregation does not like to be reminded that it thinks.
+---
+THE AMEN. Once. Not twice. If you say it twice, someone behind you will say it a third time, and then it is a litany, and you are a leader. I have seen a man start a litany by accident and be carried out by the shoulders, still saying it, quite happy.
+---
+FROM THE BELFRY, the nave looks like a long, very still sea. I ring the hours. In the pauses I hear one sound that is not on any rota: the small, steady rustle of someone, below, getting up quietly, and leaving, and being very glad. I ring for them. They never turn.
+[pt]
+A CARTILHA DE QUEM OUVE
+Como assistir à Missa, por quem a toca
+---
+O Sineiro, para os visitantes. Chapéus fora. Capuzes ficam. Sussurros carregam; escolha-os. Amém se diz uma vez. Digo isso do campanário, onde ouço tudo, e onde tudo chega um pouco atrasado.
+---
+COMO SENTAR. Ereto, como se o banco fosse uma longa conversa. O terceiro banco é guardado para a família, e um porteiro lhe dirá isso numa voz que você não vai querer ouvir duas vezes. Não acenda vela, nem apague: velas não se apagam, pois não são suas para encerrar.
+---
+COMO FALAR. Sussurros carregam, então escolha-os. Mexa os lábios no hino; não diga a letra. O Bispo não gosta de ouvir um visitante dizer o que a congregação só pensa, e a congregação não gosta de lembrar que pensa.
+---
+O AMÉM. Uma vez. Não duas. Se disser duas, alguém atrás dirá uma terceira, e então é ladainha, e você é um líder. Já vi um homem começar uma ladainha sem querer e ser carregado nos ombros, ainda dizendo, muito feliz.
+---
+DO CAMPANÁRIO, a nave parece um longo mar muito parado. Toco as horas. Nas pausas ouço um som que não está em nenhuma escala: o rumor pequeno e constante de alguém, lá embaixo, levantando-se em silêncio, indo embora, muito aliviado. Toco por eles. Nunca se viram.
+
+=== holy2  [holy]
+title: Hymn Fourteen | Hino Catorze
+author: Brother Edric | Irmão Edric
+[en]
+HYMN FOURTEEN
+Sung quietly, with notes on why
+
+Brother Edric. Hymn Fourteen is sung quietly. It is the only one in the book to which the rubric adds a word. Here is the hymn, and here is why.
+---
+THE WORDS, which I may set down. "Lamp unlit, and door unlatched, / candle left upon the sill, / who shall come and who shall catch / what the dark has not yet spilled." The hymn has seven verses, each ending on a question that is not sung but only left standing in the air.
+---
+WHY QUIETLY. Because the first verse was written by someone who was listening for the answer. A loud hymn drowns the answer, and the church believes that the answer has not yet finished arriving.
+---
+We sing it so that, should it arrive in the middle, we shall not have to shout to hear it.
+
+THE LAST VERSE has never been sung. It is in the book, on the final page, in a different ink. It begins with the word "Here."
+---
+The choir has agreed, by no vote, that whoever first sings it will have earned the right to explain it, and no one has volunteered.
+
+I HAVE STOOD at the lectern after Mass and read the last verse silently, with my lips only, as the Bellringer advises.
+---
+The room did not change. But the candles all leaned a very little toward me, and the fourth stall, which is empty, creaked, as a seat creaks when somebody settles in.
+[pt]
+HINO CATORZE
+Cantado em voz baixa, com notas sobre o porquê
+
+Irmão Edric. O Hino Catorze é cantado em voz baixa. É o único do livro a que a rubrica acrescenta uma palavra. Aqui está o hino, e aqui está o porquê.
+---
+A LETRA, que posso registrar. "Lamparina apagada, e porta destrancada, / vela deixada no peitoril, / quem virá e quem colherá / o que a noite ainda não verteu." O hino tem sete estrofes, cada uma terminando numa pergunta que não é cantada, apenas deixada de pé no ar.
+---
+POR QUE BAIXO. Porque a primeira estrofe foi escrita por alguém que escutava a resposta. Um hino alto abafa a resposta, e a igreja crê que a resposta ainda não terminou de chegar.
+---
+Cantamos para que, se chegar no meio, não precisemos gritar para ouvi-la.
+
+A ÚLTIMA ESTROFE nunca foi cantada. Está no livro, na última página, em outra tinta. Começa com a palavra "Aqui."
+---
+O coro concordou, sem votação, que quem primeiro a cantar terá ganho o direito de explicá-la, e ninguém se ofereceu.
+
+FIQUEI no atril depois da Missa e li a última estrofe em silêncio, só com os lábios, como o Sineiro aconselha.
+---
+A sala não mudou. Mas as velas todas se inclinaram um pouco para mim, e a quarta cadeira, que está vazia, rangeu, como range um assento quando alguém se acomoda.
+
+=== service  [service]
+title: Keys, Wine and the Book | Chaves, Vinho e o Livro
+author: Brother Quill | Irmão Quill
+[en]
+KEYS, WINE AND THE BOOK
+The sacristy's daily chores
+
+Brother Quill. Keys return to the sacristan. Wash before vestments. The wine is for the Mass: count it. Enter it in the Book before dawn.
+---
+THE KEYS hang on the ring by the vestry door, nine of them, and the tenth is the one that has gone missing for six years and which everyone is careful to say they have not lost. When the Sacristan counts nine, he nods.
+---
+When he counts ten, he sits down.
+
+THE WINE. There are thirty bottles at the start of the week, and they are for the Mass, which is twice, so the arithmetic is not complicated.
+---
+It is the remainder that is. I count it on Thursdays and write the figure in the Book, and the figure is always the same, and it is always one less than I expected.
+---
+THE BOOK is the Book of Feedings, and it is not mine to read, but it is mine to enter things in, in the quiet hour before dawn, from slips left on the desk. I write what is on the slip. I do not ask who wrote it. The ink is always dry. The hand is always steady.
+---
+WASH BEFORE VESTMENTS. It is a rule, and the Sacristan holds that it is also a prayer, and I hold that it is also very sensible. The hoods go in the basket, the vestments in the press, the water down the drain. And the Mass begins.
+[pt]
+CHAVES, VINHO E O LIVRO
+As tarefas diárias da sacristia
+
+Irmão Quill. As chaves voltam ao sacristão. Lave-se antes das vestes. O vinho é para a Missa: conte. Registre no Livro antes do amanhecer.
+---
+AS CHAVES ficam no anel junto à porta da sacristia, nove, e a décima é a que sumiu há seis anos e que todos têm o cuidado de dizer que não perderam. Quando o Sacristão conta nove, acena.
+---
+Quando conta dez, senta-se.
+
+O VINHO. São trinta garrafas no começo da semana, e são para a Missa, que é duas vezes, então a aritmética não é complicada.
+---
+O resto é que é. Conto às quintas e escrevo a cifra no Livro, e a cifra é sempre a mesma, e é sempre uma a menos do que esperava.
+---
+O LIVRO é o Livro das Alimentações, e não é meu para ler, mas é meu para registrar, na hora quieta antes do amanhecer, a partir de papeletas deixadas na mesa. Escrevo o que está na papeleta. Não pergunto quem escreveu. A tinta está sempre seca. A letra está sempre firme.
+---
+LAVE-SE ANTES DAS VESTES. É uma regra, e o Sacristão sustenta que é também uma prece, e eu sustento que é também muito sensata. Os capuzes vão no cesto, as vestes no armário, a água pelo ralo. E a Missa começa.
+
+=== living  [living]
+title: The Scriptorium Hours | As Horas do Scriptorium
+author: Brother Anselm Reed | Irmão Anselm Reed
+[en]
+THE SCRIPTORIUM HOURS
+Dusk to the third bell, and what happens in them
+---
+Anselm Reed. Hours: dusk to the third bell. Silence in the scriptorium. Copy, do not correct. Ink dries black; let it. Spoiled pages are burned, not read.
+---
+AT DUSK the lamps are lit, one to a desk, and the quill is trimmed. We do not speak. The scriptorium has a quiet that is not the quiet of the nave: the nave's is respectful, and the scriptorium's is merely busy.
+---
+AT THE SECOND BELL the ink dries. It dries black, whatever colour it was laid, and we let it, for the Bishop holds that the ink knows best. I have laid red and seen black. I have laid black and seen black, in a shade I did not recognise, and that was a very bad night.
+---
+SPOILED PAGES. They are burned, not read. That is the rule, and I have kept it, for I do not wish to know what a page says that was spoiled in writing. But one night I held one to the lamp by mistake. It said, in a hand I know, "I am not yet finished." I burned it quickly, and I did not feel clever.
+---
+AT THE THIRD BELL we put out the lamps. Corrections are for the Bishop, and I have never made one. But in the morning, now and then, I find on my desk a line that has been altered: one word changed, to something kinder. It is always an improvement. It is always in my own hand.
+---
+I do not know what to do with that.
+[pt]
+AS HORAS DO SCRIPTORIUM
+Do crepúsculo ao terceiro sino, e o que nelas acontece
+---
+Anselm Reed. Horas: do crepúsculo ao terceiro sino. Silêncio no scriptorium. Copie, não corrija. A tinta seca preta; deixe. Páginas estragadas são queimadas, não lidas.
+---
+AO CREPÚSCULO as lamparinas são acesas, uma por mesa, e a pena é aparada. Não falamos. O scriptorium tem um silêncio que não é o da nave: o da nave é respeitoso, e o do scriptorium é apenas ocupado.
+---
+NO SEGUNDO SINO a tinta seca. Seca preta, qualquer que fosse a cor em que foi posta, e deixamos, pois o Bispo sustenta que a tinta sabe melhor. Já pus vermelha e vi preta. Já pus preta e vi preta, num tom que não reconheci, e foi uma péssima noite.
+---
+PÁGINAS ESTRAGADAS. São queimadas, não lidas. É a regra, e a cumpro, pois não quero saber o que diz uma página estragada na escrita. Mas uma noite segurei uma à lamparina por engano. Dizia, numa letra que conheço: "Ainda não terminei." Queimei depressa, e não me senti esperto.
+---
+NO TERCEIRO SINO apagamos as lamparinas. Correções são para o Bispo, e nunca fiz nenhuma. Mas de manhã, de vez em quando, acho na mesa uma linha alterada: uma palavra trocada por outra mais gentil. É sempre uma melhoria. É sempre na minha própria letra.
+---
+Não sei o que fazer com isso.
+
+=== crypt  [crypt]
+title: Let Them Rest | Deixem-nos Descansar
+author: Bishop Ambrose Vane | Bispo Ambrose Vane
+[en]
+LET THEM REST
+The Bishop's rule for visitors to the crypt
+---
+Ambrose Vane, Bishop. They kept the Rule. Be like them. Let them rest. The dead are counted at All Souls, and I will not have them counted otherwise, for a count is a kind of wakefulness, and I should not wake them without cause.
+---
+THE SMALL BOX by the door is not for gifts. It is for the little ones, whose bones are there because their parents could not bear a stone. Take nothing from it. Put nothing in it. If you must do something, put a hand on the lid, and think the thing you came to think.
+---
+DUST IS ONLY DUST. Do not speak to it. It listens too well, and has had nothing new said to it in years. A visitor once told it a joke, and it was a week before the place was quiet again, and the Sexton found a smile on a skull that had not been there.
+---
+THE RULE, as it was read to me at my own installing, and as I read it now to you: they kept it. Not perfectly. They kept it as a person keeps a promise to a child, with all the faults of love, and not one of the faults of neglect. Be like them.
+---
+That is the whole of the lesson, and I have not found a larger.
+
+LEAVING. Climb slowly. The stair is long. At the top, wash your hands in the basin, though you have touched nothing. It is not for the dust.
+---
+It is so that the church may know you went down, and came up, and were not changed more than you can bear.
+[pt]
+DEIXEM-NOS DESCANSAR
+A regra do Bispo para os visitantes da cripta
+---
+Ambrose Vane, Bispo. Guardaram a Regra. Sejam como eles. Deixem-nos descansar. Os mortos são contados no Dia de Finados, e não permito que sejam contados de outro modo, pois contar é uma forma de vigília, e não os acordaria sem motivo.
+---
+A CAIXINHA junto à porta não é para presentes. É para os pequenos, cujos ossos estão ali porque os pais não suportaram uma pedra. Não tire nada dela. Não ponha nada nela. Se precisar fazer algo, ponha a mão na tampa, e pense o que veio pensar.
+---
+O PÓ É SÓ PÓ. Não fale com ele. Ele escuta bem demais, e há anos não lhe dizem nada novo. Um visitante contou-lhe uma piada, e passou-se uma semana até o lugar voltar ao silêncio, e o Sacristão achou um sorriso num crânio que não estava lá.
+---
+A REGRA, como me foi lida na posse, e como a leio agora a você: eles a guardaram. Não perfeitamente. Guardaram como se guarda uma promessa a uma criança, com todas as falhas do amor, e nenhuma das falhas do abandono. Sejam como eles.
+---
+É toda a lição, e não achei uma maior.
+
+SAINDO. Suba devagar. A escada é longa. No alto, lave as mãos na bacia, embora não tenha tocado em nada. Não é pelo pó.
+---
+É para que a igreja saiba que você desceu, e subiu, e não foi mudado além do que pode suportar.

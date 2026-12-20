@@ -1,0 +1,329 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/gunwarden_armory"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Breath and Trigger",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.1"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.2"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.3"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.4"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.5"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.6"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gunwarden_watchtower.vol.breath.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gunwarden_watchtower.vol.breath.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The North Sill",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.1"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.2"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.3"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.4"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.5"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gunwarden_watchtower.vol.sill.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gunwarden_watchtower.vol.sill.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Breath and Trigger",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.1"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.2"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.3"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.4"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.5"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.6"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.breath.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gunwarden_watchtower.vol.breath.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gunwarden_watchtower.vol.breath.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes from the Roof",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.1"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.2"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.3"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.4"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.5"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.6"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.roof.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gunwarden_watchtower.vol.roof.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gunwarden_watchtower.vol.roof.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Silver Ball",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.1"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.2"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.3"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.4"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.5"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.6"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gunwarden_watchtower.vol.silverball.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The North Sill",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.1"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.2"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.3"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.4"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.5"
+          },
+          {
+           "translate": "noctis.misc.gunwarden_watchtower.vol.sill.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gunwarden_watchtower.vol.sill.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gunwarden_watchtower.vol.sill.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

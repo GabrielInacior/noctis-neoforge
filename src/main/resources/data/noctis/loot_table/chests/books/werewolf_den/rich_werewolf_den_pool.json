@@ -1,0 +1,261 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/werewolf_den/pool"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Hallveig's Complaint",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.pool.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.pool.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Rune Hide",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.runes.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.runes.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "What Was Left",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.offer.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.offer.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.offer.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.offer.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.offer.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.offer.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.offer.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Cask Marks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.casks.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.casks.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Rolled Hides",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hides.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hides.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hides.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hides.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hides.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hides.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.hides.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.hides.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

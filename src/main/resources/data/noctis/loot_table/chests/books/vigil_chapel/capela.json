@@ -1,0 +1,121 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:capela"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Wax Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.1"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.2"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.3"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.4"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.5"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.6"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.wax.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vigil_chapel.vol.wax.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vigil_chapel.vol.wax.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rule of the Door",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.1"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.2"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.3"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.4"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.5"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.6"
+          },
+          {
+           "translate": "noctis.misc.vigil_chapel.vol.door.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vigil_chapel.vol.door.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vigil_chapel.vol.door.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

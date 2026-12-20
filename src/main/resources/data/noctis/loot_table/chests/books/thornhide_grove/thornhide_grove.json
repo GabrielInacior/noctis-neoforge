@@ -1,0 +1,217 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/thornhide_grove"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Walking the Grove",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.1"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.2"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.3"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.4"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.5"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.6"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.paths.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thornhide_grove.vol.paths.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thornhide_grove.vol.paths.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Daughter's Visit",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.daughter.1"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.daughter.2"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.daughter.3"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.daughter.4"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.daughter.5"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.daughter.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thornhide_grove.vol.daughter.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thornhide_grove.vol.daughter.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes of the Hedge-Keeper",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.1"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.2"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.3"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.4"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.5"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.6"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.hedges.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thornhide_grove.vol.hedges.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thornhide_grove.vol.hedges.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Names of the Shoots",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.shoots.1"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.shoots.2"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.shoots.3"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.shoots.4"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.shoots.5"
+          },
+          {
+           "translate": "noctis.misc.thornhide_grove.vol.shoots.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.thornhide_grove.vol.shoots.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.thornhide_grove.vol.shoots.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

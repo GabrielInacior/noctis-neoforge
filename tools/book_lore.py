@@ -240,6 +240,11 @@ def volumes(src):
     cached = getattr(src, '_vols', None)
     if cached is not None:
         return cached
+    import book_texts
+    authored = book_texts.load(src.sid)             # phase 7b: the volumes are written by hand (tools/book_texts/<id>.txt); the packer below is the fallback of a structure with no text yet
+    if authored is not None:
+        src._vols = authored
+        return authored
     groups = sets(src)
     big = {k: v for k, v in groups.items() if len(v) >= MIN_SET}
     small = {k: v for k, v in groups.items() if len(v) < MIN_SET}
@@ -280,11 +285,27 @@ def vol_keys(src, v):
     return [f'{src.prefix}vol.{v["id"]}.{i}' for i in range(1, len(v['pages']) + 1)]
 
 
+def by_line(author_en, author_pt):
+    """The lore line under a book's name: 'By X' / 'Por X' (an unsigned book says so)."""
+    if author_en == 'Unsigned':
+        return ('Unsigned', 'Sem assinatura')
+    return (f'By {author_en}', f'Por {author_pt}')
+
+
 def keys(src):
+    """{key: (en, pt)}: the pages of every volume, the name and byline of every volume, and the name and byline of every book the profile authors."""
+    import book_names
     out = {}
     for v in volumes(src):
         for k, pg in zip(vol_keys(src, v), v['pages']):
             out[k] = pg
+        base = f'{src.prefix}vol.{v["id"]}'
+        out[base + '.title'] = (v['title'], v['titulo'])
+        out[base + '.by'] = by_line(v['author'], v.get('autor') or book_names.AUTHOR.get(v['author'], v['author']))
+    for bid, (title, author, _pages) in src.books.items():
+        base = f'{src.prefix}book.{bid}'
+        out[base + '.title'] = (title, book_names.TITLE[f'{src.sid}/{bid}'])
+        out[base + '.by'] = by_line(author, book_names.AUTHOR[author])
     return out
 
 

@@ -1,0 +1,208 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/ashen_warren"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Shared Kill",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ashen_warren.vol.broth.1"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.broth.2"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.broth.3"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.broth.4"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.broth.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ashen_warren.vol.broth.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ashen_warren.vol.broth.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rules of the Door",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ashen_warren.vol.door.1"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.door.2"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.door.3"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.door.4"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.door.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ashen_warren.vol.door.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ashen_warren.vol.door.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Wolves in Every Country",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ashen_warren.vol.country.1"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.country.2"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.country.3"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.country.4"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.country.5"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.country.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ashen_warren.vol.country.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ashen_warren.vol.country.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Scent Book of the Hunt",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.1"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.2"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.3"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.4"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.5"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.6"
+          },
+          {
+           "translate": "noctis.misc.ashen_warren.vol.scent.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ashen_warren.vol.scent.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ashen_warren.vol.scent.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

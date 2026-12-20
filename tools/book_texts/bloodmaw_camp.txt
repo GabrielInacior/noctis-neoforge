@@ -1,0 +1,178 @@
+# Bloodmaw Camp (Overworld, Bloodmaw / the Ashen Pack): a moving war-camp of Dagan the Lean's wolves; Scout Brenna counts villages as empty or afraid and was never told to count afraid (docs/LORE.md section 13, section 5).
+# Voices: a marchwarden's standing orders, a horn-wolf's march book, a provider's ration list, an apprentice scout answering Brenna. Dagan is "out hunting", always (section 13: wanderers are spoken of as away).
+
+=== orders  [hall]
+title: Standing Orders of the Camp | Ordens Permanentes do Campo
+author: Marchwarden Dross | Guarda de Marcha Dross
+[en]
+STANDING ORDERS
+Bloodmaw Camp, as read at every dusk
+
+Dross, marchwarden. This camp moves. So do you. Read it now, because the camp will not wait for you to finish.
+---
+Strangers wait at the fire. The scouts decide. This is the order in which it happens: you are seen, you are smelled, you are counted, and then you are told to sit. If nobody tells you to sit, you have already been decided.
+---
+The fire has no name. Do not give it one.
+
+No bell. No lamp. No song. Fire low, eyes high. A lamp tells the dark where we are, a bell tells it how many, and a song tells it who. I have known the dark to answer the third.
+---
+Camp is struck by the second dawn, always, whatever the weather.
+
+Half the pack sleeps. Half the pack counts. Those who sleep are sworn not to dream of home, and those who count are sworn not to say what they counted.
+---
+Count the fires before you count the men, because men can lie and fires cannot, and fires are the thing the enemy sees first.
+
+Whoever takes the rear takes the scent. It is not an honour. It is a duty that someone must be proud of.
+---
+Tracks lead out. None lead back. That is how it must look to anyone who comes after, and so we walk the last mile backward, and so, if you find a camp with its tracks leading in, you have found someone who is not us.
+[pt]
+ORDENS PERMANENTES
+Acampamento Bloodmaw, lidas a cada entardecer
+
+Dross, guarda de marcha. Este acampamento se move. Você também. Leia agora, porque o acampamento não esperará que termine.
+---
+Estranhos esperam junto ao fogo. Os batedores decidem. Esta é a ordem em que acontece: você é visto, é farejado, é contado e então mandam que sente. Se ninguém mandar sentar, você já foi decidido.
+---
+O fogo não tem nome. Não lhe dê um.
+
+Sem sino. Sem lamparina. Sem canção. Fogo baixo, olhos altos. Uma lamparina diz à escuridão onde estamos, um sino diz quantos, e uma canção diz quem. Já vi a escuridão responder à terceira.
+---
+O acampamento é desmontado até o segundo amanhecer, sempre, faça o tempo que fizer.
+
+Metade da alcateia dorme. Metade conta. Quem dorme jura não sonhar com o lar, e quem conta jura não dizer o que contou.
+---
+Conte as fogueiras antes de contar os homens, porque homens mentem e fogueiras não, e fogueiras são o que o inimigo vê primeiro.
+
+Quem toma a retaguarda toma o rastro. Não é honra. É um dever de que alguém precisa se orgulhar.
+---
+Rastros saem. Nenhum volta. É assim que deve parecer a quem vier depois, e por isso andamos a última milha de costas, e por isso, se você achar um acampamento com rastros entrando, achou alguém que não somos nós.
+
+=== march  [war]
+title: The Horn and the Threes | A Trompa e os Três
+author: Kel, horn-wolf | Kel, lobo da trompa
+[en]
+THE HORN AND THE THREES
+A horn-wolf's march book
+
+Kel, who carries the horn. It is blown once. Do not wait for twice. I have written the rest of what I know here, since nobody has ever asked me anything else.
+---
+THE THREES. The pack marches in threes, never in twos. Two is a pair, and a pair can be turned against itself. Three is a pack. The third carries the water and the opinion, and the opinion is worth more than the water.
+
+The pack marches when the horn does.
+---
+THE POINTS. Spear-points are blackened with ash, so that they do not catch the moon. A bright blade is a conversation. A black one is a decision. I have seen men change their mind on seeing the black.
+
+DRAG MARKS lead west.
+---
+Follow quietly. We found them on the third morning of the last march, long and wide and heavy, a cart or a sled with one wheel gone. We followed. We found the cart. We found nothing in it but a smell we all knew and did not name.
+---
+Broken wheels are left as a warning. That one we left in the road, and walked round it.
+
+The horn is brass and very old. It has one note. Scouts ask whether it can be made to sing; I say it has sung once, and the camp has not recovered.
+---
+Dagan has told me where to blow it, and where never to. He has not told me why. I do not ask. He is out hunting, and the horn is mine until he returns, and I keep it wrapped in wool so that it cannot be tempted.
+[pt]
+A TROMPA E OS TRÊS
+O livro de marcha de um lobo da trompa
+
+Kel, que carrega a trompa. Soa uma vez. Não espere por duas. Escrevi aqui o resto do que sei, já que ninguém nunca me perguntou outra coisa.
+---
+OS TRÊS. A alcateia marcha em três, nunca em dois. Dois é um par, e um par pode ser virado contra si mesmo. Três é uma alcateia. O terceiro carrega a água e a opinião, e a opinião vale mais que a água.
+
+A alcateia marcha quando a trompa soa.
+---
+AS PONTAS. As pontas de lança são enegrecidas com cinza, para não pegar a lua. Uma lâmina brilhante é uma conversa. Uma preta é uma decisão. Vi homens mudarem de ideia ao ver a preta.
+
+OS RASTROS DE ARRASTO vão para oeste.
+---
+Siga em silêncio. Achamos na terceira manhã da última marcha, longos, largos e pesados, de uma carroça ou trenó com uma roda a menos. Seguimos. Achamos a carroça. Não achamos nada nela além de um cheiro que todos conhecíamos e não nomeamos.
+---
+Rodas quebradas são deixadas como aviso. Aquela deixamos na estrada, e demos a volta.
+
+A trompa é de latão e muito antiga. Tem uma só nota. Os batedores perguntam se pode cantar; digo que cantou uma vez, e o acampamento não se recuperou.
+---
+Dagan me disse onde soá-la, e onde nunca. Não me disse por quê. Não pergunto. Ele está caçando, e a trompa é minha até que volte, e a guardo envolta em lã para que não seja tentada.
+
+=== rations  [store sleep]
+title: Rations and Boots | Rações e Botas
+author: Provider Ine | Provedora Ine
+[en]
+RATIONS AND BOOTS
+Provider's book of the march
+
+Ine, provider. Bloodmaw takes what it counts. This is my counting, and it is shorter than anyone would like.
+---
+MEAT FOR THE MARCH FIRST. A strip of dried meat, one per day per wolf, taken and not kept. Take a strip, leave a bone: a bone is the receipt, and a pack that leaves bones has a debt that cannot grow.
+---
+The water skins are counted at sunrise. I have never lost one. I have lost the water inside them, once.
+
+SLEEP IN YOUR CLOAK, boots under your head.
+---
+A boot is the one thing a wolf cannot grow back, and the boot is the first thing taken when a camp is rushed. I have had thirty-one boots stolen from under thirty-one heads. Each head said it was awake.
+---
+One eye open. The other is the sentry's.
+
+TENTS ARE NOT OWNED. They are inherited. My tent was a dead man's and his was a dead woman's, and the poles are marked with the names, cut small, one on the other. I add mine on the day I stop. I have left room.
+---
+Whoever stays, eats. Whoever eats, marches. Lean packs march faster. That is the whole of my art. A fat pack is a slow pack, and a slow pack is a pack that can be counted by somebody else.
+[pt]
+RAÇÕES E BOTAS
+O livro do provedor da marcha
+
+Ine, provedora. Bloodmaw toma o que conta. Esta é a minha contagem, e é mais curta do que alguém gostaria.
+---
+CARNE PARA A MARCHA PRIMEIRO. Uma tira de carne seca, uma por dia por lobo, tomada e não guardada. Pegue uma tira, deixe um osso: o osso é o recibo, e uma alcateia que deixa ossos tem uma dívida que não pode crescer.
+---
+Os odres de água são contados ao nascer do sol. Nunca perdi um. Perdi a água dentro, uma vez.
+
+DURMA DE CAPA, botas debaixo da cabeça.
+---
+Uma bota é a única coisa que um lobo não faz crescer de volta, e a bota é a primeira coisa levada quando um acampamento é atropelado. Já me roubaram trinta e uma botas de baixo de trinta e uma cabeças. Cada cabeça dizia estar acordada.
+---
+Um olho aberto. O outro é da sentinela.
+
+TENDAS NÃO TÊM DONO. São herdadas. Minha tenda foi de um morto e a dele de uma morta, e os mastros têm os nomes cortados pequeno, um sobre o outro. Acrescentarei o meu no dia em que parar. Deixei espaço.
+---
+Quem fica, come. Quem come, marcha. Alcateias magras marcham mais rápido. Essa é toda a minha arte. Alcateia gorda é lenta, e alcateia lenta é uma que pode ser contada por outro.
+
+=== second  [hall]
+title: The Second Tally | A Segunda Contagem
+author: Cress, apprentice scout | Cress, batedora aprendiz
+[en]
+THE SECOND TALLY
+An apprentice answers Brenna
+
+Cress, scout, third year. Brenna's tally is posted by the large tent. This is the one beside it, which nobody posted. Name the nearest village. Do not name the next.
+---
+THE FIRST VILLAGE. Empty, they said. The hearth was warm. The bread was on the table. The door was not shut. Brenna wrote: empty. I wrote beneath it, very small: somebody left in a hurry and meant to return.
+---
+The pack says afraid is a kind of empty.
+
+THE SECOND. Afraid. A shutter closed as we passed and a child's face behind it, which vanished like a coin in water. Brenna put her hand on the shutter and did not open it. She said, to nobody: "Alive." We moved on.
+---
+THE THIRD. A woman with a goat, who looked at the whole line of us and said: "Are you the ones?" I said we did not know which ones. She nodded as if that were the right answer and went on milking.
+
+I wrote the goat, and the woman, and the milk.
+---
+I put them under Alive.
+
+Count the fires, then the men. Brenna counts the other thing. When I am scout I will count it too, and the pack will have to learn a new column. I think they will manage. Lean packs learn fast.
+[pt]
+A SEGUNDA CONTAGEM
+Uma aprendiz responde a Brenna
+
+Cress, batedora, terceiro ano. A contagem de Brenna está afixada junto à tenda grande. Esta é a que está ao lado, que ninguém afixou. Nomeie a aldeia mais próxima. Não nomeie a próxima.
+---
+A PRIMEIRA ALDEIA. Vazia, disseram. A lareira estava quente. O pão estava na mesa. A porta não estava fechada. Brenna escreveu: vazia. Escrevi abaixo, bem pequeno: alguém saiu com pressa e pretendia voltar.
+---
+A alcateia diz que com medo é um tipo de vazio.
+
+A SEGUNDA. Com medo. Uma janela se fechou quando passamos e um rosto de criança atrás dela, que sumiu como moeda na água. Brenna pôs a mão na janela e não a abriu. Disse, para ninguém: "Viva." Seguimos.
+---
+A TERCEIRA. Uma mulher com uma cabra, que olhou toda a nossa fila e disse: "Vocês são os tais?" Eu disse que não sabíamos quais. Ela assentiu como se fosse a resposta certa e continuou ordenhando.
+
+Anotei a cabra, a mulher e o leite.
+---
+Pus tudo sob Vivos.
+
+Conte as fogueiras, depois os homens. Brenna conta a outra coisa. Quando eu for batedora, contarei também, e a alcateia terá de aprender uma coluna nova. Acho que vão conseguir. Alcateias magras aprendem rápido.

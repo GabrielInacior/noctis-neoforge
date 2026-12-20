@@ -1,0 +1,332 @@
+# Plague Asylum (Overworld, dungeon-engine building): a hospital for the bitten, run by Matron Hester Vane and Dr Aldous Pym; Ward 4 is not on the plan; Case Fourteen sits under the lower door (the authored books: admissions, hydro, surgeon, pym, records ...).
+# Voices: a night nurse's orders, a laundress's book, a warder's strap rota, a surveyor's plan notes, a drainman's remarks, a clerk's rounds, a post-clerk's letters, a patient's slate, a chapel sister's candles.
+
+=== night  [service]
+title: Orders for the Night Nurses | Ordens às Enfermeiras da Noite
+author: Night Nurse Fenna Lisle | Enfermeira da Noite Fenna Lisle
+[en]
+ORDERS FOR THE NIGHT NURSES
+Copied in my own hand for whoever has the keys after me
+
+Fenna Lisle, nine years on the night ward. Staff only after dark. Do not answer the bell after nine.
+---
+Meals are at six. Broth only. Diet: broth, bread, silence. Do not feed the patients, whatever they say, and whatever they say will be said very reasonably, in the voice of the one person you wanted to hear tonight.
+---
+Keep the kettle low. They startle. A boiling kettle at two in the morning will bring thirty heads round on thirty necks in a single motion, and you will be a long time getting the trolley back to the stair.
+
+Take the pulse. Then take the keys.
+---
+I was taught this by the nurse before me and I have never understood the order. Pulses are taken when there is one. Keys are taken when there is not.
+
+Nurses: smile on the stair, not in the ward. A smile in the ward is read as a promise, and the ward collects.
+---
+The mop is for the corridor. The ward cleans itself, and I would be grateful if you did not watch it do it.
+
+Every spoon is counted, at six and at six. If one is short, do not look for it. Count again. It will be back.
+[pt]
+ORDENS ÀS ENFERMEIRAS DA NOITE
+Copiadas de próprio punho para quem tiver as chaves depois de mim
+
+Fenna Lisle, nove anos na ala da noite. Só funcionários depois de escurecer. Não responda ao sino depois das nove.
+---
+Refeições às seis. Só caldo. Dieta: caldo, pão, silêncio. Não alimente os pacientes, diga o que disserem, e o que disserem será dito com toda a razão, na voz da única pessoa que você queria ouvir esta noite.
+---
+Mantenha a chaleira baixa. Eles se assustam. Uma chaleira fervendo às duas da manhã fará trinta cabeças virarem sobre trinta pescoços num só movimento, e você demorará a levar o carrinho de volta à escada.
+
+Tome o pulso. Depois tome as chaves.
+---
+Aprendi isso com a enfermeira antes de mim e nunca entendi a ordem. Pulsos se tomam quando há um. Chaves se tomam quando não há.
+
+Enfermeiras: sorriam na escada, não na ala. Um sorriso na ala é lido como promessa, e a ala cobra.
+---
+O esfregão é para o corredor. A ala se limpa sozinha, e agradeceria se você não a observasse fazendo isso.
+
+Toda colher é contada, às seis e às seis. Se faltar uma, não a procure. Conte de novo. Ela volta.
+
+=== linen  [service]
+title: The Laundress's Book | O Livro da Lavadeira
+author: Laundress Bett Hollin | Lavadeira Bett Hollin
+[en]
+THE LAUNDRESS'S BOOK
+Linen by number, below stairs
+
+Bett Hollin, laundry. Linen is boiled on Tuesdays. Gloves are boiled with the linen. Lime the floor after. Wash hands. Wash again.
+---
+MONDAY. Ward B sheets, forty, stained as they come. I count them in and out. Never in the same number. Out is lower by one or two, and they do not return, and I have learned to put in two sheets that are not on the sheet.
+---
+TUESDAY. The boil. Gloves, cloths, aprons, caps. The cloth for coughing is burnt, not boiled. Cough into the cloth; burn it. I have a furnace of my own for this and a boy to feed it, and the boy has asked me what the red smoke is.
+---
+WEDNESDAY. Ward C, the women's ward, where visiting is never. The sheets come down with no marks at all. Clean sheets, slept in, clean again. I have held them to the lamp and found nothing, and then found a hair, long, in each one, always the same colour.
+---
+Baths are for the cold, not the clean. The bath water comes down in the pipe to my drain and I do not look at it. I drain it into the second sump and lime the sump and lime the floor.
+---
+SATURDAY. Rest. I sit in the warm. The boiler is beneath the floor and does not ask me what burns.
+[pt]
+O LIVRO DA LAVADEIRA
+Roupa de cama por número, no subsolo
+
+Bett Hollin, lavanderia. A roupa é fervida às terças. As luvas são fervidas com a roupa. Cal no chão depois. Lave as mãos. Lave de novo.
+---
+SEGUNDA. Lençóis da Ala B, quarenta, manchados como vêm. Conto na entrada e na saída. Nunca no mesmo número. A saída é menor em um ou dois, e não voltam, e aprendi a pôr dois lençóis que não estão na lista.
+---
+TERÇA. A fervura. Luvas, panos, aventais, toucas. O pano da tosse é queimado, não fervido. Tussa no pano; queime. Tenho um forno só meu para isso e um menino para alimentá-lo, e o menino me perguntou o que é a fumaça vermelha.
+---
+QUARTA. Ala C, a ala das mulheres, onde as visitas são nunca. Os lençóis descem sem marca nenhuma. Limpos, dormidos, limpos de novo. Levei-os à lamparina e nada achei, e depois achei um cabelo, longo, em cada um, sempre da mesma cor.
+---
+Banhos são para o frio, não para a limpeza. A água do banho desce pelo cano até meu ralo e eu não olho. Escoo para o segundo poço e ponho cal no poço e cal no chão.
+---
+SÁBADO. Descanso. Sento no calor. A caldeira fica sob o piso e não me pergunta o que queima.
+
+=== straps  [crypt]
+title: Strap and Key Rota | Escala de Correias e Chaves
+author: Warder Gil Strand | Vigia Gil Strand
+[en]
+STRAP AND KEY ROTA
+The dangerous ward and its two keys
+
+Gil Strand, warder. Doors lock from the outside. Straps on before talking. Knock first. Then step back.
+---
+CHAINS are for the night. Straps for the day. Restraints are removed at dawn, if dawn. Full moon: double straps. I do not know why the moon matters to a ward of men who say they have not seen it in years, and I know that it does.
+---
+DOSE by weight, not by plea. A patient who begs for more is asking for the wrong thing, and a patient who begs for less is asking for the right one, and the doctor asked me last winter to tell the two apart. I wrote: I cannot. He wrote: continue.
+---
+THE BELL rings from inside. Ignore it. I have heard it every night for six years. It has never been rung by a hand I could find. One night it rang eleven times and nobody on the ward would meet my eye in the morning.
+
+Count the bells. Do not count back.
+---
+Log screams as weather, and do not add what kind of weather.
+
+Two keys for the dangerous ward: mine and the Matron's. On Sundays she hands hers to me in silence and I hand it back in silence. Neither of us has ever said what we are afraid of.
+[pt]
+ESCALA DE CORREIAS E CHAVES
+A ala perigosa e suas duas chaves
+
+Gil Strand, vigia. As portas trancam por fora. Correias antes de falar. Bata primeiro. Depois recue.
+---
+AS CORRENTES são da noite. Correias, do dia. As contenções saem ao amanhecer, se houver amanhecer. Lua cheia: correias em dobro. Não sei por que a lua importa numa ala de homens que dizem não a ver há anos, e sei que importa.
+---
+DOSE por peso, não por súplica. Um paciente que implora por mais pede a coisa errada, e um que implora por menos pede a certa, e o médico me pediu no último inverno que eu distinguisse os dois. Escrevi: não consigo. Ele escreveu: continue.
+---
+O SINO toca de dentro. Ignore. Ouço-o toda noite há seis anos. Nunca foi tocado por uma mão que eu achasse. Numa noite tocou onze vezes e ninguém da ala me olhou nos olhos de manhã.
+
+Conte os sinos. Não conte de volta.
+---
+Anote os gritos como tempo, e não acrescente que tipo de tempo.
+
+Duas chaves para a ala perigosa: a minha e a da Matrona. Aos domingos ela me entrega a dela em silêncio e eu devolvo em silêncio. Nenhum de nós jamais disse do que tem medo.
+
+=== plan  [crypt]
+title: A Surveyor's Notes on the Plan | Notas de um Agrimensor
+author: Surveyor Hugh Calloway | Agrimensor Hugh Calloway
+[en]
+A SURVEYOR'S NOTES ON THE PLAN
+Made for the Board, never delivered
+---
+Hugh Calloway, surveyor. Ward 4 is not on the plan. No visitors, no doctors, no plan. I have measured the building twice, and I am writing down what I found before I forget how to read it.
+---
+THE PLAN shows three floors and a cellar. The building has three floors and a cellar and, between the second and the third, a space of one storey that the stair does not enter and the windows do not light.
+---
+I measured it by tapping and I measured it by a plumb line from the roof. It is twelve feet high.
+
+THE COUNT. The Board approved forty-eight beds. I count fifty-two.
+---
+Bed numbers are not names, said the Matron, and she was right: the four extra beds have numbers and no names, and in none of the records does any patient sleep in them.
+---
+The drawers in the morgue are labelled by number, not name. I counted them: sixty. The register shows fifty-four bodies in the history of the house. Six drawers were never entered. Count the drawers, says Brick. I have.
+---
+Lime on the stair. Lime on the sill. It is a good disinfectant. It is also a very good paint, for hiding where a door was.
+
+I submit this plan with the error left in. It is the only honest thing the Board will receive.
+[pt]
+NOTAS DE UM AGRIMENSOR SOBRE A PLANTA
+Feitas para a Junta, nunca entregues
+---
+Hugh Calloway, agrimensor. A Ala 4 não está na planta. Sem visitantes, sem médicos, sem planta. Medi o prédio duas vezes, e escrevo o que achei antes que eu esqueça como ler.
+---
+A PLANTA mostra três andares e um porão. O prédio tem três andares e um porão e, entre o segundo e o terceiro, um espaço de um pavimento onde a escada não entra e as janelas não iluminam.
+---
+Medi batendo e medi com prumo desde o telhado. Tem doze pés de altura.
+
+A CONTAGEM. A Junta aprovou quarenta e oito leitos. Conto cinquenta e dois.
+---
+Números de leito não são nomes, disse a Matrona, e tinha razão: os quatro leitos a mais têm número e não têm nome, e em nenhum registro algum paciente dorme neles.
+---
+As gavetas do necrotério são rotuladas por número, não por nome. Contei: sessenta. O registro mostra cinquenta e quatro corpos na história da casa. Seis gavetas nunca foram anotadas. Conte as gavetas, diz Brick. Contei.
+---
+Cal na escada. Cal no peitoril. É bom desinfetante. É também uma ótima tinta, para esconder onde havia uma porta.
+
+Entrego esta planta com o erro deixado. É a única coisa honesta que a Junta receberá.
+
+=== drain  [crypt]
+title: Remarks of the Drainman | Observações do Esgoteiro
+author: Drainman Ned Orwick | Esgoteiro Ned Orwick
+[en]
+REMARKS OF THE DRAINMAN
+The cold room and what runs from it
+
+Ned Orwick, who keeps the drains. The drain is not for blood. Mostly. Wipe the table, then the floor, then the wall.
+---
+THE COLD ROOM is cold on purpose. I do not know the purpose. I know the coil of the pipe, and I know that the water in it is the temperature of a cellar in a story, and that it runs only one way, down.
+---
+Cold bath, one hour. I have taken three patients out after the hour. They were quiet and blue and one of them said: thank you, which I have been trying to forget. Two hours, the doctor says. Three. The third is where they stop biting and begin to look at you.
+---
+Wipe the table. Then the floor. Then the wall. I wipe the wall because I once did not, and the next morning the stain was on the other side.
+
+My drains go to the old well beneath the lower door.
+---
+It is not on the plan, and I have never asked the plumber why a hospital drains downhill to a hole in the ground that is not supposed to be there. The water goes in and does not rise, week on week, and the sound it makes going down is the sound of a very large throat deciding.
+[pt]
+OBSERVAÇÕES DO ESGOTEIRO
+A sala fria e o que escorre dela
+
+Ned Orwick, que cuida dos esgotos. O ralo não é para sangue. Quase sempre. Limpe a mesa, depois o chão, depois a parede.
+---
+A SALA FRIA é fria de propósito. Não sei o propósito. Conheço a serpentina do cano, e sei que a água nele tem a temperatura de uma adega de história, e corre só num sentido, para baixo.
+---
+Banho frio, uma hora. Tirei três pacientes depois da hora. Estavam quietos e azuis e um deles disse: obrigado, o que tento esquecer. Duas horas, diz o médico. Três. Na terceira param de morder e começam a olhar para você.
+---
+Limpe a mesa. Depois o chão. Depois a parede. Limpo a parede porque uma vez não limpei, e na manhã seguinte a mancha estava do outro lado.
+
+Meus esgotos vão para o poço velho sob a porta de baixo.
+---
+Não está na planta, e nunca perguntei ao encanador por que um hospital escoa morro abaixo para um buraco no chão que não deveria existir. A água entra e não sobe, semana após semana, e o som que faz descendo é o de uma garganta muito grande decidindo.
+
+=== rounds  [living]
+title: Rounds of the Asylum | Rondas do Asilo
+author: Clerk Leopold Bray | Escrivão Leopold Bray
+[en]
+ROUNDS OF THE ASYLUM
+Initialled at the stair
+
+Leopold Bray, clerk to the superintendent. Rounds at six, ten, two, and whenever. Staff: initial the sheet at the stair. Initial every entry.
+---
+THE CLOCK in the hall is two minutes slow. Keep it so. The clock is always right; when the clock is wrong, the building is. I have checked it against a pocket watch, a church bell, and the sun, and I have never been able to say which of the four disagrees.
+---
+DR PYM sees no one before noon. Dr Pym is in. Dr Pym is always in. He has not been seen to arrive or leave. His tea is served at four and found empty at five. Matron's tea is at four, not before, and nobody has dared to suggest that they take it together.
+---
+KEYS return to Matron. Shutters stay shut by order. Curtains are drawn at the first scream, and I note the hour for the record, and the hour is rarely the same, but the curtains are.
+---
+A patient who laughs is logged. A patient who is silent is logged twice. I have tried writing nothing at all against a patient. A week later the entry was there in my hand, in a different ink.
+
+The garden is for the doctors. I have never seen a doctor in it.
+[pt]
+RONDAS DO ASILO
+Rubricadas na escada
+
+Leopold Bray, escrivão do superintendente. Rondas às seis, às dez, às duas, e sempre que. Funcionários: rubriquem a folha na escada. Rubrique cada entrada.
+---
+O RELÓGIO do saguão está dois minutos atrasado. Mantenha assim. O relógio está sempre certo; quando o relógio erra, o prédio é que erra. Conferi com um relógio de bolso, um sino de igreja e o sol, e nunca soube dizer qual dos quatro discorda.
+---
+O DR. PYM não recebe antes do meio-dia. O Dr. Pym está. O Dr. Pym está sempre. Nunca foi visto chegando ou saindo. O chá dele é servido às quatro e achado vazio às cinco. O chá da Matrona é às quatro, nem antes, e ninguém ousou sugerir que tomem juntos.
+---
+AS CHAVES voltam à Matrona. As persianas ficam fechadas por ordem. As cortinas são fechadas ao primeiro grito, e anoto a hora para o registro, e a hora raramente é a mesma, mas as cortinas sim.
+---
+Paciente que ri é anotado. Paciente calado é anotado duas vezes. Tentei não escrever nada contra um paciente. Uma semana depois a entrada estava lá, na minha letra, em outra tinta.
+
+O jardim é para os médicos. Nunca vi um médico nele.
+
+=== post  [living]
+title: Letters Read Twice | Cartas Lidas Duas Vezes
+author: Post-clerk Agnes Tull | Auxiliar do Correio Agnes Tull
+[en]
+LETTERS READ TWICE
+The Matron's post-room
+
+Agnes Tull, post. Post is read by Matron first. Matron reads every letter. Twice. I copy a line of each before she does, so that someone besides her will know.
+---
+FROM A MOTHER to bed 9: "We keep your chair at the table and your plate on the shelf. We have told the neighbours you are at sea." Bed 9 does not take letters. I put it in the drawer with the others. The drawer is full.
+---
+FROM A BISHOP, to the superintendent: "We trust that the ward is conducted in the manner discussed, and that the Order need not collect." He did not say what the Order collects.
+---
+FROM A WOMAN, to bed 22: "I am writing to you in a hand I have changed so that they will not know it is me. I have gone to the place by the river where you said you would wait. You were there. You are not the same. I am still writing." There is no bed 22. There is a bed, and no number.
+---
+Patients have numbers. Forget the rest. I have the rest in a hundred and four letters under the floorboard and I do not know whom to give them to.
+
+If you find this, I am sorry. Whoever you are: write back.
+[pt]
+CARTAS LIDAS DUAS VEZES
+A sala do correio da Matrona
+
+Agnes Tull, correio. A correspondência é lida primeiro pela Matrona. A Matrona lê cada carta. Duas vezes. Copio uma linha de cada antes dela, para que alguém além dela saiba.
+---
+DE UMA MÃE ao leito 9: "Guardamos sua cadeira à mesa e seu prato na prateleira. Dissemos aos vizinhos que está no mar." O leito 9 não recebe cartas. Ponho na gaveta com as outras. A gaveta está cheia.
+---
+DE UM BISPO, ao superintendente: "Confiamos em que a ala seja conduzida como combinado, e que a Ordem não precise recolher." Ele não disse o que a Ordem recolhe.
+---
+DE UMA MULHER, ao leito 22: "Escrevo com uma letra que mudei para que não saibam que sou eu. Fui ao lugar junto ao rio onde você disse que esperaria. Você estava lá. Não é o mesmo. Ainda escrevo." Não existe leito 22. Existe um leito, sem número.
+---
+Pacientes têm números. Esqueça o resto. Tenho o resto em cento e quatro cartas sob o assoalho e não sei a quem entregar.
+
+Se achou isto, sinto muito. Quem quer que seja: responda.
+
+=== slate  [living]
+title: Slate of Bed 14 | A Lousa do Leito 14
+author: Patient 14 | Paciente 14
+[en]
+SLATE OF BED 14
+Copied by an orderly before it was wiped
+
+Bed 14. Do not move it. Slates are wiped at dawn. This is what I wrote on mine between the dawn wipes, in chalk, in the dark.
+---
+Mon. The broth was warm. I could taste the carrot, which I had not expected. I asked the nurse to say what it was. She said carrot. I thanked her. She went white to the lips and left the tray.
+
+Tue. Hair cut on arrival.
+---
+They always do it first. I have decided it is so we cannot be identified by anything we ever were.
+
+Wed. Lullaby hour at eight. Hum in tune. I hummed in tune. It was the first time in a long time that I had known which tune was the right one.
+---
+Thu. The doctor says I am a regimen. I said I would like to be a patient. He said that is a symptom. I said I would like to be cured. He said do not call it a cure. I said what then. He thought, and said: a rest.
+---
+Fri. A bell from below, in the night, which the others do not hear. I hear it. It rings for someone who is waiting. I have decided I am not the one waiting. I have not decided who is.
+
+Sat. They have moved bed 14 back. Do not move it, said the sign. They moved it anyway.
+[pt]
+A LOUSA DO LEITO 14
+Copiada por um auxiliar antes de ser apagada
+
+Leito 14. Não mova. As lousas são apagadas ao amanhecer. Isto foi o que escrevi na minha, entre as limpezas, a giz, no escuro.
+---
+Seg. O caldo estava quente. Senti o gosto da cenoura, o que não esperava. Pedi à enfermeira que dissesse o que era. Disse: cenoura. Agradeci. Ficou branca até os lábios e deixou a bandeja.
+
+Ter. Cabelo cortado na chegada.
+---
+Sempre fazem primeiro. Decidi que é para não nos identificarem por nada do que já fomos.
+
+Qua. Hora da cantiga às oito. Cantarole afinado. Cantarolei afinado. Foi a primeira vez em muito tempo que soube qual era a melodia certa.
+---
+Qui. O médico diz que sou um regime. Disse que queria ser paciente. Ele disse que é sintoma. Disse que queria ser curado. Disse: não chame de cura. Perguntei o quê, então. Pensou, e disse: um descanso.
+---
+Sex. Um sino lá embaixo, de noite, que os outros não ouvem. Eu ouço. Toca para alguém que espera. Decidi que não sou quem espera. Não decidi quem é.
+
+Sáb. Puseram o leito 14 de volta. Não mova, dizia o aviso. Moveram assim mesmo.
+
+=== chapel  [holy]
+title: Candles of the Asylum Chapel | Velas da Capela do Asilo
+author: Chapel Sister Vigil Hollis | Irmã da Capela Vigil Hollis
+[en]
+CANDLES OF THE ASYLUM CHAPEL
+Wicks, hymns and a list
+
+Sister Vigil Hollis. Prayer is permitted. The chapel is unheated; it is thought to help. Pray silently. The ward is listening.
+---
+A CANDLE for each patient. The wick is short. I cut every wick myself at the start of the week and the candle burns for the length of one hymn, not three verses, since hymns are limited to three verses. Whoever sets the rule has never sung a hymn in the dark.
+---
+CONFESSION is heard on Wednesdays. I hear it through the grille. It is mostly the staff. Amen is not a headcount. I once counted the Amens after a service and there were four more than there were people, and I have not counted since.
+---
+Bless the ward. Do not bless the door. This I was told on my first day and nobody has explained it. I have blessed the door once, secretly, with a drop of the font on my thumb. The next morning the door was unlocked and the key was on the floor of the stair.
+---
+My predecessor left the holy water on the shelf above the altar, and it has gone. He went after it. We do not say where.
+[pt]
+VELAS DA CAPELA DO ASILO
+Pavios, hinos e uma lista
+
+Irmã Vigil Hollis. A oração é permitida. A capela não é aquecida; acredita-se que ajude. Reze em silêncio. A ala escuta.
+---
+UMA VELA para cada paciente. O pavio é curto. Corto cada pavio eu mesma no começo da semana e a vela queima o tempo de um hino, não de três estrofes, já que hinos são limitados a três estrofes. Quem fez a regra nunca cantou um hino no escuro.
+---
+A CONFISSÃO é ouvida às quartas. Ouço pela grade. São quase todos funcionários. Amém não é contagem de cabeças. Uma vez contei os Amens depois de um culto e havia quatro a mais que pessoas, e não contei mais.
+---
+Abençoe a ala. Não abençoe a porta. Disseram-me no primeiro dia e ninguém explicou. Abençoei a porta uma vez, em segredo, com uma gota da pia no polegar. Na manhã seguinte a porta estava destrancada e a chave no chão da escada.
+---
+Meu antecessor deixou a água benta na prateleira sobre o altar, e ela sumiu. Ele foi atrás. Não dizemos aonde.

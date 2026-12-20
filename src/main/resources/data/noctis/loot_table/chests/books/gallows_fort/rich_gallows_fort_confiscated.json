@@ -1,0 +1,229 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/gallows_fort/confiscated"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Silver Vault Key",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.vault.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.vault.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.vault.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Powder Store Count",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.7"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.powder.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.powder.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.powder.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Tally of the Holding Cells",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.7"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.cells.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.cells.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Marksmen's Wall",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.marksmen.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.marksmen.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.marksmen.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

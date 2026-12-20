@@ -1,0 +1,211 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/black_cathedral_vault"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Book of Tombs I",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.tb1.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.tb1.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Marginalia, to Burn",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.dk2.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.dk2.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Ossuary Rows",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.os1.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.os1.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.os1.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.os1.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.os1.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.os1.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.os1.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The One Who Hums",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.6"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.st2.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.st2.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.st2.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

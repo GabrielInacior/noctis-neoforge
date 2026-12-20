@@ -1,0 +1,314 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/werewolf_den_vault"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Cask Marks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.casks.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.casks.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Tunnel Marks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.tunnels.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.tunnels.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.tunnels.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.tunnels.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.tunnels.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.tunnels.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.tunnels.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Mind the Stump",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.6"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.stump.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.stump.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.stump.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Hallveig's Complaint",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.pool.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.pool.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.pool.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Stick and the Hearth",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hearth.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hearth.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hearth.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hearth.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hearth.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.hearth.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.hearth.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Votes of the Winter",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.votes.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.votes.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.votes.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.votes.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.votes.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.votes.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.votes.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.votes.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

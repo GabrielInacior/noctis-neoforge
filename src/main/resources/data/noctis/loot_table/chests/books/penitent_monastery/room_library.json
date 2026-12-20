@@ -1,0 +1,208 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/room_library"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Visitors' Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.walk.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.walk.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Pine Boxes, Numbered",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.boxes.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.boxes.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Bell Once a Day",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.bell.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.bell.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.bell.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.bell.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.bell.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.bell.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.bell.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Index of All but One",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.index.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.index.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.index.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.index.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.index.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.index.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.index.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.index.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

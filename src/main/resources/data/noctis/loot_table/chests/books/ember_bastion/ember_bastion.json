@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:ember_bastion"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Roll of Names",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ember_bastion.vol.roll.1"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.roll.2"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.roll.3"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.roll.4"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.roll.5"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.roll.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ember_bastion.vol.roll.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ember_bastion.vol.roll.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Kitchen Slate",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ember_bastion.vol.slate.1"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.slate.2"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.slate.3"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.slate.4"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.slate.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ember_bastion.vol.slate.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ember_bastion.vol.slate.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Bunk Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ember_bastion.vol.bunks.1"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.bunks.2"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.bunks.3"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.bunks.4"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.bunks.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ember_bastion.vol.bunks.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ember_bastion.vol.bunks.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Captain's Yard Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ember_bastion.vol.yard.1"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.yard.2"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.yard.3"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.yard.4"
+          },
+          {
+           "translate": "noctis.misc.ember_bastion.vol.yard.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ember_bastion.vol.yard.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ember_bastion.vol.yard.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

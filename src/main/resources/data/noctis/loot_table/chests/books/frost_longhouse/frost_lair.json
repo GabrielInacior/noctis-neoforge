@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/frost_lair"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Stone by the Door",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.5"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.stone.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.stone.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "What Was Not Sung",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.skald.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.skald.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.skald.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.skald.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.skald.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.skald.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.skald.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Cradle Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.cradle.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.cradle.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.cradle.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.cradle.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.cradle.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.cradle.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.cradle.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Horn Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.horn.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.horn.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.horn.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.horn.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.horn.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.horn.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.horn.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

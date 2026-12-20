@@ -1,0 +1,558 @@
+# Thorn Court (Gehena): Prince Ilyra's court of the Thorns, regent of the sleeping Elder Mother Naamah, who writes one sentence in her sleep (docs/LORE.md sections 5 and 13). The Court speaks of Naamah in the present tense; the year before the sleep is the only time that may be told in the past.
+# Voices: an usher's audience book, a herald's order of the forgiven, an under-gardener's rose register, an apothecary's labels, a clerk's list of gifts, a binder of drafts, a courier's log of letters to the sun, a butler's dark supper, a housekeeper's guest-room book, a garden-sister's path book, a rosekeeper's book of the answered, a guard-captain's gracious orders.
+
+=== audience  [hall]
+title: The Audience Book | O Livro das Audiências
+author: Page Linnet Thorne | Pajem Linnet Thorne
+[en]
+THE AUDIENCE BOOK
+Prince Ilyra receives
+
+Linnet Thorne, page. The Prince receives those she has read. Bow from the waist, not the knee. Keep this under your arm.
+---
+Prince Ilyra receives with her back to the window. This is not discourtesy. The light behind her makes your face easier to read, and her own harder, and she has never pretended the arrangement was fair.
+---
+A bow is a promise. Choose its depth before you enter, for you will not be offered a second.
+
+The Prince has read your letter. Twice. She will not mention it, and you must not either.
+---
+Courtiers speak in the order they were forgiven. The oldest forgiveness speaks first and says least. A newly forgiven courtier is easy to spot: he talks fast, as though the Court might change its mind.
+---
+Pleasantries are answered in kind. A smile costs nothing, but it is entered in the ledger anyway.
+
+Do not touch the roses in the audience hall. They remember.
+---
+I once saw a baron brush a bloom with his sleeve and spend the evening being apologised to by a hundred voices that all sounded like his mother.
+
+Do not turn your back on the topiary either. It has never moved while I watched.
+---
+I do not watch it as often as I should.
+
+When the Prince is finished she says nothing, and you leave. If you hesitate at the door, you are asked to stay for supper. The supper is excellent. I have never seen anyone eat it twice.
+[pt]
+O LIVRO DAS AUDIÊNCIAS
+A Princesa Ilyra recebe
+
+Linnet Thorne, pajem. A Princesa recebe quem ela já leu. Incline-se pela cintura, não pelo joelho. Leve isto sob o braço.
+---
+A Princesa Ilyra recebe de costas para a janela. Não é descortesia. A luz atrás dela torna o seu rosto mais fácil de ler e o dela mais difícil, e ela nunca fingiu que o arranjo fosse justo.
+---
+Uma reverência é uma promessa. Escolha a profundidade antes de entrar, pois não lhe oferecerão uma segunda.
+
+A Princesa leu a sua carta. Duas vezes. Ela não a mencionará, e você também não deve.
+---
+Os cortesãos falam na ordem em que foram perdoados. O perdão mais antigo fala primeiro e diz menos. Um cortesão recém-perdoado é fácil de reconhecer: fala depressa, como se a Corte pudesse mudar de ideia.
+---
+Gentilezas são respondidas na mesma moeda. Um sorriso não custa nada, mas é lançado no livro-razão assim mesmo.
+
+Não toque nas rosas do salão de audiências. Elas lembram.
+---
+Uma vez vi um barão roçar uma flor com a manga e passar a noite sendo consolado por cem vozes que soavam como a mãe dele.
+
+Também não vire as costas para a topiaria. Nunca a vi se mover enquanto olhava.
+---
+Não olho para ela tanto quanto deveria.
+
+Quando a Princesa termina, ela não diz nada, e você sai. Se hesitar na porta, é convidado a ficar para a ceia. A ceia é excelente. Nunca vi ninguém comer duas vezes.
+
+=== forgiven  [hall]
+title: Order of the Forgiven | Ordem dos Perdoados
+author: Herald Marcelle Thorne | Arauto Marcelle Thorne
+[en]
+ORDER OF THE FORGIVEN
+The Court is in session
+
+Marcelle Thorne, herald. The Court has been in session for centuries. It is gracious. It is also awake.
+---
+THE GREEN STAIR is for guests. The red stair is for debts. Do not mistake them. Hush when you pass the landing: someone is always being forgiven there.
+
+Whoever smiles last pays the tithe. I have heard it said as a joke. I have also seen the tithe paid.
+---
+THE ORDER. First the ones forgiven in the old reign. Then the ones forgiven by Ilyra. Then the ones awaiting forgiveness, who stand at the back and are not announced, though the room knows each of them by the way the roses lean.
+---
+A rose left on the sill means: later. A rose left on the pillow means: sooner than you would like.
+
+THE DOORS open inward. Nothing leaves without being asked to.
+---
+This is a courtesy; a court that cannot keep its guests is only a house.
+
+The petals on the floor are swept hourly. Every petal is a refusal, and the Court is very proud of how many it has been offered.
+---
+FOR THE NEW HERALD. Practice announcing the name of someone you have never met, in a voice that makes them feel they have been missed. It is the whole of the craft. The rest is knowing when to stop.
+[pt]
+ORDEM DOS PERDOADOS
+A Corte está em sessão
+
+Marcelle Thorne, arauto. A Corte está em sessão há séculos. É graciosa. Também está desperta.
+---
+A ESCADA VERDE é dos hóspedes. A escada vermelha é das dívidas. Não as confunda. Silêncio ao passar pelo patamar: alguém está sempre sendo perdoado ali.
+
+Quem sorrir por último paga o dízimo. Já ouvi dizerem isso como piada. Também já vi o dízimo ser pago.
+---
+A ORDEM. Primeiro os perdoados no reinado antigo. Depois os perdoados por Ilyra. Depois os que aguardam perdão, que ficam ao fundo e não são anunciados, embora a sala conheça cada um pelo jeito como as rosas se inclinam.
+---
+Uma rosa deixada no parapeito significa: depois. Uma rosa deixada no travesseiro significa: mais cedo do que você gostaria.
+
+AS PORTAS abrem para dentro. Nada sai sem ser convidado a sair.
+---
+É uma cortesia; uma corte que não sabe reter seus hóspedes é só uma casa.
+
+As pétalas do chão são varridas de hora em hora. Cada pétala é uma recusa, e a Corte se orgulha muito de quantas já lhe foram oferecidas.
+---
+PARA O NOVO ARAUTO. Treine anunciar o nome de alguém que nunca viu, numa voz que faça a pessoa sentir que sentiram sua falta. É todo o ofício. O resto é saber quando parar.
+
+=== roses  [hall]
+title: The Rose Register | O Registro das Rosas
+author: Under-gardener Pim Hollin | Jardineiro Auxiliar Pim Hollin
+[en]
+THE ROSE REGISTER
+The hall beds, by bloom
+
+Pim Hollin, under-gardener. Every bloom is a name. Do not pick. This is my list of whom I have been told they are.
+---
+THE RED CLIMBER by the great door is a duchess who was gracious to the wrong guest. She does not mind. She is the best in the hall at telling who is lying: she leans, and the others lean with her.
+---
+The white by the green stair is a boy of twelve. He wished to see the Court. He is seeing it.
+
+THE THORNS point inward.
+---
+Mind where you stand. Mind the hem as well; thorns are not selective, and I have mended four hems this winter that were not mine.
+---
+Do not compliment the roses. They keep count. I once complimented the red climber, and for a week every other bloom in the hall turned its back on me, and the red one was insufferable.
+---
+THE NORTH BED. Head gardener Wend does not let me prune it. A thorn there has been growing toward the door for a week, and he says it knows something. I have said I would be happy to know it too.
+---
+Do not ask the gardener what he buried. I did, in my first year. He gave me a trowel and a very long look, and I have been digging ever since.
+
+THE PETALS on the floor. I sweep them hourly.
+---
+I have found that each one, swept, makes a little sound, a small breath, like a sigh with the lungs removed. I tell new gardeners it is the wind. They are kind enough to pretend.
+[pt]
+O REGISTRO DAS ROSAS
+Os canteiros do salão, por flor
+
+Pim Hollin, jardineiro auxiliar. Cada flor é um nome. Não colha. Esta é a minha lista de quem me disseram que elas são.
+---
+A TREPADEIRA VERMELHA junto à porta grande é uma duquesa que foi gentil com o hóspede errado. Ela não se importa. É a melhor do salão em perceber quem mente: ela se inclina, e as outras se inclinam com ela.
+---
+A branca junto à escada verde é um menino de doze anos. Queria ver a Corte. Está vendo.
+
+OS ESPINHOS apontam para dentro.
+---
+Cuidado onde pisa. Cuidado também com a barra da roupa; espinhos não escolhem, e remendei quatro barras neste inverno que não eram minhas.
+---
+Não elogie as rosas. Elas contam. Uma vez elogiei a trepadeira vermelha, e por uma semana todas as outras flores do salão me viraram as costas, e a vermelha ficou insuportável.
+---
+O CANTEIRO NORTE. O jardineiro-chefe Wend não me deixa podá-lo. Um espinho ali cresce em direção à porta há uma semana, e ele diz que sabe de algo. Eu disse que ficaria feliz de saber também.
+---
+Não pergunte ao jardineiro o que ele enterrou. Perguntei, no meu primeiro ano. Ele me deu uma pá e um olhar muito longo, e desde então estou cavando.
+
+AS PÉTALAS do chão. Varro de hora em hora.
+---
+Descobri que cada uma, varrida, faz um somzinho, um fôlego, como um suspiro sem os pulmões. Digo aos jardineiros novos que é o vento. Eles são gentis o bastante para fingir.
+
+=== sentence  [study]
+title: The Binder's Book | O Livro do Encadernador
+author: Binder Corliss Mere | Encadernador Corliss Mere
+[en]
+THE BINDER'S BOOK
+Drafts are not discarded. They are fed.
+
+Corliss Mere, binder to Mother Naamah. Her drafts are bound, never burned. This is my account of the binding.
+---
+Mother Naamah writes in her sleep. The Court copies it. The hand is her own, unhurried, a little larger than waking. Each night's page is brought to me at dawn, still faintly warm, and I bind it in with the others.
+---
+One sentence. Nine centuries. Mind the ink: it is not ink the Court bought.
+
+THE SHAPE of the sentence is plain to anyone who reads three volumes. There is a subject, there is an object, and the tense is the one the sun uses when it forgives.
+---
+Where the verb belongs, there is a blot. It is always the same blot.
+
+I have begun to see that it is not an error. It is the most careful thing on the page.
+---
+THE SHELF OF VERBS, behind my bench, holds the ones tried and discarded: a thousand pasted slips from every courtier who ever proposed one. Do not offer a verb. The shelf has never moved a draft by a hair, and the Court has grown thin of hope on it.
+---
+Chamberlain Isolde keeps the index. The index is a labyrinth. So is the Court.
+
+Last week the page that was brought to me was one word shorter than the one before. I checked twice. The blot was smaller.
+---
+If she is nearing the end, I do not know whether to bind more carefully, or less. I keep a length of spare thread in my pocket, in case the book has to be closed in a hurry. I have told nobody.
+[pt]
+O LIVRO DO ENCADERNADOR
+Rascunhos não são descartados. São alimentados.
+
+Corliss Mere, encadernador de Mãe Naamah. Seus rascunhos são encadernados, nunca queimados. Este é o meu relato da encadernação.
+---
+Mãe Naamah escreve em seu sono. A Corte copia. A letra é dela, sem pressa, um pouco maior que acordada. A página de cada noite me é trazida ao amanhecer, ainda levemente morna, e eu a costuro às outras.
+---
+Uma sentença. Nove séculos. Cuidado com a tinta: não é uma tinta que a Corte comprou.
+
+A FORMA da sentença é clara para quem lê três volumes. Há um sujeito, há um objeto, e o tempo é o que o sol usa quando perdoa.
+---
+Onde o verbo deveria estar, há uma mancha. É sempre a mesma mancha.
+
+Comecei a ver que não é um erro. É a coisa mais cuidadosa da página.
+---
+A PRATELEIRA DE VERBOS, atrás da minha bancada, guarda os que foram tentados e descartados: mil tiras coladas de cada cortesão que já propôs um. Não ofereça um verbo. A prateleira nunca moveu um rascunho por um fio, e a Corte se esgotou de esperança nela.
+---
+A Camareira Isolde guarda o índice. O índice é um labirinto. A Corte também.
+
+Na semana passada a página que me trouxeram estava uma palavra mais curta que a anterior. Conferi duas vezes. A mancha era menor.
+---
+Se ela se aproxima do fim, não sei se devo encadernar com mais cuidado ou menos. Guardo um pedaço de linha sobressalente no bolso, caso o livro precise ser fechado às pressas. Não contei a ninguém.
+
+=== sun  [study]
+title: Letters to the Sun | Cartas ao Sol
+author: Courier Lark Venn | Mensageira Lark Venn
+[en]
+LETTERS TO THE SUN
+Outgoing, by dawn
+
+Lark Venn, courier. Letters to the sun go out at dawn, sealed in thorn-wax. Every word the sun has said is hand-copied in the next book.
+---
+THE ROUTE. From the study, down the green stair, through the garden to the east wall. I hold the letter up and wait for it to catch. It does not burn. It goes pale, then it is gone, and I walk back with my hands empty and a little warmer than when I left.
+---
+Chamberlain Isolde writes the date on each. She uses pencil. Her tallies are erasable.
+
+WHAT THE SUN HAS SAID. I copy it by hand. This is the whole of the book it fills: "Good morning." One line, on the first page, nine centuries ago.
+---
+Every day since, the same line, in the same warmth, as though it had nothing to add and did not wish to be asked.
+
+I have asked the Chamberlain whether I am copying a letter. She said I was copying a greeting.
+---
+We agreed it is nearly the same.
+
+The letters to the sun are about forgiveness, mostly. I have not read them. I can tell by the way the thorn-wax cracks in the heat: wax that carries a question cracks across, and wax that carries a gift cracks along.
+---
+Most crack across.
+
+A woman walked into noon laughing and called a single word back. The study holds every letter written since to find it.
+---
+If you are ever sent in my place: hold it high, hold it steady, and do not read the reply. There will be a reply, and it will be warm, and you will be tempted to believe it was meant for you.
+[pt]
+CARTAS AO SOL
+Saídas, ao amanhecer
+
+Lark Venn, mensageira. As cartas ao sol saem ao amanhecer, seladas em cera de espinho. Cada palavra que o sol disse está copiada à mão no livro seguinte.
+---
+A ROTA. Do estúdio, escada verde abaixo, pelo jardim até o muro leste. Ergo a carta e espero que ela pegue. Não queima. Fica pálida, depois some, e volto de mãos vazias e um pouco mais quente do que saí.
+---
+A Camareira Isolde escreve a data em cada uma. Usa lápis. Suas contas são apagáveis.
+
+O QUE O SOL DISSE. Copio à mão. Este é todo o livro que isso preenche: "Bom dia." Uma linha, na primeira página, há nove séculos.
+---
+Todo dia desde então, a mesma linha, no mesmo calor, como se não tivesse nada a acrescentar e não quisesse ser perguntado.
+
+Perguntei à Camareira se eu estava copiando uma carta. Ela disse que eu copiava uma saudação.
+---
+Concordamos que é quase a mesma coisa.
+
+As cartas ao sol falam de perdão, na maioria. Não as li. Percebo pelo jeito que a cera de espinho racha no calor: a cera que leva uma pergunta racha de través, e a que leva um presente racha ao comprido.
+---
+A maioria racha de través.
+
+Uma mulher entrou no meio-dia rindo e gritou de volta uma só palavra. O estúdio guarda toda carta escrita desde então para encontrá-la.
+---
+Se um dia for enviado no meu lugar: segure alto, segure firme, e não leia a resposta. Haverá uma resposta, e será morna, e você terá a tentação de acreditar que era para você.
+
+=== suppers  [feast]
+title: The Dark Supper | A Ceia no Escuro
+author: Butler Evander Pryce | Mordomo Evander Pryce
+[en]
+THE DARK SUPPER
+Notes for those who serve it
+
+Evander Pryce, butler. Supper is served in the dark. Politely. Dinner is served after the guest has left.
+---
+THE POURING. Wine is poured by the one who owes you. If nobody owes you, nobody pours, and you will be thirsty at a very dignified table. Never refuse a second cup. Never take a third.
+---
+I have kept a count of the thirds. It is two. One was a bishop, and one was a mistake.
+
+THE SOUP has petals in it. Do not pluck them out; they are not garnish, they are consent.
+---
+A guest who removes them is asked, gently, whether anything is the matter, and the whole Court listens for the answer.
+
+Compliments on the soup are entered in the ledger, then returned, with the soup.
+---
+THE DARK. We serve without candles because the Court prefers to be heard rather than seen at table. In the dark the guests say true things by accident. The chamberlain sits at the end with a very small lamp and a very small pencil.
+---
+WHEN THE GUEST HAS LEFT the dinner is served, to the empty chair, in full. It is cleared untouched. The roses lean toward the chair. I have asked what they hear and been told, politely, that I would not like it.
+[pt]
+A CEIA NO ESCURO
+Notas para quem a serve
+
+Evander Pryce, mordomo. A ceia é servida no escuro. Com educação. O jantar é servido depois que o convidado se vai.
+---
+O SERVIÇO. O vinho é servido por quem lhe deve. Se ninguém lhe deve, ninguém serve, e você terá sede numa mesa muito digna. Nunca recuse uma segunda taça. Nunca aceite a terceira.
+---
+Mantenho a conta das terceiras. São duas. Uma foi um bispo, e a outra foi um engano.
+
+A SOPA leva pétalas. Não as tire; não são enfeite, são consentimento.
+---
+O convidado que as retira é perguntado, com delicadeza, se há algo errado, e toda a Corte escuta a resposta.
+
+Elogios à sopa são lançados no livro-razão, depois devolvidos, junto com a sopa.
+---
+O ESCURO. Servimos sem velas porque a Corte prefere ser ouvida a ser vista à mesa. No escuro os convidados dizem verdades por acidente. A camareira se senta na ponta com uma lamparina minúscula e um lápis minúsculo.
+---
+QUANDO O CONVIDADO SE VAI o jantar é servido, à cadeira vazia, por inteiro. É retirado intacto. As rosas se inclinam para a cadeira. Perguntei o que ouvem e me disseram, com educação, que eu não gostaria.
+
+=== guestroom  [sleep]
+title: The Guest-Room Book | O Livro dos Quartos de Hóspede
+author: Housekeeper Orla Finnegan | Governanta Orla Finnegan
+[en]
+THE GUEST-ROOM BOOK
+The garden wing
+
+Orla Finnegan, housekeeper. The guest room is always ready. Always. I have never found out for whom.
+---
+THE CURTAINS are thorn-lined on the outside, silk within. Open them gently and from the silk side. Do not draw the bed-curtain at night; the thorns sing, and they sing better when they can see you.
+---
+Sheets of silk, scented with hemlock. It is only a scent.
+
+THE NIGHTSTAND is a bed of dried petals. Do not sneeze. A sneeze scatters forty refusals and I will be the one to put them back in order.
+---
+Sleep in the garden wing and you will hear them: a low sound at the third hour, like a whole room of people choosing not to say something. It is not unpleasant. You will sleep very deeply.
+---
+SLEEP UNTIL SUMMONED, say the walls. It is not an order, it is a courtesy. A guest summoned from sleep is a guest remembered.
+---
+Last month a guest woke early and went to the window. In the morning I found the curtains drawn and a rose on the pillow, which is not what the Court does for early risers. I have not asked what it means.
+---
+Linen is changed at noon. The old sheets are burned in the garden, where the roses can smell them. They are very well fed.
+[pt]
+O LIVRO DOS QUARTOS DE HÓSPEDE
+A ala do jardim
+
+Orla Finnegan, governanta. O quarto de hóspede está sempre pronto. Sempre. Nunca descobri para quem.
+---
+AS CORTINAS são forradas de espinhos por fora, de seda por dentro. Abra com delicadeza e pelo lado da seda. Não feche a cortina da cama à noite; os espinhos cantam, e cantam melhor quando podem ver você.
+---
+Lençóis de seda, perfumados com cicuta. É só um perfume.
+
+A MESA DE CABECEIRA é um canteiro de pétalas secas. Não espirre. Um espirro espalha quarenta recusas e serei eu a pô-las de volta em ordem.
+---
+Durma na ala do jardim e as ouvirá: um som baixo à terceira hora, como uma sala inteira de gente escolhendo não dizer algo. Não é desagradável. Você dormirá muito fundo.
+---
+DURMA ATÉ SER CONVOCADO, dizem as paredes. Não é uma ordem, é uma cortesia. Um hóspede convocado do sono é um hóspede lembrado.
+---
+No mês passado um hóspede acordou cedo e foi à janela. De manhã achei as cortinas fechadas e uma rosa no travesseiro, o que não é o que a Corte faz com quem acorda cedo. Não perguntei o que significa.
+---
+A roupa de cama é trocada ao meio-dia. Os lençóis velhos são queimados no jardim, onde as rosas podem sentir o cheiro. Estão muito bem alimentadas.
+
+=== unwept  [holy]
+title: Path of the Unwept | O Caminho dos Não Chorados
+author: Sister Hawthorne Lyle | Irmã Hawthorne Lyle
+[en]
+THE PATH OF THE UNWEPT
+The garden, left and right
+
+Sister Hawthorne Lyle. The Garden of the Unwept is on your left. Keep to the path.
+---
+KNEEL in the garden. Rise in the hall. This is the order, and it is a kindness: a guest who kneels in the hall has already decided who to be afraid of.
+---
+Pray to the thorn. The rose is listening. The thorn does not need you to speak; the rose does, and will carry what you say a long way.
+
+THE ALTAR is a bed of roses. Not for sleeping.
+---
+I have seen guests mistake it for one, tired from the road, and I have taken them by the elbow and told them it was only a very soft stone.
+
+Petals fall for each refusal. Sweep them. The garden has a great many.
+---
+A CANDLE for the woman who walked into noon. She is not named in the garden. She is a candle, set low, that is never allowed to gutter. The old rule: if it goes out, someone must walk out into the daylight and ask why.
+
+She asked the sun. It did not answer.
+---
+That is the whole of our theology and it has lasted longer than most.
+
+THE UNWEPT are those who were refused and did not weep. The garden is for them. It is a place to sit down. Nothing is asked of you here, except that you do not lie to the roses.
+[pt]
+O CAMINHO DOS NÃO CHORADOS
+O jardim, à esquerda e à direita
+
+Irmã Hawthorne Lyle. O Jardim dos Não Chorados fica à sua esquerda. Siga pelo caminho.
+---
+AJOELHE-SE no jardim. Levante-se no salão. É esta a ordem, e é uma bondade: o hóspede que se ajoelha no salão já decidiu de quem ter medo.
+---
+Reze ao espinho. A rosa está ouvindo. O espinho não precisa que você fale; a rosa precisa, e levará o que disser muito longe.
+
+O ALTAR é um canteiro de rosas. Não é para dormir.
+---
+Já vi hóspedes o confundirem com uma cama, cansados da estrada, e os tomei pelo cotovelo e disse que era só uma pedra muito macia.
+
+Pétalas caem a cada recusa. Varra-as. O jardim tem muitas.
+---
+UMA VELA pela mulher que entrou no meio-dia. Ela não é nomeada no jardim. É uma vela, posta baixa, que nunca pode vacilar. A regra antiga: se ela apagar, alguém deve sair à luz do dia e perguntar por quê.
+
+Ela perguntou ao sol. Ele não respondeu.
+---
+Essa é toda a nossa teologia, e durou mais que a maioria.
+
+OS NÃO CHORADOS são os que foram recusados e não choraram. O jardim é para eles. É um lugar para sentar. Nada se pede aqui, exceto que você não minta às rosas.
+
+=== gifts  [store]
+title: Gifts Awaiting Thanks | Presentes sem Agradecimento
+author: Clerk Tamsin Arlo | Escriturária Tamsin Arlo
+[en]
+GIFTS AWAITING THANKS
+The seed vault and the side hall
+
+Tamsin Arlo, clerk. Gifts are received, not opened. Take nothing. Give nothing. This is the vault's only rule, and everyone breaks it by being polite.
+---
+THE LIST. A music box that plays the wrong tune. A cheese. Two swords, gifts of an ambassador, which are displayed and never drawn. A painting of the Prince as a child, which she has turned to face the wall, and which I turn back each morning. She turns it again by noon.
+---
+Each gift is entered, and each awaits the thanks it is owed.
+
+SEEDS of rare roses. Do not sneeze. Foxglove tinctures, labelled. Mostly.
+---
+The mostly is a word I have asked the apothecary to explain, and he has promised to, once he finds the right label.
+
+Gloves of kidskin. Wear two pairs. I do not know who last wore the third.
+---
+THE THANKING is the hard part. A thank-you must be exactly as large as the gift. Too small, and it is an insult. Too large, and it is a debt. The Chamberlain does all of it, in a hand so even that nobody has ever found a thank-you she regretted.
+---
+One gift I have not entered. It arrived without a name: a single stem, no bloom, in a jar of water. It is not dead. It does not seem to need me. I have written beside it: "Awaiting thanks," and below that, in a smaller hand, "From whom?"
+[pt]
+PRESENTES SEM AGRADECIMENTO
+O cofre de sementes e o salão lateral
+
+Tamsin Arlo, escriturária. Presentes são recebidos, não abertos. Não leve nada. Não dê nada. Todo mundo quebra a regra por educação.
+---
+A LISTA. Uma caixa de música que toca a melodia errada. Um queijo. Duas espadas, presentes de um embaixador, que ficam expostas e nunca são sacadas. Um quadro da Princesa criança, que ela virou para a parede, e que eu viro de volta toda manhã. Ela o vira de novo ao meio-dia.
+---
+Cada presente é registrado, e cada um aguarda o agradecimento que lhe é devido.
+
+SEMENTES de rosas raras. Não espirre. Tinturas de dedaleira, rotuladas. Quase todas.
+---
+O quase é uma palavra que pedi ao boticário que explicasse, e ele prometeu explicar, quando achar o rótulo certo.
+
+Luvas de pelica. Use dois pares. Não sei quem usou o terceiro por último.
+---
+O AGRADECIMENTO é a parte difícil. Um obrigado deve ter exatamente o tamanho do presente. Pequeno demais, é insulto. Grande demais, é dívida. A Camareira faz todos eles, numa letra tão regular que ninguém jamais achou um agradecimento de que ela se arrependesse.
+---
+Um presente eu não registrei. Chegou sem nome: uma haste só, sem flor, num pote de água. Não está morta. Não parece precisar de mim. Escrevi ao lado: "Aguardando agradecimento", e abaixo, em letra menor: "De quem?"
+
+=== apothecary  [store hall]
+title: Labels of the Still-room | Rótulos da Destilaria
+author: Apothecary Sorrel Wayne | Boticário Sorrel Wayne
+[en]
+LABELS OF THE STILL-ROOM
+Hemlock is labelled. Mostly.
+
+Sorrel Wayne, apothecary. This is the key to my labels, which are written in a code that I forgot how to read in the spring.
+---
+HEMLOCK. A dull green jar, always on the second shelf. If it has moved to the third, someone has been in, and has put it back wrong, and is probably still here.
+---
+FOXGLOVE. Tinctures, three strengths, marked with one, two and three thorns. The two-thorn is the one the Court prefers. The three-thorn is the one the Court brings out for dinner parties.
+---
+THE ROSE OIL has no label. It does not need one. A drop on the wrist and the room is suddenly very kind to you, and you are suddenly very suspicious of why. I have used it twice. Both times, I was right to be suspicious.
+---
+WHAT I DO NOT STOCK. An antidote. Antidotes are for those who have been surprised, and nobody is surprised at Thorn Court. Courtesy is the Court's first blade. The rest I sell by the ounce.
+---
+Kneel to the thorn, not the rose. I wrote that on the door when I arrived, and it has been scratched out each morning since. I rewrite it. It is a small argument we are having.
+[pt]
+RÓTULOS DA DESTILARIA
+Cicuta é rotulada. Quase sempre.
+
+Sorrel Wayne, boticário. Esta é a chave dos meus rótulos, escritos num código que esqueci como ler na primavera.
+---
+CICUTA. Um pote verde opaco, sempre na segunda prateleira. Se foi para a terceira, alguém entrou, e o pôs de volta errado, e provavelmente ainda está aqui.
+---
+DEDALEIRA. Tinturas, três forças, marcadas com um, dois e três espinhos. A de dois é a que a Corte prefere. A de três é a que a Corte traz para jantares.
+---
+O ÓLEO DE ROSA não tem rótulo. Não precisa. Uma gota no pulso e o salão fica de repente muito gentil com você, e você fica de repente muito desconfiado do porquê. Usei duas vezes. Nas duas, tive razão de desconfiar.
+---
+O QUE NÃO TENHO. Um antídoto. Antídotos são para quem foi surpreendido, e ninguém se surpreende na Corte dos Espinhos. A cortesia é a primeira lâmina da Corte. O resto vendo por onça.
+---
+Ajoelhe-se ao espinho, não à rosa. Escrevi isso na porta quando cheguei, e riscam todas as manhãs. Reescrevo. É uma pequena discussão que temos.
+
+=== answered  [crypt]
+title: The Book of the Answered | O Livro dos Respondidos
+author: Rosekeeper Rowena Marrow | Guardiã das Rosas Rowena Marrow
+[en]
+THE BOOK OF THE ANSWERED
+The crypt of the Court
+
+Rowena Marrow, rosekeeper. Those who answered Naamah, and were answered. A single rose lies on each stone. It is never fresh.
+---
+WHAT IT MEANS TO BE ANSWERED. Naamah asks, in her way, one question of any who come near the sentence: what would you put where the verb goes? Most guests say nothing. A few offer a word.
+---
+A very few have offered one and been told, in a voice that was not hers, that it was close.
+
+Those few are here.
+
+THEY ARE NOT UNHAPPY. I mention it because visitors always assume.
+---
+They lie very still, each with a rose that has been cut and never wilts, and each stone says the word the guest proposed, which is why the crypt is also the Court's best dictionary.
+
+THE ROSES. Replaced each dawn.
+---
+By the morning they are old again, which means that the old ones were never fresh to begin with. I have never found the man who cuts them.
+
+Do not read the last page aloud. The last page is the one in which the crypt tells you what you would have said.
+---
+There is a stone, newly cut, with no word on it and a rose already lying. I have not been told for whom. The Prince has asked me to leave it alone. I dust it. It has never gathered any.
+[pt]
+O LIVRO DOS RESPONDIDOS
+A cripta da Corte
+
+Rowena Marrow, guardiã das rosas. Os que responderam a Naamah, e foram respondidos. Uma só rosa jaz em cada pedra. Nunca está fresca.
+---
+O QUE É SER RESPONDIDO. Naamah pergunta, à sua maneira, uma coisa a quem se aproxima da sentença: o que você poria onde vai o verbo? A maioria dos hóspedes não diz nada. Alguns oferecem uma palavra.
+---
+Pouquíssimos ofereceram uma e ouviram, numa voz que não era a dela, que estava perto.
+
+Esses poucos estão aqui.
+
+ELES NÃO ESTÃO INFELIZES. Menciono porque os visitantes sempre supõem.
+---
+Jazem muito quietos, cada um com uma rosa cortada que nunca murcha, e cada pedra diz a palavra que o hóspede propôs, e por isso a cripta é também o melhor dicionário da Corte.
+
+AS ROSAS. Trocadas a cada aurora.
+---
+De manhã estão velhas de novo, o que quer dizer que as velhas nunca foram frescas. Nunca achei o homem que as corta.
+
+Não leia a última página em voz alta. A última página é aquela em que a cripta lhe diz o que você teria dito.
+---
+Há uma pedra, recém-cortada, sem palavra, e uma rosa já deitada. Não me disseram para quem. A Princesa me pediu para deixá-la em paz. Eu a espano. Nunca juntou pó.
+
+=== guard  [war]
+title: The Gracious Guard | A Guarda Graciosa
+author: Captain Elowen Stray | Capitã Elowen Stray
+[en]
+THE GRACIOUS GUARD
+Standing orders
+
+Elowen Stray, captain. The guard is gracious. The guard is armed. Blades are drawn only to be admired.
+---
+DISARM AT THE ARCH. Do not argue. The guest hands over the blade with a bow, and the guard returns it with a better one, which is also in the guard's hand and which the guest may not take. It is called hospitality.
+---
+The thorn-pikes in the hall are for display. Mostly.
+
+OUR DUTIES are three. To open the door. To close it. To have been told to be gracious. The third is the hardest, and I train it more than the pike.
+---
+I have lost two men to rudeness. Not theirs. A guest said something so exquisitely cruel that they could not stop smiling, and have not.
+
+ON THE NIGHT WATCH the guard is told to be gracious to what comes in the dark. It is never specified.
+---
+I have stood at the arch at the fourth hour and bowed to the empty courtyard, and been thanked.
+
+Sleep until summoned. I have not been. Neither, so far as I know, has the Prince.
+[pt]
+A GUARDA GRACIOSA
+Ordens permanentes
+
+Elowen Stray, capitã. A guarda é graciosa. A guarda está armada. Lâminas são sacadas só para serem admiradas.
+---
+DESARME NO ARCO. Não discuta. O hóspede entrega a lâmina com uma reverência, e a guarda devolve uma melhor, que também está na mão da guarda e que o hóspede não pode levar. Chama-se hospitalidade.
+---
+As lanças de espinho do salão são de exibição. Quase sempre.
+
+NOSSOS DEVERES são três. Abrir a porta. Fechá-la. Ter sido mandado ser gracioso. O terceiro é o mais difícil, e treino mais isso que a lança.
+---
+Perdi dois homens para a grosseria. Não a deles. Um hóspede disse algo tão requintadamente cruel que eles não conseguiram parar de sorrir, e não pararam.
+
+NA VIGÍLIA DA NOITE a guarda é mandada ser graciosa com o que vem no escuro. Nunca se especifica o quê.
+---
+Já fiquei no arco à quarta hora e fiz reverência ao pátio vazio, e me agradeceram.
+
+Durma até ser convocado. Eu não fui. Nem a Princesa, até onde sei.

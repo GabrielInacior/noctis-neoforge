@@ -1,0 +1,1063 @@
+# Werewolf Den (Limiar, Frostfang's own cavern hold under Hrodulf): twenty-four volumes, one voice each (docs/LORE.md section 5 and 13; Frost Longhouse, Winter Moot and Ashen Warren files for the same cast seen from other angles).
+# Cast: Marit (eldest, speaks first), Ingrun (skald, in smoker three), Torvald (north ridge), Hild (tally), Eirik (scout), Dagny (pelts), Njal (watches the pass), Sigrid (healer), Orm (hauls), Fenja (the quiet one), Ulf (no vote), Runa (speaks last), Oona (the pool).
+# Secret held lightly: Liv, four months, and the cairn Hrodulf lifts each spring. Nobody here states it plainly.
+
+=== stump  [moot]
+title: Mind the Stump | Cuidado com o Toco
+author: Njal, who watches the pass | Njal, que vigia a passagem
+[en]
+MIND THE STUMP
+A guest's guide to the Moot
+
+Njal, watching the pass, was asked to write this because he is the one who sees what visitors do wrong first.
+
+Read it before you go in.
+---
+The stump is not a throne. Sit on it. Everyone who has been told not to sit on it sits on it, and then wonders why the Moot is looking at them. Sit on it if you are asked. Otherwise, stand by the draught and wait.
+---
+Shake the snow off outside. Blood stays outside the ring. Say your name, then say who taught you.
+
+Benches are for elders. Pups stand.
+---
+I have watched a hunter's son stand at the back for three hours and be given a bone for it at the end, which taught the pack something about hunters' sons and the hunter's son something about bones.
+---
+Nobody eats until the last vote is in. Late to the Moot? Sit by the draught.
+
+Grudges go in the fire, not in the pack. Burn what you cannot carry.
+---
+I once saw a wolf feed the fire a whole winter of resentment, one slow word at a time, and be warmer for it by the end.
+
+Lie here and the Moot hears it. It is not magic. It is forty ears.
+
+Marit did not kneel. Nor will you.
+---
+She stood when the longhouse's envoy came and she stood when the hunters' priest came and she will stand when the Moot ends.
+
+Two howls: danger. Three: come home. The horn is for the dead, not for fun.
+[pt]
+CUIDADO COM O TOCO
+Guia de um hóspede para o Moot
+
+Njal, vigia da passagem, foi encarregado de escrever isto porque é ele quem vê primeiro o que os visitantes fazem de errado.
+
+Leia antes de entrar.
+---
+O toco não é um trono. Sente nele. Todo mundo que ouviu para não sentar nele senta, e depois estranha que o Moot o encare. Sente se lhe pedirem. Do contrário, fique junto à corrente de ar e espere.
+---
+Sacuda a neve do lado de fora. Sangue fica fora do círculo. Diga seu nome, depois diga quem o ensinou.
+
+Bancos são para os anciãos. Filhotes ficam em pé.
+---
+Vi o filho de um caçador ficar no fundo por três horas e ganhar um osso no fim, o que ensinou algo à alcateia sobre filhos de caçadores e ao filho do caçador sobre ossos.
+---
+Ninguém come até que o último voto entre. Chegou tarde ao Moot? Sente junto à corrente de ar.
+
+Rancores vão para o fogo, não para a alcateia. Queime o que não pode carregar.
+---
+Vi um lobo alimentar o fogo com um inverno inteiro de ressentimento, uma palavra lenta por vez, e sair mais quente.
+
+Mentir aqui é ser ouvido pelo Moot. Não é magia. São quarenta ouvidos.
+
+Marit não se ajoelhou. Você também não.
+---
+Ela ficou em pé quando veio o enviado da casa comprida e quando veio o sacerdote dos caçadores e ficará em pé quando o Moot acabar.
+
+Dois uivos: perigo. Três: volte para casa. O chifre é para os mortos, não para diversão.
+
+=== chronicle  [moot]
+title: A Newcomer at the Moot | Um Novato no Moot
+author: Kjeld, new to the pack | Kjeld, novo na alcateia
+[en]
+A NEWCOMER AT THE MOOT
+Kjeld's diary, first winter
+
+Kjeld, who came over the ridge in the first frost with a blanket and a bad temper. Given a bed on the second night. Given a seat on the ninth.
+---
+First night. They asked my name and who taught me. I said nobody had. A silence. Then Marit said that this was an honest answer and the first of the winter. I have never been so frightened of a compliment.
+---
+Marit speaks first. Always.
+
+Fourth night. The vote on rations. I was told to listen and not to howl, because new wolves howl too early and it sounds like fear. I listened. It passed. Nobody was happy.
+---
+Everyone said afterwards that it had gone well.
+
+Seventh night. A wolf I will not name was told that he had not paid for his grudge and should do so. He paid. I do not know in what. He sat down afterward lighter and smaller, like a man after a long illness.
+---
+Ninth night. My own seat, a log, the best I have had.
+
+I asked Hild what I should do if I disagreed with Marit. She said: on a Monday, in the open, in six words or fewer.
+---
+I asked how many words it took to say I did not agree. She said three. She did not tell me which.
+
+Tenth night. Nobody told me to leave. I have decided that is how the pack says stay.
+[pt]
+UM NOVATO NO MOOT
+O diário de Kjeld, primeiro inverno
+
+Kjeld, que veio pela crista na primeira geada com uma coberta e mau humor. Ganhou cama na segunda noite. Ganhou assento na nona.
+---
+Primeira noite. Perguntaram meu nome e quem me ensinou. Disse que ninguém. Um silêncio. Depois Marit disse que era uma resposta honesta, a primeira do inverno. Nunca tive tanto medo de um elogio.
+---
+Marit fala primeiro. Sempre.
+
+Quarta noite. A votação das rações. Mandaram-me escutar e não uivar, porque lobo novo uiva cedo demais e parece medo. Escutei. Passou. Ninguém ficou contente.
+---
+Todos disseram depois que tinha corrido bem.
+
+Sétima noite. Um lobo que não nomearei ouviu que não pagara por seu rancor e devia pagar. Pagou. Não sei com quê. Sentou-se depois mais leve e menor, como alguém após uma longa doença.
+---
+Nona noite. Meu próprio assento, um tronco, o melhor que já tive.
+
+Perguntei a Hild o que fazer se discordasse de Marit. Ela disse: numa segunda, às claras, em seis palavras ou menos.
+---
+Perguntei quantas palavras custava dizer que eu não concordava. Disse que três. Não me disse quais.
+
+Décima noite. Ninguém me mandou embora. Decidi que é assim que a alcateia diz fique.
+
+=== whelping  [whelping]
+title: Whelping Hall Rules | Regras da Sala dos Filhotes
+author: Gunnhild the Warm | Gunnhild, a Calorosa
+[en]
+WHELPING HALL RULES
+For those who come in
+
+Gunnhild, keeper of the hall, whose nose is warm and whose temper is not. Read this at the door. Read it again if you are carrying anything.
+---
+Mothers eat first. Let them sleep; they will wake. Keep the door low: the pups are learning, and a wolf that has to stoop to come in has already learned manners.
+---
+Winter pups sleep in the middle. Do not take the fur. It is warm because they are in it.
+
+Ears come first, then the eyes. Teeth at the third moon.
+---
+Bones are for chewing and not for trophies, and if you must give a gift, put it in the moss basket by the wall.
+
+A warm nose is a bad nose. Bring that one to me.
+---
+Everyone is licked at least once a day. That includes the cooks, the scouts and Ulf. First walks are beside an adult, never ahead. Names are given at the first howl, not before, and are not to be argued with afterward.
+---
+Do not step on tails. Ever.
+
+Pups counted: nine. Keep it nine. I have said so three times a day for eleven winters and I will say it a fourth. It is not a rule. It is how I get to sleep.
+[pt]
+REGRAS DA SALA DOS FILHOTES
+Para quem entra
+
+Gunnhild, guardiã da sala, de nariz quente e gênio nem tanto. Leia na porta. Leia de novo se estiver carregando algo.
+---
+Mães comem primeiro. Deixe dormirem; vão acordar. Mantenha a porta baixa: os filhotes estão aprendendo, e um lobo que precisa se curvar para entrar já aprendeu boas maneiras.
+---
+Filhotes de inverno dormem no meio. Não leve a pele. É quente porque eles estão nela.
+
+Primeiro as orelhas, depois os olhos. Dentes na terceira lua.
+---
+Ossos são para roer e não para troféu, e se quiser dar um presente, ponha na cesta de musgo junto à parede.
+
+Nariz quente é nariz mau. Traga esse para mim.
+---
+Todos são lambidos ao menos uma vez por dia. Isso inclui os cozinheiros, os batedores e Ulf. Primeiras caminhadas são ao lado de um adulto, nunca à frente. Nomes são dados no primeiro uivo, não antes, e depois não se discutem.
+---
+Não pise em caudas. Nunca.
+
+Filhotes contados: nove. Mantenha nove. Digo isso três vezes ao dia há onze invernos e direi uma quarta. Não é uma regra. É como consigo dormir.
+
+=== pups  [pup]
+title: The Roll of Pups | A Lista dos Filhotes
+author: Sigrid, healer | Sigrid, curandeira
+[en]
+THE ROLL OF PUPS
+By the healer, with remarks
+
+Sigrid, healer. Nine pups, nine names, nine faults. A pup is known by what it does that you did not ask for.
+---
+ASKA, first born. Loud when hungry, louder when fed. Bites like a veteran. BRAN bites boots, and was bitten in turn; who bit Bran? Bran did. Do not ask again.
+---
+DAGRUN is loud in a way that has no cause. We let her. Her howl has been measured against the larder door, and has won. EYVIND is afraid of snow, which is a problem in this country. He takes it personally.
+---
+GISLA steals bones, and hides them in places that need a month of searching. HAKON is the smallest and will not be told. He has the appetite of a bear and is fed last, and does not forgive it.
+
+IVAR sleeps first, always, and wakes last.
+---
+JORUN climbs. We have found her on the rafters, the cask lids and once on Hild. KOLBEIN howls early. The pack has agreed to pretend each time that it was the wind.
+
+A pup that will not eat is not ill. A pup that will not sleep is not ill.
+---
+A pup that will not look at the door is. Take that one to the fire and sit with it until it does. I have done this twice. Once it worked. I will not say what I did the other time, and I will not stop thinking of it.
+[pt]
+A LISTA DOS FILHOTES
+Pela curandeira, com observações
+
+Sigrid, curandeira. Nove filhotes, nove nomes, nove defeitos. Um filhote se conhece pelo que faz sem que você peça.
+---
+ASKA, primeira a nascer. Barulhenta com fome, mais barulhenta quando alimentada. Morde como veterana. BRAN morde botas, e foi mordido; quem mordeu Bran? Bran mesmo. Não pergunte de novo.
+---
+DAGRUN é barulhenta sem motivo. Deixamos. O uivo dela foi medido contra a porta da despensa, e venceu. EYVIND tem medo de neve, o que é um problema neste país. Ele leva para o lado pessoal.
+---
+GISLA rouba ossos e os esconde em lugares que pedem um mês de busca. HAKON é o menor e não aceita ordens. Tem o apetite de um urso, é alimentado por último e não perdoa.
+
+IVAR dorme primeiro, sempre, e acorda por último.
+---
+JORUN escala. Já a achamos nos caibros, nas tampas dos barris e uma vez em cima de Hild. KOLBEIN uiva cedo. A alcateia combinou fingir toda vez que foi o vento.
+
+Filhote que não come não está doente. Filhote que não dorme não está doente.
+---
+Filhote que não olha para a porta está. Leve-o ao fogo e fique com ele até que olhe. Fiz isso duas vezes. Uma vez deu certo. Não direi o que fiz na outra, e não paro de pensar nisso.
+
+=== lullaby  [rule]
+title: The Lullaby Rota | A Escala das Canções de Ninar
+author: Runa, who speaks last | Runa, que fala por último
+[en]
+THE LULLABY ROTA
+Who sings, and when, and what
+
+Runa, who speaks last and sings first. Lullaby rota: Runa, Hild, Runa, Ingrun. I wrote it so that I would not have to say it again.
+---
+Count them in. Count them out. Count again. This is the whole of the whelping rule and the wet nurse says it first, and it is also the only rule I have never seen broken.
+
+Wet nurse: Sigrid, until the next thaw.
+
+THE MILK LEDGER. Gisla 3, Aska 3, Hakon 4.
+---
+Fair. It is fair because Hakon is smallest and will fight about it otherwise. I have heard the argument and I have won it by singing.
+
+Do not carry a pup by the neck past the pool. The pool does not like it. Nobody asks why.
+---
+HILD sings in numbers. It works. INGRUN sings what happened, and the pups listen with the faces of those who have already heard the ending and are waiting to see whether it has changed.
+
+I sing the one about the wolf who was not afraid.
+---
+I always stop before the end.
+
+If a pup wakes at the second verse, sing it again. If it wakes at the third, sit with it. If it wakes at the fourth, it is not asking for the song. Ask what it saw, and do not laugh, and do not tell the others until morning.
+[pt]
+A ESCALA DAS CANÇÕES DE NINAR
+Quem canta, quando e o quê
+
+Runa, que fala por último e canta primeiro. Escala de ninar: Runa, Hild, Runa, Ingrun. Escrevi para não ter de repetir.
+---
+Conte na entrada. Conte na saída. Conte de novo. Essa é toda a regra da sala dos filhotes e a ama de leite a diz primeiro, e é também a única que nunca vi quebrada.
+
+Ama de leite: Sigrid, até o próximo degelo.
+
+O LIVRO DO LEITE. Gisla 3, Aska 3, Hakon 4.
+---
+Justo. É justo porque Hakon é o menor e brigaria se não fosse. Ouvi a discussão e venci cantando.
+
+Não carregue um filhote pelo pescoço junto ao poço. O poço não gosta. Ninguém pergunta por quê.
+---
+HILD canta em números. Funciona. INGRUN canta o que aconteceu, e os filhotes escutam com a cara de quem já ouviu o final e espera ver se mudou.
+
+Eu canto a do lobo que não tinha medo.
+---
+Sempre paro antes do fim.
+
+Se um filhote acordar no segundo verso, cante de novo. Se acordar no terceiro, fique com ele. Se acordar no quarto, não está pedindo a canção. Pergunte o que viu, não ria, e não conte aos outros até de manhã.
+
+=== larder  [larder]
+title: Rules of the Larder | Regras da Despensa
+author: Bodil the Cook | Bodil, a Cozinheira
+[en]
+RULES OF THE LARDER
+Hooks, knives and smoke
+
+Bodil, cook. Take only what the pack can eat by the moon. Everything in this book can be argued with, except the bit about the knives.
+---
+HANG NINE DAYS, then eat. Smoke low, smoke long. Salt the hide before the frost. Boar on the left rack, deer on the right. Pelts counted on the first frost, and not before, because pelts counted early grow.
+---
+Wash blood off the hooks. Knives go back on their hook.
+
+The back wall stays cold. Do not light it. Ice comes from the north spring in a hide, and one taste per cook, not two.
+---
+The rats get a tenth, no more, which I explained to them and which they have mostly accepted.
+
+The fire stays low. Smoke carries.
+
+Ask Ingrun before the good cuts.
+---
+The bones go to the pups, all of them. If you are looking for the ribs, they are with the pups. If you are looking for the marrow, that is with the ill and the old. If you are looking for me, I am behind the hook.
+---
+A thief here is fed, then asked. I have fed eleven. Nine told me why. Two said they were hungry, and I was ashamed that I had asked.
+[pt]
+REGRAS DA DESPENSA
+Ganchos, facas e fumaça
+
+Bodil, cozinheira. Leve só o que a alcateia consegue comer até a lua. Tudo neste livro pode ser discutido, exceto a parte das facas.
+---
+PENDURE NOVE DIAS, depois coma. Fumaça baixa, fumaça longa. Salgue o couro antes da geada. Javali no cabide esquerdo, veado no direito. Peles contadas na primeira geada, e não antes, porque peles contadas cedo crescem.
+---
+Lave o sangue dos ganchos. Facas voltam ao seu gancho.
+
+A parede dos fundos fica fria. Não a acenda. O gelo vem da nascente do norte num couro, e um gosto por cozinheiro, não dois.
+---
+Os ratos ficam com um décimo, não mais, o que expliquei a eles e que aceitaram em boa parte.
+
+O fogo fica baixo. A fumaça carrega.
+
+Pergunte a Ingrun antes dos cortes bons.
+---
+Os ossos vão para os filhotes, todos. Se procura as costelas, estão com os filhotes. Se procura o tutano, está com os doentes e os velhos. Se procura a mim, estou atrás do gancho.
+---
+Ladrão aqui é alimentado, depois perguntado. Alimentei onze. Nove me disseram por quê. Dois disseram que tinham fome, e tive vergonha de ter perguntado.
+
+=== hung  [hang]
+title: The Hanging Tally | A Contagem dos Pendurados
+author: Torvald of the north ridge | Torvald da crista norte
+[en]
+THE HANGING TALLY
+What hangs, and for how many days
+
+Torvald, north ridge, who brings it in and hangs it and is therefore the only one who truly knows how long. Counted at the hooks, in order.
+---
+DEER, nine days. BOAR, six, and fat. HARE, two: eat now. ELK, the good one; ask Ingrun and bring a reason. GOOSE, by the feet, and it does not like it. TROUT, because the river was kind.
+
+MUTTON. We paid the shepherd, and he counted the coins twice.
+---
+SALTED: do not rinse. SMOKED: three nights more. CURED: counted at frost. RABBIT: pups only. BEAR. Do not ask who. I hung it. I have seen the face of the man who asked, and I have seen it afterward.
+---
+HEART is for the hunter who led, and goes to him whether he wants it or not. MARROW is for the ill and the old, and it goes to them even when they say they do not want it.
+
+I count the hooks at dusk. Twenty-eight.
+---
+One is always empty and always the same one.
+
+It is the hook by the cold wall. Nothing has ever been hung on it. Marit says it is kept for the thing that is not here yet. I say nothing and I hang my coat on the next one over.
+[pt]
+A CONTAGEM DOS PENDURADOS
+O que pende, e por quantos dias
+
+Torvald, da crista norte, que traz a caça e a pendura e portanto é o único que sabe de verdade há quanto tempo. Contado nos ganchos, em ordem.
+---
+VEADO, nove dias. JAVALI, seis, e gordo. LEBRE, dois: coma agora. ALCE, o bom; pergunte a Ingrun e traga um motivo. GANSO, pelos pés, e não gosta. TRUTA, porque o rio foi gentil.
+
+CARNEIRO. Pagamos ao pastor, e ele contou as moedas duas vezes.
+---
+SALGADO: não enxágue. DEFUMADO: mais três noites. CURADO: contado na geada. COELHO: só para os filhotes. URSO. Não pergunte quem. Eu o pendurei. Vi o rosto do homem que perguntou, e vi depois.
+---
+O CORAÇÃO é do caçador que liderou, e vai para ele querendo ou não. O TUTANO é dos doentes e dos velhos, e vai para eles mesmo quando dizem que não querem.
+
+Conto os ganchos ao anoitecer. Vinte e oito.
+---
+Um está sempre vazio e é sempre o mesmo.
+
+É o gancho junto à parede fria. Nunca pendurou nada nele. Marit diz que é guardado para a coisa que ainda não chegou. Eu não digo nada e penduro o meu casaco no do lado.
+
+=== casks  [cask]
+title: Cask Marks | Marcas dos Barris
+author: Ragna the Cooper | Ragna, a Tanoeira
+[en]
+CASK MARKS
+What is in each, and what to do first
+
+Ragna, cooper. A cask without a mark is a cask that will be opened by the wrong person. I mark them. I am not thanked. I am not meant to be.
+---
+SALT. Wet. Dry. Wet. The salt cask is wet when it should be dry and dry when it should be wet, and nobody has found out why. BRINE: cover the lid, or it will find a way out.
+---
+LARD, stirred at dawn. BERRIES, last year's: sweet and a little sad.
+
+FISH OIL. It smells. It heals. I have seen a wolf with a ruined leg rub it in and weep from the smell and walk the next day.
+---
+MEAL: the rats know. Count it.
+
+WATER. Boil it first. This is the only rule I have written in capitals, once, in a bad year.
+---
+ALE. Moot nights only. A cask of ale is lifted by two and carried by a procession, and on the way someone always sings, and by the time it is set down it has been opened and someone is being sick behind the larder.
+
+That is how we know the Moot is going well.
+---
+The last cask on the left has no mark. I have been told it holds nothing. I knocked. It was not empty. I did not knock again. I have marked it, in small letters: "Not mine."
+[pt]
+MARCAS DOS BARRIS
+O que há em cada, e o que fazer primeiro
+
+Ragna, tanoeira. Barril sem marca é barril que será aberto pela pessoa errada. Eu os marco. Não me agradecem. Não devem.
+---
+SAL. Molhado. Seco. Molhado. O barril de sal está molhado quando devia estar seco e seco quando devia estar molhado, e ninguém descobriu por quê. SALMOURA: cubra a tampa, ou achará um jeito de sair.
+---
+BANHA, mexida ao amanhecer. BAGAS, do ano passado: doces e um pouco tristes.
+
+ÓLEO DE PEIXE. Cheira. Cura. Vi um lobo de perna arruinada esfregá-lo, chorar do cheiro e andar no dia seguinte.
+---
+FARELO: os ratos sabem. Conte.
+
+ÁGUA. Ferva primeiro. É a única regra que escrevi em maiúsculas, uma vez, num ano ruim.
+---
+CERVEJA. Só nas noites do Moot. Um barril de cerveja é erguido por dois e levado em procissão, e no caminho alguém sempre canta, e quando é posto no chão já foi aberto e alguém passa mal atrás da despensa.
+
+É assim que sabemos que o Moot vai bem.
+---
+O último barril à esquerda não tem marca. Disseram-me que não guarda nada. Bati. Não estava vazio. Não bati de novo. Marquei em letras pequenas: "Não é meu."
+
+=== smoker  [smoke service]
+title: Notes on the Smokers | Notas sobre os Defumadores
+author: Tarn the Smoker | Tarn, o Defumador
+[en]
+NOTES ON THE SMOKERS
+Three smokers, one fire, and a skald
+
+Tarn, who keeps the smokers. Winter tally: eleven deer, three hunters. Stew is for those who came back. Pelts: cured, counted, not for sale.
+---
+SMOKER ONE: birch, slow. Everything goes through it first and it is kind to meat and mild to people. SMOKER TWO: juniper, for the elk. It takes a week and I would not hurry it for a king.
+
+SMOKER THREE: do not open. Ingrun is in.
+---
+She goes in at the new moon with a lamp and a roll of hide, and comes out three days later grey and quiet and smelling of birch. She says it is the only place the verses stop arguing with each other.
+---
+Once I opened it. I was sent to clear the flue. She was sitting inside with her eyes shut, reciting something very low, and she did not stop for me. I shut it again. I have not been asked to clear that flue since, and the smoke has never once gone wrong.
+---
+The stew is for those who came back. I save her the first bowl.
+
+What do three hunters in the tally mean? I do not write what they were. I write only the weight of what was left and the day. Hrodulf reads the line each winter and nods, and goes to the pelts.
+[pt]
+NOTAS SOBRE OS DEFUMADORES
+Três defumadores, um fogo e uma escalda
+
+Tarn, que cuida dos defumadores. Tabela de inverno: onze veados, três caçadores. Ensopado é para quem voltou. Peles: curtidas, contadas, não à venda.
+---
+DEFUMADOR UM: bétula, lento. Tudo passa por ele primeiro e é gentil com a carne e brando com as pessoas. DEFUMADOR DOIS: zimbro, para o alce. Leva uma semana e não o apressaria nem por um rei.
+
+DEFUMADOR TRÊS: não abra. Ingrun está dentro.
+---
+Ela entra na lua nova com uma lamparina e um rolo de couro, e sai três dias depois cinza e quieta, cheirando a bétula. Diz que é o único lugar em que os versos param de brigar entre si.
+---
+Uma vez o abri. Fui mandado limpar a chaminé. Ela estava sentada lá dentro de olhos fechados, recitando algo muito baixo, e não parou por mim. Fechei de novo. Desde então não me pediram para limpar aquela chaminé, e a fumaça nunca saiu errada.
+---
+O ensopado é para quem voltou. Guardo-lhe a primeira tigela.
+
+O que significam três caçadores na tabela? Não escrevo o que eram. Escrevo só o peso do que sobrou e o dia. Hrodulf lê a linha todo inverno e acena, e vai para as peles.
+
+=== pool  [pool]
+title: Hallveig's Complaint | A Queixa de Hallveig
+author: Hallveig | Hallveig
+[en]
+HALLVEIG'S COMPLAINT
+Written beside the Moon Pool, and not meant to be read there
+
+Hallveig, who hates this pool. Nobody has asked me to write it down. I write it down so that someone has.
+---
+Look, do not touch the water. It is colder than it looks. It is not a god and it must be bowed to once, and I have bowed to it for six winters and it has never bowed back, which I would think is the first mark of a god.
+---
+Candles stay lit by themselves. Do not ask.
+
+Full moon, the pool is clearest. Oona listens. She answers late. She asks if you are sure. I was sure, the first time. I asked about my brother.
+---
+The pool showed me a man I did not know carrying my brother's coat, and I was sure no longer.
+
+Ask one thing. It will answer another.
+
+Stand still until the ripples stop. They never stop for me.
+---
+I have stood by this water for an hour, and the ripples go on, and Oona says that is only because I am not yet still. I say the pool is not still. We have not agreed.
+
+The tall stones were here first. Silver sinks here. Do not ask why.
+---
+It dried once. We did not speak of it. It lasted a night, and in the dry bed there was a floor of old bone, and nothing was buried there. Nothing. I heard Marit say it twice, quietly, as one reassures a child.
+
+I will not drink from it. I will not leave it. That is my complaint.
+[pt]
+A QUEIXA DE HALLVEIG
+Escrita junto ao Poço da Lua, e que não deve ser lida ali
+
+Hallveig, que odeia este poço. Ninguém me pediu para escrever. Escrevo para que alguém tenha escrito.
+---
+Olhe, não toque a água. É mais fria do que parece. Não é um deus e deve-se reverenciá-lo uma vez, e o reverenciei por seis invernos e ele nunca retribuiu, o que eu julgaria a primeira marca de um deus.
+---
+Velas ficam acesas sozinhas. Não pergunte.
+
+Lua cheia, o poço é mais claro. Oona escuta. Responde tarde. Pergunta se você tem certeza. Eu tinha, da primeira vez. Perguntei do meu irmão.
+---
+O poço me mostrou um homem que eu não conhecia carregando o casaco do meu irmão, e não tive mais certeza.
+
+Pergunte uma coisa. Ele responderá outra.
+
+Fique parada até as ondas pararem. Para mim nunca param.
+---
+Fiquei junto desta água uma hora, e as ondas continuam, e Oona diz que é só porque eu ainda não estou parada. Digo que o poço não está parado. Não chegamos a acordo.
+
+As pedras altas estavam aqui primeiro. A prata afunda aqui. Não pergunte por quê.
+---
+Secou uma vez. Não falamos disso. Durou uma noite, e no leito seco havia um chão de ossos antigos, e nada estava enterrado ali. Nada. Ouvi Marit dizer duas vezes, baixinho, como se tranquiliza uma criança.
+
+Não beberei dele. Não o deixarei. Essa é minha queixa.
+
+=== runes  [rune]
+title: The Rune Hide | O Couro das Runas
+author: Sagnar the Scratcher | Sagnar, o Riscador
+[en]
+THE RUNE HIDE
+Ten marks, and what they are for
+
+Sagnar, who scratches. Runes are not for reading aloud. They are for looking at until they read you. I have copied them out so that the hide may rest.
+---
+THE OPEN DOOR: a house that will take you in. THE LONG ROAD: not a journey but the ache after it. THE EMPTY BOWL: a mark of honesty, said of a guest who ate nothing and meant it.
+---
+THE ONE WHO STAYS looks like a post. It is the most scratched, and the most worn at the edges.
+
+THE FIRST HOWL and THE LAST HOWL are cut on either side of the pool and may not be made on the same day. I have tried, as a child.
+---
+The stone cracked, and the grown wolves who ran to see it found me crying and said nothing.
+
+THE BITTEN HAND: whoever scratched it forgave.
+
+THE QUIET WATER is just a line with a space under it.
+---
+THE SECOND MOON is two curves that do not meet, and I am told it is a luck-mark for births. Nobody has told me why it looks so like a wound.
+
+THE WOLF WHO TURNED BACK is the only rune that is scratched twice, once upward and once down.
+---
+They say that it is the rune of the wolf who left the pack and returned, and that it is a happy sign. I have seen it on four walls and each time it was beside a grave. I leave it on the hide. I do not explain it. Explanations are the first thing a rune is robbed of.
+[pt]
+O COURO DAS RUNAS
+Dez marcas, e para que servem
+
+Sagnar, que risca. Runas não são para ler em voz alta. São para olhar até que leiam você. Copiei-as para que o couro descanse.
+---
+A PORTA ABERTA: uma casa que o receberá. A LONGA ESTRADA: não uma viagem, mas a dor depois dela. A TIGELA VAZIA: marca de honestidade, dita do hóspede que não comeu nada e falou sério.
+---
+QUEM FICA parece um poste. É a mais riscada, e a mais gasta nas bordas.
+
+O PRIMEIRO UIVO e o ÚLTIMO UIVO são cortados de um lado e de outro do poço e não podem ser feitos no mesmo dia. Tentei, criança.
+---
+A pedra rachou, e os adultos que correram para ver me acharam chorando e não disseram nada.
+
+A MÃO MORDIDA: quem a riscou perdoou.
+
+A ÁGUA QUIETA é só uma linha com um espaço embaixo.
+---
+A SEGUNDA LUA são duas curvas que não se encontram, e dizem que é marca de sorte para nascimentos. Ninguém me disse por que se parece tanto com uma ferida.
+
+O LOBO QUE VOLTOU é a única runa riscada duas vezes, uma para cima e outra para baixo.
+---
+Dizem que é a runa do lobo que deixou a alcateia e retornou, e que é um sinal feliz. Vi em quatro paredes e todas as vezes estava ao lado de uma sepultura. Deixo no couro. Não explico. Explicações são a primeira coisa de que uma runa é roubada.
+
+=== offer  [offer holy]
+title: What Was Left | O que Foi Deixado
+author: Siv, who left her knife | Siv, que deixou a faca
+[en]
+WHAT WAS LEFT
+An account of the pool's shelf
+
+Siv, whose knife is on the shelf. I count what lies by the water. A bone for the lost, a candle for the loved, a knife for the ones we should have stopped.
+---
+FOR TOVE, lost at the ford: a wooden spoon and a boot. FOR ARNE, a bone, as asked. FOR THE PUP WHO DID NOT WAKE, nothing, because the rule is that nothing is left, and there are twelve small stones that nobody has been seen to put there.
+---
+FOR HALLVEIG, she hated this pool: a cup of water, left beside it, on purpose. She laughed when I said I would, and then she did not laugh, and I did it.
+
+FOR A HUNTER. He had a name. We forget it. A stake, snapped, and no reason.
+---
+FOR OONA'S WIFE. A candle a year. Oona lights it. She does not say her name and we do not say it either, not out of rule but out of the sense of a thing too large to be put in the air.
+
+FOR WHOEVER IS NEXT. This shelf is always empty.
+---
+It is left that way. It is the cleanest shelf in the den.
+
+My knife I left in a bad year, on a bad night, in a mood I do not like to think of. It was a good knife. I have not missed it. That frightens me more than if I had.
+[pt]
+O QUE FOI DEIXADO
+Um relato da prateleira do poço
+
+Siv, cuja faca está na prateleira. Conto o que fica junto à água. Um osso pelos perdidos, uma vela pelos amados, uma faca pelos que deveríamos ter detido.
+---
+POR TOVE, perdido no vau: uma colher de pau e uma bota. POR ARNE, um osso, como pediu. PELO FILHOTE QUE NÃO ACORDOU, nada, porque a regra é que nada se deixa, e há doze pedrinhas que ninguém foi visto pondo ali.
+---
+POR HALLVEIG, que odiava este poço: um copo de água, deixado junto dele, de propósito. Ela riu quando disse que faria, depois não riu, e eu fiz.
+
+POR UM CAÇADOR. Ele tinha um nome. Esquecemos. Uma estaca, quebrada, sem motivo.
+---
+PELA ESPOSA DE OONA. Uma vela por ano. Oona a acende. Não diz o nome dela e nós também não, não por regra, mas pela sensação de uma coisa grande demais para ser posta no ar.
+
+POR QUEM VIER A SEGUIR. Esta prateleira está sempre vazia.
+---
+Deixam-na assim. É a prateleira mais limpa da toca.
+
+Minha faca deixei num ano ruim, numa noite ruim, num estado de espírito em que não gosto de pensar. Era uma boa faca. Não senti falta. Isso me assusta mais do que se tivesse sentido.
+
+=== hoard  [hoard]
+title: The Hoard Inventory | O Inventário do Tesouro
+author: Orm, who hauls | Orm, que carrega
+[en]
+THE HOARD INVENTORY
+Counted by Orm, who carried most of it
+
+Orm, hauler. Iron is not ours. Do not wear it. One rack is empty; leave it.
+---
+The pack took back what was taken first, and no hunter paid with his life twice. BOOTS, bottom rack. Forty-one pair. One pair is very small, and I have not carried that one since.
+---
+LEAD BALLS, sorted by size. Nineteen hundred.
+
+CROSSBOW BOLTS are kept for the pups' toys, and the pups will not give them up, and we have stopped asking.
+
+WOODEN STAKES: burn them, they are not ours.
+---
+I have burned forty.
+
+They burn very well, and the smoke smells of nothing, which in my experience is worse.
+
+RUST is oiled, not scraped. Scraping is for those who are ashamed of what they hold.
+---
+THE BIG CHESTS were never locked. Nobody is sold. Nobody is kept for show. Each had a name. Ask the archive. Keep them clean, because their kin may come, and I would prefer to be found tidy than found out.
+---
+Hauling day. I carried the heaviest chain three times round the den and set it down where it began. Marit said it was a fair day's work. I asked what I had done. She said: I had put it back. It is the bravest job in the den, and nobody notices.
+[pt]
+O INVENTÁRIO DO TESOURO
+Contado por Orm, que carregou quase tudo
+
+Orm, carregador. Ferro não é nosso. Não o vista. Um suporte está vazio; deixe.
+---
+A alcateia retomou o que foi tomado primeiro, e nenhum caçador pagou com a vida duas vezes. BOTAS, suporte de baixo. Quarenta e um pares. Um par é muito pequeno, e não carreguei aquele desde então.
+---
+BALAS DE CHUMBO, por tamanho. Mil e novecentas.
+
+VIRÕES DE BESTA são guardados para os brinquedos dos filhotes, e os filhotes não os largam, e paramos de pedir.
+
+ESTACAS DE MADEIRA: queime, não são nossas.
+---
+Queimei quarenta.
+
+Queimam muito bem, e a fumaça não cheira a nada, o que na minha experiência é pior.
+
+FERRUGEM é untada, não raspada. Raspar é para quem tem vergonha do que guarda.
+---
+OS BAÚS GRANDES nunca foram trancados. Ninguém é vendido. Ninguém é guardado para exibição. Cada um teve um nome. Pergunte ao arquivo. Mantenha-os limpos, porque seus parentes podem vir, e prefiro ser achado arrumado a ser achado culpado.
+---
+Dia de carga. Carreguei a corrente mais pesada três vezes em volta da toca e a deixei onde começou. Marit disse que foi um bom dia de trabalho. Perguntei o que eu tinha feito. Disse: pusera de volta. É o trabalho mais corajoso da toca, e ninguém nota.
+
+=== trophies  [troph]
+title: Notes on the Trophies | Notas sobre os Troféus
+author: Ulf, who has no vote | Ulf, que não tem voto
+[en]
+NOTES ON THE TROPHIES
+By one who may not vote and so says what he likes
+
+Ulf, no vote. This is the commentary under the tags, because the tags are short and the skulls were not.
+---
+TAKEN AT THE FORD, a big one. He was a big one. He was also a cook, and I know because I ate his soup the winter before. TAKEN AT NIGHT, did not see us. He saw us. He chose not to look.
+
+BRAVE. We say so on every one.
+---
+It is not always true. It is always kind.
+
+THIS ONE STARTED IT: the second war. He did not start it; he was the one who found the start and held it up. TAKEN BY ORM: Orm will tell you. Orm will tell you for an hour.
+
+TOO OLD TO RUN.
+---
+We let him try. He ran. He ran well, and for a long time.
+
+BROUGHT HOME BY HIS OWN HOUNDS. This is the one I do not like. They brought him in over the ridge and sat down in the snow, and no wolf could bring himself to touch the dogs. We fed them. They stayed a winter.
+---
+SILVER BLADE. Taken with a gloved hand.
+
+I have no vote and so I am allowed to say what the Moot cannot: the skulls are very clean. They are cleaner than the pack's own graves.
+---
+We keep them better than we keep anything. I ask myself why, and every answer I find is one I would not say aloud at the stump.
+
+I wrote this on the back of a tag. Hrodulf found it and read it. He said only: write the next one.
+[pt]
+NOTAS SOBRE OS TROFÉUS
+Por quem não pode votar e por isso diz o que quer
+
+Ulf, sem voto. Este é o comentário sob as etiquetas, porque as etiquetas são curtas e os crânios não foram.
+---
+TOMADO NO VAU, um grande. Era grande. Era também cozinheiro, e sei porque comi sua sopa no inverno anterior. TOMADO À NOITE, não nos viu. Viu sim. Escolheu não olhar.
+
+CORAJOSO. Dizemos isso de todos.
+---
+Nem sempre é verdade. É sempre gentil.
+
+ESTE COMEÇOU: a segunda guerra. Não começou; foi quem achou o começo e o ergueu. TOMADO POR ORM: Orm contará. Orm contará por uma hora.
+
+VELHO DEMAIS PARA CORRER.
+---
+Deixamos tentar. Correu. Correu bem, e por muito tempo.
+
+TRAZIDO PARA CASA PELOS PRÓPRIOS CÃES. Este é o que não gosto. Trouxeram-no pela crista e se sentaram na neve, e nenhum lobo teve coragem de tocar nos cães. Alimentamos. Ficaram um inverno.
+---
+LÂMINA DE PRATA. Tomada com luva.
+
+Não tenho voto e por isso posso dizer o que o Moot não pode: os crânios estão muito limpos. Estão mais limpos que as sepulturas da própria alcateia.
+---
+Cuidamos deles melhor que de qualquer coisa. Pergunto-me por quê, e toda resposta que acho é uma que eu não diria em voz alta no toco.
+
+Escrevi isto no verso de uma etiqueta. Hrodulf achou e leu. Disse apenas: escreva a próxima.
+
+=== taken  [hunter]
+title: The Taken: Their Names | Os Tomados: Seus Nomes
+author: Wynne, keeper of the archive | Wynne, guardiã do arquivo
+[en]
+THE TAKEN: THEIR NAMES
+The archive's list of what each left behind
+
+Wynne, who keeps the archive. Each of them had a name. Here are twelve, and what the den holds of theirs. The rack is kept clean.
+---
+PIOTR VANE, a crossbow, lost at the ford. EDDA WICK, an iron axe, lost at the ridge. TOMAS ALDREN, boots, lost at the larder; he came for the meat and did not leave the cold room. KARL OSTROW, a shield, lost at the pass.
+---
+IRIS PENN, lead shot, lost on the pine road. GARRICK MOLL, a chain shirt, lost at the bridge. LENA FERROW, a hunting sword, lost in the snow. COB HALDANE, a lantern, lost at the east door.
+
+WEND RUSK, stakes, lost at the Moot.
+---
+ANSELM DRAY, a hound, lost at the cold spring. JOSEFA QUILL, silver shot, lost at the pool; I do not like to think of that one. RURIK SAND, nothing, lost at unknown.
+
+Rurik Sand has the shortest line in the book and the longest empty space beside it.
+---
+Kin may come, and I have written a letter for each, ready. It says what is held and where it hangs. It does not say how. Marit reads them first, and takes one out of every four and puts it in the fire, and I have never asked her which.
+[pt]
+OS TOMADOS: SEUS NOMES
+A lista do arquivo do que cada um deixou
+
+Wynne, que guarda o arquivo. Cada um deles teve um nome. Aqui estão doze, e o que a toca guarda de cada. O suporte é mantido limpo.
+---
+PIOTR VANE, uma besta, perdido no vau. EDDA WICK, um machado de ferro, perdida na crista. TOMAS ALDREN, botas, perdido na despensa; veio pela carne e não saiu da câmara fria. KARL OSTROW, um escudo, perdido na passagem.
+---
+IRIS PENN, balas de chumbo, perdida na estrada dos pinheiros. GARRICK MOLL, uma cota de malha, perdido na ponte. LENA FERROW, uma espada de caça, perdida na neve. COB HALDANE, uma lanterna, perdido à porta leste.
+
+WEND RUSK, estacas, perdido no Moot.
+---
+ANSELM DRAY, um cão, perdido na nascente fria. JOSEFA QUILL, balas de prata, perdida no poço; não gosto de pensar nessa. RURIK SAND, nada, perdido em lugar desconhecido.
+
+Rurik Sand tem a linha mais curta do livro e o maior espaço vazio ao lado.
+---
+Os parentes podem vir, e escrevi uma carta para cada, pronta. Diz o que é guardado e onde pende. Não diz como. Marit lê primeiro, e tira uma em cada quatro e a põe no fogo, e nunca lhe perguntei qual.
+
+=== claims  [kin]
+title: What the Kin Were Told | O que se Disse aos Parentes
+author: Halvor, the door-wolf | Halvor, o lobo da porta
+[en]
+WHAT THE KIN WERE TOLD
+Notes from the door
+
+Halvor, door-wolf. Kin may claim what is theirs. Once. Nothing here was bought. Nothing was lost without a fight.
+---
+Oiled each new moon by Old Marit. Silver is kept apart, and gloves. THE FIRST CAME in the thaw. A woman with a hat in her hands, and a cart too heavy for her.
+---
+She asked for her husband's axe. We took her to the rack and she looked at it for a long time. She said it was cleaner than he ever kept it, and she wept, and she took it.
+---
+THE SECOND asked what we wanted. I said nothing. He said that was what the others had said, and that he did not believe it, and I said that was fair. He left. I do not know whether he took anything. Marit says that is what leaving is.
+---
+THE THIRD was a boy of twelve. He came to see where his father hung. He looked for an hour. Then he asked, quite politely, whether anyone had apologised. I fetched Marit. She sat down on the floor beside him. It was the only time. I will not write what she said.
+---
+Eleven asked. Four were given a name and a place.
+
+If you are kin, ask. If you are not, ask louder. This is the whole of the courtesy of the door, and I did not invent it. I only stand in it and say it, and keep my hands where they can be seen.
+[pt]
+O QUE SE DISSE AOS PARENTES
+Notas da porta
+
+Halvor, lobo da porta. Parentes podem reclamar o que é seu. Uma vez. Nada aqui foi comprado. Nada se perdeu sem luta.
+---
+Untado a cada lua nova por Marit, a Velha. A prata é guardada à parte, e com luvas. A PRIMEIRA veio no degelo. Uma mulher com um chapéu nas mãos e uma carroça pesada demais para ela.
+---
+Pediu o machado do marido. Levamo-la ao suporte e ela olhou muito tempo. Disse que estava mais limpo do que ele jamais o manteve, e chorou, e o levou.
+---
+O SEGUNDO perguntou o que queríamos. Eu disse que nada. Ele disse que era o que os outros disseram, e que não acreditava, e eu disse que era justo. Foi embora. Não sei se levou algo. Marit diz que é isso que significa ir embora.
+---
+O TERCEIRO era um menino de doze anos. Veio ver onde o pai pendia. Olhou por uma hora. Depois perguntou, muito educado, se alguém tinha pedido desculpas. Chamei Marit. Ela sentou no chão ao lado dele. Foi a única vez. Não escreverei o que disse.
+---
+Onze pediram. Quatro receberam um nome e um lugar.
+
+Se é parente, peça. Se não é, peça mais alto. É toda a cortesia da porta, e não fui eu que a inventei. Só fico nela e a digo, e mantenho as mãos onde possam ser vistas.
+
+=== silver  [vault]
+title: Handling Silver | Como Lidar com a Prata
+author: Rannveig, who keeps the vault | Rannveig, guardiã do cofre
+[en]
+HANDLING SILVER
+Notes for those who must carry it
+
+Rannveig, vault-keeper. None of this is mine. Counted at each frost, twice. Dust is allowed. Rust is not. The door is not locked. That is the lock.
+---
+SILVER goes in the left chest, with gloves, and you will not like the gloves. They are lined with sheep's wool and they smell of a very old argument. Wear them before you open the lid, not after. Nobody has ever managed the second order twice.
+---
+HANDS WHERE MARIT CAN SEE THEM. She sits at the end of the room, between the two lamps, doing nothing, as a stone does nothing, and is aware of every finger. I once reached for a cup and she said my name.
+---
+I was not near the cup. I was near the thought of the cup.
+
+Quiet. He is thinking. This is not about Marit. This is about the heap, which is the room's real master, and which Hrodulf visits in the dark after the moot and stands before without moving. I dust.
+---
+I do not look. It is how we have arranged things.
+
+If you are kin, ask. If you are not, ask louder. If you are alone, say nothing, and take your hand off the lid, and I will come.
+[pt]
+COMO LIDAR COM A PRATA
+Notas para quem precisa carregá-la
+
+Rannveig, guardiã do cofre. Nada disto é meu. Contado a cada geada, duas vezes. Pó é permitido. Ferrugem não. A porta não está trancada. Essa é a tranca.
+---
+A PRATA vai no baú da esquerda, com luvas, e você não vai gostar das luvas. São forradas de lã de ovelha e cheiram a uma discussão muito antiga. Vista-as antes de abrir a tampa, não depois. Ninguém conseguiu a segunda ordem duas vezes.
+---
+MÃOS ONDE MARIT POSSA VER. Ela se senta no fim do cômodo, entre as duas lamparinas, sem fazer nada, como uma pedra não faz nada, e ciente de cada dedo. Uma vez estendi a mão para um copo e ela disse meu nome.
+---
+Eu não estava perto do copo. Estava perto da ideia do copo.
+
+Quieto. Ele está pensando. Isto não é sobre Marit. É sobre o monte, que é o verdadeiro senhor do cômodo, e que Hrodulf visita no escuro depois do Moot e fica diante dele sem se mexer. Eu espano.
+---
+Não olho. É como arranjamos as coisas.
+
+Se é parente, peça. Se não é, peça mais alto. Se está sozinho, não diga nada, tire a mão da tampa, e eu virei.
+
+=== seats  [seat]
+title: Seats of the Moot | Assentos do Moot
+author: Fenja, the quiet one | Fenja, a calada
+[en]
+SEATS OF THE MOOT
+Twelve logs, twelve people, as seen from the corner
+
+Fenja, the quiet one. Nobody asks the quiet one anything, so the quiet one sees. I sit by the draught and I write what the seats say, since the people never will.
+---
+MARIT, eldest. Her log is the oldest and is not worn, because she never leans on it. INGRUN, skald. Hers is polished by the harp. TORVALD, north ridge. Mud on the seat from the day he sat down, and nobody has cleaned it.
+---
+HILD, tally: her log has marks cut in the arm, one per vote, and she is out of arm. EIRIK, scout: always the edge of the seat, as if the log were the next thing he must cross. DAGNY, pelts: hair on everything.
+---
+NJAL, who watches the pass, sits facing the door. SIGRID, healer: sits low, to be near whoever is lowest. ORM, who hauls: his log is the only one that has been moved. FENJA, the quiet one: I will not describe my own seat. It is the draught.
+---
+ULF has no vote, and a seat. No one is without a place. RUNA speaks last. Her log is the nearest the door, so that the last word may be said on the way out.
+
+The twelfth log was twelve before I came. I do not know whose it was.
+[pt]
+ASSENTOS DO MOOT
+Doze troncos, doze pessoas, vistos do canto
+
+Fenja, a calada. Ninguém pergunta nada à calada, por isso a calada vê. Fico junto à corrente de ar e escrevo o que os assentos dizem, já que as pessoas nunca dirão.
+---
+MARIT, a mais velha. Seu tronco é o mais antigo e não está gasto, porque ela nunca se apoia. INGRUN, escalda. O dela é polido pela harpa. TORVALD, crista norte. Lama no assento desde o dia em que se sentou, e ninguém limpou.
+---
+HILD, conta: seu tronco tem marcas no braço, uma por voto, e ela ficou sem braço. EIRIK, batedor: sempre na beira do assento, como se o tronco fosse a próxima coisa que deve atravessar. DAGNY, peles: pelos em tudo.
+---
+NJAL, que vigia a passagem, senta de frente para a porta. SIGRID, curandeira: senta baixo, para ficar perto de quem estiver mais baixo. ORM, que carrega: seu tronco é o único que foi movido. FENJA, a calada: não descreverei meu assento. É a corrente de ar.
+---
+ULF não tem voto, e tem assento. Ninguém fica sem lugar. RUNA fala por último. Seu tronco é o mais perto da porta, para que a última palavra seja dita na saída.
+
+O décimo segundo tronco já era doze antes de eu chegar. Não sei de quem era.
+
+=== votes  [vote]
+title: Votes of the Winter | Os Votos do Inverno
+author: Hild, who keeps tally | Hild, que guarda a conta
+[en]
+VOTES OF THE WINTER
+Minutes, in the order of the frosts
+
+Hild, tally. A vote is a howl. I count the howls. Where a howl is missing, I count the silence, and I put it in the column where it sits.
+---
+FROST 1. For nine, against three. Nobody remembered the question. Marit did. She did not say.
+
+Send Eirik south. Passed. He went. Nobody asked what he would find; the reason for sending him was that no one would go otherwise.
+---
+Burn the hunters' cart. Passed, eleven to one. The one was Sigrid, who said that carts do not know who owns them. She was right. We burned it anyway, and she carried the ashes to the river.
+
+Spare the boy at the ford. Passed by a howl.
+---
+One. It was the quietest vote of the winter and the one that decided.
+
+War on the longhouse. Hrodulf: no. He did not howl and he did not rise. He said only that his cousins came on Friday. The Moot thought about it for a whole night, and then it was a Friday.
+---
+Winter rations by half. Passed. Nobody was happy. Everyone ate.
+
+Total: eleven votes. Lost: three. Won by the loudest: nine. Won by Marit saying nothing: two. I count the quiet ones as howls. I count the dead ones as nothing.
+---
+That is where my arithmetic fails, and I mean to fix it by spring.
+
+Next winter the silence of the dead gets a column of its own. Marit has said she will sign it.
+[pt]
+OS VOTOS DO INVERNO
+Atas, na ordem das geadas
+
+Hild, conta. Um voto é um uivo. Eu conto os uivos. Onde falta um uivo, conto o silêncio, e o ponho na coluna em que está.
+---
+GEADA 1. Nove a favor, três contra. Ninguém lembrava a pergunta. Marit sim. Não disse.
+
+Mandar Eirik ao sul. Aprovado. Foi. Ninguém perguntou o que acharia; o motivo de mandá-lo era que ninguém mais iria.
+---
+Queimar a carroça dos caçadores. Aprovado, onze a um. O um era Sigrid, que disse que carroças não sabem de quem são. Tinha razão. Queimamos mesmo assim, e ela levou as cinzas ao rio.
+
+Poupar o menino do vau. Aprovado por um uivo.
+---
+Um. Foi o voto mais quieto do inverno e o que decidiu.
+
+Guerra à casa comprida. Hrodulf: não. Não uivou nem se levantou. Disse só que seus primos vinham na sexta. O Moot pensou a noite inteira, e depois era sexta.
+---
+Ração de inverno pela metade. Aprovado. Ninguém ficou contente. Todos comeram.
+
+Total: onze votos. Perdidos: três. Ganhos pelo mais alto: nove. Ganhos por Marit calada: dois. Conto os quietos como uivos. Conto os mortos como nada.
+---
+É aí que minha aritmética falha, e pretendo corrigir até a primavera.
+
+No próximo inverno o silêncio dos mortos terá uma coluna própria. Marit disse que assinará.
+
+=== flower  [livtok]
+title: One Flower a Year | Uma Flor por Ano
+author: Dagny, who keeps the pelts | Dagny, que guarda as peles
+[en]
+ONE FLOWER A YEAR
+A pelt-keeper's note, not for the Moot
+
+Dagny, pelts. I have kept this out of the tally because it is not pelts and not meat. It is a flower.
+---
+Liv. Four months. She smelled of milk and smoke. That is all I will say about her, and it is more than the pack allows, and I say it here because a book is a safe place for a short sentence.
+
+One flower a year, never two.
+---
+It goes on the cairn by the wall, in the spring, on the first morning without frost. It is whatever grows nearest. This year a yellow one, small, with a stalk like a pin.
+
+Never two: a second flower would mean someone had forgotten the first.
+---
+Hrodulf lifts her cairn each spring. Once. He is alone. I watch from the pelt-room, because no one is allowed to watch, and from the pelt-room I am not watching, I am counting hides. He lifts it with one hand, and holds it, and sets it down exactly where it was.
+---
+He can lift the others as if they were bread. This one he lifts as if it were water he could spill. I put the flower down after he has gone. I do not look at it. I count the pelts again. There are always eleven.
+[pt]
+UMA FLOR POR ANO
+Nota de uma guardiã de peles, não para o Moot
+
+Dagny, peles. Deixei isto fora da contagem porque não é pele nem carne. É uma flor.
+---
+Liv. Quatro meses. Cheirava a leite e fumaça. Isso é tudo o que direi dela, e é mais do que a alcateia permite, e digo aqui porque um livro é um lugar seguro para uma frase curta.
+
+Uma flor por ano, nunca duas.
+---
+Vai no monte de pedras junto à parede, na primavera, na primeira manhã sem geada. É o que crescer mais perto. Este ano uma amarela, pequena, de haste como um alfinete.
+
+Nunca duas: uma segunda flor significaria que alguém esqueceu a primeira.
+---
+Hrodulf ergue o monte dela a cada primavera. Uma vez. Está sozinho. Observo da sala de peles, porque ninguém pode observar, e da sala de peles não observo, conto couros. Ele a ergue com uma mão, e a segura, e a pousa exatamente onde estava.
+---
+Os outros ele ergue como se fossem pão. Este ergue como se fosse água que pudesse derramar. Ponho a flor depois que ele se vai. Não olho. Conto as peles de novo. Há sempre onze.
+
+=== tunnels  [tun]
+title: Tunnel Marks | Marcas dos Túneis
+author: Eirik the Scout | Eirik, o Batedor
+[en]
+TUNNEL MARKS
+A scout's guide to the passages
+
+Eirik, scout. Marked by Eirik: safe to here. The deeper, the older. I scratch each sign with the left claw so that I will know my own work in the dark.
+---
+LEFT: the Moot. RIGHT: the larder. Wipe your boots. We mean it. Quiet: pups sleep ahead. Smoke ahead: somebody is cooking, and if it is Bodil, bring a bowl.
+
+This way to the Taken. Hats off.
+---
+WATER AHEAD. Do not drink. It is not poison. It is only old, and has views. Two howls means turn back. I once heard three in the dark and could not tell which way home was, so I stayed where I was and sang until the third howl was mine.
+---
+SILVER HAS BEEN THIS WAY. Stay low. The mark is a scratch like a snapped branch. If you see it fresh, do not follow it and do not rub it out. Tell Njal. The winter tally shows three hunters, and they came by this passage.
+---
+Four howls were never agreed. I howled them anyway. The pack stood still and listened to the cave, and I learned that a tunnel is a very good listener and a very bad friend.
+
+Mind your head. Mind your tail.
+[pt]
+MARCAS DOS TÚNEIS
+Guia de um batedor para as passagens
+
+Eirik, batedor. Marcado por Eirik: seguro até aqui. Quanto mais fundo, mais antigo. Risco cada sinal com a garra esquerda para reconhecer meu trabalho no escuro.
+---
+ESQUERDA: o Moot. DIREITA: a despensa. Limpe as botas. Falamos sério. Silêncio: filhotes dormem adiante. Fumaça adiante: alguém cozinha, e se for Bodil, leve uma tigela.
+
+Por aqui aos Tomados. Chapéus fora.
+---
+ÁGUA ADIANTE. Não beba. Não é veneno. É só velha, e tem opiniões. Dois uivos significa volte. Uma vez ouvi três no escuro e não soube que lado era casa, então fiquei onde estava e cantei até que o terceiro uivo fosse meu.
+---
+A PRATA PASSOU POR AQUI. Fique baixo. A marca é um risco como galho quebrado. Se a vir fresca, não siga e não apague. Avise Njal. A tabela do inverno mostra três caçadores, e vieram por esta passagem.
+---
+Quatro uivos nunca foram combinados. Uivei assim mesmo. A alcateia parou e escutou a caverna, e aprendi que um túnel é um ótimo ouvinte e um péssimo amigo.
+
+Cuidado com a cabeça. Cuidado com a cauda.
+
+=== silverlaw  [war living]
+title: The Law at the Stone | A Lei da Pedra
+author: Svala, stone-warden | Svala, guarda da pedra
+[en]
+THE LAW AT THE STONE
+What is left outside the den
+
+Svala, stone-warden. Past this stone the pack hears you. Silver in the den? Leave it at the stone. I have a bowl for it. I have six bowls, in fact.
+---
+One at a time. Never the young. That is the whole rule for how a stranger may enter. I do not know what the young have done to be excluded, except that they are the thing we will not risk.
+---
+Clean bones mean a clean hunt.
+
+WHOEVER HOLDS THE STICK holds the floor. I have held it. It is lighter than it looks, and has been polished by hands of wolves who wanted to be heard and did not manage it.
+---
+THE BOWLS. One for silver, one for iron, one for stakes, one for grudges. The fifth is for the stranger's own shame. It is always empty and I have not once seen it used. The sixth is for whatever a stranger decides to bring that I did not expect.
+---
+Last winter a man left a harp in the sixth bowl and walked away. Ingrun tuned it and has not given it back. She says the harp walked in. She says that is how we know.
+[pt]
+A LEI DA PEDRA
+O que se deixa fora da toca
+
+Svala, guarda da pedra. Depois desta pedra a alcateia ouve você. Prata na toca? Deixe na pedra. Tenho uma tigela para isso. Na verdade tenho seis tigelas.
+---
+Um de cada vez. Nunca os jovens. Essa é toda a regra de como um estranho pode entrar. Não sei o que os jovens fizeram para ficar de fora, exceto que são a coisa que não arriscaremos.
+---
+Ossos limpos significam caça limpa.
+
+QUEM SEGURA O BASTÃO tem a palavra. Já o segurei. É mais leve do que parece, e foi polido por mãos de lobos que queriam ser ouvidos e não conseguiram.
+---
+AS TIGELAS. Uma para prata, uma para ferro, uma para estacas, uma para rancores. A quinta é para a própria vergonha do estranho. Está sempre vazia e nunca a vi usada. A sexta é para o que um estranho decidir trazer e eu não esperava.
+---
+No inverno passado um homem deixou uma harpa na sexta tigela e foi embora. Ingrun a afinou e não a devolveu. Diz que a harpa entrou sozinha. Diz que é assim que sabemos.
+
+=== hides  [scroll]
+title: The Rolled Hides | Os Couros Enrolados
+author: Ingrun the Skald | Ingrun, a Escalda
+[en]
+THE ROLLED HIDES
+Index of what the Moot has painted
+
+Ingrun, skald. Hides of the Moot, rolled. Ask Ingrun.
+---
+This is the asking: here is what is on each, so that a person need not unroll the heavy ones and learn what they would rather not. THE FIRST HIDE is red and small. It records the river, which was the first war.
+---
+We were right. The paint has darkened and the river has moved.
+
+THE SECOND HIDE is a pup, in outline, taken. It is the hide I unroll most often and the one I least wish to.
+---
+THE THIRD HIDE is blank. It was left blank on purpose by the Moot, by a vote of no howls at all. It is the heaviest hide in the rack. It is not the paint that weighs. I have rolled and unrolled it, and the weight changes by the season.
+---
+THE LAST HIDE is the list of those who kept the promise of Friday: the long peace between the den and the longhouse. It is very long. It begins with Marit and Hrodulf and has a place at the bottom for a name that nobody has yet been brave enough to paint.
+---
+If I am asked to sing, I sing the first hide. If I am asked to explain, I sing the second. If I am asked about the third, I put the harp down and say what I say to the pool: that is for the one who comes next.
+[pt]
+OS COUROS ENROLADOS
+Índice do que o Moot pintou
+
+Ingrun, escalda. Couros do Moot, enrolados. Pergunte a Ingrun.
+---
+Esta é a pergunta: eis o que há em cada um, para que ninguém precise desenrolar os pesados e saber o que preferia não saber. O PRIMEIRO COURO é vermelho e pequeno. Registra o rio, que foi a primeira guerra.
+---
+Tínhamos razão. A tinta escureceu e o rio mudou de lugar.
+
+O SEGUNDO COURO é um filhote, em contorno, levado. É o couro que mais desenrolo e o que menos queria.
+---
+O TERCEIRO COURO está em branco. Foi deixado em branco de propósito pelo Moot, por uma votação sem nenhum uivo. É o couro mais pesado do suporte. Não é a tinta que pesa. Já o enrolei e desenrolei, e o peso muda com a estação.
+---
+O ÚLTIMO COURO é a lista dos que cumpriram a promessa de sexta: a longa paz entre a toca e a casa comprida. É muito longo. Começa com Marit e Hrodulf e tem um lugar no fim para um nome que ninguém foi corajoso o bastante para pintar.
+---
+Se me pedirem para cantar, canto o primeiro couro. Se me pedirem para explicar, canto o segundo. Se me perguntarem do terceiro, largo a harpa e digo o que digo ao poço: isso é para quem vier a seguir.
+
+=== hearth  [holy]
+title: The Stick and the Hearth | O Bastão e a Lareira
+author: Gudmund the Stick-keeper | Gudmund, guardião do bastão
+[en]
+THE STICK AND THE HEARTH
+Evening rules of the den
+
+Gudmund, stick-keeper. Mind your head. Mind your tail. Whoever holds the stick holds the floor, and whoever holds the floor feeds the fire. That is the economy of the den.
+---
+THE STICK is birch, a forearm long, and was cut by Marit in a year when she was young enough to think that a stick would solve anything. It has solved a very great deal. It is kept by the hearth on a pair of antlers and is put into a hand, never thrown.
+---
+THE FIRE. Low in the evenings, so that the smoke does not carry, and so the pups are not startled. A wolf who builds it high is asked why. If the answer is "I was cold," he is given a blanket. If the answer is "I wanted to see," he is given a place at the front.
+---
+THE HEARTH-WORD. When the stick has gone round, the last to hold it says: "Heard." The den says it back. Nothing is decided at the hearth. But a thing said there cannot be unsaid, and so we are careful.
+---
+I have held the stick for thirty winters, and said four things.
+
+When I am gone the stick goes to whoever is nearest. It will be somebody who did not expect it, which is how I know it is right.
+[pt]
+O BASTÃO E A LAREIRA
+Regras da noite na toca
+
+Gudmund, guardião do bastão. Cuidado com a cabeça. Cuidado com a cauda. Quem segura o bastão tem a palavra, e quem tem a palavra alimenta o fogo. Essa é a economia da toca.
+---
+O BASTÃO é de bétula, do comprimento de um antebraço, e foi cortado por Marit num ano em que era jovem o bastante para achar que um bastão resolveria qualquer coisa. Resolveu muitíssima coisa. Fica junto à lareira num par de chifres e é posto em uma mão, nunca atirado.
+---
+O FOGO. Baixo à noite, para que a fumaça não carregue, e para os filhotes não se assustarem. Quem o ergue é perguntado por quê. Se a resposta é "eu tinha frio", recebe uma coberta. Se é "eu queria ver", recebe um lugar na frente.
+---
+A PALAVRA DA LAREIRA. Quando o bastão deu a volta, o último a segurá-lo diz: "Ouvido." A toca responde igual. Nada se decide na lareira. Mas o que se diz ali não se desdiz, e por isso somos cuidadosos.
+---
+Segurei o bastão por trinta invernos, e disse quatro coisas.
+
+Quando eu me for, o bastão vai para quem estiver mais perto. Será alguém que não esperava, e é assim que sei que está certo.

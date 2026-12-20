@@ -1,0 +1,199 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/castle/chancery"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Left at the Gatehouse",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.silver.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.silver.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.silver.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.silver.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.silver.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.silver.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.silver.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Silent Drill",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.drill.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.drill.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.drill.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.drill.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.drill.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.drill.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.drill.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Chancery Outbook",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.letters.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.letters.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.letters.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Keeping the Cold",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.cold.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cold.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cold.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cold.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cold.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.cold.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.cold.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

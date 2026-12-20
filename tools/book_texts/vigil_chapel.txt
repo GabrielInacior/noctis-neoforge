@@ -1,0 +1,102 @@
+# Vigil Chapel (Overworld, Dawn Order): a tiny chapel where a knight stands one candle for one name (docs/LORE.md section 13: Brother Tobias, nine candles). The one innocent among 3,008 and eight nights the Order did not read twice.
+# Two short volumes: the chandler who remakes the wax, and the lay-brother who keeps the door.
+
+=== wax  [holy]
+title: The Wax Book | O Livro da Cera
+author: Chandler Mora Quince | Velaria Mora Quince
+[en]
+THE WAX BOOK
+Where the candles come from, and go
+
+Mora Quince, chandler. One candle, one name. A knight stands until it is short, and the stub comes back to me. I melt it, pour it, and wick it again. Nothing is wasted. Everything is remembered.
+---
+THE POURING. I work in the back room at dawn, when the chapel is empty. I do not know the names. The knights do not say them aloud, and the Order has asked me, kindly, never to ask. I ask the wax. It does not answer. It is a patient listener.
+---
+Each stub weighs a little different. Some are cold. Some are warm for an hour.
+
+THE NINE. There are nine candles in the great rack, and I make them separately, from nine different pots.
+---
+One is of beeswax, clean and white. Eight are tallow, grey and soft. I was told why when I came.
+
+The beeswax is for the innocent. The tallow is for the nights nobody read twice.
+---
+THE ODDITY. Last winter I counted the stubs returned. There were ten. I had poured nine. The tenth was small, white, and hard as stone, with a wick that had never burned.
+---
+I put it in the pot. It would not melt. I took it out and set it on the rack, at the end, and the next knight took it up without a word.
+
+Do not sit. Watch. The chapel says it at the door and I say it at the pot.
+---
+Whoever holds a candle for a name is doing the only work this Order cannot do by reading twice.
+[pt]
+O LIVRO DA CERA
+De onde vêm as velas, e para onde vão
+
+Mora Quince, velaria. Uma vela, um nome. O cavaleiro fica de pé até ela encurtar, e o toco volta para mim. Derreto, vazo e ponho pavio de novo. Nada se perde. Tudo se lembra.
+---
+O VAZAMENTO. Trabalho no fundo ao amanhecer, quando a capela está vazia. Não sei os nomes. Os cavaleiros não os dizem em voz alta, e a Ordem me pediu, com gentileza, que nunca pergunte. Pergunto à cera. Ela não responde. É uma ouvinte paciente.
+---
+Cada toco pesa um pouco diferente. Alguns são frios. Alguns ficam mornos por uma hora.
+
+AS NOVE. Há nove velas no suporte grande, e faço-as separadas, em nove panelas.
+---
+Uma é de cera de abelha, limpa e branca. Oito são de sebo, cinzentas e moles. Disseram-me por quê quando cheguei.
+
+A de abelha é para o inocente. As de sebo são para as noites em que ninguém leu duas vezes.
+---
+A ESTRANHEZA. No inverno passado contei os tocos devolvidos. Eram dez. Eu tinha vazado nove. O décimo era pequeno, branco, duro como pedra, com um pavio que nunca ardeu.
+---
+Pus na panela. Não derreteu. Tirei e o coloquei no suporte, no fim, e o cavaleiro seguinte o pegou sem uma palavra.
+
+Não sente. Vigie. A capela diz isso na porta e eu digo na panela.
+---
+Quem segura uma vela por um nome faz o único trabalho que esta Ordem não pode fazer lendo duas vezes.
+
+=== door  [hall]
+title: Rule of the Door | Regra da Porta
+author: Lay-brother Cadoc Mere | Irmão leigo Cadoc Mere
+[en]
+RULE OF THE DOOR
+Kept at the vigil chapel, by the one who opens it
+---
+Cadoc Mere, lay-brother. Knock softly. Someone is watching. Leave your weapon at the door. Not your doubt. I keep the door and the doubt is the only thing I have ever been asked to let in.
+---
+THE KNOCK. A knight knocks once. I open. If he knocks twice I do not, because the second knock is a man who has stopped being sure he should be here, and he is best left alone to decide.
+
+Most come back.
+---
+I leave a lantern in the porch for those who need to try again.
+
+THE RACK by the door holds swords, daggers, one very long staff, and once a frying pan, left by a knight who did not wish to say what he had been cooking.
+---
+The weapons are returned afterwards. The frying pan was not asked for.
+
+It is still there. The Order does not discuss it.
+
+THE CHAPEL has no benches.
+---
+Do not sit. Watch. A knight who sits will sleep, and a vigil that is slept is a name left alone in the dark. I have woken eleven. I do it with a hand on the shoulder and a whisper: "Whose?" They answer, and stand.
+---
+WHAT I HEAR. Nothing. I have been three years at this door and have never heard a name spoken in the chapel. Only, at the end, the sound of the knight setting down the stub, which is a very small sound, like a coin laid on a table by someone who does not expect change.
+[pt]
+REGRA DA PORTA
+Mantida na capela da vigília, por quem a abre
+---
+Cadoc Mere, irmão leigo. Bata de leve. Alguém está vigiando. Deixe a arma na porta. Não a dúvida. Guardo a porta, e a dúvida é a única coisa que me pediram para deixar entrar.
+---
+A BATIDA. O cavaleiro bate uma vez. Eu abro. Se bate duas, não abro, porque a segunda batida é de um homem que deixou de ter certeza de que deve estar aqui, e é melhor deixá-lo sozinho para decidir.
+
+A maioria volta.
+---
+Deixo uma lanterna no pórtico para quem precisa tentar de novo.
+
+O SUPORTE junto à porta guarda espadas, adagas, um cajado muito longo e, uma vez, uma frigideira, deixada por um cavaleiro que não quis dizer o que cozinhava.
+---
+As armas são devolvidas depois. A frigideira ninguém pediu.
+
+Continua lá. A Ordem não discute.
+
+A CAPELA não tem bancos.
+---
+Não sente. Vigie. Cavaleiro que senta dorme, e vigília dormida é um nome largado no escuro. Acordei onze. Faço com uma mão no ombro e um sussurro: "De quem?" Eles respondem, e se levantam.
+---
+O QUE OUÇO. Nada. Estou há três anos nesta porta e nunca ouvi um nome dito na capela. Só, no fim, o som do cavaleiro pousando o toco, que é um som muito pequeno, como uma moeda posta numa mesa por quem não espera troco.

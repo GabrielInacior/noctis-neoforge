@@ -1,0 +1,208 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/room_treasury"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "What the Key Opens",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.pilgrim.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.pilgrim.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.pilgrim.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.pilgrim.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.pilgrim.5"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.pilgrim.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.pilgrim.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.pilgrim.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Door-Clerk's Roll",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.visitors.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.visitors.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.visitors.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.visitors.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.visitors.5"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.visitors.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.visitors.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.visitors.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Roll of the Gate-Keepers",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.keepers.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.keepers.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.keepers.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.keepers.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.keepers.5"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.keepers.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.keepers.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.keepers.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Drill of the Draugr",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.1"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.2"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.3"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.4"
+          },
+          {
+           "translate": "noctis.misc.vharn_citadel.vol.drill.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.vharn_citadel.vol.drill.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.vharn_citadel.vol.drill.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+# Ivory Keep (Gehena/Overworld, the Pale Dynasty): the keep of the living under Baba Rada's house, held by her Regent. Steward Ilse Marrow keeps the Rent Roll of forty households; rent is paid in what comes for them. Rada's secret: the last of her blood who breathes leaves a heel of bread on the cellar step (docs/LORE.md sections 5, 13).
+# Voices: a doorward, a roof-counter, a keeper on the architecture of silence, the ledger-keeper, a chandler, a baker.
+
+=== knock  [hall]
+title: The Doorward's Book | O Livro da Porteira
+author: Doorward Ysmay Cole | Porteira Ysmay Cole
+[en]
+THE DOORWARD'S BOOK
+Ivory Keep, the outer door
+
+Ysmay Cole. Knock twice. We know who is asleep. Strangers, wipe your feet: the sleepers are light.
+---
+THE KNOCK is two, never one, never three. One is a thief, I am told, and three is something that has learned to knock. Two is a neighbour. I have opened the door at one and at three and the visitors were all very polite, and we have all been very careful since.
+---
+WHAT I ASK. "Who are you here for?" Not "who are you." The keep does not care what you are. It cares who you are here for, because someone below is asleep, and we hold to that. Some say a name. Some say a trade.
+---
+One said "my own bad conscience" and was shown to the third bench.
+
+THE FLOOR is felt-lined and the soles of my shoes are too. Doors below are never locked and never opened. I use the word below with some care.
+---
+I have been down once. I did not open any of them. I was thanked at the stair, by someone who was not there.
+
+LAST WEEK a man knocked twice, and I opened, and nobody was at the door. On the step lay a heel of bread.
+---
+I know the custom: it is Rada's house, and the bread is for the house. I took it in. Within the hour a tall woman came and asked, in great embarrassment, if she might have it back.
+[pt]
+O LIVRO DA PORTEIRA
+Fortaleza de Marfim, a porta externa
+
+Ysmay Cole. Bata duas vezes. Sabemos quem dorme. Estranhos, limpem os pés: os que dormem têm o sono leve.
+---
+A BATIDA é duas, nunca uma, nunca três. Uma é ladrão, dizem-me, e três é algo que aprendeu a bater. Duas é um vizinho. Já abri a porta numa e na outra e os visitantes foram muito educados, e todos temos sido muito cuidadosos desde então.
+---
+O QUE PERGUNTO. "Para quem veio?" Não "quem é você." A fortaleza não se importa com o que você é. Importa-se com quem você vem ver, porque alguém lá embaixo dorme, e nos atemos a isso. Uns dizem um nome. Uns dizem um ofício.
+---
+Um disse "minha própria má consciência" e foi levado ao terceiro banco.
+
+O CHÃO é forrado de feltro e as solas dos meus sapatos também. As portas de baixo nunca são trancadas e nunca são abertas. Uso a palavra baixo com algum cuidado.
+---
+Desci uma vez. Não abri nenhuma. Agradeceram-me na escada, alguém que não estava lá.
+
+SEMANA PASSADA um homem bateu duas vezes, abri, e não havia ninguém. No degrau jazia uma ponta de pão.
+---
+Conheço o costume: é a casa de Rada, e o pão é para a casa. Levei para dentro. Em uma hora veio uma mulher alta e perguntou, muito sem jeito, se podia tê-lo de volta.
+
+=== roofs  [hall]
+title: The Roof Count | A Contagem dos Telhados
+author: Roof-counter Anwen Thole | Contadora de Telhados Anwen Thole
+[en]
+THE ROOF COUNT
+A survey from the top of the keep
+
+Anwen Thole, roof-counter. The Steward counts rooftops, not heads. Forty households, forty reasons to be quiet. I count what she does not name.
+---
+FROM THE ROOF of the tallest tower I can see the town and its roofs. Slate, thatch, tile, a few of turf. Each of the forty has a small white mark under the ridge, chalked once a year. It is not a house number.
+---
+It is a promise that someone is in.
+
+THE METHOD. At dawn and at dusk I walk the parapet and count the chimneys that smoke. If the number is forty, I write "quiet."
+---
+If the number is thirty-nine, I write "quiet" and I tell the Steward, and by nightfall the thirty-ninth is smoking again, and nobody asks me what was done.
+---
+ONE ROOF I do not count. It is the forty-first, a small one at the end of the lane, whose chimney smokes in all weathers. It is not in the Roll. It is never chalked. I asked Steward Marrow whose it is, and she said, "The one that is paid in advance."
+---
+THE KEEP is quiet so that the houses can sleep. I think of myself as the lid on a pot, and I am content. At night the town spreads below like a held breath. I have never known it to let it out. I do not think I should like to be on the roof if it did.
+[pt]
+A CONTAGEM DOS TELHADOS
+Um levantamento do alto da fortaleza
+
+Anwen Thole, contadora de telhados. A Mordoma conta telhados, não cabeças. Quarenta casas, quarenta razões para ficar quieto. Eu conto o que ela não nomeia.
+---
+DO TOPO da torre mais alta vejo a cidade e seus telhados. Ardósia, palha, telha, alguns de turfa. Cada um dos quarenta tem uma pequena marca branca sob a cumeeira, riscada a giz uma vez por ano. Não é um número de casa.
+---
+É uma promessa de que há alguém dentro.
+
+O MÉTODO. Ao amanhecer e ao anoitecer ando pelo parapeito e conto as chaminés que fumegam. Se o número é quarenta, escrevo "quieto."
+---
+Se é trinta e nove, escrevo "quieto" e aviso a Mordoma, e antes do anoitecer a trigésima nona está fumegando de novo, e ninguém me pergunta o que foi feito.
+---
+UM TELHADO não conto. É o quadragésimo primeiro, um pequeno no fim da viela, cuja chaminé fumega com qualquer tempo. Não está no Rol. Nunca é riscado a giz. Perguntei à Mordoma Marrow de quem é, e ela disse: "O que é pago adiantado."
+---
+A FORTALEZA é quieta para que as casas possam dormir. Penso em mim como a tampa de uma panela, e estou contente. À noite a cidade se estende lá embaixo como um fôlego contido. Nunca soube que o soltasse. Não creio que gostaria de estar no telhado se soltasse.
+
+=== silence  [hall]
+title: An Architecture of Silence | Uma Arquitetura do Silêncio
+author: Keeper Halric Dene | Guardião Halric Dene
+[en]
+AN ARCHITECTURE OF SILENCE
+Notes on the building of the keep, by one who keeps it
+---
+Halric Dene, keeper. We were told to wait. We have waited well. This is the account of how a building waits, so that whoever follows me may do it at least as well.
+---
+THE WALLS are of pale stone, thick, with no windows on the lower storeys. The floors are felted and the stairs are cushioned at the tread.
+---
+The doors are hung on leather, not iron. The keep was built not to keep things out but to keep sound in, and that was the harder task.
+---
+THE KEEP IS QUIET so that the houses can sleep. I have not stated it better, and I will not try. The houses are not here, but they lie under the keep as a sleeper lies under a blanket, and the blanket must be heavy enough to stay on without waking him.
+---
+THE WINDOWS above are shut. Please keep them so. I once opened one for the air and the whole west wing woke into a small and awful stillness, the kind that follows a question. I shut it. The air has been bad ever since, and I find that I do not mind.
+---
+IF A VISITOR asks what we guard, say: the sleepers, not the stones. The stones guard themselves. They are very old and have a great deal of practice. And if the visitor asks who the sleepers are, say that the Steward has the Roll, and then change the subject to the weather.
+[pt]
+UMA ARQUITETURA DO SILÊNCIO
+Notas sobre a construção da fortaleza, por quem a guarda
+---
+Halric Dene, guardião. Fomos mandados esperar. Esperamos bem. Este é o relato de como um edifício espera, para que quem me suceder o faça ao menos tão bem.
+---
+AS PAREDES são de pedra pálida, grossas, sem janelas nos andares baixos. Os pisos são de feltro e as escadas almofadadas no degrau.
+---
+As portas são penduradas em couro, não em ferro. A fortaleza foi construída não para manter coisas fora, mas para manter o som dentro, e essa foi a tarefa mais difícil.
+---
+A FORTALEZA É QUIETA para que as casas possam dormir. Não disse melhor, e não vou tentar. As casas não estão aqui, mas jazem sob a fortaleza como um dorminhoco sob um cobertor, e o cobertor deve ser pesado o bastante para ficar sem o acordar.
+---
+AS JANELAS de cima estão fechadas. Por favor, mantenha-as assim. Uma vez abri uma por causa do ar e a ala oeste toda despertou numa pequena e terrível quietude, do tipo que segue uma pergunta. Fechei. O ar está ruim desde então, e acho que não me importo.
+---
+SE UM VISITANTE perguntar o que guardamos, diga: os que dormem, não as pedras. As pedras se guardam sozinhas. São muito velhas e têm muita prática. E se o visitante perguntar quem dorme, diga que a Mordoma tem o Rol, e mude de assunto para o tempo.
+
+=== ledgers  [study]
+title: Ledgers of the Living | Livros-Caixa dos Vivos
+author: Ledger-keeper Sedgewick Plume | Guarda-livros Sedgewick Plume
+[en]
+LEDGERS OF THE LIVING
+The library of the Steward, shelf one
+
+Sedgewick Plume, ledger-keeper. Each name a roof. Read in silence: the paper is older than you.
+---
+HOW A LEDGER IS KEPT. A household is entered by its roof, not by its name, and by its trade only if it asks. The columns read: roof, hearth, rent, and what came. The last column is the longest. It is the only one that is ever added to.
+---
+EXAMPLE, copied with leave. Roof nine, a cooper's. Rent: one winter. What came: a magistrate, drunk, on the third night, who was found in the morning on the wrong side of the river with no memory of the stairs. Paid in full. Paid quietly.
+---
+ANOTHER. Roof twenty-two, a widow's. What came: two brothers with a hook. They were walked back to the road. One has since become a priest. The other is the sexton of a quiet village, and writes, once a year, a short thank-you note on plain paper which I file under Received.
+---
+THE RULE of the ledger is that nothing is ever struck out. A household that leaves is entered "gone." A household that is lost is entered "lost." A household that is forgotten is entered "forgotten," and the entry is allowed to fade, and I may not renew the ink. It has happened once.
+---
+It is the saddest page in the shelf.
+[pt]
+LIVROS-CAIXA DOS VIVOS
+A biblioteca da Mordoma, prateleira um
+
+Sedgewick Plume, guarda-livros. Cada nome um telhado. Leia em silêncio: o papel é mais velho que você.
+---
+COMO SE MANTÉM UM LIVRO. Uma casa é registrada pelo telhado, não pelo nome, e pelo ofício só se pedir. As colunas dizem: telhado, lareira, aluguel, e o que veio. A última coluna é a mais longa. É a única que sempre recebe acréscimos.
+---
+EXEMPLO, copiado com licença. Telhado nove, de um tanoeiro. Aluguel: um inverno. O que veio: um magistrado, bêbado, na terceira noite, achado de manhã do lado errado do rio sem memória da escada. Pago por inteiro. Pago em silêncio.
+---
+OUTRO. Telhado vinte e dois, de uma viúva. O que veio: dois irmãos com um gancho. Foram reconduzidos à estrada. Um virou padre. O outro é sacristão de um vilarejo quieto, e escreve, uma vez por ano, um curto bilhete de agradecimento em papel simples que arquivo em Recebido.
+---
+A REGRA do livro é que nada jamais é riscado. Uma casa que parte é registrada "partiu." Uma casa que se perde é registrada "perdida." Uma casa que é esquecida é registrada "esquecida," e a entrada pode desbotar, e não posso renovar a tinta. Aconteceu uma vez.
+---
+É a página mais triste da prateleira.
+
+=== candles  [holy store]
+title: A Candle for Each Door | Uma Vela para Cada Porta
+author: Chandler Isaure Dunn | Velista Isaure Dunn
+[en]
+A CANDLE FOR EACH DOOR
+The chandler's book
+
+Isaure Dunn, chandler. Bread, salt, candles, in that order. A candle for each door we kept shut.
+---
+HOW MANY. Forty doors below, forty candles. They are tallow with a thread of white wax, and they are lit only when the door is tested. I carry them down in a basket the size of a child's coffin, and I lay them on the lowest step of each stair, unlit.
+---
+A DOOR IS TESTED when a man in the town begins to dream badly. Then the Steward sends for me, and I light that door's candle, and I say nothing, and the dreaming stops. I do not know how this works. I have a theory.
+---
+I think the candle is for us, and the door is only a witness.
+
+SALT goes on the sill. Bread goes on the step. The order is not arbitrary: salt keeps out, bread invites in, and the household wants the right things to meet in the right sequence.
+---
+I once reversed them and an entire street woke up hungry.
+
+THE LAST CANDLE in the basket has no door. I light it nightly, in the chapel, by the empty niche, for the one door we did not know to keep. It burns very low. It has never gone out.
+---
+On the nights I am too tired, I find it burning anyway.
+[pt]
+UMA VELA PARA CADA PORTA
+O livro da velista
+
+Isaure Dunn, velista. Pão, sal, velas, nessa ordem. Uma vela para cada porta que mantivemos fechada.
+---
+QUANTAS. Quarenta portas abaixo, quarenta velas. São de sebo com um fio de cera branca, e só se acendem quando a porta é testada. Levo-as numa cesta do tamanho de um caixão de criança, e deposito no degrau mais baixo de cada escada, apagadas.
+---
+UMA PORTA É TESTADA quando um homem da cidade começa a sonhar mal. Então a Mordoma manda me chamar, acendo a vela daquela porta, não digo nada, e o sonho cessa. Não sei como funciona. Tenho uma teoria.
+---
+Acho que a vela é para nós, e a porta é só testemunha.
+
+O SAL vai no peitoril. O pão vai no degrau. A ordem não é arbitrária: sal afasta, pão convida, e a casa quer que as coisas certas se encontrem na sequência certa.
+---
+Uma vez as inverti e uma rua inteira acordou com fome.
+
+A ÚLTIMA VELA da cesta não tem porta. Acendo-a toda noite, na capela, junto ao nicho vazio, pela porta que não soubemos guardar. Queima muito baixo. Nunca apagou.
+---
+Nas noites em que estou cansada demais, acho-a acesa assim mesmo.
+
+=== bread  [hall crypt]
+title: The Heel of Bread | A Ponta de Pão
+author: Baker Joss Fennick | Padeiro Joss Fennick
+[en]
+THE HEEL OF BREAD
+A baker's account
+
+Joss Fennick, baker. A heel of bread on the cellar step. Bread is left. Do not ask who takes it.
+---
+I BAKE FOR THE KEEP, and I bake one loaf more than the keep needs. I was told this at my first week, by the Steward, in a voice I have since tried and failed to imitate: "One loaf more. The heel is not yours, and the loaf is not mine." I have done it for thirty years.
+---
+THE STEP is the cellar's top stair, worn hollow. Each night at the third bell I cut the heel from the extra loaf and set it there, with the cut face upward. Each morning it is gone. Once I heard, behind the cellar door, a very careful sound of chewing.
+---
+WHO TAKES IT I will not say, for the same reason I do not look. There is a line in the Rule: the last of the blood who breathes is not to be watched. She is to be fed, and she is to be left to wonder, in private, whether she is fed out of kindness or out of duty. I do it out of both.
+---
+IF YOU ARE READING THIS and you are she: the bread is good. The flour is from the south mill, and the heel has always been the best part. It is yours. It was always yours. The rest of us are only baking for the house you kept.
+[pt]
+A PONTA DE PÃO
+O relato de um padeiro
+
+Joss Fennick, padeiro. Uma ponta de pão no degrau da adega. Pão é deixado. Não pergunte quem leva.
+---
+ASSO PARA A FORTALEZA, e asso um pão a mais do que a fortaleza precisa. Disseram-me na primeira semana, a Mordoma, com uma voz que desde então tento imitar e não consigo: "Um pão a mais. A ponta não é sua, e o pão não é meu." Faço isso há trinta anos.
+---
+O DEGRAU é o primeiro da adega, gasto em concha. Toda noite, no terceiro sino, corto a ponta do pão extra e a ponho ali, com a face cortada para cima. Toda manhã sumiu. Uma vez ouvi, atrás da porta da adega, um som muito cuidadoso de mastigação.
+---
+QUEM LEVA não direi, pela mesma razão por que não olho. Há uma linha na Regra: a última do sangue que respira não deve ser vigiada. Deve ser alimentada, e deixada a imaginar, em particular, se é alimentada por gentileza ou por dever. Eu faço por ambos.
+---
+SE VOCÊ ESTÁ LENDO ISTO e é ela: o pão é bom. A farinha é do moinho do sul, e a ponta sempre foi a melhor parte. É sua. Sempre foi sua. O resto de nós só assa para a casa que você guardou.

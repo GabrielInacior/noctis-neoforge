@@ -1,0 +1,199 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/plague_asylum_vault"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Orders for the Night Nurses",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.night.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.night.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Letters Read Twice",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.post.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.post.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rounds of the Asylum",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.rounds.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.rounds.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Slate of Bed 14",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.slate.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.slate.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.slate.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.slate.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.slate.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.slate.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.slate.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
