@@ -22,11 +22,14 @@ import org.lwjgl.glfw.GLFW;
 @Mod(value = "noctis", dist = Dist.CLIENT)
 public final class AtlasMod {
   static final KeyMapping COMPASS = new KeyMapping("key.noctis.compass", GLFW.GLFW_KEY_O, NoctisClient.CATEGORY);
+  static final KeyMapping MAP = new KeyMapping("key.noctis.map", GLFW.GLFW_KEY_M, NoctisClient.CATEGORY);
 
   public AtlasMod(IEventBus bus, ModContainer container) {
     container.registerConfig(ModConfig.Type.CLIENT, AtlasConfig.SPEC, "noctis-atlas.toml");
     bus.addListener(AtlasMod::keys);
     bus.addListener(AtlasMod::layers);
+    bus.addListener(AtlasMod::pip);
+    bus.addListener(AtlasMod::pipelines);
     NeoForge.EVENT_BUS.addListener(CompassHud::locator);
     NeoForge.EVENT_BUS.addListener(AtlasMod::tick);
     NeoForge.EVENT_BUS.addListener(AtlasMod::out);
@@ -34,18 +37,34 @@ public final class AtlasMod {
 
   static void keys(RegisterKeyMappingsEvent e) {
     e.register(COMPASS);
+    e.register(MAP);
   }
 
   static void layers(RegisterGuiLayersEvent e) {
     e.registerAboveAll(Identifier.fromNamespaceAndPath("noctis", "atlas_compass"), CompassHud::draw);
   }
 
+  static void pip(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent e) {
+    e.register(MapRenderer.View.class, MapRenderer::new);
+  }
+
+  static void pipelines(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent e) {
+    e.registerPipeline(MapRenderer.PIPELINE);
+  }
+
   static void out(ClientPlayerNetworkEvent.LoggingOut e) {
     CompassHud.reset();
+    if (MapScreen.resident()) MapScreen.idle(Long.MAX_VALUE);
   }
 
   static void tick(ClientTickEvent.Post e) {
     var mc = Minecraft.getInstance();
+    if (mc.level != null) MapScreen.idle(mc.level.getGameTime());
+    while (MAP.consumeClick()) {
+      if (mc.player == null || mc.level == null || mc.screen != null) continue;
+      if (Atlas.dim(mc.level) >= Atlas.HALL) mc.player.sendOverlayMessage(T.tr("The Hall of Oaths is on no map."));
+      else mc.setScreen(new MapScreen());
+    }
     while (COMPASS.consumeClick()) {
       if (mc.player == null || mc.screen != null) continue;
       boolean on = !AtlasConfig.compass();

@@ -103,6 +103,7 @@ final class Showcase {
     else if (mode.equals("tex")) TexShowcase.tick(mc, time);
     else if (mode.equals("tex5")) Tex5Showcase.tick(mc, time);
     else if (mode.equals("atlas")) AtlasShowcase.tick(mc, time);
+    else if (mode.equals("atlasmap")) AtlasShowcase.map(mc, time);
   }
 
   // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.

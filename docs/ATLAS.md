@@ -51,7 +51,32 @@ Rules: shown to everyone by default; hidden in any screen, with F1, when the cam
 
 Seen weak (captures `docs/gallery/atlas-compass-*.png` come with part 5): the strip is a pixel-art bar, not Skyrim's thin line with floating letters, and the icons hang under it instead of sitting on it; with clouds behind it the dark band is only just enough; at GUI scale 3 the 9 px icons are small. The Lv text sits flush against the fade at the right end.
 
-## 4. World map (milestones 3 and 4, to do)
+## 4. World map (milestones 3 and 4, implemented, observed in a client)
+
+### Data: what the map remembers
+
+| Piece | File | Notes |
+|---|---|---|
+| Sample | `MapSample` | One `int` per 2 by 2 blocks: height (9 bits, -64 to 447), map colour id (6 bits, graded `MapColor` palette), water flag, water depth (8 bits), known flag, canopy flag. No block states are kept. 64 samples a chunk (8 by 8), 280 bytes with the key and the array header. |
+| Capture | `MapCapture` | Reads a loaded chunk through its heightmaps (`MOTION_BLOCKING_NO_LEAVES`, `WORLD_SURFACE`), reads leaves and tree trunks as a canopy over the ground, scans a water column down to its bed. A dimension with a roof (the Nether) is scanned from the player's height. Common code with no client imports, so a GameTest runs it on a real chunk. **A bug found by the test:** `ChunkAccess.getHeight` already returns the top block, not the first free block, so the first version read everything one block low. |
+| Collection | `MapAtlas` | `ChunkEvent.Load` and `Unload` on the client queue chunks (at most 4096, the oldest dropped); each tick spends at most 1 ms reading them, one chunk at least. About 46 us a chunk in the preview world. Stores are per world and per dimension, in `<game dir>/noctis/atlas/<world>/<dimension>/`. |
+| Store | `MapStore` | Regions of 32 by 32 chunks. File `r.<rx>.<rz>.nmap`: magic `NMAP`, version byte, region coordinates, then a deflated body (a 1024 bit presence mask and four planes: heights as shorts, colour and flags, depth). Planes compress far better than interleaved ints. One daemon thread does all file work, so a read queued after a write of the same region sees it. A file with another magic or version, or any error, is ignored and replaced. Memory is capped (`mapCacheMb`, default 64; the least recently used regions go, dirty ones are written first) and disk is capped (`mapDiskMb`, default 128 per world; the oldest files are deleted down to 90 percent). |
+| Mesh | `MapMesh` | A tile is 8 by 8 chunks (128 blocks), 64 by 64 cells at the finest detail. Vertex format `POSITION_COLOR`, 16 bytes, **absolute world x and z** (so there is no per-tile transform). Colour and light are baked: light from the north west, taken from a softened copy of the heights so the grid does not glitter, a coarse level uses the mean colour of what it covers, a vertex next to unexplored ground fades to the fog colour, skirts hide the cracks between tiles of different detail. Heights are stretched 1.7 times. Detail steps 1, 2, 4, 8 (cells of 2, 4, 8, 16 blocks): 4485, 1221, 357 and 117 vertices. Built on the worker thread from a snapshot of the chunk arrays. |
+| Flat picture | `MapFlat` | 64 by 64 ARGB per tile (16 KB), same colours and light; used by the flat mode and by LOW quality. |
+| Tiles on the card | `MapTiles` | One worker thread builds (a priority queue, nearest first, at most 5 in flight), at most 2 uploads a frame on the render thread, a hard cap on tiles (LOW 420 flat pictures, MEDIUM 260, HIGH 380 meshes) with least-recently-drawn eviction, and everything freed 100 ticks after the screen closes. `GpuBuffer` objects are closed on eviction. |
+
+### Screen
+
+`MapScreen` (key `M`, `key.noctis.map`, rebindable; the Hall of Oaths shows a line instead) and `MapRenderer`:
+
+- The relief is drawn by a `PictureInPictureRenderer` into the screen's picture-in-picture target. It uses its own pipeline (`position_color` shaders, triangles, depth test and **depth write**, no culling) registered through `RegisterRenderPipelinesEvent`, a perspective projection and the orbit camera of `MapCamera`. One `drawIndexed` per visible tile, tiles frustum-culled with JOML `FrustumIntersection` against their height bounds, detail chosen from the real pixel size of a tile (GUI pixels times the GUI scale), nearest tiles first up to a cap (150, 220 at HIGH). When the camera, the size and the tiles are unchanged the previous picture is blitted again (`textureIsReadyToBlit`), so a still map costs one textured quad.
+- Camera: drag with the left button turns and tilts, right button or `WASD` pans, wheel zooms, `T` toggles top-down, `Q` and `E` turn in steps, `R` recentres, `C` clears the waypoint, `F` toggles the flat mode, `1` to `5` or the tabs choose Overworld, Threshold, Nether, End and Gehena (each keeps its own view). A click without a drag casts a ray against the height field (`MapCamera.pick`) and sends a `WAYPOINT` act: the waypoint shows on the compass and on the map, clicking it clears it.
+- Markers are projected on the CPU (`MapCamera.project`), so they stay crisp at any zoom and cost a few dozen multiplications: places in the colour of the faction that held them when found, the seat of an Elder in the Elder's own colour (`Bloodline.LINES[...].hue()`), quest diamonds and areas in their group colour, the tracked Nemesis with its fading mark and a dashed ring on the ground, the player's arrow turned by the heading, the death site, the bed, the custom waypoint. The nearest marker under the cursor gets a halo and a tooltip with its name and holder.
+- Fog of war is the data itself: ground never seen is not in the store, so it is drawn in the fog colour, and its edge is softened.
+- Quality (`mapQuality` in `config/noctis-atlas.toml`): LOW is the flat map (no 3D, one 16 KB picture per tile), MEDIUM is the relief with detail 2 or coarser (a 4 block grid at best), HIGH goes down to 2 blocks.
+- Closing the screen by any route (`removed()`) starts a 100 tick clock. After it the worker is stopped and every buffer is freed. With nothing opened ever, the client tick runs one null check.
+
+Not done: fast travel (out of scope on purpose), a texture on the relief (the colour is per vertex, so at a distance forests become a green wash and at the finest grid they are blocky), water that animates, rivers and roads as lines, a legend, map notes.
 
 ## 5. Nemesis integration (milestone 5, to do)
 

@@ -2,6 +2,9 @@ package br.noctis;
 
 import static br.noctis.Noctis.*;
 
+import br.noctis.Quest.Kind;
+import br.noctis.Quest.Objective;
+import br.noctis.Quest.State;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -28,6 +31,114 @@ final class AtlasShowcase {
             new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.I_NEMESIS, Atlas.OVERWORLD, ox + 90, -60, oz + 60, 0xffe0354f, 120, 2, 0, 0, "n1", Component.literal("Vael"), Component.empty()),
             new Waypoints.Point(Waypoints.Type.DEATH, Atlas.I_DEATH, Atlas.OVERWORLD, ox - 30, -60, oz - 140, 0, 0, 0, -1, 0, "", Component.literal("Where you fell"), Component.empty()));
     return new AtlasNet.State(List.of(Q1, Q2, Q3), List.of(), "n1", pts);
+  }
+
+  /** The world map in a natural world: the player flies a ring so the terrain is captured, then the screen is opened and photographed. */
+  static void map(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    if (time == 15)
+      Showcase.run(mc, p -> {
+        p.setGameMode(GameType.CREATIVE);
+        put(p, "path", 1);
+        put(p, "line", 1);
+        put(p, "blevel", 17);
+        p.getAbilities().flying = true;
+        p.onUpdateAbilities();
+      });
+    // fly a ring around the spawn so the chunks around it are loaded and captured
+    int[][] ring = {{0, 0}, {110, 0}, {200, 80}, {200, 200}, {110, 260}, {0, 250}, {-110, 260}, {-200, 200}, {-200, 80}, {-110, 0}, {0, -110}, {110, -150}, {0, -200}, {-110, -150}, {0, 0}};
+    int t0 = 40, gap = 32;
+    if (time >= t0 && (time - t0) % gap == 0 && (time - t0) / gap < ring.length) {
+      int[] at = ring[(time - t0) / gap];
+      Showcase.run(mc, p -> p.teleportTo(p.level(), at[0] + .5, 150, at[1] + .5, java.util.Set.of(), 30, 10, true));
+    }
+    int open = t0 + gap * ring.length + 60;
+    if (time == open - 20) {
+      int ox = 0, oz = 0;
+      var st = staged(ox, oz);
+      AtlasClient.state = st;
+      AtlasClient.siteKeys = new long[] {Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "vesper_town"), ox + 120, oz + 40), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "blood_cathedral"), ox - 90, oz + 160), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "moonhowl_circle"), ox + 200, oz - 20), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "hunter_village"), ox - 180, oz - 100)};
+      AtlasClient.siteOwner = new byte[] {1, 1, 2, 4};
+      AtlasClient.version++;
+    }
+    if (time == open) mc.setScreen(new MapScreen());
+    if (time == open + 5 && mc.screen instanceof MapScreen m) {
+      m.cam.x = 40;
+      m.cam.z = 60;
+      m.cam.yaw = 20;
+      m.cam.pitch = 48;
+      m.cam.dist = 380;
+      m.cam.touch();
+    }
+    if (time == open + 80) Showcase.shot(mc, "atlas_map_en");
+    if (time == open + 82 && mc.screen instanceof MapScreen m) {
+      m.cam.pitch = 90;
+      m.cam.yaw = 0;
+      m.cam.touch();
+    }
+    if (time == open + 100) Showcase.shot(mc, "atlas_map_top");
+    if (time == open + 102 && mc.screen instanceof MapScreen m) {
+      m.cam.pitch = 34;
+      m.cam.dist = 260;
+      m.cam.yaw = -35;
+      m.cam.x = 100;
+      m.cam.z = 50;
+      m.cam.touch();
+    }
+    if (time == open + 120) Showcase.shot(mc, "atlas_map_low_angle");
+    if (time == open + 122 && mc.screen instanceof MapScreen m) {
+      m.cam.dist = 520;
+      m.cam.pitch = 52;
+      m.cam.yaw = 20;
+      m.cam.x = 40;
+      m.cam.z = 60;
+      m.cam.touch();
+      m.flat(true);
+    }
+    if (time == open + 140) Showcase.shot(mc, "atlas_map_flat");
+    if (time == open + 142) {
+      mc.setScreen(null);
+      mc.getLanguageManager().setSelected("pt_br");
+      mc.options.languageCode = "pt_br";
+      mc.reloadResourcePacks();
+    }
+    if (time == open + 200) mc.setScreen(new MapScreen());
+    if (time == open + 205 && mc.screen instanceof MapScreen m) {
+      m.cam.x = 40;
+      m.cam.z = 60;
+      m.cam.yaw = 20;
+      m.cam.pitch = 48;
+      m.cam.dist = 380;
+      m.cam.touch();
+    }
+    if (time == open + 280) Showcase.shot(mc, "atlas_map_pt");
+    if (time == open + 285) {
+      var st = MapAtlas.current();
+      if (st != null) {
+        st.maintain(true);
+        st.drain();
+        long chunks = st.chunkCount(), bytes = st.diskBytes();
+        System.out.println("NOCTIS ATLAS DISK chunks=" + chunks + " bytes=" + bytes + " per_chunk=" + (chunks == 0 ? 0 : bytes / chunks) + " " + MapAtlas.summary());
+      }
+      if (mc.screen instanceof MapScreen m) System.out.println("NOCTIS ATLAS DRAW " + m.stats());
+      var tiles = MapScreen.sharedTiles();
+      System.out.println("NOCTIS ATLAS TILES " + (tiles == null ? "none" : tiles.stats()));
+    }
+    if (time == open + 287) mc.setScreen(null);
+    if (time == open + 288) {
+      // the cost with the map closed and nothing to read: what runs on every client tick
+      MapScreen.idle(Long.MAX_VALUE);
+      long c0 = System.nanoTime();
+      int n = 200000;
+      long now = mc.level.getGameTime();
+      for (int i = 0; i < n; i++) {
+        MapAtlas.step(mc);
+        MapScreen.idle(now);
+      }
+      long dt = System.nanoTime() - c0;
+      System.out.println("NOCTIS ATLAS CLOSED resident=" + MapScreen.resident() + " per tick " + (dt / n) + " ns (map capture step and the free check; the sweep every 20th tick included)");
+    }
+    if (time == open + 295) mc.stop();
   }
 
   static void tick(Minecraft mc, int time) {
@@ -60,6 +171,26 @@ final class AtlasShowcase {
       AtlasClient.foundAt = mc.level.getGameTime();
     }
     if (time == 130) Showcase.shot(mc, "atlas_discovered");
-    if (time == 140) mc.stop();
+    // the Journal with followed quests
+    if (time == 135)
+      Showcase.run(mc, p -> {
+        var srv = Quests.server(p);
+        Quests.enabledOverride = true;
+        String[] templates = {"cull", "supply", "relic", "cull", "supply"};
+        for (int i = 0; i < templates.length; i++) {
+          var q = new Quest();
+          q.template = templates[i];
+          q.objectives.add(Objective.of(Kind.KILL_MOB).goal(4 + i));
+          q.refreshStage();
+          Quests.book(srv, p).quests.add(q);
+          q.state = State.ACTIVE;
+        }
+        var data = AtlasData.of(srv);
+        AtlasServer.sync(srv, p, data.entry(p.getUUID(), srv.overworld().getGameTime()));
+        Journals.changed(p);
+      });
+    if (time == 160) DialogueClient.open();
+    if (time == 200) Showcase.shot(mc, "atlas_journal");
+    if (time == 210) mc.stop();
   }
 }

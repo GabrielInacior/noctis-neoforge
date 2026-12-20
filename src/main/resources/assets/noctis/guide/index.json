@@ -77,6 +77,17 @@
      ]
     },
     {
+     "id": "wayfinding",
+     "icon": "espelho",
+     "title": "Compass, Journal and World Map",
+     "summary": "How to follow quests, read the compass at the top of the screen, and use the world map that remembers where you have been.",
+     "see": [
+      "controls",
+      "hud",
+      "lore_wayfinding"
+     ]
+    },
+    {
      "id": "hud",
      "icon": "ghostlight_locket",
      "title": "Reading the Screen",
@@ -535,6 +546,17 @@
       "lore_overview",
       "lore_hall",
       "lore_cracking"
+     ]
+    },
+    {
+     "id": "lore_wayfinding",
+     "icon": "espelho",
+     "title": "Why the Map Is Made of Memory",
+     "summary": "The in-story reason the world map only shows ground you have seen, and what the Elders' seats and the Nemesis marks mean on it.",
+     "see": [
+      "wayfinding",
+      "lore_compact",
+      "lore_worlds"
      ]
     }
    ]
