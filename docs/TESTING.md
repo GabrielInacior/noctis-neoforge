@@ -4,6 +4,29 @@
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.
 - **Correction (gender policy, review fixes):** same four checks re-run after the revert to natural role nouns (0 errors). **To test by a person (native pt_BR reader):** read the ten bylines changed most (Linnet Pryce, Ull, Roskel, Isaure Dunn, Mora Quince, Ilka Broom, Burr, Hesta, Ingrun, Hild) and decide `Orador dos Ossos`, `Fabricante de Velas` and `Sacristã`; the rest of the checklist: read the books of three buildings in game with the language set to Portuguese (Brasil): bylines now read `Name, role phrase` and a page must not overflow; read the Lore chapter of the Guide (H) page by page; check `Anciãos` is consistent in the Guide and still `Anciões` in the Elder dialogue tone lines (dialogue owner).
+## Texture round 17b: review fixes (20/12/2026, branch wt/tex17)
+
+- [x] Observed on the regenerated sheets (`docs/gallery/blocks17-bricks-a.png`, `-bricks-b.png`, `-woods.png`, `-metals.png`, `-edges.png`): 15 distinct bond layouts on sheet a and 15 on sheet b, decor_iron / decor_bronze / decor_gold / decor_brass beside iron_block, copper_block and gold_block, dunecypress horizontal, cinderwood and glasswillow redrawn.
+- [x] Measured: `tools/compare.py` blocks PASS 528 / FAIL 386 / strict 59 (items unchanged: PASS 409); of the 50 round 17 faces 38 PASS; `tools/tex_edges.py` 83 framed overall, none of the 50; `tools/check.py`, `tex17_*.py` twice (identical PNGs), i18n, i18n_check, guide_check, `./gradlew build` and the JAR check as in the CHANGELOG.
+- [x] Reproduced: the wired tail of `generate.py` (rounds 12 to 17) over the committed PNGs in a scratch copy gives 4180 of 4188 files unchanged, the 8 exceptions being `salon_*_books` (`tex14_books.py` is not idempotent: it reads the face on disk).
+- [ ] A full `python tools/generate.py <client jar>` end to end. At this commit it stops in `tools/twilight.py` (`KeyError: 'bone_warrens'`), so the claim "a full regeneration keeps these faces" holds only for the texture tail. Fix twilight.py (it has no sky colour for the bone_warrens biome) and re-run, then diff the block PNGs against the commit.
+- [ ] The three eye-weak faces on a built wall (frost_bricks, rimeslate_bricks, sun_tiles) and the nine plank faces that fail the plank pool (accent colour and hue): are the rime dashes and the sun glyph acceptable at a distance?
+- [ ] decor_iron (bright, about 190 luminance), decor_bronze (chevrons) and decor_gold / decor_brass (new highlight ramp) on the pieces that use them in torch light: too shiny?
+- [ ] Wall coherence in a city: bloodmaw (Flemish), gloom (basketweave), draugr and thornhide (crazy paving) next to their court ashlars.
+
+## Texture round 17: fine-grain bricks, woods and metals (20/12/2026, branch wt/tex17)
+
+- [x] Observed on sheets (`docs/gallery/blocks17-bricks-a.png`, `-bricks-b.png`, `-woods.png`, `-metals.png`: before | now | vanilla neighbour(s) at 8x, then 3 x 3 walls of ours and of vanilla at 3x; `blocks17-edges.png`: before | now walls of twelve faces): 50 faces redrawn (30 bricks and tiles, decor_marble, 13 woods, 6 metals). Verdicts in `docs/EYE_LEDGER.csv`. NOT seen in a client (no GameTest, no run): the placed-wall shots are contact sheets only.
+- [x] Reproducible: `python tools/tex17_stone.py`, `tex17_wood.py` and `tex17_metal.py` (each takes `--out DIR` and face names) run twice give identical PNGs; `cinderslate_bricks_s.png` and `veinrock_bricks_s.png` (glow maps) are written by `tex17_stone.py` from the accent pixels.
+- [x] Measured: `tools/tex_edges.py` 99 to 83 framed over the whole set (16 to 0 over the 50 faces); `tools/compare.py` blocks PASS 495 to 522, none lost; 7 faces score a little worse and stay FAIL or PASS as before (list in CHANGELOG).
+- [x] Checks run: `tools/check.py` (density warning harmless), `i18n.py`, `i18n_check.py` (pt_br 0 errors), `guide_check.py`, `check_books.py`, `check_dungeons.py`, `./gradlew build` and the JAR check (0 Showcase, Preview, CastleWalk or GenScan classes). GameTest not run: no Java or data that tests read changed.
+- [ ] Bricks on built walls at 1:1 in daylight and torch light: strigoi (blood drips repeat once per tile, the dark charcoal now reads olive-grey), dawn and arcanum (pale limestone: is the fleck or rune a dot lattice at a distance?), cinderslate and veinrock (the glow map follows the new ember and vein pixels; check that the emission matches).
+- [ ] The four weak faces (frost_bricks, rimeslate_bricks, gloamstone_bricks, decor_bronze) on a built wall; redraw if they stay weak.
+- [ ] Brick faces that share a bond (5/5/6 with 6/5/5 and the long and short bond cover 15 of 30) beside each other in one city: are they still told apart by colour, accent and grain? If not, give the repeats their own layout.
+- [ ] Woods on their furniture and floors (decor_oak and decor_oak_boards and crypt_wood are close in colour; salon_plank_rough, cinderwood ember gaps, thornwood spines, glasswillow glint stripes on a 3 x 3 wall).
+- [ ] decor_gold, decor_brass, decor_bronze, decor_iron, crypt_gold and vermilion_block on the pieces that use them (decor_gold and decor_brass are duller than vanilla's gold by design; is that too dull in torch light?).
+- [ ] The planks pool of `compare.py` has a band one tone wide (vanilla's 13 planks all count 7 tones and a cluster size of 1.97), so every plank with an accent colour fails `tones+`; round 17 left cinderwood, dunecypress and glasswillow at a higher score than before for that reason. Decide whether to widen the pool.
+- [ ] Re-run `python tools/compare.py` and `python tools/tex_edges.py` after any further face.
 
 ## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
 
