@@ -1,5 +1,10 @@
 # Testing • Noctis 0.3 (alpha)
 
+## OpenAI item icons (19/12/2026)
+
+- Implemented: 107 non-equipment icons replaced (tools/oai_picks.json), borders recoloured. Observed: inventory capture, 36 icons at 1:1.
+- To test: look at every replaced icon in the hotbar, inventory, a dropped item and a held item; check dark-shade outlines on thin items (keys, wands, chalices); confirm swords, armour and crossbows are unchanged.
+
 ## Merge with realms (19/12/2026)
 
 - **Observed in a real client** (scenes `genscan`, `realms`, `castlewalk`, seed 26012026, natural generation): Limiar, Gehena and Overworld scans as in the CHANGELOG (0 overlaps in both realms); pack camp, moon shrine, wolf den and the ashen warcamp found by the real generator in the Limiar and photographed; the crimson castle still generates at chunk 297,500 with its gate and great hall intact (`struct-merge-castle-*.png`, `struct-merge-limiar-*.png`).
