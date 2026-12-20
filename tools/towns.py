@@ -2052,7 +2052,7 @@ def ft_ward(t, S, walls, r, variant):
 
 
 # ================================================================ DAWN: the hunters' fortress-town
-def barracks(v, S, w, d, rank=2, floors=2):
+def barracks(v, S, w, d, rank=2, floors=2, roles=None):
     """Two-storey barracks: bunks in rows, weapon racks, footlockers, a quartermaster's counter."""
     G = v.G
     y0 = G + 2
@@ -2067,7 +2067,7 @@ def barracks(v, S, w, d, rank=2, floors=2):
     v.put(cx - 1, y0 + 2, d, S.f('sconce', 'south'))
     v.put(cx + 1, y0 + 2, d, S.f('sconce', 'south'))
     v.put(cx, y0 + 3, d, S.ban('south'))
-    FC.barracks_interior(v, S, w, d, y0, floors, rank)      # bunks, racks, mess and armoury are read from the finished shell
+    FC.barracks_interior(v, S, w, d, y0, floors, rank, roles)      # bunks, racks, mess and armoury are read from the finished shell
     rf = v.gable(0, 0, w - 1, d - 1, top + 1, 'z', S.roof, S.roof_core, 1, 1, wm, S.pane, S.ridge)
     return rf
 
@@ -3203,9 +3203,9 @@ def sh_wing(t, S, walls, r, variant):
         undercroft(t, S, se[0], se[1], se[2], se[3], 8, list(S.mobs)[:2], 'crypt_' + S.id, (se[0] - 3, se[1] + 2, 0, 1) if False else ((se[0] + se[2]) // 2, se[1] - 2, 0, 1))
         terraces(t, S, se, r, [], 2, (2, 3)) if False else None
     elif variant == 'barracks':
-        for q in (nw, ne):
+        for qi, q in enumerate((nw, ne)):
             v = lot(t, q[0] + 1, q[1], q[2] - 1, q[3], toward_cross(q[4]))
-            barracks(v, S, v.w, v.d, 3, 2)
+            barracks(v, S, v.w, v.d, 3, 2, roles=(('guard', 'recruits'), ('mess', 'officers'))[qi])      # phase 9: four rooms, four functions (they were four clones of one 18-bed dormitory)
         training_yard(t, S, sw[0], sw[1], sw[2], sw[3], r)
         v = lot(t, se[0] + 1, se[1] + 1, se[2] - 1, se[1] + 11, 'north')
         forge_shed(v, S, v.w, v.d, 3)
@@ -3238,7 +3238,7 @@ def sh_bastion(t, S, walls, r, variant):
     for q in qs:
         if q is inner:
             v = lot(t, q[0] + 1, q[1], q[2] - 1, q[3], toward_cross(q[4]))
-            barracks(v, S, v.w, v.d, 2, 2) if variant == 'barracks' else hall(v, S, v.w, v.d, 10, 'chapel' if S.clan != 2 else 'moot', 3)
+            barracks(v, S, v.w, v.d, 2, 2, roles=(('armoury', 'infirmary') if 'w' in walls else ('stores', 'recruits'))) if variant == 'barracks' else hall(v, S, v.w, v.d, 10, 'chapel' if S.clan != 2 else 'moot', 3)
         elif q is big:
             cx, cz = (q[0] + q[2]) // 2, (q[1] + q[3]) // 2
             gate_tower(t, S, cx, cz, G, 30, 6.4)

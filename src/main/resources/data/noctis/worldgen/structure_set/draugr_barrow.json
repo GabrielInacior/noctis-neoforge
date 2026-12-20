@@ -111,6 +111,10 @@
         "other_set": "noctis:nightblade_hideout",
         "chunk_count": 5
       }
-    ]
+    ],
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
   }
 }

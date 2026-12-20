@@ -205,8 +205,116 @@ def barracks_floor(R, ground=False, top=False):
     R.sconces(2)
 
 
-def barracks_interior(v, S, w, d, y0, floors, rank):
-    """Rooms of a barracks whose shell is built: ladders up the back wall, a mess and armoury on the ground floor, dormitories above."""
+def barracks_role(R, role, ground=False):
+    """Phase 9: a barracks floor that is NOT a dormitory like the others. The four 18-bed rooms of the castle wing and the four of the bastions were clones; a garrison has
+    a duty room, a mess, officers' quarters, a quartermaster's armoury, an infirmary and the recruits' dormitory, and each reads differently:
+        guard       the duty watch: six cots, the sergeant's desk with its chair, the armoury chests, weapon racks and a table where the watch eats standing
+        mess        the refectory: two long tables with benches, a hearth, barrels and sacks of the cook, a cauldron
+        officers    four beds each with its own bedside piece, a desk and chair, a wardrobe, a map table, a runner
+        armoury     no beds: weapon racks and armour stands round the walls, ammunition crates, a bench, dummies on the floor, the quartermaster's desk
+        infirmary   white-carpeted: six beds with a bedside hutch, alchemist shelves, a cauldron of hot water, a dressing table
+        stores      the provisions: barrels, crates and sacks round the walls, the keeper's desk, two stacks in the aisle
+        recruits    a long dormitory: bunks every third cell with a trunk at each foot and nothing else on the floor but the runner"""
+    K, S, fam, rk = R.kit, R.S, R.kit.family, R.rank
+    rack = (lambda f: K.first('dawn_rifle_rack', f=f)) if fam == 'dawn' else (lambda f: [(0, prop('weapon_rack', f))])
+    big = R.x2 - R.x1 >= 8 or R.z2 - R.z1 >= 8
+    if role == 'guard':
+        sd = R.wall_piece('desk', lambda f: K.desk(f), 1, 1, 'mid', window=True, front=2, near=(R.centre()[0], R.z2))
+        if sd:
+            c = sd[0]
+            cc = R.step(c, R.facing[c])
+            if R.free(cc, 1) and R.commit_ok([cc], access=False):
+                R.put_cells('chair', [(cc, K.chair(OPP[R.facing[c]]))], access=False)
+            _topper(R, c, 'candle')
+        for _ in range(2):
+            R.chest('armoury_' + S.id, near=(R.centre()[0], R.z1))
+        bunks(R, 3, True, limit=6, gap_piece=None)
+        wall_deco(R, 'rack', rack, 4, 2, 3)
+        R.wall_piece('barrel', lambda f: K.barrel(), 2, 1, 'any', window=True)
+        if big:
+            R.table_set('mess', 3, 6, top=candle('', 3, True), chair=K.stool)
+    elif role == 'mess':
+        for _ in range(2):
+            R.table_set('mess', 5 if big else 3, 8, top=candle('', 3, True), chair=K.stool, axis='x' if R.x2 - R.x1 >= R.z2 - R.z1 else 'z')
+        try:
+            hearth(R)
+        except Exception:
+            pass
+        R.wall_piece('barrel', lambda f: K.barrel(), 3, 1, 'any', window=True)
+        R.wall_piece('sacks', lambda f: K.sacks(f), 2, 1, 'any', window=True)
+        R.wall_piece('pot', lambda f: [(0, st('cauldron'))], 1, 1, 'any', window=True)
+        R.wall_piece('hutch', lambda f: K.hutch(f), 2, 1, 'any', window=True)
+    elif role == 'officers':
+        bunks(R, 4, True, limit=4, gap_piece=lambda f: K.hutch(f))
+        for _ in range(2):
+            sd = R.wall_piece('desk', lambda f: K.desk(f), 1, 1, 'any', window=True, front=2)
+            if sd:
+                c = sd[0]
+                cc = R.step(c, R.facing[c])
+                if R.free(cc, 1) and R.commit_ok([cc], access=False):
+                    R.put_cells('chair', [(cc, K.armchair(OPP[R.facing[c]]))], access=False)
+                _topper(R, c, 'candle')
+        R.wall_piece('wardrobe', lambda f: K.wardrobe(f), 2, 2, 'any', window=False)
+        R.wall_piece('bookcase', lambda f: K.bookcase(f), 1, 2, 'any', window=False)
+        if has('library_map_table'):
+            R.free_piece('map', lambda f: K.first('library_map_table', f=f), depth=1)
+        wall_deco(R, 'rack', rack, 1, 2, 3)
+    elif role == 'armoury':
+        wall_deco(R, 'rack', rack, 8 if big else 4, 2, 2)
+        R.wall_piece('armour', lambda f: K.first('dawn_armour_stand', f=f) if has('dawn_armour_stand') else None, 4, 2, 'any', window=False)
+        R.wall_piece('ammo', lambda f: K.first('dawn_ammunition_crates', f=f) if has('dawn_ammunition_crates') else K.crate(f), 3, 1, 'any', window=True)
+        R.wall_piece('bench', lambda f: K.first('dawn_gunsmith_bench', f=f) if has('dawn_gunsmith_bench') else K.desk(f), 2, 1, 'any', window=True)
+        sd = R.wall_piece('desk', lambda f: K.desk(f), 1, 1, 'mid', window=True, front=2, near=(R.centre()[0], R.z2))
+        if sd:
+            c = sd[0]
+            cc = R.step(c, R.facing[c])
+            if R.free(cc, 1) and R.commit_ok([cc], access=False):
+                R.put_cells('chair', [(cc, K.chair(OPP[R.facing[c]]))], access=False)
+        for _ in range(3):
+            R.chest('armoury_' + S.id, near=(R.centre()[0], R.z1))
+        if big and has('dawn_training_dummy'):
+            for _ in range(2):
+                R.free_piece('dummy', lambda f: K.first('dawn_training_dummy', f=f), depth=1, h=2)
+    elif role == 'infirmary':
+        bunks(R, 3, False, limit=6, gap_piece=lambda f: K.hutch(f))
+        R.wall_piece('shelf', lambda f: K.first('library_alchemist_shelf', f=f), 2, 1, 'any', window=False)
+        R.wall_piece('pot', lambda f: [(0, st('cauldron'))], 1, 1, 'any', window=True)
+        R.wall_piece('mirror', lambda f: K.mirror(f), 1, 2, 'any', window=False)
+        if big:
+            R.table_set('dressings', 2, 3, top=candle('white', 2, True), chair=K.stool)
+        R.wall_piece('barrel', lambda f: K.barrel(), 1, 1, 'any', window=True)
+        runner(R, 'z' if R.z2 - R.z1 >= R.x2 - R.x1 else 'x', kind='runner')
+    elif role == 'stores':
+        R.wall_piece('barrel', lambda f: K.barrel(), 4, 1, 'any', window=True)
+        R.wall_piece('crate', lambda f: K.crate(f), 3, 1, 'any', window=True)
+        R.wall_piece('sacks', lambda f: K.sacks(f), 3, 1, 'any', window=True)
+        R.wall_piece('hutch', lambda f: K.hutch(f), 2, 1, 'any', window=True)
+        sd = R.wall_piece('desk', lambda f: K.desk(f), 1, 1, 'mid', window=True, front=2, near=(R.centre()[0], R.z2))
+        if sd:
+            c = sd[0]
+            cc = R.step(c, R.facing[c])
+            if R.free(cc, 1) and R.commit_ok([cc], access=False):
+                R.put_cells('chair', [(cc, K.chair(OPP[R.facing[c]]))], access=False)
+            _topper(R, c, 'candle')
+        for _ in range(2):
+            R.chest('armoury_' + S.id, near=(R.centre()[0], R.z1))
+        if big:
+            for _ in range(2):
+                R.free_piece('stack', lambda f: K.crate(f), depth=1)
+    elif role == 'recruits':
+        bunks(R, 3, True, gap_piece=lambda f: K.first('dawn_hutch', f=f) if has('dawn_hutch') else K.trunk(f))
+        wall_deco(R, 'rack', rack, 2, 2, 4)
+        R.wall_piece('barrel', lambda f: K.barrel(), 1, 1, 'any', window=True)
+    else:
+        raise ValueError(role)
+    runner(R, 'z' if R.z2 - R.z1 >= R.x2 - R.x1 else 'x')
+    R.lights('chandelier' if rk >= 2 else 'pendant', 6)
+    R.sconces(2)
+
+
+def barracks_interior(v, S, w, d, y0, floors, rank, roles=None):
+    """Rooms of a barracks whose shell is built: ladders up the back wall, a mess and armoury on the ground floor, dormitories above.
+    `roles` (phase 9) names what each floor is (barracks_role); without it every floor is the same dormitory."""
     rk = rank_of(S, rank, 1, 4)
     cx = w // 2
     rooms = []
@@ -218,7 +326,10 @@ def barracks_interior(v, S, w, d, y0, floors, rank):
     for f in range(1, floors):
         arrive(rooms[f], ladders[f - 1])
     for f in range(floors):
-        barracks_floor(rooms[f], ground=(f == 0))
+        if roles and f < len(roles) and roles[f]:
+            barracks_role(rooms[f], roles[f], ground=(f == 0))
+        else:
+            barracks_floor(rooms[f], ground=(f == 0))
     # the keeper of the armoury
     R0 = rooms[0]
     c = R0.npc_spot(near=(cx, d - 4))

@@ -163,6 +163,9 @@ class Plan:
         (LOG / (s.sid + '.json')).write_text(json.dumps({'rooms': rooms}, indent=1))
 
 
+_UNDO_DEBUG = bool(__import__('os').environ.get('NOCTIS_ST_DEBUG'))
+
+
 class Zone:
     def __init__(s, plan, x1, z1, x2, z2, y, kind, style=None, h=None, seed=0):
         s.plan, s.t = plan, plan.t
@@ -451,6 +454,8 @@ class Zone:
         return s.undone
 
     def undo(s, pid):
+        if _UNDO_DEBUG and isinstance(pid, tuple) and pid and pid[0] == 'st':
+            print('   undo station', pid, 'zone', s.kind, flush=True)
         for pos, old, tile in s.pieces.pop(pid, []):
             cur = s.t.tiles.get(pos)
             if cur is not None and str(cur.get('id')) in ('minecraft:chest', 'minecraft:barrel') and hasattr(s.t, 'stats'):

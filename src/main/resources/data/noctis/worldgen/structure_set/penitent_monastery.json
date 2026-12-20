@@ -95,6 +95,10 @@
         "other_set": "noctis:winter_moot",
         "chunk_count": 5
       }
-    ]
+    ],
+    "exclusion_zone": {
+      "other_set": "noctis:giants_gehena",
+      "chunk_count": 6
+    }
   }
 }

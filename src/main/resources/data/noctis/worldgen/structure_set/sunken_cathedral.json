@@ -23,6 +23,10 @@
         "other_set": "noctis:seraph_gate",
         "chunk_count": 12
       }
-    ]
+    ],
+    "exclusion_zone": {
+      "other_set": "noctis:giants_gehena",
+      "chunk_count": 6
+    }
   }
 }

@@ -10,67 +10,9 @@
     "spacing": 58,
     "separation": 24,
     "salt": 50260010,
-    "exclusions": [
-      {
-        "other_set": "minecraft:villages",
-        "chunk_count": 10
-      },
-      {
-        "other_set": "minecraft:pillager_outposts",
-        "chunk_count": 8
-      },
-      {
-        "other_set": "minecraft:woodland_mansions",
-        "chunk_count": 9
-      },
-      {
-        "other_set": "minecraft:trail_ruins",
-        "chunk_count": 8
-      },
-      {
-        "other_set": "minecraft:desert_pyramids",
-        "chunk_count": 6
-      },
-      {
-        "other_set": "minecraft:jungle_temples",
-        "chunk_count": 6
-      },
-      {
-        "other_set": "minecraft:ruined_portals",
-        "chunk_count": 6
-      },
-      {
-        "other_set": "noctis:giants_overworld",
-        "chunk_count": 10
-      },
-      {
-        "other_set": "noctis:dominions",
-        "chunk_count": 11
-      },
-      {
-        "other_set": "noctis:citadels",
-        "chunk_count": 9
-      },
-      {
-        "other_set": "noctis:sanctuaries",
-        "chunk_count": 8
-      },
-      {
-        "other_set": "noctis:bloodmaw_camp",
-        "chunk_count": 7
-      },
-      {
-        "other_set": "noctis:witchfinder_pyre",
-        "chunk_count": 8
-      },
-      {
-        "other_set": "noctis:gunwarden_watchtower",
-        "chunk_count": 7
-      },
-      {
-        "other_set": "noctis:dawn_chapel",
-        "chunk_count": 7
-      }
-    ]
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 8
+    }
   }
 }

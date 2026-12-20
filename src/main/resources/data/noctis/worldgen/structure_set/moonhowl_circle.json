@@ -31,6 +31,10 @@
         "other_set": "noctis:ashen_warren",
         "chunk_count": 12
       }
-    ]
+    ],
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
   }
 }

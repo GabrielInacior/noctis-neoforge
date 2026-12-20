@@ -75,6 +75,10 @@
         "other_set": "noctis:bjornheim_mead_hall",
         "chunk_count": 7
       }
-    ]
+    ],
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
   }
 }

@@ -274,6 +274,8 @@ def enrich(t, P, name):
         else:
             run_spec(kit, z, spec, lore, pk)
         zones.append(z)
+        if isinstance(spec, dict) and spec.get('kind'):
+            r.authored = spec['kind']     # phase 9: the generator slot is logged under the name of what the profile made of it (no 'torture_chamber' log next to a 'bathhouse' zone)
     towers = []
     if hasattr(prof, 'prepare'):
         prof.prepare(kit, P, lore)

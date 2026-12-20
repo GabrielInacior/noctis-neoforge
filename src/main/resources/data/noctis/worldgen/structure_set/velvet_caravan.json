@@ -107,6 +107,10 @@
         "other_set": "noctis:bjorn_longship",
         "chunk_count": 5
       }
-    ]
+    ],
+    "exclusion_zone": {
+      "other_set": "noctis:giants_overworld",
+      "chunk_count": 6
+    }
   }
 }
