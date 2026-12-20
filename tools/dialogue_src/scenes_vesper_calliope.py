@@ -206,8 +206,8 @@ SCENES.append(S('calliope_teach', 'calliope', {
         O(t("Another subject.", "Outro assunto."), 'start'),
         O(t("Enough for tonight.", "Basta por hoje."), 'bye'),
     ]),
-    'web': N(t("Press J, once sworn. Every Blood Level gives you a point, and every second level one more. A point buys one node, the node must touch something you already own, and some nodes will wait for a higher Blood Level regardless of your feelings.",
-               "Tecle J, depois de jurar. Cada Nível de Sangue lhe dá um ponto, e a cada dois níveis vem mais um. Um ponto compra um nó, o nó precisa encostar em algo que você já tem, e alguns nós vão esperar um Nível de Sangue maior, a despeito dos seus sentimentos."), [
+    'web': N(t("Press J, once sworn. Every Blood Level gives you two points, and every fifth level one more. A point buys one node, the node must touch something you already own, and some nodes will wait for a higher Blood Level regardless of your feelings.",
+               "Tecle J, depois de jurar. Cada Nível de Sangue lhe dá dois pontos, e a cada cinco níveis vem mais um. Um ponto compra um nó, o nó precisa encostar em algo que você já tem, e alguns nós vão esperar um Nível de Sangue maior, a despeito dos seus sentimentos."), [
         O(t("What is out there on the Web?", "O que existe lá na Teia?"), 'spokes'),
         O(t("Another subject.", "Outro assunto."), 'start'),
     ]),

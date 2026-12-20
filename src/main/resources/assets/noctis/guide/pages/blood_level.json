@@ -6,7 +6,7 @@
   },
   {
    "t": "p",
-   "text": "Every Blood Level gives a point for the [[web_overview|Blood Web]], and every second level one more: you start with 4 points and have more than 150 at level 100. The XP to climb from level L is 40 + 20L + 1.4 L squared."
+   "text": "Every Blood Level gives two points for the [[web_overview|Blood Web]], and every fifth level one more: you start with 4 points and have 224 at level 100, enough for the whole web a build can take. The XP to climb from level L is 40 + 20L + 1.4 L squared."
   },
   {
    "t": "h",

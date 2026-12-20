@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
+
+- **Implemented and passing:** `WebTest` Callings and respec cases inside the required `pactos` GameTest.
+- **Observed:** captures `docs/gallery/rpg-web-en-*.png` and `rpg-web-pt-*.png` (see CHANGELOG).
+- **To test by a person:** every Calling in a fight (Butcher on a bleeding foe, Momentum over five kills, Oath Thorns against a Zombie and against a player, Night's Edge in a cave, Overcharge above and below half energy); the chat line at each tier; Respec at level 10 and 50 (cooldown, message); the hub tooltip in both languages; two players on a server taking nodes at once; the stat cache after death, relog and dimension change.
+
+## Blood Web curve and screen (20/12/2026, branch wt/rpg)
+
+- **Implemented and passing (GameTest, required `pactos`):** `WebTest` (see CHANGELOG). All 4 required tests pass. `python tools/web_audit.py build/web_audit.json --check` is the audit after a change of the web.
+- **Observed:** audit numbers in docs/PROGRESSION.md; the layout picture `docs/gallery/web_layout.png` looks coherent (some long bridge links, a compact core wedge).
+- **To test by a person:** open the Web (J) at level 1, 10, 40, 90 for each pact; the fog, the tooltips (en_us and pt_br), `N`, `S`, `B`, the map click and drag, zoom and drag together with the map, a pact with no bloodline, window resize, GUI scale 1 to 4, a second player on a server (take, reset, relog, death). Check that nothing the tooltip calls takeable is refused and that the next-up ring never rests on a locked node.
+
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 
 - Implemented: nine icons from `tools/item17_ingots.py`. Observed: 8x sheet beside vanilla ingots (`docs/gallery/item17-ingots.png`).
@@ -1535,3 +1547,9 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Read all 246 volumes: voice, repeated facts, contradictions of docs/LORE.md, Portuguese that sounds translated. Start with the nine weakest named in the CHANGELOG.
 - [ ] werewolf_den and gunwarden_watchtower: the nine volumes with no lectern come only from chests; find one in a world.
 - [ ] A regeneration of a template followed by `book_pass.py` then `book_loot.py` then `check_books.py` ends with 0 errors (run in a throw-away tree).
+## RPG pass 1: Blood Web audit (20/12/2026)
+
+- **Implemented:** `WebAuditDump` (GameTest, runs inside `pactos` and does nothing unless `NOCTIS_WEB_AUDIT` is set) and `tools/web_audit.py`.
+- **Observed:** the dump of the web of `78d330cd` (218 nodes, 13 builds of 25 arts) and the audit report in PROGRESSION.md.
+- **To test:** nothing in game; run the audit again after every change of `Web.java`.
+

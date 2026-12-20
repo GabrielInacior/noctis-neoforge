@@ -29,6 +29,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * minor nodes, named notables and a keystone at the rim, joined by rings so builds can mix.
  */
 final class Web {
+  /** A point is worth 0.7 of what it was when the cap gave 153 of them: the web now has 2.2 points a level and about 219 nodes. */
+  static final double POWER = .7;
+
   enum Stat {
     HEALTH(T.n("Max Health"), 2, ""), DAMAGE(T.n("Melee Damage"), 4, "%"), RANGED(T.n("Ranged Damage"), 5, "%"),
     CRIT_CHANCE(T.n("Critical Chance"), 2, "%"), CRIT_DAMAGE(T.n("Critical Damage"), 8, "%"),
@@ -43,7 +46,7 @@ final class Web {
 
     Stat(String label, double minor, String unit) {
       this.label = label;
-      this.minor = minor;
+      this.minor = Math.round(minor * POWER * 100) / 100.0;
       this.unit = unit;
     }
   }
@@ -82,11 +85,20 @@ final class Web {
     return pact >= 1 && pact <= 3 && b.effects[pact] != null ? b.effects[pact] : b.effects[0];
   }
 
-  record Node(int id, Kind kind, String name, float x, float y, Stat[] stats, double[] values, int spoke, String info) {}
+  /** ring is the level ring of the node (Web.gateOf turns it into a Blood Level); x and y are only where it is drawn. */
+  record Node(int id, Kind kind, String name, float x, float y, Stat[] stats, double[] values, int spoke, String info, double ring) {}
 
   static final List<Node> NODES = new ArrayList<>();
   static final List<int[]> EDGES = new ArrayList<>();
   static final List<Set<Integer>> LINKS = new ArrayList<>();
+  /** Nodes that must all be taken before a node can be (besides touching a taken one): the talent prerequisites. */
+  static final java.util.Map<Integer, int[]> REQ = new java.util.HashMap<>();
+  private static final int[] NONE = {};
+
+  /** The prerequisites of a node (a shared empty array when it has none: asked for every node on every frame). */
+  static int[] req(int id) {
+    return REQ.getOrDefault(id, NONE);
+  }
   static final String[] SPOKES = {T.n("Vitality"), T.n("Might"), T.n("Precision"), T.n("Arcana"), T.n("Guard"), T.n("Shadow")};
   static final int[] SPOKE_HUE = {0xe0354f, 0xff8a1e, 0xffd84a, 0xa76bff, 0x7fa8d8, 0x58e0a0};
   static final Stat[][] THEME = {
@@ -114,19 +126,15 @@ final class Web {
     T.n("Take 25% less damage. 10% slower."),
     T.n("Kills grant Speed II and 15% lifesteal for 4 seconds.")
   };
-  /** Radius added to every outer node so the pact core fits around the Origin. */
+  /** Radius of the empty core inside the first ring (tools/web_layout.py owns the drawing). */
   static final int CORE = 130;
   /** Talent index (0..19, a bit of "tree") of each TALENT or ACTIVE node. */
   static final java.util.Map<Integer, Integer> TALENT_OF = new java.util.HashMap<>();
-  /** Art slot (0..23) of each ART node; SLOT_NODE is the reverse. */
+  /** Art slot (0..29) of each ART node, slot = 5 * spoke + depth; SLOT_NODE is the reverse. */
   static final java.util.Map<Integer, Integer> SLOT_OF = new java.util.HashMap<>();
-  /** Art slots on each spoke, shallow to deep, and the total across the six spokes. */
+  /** Art seals on each spoke, shallow to deep, and the total across the six spokes. */
   static final int PER = 5, SLOTS = 6 * PER;
   static final int[] SLOT_NODE = new int[SLOTS];
-  /** Blood Level each core node needs. Art nodes need the art's own level. */
-  static final java.util.Map<Integer, Integer> GATE = new java.util.HashMap<>();
-  /** Art slots per spoke, from shallow to deep: radius in rings and angle from the spoke. */
-  static final double[][] ART_SPOTS = {{3.2, -10}, {4.8, 13}, {7.5, -12}, {9.8, -28}, {11.6, 14}};
 
   /** Distance from the Origin to the farthest node, plus a margin: the most the map can be dragged. */
   static double radius() {
@@ -138,150 +146,95 @@ final class Web {
   static final int MAX_LEVEL = 100;
   static int[] KEY = new int[6];
 
+  /** Boon node of each spoke: ids by spoke and side. */
+  static final int[][] BOON_NODE = new int[6][2];
+
+  /**
+   * The level curve of the web. A ring r opens at Blood Level r squared times 0.55 (ring 3 at 5, ring 5 at 14, ring 8 at
+   * 35, ring 11 at 67); a notable asks 2 more. Every node of the picture has a ring, so a gate is a function of depth and
+   * kind and never a table. Art seals ask the Blood Level of the art they hold.
+   */
+  static final double RING_LEVEL = .55;
+
+  static int gateOf(Kind kind, double ring) {
+    return Math.max(1, (int) Math.floor(RING_LEVEL * ring * ring + .5)) + (kind == Kind.NOTABLE ? 2 : 0);
+  }
+
+  /** The gate of a node that is not an art seal (arts: see {@link #gate}). */
+  static int gateOf(int node) {
+    var n = NODES.get(node);
+    return n.kind == Kind.ORIGIN ? 1 : n.kind == Kind.ART ? 1 : gateOf(n.kind, n.ring);
+  }
+
+  static double value(double minor, int times) {
+    return Math.round(minor * times * 100) / 100.0;
+  }
+
   static {
-    add(Kind.ORIGIN, T.n("Origin"), 0, 0, new Stat[0], new double[0], -1, T.n("Where every bloodline begins."));
-    int[][] path = new int[6][12];
-    for (int s = 0; s < 6; s++) {
-      double angle = Math.toRadians(-90 + s * 60);
-      int prev = 0;
-      for (int r = 1; r <= 11; r++) {
-        float x = (float) (Math.cos(angle) * r * 34), y = (float) (Math.sin(angle) * r * 34);
-        int id;
-        if (r == 11) {
-          id = add(Kind.KEYSTONE, KEYSTONES[s], x, y, new Stat[0], new double[0], s, KEYSTONE_INFO[s]);
+    var root = layout();
+    for (var el : root.getAsJsonArray("nodes")) {
+      var o = el.getAsJsonObject();
+      var kind = Kind.valueOf(o.get("k").getAsString());
+      int s = o.get("s").getAsInt();
+      float x = o.get("x").getAsFloat(), y = o.get("y").getAsFloat();
+      double ring = o.get("r").getAsDouble();
+      int id;
+      switch (kind) {
+        case ORIGIN -> id = add(kind, T.n("Origin"), x, y, new Stat[0], new double[0], -1, T.n("Where every bloodline begins."), 0);
+        case MINOR -> {
+          var stat = THEME[s][o.getAsJsonArray("t").get(0).getAsInt()];
+          id = add(kind, null, x, y, new Stat[] {stat}, new double[] {stat.minor}, s, null, ring);
+        }
+        case NOTABLE -> {
+          var t = o.getAsJsonArray("t");
+          Stat one = THEME[s][t.get(0).getAsInt()], two = THEME[s][t.get(1).getAsInt()];
+          id = add(kind, NOTABLES[s][o.get("n").getAsInt()], x, y, new Stat[] {one, two}, new double[] {value(one.minor, 3), value(two.minor, 3)}, s, null, ring);
+        }
+        case KEYSTONE -> {
+          id = add(kind, KEYSTONES[s], x, y, new Stat[0], new double[0], s, KEYSTONE_INFO[s], ring);
           KEY[s] = id;
-        } else if (r == 4 || r == 8) {
-          var t = THEME[s];
-          id = add(Kind.NOTABLE, NOTABLES[s][r == 4 ? 0 : 1], x, y, new Stat[] {t[0], t[1]},
-              new double[] {t[0].minor * 3, t[1].minor * 3}, s, null);
-        } else {
-          var stat = THEME[s][r % 4];
-          id = add(Kind.MINOR, null, x, y, new Stat[] {stat}, new double[] {stat.minor}, s, null);
         }
-        link(prev, id);
-        path[s][r] = id;
-        prev = id;
+        case BOON -> {
+          int side = o.get("b").getAsInt();
+          var boon = SPOKE_BOONS[s][side];
+          id = add(kind, boon.name(), x, y, new Stat[0], new double[0], s, T.n("Permanent effect"), ring);
+          BOONS.put(id, boon);
+          BOON_NODE[s][side] = id;
+        }
+        case TALENT, ACTIVE -> {
+          id = add(kind, null, x, y, new Stat[0], new double[0], -1, null, ring);
+          TALENT_OF.put(id, o.get("talent").getAsInt());
+        }
+        default -> {
+          id = add(kind, null, x, y, new Stat[0], new double[0], s, null, ring);
+          int slot = o.get("slot").getAsInt();
+          SLOT_OF.put(id, slot);
+          SLOT_NODE[slot] = id;
+        }
       }
-      // Side branches: three-node forks that end in a notable.
-      int fork = 2;
-      for (int f : new int[] {2, 5, 7}) {
-        int side = f == 5 ? -1 : 1;
-        int last = path[s][f];
-        for (int k = 1; k <= 3; k++) {
-          // Stay between the connector rings. Preserve node IDs and all save bits.
-          double offset = f == 2 ? 8 + 11*k : f == 5 ? 10*k : 1 + 8*k;
-          double a = angle + side * Math.toRadians(offset);
-          double rr = (f == 2 ? (k==2 ? 1.25 : 2.09) : f == 5 ? 5.25-.38*k : 7.05+.3*k) * 34;
-          float x = (float) (Math.cos(a) * rr), y = (float) (Math.sin(a) * rr);
-          int id;
-          if (k == 3) {
-            var t = THEME[s];
-            Stat one = t[(fork + 1) % 4], two = t[(fork + 3) % 4];
-            id = add(Kind.NOTABLE, NOTABLES[s][fork], x, y, new Stat[] {one, two},
-                new double[] {one.minor * 3, two.minor * 3}, s, null);
-          } else {
-            var stat = THEME[s][(f + k) % 4];
-            id = add(Kind.MINOR, null, x, y, new Stat[] {stat}, new double[] {stat.minor}, s, null);
-          }
-          link(last, id);
-          last = id;
-        }
-        fork++;
+      if (o.has("need")) {
+        var need = o.getAsJsonArray("need");
+        int[] r = new int[need.size()];
+        for (int i = 0; i < r.length; i++) r[i] = need.get(i).getAsInt();
+        REQ.put(id, r);
       }
     }
-    // Boons: two branches near the rim of every spoke, each ending in a permanent effect.
-    for (int s = 0; s < 6; s++) {
-      for (int side : new int[] {-1, 1}) {
-        double a = Math.toRadians(-90 + s * 60) + side * Math.toRadians(11);
-        float x = (float) (Math.cos(a) * 10.4 * 34), y = (float) (Math.sin(a) * 10.4 * 34);
-        var boon = SPOKE_BOONS[s][side < 0 ? 0 : 1];
-        int id = add(Kind.BOON, boon.name(), x, y, new Stat[0], new double[0], s, T.n("Permanent effect"));
-        BOONS.put(id, boon);
-        link(path[s][9], id);
-      }
+    for (var el : root.getAsJsonArray("edges")) {
+      var e = el.getAsJsonArray();
+      link(e.get(0).getAsInt(), e.get(1).getAsInt());
     }
-    // Rings join neighbouring spokes so hybrid builds are possible.
-    for (int s = 0; s < 6; s++) {
-      int n = (s + 1) % 6;
-      for (int r : new int[] {3, 6, 9}) {
-        double a0 = Math.toRadians(-90 + s * 60), a1 = Math.toRadians(-90 + (s + 1) * 60);
-        int last = path[s][r];
-        for (int k = 1; k <= 2; k++) {
-          double a = a0 + (a1 - a0) * k / 3.0;
-          float x = (float) (Math.cos(a) * r * 34), y = (float) (Math.sin(a) * r * 34);
-          var stat = k == 1 ? THEME[s][r % 4] : THEME[n][r % 4];
-          int id = add(Kind.MINOR, null, x, y, new Stat[] {stat}, new double[] {stat.minor}, k == 1 ? s : n, null);
-          link(last, id);
-          last = id;
-        }
-        link(last, path[n][r]);
-      }
-    }
-    core(path);
   }
 
-  // ------------------------------------------------------------------ the pact core and arts
-
-  static void core(int[][] path) {
-    // 1. Push the constellation outward: every outer node keeps its angle and gains CORE.
-    for (int i = 1; i < NODES.size(); i++) {
-      var n = NODES.get(i);
-      double r = Math.hypot(n.x, n.y), k = (r + CORE) / r;
-      NODES.set(i, new Node(n.id, n.kind, n.name, (float) (n.x * k), (float) (n.y * k), n.stats, n.values, n.spoke, n.info));
+  private static com.google.gson.JsonObject layout() {
+    try (var in = Web.class.getResourceAsStream("/data/noctis/web/layout.json")) {
+      if (in == null) throw new IllegalStateException("Missing data/noctis/web/layout.json (python tools/web_layout.py)");
+      return com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+    } catch (java.io.IOException e) {
+      throw new IllegalStateException(e);
     }
-    // 2. The Origin no longer touches the spokes directly; the core sits between them.
-    for (int s = 0; s < 6; s++) unlink(0, path[s][1]);
-    // 3. Inner ring: the eight pact talents.
-    int[] inner = new int[8];
-    for (int i = 0; i < 8; i++) {
-      double a = Math.toRadians(-90 + 22.5 + 45 * i);
-      inner[i] = add(Kind.TALENT, null, (float) (Math.cos(a) * 48), (float) (Math.sin(a) * 48), new Stat[0], new double[0], -1, null);
-      TALENT_OF.put(inner[i], i);
-      GATE.put(inner[i], 1);
-      link(0, inner[i]);
-    }
-    // 4. Outer core ring: the four innate powers, each followed by its upgrade, and four general talents.
-    int[] ring = new int[12];
-    for (int j = 0; j < 12; j++) {
-      double deg = -90 + 15 + 30 * j, a = Math.toRadians(deg);
-      int q = j / 3, role = j % 3, talent = role == 0 ? 8 + q : role == 1 ? 16 + q : 12 + q;
-      ring[j] = add(role == 0 ? Kind.ACTIVE : Kind.TALENT, null, (float) (Math.cos(a) * 96), (float) (Math.sin(a) * 96), new Stat[0], new double[0], -1, null);
-      TALENT_OF.put(ring[j], talent);
-      GATE.put(ring[j], role == 0 ? new int[] {3, 8, 14, 20}[q] : role == 1 ? 25 : 10);
-      if (role == 1) link(ring[j - 1], ring[j]);
-      else link(inner[(int) Math.floorMod(Math.round((deg + 90 - 22.5) / 45), 8)], ring[j]);
-    }
-    // 5. Each spoke starts from the two core nodes beside it.
-    for (int s = 0; s < 6; s++) {
-      double deg = -90 + s * 60;
-      for (int j = 0; j < 12; j++) {
-        double d = Math.abs(((-90 + 15 + 30 * j) - deg + 540) % 360 - 180);
-        if (d < 16) link(ring[j], path[s][1]);
-      }
-    }
-    // 6. Art slots: four per spoke, deeper ones further out, each tied to its nearest node.
-    int outer = NODES.size();
-    for (int s = 0; s < 6; s++)
-      for (int d = 0; d < PER; d++) {
-        double a = Math.toRadians(-90 + s * 60 + ART_SPOTS[d][1]), r = ART_SPOTS[d][0] * 34 + CORE;
-        float x = (float) (Math.cos(a) * r), y = (float) (Math.sin(a) * r);
-        int best = -1;
-        double dist = Double.MAX_VALUE;
-        for (int i = 1; i < outer; i++) {
-          var n = NODES.get(i);
-          if (n.kind == Kind.TALENT || n.kind == Kind.ACTIVE) continue;
-          double dd = Math.hypot(n.x - x, n.y - y);
-          if (dd < dist) {
-            dist = dd;
-            best = i;
-          }
-        }
-        int id = add(Kind.ART, null, x, y, new Stat[0], new double[0], s, null);
-        SLOT_OF.put(id, s * PER + d);
-        SLOT_NODE[s * PER + d] = id;
-        link(best, id);
-      }
   }
+
+  // ------------------------------------------------------------------ art seals
 
   /** The playstyle spoke an art belongs to: Vitality, Might, Precision, Arcana, Guard or Shadow. */
   static int style(Arts.Art a) {
@@ -306,46 +259,90 @@ final class Web {
     };
   }
 
-  static final java.util.Map<Integer, int[]> ASSIGN = new java.util.HashMap<>();
+  static final java.util.Map<Integer, int[]> ASSIGN = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Blood Level bands of the five seal depths: an art sits at the depth whose band holds its level. */
+  static final int[] SEAL_FROM = {1, 9, 18, 28, 41};
+
+  static int band(int level) {
+    int b = 0;
+    for (int d = 1; d < SEAL_FROM.length; d++) if (level >= SEAL_FROM[d]) b = d;
+    return b;
+  }
 
   /**
-   * Which art each of the 24 slots holds for a pact and bloodline: every art goes to the spoke of
-   * its playstyle (overflowing to the nearest spoke with room), cheaper arts nearer the core.
-   * Slots stay -1 when the player has not sworn a bloodline.
+   * Which art each of the 30 seals holds for a pact and bloodline. Seal 5 s + d is depth d of spoke s, and depth is
+   * level: an art goes to the depth whose band holds its level (1-8, 9-17, 18-27, 28-40, 41+) on the spoke of its
+   * playstyle, or the nearest place with room (an optimal assignment, so no art sits far from its level or its spoke).
+   * The arts of the pact are placed first and alone, so they keep their seals when a bloodline is sworn. Seals stay -1
+   * when nothing sits there, and -1 everywhere when the player has no pact.
    */
   static int[] arts(int pact, int line) {
     return ASSIGN.computeIfAbsent(pact * 32 + line + 1, key -> {
       int[] out = new int[SLOTS];
       java.util.Arrays.fill(out, -1);
       if (pact <= 0) return out;
-      // Pact arts always sit at depths 0 and 2 of a spoke and bloodline arts at 1 and 3, so an art
-      // learned before the Oath keeps its seal afterwards.
-      place(out, Arts.of(pact).stream().filter(a -> a.line() < 0).toList(), new int[] {0, 2, 4});
-      if (line >= 0) place(out, Arts.of(pact, line).stream().filter(a -> a.line() >= 0).toList(), new int[] {1, 3});
+      place(out, Arts.of(pact).stream().filter(a -> a.line() < 0).toList());
+      if (line >= 0) place(out, Arts.of(pact, line).stream().filter(a -> a.line() >= 0).toList());
       return out;
     });
   }
 
-  static void place(int[] out, List<Arts.Art> arts, int[] depths) {
+  /** Cost of putting an art on a seal: depth against level counts most, the spoke of its playstyle next. */
+  static int cost(Arts.Art art, int slot) {
+    int spoke = slot / PER, depth = slot % PER, want = style(art);
+    int around = Math.abs(spoke - want);
+    return 100 * Math.abs(band(art.level()) - depth) + 12 * Math.min(around, 6 - around);
+  }
+
+  static void place(int[] out, List<Arts.Art> arts) {
     var list = new ArrayList<>(arts);
     list.sort(java.util.Comparator.comparingInt(Arts.Art::level).thenComparing(Arts.Art::id));
-    var bySpoke = new ArrayList<List<Arts.Art>>();
-    for (int s = 0; s < 6; s++) bySpoke.add(new ArrayList<>());
-    for (var art : list) {
-      int want = style(art);
-      for (int step = 0; step < 6; step++) {
-        int s = Math.floorMod(want + (step % 2 == 0 ? step / 2 : -(step + 1) / 2), 6);
-        if (bySpoke.get(s).size() < depths.length) {
-          bySpoke.get(s).add(art);
-          break;
-        }
-      }
+    var free = new ArrayList<Integer>();
+    for (int k = 0; k < SLOTS; k++) if (out[k] < 0) free.add(k);
+    int n = free.size();
+    long[][] c = new long[n + 1][n + 1];
+    for (int i = 0; i < list.size(); i++)
+      for (int j = 0; j < n; j++) c[i + 1][j + 1] = cost(list.get(i), free.get(j)) * 64L + ((i * 31 + j * 17) & 63);
+    // Hungarian method (rows are arts, spare rows cost nothing).
+    long[] u = new long[n + 1], v = new long[n + 1];
+    int[] p = new int[n + 1], way = new int[n + 1];
+    for (int i = 1; i <= n; i++) {
+      p[0] = i;
+      int j0 = 0;
+      long[] minv = new long[n + 1];
+      java.util.Arrays.fill(minv, Long.MAX_VALUE);
+      boolean[] used = new boolean[n + 1];
+      do {
+        used[j0] = true;
+        int i0 = p[j0], j1 = 0;
+        long delta = Long.MAX_VALUE;
+        for (int j = 1; j <= n; j++)
+          if (!used[j]) {
+            long cur = c[i0][j] - u[i0] - v[j];
+            if (cur < minv[j]) {
+              minv[j] = cur;
+              way[j] = j0;
+            }
+            if (minv[j] < delta) {
+              delta = minv[j];
+              j1 = j;
+            }
+          }
+        for (int j = 0; j <= n; j++)
+          if (used[j]) {
+            u[p[j]] += delta;
+            v[j] -= delta;
+          } else minv[j] -= delta;
+        j0 = j1;
+      } while (p[j0] != 0);
+      do {
+        int j1 = way[j0];
+        p[j0] = p[j1];
+        j0 = j1;
+      } while (j0 != 0);
     }
-    for (int s = 0; s < 6; s++) {
-      var here = bySpoke.get(s);
-      here.sort(java.util.Comparator.comparingInt(Arts.Art::level));
-      for (int d = 0; d < here.size(); d++) out[s * PER + depths[d]] = Arts.ALL.indexOf(here.get(d));
-    }
+    for (int j = 1; j <= n; j++) if (p[j] >= 1 && p[j] <= list.size()) out[free.get(j - 1)] = Arts.ALL.indexOf(list.get(p[j] - 1));
   }
 
   /** The art (index into Arts.ALL) an ART node holds for this player, or -1. */
@@ -364,11 +361,16 @@ final class Web {
 
   /** Blood Level needed to take a node. */
   static int gate(Player p, int node) {
+    return gateFor(get(p, "path"), Bloodline.line(p), node);
+  }
+
+  /** Blood Level needed to take a node of a build: the ring's level, or the level of the art on a seal (never for an empty seal). */
+  static int gateFor(int pact, int line, int node) {
     if (SLOT_OF.containsKey(node)) {
-      int art = artOf(node, get(p, "path"), Bloodline.line(p));
+      int art = artOf(node, pact, line);
       return art < 0 ? Integer.MAX_VALUE : Arts.ALL.get(art).level();
     }
-    return GATE.getOrDefault(node, 1);
+    return gateOf(node);
   }
 
   /** The talent bits implied by the taken core nodes. */
@@ -384,9 +386,9 @@ final class Web {
     LINKS.get(b).remove(a);
   }
 
-  static int add(Kind kind, String name, float x, float y, Stat[] stats, double[] values, int spoke, String info) {
+  static int add(Kind kind, String name, float x, float y, Stat[] stats, double[] values, int spoke, String info, double ring) {
     int id = NODES.size();
-    NODES.add(new Node(id, kind, name, x, y, stats, values, spoke, info));
+    NODES.add(new Node(id, kind, name, x, y, stats, values, spoke, info, ring));
     LINKS.add(new HashSet<>());
     return id;
   }
@@ -426,9 +428,9 @@ final class Web {
     return n - 1;
   }
 
-  /** Points to spend: one per Blood Level and one more every second level. */
+  /** Points to spend: two per Blood Level and a third every fifth level (224 at the cap for the 219 nodes a build can take). */
   static int earned(int level) {
-    return START_POINTS + level + level / 2;
+    return START_POINTS + 2 * level + level / 5;
   }
 
   /** A bound player begins with a few points already, so the web is open from the first minute. */
@@ -563,10 +565,15 @@ final class Web {
     boolean touches = false;
     for (int n : LINKS.get(id)) touches |= has(bits, n);
     if (!touches || level(p) < gate(p, id)) return false;
+    for (int r : req(id)) if (!has(bits, r)) return false;
+    var tiers = totals(p).tier;
     bits[id >> 6] |= 1L << (id & 63);
     data(p).putLongArray("web", bits);
     if (TALENT_OF.containsKey(id)) put(p, "tree", talents(bits));
     if (SLOT_OF.containsKey(id)) Arts.sync(p);
+    var now = totals(p).tier;
+    for (int s = 0; s < 6; s++)
+      if (now[s] > tiers[s]) say(p, T.tr("§6Calling awakened • %s: %s", T.tr(SPOKES[s]), T.tr(Callings.name(s, now[s]))));
     p.level().playSound(null, p.blockPosition(), Sounds.get("ui.web_take"), SoundSource.PLAYERS, .7f, 1);
     if (NODES.get(id).kind == Kind.KEYSTONE) Deeds.award(p, "keystone");
     apply(p);
@@ -592,6 +599,11 @@ final class Web {
     for (int k = 0; k < SLOTS; k++) if (slots[k] == innate) grant(p, SLOT_NODE[k]);
   }
 
+  /** Ticks to wait between respecs: a few seconds while the character is learning (Blood Level 10 or less), then a minute that grows by six seconds a level, ten minutes at the cap. */
+  static int respecCooldown(int level) {
+    return level <= 10 ? 100 : Math.min(12000, 1200 + 120 * (level - 10));
+  }
+
   static void reset(ServerPlayer p) {
     data(p).putLongArray("web", new long[] {1});
     put(p, "tree", 0);
@@ -603,13 +615,48 @@ final class Web {
 
   // ------------------------------------------------------------------ effects
 
-  static double stat(Player p, Stat stat) {
+  /** Everything a set of nodes gives, summed once: the stat totals, the nodes taken on each spoke and the tier of each Calling. */
+  record Totals(long[] bits, double[] stat, int[] spoke, int[] tier) {}
+
+  private static final java.util.Map<java.util.UUID, Totals> TOTALS = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Totals of a set of nodes, not cached (the screen uses it for the nodes the server synced). */
+  static Totals totals(long[] bits) {
+    var stat = new double[Stat.values().length];
+    var spoke = new int[6];
+    for (var n : NODES) {
+      if (!has(bits, n.id)) continue;
+      for (int i = 0; i < n.stats.length; i++) stat[n.stats[i].ordinal()] += n.values[i];
+      if (n.spoke >= 0 && n.spoke < 6 && (n.kind == Kind.MINOR || n.kind == Kind.NOTABLE || n.kind == Kind.KEYSTONE || n.kind == Kind.BOON)) spoke[n.spoke]++;
+    }
+    var tier = new int[6];
+    for (int s = 0; s < 6; s++) tier[s] = Callings.tierOf(spoke[s]);
+    return new Totals(bits, stat, spoke, tier);
+  }
+
+  /** Totals of a player, kept until the nodes change: a hit reads half a dozen stats. */
+  static Totals totals(Player p) {
     long[] bits = bits(p);
-    double sum = 0;
-    for (var n : NODES)
-      if (has(bits, n.id))
-        for (int i = 0; i < n.stats.length; i++) if (n.stats[i] == stat) sum += n.values[i];
-    return sum;
+    var t = TOTALS.get(p.getUUID());
+    if (t != null && java.util.Arrays.equals(t.bits, bits)) return t;
+    t = totals(bits);
+    TOTALS.put(p.getUUID(), t);
+    return t;
+  }
+
+  static double stat(Player p, Stat stat) {
+    double v = totals(p).stat[stat.ordinal()];
+    if (!(p instanceof ServerPlayer)) return v;
+    return switch (stat) {
+      case KNOCKBACK -> v + Callings.knockback(p);
+      case ARMOR -> Callings.armor(p, v);
+      case SPEED -> v + Callings.speed(p);
+      case LIFESTEAL -> v + Callings.lifesteal(p);
+      case COOLDOWN -> v + Callings.cooldown(p);
+      case ENERGY_REGEN -> v + Callings.energy(p);
+      case CRIT_CHANCE -> v + Callings.crit(p);
+      default -> v;
+    };
   }
 
   static boolean keystone(Player p, int spoke) {
@@ -638,6 +685,7 @@ final class Web {
     bus.addListener(Web::outgoing);
     bus.addListener(Web::incoming);
     bus.addListener(Web::dealt);
+    bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> TOTALS.remove(e.getEntity().getUUID()));
   }
 
   static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect(String id) {
@@ -661,7 +709,7 @@ final class Web {
     if (p.tickCount % 20 == 9) {
       apply(p);
       boons(p);
-      double regen = stat(p, Stat.REGEN);
+      double regen = Callings.regen(p, stat(p, Stat.REGEN));
       if (regen > 0 && p.getHealth() < p.getMaxHealth()) p.heal((float) regen);
     }
     if (keystone(p, 0) && p.getHealth() < p.getMaxHealth() * .2f && !active(p, "undying")) {
@@ -692,11 +740,15 @@ final class Web {
       p.level().sendParticles(ParticleTypes.CRIT, target.getX(), target.getEyeY(), target.getZ(), 10, .3, .3, .3, .3);
     }
     if (keystone(p, 1) && target.getHealth() < target.getMaxHealth() * .3f) amount *= 1.5f;
+    amount = Callings.damage(p, target, amount, art, ranged, crit);
     e.setAmount(amount);
   }
 
   static void incoming(LivingIncomingDamageEvent e) {
-    if (e.getEntity() instanceof ServerPlayer p && keystone(p, 4)) e.setAmount(e.getAmount() * .75f);
+    if (!(e.getEntity() instanceof ServerPlayer p) || get(p, "path") == 0) return;
+    float amount = e.getAmount();
+    if (keystone(p, 4)) amount *= .75f;
+    e.setAmount(Callings.taken(p, e.getSource(), amount));
   }
 
   static void dealt(LivingDamageEvent.Post e) {
@@ -706,6 +758,7 @@ final class Web {
   }
 
   static void killed(ServerPlayer p) {
+    Callings.killed(p);
     if (keystone(p, 5)) {
       data(p).putLong("bloodrush", now(p) + 80);
       buff(p, MobEffects.SPEED, 80, 1);
