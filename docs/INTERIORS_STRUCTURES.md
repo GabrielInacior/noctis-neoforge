@@ -705,3 +705,32 @@ Lore not in docs/LORE.md; invented to be consistent with it: the cathedral where
 Seen (client, natural world, seed 26012026, 26 cameras, `docs/gallery/struct-p3-cathedral-a.png`, `-b.png`): the nave with its red carpet and pews, the choir with its rose window and checkered floor, sacristy (a table with chairs, purple rug, notice signs), scriptorium (a long table, shelves, standing notices), baptistery (font and notices), ossuary room (a table of bones with notices), crypt and ossuary hall (a candle-lit chest, skull piles, dark and lit by hanging lanterns and candles), library (a desk and lectern, spruce floor), belfry (floor, signs, a bell stand), the facade from the front and the west side. **Defects seen:** the underground treasury shows a column of blue water inside the room (the same unexplained water as in the werewolf den; the template has no water; `tools/spring_proof.py` did not remove it: re-photographed after the regeneration, gallery sheet `struct-p3-cathedral-b.png`); one camera ended inside a wall (dark frame, the camera, not the template); the interior stone-and-brick surfaces are flat and grey, the nave's side aisles are bare and carry the fewest props, which is what the 49.6% bare share and 39.8 carriers per 1000 say: this is still the weakest of the six interiors.
 
 Not verified: the outer door and the way in from the porch (the walk test starts on the nave floor); the belfry towers by their new doorways in play; what puts water in the treasury.
+
+## Fifteenth batch: story carriers to the target, one structure per commit (20/12/2026, branch wt/structures2)
+
+Same owner direction as the fourteenth batch (carriers per 1000 indoor cells: Lost Castle 52, Moog 69, When Dungeons Arise 75). The benchmark is `python tools/structure_benchmark.py <id> src/main/resources/data/noctis/structure/dungeons/<id> --min-indoor 100`, run on the same folder before and after (it counts signs, lecterns, bookshelves and chiseled bookshelves; item frames, banners and named chests are not in that count, they are added for the eye). Commits in order: werewolf_den, gallows_fort, black_cathedral, then the rest of the list.
+
+### Hrodulf's Den (werewolf_den), phase 4
+
+The den's wealth is the pack's own record of itself. Nothing is for show but the Taken. What changed, by cavern:
+
+- **moot:** a seat plaque at each of the twelve log benches (Marit eldest, Ingrun skald, Hild keeps the tally, Ulf has no vote, Fenja the quiet one), six vote stakes by the speaking post (frost 1: for nine, against three; war on the longhouse: Hrodulf no), a tag on each of the eight trophy skulls, three racks of rolled hides, two more lecterns (The Count of Howls, Hild; The Three Wars, Hrodulf), a named chest, message stones with item frames, six more notices.
+- **whelping:** a name stake for each of nine pups (Aska first born, Bran bites boots, Hakon the smallest), the nursery rules (milk ledger, who bit Bran, count them in and out), three tokens at Liv's cairn (one flower a year, never two; Hrodulf lifts her cairn each spring, once), two lecterns (The Count of Teeth, Sigrid; The Story Each Night, Runa).
+- **larder:** a tag on every hook, rack and cask ("Deer. Hung nine days.", "Elk. The good one. Ask Ingrun.", "Bear. Do not ask who."), the smoker labels (smoker three: do not open, Ingrun is in), The Tally of Meat, two named barrels (Cold Store, Ingrun's Salt).
+- **moon pool:** a rune beside each of ten rune stones (the open door, the bitten hand, the wolf who turned back), eight offerings with names ("For Tove. Lost at the ford.", "For whoever is next."), The Pool's Last Answers (Oona) and What We Leave (Marit).
+- **hoard (the Taken):** a plaque on every rack: Piotr Vane crossbow, Edda Wick iron axe, Josefa Quill silver shot lost at the pool; the kin's notices; What the Kin Ask; two named chests (Kept for Their Kin, Do Not Wear).
+- **tunnels and vault:** twelve tunnel signs ("Two howls means turn back."), Hrodulf's own notes and a lectern (The Heap) in the vault.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`, same command) | 18.5 | 58.6 |
+| furnishing / decor / containers per 1000 (benchmark) | 36.7 / 143.8 / 4.5 | 44.1 / 140.2 / 4.3 |
+| lights per 1000 (benchmark) | 73.6 | 72.8 |
+| bare share (benchmark) | 33.7% | 30.8% |
+| `emptiness`: furnishing, kinds, carriers, bare, score | 47.6, 18, 79, 20.3%, 85.2 | 54.9, 19, 256, 17.8%, 86.3 |
+| `walk_check`: rooms reached, containers lost | 6 / 6, 1 of 38 (the moot chest in rock) | 6 / 6, 0 of 38 |
+
+Seen (client, `docs/gallery/struct-p4-den-rooms-a.png`, `-b.png`, `-close-a.png`, `-close-b.png`): the signs, frames, racks, lecterns and chests read at arm's length and sit where the pack would put them; every cavern is flooded (the unexplained world water; another agent investigates), which hides floors in the wide views. Weak: the whelping cavern's beds are mostly under water in the photographs; the tunnel camera ended outside above the entry ramp.
+
+Not verified: the named chests' title in the container screen (`components.minecraft:custom_name` with a translate component; the client log shows no error, nobody opened one); the stakes in play (they stand on cave floor, they do not block walking); the frames on the message stones survive a reload.
+

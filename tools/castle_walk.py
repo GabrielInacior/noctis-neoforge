@@ -30,6 +30,49 @@ OUTSIDE = {
 }
 
 
+FACE = {'south': (0, 1), 'west': (-1, 0), 'north': (0, -1), 'east': (1, 0)}
+ROT_FACE = {0: 'south', 4: 'west', 8: 'north', 12: 'east'}
+
+
+def close_views(t, prefixes):
+    """One camera 2.3 cells in front of the first sign whose first line key contains each prefix (`--close seat1,hunter3,lectern`): reads the sign, its stake and
+    what stands round it. 'lectern' and 'frame' pick the first of those instead."""
+    out = []
+    for pre in prefixes:
+        hit = None
+        for pos, v in sorted(t.tiles.items()):
+            blk = t.b.get(pos, '')
+            if pre == 'lectern' and str(v.get('id')).endswith('lectern'):
+                hit = (pos, blk)
+            elif str(v.get('id')).endswith('sign'):
+                key = str(v['front_text']['messages'][0].get('translate', ''))
+                if f'.sign.{pre}.' in key or key.endswith(f'.sign.{pre}.1'):
+                    hit = (pos, blk)
+            if hit:
+                break
+        if pre == 'frame' and t.ent:
+            for e in t.ent:
+                if str(e['nbt']['id']).endswith('item_frame'):
+                    p = [int(v) for v in e['blockPos']]
+                    f = {3: 'south', 2: 'north', 5: 'east', 4: 'west'}.get(int(e['nbt']['Facing']), 'south')
+                    dx, dz = FACE[f]
+                    out.append((f'close_{pre}', (p[0] + .5 + dx * 2.3, p[1] + .1, p[2] + .5 + dz * 2.3), (p[0] + .5, p[1] + 1.5, p[2] + .5)))
+                    break
+            continue
+        if not hit:
+            continue
+        (x, y, z), blk = hit
+        f = None
+        for part in blk.split('|')[-1].split(','):
+            if part.startswith('facing='):
+                f = part[7:]
+            if part.startswith('rotation='):
+                f = ROT_FACE.get(round(int(part[9:]) / 4) * 4 % 16, 'south')
+        dx, dz = FACE.get(f or 'south')
+        out.append((f'close_{pre}', (x + .5 + dx * 2.3, y + .1, z + .5 + dz * 2.3), (x + .5, y + 1.55, z + .5)))
+    return out
+
+
 def start_origin(t, dims):
     TILE = D.TILE
     nt = [max(1, math.ceil(d / TILE)) for d in dims]
@@ -40,7 +83,7 @@ def start_origin(t, dims):
     return k[0] * ts[0], k[1] * ts[2]
 
 
-def main(sid, out):
+def main(sid, out, close=None):
     D.CTX.update(v=0, grid=None)
     t = D.make(sid)
     lines = []
@@ -52,9 +95,17 @@ def main(sid, out):
         if kind == 'tower':
             lines.append(look(f'{kind}_{fy}_{x1}_{z1}_0', cx - 2.2, fy + 1.1, cz - 2.2, cx + 2, fy + 1.4, cz + 2))
             continue
+        if kind.startswith('cave_'):         # a blob cavern: four cameras on the rim at 0.62 of the radius, each looking across the middle at the opposite rim
+            hx, hz = (x2 - x1) / 2, (z2 - z1) / 2
+            for i, ang in enumerate((math.radians(a) for a in (45, 135, 225, 315))):
+                px, pz = cx + math.cos(ang) * hx * .62, cz + math.sin(ang) * hz * .62
+                lines.append(look(f'{kind}_{fy}_{x1}_{z1}_{i}', px, fy + 1.1, pz, cx - math.cos(ang) * hx * .3, fy + 1.4, cz - math.sin(ang) * hz * .3))
+            continue
         corners = [(x1 + 1.5, z1 + 1.5)] + ([(x2 - .5, z2 - .5)] if w * d > 150 else [])
         for i, (px, pz) in enumerate(corners):
             lines.append(look(f'{kind}_{fy}_{x1}_{z1}_{i}', px, fy + 1.1, pz, cx, fy + 1.6, cz))
+    for name, c, tg in close_views(t, close or []):
+        lines.append(look(name, *c, *tg))
     for name, c, tg in OUTSIDE.get(sid, ()):
         lines.append(look(name, *c, *tg))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -65,5 +116,10 @@ def main(sid, out):
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:]]
+    cl = None
+    if '--close' in a:
+        i = a.index('--close')
+        cl = a[i + 1].split(',')
+        del a[i:i + 2]
     sid = a[0] if a else 'crimson_castle'
-    main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt')
+    main(sid, a[1] if len(a) > 1 else 'build/cc/waypoints.txt', cl)

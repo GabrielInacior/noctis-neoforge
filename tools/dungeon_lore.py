@@ -19,6 +19,7 @@ class Lore:
         self.sid, self.signs, self.books, self.lines = sid, signs, books, lines or {}
         self.notes = notes or {}
         self.prefix = f'noctis.misc.{sid}.'
+        self.note_div, self.note_cap, self.placard_div = 12, 22, 30      # wall notes = area // note_div (at most note_cap), placards = area // placard_div; a profile may raise the density
 
     def sign_keys(self, sid):
         return [f'{self.prefix}sign.{sid}.{i}' for i in range(1, len(self.signs[sid][0]) + 1)]

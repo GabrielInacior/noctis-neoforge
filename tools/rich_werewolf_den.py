@@ -23,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rooms as R  # noqa: E402
 from dungeon_lore import Lore  # noqa: E402
 from castle_loot import item, pool  # noqa: E402
+import den_tales as DT  # noqa: E402
+from nbtlib import Compound, String  # noqa: E402
 
 SID = 'werewolf_den'
 STYLE = 'frost'
@@ -142,6 +144,89 @@ for _theme, _d in NOTES.items():
     LORE.signs.update(_d)
     LORE.notes[_theme] = list(_d)
 
+# ---- the extra words (tools/den_tales.py): one sign id per entry, grouped so the recipes can ask for a group by prefix
+def _sg(prefix, rows):
+    ids = []
+    for i, (en, pt) in enumerate(rows, 1):
+        LORE.signs[f'{prefix}{i}'] = (en, pt)
+        ids.append(f'{prefix}{i}')
+    return ids
+
+
+SEAT_IDS = []
+for _i, (_n, _re, _rp) in enumerate(DT.SEATS, 1):
+    LORE.signs[f'seat{_i}'] = (['Seat of', _n, _re], ['Assento de', _n, _rp])
+    SEAT_IDS.append(f'seat{_i}')
+VOTE_IDS = _sg('vote', DT.VOTES)
+TROPHY_IDS = _sg('troph', DT.TROPHIES)
+RACK_IDS = _sg('scroll', DT.SCROLL_RACKS)
+PUP_IDS = []
+for _i, (_n, _le, _lp) in enumerate(DT.PUPS, 1):
+    LORE.signs[f'pup{_i}'] = (['Pup:', _n, _le], ['Filhote:', _n, _lp])
+    PUP_IDS.append(f'pup{_i}')
+RULE_IDS = _sg('rule', DT.WHELP_RULES)
+LIV_IDS = _sg('livtok', DT.LIV_TOKENS)
+LARDER_IDS = _sg('hang', DT.LARDER)
+BARREL_IDS = _sg('cask', DT.BARRELS)
+SMOKER_IDS = _sg('smoke', DT.SMOKER_TAGS)
+RUNE_IDS = _sg('rune', DT.RUNES)
+OFFER_IDS = _sg('offer', DT.OFFERINGS)
+HUNTER_IDS = []
+for _i, (_n, _we, _wp, _pe, _pp) in enumerate(DT.HUNTERS, 1):
+    LORE.signs[f'hunter{_i}'] = ([_n, _we, 'Lost at', _pe], [_n, _wp, 'Perdido em', _pp])
+    HUNTER_IDS.append(f'hunter{_i}')
+KIN_IDS = _sg('kin', DT.TAKEN_EXTRA)
+TUNNEL_IDS = _sg('tun', DT.TUNNEL)
+LORE.books.update(DT.BOOKS)
+for _k, (_en, _pt) in DT.CHEST_NAMES.items():
+    LORE.lines['chest_' + _k] = (_en, _pt)
+
+MORE_NOTES = {
+    'moot': {
+        'm_late': (['Late to the', 'Moot? Sit by', 'the draught.'], ['Atrasado? Sente', 'perto da', 'corrente de ar.']),
+        'm_eat': (['Nobody eats', 'until the last', 'vote is in.'], ['Ninguém come até', 'o último voto', 'ser dado.']),
+        'm_knee': (['Marit did not', 'kneel. Nor', 'will you.'], ['Marit não se', 'ajoelhou. Você', 'também não.']),
+        'm_horn': (['The horn is', 'for the dead.', 'Not for fun.'], ['O chifre é para', 'os mortos. Não', 'é brinquedo.']),
+        'm_lie': (['Lie here and', 'the Moot hears', 'it.'], ['Minta aqui e a', 'Assembleia', 'ouve.']),
+        'm_snow': (['Shake the snow', 'off outside.'], ['Sacuda a neve', 'lá fora.']),
+    },
+    'whelping': {
+        'w_ear': (['Ears first.', 'Then the', 'eyes.'], ['Orelhas primeiro.', 'Depois os', 'olhos.']),
+        'w_door': (['Keep the door', 'low. They are', 'learning.'], ['Mantenha a porta', 'baixa. Estão', 'aprendendo.']),
+        'w_gift': (['Gifts for the', 'pups go in the', 'moss basket.'], ['Presentes vão', 'na cesta de', 'musgo.']),
+        'w_fever': (['A warm nose is', 'a bad nose.'], ['Focinho quente', 'é mau sinal.']),
+        'w_kiss': (['Everyone is', 'licked at least', 'once a day.'], ['Todos são lambidos', 'ao menos uma', 'vez por dia.']),
+        'w_tail': (['Do not step', 'on tails. Ever.'], ['Não pise em', 'caudas. Nunca.']),
+    },
+    'larder': {
+        'l_taste': (['One taste per', 'cook. Not', 'two.'], ['Uma prova por', 'cozinheiro. Não', 'duas.']),
+        'l_knife': (['Knives go back', 'on their hook.'], ['Facas voltam', 'ao gancho.']),
+        'l_ice': (['Ice from the', 'north spring,', 'in the hide.'], ['Gelo da nascente', 'norte, no', 'couro.']),
+        'l_bone': (['The bones go to', 'the pups. All', 'of them.'], ['Os ossos vão', 'aos filhotes.', 'Todos.']),
+        'l_fire': (['The fire stays', 'low. Smoke', 'carries.'], ['O fogo fica baixo.', 'Fumaça', 'viaja.']),
+        'l_thief': (['A thief here is', 'fed, then', 'asked.'], ['Ladrão aqui é', 'alimentado e', 'depois perguntado.']),
+    },
+    'pool': {
+        'p_bow': (['Bow once. The', 'pool is not', 'a god.'], ['Incline-se uma vez.', 'O poço não é', 'um deus.']),
+        'p_ask': (['Ask one thing.', 'It will answer', 'another.'], ['Pergunte uma', 'coisa. Responderá', 'outra.']),
+        'p_dry': (['It dried once.', 'We did not', 'speak of it.'], ['Secou uma vez.', 'Não falamos', 'disso.']),
+        'p_lit': (['Candles stay lit', 'by themselves.', 'Do not ask.'], ['Velas ficam', 'acesas sozinhas.', 'Não pergunte.']),
+        'p_stone': (['The tall stones', 'were here', 'first.'], ['As pedras altas', 'estavam aqui', 'antes.']),
+        'p_none': (['Nothing is', 'buried here.', 'Nothing.'], ['Nada está', 'enterrado aqui.', 'Nada.']),
+    },
+    'hoard': {
+        't_gloves': (['Wear gloves for', 'the silver.'], ['Use luvas para', 'a prata.']),
+        't_rust': (['Rust is oiled.', 'Not scraped.'], ['Ferrugem leva óleo.', 'Não se raspa.']),
+        't_nobody': (['Nobody is sold.', 'Nobody is', 'kept for show.'], ['Ninguém é vendido.', 'Ninguém é', 'exibido.']),
+        't_ledger': (['See the ledger', 'for each name.'], ['Veja o livro', 'para cada nome.']),
+        't_stakes': (['Wooden stakes:', 'burn them. They', 'are not ours.'], ['Estacas: queime.', 'Não são', 'nossas.']),
+        't_bolt': (['Crossbow bolts', 'are kept for', 'the pups\' toys.'], ['Virotes são', 'guardados para os', 'brinquedos.']),
+    },
+}
+for _theme, _d in MORE_NOTES.items():
+    LORE.signs.update(_d)
+    LORE.notes[_theme] = LORE.notes.get(_theme, []) + list(_d)
+
 LANTERN_GAP = 5
 
 LOOT = {
@@ -174,7 +259,7 @@ def facing_to(x, z, tx, tz):
 
 def ring(c, name, n, r, phase=0.0, face_in=True, squash=1.0):
     """n copies of a Noctis prop on a ring of radius r (in cells; z scaled by `squash`) round the cavern centre, facing the centre."""
-    placed = 0
+    placed = []
     for k in range(n):
         a = phase + k / n * math.tau
         x, z = round(c.cx + math.cos(a) * r), round(c.cz + math.sin(a) * r * squash)
@@ -184,7 +269,7 @@ def ring(c, name, n, r, phase=0.0, face_in=True, squash=1.0):
                 continue
         f = facing_to(x, z, c.cx, c.cz) if face_in else c.r.choice(['north', 'east', 'south', 'west'])
         if c.prop(name, x, z, f):
-            placed += 1
+            placed.append((x, z))
     return placed
 
 
@@ -264,21 +349,117 @@ def c_isair(k):
     return R.isair(k)
 
 
-def rch(c, table, near, barrel=False):
-    """A themed chest on the free cell nearest `near`, turned to the middle of the cavern, with a free cell in front of it."""
-    cells = sorted((q for q in c.cells if c.u(*q) > .45), key=lambda q: abs(q[0] - near[0]) + abs(q[1] - near[1]))
+def rch(c, table, near, barrel=False, name=None):
+    """A themed chest on the free cell nearest `near` that stands against the cave wall (rooms.settle_chests moves any chest that has no wall beside it, into
+    whatever pocket of rock is nearest), turned away from the wall, with a free cell in front of it."""
+    cells = sorted((q for q in c.cells if c.u(*q) > .3), key=lambda q: abs(q[0] - near[0]) + abs(q[1] - near[1]))
+    for want_wall in (True, False):
+        for x, z in cells:
+            if not c.free(x, z):
+                continue
+            d = c.wall_side(x, z)
+            if want_wall and d is None:
+                continue
+            f = R.OPP[d] if d else facing_to(x, z, c.cx, c.cz)
+            dx, dz = R.DIRS[f]
+            if not c.ok(x + dx, z + dz) or (x + dx, z + dz) in c.taken:
+                continue
+            c.taken.add((x, z))
+            c.t.chest(x, c.fy + 1, z, T(table), f, barrel=barrel)
+            c.t.stats['chests'] += 1
+            if name:
+                c.t.tiles[(x, c.fy + 1, z)]['components'] = Compound(**{'minecraft:custom_name': Compound(translate=String(LORE.line('chest_' + name)))})
+            return True
+    return False
+
+
+def tag(kit, c, pos, sid, lore=None, rad=2, wood='spruce'):
+    """A standing sign on the free floor cell nearest `pos` (within rad), turned to the cavern centre: the name stake of a bench, a bed, a rack."""
+    lore = lore or LORE
+    x0, z0 = pos
+    cands = sorted(((x0 + dx, z0 + dz) for dx in range(-rad, rad + 1) for dz in range(-rad, rad + 1) if dx or dz),
+                   key=lambda q: (abs(q[0] - x0) + abs(q[1] - z0), c.u(*q)))
+    for x, z in cands:
+        if c.free(x, z, 2) and kit.post_sign(x, c.fy + 1, z, ROT[facing_to(x, z, c.cx, c.cz)], lore.sign_keys(sid), wood):
+            c.taken.add((x, z))
+            return True
+    return False
+
+
+def tags(kit, c, spots, ids, lore=None, **kw):
+    """One tag per spot with the ids in order; returns the number placed."""
+    return sum(1 for pos, sid in zip(spots, ids) if tag(kit, c, pos, sid, lore, **kw))
+
+
+def stakes(kit, c, ids, u0=.35, u1=.95, gap=3, lore=None, where=None):
+    """Free-standing signs on floor cells of the cavern (u from u0 to u1), at least `gap` apart, in the order of ids; `where` biases towards a point."""
+    lore = lore or LORE
+    cells = [q for q in c.cells if u0 <= c.u(*q) <= u1]
+    c.r.shuffle(cells)
+    if where:
+        cells.sort(key=lambda q: abs(q[0] - where[0]) + abs(q[1] - where[1]))
+    placed = []
     for x, z in cells:
-        if not c.free(x, z):
+        if len(placed) >= len(ids):
+            break
+        if any(abs(x - a) + abs(z - b) < gap for a, b in placed) or not c.free(x, z, 2):
+            continue
+        if kit.post_sign(x, c.fy + 1, z, ROT[facing_to(x, z, c.cx, c.cz)], lore.sign_keys(ids[len(placed)]), 'spruce'):
+            c.taken.add((x, z))
+            placed.append((x, z))
+    return placed
+
+
+def scroll_racks(c, n, gap=4, area=None):
+    """Free-standing racks of rolled hides: a two-high stack of chiseled bookshelves on the cave floor, turned to the middle of the cavern."""
+    import castle_kit as K
+    placed = []
+    cells = sorted((q for q in c.cells if c.u(*q) > .55), key=lambda q: -c.u(*q) + c.r.random() * .5)
+    for x, z in cells:
+        if len(placed) >= n:
+            break
+        if area and not area(x, z):
+            continue
+        if any(abs(x - a) + abs(z - b) < gap for a, b in placed):
             continue
         f = facing_to(x, z, c.cx, c.cz)
-        dx, dz = R.DIRS[f]
-        if not c.ok(x + dx, z + dz) or (x + dx, z + dz) in c.taken:
+        fx, fz = x + R.DIRS[f][0], z + R.DIRS[f][1]
+        if not c.ok(fx, fz) or (fx, fz) in c.taken:
             continue
-        c.taken.add((x, z))
-        c.t.chest(x, c.fy + 1, z, T(table), f, barrel=barrel)
-        c.t.stats['chests'] += 1
-        return True
-    return False
+        if c.put(x, z, K.Kit.CHISEL.replace('{f}', f), upper=K.Kit.CHISEL.replace('{f}', f)):
+            placed.append((x, z))
+    return placed
+
+
+FRAME_ITEMS = ['minecraft:bone', 'minecraft:feather', 'minecraft:paper', 'minecraft:leather', 'minecraft:rabbit_foot', 'minecraft:name_tag', 'minecraft:arrow', 'minecraft:flint',
+               'minecraft:string', 'minecraft:rabbit_hide', 'minecraft:amethyst_shard', 'minecraft:compass']
+
+
+def frames(kit, c, n, items=None, gap=4):
+    """Message stones: a two-high standing stone on the cave floor with an item frame on the side that faces the middle of the cavern (the cave walls lean
+    out over the floor, so a frame has nothing to hang on there). The cell in front keeps its air, so it is taken."""
+    items = items or FRAME_ITEMS
+    cells = sorted((q for q in c.cells if c.u(*q) > .5), key=lambda q: -c.u(*q) + c.r.random() * .5)
+    placed = []
+    for x, z in cells:
+        if len(placed) >= n:
+            break
+        if any(abs(x - a) + abs(z - b) < gap for a, b in placed) or not c.free(x, z, 2):
+            continue
+        f = facing_to(x, z, c.cx, c.cz)
+        fx, fz = x + R.DIRS[f][0], z + R.DIRS[f][1]
+        if not c.free(fx, fz, 2):
+            continue
+        c.t.put(x, c.fy + 1, z, 'cobbled_deepslate')
+        c.t.put(x, c.fy + 2, z, 'mossy_cobblestone')
+        if kit.frame(fx, c.fy + 2, fz, f, items[len(placed) % len(items)]):
+            c.taken.add((x, z))
+            c.taken.add((fx, fz))
+            placed.append((x, z))
+        else:
+            c.t.put(x, c.fy + 1, z, 'air')
+            c.t.put(x, c.fy + 2, z, 'air')
+    return placed
 
 
 def smoker(c, x, z, f):
@@ -307,12 +488,12 @@ def placards(kit, c, lore, theme, n):
 
 def moot(kit, c, lore):
     cx, cz, rx, rz = c.cx, c.cz, c.rx, c.rz
-    ring(c, 'log_bench', 12, rx * .50, .2, squash=rz / rx)
+    benches = ring(c, 'log_bench', 12, rx * .50, .2, squash=rz / rx)
     ring(c, 'howl_stone', 6, rx * .80, .5, squash=rz / rx)
     ring(c, 'hide_drum', 4, rx * .33, .8, squash=rz / rx)
     ring(c, 'moonfire_brazier', 6, rx * .70, .1, squash=rz / rx)
-    rim(c, 'frost_totem_pole', 1, min_gap=2, area=lambda x, z: z < cz - 3)       # the speaking post
-    rim(c, 'wolf_skull_trophy', 8, min_gap=2)
+    post_at = rim(c, 'frost_totem_pole', 1, min_gap=2, area=lambda x, z: z < cz - 3)       # the speaking post
+    skulls = rim(c, 'wolf_skull_trophy', 8, min_gap=2)
     rim(c, 'ashen_pelt_rack', 3, min_gap=3)
     rim(c, 'frost_pelt_rack', 2, min_gap=3)
     rim(c, 'moonhowl_banner', 4, min_gap=3)
@@ -328,17 +509,22 @@ def moot(kit, c, lore):
     sign(kit, c, 'stick', lore, (cx - rx, cz))
     sign(kit, c, 'throne', lore, (cx + rx, cz))
     lectern(kit, c, 'The Law of the Moot', 'Hrodulf', 'moot_law', lore, (cx, cz - rz + 2))
-    rch(c, 'moot', (cx + rx, cz - rz // 2))
+    lectern(kit, c, 'The Count of Howls', 'Hild', 'howl_count', lore, (cx - rx + 3, cz - 2))
+    lectern(kit, c, 'The Three Wars', 'Hrodulf', 'three_wars', lore, (cx + 2, cz - rz + 3))
+    # the pack's own record of itself: a seat plaque at each bench, the votes on stakes round the post, a tag on every skull, racks of rolled hides
+    tags(kit, c, benches, SEAT_IDS)
+    tags(kit, c, skulls, TROPHY_IDS)
+    stakes(kit, c, VOTE_IDS, u0=.3, u1=.9, gap=3, where=post_at[0] if post_at else (cx, cz - rz))
     for x, z in c.ring(.3, .85, 5)[:10]:
         post(c, x, z)
 
 
 def whelping(kit, c, lore):
     cx, cz, rx, rz = c.cx, c.cz, c.rx, c.rz
-    ring(c, 'frost_hide_tent', 3, rx * .55, 1.0, squash=rz / rx)
-    ring(c, 'ashen_fur_bedroll', 5, rx * .42, .4, squash=rz / rx)
+    tents = ring(c, 'frost_hide_tent', 3, rx * .55, 1.0, squash=rz / rx)
+    beds = ring(c, 'ashen_fur_bedroll', 5, rx * .42, .4, squash=rz / rx)
     ring(c, 'bone_pile', 7, rx * .66, .9, face_in=False, squash=rz / rx)
-    ring(c, 'fur_rug', 8, rx * .30, .2, face_in=False, squash=rz / rx)
+    rugs = ring(c, 'fur_rug', 8, rx * .30, .2, face_in=False, squash=rz / rx)
     ring(c, 'moonfire_brazier', 4, rx * .72, 1.4, squash=rz / rx)
     rim(c, 'frost_pelt_rack', 3, min_gap=4)
     rim(c, 'hide_drum', 2, min_gap=4)
@@ -363,27 +549,36 @@ def whelping(kit, c, lore):
                 c.taken.add((x + dx, z + dz))
     sign(kit, c, 'whelp', lore, (cx, cz - rz))
     sign(kit, c, 'bones', lore, (cx + rx, cz))
-    rch(c, 'pups', (cx + rx // 2, cz - rz // 2))
+    lectern(kit, c, 'The Count of Teeth', 'Sigrid', 'pup_chart', lore, (cx + 3, cz - rz + 3))
+    lectern(kit, c, 'The Story Each Night', 'Runa', 'bedtime', lore, (cx - 3, cz + 1))
+    # nine pups, nine names: a stake at each bed, tent and rug, then the rules of the nursery
+    tags(kit, c, beds + tents + rugs, PUP_IDS)
+    stakes(kit, c, RULE_IDS, u0=.4, u1=.95, gap=3)
+    stakes(kit, c, LIV_IDS, u0=.3, u1=1.0, gap=2, where=c.near(cx - rx // 2, cz + rz // 2, rad=4))
     for x, z in c.ring(.3, .85, 6)[:8]:
         post(c, x, z)
 
 
 def larder(kit, c, lore):
     cx, cz, rx, rz = c.cx, c.cz, c.rx, c.rz
-    rim(c, 'frost_drying_rack', 8, min_gap=2)
-    rim(c, 'frost_pelt_rack', 4, min_gap=3)
-    rim(c, 'ashen_pelt_rack', 2, min_gap=3)
-    rim(c, 'street_barrel_stack', 5, min_gap=2)
+    racks = rim(c, 'frost_drying_rack', 8, min_gap=2)
+    pelts = rim(c, 'frost_pelt_rack', 4, min_gap=3)
+    pelts += rim(c, 'ashen_pelt_rack', 2, min_gap=3)
+    casks = rim(c, 'street_barrel_stack', 5, min_gap=2)
     rim(c, 'street_crate_stack', 4, min_gap=2)
     rim(c, 'street_sack_pile', 4, min_gap=2)
+    smokers = []
     for k, (dx, dz, f) in enumerate(((-4, 2, 'south'), (-2, 2, 'south'), (0, 2, 'south'))):
         smoker(c, cx + dx, cz + dz - 4, f)
+        smokers.append((cx + dx, cz + dz - 4))
     # a row of hooks over the butchering block, hung on chains from the roof
     n = 0
+    hooks = []
     for k in range(-3, 4):
         x, z = c.near(cx + k * 2, cz + 4, rad=1)
         if hang_over(c, x, z, 'noctis:meat_hook|facing=north', chain=2):
             n += 1
+            hooks.append((x, z))
     ring(c, 'bone_pile', 5, rx * .7, .3, face_in=False, squash=rz / rx)
     ring(c, 'hide_drum', 2, rx * .45, 2.0, squash=rz / rx)
     ring(c, 'moonfire_brazier', 4, rx * .72, .8, squash=rz / rx)
@@ -394,21 +589,25 @@ def larder(kit, c, lore):
     sign(kit, c, 'pelts', lore, (cx - rx, cz))
     sign(kit, c, 'stew', lore, (cx + 2, cz - 3))
     lectern(kit, c, 'The Hanging Book', 'Ingrun the Skald', 'hanging_book', lore, (cx - 4, cz - rz + 3))
-    rch(c, 'larder', (cx - rx // 2, cz - rz // 2), barrel=True)
-    rch(c, 'larder', (cx + rx // 2, cz - rz // 2), barrel=True)
+    lectern(kit, c, 'The Tally of Meat', 'Ingrun the Skald', 'meat_tally', lore, (cx + 4, cz - rz + 3))
+    # a tag on every hanging side, rack, cask and smoker: what it is and how long it has hung
+    tags(kit, c, hooks + racks + pelts, LARDER_IDS)
+    tags(kit, c, casks, BARREL_IDS)
+    tags(kit, c, smokers, SMOKER_IDS, rad=2)
+    stakes(kit, c, BARREL_IDS[len(casks):], u0=.5, u1=1.0, gap=3)
     for x, z in c.ring(.3, .85, 6)[:8]:
         post(c, x, z)
 
 
 def moon_pool(kit, c, lore):
     cx, cz, rx, rz = c.cx, c.cz, c.rx, c.rz
-    ring(c, 'frost_rune_stone', 8, rx * .78, .3, squash=rz / rx)
+    runes = ring(c, 'frost_rune_stone', 8, rx * .78, .3, squash=rz / rx)
     ring(c, 'moonfire_brazier', 6, rx * .60, .0, squash=rz / rx)
     ring(c, 'howl_stone', 3, rx * .88, 1.0, squash=rz / rx)
-    ring(c, 'skull_candles', 5, rx * .50, .5, face_in=False, squash=rz / rx)
+    candles = ring(c, 'skull_candles', 5, rx * .50, .5, face_in=False, squash=rz / rx)
     ring(c, 'frost_wolf_statue', 2, rx * .85, 2.0, squash=rz / rx)
     rim(c, 'moonhowl_banner', 4, min_gap=3)
-    rim(c, 'crypt_urn', 3, min_gap=3)
+    urns = rim(c, 'crypt_urn', 3, min_gap=3)
     for x, z in c.ring(.55, .9, 4)[:12]:
         c.put(x, z, 'candle|candles=%d,lit=true' % c.r.randint(1, 4))
     for x, z in c.ring(.4, .9, 7)[:6]:
@@ -416,17 +615,22 @@ def moon_pool(kit, c, lore):
     sign(kit, c, 'pool', lore, (cx, cz - rz))
     sign(kit, c, 'silver', lore, (cx, cz + rz))
     lectern(kit, c, 'What the Pool Shows', 'Oona Who Answers', 'pool_watch', lore, (cx + 3, cz - rz + 3))
-    rch(c, 'pool', (cx - rx // 2, cz - rz // 2))
+    lectern(kit, c, "The Pool's Last Answers", 'Oona Who Answers', 'last_answers', lore, (cx - 4, cz - rz + 3))
+    lectern(kit, c, 'What We Leave', 'Old Marit', 'offerings', lore, (cx + rx - 3, cz + 1))
+    # a rune beside each stone, a name beside each offering
+    tags(kit, c, runes, RUNE_IDS)
+    tags(kit, c, candles + urns, OFFER_IDS)
+    stakes(kit, c, RUNE_IDS[len(runes):], u0=.55, u1=1.0, gap=3)
     for x, z in c.ring(.3, .9, 8)[:6]:
         post(c, x, z)
 
 
 def hoard(kit, c, lore):
     cx, cz, rx, rz = c.cx, c.cz, c.rx, c.rz
-    rim(c, 'weapon_rack', 6, min_gap=2)
-    rim(c, 'dawn_armour_stand', 5, min_gap=2)
-    rim(c, 'dawn_rifle_rack', 3, min_gap=3)
-    rim(c, 'dawn_ammunition_crates', 3, min_gap=3)
+    held = rim(c, 'weapon_rack', 6, min_gap=2)
+    held += rim(c, 'dawn_armour_stand', 5, min_gap=2)
+    held += rim(c, 'dawn_rifle_rack', 3, min_gap=3)
+    held += rim(c, 'dawn_ammunition_crates', 3, min_gap=3)
     rim(c, 'hunter_head_pike', 2, min_gap=4)
     rim(c, 'frost_pelt_rack', 3, min_gap=4)
     ring(c, 'skull_pile', 4, rx * .75, .4, face_in=False, squash=rz / rx)
@@ -436,13 +640,79 @@ def hoard(kit, c, lore):
     sign(kit, c, 'taken', lore, (cx, cz - rz))
     sign(kit, c, 'tally', lore, (cx - rx, cz))
     lectern(kit, c, 'The Taken', 'Old Marit', 'the_taken', lore, (cx + 2, cz - rz + 3))
-    rch(c, 'taken', (cx - rx // 2, cz + rz // 2))
-    rch(c, 'taken', (cx + rx // 2, cz + rz // 2))
+    lectern(kit, c, 'What the Kin Ask', 'Old Marit', 'kin_ledger', lore, (cx - 3, cz - rz + 3))
+    # a plaque on every rack: whose it was, what it was and where it was lost; then what the pack says about the wall
+    tags(kit, c, held, HUNTER_IDS)
+    stakes(kit, c, HUNTER_IDS[len(held):] + KIN_IDS, u0=.5, u1=1.0, gap=3)
     for x, z in c.ring(.3, .9, 8)[:6]:
         post(c, x, z)
 
 
 RECIPES = [moot, whelping, larder, moon_pool, hoard]
+
+
+VAULT_NOTES = {
+    'v_mine': (['None of this is', 'mine.'], ['Nada disto é', 'meu.']),
+    'v_count': (['Counted at', 'each frost.', 'Twice.'], ['Contado a cada', 'geada.', 'Duas vezes.']),
+    'v_dust': (['Dust is allowed.', 'Rust is not.'], ['Poeira pode.', 'Ferrugem não.']),
+    'v_kin': (['If you are kin,', 'ask. If you are', 'not, ask louder.'], ['Se é da família,', 'pergunte. Se não,', 'pergunte mais alto.']),
+    'v_door': (['The door is not', 'locked. That is', 'the lock.'], ['A porta não está', 'trancada. Essa é', 'a tranca.']),
+    'v_hands': (['Hands where', 'Marit can see them.'], ['Mãos onde Marit', 'possa ver.']),
+    'v_silver': (['Silver goes in', 'the left chest.', 'With gloves.'], ['Prata vai no baú', 'da esquerda.', 'Com luvas.']),
+    'v_quiet': (['Quiet. He is', 'thinking.'], ['Silêncio. Ele', 'está pensando.']),
+}
+LORE.signs.update(VAULT_NOTES)
+LORE.notes['vault'] = list(VAULT_NOTES)
+
+
+def tunnel_signs(kit, t, caves, ids, gap=7):
+    """Signs on the floor of the tunnels (walkable cells outside every cavern ellipse and the vault, with a wall beside them and a roof over): the way to the Moot,
+    the way to the Taken, a warning about the pool."""
+    def incave(x, z):
+        return any(math.hypot((x - cx) / (rx + 2), (z - cz) / (rz + 2)) <= 1.0 for (cx, cy, cz, rx, ry, rz, fy, i) in caves) or (51 <= x <= 73 and 111 <= z <= 123)
+    cand = []
+    for (x, y, z), k in t.b.items():
+        if not (18 <= y <= 44) or not R.SK.full_cube(k) or incave(x, z):
+            continue
+        if not (R.isair(t.at(x, y + 1, z)) and R.isair(t.at(x, y + 2, z))):
+            continue
+        if not any(R.is_wall(t.at(x + dx, y + 1, z + dz) or 'air') and R.is_wall(t.at(x + dx, y + 2, z + dz) or 'air') for dx, dz in R.DIRS.values()):
+            continue
+        if not any(R.is_wall(t.at(x, y + h, z) or 'air') for h in range(3, 8)):
+            continue
+        cand.append((x, y, z))
+    rng = random.Random(77)
+    rng.shuffle(cand)
+    placed = []
+    for x, y, z in cand:
+        if len(placed) >= len(ids):
+            break
+        if any(abs(x - a) + abs(z - b) < gap and abs(y - c) < 6 for a, c, b in [(p[0], p[1], p[2]) for p in placed]):
+            continue
+        f = rng.choice(['north', 'east', 'south', 'west'])
+        if kit.post_sign(x, y + 1, z, ROT[f], LORE.sign_keys(ids[len(placed)]), 'spruce'):
+            placed.append((x, y, z))
+    return placed
+
+
+def _first(n_frames, n_racks, items, chests):
+    def go(kit, c):
+        for table, (kx, kz), barrel, name in chests:        # chests first: rooms.settle_chests wants a cave wall beside each, and the rest of the dressing takes those cells
+            rch(c, table, (c.cx + kx * c.rx, c.cz + kz * c.rz), barrel=barrel, name=name)
+        frames(kit, c, n_frames, items)
+        scroll_racks(c, n_racks)
+    return go
+
+
+FIRST = [
+    _first(7, 3, None, [('moot', (1, -.5), False, 'moot')]),
+    _first(6, 1, ['minecraft:bone', 'minecraft:string', 'minecraft:rabbit_foot', 'minecraft:leather', 'minecraft:feather', 'minecraft:milk_bucket'], [('pups', (.5, -.5), False, 'pups')]),
+    _first(6, 2, ['minecraft:bone', 'minecraft:cooked_beef', 'minecraft:leather', 'minecraft:feather', 'minecraft:rabbit_foot', 'minecraft:bread'],
+           [('larder', (-.5, -.5), True, 'larder'), ('larder', (.5, -.5), True, 'larder2')]),
+    _first(6, 2, ['minecraft:amethyst_shard', 'minecraft:glow_ink_sac', 'minecraft:feather', 'minecraft:clock', 'minecraft:ender_pearl', 'minecraft:spyglass'], [('pool', (-.5, -.5), False, 'pool')]),
+    _first(7, 3, ['minecraft:iron_sword', 'minecraft:arrow', 'minecraft:compass', 'minecraft:spyglass', 'minecraft:clock', 'minecraft:shield'],
+           [('taken', (-.5, .5), False, 'taken'), ('taken', (.5, .5), False, 'taken2')]),
+]
 
 
 def dress(t, P):
@@ -453,8 +723,9 @@ def dress(t, P):
     zones = []
     for (cx, cy, cz, rx, ry, rz, fy, i) in getattr(t, 'caves', []):
         c = DC.Cave(t, cx, cz, rx - 1, rz - 1, fy, t.th, 9400 + i)
+        FIRST[i](kit, c)           # message stones and hide racks first: they need open floor, the recipes fill what is left
         RECIPES[i](kit, c, LORE)
-        placards(kit, c, LORE, ['moot', 'whelping', 'larder', 'pool', 'hoard'][i], 12)
+        placards(kit, c, LORE, ['moot', 'whelping', 'larder', 'pool', 'hoard'][i], 16)
         z = kit.zone((cx - rx, cz - rz, cx + rx, cz + rz), fy, 'cave_' + CAVE_NAMES[i], h=max(5, int(ry)))
         kit.layers(z, ['crypt', 'living', 'service', 'holy', 'crypt'][i], density=.05, webs=True, frames=0, seed=i)
         zones.append(z)
@@ -464,9 +735,12 @@ def dress(t, P):
     z = kit.zone((53, 113, 71, 121), TY, 'hoard_vault', h=6)
     kit.scatter(z, ['weapon_rack', 'dawn_armour_stand', 'frost_pelt_rack', 'skull_pile', 'ribcage', 'bone_pile'], 8, seed=11)
     DR.wall_notes(kit, z, LORE, 'hoard', 8, 'spruce', seed=5)
+    DR.wall_notes(kit, z, LORE, 'vault', 8, 'spruce', seed=6)
     DR.floor_notes(kit, z, LORE, 'hoard', 3, 'spruce', seed=5)
+    kit.lectern_in(z, 62, 119, 'south', 'The Heap', 'Hrodulf', LORE.book_keys('vault_ledger'))
     kit.layers(z, 'crypt', density=.06, webs=True, frames=0, seed=9)
     zones.append(z)
+    tunnel_signs(kit, t, getattr(t, 'caves', []), TUNNEL_IDS)
     for z in zones:
         z.finish()
     kit.unshut()
