@@ -9,11 +9,11 @@ beside vanilla (`tones-`, `step-`, `cl+` in compare.py).  Each wood now has the 
     decor_oak_boards     two wide boards of eight rows with a bead (groove) down the middle and nails
     salon_plank_rough    rough sawn: boards 3, 5, 4, 4 rows, heavy cross grain, diagonal saw marks, two knots and a split
     bonewood_planks      bone ivory: knuckle bulges at the board ends (lit pair over a dark pit) and marrow pores
-    cinderwood_planks    charred slabs 5, 5, 6 rows with ember crack in the gaps and flaking char
-    dunecypress_planks   standing staves, sand scoured: pale dust in the lit side, strata pits and one knot
-    frostpine_planks     boards 5, 6, 5: rime on every lit row, icicles hanging from the gaps
+    cinderwood_planks    charred slabs 5, 5, 6 rows; the embers are soft (alpha 0.3 to 0.95, faded ends, a spill on the row above), not flat patches
+    dunecypress_planks   horizontal boards, sand scoured: pale dust in the lit side, wear pits and one knot
+    frostpine_planks     boards 5, 6, 5: rime on three runs of the lit rows and two drops of frost in the grain
     ghostwood_planks     staves 5, 6, 5: long vertical streaks, hollow knotholes
-    glasswillow_planks   thin slats 3, 3, 3, 3, 4: translucent teal heartwood with one glint path
+    glasswillow_planks   thin slats 3, 3, 3, 3, 4: translucent teal heartwood, a short bright streak along each slat at a different place
     mournwood_planks     staves of 4: drooping grain (drip lines hanging from the lit end)
     rimewood_planks      driftwood 3, 5, 3, 5: checks (short dark splits) and rime on the board ends
     thornwood_planks     boards 5, 6, 5: thorn spines rising out of the gaps
@@ -156,16 +156,18 @@ def bonewood_planks():
 
 def cinderwood_planks():
     r = T.rng_of("cinderwood_planks")
-    L, kind, bid, ends = planks(r, [5, 5, 6], lit=2)
+    L, kind, bid, ends = planks(r, [5, 5, 6], lit=2, lens=(1, 2), carry=0.0)
     over = {}
-    ys = [4, 9, 15]
-    for y, xs in ((4, range(3, 6)), (9, range(10, 13))):   # ember in the gap rows
-        for i, x in enumerate(xs):
-            over[(x, y)] = ("#b4501a", 1)
-    for y in range(10, 14):                          # a char crack that glows at its head
+    glow = "#b85a22"
+    for (y, x0, n) in ((4, 3, 4), (9, 9, 3)):         # a hot seam in two gap rows: the heart burns and both ends fade into the char
+        for i in range(n):
+            over[(x0 + i, y)] = (glow, .35 if i in (0, n - 1) else .8)
+    for y in range(10, 14):                          # a char crack that glows only at its head
         L[y, 5] = -4
-    over[(5, 13)] = ("#b4501a", 1)
-    return finish(L, kind, "#4a362c", 9, over)
+    over[(5, 13)] = (glow, .6)
+    for x in (12, 13):                               # flaking char: two pixels lifted a level
+        L[2, x] += 1
+    return T.render(L, T.Ramp("#4a362c", 9), over)
 
 
 def dunecypress_planks():
@@ -176,18 +178,20 @@ def dunecypress_planks():
         L[y, x] = 2
     for x, y in ((12, 2), (6, 6), (11, 10), (1, 7)):
         L[y, x] -= 2
+    for x, y in ((8, 9), (9, 9), (14, 14)):         # scoured pits: the soft grain wears away first
+        L[y, x] -= 2
     knot(L, 7, 10)
-    return finish(L, kind, "#b4895c", 10, over, vertical=True)
+    return finish(L, kind, "#b4895c", 10, over)
 
 
 def frostpine_planks():
     r = T.rng_of("frostpine_planks")
     L, kind, bid, ends = planks(r, [5, 6, 5])
     over = {}
-    rime(over, kind, "#d4e8f6", 4, r, 1)
-    for (x, y, n) in ((3, 4, 2), (10, 10, 3), (13, 15, 2)):          # icicles hang from the gap rows
-        for i in range(n):
-            over[(x, (y + 1 + i) % 16)] = ("#b8d4ea", 1)
+    rime(over, kind, "#c0d6e6", 3, r, 1)
+    for (x, y) in ((11, 5), (4, 13)):                                  # a drop of frost lodged in the grain
+        if kind[y, x] == 0:
+            L[y, x] += 3
     return finish(L, kind, "#5f849e", 10, over)
 
 
@@ -205,8 +209,13 @@ def glasswillow_planks():
     r = T.rng_of("glasswillow_planks")
     L, kind, bid, ends = planks(r, [3, 3, 3, 3, 4], lit=2, endmark=True)
     over = {}
-    for i in range(8):                               # a glint path running diagonally across the slats
-        over[(2 + i, 1 + i)] = ("#a4e2d6", 1)
+    y0 = 0
+    for k, (h, gx) in enumerate(zip((3, 3, 3, 3, 4), (3, 10, 6, 13, 1))):       # glassy slats: a short bright streak along each lit row, at a different place on every slat
+        for i in range(3):
+            L[y0 % 16, (gx + i) % 16] = 4 - (i == 2)
+        if k % 2 == 0:
+            L[(y0 + 1) % 16, (gx + 1) % 16] += 1
+        y0 += h
     return finish(L, kind, "#6faba9", 10, over)
 
 
@@ -229,9 +238,9 @@ def rimewood_planks():
         for i in range(n):
             if kind[y % 16, (x + i) % 16] == 0:
                 L[y % 16, (x + i) % 16] -= 2
-    for (xe, y0, h) in ends:                         # rime on the board ends
-        for dy in range(h - 1):
-            over[((xe + 1) % 16, (y0 + dy) % 16)] = ("#c4ced8", 1)
+    for (xe, y0, h) in ends[1::2]:                   # rime on the board ends of every second board only, two pixels deep
+        for dy in range(1, min(h - 1, 3)):
+            over[((xe + 1) % 16, (y0 + dy) % 16)] = ("#b4bec8", 1)
     return finish(L, kind, "#858e98", 9, over)
 
 

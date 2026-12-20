@@ -33,6 +33,20 @@ SPIRE = [(9, 0, [6, 5, 5]), (7, 3, [5, 5, 6])]
 CRYPT = [(8, 0, [9, 7]), (8, 5, [7, 9])]
 HOLLOW = [(4, 0, [16]), (6, 6, [8, 8]), (6, 0, [10, 6])]
 BANDS = [(5, 0, [16]), (5, 8, [8, 8]), (6, 3, [16])]
+# round 17b: layouts that are not three courses of brick (rect lists [(x, y, w, h)], every rect carries its own mortar row and joint column)
+FLEMISH = T.course_rects([(5, 0, [8, 4, 4]), (5, 6, [8, 4, 4]), (6, 11, [8, 4, 4])])                       # stretchers and headers in one course
+SMALL = T.course_rects([(4, 0, [6, 5, 5]), (4, 3, [5, 6, 5]), (4, 1, [6, 5, 5]), (4, 5, [5, 5, 6])])         # small ashlar, four thin courses of narrow blocks
+L2 = T.course_rects([(8, 0, [11, 5]), (8, 6, [5, 11])])                                                      # large ashlar: two courses of two big blocks
+STACKT = T.course_rects([(8, 0, [5, 6, 5]), (8, 0, [5, 6, 5])])                                              # tall stack bond: columns of upright blocks
+BASKET = [(0, 0, 8, 4), (0, 4, 8, 4), (8, 0, 4, 8), (12, 0, 4, 8), (0, 8, 4, 8), (4, 8, 4, 8), (8, 8, 8, 4), (8, 12, 8, 4)]   # basketweave: pairs laid across and up
+FLAG1 = [(0, 0, 7, 6), (7, 0, 9, 4), (7, 4, 5, 7), (12, 4, 4, 5), (0, 6, 4, 6), (4, 6, 3, 6), (12, 9, 4, 7), (0, 12, 7, 4), (7, 11, 5, 5)]   # crazy paving
+FLAG2 = [(0, 0, 5, 9), (5, 0, 6, 5), (11, 0, 5, 7), (5, 5, 6, 6), (11, 7, 5, 5), (0, 9, 5, 7), (5, 11, 6, 5), (11, 12, 5, 4)]
+COLS = [(0, 0, 4, 10), (0, 10, 4, 6), (4, 0, 4, 6), (4, 6, 4, 10), (8, 0, 4, 8), (8, 8, 4, 8), (12, 0, 4, 4), (12, 4, 4, 12)]   # standing slabs, four wide
+STACK3 = T.course_rects([(5, 0, [8, 8]), (6, 0, [8, 8]), (5, 0, [8, 8])])                                               # tiles in stack bond, three rows of 5 / 6 / 5
+COLS2 = [(0, 0, 5, 7), (0, 7, 5, 9), (5, 0, 6, 10), (5, 10, 6, 6), (11, 0, 5, 5), (11, 5, 5, 11)]                         # standing slabs, three wide (5, 6, 5)
+THIN2 = T.course_rects([(4, 0, [9, 7]), (4, 4, [7, 9]), (4, 2, [8, 8]), (4, 7, [6, 10])])                     # four thin courses of mixed length
+VES = T.course_rects([(6, 0, [7, 9]), (5, 4, [9, 7]), (5, 2, [6, 5, 5])])                                   # three courses, 7+9 / 9+7 / 6+5+5
+MOSAIC = [(0, 0, 10, 10), (10, 0, 6, 5), (10, 5, 6, 5), (0, 10, 6, 6), (6, 10, 4, 6), (10, 10, 6, 6)]       # one big square among small ones
 
 
 def dig(L, over, rng, kind, bid, name):
@@ -117,14 +131,14 @@ def a_drip(color, n=2, length=4):
     return f
 
 
-def a_rune(rows, color=None, x=None, y=None):
+def a_rune(rows, color=None, x=None, y=None, a=.9):
     def f(rng, L, kind, bid, over):
         xx = int(rng.integers(2, 10)) if x is None else x
         yy = int(rng.integers(1, 6)) if y is None else y
         cut = T.carve(L, xx, yy, rows)
         if color:
             for (cx, cy) in list(cut)[:1]:
-                over[(cx, cy)] = (color, .9)
+                over[(cx, cy)] = (color, a)
     return f
 
 
@@ -262,17 +276,22 @@ def walk(rng, x, y, dx, dy, n, wob=.3):
 
 
 def decor_marble():
-    """grey-white marble: calm cloud (five levels, 5 luminance apart) and two dark veins that fork, away from the tile edge so the faces join."""
+    """grey-white marble: a calm cloud (seven fine levels) and one long vein that wraps the tile (a diagonal river that leaves at one edge and enters at the other, so on a wall it runs on
+    from block to block instead of repeating as a motif), with one thin fork that stays inside the tile."""
     rng = T.rng_of("decor_marble")
     L = cloud_levels(rng, -3, 3, 3, 3)
     over = {}
-    v1 = walk(rng, 3, 2, 1, 1, 9, .35)
-    vein(L, over, v1, -9, 1)
-    f = v1[4]
-    vein(L, over, walk(rng, f[0], f[1], 1, 0, 5, .4)[1:], -7, 1)
-    v2 = walk(rng, 11, 8, -1, 1, 5, .3)
-    vein(L, over, v2, -9, 1)
-    vein(L, over, walk(rng, v2[2][0], v2[2][1], 0, 1, 4, .3)[1:], -6, 1)
+    ph1, ph2 = rng.random() * 6.28, rng.random() * 6.28
+    xs = [int(round(t + 2.0 * np.sin(2 * np.pi * t / 16 + ph1) + 1.0 * np.sin(4 * np.pi * t / 16 + ph2))) for t in range(16)]
+    pts = []
+    for t in range(16):
+        x0 = xs[t - 1] if t else xs[-1] - 16
+        step = 1 if xs[t] >= x0 else -1
+        for x in range(x0 + step, xs[t] + step, step):
+            pts.append((x, t))
+    vein(L, over, pts, -7, 1)
+    fx, fy = xs[5], 5
+    vein(L, over, walk(rng, fx, fy, 1, 1, 6, .45)[1:], -5, 1)
     return T.render(L, T.Ramp("#dcdcdf", 5, cool=1.4, lo=.025, hi=.07), over)
 
 
@@ -289,36 +308,36 @@ def S(base, courses, acc, step=9, **kw):
 
 
 SPEC = {
-    "strigoi_bricks": S("#5e5a54", VAN, a_both(a_chips(2), a_drip("#7a1c2a", 2, 3)), lit=2, litl=2, mortar=-2, joint=-3),
-    "dawn_bricks": S("#cfc4a6", VAN, a_flecks("#e2b445", 3), lit=2, litl=2, mortar=-2, joint=-3, grain=.62),
-    "arcanum_bricks": S("#c4b48a", C566, a_rune([".#.", "###", ".#.", ".#."], "#40c8a8")),
+    "strigoi_bricks": S("#716c68", VAN, a_both(a_chips(2), a_drip("#8a2432", 1, 4)), step=10, lit=3, litl=2, mortar=-3, joint=-4, grain=.55, shift=3),
+    "dawn_bricks": S("#cfc4a6", LS, a_flecks("#d6ac48", 2, .6), lit=2, litl=2, mortar=-2, joint=-3, grain=.62),
+    "arcanum_bricks": S("#c4b48a", SMALL, a_rune([".#.", "###", ".#.", ".#."], "#5cc0a4", a=.45), step=7, lit=2, litl=1, shade=-1, mortar=-2, joint=-3),
     "bjorn_bricks": S("#666d78", C656, a_both(a_moss("#6f8e5c", "#4a6a40", 2), a_cracks(1, 6))),
-    "bloodmaw_bricks": S("#6a5a4d", C656, a_both(a_drip("#8a2020", 1, 4), a_flecks("#e6dcc4", 3))),
-    "cinderslate_bricks": S("#403c46", C566, a_mortar_glow("#d4601c", 7), step=10),
-    "draugr_bricks": S("#566067", LS, a_both(a_flecks("#c8d8d4", 4, .7), a_cracks(1, 6))),
-    "dunesandstone_bricks": S("#c29a52", C656, a_both(a_strata(4), a_cracks(1, 5))),
-    "frost_bricks": S("#4a5c78", LS, a_rime("#e6f4ff", 5), step=10),
-    "gloom_bricks": S("#3a2f42", STACK, a_flecks("#9a78c0", 3, .75), step=9),
-    "gravemire_bricks": S("#2c362c", C566, a_moss("#78a040", "#4c6c2c", 4), step=10),
-    "gunwarden_bricks": S("#6a5c52", C566, a_both(a_rivets(3), a_flecks("#e89a3c", 2, .85))),
-    "lilin_bricks": S("#5a4e78", BIG, a_flecks("#d08cf4", 3, .8), step=9),
-    "moonhowl_bricks": S("#505572", THIN, a_flecks("#dce6ff", 5, .8), step=9),
-    "nightblade_bricks": S("#46454f", C656, a_both(a_vein("#b03038", .8, 5), a_chips(2)), step=9),
-    "saltstone_bricks": S("#aaa6a0", LONG, a_both(a_flecks("#f6f4ee", 5, .8), a_cracks(1, 5)), step=11),
-    "thornhide_bricks": S("#6a5e48", LS, a_both(a_moss("#6f9a3a", "#557a2c", 3), a_cracks(1, 5))),
-    "veinrock_bricks": S("#3a1c24", C566, a_vein("#c83830", .85, 7), step=9),
-    "vesper_bricks": S("#5a1424", C656, a_flecks("#e8b040", 2, .85), step=9),
+    "bloodmaw_bricks": S("#6a5a4d", FLEMISH, a_both(a_drip("#8a2020", 1, 4), a_flecks("#d8ceb4", 2, .6))),
+    "cinderslate_bricks": S("#403c46", L2, a_mortar_glow("#c4601c", 5), step=9),
+    "draugr_bricks": S("#566067", FLAG1, a_both(a_flecks("#b8ccc8", 2, .55), a_cracks(1, 6))),
+    "dunesandstone_bricks": S("#c29a52", C566, a_both(a_strata(4), a_cracks(1, 5)), step=8, lit=2, litl=1, shade=-1, mortar=-2, joint=-3),
+    "frost_bricks": S("#4a5c78", STACKT, a_rime("#dcecf8", 2), step=10, shift=2),
+    "gloom_bricks": S("#3a2f42", BASKET, a_flecks("#8a6cb0", 2, .6), step=9),
+    "gravemire_bricks": S("#2c362c", THIN, a_moss("#78a040", "#4c6c2c", 4), step=10),
+    "gunwarden_bricks": S("#6a5c52", STD, a_both(a_rivets(2), a_flecks("#d88a38", 1, .7))),
+    "lilin_bricks": S("#5a4e78", BIG, a_flecks("#b87ce0", 2, .6), step=9, shift=3),
+    "moonhowl_bricks": S("#505572", COLS, a_flecks("#c0cef0", 3, .55), step=9),
+    "nightblade_bricks": S("#46454f", THIN2, a_both(a_vein("#b03038", .8, 5), a_chips(2)), step=9),
+    "saltstone_bricks": S("#aaa6a0", LONG, a_both(a_flecks("#ece8de", 3, .55), a_cracks(1, 5)), step=9, lit=2, litl=1, mortar=-2, joint=-3),
+    "thornhide_bricks": S("#6a5e48", FLAG2, a_both(a_moss("#6f9a3a", "#557a2c", 3), a_cracks(1, 5))),
+    "veinrock_bricks": S("#3a1c24", LS, a_vein("#c83830", .85, 7), step=9),
+    "vesper_bricks": S("#5a1424", VES, a_flecks("#d8a040", 2, .6), step=9),
     "spirestone_bricks": S("#847c9c", SPIRE, a_cracks(2, 6), step=10),
-    "catacomb_slate_bricks": S("#3c4852", LS, a_both(a_cracks(2, 7), a_chips(2)), step=9),
-    "rimeslate_bricks": S("#4a5c72", THIN, a_rime("#d8ecf8", 4), step=9),
-    "mirrorstone_bricks": S("#a6b4ca", VAN, a_flecks("#ffffff", 4, .9), step=9, lit=2, litl=2, mortar=-2, joint=-3),
-    "gloamstone_bricks": S("#6a7296", BANDS, a_both(a_cracks(1, 7), a_flecks("#a8b8ec", 3, .7)), step=10),
-    "bloodcoral_rock_bricks": S("#8a4448", C656, a_pits(7), step=10),
+    "catacomb_slate_bricks": S("#3c4852", COLS2, a_both(a_cracks(2, 7), a_chips(2)), step=9),
+    "rimeslate_bricks": S("#4a5c72", THIN, a_rime("#cde2f0", 2), step=9),
+    "mirrorstone_bricks": S("#a6b4ca", MOSAIC, a_flecks("#f4f8ff", 3, .55), step=9, lit=2, litl=2, mortar=-2, joint=-3, chamfer=1),
+    "gloamstone_bricks": S("#6a7296", BANDS, a_both(a_cracks(1, 7), a_flecks("#98a8dc", 2, .55)), step=8, lit=2, litl=1, shade=-1, mortar=-2, joint=-3),
+    "bloodcoral_rock_bricks": S("#8a4448", SMALL, a_pits(7), step=8, lit=2, litl=1, shade=-1, mortar=-2, joint=-3),
     "crypt_stone": S("#625a74", CRYPT, a_both(a_cracks(2, 6), a_chips(2)), step=9),
     "hollowstone_bricks": S("#788896", HOLLOW, a_pits(6), step=9),
     "ivorite_bricks": S("#d8cfb0", STD, a_cracks(1, 5), step=9),
-    "frost_tiles": S("#6e8ea8", STACK, a_rime("#f0fbff", 4), step=10, lit=1, litl=1, mortar=-2, joint=-2, grain=.7),
-    "sun_tiles": S("#cdb384", STACK, a_rune([".#.", "###", ".#."], "#f0c040", 3, 2), step=9, lit=1, litl=1, mortar=-2, joint=-3, grain=.62),
+    "frost_tiles": S("#6e8ea8", STACK3, a_rime("#e0f4ff", 2), step=10, lit=1, litl=1, mortar=-2, joint=-2, grain=.7, chamfer=1),
+    "sun_tiles": S("#cdb384", STACK, a_rune([".#.", "###", ".#."], "#e8b838", 3, 2, a=.6), step=9, lit=1, litl=1, mortar=-2, joint=-3, grain=.62),
 }
 
 
@@ -326,7 +345,8 @@ def build(name):
     s = SPEC[name]
     rng = T.rng_of(name)
     kw = {k: v for k, v in s.items() if k not in ("base", "step", "courses", "acc", "tint", "cool", "warm")}
-    L, kind, bid = T.bricks(rng, s["courses"], **kw)
+    lay = s["courses"]
+    L, kind, bid = (T.blocks if len(lay[0]) == 4 else T.bricks)(rng, lay, **kw)
     over = {}
     s["acc"](rng, L, kind, bid, over)
     LAST[name] = list(over)

@@ -160,57 +160,84 @@ def torus_noise(rng, scale=4, octaves=2, w=16):
 # ---------------------------------------------------------------------------------------------------------------------- bricks
 
 
-def bricks(rng, courses, lit=3, litl=2, shade=-2, mortar=-3, joint=-4, grain=.5, var=.45, lens=(1, 3), grad=1, soft=True, carry=.0):
-    """Vanilla stone_bricks craft on a level grid.
+def course_rects(courses):
+    """[(height, x offset, [widths])] -> [(x, y, w, h)] (x may exceed 15: everything wraps)."""
+    out = []
+    y0 = 0
+    for (h, off, widths) in courses:
+        x = off
+        for w in widths:
+            out.append((x, y0, w, h))
+            x += w
+        y0 += h
+    return out
 
-    courses [(height, x offset, [widths])]: height and widths include the one pixel mortar (bottom row, right column).
+
+def bricks(rng, courses, **kw):
+    """Vanilla stone_bricks craft on a level grid, laid in courses; see `blocks`.
+
+    courses [(height, x offset, [widths])]: height and widths include the one pixel mortar (bottom row, right column)."""
+    return blocks(rng, course_rects(courses), **kw)
+
+
+def blocks(rng, rects, lit=3, litl=2, shade=-2, mortar=-3, joint=-4, grain=.5, var=.45, lens=(1, 3), grad=1, soft=True, carry=.0, chamfer=0, shift=0, vshift=0):
+    """Vanilla stone_bricks craft for any layout: `rects` [(x, y, w, h)] must cover the 16 x 16 tile exactly once (wrapping), each rect including its
+    own mortar (bottom row, right column).  Courses, stack bond, basketweave, columns and flagstones are all just rect lists.
+
     Each brick: a lit top row (`lit` levels above the body) and a lit left column (`litl`), a body that is `grad` level lighter at the top and
     fades to the body at 2/3, a shade row (`shade`) above the mortar, then the mortar row (`mortar`) and the joint column (`joint`).
     Body grain: runs of -1/0/+1 (`grain` = probability that a run is not 0), brick to brick drift (`var` = share of bricks one level off).
+    `chamfer` 1 rounds the four corners of every brick (the corner pixel falls to the mortar level): polished slabs and tiles.
     """
     L = np.zeros((16, 16), int)
     kind = np.zeros((16, 16), int)
     bid = np.zeros((16, 16), int)
+    seen = np.zeros((16, 16), int)
     n = runs_noise(rng, 16, 16, spread=(grain / 2, 1 - grain, grain / 2), lens=lens, carry=carry)
-    y0 = 0
     k = 0
-    for (h, off, widths) in courses:
-        x = off
-        for w in widths:
-            k += 1
-            drift = 0
-            r = rng.random()
-            if r < var / 2:
-                drift = -1
-            elif r < var:
-                drift = 1
-            for ly in range(h):
-                for lx in range(w):
-                    X, Y = (x + lx) % 16, (y0 + ly) % 16
-                    bid[Y, X] = k
-                    if ly == h - 1 and lx == w - 1:
-                        L[Y, X], kind[Y, X] = joint - 1, 5
-                    elif ly == h - 1:
-                        L[Y, X] = mortar + (-1 if (soft and n[Y, X] < 0) else 0)
+    for (x, y0, w, h) in rects:
+        x, y0 = x + shift, y0 + vshift                  # slide the whole layout (keeps joints off the wrap)
+        k += 1
+        drift = 0
+        r = rng.random()
+        if r < var / 2:
+            drift = -1
+        elif r < var:
+            drift = 1
+        for ly in range(h):
+            for lx in range(w):
+                X, Y = (x + lx) % 16, (y0 + ly) % 16
+                seen[Y, X] += 1
+                bid[Y, X] = k
+                if ly == h - 1 and lx == w - 1:
+                    L[Y, X], kind[Y, X] = joint - 1, 5
+                elif ly == h - 1:
+                    L[Y, X] = mortar + (-1 if (soft and n[Y, X] < 0) else 0)
+                    kind[Y, X] = 3
+                elif lx == w - 1:
+                    L[Y, X] = joint + (-1 if (soft and n[Y, X] < 0 and ly > 1) else 0)
+                    kind[Y, X] = 4
+                elif ly == 0:
+                    L[Y, X] = lit + (-1 if (n[Y, X] < 0 and lx % 3 == 1) else 0) + drift // 2
+                    kind[Y, X] = 1
+                elif lx == 0 and ly < h - 2:
+                    L[Y, X] = litl + (-1 if n[Y, X] < 0 else 0) + drift // 2
+                    kind[Y, X] = 1
+                elif ly == h - 2:
+                    L[Y, X] = shade + (1 if n[Y, X] > 0 else 0) + drift
+                    kind[Y, X] = 2
+                else:
+                    g = grad * (1 - 2 * (ly - 1) / max(1.0, h - 4.0))
+                    L[Y, X] = int(round(g + .5 * drift)) + n[Y, X]
+                    kind[Y, X] = 0
+        if chamfer:
+            for (cx, cy) in ((0, 0), (w - 2, 0), (0, h - 2), (w - 2, h - 2)):
+                if w > 3 and h > 3:
+                    X, Y = (x + cx) % 16, (y0 + cy) % 16
+                    if kind[Y, X] in (0, 1, 2):
+                        L[Y, X] = mortar + 1
                         kind[Y, X] = 3
-                    elif lx == w - 1:
-                        L[Y, X] = joint + (-1 if (soft and n[Y, X] < 0 and ly > 1) else 0)
-                        kind[Y, X] = 4
-                    elif ly == 0:
-                        L[Y, X] = lit + (-1 if (n[Y, X] < 0 and lx % 3 == 1) else 0) + drift // 2
-                        kind[Y, X] = 1
-                    elif lx == 0 and ly < h - 2:
-                        L[Y, X] = litl + (-1 if n[Y, X] < 0 else 0) + drift // 2
-                        kind[Y, X] = 1
-                    elif ly == h - 2:
-                        L[Y, X] = shade + (1 if n[Y, X] > 0 else 0) + drift
-                        kind[Y, X] = 2
-                    else:
-                        g = grad * (1 - 2 * (ly - 1) / max(1.0, h - 4.0))
-                        L[Y, X] = int(round(g + .5 * drift)) + n[Y, X]
-                        kind[Y, X] = 0
-            x += w
-        y0 += h
+    assert (seen == 1).all(), "layout does not cover the tile exactly once"
     return L, kind, bid
 
 

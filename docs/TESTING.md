@@ -1,5 +1,15 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 17b: review fixes (20/12/2026, branch wt/tex17)
+
+- [x] Observed on the regenerated sheets (`docs/gallery/blocks17-bricks-a.png`, `-bricks-b.png`, `-woods.png`, `-metals.png`, `-edges.png`): 15 distinct bond layouts on sheet a and 15 on sheet b, decor_iron / decor_bronze / decor_gold / decor_brass beside iron_block, copper_block and gold_block, dunecypress horizontal, cinderwood and glasswillow redrawn.
+- [x] Measured: `tools/compare.py` blocks PASS 528 / FAIL 386 / strict 59 (items unchanged: PASS 409); of the 50 round 17 faces 38 PASS; `tools/tex_edges.py` 83 framed overall, none of the 50; `tools/check.py`, `tex17_*.py` twice (identical PNGs), i18n, i18n_check, guide_check, `./gradlew build` and the JAR check as in the CHANGELOG.
+- [x] Reproduced: the wired tail of `generate.py` (rounds 12 to 17) over the committed PNGs in a scratch copy gives 4180 of 4188 files unchanged, the 8 exceptions being `salon_*_books` (`tex14_books.py` is not idempotent: it reads the face on disk).
+- [ ] A full `python tools/generate.py <client jar>` end to end. At this commit it stops in `tools/twilight.py` (`KeyError: 'bone_warrens'`), so the claim "a full regeneration keeps these faces" holds only for the texture tail. Fix twilight.py (it has no sky colour for the bone_warrens biome) and re-run, then diff the block PNGs against the commit.
+- [ ] The three eye-weak faces on a built wall (frost_bricks, rimeslate_bricks, sun_tiles) and the nine plank faces that fail the plank pool (accent colour and hue): are the rime dashes and the sun glyph acceptable at a distance?
+- [ ] decor_iron (bright, about 190 luminance), decor_bronze (chevrons) and decor_gold / decor_brass (new highlight ramp) on the pieces that use them in torch light: too shiny?
+- [ ] Wall coherence in a city: bloodmaw (Flemish), gloom (basketweave), draugr and thornhide (crazy paving) next to their court ashlars.
+
 ## Texture round 17: fine-grain bricks, woods and metals (20/12/2026, branch wt/tex17)
 
 - [x] Observed on sheets (`docs/gallery/blocks17-bricks-a.png`, `-bricks-b.png`, `-woods.png`, `-metals.png`: before | now | vanilla neighbour(s) at 8x, then 3 x 3 walls of ours and of vanilla at 3x; `blocks17-edges.png`: before | now walls of twelve faces): 50 faces redrawn (30 bricks and tiles, decor_marble, 13 woods, 6 metals). Verdicts in `docs/EYE_LEDGER.csv`. NOT seen in a client (no GameTest, no run): the placed-wall shots are contact sheets only.

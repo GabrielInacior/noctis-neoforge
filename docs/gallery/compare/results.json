@@ -142,16 +142,12 @@
 11.39
 ],
 "block/arcanum_bricks": [
-"FAIL",
+"PASS",
 [
-"ramp+",
-"span+",
 "contr+",
-"step-",
-"cl+",
-"hue+"
+"step-"
 ],
-1.86
+0.41
 ],
 "block/arcanum_court_ashlar": [
 "FAIL",
@@ -751,11 +747,9 @@
 "block/bloodcoral_rock_bricks": [
 "PASS",
 [
-"contr+",
-"step-",
 "hue+"
 ],
-0.79
+0.03
 ],
 "block/bloodmaw_banner": [
 "FAIL",
@@ -772,11 +766,9 @@
 "block/bloodmaw_bricks": [
 "PASS",
 [
-"contr+",
-"step-",
-"cl+"
+"contr+"
 ],
-0.44
+0.12
 ],
 "block/bloodmaw_court_ashlar": [
 "FAIL",
@@ -1193,10 +1185,10 @@
 "block/cinderslate_bricks": [
 "PASS",
 [
-"step-",
+"cl+",
 "hue+"
 ],
-0.86
+0.41
 ],
 "block/cinderwood_door_bottom": [
 "PASS",
@@ -1242,11 +1234,10 @@
 "block/cinderwood_planks": [
 "FAIL",
 [
-"tones+",
 "cl+",
 "hue+"
 ],
-5.39
+1.69
 ],
 "block/cinderwood_trapdoor": [
 "PASS",
@@ -1951,12 +1942,12 @@
 8.84
 ],
 "block/dawn_bricks": [
-"FAIL",
+"PASS",
 [
-"step-",
-"cl+"
+"contr+",
+"step-"
 ],
-1.14
+0.69
 ],
 "block/dawn_court_ashlar": [
 "FAIL",
@@ -2211,17 +2202,20 @@
 ],
 "block/decor_brass": [
 "PASS",
-[],
-0.0
-],
-"block/decor_bronze": [
-"FAIL",
 [
 "tones+",
-"step+",
+"ramp+",
+"cl-"
+],
+0.99
+],
+"block/decor_bronze": [
+"PASS",
+[
+"cl-",
 "hue+"
 ],
-1.13
+0.21
 ],
 "block/decor_chain": [
 "PASS",
@@ -2264,9 +2258,10 @@
 "block/decor_gold": [
 "PASS",
 [
-"step+"
+"ramp+",
+"cl-"
 ],
-0.08
+0.36
 ],
 "block/decor_granite": [
 "PASS",
@@ -2308,7 +2303,7 @@
 "step+",
 "cl+"
 ],
-1.08
+0.79
 ],
 "block/decor_oak": [
 "PASS",
@@ -2462,7 +2457,7 @@
 "contr+",
 "step-"
 ],
-0.28
+0.24
 ],
 "block/draugr_court_ashlar": [
 "FAIL",
@@ -2697,7 +2692,7 @@
 "cl+",
 "hue+"
 ],
-3.86
+3.49
 ],
 "block/dunecypress_trapdoor": [
 "PASS",
@@ -2718,15 +2713,13 @@
 1.02
 ],
 "block/dunesandstone_bricks": [
-"FAIL",
+"PASS",
 [
-"ramp+",
-"contr+",
 "step-",
 "cl+",
 "hue+"
 ],
-1.46
+0.45
 ],
 "block/dusk_sod_side": [
 "PASS",
@@ -2892,9 +2885,9 @@
 "ramp+",
 "contr+",
 "step-",
-"cl+"
+"eye"
 ],
-1.64
+1.0
 ],
 "block/frost_court_ashlar": [
 "FAIL",
@@ -3123,10 +3116,8 @@
 ],
 "block/frost_tiles": [
 "PASS",
-[
-"cl+"
-],
-0.14
+[],
+0.0
 ],
 "block/frostpine_door_bottom": [
 "PASS",
@@ -3173,11 +3164,9 @@
 [
 "tones+",
 "ramp+",
-"span+",
-"contr+",
 "cl+"
 ],
-9.51
+5.74
 ],
 "block/frostpine_trapdoor": [
 "PASS",
@@ -3439,12 +3428,13 @@
 [
 "tones+",
 "ramp+",
+"span+",
 "contr+",
 "step-",
 "cl+",
 "hue-"
 ],
-4.24
+6.42
 ],
 "block/glasswillow_trapdoor": [
 "PASS",
@@ -3499,21 +3489,17 @@
 0.3
 ],
 "block/gloamstone_bricks": [
-"FAIL",
+"PASS",
 [
-"ramp+",
-"contr+",
-"step-",
+"span-",
 "cl+"
 ],
-1.29
+0.98
 ],
 "block/gloom_bricks": [
 "PASS",
-[
-"cl+"
-],
-0.47
+[],
+0.0
 ],
 "block/gloomglass": [
 "FAIL",
@@ -3881,9 +3867,10 @@
 "PASS",
 [
 "tones+",
+"contr+",
 "step-"
 ],
-0.19
+0.6
 ],
 "block/gravemoss_sod": [
 "PASS",
@@ -3916,9 +3903,9 @@
 [
 "ramp+",
 "step-",
-"hue+"
+"cl+"
 ],
-0.49
+1.02
 ],
 "block/gunwarden_court_ashlar": [
 "FAIL",
@@ -4325,7 +4312,7 @@
 "step-",
 "cl+"
 ],
-0.7
+0.16
 ],
 "block/lilin_court_ashlar": [
 "FAIL",
@@ -4590,11 +4577,9 @@
 2.74
 ],
 "block/mirrorstone_bricks": [
-"FAIL",
-[
-"cl+"
-],
-1.19
+"PASS",
+[],
+0.0
 ],
 "block/mist_moss": [
 "PASS",
@@ -4686,7 +4671,7 @@
 "contr+",
 "step-"
 ],
-0.95
+0.15
 ],
 "block/moonhowl_court_ashlar": [
 "FAIL",
@@ -4965,8 +4950,10 @@
 ],
 "block/nightblade_bricks": [
 "PASS",
-[],
-0.0
+[
+"step-"
+],
+0.16
 ],
 "block/nightblade_court_ashlar": [
 "PASS",
@@ -5419,9 +5406,10 @@
 "tones+",
 "ramp+",
 "contr+",
-"step-"
+"step-",
+"eye"
 ],
-1.45
+1.0
 ],
 "block/rimewood_log": [
 "PASS",
@@ -5444,11 +5432,10 @@
 [
 "tones+",
 "ramp+",
-"step-",
 "cl+",
 "hue-"
 ],
-5.73
+5.85
 ],
 "block/root_mat_side": [
 "PASS",
@@ -6743,14 +6730,12 @@
 0.12
 ],
 "block/saltstone_bricks": [
-"FAIL",
+"PASS",
 [
-"ramp+",
-"contr+",
 "step-",
 "cl+"
 ],
-1.41
+0.81
 ],
 "block/sanguine_anvil_body": [
 "FAIL",
@@ -7016,10 +7001,9 @@
 "block/strigoi_bricks": [
 "PASS",
 [
-"span-",
 "cl+"
 ],
-0.84
+0.26
 ],
 "block/strigoi_court_ashlar": [
 "PASS",
@@ -7293,11 +7277,12 @@
 0.47
 ],
 "block/sun_tiles": [
-"PASS",
+"FAIL",
 [
-"cl+"
+"cl+",
+"eye"
 ],
-0.3
+1.0
 ],
 "block/sunstone_block": [
 "PASS",
@@ -7374,10 +7359,9 @@
 "PASS",
 [
 "tones+",
-"step-",
-"cl+"
+"step-"
 ],
-1.06
+0.43
 ],
 "block/thornhide_court_ashlar": [
 "FAIL",
@@ -7678,7 +7662,7 @@
 "cl+",
 "hue+"
 ],
-0.24
+0.39
 ],
 "block/velvet_throne_crest": [
 "FAIL",
@@ -7745,7 +7729,7 @@
 "step-",
 "hue+"
 ],
-0.94
+0.98
 ],
 "block/vesper_court_ashlar": [
 "FAIL",
