@@ -25,6 +25,19 @@ Reading it honestly:
 - YUNG's pieces are small corridors and rooms that the mod fills with code (spawners, loot, random props at generation time), so a static template count says little about them. Dungeons and Taverns is built from many small roofed props over tiny rooms; its low furnishing figure reflects that most volumes are thin shells.
 - The metric is name-based and static. It does not see lighting quality, silhouette, layout or how the pieces feel when walked. It was not a substitute for walking the structures; **no in-game walk of the other mods was done** (no 1.21.1 NeoForge instance was set up; budget). The contact sheets in `docs/gallery/struct-*` show only our castle.
 
+## After the thirteenth batch (19/12/2026)
+
+Same script (`tools/emptiness.py`, per 1000 indoor cells), the castle finished and two more giants furnished with the same kit:
+
+| structure | furnishing | soft decor | containers | story carriers | bare share |
+|---|---|---|---|---|---|
+| crimson_castle | 90.7 | 188.7 | 8.6 | 20 | 24.4% |
+| gallows_fort (was 36.4) | 83.5 | 271.2 | 16.6 | 17 | 26.1% |
+| plague_asylum (was 35.0) | 106.8 | 393.3 | 6.2 | 28 | 8.3% |
+| When Dungeons Arise | 77.0 | 123.4 | 5.0 | 75.4 | 69% |
+
+We pass WDA on furnishing, soft decor and containers in all three; story carriers (signs, shelves, lecterns) are still about a quarter of WDA per cell; the bare share is far under WDA because our structures are single large buildings, not many small corridors. Details in docs/INTERIORS_STRUCTURES.md.
+
 ## Principles taken (and applied in `tools/castle_kit.py`)
 
 1. Layers: big furniture, then small things (candles, pots, urns, bones, cobwebs, framed items) on cells that touch a wall or a piece, never in the walking line (`Kit.layers`).

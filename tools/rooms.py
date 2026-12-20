@@ -178,6 +178,7 @@ class Zone:
         s.items = 0
         s.asked = 0
         s.undone = 0
+        s.mask = None          # optional set of (x, z): a round room (tower) is a rectangle with a mask, cells outside it are never free
         s.h = h or s.measure_height()
         s.scan()
 
@@ -209,7 +210,7 @@ class Zone:
 
     def free(s, x, z, h=1):
         """A cell a piece of height h may take: floor under it, air over it, not occupied or reserved."""
-        if not s.inside(x, z) or (x, s.y, z) in s.plan.occ or (x, z) in s.hard:
+        if not s.inside(x, z) or (x, s.y, z) in s.plan.occ or (x, z) in s.hard or (s.mask is not None and (x, z) not in s.mask):
             return False
         t = s.t
         if not s.ground(x, z):
@@ -221,7 +222,7 @@ class Zone:
         return isair(t.at(x, s.y + max(h, 2), z)) or h >= 2 or True
 
     def walkable(s, x, z):
-        return s.inside(x, z) and s.ground(x, z) and s.air2(x, z)
+        return s.inside(x, z) and (s.mask is None or (x, z) in s.mask) and s.ground(x, z) and s.air2(x, z)
 
     def wall_dirs(s, x, z, h=1):
         """Directions whose neighbour is a wall over the whole height h (a piece may lean on it)."""
@@ -425,6 +426,8 @@ class Zone:
         if not s.access:
             return 0
         starts = [(x, z) for x, z, d in s.entries if s.walkable(x, z)]
+        if not starts:   # an entry outside a round room's mask (the door or the ladder front): its walkable neighbours inside the room start the fill
+            starts = [(x + dx, z + dz) for x, z, d in s.entries for dx, dz in DIRS.values() if s.walkable(x + dx, z + dz)]
         if not starts:
             starts = [max(s.cells(), key=lambda c: s.walkable(*c))]
         changed = True
@@ -1829,7 +1832,7 @@ LAMP_WALL = {'vesper': 'polished_blackstone_brick_wall', 'dawn': 'stone_brick_wa
              'penitent': 'stone_brick_wall'}
 
 
-def lamp_posts(t, plan=None, style='vesper', soul=False, rounds=12, spacing=8, wall=None, no_choke=False):
+def lamp_posts(t, plan=None, style='vesper', soul=False, rounds=12, spacing=8, wall=None, no_choke=False, thr=1):
     """Light the walkable indoor cells that sit at block light 0. A post is a wall block with a lantern on it, stood in a cell that touches a wall
     (never in a doorway or on a zone's reserved path). Returns the number of posts placed and the dark cells left."""
     import numpy as np
@@ -1843,7 +1846,7 @@ def lamp_posts(t, plan=None, style='vesper', soul=False, rounds=12, spacing=8, w
     left = 0
     for rnd in range(rounds):
         lo, L, ind, E, T, stand, free = dark_cells(t)
-        dark = ind & (L == 0)
+        dark = ind & (L < thr)
         pts = np.argwhere(dark)
         left = len(pts)
         if not left:
@@ -1861,7 +1864,7 @@ def lamp_posts(t, plan=None, style='vesper', soul=False, rounds=12, spacing=8, w
                         if max(abs(dx), abs(dz)) != r:
                             continue
                         pa, pc = a + dx, c + dz
-                        if not (0 <= pa < L.shape[0] and 0 <= pc < L.shape[2]) or not ind[pa, b, pc] or L[pa, b, pc] > 0 and r > 0:
+                        if not (0 <= pa < L.shape[0] and 0 <= pc < L.shape[2]) or not ind[pa, b, pc] or L[pa, b, pc] >= thr and r > 0:
                             continue
                         wx, wz = pa + lo[0], pc + lo[2]
                         if (wx, wz) in reserved:

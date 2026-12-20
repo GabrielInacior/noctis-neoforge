@@ -69,6 +69,13 @@ TABLES = {
                       item('minecraft:experience_bottle', 4, 1, 2), item(G, 3, 1, 2)], 2, 4)],
     'atelier': [pool([item('minecraft:clay_ball', 12, 4, 12), item('minecraft:bone_meal', 10, 3, 9), item('minecraft:honeycomb', 8, 1, 3), item('minecraft:white_dye', 8, 2, 5),
                       item('minecraft:paper', 8, 2, 6), item('minecraft:gold_nugget', 6, 2, 6), item('minecraft:amethyst_shard', 5, 2, 5)], 3, 5)],
+    # towers and cistern
+    'watch': [pool([item('minecraft:arrow', 14, 8, 24), item('minecraft:bow', 5), item('minecraft:iron_ingot', 8, 1, 4), item('minecraft:cooked_mutton', 8, 2, 4), item('minecraft:coal', 8, 2, 6),
+                    item('minecraft:spyglass', 3), item('minecraft:iron_helmet', 3), item('minecraft:shield', 4), item('minecraft:torch', 8, 4, 10), item('minecraft:leather_boots', 4)], 3, 5)],
+    'cistern_store': [pool([item('minecraft:glass_bottle', 10, 2, 6), item('minecraft:string', 8, 2, 6), item('minecraft:kelp', 6, 3, 8), item('minecraft:cod', 8, 2, 5), item('minecraft:salmon', 6, 1, 4),
+                            item('minecraft:iron_nugget', 8, 3, 9), item('minecraft:soul_lantern', 3), item('minecraft:lantern', 5), item('minecraft:water_bucket', 2), item('minecraft:lead', 4)], 3, 5)],
+    'diver': [pool([item('minecraft:gold_ingot', 10, 2, 6), item('minecraft:emerald', 8, 2, 5), item('minecraft:prismarine_shard', 8, 2, 6), item(G, 5, 1, 3), item('minecraft:nautilus_shell', 4),
+                    item('minecraft:enchanted_book', 4), item('minecraft:diamond', 2), item('minecraft:heart_of_the_sea', 1), item('minecraft:trident', 1)], 3, 4)],
     # the two that hold keys: a guaranteed key and a little else
     'marshal': [pool([key_entry('treasury')], 1, 1), pool([item('minecraft:iron_sword', 4), item('minecraft:arrow', 10, 6, 16), item('minecraft:gold_ingot', 8, 2, 5), item('minecraft:cooked_beef', 8, 2, 4),
                                                           item('minecraft:iron_chestplate', 3), item('minecraft:diamond', 2)], 2, 4)],
