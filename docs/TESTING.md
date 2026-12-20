@@ -11,6 +11,12 @@
 - **Implemented and passing (GameTest, required `pactos`):** `WebTest` (see CHANGELOG). All 4 required tests pass. `python tools/web_audit.py build/web_audit.json --check` is the audit after a change of the web.
 - **Observed:** audit numbers in docs/PROGRESSION.md; the layout picture `docs/gallery/web_layout.png` looks coherent (some long bridge links, a compact core wedge).
 - **To test by a person:** open the Web (J) at level 1, 10, 40, 90 for each pact; the fog, the tooltips (en_us and pt_br), `N`, `S`, `B`, the map click and drag, zoom and drag together with the map, a pact with no bloodline, window resize, GUI scale 1 to 4, a second player on a server (take, reset, relog, death). Check that nothing the tooltip calls takeable is refused and that the next-up ring never rests on a locked node.
+## Mobs 17: enemy skins (20/12/2026, branch wt/mobs)
+
+- Implemented: painter, marks and runner (`tools/mob17_*.py`), 19 boss skins at 512x512, 72 fiend skins, 66 townsfolk skins, 15 guard atlases; preview scene `mobs`. Observed: before and after sheets and in-game grids in `docs/gallery/mobs17-*.png` (same camera and light), numbers in `docs/MOBS17_METRICS.csv`; checks `check.py`, `i18n.py`, `i18n_check.py`, `guide_check.py`, build, jar check 0, `runGameTestServer`.
+- To test in play: stand within 3 blocks of each boss (the 512 atlases) in daylight and at night: no UV seam or smeared texel, face and marks read, glow marks (eyes, cracks, runes) light up and nothing flickers; fiends: glow eyes still glow (ghoul, mourner, charnel_crow, mirror_double, lantern_moth changed their glow texels); a clan raid: the three roles at 10 blocks (expected: hard to tell apart); F5 and third person on the player forms (untouched).
+- Known weak: guard roles, translucent creatures, lantern_moth wings, the auto marks on some limbs, no per-fiend look beside vanilla for all 72 (see the ledger).
+- Not touched: minions, player forms, traits, armour layers.
 
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 
