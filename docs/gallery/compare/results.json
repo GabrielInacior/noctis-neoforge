@@ -48,21 +48,23 @@
 1.21
 ],
 "block/abyssal_slate_top": [
+"FAIL",
+[
+"tones-",
+"contr-",
+"cl+",
+"hue-"
+],
+1.75
+],
+"block/alchemists_bench_copper": [
 "PASS",
 [
 "span-",
 "contr-",
-"step+",
-"hue-"
-],
-0.7
-],
-"block/alchemists_bench_copper": [
-"FAIL",
-[
 "cl+"
 ],
-1.21
+0.23
 ],
 "block/alchemists_bench_glass": [
 "FAIL",
@@ -71,47 +73,63 @@
 "ramp+",
 "span+",
 "contr+",
+"cl-",
 "hue+"
 ],
-17.5
+21.36
 ],
 "block/alchemists_bench_side": [
 "FAIL",
 [
-"step-",
+"ramp-",
+"span-",
+"contr-",
 "cl+"
 ],
-1.82
+2.41
 ],
 "block/alchemists_bench_stone": [
 "FAIL",
 [
-"ramp+",
-"span+",
-"cl+"
+"span-",
+"contr-",
+"step+",
+"cl+",
+"hue-"
 ],
-2.51
+1.49
 ],
 "block/alchemists_bench_top": [
-"FAIL",
+"PASS",
 [
 "cl+"
 ],
-2.05
+0.11
 ],
 "block/alchemists_bench_vials": [
 "FAIL",
 [
-"step-",
-"cl+",
+"tones+",
+"ramp+",
+"contr+",
 "hue+"
 ],
-6.49
+1.4
 ],
 "block/amber_masonry": [
 "PASS",
 [],
 0.0
+],
+"block/amberwood_leaves": [
+"FAIL",
+[
+"span+",
+"contr+",
+"step-",
+"hue+"
+],
+2.19
 ],
 "block/arcanum_banner": [
 "FAIL",
@@ -125,11 +143,14 @@
 11.39
 ],
 "block/arcanum_bricks": [
-"PASS",
+"FAIL",
 [
-"span-"
+"span+",
+"contr+",
+"step-",
+"hue+"
 ],
-0.01
+2.96
 ],
 "block/arcanum_court_ashlar": [
 "FAIL",
@@ -137,9 +158,10 @@
 "span+",
 "contr+",
 "step-",
-"cl+"
+"cl+",
+"hue+"
 ],
-2.78
+3.81
 ],
 "block/arcanum_court_crest": [
 "PASS",
@@ -159,10 +181,12 @@
 "block/arcanum_court_inlay": [
 "FAIL",
 [
+"span+",
+"contr+",
 "step-",
 "cl+"
 ],
-3.89
+2.69
 ],
 "block/arcanum_court_metal": [
 "PASS",
@@ -311,20 +335,23 @@
 15.09
 ],
 "block/bjorn_bricks": [
-"PASS",
+"FAIL",
 [
-"hue+"
+"tones-",
+"contr+",
+"step-",
+"cl+"
 ],
-0.26
+2.73
 ],
 "block/bjorn_court_ashlar": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"contr+",
-"step-"
+"step-",
+"cl+",
+"hue+"
 ],
-0.67
+5.86
 ],
 "block/bjorn_court_crest": [
 "FAIL",
@@ -352,7 +379,7 @@
 "step-",
 "cl+"
 ],
-3.31
+1.58
 ],
 "block/bjorn_court_metal": [
 "PASS",
@@ -365,10 +392,9 @@
 "block/bjorn_court_wood": [
 "FAIL",
 [
-"cl+",
-"hue-"
+"cl+"
 ],
-1.3
+2.46
 ],
 "block/bjorn_grand_chandelier": [
 "NA",
@@ -647,12 +673,9 @@
 "block/blood_press": [
 "FAIL",
 [
-"span+",
-"contr+",
-"cl+",
-"hue+"
+"cl+"
 ],
-2.38
+1.63
 ],
 "block/blood_sand": [
 "PASS",
@@ -712,20 +735,23 @@
 0.66
 ],
 "block/bloodcoral_rock": [
-"PASS",
+"FAIL",
 [
-"span-",
-"contr-"
+"step-",
+"cl+",
+"eye"
 ],
-0.12
+1.38
 ],
 "block/bloodcoral_rock_bricks": [
 "FAIL",
 [
+"tones-",
+"step-",
 "cl+",
-"hue+"
+"eye"
 ],
-2.01
+1.0
 ],
 "block/bloodmaw_banner": [
 "FAIL",
@@ -742,9 +768,9 @@
 "block/bloodmaw_bricks": [
 "PASS",
 [
-"span-"
+"contr+"
 ],
-0.02
+0.15
 ],
 "block/bloodmaw_court_ashlar": [
 "PASS",
@@ -774,13 +800,13 @@
 "block/bloodmaw_court_inlay": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "span+",
 "contr+",
 "step-",
 "cl+"
 ],
-3.25
+3.99
 ],
 "block/bloodmaw_court_metal": [
 "PASS",
@@ -858,6 +884,14 @@
 "PASS",
 [],
 0.0
+],
+"block/bloodrime": [
+"PASS",
+[
+"step-",
+"cl+"
+],
+0.28
 ],
 "block/bloodrose_stage0": [
 "NA",
@@ -999,12 +1033,13 @@
 1.19
 ],
 "block/bonewood_planks": [
-"PASS",
+"FAIL",
 [
 "span+",
-"cl-"
+"step-",
+"cl+"
 ],
-0.08
+4.86
 ],
 "block/bonewood_trapdoor": [
 "PASS",
@@ -1022,13 +1057,43 @@
 1.59
 ],
 "block/bounty_board_top": [
-"PASS",
+"FAIL",
 [
+"ramp-",
+"contr-",
 "cl+"
 ],
-0.44
+1.61
 ],
 "block/candle_flame": [
+"PASS",
+[],
+0.0
+],
+"block/cap_amber": [
+"PASS",
+[
+"contr+",
+"step-"
+],
+0.23
+],
+"block/cap_dusk": [
+"PASS",
+[
+"step-"
+],
+0.18
+],
+"block/cap_ember": [
+"PASS",
+[
+"span+",
+"step-"
+],
+0.13
+],
+"block/cap_pale": [
 "PASS",
 [],
 0.0
@@ -1047,17 +1112,18 @@
 "block/catacomb_slate_bricks": [
 "PASS",
 [
-"tones-",
-"span-"
+"span+",
+"contr+",
+"step-"
 ],
-0.25
+0.85
 ],
 "block/chapel_pew_end": [
-"FAIL",
+"PASS",
 [
 "cl+"
 ],
-3.24
+0.48
 ],
 "block/char_loam": [
 "PASS",
@@ -1116,10 +1182,10 @@
 "block/cinderslate_bricks": [
 "PASS",
 [
-"tones-",
-"span-"
+"step-",
+"hue+"
 ],
-0.39
+0.49
 ],
 "block/cinderwood_door_bottom": [
 "PASS",
@@ -1163,14 +1229,13 @@
 0.38
 ],
 "block/cinderwood_planks": [
-"PASS",
+"FAIL",
 [
-"span-",
-"contr-",
-"step+",
-"cl-"
+"ramp-",
+"cl+",
+"hue+"
 ],
-1.07
+5.13
 ],
 "block/cinderwood_trapdoor": [
 "PASS",
@@ -1222,41 +1287,36 @@
 0.58
 ],
 "block/coffin_draugr_door_hi": [
-"FAIL",
+"PASS",
 [
 "span+",
-"contr+",
-"step-"
+"contr+"
 ],
-1.23
+0.85
 ],
 "block/coffin_draugr_door_lo": [
 "PASS",
 [
 "span+",
-"contr+",
-"step-",
-"cl+"
+"contr+"
 ],
-1.05
+0.62
 ],
 "block/coffin_draugr_lidf": [
 "PASS",
 [
 "span+",
-"contr+",
-"step-"
+"contr+"
 ],
-0.97
+0.69
 ],
 "block/coffin_draugr_lidh": [
 "FAIL",
 [
 "span+",
-"contr+",
-"step-"
+"contr+"
 ],
-1.45
+1.14
 ],
 "block/coffin_draugr_lining": [
 "PASS",
@@ -1271,21 +1331,21 @@
 0.11
 ],
 "block/coffin_draugr_plank": [
-"FAIL",
+"PASS",
 [
-"cl+",
-"hue-"
+"span+",
+"contr+"
 ],
-1.62
+0.44
 ],
 "block/coffin_draugr_side": [
-"FAIL",
+"PASS",
 [
 "span+",
 "contr+",
 "step-"
 ],
-1.06
+0.62
 ],
 "block/coffin_draugr_trim": [
 "PASS",
@@ -1308,28 +1368,28 @@
 [
 "span+",
 "contr+",
-"step-",
 "cl+"
 ],
-1.3
+1.27
 ],
 "block/coffin_lilin_door_lo": [
-"PASS",
+"FAIL",
 [
 "span+",
 "contr+",
-"cl+"
+"cl+",
+"eye"
 ],
-0.82
+1.0
 ],
 "block/coffin_lilin_lidf": [
-"PASS",
+"FAIL",
 [
 "span+",
 "contr+",
-"cl+"
+"eye"
 ],
-0.82
+1.0
 ],
 "block/coffin_lilin_lidh": [
 "FAIL",
@@ -1337,7 +1397,7 @@
 "span+",
 "contr+"
 ],
-1.59
+1.52
 ],
 "block/coffin_lilin_lining": [
 "PASS",
@@ -1357,19 +1417,19 @@
 "block/coffin_lilin_plank": [
 "FAIL",
 [
+"span+",
 "cl+"
 ],
-1.34
+1.38
 ],
 "block/coffin_lilin_side": [
 "FAIL",
 [
 "span+",
 "contr+",
-"step-",
 "cl+"
 ],
-1.86
+1.16
 ],
 "block/coffin_lilin_trim": [
 "PASS",
@@ -1457,30 +1517,31 @@
 "block/coffin_strigoi_door_hi": [
 "PASS",
 [
-"contr+"
+"contr+",
+"cl+"
 ],
-0.33
+0.38
 ],
 "block/coffin_strigoi_door_lo": [
 "PASS",
 [
 "contr+"
 ],
-0.44
+0.14
 ],
 "block/coffin_strigoi_lidf": [
 "PASS",
 [
 "contr+"
 ],
-0.4
+0.24
 ],
 "block/coffin_strigoi_lidh": [
 "PASS",
 [
 "contr+"
 ],
-0.43
+0.39
 ],
 "block/coffin_strigoi_lining": [
 "PASS",
@@ -1496,18 +1557,19 @@
 0.92
 ],
 "block/coffin_strigoi_plank": [
-"FAIL",
+"PASS",
 [
-"contr-",
 "cl+",
 "hue-"
 ],
-1.81
+0.53
 ],
 "block/coffin_strigoi_side": [
 "PASS",
-[],
-0.0
+[
+"cl+"
+],
+0.14
 ],
 "block/coffin_strigoi_trim": [
 "PASS",
@@ -1528,22 +1590,21 @@
 0.55
 ],
 "block/coffin_vesper_door_hi": [
-"FAIL",
-[
-"span+",
-"contr+",
-"cl+"
-],
-1.25
-],
-"block/coffin_vesper_door_lo": [
 "PASS",
 [
 "span+",
 "contr+",
 "cl+"
 ],
-0.54
+1.03
+],
+"block/coffin_vesper_door_lo": [
+"PASS",
+[
+"span+",
+"contr+"
+],
+0.46
 ],
 "block/coffin_vesper_lidf": [
 "PASS",
@@ -1551,15 +1612,15 @@
 "span+",
 "contr+"
 ],
-0.62
+0.59
 ],
 "block/coffin_vesper_lidh": [
-"FAIL",
+"PASS",
 [
 "span+",
 "contr+"
 ],
-1.08
+0.94
 ],
 "block/coffin_vesper_lining": [
 "PASS",
@@ -1577,19 +1638,19 @@
 0.43
 ],
 "block/coffin_vesper_plank": [
-"FAIL",
+"PASS",
 [
-"cl+",
-"hue-"
+"span+",
+"cl+"
 ],
-1.92
+0.5
 ],
 "block/coffin_vesper_side": [
 "PASS",
 [
-"cl+"
+"span+"
 ],
-0.41
+0.01
 ],
 "block/coffin_vesper_trim": [
 "PASS",
@@ -1608,6 +1669,14 @@
 "cl+"
 ],
 0.6
+],
+"block/crimson_moss": [
+"FAIL",
+[
+"step-",
+"cl+"
+],
+1.32
 ],
 "block/crucifix_boss": [
 "PASS",
@@ -1660,19 +1729,20 @@
 "block/crypt_column": [
 "FAIL",
 [
-"tones+",
-"ramp+",
 "span+",
-"cl+"
+"step-",
+"cl+",
+"hue-"
 ],
-2.11
+5.14
 ],
 "block/crypt_column_break": [
 "PASS",
 [
+"step-",
 "cl+"
 ],
-0.24
+0.31
 ],
 "block/crypt_effigy": [
 "PASS",
@@ -1814,12 +1884,12 @@
 0.6
 ],
 "block/crypt_stone": [
-"FAIL",
+"PASS",
 [
-"step-",
-"cl+"
+"tones-",
+"step-"
 ],
-1.58
+0.5
 ],
 "block/crypt_urn": [
 "PASS",
@@ -1853,11 +1923,9 @@
 "block/crypt_wood": [
 "FAIL",
 [
-"tones-",
-"step-",
 "cl+"
 ],
-2.4
+1.21
 ],
 "block/dawn_banner": [
 "FAIL",
@@ -1873,21 +1941,20 @@
 "block/dawn_bricks": [
 "PASS",
 [
-"cl+",
+"step-",
 "hue+"
 ],
-0.36
+0.28
 ],
 "block/dawn_court_ashlar": [
 "FAIL",
 [
-"tones+",
-"contr+",
+"span+",
 "step-",
 "cl+",
 "hue+"
 ],
-2.78
+3.53
 ],
 "block/dawn_court_crest": [
 "PASS",
@@ -1908,9 +1975,13 @@
 "block/dawn_court_inlay": [
 "FAIL",
 [
+"ramp+",
+"span+",
+"contr+",
+"step-",
 "cl+"
 ],
-1.94
+4.04
 ],
 "block/dawn_court_metal": [
 "PASS",
@@ -2092,12 +2163,11 @@
 4.53
 ],
 "block/decor_bark": [
-"FAIL",
+"PASS",
 [
-"step-",
 "cl+"
 ],
-2.16
+0.98
 ],
 "block/decor_blackiron": [
 "PASS",
@@ -2162,14 +2232,13 @@
 2.1
 ],
 "block/decor_gloomstone": [
-"FAIL",
+"PASS",
 [
-"tones+",
 "contr-",
 "cl+",
 "hue-"
 ],
-2.27
+0.64
 ],
 "block/decor_gold": [
 "PASS",
@@ -2179,12 +2248,9 @@
 0.23
 ],
 "block/decor_granite": [
-"FAIL",
-[
-"tones+",
-"cl+"
-],
-2.3
+"PASS",
+[],
+0.0
 ],
 "block/decor_hide": [
 "FAIL",
@@ -2205,59 +2271,53 @@
 "block/decor_mahogany": [
 "FAIL",
 [
-"tones-",
+"ramp-",
 "span-",
 "contr-",
 "cl+"
 ],
-2.2
+1.06
 ],
 "block/decor_mahogany_boards": [
 "FAIL",
 [
+"span-",
 "contr-",
-"cl+",
-"hue-"
+"cl+"
 ],
-1.52
+1.72
 ],
 "block/decor_marble": [
 "FAIL",
 [
-"tones+",
-"ramp+",
-"contr-",
 "cl+"
 ],
-1.82
+4.3
 ],
 "block/decor_oak": [
 "FAIL",
 [
-"tones-",
+"contr-",
 "cl+"
 ],
-2.15
+1.31
 ],
 "block/decor_oak_boards": [
-"FAIL",
+"PASS",
 [
 "cl+"
 ],
-1.63
+0.78
 ],
 "block/decor_sable": [
-"FAIL",
+"PASS",
 [
-"tones-",
 "ramp-",
-"span-",
 "contr-",
-"step+",
 "cl+",
 "hue-"
 ],
-2.83
+1.03
 ],
 "block/decor_silver": [
 "PASS",
@@ -2309,6 +2369,21 @@
 ],
 1.49
 ],
+"block/deep_moss_side": [
+"PASS",
+[
+"span+"
+],
+0.01
+],
+"block/deep_moss_top": [
+"PASS",
+[
+"span+",
+"step-"
+],
+0.38
+],
 "block/deepslate_bloodstone_ore": [
 "PASS",
 [
@@ -2342,13 +2417,14 @@
 0.83
 ],
 "block/dining_table_top": [
-"FAIL",
+"PASS",
 [
+"ramp-",
+"span-",
 "contr-",
-"cl+",
-"hue-"
+"cl+"
 ],
-2.34
+0.95
 ],
 "block/draugr_banner": [
 "FAIL",
@@ -2363,17 +2439,23 @@
 11.74
 ],
 "block/draugr_bricks": [
-"PASS",
-[],
-0.0
-],
-"block/draugr_court_ashlar": [
-"PASS",
+"FAIL",
 [
-"tones+",
+"span+",
+"contr+",
+"step-",
 "cl+"
 ],
-0.68
+2.79
+],
+"block/draugr_court_ashlar": [
+"FAIL",
+[
+"span+",
+"step-",
+"cl+"
+],
+3.54
 ],
 "block/draugr_court_crest": [
 "PASS",
@@ -2394,21 +2476,23 @@
 "block/draugr_court_inlay": [
 "FAIL",
 [
+"ramp+",
 "span+",
 "contr+",
 "step-",
 "cl+"
 ],
-2.36
+7.66
 ],
 "block/draugr_court_metal": [
-"PASS",
+"FAIL",
 [
 "ramp-",
 "span-",
-"contr-"
+"contr-",
+"eye"
 ],
-0.72
+1.0
 ],
 "block/draugr_grand_chandelier": [
 "NA",
@@ -2582,11 +2666,12 @@
 1.34
 ],
 "block/dunecypress_planks": [
-"PASS",
+"FAIL",
 [
-"cl+"
+"cl+",
+"hue+"
 ],
-0.91
+4.22
 ],
 "block/dunecypress_trapdoor": [
 "PASS",
@@ -2609,9 +2694,9 @@
 "block/dunesandstone_bricks": [
 "PASS",
 [
-"tones-"
+"step-"
 ],
-0.17
+0.05
 ],
 "block/dusk_sod_side": [
 "PASS",
@@ -2622,6 +2707,46 @@
 "PASS",
 [],
 0.0
+],
+"block/duskleaf": [
+"PASS",
+[
+"contr+",
+"step-"
+],
+0.25
+],
+"block/elder_litter_side": [
+"PASS",
+[
+"step+"
+],
+0.06
+],
+"block/elder_litter_top": [
+"PASS",
+[
+"contr+"
+],
+0.02
+],
+"block/elderwood_log": [
+"PASS",
+[
+"ramp+",
+"span+",
+"cl+"
+],
+0.84
+],
+"block/elderwood_log_top": [
+"FAIL",
+[
+"tones-",
+"step-",
+"cl+"
+],
+2.14
 ],
 "block/ember_bloom": [
 "FAIL",
@@ -2727,19 +2852,20 @@
 "block/frost_bricks": [
 "PASS",
 [
-"span+",
 "contr+",
-"cl+"
+"step-"
 ],
-0.56
+0.94
 ],
 "block/frost_court_ashlar": [
 "FAIL",
 [
-"tones+",
-"span-"
+"span+",
+"contr+",
+"step-",
+"cl+"
 ],
-1.52
+6.73
 ],
 "block/frost_court_crest": [
 "PASS",
@@ -2761,23 +2887,22 @@
 "block/frost_court_inlay": [
 "FAIL",
 [
-"tones-",
 "span+",
 "contr+",
 "step-",
-"cl+",
-"hue-"
+"cl+"
 ],
-4.41
+4.96
 ],
 "block/frost_court_metal": [
 "FAIL",
 [
-"tones+",
-"ramp+",
+"span+",
+"contr+",
+"step-",
 "cl+"
 ],
-1.45
+5.16
 ],
 "block/frost_grand_chandelier": [
 "NA",
@@ -2954,10 +3079,9 @@
 "span+",
 "contr+",
 "step-",
-"cl+",
-"hue+"
+"cl+"
 ],
-7.01
+1.19
 ],
 "block/frostpine_door_bottom": [
 "PASS",
@@ -3000,12 +3124,12 @@
 0.59
 ],
 "block/frostpine_planks": [
-"PASS",
+"FAIL",
 [
-"cl+",
-"hue-"
+"tones+",
+"cl+"
 ],
-1.33
+6.07
 ],
 "block/frostpine_trapdoor": [
 "PASS",
@@ -3014,6 +3138,20 @@
 "hue-"
 ],
 0.07
+],
+"block/frozen_blood": [
+"PASS",
+[
+"span+"
+],
+0.31
+],
+"block/fungus_stalk": [
+"PASS",
+[
+"step-"
+],
+0.03
 ],
 "block/fur_block": [
 "FAIL",
@@ -3092,12 +3230,11 @@
 1.27
 ],
 "block/gehenite_block": [
-"FAIL",
+"PASS",
 [
-"step-",
-"cl+"
+"contr+"
 ],
-5.01
+0.05
 ],
 "block/gehenite_ore": [
 "FAIL",
@@ -3170,11 +3307,13 @@
 1.04
 ],
 "block/ghostwood_planks": [
-"PASS",
+"FAIL",
 [
-"span+"
+"span+",
+"contr+",
+"cl+"
 ],
-0.05
+3.82
 ],
 "block/ghostwood_sapling": [
 "FAIL",
@@ -3194,12 +3333,11 @@
 "block/gilded_nightstone": [
 "FAIL",
 [
-"tones+",
-"ramp+",
 "span+",
+"cl+",
 "hue+"
 ],
-9.99
+3.51
 ],
 "block/gilded_trim": [
 "FAIL",
@@ -3252,10 +3390,12 @@
 "block/glasswillow_planks": [
 "FAIL",
 [
+"span-",
+"step-",
 "cl+",
 "hue-"
 ],
-1.59
+2.92
 ],
 "block/glasswillow_trapdoor": [
 "PASS",
@@ -3310,21 +3450,18 @@
 0.3
 ],
 "block/gloamstone_bricks": [
-"PASS",
-[
-"tones-",
-"cl+"
-],
-0.2
-],
-"block/gloom_bricks": [
 "FAIL",
 [
-"tones+",
-"span-",
+"contr+",
+"step-",
 "cl+"
 ],
-1.54
+3.6
+],
+"block/gloom_bricks": [
+"PASS",
+[],
+0.0
 ],
 "block/gloomglass": [
 "FAIL",
@@ -3677,11 +3814,8 @@
 ],
 "block/gravemire_bricks": [
 "PASS",
-[
-"span-",
-"cl+"
-],
-0.54
+[],
+0.0
 ],
 "block/gravemoss_sod": [
 "PASS",
@@ -3710,22 +3844,24 @@
 9.99
 ],
 "block/gunwarden_bricks": [
-"PASS",
+"FAIL",
 [
+"contr+",
+"step-",
 "hue+"
 ],
-0.45
+1.18
 ],
 "block/gunwarden_court_ashlar": [
 "FAIL",
 [
-"tones+",
-"ramp+",
 "span+",
 "contr+",
-"step-"
+"step-",
+"cl+",
+"hue+"
 ],
-3.53
+5.69
 ],
 "block/gunwarden_court_crest": [
 "FAIL",
@@ -3749,13 +3885,12 @@
 "block/gunwarden_court_inlay": [
 "FAIL",
 [
-"tones-",
 "span+",
 "contr+",
 "step-",
 "cl+"
 ],
-3.48
+3.89
 ],
 "block/gunwarden_court_metal": [
 "PASS",
@@ -3847,6 +3982,15 @@
 ],
 12.25
 ],
+"block/hang_moss": [
+"FAIL",
+[
+"span+",
+"step-",
+"cl+"
+],
+1.97
+],
 "block/heart_bloom": [
 "PASS",
 [
@@ -3907,13 +4051,13 @@
 0.52
 ],
 "block/hemomancy_stone": [
-"PASS",
+"FAIL",
 [
 "contr-",
 "cl+",
 "hue+"
 ],
-0.84
+1.5
 ],
 "block/hemomancy_table_front": [
 "FAIL",
@@ -3938,10 +4082,9 @@
 "FAIL",
 [
 "span+",
-"step-",
 "cl+"
 ],
-2.04
+1.13
 ],
 "block/hide_drum_side": [
 "FAIL",
@@ -3969,12 +4112,13 @@
 0.11
 ],
 "block/hollowstone_bricks": [
-"PASS",
+"FAIL",
 [
-"tones-",
+"contr+",
+"step-",
 "cl+"
 ],
-0.27
+2.94
 ],
 "block/holy_water_font_side": [
 "FAIL",
@@ -3986,30 +4130,32 @@
 "block/howl_stone_bottom": [
 "FAIL",
 [
-"span-",
 "contr-",
-"cl+",
-"hue-"
+"cl+"
 ],
-1.54
+4.47
 ],
 "block/howl_stone_side": [
 "FAIL",
 [
+"tones+",
+"ramp+",
 "span+",
 "cl+",
 "hue+"
 ],
-6.63
+7.32
 ],
 "block/howl_stone_top": [
 "FAIL",
 [
+"tones+",
+"ramp+",
 "span+",
 "cl+",
 "hue+"
 ],
-8.05
+5.36
 ],
 "block/hunting_spoils_hide": [
 "FAIL",
@@ -4073,11 +4219,10 @@
 "block/ivorite_bricks": [
 "FAIL",
 [
-"tones+",
 "step-",
 "cl+"
 ],
-2.17
+5.9
 ],
 "block/lantern_fungus": [
 "PASS",
@@ -4103,17 +4248,20 @@
 "block/lilin_bricks": [
 "PASS",
 [
-"cl+"
+"contr+",
+"step-"
 ],
-0.03
+0.79
 ],
 "block/lilin_court_ashlar": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"span-"
+"span+",
+"contr+",
+"step-",
+"cl+"
 ],
-0.67
+4.7
 ],
 "block/lilin_court_crest": [
 "PASS",
@@ -4136,20 +4284,23 @@
 [
 "span+",
 "contr+",
+"step-",
 "cl+",
 "hue-"
 ],
-3.5
+5.74
 ],
 "block/lilin_court_metal": [
 "FAIL",
 [
-"span-",
-"contr-",
-"cl+",
-"hue-"
+"tones-",
+"ramp-",
+"span+",
+"contr+",
+"step-",
+"cl+"
 ],
-1.79
+2.79
 ],
 "block/lilin_grand_chandelier": [
 "NA",
@@ -4222,15 +4373,11 @@
 0.0
 ],
 "block/log_bench_top": [
-"FAIL",
+"PASS",
 [
-"span-",
-"contr-",
-"step+",
-"cl+",
-"hue-"
+"cl+"
 ],
-1.41
+0.78
 ],
 "block/lumen_stem": [
 "PASS",
@@ -4351,22 +4498,25 @@
 0.94
 ],
 "block/mirrorstone": [
-"FAIL",
+"PASS",
 [
 "span-",
 "contr-",
 "cl+",
 "hue-"
 ],
-2.32
+1.11
 ],
 "block/mirrorstone_bricks": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"span-"
+"span+",
+"contr+",
+"step-",
+"cl+"
 ],
-0.18
+7.51
 ],
 "block/mist_moss": [
 "PASS",
@@ -4375,6 +4525,49 @@
 "hue-"
 ],
 0.42
+],
+"block/mist_turf_side": [
+"PASS",
+[
+"ramp+",
+"span+"
+],
+0.98
+],
+"block/mist_turf_top": [
+"FAIL",
+[
+"span+",
+"contr+",
+"hue-"
+],
+1.52
+],
+"block/mistleaf": [
+"PASS",
+[
+"contr+",
+"step-"
+],
+0.69
+],
+"block/moon_fern": [
+"PASS",
+[
+"tones-",
+"ramp-",
+"span-",
+"cl+"
+],
+0.61
+],
+"block/moon_vine": [
+"PASS",
+[
+"span+",
+"contr+"
+],
+0.61
 ],
 "block/moonhowl_banner": [
 "FAIL",
@@ -4388,18 +4581,22 @@
 7.46
 ],
 "block/moonhowl_bricks": [
-"PASS",
-[],
-0.0
+"FAIL",
+[
+"contr+",
+"step-"
+],
+1.34
 ],
 "block/moonhowl_court_ashlar": [
 "FAIL",
 [
-"tones+",
+"span+",
+"contr+",
 "step-",
 "cl+"
 ],
-1.47
+8.03
 ],
 "block/moonhowl_court_crest": [
 "FAIL",
@@ -4427,16 +4624,17 @@
 "cl+",
 "hue-"
 ],
-5.51
+6.27
 ],
 "block/moonhowl_court_metal": [
 "FAIL",
 [
-"span-",
-"cl+",
-"hue-"
+"tones-",
+"ramp-",
+"step-",
+"cl+"
 ],
-2.69
+3.62
 ],
 "block/moonhowl_grand_chandelier": [
 "NA",
@@ -4604,14 +4802,14 @@
 0.44
 ],
 "block/mournwood_planks": [
-"PASS",
+"FAIL",
 [
+"span-",
 "contr-",
-"step+",
-"cl-",
+"cl+",
 "hue-"
 ],
-1.11
+4.57
 ],
 "block/mournwood_trapdoor": [
 "PASS",
@@ -4621,6 +4819,22 @@
 "hue-"
 ],
 0.43
+],
+"block/needle_mat_side": [
+"PASS",
+[
+"step+"
+],
+0.03
+],
+"block/needle_mat_top": [
+"FAIL",
+[
+"span+",
+"contr+",
+"cl-"
+],
+1.78
 ],
 "block/night_road": [
 "PASS",
@@ -4641,11 +4855,11 @@
 "block/nightblade_bricks": [
 "PASS",
 [
-"tones-",
-"cl+",
+"contr+",
+"step-",
 "hue+"
 ],
-0.36
+0.88
 ],
 "block/nightblade_court_ashlar": [
 "PASS",
@@ -4673,11 +4887,12 @@
 "block/nightblade_court_inlay": [
 "FAIL",
 [
-"tones-",
-"span-",
+"ramp+",
+"span+",
+"step-",
 "cl+"
 ],
-1.37
+6.51
 ],
 "block/nightblade_court_metal": [
 "PASS",
@@ -4788,13 +5003,11 @@
 "block/nightstone": [
 "PASS",
 [
-"span-",
+"tones-",
 "contr-",
-"step+",
-"cl+",
-"hue-"
+"cl+"
 ],
-0.59
+1.1
 ],
 "block/obsidian_stalactite": [
 "FAIL",
@@ -4821,12 +5034,14 @@
 "block/ossuary_wall": [
 "FAIL",
 [
+"tones-",
 "span+",
 "contr+",
 "step-",
+"cl+",
 "hue+"
 ],
-8.64
+11.8
 ],
 "block/oxblood_velvet": [
 "PASS",
@@ -4919,6 +5134,13 @@
 ],
 1.41
 ],
+"block/plumleaf": [
+"PASS",
+[
+"step-"
+],
+0.18
+],
 "block/polished_ashen_basalt": [
 "FAIL",
 [
@@ -4954,24 +5176,19 @@
 "block/polished_nightstone": [
 "PASS",
 [
-"tones+",
-"span-",
-"contr-",
-"step+",
-"cl+",
-"hue-"
+"step-"
 ],
-0.69
+0.07
 ],
 "block/profane_obsidian": [
 "FAIL",
 [
-"tones-",
 "span-",
 "contr-",
-"cl+"
+"cl+",
+"hue+"
 ],
-2.99
+3.49
 ],
 "block/pustule_block": [
 "FAIL",
@@ -4993,13 +5210,11 @@
 1.26
 ],
 "block/raw_silver_block": [
-"FAIL",
+"PASS",
 [
-"span+",
-"contr+",
-"step-"
+"cl+"
 ],
-1.55
+0.56
 ],
 "block/reliquary_side": [
 "FAIL",
@@ -5073,11 +5288,14 @@
 0.73
 ],
 "block/rimeslate_bricks": [
-"PASS",
+"FAIL",
 [
-"tones-"
+"tones-",
+"contr+",
+"step-",
+"cl+"
 ],
-0.17
+4.3
 ],
 "block/rimewood_log": [
 "PASS",
@@ -5096,12 +5314,28 @@
 0.63
 ],
 "block/rimewood_planks": [
-"PASS",
+"FAIL",
 [
-"cl-",
+"tones+",
+"contr+",
+"cl+",
 "hue-"
 ],
-0.69
+5.3
+],
+"block/root_mat_side": [
+"PASS",
+[
+"step+"
+],
+0.19
+],
+"block/root_mat_top": [
+"PASS",
+[
+"cl-"
+],
+0.11
 ],
 "block/rose_loam": [
 "PASS",
@@ -5148,6 +5382,33 @@
 "cl+"
 ],
 1.32
+],
+"block/russet_leaves": [
+"FAIL",
+[
+"span+",
+"contr+",
+"step-",
+"hue+"
+],
+1.52
+],
+"block/rust_sand": [
+"FAIL",
+[
+"step-",
+"cl+"
+],
+1.17
+],
+"block/rust_sandstone": [
+"FAIL",
+[
+"tones-",
+"ramp-",
+"cl+"
+],
+1.59
 ],
 "block/sable_log": [
 "FAIL",
@@ -5995,13 +6256,11 @@
 8.97
 ],
 "block/salon_plank_rough": [
-"PASS",
+"FAIL",
 [
-"tones-",
-"step-",
 "cl+"
 ],
-0.44
+2.35
 ],
 "block/salon_record": [
 "FAIL",
@@ -6048,12 +6307,14 @@
 "block/salon_stone": [
 "FAIL",
 [
-"tones+",
-"ramp+",
+"tones-",
+"ramp-",
+"contr-",
+"step-",
 "cl+",
 "hue-"
 ],
-3.74
+6.52
 ],
 "block/salon_straw": [
 "PASS",
@@ -6362,10 +6623,8 @@
 ],
 "block/saltstone_bricks": [
 "PASS",
-[
-"tones-"
-],
-0.17
+[],
+0.0
 ],
 "block/sanguine_anvil_body": [
 "FAIL",
@@ -6411,6 +6670,15 @@
 "hue-"
 ],
 0.14
+],
+"block/silver_needles": [
+"PASS",
+[
+"span+",
+"contr+",
+"step-"
+],
+0.62
 ],
 "block/silver_ore": [
 "FAIL",
@@ -6538,22 +6806,21 @@
 "block/spirestone": [
 "PASS",
 [
-"span-",
-"contr-",
-"cl+",
-"hue-"
-],
-1.31
-],
-"block/spirestone_bricks": [
-"PASS",
-[
-"tones-",
-"span-",
 "contr-",
 "cl+"
 ],
-0.58
+0.34
+],
+"block/spirestone_bricks": [
+"FAIL",
+[
+"tones-",
+"span+",
+"contr+",
+"step-",
+"cl+"
+],
+4.14
 ],
 "block/spirit_lamp": [
 "PASS",
@@ -6591,6 +6858,23 @@
 ],
 8.89
 ],
+"block/stained_bone_sand": [
+"FAIL",
+[
+"step-",
+"cl+"
+],
+1.0
+],
+"block/stained_ivorite": [
+"FAIL",
+[
+"tones-",
+"step-",
+"cl+"
+],
+1.2
+],
 "block/strigoi_banner": [
 "FAIL",
 [
@@ -6603,17 +6887,20 @@
 ],
 "block/strigoi_bricks": [
 "PASS",
-[],
-0.0
+[
+"contr+"
+],
+0.13
 ],
 "block/strigoi_court_ashlar": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"span-",
-"cl+"
+"tones-",
+"step-",
+"cl+",
+"hue+"
 ],
-0.77
+4.09
 ],
 "block/strigoi_court_crest": [
 "FAIL",
@@ -6636,22 +6923,22 @@
 "FAIL",
 [
 "span+",
-"contr+",
 "step-",
 "cl+",
 "hue-"
 ],
-3.37
+6.05
 ],
 "block/strigoi_court_metal": [
-"PASS",
+"FAIL",
 [
 "tones-",
 "ramp-",
 "span-",
-"cl+"
+"cl+",
+"eye"
 ],
-0.75
+1.0
 ],
 "block/strigoi_grand_chandelier": [
 "NA",
@@ -6870,13 +7157,11 @@
 "block/sun_tiles": [
 "FAIL",
 [
-"tones+",
-"ramp+",
-"span+",
+"contr+",
 "step-",
-"cl+"
+"hue+"
 ],
-2.41
+1.7
 ],
 "block/sunstone_block": [
 "FAIL",
@@ -6901,6 +7186,22 @@
 "contr+"
 ],
 0.46
+],
+"block/thorn_litter_side": [
+"PASS",
+[
+"step+"
+],
+0.15
+],
+"block/thorn_litter_top": [
+"FAIL",
+[
+"span+",
+"contr+",
+"cl-"
+],
+1.15
 ],
 "block/thorn_sod": [
 "PASS",
@@ -6938,18 +7239,20 @@
 "block/thornhide_bricks": [
 "PASS",
 [
-"cl+"
+"contr+",
+"step-"
 ],
-0.1
+0.34
 ],
 "block/thornhide_court_ashlar": [
 "FAIL",
 [
-"tones+",
+"span+",
+"contr+",
 "step-",
 "cl+"
 ],
-1.78
+2.06
 ],
 "block/thornhide_court_crest": [
 "FAIL",
@@ -6976,9 +7279,10 @@
 [
 "span+",
 "contr+",
+"step-",
 "cl+"
 ],
-1.13
+2.82
 ],
 "block/thornhide_court_metal": [
 "PASS",
@@ -7062,6 +7366,13 @@
 [],
 0.0
 ],
+"block/thornleaf": [
+"PASS",
+[
+"step-"
+],
+0.15
+],
 "block/thornwood_door_bottom": [
 "PASS",
 [
@@ -7102,13 +7413,13 @@
 1.12
 ],
 "block/thornwood_planks": [
-"PASS",
+"FAIL",
 [
-"span-",
-"contr-",
-"cl+"
+"tones+",
+"cl+",
+"hue+"
 ],
-1.28
+6.66
 ],
 "block/thornwood_trapdoor": [
 "PASS",
@@ -7207,17 +7518,24 @@
 0.25
 ],
 "block/veinrock": [
-"PASS",
-[],
-0.0
+"FAIL",
+[
+"contr-",
+"step-",
+"cl+",
+"hue+",
+"eye"
+],
+1.2
 ],
 "block/veinrock_bricks": [
 "FAIL",
 [
-"tones+",
-"contr-"
+"step-",
+"cl+",
+"hue+"
 ],
-1.26
+3.74
 ],
 "block/velvet_throne_crest": [
 "FAIL",
@@ -7280,20 +7598,22 @@
 9.59
 ],
 "block/vesper_bricks": [
-"PASS",
+"FAIL",
 [
+"step-",
+"cl+",
 "hue+"
 ],
-0.13
+2.77
 ],
 "block/vesper_court_ashlar": [
 "FAIL",
 [
-"tones+",
 "step-",
-"cl+"
+"cl+",
+"hue+"
 ],
-1.27
+2.79
 ],
 "block/vesper_court_crest": [
 "PASS",
@@ -7313,9 +7633,11 @@
 "block/vesper_court_inlay": [
 "FAIL",
 [
+"ramp+",
+"step-",
 "cl+"
 ],
-2.09
+5.57
 ],
 "block/vesper_court_metal": [
 "PASS",
@@ -7667,11 +7989,12 @@
 "item/antivenom_vial": [
 "FAIL",
 [
-"area+",
-"step-",
-"rim-"
+"tones-",
+"ramp+",
+"coh+",
+"contr+"
 ],
-2.13
+5.41
 ],
 "item/arcanum_blade": [
 "FAIL",
@@ -8365,39 +8688,47 @@
 "item/barkskin_salve": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
-"iso-",
-"coh+"
+"step+",
+"hue-"
 ],
-4.88
+12.61
 ],
 "item/beast_draught": [
-"PASS",
+"FAIL",
 [
+"tones-",
+"ramp+",
 "area+",
-"iso-",
-"coh+",
-"light+"
+"iso+",
+"contr+",
+"step+"
 ],
-1.19
+9.44
 ],
 "item/beast_oil": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"area+"
+"area+",
+"coh+",
+"step+"
 ],
-4.49
+6.65
 ],
 "item/beast_pelt": [
-"PASS",
+"FAIL",
 [
-"area+"
+"tones-",
+"ramp+",
+"area+",
+"contr-",
+"step+"
 ],
-0.18
+4.93
 ],
 "item/bjorn_blade": [
 "PASS",
@@ -8484,12 +8815,13 @@
 "item/blaze_sash": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"hue+",
-"rim-"
+"iso+",
+"step+",
+"hue+"
 ],
-1.8
+5.25
 ],
 "item/bloated_corpse_spawn_egg": [
 "PASS",
@@ -8501,23 +8833,23 @@
 "item/blood_bucket": [
 "FAIL",
 [
-"coh+",
-"contr-",
+"tones-",
+"ramp+",
+"coh-",
+"contr+",
 "step+",
-"light-"
+"rim+"
 ],
-1.6
+9.01
 ],
 "item/blood_cauldron": [
-"FAIL",
+"PASS",
 [
-"ramp-",
-"iso-",
-"coh+",
-"contr-",
-"step-"
+"area+",
+"step+",
+"light+"
 ],
-1.11
+0.81
 ],
 "item/blood_leech_spawn_egg": [
 "FAIL",
@@ -8538,14 +8870,16 @@
 0.56
 ],
 "item/blood_vial": [
-"PASS",
+"FAIL",
 [
+"tones-",
 "ramp+",
-"area-",
+"area+",
 "contr+",
-"step-"
+"step+",
+"light+"
 ],
-0.44
+6.93
 ],
 "item/bloodmaw_blade": [
 "FAIL",
@@ -8609,31 +8943,38 @@
 "item/bloodrose_clasp": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
+"iso+",
+"coh-",
 "contr+",
-"rim-"
+"step+",
+"hue+",
+"rim+"
 ],
-1.49
+5.63
 ],
 "item/bloodrose_petal": [
-"PASS",
+"FAIL",
 [
+"tones-",
+"ramp+",
+"area+",
 "iso-",
 "coh+"
 ],
-0.26
+1.47
 ],
 "item/bloodrose_seeds": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"ramp-",
-"area-",
-"iso-",
-"coh-"
+"ramp+",
+"contr+",
+"step+",
+"light-"
 ],
-0.21
+1.17
 ],
 "item/bloodstone": [
 "PASS",
@@ -8723,13 +9064,14 @@
 8.46
 ],
 "item/bone_ward": [
-"PASS",
+"FAIL",
 [
-"area+",
+"ramp+",
+"iso+",
 "contr+",
-"rim-"
+"step+"
 ],
-0.73
+5.49
 ],
 "item/bonewood_door": [
 "PASS",
@@ -8771,9 +9113,17 @@
 7.51
 ],
 "item/cellar_key": [
-"PASS",
-[],
-0.0
+"FAIL",
+[
+"tones-",
+"ramp+",
+"iso+",
+"coh-",
+"contr+",
+"step+",
+"hue-"
+],
+4.02
 ],
 "item/censer_monk_spawn_egg": [
 "FAIL",
@@ -8805,13 +9155,16 @@
 0.87
 ],
 "item/cinder_heart": [
-"PASS",
+"FAIL",
 [
-"area+",
-"hue+",
-"light-"
+"tones-",
+"ramp+",
+"iso+",
+"coh-",
+"step+",
+"hue+"
 ],
-0.79
+4.49
 ],
 "item/cinder_imp_spawn_egg": [
 "PASS",
@@ -8819,13 +9172,16 @@
 0.0
 ],
 "item/cinder_opal": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
-"hue+"
+"tones-",
+"ramp+",
+"area+",
+"step+",
+"hue+",
+"light+"
 ],
-1.12
+5.48
 ],
 "item/cinder_opal_band": [
 "FAIL",
@@ -8845,12 +9201,17 @@
 0.41
 ],
 "item/cinnabar": [
-"PASS",
+"FAIL",
 [
-"contr+",
-"hue+"
+"tones-",
+"ramp+",
+"area+",
+"step+",
+"hue+",
+"light+",
+"rim+"
 ],
-0.55
+4.87
 ],
 "item/clot_golem_spawn_egg": [
 "PASS",
@@ -8957,6 +9318,16 @@
 ],
 1.96
 ],
+"item/dagan_the_lean_spawn_egg": [
+"PASS",
+[
+"ramp+",
+"iso-",
+"coh+",
+"contr+"
+],
+0.93
+],
 "item/dancing_star": [
 "PASS",
 [
@@ -9031,12 +9402,14 @@
 "item/dawn_sigil": [
 "FAIL",
 [
-"iso-",
-"coh+",
-"hue+",
-"rim-"
+"ramp+",
+"iso+",
+"coh-",
+"contr+",
+"step+",
+"hue+"
 ],
-1.71
+3.89
 ],
 "item/dawn_sun": [
 "FAIL",
@@ -9048,6 +9421,16 @@
 "rim-"
 ],
 1.2
+],
+"item/dorcas_reed_spawn_egg": [
+"FAIL",
+[
+"tones+",
+"ramp+",
+"iso-",
+"coh+"
+],
+1.45
 ],
 "item/double_barrel": [
 "FAIL",
@@ -9184,19 +9567,26 @@
 3.84
 ],
 "item/eclipse_reliquary": [
-"PASS",
-[],
-0.0
+"FAIL",
+[
+"tones-",
+"ramp+",
+"area+",
+"contr+",
+"step+",
+"light+"
+],
+6.99
 ],
 "item/eclipse_shard": [
 "FAIL",
 [
-"coh+",
-"contr+",
-"hue+",
-"rim+"
+"tones-",
+"ramp+",
+"step+",
+"light+"
 ],
-2.42
+2.94
 ],
 "item/ectoplasm": [
 "PASS",
@@ -9208,50 +9598,62 @@
 1.12
 ],
 "item/elder_draught": [
-"PASS",
+"FAIL",
 [
-"coh+",
-"step-",
-"rim-"
+"tones-",
+"ramp+",
+"area+",
+"iso+",
+"contr+",
+"step+"
 ],
-0.59
+10.42
 ],
 "item/elder_heart": [
-"PASS",
+"FAIL",
 [
-"area+",
-"iso-"
+"tones-",
+"ramp+",
+"iso-",
+"contr-",
+"step+",
+"hue+"
 ],
-0.34
+2.12
 ],
 "item/elixir": [
-"PASS",
+"FAIL",
 [
+"tones-",
 "ramp+",
-"iso+",
-"coh-",
+"area+",
 "contr+",
-"step-"
+"step+",
+"hue-"
 ],
-1.65
+11.35
 ],
 "item/ember_core": [
-"PASS",
+"FAIL",
 [
-"area+",
-"coh+",
-"hue+"
+"tones-",
+"ramp+",
+"step+",
+"hue+",
+"light-"
 ],
-0.95
+4.73
 ],
 "item/ember_heart": [
-"PASS",
+"FAIL",
 [
-"iso+",
-"contr+",
-"hue+"
+"tones-",
+"ramp+",
+"step+",
+"hue+",
+"rim+"
 ],
-0.98
+4.04
 ],
 "item/ember_pact": [
 "PASS",
@@ -9281,13 +9683,15 @@
 0.0
 ],
 "item/espelho": [
-"PASS",
+"FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"light+"
+"contr+",
+"step+",
+"rim-"
 ],
-0.28
+5.9
 ],
 "item/eternal_arcanum_blade": [
 "PASS",
@@ -9419,14 +9823,13 @@
 1.88
 ],
 "item/eternal_crown": [
-"PASS",
+"FAIL",
 [
+"ramp+",
 "area+",
-"iso-",
-"coh+",
-"rim-"
+"step+"
 ],
-0.59
+5.13
 ],
 "item/eternal_dawn_blade": [
 "PASS",
@@ -9477,14 +9880,14 @@
 "FAIL",
 [
 "tones-",
-"iso-",
-"coh+",
-"contr-",
-"step-",
-"hue+",
+"ramp+",
+"area+",
+"iso+",
+"contr+",
+"step+",
 "light+"
 ],
-2.46
+8.88
 ],
 "item/eternal_draugr_blade": [
 "FAIL",
@@ -9829,13 +10232,16 @@
 "item/eternal_upgrade_template": [
 "FAIL",
 [
+"ramp+",
 "area-",
-"iso-",
 "coh+",
 "contr+",
-"light-"
+"step+",
+"hue-",
+"light-",
+"rim-"
 ],
-2.5
+4.9
 ],
 "item/eternal_vesper_blade": [
 "PASS",
@@ -10354,15 +10760,17 @@
 1.5
 ],
 "item/exalted_upgrade_template": [
-"PASS",
+"FAIL",
 [
+"tones-",
+"ramp+",
 "area-",
-"iso-",
-"coh+",
-"hue-",
-"light-"
+"contr+",
+"step+",
+"light-",
+"rim+"
 ],
-2.35
+8.28
 ],
 "item/exalted_vesper_blade": [
 "PASS",
@@ -10468,42 +10876,48 @@
 "item/fetish_bear": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"light-",
-"rim-"
+"step+",
+"rim+"
 ],
-1.64
+7.27
 ],
 "item/fetish_stag": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "iso+",
 "coh-",
-"contr+",
-"rim-"
+"step+"
 ],
-1.53
+6.75
 ],
 "item/fetish_wolf": [
 "FAIL",
 [
-"tones+",
+"tones-",
+"ramp+",
+"iso+",
+"coh-",
 "contr+",
-"light-",
-"rim-"
+"step+",
+"rim+"
 ],
-1.81
+9.03
 ],
 "item/feverfew_tincture": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"area-",
-"contr-",
-"hue+"
+"ramp+",
+"area+",
+"iso+",
+"contr+",
+"step+"
 ],
-1.52
+9.78
 ],
 "item/flintlock_pistol": [
 "FAIL",
@@ -10626,23 +11040,23 @@
 "item/garlic": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "area+",
-"iso-",
-"coh+",
-"hue-",
 "rim-"
 ],
-1.39
+4.07
 ],
 "item/garlic_braid": [
-"PASS",
+"FAIL",
 [
-"tones+",
+"tones-",
+"ramp+",
+"iso+",
 "contr+",
-"light-",
-"rim-"
+"light-"
 ],
-0.86
+3.79
 ],
 "item/garlic_charm": [
 "FAIL",
@@ -10655,35 +11069,38 @@
 1.53
 ],
 "item/garlic_decoction": [
-"PASS",
+"FAIL",
 [
+"tones-",
+"ramp+",
 "area+",
-"iso-",
-"coh+",
-"rim-"
+"step+"
 ],
-1.78
+8.25
 ],
 "item/garlic_flask": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
-"coh+",
+"iso+",
+"coh-",
+"contr+",
+"hue-",
 "rim-"
 ],
-5.13
+11.94
 ],
 "item/garnet_signet": [
-"PASS",
+"FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"coh+",
-"contr+"
+"step+",
+"light+"
 ],
-0.93
+3.28
 ],
 "item/gehenite_arbalest_arrow": [
 "FAIL",
@@ -10772,13 +11189,14 @@
 "item/gehenite_girdle": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
-"iso-",
-"coh+"
+"iso+",
+"step+",
+"light-"
 ],
-2.15
+4.72
 ],
 "item/gehenite_ingot": [
 "FAIL",
@@ -11071,42 +11489,165 @@
 "item/hall_return_stone": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
-"coh+",
+"step+",
 "hue+",
-"light+"
+"light+",
+"rim+"
 ],
-2.02
+6.48
 ],
-"item/hellfire_bucket": [
+"item/heirloom_arcanum": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.76
+],
+"item/heirloom_bjorn": [
+"FAIL",
+[
+"contr+",
+"rim-"
+],
+1.24
+],
+"item/heirloom_bloodmaw": [
+"PASS",
+[
+"ramp-",
+"iso-",
+"coh+"
+],
+0.33
+],
+"item/heirloom_dawn": [
+"FAIL",
+[
+"iso-",
+"coh+",
+"rim-"
+],
+1.08
+],
+"item/heirloom_draugr": [
 "PASS",
 [],
 0.0
 ],
-"item/hemolite": [
+"item/heirloom_frost": [
 "PASS",
 [
+"contr+",
+"rim-"
+],
+0.17
+],
+"item/heirloom_gunwarden": [
+"PASS",
+[
+"contr+",
+"light-",
+"rim-"
+],
+0.72
+],
+"item/heirloom_lilin": [
+"PASS",
+[
+"area+",
 "iso-",
 "coh+",
-"contr-",
-"hue+"
+"rim-"
 ],
-0.97
+0.58
+],
+"item/heirloom_moonhowl": [
+"PASS",
+[],
+0.0
+],
+"item/heirloom_nightblade": [
+"PASS",
+[
+"contr+"
+],
+0.06
+],
+"item/heirloom_strigoi": [
+"PASS",
+[],
+0.0
+],
+"item/heirloom_thornhide": [
+"PASS",
+[],
+0.0
+],
+"item/heirloom_vesper": [
+"PASS",
+[
+"contr+",
+"rim-"
+],
+0.62
+],
+"item/hellfire_bucket": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"area-",
+"iso+",
+"coh-",
+"contr-",
+"step+",
+"hue+",
+"rim+"
+],
+12.86
+],
+"item/hemolite": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"iso-",
+"coh+",
+"step+",
+"hue+",
+"light+",
+"rim+"
+],
+4.37
 ],
 "item/hemomancer_staff": [
 "PASS",
 [],
 0.0
 ],
-"item/hollow_eye": [
-"PASS",
+"item/hesper_rootbound_spawn_egg": [
+"FAIL",
 [
 "iso-",
-"coh+"
+"coh+",
+"rim+"
 ],
-1.17
+1.0
+],
+"item/hollow_eye": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"area+",
+"step+"
+],
+6.47
 ],
 "item/hollow_seraph_spawn_egg": [
 "PASS",
@@ -11210,11 +11751,12 @@
 "item/hunters_token": [
 "FAIL",
 [
-"coh+",
-"light+",
-"rim+"
+"ramp+",
+"area+",
+"contr+",
+"step+"
 ],
-1.43
+4.25
 ],
 "item/ice_ghoul_spawn_egg": [
 "PASS",
@@ -11744,12 +12286,16 @@
 0.73
 ],
 "item/iolite": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+"
+"tones-",
+"ramp+",
+"area+",
+"step+",
+"light+",
+"rim+"
 ],
-0.79
+4.19
 ],
 "item/iolite_ring": [
 "PASS",
@@ -11789,11 +12335,16 @@
 1.06
 ],
 "item/kings_signet": [
-"PASS",
+"FAIL",
 [
-"coh+"
+"tones-",
+"ramp+",
+"area+",
+"contr+",
+"step+",
+"light+"
 ],
-0.19
+3.8
 ],
 "item/lantern_angler_spawn_egg": [
 "FAIL",
@@ -11881,30 +12432,45 @@
 ],
 0.24
 ],
-"item/mandrake": [
-"PASS",
+"item/magister_quell_spawn_egg": [
+"FAIL",
 [
 "tones+",
-"ramp+"
-],
-0.38
-],
-"item/mandrake_seeds": [
-"PASS",
-[
-"tones-",
-"ramp-",
+"ramp+",
+"iso-",
 "coh+",
-"rim+"
-],
-0.37
-],
-"item/medalha": [
-"PASS",
-[
 "rim-"
 ],
-0.13
+2.65
+],
+"item/mandrake": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"contr+",
+"light-"
+],
+2.79
+],
+"item/mandrake_seeds": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"contr+"
+],
+2.57
+],
+"item/medalha": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"contr+",
+"step+"
+],
+3.98
 ],
 "item/mender_decoction": [
 "FAIL",
@@ -11937,26 +12503,37 @@
 [],
 0.0
 ],
-"item/moon_draught": [
-"PASS",
-[
-"tones-",
-"iso-",
-"coh+",
-"contr+",
-"step-",
-"rim-"
-],
-1.58
-],
-"item/moon_dust": [
-"PASS",
+"item/mister_lamb_spawn_egg": [
+"FAIL",
 [
 "tones+",
 "ramp+",
-"contr+"
+"iso-",
+"coh+"
 ],
-0.96
+2.48
+],
+"item/moon_draught": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"area+",
+"iso+",
+"contr+",
+"step+",
+"light+"
+],
+7.46
+],
+"item/moon_dust": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"light+"
+],
+6.43
 ],
 "item/moon_tooth_brooch": [
 "FAIL",
@@ -12047,13 +12624,13 @@
 "item/moonpetal": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
+"area+",
 "iso+",
-"contr+",
-"rim-"
+"contr+"
 ],
-4.21
+5.01
 ],
 "item/moonpetal_seeds": [
 "FAIL",
@@ -12126,12 +12703,13 @@
 "item/nemesis_badge": [
 "FAIL",
 [
-"area+",
-"iso-",
-"coh+",
-"rim-"
+"tones-",
+"ramp+",
+"coh-",
+"step+",
+"rim+"
 ],
-1.66
+3.92
 ],
 "item/nemesis_claws": [
 "PASS",
@@ -12141,13 +12719,13 @@
 0.05
 ],
 "item/nemesis_signet": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
+"ramp+",
+"step+",
 "light+"
 ],
-0.57
+2.52
 ],
 "item/nightblade_blade": [
 "FAIL",
@@ -12199,12 +12777,14 @@
 0.29
 ],
 "item/nightshade": [
-"PASS",
+"FAIL",
 [
-"contr-",
+"tones-",
+"ramp+",
+"area+",
 "step+"
 ],
-0.66
+2.45
 ],
 "item/nightshade_seeds": [
 "PASS",
@@ -12224,14 +12804,14 @@
 0.87
 ],
 "item/nyx_tear": [
-"PASS",
+"FAIL",
 [
 "tones-",
+"ramp+",
 "iso-",
-"coh+",
-"contr-"
+"step+"
 ],
-0.94
+2.67
 ],
 "item/oath_arcanum": [
 "PASS",
@@ -12377,6 +12957,16 @@
 ],
 0.38
 ],
+"item/oona_who_answers_spawn_egg": [
+"PASS",
+[
+"ramp+",
+"iso-",
+"coh+",
+"contr+"
+],
+0.98
+],
 "item/ossuary_brute_spawn_egg": [
 "PASS",
 [
@@ -12388,13 +12978,13 @@
 "FAIL",
 [
 "tones-",
-"coh+",
-"contr+",
-"step-",
-"hue+",
-"rim-"
+"ramp+",
+"area+",
+"iso+",
+"step+",
+"light+"
 ],
-2.07
+10.21
 ],
 "item/packlord_werewolf_spawn_egg": [
 "PASS",
@@ -12412,14 +13002,17 @@
 0.55
 ],
 "item/pact_upgrade_template": [
-"PASS",
+"FAIL",
 [
 "tones-",
+"ramp+",
 "area-",
-"iso-",
-"coh+"
+"contr+",
+"step+",
+"light-",
+"rim-"
 ],
-1.47
+10.98
 ],
 "item/pale_folk_spawn_egg": [
 "PASS",
@@ -12442,11 +13035,15 @@
 "item/pelt_totem": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"light-"
+"iso+",
+"coh-",
+"step+",
+"light+",
+"rim+"
 ],
-3.22
+7.27
 ],
 "item/penitent_folk_spawn_egg": [
 "PASS",
@@ -12466,13 +13063,14 @@
 "item/pilgrim_key": [
 "FAIL",
 [
-"ramp-",
-"iso-",
-"coh+",
+"tones-",
+"ramp+",
+"iso+",
+"coh-",
 "contr+",
-"step-"
+"rim+"
 ],
-1.63
+3.91
 ],
 "item/pit_butcher_spawn_egg": [
 "PASS",
@@ -12507,22 +13105,27 @@
 "item/presa": [
 "FAIL",
 [
-"iso-",
-"contr+",
+"tones-",
+"ramp+",
+"coh-",
+"step+",
 "rim-"
 ],
-1.24
+3.53
 ],
 "item/primordial_core": [
 "FAIL",
 [
-"iso-",
-"coh+",
+"tones-",
+"ramp+",
+"area+",
+"contr-",
+"step+",
 "hue+",
 "light+",
-"rim-"
+"rim+"
 ],
-1.23
+3.23
 ],
 "item/pyre_archer_spawn_egg": [
 "PASS",
@@ -12536,34 +13139,35 @@
 0.96
 ],
 "item/raw_gehenite": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"iso-",
-"coh+",
-"light-"
+"ramp+",
+"area+",
+"rim+"
 ],
-0.64
+5.78
 ],
 "item/raw_moonsteel": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"iso-",
-"coh+",
-"light-"
+"ramp+",
+"area+",
+"light+"
 ],
-0.52
+6.22
 ],
 "item/raw_silver": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"iso-",
-"coh+",
-"light-"
+"ramp+",
+"area+",
+"hue-",
+"light+"
 ],
-0.99
+5.48
 ],
 "item/reaper_scythe": [
 "FAIL",
@@ -12593,12 +13197,12 @@
 "item/rime_heart": [
 "FAIL",
 [
+"tones-",
 "ramp+",
 "area+",
-"hue+",
-"light+"
+"step+"
 ],
-1.51
+4.55
 ],
 "item/rime_wraith_spawn_egg": [
 "FAIL",
@@ -12642,13 +13246,14 @@
 0.23
 ],
 "item/rose_oath": [
-"PASS",
+"FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"light+"
+"area+",
+"contr+"
 ],
-0.25
+3.86
 ],
 "item/rose_widow_spawn_egg": [
 "PASS",
@@ -12656,31 +13261,42 @@
 0.0
 ],
 "item/rosewater_vial": [
-"PASS",
+"FAIL",
 [
-"coh+",
-"rim-"
+"tones-",
+"ramp+",
+"area+",
+"iso+",
+"coh-",
+"contr+",
+"light+"
 ],
-0.88
+8.14
 ],
 "item/royal_garnet": [
 "FAIL",
 [
-"iso-",
-"coh+",
-"contr-"
+"tones-",
+"ramp+",
+"area+",
+"iso+",
+"coh-",
+"contr+",
+"step+",
+"rim+"
 ],
-1.58
+5.7
 ],
 "item/royal_vintage": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"iso-",
-"coh+",
-"hue+"
+"ramp+",
+"area+",
+"contr+",
+"step+"
 ],
-1.11
+8.63
 ],
 "item/rune_aegis": [
 "FAIL",
@@ -14034,13 +14650,12 @@
 0.34
 ],
 "item/saltpetre": [
-"PASS",
+"FAIL",
 [
-"contr+",
-"light-",
-"rim-"
+"tones+",
+"ramp+"
 ],
-0.62
+5.43
 ],
 "item/samum": [
 "PASS",
@@ -14070,11 +14685,12 @@
 "item/sanguine_signet": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"light+"
+"iso+",
+"contr+"
 ],
-1.01
+2.63
 ],
 "item/scarred_werewolf_spawn_egg": [
 "PASS",
@@ -14102,33 +14718,39 @@
 0.48
 ],
 "item/sigil_bats": [
-"PASS",
+"FAIL",
 [
-"ramp-",
-"iso-",
-"coh+"
+"ramp+",
+"area+",
+"coh+",
+"step+",
+"rim+"
 ],
-0.88
+2.18
 ],
 "item/sigil_mist": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"light+"
+"step+"
 ],
-2.11
+3.03
 ],
 "item/sigil_tome": [
 "FAIL",
 [
+"tones-",
+"ramp+",
 "area-",
 "iso-",
 "coh+",
+"step+",
+"hue+",
 "light-",
 "rim+"
 ],
-2.79
+4.38
 ],
 "item/silver_brand": [
 "FAIL",
@@ -14191,11 +14813,13 @@
 0.63
 ],
 "item/silver_shot": [
-"PASS",
+"FAIL",
 [
-"rim-"
+"ramp+",
+"coh+",
+"step+"
 ],
-0.16
+5.11
 ],
 "item/silver_stag_spawn_egg": [
 "PASS",
@@ -15578,22 +16202,25 @@
 0.55
 ],
 "item/spirit_quartz": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
-"rim-"
+"ramp+",
+"area+",
+"contr+"
 ],
-0.89
+4.37
 ],
 "item/spiritstone": [
-"PASS",
+"FAIL",
 [
+"tones-",
+"ramp+",
+"area+",
 "iso-",
-"coh+",
-"rim-"
+"step+",
+"light+"
 ],
-1.11
+3.89
 ],
 "item/starfall_bow": [
 "FAIL",
@@ -15658,15 +16285,13 @@
 "item/stormheart_decoction": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
-"contr+",
-"step-",
-"hue+",
-"rim-"
+"iso+",
+"contr+"
 ],
-3.93
+9.28
 ],
 "item/strigoi_blade": [
 "FAIL",
@@ -15730,12 +16355,12 @@
 "item/sunburst_pin": [
 "FAIL",
 [
-"tones+",
 "ramp+",
+"iso+",
 "coh-",
-"hue+"
+"contr+"
 ],
-2.55
+4.03
 ],
 "item/sunlance": [
 "FAIL",
@@ -15775,6 +16400,44 @@
 ],
 1.16
 ],
+"item/tessera_arcanum": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.25
+],
+"item/tessera_bjorn": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+",
+"rim-"
+],
+0.34
+],
+"item/tessera_bloodmaw": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.33
+],
+"item/tessera_dawn": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+",
+"rim-"
+],
+0.42
+],
 "item/tessera_draugr": [
 "PASS",
 [
@@ -15783,6 +16446,24 @@
 "coh+"
 ],
 0.46
+],
+"item/tessera_frost": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.33
+],
+"item/tessera_gunwarden": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.38
 ],
 "item/tessera_lilin": [
 "PASS",
@@ -15793,6 +16474,25 @@
 ],
 0.42
 ],
+"item/tessera_moonhowl": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.16
+],
+"item/tessera_nightblade": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+",
+"hue-"
+],
+0.36
+],
 "item/tessera_strigoi": [
 "PASS",
 [
@@ -15801,6 +16501,15 @@
 "coh+"
 ],
 0.49
+],
+"item/tessera_thornhide": [
+"PASS",
+[
+"area+",
+"iso-",
+"coh+"
+],
+0.4
 ],
 "item/tessera_vesper": [
 "PASS",
@@ -15933,30 +16642,37 @@
 1.86
 ],
 "item/umbral_quartz": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
-"hue-"
+"tones-",
+"ramp+",
+"step+",
+"hue-",
+"light+",
+"rim+"
 ],
-1.09
+3.75
 ],
 "item/umbral_quartz_clasp": [
 "FAIL",
 [
-"tones+",
-"ramp+"
+"tones-",
+"ramp+",
+"coh-",
+"contr+",
+"step+",
+"hue-"
 ],
-1.48
+3.95
 ],
 "item/unpaid_writ": [
 "FAIL",
 [
-"iso-",
-"coh+",
-"rim-"
+"ramp+",
+"area+",
+"light+"
 ],
-1.02
+1.98
 ],
 "item/vampire_bat_spawn_egg": [
 "PASS",
@@ -15966,13 +16682,14 @@
 0.04
 ],
 "item/vampire_fang": [
-"PASS",
+"FAIL",
 [
-"contr+",
-"light-",
-"rim-"
+"tones-",
+"ramp+",
+"step+",
+"light-"
 ],
-0.43
+4.66
 ],
 "item/vampire_matriarch_spawn_egg": [
 "PASS",
@@ -15984,22 +16701,27 @@
 "item/vampire_oil": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
-"coh+",
-"step-",
-"light+"
+"iso+",
+"step+"
 ],
-4.83
+9.46
 ],
 "item/veil_charm": [
 "FAIL",
 [
+"tones-",
+"ramp+",
+"area-",
+"iso+",
+"coh-",
 "contr+",
-"rim-"
+"step+",
+"rim+"
 ],
-1.65
+5.18
 ],
 "item/veil_silver": [
 "PASS",
@@ -16036,11 +16758,15 @@
 1.03
 ],
 "item/vein_charm": [
-"PASS",
+"FAIL",
 [
-"coh+"
+"tones-",
+"ramp+",
+"iso+",
+"step+",
+"rim+"
 ],
-0.28
+2.81
 ],
 "item/vein_spinner_spawn_egg": [
 "PASS",
@@ -16048,19 +16774,25 @@
 0.0
 ],
 "item/verdant_seal": [
-"PASS",
+"FAIL",
 [
-"coh+"
+"ramp+",
+"area+",
+"iso-",
+"coh+",
+"step+",
+"rim+"
 ],
-0.19
+3.95
 ],
 "item/vermilion_band": [
-"PASS",
+"FAIL",
 [
-"tones+",
-"light+"
+"tones-",
+"ramp+",
+"step+"
 ],
-0.69
+3.61
 ],
 "item/vermilion_ingot": [
 "FAIL",
@@ -16089,14 +16821,10 @@
 "item/vesper_chalice": [
 "FAIL",
 [
-"tones-",
-"ramp-",
-"iso-",
-"contr+",
-"step-",
-"rim-"
+"ramp+",
+"step+"
 ],
-1.86
+1.5
 ],
 "item/vesper_chestplate": [
 "FAIL",
@@ -16125,13 +16853,14 @@
 1.04
 ],
 "item/vesper_heart": [
-"PASS",
+"FAIL",
 [
-"iso-",
-"coh+",
-"light+"
+"tones-",
+"ramp+",
+"step+",
+"rim+"
 ],
-1.13
+2.12
 ],
 "item/vesper_helmet": [
 "PASS",
@@ -16148,13 +16877,13 @@
 1.0
 ],
 "item/vesper_moon": [
-"PASS",
+"FAIL",
 [
-"tones-",
-"ramp-",
-"coh+"
+"ramp+",
+"step+",
+"hue-"
 ],
-0.55
+3.53
 ],
 "item/vesper_oath_altar": [
 "PASS",
@@ -16174,63 +16903,77 @@
 0.71
 ],
 "item/vintage_eclipse": [
-"PASS",
+"FAIL",
 [
-"coh+",
-"contr+"
+"tones-",
+"ramp+",
+"area+",
+"contr+",
+"step+"
 ],
-0.28
+3.85
 ],
 "item/vintage_mist": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
 "area+",
 "contr+",
-"step-"
+"step+",
+"hue-",
+"light-",
+"rim-"
 ],
-5.46
+10.04
 ],
 "item/vintage_noble": [
-"PASS",
+"FAIL",
 [
 "tones-",
-"area-",
-"iso-",
-"coh+",
-"hue+"
+"ramp+",
+"area+",
+"contr+",
+"step+"
 ],
-1.56
+9.07
 ],
 "item/vintage_sire": [
-"PASS",
+"FAIL",
 [
+"tones-",
+"ramp+",
 "area+",
-"iso-",
-"coh+"
+"contr+",
+"step+",
+"hue-"
 ],
-1.11
+7.17
 ],
 "item/void_eye": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
-"iso+",
-"contr+"
+"area+",
+"contr-",
+"step+",
+"rim+"
 ],
-1.88
+4.02
 ],
 "item/void_oil": [
-"PASS",
+"FAIL",
 [
 "tones-",
+"ramp+",
+"area+",
 "coh+",
-"step-",
-"rim-"
+"step+",
+"hue-",
+"light+"
 ],
-1.11
+6.41
 ],
 "item/wailing_spirit_spawn_egg": [
 "PASS",
@@ -16268,14 +17011,12 @@
 "item/wildheart_salve": [
 "FAIL",
 [
-"tones-",
+"ramp+",
 "area+",
-"iso-",
 "coh+",
-"step-",
-"rim-"
+"light+"
 ],
-2.81
+9.99
 ],
 "item/willow_wretch_spawn_egg": [
 "PASS",
@@ -16294,48 +17035,58 @@
 0.62
 ],
 "item/wither_rose_pin": [
-"PASS",
+"FAIL",
 [
-"tones+"
+"tones-",
+"ramp+",
+"step+",
+"rim+"
 ],
-0.48
+4.35
 ],
 "item/wolfking_torc": [
 "FAIL",
 [
-"tones+",
+"tones-",
 "ramp+",
+"area+",
 "iso+",
 "contr+",
-"hue+",
-"rim-"
+"step+",
+"light-"
 ],
-3.22
+6.17
 ],
 "item/wolfsbane": [
-"PASS",
-[
-"iso+"
-],
-0.09
-],
-"item/wolfsbane_flask": [
-"PASS",
+"FAIL",
 [
 "tones-",
 "ramp+",
-"iso-",
-"coh+",
-"rim-"
+"iso+",
+"light-",
+"rim+"
 ],
-1.18
+1.95
+],
+"item/wolfsbane_flask": [
+"FAIL",
+[
+"tones-",
+"ramp+",
+"area+",
+"iso+",
+"contr+"
+],
+11.01
 ],
 "item/wolfsbane_sachet": [
-"PASS",
+"FAIL",
 [
-"coh+"
+"tones-",
+"ramp+",
+"area+"
 ],
-0.06
+2.15
 ],
 "item/wolfsbane_seeds": [
 "PASS",
@@ -16431,18 +17182,19 @@
 "item/zealot_sigil": [
 "FAIL",
 [
-"tones+",
 "ramp+",
-"light+"
+"step+"
 ],
-1.83
+3.14
 ],
 "item/zealots_seal": [
 "FAIL",
 [
-"tones+",
-"ramp+"
+"tones-",
+"ramp+",
+"area+",
+"step+"
 ],
-1.11
+2.24
 ]
 }

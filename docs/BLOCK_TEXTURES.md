@@ -158,3 +158,171 @@ Remaining FAIL list (worst families first, `docs/COMPARE_REPORT.md` has every na
 
 Method: read the vanilla face first (`tools/tex5_dump.py vanilla:dark_oak_planks` prints it as a letter grid), copy its structure rather than its pixels, then check `python tools/compare.py --list` and a before / now / vanilla sheet (`tools/tex5_sheet.py`). Planks: four boards of four rows, a lit top row, a two-tone body, a dark gap row, one end mark per board (`tex5_planks.py`); trapdoors: two pixel frame, bevelled windows; doors keep their emblem and get staves, rails and a lit inner pixel; metal: one pixel bevel and a soft diagonal ramp (`tex5_metal.py`); flat stone: three level dash grain over the existing design (`tex5_grain.py`). Do not re-run `tex_cloth.py` on the trapdoors (it would overwrite them) and do not run `finish_blocks.py` after these scripts for the same names. Sources of the unchanged originals: `tools/tex5_src/`.
 Still FAIL, blocks: faction court inlays (the brick lattice), patterned cloth and salon books and rugs, salon and faction glass, gloomglass and mirror glass, flesh and bone (22 of 30, many are cutout props measured against cubes), log ends, crypt chandelier family, illustrated stones. Icons: rings and charms (54 FAIL), runes (wrong yardstick, see `COMPARE_NOTES.md`), upgrade templates 0/4, bows (`area+`), crossbows, potions, gems, silver and gehenite gear, the flintlock cock and sunlance head. Stopped here because the context ran low, not because they are done.
+
+## Round twelve (19/12/2026): bricks and ashlar, vanilla's brick craft (Implemented, Measured, Observed on sheets and in game)
+
+Family "bricks and ashlar" (44 faces). Method: dump the vanilla counterpart as tone digits (`tools/tex8_dump.py bv:stone_bricks`), read its craft (courses of 8 rows with a 1 px mortar on the bottom and right only one tone under the body, a lit top row and left column two tones above it, a calm body with soft 1 tone grain, courses that offset), then draw each face with `tools/tex12_kit.py` on its own layout and give it one motif. Courses are 4 to 10 rows (vanilla's stone is 8), so the bricks read finer than vanilla's two-course stone bricks but not chunkier.
+
+| Group | Faces | Layout and motif |
+|---|---|---|
+| Bases | 26 `*_bricks` | 5/5/6 offset courses, irregular fieldstone (bjorn), 4 thin slate courses (catacomb), tall upright bricks (spirestone), two long courses (draugr, gloom, ivorite, mirrorstone), long stretchers (bloodcoral, vesper); one motif each: rune, cross, fang, ember, gold bar, rime, moss, vine, spark, star, nick, vein, drop |
+| Special | crypt_stone, frost_tiles, sun_tiles, ossuary_wall | big uneven blocks with cracks; four glazed ice tiles; four sand tiles with a gold sunburst; skulls and a femur on a dark cavity |
+| Court ashlar (redrawn 9) | arcanum, dawn, draugr, frost, gunwarden, moonhowl, strigoi, thornhide, vesper | panelled tall blocks with runes; aligned panelled squares with a gold diamond; long slabs with a crack; 11 and 5 blocks with icicles; two courses split by a riveted strap; panelled blocks with a crescent; three courses with drips; rubble with a vine; two tall panels with a lancet niche |
+| Court ashlar (left alone 4) | bjorn, bloodmaw, lilin, nightblade | round-eight art kept: boulders, inset L frames, coffin blocks, herringbone |
+
+Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanilla; 8x and a 3x3 wall each), in game `docs/gallery/round12-bricks-ingame-1..5.png`, comparative `docs/gallery/compare/block-bricks-and-ashlar-1..3.png`. Metric: PASS 33 of 44 (was 29). Observed weak (also in `docs/EYE_LEDGER.csv`): bloodcoral_rock_bricks, gunwarden_bricks, arcanum_court_ashlar, draugr_court_ashlar, strigoi_court_ashlar; the accent of the bases repeats once per 16 px so a wall shows a faint lattice (vanilla mossy variants do the same but with larger tiles). Inferred, not tested: a stair or slab of a redrawn base shows the same texture (the models reference the base); the court ashlars on the pinnacles and braziers show only strips of their motif.
+
+### Round twelve, second pass (19/12/2026): critic review (Implemented, Observed on sheets and in game)
+
+27 faces of the first pass were judged weak or bad by an independent critic and redrawn after looking at each beside vanilla (stone_bricks, deepslate_bricks, nether_bricks, quartz_bricks, end_stone_bricks, deepslate_tiles, cut_sandstone and the chiseled family for the ashlars). What vanilla showed: a calm body, a mortar one tone under it that the eye still finds at 1:1, a lit top row and left column, and in the chiseled blocks exactly one centred motif engraved tone on tone. What was wrong in ours: motifs drawn as flat decals in rows (rune, dot, slit), mortar too light on the pale materials, soft low-contrast faces, neighbours that were the same layout in another colour (gloamstone and hollowstone, veinrock, vesper and bloodcoral, the grey bricks), and the saturated pillar-box red of bloodcoral_rock_bricks.
+
+| Face | Layout | Motif | Why it differs from its neighbour |
+|---|---|---|---|
+| arcanum_bricks | 6/5/5 courses, 10+6, 6+10, 11+5 | teal rune inlaid in one block | dark tan mortar (k 1.7) so it is not end stone |
+| bjorn_bricks | unequal field blocks 7+9, 8+8, 11+5 | three claw gouges in one block | calm grain, wolf motif ties it to bjorn_court_ashlar |
+| bloodcoral_rock_bricks | 6+10, 10+6, 8+8 | pits | dusty coral rose, not red clay or nether |
+| catacomb_slate_bricks | 6/5/5 with 5+11, 11+5, 8+8 | bone chip | long strata, darker and bluer than rimeslate |
+| crypt_stone | two 8 rows, 9+7 and 7+9 | seam crack | purple flags, not bricks |
+| draugr_bricks | cairn 12+4, 10+6, 9+7 | thorn rune, pale ember | teal-grey, bigger stones |
+| gloamstone_bricks | 6+10, 10+6, 6+10 | gradient, lighter top courses | the only face with a vertical tone slide |
+| hollowstone_bricks | two 8 rows | scooped hollow in two blocks | long blocks |
+| ivorite_bricks | two 8 rows, 2 px bevel | hairline crack | polished and strongly jointed, vs quartz and sandstone |
+| mirrorstone_bricks | 5/6/5 | two sheen glints | glassy, calm |
+| rimeslate_bricks | four 4 rows | frosted top edge of every slab | thin strata |
+| spirestone_bricks | tall 9 and 7 rows, three across | lancet slit | pale lavender ashlar, not purple |
+| veinrock_bricks | 5/5/6 [8,8] | one ember vein across three bricks (emissive) | near black, one vein |
+| vesper_bricks | stretchers 11+5 | gilt stud in a joint | burgundy with gold |
+| frost_tiles / sun_tiles | running-bond and straight tiles, 8x8, 2 px bevel | one frost crack / one gold sun | tiles, not bricks, muted colours |
+| 11 court ashlars | slab over two blocks or two blocks under a slab | the emblem of the society's court_crest | one carved motif, not a grid inside the tile |
+
+Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
+
+## Round 12h (19/12/2026): stone redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_stone.py [--out DIR] [name ...]` (same generator as 12g, deterministic). Before = commit aaedc112. Sheet: `docs/gallery/round12-stone2-before-after.png`; in game `docs/gallery/round12-stone2-ingame-dark.png` and `round12-stone2-ingame-veined.png`.
+
+| face | what changed | vanilla beside it |
+|---|---|---|
+| salon_stone | one body tone with a few flat pale and dark dashes | stone |
+| nightstone | blue black plates with a dark lower and right edge | blackstone |
+| polished_nightstone | lighter ramp, lit top row and left column, two-step dark bottom row and right column | polished_blackstone |
+| abyssal_slate_top | wide flat plates stacked in strata | deepslate_top |
+| hemomancy_stone | wine plum plates, two runs of blood in the seams | deepslate |
+| gilded_nightstone | two compact shaded nuggets | gilded_blackstone |
+| profane_obsidian (+ glow) | lit violet arcs, one jagged crimson crack, three glow pixels | obsidian |
+| veinrock (+ glow) | basalt columns, one zigzag glowing vein | netherrack |
+| decor_marble | polished cream tile, soft cloud, one vein | diorite |
+| crypt_column, crypt_column_break | two rounded shafts with weathering, then a fracture and rough plates | quartz_pillar |
+| gehenite_block | four clean plates, local cracks, no rivets | netherite_block |
+| bloodcoral_rock | rose body with five coral polyps | deepslate |
+
+Still weak: gilded_nightstone as a dotted grid on a wall, the obsidian crack and veinrock zigzag repeating per tile, bloodcoral_rock as pink skin at a distance.
+
+## Round 12g (19/12/2026): stone and plain stone faces (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_stone.py [--out DIR] [name ...]` (deterministic). Before = the commit before this one. Sheets: `docs/gallery/round12-stone-before-after-1..3.png`; in game `docs/gallery/round12-stone-ingame-1..4.png`.
+
+| face | what changed | vanilla beside it |
+|---|---|---|
+| salon_stone | calm horizontal lilac strokes, no blotches | stone |
+| nightstone, abyssal_slate_top | grouped clusters, blue black and grey violet, no black holes | blackstone |
+| polished_nightstone | lit top row and left column, darker bottom row and right column, fine body | polished_blackstone |
+| spirestone | vertical strokes, violet | deepslate |
+| hemomancy_stone | five short blood veins in different places | deepslate |
+| gilded_nightstone | six gold clusters of different shapes with a shadow ring | gold_ore |
+| profane_obsidian (+ glow maps) | obsidian arcs, four crimson cracks, four glow pixels | obsidian |
+| veinrock (+ glow maps) | dark maroon rock, three glowing veins | netherrack |
+| mirrorstone | bevelled polished slab, two diagonal sheens continuing across tiles | calcite |
+| decor_marble, decor_granite, decor_gloomstone | swatch materials (veined marble, blue speckled granite, calm violet stone) instead of brick patterns on small model parts | diorite, granite, blackstone |
+| crypt_column, crypt_column_break | four flutes of four pixels; fracture and rough face | quartz_pillar |
+| howl_stone_side, _top, _bottom | one shared chiselled slab; wolf head with fangs; moon ring; plain underside | stone_bricks |
+| raw_silver_block | five lit and shaded lumps with dark seams | raw_iron_block |
+| gehenite_block | four bevelled plates and the crimson vein of the ingot | netherite_block |
+| bloodcoral_rock | dusty rose, five pores | deepslate |
+
+Left alone: alchemists_bench_stone, crypt_slab, bloodstone_block, raw_moonsteel_block, hollowstone, saltstone, abyssal_slate, catacomb_slate, cinderslate, rimeslate, cobbled_abyssal_slate, cobbled_gloamstone. Still weak: see CHANGELOG round 12g. Inferred, not tested: stairs, slabs and walls follow the base texture.
+
+## Round 12f (19/12/2026): planks and woods after a critic review (Implemented, Observed on sheets and in game)
+
+Same generators as 12e (`tex12_planks.py`, `tex12_coffins.py`, `tex12_furniture.py`). Before = 622806b3. Sheets: `docs/gallery/round12f-planks-a-before-after.png`, `round12f-planks-b-before-after.png`, `round12f-coffins-before-after.png`, `round12f-coffins-faces-before-after.png`, `round12f-furniture-before-after.png`; in game `round12f-ingame-1..4.png`.
+
+| face | what changed | vanilla beside it |
+|---|---|---|
+| bonewood_planks | warm tan joints, long body runs, no grey dashes | birch_planks |
+| thornwood_planks | two pale tan thorns out of the joints | crimson_planks |
+| cinderwood_planks | charcoal, one long glowing crack | dark_oak_planks |
+| ghostwood_planks | staggered staves, one three-pixel wisp | pale_oak_planks |
+| frostpine_planks | boards of 5, 6, 5 rows, two rime caps, icicle | spruce_planks |
+| glasswillow_planks | calmer body and joints, ripple kept | bamboo_planks, warped_planks |
+| rimewood_planks | boards of 3, 5, 3, 5 rows, caps of 6 and 3 px, ice crack | cherry_planks |
+| decor_bark, crypt_wood, salon_plank_rough, decor_sable | ridge contrast; two iron straps and rivets; calmer tan; polished violet staves | dark_oak_log, spruce_planks, oak_planks, dark_oak_planks |
+| coffin vesper, lilin, strigoi plank; draugr lidh, lidf, door_lo, door_hi, side, plank, door_hi | brighter bases, gilt straps and silver seam instead of dots, darker iron ramp for draugr | dark_oak_planks, spruce_planks, birch_planks |
+| alchemists_bench_top, _glass, log_bench_top, bounty_board_top | green ring and splash; framed glass with liquid; split logs; lighter boards | crafting_table_top, glass, oak_log, dark_oak_planks |
+
+Still weak: see CHANGELOG round 12f.
+
+## Round 12e (19/12/2026): planks, decor woods, coffins and wooden furniture (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_planks.py`, `python tools/tex12_coffins.py`, `python tools/tex12_furniture.py` (each takes `--out DIR` and optional names). Before and after: `docs/gallery/round12e-planks-before-after.png`, `round12e-decor-before-after.png`, `round12e-coffins-a-before-after.png`, `round12e-coffins-b-before-after.png`, `round12e-furniture-before-after.png` (columns: before = 562f06e8, now, vanilla; 8x and 3x3). In game: `round12e-planks-ingame-1..4.png`. Plank craft (read from vanilla): lit top row, body of three adjacent tones in 1 to 4 px runs, dark joint, one staggered end mark per board with a lit pixel to its right, 7 tones, hard pixels.
+
+| face | layout and mark | vanilla beside it |
+|---|---|---|
+| bonewood_planks | four rows, ivory, two fine knots, marrow pores | birch_planks |
+| thornwood_planks | four rows, dark red, three thorn bumps | crimson_planks |
+| cinderwood_planks | four rows, ash-brown, vertical checks, two embers in joints | dark_oak_planks |
+| ghostwood_planks | vertical staves, cold lilac, one teal wisp | pale_oak_planks |
+| dunecypress_planks | three wide boards (5, 5, 6), wind checks | acacia_planks, oak_planks |
+| frostpine_planks | four rows, blue, pine knot, rime | spruce_planks |
+| glasswillow_planks | four rows with joints bowed one pixel (ripple) | bamboo_planks |
+| mournwood_planks | vertical staves 3, 5, 4, 4 px, tears | warped_planks |
+| rimewood_planks | four rows, slate, frost caps, one ice crack | cherry_planks |
+| decor_oak, decor_oak_boards | standing staves (5, 6, 5) and four polished boards | stripped_oak_log, oak_planks |
+| decor_mahogany, decor_mahogany_boards | four standing staves and three wide boards | mangrove_planks |
+| decor_bark | 2 and 3 px ridges, lit left pixel, dark valley, bark splits | dark_oak_log |
+| crypt_wood, salon_plank_rough | two staves with rivets; three rough boards | spruce_planks, oak_planks |
+| coffin_{vesper,lilin,strigoi,draugr}_{plank,side,lidh,lidf,door_lo,door_hi} | engine boards under the old overlays | dark_oak_planks, spruce_planks |
+| alchemists_bench_{side,top,stone,copper,glass,vials} | drawer front, plank top with one drip, slab, copper plates, glass with liquid, two shelves of bottles | crafting_table, smooth_stone, copper_block, glass, bookshelf |
+| blood_press, chapel_pew_end, log_bench_top, dining_table_top, bounty_board_top, hemomancy_table_top | iron-banded press window, panel with a gold cross, rimewood half logs, polished boards, dark boards, boards under the gold frame | barrel_side, lectern_sides, oak_planks, crafting_table_top |
+
+Left alone: decor_sable, bounty_board, crypt_shelf_front, hemomancy_table_front and _side, hide_drum_side and _top. Still weak: see CHANGELOG round 12e.
+
+## Round 12d (19/12/2026): six court faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_court.py` (same generator, new painters `paint_bloodmaw`, `paint_draugr`, `paint_nightblade`, `round12d_frost`, `diamond_plate`, `bjorn_planks`). Before and after: `docs/gallery/round12d-court-redraw-before-after.png` (columns: before = 90288f46, now, vanilla; 8x and 3x3). In game: `docs/gallery/round12d-court-ingame-inlays.png`, `round12d-court-ingame-fittings.png`.
+
+| face | what it is now | vanilla beside it |
+|---|---|---|
+| bloodmaw_court_inlay | three bone claw slashes (lit left px, shaded right px, tapering) with a blood drip under each, near-black red-brown field | brown glazed terracotta |
+| draugr_court_inlay | round shield: pewter rim, rust-red boards with two joints, ember boss, teal-black field | gray glazed terracotta |
+| nightblade_court_inlay | one dagger, steel blade, crimson guard, violet pommel, warm grey field, muted crimson frame | red glazed terracotta |
+| frost_court_metal | mid-blue bevelled plates, near-white lit edge, navy joint, one snowflake on the long plate | iron block |
+| lilin_court_metal | quilted bevelled diamonds, one per tile | polished blackstone |
+| bjorn_court_wood | clinker strakes with one nail before each butt joint | dark oak planks |
+
+Still weak: see CHANGELOG round 12d.
+
+## Round 12c (19/12/2026): court inlays and fittings (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_court.py [--out DIR] [name ...]` writes 17 faces. Inlays: edge line, 2-tone bevel ring, one calm field, a 12 by 12 motif mask shaded by neighbours (lit upper left, dark lower right, 1 px drop shadow), jewels lit top-left. The vanilla counterpart is glazed terracotta (a bold motif of 3 to 4 tones with a crisp line, no noise).
+
+| face | what it is now | vanilla beside it |
+|---|---|---|
+| arcanum_court_inlay | octagram drawn in gold line round a teal rune stone, grey stone field | orange glazed terracotta |
+| bjorn_court_inlay | planks, trim line, six row twisted rope in blue and gold with dark gaps (a runner that tiles) | cyan glazed terracotta |
+| bloodmaw_court_inlay | three bone claw slashes and blood drips on near-black | brown glazed terracotta |
+| dawn_court_inlay | gold sun on a grey field | yellow glazed terracotta |
+| draugr_court_inlay | round iron shield, two board joints, ember boss | gray glazed terracotta |
+| frost_court_inlay | snowflake with branches, cyan core | light blue glazed terracotta |
+| gunwarden_court_inlay | copper cogwheel with a hot primer hole | orange glazed terracotta |
+| lilin_court_inlay | lilac crescent and four-point star | purple glazed terracotta |
+| moonhowl_court_inlay | silver wolf paw print on a night-blue moon | light gray glazed terracotta |
+| nightblade_court_inlay | crossed daggers, crimson guards, violet pommels | red glazed terracotta |
+| strigoi_court_inlay | ash bat with green eyes | green glazed terracotta |
+| thornhide_court_inlay | four green leaves round a red berry | lime glazed terracotta |
+| vesper_court_inlay | gold blood drop with a ruby | magenta glazed terracotta |
+| frost_court_metal | two courses of ice-blue plates, rime fringe, hairline crack | iron_block |
+| lilin_court_metal | violet plates punched with lit crescents | polished_blackstone |
+| moonhowl_court_metal | fluted silver columns between two riveted straps | cut_copper |
+| bjorn_court_wood | vertical staves, butt joints, grain streaks | dark_oak_planks |
+
+Sheets: `docs/gallery/round12-court-inlays-before-after-a.png`, `...-b.png`, `round12-court-fittings-before-after.png`; in game `round12-court-ingame-1..3.png`. Still weak: strigoi, vesper (at 1:1), nightblade (thin blades), thornhide (no thorns), bjorn_court_wood. The other ten court metals were looked at and left alone; draugr_court_metal and strigoi_court_metal are weak.

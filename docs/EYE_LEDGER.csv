@@ -705,3 +705,244 @@ item,wolfsbane_flask,OK,"OpenAI sampled candidate (tools/oai_icons.py): picked b
 item,wolfsbane_sachet,OK,"OpenAI sampled candidate (tools/oai_icons.py): picked by eye against ours and vanilla; near-black outline replaced by a dark shade of the material; seen in the inventory in game",2026-12-19
 item,zealot_sigil,OK,"OpenAI sampled candidate (tools/oai_icons.py): picked by eye against ours and vanilla; near-black outline replaced by a dark shade of the material; seen in the inventory in game",2026-12-19
 item,zealots_seal,OK,"OpenAI sampled candidate (tools/oai_icons.py): picked by eye against ours and vanilla; near-black outline replaced by a dark shade of the material; seen in the inventory in game",2026-12-19
+block,arcanum_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: pale sand courses, clear 1 px joint, lit top and left, one teal rune; the rune repeats once per 16 px so the wall shows a faint lattice",2026-12-19
+block,arcanum_court_ashlar,weak,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: tall panelled blocks with two carved runes read as arcane, but the runes are large and saturated against the quiet sand; the pinnacle models show only strips of it",2026-12-19
+block,bjorn_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: irregular fieldstone courses, blue cross inlay and a teal moss pixel pair; contrast a little over vanilla",2026-12-19
+block,bjorn_court_ashlar,OK,"left alone: round-eight boulder cobbles beside tuff_bricks still read as cobblestone, a different structure from the bricks; not redrawn",2026-12-19
+block,bloodcoral_rock_bricks,weak,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to vanilla bricks: long stretcher courses with dark mortar and pits now read as brick, but the coral red is one flat plastic tone beside vanilla's mottled clay",2026-12-19
+block,bloodmaw_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: brown courses with a bone fang and a blood streak; joints crisp",2026-12-19
+block,bloodmaw_court_ashlar,OK,left alone: round-eight inset L-frames beside tuff_bricks have their own structure and a clean bevel,2026-12-19
+block,catacomb_slate_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: four thin slate courses of unequal bricks, cool blue grey; reads as slate, not as another stone",2026-12-19
+block,cinderslate_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to polished_blackstone_bricks: dark violet grey courses with three ember pixels; emission map rewritten to match",2026-12-19
+block,crypt_stone,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: large uneven grey purple blocks with chips and hairline cracks; is the sarcophagus face only, no cube block uses it",2026-12-19
+block,dawn_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: cream courses with a gold bar on one brick; low contrast on purpose, joints still visible",2026-12-19
+block,dawn_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: square panelled blocks aligned like a temple floor with a gold diamond; pale but readable",2026-12-19
+block,draugr_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: two long grey courses with a dried blood stain; calm",2026-12-19
+block,draugr_court_ashlar,weak,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: slab courses with a dark crack and two blue rime flecks; the flecks read as gems more than frost",2026-12-19
+block,dunesandstone_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to bricks: golden sand courses with horizontal grain; not red brick",2026-12-19
+block,frost_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: blue slate courses with white rime flecks",2026-12-19
+block,frost_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: long blocks offset 11 and 5 with icicle streaks; bright streaks are the design",2026-12-19
+block,frost_tiles,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks and deepslate_tiles: four glazed ice tiles in a grid with dark grout, bevel and glints; a tile paving, not a brick wall",2026-12-19
+block,gloamstone_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: lavender blue courses, calm base",2026-12-19
+block,gloom_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to polished_blackstone_bricks: two courses of big near-black purple bricks with a violet glint",2026-12-19
+block,gravemire_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to polished_blackstone_bricks: dark green courses with one moss clump per tile",2026-12-19
+block,gunwarden_bricks,weak,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: brown courses with two orange rivets; the rivets line up into stripes across a wall",2026-12-19
+block,gunwarden_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: two courses split by a riveted iron strap, the strap is the design and clearly different from the other courts",2026-12-19
+block,hollowstone_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: blue grey courses with pits",2026-12-19
+block,ivorite_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: two warm ivory courses with cracks, vanilla's stone layout; was flat and yellow",2026-12-19
+block,lilin_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: violet courses with one magenta spark per tile",2026-12-19
+block,lilin_court_ashlar,OK,"left alone: round-eight coffin shaped violet blocks, its own bond, clean bevel",2026-12-19
+block,mirrorstone_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: pale polished two-course ashlar with specular glints, no longer flat",2026-12-19
+block,moonhowl_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: navy courses with a white four point star per tile",2026-12-19
+block,moonhowl_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: panelled blocks with a crescent and a star",2026-12-19
+block,nightblade_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: dark slate courses with a red blade nick",2026-12-19
+block,nightblade_court_ashlar,OK,"left alone: round-eight herringbone chevrons with pale glints, the most distinct court bond",2026-12-19
+block,ossuary_wall,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks and bone_block: two rows of skulls with dark sockets, a femur between them; skulls and the long bone read at 1:1; metric FAIL stays (a picture, COMPARE_NOTES 9)",2026-12-19
+block,rimeslate_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: four blue slate courses with pale rime lines",2026-12-19
+block,saltstone_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: white grey courses with salt glints; no longer paper white",2026-12-19
+block,spirestone_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: tall vertical violet bricks, the only upright bond among the bases",2026-12-19
+block,strigoi_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: grey courses with two moss patches",2026-12-19
+block,strigoi_court_ashlar,weak,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to deepslate_bricks: three courses with blood drips; the drips read as red scratches",2026-12-19
+block,sun_tiles,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to stone_bricks: four sand tiles with a gold sunburst over the joint crossing; was a plain sandstone brick",2026-12-19
+block,thornhide_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: brown courses with a green vine diagonal",2026-12-19
+block,thornhide_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: rubble courses of unequal blocks with a vine and thorn",2026-12-19
+block,veinrock_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to nether_bricks: near-black maroon courses with two glowing red veins; emission map rewritten",2026-12-19
+block,vesper_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks and nether_bricks: dark crimson long stretchers with a blood drop; was grey with red dots, now a gothic blood brick",2026-12-19
+block,vesper_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: two tall crimson panels each with a dark lancet niche; was grey pink stripes",2026-12-19
+block,rosestone_bricks,OK,"round twelve: looked at beside stone_bricks (it sits in another family in the report); pink courses, clear joint, lit bevel; left alone",2026-12-19
+block,arcanum_bricks,OK,"round 12b: redrawn; seen at 8x, 1:1 and 3x3 beside end_stone_bricks: cut sand with a dark tan mortar that reads, one teal rune inlaid in one block",2026-12-19
+block,bjorn_bricks,OK,"round 12b: redrawn; beside stone_bricks: unequal field blocks, calm grain, three claw gouges in one block; claws read only up close",2026-12-19
+block,bloodcoral_rock_bricks,weak,"round 12b: redrawn; beside nether_bricks and bloodcoral_rock: dusty coral rose with pits, no longer pillar-box red, but now close to a clay brick and unlike the still saturated bloodcoral_rock base",2026-12-19
+block,catacomb_slate_bricks,OK,"round 12b: redrawn; beside deepslate_bricks: long blue-black strata with a clear mortar, bone chip; reads cleaner than before",2026-12-19
+block,crypt_stone,OK,"round 12b: redrawn; beside stone_bricks: two wide purple flag courses and a seam crack, bevel visible",2026-12-19
+block,draugr_bricks,OK,"round 12b: redrawn; beside stone_bricks: teal-grey cairn stones of unequal size, carved thorn rune with a pale ember",2026-12-19
+block,gloamstone_bricks,OK,"round 12b: redrawn; beside stone_bricks and hollowstone_bricks: dusk gradient from light courses on top to dark below, no longer the same pattern as hollowstone",2026-12-19
+block,hollowstone_bricks,OK,round 12b: redrawn; beside stone_bricks: long blocks with two scooped hollows; the hollows read only up close,2026-12-19
+block,ivorite_bricks,weak,"round 12b: redrawn; beside quartz_bricks and end_stone_bricks: polished ivory with strong joints and a hairline crack, better than flat cream but still near sandstone bricks",2026-12-19
+block,mirrorstone_bricks,OK,"round 12b: redrawn; beside stone_bricks: polished pale blue, calm, two sheen glints",2026-12-19
+block,rimeslate_bricks,OK,round 12b: redrawn; beside deepslate_bricks: thin slate courses with the top row of each slab frosted,2026-12-19
+block,spirestone_bricks,OK,"round 12b: redrawn; beside stone_bricks: tall pale lavender ashlar with a lancet slit, no purple streaks",2026-12-19
+block,veinrock_bricks,OK,round 12b: redrawn; beside nether_bricks: near-black maroon with one ember vein across three bricks; emission map follows the vein,2026-12-19
+block,vesper_bricks,OK,round 12b: redrawn; beside nether_bricks: burgundy stretchers with one gilt stud in a joint,2026-12-19
+block,frost_tiles,OK,"round 12b: redrawn; beside deepslate_tiles: muted ice-blue bevelled tiles in running bond, one frost crack; no cyan pinwheels",2026-12-19
+block,sun_tiles,OK,"round 12b: redrawn; beside cut_sandstone: square sand tiles with a bevelled face, one tile inlaid with a gold sun",2026-12-19
+block,arcanum_court_ashlar,OK,"round 12b: redrawn; beside chiseled_stone_bricks: lintel slab over two blocks, one carved diamond with a teal gem",2026-12-19
+block,bjorn_court_ashlar,OK,"round 12b: redrawn; beside chiseled_stone_bricks: slab with an inlaid blue wolf paw, bricks-family blue-grey; was generic cobble",2026-12-19
+block,dawn_court_ashlar,OK,"round 12b: redrawn; beside chiseled_sandstone: slab with a gold cross, mortar and bevel readable",2026-12-19
+block,draugr_court_ashlar,OK,round 12b: redrawn; beside chiseled_deepslate: dark slab with a carved ring and a pale ember core,2026-12-19
+block,frost_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: slab with an ice snowflake,2026-12-19
+block,gunwarden_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: brown ashlar with a copper cog on one slab; the stripes are gone,2026-12-19
+block,lilin_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: purple slab with a crescent and star; the blurry scales are gone,2026-12-19
+block,moonhowl_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: slab with one moon disc; craters are small,2026-12-19
+block,strigoi_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: ashen slab with one red bat,2026-12-19
+block,thornhide_court_ashlar,weak,round 12b: redrawn; beside chiseled_tuff_bricks: brown slab with a green thorn wreath; reads as a hoop more than thorns,2026-12-19
+block,vesper_court_ashlar,OK,round 12b: redrawn; beside chiseled_nether_bricks: one tall burgundy slab with a lancet niche and a gold drop,2026-12-19
+block,frost_bricks,OK,round 12b: looked at again beside stone_bricks: blue-grey bricks with a clear joint and two frost glints; left alone,2026-12-19
+block,strigoi_bricks,OK,"round 12b: looked at again beside mossy_stone_bricks: grey bricks with moss, clear joint; left alone",2026-12-19
+block,nightblade_bricks,OK,round 12b: looked at again beside stone_bricks: slate-grey bricks with a red nick; left alone,2026-12-19
+block,dawn_bricks,OK,"round 12b: looked at again beside stone_bricks: cream bricks with a gold stud, clear joint; left alone",2026-12-19
+block,bloodmaw_bricks,OK,round 12b: looked at again beside stone_bricks: brown bricks with a bone fleck and a blood drip; left alone,2026-12-19
+block,arcanum_court_inlay,OK,"round 12c: redrawn; beside orange_glazed_terracotta: grey stone field, one octagram in gold line (square over diamond) round a teal rune stone; thin and delicate but readable",2026-12-19
+block,bjorn_court_inlay,OK,round 12c: redrawn; beside cyan_glazed_terracotta: dark-oak planks with a six row blue and gold twisted rope with dark gaps; tiles into a runner; the old zigzag noise is gone,2026-12-19
+block,bloodmaw_court_inlay,OK,round 12c: redrawn; beside brown_glazed_terracotta: three bone claw slashes on near-black with blood drips; bevelled,2026-12-19
+block,dawn_court_inlay,OK,round 12c: redrawn; beside yellow_glazed_terracotta: gold sun with cardinal rays and a lit core on a grey field,2026-12-19
+block,draugr_court_inlay,OK,"round 12c: redrawn; beside gray_glazed_terracotta: round iron shield with rim, two board joints and an ember boss; rim is slightly noisy",2026-12-19
+block,frost_court_inlay,OK,round 12c: redrawn; beside light_blue_glazed_terracotta: ice snowflake with branches and a cyan core on navy,2026-12-19
+block,gunwarden_court_inlay,OK,round 12c: redrawn; beside orange_glazed_terracotta: copper cogwheel with a hot primer hole; the old grey ring is gone,2026-12-19
+block,lilin_court_inlay,OK,round 12c: redrawn; beside purple_glazed_terracotta: lilac crescent and a violet four-point star on near-black,2026-12-19
+block,moonhowl_court_inlay,OK,round 12c: redrawn; beside light_gray_glazed_terracotta: night-blue moon disc with a silver wolf paw print (four toes and a pad); the flat grey disc is gone; shares the paw with the bjorn ashlar,2026-12-19
+block,nightblade_court_inlay,OK,"round 12c: redrawn; beside red_glazed_terracotta: two crossed daggers, steel blades, crimson guards, violet pommel stones; blades are thin at 1:1",2026-12-19
+block,strigoi_court_inlay,weak,round 12c: redrawn; beside green_glazed_terracotta: ash bat with green eyes on grey; reads as a bat in the sheet but as a toothed crown at 1:1 in game,2026-12-19
+block,thornhide_court_inlay,OK,"round 12c: redrawn; beside lime_glazed_terracotta: four green leaves round a red berry on brown; no thorns, the vein is not visible",2026-12-19
+block,vesper_court_inlay,weak,"round 12c: redrawn; beside magenta_glazed_terracotta: gold blood drop with a ruby on a plum field; clean, but in game the drop reads as a pick or a shield",2026-12-19
+block,frost_court_metal,OK,"round 12c: redrawn; beside iron_block: two courses of pale ice-blue plates with a lit edge, rime fringe and a hairline crack; calm; the rime is faint",2026-12-19
+block,lilin_court_metal,OK,"round 12c: redrawn; beside polished_blackstone: violet plates, each punched with a lit crescent; the old hanging drips are gone",2026-12-19
+block,moonhowl_court_metal,OK,round 12c: redrawn; beside cut_copper: fluted silver columns between two riveted straps,2026-12-19
+block,bjorn_court_wood,weak,"round 12c: redrawn; beside dark_oak_planks: vertical staves with butt joints and grain streaks, nails not drawn; reads a bit like a panelled brick bond and is warmer than dark oak",2026-12-19
+block,arcanum_court_metal,OK,round 12c: looked at beside cut_copper: brass plates with a lancet arch row; left alone,2026-12-19
+block,bjorn_court_metal,OK,round 12c: looked at beside netherite_block: iron straps over dark staves; left alone,2026-12-19
+block,bloodmaw_court_metal,OK,round 12c: looked at beside netherite_block: dusty plates with blood drips; left alone,2026-12-19
+block,dawn_court_metal,OK,round 12c: looked at beside gold_block: gold plates with a bevel; blotchy centre; left alone,2026-12-19
+block,draugr_court_metal,weak,"round 12c: looked at beside raw_iron_block: muddy green-grey blotches with no plate edge; not in this family list, not redrawn",2026-12-19
+block,gunwarden_court_metal,OK,round 12c: looked at beside netherite_block: diagonal strap plates; left alone,2026-12-19
+block,nightblade_court_metal,OK,round 12c: looked at beside netherite_block: slate plates with chevron ribs; left alone,2026-12-19
+block,strigoi_court_metal,weak,"round 12c: looked at beside copper_block: brown blotches without a joint; not in this family list, not redrawn",2026-12-19
+block,thornhide_court_metal,OK,round 12c: looked at beside netherite_block: brass planks with a vine; left alone,2026-12-19
+block,vesper_court_metal,OK,round 12c: looked at beside copper_block: gold plates with a rosette; left alone,2026-12-19
+block,bloodmaw_court_inlay,weak,"round 12d: redrawn; beside brown_glazed_terracotta: three bone claw slashes, lit left px and shaded right px, with a blood drip under each; reads as claws at 1:1; the drips are only 2 to 3 px",2026-12-19
+block,draugr_court_inlay,OK,"round 12d: redrawn; beside gray_glazed_terracotta: pewter-rimmed round shield with rust-red boards and an ember boss on teal-black; warm shape on a cold field, clear at 1:1",2026-12-19
+block,nightblade_court_inlay,OK,"round 12d: redrawn; beside red_glazed_terracotta: one steel dagger with a crimson guard and violet pommel on warm grey; reads like vanilla's sword; frame muted",2026-12-19
+block,frost_court_metal,OK,"round 12d: redrawn; beside iron_block: mid-blue bevelled plates with near-white lit edges and one snowflake on the long plate; contrast now matches iron block; no speckle",2026-12-19
+block,lilin_court_metal,weak,"round 12d: redrawn; beside polished_blackstone: quilted bevelled diamonds in violet; the letter C is gone; busier than blackstone and only seen on furniture",2026-12-19
+block,bjorn_court_wood,weak,"round 12d: redrawn; beside dark_oak_planks: clinker strakes, lit top rows, one butt joint per board and one nail before it; reads as planks; the nails can look like lone speckles",2026-12-19
+block,bonewood_planks,OK,"round 12e: redrawn; beside birch_planks: ivory boards with a lit top row, 1 px joint, staggered end marks and two fine knots; the grey dashes are gone; a little greyer than birch",2026-12-19
+block,thornwood_planks,OK,"round 12e: redrawn; beside crimson_planks: dark red boards with three thorn bumps (lit tip over a dark pair); clean bevel, own hue",2026-12-19
+block,cinderwood_planks,weak,"round 12e: redrawn; beside dark_oak_planks: charred ash-brown boards, vertical checks and two embers in the joints; in game the two embers per tile make a lattice of orange dots and the wall reads as dark bricks more than as wood",2026-12-19
+block,ghostwood_planks,weak,round 12e: redrawn; beside pale_oak_planks: cold lilac vertical staves with one teal wisp; staves read well but the one wisp per tile repeats as a lattice of teal dots and the navy joints are heavy,2026-12-19
+block,dunecypress_planks,weak,"round 12e: redrawn; beside oak_planks and acacia_planks: three wide sun-blushed boards (5, 5, 6 rows) with one wind check each; own layout, but the pink sand hue sits close to cherry_planks in game",2026-12-19
+block,frostpine_planks,OK,"round 12e: redrawn; beside spruce_planks: blue four-row boards, lit top row, pine knot and two rime pixels; reads as a cold spruce",2026-12-19
+block,glasswillow_planks,weak,"round 12e: redrawn; beside bamboo_planks: aquamarine boards whose joints bow one pixel up and down (a ripple); a clear own look, but at 1:1 the broken joints are busier than any vanilla plank",2026-12-19
+block,mournwood_planks,weak,"round 12e: redrawn; beside warped_planks: violet vertical staves of 3, 5, 4 and 4 px with a dark tear under each end; the tears read as dashes at 1:1",2026-12-19
+block,rimewood_planks,OK,"round 12e: redrawn; beside cherry_planks and spruce_planks: slate boards with frost caps on two lit edges and one ice crack; ends staggered, clean",2026-12-19
+block,decor_oak,OK,"round 12e: redrawn; beside oak_planks and stripped_oak_log: three standing oak staves (5, 6, 5 px), bevelled, end marks; the old zigzag grain is gone",2026-12-19
+block,decor_oak_boards,OK,"round 12e: redrawn; beside oak_planks: four polished oak boards, lit top row, joint, staggered end marks",2026-12-19
+block,decor_mahogany,OK,"round 12e: redrawn; beside mangrove_planks: four standing mahogany staves, deep red, bevelled",2026-12-19
+block,decor_mahogany_boards,OK,"round 12e: redrawn; beside mangrove_planks: three wide mahogany boards (5, 5, 6 rows); a little flatter than mangrove",2026-12-19
+block,decor_bark,weak,"round 12e: redrawn; beside dark_oak_log: 2 and 3 px ridges with a lit left pixel and a dark valley, four bark splits; calmer and lighter than the vanilla log, which is a fine vertical noise",2026-12-19
+block,decor_sable,OK,"round 12e: looked at, left alone; beside black_wool: a smooth dark violet lacquer with faint vertical sheen; it is the frame of the nightblade lantern, not a wood, and reads as lacquer",2026-12-19
+block,crypt_wood,weak,"round 12e: redrawn; beside spruce_planks: two standing staves of 8 px with joints, end marks and four iron rivets; cleaner, but flatter and lighter than the dungeon wood it replaces",2026-12-19
+block,salon_plank_rough,weak,"round 12e: redrawn; beside oak_planks: three rough boards (5, 5, 6 rows), warm grey-brown with end marks; reads as plain planks, the roughness is mostly the muted colour",2026-12-19
+block,alchemists_bench_side,OK,"round 12e: redrawn; beside crafting_table_front: dark walnut boards with a sunk drawer, a brass knob and a plinth shadow",2026-12-19
+block,alchemists_bench_top,OK,"round 12e: redrawn; beside crafting_table_top: walnut boards with one green drip; the old violet, green and orange specks are gone",2026-12-19
+block,alchemists_bench_stone,OK,round 12e: redrawn; beside smooth_stone: one bevelled blue-grey slab with a hairline crack; the blotchy cobble look is gone,2026-12-19
+block,alchemists_bench_copper,OK,round 12e: redrawn; beside copper_block: two bevelled copper plates with four rivets and one verdigris stain,2026-12-19
+block,alchemists_bench_glass,OK,"round 12e: redrawn; beside glass: pale glass above, teal liquid below with a lit surface line and bubbles, specular streak; still opaque (alpha 255 as before)",2026-12-19
+block,alchemists_bench_vials,OK,"round 12e: redrawn; beside bookshelf: two shelves with three corked bottles each (red, blue, amber, green, violet, red) with a lit left pixel; the flat colour stripes are gone",2026-12-19
+block,blood_press,OK,"round 12e: redrawn; beside barrel_side: walnut board face in an iron band with a sunk window of blood, a meniscus and a specular streak; the gold frame is gone",2026-12-19
+block,chapel_pew_end,OK,round 12e: redrawn; beside lectern_sides: oak staves with a sunk panel and one inlaid gold cross; the target-like concentric squares are gone,2026-12-19
+block,log_bench_top,weak,"round 12e: redrawn; beside oak_planks: two rimewood half-log faces, bark edge row, grain along the length, one knot; wood-like now but blue-grey, so it still reads a little as slate",2026-12-19
+block,dining_table_top,OK,round 12e: redrawn; beside crafting_table_top: four polished mahogany boards with lit top rows and staggered end marks,2026-12-19
+block,bounty_board_top,OK,"round 12e: redrawn; beside barrel_top: dark walnut boards, plain on purpose (it is the top and bottom of the board)",2026-12-19
+block,bounty_board,OK,"round 12e: looked at, left alone; beside bookshelf: pinned notices (cream, red seal) on dark wood in a lit frame; reads as a notice board",2026-12-19
+block,crypt_shelf_front,OK,"round 12e: looked at, left alone; beside bookshelf: two shelves of books with a skull and tools; reads clearly, busy but it is a picture",2026-12-19
+block,hemomancy_table_front,OK,"round 12e: looked at, left alone; beside crafting_table_front: gold-capped cabinet with a fanged blood maw; reads as an illustration",2026-12-19
+block,hemomancy_table_side,OK,"round 12e: looked at, left alone; beside crafting_table_side: cabinet door with three brass pulls; reads",2026-12-19
+block,hemomancy_table_top,OK,"round 12e: redrawn; beside crafting_table_top: gold frame and crimson runner kept, the noisy brown body replaced by mahogany boards",2026-12-19
+block,hide_drum_side,OK,"round 12e: looked at, left alone; beside barrel_side: hide with rope lacing and nails between metal rims; reads as a drum",2026-12-19
+block,hide_drum_top,OK,"round 12e: looked at, left alone; beside barrel_top: round hide with a red sigil on a blue-grey corner field; reads as a drumhead",2026-12-19
+block,coffin_vesper_plank,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_side,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_lidh,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_lidf,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_door_lo,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_door_hi,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_lilin_plank,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_side,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_lidh,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_lidf,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_door_lo,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_door_hi,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_strigoi_plank,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_side,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_lidh,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_lidf,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_door_lo,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_door_hi,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_draugr_plank,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_side,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_lidh,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_lidf,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_door_lo,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_door_hi,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,bonewood_planks,OK,"round 12f critic pass: joints now warm tan, body in longer runs (no grey dashes), two knots and two marrow seams; beside birch_planks it is paler and cooler but the layout is still the plain four-board one",2026-12-19
+block,thornwood_planks,OK,"round 12f: two pale tan thorns (lit tip, shaded side) grow out of dark joint pixels and poke up into the board above; beside crimson_planks it reads as red thorny boards; in game the thorns repeat as small pins",2026-12-19
+block,cinderwood_planks,OK,round 12f: darker charcoal boards with heavy joints and ONE long glowing crack (dim-mid-hot-mid-dim-dim) in the joint; the ticks and the second ember are gone; beside dark_oak_planks it is greyer and has the only fire in the set; in game one ember per tile still forms a lattice,2026-12-19
+block,ghostwood_planks,OK,round 12f: lilac staves with staggered ends and ONE three pixel teal wisp in a joint (the lone cyan pixel is gone); beside pale_oak_planks it is cooler and darker; still slat-like in game and the wisp repeats,2026-12-19
+block,frostpine_planks,OK,"round 12f: boards of 5, 6 and 5 rows (not the four-row layout of bone and thorn), pine knot, two rime caps of different length and one icicle; beside spruce_planks it is blue and lit on the top edges",2026-12-19
+block,glasswillow_planks,weak,"round 12f: calmer (long body runs, soft end marks, lighter joints) with one pixel bowed joints and three lit crest pixels; beside bamboo_planks and warped it reads as rippling teal boards but is still busier than vanilla",2026-12-19
+block,rimewood_planks,OK,"round 12f: driftwood boards of 3, 5, 3 and 5 rows (own layout), two frost caps of 6 and 3 px and a three pixel ice crack across the wide board; beside cherry_planks it is slate and uneven; the dotted white dashes are fewer",2026-12-19
+block,decor_bark,OK,"round 12f: ridges with a lit left pixel (two tones up) and a dark valley (two down) at k 1.25, bark splits kept; beside dark_oak_log it has clear ridges but is warmer and higher in contrast than vanilla",2026-12-19
+block,crypt_wood,OK,"round 12f: two vertical staves with two iron straps across (lit top, body, dark underside) and a rivet per stave; the grid of nail dots is gone; beside spruce_planks it reads as a strapped crypt door",2026-12-19
+block,salon_plank_rough,OK,"round 12f: lighter tan, calm body runs, soft end marks, three wide boards of 5, 5 and 6 rows; beside oak_planks it is greyer and rougher; still the calmest of the set",2026-12-19
+block,decor_sable,OK,"round 12f: redrawn (was flat purple with faint streaks): four polished violet staves, lit top edge, dark joints, staggered end marks; beside dark_oak_planks it is violet with clear joints",2026-12-19
+block,coffin_vesper_plank,OK,"round 12f: brighter mauve staves (k 1.3), the black edge column and the stray orange dot replaced by two rose-gold straps; beside dark_oak_planks it is lighter and gilded",2026-12-19
+block,coffin_lilin_plank,OK,"round 12f: brighter violet staves, the column of white dots replaced by one inlaid silver seam; beside dark_oak_planks it is the most saturated wood of the mod",2026-12-19
+block,coffin_strigoi_plank,OK,round 12f: lighter grey-green staves with clear joints and three moss clumps (was five); beside spruce_planks it is greener and cooler; still mossy,2026-12-19
+block,coffin_draugr_lidh,OK,"round 12f: the iron ramp of draugr is darker (black outline, mid-grey fill) so the cross and the rim read on cream at 1:1; beside birch_planks the cream is the same family",2026-12-19
+block,coffin_draugr_lidf,OK,round 12f: same darker iron ramp; the foot emblem now has a black outline on cream; the shape is still the same family as the other coffins,2026-12-19
+block,coffin_draugr_door_lo,OK,round 12f: same darker iron ramp; the door frame and plate read at 1:1,2026-12-19
+block,alchemists_bench_top,OK,"round 12f: lighter boards (k 1.2), a green tinted flask ring with a lit lip and one splash with a lit pixel (the two small drips are gone); beside crafting_table_top it is a plain plank top, not a grid",2026-12-19
+block,alchemists_bench_glass,OK,"round 12f: a glass front in a pale frame (lit top and left, shaded bottom and right) with vanilla's two diagonal glints on a dark blue pane and a teal liquid under a bright meniscus with three bubbles; reads as glass and liquid, not ice",2026-12-19
+block,log_bench_top,OK,"round 12f: split logs (groove, lit bark shoulder, cracked body, shaded belly) in warm driftwood tan, three logs of 5, 5 and 6 rows; beside oak_log it reads as bark, not slate planks; striped but tidy",2026-12-19
+block,bounty_board_top,OK,"round 12f: lighter boards (k 1.3) of 5, 5 and 6 rows with lit edges and soft end marks; beside dark_oak_planks it is lighter and clearer",2026-12-19
+block,coffin_vesper_side,OK,"round 12f: base brightened with the plank base, overlay unchanged; consistent with the plank",2026-12-19
+block,coffin_lilin_door_hi,OK,"round 12f: base brightened, overlay unchanged; consistent with the plank",2026-12-19
+block,coffin_strigoi_lidh,OK,"round 12f: base brightened, overlay unchanged; consistent with the plank",2026-12-19
+block,coffin_draugr_side,OK,"round 12f: darker iron ramp for the bands and chain, cream base unchanged; consistent with the lids",2026-12-19
+block,coffin_draugr_door_hi,OK,round 12f: darker iron ramp for the cross and chain; consistent with the lids,2026-12-19
+block,salon_stone,OK,"round 12g: redrawn; beside stone: calm horizontal lilac strokes of three tones, no blotches; a little more contrast than stone, which suits a cool salon floor",2026-12-19
+block,nightstone,OK,"round 12g: redrawn; beside blackstone: grouped blue-black clusters; cooler and bluer than the warm blackstone, no black holes",2026-12-19
+block,polished_nightstone,OK,"round 12g: redrawn; beside polished_blackstone: lit top row and left column, darker bottom row and right column, fine body; the dark edge is a little heavier on a 3x3 wall",2026-12-19
+block,spirestone,OK,"round 12g: redrawn; beside deepslate: vertical violet strokes, calm; low contrast but reads as one stone",2026-12-19
+block,abyssal_slate_top,OK,"round 12g: redrawn; beside blackstone: grey violet clusters, calmer than the old grain; matches the layered side loosely",2026-12-19
+block,hemomancy_stone,OK,round 12g: redrawn; beside deepslate: purple body with five short blood veins in different places; the veins still make diagonal rows on a 3x3 wall,2026-12-19
+block,gilded_nightstone,OK,round 12g: redrawn; beside gold_ore: six gold clusters of different shapes in a shadow ring on dark stone; no longer a grid of identical nuggets,2026-12-19
+block,profane_obsidian,OK,"round 12g: redrawn; beside obsidian: near one tone with violet arcs and four crimson cracks, glow pixels follow; the cracks repeat as diagonal rows on a large wall",2026-12-19
+block,mirrorstone,OK,round 12g: redrawn; beside calcite: bevelled polished slab with two diagonal sheens that run across tiles; reads a little as ice or glass,2026-12-19
+block,decor_marble,OK,"round 12g: redrawn; beside diorite: soft cream cloud with two grey veins, a swatch for statues and fonts instead of bricks; veins are straight-ish diagonals",2026-12-19
+block,decor_granite,OK,"round 12g: redrawn; beside granite: dense four-tone blue grey speckle with two-pixel grains, no courses; a bit mushy at 1:1",2026-12-19
+block,decor_gloomstone,OK,"round 12g: redrawn; beside blackstone: calm dark violet strokes, no brick pattern on small model parts",2026-12-19
+block,crypt_column,OK,"round 12g: redrawn; beside quartz_pillar: four fluted drums of four pixels with a few dark weathering streaks; cleaner than the old speckle, perhaps too clean for a crypt",2026-12-19
+block,crypt_column_break,OK,round 12g: redrawn; beside quartz_pillar: the same fluting above a jagged fracture and a rough darker face,2026-12-19
+block,howl_stone_side,weak,"round 12g: redrawn; beside stone_bricks: chiselled slab with a wolf head and fangs, readable at 16 px but it reads a little as a fox or a bat; much better than the old blue blob",2026-12-19
+block,howl_stone_top,OK,round 12g: redrawn; beside stone_bricks: same slab as the side with a moon ring and lit centre; the ring is slightly lopsided,2026-12-19
+block,howl_stone_bottom,OK,"round 12g: redrawn; beside stone_bricks: the same chiselled slab without a glyph, no more speckle",2026-12-19
+block,veinrock,OK,"round 12g: redrawn; beside netherrack: dark maroon rock with three glowing veins (overlay and emission maps rewritten); no longer a netherrack lookalike, veins read as dots when far away",2026-12-19
+block,raw_silver_block,OK,round 12g: redrawn; beside raw_iron_block: five lit and shaded lumps with dark seams; the white pixels are gone,2026-12-19
+block,gehenite_block,OK,"round 12g: redrawn; beside netherite_block: four bevelled violet plates with the ingot's crimson vein; no longer netherite's frame-in-frame layout, but the vein is a bold diagonal on every tile",2026-12-19
+block,bloodcoral_rock,OK,"round 12g: redrawn; beside deepslate and its bricks: dusty rose with five pores, no longer saturated red; still close to a clay block",2026-12-19
+block,alchemists_bench_stone,OK,"round 12g: left alone; beside smooth_stone: one bevelled blue grey slab with a hairline crack, reads as well as vanilla",2026-12-19
+block,crypt_slab,OK,round 12g: left alone; beside stone and deepslate: dark purple dressed stone with a light bevel; blotchier than vanilla but the owner approved it,2026-12-19
+block,bloodstone_block,OK,"round 12g: left alone; beside redstone_block and emerald_block: a bevelled ruby block with two diagonal glints, clean and distinct from both",2026-12-19
+block,raw_moonsteel_block,OK,"round 12g: left alone; beside raw_iron_block: sharp blue crystal facets, clean, not a recolour of the raw silver lumps",2026-12-19
+block,hollowstone,OK,"round 12g: left alone; beside andesite: soft blue grey clusters, calm",2026-12-19
+block,saltstone,OK,"round 12g: left alone; beside diorite and andesite: off-white soft clusters, calmer than diorite",2026-12-19
+block,abyssal_slate,OK,"round 12g: left alone; beside deepslate: dark layered violet grey strata, reads as slate",2026-12-19
+block,catacomb_slate,OK,round 12g: left alone; beside deepslate: fine horizontal blue grey layers; low contrast but calm,2026-12-19
+block,cinderslate,OK,"round 12g: left alone; beside blackstone: dark layers with vertical cracks, own character",2026-12-19
+block,rimeslate,OK,round 12g: left alone; beside tuff and deepslate: blue slate with pale rime dashes on the strata,2026-12-19
+block,cobbled_abyssal_slate,OK,round 12g: left alone; beside cobbled_deepslate: dark rounded cobbles with a clear dark seam,2026-12-19
+block,cobbled_gloamstone,OK,round 12g: left alone; beside cobblestone: blue grey rounded cobbles with a clear seam,2026-12-19
+block,salon_stone,OK,"round 12h: redrawn; vanilla stone's craft, one body tone with a few short pale and dark dashes lying flat, no blotches or dark clumps; slightly lilac and cooler than stone",2026-12-19
+block,nightstone,OK,"round 12h: redrawn; plates of three blue black tones with a darker lower and right edge, clear plate shapes like blackstone, no noise or violet specks; bluer than the warm blackstone",2026-12-19
+block,polished_nightstone,OK,"round 12h: redrawn; lit top row and left column, a two-step darker bottom row and right column and a fine body in a lighter ramp; the bevel and the tile separation now show at 1:1 as on polished_blackstone",2026-12-19
+block,abyssal_slate_top,OK,"round 12h: redrawn; wide flat plates with a shaded lower edge, stacked in strata like deepslate_top, same dark grey violet as the layered side; no more camouflage blotches",2026-12-19
+block,hemomancy_stone,OK,"round 12h: redrawn; wine plum plates with a shaded edge and two short runs of dried blood in the seams instead of diagonal veins; reads apart from gehenite (metal plates) and veinrock (black basalt with a glowing vein)",2026-12-19
+block,gilded_nightstone,weak,"round 12h: redrawn; nightstone plates with two compact shaded gold nuggets of different size; the lattice of identical nuggets is gone, but two per tile still show as a dotted grid on a large wall",2026-12-19
+block,profane_obsidian,weak,"round 12h: redrawn; near black plates with lit violet arcs on their upper left edges like obsidian, one jagged crimson crack along a seam with three glow pixels; the crack still repeats as a diagonal on a large wall",2026-12-19
+block,veinrock,weak,"round 12h: redrawn; tall dark maroon basalt columns with one zigzag glowing blood vein along a seam (glow maps rewritten); no longer close to bloodcoral or hemomancy; the vein repeats as stacked bolts on a wall",2026-12-19
+block,decor_marble,OK,"round 12h: redrawn; clean cream polished tile with a lit top and left edge, a shaded bottom and right edge, a soft cloud and one long gentle vein; no twig cracks; the cloud is softer than diorite on purpose",2026-12-19
+block,crypt_column,OK,"round 12h: redrawn; two rounded shafts of eight pixels (lit left edge fading to a dark groove) with a few weathering streaks and drum seams top and bottom; reads as a stone column, not a fence",2026-12-19
+block,crypt_column_break,OK,"round 12h: redrawn; the same shafts above a shallow jagged fracture line, a lit chip row and rough plates below in the same stone; the transition to crypt_column is now clear",2026-12-19
+block,gehenite_block,OK,"round 12h: redrawn; four clean bevelled plates in the ingot's violet ramp, no rivets, two plates with their own short crimson crack and a lit glint on the others; the diagonal wallpaper vein is gone",2026-12-19
+block,bloodcoral_rock,weak,"round 12h: redrawn; dusty rose body of soft strokes with five coral polyps (dark pit, lit upper rim, shaded lower lip); no longer mush or raw meat, but at a distance it still reads a little as pink skin",2026-12-19

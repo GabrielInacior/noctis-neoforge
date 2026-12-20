@@ -1199,3 +1199,79 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Wired but not exercised in a client: quest stingers, raid horns, Nemesis taunt and fall, Gehena one-shots, Hall and boss music.
 - [ ] Not wired yet: dialogue and journal sounds (the screens do not exist), `nemesis.rank_up`, combat, hunter and menu music.
 - [ ] Volumes are starting values and need a listening pass.
+
+## Textures round 12: bricks and ashlar (19/12/2026)
+
+- [x] Observed in a real client (capture `-PnoctisShowcase=tex5`, `docs/gallery/round12-bricks-ingame-1..5.png`): ivorite, mirrorstone, ossuary wall, vesper, sun and frost tiles, spirestone, bjorn, bloodcoral, veinrock, hollowstone, catacomb slate and ten more bases beside vanilla stone, tuff, deepslate, nether and clay bricks; all read as bricks with a visible joint and bevel, nothing is a flat plate.
+- [x] Measured: `python tools/compare.py --kind blocks --family "bricks and ashlar"` PASS 33 of 44.
+- [ ] Not tested: stairs, slabs and walls of the redrawn bases (they reuse the base texture), in a built structure (vesper city, crimson castle, the courts), the court ashlars as strips on braziers and pinnacles at 1:1, night and shader packs with the two rewritten emission maps (cinderslate_bricks, veinrock_bricks).
+- [ ] Re-run `python tools/compare.py` after merging: this branch only regenerated the brick sheets, not the shared report and csv.
+
+### Second pass (critic review, 19/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12b-bricks-ingame-1..4.png` and `...-pinnacles-1..2.png`): the 14 redrawn bases and the two tiles read as bricks or tiles with a visible joint beside vanilla stone, tuff, deepslate, nether, quartz and end stone bricks; the eleven court ashlars show on the pinnacles and braziers with one emblem each.
+- [ ] Walk a built castle or ruin in daylight and at night with the redrawn bases to confirm nothing looks like noise at distance (not done).
+- [ ] veinrock_bricks: check the emission map (`veinrock_bricks_s.png`, now eight vein pixels) glows in the dark and nowhere else.
+- [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
+- [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
+
+## Textures round 12h: stone redrawn after a critic review (19/12/2026)
+
+- [x] Observed on the sheet `docs/gallery/round12-stone2-before-after.png` and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-stone2-ingame-dark.png`, `round12-stone2-ingame-veined.png`): nightstone family beside blackstone, polished_blackstone, deepslate and gilded_blackstone; obsidian, veinrock, gehenite and bloodcoral beside obsidian, netherrack, netherite and stone.
+- [x] Reproducible: `python tools/tex12_stone.py` rewrites the committed PNGs (git shows only the 13 faces and the four glow files of profane_obsidian and veinrock changed).
+- [ ] veinrock and profane_obsidian at night: the glow overlay shows only the new vein and crack pixels (maps rewritten).
+- [ ] broken_column (crypt_column, crypt_column_break), hemomancy_table (hemomancy_stone), holy water font (decor_marble) and frost hearth (salon_stone) in the client.
+- [ ] abyssal_slate side and top on one placed block (the top is now flat plates).
+- [ ] Re-run `python tools/compare.py` for the metric (not done).
+
+## Textures round 12g: stone and plain stone faces (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12-stone-before-after-1..3.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-stone-ingame-1..4.png`): the nightstone family beside blackstone, polished_blackstone, deepslate and stone; gilded_nightstone, profane_obsidian, mirrorstone and howl_stone beside gold_ore, obsidian, calcite and stone_bricks; veinrock, raw_silver_block, gehenite_block and bloodcoral_rock beside netherrack, raw_iron_block, netherite_block and deepslate; broken_column, bat_gargoyle, holy_water_font and bone_totem beside quartz_pillar, diorite, granite and smooth_stone.
+- [x] Reproducible: `python tools/tex12_stone.py` rewrites the committed PNGs (two runs give identical files).
+- [ ] veinrock and profane_obsidian at night: the glow overlay shows only the vein and crack pixels (`_glow.png`, `_s.png`, `_glow_s.png` were rewritten) and nothing else.
+- [ ] Stairs, slabs and walls of veinrock and spirestone beside their full blocks.
+- [ ] howl_stone on a placed block: side wolf head, top ring and plain bottom line up at the edges; the head reads as a wolf (it may read as a fox).
+- [ ] decor_marble, decor_granite and decor_gloomstone on the holy water font, pale statues, bone totem and bat gargoyle at normal distance (the client panel is too small to judge).
+- [ ] broken_column with the new crypt_column and crypt_column_break.
+- [ ] gilded_nightstone, hemomancy_stone (alchemy) and salon_stone (frost hearth, ashen bone table) in their structures.
+- [ ] Re-run `python tools/compare.py` for the metric (not done).
+
+## Textures round 12f: planks and woods after a critic review (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12f-*-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12f-ingame-1..4.png`): seven planks beside birch, crimson, dark oak, pale oak, spruce, bamboo, cherry and oak; alchemist's bench, log bench, bounty board, cobwebbed shelf and the coffins as small models.
+- [x] Reproducible: the three generators rewrite the committed PNGs (git shows only the intended 39 block files changed).
+- [ ] Cinderwood and thornwood on a built wall at distance: does one ember or two thorns per 16 px read as lights or as a pattern.
+- [ ] Standing and lying coffins of vesper, lilin, strigoi and draugr with lids open and closed after the brighter bases and darker iron.
+- [ ] coffin_draugr_trim (not regenerated) beside the new emblem.
+- [ ] Doors, trapdoors, stairs and slabs of the seven planks beside the new plank bodies.
+- [ ] Re-run `python tools/compare.py` for the metric (not done).
+
+## Textures round 12e: planks, decor woods, coffins and wooden furniture (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12e-*-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12e-planks-ingame-1..4.png`): the nine planks beside birch, crimson, dark oak, pale oak and oak; furniture and coffins as small models.
+- [x] Reproducible: the three generators were run into an empty folder and the 52 files match the committed PNGs byte for byte.
+- [ ] Stairs and slabs of the nine woods (they reuse the plank texture; inferred) beside the full block.
+- [ ] Doors and trapdoors of cinderwood, ghostwood, bonewood and the others are still built from the old plank colours (`tex5_planks.py`); put one next to its plank and decide whether to regenerate them.
+- [ ] Walk a bonewood, cinderwood and ghostwood house in daylight and torch light: cinderwood may still read as dark bricks, ghostwood's teal wisp as a lattice.
+- [ ] Alchemist's bench, blood press, chapel pew, dining table, log bench, hemomancy table, hide drum: face by face on the real models (only small models seen).
+- [ ] Standing and lying coffins of the four styles with the lid open and closed (door_lo and door_hi seams, plank base under the bands).
+- [ ] Hall woods (bjorn, dawn, frost, vesper) and `*_court_wood` beside the new planks (not looked at).
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
+## Textures round 12d: six court faces redrawn (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12d-court-redraw-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12d-court-ingame-inlays.png`, `-fittings.png`): bloodmaw, draugr and nightblade inlays read as claws, shield and dagger at 1:1.
+- [x] Reproducible: `python tools/tex12_court.py` leaves the other 11 faces of round 12c byte for byte unchanged.
+- [ ] Walk a built court and confirm the three inlays read at distance and in torch light.
+- [ ] frost_court_metal, lilin_court_metal and bjorn_court_wood on a hutch, pillar, brazier and desk: the in-game shot shows them small.
+- [ ] bjorn_court_wood nails: confirm they do not read as stray speckles on a large wall.
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
+## Textures round 12c: court inlays and fittings (19/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-court-ingame-1..3.png`): the 13 inlay blocks as 3x3 floors beside vanilla glazed terracotta and polished blackstone read as bevelled mosaic tiles with one motif each; the fittings beside cut copper and dark oak.
+- [x] Reproducible: `python tools/tex12_court.py` run twice gives the same PNGs.
+- [ ] Walk a built court (the court floors in vesper manor, thorn court, fang hold) and confirm the inlay tiles read at distance and in torch light.
+- [ ] Braziers, pinnacles and furniture that use the redrawn metal and wood: the in-game shot only shows them small.
+- [ ] strigoi and vesper inlays at 1:1 in a real floor (judged weak in the shot).
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
