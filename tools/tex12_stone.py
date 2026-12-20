@@ -8,6 +8,10 @@ seven tone ramp from tex12_kit, and one motif per material (fluting, veins, gold
 
     python tools/tex12_stone.py [--out DIR] [name ...]
 
+Round 12h (second pass after a critic): thirteen of these faces are redrawn on a plate engine instead of the noise field: wrapping Voronoi plates (`cells`,
+`plates`, `seams`: a shaded lower and right edge per plate, optional lit upper left edge) for blackstone, deepslate and obsidian craft, sparse horizontal
+`dashes` for stone craft, `trail` for veins that follow plate seams, `blob` and `grow` for compact shaded gold nuggets, `walk` for marble veins.
+
 Run after finish_stone.py, tex_stone3.py, tex_stone_set.py, tex_misc.py, ores.py, decor.py, crypt.py, salon.py and density.py (it overwrites their output for
 these names).  Do not run tools/density.py or tools/tex_stone_set.py --search afterwards.  Deterministic.
 """
@@ -95,34 +99,6 @@ def ascii_stamp(img, x, y, rows, cols):
 # ---- plain and dark stones ---------------------------------------------------------------------------------------------------------------
 
 @spec
-def salon_stone():
-    # a cool lilac grey salon stone: vanilla stone's calm horizontal strokes, one tone more contrast than stone, a few pale flecks
-    pal = K.ramp("#7e7a88", "#2c2a34", "#c8c4d2", 1.0)
-    t = stone(11, 5, 2, [.08, .24, .36, .22, .10], first=1)
-    return render(t, pal)
-
-
-@spec
-def nightstone():
-    # Gehena's black stone: blackstone's grouped clusters, blue black, the lighter clusters cooler than the body
-    pal = K.ramp("#303044", "#0e0e1a", "#7a7aa0", 1.4)
-    t = stone(21, 3, 3, [.14, .30, .30, .17, .09], first=1, fine=.15)
-    t = np.clip(t, 1, 5)
-    return render(t, pal)
-
-
-@spec
-def polished_nightstone():
-    # polished_blackstone's craft: lit top row and left column, darker bottom row and right column, a fine dark body
-    pal = K.ramp("#2a2a3e", "#0e0e1a", "#80809e", 1.3)
-    t = stone(22, 2, 1, [.14, .40, .32, .14], first=1, fine=.5)
-    t = bevel(t, lit=1, shade=1)
-    t[0, 0] = 4
-    t[15, 15] = 1
-    return render(np.clip(t, 0, 5), pal)
-
-
-@spec
 def spirestone():
     # spires are tall: the strokes run vertically, violet, one pale lavender stroke per tile
     pal = K.ramp("#5c4a76", "#221838", "#b09cd0", 1.1)
@@ -130,94 +106,11 @@ def spirestone():
     return render(t, pal)
 
 
-@spec
-def abyssal_slate_top():
-    # the flat top of the abyssal slab: fine grey violet layers seen from above, short strokes both ways, darker than the side
-    pal = K.ramp("#3a3640", "#0e0c14", "#7c7488", 1.5)
-    t = stone(41, 3, 3, [.12, .28, .32, .18, .10], first=0, fine=.2)
-    return render(np.clip(t, 0, 4), pal)
-
-
 # ---- veined and ore-bearing stones ---------------------------------------------------------------------------------------------------------
-
-def vein(img, pts, dark, bright, hi=()):
-    for i, (x, y) in enumerate(pts):
-        put(img, x, y, bright if i in hi else dark)
-
-
-@spec
-def hemomancy_stone():
-    # blood-purple stone laid with two thin veins of dried blood, each with a branch and a bright knot; not the same stroke on every tile
-    pal = K.ramp("#43305c", "#160e22", "#8a6ab0", 1.4)
-    t = stone(51, 4, 3, [.12, .28, .32, .18, .10], first=1, fine=.2)
-    t = np.clip(t, 1, 4)
-    img = render(t, pal).astype(float)
-    dark, mid, bright = "#641226", "#8a1c34", "#d03850"
-    frags = [
-        [(2, 2), (3, 3), (4, 3), (5, 4), (5, 5)],
-        [(11, 1), (11, 2), (12, 3), (12, 4)],
-        [(5, 10), (6, 10), (7, 11), (7, 12), (8, 13)],
-        [(13, 9), (14, 10), (14, 11)],
-        [(1, 13), (2, 13), (3, 14)],
-    ]
-    for f in frags:
-        for i, (x, y) in enumerate(f):
-            put(img, x, y, dark if i % 2 == 0 else mid)
-    for (x, y) in [(4, 3), (12, 3), (7, 11)]:
-        put(img, x, y, bright)
-    return np.clip(img + .5, 0, 255).astype(np.uint8)
-
-
-@spec
-def gilded_nightstone():
-    # nightstone with five gold clusters of different shapes in a ring of shadow: vanilla gold ore's clustering, not a grid of identical nuggets
-    pal = K.ramp("#2a2a3a", "#0a0a14", "#6c6c90", 1.6)
-    t = np.clip(stone(61, 3, 3, [.16, .32, .30, .15, .07], first=0, fine=.15), 0, 3)
-    img = render(t, pal).astype(float)
-    g = dict(h="#fff0a0", g="#f2c53c", G="#c8901c", d="#7e5614", s="#3a2a10")
-    blobs = [
-        (1, 1, ["sggs", "ghgGs", "sGGds", ".sss."]),
-        (9, 0, [".sgs.", "sgGhs", "sGgds", ".sds."]),
-        (5, 6, ["sgGs.", "ghggs", ".sGds", "..ss."]),
-        (11, 8, [".sgs", "sgGs", "sGds", ".ss."]),
-        (1, 11, [".sgs.", "sghGs", ".sGds", "..ss."]),
-        (8, 12, ["sgs.", "gGhs", "sGds", ".ss."]),
-    ]
-    for (x, y, rows) in blobs:
-        ascii_stamp(img, x, y, rows, g)
-    return np.clip(img + .5, 0, 255).astype(np.uint8)
-
 
 # ---- obsidian ---------------------------------------------------------------------------------------------------------------------------
 
 EMIT = {}
-
-
-@spec
-def profane_obsidian():
-    # obsidian's craft (almost one tone, a few violet arcs) with three crimson cracks; the two brightest pixels glow at night
-    pal = K.ramp("#1c1232", "#06030e", "#7a52c0", 1.7)
-    rng = np.random.default_rng(71)
-    t = np.full((16, 16), 2, int)
-    # arcs: short horizontal strokes of one tone up, a few two up, like vanilla's obsidian
-    for (x, y, n, d) in [(2, 1, 3, 1), (9, 2, 2, 1), (12, 4, 3, 1), (4, 6, 2, 1), (1, 9, 3, 1), (7, 10, 2, 1), (10, 12, 3, 1), (3, 14, 2, 1), (13, 9, 2, 1)]:
-        for i in range(n):
-            t[y % 16, (x + i) % 16] += d
-    for (x, y) in [(3, 1), (12, 5), (8, 10), (11, 12)]:
-        t[y, x] += 1
-    for (x, y) in [(6, 3), (0, 12), (14, 14), (5, 12)]:
-        t[y, x] -= 1
-    img = render(np.clip(t, 0, 5), pal).astype(float)
-    crack = "#4a0c1c"
-    cracks = [[(4, 4), (5, 5), (5, 6), (6, 7), (7, 8)], [(11, 0), (11, 1), (12, 2)], [(8, 13), (9, 14), (10, 14), (10, 15)]]
-    for c in cracks:
-        for (x, y) in c:
-            put(img, x, y, crack)
-    glow = [(5, 6, "#c72739", 254), (6, 7, "#97172a", 170), (11, 1, "#97172a", 170), (9, 14, "#c72739", 254)]
-    for (x, y, c, e) in glow:
-        put(img, x, y, c)
-    EMIT["profane_obsidian"] = [(x, y, K.h2c(c), e) for (x, y, c, e) in glow]
-    return np.clip(img + .5, 0, 255).astype(np.uint8)
 
 
 # ---- polished and carved ----------------------------------------------------------------------------------------------------------------
@@ -249,27 +142,6 @@ def mirrorstone():
 
 
 @spec
-def decor_marble():
-    # veined marble swatch for statues and fonts: soft pale cloud, two thin grey veins that wander diagonally and wrap, no brick pattern
-    pal = K.ramp("#d6cdb9", "#8c8576", "#f4ecda", .8)
-    t = stone(91, 5, 5, [.22, .56, .22], first=2, fine=.1)
-    img = render(t, pal).astype(float)
-    v1 = [(0, 2), (1, 3), (2, 3), (3, 4), (4, 5), (4, 6), (5, 7), (6, 7), (7, 8), (8, 8), (9, 9), (10, 10), (10, 11), (11, 12), (12, 12), (13, 13), (14, 14), (15, 14)]
-    v2 = [(5, 0), (5, 1), (6, 2), (7, 2), (7, 3), (8, 4), (9, 5), (9, 6), (10, 7)]
-    vc = K.h2c("#a89f8a")
-    vd = K.h2c("#bdb4a0")
-    for i, (x, y) in enumerate(v1):
-        put(img, x, y, vc if i % 5 != 2 else vd)
-    for i, (x, y) in enumerate(v2):
-        put(img, x, y, vd if i % 3 else vc)
-    put(img, 11, 9, vc)
-    put(img, 2, 5, vd)
-    put(img, 13, 12, vd)
-    put(img, 8, 9, vd)
-    return np.clip(img + .5, 0, 255).astype(np.uint8)
-
-
-@spec
 def decor_granite():
     # a blue grey granite swatch: vanilla granite's dense speckle in four tones with two-pixel grains, no courses
     pal = K.ramp("#566270", "#1c2530", "#9ab0c4", 1.5)
@@ -287,47 +159,6 @@ def decor_gloomstone():
 
 
 # ---- crypt column ------------------------------------------------------------------------------------------------------------------------
-
-def flutes():
-    t = np.zeros((16, 16), int)
-    for x in range(16):
-        t[:, x] = [5, 4, 3, 1][x % 4]
-    return t
-
-
-@spec
-def crypt_column():
-    # a fluted shaft: four flutes of four pixels (lit edge, body, body, shadow), old: a few dark weathering streaks and one chip per flute pair
-    pal = K.ramp("#96907f", "#2e2a26", "#dcd6c6", 1.0)
-    t = flutes()
-    for (x, y, n) in [(2, 2, 3), (6, 9, 4), (11, 4, 3), (14, 11, 3), (3, 13, 2), (9, 0, 2), (13, 6, 2), (7, 3, 2), (1, 7, 2)]:
-        for i in range(n):
-            t[(y + i) % 16, x] = max(0, t[(y + i) % 16, x] - 1)
-    for (x, y) in [(5, 3), (9, 12), (13, 7), (1, 8)]:
-        t[y, x] = min(5, t[y, x] + 1)
-    for (x, y) in [(10, 6), (10, 7), (7, 14)]:
-        t[y, x] = 0
-    return render(t, pal)
-
-
-@spec
-def crypt_column_break():
-    # the same fluting above, then a jagged fracture and a rough, darker broken face below
-    pal = K.ramp("#96907f", "#2e2a26", "#dcd6c6", 1.0)
-    t = flutes()
-    edge = [6, 6, 7, 8, 7, 6, 7, 8, 9, 8, 7, 7, 8, 9, 8, 7]
-    rough = stone(121, 3, 2, [.15, .35, .35, .15], first=1, fine=.5)
-    for x in range(16):
-        e = edge[x]
-        for y in range(16):
-            if y == e - 1:
-                t[y, x] = 0
-            elif y >= e:
-                t[y, x] = rough[y, x] if y > e else 4
-                if y >= e + 4:
-                    t[y, x] = max(0, rough[y, x] - 1)
-    return render(np.clip(t, 0, 5), pal)
-
 
 # ---- howl stone --------------------------------------------------------------------------------------------------------------------------
 
@@ -398,29 +229,6 @@ def howl_stone_bottom():
     return np.clip(howl_slab(133) + .5, 0, 255).astype(np.uint8)
 
 
-@spec
-def veinrock():
-    # dark maroon rock with three veins of glowing blood: the glow is the full-bright overlay, the body keeps the vein's dark rim
-    pal = K.ramp("#4c2430", "#14080e", "#a05460", 1.4)
-    t = stone(171, 4, 2, [.12, .30, .32, .18, .08], first=1, fine=.2)
-    img = render(np.clip(t, 1, 5), pal).astype(float)
-    veins = [
-        [(2, 3), (3, 3), (3, 4), (4, 5), (5, 5), (5, 6)],
-        [(10, 1), (10, 2), (11, 3), (11, 4), (12, 4), (12, 5)],
-        [(7, 11), (8, 11), (8, 12), (9, 13), (10, 13), (11, 14)],
-    ]
-    emit = []
-    for v in veins:
-        for i, (x, y) in enumerate(v):
-            put(img, x, y, "#5a1222")
-        for i in (1, 3, 4):
-            x, y = v[i]
-            put(img, x, y, "#97172a" if i != 3 else "#c72739")
-            emit.append((x, y, K.h2c("#97172a" if i != 3 else "#c72739"), 170 if i != 3 else 254))
-    EMIT["veinrock"] = emit
-    return np.clip(img + .5, 0, 255).astype(np.uint8)
-
-
 # ---- metal and mineral -------------------------------------------------------------------------------------------------------------------
 
 @spec
@@ -451,55 +259,362 @@ def raw_silver_block():
     return np.clip(img + .5, 0, 255).astype(np.uint8)
 
 
+# ---- round 12h: plates, dashes and trails (second pass after a critic found noise, wallpaper veins and weak bevels) ----------------------------------
+
+def cells(seed, gx, gy, aniso=1.0, jit=.85):
+    rng = np.random.default_rng(seed)
+    pts = []
+    for j in range(gy):
+        for i in range(gx):
+            pts.append(((i + .5 + (rng.random() - .5) * jit) * 16 / gx, (j + .5 + (rng.random() - .5) * jit) * 16 / gy))
+    ids = np.zeros((16, 16), int)
+    for y in range(16):
+        for x in range(16):
+            best, bi = 1e9, 0
+            for k, (px, py) in enumerate(pts):
+                dx = (x + .5 - px + 8) % 16 - 8
+                dy = (y + .5 - py + 8) % 16 - 8
+                d = (dx / aniso) ** 2 + dy * dy
+                if d < best:
+                    best, bi = d, k
+            ids[y, x] = bi
+    return ids
+
+def plate_tones(ids, levels, seed):
+    rng = np.random.default_rng(seed)
+    n = ids.max() + 1
+    ct = [levels[int(rng.integers(len(levels)))] for _ in range(n)]
+    nb = [set() for _ in range(n)]
+    for y in range(16):
+        for x in range(16):
+            for (dx, dy) in ((1, 0), (0, 1)):
+                a, b = ids[y, x], ids[(y + dy) % 16, (x + dx) % 16]
+                if a != b:
+                    nb[a].add(b); nb[b].add(a)
+    for _ in range(4):
+        for k in range(n):
+            if any(ct[o] == ct[k] for o in nb[k]) and len(levels) > 1:
+                ct[k] = levels[int(rng.integers(len(levels)))]
+    return np.array(ct)
+
+def seams(ids):
+    up = ids != np.roll(ids, 1, 0); lf = ids != np.roll(ids, 1, 1)
+    dn = ids != np.roll(ids, -1, 0); rt = ids != np.roll(ids, -1, 1)
+    return (up | lf), (dn | rt)
+
+def plates(seed, gx, gy, aniso, levels, lit=0, shade=1, jit=.85):
+    ids = cells(seed, gx, gy, aniso, jit)
+    ct = plate_tones(ids, levels, seed + 1)
+    t = ct[ids].copy()
+    l, s = seams(ids)
+    t = t + lit * (l & ~s) - shade * s
+    return t, ids
+
+def dashes(t, seed, n_up, n_dn, lo=2, hi=4, up=1, dn=1):
+    rng = np.random.default_rng(seed)
+    t = t.copy(); taken = np.zeros((16, 16), bool)
+    for amount, n in ((up, n_up), (-dn, n_dn)):
+        k = 0; guard = 0
+        while k < n and guard < 600:
+            guard += 1
+            x, y, ln = int(rng.integers(16)), int(rng.integers(16)), int(rng.integers(lo, hi + 1))
+            cs = [((x + i) % 16, y) for i in range(ln)]
+            ring = {((cx + dx) % 16, (y + dy) % 16) for (cx, _) in cs for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+            if any(taken[yy, xx] for (xx, yy) in ring): continue
+            for (cx, cy) in cs:
+                t[cy, cx] += amount; taken[cy, cx] = True
+            k += 1
+    return t
+
+
+def H(*a):
+    return [K.h2c(x) for x in a]
+
+
+def trail(mask, seed, n, start=None):
+    """A connected run of n pixels along mask (a seam), 8-neighbour steps, no immediate backtracking."""
+    rng = np.random.default_rng(seed)
+    mask = mask.copy(); mask[:2, :] = False; mask[14:, :] = False; mask[:, :2] = False; mask[:, 14:] = False
+    pts = [(x, y) for y in range(16) for x in range(16) if mask[y, x]]
+    x, y = start or pts[int(rng.integers(len(pts)))]
+    out = [(x, y)]
+    guard = 0
+    while len(out) < n and guard < 200:
+        guard += 1
+        c = [((x + dx) % 16, (y + dy) % 16) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy) and mask[(y + dy) % 16, (x + dx) % 16] and ((x + dx) % 16, (y + dy) % 16) not in out]
+        # prefer orthogonal steps (reads as a line, not a diagonal dust)
+        o = [p for p in c if abs(p[0] - x) + abs(p[1] - y) == 1 or abs(((p[0] - x + 8) % 16) - 8) + abs(((p[1] - y + 8) % 16) - 8) == 1]
+        c = o or c
+        if not c: break
+        x, y = c[int(rng.integers(len(c)))]
+        out.append((x, y))
+    return out
+
+
+def blob(img, pts, c):
+    s = set((x % 16, y % 16) for (x, y) in pts)
+    for (x, y) in s:
+        ul = ((x - 1) % 16, y) not in s or (x, (y - 1) % 16) not in s
+        dr = ((x + 1) % 16, y) not in s or (x, (y + 1) % 16) not in s
+        put(img, x, y, c["h"] if ul and not dr else c["d"] if dr and not ul else c["m"])
+    for (x, y) in s:
+        for (dx, dy) in ((1, 0), (0, 1), (1, 1)):
+            q = ((x + dx) % 16, (y + dy) % 16)
+            if q not in s: put(img, q[0], q[1], c["s"])
+
+
+def grow(seed, cx, cy, n, wide=True):
+    rng = np.random.default_rng(seed)
+    s = [(cx, cy)]
+    while len(s) < n:
+        cand = {(x + dx, y + dy) for (x, y) in s for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(s)
+        sc = sorted(cand, key=lambda p: ((p[0] - cx) / 1.3) ** 2 + (p[1] - cy) ** 2 + rng.random() * 2.6)
+        s.append(sc[0])
+    return s
+
+
+def walk(seed, x, y, n, bias=(1, 1)):
+    rng = np.random.default_rng(seed)
+    pts = [(x, y)]
+    while len(pts) < n:
+        dx, dy = [(1, 0), (0, 1), (1, 1), (1, 0), (0, 1)][int(rng.integers(5))]
+        dx *= bias[0]; dy *= bias[1]
+        x += dx; y += dy
+        if not (1 <= x <= 14 and 1 <= y <= 14): break
+        pts.append((x, y))
+    return pts
+
+
+PALC = ("#4c473d", "#6a6455", "#847d6b", "#9b9482", "#b1aa97", "#c9c2ae")
+
+
+@spec
+def salon_stone():
+    pal = H("#4e4a5c", "#6e6a7e", "#84808f", "#9894a4", "#aeaabb", "#c8c4d2")
+    t = np.full((16, 16), 2, int)
+    t = dashes(t, 12, 7, 5, lo=2, hi=4)
+    return render(t, pal)
+
+
+@spec
+def nightstone():
+    pal = H("#0e0e18", "#191926", "#242436", "#303046", "#42425c", "#5a5a7a")
+    t, ids = plates(21, 4, 4, 1.2, [2, 3, 3, 4], lit=0, shade=1)
+    return render(np.clip(t, 0, 5), pal)
+
+
+@spec
+def polished_nightstone():
+    pal = H("#12121e", "#1e1e2e", "#2c2c40", "#3a3a52", "#4c4c68", "#6a6a8c")
+    rng = np.random.default_rng(22)
+    f = rng.random((16,16))
+    t = np.where(f < .22, 2, np.where(f > .78, 4, 3))
+    t = bevel(t, lit=1, shade=2)
+    return render(np.clip(t, 0, 5), pal)
+
+
+@spec
+def abyssal_slate_top():
+    pal = H("#12101a", "#1f1c28", "#2b2835", "#393542", "#4a4658", "#625d72")
+    t, ids = plates(41, 3, 7, 2.2, [2, 3, 3, 4], lit=0, shade=1)
+    return render(np.clip(t, 0, 5), pal)
+
+
+@spec
+def hemomancy_stone():
+    pal = H("#1a0f1e", "#2a1830", "#3a2442", "#4c3256", "#624068", "#7c5686")
+    t, ids = plates(51, 4, 4, 1.3, [2, 3, 3, 3, 4], shade=1)
+    img = render(np.clip(t, 0, 5), pal).astype(float)
+    l, s = seams(ids)
+    for k, (seed, n) in enumerate([(3, 6), (14, 6)]):
+        tr = trail(s, seed, n)
+        for i, (x, y) in enumerate(tr):
+            put(img, x, y, "#5a1022" if i % 3 else "#8e1a34")
+    return np.clip(img + .5, 0, 255).astype(np.uint8)
+
+def blob(img, pts, c):
+    s = set((x % 16, y % 16) for (x, y) in pts)
+    for (x, y) in s:
+        ul = ((x - 1) % 16, y) not in s or (x, (y - 1) % 16) not in s
+        dr = ((x + 1) % 16, y) not in s or (x, (y + 1) % 16) not in s
+        put(img, x, y, c["h"] if ul and not dr else c["d"] if dr and not ul else c["m"])
+    for (x, y) in s:
+        for (dx, dy) in ((1, 0), (0, 1), (1, 1)):
+            q = ((x + dx) % 16, (y + dy) % 16)
+            if q not in s: put(img, q[0], q[1], c["s"])
+
+def grow(seed, cx, cy, n, wide=True):
+    rng = np.random.default_rng(seed)
+    s = [(cx, cy)]
+    while len(s) < n:
+        cand = {(x + dx, y + dy) for (x, y) in s for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(s)
+        sc = sorted(cand, key=lambda p: ((p[0] - cx) / 1.3) ** 2 + (p[1] - cy) ** 2 + rng.random() * 2.6)
+        s.append(sc[0])
+    return s
+
+
+@spec
+def gilded_nightstone():
+    pal = H("#0a0a14", "#14141f", "#1e1e2e", "#2a2a3e", "#3a3a54", "#4e4e6e")
+    t, ids = plates(61, 4, 4, 1.2, [1, 2, 2, 3], shade=1)
+    img = render(np.clip(t, 0, 5), pal).astype(float)
+    g = dict(h="#ffe27a", m="#e0a82c", d="#946414", s="#2a1c0a")
+    l, sm = seams(ids)
+    for (seed, cx, cy, n) in [(3, 4, 10, 10), (4, 12, 3, 6)]:
+        blob(img, grow(seed, cx, cy, n), g)
+    return np.clip(img + .5, 0, 255).astype(np.uint8)
+
+
+@spec
+def profane_obsidian():
+    pal = H("#050309", "#0b0613", "#150c26", "#21133f", "#33205f", "#4a3088")
+    t, ids = plates(71, 4, 4, 1.0, [0, 0, 1, 1, 1], lit=2, shade=0)
+    t = t.copy()
+    l, s = seams(ids)
+    img = render(np.clip(t, 0, 5), pal).astype(float)
+    glow = []
+    for (seed, n, start) in [(5, 12, None)]:
+        tr = trail(s, seed, n)
+        for i, (x, y) in enumerate(tr):
+            put(img, x, y, "#7a1228")
+        for i in (3, 6, 8):
+            if i < len(tr):
+                x, y = tr[i]; cc = "#c72739" if i == 6 else "#97172a"
+                put(img, x, y, cc); glow.append((x, y, K.h2c(cc), 254 if i == 6 else 170))
+    EMIT["profane_obsidian"] = glow
+    return np.clip(img + .5, 0, 255).astype(np.uint8)
+
+
+@spec
+def veinrock():
+    pal = H("#140a0e", "#22121a", "#33202a", "#462c36", "#5e3c48", "#7c5260")
+    t, ids = plates(171, 6, 4, .5, [2, 3, 3, 4], shade=1)
+    img = render(np.clip(t, 0, 5), pal).astype(float)
+    l, s = seams(ids)
+    emit = []
+    for (seed, n) in [(4, 12)]:
+        tr = trail(s, seed, n)
+        for i, (x, y) in enumerate(tr):
+            c = "#d8303f" if i % 4 == 2 else "#97172a"
+            put(img, x, y, c); emit.append((x, y, K.h2c(c), 254 if i % 4 == 2 else 170))
+    EMIT["veinrock"] = emit
+    return np.clip(img + .5, 0, 255).astype(np.uint8)
+
+
+@spec
+def decor_marble():
+    pal = H("#a49b87", "#bbb29e", "#d0c8b5", "#ded7c5", "#eae4d5", "#f7f2e7")
+    n = noise(91, 6, 5, .12)
+    t = quant(n, [.22, .56, .22]) + 2
+    t = np.clip(t, 2, 4)
+    t[0, :] = 5; t[:, 0] = 5
+    t[15, :] = 1; t[:, 15] = 1
+    t[0, 15] = t[15, 0] = 3
+    img = render(t, pal).astype(float)
+    # one long soft vein climbing from the lower left to the upper right in runs of two and three pixels, a ghost pixel under some runs, a few darker accents
+    x, y = 1, 12
+    rng = np.random.default_rng(3)
+    i = 0
+    while x < 15 and y > 1:
+        run = int(rng.integers(2, 4))
+        for k in range(run):
+            if x >= 15: break
+            put(img, x, y, pal[0] if i % 7 == 4 else pal[1])
+            if k == 0 and i % 2 == 0: put(img, x, y + 1, pal[2])
+            x += 1; i += 1
+        y -= 1 if rng.random() < .75 else 2
+        if x > 12 and y < 4: break
+    for (x, y) in [(4, 4), (5, 4), (10, 10), (11, 10), (12, 11)]:
+        put(img, x, y, pal[2])
+    return np.clip(img + .5, 0, 255).astype(np.uint8)
+
+PALC = ("#4c473d", "#6a6455", "#847d6b", "#9b9482", "#b1aa97", "#c9c2ae")
+
+
+@spec
+def crypt_column():
+    pal = H(*PALC)
+    t = np.zeros((16, 16), int)
+    prof = [5, 4, 4, 3, 3, 3, 2, 1]
+    for x in range(16): t[:, x] = prof[x % 8]
+    # weathering: vertical grains of one tone down, a couple of stains, one chip
+    rng = np.random.default_rng(4)
+    for (x, y, n) in [(2, 3, 3), (5, 9, 4), (10, 2, 3), (13, 10, 4), (3, 13, 2)]:
+        for i in range(n): t[(y + i) % 16, x] = max(0, t[(y + i) % 16, x] - 1)
+    for (x, y, n) in [(4, 5, 2), (11, 12, 2), (9, 7, 2)]:
+        for i in range(n): t[(y + i) % 16, x] = min(5, t[(y + i) % 16, x] + 1)
+    t[7:9, 12] = 1
+    t[0, :] = np.minimum(5, t[0, :] + 1)
+    t[15, :] = np.maximum(0, t[15, :] - 1)
+    return render(t, pal)
+
+
+@spec
+def crypt_column_break():
+    pal = H(*PALC)
+    t = np.zeros((16, 16), int)
+    prof = [5, 4, 4, 3, 3, 3, 2, 1]
+    for x in range(16): t[:, x] = prof[x % 8]
+    edge = [7, 7, 8, 8, 8, 7, 7, 8, 8, 9, 8, 8, 7, 7, 8, 8]
+    rough, ids = plates(121, 4, 4, 1.4, [1, 2, 2, 3], lit=1, shade=1)
+    for x in range(16):
+        e = edge[x]
+        for y in range(16):
+            if y < e - 1:
+                pass
+            elif y == e - 1:
+                t[y, x] = 0
+            elif y == e:
+                t[y, x] = 4
+            else:
+                t[y, x] = rough[y, x]
+    t[:2, :] = t[:2, :]
+    return render(np.clip(t, 0, 5), pal)
+
+
 @spec
 def gehenite_block():
-    # gehenite: the ingot's violet metal in four bevelled plates, a crimson vein that runs across all four (like the ingot's) and one rivet in each plate
-    pal = K.ramp("#563b6b", "#180e24", "#b9a0d4", 1.25)
-    t = np.full((16, 16), 3, int)
+    pal = H("#1b1632", "#30234a", "#3e2d5f", "#5a3f7f", "#76559c", "#946eb4", "#c4a0f0")
     rng = np.random.default_rng(151)
-    n = quant(noise(151, 3, 3, .3), [.18, .64, .18]) - 1
-    t = t + n
+    n = quant(noise(151, 3, 3, .3), [.16, .68, .16]) - 1
+    t = np.full((16, 16), 3, int) + n
     for (px, py) in [(0, 0), (8, 0), (0, 8), (8, 8)]:
         for i in range(8):
-            t[py, px + i] = 5 if i else 5
-            t[py + 7, px + i] = 1
-            t[py + i, px] = 5
-            t[py + i, px + 7] = 1
-        t[py + 7, px] = 2
-        t[py, px + 7] = 3
-        t[py + 7, px + 7] = 0
-        t[py, px] = 6
-        # inner lip
-        for i in range(1, 7):
-            t[py + 1, px + i] = max(t[py + 1, px + i], 4) if i < 6 else t[py + 1, px + i]
-    t = np.clip(t, 0, 6)
-    img = render(t, pal).astype(float)
-    # rivets
-    for (px, py) in [(0, 0), (8, 0), (0, 8), (8, 8)]:
-        put(img, px + 3, py + 3, pal[6])
-        put(img, px + 4, py + 4, pal[1])
-    # the vein: crimson, runs from the upper left plate to the lower right plate across the seams
-    vein_pts = [(1, 5), (2, 5), (3, 6), (4, 6), (5, 7), (6, 8), (7, 9), (8, 9), (9, 10), (10, 10), (11, 11), (12, 12), (13, 12)]
-    for i, (x, y) in enumerate(vein_pts):
-        put(img, x, y, "#7a1830" if i % 4 else "#a02040")
-    for (x, y) in [(4, 7), (10, 11)]:
-        put(img, x, y, "#4a0c20")
-    put(img, 6, 8, "#e04860")
-    put(img, 12, 12, "#e04860")
+            t[py, px + i] = 5; t[py + 7, px + i] = 1
+            t[py + i, px] = 5; t[py + i, px + 7] = 1
+        t[py + 7, px] = 2; t[py, px + 7] = 3; t[py + 7, px + 7] = 0; t[py, px] = 6
+        for i in range(1, 6): t[py + 1, px + i] = max(t[py + 1, px + i], 4)
+    img = render(np.clip(t, 0, 6), pal).astype(float)
+    # no rivets: four clean plates; two of them carry one short crimson crack of their own, one a lit glint, none runs into its neighbour
+    cracks = [
+        [(10, 3), (10, 4), (11, 4), (11, 5), (12, 5)],
+        [(3, 11), (4, 11), (4, 12), (5, 12)],
+    ]
+    for pts in cracks:
+        for i, (x, y) in enumerate(pts):
+            put(img, x, y, "#7a1830" if i % 2 == 0 else "#b03040")
+    put(img, 3, 3, pal[6]); put(img, 4, 3, pal[5]); put(img, 3, 4, pal[5])
+    put(img, 12, 12, pal[6]); put(img, 12, 13, pal[5])
     return np.clip(img + .5, 0, 255).astype(np.uint8)
 
 
 @spec
 def bloodcoral_rock():
-    # coral rock under the bricks' dusty rose: vanilla stone's calm strokes, a few darker pores, no saturated red
-    pal = K.ramp("#8a4a4a", "#2a1214", "#d49a92", 1.4)
-    t = stone(161, 3, 2, [.10, .28, .34, .20, .08], first=1, fine=.25)
-    img = render(t, pal).astype(float)
-    for (x, y) in [(3, 3), (4, 3), (10, 6), (7, 11), (8, 11)]:
+    pal = H("#3a1c1e", "#5e3032", "#7c4444", "#96575a", "#b06c6c", "#cc8a84", "#e4b0a4")
+    # coral rock: a calm rose body of soft horizontal strokes with polyps, small pits ringed by a lit rim and a shaded lower lip, at different places and sizes
+    t = np.full((16, 16), 3, int)
+    t = quant(noise(161, 4, 2, .2), [.25, .5, .25]) + 2
+    img = render(np.clip(t, 0, 6), pal).astype(float)
+    for (x, y) in [(3, 3), (11, 2), (7, 8), (13, 12), (2, 12)]:
+        for (dx, dy) in ((0, -1), (-1, 0)):
+            put(img, x + dx, y + dy, pal[5])
+        for (dx, dy) in ((1, 0), (0, 1)):
+            put(img, x + dx, y + dy, pal[2])
         put(img, x, y, pal[0])
-    for (x, y) in [(3, 2), (10, 5), (7, 10)]:
-        put(img, x, y, pal[5])
+    for (x, y) in [(8, 1), (5, 13), (14, 7)]:
+        put(img, x, y, pal[1]); put(img, x - 1, y - 1, pal[5]) if False else None
     return np.clip(img + .5, 0, 255).astype(np.uint8)
+
 
 
 def write_emit(out, name, emit):

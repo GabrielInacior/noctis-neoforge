@@ -1167,6 +1167,15 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
 - [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
 
+## Textures round 12h: stone redrawn after a critic review (19/12/2026)
+
+- [x] Observed on the sheet `docs/gallery/round12-stone2-before-after.png` and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-stone2-ingame-dark.png`, `round12-stone2-ingame-veined.png`): nightstone family beside blackstone, polished_blackstone, deepslate and gilded_blackstone; obsidian, veinrock, gehenite and bloodcoral beside obsidian, netherrack, netherite and stone.
+- [x] Reproducible: `python tools/tex12_stone.py` rewrites the committed PNGs (git shows only the 13 faces and the four glow files of profane_obsidian and veinrock changed).
+- [ ] veinrock and profane_obsidian at night: the glow overlay shows only the new vein and crack pixels (maps rewritten).
+- [ ] broken_column (crypt_column, crypt_column_break), hemomancy_table (hemomancy_stone), holy water font (decor_marble) and frost hearth (salon_stone) in the client.
+- [ ] abyssal_slate side and top on one placed block (the top is now flat plates).
+- [ ] Re-run `python tools/compare.py` for the metric (not done).
+
 ## Textures round 12g: stone and plain stone faces (19/12/2026)
 
 - [x] Observed on sheets (`docs/gallery/round12-stone-before-after-1..3.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-stone-ingame-1..4.png`): the nightstone family beside blackstone, polished_blackstone, deepslate and stone; gilded_nightstone, profane_obsidian, mirrorstone and howl_stone beside gold_ore, obsidian, calcite and stone_bricks; veinrock, raw_silver_block, gehenite_block and bloodcoral_rock beside netherrack, raw_iron_block, netherite_block and deepslate; broken_column, bat_gargoyle, holy_water_font and bone_totem beside quartz_pillar, diorite, granite and smooth_stone.

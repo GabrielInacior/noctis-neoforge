@@ -197,6 +197,27 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 12h (19/12/2026): stone redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_stone.py [--out DIR] [name ...]` (same generator as 12g, deterministic). Before = commit aaedc112. Sheet: `docs/gallery/round12-stone2-before-after.png`; in game `docs/gallery/round12-stone2-ingame-dark.png` and `round12-stone2-ingame-veined.png`.
+
+| face | what changed | vanilla beside it |
+|---|---|---|
+| salon_stone | one body tone with a few flat pale and dark dashes | stone |
+| nightstone | blue black plates with a dark lower and right edge | blackstone |
+| polished_nightstone | lighter ramp, lit top row and left column, two-step dark bottom row and right column | polished_blackstone |
+| abyssal_slate_top | wide flat plates stacked in strata | deepslate_top |
+| hemomancy_stone | wine plum plates, two runs of blood in the seams | deepslate |
+| gilded_nightstone | two compact shaded nuggets | gilded_blackstone |
+| profane_obsidian (+ glow) | lit violet arcs, one jagged crimson crack, three glow pixels | obsidian |
+| veinrock (+ glow) | basalt columns, one zigzag glowing vein | netherrack |
+| decor_marble | polished cream tile, soft cloud, one vein | diorite |
+| crypt_column, crypt_column_break | two rounded shafts with weathering, then a fracture and rough plates | quartz_pillar |
+| gehenite_block | four clean plates, local cracks, no rivets | netherite_block |
+| bloodcoral_rock | rose body with five coral polyps | deepslate |
+
+Still weak: gilded_nightstone as a dotted grid on a wall, the obsidian crack and veinrock zigzag repeating per tile, bloodcoral_rock as pink skin at a distance.
+
 ## Round 12g (19/12/2026): stone and plain stone faces (Implemented, Observed on sheets and in game)
 
 `python tools/tex12_stone.py [--out DIR] [name ...]` (deterministic). Before = the commit before this one. Sheets: `docs/gallery/round12-stone-before-after-1..3.png`; in game `docs/gallery/round12-stone-ingame-1..4.png`.
