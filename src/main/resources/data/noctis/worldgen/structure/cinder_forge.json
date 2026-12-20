@@ -13,5 +13,6 @@
   "use_expansion_hack": false,
   "start_height": {
     "absolute": 24
-  }
+  },
+  "liquid_settings": "ignore_waterlogging"
 }

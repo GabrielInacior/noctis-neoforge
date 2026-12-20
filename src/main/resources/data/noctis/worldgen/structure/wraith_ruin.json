@@ -20,5 +20,6 @@
     "depth": 40,
     "quantile": 0.5,
     "layer": 4
-  }
+  },
+  "liquid_settings": "ignore_waterlogging"
 }
