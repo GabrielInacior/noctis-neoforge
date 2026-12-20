@@ -50,6 +50,41 @@ final class CastleWalk {
   }
   static volatile ServerLevel TARGET;
 
+  /** Opens the written book of the lectern nearest to the camera (within 4 cells) in the vanilla book screen (preview only). The client's lectern has no book data (a reader gets it
+   *  from the menu), so the stack is read from the integrated server's block entity and the screen is opened on the client thread. */
+  static void openBook(Minecraft mc, View v) {
+    var srv = mc.getSingleplayerServer();
+    if (srv == null) return;
+    srv.execute(() -> {
+      var lv = TARGET != null ? TARGET : srv.overworld();
+      BlockPos base = BlockPos.containing(v.x(), v.y(), v.z());
+      BlockPos best = null;
+      double bd = 1e9;
+      for (BlockPos p : BlockPos.betweenClosed(base.offset(-4, -3, -4), base.offset(4, 3, 4))) {
+        if (lv.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity le && le.hasBook()) {
+          double d = p.distSqr(base);
+          if (d < bd) { bd = d; best = p.immutable(); }
+        }
+      }
+      if (best == null) { System.out.println("NOCTIS BOOK none near " + v.name()); return; }
+      var stack = ((net.minecraft.world.level.block.entity.LecternBlockEntity) lv.getBlockEntity(best)).getBook().copy();
+      final BlockPos at = best;
+      mc.execute(() -> {
+        var acc = net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.fromItem(stack);
+        if (acc == null) { System.out.println("NOCTIS BOOK not a book " + v.name()); return; }
+        mc.setScreen(new net.minecraft.client.gui.screens.inventory.BookViewScreen(acc));
+        System.out.println("NOCTIS BOOK " + v.name() + " pages=" + acc.getPageCount() + " at " + at.getX() + "," + at.getY() + "," + at.getZ());
+      });
+    });
+  }
+
+  static void turnPage(Minecraft mc, View v) {
+    int page = 2;
+    var m = java.util.regex.Pattern.compile("_p(\\d+)$").matcher(v.name());
+    if (m.find()) page = Integer.parseInt(m.group(1));
+    if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.BookViewScreen bv) bv.setPage(page - 1);
+  }
+
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = true;
     if (time == 20) {
@@ -98,7 +133,10 @@ final class CastleWalk {
           p.onUpdateAbilities();
           p.teleportTo(TARGET != null ? TARGET : (ServerLevel) p.level(), v.x(), v.y(), v.z(), Set.of(), v.yaw(), v.pitch(), true);
         });
+      if (v.name().startsWith("book_") && ph == 40) openBook(mc, v);                  // a view named book_*: the lectern within four cells is opened, so the page is photographed as a reader sees it
+      if (v.name().startsWith("book_") && ph == 55) turnPage(mc, v);                  // page N of a view named book_<x>_pN (default 2: the first entries; page 1 is the title page)
       if (ph == 75) Showcase.shot(mc, "castlewalk_" + v.name());
+      if (v.name().startsWith("book_") && ph == 88) mc.setScreen(null);
     }
   }
 
@@ -307,7 +345,18 @@ final class CastleWalk {
         BlockPos at2 = new BlockPos(i++ * 200, -60, 0);
         var ps = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true);
         t2.placeInWorld(level, at2, at2, ps, level.getRandom(), 18);
-        System.out.println(walk(level, id.trim() + "(flat)", t2.getBoundingBox(ps, at2), at2.getY()));
+        if (GenScan.env("NOCTIS_WAYPOINTS", "").isEmpty()) System.out.println(walk(level, id.trim() + "(flat)", t2.getBoundingBox(ps, at2), at2.getY()));
+      }
+      String wf = GenScan.env("NOCTIS_WAYPOINTS", "");
+      if (!wf.isEmpty()) {                 // with a waypoint file the templates are photographed: a line "name x y z yaw pitch id" belongs to template `id` (200 cells apart, in the order of NOCTIS_WALK_PLACE)
+        java.util.List<String> order = new ArrayList<>();
+        for (String id : place.split(",")) order.add(id.trim());
+        for (String line : Files.readAllLines(Path.of(wf))) {
+          String[] f = line.trim().split("\\s+");
+          if (f.length < 7 || !order.contains(f[6])) continue;
+          VIEWS.add(new View(f[0], order.indexOf(f[6]) * 200 + Double.parseDouble(f[1]), -60 + Double.parseDouble(f[2]), Double.parseDouble(f[3]), Float.parseFloat(f[4]), Float.parseFloat(f[5])));
+        }
+        System.out.println("NOCTIS CASTLE views " + VIEWS.size());
       }
       return;
     }

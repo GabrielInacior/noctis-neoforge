@@ -7,7 +7,7 @@ For each structure the pieces are stitched into one grid (audit_structures.Scene
   kinds       distinct furnishing block names
   decor/k     soft dressing (carpets, banners, candles, lanterns, curtains, webs, bones) per 1000 indoor cells
   cont/k      containers (chests, barrels, trapped chests) per 1000 indoor cells, and how many carry a loot table
-  books       bookshelves, lecterns, signs, written-book carriers (story carriers)
+  books       bookshelves, lecterns and chiseled bookshelves: the story carriers (phase 7: wall signs are NOT carriers, they are counted apart as `signs`)
   bare%       share of indoor cells with no furnishing or decor block within 2 cells (the empty look)
   rooms       rooms recorded in tools/rooms_log/<id>.json and how many have a kind other than hall/none
   score       one number 0..100, so the structures can be ranked (see weights in score())
@@ -30,7 +30,8 @@ FURN = AI.FURN
 DECOR = re.compile(r'(carpet|_rug|rug_|banner|candle|lantern|candelabr|chandelier|sconce|curtain|drapery|cobweb|bone|skull|skeleton|chain$|painting|tapestry|'
                    r'blood_pool|spilled|splatter|pot$|flower_pot|crate|sack|hay|bell$|brazier|torch)')
 CONT = re.compile(r'(^|_)chest$|^barrel$|shulker_box$|^dispenser$')
-BOOKS = re.compile(r'(bookshelf|bookcase|lectern|_sign$|wall_sign|hanging_sign|chiseled_bookshelf|library)')
+BOOKS = re.compile(r'(bookshelf|bookcase|lectern|chiseled_bookshelf|library)')           # story carriers (before phase 7 this regex also counted every sign)
+SIGNS = re.compile(r'(_sign$|wall_sign|hanging_sign)')
 DEADROOM = {'hall', 'none', 'room', ''}
 
 
@@ -44,12 +45,16 @@ def measure(sid):
     ids_d = np.array([bool(DECOR.search(n)) for n in names])
     ids_c = np.array([bool(CONT.search(n)) for n in names])
     ids_b = np.array([bool(BOOKS.search(n)) for n in names])
+    ids_s = np.array([bool(SIGNS.search(n)) for n in names])
+    ids_l = np.array([n == 'lectern' for n in names])
     g = sc.g
     # the generator keeps the same block entity for repeated cells: count real block cells
     f = ids_f[g]
     d = ids_d[g]
     c = ids_c[g]
     b = ids_b[g]
+    sg = ids_s[g]
+    lc = ids_l[g]
     kinds = {}
     for i in np.unique(g[f]):
         kinds[names[i]] = int((g == i).sum())
@@ -74,7 +79,7 @@ def measure(sid):
     kinds_r = [r.get('kind', '') for r in rooms if isinstance(r, dict)]
     fn_rooms = sum(1 for k in kinds_r if k and k not in DEADROOM)
     res = dict(id=sid, size=list(sc.size), indoor=n_in, furn=int(f.sum()), kinds=len(kinds), decor=int(d.sum()), cont=int(c.sum()), loot=loot, spawners=spawners,
-               books=int(b.sum()), bare_pct=round(100 * bare / max(n_in, 1), 1), rooms=len(kinds_r), fn_rooms=fn_rooms, top=sorted(kinds.items(), key=lambda kv: -kv[1])[:8])
+               books=int(b.sum()), signs=int(sg.sum()), lecterns=int(lc.sum()), bare_pct=round(100 * bare / max(n_in, 1), 1), rooms=len(kinds_r), fn_rooms=fn_rooms, top=sorted(kinds.items(), key=lambda kv: -kv[1])[:8])
     k = max(n_in, 1) / 1000
     res['furn_k'] = round(res['furn'] / k, 1)
     res['decor_k'] = round(res['decor'] / k, 1)

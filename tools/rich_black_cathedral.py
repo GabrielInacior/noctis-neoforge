@@ -121,7 +121,7 @@ def _register():
     for cid, en, pt, title, author in CT.CHAPELS:
         S['ch_' + cid] = (en, pt)
         LORE.books['lit_' + cid] = (title, author, [CT.LITANIES[cid]])
-    LORE.note_div, LORE.note_cap, LORE.placard_div = 6, 36, 16
+    LORE.note_div, LORE.note_cap, LORE.placard_div = 80, 3, 160   # phase 7: the pews and stalls are in the books, not on 100 signs
     from story_lore import fit_signs
     fit_signs(LORE)
 

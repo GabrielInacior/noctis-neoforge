@@ -17,6 +17,7 @@ python tools/spacing.py
 python tools/realms.py
 python tools/grounding.py > /dev/null
 python tools/waterproof.py
+for id in "$@"; do python tools/book_pass.py "$id"; done   # phase 7: labels on the walls, the notices as volumes on lecterns
 for id in "$@"; do
   python tools/structure_lint.py "$id" | tail -12
   python tools/audit_structures.py "$id" | tail -8

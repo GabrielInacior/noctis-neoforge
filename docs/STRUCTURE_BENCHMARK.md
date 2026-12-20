@@ -81,3 +81,52 @@ Reading it honestly:
 - Story carriers are where we are still not ahead: When Dungeons Arise 75.4 against our 62.2 on the large buildings and 25.9 on the whole folder (the folder includes 247 small pieces, tiles and dungeon rooms). Moog's Voyager Structures (61.9) and ours are level.
 - Containers: Moog's (64.4), Dungeons Enhanced (56.6) and AdoraBuild (22.8) put many more chests and barrels per cell; ours is 6.8, level with WDA (4.8) and below those three. That is a deliberate choice (loot is placed by room), not a number to chase.
 - **Not done:** no in-game walk of any foreign structure, no new photographs of the foreign sets in this phase (the sheets of the first benchmark are untouched).
+
+## After phase 7 (20/12/2026): books instead of signs
+
+**What changed in the metric.** `tools/emptiness.py` and `tools/structure_benchmark.py` counted wall signs as "story carriers" in phases 4 to 6, which is how 100 to 190 signs per building looked like progress: 58.6 "carriers" per 1000 indoor cells on the 29 large buildings. Signs are no longer carriers. A carrier is what a player can READ at length: a lectern, a bookshelf, a chiseled bookshelf. Signs are reported apart ("signs apart"). The same rule applies to the foreign sets, whose own sign counts are small. `python tools/book_benchmark.py` (new) measures the 29 large buildings as one placement each: a single template alone, a dungeon-engine building as the sum of its base tiles and the start file (the variants are alternatives of the same tile). `--root <tree>` measures an older tree (a `git archive` of 4ddc9681 was used for "before").
+
+**The 29 large buildings, before (commit 4ddc9681) and after** (the Noctis list of the older tables had 28; the 29th is the dungeon-engine placement of `werewolf_den`, measured here as tiles; indoor cells differ slightly where a lectern occupies a roofed cell):
+
+| structure | indoor cells | signs before | signs after | lecterns before | lecterns after | carriers/1000 (new metric) before | after | old metric (signs counted) before | after |
+|---|---|---|---|---|---|---|---|---|---|
+| ember_bastion | 2178 | 110 | 14 | 2 | 8 | 8.3 | 11.0 | 58.8 | 17.4 |
+| ashen_warren | 1810 | 99 | 11 | 1 | 8 | 0.6 | 4.4 | 55.2 | 10.5 |
+| bloodmaw_camp | 299 | 22 | 3 | 0 | 3 | 0.0 | 10.0 | 73.6 | 20.1 |
+| dawn_bastion | 1845 | 60 | 11 | 3 | 6 | 21.7 | 23.3 | 54.2 | 29.3 |
+| dawn_chapel | 1542 | 71 | 10 | 3 | 8 | 6.5 | 9.7 | 52.5 | 16.2 |
+| frost_longhouse | 1598 | 86 | 10 | 2 | 8 | 1.3 | 5.0 | 55.1 | 11.3 |
+| gunwarden_watchtower | 1100 | 17 | 6 | 3 | 6 | 30.0 | 32.7 | 45.5 | 38.2 |
+| ivory_keep | 2471 | 36 | 9 | 4 | 6 | 72.8 | 73.7 | 87.4 | 77.3 |
+| lantern_hospice | 214 | 13 | 3 | 0 | 2 | 4.7 | 14.0 | 65.4 | 28.0 |
+| lilin_spire | 380 | 26 | 3 | 2 | 5 | 13.2 | 21.1 | 81.6 | 28.9 |
+| nightblade_hideout | 776 | 40 | 4 | 2 | 5 | 16.8 | 20.6 | 68.3 | 25.8 |
+| vigil_chapel | 108 | 10 | 3 | 0 | 1 | 0.0 | 9.3 | 92.6 | 37.0 |
+| winter_lodge | 164 | 14 | 3 | 1 | 2 | 12.2 | 18.3 | 97.6 | 36.6 |
+| winter_moot | 173 | 13 | 3 | 1 | 2 | 5.8 | 11.6 | 80.9 | 28.9 |
+| thornhide_grove | 979 | 41 | 6 | 1 | 5 | 20.4 | 24.5 | 62.4 | 30.6 |
+| vesper_manor | 2936 | 60 | 16 | 5 | 9 | 40.2 | 41.6 | 60.6 | 47.0 |
+| vharn_citadel | 1529 | 90 | 10 | 2 | 10 | 3.9 | 9.2 | 62.8 | 15.7 |
+| seraph_gate | 1823 | 100 | 11 | 2 | 8 | 8.8 | 12.1 | 63.6 | 18.1 |
+| sunken_cathedral | 174 | 70 | 4 | 4 | 9 | 22.1 | 51.7 | 408.8 | 74.7 |
+| blood_cathedral | 2968 | 167 | 18 | 3 | 12 | 13.5 | 16.5 | 69.7 | 22.6 |
+| cinder_palace | 3041 | 190 | 18 | 2 | 11 | 0.7 | 3.6 | 63.1 | 9.5 |
+| penitent_monastery | 3060 | 135 | 18 | 4 | 12 | 13.1 | 15.7 | 57.2 | 21.6 |
+| thorn_court | 5858 | 160 | 18 | 3 | 11 | 29.4 | 30.7 | 56.7 | 33.8 |
+| plague_asylum | 18222 | 779 | 16 | 14 | 23 | 22.4 | 22.9 | 65.1 | 23.8 |
+| blood_citadel | 8947 | 321 | 9 | 7 | 18 | 13.5 | 14.8 | 49.4 | 15.8 |
+| black_cathedral | 8071 | 368 | 7 | 9 | 28 | 10.2 | 12.5 | 55.8 | 13.4 |
+| crimson_castle | 17775 | 464 | 23 | 21 | 30 | 16.6 | 17.1 | 42.7 | 18.4 |
+| gallows_fort | 4715 | 276 | 17 | 12 | 20 | 14.6 | 16.3 | 73.2 | 19.9 |
+| werewolf_den | 4144 | 222 | 9 | 14 | 32 | 8.2 | 12.5 | 61.8 | 14.7 |
+| **all 29** | 98900 | **98906** | **98900** | 4060 | 293 | 1733 | **1914** | 17.5 | 19.4 |
+
+Reading it honestly:
+
+- Signs fell from 4,060 to 293 on 29 buildings (a large single building now carries 10 to 18, a small one 3 to 4, a dungeon-engine placement 7 to 23). No building has more than 23.
+- Under the new metric (signs not counted) the carriers rose from 17.5 to 19.4 per 1000: the books add 181 volume lecterns; the 1,700 bookshelves of arcanum-class buildings (ivory_keep, vesper_manor, thorn_court, plague_asylum, crimson_castle) still dominate the number. Under the old metric the same buildings fell from 58.6 to 22.3, because 3,800 signs left; that fall is the point of the rework, not a regression of the content: the same 1,000-odd notices are now in 181 volumes.
+- **Where the books are thin (not hidden):** cinder_palace has 11 lecterns for 3,041 indoor cells (3.6 per 1000, no bookshelves), ember_bastion 8 for 2,178 (11.0), ashen_warren 8 for 1,810 (4.4), frost_longhouse 8 for 1,598 (5.0), vharn_citadel 10 for 1,529 (9.2), dawn_chapel 8 for 1,542 (9.7). These are the buildings that had most signs and no shelves: they now read through 8 to 12 lecterns each and have a few label signs. About one lectern per 2 to 3 rooms holds for the dungeon-engine buildings (plague_asylum 23 lecterns for 42 recorded rooms, blood_citadel 18 for 20, black_cathedral 28 for 22, crimson_castle 30 for 77, gallows_fort 20 for 40) only if the 8 to 21 authored lecterns of each profile are counted next to the volumes; the volumes alone are 9, 11, 19, 9 and 8 (one per 4.7, 1.8, 1.2, 8.6 and 5 recorded rooms). crimson_castle and plague_asylum are below the target. The notice pools of those profiles are only 70 to 80 notices; there is not more text to bind, and splitting the books thinner was the only lever (done: two body pages of nine lines).
+- Where the new metric is higher (sunken_cathedral 22 to 52, lilin_spire 13 to 21, winter_lodge 12 to 18, vigil_chapel 0 to 9) that is because a one-room building now has a few lecterns; the numbers are small (170 indoor cells) and say little.
+- Foreign sets, new rule (signs not counted; same folders and the same 100-cell threshold as phase 6), story carriers per 1000 indoor cells: When Dungeons Arise 69.2 (phase 6 rule 75.4; 6.1 signs apart), Moog's Voyager Structures 36.6 (61.9; 25.3 signs apart), Underground Worlds 51.5 (52.6), The Lost Cities set 48.5 (49.8), Dungeons Enhanced 27.6 (29.0), AdoraBuild 27.2, Dungeons and Taverns 12.5, YUNG's Better Dungeons 0.0, Explorify 0.0. Noctis, whole data folder (651 of 898 templates): 16.9 (was 25.9); Noctis, 29 large buildings, one placement each: 19.4 (was 17.5 under the same new rule at 4ddc9681, and 58.6 under the old rule). **On this metric we are not ahead on story carriers: When Dungeons Arise (69.2), Underground Worlds (51.5) and The Lost Cities set (48.5) are 2.5 to 3.5 times ours, and Moog's (36.6) is ahead of the 11 to 19 of most of our buildings.** The number rewards bookshelf walls and lecterns that fill a room; it cannot tell whether the books say anything (WDA's walls of shelves are filler). It would be gamed by adding shelves; no shelves were added. Phase 6 claimed a level with WDA; that claim rested on signs and is withdrawn.
+- **Not measured:** how readable the books are (a Portuguese screen was not captured), whether a player finds a lectern (we count them, we did not play), loot books in chests (not implemented), multiplayer.
+
