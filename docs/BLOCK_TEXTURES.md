@@ -197,6 +197,168 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13e metal and minerals (20/12/2026): thirteen faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+The critic rejected thirteen faces of the 13 metal round; my eye agreed with all (see CHANGELOG). `python tools/tex13_metal.py [--out DIR] [name ...]` redraws them. Before = 858dd052. Light from the upper left, hard pixels, no lone speckles.
+
+| Face | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| strigoi_court_metal | iron_block, copper_block | wine-copper plate with two lancet arches cut in (dark upper left walls, lit lower right walls, lit sill), bevelled rails, two pixel pillar | OK, reads as a gothic arcade |
+| vermilion_block | copper_block | cut cinnabar tile: 10 x 10 table, four 2 px bevel facets, a diagonal sheen, dark joint | OK; a wall of bevelled tiles |
+| raw_silver_block | raw_iron_block | ten rounded nuggets of blue-grey rock (domes, shade seams), two silver flecks | OK |
+| blood_cauldron_top | cauldron_top | iron lips, rivets, four crimson inlays; the gold rim is gone | OK |
+| sanguine_anvil_top | anvil_top | forged vertical grain in three tones, bevelled rim, one crimson channel with bright ends | OK |
+| decor_brass | gold_block | bevelled plate, a big domed boss, four corner rivets | OK |
+| decor_bronze | copper_block | bevelled plate with two stacked chevron ridges | OK; zigzag wall |
+| gore_iron | iron_bars | dark plate with two diagonal straps corner to corner, rivets at the crossings, one weeping stain | OK |
+| vein_crystal | amethyst_cluster | two crossing blood fangs, a short centre shard and two stubs, 10 frame pulse kept | weak: reads as coral or a flower |
+| rime_crystal_block | packed_ice, amethyst_block | three frost blues in a soft cloud, one slanting fissure with a lit lip and a branch | OK |
+| void_crystal_block | amethyst_block | nine unseamed dark violet shards, two lit, one pin point | OK |
+| vein_crystal_block | amethyst_block | mottled dark ruby and one bright vessel across the tile | weak: contour lines on a wall, a little like meat |
+| ember_crystal_block | amethyst_block, magma_block | six irregular amber crystals (lit upper left, pale core) in black cinder | OK; a little like popcorn |
+
+Tried and dropped: round scales for strigoi (cobble), a pyramid grid for void (studded leather), a vessel network for vein (a crazed net on a wall), a regular honeycomb for ember (orange peel), a gem-cut ruby for the cluster (it stands on its point). Sheets: `docs/gallery/round13-metal2-before-after-a.png`, `-b.png`; in game `docs/gallery/round13-metal2-ingame-1..5.png`.
+
+## Round 13 metal and minerals (20/12/2026): metal, cauldron, anvil and crystal faces (Implemented, Observed on sheets and in game)
+
+`python tools/tex13_metal.py [--out DIR] [name ...]` (deterministic, hand drawn on a tone grid, light from the upper left). Before = commit a506d2c7. Vanilla's metal blocks are calm: a lit and a shaded edge, two or three body tones and one accent. The old faces were camouflage noise, blurry lumps or open "hands" (crystal clusters); each face below has its own structure and keeps its faction colour.
+
+| Face | Counterpart | Structure now |
+|---|---|---|
+| draugr_court_metal | iron_block | four lapped strakes, shadow line, offset seams, rivet pairs, one verdigris drip |
+| strigoi_court_metal | copper_block | staggered copper scales |
+| dawn_court_metal | gold_block | gilt plate, engraved groove, sun with four rays |
+| arcanum_court_metal | copper_block | two brass plates, engraved ring rune, rivets |
+| silver_block | iron_block | four plates 2 x 2, one diagonal sheen |
+| moonsteel_block | iron_block | blue plate, groove, inlaid crescent and star |
+| vermilion_block | copper_block | domed cabochons in a brick bond |
+| raw_silver_block | raw_iron_block | bevelled lumps, one silver vein |
+| blood_cauldron_top, side, inner, bottom, content | cauldron | gilt rim; hooped wall with a blood drop and feet; bowl with a seam; four feet (vanilla footprint); thick blood |
+| sanguine_anvil_body, top | anvil | blackened iron sections with a crimson line; striking face with a blood channel |
+| decor_brass, bronze, gold, iron | cut_copper, copper_block, gold_block, iron_block | banded sheets; studded plate; framed panel; strap iron |
+| gore_iron | iron_bars | gibbet cage lattice, rust stains |
+| pale, rime, vein, void, ember crystal | amethyst_cluster | quartz points; icicle fan; ruby shards (10 frame pulse); dark prisms with a floating fragment; amber on cinder rock |
+| pale, rime, void, vein, ember crystal block | amethyst_block | quartz columns; icicle teeth; faceted pyramids; blood vessels; amber honeycomb |
+
+The `_s`, `_glow` and `_glow_s` files of the crystals are rewritten from the new tones (clusters: alpha 254 on tone 4 and up, 150 below; blocks: the old tier rule of `tools/tex_crystal.py`). Sheets: `docs/gallery/round13-metal-before-after-1..5.png`; in game `docs/gallery/round13-metal-ingame-1..4.png`. Left alone after a look (29, all in `docs/EYE_LEDGER.csv`): frost, lilin, moonhowl, bjorn, bloodmaw, nightblade, gunwarden, thornhide, vesper court metals, gehenite_block, raw_moonsteel_block, sunstone_block, gore_*_metal, crypt_iron, crypt_gold, crypt_pipe, crypt_pipe_mouth, crypt_spikes, crypt_chandelier, decor_chain, decor_silver, decor_steel, decor_blackiron, gilded_trim, gilded_nightstone, druids cauldron. Observed weak: pale_crystal_block (bark or bamboo), vermilion_block (ball pit), raw_silver_block, arcanum_court_metal, cauldron inner, anvil body. Court and decor metals are material swatches on small models, only seen small in game.
+
+## Round 13g glass (20/12/2026): six faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+The critic rejected six faces of the 13 glass round; my eye agreed with all (see CHANGELOG). `python tools/tex13_glass.py [--out DIR] [name ...]` redraws them. Before = 70ff2a77.
+
+| Face | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| moonhowl_stained_glass (+ pane top, `_s`) | blue, light gray stained glass | pale lilac-silver pane (#908cc2), a flat cream full moon, a dark navy wolf's head in front (ears up, moon coloured eyes, dark nose) | OK in a wall; at 1:1 a fox or bat mask |
+| salon_dawn_glass | glass, sea lantern | sunrise: half sun, lead ring and horizon, six ray wedges (bright, dim) split by lead lines, reflection glass below | OK |
+| salon_dawn_glass_off | tinted glass | smoke of the lit pane; the rays and horizon stay | weak: dull olive |
+| salon_vesper_glass, `_off` | glass, redstone lamp | wine glass (#8a2640), gold lancet glow in three steps, lead outline, gilt frame | OK |
+| draugr_lantern_glass, `_s` | lantern, soul lantern, shroomlight | charcoal pane, a tall flame over an ember bed with a small side flame | OK |
+| thornhide_lantern_glass, `_s` | lantern, sea lantern | green pane, a lit bud with core, thorned stem and two leaves | OK; the leaves are faint |
+
+Tried and dropped: the moon with a wolf in profile (a blob), a plain moon with one crater (kept simple), a dawn disc with a dashed rim (a cookie). Sheets: `docs/gallery/round13b-glass-before-after-1..2.png`; in game `docs/gallery/round13b-glass-ingame-1..2.png`. Inferred, not tested: stained glass panes and lanterns take the textures by model, so no model changed; the emission maps of the two lanterns follow the new flame shapes.
+
+## Round 13 glass (20/12/2026): faction windows, salon and lantern glass, mirrors (Implemented, Observed on sheets and in game)
+
+`python tools/tex13_glass.py [--out DIR] [name ...]` writes 74 PNGs. Vanilla's craft: stained glass is one flat dye in RGB with its look in the alpha plane (field 102, frame 163, gleam 155) and a clean one pixel frame; its pane edge is a two column strip at alpha 230. Before = bc793834.
+
+| Faces | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| 14 `<faction>_stained_glass` | the matching dye's stained glass | tint F at alpha 104, frame lit top left and shaded bottom right at 163, vanilla's gleam, 12 by 12 emblem in a second colour at alpha 190 with lit and shaded edges (arcanum octagram, bjorn bear paw, bloodmaw claws, dawn sun, draugr skull, frost snowflake, gunwarden gear, lilin crescent and star, moonhowl moon, nightblade daggers, strigoi maw, thornhide leaves, vesper rose, grave quarry lattice) | OK; strigoi and thornhide weak (small) |
+| 14 `<faction>_stained_glass_pane_top` | the dye's pane top | two columns, four near tones, alpha 230 | OK |
+| 8 `salon_<house>_glass` | sea lantern, glowstone, shroomlight, redstone lamp | radial glow of five calm bands, own lead pattern per house (ashen flutes, cinder cracks, dawn sunburst, frost shards, pale quatrefoil, penitent cross, thorn crown, vesper lancet) | OK; thorn weak |
+| 8 `salon_<house>_glass_off` | tinted glass | smoke of the lit pane, pattern kept, glint at the upper left | OK |
+| 13 `<faction>_lantern_glass` | redstone lamp, glowstone, sea lantern | calm pane, four halo steps round the faction's flame (emission pixels unchanged), bevelled frame | OK; thornhide weak |
+| mirror_glass, salon_mirror, mirror_glass_pane_top | glass, glass pane top | three diagonal silver bands, bevel, two glints; salon mirror opaque in a bronze double frame | OK |
+
+Tints (field F): arcanum teal, bjorn rune blue, bloodmaw orange-red, dawn gold, draugr slate, frost ice blue, gunwarden brown, lilin violet, moonhowl night blue, nightblade indigo, strigoi bile olive, thornhide forest green, vesper crimson, grave purple. Tried and dropped: moonhowl with dark craters (read as a skull beside draugr), nightblade daggers drawn from a distance function (an insect), cinder cracks in a symmetric set (a horned face), a thorn diamond lattice (a checkerboard of diagonal pixels), the paw with round toes (arcs).
+
+Sheets: `docs/gallery/round13-glass-stained-1..2.png`, `round13-glass-panetops.png`, `round13-glass-salon-1.png`, `round13-glass-salon-off.png`, `round13-glass-lantern-1..2.png`, `round13-glass-mirrors.png`; in game `docs/gallery/round13-glass-ingame-1..5.png`. Looked at and left alone: alchemists_bench_glass, decor_crimson_glass, vanity_mirror_front, weeping_gloomglass; weak and not redrawn: vanity_mirror_glass, gloomglass. Inferred, not tested: the stained glass panes and the lanterns take their textures from these faces by model, so no model changed.
+
+## Round 13d (20/12/2026): eleven flesh and bone faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+The critic rejected eleven faces of 13c; my eye agreed with all (see CHANGELOG). `python tools/tex13_flesh.py [--out DIR] [name ...]` (same generator) redraws them. Before = 7557a783.
+
+| Face | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| bone_mass | bone_block side | two columns of upright femurs, lobed knuckles with a notch, lit shaft, dark joint, offset half a tile | OK, reads as stacked bones |
+| bone_mass_top | bone_block top | four long bones in section (rim, spongy ring, marrow cavity), staggered | OK, busy from above |
+| marrow_block | honeycomb, sandstone | peach fat, lit cap, four caramel drips | weak: fat or caramel more than marrow |
+| decor_bone | bone_block side | four horizontal bones, two sinew cords, staggered knuckle joints | OK |
+| gore_bone | bone_block side | bands 4, 3, 5, 4 px, one blood smear and a drip | OK |
+| gore_bone_charred | bone_block side | the same bands in charcoal, ash edges, a crack and an ember | OK |
+| gore_flesh | netherrack, nether wart | wavy diagonal grain of seven red fibres, one fat thread | weak: busy, unused by models |
+| sinew_block_top | crimson stem top | eight domed fibre bundles, no grid | weak: pink cobble |
+| wolf_skull_front, wolf_skull_snout | bone_block side | brow ridges, deep sockets with a dim glint, nasal ridge; nostrils and two fangs | OK on the sheet, a few pixels in game |
+| wolf_skull_plaque | spruce planks | smoked red-brown flat boards, staggered butts, three bone pegs | OK |
+
+Tried and dropped in 13d: Voronoi cancellous mesh with cream walls (giraffe print), glossy globules with dark crevices (golden cobble), peach globules with speckle highlights, peach fat with a capillary (diagonal noise), butter drips (sandstone in game; the peach and caramel ramp fixed it), herringbone and waves (the 13c versions).
+
+Sheets: `docs/gallery/round13d-flesh-bone-before-after-1..2.png`; in game `docs/gallery/round13d-flesh-ingame-1..3.png`. Looked at and left alone: flesh_block, sinew_block, decor_hide, bone_totem_pole, decor_granite (context). Inferred, not tested: the three faces of 13c that this pass did not touch stay byte-identical (checked by running the generator twice).
+
+## Round 13c (20/12/2026): flesh, bone and organic (Implemented, Observed on sheets and in game)
+
+Owner direction: compare every texture of the family with vanilla one by one (bone_block, netherrack, nether wart, sculk, dripstone, honeycomb, coral) with my own eyes at 8x, 1:1 and as a 3x3 wall. `python tools/tex13_flesh.py [--out DIR] [name ...]` rewrites the 14 faces below; vanilla's bone block is four near tones in vertical bands, so the new bone faces are calm (two to four tones, one pixel joint, light from the upper left) and their identity is structure, not speckle.
+
+| Face | Counterpart | Structure | Verdict by eye |
+|---|---|---|---|
+| bone_mass | bone_block side | three tall ivory plates, ragged 1 px sutures | clean, reads as birch bark in game (weak) |
+| bone_mass_top | bone_block top | sutures across, lit rim and a ring | OK |
+| marrow_block | honeycomb, sandstone | five wavy butter ribbons | clean, reads as sandstone strata (weak) |
+| decor_bone | bone_block side | herringbone splints, lit edge, body, shade, gap | OK, loud as a wall |
+| gore_bone | bone_block side | long fine streaks, one blood run, for 1.5 to 3 px bars | OK |
+| gore_bone_charred | bone_block side | the same bone burnt in a ragged band, seamless | OK |
+| gore_flesh | nether wart, netherrack | raw muscle bands, one fat streak (no model uses it) | OK |
+| sinew_block_top | hay top, log top | octagonal rings of a wound tendon | clean, reads as a button (weak) |
+| wolf_skull_front, wolf_skull_snout | bone_block side | the face window of the trophy (x5..11 y4..10) and totem (y4..8): brow, blue sockets, nostril, teeth | OK on the sheet, tiny in game |
+| wolf_skull_plaque | spruce planks | three dark-oak boards of 5, 6, 5 px | OK |
+| scattered_bones | bone_block side | femur, rib arc, skull, soft ground shadow | OK, reads at once from above |
+| crypt_bones | netherrack | heap on dark earth: rib, two skulls, femur | OK |
+| skull_pile | bone_block side | three offset rows of skulls, jaw under the next row | OK, busy up close |
+
+Tried and dropped: Voronoi plates with bevel (read as paving), tall Voronoi plates (reptile skin), a bundle of shafts with knuckles (basket weave), nine cut shafts for the top (a perforated panel), pink bundle cells for the tendon top (cobble), lumpy marrow (tan cobble).
+
+Left alone (OK by eye): bone_stalactite, bone_stalagmite, flesh_growth, flesh_stalagmite, rib_bones, skull_spike, marrowlight, crypt_skull, crypt_bone_frame, skeleton_remains, vertebra_block, vertebra_block_top, ossuary_wall, bone_totem_pole, flesh_block, sinew_block, veined_flesh (weak: same bulge generator as flesh_block).
+
+Sheets: `docs/gallery/round13-flesh-bone-before-after-1..2.png` (before = 8be73164, now, vanilla); in game `docs/gallery/round13-flesh-ingame-1..3.png`.
+
+## Round 13b (20/12/2026): ten planks redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+Critic verdicts: bonewood bad, ghostwood bad, mournwood bad, decor_sable bad; thornwood, frostpine, rimewood, decor_oak, decor_mahogany, salon_plank_rough weak. My eye agreed on all ten (noise at 16 px, stripes, repeated accents, three woods on one stave recipe). `python tools/tex13_planks.py [--out DIR] [name ...]` (same generator, deterministic) now draws these ten with the CRISP engine; the other nine faces of round 13 are unchanged. Before = commit 14436e30.
+
+| Wood | Counterpart | Structure | Own mark |
+|---|---|---|---|
+| bonewood_planks | birch | 4 boards of 4 rows, wide knuckle ends | two marrow slits |
+| thornwood_planks | crimson, mangrove | boards of 3, 5, 4, 4 rows | one dark thorn spike out of a joint, one thorn knot |
+| ghostwood_planks | pale oak, birch | standing staves of 6, 3, 4, 3 px, butt joints | pale mist patches that start at each butt |
+| frostpine_planks | spruce | boards of 5, 6, 5 rows | every lit row is frost, one dark pine knot |
+| mournwood_planks | dark oak | boards of 6, 4, 6 rows, darker toward the joint | dark butt ends with no pale tail |
+| rimewood_planks | spruce | driftwood of 3, 5, 3, 5 rows | one long split, no white caps |
+| decor_oak | oak | standing staves of 5, 6, 5 px | one long lit run (polish) |
+| decor_mahogany | dark oak | beaded boards (lit bead, dark groove, body) | bead and groove |
+| decor_sable | dark oak | two wide lacquered boards, 7 and 9 rows | long fine grain lines |
+| salon_plank_rough | oak | wide hewn boards, 5, 5, 6 rows | two chips, three splits |
+
+Sheets: `docs/gallery/round13b-planks-before-after-1..2.png` (before, now, vanilla); in game `docs/gallery/round13b-planks-ingame-1..2.png`. Observed weak: ghostwood, thornwood (sparse lattice), mournwood, salon_plank_rough. Tried and dropped: diagonal planks for mournwood (read as twill fabric).
+
+## Round 13 (20/12/2026): planks without a repeating accent (Implemented, Observed on sheets and in game)
+
+Family "planks" (9 `*_planks` plus 6 decor woods; stairs and slabs reuse the PNGs). Method: each wood was set beside its vanilla counterpart at 10x and as a 5x5 wall (`python tools/tex13_wall.py OUT.png [--dir DIR] name:vanilla ...`), by eye first. Vanilla planks are four boards of four rows, a lit top row, a three-tone body in runs of one to four pixels, a dark joint row, end marks that never line up, and no repeating accent; round 12 painted one loud mark per wood and a wall showed a lattice of it. `tools/tex13_planks.py` samples rows with vanilla's counted weights and a flatter crimson-and-oak ramp (contrast scale per wood), and draws every accent within two tones of the board.
+
+| Wood | Counterpart | Structure | Accent now |
+|---|---|---|---|
+| bonewood_planks | birch | 4 boards of 4 rows | two tone-ring knots, one marrow streak |
+| thornwood_planks | crimson, mangrove | irregular 3, 5, 4, 4 | two thorn knots in the same red |
+| cinderwood_planks | dark oak | irregular 4, 3, 5, 4 | burnt-through joints, one dull ember |
+| ghostwood_planks | pale oak | vertical staves 3, 5, 2, 4, 2 px | five pixels leaning teal (16 percent) |
+| dunecypress_planks | acacia, oak | wide boards 5, 5, 6 | two short wind checks |
+| frostpine_planks | spruce | boards 5, 6, 5 | pale rime on two lit rows, in-tone knot |
+| glasswillow_planks | warped, bamboo | 4 boards, two joints bow one pixel | one long glassy lit run |
+| mournwood_planks | mangrove | vertical staves 3, 5, 4, 4 px | one darker weeping streak |
+| rimewood_planks | spruce, oak | driftwood 3, 5, 3, 5 | long scratches, two frost caps |
+| decor_oak_boards, decor_oak, decor_mahogany_boards, decor_mahogany, decor_sable, salon_plank_rough | oak, mangrove, dark oak | boards lie, panels stand | none |
+
+Sheets: `docs/gallery/round13-planks-before-after.png`, `docs/gallery/round13-decor-planks-before-after.png`; in game `docs/gallery/round13-planks-ingame-1..3.png`. Observed weak (also in `docs/EYE_LEDGER.csv`): thornwood, cinderwood, frostpine, rimewood, salon_plank_rough. Left alone: crypt_wood, coffin_vesper_plank, coffin_pine_plank, the nine doors and trapdoors.
+
 ## Round 12h (19/12/2026): stone redrawn after a critic review (Implemented, Observed on sheets and in game)
 
 `python tools/tex12_stone.py [--out DIR] [name ...]` (same generator as 12g, deterministic). Before = commit aaedc112. Sheet: `docs/gallery/round12-stone2-before-after.png`; in game `docs/gallery/round12-stone2-ingame-dark.png` and `round12-stone2-ingame-veined.png`.

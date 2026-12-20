@@ -50,6 +50,62 @@ First time the mod was run on a dedicated server and with two real clients. Same
 - Raid march against a real player home, Nemesis plates over a Nemesis entity, quest accept and turn-in through the dialogue UI, Hall oaths of Bob, the Seat fights, Hunter forms, and most of the 24 art effects on a second client's screen: only one art and one form were watched on the other client.
 - Heap behaviour after hours: after removing the forceloads and a full GC the live set stayed near 1.2 to 1.6 GB (4 GB heap), but only over about 30 minutes.
 - Input to the clients was sent with synthetic key and mouse events (`user32`) and screenshots were taken with `PrintWindow` of the game windows only.
+## Texture round 13b glass: six faces redrawn after a critic review (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13b-glass-before-after-1..2.png`): moonhowl no longer sits on bjorn's or nightblade's blue; the dawn pane reads as a sunrise, the vesper pane as a glowing lancet apart from cinder, draugr's lantern is no longer bloodmaw's colour, thornhide's lantern shows a lit bud.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13b-glass-ingame-1..2.png`): the moonhowl wolf reads over white and black concrete beside lilin, nightblade and bjorn; the draugr and thornhide lanterns glow beside vanilla lanterns.
+- [ ] Still to test: the salon dawn and vesper panes in a lit and an unlit street lamp, hearth or armour stand; a shader pack reading the two new lantern `_s` maps.
+- [x] Reproducible: `python tools/tex13_glass.py` twice gives identical PNGs; `python tools/check.py` passes.
+
+## Texture round 13 glass: faction windows, salon and lantern glass, mirrors (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13-glass-*.png`): every faction window has its own emblem and tint; none of the 14 shares a silhouette; the salon panes have eight different lead patterns; the mirror shows three clean bands and no dither.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-glass-ingame-1..5.png`): the emblems read over white and black concrete next to vanilla stained glass, the translucent field lets the background through, the mirror glass reads as silver glass beside clear glass.
+- [x] `python tools/check.py` passes (stained faces: at least 40 percent of the pixels at alpha 60 to 135, none above 200).
+- [x] Reproducible: `python tools/tex13_glass.py` twice gives identical PNGs.
+- [ ] Salon lamp panes lit and dark in a street lamp, forge hearth, armour stand and lamp upper halves (small uv crops: the lead patterns may be cut off).
+- [ ] Faction windows as panes (the pane model shows the face on a 2 pixel thick slab; the edge strip is the new two column strip) in a real building of each society, at night with torches behind, and in a lancet window with a stone frame.
+- [ ] Lantern panes at close range on all 13 lanterns, standing and hanging; confirm the glow pixels still sit on the emission map in a labPBR shader pack.
+- [ ] `_s` maps of the 14 stained glass faces (new: alpha 120 on the emblem, 190 on its core) in a shader pack; vanilla rendering ignores them.
+- [ ] Mirror glass panes and the salon mirror in a room (vesper standing mirror, pale wall mirror, vanity).
+
+## Texture round 13d: eleven flesh and bone faces redrawn (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13d-flesh-bone-before-after-1..2.png`): none of the eleven faces shows a lone speckle, a gradient or a row of identical dashes; the walls tile without a seam.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13d-flesh-ingame-1..3.png`): bone_mass reads as stacked bones, marrow_block as peach fat with drips (no longer sandstone), bone_mass_top and sinew_block_top from above as cut bone ends and pink cobble.
+- [x] Reproducible: `python tools/tex13_flesh.py` twice gives identical PNGs and leaves scattered_bones, crypt_bones and skull_pile unchanged.
+- [ ] Wolf skull trophy and bone totem up close: the new face (brow, dim glints), muzzle (nostrils, fangs) and the smoked plaque with bone pegs.
+- [ ] gore_bone and gore_bone_charred on the bone campfire logs, ribcage, bone pile and gibbet (thin bars, automatic uv).
+- [ ] decor_bone on the ashen bone table, bookcase and chandelier in a lit room; marrow_block and bone_mass inside Gehena fang geodes in a natural world.
+- [ ] gore_flesh has no model: confirm it is unused before spending more time on it.
+
+## Texture round 13c: flesh, bone and organic (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13-flesh-bone-before-after-1..2.png`): the 14 redrawn faces have a clear structure with no lone speckle; the 3x3 walls of the full-block faces tile without a seam (gore_bone_charred was a plaid before).
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-flesh-ingame-1..3.png`): skull_pile reads as a skull wall, scattered_bones from above reads as bones at once; bone_mass reads as pale bark, marrow_block as sandstone and sinew_block_top as a pink button (weak).
+- [x] Reproducible: `python tools/tex13_flesh.py` twice gives identical PNGs.
+- [ ] Wolf skull trophy and bone totem up close: the new face window (brow, blue glints, nostril, teeth) on the real models (only a few pixels in the capture).
+- [ ] gore_bone on the ribcage, bone pile, bone campfire and gibbet models (thin bars, automatic uv) and gore_bone_charred on the campfire logs.
+- [ ] crypt_bones on the sarcophagus interior and open sarcophagus; decor_bone on the ashen bone table, bookcase and chandelier in a lit room.
+- [ ] Gehena fang geodes (marrow_block inside bone_mass) in a natural world.
+
+## Texture round 13b: ten planks redrawn (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13b-planks-before-after-1..2.png`): a 5x5 wall of each of the ten reads as planks (clear 1 px joint, calm body, short end marks), no dashes or dot grid, no wallpaper stripes except the deliberate standing staves of ghostwood and decor_oak.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13b-planks-ingame-1..2.png`): the six planks plus thornwood stairs and mournwood slab beside vanilla planks; frostpine reads as icy spruce, rimewood as clean grey driftwood, thornwood shows its dark spike, ghostwood still reads a little as birch bark.
+- [x] Reproducible: `python tools/tex13_planks.py` twice gives identical PNGs and leaves the nine other round 13 faces unchanged.
+- [ ] Decor woods (decor_oak, decor_mahogany, decor_sable) and salon_plank_rough on furniture, pews, bookcases and salons in game (not shot).
+- [ ] A bone, thorn, ghost or mourn house wall at distance and in torch light.
+
+## Texture round thirteen: planks (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13-planks-before-after.png`, `round13-decor-planks-before-after.png`): a 5x5 wall of each of the nine planks shows no lattice of pale ticks, wisps, embers or caps; boards read as four clean rows with a 1 px joint.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-planks-ingame-1..3.png`): the nine planks and stairs and slabs of bonewood, thornwood and ghostwood beside birch, crimson, pale oak, dark oak, acacia, spruce, warped, mangrove and cherry; bone, dunecypress, glasswillow and mournwood read as wood, thornwood reads as crimson planks in another red, rimewood reads as driftwood, frostpine as blue stone brick at a distance.
+- [x] Reproducible: `python tools/tex13_planks.py` run twice gives identical PNGs.
+- [ ] Walk a bone, thorn, cinder, ghost or rime house and confirm the walls do not show a lattice in torch light and at distance.
+- [ ] Furniture built on the decor woods (decor_oak and decor_mahogany staves, decor_sable, decor_*_boards, salon_plank_rough) in the chapel pews, bookcases and salons: they were not shot in game.
+- [ ] The nine doors and trapdoors beside the new planks (the door art was not redrawn and the planks changed mean colour by a few percent).
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
 
 ## OpenAI item icons (19/12/2026)
 
@@ -1326,3 +1382,24 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Braziers, pinnacles and furniture that use the redrawn metal and wood: the in-game shot only shows them small.
 - [ ] strigoi and vesper inlays at 1:1 in a real floor (judged weak in the shot).
 - [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
+## Textures round 13: metal and minerals (20/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-metal-ingame-1..4.png`): the blood cauldron, sanguine anvil, silver, moonsteel, vermilion and raw silver blocks beside vanilla iron_block, anvil and copper; the five crystal blocks beside amethyst_block and quartz; the five clusters beside amethyst clusters; the braziers, lanterns, candlestick, chandelier and banner that use the redrawn court and decor metals.
+- [x] Reproducible: `python tools/tex13_metal.py` run twice gives the same PNGs.
+- [ ] Fill the blood cauldron to the three levels and look at the blood layer, the hoops and the drop from the side and from above (only the empty cauldron was shot).
+- [ ] Place and use a sanguine anvil, check the base, pillar and striking face UV with the new body and top.
+- [ ] The crystal blocks at night: glow and `_s` tiers with and without a shader pack; the ruby cluster's pulse animation.
+- [ ] The court metals on braziers, lanterns, pinnacles and banners at 1:1, and decor_brass, decor_gold, decor_iron on chandeliers and candlesticks (they are material swatches and were only seen small).
+- [ ] Judge pale_crystal_block (bark or bamboo?), vermilion_block (ball pit?) and raw_silver_block on a built wall; redraw if they stay weak.
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
+## Textures round 13e: metal and minerals after a critic review (20/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-metal2-ingame-1..4.png`): raw silver, vermilion, rime, void, vein and ember blocks, the cauldron and the anvil beside vanilla iron, copper, raw iron, packed ice, amethyst, magma and gold blocks, the vein cluster beside amethyst clusters.
+- [x] Reproducible: `python tools/tex13_metal.py` run twice gives the same PNGs; only the 13 faces and the `_s`, `_glow`, `_glow_s` of the crystal blocks changed.
+- [ ] strigoi_court_metal on a strigoi brazier and pinnacle, decor_brass on candlesticks and chandeliers, decor_bronze on bjorn sconces and lanterns, gore_iron on the gibbet cage, meat hook and bloodied altar at 1:1 (the capture showed them tiny).
+- [ ] The glow of the rime, void, vein and ember blocks at night, with and without a shader pack; the vein cluster pulse.
+- [ ] Judge vein_crystal (coral?) and vein_crystal_block (meat?) on a built wall; redraw if they stay weak.
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
