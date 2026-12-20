@@ -524,9 +524,9 @@ def install(DECO):
 
 import castle_maren  # noqa: E402
 import dungeon_rich  # noqa: E402
-ZONES = dict(crimson_castle=castle_maren.dress, gallows_fort=lambda t, P: dungeon_rich.enrich(t, P, 'gallows_fort'), plague_asylum=lambda t, P: dungeon_rich.enrich(t, P, 'plague_asylum'), werewolf_den=lambda t, P: __import__('rich_werewolf_den').dress(t, P), black_cathedral=black_cathedral, bone_basilica=bone_basilica, void_cathedral=void_cathedral, drowned_abbey=drowned_abbey, ivory_colossus=ivory_colossus)
+ZONES = dict(crimson_castle=castle_maren.dress, gallows_fort=lambda t, P: dungeon_rich.enrich(t, P, 'gallows_fort'), plague_asylum=lambda t, P: dungeon_rich.enrich(t, P, 'plague_asylum'), werewolf_den=lambda t, P: __import__('rich_werewolf_den').dress(t, P), blood_citadel=lambda t, P: dungeon_rich.enrich(t, P, 'blood_citadel'), black_cathedral=black_cathedral, bone_basilica=bone_basilica, void_cathedral=void_cathedral, drowned_abbey=drowned_abbey, ivory_colossus=ivory_colossus)
 import dungeon_rooms  # noqa: E402,F401  registers the authored rooms in OVERRIDE
-LIGHT_MIN = {'crimson_castle': 6, 'gallows_fort': 5, 'plague_asylum': 5, 'werewolf_den': 5}      # structures whose rooms must reach this block light everywhere (the rest only avoid level 0)
+LIGHT_MIN = {'crimson_castle': 6, 'gallows_fort': 5, 'plague_asylum': 5, 'werewolf_den': 5, 'blood_citadel': 5}      # structures whose rooms must reach this block light everywhere (the rest only avoid level 0)
 SOUL = {'catacomb', 'asylum', 'flesh', 'void', 'glacial'}
 FURN = re.compile(r'(chair|armchair|stool|(^|_)bench|settle|(^|_)pew|throne|sofa|couch|(^|_)table|desk|(^|_)bed($|_)|barrel|wardrobe|(^|_)shelf|bookcase|bookshelf|'
                   r'cabinet|crate|lectern|piano|coffin|sarcophag|fireplace|cauldron|anvil|statue|(^|_)rack|mirror|clock|brazier|altar|hutch|bedroll|(^|_)cot$|'

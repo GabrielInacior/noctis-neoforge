@@ -30,6 +30,7 @@ final class CastleWalk {
   static volatile boolean done;
   static final List<View> VIEWS = Collections.synchronizedList(new ArrayList<>());
   static int t0 = -1;
+  static volatile ServerLevel TARGET;
 
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = true;
@@ -56,7 +57,7 @@ final class CastleWalk {
         Showcase.run(mc, p -> {
           p.getAbilities().flying = true;
           p.onUpdateAbilities();
-          p.teleportTo(p.level(), v.x(), v.y(), v.z(), Set.of(), v.yaw(), v.pitch(), true);
+          p.teleportTo(TARGET != null ? TARGET : (ServerLevel) p.level(), v.x(), v.y(), v.z(), Set.of(), v.yaw(), v.pitch(), true);
         });
       if (ph == 75) Showcase.shot(mc, "castlewalk_" + v.name());
     }
@@ -64,7 +65,8 @@ final class CastleWalk {
 
   static void prepare(net.minecraft.server.level.ServerPlayer p) throws Exception {
     var srv = p.level().getServer();
-    ServerLevel level = srv.getLevel(net.minecraft.world.level.Level.OVERWORLD);
+    ServerLevel level = srv.getLevel(GenScan.env("NOCTIS_WALK_DIM", "overworld").equals("nether") ? net.minecraft.world.level.Level.NETHER : net.minecraft.world.level.Level.OVERWORLD);
+    TARGET = level;
     var cmd = srv.getCommands();
     var src = srv.createCommandSourceStack();
     cmd.performPrefixedCommand(src, "gamerule advance_time false");
