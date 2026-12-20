@@ -1,5 +1,16 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 15: planks, court ashlars, stone faces (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round15-planks-sheet-1..2.png`, `-ashlar-sheet-1..2.png`, `-stone-sheet.png`, before-after tiled 3 x 3): ten planks with different structure, 12 court ashlars with 12 different bonds and no plaque, six stone faces without a frame; compared one by one beside polished_andesite, stone_bricks, quartz, calcite, oak, spruce, birch, dark oak and pale oak.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round15-planks-ingame.png`, `round15-stone-ingame.png`, view mirrored): six planks beside vanilla; mirrorstone and polished_nightstone as full cubes.
+- [x] Reproducible: `python tools/tex15_planks.py`, `tex15_ashlar.py` and `tex15_stone.py` twice give identical PNGs. `python tools/check.py`, `i18n_check.py` (pt_br 0 errors), `guide_check.py` and `./gradlew build` pass.
+- [x] Measured: `tools/tex_edges.py` 130 to 114 framed; all redrawn faces not framed; `tools/compare.py` blocks PASS 487, items PASS 405 (28 faces of this round: 5 PASS).
+- [ ] Court ashlars on a real pinnacle, brazier and bjorn pillar at 1:1 in a hall (only the small models show them; judged on sheets).
+- [ ] Decor woods (oak, mahogany, sable) on a dining table, pew and library shelf; salon_plank_rough has no model.
+- [ ] A thorn, frost, rime, ghost, mourn and bone house wall at distance and in torch light; ghostwood is the weakest.
+- [ ] A floor or wall of crypt_slab and decor_marble laid in a crypt and a chapel (vein repeat at 16 px); howl_stone bottom is hidden from the side.
+
 ## Round 14: blocks that join (20/12/2026, branch wt/edges)
 
 - **Implemented:** 40 textures redrawn so a floor, wall or ceiling of them joins instead of showing a grid of frames (12 court inlays, 8 carpets, 4 hall runners, 8 library walls, bloodstone and sunstone blocks, vesper lamp, pact altar, blood press, runeforge top and side, vesper tracery). Audit tool `tools/tex_edges.py`, use map `tools/tex_uses.py`. Details in CHANGELOG.md and docs/BLOCK_TEXTURES.md.
