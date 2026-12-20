@@ -197,6 +197,21 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13g glass (20/12/2026): six faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+The critic rejected six faces of the 13 glass round; my eye agreed with all (see CHANGELOG). `python tools/tex13_glass.py [--out DIR] [name ...]` redraws them. Before = 70ff2a77.
+
+| Face | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| moonhowl_stained_glass (+ pane top, `_s`) | blue, light gray stained glass | pale lilac-silver pane (#908cc2), a flat cream full moon, a dark navy wolf's head in front (ears up, moon coloured eyes, dark nose) | OK in a wall; at 1:1 a fox or bat mask |
+| salon_dawn_glass | glass, sea lantern | sunrise: half sun, lead ring and horizon, six ray wedges (bright, dim) split by lead lines, reflection glass below | OK |
+| salon_dawn_glass_off | tinted glass | smoke of the lit pane; the rays and horizon stay | weak: dull olive |
+| salon_vesper_glass, `_off` | glass, redstone lamp | wine glass (#8a2640), gold lancet glow in three steps, lead outline, gilt frame | OK |
+| draugr_lantern_glass, `_s` | lantern, soul lantern, shroomlight | charcoal pane, a tall flame over an ember bed with a small side flame | OK |
+| thornhide_lantern_glass, `_s` | lantern, sea lantern | green pane, a lit bud with core, thorned stem and two leaves | OK; the leaves are faint |
+
+Tried and dropped: the moon with a wolf in profile (a blob), a plain moon with one crater (kept simple), a dawn disc with a dashed rim (a cookie). Sheets: `docs/gallery/round13b-glass-before-after-1..2.png`; in game `docs/gallery/round13b-glass-ingame-1..2.png`. Inferred, not tested: stained glass panes and lanterns take the textures by model, so no model changed; the emission maps of the two lanterns follow the new flame shapes.
+
 ## Round 13 glass (20/12/2026): faction windows, salon and lantern glass, mirrors (Implemented, Observed on sheets and in game)
 
 `python tools/tex13_glass.py [--out DIR] [name ...]` writes 74 PNGs. Vanilla's craft: stained glass is one flat dye in RGB with its look in the alpha plane (field 102, frame 163, gleam 155) and a clean one pixel frame; its pane edge is a two column strip at alpha 230. Before = bc793834.

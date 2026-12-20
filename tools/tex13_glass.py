@@ -189,17 +189,20 @@ def m_lilin(u, v):
     return None
 
 
-def m_moonhowl(u, v):
-    """A full moon with soft craters inside a broken halo of eight arcs."""
-    r, a = math.hypot(u, v), math.atan2(v, u)
-    if r < 4.0:
-        for cx, cy, cr in ((-1.5, -1.4, .85), (1.6, .8, 1.05), (-.9, 2.0, .7)):
-            if math.hypot(u - cx, v - cy) < cr:
-                return "c"
-        return "#"
-    if 4.9 <= r < 5.9 and ang_near(a, CARD + DIAG, .3):
-        return "#"
-    return None
+MOONHOWL = [  # a wolf's head, front on, ears up, in front of a full moon (the moon is the accent 'o', flat, no craters; the eyes are moon coloured)
+    "............",
+    "....oooo....",
+    "..#oooooo#..",
+    ".o##oooo##o.",
+    ".o###oo###o.",
+    ".o########o.",
+    ".o#o####o#o.",
+    ".oo######oo.",
+    ".ooo#xx#ooo.",
+    "..ooo##ooo..",
+    "....o##o....",
+    "............",
+]
 
 
 NIGHTBLADE = [  # two daggers crossed, tips up: a two pixel blade, a crossguard bar and a jewelled pommel each
@@ -273,7 +276,7 @@ def m_grave(u, v):
 
 
 MOTIF = dict(arcanum=m_arcanum, bjorn=BJORN, bloodmaw=m_bloodmaw, dawn=m_dawn, draugr=m_draugr, frost=m_frost, gunwarden=m_gunwarden, lilin=m_lilin,
-             moonhowl=m_moonhowl, nightblade=NIGHTBLADE, strigoi=m_strigoi, thornhide=m_thornhide, vesper=m_vesper, grave=m_grave)
+             moonhowl=MOONHOWL, nightblade=NIGHTBLADE, strigoi=m_strigoi, thornhide=m_thornhide, vesper=m_vesper, grave=m_grave)
 
 # field F, emblem E, accent A
 PAL = dict(
@@ -285,7 +288,7 @@ PAL = dict(
     frost=("#62acdc", "#f6fcff", "#aae6ff"),
     gunwarden=("#7a5634", "#d6ba80", "#f08028"),
     lilin=("#9442d6", "#ecdcff", "#ffe896"),
-    moonhowl=("#5c6cb2", "#e2e6f8", "#ffffff"),
+    moonhowl=("#908cc2", "#2a2858", "#fff6cc"),
     nightblade=("#403696", "#ced4e6", "#d62840"),
     strigoi=("#8a963a", "#eae4c0", "#be1e28"),
     thornhide=("#2c803c", "#a8e254", "#ecfaaa"),
@@ -386,7 +389,7 @@ HOUSE = dict(  # g1 .. g5 as the lit panes carried them (salon_kit.glass): the f
     pale=("#717185", "#a7b1cb", "#cfe0ff", "#e3e9f2", "#f5f2e6"),
     penitent=("#88692e", "#cda43e", "#ffd04a", "#ffe089", "#ffeec2"),
     thorn=("#882945", "#cd3c64", "#ff4a7a", "#ff92a5", "#ffd4cc"),
-    vesper=("#88522f", "#cd7f40", "#ffa04c", "#ffc48a", "#ffe5c2"),
+    vesper=("#a67a34", "#8a2640", "#ffb43c", "#ffd27a", "#fff0c4"),
 )
 C = 7.5
 
@@ -413,13 +416,24 @@ def salon_pattern(h, x, y, d, th):
                     return 1
         sec = int(((deg + 170) % 360) // 60) % 2
         return max(2, base - 1) if (d >= 2.0 and sec) else base
-    if h == "dawn":       # a sunburst: eight wedges, the odd ones a step dimmer, a lead ring
-        if 6.0 <= d < 6.9:
-            return 1
-        wedge = int(((math.degrees(th) + 360 + 11.25) % 360) // 22.5)
-        if d >= 2.6 and wedge % 2:
-            return max(2, base - 1)
-        return base
+    if h == "dawn":       # a sunrise: a half sun on a lead horizon, a fan of six rays (bright and dim wedges split by lead), dim glass below
+        hy = 10
+        if y == hy:
+            return 0
+        if y > hy:
+            return 3 if 6 <= x <= 9 and y <= hy + 2 else 2   # the sun's reflection
+        dx, dy = x - C, hy - y
+        r = math.hypot(dx, dy)
+        if r < 3.4:
+            return 5
+        if r < 4.3:
+            return 0
+        deg = math.degrees(math.atan2(dy, dx))              # 0 .. 180
+        for edge in (30, 60, 90, 120, 150):
+            if abs(deg - edge) * math.pi / 180 * r < 0.62:
+                return 0
+        wedge = int(deg // 30)
+        return 4 if wedge % 2 == 0 else 3
     if h == "thorn":      # a crown of thorns: a lead ring with eight spikes pointing out to the frame
         if abs(d - 4.2) < 0.62:
             return 0
@@ -483,12 +497,48 @@ def salon_off(h):
 
 
 # ================================================================================================================ lantern glass (16 x 16)
+# Two lanterns whose flame was too small or too close to a sibling to read (round 13b): a new flame shape and tones, written with their own _s emission map
+# (the emission is exactly the halo, light and core pixels of the shape: alpha 150, 210, 254, as finish_p6b.lantern6 wrote them).
+OWN = dict(
+    draugr=(   # a grave candle: a tall flame over a bed of embers, on a charcoal glass (the old pane was the same red-orange as bloodmaw's)
+        ["....h.....",
+         "...h#h....",
+         "...h#h..h.",
+         "..h###h.#h",
+         "..h#o#hh#h",
+         ".h#ooo#h#h",
+         ".h##o###h.",
+         "h##o###o#h",
+         ".hhhhhhhh.",
+         ".........."],
+        ("#4a4038", "#c25a1c", "#ffa24a", "#ffe8b0")),
+    thornhide=(   # a glowing briar bud: a lit bloom on a thorned stem with two leaves
+        ["....hh....",
+         "...h##h...",
+         "..h#oo#h..",
+         "..h#oo#h..",
+         "...h##h...",
+         ".hh..hh.h.",
+         "h##h.h.h#h",
+         ".h#h##h#h.",
+         "..hh.hhh..",
+         "....hh...."],
+        ("#2c6a28", "#5ab43c", "#aaf070", "#f0ffd8")),
+)
+
+
+def lantern_spec(f):
+    from finish_p6b import SHAPES, PAL as LP
+    if f in OWN:
+        return OWN[f]
+    return SHAPES[f], LP[f]
+
+
 def lantern(f):
     """The pane of a faction lantern: calm glass, four steps of halo hugging the flame it burns, a bevelled frame.  The flame pixels (halo, light, core)
-    are exactly the emission map the lantern already has, so the _s companion is not touched."""
-    from finish_p6b import SHAPES, PAL as LP
-    shape = SHAPES[f]
-    glass, halo, light, core = (hx(c) for c in LP[f])
+    are exactly the emission map the lantern already has, so the _s companion is not touched (except for the two flames in OWN, see lantern_map)."""
+    shape, pal = lantern_spec(f)
+    glass, halo, light, core = (hx(c) for c in pal)
     flame = [(rx + 3, ry + 3) for ry, row in enumerate(shape) for rx, ch in enumerate(row) if ch != "."]
     a = np.zeros((16, 16, 4), np.uint8)
     for y in range(16):
@@ -512,6 +562,17 @@ def lantern(f):
             elif ch == "o":
                 a[ry + 3, rx + 3, :3] = u8(core)
     return a
+
+
+def lantern_map(f):
+    shape, _ = lantern_spec(f)
+    s = np.zeros((16, 16, 4), np.uint8)
+    s[..., 0], s[..., 1] = 120, 10
+    for ry, row in enumerate(shape):
+        for rx, ch in enumerate(row):
+            if ch != ".":
+                s[ry + 3, rx + 3, 3] = {"h": 150, "#": 210, "o": 254}[ch]
+    return s
 
 
 LANTERNS = "arcanum bjorn bloodmaw dawn draugr frost gunwarden lilin moonhowl nightblade strigoi thornhide vesper".split()
@@ -579,6 +640,8 @@ def specs():
     out["mirror_glass_pane_top"] = mirror_pane_top
     for f in LANTERNS:
         out[f"{f}_lantern_glass"] = (lambda f=f: lantern(f))
+    for f in OWN:
+        out[f"{f}_lantern_glass_s"] = (lambda f=f: lantern_map(f))
     for h in HOUSE:
         out[f"salon_{h}_glass"] = (lambda h=h: salon(h))
         out[f"salon_{h}_glass_off"] = (lambda h=h: salon_off(h))

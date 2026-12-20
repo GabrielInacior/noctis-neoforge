@@ -1089,3 +1089,23 @@ block,vanity_mirror_glass,weak,"round 13 glass: looked at beside glass and gold_
 block,vanity_mirror_front,OK,"round 13 glass: looked at beside dark_oak_planks; not glass at all, a dresser front with two drawers and brass knobs, clean bevels; left alone",2026-12-19
 block,gloomglass,weak,round 13 glass: looked at beside obsidian and crying_obsidian; Gehena's obsidian in mauve-black with pale scratches and a lit tile border; reads as smoked glass but the border draws a grid on a wall and the scratches are sparse; not redrawn,2026-12-19
 block,weeping_gloomglass,OK,"round 13 glass: looked at beside crying_obsidian and obsidian; black with crimson tears that glow, its own look (not purple speckle); the tears repeat on a wall; left alone",2026-12-19
+block,moonhowl_stained_glass,OK,"round 13b: redrawn; beside blue and light_gray_stained_glass and next to bjorn, nightblade, lilin: pale lilac-silver pane, a flat cream moon and a navy wolf head front on; clean, own tint; at 1:1 a fox or bat mask, a wolf in the wall and in game",2026-12-20
+block,moonhowl_stained_glass_pane_top,OK,"round 13b: retuned to the lilac-silver pane beside blue_stained_glass_pane_top; two columns at alpha 230, four near tones",2026-12-20
+block,moonhowl_stained_glass_s,OK,"round 13b: emission map follows the wolf and moon shape (alpha 120 body, 190 core)",2026-12-20
+block,salon_dawn_glass,OK,"round 13b: redrawn; beside glass and sea lantern: a sunrise, half sun on a lead horizon, six ray wedges split by lead, dim reflection below; no longer a button of rings",2026-12-20
+block,salon_dawn_glass_off,weak,"round 13b: smoke of the sunrise beside tinted glass; the rays and horizon read, but the smoked gold is a dull olive",2026-12-20
+block,salon_vesper_glass,OK,"round 13b: redrawn; beside glass and redstone_lamp: gold lancet glow in three steps in wine glass with a gilt frame; reads as a lit lamp and is apart from salon_cinder_glass",2026-12-20
+block,salon_vesper_glass_off,OK,"round 13b: smoke of the new lit pane beside tinted glass; the lancet stays readable in a dark wine tint",2026-12-20
+block,draugr_lantern_glass,OK,"round 13b: redrawn; beside lantern, soul_lantern and shroomlight: charcoal pane, tall flame over an ember bed and a small side flame; no longer bloodmaw's red-orange",2026-12-20
+block,draugr_lantern_glass_s,OK,"round 13b: emission map from the new flame shape (150 halo, 210 light, 254 core)",2026-12-20
+block,thornhide_lantern_glass,OK,"round 13b: redrawn; beside lantern and sea_lantern: green pane, a lit bud with a core, a thorned stem and two leaves; clearly lit, the leaves are faint at 1:1",2026-12-20
+block,thornhide_lantern_glass_s,OK,"round 13b: emission map from the new bud shape (150 halo, 210 light, 254 core)",2026-12-20
+block,bjorn_stained_glass,OK,"round 13b: looked at as the neighbour of moonhowl beside blue_stained_glass; rune blue with a bone paw, left alone",2026-12-20
+block,nightblade_stained_glass,OK,"round 13b: looked at as the neighbour of moonhowl beside blue_stained_glass; indigo with crossed daggers, left alone",2026-12-20
+block,lilin_stained_glass,OK,"round 13b: looked at beside purple_stained_glass and moonhowl; violet with a crescent and star, left alone",2026-12-20
+block,bloodmaw_lantern_glass,OK,"round 13b: looked at beside draugr_lantern_glass and lantern; orange-red with a two tongue flame, left alone",2026-12-20
+block,strigoi_lantern_glass,OK,"round 13b: looked at beside thornhide_lantern_glass and lantern; olive with a lightning-like flame, left alone",2026-12-20
+block,dawn_lantern_glass,OK,"round 13b: looked at beside sea_lantern; gold with a star flame, left alone",2026-12-20
+block,salon_cinder_glass,OK,"round 13b: looked at beside salon_vesper_glass and glass; orange radial with cracks, left alone",2026-12-20
+block,salon_thorn_glass,OK,"round 13b: looked at beside salon_dawn_glass; rose crown of thorns, left alone",2026-12-20
+block,salon_penitent_glass,OK,"round 13b: looked at beside salon_dawn_glass; gold glow with a cross, left alone",2026-12-20

@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 13b glass: six faces redrawn after a critic review (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13b-glass-before-after-1..2.png`): moonhowl no longer sits on bjorn's or nightblade's blue; the dawn pane reads as a sunrise, the vesper pane as a glowing lancet apart from cinder, draugr's lantern is no longer bloodmaw's colour, thornhide's lantern shows a lit bud.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13b-glass-ingame-1..2.png`): the moonhowl wolf reads over white and black concrete beside lilin, nightblade and bjorn; the draugr and thornhide lanterns glow beside vanilla lanterns.
+- [ ] Still to test: the salon dawn and vesper panes in a lit and an unlit street lamp, hearth or armour stand; a shader pack reading the two new lantern `_s` maps.
+- [x] Reproducible: `python tools/tex13_glass.py` twice gives identical PNGs; `python tools/check.py` passes.
+
 ## Texture round 13 glass: faction windows, salon and lantern glass, mirrors (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round13-glass-*.png`): every faction window has its own emblem and tint; none of the 14 shares a silhouette; the salon panes have eight different lead patterns; the mirror shows three clean bands and no dither.
