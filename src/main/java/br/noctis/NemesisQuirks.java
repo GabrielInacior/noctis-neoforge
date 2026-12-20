@@ -156,6 +156,16 @@ final class NemesisQuirks {
         case YOU_KILLED_KIN -> T.tr("They are here because you killed one of their own on day %s.", day);
         case BETRAYED -> T.tr("They are here because you betrayed them on day %s.", day);
         case FAVOUR -> T.tr("They are here because of the favour you did them on day %s.", day);
+        case STOLE_FROM -> T.tr("They are here because you stole from their clan on day %s.", day);
+        case KILLED_FRIEND -> T.tr("They are here because they killed your companion on day %s, and want the rest.", day);
+        case BROKE_PROMISE -> T.tr("They are here because you broke your word to them on day %s.", day);
+        case USED_SILVER -> T.tr("They are here because you cut them with silver on day %s.", day);
+        case USED_FIRE -> T.tr("They are here because you set them alight on day %s.", day);
+        case USED_GARLIC -> T.tr("They are here because you turned garlic against them on day %s.", day);
+        case DECLINED -> T.tr("They are here because you refused their challenge on day %s.", day);
+        case HONOURED -> T.tr("They are here because you beat them fairly on day %s, and they want a second bout.", day);
+        case BRIBED -> T.tr("They are here because you bought them off on day %s, and the price has gone up.", day);
+        case BLACKMAILED -> T.tr("They are here because you held their secret over them on day %s.", day);
       };
     }
     if (owner == n.faction) return T.tr("They are here because you are walking on their ground.");

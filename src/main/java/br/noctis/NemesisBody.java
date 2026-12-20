@@ -83,7 +83,8 @@ final class NemesisBody {
     long graceUntil, rashUntil, wildUntil, guardUntil, avengeUntil;
     int called, fed;
     final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim;
-    long born, lastFight, leaveAt = -1, stepAt, snareAt, snareDue, missing;
+    long born, lastFight, leaveAt = -1, stepAt, snareAt, snareDue, missing, barkAt;
+    String lastBark = "";
     double snareX, snareZ;
     boolean engaged, parleyed, revealed, rushed;
     int calls;
@@ -114,20 +115,20 @@ final class NemesisBody {
   /** The name over its head: rank and name in the colour of its faction, with what the renderer needs in the insertion. */
   static Component title(Rec n) {
     var inner = Component.empty().append(Nemesis.rankName(n.bloc(), n.rank)).append(" ").append(n.name);
-    String ins = INSERT + n.faction + ":" + n.rank + ":" + n.scars + ":" + (n.seed & 0xffff) + ":" + (n.traits & 0xfff);
+    String ins = INSERT + n.faction + ":" + n.rank + ":" + n.scars + ":" + (n.seed & 0xffff) + ":" + (n.traits & 0xfff) + ":" + NemesisPersona.look(n);
     return T.col(Denizens.FACTIONS[n.faction].color(), inner).withStyle(s -> s.withInsertion(ins));
   }
 
-  /** {faction, rank, scars, seed, traits} from a name made by {@link #title}, or null. */
+  /** {faction, rank, scars, seed, traits, look} from a name made by {@link #title}, or null. {@code look} packs the scar sites, the sash and the trophies (NemesisPersona#look). */
   static int[] look(Component name) {
     if (name == null) return null;
     var ins = name.getStyle().getInsertion();
     if (ins == null || !ins.startsWith(INSERT)) return null;
     var parts = ins.substring(INSERT.length()).split(":");
-    if (parts.length != 5) return null;
-    var out = new int[5];
+    if (parts.length != 6) return null;
+    var out = new int[6];
     try {
-      for (int i = 0; i < 5; i++) out[i] = Integer.parseInt(parts[i]);
+      for (int i = 0; i < 6; i++) out[i] = Integer.parseInt(parts[i]);
     } catch (NumberFormatException e) {
       return null;
     }
@@ -166,6 +167,7 @@ final class NemesisBody {
     tag.putInt("noctisNemDressed", dressed);
     set(m, Attributes.MAX_HEALTH, 30 * HEALTH[n.rank] * (avenger ? 1.2 : 1));
     set(m, Attributes.ATTACK_DAMAGE, (3.5 + n.rank) * (avenger ? 1.35 : 1));
+    NemesisPersona.fight(m, n);
     m.setHealth(m.getMaxHealth());
   }
 
@@ -410,28 +412,16 @@ final class NemesisBody {
 
   // ------------------------------------------------------------------ what it says
 
-  /** The line a Nemesis opens with, from the newest thing it remembers of the player. */
+  /** The line a Nemesis opens with, from the newest thing it remembers of the player (NemesisLines). */
   static MutableComponent greeting(Rec n, UUID player) {
-    var last = newest(n, player);
-    if (last == null)
-      return switch (n.bloc()) {
-        case 0 -> T.tr("So you are the one they whisper about. I expected taller.");
-        case 1 -> T.tr("I smelled you a mile off. Let us see what you are worth.");
-        default -> T.tr("Your name is on a list, and the list is in my hand.");
-      };
-    return switch (last.kind) {
-      case KILLED_YOU -> n.kills > 1 ? T.tr("You again. How many times must I put you in the ground?") : T.tr("You again. I remember how you sounded when you died.");
-      case YOU_FLED -> T.tr("Running again, or have you found your spine?");
-      case SPARED -> T.tr("You let me live once. I have thought about that every night since.");
-      case HUMILIATED -> n.scars > 0 ? T.tr("The one who marked my face. I have waited for this.") : T.tr("The one who made me kneel. I have waited for this.");
-      case YOU_KILLED_KIN -> T.tr("You killed my own. I learned your face from their wounds.");
-      case BETRAYED -> T.tr("Oathbreaker. There is nothing left to say between us.");
-      case FAVOUR -> T.tr("I owe you, and I hate owing. Walk carefully.");
-    };
+    return NemesisLines.greeting(null, n, player, "?", Long.MAX_VALUE / 2, new Random(n.seed ^ player.hashCode()));
   }
 
   static void speak(ServerPlayer p, Rec n) {
-    Noctis.say(p, T.tr("%s: %s", title(n), greeting(n, p.getUUID())));
+    var l = (ServerLevel) p.level();
+    var d = Nemesis.data(l.getServer());
+    var line = NemesisLines.greeting(d, n, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, l.getGameTime()), new Random(l.getRandom().nextLong()));
+    if (line != null) Noctis.say(p, T.tr("%s: %s", title(n), line));
   }
 
   // ------------------------------------------------------------------ rank-ups
@@ -573,6 +563,10 @@ final class NemesisBody {
       m.setTarget(p);
     var target = m.getTarget();
     if (target != null) lv.lastFight = gt;
+    if (target instanceof ServerPlayer tp && lv.engaged && !RaidForces.unit(m)) {
+      var bark = NemesisLines.bark(n, tp, m, lv, gt, new Random(gt ^ m.getUUID().getLeastSignificantBits()));
+      if (bark != null) Noctis.say(tp, T.tr("%s: %s", title(n), bark));
+    }
     traits(l, m, n, lv, target, gt);
   }
 

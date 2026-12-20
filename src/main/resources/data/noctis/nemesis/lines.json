@@ -1,0 +1,1231 @@
+{
+ "faction": {
+  "0": [
+   "noctis.nem.f0.flavor.1",
+   "noctis.nem.f0.flavor.2",
+   "noctis.nem.f0.flavor.3",
+   "noctis.nem.f0.flavor.4",
+   "noctis.nem.f0.flavor.5",
+   "noctis.nem.f0.flavor.6",
+   "noctis.nem.f0.flavor.7",
+   "noctis.nem.f0.flavor.8",
+   "noctis.nem.f0.flavor.9"
+  ],
+  "1": [
+   "noctis.nem.f1.flavor.1",
+   "noctis.nem.f1.flavor.2",
+   "noctis.nem.f1.flavor.3",
+   "noctis.nem.f1.flavor.4",
+   "noctis.nem.f1.flavor.5",
+   "noctis.nem.f1.flavor.6",
+   "noctis.nem.f1.flavor.7",
+   "noctis.nem.f1.flavor.8",
+   "noctis.nem.f1.flavor.9"
+  ],
+  "2": [
+   "noctis.nem.f2.flavor.1",
+   "noctis.nem.f2.flavor.2",
+   "noctis.nem.f2.flavor.3",
+   "noctis.nem.f2.flavor.4",
+   "noctis.nem.f2.flavor.5",
+   "noctis.nem.f2.flavor.6",
+   "noctis.nem.f2.flavor.7",
+   "noctis.nem.f2.flavor.8",
+   "noctis.nem.f2.flavor.9"
+  ],
+  "3": [
+   "noctis.nem.f3.flavor.1",
+   "noctis.nem.f3.flavor.2",
+   "noctis.nem.f3.flavor.3",
+   "noctis.nem.f3.flavor.4",
+   "noctis.nem.f3.flavor.5",
+   "noctis.nem.f3.flavor.6",
+   "noctis.nem.f3.flavor.7",
+   "noctis.nem.f3.flavor.8",
+   "noctis.nem.f3.flavor.9"
+  ],
+  "4": [
+   "noctis.nem.f4.flavor.1",
+   "noctis.nem.f4.flavor.2",
+   "noctis.nem.f4.flavor.3",
+   "noctis.nem.f4.flavor.4",
+   "noctis.nem.f4.flavor.5",
+   "noctis.nem.f4.flavor.6",
+   "noctis.nem.f4.flavor.7",
+   "noctis.nem.f4.flavor.8",
+   "noctis.nem.f4.flavor.9"
+  ],
+  "5": [
+   "noctis.nem.f5.flavor.1",
+   "noctis.nem.f5.flavor.2",
+   "noctis.nem.f5.flavor.3",
+   "noctis.nem.f5.flavor.4",
+   "noctis.nem.f5.flavor.5",
+   "noctis.nem.f5.flavor.6",
+   "noctis.nem.f5.flavor.7",
+   "noctis.nem.f5.flavor.8",
+   "noctis.nem.f5.flavor.9"
+  ],
+  "6": [
+   "noctis.nem.f6.flavor.1",
+   "noctis.nem.f6.flavor.2",
+   "noctis.nem.f6.flavor.3",
+   "noctis.nem.f6.flavor.4",
+   "noctis.nem.f6.flavor.5",
+   "noctis.nem.f6.flavor.6",
+   "noctis.nem.f6.flavor.7",
+   "noctis.nem.f6.flavor.8",
+   "noctis.nem.f6.flavor.9"
+  ],
+  "7": [
+   "noctis.nem.f7.flavor.1",
+   "noctis.nem.f7.flavor.2",
+   "noctis.nem.f7.flavor.3",
+   "noctis.nem.f7.flavor.4",
+   "noctis.nem.f7.flavor.5",
+   "noctis.nem.f7.flavor.6",
+   "noctis.nem.f7.flavor.7",
+   "noctis.nem.f7.flavor.8",
+   "noctis.nem.f7.flavor.9"
+  ],
+  "8": [
+   "noctis.nem.f8.flavor.1",
+   "noctis.nem.f8.flavor.2",
+   "noctis.nem.f8.flavor.3",
+   "noctis.nem.f8.flavor.4",
+   "noctis.nem.f8.flavor.5",
+   "noctis.nem.f8.flavor.6",
+   "noctis.nem.f8.flavor.7",
+   "noctis.nem.f8.flavor.8",
+   "noctis.nem.f8.flavor.9"
+  ]
+ },
+ "house": {
+  "again.BETRAYED": [
+   "noctis.nem.house.again_betrayed.1",
+   "noctis.nem.house.again_betrayed.2",
+   "noctis.nem.house.again_betrayed.3",
+   "noctis.nem.house.again_betrayed.4"
+  ],
+  "again.BLACKMAILED": [
+   "noctis.nem.house.again_blackmailed.1",
+   "noctis.nem.house.again_blackmailed.2",
+   "noctis.nem.house.again_blackmailed.3"
+  ],
+  "again.BRIBED": [
+   "noctis.nem.house.again_bribed.1",
+   "noctis.nem.house.again_bribed.2",
+   "noctis.nem.house.again_bribed.3"
+  ],
+  "again.BROKE_PROMISE": [
+   "noctis.nem.house.again_broke_promise.1",
+   "noctis.nem.house.again_broke_promise.2",
+   "noctis.nem.house.again_broke_promise.3",
+   "noctis.nem.house.again_broke_promise.4"
+  ],
+  "again.DECLINED": [
+   "noctis.nem.house.again_declined.1",
+   "noctis.nem.house.again_declined.2",
+   "noctis.nem.house.again_declined.3"
+  ],
+  "again.FAVOUR": [
+   "noctis.nem.house.again_favour.1",
+   "noctis.nem.house.again_favour.2",
+   "noctis.nem.house.again_favour.3",
+   "noctis.nem.house.again_favour.4"
+  ],
+  "again.HONOURED": [
+   "noctis.nem.house.again_honoured.1",
+   "noctis.nem.house.again_honoured.2",
+   "noctis.nem.house.again_honoured.3"
+  ],
+  "again.HUMILIATED": [
+   "noctis.nem.house.again_humiliated.1",
+   "noctis.nem.house.again_humiliated.2",
+   "noctis.nem.house.again_humiliated.3",
+   "noctis.nem.house.again_humiliated.4",
+   "noctis.nem.house.again_humiliated.5",
+   "noctis.nem.house.again_humiliated.6"
+  ],
+  "again.KILLED_FRIEND": [
+   "noctis.nem.house.again_killed_friend.1",
+   "noctis.nem.house.again_killed_friend.2",
+   "noctis.nem.house.again_killed_friend.3",
+   "noctis.nem.house.again_killed_friend.4"
+  ],
+  "again.KILLED_YOU": [
+   "noctis.nem.house.again_killed_you.1",
+   "noctis.nem.house.again_killed_you.2",
+   "noctis.nem.house.again_killed_you.3",
+   "noctis.nem.house.again_killed_you.4",
+   "noctis.nem.house.again_killed_you.5",
+   "noctis.nem.house.again_killed_you.6"
+  ],
+  "again.KILLED_YOU+w": [
+   "noctis.nem.house.again_killed_you_w.1",
+   "noctis.nem.house.again_killed_you_w.2",
+   "noctis.nem.house.again_killed_you_w.3"
+  ],
+  "again.SPARED": [
+   "noctis.nem.house.again_spared.1",
+   "noctis.nem.house.again_spared.2",
+   "noctis.nem.house.again_spared.3",
+   "noctis.nem.house.again_spared.4",
+   "noctis.nem.house.again_spared.5",
+   "noctis.nem.house.again_spared.6"
+  ],
+  "again.STOLE_FROM": [
+   "noctis.nem.house.again_stole_from.1",
+   "noctis.nem.house.again_stole_from.2",
+   "noctis.nem.house.again_stole_from.3",
+   "noctis.nem.house.again_stole_from.4"
+  ],
+  "again.USED_FIRE": [
+   "noctis.nem.house.again_used_fire.1",
+   "noctis.nem.house.again_used_fire.2",
+   "noctis.nem.house.again_used_fire.3"
+  ],
+  "again.USED_GARLIC": [
+   "noctis.nem.house.again_used_garlic.1",
+   "noctis.nem.house.again_used_garlic.2",
+   "noctis.nem.house.again_used_garlic.3"
+  ],
+  "again.USED_SILVER": [
+   "noctis.nem.house.again_used_silver.1",
+   "noctis.nem.house.again_used_silver.2",
+   "noctis.nem.house.again_used_silver.3"
+  ],
+  "again.YOU_FLED": [
+   "noctis.nem.house.again_you_fled.1",
+   "noctis.nem.house.again_you_fled.2",
+   "noctis.nem.house.again_you_fled.3",
+   "noctis.nem.house.again_you_fled.4",
+   "noctis.nem.house.again_you_fled.5",
+   "noctis.nem.house.again_you_fled.6"
+  ],
+  "again.YOU_FLED+w": [
+   "noctis.nem.house.again_you_fled_w.1",
+   "noctis.nem.house.again_you_fled_w.2"
+  ],
+  "again.YOU_KILLED_KIN": [
+   "noctis.nem.house.again_you_killed_kin.1",
+   "noctis.nem.house.again_you_killed_kin.2",
+   "noctis.nem.house.again_you_killed_kin.3",
+   "noctis.nem.house.again_you_killed_kin.4",
+   "noctis.nem.house.again_you_killed_kin.5",
+   "noctis.nem.house.again_you_killed_kin.6"
+  ],
+  "ambush": [
+   "noctis.nem.house.ambush.1",
+   "noctis.nem.house.ambush.2",
+   "noctis.nem.house.ambush.3",
+   "noctis.nem.house.ambush.4",
+   "noctis.nem.house.ambush.5"
+  ],
+  "bark.armour": [
+   "noctis.nem.house.bark_armour.1",
+   "noctis.nem.house.bark_armour.2"
+  ],
+  "bark.axe": [
+   "noctis.nem.house.bark_axe.1",
+   "noctis.nem.house.bark_axe.2"
+  ],
+  "bark.bare": [
+   "noctis.nem.house.bark_bare.1",
+   "noctis.nem.house.bark_bare.2"
+  ],
+  "bark.bow": [
+   "noctis.nem.house.bark_bow.1",
+   "noctis.nem.house.bark_bow.2"
+  ],
+  "bark.day": [
+   "noctis.nem.house.bark_day.1",
+   "noctis.nem.house.bark_day.2"
+  ],
+  "bark.fire": [
+   "noctis.nem.house.bark_fire.1",
+   "noctis.nem.house.bark_fire.2"
+  ],
+  "bark.hunter": [
+   "noctis.nem.house.bark_hunter.1",
+   "noctis.nem.house.bark_hunter.2",
+   "noctis.nem.house.bark_hunter.3"
+  ],
+  "bark.hurt_high": [
+   "noctis.nem.house.bark_hurt_high.1",
+   "noctis.nem.house.bark_hurt_high.2",
+   "noctis.nem.house.bark_hurt_high.3",
+   "noctis.nem.house.bark_hurt_high.4",
+   "noctis.nem.house.bark_hurt_high.5"
+  ],
+  "bark.hurt_low": [
+   "noctis.nem.house.bark_hurt_low.1",
+   "noctis.nem.house.bark_hurt_low.2",
+   "noctis.nem.house.bark_hurt_low.3",
+   "noctis.nem.house.bark_hurt_low.4",
+   "noctis.nem.house.bark_hurt_low.5",
+   "noctis.nem.house.bark_hurt_low.6"
+  ],
+  "bark.minions": [
+   "noctis.nem.house.bark_minions.1",
+   "noctis.nem.house.bark_minions.2",
+   "noctis.nem.house.bark_minions.3"
+  ],
+  "bark.mortal": [
+   "noctis.nem.house.bark_mortal.1",
+   "noctis.nem.house.bark_mortal.2",
+   "noctis.nem.house.bark_mortal.3"
+  ],
+  "bark.night": [
+   "noctis.nem.house.bark_night.1",
+   "noctis.nem.house.bark_night.2"
+  ],
+  "bark.self_low": [
+   "noctis.nem.house.bark_self_low.1",
+   "noctis.nem.house.bark_self_low.2",
+   "noctis.nem.house.bark_self_low.3",
+   "noctis.nem.house.bark_self_low.4",
+   "noctis.nem.house.bark_self_low.5",
+   "noctis.nem.house.bark_self_low.6"
+  ],
+  "bark.shield": [
+   "noctis.nem.house.bark_shield.1",
+   "noctis.nem.house.bark_shield.2"
+  ],
+  "bark.silver": [
+   "noctis.nem.house.bark_silver.1",
+   "noctis.nem.house.bark_silver.2"
+  ],
+  "bark.sword": [
+   "noctis.nem.house.bark_sword.1",
+   "noctis.nem.house.bark_sword.2"
+  ],
+  "bark.vampire": [
+   "noctis.nem.house.bark_vampire.1",
+   "noctis.nem.house.bark_vampire.2",
+   "noctis.nem.house.bark_vampire.3"
+  ],
+  "bark.wolf": [
+   "noctis.nem.house.bark_wolf.1",
+   "noctis.nem.house.bark_wolf.2",
+   "noctis.nem.house.bark_wolf.3"
+  ],
+  "betrayal": [
+   "noctis.nem.house.betrayal.1",
+   "noctis.nem.house.betrayal.2",
+   "noctis.nem.house.betrayal.3",
+   "noctis.nem.house.betrayal.4",
+   "noctis.nem.house.betrayal.5",
+   "noctis.nem.house.betrayal.6"
+  ],
+  "blackmail": [
+   "noctis.nem.house.blackmail.1",
+   "noctis.nem.house.blackmail.2",
+   "noctis.nem.house.blackmail.3",
+   "noctis.nem.house.blackmail.4",
+   "noctis.nem.house.blackmail.5"
+  ],
+  "bribe.no": [
+   "noctis.nem.house.bribe_no.1",
+   "noctis.nem.house.bribe_no.2",
+   "noctis.nem.house.bribe_no.3"
+  ],
+  "bribe.yes": [
+   "noctis.nem.house.bribe_yes.1",
+   "noctis.nem.house.bribe_yes.2",
+   "noctis.nem.house.bribe_yes.3"
+  ],
+  "catch": [
+   "noctis.nem.house.catch.1",
+   "noctis.nem.house.catch.2",
+   "noctis.nem.house.catch.3",
+   "noctis.nem.house.catch.4",
+   "noctis.nem.house.catch.5",
+   "noctis.nem.house.catch.6",
+   "noctis.nem.house.catch.7",
+   "noctis.nem.house.catch.8",
+   "noctis.nem.house.catch.9",
+   "noctis.nem.house.catch.10",
+   "noctis.nem.house.catch.11",
+   "noctis.nem.house.catch.12",
+   "noctis.nem.house.catch.13",
+   "noctis.nem.house.catch.14",
+   "noctis.nem.house.catch.15",
+   "noctis.nem.house.catch.16",
+   "noctis.nem.house.catch.17",
+   "noctis.nem.house.catch.18",
+   "noctis.nem.house.catch.19",
+   "noctis.nem.house.catch.20",
+   "noctis.nem.house.catch.21",
+   "noctis.nem.house.catch.22",
+   "noctis.nem.house.catch.23",
+   "noctis.nem.house.catch.24"
+  ],
+  "challenge": [
+   "noctis.nem.house.challenge.1",
+   "noctis.nem.house.challenge.2",
+   "noctis.nem.house.challenge.3",
+   "noctis.nem.house.challenge.4",
+   "noctis.nem.house.challenge.5"
+  ],
+  "chase": [
+   "noctis.nem.house.chase.1",
+   "noctis.nem.house.chase.2",
+   "noctis.nem.house.chase.3",
+   "noctis.nem.house.chase.4"
+  ],
+  "exec": [
+   "noctis.nem.house.exec.1",
+   "noctis.nem.house.exec.2",
+   "noctis.nem.house.exec.3",
+   "noctis.nem.house.exec.4",
+   "noctis.nem.house.exec.5"
+  ],
+  "first": [
+   "noctis.nem.house.first.1",
+   "noctis.nem.house.first.2",
+   "noctis.nem.house.first.3",
+   "noctis.nem.house.first.4",
+   "noctis.nem.house.first.5",
+   "noctis.nem.house.first.6",
+   "noctis.nem.house.first.7",
+   "noctis.nem.house.first.8",
+   "noctis.nem.house.first.9",
+   "noctis.nem.house.first.10",
+   "noctis.nem.house.first.11",
+   "noctis.nem.house.first.12",
+   "noctis.nem.house.first.13",
+   "noctis.nem.house.first.14"
+  ],
+  "gloat": [
+   "noctis.nem.house.gloat.1",
+   "noctis.nem.house.gloat.2",
+   "noctis.nem.house.gloat.3",
+   "noctis.nem.house.gloat.4",
+   "noctis.nem.house.gloat.5",
+   "noctis.nem.house.gloat.6",
+   "noctis.nem.house.gloat.7",
+   "noctis.nem.house.gloat.8"
+  ],
+  "hostage": [
+   "noctis.nem.house.hostage.1",
+   "noctis.nem.house.hostage.2",
+   "noctis.nem.house.hostage.3",
+   "noctis.nem.house.hostage.4",
+   "noctis.nem.house.hostage.5"
+  ],
+  "interrogate": [
+   "noctis.nem.house.interrogate.1",
+   "noctis.nem.house.interrogate.2",
+   "noctis.nem.house.interrogate.3",
+   "noctis.nem.house.interrogate.4",
+   "noctis.nem.house.interrogate.5"
+  ],
+  "last": [
+   "noctis.nem.house.last.1",
+   "noctis.nem.house.last.2",
+   "noctis.nem.house.last.3",
+   "noctis.nem.house.last.4",
+   "noctis.nem.house.last.5",
+   "noctis.nem.house.last.6",
+   "noctis.nem.house.last.7",
+   "noctis.nem.house.last.8"
+  ],
+  "plea": [
+   "noctis.nem.house.plea.1",
+   "noctis.nem.house.plea.2",
+   "noctis.nem.house.plea.3",
+   "noctis.nem.house.plea.4",
+   "noctis.nem.house.plea.5",
+   "noctis.nem.house.plea.6",
+   "noctis.nem.house.plea.7",
+   "noctis.nem.house.plea.8"
+  ],
+  "rematch.KILLED_YOU": [
+   "noctis.nem.house.rematch_killed_you.1",
+   "noctis.nem.house.rematch_killed_you.2",
+   "noctis.nem.house.rematch_killed_you.3"
+  ],
+  "rematch.SPARED": [
+   "noctis.nem.house.rematch_spared.1",
+   "noctis.nem.house.rematch_spared.2",
+   "noctis.nem.house.rematch_spared.3"
+  ],
+  "rematch.YOU_FLED": [
+   "noctis.nem.house.rematch_you_fled.1",
+   "noctis.nem.house.rematch_you_fled.2",
+   "noctis.nem.house.rematch_you_fled.3"
+  ],
+  "respect": [
+   "noctis.nem.house.respect.1",
+   "noctis.nem.house.respect.2",
+   "noctis.nem.house.respect.3",
+   "noctis.nem.house.respect.4",
+   "noctis.nem.house.respect.5"
+  ],
+  "surrender": [
+   "noctis.nem.house.surrender.1",
+   "noctis.nem.house.surrender.2",
+   "noctis.nem.house.surrender.3"
+  ],
+  "trap": [
+   "noctis.nem.house.trap.1",
+   "noctis.nem.house.trap.2",
+   "noctis.nem.house.trap.3",
+   "noctis.nem.house.trap.4",
+   "noctis.nem.house.trap.5"
+  ]
+ },
+ "order": {
+  "again.BETRAYED": [
+   "noctis.nem.order.again_betrayed.1",
+   "noctis.nem.order.again_betrayed.2",
+   "noctis.nem.order.again_betrayed.3",
+   "noctis.nem.order.again_betrayed.4"
+  ],
+  "again.BLACKMAILED": [
+   "noctis.nem.order.again_blackmailed.1",
+   "noctis.nem.order.again_blackmailed.2",
+   "noctis.nem.order.again_blackmailed.3"
+  ],
+  "again.BRIBED": [
+   "noctis.nem.order.again_bribed.1",
+   "noctis.nem.order.again_bribed.2",
+   "noctis.nem.order.again_bribed.3"
+  ],
+  "again.BROKE_PROMISE": [
+   "noctis.nem.order.again_broke_promise.1",
+   "noctis.nem.order.again_broke_promise.2",
+   "noctis.nem.order.again_broke_promise.3",
+   "noctis.nem.order.again_broke_promise.4"
+  ],
+  "again.DECLINED": [
+   "noctis.nem.order.again_declined.1",
+   "noctis.nem.order.again_declined.2",
+   "noctis.nem.order.again_declined.3"
+  ],
+  "again.FAVOUR": [
+   "noctis.nem.order.again_favour.1",
+   "noctis.nem.order.again_favour.2",
+   "noctis.nem.order.again_favour.3",
+   "noctis.nem.order.again_favour.4"
+  ],
+  "again.HONOURED": [
+   "noctis.nem.order.again_honoured.1",
+   "noctis.nem.order.again_honoured.2",
+   "noctis.nem.order.again_honoured.3"
+  ],
+  "again.HUMILIATED": [
+   "noctis.nem.order.again_humiliated.1",
+   "noctis.nem.order.again_humiliated.2",
+   "noctis.nem.order.again_humiliated.3",
+   "noctis.nem.order.again_humiliated.4",
+   "noctis.nem.order.again_humiliated.5",
+   "noctis.nem.order.again_humiliated.6"
+  ],
+  "again.KILLED_FRIEND": [
+   "noctis.nem.order.again_killed_friend.1",
+   "noctis.nem.order.again_killed_friend.2",
+   "noctis.nem.order.again_killed_friend.3",
+   "noctis.nem.order.again_killed_friend.4"
+  ],
+  "again.KILLED_YOU": [
+   "noctis.nem.order.again_killed_you.1",
+   "noctis.nem.order.again_killed_you.2",
+   "noctis.nem.order.again_killed_you.3",
+   "noctis.nem.order.again_killed_you.4",
+   "noctis.nem.order.again_killed_you.5",
+   "noctis.nem.order.again_killed_you.6"
+  ],
+  "again.KILLED_YOU+w": [
+   "noctis.nem.order.again_killed_you_w.1",
+   "noctis.nem.order.again_killed_you_w.2",
+   "noctis.nem.order.again_killed_you_w.3"
+  ],
+  "again.SPARED": [
+   "noctis.nem.order.again_spared.1",
+   "noctis.nem.order.again_spared.2",
+   "noctis.nem.order.again_spared.3",
+   "noctis.nem.order.again_spared.4",
+   "noctis.nem.order.again_spared.5",
+   "noctis.nem.order.again_spared.6"
+  ],
+  "again.STOLE_FROM": [
+   "noctis.nem.order.again_stole_from.1",
+   "noctis.nem.order.again_stole_from.2",
+   "noctis.nem.order.again_stole_from.3",
+   "noctis.nem.order.again_stole_from.4"
+  ],
+  "again.USED_FIRE": [
+   "noctis.nem.order.again_used_fire.1",
+   "noctis.nem.order.again_used_fire.2",
+   "noctis.nem.order.again_used_fire.3"
+  ],
+  "again.USED_GARLIC": [
+   "noctis.nem.order.again_used_garlic.1",
+   "noctis.nem.order.again_used_garlic.2",
+   "noctis.nem.order.again_used_garlic.3"
+  ],
+  "again.USED_SILVER": [
+   "noctis.nem.order.again_used_silver.1",
+   "noctis.nem.order.again_used_silver.2",
+   "noctis.nem.order.again_used_silver.3"
+  ],
+  "again.YOU_FLED": [
+   "noctis.nem.order.again_you_fled.1",
+   "noctis.nem.order.again_you_fled.2",
+   "noctis.nem.order.again_you_fled.3",
+   "noctis.nem.order.again_you_fled.4",
+   "noctis.nem.order.again_you_fled.5",
+   "noctis.nem.order.again_you_fled.6"
+  ],
+  "again.YOU_FLED+w": [
+   "noctis.nem.order.again_you_fled_w.1",
+   "noctis.nem.order.again_you_fled_w.2"
+  ],
+  "again.YOU_KILLED_KIN": [
+   "noctis.nem.order.again_you_killed_kin.1",
+   "noctis.nem.order.again_you_killed_kin.2",
+   "noctis.nem.order.again_you_killed_kin.3",
+   "noctis.nem.order.again_you_killed_kin.4",
+   "noctis.nem.order.again_you_killed_kin.5",
+   "noctis.nem.order.again_you_killed_kin.6"
+  ],
+  "ambush": [
+   "noctis.nem.order.ambush.1",
+   "noctis.nem.order.ambush.2",
+   "noctis.nem.order.ambush.3",
+   "noctis.nem.order.ambush.4",
+   "noctis.nem.order.ambush.5"
+  ],
+  "bark.armour": [
+   "noctis.nem.order.bark_armour.1",
+   "noctis.nem.order.bark_armour.2"
+  ],
+  "bark.axe": [
+   "noctis.nem.order.bark_axe.1",
+   "noctis.nem.order.bark_axe.2"
+  ],
+  "bark.bare": [
+   "noctis.nem.order.bark_bare.1",
+   "noctis.nem.order.bark_bare.2"
+  ],
+  "bark.bow": [
+   "noctis.nem.order.bark_bow.1",
+   "noctis.nem.order.bark_bow.2"
+  ],
+  "bark.day": [
+   "noctis.nem.order.bark_day.1",
+   "noctis.nem.order.bark_day.2"
+  ],
+  "bark.fire": [
+   "noctis.nem.order.bark_fire.1",
+   "noctis.nem.order.bark_fire.2"
+  ],
+  "bark.hunter": [
+   "noctis.nem.order.bark_hunter.1",
+   "noctis.nem.order.bark_hunter.2",
+   "noctis.nem.order.bark_hunter.3"
+  ],
+  "bark.hurt_high": [
+   "noctis.nem.order.bark_hurt_high.1",
+   "noctis.nem.order.bark_hurt_high.2",
+   "noctis.nem.order.bark_hurt_high.3",
+   "noctis.nem.order.bark_hurt_high.4",
+   "noctis.nem.order.bark_hurt_high.5"
+  ],
+  "bark.hurt_low": [
+   "noctis.nem.order.bark_hurt_low.1",
+   "noctis.nem.order.bark_hurt_low.2",
+   "noctis.nem.order.bark_hurt_low.3",
+   "noctis.nem.order.bark_hurt_low.4",
+   "noctis.nem.order.bark_hurt_low.5",
+   "noctis.nem.order.bark_hurt_low.6"
+  ],
+  "bark.minions": [
+   "noctis.nem.order.bark_minions.1",
+   "noctis.nem.order.bark_minions.2",
+   "noctis.nem.order.bark_minions.3"
+  ],
+  "bark.mortal": [
+   "noctis.nem.order.bark_mortal.1",
+   "noctis.nem.order.bark_mortal.2",
+   "noctis.nem.order.bark_mortal.3"
+  ],
+  "bark.night": [
+   "noctis.nem.order.bark_night.1",
+   "noctis.nem.order.bark_night.2"
+  ],
+  "bark.self_low": [
+   "noctis.nem.order.bark_self_low.1",
+   "noctis.nem.order.bark_self_low.2",
+   "noctis.nem.order.bark_self_low.3",
+   "noctis.nem.order.bark_self_low.4",
+   "noctis.nem.order.bark_self_low.5",
+   "noctis.nem.order.bark_self_low.6"
+  ],
+  "bark.shield": [
+   "noctis.nem.order.bark_shield.1",
+   "noctis.nem.order.bark_shield.2"
+  ],
+  "bark.silver": [
+   "noctis.nem.order.bark_silver.1",
+   "noctis.nem.order.bark_silver.2"
+  ],
+  "bark.sword": [
+   "noctis.nem.order.bark_sword.1",
+   "noctis.nem.order.bark_sword.2"
+  ],
+  "bark.vampire": [
+   "noctis.nem.order.bark_vampire.1",
+   "noctis.nem.order.bark_vampire.2",
+   "noctis.nem.order.bark_vampire.3"
+  ],
+  "bark.wolf": [
+   "noctis.nem.order.bark_wolf.1",
+   "noctis.nem.order.bark_wolf.2",
+   "noctis.nem.order.bark_wolf.3"
+  ],
+  "betrayal": [
+   "noctis.nem.order.betrayal.1",
+   "noctis.nem.order.betrayal.2",
+   "noctis.nem.order.betrayal.3",
+   "noctis.nem.order.betrayal.4",
+   "noctis.nem.order.betrayal.5",
+   "noctis.nem.order.betrayal.6"
+  ],
+  "blackmail": [
+   "noctis.nem.order.blackmail.1",
+   "noctis.nem.order.blackmail.2",
+   "noctis.nem.order.blackmail.3",
+   "noctis.nem.order.blackmail.4",
+   "noctis.nem.order.blackmail.5"
+  ],
+  "bribe.no": [
+   "noctis.nem.order.bribe_no.1",
+   "noctis.nem.order.bribe_no.2",
+   "noctis.nem.order.bribe_no.3"
+  ],
+  "bribe.yes": [
+   "noctis.nem.order.bribe_yes.1",
+   "noctis.nem.order.bribe_yes.2",
+   "noctis.nem.order.bribe_yes.3"
+  ],
+  "catch": [
+   "noctis.nem.order.catch.1",
+   "noctis.nem.order.catch.2",
+   "noctis.nem.order.catch.3",
+   "noctis.nem.order.catch.4",
+   "noctis.nem.order.catch.5",
+   "noctis.nem.order.catch.6",
+   "noctis.nem.order.catch.7",
+   "noctis.nem.order.catch.8",
+   "noctis.nem.order.catch.9",
+   "noctis.nem.order.catch.10",
+   "noctis.nem.order.catch.11",
+   "noctis.nem.order.catch.12",
+   "noctis.nem.order.catch.13",
+   "noctis.nem.order.catch.14",
+   "noctis.nem.order.catch.15",
+   "noctis.nem.order.catch.16",
+   "noctis.nem.order.catch.17",
+   "noctis.nem.order.catch.18",
+   "noctis.nem.order.catch.19",
+   "noctis.nem.order.catch.20",
+   "noctis.nem.order.catch.21",
+   "noctis.nem.order.catch.22",
+   "noctis.nem.order.catch.23",
+   "noctis.nem.order.catch.24"
+  ],
+  "challenge": [
+   "noctis.nem.order.challenge.1",
+   "noctis.nem.order.challenge.2",
+   "noctis.nem.order.challenge.3",
+   "noctis.nem.order.challenge.4",
+   "noctis.nem.order.challenge.5"
+  ],
+  "chase": [
+   "noctis.nem.order.chase.1",
+   "noctis.nem.order.chase.2",
+   "noctis.nem.order.chase.3",
+   "noctis.nem.order.chase.4"
+  ],
+  "exec": [
+   "noctis.nem.order.exec.1",
+   "noctis.nem.order.exec.2",
+   "noctis.nem.order.exec.3",
+   "noctis.nem.order.exec.4",
+   "noctis.nem.order.exec.5"
+  ],
+  "first": [
+   "noctis.nem.order.first.1",
+   "noctis.nem.order.first.2",
+   "noctis.nem.order.first.3",
+   "noctis.nem.order.first.4",
+   "noctis.nem.order.first.5",
+   "noctis.nem.order.first.6",
+   "noctis.nem.order.first.7",
+   "noctis.nem.order.first.8",
+   "noctis.nem.order.first.9",
+   "noctis.nem.order.first.10",
+   "noctis.nem.order.first.11",
+   "noctis.nem.order.first.12",
+   "noctis.nem.order.first.13",
+   "noctis.nem.order.first.14"
+  ],
+  "gloat": [
+   "noctis.nem.order.gloat.1",
+   "noctis.nem.order.gloat.2",
+   "noctis.nem.order.gloat.3",
+   "noctis.nem.order.gloat.4",
+   "noctis.nem.order.gloat.5",
+   "noctis.nem.order.gloat.6",
+   "noctis.nem.order.gloat.7",
+   "noctis.nem.order.gloat.8"
+  ],
+  "hostage": [
+   "noctis.nem.order.hostage.1",
+   "noctis.nem.order.hostage.2",
+   "noctis.nem.order.hostage.3",
+   "noctis.nem.order.hostage.4",
+   "noctis.nem.order.hostage.5"
+  ],
+  "interrogate": [
+   "noctis.nem.order.interrogate.1",
+   "noctis.nem.order.interrogate.2",
+   "noctis.nem.order.interrogate.3",
+   "noctis.nem.order.interrogate.4",
+   "noctis.nem.order.interrogate.5"
+  ],
+  "last": [
+   "noctis.nem.order.last.1",
+   "noctis.nem.order.last.2",
+   "noctis.nem.order.last.3",
+   "noctis.nem.order.last.4",
+   "noctis.nem.order.last.5",
+   "noctis.nem.order.last.6",
+   "noctis.nem.order.last.7",
+   "noctis.nem.order.last.8"
+  ],
+  "plea": [
+   "noctis.nem.order.plea.1",
+   "noctis.nem.order.plea.2",
+   "noctis.nem.order.plea.3",
+   "noctis.nem.order.plea.4",
+   "noctis.nem.order.plea.5",
+   "noctis.nem.order.plea.6",
+   "noctis.nem.order.plea.7",
+   "noctis.nem.order.plea.8"
+  ],
+  "rematch.KILLED_YOU": [
+   "noctis.nem.order.rematch_killed_you.1",
+   "noctis.nem.order.rematch_killed_you.2",
+   "noctis.nem.order.rematch_killed_you.3"
+  ],
+  "rematch.SPARED": [
+   "noctis.nem.order.rematch_spared.1",
+   "noctis.nem.order.rematch_spared.2",
+   "noctis.nem.order.rematch_spared.3"
+  ],
+  "rematch.YOU_FLED": [
+   "noctis.nem.order.rematch_you_fled.1",
+   "noctis.nem.order.rematch_you_fled.2",
+   "noctis.nem.order.rematch_you_fled.3"
+  ],
+  "respect": [
+   "noctis.nem.order.respect.1",
+   "noctis.nem.order.respect.2",
+   "noctis.nem.order.respect.3",
+   "noctis.nem.order.respect.4",
+   "noctis.nem.order.respect.5"
+  ],
+  "surrender": [
+   "noctis.nem.order.surrender.1",
+   "noctis.nem.order.surrender.2",
+   "noctis.nem.order.surrender.3"
+  ],
+  "trap": [
+   "noctis.nem.order.trap.1",
+   "noctis.nem.order.trap.2",
+   "noctis.nem.order.trap.3",
+   "noctis.nem.order.trap.4",
+   "noctis.nem.order.trap.5"
+  ]
+ },
+ "pack": {
+  "again.BETRAYED": [
+   "noctis.nem.pack.again_betrayed.1",
+   "noctis.nem.pack.again_betrayed.2",
+   "noctis.nem.pack.again_betrayed.3",
+   "noctis.nem.pack.again_betrayed.4"
+  ],
+  "again.BLACKMAILED": [
+   "noctis.nem.pack.again_blackmailed.1",
+   "noctis.nem.pack.again_blackmailed.2",
+   "noctis.nem.pack.again_blackmailed.3"
+  ],
+  "again.BRIBED": [
+   "noctis.nem.pack.again_bribed.1",
+   "noctis.nem.pack.again_bribed.2",
+   "noctis.nem.pack.again_bribed.3"
+  ],
+  "again.BROKE_PROMISE": [
+   "noctis.nem.pack.again_broke_promise.1",
+   "noctis.nem.pack.again_broke_promise.2",
+   "noctis.nem.pack.again_broke_promise.3",
+   "noctis.nem.pack.again_broke_promise.4"
+  ],
+  "again.DECLINED": [
+   "noctis.nem.pack.again_declined.1",
+   "noctis.nem.pack.again_declined.2",
+   "noctis.nem.pack.again_declined.3"
+  ],
+  "again.FAVOUR": [
+   "noctis.nem.pack.again_favour.1",
+   "noctis.nem.pack.again_favour.2",
+   "noctis.nem.pack.again_favour.3",
+   "noctis.nem.pack.again_favour.4"
+  ],
+  "again.HONOURED": [
+   "noctis.nem.pack.again_honoured.1",
+   "noctis.nem.pack.again_honoured.2",
+   "noctis.nem.pack.again_honoured.3"
+  ],
+  "again.HUMILIATED": [
+   "noctis.nem.pack.again_humiliated.1",
+   "noctis.nem.pack.again_humiliated.2",
+   "noctis.nem.pack.again_humiliated.3",
+   "noctis.nem.pack.again_humiliated.4",
+   "noctis.nem.pack.again_humiliated.5",
+   "noctis.nem.pack.again_humiliated.6"
+  ],
+  "again.KILLED_FRIEND": [
+   "noctis.nem.pack.again_killed_friend.1",
+   "noctis.nem.pack.again_killed_friend.2",
+   "noctis.nem.pack.again_killed_friend.3",
+   "noctis.nem.pack.again_killed_friend.4"
+  ],
+  "again.KILLED_YOU": [
+   "noctis.nem.pack.again_killed_you.1",
+   "noctis.nem.pack.again_killed_you.2",
+   "noctis.nem.pack.again_killed_you.3",
+   "noctis.nem.pack.again_killed_you.4",
+   "noctis.nem.pack.again_killed_you.5",
+   "noctis.nem.pack.again_killed_you.6"
+  ],
+  "again.KILLED_YOU+w": [
+   "noctis.nem.pack.again_killed_you_w.1",
+   "noctis.nem.pack.again_killed_you_w.2",
+   "noctis.nem.pack.again_killed_you_w.3"
+  ],
+  "again.SPARED": [
+   "noctis.nem.pack.again_spared.1",
+   "noctis.nem.pack.again_spared.2",
+   "noctis.nem.pack.again_spared.3",
+   "noctis.nem.pack.again_spared.4",
+   "noctis.nem.pack.again_spared.5",
+   "noctis.nem.pack.again_spared.6"
+  ],
+  "again.STOLE_FROM": [
+   "noctis.nem.pack.again_stole_from.1",
+   "noctis.nem.pack.again_stole_from.2",
+   "noctis.nem.pack.again_stole_from.3",
+   "noctis.nem.pack.again_stole_from.4"
+  ],
+  "again.USED_FIRE": [
+   "noctis.nem.pack.again_used_fire.1",
+   "noctis.nem.pack.again_used_fire.2",
+   "noctis.nem.pack.again_used_fire.3"
+  ],
+  "again.USED_GARLIC": [
+   "noctis.nem.pack.again_used_garlic.1",
+   "noctis.nem.pack.again_used_garlic.2",
+   "noctis.nem.pack.again_used_garlic.3"
+  ],
+  "again.USED_SILVER": [
+   "noctis.nem.pack.again_used_silver.1",
+   "noctis.nem.pack.again_used_silver.2",
+   "noctis.nem.pack.again_used_silver.3"
+  ],
+  "again.YOU_FLED": [
+   "noctis.nem.pack.again_you_fled.1",
+   "noctis.nem.pack.again_you_fled.2",
+   "noctis.nem.pack.again_you_fled.3",
+   "noctis.nem.pack.again_you_fled.4",
+   "noctis.nem.pack.again_you_fled.5",
+   "noctis.nem.pack.again_you_fled.6"
+  ],
+  "again.YOU_FLED+w": [
+   "noctis.nem.pack.again_you_fled_w.1",
+   "noctis.nem.pack.again_you_fled_w.2"
+  ],
+  "again.YOU_KILLED_KIN": [
+   "noctis.nem.pack.again_you_killed_kin.1",
+   "noctis.nem.pack.again_you_killed_kin.2",
+   "noctis.nem.pack.again_you_killed_kin.3",
+   "noctis.nem.pack.again_you_killed_kin.4",
+   "noctis.nem.pack.again_you_killed_kin.5",
+   "noctis.nem.pack.again_you_killed_kin.6"
+  ],
+  "ambush": [
+   "noctis.nem.pack.ambush.1",
+   "noctis.nem.pack.ambush.2",
+   "noctis.nem.pack.ambush.3",
+   "noctis.nem.pack.ambush.4",
+   "noctis.nem.pack.ambush.5"
+  ],
+  "bark.armour": [
+   "noctis.nem.pack.bark_armour.1",
+   "noctis.nem.pack.bark_armour.2"
+  ],
+  "bark.axe": [
+   "noctis.nem.pack.bark_axe.1",
+   "noctis.nem.pack.bark_axe.2"
+  ],
+  "bark.bare": [
+   "noctis.nem.pack.bark_bare.1",
+   "noctis.nem.pack.bark_bare.2"
+  ],
+  "bark.bow": [
+   "noctis.nem.pack.bark_bow.1",
+   "noctis.nem.pack.bark_bow.2"
+  ],
+  "bark.day": [
+   "noctis.nem.pack.bark_day.1",
+   "noctis.nem.pack.bark_day.2"
+  ],
+  "bark.fire": [
+   "noctis.nem.pack.bark_fire.1",
+   "noctis.nem.pack.bark_fire.2"
+  ],
+  "bark.hunter": [
+   "noctis.nem.pack.bark_hunter.1",
+   "noctis.nem.pack.bark_hunter.2",
+   "noctis.nem.pack.bark_hunter.3"
+  ],
+  "bark.hurt_high": [
+   "noctis.nem.pack.bark_hurt_high.1",
+   "noctis.nem.pack.bark_hurt_high.2",
+   "noctis.nem.pack.bark_hurt_high.3",
+   "noctis.nem.pack.bark_hurt_high.4",
+   "noctis.nem.pack.bark_hurt_high.5"
+  ],
+  "bark.hurt_low": [
+   "noctis.nem.pack.bark_hurt_low.1",
+   "noctis.nem.pack.bark_hurt_low.2",
+   "noctis.nem.pack.bark_hurt_low.3",
+   "noctis.nem.pack.bark_hurt_low.4",
+   "noctis.nem.pack.bark_hurt_low.5",
+   "noctis.nem.pack.bark_hurt_low.6"
+  ],
+  "bark.minions": [
+   "noctis.nem.pack.bark_minions.1",
+   "noctis.nem.pack.bark_minions.2",
+   "noctis.nem.pack.bark_minions.3"
+  ],
+  "bark.mortal": [
+   "noctis.nem.pack.bark_mortal.1",
+   "noctis.nem.pack.bark_mortal.2",
+   "noctis.nem.pack.bark_mortal.3"
+  ],
+  "bark.night": [
+   "noctis.nem.pack.bark_night.1",
+   "noctis.nem.pack.bark_night.2"
+  ],
+  "bark.self_low": [
+   "noctis.nem.pack.bark_self_low.1",
+   "noctis.nem.pack.bark_self_low.2",
+   "noctis.nem.pack.bark_self_low.3",
+   "noctis.nem.pack.bark_self_low.4",
+   "noctis.nem.pack.bark_self_low.5",
+   "noctis.nem.pack.bark_self_low.6"
+  ],
+  "bark.shield": [
+   "noctis.nem.pack.bark_shield.1",
+   "noctis.nem.pack.bark_shield.2"
+  ],
+  "bark.silver": [
+   "noctis.nem.pack.bark_silver.1",
+   "noctis.nem.pack.bark_silver.2"
+  ],
+  "bark.sword": [
+   "noctis.nem.pack.bark_sword.1",
+   "noctis.nem.pack.bark_sword.2"
+  ],
+  "bark.vampire": [
+   "noctis.nem.pack.bark_vampire.1",
+   "noctis.nem.pack.bark_vampire.2",
+   "noctis.nem.pack.bark_vampire.3"
+  ],
+  "bark.wolf": [
+   "noctis.nem.pack.bark_wolf.1",
+   "noctis.nem.pack.bark_wolf.2",
+   "noctis.nem.pack.bark_wolf.3"
+  ],
+  "betrayal": [
+   "noctis.nem.pack.betrayal.1",
+   "noctis.nem.pack.betrayal.2",
+   "noctis.nem.pack.betrayal.3",
+   "noctis.nem.pack.betrayal.4",
+   "noctis.nem.pack.betrayal.5",
+   "noctis.nem.pack.betrayal.6"
+  ],
+  "blackmail": [
+   "noctis.nem.pack.blackmail.1",
+   "noctis.nem.pack.blackmail.2",
+   "noctis.nem.pack.blackmail.3",
+   "noctis.nem.pack.blackmail.4",
+   "noctis.nem.pack.blackmail.5"
+  ],
+  "bribe.no": [
+   "noctis.nem.pack.bribe_no.1",
+   "noctis.nem.pack.bribe_no.2",
+   "noctis.nem.pack.bribe_no.3"
+  ],
+  "bribe.yes": [
+   "noctis.nem.pack.bribe_yes.1",
+   "noctis.nem.pack.bribe_yes.2",
+   "noctis.nem.pack.bribe_yes.3"
+  ],
+  "catch": [
+   "noctis.nem.pack.catch.1",
+   "noctis.nem.pack.catch.2",
+   "noctis.nem.pack.catch.3",
+   "noctis.nem.pack.catch.4",
+   "noctis.nem.pack.catch.5",
+   "noctis.nem.pack.catch.6",
+   "noctis.nem.pack.catch.7",
+   "noctis.nem.pack.catch.8",
+   "noctis.nem.pack.catch.9",
+   "noctis.nem.pack.catch.10",
+   "noctis.nem.pack.catch.11",
+   "noctis.nem.pack.catch.12",
+   "noctis.nem.pack.catch.13",
+   "noctis.nem.pack.catch.14",
+   "noctis.nem.pack.catch.15",
+   "noctis.nem.pack.catch.16",
+   "noctis.nem.pack.catch.17",
+   "noctis.nem.pack.catch.18",
+   "noctis.nem.pack.catch.19",
+   "noctis.nem.pack.catch.20",
+   "noctis.nem.pack.catch.21",
+   "noctis.nem.pack.catch.22",
+   "noctis.nem.pack.catch.23",
+   "noctis.nem.pack.catch.24"
+  ],
+  "challenge": [
+   "noctis.nem.pack.challenge.1",
+   "noctis.nem.pack.challenge.2",
+   "noctis.nem.pack.challenge.3",
+   "noctis.nem.pack.challenge.4",
+   "noctis.nem.pack.challenge.5"
+  ],
+  "chase": [
+   "noctis.nem.pack.chase.1",
+   "noctis.nem.pack.chase.2",
+   "noctis.nem.pack.chase.3",
+   "noctis.nem.pack.chase.4"
+  ],
+  "exec": [
+   "noctis.nem.pack.exec.1",
+   "noctis.nem.pack.exec.2",
+   "noctis.nem.pack.exec.3",
+   "noctis.nem.pack.exec.4",
+   "noctis.nem.pack.exec.5"
+  ],
+  "first": [
+   "noctis.nem.pack.first.1",
+   "noctis.nem.pack.first.2",
+   "noctis.nem.pack.first.3",
+   "noctis.nem.pack.first.4",
+   "noctis.nem.pack.first.5",
+   "noctis.nem.pack.first.6",
+   "noctis.nem.pack.first.7",
+   "noctis.nem.pack.first.8",
+   "noctis.nem.pack.first.9",
+   "noctis.nem.pack.first.10",
+   "noctis.nem.pack.first.11",
+   "noctis.nem.pack.first.12",
+   "noctis.nem.pack.first.13",
+   "noctis.nem.pack.first.14"
+  ],
+  "gloat": [
+   "noctis.nem.pack.gloat.1",
+   "noctis.nem.pack.gloat.2",
+   "noctis.nem.pack.gloat.3",
+   "noctis.nem.pack.gloat.4",
+   "noctis.nem.pack.gloat.5",
+   "noctis.nem.pack.gloat.6",
+   "noctis.nem.pack.gloat.7",
+   "noctis.nem.pack.gloat.8"
+  ],
+  "hostage": [
+   "noctis.nem.pack.hostage.1",
+   "noctis.nem.pack.hostage.2",
+   "noctis.nem.pack.hostage.3",
+   "noctis.nem.pack.hostage.4",
+   "noctis.nem.pack.hostage.5"
+  ],
+  "interrogate": [
+   "noctis.nem.pack.interrogate.1",
+   "noctis.nem.pack.interrogate.2",
+   "noctis.nem.pack.interrogate.3",
+   "noctis.nem.pack.interrogate.4",
+   "noctis.nem.pack.interrogate.5"
+  ],
+  "last": [
+   "noctis.nem.pack.last.1",
+   "noctis.nem.pack.last.2",
+   "noctis.nem.pack.last.3",
+   "noctis.nem.pack.last.4",
+   "noctis.nem.pack.last.5",
+   "noctis.nem.pack.last.6",
+   "noctis.nem.pack.last.7",
+   "noctis.nem.pack.last.8"
+  ],
+  "plea": [
+   "noctis.nem.pack.plea.1",
+   "noctis.nem.pack.plea.2",
+   "noctis.nem.pack.plea.3",
+   "noctis.nem.pack.plea.4",
+   "noctis.nem.pack.plea.5",
+   "noctis.nem.pack.plea.6",
+   "noctis.nem.pack.plea.7",
+   "noctis.nem.pack.plea.8"
+  ],
+  "rematch.KILLED_YOU": [
+   "noctis.nem.pack.rematch_killed_you.1",
+   "noctis.nem.pack.rematch_killed_you.2",
+   "noctis.nem.pack.rematch_killed_you.3"
+  ],
+  "rematch.SPARED": [
+   "noctis.nem.pack.rematch_spared.1",
+   "noctis.nem.pack.rematch_spared.2",
+   "noctis.nem.pack.rematch_spared.3"
+  ],
+  "rematch.YOU_FLED": [
+   "noctis.nem.pack.rematch_you_fled.1",
+   "noctis.nem.pack.rematch_you_fled.2",
+   "noctis.nem.pack.rematch_you_fled.3"
+  ],
+  "respect": [
+   "noctis.nem.pack.respect.1",
+   "noctis.nem.pack.respect.2",
+   "noctis.nem.pack.respect.3",
+   "noctis.nem.pack.respect.4",
+   "noctis.nem.pack.respect.5"
+  ],
+  "surrender": [
+   "noctis.nem.pack.surrender.1",
+   "noctis.nem.pack.surrender.2",
+   "noctis.nem.pack.surrender.3"
+  ],
+  "trap": [
+   "noctis.nem.pack.trap.1",
+   "noctis.nem.pack.trap.2",
+   "noctis.nem.pack.trap.3",
+   "noctis.nem.pack.trap.4",
+   "noctis.nem.pack.trap.5"
+  ]
+ }
+}

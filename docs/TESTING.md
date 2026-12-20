@@ -1533,3 +1533,9 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Read all 246 volumes: voice, repeated facts, contradictions of docs/LORE.md, Portuguese that sounds translated. Start with the nine weakest named in the CHANGELOG.
 - [ ] werewolf_den and gunwarden_watchtower: the nine volumes with no lectern come only from chests; find one in a world.
 - [ ] A regeneration of a template followed by `book_pass.py` then `book_loot.py` then `check_books.py` ends with 0 errors (run in a throw-away tree).
+
+## Nemesis persons (20/12/2026, branch wt/nemesis)
+
+- **Implemented, GameTest (in the required pactos test, `NemesisLifeTest` after `NemesisBodyTest`):** persona is stable and varied (6 styles, many weapons, some secrets), names are unique inside a faction and do not cross a House and a Pack, the line book has 200+ lines per pact and 800+ in all with every memory kind answered, no line back to back for 200 draws and a whole pool is told before a repeat, a greeting exists for every memory kind and `why` for each, bonds are mutual and inside the clan, an heir inherits the weapon and a lover swears vengeance (a memory and a bounty for a player's kill, a vow for a Nemesis's), retirement empties the seat and the seat is refilled, defection stays inside the bloc and humbles the rank, a sworn feud ends, the recruit cap is 1 / 2 at Blood Level 20 / 3 at 35, posts keep their bits, a spy learns, the new record fields survive NBT and dangling links are dropped, a faction life day costs about 0.001 ms and a line 7 us.
+- **Existing tests touched:** the memory ring is 16 (was 12); duel and promotion tests clear mentor and kin so the heir bonus does not move their arithmetic; the fear test turns `NemesisLife.enabled` off while it counts days.
+- **Not observed:** the draw layer (scars, eye patch, sash, trophies) on a live body; any line on screen; the barks in a real fight.

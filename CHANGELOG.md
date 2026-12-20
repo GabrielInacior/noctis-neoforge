@@ -1,5 +1,16 @@
 # Changelog
 
+## Nemesis persons: identity, memory and a book of 855 lines (20/12/2026, branch wt/nemesis)
+
+First of six commits of the Nemesis owner order (docs/NEMESIS.md section 11).
+
+- **Identity (implemented, tested):** `NemesisPersona` (weapon, fighting style with small attribute changes, fears, loves, tics, catchphrases, origin, turning point, ambition, secret), faction-bound names, scar sites and trophies on the record, `Rec` links (mentor, lover, kin, plot, vow, deal), `RETIRED` state, ten new chronicle kinds and ten new memory kinds (memory ring 16).
+- **Look (implemented; drawn, not yet seen on a body):** the name insertion carries a sixth field `look`; `NemesisClient.Scars` draws scars at their sites, an eye patch, a sash and trophy tokens; `Card.look` and registrar 11.
+- **Lines (implemented, tested):** `tools/nemesis_lines.py` and four corpus files give 855 lines in en_us and pt_br; `NemesisLines` chooses from memory, never repeats, and barks in the fight by the player's state. `tools/nemesis_pt.py` carries the Portuguese of the Java strings.
+- **Life (implemented, tested; first pass):** `NemesisLife` mentors, feuds, coups, retirement, defection within a bloc, heirs, sworn vengeance, a hearth interface to the world brain, the recruit cap (1, 2 at Blood Level 20, 3 at 35) and recruit posts. The daily tick is 0.001 ms per faction day.
+- **Tests:** `NemesisLifeTest` joins the pactos GameTest; three older assertions were adjusted (ring of 16, heir bonus in duel and promotion tests, `NemesisLife.enabled` in the fear test).
+- **Not seen:** nobody has played this; the draw layer, the barks and the sash on a body are untested in a client.
+
 ## Structures phase 7, part C: authored books, localised items, loot books and shelf books (20/12/2026, branch wt/books)
 
 Owner rule: lore lives in books, not signs. Part A and B bound the removed sign notices into 181 lecterns; read by eye they were bullet lists of one-line notices. This part writes the books.

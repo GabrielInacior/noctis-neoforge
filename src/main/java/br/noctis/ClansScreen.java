@@ -332,7 +332,7 @@ final class ClansScreen extends Screen {
   }
 
   private LivingEntity body(Card card) {
-    return bodies.computeIfAbsent(card.id() + ":" + card.rank() + ":" + card.scars(), k -> {
+    return bodies.computeIfAbsent(card.id() + ":" + card.rank() + ":" + card.scars() + ":" + card.look(), k -> {
       var level = Minecraft.getInstance().level;
       int f = pages.faction(), bloc = WorldBrain.bloc(f);
       EntityType<?> type;
@@ -343,7 +343,7 @@ final class ClansScreen extends Screen {
         type = Fiends.HOLDERS.get(i).get();
       }
       if (!(type.create(level, EntitySpawnReason.LOAD) instanceof LivingEntity e)) return null;
-      String ins = NemesisBody.INSERT + f + ":" + card.rank() + ":" + card.scars() + ":" + card.seed() + ":" + card.mask();
+      String ins = NemesisBody.INSERT + f + ":" + card.rank() + ":" + card.scars() + ":" + card.seed() + ":" + card.mask() + ":" + card.look();
       e.setCustomName(Component.literal(" ").withStyle(s -> s.withInsertion(ins)));
       return e;
     });

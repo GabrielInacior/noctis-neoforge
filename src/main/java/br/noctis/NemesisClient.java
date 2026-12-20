@@ -196,7 +196,12 @@ final class NemesisClient {
     return PactModel.IDS[3] + "_guard" + ((look[4] & (1 << 5)) != 0 ? 1 : look[1] >= 3 ? 2 : 0);
   }
 
-  /** The layer that draws the scars of a fiend that is a Nemesis. */
+  /** Whether there is anything to draw on a body: a scar, a sash or a trophy. */
+  static boolean adorned(int[] look) {
+    return look != null && look.length >= 6 && (look[2] > 0 || look[5] != 0);
+  }
+
+  /** The layer that draws the marks of a fiend that is a Nemesis: its scars where it was hurt, its sash and its trophies. */
   static final class Scars extends RenderLayer<FiendRenderer.State, PactModel> {
     Scars(RenderLayerParent<FiendRenderer.State, PactModel> parent) {
       super(parent);
@@ -205,45 +210,92 @@ final class NemesisClient {
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector collector, int light, FiendRenderer.State state, float yaw, float pitch) {
       var look = state.getRenderData(LOOK);
-      if (look == null || look[2] <= 0 || state.isInvisible) return;
+      if (!adorned(look) || state.isInvisible) return;
       var model = PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
       model.setupAnim(state);
       scars(model, pose, collector, look);
     }
   }
 
-  private static final float[][] STROKES = {{.16f, .18f, .48f, .72f}, {.86f, .30f, .58f, .86f}, {.30f, .08f, .78f, .34f}};
+  /** Sash colours, indexed by NemesisPersona's sash (0 to 11): dark and worn, none of them a vanilla dye. */
+  static final int[] SASH = {0xff7a1626, 0xff2b3a6b, 0xffbfb59a, 0xff4a5a2c, 0xffa5762a, 0xff53307a, 0xff1f5b5e, 0xff8a4a22, 0xff1a1618, 0xff56606b, 0xff5a1030, 0xffc79a2e};
+  /** The strokes of each site on the front of the bone it belongs to, as x1, y1, x2, y2 in the unit square of that face (y down). */
+  private static final float[][] HEAD = {{.12f, .44f, .42f, .88f}, {0, 0, 0, 0}, {.22f, .12f, .80f, .24f}, {.08f, .92f, .92f, .985f}};
+  private static final float[][] CHEST = {{.14f, .12f, .86f, .78f}, {.0f, .30f, .22f, .64f}, {.72f, .56f, .94f, .80f}};
+  private static final float[][] LEG = {{.10f, .20f, .90f, .62f}};
 
-  /** Up to three pale cuts across the front of the head, in the pose the head has now. */
+  /** The scars (one stroke a site), the eye patch, the sash and the trophies, in the pose the bones have now. */
   static void scars(PactModel model, PoseStack pose, SubmitNodeCollector collector, int[] look) {
-    int count = Math.min(3, look[2]);
-    if (count <= 0) return;
-    var found = new Vector3f[1][];
+    int mask = look.length >= 6 ? look[5] & 0xff : 0;
+    int sash = look.length >= 6 ? look[5] >> 8 & 15 : 0, trophies = look.length >= 6 ? look[5] >> 12 & 7 : 0;
+    // an old record has a count and no sites: its scars go to the face, the brow and the chest
+    if (mask == 0 && look[2] > 0) mask = look[2] >= 3 ? 0b10101 : look[2] == 2 ? 0b101 : 1;
+    boolean dressed = look.length >= 6 && look[5] != 0;
+    if (mask == 0 && !dressed) return;
+    var faces = faces(model);
+    var head = faces[0];
+    var chest = faces[1];
+    var leg = faces[2];
+    boolean flip = (look[3] & 1) == 1;
+    int fm = mask, fs = sash, ft = trophies;
+    collector.submitCustomGeometry(pose, RenderTypes.debugQuads(), (at, out) -> {
+      if (chest != null && dressed) {
+        quad(at, out, chest, new float[][] {{.0f, .06f}, {.28f, .0f}, {1f, .78f}, {.94f, 1f}}, SASH[Math.floorMod(fs, SASH.length)]);
+        for (int i = 0; i < ft; i++) {
+          float x = .12f + i * .115f;
+          quad(at, out, chest, new float[][] {{x, .88f}, {x + .075f, .88f}, {x + .075f, .985f}, {x, .985f}}, i % 2 == 0 ? 0xffe6dcc2 : 0xffbcb298);
+        }
+      }
+      if (head != null) {
+        for (int site = 0; site < 4; site++) {
+          if ((fm & 1 << site) == 0) continue;
+          if (site == NemesisPersona.EYE) {
+            quad(at, out, head, new float[][] {{.52f, .30f}, {.84f, .30f}, {.84f, .54f}, {.52f, .54f}}, 0xff0e0a0c);
+            quad(at, out, head, new float[][] {{.0f, .24f}, {1f, .30f}, {1f, .34f}, {.0f, .28f}}, 0xff0e0a0c);
+          } else {
+            var s = HEAD[site];
+            stroke(at, out, head, flip ? new float[] {1 - s[0], s[1], 1 - s[2], s[3]} : s, 0xffd98a7e);
+          }
+        }
+      }
+      if (chest != null) {
+        for (int k = 0; k < 3; k++) if ((fm & 1 << NemesisPersona.CHEST + k) != 0) stroke(at, out, chest, CHEST[k], k == 0 ? 0xffd98a7e : 0xffc26a62);
+      }
+      if (leg != null && (fm & 1 << NemesisPersona.LEG) != 0) stroke(at, out, leg, LEG[0], 0xffc26a62);
+    });
+  }
+
+  /** The fronts of the first cube of the head, chest and right leg bones, each as three corners (top left, top right, bottom left); null where the rig has no such bone. */
+  private static Vector3f[][] faces(PactModel model) {
+    var found = new Vector3f[3][];
     model.root().visit(new PoseStack(), (p, path, index, cube) -> {
-      if (found[0] != null || index != 0 || !path.endsWith("/head")) return;
+      if (index != 0) return;
+      int slot = path.endsWith("/head") ? 0 : path.endsWith("/chest") ? 1 : path.endsWith("/legR") ? 2 : -1;
+      if (slot < 0 || found[slot] != null) return;
       float z = cube.minZ / 16f - .006f;
-      found[0] = new Vector3f[] {
+      found[slot] = new Vector3f[] {
         p.pose().transformPosition(new Vector3f(cube.minX / 16f, cube.minY / 16f, z)),
         p.pose().transformPosition(new Vector3f(cube.maxX / 16f, cube.minY / 16f, z)),
         p.pose().transformPosition(new Vector3f(cube.minX / 16f, cube.maxY / 16f, z))
       };
     });
-    if (found[0] == null) return;
-    var o = found[0][0];
-    var u = new Vector3f(found[0][1]).sub(o);
-    var v = new Vector3f(found[0][2]).sub(o);
-    int seed = look[3];
-    collector.submitCustomGeometry(pose, RenderTypes.debugQuads(), (at, out) -> {
-      for (int i = 0; i < count; i++) {
-        var s = STROKES[(i + seed) % 3];
-        float dx = s[2] - s[0], dy = s[3] - s[1], len = (float) Math.sqrt(dx * dx + dy * dy);
-        float nx = -dy / len * .045f, ny = dx / len * .045f;
-        float[][] quad = {{s[0] - nx, s[1] - ny}, {s[0] + nx, s[1] + ny}, {s[2] + nx, s[3] + ny}, {s[2] - nx, s[3] - ny}};
-        int color = i == 0 ? 0xffd98a7e : 0xffc26a62;
-        for (int k = 0; k < 4; k++) vertex(at, out, o, u, v, quad[k], color);
-        for (int k = 3; k >= 0; k--) vertex(at, out, o, u, v, quad[k], color);
-      }
-    });
+    return found;
+  }
+
+  private static void stroke(PoseStack.Pose at, com.mojang.blaze3d.vertex.VertexConsumer out, Vector3f[] face, float[] s, int color) {
+    float dx = s[2] - s[0], dy = s[3] - s[1], len = (float) Math.sqrt(dx * dx + dy * dy);
+    if (len < .001f) return;
+    float nx = -dy / len * .045f, ny = dx / len * .045f;
+    quad(at, out, face, new float[][] {{s[0] - nx, s[1] - ny}, {s[0] + nx, s[1] + ny}, {s[2] + nx, s[3] + ny}, {s[2] - nx, s[3] - ny}}, color);
+  }
+
+  /** A quad in the unit square of a face, drawn from both sides. */
+  private static void quad(PoseStack.Pose at, com.mojang.blaze3d.vertex.VertexConsumer out, Vector3f[] face, float[][] q, int color) {
+    var o = face[0];
+    var u = new Vector3f(face[1]).sub(o);
+    var v = new Vector3f(face[2]).sub(o);
+    for (int k = 0; k < 4; k++) vertex(at, out, o, u, v, q[k], color);
+    for (int k = 3; k >= 0; k--) vertex(at, out, o, u, v, q[k], color);
   }
 
   private static void vertex(PoseStack.Pose at, com.mojang.blaze3d.vertex.VertexConsumer out, Vector3f o, Vector3f u, Vector3f v, float[] q, int color) {

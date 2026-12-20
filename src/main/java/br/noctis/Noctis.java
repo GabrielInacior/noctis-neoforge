@@ -155,6 +155,7 @@ public class Noctis {
     NemesisBody.init();
     NemesisVerbs.init();
     NemesisTalk.init();
+    NemesisLife.init();
     NemesisNet.init();
     Quests.init();
     Dialogue.init();
