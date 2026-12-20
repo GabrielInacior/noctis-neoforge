@@ -1,5 +1,9 @@
 # Build and art tools
 
+## Blood Web audit (20/12/2026)
+
+`NOCTIS_WEB_AUDIT=build/web_audit.json ./gradlew.bat runGameTestServer --console=plain` makes the required GameTest (`PactTest`, `WebAuditDump`) write the web as JSON; `python tools/web_audit.py build/web_audit.json` prints the contradictions and tables, `--check` exits 1 when a rule is broken, `--report before|after` rewrites the marked block of docs/PROGRESSION.md, `--nodes` adds the per-node table. The GameTest takes about 8 minutes: run it once per change of the web, not per edit. The dump of the web of `78d330cd` is `docs/data/web_audit_before.json`.
+
 ## Ingots, raw metal and nuggets (20/12/2026)
 
 `python tools/item17_ingots.py [--out DIR] [--sheet FILE]` writes the nine metal icons (4 ingots, 3 raw lumps, 2 nuggets). Deterministic. Wired into `generate.py` after `tex7_guns.py` so older generators do not overwrite it. The bar map and ramps are in the file; add a metal by giving it a ramp and a mark function.

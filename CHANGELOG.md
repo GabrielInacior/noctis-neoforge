@@ -1,5 +1,13 @@
 # Changelog
 
+## RPG pass 1: Blood Web audit (20/12/2026, branch wt/rpg)
+
+Owner request: refine the Blood Web and the skills so the web is coherent per level and restricted skills never sit at the start.
+
+- **Implemented:** `tools/web_audit.py` and `src/gametest/java/br/noctis/WebAuditDump.java`. The required GameTest writes the real web (nodes, links, gates, the art in each of the 30 seals for all 13 builds, art numbers, point and experience curves) to the file named by `NOCTIS_WEB_AUDIT`; the Python tool lists ten kinds of contradiction (MONO, EARLY_LOCK, GATELESS, BUDGET, ART_DEPTH, ART_RANK, DEAD_END, UNREACHABLE, WASTE, KEYSTONE) and the tables by ring, by kind, points against the web and arts against their seals.
+- **Observed (the web of 78d330cd):** 176 of 188 gated nodes have gate 1; no spoke can be entered at level 1 (the six spokes open at levels 3, 8, 10, 10, 10 and 20 through the core ring); 168 nodes sit below the gate of their own road; 120 nodes at ring 4 or deeper and all six keystones have gate 1; the arts of a build follow their seals with a rank correlation of only 0.67 to 0.80; 154 points at the cap for 212 takeable nodes. Table in [PROGRESSION.md](docs/PROGRESSION.md) ("Blood Web audit, before"), raw dump in `docs/data/web_audit_before.json`.
+- **Not seen:** nothing in game changed in this commit.
+
 ## Ingots, raw metal and nuggets that read as Minecraft metal (20/12/2026, branch wt/water)
 
 - **Implemented, observed on a 8x sheet next to vanilla:** `tools/item17_ingots.py` redraws `silver_ingot`, `moonsteel`, `gehenite_ingot`, `vermilion_ingot` on Mojang's bar (same parallelogram and 8-tone ramp structure, dark tone of the metal as outline, never black), each with its own mark: a hallmark and bevel (silver), a cut crescent and star glint (moonsteel), a chipped corner with three ember cracks (gehenite), a gold band (vermilion). `raw_silver`, `raw_moonsteel`, `raw_gehenite` are new lumps with different silhouettes (rock cluster with a bright vein; rock with blue crystal spikes; rock with ember cracks), `silver_nugget` and `moonsteel_nugget` follow the bar's ramp. Owner asked for "a Minecraft bar with its own particularities"; the older bars were chunky with near-black outlines.

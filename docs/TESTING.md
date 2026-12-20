@@ -1521,3 +1521,10 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Walk a dungeon-engine building with the pass applied (plague_asylum, black_cathedral): is a lectern in each tile with a room? Are the label signs enough to know a ward from a store?
 - [ ] werewolf_den: six volumes (moot, tun2, pool, cask/misc, seat2) have no lectern; decide whether to add the rooms to `tools/rooms_log` or relax the room filter there.
 - [ ] A regeneration with `tools/regen_structure.sh` ends with the pass (new line): run it on one structure in a throw-away tree and check the sign count stays under 25.
+
+## RPG pass 1: Blood Web audit (20/12/2026)
+
+- **Implemented:** `WebAuditDump` (GameTest, runs inside `pactos` and does nothing unless `NOCTIS_WEB_AUDIT` is set) and `tools/web_audit.py`.
+- **Observed:** the dump of the web of `78d330cd` (218 nodes, 13 builds of 25 arts) and the audit report in PROGRESSION.md.
+- **To test:** nothing in game; run the audit again after every change of `Web.java`.
+
