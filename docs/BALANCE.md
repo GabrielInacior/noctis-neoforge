@@ -16,6 +16,10 @@ Blood XP needed per level is `40 + 20L + 1.4 L²` (progression pass, 16/12/2026;
 | 90 | 418,175 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
 | 100 | 562,610 | **Maximum** |
 
+## The realm economy (20/12/2026)
+
+Per tier per day, a settlement eats `CONS` (courts: food 2.2, blood 4.5, steel 0.7, silver 1.2; packs: food 3.0, steel 0.8, silver 0.8; Order: food 2.4, steel 1.3, silver 1.5) and makes `PROD[site kind] * BENT[bloc]` of each good, 45 percent of its food as subsistence; the faction keeps 18 percent of what is made. The Cinder Pact raises food by 1.22. Tuned with `tools/brain_sim.py` until no faction lacked food on more than 12 percent of 365 days over three seeds (it was 46); events about 1.8 a day; sieges 15 to 32 and falls 9 to 13 a year in the synthetic world. Full tables in [FACTION_AI](FACTION_AI.md) section 14.
+
 ## Where the XP comes from
 
 Kill XP is half the victim's health (minimum 3) times the dimension window below. Eclipsed monsters pay x1.5 (it was x2). A boss pays 0.8 of the level being climbed, **only the first time a player fells it** (later kills pay 5 percent of that); it used to pay 1.5 x half its health every time. Mobs from spawners, summons, minions and boss adds pay 10 percent. More than 14 kills in a rolling minute pay half, beyond 28 only 5 percent. Contracts pay at most a third of the level being climbed.

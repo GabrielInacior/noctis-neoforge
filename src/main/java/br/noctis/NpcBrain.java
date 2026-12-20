@@ -664,6 +664,14 @@ final class NpcBrain {
 
   static void think(Denizens.Denizen d, ServerLevel l, long now, long clock, int moon) {
     var m = d.mind;
+    // a caravaneer walks with its caravan and has no home or hours (Parties)
+    var anchor = Parties.anchorOf(d);
+    if (anchor != null) {
+      m.target = anchor;
+      m.slot = Slot.WORK;
+      m.fear = Math.max(0, m.fear - 4);
+      return;
+    }
     if (m.post == null) assign(d, l, now);
     else if (m.settlement == null && now % 1200 < THINK) {
       link(d, l);
@@ -820,6 +828,7 @@ final class NpcBrain {
   static boolean threat(Entity e, int faction) {
     if (!(e instanceof Monster) || !e.isAlive() || e instanceof Dread.Boss) return false;
     if (e instanceof Raider r) {
+      if (Parties.enemyOf(faction, r)) return true; // a host of a faction at war with this one, whatever its clan
       if (isGuard(r) || Clans.faction(r) == Denizens.FACTIONS[faction].clan()) return false;
     }
     return true;

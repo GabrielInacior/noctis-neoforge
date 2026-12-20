@@ -50,7 +50,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 final class WorldBrain extends SavedData {
   // ------------------------------------------------------------------ constants
 
-  static final int VERSION = 2;
+  static final int VERSION = 3;
   /** Number of factions: the length of {@link Denizens#FACTIONS}. */
   static final int F = Denizens.FACTIONS.length;
   static final int CELL_SHIFT = 6;
@@ -360,7 +360,9 @@ final class WorldBrain extends SavedData {
 
   static final class Settlement {
     final UUID id;
-    final int faction, dim, x, y, z, radius, tier;
+    /** Who holds it: changes when a siege takes the place (Diplomacy). */
+    int faction;
+    final int dim, x, y, z, radius, tier;
     final String site;
     final long found;
     int state, walls, garrison, supplies;
@@ -577,6 +579,7 @@ final class WorldBrain extends SavedData {
                       Identifier.CODEC.listOf().fieldOf("dims").forGetter(b -> b.dims),
                       FACTION_CODEC.listOf().fieldOf("factions").forGetter(b -> Arrays.asList(b.factions)),
                       INTS.fieldOf("relations").forGetter(b -> b.relations),
+                      INTS.fieldOf("bias").forGetter(b -> b.bias),
                       REGION_CODEC.listOf().fieldOf("regions").forGetter(b -> new ArrayList<>(b.regions.values())),
                       SETTLEMENT_CODEC.listOf().fieldOf("settlements").forGetter(b -> new ArrayList<>(b.settlements.values())),
                       LOG_CODEC.listOf().fieldOf("ledger").forGetter(b -> new ArrayList<>(b.ledger)),
@@ -595,6 +598,8 @@ final class WorldBrain extends SavedData {
   final FactionState[] factions = new FactionState[F];
   /** Symmetric F x F matrix, -100..100. The diagonal is unused. */
   int[] relations = new int[F * F];
+  /** Symmetric F x F matrix of lasting pulls on the natural relation: what treaties, wars and old grievances add to {@link #baseline}. */
+  int[] bias = new int[F * F];
   final Long2ObjectOpenHashMap<Region> regions = new Long2ObjectOpenHashMap<>();
   final Map<UUID, Settlement> settlements = new LinkedHashMap<>();
   final ArrayDeque<LogEntry> ledger = new ArrayDeque<>();
@@ -611,10 +616,10 @@ final class WorldBrain extends SavedData {
 
   /** Builds a brain from decoded data. A different version or malformed arrays start the world over: nothing here is kept for compatibility. */
   private static WorldBrain decoded(
-      int version, long clock, List<Identifier> dims, List<FactionState> fs, int[] rel, List<Region> regions, List<Settlement> settlements,
+      int version, long clock, List<Identifier> dims, List<FactionState> fs, int[] rel, int[] bias, List<Region> regions, List<Settlement> settlements,
       List<LogEntry> ledger, List<Change> history, List<Rumour> rumours, List<PlayerFile> players) {
     var b = new WorldBrain();
-    if (version != VERSION || fs.size() != F || rel.length != F * F) return b;
+    if (version != VERSION || fs.size() != F || rel.length != F * F || bias.length != F * F) return b;
     b.clock = clock;
     b.dims.addAll(dims.size() > 255 ? dims.subList(0, 255) : dims);
     for (int f = 0; f < F; f++) b.factions[f] = fs.get(f);
@@ -623,6 +628,9 @@ final class WorldBrain extends SavedData {
         int v = Math.clamp(rel[a * F + c], -100, 100);
         b.relations[a * F + c] = v;
         b.relations[c * F + a] = v;
+        int u = Math.clamp(bias[a * F + c], -150, 150);
+        b.bias[a * F + c] = u;
+        b.bias[c * F + a] = u;
       }
     for (var r : regions) if (b.regions.size() < MAX_REGIONS && keyDim(r.key) < b.dims.size()) b.regions.put(r.key, r);
     for (var s : settlements) if (b.settlements.size() < MAX_SETTLEMENTS && s.dim < b.dims.size()) b.settlements.put(s.id, s);
@@ -647,6 +655,7 @@ final class WorldBrain extends SavedData {
   /** Forgets everything the world has learned and starts again from the seed. Settlements come back as their chunks load or {@link #rescan} runs. */
   void reset() {
     clock = 0;
+    java.util.Arrays.fill(bias, 0);
     dims.clear();
     regions.clear();
     settlements.clear();
@@ -654,6 +663,7 @@ final class WorldBrain extends SavedData {
     history.clear();
     rumours.clear();
     players.clear();
+    if (realm != null) realm.reset();
     seed();
     setDirty();
   }
@@ -889,6 +899,25 @@ final class WorldBrain extends SavedData {
   int shiftRelation(int a, int b, int delta, long now) {
     setRelation(a, b, relation(a, b) + delta, now);
     return relation(a, b);
+  }
+
+  /** The lasting pull on a pair's natural relation (treaties, wars, grievances). */
+  int biasOf(int a, int b) {
+    return a == b ? 0 : bias[a * F + b];
+  }
+
+  void setBias(int a, int b, int v) {
+    if (a == b || a < 0 || b < 0 || a >= F || b >= F) return;
+    v = Math.clamp(v, -150, 150);
+    if (bias[a * F + b] == v) return;
+    bias[a * F + b] = v;
+    bias[b * F + a] = v;
+    setDirty();
+  }
+
+  /** The relation a pair settles at: its natural value plus the pull, within -100 and 100. */
+  int settled(int a, int b) {
+    return Math.clamp(baseline(a, b) + biasOf(a, b), -100, 100);
   }
 
   // ------------------------------------------------------------------ ledger, history, rumours
@@ -1236,7 +1265,7 @@ final class WorldBrain extends SavedData {
   void relationsCycle(long now) {
     for (int a = 0; a < F; a++)
       for (int c = a + 1; c < F; c++) {
-        int v = relations[a * F + c], base = baseline(a, c);
+        int v = relations[a * F + c], base = Math.clamp(baseline(a, c) + bias[a * F + c], -100, 100);
         if (v != base) setRelation(a, c, v + Integer.signum(base - v), now);
       }
     for (var p : players.values())
@@ -1344,17 +1373,31 @@ final class WorldBrain extends SavedData {
     boolean fast = now % FAST == FAST_AT, influence = now % INFLUENCE == INFLUENCE_AT, slow = now % SLOW == SLOW_AT, relations = now % RELATIONS == RELATIONS_AT;
     // The raid tick runs with the switch off too: that is when it recalls the raids still under way (Raids.step).
     boolean raids = now % Raids.TICK == Raids.AT;
-    if (!(fast | influence | slow | relations | raids)) return;
+    int realm = Realm.cycleAt(now);
+    if (!(fast | influence | slow | relations | raids) && realm < 0) return;
     long t0 = System.nanoTime();
     if (fast) fastCycle(server, now);
     if (influence) influenceCycle(now);
     if (slow) slowCycle(now);
     if (relations) relationsCycle(now);
     if (raids) Raids.step(server, this, now);
+    if (realm >= 0 && Config.brain()) realm(server).step(server, this, now);
     long dt = System.nanoTime() - t0;
     statNanos += dt;
     statCycles++;
     if (dt > statMaxNanos) statMaxNanos = dt;
+  }
+
+  /** The realm book of this brain: the server's own when this is the server's brain, a private one for a synthetic brain of a test. Runtime only. */
+  private Realm realm;
+
+  Realm realm(MinecraftServer server) {
+    if (realm == null) realm = server != null && get(server) == this ? Realm.book(server) : Realm.fresh(0xC0FFEEL);
+    return realm;
+  }
+
+  void realm(Realm r) {
+    realm = r;
   }
 
   static void resetStats() {

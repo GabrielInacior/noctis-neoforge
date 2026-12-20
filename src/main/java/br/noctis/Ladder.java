@@ -106,6 +106,7 @@ final class Ladder {
    */
   static int commit(ServerLevel l, ServerPlayer p, int faction, Crime c, BlockPos at, int witnesses, long now) {
     Peace.betray(l, p, faction, c, at, now);
+    Territory.deed(l, p, faction, c, at, witnesses, now);
     var b = WorldBrain.get(l);
     int dim = b.dim(l.dimension().identifier());
     int amount = witnesses > 0 ? c.seen : c.unseen;
@@ -378,6 +379,7 @@ final class Ladder {
     var b = WorldBrain.get(p.level());
     int f = d.faction();
     int pct = pricePct(b.esteem(p.getUUID(), f), b.rung(p.getUUID(), f));
+    pct += Economy.priceShift(Realm.book(p.level().getServer()), f);
     for (var offer : d.getOffers()) offer.setSpecialPriceDiff(priceDiff(offer.getBaseCostA().getCount(), pct));
   }
 
@@ -385,6 +387,8 @@ final class Ladder {
   static Component rumourFor(ServerLevel l, int faction, ServerPlayer p, long now) {
     var b = WorldBrain.get(l);
     int bloc = WorldBrain.bloc(faction);
+    var heard = Gossip.talk(Realm.book(l), faction, now);
+    if (heard != null && l.getRandom().nextInt(3) != 0) return heard;
     WorldBrain.Kind[] order =
         switch (bloc) {
           case 0 -> new WorldBrain.Kind[] {WorldBrain.Kind.RELATION, WorldBrain.Kind.FLIP, WorldBrain.Kind.LOSS};

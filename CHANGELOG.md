@@ -1,5 +1,22 @@
 # Changelog
 
+## The living world: economy, caravans, diplomacy, sieges, director, gossip and territory (20/12/2026, branch wt/brain)
+
+Owner order: improve the brain to the level of the absurd. Built on top of the old brain in a second `SavedData` (`noctis:realm`); details, numbers and the not-built list in [FACTION_AI](docs/FACTION_AI.md) section 14.
+
+- **Economy and supply (implemented, tested, observed in the simulation):** five goods, seven site kinds, bloc bents, subsistence, tithe, labour controller, shortages that change tolls, prices, morale and war goals, relief and trade caravans that walk the real road.
+- **Parties and bodies (implemented, tested with a mock player, not seen in a client):** caravans, relief columns and war hosts as numbers on a road, with LOD bodies (a caravaneer and guards, at most 28) near players; can be robbed, escorted for silver, lost, or taken.
+- **Diplomacy (implemented, tested, observed in the simulation):** moods, treaties with terms and expiry (truce, accord, alliance, tribute, marriage), incidents with a breaker, wars with goals, staged sieges (muster, march, invest, assault), relief columns, tribute, last-holds rule, spies, false rumours.
+- **Director and gossip (implemented, tested):** 15 kinds of events from the state of the world, with omens, cooldowns and a deterministic chronicle; rumours with reliability that decays per hop, told in the wording of the hops.
+- **Territory (implemented, tested; visual part not seen in a client):** border announcements, tolls, contested ground notice, smoke over burning and besieged towns, spawn ward in Order land, garrison clan follows the holder, deeds change unrest and anger.
+- **Clans screen, World tab (implemented; see the gallery capture):** map of owners with hatch for contested ground, towns, parties, treaties, wars and sieges, roads, chronicle. Network registrar 10 to 11 (client and server need the same JAR).
+- **Commands:** `/noctis world economy|relations|treaties|wars|parties|director|chronicle|whispers|cost|simulate`.
+- **Simulation (implemented, observed):** `tools/brain_sim.py` (365 days, three seeds, about 10 s per seed; writes `docs/data/brain_sim.json`); fixed in the process: permanent famines, relief spam, no sieges, faction extinction, steel drain, too many events, a Cinder famine (46 percent of the days) now 9 percent.
+- **Tests:** `RealmTest` (42,811 checks, 0 failed; cadences, economy, caravans, diplomacy, sieges, gossip, director, territory, bodies, persistence with an identical continuation after reload, network codec, commands, 120-day run), `BrainSimTest`, and the three older brain tests unchanged (WorldBrainTest, NpcBrainTest, RaidTest all pass). "All 4 required tests passed :)".
+- **Cost (measured, GameTest, same method as WorldBrainTest):** whole realm 0.00011 ms per tick; slowest single call 0.54 ms. No regression in the old tests (WorldBrainTest 0.0067 ms per tick, 2.2 ms longest cycle).
+- **Guide:** three pages (`living_world`, `caravans_supply`, `wars_treaties`) in en and pt_br. **Language:** 179 new strings in pt_br (`tools/i18n_realm_pt.py`); the other languages fall back to English.
+- **Not seen:** nobody has played with the realm on. Not built: physical toll gates and border markers, damage and banners on the blocks, patrol bodies for hostile players, a journal chapter, the player brokering treaties.
+
 ## Structures phase 7, part C: authored books, localised items, loot books and shelf books (20/12/2026, branch wt/books)
 
 Owner rule: lore lives in books, not signs. Part A and B bound the removed sign notices into 181 lecterns; read by eye they were bullet lists of one-line notices. This part writes the books.

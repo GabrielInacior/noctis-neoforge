@@ -105,6 +105,12 @@ final class Clans {
       var d = a.getPersistentData();
       long time = l.getGameTime();
       if (time < d.getLongOr("nextWar", 0)) return;
+      // the garrison of a post belongs to whoever holds the settlement now (Territory); a fallen one has none
+      int garrison = Territory.garrisonClan(l, a.blockPosition(), home);
+      if (garrison == 0) {
+        d.putLong("nextWar", time + 2400);
+        return;
+      }
       var nearby =
           l.getEntitiesOfClass(Raider.class, a.getBoundingBox().inflate(48), r -> faction(r) > 0);
       if (nearby.size() > 7) return;
@@ -112,18 +118,22 @@ final class Clans {
         int role = i;
         if (nearby.stream()
             .noneMatch(
-                m -> faction(m) == home && m.getPersistentData().getIntOr("role", 0) == role)) {
-          var guard = spawn(l, a.blockPosition().offset((i - 1) * 2, 0, 1), home, i);
-          if (guard != null) NpcBrain.guard(guard, a.blockPosition(), home);
+                m -> faction(m) == garrison && m.getPersistentData().getIntOr("role", 0) == role)) {
+          var guard = spawn(l, a.blockPosition().offset((i - 1) * 2, 0, 1), garrison, i);
+          if (guard != null) NpcBrain.guard(guard, a.blockPosition(), garrison);
         }
       }
-      if (!l.isBrightOutside()) {
-        int rival = l.dimension() == Gehena.KEY ? 3 : (home + l.getRandom().nextInt(2)) % 3 + 1;
-        for (int i = 0; i < 3; i++)
-          spawn(l, a.blockPosition().offset((i - 1) * 2, 0, -3), rival, i);
+      // by night the enemies of the settlement's faction (the war and the border decide who) come to its post
+      int enemy = Config.brain() ? Territory.rival(l, a.blockPosition()) : -1;
+      if (!l.isBrightOutside() && (enemy >= 0 || !Config.brain())) {
+        int rival = enemy >= 0 ? Denizens.FACTIONS[enemy].clan() : l.dimension() == Gehena.KEY ? 3 : (garrison + l.getRandom().nextInt(2)) % 3 + 1;
+        for (int i = 0; i < 3; i++) {
+          var raider = spawn(l, a.blockPosition().offset((i - 1) * 2, 0, -3), rival, i);
+          if (raider != null && enemy >= 0) raider.getPersistentData().putInt("noctisFaction", enemy);
+        }
         for (var p : l.players())
           if (p.distanceToSqr(a) < 1600)
-            say(p, T.tr("%s §7raids %s§7!", house(rival), house(home)));
+            say(p, T.tr("%s §7raids %s§7!", enemy >= 0 ? Denizens.FACTIONS[enemy].title() : house(rival), house(garrison)));
         d.putLong("nextWar", time + 12000);
       } else d.putLong("nextWar", time + 1200);
       return;
@@ -142,7 +152,7 @@ final class Clans {
           l.getEntitiesOfClass(
               Raider.class,
               m.getBoundingBox().inflate(22),
-              r -> faction(r) > 0 && faction(r) != f && r.isAlive() && m.hasLineOfSight(r));
+              r -> faction(r) > 0 && r.isAlive() && Parties.rivals(m, r) && m.hasLineOfSight(r));
       if (!rivals.isEmpty()) {
         enemy = rivals.getFirst();
         m.setTarget(enemy);

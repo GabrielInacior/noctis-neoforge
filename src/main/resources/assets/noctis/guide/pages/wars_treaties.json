@@ -1,0 +1,62 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A faction goes to war when it wants something (food, blood, land, revenge, the end of the unclean), is angry or hungry enough, and has a neighbour it can reach. Every war has a goal that decides what a victory is worth."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Goal",
+    "If the town falls"
+   ],
+   "rows": [
+    [
+     "Plunder",
+     "The stores are taken and the town burns"
+    ],
+    [
+     "Claim land / drive them out / make them kneel",
+     "The town changes hands; its posts are manned by the conqueror"
+    ],
+    [
+     "Purge the unclean",
+     "The town is abandoned and the Order takes its relics"
+    ],
+    [
+     "Revenge",
+     "The same as a claim, and the old grudge is paid"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "A siege"
+  },
+  {
+   "t": "p",
+   "text": "It is staged: the host **musters** for a day, **marches** along the road (it can be ambushed, or its supplies cut), **besieges** the town while the town starves and the defenders thin, and in the end **storms** it, or gives up. Allies of the town may send a **relief column**. A faction that is down to its last two towns is never besieged: it kneels instead."
+  },
+  {
+   "t": "h",
+   "text": "Treaties"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A **truce** stops a war for a few days; **accords** open trade and passage; an **alliance** brings a friend into your wars.",
+    "The loser of a war pays **tribute**: so much of what it has most, for ten days.",
+    "Two courts may be bound by a **marriage**, which warms them and ends, now and then, in scandal.",
+    "A treaty ends on its day, or when it is broken; border **incidents** wear a truce out, and the one that gave the last offence is the breaker."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Stories"
+  },
+  {
+   "t": "p",
+   "text": "The world also starts stories from its own state: plague where people starve, a festival where there is bread, a coup where a court is afraid and angry, a blood feast where the courts are fat, a hunt moot where the packs are hungry, a muster where the Order sees the unclean at its border. They are announced first (an omen shown to those near) and written to the realm's chronicle after."
+  }
+ ]
+}

@@ -83,6 +83,10 @@ final class WorldCommand {
                                                                 StringArgumentType.getString(c, "faction"),
                                                                 IntegerArgumentType.getInteger(c, "value")))))))
                     .then(literal("reset").executes(c -> reset(c.getSource())))));
+    // the living world: economy, relations, wars, parties, director, chronicle, whispers, simulate, cost (RealmCommand)
+    var world = literal("world").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+    for (var n : RealmCommand.nodes(ids)) world.then(n);
+    d.register(literal("noctis").then(world));
   }
 
   // ------------------------------------------------------------------ helpers
@@ -401,6 +405,8 @@ final class WorldCommand {
     var b = WorldBrain.get(level);
     b.reset();
     Raids.book(level).reset();
+    Realm.book(level).reset();
+    Realm.resetStats();
     WorldBrain.clearPending();
     WorldBrain.resetStats();
     int chunks = WorldBrain.rescan(level.getServer());

@@ -1,5 +1,9 @@
 # Build and art tools
 
+## World brain simulation (20/12/2026)
+
+`python tools/brain_sim.py [--days 365] [--seeds 7,11,23] [--report] [--no-run]` runs the realm headless in the GameTest server (`./gradlew.bat runGameTestServer -PnoctisSimOnly -PnoctisSimDays=N -PnoctisSimSeed=a,b -PnoctisSimOut=FILE`; needs JAVA_HOME), reads the JSON and prints tables of wars, sieges, treaties, events per day, caravans, settlements start to end, days short of food and cost per system. Exit 1 when an invariant is broken. `--report` writes `docs/data/brain_sim.json`. `-PnoctisRealmOnly` runs only `RealmTest` (about 1 minute). `python tools/i18n_realm_pt.py` merges the Portuguese for the realm strings after `python tools/i18n.py`. In game: `/noctis world simulate <days>` and `/noctis world cost`.
+
 ## Ingots, raw metal and nuggets (20/12/2026)
 
 `python tools/item17_ingots.py [--out DIR] [--sheet FILE]` writes the nine metal icons (4 ingots, 3 raw lumps, 2 nuggets). Deterministic. Wired into `generate.py` after `tex7_guns.py` so older generators do not overwrite it. The bar map and ramps are in the file; add a metal by giving it a ramp and a mark function.
