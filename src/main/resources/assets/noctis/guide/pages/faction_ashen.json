@@ -28,6 +28,11 @@
   {
    "t": "p",
    "text": "Keeps its warrens in the Threshold, the werewolves' country, and sends war hosts into Gehena. It has no king."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Ashen Pack is the clan of Dagan the Lean (Bloodmaw), living in the ruins of Gehena. See [[lore_elders_werewolf|the werewolf Elders]]."
   }
  ]
 }

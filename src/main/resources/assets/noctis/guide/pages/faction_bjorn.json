@@ -32,6 +32,11 @@
   {
    "t": "p",
    "text": "Its folk have their own titles (Trader, Axewright, Mead-brewer, Skald, Jarl) and ranks (Thrall, Karl, Housecarl, Jarl, High Jarl). Allied with Frostfang (+30)."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Bjornheim Hold is the clan of Jarl Bjarnulf (Bjorn). See [[lore_elders_werewolf|the werewolf Elders]]."
   }
  ]
 }

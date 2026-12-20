@@ -36,6 +36,11 @@
   {
    "t": "p",
    "text": "The pack gathers at its den every evening. Allied with Bjornheim (+30), at war with House Vesper (-35)."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Frostfang is the Mother House of the werewolves and teaches the Law of the Hunt. See [[lore_houses|the Mother Houses]]."
   }
  ]
 }

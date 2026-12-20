@@ -28,6 +28,11 @@
   {
    "t": "p",
    "text": "Keeps its monasteries in the Overworld's dry lands and sends war hosts into Gehena. It stands with the Dawn Order (+25) and has no king."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Penitent Order is the clan of Magister Quell (Arcanum), come to Gehena to atone. See [[lore_gehena_courts|the Courts of Gehena]]."
   }
  ]
 }

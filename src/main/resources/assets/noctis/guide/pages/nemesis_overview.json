@@ -5,6 +5,11 @@
    "text": "Every faction keeps an **Order**: six ranks of named people, from a crowd at the bottom to one head at the top. They earn experience, rise, feud, duel each other and die whether you are there or not. Press `I` to open the **Clans** screen (the key can be changed in Controls)."
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: a clan's chart of Nemeses is the road to its Elder's Seat. See [[lore_cracking|the Cracking]]."
+  },
+  {
    "t": "h",
    "text": "How you meet one"
   },

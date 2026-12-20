@@ -8,6 +8,11 @@
    "cap": "The vampire hall: one altar per bloodline."
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: your oath makes you the heir of one Elder of the Compact. See [[lore_compact|the Compact]]."
+  },
+  {
    "t": "h",
    "text": "The Hall"
   },

@@ -32,6 +32,11 @@
   {
    "t": "p",
    "text": "Rules the Ember Fen and the Obsidian Spires."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Cinder Pact is regent over Steinar Unpaid (Draugr). See [[lore_gehena_courts|the Courts of Gehena]]."
   }
  ]
 }

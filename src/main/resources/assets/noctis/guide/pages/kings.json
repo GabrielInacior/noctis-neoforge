@@ -5,6 +5,11 @@
    "text": "The kings are the Sovereigns of Gehena: the same ring-and-slam fight, but much stronger. They wait for Blood Level 70."
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: each King is a Prince-regent who holds the seat of an Elder who does not wake. Their fall opens the way to that Elder. See [[lore_gehena_courts|the Courts of Gehena]]."
+  },
+  {
    "t": "h",
    "text": "Summoning"
   },

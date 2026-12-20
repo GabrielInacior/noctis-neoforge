@@ -1,4 +1,10 @@
 # Changelog
+
+
+## Guide: Lore chapter (20/12/2026)
+
+- **Implemented:** a new Guide chapter "Lore: The Compact" (`tools/guide_src/95_lore.txt`, 16 pages in en_us and pt_br), written as **explanation** (what it is, who, why it matters in play, where to see it) and not as narration: the in-world voice stays in the books and dialogue. Pages: the story in five sentences, before the Pacts, the Three Firsts, the Compact, the Hall/Corona/Tesserae, the vampire, werewolf and hunter Elders (what each one asks, never their secrets), the Exiles, what the worlds are, the Mother Houses, the Courts of Gehena, the Compact's failures (the three trials), the Cracking and the three roads to a Tessera, the Fourteenth Seat (unlocks at Blood Level 55) and a glossary. `tools/guide_lore_callouts.py` adds a short lore callout with a link to 26 existing pages (bosses, factions, worlds, oaths, Nemesis). Source: docs/LORE.md sections 1 to 13.
+- **Checked:** guide_check (240 pages, 20 chapters), i18n_check (pt_br 0 errors). **Not seen in a client**; pt_br prose is machine-authored and needs a native read.
 
 ## Structures phase 7, part C: authored books, localised items, loot books and shelf books (20/12/2026, branch wt/books)
 

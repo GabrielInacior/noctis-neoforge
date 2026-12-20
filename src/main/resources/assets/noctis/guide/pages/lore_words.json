@@ -1,0 +1,93 @@
+{
+ "blocks": [
+  {
+   "t": "table",
+   "head": [
+    "Word",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "**Compact**",
+     "The bargain that sealed the three curses under rules"
+    ],
+    [
+     "**Pact**",
+     "One of the three paths: vampire, werewolf, hunter"
+    ],
+    [
+     "**First**",
+     "The dead founder of a pact, bound at the Threshold: Lysenne, Skoll, Morrow"
+    ],
+    [
+     "**Elder**",
+     "One of the thirteen who built the Hall; patriarch of a bloodline; keeper of its Tessera"
+    ],
+    [
+     "**Heir**",
+     "Whoever has sworn an oath to an Elder: you"
+    ],
+    [
+     "**Prince**",
+     "The top of a clan's chart and the Elder's hand in the world"
+    ],
+    [
+     "**Court**",
+     "The Nemeses of rank 4 and 5, with the Prince"
+    ],
+    [
+     "**Regent**",
+     "A Prince who holds the seat of an Elder who does not wake"
+    ],
+    [
+     "**Seat**",
+     "An Elder's lair: the one place a Tessera can be taken"
+    ],
+    [
+     "**Field**",
+     "Anywhere else; an Elder met in the Field never carries the Tessera"
+    ],
+    [
+     "=**Tessera**",
+     "A tile of Hall glass in an Elder's colour: the Elder's piece of the seal"
+    ],
+    [
+     "=**Corona**",
+     "The broken ring of light above the Hall's crossing, one socket per arm"
+    ],
+    [
+     "**Mole**",
+     "A Nemesis you turned, who climbs a clan's chart for you"
+    ],
+    [
+     "**Exile**",
+     "Vharn or Nyx: the two who refused the Compact"
+    ],
+    [
+     "**Mother House**",
+     "The faction that teaches a pact's law to newcomers"
+    ],
+    [
+     "**Masquerade**",
+     "The secrecy that keeps the mortal world from remembering"
+    ],
+    [
+     "**Quiet Rule**",
+     "Vampire law: feed, but never be seen to"
+    ],
+    [
+     "**Law of the Hunt**",
+     "Werewolf law: the change is a debt owed to the pack"
+    ],
+    [
+     "**Silver Rule**",
+     "Hunter law: look twice, read the sentence twice"
+    ]
+   ]
+  },
+  {
+   "t": "link",
+   "page": "lore_overview"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The Elders are old and breaking in their own ways. Each Tessera dims a little every year and the Corona has cracked, so the Hall calls heirs: binding a pact sends you there at once. Your task is to bring your pact's Tesserae to the Hall."
+  },
+  {
+   "t": "h",
+   "text": "The clan between you and the Elder"
+  },
+  {
+   "t": "p",
+   "text": "Every Elder with a clan is guarded by that clan's chart of **Nemeses**: named enemies with ranks, traits and memories. The top of the chart is the **Prince**, and ranks 4 and 5 form the **Court**. They are the people who actually run the clan, and they stand between you and the Seat."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The Tessera lies at the Elder's **Seat**, their lair, and nowhere else.",
+    "An Elder met anywhere else (called by a rite, or hunting you at night) is in the **Field**: they drop trophies but never the Tessera."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Three roads"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Road",
+    "How",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Slain",
+     "Weaken the clan's chart, then defeat the Court and the Elder at the Seat",
+     "The clan loses its leader and its blessing"
+    ],
+    [
+     "Stolen",
+     "Turn a Nemesis into a Mole and help them climb the chart until they open the Seat for you",
+     "The Elder hunts the thief afterwards"
+    ],
+    [
+     "Given",
+     "Be what the Elder asked for (see the Elder pages)",
+     "The Elder gives the Tessera freely"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "No road is the right one. The Hall and the clans remember how each Tessera was won."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Elders you can reach only through a lodge (the wanderers) have no chart to break, so they are won by talking, by deed or by a fight at their Seat."
+  },
+  {
+   "t": "link",
+   "page": "nemesis_overview"
+  },
+  {
+   "t": "link",
+   "page": "lore_hall"
+  }
+ ]
+}

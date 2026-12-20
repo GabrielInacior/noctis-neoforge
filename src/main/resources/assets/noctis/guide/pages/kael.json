@@ -23,6 +23,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Kael is a hunter the Compact failed to save: what zeal does with no law. See [[lore_trials|the three trials explained]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

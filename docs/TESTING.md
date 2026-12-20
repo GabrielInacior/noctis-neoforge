@@ -1553,3 +1553,6 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - **Observed:** the dump of the web of `78d330cd` (218 nodes, 13 builds of 25 arts) and the audit report in PROGRESSION.md.
 - **To test:** nothing in game; run the audit again after every change of `Web.java`.
 
+### Guide lore chapter (20/12/2026)
+
+- Implemented: chapter "Lore: The Compact" (16 pages) and 26 lore callouts. To test by hand: open the Guide (H), open the Lore chapter, follow the links between pages, read a boss page (e.g. Maren) and confirm the callout and its link; the Fourteenth Seat page is locked below Blood Level 55; switch the language to Brazilian Portuguese and confirm no English remains on these pages.

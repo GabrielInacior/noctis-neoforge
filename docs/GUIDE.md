@@ -5,7 +5,7 @@ Status: implemented and checked by tools (`tools/guide_check.py`, `GuideTest`); 
 ## What the player gets
 
 - A full-screen screen opened with `H` (rebindable, category Noctis), `/noctis guide`, the Noctis Atlas (`grimorio`) or any Codex (`codex_vesper`, `codex_frost`, `codex_dawn`). The three Codex books open on the start page of their pact; the Atlas resumes where you left off.
-- A tree of 19 chapters on the left (216 pages), a breadcrumb, previous and next arrows, back and forward history, a search box over every page (title and text, in the language in use), up to 8 bookmarks and the 6 pages read last. Bookmarks and history live on the client in `config/noctis-guide.json`.
+- A tree of 20 chapters on the left (240 pages, including the Lore chapter), a breadcrumb, previous and next arrows, back and forward history, a search box over every page (title and text, in the language in use), up to 8 bookmarks and the 6 pages read last. Bookmarks and history live on the client in `config/noctis-guide.json`.
 - Pages with prose, lists, tables, pictures, real crafting recipes, rotating item and creature showcases, a progress checklist that follows the player's advancements, spoiler gating and links.
 - The navigation bar of the other menus (Pact Menu K, Blood Web J, Art Library L) has a fourth tab for the Guide.
 

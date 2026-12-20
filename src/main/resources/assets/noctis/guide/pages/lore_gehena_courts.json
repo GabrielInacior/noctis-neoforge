@@ -1,0 +1,68 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Gehena is not one kingdom. It is three households, each keeping the seat of a vampire Elder who does not wake. The head of each household is a **Prince**, a regent who speaks in the Elder's name and stands between you and the Tessera behind them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Court",
+    "Regent",
+    "Elder they hold",
+    "Bloodline"
+   ],
+   "rows": [
+    [
+     "Court of Thorns",
+     "=Ilyra",
+     "Mother Naamah",
+     "=Lilin"
+    ],
+    [
+     "Pale Dynasty",
+     "=Vael",
+     "=Baba Rada",
+     "=Strigoi"
+    ],
+    [
+     "Cinder Pact",
+     "=Sareth",
+     "Steinar Unpaid",
+     "=Draugr"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Two more factions"
+  },
+  {
+   "t": "p",
+   "text": "The **Ashen Pack** (werewolves, Dagan the Lean's clan) hunts in the ruins of the Cradle, and the **Penitent Order** (hunters who answer to Magister Quell) came to atone. They belong to none of the three courts and are not welcome in any."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The three Princes are the Kings of Gehena at Blood Level 70: [[kings|the Kings]]. Defeating one opens the way to the Elder behind.",
+    "Each court is a faction with its own people, standing and raids: [[gehena_houses|the houses of Gehena]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "gehena_houses"
+  },
+  {
+   "t": "link",
+   "page": "kings"
+  }
+ ]
+}

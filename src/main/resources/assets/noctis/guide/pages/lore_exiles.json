@@ -1,0 +1,69 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Two people refused the terms of the Compact. They were not killed; they were cast out to the two ends of the road to Gehena."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Exile",
+    "Refused to",
+    "Where",
+    "Level",
+    "You take"
+   ],
+   "rows": [
+    [
+     "=Vharn",
+     "Give up his fire",
+     "The Nether",
+     "=40",
+     "Cinder Heart"
+    ],
+    [
+     "=Nyx",
+     "Stop gathering those the Compact left to fall",
+     "The End",
+     "=50",
+     "Void Eye"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why you need both"
+  },
+  {
+   "t": "p",
+   "text": "They were the first keepers of the Gate to Gehena. The Pilgrim Key can only be attuned with the Cinder Heart and the Void Eye, so reaching Gehena at Blood Level 55 means taking something from both Exiles."
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The Exiles are not Elders and hold no Tessera. They are the toll collectors of the Cradle.",
+    "The Red Abbey, in the Nether, belongs to the story of the vampires' First, Lysenne: its keepers came to the Nether and the Exile who holds the road let them stay."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "vharn"
+  },
+  {
+   "t": "link",
+   "page": "nyx"
+  },
+  {
+   "t": "link",
+   "page": "crimson_gate"
+  }
+ ]
+}

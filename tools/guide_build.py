@@ -35,6 +35,7 @@ CATS = [
     ('start', 'grimorio', G.CAT['start']),
     ('pacts', 'calice', G.CAT['pacts']),
     ('bloodlines', 'oath_vesper', G.CAT['bloodlines']),
+    ('lore', 'tessera_vesper', G.CAT['lore']),
     ('progress', 'pilgrim_key', G.CAT['progress']),
     ('web', 'codex_vesper', G.CAT['web']),
     ('arts', 'oath_lilin', G.CAT['arts']),

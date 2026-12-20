@@ -25,6 +25,11 @@
    ]
   },
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Seraph is the steward of the Compact's fourteenth seat, the judge's, which stayed empty. See [[lore_seraph|the Fourteenth Seat]]."
+  },
+  {
    "t": "h",
    "text": "Rewards"
   },

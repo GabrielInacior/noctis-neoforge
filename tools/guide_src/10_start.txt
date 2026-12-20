@@ -19,6 +19,7 @@ img: hall | The Hall of Oaths, where a bound player chooses a bloodline. ¦ O Sa
 !tip Hover over an item in a recipe or a list to see its tooltip. ¦ Passe o mouse sobre um item de uma receita ou lista para ver a dica.
 link: first_night
 link: controls
+link: lore_overview
 
 @page first_night | cat=start | icon=clock | see=first_relic,survival_basics,controls
 title: Your First Night ¦ Sua primeira noite
@@ -70,6 +71,7 @@ All three share the same road: the Blood Web, five art slots, the trials and the
 title: Hall of Oaths and Choosing an Oath ¦ O Salão dos Juramentos e a escolha de um juramento
 summary: How a bound player picks a bloodline, and what an oath changes. ¦ Como um membro do pacto escolhe uma linhagem e o que um juramento muda.
 img: oaths/vesper | The vampire hall: one altar per bloodline. ¦ O salão dos vampiros: um altar por linhagem.
+!lore Story: your oath makes you the heir of one Elder of the Compact. See [[lore_compact|the Compact]]. ¦ História: seu juramento faz de você herdeiro de um Ancião do Pacto. Veja [[lore_compact|o Pacto]].
 # The Hall ¦ O Salão
 Binding a pact sends you to the Hall of Oaths, a pocket dimension with one hall per pact. Four aisles (five for the werewolves) lead to an altar for each bloodline, with a showcase of that bloodline's Eternal armour and weapon and the great form of its elder. Damage and hunger are off in the Hall, and it cannot be broken or built in. ¦ Firmar um pacto leva você ao Salão dos Juramentos, uma dimensão de bolso com um salão por pacto. Quatro corredores (cinco para os lobisomens) levam a um altar para cada linhagem, com uma vitrine da armadura Eterna e da arma da linhagem e a grande forma de seu ancião. Dano e fome ficam desligados no Salão, e ele não pode ser quebrado nem usado para construir.
 - Walk an aisle and use its altar to speak with the bloodline's Elder. Ask what the blood gives, what it costs, what the Elder wants and what they think of the other lines; **Arms and arts** shows the weapon, the armour and the arts. ¦ Percorra um corredor e use o altar para falar com o Ancião da linhagem. Pergunte o que o sangue dá, o que ele custa, o que o Ancião quer e o que pensa das outras linhagens; **Armas e artes** mostra a arma, a armadura e as artes.

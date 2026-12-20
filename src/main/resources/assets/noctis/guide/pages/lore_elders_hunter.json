@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Four bloodlines swear the Silver Rule. Hunters have no cursed land: their country is the day side of the Overworld, and their Elders disagree about almost everything except that the Silver Rule is what separates a hunter from the thing they hunt. Only Aldric is a standing boss; the other three are wanderers."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Elder",
+    "Bloodline",
+    "Kind",
+    "Seat",
+    "What they ask"
+   ],
+   "rows": [
+    [
+     "Grandmaster Aldric",
+     "=Dawn",
+     "Awake, boss",
+     "Dawn Chapel",
+     "Knights who read the sentence twice"
+    ],
+    [
+     "Marshal Dorcas Reed",
+     "=Gunwarden",
+     "Wanderer",
+     "Gunwarden Watchtower",
+     "Hands that can wait: one shot, at the right thing"
+    ],
+    [
+     "=Magister Quell",
+     "=Arcanum",
+     "Awake, clan",
+     "Arcanum Observatory",
+     "Students who notice the word that fits him, his own name"
+    ],
+    [
+     "Mister Lamb",
+     "=Nightblade",
+     "Wanderer",
+     "Nightblade Hideout",
+     "People who can pass the potatoes to a man and decide whether the world is better with him in it"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Aldric is fought at Blood Level 18: [[aldric|Grandmaster Aldric]].",
+    "Hunters are at war with the other two pacts by default, so a hunter's story is about restraint as much as victory: [[factions_overview|factions]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "aldric"
+  }
+ ]
+}

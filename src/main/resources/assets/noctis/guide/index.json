@@ -353,6 +353,193 @@
    ]
   },
   {
+   "id": "lore",
+   "icon": "tessera_vesper",
+   "title": "Lore: The Compact",
+   "summary": "The story explained: the Firsts, the Compact, the Hall, the Elders and the Cracking, and where each shows in play.",
+   "pages": [
+    {
+     "id": "lore_overview",
+     "icon": "grimorio",
+     "title": "The Story of Noctis, Explained",
+     "summary": "A plain-language map of the whole story: who made the pacts, why they are failing, what you are meant to do and where each piece shows up in play.",
+     "see": [
+      "lore_compact",
+      "lore_hall",
+      "lore_words"
+     ]
+    },
+    {
+     "id": "lore_unbound_night",
+     "icon": "blood_vial",
+     "title": "Before the Pacts: The Unbound Night",
+     "summary": "What the world was like before the rules existed, and why Gehena counts as the place it started.",
+     "see": [
+      "gehena_world",
+      "lore_firsts",
+      "lore_worlds"
+     ]
+    },
+    {
+     "id": "lore_firsts",
+     "icon": "vesper_heart",
+     "title": "The Three Firsts",
+     "summary": "Who Lysenne, Skoll and Morrow are, why they were bound at the Threshold, and what that means for Stage III.",
+     "see": [
+      "sovereigns",
+      "lore_compact",
+      "pact_choice"
+     ]
+    },
+    {
+     "id": "lore_compact",
+     "icon": "pact_altar",
+     "title": "The Compact and the Three Laws",
+     "summary": "What the Compact was, the three laws it created and how they shape each pact.",
+     "see": [
+      "lore_hall",
+      "lore_exiles",
+      "oaths"
+     ]
+    },
+    {
+     "id": "lore_hall",
+     "icon": "tessera_vesper",
+     "title": "The Hall, the Corona and the Tesserae",
+     "summary": "How the Hall of Oaths works as the lock of the story, how its ring of light tracks your progress and what the three states of a Tessera mean.",
+     "see": [
+      "lore_elders_vampire",
+      "lore_cracking",
+      "lore_words"
+     ]
+    },
+    {
+     "id": "lore_elders_vampire",
+     "icon": "oath_vesper",
+     "title": "The Vampire Elders",
+     "summary": "Maren, Rada, Naamah and Steinar: their bloodlines, where their Seats are, their state and what each one asks of an heir.",
+     "see": [
+      "elders",
+      "lore_elders_werewolf",
+      "lore_gehena_courts"
+     ]
+    },
+    {
+     "id": "lore_elders_werewolf",
+     "icon": "oath_frost",
+     "title": "The Werewolf Elders",
+     "summary": "Hrodulf, Oona, Dagan, Hesper and Bjarnulf: bloodlines, Seats, who is awake and what each asks of an heir.",
+     "see": [
+      "elders",
+      "lore_elders_hunter",
+      "lore_cracking"
+     ]
+    },
+    {
+     "id": "lore_elders_hunter",
+     "icon": "oath_dawn",
+     "title": "The Hunter Elders",
+     "summary": "Aldric, Dorcas, Quell and Lamb: bloodlines, Seats and what each asks of an heir.",
+     "see": [
+      "elders",
+      "lore_elders_vampire",
+      "lore_trials"
+     ]
+    },
+    {
+     "id": "lore_exiles",
+     "icon": "cinder_heart",
+     "title": "The Exiles: Vharn and Nyx",
+     "summary": "Why two people were cast out of the Compact, where they went and why you need something from both to reach Gehena.",
+     "see": [
+      "vharn",
+      "nyx",
+      "crimson_gate"
+     ]
+    },
+    {
+     "id": "lore_worlds",
+     "icon": "espelho",
+     "title": "What Each World Is, in the Story",
+     "summary": "A table of the six worlds with their role in the story and the gameplay they hold.",
+     "see": [
+      "world_overview",
+      "gehena_world",
+      "limiar_world"
+     ]
+    },
+    {
+     "id": "lore_houses",
+     "icon": "dawn_sigil",
+     "title": "The Mother Houses and the Masquerade",
+     "summary": "What a Mother House is, how the Masquerade works as a rule of the world and how it affects your standing.",
+     "see": [
+      "factions_overview",
+      "faction_vesper",
+      "faction_frostfang",
+      "faction_dawn"
+     ]
+    },
+    {
+     "id": "lore_gehena_courts",
+     "icon": "thorn_diadem",
+     "title": "The Courts of Gehena",
+     "summary": "The three vampire courts of Gehena, the regents who hold the sleeping Elders' seats and the two outsiders in the Cradle.",
+     "see": [
+      "gehena_houses",
+      "kings",
+      "lore_elders_vampire"
+     ]
+    },
+    {
+     "id": "lore_trials",
+     "icon": "zealot_sigil",
+     "title": "The Three Trials, Explained",
+     "summary": "Why you fight the Gorged One, Fenrath or Kael first, and what each one shows about the curse you carry.",
+     "see": [
+      "trials",
+      "gorged_one",
+      "fenrath",
+      "kael"
+     ]
+    },
+    {
+     "id": "lore_cracking",
+     "icon": "nemesis_signet",
+     "title": "The Cracking: Your Road to Each Elder",
+     "summary": "Why you were called, how a clan stands between you and an Elder, and the three ways to win a Tessera.",
+     "see": [
+      "nemesis_overview",
+      "lore_hall",
+      "elders"
+     ]
+    },
+    {
+     "id": "lore_seraph",
+     "icon": "seraph_feather",
+     "title": "The Fourteenth Seat and the Hollow Seraph",
+     "summary": "The empty seat of the Compact's judge and the steward who still guards it.",
+     "unlock": 55,
+     "see": [
+      "seraph",
+      "kings",
+      "gehena_world"
+     ]
+    },
+    {
+     "id": "lore_words",
+     "icon": "codex_vesper",
+     "title": "Glossary of the Story",
+     "summary": "Every term the story uses, defined once.",
+     "see": [
+      "lore_overview",
+      "lore_hall",
+      "lore_cracking"
+     ]
+    }
+   ]
+  },
+  {
    "id": "progress",
    "icon": "pilgrim_key",
    "title": "Progression",

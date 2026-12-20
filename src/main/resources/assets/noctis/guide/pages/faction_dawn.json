@@ -36,6 +36,11 @@
   {
    "t": "p",
    "text": "Guards strike shapeshifters on sight, and civilians bar their doors on full-moon nights. Hunters are allied with each other (+30) and the Order stands with the Penitents (+25)."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Dawn Order is the Mother House of the hunters and teaches the Silver Rule. See [[lore_houses|the Mother Houses]]."
   }
  ]
 }

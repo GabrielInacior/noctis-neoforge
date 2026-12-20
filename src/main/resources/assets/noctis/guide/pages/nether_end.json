@@ -1,6 +1,11 @@
 {
  "blocks": [
   {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: Vharn and Nyx were cast out of the Compact to the two ends of the road to Gehena. See [[lore_exiles|the Exiles]]."
+  },
+  {
    "t": "h",
    "text": "The Nether (Blood Level 25 to 60)"
   },

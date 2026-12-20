@@ -1,0 +1,61 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "After the Compact, the mortal world was told to forget. Forgetting needed keepers, so each pact left one **Mother House** to find newcomers, teach the law and keep everyone out of sight. That secrecy is the **Masquerade**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "House",
+    "Pact",
+    "Law taught",
+    "Faction page"
+   ],
+   "rows": [
+    [
+     "House Vesper",
+     "Vampire",
+     "The Quiet Rule",
+     "[[faction_vesper|House Vesper]]"
+    ],
+    [
+     "=Frostfang",
+     "Werewolf",
+     "The Law of the Hunt",
+     "=[[faction_frostfang|Frostfang]]"
+    ],
+    [
+     "The Dawn Order",
+     "Hunter",
+     "The Silver Rule",
+     "[[faction_dawn|The Dawn Order]]"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why it matters in play"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your first story chain is in your pact's Mother House: it is how the House takes you in.",
+    "The Masquerade is the Veil system: being seen feeding or changing costs standing: [[veil_exposure|the Veil]].",
+    "The Houses are the factions that remember what you do: [[standing|standing]], [[grudge_ladder|the grudge ladder]]."
+   ]
+  },
+  {
+   "t": "link",
+   "page": "factions_overview"
+  },
+  {
+   "t": "link",
+   "page": "veil_exposure"
+  }
+ ]
+}

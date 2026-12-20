@@ -55,6 +55,10 @@
   {
    "t": "link",
    "page": "controls"
+  },
+  {
+   "t": "link",
+   "page": "lore_overview"
   }
  ]
 }
