@@ -89,12 +89,23 @@ Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah an
 
 - The new structures stand on a flat round pad that can sit proud of sloping ground (a short vertical skirt of stone shows on the low side). A blended skirt or a per-structure terrain fit is the next step.
 - The Wolf Den mouth and chamber were checked in the template render and the GameTest data, not walked through in the client.
-- Gehena ground is now vampiric (3 above), but: the Ivory Wastes and Salt of Ashes still read grey/dark more than red (stone terraces, bonewood trees); the Penitent Dunes keep a lot of pale dead-tree silhouettes; a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
+- Gehena ground is now vampiric (3 above), but: (fixed in 3d: Ivory Wastes, Salt of Ashes and Penitent Dunes now read red); a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
 - Pads: the wolf-den chamber is dark (only glow shrooms and the fire pit light it); the pad was seen on two slopes only (a steeper site is refused rather than shaped, so such a pack camp simply does not generate there); the camera at `pack_camp_a` of seed 777 sat inside the wall (preview artifact).
 - Two seeds were judged by eye. The forest tour samples one place per biome, so lakes and edges decide what a seed shows; the aerial views are fogged (fog ends 52 to 88 blocks) and mostly show sky, the ground views carry the evidence.
 - Built since (section 2d): tree-top walkways, trunk dens, root caves, giant mushrooms, a leaf set per forest, brooks. Still not built: rivers as a density feature, tree houses with rooms, boats on the pools.
 - Cost measured in 2d: 23 to 75 ms per chunk over 225 chunks around each forest (full first generation); no baseline from before the forest work exists, and a "Can't keep up" warning was seen once in the earlier tour.
 - Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
+
+### 3d. Gehena stragglers: Ivory Wastes, Salt of Ashes, Penitent Dunes (implemented, observed on seed 777)
+
+The three biomes that still read grey, dark or olive are now blood country (`tools/gehena_world.py`, `Wonders.deadWood`):
+
+- **Ivory Wastes**: stained ivorite only on the steepest 28% of the noise, bone mass pillars rarer, the floor is blood sand, stained bone sand, veined flesh and rust sand; trees are red-barked `thornwood` instead of bonewood; fog haze 0.8; grass and foliage pulled to rose.
+- **Salt of Ashes**: char loam, rust sand and blood sand instead of ash sand; the ceiling and underlayer are rust sandstone, not saltstone; cinderwood trees instead of bonewood; fog haze 0.8.
+- **Penitent Dunes**: red thornwood replaces the olive dunecypress groves, grass and foliage are rust-red, fog haze 0.7.
+- Every dead tree of Gehena (`dead_trees`) now grows red thornwood or cinderwood, never pale or olive snags.
+- **Observed** (real client, natural generation, seed 777; `docs/gallery/realms-gehena-stragglers.jpg`, ground, close ground and air views of all three): all three read red; the Ivory Wastes keep pale bone pillars in a crimson floor. Chunk time with the structures and trees: 53 to 113 ms per chunk over 81 chunks.
+- **Weak**: the Penitent Dunes are now a very saturated red and lose some of their desert read; Salt of Ashes has fewer bone silhouettes than its name promises; one seed, ground and air only; the Mirror Lakes and Hollow Deeps were not touched.
 
 ## 4. Collisions
 

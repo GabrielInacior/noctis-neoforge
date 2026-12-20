@@ -30,7 +30,7 @@
         "probability": 0.004
       }
     ],
-    "minecraft:visual/fog_color": "#98402a",
+    "minecraft:visual/fog_color": "#862e27",
     "minecraft:visual/sky_color": "#731211",
     "minecraft:visual/water_fog_color": "#3e0c0e"
   },
@@ -40,8 +40,8 @@
   ],
   "downfall": 0.0,
   "effects": {
-    "foliage_color": "#c67d32",
-    "grass_color": "#c88c41",
+    "foliage_color": "#bc572e",
+    "grass_color": "#bc6336",
     "water_color": "#7b1d29"
   },
   "features": [
@@ -81,7 +81,7 @@
       "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:gehena/dunecypress_groves",
+      "noctis:gehena/thornwood_trees",
       "noctis:gehena/dune_flora",
       "noctis:gehena/gore_litter",
       "noctis:gehena/bone_litter_rare",

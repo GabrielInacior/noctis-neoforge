@@ -30,7 +30,7 @@
         "probability": 0.012
       }
     ],
-    "minecraft:visual/fog_color": "#7c4f6f",
+    "minecraft:visual/fog_color": "#722d45",
     "minecraft:visual/sky_color": "#6a141f",
     "minecraft:visual/water_fog_color": "#3d111f"
   },
@@ -40,8 +40,8 @@
   ],
   "downfall": 0.5,
   "effects": {
-    "foliage_color": "#b3c1e3",
-    "grass_color": "#a5b2cd",
+    "foliage_color": "#a991b3",
+    "grass_color": "#a085a0",
     "water_color": "#7a243d"
   },
   "features": [
@@ -84,7 +84,7 @@
       "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:gehena/bonewood_trees",
+      "noctis:gehena/thornwood_trees",
       "noctis:gehena/ivory_flora",
       "noctis:gehena/marrowlights",
       "noctis:gehena/spirit_wisps",

@@ -139,11 +139,11 @@ R| Weeping Grove ¦ Bosque chorão | Court of Thorns ¦ Corte dos Espinhos | 1 |
 R| Sanguine Sea ¦ Mar sanguíneo | Court of Thorns ¦ Corte dos Espinhos | 1 | Gore sod, charnel loam, bloodcoral rock ¦ Relva sangrenta, terra de carniça, rocha de coral-sangue
 R| Ember Fen ¦ Brejo ardente | Cinder Pact ¦ Pacto de Cinzas | 1 | Cinder sod, char loam, cinderslate ¦ Relva de cinzas, terra carbonizada, ardósia de cinzas
 R| Mirror Lakes ¦ Lagos-espelho | Pale Dynasty ¦ Dinastia Pálida | 1 | Crimson moss, nightstone, polished nightstone, blood mud ¦ Musgo carmesim, pedra-noturna, pedra-noturna polida, lama de sangue
-R| Ivory Wastes ¦ Ermos de marfim | Pale Dynasty ¦ Dinastia Pálida | 2 | Stained bone sand, stained ivorite, bone mass, charnel loam ¦ Areia de osso manchada, marfim manchado, massa óssea, terra de carniça
+R| Ivory Wastes ¦ Ermos de marfim | Pale Dynasty ¦ Dinastia Pálida | 2 | Stained bone sand, blood sand, veined flesh, rust sand, a little stained ivorite, red-barked thornwood ¦ Areia de osso manchada, areia de sangue, carne com veios, areia ferrugem, um pouco de marfim manchado, madeira-espinho de casca vermelha
 R| Glacier of Sorrow ¦ Geleira do Pesar | Ashen Pack ¦ Matilha Cinzenta | 2 | Bloodrime, frozen blood, rimeslate ¦ Geada de sangue, sangue congelado, ardósia da geada
 R| Obsidian Spires ¦ Pináculos de obsidiana | Cinder Pact ¦ Pacto de Cinzas | 2 | Nightstone, ash sand, spirestone ¦ Pedra-noturna, areia de cinzas, pedra de pináculo
-R| Salt of Ashes ¦ Sal das cinzas | Penitent Order ¦ Ordem Penitente | 2 | Blood sand, ash sand, stained bone sand, saltstone ¦ Areia de sangue, areia de cinzas, areia de osso manchada, pedra de sal
-R| Penitent Dunes ¦ Dunas penitentes | Penitent Order ¦ Ordem Penitente | 2 | Rust sand, blood sand, rust sandstone ¦ Areia ferrugem, areia de sangue, arenito ferrugem
+R| Salt of Ashes ¦ Sal das cinzas | Penitent Order ¦ Ordem Penitente | 2 | Blood sand, char loam, rust sand, stained bone sand, rust sandstone, cinderwood ¦ Areia de sangue, terra carbonizada, areia ferrugem, areia de osso manchada, arenito ferrugem, madeira-de-cinzas
+R| Penitent Dunes ¦ Dunas penitentes | Penitent Order ¦ Ordem Penitente | 2 | Rust sand, blood sand, rust sandstone, red thornwood ¦ Areia ferrugem, areia de sangue, arenito ferrugem, madeira-espinho vermelha
 R| Charnel Fields ¦ Campos fúnebres | Ashen Pack ¦ Matilha Cinzenta | 3 | Gore sod, bone sand, abyssal slate ¦ Relva sangrenta, areia de ossos, ardósia abissal
 R| Vein Caverns ¦ Cavernas venosas | Court of Thorns ¦ Corte dos Espinhos | 3 | Veinrock ¦ Rocha venosa
 R| The Maw ¦ A Goela | Court of Thorns ¦ Corte dos Espinhos | 3 | Flesh blocks ¦ Blocos de carne

@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Realms 5: Gehena stragglers (19/12/2026, branch wt/realms)
+
+- **Implemented:** new surface rules, trees, haze and colours for the Ivory Wastes, Salt of Ashes and Penitent Dunes; red dead trees everywhere in Gehena.
+- **Observed (real client, seed 777):** all three biomes read red on the ground and from the air (`docs/gallery/realms-gehena-stragglers.jpg`). `GehenaGenTest` passes (the per-biome uniqueness asserts of `gehena_world.py` hold).
+- **Not verified:** a second seed; the Mirror Lakes next to them; flying a bat form over the dunes.
+- **Open it once:** walk the Penitent Dunes and the Salt of Ashes and judge whether they still read as a desert and as salt flats.
+
 ## Realms 4: forest variety (19/12/2026, branch wt/realms)
 
 - **Implemented:** seven leaf blocks, six ground blocks, five mushroom blocks, `hang_moss`, per-biome leaf sets, logs, fog, light and particles, five new world features (`ForestWorks`), `WoodsShowcase` preview tool.

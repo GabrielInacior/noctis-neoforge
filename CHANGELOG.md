@@ -1,5 +1,12 @@
 # Changelog
 
+## Realms 5: Gehena's last grey lands turn red (19/12/2026, branch wt/realms)
+
+- **Ivory Wastes, Salt of Ashes, Penitent Dunes** (`tools/gehena_world.py`, `Wonders.deadWood`): floors of blood sand, stained bone sand, veined flesh and rust sand (less bare ivorite and bone mass; char loam and rust sandstone instead of ash sand and saltstone in the Salt), red-barked thornwood and cinderwood instead of bonewood and olive dunecypress, rose and rust grass and foliage, fog haze 0.7 to 0.8. Dead trees all over Gehena grow red wood now.
+- Guide: the Gehena biome page lists the new ground and trees. Preview tool `WoodsShowcase` takes `NOCTIS_WOODS_DIM=gehena`.
+- **Observed** (real client, natural generation, seed 777): `docs/gallery/realms-gehena-stragglers.jpg` (ground, close and air views of the three biomes) shows all three red. Chunk time 53 to 113 ms per chunk (81 chunks, structures and trees included).
+- **Not verified:** a second seed; the Penitent Dunes may now be too saturated; Enderman or falling-block behaviour of the sands under structures.
+
 ## Realms 4: five forests that look and play differently (19/12/2026, branch wt/realms)
 
 - **Leaves, one set per forest** (`tools/limiar_forest2.py`, drawn pixel by pixel, nothing recoloured): `amberwood_leaves` and `russet_leaves` (Elder Wood, gold and russet), `silver_needles` (Moonlit Pinewood), `duskleaf` and `plumleaf` (Rootfall Hollow), `thornleaf` (Fang Thicket, crimson), `mistleaf` (Mist Grove, grey-green). Each biome mixes its main leaf with an accent in coarse patches (`Forest.LEAF_SETS`); each leaf has its own particle (fireflies, snow, portal motes, crimson spores, white ash). Trunks follow the biome too: Rootfall dark purple (`mournwood_log`), Fang Thicket red-brown (`thornwood_log`), Pinewood and Mist ghostwood, Elder Wood elderwood.

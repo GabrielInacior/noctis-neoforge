@@ -34,7 +34,7 @@
         "probability": 0.0015
       }
     ],
-    "minecraft:visual/fog_color": "#893a36",
+    "minecraft:visual/fog_color": "#78242c",
     "minecraft:visual/fog_end_distance": 128.0,
     "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#701314",
@@ -46,8 +46,8 @@
   ],
   "downfall": 0.0,
   "effects": {
-    "foliage_color": "#af6e46",
-    "grass_color": "#ad7957",
+    "foliage_color": "#af5332",
+    "grass_color": "#ad583b",
     "water_color": "#7b1922"
   },
   "features": [
@@ -89,7 +89,7 @@
       "noctis:gehena/spring_lava"
     ],
     [
-      "noctis:gehena/bonewood_dead",
+      "noctis:gehena/cinderwood_trees",
       "noctis:gehena/salt_flora",
       "noctis:gehena/salt_lanterns",
       "noctis:gehena/soul_fire",

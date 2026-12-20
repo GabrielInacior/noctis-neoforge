@@ -1174,7 +1174,7 @@
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
                                   "max_threshold": 1.7976931348623157e+308,
-                                  "min_threshold": 0.5,
+                                  "min_threshold": 0.72,
                                   "noise": "minecraft:surface"
                                 },
                                 "then_run": {
@@ -1188,7 +1188,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
-                                  "max_threshold": -0.62,
+                                  "max_threshold": -0.8,
                                   "min_threshold": -1.0,
                                   "noise": "minecraft:surface"
                                 },
@@ -1207,7 +1207,7 @@
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
                                   "max_threshold": 1.7976931348623157e+308,
-                                  "min_threshold": 0.5,
+                                  "min_threshold": 0.1,
                                   "noise": "minecraft:surface_secondary"
                                 },
                                 "then_run": {
@@ -1221,8 +1221,8 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
-                                  "max_threshold": 0.5,
-                                  "min_threshold": 0.22,
+                                  "max_threshold": 0.1,
+                                  "min_threshold": -0.2,
                                   "noise": "minecraft:surface_secondary"
                                 },
                                 "then_run": {
@@ -1237,7 +1237,7 @@
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
                                   "max_threshold": 0.62,
-                                  "min_threshold": 0.45,
+                                  "min_threshold": 0.3,
                                   "noise": "minecraft:powder_snow"
                                 },
                                 "then_run": {
@@ -1251,14 +1251,14 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
-                                  "max_threshold": 0.05,
-                                  "min_threshold": -0.3,
+                                  "max_threshold": -0.3,
+                                  "min_threshold": -0.45,
                                   "noise": "minecraft:surface_secondary"
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
                                   "result_state": {
-                                    "Name": "noctis:bone_sand"
+                                    "Name": "noctis:rust_sand"
                                   }
                                 }
                               },
@@ -2070,7 +2070,7 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "noctis:saltstone"
+                        "Name": "noctis:rust_sandstone"
                       }
                     }
                   },
@@ -2108,7 +2108,7 @@
                                 "then_run": {
                                   "type": "minecraft:block",
                                   "result_state": {
-                                    "Name": "noctis:ash_sand"
+                                    "Name": "noctis:char_loam"
                                   }
                                 }
                               },
@@ -2116,7 +2116,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
-                                  "max_threshold": -0.55,
+                                  "max_threshold": -0.6,
                                   "min_threshold": -1.0,
                                   "noise": "minecraft:surface"
                                 },
@@ -2132,13 +2132,13 @@
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
                                   "max_threshold": 1.7976931348623157e+308,
-                                  "min_threshold": 0.55,
+                                  "min_threshold": 0.6,
                                   "noise": "minecraft:surface_secondary"
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
                                   "result_state": {
-                                    "Name": "noctis:stained_bone_sand"
+                                    "Name": "noctis:rust_sand"
                                   }
                                 }
                               },
@@ -2198,14 +2198,14 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "noctis:ash_sand"
+                              "Name": "noctis:char_loam"
                             }
                           }
                         },
                         {
                           "type": "minecraft:block",
                           "result_state": {
-                            "Name": "noctis:saltstone"
+                            "Name": "noctis:rust_sandstone"
                           }
                         }
                       ]
