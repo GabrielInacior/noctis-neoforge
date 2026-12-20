@@ -189,7 +189,7 @@ table('ashen_warren', {
 }, [('dagan', 'hall', 'Dagan\'s Count', 'Dagan the Lean', [
         ('I count them every night, aloud, in the order they were born. The count has not changed in nineteen winters. The door was whole in the morning. I say that and nothing else, because the pack listens, and because I have not decided yet what I know.',
          'Eu os conto toda noite, em voz alta, na ordem em que nasceram. A conta não mudou em dezenove invernos. A porta estava inteira de manhã. Digo isso e nada mais, porque a matilha escuta e porque ainda não decidi o que sei.')])],
-    notes=110, wood='dark_oak', gap=2, seed=17, posts=True)
+    notes=110, wood='dark_oak', gap=2, seed=17, posts='inside')
 
 table('thornhide_grove', {
     'hall': ['Plant where people/were killed.|Plante onde pessoas/foram mortas.',

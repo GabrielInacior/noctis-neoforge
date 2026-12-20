@@ -54,4 +54,4 @@ BOOKS = [
         ('Third watch. A shape at the treeline, moving slowly, not hunting. I put the sights on it and I did not know what it was and I did not fire. Reed said that was the correct night.',
          'Terceiro turno. Uma forma na linha das árvores, movendo-se devagar, sem caçar. Pus a mira nela e não soube o que era e não atirei. Reed disse que foi a noite certa.')]),
 ]
-LORE, STORY = build(SID, NOTES, BOOKS, notes=64, wood='spruce', gap=2, seed=9, posts=True)
+LORE, STORY = build(SID, NOTES, BOOKS, notes=64, wood='spruce', gap=2, seed=9, posts='inside')

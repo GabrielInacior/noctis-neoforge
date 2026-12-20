@@ -838,3 +838,7 @@ Where the pass changed. A notice needs a wall behind it, and open camps have non
 
 gunwarden_watchtower: three storeys of 121 cells, one empty, one with a single table. The three rooms are furnished through `single_zones.ZONES` (the recipes `war_room`, `feast_hall`, `barracks` over the storey's 9 x 9 floor) and the notices follow. sunken_cathedral: the one dry place of a drowned nave is the sanctuary; it is now really dry (sealed shell, crimson door) and holds the altar, the throne set in its north wall, a bone pile, a lantern and two lecterns (the three chests of the template stand elsewhere). Under the blood the notices hang on walls and pew ends at floor level (y 2 to 4). The pass's three new options (`flooded`, `ymax`, `book_boxes`) are documented in `docs/TOOLS.md`.
 
+## Sixteenth batch, part 4: structures phase 5, commit D (20/12/2026): cameras and sheets
+
+The sheets of phase 4 were 2 to 3 MB each and several cameras stood in corners or inside walls. Cameras are now chosen against the template and the sheets are compressed (see the CHANGELOG for what the eight new sheets show and what they do not: the drowned nave of sunken_cathedral is too dark to read, frost_longhouse is dim). Gallery: `docs/gallery/struct-p5-<id>.png` and `struct-p5-sunken-vestry.png`.
+

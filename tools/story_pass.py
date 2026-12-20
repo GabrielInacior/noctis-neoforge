@@ -6,7 +6,7 @@ A single template (a manor, a cathedral, a court, a palace) is dressed by castle
 finished template, finds every standing cell with a continuous wall behind it, decides what the room is for from the furniture round it (beds, shelves, altars, tables,
 weapons, coffins, chests), and hangs a notice from the profile's pool for that purpose, at eye height, four or more cells from the last one on the same storey. A few written
 books stand on lecterns against walls near the matching furniture. The profile is tools/rich_<id>.py: `LORE` (a dungeon_lore.Lore whose `notes` map a purpose to sign ids),
-and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `flooded=True` (a drowned structure: blood counts as air, no roof needed), `ymax` (highest standing cell), `book_boxes={book id: box}`; `posts=True` also stands signs on the ground beside posts, tent poles and logs
+and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `flooded=True` (a drowned structure: blood counts as air, no roof needed), `ymax` (highest standing cell), `book_boxes={book id: box}`; `posts=True` (or `'inside'`: only in enclosed rooms, for towers) also stands signs on the ground beside posts, tent poles and logs
 (open camps and groves have no walls to hang a notice on).
 
 Idempotent: every earlier sign or lectern whose text keys start with `noctis.misc.<id>.` is removed first. Nothing but air cells and the profile's own earlier blocks are touched;
@@ -162,7 +162,16 @@ POSTISH = re.compile(r'(fence|tent_pole|_log$|_wood$|(^|_)wall$|lantern$|chain)'
 ROT = {'south': 0, 'west': 4, 'north': 8, 'east': 12}
 
 
-def post_cells(g, sx, sy, sz):
+def _enclosed(g, x, y, z, reach=11):
+    """A wall cube within `reach` cells at head height in at least three of the four compass directions, and a roof above (a room, not a yard or a parapet)."""
+    n = 0
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        if any(wallblock(g, (x + dx * k, y + 1, z + dz * k)) for k in range(1, reach + 1)):
+            n += 1
+    return n >= 3 and any(wallblock(g, (x, y + k, z)) for k in range(3, 8))
+
+
+def post_cells(g, sx, sy, sz, inside=False):
     """Open camps have no walls to hang a notice on. A standing sign works there: a free cell on a solid floor, under a roof, tent or canopy within 9 cells, beside a post
     (fence, tent pole, log, wall) and facing the open side. Returns [(x, y, z, rotation)]."""
     out = []
@@ -174,6 +183,8 @@ def post_cells(g, sx, sy, sz):
                 fl = g.name((x, y - 1, z))
                 if fl is None or not g.full((x, y - 1, z)) or fl.endswith('leaves') or fl.endswith('carpet'):
                     continue
+                if inside and (OUTDOOR_FLOOR.search(fl) or fl in ('gravel', 'coarse_dirt') or not _enclosed(g, x, y, z)):
+                    continue                                       # a tower or hall: no signs on the grass outside or on a parapet
                 if not (g.air((x, y + 1, z)) and g.air((x, y + 2, z))):
                     continue
                 if not any(roofish(g, (x, y + k, z)) for k in range(3, 10)):
@@ -228,7 +239,7 @@ def apply(sid, quiet=False):
         print('  reachability skipped:', type(e).__name__, e)
     posts = []
     if st.get('posts'):
-        posts = post_cells(g, sx, sy, sz)
+        posts = post_cells(g, sx, sy, sz, inside=st.get('posts') == 'inside')
         try:
             if int(seen.sum()) >= 20:
                 posts = [c for c in posts if bool(seen[c[0], c[1], c[2]])]
