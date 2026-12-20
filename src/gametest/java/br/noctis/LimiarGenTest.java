@@ -25,6 +25,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 final class LimiarGenTest {
   private LimiarGenTest() {}
 
+  static final java.util.List<String> CAVES = java.util.List.of("gloam_caverns", "silverroot_hollows", "moonshaft_caverns", "mirror_grotto", "mist_halls", "bone_warrens");
   static final String[] SURFACE = {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove"};
   /** The wraith-kin of the other dimensions that the Limiar also haunts. */
   static final Set<String> REUSED = Set.of("wailing_spirit", "grave_herald", "crypt_archer", "grave_knight", "young_werewolf", "wild_werewolf", "scarred_werewolf", "packlord_werewolf");
@@ -93,13 +94,13 @@ final class LimiarGenTest {
     int max = seen.values().stream().max(Integer::compare).orElse(0);
     test.assertTrue(max * 100 / total <= 30, "One Limiar biome covers more than 30% of the surface: " + seen);
     for (String key : seen.keySet())
-      test.assertTrue(java.util.Arrays.asList(SURFACE).contains(key) || key.equals("gloam_caverns"), "A biome that is not a Limiar biome reaches the surface: " + key);
+      test.assertTrue(java.util.Arrays.asList(SURFACE).contains(key) || CAVES.contains(key), "A biome that is not a Limiar biome reaches the surface: " + key);
 
     Set<String> deep = new HashSet<>();
     for (int x = -3000; x <= 3000; x += 96)
       for (int z = -3000; z <= 3000; z += 96)
         deep.add(source.getNoiseBiome(x >> 2, -40 >> 2, z >> 2, sampler).unwrapKey().orElseThrow().identifier().getPath());
-    test.assertTrue(deep.contains("gloam_caverns") && deep.size() == 1, "Underground is the Gloam Caverns and nothing else: " + deep);
+    test.assertTrue(CAVES.containsAll(deep) && deep.size() >= 5, "Underground is the six cave biomes and nothing else, at least five of them over 6000 x 6000: " + deep);
 
     // Every biome of the dimension is a Limiar biome, holds no vanilla spawn entry and has several spirits of its own.
     var tag = TagKey.create(Registries.BIOME, id("is_limiar"));
@@ -121,7 +122,7 @@ final class LimiarGenTest {
         }
       test.assertTrue(kinds.size() >= 3, "Limiar biome with fewer than 3 kinds of spirit: " + name + " " + kinds);
     }
-    test.assertTrue(checked == 13, "Limiar biomes: " + checked);
+    test.assertTrue(checked == 18, "Limiar biomes: " + checked);
     for (String own : ownKinds) {
       var egg = BuiltInRegistries.ITEM.getValue(id(own + "_spawn_egg"));
       test.assertTrue(egg != Items.AIR, "Spawn egg missing for " + own);

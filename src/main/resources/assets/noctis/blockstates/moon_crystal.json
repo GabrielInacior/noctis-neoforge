@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "noctis:block/moon_crystal"
+    },
+    "facing=down": {
+      "model": "noctis:block/moon_crystal",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "noctis:block/moon_crystal",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "noctis:block/moon_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/moon_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/moon_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

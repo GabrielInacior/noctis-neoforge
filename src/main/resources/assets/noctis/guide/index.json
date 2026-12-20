@@ -921,8 +921,18 @@
      "id": "limiar_biomes",
      "icon": "spirit_pearl",
      "title": "Biomes of the Threshold",
-     "summary": "Twelve surface biomes, five of them forests, and the Gloam Caverns beneath.",
+     "summary": "Twelve surface biomes, five of them forests, and six kinds of cave beneath.",
      "see": [
+      "limiar_world"
+     ]
+    },
+    {
+     "id": "limiar_caves",
+     "icon": "spirit_quartz",
+     "title": "Caves of the Threshold",
+     "summary": "Five kinds of cave under the pale moon, each with its own rock, light and shapes, and small places inside them.",
+     "see": [
+      "limiar_biomes",
       "limiar_world"
      ]
     },

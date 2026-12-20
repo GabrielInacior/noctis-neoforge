@@ -31,7 +31,7 @@ Contract with the rest of the mod (nothing changes): travel is the Threshold Mir
 
 ## Names used by the generators (the contract between the tools)
 
-Surface biomes (`noctis:`): `pale_heath`, `shrine_downs`, `silverwood`, `gloam_marsh`, `wraith_moors`, `glass_cliffs`, `spirit_fen`, `mirror_shallows`. Cave biome: `gloam_caverns`. Biome tag: `noctis:is_limiar` (all nine). Noise settings: `noctis:limiar`. Generator: `tools/limiar_world.py`. Census: `tools/limiar_census.py`.
+Surface biomes (`noctis:`): `pale_heath`, `shrine_downs`, `silverwood`, `gloam_marsh`, `wraith_moors`, `glass_cliffs`, `spirit_fen`, `mirror_shallows`. Cave biomes: `gloam_caverns`, `silverroot_hollows`, `moonshaft_caverns`, `mirror_grotto`, `mist_halls`, `bone_warrens` (see Caves below). Biome tag: `noctis:is_limiar` (all of them). Noise settings: `noctis:limiar`. Generator: `tools/limiar_world.py`. Census: `tools/limiar_census.py`.
 
 ## How the megacities got in (observed, from the files)
 
@@ -51,7 +51,7 @@ Each biome has its own ground cover, relief, water and signature feature, so tha
 | Glass Cliffs | 8.6% | polished gloamstone strata, Silver Turf caps | ranges, raised 1.8x over +15 blocks | veins of mirror glass in the faces, shards, monoliths |
 | Spirit Fen | 5.9% | Gloam Loam with sod patches, many pools | flat | lanterns on fence stalks, wisp reeds, willows |
 | Mirror Shallows | 13.9% | Mirror Sand, Pale Gravel | lakes at most 9 blocks deep, sand islands | glass shards and stones on the islands, reeds, silver-violet water |
-| Gloam Caverns | underground | gloamstone, loam, gravel | caves | glow-caps, lanterns, moss, lamps |
+| Gloam Caverns | underground (dry, mild, gentle) | gloamstone, loam, gravel | caves | glow-caps, lanterns, moss, lamps |
 
 All nine are in the tag `noctis:is_limiar`, none is in `minecraft:is_overworld`, and the surface is made only of Noctis blocks (the census lists the only vanilla blocks reachable: bedrock, water and the ores). The terrain uses its own `noctis:limiar` noise settings (offset pivoted at sea level with k=0.55, lakes clamped to 9 blocks of depth with islands from a slow noise, ranges boosted, jaggedness x0.3, own continent scale), no ore veins, own carvers (`limiar/cave`, `hall`, `ravine`) and own surface rules. Colours: blue-violet sky and fog, a silver-violet water in the shallows, darker teal and slate water in the fen and the marsh.
 
@@ -112,6 +112,33 @@ Bug found by the capture and fixed in round 3: the first four templates named `n
 
 Under `noctis:limiar/*`: ghostwood trees (four shapes), flora clusters, mirror, marsh and deep pools, shore disks, standing stones, lamp posts, mirror monoliths, glass shards, boulders, cave glow-caps, lanterns, moss, reeds and lamps, ores. Surface features use the `noctis:outside_structure` placement filter so they do not overlap structures. The gate of the Shrine Downs is a Java feature (`LimiarArch`, registered as `noctis:limiar_arch`; the unused `noctis:evershade` world feature and its JSON were removed in round 3, `Evershade.java` now only registers the Overworld town materials and the feature register).
 
+## Caves (implemented 20/12/2026, branch wt/limiar; generated, seen in captures, never played)
+
+The underground used to be one biome, `gloam_caverns`, nearly pure gloamstone with block light 0 (measured). It is now six, chosen under every column by the same climate that picks the surface (temperature x humidity x erosion, depth band 0.2 to 1.1), so a cave is one kind from its roof to its floor and its borders follow the country above it. `gloam_caverns` is kept for dry, mild, gentle country (5% of the underground in the census). The identity is a twilight borderland under a pale moon: loam, roots, limestone, polished stone, silver, quartz, wolf bone and standing stone. None of it is red, none of it burns, no crystal is a Gehena crystal.
+
+| Cave | Rock (own blocks) | Shape (carvers) | Signature | Spawns |
+|---|---|---|---|---|
+| Silverroot Hollows | Rooted Loam, root mat, deep moss, peat | tall roofs, chimneys | Silver Root curtains, elderwood root pillars with buttresses, giant pale and dusk mushrooms with hanging roots, ferns, spring pools | lantern moth, mist weaver, silver stag |
+| Moonshaft Caverns | Moonlime (strata with fossil spirals), pale gravel, silver turf | wide halls, chimneys | Moon Crystal clusters and Block of Moon Crystal, mirror glass veins, geodes, moon shafts to the open sky with a ring of dressed stones and a lamp at the top | lantern moth, mirror double |
+| Mirror Grotto | polished gloamstone, mirror sand, pale gravel | smooth wide halls | basins of still water, glass icicles and spires, crystal fields, geodes | ferryman, mirror double, mist weaver |
+| Mist Halls | old gloamstone, mist turf | wide low halls (`mist_hall` carver) | heavy pale fog, rings of standing stones round a monolith, lamp posts, moss drifts | grave herald, grave knight, mist weaver, crypt archer |
+| Bone Warrens | gloam loam, peat, bone seams | narrow winding tunnels (`warren` carver) | pups' fur nests, bone piles, scattered bones, cold and lit hearths, rune stones, wolf statues, moon vines | the four werewolves |
+
+New blocks (`tools/limiar_caves_blocks.py`): Rooted Loam, Moonlime, Silver Root (cross model, hanging beads, light 2, drops with shears or silk touch), Moon Crystal (five-prism cluster like an amethyst cluster, light 9, drops 1 to 2 Spirit Quartz, fortune applies, silk touch keeps it) and Block of Moon Crystal (light 8). Java: `CaveWorks.java` registers the feature types `cave_mushroom`, `root_pillar`, `moon_shaft`, `standing_ring`, `warren_nest` and the four set pieces. Data: `tools/limiar_caves.py`, called from `limiar_world.py`, writes the surface rules, carvers (`mist_hall`, `warren`, `chimney`, `mouth`, and per-biome lists), 60 or so features, five biome files (fog, ambient light, particles, sound) and the biome modifiers for spawns. Placed features LIFT: a try starts anywhere over the rock, climbs to the first air and settles on the floor or roof, because random-height tries in a hollow world landed in rock and left the first cave pass nearly bare (observed: silver_root 5 in a 13 block cube before, 29 after).
+
+Set pieces (feature, not jigsaw: a jigsaw has a fixed height and would sit in rock or float; `CaveWorks.piece` finds a dry flat floor, clears the rock above the footprint and fills dips). Templates in `data/noctis/structure/cave/`, built by `tools/limiar_cave_pieces.py` (`--sheet` writes `docs/gallery/limiar-cave-pieces.png`):
+
+| Piece | Where | What it is | Lore (a written book on a lectern, no signs) |
+|---|---|---|---|
+| Wolf Warren | Bone Warrens | pups' bed of fur on peat, bone piles, two unlit rune stones, a cairn with a den chest, a wild werewolf spawner | "The Warren Tally" (Hild) |
+| Spirit Spring | Moonshaft, Mirror Grotto | still pool in polished stone, islet with a mirror monolith, four spirit lamps, silverblooms, offerings chest | "A Pilgrim's Note" |
+| Stone Hollow | Mist Halls | oath dais with an altar, four cold braziers, four menhirs and a trilithon, a cache | "The Oath of the Hollow" |
+| Hunter's Camp | most caves, rare | a Dawn hunter's last camp: cold fire, three log benches, bedroll, ammunition crates, rifle rack, skeleton, chest | "A Hunter's Journal" (Anselm) |
+
+Page text is in translation keys (`noctis.cave.<piece>.<n>`, English and Brazilian Portuguese); the book title and author are plain English strings, which is what a vanilla written book allows (known limit: they do not translate).
+
+Proofs without a game: `python tools/limiar_census.py a` (cave shares and that no cave biome is missing; the census also lists the vanilla blocks a cave palette could reach, which must be only air, water, lava, bedrock and ores), `LimiarGenTest` (18 biomes in the tag, deep samples are cave biomes only and at least five distinct over 6000 x 6000, every biome has spawn entries of own spirits only). Capture: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=caves -PnoctisNatural -PnoctisNormal -PnoctisSeed=<long>` with `NOCTIS_DIM`, `NOCTIS_CAVE_BIOMES`, `NOCTIS_CAVE_N`, `NOCTIS_CAVE_ENTRANCES`, `NOCTIS_CAVE_SHAFTS`, `NOCTIS_CAVE_PIECES`, `NOCTIS_CAVE_R` (preview only, never in the jar).
+
 ## Sky (implemented, to see in game)
 
 The dimension type `noctis:evershade` is a permanent blue-violet dusk (fixed light, stars at 0.9, silver-blue fog). The vanilla moon is parked (`moon_angle` 180) and `SkyClient` draws a large pale moon with a thin silver halo (`textures/environment/pale_moon.png`, `pale_halo.png`, made by `tools/limiar_moon.py`, sheet `docs/gallery/limiar-moon-0.3.png`). Gehena keeps its blood moon.
@@ -122,7 +149,7 @@ Blood Level 2: Seals at the chapel or circle. Blood Level 6 and 8: Trials and th
 
 ## Tools
 
-`tools/limiar_blocks.py` (blocks, models, recipes, lang), `tools/finish_limiar.py` and `tools/limiar_sprites.py` (textures), `tools/limiar_world.py` (biomes, noise, features, carvers, retires the old biomes), `tools/limiar_structures.py` (structures and sets), `tools/fiends2_limiar.py` (creatures), `tools/limiar_lang.py` (names in the other languages), `tools/limiar_moon.py` (sky art, manual), `tools/limiar_census.py` and `tools/limiar_structs_census.py` (proofs). Game test: `LimiarGenTest`.
+`tools/limiar_blocks.py` (blocks, models, recipes, lang), `tools/finish_limiar.py` and `tools/limiar_sprites.py` (textures), `tools/limiar_world.py` (biomes, noise, features, carvers, retires the old biomes), `tools/limiar_structures.py` (structures and sets), `tools/fiends2_limiar.py` (creatures), `tools/limiar_lang.py` (names in the other languages), `tools/limiar_moon.py` (sky art, manual), `tools/limiar_caves.py`, `tools/limiar_caves_blocks.py` and `tools/limiar_cave_pieces.py` (caves), `tools/limiar_census.py` and `tools/limiar_structs_census.py` (proofs). Game test: `LimiarGenTest`.
 
 ## In-game review, 16/12/2026 (observed in a client)
 

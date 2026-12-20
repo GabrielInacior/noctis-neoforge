@@ -1,0 +1,108 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.frozen_peaks"
+      }
+    },
+    "minecraft:visual/ambient_light_color": "#9080a0",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.008
+      },
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.006
+      }
+    ],
+    "minecraft:visual/fog_color": "#4a3c58",
+    "minecraft:visual/fog_end_distance": 52.0,
+    "minecraft:visual/fog_start_distance": 0.0,
+    "minecraft:visual/sky_color": "#2a2038",
+    "minecraft:visual/water_fog_color": "#1c2448"
+  },
+  "carvers": [
+    "noctis:limiar/cave",
+    "noctis:limiar/ravine",
+    "noctis:limiar/mouth",
+    "noctis:limiar/warren"
+  ],
+  "downfall": 0.3,
+  "effects": {
+    "foliage_color": "#8a7c92",
+    "grass_color": "#7a7088",
+    "water_color": "#4a5a88"
+  },
+  "features": [
+    [],
+    [
+      "noctis:limiar/deep_pools"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "noctis:limiar/pale_gravel_veins",
+      "noctis:limiar/loam_veins",
+      "noctis:limiar/coal_ore",
+      "noctis:limiar/iron_ore",
+      "noctis:limiar/iron_ore_small",
+      "noctis:limiar/copper_ore",
+      "noctis:limiar/gold_ore",
+      "noctis:limiar/redstone_ore",
+      "noctis:limiar/lapis_ore",
+      "noctis:limiar/diamond_ore",
+      "noctis:limiar/spirit_quartz_ore",
+      "noctis:limiar/spirit_quartz_rich",
+      "noctis:limiar/mirror_silver_ore",
+      "noctis:limiar/bloodstone_ore",
+      "noctis:limiar/moonsteel_ore",
+      "noctis:limiar/sunstone_ore"
+    ],
+    [
+      "noctis:limiar/piece_wolf_warren",
+      "noctis:limiar/piece_hunter_camp",
+      "noctis:limiar/bw_nests",
+      "noctis:limiar/bw_bones",
+      "noctis:limiar/bw_litter",
+      "noctis:limiar/bw_hearths",
+      "noctis:limiar/bw_runes",
+      "noctis:limiar/bw_statues",
+      "noctis:limiar/bw_vines",
+      "noctis:limiar/bw_lights",
+      "noctis:limiar/bw_stalactites"
+    ],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.15
+}

@@ -52,7 +52,7 @@ img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
 
 @page limiar_biomes | cat=world | icon=spirit_pearl | see=limiar_world
 title: Biomes of the Threshold ¦ Biomas do Limiar
-summary: Twelve surface biomes, five of them forests, and the Gloam Caverns beneath. ¦ Doze biomas de superfície, cinco deles florestas, e as Cavernas Sombrias embaixo.
+summary: Twelve surface biomes, five of them forests, and six kinds of cave beneath. ¦ Doze biomas de superfície, cinco deles florestas, e seis tipos de caverna embaixo.
 Each biome has its own ground, relief and signature feature, so you can tell them apart at a glance. ¦ Cada bioma tem seu solo, relevo e característica marcante, então dá para distingui-los num relance.
 T| Biome ¦ Bioma | Share ¦ Parte | Relief ¦ Relevo | Signature ¦ Marca
 R| Moon Heath ¦ Charneca da Lua | 3% | Open, rolling ¦ Aberto e ondulado | Wolf totems, rune stones, standing stones, a few pines ¦ Totens de lobo, pedras rúnicas, pedras eretas, poucos pinheiros
@@ -67,8 +67,25 @@ R| Howling Moors ¦ Brejos Uivantes | 4% | Rugged ¦ Acidentado | Kill cairns, b
 R| Fang Cliffs ¦ Penhascos das Presas | 3% | Ranges ¦ Cordilheiras | Veins of mirror glass in the cliff faces ¦ Veios de vidro-espelho nas faces dos penhascos
 R| Spirit Fen ¦ Charco dos Espíritos | 4% | Flat with many pools ¦ Plano com muitas poças | Lanterns on fence stalks, wisp reeds ¦ Lanternas em hastes de cerca, juncos-fogo-fátuo
 R| Mirror Shallows ¦ Rasos do Espelho | 19% | Lakes and sand islands ¦ Lagos e ilhas de areia | Glass shards, silver-violet water ¦ Cacos de vidro, água prata-violeta
-R| Gloam Caverns ¦ Cavernas Sombrias | below ¦ abaixo | Caves ¦ Cavernas | Glow-caps, lanterns, moss ¦ Cogumelos luminosos, lanternas, musgo
-The shares are those of the world generator's climate. ¦ As partes são as do clima do gerador de mundo.
+R| Gloam Caverns ¦ Cavernas Sombrias | below ¦ abaixo | Caves ¦ Cavernas | Quiet blue halls: glow-caps, lanterns, moss ¦ Salões azuis e quietos: cogumelos luminosos, lanternas, musgo
+The shares are those of the world generator's climate. The caves have their own page: [[limiar_caves|Caves of the Threshold]]. ¦ As partes são as do clima do gerador de mundo. As cavernas têm página própria: [[limiar_caves|Cavernas do Limiar]].
+
+@page limiar_caves | cat=world | icon=spirit_quartz | see=limiar_biomes,limiar_world
+title: Caves of the Threshold ¦ Cavernas do Limiar
+summary: Five kinds of cave under the pale moon, each with its own rock, light and shapes, and small places inside them. ¦ Cinco tipos de caverna sob a lua pálida, cada um com sua rocha, luz e formas, e pequenos lugares dentro delas.
+Under the moor the stone changes with the climate above it. A cave is one kind from its roof to its floor, so a day's walk underground crosses the same borders as a day's walk on top. ¦ Sob a charneca a pedra muda com o clima de cima. Uma caverna é de um só tipo do teto ao chão, então um dia de caminhada no subsolo cruza as mesmas fronteiras de um dia na superfície.
+T| Cave ¦ Caverna | Where ¦ Onde | Rock and shape ¦ Rocha e forma | What to find ¦ O que encontrar
+R| Silverroot Hollows ¦ Cavernas de Raiz de Prata | Wet and warm ¦ Úmido e quente | Loam laced with roots, tall roofs ¦ Barro cheio de raízes, tetos altos | Silver roots hanging in curtains, elderwood root pillars, giant pale mushrooms, ferns, fireflies, spirit springs ¦ Raízes de prata em cortinas, pilares de raiz de madeira-ancestral, cogumelos gigantes pálidos, samambaias, vaga-lumes, fontes espirituais
+R| Moonshaft Caverns ¦ Cavernas dos Poços de Lua | Dry and mild ¦ Seco e ameno | Pale moonlime in strata, stalactites ¦ Calcário lunar em estratos, estalactites | Moon crystals, mirror glass veins, crystal geodes and shafts open to the sky, with a patch of silver turf and flowers under each beam ¦ Cristais lunares, veios de vidro-espelho, geodos de cristal e poços abertos para o céu, com um trecho de relva de prata e flores sob cada feixe
+R| Mirror Grotto ¦ Gruta do Espelho | Middling damp ¦ Umidade média | Polished stone, mirror sand, still basins ¦ Pedra polida, areia-espelho, bacias paradas | Glass icicles and spires, fields of moon crystal, geodes, wisp reeds, spirit lanterns, the Spirit Spring ¦ Pingentes e espigões de vidro, campos de cristal lunar, geodos, juncos-fogo-fátuo, lanternas espirituais, a Fonte Espiritual
+R| Mist Halls ¦ Salões de Névoa | Dry to middling, mild ¦ Seco a médio, ameno | Wide, low halls of old gloamstone under a heavy pale fog ¦ Salões largos e baixos de pedra-sombria antiga sob uma névoa pálida e pesada | Rings of standing stones round a monolith, lamp posts, moss drifts, the Stone Hollow ¦ Círculos de pedras eretas ao redor de um monólito, postes de lamparina, bancos de musgo, o Círculo de Pedra
+R| Bone Warrens ¦ Tocas de Ossos | Cold ¦ Frio | Narrow winding tunnels in dry loam ¦ Túneis estreitos e sinuosos em barro seco | Pups' nests of fur, bone piles, rune stones, wolf statues, a lit hearth now and then, glowing mushrooms, the Wolf Warren nest ¦ Ninhos de filhotes feitos de pele, pilhas de ossos, pedras rúnicas, estátuas de lobo, uma fogueira acesa de vez em quando, cogumelos luminosos, o ninho da Toca de Lobos
+# Small places ¦ Pequenos lugares
+- **Spirit Spring:** a still pool in a basin of polished stone, a monolith on an islet, four spirit lamps, flowers left as offerings, and a pilgrim's note on a lectern. ¦ **Fonte Espiritual:** uma poça parada numa bacia de pedra polida, um monólito numa ilhota, quatro lamparinas espirituais, flores deixadas como oferenda e um bilhete de peregrino num atril.
+- **Stone Hollow:** the oath ring of a pack: menhirs and a gate round a dais with an oath altar and four cold braziers, a cache, and the oath on a lectern. ¦ **Círculo de Pedra:** o círculo de juramento de uma matilha: menires e um portal ao redor de um estrado com altar de juramento e quatro braseiros frios, um esconderijo e o juramento num atril.
+- **Wolf Warren nest:** the pups' bed of fur on peat, gnawed bones, a cache under a cairn, rune stones that count who passes, and the keeper's tally. ¦ **Ninho da Toca de Lobos:** a cama de pele dos filhotes sobre turfa, ossos roídos, um esconderijo sob um monte de pedras, pedras rúnicas que contam quem passa e a contagem do guardião.
+- **Hunter's camp:** what a hunter of the Dawn left behind: a cold fire, benches, a bedroll, a crate, a rifle rack, a chest and a journal. ¦ **Acampamento de caçador:** o que um caçador da Aurora deixou: uma fogueira fria, bancos, um saco de dormir, uma caixa, um suporte de rifle, um baú e um diário.
+All the lore down here is in books, not on signs: read the lecterns. ¦ Toda a história aqui embaixo está em livros, não em placas: leia os atris.
 
 @page nether_end | cat=world | icon=cinder_heart | see=vharn,nyx,world_overview
 title: The Nether and the End ¦ O Nether e o End

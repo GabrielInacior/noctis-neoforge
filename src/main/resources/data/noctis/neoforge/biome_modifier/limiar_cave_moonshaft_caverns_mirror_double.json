@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:moonshaft_caverns"
+  ],
+  "spawners": {
+    "type": "noctis:mirror_double",
+    "weight": 9,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

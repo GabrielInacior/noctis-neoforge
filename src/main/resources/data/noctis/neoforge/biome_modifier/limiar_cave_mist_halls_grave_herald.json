@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "noctis:mist_halls"
+  ],
+  "spawners": {
+    "type": "noctis:grave_herald",
+    "weight": 9,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
