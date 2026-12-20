@@ -241,7 +241,7 @@ Sou velha o bastante para poder dizer o que guarda. Não guarda nada. É uma toc
 ---
 Ninguém dorme lá.
 
-A REGRA MAIS ANTIGA está escrita no lintel em marcas de garra: CONTE. Abaixo, em letra mais nova, alguém acrescentou: DE NOVO.
+A REGRA MAIS ANTIGA está escrita na verga em marcas de garra: CONTE. Abaixo, em letra mais nova, alguém acrescentou: DE NOVO.
 
 Dizem aos jovens que ali se deitou a primeira mãe da alcateia.
 ---
@@ -255,7 +255,7 @@ Não abra. Se precisar, abra devagar, e diga um nome antes.
 
 === stone  [holy]
 title: The Stone and the Bone | A Pedra e o Osso
-author: Bone-speaker Ull | Ull, falador dos ossos
+author: Bone-speaker Ull | Ull, o Orador dos Ossos
 [en]
 THE STONE AND THE BONE
 Rites of the lean moon
@@ -283,7 +283,7 @@ If the moon asks who opened the door, I have prepared a silence of some length.
 A PEDRA E O OSSO
 Ritos da lua magra
 
-Ull, falador dos ossos. Deponha um osso na pedra. Um osso deposto é uma promessa cumprida. Ossos na pedra, uma vez por lua. Uive pelos que não voltaram.
+Ull, orador dos ossos. Deixe um osso na pedra. Um osso deixado é uma promessa cumprida. Ossos na pedra, uma vez por lua. Uive pelos que não voltaram.
 ---
 A PEDRA é cinza, plana, e mais velha que o Covil. Está no círculo do fogo antigo. A cada lua cada membro da alcateia deposita um osso nela, e a cada lua os ossos somem até de manhã. Nunca achamos quem os leva.
 ---
@@ -333,7 +333,7 @@ Regras do fogo
 
 Torun, cozinheira. Divida a caça, não o crédito. A caça é dividida. O luto é dividido. Coma depressa. Coma junto.
 ---
-CALDO para os fracos, tutano para os jovens. Sente com as costas na parede. Uma alcateia que come de costas para o salão é uma alcateia que parou de escutar, e não a alimento.
+CALDO para os fracos, tutano para os jovens. Sente-se com as costas na parede. Uma alcateia que come de costas para o salão é uma alcateia que parou de escutar, e não a alimento.
 
 OS MAGROS COMEM POR ÚLTIMO. Sabem e não se importam.
 ---
@@ -409,9 +409,9 @@ It ends with nothing. I have not found how it ends.
 For the next fang-teacher. Teach the young to bite. Teach them when not to. Teach them that the second lesson is harder, and that most of us never finish it.
 [pt]
 DENTES, GARRAS, CONVERSA
-A ordem de luta de uma mestra
+A ordem de luta de um mestre
 ---
-Roskel, mestra de presas. Dentes, depois garras, depois conversa. Rastro, depois silêncio, depois mandíbula. A pedra cinza é onde se afiam as presas. Não em osso; a pedra é mais gentil com o dente.
+Roskel, mestre de presas. Dentes, depois garras, depois conversa. Rastro, depois silêncio, depois mandíbula. A pedra cinza é onde se afiam as presas. Não em osso; a pedra é mais gentil com o dente.
 ---
 AS CICATRIZES são contadas junto ao fogo. Não para se gabar, mas para saber a quem perguntar. Um lobo com onze cicatrizes tem onze lugares na alcateia onde aprendeu a não ir. Um lobo sem nenhuma não aprendeu nada e precisa ser vigiado.
 ---

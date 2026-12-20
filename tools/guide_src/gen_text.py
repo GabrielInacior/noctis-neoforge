@@ -28,7 +28,7 @@ CAT_SUMMARY = {
     'start': ('Your first night, the controls and the first relic.', 'Sua primeira noite, os controles e a primeira relíquia.'),
     'pacts': ('Vampire, werewolf or hunter: what each one gives and costs.', 'Vampiro, lobisomem ou caçador: o que cada um dá e cobra.'),
     'bloodlines': ('The thirteen bloodlines sworn on top of a pact.', 'As treze linhagens juradas sobre um pacto.'),
-    'lore': ('The story explained: the Firsts, the Compact, the Hall, the Elders and the Cracking, and where each shows in play.', 'A história explicada: os Primeiros, o Pacto, o Salão, os Anciões e a Rachadura, e onde cada um aparece no jogo.'),
+    'lore': ('The story explained: the Firsts, the Compact, the Hall, the Elders and the Cracking, and where each shows in play.', 'A história explicada: os Primeiros, o Pacto, o Salão, os Anciãos e a Rachadura, e onde cada um aparece no jogo.'),
     'progress': ('Blood Levels, stages and the road from the first night to the Seraph.', 'Níveis de Sangue, estágios e o caminho da primeira noite até o Serafim.'),
     'web': ('Spend points on attributes, passives, arts and forms.', 'Gaste pontos em atributos, passivas, artes e formas.'),
     'arts': ('How arts are cast, the common arts of each pact, forms and mastery.', 'Como as artes são lançadas, as artes comuns de cada pacto, formas e maestria.'),
@@ -77,7 +77,7 @@ UI_OTHER = {'noctis.guide.%s.title' % _id: _tr for _id, _tr in _t.TITLES.items()
 MILESTONES = {
     'atlas': (('Open the Noctis Atlas', 'Abrir o Atlas de Noctis'), ('You start with one. Right-click it or press H.', 'Você começa com um. Clique com o botão direito ou aperte H.')),
     'pact': (('Bind a pact', 'Firmar um pacto'), ('Craft a Crimson Chalice, a Moon Fang or a Dawn Medallion and use it.', 'Fabrique um Cálice Carmesim, uma Presa Lunar ou uma Medalha da Aurora e use-o.')),
-    'oath': (('Swear a bloodline oath', 'Jurar o juramento de uma linhagem'), ('Walk the Hall of Oaths and use an altar, or craft and use an Oath.', 'Percorra o Salão dos Juramentos e use um altar, ou fabrique e use um Juramento.')),
+    'oath': (('Swear a bloodline oath', 'Fazer o juramento de uma linhagem'), ('Walk the Hall of Oaths and use an altar, or craft and use an Oath.', 'Percorra o Salão dos Juramentos e use um altar, ou fabrique e use um Juramento.')),
     'seal': (('Take a Seal (Blood Level 2)', 'Obter um Selo (Nível de Sangue 2)'), ('Use the Atlas on the pattern at the Threshold chapel or stone circle.', 'Use o Atlas no padrão da capela ou do círculo de pedras do Limiar.')),
     'rite': (('Perform a rite at a Pact Altar', 'Realizar um rito em um Altar do Pacto'), ('Drop the offerings, light the candles and use the Atlas on the altar.', 'Jogue as oferendas, acenda as velas e use o Atlas no altar.')),
     'form': (('Transform for the first time', 'Transformar-se pela primeira vez'), ('Press V with 30 energy.', 'Aperte V com 30 de energia.')),
