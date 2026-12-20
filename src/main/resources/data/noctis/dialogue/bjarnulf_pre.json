@@ -84,6 +84,7 @@
   "boss:bjarnulf",
   "phase:pre",
   "kind:boss",
-  "trigger:boss_pre"
+  "trigger:boss_pre",
+  "wired:seat"
  ]
 }

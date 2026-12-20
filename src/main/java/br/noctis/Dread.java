@@ -63,9 +63,11 @@ final class Dread {
       FEATHERS = 11, THORNS = 12, ICE_RUN = 13, CONSECRATE = 14, TENDRILS = 15, REND = 16, PYRE = 17,
       FISSURE = 18, RIFT = 19, AXE_HURL = 20,
       // The three Elders of Gehena (SeatKit): the cellar's roots, the sentence and the writ.
-      ROOTS = 21, SENTENCE = 22, WRIT = 23;
+      ROOTS = 21, SENTENCE = 22, WRIT = 23,
+      // The three wolf Elders without a House on the chart (WolfKit): the moon's dark, the scent and the briar.
+      MOONFALL = 24, SCENT = 25, BRIAR = 26;
   /** The signature attack of each boss kind. It sits in every pool of every phase. */
-  static final int[] SIGNATURE = {FEATHERS, THORNS, ICE_RUN, CONSECRATE, TENDRILS, REND, PYRE, FISSURE, RIFT, AXE_HURL, ROOTS, SENTENCE, WRIT};
+  static final int[] SIGNATURE = {FEATHERS, THORNS, ICE_RUN, CONSECRATE, TENDRILS, REND, PYRE, FISSURE, RIFT, AXE_HURL, ROOTS, SENTENCE, WRIT, MOONFALL, SCENT, BRIAR};
   /** Overlay warning each signature attack shows its foes when it begins, indexed from FEATHERS. */
   static final String[] WARN = {
     T.n("§dFeathers • Step out of the fan before it falls."),
@@ -80,15 +82,18 @@ final class Dread {
     T.n("§9Axe Hurl • Avoid the impact, then jump the shockwave."),
     T.n("§2Cellar Roots • Leave the marked boards before they split."),
     T.n("§dThe Sentence • Stand on the glyph that is not like the others."),
-    T.n("§6The Writ • Break the chain: run until it goes slack.")
+    T.n("§6The Writ • Break the chain: run until it goes slack."),
+    T.n("§9Moonfall • Get into a ring of light."),
+    T.n("§6Scent • He has picked one of you. Do not be that one for long."),
+    T.n("§2Briar • Leave the ring of thorns before it closes.")
   };
   /** Animation clip played for each attack, indexed by the attack constants. */
   static final String[] CLIPS = {
     "", "cast", "rain", "eclipse", "slam", "dash", "drain", "summon", "leap", "howl", "volley",
     "rain", "cast", "dash", "cast", "drain", "leap", "volley", "slam", "eclipse", "slam",
-    "rain", "eclipse", "drain"
+    "rain", "eclipse", "drain", "rain", "dash", "slam"
   };
-  static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50, 50, 70, 50, 110, 56, 90, 90, 60, 70, 90, 80, 150, 90};
+  static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50, 50, 70, 50, 110, 56, 90, 90, 60, 70, 90, 80, 150, 90, 100, 90, 80};
   static final Kind[] KINDS = {
     new Kind(T.n("The Hollow Seraph"), "boss_seraph", 4200, 18, .3, 1.7, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
         new int[][] {{FEATHERS, LANCES}, {FEATHERS, LANCES, RING}, {FEATHERS, FEATHERS, LANCES, RING, DIVE}}),
@@ -118,16 +123,23 @@ final class Dread {
         new int[][] {{SENTENCE, RAIN}, {SENTENCE, RAIN, VOLLEY}, {SENTENCE, SENTENCE, RAIN, VOLLEY, DIVE}}),
     new Kind(T.n("Steinar Unpaid, Elder of the Draugr"), "boss_steinar", 1500, 16, .24, 1.5, false, 0x8a96a8, BossEvent.BossBarColor.WHITE,
         new int[][] {{WRIT, LEAP}, {WRIT, LEAP, SUMMON}, {WRIT, WRIT, LEAP, SUMMON, RING}}),
+    // Kinds 13 to 15: the three Elders of the wolves who have no clan on the chart or none with a hall of its own (docs/PLAN_NEMESIS_CORE.md, Phase 5).
+    new Kind(T.n("Oona Who Answers, Elder of the Moonhowl"), "boss_oona", 1000, 8, .30, 1.4, false, 0xbfd8ff, BossEvent.BossBarColor.BLUE,
+        new int[][] {{MOONFALL, HOWL}, {MOONFALL, HOWL, LEAP}, {MOONFALL, MOONFALL, HOWL, LEAP, RING}}),
+    new Kind(T.n("Dagan the Lean, Elder of the Bloodmaw"), "boss_dagan", 1300, 12, .36, 1.5, false, 0xd05a2a, BossEvent.BossBarColor.RED,
+        new int[][] {{SCENT, LEAP}, {SCENT, LEAP, REND}, {SCENT, SCENT, LEAP, REND, HOWL}}),
+    new Kind(T.n("Hesper Rootbound, Elder of the Thornhide"), "boss_hesper", 1600, 14, .24, 1.7, false, 0x4a9a3a, BossEvent.BossBarColor.GREEN,
+        new int[][] {{BRIAR, DRAIN}, {BRIAR, DRAIN, SUMMON}, {BRIAR, BRIAR, DRAIN, SUMMON, RAIN}}),
   };
   /** Damage multiplier of every attack, by kind. */
   /**
    * Level each boss is made for. Trials 8, Elders 18, Vharn 40, Nyx 50, the Seraph 90 (see the gates in
    * {@code Noctis}). Health and damage follow, so a boss is an even match at its own level.
    */
-  static final int[] LEVEL = {90, 18, 18, 18, 8, 8, 8, 40, 50, 18, 55, 62, 70};
+  static final int[] LEVEL = {90, 18, 18, 18, 8, 8, 8, 40, 50, 18, 55, 62, 70, 32, 45, 60};
   /** Largest share of the target's maximum health one boss blow may take. */
   static final float HIT_CAP = .4f;
-  static final float[] DAMAGE = {2.3f, 1.1f, 1.0f, 1.15f, .9f, .95f, .9f, 1.4f, 1.55f, 1.0f, 1.6f, 1.5f, 1.7f};
+  static final float[] DAMAGE = {2.3f, 1.1f, 1.0f, 1.15f, .9f, .95f, .9f, 1.4f, 1.55f, 1.0f, 1.6f, 1.5f, 1.7f, 1.2f, 1.45f, 1.55f};
   static final DeferredRegister<EntityType<?>> TYPES =
       DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
   static final DeferredHolder<EntityType<?>, EntityType<Boss>> BOSS =
@@ -404,6 +416,9 @@ final class Dread {
         case 10 -> new float[] {.9f, 2.5f, 2.1f};
         case 11 -> new float[] {.9f, 3.3f, 2.9f};
         case 12 -> new float[] {1.1f, 3.4f, 2.9f};
+        case 13 -> new float[] {.9f, 3.1f, 2.7f};
+        case 14 -> new float[] {1f, 3.2f, 2.7f};
+        case 15 -> new float[] {1.2f, 3.9f, 3.3f};
         default -> new float[] {.9f, 2.4f, 2f};
       };
     }
@@ -505,7 +520,7 @@ final class Dread {
       }
       boolean kill = source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL);
       float resolve = Math.min(1, 1024f / kindData().hp());
-      return super.hurtServer(level, source, kill ? damage : Seat.ward(this, Math.min(damage, 80) * resolve));
+      return super.hurtServer(level, source, kill ? damage : Seat.ward(this, source, Math.min(damage, 80) * resolve));
     }
 
     /** A Seat boss that is waiting can be spoken to: use her. */
@@ -557,7 +572,9 @@ final class Dread {
       // Fixed difficulty per boss: trials are the first wall, the Seraph is the last.
       float scale = DAMAGE[kind()] * (phase() == 3 ? 1.2f : 1);
       // No single blow may take more than HIT_CAP of the target's health, so a thin build is never one-shot at its own level.
-      return p.hurtServer(l, damageSources().indirectMagic(this, this), Math.min(amount * scale, p.getMaxHealth() * HIT_CAP));
+      boolean hit = p.hurtServer(l, damageSources().indirectMagic(this, this), Math.min(amount * scale, p.getMaxHealth() * HIT_CAP));
+      if (hit) WolfKit.fed(this);
+      return hit;
     }
 
     // ---- Signature attacks: one mechanic and one 3D prop for each boss ----
@@ -607,6 +624,7 @@ final class Dread {
         case RIFT -> marks.add(ground(l, focus.x + Math.cos(base) * 3.5, focus.z + Math.sin(base) * 3.5, focus.y));
         case AXE_HURL -> marks.add(ground(l, focus.x, focus.z, focus.y));
         case ROOTS, SENTENCE, WRIT -> SeatKit.plan(this, l, foes, focus);
+        case MOONFALL, SCENT, BRIAR -> WolfKit.plan(this, l, foes, focus);
         default -> {}
       }
       for (var p : foes) p.sendOverlayMessage(T.tr(WARN[attack - FEATHERS]));
@@ -1036,7 +1054,7 @@ final class Dread {
         }
         case HOWL -> l.playSound(null, blockPosition(), Sounds.get("boss.roar"), SoundSource.HOSTILE, 3, 1);
         default -> {
-          if (kind >= FEATHERS && kind <= WRIT) plan(l, foes);
+          if (kind >= FEATHERS && kind <= BRIAR) plan(l, foes);
         }
       }
     }
@@ -1232,6 +1250,9 @@ final class Dread {
         case ROOTS -> SeatKit.roots(this, l, foes);
         case SENTENCE -> SeatKit.sentence(this, l, foes);
         case WRIT -> SeatKit.writ(this, l, foes);
+        case MOONFALL -> WolfKit.moonfall(this, l, foes);
+        case SCENT -> WolfKit.scent(this, l, foes);
+        case BRIAR -> WolfKit.briar(this, l, foes);
         default -> {}
       }
       return clock < LENGTH[attack];
@@ -1249,6 +1270,7 @@ final class Dread {
       bar().setProgress(getHealth() / getMaxHealth());
       var foes = foes(l);
       SeatKit.tick(this, l, foes);
+      WolfKit.tick(this, l, foes);
       if (getTarget() == null || !getTarget().isAlive() || tickCount % 100 == 0)
         setTarget(foes.isEmpty() ? null : foes.get(getRandom().nextInt(foes.size())));
       var target = getTarget();
@@ -1325,7 +1347,7 @@ final class Dread {
         case 0 -> new String[] {"last_night", "eclipse_handcannon", "starfall_bow", "eclipse_ward"};
         case 7 -> new String[] {"gehenite_reaper", "ember_pistol", "dragonmouth", "gehenite_bulwark"};
         case 8 -> new String[] {"starfall_bow", "eclipse_handcannon", "gehenite_arbalest", "eclipse_ward"};
-        case 1, 2, 3, 9, 10, 11, 12 -> new String[] {Bloodline.LINES[line].weapon()};
+        case 1, 2, 3, 9, 10, 11, 12, 13, 14, 15 -> new String[] {Bloodline.LINES[line].weapon()};
         default -> new String[] {"sanguine_scythe", "bone_recurve", "pepperbox_revolver", "vesper_aegis", "dawn_pavise", "repeating_crossbow"};
       };
       if (r.nextInt(100) < (kind == 0 ? 40 : kind <= 3 ? 30 : 25)) spawnAtLocation(l, new ItemStack(Foundry.item(weapons[r.nextInt(weapons.length)])));
@@ -1404,15 +1426,15 @@ final class Dread {
           put(p, "xp", Noctis.get(p, "xp") + (kind == 0 ? 25 : kind < 4 || kind == 9 || kind >= 10 ? 12 : kind < 7 ? 6 : 15));
         }
         if (kind == 0) say(p, T.tr("§5The Hollow Seraph is unmade. Primordial Cores forge Eternal gear."));
-        else if (kind == 9) say(p, T.tr("§6%s falls. The hall stands, and the Hold will remember who held the door.", kindData().title()));
+        else if (kind == 9) say(p, Seat.is(this) ? SeatText.fellAtSeat(Seat.BJARNULF) : T.tr("§6%s falls. The hall stands, and the Hold will remember who held the door.", kindData().title()));
         else if (kind >= 10) {
           var elder = Seat.ofKind(kind);
           if (!Seat.is(this)) put(p, "rep1", Noctis.get(p, "rep1") - 25);
-          say(p, Seat.is(this) ? SeatText.fellAtSeat(elder) : SeatText.fellInField(elder, Denizens.FACTIONS[elder.faction()].title()));
+          say(p, Seat.is(this) || !elder.charted() ? SeatText.fellAtSeat(elder) : SeatText.fellInField(elder, Denizens.FACTIONS[elder.faction()].title()));
         } else if (kind < 4) {
           // A challenge at an altar is a Field kill, not a Seat kill: the house resents it, it does not forgive it.
           if (!Seat.is(this)) put(p, "rep" + kind, Noctis.get(p, "rep" + kind) - 25);
-          if (Seat.is(this)) say(p, T.tr("§6%s falls in her own House. The chart of Vesper will remember whose hand it was.", kindData().title()));
+          if (Seat.is(this)) say(p, kind == 2 ? SeatText.fellAtSeat(Seat.HRODULF) : T.tr("§6%s falls in her own House. The chart of Vesper will remember whose hand it was.", kindData().title()));
           else say(p, T.tr("§6%s falls. %s will not forget who called %s here.", kindData().title(), T.tr(Clans.NAMES[kind]), kindData().title()));
         } else if (kind >= 7)
           say(p, kind == 7 ? T.tr("§6%s falls. Its Cinder Heart will attune the Pilgrim Key.", kindData().title()) : T.tr("§6%s falls. Its Void Eye will attune the Pilgrim Key.", kindData().title()));

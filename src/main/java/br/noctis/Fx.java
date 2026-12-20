@@ -57,6 +57,9 @@ final class Fx {
       case "boss_rada" -> "verdant";
       case "boss_naamah" -> "orchid";
       case "boss_steinar" -> "iron";
+      case "boss_oona" -> "azure";
+      case "boss_dagan" -> "ember";
+      case "boss_hesper" -> "verdant";
       default -> "violet";
     };
   }

@@ -137,6 +137,17 @@ final class Gehena {
     }
   }
 
+  /** The first step out of the Crimson Gate is a scene, and a different one for each pact: a homecoming, an expedition, a crusade. */
+  static void arrival(ServerPlayer p) {
+    String id = switch (get(p, "path")) {
+      case 1 -> "gehena_homecoming";
+      case 2 -> "gehena_expedition";
+      default -> "gehena_crusade";
+    };
+    if (Quests.flag(p, id)) return;
+    SceneTalk.open(p, DialogueScripts.get(id), null, T.tr("Gehena"), -1, (player, node) -> {});
+  }
+
   static boolean route(ServerPlayer p) {
     var l = p.level();
     var dim = l.dimension();
@@ -209,6 +220,7 @@ final class Gehena {
             get(p, "path") == 3
                 ? T.tr("§6Incursion • Defeat native guards to earn Ichor.")
                 : T.tr("§7Seek the dynasties. Challenge their rulers with a local gem."));
+        arrival(p);
       }
       return true;
     }

@@ -43,7 +43,7 @@ COND = [re.compile(p) for p in (
 EFF = [re.compile(p) for p in (
     r'^quest\.(start|advance|fail|complete):[a-z_]+$', r'^esteem:([a-z_]+:)?[+-]\d+$', r'^grudge:[+-]\d+$', r'^conscience:[+-]\d+$',
     r'^(give|take):[a-z0-9_:]+\*\d+$', r'^(un)?flag:[a-z0-9_]+$', r'^rumour:[a-z_]+$', r'^ripple:\d+d:[a-z_]+$', r'^teach:[a-z_]+$', r'^oath:[a-z_]+$', r'^trade$', r'^end$',
-    r'^bond:[a-z_]+:[1-3]$', r'^tessera:[a-z_]+:(slain|stolen|given)$', r'^fight$', r'^heist$', r'^(heir|steal|rouse|read|vigil)$', r'^verdict:(kill|betray|befriend)$')]
+    r'^bond:[a-z_]+:[1-3]$', r'^tessera:[a-z_]+:(slain|stolen|given)$', r'^fight$', r'^heist$', r'^(heir|steal|rouse|lull|read|vigil)$', r'^verdict:(kill|betray|befriend)$')]
 
 
 class T(tuple):

@@ -139,7 +139,7 @@ Part 1 is built: the three Seats as code-built pocket rooms opened by keys (no c
 
 ### Phase 4 part 2 (19/12/2026): the Verdict and the Corona are built; the Vault is not
 
-Built: the Verdict for the four vampire Elders with its three answers and their costs, the Hall's lifted rule, the permanent Orphaned state (Echo silent, lessons closed), the Corona ending (Tyrant, Hidden Hand, Concord), `VerdictTest`, capture scene `verdict`. **Not built:** the Vault and the deeds Reign, Release and Mend, the Given path's unique passive and heirloom, Verdicts for the other pacts, the Gehena homecoming scene, physical doors for the Seats. Next: the Vault, then Phase 5.
+Built: the Verdict for the four vampire Elders with its three answers and their costs, the Hall's lifted rule, the permanent Orphaned state (Echo silent, lessons closed), the Corona ending (Tyrant, Hidden Hand, Concord), `VerdictTest`, capture scene `verdict`. **Built later the same day (branch wt/lore5):** the Vault and its three deeds, the Given path's passive and heirloom, the Gehena arrival scenes for the three pacts. **Not built:** Verdicts for the other pacts, physical doors for the Seats.
 
 ### Phase 4: the vampire pact complete
 
@@ -162,6 +162,10 @@ Built: the Verdict for the four vampire Elders with its three answers and their 
 - Dagan's body (Dread kind 13 or the next free) and Seat; lodges for Moonhowl and Thornhide: `NemesisData.F`, `Nemesis.SEATS`, `NemesisTraits`.
 - The Limiar's place scenes (11): a REACH_PLACE hook.
 - Wolf Verdicts and the StarHall Corona and Vault.
+
+### Phase 5 status (19/12/2026): the five wolf Seats are built; the world around them is not
+
+Built: Seat specs, wards, Court, lull, attacks, rigs, voices, eggs, Tesserae, heirlooms, passives, dialogue and Verdicts for Hrodulf, Oona, Dagan, Hesper and Bjarnulf; the wolf Corona; lair markers placed by `LimiarSeats` in the realms structures without editing them; `WolfSeatTest`. Deviations: Oona and Hesper are lodge Elders with no chart faction (the plan said `NemesisData.F`; the chart has no row for them, so their Court is local and Betray is a lull). Not built: the place scenes hook (REACH_PLACE), a wolf Vault room check in a client, faction home realm and mission filter (row 7), tags and spacing (done by the realms branch).
 
 ### Phase 6: the hunter frontier
 

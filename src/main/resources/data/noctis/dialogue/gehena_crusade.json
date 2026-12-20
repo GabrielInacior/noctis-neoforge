@@ -1,0 +1,44 @@
+{
+ "id": "gehena_crusade",
+ "nodes": {
+  "office": {
+   "end": true,
+   "line": "noctis.dlg.gehena_crusade.office",
+   "speaker": "narrator"
+  },
+  "plain": {
+   "end": true,
+   "line": "noctis.dlg.gehena_crusade.plain",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.gehena_crusade.start",
+   "options": [
+    {
+     "do": [
+      "flag:gehena_crusade"
+     ],
+     "go": "office",
+     "text": "noctis.dlg.gehena_crusade.start.o1"
+    },
+    {
+     "do": [
+      "flag:gehena_crusade",
+      "conscience:+1"
+     ],
+     "go": "plain",
+     "text": "noctis.dlg.gehena_crusade.start.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:scene",
+  "lore",
+  "wired:gehena",
+  "trigger:arrive",
+  "pact:hunter"
+ ]
+}

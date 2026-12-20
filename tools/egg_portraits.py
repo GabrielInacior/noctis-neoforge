@@ -854,6 +854,19 @@ def boss(g, o):
         g.rect(7, 5, 8, 6, 'g')
         g.rect(12, 8, 12, 14, 'A')
         g.put(13, 7, 'g')
+    elif k == 'oona':  # a pale wolf skull hood with a blue lamp-flame under it
+        a_hound(g, dict(crown=0, frost=1))
+        g.rect(7, 12, 8, 13, 'g')
+        g.put(7, 11, 'g')
+    elif k == 'dagan':  # a gaunt wolf head, long muzzle, ribs showing below
+        a_hound(g, dict(scar=1))
+        g.rect(4, 13, 11, 13, 'A')
+        g.rect(5, 14, 10, 14, 'A')
+    elif k == 'hesper':  # a bark face crowned with leaves and a green shoot
+        a_golem(g, dict())
+        g.rect(4, 2, 11, 3, 'd')
+        g.rect(6, 1, 9, 1, 'e')
+        g.put(7, 9, 'g')
     elif k == 'steinar':  # an iron-banded judge's cap and a gavel
         a_helm(g, dict(gorget=1))
         g.rect(3, 4, 12, 4, 'A')
@@ -1008,6 +1021,9 @@ SPEC = {
     'baba_rada': S('boss', '#6a5a78', '#a89060', '#c4e87a', k='rada'),
     'mother_naamah': S('boss', '#3c6a62', '#d8c8a0', '#8ff0d4', k='naamah'),
     'steinar_unpaid': S('boss', '#4a4a52', '#b08850', '#ff7a30', k='steinar'),
+    'oona_who_answers': S('boss', '#3a4a78', '#d8e2f4', '#a8d8ff', k='oona'),
+    'dagan_the_lean': S('boss', '#6a4a38', '#e0d4b4', '#ffa84a', k='dagan'),
+    'hesper_rootbound': S('boss', '#4a3a2a', '#3e7a3a', '#8aff6a', k='hesper'),
 }
 # Folk (one egg per faction): the faction colour is the tunic, the headgear tells the factions apart
 FOLK = {

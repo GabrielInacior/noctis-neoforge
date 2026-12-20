@@ -1,0 +1,18 @@
+{
+ "id": "vault_after_mend",
+ "nodes": {
+  "start": {
+   "end": true,
+   "line": "noctis.dlg.vault_after_mend.start",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:scene",
+  "lore",
+  "wired:vault",
+  "kind:vault",
+  "trigger:vault"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "hrodulf_heist",
+ "nodes": {
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.hrodulf_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.hrodulf_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.hrodulf_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:frostfang:+2",
+      "conscience:+1"
+     ],
+     "go": "stone",
+     "text": "noctis.dlg.hrodulf_heist.start.o2"
+    }
+   ]
+  },
+  "stone": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_heist.stone"
+  }
+ },
+ "speaker": "hrodulf",
+ "tags": [
+  "char:hrodulf",
+  "faction:frostfang",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

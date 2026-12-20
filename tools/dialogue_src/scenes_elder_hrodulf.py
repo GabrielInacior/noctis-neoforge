@@ -9,6 +9,10 @@ def t(en, pt):
 SCENES = []
 CAST = {'hrodulf': ('Hrodulf, Alpha of Frostfang', 'frostfang', 'stern, tired, counts his dead in stones; has outlived every war he started and every son he sent to them')}
 FLAGS = {
+    'compact_frost_bond1': 'engine: the player said the name of Hrodulf\'s third son and promised to say it at the cairn (Bond 1 of the Compact with Frostfang)',
+    'compact_frost_bond2': 'engine: the player agreed to carry the truth about the glove down to the longhouse (Bond 2)',
+    'compact_frost_bond3': 'engine: the player answered what an alpha who is leaving is owed and was given his Tessera (Bond 3)',
+    'hrodulf_owed': 'the player named what Hrodulf is owed: a stone laid flat, and the pack told the truth',
     'hrodulf_blooded': 'Hrodulf marked the player with his own blood at the cairns: the player owes Frostfang one winter',
     'hrodulf_truth': 'the player learned that Hrodulf started the war with House Vesper himself, over a lie he chose to believe',
     'hrodulf_stone_promised': 'before the Challenge the player promised to lay Hrodulf\'s cairn stone',
@@ -37,6 +41,12 @@ SCENES.append(S('hrodulf_audience', 'hrodulf', {
         O(t("How did the war with Vesper begin?", "Como começou a guerra com Vesper?"), 'war'),
         O(t("What do you want, at the end of all these stones?", "O que o senhor quer, no fim de todas essas pedras?"), 'want'),
         O(t("Then avenge him properly. Burn their city.", "Então vingue o menino direito. Queime a cidade deles."), 'burn'),
+        O(t("Say his name again. I will say it at the cairn.", "Diga o nome dele de novo. Eu o direi no túmulo."), 'name', do=['bond:frost:1', 'esteem:frostfang:+5']),
+    ]),
+    'name': N(t("Eyvind. It goes in the snow, not in the ear; the snow keeps it. Say it with your back to the wind and nobody on the hill will turn round. Sit. That stone is the only one warm.",
+                "Eyvind. Vai na neve, não no ouvido; a neve guarda. Diga com as costas para o vento e ninguém no morro vai se virar. Sente. Aquela pedra é a única quente."), [
+        O(t("What do you want, at the end of all these stones?", "O que o senhor quer, no fim de todas essas pedras?"), 'want'),
+        O(t("Thank you, Alpha.", "Obrigado, Alfa."), 'end'),
     ]),
     'kin': N(t("You smell of my snow, so I will speak to you as to a grandchild, meaning rudely. A Frostfang owes the pack three things: its share of the kill, its share of the cold, and its share of the blame. Young ones are always very eager for the first.",
                "Você cheira à minha neve, então vou falar com você como com um neto, quer dizer, sem modos. Um Frostfang deve três coisas à matilha: a parte dele da caça, a parte dele do frio e a parte dele da culpa. Os novos sempre têm muita pressa pela primeira."), [
@@ -74,6 +84,18 @@ SCENES.append(S('hrodulf_audience', 'hrodulf', {
         O(t("To none. Let the lie hold them up.", "A nenhum. Deixe a mentira sustentá-los."), 'lie', do=['flag:hrodulf_truth', 'conscience:+1', 'esteem:frostfang:+5']),
         O(t("And after knowing, you went on fighting?", "E mesmo sabendo, o senhor continuou lutando?"), 'want', do=['flag:hrodulf_truth']),
     ]),
+    'owed': N(t("Owed. The young ones bring me meat and I do not eat it. Say it plainly, as you would to a pup: what does the pack owe the one who walks out of it before he is put down?",
+                "Devido. Os novos me trazem carne e eu não como. Diga claro, como a um filhote: o que a matilha deve àquele que sai dela antes de ser derrubado?"), [
+        O(t("The top stone laid flat, and its name said once a winter.", "A pedra de cima assentada chata, e o nome dito uma vez a cada inverno."), 'gift', do=['flag:hrodulf_owed', 'bond:frost:3', 'tessera:frost:given'], weight='major'),
+        O(t("A grave in Fang Hold, with a roof.", "Uma cova na Fortaleza, com telhado."), 'wrong', do=['esteem:frostfang:-4']),
+        O(t("Nothing. A wolf is owed what he takes.", "Nada. Um lobo recebe o que toma."), 'wrong', do=['esteem:frostfang:-8']),
+    ]),
+    'gift': N(t("Flat side down. Yes. Nobody has ever said that part back to me, and I had begun to think it was only in my head. The glass is under the third cairn from the north, wrapped in Eyvind's scarf. Take it to the Hall, and tell them an alpha laid down his coat on purpose.",
+                "Com o lado chato para baixo. Isso. Ninguém jamais me repetiu essa parte, e eu já começava a achar que só existia na minha cabeça. O vidro está debaixo do terceiro túmulo do norte, embrulhado no lenço do Eyvind. Leve ao Salão e diga que um alfa largou o casaco de propósito."), [
+        O(t("Take the Tessera.", "Pegar a Tessera."), 'end', do=['heir']),
+    ]),
+    'wrong': N(t("No. Think about the stones. Nobody put a roof on any one of them. Go and look at the hill again, and come back when it makes sense.",
+                 "Não. Pense nas pedras. Ninguém pôs telhado em nenhuma. Vá olhar o morro de novo e volte quando fizer sentido."), end=True),
     'burn': N(t("I have burned it twice. It grows back with better curtains. If that is all the wisdom you brought up the hill, carry it down again.",
                 "Já queimei duas vezes. Cresce de novo, com cortinas melhores. Se essa é toda a sabedoria que você trouxe morro acima, leve-a morro abaixo."), end=True),
     'lesson': N(t("You do not bear it. You let it in as far as the ribs and there you stop arguing with it, and it makes a coat of itself. Stand out here with me until your teeth are quiet.",
@@ -85,6 +107,8 @@ SCENES.append(S('hrodulf_audience', 'hrodulf', {
                 "Ser morto por alguém que tenha o que fazer com a matilha depois. A Lei não deixa um alfa se deitar, ele tem de ser derrubado, e os novos me querem bem demais para isso. Então eu peço a estranhos, ponho-os à prova, e até hoje tive a decepção de sobreviver."), [
         O(t("Mark me. I will owe the pack a winter.", "Marque-me. Eu fico devendo um inverno à matilha."), 'blood'),
         O(t("Then live, and put it right while you can.", "Então viva, e conserte isso enquanto pode."), 'tell'),
+        O(t("Tell me what an alpha is owed who is leaving.", "Diga-me o que se deve a um alfa que está indo embora."), 'owed', if_=['flag:compact_frost_bond2'], show=True,
+          why=t("[Bond] tell the longhouse the truth first", "[Laço] conte primeiro a verdade à casa comprida")),
         O(t("I am nobody's mercy, old man.", "Não sou a misericórdia de ninguém, velho."), 'dismissed'),
     ]),
     'blood': N(t("He opens his palm on his own eyetooth and draws the thumb across your face from temple to jaw. Every wolf of Frostfang will smell it on you for a year, and will know what was asked of you.",
@@ -97,14 +121,14 @@ SCENES.append(S('hrodulf_audience', 'hrodulf', {
     ], speaker='narrator'),
     'tell': N(t("Tell them. Stand in the longhouse and say that their fathers died of a glove. Come back when you have thought of the sentence that comes after that one; I have been looking for it for forty years.",
                 "Contar a eles. Ficar de pé na casa comprida e dizer que os pais deles morreram por uma luva. Volte quando tiver pensado na frase que vem depois dessa; faz quarenta anos que eu a procuro."), [
-        O(t("Then I will help you make a peace to say it in.", "Então eu ajudo o senhor a fazer uma paz onde dizê-la."), 'end', do=['quest.start:amends', 'esteem:frostfang:+8', 'conscience:-1'], weight='major'),
+        O(t("Then I will help you make a peace to say it in.", "Então eu ajudo o senhor a fazer uma paz onde dizê-la."), 'end', do=['quest.start:amends', 'bond:frost:2', 'flag:hrodulf_truth', 'esteem:frostfang:+8', 'conscience:-1'], weight='major'),
         O(t("I have no such sentence.", "Não tenho essa frase."), 'end', do=['esteem:frostfang:+1']),
     ]),
     'lie': N(t("Yes. A man can freeze to death holding up a roof and it is still a roof. You would have made a sorry priest and a serviceable alpha.",
                "É. Um homem pode morrer congelado segurando um telhado, e continua sendo um telhado. Você daria um péssimo padre e um alfa aproveitável."), end=True),
     'dismissed': N(t("Go down by the north path, then. The south one is for people I expect to see again.",
                      "Desça pelo caminho do norte, então. O do sul é para quem eu espero ver de novo."), end=True),
-}, tags=['char:hrodulf', 'faction:frostfang', 'arc:1', 'kind:elder', 'lore', 'trigger:talk']))
+}, tags=['char:hrodulf', 'faction:frostfang', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
 
 SCENES.append(S('hrodulf_pre', 'hrodulf', {
     'start': N(t("Moonsteel on the altar. I heard it ring from the hill, and I put on the good coat. Before we begin, is there anything you want to say while I can still be bothered by it?",
@@ -123,7 +147,7 @@ SCENES.append(S('hrodulf_pre', 'hrodulf', {
                 "Pinica. Minha mulher reclamou por cinquenta anos."), end=True),
     'come': N(t("No words. Eyvind would have liked you; he never knew when to speak either.",
                 "Sem palavras. O Eyvind ia gostar de você; ele também nunca sabia a hora de falar."), end=True),
-}, tags=['faction:frostfang', 'boss:hrodulf', 'phase:pre', 'kind:boss', 'trigger:boss_pre']))
+}, tags=['faction:frostfang', 'boss:hrodulf', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
 
 SCENES.append(S('hrodulf_post', 'hrodulf', {
     'start': N(t("The bad hip gave first. He is on his back in the snow with his coat open, breathing steam at the sky and, unmistakably, laughing.",

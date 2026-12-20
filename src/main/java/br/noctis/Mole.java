@@ -236,7 +236,7 @@ final class Mole {
     d.log(now, Chron.MOLE_FOUND, n.faction, n.name, sold ? "sold" : "", n.rank);
     WorldBrain.get(s).shiftGrudge(p.getUUID(), p.getPlainTextName(), n.faction, 12, p.level().getGameTime());
     var elder = Seat.ofFaction(n.faction);
-    if (elder != null && d.elder[n.faction] == Seat.ALIVE && n.rank >= 4 && Noctis.get(p, "path") == 1) Seat.hunted(p, elder, 3);
+    if (elder != null && d.elder[n.faction] == Seat.ALIVE && n.rank >= 4 && Noctis.get(p, "path") == elder.pact()) Seat.hunted(p, elder, 3);
     d.setDirty();
   }
 

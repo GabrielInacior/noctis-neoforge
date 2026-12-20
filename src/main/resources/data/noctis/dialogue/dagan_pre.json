@@ -1,0 +1,54 @@
+{
+ "id": "dagan_pre",
+ "nodes": {
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.dagan_pre.come"
+  },
+  "heart": {
+   "end": true,
+   "line": "noctis.dlg.dagan_pre.heart"
+  },
+  "start": {
+   "line": "noctis.dlg.dagan_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:dagan_parley",
+      "esteem:ashen:+3",
+      "conscience:-1"
+     ],
+     "go": "word",
+     "text": "noctis.dlg.dagan_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1",
+      "grudge:+3"
+     ],
+     "go": "heart",
+     "text": "noctis.dlg.dagan_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.dagan_pre.start.o3"
+    }
+   ]
+  },
+  "word": {
+   "end": true,
+   "line": "noctis.dlg.dagan_pre.word"
+  }
+ },
+ "speaker": "dagan",
+ "tags": [
+  "faction:ashen",
+  "boss:dagan",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

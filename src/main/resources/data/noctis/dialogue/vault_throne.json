@@ -1,0 +1,89 @@
+{
+ "id": "vault_throne",
+ "nodes": {
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.vault_throne.later",
+   "speaker": "narrator"
+  },
+  "mend": {
+   "end": true,
+   "line": "noctis.dlg.vault_throne.mend",
+   "speaker": "narrator"
+  },
+  "reign": {
+   "end": true,
+   "line": "noctis.dlg.vault_throne.reign",
+   "speaker": "narrator"
+  },
+  "release": {
+   "end": true,
+   "line": "noctis.dlg.vault_throne.release",
+   "speaker": "narrator"
+  },
+  "ring": {
+   "line": "noctis.dlg.vault_throne.ring",
+   "options": [
+    {
+     "go": "steps",
+     "text": "noctis.dlg.vault_throne.ring.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.vault_throne.start",
+   "options": [
+    {
+     "go": "steps",
+     "text": "noctis.dlg.vault_throne.start.o1"
+    },
+    {
+     "go": "ring",
+     "text": "noctis.dlg.vault_throne.start.o2"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.vault_throne.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "steps": {
+   "line": "noctis.dlg.vault_throne.steps",
+   "options": [
+    {
+     "confirm": "noctis.dlg.vault_throne.steps.o1.confirm",
+     "go": "reign",
+     "text": "noctis.dlg.vault_throne.steps.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.vault_throne.steps.o2.confirm",
+     "go": "release",
+     "text": "noctis.dlg.vault_throne.steps.o2",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.vault_throne.steps.o3.confirm",
+     "go": "mend",
+     "text": "noctis.dlg.vault_throne.steps.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.vault_throne.steps.o4"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:scene",
+  "lore",
+  "wired:vault",
+  "kind:vault",
+  "trigger:vault"
+ ]
+}

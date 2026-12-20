@@ -1,0 +1,43 @@
+{
+ "id": "hesper_heist",
+ "nodes": {
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.hesper_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.hesper_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.hesper_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.hesper_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "water",
+     "text": "noctis.dlg.hesper_heist.start.o2"
+    }
+   ]
+  },
+  "water": {
+   "end": true,
+   "line": "noctis.dlg.hesper_heist.water"
+  }
+ },
+ "speaker": "hesper",
+ "tags": [
+  "char:hesper",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

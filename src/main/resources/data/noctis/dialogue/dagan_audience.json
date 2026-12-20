@@ -1,0 +1,180 @@
+{
+ "id": "dagan_audience",
+ "nodes": {
+  "draw": {
+   "line": "noctis.dlg.dagan_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.dagan_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.dagan_audience.draw.o2"
+    }
+   ]
+  },
+  "fed": {
+   "line": "noctis.dlg.dagan_audience.fed",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.dagan_audience.fed.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.dagan_audience.fed.o2"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.dagan_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.dagan_audience.gift.o1"
+    }
+   ]
+  },
+  "haunch": {
+   "line": "noctis.dlg.dagan_audience.haunch",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:cooked_beef*4",
+      "bond:bloodmaw:2",
+      "esteem:ashen:+6"
+     ],
+     "go": "watched",
+     "text": "noctis.dlg.dagan_audience.haunch.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.dagan_audience.haunch.o2"
+    }
+   ]
+  },
+  "owed": {
+   "line": "noctis.dlg.dagan_audience.owed",
+   "options": [
+    {
+     "do": [
+      "flag:dagan_owed",
+      "bond:bloodmaw:3",
+      "tessera:bloodmaw:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.dagan_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:ashen:-5"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.dagan_audience.owed.o2"
+    },
+    {
+     "do": [
+      "esteem:ashen:-8"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.dagan_audience.owed.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.dagan_audience.start",
+   "options": [
+    {
+     "do": [
+      "flag:dagan_fed",
+      "bond:bloodmaw:1",
+      "esteem:ashen:+5"
+     ],
+     "go": "fed",
+     "text": "noctis.dlg.dagan_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.dagan_audience.start.o2"
+    },
+    {
+     "go": "haunch",
+     "if": [
+      "flag:compact_bloodmaw_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dagan_audience.start.o3",
+     "why": "noctis.dlg.dagan_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_bloodmaw_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dagan_audience.start.o4",
+     "why": "noctis.dlg.dagan_audience.start.o4.why"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.dagan_audience.want",
+   "options": [
+    {
+     "go": "draw",
+     "text": "noctis.dlg.dagan_audience.want.o1",
+     "weight": "major"
+    },
+    {
+     "go": "fed",
+     "text": "noctis.dlg.dagan_audience.want.o2"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.dagan_audience.want.o3"
+    }
+   ]
+  },
+  "watched": {
+   "end": true,
+   "line": "noctis.dlg.dagan_audience.watched"
+  },
+  "why": {
+   "line": "noctis.dlg.dagan_audience.why",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.dagan_audience.why.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.dagan_audience.why.o2"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.dagan_audience.wrong"
+  }
+ },
+ "speaker": "dagan",
+ "tags": [
+  "char:dagan",
+  "faction:ashen",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

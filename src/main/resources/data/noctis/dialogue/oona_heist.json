@@ -1,0 +1,43 @@
+{
+ "id": "oona_heist",
+ "nodes": {
+  "lamp": {
+   "end": true,
+   "line": "noctis.dlg.oona_heist.lamp"
+  },
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.oona_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.oona_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oona_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.oona_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "lamp",
+     "text": "noctis.dlg.oona_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "oona",
+ "tags": [
+  "char:oona",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

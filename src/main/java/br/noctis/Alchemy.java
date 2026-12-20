@@ -638,6 +638,6 @@ final class Alchemy {
 
   /** Sunshield blocks the vampire's burn; checked by Noctis' sun logic. */
   static boolean sunshield(Player p) {
-    return p.hasEffect(SUNSHIELD) || Enchants.sunward(p);
+    return p.hasEffect(SUNSHIELD) || Enchants.sunward(p) || Vault.unbound(p);
   }
 }

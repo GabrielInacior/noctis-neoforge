@@ -1761,11 +1761,23 @@ def _elder(kind):
         f_lo, f_hi, vow, rough, shift = 96, 150, ['o', 'u', 'o'], .55, .85
     elif kind == 11:
         f_lo, f_hi, vow, rough, shift = 260, 420, ['e', 'i', 'a'], .05, 1.15
+    elif kind == 13:   # Oona: a clear, soft, unhurried voice with a little bell in every tail; she answers
+        f_lo, f_hi, vow, rough, shift = 190, 300, ['a', 'e', 'o'], .02, 1.05
+    elif kind == 14:   # Dagan: a lean, dry, hungry rasp, low and short of breath
+        f_lo, f_hi, vow, rough, shift = 82, 130, ['o', 'a', 'o'], .7, .8
+    elif kind == 15:   # Hesper: wide and slow as wood creaking, a voice with a long grain
+        f_lo, f_hi, vow, rough, shift = 70, 112, ['u', 'o', 'u'], .45, .72
     else:
         f_lo, f_hi, vow, rough, shift = 58, 92, ['a', 'o', 'u'], .35, .7
 
     def tail(out, d):
-        if kind == 10:
+        if kind == 13:
+            place(out, nz(chime(hz('A5'), 1.2, .8)), d * .2, .45)
+        elif kind == 14:
+            place(out, nz(bp(noise(.35), 1800, 3) * env(.35, [(0, 0), (.02, 1), (.35, 0)])), d * .3, .5)   # a jaw clicks
+        elif kind == 15:
+            place(out, nz(bp(noise(.9), 300, 2) * env(.9, [(0, 0), (.1, 1), (.9, 0)])), d * .25, .7)       # a bough groans
+        elif kind == 10:
             place(out, nz(bp(noise(.5), 700, 3) * env(.5, [(0, 0), (.03, 1), (.5, 0)])), d * .3, .7)   # a board creaks
         elif kind == 11:
             place(out, nz(chime(hz('E6'), 1.4, .9)), d * .25, .5)
@@ -1809,6 +1821,7 @@ def _elder(kind):
 
 
 _L10, _L11, _L12 = _elder(10), _elder(11), _elder(12)
+_L13, _L14, _L15 = _elder(13), _elder(14), _elder(15)
 
 
 
@@ -1880,7 +1893,7 @@ SOUNDS = {
     'lord.9.spawn': (lord9_spawn, 1, 'shot'), 'lord.9.ambient': (lord9_ambient, 1, 'shot'), 'lord.9.hurt': (lord9_hurt, 1, 'shot'),
     'lord.9.death': (lord9_death, 1, 'shot'), 'lord.9.warning': (lord9_warning, 1, 'shot'),
 }
-for _k, _fns in ((10, _L10), (11, _L11), (12, _L12)):
+for _k, _fns in ((10, _L10), (11, _L11), (12, _L12), (13, _L13), (14, _L14), (15, _L15)):
     for _n, _f in zip(('spawn', 'ambient', 'hurt', 'death', 'warning'), _fns):
         SOUNDS['lord.%d.%s' % (_k, _n)] = (_f, 1, 'shot')
 
@@ -1943,7 +1956,7 @@ SUBTITLES = {
     'lord.9.hurt': 'Jarl Bjarnulf, Elder of Bjornheim recoils', 'lord.9.death': 'Jarl Bjarnulf, Elder of Bjornheim falls',
     'lord.9.warning': 'Jarl Bjarnulf, Elder of Bjornheim prepares an attack',
 }
-for _k, _who in ((10, 'Baba Rada'), (11, 'Mother Naamah'), (12, 'Steinar Unpaid')):
+for _k, _who in ((10, 'Baba Rada'), (11, 'Mother Naamah'), (12, 'Steinar Unpaid'), (13, 'Oona Who Answers'), (14, 'Dagan the Lean'), (15, 'Hesper Rootbound')):
     for _n, _t in (('spawn', 'wakes'), ('ambient', 'mutters'), ('hurt', 'recoils'), ('death', 'falls'), ('warning', 'prepares an attack')):
         SUBTITLES['lord.%d.%s' % (_k, _n)] = '%s %s' % (_who, _t)
 # Per-event loudness ceilings (dB RMS) for events that must sit at the level of their nearest neighbours:

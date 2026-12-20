@@ -1,0 +1,46 @@
+{
+ "id": "oona_pre",
+ "nodes": {
+  "clear": {
+   "end": true,
+   "line": "noctis.dlg.oona_pre.clear"
+  },
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.oona_pre.come"
+  },
+  "song": {
+   "end": true,
+   "line": "noctis.dlg.oona_pre.song"
+  },
+  "start": {
+   "line": "noctis.dlg.oona_pre.start",
+   "options": [
+    {
+     "go": "clear",
+     "text": "noctis.dlg.oona_pre.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "song",
+     "text": "noctis.dlg.oona_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.oona_pre.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "oona",
+ "tags": [
+  "boss:oona",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

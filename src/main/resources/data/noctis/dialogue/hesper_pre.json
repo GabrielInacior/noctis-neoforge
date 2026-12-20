@@ -1,0 +1,46 @@
+{
+ "id": "hesper_pre",
+ "nodes": {
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.hesper_pre.come"
+  },
+  "quick": {
+   "end": true,
+   "line": "noctis.dlg.hesper_pre.quick"
+  },
+  "start": {
+   "line": "noctis.dlg.hesper_pre.start",
+   "options": [
+    {
+     "go": "wights",
+     "text": "noctis.dlg.hesper_pre.start.o1"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "quick",
+     "text": "noctis.dlg.hesper_pre.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.hesper_pre.start.o3"
+    }
+   ]
+  },
+  "wights": {
+   "end": true,
+   "line": "noctis.dlg.hesper_pre.wights"
+  }
+ },
+ "speaker": "hesper",
+ "tags": [
+  "boss:hesper",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}
