@@ -220,14 +220,41 @@ class Kit:
             if (ax, az) in z.hard:
                 continue
             if z.put(x, zz, 'barrel|facing=up' if barrel else 'chest|facing=%s,type=single' % f, access=(ax, az), pid=('chest', x, zz)):
-                s.t.chest(x, z.y + 1, zz, 'castle/' + table, f, barrel=barrel)
+                s.t.chest(x, z.y + 1, zz, table if '/' in table else 'castle/' + table, f, barrel=barrel)
                 if hasattr(s.t, 'stats'):
                     s.t.stats['chests'] += 1
                 if key:
-                    s.t.tiles[(x, z.y + 1, zz)]['lock'] = Compound(items=String('minecraft:tripwire_hook'), components=Compound(**{
+                    s.t.tiles[(x, z.y + 1, zz)]['lock'] = Compound(items=List[String]([String('minecraft:tripwire_hook')]), components=Compound(**{
                         'minecraft:custom_data': Compound(noctis_key=String(key))}))
                 return (x, zz, f)
         return None
+
+    # ------------------------------------------------------------------ walls of books
+    CHISEL = 'chiseled_bookshelf|facing={f},slot_0_occupied=true,slot_1_occupied=true,slot_2_occupied=false,slot_3_occupied=true,slot_4_occupied=true,slot_5_occupied=true'
+
+    def shelf_wall(s, z, sides, height=2, gap=5, skip=(), inset=0):
+        """A wall of bookshelves along the sides of zone z, `height` high (vanilla bookshelves, a chiseled one at eye level every third cell), with a free cell
+        every `gap` cells so a lamp, a sign or a door can stand there. Cells in z.hard (doors, stairs) and in `skip` stay open. Returns the shelf count."""
+        n = 0
+        for d in sides:
+            f = OPP[d]
+            for i, (x, zz) in enumerate(z.edge(d, inset)):
+                if (x, zz) in z.hard or (x, zz) in skip or (gap and i % gap == gap - 1):
+                    continue
+                wx, wz = z.ahead(x, zz, d, 1 + inset * 0)
+                if not z.free(x, zz, height):
+                    continue
+                if not all(R.is_wall(s.t.at(wx, z.y + k, wz)) for k in range(1, height + 1)):
+                    continue
+                ax, az = z.ahead(x, zz, f)
+                low = s.CHISEL.replace('{f}', f) if i % 3 == 1 else 'bookshelf'
+                if z.put(x, zz, low, upper='bookshelf' if height >= 2 else None, access=(ax, az)):
+                    n += height
+        return n
+
+    def ladder(s, x, y0, y1, zz, facing):
+        for y in range(y0, y1 + 1):
+            s.t.put(x, y, zz, st('ladder', facing=facing))
 
     # ------------------------------------------------------------------ clutter
     def scatter(s, z, items, n, seed=0):
@@ -326,6 +353,12 @@ class Kit:
             return z.piece(x, zz, name, f, access=z.ahead(x, zz, f))
         if kind == 'bedroll':
             return R.bed_pair(z, x, zz, rng.choice(list(DIRS)))
+        if kind.startswith('prop:'):          # any Noctis prop by name, facing at random
+            name = kind[5:]
+            if not have(name):
+                return False
+            f = rng.choice(list(DIRS))
+            return z.piece(x, zz, name, f, access=z.ahead(x, zz, f))
         return False
 
     def islands(s, z, kinds, pitch=4, inset=3, seed=0, limit=99):
@@ -346,7 +379,7 @@ class Kit:
     # ------------------------------------------------------------------ layers of small things
     LAYER_FLOOR = dict(
         living=[('candle', 4), ('minecraft:flower_pot', 2), ('noctis:brass_candlestick', 2), ('noctis:crypt_urn', 1), ('minecraft:decorated_pot', 2), ('minecraft:cobweb', 1)],
-        service=[('street_sack_pile', 3), ('barrel|facing=up', 2), ('candle', 2), ('minecraft:hay_block|axis=y', 1), ('minecraft:composter|level=3', 1), ('minecraft:decorated_pot', 2)],
+        service=[('noctis:street_sack_pile', 3), ('barrel|facing=up', 2), ('candle', 2), ('minecraft:hay_block|axis=y', 1), ('minecraft:composter|level=3', 1), ('minecraft:decorated_pot', 2)],
         crypt=[('noctis:scattered_bones', 4), ('noctis:skull_pile', 2), ('noctis:crypt_urn', 2), ('noctis:spilled_blood', 1), ('candle', 2), ('minecraft:cobweb', 3)],
         holy=[('candle', 5), ('noctis:brass_candlestick', 2), ('noctis:crypt_urn', 1), ('noctis:skull_candles', 1)],
         war=[('barrel|facing=up', 2), ('candle', 2), ('noctis:scattered_bones', 1), ('minecraft:grindstone|face=floor,facing=north', 1), ('minecraft:decorated_pot', 1)])
@@ -380,7 +413,7 @@ class Kit:
         if webs:
             top = z.y + s.fh - 2
             for cx, cz in ((z.x1, z.z1), (z.x2, z.z1), (z.x1, z.z2), (z.x2, z.z2)):
-                if rng.random() < .6 and isair(t.at(cx, top, cz)) and is_wall(t.at(cx, top + 1, cz)):
+                if rng.random() < .35 and isair(t.at(cx, top, cz)) and is_wall(t.at(cx, top + 1, cz)):
                     t.put(cx, top, cz, 'minecraft:cobweb')
                     n += 1
         placed = 0

@@ -101,8 +101,9 @@ def stair_hall(kit, z, sid='stair'):
 
 def chancery(kit, z):
     P = z.P
+    kit.shelf_wall(z, ['north'], 2, gap=6)
     R.RECIPES['scriptorium'](z)
-    walls(kit, z, [P['bookcase'], 'library_scroll_rack', P['desk'], BARREL], pitch=1)
+    walls(kit, z, [P['bookcase'], 'library_scroll_rack', P['desk'], BARREL], sides=('south', 'west', 'east'), pitch=1)
     kit.islands(z, ['desk', 'stacks', 'crates'], pitch=4, inset=3, seed=3)
     kit.chest(z, 'chancery', near=(z.x2, z.z1))
     kit.lectern_in(z, z.x1 + 2, z.z1 + 1, 'south', "The Steward's Ledger", 'Osric Vane', L.book_keys('ledger'))
@@ -142,8 +143,9 @@ def war_room(kit, z):
 
 def library(kit, z):
     P = z.P
+    kit.shelf_wall(z, ['north', 'south'], 2, gap=6)
     R.RECIPES['scriptorium'](z)
-    walls(kit, z, [P['bookcase'], P['bookcase'], 'library_scroll_rack', P['bookcase'], 'library_globe', 'vesper_library_ladder'], pitch=1)
+    walls(kit, z, [P['bookcase'], P['bookcase'], 'library_scroll_rack', P['bookcase'], 'library_globe', 'vesper_library_ladder'], sides=('west', 'east'), pitch=1)
     kit.islands(z, ['stacks', 'stacks', 'desk', 'sofa'], pitch=3, inset=3, seed=6)
     kit.chest(z, 'library', near=(z.x1, z.z1))
     sign_at_door(kit, z, 'library')
@@ -152,7 +154,9 @@ def library(kit, z):
 
 def map_room(kit, z):
     P = z.P
-    walls(kit, z, ['library_scroll_rack', P['bookcase'], 'library_globe', P['desk']], pitch=1)
+    z.hard |= {(74, 62), (73, 62)}         # the foot of the hidden door into the study
+    kit.shelf_wall(z, ['south'], 2, gap=5)
+    walls(kit, z, ['library_scroll_rack', P['bookcase'], 'library_globe', P['desk']], sides=('north', 'west', 'east'), pitch=1)
     kit.islands(z, ['desk', 'stacks'], pitch=3, inset=2, seed=7)
     if have('library_map_table'):
         cx, cz = z.center()
@@ -164,8 +168,15 @@ def map_room(kit, z):
 
 def study(kit, z):
     P = z.P
-    walls(kit, z, [P['bookcase'], P['candelabra'], P['bookcase'], 'library_alchemist_shelf', P['armchair']], pitch=1)
-    kit.islands(z, ['desk', 'sofa'], pitch=3, inset=2, seed=8)
+    # the study has no door: a pick opens two blocks of cracked brick in the wall it shares with the map room (the steward's ledger says where)
+    for dy in (1, 2):
+        kit.t.put(75, z.y + dy, 62, 'cracked_polished_blackstone_bricks')
+    z.hard |= {(76, 62), (77, 62)}
+    cx, cz = z.center()
+    z.entries.append((77, 62, 'west'))
+    kit.shelf_wall(z, ['north', 'west'], 2, gap=5)
+    walls(kit, z, [P['bookcase'], P['candelabra'], P['bookcase'], 'library_alchemist_shelf', P['armchair']], sides=('south', 'east'), pitch=2)
+    kit.islands(z, ['desk'], pitch=4, inset=3, seed=8)
     kit.chest(z, 'reliquary', near=(z.x2, z.z2))
     kit.lectern_in(z, z.x1 + 1, z.z2 - 1, 'east', "The Sitting Book", 'Countess Maren', L.book_keys('sittings'))
     z.carpet([(x, zz) for x in range(z.x1 + 1, z.x2) for zz in range(z.z1 + 1, z.z2)], 'purple_carpet')
@@ -245,8 +256,9 @@ def marshal(kit, z):
 
 def counting_house(kit, z):
     P = z.P
-    walls(kit, z, [P['desk'], P['bookcase'], 'street_crate_stack', BARREL, P['bookcase']], pitch=1)
-    kit.islands(z, ['desk', 'stacks', 'crates'], pitch=3, inset=2, seed=15)
+    kit.shelf_wall(z, ['west'], 2, gap=5)
+    walls(kit, z, [P['desk'], P['bookcase'], 'street_crate_stack', BARREL, P['bookcase']], sides=('east',), pitch=2)
+    kit.islands(z, ['desk'], pitch=5, inset=2, seed=15)
     kit.chest(z, 'chancery', near=(z.x2, z.z1))
     sign_at_door(kit, z, 'counting_house')
     kit.lights(z, pitch=4)
@@ -376,6 +388,7 @@ def dormitory(kit, z):
 
 def sewing_room(kit, z):
     P = z.P
+    kit.shelf_wall(z, ['west'], 2, gap=4)
     walls(kit, z, [P['wardrobe'], 'vesper_standing_mirror', P['bookcase'], 'street_sack_pile'], pitch=1)
     kit.islands(z, ['table', 'desk', 'sofa', 'crates'], pitch=3, inset=2, seed=25)
     kit.chest(z, 'wardrobe', near=(z.x1, z.z2))
@@ -595,6 +608,10 @@ def dress(t, P):
     for spec in (CHAPEL, EAST0, EAST1, CELLS, CRYPT, VAULT):
         zones += build_block(kit, spec)
     zones += secret(kit)
+    import castle_towers as T
+    tz, towers = T.dress_towers(kit, P)
+    zones += tz
+    zones += T.dress_cistern(kit, P)
     for rect in ((52, 69, 58, 92), (70, 69, 78, 92), (70, 93, 78, 104)):
         z = kit.zone(rect, G, 'courtyard', h=8)
         courtyard(kit, z)

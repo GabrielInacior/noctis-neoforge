@@ -538,8 +538,54 @@ The bare share stays high on purpose-built empties: the throne hall (the boss ar
 - Keep, third floor: the Countess's wing (landing, Atelier of Casts, dressing room, oratory, bedchamber) and the east wing (Marshal's quarters with a guard post, counting house, strongroom, Treasury with three locked chests; the Marshal's chest holds the treasury key).
 - Bailey: chapel (nave with pews facing the altar, chancel, sacristy, reliquary), east range ground floor (guard hall with a guard post, armoury, kitchen, larder, barracks, stair), upper floor (dormitory, sewing room, infirmary), four courtyard strips of crates, barrels, benches, a cage, braziers.
 - Under the crag: cell hall (cages, benches, anvil, jailer's log), crypt (coffins along the south wall, gravestones, ossuary shelves, an empty alcove), vault, and a hidden cache cut into the rock south of the crypt, sealed with two blocks of cracked stone bricks that a pick opens (the jailer's log hints at it).
-- Not done: the four corner towers, the barbican guard rooms, the cistern walkways, a locked door with a lever (locks are on chests only, no redstone).
+- Done in the thirteenth batch (below): the four curtain towers, the barbican, the cistern walkways. Not done: a locked door with a lever (locks are on chests only, no redstone), the four keep corner towers (they overlap the keep).
 
 ### Rules the kit obeys
 
 No prop stands on a bottom slab or stair, nothing hangs from air, door fronts are reserved (cell doors found in a rectangle are reserved automatically), every piece has an access cell and `Zone.finish()` undoes pieces no one can reach. `furniture_wall` and the lint order must be 0; the four `stair_floating` roof stairs at y 67 of the keep were already there.
+
+## Thirteenth batch: the castle finished, one engine for the other giants (19/12/2026)
+
+Owner: "put many decorations in the structures, really many, inspired by When Dungeons Arise and Dungeons and Taverns". The castle gets the parts it lacked and the kit becomes a generic engine, then Gallows Hill and the Plague Asylum are furnished with it, one commit each. Photographs: `docs/gallery/struct-castle-towers-cistern.png`, `struct-castle-contact-sheet2.png`, `struct-fort-contact-sheet.png`, `struct-asylum-contact-sheet.png`.
+
+### Castle, what was added
+
+- **Towers** (`tools/castle_towers.py`): `Tower` finds the floors of a round or boxy tower by scanning its centre column, builds a flood-filled mask per floor, puts a ladder on the rim opposite a doorway cut through the shell, seeds the zone entries at the ladder front and the door so the reachability pass works, and places props round the rim (every second cell, sorted by angle). Programs: watch (guard post, archers, beacon, lookout), observatory (lens, orrery), archive (masks), ossuary (bones), gate (guard room and winch). Curtain towers (22,22), (106,22), (22,106), (106,106) from y 31 to 57, barbican (57,108) and (71,108) to y 52. The four keep corner towers overlap the keep and are deliberately not dressed.
+- **Cistern** (`dress_cistern`): a three block full-block causeway along x 84..86 and z 42..44, iron-bar rails two high on the water side, soul lanterns on chains every four blocks, four landings (sluice, stores, diver, lamp) with chests, lecterns and props.
+- **Shelf walls** (`Kit.shelf_wall`): vanilla bookshelves two high with a chiseled bookshelf every third cell and a gap every few cells (chancery, library, map room, study, counting house, sewing room). `Kit.ladder`.
+- **Hidden study**: reached through two blocks of cracked polished blackstone bricks at (75, y+1..2, 62) from the map room; a ledger page in the chancery says "the north wall of the map room has been mended twice". Break them with a pickaxe.
+- **Lighting**: `dungeon_dress.LIGHT_MIN` raises the street-lamp threshold for the castle (block light 6, lamp spacing 6: 259 posts at 1, 469 at 6). Cobweb probability .6 to .35.
+- **Bug found**: `street_sack_pile` was written without its namespace in a floor layer (generator printed INVALID); fixed.
+
+### Engine (`tools/dungeon_rich.py`)
+
+A generator in `dungeons.py` builds the shell and a first layer of furniture and records `t.rooms` (kind, rectangle, floor, authored recipe). `dungeon_dress.ZONES[id] = lambda t, P: dungeon_rich.enrich(t, P, id)` runs after that. For each room it builds a `Kit` zone, reserves the doorways, marks as `hard` every cell that cannot be walked to from a doorway (the far side of an inner wall, a sealed alcove) and every cell within 3 of a spawner, then applies the room's spec from the profile `tools/rich_<id>.py`. Spec keys, in order: `floor` (field, accent, step), `beams`, `shelves` (sides, gap), `walls` (bay sequence, sides, pitch), `scatter`, `islands` (kinds, pitch, inset), `centre`, `chests` (table or (table, kwargs)), `book` (title, author, id), `carpet`, `sign`, `lights`, `layers` (living, war, service, holy, crypt), `density`, `frames`. A prop name `prop:<name>` is any Noctis prop, a `('v', 'block|state')` tuple is a vanilla block. Specs can be keyed `kind@x,z,y` for one room of a repeated kind. `prepare(kit, P, lore)` runs before the towers (gatehouse floors), `extra(kit, P, lore)` after (yards). `Zone.finish()` undoes every piece without a path from a door, so no room is ever shut by furniture. Text: `tools/dungeon_lore.py` (`Lore(sid, signs, books, lines)`, English and pt_br, keys `noctis.misc.<sid>.*`, extracted by `tools/i18n_tables_rich.py`). Loot: a profile's `LOOT` dict is written by `tools/rich_loot.py` to `data/noctis/loot_table/chests/rich/<sid>/`. Regenerate with `bash tools/regen_structure.sh <id>...` (dungeons.py, chandeliers, prop and support lint, solid and structure repair, spacing, realms, grounding, lints, audit, check_dungeons; about 2 minutes per structure).
+
+### Gallows Hill (gallows_fort; Dawn Order, Overworld)
+
+Identity: spruce, stone bricks and iron, everything for use, never for comfort; lore is Grandmaster Aldric's "one innocent in 3,008 burnings" (docs/LORE.md). Rooms: barracks (rota book, armoury), quartermaster stores, forge hall (silverworks), the Archive of the Fires (ledger of the 3,008, the girl of eleven), chapel of the Dawn, the muster hall, laboratory (dispensary), watch room, prison block, interrogation hall. Towers: gunnery (powder store, marksmen), bell, witchfinder, silver vault; both gatehouses get two planked floors (guard room, winch, rifle rack). Yards: muster ground with training dummies, supply row, shooting range, south yard with a pike and notice boards. Loot: armoury, stores, silver, archive, chaplain, dispensary, watch, confiscated, witchfinder.
+
+### Plague Asylum (plague_asylum; pale clan, Overworld)
+
+Identity: pale tile, brick, enamel and iron bars; everything labelled and numbered; lore is Dr Aldous Pym's cold cure and Case Fourteen, the Gorged One locked below (docs/LORE.md). 18 roles by position: admissions, hydrotherapy, operating theatres (mortuary slabs, cauldrons), observation, fever and convalescent wards (bedrolls), isolation cells, records (shelf walls, desk, Case Fourteen), reception (the matron's keys), day room (carpet, sofas, clocks), chapel, pharmacy, library, restraint room, morgue (ossuary, coffins), strongroom (valuables table). Loot: ward, surgical, pharmacy, records, matron, chapel, morgue, valuables.
+
+### Numbers (tools/emptiness.py, stitched templates)
+
+| structure | furnishing per 1000 | kinds | soft decor | containers | loot chests | story carriers | bare share | rooms | score |
+|---|---|---|---|---|---|---|---|---|---|
+| crimson_castle before this batch | 82.1 | 43 | 117 | 7.0 | 41 | 281 | about 41% | 46 | 79.9 |
+| crimson_castle after | 90.7 | 47 | 189 | 8.6 | 45 | 344 | 24.4% | 77 | 95.1 |
+| gallows_fort before | 36.4 | n/a | n/a | n/a | n/a | n/a | 46.3% | 10 | 78.2 |
+| gallows_fort after | 83.5 | 40 | 271 | 16.6 | 21 | 92 | 26.1% | 40 | 94.8 |
+| plague_asylum before | 35.0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 83.1 |
+| plague_asylum after | 106.8 | 35 | 393 | 6.2 | 44 | 455 | 8.3% | 42 | 98.3 |
+
+Honest reading: furnishing and soft decor now sit at or above When Dungeons Arise (77 and 123 per 1000). Story carriers per 1000 indoor cells: castle 20, fort 17, asylum 28, WDA 75, so we still say less per cell with signs, shelves and lecterns than WDA. The asylum's 106.8 is high on purpose (wards are rows of beds) and the photographs show it as dense but readable; the 8.3% bare share means almost no breathing room. The numbers are static: they do not see light, silhouette or how a room feels.
+
+### Seen in the game (natural world, seed 26012026, scene `castlewalk`, spectator camera, 99 + 50 + 42 cameras)
+
+Castle: all four curtain towers and the barbican are lit and furnished on every floor, the study is reachable and holds a chest, shelves and a lectern; the cistern landings are small, dim and the least convincing part. Fort: barracks, forge hall, library, chapel, cells, interrogation hall are dense and lit (about 40 hanging lights per big room, some cobwebs at head height); the laboratory still shows the generator's banquet table and bone ribs (first layer, not ours). Asylum: every ward is full; the surgery and treatment rooms used banquet tables in the first photograph and were changed to mortuary slabs afterwards (not photographed again).
+
+### Not done / not verified
+
+Nobody played the structures: the treasury key opening the chests, loot rolling from a placed chest, guard posts spawning guards and the cracked walls breaking are verified only as data (GameTest `RichLootTest` rolls every table and tests the keys against the vanilla lock), not by walking. The generators' own lighting still leaves the cistern and tower stair shafts dim. Werewolf Den (cave-built, no room rectangles) needs a separate cave engine and was not touched. Vampire manors/cathedrals, Gehena keeps, hunter forts other than Gallows Hill remain at the older density (see the emptiness ranking). No "before" photographs of the fort and asylum exist; the numbers and the older `interiors-*.png` plan images are the only comparison.

@@ -50,6 +50,8 @@ BOOKS = {
     'ledger': ("The Steward's Ledger", 'Osric Vane', [
         ('Candles, 300. Wine, 41 casks. Plaster of Paris, 9 barrels, again. The Countess asks no price for her hobbies and the town pays it anyway.',
          'Velas, 300. Vinho, 41 barris. Gesso de Paris, 9 tonéis, de novo. A Condessa não pergunta o preço de seus passatempos e a cidade paga mesmo assim.'),
+        ('Item: the study behind the map room has no door, because the Countess does not want one. The wall at the second window is only cracked brick. Knock, then use a pick.',
+         'Item: o gabinete atrás da sala dos mapas não tem porta, porque a Condessa não quer uma. A parede na segunda janela é só tijolo rachado. Bata, depois use uma picareta.'),
         ('Item: one strongroom key, in my keeping. Item: one copy, in the Marshal\'s. The Countess does not know about the copy. Item: my own sum does not balance, and has not since June.',
          'Item: uma chave da casa-forte, comigo. Item: uma cópia, com o Marechal. A Condessa não sabe da cópia. Item: minha própria conta não fecha, e não fecha desde junho.'),
     ]),
@@ -106,6 +108,69 @@ LINES = {
     'key.vault': ('Crypt Key', 'Chave da Cripta'),
     'key.vault.lore': ('Cold to the touch. It was never meant for the living.', 'Fria ao toque. Nunca foi feita para os vivos.'),
 }
+
+# the towers, the barbican and the cistern (castle_towers.py)
+SIGNS.update({
+    'watch_post': (['North Tower', 'Watch Post', 'Report at dusk'], ['Torre Norte', 'Posto de Guarda', 'Reporte ao anoitecer']),
+    'archers': (["Archers' Loft", 'Count your', 'arrows twice'], ['Sótão dos Arqueiros', 'Conte suas', 'flechas duas vezes']),
+    'beacon': (['Beacon Room', 'Lit only on', "the Marshal's word"], ['Sala do Farol', 'Acesa só com a', 'palavra do Marechal']),
+    'lookout': (['Lookout', 'Do not lean', 'out'], ['Vigia', 'Não se', 'debruce']),
+    'observatory': (['Observatory', 'Mind the', 'lens'], ['Observatório', 'Cuidado com', 'a lente']),
+    'orrery': (['Orrery', 'Do not touch', 'the red planet'], ['Planetário', 'Não toque', 'no planeta vermelho']),
+    'mask_archive': (['Mask Archive', 'Four hundred', 'and seventeen'], ['Arquivo de Máscaras', 'Quatrocentas', 'e dezessete']),
+    'ossuary': (['Ossuary Tower', 'Bring your', 'own candle'], ['Torre do Ossuário', 'Traga sua', 'própria vela']),
+    'gatehouse': (['Gatehouse', 'Name, house,', 'and purpose'], ['Guarita', 'Nome, casa', 'e propósito']),
+    'winch': (['Winch Room', 'Oil to the left,', 'chains to the right'], ['Sala do Guincho', 'Óleo à esquerda,', 'correntes à direita']),
+    'sluice': (['Sluice', 'Keep it', 'closed'], ['Comporta', 'Mantenha', 'fechada']),
+    'cistern': (['The Cistern', 'Water level', 'is marked in', 'blood'], ['A Cisterna', 'O nível da água', 'é marcado em', 'sangue']),
+    'stacks': (['Stacks', 'Return what you', 'borrow'], ['Estantes', 'Devolva o que', 'tomar emprestado']),
+})
+BOOKS.update({
+    'beacon': ("Beacon Orders", 'Marshal Caius Vell', [
+        ('One fire for riders, two for the Hunters, three for the Countess herself. Nobody lights three. Nobody has lit three since the night the bell tower fell.',
+         'Uma fogueira para cavaleiros, duas para os Caçadores, três para a própria Condessa. Ninguém acende três. Ninguém acende três desde a noite em que o campanário caiu.'),
+    ]),
+    'watch': ("The Sergeant's Watch Log", 'Sergeant Pell', [
+        ('Dusk: nothing. Midnight: wolves on the ridge, forty at least, sitting. They do not howl. That is what I do not like.',
+         'Anoitecer: nada. Meia-noite: lobos na crista, quarenta ao menos, sentados. Não uivam. É isso que não me agrada.'),
+        ('Dawn: the wolves are gone and the snow under the north wall is trampled flat. Somebody has been counting our windows. I counted theirs back.',
+         'Amanhecer: os lobos se foram e a neve sob a muralha norte está pisoteada. Alguém tem contado nossas janelas. Contei as deles também.'),
+    ]),
+    'lens': ("Star Charts, Vol. IX", 'Lysander Crowe', [
+        ('Chart nine: the red star has left its house. I have drawn it three times and it is never where the third drawing puts it. The Countess has asked me to stop drawing.',
+         'Carta nove: a estrela vermelha deixou sua casa. Desenhei-a três vezes e ela nunca está onde o terceiro desenho a põe. A Condessa me pediu para parar de desenhar.'),
+        ('The lens fogs from the inside. I have wiped it with my sleeve every night for a year. It does not fog when she stands beside me.',
+         'A lente embaça por dentro. Limpei-a com a manga toda noite durante um ano. Ela não embaça quando ela está ao meu lado.'),
+    ]),
+    'archive': ("The Archive Index", 'Ines Marrow', [
+        ('Row one: the Mourners. Row two: the Magistrates. Row three: the ones who said no. Row four is empty. She says it is not empty, it is reserved.',
+         'Fileira um: os Enlutados. Fileira dois: os Magistrados. Fileira três: os que disseram não. A fileira quatro está vazia. Ela diz que não está vazia, está reservada.'),
+        ('Every mask is labelled with a name and a day. Mine is labelled with a name and no day. I have decided not to ask.',
+         'Cada máscara tem um nome e um dia. A minha tem um nome e nenhum dia. Decidi não perguntar.'),
+    ]),
+    'bones': ("The Ossuary Ledger", 'Brother Anselm', [
+        ('Shelf one: the servants who left. Shelf two: the guests who stayed. Shelf three: those who were not listed anywhere. I light a candle for each shelf and for none of the names.',
+         'Prateleira um: os criados que partiram. Prateleira dois: os convidados que ficaram. Prateleira três: os que não estavam listados em lugar nenhum. Acendo uma vela por prateleira e por nenhum dos nomes.'),
+    ]),
+    'gate': ("The Gatekeeper's Record", 'Dunmore the Younger', [
+        ('Admitted: a tinker, a priest, a girl who said she was lost. Refused: a tinker, a priest, a girl who said she was lost. They are the same people. I admit them in the morning and refuse them at night.',
+         'Admitidos: um funileiro, um padre, uma moça que disse estar perdida. Recusados: um funileiro, um padre, uma moça que disse estar perdida. São as mesmas pessoas. Admito-os de manhã e recuso-os à noite.'),
+    ]),
+    'winch': ("Notes on the Portcullis", 'Brenna Ashfall', [
+        ('The chain is good. The winch is good. The oil is for the murder holes and the lamp oil is for the lamps, and whoever mixed them up is welcome to the consequences.',
+         'A corrente é boa. O guincho é bom. O óleo é para os buracos de matar e o óleo de lamparina é para as lamparinas, e quem os misturou é bem-vindo às consequências.'),
+    ]),
+    'cistern': ("A Cistern Keeper's Notes", 'Hob Tillet', [
+        ('The water rises one hand a year and I do not know where it comes from. The sluice keeps it off the cells. The lanterns keep it off my mind.',
+         'A água sobe um palmo por ano e não sei de onde vem. A comporta a mantém longe das celas. As lanternas a mantêm longe da minha cabeça.'),
+        ('Something has been knocking on the east wall from the other side, twice, then once. I knocked back. It stopped. I am not sure that was the right answer.',
+         'Algo tem batido na parede leste, do outro lado, duas vezes, depois uma. Bati de volta. Parou. Não tenho certeza de que foi a resposta certa.'),
+    ]),
+    'diver': ("A Diver's Last Page", 'Unsigned', [
+        ('Third dive. The floor is not stone, it is brick, and under the brick there is a door. I have left my purse on the landing in case I do not come up. Whoever reads this: do not drink the water.',
+         'Terceiro mergulho. O fundo não é pedra, é tijolo, e sob o tijolo há uma porta. Deixei minha bolsa no cais caso eu não volte. Quem ler isto: não beba a água.'),
+    ]),
+})
 
 
 def keys():
