@@ -99,10 +99,21 @@ final class NemesisClient {
         });
   }
 
+  /**
+   * The vanilla boss bars take the top of the screen (from y 12, 19 pixels each); the plate sits below them instead of on top of their text.
+   * Every Dread boss in range carries a bar, so they are counted, as many as fit above the middle of the screen.
+   */
+  private static int bossBars(Minecraft mc) {
+    int n = 0;
+    for (var e : mc.level.entitiesForRendering())
+      if (e instanceof Dread.Boss b && b.isAlive() && b.distanceToSqr(mc.player) < 96 * 96) n++;
+    return n == 0 ? 0 : 6 + 19 * Math.min(n, 4);
+  }
+
   private static void strip(GuiGraphicsExtractor g, Minecraft mc, LivingEntity body) {
     var font = mc.font;
     int sw = mc.getWindow().getGuiScaledWidth();
-    int w = Math.min(210, sw - 24), x = (sw - w) / 2, y = 6;
+    int w = Math.min(210, sw - 24), x = (sw - w) / 2, y = 6 + bossBars(mc);
     String name = plate.name().getString();
     g.centeredText(font, Component.literal(UiKit.fit(font, name, w)), sw / 2, y, 0xffffe5b4);
     y += 11;

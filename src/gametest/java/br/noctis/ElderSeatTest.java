@@ -36,7 +36,7 @@ final class ElderSeatTest {
   static final Seat.Spec[] VAMPIRES = {Seat.MAREN, Seat.RADA, Seat.NAAMAH, Seat.STEINAR};
 
   private static void specs(GameTestHelper test) {
-    test.assertTrue(Seat.ALL.length == 9 && Seat.ofKind(1) == Seat.MAREN && Seat.ofKind(10) == Seat.RADA && Seat.ofKind(11) == Seat.NAAMAH && Seat.ofKind(12) == Seat.STEINAR && Seat.ofKind(2) == Seat.HRODULF && Seat.ofKind(3) == null, "Nine Elders by kind");
+    test.assertTrue(Seat.ALL.length == 13 && Seat.ofKind(1) == Seat.MAREN && Seat.ofKind(10) == Seat.RADA && Seat.ofKind(11) == Seat.NAAMAH && Seat.ofKind(12) == Seat.STEINAR && Seat.ofKind(2) == Seat.HRODULF && Seat.ofKind(3) == Seat.ALDRIC && Seat.ofKind(4) == null, "Thirteen Elders by kind");
     for (var s : VAMPIRES) {
       test.assertTrue(Seat.ofLine(s.line()) == s && Seat.ofFaction(s.faction()) == s && Seat.ofId(s.id()) == s, s.slug() + " is found by line, faction and id");
       test.assertTrue(Compact.obtainable(s.line()) && Foundry.item("tessera_" + s.id()) != null, s.slug() + " has a Tessera item");

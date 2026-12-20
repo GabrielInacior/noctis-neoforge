@@ -50,8 +50,14 @@ final class VaultShowcase {
     after(wait, () -> Showcase.run(mc, task));
   }
 
+  /** The toasts the setup earns, the chat and the title card are cleared two ticks before the frame so that they do not cover the room. */
   private static void shot(Minecraft mc, int wait, String id) {
-    after(wait, () -> {
+    after(Math.max(1, wait - 2), () -> {
+      mc.getToastManager().clear();
+      mc.gui.getChat().clearMessages(false);
+      mc.gui.clearTitles();
+    });
+    after(2, () -> {
       System.out.println("NOCTIS VAULT " + id + " screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
       Showcase.shot(mc, "vault_" + id);
     });

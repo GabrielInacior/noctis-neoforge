@@ -34,7 +34,7 @@ final class Foundry {
    */
   static final int[][] DEFENSE = {{2, 6, 5, 2}, {3, 8, 6, 3}, {4, 9, 7, 4}, {5, 10, 8, 5}, {5, 12, 9, 6}};
   static final float[] TOUGHNESS = {0f, 2f, 3f, 4.5f, 6f};
-  static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core", "trial_writ", "tessera_vesper", "tessera_strigoi", "tessera_lilin", "tessera_draugr", "cellar_key", "verdant_seal", "unpaid_writ", "heirloom_vesper", "heirloom_strigoi", "heirloom_lilin", "heirloom_draugr", "tessera_frost", "tessera_moonhowl", "tessera_bloodmaw", "tessera_thornhide", "tessera_bjorn", "heirloom_frost", "heirloom_moonhowl", "heirloom_bloodmaw", "heirloom_thornhide", "heirloom_bjorn"};
+  static final String[] MATERIALS = {"gehenite_ingot", "eclipse_shard", "primordial_core", "trial_writ", "tessera_vesper", "tessera_strigoi", "tessera_lilin", "tessera_draugr", "cellar_key", "verdant_seal", "unpaid_writ", "heirloom_vesper", "heirloom_strigoi", "heirloom_lilin", "heirloom_draugr", "tessera_frost", "tessera_moonhowl", "tessera_bloodmaw", "tessera_thornhide", "tessera_bjorn", "heirloom_frost", "heirloom_moonhowl", "heirloom_bloodmaw", "heirloom_thornhide", "heirloom_bjorn", "tessera_dawn", "tessera_gunwarden", "tessera_arcanum", "tessera_nightblade", "heirloom_dawn", "heirloom_gunwarden", "heirloom_arcanum", "heirloom_nightblade"};
   static final Map<String, DeferredItem<? extends Item>> items = new LinkedHashMap<>();
 
   static void register(IEventBus bus) {

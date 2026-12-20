@@ -1,0 +1,50 @@
+{
+ "id": "dorcas_pre",
+ "nodes": {
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_pre.come"
+  },
+  "quick": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_pre.quick"
+  },
+  "shot": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_pre.shot"
+  },
+  "start": {
+   "line": "noctis.dlg.dorcas_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:dorcas_parley",
+      "conscience:-1"
+     ],
+     "go": "shot",
+     "text": "noctis.dlg.dorcas_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "quick",
+     "text": "noctis.dlg.dorcas_pre.start.o2"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.dorcas_pre.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "dorcas",
+ "tags": [
+  "boss:dorcas",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

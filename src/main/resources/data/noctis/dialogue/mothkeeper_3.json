@@ -86,6 +86,7 @@
   "needs:flag:seen_mothkeeper_2",
   "needs:flag:mothkeeper_letter",
   "kind:limiar",
-  "trigger:enter_place"
+  "trigger:enter_place",
+  "wired:place"
  ]
 }

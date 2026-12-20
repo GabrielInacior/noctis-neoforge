@@ -312,7 +312,7 @@ public final class PactTest {
     for (String role : Denizens.ROLES)
       test.assertTrue(Noctis.class.getResource("/assets/noctis/rigs/npc_bjorn_" + role + ".json") != null, "Bjornheim NPC rig " + role);
     // The Elder: boss kind 9 has numbers, a rig, a lair marker and a full voice.
-    test.assertTrue(Dread.KINDS.length == 16 && Dread.LEVEL.length == Dread.KINDS.length && Dread.DAMAGE.length == Dread.KINDS.length, "Boss tables share one length");
+    test.assertTrue(Dread.KINDS.length == 19 && Dread.LEVEL.length == Dread.KINDS.length && Dread.DAMAGE.length == Dread.KINDS.length, "Boss tables share one length");
     // Every boss owns a signature attack that sits in every pool of every phase, and no two bosses share a pool.
     var poolSets = new java.util.HashSet<java.util.Set<Integer>>();
     for (int k = 0; k < Dread.KINDS.length; k++) {
@@ -328,7 +328,7 @@ public final class PactTest {
       test.assertTrue(Dread.KINDS[k].pools().length == 3, "Boss " + k + " has three phases");
       test.assertTrue(poolSets.add(all), "Boss " + k + " has its own pool");
       for (int j = k + 1; j < Dread.KINDS.length; j++) test.assertTrue(Dread.SIGNATURE[k] != Dread.SIGNATURE[j], "Signature " + k + "/" + j + " differs");
-      test.assertTrue(Dread.SIGNATURE[k] >= Dread.FEATHERS && Dread.SIGNATURE[k] <= Dread.BRIAR, "Signature of boss " + k);
+      test.assertTrue(Dread.SIGNATURE[k] >= Dread.FEATHERS && Dread.SIGNATURE[k] <= Dread.WHISTLE, "Signature of boss " + k);
     }
     test.assertTrue(Dread.WARN.length == Dread.SIGNATURE.length, "One warning per signature attack");
     test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_9")) == 9 && Dread.KINDS[9].rig().equals("boss_bjarnulf"), "Jarl lair marker");
@@ -487,6 +487,7 @@ public final class PactTest {
     VerdictTest.run(test);
     VaultTest.run(test);
     WolfSeatTest.run(test);
+    HunterSeatTest.run(test);
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     NemesisTest.run(test, p);

@@ -867,6 +867,49 @@ def boss(g, o):
         g.rect(4, 2, 11, 3, 'd')
         g.rect(6, 1, 9, 1, 'e')
         g.put(7, 9, 'g')
+    elif k == 'dorcas':  # a wide hat brim sticking out of the egg, yellow wildflowers in the band, a star badge
+        g.rect(3, 4, 12, 9, 's')
+        g.rect(4, 3, 11, 3, 's')
+        g.xr(0, 3, 15, 4, 'a')
+        g.rect(4, 1, 11, 2, 'a')
+        g.rect(4, 2, 11, 2, 'A')
+        g.put(5, 2, 'g')
+        g.put(8, 2, 'g')
+        g.put(10, 2, 'g')
+        for x in (5, 6, 9, 10):
+            g.put(x, 7, 'e')
+        g.rect(6, 9, 9, 9, 'S')
+        g.rect(3, 10, 12, 14, 'a')
+        g.put(5, 11, 'g')
+        g.put(5, 12, 'g')
+    elif k == 'quell':  # a scholar's cap, round teal spectacles, the first ring of the orrery behind his head
+        g.xr(2, 0, 13, 0, 'g')
+        g.xr(1, 1, 1, 6, 'g')
+        g.xr(14, 1, 14, 6, 'g')
+        g.rect(3, 4, 12, 9, 's')
+        g.rect(4, 3, 11, 3, 's')
+        g.rect(3, 2, 12, 3, 'a')
+        g.rect(5, 1, 10, 1, 'a')
+        g.rect(5, 6, 6, 7, 'g')
+        g.rect(9, 6, 10, 7, 'g')
+        g.put(7, 6, 'e')
+        g.put(8, 6, 'e')
+        g.rect(6, 9, 9, 9, 'S')
+        g.rect(3, 10, 12, 14, 'a')
+        g.rect(7, 10, 8, 14, 'A')
+    elif k == 'lamb':  # a flat cap pulled low, a mild forgettable face, a silver whistle on a cord
+        g.rect(3, 4, 12, 9, 's')
+        g.rect(4, 3, 11, 3, 's')
+        g.xr(3, 2, 12, 3, 'a')
+        g.xr(2, 4, 13, 4, 'A')
+        g.rect(4, 1, 11, 1, 'a')
+        for x in (5, 6, 9, 10):
+            g.put(x, 7, 'e')
+        g.rect(6, 9, 9, 9, 'S')
+        g.rect(3, 10, 12, 14, 'a')
+        g.rect(7, 10, 8, 10, 'W')
+        g.rect(7, 11, 8, 12, 'W')
+        g.put(7, 11, 'g')
     elif k == 'steinar':  # an iron-banded judge's cap and a gavel
         a_helm(g, dict(gorget=1))
         g.rect(3, 4, 12, 4, 'A')
@@ -1024,6 +1067,9 @@ SPEC = {
     'oona_who_answers': S('boss', '#3a4a78', '#d8e2f4', '#a8d8ff', k='oona'),
     'dagan_the_lean': S('boss', '#6a4a38', '#e0d4b4', '#ffa84a', k='dagan'),
     'hesper_rootbound': S('boss', '#4a3a2a', '#3e7a3a', '#8aff6a', k='hesper'),
+    'dorcas_reed': S('boss', '#6a5030', '#8a6a3c', '#ffd24a', k='dorcas'),
+    'magister_quell': S('boss', '#2c5a58', '#c8c0a0', '#6ff0e0', k='quell'),
+    'mister_lamb': S('boss', '#5a5a64', '#34343c', '#d8d8e8', k='lamb'),
 }
 # Folk (one egg per faction): the faction colour is the tunic, the headgear tells the factions apart
 FOLK = {

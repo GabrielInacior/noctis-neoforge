@@ -20,6 +20,10 @@ final class SeatText {
       case "dagan" -> T.tr("§6Dagan the Lean has set a second bowl on the flat stone, and it is not for the dog. Use him to speak.");
       case "hesper" -> T.tr("§6Hesper Rootbound has let a root lie still across the path, which is her way of saying come in. Use her to speak.");
       case "bjarnulf" -> T.tr("§6Jarl Bjarnulf has filled a second horn and set it on the board. He is expecting you. Use him to speak.");
+      case "aldric" -> T.tr("§6Grandmaster Aldric has laid two copies of the same sentence on the chapel table, side by side. He is expecting you. Use him to speak.");
+      case "dorcas" -> T.tr("§6Marshal Dorcas Reed is sitting on the sill of the north watch with her rifle across her knees. She has been expecting you since you were a dot on the road. Use her to speak.");
+      case "quell" -> T.tr("§6Magister Quell has set a second stool before the examination table and a clean sheet on it. He is expecting you. Use him to speak.");
+      case "lamb" -> T.tr("§6Mister Lamb is standing at the end of the corridor, which is where you would have looked last. He is expecting you. Use him to speak.");
       default -> T.tr("§6Countess Maren is expecting you. Use her to speak.");
     };
   }
@@ -35,6 +39,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cDagan the Lean has lifted his head. He has not eaten in a long while, and he knows what you smell of.");
       case "hesper" -> T.tr("§cHesper Rootbound has opened her eyes. Every root under the grove has turned toward you.");
       case "bjarnulf" -> T.tr("§cJarl Bjarnulf has put his horn down. His hall is on its feet, and the doors are barred behind you.");
+      case "aldric" -> T.tr("§cGrandmaster Aldric has read your name twice. The chapel doors close, and the knights of the Dawn Order draw.");
+      case "dorcas" -> T.tr("§cMarshal Dorcas Reed has seen you. The Spotters take the rails of the watch, and the lever of her rifle goes over.");
+      case "quell" -> T.tr("§cMagister Quell has set down his chalk. The rings of the orrery begin to turn, and the Arcanum is on its feet.");
+      case "lamb" -> T.tr("§cMister Lamb has stopped being pleasant. The Lookouts are at every door, and somebody, somewhere, whistles.");
       default -> T.tr("§cCountess Maren knows your face. Her House is awake.");
     };
   }
@@ -50,6 +58,10 @@ final class SeatText {
       case "dagan" -> T.tr("§dThe Pack is sent to hunt and has not come back. Dagan the Lean sleeps the sleep of the over-fed, with a glass tile tucked in his belt. Use him to lift it.");
       case "hesper" -> T.tr("§dThe wights stand rooted and still. Hesper Rootbound sleeps with her eyes closed under the bark, and a glass tile is held in the crook of a root. Use her to lift it.");
       case "bjarnulf" -> T.tr("§dThe hall has been sent to bed. Jarl Bjarnulf sleeps at the head of the board, and a glass tile lies in the dish before him. Use him to lift it.");
+      case "aldric" -> T.tr("§dThe knights stand down. Grandmaster Aldric sleeps in the front pew with a book on his chest, and a glass tile is pressed between its pages. Use him to lift it.");
+      case "dorcas" -> T.tr("§dThe Spotters sleep at their rails. Marshal Dorcas Reed sleeps sitting up, rifle across her knees, and a glass tile hangs from the chain at her belt. Use her to lift it.");
+      case "quell" -> T.tr("§dThe Arcanum sleeps over its desks. Magister Quell dozes at the examination table, and a glass tile lies under the sheet he never finished marking. Use him to lift it.");
+      case "lamb" -> T.tr("§dThe Lookouts sleep in their chairs. Mister Lamb sleeps with his cap over his eyes, and a glass tile is pinned under the whistle at his throat. Use him to lift it.");
       default -> T.tr("§dThe Court has been sent home. Countess Maren sleeps in her chair with a glass tile in her open hand. Use her to lift it.");
     };
   }
@@ -65,6 +77,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cThe Hunt of the Ashen Pack comes in behind him: %s. He has not fed, and he is looking at you.", names);
       case "hesper" -> T.tr("§cThe Root-wights of the grove rise: %s. Each one that stands is a heart a second to her.", names);
       case "bjarnulf" -> T.tr("§cThe Bjorn hearth-guard take the doors: %s. The fire answers only those who come to it.", names);
+      case "aldric" -> T.tr("§cThe knights of the Dawn Order close the chapel: %s. Each blow of yours is read before it lands.", names);
+      case "dorcas" -> T.tr("§cThe Spotters take the rails: %s. Every one that stands shortens her reload.", names);
+      case "quell" -> T.tr("§cThe magisters of the Arcanum rise at their desks: %s. The rings learn what you strike with.", names);
+      case "lamb" -> T.tr("§cThe Lookouts take the doors: %s. While they stand, a quick flurry is a loud one.", names);
       default -> T.tr("§cThe Court of Vesper stands with her: %s. Her ward holds while they live.", names);
     };
   }
@@ -80,6 +96,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cThe Hunt has not come. He is alone, and hungry, and quick.");
       case "hesper" -> T.tr("§cNo wight rises. She has nothing to feed her, and she cannot move.");
       case "bjarnulf" -> T.tr("§cThe hall is empty of guards. The fire has nobody to answer for.");
+      case "aldric" -> T.tr("§cNo knight answers. The chapel is quiet, and there is nobody to read for him but himself.");
+      case "dorcas" -> T.tr("§cNo Spotter stands at the rails. She reloads slowly and sees only what she aims at.");
+      case "quell" -> T.tr("§cNo magister rises. He teaches alone, and a lesson alone is a slow one.");
+      case "lamb" -> T.tr("§cNo Lookout stirs. Nobody counts your blows but him.");
       default -> T.tr("§cThe House has no one left to stand for her.");
     };
   }
@@ -95,6 +115,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cDagan the Lean sits up. He pats his belt once, and he does not look surprised.");
       case "hesper" -> T.tr("§cHesper Rootbound opens her eyes. The root is open, and nothing is in it.");
       case "bjarnulf" -> T.tr("§cJarl Bjarnulf wakes at the head of his board, and the dish before him is empty.");
+      case "aldric" -> T.tr("§cGrandmaster Aldric wakes in his pew. The book on his chest is open at a page he has not read twice.");
+      case "dorcas" -> T.tr("§cMarshal Dorcas Reed wakes with her hand already on the lever. Her belt is lighter by one glass tile.");
+      case "quell" -> T.tr("§cMagister Quell wakes with his chalk in his hand. The sheet under it has a gap where the tile was.");
+      case "lamb" -> T.tr("§cMister Lamb wakes and does not move. Under his cap, his eyes go to your hands, and then to your boots.");
       default -> T.tr("§cCountess Maren opens her eyes, and her hand is empty.");
     };
   }
@@ -110,6 +134,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cA hound begins to howl far off in the warren. Dagan the Lean will wake in ninety seconds, and your trail is a thing he can eat.");
       case "hesper" -> T.tr("§cThe whole grove leans, once, and settles. Hesper Rootbound will wake in ninety seconds, and every root remembers the step you took.");
       case "bjarnulf" -> T.tr("§cThe great horn sounds in the rafters. Jarl Bjarnulf will wake in ninety seconds, and the doors of his hold will be shut.");
+      case "aldric" -> T.tr("§cThe chapel bell rings itself, once. Grandmaster Aldric will wake in ninety seconds, and the knights will be at the doors.");
+      case "dorcas" -> T.tr("§cA rifle shot rings off the watch tower, a long way up. Marshal Dorcas Reed will wake in ninety seconds, and her Spotters will have the road.");
+      case "quell" -> T.tr("§cThe rings of the orrery chime, all three, out of step. Magister Quell will wake in ninety seconds, and he will have your measure.");
+      case "lamb" -> T.tr("§cA single note, high and thin, from somewhere in the building. Mister Lamb will wake in ninety seconds, and he will know every step you took.");
       default -> T.tr("§cA bell begins to ring somewhere under the manor. Countess Maren will wake in ninety seconds, and she will know who was in the room.");
     };
   }
@@ -125,6 +153,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cDagan the Lean has come out of the warren for what was taken. %s more nights before the Pack calls him in.", left);
       case "hesper" -> T.tr("§cHesper Rootbound has sent a root to find you. %s more nights before the grove lets it go.", left);
       case "bjarnulf" -> T.tr("§cJarl Bjarnulf has come for what was taken. %s more nights before the Hold gives it up.", left);
+      case "aldric" -> T.tr("§cGrandmaster Aldric has sent a knight to find you. %s more nights before the Order gives it up.", left);
+      case "dorcas" -> T.tr("§cMarshal Dorcas Reed has put your name on the board outside her office. %s more nights before she takes it down.", left);
+      case "quell" -> T.tr("§cMagister Quell has set you as the next problem. %s more nights before the Arcanum moves on.", left);
+      case "lamb" -> T.tr("§cMister Lamb has taken the contract for what was taken. %s more nights before he lets it lie.", left);
       default -> T.tr("§cCountess Maren has come for what was taken. %s more nights before the House gives it up.", left);
     };
   }
@@ -140,6 +172,10 @@ final class SeatText {
       case "dagan" -> T.tr("§cDagan the Lean comes for the last time. The Hunt is called in, and he goes without being fed.");
       case "hesper" -> T.tr("§cHesper Rootbound sends her last root. The grove is still.");
       case "bjarnulf" -> T.tr("§cJarl Bjarnulf comes for the last time. The Hold has nothing more to send.");
+      case "aldric" -> T.tr("§cGrandmaster Aldric sends his last knight. The Order has nothing more to read.");
+      case "dorcas" -> T.tr("§cMarshal Dorcas Reed rides out herself, the last of her posse. The board outside is blank.");
+      case "quell" -> T.tr("§cMagister Quell sends the last of his students. The problem is struck from the register.");
+      case "lamb" -> T.tr("§cMister Lamb comes himself, on the last night. Nobody will be sent after you after this.");
       default -> T.tr("§cCountess Maren comes for the last time. The House has nothing more to send.");
     };
   }
@@ -155,6 +191,10 @@ final class SeatText {
       case "dagan" -> why == 0 ? T.tr("§7The warren is shut. Dagan the Lean hunts only with those of the blood.") : why == 1 ? T.tr("§7Dagan the Lean eats with no one below Blood Level %s.", s.gate()) : T.tr("§7You hold what Dagan the Lean had to give.");
       case "hesper" -> why == 0 ? T.tr("§7The grove does not part. Hesper Rootbound is for those of the blood.") : why == 1 ? T.tr("§7Hesper Rootbound does not stir for anyone below Blood Level %s.", s.gate()) : T.tr("§7You hold what Hesper Rootbound had to give.");
       case "bjarnulf" -> why == 0 ? T.tr("§7The doors of the hall are barred. The hearth is for those of the blood.") : why == 1 ? T.tr("§7Jarl Bjarnulf feasts no one below Blood Level %s.", s.gate()) : T.tr("§7You hold what Jarl Bjarnulf had to give.");
+      case "aldric" -> why == 0 ? T.tr("§7The chapel doors are shut. The Order is for those of the blood.") : why == 1 ? T.tr("§7Grandmaster Aldric reads no one below Blood Level %s.", s.gate()) : T.tr("§7You hold what Grandmaster Aldric had to give.");
+      case "dorcas" -> why == 0 ? T.tr("§7The watch tower is shuttered. The Gunwardens are for those of the blood.") : why == 1 ? T.tr("§7Marshal Dorcas Reed deputises no one below Blood Level %s.", s.gate()) : T.tr("§7You hold what Marshal Dorcas Reed had to give.");
+      case "quell" -> why == 0 ? T.tr("§7The Arcanum does not admit you. It is for those of the blood.") : why == 1 ? T.tr("§7Magister Quell examines no one below Blood Level %s.", s.gate()) : T.tr("§7You hold what Magister Quell had to give.");
+      case "lamb" -> why == 0 ? T.tr("§7Nobody answers the door. The Nightblades are for those of the blood.") : why == 1 ? T.tr("§7Mister Lamb meets no one below Blood Level %s.", s.gate()) : T.tr("§7You hold what Mister Lamb had to give.");
       default -> why == 0 ? T.tr("§7Vesper Manor is quiet. This house is for those of the blood.") : why == 1 ? T.tr("§7Vesper Manor is quiet. The Countess receives no one below Blood Level %s.", s.gate()) : T.tr("§7Vesper Manor is quiet. You hold what the Countess had to give.");
     };
   }
@@ -170,6 +210,10 @@ final class SeatText {
       case "dagan" -> T.tr("§6Dagan the Lean falls in his own warren. The Ashen chart will remember whose hand it was.");
       case "hesper" -> T.tr("§6Hesper Rootbound falls in her own grove. The roots let go of the ground, one by one.");
       case "bjarnulf" -> T.tr("§6Jarl Bjarnulf falls at his own board. The chart of Bjornheim will remember whose hand it was.");
+      case "aldric" -> T.tr("§6Grandmaster Aldric falls in the pew he built. The chart of the Dawn Order will remember whose hand it was.");
+      case "dorcas" -> T.tr("§6Marshal Dorcas Reed falls on her own watch tower. The last Spotter takes off his hat, and nobody fires.");
+      case "quell" -> T.tr("§6Magister Quell falls across his own examination table. The Penitent chart will remember whose hand it was, and the rings go out.");
+      case "lamb" -> T.tr("§6Mister Lamb falls in the corridor. Nobody heard it, and that was how he would have wanted it.");
       default -> T.tr("§6Countess Maren falls in her own House. The chart of Vesper will remember whose hand it was.");
     };
   }
@@ -185,6 +229,10 @@ final class SeatText {
       case "dagan" -> T.tr("§6Dagan the Lean falls. %s will not forget who called him out.", clan);
       case "hesper" -> T.tr("§6Hesper Rootbound falls. The grove will not forget who called her out.");
       case "bjarnulf" -> T.tr("§6Jarl Bjarnulf falls. %s will not forget who called him here.", clan);
+      case "aldric" -> T.tr("§6Grandmaster Aldric falls. %s will not forget who called him out.", clan);
+      case "dorcas" -> T.tr("§6Marshal Dorcas Reed falls. The lodge of the Gunwardens will not forget who called her out.");
+      case "quell" -> T.tr("§6Magister Quell falls. %s will not forget who called him out.", clan);
+      case "lamb" -> T.tr("§6Mister Lamb falls. The lodge of the Nightblades will not forget who called him out.");
       default -> T.tr("§6Countess Maren falls. %s will not forget who called her here.", clan);
     };
   }

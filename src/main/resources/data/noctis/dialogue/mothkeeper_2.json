@@ -92,6 +92,7 @@
   "arc:2",
   "needs:flag:seen_mothkeeper_1",
   "kind:limiar",
-  "trigger:enter_place"
+  "trigger:enter_place",
+  "wired:place"
  ]
 }

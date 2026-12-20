@@ -473,7 +473,7 @@ final class SceneTalk {
     var sc = next;
     var boss = sc.tag("boss:");
     var who = sc.speaker().isEmpty() || sc.speaker().equals("npc") ? boss : sc.speaker();
-    return open(p, sc, null, Dialogue.characterName(who), factionId(sc.tag("faction:")), (player, node) -> {
+    boolean opened = open(p, sc, null, Dialogue.characterName(who), factionId(sc.tag("faction:")), (player, node) -> {
       var book = Quests.book(Quests.server(player), player);
       long t = player.level().getGameTime();
       var data = player.getPersistentData();
@@ -496,6 +496,15 @@ final class SceneTalk {
       }
       data.putLong("noctisSceneAt", t + 1200);
     });
+    // the Elder's body is gone or was never there: the frame shows the rig of the boss who is speaking, not a black panel
+    if (opened && !boss.isEmpty() && Dread.kindOfSlug(boss) >= 0) {
+      var held = SESSIONS.get(p.getUUID());
+      if (held != null) {
+        held.portrait = Dread.PORTRAIT_BASE - Dread.kindOfSlug(boss);
+        render(p, held);
+      }
+    }
+    return opened;
   }
 
   static boolean calm(ServerPlayer p) {
@@ -561,6 +570,12 @@ final class SceneTalk {
       data.remove("noctisLimiarSince");
       return false;
     }
+    return linger(p, now, null);
+  }
+
+  /** The lingering itself, with the biome decided by the caller (the tests, which have no Limiar to stand in) or read from the player's feet. */
+  static boolean linger(ServerPlayer p, long now, String where) {
+    var data = p.getPersistentData();
     long since = data.getLongOr("noctisLimiarSince", -1L);
     if (since < 0 || since > now) {
       data.putLong("noctisLimiarSince", now);
@@ -571,7 +586,7 @@ final class SceneTalk {
     data.putDouble("noctisLastX", p.getX());
     data.putDouble("noctisLastZ", p.getZ());
     if (!still || now - since < SETTLE || now < data.getLongOr("noctisPlaceNext", 0L) || busy(p) || !reachable(p) || !calm(p)) return false;
-    var biome = p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+    var biome = where != null ? where : p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
     var open = meetings(p, biome);
     if (open.isEmpty()) return false;
     var sc = open.get(p.getRandom().nextInt(open.size()));

@@ -157,7 +157,7 @@ final class Hall {
     SeatArena.init();
     Verdict.init();
     Vault.init();
-    Kin.init(); LimiarSeats.init();
+    Kin.init(); LodgeSeats.init();
   }
 
   /** An oath altar: faces the hall, and opens the conversation with its bloodline's Elder when used. */

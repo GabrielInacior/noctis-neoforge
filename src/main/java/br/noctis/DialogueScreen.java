@@ -233,7 +233,11 @@ final class DialogueScreen extends Screen {
     int px = x0 + 12, py = y0 + 12, pw = side, ph = Math.min(h - 24 - 58, side * 7 / 4);
     UiKit.panel(g, pact, 2, px, py, pw, ph);
     var mc = Minecraft.getInstance();
-    if (mc.level != null && view.entity() >= 0 && mc.level.getEntity(view.entity()) instanceof LivingEntity e && e.isAlive()) {
+    LivingEntity shown = null;
+    if (mc.level != null && view.entity() >= 0 && mc.level.getEntity(view.entity()) instanceof LivingEntity live && live.isAlive()) shown = live;
+    else if (mc.level != null && view.entity() <= Dread.PORTRAIT_BASE) shown = stand(mc, Dread.PORTRAIT_BASE - view.entity());
+    if (shown != null) {
+      var e = shown;
       int size = (int) ((ph - 16) / Math.max(1.6f, e.getBbHeight() + .25f));
       float lift = 0.0625f;
       if (e instanceof Hall.Manifest m) {
@@ -244,10 +248,36 @@ final class DialogueScreen extends Screen {
       }
       InventoryScreen.renderEntityInInventoryFollowsAngle(g, px + 4, py + 4, px + pw - 4, py + ph - 4, size, lift, -.25f, -.05f, e);
     }
+    else {
+      // a speaker with no body (a throne, a voice): a sigil of nested diamonds in the frame, not a black hole
+      int cx0 = px + pw / 2, cy0 = py + ph / 2;
+      for (int r = 8; r <= 28; r += 10)
+        for (int dy = -r; dy <= r; dy++) {
+          int dx = r - Math.abs(dy);
+          g.fill(cx0 + dx, cy0 + dy, cx0 + dx + 1, cy0 + dy + 1, 0xff9a7a4a);
+          g.fill(cx0 - dx - 1, cy0 + dy, cx0 - dx, cy0 + dy + 1, 0xff9a7a4a);
+        }
+      g.fill(cx0 - 1, cy0 - 1, cx0 + 1, cy0 + 1, 0xffe3ad66);
+    }
     int y = py + ph + 6, bottom = y0 + h - 10;
     y = block(g, TextFill.fill(view.name(), view.slots()), px, y, pw, bottom, GOLD);
     y = block(g, TextFill.fill(view.title(), view.slots()), px, y + 2, pw, bottom, TEXT);
     block(g, TextFill.fill(view.faction(), view.slots()), px, y + 2, pw, bottom, MUTED);
+  }
+
+  private static Dread.Boss stand;
+  private static int standKind = -1;
+
+  /** A boss of this kind that exists only for the portrait (never added to the level), for the scenes that are spoken after the Elder's body is gone. */
+  private static Dread.Boss stand(Minecraft mc, int kind) {
+    if (kind < 0 || kind >= Dread.KINDS.length) return null;
+    if (stand == null || stand.level() != mc.level || standKind != kind) {
+      stand = new Dread.Boss(Dread.BOSS.get(), mc.level);
+      stand.setKind(kind);
+      standKind = kind;
+    }
+    stand.tickCount = (int) (mc.level.getGameTime() & 0xffff);
+    return stand;
   }
 
   private static final java.util.Map<Integer, float[]> RIGS = new java.util.HashMap<>();

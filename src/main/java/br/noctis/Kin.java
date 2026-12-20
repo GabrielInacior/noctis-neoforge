@@ -32,6 +32,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Hesper, the Rootfast</b>: you are not thrown, and nothing slows you.
  *   <li><b>Bjarnulf, the Bear's Hour</b>: when a blow leaves you under a third of your health, the bear takes the hall for ten seconds:
  *       Strength II and four hearts of absorption. Once in ten minutes.
+ *   <li><b>Aldric, the Twice-Read Sentence</b>: the first blow any enemy lands on you after ten quiet seconds is read once and lands a third softer.
+ *   <li><b>Dorcas, the Patient Shot</b>: an arrow or bolt of yours that lands at least three seconds after your last one hits half again as hard.
+ *   <li><b>Quell, the Named Harm</b>: a kind of blow (blade, arrow, flame, blast, art) that has hurt you in the last twenty seconds lands a third softer the next time.
+ *   <li><b>Lamb, the Quiet Hand</b>: a blow struck at a creature that is not looking at you hits three-quarters harder again.
  * </ul>
  */
 final class Kin {
@@ -42,6 +46,9 @@ final class Kin {
   static final String WORD = "kinWord", OWES = "noctisOwes", OWER = "noctisOwer", ANSWER = "kinAnswer", HOUR = "kinHour";
   static final float COAT = .25f, ANSWERED = .33f;
   static final long ANSWER_TICKS = 60, HOUR_COOLDOWN = 12000;
+  static final String READ = "kinRead", NAMED = "kinNamed", NAMED_UNTIL = "kinNamedUntil", SHOT = "kinShot";
+  static final float READ_SOFT = .33f, NAMED_SOFT = .33f, PATIENT = .5f, QUIET = .75f;
+  static final long READ_QUIET = 200, NAMED_TICKS = 400, PATIENT_TICKS = 60;
   /** Heirlooms by line: the item id of what each Elder kept. */
   static final String[] HEIRLOOM = new String[Bloodline.LINES.length];
 
@@ -55,6 +62,10 @@ final class Kin {
     HEIRLOOM[Bloodline.BLOODMAW] = "heirloom_bloodmaw";
     HEIRLOOM[Bloodline.THORNHIDE] = "heirloom_thornhide";
     HEIRLOOM[Bloodline.BJORN] = "heirloom_bjorn";
+    HEIRLOOM[Bloodline.DAWN] = "heirloom_dawn";
+    HEIRLOOM[Bloodline.GUNWARDEN] = "heirloom_gunwarden";
+    HEIRLOOM[Bloodline.ARCANUM] = "heirloom_arcanum";
+    HEIRLOOM[Bloodline.NIGHTBLADE] = "heirloom_nightblade";
   }
 
   static void init() {
@@ -90,6 +101,10 @@ final class Kin {
       case Bloodline.BLOODMAW -> T.tr("§6The Lean Year • You do not starve: hunger never takes you below six drumsticks.");
       case Bloodline.THORNHIDE -> T.tr("§6The Rootfast • You are not thrown, and nothing slows you.");
       case Bloodline.BJORN -> T.tr("§6The Bear's Hour • A blow that leaves you under a third of your health lets the bear take the hall: Strength II and four hearts of absorption, once in ten minutes.");
+      case Bloodline.DAWN -> T.tr("§6The Twice-Read Sentence • The first blow an enemy lands on you after ten quiet seconds is read once, and lands a third softer.");
+      case Bloodline.GUNWARDEN -> T.tr("§6The Patient Shot • An arrow or bolt of yours that lands three seconds after your last one hits half again as hard.");
+      case Bloodline.ARCANUM -> T.tr("§6The Named Harm • A kind of blow that has hurt you in the last twenty seconds lands a third softer the next time.");
+      case Bloodline.NIGHTBLADE -> T.tr("§6The Quiet Hand • A blow struck at a creature that is not looking at you hits three-quarters harder again.");
       default -> net.minecraft.network.chat.Component.empty();
     };
   }
@@ -105,6 +120,25 @@ final class Kin {
       l.sendParticles(new DustParticleOptions(0xe0354f, 1.1f), who.getX(), who.getY() + 1, who.getZ(), 8, .3, .4, .3, 0);
     }
     if (kin(p, Bloodline.STRIGOI) && still(p)) e.setAmount(e.getAmount() * .7f);
+    if (kin(p, Bloodline.DAWN) && src.getEntity() instanceof LivingEntity who && who != p) {
+      long now = l.getGameTime();
+      if (now - who.getPersistentData().getLongOr(READ, -9999) > READ_QUIET) {
+        e.setAmount(e.getAmount() * (1 - READ_SOFT));
+        l.sendParticles(new DustParticleOptions(0xffd84a, 1f), p.getX(), p.getY() + 1.4, p.getZ(), 6, .3, .5, .3, 0);
+      }
+      who.getPersistentData().putLong(READ, now);
+    }
+    if (kin(p, Bloodline.ARCANUM)) {
+      int kind = HunterKit.kindOf(src);
+      long now = l.getGameTime();
+      var data = Noctis.data(p);
+      if (data.getIntOr(NAMED, 0) == kind && data.getLongOr(NAMED_UNTIL, 0) > now) {
+        e.setAmount(e.getAmount() * (1 - NAMED_SOFT));
+        l.sendParticles(new DustParticleOptions(HunterKit.HUES[kind], 1f), p.getX(), p.getY() + 1.4, p.getZ(), 6, .3, .5, .3, 0);
+      }
+      data.putInt(NAMED, kind);
+      data.putLong(NAMED_UNTIL, now + NAMED_TICKS);
+    }
     if (kin(p, Bloodline.FROST) && p.getHealth() < p.getMaxHealth() * .5f) e.setAmount(e.getAmount() * (1 - COAT));
     if (kin(p, Bloodline.MOONHOWL) && src.getEntity() instanceof LivingEntity && src.getEntity() != p) Noctis.data(p).putLong(ANSWER, l.getGameTime() + ANSWER_TICKS);
     if (kin(p, Bloodline.BJORN) && p.getHealth() - e.getAmount() < p.getMaxHealth() / 3f && p.getHealth() - e.getAmount() > 0 && l.getGameTime() >= Noctis.data(p).getLongOr(HOUR, 0)) {
@@ -139,6 +173,20 @@ final class Kin {
       Noctis.data(a).putLong(ANSWER, 0);
       e.setAmount(e.getAmount() * (1 + ANSWERED));
       al.sendParticles(ParticleTypes.END_ROD, e.getEntity().getX(), e.getEntity().getY() + 1.2, e.getEntity().getZ(), 8, .3, .4, .3, .05);
+    }
+    if (e.getSource().getEntity() instanceof ServerPlayer h && h.level() instanceof ServerLevel hl) {
+      long now = hl.getGameTime();
+      if (kin(h, Bloodline.GUNWARDEN) && e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)) {
+        if (now - Noctis.data(h).getLongOr(SHOT, -9999) >= PATIENT_TICKS) {
+          e.setAmount(e.getAmount() * (1 + PATIENT));
+          hl.sendParticles(ParticleTypes.CRIT, e.getEntity().getX(), e.getEntity().getY() + 1.2, e.getEntity().getZ(), 8, .3, .4, .3, .1);
+        }
+        Noctis.data(h).putLong(SHOT, now);
+      }
+      if (kin(h, Bloodline.NIGHTBLADE) && e.getSource().getDirectEntity() == h && e.getEntity() instanceof net.minecraft.world.entity.Mob m && m.getTarget() != h) {
+        e.setAmount(e.getAmount() * (1 + QUIET));
+        hl.sendParticles(ParticleTypes.SMOKE, m.getX(), m.getY() + 1.2, m.getZ(), 6, .2, .4, .2, .02);
+      }
     }
     if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !kin(p, Bloodline.DRAUGR) || !(p.level() instanceof ServerLevel l)) return;
     var t = e.getEntity();

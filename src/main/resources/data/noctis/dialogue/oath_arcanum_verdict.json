@@ -1,0 +1,66 @@
+{
+ "id": "oath_arcanum_verdict",
+ "nodes": {
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.oath_arcanum_verdict.later"
+  },
+  "secret": {
+   "end": true,
+   "line": "noctis.dlg.oath_arcanum_verdict.secret"
+  },
+  "start": {
+   "line": "noctis.dlg.oath_arcanum_verdict.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.oath_arcanum_verdict.start.o1.confirm",
+     "do": [
+      "verdict:kill"
+     ],
+     "go": "take",
+     "text": "noctis.dlg.oath_arcanum_verdict.start.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.oath_arcanum_verdict.start.o2.confirm",
+     "do": [
+      "verdict:betray"
+     ],
+     "go": "secret",
+     "text": "noctis.dlg.oath_arcanum_verdict.start.o2",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.oath_arcanum_verdict.start.o3.confirm",
+     "do": [
+      "verdict:befriend"
+     ],
+     "go": "want",
+     "text": "noctis.dlg.oath_arcanum_verdict.start.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "later",
+     "text": "noctis.dlg.oath_arcanum_verdict.start.o4"
+    }
+   ]
+  },
+  "take": {
+   "end": true,
+   "line": "noctis.dlg.oath_arcanum_verdict.take"
+  },
+  "want": {
+   "end": true,
+   "line": "noctis.dlg.oath_arcanum_verdict.want"
+  }
+ },
+ "speaker": "quell",
+ "tags": [
+  "char:quell",
+  "line:arcanum",
+  "kind:oath",
+  "trigger:oath",
+  "lore",
+  "phase:verdict"
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "dorcas_audience",
+ "nodes": {
+  "arrow": {
+   "line": "noctis.dlg.dorcas_audience.arrow",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:arrow*1",
+      "bond:gunwarden:2"
+     ],
+     "go": "owed",
+     "text": "noctis.dlg.dorcas_audience.arrow.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.dorcas_audience.arrow.o2"
+    }
+   ]
+  },
+  "draw": {
+   "line": "noctis.dlg.dorcas_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.dorcas_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.dorcas_audience.draw.o2"
+    }
+   ]
+  },
+  "flowers": {
+   "line": "noctis.dlg.dorcas_audience.flowers",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.dorcas_audience.flowers.o1"
+    },
+    {
+     "do": [
+      "bond:gunwarden:1"
+     ],
+     "go": "wait",
+     "text": "noctis.dlg.dorcas_audience.flowers.o2"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.dorcas_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.dorcas_audience.gift.o1"
+    }
+   ]
+  },
+  "owed": {
+   "line": "noctis.dlg.dorcas_audience.owed",
+   "options": [
+    {
+     "do": [
+      "flag:gunwarden_owed",
+      "bond:gunwarden:3",
+      "tessera:gunwarden:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.dorcas_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.dorcas_audience.owed.o2"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.dorcas_audience.owed.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.dorcas_audience.start",
+   "options": [
+    {
+     "do": [
+      "bond:gunwarden:1"
+     ],
+     "go": "wait",
+     "text": "noctis.dlg.dorcas_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.dorcas_audience.start.o2"
+    },
+    {
+     "go": "arrow",
+     "if": [
+      "flag:compact_gunwarden_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dorcas_audience.start.o3",
+     "why": "noctis.dlg.dorcas_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_gunwarden_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dorcas_audience.start.o4",
+     "why": "noctis.dlg.dorcas_audience.start.o4.why"
+    }
+   ]
+  },
+  "tea": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_audience.tea"
+  },
+  "wait": {
+   "line": "noctis.dlg.dorcas_audience.wait",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.dorcas_audience.wait.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.dorcas_audience.wait.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "want": {
+   "line": "noctis.dlg.dorcas_audience.want",
+   "options": [
+    {
+     "go": "flowers",
+     "text": "noctis.dlg.dorcas_audience.want.o1"
+    },
+    {
+     "go": "draw",
+     "text": "noctis.dlg.dorcas_audience.want.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:honey_bottle*1",
+      "lull"
+     ],
+     "go": "tea",
+     "text": "noctis.dlg.dorcas_audience.want.o3",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.dorcas_audience.want.o4"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_audience.wrong"
+  }
+ },
+ "speaker": "dorcas",
+ "tags": [
+  "char:dorcas",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

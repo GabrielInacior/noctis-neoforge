@@ -1,0 +1,51 @@
+{
+ "id": "quell_pre",
+ "nodes": {
+  "answer": {
+   "end": true,
+   "line": "noctis.dlg.quell_pre.answer"
+  },
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.quell_pre.come"
+  },
+  "start": {
+   "line": "noctis.dlg.quell_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:quell_parley",
+      "conscience:-1"
+     ],
+     "go": "answer",
+     "text": "noctis.dlg.quell_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "vary",
+     "text": "noctis.dlg.quell_pre.start.o2"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.quell_pre.start.o3"
+    }
+   ]
+  },
+  "vary": {
+   "end": true,
+   "line": "noctis.dlg.quell_pre.vary"
+  }
+ },
+ "speaker": "quell",
+ "tags": [
+  "faction:penitent",
+  "boss:quell",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

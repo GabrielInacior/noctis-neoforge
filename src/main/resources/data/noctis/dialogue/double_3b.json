@@ -94,6 +94,7 @@
   "needs:flag:seen_double_1",
   "needs:flag:double_broken",
   "kind:limiar",
-  "trigger:enter_place"
+  "trigger:enter_place",
+  "wired:place"
  ]
 }

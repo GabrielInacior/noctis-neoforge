@@ -327,6 +327,87 @@ def draugr_face(c):
     c.put(7, 6, 'e').put(8, 8, 'e').put(7, 9, 'e').put(10, 6, 'f')
 
 
+def dawn_face(c):
+    """Aldric: an open book, and above it one small sun that is read twice (a second, fainter sun under the first)."""
+    c.rect(4, 8, 7, 11, 'c').rect(8, 8, 11, 11, 'd').rect(7, 8, 8, 11, 'b').rect(4, 8, 11, 8, 'e')
+    for y in (9, 10):
+        c.rect(5, y, 6, y, 'f').rect(9, y, 10, y, 'f')
+    c.rect(7, 3, 8, 4, 'f').put(6, 3, 'e').put(9, 3, 'e').put(7, 2, 'e').put(8, 2, 'e').put(7, 5, 'e').put(8, 5, 'e')
+    c.put(10, 6, 'a').put(5, 6, 'a')
+
+
+def gunwarden_face(c):
+    """Dorcas: a star of six points and a single round bullet at its heart; one right shot."""
+    for x, y in ((7, 3), (8, 3), (7, 4), (8, 4), (6, 5), (9, 5), (4, 6), (11, 6), (5, 7), (10, 7), (5, 9), (10, 9), (4, 10), (11, 10), (6, 8), (9, 8)):
+        c.put(x, y, 'c')
+    c.rect(6, 6, 9, 9, 'd').rect(7, 5, 8, 10, 'd').rect(7, 6, 8, 9, 'f').put(7, 6, 'e')
+    c.put(7, 11, 'c').put(8, 11, 'c')
+
+
+def arcanum_face(c):
+    """Quell: three crossed rings and a bright point at the middle; the examiner's orrery."""
+    for x, y in ((6, 4), (7, 4), (8, 4), (9, 4), (5, 5), (10, 5), (4, 6), (11, 6), (4, 7), (11, 7), (5, 8), (10, 8), (6, 9), (7, 9), (8, 9), (9, 9)):
+        c.put(x, y, 'c')
+    for y in range(3, 11):
+        if y not in (6, 7): c.put(7, y, 'd')
+    for x in range(4, 12):
+        if x not in (7, 8): c.put(x, 7, 'd')
+    c.rect(7, 6, 8, 7, 'f').put(7, 6, 'e')
+
+
+def nightblade_face(c):
+    """Lamb: a curved short knife laid across a whistle, and nothing else on the tile; it is a quiet tile."""
+    for i in range(6):
+        c.put(4 + i, 10 - i, 'e')
+    c.put(9, 5, 'f').put(10, 4, 'f').put(5, 10, 'd').put(4, 11, 'c')
+    c.rect(7, 9, 10, 10, 'c').put(11, 10, 'c').put(11, 9, 'd').put(8, 9, 'f').put(9, 9, 'f')
+
+
+def heirloom_dawn():
+    """Alys Marrable's letter: a folded sheet closed with a seal of gold wax, and across the front two gold ticks, one under the other."""
+    c = Canvas()
+    c.rect(2, 3, 13, 12, '4').rect(2, 3, 13, 3, '5').rect(2, 12, 13, 12, '2').rect(13, 3, 13, 12, '3').rect(2, 3, 2, 12, '5')
+    for i in range(6):
+        c.put(3 + i, 4 + i // 2 * 1, '3')
+        c.put(12 - i, 4 + i // 2 * 1, '3')
+    c.put(7, 7, 'e').put(8, 7, 'e').put(7, 8, 'd').put(8, 8, 'd').put(6, 7, 'f').put(9, 8, 'c')
+    c.put(4, 10, 'd').put(5, 10, 'd').put(6, 10, 'd').put(4, 11, 'c').put(5, 11, 'c').put(6, 11, 'c')
+    return c.outline().rows()
+
+
+def heirloom_gunwarden():
+    """Dorcas's silver ball on its chain: a round silver bead the size of a thumb, a loop of chain and the ring it hangs from."""
+    c = Canvas()
+    c.disc(8, 10, 3.8, '4').disc(8, 10, 3.0, '5')
+    c.put(6, 8, 'f').put(7, 8, 'f').put(6, 9, 'e').put(10, 12, '2').put(9, 13, '2').put(8, 13, '3')
+    for x, y in ((8, 6), (8, 5), (9, 4), (8, 3), (7, 2), (8, 1)):
+        c.put(x, y, 'c')
+    c.rect(7, 0, 9, 0, 'd').put(6, 1, 'd').put(10, 1, 'd')
+    return c.outline().rows()
+
+
+def heirloom_arcanum():
+    """Quell's exam slate: a small dark slate in a wooden frame with a chalk circle drawn on it and the question mark left open."""
+    c = Canvas()
+    c.rect(2, 2, 13, 13, '3').rect(2, 2, 13, 2, '5').rect(2, 2, 2, 13, '4').rect(13, 3, 13, 13, '2').rect(2, 13, 13, 13, '1')
+    c.rect(3, 3, 12, 12, '1')
+    for x, y in ((6, 5), (7, 5), (8, 5), (9, 5), (5, 6), (10, 6), (5, 7), (10, 7), (5, 8), (10, 8), (6, 9), (7, 9), (8, 9), (9, 9)):
+        c.put(x, y, 'f')
+    c.put(7, 6, 'e').put(8, 6, 'e').put(8, 7, 'e').put(7, 8, 'e').put(7, 11, 'e').put(12, 12, 'c')
+    return c.outline().rows()
+
+
+def heirloom_nightblade():
+    """Lamb's whistle: a plain tin whistle on a loop of grey cord, one bright note-mark beside it that nobody else could hear."""
+    c = Canvas()
+    for x, y in ((4, 1), (3, 2), (3, 3), (4, 4), (5, 4), (11, 1), (12, 2), (12, 3), (11, 4), (10, 4)):
+        c.put(x, y, '3')
+    c.rect(4, 6, 11, 9, '4').rect(4, 6, 11, 6, '5').rect(4, 9, 11, 9, '2').rect(11, 6, 12, 8, '3').put(5, 7, '1').put(6, 7, '1').put(8, 7, '2')
+    c.put(5, 5, '3').put(6, 5, '3').put(4, 5, '3')
+    c.put(13, 11, 'd').put(14, 10, 'e').put(14, 11, 'e').put(13, 12, 'c').put(14, 13, 'c')
+    return c.outline().rows()
+
+
 def cellar_key():
     """The key to Baba Rada's cellar: an iron bow with a root grown through it, a long shaft and two wards."""
     c = Canvas()
@@ -386,6 +467,14 @@ ITEMS = {
     'heirloom_bloodmaw': ("Dagan's Second Bowl", 'A Segunda Tigela de Dagan'),
     'heirloom_thornhide': ("Hesper's Water Jar", 'Jarra d\'\u00c1gua de Hesper'),
     'heirloom_bjorn': ("Bjarnulf's Horn", 'Corno de Bjarnulf'),
+    'tessera_dawn': ('Tessera of the Dawn Order', 'Tessera da Ordem da Alvorada'),
+    'tessera_gunwarden': ('Tessera of the Gunwardens', 'Tessera dos Gunwardens'),
+    'tessera_arcanum': ('Tessera of the Arcanum', 'Tessera do Arcanum'),
+    'tessera_nightblade': ('Tessera of the Nightblades', 'Tessera dos Nightblades'),
+    'heirloom_dawn': ("Alys Marrable's Letter", 'Carta de Alys Marrable'),
+    'heirloom_gunwarden': ("Dorcas's Silver Ball", 'Bola de Prata de Dorcas'),
+    'heirloom_arcanum': ("Quell's Exam Slate", 'Lousa de Prova de Quell'),
+    'heirloom_nightblade': ("Lamb's Whistle", 'Apito de Lamb'),
 }
 
 
@@ -416,7 +505,11 @@ def main():
               'tessera_bjorn': draw(tile(bjorn_face), 'copper', 'bone'),
               'heirloom_frost': draw(heirloom_frost(), 'moon', 'snow'), 'heirloom_moonhowl': draw(heirloom_moonhowl(), 'tan', 'moon'),
               'heirloom_bloodmaw': draw(heirloom_bloodmaw(), 'wood', 'rust'), 'heirloom_thornhide': draw(heirloom_thornhide(), 'tan', 'moss'),
-              'heirloom_bjorn': draw(heirloom_bjorn(), 'bone', 'gold')}
+              'heirloom_bjorn': draw(heirloom_bjorn(), 'bone', 'gold'),
+              'tessera_dawn': draw(tile(dawn_face), 'gold', 'parch'), 'tessera_gunwarden': draw(tile(gunwarden_face), 'steel', 'silver'),
+              'tessera_arcanum': draw(tile(arcanum_face), 'nightblue', 'moss'), 'tessera_nightblade': draw(tile(nightblade_face), 'pewter', 'silver'),
+              'heirloom_dawn': draw(heirloom_dawn(), 'parch', 'gold'), 'heirloom_gunwarden': draw(heirloom_gunwarden(), 'steel', 'silver'),
+              'heirloom_arcanum': draw(heirloom_arcanum(), 'wood', 'bone'), 'heirloom_nightblade': draw(heirloom_nightblade(), 'pewter', 'moon')}
     for id, im in images.items():
         save('item', id, im)
         item(id, *ITEMS[id])

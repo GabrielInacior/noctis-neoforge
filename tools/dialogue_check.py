@@ -41,7 +41,7 @@ FAMILIES = ['hunt', 'rivalry', 'succession', 'defence', 'amends', 'bounty', 'sup
 FACTIONS = ['vesper', 'frostfang', 'dawn', 'thorns', 'pale', 'cinder', 'ashen', 'penitent', 'bjorn']
 PACT_TONES = ['house', 'pack', 'order']
 BOSSES = ['gorged_one', 'dagan', 'oona', 'hesper', 'fenrath', 'kael', 'maren', 'hrodulf', 'aldric', 'bjarnulf', 'lysenne', 'skoll', 'morrow', 'vharn', 'nyx',
-          'ilyra', 'vael', 'sareth', 'seraph', 'rada', 'naamah', 'steinar']
+          'ilyra', 'vael', 'sareth', 'seraph', 'rada', 'naamah', 'steinar', 'dorcas', 'quell', 'lamb']
 BASE_SPEAKERS = {'giver', 'npc', 'nemesis', 'narrator', 'player'}
 # Ripples the engine handles by name; set_<flag> and clear_<flag> are generic (the engine sets or clears the named flag).
 KNOWN_RIPPLES = {'nemesis_returns', 'succession_resolves', 'witness_talks', 'young_remember'}

@@ -100,6 +100,7 @@ final class SeatKit {
   static void began(Boss b, ServerLevel l) {
     var s = Seat.of(b);
     WolfKit.began(b);
+    HunterKit.began(b);
     if (s == Seat.RADA) {
       b.getPersistentData().putInt(BURIED, 0);
       b.getPersistentData().putInt(UNTIL, b.tickCount + 90);

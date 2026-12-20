@@ -51,7 +51,7 @@ RUMOURS = {
     'moths_lamp': ('Leave a lamp burning for your dead and count the moths. One more than yesterday means they got your message.', 'Deixe uma lamparina acesa para os seus mortos e conte as mariposas. Uma a mais do que ontem quer dizer que o recado chegou.'),
 }
 
-L = ['kind:limiar', 'trigger:enter_place']
+L = ['kind:limiar', 'trigger:enter_place', 'wired:place']  # SceneTalk.wander/linger opens them by biome (HAUNTS)
 
 # ------------------------------------------------------------------ the Ferryman
 SCENES.append(S('ferryman_1', 'ferryman', {

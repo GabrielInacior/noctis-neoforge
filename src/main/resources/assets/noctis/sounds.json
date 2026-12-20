@@ -5214,5 +5214,95 @@
     "sounds": [
       "noctis:lord/15.warning_1"
     ]
+  },
+  "lord.16.spawn": {
+    "subtitle": "subtitles.noctis.lord.16.spawn",
+    "sounds": [
+      "noctis:lord/16.spawn_1"
+    ]
+  },
+  "lord.16.ambient": {
+    "subtitle": "subtitles.noctis.lord.16.ambient",
+    "sounds": [
+      "noctis:lord/16.ambient_1"
+    ]
+  },
+  "lord.16.hurt": {
+    "subtitle": "subtitles.noctis.lord.16.hurt",
+    "sounds": [
+      "noctis:lord/16.hurt_1"
+    ]
+  },
+  "lord.16.death": {
+    "subtitle": "subtitles.noctis.lord.16.death",
+    "sounds": [
+      "noctis:lord/16.death_1"
+    ]
+  },
+  "lord.16.warning": {
+    "subtitle": "subtitles.noctis.lord.16.warning",
+    "sounds": [
+      "noctis:lord/16.warning_1"
+    ]
+  },
+  "lord.17.spawn": {
+    "subtitle": "subtitles.noctis.lord.17.spawn",
+    "sounds": [
+      "noctis:lord/17.spawn_1"
+    ]
+  },
+  "lord.17.ambient": {
+    "subtitle": "subtitles.noctis.lord.17.ambient",
+    "sounds": [
+      "noctis:lord/17.ambient_1"
+    ]
+  },
+  "lord.17.hurt": {
+    "subtitle": "subtitles.noctis.lord.17.hurt",
+    "sounds": [
+      "noctis:lord/17.hurt_1"
+    ]
+  },
+  "lord.17.death": {
+    "subtitle": "subtitles.noctis.lord.17.death",
+    "sounds": [
+      "noctis:lord/17.death_1"
+    ]
+  },
+  "lord.17.warning": {
+    "subtitle": "subtitles.noctis.lord.17.warning",
+    "sounds": [
+      "noctis:lord/17.warning_1"
+    ]
+  },
+  "lord.18.spawn": {
+    "subtitle": "subtitles.noctis.lord.18.spawn",
+    "sounds": [
+      "noctis:lord/18.spawn_1"
+    ]
+  },
+  "lord.18.ambient": {
+    "subtitle": "subtitles.noctis.lord.18.ambient",
+    "sounds": [
+      "noctis:lord/18.ambient_1"
+    ]
+  },
+  "lord.18.hurt": {
+    "subtitle": "subtitles.noctis.lord.18.hurt",
+    "sounds": [
+      "noctis:lord/18.hurt_1"
+    ]
+  },
+  "lord.18.death": {
+    "subtitle": "subtitles.noctis.lord.18.death",
+    "sounds": [
+      "noctis:lord/18.death_1"
+    ]
+  },
+  "lord.18.warning": {
+    "subtitle": "subtitles.noctis.lord.18.warning",
+    "sounds": [
+      "noctis:lord/18.warning_1"
+    ]
   }
 }

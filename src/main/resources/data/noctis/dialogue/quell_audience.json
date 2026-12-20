@@ -1,0 +1,218 @@
+{
+ "id": "quell_audience",
+ "nodes": {
+  "bad": {
+   "end": true,
+   "line": "noctis.dlg.quell_audience.bad"
+  },
+  "draw": {
+   "line": "noctis.dlg.quell_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.quell_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.quell_audience.draw.o2"
+    }
+   ]
+  },
+  "exam": {
+   "line": "noctis.dlg.quell_audience.exam",
+   "options": [
+    {
+     "do": [
+      "esteem:penitent:+4"
+     ],
+     "go": "good",
+     "text": "noctis.dlg.quell_audience.exam.o1"
+    },
+    {
+     "do": [
+      "esteem:penitent:-6",
+      "conscience:+1"
+     ],
+     "go": "bad",
+     "text": "noctis.dlg.quell_audience.exam.o2"
+    },
+    {
+     "do": [
+      "esteem:penitent:+4"
+     ],
+     "go": "good",
+     "text": "noctis.dlg.quell_audience.exam.o3"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.quell_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.quell_audience.gift.o1"
+    }
+   ]
+  },
+  "good": {
+   "end": true,
+   "line": "noctis.dlg.quell_audience.good"
+  },
+  "hid": {
+   "line": "noctis.dlg.quell_audience.hid",
+   "options": [
+    {
+     "do": [
+      "bond:arcanum:1",
+      "esteem:penitent:+5"
+     ],
+     "go": "exam",
+     "text": "noctis.dlg.quell_audience.hid.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.quell_audience.hid.o2"
+    }
+   ]
+  },
+  "ink": {
+   "end": true,
+   "line": "noctis.dlg.quell_audience.ink"
+  },
+  "owed": {
+   "line": "noctis.dlg.quell_audience.owed",
+   "options": [
+    {
+     "do": [
+      "flag:quell_owed",
+      "bond:arcanum:3",
+      "tessera:arcanum:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.quell_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:penitent:-4"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.quell_audience.owed.o2"
+    },
+    {
+     "do": [
+      "esteem:penitent:-8"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.quell_audience.owed.o3"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.quell_audience.start",
+   "options": [
+    {
+     "do": [
+      "bond:arcanum:1",
+      "esteem:penitent:+5"
+     ],
+     "go": "exam",
+     "text": "noctis.dlg.quell_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.quell_audience.start.o2"
+    },
+    {
+     "go": "word",
+     "if": [
+      "flag:compact_arcanum_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.quell_audience.start.o3",
+     "why": "noctis.dlg.quell_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_arcanum_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.quell_audience.start.o4",
+     "why": "noctis.dlg.quell_audience.start.o4.why"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.quell_audience.want",
+   "options": [
+    {
+     "go": "hid",
+     "text": "noctis.dlg.quell_audience.want.o1"
+    },
+    {
+     "go": "draw",
+     "text": "noctis.dlg.quell_audience.want.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:ink_sac*2",
+      "lull"
+     ],
+     "go": "ink",
+     "text": "noctis.dlg.quell_audience.want.o3",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.quell_audience.want.o4"
+    }
+   ]
+  },
+  "word": {
+   "line": "noctis.dlg.quell_audience.word",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:book*1",
+      "bond:arcanum:2",
+      "esteem:penitent:+6"
+     ],
+     "go": "wordgood",
+     "text": "noctis.dlg.quell_audience.word.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.quell_audience.word.o2"
+    }
+   ]
+  },
+  "wordgood": {
+   "end": true,
+   "line": "noctis.dlg.quell_audience.wordgood"
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.quell_audience.wrong"
+  }
+ },
+ "speaker": "quell",
+ "tags": [
+  "char:quell",
+  "faction:penitent",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}
