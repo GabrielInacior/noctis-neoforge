@@ -197,6 +197,32 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13c (20/12/2026): flesh, bone and organic (Implemented, Observed on sheets and in game)
+
+Owner direction: compare every texture of the family with vanilla one by one (bone_block, netherrack, nether wart, sculk, dripstone, honeycomb, coral) with my own eyes at 8x, 1:1 and as a 3x3 wall. `python tools/tex13_flesh.py [--out DIR] [name ...]` rewrites the 14 faces below; vanilla's bone block is four near tones in vertical bands, so the new bone faces are calm (two to four tones, one pixel joint, light from the upper left) and their identity is structure, not speckle.
+
+| Face | Counterpart | Structure | Verdict by eye |
+|---|---|---|---|
+| bone_mass | bone_block side | three tall ivory plates, ragged 1 px sutures | clean, reads as birch bark in game (weak) |
+| bone_mass_top | bone_block top | sutures across, lit rim and a ring | OK |
+| marrow_block | honeycomb, sandstone | five wavy butter ribbons | clean, reads as sandstone strata (weak) |
+| decor_bone | bone_block side | herringbone splints, lit edge, body, shade, gap | OK, loud as a wall |
+| gore_bone | bone_block side | long fine streaks, one blood run, for 1.5 to 3 px bars | OK |
+| gore_bone_charred | bone_block side | the same bone burnt in a ragged band, seamless | OK |
+| gore_flesh | nether wart, netherrack | raw muscle bands, one fat streak (no model uses it) | OK |
+| sinew_block_top | hay top, log top | octagonal rings of a wound tendon | clean, reads as a button (weak) |
+| wolf_skull_front, wolf_skull_snout | bone_block side | the face window of the trophy (x5..11 y4..10) and totem (y4..8): brow, blue sockets, nostril, teeth | OK on the sheet, tiny in game |
+| wolf_skull_plaque | spruce planks | three dark-oak boards of 5, 6, 5 px | OK |
+| scattered_bones | bone_block side | femur, rib arc, skull, soft ground shadow | OK, reads at once from above |
+| crypt_bones | netherrack | heap on dark earth: rib, two skulls, femur | OK |
+| skull_pile | bone_block side | three offset rows of skulls, jaw under the next row | OK, busy up close |
+
+Tried and dropped: Voronoi plates with bevel (read as paving), tall Voronoi plates (reptile skin), a bundle of shafts with knuckles (basket weave), nine cut shafts for the top (a perforated panel), pink bundle cells for the tendon top (cobble), lumpy marrow (tan cobble).
+
+Left alone (OK by eye): bone_stalactite, bone_stalagmite, flesh_growth, flesh_stalagmite, rib_bones, skull_spike, marrowlight, crypt_skull, crypt_bone_frame, skeleton_remains, vertebra_block, vertebra_block_top, ossuary_wall, bone_totem_pole, flesh_block, sinew_block, veined_flesh (weak: same bulge generator as flesh_block).
+
+Sheets: `docs/gallery/round13-flesh-bone-before-after-1..2.png` (before = 8be73164, now, vanilla); in game `docs/gallery/round13-flesh-ingame-1..3.png`.
+
 ## Round 13b (20/12/2026): ten planks redrawn after a critic review (Implemented, Observed on sheets and in game)
 
 Critic verdicts: bonewood bad, ghostwood bad, mournwood bad, decor_sable bad; thornwood, frostpine, rimewood, decor_oak, decor_mahogany, salon_plank_rough weak. My eye agreed on all ten (noise at 16 px, stripes, repeated accents, three woods on one stave recipe). `python tools/tex13_planks.py [--out DIR] [name ...]` (same generator, deterministic) now draws these ten with the CRISP engine; the other nine faces of round 13 are unchanged. Before = commit 14436e30.

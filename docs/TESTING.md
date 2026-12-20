@@ -1,5 +1,15 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round 13c: flesh, bone and organic (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13-flesh-bone-before-after-1..2.png`): the 14 redrawn faces have a clear structure with no lone speckle; the 3x3 walls of the full-block faces tile without a seam (gore_bone_charred was a plaid before).
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-flesh-ingame-1..3.png`): skull_pile reads as a skull wall, scattered_bones from above reads as bones at once; bone_mass reads as pale bark, marrow_block as sandstone and sinew_block_top as a pink button (weak).
+- [x] Reproducible: `python tools/tex13_flesh.py` twice gives identical PNGs.
+- [ ] Wolf skull trophy and bone totem up close: the new face window (brow, blue glints, nostril, teeth) on the real models (only a few pixels in the capture).
+- [ ] gore_bone on the ribcage, bone pile, bone campfire and gibbet models (thin bars, automatic uv) and gore_bone_charred on the campfire logs.
+- [ ] crypt_bones on the sarcophagus interior and open sarcophagus; decor_bone on the ashen bone table, bookcase and chandelier in a lit room.
+- [ ] Gehena fang geodes (marrow_block inside bone_mass) in a natural world.
+
 ## Texture round 13b: ten planks redrawn (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round13b-planks-before-after-1..2.png`): a 5x5 wall of each of the ten reads as planks (clear 1 px joint, calm body, short end marks), no dashes or dot grid, no wallpaper stripes except the deliberate standing staves of ghostwood and decor_oak.
