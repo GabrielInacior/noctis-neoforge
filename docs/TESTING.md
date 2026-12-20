@@ -1167,6 +1167,16 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
 - [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
 
+## Textures round 12f: planks and woods after a critic review (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12f-*-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12f-ingame-1..4.png`): seven planks beside birch, crimson, dark oak, pale oak, spruce, bamboo, cherry and oak; alchemist's bench, log bench, bounty board, cobwebbed shelf and the coffins as small models.
+- [x] Reproducible: the three generators rewrite the committed PNGs (git shows only the intended 39 block files changed).
+- [ ] Cinderwood and thornwood on a built wall at distance: does one ember or two thorns per 16 px read as lights or as a pattern.
+- [ ] Standing and lying coffins of vesper, lilin, strigoi and draugr with lids open and closed after the brighter bases and darker iron.
+- [ ] coffin_draugr_trim (not regenerated) beside the new emblem.
+- [ ] Doors, trapdoors, stairs and slabs of the seven planks beside the new plank bodies.
+- [ ] Re-run `python tools/compare.py` for the metric (not done).
+
 ## Textures round 12e: planks, decor woods, coffins and wooden furniture (19/12/2026)
 
 - [x] Observed on sheets (`docs/gallery/round12e-*-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12e-planks-ingame-1..4.png`): the nine planks beside birch, crimson, dark oak, pale oak and oak; furniture and coffins as small models.

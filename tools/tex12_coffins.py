@@ -25,7 +25,7 @@ BLOCK = C.BLOCK
 def moss(T, img, rp, S):
     """Strigoi: grey-green boards with moss clumps on the lit edges: two pixels of mid green with one dark green pixel under."""
     g1, g2, g3 = (96, 140, 70), (70, 110, 56), (46, 78, 42)
-    for (x, y) in ((2, 0), (9, 4), (5, 8), (12, 12), (14, 1)):
+    for (x, y) in ((2, 0), (10, 5), (6, 11)):
         for dx, c in ((0, g1), (1, g2)):
             img[y % 16, (x + dx) % 16, :3] = c
         img[(y + 1) % 16, x % 16, :3] = g3
@@ -37,9 +37,9 @@ def plain(T, img, rp, S):
 
 
 STY = {
-    "vesper": dict(base=(76, 42, 60), cool=1.5, warm=.8, k=1.0, motif=plain),
-    "lilin": dict(base=(80, 54, 132), cool=1.3, warm=.7, k=1.1, motif=plain),
-    "strigoi": dict(base=(94, 106, 88), cool=1.2, warm=.8, k=1.1, motif=moss),
+    "vesper": dict(base=(100, 54, 80), cool=1.4, warm=.9, k=1.3, motif=plain, mix=[0, 0, 0, 1, -1], bodylen=(2, 5), softend=True),
+    "lilin": dict(base=(92, 62, 150), cool=1.2, warm=.8, k=1.2, motif=plain, mix=[0, 0, 0, 1, -1], bodylen=(2, 5), softend=True),
+    "strigoi": dict(base=(108, 122, 96), cool=1.1, warm=.9, k=1.2, motif=moss, mix=[0, 0, 0, 1, -1], bodylen=(2, 5), softend=True),
     "draugr": dict(base=(214, 204, 176), cool=.5, warm=1.1, k=.95, motif=plain),
 }
 SEED = {"vesper": 51, "lilin": 52, "strigoi": 53, "draugr": 54}
@@ -57,6 +57,32 @@ def surface(s, x, y, vertical=False, seed=1):
 
 
 C.surface = surface
+
+# draugr: the iron emblem sat on cream in mid greys (a 1:1 muddle); a darker iron ramp gives it a black outline and a mid-grey fill
+C.P["draugr"]["trim"] = ["#08080c", "#1a1c22", "#2c2e38", "#444856", "#666b7a", "#9aa0ae"]
+C.P["draugr"]["acc"] = C.P["draugr"]["trim"]
+_plank0 = C.KINDS["plank"]
+
+
+def plank(s):
+    """Standing wall.  Vesper gets two gilt straps (lit row, body) and Lilin one inlaid silver seam in place of the old edge columns and dots (a black column and a stray dot); the rest keep coffin_tex."""
+    if s not in ("vesper", "lilin"):
+        return _plank0(s)
+    T = C.P[s]["trim"]
+    over = {}
+    if s == "vesper":
+        for y, cs in ((3, (T[4], T[2])), (12, (T[4], T[2]))):
+            for x in range(16):
+                over[(x, y)] = cs[0] if x % 5 else T[5]
+                over[(x, y + 1)] = cs[1]
+    else:
+        for y in range(16):
+            over[(7, y)] = T[4] if y % 4 else T[5]
+            over[(8, y)] = T[2]
+    return C.finish(C.fill(s, True, 5), over)
+
+
+C.KINDS["plank"] = plank
 FACES = ["plank", "side", "lidh", "lidf", "door_lo", "door_hi"]
 
 

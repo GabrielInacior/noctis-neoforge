@@ -65,6 +65,8 @@ W.SPEC["fu_walnut"] = dict(base=(104, 70, 44), cool=1.3, warm=.8, k=1.0, ends=[[
 W.SPEC["fu_walnut_dark"] = dict(base=(84, 56, 38), cool=1.3, warm=.8, k=1.0, ends=[[9], [3], [13], [6]], bo=[1, 0, -1, 0], motif=W.plain, seed=62)
 W.SPEC["fu_mahogany_top"] = dict(base=(120, 52, 40), cool=1.2, warm=.9, k=.9, ends=[[5], [12], [2], [9]], bo=[0, 1, 0, -1], motif=W.plain, seed=63)
 W.SPEC["fu_rime_split"] = dict(base=(118, 138, 160), cool=1.0, warm=.5, k=1.0, hs=[16], ends=[[]], bo=[0], motif=W.plain, seed=64, mix=[0, 0, 1, -1], bodylen=(3, 9), echo=.5, top=[5])
+W.SPEC["fu_bench_top"] = dict(base=(138, 92, 54), cool=1.2, warm=.9, k=1.2, ends=[[4], [11], [7], [1]], bo=[0, 1, -1, 0], motif=W.plain, seed=66, mix=[0, 0, 0, 1, -1], bodylen=(2, 5))
+W.SPEC["fu_board_top"] = dict(base=(116, 78, 50), cool=1.2, warm=.9, k=1.3, hs=[5, 5, 6], ends=[[3], [10], [6]], bo=[0, 1, -1], motif=W.plain, seed=67, mix=[0, 0, 0, 1, -1], bodylen=(2, 5), softend=True)
 W.SPEC["fu_oak_stile"] = dict(base=(148, 100, 54), cool=1.0, warm=1.0, k=1.0, hs=[4, 4, 4, 4], kind="v", ends=[[6], [12], [3], [9]], bo=[0, 1, -1, 0], motif=W.plain, seed=65)
 
 
@@ -93,16 +95,18 @@ def alchemists_bench_side():
 
 
 def alchemists_bench_top():
-    img = base("fu_walnut")
-    rp = rp_of("fu_walnut")
-    # one wet ring where a flask stood (tone one step down, a lit lip below and right) and one green drip off it
-    cx, cy = 5, 9
+    img = base("fu_bench_top")
+    rp = rp_of("fu_bench_top")
+    # a flask stood here and leaked: a ring stain (a green tint on the boards, lit lip on its lower right) and one splash with a lit pixel
+    cx, cy = 5, 8
     ring = [(-2, -1), (-2, 0), (-2, 1), (-1, -2), (-1, 2), (0, -2), (0, 2), (1, -2), (1, 2), (2, -1), (2, 0), (2, 1)]
     for dx, dy in ring:
-        tone(img, cx + dx, cy + dy, -2)
-    for dx, dy in ((-2, 1), (-1, 2), (0, 2), (1, 2), (2, 1)):
-        pass
-    for (x, y, c) in ((8, 11, "#4ea85a"), (9, 11, "#6cd080"), (9, 12, "#4ea85a"), (10, 12, "#2f7a40")):
+        x, y = cx + dx, cy + dy
+        c = img[y, x, :3].astype(float)
+        img[y, x, :3] = np.clip(c * .55 + np.array(hx("#3f8a4c")) * .45, 0, 255)
+    for dx, dy in ((2, 1), (1, 2), (0, 2)):
+        tone(img, cx + dx, cy + dy, 2)
+    for (x, y, c) in ((10, 10, "#8cf09a"), (11, 10, "#4ea85a"), (10, 11, "#4ea85a"), (11, 11, "#2f7a40"), (12, 12, "#4ea85a")):
         put(img, x, y, c)
     return img
 
@@ -121,35 +125,32 @@ def alchemists_bench_copper():
 
 
 def alchemists_bench_glass():
+    """A glass-fronted tank in a frame: a pale 1 px frame (lit top and left, shaded bottom and right) like vanilla's glass, a dark blue pane, a teal liquid under a bright meniscus
+    with three bubbles, and vanilla's two diagonal glints in the corners."""
     img = np.zeros((16, 16, 4), np.uint8)
     img[..., 3] = 255
-    pale = ["#e4f0fa", "#cfe3f4", "#b6d3ec"]
-    liq = ["#8af0dc", "#46cdc0", "#27a9a8", "#1b8590"]
     for y in range(16):
         for x in range(16):
-            if y < 7:
-                c = pale[0] if (x + y) % 5 else pale[1]
-                if y == 0 or x == 0:
-                    c = "#f4fbff"
-                if y == 6:
-                    c = pale[2]
-            elif y == 7:
-                c = liq[0]
-            else:
-                c = liq[1] if y < 12 else liq[2]
-                if y == 15:
-                    c = liq[3]
-            put(img, x, y, c)
+            put(img, x, y, "#1c2a3c" if (x + y * 2) % 9 else "#22344a")
+    for y in range(8, 15):
+        for x in range(1, 15):
+            put(img, x, y, ("#2fc4b4" if y < 11 else "#23a4a4" if y < 13 else "#1a8090"))
+    for x in range(1, 15):
+        put(img, x, 8, "#9cf4e2" if x % 5 else "#d4fff4")
+    for (x, y) in ((4, 11), (9, 10), (11, 13)):
+        put(img, x, y, "#8cf0dc")
     for x in range(16):
-        put(img, x, 7, liq[0] if x % 6 else "#c4fff0")
-    for (x, y) in ((3, 10), (4, 9), (10, 12), (11, 13), (8, 14)):
-        put(img, x, y, liq[0])
-    for y in range(0, 15):  # glass edge on the right: a darker pane edge, left: a bright specular
-        put(img, 15, y, "#8fb6d6" if y < 7 else liq[3])
-    for y in range(1, 6):
-        put(img, 1, y, "#ffffff")
-    for (x, y) in ((3, 1), (4, 2)):
-        put(img, x, y, "#ffffff")
+        put(img, x, 0, "#d8eef2")
+        put(img, x, 15, "#7fa8b6")
+    for y in range(16):
+        put(img, 0, y, "#d8eef2" if y < 15 else "#7fa8b6")
+        put(img, 15, y, "#a8ccd8" if y < 15 else "#7fa8b6")
+    put(img, 1, 1, "#f4ffff")
+    put(img, 15, 0, "#a8ccd8")
+    for (x, y) in ((3, 3), (4, 2), (5, 1)):
+        put(img, x, y, "#e8fbff")
+    for (x, y) in ((11, 6), (12, 5)):
+        put(img, x, y, "#9ccce0")
     return img
 
 
@@ -239,19 +240,8 @@ def chapel_pew_end():
 
 
 def log_bench_top():
-    img = base("fu_rime_split")
-    rp = rp_of("fu_rime_split")
-    # half logs: a bark edge at the top of each 8 row log (dark, then a lit pixel row), grain along the length, one knot
-    for y0 in (0, 8):
-        for x in range(16):
-            put(img, x, y0, rp[1])
-            put(img, x, y0 + 1, rp[5] if x % 3 else rp[6])
-            put(img, x, y0 + 7, rp[2])
-    for (x, y) in ((5, 4), (6, 4), (5, 5), (6, 5)):
-        put(img, x, y, rp[2])
-    put(img, 5, 4, rp[1])
-    put(img, 7, 4, rp[6])
-    return img
+    """Split logs lying side by side (planks engine, `_log_bench`): grey driftwood, one dark groove, lit bark shoulder, cracked body and shaded belly per log."""
+    return W.wood("_log_bench")
 
 
 def dining_table_top():
@@ -261,8 +251,8 @@ def dining_table_top():
 
 
 def bounty_board_top():
-    img = base("fu_walnut_dark")
-    return img
+    """Three wide boards (5, 5, 6 rows) under the pinned papers: darker than the bench, but with a lit edge and a clear joint on every board."""
+    return base("fu_board_top")
 
 
 def hemomancy_table_top():

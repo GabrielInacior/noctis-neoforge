@@ -197,6 +197,25 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 12f (19/12/2026): planks and woods after a critic review (Implemented, Observed on sheets and in game)
+
+Same generators as 12e (`tex12_planks.py`, `tex12_coffins.py`, `tex12_furniture.py`). Before = 622806b3. Sheets: `docs/gallery/round12f-planks-a-before-after.png`, `round12f-planks-b-before-after.png`, `round12f-coffins-before-after.png`, `round12f-coffins-faces-before-after.png`, `round12f-furniture-before-after.png`; in game `round12f-ingame-1..4.png`.
+
+| face | what changed | vanilla beside it |
+|---|---|---|
+| bonewood_planks | warm tan joints, long body runs, no grey dashes | birch_planks |
+| thornwood_planks | two pale tan thorns out of the joints | crimson_planks |
+| cinderwood_planks | charcoal, one long glowing crack | dark_oak_planks |
+| ghostwood_planks | staggered staves, one three-pixel wisp | pale_oak_planks |
+| frostpine_planks | boards of 5, 6, 5 rows, two rime caps, icicle | spruce_planks |
+| glasswillow_planks | calmer body and joints, ripple kept | bamboo_planks, warped_planks |
+| rimewood_planks | boards of 3, 5, 3, 5 rows, caps of 6 and 3 px, ice crack | cherry_planks |
+| decor_bark, crypt_wood, salon_plank_rough, decor_sable | ridge contrast; two iron straps and rivets; calmer tan; polished violet staves | dark_oak_log, spruce_planks, oak_planks, dark_oak_planks |
+| coffin vesper, lilin, strigoi plank; draugr lidh, lidf, door_lo, door_hi, side, plank, door_hi | brighter bases, gilt straps and silver seam instead of dots, darker iron ramp for draugr | dark_oak_planks, spruce_planks, birch_planks |
+| alchemists_bench_top, _glass, log_bench_top, bounty_board_top | green ring and splash; framed glass with liquid; split logs; lighter boards | crafting_table_top, glass, oak_log, dark_oak_planks |
+
+Still weak: see CHANGELOG round 12f.
+
 ## Round 12e (19/12/2026): planks, decor woods, coffins and wooden furniture (Implemented, Observed on sheets and in game)
 
 `python tools/tex12_planks.py`, `python tools/tex12_coffins.py`, `python tools/tex12_furniture.py` (each takes `--out DIR` and optional names). Before and after: `docs/gallery/round12e-planks-before-after.png`, `round12e-decor-before-after.png`, `round12e-coffins-a-before-after.png`, `round12e-coffins-b-before-after.png`, `round12e-furniture-before-after.png` (columns: before = 562f06e8, now, vanilla; 8x and 3x3). In game: `round12e-planks-ingame-1..4.png`. Plank craft (read from vanilla): lit top row, body of three adjacent tones in 1 to 4 px runs, dark joint, one staggered end mark per board with a lit pixel to its right, 7 tones, hard pixels.
