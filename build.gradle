@@ -63,6 +63,10 @@ neoForge {
             if (project.hasProperty('noctisDebugFog')) systemProperty 'noctis.debugfog', 'true'
             if (project.hasProperty('noctisIds')) systemProperty 'noctis.ids', project.property('noctisIds')
             programArguments.addAll '--width','1280','--height','800'
+            // Multiplayer testing (docs/TESTING.md, "Dedicated server and two-player pass"): -PnoctisUser=Alice -PnoctisJoin=localhost:25575 -PnoctisGameDir=run-alice
+            if (project.hasProperty('noctisUser')) programArguments.addAll '--username', project.property('noctisUser')
+            if (project.hasProperty('noctisJoin')) programArguments.addAll '--quickPlayMultiplayer', project.property('noctisJoin')
+            if (project.hasProperty('noctisGameDir')) gameDirectory = project.file(project.property('noctisGameDir'))
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
