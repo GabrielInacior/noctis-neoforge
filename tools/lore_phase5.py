@@ -204,7 +204,7 @@ table('thornhide_grove', {
 }, [('hesper', 'holy', 'A Planting Book', 'Hesper Rootbound', [
         ('Where a garrison drank from the stream, I put hemlock along the bank, one plant for each man who was told to burn a village. I am not sorry. I write that down so that if I ever am, the book will argue with me.',
          'Onde uma guarnição bebia do riacho, plantei cicuta na margem, uma planta para cada homem a quem mandaram queimar uma aldeia. Não me arrependo. Escrevo isso para que, se um dia me arrepender, o livro discuta comigo.')])],
-    notes=75, wood='dark_oak', gap=2, seed=8, posts=True)
+    notes=75, wood='dark_oak', gap=2, seed=8, posts=True, organic=True)
 
 table('nightblade_hideout', {
     'hall': ['Pass the potatoes.|Passe as batatas.',

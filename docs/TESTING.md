@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures phase 6, part B: thornhide library, gunwarden shed, void balcony (20/12/2026, branch wt/structures2)
+
+- [x] Implemented and measured by script: thornhide_grove 42.8 to 62.4 carriers per 1000, gunwarden_watchtower 34.5 to 45.5 (goal 50 not reached), void_observatory `unreach_chest` fixed; `audit_structures.py` 0 findings for all three; `prop_lint` and `support_lint` clean; build, `runGameTestServer` (All 4 required tests passed) and the jar check (0 forbidden classes).
+- [ ] In game: climb the void_observatory ladder from the spiral stair, step out on the balcony, open the chest in the dome; check the doorway is two high and the rail does not trap the player.
+- [ ] In game: thornhide_grove, walk the inside of the trunk; the bookshelves must not block the stair, the chest or the lecterns, and the notices must be readable on the bark wall.
+- [ ] In game: gunwarden_watchtower yard shed: the door opens, the racks and barrels are reachable, the lantern is lit; read the three new books in both languages.
+
 ## Structures phase 6, part A: lore and repeated signs (20/12/2026, branch wt/structures2)
 
 - [x] Implemented: `docs/LORE.md` section 13; 889 new notices; `story_pass.py` least-used selection; `tools/sign_variety.py` for blood_citadel, plague_asylum, crimson_castle. Verified by script: `python tools/i18n_check.py` pt_br 0 errors, every new sign wraps within four lines of 90 pixels.

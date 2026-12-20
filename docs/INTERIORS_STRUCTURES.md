@@ -854,3 +854,15 @@ Owner direction: "honest eye on captures is the bar". Phases 4 and 5 gave the si
 **Repetition.** `tools/lore_phase6*.py` hold 889 more bilingual notices in the voice of each building (the Host's debts, the Court's courtesies, the cup, the Gate's count, the grove's graves, the Abbey's tithe, the asylum's regimen); `story_lore.build` merges them; `story_pass.py` draws the least used text of the room's pool; `tools/sign_variety.py` does the same in place for the dungeon-engine buildings. Numbers are in the CHANGELOG table: for example vharn_citadel 11 to 63 distinct texts among 90 signs (most repeated 16 times to 2), cinder_palace 26 to 114 among 190, thornhide_grove 5 to 33 among 39. Carriers per 1000 indoor cells are unchanged (the number of notices is the same), except vesper_manor 45 to 60 notices.
 
 Seen: not yet photographed in this part. Not verified: the texts in a client in either language; the wrap of each sign in game (checked by the sign-width function only).
+
+## Eighteenth batch: structures phase 6 / Part B (20/12/2026)
+
+| structure | before | after | what changed |
+|---|---|---|---|
+| thornhide_grove | 42.8 carriers per 1000 indoor cells | 62.4 | `tools/thornhide_library.py`: nine two-high bookshelf stacks against the bole wall; `story_pass.py organic=True` lets the notices hang on the moss and bark wall inside the trunk (41 notices, 1 lectern, 18 shelves) |
+| gunwarden_watchtower | 34.5 | 45.5 (goal 50 missed) | `tools/gunwarden_hut.py` roofs the yard shed into a room; three new lectern books; `shelves=18` with a window-connectivity test (7 stacks fit); 17 notices, 5 lecterns |
+| void_observatory | `unreach_chest` | 0 findings | `tools/void_balcony.py`: ladder from the spiral stair's last step to the dome floor, a two-high door, a 5 x 3 balcony with a wall rail, the chest moved one cell east |
+
+Why gunwarden stays under 50: 19 of its 61 wall cells are reachable; the rest sit in the upper floors and on roof ribs that the audit reports as ribs (no way up). Padding with outdoor posts would raise the number and say nothing about the building, so it was not done. A way to the second floor would be the next step.
+
+`story_pass.py` options added: `organic=True` (moss, grass and dirt floors count where the cell is enclosed) and `shelves=N` (two-high bookshelf stacks placed on free wall cells only where the surrounding walkable cells stay connected; cells recorded in `tools/story_shelves.json` so a rerun removes them first).
