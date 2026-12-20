@@ -1743,6 +1743,26 @@ Owner order: improve the brain to the level of the absurd. Built on top of the o
 - **Guide:** three pages (`living_world`, `caravans_supply`, `wars_treaties`) in en and pt_br. **Language:** 179 new strings in pt_br (`tools/i18n_realm_pt.py`); the other languages fall back to English.
 - **Captures (observed, preview scene `realm`, `docs/gallery/realm-*.png`):** the World tab in English and Portuguese, a caravan, a war host and a burning town in a client. Looking found and fixed: a chronicle line where a faction broke a treaty with itself, towns of one faction with the same name, three untranslated strings, a negative war day. Weak: the bodies are people on foot (no cart), the scene world is flat grass.
 - **Not seen:** nobody has played with the realm on. Not built: physical toll gates and border markers, damage and banners on the blocks, patrol bodies for hostile players, a journal chapter, the player brokering treaties.
+## Nemesis persons, part 2: encounters, life, recruits, dossier and simulation (20/12/2026, branch wt/nemesis)
+
+Second to sixth commits of the Nemesis owner order (docs/NEMESIS.md sections 11.3 to 11.7).
+
+- **Encounters (implemented, tested with a simulated player):** `NemesisEncounters` (12 kinds with cooldowns, a weight function from the relationship and the place, no repeat) and `NemesisScenes` (duel challenge with yield or to the death and a forfeit if you leave, ambush with escorts, hostage of a tamed animal, trap built on a known weakness, execution of a captain, interrogation, blackmail, betrayal by a captain's own, rematch, chase through a gate). 51 new lines (906 in all).
+- **Life (implemented, tested, simulated):** the plot and coup rates were retuned in the sim (0.4 and 8 percent a day; rank 4 tenure 45 days); graves, mistreated recruits, hunt target of a recruit, post cycling from the file.
+- **Dossier (implemented, tested):** `NemesisNet.Dossier` in the card (registrar 12): persona, history, ties, timeline, bounty, where to find, grave, post, wanted. The Clans file page reads it; a red bar marks a Nemesis that is after the player.
+- **Sim (implemented):** `tools/nemesis_sim.py` plays the life layer and prints coup, feud, mentoring, retirement, defection and recruit loyalty rates.
+- **Not seen:** the scenes and the dossier in a client (see the capture section of docs/NEMESIS.md 11.7 for what was photographed).
+
+## Nemesis persons: identity, memory and a book of 855 lines (20/12/2026, branch wt/nemesis)
+
+First of six commits of the Nemesis owner order (docs/NEMESIS.md section 11).
+
+- **Identity (implemented, tested):** `NemesisPersona` (weapon, fighting style with small attribute changes, fears, loves, tics, catchphrases, origin, turning point, ambition, secret), faction-bound names, scar sites and trophies on the record, `Rec` links (mentor, lover, kin, plot, vow, deal), `RETIRED` state, ten new chronicle kinds and ten new memory kinds (memory ring 16).
+- **Look (implemented; drawn, not yet seen on a body):** the name insertion carries a sixth field `look`; `NemesisClient.Scars` draws scars at their sites, an eye patch, a sash and trophy tokens; `Card.look` and registrar 11.
+- **Lines (implemented, tested):** `tools/nemesis_lines.py` and four corpus files give 855 lines in en_us and pt_br; `NemesisLines` chooses from memory, never repeats, and barks in the fight by the player's state. `tools/nemesis_pt.py` carries the Portuguese of the Java strings.
+- **Life (implemented, tested; first pass):** `NemesisLife` mentors, feuds, coups, retirement, defection within a bloc, heirs, sworn vengeance, a hearth interface to the world brain, the recruit cap (1, 2 at Blood Level 20, 3 at 35) and recruit posts. The daily tick is 0.001 ms per faction day.
+- **Tests:** `NemesisLifeTest` joins the pactos GameTest; three older assertions were adjusted (ring of 16, heir bonus in duel and promotion tests, `NemesisLife.enabled` in the fear test).
+- **Not seen:** nobody has played this; the draw layer, the barks and the sash on a body are untested in a client.
 
 ## Structures phase 7, part C: authored books, localised items, loot books and shelf books (20/12/2026, branch wt/books)
 

@@ -83,10 +83,17 @@ final class NemesisBody {
     long graceUntil, rashUntil, wildUntil, guardUntil, avengeUntil;
     int called, fed;
     final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim;
-    long born, lastFight, leaveAt = -1, stepAt, snareAt, snareDue, missing;
+    long born, lastFight, leaveAt = -1, stepAt, snareAt, snareDue, missing, barkAt;
+    String lastBark = "";
     double snareX, snareZ;
-    boolean engaged, parleyed, revealed, rushed;
+    boolean engaged, parleyed, revealed, rushed, trap;
     int calls;
+    /** How it came (NemesisEncounters), the terms of a duel (0 none, 1 to yield, 2 to the death), the animal it holds and when its trap last bit. */
+    NemesisEncounters.Kind kind = NemesisEncounters.Kind.PARLEY;
+    int duel;
+    UUID hostage;
+    String hostageName = "";
+    long trapAt;
     final List<UUID> minions = new ArrayList<>();
 
     Live(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, long now) {
@@ -107,6 +114,7 @@ final class NemesisBody {
     bus.addListener(NemesisBody::bribe);
     bus.addListener((ServerStoppedEvent e) -> LIVE.clear());
     NemesisQuirks.init();
+    NemesisScenes.init();
   }
 
   // ------------------------------------------------------------------ what it looks like
@@ -114,20 +122,20 @@ final class NemesisBody {
   /** The name over its head: rank and name in the colour of its faction, with what the renderer needs in the insertion. */
   static Component title(Rec n) {
     var inner = Component.empty().append(Nemesis.rankName(n.bloc(), n.rank)).append(" ").append(n.name);
-    String ins = INSERT + n.faction + ":" + n.rank + ":" + n.scars + ":" + (n.seed & 0xffff) + ":" + (n.traits & 0xfff);
+    String ins = INSERT + n.faction + ":" + n.rank + ":" + n.scars + ":" + (n.seed & 0xffff) + ":" + (n.traits & 0xfff) + ":" + NemesisPersona.look(n);
     return T.col(Denizens.FACTIONS[n.faction].color(), inner).withStyle(s -> s.withInsertion(ins));
   }
 
-  /** {faction, rank, scars, seed, traits} from a name made by {@link #title}, or null. */
+  /** {faction, rank, scars, seed, traits, look} from a name made by {@link #title}, or null. {@code look} packs the scar sites, the sash and the trophies (NemesisPersona#look). */
   static int[] look(Component name) {
     if (name == null) return null;
     var ins = name.getStyle().getInsertion();
     if (ins == null || !ins.startsWith(INSERT)) return null;
     var parts = ins.substring(INSERT.length()).split(":");
-    if (parts.length != 5) return null;
-    var out = new int[5];
+    if (parts.length != 6) return null;
+    var out = new int[6];
     try {
-      for (int i = 0; i < 5; i++) out[i] = Integer.parseInt(parts[i]);
+      for (int i = 0; i < 6; i++) out[i] = Integer.parseInt(parts[i]);
     } catch (NumberFormatException e) {
       return null;
     }
@@ -166,6 +174,7 @@ final class NemesisBody {
     tag.putInt("noctisNemDressed", dressed);
     set(m, Attributes.MAX_HEALTH, 30 * HEALTH[n.rank] * (avenger ? 1.2 : 1));
     set(m, Attributes.ATTACK_DAMAGE, (3.5 + n.rank) * (avenger ? 1.35 : 1));
+    NemesisPersona.fight(m, n);
     m.setHealth(m.getMaxHealth());
   }
 
@@ -337,8 +346,19 @@ final class NemesisBody {
         pick = choose(s, d, p, l);
       }
       if (pick == null) continue;
-      encounter(p, l, pick, gt);
+      var kind = pick.defect != null ? NemesisEncounters.Kind.PARLEY : kindFor(d, pick, p, l, now);
+      encounter(p, l, pick, gt, kind);
     }
+  }
+
+  /** How this Nemesis comes to this player now (NemesisEncounters). */
+  static NemesisEncounters.Kind kindFor(NemesisData d, Rec n, ServerPlayer p, ServerLevel l, long now) {
+    var tag = Noctis.data(p);
+    var brain = WorldBrain.get(l.getServer());
+    int dim = brain.dim(l.dimension().identifier());
+    var ctx = new NemesisEncounters.Ctx(Web.level(p), atHome(p, l), Peace.truced(l, p.getUUID(), n.faction, l.getGameTime()), !l.isBrightOutside(), NemesisEncounters.haunted(tag, dim, p.blockPosition()),
+        NemesisEncounters.pet(p) != null, Noctis.get(p, "path"), brain.rung(p.getUUID(), n.faction), NemesisEncounters.condemned(d, n));
+    return NemesisEncounters.pick(n, p.getUUID(), ctx, NemesisEncounters.past(tag), now, new java.util.Random(l.getRandom().nextLong()));
   }
 
   static Rec choose(MinecraftServer s, NemesisData d, ServerPlayer p, ServerLevel l) {
@@ -373,9 +393,17 @@ final class NemesisBody {
 
   /** The Nemesis walks into the player's life: a body some twenty blocks away, coming their way. A Veiled one comes as a resident. */
   static Mob encounter(ServerPlayer p, ServerLevel l, Rec n, long gt) {
+    return encounter(p, l, n, gt, NemesisEncounters.Kind.PARLEY);
+  }
+
+  /** As above, in the manner of a kind: an ambush comes close and from behind, a chase steps out beside the player, a trap carries the player's weakness, a hostage holds an animal. */
+  static Mob encounter(ServerPlayer p, ServerLevel l, Rec n, long gt, NemesisEncounters.Kind kind) {
     var rng = l.getRandom();
     BlockPos at = null;
-    for (int i = 0; i < 6 && at == null; i++) at = RaidForces.spot(l, p.blockPosition(), rng.nextDouble() * Math.PI * 2, 18 + rng.nextInt(9), i);
+    int far = kind == NemesisEncounters.Kind.AMBUSH ? 9 : kind == NemesisEncounters.Kind.CHASE ? 6 : 18;
+    double facing = Math.toRadians(p.getYRot() + 90);
+    for (int i = 0; i < 6 && at == null; i++)
+      at = RaidForces.spot(l, p.blockPosition(), kind == NemesisEncounters.Kind.AMBUSH ? facing + Math.PI + (rng.nextDouble() - .5) : rng.nextDouble() * Math.PI * 2, far + rng.nextInt(kind == NemesisEncounters.Kind.PARLEY ? 9 : 4), i);
     if (at == null || Math.abs(at.getY() - p.getBlockY()) > 16) return null;
     Mob m;
     if (n.bloc() == 0 && has(n, 10) && !p.getUUID().equals(n.defect) && !NemesisQuirks.sunlit(l, at)) {
@@ -387,6 +415,15 @@ final class NemesisBody {
       live(m).player = p.getUUID();
       m.getPersistentData().putInt(AMBIENT, 1);
     }
+    var lv = live(m);
+    lv.kind = kind;
+    if (kind == NemesisEncounters.Kind.TRAP) lv.trap = true;
+    if (kind == NemesisEncounters.Kind.HOSTAGE && !NemesisScenes.seize(p, m, lv)) lv.kind = NemesisEncounters.Kind.PARLEY;
+    if (kind == NemesisEncounters.Kind.AMBUSH) {
+      summon(l, m, lv, n.bloc() == 0 ? "ghoul" : n.bloc() == 1 ? "young_werewolf" : "feral_vampire", n.bloc() == 2 ? 0 : 2);
+      Noctis.buff(m, MobEffects.STRENGTH, 400, 0);
+    }
+    NemesisEncounters.record(Noctis.data(p), lv.kind, Nemesis.clock(Nemesis.data(l.getServer()), gt));
     m.getNavigation().moveTo(p, 1);
     Noctis.data(p).putLong("nemNext", gt + ENCOUNTER_GAP);
     Noctis.data(p).putInt("nemMet", 1);
@@ -410,28 +447,16 @@ final class NemesisBody {
 
   // ------------------------------------------------------------------ what it says
 
-  /** The line a Nemesis opens with, from the newest thing it remembers of the player. */
+  /** The line a Nemesis opens with, from the newest thing it remembers of the player (NemesisLines). */
   static MutableComponent greeting(Rec n, UUID player) {
-    var last = newest(n, player);
-    if (last == null)
-      return switch (n.bloc()) {
-        case 0 -> T.tr("So you are the one they whisper about. I expected taller.");
-        case 1 -> T.tr("I smelled you a mile off. Let us see what you are worth.");
-        default -> T.tr("Your name is on a list, and the list is in my hand.");
-      };
-    return switch (last.kind) {
-      case KILLED_YOU -> n.kills > 1 ? T.tr("You again. How many times must I put you in the ground?") : T.tr("You again. I remember how you sounded when you died.");
-      case YOU_FLED -> T.tr("Running again, or have you found your spine?");
-      case SPARED -> T.tr("You let me live once. I have thought about that every night since.");
-      case HUMILIATED -> n.scars > 0 ? T.tr("The one who marked my face. I have waited for this.") : T.tr("The one who made me kneel. I have waited for this.");
-      case YOU_KILLED_KIN -> T.tr("You killed my own. I learned your face from their wounds.");
-      case BETRAYED -> T.tr("Oathbreaker. There is nothing left to say between us.");
-      case FAVOUR -> T.tr("I owe you, and I hate owing. Walk carefully.");
-    };
+    return NemesisLines.greeting(null, n, player, "?", Long.MAX_VALUE / 2, new Random(n.seed ^ player.hashCode()));
   }
 
   static void speak(ServerPlayer p, Rec n) {
-    Noctis.say(p, T.tr("%s: %s", title(n), greeting(n, p.getUUID())));
+    var l = (ServerLevel) p.level();
+    var d = Nemesis.data(l.getServer());
+    var line = NemesisLines.greeting(d, n, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, l.getGameTime()), new Random(l.getRandom().nextLong()));
+    if (line != null) Noctis.say(p, T.tr("%s: %s", title(n), line));
   }
 
   // ------------------------------------------------------------------ rank-ups
@@ -509,6 +534,14 @@ final class NemesisBody {
     long gt = s.overworld().getGameTime();
     if (Math.floorMod(gt, 100) == 37) director(s, gt);
     if (Math.floorMod(gt, 20) == 3) announce(s, Nemesis.data(s));
+    if (Math.floorMod(gt, 1200) == 211) {
+      for (var p : s.getPlayerList().getPlayers())
+        if (p.isAlive() && !p.isSpectator() && Noctis.get(p, "path") != 0) NemesisEncounters.sample(Noctis.data(p), WorldBrain.get(s).dim(p.level().dimension().identifier()), p.blockPosition());
+    }
+    if (Math.floorMod(gt, 40) == 9) {
+      var dd = Nemesis.data(s);
+      for (var p : s.getPlayerList().getPlayers()) if (p.isAlive()) NemesisScenes.chase((ServerLevel) p.level(), p, dd, gt);
+    }
     if (LIVE.isEmpty() || Math.floorMod(gt, 10) != 6) return;
     var d = Nemesis.data(s);
     for (var entry : new ArrayList<>(LIVE.entrySet())) {
@@ -560,9 +593,13 @@ final class NemesisBody {
       if (nearest instanceof ServerPlayer p && !p.isCreative() && !p.isSpectator() && m.distanceToSqr(p) < 10 * 10 && m.hasLineOfSight(p)) {
         lv.parleyed = true;
         lv.player = p.getUUID();
-        speak(p, n);
+        if (lv.kind == NemesisEncounters.Kind.PARLEY || lv.kind == NemesisEncounters.Kind.CHASE) speak(p, n);
         NemesisQuirks.hint(p);
-        if (NemesisTalk.meet(p, m, n) == null) Noctis.say(p, NemesisQuirks.why(p, n).withStyle(net.minecraft.ChatFormatting.GRAY));
+        if (lv.kind == NemesisEncounters.Kind.CHASE) {
+          lv.parleyed = true;
+          lv.graceUntil = 0;
+          m.setTarget(p);
+        } else if (!NemesisScenes.meet(p, m, n, lv) && NemesisTalk.meet(p, m, n) == null) Noctis.say(p, NemesisQuirks.why(p, n).withStyle(net.minecraft.ChatFormatting.GRAY));
         return;
       }
       if (ambient && lv.player != null && l.getServer().getPlayerList().getPlayer(lv.player) instanceof ServerPlayer p && p.level() == l) m.getNavigation().moveTo(p, 1);
@@ -573,6 +610,11 @@ final class NemesisBody {
       m.setTarget(p);
     var target = m.getTarget();
     if (target != null) lv.lastFight = gt;
+    if (lv.duel != 0 || lv.hostage != null) NemesisScenes.upkeep(l, m, n, lv, gt);
+    if (target instanceof ServerPlayer tp && lv.engaged && !RaidForces.unit(m)) {
+      var bark = NemesisLines.bark(n, tp, m, lv, gt, new Random(gt ^ m.getUUID().getLeastSignificantBits()));
+      if (bark != null) Noctis.say(tp, T.tr("%s: %s", title(n), bark));
+    }
     traits(l, m, n, lv, target, gt);
   }
 
@@ -942,6 +984,7 @@ final class NemesisBody {
         Nemesis.know(n, p.getUUID(), 2);
         NemesisTalk.interrupted(p, m);
         probe(l, m, n, p, fire, freezing, silver);
+        NemesisScenes.used(l, n, p, fire, silver);
       } else if (fire && n.bloc() == 1 && has(n, 2)) NemesisQuirks.caught(l, lv.player, n, 2);
       float k = taken(n, coded(m), fire, freezing, source.is(DamageTypeTags.BYPASSES_ARMOR), silver);
       if (k <= 0) {
@@ -1049,6 +1092,7 @@ final class NemesisBody {
     lv.engaged = true;
     lv.lastFight = l.getGameTime();
     var p = victim instanceof ServerPlayer sp ? sp.getUUID() : null;
+    if (lv.trap && victim instanceof ServerPlayer sp) NemesisScenes.trapHit(sp, m, lv, l.getGameTime());
     switch (n.bloc()) {
       case 0 -> {
         if (has(n, 0) && !coded(m)) m.heal(e.getHealthDamage() * .25f);

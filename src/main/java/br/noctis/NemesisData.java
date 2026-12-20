@@ -24,7 +24,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * default, so a missing or damaged entry reads as a fresh one and never throws.
  */
 final class NemesisData extends SavedData {
-  static final int VERSION = 1, F = WorldBrain.F, CHRONICLE = 200, MEMORIES = 12, KNOWN = 64;
+  static final int VERSION = 1, F = WorldBrain.F, CHRONICLE = 200, MEMORIES = 16, KNOWN = 64;
 
   /** Where a Nemesis stands. DEAD and EXILED hold no seat of the Order chart; the others do. */
   enum State {
@@ -33,7 +33,9 @@ final class NemesisData extends SavedData {
     HIDING(T.n("Hiding")),
     CAPTIVE(T.n("Captive")),
     DEAD(T.n("Dead")),
-    EXILED(T.n("Exiled"));
+    EXILED(T.n("Exiled")),
+    /** Left the clan's service for a quiet end (NemesisLife#retire): not seated, not dead, and remembered by its heirs. */
+    RETIRED(T.n("Retired"));
     final String label;
 
     State(String label) {
@@ -46,7 +48,7 @@ final class NemesisData extends SavedData {
 
     /** Does it hold a seat in the chart? */
     boolean seated() {
-      return this != DEAD && this != EXILED;
+      return this != DEAD && this != EXILED && this != RETIRED;
     }
   }
 
@@ -58,7 +60,17 @@ final class NemesisData extends SavedData {
     HUMILIATED(T.n("you humiliated it")),
     YOU_KILLED_KIN(T.n("you killed its kin")),
     BETRAYED(T.n("you betrayed it")),
-    FAVOUR(T.n("you did it a favour"));
+    FAVOUR(T.n("you did it a favour")),
+    STOLE_FROM(T.n("you stole from its clan")),
+    KILLED_FRIEND(T.n("it killed your companion")),
+    BROKE_PROMISE(T.n("you broke your word to it")),
+    USED_SILVER(T.n("you cut it with silver")),
+    USED_FIRE(T.n("you set it alight")),
+    USED_GARLIC(T.n("you turned garlic against it")),
+    DECLINED(T.n("you refused its challenge")),
+    HONOURED(T.n("you beat it in an honest duel")),
+    BRIBED(T.n("you bought it off")),
+    BLACKMAILED(T.n("you held its secret over it"));
     final String label;
 
     Mem(String label) {
@@ -89,7 +101,17 @@ final class NemesisData extends SavedData {
     FRAMED,
     ELDER_ROBBED,
     MOLE_FOUND,
-    ELDER_ABDICATED;
+    ELDER_ABDICATED,
+    MENTORED,
+    FEUD_SWORN,
+    COUP,
+    RETIRED,
+    LEGACY,
+    LOVERS,
+    DEFECTED,
+    CHALLENGED,
+    EXECUTED_BY_CLAN,
+    VENGEANCE;
 
     static Chron of(int i) {
       return values()[Math.floorMod(i, values().length)];
@@ -117,6 +139,8 @@ final class NemesisData extends SavedData {
     Mem kind = Mem.KILLED_YOU;
     UUID player;
     long time, pos;
+    /** What the player held when it happened (an item name, never more than 40 characters): the lines of a rematch use it. */
+    String note = "";
 
     Memory() {}
 
@@ -133,6 +157,7 @@ final class NemesisData extends SavedData {
       if (player != null) t.putString("p", player.toString());
       t.putLong("t", time);
       t.putLong("x", pos);
+      if (!note.isEmpty()) t.putString("w", note);
       return t;
     }
 
@@ -142,6 +167,7 @@ final class NemesisData extends SavedData {
       m.player = uuid(t.getStringOr("p", ""));
       m.time = t.getLongOr("t", 0);
       m.pos = t.getLongOr("x", 0);
+      m.note = t.getStringOr("w", "");
       return m;
     }
   }
@@ -218,6 +244,28 @@ final class NemesisData extends SavedData {
     /** Named by an abdicating Elder: counts a blessing in the contest for the Prince's seat. */
     boolean heir;
     long gifted;
+    /**
+     * Identity and life (docs/NEMESIS.md section 11, NemesisLife and NemesisPersona): who trains it, who it loves, who is its blood, the
+     * superior it plots against, the one it swore vengeance on (a player or a Nemesis), a clan that condemned it to die in public.
+     */
+    UUID mentor, lover, kin, plot, vow, condemnedBy;
+    /** The weapon it fights with (index into NemesisPersona.WEAPONS of its pact, -1 for the one its seed gives) and the name of the one it took it from. */
+    int weapon = -1;
+    String heirloom = "";
+    /** Where it was hurt, one bit a site (NemesisPersona.SITE_*), what it carries of the dead (at most four names), and its grave (position, dimension, -1 none). */
+    int scarMask;
+    final List<String> trophies = new ArrayList<>();
+    long grave;
+    int graveDim = -1;
+    /** A feud with its rival that ends in death, the days it has left of a chase through the portal (a day number), and the player it is chasing. */
+    boolean feud;
+    long chaseUntil;
+    UUID chasing;
+    /** The player a plotting captain made a deal with, and the day the deal runs out (the plotter waits for the player to kill its superior). */
+    UUID dealWith;
+    long dealUntil;
+    /** The day a retired or dead Nemesis left the roster, for the legacy lines. */
+    long left;
     /** When it last killed anything. */
     long fed;
     /** The weaknesses each player has seen work, one bit per trait. */
@@ -265,6 +313,30 @@ final class NemesisData extends SavedData {
       if (loyalty != 0 || suspicion != 0 || orders != 0) t.putIntArray("mole", new int[] {loyalty, suspicion, orders});
       if (gifted != 0) t.putLong("gf", gifted);
       if (heir) t.putBoolean("hr", true);
+      if (mentor != null) t.putString("mt", mentor.toString());
+      if (lover != null) t.putString("lv", lover.toString());
+      if (kin != null) t.putString("kn", kin.toString());
+      if (plot != null) t.putString("pl", plot.toString());
+      if (vow != null) t.putString("vw", vow.toString());
+      if (condemnedBy != null) t.putString("cb", condemnedBy.toString());
+      if (chasing != null) t.putString("ch", chasing.toString());
+      if (weapon >= 0) t.putInt("wp", weapon);
+      if (!heirloom.isEmpty()) t.putString("hl", heirloom);
+      if (scarMask != 0) t.putInt("sm", scarMask);
+      if (!trophies.isEmpty()) {
+        var tl = new ListTag();
+        for (var x : trophies) tl.add(net.minecraft.nbt.StringTag.valueOf(x));
+        t.put("tr", tl);
+      }
+      if (graveDim >= 0) {
+        t.putLong("gv", grave);
+        t.putInt("gd", graveDim);
+      }
+      if (feud) t.putBoolean("fe", true);
+      if (chaseUntil != 0) t.putLong("cu", chaseUntil);
+      if (dealWith != null) t.putString("dw", dealWith.toString());
+      if (dealUntil != 0) t.putLong("du", dealUntil);
+      if (left != 0) t.putLong("lf", left);
       var fs = new ListTag();
       found.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
         var c = new CompoundTag();
@@ -330,9 +402,27 @@ final class NemesisData extends SavedData {
       int[] mole = t.getIntArray("mole").orElse(new int[0]);
       r.loyalty = Math.clamp(at(mole, 0, 0), 0, 100);
       r.suspicion = Math.clamp(at(mole, 1, 0), 0, 100);
-      r.orders = Math.max(0, at(mole, 2, 0)) & 0x7ff;
+      r.orders = Math.max(0, at(mole, 2, 0)) & 0x7fff;
       r.gifted = t.getLongOr("gf", 0);
       r.heir = t.getBooleanOr("hr", false);
+      r.mentor = uuid(t.getStringOr("mt", ""));
+      r.lover = uuid(t.getStringOr("lv", ""));
+      r.kin = uuid(t.getStringOr("kn", ""));
+      r.plot = uuid(t.getStringOr("pl", ""));
+      r.vow = uuid(t.getStringOr("vw", ""));
+      r.condemnedBy = uuid(t.getStringOr("cb", ""));
+      r.chasing = uuid(t.getStringOr("ch", ""));
+      r.weapon = Math.clamp(t.getIntOr("wp", -1), -1, 63);
+      r.heirloom = t.getStringOr("hl", "");
+      r.scarMask = t.getIntOr("sm", 0) & 0xff;
+      for (var x : t.getListOrEmpty("tr")) if (r.trophies.size() < 4) x.asString().ifPresent(name -> r.trophies.add(name.length() > 40 ? name.substring(0, 40) : name));
+      r.grave = t.getLongOr("gv", 0);
+      r.graveDim = t.getIntOr("gd", -1);
+      r.feud = t.getBooleanOr("fe", false);
+      r.chaseUntil = t.getLongOr("cu", 0);
+      r.dealWith = uuid(t.getStringOr("dw", ""));
+      r.dealUntil = t.getLongOr("du", 0);
+      r.left = t.getLongOr("lf", 0);
       for (var x : t.getListOrEmpty("found"))
         if (x instanceof CompoundTag c && r.found.size() < KNOWN) {
           var p = uuid(c.getStringOr("p", ""));
@@ -436,7 +526,16 @@ final class NemesisData extends SavedData {
   void remove(Rec r) {
     byId.remove(r.id);
     fac[r.faction].remove(r);
-    for (var o : fac[r.faction]) if (r.id.equals(o.rival)) o.rival = null;
+    for (var l : fac) {
+      for (var o : l) {
+        if (r.id.equals(o.rival)) o.rival = null;
+        if (r.id.equals(o.mentor)) o.mentor = null;
+        if (r.id.equals(o.lover)) o.lover = null;
+        if (r.id.equals(o.kin)) o.kin = null;
+        if (r.id.equals(o.plot)) o.plot = null;
+        if (r.id.equals(o.vow)) o.vow = null;
+      }
+    }
     setDirty();
   }
 
@@ -526,7 +625,13 @@ final class NemesisData extends SavedData {
         }
       }
     // rivals that no longer exist are forgotten
-    for (var r : d.byId.values()) if (r.rival != null && !d.byId.containsKey(r.rival)) r.rival = null;
+    for (var r : d.byId.values()) {
+      if (r.rival != null && !d.byId.containsKey(r.rival)) r.rival = null;
+      if (r.mentor != null && !d.byId.containsKey(r.mentor)) r.mentor = null;
+      if (r.lover != null && !d.byId.containsKey(r.lover)) r.lover = null;
+      if (r.kin != null && !d.byId.containsKey(r.kin)) r.kin = null;
+      if (r.plot != null && !d.byId.containsKey(r.plot)) r.plot = null;
+    }
     for (var x : t.getListOrEmpty("chronicle")) if (x instanceof CompoundTag c && d.chronicle.size() < CHRONICLE) d.chronicle.addLast(Entry.load(c));
     long[] ld = t.getLongArray("lastDay").orElse(new long[0]);
     for (int i = 0; i < F && i < ld.length; i++) d.lastDay[i] = ld[i];

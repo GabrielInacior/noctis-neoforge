@@ -59,6 +59,8 @@ final class NemesisTalk {
   }
 
   static final Map<UUID, Session> SESSIONS = new HashMap<>();
+  /** The tests have no client on the other end of a simulated player. */
+  static boolean testing;
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
@@ -131,7 +133,7 @@ final class NemesisTalk {
     return s;
   }
 
-  private static Session begin(ServerPlayer p, Mob body, Rec n) {
+  static Session begin(ServerPlayer p, Mob body, Rec n) {
     var s = new Session();
     s.id = nextId++;
     s.player = p.getUUID();
@@ -183,11 +185,11 @@ final class NemesisTalk {
     return Dialogue.Result.OK;
   }
 
-  private static Rec rec(ServerPlayer p, Session s) {
+  static Rec rec(ServerPlayer p, Session s) {
     return Nemesis.data(((ServerLevel) p.level()).getServer()).get(s.rec);
   }
 
-  private static Mob body(ServerPlayer p, Session s) {
+  static Mob body(ServerPlayer p, Session s) {
     if (s.body == null) return null;
     return ((ServerLevel) p.level()).getEntity(s.body) instanceof Mob m && m.isAlive() && !m.isRemoved() ? m : null;
   }
@@ -214,7 +216,7 @@ final class NemesisTalk {
     DialogueNet.send(p, View.close());
   }
 
-  private static void finish(ServerPlayer p, Session s) {
+  static void finish(ServerPlayer p, Session s) {
     SESSIONS.remove(p.getUUID(), s);
     var n = rec(p, s);
     if (n == null) return;
@@ -241,7 +243,7 @@ final class NemesisTalk {
     }
   }
 
-  private static void render(ServerPlayer p, Session s) {
+  static void render(ServerPlayer p, Session s) {
     var n = rec(p, s);
     if (n == null) {
       end(p);
@@ -276,11 +278,11 @@ final class NemesisTalk {
     return m;
   }
 
-  private static Act act(Component text, Component tag, int weight, Component confirm, Runnable run) {
+  static Act act(Component text, Component tag, int weight, Component confirm, Runnable run) {
     return new Act(new Opt(text, tag == null ? Component.empty() : tag, false, Component.empty(), weight), confirm, () -> true, run);
   }
 
-  private static Act locked(Component text, Component tag, int weight, Component why) {
+  static Act locked(Component text, Component tag, int weight, Component why) {
     return new Act(new Opt(text, tag == null ? Component.empty() : tag, true, why, weight), null, () -> false, () -> {});
   }
 
@@ -354,7 +356,7 @@ final class NemesisTalk {
     s.page = () -> scenePage(p, s, sc, n, note);
   }
 
-  private static Page closing(ServerPlayer p, Session s, Component line, boolean narrator, Component note) {
+  static Page closing(ServerPlayer p, Session s, Component line, boolean narrator, Component note) {
     var acts = new ArrayList<Act>();
     acts.add(act(T.tr("Continue."), null, 0, null, () -> end(p)));
     return new Page(narrator, line, note, acts);

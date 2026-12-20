@@ -1,5 +1,6 @@
 package br.noctis;
 
+import br.noctis.NemesisData.Mem;
 import br.noctis.NemesisData.Rec;
 import br.noctis.NemesisData.State;
 import io.netty.buffer.ByteBuf;
@@ -64,8 +65,8 @@ final class NemesisNet {
    * {@code here} says that place is in the player's dimension, so it can be tracked.
    */
   record Card(String id, int rank, int state, int knowledge, Component name, Component rankName, Component epithet, List<Known> traits, int hidden, List<Component> memories,
-      int kills, int scars, int seed, int mask, String rival, Component where, boolean here, int x, int z, boolean captive, boolean mine, boolean ready,
-      boolean heir, MoleFile mole) {
+      int kills, int scars, int seed, int mask, int look, String rival, Component where, boolean here, int x, int z, boolean captive, boolean mine, boolean ready,
+      boolean heir, MoleFile mole, Dossier dossier) {
     void write(RegistryFriendlyByteBuf b) {
       b.writeUtf(id);
       b.writeVarInt(rank);
@@ -87,6 +88,7 @@ final class NemesisNet {
       b.writeVarInt(scars);
       b.writeVarInt(seed);
       b.writeVarInt(mask);
+      b.writeVarInt(look);
       b.writeUtf(rival);
       text(b, where);
       b.writeBoolean(here);
@@ -97,6 +99,7 @@ final class NemesisNet {
       b.writeBoolean(ready);
       b.writeBoolean(heir);
       mole.write(b);
+      dossier.write(b);
     }
 
     static Card read(RegistryFriendlyByteBuf b) {
@@ -107,7 +110,32 @@ final class NemesisNet {
       var traits = new ArrayList<Known>();
       for (int i = 0; i < tn; i++) traits.add(new Known(text(b), text(b), text(b), text(b)));
       return new Card(id, rank, state, knowledge, name, rankName, epithet, traits, b.readVarInt(), texts(b),
-          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readBoolean(), MoleFile.read(b));
+          b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(), text(b), b.readBoolean(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readBoolean(), MoleFile.read(b), Dossier.read(b));
+    }
+  }
+
+  /**
+   * What the player has pieced together about who a Nemesis is: how it fights and what it fears (persona), where it came from (history),
+   * who it is tied to (ties), what the chronicle says of it (timeline), what is on its head and where to look for it. Each part is cut to
+   * what the player knows: a face is style and weapon, a fight adds the origin and the ties, a file adds the turning point, the want, the
+   * secret and the weakness behind a fear.
+   */
+  record Dossier(List<Component> persona, List<Component> history, List<Component> ties, List<Component> timeline, int bounty, Component find, int post, boolean wanted) {
+    static final Dossier NONE = new Dossier(List.of(), List.of(), List.of(), List.of(), 0, Component.empty(), -1, false);
+
+    void write(RegistryFriendlyByteBuf b) {
+      texts(b, persona);
+      texts(b, history);
+      texts(b, ties);
+      texts(b, timeline);
+      b.writeVarInt(bounty);
+      text(b, find);
+      b.writeVarInt(post + 1);
+      b.writeBoolean(wanted);
+    }
+
+    static Dossier read(RegistryFriendlyByteBuf b) {
+      return new Dossier(texts(b), texts(b), texts(b), texts(b), b.readVarInt(), text(b), b.readVarInt() - 1, b.readBoolean());
     }
   }
 
@@ -201,7 +229,7 @@ final class NemesisNet {
 
   /** What the player asks: a faction's page, a visit to a prisoner, or a turned Nemesis at their side. */
   record Ask(int action, int faction, String id) implements CustomPacketPayload {
-    static final int OPEN = 0, REFRESH = 1, VISIT = 2, SUMMON = 3, SUPPLY = 4, FRAME = 5, STAND_DOWN = 6, OPEN_SEAT = 7;
+    static final int OPEN = 0, REFRESH = 1, VISIT = 2, SUMMON = 3, SUPPLY = 4, FRAME = 5, STAND_DOWN = 6, OPEN_SEAT = 7, POST = 8;
     static final Type<Ask> TYPE = NemesisNet.id("nemesis_ask");
     static final StreamCodec<ByteBuf, Ask> CODEC =
         StreamCodec.composite(ByteBufCodecs.VAR_INT, Ask::action, ByteBufCodecs.VAR_INT, Ask::faction, ByteBufCodecs.stringUtf8(48), Ask::id, Ask::new);
@@ -276,6 +304,16 @@ final class NemesisNet {
         if (n == null || !p.getUUID().equals(n.turned)) return;
         var why = Mole.deed(p, n, msg.action);
         if (why != null) p.sendOverlayMessage(why);
+        send(p, pages(p, n.faction, false));
+      }
+      case Ask.POST -> {
+        var n = Nemesis.data(s).get(NemesisData.uuid(msg.id));
+        if (n == null || !p.getUUID().equals(n.turned)) return;
+        var next = NemesisLife.Post.of((NemesisLife.post(n).ordinal() + 1) % NemesisLife.Post.values().length);
+        NemesisLife.post(n, next);
+        if (next == NemesisLife.Post.HUNT && (n.vow == null || Nemesis.data(s).get(n.vow) == null)) n.vow = NemesisLife.huntTarget(Nemesis.data(s), n);
+        Nemesis.data(s).setDirty();
+        p.sendOverlayMessage(T.tr("%s: %s", n.name, T.tr(next.label)));
         send(p, pages(p, n.faction, false));
       }
       default -> {}
@@ -363,8 +401,62 @@ final class NemesisNet {
     if (k >= 2 && n.rival != null && d.get(n.rival) != null) rival = n.rival.toString();
     boolean shown = k >= 1;
     return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
-        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
-        mine ? mole(d, n, player, now) : MoleFile.NONE);
+        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, shown ? NemesisPersona.look(n) : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
+        mine ? mole(d, n, player, now) : MoleFile.NONE, dossier(d, n, player, k, mine));
+  }
+
+  /** The dossier of a Nemesis for one player (see {@link Dossier}). Bounded: eight lines of timeline, the rest a handful. */
+  static Dossier dossier(NemesisData d, Rec n, UUID player, int k, boolean mine) {
+    if (k < 1) return Dossier.NONE;
+    var persona = new ArrayList<Component>();
+    persona.add(NemesisPersona.style(n));
+    persona.add(T.tr("Carries %s.", NemesisPersona.weapon(n)));
+    persona.add(T.tr("Opens with \"%s\"", NemesisPersona.voice(n)));
+    var pr = NemesisPersona.of(n);
+    if (k >= 2) {
+      persona.add(T.tr("Loves %s.", T.tr(NemesisPersona.LOVES[n.bloc()][pr.love()])));
+      if (k >= 3) persona.add(T.tr("Fears %s.", T.tr(NemesisPersona.FEARS[n.bloc()][pr.fear()])));
+      else persona.add(T.tr("Something frightens them. You do not know what."));
+    }
+    var history = new ArrayList<Component>();
+    if (k >= 2) {
+      var h = NemesisPersona.history(d, n, NemesisLife.place(n));
+      for (int i = 0; i < 3 && i < h.size(); i++) if (i == 0 || k >= 3) history.add(h.get(i));
+      if (k < 3) history.add(T.tr("There is more, and it is in their file."));
+    }
+    if (k >= 3 && NemesisPersona.hasSecret(n)) history.add(T.tr("Secret: %s", NemesisPersona.secret(n)));
+    var ties = new ArrayList<Component>();
+    if (k >= 2) {
+      var m = d.get(n.mentor);
+      if (m != null && m.state != State.DEAD) ties.add(T.tr("Trained by %s.", m.name));
+      var kin = d.get(n.kin);
+      if (kin != null && kin.state != State.DEAD) ties.add(T.tr("Kin of %s.", kin.name));
+      var rival = d.get(n.rival);
+      if (rival != null && n.feud) ties.add(T.tr("Sworn to settle it with %s.", rival.name));
+      int pupils = NemesisLife.proteges(d, n);
+      if (pupils > 0) ties.add(pupils == 1 ? T.tr("Trains one younger.") : T.tr("Trains %s younger ones.", pupils));
+      var v = d.get(n.vow);
+      if (v != null && v.state != State.DEAD) ties.add(T.tr("Has sworn vengeance on %s.", v.name));
+      if (k >= 3) {
+        var lover = d.get(n.lover);
+        if (lover != null && lover.state != State.DEAD) ties.add(T.tr("Loves %s.", lover.name));
+      }
+      if (!n.heirloom.isEmpty()) ties.add(T.tr("Carries the weapon of %s.", n.heirloom));
+    }
+    var timeline = new ArrayList<Component>();
+    for (var it = d.chronicle.descendingIterator(); it.hasNext() && timeline.size() < 8;) {
+      var e = it.next();
+      if (e.faction == n.faction && (e.a.equals(n.name) || e.b.equals(n.name))) timeline.add(Component.empty().append(T.tr("Day %s", e.time / Nemesis.DAY)).append("  ").append(Nemesis.line(e)));
+    }
+    Component find = Component.empty();
+    if (n.state.seated() && k >= 2) find = T.tr("Home: %s. Most often abroad %s.", NemesisLife.place(n), n.bloc() == 2 ? T.tr("by day") : T.tr("after dark"));
+    if (n.state == State.DEAD && n.graveDim >= 0 && k >= 2) {
+      var g = BlockPos.of(n.grave);
+      find = T.tr("Buried near %s, %s.", g.getX(), g.getZ());
+    }
+    int post = mine ? NemesisLife.post(n).ordinal() : -1;
+    boolean wanted = n.state.seated() && !mine && (n.bounty > 0 || NemesisBody.remembers(n, player, Mem.KILLED_YOU, Mem.YOU_KILLED_KIN, Mem.KILLED_FRIEND, Mem.HUMILIATED, Mem.BETRAYED, Mem.STOLE_FROM, Mem.DECLINED));
+    return new Dossier(persona, history, ties, timeline, n.bounty, find, post, wanted);
   }
 
   /** The Mole's file for its player: the numbers, the climb, what can be done today. */

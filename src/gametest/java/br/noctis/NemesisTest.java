@@ -251,6 +251,7 @@ final class NemesisTest {
     for (int r = 3; r <= 6; r++) {
       var x = Nemesis.create(d, FROSTFANG, 1, DAY, rng);
       x.rank = r - 1;
+      x.mentor = x.kin = null;
       x.xp = cost[r] - 1;
       Nemesis.kill(d, top(d, FROSTFANG, r), DAY, 4, "");
       // x holds a seat of rank r-1 on top of the chart; it is the only one of that rank who matters here
@@ -387,9 +388,9 @@ final class NemesisTest {
     Nemesis.kill(d, top(d, f, 2), DAY, 4, "");
     var m = Nemesis.playerKilled(d, null, f, PLAYER, "Aldric", DAY + 2, 5L, 0);
     check(m.rank == 2 && d.seated(f, 2) == 8, "With rank 2 vacant a new killer takes it");
-    // memory is a ring of 12
+    // memory is a ring of 16
     for (int i = 0; i < 20; i++) Nemesis.playerKilled(d, n, f, PLAYER, "Aldric", DAY + 10 + i, i, 0);
-    check(n.memory.size() == 12 && n.kills == 22, "Memories are a ring of twelve: " + n.memory.size());
+    check(n.memory.size() == NemesisData.MEMORIES && n.kills == 22, "Memories are a ring of sixteen: " + n.memory.size());
     // fleeing
     var h = top(d, f, 3);
     h.fear = 8;
@@ -463,6 +464,7 @@ final class NemesisTest {
       var x = ranked(e, f, 3).get(0);
       var y = ranked(e, f, 3).get(1);
       x.kills = 6;
+      x.mentor = y.mentor = x.kin = y.kin = null;
       int xpBefore = x.xp, ypBefore = y.xp;
       Nemesis.duel(e, x, y, DAY, dice(i));
       var w = x.won == 1 ? x : y;
@@ -535,7 +537,9 @@ final class NemesisTest {
     check(d.seated(f, 3) == 6 && ranked(d, f, 3).stream().noneMatch(r -> r == leaver), "An exile's seat is refilled the same day");
     check(leaver.rank == 3 && d.get(leaver.id) == leaver, "The exile keeps its name and rank on the record");
     // hiding ends when the day is up and the fear has fallen
+    NemesisLife.enabled = false;
     for (int day = 3; day <= 6; day++) Nemesis.dailyTick(d, f, day, day * DAY);
+    NemesisLife.enabled = true;
     check(hider.fear < 60 && hider.state == State.ALIVE, "Fear fades two a day and the hiding Nemesis returns: " + hider.fear + " " + hider.state);
     // a hiding Nemesis does not lead raids and earns nothing meanwhile
     var e = world(14);

@@ -76,6 +76,11 @@ final class ClansScreen extends Screen {
     }
   }
 
+  /** Scrolls the open page (the capture scenes use it). */
+  void scrollBy(int amount) {
+    scroll = Math.clamp(scroll + amount, 0, scrollMax);
+  }
+
   /** Opens a page on a chosen face (the capture scenes use it). */
   void select(String id, int tab) {
     selected = id;
@@ -312,6 +317,10 @@ final class ClansScreen extends Screen {
       default -> {}
     }
     if (card.mine()) g.fill(x + 1, y + 1, x + m + 1, y + m + 1, GOLD);
+    if (card.dossier().wanted()) {
+      // a red bar down the left edge: it is after you
+      g.fill(x + 1, y + 1, x + 3, y + size - 1, RED);
+    }
     if (card.heir()) {
       // the heir of an abdicating Elder: a small crown in the lower left corner, three points over a band
       int cx = x + 2, cy = y + size - m - 2, band = Math.max(1, m / 3);
@@ -337,7 +346,7 @@ final class ClansScreen extends Screen {
   }
 
   private LivingEntity body(Card card) {
-    return bodies.computeIfAbsent(card.id() + ":" + card.rank() + ":" + card.scars(), k -> {
+    return bodies.computeIfAbsent(card.id() + ":" + card.rank() + ":" + card.scars() + ":" + card.look(), k -> {
       var level = Minecraft.getInstance().level;
       int f = pages.faction(), bloc = WorldBrain.bloc(f);
       EntityType<?> type;
@@ -348,7 +357,7 @@ final class ClansScreen extends Screen {
         type = Fiends.HOLDERS.get(i).get();
       }
       if (!(type.create(level, EntitySpawnReason.LOAD) instanceof LivingEntity e)) return null;
-      String ins = NemesisBody.INSERT + f + ":" + card.rank() + ":" + card.scars() + ":" + card.seed() + ":" + card.mask();
+      String ins = NemesisBody.INSERT + f + ":" + card.rank() + ":" + card.scars() + ":" + card.seed() + ":" + card.mask() + ":" + card.look();
       e.setCustomName(Component.literal(" ").withStyle(s -> s.withInsertion(ins)));
       return e;
     });
@@ -422,6 +431,12 @@ final class ClansScreen extends Screen {
       });
       any = true;
     }
+    if (card.mine() && card.dossier().post() >= 0) {
+      var post = NemesisLife.Post.of(card.dossier().post());
+      bx = button(g, mx, my, TC.s("Post: %s", TC.s(post.label)), bx, by, () -> ask(Ask.POST, pages.faction(), card.id()));
+      if (inside(mx, my, bx - 4, by, 4, 18)) tip = List.of(Component.literal(TC.s(post.text)));
+      any = true;
+    }
     if (card.mine() && card.ready()) {
       bx = button(g, mx, my, TC.s("Call them"), bx, by, () -> {
         onClose();
@@ -462,7 +477,22 @@ final class ClansScreen extends Screen {
     }
     if (any) y = by + 21;
 
+    var dos = card.dossier();
+    if (dos.wanted()) y = paragraph(g, dos.bounty() > 0 ? TC.s("Wanted: they have put %s silver on your head.", dos.bounty()) : TC.s("They want you, and have not forgotten why."), tx, y + 2, tw, RED);
     if (!card.where().getString().isBlank()) y = paragraph(g, card.where().getString(), tx, y + 2, tw, MUTED);
+    if (!dos.find().getString().isBlank()) y = paragraph(g, dos.find().getString(), tx, y, tw, FAINT);
+    if (!dos.persona().isEmpty()) {
+      y = head(g, TC.s("Who they are"), tx, y + 5, tw);
+      for (var ln : dos.persona()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
+    }
+    if (!dos.history().isEmpty()) {
+      y = head(g, TC.s("Where they came from"), tx, y + 5, tw);
+      for (var ln : dos.history()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
+    }
+    if (!dos.ties().isEmpty()) {
+      y = head(g, TC.s("Ties"), tx, y + 5, tw);
+      for (var ln : dos.ties()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
+    }
     y = head(g, TC.s("Traits"), tx, y + 5, tw);
     for (var t : card.traits()) {
       y = paragraph(g, t.name().getString(), tx, y + 2, tw, TEXT);
@@ -474,6 +504,10 @@ final class ClansScreen extends Screen {
     y = head(g, TC.s("Between you"), tx, y + 5, tw);
     if (card.memories().isEmpty()) y = paragraph(g, TC.s("Nothing has happened between you yet."), tx, y + 2, tw, FAINT);
     for (var m : card.memories()) y = paragraph(g, m.getString(), tx, y + 2, tw, TEXT);
+    if (!dos.timeline().isEmpty()) {
+      y = head(g, TC.s("What the chronicle says"), tx, y + 5, tw);
+      for (var ln : dos.timeline()) y = paragraph(g, ln.getString(), tx, y + 2, tw, MUTED);
+    }
     scrollMax = Math.max(0, y - top - ch + 12);
     scroll = Math.min(scroll, scrollMax);
   }

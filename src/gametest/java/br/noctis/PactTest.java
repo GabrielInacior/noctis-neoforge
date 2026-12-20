@@ -505,6 +505,7 @@ public final class PactTest {
     RealmTest.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
+    NemesisLifeTest.run(test, p);
     QuestTest.run(test, p);
     DialogueTest.run(test, p);
     BacklogTest.run(test);

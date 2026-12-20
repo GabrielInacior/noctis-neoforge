@@ -80,6 +80,7 @@ final class NemesisVerbs {
     m.setHealth(1);
     long now = Nemesis.clock(d, l.getGameTime());
     Nemesis.scar(n);
+    NemesisLife.mistreated(n, 4);
     if (n.state != State.EXILED) {
       n.state = State.WOUNDED;
       n.until = now + ALLY_REST;
@@ -106,6 +107,8 @@ final class NemesisVerbs {
     if (tag.getStringOr(NemesisBody.TAG, "").isEmpty() || tag.getIntOr(SPENT, 0) == 1 || RaidForces.unit(m) || tag.contains(ALLY)) return;
     float floor = m.getMaxHealth() * FALLS_AT;
     if (m.getHealth() - e.getNewDamage() > floor) return;
+    var held = NemesisBody.LIVE.get(m.getUUID());
+    if (held != null && held.duel == 2) return;
     var d = Nemesis.data(l.getServer());
     var n = Nemesis.bodyOf(d, m);
     if (n == null || n.state == State.DEAD) return;
@@ -198,7 +201,14 @@ final class NemesisVerbs {
 
   /** Why this Nemesis cannot be made the player's, or null when it can. */
   static Component cannotTurn(ServerPlayer p, Rec n) {
-    return cannotTurn(n, p.getUUID(), Noctis.get(p, "path"), Web.level(p));
+    var why = cannotTurn(n, p.getUUID(), Noctis.get(p, "path"), Web.level(p));
+    if (why != null || p.isCreative()) return why;
+    // one at Blood Level 1, two from 20, three from 35 (NemesisLife.maxRecruits)
+    var d = Nemesis.data(Quests.server(p));
+    int cap = NemesisLife.maxRecruits(Web.level(p));
+    if (!p.getUUID().equals(n.turned) && NemesisLife.recruits(d, p.getUUID()) >= cap)
+      return cap >= 3 ? T.tr("You already hold three, the most any will is able to keep.") : T.tr("You already hold %s. Another at Blood Level %s.", cap, cap == 1 ? 20 : 35);
+    return null;
   }
 
   static Component cannotTurn(Rec n, UUID player, int path, int level) {
@@ -341,6 +351,7 @@ final class NemesisVerbs {
     if (n.state == State.DEAD) return false;
     if (v == Verb.CAPTURE && !p.isCreative() && Quests.count(p, "minecraft:lead") < 1) return false;
     if (v == Verb.TURN && !scene && cannotTurn(p, n) != null) return false;
+    if (body != null) NemesisScenes.duelEnded(p, n, NemesisBody.LIVE.get(body.getUUID()), v);
 
     if (v == Verb.EXECUTE) {
       n.captor = null;
@@ -420,6 +431,7 @@ final class NemesisVerbs {
     tag.putString(ALLY, p.getUUID().toString());
     tag.putLong(ALLY_UNTIL, l.getGameTime() + ALLY_LIFE);
     tag.putInt(SPENT, 1);
+    if (n.summoned > 0 && now - n.summoned < Nemesis.DAY) NemesisLife.mistreated(n, 3);
     n.summoned = now;
     d.setDirty();
     Noctis.say(p, T.tr("§6%s answers your call.", NemesisBody.title(n)));
@@ -510,6 +522,8 @@ final class NemesisVerbs {
         }
         var day = mole(d, n, now, d.rnd());
         if (day == Mole.Day.KEPT) {
+          var work = NemesisLife.recruitDay(d, n, now, d.rnd());
+          if (work != null) Noctis.say(p, Component.empty().append("§7").append(work));
           if (Mole.announced(n) < n.rank) {
             Mole.announce(n);
             Noctis.say(p, T.tr("§6A note under a stone: %s has taken the rank of %s. %s", NemesisBody.title(n), Nemesis.rankName(n.bloc(), n.rank), Mole.climb(d, n)));
