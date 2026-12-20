@@ -1,0 +1,416 @@
+# Frost Longhouse (Overworld, Frostfang): Hrodulf's hall; the awake Elder hears insults on Mondays and keeps the cousins on Fridays. Skald Ingrun never sings the cairn; the stone by the door is Liv's (docs/LORE.md section 5, section 13).
+# Voices: the keeper of the insult log, a housewife counting cousins, a carver, a horn-bearer, a salter, a brewer, the cradle-rocker, an axe-wall keeper, the yard-master, the eldest.
+
+=== monday  [hall]
+title: The Insult Log | O Registro de Insultos
+author: Bera Stonehand, keeper | Bera Mãodepedra, guardiã
+[en]
+THE INSULT LOG
+Kept for the high seat
+
+Bera Stonehand, keeper. Quarrels are carried outside. Weather is inside. Insults are written here, by day, so the high seat may weigh them.
+---
+MONDAY. Hrodulf hears insults at the high seat. One honest insult beats ten kindnesses, he says, and means it. The insulted stands. The insulter stands. Nobody sits until one laughs or leaves.
+---
+Last Monday. Eyvind called Njal a shorn sheep. Njal said a sheep at least has the sense to leave in winter. Hrodulf asked which was the better insult. They could not agree. Both were fed.
+---
+The Monday before. A cousin called the longhouse a very long barn. Hrodulf asked where he would prefer to sleep. In the barn, said the cousin. He was given the barn. He has not complained since, and neither has the barn.
+---
+THE RULE. What is said on Monday is washed out by Friday, when the cousins come. What is still said on Friday is a war. Hrodulf has started three. Each was just. I was asked to write that down, and I write it.
+[pt]
+O REGISTRO DE INSULTOS
+Guardado para o assento alto
+
+Bera Mãodepedra, guardiã. Brigas são levadas para fora. O tempo fica dentro. Insultos são escritos aqui, por dia, para que o assento alto os pese.
+---
+SEGUNDA. Hrodulf ouve insultos no assento alto. Um insulto honesto vale dez gentilezas, diz ele, e quer dizer. O insultado fica de pé. O insultador fica de pé. Ninguém senta até um rir ou ir embora.
+---
+Segunda passada. Eyvind chamou Njal de ovelha tosquiada. Njal disse que ao menos a ovelha tem juízo para partir no inverno. Hrodulf perguntou qual era o melhor insulto. Não chegaram a acordo. Os dois foram alimentados.
+---
+Segunda anterior. Um primo chamou a casa comprida de celeiro muito longo. Hrodulf perguntou onde ele preferia dormir. No celeiro, disse o primo. Deram-lhe o celeiro. Ele nunca mais reclamou, nem o celeiro.
+---
+A REGRA. O que se diz na segunda é lavado até sexta, quando vêm os primos. O que ainda se diz na sexta é guerra. Hrodulf começou três. Cada uma foi justa. Pediram-me que escrevesse, e escrevo.
+
+=== friday  [hall]
+title: The Friday Count | A Contagem de Sexta
+author: Dagny the Housewife | Dagny, a Dona da Casa
+[en]
+THE FRIDAY COUNT
+Beds, boots and cousins
+
+Dagny, who keeps the house. The cousins come on Friday. Count the beds. Wipe your boots: the floor is swept for cousins, not for you.
+---
+LAST FRIDAY. Thirty-one cousins, twenty-nine beds. The two without went to the loft and said it was the best night of their lives, and would not say why. I checked the loft. It was cold.
+---
+A stranger counts as a cousin until Friday. After Friday the stranger counts as what he does. I have had strangers become cousins, and cousins become strangers, and once a stranger become a goat.
+---
+THE ARRIVAL. They knock on the post, wolf, man or neither. We answer all three the same way: come in, mind the step, leave your quarrel at the door with the axes.
+
+Nobody has ever taken the quarrel back out with him.
+---
+FOUR EXTRA BLANKETS are folded at the back of the chest. They are for four cousins who have not come yet. I have folded them for six years. I will fold them for six more.
+[pt]
+A CONTAGEM DE SEXTA
+Camas, botas e primos
+
+Dagny, que cuida da casa. Os primos vêm na sexta. Conte as camas. Limpe as botas: o chão é varrido para os primos, não para você.
+---
+SEXTA PASSADA. Trinta e um primos, vinte e nove camas. Os dois sem cama foram para o sótão e disseram que foi a melhor noite da vida, e não disseram por quê. Fui ver o sótão. Estava frio.
+---
+Um estranho conta como primo até sexta. Depois de sexta conta como o que faz. Já vi estranhos virarem primos, primos virarem estranhos, e uma vez um estranho virar cabra.
+---
+A CHEGADA. Batem no poste, lobo, homem ou nenhum dos dois. Respondemos aos três igual: entre, cuidado com o degrau, deixe a briga na porta com os machados.
+
+Ninguém nunca levou a briga de volta consigo.
+---
+QUATRO COBERTORES a mais estão dobrados no fundo do baú. São para quatro primos que ainda não vieram. Dobro-os há seis anos. Dobrarei por mais seis.
+
+=== beams  [hall holy]
+title: The Beam Book | O Livro das Vigas
+author: Ketil the Carver | Ketil, o Entalhador
+[en]
+THE BEAM BOOK
+Carved first on the rafters, copied here for those who cannot climb
+
+Ketil the Carver. Beams are carved with every guest-right kept. Names on the rafters, one for each winter.
+---
+THE FIRST BEAM. Forty-one guest-rights, forty-one marks. One mark, a short cut slanted the other way, is for a guest who stayed beyond the third night and became a wolf of the house. He is carved bigger than the rest, and I am told he disliked it.
+---
+THE SECOND BEAM. The winters, one name each. Where the pack lost someone, the name is cut deeper. Where the pack lost many, I have been asked to cut one name, and cut the rest in smaller letters beneath.
+
+I did it as they asked. I think about it.
+---
+THE THIRD BEAM is bare. It was raised in the year of the third war. Hrodulf said it was to be left for a winter worth naming. It has been bare for thirty-one years. Last week I found a single cut on it, small, low, in a hand I did not know. I did not look closer.
+---
+Hold the horn up for the first snow. The horn is held up to the beams so the beams may drink. They drink nothing. We hold it up all the same, and it is lighter when we put it down.
+[pt]
+O LIVRO DAS VIGAS
+Entalhado primeiro nos caibros, copiado aqui para quem não pode subir
+
+Ketil, o Entalhador. As vigas são entalhadas com cada direito de hóspede cumprido. Nomes nos caibros, um por inverno.
+---
+A PRIMEIRA VIGA. Quarenta e um direitos de hóspede, quarenta e uma marcas. Uma marca, um corte curto inclinado para o outro lado, é de um hóspede que ficou além da terceira noite e virou lobo da casa. Foi entalhado maior que os outros, e dizem que não gostou.
+---
+A SEGUNDA VIGA. Os invernos, um nome cada. Onde a alcateia perdeu alguém, o nome é cortado mais fundo. Onde perdeu muitos, pediram-me que cortasse um nome só, e o resto em letras menores abaixo.
+
+Fiz como pediram. Penso nisso.
+---
+A TERCEIRA VIGA está limpa. Foi erguida no ano da terceira guerra. Hrodulf disse que ficaria para um inverno digno de nome. Está limpa há trinta e um anos. Semana passada achei nela um corte único, pequeno, baixo, numa letra que não conheço. Não olhei de perto.
+---
+Erga o chifre na primeira neve. O chifre é erguido às vigas para que bebam. Não bebem nada. Erguemos assim mesmo, e ele fica mais leve quando o baixamos.
+
+=== horn  [feast]
+title: The Horn Rota | A Escala do Chifre
+author: Aska the Horn-bearer | Aska, a Portadora do Chifre
+[en]
+THE HORN ROTA
+Who drinks, who pours, who is silent
+
+Aska, horn-bearer. The horn is passed to the left. Pass it, do not keep it. Mead is for those who came back. Ale is for the weather. Mead for the news.
+---
+FIRST HORN. The eldest drinks, then the loud. The skald sings after the second horn, never before. The skald is fed first; songs are costly.
+
+SECOND HORN. Spill a drop for the ones who are not here. It goes on the floor.
+---
+The floor has had much. It does not say whether it is enough.
+
+THE EMPTY SEAT. Do not stare at it. It is at the left of the high seat, and the horn goes round it without stopping, as water goes round a stone. Visitors stare. We cough.
+---
+The long table seats forty and is rarely full.
+
+HOW TO POUR. Meat on the bone; teeth are for the bone. Eat your meat, and say nothing that cannot be said by Friday. And if the horn comes back to you full, someone did not drink. Look to your right and ask why.
+---
+Quietly.
+[pt]
+A ESCALA DO CHIFRE
+Quem bebe, quem serve, quem se cala
+
+Aska, portadora do chifre. O chifre passa para a esquerda. Passe-o, não o guarde. Hidromel é para quem voltou. Cerveja é para o tempo. Hidromel para as notícias.
+---
+PRIMEIRO CHIFRE. Bebe o mais velho, depois o mais barulhento. A escalda canta depois do segundo chifre, nunca antes. A escalda é alimentada primeiro; canções custam caro.
+
+SEGUNDO CHIFRE. Derrame uma gota pelos que não estão. Vai no chão.
+---
+O chão já recebeu muito. Não diz se basta.
+
+O ASSENTO VAZIO. Não o encare. Fica à esquerda do assento alto, e o chifre o contorna sem parar, como a água contorna uma pedra. Visitantes encaram. Nós tossimos.
+---
+A mesa longa comporta quarenta e raramente está cheia.
+
+COMO SERVIR. Carne no osso; dentes são para o osso. Coma sua carne e não diga nada que não possa ser dito até sexta. E se o chifre voltar cheio a você, alguém não bebeu. Olhe à direita e pergunte por quê.
+---
+Baixinho.
+
+=== salt  [store]
+title: The Winter Count | A Contagem do Inverno
+author: Gudrun the Salter | Gudrun, a Salgadora
+[en]
+THE WINTER COUNT
+The larder and the north wall
+
+Gudrun, salter. The winter meat is for the winter. Count the hooks at the first snow, then again at the second. Whoever counts only once is a poet.
+---
+BARLEY, stacked against the north wall. It keeps because it is cold, and the cold keeps because we do not light the north end. Do not light the north end.
+
+SMOKED COD. Older than it looks. I salted it in a year I do not name. It tastes of that year.
+---
+If you eat it, you will understand. If you understand, do not tell the cook.
+
+FURS for the first frost. Counted at snow. There is always one fur more than the book says, small, grey, kept at the back. I have never counted it. It is not mine.
+---
+CANDLE STUBS are saved for the stones. Not for reading. For the small stone by the door, and for the stones in the yard. One stub a month. I light them myself.
+[pt]
+A CONTAGEM DO INVERNO
+A despensa e o muro norte
+
+Gudrun, salgadora. A carne de inverno é para o inverno. Conte os ganchos na primeira neve, e de novo na segunda. Quem conta só uma vez é poeta.
+---
+A CEVADA, empilhada contra o muro norte. Dura porque faz frio, e o frio dura porque não acendemos o lado norte. Não acenda o lado norte.
+
+O BACALHAU DEFUMADO. Mais velho do que parece. Salguei num ano que não nomeio. Tem gosto desse ano.
+---
+Se comer, vai entender. Se entender, não conte à cozinheira.
+
+AS PELES para a primeira geada. Contadas na neve. Sempre há uma pele a mais que o livro diz, pequena, cinza, guardada ao fundo. Nunca a contei. Não é minha.
+---
+OS TOCOS DE VELA são guardados para as pedras. Não para ler. Para a pedra pequena junto à porta, e para as pedras do pátio. Um toco por mês. Eu mesma acendo.
+
+=== mead  [store]
+title: Notes of the Brewer | Notas do Cervejeiro
+author: Brewer Halvard | Cervejeiro Halvard
+[en]
+NOTES OF THE BREWER
+Casks, taps and the red one
+
+Halvard, brewer. Do not tap the red one.
+---
+THE MEAD CASKS. Seven. Six are mine. They are honey, water, time, and a little patience. The seventh is the red one. It was here when I came.
+---
+THE RED CASK is warm when the others are cold and cold in July. It does not leak. It does not need a tap. It has been tapped once, in my father's day, by a man who wanted to know. He knew, and he has never said, and he took up farming in the south.
+---
+THE ALE is for the weather, the mead for the news. I brew by the weather. Good news in a bad winter makes a dull mead; bad news in a good winter makes a mean one.
+
+Last winter was both. It is the best mead I have made and I do not like it.
+---
+If you are reading this and you have been sent to tap the red one, put the tap down. Ask Marit the Eldest. She will say what she says. Do as she says.
+[pt]
+NOTAS DO CERVEJEIRO
+Barris, torneiras e o vermelho
+
+Halvard, cervejeiro. Não abra o vermelho.
+---
+OS BARRIS DE HIDROMEL. Sete. Seis são meus. São mel, água, tempo e um pouco de paciência. O sétimo é o vermelho. Já estava aqui quando cheguei.
+---
+O BARRIL VERMELHO é quente quando os outros são frios e frio em julho. Não vaza. Não precisa de torneira. Foi aberto uma vez, no tempo de meu pai, por um homem que queria saber. Ele soube, nunca contou, e foi plantar no sul.
+---
+A CERVEJA é para o tempo, o hidromel para as notícias. Fabrico pelo tempo. Boa notícia em inverno ruim dá hidromel insosso; má notícia em inverno bom dá um mesquinho.
+
+O último inverno foi os dois. É o melhor hidromel que já fiz e não gosto dele.
+---
+Se está lendo isto e foi mandado abrir o vermelho, largue a torneira. Pergunte a Marit, a Anciã. Ela dirá o que disser. Faça como ela disser.
+
+=== cradle  [sleep]
+title: The Cradle Rota | A Escala do Berço
+author: Nurse Jorun | Ama Jorun
+[en]
+THE CRADLE ROTA
+Hearth, loft and the small cot
+
+Jorun, nurse. Furs by the fire for the young. The box-bed by the fire is for the old. Cousins sleep in the loft, in rows. Quiet after the third horn.
+---
+SNORING is a form of loyalty. A man who snores is telling the house he is here. If a man does not snore, we send someone to see. This has saved three lives and ruined one marriage.
+---
+THE CRADLE by the hearth. Rock it in passing. Never stop to rock it; never walk by without a hand. It is empty. It is rocked eleven hundred times a night by those who do not think about it.
+---
+THE SMALL COT in the corner is kept made. Clean linen, a fur, a stone warmed at the fire each evening and put at the foot. I do it. The pack does not ask me why, and I do not say.
+
+It is good for the one who does it. It is a small chore. It is a small cot.
+---
+Furs are shared. So is the draught. If you wake in the night and the cradle is still, put a hand on it. Whoever put it still is not far. Do not look for them.
+[pt]
+A ESCALA DO BERÇO
+Lareira, sótão e a caminha
+
+Jorun, ama. Peles junto ao fogo para os jovens. A cama de caixa junto ao fogo é dos velhos. Primos dormem no sótão, em fileiras. Silêncio depois do terceiro chifre.
+---
+RONCAR é uma forma de lealdade. Quem ronca avisa à casa que está aqui. Se um homem não ronca, mandamos alguém ver. Isso já salvou três vidas e arruinou um casamento.
+---
+O BERÇO junto à lareira. Embale ao passar. Nunca pare para embalar; nunca passe sem uma mão. Está vazio. É embalado mil e cem vezes por noite por quem nem pensa nisso.
+---
+A CAMINHA do canto é mantida arrumada. Linho limpo, uma pele, uma pedra aquecida no fogo toda tarde e posta ao pé. Eu faço. A alcateia não pergunta por quê, e eu não digo.
+
+Faz bem a quem faz. É uma tarefa pequena. É uma caminha pequena.
+---
+Peles são partilhadas. A corrente de ar também. Se acordar de noite e o berço estiver parado, ponha a mão nele. Quem o parou não está longe. Não procure.
+
+=== axes  [war]
+title: The Axe Wall | A Parede dos Machados
+author: Torvald the Armourer | Torvald, o Armeiro
+[en]
+THE AXE WALL
+Each notch, its story
+
+Torvald, armourer. Axes sleep with their owners. Axes by the door; peace is inside. A notched axe is a story. Ask.
+---
+HRODULF'S AXE hangs highest and is not notched. Three wars, and not a mark on it. He says that is because he used the other side. I have asked which side. He says Monday's.
+---
+OLD GRIM'S AXE has nineteen notches. Seventeen are enemies. Two are doors he forgot were doors. He loves it for the two.
+
+THE SMALL AXE at the end has a handle worn to the shape of a very small hand. It is nobody's.
+---
+It is cleaned and oiled each month by whoever is nearest, and put back with the blade facing the wall, so no one need look at it.
+
+FILE YOUR INSULTS under B for Battle. When the insult is settled, move it to F for Friday. I keep the index.
+---
+It runs to three thousand cards. Hrodulf says it is the finest history of the pack. I say it is a catalogue of how loud we are.
+[pt]
+A PAREDE DOS MACHADOS
+Cada entalhe, sua história
+
+Torvald, armeiro. Machados dormem com seus donos. Machados à porta; a paz fica dentro. Machado entalhado é uma história. Pergunte.
+---
+O MACHADO DE HRODULF fica no alto e não tem entalhes. Três guerras, e nem uma marca. Ele diz que usou o outro lado. Perguntei qual. Disse que o de segunda.
+---
+O MACHADO DO VELHO GRIM tem dezenove entalhes. Dezessete são inimigos. Dois são portas que ele esqueceu que eram portas. Ele o ama por causa dos dois.
+
+O MACHADO PEQUENO no fim tem o cabo gasto no formato de uma mão muito pequena. Não é de ninguém.
+---
+É limpo e untado todo mês por quem estiver mais perto, e recolocado com a lâmina voltada à parede, para que ninguém precise olhar.
+
+ARQUIVE seus insultos em B de Batalha. Quando o insulto se resolve, passe para S de Sexta. Eu guardo o índice.
+---
+São três mil fichas. Hrodulf diz que é a melhor história da alcateia. Eu digo que é um catálogo de como somos barulhentos.
+
+=== yard  [war]
+title: Rules of the Yard | Regras do Pátio
+author: Yard-master Brannr | Mestre do Pátio Brannr
+[en]
+RULES OF THE YARD
+Spear-length apart
+
+Brannr, yard-master. Spears face the door. Shields hang by clan colour. Spear-length apart in the yard, and not an inch closer, not even for a joke.
+---
+BLOOD ON MONDAY, mead on Friday. A fight in the yard is a fight; a fight in the hall is an insult. Take it outside, and take it slowly. The longhouse is long so the quarrel is slow.
+
+THE POSTS. Wolf, man or neither: knock.
+---
+Nothing comes in that has not been named. Honest war, honest peace, no third thing. That is the whole of the yard's law.
+
+THE LAST MAN IN THE YARD each night puts out the lantern and says, quietly, "No one left." It is a custom. I never asked why it is said quietly.
+---
+Some nights there is an answer. It is always the wind.
+
+Hold your spear as you hold your word: loose enough to give, firm enough to hurt. Brannr.
+[pt]
+REGRAS DO PÁTIO
+A um comprimento de lança
+
+Brannr, mestre do pátio. Lanças viradas para a porta. Escudos pendem por cor de clã. A um comprimento de lança no pátio, nem uma polegada mais perto, nem de brincadeira.
+---
+SANGUE NA SEGUNDA, hidromel na sexta. Briga no pátio é briga; briga no salão é insulto. Leve para fora, e leve devagar. A casa é comprida para que a briga seja lenta.
+
+OS POSTES. Lobo, homem ou nenhum: bata.
+---
+Nada entra sem ser nomeado. Guerra honesta, paz honesta, nada de terceira coisa. Essa é toda a lei do pátio.
+
+O ÚLTIMO HOMEM NO PÁTIO apaga a lanterna toda noite e diz, baixinho: "Ninguém ficou." É um costume. Nunca perguntei por que se diz baixinho.
+---
+Algumas noites há resposta. É sempre o vento.
+
+Segure a lança como segura a palavra: frouxa o bastante para ceder, firme o bastante para ferir. Brannr.
+
+=== stone  [holy]
+title: The Stone by the Door | A Pedra junto à Porta
+author: Marit the Eldest | Marit, a Anciã
+[en]
+THE STONE BY THE DOOR
+Said once a year, at the first snow
+
+Marit the Eldest. Four months. Say nothing. Leave a stone.
+---
+I write this because the young ask, and a custom nobody explains is a custom nobody keeps.
+
+THE STONE is small. It sits beside the door where a hand can reach it passing. Do not move it.
+---
+It was set there by one man in one morning, and it has never been lifted since.
+
+Its name is Liv. We say the name once a year. We do not say more.
+
+THE CUSTOM. A visitor who sees it asks what it is, and is told: a stone.
+---
+If he asks again, he is told: a stone beside a door. If he asks a third time, Hrodulf comes down from the high seat and sits next to him, and says nothing for an hour.
+
+Few ask a third time.
+---
+WHY WE LEAVE STONES. Because a stone is the one thing that remains where you put it. A wolf may change, a man may change, a house may burn, but a stone placed in good faith will wait.
+
+Hrodulf can lift the large cairns in one hand. He does not lift this one.
+---
+WHEN YOU COME IN from the cold and the pack asks if you are well, say yes. When they ask if you will stay, say yes. When they ask nothing, put a hand on the stone for a moment, and go in.
+[pt]
+A PEDRA JUNTO À PORTA
+Dito uma vez por ano, na primeira neve
+
+Marit, a Anciã. Quatro meses. Não diga nada. Deixe uma pedra.
+---
+Escrevo porque os jovens perguntam, e um costume que ninguém explica é um costume que ninguém guarda.
+
+A PEDRA é pequena. Fica junto à porta onde uma mão alcança de passagem. Não a mova.
+---
+Foi posta ali por um homem numa só manhã, e nunca foi levantada desde então.
+
+Seu nome é Liv. Dizemos o nome uma vez por ano. Não dizemos mais.
+
+O COSTUME. O visitante que a vê pergunta o que é, e ouve: uma pedra.
+---
+Se perguntar de novo, ouve: uma pedra junto a uma porta. Se perguntar uma terceira vez, Hrodulf desce do assento alto e senta ao lado dele, e não diz nada por uma hora.
+
+Poucos perguntam três vezes.
+---
+POR QUE DEIXAMOS PEDRAS. Porque a pedra é a única coisa que fica onde se põe. Um lobo muda, um homem muda, uma casa queima, mas a pedra posta de boa-fé espera.
+
+Hrodulf ergue os grandes montes com uma mão. Este ele não ergue.
+---
+QUANDO ENTRAR do frio e a alcateia perguntar se está bem, diga que sim. Quando perguntarem se vai ficar, diga que sim. Quando não perguntarem nada, ponha a mão na pedra por um instante, e entre.
+
+=== skald  [feast hall]
+title: What Was Not Sung | O que Não Foi Cantado
+author: Skald Ingrun | Escalda Ingrun
+[en]
+WHAT WAS NOT SUNG
+A skald's draft, burned twice and kept once
+---
+Ingrun, skald to the high seat. These are the verses I do not sing. I write them so they may exist somewhere other than my throat.
+
+THE FIRST WAR. An insult that was paid for. The second, a debt that was not. The third, a morning.
+---
+Three songs, three peaces, no fourth. I sing them at the second horn and the pack knows when to cheer.
+
+THE VERSE I DO NOT SING begins: "On the fourth morning of the fourth month." I have never written the second line.
+---
+It is the only line I cannot rhyme, because every word I try is too large.
+
+When I come to the place where it would go, I set down the harp and pour the horn out on the floor. The pack thinks it is a flourish. Hrodulf knows. He nods, once.
+---
+It is the nearest he comes to thanking me.
+
+Advice for skalds to come: do not sing the cairn. Do not let anyone ask you to. If a child asks, hum. Humming is not lying. It is the song's shadow, and shadows may fall where songs may not.
+[pt]
+O QUE NÃO FOI CANTADO
+Um rascunho de escalda, queimado duas vezes e guardado uma
+---
+Ingrun, escalda do assento alto. Estes são os versos que não canto. Escrevo-os para que existam em outro lugar além da minha garganta.
+
+A PRIMEIRA GUERRA. Um insulto que foi pago. A segunda, uma dívida que não foi. A terceira, uma manhã.
+---
+Três canções, três pazes, nenhuma quarta. Canto-as no segundo chifre e a alcateia sabe quando aplaudir.
+
+O VERSO QUE NÃO CANTO começa: "Na quarta manhã do quarto mês." Nunca escrevi a segunda linha.
+---
+É a única que não consigo rimar, porque toda palavra que tento é grande demais.
+
+Quando chego ao lugar onde ele entraria, largo a harpa e derramo o chifre no chão. A alcateia acha que é floreio. Hrodulf sabe. Acena, uma vez.
+---
+É o mais perto que chega de agradecer.
+
+Conselho às escaldas futuras: não cantem o monte de pedras. Não deixem que peçam. Se uma criança pedir, cantarolem. Cantarolar não é mentir. É a sombra da canção, e sombras podem cair onde canções não podem.

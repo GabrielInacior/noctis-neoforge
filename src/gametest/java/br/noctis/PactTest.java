@@ -475,6 +475,8 @@ public final class PactTest {
     bloodlines(test);
     PolishTest.run(test, p);
     ProgressionTest.run(test, p);
+    WebAuditDump.run();
+    WebTest.run(test);
     GehenaGenTest.run(test);
     GroundedTest.run(test);
     LimiarGenTest.run(test);
@@ -501,6 +503,7 @@ public final class PactTest {
     FormStatsTest.run(test);
     LessonsTest.run(test);
     RichLootTest.run(test);
+    BookLootTest.run(test);
     NetworkTest.run(test);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");

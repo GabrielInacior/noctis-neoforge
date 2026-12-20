@@ -1,0 +1,217 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/black_cathedral/scribe"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Let Them Rest",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.6"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.crypt.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.crypt.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.crypt.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Hearer's Primer",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.holy1.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.holy1.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.holy1.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.holy1.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.holy1.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.holy1.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.holy1.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.holy1.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Scriptorium Hours",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.6"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.living.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.living.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.living.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Marginalia, to Burn",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.dk2.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.dk2.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.dk2.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

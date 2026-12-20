@@ -1,0 +1,175 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/lantern_hospice"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Fever Cots",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.1"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.2"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.3"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.4"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.5"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.6"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.fever.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lantern_hospice.vol.fever.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lantern_hospice.vol.fever.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Herbs by Name",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.1"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.2"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.3"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.4"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.5"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.6"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.7"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.herbs.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lantern_hospice.vol.herbs.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lantern_hospice.vol.herbs.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Visiting Hours",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.1"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.2"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.3"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.4"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.5"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.6"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.visiting.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lantern_hospice.vol.visiting.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lantern_hospice.vol.visiting.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

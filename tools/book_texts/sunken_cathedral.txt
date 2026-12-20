@@ -1,0 +1,206 @@
+# Sunken Cathedral (Overworld): a nave the Penitents drowned on purpose in blood-tide; dry vestry to the north (docs/LORE.md section 13: Penitent Edrin, the Penitent Order under Magister Quell). Father Marrow and Clerk Ines are the old parish.
+# Voices: a verger's order of service, a tide-reader, a feast-keeper, a salvager's notes, a sexton of the flooded pews, a keeper of the waxed casks.
+
+=== service  [hall]
+title: Order of the Wet Mass | Ordem da Missa Molhada
+author: Verger Joss | Sacristão Joss
+[en]
+ORDER OF THE WET MASS
+as kept by the verger
+
+Joss, verger. Mass at the tenth bell, the tide permitting. Collection after the sermon. Salt accepted.
+---
+Please do not hold your breath. It is noted. A congregation that holds its breath sinks with an opinion, and the Penitents prefer to sink without one. Breathe where the air is, which is a hand's breadth under the vault, and keep your face up like the rest of us.
+---
+The nave is wet. Walk slowly. Walk the dry stones, which are not many; I have marked them with a white thread, and the thread has held for six years, which is more than I can say for the floor.
+---
+Hymn seven is the one about rising. We sing it low, since the vault is shallow, and we sing it badly, since the water takes the top notes. It is the best hymn we have. The organ plays when the water allows, and the water has been very polite lately.
+---
+Do not whistle. The tide is listening. Do not swim with the choir books; they float badly and return as slate. Prayers are written on slate for the same reason.
+
+Mind the third step. It is the first.
+---
+I have said this at every mass for nine years and each month a visitor goes in anyway, and each time I am sorry and each time I write it down again.
+[pt]
+ORDEM DA MISSA MOLHADA
+como mantida pelo sacristão
+
+Joss, sacristão. Missa ao décimo sino, se a maré permitir. Coleta depois do sermão. Aceita-se sal.
+---
+Por favor, não prenda a respiração. É anotado. Uma congregação que prende o fôlego afunda com uma opinião, e os Penitentes preferem afundar sem nenhuma. Respire onde há ar, que é a um palmo sob a abóbada, e mantenha o rosto erguido como o resto de nós.
+---
+A nave está molhada. Ande devagar. Ande pelas pedras secas, que não são muitas; marquei-as com um fio branco, e o fio resistiu seis anos, o que é mais do que posso dizer do piso.
+---
+O hino sete é o que fala de levantar. Cantamo-lo baixo, pois a abóbada é rasa, e cantamo-lo mal, pois a água leva os agudos. É o melhor hino que temos. O órgão toca quando a água permite, e a água tem sido muito educada ultimamente.
+---
+Não assobie. A maré escuta. Não nade com os livros do coro; flutuam mal e voltam como lousa. Orações são escritas em lousa pela mesma razão.
+
+Cuidado com o terceiro degrau. É o primeiro.
+---
+Digo isso em toda missa há nove anos e todo mês um visitante cai assim mesmo, e a cada vez sinto muito e a cada vez escrevo de novo.
+
+=== tide  [hall]
+title: The Tide Table | A Tábua das Marés
+author: Tide-reader Penitent Cael | Leitor de Marés Penitente Cael
+[en]
+THE TIDE TABLE
+Marks on the pillars, new moon and old
+
+Cael, tide-reader of the Penitents. The tide is the first confessor. Blood-tide marks on the pillars: new moon, old moon. Blood on the pillar means not tonight.
+---
+NEW MOON. The tide stands at the third step and the nave is waist-deep. This is the night we wade in. Penitents kneel until the water reaches the chin, and we say what we have to say to the Host above us, which is kept dry, somehow.
+---
+OLD MOON. The fourth step. The pews go under and the congregation sits in them anyway; a pew is a small boat, and a man in a pew at the old moon feels, for an hour, that he is going somewhere. He is not. He is being held in place by an enormous patience.
+---
+THE SMALL TIDES. Between moons the water drifts a hand either way. I read it by the mark on the sixth pillar, where Edrin cut a notch the width of a thumb. If the water sits on the notch, we ring. If it sits below, we do not. If it sits above, I leave the room.
+---
+A WARNING. The dark is deeper here. Leave the lantern lit. Under the surface the bell rings by itself at the turn of the tide, and a man who answers it goes in to see, and returns a little less certain of what he saw.
+[pt]
+A TÁBUA DAS MARÉS
+Marcas nos pilares, lua nova e lua velha
+
+Cael, leitor de marés dos Penitentes. A maré é o primeiro confessor. Marcas de maré de sangue nos pilares: lua nova, lua velha. Sangue no pilar quer dizer: esta noite não.
+---
+LUA NOVA. A maré fica no terceiro degrau e a nave tem água na cintura. É a noite em que entramos. Os Penitentes se ajoelham até a água chegar ao queixo, e dizemos o que temos a dizer à Hóstia acima de nós, que é mantida seca, de algum jeito.
+---
+LUA VELHA. O quarto degrau. Os bancos afundam e a congregação senta neles assim mesmo; um banco é um barquinho, e um homem num banco na lua velha sente, por uma hora, que está indo a algum lugar. Não está. Está preso no lugar por uma paciência enorme.
+---
+AS MARÉS PEQUENAS. Entre as luas a água oscila um palmo para cada lado. Leio pela marca no sexto pilar, onde Edrin cortou um entalhe da largura de um polegar. Se a água fica sobre o entalhe, tocamos. Se abaixo, não. Se acima, saio da sala.
+---
+UM AVISO. A escuridão é mais funda aqui. Deixe a lanterna acesa. Sob a superfície o sino toca sozinho na virada da maré, e quem responde entra para ver, e volta um pouco menos certo do que viu.
+
+=== brine  [holy]
+title: Feast of Saint Brine | A Festa de São Salmoura
+author: Penitent Aldis | Penitente Aldis
+[en]
+FEAST OF SAINT BRINE
+Candles on the water
+
+Aldis, penitent, keeper of the feast. Candles float on the feast of Saint Brine. Light a candle on a plank. Let it drift.
+---
+Saint Brine was a sexton who dug graves along a coast that kept giving them back. He took it as a message. He is buried, they say, on no coast at all, and the feast keeps his name.
+---
+He stopped digging and sat on the shore and said a prayer for each body the sea returned, and when the bodies stopped coming the sea began returning the prayers, in bottles, and he read them all.
+
+THE FEAST is kept once a year.
+---
+Each penitent takes a plank and a candle and writes on the plank the thing they have not forgiven. The candle is lit and the plank is set on the water. We watch them drift across the nave until they reach the dry vestry door, where they stop, as they always stop.
+---
+The font is full. It was always full. Do not drink it; it is not water, and I will not say what it is. Penance is salt water, or this.
+
+At the end of the feast the planks are gathered, the candles are out, and the writing has run. Nobody reads them.
+---
+I know a thing or two about what the planks say and I keep it. It is, in most cases, one name, and very rarely the name of a stranger.
+[pt]
+A FESTA DE SÃO SALMOURA
+Velas sobre a água
+
+Aldis, penitente, guardiã da festa. Velas flutuam na festa de São Salmoura. Acenda uma vela numa tábua. Deixe-a à deriva.
+---
+São Salmoura era um coveiro que cavava túmulos numa costa que insistia em devolvê-los. Tomou como recado. Dizem que está enterrado em costa nenhuma, e a festa guarda seu nome.
+---
+Parou de cavar, sentou na praia e rezou por cada corpo que o mar devolvia, e quando os corpos pararam de vir o mar passou a devolver as orações, em garrafas, e ele as leu todas.
+
+A FESTA é feita uma vez por ano.
+---
+Cada penitente toma uma tábua e uma vela e escreve na tábua aquilo que não perdoou. A vela é acesa e a tábua posta na água. Vemo-las cruzar a nave até a porta da sacristia seca, onde param, como sempre param.
+---
+A pia está cheia. Sempre esteve cheia. Não beba; não é água, e não direi o que é. Penitência é água salgada, ou isto.
+
+No fim da festa as tábuas são recolhidas, as velas estão apagadas, e a escrita borrou. Ninguém lê.
+---
+Sei um pouco do que dizem e guardo. Na maioria dos casos é um só nome, e muito raramente o de um estranho.
+
+=== salvage  [study]
+title: A Salvager's Notes | Notas de uma Salvadora
+author: Salvor Dray Quint | Salvadora Dray Quint
+[en]
+A SALVAGER'S NOTES
+Written in wax on the lectern boards
+
+Dray Quint, salvage. Ink runs. I write in wax. If you can read this the wax is still good.
+---
+THE ARCHIVE is above the tide. It was. This morning the lowest shelf stood in two fingers of water and the register beside it had swelled to twice its width. The parish register is a brick now. I carried it to the dry vestry in both arms, and it was heavy as a drowned thing.
+---
+I read the wax-marked pages first, for the ink is gone. Baptisms: many. Burials: also many. Often on the same day, in the same hand, with the same blessing. Clerk Ines kept the book to the last name, and the last line of the last page says only: all present.
+---
+THE LECTERN holds the Tide Book, waxed. It does not run. Edrin waxed every page himself, with a spoon, in the dark, and the pages he did not manage are blank and have a smell.
+---
+My trade is what comes up. Buttons, a bell clapper, thirty-one spoons, a child's shoe. Whatever I find, I lay on the dry step. By evening somebody has taken it, and I do not see who, and nothing is signed for.
+---
+I have never kept anything. I know that is odd in a salvager. The water has not asked me to, and I have not asked why.
+[pt]
+NOTAS DE UMA SALVADORA
+Escritas em cera nas tábuas do atril
+
+Dray Quint, salvamento. A tinta corre. Escrevo em cera. Se você consegue ler isto, a cera ainda está boa.
+---
+O ARQUIVO está acima da maré. Estava. Esta manhã a prateleira mais baixa estava em dois dedos de água e o registro ao lado inchara o dobro. O registro da paróquia agora é um tijolo. Carreguei-o até a sacristia seca nos dois braços, pesado como coisa afogada.
+---
+Leio primeiro as páginas marcadas em cera, pois a tinta se foi. Batizados: muitos. Sepultamentos: também muitos. Quase sempre no mesmo dia, na mesma letra, com a mesma bênção. A escrivã Ines manteve o livro até o último nome, e a última linha da última página diz só: todos presentes.
+---
+O ATRIL guarda o Livro da Maré, encerado. Não corre. Edrin encerou cada página sozinho, com uma colher, no escuro, e as que não conseguiu estão em branco e têm cheiro.
+---
+Meu ofício é o que sobe. Botões, um badalo de sino, trinta e uma colheres, um sapato de criança. O que acho deixo no degrau seco. À tarde alguém levou, e não vejo quem, e nada é assinado.
+---
+Nunca guardei nada. Sei que é estranho para uma salvadora. A água não me pediu, e eu não perguntei por quê.
+
+=== pews  [crypt]
+title: The Pews Are Full | Os Bancos Estão Cheios
+author: Sexton Gisbert | Coveiro Gisbert
+[en]
+THE PEWS ARE FULL
+A sexton's remarks
+
+Gisbert, sexton of what remains. The sea is a sexton too. We share the work and not the wages.
+---
+Those who stayed for the last hymn are still in the pews. When the flood took the choir last, the singers did not leave; they sat down. They are there now, in rows, in the dark, heads a little bowed. I am told they do not decay as they should. I am told this by the water.
+---
+Do not wake them. Be gentle. I mean this as a plain rule and not as a ghost story, though it has been both. A man who steps carelessly among the pews finds that the pews step back.
+---
+There are two hundred and six seated. The register names two hundred and seven. I looked for the missing one for a year. Then I found the pew where there is room for one more and a hymn book left open, and I stopped looking.
+---
+At low tide the congregation can be counted, and I count them, and I say each hour what the Penitents have asked me to say: that we are sorry for the wait. It is a small thing to say to a church that has stayed.
+[pt]
+OS BANCOS ESTÃO CHEIOS
+Observações de um coveiro
+
+Gisbert, coveiro do que resta. O mar também é coveiro. Dividimos o trabalho e não o salário.
+---
+Os que ficaram para o último hino ainda estão nos bancos. Quando a enchente levou o coro por último, os cantores não saíram; sentaram-se. Estão lá agora, em fileiras, no escuro, as cabeças um pouco baixas. Dizem-me que não apodrecem como deveriam. Dizem-me a água.
+---
+Não os acorde. Seja gentil. Digo como regra simples e não como história de fantasma, embora tenha sido as duas coisas. Quem pisa descuidado entre os bancos descobre que os bancos recuam.
+---
+São duzentos e seis sentados. O registro cita duzentos e sete. Procurei o que faltava por um ano. Depois achei o banco onde há lugar para mais um e um livro de hinos aberto, e parei de procurar.
+---
+Na maré baixa a congregação pode ser contada, e eu conto, e digo a cada hora o que os Penitentes me pediram que dissesse: que lamentamos a espera. É pouco para dizer a uma igreja que ficou.
+
+=== wax  [store]
+title: Ledger of the Waxed Casks | Livro dos Barris Encerados
+author: Penitent Orla | Penitente Orla
+[en]
+LEDGER OF THE WAXED CASKS
+Brine, wine and bread
+
+Orla, penitent, keeper of the stores. Casks of brine: do not taste. Wine sealed in wax against the sea. Casks of dry bread, waxed against the tide.
+---
+BRINE. Nineteen casks. They are for the font and for the feast, and I would not say that they are for anything else. One cask is warm. I have written this three times and each time the ledger has had it as two.
+---
+WINE. Sealed in wax against the sea. It is the Prior's, which means Quell's, which means it is sent from the monastery on the hill by a courier who does not look at the water. I have opened one bottle in six years. It tasted of a cellar, a quiet one, with the doors shut.
+---
+BREAD, dry, in casks waxed to the lip. It keeps as long as the wax holds. Once a year I break the seal on one and eat a slice in the vestry with the door shut, and it is as fresh as the day it was baked, and the day it was baked was in the year before the nave went under.
+---
+Lamp oil is in sealed jars. Wax candles, salt candles, neither last. Ink runs, so I write in wax, and my hand cramps, and this ledger is the lightest of my duties and the most careful.
+[pt]
+LIVRO DOS BARRIS ENCERADOS
+Salmoura, vinho e pão
+
+Orla, penitente, guardiã dos mantimentos. Barris de salmoura: não prove. Vinho selado em cera contra o mar. Barris de pão seco, encerados contra a maré.
+---
+SALMOURA. Dezenove barris. São para a pia e para a festa, e não diria que são para mais nada. Um barril está morno. Escrevi isso três vezes e a cada vez o livro registrou como dois.
+---
+VINHO. Selado em cera contra o mar. É do Prior, isto é, de Quell, isto é, enviado do mosteiro da colina por um mensageiro que não olha para a água. Abri uma garrafa em seis anos. Tinha gosto de adega, uma silenciosa, de portas fechadas.
+---
+PÃO, seco, em barris encerados até a borda. Dura enquanto a cera aguenta. Uma vez por ano rompo o selo de um e como uma fatia na sacristia de porta fechada, e está fresco como no dia em que foi assado, e o dia foi no ano anterior ao afundamento da nave.
+---
+Óleo de lamparina em jarros selados. Velas de cera, velas de sal, nenhuma dura. A tinta corre, então escrevo em cera, e minha mão cansa, e este livro é o mais leve dos meus deveres e o mais cuidadoso.

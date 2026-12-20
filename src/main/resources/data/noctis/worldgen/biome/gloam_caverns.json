@@ -22,7 +22,8 @@
   "carvers": [
     "noctis:limiar/cave",
     "noctis:limiar/hall",
-    "noctis:limiar/ravine"
+    "noctis:limiar/ravine",
+    "noctis:limiar/mouth"
   ],
   "downfall": 0.5,
   "effects": {
@@ -32,9 +33,7 @@
   },
   "features": [
     [],
-    [
-      "noctis:limiar/deep_pools"
-    ],
+    [],
     [],
     [],
     [],

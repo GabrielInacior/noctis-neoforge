@@ -1,0 +1,229 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/gallows_fort/archive"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Shelf Keeper's Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.shelf.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.shelf.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.shelf.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Quills Sharpened on Thursdays",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.7"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.scriptorium.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.scriptorium.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.scriptorium.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes of the Sexton",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.chapel.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.chapel.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.chapel.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Order Asks Twice",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.7"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.twice.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.twice.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

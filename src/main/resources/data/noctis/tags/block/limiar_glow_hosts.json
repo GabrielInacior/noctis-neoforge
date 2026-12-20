@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:rooted_loam",
+    "noctis:gloam_loam",
+    "noctis:moonlime",
+    "noctis:gloamstone",
+    "noctis:cobbled_gloamstone",
+    "noctis:polished_gloamstone"
+  ]
+}

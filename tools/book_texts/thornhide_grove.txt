@@ -1,0 +1,232 @@
+# Thornhide Grove (Limiar, Thornhide): Hesper Rootbound's grove, planted wherever people were killed; hemlock along the stream the garrison drank from, and she was not sorry (docs/LORE.md section 5, section 13). Hesper is rooted for the winter: "come back in spring" (a wanderer is spoken of as away).
+# Voices: a warden of paths, a garrison soldier's daughter, a shoot-tender, a still-room herbwife, a hedge-keeper.
+
+=== paths  [hall]
+title: Walking the Grove | Andando pelo Bosque
+author: Lorn, warden of the paths | Lorn, guarda dos caminhos
+[en]
+WALKING THE GROVE
+A warden's instructions for the path
+
+Lorn, who keeps the paths. Walk the path. The verge is a garden. Walk softly: the roots listen, and the roots have good memories and a poor sense of humour.
+---
+Ask before you pick. Everything asks back. I once picked a berry without asking and was asked, three days later, by a bramble, where I had been and what I intended. I have not picked since.
+---
+No fire in the grove. The trees are listening, and one of them has been told about fire.
+
+Each tree marks a grave. Do not climb. The oldest oak was a gallows once, and has not forgotten it.
+---
+If you must pass under it, pass quickly, and do not look at the lowest limb, which is shorter on one side than it should be.
+
+Moss grows on the north side of every name.
+---
+Thorns grow in the direction of old wrongs, so that anyone who knows where the thorns lean may find out what happened here, or what the grove thinks did.
+
+The soil is richer here. Ask why.
+---
+Then do not ask the next question.
+
+Leave a seed for the one who comes next. Bring a seed, take a memory. It is a fair trade, and nobody has yet worked out what the grove does with the seeds, or what it does with the memories either.
+---
+Hesper is rooted. Come back in spring. She does not hurry, and neither should the one who waits for her. The grove has been patient with worse than you.
+[pt]
+ANDANDO PELO BOSQUE
+Instruções de um guarda para o caminho
+
+Lorn, que cuida dos caminhos. Siga o caminho. A margem é um jardim. Ande com suavidade: as raízes escutam, e as raízes têm boa memória e pouco senso de humor.
+---
+Peça antes de colher. Tudo pede de volta. Uma vez colhi uma amora sem pedir e três dias depois um espinheiro me perguntou onde eu estivera e o que pretendia. Não colhi mais.
+---
+Sem fogo no bosque. As árvores escutam, e uma delas já foi avisada sobre fogo.
+
+Cada árvore marca uma sepultura. Não suba. O carvalho mais velho já foi forca e não esqueceu.
+---
+Se precisar passar embaixo, passe depressa e não olhe o galho mais baixo, que é mais curto de um lado do que devia.
+
+Musgo cresce no lado norte de cada nome.
+---
+Espinhos crescem na direção de antigos erros, de modo que quem sabe para onde os espinhos se inclinam pode descobrir o que aconteceu aqui, ou o que o bosque acha que aconteceu.
+
+O solo é mais rico aqui. Pergunte por quê.
+---
+Depois não faça a pergunta seguinte.
+
+Deixe uma semente para quem vier depois. Traga uma semente, leve uma lembrança. É uma troca justa, e ninguém descobriu ainda o que o bosque faz com as sementes, nem com as lembranças.
+---
+Hesper está enraizada. Volte na primavera. Ela não se apressa, e quem a espera também não deve. O bosque já foi paciente com coisa pior que você.
+
+=== daughter  [hall]
+title: A Daughter's Visit | A Visita de uma Filha
+author: Wenna Haddon | Wenna Haddon
+[en]
+A DAUGHTER'S VISIT
+Written in the grove, and left on the bench
+
+Wenna Haddon. I came to see where my father is. I will leave this for whoever wants to know why a person comes.
+---
+He was a garrison corporal, and was told one winter to burn a village. The stream was theirs, they said; the water from it was drunk by the garrison and the hemlock along the bank was not there. The next year it was. A line of it, planted straight, and so thick you could not step to the water.
+---
+Hemlock grows where the water ran red.
+
+He did not burn the village. I know because I am from it. He was found at the stream, face down, with a full cup in his hand. The doctors said it was his heart.
+---
+I was six. I never believed them, and I did not want to.
+
+The keeper at the gate told me the hemlock was planted for the men who were told to burn villages, one for each. I asked whether it was meant as a punishment.
+---
+She said no: it is a memorial, and the ones who refused are in the same line as the ones who did not, because the grove does not choose.
+
+I thought it would anger me. It did not.
+---
+The stream remembers the garrison. I put my hand in it, and it was cold, and I said his name. The water did not do anything. It kept running. That was the best answer anyone has given me.
+
+I have left a seed. I do not know what it is.
+[pt]
+A VISITA DE UMA FILHA
+Escrita no bosque, e deixada no banco
+
+Wenna Haddon. Vim ver onde meu pai está. Deixo isto para quem quiser saber por que alguém vem.
+---
+Ele era cabo da guarnição e um inverno mandaram-no queimar uma aldeia. O riacho era deles, disseram; a água era bebida pela guarnição e o cicuta na margem não estava lá. No ano seguinte estava. Uma linha dela, plantada reta, tão densa que não se chegava à água.
+---
+Cicuta cresce onde a água correu vermelha.
+
+Ele não queimou a aldeia. Sei porque sou dela. Foi achado no riacho, de bruços, com um copo cheio na mão. Os médicos disseram que foi o coração.
+---
+Eu tinha seis anos. Nunca acreditei neles, e não queria.
+
+A guardiã do portão me disse que a cicuta foi plantada para os homens que mandaram queimar aldeias, uma para cada. Perguntei se era um castigo.
+---
+Disse que não: é um memorial, e os que recusaram estão na mesma linha dos que não recusaram, porque o bosque não escolhe.
+
+Pensei que isso me enfureceria. Não enfureceu.
+---
+O riacho lembra a guarnição. Pus a mão nele, estava frio, e disse o nome dele. A água não fez nada. Continuou correndo. Foi a melhor resposta que alguém já me deu.
+
+Deixei uma semente. Não sei qual é.
+
+=== shoots  [holy]
+title: Names of the Shoots | Nomes dos Brotos
+author: Rowan, shoot-tender | Rowan, cuidador de brotos
+[en]
+NAMES OF THE SHOOTS
+Kept at dusk with the watering-can
+
+Rowan, tender. A name for every shoot. Water them at dusk. The grove keeps the count of the fallen, and I keep the names the count is made of.
+---
+How I do it: I take each name from the stone at the head of the row, and say it to the seedling, and pour. If the leaf curls toward me I have said it right. If it curls away I have said the wrong one, and must begin again. The leaf has never been wrong.
+---
+Press your palm to the bark. It will know you. I was told that on my first day and thought it a courtesy. It is not. It is a record. The bark takes your hand and keeps it, and in some years the rings show the hands of those who stood here.
+---
+The grove forgets nothing. Neither should you.
+
+Where the roots go deep, someone is resting. The deepest are at the south end. Nobody walks there.
+---
+When I water them I whisper, because a loud name might wake the one under it, and I have never decided whether that is the thing to be afraid of.
+
+Last week a shoot came up that no stone named. No hand had planted it.
+---
+I watered it all the same, and gave it the name of whoever I was thinking of. It grew a handspan overnight. I am afraid to find out whom I named.
+[pt]
+NOMES DOS BROTOS
+Guardado ao entardecer com o regador
+
+Rowan, cuidador. Um nome para cada broto. Regue-os ao entardecer. O bosque guarda a contagem dos caídos, e eu guardo os nomes de que a contagem é feita.
+---
+Como faço: tiro cada nome da pedra na cabeceira da fileira, digo-o à muda e verto a água. Se a folha se curvar para mim, disse certo. Se se curvar para longe, disse o nome errado e recomeço. A folha nunca errou.
+---
+Pressione a palma na casca. Ela o reconhecerá. Disseram-me isso no primeiro dia e achei cortesia. Não é. É um registro. A casca toma sua mão e a guarda, e em alguns anos os anéis mostram as mãos de quem esteve aqui.
+---
+O bosque não esquece nada. Você também não deve.
+
+Onde as raízes vão fundo, alguém descansa. As mais fundas estão no extremo sul. Ninguém anda lá.
+---
+Quando as rego, sussurro, porque um nome em voz alta poderia acordar quem está embaixo, e nunca decidi se é disso que devo ter medo.
+
+Semana passada brotou uma muda que nenhuma pedra nomeia. Nenhuma mão a plantou.
+---
+Reguei assim mesmo, e dei-lhe o nome de quem eu pensava. Cresceu um palmo numa noite. Tenho medo de descobrir quem nomeei.
+
+=== stillroom  [store]
+title: The Still-Room Book | O Livro da Destilaria
+author: Marn, herbwife | Marn, erveira
+[en]
+THE STILL-ROOM BOOK
+Bark, sap and the things that kill
+
+Marn, herbwife. Bark, sap and thorn: all labelled. I label them because I cannot trust anyone, myself included, to remember which jar is which at midnight.
+---
+SEEDS in clay pots, labelled by grave. Each pot is a person. If a seed fails to sprout, I go and look at the name and ask whether we have forgotten something. Usually we have. Usually it is a small thing: an unpaid debt, a letter left unsent.
+---
+Bark strips drying. Do not touch the dark ones.
+
+SAP JARS. The yellow is medicine. The red is not. They are the same colour in candlelight, which is why I label them in letters the height of my thumb.
+---
+Last spring a visitor drank from the red and lived, and left, and has not come back, and I count it as the only sensible outcome.
+
+HEMLOCK, FOXGLOVE, NIGHTSHADE.
+---
+Gloves. I handle them with a spoon, a glove and an apology, in that order, and the apology is the part that matters. They are not wicked. They are only exactly what they are, and the grove has no patience for anything that pretends to be less.
+---
+Hesper told me, before the first frost, to keep a little hemlock back. I asked for what. She said she would tell me in spring. I have kept it. It sits in the third jar from the left. It is not labelled. I do not think I should have to.
+[pt]
+O LIVRO DA DESTILARIA
+Casca, seiva e o que mata
+
+Marn, erveira. Casca, seiva e espinho: tudo rotulado. Rotulo porque não confio em ninguém, a mim incluída, para lembrar qual jarro é qual à meia-noite.
+---
+SEMENTES em potes de barro, rotuladas por sepultura. Cada pote é uma pessoa. Se uma semente falha, vou olhar o nome e pergunto se esquecemos algo. Em geral esquecemos. Em geral é pouca coisa: uma dívida por pagar, uma carta por enviar.
+---
+Cascas secando. Não toque nas escuras.
+
+JARROS DE SEIVA. O amarelo é remédio. O vermelho não. São da mesma cor à luz de vela, por isso os rotulo em letras da altura do meu polegar.
+---
+Na primavera passada um visitante bebeu do vermelho e viveu, e foi embora, e não voltou, e conto isso como o único desfecho sensato.
+
+CICUTA, DEDALEIRA, BELADONA.
+---
+Luvas. Manuseio com colher, luva e um pedido de desculpas, nessa ordem, e o pedido de desculpas é o que importa. Não são más. São apenas exatamente o que são, e o bosque não tem paciência com quem finge ser menos.
+---
+Hesper me disse, antes da primeira geada, para guardar um pouco de cicuta. Perguntei para quê. Disse que contaria na primavera. Guardei. Está no terceiro jarro da esquerda. Não tem rótulo. Não acho que deveria precisar.
+
+=== hedges  [war sleep]
+title: Notes of the Hedge-Keeper | Notas da Guarda da Sebe
+author: Burr, hedge-keeper | Burr, guarda da sebe
+[en]
+NOTES OF THE HEDGE-KEEPER
+Thorns, snares and a place to sleep
+---
+Burr, who keeps the hedges. Thorn hedges are grown, not built. I do not build anything. I persuade it, and it grows in the direction I have asked, mostly.
+---
+THE HEDGE. Thorn and hide are the grove's two defences: the thorn keeps out those who mean harm and the hide keeps out those who mean well and would trample. I have never found which is the greater nuisance.
+---
+Snares at the grove's edge. Mind your feet. They are for foxes, and for those who think they are fox-cunning.
+
+A HAMMOCK of woven roots hangs in the oak's crook.
+---
+It is Hesper's, when she sleeps, and she is asleep now, rooted till spring. I hear her turn in it sometimes, as a tree turns in wind, and I stand very still until it stops.
+
+BEDDING OF FERN, for guests.
+---
+Shake out the ticks. The ferns are a gift; the ticks are a counter-gift, and the grove sees no difference between them. I have never heard of anyone refused a bed who asked politely.
+---
+At the edge, where the hedge meets the old road, there is a gap I have never been able to close. Each spring I plant it and each winter it opens. It is the width of one person. I have stopped trying. I think it is a door, and I think someone keeps it.
+[pt]
+NOTAS DA GUARDA DA SEBE
+Espinhos, laços e um lugar para dormir
+---
+Burr, que cuida das sebes. Sebes de espinhos são cultivadas, não construídas. Não construo nada. Persuado, e ela cresce na direção que pedi, quase sempre.
+---
+A SEBE. Espinho e couro são as duas defesas do bosque: o espinho afasta quem quer mal e o couro afasta quem quer bem e pisotearia. Nunca descobri qual é o maior incômodo.
+---
+Laços na orla do bosque. Cuidado com os pés. São para raposas, e para quem se acha astuto como raposa.
+
+UMA REDE de raízes trançadas pende na forquilha do carvalho.
+---
+É de Hesper, quando dorme, e ela dorme agora, enraizada até a primavera. Às vezes a ouço virar nela, como uma árvore vira no vento, e fico muito quieta até parar.
+
+CAMA DE SAMAMBAIA, para hóspedes.
+---
+Sacuda os carrapatos. As samambaias são um presente; os carrapatos são um contrapresente, e o bosque não vê diferença entre eles. Nunca soube de alguém que pediu cama com educação e foi recusado.
+---
+Na orla, onde a sebe encontra a estrada velha, há uma falha que nunca consegui fechar. Toda primavera planto e todo inverno ela se abre. Tem a largura de uma pessoa. Parei de tentar. Acho que é uma porta, e acho que alguém a guarda.

@@ -1,0 +1,229 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/nightblade_hideout"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Pass the Potatoes",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.1"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.2"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.3"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.4"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.5"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.6"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.7"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.potatoes.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.nightblade_hideout.vol.potatoes.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.nightblade_hideout.vol.potatoes.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A New Hand's First Week",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.1"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.2"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.3"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.4"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.5"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.6"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.7"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.firstweek.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.nightblade_hideout.vol.firstweek.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.nightblade_hideout.vol.firstweek.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Knives In, Knives Out",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.1"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.2"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.3"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.4"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.5"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.6"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.count.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.nightblade_hideout.vol.count.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.nightblade_hideout.vol.count.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Door That Sticks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.1"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.2"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.3"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.4"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.5"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.6"
+          },
+          {
+           "translate": "noctis.misc.nightblade_hideout.vol.cellar.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.nightblade_hideout.vol.cellar.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.nightblade_hideout.vol.cellar.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

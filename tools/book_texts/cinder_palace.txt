@@ -1,0 +1,681 @@
+# Cinder Palace (Gehena): the Prince's seat of the Cinder Pact. Prince Sareth rules as the Regent of the sleeping Elder Steinar Unpaid; Captain Rurik commands the Host; the grey horse was a gift called a debt.
+# Rule of the sleeping Elders: the house may not say "asleep" of Steinar except as "the year before he slept"; notices speak of him in the present tense.
+# Sixteen volumes: usher, receipts, stair, chair (hall); gallery, banners, armoury (war); table (feast); cellar (store); coffins (sleep); writs, marches (study); oath, brow (holy); dead, niche (crypt).
+
+=== usher  [hall]
+title: The Usher's Book | O Livro do Mestre de Cerimônias
+author: Usher Pell Darrow | Mestre de Cerimônias Pell Darrow
+[en]
+THE USHER'S BOOK
+How to be received at the Cinder Palace
+
+Pell Darrow, usher, nineteen years at the door. Read all of it. I will not repeat myself, as the Prince does not repeat himself either.
+---
+AT THE DOOR. Take off your gloves. Take off your excuses. Receipts are issued, and you will want to keep them. Bring your debts in writing and coal for the rest.
+
+AT THE HALL. Kneel to the fire, not to the man. Stand where the carpet is worn.
+---
+THE PRINCE. He is seated when he is seated. Do not announce him. If the coals are low, he will sit, and you will be able to tell by the light before you can tell by the chair.
+
+Compliments to the Prince are billed.
+---
+THE CHAIR beside his is Steinar's. It is kept. It gathers dust. It is not swept, and it is dusted by nobody, and still the dust does not rise above the seat. Do not sit in it. Do not ask whose dust it is.
+---
+LEAVING. Nobody has been summoned here for good news. If you are summoned and the news is good, say so loudly on the stair, so the stair can hear it.
+
+The Palace pays its debts. Ask whose.
+[pt]
+O LIVRO DO MESTRE DE CERIMÔNIAS
+Como ser recebido no Palácio das Brasas
+
+Pell Darrow, mestre de cerimônias, dezenove anos na porta. Leia tudo. Não me repito, pois o Príncipe também não se repete.
+---
+NA PORTA. Tire as luvas. Tire as desculpas. Recibos são emitidos, e você vai querer guardá-los. Traga suas dívidas por escrito e carvão para o resto.
+
+NO SALÃO. Ajoelhe-se ao fogo, não ao homem. Fique onde o tapete está gasto.
+---
+O PRÍNCIPE. Está sentado quando está sentado. Não o anuncie. Se as brasas estiverem baixas, ele se sentará, e você perceberá pela luz antes de perceber pela cadeira.
+
+Elogios ao Príncipe são cobrados.
+---
+A CADEIRA ao lado da dele é de Steinar. É mantida. Acumula pó. Não é varrida, e ninguém a espana, e ainda assim o pó não sobe acima do assento. Não sente nela. Não pergunte de quem é o pó.
+---
+SAÍDA. Ninguém foi convocado aqui para ouvir boas notícias. Se for convocado e a notícia for boa, diga em voz alta na escada, para que a escada ouça.
+
+O Palácio paga suas dívidas. Pergunte as de quem.
+
+=== receipts  [hall]
+title: The Book of Receipts | O Livro dos Recibos
+author: Doorkeeper Wynn Marsh | Porteira Wynn Marsh
+[en]
+RECEIPTS ISSUED AT THE DOOR
+The Cinder Palace, third quarter
+
+Wynn Marsh, doorkeeper. Everything given at the door is entered. Gifts are entered. Debts are inherited.
+---
+A pair of gloves, wool, left by a pilgrim. Receipt 1411. Owed to the pilgrim: one pair of gloves, wool, on his return.
+
+A jar of honey, from the village at the ford. Receipt 1412. Owed: nothing. The jar was given. This has been entered in red.
+---
+A knife. Receipt 1413. The man said it was a gift. I asked him to say it again, slowly, and he said it was a loan. Entered as a loan.
+
+A letter for the Prince. Receipt 1414. The Prince read it at the hearth and burned it, and the receipt was burned with it.
+---
+Receipts do not expire. Receipt 1 is from the year the Palace was founded and is for one door. The door is still owed.
+
+I have never seen a receipt struck out.
+---
+A DEBT IS A DOOR. Mind who opens it. Every door in the Palace owes a door elsewhere. I keep the key to none of them, and the Palace has no spare.
+[pt]
+RECIBOS EMITIDOS NA PORTA
+O Palácio das Brasas, terceiro trimestre
+
+Wynn Marsh, porteira. Tudo o que se dá na porta é registrado. Presentes são registrados. Dívidas são herdadas.
+---
+Um par de luvas, de lã, deixado por um peregrino. Recibo 1411. Devido ao peregrino: um par de luvas, de lã, na volta.
+
+Um pote de mel, da aldeia do vau. Recibo 1412. Devido: nada. O pote foi dado. Registrado em vermelho.
+---
+Uma faca. Recibo 1413. O homem disse que era presente. Pedi que repetisse devagar e ele disse que era empréstimo. Registrada como empréstimo.
+
+Uma carta para o Príncipe. Recibo 1414. O Príncipe a leu junto à lareira e a queimou, e o recibo queimou junto.
+---
+Recibos não vencem. O recibo 1 é do ano da fundação do Palácio e é por uma porta. A porta ainda é devida.
+
+Nunca vi um recibo riscado.
+---
+UMA DÍVIDA É UMA PORTA. Cuidado com quem a abre. Toda porta do Palácio deve uma porta em outro lugar. Não guardo a chave de nenhuma, e o Palácio não tem reserva.
+
+=== stair  [hall]
+title: The Housemaid's Rota | A Escala da Criada
+author: Housemaid Nell Cray | Criada Nell Cray
+[en]
+NELL CRAY, HER ROTA
+The great stair and the east passage
+
+If you find this, it fell out of my apron. Give it to the Doorkeeper and say Nell sent you. She will pretend not to know me.
+---
+THE STAIR. Warm underfoot. Take care; it is the only stair I have known that is sorry when you slip. Ash on the stair means the Prince passed. I sweep it at dawn and at dusk. By noon it has come back.
+---
+Ash falls upward in the great hall. I do not ask.
+
+THE BRASS. Lamps polished daily. By debtors, thank the Host, or I would be at it till I died, and I would not be paid either.
+---
+THE HEARTH is fed every hour. I have never seen who feeds it. The bellows breathe for the Prince, and not for the rest of us.
+
+Whisper. The coals are listening. I tested it. I said a thing quietly on the third landing, and by evening Captain Rurik knew it.
+---
+I have said nothing since, but I have said it politely.
+
+A COLD HEARTH is a confession. In my eleven years it has gone out once. The Prince came down in his night-robe and stood at it. Nobody asked what he confessed.
+[pt]
+NELL CRAY, SUA ESCALA
+A grande escada e a passagem leste
+
+Se achou isto, caiu do meu avental. Entregue à Porteira e diga que foi a Nell. Ela vai fingir que não me conhece.
+---
+A ESCADA. Quente sob os pés. Cuidado: é a única escada que conheço que sente muito quando você escorrega. Cinza na escada quer dizer que o Príncipe passou. Varro ao amanhecer e ao anoitecer. Ao meio-dia ela voltou.
+---
+No grande salão a cinza cai para cima. Não pergunto.
+
+OS METAIS. Lamparinas polidas todo dia. Por devedores, graças à Hoste, ou eu estaria nisso até morrer, e também sem pagamento.
+---
+A LAREIRA é alimentada de hora em hora. Nunca vi quem a alimenta. Os foles respiram pelo Príncipe, e não pelo resto de nós.
+
+Fale baixo. As brasas escutam. Eu testei. Disse uma coisa em voz baixa no terceiro patamar e à noite o Capitão Rurik já sabia.
+---
+Não disse mais nada desde então, mas disse com educação.
+
+UMA LAREIRA FRIA é uma confissão. Em meus onze anos apagou uma vez. O Príncipe desceu de camisola e ficou diante dela. Ninguém perguntou o que ele confessou.
+
+=== chair  [hall]
+title: Letter on Steinar's Chair | Carta sobre a Cadeira de Steinar
+author: Seneschal Corwin Tarr | Senescal Corwin Tarr
+[en]
+TO THE REGENT, from his seneschal. Not sent.
+
+Prince Sareth. You asked whether the chair beside yours should be put away, and I said I would think about it. I have thought about it for four years.
+---
+It is oak, black with age and ash. The seat is worn in the shape of a man who sat there often. The Host swears no one has sat in it since the year before he slept. And yet the seat is worn.
+---
+A chair does not wear on its own. I have tried.
+
+Steinar's seal lies on the arm. I moved it once, to dust. By supper it was back, and the Host had not seen who moved it.
+---
+The Host does not forget, my lord. It keeps. I begin to see the difference.
+
+So I advise: leave the chair. Not for him. For the Host, who would take its absence as an answer, and the Host has had enough answers.
+---
+If he wakes and finds it gone, I would not want to be the man who told him where it went.
+
+I sign this and I burn it. If you read it, then I have lost my nerve, and the clerk has a better hand than mine.
+
+C. Tarr
+[pt]
+AO REGENTE, de seu senescal. Não enviada.
+
+Príncipe Sareth. O senhor perguntou se a cadeira ao lado da sua deveria ser retirada, e eu disse que pensaria. Penso nisso há quatro anos.
+---
+É de carvalho, negra de idade e de cinza. O assento está gasto na forma de um homem que sentava ali com frequência. A Hoste jura que ninguém sentou nela desde o ano antes de ele adormecer. E mesmo assim o assento está gasto.
+---
+Uma cadeira não se gasta sozinha. Já tentei.
+
+O selo de Steinar fica no braço. Mudei-o uma vez, para espanar. Na ceia estava de volta, e a Hoste não viu quem o mexeu.
+---
+A Hoste não esquece, meu senhor. Guarda. Começo a ver a diferença.
+
+Por isso aconselho: deixe a cadeira. Não por ele. Pela Hoste, que veria a ausência como uma resposta, e a Hoste já teve respostas demais.
+---
+Se ele acordar e a achar sumida, não quero ser o homem que lhe disser aonde foi.
+
+Assino e queimo. Se o senhor lê isto, perdi a coragem, e o escrivão tem letra melhor que a minha.
+
+C. Tarr
+
+=== gallery  [war]
+title: Rota of the East Gallery | Escala da Galeria Leste
+author: Lieutenant Hobb Sarn | Tenente Hobb Sarn
+[en]
+EAST GALLERY ROTA
+Lieutenant Hobb Sarn, for Captain Rurik
+
+Pikes along the east gallery, ten paces apart. Nobody sparring on the stairs; the coals dislike it.
+---
+MUSTER. Embers high. MARCH. Embers low. If the embers are neither, ask the Captain. If the Captain is neither, ask the Prince. If the Prince is neither, we are in a different kind of war.
+---
+THE COUNT. Blades are counted at dusk. So are men. The numbers do not have to match. They have to be written in the same hand.
+
+Count your wounds. They count against you.
+
+SALUTE.
+---
+Sareth's guard salutes the fire, not the man. New recruits salute the man by mistake. We let them. After the third time we stop letting them.
+
+Whoever owes the Host owes a day's march. I owe eleven. Captain Rurik owes forty, and says it is a good number.
+---
+Orders are read twice. The second reading is the one that counts.
+[pt]
+ESCALA DA GALERIA LESTE
+Tenente Hobb Sarn, para o Capitão Rurik
+
+Piques ao longo da galeria leste, a dez passos um do outro. Ninguém treina na escada; as brasas não gostam.
+---
+REUNIÃO. Brasas altas. MARCHA. Brasas baixas. Se não for nenhuma das duas, pergunte ao Capitão. Se o Capitão também não souber, ao Príncipe. Se o Príncipe também não, estamos em outro tipo de guerra.
+---
+A CONTAGEM. Lâminas são contadas ao anoitecer. Os homens também. Os números não precisam bater. Precisam estar na mesma letra.
+
+Conte suas feridas. Elas contam contra você.
+
+SAUDAÇÃO.
+---
+A guarda de Sareth saúda o fogo, não o homem. Recrutas saúdam o homem por engano. Deixamos. Na terceira vez, paramos de deixar.
+
+Quem deve à Hoste deve um dia de marcha. Eu devo onze. O Capitão Rurik deve quarenta, e diz que é um bom número.
+---
+As ordens são lidas duas vezes. A segunda leitura é a que vale.
+
+=== banners  [war]
+title: The Banner Roll | O Rol dos Estandartes
+author: Banner-Master Odalys Wren | Mestra dos Estandartes Odalys Wren
+[en]
+THE BANNER ROLL
+Banner-bearers are chosen by debt.
+
+Odalys Wren keeps the banners and the men who carry them. The cloth is red. The reasons are older.
+---
+FIRST COMPANY. The banner of the long march. Its bearer is the one who owes the most days. Currently Dunstan, who owes ninety and does not complain, which is why he carries it.
+---
+SECOND COMPANY. The banner of the river. Its bearer is chosen by lot, and the lot is rigged, and everyone knows it, and it is rigged in his favour.
+
+THE HOLLOW BANNER. Hung by order of grievance.
+---
+It has no device. It hangs in the east gallery between two that do, and when the draught takes it, it moves as if it had a horse under it.
+
+I did not weave it. The cloth was there when I came.
+---
+MENDING. A banner is mended at dusk, by the man who owes it. If a bearer falls, the banner is mended before he is buried. Captain Rurik says it is respect. I say it is accounting.
+
+Battle-banners hang by order of grievance.
+---
+I have been asked what a grievance is. I answered that a grievance is a debt with a memory.
+[pt]
+O ROL DOS ESTANDARTES
+Porta-estandartes são escolhidos por dívida.
+
+Odalys Wren guarda os estandartes e os homens que os carregam. O pano é vermelho. As razões são mais antigas.
+---
+PRIMEIRA COMPANHIA. O estandarte da marcha longa. Quem o leva é quem mais deve dias. Hoje, Dunstan, que deve noventa e não reclama, e por isso o carrega.
+---
+SEGUNDA COMPANHIA. O estandarte do rio. Seu portador é sorteado, e o sorteio é viciado, e todos sabem, e é viciado a favor dele.
+
+O ESTANDARTE OCO. Pendurado por ordem de queixa.
+---
+Não tem emblema. Fica na galeria leste entre dois que têm, e quando a corrente de ar o pega, ele se move como se tivesse um cavalo debaixo.
+
+Não o teci. O pano já estava aqui quando cheguei.
+---
+REMENDO. O estandarte é remendado ao anoitecer, por quem o deve. Se um portador cai, remenda-se antes de enterrá-lo. O Capitão Rurik diz que é respeito. Eu digo que é contabilidade.
+
+Estandartes de batalha pendem por ordem de queixa.
+---
+Já me perguntaram o que é uma queixa. Respondi que uma queixa é uma dívida com memória.
+
+=== armoury  [war]
+title: The Armourer's Tally | A Conta do Armeiro
+author: Armourer Burl Ketter | Armeiro Burl Ketter
+[en]
+THE ARMOURER'S TALLY
+Burl Ketter. Armour is oiled, not inherited.
+
+I count it so nobody has to be told it is theirs.
+---
+HELMS. Sixty. Thirty-one fit. Nineteen fit the dead. Ten fit nobody I know, and I have measured the Host twice.
+
+SWORDS. A sword is the shortest letter of credit. Blessed in ash, not in water; water is for those who are sure.
+---
+SEALING. A drop of tallow on every strap. If the tallow is cracked on the morning of a march, the man takes the next suit, and the cracked one goes back to the rack to be thought about.
+---
+Spare tongs, spare shovels, spare patience. The patience has run out.
+
+THE CORNER SUIT. There is one suit in the corner I have never oiled. It stays bright. It stays clean. It stays warm. The Host says it belongs to a man who will come back to claim it.
+---
+I oil the suits on either side, and not that one.
+
+Pay, in kind. Whoever signs for armour signs for the man who last wore it. That is the rule. I did not make it. I only write it down so that nobody can say they were not told.
+[pt]
+A CONTA DO ARMEIRO
+Burl Ketter. Armadura se unta, não se herda.
+
+Conto para que ninguém precise ouvir que é sua.
+---
+ELMOS. Sessenta. Trinta e um servem. Dezenove servem aos mortos. Dez não servem a ninguém que eu conheça, e medi a Hoste duas vezes.
+
+ESPADAS. Espada é a carta de crédito mais curta. Benzida em cinza, não em água; água é para quem tem certeza.
+---
+SELAGEM. Uma gota de sebo em cada correia. Se o sebo estiver rachado na manhã de uma marcha, o homem leva a armadura seguinte, e a rachada volta ao suporte para ser pensada.
+---
+Tenazes de reserva, pás de reserva, paciência de reserva. A paciência acabou.
+
+A ARMADURA DO CANTO. Há uma armadura no canto que nunca untei. Fica brilhante. Fica limpa. Fica quente. A Hoste diz que é de um homem que voltará para reclamá-la.
+---
+Unto as dos lados, e não aquela.
+
+Pagamento, em espécie. Quem assina uma armadura assina pelo homem que a usou por último. É a regra. Não fui eu que fiz. Só escrevo, para que ninguém diga que não foi avisado.
+
+=== table  [feast]
+title: The Table Book | O Livro da Mesa
+author: Table-Steward Jory Faen | Mestre da Mesa Jory Faen
+[en]
+THE TABLE BOOK
+The long table, the Cinder Palace
+
+Jory Faen, steward of the table. The feast is a debt. Eat as though you owe. I will know if you do not.
+---
+THE LONG TABLE. A place for every creditor. Seating is by seniority of debt. The man who owes the most sits nearest the fire and eats the least. He is also the warmest, and nobody envies the arrangement.
+---
+THE TOASTS are logged. So are the silences. A silence of more than three breaths after a toast is marked in black in the margin and brought to the Captain.
+
+Last feast: five silences. One was a man choking. We marked it anyway.
+---
+THE CUP by the empty chair is not to be drunk. It is poured at the start of each feast and cleared untouched at the end. Do not drink it. Do not move it. If it is warm, tell no one.
+
+THE KITCHEN. Coal-roast on the spit, the ash for the poor.
+---
+Honey cakes, burnt on purpose, because the Prince says an unburnt sweet is a lie. Embers in the brazier are fed with wine lees.
+
+The cook was paid. The cook was paid twice, which is why he is still here.
+[pt]
+O LIVRO DA MESA
+A mesa longa, o Palácio das Brasas
+
+Jory Faen, mestre da mesa. O banquete é uma dívida. Coma como quem deve. Vou saber se não comer.
+---
+A MESA LONGA. Um lugar para cada credor. Assentos por antiguidade de dívida. Quem mais deve senta mais perto do fogo e come menos. É também o mais quente, e ninguém inveja o arranjo.
+---
+OS BRINDES são registrados. Os silêncios também. Um silêncio de mais de três respirações depois de um brinde é marcado em preto na margem e levado ao Capitão.
+
+Último banquete: cinco silêncios. Um era um homem engasgado. Marcamos assim mesmo.
+---
+A TAÇA junto à cadeira vazia não se bebe. É servida no começo de cada banquete e retirada intacta no fim. Não beba. Não mexa. Se estiver morna, não conte a ninguém.
+
+A COZINHA. Assado no espeto, a cinza para os pobres.
+---
+Bolinhos de mel queimados de propósito, porque o Príncipe diz que doce sem queimar é mentira. As brasas do braseiro são alimentadas com borra de vinho.
+
+O cozinheiro foi pago. Foi pago duas vezes, e por isso ainda está aqui.
+
+=== cellar  [store]
+title: The Cellarer's Book | O Livro do Adegueiro
+author: Cellarer Brannoch Veld | Adegueiro Brannoch Veld
+[en]
+THE CELLARER'S BOOK
+Casks, soot and pitch
+
+What is borrowed is marked in soot. What is owed is marked in chalk. What is paid is not marked at all, so it is hard to find, and I am rarely asked.
+---
+WINE. Casks marked by the year of grievance, not the year of the vintage. The wine of the Siege year is sour and the best in the cellar. The wine of the Quiet year is sweet and no one will drink it.
+
+COAL. Three bins.
+---
+Never mix the black with the red; the red burns for the Prince and the black burns for us.
+
+PITCH for the torches. A single spark is a debt, and I have seen what the interest is. Candles: tallow, and wax for the Prince.
+
+SPARES.
+---
+Tongs, shovels, bellows. I keep patience in a barrel, but it has been used.
+
+THE LAST CASK stands at the end of the row with no mark. I did not put it there. It sounds full when you knock. It sounds like a man who has been asked a question when you knock twice.
+---
+I have knocked once. I recommend once.
+[pt]
+O LIVRO DO ADEGUEIRO
+Barris, fuligem e piche
+
+O que se toma emprestado é marcado com fuligem. O que se deve, com giz. O que está pago não se marca, por isso é difícil de achar, e raramente me pedem.
+---
+VINHO. Barris marcados pelo ano da queixa, não pelo ano da safra. O vinho do ano do Cerco é azedo e o melhor da adega. O vinho do ano Quieto é doce e ninguém bebe.
+
+CARVÃO. Três cestos.
+---
+Nunca misture o preto com o vermelho; o vermelho queima para o Príncipe e o preto, para nós.
+
+PICHE para as tochas. Uma só faísca é uma dívida, e já vi quanto são os juros. Velas: sebo, e cera para o Príncipe.
+
+SOBRESSALENTES.
+---
+Tenazes, pás, foles. Guardo a paciência num barril, mas já foi usada.
+
+O ÚLTIMO BARRIL fica no fim da fileira, sem marca. Não fui eu que o pus ali. Soa cheio quando se bate. Soa como um homem a quem fizeram uma pergunta quando se bate duas vezes.
+---
+Bati uma vez. Recomendo uma vez.
+
+=== coffins  [sleep]
+title: Register of Coffin-Beds | Registro dos Caixões-Leito
+author: Coffin-Warden Thessaly Ode | Guardiã dos Caixões Thessaly Ode
+[en]
+REGISTER OF COFFIN-BEDS
+East to west, by order of grievance
+
+Thessaly Ode keeps it. Lids are not locks. Do not test them. Warm bricks lie in the foot of every bed, and a pillow stuffed with ash is hard and honest.
+---
+EAST END. The oldest grievances sleep here and have the best bricks. Bed one has been slept in for three hundred years by the same grievance, who changes his body once a generation and keeps the bed.
+---
+MIDDLE. The new grievances. They talk in their sleep. We let them.
+
+WEST END. The unpaid. Their lids are weighted with coal. This is not cruelty. It is a courtesy so they do not have to look at the ceiling.
+---
+THE HOST SLEEPS STANDING. Do not push. I pushed. I was reprimanded by a wall.
+
+THE PRINCE'S ROOM is not marked. You will know it. It is the room with no door-handle on this side and a very long carpet on the other.
+---
+DO NOT WAKE THE HOST. Do not wake the horse. If either wakes, the Register says whom to tell, and the Register is wrong.
+[pt]
+REGISTRO DOS CAIXÕES-LEITO
+Do leste ao oeste, por ordem de queixa
+
+Thessaly Ode o mantém. Tampas não são trancas. Não as teste. Tijolos quentes ficam no pé de cada cama, e travesseiro de cinza é duro e honesto.
+---
+EXTREMO LESTE. As queixas mais antigas dormem aqui e têm os melhores tijolos. A cama um é ocupada há trezentos anos pela mesma queixa, que troca de corpo uma vez por geração e fica com a cama.
+---
+MEIO. As queixas novas. Falam dormindo. Deixamos.
+
+EXTREMO OESTE. Os não pagos. As tampas são pesadas com carvão. Não é crueldade. É cortesia, para que não precisem olhar o teto.
+---
+A HOSTE DORME DE PÉ. Não empurre. Eu empurrei. Fui repreendida por uma parede.
+
+O QUARTO DO PRÍNCIPE não tem marca. Você vai reconhecer. É o quarto sem maçaneta deste lado e com um tapete muito longo do outro.
+---
+NÃO ACORDE A HOSTE. Não acorde o cavalo. Se um dos dois acordar, o Registro diz a quem avisar, e o Registro está errado.
+
+=== writs  [study]
+title: Catalogue of Writs Unpaid | Catálogo dos Escritos Não Pagos
+author: Archivist Perrin Cask | Arquivista Perrin Cask
+[en]
+CATALOGUE OF WRITS UNPAID
+Shelf nine and the shelves below it
+
+Perrin Cask, archivist. Dust it often. Copy the tallies. Do not interpret them.
+---
+Whose name is inked here? Everyone's. A writ unpaid is a letter to a man who will answer in his own time, and the shelves hold four thousand of them, all awaiting the same answer.
+---
+Debts older than the walls are on the left. Debts older than the Palace sit on the left, too. The left was built to bear it.
+
+SHELF NINE. The writs of the Host's founding. Seals broken, ribbons faded.
+---
+One writ is blank, with a seal, and a ribbon, and a note in the margin: "For him, if he asks." Nobody has asked.
+
+WHAT NOT TO READ. The Ledger of Coals is not to be read. I have not read it.
+---
+I have read the cover, the spine and the weight, and I know what is inside as a man knows his own cellar.
+
+The nine struck-out debts are marked by a thread. I have counted nine threads. Prince Sareth says there are nine.
+---
+A WARNING. Writs are cold. Do not warm them in your hands; they take what you give them. I once had a writ in my pocket for a week. It was a good week. Then I had to pay for it.
+[pt]
+CATÁLOGO DOS ESCRITOS NÃO PAGOS
+A prateleira nove e as de baixo
+
+Perrin Cask, arquivista. Tire o pó com frequência. Copie as contas. Não as interprete.
+---
+De quem é o nome inscrito aqui? De todos. Um escrito não pago é uma carta a um homem que responderá a seu tempo, e as prateleiras guardam quatro mil delas, todas à espera da mesma resposta.
+---
+Dívidas mais velhas que as muralhas ficam à esquerda. As mais velhas que o Palácio também. A esquerda foi construída para aguentar.
+
+PRATELEIRA NOVE. Os escritos da fundação da Hoste. Selos quebrados, fitas desbotadas.
+---
+Um escrito está em branco, com selo e fita e uma nota na margem: "Para ele, se pedir." Ninguém pediu.
+
+O QUE NÃO LER. O Livro das Brasas não deve ser lido. Não li.
+---
+Li a capa, a lombada e o peso, e sei o que há dentro como um homem sabe a sua própria adega.
+
+As nove dívidas riscadas são marcadas com um fio. Contei nove fios. O Príncipe Sareth diz que são nove.
+---
+UM AVISO. Escritos são frios. Não os aqueça nas mãos; tomam o que se lhes dá. Certa vez guardei um escrito no bolso por uma semana. Foi uma boa semana. Depois tive que pagar por ela.
+
+=== marches  [study]
+title: Notes on the Marches | Notas sobre as Marchas
+author: Mapmaker Isembard Roke | Cartógrafo Isembard Roke
+[en]
+NOTES ON THE MARCHES OF THE HOST
+by Isembard Roke, mapmaker
+
+The maps in the east hall are frayed because they are used. Mine are the only ones not frayed, which tells you what I am used for.
+---
+THE ROAD. All roads end at the hearth. I have drawn forty. Thirty-nine lead here. The fortieth leads to a river, and a ford, and a field where a horse once stood.
+
+I stopped drawing it when the ink dried grey.
+---
+THE MARCHES. The Host marches at the Prince's word, never before it, and never behind. When it does not march, it keeps its distance. Distance is also a debt.
+
+The Palace pays its marches in coal.
+---
+THE FIELD OF THE HORSE. Every officer has been to the field. None can say what it looks like. Each describes the grass, and the river, and a man crossing it, and then he stops. They all stop at the same place.
+
+I map the stops. They form a line.
+---
+I am old. I will leave this book on the table beside the east maps. If you find the field, do not tell the Host. Tell the Prince, and tell him alone, and tell him it was only a horse.
+[pt]
+NOTAS SOBRE AS MARCHAS DA HOSTE
+por Isembard Roke, cartógrafo
+
+Os mapas do salão leste estão puídos porque são usados. Os meus são os únicos que não estão, o que diz para que sirvo.
+---
+A ESTRADA. Todas as estradas terminam na lareira. Desenhei quarenta. Trinta e nove levam aqui. A quadragésima leva a um rio, a um vau e a um campo onde um cavalo uma vez esteve.
+
+Parei de desenhá-la quando a tinta secou cinza.
+---
+AS MARCHAS. A Hoste marcha à palavra do Príncipe, nunca antes, nunca depois. Quando não marcha, guarda distância. Distância também é dívida.
+
+O Palácio paga suas marchas em carvão.
+---
+O CAMPO DO CAVALO. Todo oficial já esteve no campo. Nenhum diz como é. Cada um descreve o capim, o rio e um homem atravessando, e então para. Todos param no mesmo ponto.
+
+Eu mapeio as paradas. Formam uma linha.
+---
+Estou velho. Deixarei este livro na mesa junto aos mapas do leste. Se achar o campo, não conte à Hoste. Conte ao Príncipe, só a ele, e diga que era apenas um cavalo.
+
+=== oath  [holy]
+title: Form of the Hearth Oath | Fórmula do Juramento da Lareira
+author: Hearth-Priest Colm Vesh | Sacerdote da Lareira Colm Vesh
+[en]
+THE HEARTH OATH
+as sworn in the chapel of the coals
+
+Colm Vesh, hearth-priest. Here the Host swears. Here it is released. Rarely. I have released two in my time and neither would say it was a kindness.
+---
+FACE THE HEARTH when you swear. Never the priest. The priest is only here so the fire has a witness who can write.
+
+THE FORM. "I owe. I am owed. I carry it. Let the fire count."
+---
+Then the coal is laid on the tongue of the stone, not your tongue. The old men were more literal, and fewer.
+
+THE ALTAR is a hearth that sleeps. It is warm, and it breathes slowly, and it is not to be fed. Whoever feeds it is making a gift, and gifts are entered.
+---
+The fire is lit by those who owe it. Today that is the whole Palace.
+
+A COAL for the one who did not come back. Each man chooses one. Mine is for a woman who owed me a conversation. She is the only one who has never complained.
+---
+THE RELEASE. It may be asked of the Prince once in a life. He says: "Count it again." Then he counts, and the sum is the sum, and you are released or you are not. I have never seen the sum change.
+[pt]
+O JURAMENTO DA LAREIRA
+como jurado na capela das brasas
+
+Colm Vesh, sacerdote da lareira. Aqui a Hoste jura. Aqui é liberada. Raramente. Liberei dois em meu tempo e nenhum diria que foi um favor.
+---
+VOLTE-SE À LAREIRA quando jurar. Nunca ao sacerdote. O sacerdote está aqui só para que o fogo tenha uma testemunha que sabe escrever.
+
+A FÓRMULA. "Eu devo. Devem-me. Eu carrego. Que o fogo conte."
+---
+Então a brasa é posta na língua da pedra, não na sua. Os antigos eram mais literais, e menos.
+
+O ALTAR é uma lareira que dorme. É quente, respira devagar, e não se alimenta. Quem a alimenta faz um presente, e presentes são registrados.
+---
+O fogo é aceso por quem o deve. Hoje isso é o Palácio inteiro.
+
+UMA BRASA pelo que não voltou. Cada homem escolhe uma. A minha é por uma mulher que me devia uma conversa. É a única que nunca reclamou.
+---
+A LIBERAÇÃO. Pode ser pedida ao Príncipe uma vez na vida. Ele diz: "Conte outra vez." Então conta, e a soma é a soma, e você é liberado ou não. Nunca vi a soma mudar.
+
+=== brow  [holy]
+title: Ash on the Brow | Cinza na Fronte
+author: Ash-Sister Merit Quay | Irmã da Cinza Merit Quay
+[en]
+ASH ON THE BROW
+The rite of the year
+
+Merit Quay, ash-sister. Once, for the whole year. Never twice. If you come twice, I am to ask why, and I am to write what you say.
+---
+THE ASH is taken from the chapel hearth at dawn and mixed with a little of the Host's tallow. I use my thumb. It is a very small mark. It is meant to be small, since a larger one would be pride.
+
+WHAT IT MEANS. That you have been counted. That the count is known.
+---
+That the fire will keep your place until you return to it.
+
+It does not mean you are forgiven. I have been asked this at the door more often than anything else, and I say the same each time: nobody is forgiven here, but nobody is forgotten.
+---
+I have given the mark to men who wept, men who laughed, and one man who asked whether it would wash off. It would not. He was relieved. It was the most honest reaction I have had in twenty years.
+---
+If you come with no debts, I will give you the mark anyway, and I will ask you where you got the idea that you had none.
+[pt]
+CINZA NA FRONTE
+O rito do ano
+
+Merit Quay, irmã da cinza. Uma vez, por todo o ano. Nunca duas. Se vier duas, devo perguntar por quê, e devo escrever o que disser.
+---
+A CINZA é tirada da lareira da capela ao amanhecer e misturada com um pouco de sebo da Hoste. Uso o polegar. É uma marca muito pequena. Deve ser pequena, pois uma maior seria orgulho.
+
+O QUE SIGNIFICA. Que você foi contado. Que a conta é conhecida.
+---
+Que o fogo guardará seu lugar até você voltar a ele.
+
+Não significa que foi perdoado. Perguntam isso à porta mais que qualquer coisa, e respondo sempre igual: ninguém é perdoado aqui, mas ninguém é esquecido.
+---
+Dei a marca a homens que choraram, a homens que riram, e a um que perguntou se saía lavando. Não saía. Ele ficou aliviado. Foi a reação mais honesta que tive em vinte anos.
+---
+Se vier sem dívidas, darei a marca mesmo assim, e perguntarei onde teve a ideia de que não tinha nenhuma.
+
+=== dead  [crypt]
+title: The Count of the Host's Dead | A Contagem dos Mortos da Hoste
+author: Gravecounter Sef Orrow | Contador de Túmulos Sef Orrow
+[en]
+THE COUNT OF THE HOST'S DEAD
+In order of their debts
+
+Sef Orrow, gravecounter. Owing, they rest. Paid, they are still. I find there is a difference, and I find it in the sound.
+---
+THE FIRST HALL. Four hundred and twelve. The old Host. Their debts are written on their coffins in chalk that does not fade. I have tried to wash it off. It comes back with more chalk.
+---
+THE SECOND HALL. Six hundred and one. The march dead. They lie by company.
+
+THE THIRD HALL. Eighty. Those who died owing the Prince directly. They lie at the foot of his stair. They are the quietest.
+---
+THE STILL ONES. Nineteen men who were paid in full. They lie in a separate row and nobody sits with them. They look the same as the others.
+
+THE CHALK is renewed each year. I am told it is not renewed. I find it renewed. I have made no inquiries.
+---
+Visiting the dead: bring a coal, say a name, and leave when the coal is cold. If it does not go cold, bring another.
+
+At the end of the third hall the niche is kept. I counted it. It is empty. It is one more than the count. I have decided that is the number.
+[pt]
+A CONTAGEM DOS MORTOS DA HOSTE
+Por ordem de suas dívidas
+
+Sef Orrow, contador de túmulos. Devendo, descansam. Pagos, ficam quietos. Acho que há diferença, e acho no som.
+---
+O PRIMEIRO SALÃO. Quatrocentos e doze. A Hoste antiga. As dívidas estão escritas nos caixões em giz que não apaga. Tentei lavar. Volta com mais giz.
+---
+O SEGUNDO SALÃO. Seiscentos e um. Os mortos da marcha. Jazem por companhia.
+
+O TERCEIRO SALÃO. Oitenta. Os que morreram devendo diretamente ao Príncipe. Jazem ao pé da sua escada. São os mais quietos.
+---
+OS QUIETOS. Dezenove homens que foram pagos por inteiro. Jazem numa fileira à parte e ninguém se senta com eles. Parecem iguais aos outros.
+
+O GIZ é renovado todo ano. Dizem que não é renovado. Acho-o renovado. Não fiz perguntas.
+---
+Visita aos mortos: leve uma brasa, diga um nome e vá embora quando a brasa esfriar. Se não esfriar, leve outra.
+
+No fim do terceiro salão fica o nicho. Contei. Está vazio. É um a mais que a contagem. Decidi que esse é o número.
+
+=== niche  [crypt]
+title: The Empty Niche | O Nicho Vazio
+author: Digger Alda Finch | Coveira Alda Finch
+[en]
+THE EMPTY NICHE
+A digger's account
+
+Alda Finch, digger. I dig where the gravecounter points. He pointed once at a wall.
+---
+One niche is kept empty for the man who forgives. It was cut with the first hall by diggers who did not know his name, a place the size of a tall man who stoops.
+
+It has been dusted every week for four hundred years.
+---
+Nobody has been put in it. Twice the Host tried. The first time a man died owing the Prince, and the coffin would not go in, though it was the right size. The second time the man himself walked up and asked to be laid in it, and could not lie down.
+---
+I have measured it. It is not an inch too short. It is not an inch too long. It fits whoever it is meant for, and the Host says that is how it knows.
+
+The niche is cold. Everything else here is warm.
+---
+If you find the man who forgives, bring him here. Show him the place. Do not say anything. If he lies down, do not wake him.
+
+Sareth sits when the coals are low. Perhaps this is why.
+[pt]
+O NICHO VAZIO
+O relato de uma coveira
+
+Alda Finch, coveira. Cavo onde o contador de túmulos aponta. Uma vez ele apontou para uma parede.
+---
+Um nicho é mantido vazio para o homem que perdoa. Foi aberto com o primeiro salão por coveiros que não sabiam seu nome, um lugar do tamanho de um homem alto que se curva.
+
+É espanado toda semana há quatrocentos anos.
+---
+Ninguém foi posto nele. Duas vezes a Hoste tentou. Na primeira, um homem morreu devendo ao Príncipe, e o caixão não entrou, embora fosse do tamanho certo. Na segunda, o próprio homem veio pedir para ser deitado nele, e não conseguiu se deitar.
+---
+Medi. Não é uma polegada curto. Não é uma polegada longo. Serve a quem for destinado, e a Hoste diz que é assim que sabe.
+
+O nicho é frio. Tudo o mais aqui é quente.
+---
+Se achar o homem que perdoa, traga-o aqui. Mostre o lugar. Não diga nada. Se ele se deitar, não o acorde.
+
+Sareth se senta quando as brasas estão baixas. Talvez seja por isso.

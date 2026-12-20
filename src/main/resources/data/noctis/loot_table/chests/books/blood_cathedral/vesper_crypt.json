@@ -1,0 +1,205 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/vesper_crypt"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Verger's Walk",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.nave.1"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.nave.2"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.nave.3"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.nave.4"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.nave.5"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.nave.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_cathedral.vol.nave.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_cathedral.vol.nave.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rubrics of the Cup",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.rubrics.1"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.rubrics.2"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.rubrics.3"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.rubrics.4"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.rubrics.5"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.rubrics.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_cathedral.vol.rubrics.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_cathedral.vol.rubrics.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Cellar of the Mass",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.cellar.1"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.cellar.2"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.cellar.3"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.cellar.4"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.cellar.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_cathedral.vol.cellar.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_cathedral.vol.cellar.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "On the Glass",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.glass.1"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.glass.2"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.glass.3"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.glass.4"
+          },
+          {
+           "translate": "noctis.misc.blood_cathedral.vol.glass.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_cathedral.vol.glass.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_cathedral.vol.glass.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

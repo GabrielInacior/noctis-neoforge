@@ -73,6 +73,7 @@ final class Showcase {
     else if (mode.equals("chandeliers")) chandeliers(mc, time);
     else if (mode.equals("hall")) hall(mc, time);
     else if (mode.equals("webperf")) webperf(mc, time);
+    else if (mode.equals("webrpg")) WebShowcase.tick(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);
@@ -84,6 +85,7 @@ final class Showcase {
     else if (mode.equals("compact")) CompactShowcase.tick(mc, time);
     else if (mode.equals("seats")) SeatsShowcase.tick(mc, time);
     else if (mode.equals("realms")) RealmsShowcase.tick(mc, time);
+    else if (mode.equals("caves")) CaveShowcase.tick(mc, time);
     else if (mode.equals("woods")) WoodsShowcase.tick(mc, time);
     else if (mode.equals("night")) NightShowcase.tick(mc, time);
     else if (mode.equals("verdict")) VerdictShowcase.tick(mc, time);
@@ -1171,8 +1173,8 @@ final class Showcase {
     // NOCTIS_BIOMES=a,b limits the tour; every biome gets a long wait because Gehena's chunks are heavy to generate and mesh.
     String only = System.getenv("NOCTIS_BIOMES");
     boolean lim = "limiar".equals(System.getenv("NOCTIS_DIM"));
-    final String[] BIOMES = lim ? new String[] {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "gloam_caverns", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove"} : Showcase.BIOMES;
-    final java.util.Set<String> CAVES = lim ? java.util.Set.of("gloam_caverns") : Showcase.CAVES;
+    final String[] BIOMES = lim ? new String[] {"pale_heath", "shrine_downs", "silverwood", "gloam_marsh", "wraith_moors", "glass_cliffs", "spirit_fen", "mirror_shallows", "gloam_caverns", "silverroot_hollows", "moonshaft_caverns", "mirror_grotto", "mist_halls", "bone_warrens", "moon_pinewood", "fang_thicket", "rootfall", "mist_grove"} : Showcase.BIOMES;
+    final java.util.Set<String> CAVES = lim ? java.util.Set.of("gloam_caverns", "silverroot_hollows", "moonshaft_caverns", "mirror_grotto", "mist_halls", "bone_warrens") : Showcase.CAVES;
     java.util.List<Integer> tour = new java.util.ArrayList<>();
     for (int i = 0; i < BIOMES.length; i++) if (only == null || java.util.Arrays.asList(only.split(",")).contains(BIOMES[i])) tour.add(i);
     final int WAIT = 360;

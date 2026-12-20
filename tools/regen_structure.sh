@@ -17,7 +17,8 @@ python tools/spacing.py
 python tools/realms.py
 python tools/grounding.py > /dev/null
 python tools/waterproof.py
-for id in "$@"; do [ -f "tools/rich_$id.py" ] && python tools/book_pass.py "$id"; done   # phase 7: labels on the walls, the notices as volumes on lecterns (structures with a profile)
+for id in "$@"; do if [ -f "tools/book_texts/$id.txt" ]; then python tools/book_pass.py "$id"; fi; done   # phase 7: labels on the walls, the notices as volumes on lecterns (structures with a profile)
+for id in "$@"; do if [ -f "tools/book_texts/$id.txt" ]; then python tools/book_loot.py "$id"; fi; done   # phase 7C: loot books wrapped, chiseled shelves (idempotent)
 python tools/coherence_fix.py "$@"   # turn or take away what cannot work: lecterns and chairs facing walls, racks with air behind, signs and banners on nothing (tools/coherence_lint.py)
 for id in "$@"; do
   python tools/structure_lint.py "$id" | tail -12

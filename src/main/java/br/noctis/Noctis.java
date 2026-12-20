@@ -407,7 +407,7 @@ public class Noctis {
                       && !active(p, "reset")
                       && !active(p, "end")) {
                     Web.reset(p);
-                    data(p).putLong("reset", now(p) + 1200);
+                    data(p).putLong("reset", now(p) + Web.respecCooldown(Web.level(p)));
                   } else say(p, T.tr("§7Wait for form and respec cooldowns."));
                   menu(p);
                   return 1;

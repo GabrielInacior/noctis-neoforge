@@ -106,7 +106,7 @@ final class Codex {
             "grimorio",
             List.of(
                 e(T.n("Three Pacts"), "grimorio", T.n("A soul may hold one pact: Vampire, Werewolf or Hunter. Craft a relic and use it. K opens your Pact Menu once bound. Tap R to cast. Scroll to change arts. G toggles item scrolling. X opens Quick Arts. V transforms.")),
-                e(T.n("Blood Level"), relic, TC.s("Every kill earns Blood XP in proportion to the victim's health, and Blood XP raises your Blood Level. Each level gives a point for the Blood Web, and every second level one more. Each dimension pays best inside its own level range; bosses pay far more. Levels open the road: Seals at %s, Stage II at %s, elder rites at %s, Stage III at %s, the Crimson Gate at %s and the kings of Gehena at %s. See The Ladder.", Noctis.FIRST_STEPS, Noctis.STAGE_2, Noctis.ELDERS, Noctis.STAGE_3, Noctis.GEHENA, Noctis.GEHENA_KINGS)),
+                e(T.n("Blood Level"), relic, TC.s("Every kill earns Blood XP in proportion to the victim's health, and Blood XP raises your Blood Level. Each level gives two points for the Blood Web, and every fifth level one more. Each dimension pays best inside its own level range; bosses pay far more. Levels open the road: Seals at %s, Stage II at %s, elder rites at %s, Stage III at %s, the Crimson Gate at %s and the kings of Gehena at %s. See The Ladder.", Noctis.FIRST_STEPS, Noctis.STAGE_2, Noctis.ELDERS, Noctis.STAGE_3, Noctis.GEHENA, Noctis.GEHENA_KINGS)),
                 e(T.n("Elixir of Oblivion"), "elixir", T.n("Sneak and drink to erase your pact and skills and choose again.")))),
         pact,
         new Chapter(T.n("Bloodlines"), "oath_" + Bloodline.LINES[(clan - 1) * 4].id(), lines(clan)),
@@ -151,7 +151,7 @@ final class Codex {
             List.of(
                 e(T.n("The Art Library"), "grimorio", T.n("Press L. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. Click an art, then one of the five wheel slots. Right-click a slot to restore its innate art.")),
                 e(T.n("Modifiers"), "blank_rune", T.n("Every bloodline art offers three modifiers: Potency, Expanse, Echo, Swift, Frugal, Leech, Linger, Hemorrhage, Frostbite, Searing, Venom or Shatter. Choose one in the library; change it freely.")),
-                e(T.n("Points and Levels"), "blood_vial", T.n("Every kill earns Blood XP, and your Blood Level rises up to 100. Tougher creatures teach more. Each level gives one point for the Blood Web, and every second level gives one more.")),
+                e(T.n("Points and Levels"), "blood_vial", T.n("Every kill earns Blood XP, and your Blood Level rises up to 100. Tougher creatures teach more. Each level gives two points for the Blood Web, and every fifth level gives one more.")),
                 e(T.n("The Blood Web"), "primordial_core", T.n("Press J. Take nodes that touch what you already own. Six spokes: Vitality, Might, Precision, Arcana, Guard and Shadow, each ending in a keystone that changes how you fight.")))),
         new Chapter(
             T.n("Sacred Architecture"),

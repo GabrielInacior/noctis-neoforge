@@ -1,0 +1,211 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/ivory_keep"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Ledgers of the Living",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ivory_keep.vol.ledgers.1"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.ledgers.2"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.ledgers.3"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.ledgers.4"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.ledgers.5"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.ledgers.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ivory_keep.vol.ledgers.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ivory_keep.vol.ledgers.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Doorward's Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ivory_keep.vol.knock.1"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.knock.2"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.knock.3"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.knock.4"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.knock.5"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.knock.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ivory_keep.vol.knock.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ivory_keep.vol.knock.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Roof Count",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ivory_keep.vol.roofs.1"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.roofs.2"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.roofs.3"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.roofs.4"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.roofs.5"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.roofs.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ivory_keep.vol.roofs.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ivory_keep.vol.roofs.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Candle for Each Door",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.ivory_keep.vol.candles.1"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.candles.2"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.candles.3"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.candles.4"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.candles.5"
+          },
+          {
+           "translate": "noctis.misc.ivory_keep.vol.candles.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.ivory_keep.vol.candles.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.ivory_keep.vol.candles.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

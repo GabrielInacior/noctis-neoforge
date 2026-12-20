@@ -1,0 +1,199 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/frost_longhouse"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes of the Brewer",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.mead.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.mead.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.mead.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.mead.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.mead.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.mead.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.mead.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Stone by the Door",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.5"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.stone.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.stone.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.stone.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Friday Count",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.friday.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.friday.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.friday.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.friday.4"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.friday.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.friday.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.friday.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Winter Count",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.salt.1"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.salt.2"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.salt.3"
+          },
+          {
+           "translate": "noctis.misc.frost_longhouse.vol.salt.4"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.frost_longhouse.vol.salt.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.frost_longhouse.vol.salt.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

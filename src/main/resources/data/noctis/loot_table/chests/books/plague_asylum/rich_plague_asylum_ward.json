@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/plague_asylum/ward"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Laundress's Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.linen.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.linen.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.linen.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.linen.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.linen.5"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.linen.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.linen.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.linen.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Candles of the Asylum Chapel",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.chapel.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.chapel.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Orders for the Night Nurses",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.night.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.night.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.night.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Strap and Key Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.straps.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.straps.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

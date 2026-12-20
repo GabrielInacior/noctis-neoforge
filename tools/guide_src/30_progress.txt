@@ -28,7 +28,7 @@ check: pact oath seal trial stage2 elder sovereigns stage3 vharn nyx gehena king
 title: Blood XP and Blood Level ¦ XP de Sangue e Nível de Sangue
 summary: Where Blood XP comes from, what a level gives and the rules that stop grinders. ¦ De onde vem o XP de Sangue, o que um nível dá e as regras que impedem a repetição.
 # What a level gives ¦ O que um nível dá
-Every Blood Level gives a point for the [[web_overview|Blood Web]], and every second level one more: you start with 4 points and have more than 150 at level 100. The XP to climb from level L is 40 + 20L + 1.4 L squared. ¦ Cada Nível de Sangue dá um ponto para a [[web_overview|Teia de Sangue]], e a cada dois níveis mais um: você começa com 4 pontos e tem mais de 150 no nível 100. O XP para subir do nível L é 40 + 20L + 1,4 L ao quadrado.
+Every Blood Level gives two points for the [[web_overview|Blood Web]], and every fifth level one more: you start with 4 points and have 224 at level 100, enough for the whole web a build can take. The XP to climb from level L is 40 + 20L + 1.4 L squared. ¦ Cada Nível de Sangue dá dois pontos para a [[web_overview|Teia de Sangue]], e a cada cinco níveis mais um: você começa com 4 pontos e tem 224 no nível 100, o bastante para a teia inteira que uma build pode tomar. O XP para subir do nível L é 40 + 20L + 1,4 L ao quadrado.
 # Where the XP comes from ¦ De onde vem o XP
 - A kill pays half the victim's health (at least 3) times the dimension window below. ¦ Uma morte paga metade da vida da vítima (no mínimo 3) vezes a janela da dimensão abaixo.
 - Eclipsed monsters (Blood Moon) pay 1.5x. ¦ Monstros Eclipsados (Lua de Sangue) pagam 1,5x.

@@ -1,0 +1,368 @@
+# Penitent Monastery: the school of the Penitent Order that Magister Quell leads (docs/LORE.md section 5 and 13: Quell's hidden name, the final exam, Prior Ambrose, Brother Quill).
+# Voices: a doorward's visitor book, a librarian's index, a copyist's complaint, a cell-keeper's rota, a sacristan's hours, a bell-ringer's note, a steward's tally, a gravekeeper's count, a warder's equinox log.
+
+=== walk  [hall]
+title: The Visitors' Book | O Livro dos Visitantes
+author: Doorward Brother Hemm | Porteiro Irmão Hemm
+[en]
+THE VISITORS' BOOK
+The cloister door, by Brother Hemm
+
+Whisper if you must. The stone carries. Students: gaze on the floor. Visitors: on the walls. Hemm has written down which is which.
+---
+Magister Quell does not take visitors. He is, however, glad to be asked. I write both of these in the book, and I do not see a contradiction, and the Prior says that is why I am the doorward.
+
+Walk. Do not run. Do not echo. Footsteps are noted.
+---
+Walk lightly, and the note will be kind.
+
+Last quarter I admitted nineteen visitors. Seven became students. Four became something I did not have a column for. Eight went home and wrote to say they had not been here.
+---
+A man came in with a name on a paper. He asked me to read it to him. I would not. He said that was what he had come to learn. I let him in, and he is in cell nine, and he has not said it either.
+
+Every corridor has a door that was a wall. I know because I was shown.
+---
+I was told not to try the handle. I have not. I have walked past it eleven thousand times, and every time my hand moves and I put it in my sleeve.
+
+The Prior is available at noon, for those who can wait. I have seen people wait four years. They were not turned away.
+---
+They were simply never called.
+
+All students are visitors. All visitors, students. If you cannot tell which you are, sit by the north wall and watch who looks at you.
+[pt]
+O LIVRO DOS VISITANTES
+A porta do claustro, pelo Irmão Hemm
+
+Sussurre se precisar. A pedra carrega o som. Estudantes: olhar no chão. Visitantes: nas paredes. Hemm anotou qual é qual.
+---
+O Magister Quell não recebe visitantes. Mas fica contente quando lhe pedem. Escrevo as duas coisas no livro, e não vejo contradição, e o Prior diz que é por isso que sou o porteiro.
+
+Ande. Não corra. Não faça eco. Passos são anotados.
+---
+Ande de leve, e a nota será gentil.
+
+No último trimestre admiti dezenove visitantes. Sete viraram estudantes. Quatro viraram algo para o qual eu não tinha coluna. Oito voltaram para casa e escreveram para dizer que nunca estiveram aqui.
+---
+Um homem entrou com um nome num papel. Pediu que eu o lesse para ele. Não li. Ele disse que era isso que viera aprender. Deixei entrar, e está na cela nove, e também não o disse.
+
+Todo corredor tem uma porta que era parede. Sei porque me mostraram.
+---
+Mandaram não mexer na maçaneta. Não mexi. Passei por ela onze mil vezes, e toda vez minha mão se move e eu a escondo na manga.
+
+O Prior atende ao meio-dia, para quem sabe esperar. Já vi gente esperar quatro anos. Não foram mandados embora.
+---
+Simplesmente nunca foram chamados.
+
+Todos os estudantes são visitantes. Todos os visitantes, estudantes. Se não sabe qual é você, sente-se junto à parede norte e veja quem olha para você.
+
+=== hours  [hall]
+title: The Hour Book | O Livro das Horas
+author: Warden Sister Ottoline | Vigia Irmã Ottoline
+[en]
+THE HOUR BOOK
+Kept in the cloister, by Sister Ottoline
+
+The hour of the word is at dusk. Hush. Someone is about to remember. Walk the cloister in circles. It helps.
+---
+There is a lamp in every bay of the cloister, and every lamp has a hidden shade, and I am the one who knows what is behind them. Nothing. A little soot. It is a very modest secret and the students treat it as a great one, which is the point of it.
+---
+The bell is the only voice allowed. Lessons are given in the dark. I move among the students at dusk with a taper, and where I stop, they stop, and where I do not stop, they go on. This is the whole of my teaching and I have had four students become Priors.
+---
+Dust is a form of penance. Do not wipe it. The floor is swept by those who need it, which is to say by the ones who have been silent too well. They are given a broom and the instruction to find out why.
+---
+Your shadow is also a student. I have seen shadows in the cloister behave better than the persons who cast them. A candle in the window means somebody is learning. Two candles mean that somebody is being taught. I have never seen three.
+---
+Wait here. Someone will not come. I have waited for this person for nine winters. I do not know the name. I know only that the chair is warm when I sit in it, and that this is not a comfort.
+[pt]
+O LIVRO DAS HORAS
+Mantido no claustro, pela Irmã Ottoline
+
+A hora da palavra é ao anoitecer. Silêncio. Alguém está prestes a lembrar. Ande pelo claustro em círculos. Ajuda.
+---
+Há uma lamparina em cada vão do claustro, e cada lamparina tem um quebra-luz oculto, e sou eu quem sabe o que há atrás deles. Nada. Um pouco de fuligem. É um segredo muito modesto e os estudantes o tratam como grande, que é o objetivo.
+---
+O sino é a única voz permitida. As lições são dadas no escuro. Circulo entre os estudantes ao anoitecer com um pavio, e onde paro, eles param, e onde não paro, eles seguem. Esse é todo o meu ensino e já tive quatro estudantes que viraram Priores.
+---
+Poeira é uma forma de penitência. Não a limpe. O chão é varrido por quem precisa, isto é, por quem esteve calado bem demais. Recebem uma vassoura e a instrução de descobrir por quê.
+---
+Sua sombra também é estudante. Vi sombras no claustro se comportarem melhor que as pessoas que as projetam. Uma vela na janela quer dizer que alguém está aprendendo. Duas, que alguém está sendo ensinado. Nunca vi três.
+---
+Espere aqui. Alguém não virá. Espero essa pessoa há nove invernos. Não sei o nome. Só sei que a cadeira está quente quando me sento nela, e isso não é consolo.
+
+=== index  [study]
+title: The Index of All but One | O Índice de Tudo, Menos Um
+author: Librarian Brother Fenwick | Bibliotecário Irmão Fenwick
+[en]
+THE INDEX OF ALL BUT ONE
+Reading-room, the Penitent Monastery
+
+Brother Fenwick, who keeps it. Names are not to be guessed here. Footnotes are for the patient.
+---
+The index lists everything but one name. I have checked it against the shelves four times, and each time the gap is exactly where an entry should stand, between a Quellen and a Querard, and each time the compositor's line is straight.
+---
+There is a space of nine letters and a comma.
+
+Do not look for his name in the index. I mean this as advice, not prohibition. A student who looks finds the gap, and a student who finds the gap begins to measure it, and measuring is how it begins.
+---
+I have seen it begin. A boy counted the letters. Nine, he said, and went to the Prior. He was away a week. He came back and has said nothing at all since, and is now the best copyist we have.
+---
+A shelf of unfinished answers stands at the east end. Every book on it was begun by a student who believed he knew. Not one was finished. They are very neatly begun. I read the first pages in the evenings and I am sometimes convinced.
+---
+The Order asks. It does not answer. I would like the record to show that I once wanted to ask something and that I had the word for it, and that it was a short one, and that I put it in the index under the one name it does not list.
+[pt]
+O ÍNDICE DE TUDO, MENOS UM
+Sala de leitura, o Mosteiro Penitente
+
+Irmão Fenwick, que o mantém. Nomes não devem ser adivinhados aqui. Notas de rodapé são para os pacientes.
+---
+O índice lista tudo menos um nome. Conferi com as estantes quatro vezes, e a cada vez a lacuna está exatamente onde uma entrada deveria estar, entre um Quellen e um Querard, e a cada vez a linha do compositor está reta.
+---
+Há um espaço de nove letras e uma vírgula.
+
+Não procure o nome dele no índice. Digo como conselho, não como proibição. Quem procura acha a lacuna, e quem acha a lacuna começa a medir, e medir é como tudo começa.
+---
+Já vi começar. Um rapaz contou as letras. Nove, disse, e foi ao Prior. Passou uma semana fora. Voltou e não disse mais nada desde então, e hoje é o melhor copista que temos.
+---
+Uma prateleira de respostas inacabadas fica no extremo leste. Todo livro nela foi começado por um estudante que achava saber. Nenhum foi terminado. Estão muito bem começados. Leio as primeiras páginas à noite e às vezes me convenço.
+---
+A Ordem pergunta. Não responde. Gostaria que constasse que uma vez quis perguntar algo e tinha a palavra, e era curta, e a pus no índice, sob o único nome que ele não lista.
+
+=== copy  [study]
+title: Copy, Correct, Burn | Copiar, Corrigir, Queimar
+author: Copyist Brother Alder | Copista Irmão Alder
+[en]
+COPY, CORRECT, BURN
+A copyist's complaint, left in a margin
+
+Brother Alder, scriptorium. Copy the page. Then learn what you skipped. Copy, then correct, then burn the copy. These are the three rules. I have complained about all three.
+---
+I have copied one page nine hundred times. It is a page about nothing, the Prior's choice. A man copies nothing carefully until he finds he has learned something, and then he is told the page was a decoy, and he must burn the copy, and he does, and the learning stays.
+---
+It is monstrous and it works.
+
+The first time I corrected, I improved. The Prior burned that too. Improvement is not correction. Correction is making the copy more like the page.
+---
+Improvement is making it more like yourself, and the Order has no interest in that, because it already has you.
+
+Footnotes are for the patient. Students who write nothing pass. Sometimes.
+---
+I wrote nothing for a month and failed, and wrote nothing for a second month and was told I had passed, and have not been able to tell the difference, and the Prior will not help.
+
+The margin is for penance. I have used mine to write this.
+---
+If you are the Brother who reads it before it is burned, I ask only that you finish the sentence I could not: the Prior is right, and he is
+[pt]
+COPIAR, CORRIGIR, QUEIMAR
+A queixa de um copista, deixada numa margem
+
+Irmão Alder, scriptorium. Copie a página. Depois aprenda o que pulou. Copie, depois corrija, depois queime a cópia. São as três regras. Reclamei das três.
+---
+Copiei uma só página novecentas vezes. É uma página sobre nada, escolha do Prior. Um homem copia o nada com cuidado até descobrir que aprendeu algo, e então lhe dizem que a página era isca, e ele deve queimar a cópia, e queima, e o aprendizado fica.
+---
+É monstruoso e funciona.
+
+Na primeira vez que corrigi, melhorei. O Prior queimou também. Melhorar não é corrigir. Corrigir é deixar a cópia mais parecida com a página.
+---
+Melhorar é deixá-la mais parecida com você, e a Ordem não tem interesse nisso, porque já tem você.
+
+Notas de rodapé são para os pacientes. Estudantes que não escrevem nada passam. Às vezes.
+---
+Não escrevi nada por um mês e fui reprovado, não escrevi nada por um segundo mês e disseram que passei, e não consigo ver a diferença, e o Prior não ajuda.
+
+A margem é para penitência. Usei a minha para escrever isto.
+---
+Se você é o Irmão que lê antes de queimar, peço só que termine a frase que não consegui: o Prior tem razão, e ele é
+
+=== cells  [sleep]
+title: The Cell Rota | A Escala das Celas
+author: Cellarer of Beds, Brother Heron | Zelador das Celas, Irmão Heron
+[en]
+THE CELL ROTA
+The dormitory passage
+
+Brother Heron, keeper of the cells. Rise at the first bell. Pray at the second. Lights out at the second bell, which is the same bell, and I am not permitted to explain.
+---
+Beds are narrow. Doubt is not. A cell is a straw pallet, a shelf, a hook and a window, and I count these in the evening and again in the morning and find the same sum, which is how I know none of them has been added to.
+---
+The straw is changed on Saturdays. Do not write on the walls. They are marked. By whom, I will not say, but each morning the marks are different, and the students who wrote their word in the dark are told that it was not there, and they believe it, because I have seen the wall.
+---
+A candle in the window means doubt. I note it. I do not knock. Cell of a student: do not knock. It is the one rule everybody keeps, and it is the one that has cost us the most.
+
+Cell eleven is Brother Quill's. Do not disturb.
+---
+He has been in it nineteen months. His bread is taken in and the bowl is returned clean, and I have never seen the hand that takes it. His straw is changed by the Prior himself, on a Saturday, at an hour not written down.
+---
+Last Saturday the Prior stood a long while in the doorway. Then he went in and sat on the pallet. I did not hear him speak. When he came out he asked me to add one line to the rota, and I add it here: cell eleven, kept warm.
+[pt]
+A ESCALA DAS CELAS
+O corredor do dormitório
+
+Irmão Heron, guardião das celas. Levante-se ao primeiro sino. Reze ao segundo. Apague as luzes ao segundo sino, que é o mesmo sino, e não me é permitido explicar.
+---
+As camas são estreitas. A dúvida não. Uma cela é um enxergão de palha, uma prateleira, um gancho e uma janela, e conto isso à noite e de novo de manhã e acho a mesma soma, e assim sei que nada foi acrescentado.
+---
+A palha é trocada aos sábados. Não escreva nas paredes. Elas são marcadas. Por quem, não direi, mas a cada manhã as marcas são outras, e os estudantes que escreveram a palavra no escuro ouvem que ela não estava lá, e acreditam, porque eu vi a parede.
+---
+Uma vela na janela quer dizer dúvida. Anoto. Não bato. Cela de estudante: não bata. É a única regra que todos cumprem, e é a que mais nos custou.
+
+A cela onze é do Irmão Quill. Não perturbe.
+---
+Está nela há dezenove meses. O pão entra e a tigela volta limpa, e nunca vi a mão que o pega. A palha dele é trocada pelo próprio Prior, num sábado, em hora não registrada.
+---
+No último sábado o Prior ficou muito tempo na porta. Depois entrou e sentou no enxergão. Não o ouvi falar. Ao sair, pediu que eu acrescentasse uma linha à escala, e a acrescento aqui: cela onze, mantida aquecida.
+
+=== rubrics  [holy]
+title: Rubrics of Penance | Rubricas de Penitência
+author: Sacristan Brother Wystan | Sacristão Irmão Wystan
+[en]
+RUBRICS OF PENANCE
+Posted by the font, copied for the chapel
+---
+Wystan, sacristan. Kneel until your knees say the word. Hours of penance are posted by the font. Penance is paid in hours, not words.
+---
+THE ALTAR is bare. That is the point. A cloth would be a comfort, a cup would be a promise, and a candle would be an argument for the dark. We have only the stone, and the stone has never been asked to forgive anybody.
+
+CONFESSION is made to the wall. It will not tell.
+---
+Kneel facing it; it is listening. I have confessed to it myself, once a week, for eleven years, and in all that time the wall has not once agreed with me, which I take for honesty.
+
+SAY the word you are avoiding. Then say it again.
+---
+The second time is for the stone, which was not paying attention the first. Most students find the word is not the one they thought. It is generally a short one, as the Prior says.
+
+THE HOURS. A small matter, a quarrel, a lie: one hour, one candle.
+---
+A larger matter: a night. The largest matter I have ever seen assigned was forty hours, to a student who would not say what for, and he knelt every one of them, and at the end of the fortieth he laughed once and went to his cell.
+---
+I do not know what the word was. I would like to. I think I would be disappointed.
+[pt]
+RUBRICAS DE PENITÊNCIA
+Afixadas junto à pia, copiadas para a capela
+---
+Wystan, sacristão. Ajoelhe-se até seus joelhos dizerem a palavra. As horas de penitência são afixadas junto à pia. Penitência se paga em horas, não em palavras.
+---
+O ALTAR é nu. Esse é o ponto. Uma toalha seria conforto, um cálice seria promessa, e uma vela seria um argumento a favor da escuridão. Temos só a pedra, e a pedra nunca foi pedida para perdoar ninguém.
+
+A CONFISSÃO é feita à parede. Ela não conta.
+---
+Ajoelhe-se de frente para ela; ela escuta. Eu mesmo me confesso a ela, uma vez por semana, há onze anos, e nesse tempo a parede nunca concordou comigo, o que tomo por honestidade.
+
+DIGA a palavra que você evita. Depois diga de novo.
+---
+A segunda vez é para a pedra, que não prestava atenção na primeira. A maioria dos estudantes descobre que a palavra não é a que pensavam. Em geral é curta, como diz o Prior.
+
+AS HORAS. Um assunto pequeno, uma briga, uma mentira: uma hora, uma vela.
+---
+Um assunto maior: uma noite. O maior que vi ser atribuído foi de quarenta horas, a um estudante que não disse por quê, e ele se ajoelhou em cada uma, e ao fim da quadragésima riu uma vez e foi para a cela.
+---
+Não sei qual era a palavra. Gostaria de saber. Acho que ficaria decepcionado.
+
+=== bell  [holy]
+title: The Bell Once a Day | O Sino Uma Vez por Dia
+author: Bellringer Brother Calder | Sineiro Irmão Calder
+[en]
+THE BELL ONCE A DAY
+A ringer's note to the next ringer
+
+Calder, who rings it. The bell is rung once a day, for the one who forgot. The bell is rung once. For everyone. Both rules are true.
+---
+It is rung at the hour the cloister is quietest, which is not the same each day, and which I find by listening. The skill of the post is hearing the silence ripen. There is a moment when forty men are each holding a thought and not saying it. I ring then.
+---
+Who forgot? I asked the Prior in my first year and he said, "You will know on the day it is you." I have rung four thousand times. I have not yet known. I am a little frightened that I will know by not knowing.
+
+The bell has no clapper. This is not a riddle.
+---
+The clapper was taken out before I came, and the rope is tied to a hammer that strikes the lip, and the sound it makes is the sound of one word said by a very large man a very long way off.
+
+Some days the sound goes through the stone and comes back.
+---
+I have counted six echoes on a bad day. The bad days are the days the Prior sits in his window.
+
+When the time comes to hand you the rope, ring it as if you were the one who forgot. It is the only way to ring it true.
+[pt]
+O SINO UMA VEZ POR DIA
+Uma nota do sineiro ao próximo sineiro
+
+Calder, que o toca. O sino é tocado uma vez por dia, por quem esqueceu. O sino é tocado uma vez. Para todos. As duas regras são verdadeiras.
+---
+É tocado na hora em que o claustro está mais quieto, que não é a mesma todo dia, e que acho escutando. A habilidade do posto é ouvir o silêncio amadurecer. Há um momento em que quarenta homens seguram cada um um pensamento e não o dizem. Toco então.
+---
+Quem esqueceu? Perguntei ao Prior no meu primeiro ano e ele disse: "Você saberá no dia em que for você." Toquei quatro mil vezes. Ainda não soube. Tenho um pouco de medo de saber por não saber.
+
+O sino não tem badalo. Não é enigma.
+---
+O badalo foi tirado antes de eu chegar, e a corda está amarrada a um martelo que bate no lábio, e o som é o de uma palavra dita por um homem muito grande, muito longe.
+
+Alguns dias o som atravessa a pedra e volta.
+---
+Contei seis ecos num dia ruim. Os dias ruins são os dias em que o Prior fica na janela.
+
+Quando chegar a hora de lhe passar a corda, toque como se fosse você quem esqueceu. É a única maneira de tocar certo.
+
+=== tally  [store feast]
+title: The Steward's Tally | A Contagem do Despenseiro
+author: Steward Brother Teodor | Despenseiro Irmão Teodor
+[en]
+THE STEWARD'S TALLY
+Stores and refectory
+
+Brother Teodor, steward. Candles, ink, cloth. Nothing for pleasure. The prior keeps the key. The prior forgets. I keep the second key.
+---
+INK in black is mine. The red is the Prior's, and it is kept in a small flask that I am not permitted to see empty. It has been used on the questions not to ask, which are printed in red on the walls, and I counted twelve of them once, and was told there were eleven.
+---
+CLOTH for penitents: one length each, never more, and cut to a length that is only slightly too short. We do not want the student comfortable. We want him to notice that he is not.
+---
+CANDLES are counted by the hour and I know the sum of hours owed at the end of every month. It is never zero. A zero would mean that the monastery had stopped, and the Prior says a monastery stops only once.
+---
+THE REFECTORY. Bread and water, the water not for talking. Soup on Sundays, without comment. Eat in silence; chew in silence. I have been told that a man can swallow in silence too, and I have spent six years proving it cannot be done.
+---
+Take only the penance you can carry. It is a rule of the stores and not of the chapel, and I do not know who wrote it, but it is in my hand, and I find I have always meant it.
+[pt]
+A CONTAGEM DO DESPENSEIRO
+Provisões e refeitório
+
+Irmão Teodor, despenseiro. Velas, tinta, pano. Nada por prazer. O prior guarda a chave. O prior esquece. Eu guardo a segunda chave.
+---
+A TINTA preta é minha. A vermelha é do Prior, e fica num frasquinho que não me é permitido ver vazio. Foi usada nas perguntas a não fazer, que estão impressas em vermelho nas paredes, e contei doze uma vez, e me disseram que eram onze.
+---
+PANO para penitentes: um corte cada, nunca mais, e cortado num comprimento só um pouco curto demais. Não queremos o estudante confortável. Queremos que ele perceba que não está.
+---
+AS VELAS são contadas por hora e sei a soma de horas devidas no fim de cada mês. Nunca é zero. Um zero significaria que o mosteiro parou, e o Prior diz que um mosteiro só para uma vez.
+---
+O REFEITÓRIO. Pão e água, a água não é para conversa. Sopa aos domingos, sem comentários. Coma em silêncio; mastigue em silêncio. Disseram-me que se pode engolir em silêncio também, e passei seis anos provando que não se pode.
+---
+Leve só a penitência que puder carregar. É uma regra da despensa e não da capela, e não sei quem a escreveu, mas está na minha letra, e descubro que sempre a quis dizer.
+
+=== boxes  [crypt war]
+title: Pine Boxes, Numbered | Caixões de Pinho, Numerados
+author: Gravekeeper Brother Marek | Coveiro Irmão Marek
+[en]
+PINE BOXES, NUMBERED
+The crypt and the wards above it
+
+Marek, gravekeeper. Pine boxes. No names. That is the point. The hour of death is written; the name is not.
+---
+BOX 1 TO 30. The founding brothers, who came with the Order and went into the ground in the order they came. Their hours are in the ledger. Their names are in nobody. They were asked to be forgotten, and as an exercise in the craft I admire it.
+---
+BOX 31. They found a name and did not say it. I was shown the lid on my first day, and the Prior said only: "Learn from this." I have, though I would rather not tell you what.
+---
+One lid is loose. It is not ours. I found it two winters ago, a plain pine lid in the corner of the nave that had not been on any count. Under it, nothing. Dust, and the shape of someone who had lain there a very long time and then sat up.
+---
+WARDS are renewed at each equinox, chalk and salt along the threshold of the crypt stair. I draw them. The chalk is gone by morning, and I am told this means they have worked, and I would be glad to believe it.
+---
+If you must go down, say your hour aloud, and leave it there.
+[pt]
+CAIXÕES DE PINHO, NUMERADOS
+A cripta e as proteções acima dela
+
+Marek, coveiro. Caixões de pinho. Sem nomes. Esse é o ponto. A hora da morte é escrita; o nome não.
+---
+CAIXÕES 1 A 30. Os irmãos fundadores, que vieram com a Ordem e desceram à terra na ordem em que vieram. Suas horas estão no livro. Seus nomes não estão em ninguém. Pediram-lhes que fossem esquecidos, e como exercício do ofício eu admiro.
+---
+CAIXÃO 31. Encontraram um nome e não o disseram. Mostraram-me a tampa no primeiro dia, e o Prior disse só: "Aprenda com isto." Aprendi, embora preferisse não dizer o quê.
+---
+Uma tampa está solta. Não é nossa. Achei há dois invernos, uma tampa simples de pinho no canto da nave que não constava de nenhuma contagem. Embaixo, nada. Pó, e a forma de alguém que ficou deitado muito tempo e depois se sentou.
+---
+AS PROTEÇÕES são renovadas a cada equinócio, giz e sal na soleira da escada da cripta. Eu as traço. O giz some até de manhã, e me dizem que significa que funcionaram, e gostaria de acreditar.
+---
+Se precisar descer, diga sua hora em voz alta, e deixe-a lá.

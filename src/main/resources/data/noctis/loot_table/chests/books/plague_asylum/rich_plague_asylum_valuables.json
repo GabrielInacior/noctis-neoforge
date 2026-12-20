@@ -1,0 +1,205 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/plague_asylum/valuables"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Candles of the Asylum Chapel",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.chapel.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.chapel.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.chapel.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Surveyor's Notes on the Plan",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.5"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.6"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.plan.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.plan.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rounds of the Asylum",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.rounds.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.rounds.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Letters Read Twice",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.post.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.post.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.post.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

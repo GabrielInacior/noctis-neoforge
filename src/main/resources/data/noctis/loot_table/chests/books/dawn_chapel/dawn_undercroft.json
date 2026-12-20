@@ -1,0 +1,220 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dawn_undercroft"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Petitioners' Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.6"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.petitions.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_chapel.vol.petitions.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_chapel.vol.petitions.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Lamp Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.6"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.lamps.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_chapel.vol.lamps.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_chapel.vol.lamps.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Primer for Squires",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.6"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.squires.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_chapel.vol.squires.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_chapel.vol.squires.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Friday Doubts",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.friday.1"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.friday.2"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.friday.3"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.friday.4"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.friday.5"
+          },
+          {
+           "translate": "noctis.misc.dawn_chapel.vol.friday.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.dawn_chapel.vol.friday.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.dawn_chapel.vol.friday.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

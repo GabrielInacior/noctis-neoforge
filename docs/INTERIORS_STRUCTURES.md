@@ -1012,3 +1012,29 @@ Columns: `bed open` a bed with nothing beside it, `mount air` a wall sign or ban
 - Werewolf hoard vault: slightly better (trunks and racks, no ribcage). The hoard cave keeps its ring of skull piles, ribcages and braziers, which reads as a trophy heap and was not changed much; the frames and lore are the same.
 
 **Not done or not verified:** the vesper_castle bastion with four identical 18-bed rooms (a settlement piece, its generator was not found in this batch); the ember_bastion and thorn_court lone armchairs now have a small table but no lectern or shelf (26 chair orphans remain, 8 in thorn_court and 8 in vesper_city); `scattered` is 192 (from 380) and is only a report; the plague asylum log still lists two rooms whose declared kind (torture chamber, prison block) differs from what the profile put in them (`kind mismatch` 2: a bathhouse and a pharmacy; the profile sets the zone kind but the log keeps the generator slot too); the 6 beds that touch nothing (gunwarden, witchfinder spire, nightblade, gallows fort) found no free cell for a bedside table; the grindstones of the astral observatory are the lens-grinding benches of the generator, not random props (the audit flagged them); the 4 tile variants under `v/` of each dungeon were not linted (the lint reads the base tiles); no natural-world capture and no pt_br text was touched. The audit total stays at 14 findings (the same as the parent commit; the documented ceiling of 10 was already exceeded there by sovereign_dais, blood_font and blood_ossuary, which this batch did not touch).
+## Twenty-first batch: structures phase 7 / Part C (20/12/2026): authored books, loot books, shelf books
+
+Part A and B moved the notices onto lecterns as bullet lists. This batch writes the books. 246 volumes (1,445 pages) in 29 buildings, each with an in-world title and author in English and Portuguese, 3 to 8 pages, one voice per author (ledger, rota, diary, steward's accounts, sermon, unsent letter, field notes, inquisitor's record, architect's survey). Each points at something the player can see in that building (a labelled door, the cot-4 lantern, the stone by the door, the shelf of 3,008 ledgers) and at other buildings (the tithe cart on the Vharn road, the Hollow Seraph's wax pen, the Small Den that a wolf changes the blanket of each new moon). The text sources are `tools/book_texts/<id>.txt`; the lore frame is docs/LORE.md sections 5 and 13.
+
+| structure | volumes / pages | structure | volumes / pages |
+|---|---|---|---|
+| ashen_warren | 10 / 56 | penitent_monastery | 9 / 54 |
+| black_cathedral | 19 / 116 | plague_asylum | 9 / 48 |
+| blood_cathedral | 11 / 57 | seraph_gate | 8 / 48 |
+| blood_citadel | 13 / 77 | sunken_cathedral | 6 / 33 |
+| bloodmaw_camp | 4 / 23 | thorn_court | 12 / 77 |
+| cinder_palace | 16 / 82 | thornhide_grove | 5 / 32 |
+| crimson_castle | 11 / 57 | vesper_manor | 7 / 42 |
+| dawn_bastion | 6 / 37 | vharn_citadel | 12 / 69 |
+| dawn_chapel | 8 / 53 | vigil_chapel | 2 / 14 |
+| ember_bastion | 6 / 32 | werewolf_den | 24 / 134 |
+| frost_longhouse | 11 / 54 | winter_lodge | 1 / 6 |
+| gallows_fort | 10 / 74 | winter_moot | 1 / 6 |
+| gunwarden_watchtower | 6 / 41 | lantern_hospice | 3 / 22 |
+| ivory_keep | 6 / 36 | lilin_spire | 5 / 28 |
+| nightblade_hideout | 5 / 37 | | |
+
+- **Threads that run across buildings (implemented):** Dagan's unbroken door and the familiar scent on the latch (ashen_warren, unresolved on purpose); Aldric's 3,008 with one wrong entry in another ink (dawn_chapel, gallows_fort); Maren, nine, and the letters nobody sends (vesper_manor, ivory_keep); the heel of bread on the cellar step for the last of Rada's blood (ivory_keep); Naamah's one sentence missing its verb (thorn_court); Quell's name as a nine-letter gap in an index (penitent_monastery). The Elders are never "asleep" in a book; the Courts speak of them in the present tense.
+- **The props and the book now agree (implemented):** a lectern still stands where a notice hung, so the room's book is about that room. Chests of studies, treasuries, vaults and libraries now also hold a copy of one of the building's volumes (below), and the chiseled bookshelves are no longer empty.
+- **Loot books and shelf books (implemented):** 57 wrapper loot tables under `data/noctis/loot_table/chests/books/<id>/`; 107 chiseled bookshelves filled. Details in CHANGELOG.md. Nothing was added to any NBT except the `LootTable` of 123 chests and the contents of the shelves; no block or furniture moved.
+- **Weak:** see the CHANGELOG list (the nine weakest volumes by the authors' own count) and the airy pages: 7% of content pages are 7 or 8 lines of 14.

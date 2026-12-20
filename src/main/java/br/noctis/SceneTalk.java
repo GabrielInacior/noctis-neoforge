@@ -519,7 +519,7 @@ final class SceneTalk {
       Map.of(
           "ferryman", List.of("mirror_shallows", "gloam_marsh", "spirit_fen"),
           "double", List.of("shrine_downs", "wraith_moors", "pale_heath", "glass_cliffs"),
-          "mothkeeper", List.of("silverwood", "spirit_fen", "gloam_marsh", "gloam_caverns"),
+          "mothkeeper", List.of("silverwood", "spirit_fen", "gloam_marsh", "gloam_caverns", "silverroot_hollows"),
           "stag", List.of("silverwood", "pale_heath", "shrine_downs"));
   static final Map<String, String> FACES = Map.of("ferryman", "ferryman", "double", "mirror_double", "mothkeeper", "lantern_moth", "stag", "silver_stag");
 

@@ -1,0 +1,69 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Under the moor the stone changes with the climate above it. A cave is one kind from its roof to its floor, so a day's walk underground crosses the same borders as a day's walk on top."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Cave",
+    "Where",
+    "Rock and shape",
+    "What to find"
+   ],
+   "rows": [
+    [
+     "Silverroot Hollows",
+     "Wet and warm",
+     "Loam laced with roots, tall roofs",
+     "Silver roots hanging in curtains, elderwood root pillars, giant pale mushrooms, ferns, fireflies, spirit springs"
+    ],
+    [
+     "Moonshaft Caverns",
+     "Dry and mild",
+     "Pale moonlime in strata, stalactites",
+     "Moon crystals, mirror glass veins, crystal geodes and shafts open to the sky, with a patch of silver turf and flowers under each beam"
+    ],
+    [
+     "Mirror Grotto",
+     "Middling damp",
+     "Polished stone, mirror sand, still basins",
+     "Glass icicles and spires, fields of moon crystal, geodes, wisp reeds, spirit lanterns, the Spirit Spring"
+    ],
+    [
+     "Mist Halls",
+     "Dry to middling, mild",
+     "Wide, low halls of old gloamstone under a heavy pale fog",
+     "Rings of standing stones round a monolith, lamp posts, moss drifts, the Stone Hollow"
+    ],
+    [
+     "Bone Warrens",
+     "Cold",
+     "Narrow winding tunnels in dry loam",
+     "Pups' nests of fur, bone piles, rune stones, wolf statues, a lit hearth now and then, glowing mushrooms, the Wolf Warren nest"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Small places"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Spirit Spring:** a still pool in a basin of polished stone, a monolith on an islet, four spirit lamps, flowers left as offerings, and a pilgrim's note on a lectern.",
+    "**Stone Hollow:** the oath ring of a pack: menhirs and a gate round a dais with an oath altar and four cold braziers, a cache, and the oath on a lectern.",
+    "**Wolf Warren nest:** the pups' bed of fur on peat, gnawed bones, a cache under a cairn, rune stones that count who passes, and the keeper's tally.",
+    "**Hunter's camp:** what a hunter of the Dawn left behind: a cold fire, benches, a bedroll, a crate, a rifle rack, a chest and a journal.",
+    "**Moon Shrine:** a ring of eight standing stones with lintels round a pool, an islet monolith, crystals and two chests, and the rite on a lectern.",
+    "**Hunter's Mine:** a mine that fell in on a hunter of the Dawn: a timber gate, a fallen frame, rubble, an ore face of mirror silver and spirit quartz, a tool store, a chest and the foreman's ledger.",
+    "**Spirit Hollow:** a room inside a hollow tree of elderwood, with silver roots, a pool, four lamps, a sapling of ghostwood and a reading stone."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "All the lore down here is in books, not on signs: read the lecterns."
+  }
+ ]
+}

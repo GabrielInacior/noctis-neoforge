@@ -1,0 +1,208 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/black_cathedral_rich"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Confessional Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.cf.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.cf.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.cf.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.cf.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.cf.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.cf.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.cf.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Book of Tombs I",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb1.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.tb1.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.tb1.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Book of Tombs II",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb2.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb2.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb2.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb2.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb2.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.tb2.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.tb2.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.tb2.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Vestry Press List",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.black_cathedral.vol.vs.1"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.vs.2"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.vs.3"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.vs.4"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.vs.5"
+          },
+          {
+           "translate": "noctis.misc.black_cathedral.vol.vs.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.black_cathedral.vol.vs.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.black_cathedral.vol.vs.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,10 +1,30 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
+
+- **Implemented and passing:** `WebTest` Callings and respec cases inside the required `pactos` GameTest.
+- **Observed:** captures `docs/gallery/rpg-web-en-*.png` and `rpg-web-pt-*.png` (see CHANGELOG).
+- **To test by a person:** every Calling in a fight (Butcher on a bleeding foe, Momentum over five kills, Oath Thorns against a Zombie and against a player, Night's Edge in a cave, Overcharge above and below half energy); the chat line at each tier; Respec at level 10 and 50 (cooldown, message); the hub tooltip in both languages; two players on a server taking nodes at once; the stat cache after death, relog and dimension change.
+
+## Blood Web curve and screen (20/12/2026, branch wt/rpg)
+
+- **Implemented and passing (GameTest, required `pactos`):** `WebTest` (see CHANGELOG). All 4 required tests pass. `python tools/web_audit.py build/web_audit.json --check` is the audit after a change of the web.
+- **Observed:** audit numbers in docs/PROGRESSION.md; the layout picture `docs/gallery/web_layout.png` looks coherent (some long bridge links, a compact core wedge).
+- **To test by a person:** open the Web (J) at level 1, 10, 40, 90 for each pact; the fog, the tooltips (en_us and pt_br), `N`, `S`, `B`, the map click and drag, zoom and drag together with the map, a pact with no bloodline, window resize, GUI scale 1 to 4, a second player on a server (take, reset, relog, death). Check that nothing the tooltip calls takeable is refused and that the next-up ring never rests on a locked node.
+
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 
 - Implemented: nine icons from `tools/item17_ingots.py`. Observed: 8x sheet beside vanilla ingots (`docs/gallery/item17-ingots.png`).
 - To test in play: the icons in the inventory, hotbar, held and as dropped items; recipes and JEI show the new art; tooltips; the three raw lumps are told apart at 16 px next to raw iron and raw gold.
 - Known weak: greyer, smaller raw lumps than vanilla; faint moonsteel crescent.
+
+## Limiar caves, second pass (20/12/2026, branch wt/limiar)
+
+- **Implemented (generated, `build` and `runGameTestServer` pass, jar has no preview class):** lit and layered cave biomes (glow veins, Silver Root light 8, `CaveDress` features, strata, `grotto` carver), the flooding decision (floodedness -1, no underground `deep_pools`), rewritten moon shafts with canopy clearing and rims, three new set pieces (Moon Shrine, Hunter's Mine, Spirit Hollow) with books, Wolf Warren `rarity 2`. See `docs/LIMIAR.md` Caves, second pass.
+- **Observed (capture client, `-PnoctisShowcase=caves -PnoctisNatural -PnoctisNormal`, seeds 777, 26012026, 4242; spectator, no night vision, default brightness; gallery `limiar-caves2-*.jpg`):** every cave biome seen from inside on three seeds; measured light on seed 777 (mean and share at light 4 or more, 41 x 41 x 27 box, three spots per cave): Silverroot 1.1 to 2.1 and 13 to 25 percent, Moonshaft 0.6 to 2.3 and 7 to 26, Mirror 1.4 to 2.6 and 17 to 30, Mist 1.1 to 1.8 and 12 to 18, Bone 0.3 to 0.7 and 5 to 10 (first pass: 0.0 to 1.3 and 0 to 20); biome flips 0.1 to 1.8 per 100 blocks; moon shafts found (4 within 24 chunks on seeds 777 and 4242) and seen from above, from the rim and from the cave floor (`limiar-caves2-moon-shafts.jpg`); the three new pieces found on seeds 777, 26012026 and 4242 (Hunter's Mine 25 to 59, Moon Shrine 34 to 104, Spirit Hollow 27 to 55 in a 24-chunk radius); Wolf Warren 16 and 27 on seeds 26012026 and 4242, none on 777; `prop_lint` 0 floating props and `support_lint` 0 on 905 templates (the Hunter's Mine gate stood on air before its floor was widened).
+- **Seen and weak:** Mist Halls and Bone Warrens are still dim and plain between features; some cameras face a wall; the lakeside flooding remains (up to about 4,600 water blocks in a box, vanilla near-surface aquifer; random deep flooding is gone); mouths are hidden by the canopy from a distance.
+- **Not seen or inferred:** nobody walked a cave; chests and lecterns of the new pieces were not opened; sound and particles configured, not heard; mob spawns not watched; whether the extra glow veins and features cost chunk time (not measured: no baseline).
+- **To test in game:** (1) walk Silverroot Hollows and Mirror Grotto without night vision: can you see where you go; (2) find a moon shaft crater from the surface and climb it; (3) read the three new books (title, author, pages, pt_br) and open the chests; (4) swim in a designed pool and look for water that has no pool around it near a lake; (5) a long tunnel: no flicker of the biome edge; (6) torch use in Bone Warrens; (7) multiplayer: the same jar on client and server (no new network field).
 
 ## Structures phase 6, part C: natural worldgen, drowned nave, benchmark (20/12/2026, branch wt/structures2)
 
@@ -1526,3 +1546,20 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Count the small tea tables and bedside tables the repair added (about 40): do any block a door or a ladder in the game (the audit's flood fill says no)?
 - [ ] vesper_castle bastion: four identical 18-bed rooms, a settlement piece, not changed; thorn_court and vesper_city lone armchairs.
 - [ ] After any regeneration: `bash tools/regen_structure.sh <id>` runs the repair; for the single-file buildings run `python tools/coherence_fix.py <id>` yourself.
+## Structures phase 7, part C: authored books, loot books, shelf books (20/12/2026)
+
+- [x] Observed (build): `./gradlew.bat build`; `runGameTestServer` "All 4 required tests passed :)" with `BookLootTest` (57 wrapper tables load, roll 12 times, hand out volume copies: three pages or more, generation 1, blank author, translatable name and page keys); jar check 0; `check.py`; `i18n.py`; `i18n_check.py` pt_br 0 errors; `guide_check.py`; `check_dungeons.py`; `audit_structures.py` 10 findings; `prop_lint.py` and `support_lint.py` 0; `tools/check_books.py` 246 volumes, 1,445 pages, 0 errors.
+- [x] Observed (client, preview scene): 13 books of 8 structures in en_us and 6 books of 4 structures in pt_br opened from lecterns, title page and two content pages each (`docs/gallery/books-en-1.png`, `books-en-2.png`, `books-pt-1.png`); the log prints the item name, lore and lang. No raw key, no clipped line, accents render.
+- [ ] Open a chest of a library, a treasury or a vault in a world (natural generation) and take the book out: name and byline in the language of the client, "Copy of original", opens with all pages.
+- [ ] Hover a lifted book in the inventory in pt_br and en_us; the vanilla English "by X" line must not appear.
+- [ ] Look at a chiseled bookshelf of vesper_manor or ivory_keep in a world: full slots drawn, books can be taken out and put back.
+- [ ] Switch the language while a book is open and read the next page (pages are keys; the screen resolves them when drawn).
+- [ ] Read all 246 volumes: voice, repeated facts, contradictions of docs/LORE.md, Portuguese that sounds translated. Start with the nine weakest named in the CHANGELOG.
+- [ ] werewolf_den and gunwarden_watchtower: the nine volumes with no lectern come only from chests; find one in a world.
+- [ ] A regeneration of a template followed by `book_pass.py` then `book_loot.py` then `check_books.py` ends with 0 errors (run in a throw-away tree).
+## RPG pass 1: Blood Web audit (20/12/2026)
+
+- **Implemented:** `WebAuditDump` (GameTest, runs inside `pactos` and does nothing unless `NOCTIS_WEB_AUDIT` is set) and `tools/web_audit.py`.
+- **Observed:** the dump of the web of `78d330cd` (218 nodes, 13 builds of 25 arts) and the audit report in PROGRESSION.md.
+- **To test:** nothing in game; run the audit again after every change of `Web.java`.
+

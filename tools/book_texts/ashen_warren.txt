@@ -1,0 +1,426 @@
+# Ashen Warren (Limiar, Bloodmaw / the Ashen Pack): Dagan the Lean's den. Nineteen winters ago something came by the unbroken front door and took his pups; he lets nobody say who opened it (docs/LORE.md section 5: "the door was unbroken; they let it in; it was somebody he knows").
+# Each volume is one member of the pack seeing a piece of that night and not saying it. Nothing is solved here; the Nemesis pieces own the answer.
+
+=== count  [hall sleep]
+title: The Dusk Count | A Contagem do Entardecer
+author: Brindle, pup-minder | Brindle, guardiã dos filhotes
+[en]
+THE DUSK COUNT
+Pups, by the warm wall
+
+Brindle, who minds them. Count the pups at dusk. Count again. Pups sleep inside the ring. Always inside. The warm wall is for the youngest.
+---
+THIS WEEK. Four pups. Count again. Four. Count again, and there is no reason to count again, and I count again. Four.
+
+Straw changed at the new moon. Hide beds are for the injured. Nobody sleeps deep. That is not a fault.
+---
+LAST WINTER. Four pups. Then five, when the wanderer's cub came in out of the snow. Then four, when she was carried on. I wrote them in the order they came. I wrote them the way they left.
+---
+I know what happens to a count. It becomes a prayer. It is said every night and it stops meaning anything and it is the only thing between the den and the dark.
+
+Dagan counts aloud, in the order they were born. I count silently, from the warm wall out.
+---
+The pups ask where the others went. We say: hunting. They are old enough to know it is not true, and young enough to be glad of the lie. By spring they stop asking. I cannot tell whether that is mercy or the first lesson of the pack.
+[pt]
+A CONTAGEM DO ENTARDECER
+Filhotes, junto à parede quente
+
+Brindle, que cuida deles. Conte os filhotes ao entardecer. Conte de novo. Filhotes dormem dentro do círculo. Sempre dentro. A parede quente é para os menores.
+---
+ESTA SEMANA. Quatro filhotes. Conte de novo. Quatro. Conte de novo, e não há razão para contar de novo, e eu conto de novo. Quatro.
+
+Palha trocada na lua nova. Camas de couro são para os feridos. Ninguém dorme fundo. Isso não é defeito.
+---
+INVERNO PASSADO. Quatro filhotes. Depois cinco, quando o filhote de uma andarilha veio da neve. Depois quatro, quando ela o levou. Anotei na ordem em que vieram. Anotei do jeito que partiram.
+---
+Sei o que acontece com uma contagem. Vira reza. É dita toda noite, deixa de significar qualquer coisa, e é a única coisa entre a toca e a escuridão.
+
+Dagan conta em voz alta, na ordem em que nasceram. Eu conto em silêncio, da parede quente para fora.
+---
+Os filhotes perguntam aonde foram os outros. Dizemos: caçando. Têm idade para saber que não é verdade e pouca para não se alegrar com a mentira. Na primavera param de perguntar. Não sei se é misericórdia ou a primeira lição da alcateia.
+
+=== door  [hall]
+title: Rules of the Door | Regras da Porta
+author: Thresh the Doorward | Thresh, o Guarda da Porta
+[en]
+RULES OF THE DOOR
+as kept at the threshold
+
+Thresh, doorward. Nobody sleeps at the door. Nobody. I sit there, and I do not sleep, and I do not count what I am doing as sleeping.
+---
+THE ASH on the threshold is from the old fire. Step over it, do not on it. Do not wash it. A visitor is sniffed, and must be patient: the pack decides, and the pack is slow, and it is right.
+
+A guest is fed once. After that, a pack-mate.
+---
+THE LATCH. It is iron, worn smooth by ten thousand hands. I oil it every dawn. It has never stuck. It has never made a sound. It would make no sound if you opened it in the night.
+
+I know that because I have tested it.
+---
+WHOEVER FINDS THE DOOR OPEN says nothing. This is the oldest rule of the door and I did not make it. Nobody breaks a door that is opened. We shut it, and sit, and wait for what comes in, or goes out.
+
+Nineteen winters. Nobody asks twice.
+---
+When I took the door the old doorward gave me the latch and a sentence, and the sentence was: "It is easier to keep out the man who wants in than the man who has already been let."
+
+I have thought about it every night since.
+[pt]
+REGRAS DA PORTA
+como são mantidas na soleira
+
+Thresh, guarda da porta. Ninguém dorme na porta. Ninguém. Eu me sento lá, e não durmo, e não conto o que faço como dormir.
+---
+A CINZA na soleira é do fogo antigo. Passe por cima, não pise. Não a lave. O visitante é farejado e deve ter paciência: a alcateia decide, e a alcateia é lenta, e tem razão.
+
+Um hóspede é alimentado uma vez. Depois, é companheiro de alcateia.
+---
+A TRANCA. É de ferro, gasta lisa por dez mil mãos. Unto-a todo amanhecer. Nunca emperrou. Nunca fez ruído. Não faria ruído se você a abrisse de noite.
+
+Sei porque já testei.
+---
+QUEM ACHAR A PORTA ABERTA não diz nada. É a regra mais antiga da porta e não fui eu quem a fez. Ninguém arromba uma porta que foi aberta. Nós a fechamos, sentamos e esperamos o que entra, ou o que sai.
+
+Dezenove invernos. Ninguém pergunta duas vezes.
+---
+Quando assumi a porta, o antigo guarda me deu a tranca e uma sentença, e a sentença era: "É mais fácil barrar o homem que quer entrar que o homem que já foi deixado entrar."
+
+Penso nisso toda noite desde então.
+
+=== scent  [war hall]
+title: Scent Book of the Hunt | Livro de Rastros da Caça
+author: Hunter Ferrow | Caçador Ferrow
+[en]
+SCENT BOOK OF THE HUNT
+Ferrow, for the ones who follow
+---
+Scent, then silence, then jaw. Teeth, then claws, then talk. The hunt leaves at dusk and returns with the sun. Lone wolves are not lone. Someone follows.
+---
+WHOEVER HUNTS THE WARREN is already known. I mean it kindly. If you track us, we have your scent before you have ours, and we are likely to have fed you at some point in a past you will remember wrongly.
+---
+READING A DOORWAY. Take the scent from the threshold, say nothing. The ash on the sill holds each foot for a month. Mud, hide, smoke, and a sourness that is only fear and has no name.
+
+Pawprints are not evidence. They are family.
+---
+THE LATCH, nineteen winters back. I was seventeen. I took the scent from the iron the morning after, as taught. It was a scent I knew. I knew it the way you know your own hand in a dark room.
+---
+I told nobody. I have told nobody. I am writing it in a book that I will leave on a shelf where only the curious look.
+
+I have not decided whether I was wrong. A scent is a thing the nose lies about when it loves. If I was wrong, I have kept a good man from a rope.
+---
+If I was right, I have kept a bad one from a rope. Either way, a rope has been kept from a neck. I count that as a day's work.
+[pt]
+LIVRO DE RASTROS DA CAÇA
+Ferrow, para quem segue
+---
+Rastro, depois silêncio, depois mandíbula. Dentes, depois garras, depois conversa. A caça sai ao entardecer e volta com o sol. Lobos solitários não são solitários. Alguém segue.
+---
+QUEM CAÇA O COVIL já é conhecido. Digo com carinho. Se você nos rastreia, temos seu cheiro antes que tenha o nosso, e é provável que já o tenhamos alimentado num passado que você lembra errado.
+---
+LER UMA PORTA. Pegue o cheiro da soleira, não diga nada. A cinza do umbral guarda cada pata por um mês. Lama, couro, fumaça, e um azedo que é só medo e não tem nome.
+
+Pegadas não são prova. São família.
+---
+A TRANCA, dezenove invernos atrás. Eu tinha dezessete. Peguei o cheiro do ferro na manhã seguinte, como me ensinaram. Era um cheiro que eu conhecia. Conhecia como se conhece a própria mão no escuro.
+---
+Não contei a ninguém. Não contei. Escrevo num livro que deixarei numa prateleira onde só os curiosos olham.
+
+Não decidi se estava errado. O cheiro é coisa que o nariz falsifica quando ama. Se errei, poupei um homem bom da corda.
+---
+Se acertei, poupei um mau. De qualquer modo, uma corda foi poupada de um pescoço. Conto isso como um dia de trabalho.
+
+=== lean  [store]
+title: The Lean-Moon Larder | A Despensa da Lua Magra
+author: Mossa the Larder-keeper | Mossa, a Despenseira
+[en]
+THE LEAN-MOON LARDER
+Bones, fat, flour and salt
+
+Mossa, who keeps the stores. Take one, leave one for the lean. The Lean eat last. We eat what we have, and what we have is counted.
+---
+BONES for the lean months. Fat is for winter, bone for always. Marrow jars, pups first. Do not argue with me about marrow.
+
+SMOKED MEAT. The pack first.
+---
+Then the larder-keeper, who must live to keep the larder.
+
+SALT FISH for the lean moon. Sacks of acorn flour, kept dry. The rendering pot goes cold by morning and I have never seen it filled.
+---
+Nineteen winters ago, on the night, the mutton went. A side, a haunch, two joints of the good salt pork. I put it in the book as spoiled, and the book has been wrong since.
+---
+Whoever took it did not want the meat. A haunch is a thing you carry for a purpose. It was taken to feed someone. Not a guest, not a pup. Someone waiting outside who ate a great deal, quietly, and was not hungry for meat.
+
+I have kept that in the margin.
+---
+The moon owes us a child, they say. I say the moon owes us nothing. We owe each other. I count the larder so that I will not count anything else.
+[pt]
+A DESPENSA DA LUA MAGRA
+Ossos, gordura, farinha e sal
+
+Mossa, que cuida dos mantimentos. Pegue um, deixe um para os magros. Os Magros comem por último. Comemos o que temos, e o que temos é contado.
+---
+OSSOS para os meses magros. Gordura é para o inverno, osso é para sempre. Potes de tutano, filhotes primeiro. Não discuta comigo sobre tutano.
+
+CARNE DEFUMADA. A alcateia primeiro.
+---
+Depois a despenseira, que precisa viver para cuidar da despensa.
+
+PEIXE SALGADO para a lua magra. Sacos de farinha de bolota, secos. O caldeirão de gordura esfria até de manhã e nunca o vi cheio.
+---
+Há dezenove invernos, na noite, a carne sumiu. Um lado, uma coxa, dois pedaços do bom porco salgado. Anotei como estragada, e o livro está errado desde então.
+---
+Quem levou não queria carne. Uma coxa é coisa que se leva por um motivo. Foi levada para alimentar alguém. Não um hóspede, nem um filhote. Alguém esperando lá fora que comeu muito, em silêncio, e não tinha fome de carne.
+
+Deixei isso na margem.
+---
+A lua nos deve um filho, dizem. Eu digo que a lua não nos deve nada. Nós devemos uns aos outros. Conto a despensa para não contar mais nada.
+
+=== dens  [sleep]
+title: Litter Book | Livro das Ninhadas
+author: Den-mother Sael | Mãe de Toca Sael
+[en]
+LITTER BOOK
+Dens by litter, in order of the moons
+
+Sael, den-mother. Pups by the warm wall, elders by the door. Aska's den: she bites in her sleep. Four pups here; count them twice.
+---
+THE DRY-SPRING LITTER. Do not wake them. They have been asleep so long that the straw has grown around them. They are not dead. They are patient.
+---
+THE LITTER OF THE HARD WINTER. Seven born. Four lived. The four sleep in a heap and growl at each other in dreams, and are never so peaceful as when they are growling.
+---
+THE LAST LITTER of the old pack is not in this book. It is in Dagan's. I am not allowed to copy from it. I have read it, once, on a night I cannot name, and I have not been able to read since. It is a very short entry. It is only a line of names. It has no verbs.
+---
+Sleep with one ear awake. If something comes, you will hear it. If something is already here, you will hear it too, and you must decide whether it is the wind.
+
+It was the wind for nineteen winters. I wish to be told it will be the wind for nineteen more.
+[pt]
+LIVRO DAS NINHADAS
+Tocas por ninhada, na ordem das luas
+
+Sael, mãe de toca. Filhotes junto à parede quente, anciãos junto à porta. Toca de Aska: ela morde dormindo. Quatro filhotes aqui; conte duas vezes.
+---
+A NINHADA DA PRIMAVERA SECA. Não acorde. Dormem há tanto que a palha cresceu ao redor. Não estão mortos. Estão pacientes.
+---
+A NINHADA DO INVERNO DURO. Sete nasceram. Quatro viveram. Os quatro dormem num monte e rosnam uns para os outros nos sonhos, e nunca estão tão em paz quanto quando rosnam.
+---
+A ÚLTIMA NINHADA da alcateia antiga não está neste livro. Está no de Dagan. Não posso copiar dele. Li uma vez, numa noite que não nomeio, e não consegui ler desde então. É uma entrada curtíssima. É só uma linha de nomes. Não tem verbos.
+---
+Durma com um ouvido acordado. Se algo vier, você ouvirá. Se algo já está aqui, você ouvirá também, e terá de decidir se é o vento.
+
+Foi o vento por dezenove invernos. Quero que me digam que será o vento por mais dezenove.
+
+=== smalldoor  [sleep]
+title: The Small Den | A Toca Pequena
+author: Old Hesta | Velha Hesta
+[en]
+THE SMALL DEN
+Do not open it
+
+Old Hesta. The smallest den holds the oldest rule. It is at the end of the passage, low, with a hide for a door. Do not open the small den.
+---
+I am old enough that I am allowed to say what it holds. It holds nothing. It is a den the size of one wolf curled round one smaller, with straw, and a single bone, and a blanket that is changed each new moon by a hand that is never the same twice.
+---
+Nobody sleeps there.
+
+THE OLDEST RULE is written on the lintel in claw marks: COUNT. Beneath it, in a newer hand, someone has added: AGAIN.
+
+They tell the young it is where the pack's first mother lay down.
+---
+They tell the old it is where the pack's last child did. I tell both that it is a den, and dens are for sleeping, and so we keep it ready.
+
+It is the only room in the Warren I will not sit in for long.
+---
+In the dark of the lean moon the hide moves. It is the draught. It has been the draught for nineteen winters, and I have been wrong about a great many things, but not about the draught.
+
+Do not open it. If you must, open it slowly, and say a name first.
+[pt]
+A TOCA PEQUENA
+Não a abra
+
+Velha Hesta. A menor toca guarda a regra mais antiga. Fica no fim do corredor, baixa, com um couro por porta. Não abra a toca pequena.
+---
+Sou velha o bastante para poder dizer o que guarda. Não guarda nada. É uma toca do tamanho de um lobo enrolado em volta de outro menor, com palha, um só osso, e uma coberta trocada a cada lua nova por uma mão que nunca é a mesma duas vezes.
+---
+Ninguém dorme lá.
+
+A REGRA MAIS ANTIGA está escrita no lintel em marcas de garra: CONTE. Abaixo, em letra mais nova, alguém acrescentou: DE NOVO.
+
+Dizem aos jovens que ali se deitou a primeira mãe da alcateia.
+---
+Dizem aos velhos que ali se deitou o último filhote. Eu digo aos dois que é uma toca, e tocas são para dormir, e por isso a mantemos pronta.
+
+É o único cômodo do Covil em que não fico muito.
+---
+Na escuridão da lua magra o couro se mexe. É a corrente de ar. Foi a corrente de ar por dezenove invernos, e já errei em muita coisa, mas não sobre a corrente de ar.
+
+Não abra. Se precisar, abra devagar, e diga um nome antes.
+
+=== stone  [holy]
+title: The Stone and the Bone | A Pedra e o Osso
+author: Bone-speaker Ull | Ull, falador dos ossos
+[en]
+THE STONE AND THE BONE
+Rites of the lean moon
+
+Ull, bone-speaker. Lay a bone on the stone. A bone laid down is a promise kept. Bones on the stone, once a moon. Howl for the ones who did not come back.
+---
+THE STONE is grey, flat, and older than the Warren. It stands in the old fire's ring. Each moon a bone is laid on it by each member of the pack, and each moon the bones are gone by morning. We have never found who takes them.
+---
+I do not look. It is one of the few kindnesses I allow myself.
+
+THE MOON was kind once. We remember it. It was a long time ago, when the Warren was a den before it was a camp and the pack was one wolf and a promise. Since then the moon has grown thin with listening.
+---
+It is not unkind. It is tired.
+
+A bowl of ash for the thing we do not name.
+
+THE BOWL stands at the north wall. It is filled with old fire-ash and nothing else. I do not say what it is for.
+---
+I say only that every spring it is found emptied, and that in the autumn it is full again, and that the ash is warm.
+
+The pack asks me what I tell the moon. I tell it that we are here. I tell it that the door is shut and the count is true. I tell it nothing else.
+---
+If the moon asks who opened the door, I have prepared a silence of some length.
+[pt]
+A PEDRA E O OSSO
+Ritos da lua magra
+
+Ull, falador dos ossos. Deponha um osso na pedra. Um osso deposto é uma promessa cumprida. Ossos na pedra, uma vez por lua. Uive pelos que não voltaram.
+---
+A PEDRA é cinza, plana, e mais velha que o Covil. Está no círculo do fogo antigo. A cada lua cada membro da alcateia deposita um osso nela, e a cada lua os ossos somem até de manhã. Nunca achamos quem os leva.
+---
+Não procuro. É uma das poucas bondades que me permito.
+
+A LUA foi gentil outrora. Lembramos. Foi há muito, quando o Covil era uma toca antes de ser acampamento e a alcateia era um lobo e uma promessa. Desde então a lua ficou fina de tanto escutar.
+---
+Não é cruel. Está cansada.
+
+Uma tigela de cinza para a coisa que não nomeamos.
+
+A TIGELA fica na parede norte. Está cheia de cinza do fogo antigo e nada mais. Não digo para que serve.
+---
+Digo só que toda primavera a encontram vazia, que no outono está cheia de novo, e que a cinza está morna.
+
+A alcateia me pergunta o que digo à lua. Digo que estamos aqui. Digo que a porta está fechada e a contagem é verdadeira. Não digo mais nada.
+---
+Se a lua perguntar quem abriu a porta, preparei um silêncio de bom tamanho.
+
+=== broth  [feast]
+title: The Shared Kill | A Caça Dividida
+author: Torun the Cook | Torun, a Cozinheira
+[en]
+THE SHARED KILL
+Rules of the fire
+
+Torun, cook. Share the kill, not the credit. The kill is shared. The grief is shared. Eat fast. Eat together.
+---
+BROTH for the weak, marrow for the young. Sit with your back to the wall. A pack that eats with its back to the room is a pack that has stopped listening, and I will not feed it.
+
+THE LEAN EAT LAST. They know it and they do not mind.
+---
+They are not the pack's unlucky; they are its patient. When the others have eaten, the Lean eat what is left, and what is left is always more than it looks.
+
+I have never been able to say how.
+
+EAT QUICKLY.
+---
+Look up often. It is not a courtesy but a habit; no wolf here eats with the whole head down. The fire is kept low. It remembers the door.
+
+Venison, hung four days. One thumb of lamp oil a night. The rest is salt.
+---
+Dagan eats at the end of the table with his back to the wall and his eyes on the door. In nineteen winters I have seen him take his portion once with his eyes down. He saw I was looking and put his head up at once, as one does when found in a weakness.
+[pt]
+A CAÇA DIVIDIDA
+Regras do fogo
+
+Torun, cozinheira. Divida a caça, não o crédito. A caça é dividida. O luto é dividido. Coma depressa. Coma junto.
+---
+CALDO para os fracos, tutano para os jovens. Sente com as costas na parede. Uma alcateia que come de costas para o salão é uma alcateia que parou de escutar, e não a alimento.
+
+OS MAGROS COMEM POR ÚLTIMO. Sabem e não se importam.
+---
+Não são os azarados da alcateia; são os pacientes. Quando os outros comeram, os Magros comem o que sobra, e o que sobra é sempre mais do que parece.
+
+Nunca soube dizer como.
+
+COMA DEPRESSA.
+---
+Olhe para cima com frequência. Não é cortesia, é hábito; nenhum lobo aqui come com a cabeça toda baixa. O fogo é mantido baixo. Ele lembra da porta.
+
+Veado, pendurado quatro dias. Um dedo de óleo de lamparina por noite. O resto é sal.
+---
+Dagan come na ponta da mesa, de costas para a parede e os olhos na porta. Em dezenove invernos vi-o pegar sua porção uma só vez com os olhos baixos. Viu que eu olhava e ergueu a cabeça de imediato, como quem é pego numa fraqueza.
+
+=== country  [hall]
+title: Wolves in Every Country | Lobos em Cada País
+author: Runner Kes | Mensageira Kes
+[en]
+WOLVES IN EVERY COUNTRY
+Reports brought to the Warren
+
+Kes, runner. The pack hunts in every country. Wolves at every door. Dagan wants one in each. I bring him word of whichever are left.
+---
+THE SOUTH. A wolf keeps a shop in a river town. She sells knives and does not hide it, and nobody asks. She says she misses the moon and does not miss the pack. I carried back the first and not the second.
+---
+THE EAST. Two wolves in a hill village, both old. They sing at the new moon, and the village sings back, not knowing why. Whoever hunts there hunts nothing. They are not hunted themselves. It is the closest thing to peace I have been shown.
+---
+THE NORTH. A wolf who is not a wolf, living among men by the sea. He heard Dagan's name and wanted to know if the old count still held. I said it did. He said he was glad, and that he had been waiting for someone to say so. He was very tired.
+---
+Dagan has a map in his den with a pin in each country. He asks only: "Alive?" and I say yes, and he moves the pin by a finger's width. I think it is a form of counting.
+
+I have never carried him word of the thing that took his children.
+---
+I would not know how to ask.
+[pt]
+LOBOS EM CADA PAÍS
+Relatos trazidos ao Covil
+
+Kes, mensageira. A alcateia caça em todos os países. Lobos em cada porta. Dagan quer um em cada. Levo-lhe notícia dos que restam.
+---
+O SUL. Uma loba tem uma loja numa cidade ribeirinha. Vende facas e não esconde, e ninguém pergunta. Diz que sente falta da lua e não da alcateia. Trouxe de volta a primeira parte e não a segunda.
+---
+O LESTE. Dois lobos num povoado de colinas, ambos velhos. Cantam na lua nova, e o povoado responde, sem saber por quê. Quem caça ali não caça nada. Eles mesmos não são caçados. É o mais próximo de paz que já me mostraram.
+---
+O NORTE. Um lobo que não é lobo, vivendo entre homens junto ao mar. Ouviu o nome de Dagan e quis saber se a velha contagem ainda valia. Disse que sim. Disse que estava contente, e que esperava alguém dizer isso. Estava muito cansado.
+---
+Dagan tem um mapa na toca com um alfinete em cada país. Pergunta só: "Viva?" e eu digo que sim, e ele move o alfinete a um dedo de distância. Acho que é uma forma de contar.
+
+Nunca levei a ele notícia da coisa que lhe tomou os filhos.
+---
+Não saberia como perguntar.
+
+=== teeth  [war]
+title: Teeth, Claws, Talk | Dentes, Garras, Conversa
+author: Fang-teacher Roskel | Mestre de Presas Roskel
+[en]
+TEETH, CLAWS, TALK
+A teacher's order of fighting
+---
+Roskel, fang-teacher. Teeth, then claws, then talk. Scent, then silence, then jaw. The grey stone is where fangs are sharpened. Not on bone; the stone is kinder to the tooth.
+---
+SCARS are counted at the fire. Not to boast but to know whom to ask. A wolf with eleven scars has eleven places on the pack where it has been taught not to go. A wolf with none has not been taught anything and must be watched.
+---
+FANGS are sharpened on the grey stone. Spears are for those who cannot change, and I teach them first, because a spear in good hands is worth a wolf in bad, and we have both.
+
+Whoever hunts the Warren is already known.
+---
+WHAT I DO NOT TEACH. I do not teach how to guard a door from the inside. I did not know there was such a lesson until the night nineteen winters ago. I have been trying to write it since. It begins with: "Look at who is standing nearest to the latch."
+---
+It ends with nothing. I have not found how it ends.
+
+For the next fang-teacher. Teach the young to bite. Teach them when not to. Teach them that the second lesson is harder, and that most of us never finish it.
+[pt]
+DENTES, GARRAS, CONVERSA
+A ordem de luta de uma mestra
+---
+Roskel, mestra de presas. Dentes, depois garras, depois conversa. Rastro, depois silêncio, depois mandíbula. A pedra cinza é onde se afiam as presas. Não em osso; a pedra é mais gentil com o dente.
+---
+AS CICATRIZES são contadas junto ao fogo. Não para se gabar, mas para saber a quem perguntar. Um lobo com onze cicatrizes tem onze lugares na alcateia onde aprendeu a não ir. Um lobo sem nenhuma não aprendeu nada e precisa ser vigiado.
+---
+AS PRESAS são afiadas na pedra cinza. Lanças são para quem não pode mudar, e ensino-as primeiro, porque uma lança em boas mãos vale um lobo em más, e temos os dois.
+
+Quem caça o Covil já é conhecido.
+---
+O QUE NÃO ENSINO. Não ensino como guardar uma porta por dentro. Não sabia que existia essa lição até a noite de há dezenove invernos. Tento escrevê-la desde então. Começa com: "Olhe para quem está mais perto da tranca."
+---
+Termina em nada. Não achei como termina.
+
+Para o próximo mestre de presas. Ensine os jovens a morder. Ensine quando não. Ensine que a segunda lição é mais difícil, e que a maioria de nós nunca a termina.

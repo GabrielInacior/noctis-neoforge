@@ -1,0 +1,524 @@
+# Vharn Citadel (Nether): the Exile who would not give up his fire keeps the Gate and the road to the Cradle; the Pilgrim Key is attuned by his Cinder Heart and Nyx's Void Eye (docs/LORE.md section 3 beat 4). The Red Abbey (blood_citadel) stands one day east of this road. The warden here is Eskil (not Isak, who keeps the Gehena gate).
+# Voices: a hearth-warden, a door-clerk, a drill-master, the gate watch, a toll-reeve, a shift-sergeant, a roll-keeper of the Gate-keepers, a key-warden, a clerk of what the fire forgets, a cook, a smith-priest, a marker of lids.
+
+=== hearth  [hall]
+title: The Hearth-Warden's Book | O Livro da Guardiã da Lareira
+author: Hearth-warden Dunna Brask | Guardiã da Lareira Dunna Brask
+[en]
+THE HEARTH-WARDEN'S BOOK
+The great fire, by the one who feeds it
+
+Dunna Brask. Warm yourself. The fire is the only courtesy. Do not put the fire down. It will not rise.
+---
+THE FIRE. It was lit by Vharn the day he refused to set it aside, and it has not been out since. It burns the Nether's coal, it feeds on the Smith's patience, and it keeps the Citadel from the cold that is not weather: the cold of being a name that a council has struck from a page.
+---
+A cold hearth is reported to the warden. It has been reported once.
+
+THE ORDER OF WARMTH. Exiles drink first. Then the road. Then whoever came to ask about the road. We do not ask why; we warm.
+---
+Some leave warm, and some remain, and some were never cold, which is a worse sign.
+
+Boots off the iron. It remembers footsteps.
+
+WE LEFT THE COMPACT. We did not leave each other.
+---
+I say it because the new recruits think a rebel is a thing that ruins a house, and I would like them to know it can also build one.
+
+Do not ask who was cast out first. There are two answers and they have been quarrelling for centuries.
+---
+VHARN DOES NOT RECEIVE. He is found. If you wish to see him, go to the forge at the hour of the third bell and stand where the sparks fall. If he has the time, he will turn. If he does not, you were never there. It is a very exact courtesy.
+[pt]
+O LIVRO DA GUARDIÃ DA LAREIRA
+O grande fogo, por quem o alimenta
+
+Dunna Brask. Aqueça-se. O fogo é a única cortesia. Não largue o fogo. Ele não volta a subir.
+---
+O FOGO. Foi aceso por Vharn no dia em que se recusou a pô-lo de lado, e não apagou desde então. Queima o carvão do Nether, alimenta-se da paciência do Ferreiro, e protege a Cidadela do frio que não é clima: o frio de ser um nome que um conselho riscou de uma página.
+---
+Lareira fria é avisada ao guardião. Foi avisada uma vez.
+
+A ORDEM DO CALOR. Os exilados bebem primeiro. Depois a estrada. Depois quem veio perguntar da estrada. Não perguntamos por quê; aquecemos.
+---
+Alguns saem quentes, e alguns ficam, e alguns nunca estiveram frios, o que é pior sinal.
+
+Botas fora do ferro. Ele lembra de passos.
+
+DEIXAMOS O PACTO. Não deixamos uns aos outros.
+---
+Digo porque os recrutas novos acham que um rebelde é coisa que arruína uma casa, e quero que saibam que também pode construir uma.
+
+Não pergunte quem foi expulso primeiro. Há duas respostas e brigam há séculos.
+---
+VHARN NÃO RECEBE. É encontrado. Se quiser vê-lo, vá à forja na hora do terceiro sino e fique onde caem as fagulhas. Se ele tiver tempo, se voltará. Se não, você nunca esteve lá. É uma cortesia muito exata.
+
+=== visitors  [hall]
+title: The Door-Clerk's Roll | O Rol do Escrivão da Porta
+author: Door-clerk Edmund Kask | Escrivão da Porta Edmund Kask
+[en]
+THE DOOR-CLERK'S ROLL
+Who came, and why they said so
+
+Edmund Kask, door-clerk. Visitors state their business, then their debts. The stair is steep so the tired turn back.
+---
+THIRD DAY. A pilgrim with a key that hummed. Business: the Gate. Debts: a name he would not give. I wrote "a name". The warden said that was fair.
+
+FOURTH DAY. A woman from the Abbey, in red, with a cask of honey.
+---
+Business: a letter. Debts: none that the cask could not pay. She was warm, and a little quiet.
+
+SIXTH DAY. A man in a good coat who asked whether Vharn had ever been to a council. I said Vharn had.
+---
+He asked what happened. I said: he refused. He said: of course, and put his hat on his chest as men do when they hear a name they had rather not.
+
+ELEVENTH DAY. A boy, perhaps fourteen, walked up the stair with no business at all.
+---
+He said he had been told that this was the place where nobody asked you to leave. I said: sit. He sat. He is in the kitchen.
+
+THE ROLL IS KEPT because the warden keeps it, and the warden keeps it because the Gate asks.
+---
+Every night the hum comes up the stair and every night I write: "Hummed. Did not hum back."
+
+Doors here open outward, for the fire's sake. I find that it makes departures easier, and arrivals bolder.
+[pt]
+O ROL DO ESCRIVÃO DA PORTA
+Quem veio, e o que disse
+
+Edmund Kask, escrivão da porta. Visitantes declaram seu assunto, depois suas dívidas. A escada é íngreme para que os cansados voltem.
+---
+TERCEIRO DIA. Um peregrino com uma chave que zumbia. Assunto: o Portão. Dívidas: um nome que não quis dar. Escrevi "um nome". O guardião disse que era justo.
+
+QUARTO DIA. Uma mulher da Abadia, de vermelho, com um barril de mel.
+---
+Assunto: uma carta. Dívidas: nenhuma que o barril não pagasse. Estava quente, e um pouco calada.
+
+SEXTO DIA. Um homem de bom casaco que perguntou se Vharn alguma vez estivera num conselho. Disse que sim.
+---
+Perguntou o que aconteceu. Disse: ele recusou. Disse: claro, e pôs o chapéu no peito como os homens fazem ao ouvir um nome que preferiam não ouvir.
+
+DÉCIMO PRIMEIRO DIA. Um menino, uns catorze anos, subiu a escada sem assunto algum.
+---
+Disse que lhe contaram que este era o lugar onde ninguém pedia que você fosse embora. Disse: sente-se. Sentou. Está na cozinha.
+
+O ROL É MANTIDO porque o guardião o mantém, e o guardião o mantém porque o Portão pede.
+---
+Toda noite o zumbido sobe a escada e toda noite escrevo: "Zumbiu. Não zumbimos de volta."
+
+As portas aqui abrem para fora, por causa do fogo. Acho que facilita as partidas e atrevi as chegadas.
+
+=== drill  [war]
+title: Drill of the Draugr | O Treino dos Draugr
+author: Drill-master Karn Veyl | Mestre de Treino Karn Veyl
+[en]
+DRILL OF THE DRAUGR
+Second bell. Stay clear.
+
+Karn Veyl, drill-master. Draugr drill at the second bell. Pikes down at the Gate, up on the stair.
+---
+THE RULE OF THE YARD. A Draugr does not tire, so the drill is not about strength. It is about stopping. A dead man who cannot stop is a danger to the living, and a living man who cannot stop is a danger to himself, and I train both in the same yard on the same posts.
+---
+A DENTED SHIELD is honest. Forge-sworn mail is hung, never stacked: stacking is how a suit forgets its owner. Halberds are oiled on the haft and left bare on the blade, because a blade that has been dressed is a blade that has been lied to.
+---
+QUENCH in the trough, never in the well. The well belongs to the Citadel's deepest cold, and I will not have it warmed. I have seen what forge-water does to a well quiet four hundred years.
+
+Armour oiled at dawn. Blades sharp. Pikes not for show.
+---
+THE ONE EXERCISE I do not repeat. It is the first: a Draugr is made to stand in front of the Gate and be still while the hum rises. Some stand an hour. A few stand a night. I have heard of one who stood a week, and when he stepped aside the Gate had been quieter ever since.
+[pt]
+O TREINO DOS DRAUGR
+Segundo sino. Afaste-se.
+
+Karn Veyl, mestre de treino. O treino dos Draugr é ao segundo sino. Piques baixos no Portão, altos na escada.
+---
+A REGRA DO PÁTIO. Um Draugr não se cansa, então o treino não é sobre força. É sobre parar. Um morto que não consegue parar é perigo para os vivos, e um vivo que não consegue parar é perigo para si, e treino os dois no mesmo pátio nos mesmos postes.
+---
+ESCUDO AMASSADO é honesto. A malha jurada na forja é pendurada, nunca empilhada: empilhar é como uma armadura esquece o dono. Alabardas são untadas no cabo e deixadas nuas na lâmina, porque lâmina vestida é lâmina enganada.
+---
+TÊMPERE na calha, nunca no poço. O poço pertence ao frio mais fundo da Cidadela, e não o quero aquecido. Vi o que uma gota de água de forja faz num poço quieto há quatrocentos anos.
+
+Armadura untada ao amanhecer. Lâminas afiadas. Piques não são de enfeite.
+---
+O ÚNICO EXERCÍCIO que não repito é o primeiro: o Draugr é posto diante do Portão e fica imóvel enquanto o zumbido sobe. Alguns ficam uma hora. Poucos, uma noite. Ouvi falar de um que ficou uma semana, e quando saiu o Portão estava mais quieto desde então.
+
+=== watch  [war]
+title: The Gate Watch | A Vigília do Portão
+author: Warden Eskil | Guardião Eskil
+[en]
+THE GATE WATCH
+Notes for the sentries, by Eskil
+
+The Gate is watched at all hours. By us. Report what you see, not what you fear.
+---
+WHAT YOU WILL SEE. Nothing, for months. Then smoke on the road. Smoke is never nothing; report it. Then pilgrims. Then, once in a long while, something that is not a pilgrim and has not decided yet. Do not ask it its business. It will tell you, and you will wish you had not asked.
+---
+NO COMPACT WARRANT stands in this hall. A man came once with a sealed writ and a very well-fed expression. I read it, thanked him, and burned it in the great fire. It is a courtesy we extend to all documents of that kind. He took offence. I am still not sorry.
+---
+WARDENS EAT AFTER THE WATCH, not before. A warden who eats first thinks of the stew. A warden who eats after thinks of the road.
+
+The Gate hums on the third night. Do not hum back.
+---
+I will not explain; the first sentry to try it is buried in the lower wall, and he has been very quiet since.
+
+We were the first keepers. The Compact forgot, which suits both parties.
+---
+I write it in every book so that somebody will have to cross it out.
+
+Last winter a sentry asked what happens if the Gate stops humming. I told him to write it down, since nobody had ever needed to.
+[pt]
+A VIGÍLIA DO PORTÃO
+Notas aos sentinelas, por Eskil
+
+O Portão é vigiado a todas as horas. Por nós. Relate o que vê, não o que teme.
+---
+O QUE VOCÊ VERÁ. Nada, por meses. Depois fumaça na estrada. Fumaça nunca é nada; relate. Depois peregrinos. Depois, de tempos em tempos, algo que não é peregrino e ainda não decidiu. Não pergunte o assunto. Vai dizer, e você vai desejar não ter perguntado.
+---
+NENHUM MANDADO DO PACTO vale neste salão. Um homem veio uma vez com um escrito selado e uma expressão muito bem alimentada. Li, agradeci, e queimei no grande fogo. É uma cortesia que damos a todos os documentos desse tipo. Ele se ofendeu. Ainda não me arrependo.
+---
+GUARDIÕES COMEM DEPOIS DA VIGÍLIA, não antes. O guardião que come primeiro pensa no ensopado. O que come depois pensa na estrada.
+
+O Portão zumbe na terceira noite. Não zumba de volta.
+---
+Não explicarei; o primeiro sentinela a tentar está enterrado no muro baixo, e tem estado muito quieto desde então.
+
+Fomos os primeiros guardiões. O Pacto esqueceu, o que convém às duas partes.
+---
+Escrevo em todo livro para que alguém tenha de riscar.
+
+No inverno passado um sentinela perguntou o que acontece se o Portão parar de zumbir. Mandei anotar, já que ninguém nunca precisou.
+
+=== tolls  [store]
+title: The Toll Book | O Livro dos Pedágios
+author: Toll-reeve Garrow Pike | Pedageiro Garrow Pike
+[en]
+THE TOLL BOOK
+Road tolls, paid in coal
+
+Garrow Pike, toll-reeve. Tolls are paid in coal, not coin. Ash is sold to the Cradle road. Do not sweep it.
+---
+THE SCALE. A pilgrim brings a sack of coal and I weigh it on the left. The Citadel's iron weighs on the right. If the sack is heavy, he goes through. If it is light, he adds. If it is the right weight to the ounce, he is asked to sit, because nobody carries the exact amount by accident.
+---
+THE ASH is the stranger trade. It is bought by the Cradle road for something I do not ask, and it is paid for in a currency I have never seen: small cold stones, each with a line scratched across it. I keep them in a jar. The jar is nearly full. Nobody has told me what to do when it is.
+---
+SPARES. Tongs, hammers, charcoal sacks three high and not four. Ingots to the left, slag to the pit. Ask the smith for the tongs, then ask again; he is generous only on the second asking.
+---
+The Cinder Heart is not stored. It is kept. I am not allowed to weigh it.
+
+Once a pilgrim offered me a ring in place of coal. I weighed it, and it came out the same as the coal. I have never been able to say how. I let him through.
+---
+I have thought about the ring every winter since.
+
+The jar of cold stones sits behind my chair. On quiet nights I hear it settle, as if somebody were adding to it. I have not checked the lid.
+[pt]
+O LIVRO DOS PEDÁGIOS
+Pedágios da estrada, pagos em carvão
+
+Garrow Pike, pedageiro. Pedágios são pagos em carvão, não em moeda. A cinza é vendida à estrada do Berço. Não a varra.
+---
+A BALANÇA. Um peregrino traz um saco de carvão e eu o peso à esquerda. O ferro da Cidadela pesa à direita. Se o saco é pesado, ele passa. Se é leve, acrescenta. Se tem o peso exato, é convidado a sentar, porque ninguém carrega a quantia exata por acaso.
+---
+A CINZA é o comércio estranho. É comprada pela estrada do Berço para algo que não pergunto, e paga numa moeda que nunca vi: pedrinhas frias, cada uma com um risco. Guardo num pote. O pote está quase cheio. Ninguém me disse o que fazer quando estiver.
+---
+SOBRESSALENTES. Tenazes, martelos, sacos de carvão vegetal de três em três, nunca quatro. Lingotes à esquerda, escória ao fosso. Peça as tenazes ao ferreiro, depois peça de novo; ele só é generoso no segundo pedido.
+---
+O Coração de Brasa não é guardado. É mantido. Não tenho permissão de pesá-lo.
+
+Uma vez um peregrino me ofereceu um anel no lugar do carvão. Pesei, e deu o mesmo que o carvão. Nunca soube dizer como. Deixei-o passar.
+---
+Penso no anel todo inverno desde então.
+
+O pote de pedras frias fica atrás da minha cadeira. Em noites quietas o ouço assentar, como se alguém acrescentasse. Não conferi a tampa.
+
+=== shifts  [sleep]
+title: The Shift Book | O Livro dos Turnos
+author: Shift-sergeant Ottoline Brae | Sargento de Turno Ottoline Brae
+[en]
+THE SHIFT BOOK
+Bunk by watch, not by rank
+
+Ottoline Brae, shift-sergeant. The Host rests in shifts. The fire does not. Sit with your watch.
+---
+THE BUNKS. Warm from the last shift. Bring a lamp. No curtains: we have nothing to hide but the fire. Wake for the horn, not for the dark. Boots by the bed, gloves in the boots; I have lost a good man to a pair of left gloves.
+---
+THE DRAUGR BUNKS are not for visitors. I say this because a visitor lay down in one last spring. He was found at the third bell, comfortable, with a very peaceful expression and a bunk that was no longer entirely his.
+---
+The Draugr moved to the floor and did not ask him to leave.
+
+COFFINS are banked, not locked. A Draugr who wishes to leave one may. A Draugr who has chosen to stay is not hurried.
+---
+Sleep with the forge at your back; it is the only company that has never asked a thing of me.
+
+I have a standing order from the warden: no one is to sleep alone in the east dormitory. I have never understood why. I sleep there.
+---
+I have never been alone. I have never been accompanied by anyone I could point to.
+
+In the morning the blankets on the next bunk are always folded. I have stopped folding mine, to see who will.
+[pt]
+O LIVRO DOS TURNOS
+Beliche por turno, não por posto
+
+Ottoline Brae, sargento de turno. A Hoste descansa em turnos. O fogo não. Sente-se com o seu turno.
+---
+OS BELICHES. Mornos do último turno. Traga uma lamparina. Sem cortinas: não temos nada a esconder além do fogo. Acorde com a trompa, não com o escuro. Botas junto à cama, luvas dentro das botas; perdi um bom homem por causa de dois pares de luvas esquerdas.
+---
+OS BELICHES DOS DRAUGR não são para visitantes. Digo porque um visitante deitou-se num na primavera passada. Foi achado ao terceiro sino, confortável, com expressão muito pacífica e um beliche que já não era inteiramente dele.
+---
+O Draugr se mudou para o chão e não lhe pediu que saísse.
+
+OS CAIXÕES são empilhados, não trancados. O Draugr que deseja sair de um, pode. O que escolheu ficar não é apressado.
+---
+Durma com a forja às costas; é a única companhia que nunca me pediu nada.
+
+Tenho uma ordem permanente do guardião: ninguém deve dormir sozinho no dormitório leste. Nunca entendi por quê. Eu durmo lá.
+---
+Nunca estive sozinha. Nunca fui acompanhada por alguém que eu pudesse apontar.
+
+De manhã as cobertas do beliche ao lado estão sempre dobradas. Parei de dobrar as minhas, para ver quem dobra.
+
+=== keepers  [study]
+title: Roll of the Gate-Keepers | Rol dos Guardiões do Portão
+author: Roll-keeper Ivo Strand | Guardião do Rol Ivo Strand
+[en]
+ROLL OF THE GATE-KEEPERS
+Oldest at the top
+
+Ivo Strand, roll-keeper. Keepers of the Gate are listed first. The roll is long.
+---
+THE FIRST NAME is a mark, not a word: a short stroke and a long one. We are told it is Vharn's, and that the other is Nyx's, and that the two were written side by side at the founding. Nyx's has been smudged out. I have cleaned the smudge; the page remains faintly grey beneath.
+---
+I do not clean it further.
+
+THE KEEPERS THAT FOLLOW are listed by the order they held it. There are a hundred and nine. They have no names, only marks, and the marks are the names. A keeper who held it for forty years is a small crossed line.
+---
+A keeper who held it for a day is the same line, thinner.
+
+They stood until they were relieved. Nobody came. This is the oldest sentence in the roll.
+
+MAPS are copied by hand.
+---
+Hands are not copied; I write that in every volume so the new clerks will not try. Road tolls are in the margin of page three, paid in coal.
+
+The Compact's writ is kept here for burning. I have the match.
+---
+THE LAST LINE of the roll is blank. It has been blank since the day I began. I have been told it is for the keeper after the present one, and when I asked who that is, the warden said: you will know, and looked, for a moment, very tired.
+[pt]
+ROL DOS GUARDIÕES DO PORTÃO
+Os mais antigos no topo
+
+Ivo Strand, guardião do rol. Os guardiões do Portão vêm primeiro. O rol é longo.
+---
+O PRIMEIRO NOME é uma marca, não uma palavra: um traço curto e um longo. Dizem que é o de Vharn, e que o outro é o de Nyx, e que os dois foram escritos lado a lado na fundação. O de Nyx foi apagado. Limpei a mancha; a página fica levemente cinza por baixo.
+---
+Não limpo mais.
+
+OS GUARDIÕES SEGUINTES são listados pela ordem em que o guardaram. São cento e nove. Não têm nomes, só marcas, e as marcas são os nomes. Um guardião de quarenta anos é uma pequena linha cruzada.
+---
+Um guardião de um dia é a mesma linha, mais fina.
+
+Ficaram até serem rendidos. Ninguém veio. É a frase mais antiga do rol.
+
+OS MAPAS são copiados à mão.
+---
+Mãos não são copiadas; escrevo isso em todo volume para os escriturários novos não tentarem. Os pedágios estão na margem da página três, pagos em carvão.
+
+O escrito do Pacto é guardado aqui para ser queimado. Tenho o fósforo.
+---
+A ÚLTIMA LINHA do rol está em branco. Está desde o dia em que comecei. Disseram-me que é para o guardião depois do atual, e quando perguntei quem é, o guardião disse: você saberá, e olhou, por um instante, muito cansado.
+
+=== pilgrim  [study]
+title: What the Key Opens | O que a Chave Abre
+author: Key-warden Sable Gray | Guardiã das Chaves Sable Gray
+[en]
+WHAT THE KEY OPENS
+A key-warden's note on the Pilgrim Key
+
+Sable Gray, key-warden. What the Pilgrim Key opens is not the Gate. I put that first because everyone gets it wrong.
+---
+THE KEY is attuned by two things: the Cinder Heart, which is Vharn's, and the Void Eye, which is Nyx's. These are the keepers' marks, and the key hums with both. Held in the right hand it feels warm and a little hungry. Held in the left it feels very far away.
+---
+THE GATE is a different thing: it opens for the named, and the key only ever tells it your name. Holding the key and walking up to the Gate is like handing your card to a door that has been waiting a thousand years to read it.
+---
+The road to the Cradle starts here. That is the whole of my knowledge. I have never walked it.
+
+THE QUESTION pilgrims ask is: why a key? I answer that a key is an apology.
+---
+The two who made it could not agree on one thing in their lives, and they agreed to make a thing that said, politely, to whoever carried it: we were first, and we were not cruel.
+
+They did not use the word cruel. It was said in a hum.
+---
+If you are reading this with the key in your pocket, put a hand on it now. It is probably warm. It is almost certainly listening. Say your name once, very quietly, and then go and do something worthwhile.
+[pt]
+O QUE A CHAVE ABRE
+Nota de uma guardiã sobre a Chave do Peregrino
+
+Sable Gray, guardiã das chaves. O que a Chave do Peregrino abre não é o Portão. Ponho isso primeiro porque todo mundo erra.
+---
+A CHAVE é afinada por duas coisas: o Coração de Brasa, que é de Vharn, e o Olho do Vazio, que é de Nyx. São as marcas dos guardiões, e a chave zumbe com as duas. Na mão direita é morna e um pouco faminta. Na esquerda parece muito distante.
+---
+O PORTÃO é outra coisa: abre para os nomeados, e a chave só diz a ele o seu nome. Segurar a chave e caminhar até o Portão é como entregar seu cartão a uma porta que espera há mil anos para lê-lo.
+---
+A estrada do Berço começa aqui. Esse é todo o meu conhecimento. Nunca a percorri.
+
+A PERGUNTA dos peregrinos é: por que uma chave? Respondo que uma chave é um pedido de desculpas.
+---
+Os dois que a fizeram não concordaram em uma só coisa na vida, e concordaram em fazer algo que dissesse, com educação, a quem o carregasse: fomos os primeiros, e não fomos cruéis.
+
+Não usaram a palavra cruéis. Foi dito num zumbido.
+---
+Se está lendo isto com a chave no bolso, ponha a mão nela agora. Provavelmente está morna. Quase certamente está escutando. Diga seu nome uma vez, bem baixinho, e depois vá fazer algo que valha a pena.
+
+=== forget  [study]
+title: What the Fire Forgot | O que o Fogo Esqueceu
+author: Hearth-clerk Tolliver Nye | Escrivão da Lareira Tolliver Nye
+[en]
+WHAT THE FIRE WAS ASKED TO FORGET
+A clerk's list
+
+Tolliver Nye, hearth-clerk. This is a list of what the fire has been asked to forget. It is not a short list. The fire is very obliging.
+---
+ONE. The name of a council hall in the Overworld, whose door was left ajar by one of the Elders, who has since been very sorry. The fire forgot. I do not know who asked. The door remains ajar in my mind, and I would give a good deal to be able to close it.
+---
+TWO. A tune, hummed by a boy at the Gate in the second year. It was sweet and it was wrong, and it made the lamps go blue. The warden asked the fire to forget it, and it did, and for a week no one in the Citadel could remember how it had begun.
+---
+THREE. The reason the roll of keepers has a blank at the foot. I wrote it down myself, the day I was told. Two hours later I could not read my own hand. The ink has not faded. It is simply not saying what it said.
+---
+Every wall here was a gift of someone's anger. I would be glad to be told that the fire does not mind.
+
+FOUR. I will not list. I have been warned that the fourth item is the one that, once written, must be forgotten twice.
+---
+I leave a space for it, and I notice that the space is growing.
+
+I have looked at it a long time. I think the fire is not forgetting for us. I think it keeps something warm until we are ready to ask for it back.
+[pt]
+O QUE O FOGO FOI PEDIDO A ESQUECER
+Uma lista de escrivão
+
+Tolliver Nye, escrivão da lareira. Esta é uma lista do que se pediu ao fogo que esquecesse. Não é curta. O fogo é muito obsequioso.
+---
+UM. O nome de um salão de conselho do mundo de cima, cuja porta foi deixada entreaberta por um dos Anciãos, que desde então lamentou muito. O fogo esqueceu. Não sei quem pediu. A porta continua entreaberta na minha mente, e eu daria muito para poder fechá-la.
+---
+DOIS. Uma melodia, cantarolada por um menino no Portão no segundo ano. Era doce e estava errada, e fez as lamparinas ficarem azuis. O guardião pediu ao fogo que esquecesse, e ele esqueceu, e por uma semana ninguém na Cidadela soube lembrar como ela começava.
+---
+TRÊS. O motivo de o rol dos guardiões ter um espaço em branco no fim. Escrevi eu mesmo, no dia em que me contaram. Duas horas depois não consegui ler minha letra. A tinta não desbotou. Simplesmente não diz o que dizia.
+---
+Cada parede aqui foi presente da raiva de alguém. Eu ficaria feliz de ouvir que o fogo não se importa.
+
+QUATRO. Não vou listar. Avisaram-me que o quarto item é o que, uma vez escrito, deve ser esquecido duas vezes.
+---
+Deixo um espaço para ele, e noto que o espaço está crescendo.
+
+Olhei-o por muito tempo. Acho que o fogo não esquece por nós. Acho que mantém algo morno até estarmos prontos para pedir de volta.
+
+=== stew  [feast]
+title: The Standing Spoon | A Colher de Pé
+author: Cook Hubb Marlowe | Cozinheiro Hubb Marlowe
+[en]
+THE STANDING SPOON
+The kitchen, in the cook's own words
+
+Hubb Marlowe, cook. Food is hot or it is not food. No toasts to the Compact. Eat standing if the horn is near.
+---
+THE STEW is thick enough to stand a spoon, and the spoon is the test. If it falls, I tell the pot. If it stands, I tell the watch. The pot has never answered; the watch, occasionally, does.
+
+The ladle belongs to the cook. Mind your hands.
+---
+THE ALE is cooled on the forge sill. It is warm anyway, and I have decided that this is a feature. Salt is dear. Do not ask for more. Do not ask what the salt costs; ask the smith, who takes it in iron and does not like to be reminded.
+---
+NO TOASTS to the Compact. This was a fine rule for a decade. Then a boy made one in jest, and the great fire guttered, then went briefly green. We have not made one since. We have made several to Vharn, to the road, to the fire, and one to the cook, which I did not request.
+---
+Eat standing if the horn is near; if it is not, eat sitting, and think about standing. There is a seat at the end of the long table that is never taken. I put a bowl there each night. By morning it has been used. By noon it has been washed.
+[pt]
+A COLHER DE PÉ
+A cozinha, nas palavras do cozinheiro
+
+Hubb Marlowe, cozinheiro. Comida é quente ou não é comida. Sem brindes ao Pacto. Coma de pé se a trompa estiver perto.
+---
+O ENSOPADO é espesso o bastante para sustentar uma colher, e a colher é o teste. Se cai, digo à panela. Se fica, digo à guarda. A panela nunca respondeu; a guarda, de vez em quando.
+
+A concha pertence ao cozinheiro. Cuidado com as mãos.
+---
+A CERVEJA é esfriada no peitoril da forja. É morna de qualquer jeito, e decidi que é uma virtude. Sal é caro. Não peça mais. Não pergunte quanto custa o sal; pergunte ao ferreiro, que o aceita em ferro e não gosta de ser lembrado.
+---
+SEM BRINDES AO PACTO. Foi uma boa regra por uma década. Então um menino fez um de brincadeira, e o grande fogo vacilou, depois ficou verde por um instante. Não fizemos outro. Fizemos vários a Vharn, à estrada, ao fogo, e um ao cozinheiro, que eu não pedi.
+---
+Coma de pé se a trompa estiver perto; se não, coma sentado e pense em ficar de pé. Há um assento no fim da mesa longa que nunca é ocupado. Ponho uma tigela ali toda noite. De manhã foi usada. Ao meio-dia foi lavada.
+
+=== anvil  [holy]
+title: Oaths at the Anvil | Juramentos na Bigorna
+author: Smith-priest Dagmar Flint | Ferreira-Sacerdotisa Dagmar Flint
+[en]
+OATHS AT THE ANVIL
+The forge is a shrine
+
+Dagmar Flint, smith-priest. Do not spit. A hand on the anvil before you swear.
+---
+THE ANVIL is where oaths are made small and true. A great oath is a lie told by someone with a good voice. A small one, hammered, is a true thing the size of a nail. We make the small ones here. They hold.
+
+Sparks are the forge's prayer. Let them rise.
+
+---
+THE FORM. Hand on the cold iron, not the hot. Say what you will do, no more. The anvil rings once, if it is willing. If it does not ring, you have been asked to say it again, smaller. I have seen a man take an hour over a single word.
+
+---
+NO NAMES are carved on the anvil, only marks. A name is a thing you can take back. A mark is a scar. The smiths are scarred; each knows what he was sworn to by the cut on his own wrist.
+
+---
+WHAT I SWORE. I swore to keep the fire. Not to keep it burning; to keep it. The difference took me a decade to see. A fire kept burning is a duty. A fire kept is a companion. I hold it as I hold the hammer, firmly, and with both hands, so that neither of us is alone.
+[pt]
+JURAMENTOS NA BIGORNA
+A forja é um santuário
+
+Dagmar Flint, ferreira-sacerdotisa. Não cuspa. Mão na bigorna antes de jurar.
+---
+Na BIGORNA os juramentos nascem pequenos e verdadeiros. Um grande juramento é mentira de boa voz. Um pequeno, martelado, é verdade do tamanho de um prego. Os pequenos aguentam.
+
+Fagulhas são a oração da forja. Subam.
+
+---
+A FÓRMULA. Mão no ferro frio, não no quente. Diga o que fará, e nada mais. A bigorna soa uma vez, se estiver disposta. Se não soar, pediram-lhe que dissesse de novo, menor. Vi um homem gastar uma hora numa só palavra.
+
+---
+NENHUM NOME é gravado na bigorna, só marcas. Um nome se pode retirar. Uma marca é cicatriz. Os ferreiros são cicatrizados; cada um sabe a que jurou pelo corte do próprio pulso.
+
+---
+O QUE JUREI. Jurei guardar o fogo. Não mantê-lo aceso; guardá-lo. A diferença levou uma década. Um fogo mantido aceso é um dever. Um fogo guardado é um companheiro. Seguro-o como ao martelo, com as duas mãos, para que nenhum esteja só.
+
+=== marks  [crypt]
+title: Marks on the Lids | As Marcas nas Tampas
+author: Marker Olwen Tenn | Marcadora Olwen Tenn
+[en]
+MARKS ON THE LIDS
+Those who held the Gate before us
+
+Olwen Tenn, marker. No names. The marks on the lid are the names. Rest.
+---
+HOW A MARK IS MADE. The keeper's own hammer, struck once on the lid of the coffin, with the shape of the hammer-head left in the iron. It is the only signature that has ever been too heavy to forge. I have taught nobody to read them. They read themselves.
+---
+THE ORDER. Gate-keepers in the order they held it. A hundred and nine rest in the lower hall, each in a banked coffin the colour of old ash. Beyond the hundred and ninth the hall continues, empty, one more long step, as if for a tall man.
+---
+They stood until they were relieved. Nobody came. I mark it each year on the day, with a coal.
+
+THE VISITING. Bring no flowers; flowers are for those who need to be remembered. These were not forgotten. Bring a coal, set it on the lid, and leave.
+---
+In the morning it will be cold, and the lid will be warm. That is how you will know you were seen.
+
+Nyx has no lid here. She has a space beside the first. I have swept it daily for nine years. It is not dusty. It has never been dusty.
+---
+I have been told that is because it is not empty, and I have decided not to be told more.
+[pt]
+AS MARCAS NAS TAMPAS
+Os que guardaram o Portão antes de nós
+
+Olwen Tenn, marcadora. Sem nomes. As marcas nas tampas são os nomes. Descansem.
+---
+COMO SE FAZ UMA MARCA. O próprio martelo do guardião, batido uma vez na tampa do caixão, com a forma da cabeça deixada no ferro. É a única assinatura que sempre foi pesada demais para falsificar. Não ensinei ninguém a lê-las. Elas se leem sozinhas.
+---
+A ORDEM. Guardiões do Portão na ordem em que o guardaram. Cento e nove descansam no salão baixo, cada um num caixão empilhado da cor de cinza velha. Depois do centésimo nono o salão continua, vazio, mais um passo longo, como para um homem alto.
+---
+Ficaram até serem rendidos. Ninguém veio. Marco isso todo ano, no dia, com uma brasa.
+
+A VISITA. Não traga flores; flores são para quem precisa ser lembrado. Estes não foram esquecidos. Traga uma brasa, ponha-a na tampa e vá embora.
+---
+De manhã estará fria, e a tampa quente. É assim que você saberá que foi visto.
+
+Nyx não tem tampa aqui. Tem um espaço ao lado da primeira. Varro-o todo dia há nove anos. Não tem pó. Nunca teve pó.
+---
+Disseram-me que é porque não está vazio, e decidi não ouvir mais.

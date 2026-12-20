@@ -1,0 +1,202 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/werewolf_den_rich"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes on the Smokers",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.smoker.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.smoker.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.smoker.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Hanging Tally",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hung.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hung.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hung.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hung.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.hung.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.hung.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.hung.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Newcomer at the Moot",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.chronicle.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.chronicle.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.chronicle.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Handling Silver",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.silver.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.silver.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.silver.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.silver.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.silver.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.silver.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.silver.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

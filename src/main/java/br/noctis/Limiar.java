@@ -137,6 +137,13 @@ final class Limiar {
       reg((String) cp[0], Block::new, p -> p.mapColor(color).strength(.6f).sound(SoundType.FUNGUS).lightLevel(s -> light));
     }
     reg("hang_moss", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.MOSS).lightLevel(s -> 0).pushReaction(PushReaction.DESTROY));
+    // ---- the caves (tools/limiar_caves_blocks.py): a wall of roots, a wall of limestone, a hanging silver root, a bundle of moon crystals and a block of them
+    reg("rooted_loam", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_BLUE).strength(.6f).sound(SoundType.ROOTED_DIRT));
+    reg("moonlime", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_WHITE).strength(1.3f, 5).requiresCorrectToolForDrops().sound(SoundType.CALCITE));
+    reg("silver_root", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.HANGING_ROOTS).lightLevel(s -> 8).pushReaction(PushReaction.DESTROY));
+    reg("moon_crystal_block", Block::new, p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> 8));
+    reg("moon_crystal", q -> new AmethystClusterBlock(7, 3, q), p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.5f).noOcclusion().sound(SoundType.AMETHYST_CLUSTER)
+        .lightLevel(s -> 9).pushReaction(PushReaction.DESTROY));
     reg(MOSS, CarpetBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(.1f).noOcclusion().sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY));
     // ---- glass, monolith, lamp
     reg(GLASS, TransparentBlock::new, p -> p.strength(.4f).sound(SoundType.GLASS).noOcclusion().isValidSpawn((s, l, q, e) -> false)

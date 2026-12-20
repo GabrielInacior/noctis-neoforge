@@ -1,0 +1,156 @@
+# Lantern Hospice (Overworld, Dawn Order): a small hospice; a lantern burns for each who recovered; cot 4 is not empty (docs/LORE.md section 13: Sister Maud, the boy of nine whose fever broke on the third night).
+# Maud's authored chart stays; these volumes are the doorkeeper, the fever-ward sister, and the herbalist.
+
+=== visiting  [hall holy]
+title: Visiting Hours | Horário de Visitas
+author: Orderly Gwenn Tilley | Auxiliar Gwenn Tilley
+[en]
+VISITING HOURS
+The porch, the basin and the stairs
+---
+Gwenn Tilley, orderly. Visiting: dawn and dusk. Wash your hands, then pray. Quiet. Someone is mending. Lanterns stay lit for the unwell, and so do I, which nobody thanks me for.
+---
+THE BASIN by the door. Wash to the wrist, then to the elbow, then think of something unkind you said, and wash that too. Sister Maud says soap is a sacrament. I believe it. I have seen what is under a fingernail.
+---
+Pray for the sick, then wash the floor. In that order. A clean floor is a prayer the sick can feel.
+
+THE VISITORS. A mother who brings pears and eats them herself on the stair. A husband who stands at the foot of the cot and counts the boards.
+---
+A girl of seven who tells her grandfather the whole of the news, every word, including who has died.
+
+He is very pleased. He is not as ill as he looks.
+
+THE RULE OF QUIET. We do not say "better" aloud, nor "worse."
+---
+We say "mending" or we say nothing. A word said over a sleeper is a weight on a pillow.
+
+I once heard a doctor say "worse" in the passage, and the lanterns on that side flickered. I am not saying they did it. I am saying I wrote it down.
+---
+When they go, I go with them to the porch. We stand under the lamp and look at the road. I ask each one the same thing: "Will you come back?" Most say yes. The ones who say no are the ones I remember.
+[pt]
+HORÁRIO DE VISITAS
+O pórtico, a bacia e as escadas
+---
+Gwenn Tilley, auxiliar. Visitas: ao amanhecer e ao anoitecer. Lave as mãos, depois reze. Silêncio. Alguém está se recuperando. As lanternas ficam acesas para os doentes, e eu também, o que ninguém agradece.
+---
+A BACIA junto à porta. Lave até o pulso, depois até o cotovelo, depois pense em algo cruel que disse, e lave isso também. A Irmã Maud diz que sabão é um sacramento. Acredito. Já vi o que há sob uma unha.
+---
+Reze pelos doentes, depois lave o chão. Nessa ordem. Chão limpo é uma prece que o doente sente.
+
+OS VISITANTES. Uma mãe que traz peras e as come sozinha na escada. Um marido que fica ao pé do leito e conta as tábuas.
+---
+Uma menina de sete anos que conta ao avô todas as novidades, cada palavra, inclusive quem morreu.
+
+Ele fica muito contente. Não está tão doente quanto parece.
+
+A REGRA DO SILÊNCIO. Não dizemos "melhor" em voz alta, nem "pior."
+---
+Dizemos "se recuperando" ou não dizemos nada. Palavra dita sobre um dorminhoco é peso num travesseiro.
+
+Uma vez ouvi um médico dizer "pior" no corredor, e as lanternas daquele lado tremeram. Não digo que foram elas. Digo que anotei.
+---
+Quando vão embora, vou com eles até o pórtico. Ficamos sob a lâmpada e olhamos a estrada. Pergunto a cada um a mesma coisa: "Vai voltar?" A maioria diz que sim. Os que dizem que não são os que lembro.
+
+=== fever  [sleep]
+title: The Fever Cots | Os Leitos da Febre
+author: Sister Corinne Voll | Irmã Corinne Voll
+[en]
+THE FEVER COTS
+North wall, nights
+
+Corinne Voll, night sister. Cots one to nine. The fever cots are at the north wall, where the draught keeps the sleepers cool and the nurse awake. Do not wake the sleeping. Cot four is not empty.
+---
+THE NIGHT ROUND. Midnight, the second bell, the fourth. A cool cloth, a sip of water, a hand on a wrist. Count the pulse to sixty. Write it in the chart. If it is above a hundred, wake Sister Maud. If it is below forty, wake her faster.
+---
+I have never had to wake her faster. I carry the fear anyway, in my left pocket.
+
+COT FOUR. A boy of nine, brought in on a hurdle after the harvest. The fever broke on the third night.
+---
+Maud wrote it in the margin. I saw her write it, and I saw her hands, and I did not ask what the Order would think.
+
+He sat up and asked what day it was. I said Thursday. He said, "That is a good day for it."
+---
+HIS LANTERN is the fourth from the door. We keep one for each who recovers. They hang on the north wall in a row, forty-one, and each is trimmed on the day the person walked out. The boy's is the brightest.
+---
+I am told lanterns do not have favourites.
+
+It is the one I trim last, and slowest.
+
+The Order counts the ones we lose. Sister Maud counts the ones who walk out. I count the nights between.
+---
+On a good winter there are four, five, between one lantern and the next, and I sit on the stool at the end of the row and watch the flames lean, all together, as if some great hand were passing over them very gently.
+[pt]
+OS LEITOS DA FEBRE
+Parede norte, noites
+
+Corinne Voll, irmã da noite. Leitos um a nove. Os leitos da febre ficam na parede norte, onde a corrente de ar refresca os doentes e mantém a enfermeira desperta. Não acorde os que dormem. O leito quatro não está vazio.
+---
+A RONDA. Meia-noite, o segundo sino, o quarto. Um pano frio, um gole d'água, a mão num pulso. Conte o pulso até sessenta. Anote na ficha. Se passar de cem, acorde a Irmã Maud. Se for menos de quarenta, acorde-a mais depressa.
+---
+Nunca precisei acordá-la mais depressa. Carrego o medo assim mesmo, no bolso esquerdo.
+
+LEITO QUATRO. Um menino de nove anos, trazido numa padiola depois da colheita. A febre cedeu na terceira noite.
+---
+Maud anotou na margem. Vi-a escrever, e vi suas mãos, e não perguntei o que a Ordem pensaria.
+
+Ele sentou e perguntou que dia era. Disse que quinta-feira. Ele falou: "É um bom dia para isso."
+---
+A LANTERNA DELE é a quarta a partir da porta. Guardamos uma para cada um que se recupera. Pendem na parede norte em fila, quarenta e uma, e cada uma é aparada no dia em que a pessoa saiu andando. A do menino é a mais brilhante.
+---
+Dizem que lanternas não têm preferidas.
+
+É a que apareio por último, e mais devagar.
+
+A Ordem conta os que perdemos. A Irmã Maud conta os que saem andando. Eu conto as noites entre.
+---
+Num bom inverno são quatro, cinco, entre uma lanterna e a próxima, e sento no banco do fim da fila e vejo as chamas se inclinarem, todas juntas, como se uma grande mão passasse sobre elas bem de leve.
+
+=== herbs  [study store]
+title: Herbs by Name | Ervas pelo Nome
+author: Herbalist Ennis Thorne | Herbolário Ennis Thorne
+[en]
+HERBS BY NAME
+Never by guess. The chart is the truth, not the prayer.
+
+Ennis Thorne, herbalist. Linen is counted each morning. Herbs by name, never by guess. If a label has faded, do not smell the jar and decide. Come and ask.
+---
+WILLOW BARK for the fever that comes with aches. Two fingers, steeped, three times a day. It tastes of old rain and honest regret.
+---
+FEVERFEW for the head. Not for children under six, not for the nursing, and not for a man who says his head is "only a little sore" and is carrying his own arm.
+---
+COMFREY for the bones, never the wound: it closes the skin before the cleaning is done, and the cleaning is the part that matters. I have seen what comes of it. I will not describe it in a book that is read aloud.
+---
+Yarrow stops bleeding. It also stops the arguments about whether it will.
+
+THE LABELS are written in a hand a child could read. This is deliberate.
+---
+A herb mistaken for another has killed more patients than any disease in the ward, and I will not have it said that the jar was unclear.
+
+I have written "poison" on three of them. It seems only fair to be plain.
+---
+LINEN is counted each morning, a hundred and twenty sheets, a hundred and nineteen on a bad day. The missing one is always the same, always found at noon, always folded in the cot of the old man by the window who says he was cold.
+---
+I have stopped writing it down. I leave the sheet where it lies.
+[pt]
+ERVAS PELO NOME
+Nunca por palpite. A ficha é a verdade, não a prece.
+
+Ennis Thorne, herbolário. O linho é contado toda manhã. Ervas pelo nome, nunca por palpite. Se um rótulo desbotou, não cheire o pote e decida. Venha perguntar.
+---
+CASCA DE SALGUEIRO para a febre com dores. Dois dedos, em infusão, três vezes ao dia. Tem gosto de chuva velha e arrependimento sincero.
+---
+MATRICÁRIA para a cabeça. Não para crianças menores de seis anos, nem para quem amamenta, nem para o homem que diz que a cabeça está "só um pouco dolorida" e carrega o próprio braço.
+---
+CONSOLDA para os ossos, nunca para a ferida: fecha a pele antes de terminar a limpeza, e a limpeza é o que importa. Já vi o que dá. Não descreverei num livro que é lido em voz alta.
+---
+Mil-folhas estanca o sangue. Também estanca as discussões sobre se vai estancar.
+
+OS RÓTULOS são escritos numa letra que uma criança leria. É de propósito.
+---
+Uma erva tomada por outra matou mais pacientes do que qualquer doença da ala, e não permitirei que digam que o pote era pouco claro.
+
+Escrevi "veneno" em três deles. Parece apenas justo ser claro.
+---
+O LINHO é contado toda manhã, cento e vinte lençóis, cento e dezenove num dia ruim. O que falta é sempre o mesmo, sempre achado ao meio-dia, sempre dobrado no leito do velho junto à janela, que diz que estava com frio.
+---
+Parei de anotar. Deixo o lençol onde está.

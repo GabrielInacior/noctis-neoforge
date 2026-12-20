@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "noctis:block/rooted_loam",
+    "f_down": "noctis:block/rooted_loam",
+    "f_up": "noctis:block/rooted_loam",
+    "f_north": "noctis:block/rooted_loam",
+    "f_south": "noctis:block/rooted_loam",
+    "f_west": "noctis:block/rooted_loam",
+    "f_east": "noctis:block/rooted_loam"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#f_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#f_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#f_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#f_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#f_east",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

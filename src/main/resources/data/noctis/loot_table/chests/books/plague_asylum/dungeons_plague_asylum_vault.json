@@ -1,0 +1,205 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/dungeons/plague_asylum_vault"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rounds of the Asylum",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.rounds.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.rounds.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.rounds.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "A Surveyor's Notes on the Plan",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.5"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.6"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.plan.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.plan.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.plan.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Strap and Key Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.straps.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.straps.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.straps.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Remarks of the Drainman",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.plague_asylum.vol.drain.1"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.drain.2"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.drain.3"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.drain.4"
+          },
+          {
+           "translate": "noctis.misc.plague_asylum.vol.drain.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.plague_asylum.vol.drain.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.plague_asylum.vol.drain.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

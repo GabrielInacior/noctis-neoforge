@@ -1,6 +1,6 @@
 """Cameras for the book captures of phase 7 (preview scene `castlewalk`, src/preview/.../CastleWalk.java).
 
-    python tools/book_cams.py <id> books <out.txt> [--n 2] [--append]     for the first n lecterns that hold a volume: `book_<id>_<volume>_p1` (title page), `_p2` and `lectern_<volume>` (the lectern in its room)
+    python tools/book_cams.py <id> books <out.txt> [--n 2] [--append]     for the first n lecterns that hold a volume: `book_<id>_<volume>_p1` (title page), `_p2`, `_p3` and `lectern_<volume>` (the lectern in its room)
     python tools/book_cams.py <id> wall <out.txt> [--head]     the wall with the densest cluster of signs of the committed template (`--head`: read from git HEAD, the state before the
                                                                book pass) as one camera `wall`; use the same file for the before and the after capture
 A camera whose name starts with `book_` makes the preview open the written book of the lectern nearest to it in the vanilla book screen (page N for `_pN`). The cameras come from
@@ -97,6 +97,7 @@ def main(sid, mode, out, n=2, head=False):
             _, cx, fy, cz = fv
             lines.append(CW.look(f'book_{sid}_{key}_p1', cx, fy, cz, x + .5, y + .55, z + .5))
             lines.append(CW.look(f'book_{sid}_{key}_p2', cx, fy, cz, x + .5, y + .55, z + .5))
+            lines.append(CW.look(f'book_{sid}_{key}_p3', cx, fy, cz, x + .5, y + .55, z + .5))
             wv = CW.wide_view(v, pos, fc)
             if wv:
                 lines.append(CW.look(f'lectern_{sid}_{key}', wv[1], wv[2], wv[3], x + .5, y - .1, z + .5))

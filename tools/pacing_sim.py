@@ -71,11 +71,13 @@ def window(level, dim):
 FARM_RATE = int(re.search(r'static final int FARM_RATE = (\d+);', WEB).group(1))
 FARM_TAIL = float(re.search(r'FARM_TAIL = ([\d.]+);', WEB).group(1))
 BOSS_SHARE, REPEAT_SHARE = (float(x) for x in re.search(r'BOSS_SHARE = ([\d.]+), REPEAT_SHARE = ([\d.]+);', WEB).groups())
+WEB_POWER = float(re.search(r'static final double POWER = ([\d.]+);', WEB).group(1))
 CHEAP_SPAWN = float(re.search(r'cheapSpawn\(victim\)\) xp \*= ([\d.]+);', WEB).group(1))
 
 
 def points(level):
-    return 4 + level + level // 2
+    """Web points of a level in units of the old economy: Web.earned (4 + 2 L + L / 5) times the value scale Web.POWER."""
+    return round((4 + 2 * level + level // 5) * WEB_POWER, 1)
 
 
 # ----------------------------------------------------------------------------------------- creature tables

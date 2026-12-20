@@ -2,11 +2,52 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Every spoke has a theme of attributes, six notable nodes, two boons and a keystone at the end."
+   "text": "Every spoke has a theme of attributes, five notable nodes, two boons and a keystone at the end."
   },
   {
    "t": "web",
    "what": "spokes"
+  },
+  {
+   "t": "h",
+   "text": "Callings"
+  },
+  {
+   "t": "p",
+   "text": "Lean on one spoke and it becomes a Calling. Take 5, 12 and 22 of its nodes (hubs, minors, notables, boons and the keystone; the pact core and the art seals do not count) and each step adds a rule that turns something the fight already has into damage or safety. Hover the hub of a spoke to read its three steps; the Build panel (`B`) lists the ones you have."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Spoke",
+    "Steps at 5, 12 and 22 nodes"
+   ],
+   "rows": [
+    [
+     "Vitality",
+     "Second Wind: regeneration doubles below half health. Thick Skin: 5% less damage taken. Red Tide: kills heal 5% of maximum health."
+    ],
+    [
+     "Might",
+     "Butcher: 10% more damage to bleeding creatures. Momentum: each kill adds 6% damage for 8 seconds, five times. Carnage: critical hits make the creature bleed."
+    ],
+    [
+     "Precision",
+     "Hunter's Eye: 10% more damage beyond 8 blocks. First Blood: 20% more damage to a creature at full health. Steady Hand: 8% critical chance."
+    ],
+    [
+     "=Arcana",
+     "Open Palm: cooldowns recover 4% faster. Overcharge: arts deal 10% more damage while energy is above half. Wellspring: 15% more energy from every source."
+    ],
+    [
+     "Guard",
+     "Stance: 15% knockback resistance. Plate: Web armor counts 12% more. Oath Thorns: attackers take 15% of the damage you take."
+    ],
+    [
+     "Shadow",
+     "Ambusher: 12% more damage to creatures not looking at you. Slipstream: 4% speed and 1.5% lifesteal. Night's Edge: 20% more damage while invisible, sneaking or in the dark."
+    ]
+   ]
   }
  ]
 }

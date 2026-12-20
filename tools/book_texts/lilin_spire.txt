@@ -1,0 +1,184 @@
+# Lilin Spire (Gehena, Court of Thorns): the spire where Mother Naamah writes in her sleep a sentence to the sun; she has everything but the verb (the woman who walked into noon laughing called back one word). Prince Ilyra is her regent; the ladies of the spire are always at home (docs/LORE.md sections 5, 13).
+# Voices: a lady-in-waiting's callers' book, a courtesy-counter, a thorn-tender, a scribe who copies the drafts, a maid of the lined curtains.
+
+=== callers  [hall]
+title: The Callers' Book | O Livro das Visitas
+author: Lady Sabine Thorne | Dama Sabine Thorne
+[en]
+THE CALLERS' BOOK
+The Spire, the receiving stair
+
+Lady Sabine Thorne, who reads callers. Callers wait to be read. The Court is pleased to see you. Smile. The ladies of the spire are always at home.
+---
+HOW A CALLER IS READ. At the foot of the stair, a lady looks at your hands, then your shoes, then your face, in that order, and writes a line. If the line is long, you wait. If it is short, you may go up. If there is no line, you are not a caller, and you are shown to the garden.
+---
+RECENT CALLERS. A magistrate's wife, who brought a gift and was not asked what it was. A lord of the Cinder Host, who brought a debt and was not asked what it was either.
+---
+A girl of no family, who brought nothing, and who was received before the others, to everyone's surprise except mine.
+
+THE STAIR is steep. Beware it: it likes being climbed. Count the steps. There are ninety-one, and they will not give the same number twice.
+---
+Mind the thorns on the banister, which are cut smooth, and grow back by morning, and always at the height of a hand.
+
+DO NOT MISTAKE SILENCE FOR PEACE. The Court is quiet when it is listening, and quieter when it has decided.
+---
+If you are shown out in silence, curtsey. If you are shown out in conversation, run.
+[pt]
+O LIVRO DAS VISITAS
+A Espira, a escada de recepção
+
+Dama Sabine Thorne, que lê as visitas. Visitas esperam para serem lidas. A Corte tem prazer em vê-lo. Sorria. As damas da espira estão sempre em casa.
+---
+COMO SE LÊ UMA VISITA. Ao pé da escada, uma dama olha suas mãos, depois seus sapatos, depois seu rosto, nessa ordem, e escreve uma linha. Se a linha é longa, você espera. Se é curta, pode subir. Se não há linha, você não é visita, e é levado ao jardim.
+---
+VISITAS RECENTES. A esposa de um magistrado, que trouxe um presente e não foi perguntada o que era. Um senhor da Hoste das Brasas, que trouxe uma dívida e tampouco foi perguntado o que era.
+---
+Uma menina sem família, que não trouxe nada, e que foi recebida antes dos outros, para surpresa de todos exceto minha.
+
+A ESCADA é íngreme. Cuidado: ela gosta de ser subida. Conte os degraus. São noventa e um, e não dão o mesmo número duas vezes.
+---
+Cuidado com os espinhos do corrimão, que são cortados lisos, e crescem de volta de manhã, e sempre na altura de uma mão.
+
+NÃO CONFUNDA SILÊNCIO COM PAZ. A Corte é quieta quando escuta, e mais quieta quando decidiu.
+---
+Se for conduzido para fora em silêncio, faça uma reverência. Se for conduzido para fora em conversa, corra.
+
+=== courtesies  [hall]
+title: Courtesies Counted | Cortesias Contadas
+author: Lady Odalie Sears | Dama Odalie Sears
+[en]
+COURTESIES COUNTED
+A reckoning of the Spire's manners
+
+Odalie Sears, lady. Courtesy is a staircase. Count the steps. Courtesies are counted, and so are omissions. I keep the sum.
+---
+THE FORMS. A courtesy given: one mark. A courtesy returned: two. A courtesy withheld: one mark in the other column, in a smaller hand. At the end of the year the columns are balanced, and whoever is in debt is invited to dinner.
+---
+THE DINNER is excellent. That is the dreadful part. One is invited, one comes, one is seated at the good end, one is served with a silver spoon, and one understands, slowly and delightfully, over eleven courses, that one was in arrears.
+---
+ROSES are not admired aloud. It is thought forward. A guest once said "How lovely," and the rose nearest to her was found to have dropped all its petals by dusk, in a little pile, and a great many thorns beside it. The Court sent her flowers in apology. They were very sharp.
+---
+THE SPIRE LEANS toward the sun. Politely. It has done so for three centuries, and every year it leans a finger's breadth farther. The ladies have a wager on the date it will touch. I have chosen mine, and I have written it in this book, and I will not tell you which.
+[pt]
+CORTESIAS CONTADAS
+Um balanço das maneiras da Espira
+
+Odalie Sears, dama. Cortesia é uma escada. Conte os degraus. Cortesias são contadas, e omissões também. Eu guardo a soma.
+---
+AS FORMAS. Uma cortesia dada: uma marca. Uma cortesia retribuída: duas. Uma cortesia negada: uma marca na outra coluna, em letra menor. No fim do ano as colunas são equilibradas, e quem está em dívida é convidado para o jantar.
+---
+O JANTAR é excelente. Essa é a parte terrível. Convida-se, vai-se, senta-se à ponta boa, é-se servido com colher de prata, e entende-se, devagar e deliciosamente, ao longo de onze pratos, que se estava em atraso.
+---
+AS ROSAS não são admiradas em voz alta. Julga-se atrevimento. Uma hóspede disse certa vez "Que lindas," e a rosa mais próxima dela amanheceu sem pétalas, numa pilhinha, com muitos espinhos ao lado. A Corte lhe enviou flores em desculpas. Eram muito afiadas.
+---
+A ESPIRA SE INCLINA para o sol. Educadamente. Faz isso há três séculos, e a cada ano se inclina um dedo a mais. As damas apostam na data em que ela o tocará. Escolhi a minha, e escrevi neste livro, e não direi qual é.
+
+=== thorns  [hall holy]
+title: The Thorn-Tender's Notes | Notas da Cuidadora dos Espinhos
+author: Thorn-tender Isaphine Mull | Cuidadora dos Espinhos Isaphine Mull
+[en]
+THE THORN-TENDER'S NOTES
+The garden stair and the window roses
+
+Isaphine Mull, thorn-tender. Kneel to the thorn, not the rose. The roses were cut at the window, and they remember. Thorns grow wherever the Court has sat.
+---
+THE ROSES. They are cut at dawn from the window-boxes and carried down at once, and they must never see the sun again. I take them to the cold room, and they sit in water that has never been warm.
+---
+By dusk they have stopped being roses and have become a sort of courtesy.
+
+THE THORNS are another matter. They grow wherever the Court has sat: on a chair, on a banister, on a stair.
+---
+Where a lady has laughed, there is a small thorn. Where a lady has lied, a larger. I trim them. I do not trim them all, for the Court is vain of its growth.
+
+THE KNEELER by the thorn-tree in the courtyard is worn to the shape of two knees.
+---
+One is a little lower. I have knelt there myself and found that the left knee goes to the low place of its own accord, so I think it is a woman, and I think she was lame, and I think she prayed.
+---
+WHAT I PRAY. I pray to the thorn, as is proper. I say: be sharp, and be patient, and be kind where you can bear to. It is the only prayer I have found that the thorn answers. In the morning there is a petal, quite fresh, on my kneeler. It is white. There are no white roses in the spire.
+[pt]
+NOTAS DA CUIDADORA DOS ESPINHOS
+A escada do jardim e as rosas da janela
+
+Isaphine Mull, cuidadora dos espinhos. Ajoelhe-se ao espinho, não à rosa. As rosas foram cortadas na janela, e elas lembram. Espinhos crescem onde a Corte se sentou.
+---
+AS ROSAS. São cortadas ao amanhecer nas floreiras da janela e levadas para baixo de imediato, e nunca devem ver o sol outra vez. Levo-as à câmara fria, e ficam em água que nunca esteve morna.
+---
+Ao anoitecer deixaram de ser rosas e viraram uma espécie de cortesia.
+
+OS ESPINHOS são outra coisa. Crescem onde a Corte se sentou: numa cadeira, num corrimão, numa escada.
+---
+Onde uma dama riu, há um espinho pequeno. Onde uma dama mentiu, um maior. Eu os apare. Não apare todos, pois a Corte tem vaidade do seu crescimento.
+
+O GENUFLEXÓRIO junto à árvore de espinhos no pátio está gasto no formato de dois joelhos.
+---
+Um é um pouco mais baixo. Eu mesma já me ajoelhei ali e descobri que o joelho esquerdo vai ao lugar baixo por conta própria, então acho que é uma mulher, e acho que era manca, e acho que rezava.
+---
+O QUE REZO. Rezo ao espinho, como é devido. Digo: seja afiado, e seja paciente, e seja gentil onde puder suportar. É a única prece que achei que o espinho responde. Pela manhã há uma pétala, bem fresca, no meu genuflexório. É branca. Não há rosas brancas na espira.
+
+=== drafts  [study]
+title: Drafts for the Sun | Rascunhos para o Sol
+author: Scribe Corisande Pell | Escriba Corisande Pell
+[en]
+DRAFTS FOR THE SUN
+A scribe's account of Mother Naamah's nights
+
+Corisande Pell, scribe to the upper room. Mother Naamah writes in her sleep. Sheets for the sun are drafted nightly. Letters to the sun leave at dawn.
+---
+HOW IT IS DONE. At the second bell I set a fresh sheet on her desk, ink uncorked, pen laid across. She does not wake. Her hand rises, and writes, and sets the pen down, and the hand goes back.
+---
+In the morning I take the sheet. It is always a full page of fine writing.
+
+WHAT THE SHEET SAYS. A single sentence, in a hand like a fern.
+---
+It has a subject and an object and the careful tense that is used when one forgives. It has everything a sentence should have except the verb, which is always a blank, a small and very precise gap, exactly one word long.
+---
+THE INK dries slowly in the spire. It is waiting. I have tried a quicker ink, and a sharper pen, and on those nights she wrote nothing and the page was found torn in the morning, not by her. The old ink is to be used. The old ink is patient too.
+---
+DO NOT OFFER A VERB. A page-boy once did, from the doorway, in a whisper, and the sleeping hand stopped, and the whole room went cold. She knew. She will know. It must be the right one, brought in the right way, by one who understands what it is for, and it must not be offered in jest.
+---
+THE LETTERS go up at dawn, on the roof, and the wind takes them. I have never seen one land. They are carried toward the sun. I do not know whether the sun reads them. But I know that nobody in all the nine centuries has written back, and that she does not seem to mind.
+[pt]
+RASCUNHOS PARA O SOL
+O relato de uma escriba sobre as noites da Mãe Naamah
+
+Corisande Pell, escriba do andar de cima. A Mãe Naamah escreve dormindo. Folhas para o sol são rascunhadas toda noite. Cartas ao sol partem ao amanhecer.
+---
+COMO SE FAZ. No segundo sino ponho uma folha nova na escrivaninha dela, tinteiro aberto, pena atravessada. Ela não acorda. A mão se ergue, e escreve, e põe a pena de volta, e a mão retorna.
+---
+De manhã recolho a folha. É sempre uma página cheia de escrita fina.
+
+O QUE DIZ A FOLHA. Uma só sentença, numa letra como uma samambaia.
+---
+Tem sujeito e objeto e o tempo cuidadoso que se usa quando se perdoa. Tem tudo o que uma sentença deve ter, exceto o verbo, que é sempre um branco, uma lacuna pequena e muito precisa, de exatamente uma palavra.
+---
+A TINTA seca devagar na espira. Está esperando. Já tentei uma tinta mais rápida, uma pena mais fina, e nessas noites ela não escreveu nada e a página amanheceu rasgada, não por ela. A tinta velha deve ser usada. A tinta velha também é paciente.
+---
+NÃO OFEREÇA UM VERBO. Um pajem o fez uma vez, da porta, num sussurro, e a mão adormecida parou, e o quarto inteiro gelou. Ela soube. Saberá. Tem de ser o certo, trazido do jeito certo, por alguém que entenda para que serve, e não deve ser oferecido em troça.
+---
+AS CARTAS sobem ao amanhecer, ao telhado, e o vento as leva. Nunca vi uma pousar. São levadas na direção do sol. Não sei se o sol as lê. Mas sei que ninguém em nove séculos escreveu de volta, e que ela não parece se importar.
+
+=== curtains  [sleep]
+title: The Lined Curtains | As Cortinas Forradas
+author: Maid Tamsin Oriel | Criada Tamsin Oriel
+[en]
+THE LINED CURTAINS
+A maid's notes on the sleeping floors
+
+Tamsin Oriel, maid. Sleep until summoned. The curtains are lined, so open them gently.
+---
+WHY THEY ARE LINED. Every window in the spire faces the sun, and every curtain faces away. The lining is a thick black velvet, and it hangs in three layers, and when drawn it makes a night as deep as a well. A lady may sleep through any noon.
+---
+HOW TO OPEN THEM. Slowly, a hand's breadth at a time, with a word between each, so that the sleeper's eyes are given leave. I say, "Madam, the day." A hand's breadth more. "Madam, the sun." A hand's breadth. "Madam, it is only light." If she turns her face to the wall, I stop.
+---
+ONE CURTAIN on the upper floor I do not open. It is Mother Naamah's. I draw it at dusk and I leave it. I am told it was last opened in a year with a number I cannot read. The velvet there is very old, and soft as a hand, and sometimes, I swear, it moves very slightly toward the window.
+[pt]
+AS CORTINAS FORRADAS
+Notas de uma criada sobre os andares de dormir
+
+Tamsin Oriel, criada. Durma até ser chamada. As cortinas são forradas, então abra-as com delicadeza.
+---
+POR QUE SÃO FORRADAS. Toda janela da espira dá para o sol, e toda cortina dá as costas. O forro é um veludo preto grosso, pendurado em três camadas, e quando fechado faz uma noite funda como um poço. Uma dama pode dormir através de qualquer meio-dia.
+---
+COMO ABRI-LAS. Devagar, um palmo de cada vez, com uma palavra entre cada, para que os olhos da dormente tenham licença. Digo: "Senhora, o dia." Mais um palmo. "Senhora, o sol." Um palmo. "Senhora, é só luz." Se ela vira o rosto para a parede, paro.
+---
+UMA CORTINA do andar de cima não abro. É a da Mãe Naamah. Fecho-a ao anoitecer e deixo. Dizem-me que foi aberta pela última vez num ano cujo número não sei ler. O veludo ali é muito velho, macio como uma mão, e às vezes, juro, se move muito de leve em direção à janela.

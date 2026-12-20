@@ -457,7 +457,7 @@ final class Grimoire extends Screen {
     };
     String[] story = {
       TC.s("Craft and use a relic listed in Pact. Sneak with an Elixir of Oblivion to erase your pact."),
-      TC.s("Kill monsters to earn Blood XP. Each Blood Level gives a point, and every second level one more. Pick a node in the Blood Web, then Learn. Respec refunds all points."),
+      TC.s("Kill monsters to earn Blood XP. Each Blood Level gives two points, and every fifth level one more. Pick a node in the Blood Web, then Learn. Respec refunds all points."),
       TC.s("Mirror: glass, ender pearl, amethyst shard. At Blood Level %s, use the book on the chapel or stone circle altar.", Noctis.FIRST_STEPS),
       TC.s("Power a Blood Press with redstone. Insert a Blood Vial. Offer Ichor at a Pact Altar to restore energy."),
       TC.s("Reach Blood Level %s and defeat one Trial boss, called by rite at a Pact Altar. Your Codex lists the offerings. Capacity rises to 120 and your form resists damage.", Noctis.STAGE_2),

@@ -1,0 +1,260 @@
+# Vesper Manor (Overworld, House Vesper): Countess Maren's house, the awake Elder; the Quiet Rule; the girl of nine who asked whether it hurt her, not the horse (docs/LORE.md section 5, section 13).
+# Voices: a footman's door book, the Countess's unsent letters, the steward's accounts with a margin, a housemaid and the small bed, the cook's table book, a chaplain's chapel book, a watch-captain's bar book.
+
+=== door  [hall]
+title: The Footman's Door Book | O Livro do Porteiro de Libré
+author: Footman Ansel Tarn | Lacaio Ansel Tarn
+[en]
+THE DOOR BOOK
+Footman Ansel Tarn, Vesper Manor
+
+Guests are announced, not surprised. Hats to the steward, and names too. This book is mine, and the steward has not asked for it, which I take as leave.
+---
+THURSDAYS the Countess receives. I announce every caller by the name they gave, then by the name they were born with, which the steward whispers to me on the stair. Nobody has ever objected. Two have gone pale.
+---
+THE FLOOR remembers. Wipe your feet. I have watched a muddy boot cross the hall in the morning, and in the evening there was no mud and the boot's owner was a little quieter. The third stair is loud on purpose. It tells the house who is coming up.
+---
+THE CLOCK is right. Your watch is not. I once set the hall clock back an hour as a kindness to a late guest. The Countess came down, looked at it, and said, "Ansel, we do not lie to the dead." I put it forward again.
+---
+IN THE EVENING the portraits are turned to the wall. No one says why. I once turned one back and the room felt watched in a new and more honest way. I turned it round again. No candle may be carried past the stair.
+---
+LAST NIGHT a girl came to the door with a lantern and no coat. She asked for nobody. I announced her anyway: "A visitor, madam, who wishes to ask something." The Countess stood very still, and said, "Show her in. And Ansel: the good chair."
+[pt]
+O LIVRO DA PORTA
+Lacaio Ansel Tarn, Mansão Vesper
+
+Visitas são anunciadas, não surpreendidas. Chapéus ao mordomo, e nomes também. Este livro é meu, e o mordomo não pediu por ele, o que tomo como licença.
+---
+NAS QUINTAS a Condessa recebe. Anuncio cada visita pelo nome que deram, depois pelo nome com que nasceram, que o mordomo me sopra na escada. Ninguém jamais reclamou. Dois ficaram pálidos.
+---
+O CHÃO lembra. Limpe os pés. Já vi uma bota enlameada atravessar o saguão de manhã, e à noite não havia lama e o dono da bota estava um pouco mais quieto. O terceiro degrau range de propósito. Avisa a casa de quem sobe.
+---
+O RELÓGIO está certo. O seu relógio não. Certa vez atrasei o relógio do saguão uma hora por gentileza com um hóspede tardio. A Condessa desceu, olhou e disse: "Ansel, não mentimos aos mortos." Adiantei-o de novo.
+---
+À NOITE os retratos são virados para a parede. Ninguém diz por quê. Uma vez virei um de volta e a sala pareceu vigiada de um jeito novo e mais honesto. Virei-o outra vez. Nenhuma vela passa da escada.
+---
+ONTEM À NOITE uma menina veio à porta com uma lanterna e sem casaco. Não pediu ninguém. Anunciei assim mesmo: "Uma visita, senhora, que deseja perguntar algo." A Condessa ficou muito quieta e disse: "Mande entrar. E Ansel: a boa cadeira."
+
+=== letters  [study]
+title: Letters Not Sent | Cartas Não Enviadas
+author: Countess Maren | Condessa Maren
+[en]
+LETTERS NOT SENT
+in the Countess's hand, kept in the small desk
+
+I light a candle for each one that I do not finish. The steward counts the candles. He has never once asked me what they are for. I prize him above rubies.
+---
+TO A DAUGHTER I did not have. Dear one, you would have hated this house. It is too quiet and far too clean, and the portraits would have unsettled you in the evening. I should have let you say so. I should have been told.
+---
+TO THE GIRL OF NINE. You asked me whether it hurt. I said nothing, and then I asked the horse, which was cowardly and which you saw. I have written this eleven times. In the other ten I answered. In this one I only thank you. Forgive me, I write very small when I am unsure.
+---
+TO THE ONE WHO WILL KILL ME. I expect you are young, and I expect you are angry. Be a little angry in the right direction. I should like to have chosen you well. There is a blue room made up. The kettle is always on. It is, I assure you, only tea.
+---
+TO ALDRIC. The Order and I need not be friends. But do you ever read your sentence twice, as you ask your knights to? I think you do. I think you read it a third time on the nights you cannot sleep. I do not sleep either.
+---
+Letters are answered, though not all kindly. Mine are signed, and rarely sent. The account book of this house shows the same sum year after year, and these papers show the same letter. I have decided this is the only constancy I am capable of.
+[pt]
+CARTAS NÃO ENVIADAS
+na letra da Condessa, guardadas na escrivaninha pequena
+
+Acendo uma vela para cada uma que não termino. O mordomo conta as velas. Nunca me perguntou para que servem. Estimo-o mais que rubis.
+---
+A UMA FILHA que não tive. Querida, você teria odiado esta casa. É quieta demais e limpa demais, e os retratos a teriam perturbado à noite. Eu deveria ter deixado você dizer. Deveriam ter-me dito.
+---
+À MENINA DE NOVE ANOS. Você perguntou se doía. Não disse nada, e depois perguntei ao cavalo, o que foi covarde, e você viu. Escrevi isto onze vezes. Nas outras dez eu respondia. Nesta só agradeço. Perdoe, escrevo bem pequeno quando estou insegura.
+---
+A QUEM VAI ME MATAR. Imagino que seja jovem, e imagino que esteja com raiva. Tenha um pouco de raiva na direção certa. Gostaria de ter escolhido bem. Há um quarto azul arrumado. A chaleira está sempre no fogo. É, garanto, só chá.
+---
+A ALDRIC. A Ordem e eu não precisamos ser amigos. Mas você lê sua sentença duas vezes, como pede aos seus cavaleiros? Acho que sim. Acho que lê uma terceira nas noites em que não dorme. Eu também não durmo.
+---
+Cartas são respondidas, ainda que nem todas com gentileza. As minhas são assinadas e raramente enviadas. O livro de contas desta casa mostra a mesma soma ano após ano, e estes papéis mostram a mesma carta. Decidi que é a única constância de que sou capaz.
+
+=== accounts  [study store]
+title: The Steward's Accounts | As Contas do Mordomo
+author: Steward Alaric Vane | Mordomo Alaric Vane
+[en]
+HOUSEHOLD ACCOUNTS
+Vesper Manor, by the Steward
+
+Ledgers are the steward's. Hands off. Napkins are counted. Count it going in and count it going out, and let nobody tell you that is dull.
+---
+RECEIVED. Wine, nine casks. The old rack is the Countess's and is not entered; I note only that it is lighter each Friday. Candles, two hundred. Linen, twelve sheets. Tea, one chest.
+
+SPENT. Candles, one hundred and ninety-nine. Linen, twelve, laundered.
+---
+Tea, one chest, as it is only tea.
+
+WAGES, paid on the first. The first is not always a day, so some months I pay on a mood. Cook, thirty. Footman, twenty. Nurse Edda, nothing, for she will not take it and I put it in the poor-box in her name.
+---
+This has gone on nineteen years.
+
+THE SUM at the foot of each year is the same. It has been the same since before I took the book. It is neither a profit nor a loss. I have decided it is the cost of keeping a house quiet, and that no one may reduce it.
+---
+IN THE MARGIN, in a smaller hand.
+
+Bread for the cellar step, one loaf nightly. It is gone by morning. I have never set a watch on it. A steward may know that a thing is done without knowing who does it. That is the whole of the post.
+---
+The keys hang on the hook, and the hook is watched. By whom is not written here. I have asked the cook. She said, "By someone who likes you." I find that the most alarming sentence of my career. I have not asked again.
+[pt]
+CONTAS DA CASA
+Mansão Vesper, pelo Mordomo
+
+Os livros-caixa são do mordomo. Mãos fora. Guardanapos são contados. Conte ao entrar e conte ao sair, e não deixe ninguém dizer que isso é tedioso.
+---
+RECEBIDO. Vinho, nove barris. A adega velha é da Condessa e não é registrada; noto só que fica mais leve a cada sexta. Velas, duzentas. Roupa de cama, doze lençóis. Chá, uma caixa.
+
+GASTO. Velas, cento e noventa e nove. Roupa de cama, doze, lavada.
+---
+Chá, uma caixa, pois é só chá.
+
+SALÁRIOS, pagos no primeiro. O primeiro nem sempre é um dia, então alguns meses pago por humor. Cozinheira, trinta. Lacaio, vinte. Ama Edda, nada, pois não aceita, e ponho na caixa dos pobres em nome dela.
+---
+Isso dura dezenove anos.
+
+A SOMA no fim de cada ano é a mesma. É a mesma desde antes de eu assumir o livro. Não é lucro nem perda. Decidi que é o custo de manter uma casa quieta, e que ninguém pode reduzi-lo.
+---
+NA MARGEM, em letra menor.
+
+Pão para o degrau da adega, um por noite. Some até de manhã. Nunca pus vigia. Um mordomo pode saber que algo se faz sem saber quem o faz. É todo o ofício.
+---
+As chaves ficam no gancho, e o gancho é vigiado. Por quem não está escrito aqui. Perguntei à cozinheira. Disse: "Por alguém que gosta de você." Foi a frase mais alarmante da minha carreira. Não perguntei de novo.
+
+=== smallbed  [sleep]
+title: The Small Bed | A Cama Pequena
+author: Housemaid Pru Aldane | Criada Pru Aldane
+[en]
+THE SMALL BED
+A housemaid's turning-down book
+
+Pru Aldane, third floor. Night linen is changed on Sundays. Guest of the house: ask nothing. The blue room is for the guest who will stay.
+---
+THE BLUE ROOM. Aired weekly, made fresh weekly, slept in never. A fire is laid and not lit. A cup is left, and is empty by morning, and I wash it, and nobody has ever asked me to. The blue room is for the guest who will stay. I have never found out who that is.
+---
+THE NURSE'S CHAIR is kept at the bed. It is an ugly little chair and it is never dusted, for Nurse Edda says dust is a kind of attendance. If I move it I must put it back to the inch. She measures. She measures with her eyes.
+---
+THE SMALL BED is not to be moved. It is a child's bed with a patchwork cover in the pattern of the old nursery. It is made each morning and is never slept in. The pillow is dented. I do not take that up with anyone.
+---
+ONE NIGHT I found a book on the small bed, a child's primer, open at the letter H. I closed it and put it on the shelf. In the morning it was on the bed again, open at the same page. I have since left it there.
+---
+Do not wake the nurse. I wrote that on the card on the landing, and it is the only line in the house I wrote and nobody amended. Sleep, if you can. Turn the lamp low, and leave the small bed be.
+[pt]
+A CAMA PEQUENA
+Livro de arrumação de uma criada
+
+Pru Aldane, terceiro andar. A roupa de cama é trocada aos domingos. Hóspede da casa: não pergunte nada. O quarto azul é para o hóspede que ficará.
+---
+O QUARTO AZUL. Arejado toda semana, arrumado toda semana, nunca dormido. Uma lareira é preparada e não acesa. Uma xícara é deixada e some de manhã, e eu a lavo, e ninguém nunca me pediu. O quarto azul é para o hóspede que ficará. Nunca descobri quem é.
+---
+A CADEIRA DA AMA fica junto à cama. É uma cadeirinha feia e nunca é espanada, pois a Ama Edda diz que pó é uma forma de presença. Se a mover, devo pô-la de volta ao centímetro. Ela mede. Mede com os olhos.
+---
+A CAMA PEQUENA não deve ser movida. É uma cama de criança com colcha de retalhos no padrão do velho berçário. É arrumada toda manhã e nunca dormida. O travesseiro está amassado. Não discuto isso com ninguém.
+---
+UMA NOITE achei um livro na cama pequena, uma cartilha, aberta na letra H. Fechei e pus na estante. De manhã estava na cama de novo, aberta na mesma página. Desde então deixo lá.
+---
+Não acorde a ama. Escrevi isso no cartão do patamar, e é a única linha da casa que escrevi e ninguém emendou. Durma, se puder. Baixe a lamparina, e deixe a cama pequena em paz.
+
+=== table  [feast]
+title: Dinner at Nine | O Jantar às Nove
+author: Cook Magda Finn | Cozinheira Magda Finn
+[en]
+DINNER AT NINE
+The kitchen's seating book
+
+Magda Finn, cook. Dinner at nine, not for all. Seats are placed. Do not swap them. The cook asks no questions at the door.
+---
+THE TABLE seats twelve and sets for eight. Four places are always laid and never filled, with a napkin folded as a swan. They are for those who may come. I do not ask which. I iron the swans.
+---
+THE PLACES, in order. The Countess at the head, because she must see the door. The steward at her right, because he must hear it. The nurse at her left, because she insists. The fourth is the guest's, and is moved each week. I have never seen a guest sit in the same place twice.
+---
+WHO IS SERVED what is my private business. There is a soup for the household and a cup for the Countess, poured at the table by the steward. There is a tray for the cellar step. I cook for it. I do not carry it.
+---
+TEA at four, in the small drawing room. It is only tea. I know what you are thinking, and I made it with the very leaves a duchess would use. If it does not taste of tea to you, you may be unwell, and you should say so quietly to the nurse.
+---
+A WARNING for new cooks. If the Countess pushes her plate away, do not take it as an insult. It is a courtesy. She does it so the rest of the table may finish. I have cooked her forty years of food that she never ate, and I am prouder of it than of anything else.
+[pt]
+O JANTAR ÀS NOVE
+O livro de assentos da cozinha
+
+Magda Finn, cozinheira. Jantar às nove, não para todos. Os lugares são marcados. Não troque. A cozinheira não faz perguntas à porta.
+---
+A MESA comporta doze e é posta para oito. Quatro lugares são sempre postos e nunca ocupados, com um guardanapo dobrado como cisne. São para quem possa vir. Não pergunto quais. Eu passo os cisnes.
+---
+OS LUGARES, em ordem. A Condessa à cabeceira, porque precisa ver a porta. O mordomo à direita dela, porque precisa ouvi-la. A ama à esquerda, porque insiste. O quarto é do hóspede, e muda toda semana. Nunca vi um hóspede sentar duas vezes no mesmo lugar.
+---
+QUEM RECEBE o quê é negócio meu. Há uma sopa para a casa e uma taça para a Condessa, servida à mesa pelo mordomo. Há uma bandeja para o degrau da adega. Cozinho para ela. Não a levo.
+---
+CHÁ às quatro, na saleta. É só chá. Sei o que está pensando, e fiz com as mesmas folhas que uma duquesa usaria. Se não tiver gosto de chá, talvez você esteja doente, e deve dizer baixinho à ama.
+---
+UM AVISO às novas cozinheiras. Se a Condessa afastar o prato, não tome como ofensa. É cortesia. Ela o faz para que o resto da mesa termine. Cozinhei quarenta anos de comida que ela nunca comeu, e me orgulho disso mais que de qualquer outra coisa.
+
+=== chapel  [holy crypt]
+title: The Chapel Book | O Livro da Capela
+author: Chaplain Ferris Dole | Capelão Ferris Dole
+[en]
+THE CHAPEL BOOK
+Chaplain Ferris Dole, for the household
+
+The house chapel is for the household. Kneel on the left. The right is kept. Prayers are heard. Rarely answered.
+---
+THE RIGHT-HAND PEW is kept for one who does not come at the usual hours. I have never seen who. I find, each Sunday, that the cushion is warm, or that it is cold and has been recently dusted. Either is a kind of answer.
+---
+WHAT I PREACH. I preach to the household, for whom I am paid, and to the empty pew, for whom I am not. The household nods. The pew does not. I find the pew the better listener, though it has not once said amen.
+---
+THE CRYPT stair is below the vestry. Flowers weekly: the nurse knows which, and I do not ask. There is a row of names, scratched out and then carved again, deeper, by a different hand. I think they were forgotten and then remembered. It happens in good houses.
+---
+A GIRL OF NINE, so I am told, once asked the Countess a question in this chapel. There was only silence. I was not present. I do not need to have been. I have since taken to ending the sermon with a short pause, in case it is wanted.
+---
+LIGHT a candle for the ones not asked. I do. It is a very long row, and the candles burn very fast. I light a new one when I find the old one out. I am told it does not matter. I do it.
+[pt]
+O LIVRO DA CAPELA
+Capelão Ferris Dole, para a casa
+
+A capela da casa é para a criadagem. Ajoelhe-se à esquerda. A direita é guardada. As preces são ouvidas. Raramente atendidas.
+---
+O BANCO DA DIREITA é guardado para alguém que não vem nos horários usuais. Nunca vi quem. Acho, todo domingo, que a almofada está morna, ou que está fria e foi espanada há pouco. As duas coisas são uma espécie de resposta.
+---
+O QUE PREGO. Prego à criadagem, que me paga, e ao banco vazio, que não. A criadagem acena. O banco não. Acho o banco o melhor ouvinte, embora nunca tenha dito amém.
+---
+A ESCADA DA CRIPTA fica abaixo da sacristia. Flores toda semana: a ama sabe quais, e não pergunto. Há uma fileira de nomes, riscados e depois entalhados de novo, mais fundo, por outra mão. Acho que foram esquecidos e depois lembrados. Acontece nas boas casas.
+---
+UMA MENINA DE NOVE ANOS, segundo me contam, fez uma vez uma pergunta à Condessa nesta capela. Só houve silêncio. Não estava presente. Não preciso ter estado. Desde então termino o sermão com uma breve pausa, caso seja desejada.
+---
+ACENDA uma vela pelos que não foram perguntados. Eu acendo. É uma fileira muito longa, e as velas queimam muito depressa. Acendo uma nova quando encontro a antiga apagada. Dizem que não importa. Eu faço.
+
+=== bars  [war hall]
+title: Barred From Within | Trancado por Dentro
+author: Watch-Captain Ione Brass | Capitã da Guarda Ione Brass
+[en]
+BARRED FROM WITHIN
+The watch book of Vesper Manor
+
+Ione Brass, captain of a watch that is mostly ornamental. Guards rotate on the hour. Silver stays in the case. For now.
+---
+DOORS are barred from within. Ask why not from without. I was hired to defend this house from the dark, and I was shown to the side door and told that the dark was in no hurry.
+---
+THE ROTA. Four men on the stair, one at the kitchen, two on the lawn who look at the hedge. At the third bell the curtains are drawn, and from that hour we are decorative. I have stood a whole night guarding a door that was opening, with great politeness, from the other side.
+---
+THE SILVER stays in the case. It is not a deterrent. It is a courtesy to the Countess, who has never once looked at it, and to the Order, who look at it very hard when they pass the window.
+
+WHAT I REPORT. Every dawn I report "nothing seen." That is true.
+---
+It is the most carefully true sentence I know. We see nothing. We have been taught not to. It is the first lesson of the watch: be where she would like you to be, and see what she would like you to see.
+---
+IF YOU come to rob the house, be warned: the most valuable thing here is not the silver, and the guards have been told not to stop you from taking it. They have been told it is not a thing that can be taken.
+[pt]
+TRANCADO POR DENTRO
+O livro da guarda da Mansão Vesper
+
+Ione Brass, capitã de uma guarda que é quase só ornamento. Os guardas se revezam de hora em hora. A prata fica na vitrine. Por enquanto.
+---
+AS PORTAS são trancadas por dentro. Pergunte por que não por fora. Fui contratada para defender esta casa da escuridão, e me mostraram a porta lateral e disseram que a escuridão não tinha pressa.
+---
+A ESCALA. Quatro homens na escada, um na cozinha, dois no gramado olhando para a cerca viva. No terceiro sino as cortinas se fecham, e desde essa hora somos decorativos. Já passei uma noite inteira guardando uma porta que se abria, com grande educação, do outro lado.
+---
+A PRATA fica na vitrine. Não é dissuasão. É cortesia para com a Condessa, que nunca a olhou, e para com a Ordem, que a olha com muita força ao passar pela janela.
+
+O QUE RELATO. Todo amanhecer relato "nada visto". É verdade.
+---
+É a frase mais cuidadosamente verdadeira que conheço. Não vemos nada. Fomos ensinados a não ver. É a primeira lição da guarda: estar onde ela gostaria que estivéssemos, e ver o que ela gostaria que víssemos.
+---
+SE vier roubar a casa, esteja avisado: a coisa mais valiosa aqui não é a prata, e os guardas foram instruídos a não impedir que a leve. Foi-lhes dito que não é coisa que se possa levar.

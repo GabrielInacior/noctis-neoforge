@@ -1,0 +1,214 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/penitent_monastery"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Visitors' Book",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.walk.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.walk.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.walk.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Rubrics of Penance",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.6"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.rubrics.7"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.rubrics.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.rubrics.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Cell Rota",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.cells.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.cells.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.cells.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.cells.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.cells.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.cells.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.cells.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.cells.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Pine Boxes, Numbered",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.1"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.2"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.3"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.4"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.5"
+          },
+          {
+           "translate": "noctis.misc.penitent_monastery.vol.boxes.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.penitent_monastery.vol.boxes.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.penitent_monastery.vol.boxes.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

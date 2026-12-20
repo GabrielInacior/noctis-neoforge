@@ -297,6 +297,8 @@ while y > 74:
     bands.append(cond(yabove(y), B(['polished_gloamstone', 'polished_gloamstone', 'gloamstone', 'polished_gloamstone', 'cobbled_gloamstone', 'polished_gloamstone'][i % 6])))
     i += 1
 strata = cond(biome('glass_cliffs'), cond(yabove(74), seq(*bands)))
+import limiar_caves as LC  # noqa: E402  (the five cave biomes: docs/LIMIAR.md, "Caves")
+M = sys.modules[__name__]
 underground = [
     cond(biome('gloam_caverns'), seq(
         cond(FLOOR, seq(
@@ -304,6 +306,7 @@ underground = [
             cond(noise('surface', -0.4, 0.1), B('gloam_loam')),
             B('gloamstone'))),
         cond(CEIL, B('gloamstone')))),
+    *LC.surface(M),
 ]
 surface_rule = seq(
     cond({'type': 'minecraft:vertical_gradient', 'false_at_and_above': {'above_bottom': 5}, 'random_name': 'minecraft:bedrock_floor',
@@ -320,6 +323,9 @@ ns['default_fluid'] = state('water', level=0)
 ns['sea_level'] = 63
 ns['aquifers_enabled'] = True
 ns['ore_veins_enabled'] = False      # vanilla veins are raw ore, tuff and granite
+# No accidental water below the surface: with the floodedness of an aquifer at -1 its level is 'way below', so a cave is air wherever it is. Seas and lakes still flood the caves within
+# 12 blocks of their floor (that case does not read the noise); every pool in a cave is a designed one (CaveWorks.pool), see docs/LIMIAR.md.
+ns['noise_router']['fluid_level_floodedness'] = -1.0
 ns['surface_rule'] = surface_rule
 ns['noise_router']['temperature']['xz_scale'] = TEMPERATURE_SCALE
 put(W / 'noise_settings/limiar.json', ns)
@@ -327,12 +333,12 @@ put(W / 'noise_settings/limiar.json', ns)
 # ---------------------------------------------------------------- block tags
 GROUND = [*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'cobbled_gloamstone', 'polished_gloamstone', 'gloamstone_bricks',
           'spirit_quartz_ore', 'mirror_silver_ore', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
-          'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore']
+          'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', *LC.EXTRA_GROUND]
 CARVE = '#noctis:limiar_carver_replaceables'
 put(D / 'tags/block/limiar_carver_replaceables.json', {'replace': False, 'values': [mc(x) for x in GROUND]})
-put(D / 'tags/block/limiar_ground.json', {'replace': False, 'values': [{'id': 'noctis:' + x, 'required': False} for x in (*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'polished_gloamstone')]})
+put(D / 'tags/block/limiar_ground.json', {'replace': False, 'values': [{'id': 'noctis:' + x, 'required': False} for x in (*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'polished_gloamstone', *LC.EXTRA_GROUND)]})
 ORE_HOST = '#noctis:limiar_ore_replaceables'
-put(D / 'tags/block/limiar_ore_replaceables.json', {'replace': False, 'values': ['noctis:gloamstone']})
+put(D / 'tags/block/limiar_ore_replaceables.json', {'replace': False, 'values': ['noctis:gloamstone', *['noctis:' + x for x in LC.EXTRA_ORE_HOST]]})
 
 # ---------------------------------------------------------------- carvers
 DEBUG = V.json('worldgen/configured_carver/cave.json')['config']['debug_settings']
@@ -367,6 +373,10 @@ CARVERS = {
     'hall': cave(0.03, {'absolute': -40}, {'absolute': 20}, (3.0, 5.0), (1.8, 2.6), (0.7, 1.1), (-0.9, -0.4)),
     'ravine': canyon(0.02, {'absolute': 40}, {'absolute': 100}, 3.0, 5.0, (0.8, 1.2)),   # was 0.008 from y 10: ravines that cut the surface, not only the rock below
 }
+CARVERS['cave'] = cave(0.1, {'above_bottom': 8}, {'absolute': 130}, (1.0, 2.0), (0.8, 1.4), (0.5, 1.1))   # the caves reach the high ground: a Limiar surface is ~170
+CARVERS['ravine'] = canyon(0.02, {'absolute': 40}, {'absolute': 150}, 3.0, 5.0, (0.8, 1.2))
+_new, CAVE_CARVERS = LC.carvers(M)
+CARVERS.update(_new)
 for k, v in CARVERS.items():
     put(W / 'configured_carver/limiar' / (k + '.json'), v)
 SURF_CARVERS = [L + 'cave', L + 'ravine']
@@ -442,8 +452,8 @@ def trapezoid(lo, hi):
     return {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': lo, 'max_inclusive': hi}}
 
 
-def scan(direction, target, steps=12):
-    return {'type': 'minecraft:environment_scan', 'allowed_search_condition': AIR, 'direction_of_search': direction, 'max_steps': steps, 'target_condition': target}
+def scan(direction, target, steps=12, allowed=AIR):
+    return {'type': 'minecraft:environment_scan', 'allowed_search_condition': allowed, 'direction_of_search': direction, 'max_steps': steps, 'target_condition': target}
 
 
 CAVE_Y = hrange({'above_bottom': 0}, {'absolute': 72})
@@ -749,6 +759,7 @@ feature('diamond_ore', ore('diamond_ore', 8, discard=0.5), [count(7), SQUARE, tr
 for _m in ('bloodstone', 'moonsteel', 'sunstone'):
     feature(_m + '_ore', ore(_m + '_ore', 7), [count(10), SQUARE, hrange({'absolute': -54}, {'absolute': 48}), BIOME])
 
+LC_STEPS = LC.features(M)   # the cave features join CF and PF before they are written
 for k, v in CF.items():
     put(W / 'configured_feature/limiar' / (k + '.json'), v)
 for k, v in PF.items():
@@ -779,12 +790,14 @@ STEPS = [
       'pinewood_young', 'mushrooms_many', 'mushrooms_some', 'mushrooms_few', 'walk_giants', 'walk_giants_few', 'trunk_dens', 'trunk_dens_few', 'root_caves', 'root_caves_few', 'brooks', 'brooks_few'),
     [],  # 10 top layer
 ]
+for _i, _names in LC_STEPS.items():
+    STEPS[_i].extend(L + n for n in _names)
 ALL_FEATURES = [f for s in STEPS for f in s]
 assert len(ALL_FEATURES) == len(set(ALL_FEATURES)), 'feature listed in two steps'
 assert {f[len(L):] for f in ALL_FEATURES} == set(PF), set(PF) ^ {f[len(L):] for f in ALL_FEATURES}
 
 BASE = g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
-         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', 'deep_pools')
+         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore')
 
 # ---------------------------------------------------------------- biomes
 BIOMES = {}
@@ -889,7 +902,9 @@ biome_def('mirror_shallows', temp=0.5, downfall=0.5, precip=False, sky='#1c2668'
           feats=g('shore_gravel', 'shore_reeds', 'shallows_glass', 'shallows_stones', 'mirror_monoliths'),
           parts=(('white_ash', 0.008),), fog_start=48, fog_end=230, water_fog_end=60, sound=WIND)
 biome_def('gloam_caverns', temp=0.5, downfall=0.5, precip=False, sky='#2b3070', fog='#3a4078', water='#3d5a9a', water_fog='#14224e', grass='#5e8890', foliage='#6a9a9c',
-          feats=g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps', 'deep_pools'), carvers=DEEP_CARVERS, sound=QUIET)
+          feats=g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps'), carvers=[L + c for c in CAVE_CARVERS['gloam_caverns']], sound=QUIET)
+LC.biomes(M)
+LC.modifiers(M)
 for k, b in BIOMES.items():
     put(W / 'biome' / (k + '.json'), b)
 
@@ -979,8 +994,7 @@ table = []
 for b, (t, h, c, e, w) in sorted(surface_cells, key=lambda x: (ORDER.index(x[0]), x[1])):
     table.append({'biome': 'noctis:' + b, 'parameters': {'temperature': P(t), 'humidity': P(h), 'continentalness': P(c), 'erosion': P(e),
                   'weirdness': P(w), 'depth': 0.0, 'offset': 0.0}})
-table.append({'biome': 'noctis:gloam_caverns', 'parameters': {'temperature': [-1.0, 1.0], 'humidity': [-1.0, 1.0], 'continentalness': [-1.2, 1.2],
-              'erosion': [-1.0, 1.0], 'weirdness': [-1.0, 1.0], 'depth': [0.2, 1.1], 'offset': 0.0}})
+table.extend(LC.table(M))
 assert {e['biome'][7:] for e in table} == set(BIOMES), set(BIOMES) - {e['biome'][7:] for e in table}
 
 dim = read(D / 'dimension/limiar.json')
@@ -1027,7 +1041,7 @@ put(tag, {'replace': False, 'values': ['noctis:' + b for b in BIOMES]})
 NAMES = {'pale_heath': ('Moon Heath', 'Charneca da Lua'), 'shrine_downs': ('Standing Downs', 'Colinas dos Menires'), 'silverwood': ('Elder Wood', 'Mata Ancestral'),
          'gloam_marsh': ('Gloam Marsh', 'Pântano Sombrio'), 'wraith_moors': ('Howling Moors', 'Brejos Uivantes'), 'glass_cliffs': ('Fang Cliffs', 'Penhascos das Presas'),
          'spirit_fen': ('Spirit Fen', 'Charco dos Espíritos'), 'moon_pinewood': ('Moonlit Pinewood', 'Pinhal Lunar'), 'fang_thicket': ('Fang Thicket', 'Matagal das Presas'),
-         'rootfall': ('Rootfall Hollow', 'Vale das Raízes'), 'mist_grove': ('Mist Grove', 'Bosque de Névoa'), 'mirror_shallows': ('Mirror Shallows', 'Rasos do Espelho'), 'gloam_caverns': ('Gloam Caverns', 'Cavernas Sombrias')}
+         'rootfall': ('Rootfall Hollow', 'Vale das Raízes'), 'mist_grove': ('Mist Grove', 'Bosque de Névoa'), 'mirror_shallows': ('Mirror Shallows', 'Rasos do Espelho'), 'gloam_caverns': ('Gloam Caverns', 'Cavernas Sombrias'), **LC.NAMES}
 for i, loc in enumerate(['en_us', 'pt_br']):
     p = A / 'lang' / (loc + '.json')
     lang = read(p)

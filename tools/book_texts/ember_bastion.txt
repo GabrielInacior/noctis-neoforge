@@ -1,0 +1,298 @@
+# Ember Bastion: the Cinder Host's fortress on the Palace road (docs/LORE.md section 13: Quartermaster Gunnar Ash, Sergeant Tove, the grey horse, the sleeping Elder Steinar and his Regent).
+# Voices: a gate-sergeant's log, a captain's yard rota, the quartermaster's stores book, a bunk-keeper's rota, a cook's slate, a clerk's roll.
+
+=== gate  [hall]
+title: The Gate Book | O Livro do Portão
+author: Gate-Sergeant Maelis Kerr | Sargento do Portão Maelis Kerr
+[en]
+THE GATE BOOK
+of the Cinder Host's Bastion
+
+Kept at the east gate by Gate-Sergeant Maelis Kerr, who counts what comes in, what goes out and what is owed on both.
+
+Do not tear a page. The Host counts pages.
+---
+Day 3. A carter and two mules. Owes the Host a wheel from last spring. Paid in staves. Wheel still owed.
+
+Day 5. A pilgrim for the Palace road. State what you owe, I said. Nothing, he said. The Quartermaster crossed it out: "unknown".
+---
+Day 9. A rider on a grey-coated horse. My heart did what it does. Dun, not grey. Sergeant Tove asked twice if I was sure, then went to sit in the empty stall for an hour.
+
+Day 12. A boy of nine.
+---
+Owes his father's fiddle. The Quartermaster put him to the kitchen until it is found. It is a long way to a fiddle.
+
+Day 14. A woman said she owed nothing. We kept her in the yard until supper, until she thought of something. She did.
+---
+Day 15. Someone asked the Regent's runner what Steinar is owed. Asked twice. Not recorded, by order. I record only that it was asked.
+
+Day 18. New seal from the Palace. Sareth's seal is the only one that counts. We have two. One is wrong. We use both.
+[pt]
+O LIVRO DO PORTÃO
+do Bastião da Hoste das Brasas
+
+Mantido no portão leste pelo Sargento Maelis Kerr, que conta o que entra, o que sai e o que se deve.
+
+Não rasgue página. A Hoste conta as páginas.
+---
+Dia 3. Um carroceiro e duas mulas. Deve à Hoste uma roda da primavera passada. Pagou em aduelas. A roda continua devida.
+
+Dia 5. Um peregrino para o Palácio. Diga o que deve, eu disse. Nada, disse ele. O Intendente riscou: "desconhecido".
+---
+Dia 9. Um cavaleiro num cavalo de pelo acinzentado. Meu coração fez o que faz. Baio, não cinzento. O Sargento Tove perguntou duas vezes se eu tinha certeza, depois foi sentar na baia vazia por uma hora.
+
+Dia 12. Um menino de nove anos.
+---
+Deve o violino do pai. O Intendente o pôs na cozinha até o violino aparecer. É um longo caminho até um violino.
+
+Dia 14. Uma mulher disse que não devia nada. Ficou no pátio até a ceia, até lembrar de alguma coisa. Lembrou.
+---
+Dia 15. Alguém perguntou ao mensageiro do Regente o que se deve a Steinar. Duas vezes. Não registrado, por ordem. Registro só que foi perguntado.
+
+Dia 18. Selo novo do Palácio. O de Sareth é o único que conta. Temos dois. Um é falso. Usamos os dois.
+
+=== yard  [war]
+title: Captain's Yard Rota | Escala do Pátio
+author: Captain Dessa Holt | Capitã Dessa Holt
+[en]
+YARD ROTA
+Second Company, the Bastion
+
+Posted by Captain Dessa Holt for whoever has to stand in it. Read it before the second horn. After the second horn you are late, and late is a debt.
+---
+DAWN. Parade in the yard. Armour is signed for, then worn. If you lost a buckle last week, look by the well.
+
+DUSK. Archers to the east wall. Count the arrows, then the men. If the sums differ, trust the arrows.
+---
+HORNS. One is muster. Two is a debt called. Three has not been blown since the winter of the long frost, and nobody who heard it will say what it meant.
+
+NIGHT. The sentry holds one lantern, one horn and no sleep. If the lantern goes out, blow once and sit very still.
+---
+BLADES are oiled by those who owe them. The forge fire never goes out, so the smith sleeps in shifts, and so does the smith's dog.
+
+GREY HOOF-PRINTS in the yard go to the Regent. Do not follow them. Do not step on them. Sketch them.
+---
+For the new men: the wall owes us a good winter. It has owed it three years. So you will not think you are the first to be disappointed.
+[pt]
+ESCALA DO PÁTIO
+Segunda Companhia, o Bastião
+
+Afixada pela Capitã Dessa Holt. Leia antes da segunda trompa. Depois dela você está atrasado, e atraso é dívida.
+---
+ALVORADA. Parada no pátio. Armadura é assinada, depois vestida. Perdeu uma fivela? Procure junto ao poço.
+
+CREPÚSCULO. Arqueiros no muro leste. Contem as flechas, depois os homens. Se não batem, confiem nas flechas.
+---
+TROMPAS. Uma é reunir. Duas é dívida cobrada. A terceira não soa desde o inverno da geada longa, e quem a ouviu não diz o que significava.
+
+NOITE. A sentinela leva uma lanterna, uma trompa e nenhum sono. Se a lanterna apagar, soe uma vez e fique bem quieto.
+---
+LÂMINAS são untadas por quem as deve. O fogo da forja nunca apaga, então o ferreiro dorme em turnos, e o cachorro do ferreiro também.
+
+PEGADAS CINZENTAS no pátio vão ao Regente. Não as siga. Não pise nelas. Desenhe-as.
+---
+Aos novatos: o muro nos deve um bom inverno. Deve há três anos. Para ninguém achar que é o primeiro a se decepcionar.
+
+=== stores  [store]
+title: The Stores Book | O Livro dos Depósitos
+author: Quartermaster Gunnar Ash | Intendente Gunnar Ash
+[en]
+STORES, THE BASTION
+Quarter day, by Gunnar Ash
+
+What the Host holds, what it lent, what it will lend. Where a number is crossed out the true one is in my head. Where a number is missing, so is the thing.
+---
+GRAIN. Eleven sacks, ten pounds over. The ten pounds belong to the mice, entered under Contractors.
+
+OIL. Seven jars. Mark each. Jar four is lamp oil, jar five is for the traps on the wall, and a man who confuses them has only himself to thank.
+---
+BARRELS. Nine. Barrel nine is pitch: no pipes. Barrels three and four are salt pork. One of them is for the grey horse. I will not say which.
+
+CHEESE. For the long watch. Counted nine times; four wedges short each time, never the same four.
+---
+COAL for the forge, not the hearth. KINDLING is owed to the hearth, always. Tallow candles for the Bastion; wax is for the Palace, and whoever burns wax here pays for the wick and for the Prince's feelings.
+
+In the margin, in a smaller hand.
+---
+I have kept the roll nineteen years. Page 41 was torn when I took the book, and the man before me said it was torn when he took it.
+
+Last night I counted the bunks and found one more than the book allows. Nobody sleeps in it.
+---
+Everyone knows whose it is.
+[pt]
+DEPÓSITOS, O BASTIÃO
+Dia de balanço, por Gunnar Ash
+
+O que a Hoste guarda, o que emprestou, o que vai emprestar. Onde um número está riscado, o certo está na minha cabeça. Onde falta um número, falta a coisa.
+---
+GRÃOS. Onze sacos, dez libras a mais. As dez libras são dos camundongos, registrados em Fornecedores.
+
+ÓLEO. Sete jarros. Marque cada um. O quatro é de lamparina, o cinco é das armadilhas do muro. Quem os confunde se culpa.
+---
+BARRIS. Nove. O nove é piche: nada de cachimbo. Os barris três e quatro são porco salgado. Um deles é para o cavalo cinzento. Não direi qual.
+
+QUEIJO. Para a vigília longa. Contado nove vezes; sempre faltam quatro fatias, nunca as mesmas.
+---
+CARVÃO para a forja, não para a lareira. LENHA é devida à lareira, sempre. Velas de sebo para o Bastião; cera é para o Palácio, e quem queima cera aqui paga pelo pavio e pelos sentimentos do Príncipe.
+
+Na margem, em letra menor.
+---
+Mantenho o rol há dezenove anos. A página 41 já estava rasgada quando recebi o livro, e o homem antes de mim disse que já estava quando ele o recebeu.
+
+Ontem contei as camas e achei uma a mais do que o livro permite. Ninguém dorme nela.
+---
+Todos sabem de quem é.
+
+=== bunks  [sleep]
+title: The Bunk Rota | A Escala dos Beliches
+author: Sergeant Tove | Sargento Tove
+[en]
+THE BUNK ROTA
+Dormitory, the Bastion
+
+Sergeant Tove keeps it, because somebody must and nobody else will say why the numbers go the way they go.
+
+Bed by rank of debt. Not by age. Not by size. Never by preference.
+---
+BUNKS 1 TO 11. Taken by those who owe the most and complain the least. Boots on: the horse may come. The sergeant counts you in and out, and does not say the figure.
+
+BUNK 12. Unpaid. Do not sit on it. If its blankets are warm, tell me and no one else.
+---
+The man in bunk 12 was a spearman called Orrin. He took a bowl of the Host's soup over the wall to a woman in the village and never came back through the gate. His debt was one bowl. The Host has not struck it out. The Host does not strike.
+---
+THE HAMMOCKS by the east wall are the night watch's. Blankets are loaned, not given. If your blanket is gone in the morning, so is your neighbour's, and so is the argument.
+
+THE LAST BUNK is always kept.
+
+In pencil.
+---
+Twice a year I find Orrin's boots on the wrong side of the bed. I turn them back. They turn themselves again. I have decided that is his answer, and I let him have it. If you hold a bowl of soup, you know where the village is.
+[pt]
+A ESCALA DOS BELICHES
+Dormitório, o Bastião
+
+O Sargento Tove a mantém, porque alguém precisa e ninguém mais explica os números.
+
+Cama por posto de dívida. Não por idade. Nunca por preferência.
+---
+BELICHES 1 A 11. De quem mais deve e menos reclama. Botas calçadas: o cavalo pode vir. O sargento conta você na entrada e na saída, sem dizer o número.
+
+BELICHE 12. Não pago. Não sente nele. Se as cobertas estiverem quentes, avise só a mim.
+---
+O homem do beliche 12 era um lanceiro chamado Orrin. Levou uma tigela da sopa da Hoste por cima do muro a uma mulher da aldeia e nunca voltou pelo portão. A dívida era uma tigela. A Hoste não a riscou. A Hoste não risca.
+---
+AS REDES junto ao muro leste são da guarda da noite. Cobertor é emprestado, não dado. Se o seu sumir de manhã, o do vizinho também sumiu, e a discussão também.
+
+O ÚLTIMO BELICHE fica sempre guardado.
+
+A lápis.
+---
+Duas vezes por ano acho as botas de Orrin do lado errado da cama. Viro-as de volta. Elas se viram outra vez. Decidi que é a resposta dele, e deixo que a tenha. Se você tem uma tigela de sopa, sabe onde fica a aldeia.
+
+=== slate  [feast]
+title: The Kitchen Slate | A Lousa da Cozinha
+author: Cook Bettan Vole | Cozinheira Bettan Vole
+[en]
+THE KITCHEN SLATE
+copied off the board each month, because the chalk wipes and the debts do not
+
+Bettan Vole, cook. Her book.
+---
+SUPPER IS SALTED WITH ACCOUNTS. Gruel is not charity, it is an advance. Roast on Sundays. The rest is gruel. Whoever calls it soup is given the ladle to hold while I finish.
+
+TOAST: To the Host. To the debt. To the road. Then eat.
+---
+THE EMPTY PLACE at the second company's table is for the grey horse. Laid every night: a bowl, a spoon, a heel of bread. Mind the third seat beside it, which wobbles. Do not ask who sat there. He knows.
+
+Whoever cooks is owed a favour.
+---
+I am owed eleven.
+
+Crumbs go to the dogs, not the walls. Never refuse the Host's bread, nor its salt, and never ask whose hands kneaded it. The answer is the kitchen's, and the kitchen is owed.
+
+THIS MONTH.
+---
+A bowl left at the east door went back empty three nights running. The dogs would not touch the fourth, and I did not like the look of it. I have left it there anyway.
+[pt]
+A LOUSA DA COZINHA
+copiada do quadro todo mês, porque o giz se apaga e as dívidas não
+
+Bettan Vole, cozinheira. Seu caderno.
+---
+A CEIA É SALGADA COM CONTAS. Mingau não é caridade, é adiantamento. Assado aos domingos. O resto é mingau. Quem chamar de sopa segura a concha enquanto eu termino.
+
+BRINDE: À Hoste. À dívida. À estrada. Depois comam.
+---
+O LUGAR VAZIO à mesa da segunda companhia é do cavalo cinzento. Posto toda noite: uma tigela, uma colher, uma ponta de pão. Cuidado com a terceira cadeira ao lado, que balança. Não pergunte quem sentava ali. Ele sabe.
+
+Quem cozinha tem um favor a receber.
+---
+Tenho onze.
+
+Migalhas vão para os cães, não para as paredes. Nunca recuse o pão da Hoste, nem o sal, e nunca pergunte quem o sovou. A resposta é da cozinha, e a cozinha tem a receber.
+
+ESTE MÊS.
+---
+Uma tigela deixada na porta leste voltou vazia três noites seguidas. Os cães não quiseram tocar na quarta, e não gostei do aspecto. Deixei lá mesmo assim.
+
+=== roll  [study holy]
+title: The Roll of Names | O Rol dos Nomes
+author: Clerk Pavel Ilsen | Escrivão Pavel Ilsen
+[en]
+THE ROLL OF NAMES
+Counting-room, the Bastion
+
+Every name has a column, every column a sum. Red is settled, black open. Apologies refused.
+
+Read aloud on the first of the month. The clerk does not look up.
+---
+THE COLUMNS. The first is the second company's: thirty-one names, nineteen in black. The second is the first company's: twenty-eight, none in red since the thaw.
+
+The third is for those no longer with us. It is the longest. It needs no ink; the ink goes in by itself.
+---
+THE LONG COLUMN is for Steinar alone. Seven pages are pasted together to hold it. At the head, in the Host's own hand:
+
+One grey horse. Given. Entered owed.
+
+Below, in darker ink, in another hand:
+---
+One grey horse. Owed. Entered given.
+
+Both lines stand in the same column. In my lifetime nobody has written either one.
+
+I asked the Quartermaster. He says page 41 was torn.
+---
+I asked the Regent's runner. He says ask once. I am asking in writing, which I count as once.
+
+For my successor. A candle stands by the roll. I light it on the first of the month for the debt that was forgiven. It burns very fast.
+---
+I take it the Host is not used to it.
+[pt]
+O ROL DOS NOMES
+Sala de contas do Bastião
+
+Todo nome tem coluna, toda coluna tem soma. Vermelho é quitado, preto é aberto. Recibos guardados. Desculpas recusadas.
+
+Lido no primeiro do mês. O escrivão não levanta os olhos.
+---
+AS COLUNAS. A primeira é da segunda companhia: trinta e um nomes, dezenove em preto. A segunda é da primeira: vinte e oito, nenhum em vermelho desde o degelo.
+
+A terceira é dos que se foram. É a mais longa. Não precisa de tinta; a tinta entra sozinha.
+---
+A COLUNA LONGA é só de Steinar. Sete folhas coladas a comportam. No topo, na letra da própria Hoste:
+
+Um cavalo cinzento. Dado. Registrado devido.
+
+Abaixo, em tinta mais escura, em outra letra:
+---
+Um cavalo cinzento. Devido. Registrado dado.
+
+As duas linhas estão na mesma coluna. Em toda a minha vida ninguém escreveu nenhuma delas.
+
+Perguntei ao Intendente. Ele diz que a página 41 foi rasgada.
+---
+Perguntei ao mensageiro do Regente. Ele diz que se pergunta uma vez. Estou perguntando por escrito, o que conto como uma vez.
+
+Ao meu sucessor. Há uma vela junto ao rol. Acendo-a no primeiro do mês pela dívida que foi perdoada. Queima muito depressa.
+---
+Entendo que a Hoste não está acostumada.

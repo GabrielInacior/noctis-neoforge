@@ -64,6 +64,18 @@
     {
       "id": "noctis:polished_gloamstone",
       "required": false
+    },
+    {
+      "id": "noctis:rooted_loam",
+      "required": false
+    },
+    {
+      "id": "noctis:moonlime",
+      "required": false
+    },
+    {
+      "id": "noctis:moon_crystal_block",
+      "required": false
     }
   ]
 }
