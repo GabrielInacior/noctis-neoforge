@@ -62,8 +62,8 @@ A GUARDA. Dois homens na escada norte com velas, sem lâminas. Guardar o cálice
 UMA NOTA PARA MEU SUCESSOR. A abóbada carrega cada sussurro. Se ficar na mesa do porteiro ao fim do terceiro sino, ouvirá o que se disse na nave no primeiro. Não repita. Escreva e queime a página. É toda a discrição.
 
 === nave  [hall]
-title: A Verger's Walk | O Passeio pela Nave
-author: Verger Linnet Pryce | Linnet Pryce, que zela pela nave
+title: A Verger's Walk | O Passeio da Sacristã
+author: Verger Linnet Pryce | Sacristã Linnet Pryce
 [en]
 A VERGER'S WALK
 through the nave, for those who ask
@@ -80,10 +80,10 @@ IN THE NORTH WALL is a niche with no body in it. It is Saint Vesper the Unlit, w
 ---
 BLESS yourself with the left hand, since the right is busy. Take a candle, leave a name. Nobody leaves unchanged. Most return, and they are always a little surprised to find the pews exactly where they left them, only closer.
 [pt]
-O PASSEIO PELA NAVE
+O PASSEIO DA SACRISTÃ
 pela nave, para quem pergunta
 
-Linnet Pryce, que zela pela nave. Siga pela nave esquerda, pois a direita é para o cálice. Não cruze o presbitério. Não conte os bancos: eles contam você.
+Linnet Pryce, sacristã. Siga pela nave esquerda, pois a direita é para o cálice. Não cruze o presbitério. Não conte os bancos: eles contam você.
 ---
 OS BANCOS são estreitos, e a dúvida é mais estreita. Cada um é dedicado a uma recusa, com uma plaquinha de latão na ponta; as plaquinhas estão muito gastas, porque as pessoas as tocam ao passar, e não creio que saibam.
 ---

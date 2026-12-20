@@ -95,7 +95,7 @@ I know a thing or two about what the planks say and I keep it. It is, in most ca
 A FESTA DE SÃO SALMOURA
 Velas sobre a água
 
-Aldis, penitente, que guarda a festa. Velas flutuam na festa de São Salmoura. Acenda uma vela numa tábua. Deixe-a à deriva.
+Aldis, penitente, guardiã da festa. Velas flutuam na festa de São Salmoura. Acenda uma vela numa tábua. Deixe-a à deriva.
 ---
 São Salmoura era um coveiro que cavava túmulos numa costa que insistia em devolvê-los. Tomou como recado. Dizem que está enterrado em costa nenhuma, e a festa guarda seu nome.
 ---
@@ -112,8 +112,8 @@ No fim da festa as tábuas são recolhidas, as velas estão apagadas, e a escrit
 Sei um pouco do que dizem e guardo. Na maioria dos casos é um só nome, e muito raramente o de um estranho.
 
 === salvage  [study]
-title: A Salvager's Notes | Notas do Resgate
-author: Salvor Dray Quint | Dray Quint, que resgata
+title: A Salvager's Notes | Notas de uma Salvadora
+author: Salvor Dray Quint | Salvadora Dray Quint
 [en]
 A SALVAGER'S NOTES
 Written in wax on the lectern boards
@@ -130,7 +130,7 @@ My trade is what comes up. Buttons, a bell clapper, thirty-one spoons, a child's
 ---
 I have never kept anything. I know that is odd in a salvager. The water has not asked me to, and I have not asked why.
 [pt]
-NOTAS DO RESGATE
+NOTAS DE UMA SALVADORA
 Escritas em cera nas tábuas do atril
 
 Dray Quint, salvamento. A tinta corre. Escrevo em cera. Se você consegue ler isto, a cera ainda está boa.
@@ -143,7 +143,7 @@ O ATRIL guarda o Livro da Maré, encerado. Não corre. Edrin encerou cada págin
 ---
 Meu ofício é o que sobe. Botões, um badalo de sino, trinta e uma colheres, um sapato de criança. O que acho deixo no degrau seco. À tarde alguém levou, e não vejo quem, e nada é assinado.
 ---
-Nunca guardei nada. Sei que é estranho para quem resgata. A água não me pediu, e eu não perguntei por quê.
+Nunca guardei nada. Sei que é estranho para uma salvadora. A água não me pediu, e eu não perguntei por quê.
 
 === pews  [crypt]
 title: The Pews Are Full | Os Bancos Estão Cheios
@@ -195,7 +195,7 @@ Lamp oil is in sealed jars. Wax candles, salt candles, neither last. Ink runs, s
 LIVRO DOS BARRIS ENCERADOS
 Salmoura, vinho e pão
 
-Orla, penitente, que guarda os mantimentos. Barris de salmoura: não prove. Vinho selado em cera contra o mar. Barris de pão seco, encerados contra a maré.
+Orla, penitente, guardiã dos mantimentos. Barris de salmoura: não prove. Vinho selado em cera contra o mar. Barris de pão seco, encerados contra a maré.
 ---
 SALMOURA. Dezenove barris. São para a pia e para a festa, e não diria que são para mais nada. Um barril está morno. Escrevi isso três vezes e a cada vez o livro registrou como dois.
 ---

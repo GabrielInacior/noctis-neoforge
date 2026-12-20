@@ -77,7 +77,7 @@ UI_OTHER = {'noctis.guide.%s.title' % _id: _tr for _id, _tr in _t.TITLES.items()
 MILESTONES = {
     'atlas': (('Open the Noctis Atlas', 'Abrir o Atlas de Noctis'), ('You start with one. Right-click it or press H.', 'Você começa com um. Clique com o botão direito ou aperte H.')),
     'pact': (('Bind a pact', 'Firmar um pacto'), ('Craft a Crimson Chalice, a Moon Fang or a Dawn Medallion and use it.', 'Fabrique um Cálice Carmesim, uma Presa Lunar ou uma Medalha da Aurora e use-o.')),
-    'oath': (('Swear a bloodline oath', 'Jurar o juramento de uma linhagem'), ('Walk the Hall of Oaths and use an altar, or craft and use an Oath.', 'Percorra o Salão dos Juramentos e use um altar, ou fabrique e use um Juramento.')),
+    'oath': (('Swear a bloodline oath', 'Fazer o juramento de uma linhagem'), ('Walk the Hall of Oaths and use an altar, or craft and use an Oath.', 'Percorra o Salão dos Juramentos e use um altar, ou fabrique e use um Juramento.')),
     'seal': (('Take a Seal (Blood Level 2)', 'Obter um Selo (Nível de Sangue 2)'), ('Use the Atlas on the pattern at the Threshold chapel or stone circle.', 'Use o Atlas no padrão da capela ou do círculo de pedras do Limiar.')),
     'rite': (('Perform a rite at a Pact Altar', 'Realizar um rito em um Altar do Pacto'), ('Drop the offerings, light the candles and use the Atlas on the altar.', 'Jogue as oferendas, acenda as velas e use o Atlas no altar.')),
     'form': (('Transform for the first time', 'Transformar-se pela primeira vez'), ('Press V with 30 energy.', 'Aperte V com 30 de energia.')),

@@ -3,7 +3,7 @@
 
 === rounds  [war]
 title: The Night Rounds | A Ronda da Noite
-author: Captain Vesna Kroll | Vesna Kroll, no comando
+author: Captain Vesna Kroll | Capitã Vesna Kroll
 [en]
 THE NIGHT ROUNDS
 Tithe-Guard, by the captain
@@ -25,7 +25,7 @@ Somebody in this house should still say good evening.
 A NOTE for my successor. In the fourth year a sleeper answered me. A voice from the sixth cell said: good evening, captain. I went to the sixth cell and the sleeper was asleep. I now say good evening a little louder than the others, in case the first reply was a favour.
 [pt]
 A RONDA DA NOITE
-Guarda do Dízimo, por quem comanda
+Guarda do Dízimo, pela capitã
 
 Vesna Kroll. Percorra a fileira uma vez por hora. Diga boa noite aos quietos. Boa noite é uma ordem.
 ---
@@ -41,7 +41,7 @@ RENDA a guarda em silêncio. Dois na escada, dois no telhado, nenhum na porta. A
 
 Alguém nesta casa ainda deve dizer boa noite.
 ---
-UMA NOTA para meu sucessor. No quarto ano um adormecido me respondeu. Uma voz da sexta cela disse: boa noite, comandante. Fui à sexta cela e o dorminhoco dormia. Agora digo boa noite um pouco mais alto que os outros, caso a primeira resposta tenha sido um favor.
+UMA NOTA para meu sucessor. No quarto ano um adormecido me respondeu. Uma voz da sexta cela disse: boa noite, capitã. Fui à sexta cela e o dorminhoco dormia. Agora digo boa noite um pouco mais alto que os outros, caso a primeira resposta tenha sido um favor.
 
 === doors  [war]
 title: A Sentry's Diary | Diário de uma Sentinela
@@ -87,7 +87,7 @@ Contei quarenta e contei quarenta de novo, e pensei: gostaria de ser contado com
 
 === wagon  [war living]
 title: The Tithe Wagon | A Carroça do Dízimo
-author: Wagoner Bryn Colley | Bryn Colley, da carroça
+author: Wagoner Bryn Colley | Carroceira Bryn Colley
 [en]
 THE TITHE WAGON
 Third bell, every third day
@@ -115,7 +115,7 @@ In my first year a boy asked to ride on the wagon, out of the Abbey, east. He sa
 A CARROÇA DO DÍZIMO
 Terceiro sino, a cada três dias
 
-Bryn Colley, da carroça. A carroça do dízimo parte no terceiro sino. Não diga nada sobre a estrada.
+Bryn Colley, carroceira. A carroça do dízimo parte no terceiro sino. Não diga nada sobre a estrada.
 ---
 A ESTRADA fica a um dia a leste. A estrada de Vharn. Não digo o nome dela na Abadia, porque a Priora não diz, e não o digo na estrada, porque a estrada escuta. Digo: a estrada.
 ---
@@ -137,7 +137,7 @@ No meu primeiro ano um rapaz pediu para ir na carroça, para fora da Abadia, rum
 
 === cups  [service]
 title: Book of the Cups | O Livro das Taças
-author: Cup-keeper Ravenna Oake | Ravenna Oake, das Taças
+author: Cup-keeper Ravenna Oake | Guardiã das Taças Ravenna Oake
 [en]
 BOOK OF THE CUPS
 Left shelf, right shelf
@@ -175,7 +175,7 @@ Aqueça a taça. Agradeça. Espere. Esse é todo o meu ofício, e o guardo há v
 
 === linen  [service]
 title: The Laundry Book | O Livro da Lavanderia
-author: Laundress Dorrit Spane | Dorrit Spane, da lavanderia
+author: Laundress Dorrit Spane | Lavadeira Dorrit Spane
 [en]
 THE LAUNDRY BOOK
 Linen is red so nobody has to look
@@ -197,7 +197,7 @@ Quiet. They are sleeping. I do not rattle the pails.
 O LIVRO DA LAVANDERIA
 O linho é vermelho para ninguém ter de olhar
 
-Dorrit Spane, da lavanderia. Lave. Depois lave de novo. Depois reze. A reza é opcional. A segunda lavagem, não.
+Dorrit Spane, lavadeira. Lave. Depois lave de novo. Depois reze. A reza é opcional. A segunda lavagem, não.
 ---
 O LINHO VERMELHO. Tudo aqui é tingido de vermelho no tacho, lençóis, panos, aventais, punhos dos adormecidos. No primeiro ano me disseram que poupa trabalho. No segundo, que poupa olhar. No terceiro, a Priora disse que eu descobriria qual, e tinha razão.
 ---
@@ -325,7 +325,7 @@ LAST WINTER, a candle on the right wall lit itself with nobody in the chapel. It
 O LIVRO DAS VELAS
 Uma para cada pessoa que deu
 
-Irmã Candida Ayre, que cuida das velas. Uma vela para cada pessoa que deu e foi para casa. Uma vela para cada pessoa que deu e não foi. Guardamos o dízimo. Não guardamos os doadores.
+Irmã Candida Ayre, guardiã das velas. Uma vela para cada pessoa que deu e foi para casa. Uma vela para cada pessoa que deu e não foi. Guardamos o dízimo. Não guardamos os doadores.
 ---
 A PRIMEIRA ESPÉCIE arde na parede esquerda, branca, e é acesa na noite em que um doador volta para casa. São milhares. Apagam até de manhã, e a cera que sobra tem a cor de pão. Não a limpo: ponho uma vela nova no anel e deixo a velha ficar.
 ---
@@ -403,7 +403,7 @@ Rest. The house is open. Someone may need it. I say this at the end of each day 
 OS NICHOS DA PESTE
 A sexta fileira, e o resto
 
-Irmã Imelda, que cuida dos túmulos. Eles estão apenas descansando. O ano da peste em quarenta nichos. Os nomes são cortados pequenos. Um dedo basta.
+Irmã Imelda, guardiã dos túmulos. Eles estão apenas descansando. O ano da peste em quarenta nichos. Os nomes são cortados pequenos. Um dedo basta.
 ---
 COMO LER UM NICHO. Não se lê com os olhos; as letras são pequenas demais. Põe-se um dedo no corte e segue-se. Ensino as irmãs novas na primeira semana. Na segunda, já leem mais rápido que eu, de olhos fechados.
 ---

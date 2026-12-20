@@ -2,7 +2,7 @@
 
 === wall  [hall]
 title: The Wall Register | O Registro da Parede
-author: Piet Lowe, wanderer | Piet Lowe, de passagem
+author: Piet Lowe, wanderer | Piet Lowe, andarilho
 [en]
 THE WALL REGISTER
 Copied from the wall of the lodge, before the winter took the plaster
@@ -44,7 +44,7 @@ Nomes, na ordem da parede. Anselm, rumo ao sul. Uma mulher que assinou com um p�
 ---
 Um homem chamado Lamb, que assinou três vezes, uma por noite, e pôs um pequeno traço arrumado ao lado de cada. Alguém que escreveu apenas: "Estive aquecido."
 
-Abaixo de todos, numa letra baixa e limpa, uma linha que parece do abrigo:
+Abaixo de todos, numa letra baixa e limpa, uma linha que acho que é da guardiã:
 ---
 "Perguntei uma coisa. Guardei a resposta. Nunca a repeti."
 

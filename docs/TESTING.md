@@ -3,7 +3,7 @@
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.
-- **To test by a person (native pt_BR reader):** read the books of three buildings in game with the language set to Portuguese (Brasil): bylines now read `Name, role phrase` and a page must not overflow; read the Lore chapter of the Guide (H) page by page; check `Anciãos` is consistent in the Guide and still `Anciões` in the Elder dialogue tone lines (dialogue owner).
+- **Correction (gender policy, review fixes):** same four checks re-run after the revert to natural role nouns (0 errors). **To test by a person (native pt_BR reader):** read the ten bylines changed most (Linnet Pryce, Ull, Roskel, Isaure Dunn, Mora Quince, Ilka Broom, Burr, Hesta, Ingrun, Hild) and decide `Orador dos Ossos`, `Fabricante de Velas` and `Sacristã`; the rest of the checklist: read the books of three buildings in game with the language set to Portuguese (Brasil): bylines now read `Name, role phrase` and a page must not overflow; read the Lore chapter of the Guide (H) page by page; check `Anciãos` is consistent in the Guide and still `Anciões` in the Elder dialogue tone lines (dialogue owner).
 
 ## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
 

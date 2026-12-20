@@ -77,7 +77,7 @@ link: lore_hall
 title: The Hall, the Corona and the Tesserae ¦ O Salão, a Corona e as Tesseras
 summary: How the Hall of Oaths works as the lock of the story, how its ring of light tracks your progress and what the three states of a Tessera mean. ¦ Como o Salão dos Juramentos funciona como a fechadura da história, como seu anel de luz acompanha seu progresso e o que significam os três estados de uma Tessera.
 # In short ¦ Em resumo
-The Hall is where you swear your oath and where the story's progress is shown. It has one arm per bloodline of your pact, and above its crossing hangs the **Corona**, a broken ring of light with one socket per arm. Putting a Tessera in a socket is how the Hall records that you won that Elder's piece of the seal. ¦ O Salão é onde você jura seu juramento e onde o progresso da história é mostrado. Ele tem um braço por linhagem do seu pacto, e sobre o cruzamento pende a **Corona**, um anel de luz quebrado com um encaixe por braço. Pôr uma Tessera num encaixe é como o Salão registra que você conquistou a peça do selo daquele Ancião.
+The Hall is where you swear your oath and where the story's progress is shown. It has one arm per bloodline of your pact, and above its crossing hangs the **Corona**, a broken ring of light with one socket per arm. Putting a Tessera in a socket is how the Hall records that you won that Elder's piece of the seal. ¦ No Salão você faz seu juramento, e é nele que o progresso da história aparece. Ele tem um braço por linhagem do seu pacto, e sobre o cruzamento pende a **Corona**, um anel de luz quebrado com um encaixe por braço. Pôr uma Tessera num encaixe é como o Salão registra que você conquistou a peça do selo daquele Ancião.
 T| Your pact ¦ Seu pacto | Arms and sockets ¦ Braços e encaixes
 R| Vampire ¦ Vampiro | 4 ¦ 4
 R| Werewolf ¦ Lobisomem | 5 ¦ 5
@@ -141,7 +141,7 @@ T| Elder ¦ Ancião | Bloodline ¦ Linhagem | Kind ¦ Tipo | Seat ¦ Sede | What
 R| Grandmaster Aldric ¦ Grão-Mestre Aldric | Dawn | Awake, boss ¦ Desperto, chefe | Dawn Chapel ¦ Capela da Aurora | Knights who read the sentence twice ¦ Cavaleiros que leem a sentença duas vezes
 R| Marshal Dorcas Reed ¦ Marechal Dorcas Reed | Gunwarden | Wanderer ¦ Errante | Gunwarden Watchtower ¦ Torre de Vigia Gunwarden | Hands that can wait: one shot, at the right thing ¦ Mãos que sabem esperar: um tiro, na coisa certa
 R| Magister Quell | Arcanum | Awake, clan ¦ Desperto, clã | Arcanum Observatory ¦ Observatório Arcanum | Students who notice the word that fits him, his own name ¦ Estudantes que notam a palavra que cabe a Quell, o próprio nome
-R| Mister Lamb ¦ Senhor Lamb | Nightblade | Wanderer ¦ Errante | Nightblade Hideout ¦ Esconderijo Nightblade | People who can pass the potatoes to a man and decide whether the world is better with him in it ¦ Pessoas que podem passar as batatas a um homem e decidir se o mundo é melhor com ele dentro dele
+R| Mister Lamb ¦ Senhor Lamb | Nightblade | Wanderer ¦ Errante | Nightblade Hideout ¦ Esconderijo Nightblade | People who can pass the potatoes to a man and decide whether the world is better with him in it ¦ Pessoas que podem passar as batatas a um homem e decidir se o mundo é melhor com ele aqui
 # Why it matters in play ¦ Por que importa no jogo
 - Aldric is fought at Blood Level 18: [[aldric|Grandmaster Aldric]]. ¦ Aldric é enfrentado no Nível de Sangue 18: [[aldric|Grão-Mestre Aldric]].
 - Hunters are at war with the other two pacts by default, so a hunter's story is about restraint as much as victory: [[factions_overview|factions]]. ¦ Os caçadores estão em guerra com os outros dois pactos por padrão, então a história de um caçador é tanto sobre contenção quanto sobre vitória: [[factions_overview|facções]].
@@ -260,7 +260,7 @@ R| **Compact** ¦ **Pacto** | The bargain that sealed the three curses under rul
 R| **Pact** ¦ **Pacto (relíquia)** | One of the three paths: vampire, werewolf, hunter ¦ Um dos três caminhos: vampiro, lobisomem, caçador
 R| **First** ¦ **Primeiro** | The dead founder of a pact, bound at the Threshold: Lysenne, Skoll, Morrow ¦ O fundador morto de um pacto, preso no Limiar: Lysenne, Skoll, Morrow
 R| **Elder** ¦ **Ancião** | One of the thirteen who built the Hall; patriarch of a bloodline; keeper of its Tessera ¦ Um dos treze que construíram o Salão; patriarca de uma linhagem; guardião da sua Tessera
-R| **Heir** ¦ **Herdeiro** | Whoever has sworn an oath to an Elder: you ¦ Quem jurou um juramento a um Ancião: você
+R| **Heir** ¦ **Herdeiro** | Whoever has sworn an oath to an Elder: you ¦ Quem fez juramento a um Ancião: você
 R| **Prince** ¦ **Príncipe** | The top of a clan's chart and the Elder's hand in the world ¦ O topo do quadro de um clã e a mão do Ancião no mundo
 R| **Court** ¦ **Corte** | The Nemeses of rank 4 and 5, with the Prince ¦ Os Nêmesis de posto 4 e 5, com o Príncipe
 R| **Regent** ¦ **Regente** | A Prince who holds the seat of an Elder who does not wake ¦ Um Príncipe que ocupa a sede de um Ancião que não acorda

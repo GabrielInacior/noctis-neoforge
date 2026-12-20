@@ -2,8 +2,8 @@
 # Voices: a night nurse's orders, a laundress's book, a warder's strap rota, a surveyor's plan notes, a drainman's remarks, a clerk's rounds, a post-clerk's letters, a patient's slate, a chapel sister's candles.
 
 === night  [service]
-title: Orders for the Night Nurses | Ordens à Enfermaria da Noite
-author: Night Nurse Fenna Lisle | Fenna Lisle, da Noite
+title: Orders for the Night Nurses | Ordens às Enfermeiras da Noite
+author: Night Nurse Fenna Lisle | Enfermeira da Noite Fenna Lisle
 [en]
 ORDERS FOR THE NIGHT NURSES
 Copied in my own hand for whoever has the keys after me
@@ -24,7 +24,7 @@ The mop is for the corridor. The ward cleans itself, and I would be grateful if 
 
 Every spoon is counted, at six and at six. If one is short, do not look for it. Count again. It will be back.
 [pt]
-ORDENS À ENFERMARIA DA NOITE
+ORDENS ÀS ENFERMEIRAS DA NOITE
 Copiadas de próprio punho para quem tiver as chaves depois de mim
 
 Fenna Lisle, nove anos na ala da noite. Só funcionários depois de escurecer. Não responda ao sino depois das nove.
@@ -35,17 +35,17 @@ Mantenha a chaleira baixa. Eles se assustam. Uma chaleira fervendo às duas da m
 
 Tome o pulso. Depois tome as chaves.
 ---
-Aprendi isso com quem estava aqui antes de mim e nunca entendi a ordem. Pulsos se tomam quando há um. Chaves se tomam quando não há.
+Aprendi isso com a enfermeira antes de mim e nunca entendi a ordem. Pulsos se tomam quando há um. Chaves se tomam quando não há.
 
-Quem cuida: sorria na escada, não na ala. Um sorriso na ala é lido como promessa, e a ala cobra.
+Enfermeiras: sorriam na escada, não na ala. Um sorriso na ala é lido como promessa, e a ala cobra.
 ---
 O esfregão é para o corredor. A ala se limpa sozinha, e agradeceria se você não a observasse fazendo isso.
 
 Toda colher é contada, às seis e às seis. Se faltar uma, não a procure. Conte de novo. Ela volta.
 
 === linen  [service]
-title: The Laundress's Book | O Livro da Lavanderia
-author: Laundress Bett Hollin | Bett Hollin, da lavanderia
+title: The Laundress's Book | O Livro da Lavadeira
+author: Laundress Bett Hollin | Lavadeira Bett Hollin
 [en]
 THE LAUNDRESS'S BOOK
 Linen by number, below stairs
@@ -62,10 +62,10 @@ Baths are for the cold, not the clean. The bath water comes down in the pipe to 
 ---
 SATURDAY. Rest. I sit in the warm. The boiler is beneath the floor and does not ask me what burns.
 [pt]
-O LIVRO DA LAVANDERIA
+O LIVRO DA LAVADEIRA
 Roupa de cama por número, no subsolo
 
-Bett Hollin, da lavanderia. A roupa é fervida às terças. As luvas são fervidas com a roupa. Cal no chão depois. Lave as mãos. Lave de novo.
+Bett Hollin, lavadeira. A roupa é fervida às terças. As luvas são fervidas com a roupa. Cal no chão depois. Lave as mãos. Lave de novo.
 ---
 SEGUNDA. Lençóis da Ala B, quarenta, manchados como vêm. Conto na entrada e na saída. Nunca no mesmo número. A saída é menor em um ou dois, e não voltam, e aprendi a pôr dois lençóis que não estão na lista.
 ---

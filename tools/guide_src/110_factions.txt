@@ -27,7 +27,7 @@ summary: How a faction rates you from -100 to 100, and what each level opens. ¦
 Each faction has a **patron bloodline**, and your standing with the faction is your standing with that bloodline. It is the sum of three parts: ¦ Cada facção tem uma **linhagem patrona**, e sua reputação com a facção é sua reputação com essa linhagem. É a soma de três partes:
 - your reputation with the clan of that pact, ¦ sua reputação com o clã daquele pacto,
 - the deeds you did for that bloodline, and ¦ os feitos que você fez por aquela linhagem, e
-- 10 more if you swore that bloodline's oath. ¦ mais 10 se você jurou o juramento daquela linhagem.
+- 10 more if you swore that bloodline's oath. ¦ mais 10 se você fez o juramento daquela linhagem.
 Standing is limited to -100 and 100. You start with +40 with your own clan and -20 with its rivals. ¦ A reputação é limitada a -100 e 100. Você começa com +40 com seu próprio clã e -20 com os rivais.
 T| Standing ¦ Reputação | What happens ¦ O que acontece
 R| Below 0 ¦ Abaixo de 0 | The faction turns away from you: no trade ¦ A facção se afasta de você: nenhuma troca

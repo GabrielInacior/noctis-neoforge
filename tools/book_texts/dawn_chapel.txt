@@ -95,7 +95,7 @@ Se um estiver assinado, queime sem ler, que é o jeito da Ordem de dizer obrigad
 
 === hymns  [holy]
 title: The Count of Hymns | A Contagem dos Hinos
-author: Cantor Odette Sarr | Odette Sarr, do coro
+author: Cantor Odette Sarr | Cantora Odette Sarr
 [en]
 THE COUNT OF HYMNS
 Candles, verses and the arrears
@@ -121,7 +121,7 @@ Light a candle for the one who was not guilty. We do. We do it every night. Fait
 A CONTAGEM DOS HINOS
 Velas, versos e o atraso
 
-Odette Sarr, do coro. Uma vela para cada queimado. Um hino para cada um dos três mil. Estamos atrasados. Este é meu relato de quanto.
+Odette Sarr, cantora. Uma vela para cada queimado. Um hino para cada um dos três mil. Estamos atrasados. Este é meu relato de quanto.
 ---
 A SOMA. Três mil e oito queimados, três mil e oito velas, e hinos para dois mil seiscentos e quatro. Faltam quatrocentos e quatro por cantar. A dois por semana, termino no ano em que o sol tiver outra cor.
 ---

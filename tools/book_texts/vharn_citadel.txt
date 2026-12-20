@@ -2,8 +2,8 @@
 # Voices: a hearth-warden, a door-clerk, a drill-master, the gate watch, a toll-reeve, a shift-sergeant, a roll-keeper of the Gate-keepers, a key-warden, a clerk of what the fire forgets, a cook, a smith-priest, a marker of lids.
 
 === hearth  [hall]
-title: The Hearth-Warden's Book | O Livro da Lareira
-author: Hearth-warden Dunna Brask | Dunna Brask, da Lareira
+title: The Hearth-Warden's Book | O Livro da Guardiã da Lareira
+author: Hearth-warden Dunna Brask | Guardiã da Lareira Dunna Brask
 [en]
 THE HEARTH-WARDEN'S BOOK
 The great fire, by the one who feeds it
@@ -28,14 +28,14 @@ Do not ask who was cast out first. There are two answers and they have been quar
 ---
 VHARN DOES NOT RECEIVE. He is found. If you wish to see him, go to the forge at the hour of the third bell and stand where the sparks fall. If he has the time, he will turn. If he does not, you were never there. It is a very exact courtesy.
 [pt]
-O LIVRO DA LAREIRA
+O LIVRO DA GUARDIÃ DA LAREIRA
 O grande fogo, por quem o alimenta
 
 Dunna Brask. Aqueça-se. O fogo é a única cortesia. Não largue o fogo. Ele não volta a subir.
 ---
 O FOGO. Foi aceso por Vharn no dia em que se recusou a pô-lo de lado, e não apagou desde então. Queima o carvão do Nether, alimenta-se da paciência do Ferreiro, e protege a Cidadela do frio que não é clima: o frio de ser um nome que um conselho riscou de uma página.
 ---
-Lareira fria é avisada a quem a guarda. Foi avisada uma vez.
+Lareira fria é avisada à guardiã. Foi avisada uma vez.
 
 A ORDEM DO CALOR. Os exilados bebem primeiro. Depois a estrada. Depois quem veio perguntar da estrada. Não perguntamos por quê; aquecemos.
 ---
@@ -165,7 +165,7 @@ I write it in every book so that somebody will have to cross it out.
 Last winter a sentry asked what happens if the Gate stops humming. I told him to write it down, since nobody had ever needed to.
 [pt]
 A VIGÍLIA DO PORTÃO
-Notas às sentinelas, por Eskil
+Notas aos sentinelas, por Eskil
 
 O Portão é vigiado a todas as horas. Por nós. Relate o que vê, não o que teme.
 ---
@@ -177,13 +177,13 @@ GUARDIÕES COMEM DEPOIS DA VIGÍLIA, não antes. O guardião que come primeiro p
 
 O Portão zumbe na terceira noite. Não zumba de volta.
 ---
-Não explicarei; a primeira sentinela a tentar está enterrado no muro baixo, e tem estado muito quieto desde então.
+Não explicarei; o primeiro sentinela a tentar está enterrado no muro baixo, e tem estado muito quieto desde então.
 
 Fomos os primeiros guardiões. O Pacto esqueceu, o que convém às duas partes.
 ---
 Escrevo em todo livro para que alguém tenha de riscar.
 
-No inverno passado uma sentinela perguntou o que acontece se o Portão parar de zumbir. Mandei anotar, já que ninguém nunca precisou.
+No inverno passado um sentinela perguntou o que acontece se o Portão parar de zumbir. Mandei anotar, já que ninguém nunca precisou.
 
 === tolls  [store]
 title: The Toll Book | O Livro dos Pedágios
@@ -269,7 +269,7 @@ Durma com a forja às costas; é a única companhia que nunca me pediu nada.
 
 Tenho uma ordem permanente do guardião: ninguém deve dormir sozinho no dormitório leste. Nunca entendi por quê. Eu durmo lá.
 ---
-Nunca estive só. Nunca fui acompanhada por alguém que eu pudesse apontar.
+Nunca estive sozinha. Nunca fui acompanhada por alguém que eu pudesse apontar.
 
 De manhã as cobertas do beliche ao lado estão sempre dobradas. Parei de dobrar as minhas, para ver quem dobra.
 
@@ -325,7 +325,7 @@ A ÚLTIMA LINHA do rol está em branco. Está desde o dia em que comecei. Disser
 
 === pilgrim  [study]
 title: What the Key Opens | O que a Chave Abre
-author: Key-warden Sable Gray | Sable Gray, das Chaves
+author: Key-warden Sable Gray | Guardiã das Chaves Sable Gray
 [en]
 WHAT THE KEY OPENS
 A key-warden's note on the Pilgrim Key
@@ -347,9 +347,9 @@ They did not use the word cruel. It was said in a hum.
 If you are reading this with the key in your pocket, put a hand on it now. It is probably warm. It is almost certainly listening. Say your name once, very quietly, and then go and do something worthwhile.
 [pt]
 O QUE A CHAVE ABRE
-Nota de quem guarda as chaves sobre a Chave do Peregrino
+Nota de uma guardiã sobre a Chave do Peregrino
 
-Sable Gray, que guarda as chaves. O que a Chave do Peregrino abre não é o Portão. Ponho isso primeiro porque todo mundo erra.
+Sable Gray, guardiã das chaves. O que a Chave do Peregrino abre não é o Portão. Ponho isso primeiro porque todo mundo erra.
 ---
 A CHAVE é afinada por duas coisas: o Coração de Brasa, que é de Vharn, e o Olho do Vazio, que é de Nyx. São as marcas dos guardiões, e a chave zumbe com as duas. Na mão direita é morna e um pouco faminta. Na esquerda parece muito distante.
 ---
@@ -443,7 +443,7 @@ Coma de pé se a trompa estiver perto; se não, coma sentado e pense em ficar de
 
 === anvil  [holy]
 title: Oaths at the Anvil | Juramentos na Bigorna
-author: Smith-priest Dagmar Flint | Dagmar Flint, da Bigorna
+author: Smith-priest Dagmar Flint | Ferreira-Sacerdotisa Dagmar Flint
 [en]
 OATHS AT THE ANVIL
 The forge is a shrine
@@ -466,7 +466,7 @@ WHAT I SWORE. I swore to keep the fire. Not to keep it burning; to keep it. The 
 JURAMENTOS NA BIGORNA
 A forja é um santuário
 
-Dagmar Flint, que forja e oficia. Não cuspa. Mão na bigorna antes de jurar.
+Dagmar Flint, ferreira-sacerdotisa. Não cuspa. Mão na bigorna antes de jurar.
 ---
 Na BIGORNA os juramentos nascem pequenos e verdadeiros. Um grande juramento é mentira de boa voz. Um pequeno, martelado, é verdade do tamanho de um prego. Os pequenos aguentam.
 
@@ -483,7 +483,7 @@ O QUE JUREI. Jurei guardar o fogo. Não mantê-lo aceso; guardá-lo. A diferenç
 
 === marks  [crypt]
 title: Marks on the Lids | As Marcas nas Tampas
-author: Marker Olwen Tenn | Olwen Tenn, das marcas
+author: Marker Olwen Tenn | Marcadora Olwen Tenn
 [en]
 MARKS ON THE LIDS
 Those who held the Gate before us
@@ -507,7 +507,7 @@ I have been told that is because it is not empty, and I have decided not to be t
 AS MARCAS NAS TAMPAS
 Os que guardaram o Portão antes de nós
 
-Olwen Tenn, que marca. Sem nomes. As marcas nas tampas são os nomes. Descansem.
+Olwen Tenn, marcadora. Sem nomes. As marcas nas tampas são os nomes. Descansem.
 ---
 COMO SE FAZ UMA MARCA. O próprio martelo do guardião, batido uma vez na tampa do caixão, com a forma da cabeça deixada no ferro. É a única assinatura que sempre foi pesada demais para falsificar. Não ensinei ninguém a lê-las. Elas se leem sozinhas.
 ---

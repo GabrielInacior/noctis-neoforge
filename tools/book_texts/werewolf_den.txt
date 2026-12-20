@@ -116,7 +116,7 @@ Décima noite. Ninguém me mandou embora. Decidi que é assim que a alcateia diz
 
 === whelping  [whelping]
 title: Whelping Hall Rules | Regras da Sala dos Filhotes
-author: Gunnhild the Warm | Gunnhild, do Calor
+author: Gunnhild the Warm | Gunnhild, a Calorosa
 [en]
 WHELPING HALL RULES
 For those who come in
@@ -142,7 +142,7 @@ Pups counted: nine. Keep it nine. I have said so three times a day for eleven wi
 REGRAS DA SALA DOS FILHOTES
 Para quem entra
 
-Gunnhild, que guarda a sala, de nariz quente e gênio nem tanto. Leia na porta. Leia de novo se estiver carregando algo.
+Gunnhild, guardiã da sala, de nariz quente e gênio nem tanto. Leia na porta. Leia de novo se estiver carregando algo.
 ---
 Mães comem primeiro. Deixe dormirem; vão acordar. Mantenha a porta baixa: os filhotes estão aprendendo, e um lobo que precisa se curvar para entrar já aprendeu boas maneiras.
 ---
@@ -162,7 +162,7 @@ Filhotes contados: nove. Mantenha nove. Digo isso três vezes ao dia há onze in
 
 === pups  [pup]
 title: The Roll of Pups | A Lista dos Filhotes
-author: Sigrid, healer | Sigrid, que cura
+author: Sigrid, healer | Sigrid, curandeira
 [en]
 THE ROLL OF PUPS
 By the healer, with remarks
@@ -184,9 +184,9 @@ A pup that will not eat is not ill. A pup that will not sleep is not ill.
 A pup that will not look at the door is. Take that one to the fire and sit with it until it does. I have done this twice. Once it worked. I will not say what I did the other time, and I will not stop thinking of it.
 [pt]
 A LISTA DOS FILHOTES
-Por quem cura, com observações
+Pela curandeira, com observações
 
-Sigrid, que cura. Nove filhotes, nove nomes, nove defeitos. Um filhote se conhece pelo que faz sem que você peça.
+Sigrid, curandeira. Nove filhotes, nove nomes, nove defeitos. Um filhote se conhece pelo que faz sem que você peça.
 ---
 ASKA, primeira a nascer. Barulhenta com fome, mais barulhenta quando alimentada. Morde como veterana. BRAN morde botas, e foi mordido; quem mordeu Bran? Bran mesmo. Não pergunte de novo.
 ---
@@ -254,7 +254,7 @@ Se um filhote acordar no segundo verso, cante de novo. Se acordar no terceiro, f
 
 === larder  [larder]
 title: Rules of the Larder | Regras da Despensa
-author: Bodil the Cook | Bodil, da Cozinha
+author: Bodil the Cook | Bodil, a Cozinheira
 [en]
 RULES OF THE LARDER
 Hooks, knives and smoke
@@ -280,7 +280,7 @@ A thief here is fed, then asked. I have fed eleven. Nine told me why. Two said t
 REGRAS DA DESPENSA
 Ganchos, facas e fumaça
 
-Bodil, da cozinha. Leve só o que a alcateia consegue comer até a lua. Tudo neste livro pode ser discutido, exceto a parte das facas.
+Bodil, cozinheira. Leve só o que a alcateia consegue comer até a lua. Tudo neste livro pode ser discutido, exceto a parte das facas.
 ---
 PENDURE NOVE DIAS, depois coma. Fumaça baixa, fumaça longa. Salgue o couro antes da geada. Javali no cabide esquerdo, veado no direito. Peles contadas na primeira geada, e não antes, porque peles contadas cedo crescem.
 ---
@@ -342,7 +342,7 @@ Um está sempre vazio e é sempre o mesmo.
 
 === casks  [cask]
 title: Cask Marks | Marcas dos Barris
-author: Ragna the Cooper | Ragna, dos Barris
+author: Ragna the Cooper | Ragna, a Tanoeira
 [en]
 CASK MARKS
 What is in each, and what to do first
@@ -368,7 +368,7 @@ The last cask on the left has no mark. I have been told it holds nothing. I knoc
 MARCAS DOS BARRIS
 O que há em cada, e o que fazer primeiro
 
-Ragna, que faz os barris. Barril sem marca é barril que será aberto pela pessoa errada. Eu os marco. Não me agradecem. Não devem.
+Ragna, tanoeira. Barril sem marca é barril que será aberto pela pessoa errada. Eu os marco. Não me agradecem. Não devem.
 ---
 SAL. Molhado. Seco. Molhado. O barril de sal está molhado quando devia estar seco e seco quando devia estar molhado, e ninguém descobriu por quê. SALMOURA: cubra a tampa, ou achará um jeito de sair.
 ---
@@ -680,7 +680,7 @@ Escrevi isto no verso de uma etiqueta. Hrodulf achou e leu. Disse apenas: escrev
 
 === taken  [hunter]
 title: The Taken: Their Names | Os Tomados: Seus Nomes
-author: Wynne, keeper of the archive | Wynne, que guarda o arquivo
+author: Wynne, keeper of the archive | Wynne, guardiã do arquivo
 [en]
 THE TAKEN: THEIR NAMES
 The archive's list of what each left behind
@@ -756,7 +756,7 @@ Se é parente, peça. Se não é, peça mais alto. É toda a cortesia da porta, 
 
 === silver  [vault]
 title: Handling Silver | Como Lidar com a Prata
-author: Rannveig, who keeps the vault | Rannveig, que guarda o cofre
+author: Rannveig, who keeps the vault | Rannveig, guardiã do cofre
 [en]
 HANDLING SILVER
 Notes for those who must carry it
@@ -778,7 +778,7 @@ If you are kin, ask. If you are not, ask louder. If you are alone, say nothing, 
 COMO LIDAR COM A PRATA
 Notas para quem precisa carregá-la
 
-Rannveig, que guarda o cofre. Nada disto é meu. Contado a cada geada, duas vezes. Pó é permitido. Ferrugem não. A porta não está trancada. Essa é a tranca.
+Rannveig, guardiã do cofre. Nada disto é meu. Contado a cada geada, duas vezes. Pó é permitido. Ferrugem não. A porta não está trancada. Essa é a tranca.
 ---
 A PRATA vai no baú da esquerda, com luvas, e você não vai gostar das luvas. São forradas de lã de ovelha e cheiram a uma discussão muito antiga. Vista-as antes de abrir a tampa, não depois. Ninguém conseguiu a segunda ordem duas vezes.
 ---
@@ -814,13 +814,13 @@ The twelfth log was twelve before I came. I do not know whose it was.
 ASSENTOS DO MOOT
 Doze troncos, doze pessoas, vistos do canto
 
-Fenja, que se cala. Ninguém pergunta nada a quem cala, e quem cala vê. Fico junto à corrente de ar e escrevo o que os assentos dizem, já que as pessoas nunca dirão.
+Fenja, a calada. Ninguém pergunta nada à calada, por isso a calada vê. Fico junto à corrente de ar e escrevo o que os assentos dizem, já que as pessoas nunca dirão.
 ---
 MARIT, a mais velha. Seu tronco é o mais antigo e não está gasto, porque ela nunca se apoia. INGRUN, escalda. O dela é polido pela harpa. TORVALD, crista norte. Lama no assento desde o dia em que se sentou, e ninguém limpou.
 ---
 HILD, conta: seu tronco tem marcas no braço, uma por voto, e ela ficou sem braço. EIRIK, batedor: sempre na beira do assento, como se o tronco fosse a próxima coisa que deve atravessar. DAGNY, peles: pelos em tudo.
 ---
-NJAL, que vigia a passagem, senta de frente para a porta. SIGRID, curandeira: senta baixo, para ficar perto de quem estiver mais baixo. ORM, que carrega: seu tronco é o único que foi movido. FENJA, que se cala: não descreverei meu assento. É a corrente de ar.
+NJAL, que vigia a passagem, senta de frente para a porta. SIGRID, curandeira: senta baixo, para ficar perto de quem estiver mais baixo. ORM, que carrega: seu tronco é o único que foi movido. FENJA, a calada: não descreverei meu assento. É a corrente de ar.
 ---
 ULF não tem voto, e tem assento. Ninguém fica sem lugar. RUNA fala por último. Seu tronco é o mais perto da porta, para que a última palavra seja dita na saída.
 
@@ -902,7 +902,7 @@ Hrodulf lifts her cairn each spring. Once. He is alone. I watch from the pelt-ro
 He can lift the others as if they were bread. This one he lifts as if it were water he could spill. I put the flower down after he has gone. I do not look at it. I count the pelts again. There are always eleven.
 [pt]
 UMA FLOR POR ANO
-Nota de quem guarda as peles, não para o Moot
+Nota de uma guardiã de peles, não para o Moot
 
 Dagny, que guarda as peles. Deixei isto fora da contagem porque não é pele nem carne. É uma flor.
 ---
@@ -992,7 +992,7 @@ No inverno passado um homem deixou uma harpa na sexta tigela e foi embora. Ingru
 
 === hides  [scroll]
 title: The Rolled Hides | Os Couros Enrolados
-author: Ingrun the Skald | Ingrun, da Harpa
+author: Ingrun the Skald | Ingrun, a Escalda
 [en]
 THE ROLLED HIDES
 Index of what the Moot has painted
@@ -1014,7 +1014,7 @@ If I am asked to sing, I sing the first hide. If I am asked to explain, I sing t
 OS COUROS ENROLADOS
 Índice do que o Moot pintou
 
-Ingrun, da harpa. Couros do Moot, enrolados. Pergunte a Ingrun.
+Ingrun, escalda. Couros do Moot, enrolados. Pergunte a Ingrun.
 ---
 Esta é a pergunta: eis o que há em cada um, para que ninguém precise desenrolar os pesados e saber o que preferia não saber. O PRIMEIRO COURO é vermelho e pequeno. Registra o rio, que foi a primeira guerra.
 ---

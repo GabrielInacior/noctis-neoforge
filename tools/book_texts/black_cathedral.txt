@@ -104,7 +104,7 @@ UMA NOTA para o novo Chantre. As cadeiras não são uma hierarquia de santidade.
 Se quer ser perdoado, pergunte ao segundo, que fica sempre perto da porta.
 
 === st2  [st]
-title: The One Who Hums | Quem Cantarola
+title: The One Who Hums | O que Cantarola
 author: Sister Hale | Irmã Hale
 [en]
 THE ONE WHO HUMS
@@ -128,12 +128,12 @@ THE FOURTH STALL has no name on its brass.
 ---
 Hymns are copied clean in my scriptorium, and each night I find a mark beside the last line of Hymn Fourteen: a small, careful tick, in an ink I do not own. I have never seen who sits there. I have stopped asking, and begun to sing a little louder, for the sake of the room.
 [pt]
-QUEM CANTAROLA
+O QUE CANTAROLA
 Notas sobre as cadeiras baixas, por uma delas
 ---
-Irmã Hale, copista de hinos e péssima soprano. As quatro últimas cadeiras são as que ninguém planejou: quem cantarola, o virador de páginas, o desafinado, e uma quarta que fica vazia e às vezes é ocupada.
+Irmã Hale, copista de hinos e péssima soprano. As quatro últimas cadeiras são as que ninguém planejou: o que cantarola, o virador de páginas, o desafinado, e uma quarta que fica vazia e às vezes é ocupada.
 ---
-QUEM CANTAROLA é primo do Irmão Pell, um homem de setenta anos, que cantarola há cinquenta e não sabe. Não é uma melodia. É um som baixo, constante, contente, como uma chaleira em outro cômodo.
+O QUE CANTAROLA é primo do Irmão Pell, um homem de setenta anos, que cantarola há cinquenta e não sabe. Não é uma melodia. É um som baixo, constante, contente, como uma chaleira em outro cômodo.
 ---
 O coro descobre que se afina por ele. O Chantre pediu que parasse. Ele não notou.
 
@@ -301,7 +301,7 @@ Irmã Ashby. Mesa seis. Correções são para o Bispo, e não tenho nenhuma a fa
 ---
 AO LADO DE UM SALMO. "Ele não quis dizer assim. Ou talvez quisesse." AO LADO DE UMA LITURGIA. "A pausa aqui é para a respiração da sala." AO LADO DA REGRA SILENCIOSA. "Primeiro: ninguém é visto alimentando. Segundo: ninguém é visto com fome. Para quem é o terceiro?"
 ---
-AO LADO DO LIVRO DAS ALIMENTAÇÕES, que não devo ler, escrevi: "Uma criança. A mãe pediu." Apaguei. Na manhã seguinte estava de novo, a lápis mais escuro, e embaixo, numa letra que conheço: "Agradeço por escrever."
+AO LADO DO LIVRO DAS ALIMENTAÇÕES, que não devo ler, escrevi: "Uma criança. A mãe pediu." Apaguei. Na manhã seguinte estava de novo, a lápis mais escuro, e embaixo, numa letra que conheço: "Obrigado por escrever."
 ---
 NUMA FOLHA EM BRANCO no fim, que todo copista recebe, escrevi meu próprio nome, e embaixo o nome que tinha antes da pia. Depois escrevi um após o outro, uma linha cada. A segunda linha ficou muito tênue. A primeira é mais forte a cada dia.
 ---

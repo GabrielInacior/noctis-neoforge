@@ -6,7 +6,7 @@ Noctis adds three pacts (vampire, werewolf and hunter), thirteen bloodlines, a s
 img: hall | The Hall of Oaths, where a bound player chooses a bloodline. ¦ O Salão dos Juramentos, onde um membro do pacto escolhe uma linhagem.
 # The road in six steps ¦ A estrada em seis passos
 - **Bind a pact.** Craft the relic of the pact you want and use it: [[first_relic|the first relic]]. ¦ **Firme um pacto.** Fabrique a relíquia do pacto que quiser e use-a: [[first_relic|a primeira relíquia]].
-- **Swear an oath.** Binding sends you to the [[oaths|Hall of Oaths]] to choose a bloodline. ¦ **Jure um juramento.** Firmar o pacto leva você ao [[oaths|Salão dos Juramentos]] para escolher uma linhagem.
+- **Swear an oath.** Binding sends you to the [[oaths|Hall of Oaths]] to choose a bloodline. ¦ **Faça um juramento.** Firmar o pacto leva você ao [[oaths|Salão dos Juramentos]] para escolher uma linhagem.
 - **Grow your Blood Level.** Every kill gives Blood XP; every level gives points for the [[web_overview|Blood Web]]. ¦ **Suba seu Nível de Sangue.** Cada morte dá XP de Sangue; cada nível dá pontos para a [[web_overview|Teia de Sangue]].
 - **Win your trials.** Trials, Elders and the Sovereigns of the Threshold open at Blood Levels 6, 18 and 28: [[progress_overview|Progression]]. ¦ **Vença suas provações.** Provações, Anciãos e os Soberanos do Limiar abrem nos Níveis de Sangue 6, 18 e 28: [[progress_overview|Progressão]].
 - **Climb the gear ladder.** Initiate, Adept, Ascendant, Exalted, Eternal: [[gear_ladder|the gear ladder]]. ¦ **Suba a escada de equipamento.** Iniciado, Adepto, Ascendente, Exaltado, Eterno: [[gear_ladder|a escada de equipamento]].

@@ -74,8 +74,8 @@ AS ROSAS não são admiradas em voz alta. Julga-se atrevimento. Uma hóspede dis
 A ESPIRA SE INCLINA para o sol. Educadamente. Faz isso há três séculos, e a cada ano se inclina um dedo a mais. As damas apostam na data em que ela o tocará. Escolhi a minha, e escrevi neste livro, e não direi qual é.
 
 === thorns  [hall holy]
-title: The Thorn-Tender's Notes | Notas de Quem Cuida dos Espinhos
-author: Thorn-tender Isaphine Mull | Isaphine Mull, dos Espinhos
+title: The Thorn-Tender's Notes | Notas da Cuidadora dos Espinhos
+author: Thorn-tender Isaphine Mull | Cuidadora dos Espinhos Isaphine Mull
 [en]
 THE THORN-TENDER'S NOTES
 The garden stair and the window roses
@@ -96,10 +96,10 @@ One is a little lower. I have knelt there myself and found that the left knee go
 ---
 WHAT I PRAY. I pray to the thorn, as is proper. I say: be sharp, and be patient, and be kind where you can bear to. It is the only prayer I have found that the thorn answers. In the morning there is a petal, quite fresh, on my kneeler. It is white. There are no white roses in the spire.
 [pt]
-NOTAS DE QUEM CUIDA DOS ESPINHOS
+NOTAS DA CUIDADORA DOS ESPINHOS
 A escada do jardim e as rosas da janela
 
-Isaphine Mull, que cuida dos espinhos. Ajoelhe-se ao espinho, não à rosa. As rosas foram cortadas na janela, e elas lembram. Espinhos crescem onde a Corte se sentou.
+Isaphine Mull, cuidadora dos espinhos. Ajoelhe-se ao espinho, não à rosa. As rosas foram cortadas na janela, e elas lembram. Espinhos crescem onde a Corte se sentou.
 ---
 AS ROSAS. São cortadas ao amanhecer nas floreiras da janela e levadas para baixo de imediato, e nunca devem ver o sol outra vez. Levo-as à câmara fria, e ficam em água que nunca esteve morna.
 ---
@@ -111,13 +111,13 @@ Onde uma dama riu, há um espinho pequeno. Onde uma dama mentiu, um maior. Eu os
 
 O GENUFLEXÓRIO junto à árvore de espinhos no pátio está gasto no formato de dois joelhos.
 ---
-Um é um pouco mais baixo. Já me ajoelhei ali e descobri que o joelho esquerdo vai ao lugar baixo por conta própria, então acho que é uma mulher, e acho que era manca, e acho que rezava.
+Um é um pouco mais baixo. Eu mesma já me ajoelhei ali e descobri que o joelho esquerdo vai ao lugar baixo por conta própria, então acho que é uma mulher, e acho que era manca, e acho que rezava.
 ---
 O QUE REZO. Rezo ao espinho, como é devido. Digo: seja afiado, e seja paciente, e seja gentil onde puder suportar. É a única prece que achei que o espinho responde. Pela manhã há uma pétala, bem fresca, no meu genuflexório. É branca. Não há rosas brancas na espira.
 
 === drafts  [study]
 title: Drafts for the Sun | Rascunhos para o Sol
-author: Scribe Corisande Pell | Corisande Pell, que escreve
+author: Scribe Corisande Pell | Escriba Corisande Pell
 [en]
 DRAFTS FOR THE SUN
 A scribe's account of Mother Naamah's nights
@@ -139,9 +139,9 @@ DO NOT OFFER A VERB. A page-boy once did, from the doorway, in a whisper, and th
 THE LETTERS go up at dawn, on the roof, and the wind takes them. I have never seen one land. They are carried toward the sun. I do not know whether the sun reads them. But I know that nobody in all the nine centuries has written back, and that she does not seem to mind.
 [pt]
 RASCUNHOS PARA O SOL
-O relato de quem escreve sobre as noites da Mãe Naamah
+O relato de uma escriba sobre as noites da Mãe Naamah
 
-Corisande Pell, que escreve no andar de cima. A Mãe Naamah escreve dormindo. Folhas para o sol são rascunhadas toda noite. Cartas ao sol partem ao amanhecer.
+Corisande Pell, escriba do andar de cima. A Mãe Naamah escreve dormindo. Folhas para o sol são rascunhadas toda noite. Cartas ao sol partem ao amanhecer.
 ---
 COMO SE FAZ. No segundo sino ponho uma folha nova na escrivaninha dela, tinteiro aberto, pena atravessada. Ela não acorda. A mão se ergue, e escreve, e põe a pena de volta, e a mão retorna.
 ---
@@ -159,7 +159,7 @@ AS CARTAS sobem ao amanhecer, ao telhado, e o vento as leva. Nunca vi uma pousar
 
 === curtains  [sleep]
 title: The Lined Curtains | As Cortinas Forradas
-author: Maid Tamsin Oriel | Tamsin Oriel, da criadagem
+author: Maid Tamsin Oriel | Criada Tamsin Oriel
 [en]
 THE LINED CURTAINS
 A maid's notes on the sleeping floors
@@ -173,9 +173,9 @@ HOW TO OPEN THEM. Slowly, a hand's breadth at a time, with a word between each, 
 ONE CURTAIN on the upper floor I do not open. It is Mother Naamah's. I draw it at dusk and I leave it. I am told it was last opened in a year with a number I cannot read. The velvet there is very old, and soft as a hand, and sometimes, I swear, it moves very slightly toward the window.
 [pt]
 AS CORTINAS FORRADAS
-Notas de quem serve sobre os andares de dormir
+Notas de uma criada sobre os andares de dormir
 
-Tamsin Oriel, da criadagem. Durma até chamarem. As cortinas são forradas, então abra-as com delicadeza.
+Tamsin Oriel, criada. Durma até ser chamada. As cortinas são forradas, então abra-as com delicadeza.
 ---
 POR QUE SÃO FORRADAS. Toda janela da espira dá para o sol, e toda cortina dá as costas. O forro é um veludo preto grosso, pendurado em três camadas, e quando fechado faz uma noite funda como um poço. Uma dama pode dormir através de qualquer meio-dia.
 ---

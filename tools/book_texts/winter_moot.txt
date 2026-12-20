@@ -2,7 +2,7 @@
 
 === stone  [hall holy]
 title: The Round of the Stone | A Volta da Pedra
-author: Hild, counter of howls | Hild, que conta uivos
+author: Hild, counter of howls | Hild, contadora de uivos
 [en]
 THE ROUND OF THE STONE
 How a moot is counted

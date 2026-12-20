@@ -200,7 +200,7 @@ A ficha vai ao carcereiro, o carcereiro leva ao capelão, e o que o capelão faz
 
 === vault  [service war]
 title: The Silver Vault Key | A Chave do Cofre de Prata
-author: Vault-warden Priscilla Garn | Priscilla Garn, do Cofre
+author: Vault-warden Priscilla Garn | Guardiã do Cofre Priscilla Garn
 [en]
 THE SILVER VAULT KEY
 Three keys, three hands, one door
@@ -228,7 +228,7 @@ Whoever wrote that rule was afraid of something and did not say what. I follow i
 A CHAVE DO COFRE DE PRATA
 Três chaves, três mãos, uma porta
 
-Priscilla Garn, que guarda o cofre. Três chaves, três mãos, uma porta. Guardo a chave do meio, que é a mais pesada, embora sejam iguais. Isso é tudo que posso dizer.
+Priscilla Garn, guardiã do cofre. Três chaves, três mãos, uma porta. Guardo a chave do meio, que é a mais pesada, embora sejam iguais. Isso é tudo que posso dizer.
 ---
 A PORTA. Ferro, com bandas de prata, silenciosa nas dobradiças. Foi untada no dia em que o forte foi erguido e não foi desde então, e não sei como é possível. Quando abre, há um cheiro de metal frio, como moeda na boca.
 ---
@@ -350,7 +350,7 @@ Ele assentiu, agradeceu e pediu o cobertor. Na manhã seguinte contei seis corda
 
 === twice  [crypt holy]
 title: The Order Asks Twice | A Ordem Pergunta Duas Vezes
-author: Interrogation Clerk Agnes Sibley | Agnes Sibley, do Interrogatório
+author: Interrogation Clerk Agnes Sibley | Escrivã de Interrogatório Agnes Sibley
 [en]
 THE ORDER ASKS TWICE
 Minutes of the interrogation room
@@ -380,7 +380,7 @@ I know I did not write it.
 A ORDEM PERGUNTA DUAS VEZES
 Atas da sala de interrogatório
 
-Agnes Sibley, que escreve na sala. A Ordem pergunta duas vezes. Escrevo as duas. A primeira resposta em preto, a segunda em vermelho, e em quatro anos vi poucas que diferem.
+Agnes Sibley, escrivã da sala. A Ordem pergunta duas vezes. Escrevo as duas. A primeira resposta em preto, a segunda em vermelho, e em quatro anos vi poucas que diferem.
 ---
 A SALA é pequena, seca e bem iluminada, o que me surpreendeu. Esperava um porão. É uma sala agradável, com janela alta e uma mesa com boa lamparina. O inquisidor senta de um lado. O acusado, do outro. Eu, na quina, e escrevo.
 ---
@@ -461,8 +461,8 @@ O QUE NÃO DIZEMOS. Entre a cópia e o fogo há uma noite. O original fica na me
 Sempre queimo ao amanhecer. Nunca à noite. Parece o mínimo que posso fazer.
 
 === shelf  [living service]
-title: The Shelf Keeper's Book | O Livro das Estantes
-author: Shelf-keeper Roswitha Lund | Roswitha Lund, das Estantes
+title: The Shelf Keeper's Book | O Livro da Guardiã das Estantes
+author: Shelf-keeper Roswitha Lund | Guardiã das Estantes Roswitha Lund
 [en]
 THE SHELF KEEPER'S BOOK
 Dust, damp and the order of things
@@ -487,10 +487,10 @@ IF YOU ARE LOST in the long room, follow the numbers down. They get smaller. At 
 ---
 Behind it is a very small room, with a very small desk, and on the desk a single sheet. It says: "Begin." I do not know who begins what. I have never gone in. I sweep the step.
 [pt]
-O LIVRO DAS ESTANTES
+O LIVRO DA GUARDIÃ DAS ESTANTES
 Pó, umidade e a ordem das coisas
 
-Roswitha Lund, que guarda as estantes. Não leio os livros. Espano. Esse foi o acordo e o mantenho há trinta anos, e o pó, garanto, foi muito informativo.
+Roswitha Lund, guardiã das estantes. Não leio os livros. Espano. Esse foi o acordo e o mantenho há trinta anos, e o pó, garanto, foi muito informativo.
 ---
 A UMIDADE é a inimiga do arquivo, como a pólvora do forte. Entra pela parede norte no degelo e vai primeiro às prateleiras de baixo. Os livros mais velhos, as primeiras fogueiras, apodrecem primeiro, e o costume da Ordem é copiá-los antes que se vão.
 ---
@@ -500,7 +500,7 @@ A ORDEM DAS COISAS. Por número, nunca por nome. Existe um índice de nomes.
 ---
 Fica na gaveta de baixo da mesa longa, e só o caçador de bruxas o consulta, e cada vez que o devolve tem outra espessura.
 
-Não olho. Cuido de estantes. É o meu ofício. É uma coisa muito boa de ser.
+Não olho. Sou guardiã de estantes. Guardo estantes. É uma coisa muito boa de ser.
 ---
 A VELA da última prateleira é minha. Acende-se no dia primeiro do mês. Arde o dia todo. Não está no rol. Os escribas acham que é para a umidade. Os escrivães acham que é para os mortos.
 ---
