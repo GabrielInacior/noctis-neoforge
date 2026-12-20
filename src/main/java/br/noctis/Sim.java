@@ -40,11 +40,17 @@ final class Sim {
   /** A world like a real one, seeded. */
   static WorldBrain world(long seed) {
     var b = new WorldBrain();
+    populate(b, seed, null);
+    return b;
+  }
+
+  /** Settles the nine factions in {@code b}; with {@code only} set, every settlement is put in that dimension (a preview scene stands in one world). */
+  static void populate(WorldBrain b, long seed, net.minecraft.resources.Identifier only) {
     var rng = new SplittableRandom(seed);
     for (int f = 0; f < F; f++) {
       var sites = new ArrayList<String>();
       for (var e : WorldBrain.SITES.entrySet()) if (e.getValue().faction() == f) sites.add(e.getKey());
-      var id = switch (HOME[f][0]) {
+      var id = only != null ? only : switch (HOME[f][0]) {
         case 1 -> LIMIAR;
         case 2 -> GEHENA;
         default -> OVERWORLD;
@@ -59,7 +65,6 @@ final class Sim {
         b.settle(f, id, site, x, 64, z, 20 + info.tier() * 12, info.tier(), 0);
       }
     }
-    return b;
   }
 
   /** What one run found. */
@@ -192,6 +197,8 @@ final class Sim {
         if (Economy.get(b.factions[f], g) > res * 6 + 50) rep.failures.add("faction " + Denizens.FACTIONS[f].id() + " hoards " + Realm.GOOD[g] + ": " + Economy.get(b.factions[f], g) + " against a reserve of " + (int) res);
       }
     }
+    // a line about two factions is never about one
+    for (var c : r.chronicle) if (c.kind().template.contains("%2$s") && c.a() == c.b()) rep.failures.add("a chronicle line pits a faction against itself: " + c.kind() + " " + c.a());
     // events: some stories, not a flood
     if (days >= 30 && (rep.eventsPerDay < 0.5 || rep.eventsPerDay > 12)) rep.failures.add("events per day " + String.format(Locale.ROOT, "%.2f", rep.eventsPerDay));
     // bounded lists and sane numbers

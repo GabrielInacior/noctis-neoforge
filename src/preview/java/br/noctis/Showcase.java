@@ -42,6 +42,10 @@ final class Showcase {
       NemesisShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("realm")) {
+      RealmShowcase.tick(mc, time);
+      return;
+    }
     mc.options.hideGui = mode.equals("bosses");
     if(mode.equals("review")){
       if(time<242)feeding(mc,time);

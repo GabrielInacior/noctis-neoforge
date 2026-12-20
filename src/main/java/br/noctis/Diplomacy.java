@@ -304,7 +304,8 @@ final class Diplomacy {
         if (t != null && t.kind <= ACCORD) t.strikes++;
         if (t != null && t.strikes >= 3 && t.kind == TRUCE) {
           // a truce that three incidents have worn out ends, and the one that gave the last offence is the breaker
-          r.write(now, Ch.TREATY_BROKEN, r.rnd(2) == 0 ? a : c, r.rnd(2) == 0 ? c : a, -1, 0, 0, 0, "");
+          int breaker = r.rnd(2) == 0 ? a : c;
+          r.write(now, Ch.TREATY_BROKEN, breaker, breaker == a ? c : a, -1, 0, 0, 0, "");
           r.count(Realm.Stat.BREACHES);
           r.treaties.remove(t);
           relax(r, b, a, c, now);

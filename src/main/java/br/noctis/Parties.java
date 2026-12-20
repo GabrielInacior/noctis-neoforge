@@ -39,6 +39,7 @@ final class Parties {
   private Parties() {}
 
   static final int CARAVAN = 0, WARBAND = 1, RELIEF = 2;
+  private static final String GUARD = T.n("Caravan Guard"), SOLDIER = T.n("Relief Soldier"), HOST = T.n("War Host");
   static final String[] KIND_NAME = {T.n("Caravan"), T.n("War host"), T.n("Relief column")};
   /** Blocks per tick: a loaded cart, a host with its train, a column in a hurry. */
   static final double[] SPEED = {0.10, 0.075, 0.13};
@@ -425,7 +426,7 @@ final class Parties {
         if (g != null) {
           var tag = g.getPersistentData();
           tag.putInt("noctisFaction", p.faction);
-          g.setCustomName(T.tr("%s §7• %s", Denizens.FACTIONS[p.faction].title(), T.tr(merchant ? "Caravan Guard" : p.kind == RELIEF ? "Relief Soldier" : "War Host")));
+          g.setCustomName(T.tr("%s §7• %s", Denizens.FACTIONS[p.faction].title(), T.tr(merchant ? GUARD : p.kind == RELIEF ? SOLDIER : HOST)));
           if (merchant || p.kind == RELIEF) {
             tag.putInt("noctisGuard", 1);
             tag.putIntArray("noctisPost", new int[] {pos.getX(), pos.getY(), pos.getZ()});

@@ -36,7 +36,8 @@ final class ClansScreen extends Screen {
   private Pages pages;
   int tab;
   String selected = "";
-  private int scroll, scrollMax, age;
+  int scroll;
+  private int scrollMax, age;
   private int pact;
   // layout
   private int x0, y0, w, h, rail, cx, cy, cw, ch;

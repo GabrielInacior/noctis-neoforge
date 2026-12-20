@@ -213,12 +213,18 @@ final class RealmNet {
     return have < 0.25f * res ? 0 : have < 0.7f * res ? 1 : have < 1.6f * res ? 2 : 3;
   }
 
+  /** A settlement by its name and its place: two of one faction are often the same kind of site. */
+  private static Component named(WorldBrain.Settlement s) {
+    return Component.empty().append(T.tr(WorldBrain.siteName(s.site))).append(Component.literal(" (" + s.x + ", " + s.z + ")"));
+  }
+
   static Snap snap(ServerPlayer p) {
     if (!(p.level() instanceof net.minecraft.server.level.ServerLevel l)) return null;
     var server = l.getServer();
     var b = WorldBrain.get(server);
     var r = Realm.book(server);
-    long now = l.getGameTime();
+    // the realm's own clock is never behind the game's; a preview scene that simulated a past may be ahead of it
+    long now = Math.max(l.getGameTime(), r.clock);
     var dim = l.dimension().identifier();
     int d = b.dimIfKnown(dim);
     int cx = p.getBlockX() >> WorldBrain.CELL_SHIFT, cz = p.getBlockZ() >> WorldBrain.CELL_SHIFT;
@@ -243,11 +249,11 @@ final class RealmNet {
     var treaties = new ArrayList<Treaty>();
     for (var t : r.treaties) if (treaties.size() < 40) treaties.add(new Treaty(t.kind, t.a, t.b, (int) Math.max(0, (t.expires - now) / Realm.DAY), t.good));
     var wars = new ArrayList<War>();
-    for (var w : r.wars) if (wars.size() < 16) wars.add(new War(w.a, w.b, w.goal, w.score, (int) ((now - w.start) / Realm.DAY)));
+    for (var w : r.wars) if (wars.size() < 16) wars.add(new War(w.a, w.b, w.goal, w.score, (int) Math.max(0, (now - w.start) / Realm.DAY)));
     var sieges = new ArrayList<Siege>();
     for (var s : r.sieges) {
       var t = b.settlements.get(s.target);
-      if (t != null && sieges.size() < 16) sieges.add(new Siege(s.attacker, s.defender, T.tr(WorldBrain.siteName(t.site)), s.phase, s.force, s.held));
+      if (t != null && sieges.size() < 16) sieges.add(new Siege(s.attacker, s.defender, named(t), s.phase, s.force, s.held));
     }
     var parties = new ArrayList<Party>();
     for (var pt : r.parties) {
@@ -255,7 +261,7 @@ final class RealmNet {
       var from = b.settlements.get(pt.from);
       var to = b.settlements.get(pt.to);
       int[] at = pt.where();
-      parties.add(new Party(pt.kind, pt.faction, at[0], at[1], from == null ? Component.empty() : T.tr(WorldBrain.siteName(from.site)), to == null ? Component.empty() : T.tr(WorldBrain.siteName(to.site)), (int) (pt.at * 100)));
+      parties.add(new Party(pt.kind, pt.faction, at[0], at[1], from == null ? Component.empty() : named(from), to == null ? Component.empty() : named(to), (int) (pt.at * 100)));
     }
     var marks = new ArrayList<Mark>();
     for (var s : b.settlements.values()) {

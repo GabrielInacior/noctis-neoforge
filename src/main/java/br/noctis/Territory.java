@@ -71,7 +71,7 @@ final class Territory {
   }
 
   /** Smoke over a settlement that burns, a column over one that is besieged. */
-  private static void smoke(ServerLevel l, WorldBrain b, ServerPlayer p) {
+  static void smoke(ServerLevel l, WorldBrain b, ServerPlayer p) {
     int d = b.dimIfKnown(l.dimension().identifier());
     if (d < 0) return;
     for (var s : b.settlements.values()) {
