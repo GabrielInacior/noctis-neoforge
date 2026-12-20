@@ -1,3 +1,76 @@
 {
- "rooms": []
+ "rooms": [
+  {
+   "kind": "cave_moot",
+   "x1": 48,
+   "z1": 34,
+   "x2": 76,
+   "z2": 58,
+   "y1": 40,
+   "y2": 47,
+   "pieces": 27,
+   "asked": 27,
+   "undone": 0
+  },
+  {
+   "kind": "cave_whelping",
+   "x1": 18,
+   "z1": 29,
+   "x2": 42,
+   "z2": 51,
+   "y1": 35,
+   "y2": 41,
+   "pieces": 27,
+   "asked": 27,
+   "undone": 0
+  },
+  {
+   "kind": "cave_larder",
+   "x1": 82,
+   "z1": 30,
+   "x2": 106,
+   "z2": 54,
+   "y1": 32,
+   "y2": 39,
+   "pieces": 20,
+   "asked": 20,
+   "undone": 0
+  },
+  {
+   "kind": "cave_pool",
+   "x1": 19,
+   "z1": 74,
+   "x2": 45,
+   "z2": 98,
+   "y1": 22,
+   "y2": 29,
+   "pieces": 30,
+   "asked": 30,
+   "undone": 0
+  },
+  {
+   "kind": "cave_hoard",
+   "x1": 80,
+   "z1": 76,
+   "x2": 104,
+   "z2": 100,
+   "y1": 20,
+   "y2": 27,
+   "pieces": 27,
+   "asked": 27,
+   "undone": 0
+  },
+  {
+   "kind": "hoard_vault",
+   "x1": 53,
+   "z1": 113,
+   "x2": 71,
+   "z2": 121,
+   "y1": 6,
+   "y2": 12,
+   "pieces": 16,
+   "asked": 17,
+   "undone": 1
+  }
+ ]
 }
