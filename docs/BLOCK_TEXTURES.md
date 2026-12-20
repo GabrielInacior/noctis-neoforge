@@ -326,3 +326,18 @@ Still weak: see CHANGELOG round 12d.
 | bjorn_court_wood | vertical staves, butt joints, grain streaks | dark_oak_planks |
 
 Sheets: `docs/gallery/round12-court-inlays-before-after-a.png`, `...-b.png`, `round12-court-fittings-before-after.png`; in game `round12-court-ingame-1..3.png`. Still weak: strigoi, vesper (at 1:1), nightblade (thin blades), thornhide (no thorns), bjorn_court_wood. The other ten court metals were looked at and left alone; draugr_court_metal and strigoi_court_metal are weak.
+
+## Round 14 (20/12/2026): blocks that join (Implemented, Measured, Observed on sheets and in game)
+
+Owner: vanilla blocks have no frame when placed side by side, they connect. The audit (`tools/tex_edges.py`) shows 154 of 595 opaque faces framed (dark or bright outer ring, or a jump across the wrap); `tools/tex_uses.py` tells which of them cover a full block face. The rules used for the redraws: the outer pixel ring has the same tone family as the inside, the pattern period divides 16 (so it runs on across the edge), and each society or material keeps its own motif.
+
+| face(s) | what changed | vanilla beside it |
+|---|---|---|
+| 12 `*_court_inlay` | no edge line and bevel ring; field to the edge with a faint diamond lattice (period 8) that skips a one pixel halo round the motif; motifs unchanged | blue_glazed_terracotta (patterns that tile) |
+| 8 `salon_*_carpet` | bordered rug to repeating weave pattern, one motif per city | white_wool, carpets |
+| `vesper_`, `dawn_`, `frost_`, `bjorn_hall_rug` | bordered runner to period 16 pattern (diamond in diamond, eight-point star, snow crystal, wolf teeth) | wool |
+| 8 `salon_*_books` | spines laid again to fill 16 columns, shelf boards kept | bookshelf (books run on) |
+| bloodstone_block, sunstone_block | cut pyramids (period 8) and ripples (diamonds from the tile centre) instead of four bevelled tiles in a dark frame | diamond_block, amethyst_block |
+| vesper_lamp, pact_altar, blood_press, runeforge_top/side, vesper_tracery | framed icon tiles to continuous patterns (slats and rungs, gem lattice, boards and straps, rune on plain stone, tracery web) | glowstone, shroomlight, crying_obsidian |
+
+Sheets: `docs/gallery/round14-court-inlays-before-after.png`, `round14-carpets-before-after.png`, `round14-library-walls-before-after.png`, `round14-gems-lamps-before-after.png`; in game `round14-ingame-walls.png`, `-carpets.png`, `-library-tracery.png`, `-inlays-runners.png` (view mirrored). Left alone and why: see the Round 14 entry in CHANGELOG.md. Note that vanilla's own gem blocks (diamond, emerald, lapis, redstone) and polished stones keep a bevel; the target was Noctis's dark or boxed rings, not a bevel in the face's own hue.

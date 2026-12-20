@@ -6,7 +6,7 @@ For every opaque 16x16 block texture it reports
   seam  - mean jump across the wrap (col 15 to col 0, row 15 to row 0) over the mean inner step (vanilla planks 1.8, bricks 2.5, stone 2.3)
 A texture is FRAMED when ring is outside 0.80..1.25 or seam is above 3.2. Log ends and glass keep a deliberate ring and are listed as EXEMPT.
 
-    python tools/tex_edges.py [--family NAME] [--worst N] [--sheet OUT.png [--k TILES] [--z ZOOM] name ...]    (v:stone = the vanilla texture from NOCTIS_VANILLA)
+    python tools/tex_edges.py [--family NAME] [--worst N] [--sheet OUT.png [--k TILES] [--z ZOOM] name ...] [--before OLDDIR OUT.png name ...]    (v:stone = the vanilla texture from NOCTIS_VANILLA)
 """
 import csv
 import sys
@@ -85,8 +85,39 @@ def sheet(names, out, k=2, z=3, root=BLOCK):
     S.save(out)
 
 
+def tiled(path, k, z):
+    im = Image.open(path).convert("RGBA")
+    t = Image.new("RGBA", (16 * k, 16 * k))
+    for a in range(k):
+        for b in range(k):
+            t.paste(im, (a * 16, b * 16))
+    return t.resize((16 * k * z, 16 * k * z), Image.NEAREST)
+
+
+def before_after(names, out, before, k=3, z=3, root=BLOCK, cols=2):
+    """Pairs of before | now (each tiled k x k), `cols` pairs per row, so the grid effect is the thing you see."""
+    c = 16 * k * z
+    pw, ph = 2 * c + 24, c + 20
+    rows = (len(names) + cols - 1) // cols
+    S = Image.new("RGB", (cols * (pw + 10) + 4, rows * ph + 4), (28, 28, 34))
+    d = ImageDraw.Draw(S)
+    for i, n in enumerate(names):
+        x, y = 4 + (i % cols) * (pw + 10), 4 + (i // cols) * ph
+        d.text((x, y), f"{n}   before | now", fill=(255, 220, 120))
+        S.paste(tiled(Path(before) / f"{n}.png", k, z), (x, y + 14))
+        S.paste(tiled(Path(root) / f"{n}.png", k, z), (x + c + 12, y + 14))
+    S.save(out)
+
+
 def main():
     a = sys.argv[1:]
+    if "--before" in a:       # --before OLDDIR OUT.png [--k N --z N] name ...
+        i = a.index("--before")
+        k = int(a[a.index("--k") + 1]) if "--k" in a else 3
+        z = int(a[a.index("--z") + 1]) if "--z" in a else 3
+        names = [x for j, x in enumerate(a[i + 3:], i + 3) if not x.startswith("--") and a[j - 1] not in ("--k", "--z", "--cols")]
+        before_after(names, a[i + 2], a[i + 1], k=k, z=z, cols=int(a[a.index('--cols') + 1]) if '--cols' in a else 2)
+        return
     if "--sheet" in a:
         i = a.index("--sheet")
         k = int(a[a.index("--k") + 1]) if "--k" in a else 2
