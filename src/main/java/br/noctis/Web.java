@@ -93,6 +93,12 @@ final class Web {
   static final List<Set<Integer>> LINKS = new ArrayList<>();
   /** Nodes that must all be taken before a node can be (besides touching a taken one): the talent prerequisites. */
   static final java.util.Map<Integer, int[]> REQ = new java.util.HashMap<>();
+  private static final int[] NONE = {};
+
+  /** The prerequisites of a node (a shared empty array when it has none: asked for every node on every frame). */
+  static int[] req(int id) {
+    return REQ.getOrDefault(id, NONE);
+  }
   static final String[] SPOKES = {T.n("Vitality"), T.n("Might"), T.n("Precision"), T.n("Arcana"), T.n("Guard"), T.n("Shadow")};
   static final int[] SPOKE_HUE = {0xe0354f, 0xff8a1e, 0xffd84a, 0xa76bff, 0x7fa8d8, 0x58e0a0};
   static final Stat[][] THEME = {
@@ -253,7 +259,7 @@ final class Web {
     };
   }
 
-  static final java.util.Map<Integer, int[]> ASSIGN = new java.util.HashMap<>();
+  static final java.util.Map<Integer, int[]> ASSIGN = new java.util.concurrent.ConcurrentHashMap<>();
 
   /** Blood Level bands of the five seal depths: an art sits at the depth whose band holds its level. */
   static final int[] SEAL_FROM = {1, 9, 18, 28, 41};
@@ -559,11 +565,15 @@ final class Web {
     boolean touches = false;
     for (int n : LINKS.get(id)) touches |= has(bits, n);
     if (!touches || level(p) < gate(p, id)) return false;
-    for (int r : REQ.getOrDefault(id, new int[0])) if (!has(bits, r)) return false;
+    for (int r : req(id)) if (!has(bits, r)) return false;
+    var tiers = totals(p).tier;
     bits[id >> 6] |= 1L << (id & 63);
     data(p).putLongArray("web", bits);
     if (TALENT_OF.containsKey(id)) put(p, "tree", talents(bits));
     if (SLOT_OF.containsKey(id)) Arts.sync(p);
+    var now = totals(p).tier;
+    for (int s = 0; s < 6; s++)
+      if (now[s] > tiers[s]) say(p, T.tr("§6Calling awakened • %s: %s", T.tr(SPOKES[s]), T.tr(Callings.name(s, now[s]))));
     p.level().playSound(null, p.blockPosition(), Sounds.get("ui.web_take"), SoundSource.PLAYERS, .7f, 1);
     if (NODES.get(id).kind == Kind.KEYSTONE) Deeds.award(p, "keystone");
     apply(p);
@@ -589,6 +599,11 @@ final class Web {
     for (int k = 0; k < SLOTS; k++) if (slots[k] == innate) grant(p, SLOT_NODE[k]);
   }
 
+  /** Ticks to wait between respecs: a few seconds while the character is learning (Blood Level 10 or less), then a minute that grows by six seconds a level, ten minutes at the cap. */
+  static int respecCooldown(int level) {
+    return level <= 10 ? 100 : Math.min(12000, 1200 + 120 * (level - 10));
+  }
+
   static void reset(ServerPlayer p) {
     data(p).putLongArray("web", new long[] {1});
     put(p, "tree", 0);
@@ -600,13 +615,48 @@ final class Web {
 
   // ------------------------------------------------------------------ effects
 
-  static double stat(Player p, Stat stat) {
+  /** Everything a set of nodes gives, summed once: the stat totals, the nodes taken on each spoke and the tier of each Calling. */
+  record Totals(long[] bits, double[] stat, int[] spoke, int[] tier) {}
+
+  private static final java.util.Map<java.util.UUID, Totals> TOTALS = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Totals of a set of nodes, not cached (the screen uses it for the nodes the server synced). */
+  static Totals totals(long[] bits) {
+    var stat = new double[Stat.values().length];
+    var spoke = new int[6];
+    for (var n : NODES) {
+      if (!has(bits, n.id)) continue;
+      for (int i = 0; i < n.stats.length; i++) stat[n.stats[i].ordinal()] += n.values[i];
+      if (n.spoke >= 0 && n.spoke < 6 && (n.kind == Kind.MINOR || n.kind == Kind.NOTABLE || n.kind == Kind.KEYSTONE || n.kind == Kind.BOON)) spoke[n.spoke]++;
+    }
+    var tier = new int[6];
+    for (int s = 0; s < 6; s++) tier[s] = Callings.tierOf(spoke[s]);
+    return new Totals(bits, stat, spoke, tier);
+  }
+
+  /** Totals of a player, kept until the nodes change: a hit reads half a dozen stats. */
+  static Totals totals(Player p) {
     long[] bits = bits(p);
-    double sum = 0;
-    for (var n : NODES)
-      if (has(bits, n.id))
-        for (int i = 0; i < n.stats.length; i++) if (n.stats[i] == stat) sum += n.values[i];
-    return sum;
+    var t = TOTALS.get(p.getUUID());
+    if (t != null && java.util.Arrays.equals(t.bits, bits)) return t;
+    t = totals(bits);
+    TOTALS.put(p.getUUID(), t);
+    return t;
+  }
+
+  static double stat(Player p, Stat stat) {
+    double v = totals(p).stat[stat.ordinal()];
+    if (!(p instanceof ServerPlayer)) return v;
+    return switch (stat) {
+      case KNOCKBACK -> v + Callings.knockback(p);
+      case ARMOR -> Callings.armor(p, v);
+      case SPEED -> v + Callings.speed(p);
+      case LIFESTEAL -> v + Callings.lifesteal(p);
+      case COOLDOWN -> v + Callings.cooldown(p);
+      case ENERGY_REGEN -> v + Callings.energy(p);
+      case CRIT_CHANCE -> v + Callings.crit(p);
+      default -> v;
+    };
   }
 
   static boolean keystone(Player p, int spoke) {
@@ -635,6 +685,7 @@ final class Web {
     bus.addListener(Web::outgoing);
     bus.addListener(Web::incoming);
     bus.addListener(Web::dealt);
+    bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> TOTALS.remove(e.getEntity().getUUID()));
   }
 
   static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect(String id) {
@@ -658,7 +709,7 @@ final class Web {
     if (p.tickCount % 20 == 9) {
       apply(p);
       boons(p);
-      double regen = stat(p, Stat.REGEN);
+      double regen = Callings.regen(p, stat(p, Stat.REGEN));
       if (regen > 0 && p.getHealth() < p.getMaxHealth()) p.heal((float) regen);
     }
     if (keystone(p, 0) && p.getHealth() < p.getMaxHealth() * .2f && !active(p, "undying")) {
@@ -689,11 +740,15 @@ final class Web {
       p.level().sendParticles(ParticleTypes.CRIT, target.getX(), target.getEyeY(), target.getZ(), 10, .3, .3, .3, .3);
     }
     if (keystone(p, 1) && target.getHealth() < target.getMaxHealth() * .3f) amount *= 1.5f;
+    amount = Callings.damage(p, target, amount, art, ranged, crit);
     e.setAmount(amount);
   }
 
   static void incoming(LivingIncomingDamageEvent e) {
-    if (e.getEntity() instanceof ServerPlayer p && keystone(p, 4)) e.setAmount(e.getAmount() * .75f);
+    if (!(e.getEntity() instanceof ServerPlayer p) || get(p, "path") == 0) return;
+    float amount = e.getAmount();
+    if (keystone(p, 4)) amount *= .75f;
+    e.setAmount(Callings.taken(p, e.getSource(), amount));
   }
 
   static void dealt(LivingDamageEvent.Post e) {
@@ -703,6 +758,7 @@ final class Web {
   }
 
   static void killed(ServerPlayer p) {
+    Callings.killed(p);
     if (keystone(p, 5)) {
       data(p).putLong("bloodrush", now(p) + 80);
       buff(p, MobEffects.SPEED, 80, 1);

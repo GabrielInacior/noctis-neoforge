@@ -236,6 +236,30 @@ final class WebTest {
       var back = Web.Sync.CODEC.decode(buf);
       test.assertTrue(buf.readableBytes() == 0 && back.level() == sync.level() && java.util.Arrays.equals(back.bits(), sync.bits()) && back.points() == Web.points(reborn), "The web payload round trips and the client counts the same points");
     }
+    // ---- respec: free and quick while learning, slower as the web grows
+    test.assertTrue(Web.respecCooldown(1) == 100 && Web.respecCooldown(10) == 100 && Web.respecCooldown(11) == 1320 && Web.respecCooldown(100) == 12000, "Respec cooldown by level");
+    for (int l = 1; l < Web.MAX_LEVEL; l++) test.assertTrue(Web.respecCooldown(l + 1) >= Web.respecCooldown(l), "Respec never gets cheaper with level");
+
+    // ---- the Callings: a spoke leaned on gives rules, and the totals follow the nodes
+    {
+      test.assertTrue(Callings.FROM[0] < Callings.FROM[1] && Callings.FROM[1] < Callings.FROM[2], "Calling thresholds rise");
+      test.assertTrue(Callings.tierOf(Callings.FROM[0] - 1) == 0 && Callings.tierOf(Callings.FROM[0]) == 1 && Callings.tierOf(Callings.FROM[2]) == 3 && Callings.tierOf(500) == 3, "Calling tiers from counts");
+      for (int s = 0; s < 6; s++)
+        for (int t = 1; t <= 3; t++) test.assertTrue(!Callings.name(s, t).isEmpty() && !Callings.text(s, t).isEmpty(), "Every calling has a name and a text");
+      var p = sworn(test, 1, 0, 100);
+      var none = Web.totals(p);
+      test.assertTrue(java.util.Arrays.stream(none.tier()).sum() == 0 && none.stat()[Web.Stat.ARMOR.ordinal()] == 0, "No calling without nodes");
+      double before = Web.stat(p, Web.Stat.ARMOR);
+      for (var n : Web.NODES)
+        if (n.spoke() == 4 && (n.kind() == Web.Kind.MINOR || n.kind() == Web.Kind.NOTABLE || n.kind() == Web.Kind.BOON || n.kind() == Web.Kind.KEYSTONE)) Web.grant(p, n.id());
+      var full = Web.totals(p);
+      test.assertTrue(full.tier()[4] == 3 && full.tier()[1] == 0, "A whole spoke reaches tier 3 and only its own tier");
+      test.assertTrue(Web.stat(p, Web.Stat.ARMOR) > before && Math.abs(Web.stat(p, Web.Stat.ARMOR) - full.stat()[Web.Stat.ARMOR.ordinal()] * 1.12) < 1e-6, "Plate counts the armor of the Web 12 percent more, and the cache follows the nodes");
+      test.assertTrue(Web.stat(p, Web.Stat.KNOCKBACK) == full.stat()[Web.Stat.KNOCKBACK.ordinal()] + 15, "Stance adds knockback resistance");
+      Web.reset(p);
+      test.assertTrue(Web.totals(p).tier()[4] == 0 && Web.stat(p, Web.Stat.ARMOR) == 0, "Reset takes the callings with it");
+      test.assertTrue(Web.stat(p, Web.Stat.KNOCKBACK) == 0, "and the bonus stats");
+    }
     org.slf4j.LoggerFactory.getLogger("noctis").info("[WebTest] curve, gates, 13 builds at five levels, prerequisites, restrictions, clone and payload passed (the full web at the cap took {} nodes)", taken);
   }
 }

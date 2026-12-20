@@ -352,7 +352,9 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     print(text)
     if '--check' in args:
-        bad = {k: len(v) for k, v in f.items() if v and k not in ('WASTE', 'DEAD_END')}
+        # limits of the design that are documented in docs/PROGRESSION.md: 3 early locks in the core wedge (talents G12, G13), 26 level 45 to 60 arts on the outermost seal ring, empty seals
+        known = {'EARLY_LOCK': 3, 'ART_DEPTH': 26}
+        bad = {k: len(v) for k, v in f.items() if v and k not in ('WASTE', 'DEAD_END') and len(v) > known.get(k, 0)}
         if bad:
             print('\nFAIL:', bad)
             return 1

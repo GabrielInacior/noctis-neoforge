@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
+
+- **Implemented and passing:** `WebTest` Callings and respec cases inside the required `pactos` GameTest.
+- **Observed:** captures `docs/gallery/rpg-web-en-*.png` and `rpg-web-pt-*.png` (see CHANGELOG).
+- **To test by a person:** every Calling in a fight (Butcher on a bleeding foe, Momentum over five kills, Oath Thorns against a Zombie and against a player, Night's Edge in a cave, Overcharge above and below half energy); the chat line at each tier; Respec at level 10 and 50 (cooldown, message); the hub tooltip in both languages; two players on a server taking nodes at once; the stat cache after death, relog and dimension change.
+
 ## Blood Web curve and screen (20/12/2026, branch wt/rpg)
 
 - **Implemented and passing (GameTest, required `pactos`):** `WebTest` (see CHANGELOG). All 4 required tests pass. `python tools/web_audit.py build/web_audit.json --check` is the audit after a change of the web.

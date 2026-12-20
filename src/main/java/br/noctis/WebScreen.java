@@ -30,7 +30,7 @@ final class WebScreen extends Screen {
 
   boolean open(int id) {
     if (taken(id)) return false;
-    for (int r : Web.REQ.getOrDefault(id, new int[0])) if (!taken(r)) return false;
+    for (int r : Web.req(id)) if (!taken(r)) return false;
     for (int n : Web.LINKS.get(id)) if (taken(n)) return true;
     return false;
   }
@@ -310,7 +310,7 @@ final class WebScreen extends Screen {
       g.fill(lc - half, 16, lc - half + 2 * half * w.xp() / Math.max(1, w.need()), 19, 0xffe0354f);
     }
     g.fill(0, height - 16, width, height, 0xee100a18);
-    String hint = TC.s("Drag to move  •  Scroll to zoom  •  F whole web  •  R centre  •  S filter  •  B build  •  N next up");
+    String hint = TC.s("Drag  •  Scroll zoom  •  F fit  •  R centre  •  S filter  •  B build  •  N next up");
     if (font.width(hint) > width - 16) hint = font.plainSubstrByWidth(hint, width - 28) + "…";
     g.centeredText(
         font,
@@ -366,6 +366,20 @@ final class WebScreen extends Screen {
               T.tr("Permanent %s", Component.translatable(holder.value().getDescriptionId()).withColor(0x9cdeb2))
                   .withColor(0xffd84a));
       } else if (n.info() != null) lines.add(Component.literal(TC.s(n.info())).withColor(0xffd84a));
+      if (n.spoke() >= 0 && (n.kind() == Web.Kind.MINOR || n.kind() == Web.Kind.NOTABLE || n.kind() == Web.Kind.BOON || n.kind() == Web.Kind.KEYSTONE)) {
+        var tot = Web.totals(web == null ? new long[] {1} : web.bits());
+        int sp = n.spoke(), have = tot.spoke()[sp];
+        if (n.ring() == 0 && n.kind() == Web.Kind.MINOR) {
+          lines.add(Component.literal(TC.s("Calling of %s", TC.s(Web.SPOKES[sp]))).withColor(0xe3ad66));
+          for (int t = 1; t <= 3; t++) {
+            boolean got = tot.tier()[sp] >= t;
+            lines.add(Component.literal(TC.s("%s nodes: %s", Callings.FROM[t - 1], TC.s(Callings.name(sp, t)))).withColor(got ? 0x9cdeb2 : 0xac91a2));
+            for (var part : font.split(Component.literal(TC.s(Callings.text(sp, t))), 220)) lines.add(Component.literal(toText(part)).withColor(got ? 0xd3c1bf : 0x8a7a8a));
+          }
+        } else if (tot.tier()[sp] < 3) {
+          lines.add(Component.literal(TC.s("Calling of %s: %s of %s nodes", TC.s(Web.SPOKES[sp]), have, Callings.FROM[tot.tier()[sp]])).withColor(0xac91a2));
+        }
+      }
       var why = reason(n.id());
       lines.add(why != null ? why : Component.literal(TC.s("Click to take")).withColor(0xffd27a));
       g.setComponentTooltipForNextFrame(font, lines, mx, my);
@@ -503,19 +517,35 @@ final class WebScreen extends Screen {
 
   static final int FOG_LEVELS = 12;
 
-  /** What blocks a node, or null when it can be taken now. */
-  Component reason(int id) {
-    var w = web;
+  static final int OK = 0, TAKEN = 1, EMPTY = 2, LEVEL = 3, FIRST = 4, LINK = 5, POINTS = 6;
+
+  /** Why a node cannot be taken, as a code (no allocation: the map and the next-up list ask this for every node). */
+  int block(int id) {
+    if (taken(id)) return TAKEN;
     int need = gate(id);
-    if (taken(id)) return Component.literal(TC.s("Taken")).withColor(0x9cdeb2);
-    var n = Web.NODES.get(id);
-    if (n.kind() == Web.Kind.ART && Web.artOf(id, pact(), line()) < 0)
-      return Component.literal(TC.s("Nothing is bound to this seal for your blood")).withColor(0x8a7a8a);
-    if (need != Integer.MAX_VALUE && level() < need) return Component.literal(TC.s("Needs Blood Level %s", need)).withColor(0xe0354f);
-    for (int r : Web.REQ.getOrDefault(id, new int[0])) if (!taken(r)) return Component.literal(TC.s("Take %s first", title(r))).withColor(0xe0354f);
-    if (!open(id)) return Component.literal(TC.s("Not connected: take a node beside it first")).withColor(0x8a7a8a);
-    if (w == null || w.points() <= 0) return Component.literal(TC.s("No points left")).withColor(0x8a7a8a);
-    return null;
+    if (need == Integer.MAX_VALUE) return EMPTY;
+    if (level() < need) return LEVEL;
+    for (int r : Web.req(id)) if (!taken(r)) return FIRST;
+    if (!open(id)) return LINK;
+    var w = web;
+    return w == null || w.points() <= 0 ? POINTS : OK;
+  }
+
+  /** What blocks a node, or null when it can be taken now. Builds text: used for the tooltip of one node. */
+  Component reason(int id) {
+    int code = block(id);
+    return switch (code) {
+      case OK -> null;
+      case TAKEN -> Component.literal(TC.s("Taken")).withColor(0x9cdeb2);
+      case EMPTY -> Component.literal(TC.s("Nothing is bound to this seal for your blood")).withColor(0x8a7a8a);
+      case LEVEL -> Component.literal(TC.s("Needs Blood Level %s", gate(id))).withColor(0xe0354f);
+      case FIRST -> {
+        for (int r : Web.req(id)) if (!taken(r)) yield Component.literal(TC.s("Take %s first", title(r))).withColor(0xe0354f);
+        yield null;
+      }
+      case LINK -> Component.literal(TC.s("Not connected: take a node beside it first")).withColor(0x8a7a8a);
+      default -> Component.literal(TC.s("No points left")).withColor(0x8a7a8a);
+    };
   }
 
   /** Name of a node for messages. */
@@ -529,16 +559,22 @@ final class WebScreen extends Screen {
     return n.name() != null ? TC.s(n.name()) : TC.s("Minor Node");
   }
 
-  /** Takeable now: open, level reached, prerequisites met, something on the seal. */
+  /** Takeable now: open, level reached, prerequisites met, something on the seal, a point to spend. */
   boolean takeable(int id) {
-    return reason(id) == null;
+    return block(id) == OK;
+  }
+
+  /** A node the player could take if there were points. Next up shows these. */
+  boolean reachable(int id) {
+    int code = block(id);
+    return code == OK || code == POINTS;
   }
 
   /** The nodes worth taking next, best first: seals, talents and powers, then notables, keystones and boons, then stat nodes of the filter. */
   List<Integer> nextUp() {
     if (nextCache != null) return nextCache;
     var out = new ArrayList<Integer>();
-    for (var n : Web.NODES) if (n.id() > 0 && takeable(n.id())) out.add(n.id());
+    for (var n : Web.NODES) if (n.id() > 0 && !taken(n.id()) && reachable(n.id())) out.add(n.id());
     out.sort(Comparator.comparingInt((Integer id) -> -priority(id)).thenComparingInt(id -> dist[id]).thenComparingInt(id -> id));
     nextCache = out.size() > 5 ? new ArrayList<>(out.subList(0, 5)) : out;
     return nextCache;
@@ -586,7 +622,7 @@ final class WebScreen extends Screen {
     if (next.contains(id)) {
       float pulse = .55f + .45f * (float) Math.sin(System.currentTimeMillis() / 260.0);
       ring(g, x, y, r, ((int) (pulse * 255) << 24) | 0xffd27a);
-    } else if (!taken(id) && open(id) && zoom >= .7 && level() < gate(id) && gate(id) != Integer.MAX_VALUE && Web.REQ.getOrDefault(id, new int[0]).length == 0) {
+    } else if (!taken(id) && open(id) && zoom >= .7 && level() < gate(id) && gate(id) != Integer.MAX_VALUE && Web.req(id).length == 0) {
       g.centeredText(font, Component.literal(TC.s("Lv %s", gate(id))), x, y + size / 2 + 2, 0xffb0485a);
     }
   }
@@ -602,46 +638,51 @@ final class WebScreen extends Screen {
 
   /** The totals of every taken node: what the character is made of. */
   void drawSummary(GuiGraphicsExtractor g, int points) {
-    var totals = new double[Web.Stat.values().length];
-    int[] spoke = new int[6];
+    var tot = Web.totals(web == null ? new long[] {1} : web.bits());
     int taken = 0, keys = 0, arts = 0, boons = 0;
     for (var n : Web.NODES) {
       if (n.id() == 0 || !taken(n.id())) continue;
       taken++;
-      if (n.spoke() >= 0 && n.kind() != Web.Kind.ART) spoke[n.spoke()]++;
       if (n.kind() == Web.Kind.KEYSTONE) keys++;
       if (n.kind() == Web.Kind.ART) arts++;
       if (n.kind() == Web.Kind.BOON) boons++;
-      for (int i = 0; i < n.stats().length; i++) totals[n.stats()[i].ordinal()] += n.values()[i];
     }
-    var lines = new ArrayList<String>();
-    lines.add(TC.s("Your build"));
-    lines.add(TC.s("%s nodes  •  %s arts  •  %s keystones  •  %s boons", taken, arts, keys, boons));
-    var lean = new StringBuilder();
-    for (int s = 0; s < 6; s++) if (spoke[s] > 0) lean.append(lean.length() > 0 ? "  " : "").append(TC.s(Web.SPOKES[s])).append(' ').append(spoke[s]);
-    lines.add(lean.length() == 0 ? TC.s("No spoke yet") : lean.toString());
+    var head = new ArrayList<String>();
+    head.add(TC.s("Your build"));
+    head.add(TC.s("%s nodes  •  %s arts  •  %s keystones  •  %s boons", taken, arts, keys, boons));
+    var callings = Callings.lines(tot.tier());
+    if (callings.isEmpty()) head.add(TC.s("No calling yet: take %s nodes of one spoke", Callings.FROM[0]));
+    else head.addAll(callings);
+    int lead = -1;
+    for (int s = 0; s < 6; s++) if (tot.tier()[s] < 3 && (lead < 0 || tot.spoke()[s] > tot.spoke()[lead])) lead = s;
+    if (lead >= 0)
+      head.add(TC.s("%s: %s of %s nodes to %s", TC.s(Web.SPOKES[lead]), tot.spoke()[lead], Callings.FROM[tot.tier()[lead]], TC.s(Callings.name(lead, tot.tier()[lead] + 1))));
+    var stats = new ArrayList<String>();
     for (var st : Web.Stat.values()) {
-      double v = totals[st.ordinal()];
-      if (v > 0) lines.add(TC.s(st.label) + ": +" + number(v) + st.unit);
+      double v = tot.stat()[st.ordinal()];
+      if (v > 0) stats.add(TC.s(st.label) + " +" + number(v) + st.unit);
     }
-    lines.add(points > 0 ? TC.s("%s points to spend", points) : TC.s("No points to spend"));
-    int w = 0;
-    for (var l : lines) w = Math.max(w, font.width(l));
-    w += 16;
-    int h = lines.size() * 10 + 10, x = width - w - 8, y = 32;
+    int colW = 0, headW = 0;
+    for (var l : stats) colW = Math.max(colW, font.width(l));
+    for (var l : head) headW = Math.max(headW, font.width(l));
+    int cols = stats.size() > 6 ? 2 : 1, rows = (stats.size() + cols - 1) / cols;
+    int w = Math.max(headW, cols * colW + (cols - 1) * 12) + 16;
+    int h = (head.size() + rows + 1) * 10 + 12, x = width - w - 8, y = 46;
     UiKit.panel(g, pact(), 2, x, y, w, h);
-    int yy = y + 6;
-    for (int i = 0; i < lines.size(); i++) {
-      g.text(font, lines.get(i), x + 8, yy, i == 0 ? 0xffe3ad66 : i < 3 ? 0xffac91a2 : 0xffd3c1bf);
+    int yy = y + 7;
+    for (int i = 0; i < head.size(); i++) {
+      g.text(font, head.get(i), x + 8, yy, i == 0 ? 0xffe3ad66 : 0xffac91a2);
       yy += 10;
     }
+    for (int i = 0; i < stats.size(); i++) g.text(font, stats.get(i), x + 8 + (i / rows) * (colW + 12), yy + (i % rows) * 10, 0xffd3c1bf);
+    g.text(font, points > 0 ? TC.s("%s points to spend", points) : TC.s("No points to spend"), x + 8, yy + rows * 10 + 2, points > 0 ? 0xff9cdeb2 : 0xff8a7a8a);
   }
 
   static String number(double v) {
     return v == Math.rint(v) ? String.valueOf((int) v) : String.format(java.util.Locale.ROOT, "%.2f", v).replaceAll("0+$", "").replaceAll("\\.$", "");
   }
 
-  static final int MAP = 92;
+  static final int MAP = 72;
 
   int mapX() {
     return 8;
@@ -851,7 +892,8 @@ final class WebScreen extends Screen {
   }
 
   void fitMap() {
-    zoom = Math.max(.20, Math.min(1, Math.min((width - 30) / (800.0 + 2 * Web.CORE), (height - 60) / (800.0 + 2 * Web.CORE))));
+    double span = 2 * (Web.radius() - 70) + 50;
+    zoom = Math.max(.20, Math.min(1, Math.min((width - 30) / span, (height - 60) / span)));
     panX = 0;
     panY = -5;
     hover = -1;
