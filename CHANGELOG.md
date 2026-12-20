@@ -1,5 +1,12 @@
 # Changelog
 
+## Dedicated server and two-player pass (20/12/2026, branch wt/server)
+
+- **Implemented:** `NetworkTest` (GameTest, inside `pactos`): byte-exact round trip of the 29 payload shapes of the registrar "10", every server send path for a player with no pact and with a form, hostile and stale `Ask`/`JournalAct`/`Choose`, the clone event, and no duplicated stack in any creative tab. `build.gradle`: optional `-PnoctisUser`, `-PnoctisJoin` (`--quickPlayMultiplayer`) and `-PnoctisGameDir` for the client run, so a client can join a dedicated server and two clients can use two game directories. No game code and no payload changed; the registrar version is unchanged.
+- **Observed** (dedicated server, two real clients, JDK 25, same jar): clean boot (0 ERROR); `/place` of the 81 structures (54 placed here, the rest needs other biomes or dimensions); 87 entity types in three dimensions ticking 500 ticks with 0 errors; login sync, the oath dialogue round trip (`View` and `Choose`), the pact menu, Blood Web, Journal and Art wheel screens, a form and a cast seen by the other player, dimension travel by one player while the other stayed, a talent taken, death and clone; no ERROR or exception in the server or either client. Images: `docs/gallery/server-*.jpg`.
+- **Found, documented, not changed:** `Unprimed heightmap` log noise when `/place` is used on a Grounded structure over full chunks (not in natural generation); 76 `Block-attached entity at invalid position: null` lines per `crimson_castle` (the frames are fine afterwards); `/locate` of rare size-6 structures stalls the server thread for up to 145 s and a session with several of them plus a placement sweep exhausted an 8 GB heap. Details and numbers in `docs/TESTING.md`.
+- **Not done:** vanilla client, LAN, a third player, long soak, the remaining 27 structures in their own dimensions.
+
 ## The Compact, Phase 6: the hunter Seats (19/12/2026, branch wt/lore6)
 
 The four hunter Elders are playable Seats, so the hunter Corona can be finished. Each has its own ward, signature attack, voice, rig, egg, Tessera, heirloom and passive, and a different road of friendship.

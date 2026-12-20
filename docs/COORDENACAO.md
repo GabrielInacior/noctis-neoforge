@@ -1,5 +1,13 @@
 # Diário compartilhado de Noctis
 
+## 20/12/2026 · Claude (worktree server) · Servidor dedicado e dois jogadores
+
+- **O que**: primeira passagem do mod em servidor dedicado e com dois clientes reais; `NetworkTest` (GameTest dentro de `pactos`); propriedades opcionais `-PnoctisUser`, `-PnoctisJoin`, `-PnoctisGameDir` em `build.gradle` (só no `runClient`).
+- **Por quê**: ninguém tinha testado multijogador; o registrador de rede é a versão 10 e cliente e servidor precisam do mesmo JAR.
+- **Resultado**: nenhum crash nem dessincronia; só ruído de log (`Unprimed heightmap` com `/place`, `Block-attached entity at invalid position` nos 76 quadros do `crimson_castle`) e o `/locate` de estruturas raras que trava o servidor por minutos. Nada de código do jogo foi alterado. Detalhes, números e o que não foi rodado em `docs/TESTING.md` ("Dedicated server and two-player pass").
+- **Reproduzir**: `./gradlew.bat runGameTestServer`; servidor e clientes como descrito na seção de TESTING.
+- **Onde continuar**: as 27 estruturas que não puderam ser colocadas no teste (outras dimensões), cliente sem mod e LAN, e talvez um perfil do custo de `Grounded` no `/locate`.
+
 ## 19/12/2026 · Claude (worktree lore6) · Compacto, Fase 6: os Assentos dos caçadores (+ resto da Fase 5)
 
 - **O que**: `HunterKit` (guardas de Aldric, Dorcas, Quell e Lamb; três ataques novos; Corte local de Vigias (Dorcas) e Sentinelas (Quell, Lamb)), `Seat`/`SeatText`/`Kin`/`Compact`/`Foundry`/`Eggs`/`Sounds` com os quatro caçadores, três Dread novos (Dorcas, Quell, Lamb) com rigs, vozes e ovos, `LimiarSeats` renomeada para `LodgeSeats` (agora também as três estruturas dos caçadores), cenas `scenes_elder_hunters.py` e quatro Veredictos, `HunterSeatTest`. Resto da Fase 5: cenas de lugar do Limiar ligadas (`REACH_PLACE`), partes soltas dos rigs de Oona/Dagan/Hesper, faixa de chefe do Nemesis, retratos de diálogo, `Compact.ELDERS[12]`.
