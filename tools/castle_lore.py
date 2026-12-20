@@ -216,9 +216,14 @@ BOOKS.update({
 
 
 def keys():
-    """{key: (en, pt)} for everything above."""
+    """{key: (en, pt)} for everything above: the signs that stay on walls, the authored books, the lines and the pages of the volumes (tools/book_lore.py)."""
+    import book_lore
+    src = book_lore.Src('crimson_castle')
+    keep = set(book_lore.labels(src)) if 'crimson_castle' in book_lore.CONVERTED else set(SIGNS)
     out = {}
     for sid, (en, pt) in SIGNS.items():
+        if sid not in keep:
+            continue
         for i, (a, b) in enumerate(zip(en, pt), 1):
             out[f'{PREFIX}sign.{sid}.{i}'] = (a, b)
     for bid, (title, author, pages) in BOOKS.items():
@@ -226,6 +231,8 @@ def keys():
             out[f'{PREFIX}book.{bid}.{i}'] = (a, b)
     for k, (a, b) in LINES.items():
         out[PREFIX + k] = (a, b)
+    if 'crimson_castle' in book_lore.CONVERTED:
+        out.update(book_lore.keys(src))
     return out
 
 

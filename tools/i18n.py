@@ -88,7 +88,7 @@ def main():
  en=load('en_us');changed=0
  for k,v in src.items():
   if en.get(k)!=v:en[k]=v;changed+=1
- stale=[k for k in en if k.startswith('noctis.t.') and k not in src]
+ stale=[k for k in en if (k.startswith('noctis.t.') or (k.startswith('noctis.misc.') and ('.sign.' in k or '.vol.' in k))) and k not in src]    # notices that became pages of books drop out of every language
  if stale and not check:
   for k in stale:del en[k]
   changed+=len(stale)

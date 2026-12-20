@@ -186,7 +186,7 @@ LORE.notes['service'] += ['q_scar', 'q_cold', 'q_bread', 'q_count', 'q_keys', 'q
 LORE.notes['holy'] += ['q_pray', 'q_vigil', 'q_bible', 'q_font', 'q_unwell', 'q_confess']
 LORE.notes['crypt'] += ['q_cry', 'q_water', 'q_keys', 'q_lime', 'q_rope', 'q_confess']
 LORE.notes['living'] += ['q_ledger', 'q_quill', 'q_dust', 'q_copy', 'q_map', 'q_unwell']
-LORE.note_div, LORE.note_cap, LORE.placard_div = 8, 30, 20
+LORE.note_div, LORE.note_cap, LORE.placard_div = 80, 3, 160   # phase 7: lore in books, see tools/book_pass.py
 
 
 LOOT = {

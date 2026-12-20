@@ -19,7 +19,7 @@ class Lore:
         self.sid, self.signs, self.books, self.lines = sid, signs, books, lines or {}
         self.notes = notes or {}
         self.prefix = f'noctis.misc.{sid}.'
-        self.note_div, self.note_cap, self.placard_div = 12, 22, 30      # wall notes = area // note_div (at most note_cap), placards = area // placard_div; a profile may raise the density
+        self.note_div, self.note_cap, self.placard_div = 80, 3, 160      # wall notes = area // note_div (at most note_cap, none in a small room), placards = area // placard_div. Phase 7: the lore lives in books (tools/book_pass.py), a room gets at most a few notices, which the pass then reduces to labels
 
     def sign_keys(self, sid):
         return [f'{self.prefix}sign.{sid}.{i}' for i in range(1, len(self.signs[sid][0]) + 1)]
@@ -31,9 +31,16 @@ class Lore:
         return self.prefix + 'line.' + lid
 
     def keys(self):
+        """Translation keys the game needs: the signs that stay on walls (book_lore.labels), every page of every volume (book_lore.volumes), the authored books and the lines.
+        The other notices exist only as pages of volumes (phase 7: books instead of walls of signs)."""
+        import book_lore
+        src = book_lore.Src(self.sid)
         out = {}
+        keep = set(book_lore.labels(src)) if self.sid in book_lore.CONVERTED else set(self.signs)
         for sid, (en, pt) in self.signs.items():
             assert len(en) <= 4 and len(en) == len(pt), (self.sid, sid)
+            if sid not in keep:
+                continue
             for i, (a, b) in enumerate(zip(en, pt), 1):
                 out[f'{self.prefix}sign.{sid}.{i}'] = (a, b)
         for bid, (title, author, pages) in self.books.items():
@@ -41,6 +48,8 @@ class Lore:
                 out[f'{self.prefix}book.{bid}.{i}'] = (a, b)
         for lid, (a, b) in self.lines.items():
             out[self.prefix + 'line.' + lid] = (a, b)
+        if self.sid in book_lore.CONVERTED:
+            out.update(book_lore.keys(src))
         return out
 
 
@@ -71,8 +80,13 @@ def main():
         if d.get(k) != pt:
             d[k] = pt
             n += 1
+    import castle_lore
+    live = set(ks) | set(castle_lore.keys())
+    stale = [k for k in d if k.startswith('noctis.misc.') and ('.sign.' in k or '.vol.' in k) and k not in live]      # notices that became pages of books
+    for k in stale:
+        del d[k]
     p.write_text(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
-    print(len(ks), 'keys,', n, 'written to pt_br.json')
+    print(len(ks), 'keys,', n, 'written to pt_br.json,', len(stale), 'stale sign/volume keys removed')
 
 
 if __name__ == '__main__':

@@ -3846,6 +3846,15 @@ def cluster(t, r, th, n_=2, elite=False):
 
 
 # ---------------------------------------------------------------- signs: readable clues (plain-string text components in the block entity)
+def secret_hint(t, x, y, z, facing):
+    """The functional sign beside a false wall. It is left out where the wall stands among bookcases (a library already reads as a wall of text, and the hint was repeated in
+    every dungeon): the cracked block, the dripping blood, the candles and the drag marks in the floor still point at the wall (phase 7, books instead of signs)."""
+    shelves = sum(1 for dx in range(-5, 6) for dz in range(-5, 6) for dy in range(0, 3) if 'bookshelf' in (t.at(x + dx, y + dy, z + dz) or ''))
+    if shelves >= 6:
+        return False
+    return wall_sign(t, x, y, z, facing, ['A cold draught', 'creeps from the', 'stone. The dust', 'is trodden here.'])
+
+
 def wall_sign(t, x, y, z, facing, lines, wood='dark_oak'):
     """A wall sign at the air cell (x, y, z) with its back to the full block behind it; four short lines. False when the spot does not fit."""
     dx, dz = DIRS[facing]
@@ -3902,7 +3911,7 @@ def false_wall(t, r, th, depth=4):
         t.put(wx, r.y1 + 1, cz, t.r.choice(CRACK.get(pick(t, th['wall']), ['cracked_stone_bricks'])) if False else 'cracked_stone_bricks' if 'stone' in th['wall'][0] else pick(t, th['wall']))
         t.put(wx, r.y1 + 2, cz, pick(t, th['wall']))
         t.put(wx - 1, r.y1 + 2, cz, st(C('blood_drip'), facing='west'))
-        wall_sign(t, wx - 1, r.y1 + 2, cz - 1, 'west', ['A cold draught', 'creeps from the', 'stone. The dust', 'is trodden here.'])
+        secret_hint(t, wx - 1, r.y1 + 2, cz - 1, 'west')
         t.put(wx - 1, r.y1 + 1, cz + 2, st(C('skull_candles'), facing='west')) if floor_ok(t, wx - 1, r.y1 + 1, cz + 2) else None
         for k, blk in ((1, 'coarse_dirt'), (2, 'gravel'), (3, 'coarse_dirt')):   # drag marks in the floor lead to the false wall, a second candle opposite the first
             if floor_ok(t, wx - k, r.y1 + 1, cz):
@@ -3921,7 +3930,7 @@ def false_wall(t, r, th, depth=4):
         cx = (x1 + x2) // 2
         t.put(cx, r.y1 + 1, wz, 'cracked_stone_bricks' if 'stone' in th['wall'][0] else pick(t, th['wall']))
         t.put(cx, r.y1 + 2, wz - 1, st(C('blood_drip'), facing='north'))
-        wall_sign(t, cx - 1, r.y1 + 2, wz - 1, 'north', ['A cold draught', 'creeps from the', 'stone. The dust', 'is trodden here.'])
+        secret_hint(t, cx - 1, r.y1 + 2, wz - 1, 'north')
         t.put(cx + 2, r.y1 + 1, wz - 1, st(C('skull_candles'), facing='north')) if floor_ok(t, cx + 2, r.y1 + 1, wz - 1) else None
         for k, blk in ((1, 'coarse_dirt'), (2, 'gravel'), (3, 'coarse_dirt')):
             if floor_ok(t, cx, r.y1 + 1, wz - k):

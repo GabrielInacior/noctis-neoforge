@@ -1493,3 +1493,18 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Judge vein_crystal (coral?) and vein_crystal_block (meat?) on a built wall; redraw if they stay weak.
 - [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
 
+
+## Structures phase 7, part A: books instead of signs (20/12/2026)
+
+- [x] Implemented: wall signs reduced to labels (3 to 18 per single template), the notices bound into 99 volumes on lecterns in 23 structures; lang keys of the removed sign texts pruned; `book_pass.py` idempotent (a second run changes nothing: same block set, checked on ember_bastion).
+- [x] Observed (build): `./gradlew.bat build`, `runGameTestServer` ("All 4 required tests passed :)"), jar check 0, `check.py`, `i18n.py`, `i18n_check.py` (pt_br 0 errors), `guide_check.py`, `check_dungeons.py`, `prop_lint.py`, `support_lint.py`, `audit_structures.py` (10 findings, the same 10 as commit 4ddc9681), `waterproof.py` (0 changed).
+- [x] Observed (client, preview scene `castlewalk`): the book of a lectern opened and read in ember_bastion, cinder_palace, blood_cathedral, thorn_court, dawn_chapel, frost_longhouse, vharn_citadel (`docs/gallery/struct-p7-books-1.png`).
+- [ ] Read the same books in a Portuguese client (language set to pt_br); look for a line that overflows a page or a raw key.
+- [ ] Walk each converted building and read one label sign per room: does it say what the room is? Count the lecterns you pass per room.
+- [ ] Lift a book off a lectern: the item name and author are English strings. Decide whether that is acceptable.
+- [ ] Natural generation: a lectern in a natural placement of each structure (rotation), and in multiplayer, two players reading the same lectern.
+- [ ] Judge the book texts: some entries of the phase 6 pools are near duplicates and sit on one page now.
+- [x] Observed (part B): `book_pass` on the six dungeon-engine buildings; `audit_structures.py` 10 findings (the same as 4ddc9681; an intermediate run showed 17 because lecterns stood outside the recorded rooms: fixed by the room filter); `check_dungeons.py` 21 dungeons, 348 templates reachable; `prop_lint`/`support_lint` 0.
+- [ ] Walk a dungeon-engine building with the pass applied (plague_asylum, black_cathedral): is a lectern in each tile with a room? Are the label signs enough to know a ward from a store?
+- [ ] werewolf_den: six volumes (moot, tun2, pool, cask/misc, seat2) have no lectern; decide whether to add the rooms to `tools/rooms_log` or relax the room filter there.
+- [ ] A regeneration with `tools/regen_structure.sh` ends with the pass (new line): run it on one structure in a throw-away tree and check the sign count stays under 25.

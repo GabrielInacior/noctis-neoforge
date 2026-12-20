@@ -236,10 +236,28 @@ def post_cells(g, sx, sy, sz, inside=False):
     return out
 
 
-def purpose_at(furn, x, y, z, r=7):
+def purpose_at(furn, x, y, z, r=7, g=None):
+    """The purpose of the room a notice hangs in: the furniture counted is the furniture the walker can reach from the sign's cell without crossing a wall (a flood fill over the
+    walkable cells of that floor and the one above, within r cells), not everything inside a diamond (phase 7: the old radius read through walls, so a corridor took the pool of
+    the room beyond it). Without a grid it falls back to the old radius."""
+    reach = None
+    if g is not None:
+        reach, todo = {(x, z)}, [(x, z)]
+        while todo:
+            a, c = todo.pop()
+            for da, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (a + da, c + dc)
+                if n in reach or abs(n[0] - x) + abs(n[1] - z) > r:
+                    continue
+                if passable(g, (n[0], y, n[1])) or passable(g, (n[0], y + 1, n[1])):
+                    reach.add(n)
+                    todo.append(n)
     best, bn = 'hall', 0
     for k, pts in furn.items():
-        n = sum(1 for (a, b, c) in pts if abs(a - x) + abs(c - z) <= r and abs(b - y) <= 3)
+        if reach is None:
+            n = sum(1 for (a, b, c) in pts if abs(a - x) + abs(c - z) <= r and abs(b - y) <= 3)
+        else:
+            n = sum(1 for (a, b, c) in pts if abs(b - y) <= 3 and any((a + da, c + dc) in reach for da, dc in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))))
         if n > bn:
             best, bn = k, n
     return best
@@ -351,8 +369,6 @@ def apply(sid, quiet=False):
             purpose = purpose_at(furn, x, y, z)
             ids = list(lore.notes.get(purpose) or lore.notes.get('hall') or next(iter(lore.notes.values())))
             ids += [i for i in lore.notes.get('hall', ()) if i not in ids]          # the building's general voice is always in the pool of a room
-            if purpose == 'hall':                                                   # no furniture nearby: a corridor or a yard takes the general notices of the whole building
-                ids += [i for p in GENERAL for i in lore.notes.get(p, ()) if i not in ids]
             # the least used text of the pool that does not already hang within 14 cells (the same notice twice in one room reads as a mistake); ties are shuffled
             near = [c for c in ids if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))]
             near = near or ids
@@ -392,6 +408,11 @@ def apply(sid, quiet=False):
     GD.save(f, path)
     if not quiet:
         print(f'{sid:22s} removed {removed:3d} earlier, hung {nsign} notices, {len(books)} lecterns and {len(shelves)} shelf stacks ({len(cells)} of {n_all} wall cells reachable)')
+    try:                                                           # phase 7: the notices become labels and books (tools/book_pass.py); the pass is idempotent
+        import book_pass
+        book_pass.apply(sid, quiet=quiet)
+    except ImportError as e:
+        print('  book pass skipped:', e)
     return nsign
 
 

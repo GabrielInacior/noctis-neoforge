@@ -899,3 +899,39 @@ What the run says: every structure was found, placed and had its chunks generate
 **Sunken Cathedral.** Dry vestry: 0 fluid cells in the vestry box at every probe over 8,568 server ticks in a flat world while the nave held 16,594 (the door shut). Readable captures: see `docs/gallery/struct-p6-sunken-readable.png` and the CHANGELOG; under the blood a camera sees fog, drained the notices read.
 
 **Benchmark.** Table in `docs/STRUCTURE_BENCHMARK.md`, section "After phase 6": large buildings 62.2 story carriers per 1000 indoor cells (phase 5 end 61.2), When Dungeons Arise 75.4, Moog's Voyager Structures 61.9; furnishing 355.9 against 128.9 at most for the foreign sets.
+
+## Twentieth batch: structures phase 7 / Part A (20/12/2026): books instead of signs
+
+Owner feedback: signs for lore are clutter, use books. Phases 4 to 6 put 100 to 190 notice signs in each large building. This batch moves the lore to lecterns for the 23 single-file structures and leaves signs as labels. **Implemented and measured** (`python tools/book_census.py`; before = commit 4ddc9681, after = this commit):
+
+| structure | signs before | signs after | volume lecterns | authored lecterns | bookshelves + chiseled |
+|---|---|---|---|---|---|
+| cinder_palace | 190 | 18 | 9 | 2 | 0 |
+| blood_cathedral | 167 | 18 | 9 | 3 | 0 |
+| thorn_court | 160 | 18 | 8 | 3 | 0 |
+| penitent_monastery | 135 | 18 | 8 | 4 | 0 |
+| ember_bastion | 110 | 14 | 6 | 2 | 0 |
+| seraph_gate | 100 | 11 | 6 | 2 | 0 |
+| ashen_warren | 99 | 11 | 7 | 1 | 0 |
+| vharn_citadel | 90 | 10 | 8 | 2 | 0 |
+| frost_longhouse | 86 | 10 | 6 | 2 | 0 |
+| dawn_chapel | 71 | 10 | 5 | 3 | 0 |
+| sunken_cathedral | 70 | 4 | 5 | 4 | 0 |
+| vesper_manor | 60 | 16 | 4 | 5 | 8 + 18 |
+| dawn_bastion | 60 | 11 | 3 | 3 | 0 |
+| thornhide_grove | 41 | 6 | 4 | 1 | 18 |
+| nightblade_hideout | 40 | 4 | 3 | 2 | 0 |
+| ivory_keep | 36 | 9 | 2 | 4 | 3 + 8 |
+| lilin_spire | 26 | 3 | 3 | 2 | 0 + 1 |
+| bloodmaw_camp | 22 | 3 | 3 | 0 | 0 |
+| gunwarden_watchtower | 17 | 6 | 3 | 3 | 16 + 2 |
+| winter_lodge | 14 | 3 | 1 | 1 | 0 |
+| lantern_hospice | 13 | 3 | 2 | 0 | 0 |
+| winter_moot | 13 | 3 | 1 | 1 | 0 |
+| vigil_chapel | 10 | 3 | 1 | 0 | 0 |
+
+How it works (details in `tools/book_pass.py` and `tools/book_lore.py`): the notice pools of a profile (`lore.notes`, the phase 5 and 6 tables) are grouped by purpose into volumes; the labels are the shortest notices of each purpose; the pass removes every other sign, rewrites an existing sign of the right purpose into each missing label, and places one lectern per volume at the free wall cell nearest to where that purpose's notices hung. The text of a page is the paired sign text (English and pt_br were already checked), so no new translation exists except the titles, the title-page line and the author line (`THEME`, `GROUP` and `AUTHOR` tables in `book_lore.py`). Author of a volume: the author of the profile's own book of the same purpose, else its first book (ranks stay English in the Portuguese "Registrado por" line, as in the authored books).
+
+**Seen** in a client (flat world): eight books read on screen, `docs/gallery/struct-p7-books-1.png`. **Not seen:** any pt_br page, the lectern rooms (the room-level cameras found no free view), natural placement.
+
+**Part B (same day): the dungeon-engine buildings.** Per placement (base tiles plus the start file), signs before and after and volume lecterns: plague_asylum 778 to 16 and 9, blood_citadel 321 to 9 and 11, black_cathedral 368 to 7 and 19, crimson_castle 464 to 23 and 9, gallows_fort 276 to 17 and 8, werewolf_den 222 to 9 and 18. Lecterns only inside a recorded room; one `--dry` run shows what a pass would do. `tools/book_pass.py <id> --hints` drops the "cold draught" sign among bookcases (functional signs stay). The numbers of all 29 buildings are in `docs/STRUCTURE_BENCHMARK.md` (phase 7). The generators now emit 0 to 3 notices per room (`Lore.note_div` 80), so the pass reduces what a regeneration produces. **Not seen:** a lectern room of any dungeon-engine building in a client; Portuguese pages.
