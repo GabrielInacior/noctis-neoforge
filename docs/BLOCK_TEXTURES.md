@@ -197,6 +197,29 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13 metal and minerals (20/12/2026): metal, cauldron, anvil and crystal faces (Implemented, Observed on sheets and in game)
+
+`python tools/tex13_metal.py [--out DIR] [name ...]` (deterministic, hand drawn on a tone grid, light from the upper left). Before = commit a506d2c7. Vanilla's metal blocks are calm: a lit and a shaded edge, two or three body tones and one accent. The old faces were camouflage noise, blurry lumps or open "hands" (crystal clusters); each face below has its own structure and keeps its faction colour.
+
+| Face | Counterpart | Structure now |
+|---|---|---|
+| draugr_court_metal | iron_block | four lapped strakes, shadow line, offset seams, rivet pairs, one verdigris drip |
+| strigoi_court_metal | copper_block | staggered copper scales |
+| dawn_court_metal | gold_block | gilt plate, engraved groove, sun with four rays |
+| arcanum_court_metal | copper_block | two brass plates, engraved ring rune, rivets |
+| silver_block | iron_block | four plates 2 x 2, one diagonal sheen |
+| moonsteel_block | iron_block | blue plate, groove, inlaid crescent and star |
+| vermilion_block | copper_block | domed cabochons in a brick bond |
+| raw_silver_block | raw_iron_block | bevelled lumps, one silver vein |
+| blood_cauldron_top, side, inner, bottom, content | cauldron | gilt rim; hooped wall with a blood drop and feet; bowl with a seam; four feet (vanilla footprint); thick blood |
+| sanguine_anvil_body, top | anvil | blackened iron sections with a crimson line; striking face with a blood channel |
+| decor_brass, bronze, gold, iron | cut_copper, copper_block, gold_block, iron_block | banded sheets; studded plate; framed panel; strap iron |
+| gore_iron | iron_bars | gibbet cage lattice, rust stains |
+| pale, rime, vein, void, ember crystal | amethyst_cluster | quartz points; icicle fan; ruby shards (10 frame pulse); dark prisms with a floating fragment; amber on cinder rock |
+| pale, rime, void, vein, ember crystal block | amethyst_block | quartz columns; icicle teeth; faceted pyramids; blood vessels; amber honeycomb |
+
+The `_s`, `_glow` and `_glow_s` files of the crystals are rewritten from the new tones (clusters: alpha 254 on tone 4 and up, 150 below; blocks: the old tier rule of `tools/tex_crystal.py`). Sheets: `docs/gallery/round13-metal-before-after-1..5.png`; in game `docs/gallery/round13-metal-ingame-1..4.png`. Left alone after a look (29, all in `docs/EYE_LEDGER.csv`): frost, lilin, moonhowl, bjorn, bloodmaw, nightblade, gunwarden, thornhide, vesper court metals, gehenite_block, raw_moonsteel_block, sunstone_block, gore_*_metal, crypt_iron, crypt_gold, crypt_pipe, crypt_pipe_mouth, crypt_spikes, crypt_chandelier, decor_chain, decor_silver, decor_steel, decor_blackiron, gilded_trim, gilded_nightstone, druids cauldron. Observed weak: pale_crystal_block (bark or bamboo), vermilion_block (ball pit), raw_silver_block, arcanum_court_metal, cauldron inner, anvil body. Court and decor metals are material swatches on small models, only seen small in game.
+
 ## Round 13g glass (20/12/2026): six faces redrawn after a critic review (Implemented, Observed on sheets and in game)
 
 The critic rejected six faces of the 13 glass round; my eye agreed with all (see CHANGELOG). `python tools/tex13_glass.py [--out DIR] [name ...]` redraws them. Before = 70ff2a77.

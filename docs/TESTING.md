@@ -1332,3 +1332,15 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Braziers, pinnacles and furniture that use the redrawn metal and wood: the in-game shot only shows them small.
 - [ ] strigoi and vesper inlays at 1:1 in a real floor (judged weak in the shot).
 - [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
+## Textures round 13: metal and minerals (20/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-metal-ingame-1..4.png`): the blood cauldron, sanguine anvil, silver, moonsteel, vermilion and raw silver blocks beside vanilla iron_block, anvil and copper; the five crystal blocks beside amethyst_block and quartz; the five clusters beside amethyst clusters; the braziers, lanterns, candlestick, chandelier and banner that use the redrawn court and decor metals.
+- [x] Reproducible: `python tools/tex13_metal.py` run twice gives the same PNGs.
+- [ ] Fill the blood cauldron to the three levels and look at the blood layer, the hoops and the drop from the side and from above (only the empty cauldron was shot).
+- [ ] Place and use a sanguine anvil, check the base, pillar and striking face UV with the new body and top.
+- [ ] The crystal blocks at night: glow and `_s` tiers with and without a shader pack; the ruby cluster's pulse animation.
+- [ ] The court metals on braziers, lanterns, pinnacles and banners at 1:1, and decor_brass, decor_gold, decor_iron on chandeliers and candlesticks (they are material swatches and were only seen small).
+- [ ] Judge pale_crystal_block (bark or bamboo?), vermilion_block (ball pit?) and raw_silver_block on a built wall; redraw if they stay weak.
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+

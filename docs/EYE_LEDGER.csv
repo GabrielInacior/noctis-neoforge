@@ -1109,3 +1109,63 @@ block,dawn_lantern_glass,OK,"round 13b: looked at beside sea_lantern; gold with 
 block,salon_cinder_glass,OK,"round 13b: looked at beside salon_vesper_glass and glass; orange radial with cracks, left alone",2026-12-20
 block,salon_thorn_glass,OK,"round 13b: looked at beside salon_dawn_glass; rose crown of thorns, left alone",2026-12-20
 block,salon_penitent_glass,OK,"round 13b: looked at beside salon_dawn_glass; gold glow with a cross, left alone",2026-12-20
+block,draugr_court_metal,OK,"round 13 metal: redrawn; beside iron_block and the clinker of a longship: four lapped strakes, shadow line, offset seams, paired rivets, one verdigris drip; was grey-green camouflage. Reads as lapped plates, a little as green bricks at a distance",2026-12-20
+block,strigoi_court_metal,OK,"round 13 metal: redrawn; beside copper_block: staggered copper scales with a dark rim; was brown camouflage. Busy at 1:1, reads as scales or lizard hide",2026-12-20
+block,dawn_court_metal,OK,"round 13 metal: redrawn; beside gold_block: bevelled gilt plate with an engraved groove and a sun with four rays; was blotchy gold. The sun is 6 px, clear on the plate",2026-12-20
+block,arcanum_court_metal,weak,"round 13 metal: redrawn; beside copper_block: two brass plates with an engraved ring rune and rivets; the ring reads a little as a button or an eye, the muddy old face is gone",2026-12-20
+block,silver_block,OK,round 13 metal: redrawn; beside iron_block: four polished plates with a bevel and one diagonal sheen; was blurry grey lumps,2026-12-20
+block,moonsteel_block,OK,"round 13 metal: redrawn; beside iron_block: deep blue plate, groove frame, inlaid crescent and a star; was a water-like blue brick",2026-12-20
+block,vermilion_block,weak,round 13 metal: redrawn; beside copper_block: domed cinnabar cabochons in a brick bond with a dark gap; clean and distinct but a full cube reads as a ball pit or a berry wall in game,2026-12-20
+block,raw_silver_block,weak,round 13 metal: redrawn; beside raw_iron_block: bevelled angular lumps cut by one silver vein; more ore than the old cobble but the 3x3 wall reads a little as cracked glass,2026-12-20
+block,raw_moonsteel_block,OK,"round 13 metal: looked at beside raw_iron_block; jagged blue crystal lumps with dark joints, own structure, left alone",2026-12-20
+block,blood_cauldron_top,OK,"round 13 metal: redrawn; beside cauldron_top: gilt outer edge and iron lip, only the 2 px frame is sampled by the model",2026-12-20
+block,blood_cauldron_side,OK,"round 13 metal: redrawn; beside cauldron_side: cast iron wall with two riveted hoops, a crimson blood drop and dark iron feet in rows 13 to 15; was a dark smudge",2026-12-20
+block,blood_cauldron_inner,weak,round 13 metal: redrawn; beside cauldron_inner: dark bowl with a vignette and a welded seam with rivets; calm like vanilla but nearly black in game,2026-12-20
+block,blood_cauldron_bottom,OK,"round 13 metal: redrawn; beside cauldron_bottom: the same cut-out footprint (the model needs it), bevelled iron feet with a rivet",2026-12-20
+block,blood_cauldron_content,OK,round 13 metal: redrawn; thick blood in four reds with slow wave bands; was red noise. Used by the three fill levels,2026-12-20
+block,sanguine_anvil_body,weak,round 13 metal: redrawn; beside anvil: blackened iron in four horizontal sections with a crimson inlay line and rivets; reads a little as rail track on the base,2026-12-20
+block,sanguine_anvil_top,OK,round 13 metal: redrawn; beside anvil_top: bevelled striking face with a groove and a crimson blood channel,2026-12-20
+block,decor_brass,OK,round 13 metal: redrawn; beside cut_copper: two brass sheets with a rivet row each; the old face was the same vertical ribs as crypt_pipe,2026-12-20
+block,decor_bronze,OK,round 13 metal: redrawn; beside copper_block: bevelled plate with four round studs; was diagonal stripes with specks,2026-12-20
+block,decor_gold,OK,round 13 metal: redrawn; beside gold_block: framed gilt panel with a groove and a diagonal sheen; was blotchy,2026-12-20
+block,decor_iron,OK,round 13 metal: redrawn; beside iron_block: dark plate with two riveted vertical straps; was grey mush,2026-12-20
+block,gore_iron,OK,round 13 metal: redrawn; beside iron_bars: gibbet cage lattice of two crossing straps with a rivet at each crossing and three rust stains; was a grey smear,2026-12-20
+block,pale_crystal,OK,"round 13 metal: redrawn; beside amethyst_cluster: quartz points, a tall column with a pyramid tip and two shorter; was an open white hand",2026-12-20
+block,rime_crystal,OK,round 13 metal: redrawn; beside amethyst_cluster: fan of five thin icicle daggers on an ice base; was an open cyan hand,2026-12-20
+block,vein_crystal,OK,"round 13 metal: redrawn; beside amethyst_cluster: three broad jagged ruby shards, ten frame pulse kept; was an open red hand",2026-12-20
+block,void_crystal,OK,round 13 metal: redrawn; beside amethyst_cluster: three dark prisms with long tips and one floating fragment; was an open purple hand,2026-12-20
+block,ember_crystal,OK,round 13 metal: redrawn; beside amethyst_cluster: three amber crystals on a mound of scorched rock; was an orange coral blob,2026-12-20
+block,pale_crystal_block,weak,"round 13 metal: redrawn; beside amethyst_block: four quartz columns with growth steps; clean but in game it reads as birch bark or bamboo, not quartz",2026-12-20
+block,rime_crystal_block,OK,"round 13 metal: redrawn; beside amethyst_block: two rows of icicle teeth, lit left and shaded right; was blue blotches",2026-12-20
+block,void_crystal_block,OK,round 13 metal: redrawn; beside amethyst_block: a 2 x 2 grid of faceted pyramids in near black violet; was purple blotches,2026-12-20
+block,vein_crystal_block,OK,round 13 metal: redrawn; beside amethyst_block: a branching network of lit vessels on dark ruby that wraps across the tile edges; was red blotches,2026-12-20
+block,ember_crystal_block,OK,round 13 metal: redrawn; beside amethyst_block: amber honeycomb of bevelled cells with a molten core; was orange blotches,2026-12-20
+block,frost_court_metal,OK,"round 13 metal: looked at beside iron_block; blue plates with a snowflake boss, clean bevel, own motif, left alone (the metric FAIL is the emblem)",2026-12-20
+block,lilin_court_metal,OK,"round 13 metal: looked at beside iron_block and amethyst_block; violet diamond lattice with a dark rim, left alone",2026-12-20
+block,moonhowl_court_metal,OK,"round 13 metal: looked at beside iron_block; pale blue fluted panels in a bevelled frame, left alone",2026-12-20
+block,bjorn_court_metal,OK,"round 13 metal: looked at beside netherite_block; vertical iron straps on dark wood with rivets, left alone",2026-12-20
+block,bloodmaw_court_metal,weak,"round 13 metal: looked at beside netherite_block; rust-red plates with blood streaks, reads as brick more than metal, left alone",2026-12-20
+block,nightblade_court_metal,OK,"round 13 metal: looked at beside netherite_block; dark blue plates with a diagonal blade strap, left alone",2026-12-20
+block,gunwarden_court_metal,OK,"round 13 metal: looked at beside netherite_block; grey plates with a diagonal strap and rivets, left alone",2026-12-20
+block,thornhide_court_metal,OK,"round 13 metal: looked at beside netherite_block; olive plates with a green vine, left alone",2026-12-20
+block,vesper_court_metal,OK,"round 13 metal: looked at beside copper_block; gold plates with a diamond rivet, left alone (16 tones, a little soft)",2026-12-20
+block,gehenite_block,OK,"round 13 metal: looked at beside netherite_block and amethyst_block; four violet cells with red inclusions, own structure, left alone",2026-12-20
+block,sunstone_block,OK,"round 13 metal: looked at beside amethyst_block; amber bevelled plate with a diagonal sun streak, left alone",2026-12-20
+block,gore_bloodfire_metal,OK,"round 13 metal: looked at beside netherite_block; dark red plates with a crimson band and rivets, left alone",2026-12-20
+block,gore_hunter_metal,OK,"round 13 metal: looked at beside iron_block; steel plates with a gold diagonal inlay, left alone",2026-12-20
+block,gore_moonfire_metal,OK,"round 13 metal: looked at beside netherite_block; blue plates with a silver rune crack, left alone",2026-12-20
+block,crypt_iron,OK,"round 13 metal: looked at beside iron_bars; riveted dark plates with rust spots, left alone",2026-12-20
+block,crypt_gold,OK,"round 13 metal: looked at beside gold_block; gold bricks with a bevel, left alone",2026-12-20
+block,crypt_pipe,OK,"round 13 metal: looked at beside cut_copper; vertical brass organ pipes with two bands, left alone",2026-12-20
+block,crypt_pipe_mouth,OK,"round 13 metal: looked at beside cut_copper; the same pipes with dark mouths, left alone",2026-12-20
+block,crypt_spikes,OK,"round 13 metal: looked at beside iron_bars; dark iron studs with red tips, left alone",2026-12-20
+block,crypt_chandelier,OK,"round 13 metal: looked at beside iron_bars; dark diagonal ribbing, left alone",2026-12-20
+block,decor_chain,OK,"round 13 metal: looked at beside iron_chain; a chain on dark diagonal ground, left alone",2026-12-20
+block,decor_silver,weak,"round 13 metal: looked at beside iron_block; light grey bricks, reads as stone more than silver, left alone",2026-12-20
+block,decor_steel,OK,"round 13 metal: looked at beside iron_block; blue plates with a rivet row, left alone",2026-12-20
+block,decor_blackiron,OK,"round 13 metal: looked at beside iron_bars; dark plates with rivets, left alone",2026-12-20
+block,gilded_trim,OK,"round 13 metal: looked at beside gold_block; cream band between two gold lines, left alone",2026-12-20
+block,gilded_nightstone,OK,"round 13 metal: looked at beside obsidian; dark stone with two gold nuggets, left alone",2026-12-20
+block,druids_cauldron_top,OK,"round 13 metal: looked at beside cauldron_top; mossy stone rim, left alone",2026-12-20
+block,druids_cauldron_side,OK,"round 13 metal: looked at beside cauldron_side; mossy bricks, left alone",2026-12-20
+block,druids_cauldron_inner,weak,"round 13 metal: looked at beside cauldron_inner; dark speckle noise, not redrawn (custom model, UV not checked)",2026-12-20
