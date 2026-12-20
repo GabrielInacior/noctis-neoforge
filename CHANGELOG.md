@@ -1,5 +1,35 @@
 # Changelog
 
+## Structures phase 5, commit B: twelve structures with no story profile get one (20/12/2026, branch wt/structures2)
+
+Benchmarks per 1000 indoor cells (`structure_benchmark --min-indoor 100`, story carriers: signs, lecterns, bookshelves), before then after:
+
+| structure | indoor | carriers before | after | notices / lecterns |
+|---|---|---|---|---|
+| ember_bastion | 2178 | 7.3 | 58.8 | 110 / 2 |
+| lilin_spire | 380 | 10.5 | 81.6 | 26 / 1 |
+| ivory_keep | 2471 | 72.4 | 87.4 | 36 / 1 |
+| frost_longhouse | 1598 | 0.0 | 55.1 | 86 / 2 |
+| winter_lodge | 164 | 6.1 | 97.6 | 14 / 1 |
+| winter_moot | 173 | 5.8 | 80.9 | 13 / 1 |
+| lantern_hospice | 214 | 4.7 | 65.4 | 13 / 1 |
+| vigil_chapel | 108 | 0.0 | 92.6 | 10 / 1 |
+| ashen_warren | 1810 | 0.0 | 61.3 | 110 / 1 |
+| thornhide_grove | 982 | 2.0 | 42.8 | 39 / 1 |
+| nightblade_hideout | 776 | 15.5 | 68.3 | 40 / 1 |
+| bloodmaw_camp | 299 | 0.0 | 73.6 | 22 / 1 |
+| blood_cathedral (re-pass on the new routes) | 2968 | 54.4 | 69.7 | 167 / 3 |
+| cinder_palace | 3041 | 62.7 | 63.1 | 190 / 3 |
+| vharn_citadel | 1529 | 62.3 | 62.8 | 90 / 3 |
+| penitent_monastery | 3060 | 57.1 | 57.2 | 135 / 3 |
+| dawn_chapel (notes 120 to 150) | 1542 | 46.5 | 52.5 | 71 / 3 |
+| seraph_gate | 1823 | 55.3 | 63.6 | 100 / 2 |
+
+- **Implemented:** `tools/lore_phase5.py` holds the notices (about 185, bilingual, English and Brazilian Portuguese) and the books (15) of the twelve; each `tools/rich_<id>.py` is a three-line shim. `tools/story_pass.py` learned three things: `roofish` (stairs, slabs, tent roofs and leaves count as a roof over a standing cell, so pitched roofs, tents and groves are indoors), wool, slate and ice count as wall blocks, and `posts=True` in `STORY` stands notices on the ground beside posts, tent poles, fences, logs and walls for open camps and groves (a standing sign on a full block, facing the open side). Re-running the pass on the six structures connected in commit A uses the new reachable cells.
+- **Lore (docs/LORE.md section 5 followed; invented minimally):** ember_bastion is Steinar Unpaid's Host (accounts it never closes, the empty stall for the grey horse); frost_longhouse is Hrodulf's public hall (guest-right, one wolf insultable by Monday, cousins by Friday, a small stone by the door for Liv); ivory_keep is Baba Rada's house of the living (rent paid in what comes for them, a heel of bread on the cellar step); lilin_spire is Naamah's court (the letter to the sun, the missing verb); ashen_warren is Dagan the Lean's den (the door was never broken); thornhide_grove is Hesper Rootbound's planting book (hemlock along the garrison's stream); nightblade_hideout is Mister Lamb's rules (pass the potatoes; the one rule he added). **Invented, to confirm:** the speakers (Quartermaster Gunnar Ash, Sergeant Tove, Skald Ingrun, Marit the Eldest, Steward Ilse Marrow, Keeper Ulla, Sister Maud, Brother Tobias, Scout Brenna), winter_lodge's "Lodge Rule", winter_moot's rules of the moot, lantern_hospice's cot 4 and lantern count, vigil_chapel's "nine candles for the ones we got wrong", bloodmaw_camp's scout tally, and the hospice, lodge, moot and chapel having a place in the lore at all (none of the four is in docs/LORE.md).
+- pt_br: `tools/dungeon_lore.py` and `tools/i18n.py` merged 510 keys; `i18n_check` pt_br 0 errors. `prop_lint`, `support_lint` 0 findings on the 18 templates; `audit_structures` still 0 `unreach_floor` and `unreach_chest` (void_observatory aside).
+- **Limits:** thornhide_grove stays under 50 (42.8; the grove has few posts under the canopy and 47.5% of its indoor cells are bare). Tiny open camps (winter_lodge, winter_moot, lantern_hospice, vigil_chapel, bloodmaw_camp, 108 to 299 indoor cells) reach their high ratios with 10 to 22 signs; a ratio on 108 cells says little. The big structures repeat each notice three to four times (110 notices from 36 texts in ember_bastion); the same text never hangs within 14 cells of itself.
+
 ## Structures phase 5, commit A: ways in for the unreachable floors (20/12/2026, branch wt/structures2)
 
 Owner direction: structures must be walkable as well as readable. `audit_structures` counted lost standing clumps (`unreach_floor`) in blood_cathedral 36, thorn_court 31, cinder_palace 24, vharn_citadel 15, penitent_monastery 13, dawn_chapel 4, seraph_gate 2, gunwarden_watchtower 2, and ivory_keep 7, ember_bastion 7, ashen_warren 5 and smaller counts in five more. Now every structure in `src/main/resources/data/noctis/structure` reports 0 `unreach_floor` and 0 `unreach_chest` except void_observatory (one chest on a sky pillar, open, not in scope).

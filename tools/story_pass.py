@@ -6,7 +6,8 @@ A single template (a manor, a cathedral, a court, a palace) is dressed by castle
 finished template, finds every standing cell with a continuous wall behind it, decides what the room is for from the furniture round it (beds, shelves, altars, tables,
 weapons, coffins, chests), and hangs a notice from the profile's pool for that purpose, at eye height, four or more cells from the last one on the same storey. A few written
 books stand on lecterns against walls near the matching furniture. The profile is tools/rich_<id>.py: `LORE` (a dungeon_lore.Lore whose `notes` map a purpose to sign ids),
-and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0)`.
+and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `posts=True` also stands signs on the ground beside posts, tent poles and logs
+(open camps and groves have no walls to hang a notice on).
 
 Idempotent: every earlier sign or lectern whose text keys start with `noctis.misc.<id>.` is removed first. Nothing but air cells and the profile's own earlier blocks are touched;
 the chests, doors, stairs and furniture stay where they are. Run after castle_dress.py (castle_dress calls it at the end for a structure that has a profile).
@@ -92,7 +93,7 @@ def lectern_nbt(title, author, keys):
     return Compound(id=String('minecraft:lectern'), Book=book, Page=Int(0))
 
 
-WALLISH = re.compile(r'(bricks?|stone|planks|_log|_wood|andesite|deepslate|blackstone|basalt|granite|diorite|tuff|terracotta|concrete|obsidian|quartz|sandstone|prismarine|mud|plaster|mournwood|bonewood|marble|ivory|masonry|ashlar|rock)')
+WALLISH = re.compile(r'(bricks?|stone|planks|_log|_wood|andesite|deepslate|blackstone|basalt|granite|diorite|tuff|terracotta|concrete|obsidian|quartz|sandstone|prismarine|mud|plaster|mournwood|bonewood|marble|ivory|masonry|ashlar|rock|wool|slate|(^|_)ice$)')
 NOTWALL = re.compile(r'(glass|pane|stairs|slab|_wall$|door|fence|gate|bookcase|bookshelf|chest|barrel|sign|banner|lantern|torch|candle|carpet|stand$|lectern|trapdoor|ladder|bars|vine|leaves|plant)')
 
 
@@ -102,6 +103,12 @@ def wallblock(g, p):
     if n is None:
         return False
     return bool(WALLISH.search(n) and not NOTWALL.search(n)) or (g.structural(p) and not NOTWALL.search(n))
+
+
+def roofish(g, p):
+    """Something overhead that makes a cell indoors: a wall cube, or the stairs, slabs, tent roofs and leaves a pitched roof, a tent or a grove canopy is made of."""
+    n = g.name(p)
+    return wallblock(g, p) or (n is not None and bool(re.search(r'(_stairs|_slab|tent_roof|_leaves)$', n)))
 
 
 def passable(g, p):
@@ -128,7 +135,7 @@ def analyse(g, sx, sy, sz):
                 if not (g.air((x, y + 1, z)) and g.air((x, y + 2, z))):
                     continue
                 # covered: a full block within 9 cells above (indoors)
-                if not any(wallblock(g, (x, y + k, z)) for k in range(3, 10)):
+                if not any(roofish(g, (x, y + k, z)) for k in range(3, 10)):
                     continue
                 for f, (dx, dz) in DIRS.items():
                     bx, bz = x - dx, z - dz
@@ -141,6 +148,36 @@ def analyse(g, sx, sy, sz):
                     if ok:
                         cells.append((x, y, z, f))
     return furn, cells
+
+
+POSTISH = re.compile(r'(fence|tent_pole|_log$|_wood$|(^|_)wall$|lantern$|chain)')
+ROT = {'south': 0, 'west': 4, 'north': 8, 'east': 12}
+
+
+def post_cells(g, sx, sy, sz):
+    """Open camps have no walls to hang a notice on. A standing sign works there: a free cell on a solid floor, under a roof, tent or canopy within 9 cells, beside a post
+    (fence, tent pole, log, wall) and facing the open side. Returns [(x, y, z, rotation)]."""
+    out = []
+    for x in range(1, sx - 1):
+        for z in range(1, sz - 1):
+            for y in range(1, sy - 5):
+                if not g.air((x, y, z)):
+                    continue
+                fl = g.name((x, y - 1, z))
+                if fl is None or not g.full((x, y - 1, z)) or fl.endswith('leaves') or fl.endswith('carpet'):
+                    continue
+                if not (g.air((x, y + 1, z)) and g.air((x, y + 2, z))):
+                    continue
+                if not any(roofish(g, (x, y + k, z)) for k in range(3, 10)):
+                    continue
+                for f, (dx, dz) in DIRS.items():
+                    pn = g.name((x - dx, y, z - dz))
+                    if pn is None or not (POSTISH.search(pn) or wallblock(g, (x - dx, y, z - dz))):
+                        continue
+                    if g.air((x + dx, y, z + dz)) and g.air((x + dx, y + 1, z + dz)):
+                        out.append((x, y, z, ROT[f]))
+                        break
+    return out
 
 
 def purpose_at(furn, x, y, z, r=7):
@@ -176,8 +213,17 @@ def apply(sid, quiet=False):
             cells = [c for c in cells if bool(seen[c[0], c[1], c[2]])]
     except Exception as e:                                    # the audit is optional: without it every wall cell counts
         print('  reachability skipped:', type(e).__name__, e)
+    posts = []
+    if st.get('posts'):
+        posts = post_cells(g, sx, sy, sz)
+        try:
+            if int(seen.sum()) >= 20:
+                posts = [c for c in posts if bool(seen[c[0], c[1], c[2]])]
+        except NameError:
+            pass
     rng = random.Random(st.get('seed', 0) + sum(map(ord, sid)))
     rng.shuffle(cells)
+    rng.shuffle(posts)
     gap = st.get('gap', 4)
     wood = st.get('wood', 'dark_oak')
     placed, taken = [], set()
@@ -200,29 +246,34 @@ def apply(sid, quiet=False):
             placed.append((x, y, z))
             break
     nsign = 0
-    for x, y, z, fc in cells:
-        if nsign >= want:
-            break
-        if (x, y, z) in taken or (x, y + 1, z) in taken:
-            continue
-        if any(abs(x - a) + abs(z - c) < gap and abs(y - b) <= 3 for a, b, c in placed):
-            continue
-        purpose = purpose_at(furn, x, y, z)
-        ids = list(lore.notes.get(purpose) or lore.notes.get('hall') or next(iter(lore.notes.values())))
-        if len(ids) < 5:                                        # a purpose with few notices borrows the hall's, so a room does not repeat itself
-            ids += [i for i in lore.notes.get('hall', ()) if i not in ids]
-        deck = decks.setdefault(purpose, [])
-        if not deck:
-            deck.extend(ids)
-            rng.shuffle(deck)
-        # the first text of the shuffled deck that does not already hang within 14 cells (the same notice twice in one room reads as a mistake)
-        pick = next((i for i, c in enumerate(deck) if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))), 0)
-        sid_ = deck.pop(pick)
-        where.setdefault(sid_, []).append((x, y, z))
-        placed.append((x, y, z))
-        taken.add((x, y, z))
-        edits.append(((x, y + 1, z), (f'minecraft:{wood}_wall_sign', {'facing': fc, 'waterlogged': 'false'}), sign_nbt(lore.sign_keys(sid_))))
-        nsign += 1
+    for kind, lst in (('wall', cells), ('post', posts)):
+        for x, y, z, fc in lst:
+            if nsign >= want:
+                break
+            if (x, y, z) in taken or (x, y + 1, z) in taken:
+                continue
+            if any(abs(x - a) + abs(z - c) < gap and abs(y - b) <= 3 for a, b, c in placed):
+                continue
+            purpose = purpose_at(furn, x, y, z)
+            ids = list(lore.notes.get(purpose) or lore.notes.get('hall') or next(iter(lore.notes.values())))
+            if len(ids) < 5:                                        # a purpose with few notices borrows the hall's, so a room does not repeat itself
+                ids += [i for i in lore.notes.get('hall', ()) if i not in ids]
+            deck = decks.setdefault(purpose, [])
+            if not deck:
+                deck.extend(ids)
+                rng.shuffle(deck)
+            # the first text of the shuffled deck that does not already hang within 14 cells (the same notice twice in one room reads as a mistake)
+            pick = next((i for i, c in enumerate(deck) if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))), 0)
+            sid_ = deck.pop(pick)
+            where.setdefault(sid_, []).append((x, y, z))
+            placed.append((x, y, z))
+            taken.add((x, y, z))
+            if kind == 'wall':
+                edits.append(((x, y + 1, z), (f'minecraft:{wood}_wall_sign', {'facing': fc, 'waterlogged': 'false'}), sign_nbt(lore.sign_keys(sid_))))
+            else:
+                taken.add((x, y + 1, z))
+                edits.append(((x, y, z), (f'minecraft:{wood}_sign', {'rotation': str(fc), 'waterlogged': 'false'}), sign_nbt(lore.sign_keys(sid_))))
+            nsign += 1
     f = nb.load(path)
     palette = f['palette']
     index = {}
