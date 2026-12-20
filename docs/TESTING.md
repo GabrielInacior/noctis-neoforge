@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
+
+- Implemented: nine icons from `tools/item17_ingots.py`. Observed: 8x sheet beside vanilla ingots (`docs/gallery/item17-ingots.png`).
+- To test in play: the icons in the inventory, hotbar, held and as dropped items; recipes and JEI show the new art; tooltips; the three raw lumps are told apart at 16 px next to raw iron and raw gold.
+- Known weak: greyer, smaller raw lumps than vanilla; faint moonsteel crescent.
+
 ## Structures phase 6, part C: natural worldgen, drowned nave, benchmark (20/12/2026, branch wt/structures2)
 
 - [x] Observed (flat world, 8,568 server ticks): the sunken_cathedral vestry stays at 0 fluid cells; the nave settles at 16,594 and no more.

@@ -1,5 +1,9 @@
 # Build and art tools
 
+## Ingots, raw metal and nuggets (20/12/2026)
+
+`python tools/item17_ingots.py [--out DIR] [--sheet FILE]` writes the nine metal icons (4 ingots, 3 raw lumps, 2 nuggets). Deterministic. Wired into `generate.py` after `tex7_guns.py` so older generators do not overwrite it. The bar map and ramps are in the file; add a metal by giving it a ramp and a mark function.
+
 ## Sampler and review strips (texture round two, 19/12/2026)
 
 - `tools/tex_paint.py` samples a face as tone levels on a 16x16 torus (`paint(shares_or_n, jh, jv, seed, temp, bias, fixed)`), `tools/tex_bark.py` adds fissure traces, bark and board layouts, `tools/wood_src_r2.py` holds the wood palettes (`wood_ramp.ramp3`), seeds and identity features; `python tools/wood_art.py` then `python tools/finish_blocks.py <names>` writes the faces. `tools/tex_try.py` (`strip(out, [(label, rgb_or_vanilla_name)])`) renders quick 4x4 walls next to vanilla.

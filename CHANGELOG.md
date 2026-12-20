@@ -1,5 +1,11 @@
 # Changelog
 
+## Ingots, raw metal and nuggets that read as Minecraft metal (20/12/2026, branch wt/water)
+
+- **Implemented, observed on a 8x sheet next to vanilla:** `tools/item17_ingots.py` redraws `silver_ingot`, `moonsteel`, `gehenite_ingot`, `vermilion_ingot` on Mojang's bar (same parallelogram and 8-tone ramp structure, dark tone of the metal as outline, never black), each with its own mark: a hallmark and bevel (silver), a cut crescent and star glint (moonsteel), a chipped corner with three ember cracks (gehenite), a gold band (vermilion). `raw_silver`, `raw_moonsteel`, `raw_gehenite` are new lumps with different silhouettes (rock cluster with a bright vein; rock with blue crystal spikes; rock with ember cracks), `silver_nugget` and `moonsteel_nugget` follow the bar's ramp. Owner asked for "a Minecraft bar with its own particularities"; the older bars were chunky with near-black outlines.
+- **Weak:** the raw pieces are greyer and smaller than vanilla's raw_iron/raw_gold; the moonsteel crescent is faint at 16 px; silver is close to vanilla iron by design (cold, polished).
+- **Not seen:** the new icons in the inventory, hotbar or held. Run order: after `tex7_guns.py` (wired into `generate.py`). Gallery: `docs/gallery/item17-ingots.png` (vanilla on top, Noctis below).
+
 ## Structures phase 6, part C: readable sunken cathedral, natural worldgen probe, benchmark (20/12/2026, branch wt/structures2)
 
 - **sunken_cathedral, dry vestry (observed):** placed in a flat world and left running for 8,568 server ticks (about 7 minutes) with the door closed: the vestry box (x 22..26, y 1..3, z 14..18) held 0 fluid cells at every probe (every 200 ticks), while the nave around it held 16,450 fluid cells at the start, 16,594 from tick 368 on and then no change. So the airlock works, and the nave blood settles once in the first 20 seconds and does not creep into the vestry. Not tested with a player opening the door or with the template placed by natural generation (see the table below: the natural placements are ocean starts in the Gehena sea and the probe cannot stand in them).
