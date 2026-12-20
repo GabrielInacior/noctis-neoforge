@@ -750,3 +750,35 @@ block,veinrock_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen
 block,vesper_bricks,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks and nether_bricks: dark crimson long stretchers with a blood drop; was grey with red dots, now a gothic blood brick",2026-12-19
 block,vesper_court_ashlar,OK,"round twelve: redrawn with tools/tex12_bricks.py; seen at 8x, 1:1 and tiled 3x3 next to tuff_bricks: two tall crimson panels each with a dark lancet niche; was grey pink stripes",2026-12-19
 block,rosestone_bricks,OK,"round twelve: looked at beside stone_bricks (it sits in another family in the report); pink courses, clear joint, lit bevel; left alone",2026-12-19
+block,arcanum_bricks,OK,"round 12b: redrawn; seen at 8x, 1:1 and 3x3 beside end_stone_bricks: cut sand with a dark tan mortar that reads, one teal rune inlaid in one block",2026-12-19
+block,bjorn_bricks,OK,"round 12b: redrawn; beside stone_bricks: unequal field blocks, calm grain, three claw gouges in one block; claws read only up close",2026-12-19
+block,bloodcoral_rock_bricks,weak,"round 12b: redrawn; beside nether_bricks and bloodcoral_rock: dusty coral rose with pits, no longer pillar-box red, but now close to a clay brick and unlike the still saturated bloodcoral_rock base",2026-12-19
+block,catacomb_slate_bricks,OK,"round 12b: redrawn; beside deepslate_bricks: long blue-black strata with a clear mortar, bone chip; reads cleaner than before",2026-12-19
+block,crypt_stone,OK,"round 12b: redrawn; beside stone_bricks: two wide purple flag courses and a seam crack, bevel visible",2026-12-19
+block,draugr_bricks,OK,"round 12b: redrawn; beside stone_bricks: teal-grey cairn stones of unequal size, carved thorn rune with a pale ember",2026-12-19
+block,gloamstone_bricks,OK,"round 12b: redrawn; beside stone_bricks and hollowstone_bricks: dusk gradient from light courses on top to dark below, no longer the same pattern as hollowstone",2026-12-19
+block,hollowstone_bricks,OK,round 12b: redrawn; beside stone_bricks: long blocks with two scooped hollows; the hollows read only up close,2026-12-19
+block,ivorite_bricks,weak,"round 12b: redrawn; beside quartz_bricks and end_stone_bricks: polished ivory with strong joints and a hairline crack, better than flat cream but still near sandstone bricks",2026-12-19
+block,mirrorstone_bricks,OK,"round 12b: redrawn; beside stone_bricks: polished pale blue, calm, two sheen glints",2026-12-19
+block,rimeslate_bricks,OK,round 12b: redrawn; beside deepslate_bricks: thin slate courses with the top row of each slab frosted,2026-12-19
+block,spirestone_bricks,OK,"round 12b: redrawn; beside stone_bricks: tall pale lavender ashlar with a lancet slit, no purple streaks",2026-12-19
+block,veinrock_bricks,OK,round 12b: redrawn; beside nether_bricks: near-black maroon with one ember vein across three bricks; emission map follows the vein,2026-12-19
+block,vesper_bricks,OK,round 12b: redrawn; beside nether_bricks: burgundy stretchers with one gilt stud in a joint,2026-12-19
+block,frost_tiles,OK,"round 12b: redrawn; beside deepslate_tiles: muted ice-blue bevelled tiles in running bond, one frost crack; no cyan pinwheels",2026-12-19
+block,sun_tiles,OK,"round 12b: redrawn; beside cut_sandstone: square sand tiles with a bevelled face, one tile inlaid with a gold sun",2026-12-19
+block,arcanum_court_ashlar,OK,"round 12b: redrawn; beside chiseled_stone_bricks: lintel slab over two blocks, one carved diamond with a teal gem",2026-12-19
+block,bjorn_court_ashlar,OK,"round 12b: redrawn; beside chiseled_stone_bricks: slab with an inlaid blue wolf paw, bricks-family blue-grey; was generic cobble",2026-12-19
+block,dawn_court_ashlar,OK,"round 12b: redrawn; beside chiseled_sandstone: slab with a gold cross, mortar and bevel readable",2026-12-19
+block,draugr_court_ashlar,OK,round 12b: redrawn; beside chiseled_deepslate: dark slab with a carved ring and a pale ember core,2026-12-19
+block,frost_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: slab with an ice snowflake,2026-12-19
+block,gunwarden_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: brown ashlar with a copper cog on one slab; the stripes are gone,2026-12-19
+block,lilin_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: purple slab with a crescent and star; the blurry scales are gone,2026-12-19
+block,moonhowl_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: slab with one moon disc; craters are small,2026-12-19
+block,strigoi_court_ashlar,OK,round 12b: redrawn; beside chiseled_stone_bricks: ashen slab with one red bat,2026-12-19
+block,thornhide_court_ashlar,weak,round 12b: redrawn; beside chiseled_tuff_bricks: brown slab with a green thorn wreath; reads as a hoop more than thorns,2026-12-19
+block,vesper_court_ashlar,OK,round 12b: redrawn; beside chiseled_nether_bricks: one tall burgundy slab with a lancet niche and a gold drop,2026-12-19
+block,frost_bricks,OK,round 12b: looked at again beside stone_bricks: blue-grey bricks with a clear joint and two frost glints; left alone,2026-12-19
+block,strigoi_bricks,OK,"round 12b: looked at again beside mossy_stone_bricks: grey bricks with moss, clear joint; left alone",2026-12-19
+block,nightblade_bricks,OK,round 12b: looked at again beside stone_bricks: slate-grey bricks with a red nick; left alone,2026-12-19
+block,dawn_bricks,OK,"round 12b: looked at again beside stone_bricks: cream bricks with a gold stud, clear joint; left alone",2026-12-19
+block,bloodmaw_bricks,OK,round 12b: looked at again beside stone_bricks: brown bricks with a bone fleck and a blood drip; left alone,2026-12-19

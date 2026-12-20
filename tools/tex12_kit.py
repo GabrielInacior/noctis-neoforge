@@ -124,6 +124,38 @@ def wall(spec, with_ramp=False):
             x0 += w
         y0 += h
     assert y0 == 16, spec["courses"]
+    # round twelve, second pass: per-course body shift, carved motifs (groove one-two tones under the stone, lit lip below and to the right), hex inlays
+    over = {}
+    for (cy, cx, cw, ch_, dt) in spec.get("shift", []):
+        for yy in range(cy, cy + ch_):
+            for xx in range(cx, cx + cw):
+                if 1 <= tone[yy % 16, xx % 16] <= 5:
+                    tone[yy % 16, xx % 16] = max(0, min(6, tone[yy % 16, xx % 16] + dt))
+    for (x, y, rows, cols) in spec.get("carve", []):
+        g = {}
+        for j, r in enumerate(rows):
+            for i, ch in enumerate(r):
+                if ch != ".":
+                    g[((x + i) % 16, (y + j) % 16)] = ch
+        before = tone.copy()
+        for (X, Y), ch in g.items():
+            if ch in "#o":
+                tone[Y, X] = max(0, before[Y, X] - spec.get("depth", 2))
+            elif ch == "x":
+                tone[Y, X] = max(0, before[Y, X] - 1)
+            elif ch == "+":
+                tone[Y, X] = min(6, before[Y, X] + 1)
+            elif ch in "0123456":
+                tone[Y, X] = int(ch)
+            if ch in cols:
+                over[(X, Y)] = cols[ch]
+        if spec.get("lit", True):
+            for (X, Y), ch in g.items():
+                if ch in "#o":
+                    for dx, dy in ((1, 0), (0, 1)):
+                        n = ((X + dx) % 16, (Y + dy) % 16)
+                        if n not in g and before[n[1], n[0]] >= 2:
+                            tone[n[1], n[0]] = min(6, before[n[1], n[0]] + 1)
     amp = spec.get("jit", 0.0)
     g = np.array([[rng.choice([-2, -1, -1, 0, 0, 0, 1, 1, 2]) for _ in range(16)] for _ in range(16)], float)
     g = (g + np.roll(g, 1, axis=1)) / 2  # two-pixel grain, wraps so the tile stays seamless
@@ -132,6 +164,8 @@ def wall(spec, with_ramp=False):
         for x in range(16):
             f = 1 + amp * g[y, x] / 2 * (1.0 if 1 <= tone[y, x] <= 4 else .5)
             img[y, x] = np.clip(pal[tone[y, x]] * f, 0, 255)
+    for (X, Y), c in over.items():
+        img[Y, X] = h2c(c) if isinstance(c, str) else pal[c]
     for (x, y, rows, cols) in spec.get("stamps", []):
         for j, r in enumerate(rows):
             for i, ch in enumerate(r):

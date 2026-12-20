@@ -1159,3 +1159,10 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Not tested: stairs, slabs and walls of the redrawn bases (they reuse the base texture), in a built structure (vesper city, crimson castle, the courts), the court ashlars as strips on braziers and pinnacles at 1:1, night and shader packs with the two rewritten emission maps (cinderslate_bricks, veinrock_bricks).
 - [ ] Re-run `python tools/compare.py` after merging: this branch only regenerated the brick sheets, not the shared report and csv.
 
+### Second pass (critic review, 19/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12b-bricks-ingame-1..4.png` and `...-pinnacles-1..2.png`): the 14 redrawn bases and the two tiles read as bricks or tiles with a visible joint beside vanilla stone, tuff, deepslate, nether, quartz and end stone bricks; the eleven court ashlars show on the pinnacles and braziers with one emblem each.
+- [ ] Walk a built castle or ruin in daylight and at night with the redrawn bases to confirm nothing looks like noise at distance (not done).
+- [ ] veinrock_bricks: check the emission map (`veinrock_bricks_s.png`, now eight vein pixels) glows in the dark and nowhere else.
+- [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
+- [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).

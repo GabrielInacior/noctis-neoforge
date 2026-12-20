@@ -172,3 +172,27 @@ Family "bricks and ashlar" (44 faces). Method: dump the vanilla counterpart as t
 
 Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanilla; 8x and a 3x3 wall each), in game `docs/gallery/round12-bricks-ingame-1..5.png`, comparative `docs/gallery/compare/block-bricks-and-ashlar-1..3.png`. Metric: PASS 33 of 44 (was 29). Observed weak (also in `docs/EYE_LEDGER.csv`): bloodcoral_rock_bricks, gunwarden_bricks, arcanum_court_ashlar, draugr_court_ashlar, strigoi_court_ashlar; the accent of the bases repeats once per 16 px so a wall shows a faint lattice (vanilla mossy variants do the same but with larger tiles). Inferred, not tested: a stair or slab of a redrawn base shows the same texture (the models reference the base); the court ashlars on the pinnacles and braziers show only strips of their motif.
 
+### Round twelve, second pass (19/12/2026): critic review (Implemented, Observed on sheets and in game)
+
+27 faces of the first pass were judged weak or bad by an independent critic and redrawn after looking at each beside vanilla (stone_bricks, deepslate_bricks, nether_bricks, quartz_bricks, end_stone_bricks, deepslate_tiles, cut_sandstone and the chiseled family for the ashlars). What vanilla showed: a calm body, a mortar one tone under it that the eye still finds at 1:1, a lit top row and left column, and in the chiseled blocks exactly one centred motif engraved tone on tone. What was wrong in ours: motifs drawn as flat decals in rows (rune, dot, slit), mortar too light on the pale materials, soft low-contrast faces, neighbours that were the same layout in another colour (gloamstone and hollowstone, veinrock, vesper and bloodcoral, the grey bricks), and the saturated pillar-box red of bloodcoral_rock_bricks.
+
+| Face | Layout | Motif | Why it differs from its neighbour |
+|---|---|---|---|
+| arcanum_bricks | 6/5/5 courses, 10+6, 6+10, 11+5 | teal rune inlaid in one block | dark tan mortar (k 1.7) so it is not end stone |
+| bjorn_bricks | unequal field blocks 7+9, 8+8, 11+5 | three claw gouges in one block | calm grain, wolf motif ties it to bjorn_court_ashlar |
+| bloodcoral_rock_bricks | 6+10, 10+6, 8+8 | pits | dusty coral rose, not red clay or nether |
+| catacomb_slate_bricks | 6/5/5 with 5+11, 11+5, 8+8 | bone chip | long strata, darker and bluer than rimeslate |
+| crypt_stone | two 8 rows, 9+7 and 7+9 | seam crack | purple flags, not bricks |
+| draugr_bricks | cairn 12+4, 10+6, 9+7 | thorn rune, pale ember | teal-grey, bigger stones |
+| gloamstone_bricks | 6+10, 10+6, 6+10 | gradient, lighter top courses | the only face with a vertical tone slide |
+| hollowstone_bricks | two 8 rows | scooped hollow in two blocks | long blocks |
+| ivorite_bricks | two 8 rows, 2 px bevel | hairline crack | polished and strongly jointed, vs quartz and sandstone |
+| mirrorstone_bricks | 5/6/5 | two sheen glints | glassy, calm |
+| rimeslate_bricks | four 4 rows | frosted top edge of every slab | thin strata |
+| spirestone_bricks | tall 9 and 7 rows, three across | lancet slit | pale lavender ashlar, not purple |
+| veinrock_bricks | 5/5/6 [8,8] | one ember vein across three bricks (emissive) | near black, one vein |
+| vesper_bricks | stretchers 11+5 | gilt stud in a joint | burgundy with gold |
+| frost_tiles / sun_tiles | running-bond and straight tiles, 8x8, 2 px bevel | one frost crack / one gold sun | tiles, not bricks, muted colours |
+| 11 court ashlars | slab over two blocks or two blocks under a slab | the emblem of the society's court_crest | one carved motif, not a grid inside the tile |
+
+Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
