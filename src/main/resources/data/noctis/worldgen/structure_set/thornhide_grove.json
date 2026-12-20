@@ -35,10 +35,6 @@
         "other_set": "noctis:moonhowl_circle",
         "chunk_count": 12
       }
-    ],
-    "exclusion_zone": {
-      "other_set": "noctis:giants_overworld",
-      "chunk_count": 6
-    }
+    ]
   }
 }

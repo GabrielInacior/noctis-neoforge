@@ -18,9 +18,19 @@
     "spacing": 83,
     "separation": 42,
     "salt": 50260002,
-    "exclusion_zone": {
-      "other_set": "noctis:giants_overworld",
-      "chunk_count": 8
-    }
+    "exclusions": [
+      {
+        "other_set": "noctis:giants_overworld",
+        "chunk_count": 10
+      },
+      {
+        "other_set": "noctis:dominions",
+        "chunk_count": 11
+      },
+      {
+        "other_set": "noctis:citadels",
+        "chunk_count": 9
+      }
+    ]
   }
 }

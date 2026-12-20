@@ -27,10 +27,6 @@
         "other_set": "noctis:ashen_warcamp",
         "chunk_count": 13
       }
-    ],
-    "exclusion_zone": {
-      "other_set": "noctis:giants_gehena",
-      "chunk_count": 6
-    }
+    ]
   }
 }

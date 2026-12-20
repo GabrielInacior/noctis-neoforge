@@ -67,10 +67,6 @@
         "other_set": "noctis:gunwarden_watchtower",
         "chunk_count": 5
       }
-    ],
-    "exclusion_zone": {
-      "other_set": "noctis:giants_overworld",
-      "chunk_count": 6
-    }
+    ]
   }
 }
