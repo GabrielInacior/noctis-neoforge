@@ -815,3 +815,62 @@ block,nightblade_court_inlay,OK,"round 12d: redrawn; beside red_glazed_terracott
 block,frost_court_metal,OK,"round 12d: redrawn; beside iron_block: mid-blue bevelled plates with near-white lit edges and one snowflake on the long plate; contrast now matches iron block; no speckle",2026-12-19
 block,lilin_court_metal,weak,"round 12d: redrawn; beside polished_blackstone: quilted bevelled diamonds in violet; the letter C is gone; busier than blackstone and only seen on furniture",2026-12-19
 block,bjorn_court_wood,weak,"round 12d: redrawn; beside dark_oak_planks: clinker strakes, lit top rows, one butt joint per board and one nail before it; reads as planks; the nails can look like lone speckles",2026-12-19
+block,bonewood_planks,OK,"round 12e: redrawn; beside birch_planks: ivory boards with a lit top row, 1 px joint, staggered end marks and two fine knots; the grey dashes are gone; a little greyer than birch",2026-12-19
+block,thornwood_planks,OK,"round 12e: redrawn; beside crimson_planks: dark red boards with three thorn bumps (lit tip over a dark pair); clean bevel, own hue",2026-12-19
+block,cinderwood_planks,weak,"round 12e: redrawn; beside dark_oak_planks: charred ash-brown boards, vertical checks and two embers in the joints; in game the two embers per tile make a lattice of orange dots and the wall reads as dark bricks more than as wood",2026-12-19
+block,ghostwood_planks,weak,round 12e: redrawn; beside pale_oak_planks: cold lilac vertical staves with one teal wisp; staves read well but the one wisp per tile repeats as a lattice of teal dots and the navy joints are heavy,2026-12-19
+block,dunecypress_planks,weak,"round 12e: redrawn; beside oak_planks and acacia_planks: three wide sun-blushed boards (5, 5, 6 rows) with one wind check each; own layout, but the pink sand hue sits close to cherry_planks in game",2026-12-19
+block,frostpine_planks,OK,"round 12e: redrawn; beside spruce_planks: blue four-row boards, lit top row, pine knot and two rime pixels; reads as a cold spruce",2026-12-19
+block,glasswillow_planks,weak,"round 12e: redrawn; beside bamboo_planks: aquamarine boards whose joints bow one pixel up and down (a ripple); a clear own look, but at 1:1 the broken joints are busier than any vanilla plank",2026-12-19
+block,mournwood_planks,weak,"round 12e: redrawn; beside warped_planks: violet vertical staves of 3, 5, 4 and 4 px with a dark tear under each end; the tears read as dashes at 1:1",2026-12-19
+block,rimewood_planks,OK,"round 12e: redrawn; beside cherry_planks and spruce_planks: slate boards with frost caps on two lit edges and one ice crack; ends staggered, clean",2026-12-19
+block,decor_oak,OK,"round 12e: redrawn; beside oak_planks and stripped_oak_log: three standing oak staves (5, 6, 5 px), bevelled, end marks; the old zigzag grain is gone",2026-12-19
+block,decor_oak_boards,OK,"round 12e: redrawn; beside oak_planks: four polished oak boards, lit top row, joint, staggered end marks",2026-12-19
+block,decor_mahogany,OK,"round 12e: redrawn; beside mangrove_planks: four standing mahogany staves, deep red, bevelled",2026-12-19
+block,decor_mahogany_boards,OK,"round 12e: redrawn; beside mangrove_planks: three wide mahogany boards (5, 5, 6 rows); a little flatter than mangrove",2026-12-19
+block,decor_bark,weak,"round 12e: redrawn; beside dark_oak_log: 2 and 3 px ridges with a lit left pixel and a dark valley, four bark splits; calmer and lighter than the vanilla log, which is a fine vertical noise",2026-12-19
+block,decor_sable,OK,"round 12e: looked at, left alone; beside black_wool: a smooth dark violet lacquer with faint vertical sheen; it is the frame of the nightblade lantern, not a wood, and reads as lacquer",2026-12-19
+block,crypt_wood,weak,"round 12e: redrawn; beside spruce_planks: two standing staves of 8 px with joints, end marks and four iron rivets; cleaner, but flatter and lighter than the dungeon wood it replaces",2026-12-19
+block,salon_plank_rough,weak,"round 12e: redrawn; beside oak_planks: three rough boards (5, 5, 6 rows), warm grey-brown with end marks; reads as plain planks, the roughness is mostly the muted colour",2026-12-19
+block,alchemists_bench_side,OK,"round 12e: redrawn; beside crafting_table_front: dark walnut boards with a sunk drawer, a brass knob and a plinth shadow",2026-12-19
+block,alchemists_bench_top,OK,"round 12e: redrawn; beside crafting_table_top: walnut boards with one green drip; the old violet, green and orange specks are gone",2026-12-19
+block,alchemists_bench_stone,OK,round 12e: redrawn; beside smooth_stone: one bevelled blue-grey slab with a hairline crack; the blotchy cobble look is gone,2026-12-19
+block,alchemists_bench_copper,OK,round 12e: redrawn; beside copper_block: two bevelled copper plates with four rivets and one verdigris stain,2026-12-19
+block,alchemists_bench_glass,OK,"round 12e: redrawn; beside glass: pale glass above, teal liquid below with a lit surface line and bubbles, specular streak; still opaque (alpha 255 as before)",2026-12-19
+block,alchemists_bench_vials,OK,"round 12e: redrawn; beside bookshelf: two shelves with three corked bottles each (red, blue, amber, green, violet, red) with a lit left pixel; the flat colour stripes are gone",2026-12-19
+block,blood_press,OK,"round 12e: redrawn; beside barrel_side: walnut board face in an iron band with a sunk window of blood, a meniscus and a specular streak; the gold frame is gone",2026-12-19
+block,chapel_pew_end,OK,round 12e: redrawn; beside lectern_sides: oak staves with a sunk panel and one inlaid gold cross; the target-like concentric squares are gone,2026-12-19
+block,log_bench_top,weak,"round 12e: redrawn; beside oak_planks: two rimewood half-log faces, bark edge row, grain along the length, one knot; wood-like now but blue-grey, so it still reads a little as slate",2026-12-19
+block,dining_table_top,OK,round 12e: redrawn; beside crafting_table_top: four polished mahogany boards with lit top rows and staggered end marks,2026-12-19
+block,bounty_board_top,OK,"round 12e: redrawn; beside barrel_top: dark walnut boards, plain on purpose (it is the top and bottom of the board)",2026-12-19
+block,bounty_board,OK,"round 12e: looked at, left alone; beside bookshelf: pinned notices (cream, red seal) on dark wood in a lit frame; reads as a notice board",2026-12-19
+block,crypt_shelf_front,OK,"round 12e: looked at, left alone; beside bookshelf: two shelves of books with a skull and tools; reads clearly, busy but it is a picture",2026-12-19
+block,hemomancy_table_front,OK,"round 12e: looked at, left alone; beside crafting_table_front: gold-capped cabinet with a fanged blood maw; reads as an illustration",2026-12-19
+block,hemomancy_table_side,OK,"round 12e: looked at, left alone; beside crafting_table_side: cabinet door with three brass pulls; reads",2026-12-19
+block,hemomancy_table_top,OK,"round 12e: redrawn; beside crafting_table_top: gold frame and crimson runner kept, the noisy brown body replaced by mahogany boards",2026-12-19
+block,hide_drum_side,OK,"round 12e: looked at, left alone; beside barrel_side: hide with rope lacing and nails between metal rims; reads as a drum",2026-12-19
+block,hide_drum_top,OK,"round 12e: looked at, left alone; beside barrel_top: round hide with a red sigil on a blue-grey corner field; reads as a drumhead",2026-12-19
+block,coffin_vesper_plank,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_side,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_lidh,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_lidf,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_door_lo,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_vesper_door_hi,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside dark_oak_planks: mauve-black boards with rose-gold trim",2026-12-19
+block,coffin_lilin_plank,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_side,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_lidh,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_lidf,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_door_lo,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_lilin_door_hi,weak,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside dark_oak_planks: violet boards with silver trim; the violet is still the most saturated wood of the mod",2026-12-19
+block,coffin_strigoi_plank,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_side,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_lidh,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_lidf,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_door_lo,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_strigoi_door_hi,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside spruce_planks: grey-green boards with moss and bronze trim",2026-12-19
+block,coffin_draugr_plank,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; standing planks; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_side,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lying side with bands; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_lidh,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; head lid with the cross; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_lidf,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; foot lid; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_door_lo,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; lower door; beside spruce_planks: bone-pale staves with iron bands",2026-12-19
+block,coffin_draugr_door_hi,OK,"round 12e: base redrawn (vanilla plank craft), overlay kept; upper door with the cross; beside spruce_planks: bone-pale staves with iron bands",2026-12-19

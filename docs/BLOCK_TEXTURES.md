@@ -197,6 +197,31 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 12e (19/12/2026): planks, decor woods, coffins and wooden furniture (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_planks.py`, `python tools/tex12_coffins.py`, `python tools/tex12_furniture.py` (each takes `--out DIR` and optional names). Before and after: `docs/gallery/round12e-planks-before-after.png`, `round12e-decor-before-after.png`, `round12e-coffins-a-before-after.png`, `round12e-coffins-b-before-after.png`, `round12e-furniture-before-after.png` (columns: before = 562f06e8, now, vanilla; 8x and 3x3). In game: `round12e-planks-ingame-1..4.png`. Plank craft (read from vanilla): lit top row, body of three adjacent tones in 1 to 4 px runs, dark joint, one staggered end mark per board with a lit pixel to its right, 7 tones, hard pixels.
+
+| face | layout and mark | vanilla beside it |
+|---|---|---|
+| bonewood_planks | four rows, ivory, two fine knots, marrow pores | birch_planks |
+| thornwood_planks | four rows, dark red, three thorn bumps | crimson_planks |
+| cinderwood_planks | four rows, ash-brown, vertical checks, two embers in joints | dark_oak_planks |
+| ghostwood_planks | vertical staves, cold lilac, one teal wisp | pale_oak_planks |
+| dunecypress_planks | three wide boards (5, 5, 6), wind checks | acacia_planks, oak_planks |
+| frostpine_planks | four rows, blue, pine knot, rime | spruce_planks |
+| glasswillow_planks | four rows with joints bowed one pixel (ripple) | bamboo_planks |
+| mournwood_planks | vertical staves 3, 5, 4, 4 px, tears | warped_planks |
+| rimewood_planks | four rows, slate, frost caps, one ice crack | cherry_planks |
+| decor_oak, decor_oak_boards | standing staves (5, 6, 5) and four polished boards | stripped_oak_log, oak_planks |
+| decor_mahogany, decor_mahogany_boards | four standing staves and three wide boards | mangrove_planks |
+| decor_bark | 2 and 3 px ridges, lit left pixel, dark valley, bark splits | dark_oak_log |
+| crypt_wood, salon_plank_rough | two staves with rivets; three rough boards | spruce_planks, oak_planks |
+| coffin_{vesper,lilin,strigoi,draugr}_{plank,side,lidh,lidf,door_lo,door_hi} | engine boards under the old overlays | dark_oak_planks, spruce_planks |
+| alchemists_bench_{side,top,stone,copper,glass,vials} | drawer front, plank top with one drip, slab, copper plates, glass with liquid, two shelves of bottles | crafting_table, smooth_stone, copper_block, glass, bookshelf |
+| blood_press, chapel_pew_end, log_bench_top, dining_table_top, bounty_board_top, hemomancy_table_top | iron-banded press window, panel with a gold cross, rimewood half logs, polished boards, dark boards, boards under the gold frame | barrel_side, lectern_sides, oak_planks, crafting_table_top |
+
+Left alone: decor_sable, bounty_board, crypt_shelf_front, hemomancy_table_front and _side, hide_drum_side and _top. Still weak: see CHANGELOG round 12e.
+
 ## Round 12d (19/12/2026): six court faces redrawn after a critic review (Implemented, Observed on sheets and in game)
 
 `python tools/tex12_court.py` (same generator, new painters `paint_bloodmaw`, `paint_draugr`, `paint_nightblade`, `round12d_frost`, `diamond_plate`, `bjorn_planks`). Before and after: `docs/gallery/round12d-court-redraw-before-after.png` (columns: before = 90288f46, now, vanilla; 8x and 3x3). In game: `docs/gallery/round12d-court-ingame-inlays.png`, `round12d-court-ingame-fittings.png`.

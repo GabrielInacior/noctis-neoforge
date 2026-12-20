@@ -1167,6 +1167,18 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
 - [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
 
+## Textures round 12e: planks, decor woods, coffins and wooden furniture (19/12/2026)
+
+- [x] Observed on sheets (`docs/gallery/round12e-*-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12e-planks-ingame-1..4.png`): the nine planks beside birch, crimson, dark oak, pale oak and oak; furniture and coffins as small models.
+- [x] Reproducible: the three generators were run into an empty folder and the 52 files match the committed PNGs byte for byte.
+- [ ] Stairs and slabs of the nine woods (they reuse the plank texture; inferred) beside the full block.
+- [ ] Doors and trapdoors of cinderwood, ghostwood, bonewood and the others are still built from the old plank colours (`tex5_planks.py`); put one next to its plank and decide whether to regenerate them.
+- [ ] Walk a bonewood, cinderwood and ghostwood house in daylight and torch light: cinderwood may still read as dark bricks, ghostwood's teal wisp as a lattice.
+- [ ] Alchemist's bench, blood press, chapel pew, dining table, log bench, hemomancy table, hide drum: face by face on the real models (only small models seen).
+- [ ] Standing and lying coffins of the four styles with the lid open and closed (door_lo and door_hi seams, plank base under the bands).
+- [ ] Hall woods (bjorn, dawn, frost, vesper) and `*_court_wood` beside the new planks (not looked at).
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
 ## Textures round 12d: six court faces redrawn (19/12/2026)
 
 - [x] Observed on sheets (`docs/gallery/round12d-court-redraw-before-after.png`) and in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12d-court-ingame-inlays.png`, `-fittings.png`): bloodmaw, draugr and nightblade inlays read as claws, shield and dagger at 1:1.
