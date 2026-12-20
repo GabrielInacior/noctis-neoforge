@@ -1,5 +1,11 @@
 # Changelog
 
+## Item icons: 107 non-equipment icons redrawn from OpenAI candidates (19/12/2026)
+
+- **Implemented:** `tools/oai_icons.py` generates icon candidates with the OpenAI Images API (key only from the `OPENAI_API_KEY` environment variable, spend log with a budget cap), samples them down to a true 16x16 by detecting the pixel-block grid, removes stray specks and replaces the near-black outline with a dark shade of each material (vanilla icons have no black border). `apply --picks tools/oai_picks.json` writes the chosen icons.
+- **Selection:** 107 of 187 non-equipment items, chosen one by one against our old icon and its vanilla analogue. Swords, armour and crossbows were not touched. Items where the candidate was worse stay as they were (thin or long items such as cords and chains, the bandolier belt, most oath scrolls).
+- **Observed:** inventory capture with 36 of the new icons reads well at 1:1. **Not done:** in-game check of every icon; planks, bricks and other structured block textures stay ours (the OpenAI versions lost joints and mortar).
+
 ## Merge with realms: one placement system for surface structures (19/12/2026)
 
 - Merged main (realms phases 1 and 2) into the structures branch. `noctis:dry_jigsaw` (`DryJigsaw.java`, its round `pad` and piece) is removed: its only extra, refusing a start over a lake or a blood pool, is the new `ground.dry` option of `noctis:grounded`, written by `tools/grounding.py` for the eleven realm holds (pack camp, moon shrine, wolf den, Moonhowl, Thornhide, ashen warren and warcamp, penitent monastery, blood ossuary, blood font, vampire graveyard). Every surface structure now has one placement rule.
