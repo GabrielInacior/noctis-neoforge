@@ -1,5 +1,20 @@
 # Changelog
 
+## Mobs 17: the enemies get structure (20/12/2026, branch wt/mobs)
+
+Owner: "texturization must also cover the enemies, they are badly textured, very smooth." Full diagnosis, numbers and honest status in [docs/MOBS17.md](docs/MOBS17.md).
+
+- **Diagnosis (observed):** by the pixel numbers the skins are not smoother than vanilla (flat 3x3 share 0.002 to 0.07 against vanilla 0.00 to 0.16, neighbour step 9.5 to 23 against 8.6 to 18.5); they read smooth because the noise has no structure, the bosses' faces were two white squares, boss texels are 1.15 to 1.7 times vanilla's (entity scale on tiny boxes), and the three roles of a clan are one body. Ranked list worst first and per-skin CSV in the doc; in-game before and after grids from the new preview scene `mobs` (`MobsShowcase.java`, preview only).
+- **Painter (implemented):** `tools/mob17_paint.py` + `mob17_lib.py` replace the paint of the rigs they rebuild: a material-specific fine layer (veins, bruises, folds, weave, strands, plate seams, strata), rim and ambient occlusion per texel, and a mark vocabulary (faces, scars, wounds, cracks, claws, stitches, rivets, glyphs, brocade, tallies). Same boxes, UV, bones and clips; no Java change, no network change; generators deterministic.
+- **Bosses (implemented):** 19 skins at 512x512 (same UV on a 2x2 texel grid; `PactModel` normalises UV by 256, glow layer 512 too) and one signature each from `docs/LORE.md` (Maren's tear track, Steinar's tally of debts, Hrodulf's three scars, Aldric's burning count, Dorcas's claw marks under flowers, Quell's hidden name in glowing runes, Vharn's glowing cracks, ...). Real faces (brow, eyes, nose, lips, jaw).
+- **Fiends (implemented):** 72 skins at 256 (their scale is vanilla's): the family painter marks every part in tones of its own ramp (wound colour and glyph per creature, a brand on the chest, a wound or crack on the back), never over a lit texel; hand marks for the flattest (lantern_moth wings, mirror_double, ghoul, mourner, charnel_crow). Glow layers kept (checked texel by texel against the old ones; the five hand faces moved their eyes).
+- **Townsfolk (implemented):** 66 skins: trade wear (soot and burns, stains in the faction's gem colour, ink, patches, hems); the hand drawn faces are kept.
+- **Guards, kings, elites (implemented):** `tools/mob17_guards.py` post-pass on the 15 atlases of nightwing, direwolf, dawnwarden (wear, wing veins, role marks, scars); idempotent.
+- **Tools:** `tools/mob17_build.py` (runner, `--out DIR`), `mob17_sheet.py` (before | after sheets, `--close`), `mob17_parts.py` (box addresses), `mob17_metrics.py` (the numbers); wired into `tools/generate.py` after `tools/townsfolk.py` (guards last). `bosses.render` reads supersampled skins.
+- **Numbers (observed, mean before to after):** bosses flat 0.026 to 0.005, edge 23.4 to 27.7; fiends 0.024 to 0.007, 20.9 to 26.4; townsfolk 0.070 to 0.041, 15.4 to 21.1; guards edge 9.5 to 12.2. Eye ledger: 172 rows `mob` in `docs/EYE_LEDGER.csv` (21 OK, 151 weak, honest).
+- **Weak, not fixed:** the three guard roles of a clan are still near twins (needs different silhouettes in `forge_art2.py`); translucent and glowing creatures changed little; at 8 to 10 blocks the in-game change is mostly tone variation (see `docs/gallery/mobs17-ingame-*.png`); minions, player forms and traits not touched.
+- **Gallery:** `docs/gallery/mobs17-*.png` (faces, bosses, flat fiends, fiend bodies, townsfolk, guards, in-game grids).
+
 ## Structures phase 7, part C: authored books, localised items, loot books and shelf books (20/12/2026, branch wt/books)
 
 Owner rule: lore lives in books, not signs. Part A and B bound the removed sign notices into 181 lecterns; read by eye they were bullet lists of one-line notices. This part writes the books.

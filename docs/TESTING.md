@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Mobs 17: enemy skins (20/12/2026, branch wt/mobs)
+
+- Implemented: painter, marks and runner (`tools/mob17_*.py`), 19 boss skins at 512x512, 72 fiend skins, 66 townsfolk skins, 15 guard atlases; preview scene `mobs`. Observed: before and after sheets and in-game grids in `docs/gallery/mobs17-*.png` (same camera and light), numbers in `docs/MOBS17_METRICS.csv`; checks `check.py`, `i18n.py`, `i18n_check.py`, `guide_check.py`, build, jar check 0, `runGameTestServer`.
+- To test in play: stand within 3 blocks of each boss (the 512 atlases) in daylight and at night: no UV seam or smeared texel, face and marks read, glow marks (eyes, cracks, runes) light up and nothing flickers; fiends: glow eyes still glow (ghoul, mourner, charnel_crow, mirror_double, lantern_moth changed their glow texels); a clan raid: the three roles at 10 blocks (expected: hard to tell apart); F5 and third person on the player forms (untouched).
+- Known weak: guard roles, translucent creatures, lantern_moth wings, the auto marks on some limbs, no per-fiend look beside vanilla for all 72 (see the ledger).
+- Not touched: minions, player forms, traits, armour layers.
+
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 
 - Implemented: nine icons from `tools/item17_ingots.py`. Observed: 8x sheet beside vanilla ingots (`docs/gallery/item17-ingots.png`).

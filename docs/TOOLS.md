@@ -1,5 +1,12 @@
 # Build and art tools
 
+## Mobs 17: enemy skins (`tools/mob17_*.py`, 20/12/2026)
+
+- `python tools/mob17_build.py [bosses|fiends|npcs] [names...] [--out DIR] [--ss N]` rebuilds the 19 bosses (512 atlas), the 72 fiends and the 66 townsfolk through `mob17_paint.py` and writes bbmodel, PNG, glow and rig JSON. No argument builds all (this is what `generate.py` runs). `--out DIR` writes under DIR (review without touching the assets).
+- **Order rule:** `mob17_build.py` must run after every older generator that writes the same rigs (`bosses.py`, `fiends2.py`, `forms.py`, `townsfolk.py`) and before `blockbench/export.py`; `mob17_guards.py` runs after `forge_art2.py` (it marks the bbmodels it dressed, so a second run does nothing). Do not run `fiends2.py main` after it without re-running `mob17_build.py` (it would overwrite the skins).
+- Marks: `mob17_marks_bosses.py`, `mob17_marks_fiends.py` (`THEME`, `auto`, hand marks), `mob17_marks_npcs.py`; vocabulary in `mob17_lib.py`. Box addresses for a new mark: `python tools/mob17_parts.py boss_maren` (bone, nth, material, size). Glow texels are never covered by family marks.
+- Review: `python tools/mob17_sheet.py OUT.png name... --after DIR [--before DIR] [--S 9] [--close 0.5]` (before | after; `MOB17_YAW`), `python tools/mob17_metrics.py BEFORE_DIR AFTER_DIR --csv OUT.csv` (flat, edge, tones). In the game: `-PnoctisPreview -PnoctisShowcase=mobs` with `NOCTIS_MOBS=ref,fiends,bosses,npcs,minions,clans`, `NOCTIS_MOBS_ROW`, `NOCTIS_MOBS_TAG`, `NOCTIS_MOBS_ZOOM` (`src/preview/java/br/noctis/MobsShowcase.java`, never in the JAR).
+
 ## Ingots, raw metal and nuggets (20/12/2026)
 
 `python tools/item17_ingots.py [--out DIR] [--sheet FILE]` writes the nine metal icons (4 ingots, 3 raw lumps, 2 nuggets). Deterministic. Wired into `generate.py` after `tex7_guns.py` so older generators do not overwrite it. The bar map and ramps are in the file; add a metal by giving it a ramp and a mark function.

@@ -63,6 +63,7 @@ final class Showcase {
     else if (mode.equals("benchwalk")) BenchWalk.tick(mc, time);
     else if (mode.equals("gehena")) gehena(mc, time);
     else if (mode.equals("lstructs")) limiarStructs(mc, time);
+    else if (mode.equals("mobs")) MobsShowcase.tick(mc, time);
     else if (mode.equals("fiends")) fiends(mc, time);
     else if (mode.equals("allies")) allies(mc, time);
     else if (mode.equals("bossprops")) bossprops(mc, time);

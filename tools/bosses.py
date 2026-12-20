@@ -5135,8 +5135,9 @@ def render(rig, tex, rot, yaw=0., pitch=10., S=6, light=True, glow=None, night=1
         c = (e1[0] * dy - e1[1] * dx) / det
         m = (a >= 0) & (a < 1) & (c >= 0) & (c < 1)
         if not m.any(): continue
-        tx = np.clip((tu + np.floor(a * tw)).astype(int), 0, 255)
-        ty = np.clip((tv + np.floor(c * th)).astype(int), 0, 255)
+        sc = T.shape[0] // 256   # supersampled skins (tools/mob17_paint.py): sc texels per model unit
+        tx = np.clip(np.floor((tu + a * tw) * sc).astype(int), 0, T.shape[1] - 1)
+        ty = np.clip(np.floor((tv + c * th) * sc).astype(int), 0, T.shape[0] - 1)
         col = T[ty, tx]
         m &= col[..., 3] > 25
         dep = p0[2] + a * e1[2] + c * e2[2]
