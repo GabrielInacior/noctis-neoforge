@@ -1169,3 +1169,16 @@ block,gilded_nightstone,OK,"round 13 metal: looked at beside obsidian; dark ston
 block,druids_cauldron_top,OK,"round 13 metal: looked at beside cauldron_top; mossy stone rim, left alone",2026-12-20
 block,druids_cauldron_side,OK,"round 13 metal: looked at beside cauldron_side; mossy bricks, left alone",2026-12-20
 block,druids_cauldron_inner,weak,"round 13 metal: looked at beside cauldron_inner; dark speckle noise, not redrawn (custom model, UV not checked)",2026-12-20
+block,strigoi_court_metal,OK,round 13e: redrawn after a critic review; beside copper_block and iron_block: two lancet arches cut into a wine-copper plate with lit sill and bevelled rails; was round scales that read as cobble,2026-12-20
+block,vermilion_block,OK,"round 13e: redrawn; beside copper_block: a cut-gem tile with a 10 x 10 table and four 2 px facets and a diagonal sheen; clean bevel and joint, a wall of tiles rather than a flat plate; was a ball pit",2026-12-20
+block,raw_silver_block,OK,round 13e: redrawn; beside raw_iron_block: ten rounded blue-grey nuggets with shade seams and two silver flecks; lighter and lumpier than the cracked glass before,2026-12-20
+block,blood_cauldron_top,OK,round 13e: redrawn; beside cauldron_top: iron lips with rivets and four small crimson inlays; the gold rim is gone so it matches the iron wall,2026-12-20
+block,sanguine_anvil_top,OK,round 13e: redrawn; beside anvil_top: forged vertical grain in three tones with a bevelled rim and one crimson channel; closer to the vanilla work surface,2026-12-20
+block,decor_brass,OK,round 13e: redrawn; beside gold_block: bevelled plate with a big domed boss and four corner rivets; no longer arcanum_court_metal without the rune,2026-12-20
+block,decor_bronze,OK,"round 13e: redrawn; beside copper_block: bevelled plate with two stacked chevron ridges; clean, the wall is a calm zigzag",2026-12-20
+block,gore_iron,OK,"round 13e: redrawn; beside iron_bars: dark plate with two wide diagonal straps, rivets at the crossings and one weeping stain; far calmer than the chain link",2026-12-20
+block,vein_crystal,weak,round 13e: redrawn; beside amethyst_cluster: two crossing blood fangs with a short centre shard; the silhouette no longer matches pale_crystal but reads as coral or a flower,2026-12-20
+block,rime_crystal_block,OK,round 13e: redrawn; beside packed_ice and amethyst_block: a soft frost cloud cut by one slanting fissure with a lit lip; no teeth,2026-12-20
+block,void_crystal_block,OK,round 13e: redrawn; beside amethyst_block: nine unseamed dark violet shards with a pin point; the pin point repeats in columns on a wall,2026-12-20
+block,vein_crystal_block,weak,round 13e: redrawn; beside amethyst_block: mottled dark ruby with one bright vessel; the vessel reads as contour lines on a wall and the mottle a little as meat,2026-12-20
+block,ember_crystal_block,OK,"round 13e: redrawn; beside amethyst_block and magma_block: six irregular amber crystals in black cinder; lively, a little like popcorn",2026-12-20

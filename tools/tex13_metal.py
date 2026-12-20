@@ -7,18 +7,23 @@ decor_gold), blurry brick lumps (silver, moonsteel, vermilion) or mush (decor_ir
 tone grid (0 darkest .. 7 lightest, light from the upper left), painted with a ramp that keeps the faction's metal colour:
 
     draugr_court_metal   clinker strakes: four overlapping iron strakes with a lit lap edge, a shadow line, offset butt seams, paired rivets, one verdigris drip
-    strigoi_court_metal  copper scales: three staggered rows of round scales (dark rim, lit upper left), the lower scales tucked under the upper ones
+    strigoi_court_metal  wine-copper tracery: two lancet (pointed gothic) arches cut into a bevelled plate (second pass, after the critic: the first pass was round scales)
     dawn_court_metal     gilt sunburst plate: bevelled frame, engraved inner groove, a sun disc with four ray points
     silver_block         four polished plates (2 x 2) with a seam, bevel, one cross glint on the upper left plate
     moonsteel_block      deep blue plate with a groove frame and an inlaid crescent moon with one star
-    vermilion_block      cinnabar cabochons: domed pills in a brick bond, dark gaps, lit upper left
-    blood_cauldron_top   iron rim ring with a gilt outer edge (only the 2 px frame is sampled by the cauldron model)
+    vermilion_block      cut cinnabar: a 10 x 10 table in four 2 px bevel facets with a diagonal sheen (second pass; the first pass was domed pills)
+    blood_cauldron_top   iron rim ring, lit and shaded lips, rivets, four crimson inlays, no gilt (only the 2 px frame is sampled by the cauldron model)
     blood_cauldron_side  cast iron wall: lit lip, two hoops with rivets, a crimson blood drop; the leg rows 13 to 15 are dark iron blocks
     blood_cauldron_inner dark iron bowl: a soft vignette in three tones and one welded seam with rivets
     blood_cauldron_bottom the four legs (vanilla's cut-out footprint, the model depends on it) as bevelled iron feet with a rivet
     blood_cauldron_content  thick blood: slow wave bands in four reds with a bright crest line
     sanguine_anvil_body  blackened iron: a lit top edge, a crimson inlay line, rivets, a shaded lower edge per section of the anvil
-    sanguine_anvil_top   the striking face: bevel, groove, a polished face with a crimson blood channel
+    sanguine_anvil_top   the striking face: forged vertical grain, bevelled rim, one crimson blood channel
+
+Second pass (critic review of 858dd052, thirteen faces): strigoi_court_metal, vermilion_block, raw_silver_block (rounded nuggets), blood_cauldron_top,
+sanguine_anvil_top, decor_brass (bossed plate), decor_bronze (chevron plate), gore_iron (wide diagonal cage), vein_crystal (crossed fangs) and the crystal blocks
+rime (glacier fissure), void (shard mosaic), vein (mottled ruby with one vessel), ember (amber in cinder).  Helpers: cells() weighted periodic Voronoi, cloud()
+smooth periodic noise, quant(), despeckle().
 
     python tools/tex13_metal.py [--out DIR] [name ...]
 
@@ -136,35 +141,6 @@ def draugr_court_metal():
     return paint(g, IRONV, {100: "5fa07f", 101: "3e7a5d"})
 
 
-def strigoi_court_metal():
-    """Copper scales: three staggered rows of round scales (centre spacing 8 across, 5 down, alternate rows shifted 4), each a dark rim, a lit upper left
-    arc and a shaded lower right; the lower row is drawn first so every scale tucks under the one above."""
-    g = new(1)
-    centres = []
-    for r in range(3, -1, -1):                              # bottom row first, upper rows over it
-        for k in range(3):
-            centres.append((r * 4 % 8 + k * 8 if r % 2 else k * 8, 1 + r * 4 - 1))
-    yy, xx = np.mgrid[0:16, 0:16]
-    for cx, cy in centres:
-        cx, cy = cx + .5, cy + 1.5
-        for y in range(16):
-            for x in range(16):
-                dx = (x + .5 - cx + 8) % 16 - 8
-                dy = (y + .5 - cy + 8) % 16 - 8
-                d = np.hypot(dx, dy * 1.15)
-                if d > 4.0:
-                    continue
-                if d > 3.2:
-                    t = 1 if (dx + dy) > 0 else 2
-                else:
-                    lit = -(dx * .6 + dy * .8)
-                    t = 5 if lit > 1.6 else (4 if lit > -.4 else 3)
-                    if d > 2.4 and lit < -1.6:
-                        t = 2
-                g[y, x] = t
-    return paint(g, COPPER)
-
-
 def dawn_court_metal():
     """A gilt sunburst plate: bevelled frame, a field one tone darker inside an engraved groove (dark on the upper left, lit on the lower right, the reverse
     of the bevel) and a sun: a 2 x 2 lit core, a ring of eight and four ray points on the axes."""
@@ -235,57 +211,6 @@ def moonsteel_block():
                 g[y, x] = 7 if (d1 > 3.2 and lit) else (6 if lit else 5)
     put(g, [(10, 10)], 7)
     return paint(g, MOON)
-
-
-DOME = [
-    "..444..",
-    ".46754.",
-    "4655443",
-    "4544332",
-    "4443322",
-    ".33222.",
-    "..222..",
-]
-
-
-def vermilion_block():
-    """Cinnabar cabochons: 7 px domes (hand drawn: a lit cap at the upper left, a shaded lower right) in a brick bond, two rows with the second shifted 4
-    and a 1 px gap, so every dome is the same shape and none is a lone speckle."""
-    g = new(1)
-    for ry, ox in ((0, 0), (8, 4)):
-        for k in range(2):
-            for dy, r in enumerate(DOME):
-                for dx, ch in enumerate(r):
-                    if ch != ".":
-                        g[ry + dy, (ox + k * 8 + dx) % 16] = int(ch)
-    return paint(g, CINNA)
-
-
-def blood_cauldron_top():
-    """The model samples only the 2 px frame (x 0..1, 14..15, y 0..1, 14..15): a gilt outer edge and an iron inner lip with a lit upper left, one rivet
-    at each corner.  The 12 x 12 middle is not drawn by the model and stays clear, like vanilla's."""
-    g = new(-1)
-    fill(g, 0, 0, 15, 15, 4)
-    fill(g, 3, 3, 12, 12, -1)
-    g[0, :] = 100
-    g[15, :] = 100
-    g[:, 0] = 100
-    g[:, 15] = 100
-    g[0, 0:15] = 101
-    g[0:15, 0] = 101
-    g[1, 1:15] = 5
-    g[1:15, 1] = 5
-    g[14, 1:15] = 3
-    g[1:15, 14] = 3
-    g[2, 2:14] = 3
-    g[2:14, 2] = 3
-    g[13, 2:14] = 2
-    g[2:14, 13] = 2
-    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
-        g[y, x] = 6
-    g[0, 15] = 102
-    g[15, 0] = 102
-    return paint(g, CAULD, {100: "b9822a", 101: "f0c35a", 102: "8a5c1a"})
 
 
 def blood_cauldron_side():
@@ -410,26 +335,6 @@ def sanguine_anvil_body():
     return paint(g, ANVIL, {100: "8f1822", 101: "e0525a"})
 
 
-def sanguine_anvil_top():
-    """The striking face (the model samples x 3 to 12 over the full length): a bevelled rim, a groove, a polished face and a crimson blood channel with
-    bright ends across the middle."""
-    g = new(-1)
-    bevel(g, 3, 0, 12, 15, 5, 3, 1, corner=2)
-    g[1, 4:12] = 1
-    g[14, 4:12] = 4
-    g[1:14, 4] = 1
-    g[2:15, 11] = 4
-    fill(g, 5, 2, 10, 13, 4)
-    g[2, 5:11] = 3
-    g[2:14, 5] = 3
-    g[7, 5:11] = 100
-    g[8, 5:11] = 101
-    g[7, 5] = 102
-    g[8, 10] = 100
-    g[7, 10] = 102
-    return paint(g, ANVIL, {100: "8f1822", 101: "6a0f19", 102: "e0525a"})
-
-
 def arcanum_court_metal():
     """Two stacked brass plates (16 x 8, bevelled), each with an engraved ring rune (a 5 x 5 circle, dark on the upper left and lit on the lower right
     like a cut groove, with a lit dot in the middle) and a rivet at both ends; the old face was a muddy low-contrast band with a blurred arch."""
@@ -446,83 +351,6 @@ def arcanum_court_metal():
             g[py + 3, rx] = 7
             g[py + 4, rx] = 2
     return paint(g, ramp("2b1d08", "a8873a", "fff0b0"))
-
-
-def facets(sites, lits, ramp_tones, glints=(), vein=None):
-    """Angular facets: every pixel takes the nearest site (periodic).  A pixel on the upper or left edge of its facet is one tone lighter, on the lower or
-    right edge one tone darker, so the facets read as raised and bevelled and there is no mortar line.  `lits` is the base tone of every facet."""
-    yy, xx = np.mgrid[0:16, 0:16]
-    best = np.full((16, 16), 1e9)
-    lab = np.zeros((16, 16), int)
-    for i, (sx, sy) in enumerate(sites):
-        dx = (xx - sx + 8) % 16 - 8
-        dy = (yy - sy + 8) % 16 - 8
-        d = np.hypot(dx, dy)
-        m = d < best
-        best[m] = d[m]
-        lab[m] = i
-    g = np.zeros((16, 16), int)
-    for y in range(16):
-        for x in range(16):
-            l = lab[y, x]
-            t = lits[l]
-            if lab[(y - 1) % 16, x] != l or lab[y, (x - 1) % 16] != l:
-                t += 1
-            if lab[(y + 1) % 16, x] != l or lab[y, (x + 1) % 16] != l:
-                t -= 1 if t == lits[l] else 0
-                if lab[(y + 1) % 16, x] != l and lab[(y - 1) % 16, x] == l and lab[y, (x - 1) % 16] == l:
-                    t = lits[l] - 1
-                if lab[y, (x + 1) % 16] != l and lab[y, (x - 1) % 16] == l and lab[(y - 1) % 16, x] == l:
-                    t = lits[l] - 1
-            g[y, x] = t
-    for x, y in glints:
-        g[y % 16, x % 16] = 7
-    if vein:
-        for x, y in vein:
-            g[y % 16, x % 16] = 7
-    return g
-
-
-def raw_silver_block():
-    """Raw silver ore: seven angular lumps of dull blue-grey rock, each bevelled (lit upper left, shaded lower right, no mortar), cut by one thin vein of
-    bright silver running from the upper right to the lower left with two glints; the old face was a regular cobble with even grout."""
-    sites = [(3, 2), (11, 2), (7, 7), (14, 9), (2, 11), (9, 13)]
-    lits = [4, 3, 4, 3, 3, 4]
-    g = facets(sites, lits, None)
-    vein = [(14, 0), (13, 1), (13, 2), (12, 3), (11, 3), (11, 4), (10, 5), (9, 6), (9, 7), (8, 8), (7, 9), (6, 10), (6, 11), (5, 12), (4, 13)]
-    for x, y in vein:
-        g[y, x] = 6
-        g[y, x + 1 if x < 15 else 0] = np.where(g[y, x + 1 if x < 15 else 0] >= 5, g[y, x + 1 if x < 15 else 0], 5)
-    for x, y in ((13, 2), (9, 6), (6, 11)):
-        g[y, x] = 7
-    return paint(g, ramp("1c2233", "6a7690", "e6efff"))
-
-
-def decor_brass():
-    """Banded brass: two bevelled sheets (16 x 8) with a row of four rivets on each; it was the same vertical ribs as crypt_pipe."""
-    g = new(4)
-    for py in (0, 8):
-        bevel(g, 0, py, 15, py + 7, 6, 4, 2, corner=3)
-        for rx in (2, 6, 10, 14):
-            g[py + 3, rx] = 7
-            g[py + 4, rx] = 2
-    return paint(g, ramp("2c1a08", "b6842a", "fff0a6"))
-
-
-def decor_bronze():
-    """Studded bronze: a bevelled plate with four round studs (4 x 4: lit cap, body, shade, a shadow row under each), nothing else; it was diagonal stripes
-    with bright specks."""
-    g = new(3)
-    bevel(g, 0, 0, 15, 15, 5, 3, 1, corner=2)
-    stud = [".66.", "6744", "5443", ".33."]
-    for cx, cy in ((2, 2), (10, 2), (2, 10), (10, 10)):
-        for dy, r in enumerate(stud):
-            for dx, ch in enumerate(r):
-                if ch != ".":
-                    g[cy + dy, cx + dx] = int(ch)
-        g[cy + 4, cx + 1:cx + 3] = 1
-        g[cy + 3, cx + 4] = 1
-    return paint(g, ramp("2a1608", "a8702c", "ffe8a8"))
 
 
 def decor_gold():
@@ -553,33 +381,6 @@ def decor_iron():
             g[y, x0 + 1] = 6
             g[y + 1, x0 + 1] = 2
     return paint(g, ramp("15141a", "5c5864", "c4c0cc"))
-
-
-def gore_iron():
-    """Gibbet cage iron: two diagonal straps 2 px wide cross every 8 px into a diamond lattice (lit upper edge, shaded lower edge, a rivet where they cross)
-    over black, and a rust-red stain running down from three of the rivets; it was an unstructured grey mush with brown smears."""
-    g = new(1)
-    for y in range(16):
-        for x in range(16):
-            a = (x - y) % 8
-            b = (x + y) % 8
-            if a in (0, 1):
-                g[y, x] = 5 if a == 0 else 3
-            if b in (0, 1):
-                g[y, x] = max(g[y, x], 4) if b == 0 else max(g[y, x], 2)
-            if a in (0, 1) and b in (0, 1):
-                g[y, x] = 6 if (a, b) == (0, 0) else 4
-    for x, y in ((4, 4), (12, 4), (4, 12)):
-        pass
-    xs = [x for y in range(16) for x in range(16) if (x - y) % 8 == 0 and (x + y) % 8 == 0]
-    for x, y in ((0, 0), (8, 0), (4, 4), (12, 4), (0, 8), (8, 8), (4, 12), (12, 12)):
-        if (x - y) % 8 == 0 and (x + y) % 8 == 0:
-            g[y, x] = 7
-    stains = [(4, 5, 3), (12, 5, 2), (4, 13, 2)]
-    for x, y, n in stains:
-        for i in range(n):
-            g[(y + i) % 16, x] = 100 + i
-    return paint(g, ramp("0f0e12", "4c4854", "b8b4c0"), {100: "7a2a1c", 101: "5a1c14", 102: "3a120e"})
 
 
 def shard(g, xc, ytip, ybot, w, tones, lean=0.0, tip=3, tipt=7):
@@ -615,16 +416,6 @@ def rime_crystal():
     g[14:16, 5:11] = np.where(g[14:16, 5:11] >= 0, 2, 2)
     g[14:16, 3:13] = 2
     g[15, 3:13] = 1
-    return g
-
-
-def vein_crystal(pulse=0.0):
-    """Blood crystal: three broad jagged shards of different height leaning apart, a chipped notch in the tallest and two small chips; it was an open red hand."""
-    g = new(-1)
-    shard(g, 3, 7, 15, 5, [5, 6, 4, 3, 2], lean=-.2, tip=2)
-    shard(g, 13, 6, 15, 5, [5, 6, 4, 3, 2], lean=.2, tip=2)
-    shard(g, 8, 1, 15, 6, [5, 6, 7, 4, 3, 2], lean=0.05, tip=3)
-    g[15, :] = np.where(g[15, :] >= 0, 1, -1)
     return g
 
 
@@ -671,6 +462,377 @@ def ember_crystal():
 
 
 ROCK = {100: "0e0807", 101: "1c1210", 102: "2e201b", 103: "45322a", 104: "5e463a"}
+
+
+# ---- round 13 second pass (critic review of 858dd052): new painters ----------------------------------------------------------------------------------
+def cells(sites, metric="round", gap=0.0):
+    """Weighted periodic Voronoi.  sites: (x, y, r).  Returns label (-1 where the pixel is in a gap or outside every cell), the offset (dx, dy) from the cell
+    centre and the cell radius.  A pixel belongs to the cell with the smallest d - r; it is a gap pixel when the runner up is within `gap` of it."""
+    n = len(sites)
+    sc = np.zeros((n, 16, 16))
+    off = np.zeros((n, 2, 16, 16))
+    yy, xx = np.mgrid[0:16, 0:16]
+    for i, (sx, sy, r) in enumerate(sites):
+        dx = (xx + .5 - sx - .5 + 8) % 16 - 8
+        dy = (yy + .5 - sy - .5 + 8) % 16 - 8
+        d = np.hypot(dx, dy) if metric == "round" else np.maximum(np.abs(dx) * .87 + np.abs(dy) * .5, np.abs(dy))
+        sc[i] = d - r
+        off[i, 0], off[i, 1] = dx, dy
+    order = np.argsort(sc, axis=0)
+    best = order[0]
+    lab = np.zeros((16, 16), int)
+    dxy = np.zeros((16, 16, 2))
+    for y in range(16):
+        for x in range(16):
+            i = best[y, x]
+            lab[y, x] = i
+            dxy[y, x] = off[i, 0, y, x], off[i, 1, y, x]
+            s1, s2 = sc[order[0, y, x], y, x], sc[order[1, y, x], y, x]
+            if gap and (s2 - s1 < gap or s1 > 0):
+                lab[y, x] = -1
+    return lab, dxy
+
+
+def cloud(seed, terms=5, maxk=3):
+    """Smooth periodic noise (a sum of cosines with fixed phases): the soft mottling of a gem mass."""
+    rs = np.random.RandomState(seed)
+    yy, xx = np.mgrid[0:16, 0:16]
+    v = np.zeros((16, 16))
+    for _ in range(terms):
+        kx, ky = rs.randint(-maxk, maxk + 1), rs.randint(0, maxk + 1)
+        if kx == 0 and ky == 0:
+            kx = 1
+        v += np.cos(2 * np.pi * (kx * xx + ky * yy) / 16 + rs.uniform(0, 6.28)) * rs.uniform(.6, 1.0)
+    return v
+
+
+def quant(v, shares, tones):
+    """Split v into len(tones) bands whose pixel counts follow `shares` (darkest band first)."""
+    order = np.sort(v.ravel())
+    g = np.zeros(v.shape, int)
+    acc = 0.0
+    edges = []
+    for s in shares[:-1]:
+        acc += s
+        edges.append(order[int(len(order) * acc)])
+    for y in range(16):
+        for x in range(16):
+            b = sum(1 for e in edges if v[y, x] >= e)
+            g[y, x] = tones[b]
+    return g
+
+
+def despeckle(g, passes=2):
+    """A pixel with no 4-neighbour of its own tone takes the commonest neighbour tone: no lone speckles."""
+    for _ in range(passes):
+        h = g.copy()
+        for y in range(16):
+            for x in range(16):
+                nb = [g[(y - 1) % 16, x], g[(y + 1) % 16, x], g[y, (x - 1) % 16], g[y, (x + 1) % 16]]
+                if g[y, x] not in nb:
+                    h[y, x] = max(set(nb), key=nb.count)
+        g = h
+    return g
+
+
+OXB = ramp("260a0d", "8a2f26", "e08f6c")
+
+
+def strigoi_court_metal():
+    """Wine-copper tracery plate: two lancet (pointed gothic) arches cut into the plate, each recess dark on its upper left walls and lit on its lower right
+    walls (the groove reads as cut, not raised), a calm floor and a lit sill; the rails above and below are bevelled and the pillar between the arches is two
+    pixels wide so the wall of tiles reads as a gothic arcade.  The old face was rounded scale lumps that read as cobble."""
+    g = new(4)
+    g[0, :] = 6
+    g[1, :] = 5
+    g[14, :] = 3
+    g[15, :] = 2
+    arch = ["...16...",
+            "..1336..",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".133336.",
+            ".166666."]
+    for ox in (0, 8):
+        for dy, r in enumerate(arch):
+            for dx, ch in enumerate(r):
+                if ch != ".":
+                    g[2 + dy, ox + dx] = int(ch)
+    for ox in (0, 8):
+        g[3:6, ox + 3:ox + 5] = np.where(g[3:6, ox + 3:ox + 5] == 3, 4, g[3:6, ox + 3:ox + 5])   # a lighter crown in the point of the arch
+    g[2:14, 7] = 5
+    g[2:14, 15] = 3
+    g[2:14, 0] = 5
+    g[2:14, 8] = 4
+    return paint(g, OXB)
+
+
+def vermilion_block():
+    """Cut cinnabar: a flat 10 x 10 table surrounded by four 2 px bevel facets like a gem seen from above (top lit 6, left 5, right 3, bottom 2), a thin
+    dark joint around the tile and one glint on the table; vanilla's copper block is a flat plate with a diagonal sheen, this is a faceted slab and needs no rivets."""
+    g = new(1)
+    for y in range(1, 15):
+        for x in range(1, 15):
+            u, v = x - 7.5, y - 7.5
+            if max(abs(u), abs(v)) <= 4.5:
+                t = 4
+                if abs(u) >= 4.5 or abs(v) >= 4.5:
+                    t = 5 if (u < 0 or v < 0) else 3
+            elif abs(v) > abs(u):
+                t = 6 if v < 0 else 2
+            elif abs(v) == abs(u):
+                t = 4
+            else:
+                t = 5 if u < 0 else 3
+            g[y, x] = t
+    g[0, :] = 2
+    g[:, 0] = 2
+    for x, y in ((4, 7), (5, 6), (6, 5), (7, 4)):                    # one diagonal sheen across the table, like vanilla copper's
+        g[y, x] = 6
+    for x, y in ((5, 7), (6, 6), (7, 5), (6, 7), (7, 6), (7, 7)):
+        g[y, x] = 5
+    g[5, 5] = 7
+    return paint(g, CINNA)
+
+
+def raw_silver_block():
+    """Raw silver ore: ten rounded nuggets of dull blue-grey rock of different sizes (domes lit on the upper left, shaded on the lower right, a dark seam
+    where two meet) and two short bright silver veins cut across the lit nuggets.  Vanilla's raw iron block is the same kind of lumpy mass; the old face was
+    angular facets with white diagonal lines, which read as cracked glass."""
+    sites = [(2, 3, 3.4), (9, 1, 3.0), (13, 5, 3.0), (6, 7, 3.6), (11, 11, 3.6), (2, 11, 3.2), (7, 14, 2.6), (14, 14, 2.2), (0, 7, 2.2), (5, 0, 2.0)]
+    lab, d = cells(sites)
+    g = new(3)
+    for y in range(16):
+        for x in range(16):
+            r = sites[lab[y, x]][2]
+            dx, dy = d[y, x]
+            s = -(dx * .6 + dy * .8) / r
+            t = 6 if s > .5 else (5 if s > .0 else (4 if s > -.5 else 3))
+            if lab[(y - 1) % 16, x] != lab[y, x] or lab[y, (x - 1) % 16] != lab[y, x]:
+                t = 2
+            elif lab[(y + 1) % 16, x] != lab[y, x] or lab[y, (x + 1) % 16] != lab[y, x]:
+                t = min(t, 3)
+            g[y, x] = t
+    for x, y in ((4, 2), (5, 1), (6, 7), (7, 6), (8, 5)):
+        g[y, x] = 7 if (x, y) in ((5, 1), (7, 6)) else 6
+    return paint(g, ramp("1c2335", "7a87a2", "f2f6ff"))
+
+
+def blood_cauldron_top():
+    """The model samples only the 2 px frame (x 0..1, 14..15, y 0..1, 14..15): cast iron like the wall and the bowl, a lit outer lip at the upper left, a
+    shaded one at the lower right, one rivet at each corner and four small crimson inlays (one at the middle of each side) as the only accent.  No gilt: the old gold rim fought the
+    iron of the rest of the cauldron.  The 12 x 12 middle stays clear like vanilla's."""
+    g = new(-1)
+    fill(g, 0, 0, 15, 15, 3)
+    fill(g, 3, 3, 12, 12, -1)
+    g[0, 0:15] = 5
+    g[0:15, 0] = 5
+    g[1, 1:15] = 4
+    g[1:15, 1] = 4
+    g[15, 1:16] = 1
+    g[1:16, 15] = 1
+    g[14, 2:15] = 2
+    g[2:15, 14] = 2
+    g[2, 2:14] = 3
+    g[2:14, 2] = 3
+    g[13, 2:14] = 2
+    g[2:14, 13] = 2
+    for x, y in ((7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):      # four small inlays of blood, one at the middle of each side
+        g[y, x] = 100 if (x + y) % 2 else 101
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        g[y, x] = 6
+    g[0, 15] = 3
+    g[15, 0] = 3
+    return paint(g, CAULD, {100: "8f1822", 101: "6a0f19"})
+
+
+def sanguine_anvil_top():
+    """The striking face (the model samples x 3 to 12 over the full length): forged iron with vertical hammer grain in three tones, like vanilla's anvil
+    top, a bevelled rim and one thin crimson blood channel down the middle with a bright pair at each end."""
+    g = new(-1)
+    for c in range(3, 13):
+        for y in range(16):
+            g[y, c] = 3 + ((c * 7 + (y + c * 5) // 5 * 3) % 3)
+    g[0, 3:13] = 5
+    g[1, 4:12] = np.where(g[1, 4:12] > 4, 4, g[1, 4:12])
+    g[0:15, 3] = 6
+    g[1:15, 4] = np.where(g[1:15, 4] < 5, 4, g[1:15, 4])
+    g[0:15, 12] = 2
+    g[1:15, 11] = np.where(g[1:15, 11] > 3, 3, g[1:15, 11])
+    g[15, 3:13] = 1
+    g[14, 4:12] = np.where(g[14, 4:12] > 3, 3, g[14, 4:12])
+    g[0, 3] = 6
+    g[15, 3], g[15, 12] = 1, 1
+    g[3:13, 7] = 100
+    g[3:13, 8] = np.where(g[3:13, 8] > 3, 3, g[3:13, 8])
+    g[3, 7], g[12, 7] = 102, 102
+    g[4, 7], g[11, 7] = 101, 101
+    return paint(g, ANVIL, {100: "6a0f19", 101: "b8303a", 102: "e0525a"})
+
+
+def decor_brass():
+    """Bossed brass: a bevelled plate with a big domed boss in the middle (lit cap, a shadow cast to the lower right) and a rivet in each corner; the old face
+    was two rivet strips, a near copy of arcanum_court_metal without the rune."""
+    g = new(4)
+    bevel(g, 0, 0, 15, 15, 6, 4, 2, corner=3)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 7.5
+            d = np.hypot(dx, dy)
+            if d <= 4.2:
+                s = -(dx * .6 + dy * .8) / 4.2
+                g[y, x] = 7 if s > .78 else (6 if s > .3 else (5 if s > -.15 else (4 if s > -.55 else 3)))
+                if d > 3.4 and s < -.1:
+                    g[y, x] = 2
+            elif d <= 5.2 and dx + dy > 0.8:
+                g[y, x] = 2
+    for rx, ry in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        g[ry, rx] = 7 if rx < 8 else 6
+        g[ry + 1, rx + 1] = 2 if rx < 8 else g[ry + 1, rx + 1]
+    return paint(g, ramp("2c1a08", "b6842a", "fff0a6"))
+
+
+def decor_bronze():
+    """Chevron bronze: a bevelled plate with two stacked V ridges (3 px: lit upper edge, body, shade lower edge, pointing down) like a sergeant's stripes cast
+    in the metal; the old face was four lumpy studs.  Nothing else on the plate."""
+    g = new(3)
+    bevel(g, 0, 0, 15, 15, 5, 3, 1, corner=2)
+    for band in (1, 9):
+        for x in range(1, 15):
+            k = int(abs(x - 7.5) - .5) // 1
+            k = min(k, 6)
+            y0 = band + k // 1
+            for i, t in enumerate((6, 5, 2)):
+                y = y0 + i
+                if 1 <= y <= 14:
+                    g[y, x] = t
+    return paint(g, ramp("2a1608", "a8702c", "ffe8a8"))
+
+
+def gore_iron():
+    """Gibbet cage iron: a dark riveted plate crossed by two diagonal straps (3 px: lit, body, shade) from corner to corner, so the wall of tiles shows a wide
+    diamond lattice instead of a dense mesh; a rivet at each crossing, a black shadow on the plate under the straps and a blood stain weeping from the middle
+    rivet.  The old face was a close chain-link."""
+    g = new(2)
+    st = np.zeros((16, 16), bool)
+    for y in range(16):
+        for x in range(16):
+            a = (x - y) % 16
+            b = (x + y) % 16
+            ina = a in (15, 0, 1)
+            inb = b in (15, 0, 1)
+            if inb:
+                g[y, x] = {15: 5, 0: 4, 1: 3}[b]
+                st[y, x] = True
+            if ina:
+                g[y, x] = {15: 3, 0: 4, 1: 5}[a]
+                st[y, x] = True
+    for y in range(16):
+        for x in range(16):
+            if not st[y, x] and (st[y, (x - 1) % 16] or st[(y - 1) % 16, x]):
+                g[y, x] = 1
+    for x, y in ((0, 0), (8, 8)):
+        g[y, x] = 7
+        for dx, dy in ((1, 0), (0, 1), (1, 1)):
+            g[(y + dy) % 16, (x + dx) % 16] = 2
+    for i, y in enumerate((9, 10, 11, 12)):
+        g[y, 8] = 100 + min(i, 2)
+    g[9, 9] = 100
+    return paint(g, ramp("0b0a0d", "4c4854", "c4c0cc"), {100: "8f1822", 101: "6a0f19", 102: "3a0a10"})
+
+
+# ---- vein_crystal cluster: crossed fangs ----------------------------------------------------------------------------------------------------------------
+def vein_crystal(pulse=0.0):
+    """Blood fangs: two long curved shards crossing like a pair of fangs (one from the lower left leaning right, one from the lower right leaning left), a short
+    upright shard in the fork and a low stub on each side; nothing like pale quartz's tall centre column, and the pair of fangs is the vampire sign."""
+    g = new(-1)
+    shard(g, 12, 0, 15, 5, [5, 6, 4, 3, 2], lean=-.66, tip=4, tipt=7)
+    shard(g, 3, 2, 15, 5, [5, 6, 4, 3, 2], lean=.6, tip=4, tipt=7)
+    shard(g, 8, 8, 15, 4, [6, 7, 4, 3], lean=0.0, tip=3, tipt=7)
+    shard(g, 1, 10, 15, 3, [5, 4, 3], lean=-.1, tip=3, tipt=6)
+    shard(g, 14, 11, 15, 3, [5, 4, 3], lean=.1, tip=3, tipt=6)
+    g[15, :] = np.where(g[15, :] >= 0, 1, -1)
+    return g
+
+
+# ---- crystal blocks ---------------------------------------------------------------------------------------------------------------------------------------
+def rime_crystal_block():
+    """Glacier ice: a soft mass in three frost blues (vanilla's packed ice is the same calm cloud) cut by one long slanting fissure (a dark line with a lit lip
+    on its lower right) and a short branch, the lips flashing white at three points.  No repeating teeth: the old face was a row of icicles that tiled like a zigzag print."""
+    v = cloud(11, 4, 2)
+    g = despeckle(quant(v, [.34, .46, .20], [2, 3, 4]))
+    main = [(14, 0), (13, 1), (13, 2), (12, 3), (11, 3), (11, 4), (10, 5), (9, 6), (9, 7), (8, 8), (7, 9), (6, 9), (6, 10), (5, 11), (4, 12), (4, 13), (3, 14), (2, 15)]
+    branch = [(11, 4), (12, 5), (13, 5), (14, 6), (15, 7)]
+    for x, y in main + branch:
+        g[y, x] = 1
+    for x, y in main + branch:
+        if g[y, (x + 1) % 16] != 1:
+            g[y, (x + 1) % 16] = 6
+    for x, y in ((12, 3), (8, 8), (4, 12)):
+        g[y, (x + 1) % 16] = 7
+    return g
+
+
+def void_crystal_block():
+    """Void shard mosaic: nine tight, irregular shards of near black violet with no seam lines (neighbours differ by one tone), two shards catching a violet
+    light and one bright pin point; vanilla's amethyst block is also an unseamed crystal mass.  The old face was a grid of identical pyramids (studded leather)."""
+    sites = [(2, 2, 0), (8, 1, 0), (13, 3, 0), (5, 7, 0), (11, 8, 0), (1, 11, 0), (7, 12, 0), (13, 13, 0), (4, 15, 0)]
+    lab, d = cells(sites)
+    tones = [3, 2, 4, 2, 3, 4, 2, 5, 3]
+    g = new(2)
+    for y in range(16):
+        for x in range(16):
+            g[y, x] = tones[lab[y, x]]
+    g[3, 3], g[3, 2], g[2, 3] = 6, 5, 5
+    g[8, 12] = 7
+    g[9, 12], g[8, 11] = 5, 5
+    return g
+
+
+def vein_crystal_block():
+    """Blood ruby: a dark ruby mass mottled in four tones like a gem seen into (the soft cloud of vanilla's amethyst block), one bright vessel running slowly
+    across the tile and wrapping the edges (no branches, so the wall shows calm parallel veins instead of a net); the old face was pink cracks on flat red that read as cracked clay."""
+    v = cloud(5, 5, 3)
+    g = despeckle(quant(v, [.34, .40, .22, .04], [1, 2, 3, 4]), 3)
+    H = [5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 9, 8, 7, 6]
+    for x, y in enumerate(H):
+        g[y, x] = 6
+    g[7, 5] = 7
+    g[8, 6] = 7
+    return g
+
+
+def ember_crystal_block():
+    """Amber in cinder: six irregular hexagonal amber crystals of different sizes set in a dark cinder matrix (each cut by a diagonal, lit upper left and shaded
+    lower right, with a molten pale core), so it reads as gems in slag instead of the old regular honeycomb of orange bubbles."""
+    sites = [(3, 3, 3.6), (11, 2, 3.0), (8, 8, 3.6), (14, 9, 2.6), (2, 12, 3.2), (9, 14, 2.6)]
+    lab, d = cells(sites, metric="hex", gap=0.9)
+    rock = despeckle(quant(cloud(3, 3, 2), [.62, .38], [100, 101]))
+    g = new(100)
+    for y in range(16):
+        for x in range(16):
+            if lab[y, x] < 0:
+                g[y, x] = rock[y, x]
+                continue
+            r = sites[lab[y, x]][2]
+            dx, dy = d[y, x]
+            s = dx * .5 + dy * .5
+            t = 5 if s < -.9 else (4 if s < .9 else 3)
+            if np.hypot(dx, dy) < .8:
+                t = 6
+            g[y, x] = t
+    for cx, cy, r in sites:
+        g[cy % 16, cx % 16] = 7
+    return g
+
+
+EMBER_BLOCK = ramp("3a0e06", "c0480c", "ffe29a")
 
 
 RAMPS = {
@@ -729,79 +891,6 @@ def pale_crystal_block():
     return g
 
 
-def rime_crystal_block():
-    """Icicle teeth: two rows of downward pointing teeth (8 px wide and tall, the second row shifted 4), each tooth lit on its left half and shaded on its right,
-    the gaps between them a deep frost blue; the whole tile reads as a mouth of ice, nothing like the other crystals."""
-    g = new(1)
-    for ry, ox in ((0, 0), (8, 4)):
-        for k in range(2):
-            x0 = ox + k * 8
-            for r in range(8):
-                half = (8 - r) / 2.0
-                for x in range(16):
-                    dx = (x - (x0 + 3.5) + 8) % 16 - 8
-                    if abs(dx) <= half - .5:
-                        g[ry + r, x] = (6 if dx < 0 else 4) if r < 7 else 7
-                        if abs(dx) > half - 1.5:
-                            g[ry + r, x] = 7 if dx < 0 else 2
-    return g
-
-
-def void_crystal_block():
-    """Faceted studs: a 2 x 2 grid of square pyramids (8 x 8, four triangular facets: top 6, left 5, right 3, bottom 2 and a lit apex); the cut of a gem, in
-    near black violet."""
-    g = new(2)
-    for ox in (0, 8):
-        for oy in (0, 8):
-            for y in range(8):
-                for x in range(8):
-                    dx, dy = x - 3.5, y - 3.5
-                    if abs(dy) >= abs(dx):
-                        t = 5 if dy < 0 else 1
-                    else:
-                        t = 4 if dx < 0 else 2
-                    g[oy + y, ox + x] = t
-            g[oy + 3:oy + 5, ox + 3:ox + 5] = 6
-            g[oy + 3, ox + 3] = 7
-    return g
-
-
-def vein_crystal_block():
-    """Blood vessels in dark ruby: a smooth two tone body with a branching network of lit vessels (a trunk 2 px wide, thinner branches, a dark halo under each),
-    drawn so the network wraps across all four tile edges; the vessels carry the glow."""
-    g = new(1)
-    yy, xx = np.mgrid[0:16, 0:16]
-    for y in range(16):
-        for x in range(16):
-            g[y, x] = 2
-    H = [6, 6, 5, 5, 4, 4, 5, 6, 7, 7, 8, 8, 7, 7, 6, 6]
-    for x, y in enumerate(H):
-        g[(y + 1) % 16, x] = 1
-        g[y, x] = 6
-        g[(y - 1) % 16, x] = 5
-    V = [13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 10, 11, 12, 13, 13, 13]
-    for y, x in enumerate(V):
-        g[y, (x + 1) % 16] = 1
-        g[y, x] = 6
-    put(g, [(9, 8), (9, 9)], 6)
-    for x, y in ((3, 6), (3, 7), (3, 8), (3, 9), (2, 10), (14, 3), (14, 2), (13, 1), (13, 0)):
-        g[y, x] = 5
-    return g
-
-
-def ember_crystal_block():
-    """Amber honeycomb: four bevelled hexagon-like cells (8 x 8, the second row shifted 4, lit upper left, shaded lower right) each with a molten 2 x 2 core,
-    set in dark seams; the stretched hexes keep it from reading as bricks or as dots."""
-    sites = [(0, 0), (8, 0), (4, 8), (12, 8)]
-    g = facets(sites, [4, 4, 4, 4], None)
-    for cx, cy in sites:
-        for dy in (0, 1):
-            for dx in (0, 1):
-                g[(cy + dy) % 16, (cx + dx) % 16] = 6
-        g[cy % 16, cx % 16] = 7
-    return g
-
-
 CRYSTAL_BLOCKS = {
     "pale_crystal_block": (pale_crystal_block, ramp("2a3560", "8ea6dc", "ffffff"), .26),
     "rime_crystal_block": (rime_crystal_block, ramp("0e2f46", "3a9cc4", "f2ffff"), .26),
@@ -837,8 +926,9 @@ def block_companions(name, rgb, out):
     Image.fromarray(gs).save(out / f"{name}_glow_s.png")
 
 
+BLOCK_SPECIAL = {"ember_crystal_block": {100: "120a08", 101: "251612"}}
 for _n, (_f, _r, _sh) in CRYSTAL_BLOCKS.items():
-    TEX[_n] = (lambda f=_f, r=_r: paint(f(), r))
+    TEX[_n] = (lambda f=_f, r=_r, n=_n: paint(f(), r, BLOCK_SPECIAL.get(n)))
 
 
 def write_vein(out):

@@ -197,6 +197,28 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13e metal and minerals (20/12/2026): thirteen faces redrawn after a critic review (Implemented, Observed on sheets and in game)
+
+The critic rejected thirteen faces of the 13 metal round; my eye agreed with all (see CHANGELOG). `python tools/tex13_metal.py [--out DIR] [name ...]` redraws them. Before = 858dd052. Light from the upper left, hard pixels, no lone speckles.
+
+| Face | Counterpart | Structure now | Verdict by eye |
+|---|---|---|---|
+| strigoi_court_metal | iron_block, copper_block | wine-copper plate with two lancet arches cut in (dark upper left walls, lit lower right walls, lit sill), bevelled rails, two pixel pillar | OK, reads as a gothic arcade |
+| vermilion_block | copper_block | cut cinnabar tile: 10 x 10 table, four 2 px bevel facets, a diagonal sheen, dark joint | OK; a wall of bevelled tiles |
+| raw_silver_block | raw_iron_block | ten rounded nuggets of blue-grey rock (domes, shade seams), two silver flecks | OK |
+| blood_cauldron_top | cauldron_top | iron lips, rivets, four crimson inlays; the gold rim is gone | OK |
+| sanguine_anvil_top | anvil_top | forged vertical grain in three tones, bevelled rim, one crimson channel with bright ends | OK |
+| decor_brass | gold_block | bevelled plate, a big domed boss, four corner rivets | OK |
+| decor_bronze | copper_block | bevelled plate with two stacked chevron ridges | OK; zigzag wall |
+| gore_iron | iron_bars | dark plate with two diagonal straps corner to corner, rivets at the crossings, one weeping stain | OK |
+| vein_crystal | amethyst_cluster | two crossing blood fangs, a short centre shard and two stubs, 10 frame pulse kept | weak: reads as coral or a flower |
+| rime_crystal_block | packed_ice, amethyst_block | three frost blues in a soft cloud, one slanting fissure with a lit lip and a branch | OK |
+| void_crystal_block | amethyst_block | nine unseamed dark violet shards, two lit, one pin point | OK |
+| vein_crystal_block | amethyst_block | mottled dark ruby and one bright vessel across the tile | weak: contour lines on a wall, a little like meat |
+| ember_crystal_block | amethyst_block, magma_block | six irregular amber crystals (lit upper left, pale core) in black cinder | OK; a little like popcorn |
+
+Tried and dropped: round scales for strigoi (cobble), a pyramid grid for void (studded leather), a vessel network for vein (a crazed net on a wall), a regular honeycomb for ember (orange peel), a gem-cut ruby for the cluster (it stands on its point). Sheets: `docs/gallery/round13-metal2-before-after-a.png`, `-b.png`; in game `docs/gallery/round13-metal2-ingame-1..5.png`.
+
 ## Round 13 metal and minerals (20/12/2026): metal, cauldron, anvil and crystal faces (Implemented, Observed on sheets and in game)
 
 `python tools/tex13_metal.py [--out DIR] [name ...]` (deterministic, hand drawn on a tone grid, light from the upper left). Before = commit a506d2c7. Vanilla's metal blocks are calm: a lit and a shaded edge, two or three body tones and one accent. The old faces were camouflage noise, blurry lumps or open "hands" (crystal clusters); each face below has its own structure and keeps its faction colour.

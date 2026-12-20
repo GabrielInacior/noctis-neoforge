@@ -1344,3 +1344,12 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Judge pale_crystal_block (bark or bamboo?), vermilion_block (ball pit?) and raw_silver_block on a built wall; redraw if they stay weak.
 - [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
 
+## Textures round 13e: metal and minerals after a critic review (20/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-metal2-ingame-1..4.png`): raw silver, vermilion, rime, void, vein and ember blocks, the cauldron and the anvil beside vanilla iron, copper, raw iron, packed ice, amethyst, magma and gold blocks, the vein cluster beside amethyst clusters.
+- [x] Reproducible: `python tools/tex13_metal.py` run twice gives the same PNGs; only the 13 faces and the `_s`, `_glow`, `_glow_s` of the crystal blocks changed.
+- [ ] strigoi_court_metal on a strigoi brazier and pinnacle, decor_brass on candlesticks and chandeliers, decor_bronze on bjorn sconces and lanterns, gore_iron on the gibbet cage, meat hook and bloodied altar at 1:1 (the capture showed them tiny).
+- [ ] The glow of the rime, void, vein and ember blocks at night, with and without a shader pack; the vein cluster pulse.
+- [ ] Judge vein_crystal (coral?) and vein_crystal_block (meat?) on a built wall; redraw if they stay weak.
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
