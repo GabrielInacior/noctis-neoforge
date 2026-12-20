@@ -55,7 +55,7 @@ final class WebAuditDump {
       var links = new JsonArray();
       for (int m : Web.LINKS.get(n.id())) links.add(m);
       o.add("links", links);
-      o.addProperty("gate", Web.GATE.getOrDefault(n.id(), 1));
+      o.addProperty("gate", Web.gateOf(n.id()));
       if (Web.TALENT_OF.containsKey(n.id())) o.addProperty("talent", Web.TALENT_OF.get(n.id()));
       if (Web.SLOT_OF.containsKey(n.id())) o.addProperty("slot", Web.SLOT_OF.get(n.id()));
       extra(o, n);
@@ -118,6 +118,11 @@ final class WebAuditDump {
     }
   }
 
-  /** Fields only the redesigned Web has (ring, tier, requirements); kept apart so the dump reads one source. */
-  static void extra(JsonObject o, Web.Node n) {}
+  /** Fields only the redesigned Web has: the level ring and the nodes that must be taken first. */
+  static void extra(JsonObject o, Web.Node n) {
+    o.addProperty("ring", n.ring());
+    var req = new JsonArray();
+    for (int r : Web.REQ.getOrDefault(n.id(), new int[0])) req.add(r);
+    o.add("req", req);
+  }
 }

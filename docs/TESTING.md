@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Blood Web curve and screen (20/12/2026, branch wt/rpg)
+
+- **Implemented and passing (GameTest, required `pactos`):** `WebTest` (see CHANGELOG). All 4 required tests pass. `python tools/web_audit.py build/web_audit.json --check` is the audit after a change of the web.
+- **Observed:** audit numbers in docs/PROGRESSION.md; the layout picture `docs/gallery/web_layout.png` looks coherent (some long bridge links, a compact core wedge).
+- **To test by a person:** open the Web (J) at level 1, 10, 40, 90 for each pact; the fog, the tooltips (en_us and pt_br), `N`, `S`, `B`, the map click and drag, zoom and drag together with the map, a pact with no bloodline, window resize, GUI scale 1 to 4, a second player on a server (take, reset, relog, death). Check that nothing the tooltip calls takeable is refused and that the next-up ring never rests on a locked node.
+
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 
 - Implemented: nine icons from `tools/item17_ingots.py`. Observed: 8x sheet beside vanilla ingots (`docs/gallery/item17-ingots.png`).

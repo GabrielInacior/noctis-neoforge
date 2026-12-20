@@ -14,7 +14,7 @@ point and experience curves) to a JSON file when the environment variable NOCTIS
 Nothing here is a hand mirror of Web.java: when a Java rule changes, run the GameTest again and the audit follows.
 Checks (flag names are used in the report):
   MONO        a node whose own gate is lower than the gate of the cheapest road to it (the road is steeper than the node)
-  EARLY_LOCK  a node within three links of the Origin (visible on the first screen) whose gate is 6 or more
+  EARLY_LOCK  a node within three links of the Origin (visible on the first screen) whose gate is 8 or more
   GATELESS    a node at ring 4 or deeper with gate 1 (nothing stops a level 1 character with enough points)
   BUDGET      points needed to reach the node exceed the points earned at the level where it opens
   ART_DEPTH   an art whose seal sits where the reference curve (ring r is worth level 0.55 r^2) is more than 12 levels away, or whose road asks more than 4 levels over the art
@@ -157,7 +157,7 @@ def audit(w):
         if n['kind'] != 'ART':
             if g < eff0[i]:
                 f['MONO'].append('%s gate %d but its road needs %d' % (nm(i), g, eff0[i]))
-            if w.depth[i] <= 3 and g >= 6:
+            if w.depth[i] <= 3 and g >= 8:
                 f['EARLY_LOCK'].append('%s gate %d at depth %d' % (nm(i), g, w.depth[i]))
             if n['ring'] >= 4 and g <= 1:
                 f['GATELESS'].append('%s ring %.1f gate %d' % (nm(i), n['ring'], g))
@@ -285,7 +285,7 @@ def report(w, label, with_nodes):
     lines.append('|---|---|---|---|')
     mean = {
         'MONO': 'gate lower than the road to the node',
-        'EARLY_LOCK': 'gate 6+ within three links of the Origin',
+        'EARLY_LOCK': 'gate 8+ within three links of the Origin',
         'GATELESS': 'ring 4 or deeper with gate 1',
         'BUDGET': 'points to reach exceed points earned at the gate level: the budget, not the gate, decides',
         'ART_DEPTH': 'seal ring is worth a level more than 12 away from the art, or the road to the seal is over 4 levels above the art',

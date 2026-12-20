@@ -30,6 +30,7 @@ final class WebScreen extends Screen {
 
   boolean open(int id) {
     if (taken(id)) return false;
+    for (int r : Web.REQ.getOrDefault(id, new int[0])) if (!taken(r)) return false;
     for (int n : Web.LINKS.get(id)) if (taken(n)) return true;
     return false;
   }
@@ -106,11 +107,7 @@ final class WebScreen extends Screen {
   }
 
   int gate(int id) {
-    if (Web.SLOT_OF.containsKey(id)) {
-      int art = Web.artOf(id, pact(), line());
-      return art < 0 ? Integer.MAX_VALUE : Arts.ALL.get(art).level();
-    }
-    return Web.GATE.getOrDefault(id, 1);
+    return Web.gateFor(pact(), line(), id);
   }
 
   String sigils() {
@@ -251,90 +248,31 @@ final class WebScreen extends Screen {
 
   void draw(GuiGraphicsExtractor g, int mx, int my) {
     hover = -1;
+    refresh();
     for (var e : Web.EDGES) {
       var a = Web.NODES.get(e[0]);
       var b = Web.NODES.get(e[1]);
       boolean lit = taken(a.id()) && taken(b.id());
       boolean near = taken(a.id()) || taken(b.id());
+      boolean seen = shown(a.id()) && shown(b.id());
       int litC = clanHue();
-      line(g, sx(a), sy(a), sx(b), sy(b), lit ? litC : near ? 0xff7a4a56 : 0xff35263a);
+      line(g, sx(a), sy(a), sx(b), sy(b), lit ? litC : near ? 0xff7a4a56 : seen ? 0xff35263a : 0xff1f1728);
       if (lit) line(g, sx(a), sy(a) + 1, sx(b), sy(b) + 1, litC & 0x80ffffff);
     }
     g.nextStratum();
+    var next = nextUp();
     for (var n : Web.NODES) {
       int x = sx(n), y = sy(n);
       int size = WebLayout.diameter(n, zoom);
       int r = size / 2;
       if (x + r < 0 || x - r >= width || y + r < 26 || y - r >= height - 16) continue;
       if (Math.hypot(mx - x, my - y) <= r + .5 && my >= 26 && my < height - 16) hover = n.id();
-      int hue = n.spoke() < 0 ? 0xffe3ad66 : 0xff000000 | Web.SPOKE_HUE[n.spoke()];
-      boolean got = taken(n.id()), can = open(n.id()) && level() >= gate(n.id());
-      if (n.kind() == Web.Kind.TALENT || n.kind() == Web.Kind.ACTIVE || n.kind() == Web.Kind.ART) {
-        if (size >= 10) {
-          core(g, n, x, y, size, got, can);
-          continue;
-        }
-      }
-      String frames = "frames_" + pact();
-      if (size < 10) {
-        int radius = r;
-        diamond(
-            g,
-            x,
-            y,
-            radius,
-            hover == n.id() ? 0xffffffff : got ? 0xffffcb78 : can ? hue : 0xff78637a);
-        if (radius >= 2) diamond(g, x, y, radius - 1, got ? hue : 0xff17101e);
+      if (!shown(n.id())) {
+        diamond(g, x, y, Math.max(1, Math.min(3, r / 3)), hover == n.id() ? 0xff9a7aa0 : 0xff2d2236);
         continue;
       }
-      if (has(frames) && has("icons")) {
-        // Frames: minor 20, notable 26, keystone 34 px; columns locked, open, taken.
-        int fs =
-            n.kind() == Web.Kind.KEYSTONE || n.kind() == Web.Kind.ORIGIN
-                ? 34
-                : n.kind() == Web.Kind.NOTABLE || n.kind() == Web.Kind.BOON ? 26 : 20;
-        int fv = fs == 20 ? 0 : fs == 26 ? 20 : 46;
-        int state = got ? 2 : can ? 1 : 0;
-        g.pose().pushMatrix();
-        g.pose().translate(x, y);
-        float sc = size / (float) fs;
-        g.pose().scale(sc, sc);
-        blit(g, frames, -fs / 2, -fs / 2, state * fs, fv, fs, fs, 102, 80);
-        int iu, iv;
-        if (n.kind() == Web.Kind.BOON) {
-          var holder = Web.effect(Web.boonEffect(Web.BOONS.get(n.id()), pact()));
-          if (holder != null)
-            g.blitSprite(
-                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                net.minecraft.client.gui.Gui.getMobEffectSprite(holder),
-                -9,
-                -9,
-                18,
-                18);
-          if (!got && !can) g.fill(-8, -8, 8, 8, 0x90100a18);
-          g.pose().popMatrix();
-          continue;
-        } else if (n.kind() == Web.Kind.KEYSTONE) {
-          iu = n.spoke() * 16;
-          iv = 16;
-        } else if (n.kind() == Web.Kind.ORIGIN) {
-          iu = 6 * 16;
-          iv = 16;
-        } else {
-          iu = n.stats()[0].ordinal() * 16;
-          iv = n.kind() == Web.Kind.NOTABLE ? 32 : 0;
-        }
-
-        blit(g, "icons", -8, -8, iu, iv, 16, 16, 256, 48);
-        if (!got && !can) g.fill(-8, -8, 8, 8, 0x90100a18);
-        if (hover == n.id()) g.fill(-fs / 2, -fs / 2, fs / 2, fs / 2, 0x30ffffff);
-        g.pose().popMatrix();
-        continue;
-      }
-      diamond(g, x, y, r - 1, got ? 0xffffe5b4 : can ? 0xffc0907a : 0xff2a1d30);
-      diamond(g, x, y, r - 2, got ? hue : can ? (hue & 0x00ffffff) | 0x90000000 : 0xff15101d);
-      if (n.kind() == Web.Kind.KEYSTONE) diamond(g, x, y, r - 4, got ? 0xffffffff : 0xff3a2a40);
-      if (hover == n.id()) diamond(g, x, y, r - 1, 0x50ffffff);
+      paintNode(g, n, x, y, size);
+      overlay(g, n, x, y, size, next);
     }
     var w = web;
     int level = w == null ? 1 : w.level(), points = w == null ? 0 : w.points();
@@ -372,7 +310,7 @@ final class WebScreen extends Screen {
       g.fill(lc - half, 16, lc - half + 2 * half * w.xp() / Math.max(1, w.need()), 19, 0xffe0354f);
     }
     g.fill(0, height - 16, width, height, 0xee100a18);
-    String hint = TC.s("Drag to move  •  Scroll to zoom  •  F whole web  •  R reset  •  Tab next screen");
+    String hint = TC.s("Drag to move  •  Scroll to zoom  •  F whole web  •  R centre  •  S filter  •  B build  •  N next up");
     if (font.width(hint) > width - 16) hint = font.plainSubstrByWidth(hint, width - 28) + "…";
     g.centeredText(
         font,
@@ -380,6 +318,12 @@ final class WebScreen extends Screen {
         width / 2,
         height - 12,
         0xff8a7a8a);
+    if (line() >= 0) {
+      drawMap(g);
+      drawButtons(g, mx, my);
+      if (summary) drawSummary(g, points);
+      if (buttonAt(mx, my) >= 0 || overMap(mx, my)) hover = -1;
+    }
     if (line() < 0) {
       // A pact with no bloodline: the web stays dark until an Oath gives the blood a school.
       g.fill(0, height / 2 - 26, width, height / 2 + 26, 0xd0100a18);
@@ -394,6 +338,14 @@ final class WebScreen extends Screen {
     if (hover >= 0) {
       var n = Web.NODES.get(hover);
       var lines = new ArrayList<Component>();
+      if (!shown(hover)) {
+        lines.add(Component.literal(TC.s("Beyond your reach")).withColor(0x8a7a8a));
+        int need = gate(hover);
+        if (need != Integer.MAX_VALUE) lines.add(Component.literal(TC.s("Opens at Blood Level %s", need)).withColor(0xd3c1bf));
+        lines.add(Component.literal(TC.s("Take the nodes that lead here first")).withColor(0x8a7a8a));
+        g.setComponentTooltipForNextFrame(font, lines, mx, my);
+        return;
+      }
       if (n.kind() == Web.Kind.TALENT || n.kind() == Web.Kind.ACTIVE || n.kind() == Web.Kind.ART) {
         coreTooltip(g, n, lines, points, mx, my);
         return;
@@ -414,15 +366,377 @@ final class WebScreen extends Screen {
               T.tr("Permanent %s", Component.translatable(holder.value().getDescriptionId()).withColor(0x9cdeb2))
                   .withColor(0xffd84a));
       } else if (n.info() != null) lines.add(Component.literal(TC.s(n.info())).withColor(0xffd84a));
-      lines.add(
-          Component.literal(
-                  taken(n.id())
-                      ? TC.s("Taken")
-                      : open(n.id())
-                          ? points > 0 ? TC.s("Click to take") : TC.s("No points left")
-                          : TC.s("Not connected"))
-              .withColor(taken(n.id()) ? 0x9cdeb2 : 0x8a7a8a));
+      var why = reason(n.id());
+      lines.add(why != null ? why : Component.literal(TC.s("Click to take")).withColor(0xffd27a));
       g.setComponentTooltipForNextFrame(font, lines, mx, my);
+    }
+  }
+
+
+  /** Draws one revealed node: seal, frame and icon, lit or dim by what the player can do with it. */
+  void paintNode(GuiGraphicsExtractor g, Web.Node n, int x, int y, int size) {
+    int r = size / 2;
+    int hue = n.spoke() < 0 ? 0xffe3ad66 : 0xff000000 | Web.SPOKE_HUE[n.spoke()];
+    boolean got = taken(n.id()), can = open(n.id()) && level() >= gate(n.id());
+    if (n.kind() == Web.Kind.TALENT || n.kind() == Web.Kind.ACTIVE || n.kind() == Web.Kind.ART) {
+      if (size >= 10) {
+        core(g, n, x, y, size, got, can);
+        return;
+      }
+    }
+    String frames = "frames_" + pact();
+    if (size < 10) {
+      int radius = r;
+      diamond(
+          g,
+          x,
+          y,
+          radius,
+          hover == n.id() ? 0xffffffff : got ? 0xffffcb78 : can ? hue : 0xff78637a);
+      if (radius >= 2) diamond(g, x, y, radius - 1, got ? hue : 0xff17101e);
+      return;
+    }
+    if (has(frames) && has("icons")) {
+      // Frames: minor 20, notable 26, keystone 34 px; columns locked, open, taken.
+      int fs =
+          n.kind() == Web.Kind.KEYSTONE || n.kind() == Web.Kind.ORIGIN
+              ? 34
+              : n.kind() == Web.Kind.NOTABLE || n.kind() == Web.Kind.BOON ? 26 : 20;
+      int fv = fs == 20 ? 0 : fs == 26 ? 20 : 46;
+      int state = got ? 2 : can ? 1 : 0;
+      g.pose().pushMatrix();
+      g.pose().translate(x, y);
+      float sc = size / (float) fs;
+      g.pose().scale(sc, sc);
+      blit(g, frames, -fs / 2, -fs / 2, state * fs, fv, fs, fs, 102, 80);
+      int iu, iv;
+      if (n.kind() == Web.Kind.BOON) {
+        var holder = Web.effect(Web.boonEffect(Web.BOONS.get(n.id()), pact()));
+        if (holder != null)
+          g.blitSprite(
+              net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+              net.minecraft.client.gui.Gui.getMobEffectSprite(holder),
+              -9,
+              -9,
+              18,
+              18);
+        if (!got && !can) g.fill(-8, -8, 8, 8, 0x90100a18);
+        g.pose().popMatrix();
+        return;
+      } else if (n.kind() == Web.Kind.KEYSTONE) {
+        iu = n.spoke() * 16;
+        iv = 16;
+      } else if (n.kind() == Web.Kind.ORIGIN) {
+        iu = 6 * 16;
+        iv = 16;
+      } else {
+        iu = n.stats()[0].ordinal() * 16;
+        iv = n.kind() == Web.Kind.NOTABLE ? 32 : 0;
+      }
+
+      blit(g, "icons", -8, -8, iu, iv, 16, 16, 256, 48);
+      if (!got && !can) g.fill(-8, -8, 8, 8, 0x90100a18);
+      if (hover == n.id()) g.fill(-fs / 2, -fs / 2, fs / 2, fs / 2, 0x30ffffff);
+      g.pose().popMatrix();
+      return;
+    }
+    diamond(g, x, y, r - 1, got ? 0xffffe5b4 : can ? 0xffc0907a : 0xff2a1d30);
+    diamond(g, x, y, r - 2, got ? hue : can ? (hue & 0x00ffffff) | 0x90000000 : 0xff15101d);
+    if (n.kind() == Web.Kind.KEYSTONE) diamond(g, x, y, r - 4, got ? 0xffffffff : 0xff3a2a40);
+    if (hover == n.id()) diamond(g, x, y, r - 1, 0x50ffffff);
+  }
+
+  // ------------------------------------------------------------------ fog, next up, filter
+
+  /** Links from the road the player has walked (taken nodes joined to the Origin) to every node. */
+  int[] dist = new int[Web.NODES.size()];
+  long[] seen = new long[0];
+  int seenLevel = -1;
+  List<Integer> nextCache = List.of();
+
+  /** Recomputes the fog when the taken nodes or the level changed. */
+  void refresh() {
+    var w = web;
+    long[] bits = w == null ? new long[] {1} : w.bits();
+    if (seenLevel == level() && java.util.Arrays.equals(seen, bits)) return;
+    seen = bits.clone();
+    seenLevel = level();
+    var d = dist;
+    java.util.Arrays.fill(d, Integer.MAX_VALUE);
+    var queue = new ArrayDeque<Integer>();
+    var road = new boolean[d.length];
+    road[0] = true;
+    queue.add(0);
+    while (!queue.isEmpty()) {
+      int u = queue.poll();
+      for (int v : Web.LINKS.get(u)) if (!road[v] && taken(v)) {
+        road[v] = true;
+        queue.add(v);
+      }
+    }
+    for (int i = 0; i < d.length; i++) if (road[i]) {
+      d[i] = 0;
+      queue.add(i);
+    }
+    while (!queue.isEmpty()) {
+      int u = queue.poll();
+      for (int v : Web.LINKS.get(u)) if (d[v] == Integer.MAX_VALUE) {
+        d[v] = d[u] + 1;
+        queue.add(v);
+      }
+    }
+    nextCache = null;
+  }
+
+  /**
+   * Fog of war: a node is shown when it is taken, touches the road, or lies within three links of it and asks at most
+   * twelve levels more than the player has. Everything else is a dim silhouette, so deep and restricted skills never
+   * crowd the first screen, and an empty seal of another build is never shown.
+   */
+  boolean shown(int id) {
+    if (taken(id)) return true;
+    var n = Web.NODES.get(id);
+    if (n.kind() == Web.Kind.ART && Web.artOf(id, pact(), line()) < 0) return false;
+    int d = dist[id];
+    return d <= 1 || d <= 3 && gate(id) <= level() + FOG_LEVELS;
+  }
+
+  static final int FOG_LEVELS = 12;
+
+  /** What blocks a node, or null when it can be taken now. */
+  Component reason(int id) {
+    var w = web;
+    int need = gate(id);
+    if (taken(id)) return Component.literal(TC.s("Taken")).withColor(0x9cdeb2);
+    var n = Web.NODES.get(id);
+    if (n.kind() == Web.Kind.ART && Web.artOf(id, pact(), line()) < 0)
+      return Component.literal(TC.s("Nothing is bound to this seal for your blood")).withColor(0x8a7a8a);
+    if (need != Integer.MAX_VALUE && level() < need) return Component.literal(TC.s("Needs Blood Level %s", need)).withColor(0xe0354f);
+    for (int r : Web.REQ.getOrDefault(id, new int[0])) if (!taken(r)) return Component.literal(TC.s("Take %s first", title(r))).withColor(0xe0354f);
+    if (!open(id)) return Component.literal(TC.s("Not connected: take a node beside it first")).withColor(0x8a7a8a);
+    if (w == null || w.points() <= 0) return Component.literal(TC.s("No points left")).withColor(0x8a7a8a);
+    return null;
+  }
+
+  /** Name of a node for messages. */
+  String title(int id) {
+    var n = Web.NODES.get(id);
+    if (n.kind() == Web.Kind.TALENT || n.kind() == Web.Kind.ACTIVE) return Noctis.title(pact(), Web.TALENT_OF.get(id));
+    if (n.kind() == Web.Kind.ART) {
+      int art = Web.artOf(id, pact(), line());
+      return art < 0 ? TC.s("Bloodline art") : Arts.ALL.get(art).label();
+    }
+    return n.name() != null ? TC.s(n.name()) : TC.s("Minor Node");
+  }
+
+  /** Takeable now: open, level reached, prerequisites met, something on the seal. */
+  boolean takeable(int id) {
+    return reason(id) == null;
+  }
+
+  /** The nodes worth taking next, best first: seals, talents and powers, then notables, keystones and boons, then stat nodes of the filter. */
+  List<Integer> nextUp() {
+    if (nextCache != null) return nextCache;
+    var out = new ArrayList<Integer>();
+    for (var n : Web.NODES) if (n.id() > 0 && takeable(n.id())) out.add(n.id());
+    out.sort(Comparator.comparingInt((Integer id) -> -priority(id)).thenComparingInt(id -> dist[id]).thenComparingInt(id -> id));
+    nextCache = out.size() > 5 ? new ArrayList<>(out.subList(0, 5)) : out;
+    return nextCache;
+  }
+
+  int priority(int id) {
+    var n = Web.NODES.get(id);
+    int base = switch (n.kind()) {
+      case ART, ACTIVE, TALENT -> 30;
+      case KEYSTONE -> 28;
+      case NOTABLE, BOON -> 20;
+      default -> 5;
+    };
+    return base + (matches(n) ? 40 : 0) - Web.NODES.get(id).kind().ordinal() / 4;
+  }
+
+  /** Stat filter: -1 shows everything, otherwise the ordinal of the Web.Stat the player is looking for. */
+  int filter = -1;
+  boolean summary;
+
+  boolean matches(Web.Node n) {
+    if (filter < 0) return false;
+    for (var st : n.stats()) if (st.ordinal() == filter) return true;
+    return false;
+  }
+
+  void cycleFilter(int step) {
+    int count = Web.Stat.values().length;
+    filter = Math.floorMod(filter + 1 + step, count + 1) - 1;
+    nextCache = null;
+  }
+
+  String filterLabel() {
+    return filter < 0 ? TC.s("Filter: all") : TC.s("Filter: %s", TC.s(Web.Stat.values()[filter].label));
+  }
+
+  /** Marks that sit over a painted node: the next-up pulse, the level a locked node asks, the stat filter. */
+  void overlay(GuiGraphicsExtractor g, Web.Node n, int x, int y, int size, List<Integer> next) {
+    int r = size / 2 + 2;
+    int id = n.id();
+    if (filter >= 0) {
+      if (matches(n)) ring(g, x, y, r + 1, 0xffffe5b4);
+      else if (!taken(id)) g.fill(x - size / 2, y - size / 2, x + size / 2 + 1, y + size / 2 + 1, 0x90100a18);
+    }
+    if (next.contains(id)) {
+      float pulse = .55f + .45f * (float) Math.sin(System.currentTimeMillis() / 260.0);
+      ring(g, x, y, r, ((int) (pulse * 255) << 24) | 0xffd27a);
+    } else if (!taken(id) && open(id) && zoom >= .7 && level() < gate(id) && gate(id) != Integer.MAX_VALUE && Web.REQ.getOrDefault(id, new int[0]).length == 0) {
+      g.centeredText(font, Component.literal(TC.s("Lv %s", gate(id))), x, y + size / 2 + 2, 0xffb0485a);
+    }
+  }
+
+  void ring(GuiGraphicsExtractor g, int x, int y, int r, int color) {
+    g.fill(x - r, y - r, x + r + 1, y - r + 1, color);
+    g.fill(x - r, y + r, x + r + 1, y + r + 1, color);
+    g.fill(x - r, y - r, x - r + 1, y + r + 1, color);
+    g.fill(x + r, y - r, x + r + 1, y + r + 1, color);
+  }
+
+  // ------------------------------------------------------------------ build summary and minimap
+
+  /** The totals of every taken node: what the character is made of. */
+  void drawSummary(GuiGraphicsExtractor g, int points) {
+    var totals = new double[Web.Stat.values().length];
+    int[] spoke = new int[6];
+    int taken = 0, keys = 0, arts = 0, boons = 0;
+    for (var n : Web.NODES) {
+      if (n.id() == 0 || !taken(n.id())) continue;
+      taken++;
+      if (n.spoke() >= 0 && n.kind() != Web.Kind.ART) spoke[n.spoke()]++;
+      if (n.kind() == Web.Kind.KEYSTONE) keys++;
+      if (n.kind() == Web.Kind.ART) arts++;
+      if (n.kind() == Web.Kind.BOON) boons++;
+      for (int i = 0; i < n.stats().length; i++) totals[n.stats()[i].ordinal()] += n.values()[i];
+    }
+    var lines = new ArrayList<String>();
+    lines.add(TC.s("Your build"));
+    lines.add(TC.s("%s nodes  •  %s arts  •  %s keystones  •  %s boons", taken, arts, keys, boons));
+    var lean = new StringBuilder();
+    for (int s = 0; s < 6; s++) if (spoke[s] > 0) lean.append(lean.length() > 0 ? "  " : "").append(TC.s(Web.SPOKES[s])).append(' ').append(spoke[s]);
+    lines.add(lean.length() == 0 ? TC.s("No spoke yet") : lean.toString());
+    for (var st : Web.Stat.values()) {
+      double v = totals[st.ordinal()];
+      if (v > 0) lines.add(TC.s(st.label) + ": +" + number(v) + st.unit);
+    }
+    lines.add(points > 0 ? TC.s("%s points to spend", points) : TC.s("No points to spend"));
+    int w = 0;
+    for (var l : lines) w = Math.max(w, font.width(l));
+    w += 16;
+    int h = lines.size() * 10 + 10, x = width - w - 8, y = 32;
+    UiKit.panel(g, pact(), 2, x, y, w, h);
+    int yy = y + 6;
+    for (int i = 0; i < lines.size(); i++) {
+      g.text(font, lines.get(i), x + 8, yy, i == 0 ? 0xffe3ad66 : i < 3 ? 0xffac91a2 : 0xffd3c1bf);
+      yy += 10;
+    }
+  }
+
+  static String number(double v) {
+    return v == Math.rint(v) ? String.valueOf((int) v) : String.format(java.util.Locale.ROOT, "%.2f", v).replaceAll("0+$", "").replaceAll("\\.$", "");
+  }
+
+  static final int MAP = 92;
+
+  int mapX() {
+    return 8;
+  }
+
+  int mapY() {
+    return height - 16 - 6 - MAP;
+  }
+
+  /** The whole web at one pixel a node, the part on screen as a frame; click or drag to jump. */
+  void drawMap(GuiGraphicsExtractor g) {
+    int x0 = mapX(), y0 = mapY();
+    g.fill(x0 - 1, y0 - 1, x0 + MAP + 1, y0 + MAP + 1, 0xff75503c);
+    g.fill(x0, y0, x0 + MAP, y0 + MAP, 0xd0100a18);
+    double k = (MAP - 4) / (2 * (Web.radius() - 70));
+    int cx = x0 + MAP / 2, cy = y0 + MAP / 2;
+    for (var n : Web.NODES) {
+      if (!shown(n.id())) continue;
+      int col = taken(n.id()) ? 0xffffcb78 : takeable(n.id()) ? 0xff9cdeb2 : 0xff4a3a52;
+      int px = cx + (int) Math.round(n.x() * k), py = cy + (int) Math.round(n.y() * k);
+      g.fill(px, py, px + (taken(n.id()) || n.kind() == Web.Kind.KEYSTONE ? 2 : 1), py + (taken(n.id()) || n.kind() == Web.Kind.KEYSTONE ? 2 : 1), col);
+    }
+    double wx0 = (-width / 2.0 - panX) / zoom, wx1 = (width / 2.0 - panX) / zoom;
+    double wy0 = (-height / 2.0 - 10 - panY) / zoom, wy1 = (height / 2.0 - 10 - panY) / zoom;
+    int ax = Math.max(x0, cx + (int) Math.round(wx0 * k)), bx = Math.min(x0 + MAP - 1, cx + (int) Math.round(wx1 * k));
+    int ay = Math.max(y0, cy + (int) Math.round(wy0 * k)), by = Math.min(y0 + MAP - 1, cy + (int) Math.round(wy1 * k));
+    if (bx > ax && by > ay) {
+      g.fill(ax, ay, bx, ay + 1, 0xffd3c1bf);
+      g.fill(ax, by, bx, by + 1, 0xffd3c1bf);
+      g.fill(ax, ay, ax + 1, by, 0xffd3c1bf);
+      g.fill(bx, ay, bx + 1, by + 1, 0xffd3c1bf);
+    }
+  }
+
+  boolean overMap(double mx, double my) {
+    return mx >= mapX() && mx < mapX() + MAP && my >= mapY() && my < mapY() + MAP;
+  }
+
+  void jumpTo(double mx, double my) {
+    double k = (MAP - 4) / (2 * (Web.radius() - 70));
+    double wx = (mx - mapX() - MAP / 2.0) / k, wy = (my - mapY() - MAP / 2.0) / k;
+    panX = -wx * zoom;
+    panY = -wy * zoom;
+    clampPan();
+  }
+
+  /** Centres the screen on a node at a readable zoom. */
+  void focus(int id) {
+    var n = Web.NODES.get(id);
+    zoom = Math.max(zoom, 1);
+    panX = -n.x() * zoom;
+    panY = -n.y() * zoom;
+    clampPan();
+  }
+
+  int focusAt = -1;
+
+  // buttons under the top bar: filter, build, next up
+  int[] buttonX = new int[3], buttonW = new int[3];
+
+  String[] buttonText() {
+    return new String[] {filterLabel(), summary ? TC.s("Hide build") : TC.s("Build"), TC.s("Next up")};
+  }
+
+  int buttonAt(double mx, double my) {
+    if (my < 29 || my >= 41) return -1;
+    for (int i = 0; i < 3; i++) if (mx >= buttonX[i] && mx < buttonX[i] + buttonW[i]) return i;
+    return -1;
+  }
+
+  void drawButtons(GuiGraphicsExtractor g, int mx, int my) {
+    var text = buttonText();
+    int x = 8;
+    int over = buttonAt(mx, my);
+    for (int i = 0; i < 3; i++) {
+      buttonX[i] = x;
+      buttonW[i] = font.width(text[i]) + 12;
+      g.fill(x, 29, x + buttonW[i], 41, over == i ? 0xff3a2430 : 0xe0100a18);
+      g.fill(x, 29, x + buttonW[i], 30, 0xff75503c);
+      g.fill(x, 40, x + buttonW[i], 41, 0xff75503c);
+      g.text(font, text[i], x + 6, 31, i == 0 && filter >= 0 || i == 1 && summary ? 0xffffe5b4 : 0xffd3c1bf);
+      x += buttonW[i] + 4;
+    }
+  }
+
+  void press(int button) {
+    switch (button) {
+      case 0 -> cycleFilter(1);
+      case 1 -> summary = !summary;
+      default -> {
+        var list = nextUp();
+        if (list.isEmpty()) return;
+        focusAt = (focusAt + 1) % list.size();
+        focus(list.get(focusAt));
+      }
     }
   }
 
@@ -453,13 +767,8 @@ final class WebScreen extends Screen {
       lines.add(Component.literal(n.kind() == Web.Kind.ACTIVE ? TC.s("Active power") : TC.s("Pact talent")).withColor(0xac91a2));
       for (var s : font.split(Component.literal(Noctis.description(f, t)), 220)) lines.add(Component.literal(toText(s)).withColor(0xd3c1bf));
     }
-    boolean got = taken(n.id());
-    lines.add(Component.literal(
-            got ? TC.s("Taken")
-                : need != Integer.MAX_VALUE && level() < need ? TC.s("Needs Blood Level %s", need)
-                : !open(n.id()) ? TC.s("Not connected")
-                : points > 0 ? TC.s("Click to take") : TC.s("No points left"))
-        .withColor(got ? 0x9cdeb2 : level() < need ? 0xe0354f : 0x8a7a8a));
+    var why = reason(n.id());
+    lines.add(why != null ? why : Component.literal(TC.s("Click to take")).withColor(0xffd27a));
     g.setComponentTooltipForNextFrame(font, lines, mx, my);
   }
 
@@ -477,7 +786,19 @@ final class WebScreen extends Screen {
       if (hoverNav != 1) UiKit.go(hoverNav, pact());
       return true;
     }
-    if (event.button() == 0 && hover >= 0 && open(hover)) {
+    if (event.button() == 0 && line() >= 0) {
+      int b = buttonAt(event.x(), event.y());
+      if (b >= 0) {
+        press(b);
+        return true;
+      }
+      if (overMap(event.x(), event.y())) {
+        jumpTo(event.x(), event.y());
+        mapDrag = true;
+        return true;
+      }
+    }
+    if (event.button() == 0 && hover >= 0 && takeable(hover)) {
       var p = Minecraft.getInstance().player;
       if (p != null) p.connection.sendCommand("noctis web " + hover);
       return true;
@@ -486,12 +807,19 @@ final class WebScreen extends Screen {
     return true;
   }
 
+  boolean mapDrag;
+
   public boolean mouseReleased(MouseButtonEvent event) {
     dragging = false;
+    mapDrag = false;
     return true;
   }
 
   public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+    if (mapDrag) {
+      jumpTo(event.x(), event.y());
+      return true;
+    }
     if (dragging) {
       hover = -1;
       panX += dx;
@@ -538,6 +866,18 @@ final class WebScreen extends Screen {
       panX = panY = 0;
       zoom = 1;
       clampPan();
+      return true;
+    }
+    if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_S) {
+      cycleFilter(1);
+      return true;
+    }
+    if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_B) {
+      summary = !summary;
+      return true;
+    }
+    if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_N) {
+      press(2);
       return true;
     }
     if (UiKit.navKey(e, 1, pact())) return true;

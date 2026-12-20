@@ -476,6 +476,7 @@ public final class PactTest {
     PolishTest.run(test, p);
     ProgressionTest.run(test, p);
     WebAuditDump.run();
+    WebTest.run(test);
     GehenaGenTest.run(test);
     GroundedTest.run(test);
     LimiarGenTest.run(test);

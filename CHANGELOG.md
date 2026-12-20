@@ -1,5 +1,14 @@
 # Changelog
 
+## RPG pass 2 and 3: the level curve of the Blood Web and a web that shows only what you can reach (20/12/2026, branch wt/rpg)
+
+- **Implemented, curve:** `tools/web_layout.py` writes `data/noctis/web/layout.json` (225 nodes, 244 links, 0 overlap or edge faults) and `docs/gallery/web_layout.png`; `Web.java` loads it. Gate is a function of ring and kind (`max(1, floor(0.55 ring^2 + 0.5))`, notables +2, keystones ring 11 = level 67), arts keep the level of the art they hold and sit on the seal ring of their band (levels 3, 9, 18, 28, 41; Hungarian assignment of arts to seals), the four innate powers and upgrades stand on spokes at the ring of their level (3, 8, 14, 20 and 12, 18, 24, 30), each spoke has a level 1 hub linked to the Origin, hybrid bridges sit at rings 3, 6, 9 so no cross-spoke path skips a gate, and `Web.REQ` holds the AND-prerequisites (talents, powers, upgrades). Points `4 + 2 L + L/5` with stat values times 0.7.
+- **Implemented, screen:** `WebScreen` fog (a node shows when taken, adjacent to the road, or within three links and at most 12 levels above you; the rest are dim silhouettes with a tooltip that names only the level), tooltips that say exactly why a node is locked (level, node to take first, bloodline, not connected, no points), a pulsing "next up" ring on up to five takeable nodes (seals, talents and powers first), `N` jumps to them, `S` filter by stat, `B` build totals panel, a map in the corner (click or drag to jump), "Lv N" under open nodes the level still blocks, `R` centres. Network contract unchanged.
+- **Implemented, tests:** `src/gametest/java/br/noctis/WebTest.java` (inside the required `pactos` test): gate function, every node of the 13 builds reachable, no road above its node, art depth, points per level, the web filled at levels 1, 5, 12, 30, 70, a level 1 character enters all six spokes, prerequisites, no pact / no line / foreign line, rival arts, clone after death, payload round trip.
+- **Observed (GameTest dump of the real web, `docs/PROGRESSION.md`, "The level curve of the web"):** MONO 0, GATELESS 0 (before 120), BUDGET 0 (96), KEYSTONE 0 (6), ART_RANK 0 (12), UNREACHABLE 0, DEAD_END 0, EARLY_LOCK 3, ART_DEPTH 26, WASTE 14. 14 of 194 takeable nodes are open at level 1, 88 at level 15, 152 at level 40, all at 70; 6 points at level 1, 224 at the cap (218 takeable nodes).
+- **Not seen:** the screen in game (captures follow in the captures commit). Nobody has played the new curve; the 0.7 stat scale is a simulation (`tools/pacing_sim.py` reads `Web.POWER`), not playtesting.
+- **Weak:** the 12 boons (utility) all sit on ring 10 at level 55; the 26 level 45 to 60 arts sit on the outermost seal ring, which is worth level 41; five seals of every build are empty.
+
 ## RPG pass 1: Blood Web audit (20/12/2026, branch wt/rpg)
 
 Owner request: refine the Blood Web and the skills so the web is coherent per level and restricted skills never sit at the start.
