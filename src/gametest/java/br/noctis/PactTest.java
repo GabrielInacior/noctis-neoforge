@@ -31,6 +31,10 @@ public final class PactTest {
         net.minecraft.core.registries.Registries.TEST_FUNCTION,
         Identifier.fromNamespaceAndPath("noctis", "artfx_pact"),
         () -> PactTest::artFxPact);
+    e.register(
+        net.minecraft.core.registries.Registries.TEST_FUNCTION,
+        Identifier.fromNamespaceAndPath("noctis", "perf"),
+        () -> PerfTest::run);
   }
 
   /**
@@ -40,6 +44,10 @@ public final class PactTest {
    * mastered art raises more than a novice one. Allies of a high-mastery caster include an alpha.
    */
   static void artFx(GameTestHelper test) {
+    if (System.getProperty("noctis.perf") != null) {
+      test.succeed();
+      return;
+    }
     var level = test.getLevel();
     String[] prefix = {"vesper_", "strigoi_", "lilin_", "draugr_", "frost_", "moonhowl_", "bloodmaw_", "thornhide_", "dawn_", "gunwarden_", "arcanum_", "nightblade_", "bjorn_"};
     test.assertTrue(prefix.length == Bloodline.LINES.length, "A prefix per bloodline");
@@ -135,6 +143,10 @@ public final class PactTest {
    * player of its pact without error and raises props, a form raises props when it arrives and when it ends.
    */
   static void artFxPact(GameTestHelper test) {
+    if (System.getProperty("noctis.perf") != null) {
+      test.succeed();
+      return;
+    }
     var level = test.getLevel();
     String[] prefix = {"", "pact_vampire_", "pact_werewolf_", "pact_hunter_"};
     int[] expected = {0, 12, 12, 12};
@@ -340,6 +352,10 @@ public final class PactTest {
   }
 
   static void run(GameTestHelper test) {
+    if (System.getProperty("noctis.perf") != null) { // the cost harness runs alone (PerfTest)
+      test.succeed();
+      return;
+    }
     if (System.getProperty("noctis.simonly") != null) {
       BrainSimTest.run(test);
       test.succeed();

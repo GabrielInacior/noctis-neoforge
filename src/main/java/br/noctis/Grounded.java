@@ -91,6 +91,15 @@ final class Grounded extends Structure {
 
   static final List<String> REFUSED = java.util.Collections.synchronizedList(new ArrayList<>());
 
+  /** Cost counters of the start search (docs/PERFORMANCE.md): calls, sites dropped by the biome and by the water rule, assemblies, and nanoseconds of each stage. */
+  static final java.util.concurrent.atomic.LongAdder CALLS = new java.util.concurrent.atomic.LongAdder(),
+      BIOME_NO = new java.util.concurrent.atomic.LongAdder(),
+      DRY_NO = new java.util.concurrent.atomic.LongAdder(),
+      ASSEMBLED = new java.util.concurrent.atomic.LongAdder(),
+      DRY_NS = new java.util.concurrent.atomic.LongAdder(),
+      ASSEMBLE_NS = new java.util.concurrent.atomic.LongAdder(),
+      SURVEY_NS = new java.util.concurrent.atomic.LongAdder();
+
   final JigsawStructure jigsaw;
   final Rules rules;
 
@@ -110,19 +119,32 @@ final class Grounded extends Structure {
 
   @Override
   public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-    if (rules.dry() && floodedAround(context)) {
-      OUTCOME.merge("flooded", 1, Integer::sum);
-      return Optional.empty();
-    }
+    CALLS.increment();
     var stub = jigsaw.findGenerationPoint(context);
     if (stub.isEmpty()) return stub;
     // Vanilla asks for the biome after findGenerationPoint. Ask first: a site in the wrong biome is dropped anyway, and surveying it would cost
     // two hundred height samples and count as a refusal in the statistics.
     BlockPos at = stub.get().position();
     if (!context.validBiome().test(context.chunkGenerator().getBiomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(at.getX()), net.minecraft.core.QuartPos.fromBlock(at.getY()), net.minecraft.core.QuartPos.fromBlock(at.getZ()), context.randomState().sampler())))
+    {
+      BIOME_NO.increment();
       return Optional.empty();
+    }
+    if (rules.dry()) {
+      long d0 = System.nanoTime();
+      boolean flooded = floodedAround(context);
+      DRY_NS.add(System.nanoTime() - d0);
+      if (flooded) {
+        DRY_NO.increment();
+        OUTCOME.merge("flooded", 1, Integer::sum);
+        return Optional.empty();
+      }
+    }
+    long a0 = System.nanoTime();
     StructurePiecesBuilder builder = stub.get().getPiecesBuilder();
     List<StructurePiece> pieces = new ArrayList<>(builder.build().pieces());
+    ASSEMBLE_NS.add(System.nanoTime() - a0);
+    ASSEMBLED.increment();
     if (pieces.isEmpty()) return Optional.empty();
     int floor0 = pieces.get(0).getBoundingBox().minY() + rules.layer() - 1; // the template's G layer, which replaces the top block of the ground
     List<int[]> rects = new ArrayList<>();

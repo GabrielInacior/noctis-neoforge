@@ -89,6 +89,12 @@ neoForge {
             if (project.hasProperty('noctisSimDays')) systemProperty 'noctis.simdays', project.property('noctisSimDays')
             if (project.hasProperty('noctisSimSeed')) systemProperty 'noctis.simseed', project.property('noctisSimSeed')
             if (project.hasProperty('noctisSimOut')) systemProperty 'noctis.simout', project.property('noctisSimOut')
+            // The cost harness (tools/perf_report.py, docs/PERFORMANCE.md): -PnoctisPerf=live|gen|all -PnoctisPerfOut=<file> -PnoctisJfr=<file.jfr> -PnoctisXmx=2G
+            if (project.hasProperty('noctisPerf')) systemProperty 'noctis.perf', project.property('noctisPerf')
+            if (project.hasProperty('noctisPerfOut')) systemProperty 'noctis.perfout', project.property('noctisPerfOut')
+            if (project.hasProperty('noctisPerfTicks')) systemProperty 'noctis.perfticks', project.property('noctisPerfTicks')
+            if (project.hasProperty('noctisJfr')) jvmArgument "-XX:StartFlightRecording=filename=${project.property('noctisJfr')},settings=profile,dumponexit=true"
+            if (project.hasProperty('noctisXmx')) jvmArgument "-Xmx${project.property('noctisXmx')}"
         }
 
         data {
