@@ -1,5 +1,15 @@
 # Changelog
 
+## Nemesis persons, part 2: encounters, life, recruits, dossier and simulation (20/12/2026, branch wt/nemesis)
+
+Second to sixth commits of the Nemesis owner order (docs/NEMESIS.md sections 11.3 to 11.7).
+
+- **Encounters (implemented, tested with a simulated player):** `NemesisEncounters` (12 kinds with cooldowns, a weight function from the relationship and the place, no repeat) and `NemesisScenes` (duel challenge with yield or to the death and a forfeit if you leave, ambush with escorts, hostage of a tamed animal, trap built on a known weakness, execution of a captain, interrogation, blackmail, betrayal by a captain's own, rematch, chase through a gate). 51 new lines (906 in all).
+- **Life (implemented, tested, simulated):** the plot and coup rates were retuned in the sim (0.4 and 8 percent a day; rank 4 tenure 45 days); graves, mistreated recruits, hunt target of a recruit, post cycling from the file.
+- **Dossier (implemented, tested):** `NemesisNet.Dossier` in the card (registrar 12): persona, history, ties, timeline, bounty, where to find, grave, post, wanted. The Clans file page reads it; a red bar marks a Nemesis that is after the player.
+- **Sim (implemented):** `tools/nemesis_sim.py` plays the life layer and prints coup, feud, mentoring, retirement, defection and recruit loyalty rates.
+- **Not seen:** the scenes and the dossier in a client (see the capture section of docs/NEMESIS.md 11.7 for what was photographed).
+
 ## Nemesis persons: identity, memory and a book of 855 lines (20/12/2026, branch wt/nemesis)
 
 First of six commits of the Nemesis owner order (docs/NEMESIS.md section 11).

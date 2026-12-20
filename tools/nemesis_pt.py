@@ -25,6 +25,8 @@ def main():
         if k not in en:
             print('unused:', e)
             continue
+        # the English value in en_us.json has no leading colour codes (the code adds them); the translation must not either
+        t = t[len(i18n.lead(t)):]
         if pt.get(k) != t:
             pt[k] = t
             added += 1

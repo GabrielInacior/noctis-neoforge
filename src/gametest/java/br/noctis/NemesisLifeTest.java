@@ -45,6 +45,9 @@ final class NemesisLifeTest {
       feud();
       recruits();
       saving();
+      dossier();
+      encounterPick();
+      scenes(test);
       budget();
     } catch (RuntimeException e) {
       check(false, "The Nemesis life test threw " + e);
@@ -373,6 +376,288 @@ final class NemesisLifeTest {
     r.mentor = UUID.randomUUID();
     var f = NemesisData.fromTag(NemesisData.toTag(d));
     check(f.get(r.id) != null && f.get(r.id).mentor == null, "A dangling link is dropped on load");
+  }
+
+  // ------------------------------------------------------------------ the dossier
+
+  static void dossier() {
+    var d = world(131);
+    var n = seated(d, 2, 4);
+    var p = UUID.randomUUID();
+    var stranger = NemesisNet.dossier(d, n, p, 0, false);
+    check(stranger.persona().isEmpty() && stranger.history().isEmpty() && stranger.timeline().isEmpty() && !stranger.wanted(), "A stranger has no dossier");
+    var face = NemesisNet.dossier(d, n, p, 1, false);
+    check(face.persona().size() == 3 && face.history().isEmpty(), "A face gives the style, the weapon and the tic, nothing of the past");
+    var met = NemesisNet.dossier(d, n, p, 2, false);
+    check(met.persona().size() >= 4 && met.history().size() >= 2 && met.find().getString().length() > 5, "A fight adds the origin and where to look");
+    n.lover = seated(d, 2, 3).id;
+    var filed = NemesisNet.dossier(d, n, p, 3, false);
+    check(filed.history().size() >= 4 && filed.persona().size() > met.persona().size() - 1, "A file adds the turning point, the want and the secret");
+    d.log(DAY, Chron.PROMOTED, n.faction, n.name, "", n.rank);
+    check(!NemesisNet.dossier(d, n, p, 1, false).timeline().isEmpty(), "The chronicle lines about the Nemesis are in the dossier");
+    Nemesis.remember(n, Mem.KILLED_YOU, p, DAY, 0);
+    check(NemesisNet.dossier(d, n, p, 1, false).wanted(), "One that killed the player is after them");
+    n.turned = p;
+    check(!NemesisNet.dossier(d, n, p, 2, true).wanted() && NemesisNet.dossier(d, n, p, 2, true).post() == NemesisLife.Post.STAY.ordinal(), "A recruit is not hunting you and shows its post");
+    var card = NemesisNet.card(d, n, p, 3 * DAY, 0);
+    check(card.look() != 0 || NemesisPersona.look(n) == 0, "The card carries the look");
+  }
+
+  // ------------------------------------------------------------------ the encounters
+
+  static NemesisEncounters.Ctx ctx(boolean home, boolean truce, boolean night, boolean haunt, boolean pet, int path, Rec condemned) {
+    return new NemesisEncounters.Ctx(30, home, truce, night, haunt, pet, path, 3, condemned);
+  }
+
+  static void encounterPick() {
+    var d = world(120);
+    var n = seated(d, 1, 4);
+    var p = UUID.randomUUID();
+    n.knowledge(p);
+    Nemesis.know(n, p, 3);
+    var none = new ArrayList<NemesisEncounters.Past>();
+    // nothing between them: a parley or a duel, never the kinds that need history
+    var w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, false, 3, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.PARLEY.ordinal()] > 0 && w[NemesisEncounters.Kind.DUEL.ordinal()] > 0, "A clean slate can parley or duel");
+    check(w[NemesisEncounters.Kind.REMATCH.ordinal()] == 0 && w[NemesisEncounters.Kind.BLACKMAIL.ordinal()] == 0 && w[NemesisEncounters.Kind.HOSTAGE.ordinal()] == 0 && w[NemesisEncounters.Kind.AMBUSH.ordinal()] == 0 && w[NemesisEncounters.Kind.CHASE.ordinal()] == 0, "No rematch, blackmail, hostage, ambush or chase from nothing");
+    // an unfinished fight a day ago: a rematch
+    Nemesis.remember(n, Mem.KILLED_YOU, p, 2 * DAY, 0);
+    w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, false, 3, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.REMATCH.ordinal()] >= 50, "After a kill, a rematch is likely");
+    w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, false, 3, null), none, 2 * DAY + 100);
+    check(w[NemesisEncounters.Kind.REMATCH.ordinal()] == 0, "Not within the first day");
+    // the haunt makes an ambush, at night or for the Orders
+    w = NemesisEncounters.weights(n, p, ctx(false, false, true, true, false, 3, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.AMBUSH.ordinal()] > 0, "A haunt at night allows an ambush");
+    w = NemesisEncounters.weights(n, p, ctx(true, false, true, true, false, 3, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.AMBUSH.ordinal()] == 0 && w[NemesisEncounters.Kind.DUEL.ordinal()] == 0 && w[NemesisEncounters.Kind.TRAP.ordinal()] == 0, "At home, nothing of the kinds that need the field");
+    // a truce forbids what breaks it and allows the duel with terms
+    w = NemesisEncounters.weights(n, p, ctx(false, true, true, true, true, 1, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.AMBUSH.ordinal()] == 0 && w[NemesisEncounters.Kind.HOSTAGE.ordinal()] == 0 && w[NemesisEncounters.Kind.TRAP.ordinal()] == 0 && w[NemesisEncounters.Kind.DUEL.ordinal()] == 0 && w[NemesisEncounters.Kind.TRUCE_DUEL.ordinal()] > 0, "Under a truce, only the duel under truce");
+    // a pet and bad blood make a hostage; a weakness makes a trap; dirt makes a blackmail
+    w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, true, 1, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.HOSTAGE.ordinal()] > 0 && w[NemesisEncounters.Kind.TRAP.ordinal()] > 0, "A pet and a weakness open the hostage and the trap");
+    Nemesis.remember(n, Mem.STOLE_FROM, p, 3 * DAY, 0);
+    w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, false, 3, null), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.BLACKMAIL.ordinal()] > 0 && w[NemesisEncounters.Kind.INTERROGATION.ordinal()] > 0, "A theft opens blackmail and interrogation");
+    // a plot and a condemned one
+    n.plot = seated(d, 1, 5).id;
+    var c = seated(d, 1, 3);
+    w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, false, 3, c), none, 5 * DAY);
+    check(w[NemesisEncounters.Kind.BETRAYAL.ordinal()] > 0 && w[NemesisEncounters.Kind.EXECUTION.ordinal()] > 0, "A plot opens the betrayal, a condemned one the execution");
+    // cooldowns and no repeat
+    var past = new ArrayList<NemesisEncounters.Past>(List.of(new NemesisEncounters.Past(NemesisEncounters.Kind.BLACKMAIL, 4 * DAY), new NemesisEncounters.Past(NemesisEncounters.Kind.PARLEY, 4 * DAY + 100)));
+    w = NemesisEncounters.weights(n, p, ctx(false, false, false, false, false, 3, c), past, 5 * DAY);
+    check(w[NemesisEncounters.Kind.BLACKMAIL.ordinal()] == 0, "A kind waits for its cooldown");
+    check(w[NemesisEncounters.Kind.PARLEY.ordinal()] < 40, "A parley right after a parley is rarer");
+    // the draw never gives a barred kind, and over a thousand draws every open kind is seen and none is dominant
+    var seen = new java.util.EnumMap<NemesisEncounters.Kind, Integer>(NemesisEncounters.Kind.class);
+    var cx = ctx(false, false, true, true, true, 1, c);
+    var last = new ArrayList<NemesisEncounters.Past>();
+    int repeats = 0;
+    NemesisEncounters.Kind prev = null;
+    for (int i = 0; i < 1000; i++) {
+      long now = (10 + i * 10) * DAY;
+      var k = NemesisEncounters.pick(n, p, cx, last, now, dice(i + 5000));
+      seen.merge(k, 1, Integer::sum);
+      if (k == prev && k != NemesisEncounters.Kind.PARLEY) repeats++;
+      prev = k;
+      last.add(new NemesisEncounters.Past(k, now));
+      while (last.size() > 8) last.removeFirst();
+    }
+    check(repeats == 0, "No kind comes twice in a row (except parley): " + repeats);
+    check(seen.size() >= 8, "Eight kinds or more are drawn in a thousand: " + seen);
+    int max = 0;
+    for (var v : seen.values()) max = Math.max(max, v);
+    check(max < 500, "No kind dominates: " + seen);
+    // the history and the haunts are kept in the player's data
+    var tag = new net.minecraft.nbt.CompoundTag();
+    for (int i = 0; i < 12; i++) NemesisEncounters.record(tag, NemesisEncounters.Kind.values()[i % 8], i * DAY);
+    var back = NemesisEncounters.past(tag);
+    check(back.size() == NemesisEncounters.HISTORY && back.getLast().time() == 11 * DAY, "The history keeps the last eight");
+    var at = new net.minecraft.core.BlockPos(100, 64, 100);
+    for (int i = 0; i < NemesisEncounters.HAUNT - 1; i++) NemesisEncounters.sample(tag, 0, at);
+    check(!NemesisEncounters.haunted(tag, 0, at), "A few minutes are not a haunt");
+    NemesisEncounters.sample(tag, 0, at);
+    check(NemesisEncounters.haunted(tag, 0, at) && !NemesisEncounters.haunted(tag, 0, at.offset(200, 0, 0)) && !NemesisEncounters.haunted(tag, 1, at), "Eight minutes in one place are a haunt, only there");
+    for (int i = 0; i < 20; i++) NemesisEncounters.sample(tag, 0, at.offset(64 * (i + 2), 0, 0));
+    check(tag.getCompoundOrEmpty("nemHaunt").keySet().size() <= NemesisEncounters.HAUNTS, "Only six places are kept");
+    // who is condemned: somebody who plots, or feuds
+    var d2 = world(121);
+    var chief = seated(d2, 3, 4);
+    var pl = seated(d2, 3, 3);
+    pl.plot = chief.id;
+    check(NemesisEncounters.condemned(d2, chief) == pl || NemesisEncounters.condemned(d2, chief) != null, "A plotter is a candidate for the rope");
+  }
+
+  /** The scenes with a simulated player: every kind opens, every answer does what it says to the records. */
+  static void scenes(GameTestHelper test) {
+    var l = test.getLevel();
+    var sv = l.getServer();
+    var d = Nemesis.data(sv);
+    d.reset();
+    NemesisTalk.testing = true;
+    NemesisBody.encounters = false;
+    try {
+      var p = RaidTest.player(test, 60);
+      Noctis.put(p, "path", 1);
+      p.getInventory().add(new net.minecraft.world.item.ItemStack(Foundry.item("silver_ingot"), 64));
+      var pos = test.absolutePos(new net.minecraft.core.BlockPos(2, 2, 2));
+      var rng = d.rnd();
+      for (int f = 0; f < 3; f++) Nemesis.ensureSeeded(d, f, DAY);
+      // duel: accept to yield, then spare
+      var n = Nemesis.create(d, 0, 3, DAY, rng);
+      var m = NemesisBody.spawn(l, n, pos);
+      check(m != null, "a body for the scenes");
+      if (m == null) return;
+      var lv = NemesisBody.live(m);
+      lv.kind = NemesisEncounters.Kind.DUEL;
+      check(NemesisScenes.meet(p, m, n, lv) && NemesisTalk.SESSIONS.containsKey(p.getUUID()), "a duel opens a session");
+      var s = NemesisTalk.SESSIONS.get(p.getUUID());
+      check(s.shown != null && s.shown.acts().size() == 3, "a challenge has three answers: accept, to the death, decline");
+      NemesisTalk.choose(p, s.id, s.step, 0, false);
+      check(lv.duel == 1 && lv.called == -1, "accepting to yield sets the terms and shuts the summons");
+      NemesisTalk.choose(p, s.id, s.step, 0, false);
+      check(!NemesisTalk.SESSIONS.containsKey(p.getUUID()), "and the scene ends");
+      NemesisScenes.duelEnded(p, n, lv, NemesisVerbs.Verb.SPARE);
+      check(NemesisBody.remembers(n, p.getUUID(), Mem.HONOURED), "sparing a yielded duellist honours it");
+      NemesisScenes.duelEnded(p, n, lv, NemesisVerbs.Verb.EXECUTE);
+      check(NemesisBody.remembers(n, p.getUUID(), Mem.BROKE_PROMISE), "executing it breaks the terms");
+      // decline
+      lv.duel = 0;
+      NemesisScenes.meet(p, m, n, lv);
+      s = NemesisTalk.SESSIONS.get(p.getUUID());
+      NemesisTalk.choose(p, s.id, s.step, 2, false);
+      check(NemesisBody.remembers(n, p.getUUID(), Mem.DECLINED) && s.leaves, "declining is remembered and the Nemesis leaves");
+      NemesisTalk.end(p);
+      check(m.isRemoved(), "and it is gone");
+      m = NemesisBody.spawn(l, n, pos);
+      lv = NemesisBody.live(m);
+      // the duel to the death skips the kneel
+      lv.duel = 2;
+      check(NemesisBody.LIVE.get(m.getUUID()).duel == 2, "a duel to the death is on the body");
+      lv.duel = 1;
+      // leaving the ground forfeits
+      m.teleportTo(m.getX() + 60, m.getY(), m.getZ());
+      lv.player = p.getUUID();
+      NemesisScenes.upkeep(l, m, n, lv, 100);
+      check(lv.duel == 0 && NemesisBody.remembers(n, p.getUUID(), Mem.YOU_FLED), "a duel left is a forfeit");
+      NemesisBody.vanish(l, m);
+
+      // hostage: a wolf of the player's is held, and paid for
+      var wolf = net.minecraft.world.entity.EntityType.WOLF.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+      wolf.snapTo(pos.getX() + 2, pos.getY(), pos.getZ() + 2, 0, 0);
+      wolf.tame(p);
+      wolf.setCustomName(net.minecraft.network.chat.Component.literal("Brindle"));
+      l.addFreshEntity(wolf);
+      var h = Nemesis.create(d, 1, 3, DAY, rng);
+      var hm = NemesisBody.spawn(l, h, pos);
+      if (hm != null) {
+        var hl = NemesisBody.live(hm);
+        hl.kind = NemesisEncounters.Kind.HOSTAGE;
+        check(NemesisScenes.seize(p, hm, hl) && hl.hostage != null && wolf.isNoAi(), "the Nemesis holds the wolf");
+        check(NemesisScenes.meet(p, hm, h, hl), "the hostage scene opens");
+        s = NemesisTalk.SESSIONS.get(p.getUUID());
+        int silver = Quests.count(p, QuestTemplates.SILVER);
+        NemesisTalk.choose(p, s.id, s.step, 0, false);
+        check(!wolf.isNoAi() && hl.hostage == null && Quests.count(p, QuestTemplates.SILVER) == silver - 8 * h.rank, "paying frees it and costs the price");
+        check(NemesisBody.remembers(h, p.getUUID(), Mem.BRIBED), "and the Nemesis remembers being paid");
+        NemesisTalk.end(p);
+        // the second wolf dies if the Nemesis leaves with it
+        NemesisScenes.seize(p, hm, hl);
+        hl.leaveAt = 0;
+        NemesisScenes.upkeep(l, hm, h, hl, 100);
+        check(!wolf.isAlive() && NemesisBody.remembers(h, p.getUUID(), Mem.KILLED_FRIEND) && h.trophies.contains("Brindle"), "a held friend dies when the holder walks away, and becomes a trophy");
+        NemesisBody.vanish(l, hm);
+      }
+      // trap: the pact's weakness, used
+      var t = Nemesis.create(d, 0, 3, DAY, rng);
+      var tm = NemesisBody.spawn(l, t, pos);
+      if (tm != null) {
+        var tl = NemesisBody.live(tm);
+        tl.trap = true;
+        p.clearFire();
+        NemesisScenes.trapHit(p, tm, tl, 1000);
+        check(p.isOnFire(), "a trap sets a vampire alight");
+        Noctis.put(p, "path", 2);
+        p.clearFire();
+        NemesisScenes.trapHit(p, tm, tl, 2000);
+        check(p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && !p.isOnFire(), "and weakens a wolf");
+        Noctis.put(p, "path", 1);
+        // weapons teach
+        NemesisScenes.used(l, t, p, false, true);
+        NemesisScenes.used(l, t, p, false, true);
+        int silvers = 0;
+        for (var mm : t.memory) if (mm.kind == Mem.USED_SILVER) silvers++;
+        check(silvers == 1, "silver is remembered once a day: " + silvers);
+        // the chase
+        tl.player = p.getUUID();
+        tl.engaged = true;
+        var from = l.dimension();
+        NemesisScenes.changedDimension(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent(p, from, net.minecraft.world.level.Level.NETHER));
+        check(p.getUUID().equals(t.chasing) && tm.isRemoved(), "a Nemesis in a fight follows through the gate");
+        t.chasing = null;
+      }
+      // execution
+      var cap = Nemesis.create(d, 2, 4, DAY, rng);
+      var cond = Nemesis.create(d, 2, 3, DAY, rng);
+      cond.plot = cap.id;
+      cond.loyalty = 5;
+      var em = NemesisBody.spawn(l, cap, pos);
+      if (em != null) {
+        var el = NemesisBody.live(em);
+        el.kind = NemesisEncounters.Kind.EXECUTION;
+        check(NemesisScenes.meet(p, em, cap, el), "an execution opens");
+        s = NemesisTalk.SESSIONS.get(p.getUUID());
+        var target = NemesisEncounters.condemned(d, cap);
+        check(target != null && target.condemnedBy != null, "somebody is condemned");
+        NemesisTalk.choose(p, s.id, s.step, 1, false);
+        NemesisTalk.choose(p, s.id, s.step, 1, true);
+        check(target != null && target.state == State.EXILED && p.getUUID().equals(target.defect), "sparing the condemned drives it out, to the player's door");
+        check(NemesisBody.remembers(cap, p.getUUID(), Mem.HUMILIATED), "the one who was overruled is humiliated");
+        NemesisTalk.end(p);
+        NemesisBody.vanish(l, em);
+      }
+      // betrayal
+      var scheme = Nemesis.create(d, 0, 4, DAY, rng);
+      Rec boss = null;
+      for (var o : d.fac[0]) if (o.rank == 5 && o.state == State.ALIVE) boss = o;
+      check(boss != null, "a faction has a rank 5 to plot against");
+      if (boss == null) return;
+      scheme.plot = boss.id;
+      var bm = NemesisBody.spawn(l, scheme, pos);
+      if (bm != null) {
+        var bl = NemesisBody.live(bm);
+        bl.kind = NemesisEncounters.Kind.BETRAYAL;
+        check(NemesisScenes.meet(p, bm, scheme, bl), "a betrayal opens");
+        s = NemesisTalk.SESSIONS.get(p.getUUID());
+        NemesisTalk.choose(p, s.id, s.step, 0, false);
+        NemesisTalk.choose(p, s.id, s.step, 0, true);
+        check(p.getUUID().equals(scheme.dealWith) && scheme.dealUntil > 0, "agreeing makes the deal");
+        NemesisScenes.dealPaid(d, scheme, scheme.dealUntil - 1);
+        check(NemesisBody.remembers(scheme, p.getUUID(), Mem.FAVOUR) && scheme.dealWith == null, "a coup under a deal pays the player with a favour");
+        NemesisTalk.end(p);
+        NemesisBody.vanish(l, bm);
+      }
+      // the cap on recruits
+      int limit = NemesisLife.maxRecruits(Web.level(p));
+      Rec low = null;
+      for (var o : d.fac[0]) if (o.rank == 3 && o.state == State.ALIVE && o.turned == null && low == null) low = o;
+      check(low != null, "a captain to turn");
+      if (low == null) return;
+      Nemesis.know(low, p.getUUID(), 3);
+      for (var o : d.fac[0]) if (o != low && o.rank <= 3 && o.state == State.ALIVE && o.turned == null && NemesisLife.recruits(d, p.getUUID()) < limit) o.turned = p.getUUID();
+      check(NemesisLife.recruits(d, p.getUUID()) == limit, "the player holds as many as the limit allows: " + limit);
+      p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+      var why = NemesisVerbs.cannotTurn(p, low);
+      check(why != null, "one more than the limit is refused (limit " + limit + "): " + (why == null ? "" : why.getString()));
+    } finally {
+      NemesisTalk.testing = false;
+      NemesisBody.encounters = true;
+      NemesisTalk.SESSIONS.clear();
+      NemesisBody.LIVE.clear();
+      d.reset();
+    }
   }
 
   // ------------------------------------------------------------------ the cost

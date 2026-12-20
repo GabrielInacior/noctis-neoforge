@@ -190,6 +190,11 @@ final class NemesisPersona {
     if (at != null) at.setBaseValue(at.getBaseValue() * (mul == 0 ? 1 : mul) + add);
   }
 
+  /** The secret of this Nemesis in words. */
+  static Component secret(Rec n) {
+    return T.tr(SECRETS[of(n).secret()]);
+  }
+
   static boolean hasSecret(Rec n) {
     return n.lover != null || of(n).secret != SECRET_LOVER;
   }

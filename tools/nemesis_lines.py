@@ -37,6 +37,7 @@ NEED = {
     'gloat': 6, 'respect': 5, 'last': 6, 'plea': 6, 'bribe.yes': 3, 'bribe.no': 3, 'surrender': 3, 'betrayal': 4,
     'challenge': 5, 'ambush': 5, 'hostage': 5, 'trap': 5, 'exec': 5, 'interrogate': 5, 'blackmail': 5, 'chase': 4,
     'rematch.KILLED_YOU': 3, 'rematch.YOU_FLED': 3, 'rematch.SPARED': 3,
+    'deal': 5, 'duel.accept': 3, 'duel.decline': 3, 'paid': 3, 'freed': 3,
 }
 FLAVOR_NEED = 8
 
@@ -71,7 +72,8 @@ def main():
     en_keys, pt_keys = {}, {}
     total = 0
     for bloc in BLOCS:
-        lines = load('nemesis_lines_' + bloc)
+        lines = dict(load('nemesis_lines_' + bloc))
+        lines.update(load('nemesis_lines_scenes').get(bloc, {}))
         index[bloc] = {}
         for cat, need in NEED.items():
             have = len(lines.get(cat, []))

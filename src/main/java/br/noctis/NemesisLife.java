@@ -32,7 +32,7 @@ final class NemesisLife {
 
   /** Chances per day, written down so the sim and the docs agree with the code. */
   static final double MENTOR_DAY = .10, MENTOR_XP = 6, KIN_BIRTH = .22, LOVER_BIRTH = .08, MENTOR_BIRTH = .35;
-  static final double FEUD_DAY = .20, FEUD_DEATH = .65, PLOT_DAY = .02, COUP_DAY = .12, RETIRE_DAY = .02, DEFECT_DAY = .06, VENGEANCE_DAY = .15;
+  static final double FEUD_DAY = .20, FEUD_DEATH = .65, PLOT_DAY = .004, COUP_DAY = .08, RETIRE_DAY = .02, DEFECT_DAY = .06, VENGEANCE_DAY = .15;
   static final long RETIRE_AGE = 40 * Nemesis.DAY, DEFECT_AFTER = 2 * Nemesis.DAY;
   static final int HEIR_XP = 40, VENGEANCE_XP = 60, COUP_XP = 50;
 
@@ -204,7 +204,8 @@ final class NemesisLife {
         if (above != null && b.xp >= Nemesis.XP[b.rank + 1] * .6 && !above.id.equals(b.mentor) && !above.id.equals(b.kin) && !above.id.equals(b.lover)) b.plot = above.id;
         continue;
       }
-      if (b.dealUntil > now || rng.nextDouble() >= COUP_DAY) continue;
+      // a deal with a player (NemesisScenes.betrayal) hurries the plotter and gives it a friend's help
+      if (rng.nextDouble() >= (b.dealUntil > now ? COUP_DAY * 2.5 : COUP_DAY)) continue;
       coup(d, b, sup, now, rng);
     }
   }
@@ -212,17 +213,19 @@ final class NemesisLife {
   /** The plotter strikes. It wins when its power plus the dice beats its superior's; a loss costs it its place (or its life). */
   static void coup(NemesisData d, Rec b, Rec sup, long now, Random rng) {
     b.plot = null;
-    b.dealUntil = 0;
-    double pb = Nemesis.power(b) + 15 + rng.nextGaussian() * Nemesis.DUEL_NOISE, ps = Nemesis.power(sup) + rng.nextGaussian() * Nemesis.DUEL_NOISE;
+    double pb = Nemesis.power(b) + 15 + (b.dealUntil > now ? 10 : 0) + rng.nextGaussian() * Nemesis.DUEL_NOISE, ps = Nemesis.power(sup) + rng.nextGaussian() * Nemesis.DUEL_NOISE;
     if (pb > ps) {
       Nemesis.gain(b, COUP_XP);
       Nemesis.kill(d, sup, now, 5, b.name);
       b.usurper = true;
+      NemesisScenes.dealPaid(d, b, now);
     } else if (rng.nextBoolean()) Nemesis.kill(d, b, now, 3, sup.name);
     else {
       Nemesis.scar(b);
       Nemesis.exile(d, b, now);
     }
+    b.dealWith = null;
+    b.dealUntil = 0;
     d.pend |= 1 << b.faction;
   }
 
@@ -452,6 +455,15 @@ final class NemesisLife {
   /** What a recruit's loyalty pays for being mistreated: beaten back in a fight it was called to, called on twice in a day, or sent after its own blood. */
   static void mistreated(Rec n, int by) {
     if (n.turned != null) n.loyalty = Math.max(0, n.loyalty - by);
+  }
+
+  /** Who a recruit sent to hunt goes after: its own rival if it has one alive, else the strongest seated Nemesis of its clan that it holds no bond with. */
+  static UUID huntTarget(NemesisData d, Rec n) {
+    var r = d.get(n.rival);
+    if (r != null && r.state == State.ALIVE && !dear(d, n, r)) return r.id;
+    Rec best = null;
+    for (var o : d.fac[n.faction]) if (o != n && o.state == State.ALIVE && o.turned == null && o.rank < Nemesis.MAX_RANK && !dear(d, n, o) && (best == null || Nemesis.power(o) > Nemesis.power(best))) best = o;
+    return best == null ? null : best.id;
   }
 
   /** Whether sending a recruit after a Nemesis is a betrayal of the recruit (its blood, its lover, its mentor or its protégé). */

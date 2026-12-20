@@ -824,6 +824,7 @@ final class Nemesis {
       boolean again = NemesisBody.stale(n, p.getUUID(), now);
       n = playerKilled(d, n, f, p.getUUID(), p.getPlainTextName(), now, m.blockPosition().asLong(), dim(l));
       if (n == null) return;
+      if (n.memory.peekLast() != null) n.memory.peekLast().note = NemesisScenes.noteOf(p);
       if (again) gain(n, -XP_KILL * 3 / 4);
       link(n, m);
       NemesisBody.slew(p, m);
@@ -847,6 +848,7 @@ final class Nemesis {
     else {
       kill(d, n, now, 4, "");
     }
+    if (n.state == State.DEAD && n.rank >= 3) NemesisLife.bury(l, n, m.blockPosition());
   }
 
   /** The player killed a Nemesis (a body in the world or the commander of a raid): the world takes notice. */
@@ -940,6 +942,7 @@ final class Nemesis {
     var n = bodyOf(d, body);
     if (n == null) return;
     playerFled(d, n, p.getUUID(), p.getPlainTextName(), clock(d, gt), body.blockPosition().asLong(), dim(l));
+    if (n.memory.peekLast() != null) n.memory.peekLast().note = NemesisScenes.noteOf(p);
     Noctis.say(p, T.tr("§7%s will remember that you ran.", plain(n)));
   }
 }

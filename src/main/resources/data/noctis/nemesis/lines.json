@@ -374,6 +374,23 @@
    "noctis.nem.house.chase.3",
    "noctis.nem.house.chase.4"
   ],
+  "deal": [
+   "noctis.nem.house.deal.1",
+   "noctis.nem.house.deal.2",
+   "noctis.nem.house.deal.3",
+   "noctis.nem.house.deal.4",
+   "noctis.nem.house.deal.5"
+  ],
+  "duel.accept": [
+   "noctis.nem.house.duel_accept.1",
+   "noctis.nem.house.duel_accept.2",
+   "noctis.nem.house.duel_accept.3"
+  ],
+  "duel.decline": [
+   "noctis.nem.house.duel_decline.1",
+   "noctis.nem.house.duel_decline.2",
+   "noctis.nem.house.duel_decline.3"
+  ],
   "exec": [
    "noctis.nem.house.exec.1",
    "noctis.nem.house.exec.2",
@@ -396,6 +413,11 @@
    "noctis.nem.house.first.12",
    "noctis.nem.house.first.13",
    "noctis.nem.house.first.14"
+  ],
+  "freed": [
+   "noctis.nem.house.freed.1",
+   "noctis.nem.house.freed.2",
+   "noctis.nem.house.freed.3"
   ],
   "gloat": [
    "noctis.nem.house.gloat.1",
@@ -430,6 +452,11 @@
    "noctis.nem.house.last.6",
    "noctis.nem.house.last.7",
    "noctis.nem.house.last.8"
+  ],
+  "paid": [
+   "noctis.nem.house.paid.1",
+   "noctis.nem.house.paid.2",
+   "noctis.nem.house.paid.3"
   ],
   "plea": [
    "noctis.nem.house.plea.1",
@@ -750,6 +777,23 @@
    "noctis.nem.order.chase.3",
    "noctis.nem.order.chase.4"
   ],
+  "deal": [
+   "noctis.nem.order.deal.1",
+   "noctis.nem.order.deal.2",
+   "noctis.nem.order.deal.3",
+   "noctis.nem.order.deal.4",
+   "noctis.nem.order.deal.5"
+  ],
+  "duel.accept": [
+   "noctis.nem.order.duel_accept.1",
+   "noctis.nem.order.duel_accept.2",
+   "noctis.nem.order.duel_accept.3"
+  ],
+  "duel.decline": [
+   "noctis.nem.order.duel_decline.1",
+   "noctis.nem.order.duel_decline.2",
+   "noctis.nem.order.duel_decline.3"
+  ],
   "exec": [
    "noctis.nem.order.exec.1",
    "noctis.nem.order.exec.2",
@@ -772,6 +816,11 @@
    "noctis.nem.order.first.12",
    "noctis.nem.order.first.13",
    "noctis.nem.order.first.14"
+  ],
+  "freed": [
+   "noctis.nem.order.freed.1",
+   "noctis.nem.order.freed.2",
+   "noctis.nem.order.freed.3"
   ],
   "gloat": [
    "noctis.nem.order.gloat.1",
@@ -806,6 +855,11 @@
    "noctis.nem.order.last.6",
    "noctis.nem.order.last.7",
    "noctis.nem.order.last.8"
+  ],
+  "paid": [
+   "noctis.nem.order.paid.1",
+   "noctis.nem.order.paid.2",
+   "noctis.nem.order.paid.3"
   ],
   "plea": [
    "noctis.nem.order.plea.1",
@@ -1126,6 +1180,23 @@
    "noctis.nem.pack.chase.3",
    "noctis.nem.pack.chase.4"
   ],
+  "deal": [
+   "noctis.nem.pack.deal.1",
+   "noctis.nem.pack.deal.2",
+   "noctis.nem.pack.deal.3",
+   "noctis.nem.pack.deal.4",
+   "noctis.nem.pack.deal.5"
+  ],
+  "duel.accept": [
+   "noctis.nem.pack.duel_accept.1",
+   "noctis.nem.pack.duel_accept.2",
+   "noctis.nem.pack.duel_accept.3"
+  ],
+  "duel.decline": [
+   "noctis.nem.pack.duel_decline.1",
+   "noctis.nem.pack.duel_decline.2",
+   "noctis.nem.pack.duel_decline.3"
+  ],
   "exec": [
    "noctis.nem.pack.exec.1",
    "noctis.nem.pack.exec.2",
@@ -1148,6 +1219,11 @@
    "noctis.nem.pack.first.12",
    "noctis.nem.pack.first.13",
    "noctis.nem.pack.first.14"
+  ],
+  "freed": [
+   "noctis.nem.pack.freed.1",
+   "noctis.nem.pack.freed.2",
+   "noctis.nem.pack.freed.3"
   ],
   "gloat": [
    "noctis.nem.pack.gloat.1",
@@ -1182,6 +1258,11 @@
    "noctis.nem.pack.last.6",
    "noctis.nem.pack.last.7",
    "noctis.nem.pack.last.8"
+  ],
+  "paid": [
+   "noctis.nem.pack.paid.1",
+   "noctis.nem.pack.paid.2",
+   "noctis.nem.pack.paid.3"
   ],
   "plea": [
    "noctis.nem.pack.plea.1",
