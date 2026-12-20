@@ -688,3 +688,20 @@ Lore not in docs/LORE.md; invented to be consistent with it: an abbey of Lysenne
 Seen (client, Nether, seed 26012026, found at chunk 23,22, 10 cameras, `docs/gallery/struct-p3-citadel-a.png`, `-b.png`; `castlewalk` takes `NOCTIS_WALK_DIM=nether` for this): barracks with rows of red beds, tables and notices, a lit crypt hall with sarcophagi and chairs, a treasury of gold piles and chests, the torture chamber's red carpet with anvils and nether wart, the library with shelves, desks and a lectern, the chapel with pews and a checkered floor, the prison block with iron-bar cells, and the armoury, upper library and antechamber with chandeliers and brazier rows. Every room is lit; several cameras ended up against a prop or a spawner cage, so the sheets show props in the foreground more than whole rooms.
 
 Not verified: the re-laid keep stairs by eye (not in a camera; the walk test passes), the exterior from the causeway, ghast and piglin interference, the lava moat in play.
+
+### Black Cathedral (black_cathedral), phase 3: Saint Vesper the Unlit
+
+Lore not in docs/LORE.md; invented to be consistent with it: the cathedral where the Quiet Rule (the Masquerade's first draft) was kept: confession is the feeding, the font is where the unlit are named, and the ossuary is the ledger of the ones who spoke. Rooms: sacristy (vestry notices, "One toll per confession. No more."), scriptorium (the copyists; Brother Anselm Reed), baptistery (the font, Deacon Corvin Pale), ossuary room and ossuary hall (Brother Tomas the Quiet), crypt hall, treasury, library, belfries in the twin towers, side chapel. Pieces by recipe from `rich_black_cathedral.KINDS`; chests per kind in `CHESTS`; 24 notes by wall and floor. `LANTERN_GAP` default.
+
+| measure | before | after |
+|---|---|---|
+| story carriers per 1000 indoor cells (`structure_benchmark`) | 6.8 | 39.8 |
+| furnishing / decor / containers per 1000 (benchmark) | 65.1 / 143.4 / 1.8 | 66.2 / 150.3 / 2.3 |
+| lights per 1000 (benchmark) | 50.2 | 57.7 |
+| bare share (benchmark) | 53.8% | 49.6% |
+| `emptiness`: indoor, furnishing, kinds, containers, carriers, bare, rooms, score | 6393, 78.5, 22, 2.3, 70, 47.0%, 22, 80.1 | 6398, 79.7, 24, 3.0, 339, 38.0%, 22, 84.9 |
+| `walk_check` | closed twin towers, library pocket | 22 / 22 rooms, 18 / 18 named, 0 containers lost |
+
+Seen (client, natural world, seed 26012026, 26 cameras, `docs/gallery/struct-p3-cathedral-a.png`, `-b.png`): the nave with its red carpet and pews, the choir with its rose window and checkered floor, sacristy (a table with chairs, purple rug, notice signs), scriptorium (a long table, shelves, standing notices), baptistery (font and notices), ossuary room (a table of bones with notices), crypt and ossuary hall (a candle-lit chest, skull piles, dark and lit by hanging lanterns and candles), library (a desk and lectern, spruce floor), belfry (floor, signs, a bell stand), the facade from the front and the west side. **Defects seen:** the underground treasury shows a column of blue water inside the room (the same unexplained water as in the werewolf den; the template has no water; `tools/spring_proof.py` did not remove it: re-photographed after the regeneration, gallery sheet `struct-p3-cathedral-b.png`); one camera ended inside a wall (dark frame, the camera, not the template); the interior stone-and-brick surfaces are flat and grey, the nave's side aisles are bare and carry the fewest props, which is what the 49.6% bare share and 39.8 carriers per 1000 say: this is still the weakest of the six interiors.
+
+Not verified: the outer door and the way in from the porch (the walk test starts on the nave floor); the belfry towers by their new doorways in play; what puts water in the treasury.
