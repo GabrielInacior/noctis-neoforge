@@ -1,5 +1,15 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Texture round thirteen: planks (20/12/2026, branch wt/textures)
+
+- [x] Observed on sheets (`docs/gallery/round13-planks-before-after.png`, `round13-decor-planks-before-after.png`): a 5x5 wall of each of the nine planks shows no lattice of pale ticks, wisps, embers or caps; boards read as four clean rows with a 1 px joint.
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round13-planks-ingame-1..3.png`): the nine planks and stairs and slabs of bonewood, thornwood and ghostwood beside birch, crimson, pale oak, dark oak, acacia, spruce, warped, mangrove and cherry; bone, dunecypress, glasswillow and mournwood read as wood, thornwood reads as crimson planks in another red, rimewood reads as driftwood, frostpine as blue stone brick at a distance.
+- [x] Reproducible: `python tools/tex13_planks.py` run twice gives identical PNGs.
+- [ ] Walk a bone, thorn, cinder, ghost or rime house and confirm the walls do not show a lattice in torch light and at distance.
+- [ ] Furniture built on the decor woods (decor_oak and decor_mahogany staves, decor_sable, decor_*_boards, salon_plank_rough) in the chapel pews, bookcases and salons: they were not shot in game.
+- [ ] The nine doors and trapdoors beside the new planks (the door art was not redrawn and the planks changed mean colour by a few percent).
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
+
 ## OpenAI item icons (19/12/2026)
 
 - Implemented: 107 non-equipment icons replaced (tools/oai_picks.json), borders recoloured. Observed: inventory capture, 36 icons at 1:1.

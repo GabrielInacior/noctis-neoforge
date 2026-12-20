@@ -197,6 +197,25 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
 
+## Round 13 (20/12/2026): planks without a repeating accent (Implemented, Observed on sheets and in game)
+
+Family "planks" (9 `*_planks` plus 6 decor woods; stairs and slabs reuse the PNGs). Method: each wood was set beside its vanilla counterpart at 10x and as a 5x5 wall (`python tools/tex13_wall.py OUT.png [--dir DIR] name:vanilla ...`), by eye first. Vanilla planks are four boards of four rows, a lit top row, a three-tone body in runs of one to four pixels, a dark joint row, end marks that never line up, and no repeating accent; round 12 painted one loud mark per wood and a wall showed a lattice of it. `tools/tex13_planks.py` samples rows with vanilla's counted weights and a flatter crimson-and-oak ramp (contrast scale per wood), and draws every accent within two tones of the board.
+
+| Wood | Counterpart | Structure | Accent now |
+|---|---|---|---|
+| bonewood_planks | birch | 4 boards of 4 rows | two tone-ring knots, one marrow streak |
+| thornwood_planks | crimson, mangrove | irregular 3, 5, 4, 4 | two thorn knots in the same red |
+| cinderwood_planks | dark oak | irregular 4, 3, 5, 4 | burnt-through joints, one dull ember |
+| ghostwood_planks | pale oak | vertical staves 3, 5, 2, 4, 2 px | five pixels leaning teal (16 percent) |
+| dunecypress_planks | acacia, oak | wide boards 5, 5, 6 | two short wind checks |
+| frostpine_planks | spruce | boards 5, 6, 5 | pale rime on two lit rows, in-tone knot |
+| glasswillow_planks | warped, bamboo | 4 boards, two joints bow one pixel | one long glassy lit run |
+| mournwood_planks | mangrove | vertical staves 3, 5, 4, 4 px | one darker weeping streak |
+| rimewood_planks | spruce, oak | driftwood 3, 5, 3, 5 | long scratches, two frost caps |
+| decor_oak_boards, decor_oak, decor_mahogany_boards, decor_mahogany, decor_sable, salon_plank_rough | oak, mangrove, dark oak | boards lie, panels stand | none |
+
+Sheets: `docs/gallery/round13-planks-before-after.png`, `docs/gallery/round13-decor-planks-before-after.png`; in game `docs/gallery/round13-planks-ingame-1..3.png`. Observed weak (also in `docs/EYE_LEDGER.csv`): thornwood, cinderwood, frostpine, rimewood, salon_plank_rough. Left alone: crypt_wood, coffin_vesper_plank, coffin_pine_plank, the nine doors and trapdoors.
+
 ## Round 12h (19/12/2026): stone redrawn after a critic review (Implemented, Observed on sheets and in game)
 
 `python tools/tex12_stone.py [--out DIR] [name ...]` (same generator as 12g, deterministic). Before = commit aaedc112. Sheet: `docs/gallery/round12-stone2-before-after.png`; in game `docs/gallery/round12-stone2-ingame-dark.png` and `round12-stone2-ingame-veined.png`.
