@@ -19,23 +19,23 @@
         "sound": "minecraft:music.overworld.frozen_peaks"
       }
     },
-    "minecraft:visual/ambient_light_color": "#5a86b6",
+    "minecraft:visual/ambient_light_color": "#6a96c6",
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
           "type": "minecraft:end_rod"
         },
-        "probability": 0.0022
+        "probability": 0.003
       },
       {
         "particle": {
           "type": "minecraft:glow"
         },
-        "probability": 0.003
+        "probability": 0.004
       }
     ],
     "minecraft:visual/fog_color": "#2a5486",
-    "minecraft:visual/fog_end_distance": 64.0,
+    "minecraft:visual/fog_end_distance": 60.0,
     "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#1c3470",
     "minecraft:visual/water_fog_color": "#164c86"
@@ -44,7 +44,8 @@
     "noctis:limiar/cave",
     "noctis:limiar/ravine",
     "noctis:limiar/mouth",
-    "noctis:limiar/hall"
+    "noctis:limiar/hall",
+    "noctis:limiar/grotto"
   ],
   "downfall": 0.5,
   "effects": {
@@ -54,10 +55,7 @@
   },
   "features": [
     [],
-    [
-      "noctis:limiar/deep_pools",
-      "noctis:limiar/mg_basins"
-    ],
+    [],
     [],
     [
       "noctis:limiar/mg_geodes"
@@ -81,21 +79,31 @@
       "noctis:limiar/bloodstone_ore",
       "noctis:limiar/moonsteel_ore",
       "noctis:limiar/sunstone_ore",
+      "noctis:limiar/mg_glow",
       "noctis:limiar/mg_glass"
     ],
     [
       "noctis:limiar/cave_lanterns",
       "noctis:limiar/piece_spirit_spring",
       "noctis:limiar/piece_hunter_camp",
+      "noctis:limiar/piece_moon_shrine",
+      "noctis:limiar/mg_pools",
+      "noctis:limiar/mg_mounds",
+      "noctis:limiar/mg_drips",
       "noctis:limiar/mg_crystal_floor",
       "noctis:limiar/mg_crystal_ceil",
       "noctis:limiar/mg_icicles",
       "noctis:limiar/mg_spires",
+      "noctis:limiar/mg_rock_floor",
+      "noctis:limiar/mg_rock_ceil",
+      "noctis:limiar/mg_arches",
       "noctis:limiar/mg_floor"
     ],
     [],
     [],
-    []
+    [
+      "noctis:limiar/mg_mouths"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},

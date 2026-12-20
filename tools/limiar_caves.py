@@ -31,6 +31,16 @@ def surface(m):
     """Surface rules of the cave biomes: the skin of the floor, the roof and the whole body of the rock."""
     B, seq, cond, biome, FLOOR, CEIL, noise, sdepth = m.B, m.seq, m.cond, m.biome, m.FLOOR, m.CEIL, m.noise, m.sdepth
 
+    def strata(blocks, heights, lo=-60, hi=200, **axis):
+        """The mass of the rock in bands (a few blocks each), highest first, so a wall reads as layered stone and not as one tone."""
+        bands, y, i = [], hi, 0
+        while y > lo:
+            y -= heights[i % len(heights)]
+            n = blocks[i % len(blocks)]
+            bands.append(cond(m.yabove(y), B(n, **(axis if n == 'bone_mass' else {}))))
+            i += 1
+        return seq(*bands, B(blocks[0], **(axis if blocks[0] == 'bone_mass' else {})))
+
     def rule(b, floor, ceil, bulk, under=None):
         parts = [cond(FLOOR, floor), cond(CEIL, ceil)]
         if under:
@@ -38,21 +48,21 @@ def surface(m):
         parts.append(bulk)
         return cond(biome(b), seq(*parts))
     return [
-        # roots through loam: a floor of root mat and deep moss with peat in hollows
-        rule('silverroot_hollows', seq(cond(noise('surface', 0.3), B('deep_moss')), cond(noise('surface_secondary', -0.15, 0.2), B('gloam_peat')), cond(noise('patch', 0.1), B('mist_turf')), B('root_mat')),
-             B('rooted_loam'), B('rooted_loam'), under=B('rooted_loam')),
-        # pale limestone in strata: bare stone and gravel with turf in the lee
-        rule('moonshaft_caverns', seq(cond(noise('surface', 0.45), B('pale_gravel')), cond(noise('surface_secondary', 0.2), B('silver_turf')), B('moonlime')),
-             B('moonlime'), seq(cond(noise('calcite', 0.3), B('polished_gloamstone')), B('moonlime'))),
-        # polished stone, mirror sand, gravel
-        rule('mirror_grotto', seq(cond(noise('surface', -0.2), B('mirror_sand')), cond(noise('surface_secondary', 0.25), B('pale_gravel')), B('mirror_sand')),
-             B('polished_gloamstone'), seq(cond(noise('calcite', 0.25), B('moonlime')), B('polished_gloamstone')), under=B('polished_gloamstone')),
-        # old gloamstone, mist turf and moss drifts
-        rule('mist_halls', seq(cond(noise('surface', 0.35), B('mist_turf')), cond(noise('surface_secondary', 0.0, 0.3), B('pale_gravel')), cond(noise('surface', -0.45), B('cobbled_gloamstone')), B('gloamstone')),
-             B('gloamstone'), seq(cond(noise('calcite', 0.4), B('cobbled_gloamstone')), B('gloamstone'))),
+        # roots through loam: a floor of root mat and deep moss with peat in hollows; the roof of root mat and loam in patches; the mass of loam with peat pockets
+        rule('silverroot_hollows', seq(cond(noise('surface', 0.25), B('deep_moss')), cond(noise('surface_secondary', -0.15, 0.2), B('gloam_peat')), cond(noise('patch', 0.1), B('mist_turf')), B('root_mat')),
+             seq(cond(noise('calcite', 0.1), B('root_mat')), B('rooted_loam')), seq(cond(noise('packed_ice', 0.45), B('gloam_peat')), strata(['rooted_loam', 'rooted_loam', 'gloam_loam', 'rooted_loam', 'root_mat'], [4, 2, 5, 1, 3, 2])), under=B('rooted_loam')),
+        # pale limestone in strata: bare stone, gravel, turf in the lee and polished patches; a roof of limestone with dressed patches
+        rule('moonshaft_caverns', seq(cond(noise('surface', 0.4), B('pale_gravel')), cond(noise('surface_secondary', 0.15), B('silver_turf')), cond(noise('patch', 0.2), B('polished_gloamstone')), B('moonlime')),
+             seq(cond(noise('calcite', 0.2), B('polished_gloamstone')), B('moonlime')), strata(['moonlime', 'moonlime', 'polished_gloamstone', 'moonlime', 'moonlime', 'gloamstone'], [3, 2, 1, 4, 2, 1])),
+        # polished stone, mirror sand, gravel; a roof of polished stone with limestone patches
+        rule('mirror_grotto', seq(cond(noise('surface', -0.2), B('mirror_sand')), cond(noise('surface_secondary', 0.25), B('pale_gravel')), cond(noise('patch', 0.25), B('moonlime')), B('mirror_sand')),
+             seq(cond(noise('calcite', 0.15), B('moonlime')), B('polished_gloamstone')), strata(['polished_gloamstone', 'polished_gloamstone', 'moonlime', 'polished_gloamstone', 'gloamstone'], [4, 2, 1, 3, 1]), under=B('polished_gloamstone')),
+        # old gloamstone, mist turf and moss drifts, rubble
+        rule('mist_halls', seq(cond(noise('surface', 0.3), B('mist_turf')), cond(noise('surface_secondary', 0.0, 0.3), B('pale_gravel')), cond(noise('surface', -0.4), B('cobbled_gloamstone')), B('gloamstone')),
+             seq(cond(noise('calcite', 0.3), B('cobbled_gloamstone')), B('gloamstone')), strata(['gloamstone', 'gloamstone', 'cobbled_gloamstone', 'gloamstone', 'gloam_loam'], [3, 4, 1, 2, 1])),
         # dry loam, peat and seams of old bone
         rule('bone_warrens', seq(cond(noise('surface', 0.3), B('gloam_peat')), cond(noise('surface_secondary', 0.1), B('gloam_loam')), B('gloam_peat')),
-             B('gloam_loam'), seq(cond(noise('packed_ice', 0.55), B('bone_mass', axis='y')), cond(noise('calcite', 0.3), B('cobbled_gloamstone')), B('gloam_loam'))),
+             seq(cond(noise('calcite', 0.2), B('cobbled_gloamstone')), B('gloam_loam')), seq(cond(noise('packed_ice', 0.6), B('bone_mass', axis='y')), strata(['gloam_loam', 'gloam_loam', 'cobbled_gloamstone', 'bone_mass', 'gloam_loam'], [4, 2, 1, 1, 3], axis='y'))),
     ]
 
 
@@ -64,12 +74,13 @@ def carvers(m):
         'warren': cave(0.55, A(50), A(150), (0.55, 0.85), (0.55, 0.85), (0.7, 1.0)),                             # many thin winding tunnels
         'chimney': cave(0.03, A(20), A(125), (0.8, 1.3), (2.2, 3.2), (1.6, 2.4)),                                # tall narrow shafts
         'mouth': cave(0.05, A(105), A(180), (1.0, 1.7), (0.8, 1.3), (0.5, 0.9)),                                  # near the surface: the entrances
+        'grotto': cave(0.045, A(25), A(110), (2.2, 3.4), (1.5, 2.4), (0.55, 1.0), (-0.9, -0.3)),                    # high-roofed rooms with room for spires, pools and arches
     }
     base = ['cave', 'ravine', 'mouth']
     lists = {'gloam_caverns': ['cave', 'hall', 'ravine', 'mouth'],
-             'silverroot_hollows': base + ['hall', 'chimney'],
-             'moonshaft_caverns': base + ['hall', 'chimney'],
-             'mirror_grotto': base + ['hall', 'hall'][:1],
+             'silverroot_hollows': base + ['hall', 'chimney', 'grotto'],
+             'moonshaft_caverns': base + ['hall', 'chimney', 'grotto'],
+             'mirror_grotto': base + ['hall', 'grotto'],
              'mist_halls': base + ['mist_hall'],
              'bone_warrens': base + ['warren']}
     return new, lists
@@ -107,6 +118,15 @@ def features(m):
     def wonder(n):
         return {'type': 'noctis:' + n, 'config': {}}
 
+    HOSTS = ('rooted_loam', 'gloam_loam', 'moonlime', 'gloamstone', 'cobbled_gloamstone', 'polished_gloamstone')
+    m.put(m.D / 'tags/block/limiar_glow_hosts.json', {'replace': False, 'values': ['noctis:' + h for h in HOSTS]})
+
+    def glow(block, size, n, **p):
+        """Veins of a glowing block inside the wall: only where the rock is open to a cave do they show, and then they are the wall's own lamps (docs/LIMIAR.md)."""
+        return ({'type': 'minecraft:ore', 'config': {'discard_chance_on_air_exposure': 0.0, 'size': size, 'targets': [
+            {'state': state(block, **p), 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'noctis:limiar_glow_hosts'}}]}},
+            [count(n), SQUARE, hrange({'absolute': -40}, {'absolute': 80}), BIOME])
+
     def facing_pick(block, **extra):
         return m.facings(lambda f: simple(SP(block, facing=f, **extra)))
 
@@ -114,37 +134,63 @@ def features(m):
         return simple(SP('moon_crystal', facing=facing, waterlogged=False))
 
     # ---- set pieces (br.noctis.CaveWorks.piece, templates by tools/limiar_cave_pieces.py). First in the step: the plants and roots grow round them, not through them.
-    add(7, 'piece_wolf_warren', wonder('piece_wolf_warren'), [rarity(3)] + floor(4))
-    add(7, 'piece_spirit_spring', wonder('piece_spirit_spring'), [rarity(4)] + floor(4))
-    add(7, 'piece_stone_hollow', wonder('piece_stone_hollow'), [rarity(4)] + floor(4))
+    add(7, 'piece_wolf_warren', wonder('piece_wolf_warren'), [rarity(2)] + floor(18))
+    add(7, 'piece_spirit_spring', wonder('piece_spirit_spring'), [rarity(4)] + floor(6))
+    add(7, 'piece_stone_hollow', wonder('piece_stone_hollow'), [rarity(4)] + floor(6))
     add(7, 'piece_hunter_camp', wonder('piece_hunter_camp'), [rarity(22)] + floor(4))
+    add(7, 'piece_moon_shrine', wonder('piece_moon_shrine'), [rarity(5)] + floor(8))
+    add(7, 'piece_hunter_mine', wonder('piece_hunter_mine'), [rarity(9)] + floor(8))
+    add(7, 'piece_spirit_hollow', wonder('piece_spirit_hollow'), [rarity(5)] + floor(8))
 
-    # ---- Silverroot Hollows
-    add(7, 'sr_roots', column([(UI(1, 6), SP('silver_root'))], direction='down'), ceil(220))
+    # ---- Silverroot Hollows: roots of the forest above, hung with beads that are lamps (light 8), pillars, curtains, groves of pale mushrooms, mossy pools, root arches
+    add(7, 'sr_roots', column([(UI(1, 6), SP('silver_root'))], direction='down'), ceil(300))
     add(7, 'sr_curtains', column([(UI(2, 4), SP('hang_moss'))], direction='down'), patch_ceil(8, 10, 3))
-    add(7, 'sr_mushrooms', wonder('cave_mushroom'), floor(16))
-    add(7, 'sr_pillars', wonder('root_pillar'), floor(12))
-    add(7, 'sr_floor', flora(('moon_fern', 6), ('mist_moss', 5), ('glow_caps', 3), ('spirit_lantern', 1), ('silverbloom', 1)), patch_floor(16, 14, 4))
-    add(1, 'sr_pools', lake(SP('water', level=0), SP('rooted_loam')), [rarity(4), SQUARE, hrange({'absolute': -48}, {'absolute': 140})] + m.UNDERGROUND)
+    add(7, 'sr_sheets', wonder('root_curtain'), ceil(36))
+    add(7, 'sr_mushrooms', wonder('cave_mushroom'), floor(34))
+    add(7, 'sr_groves', wonder('mushroom_grove'), floor(40))
+    add(7, 'sr_pillars', wonder('root_pillar'), floor(14))
+    add(7, 'sr_arches', wonder('cave_arch'), floor(14))
+    add(7, 'sr_floor', flora(('moon_fern', 6), ('mist_moss', 5), ('glow_caps', 4), ('spirit_lantern', 2), ('silverbloom', 2)), patch_floor(18, 14, 4))
+    add(7, 'sr_pools', wonder('cave_pool'), floor(18))
+    add(7, 'sr_spires_floor', wonder('spire_floor'), floor(40))
+    add(7, 'sr_spires_ceil', wonder('spire_ceil'), ceil(70))
+    add(6, 'sr_glow_pale', *glow('cap_pale', 5, 60))
+    add(6, 'sr_glow_dusk', *glow('cap_dusk', 4, 16))
+    add(10, 'sr_mouths', wonder('moon_shaft'), [rarity(2)] + floor(6))
 
-    # ---- Moonshaft Caverns
-    add(7, 'ms_shafts', wonder('moon_shaft'), floor(10))
-    add(7, 'ms_crystal_floor', crystal('up'), patch_floor(10, 6, 3))
-    add(7, 'ms_crystal_ceil', crystal('down'), patch_ceil(10, 6, 3))
-    add(7, 'ms_stalactites', column([(UI(1, 6), SP('moonlime'))], direction='down', tip=True), ceil(90))
-    add(7, 'ms_stalagmites', column([(UI(1, 4), SP('moonlime'))], direction='up', tip=True), floor(50))
-    add(7, 'ms_flora', flora(('mist_moss', 4), ('moon_fern', 2), ('silverbloom', 1)), floor(40))
+    # ---- Moonshaft Caverns: lilac limestone, moon crystal mounds and drips, spires and columns, pools, a natural bridge of stone, and the shafts of light
+    add(10, 'ms_shafts', wonder('moon_shaft'), [rarity(2)] + floor(8))
+    add(7, 'ms_crystal_floor', crystal('up'), patch_floor(28, 6, 3))
+    add(7, 'ms_crystal_ceil', crystal('down'), patch_ceil(28, 6, 3))
+    add(7, 'ms_mounds', wonder('crystal_mound'), floor(55))
+    add(7, 'ms_drips', wonder('crystal_drip'), ceil(55))
+    add(7, 'ms_spires_floor', wonder('spire_floor'), floor(60))
+    add(7, 'ms_spires_ceil', wonder('spire_ceil'), ceil(90))
+    add(7, 'ms_stalactites', column([(UI(1, 6), SP('moonlime'))], direction='down', tip=True), ceil(60))
+    add(7, 'ms_stalagmites', column([(UI(1, 4), SP('moonlime'))], direction='up', tip=True), floor(30))
+    add(7, 'ms_arches', wonder('cave_arch'), floor(12))
+    add(7, 'ms_pools', wonder('cave_pool'), floor(10))
+    add(7, 'ms_sheets', wonder('root_curtain'), ceil(5))
+    add(6, 'ms_glow', *glow('moon_crystal_block', 7, 110))
+    add(7, 'ms_flora', flora(('mist_moss', 4), ('moon_fern', 2), ('silverbloom', 2), ('glow_caps', 1)), floor(50))
     add(6, 'ms_glass', {'type': 'minecraft:ore', 'config': {'discard_chance_on_air_exposure': 0.0, 'size': 9, 'targets': [
         {'state': state('mirror_glass'), 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'noctis:limiar_ore_replaceables'}}]}},
         [count(26), SQUARE, hrange({'absolute': -40}, {'absolute': 150}), BIOME])
 
-    # ---- Mirror Grotto
-    add(1, 'mg_basins', lake(SP('water', level=0), SP('mirror_sand')), [rarity(3), SQUARE, hrange({'absolute': -48}, {'absolute': 140})] + m.UNDERGROUND)
-    add(7, 'mg_crystal_floor', crystal('up'), patch_floor(14, 9, 3))
-    add(7, 'mg_crystal_ceil', crystal('down'), patch_ceil(12, 8, 3))
+    # ---- Mirror Grotto: broad pools of still water, crystal mounds, glass-tipped spires, an arch of polished stone with a lamp on its crown
+    add(7, 'mg_pools', wonder('cave_pool'), floor(30))
+    add(7, 'mg_mounds', wonder('crystal_mound'), floor(50))
+    add(7, 'mg_drips', wonder('crystal_drip'), ceil(50))
+    add(7, 'mg_crystal_floor', crystal('up'), patch_floor(24, 9, 3))
+    add(7, 'mg_crystal_ceil', crystal('down'), patch_ceil(22, 8, 3))
     add(7, 'mg_icicles', column([(UI(1, 4), SP('mirror_glass'))], direction='down'), ceil(60))
     add(7, 'mg_spires', column([(UI(1, 3), SP('mirror_glass'))], direction='up'), floor(26))
-    add(7, 'mg_floor', flora(('wisp_reed', 5), ('spirit_lantern', 2), ('mist_moss', 3), ('glow_caps', 1)), patch_floor(14, 12, 4))
+    add(7, 'mg_rock_floor', wonder('spire_floor'), floor(40))
+    add(7, 'mg_rock_ceil', wonder('spire_ceil'), ceil(60))
+    add(7, 'mg_arches', wonder('cave_arch'), floor(10))
+    add(7, 'mg_floor', flora(('wisp_reed', 5), ('spirit_lantern', 3), ('mist_moss', 3), ('glow_caps', 2)), patch_floor(16, 12, 4))
+    add(6, 'mg_glow', *glow('moon_crystal_block', 6, 90))
+    add(10, 'mg_mouths', wonder('moon_shaft'), [rarity(3)] + floor(6))
     add(6, 'mg_glass', {'type': 'minecraft:ore', 'config': {'discard_chance_on_air_exposure': 0.0, 'size': 8, 'targets': [
         {'state': state('mirror_glass'), 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'noctis:limiar_ore_replaceables'}}]}},
         [count(22), SQUARE, hrange({'absolute': -40}, {'absolute': 150}), BIOME])
@@ -169,24 +215,40 @@ def features(m):
     add(3, 'ms_geodes', geode('mirror_glass', 5), [rarity(5), SQUARE, hrange({'absolute': -30}, {'absolute': 150}), BIOME])
     add(3, 'mg_geodes', geode('mirror_glass', 3), [rarity(3), SQUARE, hrange({'absolute': -30}, {'absolute': 150}), BIOME])
 
-    # ---- Mist Halls
+    # ---- Mist Halls: old gloamstone under a heavy fog, rings of standing stones, lintel arches with a lamp on the crown, dark pools with reeds, moss curtains, lamps
     add(7, 'mh_rings', wonder('standing_ring'), floor(10))
-    add(7, 'mh_monoliths', simple(WP(*[(state('mirror_monolith', facing=f), 1) for f in ('north', 'east', 'south', 'west')])), [rarity(4)] + floor(2))
-    add(7, 'mh_lamps', column([(UI(2, 3), SP('polished_gloamstone')), (1, SP('spirit_lamp'))], direction='up'), floor(8))
+    add(7, 'mh_monoliths', simple(WP(*[(state('mirror_monolith', facing=f), 1) for f in ('north', 'east', 'south', 'west')])), [rarity(3)] + floor(3))
+    add(7, 'mh_lamps', column([(UI(2, 3), SP('polished_gloamstone')), (1, SP('spirit_lamp'))], direction='up'), floor(90))
+    add(7, 'mh_spires_floor', wonder('spire_floor'), floor(50))
+    add(7, 'mh_spires_ceil', wonder('spire_ceil'), ceil(70))
     add(7, 'mh_stalactites', column([(UI(2, 7), SP('cobbled_gloamstone'))], direction='down', tip=True), ceil(44))
     add(7, 'mh_stalagmites', column([(UI(2, 5), SP('cobbled_gloamstone'))], direction='up', tip=True), floor(16))
-    add(7, 'mh_floor', flora(('mist_moss', 7), ('silverbloom', 2), ('wisp_reed', 2), ('glow_caps', 1), ('spirit_lantern', 1)), patch_floor(16, 14, 5))
+    add(7, 'mh_arches', wonder('cave_arch'), floor(14))
+    add(7, 'mh_pools', wonder('cave_pool'), floor(12))
+    add(7, 'mh_sheets', wonder('root_curtain'), ceil(24))
+    add(7, 'mh_groves', wonder('mushroom_grove'), floor(24))
+    add(7, 'mh_mounds', wonder('crystal_mound'), floor(36))
+    add(7, 'mh_drips', wonder('crystal_drip'), ceil(36))
+    add(7, 'mh_floor', flora(('mist_moss', 7), ('silverbloom', 2), ('wisp_reed', 2), ('glow_caps', 3), ('spirit_lantern', 3)), patch_floor(30, 14, 5))
+    add(6, 'mh_glow', *glow('moon_crystal_block', 5, 200))
+    add(10, 'mh_mouths', wonder('moon_shaft'), [rarity(3)] + floor(6))
 
-    # ---- Bone Warrens
+    # ---- Bone Warrens: nests, bones, hearths, runes, wolf statues, moon vines in curtains, glow caps for light
     add(7, 'bw_nests', wonder('warren_nest'), floor(14))
     add(7, 'bw_bones', facing_pick('bone_pile'), floor(24))
     add(7, 'bw_litter', flora(('scattered_bones', 8), ('skeleton_remains', 1), ('rib_bones', 1)), floor(36))
-    add(7, 'bw_hearths', facing_pick('bone_campfire', lit=True), [rarity(8)] + floor(2))
-    add(7, 'bw_runes', facing_pick('frost_rune_stone', lit=True), [rarity(3)] + floor(2))
-    add(7, 'bw_statues', m.facings(lambda f: column([(1, SP('frost_wolf_statue', facing=f, half='lower')), (1, SP('frost_wolf_statue', facing=f, half='upper'))])), [rarity(8)] + floor(2))
-    add(7, 'bw_vines', column([(UI(2, 5), SP('moon_vine'))], direction='down'), ceil(70))
-    add(7, 'bw_lights', flora(('frost_lamp_shroom', 3), ('glow_caps', 4), ('spirit_lantern', 1), ('mist_moss', 3)), patch_floor(14, 8, 4))
+    add(7, 'bw_hearths', facing_pick('bone_campfire', lit=True), [rarity(3)] + floor(3))
+    add(7, 'bw_runes', facing_pick('frost_rune_stone', lit=True), [rarity(2)] + floor(3))
+    add(7, 'bw_statues', m.facings(lambda f: column([(1, SP('frost_wolf_statue', facing=f, half='lower')), (1, SP('frost_wolf_statue', facing=f, half='upper'))])), [rarity(6)] + floor(3))
+    add(7, 'bw_vines', column([(UI(2, 5), SP('moon_vine'))], direction='down'), ceil(80))
+    add(7, 'bw_sheets', wonder('root_curtain'), ceil(26))
+    add(7, 'bw_groves', wonder('mushroom_grove'), floor(34))
+    add(7, 'bw_lights', flora(('frost_lamp_shroom', 4), ('glow_caps', 5), ('spirit_lantern', 2), ('mist_moss', 3)), patch_floor(30, 9, 4))
+    add(7, 'bw_spires_floor', wonder('spire_floor'), floor(40))
+    add(7, 'bw_spires_ceil', wonder('spire_ceil'), ceil(60))
     add(7, 'bw_stalactites', column([(UI(1, 4), SP('cobbled_gloamstone'))], direction='down', tip=True), ceil(40))
+    add(6, 'bw_glow', *glow('frost_lamp_shroom', 3, 170))
+    add(10, 'bw_mouths', wonder('moon_shaft'), [rarity(3)] + floor(6))
     return STEPS
 
 
@@ -198,21 +260,26 @@ def biomes(m):
     deep = dict(QUIET, additions={'sound': 'minecraft:ambient.soul_sand_valley.additions', 'tick_chance': 0.003})
     carver_lists = m.CAVE_CARVERS
     common = ('pale_gravel_veins', 'loam_veins')
-    biome_def('silverroot_hollows', temp=0.6, downfall=0.9, precip=False, sky='#1c3a3c', fog='#223f3a', water='#3f8a78', water_fog='#10342e', grass='#5e9a82', foliage='#6aaa88',
-              feats=g('piece_spirit_spring', 'piece_hunter_camp', 'sr_roots', 'sr_curtains', 'sr_mushrooms', 'sr_pillars', 'sr_floor', 'sr_pools', 'cave_lanterns'),
-              carvers=[m.L + c for c in carver_lists['silverroot_hollows']], parts=(('firefly', 0.016), ('glow', 0.004)), ambient='#6a9a86', fog_start=0, fog_end=64, sound=drip)
-    biome_def('moonshaft_caverns', temp=0.4, downfall=0.2, precip=False, sky='#2a3480', fog='#3c4688', water='#5878c8', water_fog='#1c2c78', grass='#8090c8', foliage='#98a8d8',
-              feats=g('piece_hunter_camp', 'ms_shafts', 'ms_crystal_floor', 'ms_crystal_ceil', 'ms_stalactites', 'ms_stalagmites', 'ms_flora', 'ms_glass', 'ms_geodes'),
-              carvers=[m.L + c for c in carver_lists['moonshaft_caverns']], parts=(('end_rod', 0.0016), ('white_ash', 0.006)), ambient='#7a86c4', fog_start=0, fog_end=84, sound=quiet)
+    biome_def('silverroot_hollows', temp=0.6, downfall=0.9, precip=False, sky='#1c3a3c', fog='#2a4e48', water='#3f8a78', water_fog='#10342e', grass='#5e9a82', foliage='#6aaa88',
+              feats=g('piece_spirit_spring', 'piece_spirit_hollow', 'piece_hunter_camp', 'piece_hunter_mine', 'sr_roots', 'sr_curtains', 'sr_sheets', 'sr_mushrooms', 'sr_groves', 'sr_pillars', 'sr_arches',
+                      'sr_glow_pale', 'sr_glow_dusk', 'sr_floor', 'sr_pools', 'sr_spires_floor', 'sr_spires_ceil', 'sr_mouths', 'cave_lanterns'),
+              carvers=[m.L + c for c in carver_lists['silverroot_hollows']], parts=(('firefly', 0.02), ('glow', 0.006), ('spore_blossom_air', 0.004)), ambient='#7aaa96', fog_start=0, fog_end=70, sound=drip)
+    biome_def('moonshaft_caverns', temp=0.4, downfall=0.2, precip=False, sky='#2a3480', fog='#4a5498', water='#5878c8', water_fog='#1c2c78', grass='#8090c8', foliage='#98a8d8',
+              feats=g('piece_moon_shrine', 'piece_hunter_camp', 'piece_hunter_mine', 'ms_shafts', 'ms_crystal_floor', 'ms_crystal_ceil', 'ms_mounds', 'ms_drips', 'ms_spires_floor', 'ms_spires_ceil',
+                      'ms_glow', 'ms_stalactites', 'ms_stalagmites', 'ms_arches', 'ms_pools', 'ms_sheets', 'ms_flora', 'ms_glass', 'ms_geodes'),
+              carvers=[m.L + c for c in carver_lists['moonshaft_caverns']], parts=(('end_rod', 0.003), ('white_ash', 0.01)), ambient='#8a96d6', fog_start=0, fog_end=60, sound=quiet)
     biome_def('mirror_grotto', temp=0.5, downfall=0.5, precip=False, sky='#1c3470', fog='#2a5486', water='#4d9ad4', water_fog='#164c86', grass='#6aa0c0', foliage='#78b0cc',
-              feats=g('piece_spirit_spring', 'piece_hunter_camp', 'mg_basins', 'mg_crystal_floor', 'mg_crystal_ceil', 'mg_icicles', 'mg_spires', 'mg_floor', 'mg_glass', 'mg_geodes', 'cave_lanterns'),
-              carvers=[m.L + c for c in carver_lists['mirror_grotto']], parts=(('end_rod', 0.0022), ('glow', 0.003)), ambient='#5a86b6', fog_start=0, fog_end=64, sound=deep)
-    biome_def('mist_halls', temp=0.45, downfall=0.6, precip=False, sky='#33447a', fog='#6c7aa0', water='#6a88b0', water_fog='#2c4468', grass='#80a0a8', foliage='#90b0b4',
-              feats=g('piece_stone_hollow', 'piece_hunter_camp', 'mh_rings', 'mh_monoliths', 'mh_lamps', 'mh_stalactites', 'mh_stalagmites', 'mh_floor', 'cave_lamps'),
-              carvers=[m.L + c for c in carver_lists['mist_halls']], parts=(('white_ash', 0.03), ('snowflake', 0.004)), ambient='#7e8ab4', fog_start=0, fog_end=36, sound=deep)
-    biome_def('bone_warrens', temp=0.15, downfall=0.3, precip=False, sky='#2a2038', fog='#4a3c58', water='#4a5a88', water_fog='#1c2448', grass='#7a7088', foliage='#8a7c92',
-              feats=g('piece_wolf_warren', 'piece_hunter_camp', 'bw_nests', 'bw_bones', 'bw_litter', 'bw_hearths', 'bw_runes', 'bw_statues', 'bw_vines', 'bw_lights', 'bw_stalactites'),
-              carvers=[m.L + c for c in carver_lists['bone_warrens']], parts=(('snowflake', 0.008), ('white_ash', 0.006)), ambient='#9080a0', fog_start=0, fog_end=52, sound=quiet)
+              feats=g('piece_spirit_spring', 'piece_moon_shrine', 'piece_hunter_camp', 'mg_pools', 'mg_mounds', 'mg_drips', 'mg_crystal_floor', 'mg_crystal_ceil', 'mg_icicles', 'mg_spires', 'mg_rock_floor',
+                      'mg_rock_ceil', 'mg_arches', 'mg_glow', 'mg_floor', 'mg_mouths', 'mg_glass', 'mg_geodes', 'cave_lanterns'),
+              carvers=[m.L + c for c in carver_lists['mirror_grotto']], parts=(('end_rod', 0.003), ('glow', 0.004)), ambient='#6a96c6', fog_start=0, fog_end=60, sound=deep)
+    biome_def('mist_halls', temp=0.45, downfall=0.6, precip=False, sky='#33447a', fog='#7a88b0', water='#6a88b0', water_fog='#2c4468', grass='#80a0a8', foliage='#90b0b4',
+              feats=g('piece_stone_hollow', 'piece_moon_shrine', 'piece_hunter_camp', 'piece_hunter_mine', 'mh_rings', 'mh_monoliths', 'mh_lamps', 'mh_spires_floor', 'mh_spires_ceil', 'mh_stalactites',
+                      'mh_stalagmites', 'mh_arches', 'mh_glow', 'mh_pools', 'mh_sheets', 'mh_groves', 'mh_mounds', 'mh_drips', 'mh_floor', 'mh_mouths', 'cave_lamps'),
+              carvers=[m.L + c for c in carver_lists['mist_halls']], parts=(('white_ash', 0.04), ('snowflake', 0.006), ('end_rod', 0.001)), ambient='#8e9ac4', fog_start=0, fog_end=34, sound=deep)
+    biome_def('bone_warrens', temp=0.15, downfall=0.3, precip=False, sky='#2a2038', fog='#54446a', water='#4a5a88', water_fog='#1c2448', grass='#7a7088', foliage='#8a7c92',
+              feats=g('piece_wolf_warren', 'piece_hunter_camp', 'piece_hunter_mine', 'bw_nests', 'bw_bones', 'bw_litter', 'bw_hearths', 'bw_runes', 'bw_statues', 'bw_vines', 'bw_sheets', 'bw_groves',
+                      'bw_lights', 'bw_glow', 'bw_spires_floor', 'bw_spires_ceil', 'bw_stalactites', 'bw_mouths'),
+              carvers=[m.L + c for c in carver_lists['bone_warrens']], parts=(('snowflake', 0.01), ('white_ash', 0.008), ('soul', 0.0012)), ambient='#a090b4', fog_start=0, fog_end=52, sound=quiet)
 
 
 def table(m):

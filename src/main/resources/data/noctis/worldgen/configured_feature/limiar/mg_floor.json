@@ -14,7 +14,7 @@
           "data": {
             "Name": "noctis:spirit_lantern"
           },
-          "weight": 2
+          "weight": 3
         },
         {
           "data": {
@@ -26,7 +26,7 @@
           "data": {
             "Name": "noctis:glow_caps"
           },
-          "weight": 1
+          "weight": 2
         }
       ]
     }

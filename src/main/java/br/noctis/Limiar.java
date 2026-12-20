@@ -140,7 +140,7 @@ final class Limiar {
     // ---- the caves (tools/limiar_caves_blocks.py): a wall of roots, a wall of limestone, a hanging silver root, a bundle of moon crystals and a block of them
     reg("rooted_loam", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_BLUE).strength(.6f).sound(SoundType.ROOTED_DIRT));
     reg("moonlime", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_WHITE).strength(1.3f, 5).requiresCorrectToolForDrops().sound(SoundType.CALCITE));
-    reg("silver_root", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.HANGING_ROOTS).lightLevel(s -> 2).pushReaction(PushReaction.DESTROY));
+    reg("silver_root", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.HANGING_ROOTS).lightLevel(s -> 8).pushReaction(PushReaction.DESTROY));
     reg("moon_crystal_block", Block::new, p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> 8));
     reg("moon_crystal", q -> new AmethystClusterBlock(7, 3, q), p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.5f).noOcclusion().sound(SoundType.AMETHYST_CLUSTER)
         .lightLevel(s -> 9).pushReaction(PushReaction.DESTROY));

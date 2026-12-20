@@ -61,8 +61,7 @@
   "features": [
     [],
     [
-      "noctis:limiar/marsh_pools",
-      "noctis:limiar/deep_pools"
+      "noctis:limiar/marsh_pools"
     ],
     [
       "noctis:limiar/shore_loam"

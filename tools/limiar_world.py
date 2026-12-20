@@ -323,6 +323,9 @@ ns['default_fluid'] = state('water', level=0)
 ns['sea_level'] = 63
 ns['aquifers_enabled'] = True
 ns['ore_veins_enabled'] = False      # vanilla veins are raw ore, tuff and granite
+# No accidental water below the surface: with the floodedness of an aquifer at -1 its level is 'way below', so a cave is air wherever it is. Seas and lakes still flood the caves within
+# 12 blocks of their floor (that case does not read the noise); every pool in a cave is a designed one (CaveWorks.pool), see docs/LIMIAR.md.
+ns['noise_router']['fluid_level_floodedness'] = -1.0
 ns['surface_rule'] = surface_rule
 ns['noise_router']['temperature']['xz_scale'] = TEMPERATURE_SCALE
 put(W / 'noise_settings/limiar.json', ns)
@@ -794,7 +797,7 @@ assert len(ALL_FEATURES) == len(set(ALL_FEATURES)), 'feature listed in two steps
 assert {f[len(L):] for f in ALL_FEATURES} == set(PF), set(PF) ^ {f[len(L):] for f in ALL_FEATURES}
 
 BASE = g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
-         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', 'deep_pools')
+         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore')
 
 # ---------------------------------------------------------------- biomes
 BIOMES = {}
@@ -899,7 +902,7 @@ biome_def('mirror_shallows', temp=0.5, downfall=0.5, precip=False, sky='#1c2668'
           feats=g('shore_gravel', 'shore_reeds', 'shallows_glass', 'shallows_stones', 'mirror_monoliths'),
           parts=(('white_ash', 0.008),), fog_start=48, fog_end=230, water_fog_end=60, sound=WIND)
 biome_def('gloam_caverns', temp=0.5, downfall=0.5, precip=False, sky='#2b3070', fog='#3a4078', water='#3d5a9a', water_fog='#14224e', grass='#5e8890', foliage='#6a9a9c',
-          feats=g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps', 'deep_pools'), carvers=[L + c for c in CAVE_CARVERS['gloam_caverns']], sound=QUIET)
+          feats=g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps'), carvers=[L + c for c in CAVE_CARVERS['gloam_caverns']], sound=QUIET)
 LC.biomes(M)
 LC.modifiers(M)
 for k, b in BIOMES.items():

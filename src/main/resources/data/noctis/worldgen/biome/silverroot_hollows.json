@@ -19,23 +19,29 @@
         "sound": "minecraft:music.overworld.frozen_peaks"
       }
     },
-    "minecraft:visual/ambient_light_color": "#6a9a86",
+    "minecraft:visual/ambient_light_color": "#7aaa96",
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
           "type": "minecraft:firefly"
         },
-        "probability": 0.016
+        "probability": 0.02
       },
       {
         "particle": {
           "type": "minecraft:glow"
         },
+        "probability": 0.006
+      },
+      {
+        "particle": {
+          "type": "minecraft:spore_blossom_air"
+        },
         "probability": 0.004
       }
     ],
-    "minecraft:visual/fog_color": "#223f3a",
-    "minecraft:visual/fog_end_distance": 64.0,
+    "minecraft:visual/fog_color": "#2a4e48",
+    "minecraft:visual/fog_end_distance": 70.0,
     "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#1c3a3c",
     "minecraft:visual/water_fog_color": "#10342e"
@@ -45,7 +51,8 @@
     "noctis:limiar/ravine",
     "noctis:limiar/mouth",
     "noctis:limiar/hall",
-    "noctis:limiar/chimney"
+    "noctis:limiar/chimney",
+    "noctis:limiar/grotto"
   ],
   "downfall": 0.9,
   "effects": {
@@ -55,10 +62,7 @@
   },
   "features": [
     [],
-    [
-      "noctis:limiar/deep_pools",
-      "noctis:limiar/sr_pools"
-    ],
+    [],
     [],
     [],
     [],
@@ -79,21 +83,33 @@
       "noctis:limiar/mirror_silver_ore",
       "noctis:limiar/bloodstone_ore",
       "noctis:limiar/moonsteel_ore",
-      "noctis:limiar/sunstone_ore"
+      "noctis:limiar/sunstone_ore",
+      "noctis:limiar/sr_glow_pale",
+      "noctis:limiar/sr_glow_dusk"
     ],
     [
       "noctis:limiar/cave_lanterns",
       "noctis:limiar/piece_spirit_spring",
       "noctis:limiar/piece_hunter_camp",
+      "noctis:limiar/piece_hunter_mine",
+      "noctis:limiar/piece_spirit_hollow",
       "noctis:limiar/sr_roots",
       "noctis:limiar/sr_curtains",
+      "noctis:limiar/sr_sheets",
       "noctis:limiar/sr_mushrooms",
+      "noctis:limiar/sr_groves",
       "noctis:limiar/sr_pillars",
-      "noctis:limiar/sr_floor"
+      "noctis:limiar/sr_arches",
+      "noctis:limiar/sr_floor",
+      "noctis:limiar/sr_pools",
+      "noctis:limiar/sr_spires_floor",
+      "noctis:limiar/sr_spires_ceil"
     ],
     [],
     [],
-    []
+    [
+      "noctis:limiar/sr_mouths"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},
