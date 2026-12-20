@@ -22,7 +22,7 @@ final class Compact {
 
   static final int NONE = 0, SLAIN = 1, STOLEN = 2, GIVEN = 3;
   /** The lines whose Tessera can be earned today, as bloodline ids. Each gets an item {@code tessera_<id>}. */
-  static final String[] OBTAINABLE = {"vesper", "strigoi", "lilin", "draugr"};
+  static final String[] OBTAINABLE = {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "bjorn"};
 
   static String id(int how) {
     return switch (how) {
@@ -79,6 +79,14 @@ final class Compact {
     return true;
   }
 
+  /** Every Tessera of the player's pact is held: the Corona is full, whichever way each came. */
+  static boolean whole(Player p) {
+    int pact = get(p, "path");
+    if (pact < 1 || pact > 3) return false;
+    for (int line : Bloodline.linesOf(pact)) if (how(p, line) == NONE) return false;
+    return true;
+  }
+
   static boolean obtainable(int line) {
     for (var id : OBTAINABLE) if (Bloodline.LINES[line].id().equals(id)) return true;
     return false;
@@ -100,6 +108,7 @@ final class Compact {
     // a Slain Tessera was already paid by the kill itself; the quiet paths pay the boss share here, once
     if (how != SLAIN) Web.gainXp(p, (int) Math.round(Web.need(Web.level(p)) * Web.BOSS_SHARE));
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), SoundSource.PLAYERS, 1.2f, 1.3f);
+    if (how == GIVEN) Kin.inherit(p, line);
     Verdict.corona(p);
     return true;
   }
@@ -141,8 +150,7 @@ final class Compact {
     int pact = get(p, "path");
     if (pact < 1 || pact > 3) return out;
     var d = Nemesis.data(((ServerLevel) p.level()).getServer());
-    for (int k = 0; k < 4; k++) {
-      int line = (pact - 1) * 4 + k;
+    for (int line : Bloodline.linesOf(pact)) {
       int how = how(p, line);
       var lines = new java.util.ArrayList<Component>();
       Component state;
@@ -158,7 +166,7 @@ final class Compact {
           });
         else {
           lines.add(T.tr("Kill: break the Court of the House and strike the Elder down at the Seat."));
-          lines.add(T.tr("Betray: turn a Nemesis of the House, help it to the Prince's seat, and have it open the Seat while the Elder sleeps."));
+          lines.add(elder != null && !elder.charted() ? T.tr("Betray: put the Elder to sleep with a gift, and lift the Tessera in the dark.") : T.tr("Betray: turn a Nemesis of the House, help it to the Prince's seat, and have it open the Seat while the Elder sleeps."));
           lines.add(chapterBefriend(line));
         }
         if (bond(p, line) > 0 && how == NONE) lines.add(T.tr("Bond with %s: stage %s of 3.", T.tr(ELDERS[line]), bond(p, line)));
@@ -185,6 +193,11 @@ final class Compact {
       case 1 -> T.tr("Befriend: be held in esteem, tell her the truth about the cellar, hold her hatch for a night, and answer what she is owed.");
       case 2 -> T.tr("Befriend: be held in esteem, read three sentences with her, and answer the word she cannot write.");
       case 3 -> T.tr("Befriend: be held in esteem, bring him the saddle for the horse he must never find, and say aloud what he is owed.");
+      case 4 -> T.tr("Befriend: sit at his cairns, lay a stone for a son, face him honestly in the snow, and answer what he is owed.");
+      case 5 -> T.tr("Befriend: be held in esteem, sing back three of her answers, and tell her the name she has lost.");
+      case 6 -> T.tr("Befriend: come to him fed, hunt a night beside him without taking the kill, and say what a famine is owed.");
+      case 7 -> T.tr("Befriend: carry her water to the roots, cut nothing for a night, and say what a tree is owed.");
+      case 12 -> T.tr("Befriend: be held in esteem, sit at his hearth, drink what you are given, and answer the toast he asks.");
       default -> T.tr("Befriend: be held in esteem, and give her three things: your words, a mirror, and the answer she asks.");
     };
   }
@@ -210,13 +223,14 @@ final class Compact {
   static void hall(ServerPlayer p, ServerLevel l) {
     int pact = get(p, "path");
     if (pact < 1 || pact > 3 || p.tickCount % 5 != 0) return;
-    for (int k = 0; k < 4; k++) {
-      int line = (pact - 1) * 4 + k;
-      int[] d = Hall.DIRS[k];
-      double cx = Hall.originX(pact) + .5 + d[0] * 5, cz = .5 + d[1] * 5, cy = Hall.FLOOR + 7.6;
+    int[] lines = Bloodline.linesOf(pact);
+    for (int k = 0; k < lines.length; k++) {
+      int line = lines[k];
+      // the cross halls have four naves on the axes; the wolves' star has five at 72 degrees (StarHall)
+      double dx = pact == 2 ? Math.cos(Math.toRadians(-90 + 72 * k)) : Hall.DIRS[k][0], dz = pact == 2 ? Math.sin(Math.toRadians(-90 + 72 * k)) : Hall.DIRS[k][1];
+      double cx = Hall.originX(pact) + .5 + dx * 5, cz = .5 + dz * 5, cy = Hall.FLOOR + 7.6;
       // the plane of the tile faces the crossing: it spans the axis perpendicular to the nave
-      double px = -d[1], pz = d[0];
-      socket(p, l, cx, cy, cz, px, pz, how(p, line), p.tickCount);
+      socket(p, l, cx, cy, cz, -dz, dx, how(p, line), p.tickCount);
     }
   }
 

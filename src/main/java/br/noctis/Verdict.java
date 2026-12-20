@@ -41,10 +41,10 @@ final class Verdict {
 
   /** The three other Tesserae are in the Corona and the sworn Elder's socket is dark. */
   static boolean ready(ServerPlayer p) {
-    int line = Bloodline.line(p);
-    if (Noctis.get(p, "path") != 1 || line < 0 || line >= Compact.OBTAINABLE.length || orphaned(p)) return false;
+    int line = Bloodline.line(p), pact = Noctis.get(p, "path");
+    if (pact < 1 || pact > 3 || line < 0 || !Compact.obtainable(line) || orphaned(p)) return false;
     if (Compact.how(p, line) != Compact.NONE) return false;
-    for (int k = 0; k < Compact.OBTAINABLE.length; k++) if (k != line && Compact.how(p, k) == Compact.NONE) return false;
+    for (int k : Bloodline.linesOf(pact)) if (k != line && Compact.how(p, k) == Compact.NONE) return false;
     return true;
   }
 
@@ -125,6 +125,12 @@ final class Verdict {
     if (!Compact.award(p, s.line(), Compact.STOLEN)) return;
     var d = Nemesis.data(l.getServer());
     long now = Nemesis.clock(d, l.getGameTime());
+    if (!s.charted()) {
+      // a lodge has no Prince and no chart: the Echo is deaf, and that is the whole of it
+      Noctis.data(p).putLong(DEAF, l.getGameTime() + DEAF_TICKS);
+      Noctis.say(p, T.tr("§7The Echo is deaf to you for seven days."));
+      return;
+    }
     if (d.elder[s.faction()] == Seat.ALIVE) {
       d.elder[s.faction()] = Seat.ROBBED;
       d.elderAt[s.faction()] = now;
@@ -145,7 +151,7 @@ final class Verdict {
     if (!Compact.award(p, s.line(), Compact.GIVEN)) return;
     Seat.gave(l, p, s);
     var srv = l.getServer();
-    WorldBrain.get(srv).adjustEsteem(p.getUUID(), p.getPlainTextName(), s.faction(), 25, Quests.clock(srv));
+    if (s.charted()) WorldBrain.get(srv).adjustEsteem(p.getUUID(), p.getPlainTextName(), s.faction(), 25, Quests.clock(srv));
     Noctis.say(p, T.tr("§6The Echo is a portrait now. It does not speak and it does not mind. The House has no living Elder, and you are the head of your own blood."));
   }
 
@@ -157,9 +163,10 @@ final class Verdict {
    * Once.
    */
   static void corona(ServerPlayer p) {
-    if (Noctis.get(p, "path") != 1 || Noctis.data(p).getIntOr(ENDING, 0) != 0) return;
+    int pact = Noctis.get(p, "path");
+    if (pact < 1 || pact > 3 || Noctis.data(p).getIntOr(ENDING, 0) != 0) return;
     int slain = 0, stolen = 0, given = 0;
-    for (int k = 0; k < Compact.OBTAINABLE.length; k++) {
+    for (int k : Bloodline.linesOf(pact)) {
       switch (Compact.how(p, k)) {
         case Compact.SLAIN -> slain++;
         case Compact.STOLEN -> stolen++;
@@ -171,9 +178,9 @@ final class Verdict {
     }
     int ending = slain >= 2 ? TYRANT : stolen >= 2 ? HIDDEN_HAND : CONCORD;
     Noctis.data(p).putInt(ENDING, ending);
-    Quests.setFlag(p, "compact_vampire_done");
+    Quests.setFlag(p, "compact_" + new String[] {"", "vampire", "wolf", "hunter"}[pact] + "_done");
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), SoundSource.PLAYERS, 1.6f, .6f);
-    Noctis.say(p, T.tr("§6The Corona is whole. Four Tesserae burn in four sockets, and the Hall of Oaths is quiet in the way a finished sentence is quiet."));
+    Noctis.say(p, T.tr("§6The Corona is whole. The Tesserae burn in their sockets, and the Hall of Oaths is quiet in the way a finished sentence is quiet. The inlay at the crossing is warm under your boots."));
     Noctis.say(p, T.tr("§6Your name in the chronicle is %s.", ending(ending)));
     Web.gainXp(p, (int) Math.round(Web.need(Web.level(p)) * Web.BOSS_SHARE));
   }

@@ -59,6 +59,7 @@
   "boss:hrodulf",
   "phase:pre",
   "kind:boss",
-  "trigger:boss_pre"
+  "trigger:boss_pre",
+  "wired:seat"
  ]
 }

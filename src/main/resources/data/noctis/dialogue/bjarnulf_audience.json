@@ -11,6 +11,15 @@
     {
      "go": "notyet",
      "text": "noctis.dlg.bjarnulf_audience.bear.o2"
+    },
+    {
+     "go": "sit",
+     "if": [
+      "flag:compact_bjorn_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_audience.bear.o3",
+     "why": "noctis.dlg.bjarnulf_audience.bear.o3.why"
     }
    ]
   },
@@ -30,10 +39,34 @@
     }
    ]
   },
+  "dawn": {
+   "line": "noctis.dlg.bjarnulf_audience.dawn",
+   "options": [
+    {
+     "do": [
+      "flag:bjarnulf_owed_asked"
+     ],
+     "go": "owed",
+     "text": "noctis.dlg.bjarnulf_audience.dawn.o1"
+    }
+   ]
+  },
   "flight": {
    "end": true,
    "line": "noctis.dlg.bjarnulf_audience.flight",
    "speaker": "narrator"
+  },
+  "gift": {
+   "line": "noctis.dlg.bjarnulf_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_audience.gift.o1"
+    }
+   ]
   },
   "hall": {
    "line": "noctis.dlg.bjarnulf_audience.hall",
@@ -45,6 +78,14 @@
     {
      "go": "speech",
      "text": "noctis.dlg.bjarnulf_audience.hall.o2"
+    },
+    {
+     "do": [
+      "bond:bjorn:1",
+      "esteem:bjorn:+5"
+     ],
+     "go": "horn",
+     "text": "noctis.dlg.bjarnulf_audience.hall.o3"
     }
    ]
   },
@@ -62,6 +103,19 @@
     {
      "go": "hall",
      "text": "noctis.dlg.bjarnulf_audience.hands.o3"
+    }
+   ]
+  },
+  "horn": {
+   "line": "noctis.dlg.bjarnulf_audience.horn",
+   "options": [
+    {
+     "go": "bear",
+     "text": "noctis.dlg.bjarnulf_audience.horn.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_audience.horn.o2"
     }
    ]
   },
@@ -152,6 +206,34 @@
     }
    ]
   },
+  "owed": {
+   "line": "noctis.dlg.bjarnulf_audience.owed",
+   "options": [
+    {
+     "do": [
+      "bond:bjorn:3",
+      "tessera:bjorn:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.bjarnulf_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-5"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.bjarnulf_audience.owed.o2"
+    },
+    {
+     "do": [
+      "esteem:bjorn:-8"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.bjarnulf_audience.owed.o3"
+    }
+   ]
+  },
   "paws": {
    "line": "noctis.dlg.bjarnulf_audience.paws",
    "options": [
@@ -171,6 +253,23 @@
     {
      "go": "flight",
      "text": "noctis.dlg.bjarnulf_audience.paws.o3"
+    }
+   ]
+  },
+  "sit": {
+   "line": "noctis.dlg.bjarnulf_audience.sit",
+   "options": [
+    {
+     "do": [
+      "bond:bjorn:2",
+      "esteem:bjorn:+6"
+     ],
+     "go": "dawn",
+     "text": "noctis.dlg.bjarnulf_audience.sit.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.bjarnulf_audience.sit.o2"
     }
    ]
   },
@@ -252,6 +351,10 @@
      "why": "noctis.dlg.bjarnulf_audience.start.o4.why"
     }
    ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_audience.wrong"
   }
  },
  "speaker": "bjarnulf",
@@ -261,6 +364,7 @@
   "arc:1",
   "kind:elder",
   "lore",
-  "trigger:talk"
+  "trigger:talk",
+  "wired:seat"
  ]
 }

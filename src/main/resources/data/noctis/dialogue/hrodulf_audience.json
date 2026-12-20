@@ -59,6 +59,18 @@
    "end": true,
    "line": "noctis.dlg.hrodulf_audience.dismissed"
   },
+  "gift": {
+   "line": "noctis.dlg.hrodulf_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.gift.o1"
+    }
+   ]
+  },
   "howl": {
    "line": "noctis.dlg.hrodulf_audience.howl",
    "options": [
@@ -158,6 +170,48 @@
     }
    ]
   },
+  "name": {
+   "line": "noctis.dlg.hrodulf_audience.name",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.hrodulf_audience.name.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.hrodulf_audience.name.o2"
+    }
+   ]
+  },
+  "owed": {
+   "line": "noctis.dlg.hrodulf_audience.owed",
+   "options": [
+    {
+     "do": [
+      "flag:hrodulf_owed",
+      "bond:frost:3",
+      "tessera:frost:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.hrodulf_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-4"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.hrodulf_audience.owed.o2"
+    },
+    {
+     "do": [
+      "esteem:frostfang:-8"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.hrodulf_audience.owed.o3"
+    }
+   ]
+  },
   "sons": {
    "line": "noctis.dlg.hrodulf_audience.sons",
    "options": [
@@ -172,6 +226,14 @@
     {
      "go": "burn",
      "text": "noctis.dlg.hrodulf_audience.sons.o3"
+    },
+    {
+     "do": [
+      "bond:frost:1",
+      "esteem:frostfang:+5"
+     ],
+     "go": "name",
+     "text": "noctis.dlg.hrodulf_audience.sons.o4"
     }
    ]
   },
@@ -212,6 +274,8 @@
     {
      "do": [
       "quest.start:amends",
+      "bond:frost:2",
+      "flag:hrodulf_truth",
       "esteem:frostfang:+8",
       "conscience:-1"
      ],
@@ -240,8 +304,17 @@
      "text": "noctis.dlg.hrodulf_audience.want.o2"
     },
     {
+     "go": "owed",
+     "if": [
+      "flag:compact_frost_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_audience.want.o3",
+     "why": "noctis.dlg.hrodulf_audience.want.o3.why"
+    },
+    {
      "go": "dismissed",
-     "text": "noctis.dlg.hrodulf_audience.want.o3"
+     "text": "noctis.dlg.hrodulf_audience.want.o4"
     }
    ]
   },
@@ -273,6 +346,10 @@
      "text": "noctis.dlg.hrodulf_audience.war.o3"
     }
    ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.hrodulf_audience.wrong"
   }
  },
  "speaker": "hrodulf",
@@ -282,6 +359,7 @@
   "arc:1",
   "kind:elder",
   "lore",
-  "trigger:talk"
+  "trigger:talk",
+  "wired:seat"
  ]
 }

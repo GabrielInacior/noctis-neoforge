@@ -1,0 +1,185 @@
+{
+ "id": "oona_audience",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.oona_audience.ask",
+   "options": [
+    {
+     "do": [
+      "bond:moonhowl:1"
+     ],
+     "go": "first",
+     "text": "noctis.dlg.oona_audience.ask.o1"
+    },
+    {
+     "do": [
+      "bond:moonhowl:1"
+     ],
+     "go": "first",
+     "text": "noctis.dlg.oona_audience.ask.o2"
+    }
+   ]
+  },
+  "draw": {
+   "line": "noctis.dlg.oona_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.oona_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.oona_audience.draw.o2"
+    }
+   ]
+  },
+  "first": {
+   "end": true,
+   "line": "noctis.dlg.oona_audience.first"
+  },
+  "forgot": {
+   "line": "noctis.dlg.oona_audience.forgot",
+   "options": [
+    {
+     "do": [
+      "flag:oona_named",
+      "bond:moonhowl:3",
+      "tessera:moonhowl:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.oona_audience.forgot.o1",
+     "weight": "major"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.oona_audience.forgot.o2"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.oona_audience.forgot.o3"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.oona_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.oona_audience.gift.o1"
+    }
+   ]
+  },
+  "lamps": {
+   "line": "noctis.dlg.oona_audience.lamps",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.oona_audience.lamps.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.oona_audience.lamps.o2"
+    }
+   ]
+  },
+  "oil": {
+   "end": true,
+   "line": "noctis.dlg.oona_audience.oil"
+  },
+  "right": {
+   "line": "noctis.dlg.oona_audience.right",
+   "options": [
+    {
+     "do": [
+      "bond:moonhowl:2"
+     ],
+     "go": "sung",
+     "text": "noctis.dlg.oona_audience.right.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.oona_audience.right.o2"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.oona_audience.start",
+   "options": [
+    {
+     "go": "lamps",
+     "text": "noctis.dlg.oona_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.oona_audience.start.o2"
+    },
+    {
+     "go": "right",
+     "if": [
+      "flag:compact_moonhowl_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oona_audience.start.o3",
+     "why": "noctis.dlg.oona_audience.start.o3.why"
+    },
+    {
+     "go": "forgot",
+     "if": [
+      "flag:compact_moonhowl_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oona_audience.start.o4",
+     "why": "noctis.dlg.oona_audience.start.o4.why"
+    }
+   ]
+  },
+  "sung": {
+   "end": true,
+   "line": "noctis.dlg.oona_audience.sung"
+  },
+  "want": {
+   "line": "noctis.dlg.oona_audience.want",
+   "options": [
+    {
+     "go": "draw",
+     "text": "noctis.dlg.oona_audience.want.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:beast_oil*1",
+      "lull"
+     ],
+     "go": "oil",
+     "text": "noctis.dlg.oona_audience.want.o2",
+     "weight": "major"
+    },
+    {
+     "go": "lamps",
+     "text": "noctis.dlg.oona_audience.want.o3"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.oona_audience.wrong"
+  }
+ },
+ "speaker": "oona",
+ "tags": [
+  "char:oona",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

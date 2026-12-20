@@ -1,0 +1,179 @@
+{
+ "id": "hesper_audience",
+ "nodes": {
+  "draw": {
+   "line": "noctis.dlg.hesper_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hesper_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.hesper_audience.draw.o2"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.hesper_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.hesper_audience.gift.o1"
+    }
+   ]
+  },
+  "move": {
+   "line": "noctis.dlg.hesper_audience.move",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.hesper_audience.move.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.hesper_audience.move.o2"
+    }
+   ]
+  },
+  "owed": {
+   "line": "noctis.dlg.hesper_audience.owed",
+   "options": [
+    {
+     "do": [
+      "bond:thornhide:3",
+      "tessera:thornhide:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.hesper_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.hesper_audience.owed.o2"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.hesper_audience.owed.o3"
+    }
+   ]
+  },
+  "salve": {
+   "end": true,
+   "line": "noctis.dlg.hesper_audience.salve"
+  },
+  "start": {
+   "line": "noctis.dlg.hesper_audience.start",
+   "options": [
+    {
+     "go": "what",
+     "text": "noctis.dlg.hesper_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.hesper_audience.start.o2"
+    },
+    {
+     "go": "water",
+     "if": [
+      "flag:compact_thornhide_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hesper_audience.start.o3",
+     "why": "noctis.dlg.hesper_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_thornhide_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hesper_audience.start.o4",
+     "why": "noctis.dlg.hesper_audience.start.o4.why"
+    }
+   ]
+  },
+  "want": {
+   "line": "noctis.dlg.hesper_audience.want",
+   "options": [
+    {
+     "go": "draw",
+     "text": "noctis.dlg.hesper_audience.want.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:noctis:barkskin_salve*1",
+      "lull"
+     ],
+     "go": "salve",
+     "text": "noctis.dlg.hesper_audience.want.o2",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.hesper_audience.want.o3"
+    }
+   ]
+  },
+  "water": {
+   "line": "noctis.dlg.hesper_audience.water",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:water_bucket*1",
+      "flag:hesper_watered",
+      "bond:thornhide:2"
+     ],
+     "go": "watered",
+     "text": "noctis.dlg.hesper_audience.water.o1",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.hesper_audience.water.o2"
+    }
+   ]
+  },
+  "watered": {
+   "end": true,
+   "line": "noctis.dlg.hesper_audience.watered"
+  },
+  "what": {
+   "line": "noctis.dlg.hesper_audience.what",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.hesper_audience.what.o1"
+    },
+    {
+     "do": [
+      "bond:thornhide:1"
+     ],
+     "go": "move",
+     "text": "noctis.dlg.hesper_audience.what.o2"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.hesper_audience.wrong"
+  }
+ },
+ "speaker": "hesper",
+ "tags": [
+  "char:hesper",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

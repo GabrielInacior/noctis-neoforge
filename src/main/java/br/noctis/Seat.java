@@ -55,6 +55,16 @@ final class Seat {
       return Bloodline.LINES[line].id();
     }
 
+    /** The pact the Elder's blood belongs to (1 vampire, 2 werewolf, 3 hunter). */
+    int pact() {
+      return Bloodline.pact(line);
+    }
+
+    /** Does the House of this Elder stand on the Nemesis chart? The lodges of Oona and Hesper do not. */
+    boolean charted() {
+      return faction >= 0;
+    }
+
     Component title() {
       return T.tr(name);
     }
@@ -65,7 +75,17 @@ final class Seat {
   static final Spec RADA = new Spec(1, 4, 10, "rada", T.n("Baba Rada"), 55);
   static final Spec NAAMAH = new Spec(2, 3, 11, "naamah", T.n("Mother Naamah"), 62);
   static final Spec STEINAR = new Spec(3, 5, 12, "steinar", T.n("Steinar Unpaid"), 70);
-  static final Spec[] ALL = {MAREN, RADA, NAAMAH, STEINAR};
+  /**
+   * The five Elders of the Limiar and the north (Phase 5, WORLD_MAP section 6). Hrodulf and Bjarnulf hold lairs in the Overworld, Dagan the
+   * ashen warren. Oona Who Answers and Hesper Rootbound have no clan on the Nemesis chart (their lodges are Seats on their own, faction -1):
+   * their Court is raised on the spot and their state is the player's, not the world's.
+   */
+  static final Spec HRODULF = new Spec(4, 1, 2, "hrodulf", T.n("Alpha Hrodulf"), 18);
+  static final Spec OONA = new Spec(5, -1, 13, "oona", T.n("Oona Who Answers"), 32);
+  static final Spec DAGAN = new Spec(6, 6, 14, "dagan", T.n("Dagan the Lean"), 45);
+  static final Spec HESPER = new Spec(7, -1, 15, "hesper", T.n("Hesper Rootbound"), 60);
+  static final Spec BJARNULF = new Spec(12, 8, 9, "bjarnulf", T.n("Jarl Bjarnulf"), 18);
+  static final Spec[] ALL = {MAREN, RADA, NAAMAH, STEINAR, HRODULF, OONA, DAGAN, HESPER, BJARNULF};
   /** Maren's own constants, which the older code and the tests still use. */
   static final int KIND = MAREN.kind(), LINE = MAREN.line(), FACTION = MAREN.faction();
 
@@ -96,6 +116,7 @@ final class Seat {
   }
 
   static Spec ofFaction(int faction) {
+    if (faction < 0) return null;
     for (var s : ALL) if (s.faction() == faction) return s;
     return null;
   }
@@ -123,7 +144,7 @@ final class Seat {
 
   /** Who a Seat stirs for: a vampire of the Seat's Blood Level who does not hold its Tessera yet. */
   static boolean mayWake(ServerPlayer p, Spec s) {
-    return Noctis.get(p, "path") == 1 && Web.level(p) >= s.gate() && Compact.how(p, s.line()) == Compact.NONE;
+    return Noctis.get(p, "path") == s.pact() && Web.level(p) >= s.gate() && Compact.how(p, s.line()) == Compact.NONE;
   }
 
   static boolean mayWake(ServerPlayer p) {
@@ -132,7 +153,7 @@ final class Seat {
 
   /** Why the Seat is silent for this visitor, or null when it is not. */
   static Component silence(ServerPlayer p, Spec s) {
-    if (Noctis.get(p, "path") != 1) return SeatText.silence(s, 0);
+    if (Noctis.get(p, "path") != s.pact()) return SeatText.silence(s, 0);
     if (Web.level(p) < s.gate()) return SeatText.silence(s, 1);
     if (Compact.how(p, s.line()) != Compact.NONE) return SeatText.silence(s, 2);
     return null;
@@ -147,6 +168,7 @@ final class Seat {
   /** How many of the House's Nemeses remember this player for the death of their kin. */
   static int kin(NemesisData d, ServerPlayer p, int faction) {
     int n = 0;
+    if (faction < 0) return 0;
     for (var r : d.fac[faction]) for (var m : r.memory) if (m.kind == Mem.YOU_KILLED_KIN && p.getUUID().equals(m.player)) n++;
     return n;
   }
@@ -197,7 +219,7 @@ final class Seat {
     var s = of(b);
     var d = Nemesis.data(l.getServer());
     // a Prince who is the visitor's own Mole has sent the Court home: the Elder is alone, and asleep
-    if (d.elder[s.faction()] == ALIVE && Mole.seatOpen(d, visitor.getUUID(), s.faction())) sleep(b, visitor);
+    if (s.charted() && d.elder[s.faction()] == ALIVE && Mole.seatOpen(d, visitor.getUUID(), s.faction())) sleep(b, visitor);
     else arrive(l, b, visitor, receives(d, visitor, s));
   }
 
@@ -293,10 +315,12 @@ final class Seat {
     b.setInvulnerable(false);
     b.bar().setVisible(true);
     var d = Nemesis.data(l.getServer());
-    Nemesis.ensureSeeded(d, s.faction(), Nemesis.clock(d, l.getGameTime()));
+    if (s.charted()) Nemesis.ensureSeeded(d, s.faction(), Nemesis.clock(d, l.getGameTime()));
     int i = 0;
     var names = new java.util.ArrayList<String>();
-    for (var rec : pickCourt(d, s.faction())) {
+    // the lodges of Oona and Hesper have no clan on the chart: their Court is raised on the spot
+    if (!s.charted()) names.addAll(WolfKit.raise(l, b, s));
+    for (var rec : s.charted() ? pickCourt(d, s.faction()) : List.<Rec>of()) {
       var at = spot(l, b.blockPosition(), i++);
       var body = NemesisBody.find(l.getServer(), rec);
       if (body != null && body.level() == l) body.teleportTo(at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -336,6 +360,11 @@ final class Seat {
     return SeatKit.ward(b, damage);
   }
 
+  /** As above, with the blow's source: the wolves' wards care who struck and from where ({@link WolfKit#ward}). */
+  static float ward(Dread.Boss b, net.minecraft.world.damagesource.DamageSource source, float damage) {
+    return SeatKit.ward(b, WolfKit.ward(b, source, damage));
+  }
+
   // ------------------------------------------------------------------ the Elder falls
 
   /**
@@ -348,10 +377,20 @@ final class Seat {
     Verdict.fell(b, l);
     boolean seat = is(b);
     var d = Nemesis.data(l.getServer());
+    if (!s.charted()) {
+      // a lodge Elder is not on the chart: the Tessera is the whole of the consequence, and the hunt, if any, ends with the kill
+      if (seat)
+        for (var p : l.players()) {
+          if (p.distanceToSqr(b) > 4096 || Noctis.get(p, "path") != s.pact()) continue;
+          Compact.award(p, s.line(), Compact.SLAIN);
+        }
+      if (source.getEntity() instanceof ServerPlayer k) Noctis.data(k).putInt(HUNT, 0);
+      return;
+    }
     ServerPlayer first = null;
     if (seat)
       for (var p : l.players()) {
-        if (p.distanceToSqr(b) > 4096 || Noctis.get(p, "path") != 1) continue;
+        if (p.distanceToSqr(b) > 4096 || Noctis.get(p, "path") != s.pact()) continue;
         if (Compact.award(p, s.line(), Compact.SLAIN) && first == null) first = p;
       }
     var killer = source.getEntity() instanceof ServerPlayer k ? k : first;
@@ -405,6 +444,11 @@ final class Seat {
       case "rada" -> "Rada";
       case "naamah" -> "Naamah";
       case "steinar" -> "Steinar";
+      case "hrodulf" -> "Hrodulf";
+      case "oona" -> "Oona";
+      case "dagan" -> "Dagan";
+      case "hesper" -> "Hesper";
+      case "bjarnulf" -> "Bjarnulf";
       default -> "Maren";
     };
   }
@@ -428,12 +472,12 @@ final class Seat {
     if (!Compact.award(p, s.line(), Compact.STOLEN)) return;
     var d = Nemesis.data(l.getServer());
     long now = Nemesis.clock(d, l.getGameTime());
-    if (d.elder[s.faction()] == ALIVE) {
+    if (s.charted() && d.elder[s.faction()] == ALIVE) {
       d.elder[s.faction()] = ROBBED;
       d.elderAt[s.faction()] = now;
       d.log(now, NemesisData.Chron.ELDER_ROBBED, s.faction(), shortName(s), p.getPlainTextName(), 0);
     }
-    var mole = Mole.of(d, p.getUUID(), s.faction());
+    var mole = s.charted() ? Mole.of(d, p.getUUID(), s.faction()) : null;
     if (mole != null) {
       mole.orders &= ~Mole.OPEN;
       mole.loyalty = Math.min(100, mole.loyalty + 10);
@@ -519,7 +563,7 @@ final class Seat {
     Noctis.say(p, nights > 1 ? SeatText.hunt(s, nights - 1) : SeatText.huntLast(s));
     if (nights == 1) {
       var d = Nemesis.data(l.getServer());
-      if (d.elder[s.faction()] == ROBBED) {
+      if (s.charted() && d.elder[s.faction()] == ROBBED) {
         d.elder[s.faction()] = SPENT;
         d.elderAt[s.faction()] = Nemesis.clock(d, l.getGameTime());
         d.setDirty();
@@ -562,6 +606,7 @@ final class Seat {
   /** Who the player may name heir: the two strongest of rank 5, and of rank 4 when fewer than two stand there. They must be free to sit. */
   static List<Rec> heirs(NemesisData d, int faction) {
     var out = new ArrayList<Rec>();
+    if (faction < 0) return out;
     for (int rank : new int[] {5, 4}) {
       var tier = new ArrayList<Rec>();
       for (var r : d.fac[faction]) if (r.rank == rank && r.state.seated() && r.state != State.CAPTIVE) tier.add(r);
@@ -596,7 +641,7 @@ final class Seat {
   /** The Tessera was given freely: the Elder stands down, and the House's best remember a favour. */
   static void gave(ServerLevel l, ServerPlayer p, Spec s) {
     var d = Nemesis.data(l.getServer());
-    if (d.elder[s.faction()] != ALIVE) return;
+    if (!s.charted() || d.elder[s.faction()] != ALIVE) return;
     d.elder[s.faction()] = KIN;
     long now = Nemesis.clock(d, l.getGameTime());
     d.elderAt[s.faction()] = now;
@@ -714,6 +759,7 @@ final class Seat {
       if (e.equals("heist")) heist(p, b);
       else if (e.equals("steal")) steal(p, b);
       else if (e.equals("rouse")) rouse(b, p);
+      else if (e.equals("lull")) WolfKit.lull(p, b);
       else if (e.equals("heir")) heir = true;
       else if (e.equals("read")) SeatKit.startReading(p, b);
       else if (e.equals("vigil")) SeatKit.startVigil(p, b);

@@ -1,0 +1,43 @@
+{
+ "id": "gehena_expedition",
+ "nodes": {
+  "howl": {
+   "end": true,
+   "line": "noctis.dlg.gehena_expedition.howl",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.gehena_expedition.start",
+   "options": [
+    {
+     "do": [
+      "flag:gehena_expedition"
+     ],
+     "go": "howl",
+     "text": "noctis.dlg.gehena_expedition.start.o1"
+    },
+    {
+     "do": [
+      "flag:gehena_expedition"
+     ],
+     "go": "walk",
+     "text": "noctis.dlg.gehena_expedition.start.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "walk": {
+   "end": true,
+   "line": "noctis.dlg.gehena_expedition.walk",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:scene",
+  "lore",
+  "wired:gehena",
+  "trigger:arrive",
+  "pact:wolf"
+ ]
+}

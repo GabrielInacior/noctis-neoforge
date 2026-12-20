@@ -53,6 +53,208 @@ class Canvas:
         return [''.join(r) for r in self.g]
 
 
+def ellipse(c, cx, cy, rx, ry, k):
+    for y in range(16):
+        for x in range(16):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
+                c.put(x, y, k)
+    return c
+
+
+def heirloom_vesper():
+    """Maren's hand glass: a gilt oval frame round a silvered glass that holds one red glint, and a short handle with a garnet."""
+    c = Canvas()
+    ellipse(c, 6.5, 6, 5.2, 5.6, '3')
+    ellipse(c, 6.5, 6, 4.2, 4.6, '5')
+    ellipse(c, 6.5, 6, 3.6, 4.0, 'd')
+    for x, y in ((4, 3), (5, 3), (4, 4), (3, 5), (4, 5)):
+        c.put(x, y, 'f')
+    for x, y in ((5, 4), (6, 3), (3, 6)):
+        c.put(x, y, 'e')
+    for x, y in ((8, 7), (9, 7), (8, 8), (7, 9), (8, 9), (9, 8)):
+        c.put(x, y, 'B')
+    c.put(9, 8, 'C').put(8, 8, 'C')
+    for x, y in ((10, 10), (11, 11), (12, 12)):
+        c.put(x, y, '3').put(x + 1, y, '2').put(x, y + 1, '4')
+    c.put(13, 13, 'D').put(14, 13, 'C').put(13, 14, 'C').put(14, 14, 'B').put(13, 13, 'E')
+    return c.outline().rows()
+
+
+def heirloom_strigoi():
+    """Rada's soup spoon: dark kitchen wood worn pale at the bowl, a cellar-root grown round the handle."""
+    c = Canvas()
+    ellipse(c, 4.2, 11.2, 3.4, 2.7, '3')
+    ellipse(c, 4.2, 11.4, 2.5, 1.8, '2')
+    for x, y in ((3, 10), (4, 10), (5, 10)):
+        c.put(x, y, '1')
+    c.put(5, 12, '4').put(3, 12, '4').put(6, 11, '4')
+    for i in range(8):
+        x, y = 6 + i, 9 - i
+        c.put(x, y, '3').put(x + 1, y, '4').put(x, y + 1, '2')
+    c.put(13, 1, '4').put(14, 1, '4').put(14, 2, '3')
+    for x, y in ((7, 8), (9, 6), (11, 4), (12, 5), (10, 7)):
+        c.put(x, y, 'd')
+    for x, y in ((8, 7), (10, 5), (12, 3)):
+        c.put(x, y, 'e')
+    c.put(9, 5, 'f').put(11, 3, 'f').put(8, 6, 'c')
+    return c.outline().rows()
+
+
+def heirloom_lilin():
+    """Naamah's last page: a loose leaf with a ring of written marks, one gap in it, and in the gap a single gold stroke."""
+    c = Canvas()
+    c.rect(3, 1, 12, 14, '4').rect(3, 1, 3, 14, '5').rect(12, 3, 12, 14, '3').rect(3, 14, 12, 14, '2')
+    for x, y in ((10, 1), (11, 1), (12, 1), (12, 2), (11, 2), (12, 3)):
+        c.put(x, y, '.')
+    c.put(10, 2, '2').put(11, 3, '2').put(10, 3, '3')
+    for x, y in ((6, 4), (7, 4), (8, 4), (9, 5), (9, 6), (9, 7), (8, 9), (7, 9), (6, 9), (5, 8), (5, 7), (5, 6), (5, 5)):
+        c.put(x, y, 'b')
+    for x, y in ((6, 4), (9, 7), (6, 9), (5, 6)):
+        c.put(x, y, 'c')
+    c.put(9, 8, 'A').put(8, 8, 'B').put(9, 9, 'C').put(10, 10, 'D')
+    for x in (5, 6, 7, 8, 9, 10):
+        c.put(x, 12, '2')
+    c.put(5, 11, '3').put(8, 11, '3')
+    return c.outline().rows()
+
+
+def heirloom_draugr():
+    """Steinar's grey horseshoe: the shoe of the horse he gave away, nail-holed, with a loose chain link through the toe."""
+    c = Canvas()
+    for y in range(2, 14):
+        for x in range(2, 14):
+            d = ((x - 7.5) / 5.6) ** 2 + ((y - 7) / 5.6) ** 2
+            e = ((x - 7.5) / 3.0) ** 2 + ((y - 7) / 3.4) ** 2
+            if d <= 1 and e >= 1 and not (y >= 9 and 5 <= x <= 10):
+                c.put(x, y, '3')
+    for x, y in ((3, 6), (3, 7), (4, 5), (5, 4), (6, 3), (7, 3), (8, 3)):
+        c.put(x, y, '5')
+    for x, y in ((12, 7), (12, 8), (11, 10), (11, 11), (4, 11), (4, 10), (3, 10), (3, 11)):
+        c.put(x, y, '2')
+    for x, y in ((4, 8), (11, 6), (6, 4), (9, 4), (12, 9), (3, 9)):
+        c.put(x, y, '0')
+    c.rect(6, 0, 9, 1, 'c').put(7, 0, '.').put(8, 0, '.').rect(7, 2, 8, 2, 'e')
+    return c.outline().rows()
+
+
+def frost_face(c):
+    """Hrodulf: a cairn of three flat stones, the top one laid flat side down, and one snow crystal above it."""
+    c.rect(4, 9, 11, 10, 'c').rect(4, 9, 11, 9, 'e').rect(5, 7, 10, 8, 'd').rect(5, 7, 10, 7, 'e').rect(6, 5, 9, 6, 'c').rect(6, 5, 9, 5, 'f')
+    c.put(7, 3, 'f').put(7, 2, 'e').put(7, 4, 'e').put(6, 3, 'e').put(8, 3, 'e').put(10, 11, 'a')
+
+
+def moonhowl_face(c):
+    """Oona: a lamp in a ring, and the crescent of the moon it answers."""
+    for x, y in ((6, 4), (7, 4), (8, 4), (9, 4), (5, 5), (10, 5), (4, 6), (11, 6), (4, 7), (11, 7), (5, 8), (10, 8), (6, 9), (7, 9), (8, 9), (9, 9)):
+        c.put(x, y, 'c')
+    for x, y in ((7, 5), (8, 5), (6, 6), (6, 7), (7, 8), (8, 8)):
+        c.put(x, y, 'f')
+    c.put(8, 6, 'e').put(9, 7, 'a')
+    c.rect(6, 10, 9, 10, 'd').put(7, 11, 'c').put(8, 11, 'c')
+
+
+def bloodmaw_face(c):
+    """Dagan: an empty bowl and a knife laid across it."""
+    for x0, x1, y in ((4, 11, 7), (5, 10, 8), (5, 10, 9), (6, 9, 10)):
+        c.rect(x0, y, x1, y, 'd')
+    c.rect(4, 7, 11, 7, 'f').rect(6, 9, 9, 9, 'b')
+    for i in range(5):
+        c.put(5 + i * 1, 11 - i * 2 if 11 - i * 2 >= 3 else 3, 'f')
+    c.put(10, 4, 'e').put(11, 3, 'f')
+
+
+def thornhide_face(c):
+    """Hesper: a root bent into a ring, one thorn, and a green shoot in the ring."""
+    for x, y in ((6, 4), (7, 4), (8, 4), (9, 4), (5, 5), (10, 5), (4, 6), (11, 6), (4, 7), (11, 7), (4, 8), (11, 8), (5, 9), (10, 9), (6, 10), (7, 10), (8, 10), (9, 10)):
+        c.put(x, y, 'c')
+    c.put(12, 6, 'f').put(13, 5, 'f').put(3, 8, 'e')
+    c.rect(7, 7, 8, 9, 'e').put(6, 6, 'f').put(9, 6, 'f').put(7, 6, 'e').put(8, 6, 'e')
+
+
+def bjorn_face(c):
+    """Bjarnulf: the paw of the bear under the hall, pad and four toes, and the claws."""
+    c.rect(6, 8, 9, 10, 'e').rect(5, 9, 10, 9, 'e').rect(7, 10, 8, 11, 'd').rect(6, 8, 9, 8, 'f')
+    for x, y in ((4, 6), (6, 5), (9, 5), (11, 6)):
+        c.rect(x, y, x + 1, y + 1, 'e').put(x, y, 'f')
+    for x, y in ((4, 4), (6, 3), (9, 3), (11, 4)):
+        c.put(x, y, 'c')
+
+
+def heirloom_frost():
+    """Eyvind's scarf: a thick knitted scarf of grey-blue wool, tied loose, with the fringe of both ends hanging."""
+    c = Canvas()
+    c.rect(3, 3, 12, 6, '3').rect(3, 3, 12, 3, '5').rect(3, 6, 12, 6, '2')
+    for x in (4, 6, 8, 10):
+        c.put(x, 4, '4').put(x + 1, 5, '4')
+    c.rect(3, 7, 6, 12, '3').rect(3, 7, 3, 12, '4').rect(6, 8, 6, 12, '2')
+    c.rect(8, 7, 11, 11, '3').rect(8, 7, 8, 11, '4').rect(11, 8, 11, 11, '2')
+    for y in (9, 11):
+        c.rect(4, y, 6, y, '5')
+    for x in (3, 4, 5, 6):
+        c.put(x, 13, '2')
+    for x in (8, 9, 10, 11):
+        c.put(x, 12, '2')
+    c.put(3, 14, '1').put(5, 14, '1').put(9, 13, '1').put(11, 13, '1')
+    c.put(10, 9, 'c').put(9, 10, 'c')
+    return c.outline().rows()
+
+
+def heirloom_moonhowl():
+    """Ysolt's lamp: a small clay lamp with a spout and a thin blue flame, the lullaby's first word scratched on the belly."""
+    c = Canvas()
+    ellipse(c, 7, 11, 5, 3, '3')
+    ellipse(c, 7, 10.5, 4, 2, '4')
+    c.rect(11, 9, 14, 10, '3').rect(12, 8, 14, 8, '4')
+    c.rect(4, 9, 10, 9, '5')
+    c.rect(3, 13, 11, 13, '2')
+    for x, y in ((5, 11), (6, 12), (8, 11), (9, 12)):
+        c.put(x, y, '1')
+    c.put(14, 6, 'c').put(14, 5, 'd').put(14, 4, 'e').put(13, 6, 'b').put(15, 6, 'b').put(14, 3, 'f')
+    return c.outline().rows()
+
+
+def heirloom_bloodmaw():
+    """Dagan's second bowl: a small turned wooden bowl, worn smooth, with a single red thread of a stain in it."""
+    c = Canvas()
+    ellipse(c, 8, 9, 6.2, 3.8, '3')
+    ellipse(c, 8, 8, 5.2, 2.6, '1')
+    ellipse(c, 8, 8.4, 4.4, 2, '2')
+    c.rect(5, 13, 11, 13, '2').rect(6, 12, 10, 12, '3')
+    c.rect(3, 7, 4, 7, '5').rect(12, 7, 13, 7, '5').rect(5, 6, 6, 6, '5')
+    for x, y in ((6, 8), (7, 9), (8, 9), (9, 8)):
+        c.put(x, y, 'c')
+    c.put(8, 8, 'd')
+    return c.outline().rows()
+
+
+def heirloom_thornhide():
+    """Hesper's water-jar: a small round clay jar with a lip and a green shoot standing in it, two leaves and a thorn."""
+    c = Canvas()
+    ellipse(c, 8, 11, 4.8, 3.6, '3')
+    c.rect(5, 7, 10, 8, '3').rect(5, 7, 10, 7, '5').rect(5, 8, 10, 8, '2')
+    c.rect(5, 12, 10, 14, '2')
+    for x, y in ((6, 10), (9, 12), (10, 10)):
+        c.put(x, y, '4')
+    c.rect(8, 3, 8, 7, 'c').put(7, 4, 'd').put(6, 4, 'e').put(7, 3, 'e').put(9, 5, 'd').put(10, 5, 'e').put(10, 6, 'f').put(8, 2, 'f')
+    c.put(9, 3, 'f')
+    return c.outline().rows()
+
+
+def heirloom_bjorn():
+    """Bjarnulf's drinking horn: a curved horn stood mouth up, a gold rim and a gold tip, a dark mead line inside."""
+    c = Canvas()
+    rows = ((9, 14), (9, 14), (9, 13), (8, 12), (7, 11), (5, 10), (4, 8), (3, 6), (2, 4), (2, 3), (3, 3))
+    for i, (x0, x1) in enumerate(rows):
+        y = 2 + i
+        c.rect(x0, y, x1, y, '4').put(x0, y, '5').put(x1, y, '2')
+    c.rect(9, 2, 14, 3, 'd').rect(9, 2, 14, 2, 'f').rect(9, 3, 14, 3, 'c')
+    c.rect(10, 4, 13, 4, '1')
+    c.rect(7, 7, 11, 7, '3')
+    c.put(3, 12, 'd').put(3, 13, 'e')
+    c.put(5, 9, '5').put(6, 8, '5').put(8, 6, '5')
+    return c.outline().rows()
+
+
 def writ():
     """A rolled summons with a wax seal. Parchment is ramp one, wax ramp two."""
     c = Canvas()
@@ -170,6 +372,20 @@ ITEMS = {
     'cellar_key': ("Rada's Cellar Key", 'Chave do Por\u00e3o de Rada'),
     'verdant_seal': ("Naamah's Verdant Seal", 'Selo Verdejante de Naamah'),
     'unpaid_writ': ("Steinar's Unpaid Writ", 'Escrito Impago de Steinar'),
+    'heirloom_vesper': ("Maren's Hand Glass", 'Espelho de M\u00e3o de Maren'),
+    'heirloom_strigoi': ("Rada's Spoon", 'Colher de Rada'),
+    'heirloom_lilin': ("Naamah's Last Page", '\u00daltima P\u00e1gina de Naamah'),
+    'heirloom_draugr': ("Steinar's Grey Horseshoe", 'Ferradura Cinzenta de Steinar'),
+    'tessera_frost': ('Tessera of Frostfang', 'Tessera de Frostfang'),
+    'tessera_moonhowl': ('Tessera of the Moonhowl', 'Tessera dos Moonhowl'),
+    'tessera_bloodmaw': ('Tessera of the Bloodmaw', 'Tessera dos Bloodmaw'),
+    'tessera_thornhide': ('Tessera of the Thornhide', 'Tessera dos Thornhide'),
+    'tessera_bjorn': ('Tessera of the Bjorn', 'Tessera dos Bjorn'),
+    'heirloom_frost': ("Eyvind's Scarf", 'Lenço do Eyvind'),
+    'heirloom_moonhowl': ("Ysolt's Lamp", 'Lamparina de Ysolt'),
+    'heirloom_bloodmaw': ("Dagan's Second Bowl", 'A Segunda Tigela de Dagan'),
+    'heirloom_thornhide': ("Hesper's Water Jar", 'Jarra d\'\u00c1gua de Hesper'),
+    'heirloom_bjorn': ("Bjarnulf's Horn", 'Corno de Bjarnulf'),
 }
 
 
@@ -190,7 +406,17 @@ def main():
               'tessera_strigoi': draw(tile(strigoi_face), 'rot', 'moss'), 'tessera_lilin': draw(tile(lilin_face), 'violet', 'garnet'),
               'tessera_draugr': draw(tile(draugr_face), 'pewter', 'steel'),
               'cellar_key': draw(cellar_key(), 'iron', 'moss'), 'verdant_seal': draw(verdant_seal(), 'garnet', 'moss'),
-              'unpaid_writ': draw(unpaid_writ(), 'parch', 'opal')}
+              'unpaid_writ': draw(unpaid_writ(), 'parch', 'opal'),
+              'heirloom_vesper': draw(heirloom_vesper(), 'gold', 'glass', 'crimson'),
+              'heirloom_strigoi': draw(heirloom_strigoi(), 'wood', 'moss'),
+              'heirloom_lilin': draw(heirloom_lilin(), 'parch', 'violet', 'gold'),
+              'heirloom_draugr': draw(heirloom_draugr(), 'steel', 'pewter'),
+              'tessera_frost': draw(tile(frost_face), 'rime', 'silver'), 'tessera_moonhowl': draw(tile(moonhowl_face), 'nightblue', 'silver'),
+              'tessera_bloodmaw': draw(tile(bloodmaw_face), 'oxblood', 'bone'), 'tessera_thornhide': draw(tile(thornhide_face), 'bark', 'moss'),
+              'tessera_bjorn': draw(tile(bjorn_face), 'copper', 'bone'),
+              'heirloom_frost': draw(heirloom_frost(), 'moon', 'snow'), 'heirloom_moonhowl': draw(heirloom_moonhowl(), 'tan', 'moon'),
+              'heirloom_bloodmaw': draw(heirloom_bloodmaw(), 'wood', 'rust'), 'heirloom_thornhide': draw(heirloom_thornhide(), 'tan', 'moss'),
+              'heirloom_bjorn': draw(heirloom_bjorn(), 'bone', 'gold')}
     for id, im in images.items():
         save('item', id, im)
         item(id, *ITEMS[id])

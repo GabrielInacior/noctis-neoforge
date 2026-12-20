@@ -32,9 +32,12 @@ final class ElderSeatTest {
     }
   }
 
+  /** The Seats of Gehena; the wolves' are in {@link WolfSeatTest}. */
+  static final Seat.Spec[] VAMPIRES = {Seat.MAREN, Seat.RADA, Seat.NAAMAH, Seat.STEINAR};
+
   private static void specs(GameTestHelper test) {
-    test.assertTrue(Seat.ALL.length == 4 && Seat.ofKind(1) == Seat.MAREN && Seat.ofKind(10) == Seat.RADA && Seat.ofKind(11) == Seat.NAAMAH && Seat.ofKind(12) == Seat.STEINAR && Seat.ofKind(2) == null, "Four Elders by kind");
-    for (var s : Seat.ALL) {
+    test.assertTrue(Seat.ALL.length == 9 && Seat.ofKind(1) == Seat.MAREN && Seat.ofKind(10) == Seat.RADA && Seat.ofKind(11) == Seat.NAAMAH && Seat.ofKind(12) == Seat.STEINAR && Seat.ofKind(2) == Seat.HRODULF && Seat.ofKind(3) == null, "Nine Elders by kind");
+    for (var s : VAMPIRES) {
       test.assertTrue(Seat.ofLine(s.line()) == s && Seat.ofFaction(s.faction()) == s && Seat.ofId(s.id()) == s, s.slug() + " is found by line, faction and id");
       test.assertTrue(Compact.obtainable(s.line()) && Foundry.item("tessera_" + s.id()) != null, s.slug() + " has a Tessera item");
       test.assertTrue(Dread.KINDS[s.kind()].rig().equals("boss_" + s.slug().replace("maren", "maren")) || s == Seat.MAREN, s.slug() + " has its own rig: " + Dread.KINDS[s.kind()].rig());
@@ -42,17 +45,17 @@ final class ElderSeatTest {
     }
     test.assertTrue(Seat.RADA.faction() == 4 && Seat.NAAMAH.faction() == 3 && Seat.STEINAR.faction() == 5, "Pale, Thorns and Cinder");
     var rigs = new java.util.HashSet<String>();
-    for (var s : Seat.ALL) rigs.add(Dread.KINDS[s.kind()].rig());
+    for (var s : VAMPIRES) rigs.add(Dread.KINDS[s.kind()].rig());
     test.assertTrue(rigs.size() == 4, "Four different rigs, not a recolour");
     var sig = new java.util.HashSet<Integer>();
-    for (var s : Seat.ALL) sig.add(Dread.SIGNATURE[s.kind()]);
+    for (var s : VAMPIRES) sig.add(Dread.SIGNATURE[s.kind()]);
     test.assertTrue(sig.size() == 4, "Four different signature attacks");
     test.assertTrue(SeatArena.key(Seat.MAREN) == null && SeatArena.key(Seat.RADA).equals("cellar_key") && SeatArena.key(Seat.NAAMAH).equals("verdant_seal") && SeatArena.key(Seat.STEINAR).equals("unpaid_writ"), "Each Gehena Seat has its own key");
     for (var k : new String[] {"cellar_key", "verdant_seal", "unpaid_writ"}) test.assertTrue(Foundry.item(k) != null, k + " is registered");
   }
 
   private static void scripts(GameTestHelper test, ServerPlayer p) {
-    for (var s : Seat.ALL) {
+    for (var s : VAMPIRES) {
       for (var id : new String[] {s.audience(), s.pre(), s.heist()}) {
         var sc = DialogueScripts.get(id);
         test.assertTrue(sc != null && sc.has("wired:seat"), id + " exists and is claimed by the Seat");
@@ -68,7 +71,7 @@ final class ElderSeatTest {
     data(p).remove("tess");
     data(p).remove("bonds");
     put(p, "path", 1);
-    for (var s : Seat.ALL) {
+    for (var s : VAMPIRES) {
       Seat.apply(p, "bond:" + s.id() + ":1");
       test.assertTrue(Compact.bond(p, s.line()) == 1 && Quests.flag(p, "compact_" + s.id() + "_bond1"), s.slug() + ": bond: raises the bond and its flag");
       test.assertTrue(!Seat.apply(p, "tessera:" + s.id() + ":given") && Compact.how(p, s.line()) == Compact.GIVEN, s.slug() + ": tessera: given");

@@ -156,6 +156,8 @@ final class Hall {
     events.addListener(Hall::hurt);
     SeatArena.init();
     Verdict.init();
+    Vault.init();
+    Kin.init(); LimiarSeats.init();
   }
 
   /** An oath altar: faces the hall, and opens the conversation with its bloodline's Elder when used. */
@@ -218,6 +220,11 @@ final class Hall {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
       if (player instanceof ServerPlayer p && level.dimension() == KEY) {
+        if (Vault.at(p.getX())) {
+          say(p, T.tr("§7You step back into the Hall."));
+          Vault.leave(p);
+          return InteractionResult.SUCCESS;
+        }
         if (SeatArena.at(p.getX())) {
           say(p, T.tr("§7You step back through the door."));
         } else if (schoolless(p)) say(p, T.tr("§7You leave the Hall without an oath. Your blood has no school yet; open the Pact Menu or use /noctis hall to return."));

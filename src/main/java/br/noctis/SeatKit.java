@@ -99,6 +99,7 @@ final class SeatKit {
   /** The fight is on (the siege began, or the sleeper woke). */
   static void began(Boss b, ServerLevel l) {
     var s = Seat.of(b);
+    WolfKit.began(b);
     if (s == Seat.RADA) {
       b.getPersistentData().putInt(BURIED, 0);
       b.getPersistentData().putInt(UNTIL, b.tickCount + 90);

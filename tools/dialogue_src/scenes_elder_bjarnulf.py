@@ -9,6 +9,9 @@ def t(en, pt):
 SCENES = []
 CAST = {'bjarnulf': ('Jarl Bjarnulf, the Elder under the Hall', 'bjorn', 'a king in one breath and a bear in the next; chained beneath the mead hall where his people still drink his health')}
 FLAGS = {
+    'compact_bjorn_bond1': 'engine: the player raised an empty horn to the Jarl as the hall does overhead (Bond 1 of the Compact with the Bjorn)',
+    'compact_bjorn_bond2': 'engine: the player sat out a night with the Jarl and the bear (Bond 2)',
+    'compact_bjorn_bond3': 'engine: the player named the toast the Jarl asked for and was given his Tessera (Bond 3)',
     'bjarnulf_spared_speech': 'the player talked with Bjarnulf as with a king and heard him to the end of his one lucid speech',
     'bjarnulf_word_for_son': 'Bjarnulf gave the player a message to carry up to Ragnvald in the hall',
     'bjarnulf_mocked': 'the player baited or mocked the chained Jarl',
@@ -62,7 +65,30 @@ SCENES.append(S('bjarnulf_audience', 'bjarnulf', {
                 "É quente. É isso que as canções não contam. Quando o urso vem não há luto na casa do crânio, nem dívida, nem mulher morta, só o próximo cheiro e o seguinte, e cada ano fica um pouco mais difícil querer o meu nome de volta. Você que carrega uma fera, ou uma sede, ou um fogo santo: nunca deixe que ele seja mais gentil com você do que a sua vida é."), [
         O(t("Say the rest of it. I am listening.", "Diga o resto. Estou ouvindo."), 'speech'),
         O(t("Then let me end it for you now.", "Então deixe que eu acabe com isso agora."), 'notyet'),
+        O(t("Then I will sit the night out here with you, bear and all.", "Então passo a noite aqui com o senhor, urso e tudo."), 'sit', if_=['flag:compact_bjorn_bond1'], show=True,
+          why=t("[Bond] raise the empty horn first", "[Laço] erga primeiro o corno vazio")),
     ]),
+    'sit': N(t("All night. Nobody has sat the whole of one since my wife. When the bear comes he will go through you like a draught through a screen, and you will still be there at dawn, with your hands where I can see them. That is the toast I have been trying to ask for. Ask me what it is.",
+               "A noite toda. Ninguém aguentou uma inteira desde a minha mulher. Quando o urso vier ele vai passar por você como vento por biombo, e você ainda estará aqui de manhã, com as mãos onde eu possa vê-las. É esse o brinde que tento pedir há tanto tempo. Pergunte qual é."), [
+        O(t("[Sit the night out.]", "[Passar a noite.]"), 'dawn', do=['bond:bjorn:2', 'esteem:bjorn:+6']),
+        O(t("Not tonight, Jarl.", "Hoje não, Jarl."), 'end'),
+    ]),
+    'dawn': N(t("There. Dawn, and a man at the foot of the stair with his hands where I can see them. Ask me the thing, then, now that there is light in it. I will tell you what a Jarl in a chain is owed.",
+                "Pronto. Amanhecer, e um homem ao pé da escada com as mãos onde eu as vejo. Pergunte, então, agora que há luz nisso. Digo o que se deve a um Jarl acorrentado."), [
+        O(t("What is a Jarl in a chain owed?", "O que se deve a um Jarl acorrentado?"), 'owed', do=['flag:bjarnulf_owed_asked']),
+    ]),
+    'owed': N(t("Ask it as a toast, with the horn up. I will not give the answer to anybody who forgets the horn.",
+                "Pergunte como brinde, com o corno erguido. Não dou a resposta a quem esquece o corno."), [
+        O(t("To the king in his chain: that somebody stands when the first cup rises.", "Ao rei acorrentado: que alguém se levante quando o primeiro copo subir."), 'gift', do=['bond:bjorn:3', 'tessera:bjorn:given'], weight='major'),
+        O(t("To the king: a quick end.", "Ao rei: um fim rápido."), 'wrong', do=['esteem:bjorn:-5']),
+        O(t("To the bear: a better cage.", "Ao urso: uma jaula melhor."), 'wrong', do=['esteem:bjorn:-8']),
+    ]),
+    'gift': N(t("Somebody stands. Yes. Four hundred do, every night, and not one of them has ever known why; you have just told the only man who did. The glass is in the dish under my bench. Take it up to the Hall, and let the one thing be true that was done at my board.",
+                "Alguém se levanta. Sim. Quatrocentos o fazem toda noite, e nenhum jamais soube por quê; você acaba de dizer ao único homem que sabia. O vidro está no prato debaixo do meu banco. Leve ao Salão, e que ao menos uma coisa feita à minha mesa seja verdade."), [
+        O(t("Take the Tessera.", "Pegar a Tessera."), 'end', do=['heir']),
+    ]),
+    'wrong': N(t("No. Think about the horn, and who stands for it. Come back when you have remembered.",
+                 "Não. Pense no corno, e em quem se levanta por ele. Volte quando tiver lembrado."), end=True),
     'chain': N(t("I did. I had them forge it while I could still count the links, and I walked down these steps on my feet and put my own leg in it, after I came to myself one morning at a long table with my wife's braid in my teeth. A king is allowed one good law. That was mine.",
                  "Eu. Mandei forjar enquanto ainda sabia contar os elos, desci estes degraus com os meus pés e pus a minha própria perna nela, depois que voltei a mim certa manhã, numa mesa comprida, com a trança da minha mulher entre os dentes. A um rei se permite uma lei boa. Essa foi a minha."), [
         O(t("It was a good law, Jarl.", "Foi uma boa lei, Jarl."), 'speech', do=['esteem:bjorn:+4']),
@@ -77,6 +103,12 @@ SCENES.append(S('bjarnulf_audience', 'bjarnulf', {
                 "Bebem à minha saúde. Toda noite sobe o primeiro copo e eu ouço os bancos arrastando, quatrocentas pessoas de pé por um homem que lhes dizem estar em oração, e eu fico de pé também, aqui embaixo, até onde a corrente deixa. É a melhor parte do dia."), [
         O(t("And the worst?", "E a pior?"), 'bear'),
         O(t("Is there anything you would have them told?", "Há algo que o senhor queira que lhes digam?"), 'speech'),
+        O(t("[Raise an empty horn to him.]", "[Erguer um corno vazio para ele.]"), 'horn', do=['bond:bjorn:1', 'esteem:bjorn:+5']),
+    ]),
+    'horn': N(t("An empty one. Yes, that is the right horn; the full one is for the dead, and they have had enough. Sit, then. I will not say your name, I will say what you are: the one who drank with the king when it was not a feast.",
+                "Um vazio. Isso, esse é o corno certo; o cheio é dos mortos, e eles já tiveram o bastante. Sente, então. Não direi o seu nome, direi o que você é: aquele que bebeu com o rei quando não era festa."), [
+        O(t("And the worst of it?", "E o pior?"), 'bear'),
+        O(t("Thank you, Jarl.", "Obrigado, Jarl."), 'end'),
     ]),
     'son': N(t("Ragnvald. Does he still slap the table when he lies? He had that from me, I used to do it so hard the lies could not be heard.",
                "Ragnvald. Ele ainda bate na mesa quando mente? Puxou a mim, eu batia tão forte que não se ouvia a mentira."), [
@@ -102,7 +134,7 @@ SCENES.append(S('bjarnulf_audience', 'bjarnulf', {
     ]),
     'flight': N(t("The voice loses its words halfway up the stair and keeps going without them. Behind you every link of the chain comes taut at once, and overhead, in the hall, somebody strikes up a drinking song much louder than is needed.",
                   "A voz perde as palavras no meio da escada e continua sem elas. Atrás de você todos os elos da corrente se esticam de uma vez, e lá em cima, no salão, alguém puxa uma canção de bebedeira bem mais alto do que seria preciso."), end=True, speaker='narrator'),
-}, tags=['char:bjarnulf', 'faction:bjorn', 'arc:1', 'kind:elder', 'lore', 'trigger:talk']))
+}, tags=['char:bjarnulf', 'faction:bjorn', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
 
 SCENES.append(S('bjarnulf_pre', 'bjarnulf', {
     'start': N(t("Who walks in my house with their weapon out? Good. Good, it is so long since anybody was rude.",
@@ -127,7 +159,7 @@ SCENES.append(S('bjarnulf_pre', 'bjarnulf', {
                   "Então não é muralha, é porta, e eu vou dar a volta."), end=True),
     'down': N(t("For a moment the man looks out of the face, and he is embarrassed for you. Then there is only the bear.",
                 "Por um instante o homem olha de dentro da cara, e sente vergonha por você. Depois só há o urso."), end=True, speaker='narrator'),
-}, tags=['faction:bjorn', 'boss:bjarnulf', 'phase:pre', 'kind:boss', 'trigger:boss_pre']))
+}, tags=['faction:bjorn', 'boss:bjarnulf', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
 
 SCENES.append(S('bjarnulf_post', 'bjarnulf', {
     'start': N(t("Death does for him what nothing else could: the fur goes back. What lies across the straw is a very big old man with a grey plait and one iron cuff on his ankle, and his fingers are searching the floor for something.",

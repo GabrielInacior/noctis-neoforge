@@ -1,5 +1,18 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore5) · Compacto, Fase 5: os Assentos do Limiar
+
+- **O que**: `WolfKit` (guardas, ataques, Corte local, calmaria), `LimiarSeats` (marcadores de covil nas estruturas do realms sem editar a branch), `Seat`/`SeatKit`/`SeatText`/`Verdict`/`Compact`/`Kin` generalizados para o pacto dos lobos, três Dread novos (Oona, Dagan, Hesper) com rigs, vozes e ovos, cinco Tesserae e cinco heranças, cenas em `scenes_elder_wolves.py`, `WolfSeatTest`.
+- **Por quê**: o Limiar é a terra dos lobisomens; cada Ancião tem mecânica, estilo e caminho de amizade próprios.
+- **Rede**: nenhuma mudança. **Reproduzir**: `./gradlew.bat runGameTestServer`; `python tools/bosses.py oona dagan hesper` e `python blockbench/export.py`.
+- **Onde continuar**: cenas de lugar do Limiar (`reach_pending.txt`), captura em cliente dos cinco Assentos, equilíbrio das lutas, Fase 6 (caçadores). Atenção: `tools/eggs.py` quebra em `mirror_double` (fora do SPEC) e reescreve os ícones de ovos; os três ovos novos foram feitos à parte.
+
+## 19/12/2026 · Claude (worktree lore5) · Compacto, Fase 4: Cofre, heranças e chegada a Gehena
+
+- **O que**: `Vault` (o Cofre e os feitos Reinar, Soltar, Remendar), `Kin` (passivas do caminho "Dada"), `Gehena.arrival`, `Verdict.ready/corona` para os três pactos, `Compact.whole`, quatro itens `heirloom_*`, `VaultTest`, cena `vault`, `scenes_vault.py`.
+- **Rede**: nenhuma mudança.
+- **Reproduzir**: `-PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=vault`.
+
 ## 19/12/2026 · Claude (worktree lore) · Compacto, Fase 4 (parte 2): o Veredito e a Corona
 
 - **O que**: `Verdict` (Veredito no altar do Ancião jurado: matar, trair com o segredo, dizer o que ele queria), `Elders.open` escolhe a fase `verdict`, `Hall.hurt` pergunta `Verdict.lifted`, `Lessons.refusal` fecha lições a quem foi órfão ou surdo, `Compact.award` chama `Verdict.corona` (finais Tirano, Mão Oculta, Concórdia), cena `verdict`, `VerdictTest`.

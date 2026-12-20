@@ -22,7 +22,7 @@ final class VerdictTest {
   }
 
   private static void scripts(GameTestHelper test) {
-    for (int line = 0; line < Compact.OBTAINABLE.length; line++) {
+    for (int line = 0; line < 4; line++) {
       var sc = DialogueScripts.get(Elders.scriptId(line, "verdict"));
       test.assertTrue(sc != null, "The Verdict script of line " + line);
       var start = sc.nodes().get("start");
@@ -67,12 +67,12 @@ final class VerdictTest {
 
   private static void answers(GameTestHelper test) {
     var level = test.getLevel();
-    for (int line = 0; line < Compact.OBTAINABLE.length; line++) {
+    for (int line = 0; line < 4; line++) {
       var spec = Seat.ofLine(line);
       for (String how : new String[] {"befriend", "betray", "kill"}) {
         var p = test.makeMockServerPlayerInLevel();
         swear(p, line);
-        for (int k = 0; k < Compact.OBTAINABLE.length; k++) if (k != line) Compact.set(p, k, Compact.GIVEN);
+        for (int k = 0; k < 4; k++) if (k != line) Compact.set(p, k, Compact.GIVEN);
         var d = Nemesis.data(level.getServer());
         d.reset();
         Nemesis.ensureSeeded(d, spec.faction(), Nemesis.clock(d, level.getGameTime()));

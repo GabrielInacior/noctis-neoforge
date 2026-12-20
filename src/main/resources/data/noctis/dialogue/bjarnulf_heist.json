@@ -1,0 +1,45 @@
+{
+ "id": "bjarnulf_heist",
+ "nodes": {
+  "horn": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_heist.horn"
+  },
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.bjarnulf_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.bjarnulf_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.bjarnulf_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.bjarnulf_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+2",
+      "conscience:+1"
+     ],
+     "go": "horn",
+     "text": "noctis.dlg.bjarnulf_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "bjarnulf",
+ "tags": [
+  "char:bjarnulf",
+  "faction:bjorn",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

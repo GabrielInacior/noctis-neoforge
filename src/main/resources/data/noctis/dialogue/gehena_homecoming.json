@@ -1,0 +1,59 @@
+{
+ "id": "gehena_homecoming",
+ "nodes": {
+  "ground": {
+   "end": true,
+   "line": "noctis.dlg.gehena_homecoming.ground",
+   "speaker": "narrator"
+  },
+  "hall": {
+   "end": true,
+   "line": "noctis.dlg.gehena_homecoming.hall",
+   "speaker": "narrator"
+  },
+  "stand": {
+   "end": true,
+   "line": "noctis.dlg.gehena_homecoming.stand",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.gehena_homecoming.start",
+   "options": [
+    {
+     "do": [
+      "esteem:thorns:+5",
+      "esteem:pale:+5",
+      "esteem:cinder:+5",
+      "flag:gehena_homecoming"
+     ],
+     "go": "ground",
+     "text": "noctis.dlg.gehena_homecoming.start.o1"
+    },
+    {
+     "do": [
+      "flag:gehena_homecoming"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.gehena_homecoming.start.o2"
+    },
+    {
+     "do": [
+      "flag:gehena_homecoming",
+      "conscience:+1"
+     ],
+     "go": "hall",
+     "text": "noctis.dlg.gehena_homecoming.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:scene",
+  "lore",
+  "wired:gehena",
+  "trigger:arrive",
+  "pact:vampire"
+ ]
+}
