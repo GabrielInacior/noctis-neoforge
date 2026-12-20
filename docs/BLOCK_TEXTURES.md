@@ -503,3 +503,26 @@ Owner: vanilla blocks have no frame when placed side by side, they connect. The 
 | vesper_lamp, pact_altar, blood_press, runeforge_top/side, vesper_tracery | framed icon tiles to continuous patterns (slats and rungs, gem lattice, boards and straps, rune on plain stone, tracery web) | glowstone, shroomlight, crying_obsidian |
 
 Sheets: `docs/gallery/round14-court-inlays-before-after.png`, `round14-carpets-before-after.png`, `round14-library-walls-before-after.png`, `round14-gems-lamps-before-after.png`; in game `round14-ingame-walls.png`, `-carpets.png`, `-library-tracery.png`, `-inlays-runners.png` (view mirrored). Left alone and why: see the Round 14 entry in CHANGELOG.md. Note that vanilla's own gem blocks (diamond, emerald, lapis, redstone) and polished stones keep a bevel; the target was Noctis's dark or boxed rings, not a bevel in the face's own hue.
+
+## Round 15 (20/12/2026): planks with a structure of their own, court ashlars without plaques, stone faces that join (Implemented, Measured, Observed on sheets and in game)
+
+Method: each texture was drawn, then judged beside its vanilla counterpart at 8x, as a 3 x 3 wall at 3x and, for the planks and two stones, in game. Vanilla's own plank face is one pattern in seven colours (oak, birch, spruce, dark oak, acacia, crimson and mangrove share a pixel grid), so the rule for ours is the opposite: no two woods share a structure, the identity lives in the boards and the grain through all of them, accents are one tone step, never a lit mark that repeats once per block.
+
+| face | structure | vanilla beside it |
+|---|---|---|
+| thornwood_planks | boards 3, 5, 4, 4; tapering splinters out of the board ends, three barbs; no lit accent | crimson_planks, oak_planks |
+| frostpine_planks | boards 5, 6, 5; snow packed in the joints, straight pine grain | spruce_planks |
+| rimewood_planks | slate driftwood 3, 5, 3, 5; long hairline checks that wander | birch_planks |
+| ghostwood_planks | standing staves 5, 3, 4, 4 whose seams sway like smoke | pale_oak_planks |
+| mournwood_planks | four boards; water stains hang from the lit edge | dark_oak_planks |
+| bonewood_planks | bones 3, 4, 4, 5 with a knuckle notch and a swell at one end | birch_planks |
+| decor_oak | two wide boards; grain parts round two knots | oak_planks |
+| decor_mahogany | one pixel stripes of two tones, bevel and groove | dark_oak_planks |
+| decor_sable | lacquered chevron, arms climb one row per two pixels | dark_oak_planks |
+| salon_plank_rough | hewn boards, wandering joints, adze strokes | oak_planks |
+| 12 `*_court_ashlar` | arcanum frieze, bjorn boulders, bloodmaw crazy paving, dawn marble tiles, draugr huge slabs, frost tall stack bond, gunwarden strap, lilin scales, moonhowl pillow blocks, strigoi Flemish, thornhide mossy rubble, vesper basket weave (nightblade herringbone kept); joint 0.68, emblem inlaid, no plaque | polished_andesite, stone_bricks, quartz, calcite |
+| howl_stone_bottom, crypt_slab | wide slate slabs; irregular flagstones | stone_bricks, polished_andesite |
+| decor_marble, crypt_column | cloud marble with a wrapping vein; fluted drums | quartz_block_side, quartz_pillar |
+| polished_nightstone, mirrorstone | navy with star flecks; glass sheen bands | polished_blackstone, polished_andesite |
+
+Audit (`tools/tex_edges.py`): framed 130 to 114 of 595; no redrawn face is framed. Remaining flags are by design or outside this round: brick bases (mortar courses run on, seam 3.3 to 4.6; stone_bricks measures 3.5), metal plates (vanilla's gold, iron and copper blocks have the same plate frames: decor_gold, decor_brass, decor_silver, decor_blackiron and the dawn and frost court metals are the most used, 20 to 80 models each, and are an owner decision), rugs, signs, coffins and small furniture. Comparative metric: blocks PASS 487 of 928; the 28 faces of this round 4 to 5 (they fail on `tones-` and `cl+`: fewer tones and larger clusters than vanilla; by eye that is the intent). Observed weak: ghostwood (flowing marble more than planks), decor_mahogany (dull, a little brick), decor_marble (vein repeats), bjorn (paw is five pixels). Not seen in game: decor woods, salon_plank_rough, court ashlars at full size (only pinnacles and braziers use them). Sheets: `docs/gallery/round15-planks-sheet-1..2.png`, `round15-ashlar-sheet-1..2.png`, `round15-stone-sheet.png`, `round15-*-before-after.png`; in game `round15-planks-ingame.png`, `round15-stone-ingame.png`, `round15-ashlar-pinnacles-ingame.png` (view mirrored). Rows in `docs/EYE_LEDGER.csv`.
