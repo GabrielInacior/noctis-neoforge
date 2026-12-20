@@ -1151,3 +1151,11 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Wired but not exercised in a client: quest stingers, raid horns, Nemesis taunt and fall, Gehena one-shots, Hall and boss music.
 - [ ] Not wired yet: dialogue and journal sounds (the screens do not exist), `nemesis.rank_up`, combat, hunter and menu music.
 - [ ] Volumes are starting values and need a listening pass.
+
+## Textures round 12: bricks and ashlar (19/12/2026)
+
+- [x] Observed in a real client (capture `-PnoctisShowcase=tex5`, `docs/gallery/round12-bricks-ingame-1..5.png`): ivorite, mirrorstone, ossuary wall, vesper, sun and frost tiles, spirestone, bjorn, bloodcoral, veinrock, hollowstone, catacomb slate and ten more bases beside vanilla stone, tuff, deepslate, nether and clay bricks; all read as bricks with a visible joint and bevel, nothing is a flat plate.
+- [x] Measured: `python tools/compare.py --kind blocks --family "bricks and ashlar"` PASS 33 of 44.
+- [ ] Not tested: stairs, slabs and walls of the redrawn bases (they reuse the base texture), in a built structure (vesper city, crimson castle, the courts), the court ashlars as strips on braziers and pinnacles at 1:1, night and shader packs with the two rewritten emission maps (cinderslate_bricks, veinrock_bricks).
+- [ ] Re-run `python tools/compare.py` after merging: this branch only regenerated the brick sheets, not the shared report and csv.
+
