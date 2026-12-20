@@ -4,7 +4,7 @@
   "ingredients": [
     "noctis:moonsteel",
     "minecraft:iron_leggings",
-    "minecraft:moss_block"
+    "noctis:silverbloom"
   ],
   "result": {
     "id": "noctis:initiate_thornhide_leggings",

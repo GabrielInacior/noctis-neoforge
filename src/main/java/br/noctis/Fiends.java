@@ -196,6 +196,11 @@ final class Fiends {
     return Arrays.stream(KINDS).filter(k -> !k.limiar()).toArray(Kind[]::new);
   }
 
+  /** Quarry a quest may ask for in the Limiar: its spirits and the strays and scarred wolves of the packs, never an Overworld or Gehena monster. */
+  static Kind[] limiarQuestKinds() {
+    return Arrays.stream(KINDS).filter(k -> k.limiar() || k.id().equals("wild_werewolf") || k.id().equals("scarred_werewolf")).toArray(Kind[]::new);
+  }
+
   /** Blocks the Limiar's land creatures stand on when they spawn naturally (data/noctis/tags/block/limiar_ground.json). */
   static final TagKey<Block> LIMIAR_GROUND = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("noctis", "limiar_ground"));
 

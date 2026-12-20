@@ -4,7 +4,7 @@
   "ingredients": [
     "noctis:moonsteel",
     "minecraft:iron_chestplate",
-    "minecraft:feather"
+    "noctis:spirit_pearl"
   ],
   "result": {
     "id": "noctis:initiate_moonhowl_chestplate",

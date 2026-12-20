@@ -3,7 +3,7 @@
   "category": "decorations",
   "ingredients": [
     "minecraft:lantern",
-    "minecraft:bone",
+    "noctis:spirit_quartz",
     "noctis:moonsteel"
   ],
   "result": {

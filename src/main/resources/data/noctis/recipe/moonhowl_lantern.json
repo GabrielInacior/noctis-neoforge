@@ -3,7 +3,7 @@
   "category": "decorations",
   "ingredients": [
     "minecraft:lantern",
-    "minecraft:feather",
+    "noctis:spirit_pearl",
     "noctis:moonsteel"
   ],
   "result": {

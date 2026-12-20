@@ -4,7 +4,7 @@
   "ingredients": [
     "noctis:moonsteel",
     "minecraft:iron_boots",
-    "minecraft:bone"
+    "noctis:spirit_quartz"
   ],
   "result": {
     "id": "noctis:initiate_bloodmaw_boots",

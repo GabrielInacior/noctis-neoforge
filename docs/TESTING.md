@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Realms 6: wolf hooks (19/12/2026, branch wt/realms)
+
+- **Implemented:** `Faction.home`, realm-aware quarry/wants/hunt targets, Limiar relic destinations, three wolf sites in `WorldBrain`, Limiar reagents for three werewolf lines.
+- **Test-only:** `LimiarGenTest.forestsAndHooks` (blocks, features, realms of factions, quarry never leaves the Limiar, wants, wolf sites, reagents, recipes present). All 4 required GameTests pass.
+- **Not verified:** a relic quest in the client; crafting Initiate Moonhowl, Bloodmaw and Thornhide pieces; whether a Limiar noble offers enough quests without a Nemesis hunt.
+- **Open it once:** talk to a Limiar noble, take a relic quest, check it names a place and that you arrive; craft an Initiate Moonhowl helmet with a Spirit Pearl.
+
 ## Realms 5: Gehena stragglers (19/12/2026, branch wt/realms)
 
 - **Implemented:** new surface rules, trees, haze and colours for the Ivory Wastes, Salt of Ashes and Penitent Dunes; red dead trees everywhere in Gehena.

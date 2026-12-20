@@ -94,7 +94,7 @@ Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah an
 - Two seeds were judged by eye. The forest tour samples one place per biome, so lakes and edges decide what a seed shows; the aerial views are fogged (fog ends 52 to 88 blocks) and mostly show sky, the ground views carry the evidence.
 - Built since (section 2d): tree-top walkways, trunk dens, root caves, giant mushrooms, a leaf set per forest, brooks. Still not built: rivers as a density feature, tree houses with rooms, boats on the pools.
 - Cost measured in 2d: 23 to 75 ms per chunk over 225 chunks around each forest (full first generation); no baseline from before the forest work exists, and a "Can't keep up" warning was seen once in the earlier tour.
-- Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
+- Seat markers in the Limiar holds are not built (section 5); wolf-only crafting, `Faction.home` filtering and Limiar `REACH_PLACE` are in 5a.
 
 ### 3d. Gehena stragglers: Ivory Wastes, Salt of Ashes, Penitent Dunes (implemented, observed on seed 777)
 
@@ -111,10 +111,19 @@ The three biomes that still read grey, dark or olive are now blood country (`too
 
 Every re-homed set has `exclusions` against the Limiar's own order (dais, sanctuaries, sites, then warcamp, warren, circle, grove, packs); Gehena sets lost their exclusions against the moved warren and monastery. `LimiarGenTest` and the census scripts count the new sites. The structures worktree may carry its own Gehena spacing: if both land, re-run `tools/spacing.py` then `tools/realms.py` and keep the latter's output for the holds listed above.
 
+### 5a. Wolf hooks that need no new Seats (implemented; mission logic test-only, not played)
+
+- **Faction home** (`Denizens.Faction.home`, `Faction.livesIn(realm)`, `Denizens.realm(level)`): Vesper, Dawn (also Gehena: the Seraph Gate), Penitent, Bjornheim and Frostfang (also the Limiar: the Moonhowl Circle, the Thornhide Grove and the Moon Shrine) live in the Overworld; the Court of Thorns, Pale Dynasty and Cinder Pact only in Gehena; the Ashen Pack only in the Limiar.
+- **Missions follow the realm**: a hunt (`DialogueQuests.target`) only names a Nemesis of a faction that lives where the giver stands; kill quests (`Denizens.quarry`, `DialogueQuests.cullMob`) ask for Gehena's fiends in Gehena, and in the Limiar for its spirits and the stray and scarred wolves (`Fiends.limiarQuestKinds`), never an Overworld monster; gathering quests (`Denizens.wants`) ask for Limiar goods (spirit pearls, spirit quartz, mirror silver, silverbloom, pelts) there and for blood goods in Gehena.
+- **Limiar `REACH_PLACE`**: a relic quest given in the Limiar sends the player to a real wolf place the world brain knows (Moon Shrine, Wolf Den, Pack Camp, Moonhowl Circle, Thornhide Grove or Ashen Warren, 60 to 320 blocks away); the objective names it ("Travel to the Moon Shrine (x, z)"). The relic itself is a Limiar good.
+- **Hold markers**: `pack_camp`, `wolf_den` (Ashen Pack) and `moon_shrine` (Frostfang) are now sites of `WorldBrain`, so the brain records them as settlements like the holds.
+- **Wolf-only crafting inputs**: the Initiate pieces and lanterns of three werewolf lines ask for a Limiar good as their third ingredient (`Bloodline.REAGENT`, `tools/arsenal.py`, `tools/decor.py`): Moonhowl a Spirit Pearl (was a feather), Bloodmaw Spirit Quartz (was a bone), Thornhide Silverbloom (was moss). Frostfang and Bjornheim, the Overworld wolves, keep theirs.
+- **Weak**: a pack in the Limiar has no Nemesis hunt to give (its bloc has no enemy faction there), so only cull, relic, supply and bring quests are offered; a Frostfang lodge in the Overworld still asks Overworld things, so Frostfang as a whole is not Limiar-only; the hold markers add settlements to the brain (cost not measured); nothing was played in the client: the checks are `LimiarGenTest.forestsAndHooks`.
+
 ## 5. Plan, in order
 
 1. Seat markers: Oona/Hesper/Dagan Seats inside the Limiar holds; vampire Seats in the Gehena courts (WORLD_MAP.md Phase 5).
-2. Faction home for missions (`Faction.home`), `REACH_PLACE` scenes for the Limiar places.
+2. (done, 5a) Faction home for missions, `REACH_PLACE` to the Limiar places.
 3. Werewolf-only crafting inputs from Limiar drops (fur, fang, moon-silver) and moving the clan minerals' rites to Limiar-first.
 4. More wolf kinds with their own tricks, Nemesis hooks for packlords.
 5. Vampire-only resources in Gehena (blood-gem tier) and a blood-court estate (large structure).

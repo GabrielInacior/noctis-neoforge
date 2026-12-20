@@ -240,6 +240,10 @@ final class WorldBrain extends SavedData {
     site("cinder_forge_city", "cinder", 4, T.n("Forge City"));
     site("ashen_warren", "ashen", 2, T.n("Ashen Warren"));
     site("ashen_warcamp", "ashen", 4, T.n("Ashen Warcamp"));
+    // the wolves' own places in the Limiar (tools/limiar_wolves.py): markers for the brain, destinations for Limiar quests
+    site("pack_camp", "ashen", 1, T.n("Pack Camp"));
+    site("wolf_den", "ashen", 1, T.n("Wolf Den"));
+    site("moon_shrine", "frostfang", 1, T.n("Moon Shrine"));
     site("penitent_monastery", "penitent", 2, T.n("Penitent Monastery"));
     site("penitent_fortress", "penitent", 4, T.n("Penitent Fortress"));
     site("bjornheim_steading", "bjorn", 3, T.n("Bjornheim Steading"));

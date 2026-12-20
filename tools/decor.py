@@ -1779,8 +1779,8 @@ RECIPES = {
 DYE = dict(vesper='red_dye', strigoi='green_dye', lilin='purple_dye', draugr='black_dye', frost='light_blue_dye',
            moonhowl='white_dye', bloodmaw='orange_dye', thornhide='lime_dye', dawn='yellow_dye', gunwarden='brown_dye',
            arcanum='cyan_dye', nightblade='blue_dye', bjorn='lapis_lazuli')   # woad pigment
-REAGENT = dict(zip(LINE_IDS, ['wither_rose', 'rotten_flesh', 'amethyst_shard', 'iron_ingot', 'snowball', 'feather', 'bone',
-                              'moss_block', 'gold_ingot', 'copper_ingot', 'lapis_lazuli', 'ink_sac']), bjorn='honeycomb')
+REAGENT = dict(zip(LINE_IDS, ['wither_rose', 'rotten_flesh', 'amethyst_shard', 'iron_ingot', 'snowball', 'noctis:spirit_pearl', 'noctis:spirit_quartz',
+                              'noctis:silverbloom', 'gold_ingot', 'copper_ingot', 'lapis_lazuli', 'ink_sac']), bjorn='honeycomb')
 for _l in LINE_IDS:
     _m = MINERAL[LINE_CLAN[_l]]
     RECIPES[_l + '_bricks'] = (['stone_bricks'] * 8 + [DYE[_l]], 8)

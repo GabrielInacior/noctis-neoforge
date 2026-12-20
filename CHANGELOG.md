@@ -1,5 +1,14 @@
 # Changelog
 
+## Realms 6: wolf hooks for missions and crafting (19/12/2026, branch wt/realms)
+
+- **Faction home**: `Denizens.Faction` has a `home` (realms its people live in) with `livesIn(realm)`, and `Denizens.realm(level)` names a level's realm. Hunts only name a Nemesis of a faction that lives where the giver stands. Kill quests and gathering quests follow the realm: Gehena's fiends and blood goods in Gehena, the Limiar's spirits, stray wolves and goods (spirit pearls, spirit quartz, mirror silver, silverbloom, pelts) in the Limiar.
+- **Limiar `REACH_PLACE`**: a relic quest given in the Limiar sends the player to a real wolf place of the world brain, named in the objective ("Travel to the Moon Shrine (x, z)").
+- **Hold markers**: `pack_camp`, `wolf_den` (Ashen Pack) and `moon_shrine` (Frostfang) are now `WorldBrain` sites.
+- **Wolf-only crafting inputs**: Initiate pieces and lanterns of Moonhowl, Bloodmaw and Thornhide ask for a Spirit Pearl, Spirit Quartz and Silverbloom (Limiar goods) instead of a feather, a bone and moss (`Bloodline.REAGENT`, `tools/arsenal.py`, `tools/decor.py`, 20 recipes). No Seat arenas were built.
+- Guide: gear ladder and contracts pages say so. `LimiarGenTest.forestsAndHooks` checks the forest blocks and features, the factions' realms, the quarry and wants, the three wolf sites and the reagents.
+- **Test-only, not played:** the quest changes are checked by GameTest (registry, lists, recipes), not by taking a mission in the client. **Not verified:** crafting the three armours in play; a Limiar relic quest walked to a shrine; the cost of three more settlement kinds in the brain.
+
 ## Realms 5: Gehena's last grey lands turn red (19/12/2026, branch wt/realms)
 
 - **Ivory Wastes, Salt of Ashes, Penitent Dunes** (`tools/gehena_world.py`, `Wonders.deadWood`): floors of blood sand, stained bone sand, veined flesh and rust sand (less bare ivorite and bone mass; char loam and rust sandstone instead of ash sand and saltstone in the Salt), red-barked thornwood and cinderwood instead of bonewood and olive dunecypress, rose and rust grass and foliage, fog haze 0.7 to 0.8. Dead trees all over Gehena grow red wood now.

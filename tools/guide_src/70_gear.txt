@@ -9,6 +9,7 @@ R| Adept ¦ Adepto | Smithing ¦ Forja | Pact Upgrade Template ¦ Molde de Melho
 R| Ascendant ¦ Ascendente | Smithing ¦ Forja | Ascendant Upgrade Template ¦ Molde de Melhoria (Ascendente) | Vermilion Ingot ¦ Lingote de Vermelhão | Nether cinnabar ¦ Cinabre do Nether
 R| Exalted ¦ Exaltado | Smithing ¦ Forja | Exalted Upgrade Template ¦ Molde de Melhoria (Exaltado) | Gehenite Ingot ¦ Lingote de Gehenita | Gehena ¦ Gehena
 R| Eternal ¦ Eterno | Smithing ¦ Forja | Eternal Upgrade Template ¦ Molde de Melhoria (Eterno) | Primordial Core ¦ Núcleo Primordial | Hollow Seraph, Gehena traders ¦ Serafim Oco, mercadores de Gehena
+- Three werewolf lines need a good of the Limiar as the third ingredient of their Initiate pieces (and their lanterns): Moonhowl a Spirit Pearl, Bloodmaw Spirit Quartz, Thornhide Silverbloom. The Limiar is the wolves' world, so these packs travel there first. ¦ Três linhagens lobisomem precisam de um bem do Limiar como terceiro ingrediente das peças Iniciado (e das lanternas): Moonhowl, Pérola-Espírito; Bloodmaw, Quartzo-Espírito; Thornhide, Flor-de-Prata. O Limiar é o mundo dos lobos, então essas matilhas viajam para lá primeiro.
 T| Tier ¦ Nível | Armor points ¦ Pontos de armadura | Total ¦ Total | Toughness ¦ Resistência | Sockets ¦ Encaixes
 R| Initiate ¦ Iniciado | 2 / 6 / 5 / 2 | 15 | 0 | 1
 R| Adept ¦ Adepto | 3 / 8 / 6 / 3 | 20 | 2 | 1
