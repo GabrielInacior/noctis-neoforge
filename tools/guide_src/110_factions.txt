@@ -101,11 +101,12 @@ title: Contracts ¦ Contratos
 summary: Jobs from nobles: what they ask and what they pay. ¦ Serviços de nobres: o que pedem e o que pagam.
 A noble gives one contract at a time. Talk to any noble of the same faction to turn it in. ¦ Um nobre dá um contrato por vez. Fale com qualquer nobre da mesma facção para entregá-lo.
 T| Kind ¦ Tipo | What it asks ¦ O que pede
-R| Slay ¦ Abater | 6 to 11 creatures, plus 2 per rank, of a kind of the Overworld, or of Gehena when you are there ¦ 6 a 11 criaturas, mais 2 por posto, de um tipo do Mundo Superior, ou de Gehena quando você está lá
+R| Slay ¦ Abater | 6 to 11 creatures, plus 2 per rank, of a kind of the realm you are in: the Overworld, Gehena, or the Limiar (its spirits and stray wolves) ¦ 6 a 11 criaturas, mais 2 por posto, de um tipo do reino em que você está: Mundo Superior, Gehena ou Limiar (seus espíritos e lobos errantes)
 R| Guards ¦ Guardas | 3 guards, plus 1 per rank, of a rival clan ¦ 3 guardas, mais 1 por posto, de um clã rival
-R| Bring ¦ Trazer | 4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts ¦ 4 a 9 itens, mais 1 por posto, como frascos de sangue, ícor, alho, acônito, presas ou peles
+R| Bring ¦ Trazer | 4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts; in the Limiar the goods of the Limiar (spirit pearls, spirit quartz, mirror silver, silverbloom) ¦ 4 a 9 itens, mais 1 por posto, como frascos de sangue, ícor, alho, acônito, presas ou peles; no Limiar, os bens do Limiar (pérolas-espírito, quartzo-espírito, prata-espelho, flor-de-prata)
 R| Boss ¦ Chefe | Rank 4 and up: one of the three Trial bosses ¦ Posto 4 em diante: um dos três chefes de Provação
 The payment is standing (8 plus 3 for each rank), emeralds, Blood XP (at most a third of the level being climbed) and sometimes a Blank Rune, a Gehenite or an Eclipse Shard. ¦ O pagamento é reputação (8 mais 3 por posto), esmeraldas, XP de Sangue (no máximo um terço do nível que está sendo subido) e às vezes uma Runa em Branco, uma Gehenita ou um Fragmento do Eclipse.
+- Missions belong to a realm: a hunt names an enemy who lives where you stand, and in the Limiar a relic is left at a real wolf place (a Moon Shrine, Wolf Den, Pack Camp or hold) that the world already knows about. ¦ As missões pertencem a um reino: uma caçada nomeia um inimigo que vive onde você está e, no Limiar, uma relíquia fica num lugar real dos lobos (Santuário da Lua, Toca de Lobo, Acampamento da Matilha ou fortaleza) que o mundo já conhece.
 - Guard contracts make enemies: killing guards costs standing with their clan. ¦ Contratos de guardas criam inimigos: matar guardas custa reputação com o clã deles.
 - Nobles refuse contracts once the grudge reaches rung 1. Sneak while talking to skip the refusal and open the stall. ¦ Nobres recusam contratos quando o rancor chega ao degrau 1. Agache ao falar para pular a recusa e abrir a barraca.
 check: contract

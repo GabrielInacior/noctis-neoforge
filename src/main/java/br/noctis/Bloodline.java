@@ -150,7 +150,7 @@ final class Bloodline {
   /** Reagent each Oath and Initiate piece asks for, in line order. */
   static final String[] REAGENT = {
     "minecraft:wither_rose", "minecraft:rotten_flesh", "minecraft:amethyst_shard", "minecraft:iron_ingot",
-    "minecraft:snowball", "minecraft:feather", "minecraft:bone", "minecraft:moss_block",
+    "minecraft:snowball", "noctis:spirit_pearl", "noctis:spirit_quartz", "noctis:silverbloom",
     "minecraft:gold_ingot", "minecraft:copper_ingot", "minecraft:lapis_lazuli", "minecraft:ink_sac",
     "minecraft:honeycomb"
   };

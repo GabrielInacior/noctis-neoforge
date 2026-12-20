@@ -3,7 +3,7 @@
   "category": "decorations",
   "ingredients": [
     "minecraft:lantern",
-    "minecraft:moss_block",
+    "noctis:silverbloom",
     "noctis:moonsteel"
   ],
   "result": {

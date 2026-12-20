@@ -33,8 +33,8 @@ TIER_NAMES = {'bjorn': ["Thrall's Axe", "Karl's Greataxe", "Housecarl's Greataxe
 SET_NAME = {'vesper': 'Vesper', 'strigoi': 'Strigoi', 'lilin': 'Lilin', 'draugr': 'Draugr', 'frost': 'Frost',
             'moonhowl': 'Moonhowl', 'bloodmaw': 'Bloodmaw', 'thornhide': 'Thornhide', 'dawn': 'Dawn',
             'gunwarden': 'Gunwarden', 'arcanum': 'Arcanum', 'nightblade': 'Nightblade', 'bjorn': 'Bjornheim'}
-REAGENT = {'strigoi': 'rotten_flesh', 'lilin': 'amethyst_shard', 'draugr': 'iron_ingot', 'moonhowl': 'feather',
-           'bloodmaw': 'bone', 'thornhide': 'moss_block', 'gunwarden': 'copper_ingot', 'arcanum': 'lapis_lazuli',
+REAGENT = {'strigoi': 'rotten_flesh', 'lilin': 'amethyst_shard', 'draugr': 'iron_ingot', 'moonhowl': 'noctis:spirit_pearl',
+           'bloodmaw': 'noctis:spirit_quartz', 'thornhide': 'noctis:silverbloom', 'gunwarden': 'copper_ingot', 'arcanum': 'lapis_lazuli',
            'nightblade': 'ink_sac', 'bjorn': 'honeycomb'}
 TIER_TITLE = ['Initiate', '', 'Ascendant', 'Exalted', 'Eternal']
 GEMS = {'vesper': 'bloodstone', 'frost': 'moonsteel', 'dawn': 'sunstone'}

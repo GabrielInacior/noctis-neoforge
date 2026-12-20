@@ -13,7 +13,7 @@
    "rows": [
     [
      "Slay",
-     "6 to 11 creatures, plus 2 per rank, of a kind of the Overworld, or of Gehena when you are there"
+     "6 to 11 creatures, plus 2 per rank, of a kind of the realm you are in: the Overworld, Gehena, or the Limiar (its spirits and stray wolves)"
     ],
     [
      "Guards",
@@ -21,7 +21,7 @@
     ],
     [
      "Bring",
-     "4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts"
+     "4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts; in the Limiar the goods of the Limiar (spirit pearls, spirit quartz, mirror silver, silverbloom)"
     ],
     [
      "Boss",
@@ -36,6 +36,7 @@
   {
    "t": "ul",
    "items": [
+    "Missions belong to a realm: a hunt names an enemy who lives where you stand, and in the Limiar a relic is left at a real wolf place (a Moon Shrine, Wolf Den, Pack Camp or hold) that the world already knows about.",
     "Guard contracts make enemies: killing guards costs standing with their clan.",
     "Nobles refuse contracts once the grudge reaches rung 1. Sneak while talking to skip the refusal and open the stall."
    ]

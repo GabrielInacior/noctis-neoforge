@@ -196,12 +196,12 @@ surface = [
         cond(FLOOR, seq(
             cond(DRY, seq(
                 cond(STEEP, B('stained_ivorite')),
-                cond(noise('surface', 0.5), B('stained_ivorite')),
-                cond(noise('surface', -1.0, -0.62), PILLAR('bone_mass')),
-                cond(noise('surface_secondary', 0.5), B('blood_sand')),
-                cond(noise('surface_secondary', 0.22, 0.5), B('stained_bone_sand')),
-                cond(noise('powder_snow', 0.45, 0.62), B('veined_flesh')),
-                cond(noise('surface_secondary', -0.3, 0.05), B('bone_sand')),
+                cond(noise('surface', 0.72), B('stained_ivorite')),
+                cond(noise('surface', -1.0, -0.8), PILLAR('bone_mass')),
+                cond(noise('surface_secondary', 0.1), B('blood_sand')),
+                cond(noise('surface_secondary', -0.2, 0.1), B('stained_bone_sand')),
+                cond(noise('powder_snow', 0.3, 0.62), B('veined_flesh')),
+                cond(noise('surface_secondary', -0.45, -0.3), B('rust_sand')),
                 B('stained_bone_sand'))),
             B('stained_ivorite'))),
         cond(UNDER, B('charnel_loam')))),
@@ -251,16 +251,16 @@ surface = [
         cond(UNDER, B('bloodrime')),
         cond(sdepth(offset=6, add=True, rng=14), seq(cond(noise('ice', -0.04, 0.04), B('veined_flesh')), B('frozen_blood'))))),
     cond(biome('salt_of_ashes'), seq(
-        cond(CEIL, B('saltstone')),
+        cond(CEIL, B('rust_sandstone')),
         cond(FLOOR, seq(
             cond(DRY, seq(   # dried blood flats: clotted crust, ash, bone dust, and only a little salt left in the cracks
-                cond(noise('surface', 0.55), B('ash_sand')),
-                cond(noise('surface', -1.0, -0.55), B('stained_bone_sand')),
-                cond(noise('surface_secondary', 0.55), B('stained_bone_sand')),
+                cond(noise('surface', 0.55), B('char_loam')),
+                cond(noise('surface', -1.0, -0.6), B('stained_bone_sand')),
+                cond(noise('surface_secondary', 0.6), B('rust_sand')),
                 cond(noise('surface_secondary', -0.6, -0.4), B('charnel_loam')),
                 B('blood_sand'))),
             B('blood_sand'))),
-        cond(UNDER, seq(cond(noise('surface', 0.35), B('ash_sand')), B('saltstone'))))),
+        cond(UNDER, seq(cond(noise('surface', 0.35), B('char_loam')), B('rust_sandstone'))))),
     cond(biome('penitent_dunes'), seq(
         cond(CEIL, B('rust_sandstone')),
         cond(FLOOR, seq(cond(DRY, seq(cond(noise('surface', 0.7), B('rust_sandstone')), cond(noise('surface_secondary', 0.55), B('blood_sand')),
@@ -1160,7 +1160,7 @@ LEAN = {'sky': 0.18, 'fog': 0.4, 'water': 0.3, 'water_fog': 0.25, 'grass': 0.3, 
 EXACT_WATER = {'sanguine_sea': '#5a0610', 'mirror_lakes': '#9fb7ff'}  # colours fixed by the design brief (mirror_lakes is now pulled to blood too)
 BLOOD_WATER, BLOOD_FOG = '#7a0a1a', '#3a0208'
 BLOOD_HAZE = '#6a1224'
-HAZE = {'ivory_wastes': .55, 'mirror_lakes': .55, 'glacier_of_sorrow': .6, 'frozen_catacombs': .45, 'salt_of_ashes': .55, 'penitent_dunes': .5, 'hollow_deeps': .35, 'ember_fen': .25}
+HAZE = {'ivory_wastes': .8, 'mirror_lakes': .55, 'glacier_of_sorrow': .6, 'frozen_catacombs': .45, 'salt_of_ashes': .8, 'penitent_dunes': .7, 'hollow_deeps': .35, 'ember_fen': .25}
 
 
 def biome_def(id, house, *, temp, downfall, precip, sky, fog, water, water_fog, grass, foliage, feats,
@@ -1250,8 +1250,8 @@ biome_def('flesh_maw', 0, temp=1.0, downfall=0.8, precip=False, sky='#1a0408', f
           feats=g('maw_blood_lake', 'fang_geode', 'flesh_pillars', 'maw_floor_patch', 'pustule_ceiling', 'bone_field', 'sinew_curtains', 'fangs_floor',
                   'fangs_ceiling', 'flesh_stalagmites', 'bone_stalactites', 'clotblooms_deep', 'cave_bones', 'cave_gore', 'hemolite_ore_rich'))
 biome_def('ivory_wastes', 1, temp=0.2, downfall=0.5, precip=True, sky='#1c1a34', fog='#8a86a8', water='#6c78b0', water_fog='#2a2a50',
-          grass='#a8b0b8', foliage='#c0c8d0', parts=[('white_ash', 0.02), ('crimson_spore', 0.012)], sound=CAVE_MOOD,
-          feats=g('bone_outcrop', 'bone_rib', 'ivorite_boulder', 'ribcages_rare', 'fallen_bones_rare', 'floating_isles', 'bonewood_trees',
+          grass='#a07078', foliage='#b07880', parts=[('white_ash', 0.02), ('crimson_spore', 0.012)], sound=CAVE_MOOD,
+          feats=g('bone_outcrop', 'bone_rib', 'ivorite_boulder', 'ribcages_rare', 'fallen_bones_rare', 'floating_isles', 'thornwood_trees',
                   'ivory_flora', 'marrowlights', 'spirit_wisps', 'bone_litter', 'blood_veins', 'gothic_arches', 'gallows_rare', 'dead_trees', 'skull_heaps', 'crimson_flora', 'gore_litter'))
 biome_def('hollow_deeps', 1, temp=0.5, downfall=0.5, precip=False, sky='#09071a', fog='#1e1a48', water='#3a3a8a', water_fog='#14143a',
           grass='#5a6ab0', foliage='#7a8ac0', parts=[('glow', 0.006), ('end_rod', 0.0008)], sound=CAVE_MOOD, carvers=DEEP_CARVERS,
@@ -1282,12 +1282,12 @@ biome_def('frozen_catacombs', 1, temp=0.2, downfall=0.5, precip=False, sky='#0a1
                   'ice_stalactites', 'ice_spikes_floor', 'bone_stalactites', 'rime_crystals', 'rime_crystals_hanging', 'rime_vine_ceiling',
                   'frost_lamps_deep', 'catacomb_lichen', 'cave_bones'))
 biome_def('salt_of_ashes', 2, temp=2.0, downfall=0.0, precip=False, sky='#2a2228', fog='#7a6e6a', water='#4a4a50', water_fog='#1e1e22',
-          grass='#8a8070', foliage='#7a7060', fog_end=128, parts=[('white_ash', 0.06), ('wax_on', 0.0015)], sound=nether_ambience('soul_sand_valley'),
-          feats=g('bone_outcrop', 'bone_rib', 'ribcages_rare', 'fallen_bones_rare', 'soul_fire', 'bonewood_dead', 'salt_flora', 'salt_lanterns',
+          grass='#8a5048', foliage='#7a4440', fog_end=128, parts=[('white_ash', 0.06), ('wax_on', 0.0015)], sound=nether_ambience('soul_sand_valley'),
+          feats=g('bone_outcrop', 'bone_rib', 'ribcages_rare', 'fallen_bones_rare', 'soul_fire', 'cinderwood_trees', 'salt_flora', 'salt_lanterns',
                   'bone_litter', 'bone_spikes', 'saltpetre_ore', 'blood_veins', 'gothic_arches', 'gallows_rare', 'dead_trees', 'skull_heaps', 'gore_litter'))
 biome_def('penitent_dunes', 2, temp=2.0, downfall=0.0, precip=False, sky='#3a1e14', fog='#a0703a', water='#4a6a80', water_fog='#14202a',
-          grass='#b09a50', foliage='#a08a40', parts=[('crimson_spore', 0.008), ('ash', 0.004)],
-          feats=g('ruin_pillar', 'amber_pillar', 'fallen_bones_rare', 'dunecypress_groves', 'dune_flora', 'bone_litter_rare', 'skull_spikes', 'blood_veins', 'gothic_arches', 'gallows_rare', 'dead_trees', 'skull_heaps', 'gore_litter'))
+          grass='#a06040', foliage='#904a38', parts=[('crimson_spore', 0.008), ('ash', 0.004)],
+          feats=g('ruin_pillar', 'amber_pillar', 'fallen_bones_rare', 'thornwood_trees', 'dune_flora', 'bone_litter_rare', 'skull_spikes', 'blood_veins', 'gothic_arches', 'gallows_rare', 'dead_trees', 'skull_heaps', 'gore_litter'))
 
 for k, b in BIOMES.items():
     put(W / 'biome' / (k + '.json'), b)

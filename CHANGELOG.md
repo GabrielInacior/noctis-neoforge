@@ -5,6 +5,38 @@
 - **Implemented:** `tools/oai_icons.py` generates icon candidates with the OpenAI Images API (key only from the `OPENAI_API_KEY` environment variable, spend log with a budget cap), samples them down to a true 16x16 by detecting the pixel-block grid, removes stray specks and replaces the near-black outline with a dark shade of each material (vanilla icons have no black border). `apply --picks tools/oai_picks.json` writes the chosen icons.
 - **Selection:** 107 of 187 non-equipment items, chosen one by one against our old icon and its vanilla analogue. Swords, armour and crossbows were not touched. Items where the candidate was worse stay as they were (thin or long items such as cords and chains, the bandolier belt, most oath scrolls).
 - **Observed:** inventory capture with 36 of the new icons reads well at 1:1. **Not done:** in-game check of every icon; planks, bricks and other structured block textures stay ours (the OpenAI versions lost joints and mortar).
+## Realms 7: night in the Limiar (19/12/2026, branch wt/realms)
+
+- **Observed** (real client, wolf-pact player, Elder Wood, seed 777, 4800 ticks, preview scene `night`): the Limiar had 20 werewolves on average within 128 blocks, none scarred or packlord, 22 Wailing Spirits, and no howl. See `docs/REALMS.md` 2e and `docs/gallery/realms-limiar-night.jpg`.
+- **Tuned:** Wailing Spirit spawn weight 40 to 12; Young Werewolf groups 3 to 5, Scarred weight 8, Packlord weight 2 (`tools/realms.py`, the four `limiar_*` biome modifiers); new `LimiarAmbience` (a pack howls out of sight every 45 to 120 seconds, twice as often for a wolf-pact player). After: 27 werewolves on average, scarred wolves present, 10 spirits, 7 howls in four minutes.
+- Guide: the Threshold page mentions the howls. New preview scene `night` (`NightShowcase`, never in the jar).
+- **Not verified:** the howl by ear (only counted); other biomes and seeds; whether three-to-five groups still stay together for more than a few seconds (they scatter); Peaceful difficulty (no hostile spawns, the howl still plays).
+
+## Realms 6: wolf hooks for missions and crafting (19/12/2026, branch wt/realms)
+
+- **Faction home**: `Denizens.Faction` has a `home` (realms its people live in) with `livesIn(realm)`, and `Denizens.realm(level)` names a level's realm. Hunts only name a Nemesis of a faction that lives where the giver stands. Kill quests and gathering quests follow the realm: Gehena's fiends and blood goods in Gehena, the Limiar's spirits, stray wolves and goods (spirit pearls, spirit quartz, mirror silver, silverbloom, pelts) in the Limiar.
+- **Limiar `REACH_PLACE`**: a relic quest given in the Limiar sends the player to a real wolf place of the world brain, named in the objective ("Travel to the Moon Shrine (x, z)").
+- **Hold markers**: `pack_camp`, `wolf_den` (Ashen Pack) and `moon_shrine` (Frostfang) are now `WorldBrain` sites.
+- **Wolf-only crafting inputs**: Initiate pieces and lanterns of Moonhowl, Bloodmaw and Thornhide ask for a Spirit Pearl, Spirit Quartz and Silverbloom (Limiar goods) instead of a feather, a bone and moss (`Bloodline.REAGENT`, `tools/arsenal.py`, `tools/decor.py`, 20 recipes). No Seat arenas were built.
+- Guide: gear ladder and contracts pages say so. `LimiarGenTest.forestsAndHooks` checks the forest blocks and features, the factions' realms, the quarry and wants, the three wolf sites and the reagents.
+- **Test-only, not played:** the quest changes are checked by GameTest (registry, lists, recipes), not by taking a mission in the client. **Not verified:** crafting the three armours in play; a Limiar relic quest walked to a shrine; the cost of three more settlement kinds in the brain.
+
+## Realms 5: Gehena's last grey lands turn red (19/12/2026, branch wt/realms)
+
+- **Ivory Wastes, Salt of Ashes, Penitent Dunes** (`tools/gehena_world.py`, `Wonders.deadWood`): floors of blood sand, stained bone sand, veined flesh and rust sand (less bare ivorite and bone mass; char loam and rust sandstone instead of ash sand and saltstone in the Salt), red-barked thornwood and cinderwood instead of bonewood and olive dunecypress, rose and rust grass and foliage, fog haze 0.7 to 0.8. Dead trees all over Gehena grow red wood now.
+- Guide: the Gehena biome page lists the new ground and trees. Preview tool `WoodsShowcase` takes `NOCTIS_WOODS_DIM=gehena`.
+- **Observed** (real client, natural generation, seed 777): `docs/gallery/realms-gehena-stragglers.jpg` (ground, close and air views of the three biomes) shows all three red. Chunk time 53 to 113 ms per chunk (81 chunks, structures and trees included).
+- **Not verified:** a second seed; the Penitent Dunes may now be too saturated; Enderman or falling-block behaviour of the sands under structures.
+
+## Realms 4: five forests that look and play differently (19/12/2026, branch wt/realms)
+
+- **Leaves, one set per forest** (`tools/limiar_forest2.py`, drawn pixel by pixel, nothing recoloured): `amberwood_leaves` and `russet_leaves` (Elder Wood, gold and russet), `silver_needles` (Moonlit Pinewood), `duskleaf` and `plumleaf` (Rootfall Hollow), `thornleaf` (Fang Thicket, crimson), `mistleaf` (Mist Grove, grey-green). Each biome mixes its main leaf with an accent in coarse patches (`Forest.LEAF_SETS`); each leaf has its own particle (fireflies, snow, portal motes, crimson spores, white ash). Trunks follow the biome too: Rootfall dark purple (`mournwood_log`), Fang Thicket red-brown (`thornwood_log`), Pinewood and Mist ghostwood, Elder Wood elderwood.
+- **Ground cover, no more bare floor**: `elder_litter`, `needle_mat`, `root_mat`, `thorn_litter`, `mist_turf` and `deep_moss` (surface rules per forest, with duff and glades), plus `hang_moss` (climbable curtains in the Elder Wood and Mist Grove).
+- **Atmosphere per biome** (`tools/limiar_world.py`): sky, fog colour and distance, water colour, ambient light colour and ambient particles are different in each forest (warm fireflies; drifting snow; crimson spores; purple portal haze; grey-blue fog 0 to 40 blocks).
+- **New works** (`ForestWorks.java`, features `noctis:giant_mushroom`, `trunk_den`, `walk_giants`, `root_cave`, `forest_brook`): giant mushrooms (five new blocks: a stalk and four caps, glowing or dark), wolf dens carved into a 7-wide stump (hollow chamber with hearth, pallets, drying and pelt racks, bones, a rich chest, a ladder to a plank deck with a second chest, arrow slits, lamps, head pikes at the door), tree-top walkways between two giants (4-wide plank deck with fences, lamps and hatch, reached by a hanging moon vine), root caves (a mound with a furnished chamber, tunnel, chest, pikes) and winding brooks that end in a pool.
+- Preview tool `WoodsShowcase` (`-PnoctisShowcase=woods`, never in the jar): forces chunks round a biome, times them, finds each work and shoots it from a clear viewpoint.
+- **Observed** (real client, natural generation, seeds 777 and 26012026): all five forests read differently on the ground (`docs/gallery/realms-forests-ground.jpg`); dens, walkways, caves, mushrooms and brooks seen in all or most forests (`realms-forest-works.jpg`). Chunk generation measured with `WoodsShowcase` over 225 chunks around each biome: Elder Wood 61 to 69 ms per chunk, Fang Thicket 48 to 50, Rootfall 39 to 75, Moonlit Pinewood 23 (full pipeline, first generation, dev machine). No baseline from before this change was measured.
+- **Not verified:** the walkway climbed by hand; chest contents opened in play; brook water staying in its channel on very steep ground; the Mist Grove's own chunk time (the region was already generated); the biome ambient light override on a real display at full brightness; multiplayer.
 
 ## Merge with realms: one placement system for surface structures (19/12/2026)
 

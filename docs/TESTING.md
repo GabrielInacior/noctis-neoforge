@@ -4,6 +4,33 @@
 
 - Implemented: 107 non-equipment icons replaced (tools/oai_picks.json), borders recoloured. Observed: inventory capture, 36 icons at 1:1.
 - To test: look at every replaced icon in the hotbar, inventory, a dropped item and a held item; check dark-shade outlines on thin items (keys, wands, chalices); confirm swords, armour and crossbows are unchanged.
+## Realms 7: night in the Limiar (19/12/2026, branch wt/realms)
+
+- **Implemented:** `LimiarAmbience` (distant howls), retuned wolf packs and Wailing Spirit weight, preview scene `night`.
+- **Observed (real client, seed 777, Elder Wood only):** census numbers and three wolf shots, one Mist Grove shot (`docs/gallery/realms-limiar-night.jpg`).
+- **Not verified:** by ear: the howl volume at 40 to 75 blocks (range is 5 x 16 blocks); other biomes; a second seed; a multiplayer server (the howl is server-side and per player).
+- **Open it once:** stand in the Limiar for two minutes with and without the werewolf pact and note how often a howl is heard and whether it comes from a believable direction.
+
+## Realms 6: wolf hooks (19/12/2026, branch wt/realms)
+
+- **Implemented:** `Faction.home`, realm-aware quarry/wants/hunt targets, Limiar relic destinations, three wolf sites in `WorldBrain`, Limiar reagents for three werewolf lines.
+- **Test-only:** `LimiarGenTest.forestsAndHooks` (blocks, features, realms of factions, quarry never leaves the Limiar, wants, wolf sites, reagents, recipes present). All 4 required GameTests pass.
+- **Not verified:** a relic quest in the client; crafting Initiate Moonhowl, Bloodmaw and Thornhide pieces; whether a Limiar noble offers enough quests without a Nemesis hunt.
+- **Open it once:** talk to a Limiar noble, take a relic quest, check it names a place and that you arrive; craft an Initiate Moonhowl helmet with a Spirit Pearl.
+
+## Realms 5: Gehena stragglers (19/12/2026, branch wt/realms)
+
+- **Implemented:** new surface rules, trees, haze and colours for the Ivory Wastes, Salt of Ashes and Penitent Dunes; red dead trees everywhere in Gehena.
+- **Observed (real client, seed 777):** all three biomes read red on the ground and from the air (`docs/gallery/realms-gehena-stragglers.jpg`). `GehenaGenTest` passes (the per-biome uniqueness asserts of `gehena_world.py` hold).
+- **Not verified:** a second seed; the Mirror Lakes next to them; flying a bat form over the dunes.
+- **Open it once:** walk the Penitent Dunes and the Salt of Ashes and judge whether they still read as a desert and as salt flats.
+
+## Realms 4: forest variety (19/12/2026, branch wt/realms)
+
+- **Implemented:** seven leaf blocks, six ground blocks, five mushroom blocks, `hang_moss`, per-biome leaf sets, logs, fog, light and particles, five new world features (`ForestWorks`), `WoodsShowcase` preview tool.
+- **Observed (real client, natural generation, seeds 777 and 26012026):** the five forests on the ground and from the air, dens, walkways, root caves, giant mushrooms and brooks (`docs/gallery/realms-forests-ground.jpg`, `realms-forest-works.jpg`). No "setBlock in a far chunk" warning. Chunk time 23 to 75 ms per chunk.
+- **Not verified:** climbing a walkway hatch by hand; opening the den and cave chests; stepping into a brook (does the water stay put?); fang thicket walkways (none generate there: it has no giants); a baseline chunk time from before this change.
+- **Open it once:** find a trunk den in the Elder Wood, climb its ladder to the deck, climb a walkway vine, enter a root cave in Rootfall Hollow, break a giant mushroom cap, check the leaves do not decay.
 
 ## Merge with realms (19/12/2026)
 

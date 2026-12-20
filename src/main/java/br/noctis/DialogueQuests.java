@@ -44,11 +44,35 @@ final class DialogueQuests {
     {"minecraft:spider", T.n("spiders")},
     {"minecraft:creeper", T.n("creepers")},
   };
+  /** What a cull asks for where the giver stands: the Overworld's four, Gehena's fiends or the Limiar's spirits and stray wolves. */
+  static String cullMob(net.minecraft.world.level.Level level, Random rng) {
+    var realm = Denizens.realm(level);
+    if (realm.equals("overworld")) return CULL[rng.nextInt(CULL.length)][0];
+    var kinds = realm.equals("gehena") ? Fiends.gehenaQuestKinds() : Fiends.limiarQuestKinds();
+    return "noctis:" + kinds[rng.nextInt(kinds.length)].id();
+  }
+
   private static final String[][] SUPPLY = {
     {"minecraft:bread", "minecraft:iron_ingot", "minecraft:coal", "minecraft:candle"},
     {"minecraft:cooked_beef", "minecraft:leather", "minecraft:bone", "minecraft:coal"},
     {"minecraft:bread", "minecraft:iron_ingot", "minecraft:arrow", "minecraft:paper"},
   };
+  private static final String[] LIMIAR_RELICS = {"noctis:spirit_pearl", "noctis:mirror_silver", "noctis:beast_pelt"};
+  private static final java.util.Set<String> WOLF_SITES = java.util.Set.of("moon_shrine", "wolf_den", "pack_camp", "moonhowl_circle", "thornhide_grove", "ashen_warren");
+
+  /** A wolf place of the Limiar, 60 to 320 blocks from the giver and not their own hold, chosen the same way for the same giver on the same day. */
+  static WorldBrain.Settlement wolfSite(WorldBrain brain, Denizen d, Random rng) {
+    int dim = brain.dim(d.level().dimension().identifier());
+    var fit = new java.util.ArrayList<WorldBrain.Settlement>();
+    for (var o : brain.settlements.values()) {
+      if (o.dim != dim || !WOLF_SITES.contains(o.site)) continue;
+      double dx = o.x - d.getX(), dz = o.z - d.getZ(), dist = dx * dx + dz * dz;
+      if (dist >= 60 * 60 && dist <= 320 * 320) fit.add(o);
+    }
+    fit.sort(java.util.Comparator.comparing((WorldBrain.Settlement o) -> o.id.toString()));
+    return fit.isEmpty() ? null : fit.get(rng.nextInt(fit.size()));
+  }
+
   private static final String[] RELICS = {"noctis:grave_dust", "noctis:cursed_bone", "noctis:ectoplasm"};
 
   // ------------------------------------------------------------------ offers
@@ -123,10 +147,13 @@ final class DialogueQuests {
     if (b != null) for (var q : b.quests) if (q.state.open()) taken.add(q.param("target"));
     NemesisData.Rec best = null;
     double score = -1e9;
+    var realm = Denizens.realm(d.level());
     for (int f = 0; f < WorldBrain.F; f++) {
       int other = WorldBrain.bloc(f);
       // never a target of the giver's own side, nor of the player's
       if (other == bloc || other == pact) continue;
+      // the hunt is offered in the realm where its quarry lives: a pack in the Limiar sends you after what walks the Limiar
+      if (!Denizens.FACTIONS[f].livesIn(realm)) continue;
       Nemesis.ensureSeeded(data, f, Nemesis.clock(data, Quests.clock(s)));
       for (var n : data.fac[f]) {
         if (n.state != NemesisData.State.ALIVE || taken.contains(n.id.toString())) continue;
@@ -165,8 +192,7 @@ final class DialogueQuests {
     var extra = new LinkedHashMap<String, String>();
     switch (family) {
       case "cull" -> {
-        var mob = CULL[rng.nextInt(CULL.length)];
-        ctx = ctx.mob(mob[0]).count(6 + 4 * cap);
+        ctx = ctx.mob(cullMob(d.level(), rng)).count(6 + 4 * cap);
       }
       case "supply" -> {
         var goods = SUPPLY[d.bloc()];
@@ -177,8 +203,18 @@ final class DialogueQuests {
         ctx = ctx.item("minecraft:emerald", 2 + 2 * cap).npc(d.getUUID(), "");
       }
       case "relic" -> {
+        var realm = Denizens.realm(d.level());
+        var pool = realm.equals("limiar") ? LIMIAR_RELICS : RELICS;
         var at = away(rng, d.blockPosition(), 90, 140);
-        ctx = ctx.item(RELICS[rng.nextInt(RELICS.length)], 1).place(dim, at.getX(), 0, at.getZ(), 10);
+        int radius = 10;
+        // in the Limiar the relic lies at a real place of the wolves: a shrine, den or camp the brain knows of
+        var site = realm.equals("limiar") ? wolfSite(brain, d, rng) : null;
+        if (site != null) {
+          at = new BlockPos(site.x, 0, site.z);
+          radius = Math.max(12, site.radius);
+          extra.put("destSite", site.site);
+        }
+        ctx = ctx.item(pool[rng.nextInt(pool.length)], 1).place(dim, at.getX(), 0, at.getZ(), radius);
       }
       case "funeral" -> {
         var dead = mourned(s, f);
@@ -311,7 +347,7 @@ final class DialogueQuests {
       case KILL_MOB -> T.tr("Slay %s", plural(o.key));
       case DELIVER_ITEM -> T.tr("Bring %s to %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName(), giver(q));
       case FETCH_ITEM -> T.tr("Recover %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName());
-      case REACH_PLACE -> T.tr("Travel to %s, %s", o.x(), o.z());
+      case REACH_PLACE -> q.param("destSite").isEmpty() ? T.tr("Travel to %s, %s", o.x(), o.z()) : T.tr("Travel to the %s (%s, %s)", T.tr(WorldBrain.siteName(q.param("destSite"))), o.x(), o.z());
       case SURVIVE -> T.tr("Keep vigil there (seconds)");
       case TALK_TO -> T.tr("Go back to %s and apologise", giver(q));
       case KILL_NEMESIS -> q.param("radius").isEmpty() || q.param("x").isEmpty() ? Quests.describe(q, o) : T.tr("Kill %s, last seen near %s, %s", q.param("targetName"), q.param("x"), q.param("z"));

@@ -50,23 +50,34 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 final class Denizens {
   /** Factions: three overworld clans and the five houses of Gehena. clan = whose standing counts. */
-  record Faction(String id, String name, int clan, String color, String gem) {
+  record Faction(String id, String name, int clan, String color, String gem, String home) {
+    /** Whether this faction's people live in a realm ("overworld", "limiar" or "gehena"): its missions and enemies are offered there. */
+    boolean livesIn(String realm) {
+      return (" " + home + " ").contains(" " + realm + " ");
+    }
+
     /** The faction's name in its own colour. */
     Component title() {
       return T.col(color, T.tr(name));
     }
   }
 
+  /** The realm a level belongs to: the Limiar and Gehena have their own people, missions and quarry, everything else is the Overworld. */
+  static String realm(net.minecraft.world.level.Level level) {
+    var d = level.dimension();
+    return d == Noctis.REALM ? "limiar" : d == Gehena.KEY ? "gehena" : "overworld";
+  }
+
   static final Faction[] FACTIONS = {
-    new Faction("vesper", T.n("House Vesper"), 1, "§c", "bloodstone"),
-    new Faction("frostfang", T.n("Frostfang"), 2, "§b", "moonsteel"),
-    new Faction("dawn", T.n("Dawn Order"), 3, "§6", "sunstone"),
-    new Faction("thorns", T.n("Court of Thorns"), 1, "§5", "royal_garnet"),
-    new Faction("pale", T.n("Pale Dynasty"), 1, "§9", "veil_silver"),
-    new Faction("cinder", T.n("Cinder Pact"), 1, "§6", "cinder_opal"),
-    new Faction("ashen", T.n("Ashen Pack"), 2, "§7", "veil_silver"),
-    new Faction("penitent", T.n("Penitent Order"), 3, "§e", "cinder_opal"),
-    new Faction("bjorn", T.n("Bjornheim Hold"), 2, "§9", "moonsteel"),
+    new Faction("vesper", T.n("House Vesper"), 1, "§c", "bloodstone", "overworld"),
+    new Faction("frostfang", T.n("Frostfang"), 2, "§b", "moonsteel", "overworld limiar"),
+    new Faction("dawn", T.n("Dawn Order"), 3, "§6", "sunstone", "overworld gehena"),
+    new Faction("thorns", T.n("Court of Thorns"), 1, "§5", "royal_garnet", "gehena"),
+    new Faction("pale", T.n("Pale Dynasty"), 1, "§9", "veil_silver", "gehena"),
+    new Faction("cinder", T.n("Cinder Pact"), 1, "§6", "cinder_opal", "gehena"),
+    new Faction("ashen", T.n("Ashen Pack"), 2, "§7", "veil_silver", "limiar"),
+    new Faction("penitent", T.n("Penitent Order"), 3, "§e", "cinder_opal", "overworld"),
+    new Faction("bjorn", T.n("Bjornheim Hold"), 2, "§9", "moonsteel", "overworld"),
   };
   /** Factions with their own titles and ranks instead of their pact's. Data only: id -> {merchant, smith, alchemist, scholar, noble}. */
   static final java.util.Map<String, String[]> OWN_TITLES = java.util.Map.of(
@@ -233,13 +244,28 @@ final class Denizens {
 
   static final String[] KILL = {"minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:creeper", "minecraft:witch", "minecraft:enderman", "minecraft:phantom", "minecraft:drowned"};
 
+  /** What a kill quest asks for in a realm: the Limiar's spirits and strays, Gehena's fiends, the Overworld's common monsters. */
+  static String quarry(String realm, RandomSource r) {
+    var kinds = realm.equals("gehena") ? Fiends.gehenaQuestKinds() : realm.equals("limiar") ? Fiends.limiarQuestKinds() : null;
+    return kinds == null ? KILL[r.nextInt(KILL.length)] : "noctis:" + kinds[r.nextInt(kinds.length)].id();
+  }
+
+  /** What a gathering quest asks for in a realm: each realm asks for its own materials, so the Limiar's wolves never want Gehena's blood. */
+  static String[] wants(String realm, Faction f) {
+    return switch (realm) {
+      case "limiar" -> new String[] {"spirit_pearl", "spirit_quartz", "mirror_silver", "silverbloom", "beast_pelt", "wolfsbane", "moonpetal", f.gem};
+      case "gehena" -> new String[] {"blood_vial", "ichor", f.gem, "hemolite", "bloodrose_petal", "vampire_fang", "cursed_bone", "ember_core"};
+      default -> new String[] {"blood_vial", "ichor", f.gem, "garlic", "wolfsbane", "moonpetal", "hemolite", "bloodrose_petal",
+          "vampire_fang", "beast_pelt", "grave_dust", "ectoplasm", "cursed_bone", "ember_core", "rime_heart", "zealot_sigil"};
+    };
+  }
+
   static Quest roll(ServerLevel l, int faction, int rank, RandomSource r) {
     int type = r.nextInt(rank >= 4 ? 4 : 3);
     var f = FACTIONS[faction];
     return switch (type) {
       case 0 -> {
-        boolean gehena = l.dimension() == Gehena.KEY;
-        String mob = gehena ? "noctis:" + Fiends.gehenaQuestKinds()[r.nextInt(Fiends.gehenaQuestKinds().length)].id() : KILL[r.nextInt(KILL.length)];
+        String mob = quarry(realm(l), r);
         int n = 6 + r.nextInt(6) + rank * 2;
         yield new Quest(0, mob, n, "");
       }
@@ -249,8 +275,7 @@ final class Denizens {
         yield new Quest(1, "" + rival, n, "");
       }
       case 2 -> {
-        String[] wants = {"blood_vial", "ichor", f.gem, "garlic", "wolfsbane", "moonpetal", "hemolite", "bloodrose_petal",
-            "vampire_fang", "beast_pelt", "grave_dust", "ectoplasm", "cursed_bone", "ember_core", "rime_heart", "zealot_sigil"};
+        String[] wants = wants(realm(l), f);
         String want = wants[r.nextInt(wants.length)];
         int n = 4 + r.nextInt(6) + rank;
         yield new Quest(2, want, n, "");

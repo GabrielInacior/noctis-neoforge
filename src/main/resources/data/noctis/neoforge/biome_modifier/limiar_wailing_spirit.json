@@ -3,7 +3,7 @@
   "biomes": "#noctis:is_limiar",
   "spawners": {
     "type": "noctis:wailing_spirit",
-    "weight": 40,
+    "weight": 12,
     "minCount": 1,
     "maxCount": 2
   }

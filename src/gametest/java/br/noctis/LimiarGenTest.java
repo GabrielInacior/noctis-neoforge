@@ -33,10 +33,44 @@ final class LimiarGenTest {
     return Identifier.fromNamespaceAndPath("noctis", path);
   }
 
+  /** Realms 4 and 5: the forest blocks, the realm of each faction, the Limiar's quarry and wants, its wolf sites and the wolf-only reagents. */
+  static void forestsAndHooks(GameTestHelper test, net.minecraft.server.level.ServerLevel limiar) {
+    for (String leaf : new String[] {"amberwood_leaves", "russet_leaves", "silver_needles", "duskleaf", "plumleaf", "thornleaf", "mistleaf"})
+      test.assertTrue(Flora.block(leaf).defaultBlockState().is(net.minecraft.tags.BlockTags.LEAVES), leaf + " is a leaf");
+    for (String ground : new String[] {"elder_litter", "needle_mat", "root_mat", "thorn_litter", "mist_turf", "deep_moss"})
+      test.assertTrue(Flora.block(ground).defaultBlockState().is(Fiends.LIMIAR_GROUND), ground + " is Limiar ground");
+    for (String b : new String[] {"fungus_stalk", "cap_dusk", "cap_ember", "cap_pale", "cap_amber", "hang_moss"})
+      test.assertTrue(Flora.block(b) != net.minecraft.world.level.block.Blocks.AIR && BuiltInRegistries.ITEM.getValue(id(b)) != Items.AIR, "Forest block or item missing: " + b);
+    for (String f : new String[] {"giant_mushroom", "trunk_den", "walk_giants", "root_cave", "forest_brook"})
+      test.assertTrue(limiar.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(net.minecraft.resources.ResourceKey.create(Registries.CONFIGURED_FEATURE, id("limiar/wonder_" + f))).isPresent(), "Forest feature missing: " + f);
+    // who lives where
+    test.assertTrue(Denizens.FACTIONS[WorldBrain.faction("ashen")].livesIn("limiar") && !Denizens.FACTIONS[WorldBrain.faction("ashen")].livesIn("gehena"), "The Ashen Pack lives in the Limiar only");
+    test.assertTrue(Denizens.FACTIONS[WorldBrain.faction("thorns")].livesIn("gehena") && !Denizens.FACTIONS[WorldBrain.faction("thorns")].livesIn("limiar"), "The Court of Thorns lives in Gehena only");
+    test.assertTrue(Denizens.FACTIONS[WorldBrain.faction("frostfang")].livesIn("limiar") && Denizens.FACTIONS[WorldBrain.faction("frostfang")].livesIn("overworld"), "Frostfang holds the Overworld and the Limiar");
+    test.assertTrue(Denizens.realm(limiar).equals("limiar") && Denizens.realm(test.getLevel()).equals("overworld"), "A level knows its realm");
+    // quarry and wants of the Limiar
+    for (var k : Fiends.limiarQuestKinds())
+      test.assertTrue(k.limiar() || k.id().endsWith("_werewolf"), "A Limiar quest never asks for " + k.id());
+    var rng = new java.util.Random(7);
+    for (int i = 0; i < 40; i++) {
+      var mob = DialogueQuests.cullMob(limiar, rng);
+      test.assertTrue(mob.startsWith("noctis:") && java.util.Arrays.stream(Fiends.limiarQuestKinds()).anyMatch(k -> mob.equals("noctis:" + k.id())), "A cull in the Limiar asks for a Limiar creature: " + mob);
+    }
+    var wants = java.util.List.of(Denizens.wants("limiar", Denizens.FACTIONS[WorldBrain.faction("ashen")]));
+    test.assertTrue(wants.contains("spirit_pearl") && !wants.contains("vampire_fang") && !wants.contains("blood_vial"), "The wolves of the Limiar ask for the Limiar's goods: " + wants);
+    // wolf sites and wolf-only reagents
+    for (String site : new String[] {"pack_camp", "wolf_den", "moon_shrine"})
+      test.assertTrue(WorldBrain.SITES.containsKey(site) && limiar.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, id(site))).isPresent(), "Wolf site is a marker and a structure: " + site);
+    test.assertTrue(Bloodline.REAGENT[5].equals("noctis:spirit_pearl") && Bloodline.REAGENT[6].equals("noctis:spirit_quartz") && Bloodline.REAGENT[7].equals("noctis:silverbloom"), "The three Limiar packs craft from the Limiar");
+    for (String r : new String[] {"initiate_moonhowl_helmet", "initiate_bloodmaw_chestplate", "initiate_thornhide_boots", "moonhowl_lantern"})
+      test.assertTrue(test.getLevel().getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(Registries.RECIPE, id(r))).isPresent(), "Recipe present: " + r);
+  }
+
   static void run(GameTestHelper test) {
     var server = test.getLevel().getServer();
     var limiar = server.getLevel(Noctis.REALM);
     test.assertTrue(limiar != null, "The Limiar is registered");
+    forestsAndHooks(test, limiar);
     var chunks = limiar.getChunkSource();
     var generator = chunks.getGenerator();
     var source = generator.getBiomeSource();

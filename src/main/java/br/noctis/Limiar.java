@@ -114,6 +114,29 @@ final class Limiar {
     reg("moon_fern", Flora.Plant::new, p -> p.noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)
         .lightLevel(s -> 1).pushReaction(PushReaction.DESTROY));
     reg("moon_vine", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.CAVE_VINES).lightLevel(s -> 4).pushReaction(PushReaction.DESTROY));
+    // ---- forest variety (tools/limiar_forest2.py): a leaf, a floor and a fungus for each of the five forests
+    Object[][] leaves = {{"amberwood_leaves", ParticleTypes.FIREFLY, 3, MapColor.GOLD}, {"russet_leaves", ParticleTypes.WHITE_ASH, 0, MapColor.COLOR_ORANGE},
+        {"silver_needles", ParticleTypes.SNOWFLAKE, 2, MapColor.SNOW}, {"duskleaf", ParticleTypes.PORTAL, 2, MapColor.COLOR_PURPLE},
+        {"plumleaf", ParticleTypes.PORTAL, 4, MapColor.COLOR_MAGENTA}, {"thornleaf", ParticleTypes.CRIMSON_SPORE, 1, MapColor.CRIMSON_NYLIUM},
+        {"mistleaf", ParticleTypes.WHITE_ASH, 2, MapColor.COLOR_LIGHT_GRAY}};
+    for (Object[] lf : leaves) {
+      var particle = (net.minecraft.core.particles.ParticleOptions) lf[1];
+      int light = (Integer) lf[2];
+      var color = (MapColor) lf[3];
+      reg((String) lf[0], p -> new UntintedParticleLeavesBlock(.012f, particle, p),
+          p -> p.mapColor(color).strength(.2f).randomTicks().sound(SoundType.GRASS).noOcclusion()
+              .isSuffocating((s, l, q) -> false).isViewBlocking((s, l, q) -> false).lightLevel(s -> light));
+    }
+    for (String g : new String[] {"elder_litter", "needle_mat", "root_mat", "thorn_litter", "mist_turf", "deep_moss"})
+      reg(g, Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(.6f).sound(g.equals("deep_moss") ? SoundType.MOSS : g.equals("root_mat") ? SoundType.ROOTED_DIRT : SoundType.GRASS));
+    reg("fungus_stalk", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_WHITE).strength(.6f).sound(SoundType.STEM));
+    Object[][] caps = {{"cap_dusk", 9, MapColor.COLOR_PURPLE}, {"cap_ember", 0, MapColor.COLOR_RED}, {"cap_pale", 10, MapColor.COLOR_LIGHT_BLUE}, {"cap_amber", 8, MapColor.GOLD}};
+    for (Object[] cp : caps) {
+      int light = (Integer) cp[1];
+      var color = (MapColor) cp[2];
+      reg((String) cp[0], Block::new, p -> p.mapColor(color).strength(.6f).sound(SoundType.FUNGUS).lightLevel(s -> light));
+    }
+    reg("hang_moss", Flora.Hanging::new, p -> p.noCollision().instabreak().sound(SoundType.MOSS).lightLevel(s -> 0).pushReaction(PushReaction.DESTROY));
     reg(MOSS, CarpetBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(.1f).noOcclusion().sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY));
     // ---- glass, monolith, lamp
     reg(GLASS, TransparentBlock::new, p -> p.strength(.4f).sound(SoundType.GLASS).noOcclusion().isValidSpawn((s, l, q, e) -> false)

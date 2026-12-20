@@ -20,24 +20,31 @@
         "sound": "minecraft:music.overworld.frozen_peaks"
       }
     },
+    "minecraft:visual/ambient_light_color": "#3a5a98",
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
-          "type": "minecraft:white_ash"
+          "type": "minecraft:snowflake"
         },
         "probability": 0.02
       },
       {
         "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.006
+      },
+      {
+        "particle": {
           "type": "minecraft:firefly"
         },
-        "probability": 0.004
+        "probability": 0.003
       }
     ],
-    "minecraft:visual/fog_color": "#34508a",
-    "minecraft:visual/fog_end_distance": 84.0,
+    "minecraft:visual/fog_color": "#4c6ca4",
+    "minecraft:visual/fog_end_distance": 96.0,
     "minecraft:visual/fog_start_distance": 6.0,
-    "minecraft:visual/sky_color": "#141c54",
+    "minecraft:visual/sky_color": "#12185e",
     "minecraft:visual/water_fog_color": "#10244c"
   },
   "carvers": [
@@ -46,9 +53,9 @@
   ],
   "downfall": 0.6,
   "effects": {
-    "foliage_color": "#5a9a98",
-    "grass_color": "#4f8a8e",
-    "water_color": "#2f5a9c"
+    "foliage_color": "#9ab6d4",
+    "grass_color": "#7a98b8",
+    "water_color": "#3a5ca4"
   },
   "features": [
     [],
@@ -89,7 +96,6 @@
     [],
     [],
     [
-      "noctis:limiar/silverwood_young",
       "noctis:limiar/saplings",
       "noctis:limiar/wood_flora",
       "noctis:limiar/moonflower_fields",
@@ -98,7 +104,13 @@
       "noctis:limiar/pines_dense",
       "noctis:limiar/fallen_giants_few",
       "noctis:limiar/forest_ferns_light",
-      "noctis:limiar/forest_lights"
+      "noctis:limiar/forest_lights",
+      "noctis:limiar/pinewood_young",
+      "noctis:limiar/mushrooms_few",
+      "noctis:limiar/walk_giants_few",
+      "noctis:limiar/trunk_dens_few",
+      "noctis:limiar/root_caves_few",
+      "noctis:limiar/brooks_few"
     ],
     []
   ],

@@ -422,8 +422,8 @@ final class Wonders {
   }
 
   static String deadWood(String bio) {
-    return bio.contains("ivory") || bio.contains("salt") ? "bonewood" : bio.contains("dune") ? "dunecypress" : bio.contains("weeping") ? "mournwood"
-        : bio.contains("ember") ? "cinderwood" : "thornwood";
+    // red-tinged dead trees: the bleached and sun-scorched lands no longer grow pale or olive snags
+    return bio.contains("weeping") ? "mournwood" : bio.contains("ember") || bio.contains("salt") ? "cinderwood" : "thornwood";
   }
 
   /** A pointed arch of a fallen cathedral: two clustered piers, a ring of stairs-and-blocks, half of it gone, a chain and a lantern at the apex. */

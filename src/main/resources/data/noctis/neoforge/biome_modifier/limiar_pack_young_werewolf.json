@@ -13,7 +13,7 @@
   "spawners": {
     "type": "noctis:young_werewolf",
     "weight": 14,
-    "minCount": 2,
-    "maxCount": 4
+    "minCount": 3,
+    "maxCount": 5
   }
 }

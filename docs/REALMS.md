@@ -45,6 +45,32 @@ The Limiar is now a dark forest country. Share of the surface (GameTest census, 
 - **Biomes**: Elder Wood (`silverwood`: giants, big trees, fallen giants, stumps), Moonlit Pinewood, Fang Thicket (dense thorn trees on black peat, wisp reeds), Rootfall Hollow (arched roots, giants, glow caps), Mist Grove (willows, pools, fog from 0 to 52 blocks). Fog is 0 to 88 blocks in the forests (200 on the heath), with fireflies and glow motes. Werewolf packs, the other spirits, the three wolf structures, the holds and the sanctuaries are registered in the new biomes (`tools/realms.py`, `limiar_wolves.py`, `limiar_structures.py`). Features keep clear of chunks a structure touches (`noctis:outside_structure`), so a pack camp or shrine stands in a natural glade.
 - **Plateaus**: bare stone only above y 92 (84 in the moors) and on the crags; gravel only in small bald patches; ravine carver 0.02 from y 40 to 100; tors (`Wonders.tor`), pack trails, lone elders and moon-flower fields in the open biomes.
 
+### 2d. Forest variety and depth (owner direction 19/12/2026; implemented, observed on seeds 777 and 26012026)
+
+Phase 2 left the five forests too alike (Rootfall and Fang Thicket read the same, one flat teal leaf, a bare mint floor). Now each forest has its own leaves, trunk, floor, fog, light and particles, and the forests contain places to find.
+
+| Forest | Leaves | Trunk | Floor | Air |
+|---|---|---|---|---|
+| Elder Wood `silverwood` | `amberwood_leaves` + `russet_leaves` | `elderwood_log` | `elder_litter`, `deep_moss` | warm fog, fireflies, `hang_moss` |
+| Moonlit Pinewood `moon_pinewood` | `silver_needles` + `ghostwood_leaves` | `ghostwood_log` | `needle_mat` | blue fog to 96 blocks, snowflakes |
+| Rootfall Hollow `rootfall` | `duskleaf` + `plumleaf` | `mournwood_log` | `root_mat`, `deep_moss` | violet haze, portal motes |
+| Fang Thicket `fang_thicket` | `thornleaf` + `russet_leaves` | `thornwood_log` | `thorn_litter`, peat | plum fog to 48 blocks, crimson spores |
+| Mist Grove `mist_grove` | `mistleaf` + `ghostwood_leaves` | `ghostwood_log` | `mist_turf`, `deep_moss` | grey-blue fog 0 to 40, white ash, `hang_moss` |
+
+Works (`ForestWorks.java`, all inside the 15-block window of `Forest.W`): giant mushrooms (stalk 5 to 20, hollow dome cap per biome), trunk dens (stump 15 to 22 high, furnished chamber, ladder, deck), tree-top walkways (two giants about 18 apart, plank deck with fences and lamps, vine hatch), root caves (furnished chamber, tunnel, chest), forest brooks (winding channel into a pool). Chests use the existing `werewolf_den_*` loot tables. Preview: `WoodsShowcase` (`-PnoctisShowcase=woods`, env `NOCTIS_WOODS`, `NOCTIS_WOODS_R`). Gallery: `realms-forests-ground.jpg`, `realms-forest-works.jpg`. Chunk time 23 to 75 ms per chunk over 225 chunks (full pipeline).
+
+Weak: Fang Thicket has no walkways (no giants); the biome ambient light override is set but its effect at full brightness is not judged; mushrooms are rare (one per scan); walkways and dens use plain planks and logs, nothing hand-built.
+
+### 2e. Night in the Limiar: observation and tuning (implemented; observed on seed 777, one biome)
+
+The Limiar has a fixed twilight (`has_fixed_time`), so there is no day and night to compare: "night" here means the permanent dusk. A wolf-pact player (invulnerable, survival, normal difficulty) stood in the Elder Wood and was watched for 4800 ticks (four minutes) with the preview scene `night` (`NightShowcase`, env `NOCTIS_NIGHT_BIOME`, `NOCTIS_NIGHT_TICKS`), which prints one census line every 200 ticks.
+
+- **Before** (23 lines, 128-block radius): 20 werewolves on average (almost all young, a wild one or two, never a scarred wolf or a packlord), 22 Wailing Spirits (the most common creature of the dimension: weight 40 in every Limiar biome), 15 to 26 Lantern Moths, 5 new creatures per 10 seconds on average (59 at the start: chunk-generation spawns), and no howl at all: the Limiar had no wolf sound of its own.
+- **Tuned**: Wailing Spirit weight 40 to 12 (`limiar_wailing_spirit.json`); Young Werewolf packs 2 to 4 become 3 to 5, Scarred weight 5 to 8, Packlord 1 to 2 (`tools/realms.py` `PACKS`); a new `LimiarAmbience`: a pack howls out of sight every 45 to 120 seconds, 40 to 75 blocks away (twice as often for a wolf-pact player), using the Howl art's voice.
+- **After** (23 lines): 27 werewolves on average, Scarred Werewolves now always present (1 to 3), 10 Wailing Spirits, 5.5 new creatures per 10 seconds, 7 howls in four minutes (one per 34 seconds for the wolf-pact player).
+- **Seen** (`docs/gallery/realms-limiar-night.jpg`): two young wolves and a scarred wolf among the trunks of the Elder Wood; the Mist Grove's grey-blue fog over a pool. A wandering Limiar NPC (the Mothkeeper) opened a dialogue on the player during the first run, so the Limiar's wander meetings do fire in play.
+- **Weak**: the "packs" are not packs once they walk: 27 wolves form 17 groups when grouped by 14 blocks, so most spawn in twos and threes and scatter; the howl is not heard in the capture (the preview records no sound), only counted; one biome and one seed; the spirits and moths were not tuned; the first screenshot of each run (the sky) was wasted.
+
 ### 2c. Structure pads and furnished wolf sites (implemented, observed on seeds 26012026 and 777)
 
 - **Merged with the structures branch (19/12/2026):** the optional `pad` of `noctis:dry_jigsaw` (`DryJigsaw.java`, `PADS` in `tools/realms.py`) is gone and so is the type. Pack camp, moon shrine and wolf den now use `noctis:grounded` like every surface structure: its survey refuses sites that are too steep, wet or in need of long pillars, it carves the hill round the footprint and fills the columns under it, and `ground.dry` (written by `tools/grounding.py`) keeps the flooded-ground check. The loam and gloamstone embankment of the old pad is not reproduced: the fill under the building takes the block it stands on. Observed in a real client on the merge branch: see CHANGELOG, 'Merge with realms'.
@@ -73,21 +99,41 @@ Not verified: the new structures in natural Gehena; the Seats of Rada, Naamah an
 
 - The new structures stand on a flat round pad that can sit proud of sloping ground (a short vertical skirt of stone shows on the low side). A blended skirt or a per-structure terrain fit is the next step.
 - The Wolf Den mouth and chamber were checked in the template render and the GameTest data, not walked through in the client.
-- Gehena ground is now vampiric (3 above), but: the Ivory Wastes and Salt of Ashes still read grey/dark more than red (stone terraces, bonewood trees); the Penitent Dunes keep a lot of pale dead-tree silhouettes; a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
+- Gehena ground is now vampiric (3 above), but: (fixed in 3d: Ivory Wastes, Salt of Ashes and Penitent Dunes now read red); a Mirror Lakes sample can sit on open blood with grey terraces from the neighbour biome. Bats and gloom are the existing fauna and haze, not new. No new hanging chains outside the gallows and arches.
 - Pads: the wolf-den chamber is dark (only glow shrooms and the fire pit light it); the pad was seen on two slopes only (a steeper site is refused rather than shaped, so such a pack camp simply does not generate there); the camera at `pack_camp_a` of seed 777 sat inside the wall (preview artifact).
 - Two seeds were judged by eye. The forest tour samples one place per biome, so lakes and edges decide what a seed shows; the aerial views are fogged (fog ends 52 to 88 blocks) and mostly show sky, the ground views carry the evidence.
-- Not built from the forest brief: tree-top bridges, wolf dens carved into trunks and root caves, giant mushrooms, a second leaf species (all trees share the ghostwood leaf; variety comes from shape, size and bark), rivers that cut through the forest (only ravines and the existing river valleys).
-- Cost not measured: giants and Rootfall trees write several thousand blocks each (about 0.5 per chunk in the Elder Wood); no chunk-generation timing was taken, only that the client tour showed one `Can't keep up` warning.
-- Wolf-only crafting, Seat markers in the Limiar holds, `Faction.home` mission filtering and `REACH_PLACE` scenes are not built (section 5).
+- Built since (section 2d): tree-top walkways, trunk dens, root caves, giant mushrooms, a leaf set per forest, brooks. Still not built: rivers as a density feature, tree houses with rooms, boats on the pools.
+- Cost measured in 2d: 23 to 75 ms per chunk over 225 chunks around each forest (full first generation); no baseline from before the forest work exists, and a "Can't keep up" warning was seen once in the earlier tour.
+- Seat markers in the Limiar holds are not built (section 5); wolf-only crafting, `Faction.home` filtering and Limiar `REACH_PLACE` are in 5a.
+
+### 3d. Gehena stragglers: Ivory Wastes, Salt of Ashes, Penitent Dunes (implemented, observed on seed 777)
+
+The three biomes that still read grey, dark or olive are now blood country (`tools/gehena_world.py`, `Wonders.deadWood`):
+
+- **Ivory Wastes**: stained ivorite only on the steepest 28% of the noise, bone mass pillars rarer, the floor is blood sand, stained bone sand, veined flesh and rust sand; trees are red-barked `thornwood` instead of bonewood; fog haze 0.8; grass and foliage pulled to rose.
+- **Salt of Ashes**: char loam, rust sand and blood sand instead of ash sand; the ceiling and underlayer are rust sandstone, not saltstone; cinderwood trees instead of bonewood; fog haze 0.8.
+- **Penitent Dunes**: red thornwood replaces the olive dunecypress groves, grass and foliage are rust-red, fog haze 0.7.
+- Every dead tree of Gehena (`dead_trees`) now grows red thornwood or cinderwood, never pale or olive snags.
+- **Observed** (real client, natural generation, seed 777; `docs/gallery/realms-gehena-stragglers.jpg`, ground, close ground and air views of all three): all three read red; the Ivory Wastes keep pale bone pillars in a crimson floor. Chunk time with the structures and trees: 53 to 113 ms per chunk over 81 chunks.
+- **Weak**: the Penitent Dunes are now a very saturated red and lose some of their desert read; Salt of Ashes has fewer bone silhouettes than its name promises; one seed, ground and air only; the Mirror Lakes and Hollow Deeps were not touched.
 
 ## 4. Collisions
 
 Every re-homed set has `exclusions` against the Limiar's own order (dais, sanctuaries, sites, then warcamp, warren, circle, grove, packs); Gehena sets lost their exclusions against the moved warren and monastery. `LimiarGenTest` and the census scripts count the new sites. The structures worktree may carry its own Gehena spacing: if both land, re-run `tools/spacing.py` then `tools/realms.py` and keep the latter's output for the holds listed above.
 
+### 5a. Wolf hooks that need no new Seats (implemented; mission logic test-only, not played)
+
+- **Faction home** (`Denizens.Faction.home`, `Faction.livesIn(realm)`, `Denizens.realm(level)`): Vesper, Dawn (also Gehena: the Seraph Gate), Penitent, Bjornheim and Frostfang (also the Limiar: the Moonhowl Circle, the Thornhide Grove and the Moon Shrine) live in the Overworld; the Court of Thorns, Pale Dynasty and Cinder Pact only in Gehena; the Ashen Pack only in the Limiar.
+- **Missions follow the realm**: a hunt (`DialogueQuests.target`) only names a Nemesis of a faction that lives where the giver stands; kill quests (`Denizens.quarry`, `DialogueQuests.cullMob`) ask for Gehena's fiends in Gehena, and in the Limiar for its spirits and the stray and scarred wolves (`Fiends.limiarQuestKinds`), never an Overworld monster; gathering quests (`Denizens.wants`) ask for Limiar goods (spirit pearls, spirit quartz, mirror silver, silverbloom, pelts) there and for blood goods in Gehena.
+- **Limiar `REACH_PLACE`**: a relic quest given in the Limiar sends the player to a real wolf place the world brain knows (Moon Shrine, Wolf Den, Pack Camp, Moonhowl Circle, Thornhide Grove or Ashen Warren, 60 to 320 blocks away); the objective names it ("Travel to the Moon Shrine (x, z)"). The relic itself is a Limiar good.
+- **Hold markers**: `pack_camp`, `wolf_den` (Ashen Pack) and `moon_shrine` (Frostfang) are now sites of `WorldBrain`, so the brain records them as settlements like the holds.
+- **Wolf-only crafting inputs**: the Initiate pieces and lanterns of three werewolf lines ask for a Limiar good as their third ingredient (`Bloodline.REAGENT`, `tools/arsenal.py`, `tools/decor.py`): Moonhowl a Spirit Pearl (was a feather), Bloodmaw Spirit Quartz (was a bone), Thornhide Silverbloom (was moss). Frostfang and Bjornheim, the Overworld wolves, keep theirs.
+- **Weak**: a pack in the Limiar has no Nemesis hunt to give (its bloc has no enemy faction there), so only cull, relic, supply and bring quests are offered; a Frostfang lodge in the Overworld still asks Overworld things, so Frostfang as a whole is not Limiar-only; the hold markers add settlements to the brain (cost not measured); nothing was played in the client: the checks are `LimiarGenTest.forestsAndHooks`.
+
 ## 5. Plan, in order
 
 1. Seat markers: Oona/Hesper/Dagan Seats inside the Limiar holds; vampire Seats in the Gehena courts (WORLD_MAP.md Phase 5).
-2. Faction home for missions (`Faction.home`), `REACH_PLACE` scenes for the Limiar places.
+2. (done, 5a) Faction home for missions, `REACH_PLACE` to the Limiar places.
 3. Werewolf-only crafting inputs from Limiar drops (fur, fang, moon-silver) and moving the clan minerals' rites to Limiar-first.
 4. More wolf kinds with their own tricks, Nemesis hooks for packlords.
 5. Vampire-only resources in Gehena (blood-gem tier) and a blood-court estate (large structure).
