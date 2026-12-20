@@ -1,5 +1,13 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Round 14: blocks that join (20/12/2026, branch wt/edges)
+
+- **Implemented:** 40 textures redrawn so a floor, wall or ceiling of them joins instead of showing a grid of frames (12 court inlays, 8 carpets, 4 hall runners, 8 library walls, bloodstone and sunstone blocks, vesper lamp, pact altar, blood press, runeforge top and side, vesper tracery). Audit tool `tools/tex_edges.py`, use map `tools/tex_uses.py`. Details in CHANGELOG.md and docs/BLOCK_TEXTURES.md.
+- **Observed:** tiled 3 x 3 before | now sheets for each family, and four in-game 3 x 3 panels (`docs/gallery/round14-ingame-*.png`) of the inlays, gem blocks, lamp, altar, carpets, runners, library walls, press, runeforge and tracery on the real renderer. `python tools/check.py`, `i18n_check.py` (0 errors), `guide_check.py` and `./gradlew build` pass.
+- **Measured:** `tex_edges.py` framed count 154 -> 124 of 595. The ring metric is a guide only (it flags periodic patterns).
+- **To test in game:** (1) a real court floor in a castle and a town (`*_inlay` blocks) laid wall to wall: no frame lines at block edges, motifs still readable at distance; (2) a hall with the four `*_runner` rugs laid in a row and rotated (facing east/west) and a 3 x 3 floor of each salon carpet in a Vesper, Dawn, Frost, Thorn, Pale, Cinder, Ashen and Penitent house; (3) a library wall of each `*_library_wall` next to the bookcases (the bookcases keep the side uprights); (4) pact altar and blood press: the altar is a cube on all six faces, check it in a rite room and the press in a hunter hall; (5) the runeforge top and side under light 0 and with a torch; (6) the inventory icons of carpets and runners (they use the block texture flat).
+- **Weak / not done:** the vesper carpet and the pale carpet are busy at distance; the cinder wave and bjorn zigzag read as stripes; the dawn court field is a mid grey where it used to be a darker frame; rug centre pieces (circles) still show a repeated circle when several are laid; `vesper_lamp` slats are a regular stripe pattern. Brick faces keep their `tex_edges` seam flag (3.3 to 5.4) by design, judged by eye against vanilla stone_bricks.
+
 ## Wide bricks (20/12/2026)
 
 - Implemented and observed (sheets, one in-game panel). To test: walk a castle and a town built from each brick set and check joint tone against vanilla stone bricks; the bjorn and dawn motifs; the `_s` emission maps of cinderslate and veinrock (unchanged coordinates).

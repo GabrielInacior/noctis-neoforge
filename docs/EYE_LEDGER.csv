@@ -946,3 +946,43 @@ block,crypt_column,OK,"round 12h: redrawn; two rounded shafts of eight pixels (l
 block,crypt_column_break,OK,"round 12h: redrawn; the same shafts above a shallow jagged fracture line, a lit chip row and rough plates below in the same stone; the transition to crypt_column is now clear",2026-12-19
 block,gehenite_block,OK,"round 12h: redrawn; four clean bevelled plates in the ingot's violet ramp, no rivets, two plates with their own short crimson crack and a lit glint on the others; the diagonal wallpaper vein is gone",2026-12-19
 block,bloodcoral_rock,weak,"round 12h: redrawn; dusty rose body of soft strokes with five coral polyps (dark pit, lit upper rim, shaded lower lip); no longer mush or raw meat, but at a distance it still reads a little as pink skin",2026-12-19
+block,vesper_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the rose drop motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,strigoi_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the maw motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,thornhide_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the four leaves motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,dawn_court_inlay,weak,"round 14: no frame, field to the edge with a period 8 lattice, the sun motif unchanged; tiled 3x3 sheet and in-game panel; the light grey field makes the lattice loud at 1:1",2026-12-20
+block,frost_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the snowflake motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,gunwarden_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the gear motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,lilin_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the moon and star motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,moonhowl_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the paw motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,nightblade_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the dagger motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,draugr_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the shield motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,bloodmaw_court_inlay,OK,"round 14: no frame, field to the edge with a period 8 lattice, the claws motif unchanged; tiled 3x3 sheet and in-game panel",2026-12-20
+block,arcanum_court_inlay,weak,"round 14: no frame, field to the edge with a period 8 lattice, the octagram motif unchanged; tiled 3x3 sheet and in-game panel; the light grey field makes the lattice loud at 1:1",2026-12-20
+block,salon_vesper_carpet,OK,"round 14: border rug to a repeating weave that runs across the block edge: diamond lattice with gold dots; tiled sheet and in-game floor panel",2026-12-20
+block,salon_dawn_carpet,OK,"round 14: border rug to a repeating weave that runs across the block edge: amber crosses in rows on cream; tiled sheet and in-game floor panel",2026-12-20
+block,salon_thorn_carpet,OK,"round 14: border rug to a repeating weave that runs across the block edge: big crimson X lattice, period 16; tiled sheet and in-game floor panel",2026-12-20
+block,salon_frost_carpet,OK,"round 14: border rug to a repeating weave that runs across the block edge: half-drop snowflakes; tiled sheet and in-game floor panel",2026-12-20
+block,salon_ashen_carpet,OK,"round 14: border rug to a repeating weave that runs across the block edge: square rings with a dark core; tiled sheet and in-game floor panel",2026-12-20
+block,salon_cinder_carpet,OK,"round 14: border rug to a repeating weave that runs across the block edge: two ember waves; tiled sheet and in-game floor panel",2026-12-20
+block,salon_penitent_carpet,weak,"round 14: border rug to a repeating weave that runs across the block edge: cross stitches on sackcloth; tiled sheet and in-game floor panel; sparse at distance, nearly plain",2026-12-20
+block,salon_pale_carpet,weak,"round 14: border rug to a repeating weave that runs across the block edge: pearls on the diagonal; tiled sheet and in-game floor panel; sparse at distance, nearly plain",2026-12-20
+block,vesper_hall_rug,OK,"round 14: border rug to a repeating weave that runs across the block edge: diamond in diamond, period 16; tiled sheet and in-game floor panel",2026-12-20
+block,bjorn_hall_rug,OK,"round 14: border rug to a repeating weave that runs across the block edge: wolf-tooth zigzag; tiled sheet and in-game floor panel",2026-12-20
+block,dawn_hall_rug,OK,"round 14: border rug to a repeating weave that runs across the block edge: eight-point star with a sun; tiled sheet and in-game floor panel",2026-12-20
+block,frost_hall_rug,OK,"round 14: border rug to a repeating weave that runs across the block edge: snow crystal with corner studs; tiled sheet and in-game floor panel",2026-12-20
+block,salon_vesper_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_frost_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_dawn_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_thorn_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_pale_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_cinder_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_ashen_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,salon_penitent_books,OK,"round 14: spines laid again to fill all 16 columns (no dark upright at the block edge), shelf boards and wood kept; tiled sheet and in-game wall",2026-12-20
+block,bloodstone_block,OK,"round 14: 8 px cut pyramids (lit top, light left, mid right, dark bottom), one dark inclusion; four bevelled tiles in a dark frame are gone",2026-12-20
+block,sunstone_block,OK,"round 14: ripples of concentric diamonds from the tile centre, white-gold core to amber; reads as orbs at 16 px spacing",2026-12-20
+block,vesper_lamp,weak,"round 14: ember slats and gilt rungs without the framing rails; joins, but a regular stripe pattern",2026-12-20
+block,pact_altar,OK,"round 14: gilt diamond lattice on obsidian with cut cyan gems and corner studs, same on all six faces",2026-12-20
+block,blood_press,OK,"round 14: dark boards, two iron straps with rivets, a blood-red window; nothing on the tile edge",2026-12-20
+block,runeforge_top,OK,"round 14: violet-black grained stone (no joints) with a ringed orb rune in the middle",2026-12-20
+block,runeforge_side,OK,"round 14: the same stone with a crossed rune",2026-12-20
+block,vesper_tracery,OK,"round 14: stone web with red-eyed diamond openings and a boss where four tiles meet",2026-12-20

@@ -1,5 +1,17 @@
 # Changelog
 
+## Round 14: blocks that join (20/12/2026, branch wt/edges)
+
+- **Owner feedback:** "Minecraft blocks do not have these borders when placed side by side, they join and connect." Noctis full-cube and carpet textures read as framed tiles: a dark edge ring, one boxed medallion per block.
+- **Implemented:** `tools/tex_edges.py` (audit: outer-ring luminance over inner ring, wrap seam over inner step, edge-line share; `--sheet` writes a tiled sheet beside vanilla, `--before OLDDIR` writes before | now pairs) and `tools/tex_uses.py` (the largest block face each texture covers in the block models, so only full-face textures are touched). Redrawn by hand, each in its own generator, **40 textures**:
+  - 12 court inlays (`tools/tex14_court.py`): the dark edge line and bevel ring are gone; the field runs to the edge with a tone-on-tone diagonal lattice of period 8 that continues across the block edge, and every society keeps its round-twelve motif and palette (rose drop, maw, four leaves, sun, snowflake, gear, moon and star, paw, dagger, shield, claws, octagram).
+  - 8 salon carpets and 4 hall runners (`tools/tex14_cloth.py`): the one-pixel border rug is now a woven repeating pattern (period 8 or 16) on the same calm woven ground: vesper diamond lattice with gold dots, dawn crosses, thorn big crimson X lattice, frost half-drop snowflakes, ashen square rings, cinder two ember waves, penitent cross stitches, pale pearls; runners: vesper diamond in diamond, bjorn wolf-tooth zigzag, dawn eight-point star with a sun, frost snow crystal.
+  - 8 library walls (`tools/tex14_books.py`): the dark gap column at each side is gone; the spines run on across the block edge (the shelf boards and wood are kept).
+  - `bloodstone_block` (8 px cut pyramids), `sunstone_block` (concentric ripples), `vesper_lamp` (ember slats and gilt rungs), `pact_altar` (gilt diamond lattice with cyan gems), `blood_press` (boards, iron straps, blood-red window), `runeforge_top`/`runeforge_side` (violet-black stone, no joints, a rune in the middle), `vesper_tracery` (stone web with red-eyed diamond openings) (`tools/tex14_gems.py`).
+- **Measured:** `python tools/tex_edges.py`: 154 framed of 595 before, 124 after. The ring metric mislabels periodic patterns (`salon_ashen_carpet` 0.39, `vesper_lamp` 0.68 are the same tone across the edge), so the bar was the eye on a tiled 3 x 3 sheet.
+- **Observed:** before | now sheets (`docs/gallery/round14-*-before-after.png`) and four in-game panels (`round14-ingame-*.png`, view mirrored) on the real renderer.
+- **Left as they were, on purpose:** brick and court ashlar faces (their mortar courses already run on; vanilla stone_bricks measures seam 3.5 on the same metric), plank faces and bone/skull/glass/metal-ingot faces (round 13), small models with their own frame (coffins, log bench, hide drum, hemomancy table top, bounty board, sarcophagus lid), rug centre/edge/corner pieces (quarters of one round rug), log ends and glass (exempt).
+
 ## Bricks: wide bricks and softer joints (20/12/2026)
 
 - **Owner feedback:** "the bricks in Minecraft are wider and the joints are closer in tone to the main colour; Noctis's are much too dark."
