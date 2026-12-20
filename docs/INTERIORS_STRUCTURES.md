@@ -842,3 +842,60 @@ gunwarden_watchtower: three storeys of 121 cells, one empty, one with a single t
 
 The sheets of phase 4 were 2 to 3 MB each and several cameras stood in corners or inside walls. Cameras are now chosen against the template and the sheets are compressed (see the CHANGELOG for what the eight new sheets show and what they do not: the drowned nave of sunken_cathedral is too dark to read, frost_longhouse is dim). Gallery: `docs/gallery/struct-p5-<id>.png` and `struct-p5-sunken-vestry.png`.
 
+
+## Seventeenth batch: structures phase 6 (20/12/2026, branch wt/structures2)
+
+### Part A: lore reconciled and signs that do not repeat
+
+Owner direction: "honest eye on captures is the bar". Phases 4 and 5 gave the single-file buildings words, but (1) the words introduced people and rules that docs/LORE.md did not carry, and (2) a big building hung the same few notices three or four times (ember_bastion: 110 notices from 36 texts; vharn_citadel: 90 from 11; the pool of a room was a shuffled deck of its purpose, and most cells have no furniture nearby, so the purpose was `hall` and the deck only 3 to 10 texts).
+
+**Lore.** `docs/LORE.md` section 13 lists every invented name (Quartermaster Gunnar Ash, Sergeant Tove, Skald Ingrun, Marit the Eldest, Steward Ilse Marrow, Keeper Ulla, Sister Maud, Brother Tobias, Scout Brenna, Penitent Edrin and the cathedral, court and bastion voices), rule (the Lodge Rule, the rules of the moot, hospice cot 4, the vigil's nine candles, the Bloodmaw scout's tally) and place (the Red Abbey, Saint Vesper the Unlit, the Quiet Rule which is already canon as the vampire chain) with where it is read and what canon it leans on. The one structural rule it adds: the Elders of Gehena sleep, and their houses speak of them in the present tense because saying "asleep" is forbidden. Seven contradictions were edited in `tools/lore_phase5.py` and `tools/rich_vharn_citadel.py` and the structures regenerated. Status: **implemented in text, canon-proposed, to confirm with the owner.**
+
+**Repetition.** `tools/lore_phase6*.py` hold 889 more bilingual notices in the voice of each building (the Host's debts, the Court's courtesies, the cup, the Gate's count, the grove's graves, the Abbey's tithe, the asylum's regimen); `story_lore.build` merges them; `story_pass.py` draws the least used text of the room's pool; `tools/sign_variety.py` does the same in place for the dungeon-engine buildings. Numbers are in the CHANGELOG table: for example vharn_citadel 11 to 63 distinct texts among 90 signs (most repeated 16 times to 2), cinder_palace 26 to 114 among 190, thornhide_grove 5 to 33 among 39. Carriers per 1000 indoor cells are unchanged (the number of notices is the same), except vesper_manor 45 to 60 notices.
+
+Seen: not yet photographed in this part. Not verified: the texts in a client in either language; the wrap of each sign in game (checked by the sign-width function only).
+
+## Eighteenth batch: structures phase 6 / Part B (20/12/2026)
+
+| structure | before | after | what changed |
+|---|---|---|---|
+| thornhide_grove | 42.8 carriers per 1000 indoor cells | 62.4 | `tools/thornhide_library.py`: nine two-high bookshelf stacks against the bole wall; `story_pass.py organic=True` lets the notices hang on the moss and bark wall inside the trunk (41 notices, 1 lectern, 18 shelves) |
+| gunwarden_watchtower | 34.5 | 45.5 (goal 50 missed) | `tools/gunwarden_hut.py` roofs the yard shed into a room; three new lectern books; `shelves=18` with a window-connectivity test (7 stacks fit); 17 notices, 5 lecterns |
+| void_observatory | `unreach_chest` | 0 findings | `tools/void_balcony.py`: ladder from the spiral stair's last step to the dome floor, a two-high door, a 5 x 3 balcony with a wall rail, the chest moved one cell east |
+
+Why gunwarden stays under 50: 19 of its 61 wall cells are reachable; the rest sit in the upper floors and on roof ribs that the audit reports as ribs (no way up). Padding with outdoor posts would raise the number and say nothing about the building, so it was not done. A way to the second floor would be the next step.
+
+`story_pass.py` options added: `organic=True` (moss, grass and dirt floors count where the cell is enclosed) and `shelves=N` (two-high bookshelf stacks placed on free wall cells only where the surrounding walkable cells stay connected; cells recorded in `tools/story_shelves.json` so a rerun removes them first).
+
+## Nineteenth batch: structures phase 6 / Part C (20/12/2026): natural worldgen, drowned nave, benchmark
+
+**Natural worldgen of 22 structures on two seeds (observed, preview scene `castlewalk`, `-PnoctisNatural -PnoctisNormal`, seeds 26012026 and 777, `NOCTIS_SCAN_R=500`).** Each cell is seed 26012026 / seed 777. Buried = explicit air cells of the template that are solid in the world (of `air` cells); chests = chests reached by walking from the terrain four cells outside the footprint (doors, gates, ladders, steps of one block, drops of three) over chests in the footprint; barrels are left out.
+
+| structure (dimension) | placed | buried air cells | flooded | chests reached by walking |
+|---|---|---|---|---|
+| ember_bastion (Overworld) | yes / yes | 3 / 3 (of 51,763) | 0 | 5 of 5 / 5 of 5 |
+| frost_longhouse | yes / yes | 6 / 5 (birch logs of a tree) | 0 | 3 of 3 / 3 of 3 |
+| gunwarden_watchtower | yes / yes | 0 / 0 | 0 | 2 of 2 / 2 of 2 |
+| dawn_chapel | yes / yes | 0 / 0 | 0 | 3 of 3 / 3 of 3 |
+| lilin_spire | yes / yes | 0 / 0 | 0 | 1 of 1 / 1 of 1 |
+| nightblade_hideout | yes / yes | 66 / 0 | 0 | 2 of 2 / 2 of 2 |
+| bloodmaw_camp | yes / yes | 0 / 8 | 0 | 2 of 3 / 2 of 3 |
+| penitent_monastery | yes / yes | 0 / 0 | 0 | 6 of 7 / 6 of 7 |
+| lantern_hospice, winter_moot, winter_lodge | yes / yes | 0 / 0 | 0 | no chests (barrels reached) |
+| vesper_manor | yes / yes | 241 / 225 (dark oak and mushroom trees in the interior, 0.5%) | 0 | 4 of 4 / 4 of 4 |
+| dawn_bastion | yes / yes | 0 / 0 | 0 | 20 of 20 / 20 of 20 |
+| thorn_court (Gehena) | yes / yes | 0 / 0 | 0 | **10 of 22** / 21 of 22 |
+| ivory_keep | yes / yes | 219 / 219 (foundation fill under raised floors by `Grounded`, intended) | 0 | 6 of 6 / 6 of 6 |
+| cinder_palace | yes / yes | 0 / 0 | 0 | 4 of 4 / 4 of 4 |
+| seraph_gate | yes / yes | 0 / 0 | 0 | **2 of 4** / **2 of 4** |
+| sunken_cathedral | yes / yes | 0 / 0 | the nave is blood by design | not measurable (underwater) |
+| thornhide_grove (Limiar) | yes / yes | 0 / 0 | 0 | 1 of 1 / 1 of 1 |
+| ashen_warren (Limiar) | yes / yes | 0 / 0 | 0 | 6 of 6 / 6 of 6 |
+| vharn_citadel (Nether) | yes / yes | 0 / 0 | 0 | not measurable (ceiling-height ground) |
+| void_observatory (End) | yes / yes | 0 / 0 | 0 | 0 of 2: a floating island, reached only by flight (design) |
+
+What the run says: every structure was found, placed and had its chunks generated without a generation error; `Grounded` refused some candidate sites for the right reasons (`cut`, `wet`, `fill`) and accepted others. No structure was flooded (apart from the drowned nave) and none was buried beyond a few dozen cells of tree intrusion; the ivory_keep figure is the foundation fill. The weak points are the entrances on steep ground (thorn_court on seed 26012026: 46 to 129 blocks of relief round the footprint, none of its ground-floor chests reached) and the same chests of seraph_gate, penitent_monastery and bloodmaw_camp on both seeds. A flat-ground model of the same walk reaches those chests, so it is either a gap of the walk (custom blocks, odd steps) or a step in the template; it was not resolved and nothing was changed for it. **Not seen:** no photograph of any of these natural placements (the probe prints numbers); the walk is an approximation (it knows doors, gates, trapdoors, ladders, stairs and slabs by tag and by name, not every custom block).
+
+**Sunken Cathedral.** Dry vestry: 0 fluid cells in the vestry box at every probe over 8,568 server ticks in a flat world while the nave held 16,594 (the door shut). Readable captures: see `docs/gallery/struct-p6-sunken-readable.png` and the CHANGELOG; under the blood a camera sees fog, drained the notices read.
+
+**Benchmark.** Table in `docs/STRUCTURE_BENCHMARK.md`, section "After phase 6": large buildings 62.2 story carriers per 1000 indoor cells (phase 5 end 61.2), When Dungeons Arise 75.4, Moog's Voyager Structures 61.9; furnishing 355.9 against 128.9 at most for the foreign sets.

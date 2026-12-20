@@ -188,3 +188,7 @@ def prepare(kit, P, lore):
                 for hh in range(1, 4):
                     if fy + 1 + k + hh < fy + fh + 4:
                         t.b[(x, y + hh, z)] = 'air'
+
+
+import lore_phase6  # noqa: E402  (phase 6: more distinct notices per theme)
+lore_phase6.extend(LORE)

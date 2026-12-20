@@ -1,5 +1,29 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures phase 6, part C: natural worldgen, drowned nave, benchmark (20/12/2026, branch wt/structures2)
+
+- [x] Observed (flat world, 8,568 server ticks): the sunken_cathedral vestry stays at 0 fluid cells; the nave settles at 16,594 and no more.
+- [x] Observed on 44 natural placements (22 structures, seeds 26012026 and 777, preview scene `castlewalk`): no generation error, none flooded, none buried beyond tree intrusions; table in docs/INTERIORS_STRUCTURES.md (nineteenth batch).
+- [x] Measured: foreign benchmark re-run, table in docs/STRUCTURE_BENCHMARK.md.
+- [ ] In game: walk into thorn_court on a steep slope (seed 26012026, chunk 97,107, overworld coordinates of the Gehena dimension) and check that the gate reaches the ground; seraph_gate (chunk 21,3 on seed 26012026) chests at the top and in the lower level; penitent_monastery chest at the top of the tower; bloodmaw_camp's far chest.
+- [ ] In game: open the sunken_cathedral vestry door from the nave and watch whether blood follows the player in (the flat-world test never opens the door).
+- [ ] In game: swim up to a wall notice in the sunken nave and read it; confirm that the fog really prevents reading it at a distance.
+- [ ] Photograph natural placements (none was taken in this part).
+
+## Structures phase 6, part B: thornhide library, gunwarden shed, void balcony (20/12/2026, branch wt/structures2)
+
+- [x] Implemented and measured by script: thornhide_grove 42.8 to 62.4 carriers per 1000, gunwarden_watchtower 34.5 to 45.5 (goal 50 not reached), void_observatory `unreach_chest` fixed; `audit_structures.py` 0 findings for all three; `prop_lint` and `support_lint` clean; build, `runGameTestServer` (All 4 required tests passed) and the jar check (0 forbidden classes).
+- [ ] In game: climb the void_observatory ladder from the spiral stair, step out on the balcony, open the chest in the dome; check the doorway is two high and the rail does not trap the player.
+- [ ] In game: thornhide_grove, walk the inside of the trunk; the bookshelves must not block the stair, the chest or the lecterns, and the notices must be readable on the bark wall.
+- [ ] In game: gunwarden_watchtower yard shed: the door opens, the racks and barrels are reachable, the lantern is lit; read the three new books in both languages.
+
+## Structures phase 6, part A: lore and repeated signs (20/12/2026, branch wt/structures2)
+
+- [x] Implemented: `docs/LORE.md` section 13; 889 new notices; `story_pass.py` least-used selection; `tools/sign_variety.py` for blood_citadel, plague_asylum, crimson_castle. Verified by script: `python tools/i18n_check.py` pt_br 0 errors, every new sign wraps within four lines of 90 pixels.
+- [ ] In game: walk three of the large buildings (cinder_palace, blood_cathedral, vharn_citadel) and check that two neighbouring signs are never the same and that no line is cut off or mixes English with Portuguese.
+- [ ] Switch the language to pt_br and read the signs of thorn_court and ashen_warren: accents, no cut line, same meaning as the English.
+- [ ] Ask the owner to confirm or rename section 13 of the lore (the Red Abbey, the Penitent Order, the rule of the sleeping Elders).
+
 ## Texture round 16: weak woods, brick motifs, pressed metal (20/12/2026, branch wt/textures)
 
 - [x] Observed on sheets (`docs/gallery/round16-woods.png`, `-stone.png`, `-metal.png`, `-soft.png`, before | now with 3 x 3 walls at 3x) and in a real client (`-PnoctisShowcase=tex5`, `round16-planks-ingame.png`, `-bricks-ingame.png`, `-metal-ingame.png`, view mirrored, top row ours in reverse order, vanilla underneath): 36 faces redrawn; verdicts in `docs/EYE_LEDGER.csv`.

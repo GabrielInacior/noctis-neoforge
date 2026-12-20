@@ -229,3 +229,41 @@ The tally gives the epithet (Tyrant if you mostly killed, Hidden Hand if you mos
 Decided, with reasons above: all Elders of your own pact (not thirteen); the sworn Elder last and as the Verdict; Elders sit above the chart, with the Prince as its top; Field versus Seat; Elders hold Tesserae, kings hold the doors; the Seraph's ending reused as the Vault's three deeds.
 
 The questions that are the owner's are at the end of the Stage 1 report and in [PLAN_NEMESIS_CORE.md](PLAN_NEMESIS_CORE.md), section 7.
+
+## 13. Canon-proposed lore of the structures (phases 4 to 6, 20/12/2026)
+
+Status: **canon-proposed, not owner-approved.** The structure passes of phases 3 to 6 (`tools/lore_phase5.py`, `tools/lore_phase6*.py`, `tools/cathedral_tales.py`, `tools/den_tales.py`, the `rich_<id>.py` profiles) wrote notices and books in the voice of the people who live in each building. Sections 1 to 12 stayed the master; these additions are the names, rules and places that the notices introduced and that this page did not yet carry. Each row says what it is, where it is read, and what it depends on, so that the owner can accept, rename or cut it. Everything here is in-game text, English in the source with Brazilian Portuguese written beside it.
+
+**Rule of the sleeping Elders (new, resolves a contradiction).** The three Gehena Elders (Naamah, Rada, Steinar) are asleep and held by their regents (section 5). The people of their houses are forbidden to say "asleep" aloud, so their notices speak of the Elder in the present tense ("Mother Naamah writes in her sleep", "Ask the Regent what Steinar is owed"). A person who describes talking to the Elder does so about the time before the sleep ("the year before he slept"). Awake Elders (Maren, Hrodulf, Aldric, Bjarnulf) are spoken of as present; the wanderers (Oona, Dagan, Hesper, Dorcas, Lamb) are spoken of as away.
+
+| Name or thing | Where it is read | What it is | Depends on |
+|---|---|---|---|
+| **Quartermaster Gunnar Ash** | `ember_bastion` (The Host's Ledger) | The Cinder Host's quartermaster; he writes the lines of the grey horse. | Steinar's secret (the horse was a gift called a debt) |
+| **Sergeant Tove** | `ember_bastion` (A Sergeant's Note) | Keeps the empty stall for the grey horse; spoke with Steinar before the sleep. | Rule of the sleeping Elders |
+| **Skald Ingrun** | `frost_longhouse`, `werewolf_den` | Hrodulf's skald; sings the three wars and never the cairn. | Hrodulf's secret (Liv's cairn) |
+| **Marit the Eldest** | `frost_longhouse`, `winter_moot`, `werewolf_den` | The eldest of the pack; guest-right and the moot. | Frostfang / Hrodulf's want |
+| **Steward Ilse Marrow** | `ivory_keep` (The Rent Roll) | Keeps the roll of forty households under the keep. | Rada's want (a house of the living, rent paid in killing what comes for them) |
+| **Keeper Ulla** | `winter_lodge` (The Lodge Rule) | Keeper of a wanderers' lodge; warms first, asks one thing. | Section 5: wanderers (Oona, Hesper, Dorcas, Lamb) need a lodge |
+| **Sister Maud** | `lantern_hospice` (The Hospice Chart) | A nurse of the Dawn Order's hospice; counts the ones who walk out. | Aldric: faith picked up off the floor |
+| **Brother Tobias** | `vigil_chapel` (The Vigil Book) | Keeper of the knights' vigil. | The nine candles (below) |
+| **Scout Brenna** | `bloodmaw_camp` (A Scout's Tally) | Bloodmaw scout; "afraid is a kind of alive". | Dagan the Lean and the Ashen Pack |
+| **Penitent Edrin** | `sunken_cathedral` (The Tide Book, The Dry Vestry) | A Penitent: a member of the Penitent Order that Magister Quell leads. | Quell (Arcanum); the sunk nave is their penance |
+| **Warden Isak** | `seraph_gate` (The Register of Passage, On Keeping) | A warden at the Gehena gate; the Vharn Citadel's warden is Warden Eskil (the two were one name before phase 6). | The Hollow Seraph kept the road (beat 5) |
+| **Cardinal Orsini, Brother Lysander, Sexton Bram** | `blood_cathedral` | The Vesper cathedral's three voices: the rite, the Book of Cups, the rim. | Maren's want; the willing rite |
+| **Chamberlain Isolde, Gardener Wend** | `thorn_court` | The Court of Thorns' ledger and garden. | Prince Ilyra; Naamah's sentence |
+| **Captain Reeve, Chaplain Odo, Quartermaster Hale** | `dawn_bastion` | The bastion's watch, doubt and roll. | Dawn Order |
+| **Captain Rurik** | `cinder_palace` (Orders of the Host) | Captain of the Host under Sareth. | Cinder Pact |
+| **Prior Ambrose, Brother Quill** | `penitent_monastery` | The Prior's Rule; a student's diary. | Magister Quell; his hidden name |
+| **The Lodge Rule** | `winter_lodge` | Warmed before asked; asked one thing ("what are you running from"); the answer is kept and never repeated. | Keeper Ulla; the three wanderer lodges |
+| **The rules of the moot** | `winter_moot`, `werewolf_den` | Held on the dark of the moon; each pack speaks once, in the order it arrived; what is agreed is carved on the post, what is not is carried home. | Marit; Hrodulf's "insult on Monday, cousins on Friday" |
+| **Hospice cot 4** | `lantern_hospice` | A boy of nine whose fever broke on the third night; the hospice keeps a lantern for each who recovered. | Maren's secret is a girl of nine (a different child); the repetition is deliberate |
+| **The vigil's nine candles** | `vigil_chapel`, `dawn_bastion` | Nine candles: one for the one innocent Aldric found among 3,008, and eight for the nights the Order did not read twice. At the bastion nine knights keep the vigil, one candle each. | Aldric's secret ("3,008"); rewritten in phase 6 (it said "nine we got wrong", which contradicted 3,008 and one) |
+| **A Scout's Tally (Bloodmaw)** | `bloodmaw_camp` | The pack counts villages as empty or afraid; the scout counts afraid as alive and was never told to count it. | Dagan's want (wolves in every country) |
+| **The Red Abbey** | `blood_citadel` (Nether) | The house of forty women Lysenne ran in the plague year; her letter ("I have not come back to the hall, and the house is still open") was left with the keepers. After the Compact bound her at the Threshold, the keepers took the tithe road out of the mortal world and the Exile who holds the road, Vharn, let them stand in the Nether. | Beats 2 and 4; Lysenne's scenes; Vharn. **To confirm with the owner.** |
+| **Saint Vesper the Unlit** | `black_cathedral`, `blood_cathedral` | The saint of House Vesper's public church: a niche with no body in it ("Empty. By design."), named for the evening hour the first Vesper kept her lamp unlit. The church prays to the empty niche. | House Vesper (beat 5); the Quiet Rule is the vampire chain's own name (`chv_*`) and the rule the church teaches |
+| **The Quiet Rule** | the vampire chain `chv_*`; `black_cathedral`, `vesper_manor` | Already canon: the code House Vesper teaches newcomers (beat 5). The structures only quote it. | Existing |
+| **The Taken** | `werewolf_den` (the hoard) | Hunters whose gear the pack keeps with a plaque and gives back to their kin on request. | every pact is at -70 with the hunters (guide, factions) |
+
+**Pt-br names used in the notices:** Hoste (Host), Ancião (Elder), Penitentes (Penitents), Intendente (Quartermaster), Camareira (Chamberlain), Grão-Mestre (Grandmaster), Regente (Regent), Portão (Gate), Marechal (Marshal). A notice may not mix the two languages on screen.
+
+**Contradictions found and fixed in phase 6:** (1) Sergeant Tove spoke with Steinar as if awake; (2) "Ask Steinar what he is owed" and "Grey hoof-prints? Tell Steinar" now name the Regent; (3) the Frost Longhouse said Hrodulf was out hunting, but he is the awake boss of that hall: now "Hrodulf hears insults on Mondays"; (4) the vigil's nine candles against Aldric's 3,008; (5) "Warden Isak" wrote for two sites in two worlds (the Nether citadel's is now Warden Eskil); (6) a Portuguese line that said "Nobody saw it" with no English; (7) Mother Naamah "writes" while the Elders sleep: "writes in her sleep". Open questions for the owner: the Red Abbey's history; whether the Penitent Order is the Arcanum's school or a sect of it; whether the Elders of Gehena may be spoken of as awake at all.

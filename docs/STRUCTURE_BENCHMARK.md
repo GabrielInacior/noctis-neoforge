@@ -53,3 +53,31 @@ Same client, same flat world, same noon, same camera rules: a template is read f
 - Ours before and after use the same camera in the same spot (rooms of the castle kit; the before files come from commit 82b1d53b). Committed: `docs/gallery/struct-compare-ours-<room>.png` (hall, library, crypt, treasury, kitchen, cell, corridor, exterior).
 - Four-column sheets and `struct-compare-overview.png` (ours before | ours after | When Dungeons Arise | Dungeons and Taverns) are written to `docs/gallery/benchmark-local/`, which is git-ignored because they contain other mods' work. The owner can open them locally.
 - **Weak points, honestly.** (1) The after rooms are clearly fuller in the hall and library; the crypt, cell and treasury differ less, they are dark and the cell hall is still mostly a corridor of cages. (2) The other mods' pictures are unreliable: rooms were picked automatically from the biggest templates by what they contain, the camera is in a corner, and templates are placed alone, without the rest of their structure, their custom blocks (When Dungeons Arise uses its own) and entities (1.21.1 files are not run through the data fixer), so several of their shots are empty, dark or show a wall. Treat the numbers table above as the comparison and these shots as a rough look. A fair photo comparison needs rooms chosen by hand in each mod's own instance. (3) No natural-generation walk of the other mods was done.
+
+## After phase 6 (20/12/2026): the same script against eight foreign sets
+
+Same rules (`tools/structure_benchmark.py <label> <folder> --min-indoor 100`, per 1000 roofed standing cells, templates with at least 100 of them). The foreign sets are the ones already extracted in the scratch folder of the first benchmark (outside the repository, never committed): When Dungeons Arise 2.1.68, Dungeons and Taverns 6.2.0, YUNG's Better Dungeons 6.1.1, plus AdoraBuild, Dungeons Enhanced, Moog's Voyager Structures, The Lost Cities (the `tlc` set), Underground Worlds and Explorify. The `docs/gallery/benchmark-local` folder of the worktree holds only the contact sheets of the first benchmark, not templates.
+
+| set (templates with >= 100 indoor cells) | furnishing | soft decor | containers | story carriers | lights | bare share |
+|---|---|---|---|---|---|---|
+| **Noctis, 28 large buildings (phase 3 to 6 list)** | **355.9** | **274.7** | **6.8** | **62.2** | **78.3** | **21.6%** |
+| Noctis, whole data folder (651 of 898 templates) | 155.1 | 263.8 | 6.7 | 25.9 | 71.4 | 26.5% |
+| When Dungeons Arise (263) | 76.8 | 120.5 | 4.8 | 75.4 | 30.1 | 68.9% |
+| Moog's Voyager Structures (62) | 112.3 | 162.3 | 64.4 | 61.9 | 73.8 | 37.8% |
+| Underground Worlds (19) | 73.7 | 17.4 | 13.0 | 52.6 | 8.3 | 80.1% |
+| The Lost Cities set `tlc` (9) | 60.0 | 314.7 | 6.2 | 49.8 | 208.3 | 27.0% |
+| Dungeons Enhanced (10) | 128.9 | 493.6 | 56.6 | 29.0 | 42.3 | 53.7% |
+| AdoraBuild (19) | 64.0 | 266.7 | 22.8 | 27.2 | 37.0 | 40.6% |
+| Dungeons and Taverns (815) | 19.8 | 144.8 | 3.8 | 12.5 | 14.2 | 70.2% |
+| Explorify (20) | 15.4 | 40.5 | 10.2 | 0.0 | 25.1 | 88.7% |
+| YUNG's Better Dungeons (5) | 2.0 | 9.1 | 2.0 | 0.0 | 0.7 | 95.4% |
+
+Per large building (carriers per 1000, phase 5 end 480e9c04 to now): gunwarden_watchtower 34.5 to 45.5, thornhide_grove 42.8 to 62.4, vesper_manor 55.5 to 60.6, void_observatory 64.0 to 61.5 (the balcony adds indoor cells), sunken_cathedral 532 to 409 (only 139 and 181 indoor cells: the drowned nave is not counted), the other 22 unchanged. The three weakest large buildings by this measure now: crimson_castle 20.0 (far behind), gunwarden_watchtower 45.5 and dawn_chapel 52.5.
+
+Reading it honestly:
+
+- The metric is the same static, name-based count as before. It does not see lighting, silhouette, layout or whether a sign says anything. Phase 6 improved what the notices say and how rarely they repeat (see the CHANGELOG), which this table cannot measure; it moved the large-building figure only from 61.2 to 62.2.
+- On furnishing, soft decor and lights the large buildings stand well above every foreign set; the subset is made of single big buildings, so the comparison with sets of small corridors flatters us (the foreign sets pay for many thin shells: bare share 38 to 95% against 22%).
+- Story carriers are where we are still not ahead: When Dungeons Arise 75.4 against our 62.2 on the large buildings and 25.9 on the whole folder (the folder includes 247 small pieces, tiles and dungeon rooms). Moog's Voyager Structures (61.9) and ours are level.
+- Containers: Moog's (64.4), Dungeons Enhanced (56.6) and AdoraBuild (22.8) put many more chests and barrels per cell; ours is 6.8, level with WDA (4.8) and below those three. That is a deliberate choice (loot is placed by room), not a number to chase.
+- **Not done:** no in-game walk of any foreign structure, no new photographs of the foreign sets in this phase (the sheets of the first benchmark are untouched).

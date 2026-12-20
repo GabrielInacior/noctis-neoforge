@@ -62,7 +62,7 @@ BOOKS = [
          'Pediram que eu o largasse. Uma coisa pequena, um gesto, numa sala com um círculo dos antigos olhando. Olhei para o que segurava e entendi que, se o largasse, não poderia dizer que alguma vez o segurara.'),
         ('So I kept it, and they cast me out, and I have not regretted it for one hour. I have regretted it for a great many minutes, which is different, and which I will not discuss.',
          'Então o guardei, e eles me expulsaram, e não me arrependi nem por uma hora. Arrependi-me por muitos minutos, o que é diferente, e não vou discutir.')]),
-    ('gate', 'war', 'On the Gate', 'Warden Isak', [
+    ('gate', 'war', 'On the Gate', 'Warden Eskil', [
         ('We were the first keepers of it, and the Compact has forgotten that, which suits both parties. The Gate does not need to be defended. It needs to be remembered.',
          'Fomos os primeiros guardiões dele, e o Pacto esqueceu isso, o que convém aos dois lados. O Portão não precisa ser defendido. Precisa ser lembrado.')]),
     ('smith', 'store', 'The Smith\'s Complaint', 'Smith Orm', [

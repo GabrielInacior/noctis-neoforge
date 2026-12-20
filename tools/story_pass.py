@@ -6,7 +6,7 @@ A single template (a manor, a cathedral, a court, a palace) is dressed by castle
 finished template, finds every standing cell with a continuous wall behind it, decides what the room is for from the furniture round it (beds, shelves, altars, tables,
 weapons, coffins, chests), and hangs a notice from the profile's pool for that purpose, at eye height, four or more cells from the last one on the same storey. A few written
 books stand on lecterns against walls near the matching furniture. The profile is tools/rich_<id>.py: `LORE` (a dungeon_lore.Lore whose `notes` map a purpose to sign ids),
-and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `flooded=True` (a drowned structure: blood counts as air, no roof needed), `ymax` (highest standing cell), `book_boxes={book id: box}`; `posts=True` (or `'inside'`: only in enclosed rooms, for towers) also stands signs on the ground beside posts, tent poles and logs
+and `STORY = dict(notes=N, books=[(book id, purpose)], wood='dark_oak', gap=4, seed=0, posts=False)`; `shelves=N` (two-high bookshelf stacks against free walls), `organic=True` (a hollow tree: moss, grass and dirt floors count where the cell is enclosed by walls on three sides and roofed), `flooded=True` (a drowned structure: blood counts as air, no roof needed), `ymax` (highest standing cell), `book_boxes={book id: box}`; `posts=True` (or `'inside'`: only in enclosed rooms, for towers) also stands signs on the ground beside posts, tent poles and logs
 (open camps and groves have no walls to hang a notice on).
 
 Idempotent: every earlier sign or lectern whose text keys start with `noctis.misc.<id>.` is removed first. Nothing but air cells and the profile's own earlier blocks are touched;
@@ -37,8 +37,42 @@ PURPOSE = {
     'crypt': re.compile(r'(coffin|sarcophagus|skull|bone|gravestone|ossuary|urn|mortuary)'),
     'feast': re.compile(r'(table|chair|settle|stool|fireplace|campfire|smoker|cauldron|brazier|harpsichord|piano|tea)'),
 }
+GENERAL = ('war', 'feast', 'study', 'store')            # purposes whose notices read well in a room with no furniture of its own
 OUTDOOR_FLOOR = re.compile(r'^(grass_block|dirt|podzol|coarse_dirt|rooted_dirt|mud|moss_block|gravel|sand|red_sand|mycelium|snow|snow_block|.*_leaves)$')
 SOLIDISH = re.compile(r'(glass|pane|bars|door|trapdoor|fence|gate|ladder|vine|lantern|chain|banner|sign|torch|candle|carpet)')
+
+
+SHELF_FILE = HERE / 'story_shelves.json'      # {structure id: [[x, y, z], ...]}: the cells of the bookshelves this pass placed, so a rerun removes them first
+
+
+def _connected(cells, allowed):
+    """True when every cell of `cells` reaches the others through `allowed` (4-neighbour steps)."""
+    cells = list(cells)
+    seen, todo = {cells[0]}, [cells[0]]
+    while todo:
+        a, b = todo.pop()
+        for n in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if n in allowed and n not in seen:
+                seen.add(n)
+                todo.append(n)
+    return all(c in seen for c in cells)
+
+
+def _shelf_cells(sid):
+    import json
+    return json.loads(SHELF_FILE.read_text(encoding='utf-8')).get(sid, []) if SHELF_FILE.exists() else []
+
+
+def _save_shelf_cells(sid, cells):
+    import json
+    if not cells and not SHELF_FILE.exists():
+        return
+    d = json.loads(SHELF_FILE.read_text(encoding='utf-8')) if SHELF_FILE.exists() else {}
+    if cells:
+        d[sid] = [list(c) for c in cells]
+    else:
+        d.pop(sid, None)
+    SHELF_FILE.write_text(json.dumps(d, indent=1, sort_keys=True) + '\n', encoding='utf-8')
 
 
 def profile(sid):
@@ -125,7 +159,7 @@ def passable(g, p):
     return airy(g, p) or (n is not None and n.endswith('carpet'))
 
 
-def analyse(g, sx, sy, sz):
+def analyse(g, sx, sy, sz, organic=False):
     """(purpose map {(x, y, z): purpose}, standing cells with a wall behind: [(x, y, z, facing)])."""
     furn = {k: [] for k in PURPOSE}
     for p, s in g.b.items():
@@ -138,7 +172,9 @@ def analyse(g, sx, sy, sz):
     for x in range(1, sx - 1):
         for z in range(1, sz - 1):
             for y in range(1, sy - 5):
-                if not passable(g, (x, y, z)) or not (wallblock(g, (x, y - 1, z)) or (g.name((x, y - 1, z)) or '').endswith('_slab')) or g.name((x, y - 1, z)) is None or OUTDOOR_FLOOR.search(g.name((x, y - 1, z))):
+                fl = g.name((x, y - 1, z))
+                floor_ok = fl is not None and (wallblock(g, (x, y - 1, z)) or fl.endswith('_slab') or (organic and bool(OUTDOOR_FLOOR.search(fl)) and not fl.endswith('leaves') and _enclosed(g, x, y, z, reach=6)))
+                if not passable(g, (x, y, z)) or not floor_ok or (fl and OUTDOOR_FLOOR.search(fl) and not organic):
                     continue
                 if not (airy(g, (x, y + 1, z)) and airy(g, (x, y + 2, z))):
                     continue
@@ -150,7 +186,8 @@ def analyse(g, sx, sy, sz):
                     if not (wallblock(g, (bx, y, bz)) and wallblock(g, (bx, y + 1, bz))):
                         continue
                     fx, fz = x + dx, z + dz
-                    if not (passable(g, (fx, y, fz)) and (wallblock(g, (fx, y - 1, fz)) or (g.name((fx, y - 1, fz)) or '').endswith('_slab'))):
+                    ffl = g.name((fx, y - 1, fz)) or ''
+                    if not (passable(g, (fx, y, fz)) and (wallblock(g, (fx, y - 1, fz)) or ffl.endswith('_slab') or (organic and bool(OUTDOOR_FLOOR.search(ffl)) and not ffl.endswith('leaves')))):
                         continue
                     ok = True                            # a notice beside a doorway frame is fine: the block behind it is a wall cube at both heights
                     if ok:
@@ -220,11 +257,18 @@ def apply(sid, quiet=False):
     import nbtlib as nb
     f = nb.load(path)
     removed = strip_old(f, lore.prefix)
+    old_shelves = {tuple(c) for c in _shelf_cells(sid)}
+    if old_shelves:                                                 # the bookshelves of the last run (tracked in story_shelves.json) go back to air
+        air_i = next(i for i, c in enumerate(f['palette']) if str(c['Name']) == 'minecraft:air')
+        shelf_i = next((i for i, c in enumerate(f['palette']) if str(c['Name']) == 'minecraft:bookshelf'), None)
+        for b in f['blocks']:
+            if tuple(int(v) for v in b['pos']) in old_shelves and shelf_i is not None and int(b['state']) == shelf_i:
+                b['state'] = Int(air_i)
     GD.save(f, path)
     size, pal, blocks = sgrid.load(path)
     sx, sy, sz = size
     g = L.Grid(size, pal, blocks)
-    furn, cells = analyse(g, sx, sy, sz)
+    furn, cells = analyse(g, sx, sy, sz, organic=bool(st.get('organic')))
     # only where a player can walk: the audit's own reachability fill (steps, stairs, ladders) from the open-sky ground
     ymax = st.get('ymax')                                         # a drowned nave: notices only where a visitor reads them (floor level)
     if ymax is not None:
@@ -251,7 +295,6 @@ def apply(sid, quiet=False):
     gap = st.get('gap', 4)
     wood = st.get('wood', 'dark_oak')
     placed, taken = [], set()
-    decks = {}
     where = {}
     want = st.get('notes', 40)
     books = list(st.get('books', []))
@@ -272,6 +315,30 @@ def apply(sid, quiet=False):
             edits.append(((x, y, z), ('minecraft:lectern', {'facing': fc, 'has_book': 'true', 'powered': 'false'}), lectern_nbt(title, author, lore.book_keys(bid))))
             placed.append((x, y, z))
             break
+    # bookshelf stacks (`shelves=N` in STORY): two-high shelves against a wall in a room that has none, never beside a door, stair, ladder or chest and never in a narrow place,
+    # at least four cells apart; a stack is a story carrier like a sign (the benchmark counts bookshelves)
+    nshelf, shelves = st.get('shelves', 0), []
+    BLOCKERS = re.compile(r'(door|stairs|ladder|trapdoor|chest|barrel|gate|furnace|lectern|sign)')
+    for x, y, z, fc in cells:
+        if len(shelves) >= nshelf:
+            break
+        if (x, y, z) in taken or any(abs(x - a) + abs(z - c) < 3 and abs(y - b) <= 3 for a, b, c in shelves + placed):
+            continue
+        if not (airy(g, (x, y + 1, z)) and airy(g, (x, y + 2, z))):
+            continue
+        near = [g.name((x + dx, y + dy, z + dz)) or '' for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)]
+        if any(BLOCKERS.search(n) for n in near):
+            continue
+        win = {(a, b) for a in range(x - 3, x + 4) for b in range(z - 3, z + 4) if passable(g, (a, y, b)) and passable(g, (a, y + 1, b))}
+        ring = [c for c in win if max(abs(c[0] - x), abs(c[1] - z)) == 1 and c != (x, z)]
+        rest = {c for c in win if c != (x, z)}
+        if len(ring) < 3 or not _connected(ring, rest):
+            continue                                                   # a shelf that would cut the walkable cells round it into two parts (a passage, a landing) stays out
+        shelves.append((x, y, z))
+        taken.add((x, y, z))
+        taken.add((x, y + 1, z))
+        edits.append(((x, y, z), ('minecraft:bookshelf', {}), None))
+        edits.append(((x, y + 1, z), ('minecraft:bookshelf', {}), None))
     nsign = 0
     for kind, lst in (('wall', cells), ('post', posts)):
         for x, y, z, fc in lst:
@@ -283,15 +350,14 @@ def apply(sid, quiet=False):
                 continue
             purpose = purpose_at(furn, x, y, z)
             ids = list(lore.notes.get(purpose) or lore.notes.get('hall') or next(iter(lore.notes.values())))
-            if len(ids) < 5:                                        # a purpose with few notices borrows the hall's, so a room does not repeat itself
-                ids += [i for i in lore.notes.get('hall', ()) if i not in ids]
-            deck = decks.setdefault(purpose, [])
-            if not deck:
-                deck.extend(ids)
-                rng.shuffle(deck)
-            # the first text of the shuffled deck that does not already hang within 14 cells (the same notice twice in one room reads as a mistake)
-            pick = next((i for i, c in enumerate(deck) if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))), 0)
-            sid_ = deck.pop(pick)
+            ids += [i for i in lore.notes.get('hall', ()) if i not in ids]          # the building's general voice is always in the pool of a room
+            if purpose == 'hall':                                                   # no furniture nearby: a corridor or a yard takes the general notices of the whole building
+                ids += [i for p in GENERAL for i in lore.notes.get(p, ()) if i not in ids]
+            # the least used text of the pool that does not already hang within 14 cells (the same notice twice in one room reads as a mistake); ties are shuffled
+            near = [c for c in ids if not any(abs(x - a) + abs(z - d) < 14 and abs(y - b) <= 3 for a, b, d in where.get(c, ()))]
+            near = near or ids
+            low = min(len(where.get(c, ())) for c in near)
+            sid_ = rng.choice([c for c in near if len(where.get(c, ())) == low])
             where.setdefault(sid_, []).append((x, y, z))
             placed.append((x, y, z))
             taken.add((x, y, z))
@@ -301,6 +367,7 @@ def apply(sid, quiet=False):
                 taken.add((x, y + 1, z))
                 edits.append(((x, y, z), (f'minecraft:{wood}_sign', {'rotation': str(fc), 'waterlogged': 'false'}), sign_nbt(lore.sign_keys(sid_))))
             nsign += 1
+    _save_shelf_cells(sid, [(x, y + k, z) for x, y, z in shelves for k in (0, 1)])
     f = nb.load(path)
     palette = f['palette']
     index = {}
@@ -308,7 +375,7 @@ def apply(sid, quiet=False):
         index.setdefault(GD.state_key(c), i)
     by_pos = {tuple(int(v) for v in b['pos']): b for b in f['blocks']}
     for pos, (name, props), nbt in edits:
-        key = name.replace('minecraft:', '') + '|' + ','.join(f'{k}={v}' for k, v in props.items())
+        key = name.replace('minecraft:', '') + (('|' + ','.join(f'{k}={v}' for k, v in props.items())) if props else '')
         if key not in index:
             palette.append(GD.state_compound(key))
             index[key] = len(palette) - 1
@@ -318,10 +385,13 @@ def apply(sid, quiet=False):
             f['blocks'].append(b)
             by_pos[pos] = b
         b['state'] = Int(index[key])
-        b['nbt'] = nbt
+        if nbt is not None:
+            b['nbt'] = nbt
+        elif 'nbt' in b:
+            del b['nbt']
     GD.save(f, path)
     if not quiet:
-        print(f'{sid:22s} removed {removed:3d} earlier, hung {nsign} notices and {len(books)} lecterns ({len(cells)} of {n_all} wall cells reachable)')
+        print(f'{sid:22s} removed {removed:3d} earlier, hung {nsign} notices, {len(books)} lecterns and {len(shelves)} shelf stacks ({len(cells)} of {n_all} wall cells reachable)')
     return nsign
 
 

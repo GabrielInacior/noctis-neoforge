@@ -53,5 +53,14 @@ BOOKS = [
     ('watch', 'war', 'The Night Watch Log', 'Gunner Tam', [
         ('Third watch. A shape at the treeline, moving slowly, not hunting. I put the sights on it and I did not know what it was and I did not fire. Reed said that was the correct night.',
          'Terceiro turno. Uma forma na linha das árvores, movendo-se devagar, sem caçar. Pus a mira nela e não soube o que era e não atirei. Reed disse que foi a noite certa.')]),
+    ('wind', 'study', 'The Wind Book', 'Gunner Tam', [
+        ('Wind from the north, light, steady. Reed taught me to read it on the grass before the flag: grass tells you first, the flag tells you after, and a man tells you last. I write down all three and trust the first.',
+         'Vento do norte, leve, constante. Reed me ensinou a lê-lo na grama antes da bandeira: a grama avisa primeiro, a bandeira depois, e o homem por último. Anoto os três e confio no primeiro.')]),
+    ('range', 'war', 'Range Cards', 'Marshal Dorcas Reed', [
+        ('Eighty paces to the stump, one hundred and forty to the ford, two hundred to the dead pine. Past that I do not guess. A thing that is farther than the dead pine is not my business tonight.',
+         'Oitenta passos até o toco, cento e quarenta até o vau, duzentos até o pinheiro morto. Além disso não adivinho. O que está além do pinheiro morto não é assunto meu esta noite.')]),
+    ('powder', 'store', 'The Powder Count', 'Gunner Tam', [
+        ('Powder, eleven kegs, dry. Silver balls, thirty-one, counted in front of Reed, who then counted them again without looking at me. That is not distrust. That is how she says she is paying attention.',
+         'Pólvora, onze barris, seca. Balas de prata, trinta e uma, contadas na frente de Reed, que depois as contou de novo sem olhar para mim. Isso não é desconfiança. É como ela diz que está prestando atenção.')]),
 ]
-LORE, STORY = build(SID, NOTES, BOOKS, notes=64, wood='spruce', gap=2, seed=9, posts='inside')
+LORE, STORY = build(SID, NOTES, BOOKS, notes=64, wood='spruce', gap=1, seed=9, posts='inside', shelves=18)

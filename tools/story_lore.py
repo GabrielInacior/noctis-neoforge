@@ -96,6 +96,12 @@ def balanced(text, n):
 
 
 def build(sid, table, books, **story):
+    import lore_phase6                                      # phase 6: more distinct notices per structure (tools/lore_phase6.py, lore_phase6b.py)
+    table = {k: list(v) for k, v in table.items()}
+    for purpose, rows in lore_phase6.extra(sid).items():
+        for r in rows:
+            en, pt = r.split('|')
+            table.setdefault(purpose, []).append((en.split('/'), pt.split('/')))
     signs, by_purpose = {}, {}
     for purpose, items in table.items():
         for i, (en, pt) in enumerate(items):
