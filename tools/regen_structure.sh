@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate one or more dungeon-class structures with the full post chain (docs/INTERIORS_STRUCTURES.md, thirteenth batch).
 #   bash tools/regen_structure.sh crimson_castle [plague_asylum ...]
-# Order: generator (shell + rooms), chandeliers, lints and repairs, then the passes that rewrite structure JSON (spacing, realms, grounding), then the checks.
+# Order: generator (shell + rooms), chandeliers, lints and repairs, then the passes that rewrite structure JSON (spacing, realms, grounding, waterproof), then the checks.
 set -e
 cd "$(dirname "$0")/.."
 for id in "$@"; do
@@ -16,6 +16,7 @@ done
 python tools/spacing.py
 python tools/realms.py
 python tools/grounding.py > /dev/null
+python tools/waterproof.py
 for id in "$@"; do
   python tools/structure_lint.py "$id" | tail -12
   python tools/audit_structures.py "$id" | tail -8

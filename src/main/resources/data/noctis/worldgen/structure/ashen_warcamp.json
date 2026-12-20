@@ -21,5 +21,6 @@
     "quantile": 0.5,
     "layer": 11,
     "dry": true
-  }
+  },
+  "liquid_settings": "ignore_waterlogging"
 }
