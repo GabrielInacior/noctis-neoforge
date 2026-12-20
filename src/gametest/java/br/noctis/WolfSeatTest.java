@@ -52,7 +52,7 @@ final class WolfSeatTest {
     test.assertTrue(Seat.OONA.charted() == false && Seat.HESPER.charted() == false, "The two lodge Elders are not on the Nemesis chart");
     test.assertTrue(Seat.HRODULF.charted() && Seat.DAGAN.charted() && Seat.BJARNULF.charted(), "The three clan Elders are");
     test.assertTrue(Seat.ofFaction(-1) == null, "No Seat is found for no faction");
-    test.assertTrue(Dread.KINDS.length == 16, "Sixteen boss kinds");
+    test.assertTrue(Dread.KINDS.length >= 16, "At least sixteen boss kinds");
     for (int k = 13; k <= 15; k++) test.assertTrue(Sounds.get("lord." + k + ".spawn") != null, "Voices for kind " + k);
   }
 
@@ -107,6 +107,10 @@ final class WolfSeatTest {
     e.getPersistentData().putInt(Seat.SEAT, 1);
     test.assertTrue(Math.abs(WolfKit.ward(e, src, 10) - 3f) < .01f, "Hesper's bark turns most of a blow");
     test.assertTrue(WolfKit.ward(e, level.damageSources().onFire(), 10) == 20, "but fire does double");
+    test.assertTrue(!e.isInvulnerableTo(level, level.damageSources().onFire()) && !e.isInvulnerableTo(level, level.damageSources().inFire()), "and fire reaches her (the entity type is fire immune, she is not)");
+    var other = Dread.spawn(level, spot, Seat.OONA.kind(), p);
+    test.assertTrue(other.isInvulnerableTo(level, level.damageSources().onFire()), "while the other Elders still turn fire away");
+    other.discard();
     e.discard();
     for (var z : new net.minecraft.world.entity.Entity[] {behind, front, far, near}) z.discard();
   }

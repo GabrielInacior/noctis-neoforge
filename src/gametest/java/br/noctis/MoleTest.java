@@ -180,7 +180,7 @@ final class MoleTest {
     test.assertTrue(Mole.cannotOrder(prince, owner, Mole.STAND) != null, "Only the head of a clan gives orders");
     prince.rank = 6;
     test.assertTrue(Mole.cannotOrder(prince, owner, Mole.STAND) == null && Mole.cannotOrder(prince, owner, Mole.OPEN) == null, "A loyal Prince takes both Orders");
-    prince.faction = 2;
+    prince.faction = 99; // every real House has a Seat since Phase 6
     test.assertTrue(Mole.cannotOrder(prince, owner, Mole.OPEN) != null && Mole.cannotOrder(prince, owner, Mole.STAND) == null, "Only a House with a Seat can open one");
     prince.faction = Seat.FACTION;
     prince.loyalty = 30;

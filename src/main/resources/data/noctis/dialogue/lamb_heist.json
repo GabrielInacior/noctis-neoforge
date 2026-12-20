@@ -1,0 +1,43 @@
+{
+ "id": "lamb_heist",
+ "nodes": {
+  "blanket": {
+   "end": true,
+   "line": "noctis.dlg.lamb_heist.blanket"
+  },
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.lamb_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.lamb_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.lamb_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.lamb_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "blanket",
+     "text": "noctis.dlg.lamb_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "lamb",
+ "tags": [
+  "char:lamb",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

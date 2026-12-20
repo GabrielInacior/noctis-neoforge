@@ -60,6 +60,9 @@ final class Fx {
       case "boss_oona" -> "azure";
       case "boss_dagan" -> "ember";
       case "boss_hesper" -> "verdant";
+      case "boss_dorcas" -> "ember";
+      case "boss_quell" -> "azure";
+      case "boss_lamb" -> "iron";
       default -> "violet";
     };
   }

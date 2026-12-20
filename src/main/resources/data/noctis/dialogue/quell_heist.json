@@ -1,0 +1,44 @@
+{
+ "id": "quell_heist",
+ "nodes": {
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.quell_heist.lift"
+  },
+  "mark": {
+   "end": true,
+   "line": "noctis.dlg.quell_heist.mark"
+  },
+  "start": {
+   "line": "noctis.dlg.quell_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.quell_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.quell_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "mark",
+     "text": "noctis.dlg.quell_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "quell",
+ "tags": [
+  "char:quell",
+  "faction:penitent",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

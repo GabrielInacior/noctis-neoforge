@@ -141,7 +141,9 @@ final class SeatTest {
     Seat.apply(p, "bond:vesper:1");
     test.assertTrue(Compact.bond(p, 0) == 1, "bond: twice does nothing more");
     test.assertTrue(!Seat.apply(p, "bond:strigoi:1") && Compact.bond(p, 1) == 1 && Quests.flag(p, "compact_strigoi_bond1"), "bond: of another Elder's line works as well since Phase 4");
-    test.assertTrue(!Seat.apply(p, "bond:dawn:1") && Compact.bond(p, 8) == 0, "bond: of a line that has no Seat is ignored");
+    test.assertTrue(!Seat.apply(p, "bond:nobody:1") && Compact.bond(p, 8) == 0, "bond: of a line that does not exist is ignored");
+    test.assertTrue(!Seat.apply(p, "bond:dawn:1") && Compact.bond(p, 8) == 1 && Quests.flag(p, "compact_dawn_bond1"), "bond: of a hunter line works too since Phase 6");
+    data.remove("bonds");
     test.assertTrue(Seat.apply(p, "fight"), "fight: tells the caller to draw");
     test.assertTrue(!Seat.apply(p, "conscience:+1") && !Seat.apply(p, "rumour:x"), "Effects of the residents are ignored");
     data.remove("bonds");

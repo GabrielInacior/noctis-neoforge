@@ -1767,6 +1767,12 @@ def _elder(kind):
         f_lo, f_hi, vow, rough, shift = 82, 130, ['o', 'a', 'o'], .7, .8
     elif kind == 15:   # Hesper: wide and slow as wood creaking, a voice with a long grain
         f_lo, f_hi, vow, rough, shift = 70, 112, ['u', 'o', 'u'], .45, .72
+    elif kind == 16:   # Dorcas: dry and level, a low drawl with the dust still in it
+        f_lo, f_hi, vow, rough, shift = 120, 175, ['o', 'a', 'o'], .5, .92
+    elif kind == 17:   # Quell: precise and bright, every vowel placed, a faint ring of glass behind it
+        f_lo, f_hi, vow, rough, shift = 210, 330, ['i', 'e', 'i'], .08, 1.1
+    elif kind == 18:   # Lamb: ordinary, soft and close, a voice that does not carry and is not meant to
+        f_lo, f_hi, vow, rough, shift = 150, 210, ['o', 'u', 'o'], .12, 1.0
     else:
         f_lo, f_hi, vow, rough, shift = 58, 92, ['a', 'o', 'u'], .35, .7
 
@@ -1777,6 +1783,12 @@ def _elder(kind):
             place(out, nz(bp(noise(.35), 1800, 3) * env(.35, [(0, 0), (.02, 1), (.35, 0)])), d * .3, .5)   # a jaw clicks
         elif kind == 15:
             place(out, nz(bp(noise(.9), 300, 2) * env(.9, [(0, 0), (.1, 1), (.9, 0)])), d * .25, .7)       # a bough groans
+        elif kind == 16:
+            place(out, nz(bp(noise(.18), 2600, 3) * env(.18, [(0, 0), (.01, 1), (.18, 0)])), d * .3, .6)   # a lever is worked
+        elif kind == 17:
+            place(out, nz(chime(hz('C6'), 1.2, .9)), d * .2, .4)
+        elif kind == 18:
+            place(out, nz(chime(hz('E7'), .6, .6)), d * .35, .35)   # a whistle, one note, very far
         elif kind == 10:
             place(out, nz(bp(noise(.5), 700, 3) * env(.5, [(0, 0), (.03, 1), (.5, 0)])), d * .3, .7)   # a board creaks
         elif kind == 11:
@@ -1822,6 +1834,7 @@ def _elder(kind):
 
 _L10, _L11, _L12 = _elder(10), _elder(11), _elder(12)
 _L13, _L14, _L15 = _elder(13), _elder(14), _elder(15)
+_L16, _L17, _L18 = _elder(16), _elder(17), _elder(18)
 
 
 
@@ -1893,7 +1906,7 @@ SOUNDS = {
     'lord.9.spawn': (lord9_spawn, 1, 'shot'), 'lord.9.ambient': (lord9_ambient, 1, 'shot'), 'lord.9.hurt': (lord9_hurt, 1, 'shot'),
     'lord.9.death': (lord9_death, 1, 'shot'), 'lord.9.warning': (lord9_warning, 1, 'shot'),
 }
-for _k, _fns in ((10, _L10), (11, _L11), (12, _L12), (13, _L13), (14, _L14), (15, _L15)):
+for _k, _fns in ((10, _L10), (11, _L11), (12, _L12), (13, _L13), (14, _L14), (15, _L15), (16, _L16), (17, _L17), (18, _L18)):
     for _n, _f in zip(('spawn', 'ambient', 'hurt', 'death', 'warning'), _fns):
         SOUNDS['lord.%d.%s' % (_k, _n)] = (_f, 1, 'shot')
 
@@ -1956,7 +1969,7 @@ SUBTITLES = {
     'lord.9.hurt': 'Jarl Bjarnulf, Elder of Bjornheim recoils', 'lord.9.death': 'Jarl Bjarnulf, Elder of Bjornheim falls',
     'lord.9.warning': 'Jarl Bjarnulf, Elder of Bjornheim prepares an attack',
 }
-for _k, _who in ((10, 'Baba Rada'), (11, 'Mother Naamah'), (12, 'Steinar Unpaid'), (13, 'Oona Who Answers'), (14, 'Dagan the Lean'), (15, 'Hesper Rootbound')):
+for _k, _who in ((10, 'Baba Rada'), (11, 'Mother Naamah'), (12, 'Steinar Unpaid'), (13, 'Oona Who Answers'), (14, 'Dagan the Lean'), (15, 'Hesper Rootbound'), (16, 'Marshal Dorcas Reed'), (17, 'Magister Quell'), (18, 'Mister Lamb')):
     for _n, _t in (('spawn', 'wakes'), ('ambient', 'mutters'), ('hurt', 'recoils'), ('death', 'falls'), ('warning', 'prepares an attack')):
         SUBTITLES['lord.%d.%s' % (_k, _n)] = '%s %s' % (_who, _t)
 # Per-event loudness ceilings (dB RMS) for events that must sit at the level of their nearest neighbours:

@@ -1,0 +1,43 @@
+{
+ "id": "dorcas_heist",
+ "nodes": {
+  "flowers": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_heist.flowers"
+  },
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.dorcas_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.dorcas_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.dorcas_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.dorcas_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "flowers",
+     "text": "noctis.dlg.dorcas_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "dorcas",
+ "tags": [
+  "char:dorcas",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

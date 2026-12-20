@@ -1,12 +1,8 @@
 # Scenes no code path opens yet (tools/dialogue_check.py --reach). Shrink this list as each is wired; never grow it.
-aldric_audience
 aldric_post
-aldric_pre
 amends
 audience_prince
-bjarnulf_audience
 bjarnulf_post
-bjarnulf_pre
 chapter_oath
 chh_4
 chv_3
@@ -26,24 +22,15 @@ chw_7
 chw_7a
 chw_7b
 defence_warning
-double_1
-double_2
-double_3a
-double_3b
 drunk_1
 drunk_2
 drunk_3
 drunk_4a
 drunk_4b
 fenrath_pre
-ferryman_1
-ferryman_2
-ferryman_3
 funeral
 gorged_pre
-hrodulf_audience
 hrodulf_post
-hrodulf_pre
 hunt_offer
 hunt_report
 ilyra_leave
@@ -59,9 +46,6 @@ mercy_at_the_stake
 morrow_leave
 morrow_post
 morrow_pre
-mothkeeper_1
-mothkeeper_2
-mothkeeper_3
 nyx_leave
 nyx_post
 nyx_pre
@@ -82,7 +66,6 @@ seraph_pre
 skoll_leave
 skoll_post
 skoll_pre
-stag_1
 succession
 supply_offer
 topic_nemesis

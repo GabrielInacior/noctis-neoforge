@@ -1,0 +1,45 @@
+{
+ "id": "aldric_heist",
+ "nodes": {
+  "candle": {
+   "end": true,
+   "line": "noctis.dlg.aldric_heist.candle"
+  },
+  "lift": {
+   "end": true,
+   "line": "noctis.dlg.aldric_heist.lift"
+  },
+  "start": {
+   "line": "noctis.dlg.aldric_heist.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.aldric_heist.start.o1.confirm",
+     "do": [
+      "heist"
+     ],
+     "go": "lift",
+     "text": "noctis.dlg.aldric_heist.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "esteem:dawn:+2",
+      "conscience:+1"
+     ],
+     "go": "candle",
+     "text": "noctis.dlg.aldric_heist.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "aldric",
+ "tags": [
+  "char:aldric",
+  "faction:dawn",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

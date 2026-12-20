@@ -85,7 +85,16 @@ final class Seat {
   static final Spec DAGAN = new Spec(6, 6, 14, "dagan", T.n("Dagan the Lean"), 45);
   static final Spec HESPER = new Spec(7, -1, 15, "hesper", T.n("Hesper Rootbound"), 60);
   static final Spec BJARNULF = new Spec(12, 8, 9, "bjarnulf", T.n("Jarl Bjarnulf"), 18);
-  static final Spec[] ALL = {MAREN, RADA, NAAMAH, STEINAR, HRODULF, OONA, DAGAN, HESPER, BJARNULF};
+  /**
+   * The four Elders of the hunters (Phase 6, WORLD_MAP section 6). Aldric holds the Dawn Order's chapel and is on the chart (faction 2);
+   * Quell's Arcanum is the Penitent Order's school and he is on the chart through it (faction 7); Dorcas and Lamb have no clan on the
+   * chart: the Gunwardens and the Nightblades are lodges, as Oona's and Hesper's are, with a Court raised on the spot.
+   */
+  static final Spec ALDRIC = new Spec(8, 2, 3, "aldric", T.n("Grandmaster Aldric"), 18);
+  static final Spec DORCAS = new Spec(9, -1, 16, "dorcas", T.n("Marshal Dorcas Reed"), 35);
+  static final Spec QUELL = new Spec(10, 7, 17, "quell", T.n("Magister Quell"), 50);
+  static final Spec LAMB = new Spec(11, -1, 18, "lamb", T.n("Mister Lamb"), 65);
+  static final Spec[] ALL = {MAREN, RADA, NAAMAH, STEINAR, HRODULF, OONA, DAGAN, HESPER, BJARNULF, ALDRIC, DORCAS, QUELL, LAMB};
   /** Maren's own constants, which the older code and the tests still use. */
   static final int KIND = MAREN.kind(), LINE = MAREN.line(), FACTION = MAREN.faction();
 
@@ -319,7 +328,7 @@ final class Seat {
     int i = 0;
     var names = new java.util.ArrayList<String>();
     // the lodges of Oona and Hesper have no clan on the chart: their Court is raised on the spot
-    if (!s.charted()) names.addAll(WolfKit.raise(l, b, s));
+    if (!s.charted()) names.addAll(s.pact() == 3 ? HunterKit.raise(l, b, s) : WolfKit.raise(l, b, s));
     for (var rec : s.charted() ? pickCourt(d, s.faction()) : List.<Rec>of()) {
       var at = spot(l, b.blockPosition(), i++);
       var body = NemesisBody.find(l.getServer(), rec);
@@ -362,7 +371,7 @@ final class Seat {
 
   /** As above, with the blow's source: the wolves' wards care who struck and from where ({@link WolfKit#ward}). */
   static float ward(Dread.Boss b, net.minecraft.world.damagesource.DamageSource source, float damage) {
-    return SeatKit.ward(b, WolfKit.ward(b, source, damage));
+    return SeatKit.ward(b, HunterKit.ward(b, source, WolfKit.ward(b, source, damage)));
   }
 
   // ------------------------------------------------------------------ the Elder falls
@@ -449,6 +458,10 @@ final class Seat {
       case "dagan" -> "Dagan";
       case "hesper" -> "Hesper";
       case "bjarnulf" -> "Bjarnulf";
+      case "aldric" -> "Aldric";
+      case "dorcas" -> "Dorcas";
+      case "quell" -> "Quell";
+      case "lamb" -> "Lamb";
       default -> "Maren";
     };
   }

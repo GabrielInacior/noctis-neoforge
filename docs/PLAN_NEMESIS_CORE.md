@@ -165,11 +165,15 @@ Built: the Verdict for the four vampire Elders with its three answers and their 
 
 ### Phase 5 status (19/12/2026): the five wolf Seats are built; the world around them is not
 
-Built: Seat specs, wards, Court, lull, attacks, rigs, voices, eggs, Tesserae, heirlooms, passives, dialogue and Verdicts for Hrodulf, Oona, Dagan, Hesper and Bjarnulf; the wolf Corona; lair markers placed by `LimiarSeats` in the realms structures without editing them; `WolfSeatTest`. Deviations: Oona and Hesper are lodge Elders with no chart faction (the plan said `NemesisData.F`; the chart has no row for them, so their Court is local and Betray is a lull). Not built: the place scenes hook (REACH_PLACE), a wolf Vault room check in a client, faction home realm and mission filter (row 7), tags and spacing (done by the realms branch).
+Built: Seat specs, wards, Court, lull, attacks, rigs, voices, eggs, Tesserae, heirlooms, passives, dialogue and Verdicts for Hrodulf, Oona, Dagan, Hesper and Bjarnulf; the wolf Corona; lair markers placed by `LodgeSeats (was LimiarSeats)` in the realms structures without editing them; `WolfSeatTest`. Deviations: Oona and Hesper are lodge Elders with no chart faction (the plan said `NemesisData.F`; the chart has no row for them, so their Court is local and Betray is a lull). Not built: the place scenes hook (REACH_PLACE), a wolf Vault room check in a client, faction home realm and mission filter (row 7), tags and spacing (done by the realms branch).
 
 ### Phase 6: the hunter frontier
 
 Penitent Order in the Overworld (row 2), Quell's body and Seat, lodges for Gunwarden and Nightblade, Dorcas and Lamb Seats, the crusade currency, the hunter Verdicts and the cruciform Vault. Same files as Phase 5 with hunter data.
+
+### Phase 6 status (19/12/2026): the four hunter Seats are built
+
+Built: Aldric (kind 3), Dorcas (16), Quell (17) and Lamb (18) as Seats with wards (`HunterKit`), three new attacks, rigs, voices, eggs, Tesserae, heirlooms, passives, dialogue (audience, pre, heist, four Verdicts) and the hunter Corona; the lodge markers of the three hunter structures by `LodgeSeats` (verified in a natural world); `HunterSeatTest`. Done with it: the Limiar place scenes (`REACH_PLACE`), the Phase 5 rig and portrait fixes. Deviations: the Gunwardens and the Nightblades have no clan on the chart (lodge Elders with a lull, like Oona and Hesper), so the crusade currency and the "Penitent Order in the Overworld (row 2)" item were not needed for the Seats; the cruciform Vault was not built (the Vault is round for every pact). Not built: the Seats' own arena rooms (they fight where the structure stands), a Guide page per Elder, the post-fight scenes of Aldric and Bjarnulf.
 
 ### Phase 7: tune and close
 

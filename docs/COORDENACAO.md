@@ -1,5 +1,12 @@
 # Diário compartilhado de Noctis
 
+## 19/12/2026 · Claude (worktree lore6) · Compacto, Fase 6: os Assentos dos caçadores (+ resto da Fase 5)
+
+- **O que**: `HunterKit` (guardas de Aldric, Dorcas, Quell e Lamb; três ataques novos; Corte local de Vigias (Dorcas) e Sentinelas (Quell, Lamb)), `Seat`/`SeatText`/`Kin`/`Compact`/`Foundry`/`Eggs`/`Sounds` com os quatro caçadores, três Dread novos (Dorcas, Quell, Lamb) com rigs, vozes e ovos, `LimiarSeats` renomeada para `LodgeSeats` (agora também as três estruturas dos caçadores), cenas `scenes_elder_hunters.py` e quatro Veredictos, `HunterSeatTest`. Resto da Fase 5: cenas de lugar do Limiar ligadas (`REACH_PLACE`), partes soltas dos rigs de Oona/Dagan/Hesper, faixa de chefe do Nemesis, retratos de diálogo, `Compact.ELDERS[12]`.
+- **Por quê**: o Compacto dos caçadores precisava de Anciãos jogáveis para a Corona de quatro ser possível; cada um ganhou regra de luta e caminho de amizade próprios.
+- **Rede**: nenhuma mudança (versão do registrador igual). **Reproduzir**: `./gradlew.bat runGameTestServer`; `python tools/bosses.py boss_dorcas boss_quell boss_lamb` e `python blockbench/export.py`; capturas com `-PnoctisPreview -PnoctisShowcase=lodges` (`NOCTIS_SEATS=aldric,dorcas,quell,lamb`) e `-PnoctisShowcase=lairs -PnoctisNatural -PnoctisNormal`.
+- **Onde continuar**: jogar as lutas à mão e equilibrar (vidas 900 a 1350 são chutes); os corpos da Corte são Pillager/Vindicator com nome; cenas `*_post` dos Anciãos (Aldric, Bjarnulf) ainda sem gancho (`reach_pending.txt`); os quatro Anciãos novos não têm página própria no Guia além do parágrafo em Ritos. Atenção: `tools/eggs.py` continua quebrando em `mirror_double`; os três ovos novos foram feitos com `egg_portraits.py` à parte. `tools/compact_items.py` regenera `cellar_key`, `unpaid_writ` e `verdant_seal` (ícones antigos da OpenAI): restaure-os do Git depois de rodá-lo.
+
 ## 19/12/2026 · Claude (worktree lore5) · Compacto, Fase 5: os Assentos do Limiar
 
 - **O que**: `WolfKit` (guardas, ataques, Corte local, calmaria), `LimiarSeats` (marcadores de covil nas estruturas do realms sem editar a branch), `Seat`/`SeatKit`/`SeatText`/`Verdict`/`Compact`/`Kin` generalizados para o pacto dos lobos, três Dread novos (Oona, Dagan, Hesper) com rigs, vozes e ovos, cinco Tesserae e cinco heranças, cenas em `scenes_elder_wolves.py`, `WolfSeatTest`.

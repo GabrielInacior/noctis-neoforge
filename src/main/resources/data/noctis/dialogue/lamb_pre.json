@@ -1,0 +1,50 @@
+{
+ "id": "lamb_pre",
+ "nodes": {
+  "come": {
+   "end": true,
+   "line": "noctis.dlg.lamb_pre.come"
+  },
+  "contract": {
+   "end": true,
+   "line": "noctis.dlg.lamb_pre.contract"
+  },
+  "quiet": {
+   "end": true,
+   "line": "noctis.dlg.lamb_pre.quiet"
+  },
+  "start": {
+   "line": "noctis.dlg.lamb_pre.start",
+   "options": [
+    {
+     "do": [
+      "flag:lamb_parley",
+      "conscience:-1"
+     ],
+     "go": "contract",
+     "text": "noctis.dlg.lamb_pre.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "quiet",
+     "text": "noctis.dlg.lamb_pre.start.o2"
+    },
+    {
+     "go": "come",
+     "text": "noctis.dlg.lamb_pre.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "lamb",
+ "tags": [
+  "boss:lamb",
+  "phase:pre",
+  "kind:boss",
+  "trigger:boss_pre",
+  "wired:seat"
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "id": "lamb_audience",
+ "nodes": {
+  "draw": {
+   "line": "noctis.dlg.lamb_audience.draw",
+   "options": [
+    {
+     "do": [
+      "fight"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.lamb_audience.draw.o1",
+     "weight": "major"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.lamb_audience.draw.o2"
+    }
+   ]
+  },
+  "enjoy": {
+   "line": "noctis.dlg.lamb_audience.enjoy",
+   "options": [
+    {
+     "do": [
+      "bond:nightblade:2"
+     ],
+     "go": "honest",
+     "text": "noctis.dlg.lamb_audience.enjoy.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "honest2",
+     "text": "noctis.dlg.lamb_audience.enjoy.o2",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.lamb_audience.enjoy.o3"
+    }
+   ]
+  },
+  "gift": {
+   "line": "noctis.dlg.lamb_audience.gift",
+   "options": [
+    {
+     "do": [
+      "heir"
+     ],
+     "go": "end",
+     "text": "noctis.dlg.lamb_audience.gift.o1"
+    }
+   ]
+  },
+  "honest": {
+   "end": true,
+   "line": "noctis.dlg.lamb_audience.honest"
+  },
+  "honest2": {
+   "end": true,
+   "line": "noctis.dlg.lamb_audience.honest2"
+  },
+  "owed": {
+   "line": "noctis.dlg.lamb_audience.owed",
+   "options": [
+    {
+     "do": [
+      "flag:lamb_owed",
+      "bond:nightblade:3",
+      "tessera:nightblade:given"
+     ],
+     "go": "gift",
+     "text": "noctis.dlg.lamb_audience.owed.o1",
+     "weight": "major"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.lamb_audience.owed.o2"
+    },
+    {
+     "go": "wrong",
+     "text": "noctis.dlg.lamb_audience.owed.o3"
+    }
+   ]
+  },
+  "potatoes": {
+   "line": "noctis.dlg.lamb_audience.potatoes",
+   "options": [
+    {
+     "go": "want",
+     "text": "noctis.dlg.lamb_audience.potatoes.o1"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.lamb_audience.potatoes.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.lamb_audience.start",
+   "options": [
+    {
+     "do": [
+      "bond:nightblade:1"
+     ],
+     "go": "potatoes",
+     "text": "noctis.dlg.lamb_audience.start.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.lamb_audience.start.o2"
+    },
+    {
+     "go": "enjoy",
+     "if": [
+      "flag:compact_nightblade_bond1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lamb_audience.start.o3",
+     "why": "noctis.dlg.lamb_audience.start.o3.why"
+    },
+    {
+     "go": "owed",
+     "if": [
+      "flag:compact_nightblade_bond2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lamb_audience.start.o4",
+     "why": "noctis.dlg.lamb_audience.start.o4.why"
+    }
+   ]
+  },
+  "tea": {
+   "end": true,
+   "line": "noctis.dlg.lamb_audience.tea"
+  },
+  "want": {
+   "line": "noctis.dlg.lamb_audience.want",
+   "options": [
+    {
+     "go": "what",
+     "text": "noctis.dlg.lamb_audience.want.o1"
+    },
+    {
+     "go": "draw",
+     "text": "noctis.dlg.lamb_audience.want.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:bread*1",
+      "lull"
+     ],
+     "go": "tea",
+     "text": "noctis.dlg.lamb_audience.want.o3",
+     "weight": "major"
+    },
+    {
+     "go": "end",
+     "text": "noctis.dlg.lamb_audience.want.o4"
+    }
+   ]
+  },
+  "what": {
+   "line": "noctis.dlg.lamb_audience.what",
+   "options": [
+    {
+     "do": [
+      "bond:nightblade:1"
+     ],
+     "go": "potatoes",
+     "text": "noctis.dlg.lamb_audience.what.o1"
+    },
+    {
+     "go": "want",
+     "text": "noctis.dlg.lamb_audience.what.o2"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.lamb_audience.wrong"
+  }
+ },
+ "speaker": "lamb",
+ "tags": [
+  "char:lamb",
+  "arc:1",
+  "kind:elder",
+  "lore",
+  "trigger:talk",
+  "wired:seat"
+ ]
+}

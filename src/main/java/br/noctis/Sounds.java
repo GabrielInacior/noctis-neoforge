@@ -52,6 +52,9 @@ final class Sounds {
     "lord.13.spawn", "lord.13.ambient", "lord.13.hurt", "lord.13.death", "lord.13.warning",
     "lord.14.spawn", "lord.14.ambient", "lord.14.hurt", "lord.14.death", "lord.14.warning",
     "lord.15.spawn", "lord.15.ambient", "lord.15.hurt", "lord.15.death", "lord.15.warning",
+    "lord.16.spawn", "lord.16.ambient", "lord.16.hurt", "lord.16.death", "lord.16.warning",
+    "lord.17.spawn", "lord.17.ambient", "lord.17.hurt", "lord.17.death", "lord.17.warning",
+    "lord.18.spawn", "lord.18.ambient", "lord.18.hurt", "lord.18.death", "lord.18.warning",
     // quests, Nemesis, raid horns, listener loops, footsteps and music (docs/SOUND_HOOKS.md)
     "quest.accepted.t1","quest.accepted.t2","quest.accepted.t3","quest.accepted.t4","quest.accepted.t5",
     "quest.progress.t1","quest.progress.t2","quest.progress.t3","quest.progress.t4","quest.progress.t5",

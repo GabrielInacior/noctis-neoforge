@@ -22,7 +22,7 @@ final class Compact {
 
   static final int NONE = 0, SLAIN = 1, STOLEN = 2, GIVEN = 3;
   /** The lines whose Tessera can be earned today, as bloodline ids. Each gets an item {@code tessera_<id>}. */
-  static final String[] OBTAINABLE = {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "bjorn"};
+  static final String[] OBTAINABLE = {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "dawn", "gunwarden", "arcanum", "nightblade", "bjorn"};
 
   static String id(int how) {
     return switch (how) {
@@ -197,6 +197,10 @@ final class Compact {
       case 5 -> T.tr("Befriend: be held in esteem, sing back three of her answers, and tell her the name she has lost.");
       case 6 -> T.tr("Befriend: come to him fed, hunt a night beside him without taking the kill, and say what a famine is owed.");
       case 7 -> T.tr("Befriend: carry her water to the roots, cut nothing for a night, and say what a tree is owed.");
+      case 8 -> T.tr("Befriend: be held in esteem, read three sentences twice with him, and answer the question about Alys Marrable that he cannot put to himself.");
+      case 9 -> T.tr("Befriend: wait out a long silence on her watchtower, hold your fire for the one right shot, and say what a deputy is owed.");
+      case 10 -> T.tr("Befriend: be held in esteem, answer his exam the way a student would, and say the word that fits him.");
+      case 11 -> T.tr("Befriend: pass what is asked of you without a word, keep your hand quiet, and say what a man like him is owed.");
       case 12 -> T.tr("Befriend: be held in esteem, sit at his hearth, drink what you are given, and answer the toast he asks.");
       default -> T.tr("Befriend: be held in esteem, and give her three things: your words, a mirror, and the answer she asks.");
     };
