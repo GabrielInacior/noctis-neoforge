@@ -206,7 +206,41 @@ def forge(kind):
     return img(a)
 
 
-GEN = {"bloodstone_block": bloodstone, "sunstone_block": sunstone, "vesper_lamp": lamp, "pact_altar": altar, "blood_press": press,
+def tracery():
+    """Stone tracery: diamond openings with a red eye, set so that their points nearly meet on the tile edge midpoints, the stone web between them
+    carrying a boss where four tiles meet.  The old tile was one boxed opening in a frame."""
+    st = [hx(c) for c in ("#221827", "#33263a", "#46364d", "#5b4963", "#77637f")]
+    dk, d2 = hx("#140c17"), hx("#221827")
+    r0, r1, r2 = hx("#5c1220"), hx("#a8283c"), hx("#d0505a")
+    a = np.zeros((16, 16, 3), np.uint8)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 7.5
+            l1 = abs(dx) + abs(dy)
+            lc = min(x + .5, 16 - (x + .5)) + min(y + .5, 16 - (y + .5))
+            if l1 <= 5:
+                c = d2
+                if l1 <= 1:
+                    c = r2 if dx + dy < 0 else r1
+                elif l1 <= 2:
+                    c = r0 if dx + dy > 0 else r1
+                elif l1 <= 3 and dx + dy > 0:
+                    c = tone(r0, .5)
+            elif l1 <= 6:
+                c = dk if dx + dy < 0 else st[3]               # the sunk edge of the opening: shaded above and left, lit below and right
+            elif l1 <= 7:
+                c = st[4] if dx + dy < 0 else st[1]            # the chamfer of the stone round it
+            else:
+                c = st[2] if (x + y) % 5 else st[1]
+                if lc <= 1.5:
+                    c = r2 if (x + y) % 15 == 0 and False else r1 if lc <= 1.0 else r0
+                elif lc <= 2.5:
+                    c = st[4] if (x + .5 < 8) == (y + .5 < 8) and ((x + .5 < 8) != ((x + y) % 2 == 0)) and False else st[3]
+            a[y, x] = c
+    return img(a)
+
+
+GEN = {"bloodstone_block": bloodstone, "sunstone_block": sunstone, "vesper_lamp": lamp, "pact_altar": altar, "blood_press": press, "vesper_tracery": tracery,
        "runeforge_top": lambda: forge("top"), "runeforge_side": lambda: forge("side")}
 
 if __name__ == "__main__":
