@@ -1166,3 +1166,12 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] veinrock_bricks: check the emission map (`veinrock_bricks_s.png`, now eight vein pixels) glows in the dark and nowhere else.
 - [ ] A stair, slab and wall of arcanum, bjorn, spirestone, hollowstone and gloamstone bricks matches its full block (models reference the base texture; inferred).
 - [ ] Confirm crypt_stone on the sarcophagi still reads (only used there).
+
+## Textures round 12c: court inlays and fittings (19/12/2026)
+
+- [x] Observed in a real client (`-PnoctisShowcase=tex5`, `docs/gallery/round12-court-ingame-1..3.png`): the 13 inlay blocks as 3x3 floors beside vanilla glazed terracotta and polished blackstone read as bevelled mosaic tiles with one motif each; the fittings beside cut copper and dark oak.
+- [x] Reproducible: `python tools/tex12_court.py` run twice gives the same PNGs.
+- [ ] Walk a built court (the court floors in vesper manor, thorn court, fang hold) and confirm the inlay tiles read at distance and in torch light.
+- [ ] Braziers, pinnacles and furniture that use the redrawn metal and wood: the in-game shot only shows them small.
+- [ ] strigoi and vesper inlays at 1:1 in a real floor (judged weak in the shot).
+- [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).

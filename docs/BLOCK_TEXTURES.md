@@ -196,3 +196,29 @@ Sheets: `docs/gallery/round12-bricks-before-after-1..6.png` (before, now, vanill
 | 11 court ashlars | slab over two blocks or two blocks under a slab | the emblem of the society's court_crest | one carved motif, not a grid inside the tile |
 
 Sheets: `docs/gallery/round12b-bricks-before-after-1..4.png` (before = de63d4cd, now, vanilla), in game `docs/gallery/round12b-bricks-ingame-1..4.png` and `round12b-bricks-ingame-pinnacles-1..2.png`. Left alone: frost_bricks, strigoi_bricks, nightblade_bricks, dawn_bricks, bloodmaw_bricks. Still weak: see CHANGELOG. Inferred, not tested: stairs and slabs of redrawn bases follow automatically (they reference the base texture).
+
+## Round 12c (19/12/2026): court inlays and fittings (Implemented, Observed on sheets and in game)
+
+`python tools/tex12_court.py [--out DIR] [name ...]` writes 17 faces. Inlays: edge line, 2-tone bevel ring, one calm field, a 12 by 12 motif mask shaded by neighbours (lit upper left, dark lower right, 1 px drop shadow), jewels lit top-left. The vanilla counterpart is glazed terracotta (a bold motif of 3 to 4 tones with a crisp line, no noise).
+
+| face | what it is now | vanilla beside it |
+|---|---|---|
+| arcanum_court_inlay | octagram drawn in gold line round a teal rune stone, grey stone field | orange glazed terracotta |
+| bjorn_court_inlay | planks, trim line, six row twisted rope in blue and gold with dark gaps (a runner that tiles) | cyan glazed terracotta |
+| bloodmaw_court_inlay | three bone claw slashes and blood drips on near-black | brown glazed terracotta |
+| dawn_court_inlay | gold sun on a grey field | yellow glazed terracotta |
+| draugr_court_inlay | round iron shield, two board joints, ember boss | gray glazed terracotta |
+| frost_court_inlay | snowflake with branches, cyan core | light blue glazed terracotta |
+| gunwarden_court_inlay | copper cogwheel with a hot primer hole | orange glazed terracotta |
+| lilin_court_inlay | lilac crescent and four-point star | purple glazed terracotta |
+| moonhowl_court_inlay | silver wolf paw print on a night-blue moon | light gray glazed terracotta |
+| nightblade_court_inlay | crossed daggers, crimson guards, violet pommels | red glazed terracotta |
+| strigoi_court_inlay | ash bat with green eyes | green glazed terracotta |
+| thornhide_court_inlay | four green leaves round a red berry | lime glazed terracotta |
+| vesper_court_inlay | gold blood drop with a ruby | magenta glazed terracotta |
+| frost_court_metal | two courses of ice-blue plates, rime fringe, hairline crack | iron_block |
+| lilin_court_metal | violet plates punched with lit crescents | polished_blackstone |
+| moonhowl_court_metal | fluted silver columns between two riveted straps | cut_copper |
+| bjorn_court_wood | vertical staves, butt joints, grain streaks | dark_oak_planks |
+
+Sheets: `docs/gallery/round12-court-inlays-before-after-a.png`, `...-b.png`, `round12-court-fittings-before-after.png`; in game `round12-court-ingame-1..3.png`. Still weak: strigoi, vesper (at 1:1), nightblade (thin blades), thornhide (no thorns), bjorn_court_wood. The other ten court metals were looked at and left alone; draugr_court_metal and strigoi_court_metal are weak.

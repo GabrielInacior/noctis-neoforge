@@ -782,3 +782,30 @@ block,strigoi_bricks,OK,"round 12b: looked at again beside mossy_stone_bricks: g
 block,nightblade_bricks,OK,round 12b: looked at again beside stone_bricks: slate-grey bricks with a red nick; left alone,2026-12-19
 block,dawn_bricks,OK,"round 12b: looked at again beside stone_bricks: cream bricks with a gold stud, clear joint; left alone",2026-12-19
 block,bloodmaw_bricks,OK,round 12b: looked at again beside stone_bricks: brown bricks with a bone fleck and a blood drip; left alone,2026-12-19
+block,arcanum_court_inlay,OK,"round 12c: redrawn; beside orange_glazed_terracotta: grey stone field, one octagram in gold line (square over diamond) round a teal rune stone; thin and delicate but readable",2026-12-19
+block,bjorn_court_inlay,OK,round 12c: redrawn; beside cyan_glazed_terracotta: dark-oak planks with a six row blue and gold twisted rope with dark gaps; tiles into a runner; the old zigzag noise is gone,2026-12-19
+block,bloodmaw_court_inlay,OK,round 12c: redrawn; beside brown_glazed_terracotta: three bone claw slashes on near-black with blood drips; bevelled,2026-12-19
+block,dawn_court_inlay,OK,round 12c: redrawn; beside yellow_glazed_terracotta: gold sun with cardinal rays and a lit core on a grey field,2026-12-19
+block,draugr_court_inlay,OK,"round 12c: redrawn; beside gray_glazed_terracotta: round iron shield with rim, two board joints and an ember boss; rim is slightly noisy",2026-12-19
+block,frost_court_inlay,OK,round 12c: redrawn; beside light_blue_glazed_terracotta: ice snowflake with branches and a cyan core on navy,2026-12-19
+block,gunwarden_court_inlay,OK,round 12c: redrawn; beside orange_glazed_terracotta: copper cogwheel with a hot primer hole; the old grey ring is gone,2026-12-19
+block,lilin_court_inlay,OK,round 12c: redrawn; beside purple_glazed_terracotta: lilac crescent and a violet four-point star on near-black,2026-12-19
+block,moonhowl_court_inlay,OK,round 12c: redrawn; beside light_gray_glazed_terracotta: night-blue moon disc with a silver wolf paw print (four toes and a pad); the flat grey disc is gone; shares the paw with the bjorn ashlar,2026-12-19
+block,nightblade_court_inlay,OK,"round 12c: redrawn; beside red_glazed_terracotta: two crossed daggers, steel blades, crimson guards, violet pommel stones; blades are thin at 1:1",2026-12-19
+block,strigoi_court_inlay,weak,round 12c: redrawn; beside green_glazed_terracotta: ash bat with green eyes on grey; reads as a bat in the sheet but as a toothed crown at 1:1 in game,2026-12-19
+block,thornhide_court_inlay,OK,"round 12c: redrawn; beside lime_glazed_terracotta: four green leaves round a red berry on brown; no thorns, the vein is not visible",2026-12-19
+block,vesper_court_inlay,weak,"round 12c: redrawn; beside magenta_glazed_terracotta: gold blood drop with a ruby on a plum field; clean, but in game the drop reads as a pick or a shield",2026-12-19
+block,frost_court_metal,OK,"round 12c: redrawn; beside iron_block: two courses of pale ice-blue plates with a lit edge, rime fringe and a hairline crack; calm; the rime is faint",2026-12-19
+block,lilin_court_metal,OK,"round 12c: redrawn; beside polished_blackstone: violet plates, each punched with a lit crescent; the old hanging drips are gone",2026-12-19
+block,moonhowl_court_metal,OK,round 12c: redrawn; beside cut_copper: fluted silver columns between two riveted straps,2026-12-19
+block,bjorn_court_wood,weak,"round 12c: redrawn; beside dark_oak_planks: vertical staves with butt joints and grain streaks, nails not drawn; reads a bit like a panelled brick bond and is warmer than dark oak",2026-12-19
+block,arcanum_court_metal,OK,round 12c: looked at beside cut_copper: brass plates with a lancet arch row; left alone,2026-12-19
+block,bjorn_court_metal,OK,round 12c: looked at beside netherite_block: iron straps over dark staves; left alone,2026-12-19
+block,bloodmaw_court_metal,OK,round 12c: looked at beside netherite_block: dusty plates with blood drips; left alone,2026-12-19
+block,dawn_court_metal,OK,round 12c: looked at beside gold_block: gold plates with a bevel; blotchy centre; left alone,2026-12-19
+block,draugr_court_metal,weak,"round 12c: looked at beside raw_iron_block: muddy green-grey blotches with no plate edge; not in this family list, not redrawn",2026-12-19
+block,gunwarden_court_metal,OK,round 12c: looked at beside netherite_block: diagonal strap plates; left alone,2026-12-19
+block,nightblade_court_metal,OK,round 12c: looked at beside netherite_block: slate plates with chevron ribs; left alone,2026-12-19
+block,strigoi_court_metal,weak,"round 12c: looked at beside copper_block: brown blotches without a joint; not in this family list, not redrawn",2026-12-19
+block,thornhide_court_metal,OK,round 12c: looked at beside netherite_block: brass planks with a vine; left alone,2026-12-19
+block,vesper_court_metal,OK,round 12c: looked at beside copper_block: gold plates with a rosette; left alone,2026-12-19
