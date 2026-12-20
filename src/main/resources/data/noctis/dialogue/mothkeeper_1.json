@@ -118,6 +118,7 @@
   "char:mothkeeper",
   "arc:1",
   "kind:limiar",
-  "trigger:enter_place"
+  "trigger:enter_place",
+  "wired:place"
  ]
 }

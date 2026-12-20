@@ -119,6 +119,7 @@
   "arc:3",
   "needs:flag:seen_ferryman_2",
   "kind:limiar",
-  "trigger:enter_place"
+  "trigger:enter_place",
+  "wired:place"
  ]
 }

@@ -156,6 +156,15 @@ final class Dread {
                           Registries.ENTITY_TYPE,
                           Identifier.fromNamespaceAndPath("noctis", "dread"))));
 
+  /** The kind whose rig is {@code boss_<slug>}, or -1. */
+  static int kindOfSlug(String slug) {
+    for (int i = 0; i < KINDS.length; i++) if (KINDS[i].rig().equals("boss_" + slug)) return i;
+    return -1;
+  }
+
+  /** A dialogue portrait that stands for a boss who has no body to show: the view's entity field carries this instead of an id. */
+  static final int PORTRAIT_BASE = -1000;
+
   static void init(IEventBus bus) {
     TYPES.register(bus);
     Foundry.items.put("elder_heart", ITEMS.registerItem("elder_heart", p -> new Heart(p.stacksTo(1))));

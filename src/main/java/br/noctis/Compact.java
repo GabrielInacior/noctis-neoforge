@@ -142,7 +142,7 @@ final class Compact {
   // ------------------------------------------------------------------ the Journal
 
   /** The Elders by bloodline line (docs/LORE.md section 5). */
-  static final String[] ELDERS = {T.n("Countess Maren"), T.n("Baba Rada"), T.n("Mother Naamah"), T.n("Steinar Unpaid"), T.n("Hrodulf"), T.n("Oona Who Answers"), T.n("Dagan the Lean"), T.n("Hesper Rootbound"), T.n("Grandmaster Aldric"), T.n("Marshal Dorcas Reed"), T.n("Magister Quell"), T.n("Mister Lamb")};
+  static final String[] ELDERS = {T.n("Countess Maren"), T.n("Baba Rada"), T.n("Mother Naamah"), T.n("Steinar Unpaid"), T.n("Hrodulf"), T.n("Oona Who Answers"), T.n("Dagan the Lean"), T.n("Hesper Rootbound"), T.n("Grandmaster Aldric"), T.n("Marshal Dorcas Reed"), T.n("Magister Quell"), T.n("Mister Lamb"), T.n("Jarl Bjarnulf")};
 
   /** The chapters of the Compact tab: one for each Elder of the player's pact, in the order of the Hall's arms. */
   static java.util.List<DialogueNet.Chapter> chapters(ServerPlayer p) {

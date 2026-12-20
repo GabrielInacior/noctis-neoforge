@@ -420,6 +420,35 @@ final class BacklogTest {
     check(SceneTalk.meetings(p, "shrine_downs").stream().anyMatch(sc -> sc.id().equals("double_1")), "The Double is met on the downs");
     check(SceneTalk.meetings(p, "silverwood").stream().anyMatch(sc -> sc.id().equals("mothkeeper_1")), "The Mothkeeper is met in the silverwood");
     check(!SceneTalk.wander(p, 100000), "Nothing happens outside the Limiar");
+    // every place scene a script claims with wired:place has a haunter, a place to be met in and a face to stand behind
+    int claimed = 0;
+    for (var sc : DialogueScripts.scripts().values()) {
+      if (!sc.has("wired:place")) continue;
+      claimed++;
+      var who = SceneTalk.haunter(sc);
+      check(sc.has("trigger:enter_place") && !SceneTalk.HAUNTS.getOrDefault(who, java.util.List.of()).isEmpty() && SceneTalk.FACES.containsKey(who), sc.id() + " belongs to a haunter with places and a face (" + who + ")");
+    }
+    check(claimed == 11, "Eleven place scenes are wired to the Limiar's wandering: " + claimed);
+    // lingering opens the earliest meeting of the biome once the player has been still for long enough, and then rests for the whole of BETWEEN
+    var q = player(test, 1);
+    SceneTalk.reachableOverride = true;
+    try {
+      var data = q.getPersistentData();
+      long now = 200000;
+      check(!SceneTalk.linger(q, now, "mirror_shallows"), "The first look only starts the clock");
+      data.putDouble("noctisLastX", q.getX());
+      data.putDouble("noctisLastZ", q.getZ());
+      check(!SceneTalk.linger(q, now + SceneTalk.SETTLE - 50, "mirror_shallows"), "Too soon: nothing");
+      check(!SceneTalk.linger(q, now + SceneTalk.SETTLE + 10, "plains"), "In a biome nobody haunts: nothing");
+      check(SceneTalk.linger(q, now + SceneTalk.SETTLE + 20, "mirror_shallows"), "Still, in the shallows, long enough: the Ferryman speaks");
+      var held = SceneTalk.SESSIONS.get(q.getUUID());
+      check(held != null && held.sc.id().equals("ferryman_1"), "and it is the first meeting: " + (held == null ? "no session" : held.sc.id()));
+      SceneTalk.close(q);
+      check(!SceneTalk.linger(q, now + SceneTalk.SETTLE + 40, "mirror_shallows"), "He is not met again for a while");
+      check(data.getLongOr("noctisPlaceNext", 0L) >= now + SceneTalk.BETWEEN, "the rest is set");
+    } finally {
+      SceneTalk.reachableOverride = null;
+    }
   }
 
   static void audience(GameTestHelper test) {

@@ -90,6 +90,7 @@
   "needs:flag:double_traded_hour",
   "needs:!flag:double_broken",
   "kind:limiar",
-  "trigger:enter_place"
+  "trigger:enter_place",
+  "wired:place"
  ]
 }

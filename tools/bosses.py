@@ -2581,10 +2581,11 @@ def steinar():
 
 def _arms(r, s, k, top, upper, sleeve, skin, hand_mat=None, width=3, reach=8):
     """Shared arm chain for the three lodge Elders: upper arm, forearm and hand on the bones that elder_clips animates."""
+    # Box y is the BOTTOM of the box: the upper arm hangs from the shoulder, the forearm from the elbow, the hand under the wrist.
     r.bone('arm' + k, (s * 6.5, top, 0), 'chest')
-    r.box('arm' + k, sleeve, s * 6.7, top - reach / 2 - .5, 0, width, reach, width)
+    r.box('arm' + k, sleeve, s * 6.7, top - reach, 0, width, reach, width)
     r.bone('fore' + k, (s * 6.7, top - reach, 0), 'arm' + k)
-    r.box('fore' + k, upper, s * 6.7, top - reach - reach / 2, 0, width, reach, width)
+    r.box('fore' + k, upper, s * 6.7, top - 2 * reach, 0, width, reach, width)
     r.bone('hand' + k, (s * 6.7, top - 2 * reach, 0), 'fore' + k)
     r.box('hand' + k, hand_mat or skin, s * 6.7, top - 2 * reach - 3, 0, width, 3, width)
 
@@ -2607,7 +2608,7 @@ def oona():
         r.bone('leg' + k, (s * 3.5, 14, 0))
         r.box('leg' + k, robed, s * 3.5, 8, 0, 4, 7, 5)
         r.bone('shin' + k, (s * 3.5, 8, 0), 'leg' + k)
-        r.box('shin' + k, robed, s * 3.5, 3, 0, 4, 6, 5)
+        r.box('shin' + k, robed, s * 3.5, 1, 0, 4, 8, 5)
         r.box('shin' + k, bone, s * 3.5, 0, -1, 4, 1, 6)
     r.bone('body', (0, 14, 0))
     r.box('body', robe, 0, 13, 0, 9, 5, 6)
@@ -2628,10 +2629,10 @@ def oona():
     for s, k in ((-1, 'R'), (1, 'L')):
         _arms(r, s, k, 24, robe, robe, skin, hand_mat=skin)
     # the staff: a crooked pole in the right hand, a lamp and its flame on top
-    r.box('handR', wood, -6.7, 11, -2, 2, 26, 2)
-    r.box('handR', iron, -6.7, 24.5, -2, 4, 1, 4)
+    r.box('handR', wood, -6.7, 0, -2, 2, 26, 2)
+    r.box('handR', iron, -6.7, 25.5, -2, 4, 1, 4)
     r.box('handR', lamp, -6.7, 26.5, -2, 3, 4, 3)
-    r.box('handR', eye, -6.7, 29.5, -2, 1, 2, 1)
+    r.box('handR', eye, -6.7, 30.5, -2, 1, 2, 1)
     r.bone('head', (0, 25, 0), 'chest')
 
     def face(F):
@@ -2647,7 +2648,7 @@ def oona():
     r.box('head', pale, 0, 27, 3.8, 6, 8, 2)
     # the halo: a crescent of moon-light standing behind the shoulders
     for i, (x, y) in enumerate(((-6, 30), (-8, 32), (-9, 35), (-8, 38), (-6, 40), (-3, 41))):
-        r.box('chest', moon, x, y - 6, 5.5, 2, 2, 1)
+        r.box('chest', moon, x, y - 6, 5.5, 3, 3, 1)
     elder_clips(r, hunch=3, walk_legs=True)
     return r
 
@@ -2671,10 +2672,11 @@ def dagan():
         r.bone('leg' + k, (s * 3.2, 17, 0))
         r.box('leg' + k, furd, s * 3.2, 10, 0, 3, 8, 3)
         r.bone('shin' + k, (s * 3.2, 10, 0), 'leg' + k)
-        r.box('shin' + k, fur, s * 3.2, 4, 0.5, 3, 7, 3)
+        r.box('shin' + k, fur, s * 3.2, 1, 0.5, 3, 10, 3)
         r.box('shin' + k, claw, s * 3.2, 0, -2.5, 3, 1, 3)
     r.bone('body', (0, 17, 0))
     r.box('body', rag, 0, 15, 0, 7, 4, 5)
+    r.box('body', furd, 0, 19, 0, 5, 3, 3)                       # the starved waist, the thinnest part of him
     r.box('body', leather, 0, 16, 0, 8, 1, 6)
     # the empty bowl and the knife at the belt
     r.box('body', wood, -3, 14.5, -3.5, 4, 2, 2)
@@ -2692,10 +2694,10 @@ def dagan():
         r.bone('arm' + k, (s * 5.5, 27, 0), 'chest')
         r.box('arm' + k, fur, s * 5.7, 21, 0, 3, 9, 3)
         r.bone('fore' + k, (s * 5.7, 18, 0), 'arm' + k)
-        r.box('fore' + k, furd, s * 5.7, 11, 0, 3, 9, 3)
+        r.box('fore' + k, furd, s * 5.7, 12, 0, 3, 9, 3)
         r.bone('hand' + k, (s * 5.7, 9, 0), 'fore' + k)
-        r.box('hand' + k, fur, s * 5.7, 6.5, 0, 3, 3, 3)
-        for dx in (-1, 0, 1): r.box('hand' + k, claw, s * 5.7 + dx, 4, -1.2, 1, 3, 1)
+        r.box('hand' + k, fur, s * 5.7, 9, 0, 3, 3, 3)
+        for dx in (-1, 0, 1): r.box('hand' + k, claw, s * 5.7 + dx, 6, -1.2, 1, 3, 1)
     r.bone('head', (0, 28, 0), 'chest')
 
     def face(F):
@@ -2730,12 +2732,12 @@ def hesper():
         r.bone('leg' + k, (s * 5, 14, 0))
         r.box('leg' + k, bark, s * 5, 8, 0, 6, 8, 6)
         r.bone('shin' + k, (s * 5, 8, 0), 'leg' + k)
-        r.box('shin' + k, barkd, s * 5, 3, 0, 7, 6, 7)
-        r.box('shin' + k, bark2, s * 7, 0.5, -2, 3, 1, 6)           # roots splay out from the foot
-        r.box('shin' + k, bark2, s * 4, 0.5, -4, 6, 1, 3)
-        r.box('shin' + k, bark2, s * 8, 0.5, 2, 3, 1, 5)
+        r.box('shin' + k, barkd, s * 5, 1, 0, 7, 8, 7)
+        r.box('shin' + k, bark2, s * 7, 0, -2, 3, 1, 6)             # roots splay out from the foot
+        r.box('shin' + k, bark2, s * 4, 0, -4, 6, 1, 3)
+        r.box('shin' + k, bark2, s * 8, 0, 2, 3, 1, 5)
     r.bone('body', (0, 14, 0))
-    r.box('body', bark, 0, 13, 0, 11, 5, 8)
+    r.box('body', bark, 0, 13, 0, 11, 8, 8)
     r.box('body', barkd, 0, 11, 0, 13, 3, 9)
     r.bone('chest', (0, 16, 0), 'body')
     r.box('chest', bark, 0, 21, 0, 12, 10, 8)
@@ -2752,10 +2754,10 @@ def hesper():
         r.bone('arm' + k, (s * 7.5, 26, 0), 'chest')
         r.box('arm' + k, bark, s * 7.7, 20, 0, 4, 8, 4)
         r.bone('fore' + k, (s * 7.7, 16, 0), 'arm' + k)
-        r.box('fore' + k, bark2, s * 7.7, 12.5, 0, 4, 7, 4)
+        r.box('fore' + k, bark2, s * 7.7, 13, 0, 4, 7, 4)
         r.bone('hand' + k, (s * 7.7, 9, 0), 'fore' + k)
-        r.box('hand' + k, lichen, s * 7.7, 7.5, 0, 4, 3, 4)
-        for dx in (-1, 1): r.box('hand' + k, bark, s * 7.7 + dx, 5, -0.5, 1, 3, 1)
+        r.box('hand' + k, lichen, s * 7.7, 10, 0, 4, 3, 4)
+        for dx in (-1, 1): r.box('hand' + k, bark, s * 7.7 + dx, 7, -0.5, 1, 3, 1)
         r.box('arm' + k, leaf, s * 11, 24, 0, 4, 4, 5)               # a leaf-crown at each shoulder
         r.box('arm' + k, leafd, s * 12.5, 26, 1, 3, 3, 4)
     r.bone('head', (0, 28, 0), 'chest')
@@ -2774,10 +2776,235 @@ def hesper():
     return r
 
 
-BOSSES = [seraph, maren, hrodulf, aldric, gorged, fenrath, kael, vharn, nyx, bjarnulf, rada, naamah, steinar, oona, dagan, hesper]
+def dorcas():
+    """Marshal Dorcas Reed: a dry deputy of the Gunwardens in a dust-coloured duster and a wide hat with a few wildflowers in the band,
+    a silver star at the breast, a bandolier of brass, a silver ball on a chain at the belt and a lever-action rifle in her hands.
+    Human-sized and plain: the only Elder who looks like she walked in from a road."""
+    r = Rig('boss_dorcas', 1401)
+    duster = Mat('duster', 'b39a6c', 'cloth', stitch='8a7248')
+    dusterd = Mat('dusterd', '8f774f', 'cloth')
+    shirt = Mat('shirt', 'd8d0bc', 'cloth')
+    jeans = Mat('jeans', '4d5c70', 'cloth')
+    boot = Mat('boot', '3a281c', 'leather')
+    strap = Mat('strap', '5a3e26', 'leather')
+    brass = Mat('brass', 'd9a441', 'gold')
+    silv = Mat('silv', 'cfd6e0', 'metal')
+    iron = Mat('iron', '4a4e56', 'metal')
+    wood = Mat('wood', '7a4e2c', 'wood')
+    skin = Mat('skin', 'c89a78', 'skin')
+    hair = Mat('hair', '6a5a48', 'hair')
+    felt = Mat('felt', '5c4630', 'leather')
+    kerch = Mat('kerch', 'a03a2a', 'cloth')
+    flower = Mat('flower', 'ffd84a', 'glow')
+    sight = Mat('sight', 'ffb040', 'glow')
+    eye = Mat('eye', 'ffe9a0', 'glow')
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('leg' + k, (s * 2.2, 14, 0))
+        r.box('leg' + k, jeans, s * 2.2, 7, 0, 3, 7, 3)
+        r.bone('shin' + k, (s * 2.2, 7, 0), 'leg' + k)
+        r.box('shin' + k, boot, s * 2.2, 0, 0, 3, 7, 3)
+        r.box('shin' + k, boot, s * 2.2, 0, -1.5, 3, 2, 2)
+        r.box('shin' + k, silv, s * 2.2, 1, 2, 1, 1, 1)                      # the spur
+    r.bone('body', (0, 14, 0))
+    r.box('body', strap, 0, 13, 0, 8, 2, 4, deco={'front': lambda F: (F.px(F.w // 2, 0, brass), F.px(F.w // 2 - 1, 0, (brass, -1)))})
+    r.box('body', jeans, 0, 11, 0, 7, 2, 4)
+    # the duster: two front panels, a back panel and the silver ball on its chain at the left hip
+    r.box('body', duster, -3.4, 4, -2.3, 3, 10, 1)
+    r.box('body', duster, 3.4, 4, -2.3, 3, 10, 1)
+    r.box('body', dusterd, 0, 4, 2.4, 9, 10, 1)
+    r.box('body', duster, -4.5, 4, 0, 1, 10, 4)
+    r.box('body', duster, 4.5, 4, 0, 1, 10, 4)
+    r.box('body', iron, 3.6, 10, -2.9, 1, 3, 1)
+    r.box('body', silv, 3.6, 8, -3.2, 2, 2, 2)
+    r.bone('chest', (0, 14, 0), 'body')
+
+    def torso(F):
+        c = F.w // 2
+        F.rect(c - 1, 0, 2, F.h, shirt)
+        for j in range(F.h): F.px(c - 2, j, (dusterd, 0)); F.px(c + 1, j, (dusterd, -1))
+        for j in (2, 4, 6): F.px(c, j, brass)
+    r.box('chest', duster, 0, 14, 0, 8, 9, 4, deco={'front': torso})
+
+    def star(F):
+        F.rect(0, 0, F.w, F.h, (silv, 1))
+        F.px(0, 0, None); F.px(F.w - 1, 0, None); F.px(0, F.h - 1, None); F.px(F.w - 1, F.h - 1, None)
+    r.box('chest', silv, -2, 19, -2.7, 3, 3, 1, deco={'front': star})
+    r.box('chest', kerch, 0, 22, -.5, 6, 2, 4)
+    for q in range(6):                                                         # the bandolier, shoulder to hip
+        r.box('chest', strap, 3.2 - q * 1.2, 21.4 - q * 1.35, -2.5, 2, 1, 1)
+        if q % 2 == 0: r.box('chest', brass, 3.2 - q * 1.2, 20.4 - q * 1.35, -2.9, 1, 1, 1)
+    r.box('chest', dusterd, 0, 23, 0, 10, 2, 5)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        _arms(r, s, k, 23, duster, duster, skin, hand_mat=strap, width=3, reach=5)
+    # the lever-action rifle, carried in the right hand across the body, muzzle forward
+    r.bone('rifle', (-6.7, 7, 0), 'handR')
+    r.box('rifle', wood, -6.7, 5, 2, 2, 3, 6)
+    r.box('rifle', iron, -6.7, 6, -2, 2, 2, 4)
+    r.box('rifle', iron, -6.7, 6.5, -9, 1, 1, 10)
+    r.box('rifle', sight, -6.7, 7.5, -13, 1, 1, 1)
+    r.box('rifle', brass, -6.7, 4.5, -1, 1, 1, 3)
+    r.bone('head', (0, 23, 0), 'chest')
+
+    def face(F):
+        F.px(1, 2, eye); F.px(F.w - 2, 2, eye)
+        F.rect(1, 3, F.w - 2, 1, (hair, -.5))                                  # the moustache
+        F.px(F.w // 2, F.h - 1, (skin, -1.5))
+        F.rect(0, 0, F.w, 1, (felt, -1))
+    r.box('head', skin, 0, 23, 0, 6, 6, 6, deco={'front': face})
+    r.box('head', hair, 0, 24, 3.4, 6, 4, 1)
+    r.box('head', felt, 0, 29, 0, 12, 1, 12, deco={'top': lambda F: [F.px(i, j, -1) for i in range(F.w) for j in range(F.h) if 3 <= i < F.w - 3 and 3 <= j < F.h - 3]})
+
+    def crown(F):
+        F.rect(0, F.h - 2, F.w, 1, (strap, 0))
+    r.box('head', felt, 0, 30, 0, 7, 4, 7, deco={'front': crown, 'left': crown, 'right': crown, 'back': crown})
+    r.box('head', felt, 0, 34, 0, 5, 1, 5)
+    for q, (x, z) in enumerate(((-3, -3.6), (-1.5, -3.8), (0.5, -3.7), (2.5, -3.6))):
+        r.box('head', flower, x, 30.8 + (q % 2) * .6, z, 1, 1, 1)               # the wildflowers in the band
+    elder_clips(r, hunch=0, walk_legs=True)
+    aim = {'armR': (-78, 0, 6), 'foreR': (-12, 0, 0), 'handR': (-8, 0, 0), 'armL': (-70, 0, -20), 'foreL': (-22, 0, 0), 'chest': (0, -14, 0), 'head': (0, 12, 0)}
+    kick = merge(aim, {'chest': (-6, -14, 0), 'armR': (-84, 0, 6)})
+    r.attack('volley', [(0, {}), (.2, shake(aim, 26)), (.45, aim), (.52, kick), (.6, aim), (.68, kick), (.76, aim), (.9, aim), (1, {})])
+    return r
+
+
+def quell():
+    """Magister Quell: tall and narrow in a deep teal gown with a high collar, a square academic cap with a long tassel and round
+    spectacles that burn cyan. An armillary of three glowing rings turns above his shoulders, a ledger hangs at his belt, and his
+    sleeves end in long white hands. The only Elder who is mostly a lesson."""
+    r = Rig('boss_quell', 1402)
+    gown = Mat('gown', '1f5a62', 'cloth', stitch='8ae6e0')
+    gownd = Mat('gownd', '143a42', 'cloth')
+    lining = Mat('lining', 'e0d8c0', 'cloth')
+    skin = Mat('skin', 'd8c8b8', 'skin')
+    hair = Mat('hair', 'c8c8d0', 'hair')
+    cap = Mat('cap', '10282e', 'cloth')
+    gold = Mat('gold', 'd6b050', 'gold')
+    ledger = Mat('ledger', '5a2e36', 'leather')
+    page = Mat('page', 'e8e0cc', 'cloth')
+    rune = Mat('rune', '5ff0e0', 'glow')
+    core = Mat('core', 'fff0a0', 'glow')
+    lens = Mat('lens', '8ffff4', 'glow')
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('leg' + k, (s * 2.8, 15, 0))
+        r.box('leg' + k, gownd, s * 2.8, 8, 0, 4, 7, 4)
+        r.bone('shin' + k, (s * 2.8, 8, 0), 'leg' + k)
+        r.box('shin' + k, gownd, s * 2.8, 1, 0, 4, 7, 4)
+        r.box('shin' + k, cap, s * 2.8, 0, -1, 4, 1, 5)
+    r.bone('body', (0, 15, 0))
+    r.box('body', gown, 0, 12, 0, 8, 5, 5)
+    r.box('body', gownd, 0, 9, 0, 9, 4, 6, deco={'front': lambda F: F.rect(0, F.h - 1, F.w, 1, rune)})
+    r.box('body', gold, 0, 14, 0, 9, 1, 6)
+    # the ledger and a ring of keys at the belt
+    r.box('body', ledger, 4.6, 8, -1, 1, 6, 4)
+    r.box('body', page, 5.2, 8.5, -1, 1, 5, 3)
+    r.bone('chest', (0, 17, 0), 'body')
+
+    def runes(F):
+        c = F.w // 2
+        for j in range(0, F.h, 2): F.px(c, j, rune)
+        for j in (1, 4, 7): F.px(c - 2, j, (gold, 0)); F.px(c + 2, j, (gold, 0))
+    r.box('chest', gown, 0, 17, 0, 8, 10, 5, deco={'front': runes})
+    r.box('chest', lining, 0, 25, -.5, 6, 1, 5)
+    r.box('chest', gownd, 0, 26, 0, 10, 3, 6)                                    # the high collar
+    r.box('chest', gownd, 0, 26, 2.5, 8, 5, 1)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        _arms(r, s, k, 26, gown, gownd, lining, hand_mat=skin, width=3, reach=7)
+    r.bone('head', (0, 28, 0), 'chest')
+
+    def face(F):
+        F.px(1, 3, lens); F.px(F.w - 2, 3, lens)
+        F.rect(0, 3, 1, 1, (gold, 0)); F.rect(F.w - 1, 3, 1, 1, (gold, 0))
+        F.rect(2, F.h - 2, F.w - 4, 1, (skin, -1.5))
+    r.box('head', skin, 0, 28, 0, 6, 6, 6, deco={'front': face})
+    r.box('head', hair, 0, 28, 3.4, 6, 5, 1)
+    for s in (-1, 1): r.box('head', hair, s * 3.4, 29, 0, 1, 4, 4)
+    r.box('head', cap, 0, 34, 0, 6, 1, 6)
+    r.box('head', cap, 0, 35, 0, 11, 1, 11)                                     # the square board of the cap
+    r.box('head', gold, 5.5, 33, -3, 1, 3, 1)                                   # the tassel
+    r.box('head', gold, 5.5, 32, -3, 2, 1, 2)
+    # the armillary: three crossed rings of runes and a bright core, turning behind his head
+    r.bone('orrery', (0, 38, 9), 'chest')
+    cy, rr = 38, 5.5
+    for sgn in (-1, 1):
+        r.box('orrery', rune, 0, cy + sgn * rr, 9, 11, 1, 1)          # ring standing in the plane that faces the front
+        r.box('orrery', rune, sgn * rr, cy - rr, 9, 1, 12, 1)
+        r.box('orrery', rune, 0, cy, 9 + sgn * rr, 11, 1, 1)          # ring laid flat
+        r.box('orrery', rune, sgn * rr, cy, 9, 1, 1, 11)
+        r.box('orrery', rune, sgn * 2, cy - rr, 9 + sgn * 3, 1, 12, 1)  # a third ring crossing the other two
+    r.box('orrery', core, 0, cy - 1, 9, 3, 3, 3)
+    elder_clips(r, hunch=2, walk_legs=True)
+    r.clip('idle', 3.4, [(0, {'orrery': (0, 0, 0)}), (.5, {'chest': (-3, 0, 0), 'head': (2, 6, 0), 'armL': (0, 0, 3), 'armR': (0, 0, 3), 'orrery': (0, 30, 6)}), (1, {'orrery': (0, 0, 0)})], True)
+    return r
+
+
+def lamb():
+    """Mister Lamb: a man you would pass in a corridor. A grey overcoat with a collar of pale wool, a flat cap, a thin tie, a whistle
+    on a cord, and in each fist a short knife held point-down. Nothing about him is loud, on purpose. The plainest Elder, and the
+    quietest silhouette in the game."""
+    r = Rig('boss_lamb', 1403)
+    coat = Mat('coat', '6a6e78', 'cloth', stitch='8a8e98')
+    coatd = Mat('coatd', '4c5058', 'cloth')
+    wool = Mat('wool', 'ece8dc', 'fur', shag=True)
+    shirt = Mat('shirt', 'dcdcd8', 'cloth')
+    tie = Mat('tie', '3a3a48', 'cloth')
+    trou = Mat('trou', '3a3a44', 'cloth')
+    shoe = Mat('shoe', '24201e', 'leather')
+    skin = Mat('skin', 'dcb8a0', 'skin')
+    hair = Mat('hair', '8a7a68', 'hair')
+    cap = Mat('cap', '56504a', 'cloth')
+    steel = Mat('steel', 'c8ced8', 'metal')
+    grip = Mat('grip', '2a2420', 'leather')
+    silv = Mat('silv', 'cfd6e0', 'metal')
+    eye = Mat('eye', 'e8f0ff', 'glow')
+    note = Mat('note', 'b8c8ff', 'glow')
+    for s, k in ((-1, 'R'), (1, 'L')):
+        r.bone('leg' + k, (s * 2.2, 14, 0))
+        r.box('leg' + k, trou, s * 2.2, 7, 0, 3, 7, 3)
+        r.bone('shin' + k, (s * 2.2, 7, 0), 'leg' + k)
+        r.box('shin' + k, trou, s * 2.2, 2, 0, 3, 5, 3)
+        r.box('shin' + k, shoe, s * 2.2, 0, -.5, 3, 2, 4)
+    r.bone('body', (0, 14, 0))
+    r.box('body', trou, 0, 11, 0, 7, 3, 4)
+    r.box('body', coat, 0, 5, -2.3, 3, 9, 1)
+    r.box('body', coat, 0, 5, 2.3, 8, 9, 1)
+    r.box('body', coatd, -3.8, 5, 0, 1, 9, 4)
+    r.box('body', coatd, 3.8, 5, 0, 1, 9, 4)
+    r.bone('chest', (0, 14, 0), 'body')
+
+    def front(F):
+        c = F.w // 2
+        F.rect(c - 1, 0, 2, F.h, shirt)
+        F.rect(c - 1, 1, 1, F.h - 2, tie)
+        for j in range(F.h): F.px(c - 2, j, (coatd, 0)); F.px(c + 1, j, (coatd, -1))
+    r.box('chest', coat, 0, 14, 0, 8, 9, 4, deco={'front': front})
+    r.box('chest', wool, 0, 21, -.3, 10, 3, 6)                                      # the collar of pale wool: the only soft thing on him
+    r.box('chest', iron_ := Mat('cord', '2a2a2a', 'leather'), 0, 19, -2.7, 1, 3, 1)
+    r.box('chest', silv, 0, 17.5, -3.1, 2, 2, 1)                                    # the whistle
+    r.box('chest', note, 0, 18, -3.7, 1, 1, 1)
+    for s, k in ((-1, 'R'), (1, 'L')):
+        _arms(r, s, k, 22, coat, coat, skin, hand_mat=skin, width=3, reach=5)
+        # a short knife held point-down in each fist
+        r.bone('knife' + k, (s * 6.7, 7, 0), 'hand' + k)
+        r.box('knife' + k, grip, s * 6.7, 5, 0, 1, 3, 1)
+        r.box('knife' + k, steel, s * 6.7, -1, 0, 1, 6, 1)
+    r.bone('head', (0, 22, 0), 'chest')
+
+    def face(F):
+        F.px(1, 2, eye); F.px(F.w - 2, 2, eye)
+        F.rect(2, F.h - 2, F.w - 4, 1, (skin, -1.5))
+        F.rect(0, 0, F.w, 1, (hair, 0))
+    r.box('head', skin, 0, 22, 0, 6, 6, 6, deco={'front': face})
+    r.box('head', hair, 0, 23, 3.4, 6, 4, 1)
+    r.box('head', cap, 0, 28, 0, 7, 2, 7)
+    r.box('head', cap, 0, 28, -4.5, 6, 1, 3)                                         # the flat peak
+    elder_clips(r, hunch=3, walk_legs=True)
+    return r
+
+
+BOSSES = [seraph, maren, hrodulf, aldric, gorged, fenrath, kael, vharn, nyx, bjarnulf, rada, naamah, steinar, oona, dagan, hesper, dorcas, quell, lamb]
 NAMES = ['The Hollow Seraph', 'Countess Maren', 'Hrodulf', 'Grandmaster Aldric', 'The Gorged One', 'Fenrath the Feral', 'Witchfinder Kael',
-         'Vharn, Cinder Tyrant', 'Nyx, Void Shepherd', 'Jarl Bjarnulf, Bear-Jarl', 'Baba Rada', 'Mother Naamah', 'Steinar Unpaid', 'Oona Who Answers', 'Dagan the Lean', 'Hesper Rootbound']
-IDS = ['boss_' + n for n in ('seraph', 'maren', 'hrodulf', 'aldric', 'gorged', 'fenrath', 'kael', 'vharn', 'nyx', 'bjarnulf', 'rada', 'naamah', 'steinar', 'oona', 'dagan', 'hesper')]
+         'Vharn, Cinder Tyrant', 'Nyx, Void Shepherd', 'Jarl Bjarnulf, Bear-Jarl', 'Baba Rada', 'Mother Naamah', 'Steinar Unpaid', 'Oona Who Answers', 'Dagan the Lean', 'Hesper Rootbound', 'Marshal Dorcas Reed', 'Magister Quell', 'Mister Lamb']
+IDS = ['boss_' + n for n in ('seraph', 'maren', 'hrodulf', 'aldric', 'gorged', 'fenrath', 'kael', 'vharn', 'nyx', 'bjarnulf', 'rada', 'naamah', 'steinar', 'oona', 'dagan', 'hesper', 'dorcas', 'quell', 'lamb')]
 
 # ================================================================ Gehena fiends
 # Ten regular mobs (rig ids fiend_<kind>), 1 to 2.2 blocks tall before the Java scale. Same contract
