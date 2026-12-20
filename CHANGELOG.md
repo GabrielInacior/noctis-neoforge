@@ -1,5 +1,16 @@
 # Changelog
-
+
+## Atlas 1: quest journal with tracking (20/12/2026, branch wt/atlas)
+
+First of five parts of the compass and world map ([docs/ATLAS.md](docs/ATLAS.md)).
+
+- **Implemented:** follow and unfollow per active quest from the Journal (button Follow / Stop following) and `/noctis follow|unfollow`, up to 5 at once; the Journal groups quests under Main story, Your pact, Faction work, Nemesis and Other, with a diamond on followed ones. State is server-side per player (`AtlasData`, SavedData), mirrored into the old pinned quest so the HUD tracker keeps working. New classes: `Atlas` (place table, groups, key packing), `AtlasData`, `AtlasServer`, `AtlasNet` (own registrar "1", does not touch `Ledger`), `AtlasClient`, `AtlasCommand`, `AtlasConfig`, `Waypoints` (the single marker query), `AtlasNemesis` (read-only adapter).
+- **Implemented:** discovery of structures (48 blocks, packed `long` set, soft sound and a "Discovered" line payload); not yet shown anywhere (the map comes in part 3 and 4).
+- **Checked:** `AtlasTest` inside the required `pactos` GameTest (places, packing, follow cap and order, groups, waypoint query, payload round trips, discovery bounds, config defaults).
+- **Edits to shared files (minimal):** `Journals.java` (PIN toggles follow), `JournalScreen.java` (groups, follow marks, button text), `PactTest.java` (calls `AtlasTest.run`), `tools/i18n_check.py` (two dimension names allowed to equal English).
+- **To test:** the Journal in a client (not yet captured), multiplayer follow state after relog, discovery while flying fast.
+
+
 
 ## Guide: Lore chapter (20/12/2026)
 

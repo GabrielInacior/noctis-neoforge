@@ -53,6 +53,8 @@ ALLOW.update('noctis.t.%s'%i for i in ("codex_aurorae.4e3b0d5f35 codex_lupinus.f
  "sanguis.35de7df975 umbra.c069f5ae08 vitae.1249f46231 countess_maren.0b1225b019 countess_maren_elder_of.8fb7f3ffe7 fenrath_the_feral.a10442034d "
  "grandmaster_aldric.932443da3b hrodulf_alpha_of_frostfang.929a2a7596 hrodulf_the_alpha.146db3c2f6 jarl_bjarnulf_elder_of.3f9cb02cc0 "
  "witchfinder_kael.2d29cc79f5 nyx_shepherd_of_the.2efe78c276 vharn_the_cinder_tyrant.1a4a6620bd jarl.c2bcadea5b karl.b4f8e7de61").split())
+# 2b. the names of two dimensions, written the same in pt_br (docs/I18N_GLOSSARY.md: Nether, O Limiar): the Atlas dimension tabs
+ALLOW.update('noctis.t.%s'%i for i in ("limiar.b11c581e13 nether.b5ed296386").split())
 # 3. words spelled the same in Brazilian Portuguese (or loanwords kept as in vanilla pt_br), Roman-numeral dimension labels
 ALLOW.update(['noctis.art.avalanche.name','noctis.art.garrote.name','noctis.art.magnum_opus.name','noctis.art.nosferatu.name',
  'subtitles.noctis.skill.avalanche','subtitles.noctis.skill.garrote','subtitles.noctis.skill.magnum_opus','subtitles.noctis.skill.nosferatu',

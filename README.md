@@ -55,6 +55,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Dungeon and structure interiors](docs/INTERIORS_STRUCTURES.md): the room engine for dungeons, the ranked list of the 59 structures outside the towns, audit before and after, the generator-level rebuilds of seraph_gate, ember_bastion, penitent_monastery, vesper_manor, blood_cathedral and cinder_palace, the eighth batch (reachability audit, cathedral crypt, manor wings, monastery drums, open-air singles) the ninth (thorn_court towers and houses, big timber villages, road camps, ritual pit, loot-tier check) and the tenth (rooms by function in thorn_court, vharn_citadel, fang_hold, hunter_village, vesper_city and the nyx_sanctum nave).
 - [Block texture density](docs/BLOCK_TEXTURES.md): the vanilla-level pixel density pass and its metrics.
 - [Item icon craft](docs/ICON_TEXTURES.md): swords with their own silhouettes, one armour silhouette per line, tier and piece, rings and belts, the icon metric and what is not done.
+- [Compass and World Map (the Atlas)](docs/ATLAS.md): quest tracking, the compass, the 3D map, its cache and numbers, the Nemesis adapter.
 - [The Noctis Guide](docs/GUIDE.md): the in-game encyclopedia, its page format, pictures, translation and tests; [pictures still to capture](docs/GUIDE_SHOTS.md).
 - [Test evidence and remaining work](docs/TESTING.md) and the [release history](CHANGELOG.md).
 - [Translations](docs/i18n-report.md) and the shared [glossary](docs/GLOSSARY.md).

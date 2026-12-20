@@ -1,5 +1,10 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Atlas 1: quest tracking (20/12/2026, branch wt/atlas)
+
+- **Implemented and passing:** `AtlasTest` inside the required `pactos` GameTest: place table (ids unique, every structure JSON has a place, key packing at the extremes), follow rules (cap 5, order, auto-follow, prune, save and load, damaged data), groups, the `Waypoints` query for area and Gehena objectives, toggle and cap through `AtlasServer`, death and custom markers, Nemesis tracking with age uncertainty, payload round trips.
+- **To test by a person:** Follow in the Journal with 6 quests (the message at the cap), relog keeps the followed set, `/noctis follow` suggestions, walking up to a village and a dungeon (discovery at 48 blocks, no discovery in the Hall).
+
 ## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
 
 - **Implemented and passing:** `WebTest` Callings and respec cases inside the required `pactos` GameTest.
