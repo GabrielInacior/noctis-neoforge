@@ -7,6 +7,48 @@
 - **To test (not played):** walk the cell hall, asylum rooms, colosseum barracks and the hoard cave and judge whether each group reads as a work station; check that stations do not block doors when the structure is rotated; thorn_court on three more seeds and on a slope; open a bloodmaw cellar hatch by hand; penitent_monastery spawner-room chest at (54,31,13) is still unreachable by the walker; vesper_castle bastion rooms in game (the lectern books on the former lone-chair spots).
 - This closes the earlier line about empty torture and cell-hall floors, the 4 identical bastion rooms and lone armchairs as far as lints can tell; the owner has not seen it.
 
+## Place names (21/12/2026, branch wt/names)
+
+**Implemented.** Generator, registry, discovery title, consumers, Gazetteer, guide page, `/noctis places`. See [PLACE_NAMES](PLACE_NAMES.md).
+
+**Observed.**
+- `python tools/place_names.py --check`: 2369 word parts, 71 kinds, 105 structures, 20000 draws clean, 3 x 5000 placements unique (raw repeat rate about 14.5 percent before the registry fixes it), golden file current.
+- `runGameTestServer`: all 4 required tests passed; `PlaceNamesTest` ran 7378 checks (golden parity Java against Python, determinism, uniqueness, registry NBT round trip and cap, lang keys in en_us and pt_br, wire codec, discovery once per player, fallback, Gazetteer). A first run failed one check (a three-letter name of a werewolf den); the minimum word length is now four.
+- Preview client (`-PnoctisShowcase=places`): the title and subtitle appear in the right colour for castle, crypt and camp, and in pt_br ([gallery](gallery/names-castle.png), [pt_br](gallery/names-chapel-pt.png)). A long name overflowed the screen in the first capture; fixed and recaptured.
+- `check_dungeons.py`, `check_books.py` 0 errors, `guide_check.py` OK (244 pages), `i18n_check.py` pt_br 0 errors.
+
+**Review fixes (22/12/2026), observed.** `python tools/place_names.py --check` (title rules, 0.30 percent word cap, 14 founding lines per culture, Java and Python parity); `python tools/place_prep_pt.py --check`; `tools/i18n_check.py` pt_br 0 errors; `check_books.py` 0 errors; `guide_check.py` OK; Gradle: `build`, jar free of Showcase, Preview, CastleWalk and GenScan, full `runGameTestServer` (see the report of the integrator for the final run). **Inferred, not seen in a client:** the scholar option, the library loot chance (35 percent, checked only by the loader), the book rewriting when opened (`RightClickItem`, then the inventory is resent), the paged sync.
+
+**Still to test (by hand), added by the review.**
+- Talk to a scholar after discovering two places: "Do you keep a record of the places hereabouts?" gives a Gazetteer; talk again and it updates the book you carry (no second book). Before any discovery it says there is nothing to record.
+- Open a library chest in a town: about one in three holds a blank Gazetteer; right click it, it fills with your places (and shows "Nothing is written yet" when you have none); another player opening the same copy sees their own places.
+- Hold a Gazetteer, discover a new place, open the book: the new place is there.
+- In pt_br, read dialogue with `{place}` and `{near}` ("chegar ao Castelo X", "na Capela de Santa Orsa"), a quest title ("Defenda as muralhas do Castelo X"), an omen ("perto do ...") and the chronicle (`/noctis world chronicle`).
+- Ask a faction's NPC for gossip: the rumour names a place of that faction; with the brain off the old line returns.
+- Pre-existing world: log in, then `/noctis places all` lists the settlements of the world brain with names within a minute (adopt), and walking through their chunks does not give a second name.
+- Relog with more than 1024 places discovered (use `/noctis places all reveal` in a world with many structures): nothing is forgotten.
+- Leave a world and join another on the same client: the places list of the first world is not shown.
+
+**Still to test (by hand).**
+1. A new world: walk to a village, an outpost, a Noctis castle and a crypt; each shows a different name once, never again on the same visit.
+2. Reload and relog: the names are the same; `/noctis places` lists them; `/noctis places gazetteer` gives a readable book.
+3. Two players: the title shows only to the one who arrived; the other player's list stays separate.
+4. A world saved before this branch: places gain names as chunks are revisited; nothing crashes.
+5. Dialogue, quest and omen lines in en_us and pt_br with an instance name (check the "de {place}" lines in Portuguese).
+6. `placeTitles=false` and `placeNames=false` in the config.
+7. The atlas branch reading `PlaceNet.known()`; renumbering of the network registrar.
+
+## Might, review fixes (20/12/2026, branch wt/might)
+
+- **Implemented and passing:** `MightTest` now also checks a relog (health fraction restored, not healed; a second relog; a disconnect before the first apply; a level and a stage that heal only what they add; a respawn at full health; turning; a mortal keeps no fraction), `fairLevel` (alone, equals, a level-1 friend with a level-40 player, margin and monotonicity over a grid), `difficultyEase` and a zombie raised at level 30 under each difficulty, `partyFactor`, `healAmount` and `healBoss`, and `stridePercent` while sprinting. 1,171 checks in the GameTest run. `python -I tools/might_sim.py --check` (ranged packs, raid packs, Nemesis duels, path spread, -20 levels for every path), `python -I tools/pacing_sim.py --check`.
+- **To test in a client (nobody has):** log out at 40 percent health as a level-60 werewolf and back in: the bar must come back at 40 percent, not full; a level-1 and a level-40 player together against Overworld natives (their health should read like level 11); a boss with two players (it should take about 1.25 times as long, not half); a vampire's lifesteal on an Elder; the Build panel speed while sprinting (unchanged); the readout plate (the five pip bars under the title are not cut at the edge) at the three GUI scales; the Nightblade art with and without a target; every legacy art against a dummy at level 1 and level 100 (x1.30 and x4.27 of the old numbers); Easy and Hard difficulty against the same raid.
+- **Test flake.** In an earlier run three GameTests failed once and passed on the next run. `CompactTest.trialWrit` is the suspect (it searched 96 blocks around the player for Trial bosses while other tests of the same level spawn their own; it now searches 32 blocks around the altar and prints the bosses it found when it fails). Not reproduced in the full runs since; treated as load-related cross-test pollution, not as a Might bug.
+
+## Might: the power fantasy (20/12/2026, branch wt/might)
+
+- **Implemented and passing:** `python -I tools/might_sim.py --check` (every band holds); `python -I tools/pacing_sim.py --check`; `MightTest` inside `runGameTestServer` (formulas monotonic and bounded, caps, path identity, rating golden values, jump on turning, no stacking on repeated `apply`, clean removal when the pact is erased, payload round trip); build, jar free of Preview and test classes; i18n pt_br 0 errors; guide check.
+- **Observed (model only):** a fresh turned player kills a zombie in 1.2 to 1.8 hits (a mortal in iron 2.9) and loses 10 to 14 percent against four vanilla mobs (a mortal 90 percent); boss fights 65 to 142 seconds with margin x1.1 to x1.9 at the intended level.
+- **To test in a client (nobody has):** turn on a fresh world and compare a zombie, a husk pack and a night in the Overworld with a mortal; check the Power Level readout, the tier aura budget (at most 15 particles a second), the flash and sound at a level-up and a tier-up, the threat word on a Fiend, a Dread boss and a raider; the four lines in the Build panel; the bars of Gehena fiends with virtual health above 1024; a kill's Blood XP in Gehena (should match the old table); a boss fight at its level and 20 levels under; multiplayer with two bound players (the world rises with the strongest near); relog and death (no stacked modifiers, health full after turning); a Caster and an Archer Web build, which the model does not cover; the config switches `mightHud`, `mightAura`, `mightThreat`.
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.

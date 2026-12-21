@@ -21,6 +21,8 @@ TONES = {
         ],
         'town': [
             ("{place} sleeps with one ear open. {fact}", "{place} dorme com um ouvido aberto. {fact}"),
+            ("The smoke of {near} reaches us on a still morning. We do not wave back.", "A fumaça de {near} chega até nós numa manhã parada. Não acenamos de volta."),
+            ("A runner from {near} came through {place} at dawn, out of breath and out of manners.", "Um mensageiro de {near} passou por {place} ao amanhecer, sem fôlego e sem modos."),
             ("Nothing in {place} hides from a good nose. {fact} The rest is not worth the smelling.", "Nada em {place} se esconde de um bom nariz. {fact} O resto não vale o faro."),
             ("We hold {place} with teeth and tallies. Bring no trouble and no lies.", "Seguramos {place} com dentes e contas. Não traga problema nem mentira."),
             ("{fact} That is {place} for you: loud in the morning, honest at night.", "{fact} Assim é {place}: barulhenta de manhã, sincera à noite."),

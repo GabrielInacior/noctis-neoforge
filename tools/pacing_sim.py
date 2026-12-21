@@ -100,8 +100,9 @@ def tier_of(biomes):
     return 1
 
 
-HP_MULT = [float(x) for x in re.search(r'new float\[\] \{([\d.f, ]+)\}\[tier\(\)\]', FIE).group(1).replace('f', '').split(',')]
-DMG_MULT = [float(x) for x in re.search(r'new double\[\] \{([\d., ]+)\}\[tier\(\)\]', FIE).group(1).split(',')]
+# Blood XP is paid on the health a kind had before the world rose with the player (Fiends.Kind.xpHealth), so the road is unchanged by the Might rebalance
+HP_MULT = [float(x) for x in re.search(r'int xpHealth\(\) \{\s*return Math\.round\(hp \* new float\[\] \{([\d.f, ]+)\}', FIE).group(1).replace('f', '').split(',')]
+DMG_MULT = [float(x) for x in re.search(r'return dmg \* new double\[\] \{([\d., ]+)\}\[tier\(\)\]', FIE).group(1).split(',')]
 
 
 def fiend_stats():
@@ -198,22 +199,27 @@ ARMOR_POINTS = [15, 20, 24, 28, 32]
 SWORD = [6.0, 7.5, 9.0, 10.5, 12.0]   # damage per swing: handle, material bonus and blade, from Foundry
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import might_sim  # the player model of the power fantasy (docs/MIGHT.md): the average of the three pacts with the Bruiser Web
+
+
 def player_hp(level, invest=0.35):
-    """Maximum health: 20, three Elder Hearts (two hearts each) from level 18, and the share of Web points put in health."""
-    hearts = 6 if level >= 18 else 0
-    return 20 + hearts + 2 * invest * points(level)
+    """Maximum health of a bound player: the average of the three pacts (Might.GIFT, the Web and the Elder Hearts)."""
+    return sum(might_sim.Player(k, level, 'Bruiser').hp for k in (1, 2, 3)) / 3
 
 
-ARTS_FACTOR = 1.5     # arts, runes and accessories add half again to what the blade does
-SUSTAIN = 1.5         # potions, golden apples, the Rite of Vigor, Web regeneration and lifesteal stretch health by half
-LAND = 0.5            # boss attacks are telegraphed: a competent player dodges about half
+def player_ward(level):
+    return sum(might_sim.Player(k, level, 'Bruiser').ward for k in (1, 2, 3)) / 3
+
+
+ARTS_FACTOR = might_sim.ARTS_FACTOR
+SUSTAIN = might_sim.SUSTAIN
+LAND = might_sim.LAND
 
 
 def player_dps(level, invest=0.35, uptime=0.6):
-    """Damage per second against a boss: 1.6 swings a second, 60 percent of them landing, Web damage at 4 percent a point, arts on top."""
-    swings = 1.6
-    w = SWORD[gear_tier(level)] * (1 + 0.04 * invest * points(level))
-    return w * swings * uptime * ARTS_FACTOR
+    """Damage per second against a boss: the pacts' average damage a second (gear, Might and the Web), 60 percent landing, arts on top."""
+    return sum(might_sim.Player(k, level, 'Bruiser').dps_raw() for k in (1, 2, 3)) / 3 * uptime * ARTS_FACTOR
 
 
 # ----------------------------------------------------------------------------------------- bosses
@@ -267,7 +273,7 @@ def boss_rows():
         dps = player_dps(lv)
         fight = hp / dps
         # a typical hit comes every 4 seconds and half of them land
-        incoming = typical * LAND / 4.0
+        incoming = typical * (1 - player_ward(lv)) * LAND / 4.0
         survive = php / incoming
         out.append({'name': name, 'lv': lv, 'hp': hp, 'dmg': dmg, 'php': php, 'heavy': heavy, 'typical': typical,
                     'fight': fight, 'survive': survive, 'ratio': survive / fight, 'heavy_pct': 100 * heavy / player_hp(lv)})
@@ -377,10 +383,11 @@ def report():
     L.append('')
     L.append('#### Boss fairness at the level each boss is made for')
     L.append('')
-    L.append('Player health is 20, plus 6 from three Elder Hearts from level 18, plus 2 per Web point put in health, times %.1f for potions, golden apples, '
-             'the Rite of Vigor, regeneration and lifesteal. Boss attacks are magic damage and ignore armour, so health, healing and dodging decide the fight. '
-             'Fight time is boss health over the player damage per second (1.6 swings a second, 60 percent landing, times %.1f for arts, runes and accessories). '
-             'Survival time assumes one typical hit (8 times the damage multiplier) every four seconds, of which %d percent land.' % (SUSTAIN, ARTS_FACTOR, round(LAND * 100)))
+    L.append('The player is the Might model of docs/MIGHT.md (`tools/might_sim.py`): health, armour and ward of the pact at that Blood Level (the average of the three '
+             'pacts, Bruiser Web), the gear of the level, times %.1f for potions, golden apples, the Rite of Vigor and healing. Boss attacks are magic damage and ignore armour, '
+             'so health, ward, healing and dodging decide the fight. Fight time is boss health over the player damage per second (swings of the pact, 60 percent landing, '
+             'times %.1f for arts, runes and accessories). Survival time assumes one typical hit (8 times the damage multiplier) every four seconds, of which %d percent land, '
+             'against the player health and ward.' % (SUSTAIN, ARTS_FACTOR, round(LAND * 100)))
     L.append('')
     L.append('| Boss | Level | Health | Dmg x | Player HP | Typical hit | Heaviest hit | Fight (s) | Survive (s) | Margin |')
     L.append('|---|---|---|---|---|---|---|---|---|---|')

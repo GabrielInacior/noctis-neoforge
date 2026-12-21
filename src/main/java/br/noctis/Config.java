@@ -58,6 +58,16 @@ final class Config {
               "lead raids, remember the player and are replaced when they fall. Set false to stop the engine and the raid hook.")
           .define("nemesis", true);
 
+  static final ModConfigSpec.BooleanValue PLACE_NAMES =
+      B.comment(
+              "Proper names for every structure (docs/PLACE_NAMES.md): villages, castles, camps, dungeons and ruins get a name that is",
+              "kept for the life of the world, and quests, dialogue and rumours use it. Set false to go back to type names only.")
+          .define("placeNames", true);
+
+  static final ModConfigSpec.BooleanValue PLACE_TITLES =
+      B.comment("Show the name of a place as a title when a player first comes to it. Needs placeNames. Set false for silent discovery.")
+          .define("placeTitles", true);
+
   static final ModConfigSpec.DoubleValue NEMESIS_SPEED =
       B.comment("Multiplies the experience a Nemesis earns, so ranks change slower (0.25) or faster (4.0). 1.0 is the designed pace.")
           .defineInRange("nemesisPromotionSpeed", 1.0, 0.25, 4.0);
@@ -81,6 +91,18 @@ final class Config {
   static final ModConfigSpec.BooleanValue MENU_MUSIC =
       B.comment("Play the Noctis theme on the title screen instead of the Minecraft menu music.").define("menuMusic", true);
 
+  static final ModConfigSpec.BooleanValue MIGHT_AURA =
+      B.comment("Power aura: a few soft particles around a bound player from the second Power Level tier (docs/MIGHT.md). Client side; at most 15 particles a second (tier 1: 2.5, tier 2: 3.3, tiers 3 and 4: 10, tier 5: 15 plus a glow every two seconds).")
+          .define("mightAura", true);
+
+  static final ModConfigSpec.BooleanValue MIGHT_HUD =
+      B.comment("A small Power Level readout under the hearts and the level-up flash. Client side.")
+          .define("mightHud", true);
+
+  static final ModConfigSpec.BooleanValue MIGHT_THREAT =
+      B.comment("A word under the crosshair telling how a creature compares with you (weaker, even, stronger, far stronger). The server skips the scan of the creature in sight when its copy of this switch is off.")
+          .define("mightThreat", true);
+
   static final ModConfigSpec SPEC = B.build();
 
   static double spacing() {
@@ -88,6 +110,22 @@ final class Config {
       return SPACING.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 1.0;
+    }
+  }
+
+  static boolean placeNames() {
+    try {
+      return PLACE_NAMES.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean placeTitles() {
+    try {
+      return PLACE_TITLES.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
     }
   }
 
@@ -184,6 +222,30 @@ final class Config {
       return QUEST_XP.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 1.0;
+    }
+  }
+
+  static boolean mightAura() {
+    try {
+      return MIGHT_AURA.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean mightHud() {
+    try {
+      return MIGHT_HUD.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean mightThreat() {
+    try {
+      return MIGHT_THREAT.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
     }
   }
 }

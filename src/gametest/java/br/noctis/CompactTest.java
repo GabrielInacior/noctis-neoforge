@@ -103,8 +103,9 @@ final class CompactTest {
     for (int pact = 1; pact <= 3; pact++) {
       put(p, "path", pact);
       test.assertTrue(Rites.perform(p, level, spot, writ.get(0)), "The Writ calls a Trial for pact " + pact);
-      var boss = level.getEntitiesOfClass(Dread.Boss.class, p.getBoundingBox().inflate(96));
-      test.assertTrue(boss.size() == 1 && boss.get(0).kind() == 3 + pact, "The Trial is the pact's own: kind " + 3 + pact);
+      // the search stays near the altar: tests that run at the same time in the same level spawn bosses of their own, and a 96 block radius reached them
+      var boss = level.getEntitiesOfClass(Dread.Boss.class, new net.minecraft.world.phys.AABB(spot).inflate(32));
+      test.assertTrue(boss.size() == 1 && boss.get(0).kind() == 3 + pact, "The Trial is the pact's own: pact " + pact + " expects kind " + (3 + pact) + ", found " + boss.stream().map(b -> b.kind() + "@" + b.position() + (b.isAlive() ? "" : " dead")).toList());
       boss.forEach(b -> b.discard());
     }
   }

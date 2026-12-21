@@ -22,7 +22,7 @@ Effects (run in order when the option is taken):
     teach:<art id>   trade   end
     oath:<bloodline>   (only in the Elder scenes of the Hall of Oaths; defining, with a confirm text)
 Targets (`go`): a node id of the same script, or `end`.
-Slots usable in any text: {npc} {player} {place} {nemesis} {rank} {faction} {item} {count} {days} {reward} {fact}
+Slots usable in any text: {npc} {player} {place} {near} {nemesis} {rank} {faction} {item} {count} {days} {reward} {fact}
 """
 import json
 import re
@@ -34,7 +34,7 @@ LANG = ROOT / 'src/main/resources/assets/noctis/lang'
 
 MAX_LINE, MAX_OPTION, MAX_OPTIONS = 420, 90, 4
 WEIGHTS = ('minor', 'major', 'defining')
-SLOTS = {'npc', 'player', 'place', 'nemesis', 'rank', 'faction', 'item', 'count', 'days', 'reward', 'fact'}
+SLOTS = {'npc', 'player', 'place', 'near', 'nemesis', 'rank', 'faction', 'item', 'count', 'days', 'reward', 'fact'}
 COND = [re.compile(p) for p in (
     r'^(esteem|rung|level|stage|conscience)(>=|<=)-?\d+$', r'^pact:(vampire|werewolf|hunter)$', r'^line:[a-z_]+$',
     r'^art:[a-z_]+$', r'^trait:[a-z_]+$', r'^!?flag:[a-z0-9_]+$', r'^quest:[a-z_]+=(OFFERED|ACTIVE|READY|COMPLETED|FAILED|EXPIRED|ABANDONED)$',

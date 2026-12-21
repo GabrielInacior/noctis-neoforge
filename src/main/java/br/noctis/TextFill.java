@@ -55,23 +55,37 @@ final class TextFill {
     return out.toString();
   }
 
-  private static final Pattern PREPOSITION = Pattern.compile("\\b([Dd]e|[Ee]m) \\{([a-z_]+)}");
+  private static final Pattern PREPOSITION = Pattern.compile("\\b([Dd]e|[Ee]m|[Aa]|[Pp]or) \\{([a-z_]+)}");
 
-  /** Portuguese joins a preposition to the article or demonstrative a slot starts with: "de {place}" with "estas bandas" is "destas bandas". */
+  /**
+   * Portuguese joins a preposition to the article or demonstrative a slot starts with: "de {place}" with "estas bandas" is "destas
+   * bandas", with "o Castelo Vharndale" is "do Castelo Vharndale", "em" gives "no", "a" gives "ao" or "à" and "por" gives "pelo".
+   * "a" and "por" are only joined for the place slots, because elsewhere "a" is as often an article as a preposition, and a capital "A" starts a sentence.
+   */
   private static String contract(String raw, Map<String, Component> slots) {
     var m = PREPOSITION.matcher(raw);
     var out = new StringBuilder();
     while (m.find()) {
-      var value = slots.get(m.group(2));
+      String prep = m.group(1).toLowerCase(java.util.Locale.ROOT), slot = m.group(2);
+      var value = slots.get(slot);
       String text = value == null ? "" : value.getString(), joined = null;
-      for (var head : new String[] {"o ", "a ", "os ", "as ", "esta ", "este ", "estas ", "estes "})
-        if (text.startsWith(head)) {
-          boolean de = m.group(1).equalsIgnoreCase("de");
-          String first = (de ? "d" : "n") + text;
-          if (m.group(1).charAt(0) < 'a') first = Character.toUpperCase(first.charAt(0)) + first.substring(1);
-          joined = first;
-          break;
-        }
+      boolean place = slot.equals("place") || slot.equals("near");
+      int sp = text.indexOf(' ');
+      String head = sp < 0 ? "" : text.substring(0, sp), rest = sp < 0 ? "" : text.substring(sp);
+      String first = null;
+      boolean article = head.equals("o") || head.equals("a") || head.equals("os") || head.equals("as");
+      boolean demonstrative = head.equals("esta") || head.equals("este") || head.equals("estas") || head.equals("estes");
+      switch (prep) {
+        case "de" -> first = article || demonstrative ? "d" + head : null;
+        case "em" -> first = article || demonstrative ? "n" + head : null;
+        case "a" -> first = place && article && m.group(1).equals("a") ? (head.equals("o") ? "ao" : head.equals("a") ? "à" : head.equals("os") ? "aos" : "às") : null;
+        case "por" -> first = place && article ? (head.equals("o") ? "pelo" : head.equals("a") ? "pela" : head.equals("os") ? "pelos" : "pelas") : null;
+        default -> {}
+      }
+      if (first != null) {
+        if (m.group(1).charAt(0) < 'a') first = Character.toUpperCase(first.charAt(0)) + first.substring(1);
+        joined = first + rest;
+      }
       m.appendReplacement(out, Matcher.quoteReplacement(joined == null ? m.group() : joined));
     }
     m.appendTail(out);
