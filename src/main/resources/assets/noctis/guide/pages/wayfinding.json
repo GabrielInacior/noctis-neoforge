@@ -1,0 +1,202 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Three things work together to keep you from getting lost: the Journal (`N`) lists your quests and lets you choose which ones to follow, the compass at the top of the screen points at what you follow, and the world map (`M`) shows what you have already seen."
+  },
+  {
+   "t": "h",
+   "text": "Following quests"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Open the Journal with `N`, pick a quest in the Active tab and press the button at the bottom: **Follow** or **Stop following**. A followed quest has a diamond in the list.",
+    "You can follow up to five quests at once. The first one you followed is the one in focus: it is the only one that stays at the edge of the compass when it is behind you, and it shows its distance.",
+    "Quests are grouped by who gave them: a faction, a town, a Nemesis or the world. Each group has its own colour on the compass and on the map.",
+    "Which quests you follow is saved with your character and survives a restart. A finished or abandoned quest stops being followed by itself."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The compass"
+  },
+  {
+   "t": "p",
+   "text": "The compass is a thin strip at the top centre of the screen with the four directions and a tick for every 15 degrees. Things you follow appear on it as small white pictograms where they lie in front of you: the brightest is the quest you follow first, dim ones are quests you do not follow."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Icon",
+    "What it marks"
+   ],
+   "rows": [
+    [
+     "Diamond",
+     "A followed quest. A hollow diamond means an area: the goal is somewhere inside it."
+    ],
+    [
+     "Crossed blades",
+     "A Nemesis you are tracking. It fades with the age of the sighting."
+    ],
+    [
+     "Building, tower, cave and so on",
+     "The three nearest places you have discovered, in the colour of the faction that holds them."
+    ],
+    [
+     "Skull, bed, flag, pickaxe and so on",
+     "Where you died, your bed, and your own waypoints (the nearest four, in the colour and with the icon you chose)."
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Icons fade and shrink with distance. Past 64 blocks they turn into small icons.",
+    "The compass follows the filters of the map: a kind of place or a waypoint colour you switch off there is also gone from the strip.",
+    "The compass hides itself in menus, with `F1` and during cutscenes. Press `O` to hide or show it.",
+    "When you find a place, its name appears at the bottom left for a few seconds: **Discovered**."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The compass replaces the vanilla locator bar that used to take the place of the experience bar. The experience bar is back; your Blood Level is the small `Lv` number at the right end of the compass."
+  },
+  {
+   "t": "h",
+   "text": "The world map"
+  },
+  {
+   "t": "p",
+   "text": "Press `M`. The map is built from what your own eyes have seen: every chunk that has been loaded around you is remembered, per world and per dimension, and saved on your computer. Ground you have never seen stays black."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Control",
+    "Action"
+   ],
+   "rows": [
+    [
+     "Drag with the left button",
+     "Turn and tilt the map. It keeps turning a little after you let go."
+    ],
+    [
+     "Drag with the right button, or the arrow keys",
+     "Move across the map."
+    ],
+    [
+     "Mouse wheel, `+` and `-`",
+     "Zoom in and out."
+    ],
+    [
+     "=`T`",
+     "Switch between the tilted relief and the straight top view."
+    ],
+    [
+     "=`F`",
+     "Flat map: a plain picture with no 3D at all."
+    ],
+    [
+     "`A` and `D`",
+     "Turn the map in steps."
+    ],
+    [
+     "=`R`",
+     "Centre on yourself."
+    ],
+    [
+     "`1` to `5`",
+     "Overworld, Threshold, Nether, End and Gehena. The tabs at the top do the same."
+    ],
+    [
+     "=`Q`, `G`, `W`, `L`",
+     "Open the panels: Quests, Filters, Waypoints, Legend. `Tab` hides the panel."
+    ],
+    [
+     "=`/`",
+     "Search by name. `Esc` clears the search."
+    ],
+    [
+     "=`H`",
+     "Show or hide the line of hints at the bottom."
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The map is built of blocks, like the world it shows: every column is a coloured block with the colour of the ground, with cliffs and steps where the land rises, water as a flat pane and trees as little cubes. New ground rises out of the dark when you see it for the first time.",
+    "Places you have discovered stand on the relief as small models of themselves, made of blocks like the map: a castle shows its towers, a village its roofs, a colosseum its ring. A model is turned the way the real place is turned and is as big as the real place (a small shrine is drawn a little larger so you can read it). Far away it shrinks to one coloured block, and farther still it is only its icon; the nearest ones are drawn first, at most 24 at Medium quality and 64 at High, and none on the flat map or at Low. Underground places show their way in. Switch them with **Structure models** in the Filters panel (Layers) or in the options, where you can also hide the flat icon on a model that is close."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Waypoints"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Click bare ground on the map and a small window opens: give the point a name, a colour (12) and an icon (12), then press **Place**. Right-click the ground for a menu (place a waypoint, centre the map, copy the coordinates).",
+    "Press `B` anywhere, in the world or on the map, to drop a waypoint where you stand. You can have 64, each world keeps its own, and they are saved with your character on the server.",
+    "If you switch on **Waypoint beacons** in the options, a waypoint also floats over its spot in the world with a thin beam; look near it to read its name and distance. They are off by default, show the nearest few at once and fade with distance.",
+    "The Waypoints panel (`W`) lists them with their distance. The eye hides a point from the map and the compass without deleting it. Click a row to fly the map there, right-click it to edit, hide or delete.",
+    "When you die, a skull waypoint appears where you fell (only the last one is kept)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Filters and quests on the map"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The Filters panel (`G`) switches on and off: places by realm (vampire, werewolf, hunter) and by kind (towns and strongholds, bosses, dungeons and crypts, ruins and shrines, other places), every quest or only the followed ones, Nemeses, your own places, your waypoints by colour (right-click a colour to keep only that one), ground you have explored only, and the layers (terrain, markers, names, grid, fog). Your choice is remembered, and the number on the button tells how many switches differ from the default.",
+    "The Quests panel (`Q`) lists every live quest by group with its distance. The pin follows or unfollows it; click the title to fly to its place. A followed quest shows on the map and on the compass.",
+    "Places you have discovered are marked in the colour of the faction that holds them. The seat of an Elder shows the Elder's own colour. Hover over a marker for its name.",
+    "Followed quests appear as diamonds in the colour of their group, and the others when you ask for every quest in the filters. The Hall of Oaths is on no map."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Nemeses on the map"
+  },
+  {
+   "t": "p",
+   "text": "A Nemesis you have met is marked where you last saw it. The older the sighting, the fainter the mark, and a dashed ring around it grows: it is the area where the Nemesis may be by now. Press **Track** on its card in the Nemesis screen (`I`) and it joins the compass too. Stop tracking from the same button."
+  },
+  {
+   "t": "h",
+   "text": "Options and cost"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Options screen:** click the cog at the top left of the map (or press `P` there), use the button on the pause menu, or bind the key *Options of the compass and the map* in Controls. You can choose the icon style of the compass (white pictograms like Skyrim, the default, or coloured), turn the compass on or off, move it (top or just above the hotbar), make it wider or narrower and more or less see-through, choose which markers it shows (quests, places, your Nemesis, waypoints, where you fell), show distances under every marker, move or hide the Blood Level, switch the beacons in the world on, bring back the plain vanilla bars, and choose the map quality, how many names it writes and its memory. Everything applies at once: look at the compass behind the screen. Nothing you change here hides anything from the game itself, only from your screen.",
+    "The same settings are in `config/noctis-atlas.toml`.",
+    "**Map quality** is Low, Medium (default) or High. Low draws the flat map and uses no 3D at all, which is the choice for a weak graphics card. High draws the relief on a finer grid and keeps more of it in memory.",
+    "The remembered terrain takes about 70 to 300 bytes per explored chunk on disk and has a size limit (by default 128 MB per world, the oldest files go first). With the map closed it costs close to nothing."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Fast travel does not exist. The map is for knowing where you are going, not for skipping the road."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Compact's surveyors drew maps the same way. See [[lore_wayfinding|why the map is made of memory]]."
+  },
+  {
+   "t": "link",
+   "page": "controls"
+  },
+  {
+   "t": "link",
+   "page": "hud"
+  }
+ ]
+}

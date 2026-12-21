@@ -654,8 +654,10 @@
 "bloodstone_from_bloodstone_block",
 "smelting/bloodstone_from_blasting_bloodstone_ore",
 "smelting/bloodstone_from_blasting_deepslate_bloodstone_ore",
+"smelting/bloodstone_from_blasting_gloam_bloodstone_ore",
 "smelting/bloodstone_from_smelting_bloodstone_ore",
-"smelting/bloodstone_from_smelting_deepslate_bloodstone_ore"
+"smelting/bloodstone_from_smelting_deepslate_bloodstone_ore",
+"smelting/bloodstone_from_smelting_gloam_bloodstone_ore"
 ],
 "bloodstone_block": [
 "bloodstone_block"
@@ -2227,6 +2229,10 @@
 "gunwarden_weathervane": [
 "gunwarden_weathervane"
 ],
+"hemolite": [
+"smelting/hemolite_from_blasting_hemolite_ore",
+"smelting/hemolite_from_smelting_hemolite_ore"
+],
 "hemomancer_staff": [
 "hemomancer_staff"
 ],
@@ -2619,8 +2625,56 @@
 "medalha": [
 "medalha"
 ],
+"minecraft:coal": [
+"smelting/coal_from_blasting_abyssal_coal_ore",
+"smelting/coal_from_blasting_gloam_coal_ore",
+"smelting/coal_from_smelting_abyssal_coal_ore",
+"smelting/coal_from_smelting_gloam_coal_ore"
+],
+"minecraft:copper_ingot": [
+"smelting/copper_ingot_from_blasting_abyssal_copper_ore",
+"smelting/copper_ingot_from_blasting_gloam_copper_ore",
+"smelting/copper_ingot_from_smelting_abyssal_copper_ore",
+"smelting/copper_ingot_from_smelting_gloam_copper_ore"
+],
+"minecraft:diamond": [
+"smelting/diamond_from_blasting_abyssal_diamond_ore",
+"smelting/diamond_from_blasting_silverroot_diamond_ore",
+"smelting/diamond_from_smelting_abyssal_diamond_ore",
+"smelting/diamond_from_smelting_silverroot_diamond_ore"
+],
+"minecraft:emerald": [
+"smelting/emerald_from_blasting_abyssal_emerald_ore",
+"smelting/emerald_from_blasting_cliff_emerald_ore",
+"smelting/emerald_from_smelting_abyssal_emerald_ore",
+"smelting/emerald_from_smelting_cliff_emerald_ore"
+],
+"minecraft:gold_ingot": [
+"smelting/gold_ingot_from_blasting_abyssal_gold_ore",
+"smelting/gold_ingot_from_blasting_frostgold_ore",
+"smelting/gold_ingot_from_smelting_abyssal_gold_ore",
+"smelting/gold_ingot_from_smelting_frostgold_ore"
+],
 "minecraft:gunpowder": [
 "gunpowder_from_saltpetre"
+],
+"minecraft:iron_ingot": [
+"smelting/iron_ingot_from_blasting_abyssal_iron_ore",
+"smelting/iron_ingot_from_blasting_spirit_iron_ore",
+"smelting/iron_ingot_from_smelting_abyssal_iron_ore",
+"smelting/iron_ingot_from_smelting_spirit_iron_ore"
+],
+"minecraft:lapis_lazuli": [
+"smelting/lapis_lazuli_from_blasting_abyssal_lapis_ore",
+"smelting/lapis_lazuli_from_blasting_silverroot_lapis_ore",
+"smelting/lapis_lazuli_from_smelting_abyssal_lapis_ore",
+"smelting/lapis_lazuli_from_smelting_silverroot_lapis_ore"
+],
+"minecraft:redstone": [
+"smelting/redstone_from_blasting_abyssal_redstone_ore",
+"smelting/redstone_from_blasting_moonlit_redstone_ore",
+"smelting/redstone_from_smelting_abyssal_redstone_ore",
+"smelting/redstone_from_smelting_moonlit_redstone_ore"
 ],
 "mirror_glass": [
 "limiar/mirror_glass"
@@ -2630,6 +2684,10 @@
 ],
 "mirror_monolith": [
 "limiar/mirror_monolith"
+],
+"mirror_silver": [
+"smelting/mirror_silver_from_blasting_mirror_silver_ore",
+"smelting/mirror_silver_from_smelting_mirror_silver_ore"
 ],
 "mirrorstone_brick_slab": [
 "mirrorstone_brick_slab"
@@ -2743,9 +2801,11 @@
 "moonsteel_from_moonsteel_block",
 "moonsteel_from_nuggets",
 "smelting/moonsteel_from_blasting_deepslate_moonsteel_ore",
+"smelting/moonsteel_from_blasting_gloam_moonsteel_ore",
 "smelting/moonsteel_from_blasting_moonsteel_ore",
 "smelting/moonsteel_from_blasting_raw_moonsteel",
 "smelting/moonsteel_from_smelting_deepslate_moonsteel_ore",
+"smelting/moonsteel_from_smelting_gloam_moonsteel_ore",
 "smelting/moonsteel_from_smelting_moonsteel_ore",
 "smelting/moonsteel_from_smelting_raw_moonsteel"
 ],
@@ -3393,6 +3453,10 @@
 "spirit_lamp": [
 "limiar/spirit_lamp"
 ],
+"spirit_quartz": [
+"smelting/spirit_quartz_from_blasting_spirit_quartz_ore",
+"smelting/spirit_quartz_from_smelting_spirit_quartz_ore"
+],
 "spiritwisp_block": [
 "spiritwisp_block"
 ],
@@ -3534,8 +3598,10 @@
 ],
 "sunstone": [
 "smelting/sunstone_from_blasting_deepslate_sunstone_ore",
+"smelting/sunstone_from_blasting_gloam_sunstone_ore",
 "smelting/sunstone_from_blasting_sunstone_ore",
 "smelting/sunstone_from_smelting_deepslate_sunstone_ore",
+"smelting/sunstone_from_smelting_gloam_sunstone_ore",
 "smelting/sunstone_from_smelting_sunstone_ore",
 "sunstone_from_sunstone_block"
 ],
@@ -3709,6 +3775,10 @@
 ],
 "twin_kukris": [
 "twin_kukris"
+],
+"umbral_quartz": [
+"smelting/umbral_quartz_from_blasting_umbral_quartz_ore",
+"smelting/umbral_quartz_from_smelting_umbral_quartz_ore"
 ],
 "umbral_quartz_clasp": [
 "umbral_quartz_clasp"

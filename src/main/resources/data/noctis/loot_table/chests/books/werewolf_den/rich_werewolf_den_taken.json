@@ -22,56 +22,6 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Notes on the Smokers",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.werewolf_den.vol.smoker.1"
-          },
-          {
-           "translate": "noctis.misc.werewolf_den.vol.smoker.2"
-          },
-          {
-           "translate": "noctis.misc.werewolf_den.vol.smoker.3"
-          },
-          {
-           "translate": "noctis.misc.werewolf_den.vol.smoker.4"
-          },
-          {
-           "translate": "noctis.misc.werewolf_den.vol.smoker.5"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.werewolf_den.vol.smoker.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.werewolf_den.vol.smoker.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "rolls": 1,
-   "entries": [
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
          "title": "Notes on the Trophies",
          "author": "",
          "generation": 1,

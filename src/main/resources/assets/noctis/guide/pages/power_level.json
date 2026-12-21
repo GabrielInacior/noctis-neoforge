@@ -1,0 +1,71 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A mortal stays exactly as vanilla Minecraft. The moment a soul is bound to a pact, **Might** adds to the body: more health, harder blows, a faster blade, thicker skin, a ward against damage, a quicker stride and slow healing. It starts at about twice a mortal's damage and grows with every Blood Level and with each stage. The Blood Web and your gear come on top."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Path",
+    "What it is"
+   ],
+   "rows": [
+    [
+     "Vampire",
+     "Speed, lifesteal and strength at night."
+    ],
+    [
+     "Werewolf",
+     "Raw damage, the most health, claws and the fastest healing."
+    ],
+    [
+     "Hunter",
+     "Reach, critical strikes, thick skin, and a ward against vampire and werewolf kind."
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Power Level"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "It is one number made from your health, damage, blade speed, armour, ward, critical strikes, lifesteal and regeneration. A mortal in iron is about 1,000.",
+    "Two creatures of the same number are an even fight; double the number and you win with ease or lose the same way.",
+    "The **title** follows the number: Awakened, Bloodbound, Dread, Calamity, Mythic. Each tier brings a stronger aura around you, and the fifth a glow.",
+    "Reaching a new level or tier flashes the screen and plays a sound."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Reading a creature"
+  },
+  {
+   "t": "p",
+   "text": "Look at a creature: a word under the crosshair says how it compares with you. **Harmless**, **Weaker**, **Even**, **Stronger** or **Far stronger**, with its own Power Level. Bosses are made to read Even or Stronger at the level that opens them."
+  },
+  {
+   "t": "h",
+   "text": "The numbers"
+  },
+  {
+   "t": "p",
+   "text": "The Blood Web screen, under **Build**, lists your real numbers: damage a hit, swings a second, health, speed, damage taken, critical chance, lifesteal and regeneration."
+  },
+  {
+   "t": "h",
+   "text": "The world rises with you"
+  },
+  {
+   "t": "p",
+   "text": "Raiders, bounty hunters, named enemies and the horrors of the Overworld grow with the bound players near them, so a fight at level 30 is still a fight. A friend of a much lower level holds them back: they follow the group, never more than ten levels above its lowest member, and the game difficulty eases the rise (peaceful none, easy three quarters). Past level 30 the horrors of the Overworld stop growing: you have outgrown them. The natives of Gehena and the bosses are fixed for the level that opens them."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The aura, the readout and the word under the crosshair each have a switch in the config: `mightAura`, `mightHud`, `mightThreat`."
+  }
+ ]
+}

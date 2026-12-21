@@ -741,6 +741,12 @@ class Kit:
             return False
         return s.island(z, kind, x, zz, rng)
 
+    def stations(s, z, names, pitch=(6, 5), inset=3, seed=0, limit=99, band=None):
+        """Composed work stations (rack with brazier and table, cage block, surgical table with lamp, drill line, fire pit ...) on an aligned lattice in the
+        middle of the room: tools/stations.py. Returns the number placed."""
+        import stations as ST
+        return ST.place(z, names, pitch=pitch, inset=inset, seed=seed, limit=limit, band=band)
+
     def islands(s, z, kinds, pitch=4, inset=3, seed=0, limit=99):
         """What used to be a staggered lattice of random groups is now a layout with rules, by what each kind IS: beds in rows with their heads to the long walls
         (bed_rows), tables and desks in an aligned grid with the chairs facing them (seat_rows), library stacks in rows (stack_rows), single props down the middle
@@ -749,8 +755,19 @@ class Kit:
         rng = random.Random(h3(z.x1, z.z1, z.y) + seed * 7)
         uniq = list(dict.fromkeys(kinds))
         placed = 0
+        sts = [k[8:] for k in uniq if k.startswith('station:')]
+        ats = [k[3:] for k in uniq if k.startswith('at:')]                # phase 10: 'at:<station>:<fx>:<fz>:<rot>' puts a station at a fraction of the room (0..1 across x and z)
+        uniq = [k for k in uniq if not k.startswith('station:') and not k.startswith('at:')]
         if s.open_air(z):
             return s._open_rows(z, uniq, pitch, inset, limit, rng)
+        if sts:           # phase 9: composed work stations in the middle band of the room (tools/stations.py)
+            placed += s.stations(z, sts, seed=seed)
+        if ats:
+            import stations as ST
+            for a in ats:
+                nm, fx, fz, rr = a.split(':')
+                if ST.place_at(z, nm, z.x1 + int(round(float(fx) * (z.x2 - z.x1))), z.z1 + int(round(float(fz) * (z.z2 - z.z1))), int(rr), search=2):
+                    placed += 1
         if 'bedroll' in uniq:
             placed += s.bed_rows(z, pitch=3, limit=limit)
         seats = [k for k in uniq if k in SEAT_KINDS]

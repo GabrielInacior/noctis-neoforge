@@ -284,33 +284,33 @@ The whole road to level 100 takes about **28.7 h** of play at this rate; every l
 
 #### Boss fairness at the level each boss is made for
 
-Player health is 20, plus 6 from three Elder Hearts from level 18, plus 2 per Web point put in health, times 1.5 for potions, golden apples, the Rite of Vigor, regeneration and lifesteal. Boss attacks are magic damage and ignore armour, so health, healing and dodging decide the fight. Fight time is boss health over the player damage per second (1.6 swings a second, 60 percent landing, times 1.5 for arts, runes and accessories). Survival time assumes one typical hit (8 times the damage multiplier) every four seconds, of which 50 percent land.
+The player is the Might model of docs/MIGHT.md (`tools/might_sim.py`): health, armour and ward of the pact at that Blood Level (the average of the three pacts, Bruiser Web), the gear of the level, times 1.5 for potions, golden apples, the Rite of Vigor and healing. Boss attacks are magic damage and ignore armour, so health, ward, healing and dodging decide the fight. Fight time is boss health over the player damage per second (swings of the pact, 60 percent landing, times 1.5 for arts, runes and accessories). Survival time assumes one typical hit (8 times the damage multiplier) every four seconds, of which 50 percent land, against the player health and ward.
 
 | Boss | Level | Health | Dmg x | Player HP | Typical hit | Heaviest hit | Fight (s) | Survive (s) | Margin |
 |---|---|---|---|---|---|---|---|---|---|
-| The Hollow Seraph | 90 | 4200 | 2.30 | 187 | 18.4 | 44.2 (35%) | 82 | 82 | x1.0 |
-| Countess Maren, Elder of Vesper | 18 | 950 | 1.10 | 71 | 8.8 | 18.8 (40%) | 52 | 64 | x1.2 |
-| Hrodulf, Alpha of Frostfang | 18 | 1050 | 1.00 | 71 | 8.0 | 18.8 (40%) | 57 | 71 | x1.2 |
-| Grandmaster Aldric | 18 | 900 | 1.15 | 71 | 9.2 | 18.8 (40%) | 49 | 61 | x1.3 |
-| The Gorged One | 8 | 480 | 0.90 | 45 | 7.2 | 12.1 (40%) | 37 | 50 | x1.4 |
-| Fenrath the Feral | 8 | 440 | 0.95 | 45 | 7.6 | 12.1 (40%) | 34 | 48 | x1.4 |
-| Witchfinder Kael | 8 | 420 | 0.90 | 45 | 7.2 | 12.1 (40%) | 32 | 50 | x1.6 |
-| Vharn, the Cinder Tyrant | 40 | 2100 | 1.40 | 107 | 11.2 | 26.9 (38%) | 73 | 76 | x1.0 |
-| Nyx, Shepherd of the Void | 50 | 2600 | 1.55 | 123 | 12.4 | 29.8 (36%) | 81 | 79 | x1.0 |
-| Jarl Bjarnulf, Elder of Bjornheim | 18 | 1100 | 1.00 | 71 | 8.0 | 18.8 (40%) | 60 | 71 | x1.2 |
-| Baba Rada, Elder of the Strigoi | 55 | 1200 | 1.60 | 131 | 12.8 | 30.7 (35%) | 36 | 82 | x2.3 |
-| Mother Naamah, Elder of the Lilin | 62 | 1100 | 1.50 | 142 | 12.0 | 28.8 (30%) | 31 | 95 | x3.1 |
-| Steinar Unpaid, Elder of the Draugr | 70 | 1500 | 1.70 | 155 | 13.6 | 32.6 (32%) | 34 | 91 | x2.7 |
-| Oona Who Answers, Elder of the Moonhowl | 32 | 1000 | 1.20 | 93 | 9.6 | 23.0 (37%) | 45 | 78 | x1.7 |
-| Dagan the Lean, Elder of the Bloodmaw | 45 | 1300 | 1.45 | 115 | 11.6 | 27.8 (36%) | 43 | 79 | x1.8 |
-| Hesper Rootbound, Elder of the Thornhide | 60 | 1600 | 1.55 | 139 | 12.4 | 29.8 (32%) | 45 | 90 | x2.0 |
-| Marshal Dorcas Reed, Elder of the Gunwardens | 35 | 1150 | 1.30 | 99 | 10.4 | 25.0 (38%) | 49 | 76 | x1.5 |
-| Magister Quell, Elder of the Arcanum | 50 | 1350 | 1.50 | 123 | 12.0 | 28.8 (35%) | 42 | 82 | x1.9 |
-| Mister Lamb, Elder of the Nightblades | 65 | 1250 | 1.60 | 147 | 12.8 | 30.7 (31%) | 34 | 92 | x2.7 |
-| Threshold Sovereign 1 | 28 | 820 | 2.20 | 87 | 13.2 | 19.8 (34%) | 39 | 53 | x1.4 |
-| Threshold Sovereign 3 | 28 | 1060 | 2.20 | 87 | 13.2 | 19.8 (34%) | 50 | 53 | x1.1 |
-| Gehena King 1 | 70 | 2800 | 2.60 | 155 | 15.6 | 23.4 (23%) | 64 | 80 | x1.3 |
-| Gehena King 3 | 70 | 3200 | 2.60 | 155 | 15.6 | 23.4 (23%) | 73 | 80 | x1.1 |
+| The Hollow Seraph | 90 | 58750 | 1.21 | 183 | 9.7 | 23.2 (19%) | 120 | 189 | x1.6 |
+| Countess Maren, Elder of Vesper | 18 | 5900 | 0.75 | 84 | 6.0 | 14.4 (26%) | 87 | 126 | x1.4 |
+| Hrodulf, Alpha of Frostfang | 18 | 5800 | 0.75 | 84 | 6.0 | 14.4 (26%) | 86 | 126 | x1.5 |
+| Grandmaster Aldric | 18 | 5700 | 0.75 | 84 | 6.0 | 14.4 (26%) | 84 | 126 | x1.5 |
+| The Gorged One | 8 | 2450 | 0.75 | 60 | 6.0 | 14.4 (36%) | 62 | 88 | x1.4 |
+| Fenrath the Feral | 8 | 2500 | 0.75 | 60 | 6.0 | 14.4 (36%) | 64 | 88 | x1.4 |
+| Witchfinder Kael | 8 | 2400 | 0.75 | 60 | 6.0 | 14.4 (36%) | 61 | 88 | x1.4 |
+| Vharn, the Cinder Tyrant | 40 | 22050 | 0.75 | 122 | 6.0 | 14.4 (18%) | 125 | 188 | x1.5 |
+| Nyx, Shepherd of the Void | 50 | 26950 | 0.82 | 131 | 6.6 | 15.7 (18%) | 125 | 188 | x1.5 |
+| Jarl Bjarnulf, Elder of Bjornheim | 18 | 5700 | 0.75 | 84 | 6.0 | 14.4 (26%) | 84 | 126 | x1.5 |
+| Baba Rada, Elder of the Strigoi | 55 | 19650 | 1.29 | 137 | 10.3 | 24.8 (27%) | 86 | 126 | x1.5 |
+| Mother Naamah, Elder of the Lilin | 62 | 22700 | 1.37 | 144 | 11.0 | 26.3 (27%) | 89 | 126 | x1.4 |
+| Steinar Unpaid, Elder of the Draugr | 70 | 25150 | 1.50 | 156 | 12.0 | 28.8 (28%) | 82 | 126 | x1.5 |
+| Oona Who Answers, Elder of the Moonhowl | 32 | 9700 | 1.00 | 110 | 8.0 | 19.2 (26%) | 88 | 126 | x1.4 |
+| Dagan the Lean, Elder of the Bloodmaw | 45 | 16550 | 1.16 | 125 | 9.3 | 22.3 (27%) | 85 | 126 | x1.5 |
+| Hesper Rootbound, Elder of the Thornhide | 60 | 20750 | 1.33 | 140 | 10.6 | 25.5 (27%) | 83 | 126 | x1.5 |
+| Marshal Dorcas Reed, Elder of the Gunwardens | 35 | 10600 | 1.02 | 112 | 8.2 | 19.6 (26%) | 86 | 126 | x1.5 |
+| Magister Quell, Elder of the Arcanum | 50 | 18950 | 1.22 | 131 | 9.8 | 23.4 (27%) | 88 | 127 | x1.4 |
+| Mister Lamb, Elder of the Nightblades | 65 | 23350 | 1.42 | 148 | 11.4 | 27.3 (28%) | 89 | 126 | x1.4 |
+| Threshold Sovereign 1 | 28 | 8800 | 1.30 | 107 | 7.8 | 11.7 (16%) | 88 | 125 | x1.4 |
+| Threshold Sovereign 3 | 28 | 8900 | 1.30 | 107 | 7.8 | 11.7 (16%) | 89 | 125 | x1.4 |
+| Gehena King 1 | 70 | 40600 | 1.35 | 156 | 8.1 | 12.2 (12%) | 132 | 187 | x1.4 |
+| Gehena King 3 | 70 | 41000 | 1.35 | 156 | 8.1 | 12.2 (12%) | 133 | 187 | x1.4 |
 
 Margin is survival time over fight time: below 1 the boss wins a straight trade, about 1.5 to 3 is an even fight that rewards dodging and potions, above 4 is a walkover.
 

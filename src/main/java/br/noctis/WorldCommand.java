@@ -248,7 +248,7 @@ final class WorldCommand {
     for (int i = 0; i < Math.min(12, list.size()); i++) {
       var s = list.get(i);
       var state = T.tr(s.state().label);
-      var name = T.tr(WorldBrain.siteName(s.site));
+      var name = PlaceNames.label(s);
       if (s.dim == dim)
         say(src, T.tr("%s §7• %s • tier %s • %s • %s blocks away at %s, %s", faction(s.faction), name, s.tier, state, (int) Math.hypot(s.x - px, s.z - pz), s.x, s.z));
       else say(src, T.tr("%s §7• %s • tier %s • %s • in %s", faction(s.faction), name, s.tier, state, b.dimName(s.dim)));
@@ -264,7 +264,7 @@ final class WorldCommand {
     var a = faction(e.a());
     var c = faction(e.b());
     return switch (e.kind()) {
-      case SETTLEMENT -> T.tr("%s settlement known: %s (tier %s)", a, T.tr(WorldBrain.siteName(e.text())), e.value());
+      case SETTLEMENT -> T.tr("%s settlement known: %s (tier %s)", a, PlaceNames.label(e.text(), e.x(), e.z()), e.value());
       case LOSS -> T.tr("%s loses its hold on the region at %s, %s", a, e.x(), e.z());
       case FLIP -> T.tr("%s takes the region at %s, %s from %s", a, e.x(), e.z(), c);
       case RELATION -> T.tr("%s and %s are now in %s", a, c, T.tr(Rel.values()[Math.clamp(e.value(), 0, 4)].label));
@@ -343,7 +343,7 @@ final class WorldCommand {
       return 0;
     }
     NpcBrain.raise(level, s, k, p.blockPosition(), p.getUUID(), level.getGameTime());
-    say(src, T.tr("§7Alarm raised at %s.", T.tr(WorldBrain.siteName(s.site))));
+    say(src, T.tr("§7Alarm raised at %s.", PlaceNames.label(s)));
     return 1;
   }
 

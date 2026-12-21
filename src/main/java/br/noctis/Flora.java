@@ -82,9 +82,6 @@ final class Flora {
   static final String[] GLOW_PLANTS = {"bloodbell", "wisp_lily", "marrowlight", "rime_bloom", "void_orchid", "salt_lantern", "clotbloom"};
   /** Rising spikes, the floor twins of SPIKES. */
   static final String[] STALAGMITES = {"blood_stalagmite", "bone_stalagmite", "ice_stalagmite", "obsidian_stalagmite", "flesh_stalagmite"};
-  /** Vanilla resources in Gehena rock: DEEP_ORE_DROPS[i] (minecraft ids) drop from DEEP_ORES[i]. */
-  static final String[] DEEP_ORES = {"abyssal_coal_ore", "abyssal_iron_ore", "abyssal_gold_ore", "abyssal_diamond_ore"};
-  static final String[] DEEP_ORE_DROPS = {"coal", "raw_iron", "raw_gold", "diamond"};
 
   static void reg(String id, java.util.function.Function<BlockBehaviour.Properties, ? extends Block> f, UnaryOperator<BlockBehaviour.Properties> p) {
     var holder = Foundry.BLOCKS.registerBlock(id, f, p);
@@ -261,11 +258,6 @@ final class Flora {
     for (String id : STALAGMITES)
       reg(id, Rooted::new, p -> p.strength(1.2f).noOcclusion().sound(id.startsWith("ice") ? SoundType.GLASS : id.startsWith("flesh") ? SoundType.SCULK
           : id.startsWith("bone") ? SoundType.BONE_BLOCK : SoundType.POINTED_DRIPSTONE).lightLevel(s -> id.startsWith("blood") ? 5 : 0).pushReaction(DESTROY));
-    int[][] xp = {{0, 2}, {0, 0}, {0, 0}, {3, 7}};
-    for (int i = 0; i < DEEP_ORES.length; i++) {
-      var drops = net.minecraft.util.valueproviders.UniformInt.of(xp[i][0], xp[i][1]);
-      reg(DEEP_ORES[i], p -> new DropExperienceBlock(drops, p), p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 3).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
-    }
   }
 
   /** A spike that rises from the block below: stalagmites. */

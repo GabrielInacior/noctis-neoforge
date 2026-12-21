@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "noctis:abyssal_diamond_ore"
+    "noctis:abyssal_diamond_ore",
+    "noctis:silverroot_diamond_ore"
   ]
 }

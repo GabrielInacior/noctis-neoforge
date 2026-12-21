@@ -32,6 +32,7 @@ import audit_interiors as AI  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 import os  # noqa: E402
+ROOT_ASSETS = ROOT / 'src/main/resources/assets/noctis/blockstates'
 LOGD = Path(os.environ.get('NOCTIS_ROOMS_LOG') or (ROOT / 'tools/rooms_log'))
 BASELINE = ROOT / 'tools/coherence_baseline.json'
 H4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
@@ -101,6 +102,21 @@ def category(name):
     return None
 
 
+FAMILY = re.compile(r'^(vesper|frost|dawn|velvet|thorn|pale|penitent|ashen|cinder|bjorn)_')
+_FAM = {'velvet': 'vesper'}
+
+
+def family_of(name):
+    m = FAMILY.match(name)
+    f = m.group(1) if m else 'vesper'
+    return _FAM.get(f, f)
+
+
+def have_prop(name):
+    return (ROOT_ASSETS / f'{name}.json').is_file()
+
+
+
 def lint(sid):
     sc = AS.Scene(sid)
     sx, sy, sz = sc.size
@@ -147,6 +163,22 @@ def lint(sid):
 
     issues = defaultdict(list)
     fixes = []
+
+    def walk(x, y, z):
+        """A standing cell: floor under it, two cells of air."""
+        return inb(x, y, z) and inb(x, y - 1, z) and not anyblock(x, y, z) and not anyblock(x, y + 1, z) and bool(solidbase[x, y - 1, z])
+
+    RING = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]
+
+    def safe(cx, cz, y, extra=()):
+        """Blocking the cell (cx, cz) leaves the walkable cells of its ring in one arc: it cannot cut a walkway (the simple-point rule of a grid)."""
+        w = [walk(cx + a, y, cz + b) or (cx + a, cz + b) in extra for a, b in RING]
+        if all(w):
+            return True
+        return sum(1 for i in range(8) if w[i] and not w[i - 1]) <= 1
+
+    books_at = [pos for pos, nbt_ in sc.tiles.items() if sc.name_at(*pos) == 'lectern' and 'Book' in nbt_]
+
 
     def cat_at(x, y, z):
         return catof[g[x, y, z]] if inb(x, y, z) else None
@@ -223,26 +255,59 @@ def lint(sid):
                 above = inb(p['x'], p['y'] + 1, p['z']) and names[g[p['x'], p['y'] + 1, p['z']]] not in AI.AIR and props[g[p['x'], p['y'] + 1, p['z']]].get('hanging') != 'true'      # a lantern or candle stood on it: it goes along (one hung from above stays)
                 fixes.append(dict(kind=kind, name=p['name'], pos=(p['x'] + ox, p['y'] + oy, p['z'] + oz), op='move', facing=c[2] if 'chest' in p['name'] else None,
                                   to=(c[0] + ox, p['y'] + oy, c[1] + oz), two=bool(above)))
-        elif kind == 'bed_open' and p['f'] in FACE:
-            # a bed in the middle of a room gets a bedside table beside the head
-            fdx, fdz = FACE[p['f']]
-            y = p['y']
+        elif kind == 'bed_open':
+            # a bed that touches nothing gets a bedside piece beside the head (the family's hutch, or its tea table); a bunk bed is read at the floor it stands on
+            fdx, fdz = FACE.get(p['f'], FACE['north'])          # a bedroll has no facing: any side will do
+            y = p['y'] - (1 if p['pr'].get('half') == 'upper' else 0)
             hx, hz = p['x'], p['z']
-            for cx, cz in [(hx - fdz, hz + fdx), (hx + fdz, hz - fdx), (hx - fdx - fdz, hz - fdz + fdx), (hx - fdx + fdz, hz - fdz - fdx), (hx - 2 * fdx, hz - 2 * fdz), (hx + fdx, hz + fdz)]:
-                if inb(cx, y, cz) and not anyblock(cx, y, cz) and not anyblock(cx, y + 1, cz) and inb(cx, y - 1, cz) and solidbase[cx, y - 1, cz]:
-                    fixes.append(dict(kind=kind, name=p['name'], pos=(cx + ox, y + oy, cz + oz), op='table', facing=p['f']))
+            fam = family_of(p['name'])
+            cands = [(hx - fdz, hz + fdx), (hx + fdz, hz - fdx), (hx - fdx - fdz, hz - fdz + fdx), (hx - fdx + fdz, hz - fdz - fdx), (hx - 2 * fdx, hz - 2 * fdz), (hx + fdx, hz + fdz),
+                     (hx - 2 * fdz, hz + 2 * fdx), (hx + 2 * fdz, hz - 2 * fdx)]
+            # the ring rule first; in a cave, whose floor is ragged, any standing cell (the reach check of tools/coherence_fix.py still guards the structure)
+            for rule in (True, False):
+                if any(walk(cx, y, cz) and (not rule or safe(cx, cz, y, {(hx, hz)})) for cx, cz in cands):
+                    break
+            for cx, cz in cands:
+                if walk(cx, y, cz) and (not rule or safe(cx, cz, y, {(hx, hz)})):
+                    nm = next((h for h in (f'{fam}_hutch', 'frost_hutch' if fam == 'ashen' else None) if h and have_prop(h)), 'vesper_tea_table')
+                    fixes.append(dict(kind=kind, name=p['name'], pos=(cx + ox, y + oy, cz + oz), op='put', block=nm, props={'facing': p['f'] if p['f'] in FACE else 'north'}, two=False))
                     break
         elif kind == 'chair_orphan' and p['f'] in FACE:
-            # a seat that looks at an empty floor gets a small table in front of it (a reading nook, a chair at a side table), when the cell in front is plain floor
+            # a seat that looks at an empty floor is paired with what a seat is for, by what fits: a reading lectern with a copy of a real volume, a small table in front of it
+            # (a reading nook, a chair at a side table), or a bookcase against the wall beside it. Every candidate is tested with `safe`: it may not cut a walkway.
             dx, dz = FACE[p['f']]
             fx, fz, y = p['x'] + dx, p['z'] + dz, p['y']
-            side = [(fx - dz, fz + dx), (fx + dz, fz - dx)]       # the table may not close a walkway: both cells beside it are open floor
-            bx2, bz2 = fx + dx, fz + dz                            # ... and the cell beyond it is not a doorway (walls on both its sides)
-            if inb(bx2, y, bz2) and sum(1 for a, b in ((bx2 - dz, bz2 + dx), (bx2 + dz, bz2 - dx)) if iswall(a, y, b)) >= 2:
+            fam = family_of(p['name'])
+            me = {(p['x'], p['z'])}
+            table = f'{fam}_desk' if fam in ('frost', 'dawn', 'bjorn') and have_prop(f'{fam}_desk') else ('ashen_bone_table' if fam == 'ashen' else 'vesper_tea_table')
+            front = walk(fx, y, fz) and safe(fx, fz, y, me)
+            src = None
+            if front and (p['x'] + p['z'] + y) % 2:
+                best = None
+                for q in books_at:
+                    d = abs(q[0] - p['x']) + abs(q[2] - p['z']) + 4 * abs(q[1] - y)
+                    if d >= 6 and (best is None or d < best[0]):
+                        best = (d, q)
+                src = best[1] if best else None
+            if front and src:
+                fixes.append(dict(kind=kind, name=p['name'], pos=(fx + ox, y + oy, fz + oz), op='put', block='minecraft:lectern', props={'facing': OPP[p['f']], 'has_book': 'true', 'powered': 'false'},
+                                  two=False, book=(src[0] + ox, src[1] + oy, src[2] + oz)))
                 return
-            if inb(fx, y, fz) and not anyblock(fx, y, fz) and not anyblock(fx, y + 1, fz) and inb(fx, y - 1, fz) and solidbase[fx, y - 1, fz] \
-                    and all(inb(a, y, b) and not anyblock(a, y, b) and inb(a, y - 1, b) and solidbase[a, y - 1, b] for a, b in side):
-                fixes.append(dict(kind=kind, name=p['name'], pos=(fx + ox, y + oy, fz + oz), op='table', facing=OPP[p['f']]))
+            if front:
+                fixes.append(dict(kind=kind, name=p['name'], pos=(fx + ox, y + oy, fz + oz), op='put', block=table, props={'facing': OPP[p['f']]}, two=False))
+                return
+            case = f'{fam}_bookcase' if have_prop(f'{fam}_bookcase') else 'vesper_bookcase'
+            for sx, sz in ((p['x'] - dz, p['z'] + dx), (p['x'] + dz, p['z'] - dx)):
+                # the bookcase stands against a wall, its front to the chair's side
+                if not (walk(sx, y, sz) and safe(sx, sz, y, me)):
+                    continue
+                for d, (ax, az) in FACE.items():
+                    if iswall(sx - ax, y, sz - az) and iswall(sx - ax, y + 1, sz - az) and not anyblock(sx + ax, y, sz + az):
+                        fixes.append(dict(kind=kind, name=p['name'], pos=(sx + ox, y + oy, sz + oz), op='put', block=case, props={'facing': d, 'half': 'lower'}, two=True))
+                        return
+            if anyblock(p['x'], y + 1, p['z']):
+                # a seat in a one-block slit under solid stone (a cavity the settlement fill left): nobody can sit there and no piece fits beside it
+                fixes.append(dict(kind=kind, name=p['name'], pos=(p['x'] + ox, y + oy, p['z'] + oz), op='remove', facing=None))
 
     for p in plist:
         x, y, z, c, f = p['x'], p['y'], p['z'], p['cat'], p['f']
@@ -286,7 +351,8 @@ def lint(sid):
                 if not touch:
                     flag('bed_open', p)
             elif 'part' not in p['pr']:
-                if not any(anyblock(x + dx, y, z + dz) or (x + dx, y, z + dz) in fp for dx, dz in H4):
+                ys = (y, y - 1) if p['pr'].get('half') == 'upper' else (y,)       # a bunk bed's two storeys: a piece beside the lower bunk counts
+                if not any(anyblock(x + dx, yy, z + dz) or (x + dx, yy, z + dz) in fp for dx, dz in H4 for yy in ys):
                     flag('bed_open', p)
         if c in ('books', 'war', 'storage', 'kitchen') and f in FACE and 'half' not in p['pr'] and BACK.search(p['name']):
             dx, dz = FACE[OPP[f]]

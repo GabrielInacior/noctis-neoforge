@@ -652,7 +652,7 @@ final class Bloodline {
         var hit = l.getEntitiesOfClass(LivingEntity.class, new AABB(v, v).inflate(.4), x -> foe(x, p));
         if (!hit.isEmpty()) {
           var m = hit.getFirst();
-          m.hurtServer(l, p.damageSources().playerAttack(p), silverFoe(m) ? 6 : 4);
+          Spellcraft.legacyHit(p, m, BLUNDERBUSS_PELLET, GUNWARDEN); // silver x1.5 is the element's rule
           break;
         }
       }
@@ -665,6 +665,15 @@ final class Bloodline {
     return InteractionResult.SUCCESS;
   }
 
+  /**
+   * One pellet of the blunderbuss. Every damage number of a signature art is the <b>unscaled</b> base handed to
+   * {@link Spellcraft#legacyHit}: the one place that multiplies by {@code Spellcraft.powerMult} (= {@code Might.spellMult}), applies the
+   * element and combos, half the armour for physical shapes, the per-hit cap and the hit budget. Do not multiply a base here: it would
+   * count twice (docs/POWERS.md 1.3). Seven pellets of 3 land because a discrete hit resets hit immunity (the old playerAttack hit
+   * kept only the first pellet), so the total at x1.0 is 21 where it used to be about 4 to 6.
+   */
+  static final float BLUNDERBUSS_PELLET = 3f;
+
   static void art(ServerPlayer p, int line, int tier) {
     var l = p.level();
     var look = p.getLookAngle();
@@ -673,7 +682,7 @@ final class Bloodline {
     switch (line) {
       case VESPER -> {
         int hits = 0;
-        for (var m : ahead(p, 5, .35)) if (m.hurtServer(l, p.damageSources().playerAttack(p), 6)) hits++;
+        for (var m : ahead(p, 5, .35)) if (Spellcraft.legacyHit(p, m, 6, VESPER)) hits++;
         p.heal(hits);
         for (int i = -6; i <= 6; i++) {
           var v = look.yRot(i * .14f).scale(3.2);
@@ -685,7 +694,7 @@ final class Bloodline {
         for (var m : ahead(p, 7, .5)) {
           buff(m, MobEffects.BLINDNESS, 80, 0);
           buff(m, MobEffects.WITHER, 100, 1);
-          m.hurtServer(l, p.damageSources().playerAttack(p), 4);
+          Spellcraft.legacyHit(p, m, 4, STRIGOI);
         }
         for (int i = 0; i < 40; i++) {
           var v = look.scale(1 + i * .15).add(p.getRandom().nextGaussian() * .4, p.getRandom().nextGaussian() * .3, p.getRandom().nextGaussian() * .4);
@@ -698,7 +707,7 @@ final class Bloodline {
       case LILIN -> {
         var m = ray(p, 20, dust);
         if (m != null) {
-          m.hurtServer(l, p.damageSources().indirectMagic(p, p), 9);
+          Spellcraft.legacyHit(p, m, 9, LILIN);
           p.heal(3);
           l.sendParticles(ParticleTypes.DAMAGE_INDICATOR, m.getX(), m.getEyeY(), m.getZ(), 6, .3, .3, .3, .1);
         }
@@ -712,7 +721,7 @@ final class Bloodline {
           l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, v.x, v.y + .1, v.z, 1, .1, 0, .1, .01);
           if (((int) (d * 2)) % 2 == 0) l.sendParticles(dust, v.x, v.y + .2, v.z, 3, .4, .05, .4, 0);
           for (var m : l.getEntitiesOfClass(LivingEntity.class, new AABB(v, v).inflate(1, 1.5, 1), x -> foe(x, p)))
-            if (hit.add(m) && m.hurtServer(l, p.damageSources().playerAttack(p), 8)) {
+            if (hit.add(m) && Spellcraft.legacyHit(p, m, 8, DRAUGR)) {
               m.push(0, .7, 0);
               m.hurtMarked = true;
             }
@@ -790,7 +799,7 @@ final class Bloodline {
           var v = from.add(look.scale(d));
           l.sendParticles(ParticleTypes.END_ROD, v.x, v.y, v.z, 1, .02, .02, .02, 0);
           for (var m : l.getEntitiesOfClass(LivingEntity.class, new AABB(v, v).inflate(.6), x -> foe(x, p)))
-            if (hit.add(m) && m.hurtServer(l, p.damageSources().playerAttack(p), 7)) {
+            if (hit.add(m) && Spellcraft.legacyHit(p, m, 7, DAWN)) {
               m.igniteForSeconds(4);
               buff(m, MobEffects.GLOWING, 160, 0);
             }
@@ -806,7 +815,7 @@ final class Bloodline {
           l.sendParticles(ParticleTypes.SMOKE, v.x, v.y, v.z, 1, 0, 0, 0, 0);
         }
         if (m != null) {
-          m.hurtServer(l, p.damageSources().playerAttack(p), silverFoe(m) ? 18 : 12);
+          Spellcraft.legacyHit(p, m, 12, GUNWARDEN);
           l.sendParticles(ParticleTypes.CRIT, m.getX(), m.getEyeY(), m.getZ(), 12, .2, .2, .2, .3);
         }
         l.sendParticles(ParticleTypes.FLAME, p.getX() + look.x, p.getEyeY() - .1 + look.y, p.getZ() + look.z, 4, .05, .05, .05, .02);
@@ -824,7 +833,7 @@ final class Bloodline {
             var v = from.lerp(to, i / 14.).add(0, Math.sin(i / 14. * Math.PI) * .8, 0);
             l.sendParticles(dust, v.x, v.y, v.z, 1, 0, 0, 0, 0);
           }
-          m.hurtServer(l, p.damageSources().indirectMagic(p, p), 6);
+          Spellcraft.legacyHit(p, m, 6, ARCANUM);
           l.sendParticles(ParticleTypes.ENCHANT, m.getX(), m.getEyeY(), m.getZ(), 20, .3, .4, .3, .5);
         }
         l.playSound(null, p.blockPosition(), Sounds.get("art.arcane"), SoundSource.PLAYERS, 1, 1);
@@ -832,8 +841,16 @@ final class Bloodline {
       case NIGHTBLADE -> {
         var m = ray(p, 12, null);
         if (m == null) {
-          say(p, T.tr("§7No target in sight."));
-          return;
+          // No target in sight: a dash strike forward that cuts whatever stands in the way (never a dead end).
+          var flat = new Vec3(look.x, 0, look.z);
+          flat = flat.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, p.getYRot()) : flat.normalize();
+          for (var cut : ahead(p, 6, .7)) Spellcraft.legacyHit(p, cut, 6, NIGHTBLADE);
+          for (double d = .5; d <= 6; d += .5) l.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX() + flat.x * d, p.getY() + 1, p.getZ() + flat.z * d, 1, .1, .3, .1, .01);
+          p.push(flat.x * 1.8, .12, flat.z * 1.8);
+          p.hurtMarked = true;
+          data(p).putLong("ambush", now(p) + 60);
+          l.playSound(null, p.blockPosition(), Sounds.get("art.shadowstep"), SoundSource.PLAYERS, 1, 1);
+          break;
         }
         var back = Vec3.directionFromRotation(0, m.getYRot()).scale(-1.3);
         var spot = m.position().add(back.x, 0, back.z);

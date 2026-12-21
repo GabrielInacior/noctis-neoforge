@@ -35,6 +35,10 @@ TONES = {
         'town': [
             ("{place} is under watch. {fact}",
              "{place} está sob vigilância. {fact}"),
+            ("The bell of {near} carries on a clear night. We count its strokes in {place} and write them down.",
+             "O sino de {near} se ouve em noite clara. Em {place} contamos as badaladas e as anotamos."),
+            ("Our road from {place} to {near} is watched at every ford. Walk it by day.",
+             "A nossa estrada de {place} até {near} é vigiada em cada vau. Faça-a de dia."),
             ("We hold {place} by the creed and by the sword. {fact}",
              "Guardamos {place} pelo credo e pela espada. {fact}"),
             ("{fact} It is the work of the Order to keep {place} awake while others sleep.",

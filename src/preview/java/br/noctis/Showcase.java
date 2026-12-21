@@ -50,6 +50,10 @@ final class Showcase {
       RealmShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("places")) {
+      PlacesShowcase.tick(mc, time);
+      return;
+    }
     mc.options.hideGui = mode.equals("bosses");
     if(mode.equals("review")){
       if(time<242)feeding(mc,time);
@@ -83,11 +87,13 @@ final class Showcase {
     else if (mode.equals("hall")) hall(mc, time);
     else if (mode.equals("webperf")) webperf(mc, time);
     else if (mode.equals("webrpg")) WebShowcase.tick(mc, time);
+    else if (mode.equals("might")) MightShowcase.tick(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);
     else if (mode.equals("forms")) forms(mc, time);
     else if (mode.equals("formcheck")) FormShowcase.tick(mc, time);
+    else if (mode.equals("spells")) SpellShowcase.tick(mc, time);
     else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
     else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);
@@ -111,6 +117,14 @@ final class Showcase {
     else if (mode.equals("woods")) WoodShowcase.tick(mc, time);
     else if (mode.equals("tex")) TexShowcase.tick(mc, time);
     else if (mode.equals("tex5")) Tex5Showcase.tick(mc, time);
+    else if (mode.equals("atlas")) AtlasShowcase.tick(mc, time);
+    else if (mode.equals("atlasmap")) AtlasShowcase.map(mc, time);
+    else if (mode.equals("atlasminis")) AtlasShowcase.minis(mc, time);
+    else if (mode.equals("atlasminibench")) AtlasShowcase.miniBench(mc, time);
+    else if (mode.equals("atlasbench")) AtlasShowcase.bench(mc, time);
+    else if (mode.equals("atlasworld")) AtlasShowcase.world(mc, time);
+    else if (mode.equals("atlasoptions")) AtlasShowcase.options(mc, time);
+    else if (mode.equals("atlascompass")) AtlasShowcase.styles(mc, time);
   }
 
   // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.

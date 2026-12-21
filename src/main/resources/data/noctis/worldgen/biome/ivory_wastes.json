@@ -71,10 +71,18 @@
     [
       "noctis:gehena/ore_ember_gravel",
       "noctis:gehena/abyssal_coal_ore",
+      "noctis:gehena/abyssal_copper_ore",
       "noctis:gehena/abyssal_iron_ore",
       "noctis:gehena/abyssal_iron_ore_small",
+      "noctis:gehena/abyssal_iron_ore_big",
       "noctis:gehena/abyssal_gold_ore",
+      "noctis:gehena/abyssal_gold_ore_buried",
+      "noctis:gehena/abyssal_redstone_ore",
+      "noctis:gehena/abyssal_redstone_ore_deep",
+      "noctis:gehena/abyssal_lapis_ore",
+      "noctis:gehena/abyssal_lapis_ore_buried",
       "noctis:gehena/abyssal_diamond_ore",
+      "noctis:gehena/abyssal_diamond_ore_large",
       "noctis:veil_silver_ore",
       "noctis:gehena/gehenite_ore"
     ],

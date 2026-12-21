@@ -276,3 +276,24 @@ R| **Quiet Rule** ¦ **Regra Silenciosa** | Vampire law: feed, but never be seen
 R| **Law of the Hunt** ¦ **Lei da Caçada** | Werewolf law: the change is a debt owed to the pack ¦ Lei dos lobisomens: a mudança é uma dívida devida ao bando
 R| **Silver Rule** ¦ **Regra de Prata** | Hunter law: look twice, read the sentence twice ¦ Lei dos caçadores: olhe duas vezes, leia a sentença duas vezes
 link: lore_overview
+
+@page lore_wayfinding | cat=lore | icon=espelho | see=wayfinding,lore_compact,lore_worlds
+title: Why the Map Is Made of Memory ¦ Por que o mapa é feito de memória
+summary: The in-story reason the world map only shows ground you have seen, and what the Elders' seats and the Nemesis marks mean on it. ¦ A razão dentro da história para o mapa-múndi só mostrar o chão que você viu, e o que significam os tronos dos Anciões e as marcas de Nêmesis nele.
+This page explains a rule of play in terms of the story. The books you find in the world do not say any of this; they assume you know it. ¦ Esta página explica uma regra do jogo em termos da história. Os livros que você encontra no mundo não dizem nada disso; eles supõem que você já sabe.
+# The rule ¦ A regra
+- Nobody has a true map of the world. The Compact never drew one, because the Elders could not agree on whose lands were where. ¦ Ninguém tem um mapa verdadeiro do mundo. O Pacto nunca desenhou um, porque os Anciões não concordavam sobre quais terras eram de quem.
+- What a bound person carries is a **memory-chart**: a map that the Atlas fills in by itself from what its owner has walked past. This is the Atlas you receive at your first login. ¦ O que uma pessoa presa a um pacto carrega é uma **carta de memória**: um mapa que o Atlas preenche sozinho com o que seu dono viu passar. É o Atlas que você recebe no primeiro login.
+- That is why unseen ground is black. The chart is not hiding it; the chart does not know it. ¦ É por isso que o chão que você não viu é preto. A carta não o esconde; a carta não o conhece.
+- Each bound person has their own chart. Yours is kept on your own side of the world, and it is not shared with anyone. ¦ Cada pessoa presa a um pacto tem a própria carta. A sua fica do seu lado do mundo e não é compartilhada com ninguém.
+# Why the colours matter ¦ Por que as cores importam
+- A place is drawn in the colour of whoever holds it **when you saw it**. If a house falls and another takes the keep, your chart still shows the old colour until you see it again. ¦ Um lugar é desenhado na cor de quem o controla **quando você o viu**. Se uma casa cai e outra toma a fortaleza, sua carta ainda mostra a cor antiga até você vê-lo de novo.
+- The seat of an Elder is drawn in the Elder's own colour, not the colour of the house. An Elder's seat is a promise, and the chart remembers the promise, not the roof. ¦ O trono de um Ancião é desenhado na cor do próprio Ancião, não na da casa. O trono de um Ancião é uma promessa, e a carta lembra a promessa, não o telhado.
+# Why Nemeses fade ¦ Por que os Nêmesis esmaecem
+- A Nemesis is a person who moves. When you meet one, the chart notes where. It cannot note where they went next. ¦ Um Nêmesis é uma pessoa que se move. Quando você encontra um, a carta anota onde. Ela não pode anotar para onde ele foi depois.
+- So the mark fades with time, and a ring widens around it: the chart's honest way of saying that the longer ago you saw them, the larger the area where they might be. ¦ Por isso a marca esmaece com o tempo, e um anel se alarga em volta dela: o jeito honesto da carta dizer que, quanto mais tempo faz que você o viu, maior é a área em que ele pode estar.
+- Tracking a Nemesis does not make the chart know more. It only tells the compass to keep pointing at the last place you saw them. ¦ Rastrear um Nêmesis não faz a carta saber mais. Só manda a bússola continuar apontando para o último lugar em que você o viu.
+# Why there is no fast travel ¦ Por que não há viagem rápida
+- The chart is memory, and memory cannot carry you. The old surveyors had a saying: "A chart is a promise that you can walk home." ¦ A carta é memória, e memória não carrega ninguém. Os antigos agrimensores tinham um ditado: "Uma carta é a promessa de que você pode voltar a pé para casa."
+- The Hall of Oaths is on no chart, on purpose. You do not find it on the surface; it finds you when you bind a pact. See [[lore_hall|the Hall]]. ¦ O Salão dos Juramentos não está em nenhuma carta, de propósito. Você não o encontra na superfície; ele encontra você quando firma um pacto. Veja [[lore_hall|o Salão]].
+!lore Story: the Threshold, the Nether, the End and Gehena each keep a separate chart in the same Atlas. See [[lore_worlds|what each world is]]. ¦ História: o Limiar, o Nether, o End e Gehena guardam cada um uma carta separada no mesmo Atlas. Veja [[lore_worlds|o que cada mundo é]].

@@ -44,10 +44,14 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [The Compact: story and lore](docs/LORE.md), [what lives where](docs/WORLD_MAP.md) and [the Nemesis core build plan](docs/PLAN_NEMESIS_CORE.md): the design for the Elders' Tesserae, the three paths (kill, betray, befriend), Gehena for vampires and the Limiar for werewolves. Design only.
 - [The Limiar](docs/LIMIAR.md): role, biomes, exclusive blocks, spirits, sparse structures and sky of the Threshold dimension.
 - [Realms](docs/REALMS.md): the Limiar as the werewolves' country and Gehena as the vampires' world: audit, what changed, gallery, weak points and next steps.
+- [Place names](docs/PLACE_NAMES.md): a proper name for every village, castle, camp, dungeon and ruin, fixed per world, in seven voices, with discovery titles, a Gazetteer book and the API the atlas reads.
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
+- [Powers and spells](docs/POWERS.md): the 15 innate powers, the 39 pact arts, the 156 bloodline arts, the damage method, combos and what happens with no target.
+- [Ores of the realms](docs/ORES.md): the Gehena and Limiar variants of every vanilla ore, drops, tiers, worldgen numbers.
 - [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.
 - [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.
+- [Might: the power fantasy](docs/MIGHT.md): the turn jump, growth, the Power Level, the world rebalance and the spell hook.
 - [Polish pass](docs/POLISH.md) and the [gaps audit](docs/GAPS.md).
 - [Screenshot gallery](docs/GALLERY.md), which separates natural terrain generation from staged previews.
 - [Build and authoring tools](docs/TOOLS.md): Java, Python, Blockbench and preview runs.
@@ -55,6 +59,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Dungeon and structure interiors](docs/INTERIORS_STRUCTURES.md): the room engine for dungeons, the ranked list of the 59 structures outside the towns, audit before and after, the generator-level rebuilds of seraph_gate, ember_bastion, penitent_monastery, vesper_manor, blood_cathedral and cinder_palace, the eighth batch (reachability audit, cathedral crypt, manor wings, monastery drums, open-air singles) the ninth (thorn_court towers and houses, big timber villages, road camps, ritual pit, loot-tier check) and the tenth (rooms by function in thorn_court, vharn_citadel, fang_hold, hunter_village, vesper_city and the nyx_sanctum nave).
 - [Block texture density](docs/BLOCK_TEXTURES.md): the vanilla-level pixel density pass and its metrics.
 - [Item icon craft](docs/ICON_TEXTURES.md): swords with their own silhouettes, one armour silhouette per line, tier and piece, rings and belts, the icon metric and what is not done.
+- [Compass and World Map (the Atlas)](docs/ATLAS.md): quest tracking, the compass, the 3D map, its cache and numbers, the Nemesis adapter.
 - [Enemy skins (mobs 17)](docs/MOBS17.md): why the enemies read smooth, the ranked list with numbers, the painter, before and after in the game and what is still weak.
 - [The Noctis Guide](docs/GUIDE.md): the in-game encyclopedia, its page format, pictures, translation and tests; [pictures still to capture](docs/GUIDE_SHOTS.md).
 - [Test evidence and remaining work](docs/TESTING.md) and the [release history](CHANGELOG.md).

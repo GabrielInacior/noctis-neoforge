@@ -110,6 +110,8 @@ public class Noctis {
     Web.init();
     Arts.init();
     Bloodline.init();
+    Might.init();
+    Spellcraft.powerHook = Might::spellMult; // spells, arts and powers grow with the Power Level (docs/MIGHT.md, docs/POWERS.md)
     Armory.init();
     Spoils.init();
     Trinkets.init();
@@ -145,7 +147,9 @@ public class Noctis {
     Veil.init();
     Rites.init();
     Ores.init();
+    RealmOres.init();
     WorldBrain.init();
+    PlaceNames.init();
     NpcBrain.init();
     Ladder.init();
     Raids.init();
@@ -524,6 +528,8 @@ public class Noctis {
           scale(p, 0);
           data(p).remove("cool");
           Ledger.form(p);
+          if (id == 4) Might.apply(p);
+          else Might.awaken(p);
           if (!p.isCreative()) p.getItemInHand(hand).shrink(1);
           p.level()
               .sendParticles(

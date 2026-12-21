@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "noctis:bloodstone_ore",
-    "noctis:deepslate_bloodstone_ore"
+    "noctis:deepslate_bloodstone_ore",
+    "noctis:gloam_bloodstone_ore"
   ]
 }

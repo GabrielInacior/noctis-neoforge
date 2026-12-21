@@ -592,7 +592,6 @@ ORE_PAL = {
     "deepslate_bloodstone_ore": ("#3d3d43", "#ffc0b0", "#c82c44", "#4a0c1c"),
     "iolite_ore": ("#47617c", "#c0a0ff", "#7450e0", "#1a1040"),
     "saltpetre_ore": ("#c4c0ba", "#fffbe8", "#d2b06a", "#3e2a12"),
-    "abyssal_coal_ore": ("#0e0c12", "#7a7488", "#4a4656", "#27242f"),
     # final pass: the pass 5 silver and sunstone read faint next to vanilla's gold and iron; bold bevelled chunks on their stone
     "silver_ore": ("#7f7f7f", "#ffffff", "#b4c0da", "#2c3450"),
     "deepslate_silver_ore": ("#3d3d43", "#ffffff", "#b4c0da", "#2c3450"),

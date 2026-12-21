@@ -1024,7 +1024,9 @@
    "noctis.dlg.tone.house.town.3",
    "noctis.dlg.tone.house.town.4",
    "noctis.dlg.tone.house.town.5",
-   "noctis.dlg.tone.house.town.6"
+   "noctis.dlg.tone.house.town.6",
+   "noctis.dlg.tone.house.town.7",
+   "noctis.dlg.tone.house.town.8"
   ],
   "trade_buy": [
    "noctis.dlg.tone.house.trade_buy.1",
@@ -1314,7 +1316,9 @@
    "noctis.dlg.tone.order.town.3",
    "noctis.dlg.tone.order.town.4",
    "noctis.dlg.tone.order.town.5",
-   "noctis.dlg.tone.order.town.6"
+   "noctis.dlg.tone.order.town.6",
+   "noctis.dlg.tone.order.town.7",
+   "noctis.dlg.tone.order.town.8"
   ],
   "trade_buy": [
    "noctis.dlg.tone.order.trade_buy.1",
@@ -1604,7 +1608,9 @@
    "noctis.dlg.tone.pack.town.3",
    "noctis.dlg.tone.pack.town.4",
    "noctis.dlg.tone.pack.town.5",
-   "noctis.dlg.tone.pack.town.6"
+   "noctis.dlg.tone.pack.town.6",
+   "noctis.dlg.tone.pack.town.7",
+   "noctis.dlg.tone.pack.town.8"
   ],
   "trade_buy": [
    "noctis.dlg.tone.pack.trade_buy.1",

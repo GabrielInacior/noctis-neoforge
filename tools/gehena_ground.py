@@ -32,7 +32,6 @@ arr = F.arr
 SODS, LOAMS, SANDS, FROST, ROCKS = arr('SODS'), arr('LOAMS'), arr('SANDS'), arr('FROST'), arr('ROCKS')
 CRYSTAL_BLOCKS, FLESH, GORE_PLANTS, GORE_VINES = arr('CRYSTAL_BLOCKS'), arr('FLESH'), arr('GORE_PLANTS'), arr('GORE_VINES')
 GORE_CLUSTERS, CARPETS, GLOW_PLANTS, STALAGMITES = arr('GORE_CLUSTERS'), arr('CARPETS'), arr('GLOW_PLANTS'), arr('STALAGMITES')
-DEEP_ORES, DEEP_ORE_DROPS = arr('DEEP_ORES'), arr('DEEP_ORE_DROPS')
 put_px, ramp_rgb, lerp_hex, no = F.put_px, F.ramp_rgb, F.lerp_hex, F.no
 
 # ==================================================================== ramps (0 darkest .. 5 highlight)
@@ -436,26 +435,6 @@ def abyssal_tex(face):
     for (x, y) in spread_points(rng, 3, 6):  # faint violet glint: abyssal, not deepslate
         if lv[y, x] >= 2:
             put_px(im, x, y, '#5a4a80')
-    return im
-
-
-def ore_tex(name):
-    """Abyssal ores: the slate side with nodes drawn like their vanilla counterparts."""
-    rng = tex_rng(name)
-    im = abyssal_tex('side')
-    kind = name.split('_')[1]
-    ramp = {'coal': ['#060608', '#141418', '#26262c', '#3c3c46'], 'iron': ['#5a3a2c', '#9a6a50', '#d0a084', '#f0cdb0'],
-            'gold': ['#6e4806', '#c08a14', '#f4cc34', '#fff08a'], 'diamond': ['#0a4e52', '#16a4a8', '#54e4dc', '#d0fff8']}[kind]
-    node = {'coal': ["0110", "1221", "1231", "0110"], 'iron': [".12.", "1232", "2321", ".11."],
-            'gold': [".1.", "123", ".2."], 'diamond': ["..3.", ".23.", "121.", ".1.."]}[kind]
-    spots = {'coal': 5, 'iron': 5, 'gold': 6, 'diamond': 5}[kind]
-    for x0, y0 in spread_points(rng, spots, 6):
-        for dy, row in enumerate(node):
-            for dx, k in enumerate(row):
-                if k not in '.0':
-                    put_px(im, x0 + dx, y0 + dy, ramp[int(k)])
-                elif k == '0':
-                    put_px(im, x0 + dx, y0 + dy, ramp[0])
     return im
 
 
@@ -1233,14 +1212,6 @@ def silk_only(id):
     F.loot_table(id, [{'rolls': 1.0, 'bonus_rolls': 0.0, 'entries': [{'type': 'minecraft:item', 'name': no(id), 'conditions': [F.SILK]}]}])
 
 
-def ore_loot(id, item):
-    F.loot_table(id, [{'rolls': 1.0, 'bonus_rolls': 0.0, 'entries': [{'type': 'minecraft:alternatives', 'children': [
-        {'type': 'minecraft:item', 'name': no(id), 'conditions': [F.SILK]},
-        {'type': 'minecraft:item', 'name': 'minecraft:' + item, 'functions': [
-            {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:ore_drops'},
-            {'function': 'minecraft:explosion_decay'}]}]}]}])
-
-
 def fang_loot(id):
     F.loot_table(id, [{'rolls': 1.0, 'bonus_rolls': 0.0, 'entries': [{'type': 'minecraft:alternatives', 'children': [
         {'type': 'minecraft:item', 'name': no(id), 'conditions': [F.SILK]},
@@ -1296,8 +1267,6 @@ PEER = {
     'rime_bloom': 'blue_orchid', 'void_orchid': 'allium', 'salt_lantern': 'azure_bluet', 'clotbloom': 'red_tulip',
     'blood_stalagmite': 'pointed_dripstone_up_tip', 'bone_stalagmite': 'pointed_dripstone_up_tip', 'ice_stalagmite': 'pointed_dripstone_up_tip',
     'obsidian_stalagmite': 'pointed_dripstone_up_tip', 'flesh_stalagmite': 'pointed_dripstone_up_tip',
-    'abyssal_coal_ore': 'deepslate_coal_ore', 'abyssal_iron_ore': 'deepslate_iron_ore', 'abyssal_gold_ore': 'deepslate_gold_ore',
-    'abyssal_diamond_ore': 'deepslate_diamond_ore',
 }
 IDS = []
 
@@ -1516,20 +1485,6 @@ def build():
         F.name(c)
         IDS.append(c)
         shown(c, c)
-    # ---- ores
-    for ore, item in zip(DEEP_ORES, DEEP_ORE_DROPS):
-        F.simple_block(ore, cube_all(ore, save(ore, ore_tex(ore))), loot=False)
-        ore_loot(ore, item)
-        F.btag('minecraft:mineable/pickaxe', ore)
-        kind = ore.split('_')[1]
-        F.btag('minecraft:' + kind + '_ores', ore)
-        F.itag('minecraft:' + kind + '_ores', ore)
-        F.btag('minecraft:needs_iron_tool' if kind in ('gold', 'diamond') else 'minecraft:needs_stone_tool', ore) if kind != 'coal' else None
-        F.name(ore)
-        IDS.append(ore)
-        shown(ore, ore)
-
-
 def recipes():
     R = {}
 
@@ -1627,7 +1582,6 @@ GROUPS = [
     ('Crystal blocks (replace amethyst, shroomlight, froglight)', lambda n: n in CRYSTAL_BLOCKS),
     ('Flesh and bone (replace nether wart, bone block)', lambda n: any(n.startswith(f) for f in FLESH)),
     ('Gore dressing, luminous plants, fangs, stalagmites', lambda n: n in GORE_PLANTS + GORE_VINES + GORE_CLUSTERS + CARPETS + GLOW_PLANTS + STALAGMITES),
-    ('Abyssal ores (replace deepslate ores; drop the vanilla resource)', lambda n: n in DEEP_ORES),
 ]
 
 

@@ -1,28 +1,4 @@
 {
- "abyssal_coal_ore": [
-  "#0e0c12",
-  "#a29cb4",
-  "#625d74",
-  "#2e2b3a"
- ],
- "abyssal_diamond_ore": [
-  "#0e0c12",
-  "#d0fff8",
-  "#54e4dc",
-  "#16a4a8"
- ],
- "abyssal_gold_ore": [
-  "#201e27",
-  "#fff2a0",
-  "#f4cc34",
-  "#8a5a10"
- ],
- "abyssal_iron_ore": [
-  "#0e0c12",
-  "#f0cdb0",
-  "#d0a084",
-  "#9a6a50"
- ],
  "blackstone_cinnabar_ore": [
   "#271f1c",
   "#ffd2a8",

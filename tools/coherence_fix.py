@@ -9,6 +9,7 @@ It works on the stitched structure (a piece on a tile border looks at the neighb
 folded into the per-file tools/structure_repair.py. Run it after tools/book_pass.py (the lecterns are placed there); tools/regen_structure.sh does. Idempotent.
 Block entities of a removed block go with it; a rack or a prop of two blocks loses both halves.
 """
+import copy
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -57,7 +58,7 @@ def apply(path, patches):
                 index[key] = len(pal) - 1
             state = index[key]
         placed[dst] = (state, tag)
-    places = {pos: pt for pos, pt in patches.items() if pt[0] == 'table'}
+    places = {pos: pt for pos, pt in patches.items() if pt[0] == 'put'}
     seen = set()
     for b in f['blocks']:
         pos = tuple(int(v) for v in b['pos'])
@@ -72,7 +73,7 @@ def apply(path, patches):
         if not patch:
             continue
         op, face = patch[0], patch[1]
-        if op == 'table':
+        if op == 'put':
             continue
         if op == 'move':
             b['state'] = nb.Int(index['minecraft:air'])
@@ -102,20 +103,34 @@ def apply(path, patches):
             index[key] = len(pal) - 1
         b['state'] = nb.Int(index[key])
         n += 1
-    for pos, (_, face) in places.items():
-        key = 'noctis:vesper_tea_table|facing=' + face
+    srcs = {}
+    for pos, act in places.items():
+        _, block, props, book = act
+        key = block + '|' + ','.join(f'{k}={v}' for k, v in props.items())
         if key not in index:
-            nc = nb.Compound(Name=nb.String('noctis:vesper_tea_table'))
-            nc['Properties'] = nb.Compound({'facing': nb.String(face)})
+            nc = nb.Compound(Name=nb.String(block if ':' in block else 'noctis:' + block))
+            if props:
+                nc['Properties'] = nb.Compound({k: nb.String(v) for k, v in props.items()})
             pal.append(nc)
             index[key] = len(pal) - 1
+        tag = None
+        if book:
+            sf = nb.load(book[0])
+            for b in sf['blocks']:
+                if tuple(int(v) for v in b['pos']) == book[1] and 'nbt' in b:
+                    tag = copy.deepcopy(b['nbt'])
         done = False
         for b in f['blocks']:
             if tuple(int(v) for v in b['pos']) == pos:
                 b['state'] = nb.Int(index[key])
+                if tag is not None:
+                    b['nbt'] = tag
                 done = True
         if not done:
-            f['blocks'].append(nb.Compound(pos=nb.List[nb.Int]([nb.Int(v) for v in pos]), state=nb.Int(index[key])))
+            e = nb.Compound(pos=nb.List[nb.Int]([nb.Int(v) for v in pos]), state=nb.Int(index[key]))
+            if tag is not None:
+                e['nbt'] = tag
+            f['blocks'].append(e)
         n += 1
     for dst, (state, tag) in placed.items():
         if dst in seen:
@@ -138,8 +153,20 @@ def plan(sid):
             if all(o[i] <= fx['pos'][i] < o[i] + size[i] for i in range(3)):
                 local = (gx - o[0], gy - o[1], gz - o[2])
                 act = ('face', fx['facing']) if fx['op'] == 'face' else ('remove', None)
-                if fx['op'] == 'table':
-                    act = ('table', fx['facing'])
+                if fx['op'] == 'put':
+                    book = None
+                    if fx.get('book'):
+                        bp = fx['book']
+                        for o2, path2, size2 in res['pieces']:
+                            if all(o2[i] <= bp[i] < o2[i] + size2[i] for i in range(3)):
+                                book = (path2, (bp[0] - o2[0], bp[1] - o2[1], bp[2] - o2[2]))
+                                break
+                        if book is None:
+                            break
+                    act = ('put', fx['block'], fx['props'], book)
+                    if fx['two']:
+                        upper = dict(fx['props'], half='upper')
+                        by_file[path][(local[0], local[1] + 1, local[2])] = ('put', fx['block'], upper, None)
                 if fx['op'] == 'move':
                     t = fx['to']
                     if not all(o[i] <= t[i] < o[i] + size[i] for i in range(3)):
@@ -172,7 +199,7 @@ def main():
         return len(iss.get('unreach_floor', [])) + len(iss.get('unreach_chest', []))
     for sid, counts, by_file in plans:
         faced = removed = 0
-        tables = [(path, pos) for path, patches in by_file.items() for pos, act in patches.items() if act[0] == 'table']
+        tables = [(path, pos) for path, patches in by_file.items() for pos, act in patches.items() if act[0] == 'put']
         before = reach(sid) if tables and not dry else 0
         for path, patches in by_file.items():
             real = {}
@@ -184,16 +211,31 @@ def main():
             for pos, act in patches.items():
                 if act[0] == 'remove-if' and real.get((pos[0], pos[1] - 1, pos[2]), ('',))[0] == 'remove':
                     real[pos] = act
-            faced += sum(1 for a in real.values() if a[0] in ('face', 'move', 'table'))
+            faced += sum(1 for a in real.values() if a[0] in ('face', 'move', 'put'))
             removed += sum(1 for a in real.values() if a[0] in ('remove', 'remove-if'))
             if real and not dry:
                 apply(path, real)
         if tables and not dry and reach(sid) > before:
-            # a small table closed a way the audit's flood fill needed (a room reachable through the cell): the tables of this structure come off again
+            # a new piece closed a way the audit's flood fill needed: they all come off, then each is put back alone and kept only if the reach holds
             for path, pos in tables:
                 apply(path, {pos: ('remove', None)})
-            print(f'{sid:26} tables taken back: they cut a room off ({len(tables)})')
-            faced -= len(tables)
+            kept = 0
+            groups = {}
+            for path, patches in by_file.items():
+                for pos, act in patches.items():
+                    if act[0] == 'put' and act[2].get('half') != 'upper':
+                        groups[(path, pos)] = [(path, pos, act)] + ([(path, (pos[0], pos[1] + 1, pos[2]), patches[(pos[0], pos[1] + 1, pos[2])])]
+                                                                    if (pos[0], pos[1] + 1, pos[2]) in patches and patches[(pos[0], pos[1] + 1, pos[2])][0] == 'put' else [])
+            for key, grp in groups.items():
+                for path, pos, act in grp:
+                    apply(path, {pos: act})
+                if reach(sid) > before:
+                    for path, pos, act in grp:
+                        apply(path, {pos: ('remove', None)})
+                else:
+                    kept += 1
+            print(f'{sid:26} pieces that cut a room off were taken back one by one: {kept} of {len(groups)} kept')
+            faced -= len(tables) - kept
         if faced or removed:
             print(f'{sid:26} turned {faced:3}  removed {removed:3}')
         total += faced + removed

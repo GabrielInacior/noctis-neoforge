@@ -89,7 +89,7 @@ public final class PactTest {
           target.setNoAi(true);
           target.setNoGravity(true);
           level.addFreshEntity(target);
-          int before = Fx.spawned, minions = level.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40)).size();
+          SpellKit.newTick(); int before = Fx.spawned, minions = level.getEntitiesOfClass(Minions.Minion.class, p.getBoundingBox().inflate(40)).size();
           Spellcraft.cast(p, spell, null);
           // waves (novas and bursts) strike on a later server tick: play the strike the way Spellcraft.tick does
           if (spell.shape() == Spellcraft.Shape.NOVA || spell.shape() == Spellcraft.Shape.BURST)
@@ -197,7 +197,7 @@ public final class PactTest {
         target.setNoAi(true);
         target.setNoGravity(true);
         level.addFreshEntity(target);
-        int before = Fx.spawned;
+        SpellKit.newTick(); int before = Fx.spawned;
         data(p).remove("lock");
         boolean cast = Arts.cast(p, a);
         // allowlisted: the grappling hook needs a surface within reach and the test floats in the sky; its props are played directly
@@ -208,7 +208,7 @@ public final class PactTest {
         test.assertTrue(raised <= ArtFx.CAP * 2, "Common art " + a.id() + " raised " + raised + " props");
         casts++;
         if (a.kind() == Arts.Kind.FORM) {
-          before = Fx.spawned;
+          SpellKit.newTick(); before = Fx.spawned;
           PactFx.form(p, a.id(), false);
           test.assertTrue(Fx.spawned > before, "Form " + a.id() + " raised no leaving prop");
           forms++;
@@ -225,7 +225,7 @@ public final class PactTest {
       }
       // the innate form of the pact arrives and leaves
       for (boolean arriving : new boolean[] {true, false}) {
-        int before = Fx.spawned;
+        SpellKit.newTick(); int before = Fx.spawned;
         PactFx.form(p, Forms.INNATE[pact], arriving);
         test.assertTrue(Fx.spawned > before, "Innate form " + Forms.INNATE[pact] + (arriving ? " arrival" : " leaving") + " raised no prop");
         forms++;
@@ -243,7 +243,7 @@ public final class PactTest {
         for (int i = 0; i < 5; i++) data(p).remove("cast" + i);
         data(p).remove("lock");
         put(p, "power", 200);
-        int before = Fx.spawned;
+        SpellKit.newTick(); int before = Fx.spawned;
         Powers.cast(p, slot);
         int raised = Fx.spawned - before;
         test.assertTrue(raised > 0, "Innate power " + pact + ":" + slot + " raised no prop");
@@ -358,6 +358,16 @@ public final class PactTest {
     }
     if (System.getProperty("noctis.simonly") != null) {
       BrainSimTest.run(test);
+      test.succeed();
+      return;
+    }
+    if (System.getProperty("noctis.placesonly") != null) {
+      PlaceNamesTest.run(test, test.makeMockServerPlayerInLevel());
+      test.succeed();
+      return;
+    }
+    if (System.getProperty("noctis.spellonly") != null) {
+      SpellTest.run(test);
       test.succeed();
       return;
     }
@@ -507,6 +517,7 @@ public final class PactTest {
     GroundedTest.run(test);
     LimiarGenTest.run(test);
     WorldBrainTest.run(test, p);
+    PlaceNamesTest.run(test, p);
     CompactTest.run(test);
     SeatTest.run(test);
     MoleTest.run(test);
@@ -529,10 +540,14 @@ public final class PactTest {
     GuideTest.run(test, p);
     TabsTest.run(test);
     FormStatsTest.run(test);
+    MightTest.run(test);
+    SpellTest.run(test);
     LessonsTest.run(test);
     RichLootTest.run(test);
     BookLootTest.run(test);
+    OreTest.run(test);
     NetworkTest.run(test);
+    AtlasTest.run(test, p);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");
@@ -912,7 +927,7 @@ public final class PactTest {
       for (int k = 0; k < Dread.KINDS.length; k += 3) {
         var boss = Dread.spawn(realm, spot.above(2), k, p);
         boss.setTarget(p);
-        int before = Fx.spawned;
+        SpellKit.newTick(); int before = Fx.spawned;
         for (int atk = 1; atk <= 10; atk++) {
           boss.begin(realm, atk);
           for (int t = 0; t < 80; t++) if (!boss.act(realm)) break;
@@ -932,7 +947,7 @@ public final class PactTest {
         var boss = Dread.spawn(realm, spot.above(2), k, p);
         int sig = Dread.SIGNATURE[k];
         boss.setTarget(p);
-        int before = Fx.spawned;
+        SpellKit.newTick(); int before = Fx.spawned;
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(4000);
         p.setHealth(4000);
@@ -951,7 +966,7 @@ public final class PactTest {
         float health = p.getHealth();
         p.snapTo(here.x + 100, here.y, here.z, p.getYRot(), 0);
         boss.setTarget(null);
-        before = Fx.spawned;
+        SpellKit.newTick(); before = Fx.spawned;
         boss.begin(realm, sig);
         for (int t = 0; t < Dread.LENGTH[sig] + 5; t++) if (!boss.act(realm)) break;
         test.assertTrue(Fx.spawned > before, "Boss " + k + " signature attack " + sig + " raises props with no foe");
@@ -1012,7 +1027,8 @@ public final class PactTest {
         fiend.setTarget(p);
         fiend.trickClock = 200;
         for (int t = 0; t < 40; t++) fiend.tick();
-        test.assertTrue(fiend.getMaxHealth() == Fiends.KINDS[k].maxHealth(), "Fiend health " + k);
+        // the attribute stops at 1024 (the rest is virtual health, Might.setHealth) and the natives rise with a bound player near (Might.zoneBody)
+        test.assertTrue(fiend.getMaxHealth() >= Math.min(1024, Fiends.KINDS[k].maxHealth()) - .01 && fiend.getMaxHealth() <= 1024, "Fiend health " + k + ": " + fiend.getMaxHealth());
         fiend.kill(realm);
       }
       // Every summoning art raises its own ally: bound to the caster, harmless to them, gone when the art ends.

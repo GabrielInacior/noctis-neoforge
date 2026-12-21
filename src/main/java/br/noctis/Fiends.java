@@ -72,12 +72,17 @@ final class Fiends {
 
     /** Hit points as spawned. */
     int maxHealth() {
+      return Math.round(hp * new float[] {1f, 30f, 34f, 44f}[tier()]);
+    }
+
+    /** What a kill is worth in Blood XP: the health this kind had before the rise of the world (docs/MIGHT.md), so the XP road is unchanged. */
+    int xpHealth() {
       return Math.round(hp * new float[] {1f, 8f, 12f, 16f}[tier()]);
     }
 
     /** Melee and ranged damage as spawned. */
     double bite() {
-      return dmg * new double[] {1, 4, 5, 6}[tier()];
+      return dmg * new double[] {1, 5.5, 5.8, 8}[tier()];
     }
     /** Hitbox width and height before scale, fitted to each rig. */
     float[] box() {
@@ -271,7 +276,7 @@ final class Fiends {
       for (int i = 0; i < KINDS.length; i++) {
         var k = KINDS[i];
         e.put(HOLDERS.get(i).get(), Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, k.maxHealth())
+            .add(Attributes.MAX_HEALTH, Math.min(1024, k.maxHealth()))
             .add(Attributes.ATTACK_DAMAGE, k.bite())
             .add(Attributes.MOVEMENT_SPEED, k.speed)
             .add(Attributes.FOLLOW_RANGE, 32)
@@ -335,6 +340,10 @@ final class Fiends {
       this.kind = kind;
       xpReward = 10;
       if (KINDS[kind].flying) setNoGravity(false);
+      if (!level.isClientSide()) {
+        getPersistentData().putInt("xpHp", KINDS[kind].xpHealth());
+        if (KINDS[kind].maxHealth() > 1024) getPersistentData().putInt("virtualHp", KINDS[kind].maxHealth());
+      }
     }
 
     Kind data() {
@@ -352,10 +361,15 @@ final class Fiends {
       if (data().tier() == 0 && !data().limiar() && level.getLevel().dimension() == Gehena.KEY) {
         int tier = gehenaTier(level.getBiome(blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse(""));
         var id = Identifier.fromNamespaceAndPath("noctis", "gehena_tier");
-        gehenaMod(Attributes.MAX_HEALTH, id, new float[] {1f, 8f, 12f, 16f}[tier] - 1);
-        gehenaMod(Attributes.ATTACK_DAMAGE, id, new float[] {1f, 4f, 5f, 6f}[tier] - 1);
+        getPersistentData().putInt("xpHp", Math.round(data().hp * new float[] {1f, 8f, 12f, 16f}[tier]));
+        Might.setHealth(this, data().hp * new float[] {1f, 30f, 34f, 44f}[tier]);
+        gehenaMod(Attributes.ATTACK_DAMAGE, id, new float[] {1f, 5.5f, 5.8f, 8f}[tier] - 1);
         gehenaMod(Attributes.ARMOR, id, tier * .7f);
-        setHealth(getMaxHealth());
+      } else if (data().tier() == 0 && !level.getLevel().isClientSide()) {
+        // The world rises with the nearest bound player, up to the level the Overworld and the Limiar were made for.
+        int near = Might.nearestLevel(level.getLevel(), position());
+        Might.zoneBody(this, Math.min(near, Might.NATIVE_CAP), 1.0);
+        Might.elite(this, near, getRandom().nextDouble()); // past the native cap a share of them are Elites (docs/MIGHT.md 6.5)
       }
       return out;
     }

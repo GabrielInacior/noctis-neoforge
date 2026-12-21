@@ -8,7 +8,7 @@
    "z2": 59,
    "y1": 6,
    "y2": 15,
-   "pieces": 26,
+   "pieces": 18,
    "asked": 0,
    "undone": 0
   },
@@ -20,7 +20,7 @@
    "z2": 59,
    "y1": 15,
    "y2": 24,
-   "pieces": 44,
+   "pieces": 39,
    "asked": 17,
    "undone": 0
   },
@@ -32,7 +32,7 @@
    "z2": 59,
    "y1": 24,
    "y2": 33,
-   "pieces": 17,
+   "pieces": 14,
    "asked": 0,
    "undone": 0
   },
@@ -44,7 +44,7 @@
    "z2": 59,
    "y1": 33,
    "y2": 42,
-   "pieces": 15,
+   "pieces": 10,
    "asked": 0,
    "undone": 0
   },
@@ -68,7 +68,7 @@
    "z2": 59,
    "y1": 51,
    "y2": 60,
-   "pieces": 49,
+   "pieces": 50,
    "asked": 17,
    "undone": 0
   },

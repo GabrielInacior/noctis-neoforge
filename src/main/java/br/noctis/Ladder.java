@@ -387,7 +387,7 @@ final class Ladder {
   static Component rumourFor(ServerLevel l, int faction, ServerPlayer p, long now) {
     var b = WorldBrain.get(l);
     int bloc = WorldBrain.bloc(faction);
-    var heard = Gossip.talk(Realm.book(l), faction, now);
+    var heard = Gossip.talk(Realm.book(l), b, faction, now);
     if (heard != null && l.getRandom().nextInt(3) != 0) return heard;
     WorldBrain.Kind[] order =
         switch (bloc) {

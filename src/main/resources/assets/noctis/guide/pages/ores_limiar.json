@@ -7,7 +7,7 @@
   {
    "t": "ul",
    "items": [
-    "Gloamstone is the stone of the Threshold. It hosts the vanilla ores and mines like stone, in cobbled, polished, brick and chiseled forms.",
+    "Gloamstone is the stone of the Threshold. It hosts the realm's own ores and mines like stone, in cobbled, polished, brick and chiseled forms.",
     "Spirit Quartz and Mirror Silver come from ores in the Threshold; spirits drop Spirit Pearls and Mirror Silver.",
     "Mirror Glass and Spirit Lamps are made from them."
    ]
@@ -22,7 +22,7 @@
   },
   {
    "t": "p",
-   "text": "The Threshold also carries ordinary coal, copper, iron, gold, lapis, redstone and diamond ores in gloamstone, and bloodstone, moonsteel and sunstone for every pact."
+   "text": "The Threshold has a twin of every ordinary ore in gloamstone, and bloodstone, moonsteel and sunstone for every pact: see [[ores_realms|the ores of the two realms]]."
   }
  ]
 }

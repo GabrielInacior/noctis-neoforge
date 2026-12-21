@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.8,
+  "group": "spirit_quartz",
+  "ingredient": "noctis:spirit_quartz_ore",
+  "result": {
+    "id": "noctis:spirit_quartz"
+  }
+}

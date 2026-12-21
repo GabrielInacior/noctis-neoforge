@@ -7,7 +7,8 @@
   3. every lectern of every template holds a written book whose pages are keys of the structure, with a translatable name and byline and an empty author (no English string can show in pt_br);
   4. every volume has a lectern in some template, or is handed out by a loot wrapper (tools/book_loot.py), or has `loot: 0` and a lectern;
   5. every `noctis:chests/books/...` table named by a chest exists, and every key a wrapper uses exists in both languages;
-  6. English words inside Portuguese pages and Portuguese words inside English pages (a heuristic; reported as warnings).
+  6. the lecterns of the seven Limiar cave pieces (`data/noctis/structure/cave/*.nbt`) follow rule 3 and have every page, title and byline key in both languages;
+  7. English words inside Portuguese pages and Portuguese words inside English pages (a heuristic; reported as warnings).
 """
 import json
 import re
@@ -102,6 +103,27 @@ def main():
         for v in vols:
             if v['id'] not in held and v['id'] not in wrapped:
                 errs.append(f'{sid}/{v["id"]}: neither on a lectern nor in a loot wrapper')
+    # the seven cave pieces of the Limiar (tools/limiar_cave_pieces.py) are not in book_lore.CONVERTED: their books are held to the same rule (item 3 above)
+    for p in sorted((STRUCT / 'cave').glob('*.nbt')):
+        f = nb.load(p)
+        for b in f['blocks']:
+            n = b.get('nbt')
+            if n is None or str(n.get('id')) != 'minecraft:lectern' or 'Book' not in n:
+                continue
+            nlect += 1
+            c = n['Book']['components']
+            cont = c['minecraft:written_book_content']
+            keys = [str(x['raw']['translate']) for x in cont['pages']]
+            if str(cont['author']) != '' or 'minecraft:custom_name' not in c or 'minecraft:lore' not in c:
+                errs.append(f'cave/{p.name}: a lectern book with a plain author or no translatable name')
+                continue
+            for k in keys + list(BI.name_keys(keys[0])):
+                if k not in en or k not in pt:
+                    errs.append(f'cave/{p.name}: lectern key {k} missing in {"en_us" if k not in en else "pt_br"}')
+                elif pt[k] == en[k] and len(en[k]) > 24:
+                    errs.append(f'cave/{p.name}: {k}: pt_br equals en_us')
+            nv += 1
+            npg += len(keys)
     for w in warns[:40]:
         print('warn', w)
     for e in errs[:80]:

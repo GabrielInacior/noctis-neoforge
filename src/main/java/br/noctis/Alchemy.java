@@ -612,13 +612,32 @@ final class Alchemy {
           l.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 1, at.z, 20, .3, .5, .3, .02);
           l.playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, .7f, .6f);
         }
-        case "sigil_bats" -> Bloodline.art(p, Bloodline.STRIGOI, -1);
+        case "sigil_bats" -> swarmSigil(p);
         case "rootstone" -> Bloodline.art(p, Bloodline.THORNHIDE, -1);
         default -> Bloodline.art(p, Bloodline.MOONHOWL, -1);
       }
       Foundry.consume(p, stack);
       return InteractionResult.SUCCESS;
     }
+  }
+
+  /** The Blood sigil of bats: the old Strigoi swarm, now through the one damage method (friends spared, power hook, armour, hit caps). */
+  static void swarmSigil(ServerPlayer p) {
+    var l = p.level();
+    var look = p.getLookAngle();
+    SpellKit.begin();
+    for (var m : SpellKit.cone(p, 7, .5, 12)) {
+      buff(m, MobEffects.BLINDNESS, 80, 0);
+      buff(m, MobEffects.WITHER, 100, 1);
+      Spellcraft.legacyHit(p, m, 4, Bloodline.STRIGOI);
+    }
+    for (int i = 0; i < 40; i++) {
+      var v = look.scale(1 + i * .15).add(p.getRandom().nextGaussian() * .4, p.getRandom().nextGaussian() * .3, p.getRandom().nextGaussian() * .4);
+      SpellKit.dust(l, ParticleTypes.SQUID_INK, p.getX() + v.x, p.getEyeY() + v.y, p.getZ() + v.z, 1, 0, 0, 0, .02);
+    }
+    buff(p, MobEffects.INVISIBILITY, 80, 0);
+    buff(p, MobEffects.SPEED, 80, 1);
+    l.playSound(null, p.blockPosition(), Sounds.get("art.bat_swarm"), SoundSource.PLAYERS, 1.5f, 1);
   }
 
   static void tooltip(ItemTooltipEvent e) {

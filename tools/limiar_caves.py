@@ -23,7 +23,8 @@ NAMES = {'silverroot_hollows': ('Silverroot Hollows', 'Cavernas de Raiz de Prata
          'mirror_grotto': ('Mirror Grotto', 'Gruta do Espelho'), 'mist_halls': ('Mist Halls', 'Salões de Névoa'), 'bone_warrens': ('Bone Warrens', 'Tocas de Ossos')}
 CAVE_BIOMES = tuple(NAMES)
 EXTRA_GROUND = ('rooted_loam', 'moonlime', 'moon_crystal_block')
-EXTRA_ORE_HOST = ('moonlime', 'cobbled_gloamstone', 'polished_gloamstone')
+# rooted_loam is the whole mass of the Silverroot Hollows (without it a province of them would have no ore at all); gloam_loam is the topsoil of every surface and the Bone Warrens' bulk, so it is NOT a host (ore would speckle hillsides)
+EXTRA_ORE_HOST = ('moonlime', 'cobbled_gloamstone', 'polished_gloamstone', 'rooted_loam')
 STEPS = {}          # decoration step -> [feature names], filled by features()
 
 

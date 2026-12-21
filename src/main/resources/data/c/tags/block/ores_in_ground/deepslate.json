@@ -4,6 +4,16 @@
     "noctis:deepslate_bloodstone_ore",
     "noctis:deepslate_moonsteel_ore",
     "noctis:deepslate_sunstone_ore",
-    "noctis:deepslate_silver_ore"
+    "noctis:deepslate_silver_ore",
+    "noctis:abyssal_coal_ore",
+    "noctis:abyssal_copper_ore",
+    "noctis:abyssal_iron_ore",
+    "noctis:abyssal_gold_ore",
+    "noctis:abyssal_redstone_ore",
+    "noctis:abyssal_lapis_ore",
+    "noctis:abyssal_diamond_ore",
+    "noctis:abyssal_emerald_ore",
+    "noctis:hemolite_ore",
+    "noctis:umbral_quartz_ore"
   ]
 }

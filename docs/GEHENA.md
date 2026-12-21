@@ -67,3 +67,7 @@ See TESTING.md, "Gehena generation".
 ## Features stay outside structures (19/12/2026)
 
 Non-ore placed features of Gehena and the Limiar (lakes, pillars, stalactites, spikes, crystal fields, geodes, springs, deco) carry the `noctis:outside_structure` placement. Before, about 85 of them could cut through buildings. The start census itself found no overlaps (docs/GENERATION.md).
+
+## Ores (20/12/2026, branch wt/ores)
+
+Abyssal slate now holds a twin of every ordinary ore: Abyssal Coal, Copper, Iron, Gold, Redstone, Lapis, Diamond and Emerald (the first four existed as `Flora.DEEP_ORES`; they moved into `RealmOres.java` with the same ids), beside the older house ores (hemolite, umbral quartz, gehenite, iolite, saltpetre, royal garnet, veil silver, cinder opal). Harder than deepslate ore, richer per block, glowing where it fits (embers, wire, stars, shards, clots). Emerald only under the Obsidian Spires and the Glacier of Sorrow. Placement, drops, tiers and numbers: [ORES](ORES.md). Written by `tools/gehena_world.py` (`ABYSSAL`), checked by `tools/ore_check.py` and the `OreTest` GameTest.

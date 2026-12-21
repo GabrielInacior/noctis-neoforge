@@ -352,8 +352,9 @@ def kitchen(kit, z):
 
 def larder(kit, z):
     P = z.P
-    walls(kit, z, [BARREL, 'street_crate_stack', 'street_sack_pile', BARREL, 'vesper_hutch'], pitch=2)
-    kit.islands(z, ['barrels', 'crates', 'barrels'], pitch=3, inset=1, seed=23)
+    # a larder keeps and cures food: wine racks and a salting cauldron by the barrels and crates (it read as a treasury of boxes)
+    walls(kit, z, [BARREL, 'wine_rack', 'street_sack_pile', BARREL, 'vesper_hutch', 'wine_rack'], pitch=2)
+    kit.islands(z, ['cauldron', 'barrels', 'crates', 'barrels'], pitch=3, inset=1, seed=23)
     kit.chest(z, 'larder', near=(z.x1, z.z1), barrel=True)
     kit.chest(z, 'cellar', near=(z.x2, z.z2), barrel=True)
     sign_at_door(kit, z, 'larder')
@@ -439,6 +440,9 @@ def cell_hall(kit, z):
     # the cells, the guard desk and the instruments are the recipe's; the rest of the hall is a waiting row: transit cages and the jailer's benches along the walls
     # (it had seven anvils, thirteen cauldrons and a lattice of crates in a room with seven cells)
     kit.islands(z, ['cage', 'bench'], pitch=5, inset=2, seed=31)
+    # phase 9: the middle of the hall (between the two rows of cells) is the jailer's working floor: where the prisoners wait in transit cages, the jailer's post
+    # with its lamp, the interrogation table and the irons, in two aligned rows that face each other
+    kit.stations(z, ['cage_block', 'jailer', 'interrogation', 'irons', 'cage_block', 'jailer'], pitch=(6, 4), inset=3, seed=31, band=(z.z1 + 7, z.z2 - 7))
     kit.chest(z, 'cell', near=(z.x1, z.z2))
     kit.lectern_in(z, z.x2 - 1, z.z1 + 1, 'south', "The Jailer's Log", 'Tobias Grim', L.book_keys('jailer'))
     z.asked += 8

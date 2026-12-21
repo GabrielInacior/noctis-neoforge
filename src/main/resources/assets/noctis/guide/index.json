@@ -77,6 +77,17 @@
      ]
     },
     {
+     "id": "wayfinding",
+     "icon": "espelho",
+     "title": "Compass, Journal and World Map",
+     "summary": "How to follow quests, read the compass at the top of the screen, and use the world map that remembers where you have been.",
+     "see": [
+      "controls",
+      "hud",
+      "lore_wayfinding"
+     ]
+    },
+    {
      "id": "hud",
      "icon": "ghostlight_locket",
      "title": "Reading the Screen",
@@ -536,6 +547,17 @@
       "lore_hall",
       "lore_cracking"
      ]
+    },
+    {
+     "id": "lore_wayfinding",
+     "icon": "espelho",
+     "title": "Why the Map Is Made of Memory",
+     "summary": "The in-story reason the world map only shows ground you have seen, and what the Elders' seats and the Nemesis marks mean on it.",
+     "see": [
+      "wayfinding",
+      "lore_compact",
+      "lore_worlds"
+     ]
     }
    ]
   },
@@ -564,6 +586,17 @@
      "see": [
       "progress_overview",
       "web_overview"
+     ]
+    },
+    {
+     "id": "power_level",
+     "icon": "blood_vial",
+     "title": "Power Level and Might",
+     "summary": "Binding to a pact makes you much stronger than a mortal; every Blood Level and every Web point makes you stronger still. The Power Level is the number that reads it.",
+     "see": [
+      "blood_level",
+      "web_overview",
+      "hud"
      ]
     },
     {
@@ -710,6 +743,17 @@
       "art_library",
       "mastery",
       "controls"
+     ]
+    },
+    {
+     "id": "spell_craft",
+     "icon": "calice",
+     "title": "Spells Anywhere",
+     "summary": "Every art and power casts with nothing in sight; how they grow, combine and shake the screen.",
+     "see": [
+      "art_casting",
+      "art_library",
+      "mastery"
      ]
     },
     {
@@ -1049,7 +1093,8 @@
      "summary": "Cinnabar, Gehenite, Iolite, Saltpetre and the house gems.",
      "see": [
       "ores_overview",
-      "gear_smithing"
+      "gear_smithing",
+      "ores_realms"
      ]
     },
     {
@@ -1059,7 +1104,19 @@
      "summary": "Spirit Quartz, Mirror Silver, Gloamstone and Spirit Pearls.",
      "see": [
       "limiar_world",
-      "ores_overview"
+      "ores_overview",
+      "ores_realms"
+     ]
+    },
+    {
+     "id": "ores_realms",
+     "icon": "abyssal_diamond_ore",
+     "title": "Ores of the Realms",
+     "summary": "Coal, copper, iron, gold, redstone, lapis, diamond and emerald, each with a Gehena and a Threshold twin: look, drops, pick and depth.",
+     "see": [
+      "ores_overview",
+      "ores_nether_gehena",
+      "ores_limiar"
      ]
     }
    ]
@@ -1176,6 +1233,17 @@
       "gehena_world",
       "factions_overview",
       "kings"
+     ]
+    },
+    {
+     "id": "places_names",
+     "icon": "espelho",
+     "title": "Places and Names",
+     "summary": "Every village, castle, camp, dungeon and ruin has its own name, kept for the life of the world.",
+     "see": [
+      "structures_overview",
+      "factions_overview",
+      "world_overview"
      ]
     }
    ]

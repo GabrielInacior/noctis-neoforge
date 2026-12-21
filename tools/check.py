@@ -211,6 +211,14 @@ assert r.returncode==0,r.stdout+r.stderr
 r=subprocess.run([sys.executable,str(root/'tools/guide_check.py')],capture_output=True,text=True,encoding='utf8')
 print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
 assert r.returncode==0,r.stdout+r.stderr
+# Place names: lexicon current, every structure has a culture and a kind, no ugly or blocked name, 5000 placements unique, golden file (tools/place_names.py; docs/PLACE_NAMES.md).
+r=subprocess.run([sys.executable,'-I',str(root/'tools/place_names.py'),'--check'],capture_output=True,text=True,encoding='utf8',timeout=300)
+print(r.stdout.strip().splitlines()[0] if r.stdout.strip() else '')
+assert r.returncode==0,r.stdout+r.stderr
+# The ores of the realms: every ore has its block pieces, loot, tags, lang and a feature in one realm only (tools/ore_check.py; docs/ORES.md).
+_r=subprocess.run([sys.executable,str(root/'tools/ore_check.py')],capture_output=True,text=True,encoding='utf8')
+print(_r.stdout.strip().splitlines()[-1] if _r.stdout.strip() else '')
+assert _r.returncode==0,_r.stdout+_r.stderr
 # Surface structures never use a vanilla beard: a rigid jigsaw under a beard leaves slabs of dirt in the air over valleys (docs/GENERATION.md).
 import subprocess
 _r=subprocess.run([sys.executable,str(root/'tools/grounding.py'),'--check'],capture_output=True,text=True)
@@ -220,5 +228,9 @@ _r=subprocess.run([sys.executable,str(root/'tools/waterproof.py'),'--check'],cap
 assert _r.returncode==0,_r.stdout+_r.stderr
 # Furniture and props make sense: no bed, rack, seat, lectern, sign or banner in a way that cannot work (tools/coherence_lint.py; hard counts may not rise over tools/coherence_baseline.json).
 _r=subprocess.run([sys.executable,str(root/'tools/coherence_lint.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr
+# The structure miniatures of the world map: one for every structure, bounded in size, deterministic (tools/atlas_minis.py --check; docs/ATLAS.md section 13).
+_r=subprocess.run([sys.executable,'-I',str(root/'tools/atlas_minis.py'),'--check'],capture_output=True,text=True,encoding='utf8',timeout=600)
 print((_r.stdout.strip().splitlines() or [''])[-1])
 assert _r.returncode==0,_r.stdout+_r.stderr

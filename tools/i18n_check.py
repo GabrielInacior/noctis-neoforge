@@ -31,7 +31,7 @@ LANGS=['pt_br','es_es','fr_fr','de_de','it_it','ru_ru','zh_cn','ja_jp']
 # languages carry the interface strings and the page titles/summaries, and Minecraft falls back to en_us for the rest.
 GUIDE_PREFIX='noctis.guide.'
 # Dialogue and quest text (tools/dialogue_build.py) is authored in English and Brazilian Portuguese first; the other six languages fall back to en_us for now.
-DIALOGUE_PREFIXES=('noctis.dlg.','noctis.quest.')
+DIALOGUE_PREFIXES=('noctis.dlg.','noctis.quest.','noctis.place.')  # noctis.place.*: tools/place_names.py writes English and pt_br only
 # Dialogue lines that are the same in every language: a character answering with a proper name, or Latin.
 SAME_DIALOGUE={'noctis.dlg.aldric_pre.start.o1','noctis.dlg.vharn_leave.name.o1','noctis.quest.succession.order.title.1'}
 
@@ -53,6 +53,10 @@ ALLOW.update('noctis.t.%s'%i for i in ("codex_aurorae.4e3b0d5f35 codex_lupinus.f
  "sanguis.35de7df975 umbra.c069f5ae08 vitae.1249f46231 countess_maren.0b1225b019 countess_maren_elder_of.8fb7f3ffe7 fenrath_the_feral.a10442034d "
  "grandmaster_aldric.932443da3b hrodulf_alpha_of_frostfang.929a2a7596 hrodulf_the_alpha.146db3c2f6 jarl_bjarnulf_elder_of.3f9cb02cc0 "
  "witchfinder_kael.2d29cc79f5 nyx_shepherd_of_the.2efe78c276 vharn_the_cinder_tyrant.1a4a6620bd jarl.c2bcadea5b karl.b4f8e7de61").split())
+# 2b. the names of two dimensions, written the same in pt_br (docs/I18N_GLOSSARY.md: Nether, O Limiar): the Atlas dimension tabs
+ALLOW.update('noctis.t.%s'%i for i in ("limiar.b11c581e13 nether.b5ed296386").split())
+# 2c. compass letters: North and South are N and S in pt_br too (East is L, West is O)
+ALLOW.update(['noctis.ui.atlas.compass.n','noctis.ui.atlas.compass.s','noctis.t.normal.9ff3121d30'])  # Normal reads the same in Portuguese
 # 3. words spelled the same in Brazilian Portuguese (or loanwords kept as in vanilla pt_br), Roman-numeral dimension labels
 ALLOW.update(['noctis.art.avalanche.name','noctis.art.garrote.name','noctis.art.magnum_opus.name','noctis.art.nosferatu.name',
  'subtitles.noctis.skill.avalanche','subtitles.noctis.skill.garrote','subtitles.noctis.skill.magnum_opus','subtitles.noctis.skill.nosferatu',
@@ -110,6 +114,7 @@ def check_value(k,en,v,l,problems,warns):
         if plain_specs(en).count('%')!=plain_specs(v).count('%'):warns.append((k,'literal percent signs %d vs %d'%(plain_specs(v).count('%'),plain_specs(en).count('%'))))
         pe=[x for x in specs(en) if x[0]];pv=[x for x in specs(v) if x[0]]
         if pv and not pe:(problems if l=='pt_br' else warns).append((k,'positional specifier added where English has none'))
+        if k.startswith('noctis.place.found.'):pv=[('1',s) if n=='4' else (n,s) for n,s in pv]  # %4$s is the bare proper noun, English only needs %1$s (docs/PLACE_NAMES.md)
         if pe and sorted(pe)!=sorted(pv):problems.append((k,'positional specifiers %s vs %s'%(pv,pe)))
     if sorted(re.findall('§.',en))!=sorted(re.findall('§.',v)):problems.append((k,'section codes %s vs %s'%(sorted(re.findall('§.',v)),sorted(re.findall('§.',en)))))
     if en.count('\n')!=v.count('\n'):problems.append((k,'line breaks %d vs %d'%(v.count('\n'),en.count('\n'))))

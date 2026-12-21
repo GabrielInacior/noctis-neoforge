@@ -22,34 +22,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Seats of the Moot",
+         "title": "The Hanging Tally",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.werewolf_den.vol.seats.1"
+           "translate": "noctis.misc.werewolf_den.vol.hung.1"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.seats.2"
+           "translate": "noctis.misc.werewolf_den.vol.hung.2"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.seats.3"
+           "translate": "noctis.misc.werewolf_den.vol.hung.3"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.seats.4"
+           "translate": "noctis.misc.werewolf_den.vol.hung.4"
           },
           {
-           "translate": "noctis.misc.werewolf_den.vol.seats.5"
+           "translate": "noctis.misc.werewolf_den.vol.hung.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.werewolf_den.vol.seats.title",
+         "translate": "noctis.misc.werewolf_den.vol.hung.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.werewolf_den.vol.seats.by",
+          "translate": "noctis.misc.werewolf_den.vol.hung.by",
           "italic": false,
           "color": "gray"
          }
