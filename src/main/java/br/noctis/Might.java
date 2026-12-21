@@ -89,9 +89,28 @@ final class Might {
         g[NIGHT]);
   }
 
-  /** Spell strength: tracks the melee multiplier so arts keep pace with the blade. Wire into Spellcraft.powerMult (docs/MIGHT.md). */
+  /**
+   * Arts follow the gear as a blade does. The gift grows the base of a blow, but a sword also climbs five tiers (6 to 12 damage), so before this
+   * table an art at the cap hit for less than one swing (tools/might_sim.py, "arts check"). The factor is linear between these anchors:
+   * x1.0 at level 1, x2.0 from the level of the Eternal tier on.
+   */
+  static final double[] ART_LEVEL = {1, 18, 40, 70, 100};
+  static final double[] ART_GEAR = {1.0, 1.3, 1.6, 1.9, 2.0};
+
+  static double artGear(int level) {
+    double lv = Math.clamp(level, 1, MAX_LEVEL);
+    for (int i = 1; i < ART_LEVEL.length; i++)
+      if (lv <= ART_LEVEL[i]) return ART_GEAR[i - 1] + (ART_GEAR[i] - ART_GEAR[i - 1]) * (lv - ART_LEVEL[i - 1]) / (ART_LEVEL[i] - ART_LEVEL[i - 1]);
+    return ART_GEAR[ART_GEAR.length - 1];
+  }
+
+  /**
+   * Spell strength: the melee multiplier of the gift (so arts keep pace with the pact) times what the gear tier does for a blade
+   * ({@link #artGear}). The Blood Web's Art Power still applies on top in {@code Web.outgoing}. Wired into Spellcraft.powerMult in Noctis.
+   */
   static double spellMult(int level, int stage) {
-    return 1 + .30 + .028 * (Math.clamp(level, 1, MAX_LEVEL) - 1) + STAGE_DMG * (Math.clamp(stage, 1, 3) - 1);
+    double base = 1 + .30 + .028 * (Math.clamp(level, 1, MAX_LEVEL) - 1) + STAGE_DMG * (Math.clamp(stage, 1, 3) - 1);
+    return base * artGear(level);
   }
 
   /** 1.0 for a mortal or anyone without a pact: the hook another module multiplies its art damage by. */
@@ -135,6 +154,34 @@ final class Might {
       d = ZONE_DMG[i];
     }
     return new double[] {1 + (Math.max(1, h) - 1) * easeHp, 1 + (Math.max(1, d) - 1) * easeDmg};
+  }
+
+  /**
+   * Elites: the lone-enemy fix. Natives stop growing at {@link #NATIVE_CAP}, so past it a lone Overworld or Limiar body is harmless to a
+   * build that lifesteals and regenerates (tools/might_sim.py, "lone enemies"). From there a growing share of the bodies that spawn for a
+   * veteran are Elites: raised to the veteran's own level (not the cap) and then made {@link #ELITE_HP} times as tough and {@link #ELITE_DMG} times as
+   * hard-hitting, so that one of them alone is a fight of seven or eight seconds that costs a veteran a fifth of a bar (the model:
+   * docs/BALANCE.md, "Lone enemies"). Nothing else about the body changes (same Blood XP: the health it is worth is still the base one).
+   */
+  static final double ELITE_HP = 3, ELITE_DMG = 1.4, ELITE_MAX_CHANCE = .30;
+
+  /** The share of natives that spawn as Elites around a player of this fair level: 0 up to the native cap, then linear to 30 percent at level 100. */
+  static double eliteChance(int level) {
+    if (level <= NATIVE_CAP) return 0;
+    return Math.min(ELITE_MAX_CHANCE, ELITE_MAX_CHANCE * (Math.min(level, MAX_LEVEL) - NATIVE_CAP) / (MAX_LEVEL - NATIVE_CAP));
+  }
+
+  /** Makes a native (already raised to the cap) an Elite when {@code roll} (uniform in [0, 1)) falls under the chance. True when it did. */
+  static boolean elite(net.minecraft.world.entity.Mob m, int level, double roll) {
+    if (roll >= eliteChance(level) || m.getPersistentData().getIntOr("mightElite", 0) != 0) return false;
+    var name = m.getName();
+    rezone(m, level, 1.0, 1.0, false);
+    setHealth(m, fullHealth(m) * ELITE_HP);
+    var dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
+    if (dmg != null) dmg.setBaseValue(Math.min(2048, dmg.getBaseValue() * ELITE_DMG));
+    m.getPersistentData().putInt("mightElite", level);
+    m.setCustomName(T.tr("Elite %s", name));
+    return true;
   }
 
   /** A low-level friend holds the world back: the world never rises more than this many Blood Levels above the lowest bound player near. */

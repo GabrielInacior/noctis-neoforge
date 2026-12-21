@@ -18,7 +18,7 @@
   },
   {
    "t": "h",
-   "text": "Seven voices"
+   "text": "Eight voices"
   },
   {
    "t": "table",
@@ -62,6 +62,11 @@
      "Cinder forges",
      "The Cinder houses, Nether fortresses and bastions",
      "=Emberhall, Slagmoor, Brandworks"
+    ],
+    [
+     "Drowned coasts",
+     "Shipwrecks and buried treasure, named for the ship or the sailor",
+     "=Weeping Heron, Jory Blackfin, Saltmaid"
     ]
    ]
   },
@@ -77,6 +82,7 @@
    "t": "ul",
    "items": [
     "Quests, dialogue, omens, rumours and the Clans World tab use the proper name: \"Travel to Ravenmoor Hamlet\", not \"Travel to a village\".",
+    "Shipwrecks, mineshafts, igloos, ocean ruins, trail ruins, buried treasure, ruined portals and Nether fossils are named too. Places that are hidden by nature (buried treasure, mineshafts, trail ruins) are discovered only when you are close to them in every direction, so a name never gives away what is under your feet.",
     "`/noctis places` lists the named places you have found near you.",
     "The Gazetteer is a book of every place you have found, with its position and a founding line. A scholar will write one for you, library chests sometimes hold a blank one, and it fills itself when you open it. `/noctis places gazetteer` writes one too."
    ]

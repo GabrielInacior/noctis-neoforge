@@ -17,7 +17,7 @@ def w(s):
     return s.split()
 
 
-CULTURES = ['house', 'pack', 'order', 'folk', 'dead', 'wild', 'forge']
+CULTURES = ['house', 'pack', 'order', 'folk', 'dead', 'wild', 'forge', 'sea']
 
 LEX = {}
 
@@ -346,3 +346,169 @@ for _c, _k, _drop in (('order', 'pre', 'brand cinder'), ('house', 'suf', 'brand'
     LEX[_c][_k] = [x for x in LEX[_c][_k] if x not in set(w(_drop))]
 LEX['dead']['pre'] = [x for x in LEX['dead']['pre'] if x not in set(w('thanat'))]
 LEX['dead']['pre'] = [x for x in LEX['dead']['pre'] if x not in set(w('sepul'))]
+
+
+# ---------------------------------------------------------------------------------------------------- second review (21/12/2026, wt/names)
+# Read at about 330 names per culture. What was wrong: the dead and the pack were assembled from syllables with no rule for how two
+# halves meet (Ilxkesh, Skululeth, Dvolspear, Bloodlid), the order and the folk repeated one suffix across the whole culture
+# (-sea, -minster, -ingham), real English towns and a few fiction names slipped through (Mortlake, Ulverston, Elminster, Dunhall) and
+# a few words read as something else (Temperend, Sniperill, Nightsoil). The dead and the pack are rebuilt: the halves are sorted by
+# the letter they end and start with, so a consonant ending meets a vowel start (Karoth, Ossamar) and an English word meets an English
+# word (Frostfang) while a Norse root meets a Norse ending (Skarnfors).
+def drop(c, key, text):
+    s = set(w(text))
+    LEX[c][key] = [x for x in LEX[c][key] if x not in s]
+
+
+# ---- dead: ancient and forgotten, Latin and old-world, every join a consonant against a vowel
+LEX['dead'] = {
+    'pre_c': w('''kar thul mor ven ull zor kal dur nek vul sol eth gul hur ith jar kel lor mol nur oth tor ulm vor bel cor eld fen gor hul ish
+      jor lil mur nox ond pal sev yor zen aur bael cyth dorn fael nyx morn grav umbr cael sul val wen dun vel ket hesp ael tarn'''),
+    'pre_v': w('''ossa aura lethe nyxa stygia moro cyne umbra tenebra ila ere sela vala mora thala kara veno sola dura necra hela cora lora
+      bela fena kala tora ulva ana ida oba'''),
+    'suf_c': w('''mar reth vash drel zul koth mir thun gorn wyr dess mere gast morn thar gul dren vor lis noth thal rath mor drun ven wyn'''),
+    'suf_v': w('''oth eth ath ion ia us os is ara ene aeth orn eus ora ior ael ola ithe ene ura iel'''),
+    'mid': w('a e o i ae ar or ul'),
+    'given': w('''aldous marcus octavian severin tiberius ulrich valens wendel xanthe ysmay zerah abelard bertold cyprian
+      egbert godwin helmer ingolf josse kieran lambert modred nevin orrin pelham quade raimund sigmund tancred uther vortigern
+      wystan yorick zeno adela brisa cerys drusilla elfrida fausta gisela hedda irmin jonet kelda lorna maeve nesta odile petra
+      quilla rhona sabra thessaly ula vesna wenna yolande zita amarant barnabas casimir drogo ezekiel faustus gerontius ignatz
+      jethro klaus ludovic malachi nimrod obadiah philemon quintus rhodri silas thaddeus ursino valerian wolfram'''),
+    'surn': w('''venn crale morrow blackthorn coldwell dunmore ewart farrier gaunt hollow kell lorne mourne nethercott oldcastle quirke
+      ravenscar stillwater thornby vail wintermoor yewdale ashdown cairn elder knell mortimer ossian penhallow sable unwin vesper
+      wraith bellweather coldharbour drearwater evenfall farewell greyfriar kingsgrave lichgate ossory'''),
+    'forms': [(24, 'p', ['given', 'surn']), (10, 'p', ['given']), (8, 'p', ['surn']),
+              (30, '', ['pre_c', '~suf_v']), (30, '', ['pre_v', '~suf_c']), (4, '', ['pre_c', '~mid', '~suf_c'])],
+}
+
+# ---- pack: English kennings meet English words, Norse roots meet Norse endings
+LEX['pack'] = {
+    'pre_en': w('''frost wolf fang thunder storm iron bone moon howl pelt snow raven elk bear hoar drift cold glacier blood ash mist black grey
+      white stag lynx wyrm hawk rime sleet grim deep hollow stone night winter dire pale red dark cairn crag ice ember'''),
+    'pre_no': w('''hrafn ulf skarn bjorn hrim vard sten gar skoll hati fenrir varg ulv orm brand thrym kald jotun nord vinter skog fjall haug
+      eld drak sval tyr hild gunn berg dun falk jarl knut thor vald arn hvit sno eik helg hjalm hund lang svart stor kveld isen reyk
+      skald frey njord ymir heid'''),
+    'suf_core': w('''heim gard dal stad berg fjord vik ness by holt fell hold hall mere moor thorp mark tun'''),
+    'suf_en': w('''fang born stead wick hollow den lair keep reach shield spear maw claw pelt howl mane tooth ridge fall wake watch wynd ford'''),
+    'suf_no': w('''skog voll haugr gil strand fors vang vatn sund tind dalr borg stein nes hof'''),
+    'mid': w('a e o i en el or an is ar ul'),
+    'given': w('''hrafn gunnar astrid sigrid bjarne ingrid torvald hilda eirik freya ragnhild sven thora ulfhild arnulf brenna dag eyvind finna
+      geirr halla ivar jorunn knut magnus njal oddny solveig thorkel ulla vigdis yrsa asgeir bodil dagny einar frode grettir halvard
+      ingvar jarl kari nanna olaf runa torolf valdis aslak borghild dagfinn egil gudrun hakon ivarr jostein kolbjorn leidolf
+      arnbjorn bera dis eydis fjolnir geir halfdan ingrith mjoll orm ranveig skuld tora ulfar vagn yngvild alf bard eldrid gisli
+      hlif jorund kjartan leiknir'''),
+    'epi': w('''frostbane wolfsbane ironhand bonecleaver stormcaller coldmoon greywake hoarfrost snowmane ravenbrand longfang blackpelt redmaw
+      whitetooth hollowhowl moonwalker deepsnow faraway skullsplitter oathbreaker winterborn'''),
+    'patr': w('''hrafnsson ulfsdottir grimsson skarnsdottir bjornsson thorsdottir eriksson halvardsson sigurdsson olafsdottir ragnarsson
+      arnesson haraldsson ketilsdottir magnusson njalsson oddsson ragnvaldsson sveinsson torfinnsson ulfsson hallsson'''),
+    'forms': [(24, '', ['pre_en', '~suf_en']), (14, '', ['pre_en', '~suf_core']), (22, '', ['pre_no', '~suf_core']),
+              (14, '', ['pre_no', '~suf_no']), (6, '', ['pre_no', '~suf_en']),
+              (8, 'p', ['given']), (12, 'p', ['given', 'patr']), (6, 'p', ['given', 'epi']), (8, '', ['epi'])],
+}
+LEX['pack']['surn'] = LEX['pack']['epi'] + LEX['pack']['patr']
+
+# ---- house: fewer odd syllables, real towns out, the three-part forms rarer
+drop('house', 'pre', 'pha gri fro cro wra dus hav kes ova nol vy xan zan zir amb')
+drop('house', 'suf', 'hythe sey thal ham den')
+drop('house', 'surn', 'mortlake ulverston jarrow sherwood upton winslow yardley underhill wetherby inglewood langdon kingsley stanhope overton norwood lowell merrick hollis ridley ormsby')
+LEX['house']['forms'] = [(54, '', ['pre', '~suf']), (4, '', ['pre', '~mid', '~suf']), (8, 'p', ['given', 'surn']), (9, '', ['surn'])]
+
+# ---- order: virtue words that read as something else, and the -sea ending of a landlocked order
+drop('order', 'pre', 'temper unity mend kind plain verge vest raven')
+drop('order', 'suf', 'sea end row barn green')
+drop('order', 'surn', 'nunn meek marsh blessing')
+LEX['order']['forms'] = [(46, '', ['pre', '~suf']), (28, 's', ['saint']), (10, 'p', ['given', 'surn']), (6, 'p', ['surn'])]
+
+# ---- folk: one real English ending is not a whole culture
+drop('folk', 'suf', 'minster chester ingham hampton land sey')
+drop('folk', 'pre', 'eden ing')
+drop('folk', 'given', 'dickon')
+
+# ---- wild
+drop('wild', 'pre', 'snipe damp rank lank moil')
+drop('wild', 'suf', 'sea neuk sike')
+
+# ---- forge: potters, quarrymen and glaziers are not smiths
+drop('forge', 'pre', 'clay salt flag slab cobble brick glass lime quarry rouge vermil')
+
+# the dead need a wide stock of melodic syllables, or the same few names come round again (every join is consonant against vowel)
+LEX['dead']['pre_c'] += w('''ard cass dorm esk garn harn ilm jask keld lann mald nesk orn perr rann sald tann varn arv bryn cord deth elv farn gald
+  hest isk jorn karn lorn merr parn rend sorn torn verr worn yeld zorn alm bar cer dal el fel gar hel il kor lan mal ner ol par
+  ras sen tal ur van wil yar zel ber den fin gen hol jer len mon nar ped ros sil tur ulv vin yan''')
+LEX['dead']['pre_v'] += w('''ariba belia cenna doria elena fiora galia hesta ilia jora kesia lilia meria noria oria pelia quira ravia
+  senna talia urbia valea welia yoria zenia aeria bruna calla delia elva fenia gesta helia irena jovia kalda lunia mirra nevia
+  olia pyra remia selva tilia ulia venta''')
+LEX['dead']['suf_c'] += w('''dar dorn fel gath hal kar lan mond nar ruth sel tan vel win zar bel cor dun fen gan hul kul lor nem rik sar tul''')
+LEX['dead']['suf_v'] += w('''ana ari eli enna esa ila ima ona ora uma ydia aria elia ulia ena ira ola ume yra''')
+for _k in ('pre_c', 'pre_v', 'suf_c', 'suf_v'):
+    LEX['dead'][_k] = list(dict.fromkeys(LEX['dead'][_k]))
+more('order', 'pre', 'abbey bishop canon choir crozier cope friar glebe novice orison prior psalter reliquary rood sacristy sanctus shrive stole tonsure vestry vigilant wafer')
+more('order', 'suf', 'abbey close garden glen grange lodge meadow orchard pasture quay rise spring vineyard wharf')
+drop('pack', 'pre_en', 'hollow ember cairn')
+drop('order', 'pre', 'bishop')
+drop('dead', 'suf_v', 'ume uma ima yra ydia ona ola eus')
+drop('pack', 'pre_en', 'snow')
+drop('pack', 'suf_en', 'maw')
+drop('pack', 'suf_core', 'ness')
+drop('pack', 'suf_no', 'nes')
+more('pack', 'suf_no', 'ness')
+drop('pack', 'epi', 'faraway')
+LEX['pack']['surn'] = LEX['pack']['epi'] + LEX['pack']['patr']
+drop('order', 'pre', 'clear novice wafer stole cope tonsure')
+drop('order', 'suf', 'abbey')
+LEX['house']['forms'] = [(58, '', ['pre', '~suf']), (8, 'p', ['given', 'surn']), (9, '', ['surn'])]
+
+# ---- sea: the names of ships and of the people who sank or buried things (shipwrecks, buried treasure). A ship is two words
+# (Weeping Heron) or one fused (Saltmaid); a person is a given name and the nickname the harbour gave them.
+LEX['sea'] = {
+    'adj': w('''salt pale weeping drowned grey sable gilded merry hollow lucky bitter silver black white restless patient quiet gentle
+      crooked sullen fickle hungry laughing mournful wandering wicked sweet brazen jaunty rusty tarnished sodden barnacled windward
+      leeward foolish faithless thirsty ragged golden crimson amber wayward dutiful honest stubborn bashful nimble'''),
+    'noun': w('''heron widow maiden kestrel magpie herring lantern tide anchor pearl crow siren swan plover tern albatross petrel mermaid whale
+      otter marlin dolphin lark raven fox hare sparrow thrush osprey puffin kelpie wherry cutter barque lady duchess captain pilgrim
+      sailor fiddler pelican starling cormorant curlew mackerel oyster conch compass barrel mast sail helm harpoon'''),
+    'pre': w('''salt tide gull wave foam kelp brine drift storm reef swell squall mist keel spray shoal sand pearl coral cove ebb flood moon
+      star north gale fog swallow wren herring plover heron kestrel mussel'''),
+    'suf': w('''maid lass widow runner wake rider singer lark wing bell glass glint heart song fetch call bird bride pride star dancer
+      keeper walker dream sorrow bounty promise fortune venture hope'''),
+    'given': w('''jory pell maren tamsin bess nell jack ruth dilly amos barnaby elric flynn gideon hester jonas kettle lucan osric quill roan
+      tobias ulla vance wren yardley adair bryony cassia dorcas esme fenton gwen hobbs isolt jethro kerra lyle marlin nerys orrin
+      perrin quentin rhys sorcha tarquin ursel verity wilmot yorick zeb'''),
+    'surn': w('''blackfin saltbeard redtide gullwing onelamp greyfathom sinkerjack deadlight brinejaw fishhook wavecaller tarpot driftwood
+      coldwater longshanks halfpenny saltmouth ropeburn keelhaul marrowbone cutlass sharkskin barnacle seaworthy lowtide highwater
+      goldtooth blueknot fairwind badweather'''),
+    'forms': [(38, '', ['adj', 'noun']), (24, '', ['pre', '~suf']), (30, 'p', ['given', 'surn']), (8, 'p', ['given'])],
+}
+drop('sea', 'noun', 'sail helm harpoon mast barrel compass conch oyster mackerel captain sailor tide anchor fiddler pilgrim')
+drop('sea', 'suf', 'bird bell')
+more('sea', 'noun', 'gannet skylark kittiwake guillemot razorbill eider shearwater skua grebe sandpiper turnstone kingfisher nightjar nautilus narwhal')
+more('order', 'saint', 'aelred:m aldwyn:m bertha:f brigid:f cedd:m ceolwulf:m dwynwen:f edith:f etheldreda:f felix:m gildas:m hilda:f ia:f jarlath:m kentigern:m lawrence:m margaret:f nonna:f oswin:m pega:f ronan:m sampson:m trillo:m wilfrid:m winifred:f')
+more('sea', 'adj', '''gallant haughty humble lonesome luckless modest nameless obliging plucky proud quarrelsome reckless sleepless tireless unlucky valiant wistful
+  yearning zealous careful clever cunning daring eager fearless gleaming grateful hardy kindly lively noble patient prudent roving steady swift tender''')
+more('sea', 'noun', '''albacore bream bunting capelin cockle corvette dory egret fulmar galleon gudgeon halibut ibis jackdaw kite limpet minnow
+  nautilus orca pollock quail redshank sandpiper teal urchin vessel whelk wigeon yawl zephyr brig clipper schooner sloop''')
+more('sea', 'pre', '''anchor barnacle beach bight buoy channel coast current dock estuary firth harbour inlet jetty lagoon marsh mooring nettle ocean pier
+  quay ripple rock sound strait surf tackle undertow wharf''')
+more('sea', 'suf', '''breaker caller chaser comber diver drifter finder fisher glider hunter lamp light line lover mender rope seeker sleeper spinner
+  sweeper tamer weaver whisper wind''')
+more('sea', 'given', '''abel bram calder dacey ebba fenn garrick hale ines jago kell lorne mabyn nuala odette pascoe rafe sidony tristan una vesper
+  wynn yvonne zelda anneka bertie corin dunstan edda ferris greta hollis''')
+more('sea', 'surn', '''bilgewater blackwater boatswain cabinboy crowsnest deckhand dogwatch fairweather galleyslave greybeard gunwale hardtack
+  ironhook jollyboat knucklebone landlubber mainsail oarlock pilchard quartermaster rumrunner saltpetre tidewater''')
+
+# ---- fiction and real names that must not come out of a join
+BLOCK_WORD += w('''dunhall dunwall elminster moria morannon isengard minas harrowdale kingsmouth whitecliff waterdeep baldur candlekeep
+  mortlake ulverston jarrow sherwood upton winslow yardley wetherby inglewood langdon overton norwood eriksson ulfric ragnar lagertha
+  leif halfdan ingland england bergen oslo tromso narvik uppsala malmo visby roskilde odense esbjerg trondheim stavanger reykjavik''')
+# unfortunate in English or Portuguese. Substrings are matched with the spaces of the name removed.
+BLOCK_SUBSTR += w('''nightsoil fart poop pimp whore slave nigger gash cooch clit bollock wanker shag bugger arsehole skank spunk dong schlong cock dick
+  bosta merda caralh porra puta buceta boceta xoxota xereca piroca punheta siririca cacete babaca viado bicha foda foder fode cuzao
+  cuzinho arrombad vagabund otario cornud rabud bundao bunda tesao trepar gozar peido cagar cagad cagao mijar chupar tetas
+  crioulo retardad escroto escrot imbecil idiota vadia prostitut neguinh negrao macaco boquete safad piranha''')
+BLOCK_WORD += w('''knob nob willy wiener pecker johnson dong balls nuts cu pau rola pica pinto teta rabo sapatao cuzao trouxa bobo burro gordo
+  louco aleijado corno'''.replace('cuzao ', ''))
+
+for _c in LEX:
+    for _k, _v in list(LEX[_c].items()):
+        if _k != 'forms':
+            LEX[_c][_k] = list(dict.fromkeys(_v))

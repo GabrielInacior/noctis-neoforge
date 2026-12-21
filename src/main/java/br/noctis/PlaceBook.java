@@ -47,16 +47,36 @@ final class PlaceBook {
   static List<Component> pages(String owner, List<PlaceNames.Place> found) {
     var pages = new ArrayList<Component>();
     pages.add(T.tr("§l§6Gazetteer§r\n\n§7Kept by %s\n\n%s named places, set down as they were found.\n\nThe proper names are the places' own. The rest is only what the road teaches.", owner, found.size()));
-    // the newest places come first when there are more than a book can hold
-    int n = Math.min(found.size(), MAX_ENTRIES);
-    for (int i = found.size() - n; i < found.size(); i++) {
-      var p = found.get(i);
+    for (var p : shown(found)) {
       pages.add(
           T.tr(
               "§l%s§r\n§7%s\n(%s, %s, %s) in %s\n\n§o%s",
               p.full(), p.noun(), p.x, p.y, p.z, dimension(p.dim), p.founding()));
     }
     return pages;
+  }
+
+  /**
+   * The places a book can hold, in the order they were found. When there are more than {@link #MAX_ENTRIES} the newest go in, but the
+   * minor places (wrecks, mineshafts, portals) give way first, so that a shelf of shipwrecks never pushes the castles out of the book.
+   */
+  static List<PlaceNames.Place> shown(List<PlaceNames.Place> found) {
+    if (found.size() <= MAX_ENTRIES) return found;
+    int room = MAX_ENTRIES;
+    var keep = new java.util.HashSet<PlaceNames.Place>();
+    for (int i = found.size() - 1; i >= 0 && room > 0; i--)
+      if (!found.get(i).minor) {
+        keep.add(found.get(i));
+        room--;
+      }
+    for (int i = found.size() - 1; i >= 0 && room > 0; i--)
+      if (found.get(i).minor) {
+        keep.add(found.get(i));
+        room--;
+      }
+    var out = new ArrayList<PlaceNames.Place>();
+    for (var p : found) if (keep.contains(p)) out.add(p);
+    return out;
   }
 
   /** The places a player has discovered, oldest first. */

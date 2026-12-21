@@ -25,7 +25,7 @@ final class SpellShowcase {
   };
   /** line, id, targets, label, then the frames (ticks after the cast) to photograph: three candidates, the best is picked by eye. */
   private static final String[][] ARTS = {
-    {"2", "blood_bolt", "1", "Blood Bolt", "3", "6", "10"}, {"2", "crimson_chain", "1", "Crimson Chain", "3", "6", "10"},
+    {"2", "blood_bolt", "1", "Blood Bolt", "4", "6", "9"}, {"2", "crimson_chain", "1", "Crimson Chain", "4", "7", "11"},
     {"4", "icicle_lance", "1", "Icicle Lance", "3", "6", "10"}, {"10", "chain_lightning", "1", "Chain Lightning", "3", "6", "10"},
     {"2", "hex_of_frailty", "1", "Hex of Frailty", "4", "8", "14"}, {"2", "moon_eclipse", "1", "Moon Eclipse", "4", "8", "14"},
     {"8", "judgment", "1", "Judgment", "8", "14", "20"}, {"9", "deadeye", "1", "Deadeye", "3", "6", "10"},
@@ -82,6 +82,8 @@ final class SpellShowcase {
       return;
     }
     if (t == 0) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+    // arts are photographed zoomed (narrow field of view) so a bolt, a beam or a chain fills the frame; the pact powers keep the wide view
+    if (t == 0) mc.options.fov().set(k < powers ? 70 : 58);
     if (k < powers) {
       var c = POWERS[k];
       String id = "p" + c[0] + "s" + c[1] + (c[3] == 0 ? "_none" : "");

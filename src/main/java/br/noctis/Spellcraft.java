@@ -328,7 +328,7 @@ final class Spellcraft {
         if (first == null) {
           // nothing under the crosshair: the arc strikes where you point and jumps to the nearest foe there
           var at = Arts.aim(p, 20);
-          SpellCue.send(p, ARC, s, p.getEyePosition(), at, 1);
+          SpellCue.send(p, chainStyle(s), s, p.getEyePosition(), at, 1);
           SpellKit.impact(l, s.color, at);
           var near = Arts.around(p, at, Math.min(size, 5));
           if (near.isEmpty()) {
@@ -341,8 +341,7 @@ final class Spellcraft {
         LivingEntity cur = first;
         var from = p.getEyePosition();
         for (int i = 0; i < count && cur != null; i++) {
-          SpellCue.send(p,ARC,s,from,cur.getEyePosition(),1);
-          SpellKit.streak(l, s.color, from.add(0, -.25, 0), cur.getEyePosition());
+          if (!SpellCue.send(p, chainStyle(s), s, from, cur.getEyePosition(), 1)) SpellKit.streak(l, s.color, from.add(0, -.25, 0), cur.getEyePosition());
           ArtFx.link(p, s, from, cur);
           hits.add(cur);
           from = cur.getEyePosition();
@@ -451,6 +450,12 @@ final class Spellcraft {
     else SpellKit.snare(p, at, 3f, 160, s.color, x -> true, x -> strike(p, s, mod, x, dmg));
   }
 
+  /** Storm and arcane chains are jagged lightning; every other chain is drawn as links. */
+  static SpellCue.Style chainStyle(Spell s) {
+    var e = element(s);
+    return e == Element.STORM || e == Element.ARCANE ? LIGHTNING : CHAIN;
+  }
+
   static void sound(ServerPlayer p, Spell s) {
     p.level().playSound(null, p.blockPosition(), Sounds.get(Sounds.ALL.containsKey("skill."+s.id()) ? "skill."+s.id() : s.sound()), SoundSource.PLAYERS, 1.2f, .9f + p.getRandom().nextFloat() * .2f);
   }
@@ -476,7 +481,11 @@ final class Spellcraft {
       if(first!=null)break;
     }
     traceEnd=end;
-    if(!end.equals(from)){SpellCue.send(p,THREAD,spell,from.add(dir.scale(.7)),end,1);SpellKit.streak(l,spell.color,from.add(dir.scale(.7)).add(0,-.25,0),end);}
+    if(!end.equals(from)){
+      // the client draws the projectile (BOLT) or the beam (BEAM) in layers; the old server streak stays only for a client that cannot
+      var tail=from.add(dir.scale(.7));
+      if(!SpellCue.send(p,pierce?BEAM:BOLT,spell,tail,end,1)) SpellKit.streak(l,spell.color,tail.add(0,-.25,0),end);
+    }
     return first;
   }
 

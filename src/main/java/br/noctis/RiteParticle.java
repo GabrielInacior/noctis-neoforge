@@ -30,6 +30,7 @@ final class RiteParticle extends SingleQuadParticle {
  var setting=mc.options.particles().get();
  if(setting==ParticleStatus.MINIMAL || c.family()>11)return;
  switch(c.style()){
+ case BOLT,BEAM,LIGHTNING,CHAIN->{} // drawn by SpellLight itself; the flash at the end is added by RiteParticle.flash
  case ARC,THREAD,SWEEP->{
  Vec3 pos=c.style()==SpellCue.Style.SWEEP?c.end():c.end().lerp(c.start(),.025);
  mc.particleEngine.add(new RiteParticle(world,pos,c,"spark",.66f,8,.08f));
@@ -44,6 +45,12 @@ final class RiteParticle extends SingleQuadParticle {
  mc.particleEngine.add(new RiteParticle(world,base.add(0,.034,0),c,"orbit",radius*.83f,duration,-.084f*dir));
  }
  }
+ }
+ /** The camera-facing flash of the family at {@code at} (an impact). */
+ static void flash(ClientLevel world,SpellCue c,Vec3 at,float radius,int ticks){
+ var mc=Minecraft.getInstance();
+ if(mc.options.particles().get()==ParticleStatus.MINIMAL || c.family()>11)return;
+ mc.particleEngine.add(new RiteParticle(world,at,c,"spark",radius,ticks,.1f));
  }
  @Override public FacingCameraMode getFacingCameraMode(){return impact?FacingCameraMode.LOOKAT_XYZ:FLOOR;}
  @Override protected Layer getLayer(){return Layer.TRANSLUCENT;}

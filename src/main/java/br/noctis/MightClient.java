@@ -65,6 +65,16 @@ final class MightClient {
   private static net.minecraft.network.chat.Component flashLevelText = net.minecraft.network.chat.Component.empty();
   private static int flashTier = -1;
   private static net.minecraft.network.chat.Component flashTierText = net.minecraft.network.chat.Component.empty();
+  /** The language the cached texts were built in: they carry translated words, so a language change must rebuild them. */
+  private static String cachedLanguage = "";
+
+  /** Drops every cached text when the selected language changed since they were built (the keys are numbers, not words). */
+  static void checkLanguage(Minecraft mc) {
+    String now = String.valueOf(mc.getLanguageManager().getSelected());
+    if (now.equals(cachedLanguage)) return;
+    cachedLanguage = now;
+    readTier = readPower = threatReading = threatPower = flashLevel = flashTier = -1;
+  }
 
   static int tierColor(int tier) {
     return switch (tier) {
@@ -117,6 +127,7 @@ final class MightClient {
           if (mc.player == null || mc.level == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || a == null || p == null || a.path() == 0
               || mc.player.isSpectator()) return;
           long now = mc.level.getGameTime();
+          checkLanguage(mc);
           if (mc.screen == null) {
             if (Config.mightHud()) readout(g, mc, p);
             if (Config.mightThreat()) threat(g, mc, p);
