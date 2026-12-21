@@ -1167,3 +1167,4 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 - `tools/coherence_lint.py --fix` plans `put` ops (a lectern with a copy of another lectern's real book, a family table, a bookcase or a hutch) and `tools/coherence_fix.py` keeps each one only if the audit reachability does not worsen.
 - `tools/limiar_cave_pieces.py` writes the cave lecterns through `book_items.stack` and `tools/check_books.py` also scans `cave/*.nbt`.
 - `CastleWalk` (preview only): a ladder top and a hatch over a ladder count as standable; `NOCTIS_SCAN_R` up to 700 finds seraph_gate.
+- `tools/towns.py <id>` rewrites `worldgen/structure/<id>.json` as a plain `minecraft:jigsaw` with a beard. After regenerating a settlement run `python tools/grounding.py` and check `git diff` of the worldgen folder, otherwise the GameTest "Surface structures are grounded" fails (found in phase 9 for vesper_castle).
