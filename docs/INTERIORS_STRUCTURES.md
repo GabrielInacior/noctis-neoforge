@@ -1072,3 +1072,16 @@ Resumed from two unbuilt WIP commits (783c1a32, 9776fb10). The 84 structure_set 
 - penitent_monastery chest at template (54,31,13), the spawner room corner, is still reported unreachable by the walker (6 of 7). It sits between a corner pillar and the wall with a ladder above it; the cause was not found.
 - Scattered (191) and the four room_bare findings remain.
 - vesper_city had interiors filled with stone in one-block slits (a settlement-fill artifact); the orphan chairs there were removed, the fill itself was not investigated.
+
+
+## Twenty-third batch: structures phase 10, strict walkers and the last empty rooms (21/12/2026)
+
+**Implemented.** bone_colosseum barracks (training yard, drill lines, weapon racks, fire pit, whetstone, wash, arming stations), plague_asylum restraint room (gibbet row, two cage blocks, jailer, racks, irons, surgical), strict `CastleWalk` and `tools/strict_walk.py`, the grounding guard. See the CHANGELOG entry of the same date.
+
+**Observed.** Photographs `docs/gallery/struct-p10-*.png` (barracks, restraint room, both vesper bastions and the wing barracks, before on the left). penitent_monastery is 7 of 7 chests with the corrected walker (the old 6 of 7 was a sign at head height).
+
+**Not solved**
+
+- crimson_castle (0 of 3 chests) and witchfinder_spire (0 of 2) fail the natural strict probe; the straight stairs of `building()` in `tools/dungeons.py` are the suspect.
+- The restraint room floor is still large and light; the upper storeys of the vesper bastions and the wing barracks are plain.
+- Scattered (191) and the four room_bare findings remain.
