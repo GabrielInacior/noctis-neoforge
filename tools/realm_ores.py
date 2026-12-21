@@ -6,7 +6,7 @@
 Source of truth: the `new Ore(...)` table of src/main/java/br/noctis/RealmOres.java (hardness, resistance, experience, light, sound) for
 properties, and DROPS / TIER below for what an ore gives and which tool opens it.  Worldgen is written by tools/gehena_world.py and
 tools/limiar_world.py (their ore features); this tool only reads the written features to put the numbers in the documentation.
-Textures: tools/tex_realm_ores.py.
+Textures: tools/tex_realm_ores2.py (the vanilla ore vein on the realm rock).
 
 Drop rules (same shape as the vanilla ore tables): the ore itself under Silk Touch; otherwise `item` x `count` through the vanilla Fortune
 formula (`ore_drops`, or `uniform_bonus_count` for redstone and lapis, as vanilla); then each `extra` is its own pool, never under Silk Touch,
@@ -300,9 +300,11 @@ def doc():
              'Nothing here has been played yet: textures were judged on sheets, drops only by loot-table tests, rarity by a generation probe '
              '(see TESTING).', '',
              'Owner request: "variations of gold, diamond, iron and the like in Gehena and in the Limiar, I mean ores". Every vanilla ore family '
-             'now has a Gehena variant (abyssal slate) and a Limiar variant (gloamstone), with its own silhouette, host dressing, drops and numbers. '
+             'now has a Gehena variant (abyssal slate) and a Limiar variant (gloamstone), with its own drops and numbers. '
+             'Texture rule (owner, 20/12/2026): "for the ores use the same texture of the ore, for example gold, just change the stone in the background", '
+             'so every face is the vanilla ore vein, pixel for pixel, on the realm rock (see "Textures" below). '
              'Vanilla ores are no longer placed in either realm. Properties live in `RealmOres.java` (single source), data in `tools/realm_ores.py`, '
-             'textures in `tools/tex_realm_ores.py`, placement in `tools/gehena_world.py` and `tools/limiar_world.py`.', '',
+             'textures in `tools/tex_realm_ores2.py`, placement in `tools/gehena_world.py` and `tools/limiar_world.py`.', '',
              '## Coverage of the vanilla families', '',
              '| Vanilla ore | Gehena | Limiar |', '|---|---|---|',
              '| Coal | Abyssal Coal Ore | Gloam Coal Ore |', '| Copper | Abyssal Copper Ore | Gloam Copper Ore |',
@@ -322,6 +324,17 @@ def doc():
                      f"{' (lit 9)' if o['redstone'] else ''} | {o['xp'][0]}-{o['xp'][1]} | {drop_txt[o['id']]} | {'yes' if o['id'] in GLOWS else 'no'} |")
     lines += ['', 'Mining tool: `wood` means any pickaxe, otherwise the named tier or better (`needs_<tier>_tool` tags). All are in `mineable/pickaxe` '
               '(`requiresCorrectToolForDrops`). Silk Touch keeps the block. Every ore smelts and blasts (`recipe/smelting`).', '',
+              '## Textures: the vanilla vein on the realm rock', '',
+              'Every face is made by `python tools/tex_realm_ores2.py` (no drawing, deterministic): the vanilla ore face is read from the Minecraft client jar '
+              '(the `deepslate_` family for Gehena, the stone family for the Limiar; the three pact minerals use the mod\'s own Overworld faces), the vein '
+              'pixels are found (colour saturation above the rock for every ore but coal, whose dark lumps are found by luminance on the stone face and '
+              'reused on the deepslate face), their exact vanilla colours are kept and the rock pixels around the vein that vanilla darkens are darkened '
+              'by the same ratio. The background is the unrolled, untouched `abyssal_slate.png` (Gehena) or `gloamstone.png` (Limiar), so the ore tile '
+              'is the rock beside it with a vein in it. The glow layer (13 ores) is the brightest 45 percent of the vein pixels; the lit redstone faces '
+              '(`_on`) are the same vein one step brighter with a red tint on the rock around it and every vein pixel on the glow layer. One change of '
+              'value: the coal of Gehena (deepslate coal is almost as dark as the slate): its lumps are darkened to half and the few light pixels '
+              'lightened by a quarter, shape and hue vanilla. Sheet: `docs/gallery/ores-realms-0.3.png` (vanilla twin | ours | ours among eight tiles of '
+              'its rock | 3 x 3 wall | glow pass).', '',
               '## Worldgen (written by the realm generators)', '',
               'Nominal blocks per chunk = veins x size x (1 - discard), before the vein is cut by air or caves. Heights are in blocks (the realms use '
               '`min_y` -64, height 384); `bottom+N` is relative to the world bottom.', '',

@@ -2,7 +2,7 @@
 
 Status: implemented 20/12/2026 on branch `wt/ores`; data and textures checked by `tools/ore_check.py` and the `OreTest` GameTest. Nothing here has been played yet: textures were judged on sheets, drops only by loot-table tests, rarity by a generation probe (see TESTING).
 
-Owner request: "variations of gold, diamond, iron and the like in Gehena and in the Limiar, I mean ores". Every vanilla ore family now has a Gehena variant (abyssal slate) and a Limiar variant (gloamstone), with its own silhouette, host dressing, drops and numbers. Vanilla ores are no longer placed in either realm. Properties live in `RealmOres.java` (single source), data in `tools/realm_ores.py`, textures in `tools/tex_realm_ores.py`, placement in `tools/gehena_world.py` and `tools/limiar_world.py`.
+Owner request: "variations of gold, diamond, iron and the like in Gehena and in the Limiar, I mean ores". Every vanilla ore family now has a Gehena variant (abyssal slate) and a Limiar variant (gloamstone), with its own drops and numbers. Texture rule (owner, 20/12/2026): "for the ores use the same texture of the ore, for example gold, just change the stone in the background", so every face is the vanilla ore vein, pixel for pixel, on the realm rock (see "Textures" below). Vanilla ores are no longer placed in either realm. Properties live in `RealmOres.java` (single source), data in `tools/realm_ores.py`, textures in `tools/tex_realm_ores2.py`, placement in `tools/gehena_world.py` and `tools/limiar_world.py`.
 
 ## Coverage of the vanilla families
 
@@ -48,6 +48,10 @@ There is no deepslate-style deeper variant: Gehena and the Limiar each have ONE 
 | Gloam Sunstone Ore (`gloam_sunstone_ore`) | limiar | 3.5 / 5.0 | iron | 4 | 3-7 | sunstone | yes |
 
 Mining tool: `wood` means any pickaxe, otherwise the named tier or better (`needs_<tier>_tool` tags). All are in `mineable/pickaxe` (`requiresCorrectToolForDrops`). Silk Touch keeps the block. Every ore smelts and blasts (`recipe/smelting`).
+
+## Textures: the vanilla vein on the realm rock
+
+Every face is made by `python tools/tex_realm_ores2.py` (no drawing, deterministic): the vanilla ore face is read from the Minecraft client jar (the `deepslate_` family for Gehena, the stone family for the Limiar; the three pact minerals use the mod's own Overworld faces), the vein pixels are found (colour saturation above the rock for every ore but coal, whose dark lumps are found by luminance on the stone face and reused on the deepslate face), their exact vanilla colours are kept and the rock pixels around the vein that vanilla darkens are darkened by the same ratio. The background is the unrolled, untouched `abyssal_slate.png` (Gehena) or `gloamstone.png` (Limiar), so the ore tile is the rock beside it with a vein in it. The glow layer (13 ores) is the brightest 45 percent of the vein pixels; the lit redstone faces (`_on`) are the same vein one step brighter with a red tint on the rock around it and every vein pixel on the glow layer. One change of value: the coal of Gehena (deepslate coal is almost as dark as the slate): its lumps are darkened to half and the few light pixels lightened by a quarter, shape and hue vanilla. Sheet: `docs/gallery/ores-realms-0.3.png` (vanilla twin | ours | ours among eight tiles of its rock | 3 x 3 wall | glow pass).
 
 ## Worldgen (written by the realm generators)
 

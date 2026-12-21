@@ -37,7 +37,7 @@ TEX_ROUNDS=["tools/tex12_bricks.py","tools/tex12_stone.py","tools/tex12_planks.p
  "tools/tex16_wood.py","tools/tex16_stone.py","tools/tex16_metal.py","tools/tex16_soft.py"]
 # tex17_*.py (round 17, block textures) run after density.py so a full regeneration does not overwrite them; they write the same names as tex12..16.
 # i18n.py merges the Java-derived text keys into en_us.json last, so no other lang writer can drop them.
-for script in scripts+["tools/masonry.py","tools/finish_blocks.py","tools/gehena_blood.py","tools/limiar_forest.py","tools/limiar_forest2.py","tools/density.py"]+TEX_ROUNDS+["tools/tex17_stone.py","tools/tex17_wood.py","tools/tex17_metal.py","tools/tex_realm_ores.py","tools/realm_ores.py","blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
+for script in scripts+["tools/masonry.py","tools/finish_blocks.py","tools/gehena_blood.py","tools/limiar_forest.py","tools/limiar_forest2.py","tools/density.py"]+TEX_ROUNDS+["tools/tex17_stone.py","tools/tex17_wood.py","tools/tex17_metal.py","tools/tex_realm_ores2.py","tools/realm_ores.py","blockbench/export.py","tools/gehena_palette.py","tools/i18n.py"]:
  if Path(script).exists():subprocess.run([sys.executable,script],check=True)
 
 
