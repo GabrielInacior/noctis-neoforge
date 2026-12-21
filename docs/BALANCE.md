@@ -227,26 +227,26 @@ Constants are read from `Might.java` (gift table, stage kicker, caps, rating), `
 | 90 | 3 | Mythic | 30,043 / 98 / 551 / 123 / 17% | 31,927 / 119 / 573 / 125 / 16% | 29,838 / 89 / 506 / 117 / 28% |
 | 100 | 3 | Mythic | 32,182 / 104 / 596 / 128 / 18% | 34,024 / 127 / 617 / 130 / 17% | 31,974 / 95 / 548 / 121 / 30% |
 
-Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x2.2 in damage and x1.5 in health. Spell power (`Might.spellMult`) goes from x1.30 at level 1 to x4.27 at level 100 (stage III).
+Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x2.2 in damage and x1.5 in health. Spell power (`Might.spellMult`) goes from x1.30 at level 1 to x8.54 at level 100 (stage III).
 
 #### Packs at the intended level (Bruiser; seconds to kill them all, share of health lost)
 
 | Encounter | Level | Pack | Vampire | Werewolf | Hunter | Caster Web (vampire) | Player PL vs one native PL |
 |---|---|---|---|---|---|---|---|
-| Overworld horrors | 1 | 2 | 3 s, 19% | 3 s, 16% | 4 s, 19% | 3 s, 20% | 2,293 / 649 |
-| Overworld horrors | 5 | 3 | 8 s, 48% | 7 s, 38% | 9 s, 42% | 8 s, 65% | 3,071 / 972 |
-| Overworld horrors | 10 | 3 | 9 s, 18% | 8 s, 27% | 10 s, 40% | 8 s, 8% | 4,966 / 1,324 |
-| Overworld horrors | 20 | 4 | 9 s, 30% | 8 s, 40% | 10 s, 53% | 8 s, 10% | 7,497 / 1,908 |
-| Overworld horrors | 30 | 4 | 10 s, 46% | 9 s, 34% | 11 s, 44% | 9 s, 29% | 10,345 / 2,974 |
-| Raid warband (6 bodies) | 18 | 6 | 8 s, 22% | 7 s, 15% | 9 s, 24% | 8 s, 15% | 7,183 / 1,136 |
-| Raid warband (6 bodies) | 40 | 6 | 7 s, 27% | 6 s, 20% | 7 s, 23% | 7 s, 18% | 13,889 / 2,356 |
-| Raid warband (6 bodies) | 70 | 6 | 6 s, 23% | 6 s, 18% | 7 s, 19% | 7 s, 21% | 20,626 / 3,504 |
-| Outer lands of Gehena | 55 | 3 | 10 s, 35% | 9 s, 26% | 11 s, 33% | 11 s, 26% | 17,227 / 6,389 |
-| Outer lands of Gehena | 62 | 4 | 12 s, 57% | 11 s, 45% | 13 s, 55% | 13 s, 49% | 18,952 / 6,389 |
-| Far lands of Gehena | 70 | 3 | 12 s, 52% | 11 s, 42% | 13 s, 50% | 13 s, 49% | 20,626 / 10,485 |
-| Far lands of Gehena | 80 | 4 | 11 s, 55% | 11 s, 46% | 12 s, 51% | 16 s, 79% | 27,003 / 10,485 |
-| Deepest caves of Gehena | 90 | 3 | 9 s, 47% | 9 s, 39% | 10 s, 44% | 13 s, 70% | 30,043 / 14,663 |
-| Deepest caves of Gehena | 100 | 4 | 11 s, 79% | 11 s, 68% | 12 s, 73% | 16 s, 117% | 32,182 / 14,663 |
+| Overworld horrors | 1 | 2 | 3 s, 19% | 3 s, 16% | 4 s, 19% | 3 s, 21% | 2,293 / 649 |
+| Overworld horrors | 5 | 3 | 8 s, 48% | 7 s, 38% | 9 s, 42% | 10 s, 81% | 3,071 / 972 |
+| Overworld horrors | 10 | 3 | 9 s, 18% | 8 s, 27% | 10 s, 40% | 10 s, 11% | 4,966 / 1,324 |
+| Overworld horrors | 20 | 4 | 9 s, 30% | 8 s, 40% | 10 s, 53% | 15 s, 19% | 7,497 / 1,908 |
+| Overworld horrors | 30 | 4 | 10 s, 45% | 9 s, 34% | 11 s, 44% | 14 s, 46% | 10,345 / 2,974 |
+| Raid warband (6 bodies) | 18 | 6 | 8 s, 22% | 7 s, 15% | 9 s, 24% | 10 s, 18% | 7,183 / 1,136 |
+| Raid warband (6 bodies) | 40 | 6 | 7 s, 26% | 6 s, 20% | 7 s, 23% | 10 s, 26% | 13,889 / 2,356 |
+| Raid warband (6 bodies) | 70 | 6 | 6 s, 23% | 6 s, 18% | 7 s, 19% | 8 s, 25% | 20,626 / 3,504 |
+| Outer lands of Gehena | 55 | 3 | 10 s, 34% | 9 s, 25% | 11 s, 33% | 14 s, 35% | 17,227 / 6,389 |
+| Outer lands of Gehena | 62 | 4 | 12 s, 56% | 11 s, 44% | 13 s, 54% | 16 s, 62% | 18,952 / 6,389 |
+| Far lands of Gehena | 70 | 3 | 12 s, 52% | 11 s, 41% | 13 s, 49% | 15 s, 58% | 20,626 / 10,485 |
+| Far lands of Gehena | 80 | 4 | 11 s, 55% | 11 s, 45% | 12 s, 51% | 11 s, 55% | 27,003 / 10,485 |
+| Deepest caves of Gehena | 90 | 3 | 9 s, 47% | 9 s, 39% | 10 s, 44% | 9 s, 47% | 30,043 / 14,663 |
+| Deepest caves of Gehena | 100 | 4 | 11 s, 79% | 11 s, 68% | 12 s, 73% | 11 s, 79% | 32,182 / 14,663 |
 
 #### Archers, mystics, a raid pack and the named enemy (Bruiser; seconds, share of health lost)
 
@@ -255,17 +255,17 @@ Kiting: a ranged foe retreats at 3.2 blocks a second; the player sprints at 5.6 
 | Fight | Level | Vampire | Werewolf | Hunter |
 |---|---|---|---|---|
 | Archers and mystics x3 | 5 | 6 s, 39% | 5 s, 35% | 6 s, 51% |
-| Archers and mystics x4 | 20 | 5 s, 33% | 4 s, 37% | 5 s, 47% |
-| Archers and mystics x4 | 40 | 5 s, 36% | 4 s, 31% | 5 s, 35% |
-| Archers and mystics x4 | 70 | 4 s, 32% | 4 s, 28% | 5 s, 30% |
-| Archers and mystics x4 | 100 | 4 s, 39% | 4 s, 36% | 4 s, 35% |
-| Raid pack (4 and a champion) | 10 | 8 s, 43% | 7 s, 46% | 9 s, 66% |
-| Raid pack (5 and a champion) | 18 | 8 s, 48% | 7 s, 37% | 9 s, 53% |
-| Raid pack (6 and a champion) | 30 | 8 s, 64% | 7 s, 52% | 8 s, 66% |
-| Raid pack (6 and a champion) | 40 | 7 s, 72% | 7 s, 61% | 8 s, 71% |
-| Raid pack (6 and a champion) | 55 | 7 s, 71% | 7 s, 61% | 8 s, 69% |
-| Raid pack (6 and a champion) | 70 | 7 s, 65% | 7 s, 58% | 7 s, 62% |
-| Raid pack (6 and a champion) | 100 | 7 s, 78% | 7 s, 73% | 7 s, 72% |
+| Archers and mystics x4 | 20 | 5 s, 32% | 4 s, 36% | 5 s, 47% |
+| Archers and mystics x4 | 40 | 4 s, 34% | 4 s, 29% | 5 s, 33% |
+| Archers and mystics x4 | 70 | 4 s, 30% | 4 s, 26% | 4 s, 28% |
+| Archers and mystics x4 | 100 | 4 s, 36% | 4 s, 33% | 4 s, 32% |
+| Raid pack (4 and a champion) | 10 | 8 s, 42% | 7 s, 46% | 9 s, 66% |
+| Raid pack (5 and a champion) | 18 | 8 s, 47% | 7 s, 36% | 9 s, 51% |
+| Raid pack (6 and a champion) | 30 | 8 s, 63% | 7 s, 51% | 8 s, 65% |
+| Raid pack (6 and a champion) | 40 | 7 s, 70% | 7 s, 59% | 8 s, 68% |
+| Raid pack (6 and a champion) | 55 | 7 s, 69% | 7 s, 59% | 8 s, 67% |
+| Raid pack (6 and a champion) | 70 | 7 s, 62% | 6 s, 55% | 7 s, 60% |
+| Raid pack (6 and a champion) | 100 | 7 s, 75% | 7 s, 69% | 7 s, 69% |
 | Nemesis duel, rank 1 | 10 | 9 s, 0% | 7 s, 2% | 10 s, 10% |
 | Nemesis duel, rank 2 | 25 | 11 s, 0% | 10 s, 0% | 12 s, 0% |
 | Nemesis duel, rank 3 | 45 | 19 s, 0% | 17 s, 0% | 20 s, 0% |
@@ -347,8 +347,81 @@ Kiting: a ranged foe retreats at 3.2 blocks a second; the player sprints at 5.6 
 | Threshold Sovereign 3 | 28 | 8900 | 1.30 | Vampire | 95 | 121 | x1.27 | 32% | 45 / x3.3 | x0.31 | 9,943 / 7,252 |
 | Gehena King 1 | 70 | 40600 | 1.35 | Vampire | 138 | 181 | x1.31 | 21% | 87 / x2.5 | x0.84 | 20,626 / 15,784 |
 | Gehena King 3 | 70 | 41000 | 1.35 | Vampire | 140 | 181 | x1.30 | 21% | 88 / x2.5 | x0.83 | 20,626 / 15,862 |
+#### Five builds per pact (the stage boss of the level: the toughest met by a player of that level)
 
-Bands: fresh turned player kills a zombie in at most 2 hits and loses under 35% to four vanilla mobs while a mortal in iron loses more than twice that; an intended-level pack costs 10 to 80% of health; a boss at its level takes 60 to 150 s with margin x0.9 to x2.0; at +20 levels it takes under 78 percent of that time with a margin at least x1.25 the intended one; at -20 levels the margin is under x1.05 for every path; the three paths meet a boss within x1.35 of each other; a duel with a named enemy takes 6 to 120 s and costs at most 85% of health (the top rank at least 5%).
+Builds are two spokes of the Blood Web each (see `BUILD_SPECS`): **Bruiser** Might + Guard, **Caster** Arcana + Vitality, **Dodger** Precision + Shadow (it keeps moving: 25% of the blows that would land miss it at most, for 15% of its uptime), **Tank** Vitality + Guard, **Hybrid** Might + Arcana. Gear, Elder Hearts and the pact are the same for all. Each cell is seconds to kill / margin (survive over fight) / Power Level.
+
+| Level | Boss | Pact | Bruiser | Caster | Dodger | Tank | Hybrid |
+|---|---|---|---|---|---|---|---|
+| 10 | Fenrath the Feral (8) | Vampire | 64 s / x1.35 / 4,966 | 69 s / x1.80 / 4,996 | 70 s / x1.56 / 4,776 | 73 s / x1.69 / 5,070 | 60 s / x1.46 / 4,939 |
+| 10 | Fenrath the Feral (8) | Werewolf | 54 s / x1.70 / 5,638 | 58 s / x2.24 / 5,631 | 59 s / x1.82 / 5,675 | 62 s / x2.11 / 5,716 | 50 s / x1.84 / 5,607 |
+| 10 | Fenrath the Feral (8) | Hunter | 71 s / x1.30 / 4,828 | 77 s / x1.75 / 4,860 | 76 s / x1.35 / 4,922 | 82 s / x1.64 / 4,922 | 66 s / x1.40 / 4,805 |
+| 30 | Threshold Sovereign 3 (28) | Vampire | 90 s / x1.37 / 10,345 | 111 s / x1.73 / 9,433 | 98 s / x1.64 / 9,818 | 128 s / x1.50 / 9,543 | 78 s / x1.65 / 10,056 |
+| 30 | Threshold Sovereign 3 (28) | Werewolf | 80 s / x1.59 / 11,388 | 99 s / x2.00 / 10,313 | 88 s / x1.84 / 10,784 | 114 s / x1.74 / 10,452 | 69 s / x1.91 / 11,065 |
+| 30 | Threshold Sovereign 3 (28) | Hunter | 98 s / x1.34 / 10,133 | 124 s / x1.73 / 9,208 | 107 s / x1.47 / 9,651 | 144 s / x1.49 / 9,302 | 85 s / x1.61 / 9,833 |
+| 60 | Hesper Rootbound (60) | Vampire | 93 s / x1.31 / 18,509 | 115 s / x1.55 / 16,653 | 110 s / x1.48 / 18,237 | 138 s / x1.29 / 16,171 | 82 s / x1.58 / 17,863 |
+| 60 | Hesper Rootbound (60) | Werewolf | 87 s / x1.44 / 20,050 | 107 s / x1.70 / 17,929 | 103 s / x1.61 / 19,721 | 128 s / x1.42 / 17,449 | 76 s / x1.74 / 19,256 |
+| 60 | Hesper Rootbound (60) | Hunter | 102 s / x1.30 / 18,247 | 126 s / x1.59 / 16,400 | 121 s / x1.43 / 18,003 | 154 s / x1.31 / 15,844 | 89 s / x1.58 / 17,529 |
+| 100 | Hollow Seraph (90) | Vampire | 128 s / x1.51 / 32,182 | 128 s / x1.51 / 32,182 | 151 s / x1.71 / 32,182 | 128 s / x1.51 / 32,182 | 128 s / x1.51 / 32,182 |
+| 100 | Hollow Seraph (90) | Werewolf | 124 s / x1.57 / 34,024 | 124 s / x1.57 / 34,024 | 145 s / x1.78 / 34,024 | 124 s / x1.57 / 34,024 | 124 s / x1.57 / 34,024 |
+| 100 | Hollow Seraph (90) | Hunter | 139 s / x1.54 / 31,974 | 139 s / x1.54 / 31,974 | 164 s / x1.75 / 31,974 | 139 s / x1.54 / 31,974 | 139 s / x1.54 / 31,974 |
+
+#### Parties of one to four against the stage boss (boss health x`Might.partyFactor`, `AOE_SHARE` 35% of blows hit everyone)
+
+Seconds to kill / margin of the player in most danger. Parties of 2 to 4 add the builds in the order Bruiser, Caster, Dodger, Tank; "mixed" is one of each. The last column is four Bruisers over a solo Bruiser: the time it takes (a party should be quicker, but never four times as quick) and the margin.
+
+| Level | Boss | Pact | Bruiser solo | 2 | 3 | 4 | Mixed four | Four Bruisers: time / margin |
+|---|---|---|---|---|---|---|---|---|
+| 30 | Threshold Sovereign 3 | Vampire | 90 s / x1.37 | 79 s / x2.29 | 72 s / x2.99 | 73 s / x3.27 | 73 s / x3.27 | 70% / x3.82 |
+| 30 | Threshold Sovereign 3 | Werewolf | 80 s / x1.59 | 71 s / x2.66 | 65 s / x3.46 | 66 s / x3.78 | 66 s / x3.78 | 70% / x4.43 |
+| 30 | Threshold Sovereign 3 | Hunter | 98 s / x1.34 | 88 s / x2.22 | 80 s / x2.91 | 81 s / x3.16 | 81 s / x3.16 | 70% / x3.73 |
+| 60 | Hesper Rootbound | Vampire | 93 s / x1.31 | 82 s / x2.20 | 77 s / x2.79 | 78 s / x3.05 | 78 s / x3.05 | 70% / x3.65 |
+| 60 | Hesper Rootbound | Werewolf | 87 s / x1.44 | 76 s / x2.41 | 72 s / x3.06 | 73 s / x3.34 | 73 s / x3.34 | 70% / x4.01 |
+| 60 | Hesper Rootbound | Hunter | 102 s / x1.30 | 90 s / x2.17 | 85 s / x2.76 | 86 s / x3.00 | 86 s / x3.00 | 70% / x3.62 |
+| 100 | Hollow Seraph | Vampire | 128 s / x1.51 | 102 s / x2.80 | 99 s / x3.46 | 93 s / x4.06 | 93 s / x4.06 | 70% / x4.22 |
+| 100 | Hollow Seraph | Werewolf | 124 s / x1.57 | 99 s / x2.91 | 95 s / x3.60 | 90 s / x4.22 | 90 s / x4.22 | 70% / x4.38 |
+| 100 | Hollow Seraph | Hunter | 139 s / x1.54 | 111 s / x2.85 | 107 s / x3.52 | 101 s / x4.14 | 101 s / x4.14 | 70% / x4.30 |
+
+#### Arts check: what the energy economy pays for (a Bruiser, a 100 second boss fight)
+
+The pacing model above credits the arts with +50% of the weapon (`ARTS_FACTOR`). Arts cost energy: the pool is 80 + 20 a stage (+20 with all seven wins) plus Web capacity, the income is the passive trickle of the pact, gear and a little a hit, and five arts can spend at most 8.0 energy a second. An art deals about 0.75 damage an energy at x1.0 (the tables of POWERS.md), times `Might.spellMult`, the Web art power and critical strikes. "Before" is `spellMult` without the gear factor (`Might.ART_GEAR`), "after" is the game now.
+
+| Level | Pact | spellMult before / after | Art damage in the fight before / after | Weapon damage | Share of the weapon before / after |
+|---|---|---|---|---|---|
+| 10 | Vampire | x1.65 / x1.91 | 242 / 280 | 2,674 | 9% / 10% |
+| 10 | Werewolf | x1.65 / x1.91 | 252 / 292 | 3,171 | 8% / 9% |
+| 10 | Hunter | x1.65 / x1.91 | 277 / 321 | 2,422 | 11% / 13% |
+| 30 | Vampire | x2.31 / x3.38 | 704 / 1,031 | 7,013 | 10% / 15% |
+| 30 | Werewolf | x2.31 / x3.38 | 711 / 1,041 | 7,881 | 9% / 13% |
+| 30 | Hunter | x2.31 / x3.38 | 809 / 1,184 | 6,399 | 13% / 19% |
+| 60 | Vampire | x3.15 / x5.67 | 2,168 / 3,903 | 16,667 | 13% / 23% |
+| 60 | Werewolf | x3.15 / x5.67 | 2,116 / 3,809 | 17,975 | 12% / 21% |
+| 60 | Hunter | x3.15 / x5.67 | 2,499 / 4,498 | 15,312 | 16% / 29% |
+| 100 | Vampire | x4.27 / x8.54 | 8,040 / 16,080 | 35,745 | 22% / 45% |
+| 100 | Werewolf | x4.27 / x8.54 | 7,621 / 15,242 | 37,017 | 21% / 41% |
+| 100 | Hunter | x4.27 / x8.54 | 9,285 / 18,570 | 32,894 | 28% / 56% |
+
+#### Lone enemies: a native at the cap against an Elite (level 30 and over)
+
+Natives stop growing at level 30. Past it a share of the natives that spawn near a veteran are Elites, raised to the veteran's level and made x3 as tough and x1.4 as hard-hitting (`Might.ELITE_HP`, `ELITE_DMG`): 30% of them at level 100, none at 30 or under. Seconds to kill one and share of health lost, a Bruiser alone.
+
+| Level | Pact | Native at the cap | Elite | Elite share of spawns |
+|---|---|---|---|---|
+| 30 | Vampire | 2.5 s, 0.0% | 2.5 s, 0.0% | 0% |
+| 30 | Werewolf | 2.2 s, 0.0% | 2.2 s, 0.0% | 0% |
+| 30 | Hunter | 2.7 s, 0.0% | 2.7 s, 0.0% | 0% |
+| 50 | Vampire | 1.2 s, 0.0% | 7.7 s, 15.0% | 9% |
+| 50 | Werewolf | 1.1 s, 0.0% | 7.1 s, 8.9% | 9% |
+| 50 | Hunter | 1.3 s, 0.0% | 8.3 s, 11.2% | 9% |
+| 70 | Vampire | 0.8 s, 0.0% | 7.4 s, 15.6% | 17% |
+| 70 | Werewolf | 0.8 s, 0.0% | 7.1 s, 9.9% | 17% |
+| 70 | Hunter | 0.9 s, 0.0% | 8.0 s, 11.6% | 17% |
+| 100 | Vampire | 0.5 s, 0.0% | 7.7 s, 26.1% | 30% |
+| 100 | Werewolf | 0.5 s, 0.0% | 7.5 s, 20.1% | 30% |
+| 100 | Hunter | 0.5 s, 0.0% | 8.3 s, 19.7% | 30% |
+
+
+Bands: fresh turned player kills a zombie in at most 2 hits and loses under 35% to four vanilla mobs while a mortal in iron loses more than twice that; an intended-level pack costs 10 to 80% of health; a boss at its level takes 60 to 150 s with margin x0.9 to x2.0; at +20 levels it takes under 78 percent of that time with a margin at least x1.25 the intended one; at -20 levels the margin is under x1.05 for every path; the three paths meet a boss within x1.35 of each other; a duel with a named enemy takes 6 to 120 s and costs at most 85% of health (the top rank at least 5%); any of the five builds beats the stage boss in 35 to 220 s with margin x0.8 to x3.2, the five within x2.0 of each other; four Bruisers take 45 to 100% of a solo Bruiser's time and are at least as safe; at level 30 and over the arts deliver at least 12% of the weapon's damage in a 100 second fight; a lone elite at level 50 to 100 costs 3 to 45% of health.
 
 #### Rule checks
 

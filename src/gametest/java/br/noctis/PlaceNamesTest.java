@@ -34,7 +34,10 @@ final class PlaceNamesTest {
     wire(test);
     discovery(test, p);
     grammar(test, p);
-    System.out.println("[PlaceNamesTest] " + WorldBrainTest.checks + " checks passed: golden names, determinism, uniqueness, registry round trip, lang keys, wire format, discovery, fallback, Gazetteer");
+    vanilla(test);
+    minor(test);
+    fallback(test);
+    System.out.println("[PlaceNamesTest] " + WorldBrainTest.checks + " checks passed: golden names, determinism, uniqueness, registry round trip, lang keys, wire format, discovery, fallback, Gazetteer, vanilla structures, minor cap, hidden kinds, article of the fallback");
   }
 
   private static void golden(GameTestHelper test) {
@@ -80,7 +83,7 @@ final class PlaceNamesTest {
         check(test, g != null && !g.proper().isBlank() && g.proper().length() <= 26 && g.proper().length() >= 4, "name of " + sid + " is not empty or over the cap: " + (g == null ? null : g.proper()));
         named++;
       }
-    check(test, named >= 105 * 20, "every structure was named");
+    check(test, named >= PlaceGen.structures().size() * 20 && PlaceGen.structures().size() >= 115, "every structure was named (" + PlaceGen.structures().size() + " structures)");
   }
 
   private static void unique(GameTestHelper test) {
@@ -267,5 +270,86 @@ final class PlaceNamesTest {
     var book = PlaceBook.book(p);
     check(test, book != null && book.get(DataComponents.WRITTEN_BOOK_CONTENT) != null && book.get(DataComponents.WRITTEN_BOOK_CONTENT).pages().size() >= 2, "the Gazetteer is a written book with a cover and a page per place");
     check(test, !place.founding().getString().isEmpty() && place.founding().getString().contains(place.proper), "the founding line names the place");
+  }
+
+  /** Every vanilla structure of 26.1.2 has a name generator: the shipwrecks, mineshafts, igloos, ocean ruins, buried treasure, trail ruins, fossils. */
+  private static void vanilla(GameTestHelper test) {
+    var lex = PlaceGen.lex();
+    String[] ids = {"ancient_city", "bastion_remnant", "buried_treasure", "desert_pyramid", "end_city", "fortress", "igloo", "jungle_pyramid", "mansion", "mineshaft",
+        "mineshaft_mesa", "monument", "nether_fossil", "ocean_ruin_cold", "ocean_ruin_warm", "pillager_outpost", "ruined_portal", "ruined_portal_desert", "ruined_portal_jungle",
+        "ruined_portal_mountain", "ruined_portal_nether", "ruined_portal_ocean", "ruined_portal_swamp", "shipwreck", "shipwreck_beached", "stronghold", "swamp_hut", "trail_ruins",
+        "trial_chambers", "village_desert", "village_plains", "village_savanna", "village_snowy", "village_taiga"};
+    int missing = 0;
+    for (var id : ids) if (!lex.struct.containsKey("minecraft:" + id)) missing++;
+    check(test, missing == 0, "all " + ids.length + " vanilla structures have a culture and a kind (" + missing + " missing)");
+    check(test, !lex.struct.containsKey("minecraft:jungle_temple"), "the old id jungle_temple, which was never a structure, is gone");
+    // each new kind gives a readable name in English and has its pattern, article and noun in Portuguese
+    var used = new HashSet<String>();
+    for (var id : new String[] {"shipwreck", "shipwreck_beached", "buried_treasure", "ocean_ruin_cold", "ocean_ruin_warm", "mineshaft", "mineshaft_mesa", "igloo", "nether_fossil", "trail_ruins", "jungle_pyramid"}) {
+      String sid = "minecraft:" + id;
+      for (int i = 0; i < 40; i++) {
+        var g = PlaceGen.assign(lex, 99L, sid, i * 5, -i * 7, used);
+        used.add(g.proper().toLowerCase());
+        var place = new PlaceNames.Place("minecraft:overworld", sid, i * 5, -i * 7, i * 80, 60, -i * 112, 12, g.proper(), g.pat(), g.title(), g.gender(), g.seed(), 0);
+        String en = place.full().getString();
+        check(test, en.contains(g.proper()) && !PlaceGen.blocked(lex, g.proper()), "a name for " + id + " contains its proper noun: " + en);
+        check(test, !place.founding().getString().isEmpty(), "the founding line of " + id + " is written");
+      }
+    }
+    check(test, lex.struct.get("minecraft:shipwreck")[0].equals("sea") && lex.struct.get("minecraft:buried_treasure")[1].equals("hoard"), "a shipwreck is of the sea and a buried treasure is a hoard");
+    var wreck = PlaceGen.generate(lex, 5L, "minecraft:shipwreck", 3, 4, 0);
+    check(test, PlaceGen.name(lex, "wreck", wreck.pat(), wreck.proper()).getString().startsWith("The "), "every wreck pattern starts with The, so it reads inside a sentence");
+  }
+
+  /** Minor places (wrecks, mineshafts, portals) are counted apart and can never use up the room of the castles; hidden kinds are found only close by. */
+  private static void minor(GameTestHelper test) {
+    var reg = new PlaceNames();
+    for (int i = 0; i < PlaceNames.MAX_MINOR + 300; i++) reg.register(7L, "minecraft:overworld", i % 2 == 0 ? "minecraft:shipwreck" : "minecraft:mineshaft", i, i / 3, i * 16, 40, i * 16, 12);
+    check(test, reg.places.size() == PlaceNames.MAX_MINOR && reg.minorCount == PlaceNames.MAX_MINOR, "minor places stop at " + PlaceNames.MAX_MINOR + " (" + reg.places.size() + ")");
+    var castle = reg.register(7L, "minecraft:overworld", "noctis:vesper_castle", 9000, 9000, 144000, 70, 144000, 60);
+    check(test, castle != null && reg.places.size() == PlaceNames.MAX_MINOR + 1, "a castle is still named when the minor places are full");
+    var back = PlaceNames.CODEC.parse(NbtOps.INSTANCE, PlaceNames.CODEC.encodeStart(NbtOps.INSTANCE, reg).getOrThrow()).getOrThrow();
+    check(test, back.minorCount == PlaceNames.MAX_MINOR, "the minor count is rebuilt on load");
+    var wreck = reg.places.values().iterator().next();
+    check(test, wreck.minor && !wreck.hidden && wreck.reaches(-64) && wreck.reaches(300), "a wreck is minor and is found from any height");
+    var shaft = reg.register(7L, "minecraft:the_nether", "minecraft:nether_fossil", 1, 1, 16, 40, 16, 12);
+    PlaceNames.Place hoard = new PlaceNames.Place("minecraft:overworld", "minecraft:buried_treasure", 5, 5, 80, 50, 80, 6, "Orrin Tarpot", 0, -1, 0, 1L, 0);
+    check(test, hoard.hidden && hoard.minor && hoard.trigger() <= 20, "a buried hoard is hidden and found only within 20 blocks across");
+    check(test, !hoard.reaches(120) && !hoard.reaches(20) && hoard.reaches(55) && hoard.reaches(70), "a hidden place is found only from 12 below to 30 above its lowest block");
+    check(test, shaft == null || !shaft.hidden, "a nether fossil is not hidden");
+    // the Gazetteer drops minor places first when a player has found more than a book holds
+    var found = new java.util.ArrayList<PlaceNames.Place>();
+    var lex = PlaceGen.lex();
+    for (int i = 0; i < 160; i++) {
+      String sid = i % 4 == 0 ? "noctis:vesper_town" : "minecraft:shipwreck";
+      var g = PlaceGen.generate(lex, 3L, sid, i, i, 0);
+      found.add(new PlaceNames.Place("minecraft:overworld", sid, i, i, i * 16, 60, i * 16, 10, g.proper(), g.pat(), g.title(), g.gender(), g.seed(), 0));
+    }
+    var shown = PlaceBook.shown(found);
+    long towns = shown.stream().filter(p -> !p.minor).count();
+    check(test, shown.size() == PlaceBook.MAX_ENTRIES && towns == 40, "a full Gazetteer keeps all 40 towns and fills the rest with the newest wrecks (" + towns + " towns of " + shown.size() + ")");
+    var inOrder = true;
+    for (int i = 1; i < shown.size(); i++) inOrder &= found.indexOf(shown.get(i - 1)) < found.indexOf(shown.get(i));
+    check(test, inOrder, "the pages stay in the order the places were found");
+  }
+
+  /** A place with no name yet after a preposition: its type name takes the article of the Portuguese name ("na Aldeia dos Caçadores"), not the bare "n" form. */
+  private static void fallback(GameTestHelper test) {
+    var lex = PlaceGen.lex();
+    int missing = 0;
+    for (var site : WorldBrain.SITES.keySet()) if (!java.util.Set.of("o", "a", "os", "as").contains(lex.siteArt.getOrDefault(site, "n"))) missing++;
+    check(test, missing == 0, "every settlement type has the article of its Portuguese name (" + missing + " without)");
+    check(test, PlaceGen.siteArt("hunter_village").equals("a") && PlaceGen.siteArt("vesper_castle").equals("o") && PlaceGen.siteArt("hunters_last_stand").equals("a") && PlaceGen.siteArt("not_a_site").equals("n"), "article of the fallback: a Aldeia, o Castelo, a Última Resistência, none for an unknown type");
+    String key = ((net.minecraft.network.chat.contents.TranslatableContents) PlaceNames.in("em", UUID.randomUUID(), "hunter_village").getContents()).getKey();
+    check(test, key.equals("noctis.place.in.em.a"), "an unnamed Hunter Village after em uses the feminine wrapper (" + key + ")");
+    String key2 = ((net.minecraft.network.chat.contents.TranslatableContents) PlaceNames.textLabel("vesper_castle", 987654, 987654).getContents()).getKey();
+    check(test, key2.equals("noctis.place.in.art.o"), "the running-text fallback of Vesper Castle carries its article (" + key2 + ")");
+    check(test, PlaceNames.textLabel("vesper_castle", 987654, 987654).getString().equals("Vesper Castle"), "English reads the type name as it is");
+    try (var in = PlaceNamesTest.class.getResourceAsStream("/assets/noctis/lang/pt_br.json")) {
+      var o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+      check(test, o.get("noctis.place.in.em.a").getAsString().equals("na %s") && o.get("noctis.place.in.art.o").getAsString().equals("o %s"), "Portuguese: em + a is na, and the article form is 'o %s'");
+    } catch (java.io.IOException ex) {
+      check(test, false, "pt_br unreadable");
+    }
   }
 }

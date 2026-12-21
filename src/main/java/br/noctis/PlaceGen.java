@@ -51,6 +51,12 @@ final class PlaceGen {
     final Map<String, String> sub = new HashMap<>();
     final Map<String, Integer> hue = new HashMap<>();
     String[] blockSub = new String[0], blockWord = new String[0];
+    /** Kinds that are many and small (shipwrecks, mineshafts, ruined portals): at most {@link PlaceNames#MAX_MINOR} of them are named per world. */
+    final Set<String> minor = new HashSet<>();
+    /** Kinds that are found only by standing near them in all three dimensions (a hoard under the sand, a mineshaft under a hill). */
+    final Set<String> hidden = new HashSet<>();
+    /** The Portuguese article (o, a, os, as) of the name of each settlement type of the world brain, for a place that has no name of its own yet. */
+    final Map<String, String> siteArt = new HashMap<>();
   }
 
   private static volatile Lex lex;
@@ -112,6 +118,9 @@ final class PlaceGen {
       for (var s : root.getAsJsonObject("hue").entrySet()) l.hue.put(s.getKey(), s.getValue().getAsInt());
       l.blockSub = strings(root.getAsJsonObject("block").get("sub"));
       l.blockWord = strings(root.getAsJsonObject("block").get("word"));
+      for (var k : strings(root.get("minor"))) l.minor.add(k);
+      for (var k : strings(root.get("hidden"))) l.hidden.add(k);
+      for (var e : root.getAsJsonObject("siteart").entrySet()) l.siteArt.put(e.getKey(), e.getValue().getAsString());
       return l;
     } catch (java.io.IOException e) {
       throw new IllegalStateException("cannot read the place-name lexicon", e);
@@ -388,6 +397,14 @@ final class PlaceGen {
     int t = Math.clamp(b.template, 0, texts.length - 1);
     // %1$s the name with its article (after a verb), %4$s the proper noun alone (after de, em, a, por: grammatical with any descriptor)
     return Component.translatableWithFallback("noctis.place.found." + culture + "." + t, texts[t], text(l, kind, pat, proper), Component.literal(b.founder), Component.literal(Integer.toString(b.year)), Component.literal(proper));
+  }
+
+  /**
+   * The article class of the name of a settlement type that has no place name yet ("hunter_village" is "a" for "a Aldeia dos Caçadores"), or "n"
+   * (no article: English, and a type the Portuguese table does not know). It picks the wrapper key of {@link PlaceNames#in}.
+   */
+  static String siteArt(String type) {
+    return lex().siteArt.getOrDefault(type, "n");
   }
 
   /** Every structure id the generator names. */

@@ -8,6 +8,7 @@ forty names made here; PlaceNamesTest compares them with the Java output.
   python tools/place_names.py --check            lexicon current, every structure listed, patterns sound, no ugly or
                                                  blocked name in 20000 draws, 5000 placements unique, golden file current
   python tools/place_names.py --samples [N]      N names per culture and per kind (default 200 per culture)
+  python tools/place_names.py --review [N]       harsh, long and monotonous share of N names per culture, and a dozen of them
   python tools/place_names.py --golden           rewrite docs/data/place_names_golden.json
   python tools/place_names.py --sheet            rewrite the sample block of docs/PLACE_NAMES.md
   python tools/place_names.py --name SEED SID CX CZ   one name
@@ -253,7 +254,36 @@ def build_lexicon():
         'found': {c: [t[0] for t in v] for c, v in TX.FOUNDING.items()},
         'nouns': {k: v['noun'][0] for k, v in TX.KINDS.items()}, 'sub': {c: v[0] for c, v in TX.SUBTITLE.items()},
         'hue': TX.HUE, 'block': {'sub': WD.BLOCK_SUBSTR, 'word': WD.BLOCK_WORD},
+        'minor': TX.MINOR, 'hidden': TX.HIDDEN, 'siteart': site_art(),
     }
+
+
+WORLD_BRAIN = ROOT / 'src/main/java/br/noctis/WorldBrain.java'
+
+
+def t_key(en):
+    """The key T.key gives an English text (src/main/java/br/noctis/T.java): noctis.t.<slug>.<10 hex of FNV-1a 64>."""
+    slug, words = '', 0
+    for part in re.split(r'[^a-z0-9]+', re.sub('\u00a7.', '', en).lower()):
+        if not part:
+            continue
+        slug += ('_' if slug else '') + part
+        words += 1
+        if words >= 4 or len(slug) >= 24:
+            break
+    return 'noctis.t.%s.%s' % ((slug[:28] or 'x'), ('%016x' % fnv(en))[:10])
+
+
+def site_art():
+    """The Portuguese article of the name of each settlement type of the world brain ('Aldeia dos Caçadores' is 'a'), read from the Portuguese
+    translation of the name, so that a place with no name of its own still reads 'na Aldeia dos Caçadores' after a preposition."""
+    src = WORLD_BRAIN.read_text(encoding='utf8')
+    pt = json.loads((LANG / 'pt_br.json').read_text(encoding='utf8'))
+    out = {}
+    for sid, name in re.findall(r'site\("(\w+)", "\w+", \d, T\.n\("([^"]+)"\)\)', src):
+        text = pt.get(t_key(name))
+        out[sid] = TX.article(text + ' %s') if text else 'n'
+    return dict(sorted(out.items()))
 
 
 def lexicon_json(lex):
@@ -349,6 +379,19 @@ def check():
     for s, (c, k) in list(lex['struct'].items()):
         if c not in WD.CULTURES or k not in TX.KINDS:
             errs.append('%s: unknown culture or kind %s/%s' % (s, c, k))
+    ids = {'minecraft:' + i for i in TX.VANILLA_IDS}
+    for i in sorted(ids - set(TX.VANILLA)):
+        errs.append('vanilla structure %s has no culture and kind in place_lex_text.VANILLA' % i)
+    for i in sorted(set(TX.VANILLA) - ids):
+        errs.append('VANILLA lists %s, which is not a vanilla structure (place_lex_text.VANILLA_IDS)' % i)
+    for k in TX.MINOR + TX.HIDDEN:
+        if k not in TX.KINDS:
+            errs.append('MINOR or HIDDEN lists the unknown kind %s' % k)
+    art = lex['siteart']
+    sites = re.findall(r'site\("(\w+)", "\w+", \d, T\.n\(', WORLD_BRAIN.read_text(encoding='utf8'))
+    for sid in sites:
+        if art.get(sid, 'n') == 'n':
+            errs.append('settlement type %s has no Portuguese name, so its fallback has no article' % sid)
     for k, v in TX.KINDS.items():
         flags = {p[2] if len(p) > 2 else '' for p in v['pat']}
         if '' not in flags:
@@ -422,6 +465,10 @@ def check():
         miss = [k for k, v in entries.items() if d.get(k) != v]
         if miss:
             errs.append('%s lacks or differs on %d noctis.place keys (python tools/place_names.py --build)' % (name, len(miss)))
+    harsh = harsh_rate(lex, 20)
+    for c, (rate, _) in harsh.items():
+        if rate > HARSH_MAX:
+            errs.append('%s: %.2f%% of names have a harsh letter group (cap %.1f%%): python tools/place_names.py --review' % (c, rate, HARSH_MAX))
     top, _ = freq(600, 0, quiet=True)
     if top > FREQ_CAP:
         errs.append('one word of five letters or more is in %.2f%% of all draws (cap %.2f%%): python tools/place_names.py --freq' % (top, FREQ_CAP))
@@ -431,6 +478,45 @@ def check():
     for e in errs:
         print('place_names: ERROR', e)
     return 1 if errs else 0
+
+
+HARSH_MAX = 1.0   # percent of the names of a culture that may contain a harsh letter group
+HARSH = re.compile(r'xh|zh|jh|dz|ghl|xk|ilx|yrn|tsch|q(?!u)|[bcdfgjkpqtvwxz]{4}')   # letter groups of an invented word that nobody can say
+
+
+def harsh_rate(lex, per_struct):
+    """Per culture: percent of names with a letter group nobody can say, and how many were looked at."""
+    sids = sorted(lex['struct'])
+    seen, bad = {}, {}
+    for sid in sids:
+        c = lex['struct'][sid][0]
+        for i in range(per_struct):
+            g = generate(lex, 31, sid, i * 29 - 400, i * 17 + 3, 0)
+            seen[c] = seen.get(c, 0) + 1
+            if any(HARSH.search(x) for x in g['proper'].lower().split(' ')):
+                bad[c] = bad.get(c, 0) + 1
+    return {c: (100.0 * bad.get(c, 0) / seen[c], seen[c]) for c in seen}
+
+
+def review(n=2000):
+    """What a human reader would look at: per culture the share of harsh, long and monotonous names, and a dozen of them."""
+    from collections import Counter
+    lex = build_lexicon()
+    sids = sorted(lex['struct'])
+    for c in WD.CULTURES:
+        mine = [s for s in sids if lex['struct'][s][0] == c]
+        names, words = [], Counter()
+        for i in range(n):
+            sid = mine[i % len(mine)]
+            g = generate(lex, 77, sid, i * 13 - 900, i * 7 + 11, 0)
+            names.append(g['proper'])
+            words[g['proper'].lower().replace(' ', '')[-3:]] += 1
+        harsh = sum(1 for x in names if any(HARSH.search(y) for y in x.lower().split(' ')))
+        long_ = sum(1 for x in names if len(x.replace(' ', '')) >= 13)
+        uniq = len({x.lower() for x in names})
+        top = ', '.join('-%s %.1f%%' % (k, 100.0 * v / n) for k, v in words.most_common(4))
+        print('%-6s %d names: harsh %.2f%%, 13+ letters %.1f%%, distinct %.0f%%, commonest endings %s' % (c, n, 100.0 * harsh / n, 100.0 * long_ / n, 100.0 * uniq / n, top))
+        print('       ' + ', '.join(names[i] for i in range(0, 12 * 37, 37)))
 
 
 def samples(n_per_culture):
@@ -461,9 +547,9 @@ def freq(per_struct=600, top=25, quiet=False):
             used = []
             generate(lex, 99, sid, i * 7 - 4000, i * 11 - 3000, 0, used)
             total += 1
-            for w in {e for lst, e in used if lst not in ('suf', 'mid')}:
+            for w in {e for lst, e in used if not lst.startswith(('suf', 'mid'))}:
                 count[w] += 1
-            for w in {e for lst, e in used if lst in ('suf', 'mid')}:
+            for w in {e for lst, e in used if lst.startswith(('suf', 'mid'))}:
                 ends[w] += 1
     long_words = [(w, n) for w, n in count.most_common() if len(w) >= 5]
     if quiet:
@@ -515,6 +601,8 @@ def main():
         print('place_names: wrote lexicon.json (%d bytes), %d lang keys, golden file' % (len(lexicon_json(lex)), n))
     elif a[0] == '--freq':
         freq(int(a[1]) if len(a) > 1 else 600)
+    elif a[0] == '--review':
+        review(int(a[1]) if len(a) > 1 else 2000)
     elif a[0] == '--samples':
         samples(int(a[1]) if len(a) > 1 else 200)
     elif a[0] == '--golden':

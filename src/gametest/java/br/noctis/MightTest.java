@@ -117,6 +117,19 @@ final class MightTest {
     }
     test.assertTrue(hp[net.minecraft.world.Difficulty.PEACEFUL.ordinal()] == 20 && hp[net.minecraft.world.Difficulty.EASY.ordinal()] > 20 && hp[net.minecraft.world.Difficulty.EASY.ordinal()] < hp[net.minecraft.world.Difficulty.NORMAL.ordinal()]
         && hp[net.minecraft.world.Difficulty.NORMAL.ordinal()] == hp[net.minecraft.world.Difficulty.HARD.ordinal()] && hp[net.minecraft.world.Difficulty.NORMAL.ordinal()] > 100, "a zombie at level 30 has 20 / easy / normal = hard health: " + java.util.Arrays.toString(hp));
+    // elites: the lone-enemy fix. None up to the native cap, a growing share past it, and an elite is much bigger than a capped native
+    test.assertTrue(Might.eliteChance(1) == 0 && Might.eliteChance(Might.NATIVE_CAP) == 0 && Might.eliteChance(100) == Might.ELITE_MAX_CHANCE && Might.eliteChance(500) == Might.ELITE_MAX_CHANCE, "elites start past the native cap and top out at " + Might.ELITE_MAX_CHANCE);
+    for (int lv = 31; lv <= 100; lv++) test.assertTrue(Might.eliteChance(lv) >= Might.eliteChance(lv - 1), "the elite share never falls with the level: " + lv);
+    var native30 = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+    Might.zoneBody(native30, Might.NATIVE_CAP, 1.0, net.minecraft.world.Difficulty.NORMAL);
+    var champion = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+    Might.zoneBody(champion, Might.NATIVE_CAP, 1.0, net.minecraft.world.Difficulty.NORMAL);
+    var lowLevelRoll = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+    test.assertTrue(!Might.elite(lowLevelRoll, 20, 0.0) && !Might.elite(champion, 100, .999), "no elite below the cap or on a high roll");
+    boolean made = Might.elite(champion, 100, 0.0);
+    test.assertTrue(made && champion.getPersistentData().getIntOr("mightElite", 0) == 100 && champion.hasCustomName(), "a low roll at level 100 makes an elite");
+    test.assertTrue(made && champion.getMaxHealth() > native30.getMaxHealth() * 3 && !Might.elite(champion, 100, 0.0), "an elite has several times the health of a capped native and cannot be made twice: " + champion.getMaxHealth() + " vs " + native30.getMaxHealth());
+    test.assertTrue(Might.artGear(1) == 1 && Math.abs(Might.artGear(100) - 2) < 1e-9 && Might.artGear(500) == Might.artGear(100) && Might.artGear(55) > Might.artGear(40), "arts follow the gear tier: x1.0 to x2.0, clamped");
     test.assertTrue(Might.partyFactor(1) == 1 && Might.partyFactor(0) == 1 && Math.abs(Might.partyFactor(2) - 1.6) < 1e-9 && Might.partyFactor(5) == Might.partyFactor(50) && Might.partyFactor(5) > Might.partyFactor(4), "a boss gets more health for each other fighter, up to five");
     test.assertTrue(Might.healAmount(8, 58750) <= 1.03f && Might.healAmount(8, 58750) > 0 && Might.healAmount(8, 1024) == 8 && Might.healAmount(8, 400) == 8 && Might.healAmount(.5f, 58750) == .5f, "a virtual-health boss heals a thousandth of its bar at most, others as they are");
     var boss = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
@@ -139,7 +152,7 @@ final class MightTest {
     put(p, "path", 0);
     Might.apply(p);
     test.assertTrue(Might.stridePercent(p) == 100, "a mortal strides at 100 percent");
-    return 22;
+    return 22 + 75;
   }
 
   static void run(GameTestHelper test) {

@@ -15,6 +15,7 @@ sys.path.insert(0, str(root / 'tools'))
 import i18n  # noqa: E402
 
 PT = {
+    'Elite %s': '%s de Elite',
     'Mortal': 'Mortal',
     'Awakened': 'Desperto',
     'Bloodbound': 'Ligado ao Sangue',

@@ -1,11 +1,42 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Spell visuals, legacy arts, Might builds and Elites (21/12/2026, branch wt/spells)
+
+- **Implemented and passing, GameTest:** `SpellTest` 240 checks (section 10: the legacy arts are scaled exactly once, ratio against a hook of x2 is about 2, the production hook is not squared, the cap holds, the seven blunderbuss pellets land, no friendly fire); `MightTest` 1246 checks (`eliteChance` bounds and monotone, `elite` false at level 20, true at level 100 with the tag and the name, health above 3x a native, never twice; `artGear` 1 at level 1, 2.0 at 100, monotone; `spellMult` under 10).
+- **Measured, simulation (`python tools/might_sim.py --check`, passes):** five builds per pact at levels 10/30/60/100, parties of one to four, arts share, lone Elites; tables in BALANCE.md.
+- **Observed, preview client:** the five spell sheets of docs/gallery were recaptured; the bolt and the chain no longer read as red boxes (POWERS section 9 lists what is still weak).
+- **Inferred, not seen:** Elites in a live world (name, health bar, frequency); the Might HUD refreshing when the language is changed in the options screen; the particle cost of the new cues in a four player fight (the per-tick budgets were not changed, the cue budget of 40 still applies).
+- [ ] Cast Blood Bolt, Icicle Lance, Chain Lightning, Crimson Chain on zombies at 8 and 20 blocks in a dark and a bright place: a glowing head, a thinning trail, a flash and a scorch at the end; chains show links (blood) or jagged arcs (storm); nothing remains afterwards.
+- [ ] Set Particles to Decreased and Minimal: the cues thin out and the game does not stall; with the pact power keys held for 30 seconds there is no frame drop.
+- [ ] Change the language in the options while the Might HUD is on screen: the tier and threat texts change at once.
+- [ ] With a level 60 or higher character, spawn zombies around you (night, dark room): about one in ten is "Elite Zombie", tougher and harder hitting, same XP; none appear for a level 30 character.
+- [ ] Dawn lance on a zombie: about double the damage of the same lance on a pig; the Gunwarden blunderbuss on a werewolf is x1.5.
+
 ## Structures phase 9 (20/12/2026, branch wt/structures3)
 
 - **Implemented:** work stations (`tools/stations.py`), bastion roles, werewolf hoard cave rewrite, orphan chair and bed fixes, `tools/audit_patch.py`, cave lectern books, thorn_court `max_wet` 15, castle walker climbs ladders.
 - **Observed:** lints and checks pass (coherence hard defects 0, prop 0, support 0, check_books 0 errors, pt_br 0 errors, build, GameTest 4 of 4, jar clean). Natural probe on seed 26012026: thorn_court 22/22, seraph_gate 4/4, bloodmaw_camp 3/3, penitent_monastery 6/7. Stitched captures in `docs/gallery/struct-p9-*.png`.
 - **To test (not played):** walk the cell hall, asylum rooms, colosseum barracks and the hoard cave and judge whether each group reads as a work station; check that stations do not block doors when the structure is rotated; thorn_court on three more seeds and on a slope; open a bloodmaw cellar hatch by hand; penitent_monastery spawner-room chest at (54,31,13) is still unreachable by the walker; vesper_castle bastion rooms in game (the lectern books on the former lone-chair spots).
 - This closes the earlier line about empty torture and cell-hall floors, the 4 identical bastion rooms and lone armchairs as far as lints can tell; the owner has not seen it.
+
+## Place names, second pass (21/12/2026, branch wt/names)
+
+**Implemented.** See the CHANGELOG entry of the same date and [PLACE_NAMES](PLACE_NAMES.md).
+
+**Observed.**
+- `python tools/place_names.py --check`: 2856 word parts, 78 kinds, 115 structures (34 of 34 vanilla), longest name 22 letters, raw repeats 479 in 5000 draws (was 797), harsh-letter-group share under 0.5 percent in every culture, golden file current. `--review` for the figures per culture.
+- `runGameTestServer`: `PlaceNamesTest` 8491 checks passed (was 7378): the 34 vanilla ids, the 11 new kinds, the minor cap at 1024 while a castle is still named, the hidden reach, `PlaceBook.shown`, the fallback article in both languages.
+- `python tools/ore_check.py`: 39 ores, 0 problems, with the new legibility gate (fewest vein pixels differing from the rock by delta E 20: 39 coal, 44 sunstone, 45 bloodstone).
+- `tools/i18n_check.py` pt_br 0 errors; `guide_check.py` OK; the `tools/place_prep_pt.py --check` finds no template left.
+
+**Inferred, not seen in a client.** The sheets of the realm ores judged at 1x and 8x only; the discovery of a mineshaft (hidden reach 12 below, 30 above, 20 across) is a guess that has not been felt in play.
+
+**Still to test (by hand).**
+1. Swim to a shipwreck and dig up buried treasure in a new world: each gets a name once; the title is not shown from the surface above a mineshaft or a buried chest until you are near it; the Gazetteer lists them after the villages.
+2. Fly over a mineshaft, an igloo, an ocean ruin, a trail ruin and a Nether fossil: names read right in en_us and pt_br ("O Naufrágio de Weeping Heron", "As Ruínas Afundadas de ...").
+3. Generate a very large area (thousands of chunks) and look at `PlaceNames` size in the log: minors stop at 1024 with one warning and castles are still named.
+4. Quest and dialogue line in pt_br at a settlement whose name has not been recorded yet: "na Aldeia dos Caçadores", never "de Aldeia ...".
+5. Gehena: look for coal in a cave in the dark and in a lit tunnel; the embers should glow without making it look like gold or redstone. Spirit iron, gloam copper and silverroot lapis against gloamstone.
 
 ## Place names (21/12/2026, branch wt/names)
 

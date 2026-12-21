@@ -367,7 +367,9 @@ final class Fiends {
         gehenaMod(Attributes.ARMOR, id, tier * .7f);
       } else if (data().tier() == 0 && !level.getLevel().isClientSide()) {
         // The world rises with the nearest bound player, up to the level the Overworld and the Limiar were made for.
-        Might.zoneBody(this, Math.min(Might.nearestLevel(level.getLevel(), position()), Might.NATIVE_CAP), 1.0);
+        int near = Might.nearestLevel(level.getLevel(), position());
+        Might.zoneBody(this, Math.min(near, Might.NATIVE_CAP), 1.0);
+        Might.elite(this, near, getRandom().nextDouble()); // past the native cap a share of them are Elites (docs/MIGHT.md 6.5)
       }
       return out;
     }
