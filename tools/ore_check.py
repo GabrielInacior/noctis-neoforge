@@ -126,6 +126,38 @@ def realm_ore_ids():
     return set(re.findall(r'new Ore\("(\w+)"', (ROOT / 'src/main/java/br/noctis/RealmOres.java').read_text(encoding='utf-8')))
 
 
+# Legibility.  The ore tile is the host rock with a vein on it, so the vein is every pixel that differs from the host tile at the same position.
+# `ink` counts those pixels whose CIELAB distance (CIE76) from the host is at least 20.  The vanilla ores on their own rock have 25 to 85 of them,
+# and abyssal coal, whose lumps are black on black slate, had 8 before the rim and the ember specks (21/12/2026) and 81 after.
+INK_MIN = 36
+HOSTS = (('abyssal_', 'abyssal_slate'), ('gloam_', 'gloamstone'), ('spirit_', 'gloamstone'), ('frostgold', 'gloamstone'), ('moonlit_', 'gloamstone'),
+         ('silverroot_', 'gloamstone'), ('cliff_', 'gloamstone'))
+
+
+def _lab(rgb):
+    import numpy as np
+    c = np.asarray(rgb, float) / 255
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    xyz = c @ np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]).T / np.array([0.95047, 1, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def ink(oid):
+    """Number of vein pixels of a realm ore (see above), or None when numpy or Pillow is missing."""
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        return None
+    host = next((h for (pre, h) in HOSTS if oid.startswith(pre)), None)
+    if host is None or not (A / f'textures/block/{host}.png').exists():
+        return None
+    a = np.asarray(Image.open(A / f'textures/block/{oid}.png').convert('RGB'), float)
+    b = np.asarray(Image.open(A / f'textures/block/{host}.png').convert('RGB'), float)
+    return int((np.linalg.norm(_lab(a.reshape(-1, 3)) - _lab(b.reshape(-1, 3)), axis=-1) >= 20).sum())
+
+
 def audit():
     en = jload(A / 'lang/en_us.json')
     pt = jload(A / 'lang/pt_br.json')
@@ -205,6 +237,14 @@ def main():
                 for (pp, b) in mods2:
                     if pp == p:
                         problems.append(f'{o}: placed by a biome modifier ({b}), it must be listed in its realm biomes only')
+    # legibility: no realm ore may be swallowed by the rock it is in
+    seen = {}
+    for o in sorted(realm_ores):
+        n = ink(o)
+        if n is not None:
+            seen[o] = n
+            if n < INK_MIN:
+                problems.append(f'{o}: the vein is hard to read against its rock ({n} pixels differ by a noticeable amount, {INK_MIN} wanted)')
     # orphans
     ids = set(ore_ids())
     for p in (A / 'textures/block').glob('*_ore.png'):
@@ -228,6 +268,8 @@ def main():
         print(len(rows), 'ore blocks')
     for p in problems:
         print('PROBLEM', p)
+    if seen:
+        print('ore_check: legibility, vein pixels per tile (min %d, %s): %s' % (min(seen.values()), min(seen, key=seen.get), ', '.join('%s %d' % (k, v) for k, v in sorted(seen.items(), key=lambda kv: kv[1])[:4])))
     print('ore_check:', len(rows), 'ores,', len(problems), 'problems')
     return 1 if problems else 0
 

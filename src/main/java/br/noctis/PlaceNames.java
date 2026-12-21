@@ -56,9 +56,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * discoveries per player (a compact set of place hashes), {@link #QUEUE_MAX} queued starts.
  */
 final class PlaceNames extends SavedData {
-  static final int VERSION = 1, MAX_PLACES = 4096, QUEUE_MAX = 512, CELL = 7;
+  static final int VERSION = 1, MAX_PLACES = 4096, MAX_MINOR = 1024, QUEUE_MAX = 512, CELL = 7;
   private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("noctis");
-  private static boolean fullWarned;
+  private static boolean fullWarned, minorWarned;
 
   // ------------------------------------------------------------------ one named place
 
@@ -71,6 +71,10 @@ final class PlaceNames extends SavedData {
     final long seed;
     long first;
     final String culture, kind;
+    /** A shipwreck, a mineshaft, a ruined portal: many, small, and counted apart so that they never crowd out a castle. */
+    final boolean minor;
+    /** Found only by standing near it in all three dimensions (see {@link #reaches}). */
+    final boolean hidden;
     private UUID uuid;
     private long hash;
 
@@ -92,6 +96,8 @@ final class PlaceNames extends SavedData {
       var cr = PlaceGen.lex().struct.get(sid);
       this.culture = cr == null ? "folk" : cr[0];
       this.kind = cr == null ? "hamlet" : cr[1];
+      this.minor = PlaceGen.lex().minor.contains(this.kind);
+      this.hidden = PlaceGen.lex().hidden.contains(this.kind);
     }
 
     String key() {
@@ -158,9 +164,18 @@ final class PlaceNames extends SavedData {
       return dx * dx + dz * dz;
     }
 
-    /** How near a player must come for the place to be discovered. */
+    /** How near, across the ground, a player must come for the place to be discovered. */
     int trigger() {
-      return (int) (r * 0.7) + 36;
+      int t = (int) (r * 0.7) + 36;
+      return hidden ? Math.min(t, 20) : t;
+    }
+
+    /**
+     * Whether a player at this height may discover the place: always, except for a hidden kind (a hoard, a mineshaft, a buried road), which
+     * is found only from 12 blocks below to 30 above the lowest block of its bounding box, so a name never gives away what is under the feet.
+     */
+    boolean reaches(int py) {
+      return !hidden || (py >= y - 12 && py <= y + 30);
     }
   }
 
@@ -203,6 +218,8 @@ final class PlaceNames extends SavedData {
   final Map<String, Place> places = new LinkedHashMap<>();
   /** Lowercase proper nouns in use. Runtime index. */
   final HashSet<String> used = new HashSet<>();
+  /** How many of the places are minor (see {@link Place#minor}). Runtime index. */
+  int minorCount;
   private final Map<UUID, Place> byId = new HashMap<>();
   private final Map<Long, Place> byHash = new HashMap<>();
   private final Map<String, Place> byCentre = new HashMap<>();
@@ -223,7 +240,7 @@ final class PlaceNames extends SavedData {
   }
 
   private void index(Place p) {
-    places.put(p.key(), p);
+    if (places.put(p.key(), p) == null && p.minor) minorCount++;
     used.add(p.proper.toLowerCase(java.util.Locale.ROOT));
     byId.put(p.id(), p);
     byHash.put(p.hash(), p);
@@ -243,7 +260,15 @@ final class PlaceNames extends SavedData {
     // the same structure seen by another way (its centre) is one place: a settlement adopted from the world brain, then its chunk loading
     have = byCentre.get(sid + "|" + x + "|" + z);
     if (have != null) return have;
-    if (!PlaceGen.lex().struct.containsKey(sid)) return null;
+    var cr = PlaceGen.lex().struct.get(sid);
+    if (cr == null) return null;
+    if (PlaceGen.lex().minor.contains(cr[1]) && minorCount >= MAX_MINOR) {
+      if (!minorWarned) {
+        minorWarned = true;
+        LOG.warn("[Places] {} minor places (wrecks, mineshafts, portals) are named: the rest keep no name, so that no castle is left without one", MAX_MINOR);
+      }
+      return null;
+    }
     if (places.size() >= MAX_PLACES) {
       if (!fullWarned) {
         fullWarned = true;
@@ -402,7 +427,15 @@ final class PlaceNames extends SavedData {
   static Component textLabel(UUID siteId, String type) {
     var r = current();
     var p = r == null || siteId == null ? null : r.byId(siteId);
-    return p != null ? p.text() : T.tr(WorldBrain.siteName(type));
+    return p != null ? p.text() : typeText(type);
+  }
+
+  /**
+   * The name of a settlement type as it reads inside a sentence when the place has no name of its own yet: in Portuguese with its article
+   * ("a Aldeia dos Caçadores", so that "em {place}" becomes "na Aldeia dos Caçadores"), in English the type name as it is.
+   */
+  static Component typeText(String type) {
+    return Component.translatableWithFallback("noctis.place.in.art." + PlaceGen.siteArt(type), "%s", T.tr(WorldBrain.siteName(type)));
   }
 
   // ------------------------------------------------------------------ a place after a preposition, in the grammar of the language
@@ -436,14 +469,14 @@ final class PlaceNames extends SavedData {
   }
 
   private static Component wrap(String prep, Place p, String type) {
-    return Component.translatableWithFallback("noctis.place.in." + prep + "." + (p == null ? "n" : p.art()), "%s", p != null ? p.name() : T.tr(WorldBrain.siteName(type)));
+    return Component.translatableWithFallback("noctis.place.in." + prep + "." + (p == null ? PlaceGen.siteArt(type) : p.art()), "%s", p != null ? p.name() : T.tr(WorldBrain.siteName(type)));
   }
 
   /** The sentence form of a settlement known only by its type and centre (see {@link Place#text}). */
   static Component textLabel(String type, int x, int z) {
     var r = current();
     var p = r == null ? null : r.byCentre("noctis:" + type, x, z);
-    return p != null ? p.text() : T.tr(WorldBrain.siteName(type));
+    return p != null ? p.text() : typeText(type);
   }
 
   /** A settlement known only by its type and centre, as the chronicle stores it. */
@@ -581,7 +614,7 @@ final class PlaceNames extends SavedData {
         if (list == null) continue;
         for (var place : list) {
           double lim = place.trigger();
-          if (place.dist2(px, pz) > lim * lim) continue;
+          if (place.dist2(px, pz) > lim * lim || !place.reaches(p.getBlockY())) continue;
           if (seen == null) seen = seenSet(p);
           if (seen.contains(place.hash())) continue;
           found(p, reg, place, server.overworld().getGameTime());
@@ -690,6 +723,7 @@ final class PlaceNames extends SavedData {
       running = null;
       adoptPending = false;
       fullWarned = false;
+      minorWarned = false;
       SEEN.clear();
       clearQueue();
     });
