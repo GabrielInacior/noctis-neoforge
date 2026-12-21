@@ -351,13 +351,14 @@ final class AtlasMapTest {
     int wallVerts = 0;
     boolean wallOnTheEdge = true;
     for (int v = 0; v < sm.vertices(); v++) {
-      float x = sb.getFloat(v * 16), y = sb.getFloat(v * 16 + 4);
-      if (y > 70 && y < 75) {
+      float x = sb.getFloat(v * 16), y = sb.getFloat(v * 16 + 4), z = sb.getFloat(v * 16 + 8);
+      // the seam skirts at the tile border (x or z at 128) are another wall: only the step inside the tile counts
+      if (y > 70 && y < 75 && x < 128f && z < 128f) {
         wallVerts++;
         wallOnTheEdge &= x == 64f;
       }
     }
-    check(wallVerts >= 64 * 4 && wallVerts % 64 == 0 && wallOnTheEdge, "The terrace step has a wall on its edge, a lip and a body of at least two bands per column: " + wallVerts + " vertices between the levels");
+    check(wallVerts == 64 * 4 - 2 && wallOnTheEdge, "The terrace step has a wall on its edge, a lip and a body, four vertices a column (the two at the tile's far corner are outside the count): " + wallVerts + " vertices between the levels");
     // the lip is the colour of the surface, the body the layer under it, the foot darker than the top of the body
     int lipTop = 0, bodyFoot = Integer.MAX_VALUE;
     for (int v = 0; v < sm.vertices(); v++) {
