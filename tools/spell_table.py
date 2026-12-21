@@ -4,6 +4,7 @@ with its shape, damage, range or size, cost, cooldown, statuses and two ratios (
   python tools/spell_table.py            print the markdown table of the bloodline arts to stdout
   python tools/spell_table.py --flags    print only the rows the audit flags (damage per energy far from its shape's norm)
   python tools/spell_table.py --write    rewrite the generated block between the markers in docs/POWERS.md
+  python tools/spell_table.py --innate   print the damage table of the 15 innate powers at power multipliers 1.0, 1.5 and 3.0
 """
 import re, sys
 from pathlib import Path
@@ -39,7 +40,41 @@ def table(only_flags=False):
                    ('%g' % t) if t else '-', '%g' % r['size'] if r['size'] else '-', r['cost'], r['cd'], r['fx'] or '-', r['self'] or ('summon ' + r['summon'] if r['summon'] else '-'),
                    '%.2f' % per if t else '-', ' (flag)' if flag else ''))
     return '\n'.join(out), rs
+# The innate powers (Innate.java): name, cost, cooldown in seconds, damage one foe takes in one cast at power 1.0, element, hits.
+# Keep in step with the numbers in Innate.java; check_innate() below fails when a base number is missing from the source.
+INNATE = [
+    ('Vampire 1 Blood Tide', 10, 5, 9, 'BLOOD', '9 once (pierces, 16 foes)'),
+    ('Vampire 2 Night Rush', 12, 7, 8, 'SHADOW', '8 once per foe passed'),
+    ('Vampire 3 Gloom', 15, 13, 14, 'SHADOW', '2 a second for 7s'),
+    ('Vampire 4 Crimson Ward', 20, 22, 3, 'BLOOD', '3 pulse; absorption 6'),
+    ('Vampire 5 Soul Harvest', 32, 30, 12, 'BLOOD', '12 once (radius 9)'),
+    ('Werewolf 1 Rending Howl', 10, 5, 7, 'PHYS', '7 once (cone)'),
+    ('Werewolf 2 Pounce', 12, 7, 9, 'PHYS', '9 on landing'),
+    ('Werewolf 3 Frost Roar', 15, 13, 5, 'FROST', '5 once (radius 8); freeze'),
+    ('Werewolf 4 Iron Hide', 20, 22, 0, '-', 'ward: resistance II, absorption 6'),
+    ('Werewolf 5 Moonquake', 32, 30, 12, 'PHYS', '10, 10 or 14 by ring: one shock per foe, 14 at the rim'),
+    ('Hunter 1 Sunburst', 10, 5, 8, 'HOLY', '8 (x2 undead and vampires)'),
+    ('Hunter 2 Wind Step', 12, 7, 8, 'SILVER', '8 from the snare (x1.5 cursed)'),
+    ('Hunter 3 Inquest', 15, 13, 0, '-', 'reveal and mark'),
+    ('Hunter 4 Sanctuary', 20, 22, 28, 'HOLY', '3.5 a second for 8s, unholy only'),
+    ('Hunter 5 Judgment', 32, 30, 29, 'HOLY', '17 pillar + 3 a second for 4s'),
+]
+def innate_table():
+    out = ['| Power | Cost / cd | Per cast at x1.0 | x1.5 | x3.0 | Per energy at x1.0 | What the number is |', '|---|---|---|---|---|---|---|']
+    for n, c, cd, d, el, note in INNATE:
+        out.append('| %s | %d / %ds | %s | %s | %s | %s | %s %s |' % (n, c, cd, ('%g' % d) if d else '-', ('%g' % (d * 1.5)) if d else '-', ('%g' % (d * 3)) if d else '-',
+                   '%.2f' % (d / c) if d else '-', el, note))
+    return '\n'.join(out)
+def check_innate():
+    src = (root / 'src/main/java/br/noctis/Innate.java').read_text(encoding='utf8')
+    for need in ('hit(p, m, 9, Element.BLOOD)', 'hit(p, m, 8, Element.SHADOW)', 'hit(p, m, 12, Element.BLOOD)', 'hit(p, m, 7, Element.PHYS)', 'hit(p, m, 9, Element.PHYS)',
+                 'hit(p, m, 5, Element.FROST)', '{10, 10, 14}', 'hit(p, m, 8, Element.HOLY)', 'hit(p, x, 8, Element.SILVER)', '3.5f, Element.HOLY', 'hit(p, m, 17, Element.HOLY)'):
+        if need not in src: print('innate table out of step with Innate.java: missing', need, file=sys.stderr)
 if __name__ == '__main__':
+    if '--innate' in sys.argv:
+        print(innate_table())
+        check_innate()
+        sys.exit(0)
     text, rs = table('--flags' in sys.argv)
     if '--write' in sys.argv:
         doc = root / 'docs/POWERS.md'

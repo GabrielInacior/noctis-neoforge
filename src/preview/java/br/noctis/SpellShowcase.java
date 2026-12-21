@@ -23,12 +23,17 @@ final class SpellShowcase {
     // the same casts with nothing in sight
     {1, 0, 4, 0}, {1, 2, 9, 0}, {1, 4, 17, 0}, {2, 1, 24, 0}, {2, 4, 13, 0}, {3, 0, 11, 0}, {3, 4, 19, 0}
   };
+  /** line, id, targets, label, then the frames (ticks after the cast) to photograph: three candidates, the best is picked by eye. */
   private static final String[][] ARTS = {
-    // line, id, targets, frame
-    {"2", "blood_bolt", "0", "4"}, {"2", "crimson_chain", "1", "5"}, {"4", "icicle_lance", "0", "4"}, {"10", "chain_lightning", "0", "6"},
-    {"2", "hex_of_frailty", "0", "8"}, {"8", "judgment", "1", "14"}, {"9", "deadeye", "0", "5"}, {"7", "earthquake", "1", "6"},
-    {"5", "stormcaller", "0", "6"}, {"5", "maul", "0", "5"}
+    {"2", "blood_bolt", "1", "Blood Bolt", "3", "6", "10"}, {"2", "crimson_chain", "1", "Crimson Chain", "3", "6", "10"},
+    {"4", "icicle_lance", "1", "Icicle Lance", "3", "6", "10"}, {"10", "chain_lightning", "1", "Chain Lightning", "3", "6", "10"},
+    {"2", "hex_of_frailty", "1", "Hex of Frailty", "4", "8", "14"}, {"2", "moon_eclipse", "1", "Moon Eclipse", "4", "8", "14"},
+    {"8", "judgment", "1", "Judgment", "8", "14", "20"}, {"9", "deadeye", "1", "Deadeye", "3", "6", "10"},
+    {"7", "earthquake", "1", "Earthquake", "4", "8", "14"}, {"5", "stormcaller", "1", "Stormcaller", "4", "8", "14"},
+    {"5", "maul", "1", "Maul", "3", "6", "10"}, {"9", "caltrops", "1", "Caltrops", "6", "20", "40"}
   };
+  /** NOCTIS_SPELLS=arts skips the fifteen powers (they are photographed by a plain run). */
+  private static final boolean ARTS_ONLY = "arts".equals(System.getenv("NOCTIS_SPELLS"));
 
   private static void stage(net.minecraft.server.level.ServerPlayer p, int pact, int line, boolean targets) {
     var l = p.level();
@@ -42,6 +47,7 @@ final class SpellShowcase {
     for (int i = 0; i < 5; i++) data(p).remove("cast" + i);
     data(p).remove("lock");
     p.removeAllEffects();
+    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600, 0, false, false));
     p.setHealth(p.getMaxHealth());
     p.teleportTo(l, .5, -60, .5, java.util.Set.of(), 200, 14, true);
     l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(60), e -> e != p).forEach(e -> e.discard());
@@ -64,16 +70,19 @@ final class SpellShowcase {
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = true;
     Showcase.setup(mc, time);
+    // night, lit by the spells themselves
+    if (time == 50) Showcase.run(mc, p -> p.level().getServer().getCommands().performPrefixedCommand(p.level().getServer().createCommandSourceStack(), "time set 14500"));
     if (time == 40) Showcase.run(mc, p -> p.level().getServer().getCommands().performPrefixedCommand(p.level().getServer().createCommandSourceStack(), "difficulty easy"));
     if (time < FIRST) return;
+    int powers = ARTS_ONLY ? 0 : POWERS.length;
     int k = (time - FIRST) / STEP, t = (time - FIRST) % STEP;
-    int total = POWERS.length + ARTS.length;
+    int total = powers + ARTS.length;
     if (k >= total) {
       mc.stop();
       return;
     }
     if (t == 0) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-    if (k < POWERS.length) {
+    if (k < powers) {
       var c = POWERS[k];
       String id = "p" + c[0] + "s" + c[1] + (c[3] == 0 ? "_none" : "");
       if (t == 0)
@@ -87,7 +96,7 @@ final class SpellShowcase {
       }
       return;
     }
-    var a = ARTS[k - POWERS.length];
+    var a = ARTS[k - powers];
     int line = Integer.parseInt(a[0]);
     if (t == 0)
       Showcase.run(mc, p -> {
@@ -96,9 +105,12 @@ final class SpellShowcase {
         if (spell != null) Spellcraft.cast(p, spell, null);
         else Arts.cast(p, Arts.ALL.get(Arts.index(a[1])));
       });
-    if (t == Integer.parseInt(a[3])) {
-      System.out.println("NOCTIS SPELL art_" + a[1] + (a[2].equals("0") ? "_none" : ""));
-      Showcase.shot(mc, "spells_art_" + a[1] + (a[2].equals("0") ? "_none" : ""));
-    }
+    // swing the camera a quarter turn once the spell has left, so what flew away from us is seen from the side
+    if (t == 2) Showcase.run(mc, p -> p.teleportTo(p.level(), p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 262, 12, true));
+    for (int i = 4; i < a.length; i++)
+      if (t == Integer.parseInt(a[i])) {
+        System.out.println("NOCTIS SPELL art_" + a[1] + " frame " + a[i]);
+        Showcase.shot(mc, "spells_art_" + a[1] + "_f" + a[i]);
+      }
   }
 }

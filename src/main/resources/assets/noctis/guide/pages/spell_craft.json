@@ -24,7 +24,7 @@
   {
    "t": "ul",
    "items": [
-    "Spell damage grows with Blood Level (half a percent a level) and with the Art Power of your [[web_overview|Blood Web]]. Mastery adds its own bonus.",
+    "Spell damage grows with the Art Power of your [[web_overview|Blood Web]] and with the strength you gain as you rise. Mastery adds its own bonus. Armour blunts claws and silver by half; magic ignores it. Spells never hurt other players.",
     "Holy hits the undead and vampires twice as hard; silver hits vampires and werewolves half again as hard."
    ]
   },

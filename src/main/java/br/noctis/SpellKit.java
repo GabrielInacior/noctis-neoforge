@@ -19,14 +19,18 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * The runtime every spell shares (docs/POWERS.md): a particle budget per cast, delayed releases, projectiles that fly and
+ * The runtime every spell shares (docs/POWERS.md): a particle budget per cast and per tick, delayed releases, projectiles that fly and
  * detonate where they land, ground snares that wait for the first foe, timed fields, aim assist, lunges and the camera kick.
  * Everything is server-side and bounded: the lists below have hard caps and nothing is kept across a server stop.
  */
 final class SpellKit {
   private SpellKit() {}
 
-  static final int MAX_LATER = 96, MAX_FLIGHTS = 32, SNARES_EACH = 3, FIELDS_EACH = 4, MAX_FIELDS = 48, PARTICLES = 200;
+  static final int MAX_LATER = 96, MAX_FLIGHTS = 32, SNARES_EACH = 3, MAX_SNARES = 24, FIELDS_EACH = 4, MAX_FIELDS = 48, PARTICLES = 200;
+  /** The true budget: particles one server tick may send for all spells of all players together (docs/POWERS.md 3). */
+  static final int TICK_PARTICLES = 700;
+  /** Props (ArtFx and PactFx art props) one server tick may spawn, and cues (client drawings and kicks) it may send. */
+  static final int TICK_PROPS = 60, TICK_CUES = 40;
 
   /** Server ticks since start; every timer in this class counts in it so tests can step it. */
   static long clock;
@@ -35,16 +39,49 @@ final class SpellKit {
 
   /** Particles sent since {@link #begin}: a cast, a release and a field pulse each get a fresh {@link #PARTICLES}. */
   static int sent;
+  /** Everything sent since the last {@link #newTick}: the global budget {@link #TICK_PARTICLES}; the other counters are the same for props and cues. */
+  static int tickSent, tickProps, tickCues;
+  /** The highest values a tick has reached since {@link #clear}, so a stress test can read what the budget allowed. */
+  static int peakParticles, peakProps, peakCues;
+  /** Particles that were asked for but refused, for the same test. */
+  static long refused;
 
   static void begin() {
     sent = 0;
   }
 
+  /** Starts a server tick: the global counters are read into the peaks, then zeroed. Called before every tick and by tests. */
+  static void newTick() {
+    peakParticles = Math.max(peakParticles, tickSent);
+    peakProps = Math.max(peakProps, tickProps);
+    peakCues = Math.max(peakCues, tickCues);
+    tickSent = 0;
+    tickProps = 0;
+    tickCues = 0;
+    sent = 0;
+  }
+
+  /** Whether one more prop may be spawned this tick; counts it. */
+  static boolean prop() {
+    if (tickProps >= TICK_PROPS) return false;
+    tickProps++;
+    return true;
+  }
+
+  /** Whether one more cue may be sent this tick; counts it. */
+  static boolean cue() {
+    if (tickCues >= TICK_CUES) return false;
+    tickCues++;
+    return true;
+  }
+
   /** Like {@code sendParticles} but refuses to go past the budget of the current cast. */
   static void dust(ServerLevel l, ParticleOptions o, double x, double y, double z, int n, double dx, double dy, double dz, double v) {
-    int k = Math.min(n, PARTICLES - sent);
+    int k = Math.min(n, Math.min(PARTICLES - sent, TICK_PARTICLES - tickSent));
+    if (k < n) refused += n - Math.max(0, k);
     if (k <= 0) return;
     sent += k;
+    tickSent += k;
     l.sendParticles(o, x, y, z, k, dx, dy, dz, v);
   }
 
@@ -179,6 +216,7 @@ final class SpellKit {
           break;
         }
       }
+    while (SNARES.size() >= MAX_SNARES) SNARES.remove(0); // the globally oldest rune fades first
     SNARES.add(s);
     begin();
     ring(s.level, tint(color, 1.1f), at, radius, 14, .1);
@@ -214,15 +252,41 @@ final class SpellKit {
     f.pulse = pulse;
     int mine = 0;
     for (var o : FIELDS) if (o.owner.equals(f.owner)) mine++;
-    if (mine >= FIELDS_EACH || FIELDS.size() >= MAX_FIELDS)
+    if (mine >= FIELDS_EACH)
       for (var it = FIELDS.iterator(); it.hasNext(); ) {
         if (it.next().owner.equals(f.owner)) {
           it.remove();
           break;
         }
       }
+    // a true global cap: when the list is still full the globally oldest field (of anyone) fades first
+    while (FIELDS.size() >= MAX_FIELDS) FIELDS.remove(0);
     FIELDS.add(f);
     return f;
+  }
+
+  /** The rake of a melee art: a crescent across the reach, sparks where the claws close. Seen even when nothing is there to hit. */
+  static void claw(ServerPlayer p, int color, double reach) {
+    var l = p.level();
+    var look = p.getLookAngle();
+    var tint = tint(color, 1.7f);
+    var c = p.position().add(look.x * (reach * .5 + .9), 0, look.z * (reach * .5 + .9));
+    Innate.crescent(l, tint, c, look, 1.5, 7);
+    dust(l, ParticleTypes.SWEEP_ATTACK, c.x, c.y + 1.05 + look.y, c.z, 1, 0, 0, 0, 0);
+    dust(l, ParticleTypes.CRIT, c.x, c.y + 1.05 + look.y, c.z, 12, .5, .4, .5, .25);
+  }
+
+  /** A visible streak between two points: dust of the spell's colour along the line with a spark now and then (at most 32 points, budgeted). */
+  static void streak(ServerLevel l, int color, Vec3 a, Vec3 b) {
+    double len = a.distanceTo(b);
+    if (len < .5) return;
+    int n = (int) Math.min(32, Math.ceil(len / .7));
+    var dust = tint(color, 1.7f);
+    for (int i = 1; i <= n; i++) {
+      var v = a.lerp(b, (double) i / n);
+      dust(l, dust, v.x, v.y, v.z, 2, .05, .05, .05, 0);
+      if (i % 3 == 0) dust(l, ParticleTypes.END_ROD, v.x, v.y, v.z, 1, .02, .02, .02, .01);
+    }
   }
 
   /** The small burst where a bolt or beam ends without hitting anyone. */
@@ -303,6 +367,19 @@ final class SpellKit {
     return moved;
   }
 
+  // ------------------------------------------------------------------ shields
+
+  /**
+   * Absorption that really lasts: since 1.21 {@code setAbsorptionAmount} is clamped to the max_absorption attribute (0 by default), so
+   * every plain call was a no-op. The vanilla Absorption effect raises the cap and fills it (four points a level), so a ward of
+   * {@code amount} points is the effect at the level that holds it, for {@code ticks}.
+   */
+  static void shield(ServerPlayer p, float amount, int ticks) {
+    int amp = Math.clamp((int) Math.ceil(amount / 4f) - 1, 0, 9);
+    Noctis.buff(p, net.minecraft.world.effect.MobEffects.ABSORPTION, ticks, amp);
+    p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), Math.min(amount, 4f * (amp + 1))));
+  }
+
   // ------------------------------------------------------------------ the camera kick
 
   /** A short screen shake and field-of-view kick for players near {@code at}; the client honours its own config toggle. */
@@ -315,6 +392,7 @@ final class SpellKit {
   static void init() {
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(SpellKit::tick);
+    bus.addListener((ServerTickEvent.Pre e) -> newTick());
     bus.addListener((ServerStoppedEvent e) -> clear());
   }
 
@@ -324,14 +402,18 @@ final class SpellKit {
     SNARES.clear();
     FIELDS.clear();
     clock = 0;
+    tickSent = tickProps = tickCues = peakParticles = peakProps = peakCues = 0;
+    sent = 0;
+    refused = 0;
   }
 
   static void tick(ServerTickEvent.Post e) {
     step(e.getServer());
   }
 
+  /** A caster still in play: alive, in the world and not logged out (a respawned or cloned player is a new instance, the old one is removed). */
   static boolean live(net.minecraft.server.players.PlayerList players, ServerPlayer p) {
-    return p != null && p.isAlive() && !p.isRemoved() && players.getPlayer(p.getUUID()) == p;
+    return p != null && p.isAlive() && !p.isRemoved() && !p.hasDisconnected();
   }
 
   /** One server tick of everything in this class. Index loops, so a release may queue another without upsetting the walk. */

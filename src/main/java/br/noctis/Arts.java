@@ -232,7 +232,7 @@ final class Arts {
   static void ring(ServerLevel l, Vec3 c, double r, ParticleOptions o, int n) {
     for (int i = 0; i < n; i++) {
       double a = i * Math.PI * 2 / n;
-      l.sendParticles(o, c.x + Math.cos(a) * r, c.y + .2, c.z + Math.sin(a) * r, 1, 0, .05, 0, 0);
+      SpellKit.dust(l, o, c.x + Math.cos(a) * r, c.y + .2, c.z + Math.sin(a) * r, 1, 0, .05, 0, 0);
     }
   }
 
@@ -245,8 +245,14 @@ final class Arts {
     Spellcraft.hit(p, m, dmg * Mastery.dmg(), el);
   }
 
+  /** A repeating hit (channel, rain, ring of fire): at most once every {@code gap} ticks per target, hit immunity respected (docs/POWERS.md 1.2). */
+  static void hurtEvery(ServerPlayer p, LivingEntity m, float dmg, Spellcraft.Element el, String key, int gap) {
+    Spellcraft.hit(p, m, dmg * Mastery.dmg(), el, key, gap);
+  }
+
   /** Returns false if the art could not be cast (no target), so no energy is spent. */
   static boolean cast(ServerPlayer p, Art a) {
+    SpellKit.begin();
     if (a.line >= 0) {
       var spell = Spellcraft.of(a.id);
       return spell != null && Spellcraft.cast(p, spell, Spellcraft.mod(p, spell));
@@ -264,7 +270,7 @@ final class Arts {
         for (double d = 1; d < 22; d += .5) {
           var v = from.add(look.scale(d));
           if (!l.getBlockState(BlockPos.containing(v)).getCollisionShape(l, BlockPos.containing(v)).isEmpty()) break;
-          l.sendParticles(blood, v.x, v.y, v.z, 2, .05, .05, .05, 0);
+          SpellKit.dust(l, blood, v.x, v.y, v.z, 2, .05, .05, .05, 0);
           for (var m : around(p, v, 1)) if (hit.add(m)) {
             hurt(p, m, 9, Spellcraft.Element.BLOOD);
             buff(m, Alchemy.BANE, 120, 0);
@@ -287,19 +293,19 @@ final class Arts {
         p.onUpdateAbilities();
         buff(p, INVISIBILITY, 160, 0);
         buff(p, SPEED, 160, 2);
-        l.sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 1, p.getZ(), 6, .6, .8, .6, .05);
+        SpellKit.dust(l, ParticleTypes.SMOKE, p.getX(), p.getY() + 1, p.getZ(), 6, .6, .8, .6, .05);
         sound(p, "art.bat_swarm");
       }
       case "mist_form" -> {
         data(p).putLong("mist", now(p) + 60);
         buff(p, Alchemy.MISTFORM, 120, 0);
         buff(p, INVISIBILITY, 120, 0);
-        l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 10, .5, .8, .5, .02);
+        SpellKit.dust(l, ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 10, .5, .8, .5, .02);
         sound(p, "art.mist");
       }
       case "sanguine_shield" -> {
         float missing = p.getMaxHealth() - p.getHealth();
-        p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), Math.max(4, missing / 2)));
+        SpellKit.shield(p, Math.max(4, missing / 2), 600);
         for (int r = 0; r < 3; r++) ring(l, p.position().add(0, r * .7, 0), 1, blood, 20);
         sound(p, "art.blood_cast");
       }
@@ -343,7 +349,7 @@ final class Arts {
           buff(m, SLOWNESS, 80, 9);
           buff(m, WEAKNESS, 80, 2);
           m.setTarget(null);
-          l.sendParticles(blood, m.getX(), m.getEyeY() + .3, m.getZ(), 6, .1, .1, .1, 0);
+          SpellKit.dust(l, blood, m.getX(), m.getEyeY() + .3, m.getZ(), 6, .1, .1, .1, 0);
         }
         Veil.calm(p, 10);
         sound(p, "art.blood_cast");
@@ -359,7 +365,7 @@ final class Arts {
           buff(z, FIRE_RESISTANCE, 600, 0);
           buff(z, STRENGTH, 600, 1);
           l.addFreshEntity(z);
-          l.sendParticles(blood, z.getX(), z.getY() + 1, z.getZ(), 30, .3, .6, .3, 0);
+          SpellKit.dust(l, blood, z.getX(), z.getY() + 1, z.getZ(), 30, .3, .6, .3, 0);
         }
         sound(p, "art.blood_cast");
       }
@@ -368,7 +374,7 @@ final class Arts {
         buff(p, STRENGTH, 240, 2);
         buff(p, RESISTANCE, 240, 1);
         buff(p, REGENERATION, 240, 1);
-        l.sendParticles(blood, p.getX(), p.getY() + 1.5, p.getZ(), 120, .8, 1.5, .8, 0);
+        SpellKit.dust(l, blood, p.getX(), p.getY() + 1.5, p.getZ(), 120, .8, 1.5, .8, 0);
         sound(p, "art.transform_vampire");
       }
       // ---------------- werewolf
@@ -378,8 +384,8 @@ final class Arts {
           // a lunge: close the distance, then rake whatever is in reach
           SpellKit.lunge(p, 3.2);
           m = SpellKit.cone(p, 4.5, .35, 1).stream().findFirst().orElse(null);
-          l.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + look.x * 1.6, p.getEyeY() - .4, p.getZ() + look.z * 1.6, 1, 0, 0, 0, 0);
         }
+        SpellKit.claw(p, 0xb0102a, 4);
         if (m != null) {
           data(p).putLong("maul", now(p) + 12);
           data(p).putInt("maulTarget", m.getId());
@@ -404,8 +410,8 @@ final class Arts {
       case "entangling_roots" -> {
         for (var m : around(p, p.position(), 7)) {
           buff(m, SLOWNESS, 80, 9);
-          l.sendParticles(green, m.getX(), m.getY() + .2, m.getZ(), 16, .3, .1, .3, 0);
-          l.sendParticles(ParticleTypes.COMPOSTER, m.getX(), m.getY() + .5, m.getZ(), 10, .3, .4, .3, 0);
+          SpellKit.dust(l, green, m.getX(), m.getY() + .2, m.getZ(), 16, .3, .1, .3, 0);
+          SpellKit.dust(l, ParticleTypes.COMPOSTER, m.getX(), m.getY() + .5, m.getZ(), 10, .3, .4, .3, 0);
         }
         ring(l, p.position(), 7, green, 60);
         sound(p, "art.roots");
@@ -427,7 +433,7 @@ final class Arts {
           var dir = look.yRot(i * .12f);
           for (double d = 1; d < 10; d += .6) {
             var v = p.getEyePosition().add(dir.scale(d));
-            l.sendParticles(green, v.x, v.y - .2, v.z, 1, 0, 0, 0, 0);
+            SpellKit.dust(l, green, v.x, v.y - .2, v.z, 1, 0, 0, 0, 0);
             for (var m : around(p, v, .8)) {
               hurt(p, m, 6, Spellcraft.Element.NATURE);
               buff(m, POISON, 80, 0);
@@ -468,10 +474,10 @@ final class Arts {
           }
       }
       case "bark_ward" -> {
-        p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), 8));
+        SpellKit.shield(p, 8, 300);
         buff(p, Alchemy.BARKSKIN, 240, 0);
         data(p).putLong("barkward", now(p) + 240);
-        l.sendParticles(green, p.getX(), p.getY() + 1, p.getZ(), 50, .5, .8, .5, 0);
+        SpellKit.dust(l, green, p.getX(), p.getY() + 1, p.getZ(), 50, .5, .8, .5, 0);
         sound(p, "art.roots");
       }
       case "rend" -> {
@@ -479,13 +485,13 @@ final class Arts {
         if (m == null) {
           SpellKit.lunge(p, 3.2);
           m = SpellKit.cone(p, 4.5, .35, 1).stream().findFirst().orElse(null);
-          l.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + look.x * 1.6, p.getEyeY() - .4, p.getZ() + look.z * 1.6, 1, 0, 0, 0, 0);
         }
+        SpellKit.claw(p, 0xb0102a, 4);
         if (m != null) {
           hurt(p, m, 5, Spellcraft.Element.PHYS);
           m.getPersistentData().putLong("noctisBleed", l.getGameTime() + 120);
           m.getPersistentData().putString("noctisBleedBy", p.getStringUUID());
-          l.sendParticles(blood, m.getX(), m.getEyeY(), m.getZ(), 30, .3, .3, .3, 0);
+          SpellKit.dust(l, blood, m.getX(), m.getEyeY(), m.getZ(), 30, .3, .3, .3, 0);
         }
         sound(p, "art.blood_impact");
       }
@@ -522,7 +528,7 @@ final class Arts {
         buff(p, INVISIBILITY, 120, 0);
         buff(p, SPEED, 120, 1);
         for (var m : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(12), x -> x.getTarget() == p)) m.setTarget(null);
-        l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + .5, p.getZ(), 60, 1.2, .6, 1.2, .02);
+        SpellKit.dust(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + .5, p.getZ(), 60, 1.2, .6, 1.2, .02);
         sound(p, "art.bomb");
       }
       case "grapple" -> {
@@ -542,7 +548,7 @@ final class Arts {
         buff(p, SLOW_FALLING, 40, 0);
         for (int i = 1; i <= 20; i++) {
           var v = p.getEyePosition().lerp(at, i / 20.);
-          l.sendParticles(ParticleTypes.CRIT, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+          SpellKit.dust(l, ParticleTypes.CRIT, v.x, v.y, v.z, 1, 0, 0, 0, 0);
         }
         sound(p, "art.reload");
       }
@@ -552,7 +558,7 @@ final class Arts {
           buff(m, SLOWNESS, 60, 9);
         }
         var v = p.getEyePosition().add(look.scale(2));
-        l.sendParticles(ParticleTypes.END_ROD, v.x, v.y, v.z, 60, .8, .5, .8, .2);
+        SpellKit.dust(l, ParticleTypes.END_ROD, v.x, v.y, v.z, 60, .8, .5, .8, .2);
         sound(p, "art.bomb");
       }
       case "volley" -> {
@@ -576,7 +582,7 @@ final class Arts {
           } else if (!(e instanceof Monster)) e.heal(6);
         }
         ring(l, p.position(), 6, gold, 60);
-        l.sendParticles(ParticleTypes.SPLASH, p.getX(), p.getY() + 1, p.getZ(), 80, 2, .5, 2, .2);
+        SpellKit.dust(l, ParticleTypes.SPLASH, p.getX(), p.getY() + 1, p.getZ(), 80, 2, .5, 2, .2);
         sound(p, "art.holy_beam");
       }
       case "adrenaline" -> {
@@ -618,7 +624,7 @@ final class Arts {
     buff(mob, GLOWING, 240, 0);
     var prey = l.getEntitiesOfClass(Monster.class, mob.getBoundingBox().inflate(16), x -> x != mob && x.isAlive());
     if (!prey.isEmpty()) mob.setTarget(prey.getFirst());
-    l.sendParticles(new DustParticleOptions(0xb0102a, 1.4f), mob.getX(), mob.getEyeY(), mob.getZ(), 30, .3, .4, .3, 0);
+    SpellKit.dust(l, new DustParticleOptions(0xb0102a, 1.4f), mob.getX(), mob.getEyeY(), mob.getZ(), 30, .3, .4, .3, 0);
   }
 
   static void drain(ServerPlayer p, LivingEntity m) {
@@ -629,7 +635,7 @@ final class Arts {
   static void mark(ServerPlayer p, LivingEntity m) {
     m.getPersistentData().putLong("noctisMarked", p.level().getGameTime() + 240);
     buff(m, GLOWING, 240, 0);
-    p.level().sendParticles(new DustParticleOptions(0xf5c542, 1.2f), m.getX(), m.getEyeY() + .6, m.getZ(), 20, .2, .2, .2, 0);
+    SpellKit.dust(p.level(), new DustParticleOptions(0xf5c542, 1.2f), m.getX(), m.getEyeY() + .6, m.getZ(), 20, .2, .2, .2, 0);
   }
 
   static void net(ServerPlayer p, LivingEntity m) {
@@ -638,9 +644,9 @@ final class Arts {
     buff(m, JUMP_BOOST, 100, 128);
     for (int i = 1; i <= 12; i++) {
       var v = p.getEyePosition().lerp(m.getEyePosition(), i / 12.);
-      l.sendParticles(ParticleTypes.WHITE_ASH, v.x, v.y, v.z, 2, .05, .05, .05, 0);
+      SpellKit.dust(l, ParticleTypes.WHITE_ASH, v.x, v.y, v.z, 2, .05, .05, .05, 0);
     }
-    l.sendParticles(ParticleTypes.WHITE_ASH, m.getX(), m.getY() + 1, m.getZ(), 30, .5, .5, .5, 0);
+    SpellKit.dust(l, ParticleTypes.WHITE_ASH, m.getX(), m.getY() + 1, m.getZ(), 30, .5, .5, .5, 0);
   }
 
   static void bolt(ServerLevel l, Vec3 at) {
@@ -686,7 +692,7 @@ final class Arts {
     var at = a.position();
     var gold = new DustParticleOptions(0xf5c542, 1);
     if (a.entityTags().contains("noctis_bear_trap") || a.entityTags().contains("noctis_silver_mine")) {
-      if (a.tickCount % 10 == 0) l.sendParticles(gold, at.x, at.y + .1, at.z, 2, .2, 0, .2, 0);
+      if (a.tickCount % 10 == 0) SpellKit.dust(l, gold, at.x, at.y + .1, at.z, 2, .2, 0, .2, 0);
       var prey = around(owner, at, 1.2);
       if (prey.isEmpty()) return;
       boolean mine = a.entityTags().contains("noctis_silver_mine");
@@ -694,13 +700,13 @@ final class Arts {
         hurt(owner, m, mine ? (Bloodline.silverFoe(m) ? 16 : 12) : 10, mine ? Spellcraft.Element.SILVER : Spellcraft.Element.PHYS);
         if (!mine) buff(m, SLOWNESS, 80, 9);
       }
-      l.sendParticles(mine ? ParticleTypes.EXPLOSION : ParticleTypes.CRIT, at.x, at.y + .5, at.z, mine ? 3 : 20, .3, .3, .3, .2);
+      SpellKit.dust(l, mine ? ParticleTypes.EXPLOSION : ParticleTypes.CRIT, at.x, at.y + .5, at.z, mine ? 3 : 20, .3, .3, .3, .2);
       l.playSound(null, a.blockPosition(), Sounds.get(mine ? "art.bomb" : "art.trap"), SoundSource.PLAYERS, 1.2f, 1);
       ArtFx.disarm(a);
       PactFx.trigger(owner, at, mine ? "silver_mine" : "bear_trap");
       a.discard();
     } else if (a.entityTags().contains("noctis_sentry")) {
-      if (a.tickCount % 5 == 0) l.sendParticles(gold, at.x, at.y + 1.2, at.z, 1, .05, .05, .05, 0);
+      if (a.tickCount % 5 == 0) SpellKit.dust(l, gold, at.x, at.y + 1.2, at.z, 1, .05, .05, .05, 0);
       if (a.tickCount % 20 != 0) return;
       var near = around(owner, at, 16);
       near.sort(Comparator.comparingDouble(m -> m.distanceToSqr(at)));
@@ -720,7 +726,7 @@ final class Arts {
     } else if (a.entityTags().contains("noctis_witchfire")) {
       if (a.tickCount % 4 == 0) ring(l, at, 4, ParticleTypes.FLAME, 30);
       if (a.tickCount % 10 == 0) for (var m : around(owner, at, 4)) {
-        hurt(owner, m, 3, Spellcraft.Element.FIRE);
+        hurtEvery(owner, m, 3, Spellcraft.Element.FIRE, "witchfire", 9);
         m.igniteForSeconds(3);
       }
     }
@@ -743,7 +749,7 @@ final class Arts {
       }
     }
     if (active(p, "batform") && p.tickCount % 3 == 0)
-      l.sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + .8, p.getZ(), 1, .4, .3, .4, .01);
+      SpellKit.dust(l, ParticleTypes.SMOKE, p.getX(), p.getY() + .8, p.getZ(), 1, .4, .3, .4, .01);
     if (active(p, "mist")) p.invulnerableTime = Math.max(p.invulnerableTime, 10);
     else if (data(p).contains("mist")) {
       data(p).remove("mist");
@@ -752,11 +758,11 @@ final class Arts {
     if (active(p, "drain") && p.tickCount % 20 == 0) {
       var m = l.getEntity(data(p).getIntOr("drainTarget", -1));
       if (m instanceof LivingEntity t && t.isAlive() && t.distanceToSqr(p) < 400) {
-        hurt(p, t, 4);
+        hurtEvery(p, t, 4, Spellcraft.Element.BLOOD, "exsanguinate", 15);
         p.heal(4);
         for (int i = 1; i <= 10; i++) {
           var v = t.getEyePosition().lerp(p.getEyePosition(), i / 10.);
-          l.sendParticles(new DustParticleOptions(0xb0102a, 1.2f), v.x, v.y, v.z, 1, 0, 0, 0, 0);
+          SpellKit.dust(l, new DustParticleOptions(0xb0102a, 1.2f), v.x, v.y, v.z, 1, 0, 0, 0, 0);
         }
         PactFx.pulse(p, "exsanguinate", t.position(), t);
       }
@@ -764,15 +770,15 @@ final class Arts {
     if (active(p, "rain") && p.tickCount % 10 == 0) {
       var c = new Vec3(data(p).getDoubleOr("rainX", 0), data(p).getDoubleOr("rainY", 0), data(p).getDoubleOr("rainZ", 0));
       PactFx.pulse(p, "blood_rain", c, null);
-      l.sendParticles(ParticleTypes.DRIPPING_LAVA, c.x, c.y + 5, c.z, 14, 3, .5, 3, 0);
-      l.sendParticles(new DustParticleOptions(0x8a0018, 1.5f), c.x, c.y + 4, c.z, 30, 3, 1.5, 3, 0);
-      for (var m : around(p, c, 4)) hurt(p, m, 3);
+      SpellKit.dust(l, ParticleTypes.DRIPPING_LAVA, c.x, c.y + 5, c.z, 14, 3, .5, 3, 0);
+      SpellKit.dust(l, new DustParticleOptions(0x8a0018, 1.5f), c.x, c.y + 4, c.z, 30, 3, 1.5, 3, 0);
+      for (var m : around(p, c, 4)) hurtEvery(p, m, 3, Spellcraft.Element.BLOOD, "blood_rain", 8);
     }
     if (active(p, "maul") && (data(p).getLongOr("maul", 0) - now) % 4 == 0) {
       var m = l.getEntity(data(p).getIntOr("maulTarget", -1));
       if (m instanceof LivingEntity t && t.isAlive() && t.distanceToSqr(p) < 25) {
         hurt(p, t, 5);
-        l.sendParticles(ParticleTypes.SWEEP_ATTACK, t.getX(), t.getEyeY(), t.getZ(), 1, 0, 0, 0, 0);
+        SpellKit.dust(l, ParticleTypes.SWEEP_ATTACK, t.getX(), t.getEyeY(), t.getZ(), 1, 0, 0, 0, 0);
       }
     }
     if (active(p, "leap") && p.onGround() && data(p).getLongOr("leap", 0) - now < 34) {
@@ -781,7 +787,7 @@ final class Arts {
         hurt(p, m, 8);
         m.push(0, .5, 0);
       }
-      l.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + .2, p.getZ(), 1, 1.2, .1, 1.2, 0);
+      SpellKit.dust(l, ParticleTypes.EXPLOSION, p.getX(), p.getY() + .2, p.getZ(), 1, 1.2, .1, 1.2, 0);
       l.playSound(null, p.blockPosition(), Sounds.get("boss.slam"), SoundSource.PLAYERS, 1, 1.3f);
       PactFx.land(p);
     }
@@ -796,7 +802,7 @@ final class Arts {
     Bloodline.modifier(p, net.minecraft.world.entity.ai.attributes.Attributes.SCALE, "art_form", scale,
         net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     if (active(p, "wolfform") && p.tickCount % 4 == 0)
-      l.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + .5, p.getZ(), 1, .2, .1, .2, 0);
+      SpellKit.dust(l, ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + .5, p.getZ(), 1, .2, .1, .2, 0);
   }
 
   /** Bleeding, marks, thorns and puppets; called from Noctis' damage hooks. */
@@ -813,7 +819,7 @@ final class Arts {
     if (data.getLongOr("noctisBleed", 0) > l.getGameTime()) {
       m.invulnerableTime = 0;
       m.hurtServer(l, m.damageSources().magic(), 3);
-      l.sendParticles(new DustParticleOptions(0x8a0018, 1), m.getX(), m.getY() + 1, m.getZ(), 6, .2, .4, .2, 0);
+      SpellKit.dust(l, new DustParticleOptions(0x8a0018, 1), m.getX(), m.getY() + 1, m.getZ(), 6, .2, .4, .2, 0);
     }
     long puppet = data.getLongOr("noctisPuppet", 0);
     if (puppet > 0 && m instanceof Mob mob) {

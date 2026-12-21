@@ -104,7 +104,7 @@ final class Spellcraft {
     s(L, "coven_circle", "Coven Circle", T.n("Witch"), Shape.ZONE, 2, 5, 1, 200, 22, 30, 22, C, "rite.chant", "slow:2 weak:0", "", "", "LINGER,EXPANSE,SHATTER", "A ritual circle that binds and drains all foes within.");
     s(L, "sanguine_volley", "Sanguine Volley", T.n("Hemomancer"), Shape.BOLT, 6, 22, 5, 0, 20, 10, 26, C, "art.blood_cast", "bleed", "", "", "ECHO,POTENCY,BLEED", "Five bolts at once.");
     s(L, "puppet_strings", "Puppet Strings", T.n("Witch"), Shape.TARGET, 0, 16, 1, 300, 20, 26, 30, C, "art.arcane", "charm", "", "", "LINGER,SWIFT,FRUGAL", "Seize a creature's blood and make it fight its kin.");
-    s(L, "moon_eclipse", "Moon Eclipse", T.n("Witch"), Shape.NOVA, 8, 7, 1, 0, 24, 18, 35, C, "art.arcane", "blind slow:1", "", "", "EXPANSE,POTENCY,SHATTER", "Darken the moon: a ring of violet night.");
+    s(L, "moon_eclipse", "Moon Eclipse", T.n("Witch"), Shape.NOVA, 14, 7, 1, 0, 22, 18, 35, C, "art.arcane", "blind slow:1", "", "", "EXPANSE,POTENCY,SHATTER", "Darken the moon: a ring of violet night.");
     s(L, "hemorrhage_storm", "Hemorrhage Storm", T.n("Hemomancer"), Shape.BURST, 6, 5, 5, 0, 30, 20, 40, C, "art.blood_impact", "bleed", "", "", "ECHO,EXPANSE,BLEED", "Blood falls five times on one place.");
     s(L, "familiar", "Raise the Drowned Choir", T.n("Necromancer"), Shape.SUMMON, 0, 0, 3, 600, 24, 40, 50, C, "boss.spawn", "", "", "zombie", "ECHO,LINGER,FRUGAL", "Three risen dead claw their way up to serve you for 30 seconds.");
     s(L, "lilith_ascendant", "Lilith Ascendant", T.n("Hemomancer"), Shape.FORM, 0, 0, 0, 300, 40, 60, 60, C, "art.transform_vampire", "", "flight regen:1:300 resist:0:300 artpower", "", "LINGER,SWIFT,FRUGAL", "Rise as the mother of the coven: flight, mending and deadlier arts.");
@@ -126,7 +126,7 @@ final class Spellcraft {
     // Frostfang: winter warriors.
     L = 4; C = 0x5fc6ff;
     s(L, "rime_claw", "Rime Claw", T.n("Warrior"), Shape.CONE, 8, 4, 1, 0, 10, 5, 3, C, "art.scythe", "slow:1", "", "", "POTENCY,FROST,SHATTER", "Freezing claws rake everything ahead.");
-    s(L, "glacial_roar", "Glacial Roar", T.n("Warrior"), Shape.NOVA, 5, 6, 1, 0, 14, 12, 6, C, "art.howl", "slow:3 fear", "", "", "EXPANSE,FROST,LINGER", "A roar of winter: foes freeze and flee.");
+    s(L, "glacial_roar", "Glacial Roar", T.n("Warrior"), Shape.NOVA, 8, 6, 1, 0, 14, 12, 6, C, "art.howl", "slow:3 fear", "", "", "EXPANSE,FROST,LINGER", "A roar of winter: foes freeze and flee.");
     s(L, "frost_lunge", "Frost Lunge", T.n("Warrior"), Shape.DASH, 8, 9, 1, 0, 12, 7, 10, C, "art.shadowstep", "slow:2", "", "", "POTENCY,FROST,SWIFT", "Charge across the snow, chilling all you pass.");
     s(L, "ice_hide", "Ice Hide", T.n("Guardian"), Shape.SELF, 0, 0, 0, 200, 14, 25, 14, C, "art.transform_wolf", "", "resist:1:200 absorb:6", "", "LINGER,FRUGAL,SWIFT", "Your fur turns to ice.");
     s(L, "shatter_strike", "Shatter Strike", T.n("Warrior"), Shape.TARGET, 12, 4, 1, 0, 14, 8, 18, C, "boss.ward_break", "", "", "", "POTENCY,SHATTER,LEECH", "A blow that shatters frozen foes for great damage.");
@@ -169,7 +169,7 @@ final class Spellcraft {
     L = 7; C = 0x4f9a2e;
     s(L, "thorn_bolt", "Thorn Bolt", T.n("Druid"), Shape.BOLT, 7, 20, 2, 0, 8, 3, 3, C, "art.roots", "poison", "", "", "ECHO,VENOM,POTENCY", "Two thorns shot from your palm.");
     s(L, "rejuvenate", "Rejuvenate", T.n("Druid"), Shape.SELF, 0, 0, 0, 200, 14, 20, 6, C, "art.roots", "", "regen:2:200 cleanse", "", "LINGER,FRUGAL,SWIFT", "Strong regeneration; poisons and wither fall away.");
-    s(L, "grasping_roots", "Grasping Roots", T.n("Druid"), Shape.BURST, 4, 4, 1, 0, 14, 12, 10, C, "art.roots", "root", "", "", "EXPANSE,LINGER,SHATTER", "Roots seize everything where you look.");
+    s(L, "grasping_roots", "Grasping Roots", T.n("Druid"), Shape.BURST, 7, 4, 1, 0, 14, 12, 10, C, "art.roots", "root", "", "", "EXPANSE,LINGER,SHATTER", "Roots seize everything where you look.");
     s(L, "swarm_of_wasps", "Hive Call", T.n("Shaman"), Shape.SUMMON, 0, 0, 4, 400, 18, 24, 14, C, "art.bat_swarm", "", "", "bee", "ECHO,LINGER,FRUGAL", "Four furious bees sting your foes for 20 seconds.");
     s(L, "barkskin", "Barkskin", T.n("Guardian"), Shape.SELF, 0, 0, 0, 300, 14, 30, 18, C, "art.roots", "", "resist:1:300 absorb:8 thorns", "", "LINGER,FRUGAL,SWIFT", "Your skin becomes bark: tough and thorned.");
     s(L, "wildfire_seed", "Wildfire Seed", T.n("Shaman"), Shape.TRAP, 10, 4, 1, 1200, 14, 12, 22, C, "art.trap", "burn", "", "", "POTENCY,EXPANSE,SEAR", "Plant a seed that bursts into flame when foes come close.");
@@ -215,7 +215,7 @@ final class Spellcraft {
     s(L, "explosive_round", "Explosive Round", T.n("Gunslinger"), Shape.BURST, 11, 3, 1, 0, 14, 9, 10, C, "art.bomb", "knockup burn", "", "", "POTENCY,EXPANSE,SEAR", "A round that bursts on impact.");
     s(L, "steady_aim", "Steady Aim", T.n("Marksman"), Shape.SELF, 0, 0, 0, 300, 12, 30, 14, C, "art.reload", "", "deadeye nightsight", "", "LINGER,FRUGAL,SWIFT", "Your shots crit for a while.");
     s(L, "piercing_shot", "Piercing Shot", T.n("Marksman"), Shape.LANCE, 14, 40, 1, 0, 14, 8, 18, C, "art.gunshot", "silver", "", "", "POTENCY,EXPANSE,SHATTER", "A silver ball through everything in a line.");
-    s(L, "caltrops", "Caltrops", T.n("Engineer"), Shape.ZONE, 2, 4, 1, 300, 10, 18, 22, C, "art.trap", "slow:2 bleed", "", "", "LINGER,EXPANSE,BLEED", "Scatter iron spikes where you look.");
+    s(L, "caltrops", "Caltrops", T.n("Engineer"), Shape.ZONE, 1.5f, 4, 1, 240, 12, 18, 22, C, "art.trap", "slow:2 bleed", "", "", "LINGER,EXPANSE,BLEED", "Scatter iron spikes where you look.");
     s(L, "turret", "Brass Turret", T.n("Engineer"), Shape.SUMMON, 0, 0, 1, 400, 22, 30, 26, C, "art.reload", "", "", "sentry", "ECHO,LINGER,FRUGAL", "Deploy a brass turret that shoots nearby monsters.");
     s(L, "ricochet", "Ricochet", T.n("Gunslinger"), Shape.CHAIN, 9, 10, 4, 0, 16, 9, 30, C, "art.gunshot", "silver", "", "", "ECHO,POTENCY,SHATTER", "A shot that bounces between four foes.");
     s(L, "smoke_and_powder", "Smoke and Powder", T.n("Engineer"), Shape.NOVA, 6, 5, 1, 0, 14, 16, 35, C, "art.bomb", "blind", "invis:0:80", "", "EXPANSE,SWIFT,POTENCY", "Blow a cloud of black powder and vanish.");
@@ -225,7 +225,7 @@ final class Spellcraft {
     // Arcanum: hermetic mages and alchemists.
     L = 10; C = 0x22c3b5;
     s(L, "arcane_missile", "Arcane Missile", T.n("Magus"), Shape.BOLT, 7, 22, 3, 0, 10, 4, 3, C, "art.arcane", "", "", "", "ECHO,POTENCY,SHATTER", "Three seeking bolts of force.");
-    s(L, "glyph_of_binding", "Glyph of Binding", T.n("Magus"), Shape.TRAP, 4, 4, 1, 1200, 12, 12, 6, C, "art.arcane", "root", "", "", "LINGER,EXPANSE,SHATTER", "A glyph that binds whatever steps on it.");
+    s(L, "glyph_of_binding", "Glyph of Binding", T.n("Magus"), Shape.TRAP, 7, 4, 1, 1200, 12, 12, 6, C, "art.arcane", "root", "", "", "LINGER,EXPANSE,SHATTER", "A glyph that binds whatever steps on it.");
     s(L, "transmute_blood", "Transmute", T.n("Alchemist"), Shape.TARGET, 8, 16, 1, 0, 12, 8, 10, C, "alchemy.brew", "poison weak:1", "", "", "POTENCY,VENOM,SWIFT", "Turn a creature's blood to lead.");
     s(L, "mirror_image", "Mirror Image", T.n("Magus"), Shape.SELF, 0, 0, 0, 160, 14, 30, 14, C, "art.arcane", "", "invis:0:160 resist:1:160 decoy", "", "LINGER,SWIFT,FRUGAL", "Split into illusions; monsters lose you.");
     s(L, "alchemical_flask", "Alchemical Flask", T.n("Alchemist"), Shape.BURST, 8, 3.5f, 1, 0, 12, 7, 18, C, "art.bomb", "burn poison", "", "", "POTENCY,EXPANSE,VENOM", "Throw a volatile flask.");
@@ -265,6 +265,7 @@ final class Spellcraft {
 
   /** Casts a spell. Returns false when it found nothing to hit, so nothing is spent. */
   static boolean cast(ServerPlayer p, Spell s, Mod mod) {
+    SpellKit.begin();
     Fiends.noted(p, s); // the Limiar's Mirror Double replays the last art cast
     var l = p.level();
     float dmg = s.dmg * mul(mod, Mod.POTENCY, 1.4f) * Mastery.dmg(p, s.id);
@@ -304,7 +305,7 @@ final class Spellcraft {
         SpellCue.send(p,SWEEP,s,p.getEyePosition().add(0,-.4,0),p.getEyePosition().add(look).add(0,-.4,0),size);
         for (int i = -5; i <= 5; i++) {
           var v = look.yRot(i * .1f).scale(size * .7);
-          l.sendParticles(dust, p.getX() + v.x, p.getEyeY() - .3 + v.y, p.getZ() + v.z, 3, .2, .2, .2, 0);
+          SpellKit.dust(l, dust, p.getX() + v.x, p.getEyeY() - .3 + v.y, p.getZ() + v.z, 3, .2, .2, .2, 0);
         }
       }
       case NOVA -> {
@@ -341,6 +342,7 @@ final class Spellcraft {
         var from = p.getEyePosition();
         for (int i = 0; i < count && cur != null; i++) {
           SpellCue.send(p,ARC,s,from,cur.getEyePosition(),1);
+          SpellKit.streak(l, s.color, from.add(0, -.25, 0), cur.getEyePosition());
           ArtFx.link(p, s, from, cur);
           hits.add(cur);
           from = cur.getEyePosition();
@@ -356,7 +358,7 @@ final class Spellcraft {
           var v = start.add(flat.scale(d));
           if (!l.isEmptyBlock(BlockPos.containing(v.add(0, .5, 0))) || !l.isEmptyBlock(BlockPos.containing(v.add(0, 1.5, 0)))) break;
           p.teleportTo(v.x, v.y, v.z);
-          l.sendParticles(dust, v.x, v.y + 1, v.z, 3, .2, .4, .2, 0);
+          SpellKit.dust(l, dust, v.x, v.y + 1, v.z, 3, .2, .4, .2, 0);
           for (var m : Arts.around(p, v, 1.5)) if (!hits.contains(m)) hits.add(m);
         }
         SpellCue.send(p,THREAD,s,start.add(0,1,0),p.position().add(0,1,0),1);
@@ -366,10 +368,10 @@ final class Spellcraft {
         var at = Arts.aim(p, 16);
         var back = look.scale(-.6);
         SpellCue.send(p,GATE,s,p.position(),p.position(),1);
-        l.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
+        SpellKit.dust(l, dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
         var origin = p.position();
         p.teleportTo(at.x + back.x, at.y, at.z + back.z);
-        l.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
+        SpellKit.dust(l, dust, p.getX(), p.getY() + 1, p.getZ(), 30, .3, .6, .3, 0);
         SpellCue.send(p,GATE,s,p.position(),p.position(),1);
         ArtFx.blink(p, s, ArtFx.Phase.MAIN, origin, p.position());
         hits.addAll(Arts.around(p, p.position(), size));
@@ -379,6 +381,7 @@ final class Spellcraft {
         if (m == null) reach(p, s, mod, dmg, hits);
         else {
           SpellCue.send(p,THREAD,s,p.getEyePosition(),m.getEyePosition(),1);
+          if (s.size > 6) SpellKit.streak(l, s.color, p.getEyePosition().add(0, -.25, 0), m.getEyePosition());
           ArtFx.target(p, s, m);
           hits.add(m);
         }
@@ -423,15 +426,25 @@ final class Spellcraft {
   static void reach(ServerPlayer p, Spell s, Mod mod, float dmg, List<LivingEntity> hits) {
     var l = p.level();
     if (s.size <= 6) {
-      SpellKit.lunge(p, Math.min(3.2, s.size));
+      var from = p.position();
+      double moved = SpellKit.lunge(p, Math.min(3.2, s.size));
       var found = SpellKit.cone(p, s.size + 1.2, .35, 1);
       hits.addAll(found);
       var eye = p.getEyePosition().add(0, -.4, 0);
       SpellCue.send(p, SWEEP, s, eye, eye.add(p.getLookAngle()), s.size + 1.2);
+      // the rake must be seen even when it finds nothing: a trail of the art's colour along the lunge, a crescent across the reach,
+      // sparks where the claws close
+      var tint = new DustParticleOptions(s.color, 1.7f);
+      for (int i = 0; i <= 4; i++) {
+        var v = from.lerp(p.position(), i / 4.0);
+        SpellKit.dust(l, tint, v.x, v.y + 1, v.z, 3, .2, .4, .2, 0);
+      }
+      SpellKit.claw(p, s.color, s.size);
       return;
     }
     var at = Arts.aim(p, s.size);
     SpellCue.send(p, THREAD, s, p.getEyePosition(), at, 1);
+    SpellKit.streak(l, s.color, p.getEyePosition().add(0, -.25, 0), at);
     SpellKit.impact(l, s.color, at);
     var near = Arts.around(p, at, 2.2);
     if (!near.isEmpty()) hits.add(near.get(0));
@@ -463,7 +476,7 @@ final class Spellcraft {
       if(first!=null)break;
     }
     traceEnd=end;
-    if(!end.equals(from))SpellCue.send(p,THREAD,spell,from.add(dir.scale(.7)),end,1);
+    if(!end.equals(from)){SpellCue.send(p,THREAD,spell,from.add(dir.scale(.7)),end,1);SpellKit.streak(l,spell.color,from.add(dir.scale(.7)).add(0,-.25,0),end);}
     return first;
   }
 
@@ -473,10 +486,15 @@ final class Spellcraft {
 
   /** Damage and on-hit effects for one creature. */
   static void strike(ServerPlayer p, Spell s, Mod mod, LivingEntity m, float dmg) {
+    strike(p, s, mod, m, dmg, 0);
+  }
+
+  /** {@code gap} above 0 is a repeating source (a zone): its hits are spaced per target and respect hit immunity. */
+  static void strike(ServerPlayer p, Spell s, Mod mod, LivingEntity m, float dmg, int gap) {
     var l = p.level();
     float amount = dmg;
     if (mod == Mod.SHATTER && slowed(m)) amount *= 1.6f;
-    if (amount > 0 && hit(p, m, amount, element(s))) {
+    if (amount > 0 && hit(p, m, amount, element(s), "art:" + s.id, gap)) {
       int steal = 0;
       for (String fx : s.fx) if (fx.startsWith("lifesteal:")) steal = Integer.parseInt(fx.substring(10));
       if (mod == Mod.LEECH) steal += 25;
@@ -494,7 +512,7 @@ final class Spellcraft {
       }
       default -> {}
     }
-    l.sendParticles(new DustParticleOptions(s.color, 1.6f), m.getX(), m.getEyeY(), m.getZ(), 8, .25, .3, .25, 0);
+    SpellKit.dust(l, new DustParticleOptions(s.color, 1.6f), m.getX(), m.getEyeY(), m.getZ(), 8, .25, .3, .25, 0);
   }
 
   static void apply(ServerPlayer p, LivingEntity m, String fx, int ticks, int dur) {
@@ -580,7 +598,7 @@ final class Spellcraft {
         continue;
       }
       switch (k[0]) {
-        case "absorb" -> p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), Float.parseFloat(k[1]) * mul(mod, Mod.POTENCY, 1.4f)));
+        case "absorb" -> SpellKit.shield(p, Float.parseFloat(k[1]) * mul(mod, Mod.POTENCY, 1.4f), 600);
         case "heal" -> p.heal(Float.parseFloat(k[1]) * mul(mod, Mod.POTENCY, 1.4f));
         case "healallies" -> {
           for (var pl : p.level().getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, p.getBoundingBox().inflate(8))) pl.heal(6);
@@ -607,7 +625,7 @@ final class Spellcraft {
       }
     }
     if (s.shape == Shape.FORM) {
-      p.level().sendParticles(new DustParticleOptions(s.color, 2f), p.getX(), p.getY() + 1.2, p.getZ(), 120, .7, 1.2, .7, 0);
+      SpellKit.dust(p.level(), new DustParticleOptions(s.color, 2f), p.getX(), p.getY() + 1.2, p.getZ(), 120, .7, 1.2, .7, 0);
       data(p).putInt("spellform", s.line + 1);
     }
   }
@@ -618,6 +636,8 @@ final class Spellcraft {
 
   record Zone(UUID owner, ServerLevel origin, Spell s, Mod mod, Vec3 at, float size, long until) {}
 
+  /** Ticks between two hits of one zone art on one target, however many zones overlap. */
+  static final int ZONE_GAP = 15;
   static final List<Wave> waves = new ArrayList<>();
   static final List<Zone> zones = new ArrayList<>();
   static final List<Zone> traps = new ArrayList<>();
@@ -674,7 +694,7 @@ final class Spellcraft {
       m.setCustomName(T.tr("§7%s", T.k("noctis.art." + s.id + ".name", s.name)));
       if (m instanceof net.minecraft.world.entity.raid.Raider r) r.setCanJoinRaid(false);
       l.addFreshEntity(m);
-      l.sendParticles(new DustParticleOptions(s.color, 1.5f), m.getX(), m.getY() + 1, m.getZ(), 30, .3, .6, .3, 0);
+      SpellKit.dust(l, new DustParticleOptions(s.color, 1.5f), m.getX(), m.getY() + 1, m.getZ(), 30, .3, .6, .3, 0);
     }
   }
 
@@ -706,7 +726,7 @@ final class Spellcraft {
         }
         var dust = new DustParticleOptions(z.s.color, 1.2f);
         if (list == traps) {
-          if (l.getGameTime() % 10 == 0) l.sendParticles(dust, z.at.x, z.at.y + .1, z.at.z, 3, .25, 0, .25, 0);
+          if (l.getGameTime() % 10 == 0) SpellKit.dust(l, dust, z.at.x, z.at.y + .1, z.at.z, 3, .25, 0, .25, 0);
           var prey = Arts.around(p, z.at, 1.4);
           if (prey.isEmpty()) return false;
           float dmg = z.s.dmg * mul(z.mod, Mod.POTENCY, 1.4f) * Mastery.dmg(p, z.s.id);
@@ -714,7 +734,7 @@ final class Spellcraft {
           SpellCue.send(p,SHARDS,z.s,z.at,z.at,z.size);
           ArtFx.disarm(z);
           ArtFx.zone(p, z.s, ArtFx.Phase.TRIGGER, z.at, z.size, 0);
-          l.sendParticles(ParticleTypes.EXPLOSION, z.at.x, z.at.y + .5, z.at.z, 2, .3, .3, .3, 0);
+          SpellKit.dust(l, ParticleTypes.EXPLOSION, z.at.x, z.at.y + .5, z.at.z, 2, .3, .3, .3, 0);
           l.playSound(null, BlockPos.containing(z.at), Sounds.get(Sounds.ALL.containsKey("skill."+z.s.id()) ? "skill."+z.s.id() : z.s.sound()), SoundSource.PLAYERS, 1.2f, 1);
           return true;
         }
@@ -724,7 +744,7 @@ final class Spellcraft {
         }
         if (l.getGameTime() % 20 == 0) {
           float dmg = z.s.dmg * mul(z.mod, Mod.POTENCY, 1.4f) * Mastery.dmg(p, z.s.id);
-          for (var m : Arts.around(p, z.at, z.size)) strike(p, z.s, z.mod, m, dmg);
+          for (var m : Arts.around(p, z.at, z.size)) strike(p, z.s, z.mod, m, dmg, ZONE_GAP);
           for (String fx : z.s.self)
             if (p.distanceToSqr(z.at) <= z.size * z.size) {
               if (fx.startsWith("heal:")) {
@@ -786,7 +806,7 @@ final class Spellcraft {
     var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
     bus.addListener(Spellcraft::tick);
     bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e)->{
-      waves.clear(); zones.clear(); traps.clear(); last.clear();
+      waves.clear(); zones.clear(); traps.clear(); last.clear(); clearGates();
     });
     bus.addListener(Spellcraft::player);
     bus.addListener(Spellcraft::outgoing);
@@ -815,13 +835,21 @@ final class Spellcraft {
     }
   }
 
-  /** Spells grow with Blood Level: half a percent a level (+50% at level 100). Blood Web stats are applied by {@link Web#outgoing}. */
-  static float levelMult(ServerPlayer p) {
-    return 1 + .005f * (Web.level(p) - 1);
+  /** Duellists: both players need this flag, set for a while by {@link #duel}, before spells may hurt each other (and only with the spellPvp config). */
+  static void duel(ServerPlayer p, int ticks) {
+    p.getPersistentData().putLong("noctisDuel", p.level().getGameTime() + ticks);
   }
 
-  /** Whether a spell may harm this creature: no allies, pets, summons, townsfolk, armour stands or other players. */
+  static boolean duelist(ServerPlayer p) {
+    return p.getPersistentData().getLongOr("noctisDuel", 0) > p.level().getGameTime();
+  }
+
+  /**
+   * Whether a spell may harm this creature: no allies, pets, summons, townsfolk, armour stands or other players. The one exception is the
+   * server option spellPvp (default off): two flagged duellists who vanilla PvP lets hurt each other.
+   */
   static boolean foe(ServerPlayer p, LivingEntity t) {
+    if (t instanceof ServerPlayer o) return o != p && t.isAlive() && Config.spellPvp() && duelist(p) && duelist(o) && p.canHarmPlayer(o);
     if (t == null || !Bloodline.foe(t, p) || t instanceof ArmorStand) return false;
     if (t instanceof net.minecraft.world.entity.npc.Npc && !(t instanceof Mob m && m.getTarget() == p)) return false;
     var d = t.getPersistentData();
@@ -845,17 +873,62 @@ final class Spellcraft {
   /** Total multiplier the combos may add to one hit. */
   static final float COMBO_CAP = 1.8f;
 
+  /** A single hit never takes more than this share of the target's health (or {@link #HIT_FLOOR}, whichever is more): a runaway multiplier cannot one-shot a boss. */
+  static final float HIT_SHARE = .25f, HIT_FLOOR = 40f;
+  /** At most this many spell hits from one caster land on one target in one second, whatever their sources. */
+  static final int HITS_PER_SECOND = 16;
+
+  private record Gate(UUID caster, String key, UUID target) {}
+
+  /** Last tick of each (caster, spell, target) gated hit, and the one-second windows of the backstop. */
+  static final HashMap<Gate, Long> GAPS = new HashMap<>();
+  static final HashMap<Gate, int[]> WINDOW = new HashMap<>();
+
+  static void clearGates() {
+    GAPS.clear();
+    WINDOW.clear();
+  }
+
+  private static boolean gated(ServerPlayer p, LivingEntity t, String key, int gap, long gt) {
+    if (GAPS.size() > 1024) GAPS.values().removeIf(v -> v < gt - 400);
+    if (WINDOW.size() > 1024) WINDOW.values().removeIf(v -> v[0] < gt - 40);
+    if (key != null && gap > 0) {
+      var k = new Gate(p.getUUID(), key, t.getUUID());
+      Long last = GAPS.get(k);
+      if (last != null && gt - last < gap) return false;
+      GAPS.put(k, gt);
+    }
+    var w = WINDOW.computeIfAbsent(new Gate(p.getUUID(), "", t.getUUID()), x -> new int[] {(int) gt, 0});
+    if (gt - w[0] >= 20) {
+      w[0] = (int) gt;
+      w[1] = 0;
+    }
+    return ++w[1] <= HITS_PER_SECOND;
+  }
+
   /**
-   * THE damage method of every art and power. Applies friend/foe filtering, the element's multipliers, the player's level and
-   * the {@link #powerHook}, then the status combos: a bleeding foe hit by fire or light is cauterised (+30%), a frozen or
-   * rooted foe hit by something heavy shatters (+35%), and a foe still shrouded by Gloom takes +40% from blood and shadow.
+   * THE damage method of every art and power: one discrete hit (a bolt, a shock, a nova, a landing). Applies friend/foe filtering, the
+   * powerHook, the element's multipliers and the status combos: a bleeding foe hit by fire or light is cauterised (+30%), a frozen or
+   * rooted foe hit by something heavy shatters (+35%), and a foe still shrouded by Gloom takes +40% from blood and shadow. Physical
+   * elements (PHYS, SILVER) are armour-piercing, not armour-ignoring: half of the target's armour counts. Hit immunity is reset for
+   * discrete hits so every bolt of a volley lands; anything that repeats must use {@link #hit(ServerPlayer, LivingEntity, float, Element, String, int)}.
    * Returns whether the creature took damage.
    */
   static boolean hit(ServerPlayer p, LivingEntity t, float base, Element el) {
+    return hit(p, t, base, el, null, 0);
+  }
+
+  /**
+   * A repeating hit (a field, zone, aura or channel): the same caster's spell {@code key} hurts the same target at most once every
+   * {@code gap} ticks however many fields or pulses overlap, and the target's hit immunity is respected (not reset). A gap of 0 is a
+   * discrete hit.
+   */
+  static boolean hit(ServerPlayer p, LivingEntity t, float base, Element el, String key, int gap) {
     if (base <= 0 || !t.isAlive() || !foe(p, t)) return false;
     var l = p.level();
     long gt = l.getGameTime();
-    float amount = base * levelMult(p) * powerMult(p);
+    if (!gated(p, t, key, gap, gt)) return false;
+    float amount = base * powerMult(p);
     switch (el) {
       case HOLY -> {
         if (t.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || Alchemy.vampire(t)) amount *= 2;
@@ -871,23 +944,63 @@ final class Spellcraft {
       combo *= 1.3f;
       d.remove("noctisBleed");
       t.igniteForSeconds(2);
-      l.sendParticles(ParticleTypes.FLAME, t.getX(), t.getY() + 1, t.getZ(), 10, .25, .4, .25, .04);
+      SpellKit.dust(l, ParticleTypes.FLAME, t.getX(), t.getY() + 1, t.getZ(), 10, .25, .4, .25, .04);
     }
     var slow = t.getEffect(SLOWNESS);
     if (slow != null && slow.getAmplifier() >= 3 && (el == Element.PHYS || el == Element.STORM || el == Element.SILVER || el == Element.ARCANE)) {
       combo *= 1.35f;
       t.removeEffect(SLOWNESS);
-      l.sendParticles(ParticleTypes.SNOWFLAKE, t.getX(), t.getY() + 1, t.getZ(), 18, .3, .5, .3, .08);
+      SpellKit.dust(l, ParticleTypes.SNOWFLAKE, t.getX(), t.getY() + 1, t.getZ(), 18, .3, .5, .3, .08);
     }
     if ((el == Element.BLOOD || el == Element.SHADOW) && d.getLongOr("noctisGloom", 0) > gt) {
       combo *= 1.4f;
       d.remove("noctisGloom");
-      l.sendParticles(ParticleTypes.SOUL, t.getX(), t.getY() + 1, t.getZ(), 6, .25, .4, .25, .03);
+      SpellKit.dust(l, ParticleTypes.SOUL, t.getX(), t.getY() + 1, t.getZ(), 6, .25, .4, .25, .03);
     }
     amount *= Math.min(combo, COMBO_CAP);
+    var src = p.damageSources().indirectMagic(p, p);
+    if (el == Element.PHYS || el == Element.SILVER) {
+      float after = net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(t, amount, src, (float) t.getArmorValue(), (float) t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS));
+      amount = (amount + after) / 2; // half of the armour counts
+    }
+    amount = Math.min(amount, Math.max(HIT_FLOOR, t.getMaxHealth() * HIT_SHARE));
     Web.casting(p);
-    t.invulnerableTime = 0;
-    return t.hurtServer(l, p.damageSources().indirectMagic(p, p), amount);
+    if (gap <= 0) t.invulnerableTime = 0;
+    return t.hurtServer(l, src, amount);
+  }
+
+  /**
+   * The one line the old signature arts of {@code Bloodline.art} need (docs/POWERS.md "Integration"): replaces
+   * {@code m.hurtServer(l, p.damageSources().playerAttack(p), X)} and the {@code indirectMagic} variants with
+   * {@code Spellcraft.legacyHit(p, m, X, line)}. The element comes from the bloodline's house (holy for Dawn, silver for Gunwardens),
+   * so friends, the power hook, combos, armour and hit caps all apply.
+   */
+  static boolean legacyHit(ServerPlayer p, LivingEntity m, float base, int line) {
+    var el = line >= 0 && line < LINE_ELEMENT.length ? LINE_ELEMENT[line] : Element.PHYS;
+    return hit(p, m, base, el);
+  }
+
+  /**
+   * Nightblade's signature art with nobody to step behind (docs/POWERS.md section 8): instead of "No target in sight." a six-block dash
+   * through shadow that cuts what it passes and primes the ambush. {@code Bloodline.art} calls it where it used to refuse.
+   */
+  static void shadowDash(ServerPlayer p) {
+    var l = p.level();
+    var start = p.position();
+    SpellKit.begin();
+    SpellKit.dust(l, ParticleTypes.LARGE_SMOKE, start.x, start.y + 1, start.z, 20, .3, .5, .3, .02);
+    double moved = SpellKit.lunge(p, 6);
+    var end = p.position();
+    var cut = new HashSet<LivingEntity>();
+    int steps = Math.max(1, (int) Math.ceil(moved));
+    for (int i = 0; i <= steps; i++) {
+      var v = start.lerp(end, (double) i / steps);
+      if (i % 2 == 0) SpellKit.dust(l, ParticleTypes.LARGE_SMOKE, v.x, v.y + 1, v.z, 4, .2, .4, .2, .02);
+      for (var m : SpellKit.foes(p, v.add(0, 1, 0), 1.5, 4)) if (cut.add(m)) legacyHit(p, m, 6, Bloodline.NIGHTBLADE);
+    }
+    SpellKit.dust(l, ParticleTypes.LARGE_SMOKE, end.x, end.y + 1, end.z, 20, .3, .5, .3, .02);
+    data(p).putLong("ambush", now(p) + 60);
+    l.playSound(null, p.blockPosition(), Sounds.get("art.shadowstep"), SoundSource.PLAYERS, 1, 1);
   }
 
   // ------------------------------------------------------------------ player choices

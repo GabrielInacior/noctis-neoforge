@@ -91,7 +91,25 @@ final class Config {
       B.comment("How strong the spell shake is, from 0 (none) to 1.5. 1.0 is the designed strength.")
           .defineInRange("spellShakeScale", 1.0, 0.0, 1.5);
 
+  static final ModConfigSpec.BooleanValue SPELL_PVP =
+      B.comment(
+              "Whether spells may hurt other players (docs/POWERS.md 1.1). Off by default: spells never hurt another player.",
+              "When true, a spell hurts a player only if both players are flagged duellists (Spellcraft.duel) and vanilla PvP allows it.")
+          .define("spellPvp", false);
+
   static final ModConfigSpec SPEC = B.build();
+
+  /** Test seam for the GameTest: a non-null value replaces the config. */
+  static volatile Boolean spellPvpTest;
+
+  static boolean spellPvp() {
+    if (spellPvpTest != null) return spellPvpTest;
+    try {
+      return SPELL_PVP.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
+    }
+  }
 
   static double spellShake() {
     try {

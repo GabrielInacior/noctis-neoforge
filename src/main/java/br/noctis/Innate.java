@@ -61,7 +61,7 @@ final class Innate {
   // ------------------------------------------------------------------ helpers
 
   static float power(ServerPlayer p) {
-    return Spellcraft.levelMult(p) * Spellcraft.powerMult(p);
+    return Spellcraft.powerMult(p);
   }
 
   static void snd(ServerLevel l, Vec3 at, SoundEvent e, float vol, float pitch) {
@@ -118,7 +118,7 @@ final class Innate {
     SpellKit.fly(p, from, end, 2.4, (pos, d, age) -> {
       crescent(l, blood, pos, d, 1.8, 5);
       for (var m : SpellKit.foes(p, pos, 1.7, 8)) {
-        if (struck.contains(m) || struck.size() >= 16 || !Spellcraft.hit(p, m, 7, Element.BLOOD)) continue;
+        if (struck.contains(m) || struck.size() >= 16 || !Spellcraft.hit(p, m, 9, Element.BLOOD)) continue;
         struck.add(m);
         bleed(p, m, 60);
         if (drained[0] < 8) {
@@ -157,7 +157,7 @@ final class Innate {
       for (var m : SpellKit.foes(p, v.add(0, 1, 0), 1.6, 6)) if (!struck.contains(m) && struck.size() < 12) struck.add(m);
     }
     for (var m : struck)
-      if (Spellcraft.hit(p, m, 6, Element.SHADOW)) {
+      if (Spellcraft.hit(p, m, 8, Element.SHADOW)) {
         buff(m, SLOWNESS, 30, 1);
         SpellKit.dust(l, ParticleTypes.SOUL_FIRE_FLAME, m.getX(), m.getEyeY(), m.getZ(), 6, .2, .3, .2, .02);
       }
@@ -197,7 +197,7 @@ final class Innate {
         if (first) buff(m, BLINDNESS, 40, 0);
         m.getPersistentData().putLong("noctisGloom", gt + 60);
         if (first && !struck.contains(m)) struck.add(m);
-        if (tick) Spellcraft.hit(pl, m, 1.5f, Element.SHADOW);
+        if (tick) Spellcraft.hit(pl, m, 2f, Element.SHADOW, "gloom", 15);
       }
       if (pl.distanceToSqr(fld.at) <= fld.radius * fld.radius) buff(pl, SPEED, 30, 0);
     });
@@ -208,13 +208,13 @@ final class Innate {
   /** Crimson Ward: a shell of blood. It absorbs damage, heals you as you strike, and throws back anything that touches it. */
   static List<LivingEntity> crimsonWard(ServerPlayer p) {
     var l = p.level();
-    p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), 6 * power(p)));
+    SpellKit.shield(p, 6 * power(p), 200);
     buff(p, REGENERATION, 160, 0);
     data(p).putLong("sp_lifesteal", now(p) + 160);
     var blood = SpellKit.tint(0xb0102a, 1.4f);
     var struck = new ArrayList<LivingEntity>();
     for (var m : SpellKit.foes(p, p.position(), 3.4, 8)) {
-      if (Spellcraft.hit(p, m, 2, Element.BLOOD)) struck.add(m);
+      if (Spellcraft.hit(p, m, 3, Element.BLOOD)) struck.add(m);
       shove(m, p.position(), .8, .25);
     }
     for (int r = 0; r < 3; r++) SpellKit.ring(l, blood, p.position().add(0, r * .65, 0), 1.1, 16, .1);
@@ -248,7 +248,7 @@ final class Innate {
       var soul = SpellKit.tint(0xb0102a, 1.4f);
       for (var m : SpellKit.foes(p, p.position(), r, 24)) {
         if (!p.hasLineOfSight(m) && m.distanceToSqr(p) > 9) continue;
-        if (!Spellcraft.hit(p, m, 10, Element.BLOOD)) continue;
+        if (!Spellcraft.hit(p, m, 12, Element.BLOOD)) continue;
         struck.add(m);
         if (healed < 14) {
           p.heal(2.5f);
@@ -262,7 +262,7 @@ final class Innate {
       }
       if (kills > 0) gain(p, 3 * kills);
       // even a circle with nothing in it leaves a shroud of the souls it called
-      p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), Math.min(8, 3 + 2 * struck.size()) * power(p)));
+      SpellKit.shield(p, Math.min(8, 3 + 2 * struck.size()) * power(p), 200);
       SpellKit.ring(l, soul, p.position(), r, 36, .15);
       SpellKit.dust(l, ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1, p.getZ(), 20, .5, .8, .5, .05);
       cue(p, SpellCue.Style.WAVE, p.position(), p.position(), r);
@@ -282,7 +282,7 @@ final class Innate {
     var look = p.getLookAngle();
     var struck = new ArrayList<LivingEntity>();
     for (var m : SpellKit.cone(p, range, .45, 16))
-      if (Spellcraft.hit(p, m, 5, Element.PHYS)) {
+      if (Spellcraft.hit(p, m, 7, Element.PHYS)) {
         struck.add(m);
         shove(m, p.position(), 1.3, .3);
         buff(m, WEAKNESS, 60, 0);
@@ -333,7 +333,7 @@ final class Innate {
     var l = p.level();
     var at = p.position();
     for (var m : SpellKit.foes(p, at, 3.8, 16))
-      if (Spellcraft.hit(p, m, 7, Element.PHYS)) {
+      if (Spellcraft.hit(p, m, 9, Element.PHYS)) {
         shove(m, at, .9, .45);
         buff(m, WEAKNESS, 40, 0);
       }
@@ -364,7 +364,7 @@ final class Innate {
     float r = (float) (8 + reach);
     var struck = new ArrayList<LivingEntity>();
     for (var m : SpellKit.foes(p, p.position(), r, 24))
-      if (Spellcraft.hit(p, m, 3, Element.FROST)) {
+      if (Spellcraft.hit(p, m, 5, Element.FROST)) {
         struck.add(m);
         buff(m, SLOWNESS, 80, 6);
         buff(m, WEAKNESS, 80, 0);
@@ -390,7 +390,7 @@ final class Innate {
     var l = p.level();
     buff(p, RESISTANCE, 160, 1);
     buff(p, REGENERATION, 100, 0);
-    p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), 6 * power(p)));
+    SpellKit.shield(p, 6 * power(p), 200);
     data(p).putLong("sp_thorns", now(p) + 160);
     data(p).putLong("sp_knockres", now(p) + 160);
     var ash = SpellKit.tint(0x9aa4b0, 1.3f);
@@ -412,7 +412,7 @@ final class Innate {
     var moon = SpellKit.tint(0xdfe6ff, 1.7f);
     SpellKit.ring(l, moon, at, r, 36, .15);
     SpellKit.dust(l, debris(l, at), at.x, at.y + .2, at.z, 20, r * .3, .1, r * .3, .05);
-    float[] dmg = {5, 5, 6};
+    float[] dmg = {10, 10, 14};
     for (int k = 0; k < 3; k++) {
       final int n = k;
       double inner = n == 0 ? 0 : r * (n) / 3.0 - .6, outer = r * (n + 1) / 3.0;
@@ -454,7 +454,7 @@ final class Innate {
       return !SpellKit.foes(p, pos, .9, 1).isEmpty();
     }, at -> {
       for (var m : SpellKit.foes(p, at, 3.4, 16))
-        if (Spellcraft.hit(p, m, 6, Element.HOLY)) {
+        if (Spellcraft.hit(p, m, 8, Element.HOLY)) {
           struck.add(m);
           m.igniteForSeconds(3);
           if (m.distanceToSqr(at) < 9) buff(m, BLINDNESS, 30, 0);
@@ -502,7 +502,7 @@ final class Innate {
     var mine = origin;
     SpellKit.snare(p, mine, 2.4f, 200, 0xe8eefc, m -> true, m -> {
       for (var x : SpellKit.foes(p, mine, 3, 12)) {
-        if (Spellcraft.hit(p, x, 6, Element.SILVER)) {
+        if (Spellcraft.hit(p, x, 8, Element.SILVER)) {
           x.push(0, .6, 0);
           x.hurtMarked = true;
         }
@@ -558,12 +558,12 @@ final class Innate {
       SpellKit.dust(fld.level, ParticleTypes.END_ROD, fld.at.x, fld.at.y + .3, fld.at.z, 6, fld.radius * .4, .2, fld.radius * .4, .02);
       for (double a = 0; a < Math.PI * 2; a += Math.PI / 2) SpellKit.dust(fld.level, ParticleTypes.END_ROD, fld.at.x + Math.cos(a) * fld.radius, fld.at.y + 1.2, fld.at.z + Math.sin(a) * fld.radius, 3, .03, .8, .03, .01);
       for (var e : fld.level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(fld.at, fld.at).inflate(fld.radius), x -> x.isAlive() && x.getBoundingBox().distanceToSqr(fld.at) <= fld.radius * fld.radius)) {
-        boolean ally = e instanceof net.minecraft.world.entity.player.Player pp && !pp.isSpectator() || e instanceof TamableAnimal t && t.isOwnedBy(pl);
+        boolean ally = e instanceof ServerPlayer pp && !pp.isSpectator() && !Spellcraft.foe(pl, pp) || e instanceof TamableAnimal t && t.isOwnedBy(pl);
         if (ally) {
           buff(e, REGENERATION, 50, 1);
           buff(e, RESISTANCE, 50, 0);
         } else if (Spellcraft.foe(pl, e) && (e.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || Alchemy.vampire(e) || Bloodline.silverFoe(e))) {
-          if (Spellcraft.hit(pl, e, 2.5f, Element.HOLY)) {
+          if (Spellcraft.hit(pl, e, 3.5f, Element.HOLY, "sanctuary", 15)) {
             e.igniteForSeconds(2);
             shove(e, fld.at, .5, .15);
             if (!struck.contains(e)) struck.add(e);
@@ -594,7 +594,7 @@ final class Innate {
     SpellKit.later(p, 16, () -> {
       var struck = new ArrayList<LivingEntity>();
       for (var m : SpellKit.foes(p, at, r, 24))
-        if (Spellcraft.hit(p, m, 14, Element.HOLY)) {
+        if (Spellcraft.hit(p, m, 17, Element.HOLY)) {
           struck.add(m);
           m.igniteForSeconds(4);
           buff(m, BLINDNESS, 60, 0);
@@ -611,7 +611,7 @@ final class Innate {
       SpellKit.field(p, at, r, 80, 20, fld -> {
         SpellKit.dust(fld.level, ParticleTypes.FLAME, fld.at.x, fld.at.y + .2, fld.at.z, 14, fld.radius * .45, .1, fld.radius * .45, .02);
         for (var m : SpellKit.foes(fld.p, fld.at, fld.radius, 16)) {
-          if (Spellcraft.hit(fld.p, m, 2, Element.HOLY)) m.igniteForSeconds(2);
+          if (Spellcraft.hit(fld.p, m, 3, Element.HOLY, "judgment", 15)) m.igniteForSeconds(2);
         }
       });
     });

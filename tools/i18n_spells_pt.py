@@ -15,36 +15,36 @@ sys.path.insert(0, str(root / 'tools'))
 import i18n  # noqa: E402
 
 PT = {
-    'A crest of blood sweeps 13 blocks, piercing everything for 7 damage and leaving it bleeding. Heal 1.5 per foe.':
-        'Uma crista de sangue varre 13 blocos, atravessando tudo com 7 de dano e deixando sangramento. Cura 1,5 por inimigo.',
-    'Dash 9 blocks through shadow, cutting everything in your path for 6 damage. Untouchable for a moment.':
-        'Avance 9 blocos pela sombra, cortando tudo no caminho com 6 de dano. Intocável por um instante.',
+    'A crest of blood sweeps 13 blocks, piercing everything for 9 damage and leaving it bleeding. Heal 1.5 per foe.':
+        'Uma crista de sangue varre 13 blocos, atravessando tudo com 9 de dano e deixando sangramento. Cura 1,5 por inimigo.',
+    'Dash 9 blocks through shadow, cutting everything in your path for 8 damage. Untouchable for a moment.':
+        'Avance 9 blocos pela sombra, cortando tudo no caminho com 8 de dano. Intocável por um instante.',
     'A pool of shadow where you aim for 7s: foes inside are weakened, slowed and shrouded. Blood and shadow hit the shrouded for 40% more.':
         'Uma poça de sombra onde você mira por 7 s: inimigos dentro ficam enfraquecidos, lentos e encobertos. Sangue e sombra atingem os encobertos com 40% a mais.',
     'A shell of blood for 8s: absorption, regeneration and 15% lifesteal, and a pulse that throws back what touches you.':
         'Uma casca de sangue por 8 s: absorção, regeneração e 15% de roubo de vida, com um pulso que arremessa o que tocar em você.',
-    'Souls rise in a wide circle, then tear free for 10 damage each. Heal, gain absorption and 3 energy per kill.':
-        'Almas sobem em um círculo largo e depois se soltam com 10 de dano cada. Cure-se, ganhe absorção e 3 de energia por morte.',
-    'A cone of sound for 5 damage that hurls monsters back, weakens them and makes them flee.':
-        'Um cone de som com 5 de dano que arremessa os monstros para trás, os enfraquece e os faz fugir.',
-    'Leap to where you aim and land in a shockwave for 7 damage. Strength II for 4s.':
-        'Salte até onde você mira e caia em uma onda de choque de 7 de dano. Força II por 4 s.',
-    'A roar of winter within 8 blocks: 3 damage and a deep freeze. Frozen foes shatter under heavy blows.':
-        'Um rugido de inverno em 8 blocos: 3 de dano e um congelamento profundo. Inimigos congelados se estilhaçam com golpes pesados.',
+    'Souls rise in a wide circle, then tear free for 12 damage each. Heal, gain absorption and 3 energy per kill.':
+        'Almas sobem em um círculo largo e depois se soltam com 12 de dano cada. Cure-se, ganhe absorção e 3 de energia por morte.',
+    'A cone of sound for 7 damage that hurls monsters back, weakens them and makes them flee.':
+        'Um cone de som com 7 de dano que arremessa os monstros para trás, os enfraquece e os faz fugir.',
+    'Leap to where you aim and land in a shockwave for 9 damage. Strength II for 4s.':
+        'Salte até onde você mira e caia em uma onda de choque de 9 de dano. Força II por 4 s.',
+    'A roar of winter within 8 blocks: 5 damage and a deep freeze. Frozen foes shatter under heavy blows.':
+        'Um rugido de inverno em 8 blocos: 5 de dano e um congelamento profundo. Inimigos congelados se estilhaçam com golpes pesados.',
     'Fur like iron for 8s: Resistance II, a ward, thorns and no knockback.':
         'Pelo de ferro por 8 s: Resistência II, uma proteção, espinhos e nenhum recuo.',
-    'Mark the ground, then split it with three widening shocks of 5, 5 and 6 damage that throw monsters skyward.':
-        'Marque o chão e depois rache-o com três tremores crescentes de 5, 5 e 6 de dano que lançam os monstros ao céu.',
-    'Hurl a ball of sunlight that bursts in holy fire for 6 damage, doubled against the undead.':
-        'Arremesse uma bola de luz do sol que explode em fogo sagrado com 6 de dano, o dobro contra os mortos-vivos.',
-    'Step through the air to where you aim, leaving a silver snare that bursts for 6 damage.':
-        'Atravesse o ar até onde você mira, deixando uma armadilha de prata que explode com 6 de dano.',
+    'Mark the ground, then split it with three widening shocks, 10 to 14 damage by ring, that throw monsters skyward.':
+        'Marque o chão e depois rache-o com três tremores crescentes de 10 a 14 de dano conforme o anel, que lançam os monstros ao céu.',
+    'Hurl a ball of sunlight that bursts in holy fire for 8 damage, doubled against the undead.':
+        'Arremesse uma bola de luz do sol que explode em fogo sagrado com 8 de dano, o dobro contra os mortos-vivos.',
+    'Step through the air to where you aim, leaving a silver snare that bursts for 8 damage.':
+        'Atravesse o ar até onde você mira, deixando uma armadilha de prata que explode com 8 de dano.',
     'A sweep of lantern light reveals, weakens and marks every monster within 14 blocks. Night vision for you.':
         'Uma varredura de luz de lanterna revela, enfraquece e marca todo monstro em 14 blocos. Visão noturna para você.',
     'Hallow the ground for 8s: you and your allies mend inside it, and the unholy burn.':
         'Consagre o chão por 8 s: você e seus aliados se curam dentro dele, e os profanos queimam.',
-    'Draw a seal where you aim: a pillar of light falls on it for 14 damage and leaves the ground burning.':
-        'Trace um selo onde você mira: um pilar de luz cai sobre ele com 14 de dano e deixa o chão em chamas.',
+    'Draw a seal where you aim: a pillar of light falls on it for 17 damage and leaves the ground burning.':
+        'Trace um selo onde você mira: um pilar de luz cai sobre ele com 17 de dano e deixa o chão em chamas.',
 }
 
 def main():

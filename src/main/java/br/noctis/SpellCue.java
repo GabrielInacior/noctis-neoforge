@@ -68,6 +68,7 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
   }
 
   static void send(ServerPlayer p, SpellCue c) {
+    if (!SpellKit.cue()) return; // the per-tick cue budget
     if (p.connection == null || !p.connection.hasChannel(TYPE)) return;
     for (var watcher : p.level().players()) {
       if (watcher.connection != null

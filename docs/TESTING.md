@@ -1,17 +1,22 @@
 # Testing • Noctis 0.3 (alpha)
 
-## Spells anywhere (20/12/2026, branch wt/spells)
+## Spells anywhere (20/12/2026, branch wt/spells; review fixes the same day)
 
-- **Implemented, GameTest (`SpellTest`, run by `pactos`):** 15 powers cast with no target (energy spent, cooldown held, at most 200 particles per tick), vampire powers with a zombie, every targetless art, friend filter (tamed wolf, thrall, villager, other player, caster), `powerMult` hook x2 and NaN, three combos (ratios in one state, because Callings multiply damage), queue caps over 100 casts. Prints `NOCTIS SPELLS n checks passed`.
-- **Observed:** preview client, scene `spells`, 32 frames, no errors in the log (`docs/gallery/spells-*.png`).
+- **Implemented and passing, GameTest (`SpellTest`, run by `pactos`, or alone with `-PnoctisSpellOnly`):** 232 checks. Every innate power and every targetless art must show something (particles, props, cues, fields, flights, runes, effects, movement, absorption are counted; the log prints the counts per power). With a zombie in the path 9 or more of the 15 powers hurt it. Combos have bands of about 5% (fire on a bleeding foe x1.3, a frozen foe x1.35, Gloom x1.4, holy x2 on the undead, measured net of the Blood Web's flat bonus). No Blood Level scaling (level 1 and 100 deal the same), the power hook doubles, a bad hook is 1. Half armour for PHYS and SILVER, magic ignores it. Gap per spell, the hit cap, 16 hits a second. PvP off, flagged duellists only. Global caps with 16 casters (48 fields, 24 runes, 32 flights, 96 releases) and the oldest entry going first. Prints `NOCTIS SPELLS n checks passed`.
+- **Measured, stress test:** 176 casts (all 5 powers and 6 arts for each of 16 players) in one server tick. Uncapped it asked for about 8,900 particles over the 41 ticks of the test (700 sent in the first tick and again in every later busy tick, about 8,000 refused in all; the figure varies a little between runs); props 60 of a cap of 60, cues 40 of 40; the worst later tick also stayed at 700. This proves the caps hold, not that 16 real players cost nothing: a dedicated-server profile is still to do.
+- **Observed, preview client (`-PnoctisShowcase=spells`, docs/gallery/spells-*.png):** the arts sheets were recaptured at night with husks in front and a label per frame; see POWERS section 9 for what each frame shows and what is still weak.
 - [ ] Press each of the 5 power keys in an empty field for the three pacts: something visible happens every time, energy is spent, the cooldown shows; no "No monsters in sight".
 - [ ] Face a zombie 12 blocks away off-centre and cast Blood Tide, Sunburst, Icicle Lance: the aim assist picks it.
 - [ ] Gloom then Hemorrhage on the same zombie: the shroud is spent for +40%. Burn a bleeding mob: +30%.
 - [ ] Soul Harvest, Moonquake, Judgment: the telegraph appears before the hit; walking out of it avoids the damage.
-- [ ] Tamed wolf, thrall, villager and iron golem stand in a nova: none is hurt.
+- [ ] Crimson Ward and Iron Hide: the gold hearts appear (absorption was silently zero before this pass).
+- [ ] Stack four Caltrops or Gloom fields on one boss: it takes one hit per field type every 15 ticks, not four.
+- [ ] Tamed wolf, thrall, villager and iron golem stand in a nova: none is hurt. Two players in a nova: neither is hurt.
+- [ ] `spellPvp=true` plus both players flagged by a duel system: spells hurt; with only one flagged: they do not.
 - [ ] Shake: big casts shake the camera; `spellShake=false` or `spellShakeScale=0` turns it off. Check it is comfortable.
-- [ ] Spam a power key and a cheap art for 30 seconds: no TPS drop, no particle storm.
-- [ ] Multiplayer: another player sees the effects and the shake only when near; nothing hurts another player.
+- [ ] Spam a power key and a cheap art for 30 seconds with four players: no TPS drop, no particle storm.
+- [ ] Multiplayer: another player sees the effects and the shake only when near.
+- [ ] After merging wt/might and the `Bloodline.java` edits of POWERS section 8: Nightblade signature with nothing in sight dashes; the Strigoi bat sigil and the Dawn lance scale with the hook.
 
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 

@@ -7,11 +7,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Spells and powers anywhere (docs/POWERS.md): every innate power and every art that used to need a target casts with nothing in
  * sight, spends its cost and keeps its cooldown; friends are never hurt; the power hook scales damage; combos pay; the queues stay
- * bounded; the particle budget holds.
+ * bounded; the particle budget holds. Every cast with no target must also SHOW something: particles, props, cues, fields, flights,
+ * runes, queued releases, effects or movement are counted, not just "it ran and spent its cost".
  */
 final class SpellTest {
   private SpellTest() {}
@@ -31,6 +33,7 @@ final class SpellTest {
   private static float dealt(net.minecraft.server.level.ServerPlayer p, LivingEntity foe, Spellcraft.Element el) {
     foe.setHealth(foe.getMaxHealth());
     foe.invulnerableTime = 0;
+    Spellcraft.clearGates();
     float before = foe.getHealth();
     Spellcraft.hit(p, foe, 10, el);
     return before - foe.getHealth();
@@ -46,6 +49,65 @@ final class SpellTest {
     Spellcraft.traps.clear();
     Spellcraft.waves.clear();
     SpellKit.clear();
+    Spellcraft.clearGates();
+  }
+
+  /** What a cast showed over some ticks. */
+  record Seen(int particles, int props, int cues, int structure, int effects, double moved, float absorb, int hurt) {
+    boolean visible() {
+      return particles >= 8 && (props + cues + structure + effects + hurt > 0 || moved > .5 || absorb > 0);
+    }
+
+    public String toString() {
+      return "particles " + particles + ", props " + props + ", cues " + cues + ", fields/flights/runes/releases " + structure + ", effects " + effects + ", moved " + (int) (moved * 10) / 10.0 + ", absorption " + absorb + ", hurt " + hurt;
+    }
+  }
+
+  private static int props(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer p) {
+    return level.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).size();
+  }
+
+  /** Runs {@code cast}, then {@code ticks} server ticks of the spell runtime, and counts everything that appeared (particles per tick come from the budget counters). */
+  private static Seen watch(GameTestHelper test, net.minecraft.server.level.ServerPlayer p, LivingEntity dummy, int ticks, Runnable cast) {
+    var level = test.getLevel();
+    SpellKit.newTick();
+    long cues0 = ArtFx.cues;
+    var start = p.position();
+    int eff0 = p.getActiveEffects().size();
+    int props0 = props(level, p);
+    float hp0 = dummy == null ? 0 : dummy.getHealth();
+    cast.run();
+    int particles = 0, cues = 0, structure = 0, props = 0;
+    for (int k = 0; k <= ticks; k++) {
+      particles += SpellKit.tickSent;
+      cues += SpellKit.tickCues;
+      structure = Math.max(structure, SpellKit.FIELDS.size() + SpellKit.FLIGHTS.size() + SpellKit.SNARES.size() + SpellKit.LATER.size());
+      props = Math.max(props, props(level, p) - props0);
+      SpellKit.newTick();
+      SpellKit.step(level.getServer());
+    }
+    particles += SpellKit.tickSent;
+    cues += (int) (ArtFx.cues - cues0);
+    int hurt = dummy != null && dummy.getHealth() < hp0 ? 1 : 0;
+    return new Seen(particles, props, cues, structure, p.getActiveEffects().size() - eff0, p.position().distanceTo(start), p.getAbsorptionAmount(), hurt);
+  }
+
+  private static void ready(net.minecraft.server.level.ServerPlayer p, int pact) {
+    put(p, "blevel", 60);
+    put(p, "path", pact);
+    put(p, "line", Bloodline.linesOf(pact)[0] + 1);
+    put(p, "tree", 0xFFFFF);
+    for (int i = 0; i < 5; i++) data(p).remove("cast" + i);
+    data(p).remove("lock");
+    put(p, "power", cap(p));
+  }
+
+  /** Where the foe must stand for each innate power to reach it (ground spells land at the crosshair, the rest fly ahead). */
+  private static Vec3 spot(net.minecraft.server.level.ServerPlayer p, int pact, int slot) {
+    if (pact == 1 && slot == 2) return SpellKit.ground(p, 18);
+    if (pact == 2 && slot == 4) return SpellKit.ground(p, 14);
+    if (pact == 3 && slot == 4) return SpellKit.ground(p, 24);
+    return p.position().add(p.getLookAngle().x * 3, 0, p.getLookAngle().z * 3);
   }
 
   static void run(GameTestHelper test) {
@@ -56,69 +118,91 @@ final class SpellTest {
     put(p, "blevel", 60);
     int checks = 0;
     test.assertTrue(Spellcraft.powerMult(p) == 1f, "no hook means a multiplier of 1");
-    // 1. Every innate power casts with nothing in sight, spends its cost and keeps its cooldown.
+    // 1. Every innate power casts with nothing in sight, spends its cost, keeps its cooldown AND shows something.
+    var shown = new StringBuilder();
     for (int pact = 1; pact <= 3; pact++) {
-      put(p, "path", pact);
-      put(p, "line", Bloodline.linesOf(pact)[0] + 1);
-      put(p, "tree", 0xFFFFF);
       for (int slot = 0; slot < 5; slot++) {
         p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
         clean(test, p);
-        for (int i = 0; i < 5; i++) data(p).remove("cast" + i);
-        data(p).remove("lock");
-        put(p, "power", cap(p));
+        ready(p, pact);
         int full = get(p, "power");
-        Powers.cast(p, slot);
+        final int sl = slot;
+        var seen = watch(test, p, null, 40, () -> Powers.cast(p, sl));
         int spent = full - get(p, "power");
         test.assertTrue(spent > 0 && spent <= Powers.COST[slot], "Power " + pact + ":" + slot + " spends its energy with no target in sight, spent " + spent);
         test.assertTrue(active(p, "cast" + slot), "Power " + pact + ":" + slot + " starts its cooldown");
-        test.assertTrue(SpellKit.sent <= SpellKit.PARTICLES, "Power " + pact + ":" + slot + " stays inside the particle budget: " + SpellKit.sent);
+        test.assertTrue(seen.visible(), "Power " + pact + ":" + slot + " shows an effect with no target in sight: " + seen);
+        if (pact < 3 && slot == 3) test.assertTrue(seen.absorb() >= 4, "Power " + pact + ":" + slot + " really gives absorption (the plain setter is clamped to 0 by max_absorption): " + seen.absorb());
+        test.assertTrue(SpellKit.peakParticles <= SpellKit.TICK_PARTICLES, "Power " + pact + ":" + slot + " stays inside the particle budget: " + SpellKit.peakParticles);
+        shown.append(pact).append(':').append(slot).append(" -> ").append(seen).append('\n');
         data(p).remove("lock");
         Powers.cast(p, slot);
         test.assertTrue(full - get(p, "power") == spent, "Power " + pact + ":" + slot + " cannot be cast again before its cooldown");
-        for (int k = 0; k < 40; k++) SpellKit.step(level.getServer());
-        checks += 4;
+        checks += 5;
       }
     }
-    // 2. With a monster in front each power also works, and the monsters are only ever hurt by the one damage path.
-    put(p, "path", 1);
-    put(p, "line", Bloodline.VESPER + 1);
-    for (int slot = 0; slot < 5; slot++) {
-      p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
-      clean(test, p);
-      for (int i = 0; i < 5; i++) data(p).remove("cast" + i);
-      data(p).remove("lock");
-      put(p, "power", cap(p));
-      int full = get(p, "power");
-      zombie(test, p, 3);
-      Powers.cast(p, slot);
-      test.assertTrue(get(p, "power") < full, "Vampire power " + slot + " casts at a zombie");
-      checks++;
-    }
-    // 3. Arts that used to refuse a cast with no target now always cast.
-    clean(test, p);
-    int noTarget = 0;
+    System.out.println("NOCTIS SPELLS what each power shows with no target:\n" + shown);
+    // 2. With a monster in front each power works end to end: the foe is hurt, marked or revealed, not only "energy was spent".
+    String[] why = new String[15];
+    int hurtCount = 0;
     for (int pact = 1; pact <= 3; pact++) {
-      put(p, "path", pact);
-      put(p, "line", Bloodline.linesOf(pact)[0] + 1);
+      for (int slot = 0; slot < 5; slot++) {
+        p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
+        clean(test, p);
+        ready(p, pact);
+        var at = spot(p, pact, slot);
+        var z = EntityType.ZOMBIE.create(level, EntitySpawnReason.TRIGGERED);
+        z.snapTo(at.x, at.y, at.z, 0, 0);
+        z.setNoAi(true);
+        z.setNoGravity(true);
+        z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(400);
+        z.setHealth(400);
+        level.addFreshEntity(z);
+        final int sl = slot;
+        float hp0 = z.getHealth();
+        var seen = watch(test, p, z, 40, () -> Powers.cast(p, sl));
+        boolean marked = z.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING) || z.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
+        // iron hide and the crimson ward are shields; wind step arms a snare that waits for the foe; pounce lands only if the mock body falls: those show on the caster
+        boolean selfOnly = pact == 2 && slot == 3 || pact == 1 && slot == 3 || pact == 3 && slot == 1 || pact == 2 && slot == 1;
+        if (!selfOnly) test.assertTrue(z.getHealth() < hp0 || marked, "Power " + pact + ":" + slot + " affects the zombie it was aimed at: " + hp0 + " -> " + z.getHealth() + " (" + seen + ")");
+        if (z.getHealth() < hp0) hurtCount++;
+        checks++;
+      }
+    }
+    test.assertTrue(hurtCount >= 9, "most powers hurt a foe in their path: " + hurtCount + " of 15");
+    // 3. Arts that used to refuse a cast with no target now always cast, and every one of them shows something.
+    clean(test, p);
+    int noTarget = 0, weak = 0;
+    var weakNames = new StringBuilder();
+    for (int pact = 1; pact <= 3; pact++) {
       for (var a : Arts.ALL) {
         boolean needsTarget = a.line() < 0 ? java.util.Set.of("blood_puppet", "exsanguinate", "maul", "stormcaller", "rend", "hunters_mark", "grapple", "net_launcher").contains(a.id()) : false;
         if (a.line() >= 0) {
-          var s = Spellcraft.of(a.id());
-          needsTarget = s.shape() == Spellcraft.Shape.TARGET || s.shape() == Spellcraft.Shape.BOLT || s.shape() == Spellcraft.Shape.LANCE || s.shape() == Spellcraft.Shape.CHAIN;
+          var sp = Spellcraft.of(a.id());
+          needsTarget = sp.shape() == Spellcraft.Shape.TARGET || sp.shape() == Spellcraft.Shape.BOLT || sp.shape() == Spellcraft.Shape.LANCE || sp.shape() == Spellcraft.Shape.CHAIN;
         }
         if (!needsTarget || a.pact() != pact) continue;
         p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
         clean(test, p);
+        ready(p, pact);
         data(p).remove("lock");
-        boolean cast = Arts.cast(p, a);
-        test.assertTrue(cast, "Art " + a.id() + " casts with nothing in sight");
+        boolean[] cast = {false};
+        var seen = watch(test, p, null, 14, () -> cast[0] = Arts.cast(p, a));
+        test.assertTrue(cast[0], "Art " + a.id() + " casts with nothing in sight");
+        // an art must show a spell: particles, props, a cue, a rune, a flight, an effect on the caster or a dash
+        boolean shows = seen.particles() >= 4 || seen.props() + seen.cues() + seen.structure() + seen.effects() > 0 || seen.moved() > .5;
+        test.assertTrue(shows, "Art " + a.id() + " shows an effect with no target in sight: " + seen);
+        if (seen.particles() < 8 && seen.props() == 0) {
+          weak++;
+          weakNames.append(a.id()).append(' ');
+        }
         noTarget++;
-        for (int k = 0; k < 12; k++) SpellKit.step(level.getServer());
       }
     }
     test.assertTrue(noTarget >= 40, "Targetless arts checked: " + noTarget);
-    checks += noTarget;
+    test.assertTrue(weak <= 4, "arts whose targetless cast is only a handful of particles: " + weak + " (" + weakNames + ")");
+    System.out.println("NOCTIS SPELLS targetless arts checked " + noTarget + ", thin ones (" + weak + "): " + weakNames);
+    checks += noTarget * 2 + 2;
     // 4. Friend and foe through the one damage method.
     p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
     clean(test, p);
@@ -126,7 +210,9 @@ final class SpellTest {
     float before = foe.getHealth();
     test.assertTrue(Spellcraft.hit(p, foe, 10, Spellcraft.Element.PHYS), "a monster is hurt");
     float plain = before - foe.getHealth();
-    test.assertTrue(plain >= 10 && plain <= 20, "damage scales with Blood Level a little, not wildly: " + plain);
+    float magic = dealt(p, foe, Spellcraft.Element.ARCANE);
+    float phys = dealt(p, foe, Spellcraft.Element.PHYS);
+    test.assertTrue(plain > 0 && phys / magic > .9f && phys / magic <= 1.001f, "a zombie's armour trims a physical spell a little and a magic one not at all: " + phys + " vs " + magic);
     var wolf = EntityType.WOLF.create(level, EntitySpawnReason.TRIGGERED);
     wolf.snapTo(p.getX(), p.getY(), p.getZ() + 1, 0, 0);
     wolf.setNoGravity(true);
@@ -147,10 +233,32 @@ final class SpellTest {
     test.assertTrue(!Spellcraft.hit(p, other, 10, Spellcraft.Element.PHYS), "other players are never hurt by spells");
     test.assertTrue(!Spellcraft.hit(p, p, 10, Spellcraft.Element.PHYS), "the caster is never hurt");
     int around = SpellKit.foes(p, p.position(), 20, 24).size();
-    test.assertTrue(around >= 1 && SpellKit.foes(p, p.position(), 20, 24).stream().noneMatch(e -> e == wolf || e == villager || e == thrall || e == p), "area searches skip friends: " + around);
-    checks += 9;
-    // 5. The power hook, in one place.
+    test.assertTrue(around >= 1 && SpellKit.foes(p, p.position(), 20, 24).stream().noneMatch(e -> e == wolf || e == villager || e == thrall || e == p || e == other), "area searches skip friends: " + around);
+    // PvP is off unless the server enables it AND both are flagged duellists
+    try {
+      Config.spellPvpTest = true;
+      test.assertTrue(!Spellcraft.foe(p, other), "with spellPvp on but nobody flagged, players are still safe");
+      Spellcraft.duel(p, 200);
+      test.assertTrue(!Spellcraft.foe(p, other), "one flagged duellist is not enough");
+      Spellcraft.duel(other, 200);
+      test.assertTrue(Spellcraft.foe(p, other) == p.canHarmPlayer(other), "two flagged duellists follow vanilla PvP rules");
+      Config.spellPvpTest = false;
+      test.assertTrue(!Spellcraft.foe(p, other), "with spellPvp off, flagged duellists are still safe");
+    } finally {
+      Config.spellPvpTest = null;
+      p.getPersistentData().remove("noctisDuel");
+      other.getPersistentData().remove("noctisDuel");
+    }
+    checks += 14;
+    // 5. The power hook, in one place (and nothing else scales: no Blood Level multiplier).
+    put(p, "blevel", 1);
     float base = dealt(p, foe, Spellcraft.Element.PHYS);
+    put(p, "blevel", 100);
+    float lvl100 = dealt(p, foe, Spellcraft.Element.PHYS);
+    test.assertTrue(Math.abs(lvl100 / base - 1) < .06, "Blood Level does not scale spell damage by itself (the hook owns growth): " + base + " vs " + lvl100);
+    put(p, "blevel", 60);
+    // the Blood Web adds a small flat bonus on the hit event (Art Power): measure it once so the combo ratios below are about the spell only
+    float flat = dealt(p, foe, Spellcraft.Element.ARCANE) - 10;
     Spellcraft.powerHook = x -> 2.0;
     float doubled;
     try {
@@ -159,27 +267,54 @@ final class SpellTest {
     } finally {
       Spellcraft.powerHook = null;
     }
-    test.assertTrue(doubled / base > 1.7 && doubled / base < 2.3, "a 2.0 power hook about doubles damage (Callings add small state-bound factors): " + base + " -> " + doubled);
+    test.assertTrue((doubled - flat) / (base - flat) > 1.8 && (doubled - flat) / (base - flat) < 2.2, "a 2.0 power hook about doubles damage (armour is a little less than linear): " + base + " -> " + doubled);
     Spellcraft.powerHook = x -> Double.NaN;
     test.assertTrue(Spellcraft.powerMult(p) == 1f, "a bad hook falls back to 1");
     Spellcraft.powerHook = null;
-    checks += 3;
-    // 6. Combos: a bleeding foe cauterised by fire, a frozen one shattered, a shrouded one drained.
+    checks += 4;
+    // 6. Combos: a bleeding foe cauterised by fire, a frozen one shattered, a shrouded one drained. Tight bands around the designed numbers.
     float fire = dealt(p, foe, Spellcraft.Element.FIRE);
     foe.getPersistentData().putLong("noctisBleed", level.getGameTime() + 100);
     float cauterised = dealt(p, foe, Spellcraft.Element.FIRE);
-    test.assertTrue(cauterised > fire * 1.08, "fire on a bleeding foe pays more: " + fire + " -> " + cauterised);
+    test.assertTrue((cauterised - flat) / (fire - flat) > 1.25 && (cauterised - flat) / (fire - flat) < 1.35, "fire on a bleeding foe pays x1.3: " + fire + " -> " + cauterised);
     foe.extinguishFire();
     float heavy = dealt(p, foe, Spellcraft.Element.PHYS);
     foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 100, 6));
     float shattered = dealt(p, foe, Spellcraft.Element.PHYS);
-    test.assertTrue(shattered > heavy * 1.12 && !foe.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "a frozen foe shatters: " + heavy + " -> " + shattered);
+    test.assertTrue((shattered - flat) / (heavy - flat) > 1.28 && (shattered - flat) / (heavy - flat) < 1.42 && !foe.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "a frozen foe shatters for x1.35: " + heavy + " -> " + shattered);
     float shade = dealt(p, foe, Spellcraft.Element.SHADOW);
     foe.getPersistentData().putLong("noctisGloom", level.getGameTime() + 100);
     float drained = dealt(p, foe, Spellcraft.Element.SHADOW);
-    test.assertTrue(drained > shade * 1.15 && foe.getPersistentData().getLongOr("noctisGloom", 0) == 0, "Gloom is spent by blood and shadow: " + shade + " -> " + drained);
-    checks += 3;
-    // 7. Bounded: a hundred casts never pass the caps of the queues.
+    test.assertTrue((drained - flat) / (shade - flat) > 1.34 && (drained - flat) / (shade - flat) < 1.46 && foe.getPersistentData().getLongOr("noctisGloom", 0) == 0, "Gloom is spent by blood and shadow for x1.4: " + shade + " -> " + drained);
+    float holy = dealt(p, foe, Spellcraft.Element.HOLY);
+    test.assertTrue((holy - flat) / (shade - flat) > 1.8 && (holy - flat) / (shade - flat) < 2.2, "holy hurts the undead twice as much: " + shade + " vs " + holy);
+    checks += 4;
+    // 7. Armour counts for half against physical spells; magic ignores it. Hit gaps, hit caps and the hit budget.
+    var armoured = zombie(test, p, 3);
+    armoured.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(20); // a full diamond set (equipment modifiers only apply on the entity's own tick)
+    float armPhys = dealt(p, armoured, Spellcraft.Element.PHYS);
+    float armShadow = dealt(p, armoured, Spellcraft.Element.SHADOW);
+    test.assertTrue(armPhys < armShadow * .95 && armPhys > armShadow * .6, "a physical spell is cut by half of the armour, a shadow one is not: " + armPhys + " vs " + armShadow);
+    Spellcraft.clearGates();
+    foe.setHealth(foe.getMaxHealth());
+    foe.invulnerableTime = 0;
+    test.assertTrue(Spellcraft.hit(p, foe, 4, Spellcraft.Element.SHADOW, "probe", 15), "a repeating hit lands the first time");
+    test.assertTrue(foe.invulnerableTime > 10, "a repeating hit leaves the target's hit immunity running (it is respected, not reset)");
+    test.assertTrue(!Spellcraft.hit(p, foe, 4, Spellcraft.Element.SHADOW, "probe", 15), "the same spell cannot hit the same foe again inside its gap, however many fields overlap");
+    foe.invulnerableTime = 0; // immunity is vanilla's; the point here is only that the gap is per spell
+    test.assertTrue(Spellcraft.hit(p, foe, 4, Spellcraft.Element.SHADOW, "other probe", 15), "another spell is not held back by it");
+    Spellcraft.clearGates();
+    float kept = foe.getHealth();
+    Spellcraft.hit(p, foe, 4000, Spellcraft.Element.ARCANE);
+    test.assertTrue(kept - foe.getHealth() <= Spellcraft.HIT_FLOOR + foe.getMaxHealth() * Spellcraft.HIT_SHARE + .5f, "one hit never takes more than a quarter of a boss: " + (kept - foe.getHealth()));
+    Spellcraft.clearGates();
+    foe.setHealth(foe.getMaxHealth());
+    int landed = 0;
+    for (int i = 0; i < 40; i++) if (Spellcraft.hit(p, foe, 1, Spellcraft.Element.ARCANE)) landed++;
+    test.assertTrue(landed == Spellcraft.HITS_PER_SECOND, "one caster lands at most " + Spellcraft.HITS_PER_SECOND + " hits a second on one target: " + landed);
+    Spellcraft.clearGates();
+    checks += 7;
+    // 8. Bounded: a hundred casts never pass the caps of the queues, and the global caps hold across many casters.
     clean(test, p);
     put(p, "path", 3);
     put(p, "line", Bloodline.linesOf(3)[0] + 1);
@@ -192,10 +327,70 @@ final class SpellTest {
       level.getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
       ArtFx.later.clear();
     }
-    test.assertTrue(SpellKit.LATER.size() <= SpellKit.MAX_LATER && SpellKit.FLIGHTS.size() <= SpellKit.MAX_FLIGHTS && SpellKit.FIELDS.size() <= SpellKit.MAX_FIELDS && SpellKit.SNARES.size() <= SpellKit.SNARES_EACH * 4,
+    test.assertTrue(SpellKit.LATER.size() <= SpellKit.MAX_LATER && SpellKit.FLIGHTS.size() <= SpellKit.MAX_FLIGHTS && SpellKit.FIELDS.size() <= SpellKit.MAX_FIELDS && SpellKit.SNARES.size() <= SpellKit.MAX_SNARES,
         "queues stay bounded: " + SpellKit.LATER.size() + "/" + SpellKit.FLIGHTS.size() + "/" + SpellKit.FIELDS.size() + "/" + SpellKit.SNARES.size());
     clean(test, p);
-    checks++;
+    var crowd = new java.util.ArrayList<net.minecraft.server.level.ServerPlayer>();
+    for (int i = 0; i < 16; i++) crowd.add(test.makeMockServerPlayerInLevel());
+    for (var c : crowd) {
+      for (int k = 0; k < 4; k++) SpellKit.field(c, home.add(k, 0, 0), 3, 400, 20, f -> {});
+      for (int k = 0; k < 3; k++) SpellKit.snare(c, home.add(0, 0, k), 2, 400, 0xffffff, x -> true, x -> {});
+    }
+    test.assertTrue(SpellKit.FIELDS.size() == SpellKit.MAX_FIELDS, "16 casters of 4 fields each (64) leave exactly the global cap of fields: " + SpellKit.FIELDS.size());
+    test.assertTrue(SpellKit.SNARES.size() == SpellKit.MAX_SNARES, "16 casters of 3 runes each (48) leave exactly the global cap of runes: " + SpellKit.SNARES.size());
+    test.assertTrue(SpellKit.FIELDS.stream().noneMatch(f -> f.owner.equals(crowd.get(0).getUUID())), "the globally oldest fields fade first (the first caster's are gone)");
+    test.assertTrue(SpellKit.FIELDS.stream().anyMatch(f -> f.owner.equals(crowd.get(15).getUUID())), "the newest caster's fields are kept");
+    var first = crowd.get(15);
+    int mine = (int) SpellKit.FIELDS.stream().filter(f -> f.owner.equals(first.getUUID())).count();
+    SpellKit.field(first, home, 3, 400, 20, f -> {});
+    test.assertTrue(SpellKit.FIELDS.stream().filter(f -> f.owner.equals(first.getUUID())).count() == Math.min(mine, SpellKit.FIELDS_EACH) && SpellKit.FIELDS.size() <= SpellKit.MAX_FIELDS, "a fifth field replaces the caster's own oldest and the list stays capped");
+    int ran = 0;
+    for (int i = 0; i < SpellKit.MAX_FLIGHTS + 20; i++) SpellKit.fly(crowd.get(i % 16), home, home.add(10, 0, 0), 1, (pos, d, age) -> false, at -> {});
+    for (int i = 0; i < SpellKit.MAX_LATER + 30; i++) SpellKit.later(crowd.get(i % 16), 5, () -> {});
+    test.assertTrue(SpellKit.FLIGHTS.size() <= SpellKit.MAX_FLIGHTS && SpellKit.LATER.size() <= SpellKit.MAX_LATER, "flights and delayed releases stay capped across casters: " + SpellKit.FLIGHTS.size() + "/" + SpellKit.LATER.size());
+    clean(test, p);
+    checks += 7;
+    // 9. The particle, prop and cue budgets are global per server tick: sixteen casters casting everything at once.
+    SpellKit.clear();
+    SpellKit.newTick();
+    long refusedBefore = SpellKit.refused;
+    int cast = 0;
+    for (int i = 0; i < crowd.size(); i++) {
+      var c = crowd.get(i);
+      int pact = 1 + i % 3;
+      c.teleportTo(level, home.x + (i % 4) * 2, 120, home.z + (i / 4) * 2, java.util.Set.of(), i * 20 % 360, 0, true);
+      ready(c, pact);
+      for (int slot = 0; slot < 5; slot++) {
+        data(c).remove("lock");
+        data(c).remove("cast" + slot);
+        put(c, "power", cap(c));
+        Powers.cast(c, slot);
+        cast++;
+      }
+      int n = 0;
+      for (var a : Arts.ALL) {
+        if (a.pact() != pact || n >= 6) continue;
+        data(c).remove("lock");
+        Arts.cast(c, a);
+        n++;
+        cast++;
+      }
+    }
+    int sentInTick = SpellKit.tickSent, propsInTick = SpellKit.tickProps, cuesInTick = SpellKit.tickCues;
+    int worst = sentInTick;
+    for (int k = 0; k < 40; k++) {
+      worst = Math.max(worst, SpellKit.tickSent);
+      SpellKit.newTick();
+      SpellKit.step(level.getServer());
+    }
+    SpellKit.newTick();
+    test.assertTrue(SpellKit.peakParticles <= SpellKit.TICK_PARTICLES && worst <= SpellKit.TICK_PARTICLES, "the global particle budget holds with 16 casters: first tick " + sentInTick + ", worst tick " + worst + ", peak " + SpellKit.peakParticles);
+    test.assertTrue(SpellKit.peakProps <= SpellKit.TICK_PROPS, "the global prop budget holds: first tick " + propsInTick + ", peak " + SpellKit.peakProps);
+    test.assertTrue(SpellKit.peakCues <= SpellKit.TICK_CUES, "the global cue budget holds: first tick " + cuesInTick + ", peak " + SpellKit.peakCues);
+    test.assertTrue(sentInTick > 100, "the stress test really emitted: " + sentInTick);
+    System.out.println("NOCTIS SPELLS stress: " + cast + " casts by 16 players in one tick: particles " + sentInTick + " (cap " + SpellKit.TICK_PARTICLES + "), props " + propsInTick + " (cap " + SpellKit.TICK_PROPS + "), cues " + cuesInTick + " (cap " + SpellKit.TICK_CUES + "), refused " + (SpellKit.refused - refusedBefore) + ", worst later tick " + worst);
+    clean(test, p);
+    checks += 4;
     System.out.println("NOCTIS SPELLS " + checks + " checks passed");
   }
 }
