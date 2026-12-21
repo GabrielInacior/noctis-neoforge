@@ -513,6 +513,7 @@ public final class PactTest {
     GuideTest.run(test, p);
     TabsTest.run(test);
     FormStatsTest.run(test);
+    SpellTest.run(test);
     LessonsTest.run(test);
     RichLootTest.run(test);
     BookLootTest.run(test);

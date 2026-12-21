@@ -20,7 +20,9 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
     GATE,
     SHARDS,
     SWEEP,
-    SIGIL
+    SIGIL,
+    /** Not a drawing: a camera kick. color = ticks, radius = strength, start = the centre. Appended last so the wire order of the others stays. */
+    KICK
   }
 
   static final Type<SpellCue> TYPE =

@@ -1,5 +1,18 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Spells anywhere (20/12/2026, branch wt/spells)
+
+- **Implemented, GameTest (`SpellTest`, run by `pactos`):** 15 powers cast with no target (energy spent, cooldown held, at most 200 particles per tick), vampire powers with a zombie, every targetless art, friend filter (tamed wolf, thrall, villager, other player, caster), `powerMult` hook x2 and NaN, three combos (ratios in one state, because Callings multiply damage), queue caps over 100 casts. Prints `NOCTIS SPELLS n checks passed`.
+- **Observed:** preview client, scene `spells`, 32 frames, no errors in the log (`docs/gallery/spells-*.png`).
+- [ ] Press each of the 5 power keys in an empty field for the three pacts: something visible happens every time, energy is spent, the cooldown shows; no "No monsters in sight".
+- [ ] Face a zombie 12 blocks away off-centre and cast Blood Tide, Sunburst, Icicle Lance: the aim assist picks it.
+- [ ] Gloom then Hemorrhage on the same zombie: the shroud is spent for +40%. Burn a bleeding mob: +30%.
+- [ ] Soul Harvest, Moonquake, Judgment: the telegraph appears before the hit; walking out of it avoids the damage.
+- [ ] Tamed wolf, thrall, villager and iron golem stand in a nova: none is hurt.
+- [ ] Shake: big casts shake the camera; `spellShake=false` or `spellShakeScale=0` turns it off. Check it is comfortable.
+- [ ] Spam a power key and a cheap art for 30 seconds: no TPS drop, no particle storm.
+- [ ] Multiplayer: another player sees the effects and the shake only when near; nothing hurts another player.
+
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.

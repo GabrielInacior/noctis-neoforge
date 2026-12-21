@@ -31,7 +31,8 @@
    "t": "ul",
    "items": [
     "The server checks the cost and the cooldown; a cast that fails tells you why.",
-    "Area arts look for up to 16 monsters with line of sight. They exclude friendly guards and do not target other players.",
+    "No target is needed: an art or power always casts, and with nothing to hit it still does its work where you point ([[spell_craft|Spells Anywhere]]).",
+    "Area arts look for up to 24 foes, nearest first. They never hurt allies, pets, your own thralls, townsfolk or other players.",
     "Without a bloodline you have no arts: swear an [[oaths|oath]] first.",
     "Each cast earns [[mastery|mastery]] experience for that art.",
     "A cost can be lowered by the Lilin passive, by mastery, by the Frugality talent of a form and by accessories."

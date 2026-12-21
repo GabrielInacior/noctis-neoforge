@@ -81,7 +81,25 @@ final class Config {
   static final ModConfigSpec.BooleanValue MENU_MUSIC =
       B.comment("Play the Noctis theme on the title screen instead of the Minecraft menu music.").define("menuMusic", true);
 
+  static final ModConfigSpec.BooleanValue SPELL_SHAKE =
+      B.comment(
+              "Screen shake and a field-of-view kick when a big spell lands (client side only, docs/POWERS.md).",
+              "Set false for none at all.")
+          .define("spellShake", true);
+
+  static final ModConfigSpec.DoubleValue SPELL_SHAKE_SCALE =
+      B.comment("How strong the spell shake is, from 0 (none) to 1.5. 1.0 is the designed strength.")
+          .defineInRange("spellShakeScale", 1.0, 0.0, 1.5);
+
   static final ModConfigSpec SPEC = B.build();
+
+  static double spellShake() {
+    try {
+      return SPELL_SHAKE.get() ? SPELL_SHAKE_SCALE.get() : 0;
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
 
   static double spacing() {
     try {

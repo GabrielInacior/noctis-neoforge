@@ -1,5 +1,20 @@
 # Changelog
-
+
+## Spells anywhere: 15 innate powers rebuilt, no-target casting, one damage method (20/12/2026, branch wt/spells)
+
+- **Implemented, the refusal is gone.** `Powers.cast` no longer searches for a target and no longer says "No monsters in sight". Every innate power and every art casts with nothing in view and still does its job where you aim (projectile that bursts on the first wall, ground area at the crosshair, dash, leap, ward, snare rune, summon). When a foe is near the crosshair, aim assist (`SpellKit.assist`, ray-to-box distance with a widening tolerance) picks it.
+- **Implemented, `Innate.java`:** the 15 powers were rewritten with their own shapes. Vampire: Blood Tide (flying crest that pierces and bleeds), Night Rush (9-block dash), Gloom (ground field, shroud mark), Crimson Ward (absorption, lifesteal, knockback pulse), Soul Harvest (14-tick windup, circle, energy per kill). Werewolf: Rending Howl (cone), Pounce (leap, slam on landing), Frost Roar (nova, Slowness 6), Iron Hide (resistance, thorns), Moonquake (telegraph, three shocks). Hunter: Sunburst (projectile ball), Wind Step (blink and silver snare), Inquest (pulse, glowing, mark), Sanctuary (field: allies heal, the unholy burn), Judgment (seal, pillar, burning ground). Details per power in [POWERS](docs/POWERS.md).
+- **Implemented, `SpellKit.java`:** shared server runtime with hard caps (96 delayed tasks, 32 flights, 3 snares and 4 fields per player, 48 fields, 200 particles per tick), flights, snare runes, fields and windups. Cleared on server stop; entries drop when the caster leaves.
+- **Implemented, `Spellcraft.hit(...)` is the one damage method** (`Arts.hurt` and `strike` call it). It applies element rules (holy x2 vs undead and vampires, silver x1.5 vs silver-weak) and combos (bleeding + fire or holy, deep slow + heavy, shroud + blood or shadow; capped at x1.8). Fixes a double mastery on equipped bloodline arts, and area arts no longer hurt the caster's own thralls or townsfolk (`Spellcraft.foe`). `Spellcraft.powerMult(player)` reads an optional hook (`powerHook`, default 1.0; NaN or non-positive falls back to 1; capped at 25) for other mods or later systems.
+- **Implemented, arts with no target:** the eight pact arts that needed one (Blood Puppet, Exsanguinate, Hunter's Mark, Net Launcher, Maul, Rend, Stormcaller, Grapple) and the TARGET, BOLT, LANCE and CHAIN bloodline arts all have a fallback. `tools/spell_table.py` audits the 156 bloodline arts (damage per energy, flags).
+- **Implemented, feel:** new `SpellCue.Style.KICK` (no new payload, registrar unchanged) drives `SpellShake` on the client: camera roll, pitch, yaw and an FOV kick, behind `spellShake` and `spellShakeScale` in the common config.
+- **Implemented, text:** `INFO` of the 15 powers rewritten (en_us, pt_br in `tools/i18n_spells_pt.py`), Guide page "Spells Anywhere" (en and pt_br), the casting rules of `art_casting` corrected.
+- **Implemented, tests:** `SpellTest` inside the required `pactos` test: all 15 powers with no target (energy spent, cooldown kept, particle budget respected), with a zombie, every targetless art, friend filter (tamed wolf, thrall, villager, player, caster), power hook and NaN fallback, combos, queue caps after 100 casts. Preview scene `spells` (`-PnoctisShowcase=spells`) and sheets `docs/gallery/spells-*.png`.
+- **Not touched, by agreement:** base damage growth per level (`Bloodline`, `Web` constants, wt/might), Compass, Map and Atlas (wt/atlas), structures (wt/structures3).
+- **Observed in the preview client:** 32 shots (15 powers with husks, 7 without, 10 arts) rendered with no log errors; the powers read clearly (see the gallery). The art shots with no target are weak frames (projectile already gone, or too small to read); no sound, shake or FOV could be judged from a still.
+- **Not observed:** any of it in play with real input, sound balance, the shake, multiplayer.
+
+
 
 ## pt_BR editorial pass 1, correction: natural gender and fixes from review (20/12/2026, branch wt/ptbr)
 

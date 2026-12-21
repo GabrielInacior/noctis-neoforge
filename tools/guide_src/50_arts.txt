@@ -9,11 +9,33 @@ An art is a power with an energy cost, a cooldown and a Blood Level. Your pact t
 - `V` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same. ¦ `V` usa o espaço de forma. Os comandos `/noctis cast1` a `/noctis cast5` e `/noctis form` fazem o mesmo.
 # Rules ¦ Regras
 - The server checks the cost and the cooldown; a cast that fails tells you why. ¦ O servidor confere o custo e a recarga; um lançamento que falha diz o motivo.
-- Area arts look for up to 16 monsters with line of sight. They exclude friendly guards and do not target other players. ¦ Artes em área procuram até 16 monstros com linha de visão. Excluem guardas aliados e não atingem outros jogadores.
+- No target is needed: an art or power always casts, and with nothing to hit it still does its work where you point ([[spell_craft|Spells Anywhere]]). ¦ Nenhum alvo é necessário: uma arte ou poder sempre é lançado e, sem nada para atingir, ainda faz seu trabalho onde você mira ([[spell_craft|Feitiços em Qualquer Lugar]]).
+- Area arts look for up to 24 foes, nearest first. They never hurt allies, pets, your own thralls, townsfolk or other players. ¦ Artes em área procuram até 24 inimigos, do mais próximo ao mais distante. Nunca ferem aliados, animais de estimação, seus próprios servos, cidadãos ou outros jogadores.
 - Without a bloodline you have no arts: swear an [[oaths|oath]] first. ¦ Sem uma linhagem você não tem artes: faça primeiro um [[oaths|juramento]].
 - Each cast earns [[mastery|mastery]] experience for that art. ¦ Cada lançamento rende experiência de [[mastery|maestria]] para aquela arte.
 - A cost can be lowered by the Lilin passive, by mastery, by the Frugality talent of a form and by accessories. ¦ Um custo pode ser reduzido pela passiva Lilin, pela maestria, pelo talento Frugalidade de uma forma e por acessórios.
 check: signature
+
+@page spell_craft | cat=arts | icon=calice | see=art_casting,art_library,mastery
+title: Spells Anywhere ¦ Feitiços em Qualquer Lugar
+summary: Every art and power casts with nothing in sight; how they grow, combine and shake the screen. ¦ Toda arte e poder é lançado sem nada à vista; como eles crescem, se combinam e sacodem a tela.
+There is no "no target" any more. Cast whenever you like: the spell goes where you point and does something there. ¦ Não existe mais "sem alvo". Lance quando quiser: o feitiço vai aonde você aponta e faz algo ali.
+# With nothing in sight ¦ Com nada à vista
+- A bolt or beam flies to the first wall or its full range and bursts there, hurting whatever stands close. ¦ Um projétil ou raio voa até a primeira parede ou seu alcance máximo e explode ali, ferindo o que estiver perto.
+- A close single-target art lunges forward and rakes what is in reach. A far one flies to the crosshair or leaves a rune on the ground that springs on the first foe to step in. ¦ Uma arte de alvo único e curto alcance avança e rasga o que estiver ao alcance. Uma de longo alcance voa até a mira ou deixa uma runa no chão que se fecha sobre o primeiro inimigo a pisar nela.
+- Waves, dashes, leaps, wards, circles and pillars never needed a target: they land where you aim. ¦ Ondas, investidas, saltos, proteções, círculos e pilares nunca precisaram de alvo: caem onde você mira.
+- If a creature is near the crosshair, the spell finds it: aim assist picks the foe closest to your line of sight, within about seven degrees. ¦ Se uma criatura está perto da mira, o feitiço a encontra: a assistência de mira escolhe o inimigo mais próximo da sua linha de visão, em cerca de sete graus.
+# Power and combos ¦ Poder e combinações
+- Spell damage grows with Blood Level (half a percent a level) and with the Art Power of your [[web_overview|Blood Web]]. Mastery adds its own bonus. ¦ O dano dos feitiços cresce com o Nível de Sangue (meio por cento por nível) e com o Poder de Arte da sua [[web_overview|Teia de Sangue]]. A maestria soma o seu próprio bônus.
+- Holy hits the undead and vampires twice as hard; silver hits vampires and werewolves half again as hard. ¦ O sagrado atinge mortos-vivos e vampiros com o dobro da força; a prata atinge vampiros e lobisomens com metade a mais.
+T| Mark ¦ Marca | Made by ¦ Feita por | Detonated by ¦ Detonada por | Result ¦ Resultado
+R| Bleeding ¦ Sangrando | Blood Tide, Rend, blood arts ¦ Maré de Sangue, Rasgar, artes de sangue | Fire or holy ¦ Fogo ou sagrado | +30% and a burn ¦ +30% e uma queimadura
+R| Frozen ¦ Congelado | Frost Roar, roots, nets ¦ Rugido Gélido, raízes, redes | Heavy, storm, silver or arcane ¦ Pesado, tempestade, prata ou arcano | +35%, the ice shatters ¦ +35%, o gelo se estilhaça
+R| Shrouded ¦ Encoberto | Gloom ¦ Penumbra | Blood or shadow ¦ Sangue ou sombra | +40%, the shroud is spent ¦ +40%, o véu se esgota
+R| Marked ¦ Marcado | Hunter's Mark, Inquest, Hex ¦ Marca do Caçador, Inquérito, Maldição | Anything ¦ Qualquer coisa | +30% ¦ +30%
+# Screen shake ¦ Tremor de tela
+Big spells shake the screen and kick the field of view for players near them. Turn it off or soften it with `spellShake` and `spellShakeScale` in `config/noctis-common.toml`. ¦ Feitiços grandes sacodem a tela e alargam o campo de visão de quem está perto. Desligue ou suavize com `spellShake` e `spellShakeScale` em `config/noctis-common.toml`.
+!tip Soul Harvest, Moonquake and Judgment wind up before they strike: a seal on the ground shows where and how far. Step out of one, or into it. ¦ Colheita de Almas, Terremoto Lunar e Julgamento carregam antes de atacar: um selo no chão mostra onde e até onde. Saia de um deles, ou entre nele.
 
 @page art_library | cat=arts | icon=grimorio | see=art_casting,forms_overview
 title: The Art Library ¦ A Biblioteca de Artes

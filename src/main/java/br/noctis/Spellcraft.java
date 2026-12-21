@@ -276,16 +276,27 @@ final class Spellcraft {
     var look = p.getLookAngle();
     switch (s.shape) {
       case BOLT -> {
+        var aimed = SpellKit.assist(p, look, size);
         for (int i = 0; i < count; i++) {
-          var dir = look.yRot((i - (count - 1) / 2f) * .07f);
+          var dir = aimed.yRot((i - (count - 1) / 2f) * .07f);
           var m = trace(p, dir, size, s, false, hits);
           ArtFx.shot(p, s, dir, traceEnd, i);
+          if (m == null) {
+            // a bolt that finds no one bursts where it lands, on anything standing close
+            SpellKit.impact(l, s.color, traceEnd);
+            for (var x : Arts.around(p, traceEnd, 1.8)) if (!hits.contains(x)) {
+              m = x;
+              break;
+            }
+          }
           if (m != null) hits.add(m);
         }
       }
       case LANCE -> {
-        trace(p, look, size, s, true, hits);
-        ArtFx.line(p, s, traceEnd, look, hits);
+        var aimed = SpellKit.assist(p, look, size);
+        trace(p, aimed, size, s, true, hits);
+        ArtFx.line(p, s, traceEnd, aimed, hits);
+        SpellKit.impact(l, s.color, traceEnd);
       }
       case CONE -> {
         hits.addAll(Bloodline.ahead(p, size, .5));
@@ -313,7 +324,19 @@ final class Spellcraft {
       }
       case CHAIN -> {
         var first = Arts.target(p, 20);
-        if (first == null) return false;
+        if (first == null) {
+          // nothing under the crosshair: the arc strikes where you point and jumps to the nearest foe there
+          var at = Arts.aim(p, 20);
+          SpellCue.send(p, ARC, s, p.getEyePosition(), at, 1);
+          SpellKit.impact(l, s.color, at);
+          var near = Arts.around(p, at, Math.min(size, 5));
+          if (near.isEmpty()) {
+            self(p, s, mod, dur);
+            sound(p, s);
+            return true;
+          }
+          first = near.get(0);
+        }
         LivingEntity cur = first;
         var from = p.getEyePosition();
         for (int i = 0; i < count && cur != null; i++) {
@@ -353,10 +376,12 @@ final class Spellcraft {
       }
       case TARGET -> {
         var m = Arts.target(p, size);
-        if (m == null) return false;
-        SpellCue.send(p,THREAD,s,p.getEyePosition(),m.getEyePosition(),1);
-        ArtFx.target(p, s, m);
-        hits.add(m);
+        if (m == null) reach(p, s, mod, dmg, hits);
+        else {
+          SpellCue.send(p,THREAD,s,p.getEyePosition(),m.getEyePosition(),1);
+          ArtFx.target(p, s, m);
+          hits.add(m);
+        }
       }
       case SELF, FORM -> {
         SpellCue.send(p,CROWN,s,p.position(),p.position(),1);
@@ -385,11 +410,32 @@ final class Spellcraft {
       sound(p, s);
       return true;
     }
-    if (dmg > 0 && hits.isEmpty() && s.shape != Shape.DASH && s.shape != Shape.BLINK && s.shape != Shape.CONE) return false;
     for (var m : hits) strike(p, s, mod, m, dmg);
     self(p, s, mod, dur);
     sound(p, s);
     return true;
+  }
+
+  /**
+   * A single-target spell with nothing under the crosshair. A close one lunges forward and rakes what is in reach; a far one
+   * flies to where you point, strikes what stands there, or else leaves a rune that waits for the first foe (see {@link SpellKit#snare}).
+   */
+  static void reach(ServerPlayer p, Spell s, Mod mod, float dmg, List<LivingEntity> hits) {
+    var l = p.level();
+    if (s.size <= 6) {
+      SpellKit.lunge(p, Math.min(3.2, s.size));
+      var found = SpellKit.cone(p, s.size + 1.2, .35, 1);
+      hits.addAll(found);
+      var eye = p.getEyePosition().add(0, -.4, 0);
+      SpellCue.send(p, SWEEP, s, eye, eye.add(p.getLookAngle()), s.size + 1.2);
+      return;
+    }
+    var at = Arts.aim(p, s.size);
+    SpellCue.send(p, THREAD, s, p.getEyePosition(), at, 1);
+    SpellKit.impact(l, s.color, at);
+    var near = Arts.around(p, at, 2.2);
+    if (!near.isEmpty()) hits.add(near.get(0));
+    else SpellKit.snare(p, at, 3f, 160, s.color, x -> true, x -> strike(p, s, mod, x, dmg));
   }
 
   static void sound(ServerPlayer p, Spell s) {
@@ -430,12 +476,7 @@ final class Spellcraft {
     var l = p.level();
     float amount = dmg;
     if (mod == Mod.SHATTER && slowed(m)) amount *= 1.6f;
-    for (String fx : s.fx) {
-      if (fx.equals("holy") && (m.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || Alchemy.vampire(m))) amount *= 2;
-      if (fx.equals("silver") && Bloodline.silverFoe(m)) amount *= 1.5f;
-    }
-    if (amount > 0) {
-      Arts.hurt(p, m, amount);
+    if (amount > 0 && hit(p, m, amount, element(s))) {
       int steal = 0;
       for (String fx : s.fx) if (fx.startsWith("lifesteal:")) steal = Integer.parseInt(fx.substring(10));
       if (mod == Mod.LEECH) steal += 25;
@@ -749,6 +790,104 @@ final class Spellcraft {
     });
     bus.addListener(Spellcraft::player);
     bus.addListener(Spellcraft::outgoing);
+  }
+
+  // ------------------------------------------------------------------ the one damage path
+
+  /** What a hit is made of. It picks the on-hit multipliers (holy against the undead, silver against the cursed) and the combos. */
+  enum Element { PHYS, BLOOD, SHADOW, FROST, NATURE, STORM, FIRE, HOLY, SILVER, ARCANE }
+
+  /**
+   * Optional hook for the system that grows the player's strength (wt/might): returns a multiplier applied to every spell,
+   * art and innate power the player deals. Null (the default) or a bad value means 1.
+   */
+  static volatile java.util.function.ToDoubleFunction<ServerPlayer> powerHook;
+
+  /** The player's power multiplier from the optional {@link #powerHook}; 1.0 when none is installed. */
+  static float powerMult(ServerPlayer p) {
+    var hook = powerHook;
+    if (hook == null) return 1f;
+    try {
+      double v = hook.applyAsDouble(p);
+      return Double.isFinite(v) && v > 0 ? (float) Math.min(v, 25) : 1f;
+    } catch (RuntimeException e) {
+      return 1f;
+    }
+  }
+
+  /** Spells grow with Blood Level: half a percent a level (+50% at level 100). Blood Web stats are applied by {@link Web#outgoing}. */
+  static float levelMult(ServerPlayer p) {
+    return 1 + .005f * (Web.level(p) - 1);
+  }
+
+  /** Whether a spell may harm this creature: no allies, pets, summons, townsfolk, armour stands or other players. */
+  static boolean foe(ServerPlayer p, LivingEntity t) {
+    if (t == null || !Bloodline.foe(t, p) || t instanceof ArmorStand) return false;
+    if (t instanceof net.minecraft.world.entity.npc.Npc && !(t instanceof Mob m && m.getTarget() == p)) return false;
+    var d = t.getPersistentData();
+    if (d.getLongOr("noctisPuppet", 0) > t.level().getGameTime() && p.getStringUUID().equals(d.getStringOr("noctisPuppetOwner", ""))) return false;
+    return !(t instanceof Minions.Minion m && p.getUUID().equals(m.owner));
+  }
+
+  static final Element[] LINE_ELEMENT = {
+    Element.BLOOD, Element.SHADOW, Element.BLOOD, Element.PHYS, Element.FROST, Element.ARCANE, Element.PHYS, Element.NATURE,
+    Element.HOLY, Element.SILVER, Element.ARCANE, Element.SHADOW, Element.STORM
+  };
+
+  /** The element of a bloodline art: holy and silver and fire by what it does, else by its house. */
+  static Element element(Spell s) {
+    for (String fx : s.fx) if (fx.equals("holy")) return Element.HOLY;
+    for (String fx : s.fx) if (fx.equals("silver")) return Element.SILVER;
+    for (String fx : s.fx) if (fx.equals("burn")) return Element.FIRE;
+    return s.line >= 0 && s.line < LINE_ELEMENT.length ? LINE_ELEMENT[s.line] : Element.PHYS;
+  }
+
+  /** Total multiplier the combos may add to one hit. */
+  static final float COMBO_CAP = 1.8f;
+
+  /**
+   * THE damage method of every art and power. Applies friend/foe filtering, the element's multipliers, the player's level and
+   * the {@link #powerHook}, then the status combos: a bleeding foe hit by fire or light is cauterised (+30%), a frozen or
+   * rooted foe hit by something heavy shatters (+35%), and a foe still shrouded by Gloom takes +40% from blood and shadow.
+   * Returns whether the creature took damage.
+   */
+  static boolean hit(ServerPlayer p, LivingEntity t, float base, Element el) {
+    if (base <= 0 || !t.isAlive() || !foe(p, t)) return false;
+    var l = p.level();
+    long gt = l.getGameTime();
+    float amount = base * levelMult(p) * powerMult(p);
+    switch (el) {
+      case HOLY -> {
+        if (t.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || Alchemy.vampire(t)) amount *= 2;
+      }
+      case SILVER -> {
+        if (Bloodline.silverFoe(t)) amount *= 1.5f;
+      }
+      default -> {}
+    }
+    float combo = 1;
+    var d = t.getPersistentData();
+    if ((el == Element.FIRE || el == Element.HOLY) && d.getLongOr("noctisBleed", 0) > gt) {
+      combo *= 1.3f;
+      d.remove("noctisBleed");
+      t.igniteForSeconds(2);
+      l.sendParticles(ParticleTypes.FLAME, t.getX(), t.getY() + 1, t.getZ(), 10, .25, .4, .25, .04);
+    }
+    var slow = t.getEffect(SLOWNESS);
+    if (slow != null && slow.getAmplifier() >= 3 && (el == Element.PHYS || el == Element.STORM || el == Element.SILVER || el == Element.ARCANE)) {
+      combo *= 1.35f;
+      t.removeEffect(SLOWNESS);
+      l.sendParticles(ParticleTypes.SNOWFLAKE, t.getX(), t.getY() + 1, t.getZ(), 18, .3, .5, .3, .08);
+    }
+    if ((el == Element.BLOOD || el == Element.SHADOW) && d.getLongOr("noctisGloom", 0) > gt) {
+      combo *= 1.4f;
+      d.remove("noctisGloom");
+      l.sendParticles(ParticleTypes.SOUL, t.getX(), t.getY() + 1, t.getZ(), 6, .25, .4, .25, .03);
+    }
+    amount *= Math.min(combo, COMBO_CAP);
+    Web.casting(p);
+    t.invulnerableTime = 0;
+    return t.hurtServer(l, p.damageSources().indirectMagic(p, p), amount);
   }
 
   // ------------------------------------------------------------------ player choices
