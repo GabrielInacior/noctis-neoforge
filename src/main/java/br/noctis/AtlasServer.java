@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,6 +53,8 @@ final class AtlasServer {
       LAST.remove(p.getUUID());
       push(s, p, true);
       sites(s, p);
+      var e = AtlasData.of(s).get(p.getUUID());
+      marks(p, e == null ? new AtlasData.Entry() : e);
     }
   }
 
@@ -59,6 +62,7 @@ final class AtlasServer {
   static void logout(PlayerEvent.PlayerLoggedOutEvent ev) {
     LAST.remove(ev.getEntity().getUUID());
     PROBE.remove(ev.getEntity().getUUID());
+    RATE.remove(ev.getEntity().getUUID());
   }
 
   @SubscribeEvent
@@ -142,7 +146,10 @@ final class AtlasServer {
     int pact = Noctis.get(p, "path");
     if (b != null)
       for (var q : b.quests)
-        if (q.state.live() && quests.size() < 32) quests.add(new AtlasNet.Info(q.id.toString(), Waypoints.group(q, pact).ordinal()));
+        if (q.state.live() && quests.size() < AtlasNet.State.QUESTS) {
+          var o = DialogueQuests.current(q);
+          quests.add(new AtlasNet.Info(q.id.toString(), Waypoints.group(q, pact).ordinal(), DialogueQuests.text(q, "title"), q.state == Quest.State.READY ? T.tr("Return to %s", DialogueQuests.giver(q)) : o == null ? Component.empty() : DialogueQuests.describe(q, o), q.state == Quest.State.READY));
+        }
     return new AtlasNet.State(follows, quests, e.tracked, Waypoints.of(p, false));
   }
 
@@ -176,13 +183,6 @@ final class AtlasServer {
     var data = AtlasData.of(s);
     var e = data.entry(p.getUUID(), s.overworld().getGameTime());
     switch (m.action()) {
-      case AtlasNet.Act.WAYPOINT -> {
-        if (m.dim() < 0 || m.dim() >= Atlas.DIMS || Math.abs(m.x()) > 29_999_999 || Math.abs(m.z()) > 29_999_999) return;
-        e.custom.put(m.dim(), new int[] {m.x(), m.z()});
-      }
-      case AtlasNet.Act.CLEAR -> {
-        if (e.custom.remove(m.dim()) == null) return;
-      }
       case AtlasNet.Act.TRACK -> {
         var uuid = NemesisData.uuid(m.id());
         var rec = uuid == null || !Nemesis.enabled() ? null : Nemesis.data(s).byId.get(uuid);
@@ -209,6 +209,67 @@ final class AtlasServer {
     }
     data.setDirty();
     push(s, p, true);
+  }
+
+  // ------------------------------------------------------------------ waypoints
+
+  /** When each player's current second began and how many changes they asked for in it. */
+  private static final Map<UUID, long[]> RATE = new HashMap<>();
+
+  /** Lets the tests start a fresh second for a player. */
+  static final java.util.function.Consumer<UUID> RATE_RESET = RATE::remove;
+
+  /** Whether this player may ask for one more change now: {@link Marks#PER_SECOND} a second, a window that restarts. */
+  static boolean allow(UUID who, long now) {
+    var r = RATE.computeIfAbsent(who, k -> new long[] {now, 0});
+    if (now - r[0] >= 20 || now < r[0]) {
+      r[0] = now;
+      r[1] = 0;
+    }
+    return ++r[1] <= Marks.PER_SECOND;
+  }
+
+  /** A change to the waypoints, as the client asked. Every field is checked in {@link Marks}; a failed change tells the player why in one line. */
+  static void mark(ServerPlayer p, AtlasNet.MarkAct m) {
+    var s = Quests.server(p);
+    var data = AtlasData.of(s);
+    long now = s.overworld().getGameTime();
+    if (!allow(p.getUUID(), now)) return;
+    var e = data.entry(p.getUUID(), now);
+    Marks.Result r;
+    switch (m.op()) {
+      case AtlasNet.MarkAct.ADD -> r = Marks.add(e.marks, m.name(), m.dim(), m.x(), m.y(), m.z(), m.color(), m.icon());
+      case AtlasNet.MarkAct.HERE -> r = Marks.add(e.marks, m.name(), Atlas.dim(p.level()), p.getBlockX(), p.getBlockY(), p.getBlockZ(), m.color(), m.icon());
+      case AtlasNet.MarkAct.EDIT -> r = Marks.edit(e.marks, m.id(), m.name(), m.color(), m.icon());
+      case AtlasNet.MarkAct.SHOW -> r = Marks.show(e.marks, m.id(), m.shown());
+      case AtlasNet.MarkAct.DELETE -> r = Marks.remove(e.marks, m.id());
+      default -> {
+        return;
+      }
+    }
+    if (r == Marks.Result.OK) {
+      data.setDirty();
+      marks(p, e);
+    } else if (r == Marks.Result.FULL) Noctis.say(p, T.tr("§6You have %s waypoints. Delete one first.", Marks.CAP));
+    else if (r == Marks.Result.CLOSE) Noctis.say(p, T.tr("§6There is a waypoint here already."));
+  }
+
+  /** Sends the whole list of waypoints. */
+  static void marks(ServerPlayer p, AtlasData.Entry e) {
+    AtlasNet.send(p, new AtlasNet.MarkList(java.util.List.copyOf(e.marks)));
+  }
+
+  @SubscribeEvent
+  static void died(net.neoforged.neoforge.event.entity.living.LivingDeathEvent ev) {
+    if (!(ev.getEntity() instanceof ServerPlayer p)) return;
+    var s = Quests.server(p);
+    int dim = Atlas.dim(p.level());
+    if (!Marks.dimOk(dim)) return;
+    var data = AtlasData.of(s);
+    var e = data.entry(p.getUUID(), s.overworld().getGameTime());
+    Marks.death(e.marks, dim, p.getBlockX(), p.getBlockY(), p.getBlockZ());
+    data.setDirty();
+    marks(p, e);
   }
 
   // ------------------------------------------------------------------ discovery

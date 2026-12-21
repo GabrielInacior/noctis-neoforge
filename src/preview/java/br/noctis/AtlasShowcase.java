@@ -16,26 +16,73 @@ import net.minecraft.world.level.GameType;
  * decides the language. Shots: run/screenshots/showcase_atlas_*.png. Never shipped.
  */
 final class AtlasShowcase {
-  static final String Q1 = "11111111-1111-1111-1111-111111111111", Q2 = "22222222-2222-2222-2222-222222222222", Q3 = "33333333-3333-3333-3333-333333333333";
+  static final String Q1 = "11111111-1111-1111-1111-111111111111", Q2 = "22222222-2222-2222-2222-222222222222", Q3 = "33333333-3333-3333-3333-333333333333", Q4 = "44444444-4444-4444-4444-444444444444";
 
   static void view(Minecraft mc, double x, double y, double z, float yaw, float pitch) {
     Showcase.run(mc, p -> p.teleportTo(p.level(), x, y, z, java.util.Set.of(), yaw, pitch, true));
   }
 
+  static int ox0(Minecraft mc) {
+    return (int) mc.player.getX();
+  }
+
+  static int oz0(Minecraft mc) {
+    return (int) mc.player.getZ();
+  }
+
   static AtlasNet.State staged(int ox, int oz) {
     var pts =
         List.of(
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 40, -60, oz + 190, 0xffffd86a, 0, 0, -1, 0, Q1, Component.literal("Hunt"), Component.empty()),
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_AREA, Atlas.OVERWORLD, ox - 160, -60, oz + 90, 0xff8ac0ff, 40, 0, -1, 2, Q2, Component.literal("Supply"), Component.empty()),
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 400, -60, oz - 80, 0xffff9a6a, 0, 0, -1, 3, Q3, Component.literal("Relic"), Component.empty()),
-            new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.I_NEMESIS, Atlas.OVERWORLD, ox + 90, -60, oz + 60, 0xffe0354f, 120, 2, 0, 0, "n1", Component.literal("Vael"), Component.empty()),
-            new Waypoints.Point(Waypoints.Type.DEATH, Atlas.I_DEATH, Atlas.OVERWORLD, ox - 30, -60, oz - 140, 0, 0, 0, -1, 0, "", Component.literal("Where you fell"), Component.empty()));
-    return new AtlasNet.State(List.of(Q1, Q2, Q3), List.of(), "n1", pts);
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 40, -2048, oz + 190, 0xffffd86a, 0, 0, -1, 0, Q1, Component.literal("The Hunt of Greywater"), Component.literal("Kill 4 Fiends")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_AREA, Atlas.OVERWORLD, ox - 160, -2048, oz + 90, 0xff8ac0ff, 40, 0, -1, 2, Q2, Component.literal("Supply for the Wardens"), Component.literal("Search the old mill")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 400, -2048, oz - 80, 0xffff9a6a, 0, 0, -1, 3, Q3, Component.literal("The Lost Relic"), Component.literal("Return to Brother Aldric")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox - 330, -2048, oz - 200, 0xffffd86a, 0, 0, -1, 1, Q4, Component.literal("An Old Debt"), Component.literal("Speak with the ferryman")),
+            new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.I_NEMESIS, Atlas.OVERWORLD, ox + 90, -2048, oz + 60, 0xffe0354f, 120, 2, 0, 0, "n1", Component.literal("Vael"), Component.empty()),
+            new Waypoints.Point(Waypoints.Type.BED, Atlas.I_BED, Atlas.OVERWORLD, ox - 20, -2048, oz - 30, 0, 0, 0, -1, 0, "", Component.literal("Your respawn point"), Component.empty()));
+    var info = List.of(
+        new AtlasNet.Info(Q1, 0, Component.literal("The Hunt of Greywater"), Component.literal("Kill 4 Fiends"), false),
+        new AtlasNet.Info(Q2, 2, Component.literal("Supply for the Wardens"), Component.literal("Search the old mill"), false),
+        new AtlasNet.Info(Q3, 3, Component.literal("The Lost Relic"), Component.literal("Return to Brother Aldric"), true),
+        new AtlasNet.Info(Q4, 1, Component.literal("An Old Debt"), Component.literal("Speak with the ferryman"), false));
+    return new AtlasNet.State(List.of(Q1, Q2, Q3), info, "n1", pts);
   }
 
-  /** The world map in a natural world: the player flies a ring so the terrain is captured, then the screen is opened and photographed. */
-  static void map(Minecraft mc, int time) {
-    mc.options.hideGui = false;
+  /** Waypoints around the spawn for the captures. */
+  static void marks(int ox, int oz) {
+    var l = new java.util.ArrayList<Marks.Mark>();
+    Marks.add(l, "Home", Atlas.OVERWORLD, ox + 60, -2048, oz - 70, 2, 2);
+    Marks.add(l, "Iron vein", Atlas.OVERWORLD, ox + 180, -2048, oz + 140, 5, 3);
+    Marks.add(l, "Wolf den", Atlas.OVERWORLD, ox - 120, -2048, oz + 20, 4, 4);
+    Marks.add(l, "Old oak", Atlas.OVERWORLD, ox + 10, -2048, oz + 110, 3, 5);
+    Marks.add(l, "Treasure", Atlas.OVERWORLD, ox - 220, -2048, oz - 120, 6, 7);
+    Marks.death(l, Atlas.OVERWORLD, ox - 30, -2048, oz - 140);
+    AtlasClient.marks = java.util.List.copyOf(l);
+    AtlasClient.version++;
+  }
+
+  /** The centre of the captured region: the first dry hilly spot in a spiral from the spawn (found on the server at the start of the scene). */
+  static volatile int CX, CZ;
+
+  static void findLand(net.minecraft.server.level.ServerPlayer p) {
+    var level = p.level();
+    for (int r = 0; r <= 12; r++)
+      for (int k = 0; k < Math.max(1, r * 8); k++) {
+        double a = k * Math.PI * 2 / Math.max(1, r * 8);
+        int x = (int) Math.round(Math.cos(a) * r * 128), z = (int) Math.round(Math.sin(a) * r * 128);
+        int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
+        var top = level.getBlockState(new net.minecraft.core.BlockPos(x, h - 1, z));
+        if (h >= 72 && h <= 140 && top.getFluidState().isEmpty()) {
+          CX = x;
+          CZ = z;
+          System.out.println("NOCTIS ATLAS LAND centre " + x + " " + z + " height " + h);
+          return;
+        }
+      }
+    System.out.println("NOCTIS ATLAS LAND none found, using the spawn");
+  }
+
+  /** The player flies a ring so the terrain around the spawn is captured; true once the ring is done at {@code open}. */
+  static int ring(Minecraft mc, int time) {
     if (time == 15)
       Showcase.run(mc, p -> {
         p.setGameMode(GameType.CREATIVE);
@@ -44,75 +91,140 @@ final class AtlasShowcase {
         put(p, "blevel", 17);
         p.getAbilities().flying = true;
         p.onUpdateAbilities();
+        if (Boolean.getBoolean("noctis.normal")) findLand(p);
       });
-    // fly a ring around the spawn so the chunks around it are loaded and captured
     int[][] ring = {{0, 0}, {110, 0}, {200, 80}, {200, 200}, {110, 260}, {0, 250}, {-110, 260}, {-200, 200}, {-200, 80}, {-110, 0}, {0, -110}, {110, -150}, {0, -200}, {-110, -150}, {0, 0}};
     int t0 = 40, gap = 32;
     if (time >= t0 && (time - t0) % gap == 0 && (time - t0) / gap < ring.length) {
       int[] at = ring[(time - t0) / gap];
-      Showcase.run(mc, p -> p.teleportTo(p.level(), at[0] + .5, 150, at[1] + .5, java.util.Set.of(), 30, 10, true));
+      Showcase.run(mc, p -> p.teleportTo(p.level(), CX + at[0] + .5, 190, CZ + at[1] + .5, java.util.Set.of(), 30, 10, true));
     }
     int open = t0 + gap * ring.length + 60;
     if (time == open - 20) {
-      int ox = 0, oz = 0;
-      var st = staged(ox, oz);
-      AtlasClient.state = st;
-      AtlasClient.siteKeys = new long[] {Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "vesper_town"), ox + 120, oz + 40), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "blood_cathedral"), ox - 90, oz + 160), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "moonhowl_circle"), ox + 200, oz - 20), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "hunter_village"), ox - 180, oz - 100)};
-      AtlasClient.siteOwner = new byte[] {1, 1, 2, 4};
-      AtlasClient.version++;
+      int cx = CX, cz = CZ;
+      AtlasClient.state = staged(cx, cz);
+      AtlasClient.siteKeys = new long[] {Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "vesper_town"), cx + 120, cz + 40), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "blood_cathedral"), cx - 90, cz + 160), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "moonhowl_circle"), cx + 200, cz - 20), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "hunter_village"), cx - 180, cz - 100), Atlas.pack(Atlas.OVERWORLD, Atlas.type("minecraft", "village_plains"), cx + 260, cz + 190)};
+      AtlasClient.siteOwner = new byte[] {1, 1, 2, 4, 0};
+      marks(cx, cz);
     }
+    return open;
+  }
+
+  static void view(MapScreen m, float yaw, float pitch, float dist, double x, double z) {
+    m.cam.x = CX + x;
+    m.cam.z = CZ + z;
+    m.cam.yaw = yaw;
+    m.cam.pitch = pitch;
+    m.cam.dist = dist;
+    m.cam.touch();
+  }
+
+  static void size(Minecraft mc, int w, int h, int scale) {
+    org.lwjgl.glfw.GLFW.glfwSetWindowSize(mc.getWindow().handle(), w, h);
+    mc.options.guiScale().set(scale);
+    mc.resizeGui();
+  }
+
+  /** -PnoctisShowcase=atlasmap: the block map with every panel, the editor and the menu, at several GUI scales, in English and Portuguese. */
+  static void map(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    int open = ring(mc, time);
     if (time == open) mc.setScreen(new MapScreen());
-    if (time == open + 5 && mc.screen instanceof MapScreen m) {
-      m.cam.x = 40;
-      m.cam.z = 60;
-      m.cam.yaw = 20;
-      m.cam.pitch = 48;
-      m.cam.dist = 380;
-      m.cam.touch();
+    if (!(mc.screen instanceof MapScreen m)) return;
+    int t = time - open;
+    if (t == 5) {
+      view(m, 20, 48, 380, 40, 60);
+      m.showPanel(MapScreen.P_QUESTS);
     }
-    if (time == open + 80) Showcase.shot(mc, "atlas_map_en");
-    if (time == open + 82 && mc.screen instanceof MapScreen m) {
-      m.cam.pitch = 90;
-      m.cam.yaw = 0;
-      m.cam.touch();
+    if (t == 90) Showcase.shot(mc, "atlas_map_quests");
+    if (t == 92) m.showPanel(MapScreen.P_FILTERS);
+    if (t == 110) Showcase.shot(mc, "atlas_map_filters");
+    if (t == 112) m.showPanel(MapScreen.P_MARKS);
+    if (t == 130) Showcase.shot(mc, "atlas_map_marks");
+    if (t == 132) {
+      m.showPanel(-1);
+      view(m, -35, 34, 240, 90, 50);
     }
-    if (time == open + 100) Showcase.shot(mc, "atlas_map_top");
-    if (time == open + 102 && mc.screen instanceof MapScreen m) {
-      m.cam.pitch = 34;
-      m.cam.dist = 260;
-      m.cam.yaw = -35;
-      m.cam.x = 100;
-      m.cam.z = 50;
-      m.cam.touch();
+    if (t == 170) Showcase.shot(mc, "atlas_map_low_angle");
+    if (t == 172) {
+      view(m, 0, 90, 700, 40, 60);
+      m.bits(AtlasConfig.filters() | 1L << AtlasFilter.GRID);
     }
-    if (time == open + 120) Showcase.shot(mc, "atlas_map_low_angle");
-    if (time == open + 122 && mc.screen instanceof MapScreen m) {
-      m.cam.dist = 520;
-      m.cam.pitch = 52;
-      m.cam.yaw = 20;
-      m.cam.x = 40;
-      m.cam.z = 60;
-      m.cam.touch();
-      m.flat(true);
+    if (t == 200) Showcase.shot(mc, "atlas_map_top_grid");
+    if (t == 202) {
+      m.bits(AtlasFilter.DEFAULT);
+      view(m, 20, 52, 380, 40, 60);
+      m.showPanel(MapScreen.P_LEGEND);
     }
-    if (time == open + 140) Showcase.shot(mc, "atlas_map_flat");
-    if (time == open + 142) {
-      mc.setScreen(null);
+    if (t == 220) Showcase.shot(mc, "atlas_map_legend");
+    if (t == 222) {
+      m.showPanel(MapScreen.P_QUESTS);
+      m.showEditor(0);
+    }
+    if (t == 235) Showcase.shot(mc, "atlas_map_editor");
+    if (t == 237) {
+      mc.setScreen(new MapScreen());
+    }
+    if (t == 245 && mc.screen instanceof MapScreen n) {
+      view(n, 20, 48, 380, 40, 60);
+      n.showMenu(1, 330, 220);
+    }
+    if (t == 260) Showcase.shot(mc, "atlas_map_menu");
+    if (t == 262 && mc.screen instanceof MapScreen n) {
+      n.showMenu(2, 0, 0);
+      n.query("old");
+      mc.setScreen(new MapScreen());
+    }
+    if (t == 270 && mc.screen instanceof MapScreen n) {
+      view(n, 20, 48, 380, 40, 60);
+      n.showPanel(-1);
+      n.query("o");
+    }
+    if (t == 290) Showcase.shot(mc, "atlas_map_search");
+    // other sizes: the smallest and the largest GUI scales of a laptop and of a large monitor
+    if (t == 292) {
+      size(mc, 854, 480, 1);
+    }
+    if (t == 320 && mc.screen instanceof MapScreen n) {
+      view(n, 20, 48, 380, 40, 60);
+      n.query("");
+      n.showPanel(MapScreen.P_FILTERS);
+    }
+    if (t == 345) Showcase.shot(mc, "atlas_map_scale1");
+    if (t == 347) size(mc, 854, 480, 3);
+    if (t == 375) Showcase.shot(mc, "atlas_map_scale3_small_window");
+    if (t == 377) size(mc, 1280, 720, 4);
+    if (t == 405) Showcase.shot(mc, "atlas_map_scale4");
+    if (t == 407) {
+      size(mc, 1280, 720, 3);
       mc.getLanguageManager().setSelected("pt_br");
       mc.options.languageCode = "pt_br";
       mc.reloadResourcePacks();
     }
-    if (time == open + 200) mc.setScreen(new MapScreen());
-    if (time == open + 205 && mc.screen instanceof MapScreen m) {
-      m.cam.x = 40;
-      m.cam.z = 60;
-      m.cam.yaw = 20;
-      m.cam.pitch = 48;
-      m.cam.dist = 380;
-      m.cam.touch();
+    if (t == 470 && !(mc.screen instanceof MapScreen)) mc.setScreen(new MapScreen());
+    if (t == 480 && mc.screen instanceof MapScreen n) {
+      view(n, 20, 48, 380, 40, 60);
+      n.showPanel(MapScreen.P_QUESTS);
     }
-    if (time == open + 280) Showcase.shot(mc, "atlas_map_pt");
-    if (time == open + 285) {
+    if (t == 520) Showcase.shot(mc, "atlas_map_pt_quests");
+    if (t == 522 && mc.screen instanceof MapScreen n) n.showPanel(MapScreen.P_FILTERS);
+    if (t == 540) Showcase.shot(mc, "atlas_map_pt_filters");
+    if (t == 542 && mc.screen instanceof MapScreen n) {
+      n.showPanel(MapScreen.P_MARKS);
+      n.showEditor(2);
+    }
+    if (t == 560) Showcase.shot(mc, "atlas_map_pt_editor");
+    if (t == 565) mc.stop();
+  }
+
+  /** -PnoctisShowcase=atlasbench: the benchmark of the block map (wall clock over counters, vsync off, the same view turning every frame; one pass per quality). */
+  static void bench(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    int open = ring(mc, time);
+    if (time == open) mc.setScreen(new MapScreen());
+    if (time == open + 5 && mc.screen instanceof MapScreen m) view(m, 20, 48, 380, 40, 60);
+    if (time == open + 80) Showcase.shot(mc, "atlas_map_en");
+    if (time == open + 85) {
       var st = MapAtlas.current();
       if (st != null) {
         st.maintain(true);
@@ -124,8 +236,8 @@ final class AtlasShowcase {
       var tiles = MapScreen.sharedTiles();
       System.out.println("NOCTIS ATLAS TILES " + (tiles == null ? "none" : tiles.stats()));
     }
-    if (time == open + 287) mc.setScreen(null);
-    if (time == open + 288) {
+    if (time == open + 87) mc.setScreen(null);
+    if (time == open + 88) {
       // the cost with the map closed and nothing to read: what runs on every client tick
       MapScreen.idle(Long.MAX_VALUE);
       long c0 = System.nanoTime();
@@ -138,16 +250,15 @@ final class AtlasShowcase {
       long dt = System.nanoTime() - c0;
       System.out.println("NOCTIS ATLAS CLOSED resident=" + MapScreen.resident() + " per tick " + (dt / n) + " ns (map capture step and the free check; the sweep every 20th tick included)");
     }
-    // ---- the benchmark: wall clock over counters, vsync off, the same view turning every frame; one pass per quality
-    int b0 = open + 295;
+    int b0 = open + 95;
     if (time == b0) {
       mc.options.enableVsync().set(false);
       mc.options.framerateLimit().set(260);
       mc.setScreen(null);
-      Showcase.run(mc, p -> p.teleportTo(p.level(), 40.5, 150, 60.5, java.util.Set.of(), 20, 30, true));
+      Showcase.run(mc, p -> p.teleportTo(p.level(), CX + 40.5, 190, CZ + 60.5, java.util.Set.of(), 20, 30, true));
     }
     if (time == b0 + 20) benchStart(mc);
-    if (time == b0 + 120) benchReport(mc, "world, compass only");
+    if (time == b0 + 120) benchReport(mc, "world, compass and world markers");
     var qs = AtlasConfig.Quality.values();
     for (int i = 0; i < qs.length; i++) {
       int t = b0 + 130 + i * 260;
@@ -158,14 +269,8 @@ final class AtlasShowcase {
         mc.setScreen(new MapScreen());
         MapScreen.spin = 0f;
       }
-      if (time == t + 5 && mc.screen instanceof MapScreen m) {
-        m.cam.x = 40;
-        m.cam.z = 60;
-        m.cam.pitch = 48;
-        m.cam.dist = 380;
-        m.cam.touch();
-      }
-      if (time == t + 90 && mc.screen instanceof MapScreen m) {
+      if (time == t + 5 && mc.screen instanceof MapScreen m) view(m, 20, 48, 380, 40, 60);
+      if (time == t + 90 && mc.screen instanceof MapScreen) {
         MapScreen.spin = 0.6f;
         benchStart(mc);
       }
@@ -229,6 +334,7 @@ final class AtlasShowcase {
       AtlasClient.siteOwner = new byte[] {1, 1, 2, 4};
       AtlasClient.version++;
     }
+    if (time == 31) marks(ox0(mc), oz0(mc));
     if (time == 60) Showcase.shot(mc, "atlas_compass_a");
     if (time == 62) view(mc, .5, -60, .5, -50, 4);
     if (time == 80) Showcase.shot(mc, "atlas_compass_b");

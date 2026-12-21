@@ -34,6 +34,9 @@ final class CompassHud {
   static String focusText = "", levelText = "";
   static int focusIndex = -1;
   private static final int[] pick = new int[8];
+  /** Waypoints on the strip at most, and the ids already taken while the nearest ones are picked. */
+  static final int MARKS = 4;
+  private static final int[] pickMark = new int[MARKS];
   private static final long[] pickD2 = new long[8];
 
   private static DynamicTexture tex;
@@ -183,9 +186,14 @@ final class CompassHud {
     focusIndex = -1;
     focusText = "";
     var st = AtlasClient.state;
+    // the compass answers to the same switches as the map (the layer switches excepted: turning the markers off on the map keeps the strip)
+    long bits = AtlasConfig.filters() | 1L << AtlasFilter.MARKERS;
     String focus = st.follows().isEmpty() ? "" : st.follows().getFirst();
     for (var pt : st.points()) {
-      if (pt.dim() != d || n >= MAX - 4) continue;
+      if (pt.dim() != d || n >= MAX - 8) continue;
+      if (pt.type() == Waypoints.Type.QUEST && !AtlasFilter.quest(bits, st.follows().contains(pt.id()))) continue;
+      if (pt.type() == Waypoints.Type.NEMESIS && !AtlasFilter.nemesis(bits)) continue;
+      if (pt.type() == Waypoints.Type.BED && !AtlasFilter.personal(bits)) continue;
       int i = n++;
       wx[i] = pt.x() + .5;
       wz[i] = pt.z() + .5;
@@ -211,6 +219,35 @@ final class CompassHud {
         color[i] = CompassMath.withAlpha(color[i], 255 - Math.min(160, age * 12));
       }
     }
+    // the player's waypoints: the nearest few, so a long list never crowds the strip
+    int shownMarks = 0;
+    for (int round = 0; round < MARKS && n < MAX; round++) {
+      Marks.Mark best = null;
+      long bestD = Long.MAX_VALUE;
+      for (var mk : AtlasClient.marks) {
+        if (mk.dim() != d || !(AtlasFilter.mark(bits, mk) || mk.auto() && mk.shown() && AtlasFilter.personal(bits))) continue;
+        boolean taken = false;
+        for (int k = 0; k < shownMarks; k++) if (pickMark[k] == mk.id()) taken = true;
+        if (taken) continue;
+        long dx = mk.x() - px, dz = mk.z() - pz, dd = dx * dx + dz * dz;
+        if (dd < bestD) {
+          bestD = dd;
+          best = mk;
+        }
+      }
+      if (best == null) break;
+      pickMark[shownMarks++] = best.id();
+      int i = n++;
+      wx[i] = best.x() + .5;
+      wz[i] = best.z() + .5;
+      dist[i] = (int) Math.sqrt((double) bestD);
+      icon[i] = best.cell();
+      color[i] = best.argb();
+      edge[i] = false;
+      big[i] = dist[i] < 64;
+      near[i] = 120;
+      far[i] = 1600;
+    }
     int want = Math.min(AtlasConfig.locations(), 8);
     if (want > 0) {
       long[] keys = AtlasClient.siteKeys;
@@ -221,6 +258,8 @@ final class CompassHud {
         long key = keys[pick[k]];
         var place = Atlas.place(Atlas.packType(key));
         if (place == null) continue;
+        int own0 = pick[k] < AtlasClient.siteOwner.length ? AtlasClient.siteOwner[pick[k]] : 0;
+        if (!AtlasFilter.site(bits, place, own0)) continue;
         int i = n++;
         wx[i] = Atlas.packX(key) + .5;
         wz[i] = Atlas.packZ(key) + .5;
@@ -242,9 +281,8 @@ final class CompassHud {
     return switch (t) {
       case QUEST -> 0xffffd86a;
       case NEMESIS -> 0xffe0354f;
-      case DEATH -> 0xffd8d0e0;
       case BED -> 0xff9ccbef;
-      case CUSTOM -> 0xff6fe0c0;
+      case MARK -> 0xff6fe0c0;
       default -> 0xfff0e8d8;
     };
   }

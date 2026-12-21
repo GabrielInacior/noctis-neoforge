@@ -6,6 +6,11 @@ the outline is a dark violet and stays dark under any tint.
 Order of the cells = Atlas.I_* in src/main/java/br/noctis/Atlas.java:
  0 quest diamond  1 area diamond (hollow)  2 town  3 castle  4 crypt  5 lair (Seat of an Elder)  6 dungeon  7 portal  8 camp  9 shrine
  10 ruin  11 Nemesis (crossed blades)  12 death (skull)  13 bed  14 custom waypoint (flag)  15 player arrow  16 edge arrow  17 ring
+ 18 star  19 home  20 pickaxe  21 sword  22 tree  23 gem  24 chest  25 anchor  26 cross  27 drop  28 heart   (the icons a waypoint can have: Marks.ICONS)
+
+and textures/gui/atlas_ui.png: 11 px cells of plain glyphs for the buttons of the map screen (near white, no outline, tinted by the game), in the
+order of MapUi.G_*: eye, eye off, trash, pencil, plus, locate, filter, scroll, search, book, layers, close, cube, flat, rose, check, up, down,
+left, right, pin (hand drawn on a 9 by 9 grid).
 
   python tools/atlas_icons.py            writes both sheets and a preview at build/atlas_icons_preview.png
 """
@@ -143,7 +148,126 @@ def ring(d, s):
     circle(d, .5, .5, .36, s, 0)
 
 
-ICONS = [quest, area, town, castle, crypt, lair, dungeon, portal, camp, shrine, ruin, nemesis, death, bed, flag, player, edge, ring]
+def star(d, s):
+    pts = []
+    for k in range(10):
+        r = .5 if k % 2 == 0 else .21
+        a = -math.pi / 2 + k * math.pi / 5
+        pts.append((.5 + r * math.cos(a), .54 + r * math.sin(a)))
+    poly(d, pts, s)
+
+
+def home(d, s):
+    poly(d, [(.5, .04), (1, .5), (.86, .5), (.86, .96), (.14, .96), (.14, .5), (0, .5)], s)
+    rect(d, .42, .6, .58, .96, s, 0)
+    rect(d, .66, .16, .8, .38, s)
+
+
+def pick(d, s):
+    # the classic pickaxe: a crescent head over a straight handle
+    poly(d, [(0.0, .46), (.08, .22), (.3, .06), (.5, .02), (.7, .06), (.92, .22), (1.0, .46), (.86, .36), (.7, .24), (.5, .2), (.3, .24), (.14, .36)], s)
+    rect(d, .42, .16, .58, .98, s)
+
+
+def sword(d, s):
+    # a sword standing up, turned a quarter of the way round
+    def rot(pts, deg):
+        a = math.radians(deg)
+        return [(.5 + (x - .5) * math.cos(a) - (y - .5) * math.sin(a), .5 + (x - .5) * math.sin(a) + (y - .5) * math.cos(a)) for x, y in pts]
+    blade = [(.5, -.04), (.62, .12), (.62, .62), (.38, .62), (.38, .12)]
+    guard = [(.2, .62), (.8, .62), (.8, .74), (.2, .74)]
+    grip = [(.44, .74), (.56, .74), (.56, .92), (.44, .92)]
+    for part in (blade, guard, grip):
+        poly(d, rot(part, 45), s)
+    circle(d, .15, .85, .1, s)
+
+
+def tree(d, s):
+    poly(d, [(.5, 0), (.86, .38), (.14, .38)], s)
+    poly(d, [(.5, .2), (.96, .68), (.04, .68)], s)
+    rect(d, .42, .66, .58, .98, s)
+
+
+def gem(d, s):
+    poly(d, [(.24, .06), (.76, .06), (1, .36), (.5, .98), (0, .36)], s)
+    poly(d, [(.0, .36), (1, .36), (.96, .4), (.04, .4)], s, 0)
+    poly(d, [(.36, .36), (.5, .12), (.64, .36), (.5, .84)], s, 0)
+
+
+def chest(d, s):
+    poly(d, [(.04, .46), (.04, .26), (.14, .1), (.86, .1), (.96, .26), (.96, .46)], s)
+    rect(d, .04, .54, .96, .96, s)
+    rect(d, .42, .38, .58, .66, s, 0)
+    rect(d, .46, .44, .54, .6, s)
+
+
+def anchor(d, s):
+    circle(d, .5, .14, .12, s)
+    rect(d, .44, .2, .56, .86, s)
+    rect(d, .2, .3, .8, .4, s)
+    poly(d, [(.0, .6), (.12, .6), (.3, .86), (.5, .94), (.7, .86), (.88, .6), (1, .6), (.9, .88), (.5, 1.0), (.1, .88)], s)
+
+
+def cross(d, s):
+    w = .2
+    poly(d, [(.0, .16), (.16, 0), (.5, .34), (.84, 0), (1, .16), (.66, .5), (1, .84), (.84, 1), (.5, .66), (.16, 1), (0, .84), (.34, .5)], s)
+
+
+def drop(d, s):
+    poly(d, [(.5, 0), (.84, .54), (.9, .7), (.5, 1), (.1, .7), (.16, .54)], s)
+    circle(d, .5, .66, .34, s)
+
+
+def heart(d, s):
+    circle(d, .28, .32, .26, s)
+    circle(d, .72, .32, .26, s)
+    poly(d, [(.03, .42), (.97, .42), (.5, .98)], s)
+
+
+ICONS = [quest, area, town, castle, crypt, lair, dungeon, portal, camp, shrine, ruin, nemesis, death, bed, flag, player, edge, ring, star, home, pick, sword, tree, gem, chest, anchor, cross, drop, heart]
+
+
+# ---------------------------------------------------------------- plain glyphs for the buttons of the map screen (no outline)
+# hand drawn on a 9 by 9 grid: X is a pixel
+EYE = ['.........', '.........', '..XXXXX..', '.X..X..X.', 'X..XXX..X', '.X..X..X.', '..XXXXX..', '.........', '.........']
+GLYPH_BITS = {
+    'eye': EYE,
+    'eye_off': ['.........', '......XX.', '..XXXXXX.', '.X..X.X.X', 'X..XXXX.X', '.XXXX.XX.', '.XXXXXX..', 'XX.......', '.........'],
+    'trash': ['...XXX...', 'XXXXXXXXX', '.XXXXXXX.', '.X.X.X.X.', '.X.X.X.X.', '.X.X.X.X.', '.X.X.X.X.', '.XXXXXXX.', '.........'],
+    'pencil': ['......XX.', '.....XXXX', '....XXXX.', '...XXXX..', '..XXXX...', '.XXXX....', 'XXXX.....', 'XXX......', '.........'],
+    'plus': ['...XXX...', '...XXX...', '...XXX...', 'XXXXXXXXX', 'XXXXXXXXX', 'XXXXXXXXX', '...XXX...', '...XXX...', '...XXX...'],
+    'locate': ['....X....', '..XXXXX..', '.X..X..X.', '.X.....X.', 'XX.XXX.XX', '.X.....X.', '.X..X..X.', '..XXXXX..', '....X....'],
+    'filter': ['XXXXXXXXX', 'XXXXXXXXX', '.XXXXXXX.', '..XXXXX..', '...XXX...', '...XXX...', '...XXX...', '...XXX...', '.........'],
+    'scroll': ['.XXXXXXX.', '.X.....X.', '.X.XXX.X.', '.X.....X.', '.X.XXX.X.', '.X.....X.', '.X.XXX.X.', '.X.....X.', '.XXXXXXX.'],
+    'search': ['..XXXX...', '.X....X..', 'X......X.', 'X......X.', 'X......X.', '.X....XX.', '..XXXXXXX', '......XXX', '.......XX'],
+    'book': ['..XXXXX..', '.XX...XX.', '.XX...XX.', '.....XX..', '....XX...', '...XX....', '...XX....', '.........', '...XX....'],
+    'layers': ['....X....', '..XXXXX..', 'XXXXXXXXX', '..XXXXX..', '....X....', '.........', 'X.......X', '.XX...XX.', '...XXX...'],
+    'close': ['XX.....XX', 'XXX...XXX', '.XXX.XXX.', '..XXXXX..', '...XXX...', '..XXXXX..', '.XXX.XXX.', 'XXX...XXX', 'XX.....XX'],
+    'cube': ['....X....', '..XXXXX..', '.XX.X.XX.', 'X.X.X.X.X', 'X..XXX..X', 'X...X...X', '.X..X..X.', '..X.X.X..', '....X....'],
+    'flat': ['XXXXXXXXX', 'X..X..X.X', 'X..X..X.X', 'XXXXXXXXX', 'X..X..X.X', 'X..X..X.X', 'XXXXXXXXX', 'X..X..X.X', 'XXXXXXXXX'],
+    'rose': ['....X....', '...XXX...', '...XXX...', 'XXXXXXXXX', '.XXXXXXX.', '...XXX...', '...XXX...', '....X....', '.........'],
+    'check': ['.........', '........X', '.......XX', 'X.....XX.', 'XX...XX..', '.XX.XX...', '..XXX....', '...X.....', '.........'],
+    'up': ['.........', '.........', '....X....', '...XXX...', '..XXXXX..', '.XXXXXXX.', '.........', '.........', '.........'],
+    'down': ['.........', '.........', '.........', '.XXXXXXX.', '..XXXXX..', '...XXX...', '....X....', '.........', '.........'],
+    'left': ['.........', '.....X...', '....XX...', '...XXX...', '..XXXX...', '...XXX...', '....XX...', '.....X...', '.........'],
+    'right': ['.........', '...X.....', '...XX....', '...XXX...', '...XXXX..', '...XXX...', '...XX....', '...X.....', '.........'],
+    'pin': ['..XXXXX..', '.XXXXXXX.', 'XXX...XXX', 'XXX...XXX', 'XXX...XXX', '.XXXXXXX.', '..XXXXX..', '...XXX...', '....X....'],
+    'flag': ['.X.......', '.XXXXX...', '.XXXXXXX.', '.XXXXXX..', '.XXXX....', '.X.......', '.X.......', '.X.......', 'XXX......'],
+}
+GLYPHS = list(GLYPH_BITS)
+
+
+def glyph_sheet(n=11):
+    img = Image.new('RGBA', (n * len(GLYPHS), n), (0, 0, 0, 0))
+    px = img.load()
+    for i, name in enumerate(GLYPHS):
+        rows = GLYPH_BITS[name]
+        assert len(rows) == 9 and all(len(r) == 9 for r in rows), name
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                if c == 'X':
+                    px[i * n + x + 1, y + 1] = FILL
+    return img
 
 
 def sheet(n):
@@ -179,7 +303,11 @@ def main():
     small, big = sheet(9), sheet(15)
     small.save(OUT / 'atlas_small.png', optimize=True)
     big.save(OUT / 'atlas_big.png', optimize=True)
-    prev = Image.new('RGBA', (big.width * 4, big.height * 4 + small.height * 4 + 12), (30, 24, 34, 255))
+    ui = glyph_sheet()
+    ui.save(OUT / 'atlas_ui.png', optimize=True)
+    prev = Image.new('RGBA', (big.width * 4, big.height * 4 + small.height * 4 + ui.height * 4 + 24), (30, 24, 34, 255))
+    u4 = ui.resize((ui.width * 4, ui.height * 4), Image.NEAREST)
+    prev.paste(u4, (0, big.height * 4 + small.height * 4 + 24), u4)
     prev.paste(big.resize((big.width * 4, big.height * 4), Image.NEAREST), (0, 0), big.resize((big.width * 4, big.height * 4), Image.NEAREST))
     sm = small.resize((small.width * 4, small.height * 4), Image.NEAREST)
     prev.paste(sm, (0, big.height * 4 + 12), sm)

@@ -23,6 +23,8 @@ import org.lwjgl.glfw.GLFW;
 public final class AtlasMod {
   static final KeyMapping COMPASS = new KeyMapping("key.noctis.compass", GLFW.GLFW_KEY_O, NoctisClient.CATEGORY);
   static final KeyMapping MAP = new KeyMapping("key.noctis.map", GLFW.GLFW_KEY_M, NoctisClient.CATEGORY);
+  /** Drops a waypoint where the player stands (in the world and on the map screen). */
+  static final KeyMapping MARK = new KeyMapping("key.noctis.waypoint", GLFW.GLFW_KEY_B, NoctisClient.CATEGORY);
 
   public AtlasMod(IEventBus bus, ModContainer container) {
     container.registerConfig(ModConfig.Type.CLIENT, AtlasConfig.SPEC, "noctis-atlas.toml");
@@ -38,10 +40,12 @@ public final class AtlasMod {
   static void keys(RegisterKeyMappingsEvent e) {
     e.register(COMPASS);
     e.register(MAP);
+    e.register(MARK);
   }
 
   static void layers(RegisterGuiLayersEvent e) {
     e.registerAboveAll(Identifier.fromNamespaceAndPath("noctis", "atlas_compass"), CompassHud::draw);
+    e.registerAboveAll(Identifier.fromNamespaceAndPath("noctis", "atlas_world_marks"), WorldMarks::draw);
   }
 
   static void pip(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent e) {
@@ -50,10 +54,12 @@ public final class AtlasMod {
 
   static void pipelines(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent e) {
     e.registerPipeline(MapRenderer.PIPELINE);
+    e.registerPipeline(MapRenderer.WATER);
   }
 
   static void out(ClientPlayerNetworkEvent.LoggingOut e) {
     CompassHud.reset();
+    WorldMarks.reset();
     if (MapScreen.resident()) MapScreen.idle(Long.MAX_VALUE);
   }
 
@@ -64,6 +70,11 @@ public final class AtlasMod {
       if (mc.player == null || mc.level == null || mc.screen != null) continue;
       if (Atlas.dim(mc.level) >= Atlas.HALL) mc.player.sendOverlayMessage(T.tr("The Hall of Oaths is on no map."));
       else mc.setScreen(new MapScreen());
+    }
+    while (MARK.consumeClick()) {
+      if (mc.player == null || mc.level == null || mc.screen != null) continue;
+      if (Atlas.dim(mc.level) >= Atlas.HALL) mc.player.sendOverlayMessage(T.tr("The Hall of Oaths is on no map."));
+      else AtlasClient.ask(AtlasNet.MarkAct.here("", 0, 0));
     }
     while (COMPASS.consumeClick()) {
       if (mc.player == null || mc.screen != null) continue;

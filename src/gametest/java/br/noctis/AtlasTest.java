@@ -47,6 +47,7 @@ final class AtlasTest {
       server(test);
       payloads(test);
       discovery();
+      filters();
       settings();
       AtlasCompassTest.run();
       AtlasMapTest.run(test);
@@ -128,9 +129,11 @@ final class AtlasTest {
     // save and load
     e.discover(Atlas.pack(0, 3, 5, 6));
     e.tracked = "tracked";
-    e.custom.put(Atlas.NETHER, new int[] {100, -200});
+    Marks.add(e.marks, "Camp", Atlas.NETHER, 100, 70, -200, 3, 4);
+    Marks.death(e.marks, Atlas.OVERWORLD, 5, 64, 6);
     var back = AtlasData.Entry.load(e.save());
-    check(back.follow.equals(e.follow) && back.seen.equals(e.seen) && back.found.contains(Atlas.pack(0, 3, 5, 6)) && back.tracked.equals("tracked") && back.custom.get(Atlas.NETHER)[1] == -200, "The Atlas file survives a save");
+    check(back.follow.equals(e.follow) && back.seen.equals(e.seen) && back.found.contains(Atlas.pack(0, 3, 5, 6)) && back.tracked.equals("tracked"), "The Atlas file survives a save");
+    check(back.marks.equals(e.marks) && back.marks.size() == 2 && back.marks.get(0).name().equals("Camp") && back.marks.get(1).auto(), "The waypoints survive a save");
     var damaged = AtlasData.Entry.load(new net.minecraft.nbt.CompoundTag());
     check(damaged.follow.isEmpty() && damaged.found.isEmpty() && damaged.tracked.isEmpty(), "A damaged Atlas file reads as a fresh one");
     check(!e.discover(Atlas.pack(0, 3, 5, 6)), "A place is discovered once");
@@ -199,15 +202,10 @@ final class AtlasTest {
     b.state = State.COMPLETED;
     AtlasServer.sync(s, p, e);
     check(!e.isFollowed(b.id.toString()), "A finished quest is no longer followed");
-    // death, bed, custom waypoint
-    p.setLastDeathLocation(java.util.Optional.of(net.minecraft.core.GlobalPos.of(p.level().dimension(), new net.minecraft.core.BlockPos(7, 70, -9))));
-    e.custom.put(Atlas.OVERWORLD, new int[] {50, 60});
-    boolean death = false, custom = false;
-    for (var m : Waypoints.of(p, false)) {
-      if (m.type() == Waypoints.Type.DEATH && m.x() == 7 && m.y() == 70 && m.z() == -9) death = true;
-      if (m.type() == Waypoints.Type.CUSTOM && m.x() == 50 && m.z() == 60 && m.y() == -1) custom = true;
-    }
-    check(death && custom, "The death site and the custom waypoint are markers");
+    // the quests that are live but not followed come with the query too (the map lists them), the followed ones first
+    int questPoints = 0;
+    for (var m : Waypoints.of(p, false)) if (m.type() == Waypoints.Type.QUEST) questPoints++;
+    check(questPoints <= e.follow.size() + Waypoints.MORE, "The query holds the followed quests and a bounded number of the others: " + questPoints);
     // a discovered place with its owner
     long key = Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "vesper_town"), 300, 400);
     e.discover(key);
@@ -244,14 +242,54 @@ final class AtlasTest {
       n.state = NemesisData.State.DEAD;
       check(AtlasNemesis.marker(s, p, n.id.toString()) == null, "A dead Nemesis has no marker");
     }
-    // custom waypoint through the wire rules
-    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.WAYPOINT, "", Atlas.NETHER, 12, 34));
-    check(e.custom.containsKey(Atlas.NETHER) && e.custom.get(Atlas.NETHER)[0] == 12, "A waypoint can be set");
-    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.WAYPOINT, "", 99, 12, 34));
-    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.WAYPOINT, "", Atlas.END, Integer.MAX_VALUE, 0));
-    check(!e.custom.containsKey(99) && !e.custom.containsKey(Atlas.END), "A waypoint outside the world is refused");
-    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.CLEAR, "", Atlas.NETHER, 0, 0));
-    check(!e.custom.containsKey(Atlas.NETHER), "A waypoint can be cleared");
+    waypoints(s, p, e);
+  }
+
+  /** The player's waypoints through the wire rules: add, here, edit, hide, delete, the cap, the distance rule, the rate limit, the death mark. */
+  static void waypoints(net.minecraft.server.MinecraftServer s, ServerPlayer p, AtlasData.Entry e) {
+    e.marks.clear();
+    AtlasServer.mark(p, AtlasNet.MarkAct.add(Atlas.NETHER, 12, 70, 34, "  Base\u00a7c camp  ", 2, 3));
+    check(e.marks.size() == 1 && e.marks.get(0).name().equals("Basec camp") && e.marks.get(0).dim() == Atlas.NETHER && e.marks.get(0).y() == 70, "A waypoint can be set, and its name is cleaned: " + e.marks);
+    AtlasServer.mark(p, AtlasNet.MarkAct.add(99, 12, 70, 34, "x", 0, 0));
+    AtlasServer.mark(p, AtlasNet.MarkAct.add(Atlas.END, Integer.MAX_VALUE, 70, 0, "x", 0, 0));
+    AtlasServer.mark(p, AtlasNet.MarkAct.add(Atlas.END, 5, 70, 0, "x", 99, 0));
+    AtlasServer.mark(p, AtlasNet.MarkAct.add(Atlas.HALL, 5, 70, 0, "x", 0, 0));
+    check(e.marks.size() == 1, "A waypoint outside the world, with a wrong colour, or in the Hall is refused: " + e.marks.size());
+    AtlasServer.mark(p, AtlasNet.MarkAct.add(Atlas.NETHER, 14, 70, 35, "near", 0, 0));
+    check(e.marks.size() == 1, "A second waypoint within three blocks is refused");
+    AtlasServer.RATE_RESET.accept(p.getUUID());
+    int id = e.marks.get(0).id();
+    AtlasServer.mark(p, AtlasNet.MarkAct.edit(id, "Home", 5, 2));
+    check(e.marks.get(0).name().equals("Home") && e.marks.get(0).color() == 5 && e.marks.get(0).icon() == 2, "A waypoint can be renamed, recoloured and given another icon");
+    AtlasServer.mark(p, AtlasNet.MarkAct.show(id, false));
+    check(!e.marks.get(0).shown(), "A waypoint can be hidden");
+    AtlasServer.mark(p, AtlasNet.MarkAct.here("", 0, 0));
+    var here = Marks.find(e.marks, id + 1);
+    check(here != null && here.x() == p.getBlockX() && here.z() == p.getBlockZ() && here.dim() == Atlas.dim(p.level()) && here.name().isEmpty(), "The key drops a waypoint where the player stands, from the server's own position");
+    AtlasServer.mark(p, AtlasNet.MarkAct.delete(id));
+    check(Marks.find(e.marks, id) == null && e.marks.size() == 1, "A waypoint can be deleted");
+    AtlasServer.mark(p, AtlasNet.MarkAct.delete(12345));
+    check(e.marks.size() == 1, "Deleting a waypoint that does not exist changes nothing");
+    // the cap and the rate
+    e.marks.clear();
+    AtlasServer.RATE_RESET.accept(p.getUUID());
+    int accepted = 0;
+    for (int i = 0; i < 30; i++) {
+      int before = e.marks.size();
+      AtlasServer.mark(p, AtlasNet.MarkAct.add(Atlas.OVERWORLD, i * 10, 64, 0, "m" + i, 0, 0));
+      if (e.marks.size() > before) accepted++;
+    }
+    check(accepted == Marks.PER_SECOND, "A player may change " + Marks.PER_SECOND + " waypoints in a second, not more: " + accepted);
+    var list = new ArrayList<Marks.Mark>();
+    for (int i = 0; i < Marks.CAP; i++) Marks.add(list, "w" + i, Atlas.OVERWORLD, i * 10, 64, 0, 0, 0);
+    check(list.size() == Marks.CAP && Marks.add(list, "over", Atlas.OVERWORLD, 5000, 64, 5000, 0, 0) == Marks.Result.FULL, "The waypoints stop at " + Marks.CAP);
+    // the death mark replaces the last one and keeps the player's choice to hide it
+    Marks.death(list, Atlas.OVERWORLD, 7, 70, -9);
+    Marks.death(list, Atlas.OVERWORLD, 8, 71, -10);
+    int autos = 0;
+    for (var m : list) if (m.auto()) autos++;
+    check(autos == 1 && list.size() <= Marks.CAP && list.getLast().x() == 8, "There is one death mark, the last one, and it never pushes the list over the cap: " + autos + " " + list.size());
+    e.marks.clear();
   }
 
   // ------------------------------------------------------------------ the payloads
@@ -264,7 +302,7 @@ final class AtlasTest {
     var pts = List.of(
         new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_AREA, 4, -300, -1, 77, 0, 40, 0, 3, 2, "0123456789abcdef0123456789abcdef", T.tr("Title"), T.tr("Travel to %s, %s", 1, 2)),
         new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.I_NEMESIS, 0, 5, 64, -5, 0xffc0283c, 280, 9, 2, 1, "n", net.minecraft.network.chat.Component.literal("Vael"), net.minecraft.network.chat.Component.empty()));
-    var st = new AtlasNet.State(List.of("a", "b"), List.of(new AtlasNet.Info("a", 1), new AtlasNet.Info("b", 3)), "tracked", pts);
+    var st = new AtlasNet.State(List.of("a", "b"), List.of(new AtlasNet.Info("a", 1), new AtlasNet.Info("b", 3, net.minecraft.network.chat.Component.literal("Hunt the Beast"), net.minecraft.network.chat.Component.literal("Kill 3"), true)), "tracked", pts);
     var b = buf(test);
     AtlasNet.State.CODEC.encode(b, st);
     var back = AtlasNet.State.CODEC.decode(b);
@@ -282,15 +320,54 @@ final class AtlasTest {
     AtlasNet.Found.CODEC.encode(b3, new AtlasNet.Found(keys[1], 4));
     check(AtlasNet.Found.CODEC.decode(b3).equals(new AtlasNet.Found(keys[1], 4)), "The discovery payload survives the wire");
     var b4 = buf(test);
-    var act = new AtlasNet.Act(AtlasNet.Act.WAYPOINT, "id", 3, -5, 6);
+    var act = new AtlasNet.Act(AtlasNet.Act.FOLLOW, "id", 3, -5, 6);
     AtlasNet.Act.CODEC.encode(b4, act);
     check(AtlasNet.Act.CODEC.decode(b4).equals(act), "The request payload survives the wire");
+    var marks = new ArrayList<Marks.Mark>();
+    Marks.add(marks, "Camp \u00e9", Atlas.GEHENA, -30000000 + 5, 33, 29999990, 11, 11);
+    Marks.death(marks, Atlas.NETHER, 1, -64, 2);
+    var b6 = buf(test);
+    AtlasNet.MarkList.CODEC.encode(b6, new AtlasNet.MarkList(marks));
+    check(AtlasNet.MarkList.CODEC.decode(b6).marks().equals(marks) && b6.readableBytes() == 0, "The waypoint list survives the wire");
+    for (var m : List.of(AtlasNet.MarkAct.add(1, -5, 64, 9, "A b", 3, 4), AtlasNet.MarkAct.here("", 0, 0), AtlasNet.MarkAct.edit(9, "Z", 1, 2), AtlasNet.MarkAct.show(4, false), AtlasNet.MarkAct.delete(7))) {
+      var b7 = buf(test);
+      AtlasNet.MarkAct.CODEC.encode(b7, m);
+      check(AtlasNet.MarkAct.CODEC.decode(b7).equals(m) && b7.readableBytes() == 0, "A waypoint request survives the wire: " + m.op());
+    }
     // a hostile list is cut at its cap and never throws
     var big = new ArrayList<Waypoints.Point>();
     for (int i = 0; i < 100; i++) big.add(pts.get(0));
     var b5 = buf(test);
     AtlasNet.State.CODEC.encode(b5, new AtlasNet.State(List.of(), List.of(), "", big));
     check(AtlasNet.State.CODEC.decode(b5).points().size() == AtlasNet.State.MAX, "A marker list is cut at its cap");
+  }
+
+  // ------------------------------------------------------------------ filters
+
+  static void filters() {
+    long d = AtlasFilter.DEFAULT;
+    check(AtlasFilter.changed(d) == 0 && AtlasFilter.on(d, AtlasFilter.TERRAIN) && AtlasFilter.on(d, AtlasFilter.MARKS) && !AtlasFilter.on(d, AtlasFilter.GRID) && !AtlasFilter.on(d, AtlasFilter.QUESTS_ALL), "The default filters show the world and the player's things, not the grid");
+    var town = Atlas.place(Atlas.type("noctis", "vesper_town"));
+    var vanilla = Atlas.place(Atlas.type("minecraft", "village_plains"));
+    check(town != null && vanilla != null && AtlasFilter.site(d, town, 0) && AtlasFilter.site(d, vanilla, 0), "By default a town and a vanilla village pass");
+    check(AtlasFilter.catOf(vanilla) == AtlasFilter.Cat.WORLD && AtlasFilter.catOf(town) == AtlasFilter.Cat.TOWNS, "A vanilla structure is 'other places' and a town is a town");
+    check(!AtlasFilter.site(AtlasFilter.flip(d, AtlasFilter.TOWNS), town, 0) && AtlasFilter.site(AtlasFilter.flip(d, AtlasFilter.TOWNS), vanilla, 0), "Turning towns off hides the town only");
+    check(AtlasFilter.changed(AtlasFilter.flip(d, AtlasFilter.TOWNS)) == 1, "One switch off counts as one change");
+    for (int f = 0; f < Denizens.FACTIONS.length; f++) {
+      int r = AtlasFilter.realmOf(f + 1);
+      check(r >= 0 && r <= 2, "Every faction belongs to one of the three realms: " + f);
+      check(!AtlasFilter.site(AtlasFilter.flip(d, AtlasFilter.VAMPIRE + r), town, f + 1), "Turning a realm off hides the places of its houses: " + f);
+    }
+    check(AtlasFilter.realmOf(0) == -1 && AtlasFilter.realmOf(999) == -1, "A place nobody holds belongs to no realm");
+    var mark = new Marks.Mark(1, "x", 0, 0, 64, 0, 4, 0, true, false);
+    check(AtlasFilter.mark(d, mark) && !AtlasFilter.mark(AtlasFilter.flip(d, AtlasFilter.COLOR0 + 4), mark) && AtlasFilter.mark(AtlasFilter.flip(d, AtlasFilter.COLOR0 + 3), mark), "A waypoint colour can be switched off on its own");
+    check(!AtlasFilter.mark(d, mark.shown(false)) && !AtlasFilter.mark(AtlasFilter.flip(d, AtlasFilter.MARKS), mark), "A hidden waypoint and the waypoint switch hide waypoints");
+    check(AtlasFilter.quest(d, true) && !AtlasFilter.quest(d, false) && AtlasFilter.quest(AtlasFilter.flip(d, AtlasFilter.QUESTS_ALL), false), "Quests: the followed ones, or all of them");
+    check(AtlasFilter.name("", "Anything") && AtlasFilter.name("ivor col", "The Ivory Colossus") && !AtlasFilter.name("ivor zz", "The Ivory Colossus") && AtlasFilter.name("  VAEL ", "Vael"), "The name search takes every word, in any case");
+    check(AtlasFilter.DEFAULT >>> 36 == 0, "The filter word uses no bit past the colours");
+    long all = 0;
+    for (var c : AtlasFilter.Cat.values()) all |= 1L << c.bit();
+    check(Long.bitCount(all) == AtlasFilter.Cat.values().length, "Every kind of place has a switch of its own");
   }
 
   // ------------------------------------------------------------------ discovery

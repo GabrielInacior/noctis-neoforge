@@ -21,14 +21,14 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * The payloads of the Atlas, in their own class and their own registrar so the central Ledger registrar is not touched (docs/ATLAS.md
  * section 5). The server sends {@link State} (the markers that move and what is followed, about once a second and only when it changed),
  * {@link Sites} (the discovered places, compact) and {@link Found} (one discovery); the client answers with {@link Act}. The client
- * never sends a position the server would take as a fact: a custom waypoint is its own, and a tracked Nemesis is checked against the
+ * never sends a position the server would take as a fact: a waypoint is checked field by field ({@link Marks}), and a tracked Nemesis is checked against the
  * book of the player who asked.
  */
 @EventBusSubscriber(modid = "noctis")
 final class AtlasNet {
   private AtlasNet() {}
 
-  static final String VERSION = "1";
+  static final String VERSION = "2";
 
   private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> tid(String path) {
     return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("noctis", path));
@@ -42,14 +42,21 @@ final class AtlasNet {
     return ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b);
   }
 
-  /** A live quest and its group ({@link Atlas.Group} ordinal), so the Journal can list them by kind. */
-  record Info(String id, int group) {}
+  /**
+   * A live quest: its group ({@link Atlas.Group} ordinal), its title, what to do now and whether it is ready to hand in, so the Journal and the side
+   * panel of the map can list them without opening the Journal.
+   */
+  record Info(String id, int group, Component title, Component sub, boolean ready) {
+    Info(String id, int group) {
+      this(id, group, Component.empty(), Component.empty(), false);
+    }
+  }
 
   /** Followed quest ids (the first is the focus), the group of every live quest, the tracked Nemesis ("" for none) and the markers that are not places. */
   record State(List<String> follows, List<Info> quests, String tracked, List<Point> points) implements CustomPacketPayload {
     static final Type<State> TYPE = tid("atlas_state");
     static final StreamCodec<RegistryFriendlyByteBuf, State> CODEC = StreamCodec.of(State::write, State::read);
-    static final int MAX = 64;
+    static final int MAX = 64, QUESTS = 24;
 
     static State none() {
       return new State(List.of(), List.of(), "", List.of());
@@ -62,6 +69,9 @@ final class AtlasNet {
       for (var q : s.quests) {
         b.writeUtf(q.id(), 40);
         b.writeByte(q.group());
+        text(b, q.title());
+        text(b, q.sub());
+        b.writeBoolean(q.ready());
       }
       b.writeUtf(s.tracked, 40);
       b.writeVarInt(s.points.size());
@@ -87,9 +97,9 @@ final class AtlasNet {
       int fn = Math.min(AtlasData.FOLLOW, b.readVarInt());
       var follows = new ArrayList<String>();
       for (int i = 0; i < fn; i++) follows.add(b.readUtf(40));
-      int qn = Math.min(32, b.readVarInt());
+      int qn = Math.min(QUESTS, b.readVarInt());
       var quests = new ArrayList<Info>();
-      for (int i = 0; i < qn; i++) quests.add(new Info(b.readUtf(40), b.readByte()));
+      for (int i = 0; i < qn; i++) quests.add(new Info(b.readUtf(40), b.readByte(), text(b), text(b), b.readBoolean()));
       String tracked = b.readUtf(40);
       int n = Math.min(MAX, b.readVarInt());
       var points = new ArrayList<Point>();
@@ -161,9 +171,93 @@ final class AtlasNet {
     }
   }
 
-  /** What the player asks: a custom waypoint at a place (or none), to track or stop tracking a Nemesis, or the full list of places again. */
+  /** The player's waypoints, the whole list (at most {@link Marks#CAP}), sent when they change and at login. */
+  record MarkList(List<Marks.Mark> marks) implements CustomPacketPayload {
+    static final Type<MarkList> TYPE = tid("atlas_marks");
+    static final StreamCodec<ByteBuf, MarkList> CODEC =
+        StreamCodec.of(
+            (b, l) -> {
+              ByteBufCodecs.VAR_INT.encode(b, l.marks.size());
+              for (var m : l.marks) {
+                ByteBufCodecs.VAR_INT.encode(b, m.id());
+                ByteBufCodecs.stringUtf8(Marks.NAME * 4).encode(b, m.name());
+                b.writeByte(m.dim());
+                b.writeInt(m.x());
+                ByteBufCodecs.VAR_INT.encode(b, m.y() + 2048);
+                b.writeInt(m.z());
+                b.writeByte(m.color());
+                b.writeByte(m.icon());
+                b.writeByte((m.shown() ? 1 : 0) | (m.auto() ? 2 : 0));
+              }
+            },
+            b -> {
+              int n = Math.min(Marks.CAP, ByteBufCodecs.VAR_INT.decode(b));
+              var out = new ArrayList<Marks.Mark>();
+              for (int i = 0; i < n; i++) {
+                int id = ByteBufCodecs.VAR_INT.decode(b);
+                String name = ByteBufCodecs.stringUtf8(Marks.NAME * 4).decode(b);
+                int dim = b.readByte(), x = b.readInt(), y = ByteBufCodecs.VAR_INT.decode(b) - 2048, z = b.readInt(), color = b.readByte(), icon = b.readByte(), flags = b.readByte();
+                out.add(new Marks.Mark(id, name, dim, x, y, z, color, icon, (flags & 1) != 0, (flags & 2) != 0));
+              }
+              return new MarkList(out);
+            });
+
+    public Type<MarkList> type() {
+      return TYPE;
+    }
+  }
+
+  /**
+   * What the player asks to change in the waypoints: {@code ADD} at a position the client names, {@code HERE} at the player's own place (the
+   * server reads it), {@code EDIT} the name, colour and icon, {@code SHOW} to hide or show, {@code DELETE}. The server checks every field.
+   */
+  record MarkAct(int op, int id, int dim, int x, int y, int z, String name, int color, int icon, boolean shown) implements CustomPacketPayload {
+    static final int ADD = 0, HERE = 1, EDIT = 2, SHOW = 3, DELETE = 4;
+    static final Type<MarkAct> TYPE = tid("atlas_mark_act");
+    static final StreamCodec<ByteBuf, MarkAct> CODEC =
+        StreamCodec.of(
+            (b, m) -> {
+              b.writeByte(m.op);
+              ByteBufCodecs.VAR_INT.encode(b, m.id);
+              b.writeByte(m.dim);
+              b.writeInt(m.x);
+              ByteBufCodecs.VAR_INT.encode(b, m.y + 2048);
+              b.writeInt(m.z);
+              ByteBufCodecs.stringUtf8(Marks.NAME * 4).encode(b, m.name);
+              b.writeByte(m.color);
+              b.writeByte(m.icon);
+              b.writeBoolean(m.shown);
+            },
+            b -> new MarkAct(b.readByte(), ByteBufCodecs.VAR_INT.decode(b), b.readByte(), b.readInt(), ByteBufCodecs.VAR_INT.decode(b) - 2048, b.readInt(), ByteBufCodecs.stringUtf8(Marks.NAME * 4).decode(b), b.readByte(), b.readByte(), b.readBoolean()));
+
+    static MarkAct add(int dim, int x, int y, int z, String name, int color, int icon) {
+      return new MarkAct(ADD, 0, dim, x, y, z, name, color, icon, true);
+    }
+
+    static MarkAct here(String name, int color, int icon) {
+      return new MarkAct(HERE, 0, 0, 0, 0, 0, name, color, icon, true);
+    }
+
+    static MarkAct edit(int id, String name, int color, int icon) {
+      return new MarkAct(EDIT, id, 0, 0, 0, 0, name, color, icon, true);
+    }
+
+    static MarkAct show(int id, boolean on) {
+      return new MarkAct(SHOW, id, 0, 0, 0, 0, "", 0, 0, on);
+    }
+
+    static MarkAct delete(int id) {
+      return new MarkAct(DELETE, id, 0, 0, 0, 0, "", 0, 0, true);
+    }
+
+    public Type<MarkAct> type() {
+      return TYPE;
+    }
+  }
+
+  /** What the player asks: to track or stop tracking a Nemesis, to follow a quest, or the full list of places again. */
   record Act(int action, String id, int dim, int x, int z) implements CustomPacketPayload {
-    static final int WAYPOINT = 0, CLEAR = 1, TRACK = 2, UNTRACK = 3, SITES = 4, FOLLOW = 5;
+    static final int TRACK = 2, UNTRACK = 3, SITES = 4, FOLLOW = 5;
     static final Type<Act> TYPE = tid("atlas_act");
     static final StreamCodec<ByteBuf, Act> CODEC =
         StreamCodec.composite(
@@ -177,8 +271,10 @@ final class AtlasNet {
   @SubscribeEvent
   static void register(RegisterPayloadHandlersEvent e) {
     var r = e.registrar(VERSION);
-    r.playToClient(State.TYPE, State.CODEC).playToClient(Sites.TYPE, Sites.CODEC).playToClient(Found.TYPE, Found.CODEC).playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> {
+    r.playToClient(State.TYPE, State.CODEC).playToClient(Sites.TYPE, Sites.CODEC).playToClient(Found.TYPE, Found.CODEC).playToClient(MarkList.TYPE, MarkList.CODEC).playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> {
       if (ctx.player() instanceof ServerPlayer p) AtlasServer.act(p, msg);
+    }).playToServer(MarkAct.TYPE, MarkAct.CODEC, (msg, ctx) -> {
+      if (ctx.player() instanceof ServerPlayer p) AtlasServer.mark(p, msg);
     });
   }
 

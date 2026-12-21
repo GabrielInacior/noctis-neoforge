@@ -17,8 +17,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
- * What the Atlas keeps for each player (docs/ATLAS.md): the quests followed, the places discovered, the Nemesis being tracked and one
- * custom waypoint per dimension. Stored with the overworld as {@code noctis:atlas}. Server thread only, bounded, and every saved field has a
+ * What the Atlas keeps for each player (docs/ATLAS.md): the quests followed, the places discovered, the Nemesis being tracked and the player's own waypoints. Stored with the overworld as {@code noctis:atlas}. Server thread only, bounded, and every saved field has a
  * default, so a damaged entry reads as a fresh one.
  */
 final class AtlasData extends SavedData {
@@ -33,8 +32,8 @@ final class AtlasData extends SavedData {
     final LongLinkedOpenHashSet found = new LongLinkedOpenHashSet();
     /** The Nemesis being tracked, a UUID text, or empty. */
     String tracked = "";
-    /** Custom waypoint per dimension number: x and z, absent when none. */
-    final Map<Integer, int[]> custom = new LinkedHashMap<>();
+    /** The player's own waypoints, at most {@link Marks#CAP}. */
+    final ArrayList<Marks.Mark> marks = new ArrayList<>();
     long touch;
 
     boolean isFollowed(String id) {
@@ -102,9 +101,20 @@ final class AtlasData extends SavedData {
       t.put("seen", s);
       t.putLongArray("found", found.toLongArray());
       t.putString("track", tracked);
-      var c = new CompoundTag();
-      for (var e : custom.entrySet()) c.putIntArray(Integer.toString(e.getKey()), e.getValue());
-      t.put("custom", c);
+      var c = new ListTag();
+      for (var m : marks) {
+        var x = new CompoundTag();
+        x.putInt("id", m.id());
+        x.putString("name", m.name());
+        x.putInt("dim", m.dim());
+        x.putIntArray("at", new int[] {m.x(), m.y(), m.z()});
+        x.putInt("color", m.color());
+        x.putInt("icon", m.icon());
+        x.putBoolean("shown", m.shown());
+        x.putBoolean("auto", m.auto());
+        c.add(x);
+      }
+      t.put("marks", c);
       t.putLong("touch", touch);
       return t;
     }
@@ -116,16 +126,15 @@ final class AtlasData extends SavedData {
       long[] f = t.getLongArray("found").orElse(new long[0]);
       for (int i = 0; i < f.length && i < Atlas.MAX_FOUND; i++) e.found.add(f[i]);
       e.tracked = Quest.clip(t.getStringOr("track", ""));
-      t.getCompound("custom").ifPresent(c -> {
-        for (var k : c.keySet()) {
-          try {
-            int d = Integer.parseInt(k);
-            int[] v = c.getIntArray(k).orElse(new int[0]);
-            if (d >= 0 && d < Atlas.DIMS && v.length == 2) e.custom.put(d, v);
-          } catch (NumberFormatException ignored) {
-          }
-        }
-      });
+      for (var x : t.getListOrEmpty("marks")) {
+        if (!(x instanceof CompoundTag c) || e.marks.size() >= Marks.CAP) continue;
+        int[] at = c.getIntArray("at").orElse(new int[0]);
+        int dim = c.getIntOr("dim", -1), color = c.getIntOr("color", 0), icon = c.getIntOr("icon", 0);
+        if (at.length != 3 || !Marks.dimOk(dim) || !Marks.posOk(at[0], at[1], at[2]) || color < 0 || color >= Marks.COLORS.length || icon < 0 || icon >= Marks.ICONS.length) continue;
+        int id = c.getIntOr("id", 0);
+        if (id <= 0 || Marks.find(e.marks, id) != null) continue;
+        e.marks.add(new Marks.Mark(id, Marks.clean(c.getStringOr("name", "")), dim, at[0], at[1], at[2], color, icon, c.getBooleanOr("shown", true), c.getBooleanOr("auto", false)));
+      }
       e.touch = t.getLongOr("touch", 0);
       return e;
     }

@@ -3,32 +3,52 @@ package br.noctis;
 import java.util.function.IntBinaryOperator;
 
 /**
- * Builds the relief of one map tile (docs/ATLAS.md section 4): pure arithmetic on the lattice of {@link MapSample}s, no client imports, run on a
- * worker thread. A tile is 8 by 8 chunks (128 blocks), 64 by 64 lattice cells; the level of detail {@code step} is how many lattice cells
- * (two blocks each) make one cell of the mesh: 1, 2, 4 or 8. The mesh is an indexed heightfield with one colour per vertex and the light baked
- * into it (a fixed light from the north west, so no shader and no normals go to the card), flat water at the surface, fog for what is
- * unexplored, and a skirt around the edge that hides the cracks between tiles of different detail.
+ * Builds the block relief of one map tile (docs/ATLAS.md section 4): pure arithmetic on the lattice of {@link MapSample}s, no client imports, run
+ * on a worker thread. The map is a Minecraft map, so the land is drawn as <b>columns</b>: one flat top and vertical walls wherever the next
+ * column is lower, in whole blocks, like terraces. A tile is 8 by 8 chunks (128 blocks), 64 by 64 lattice cells; the level of detail {@code step}
+ * is how many lattice cells (two blocks each) make one column: 1, 2, 4 or 8 (columns of 2, 4, 8 and 16 blocks).
  *
- * <p>Vertex layout is the vanilla POSITION_COLOR format, 16 bytes: three floats (world x, height in blocks, world z: the picture moves the camera, so no per-tile transform is needed) and four colour
- * bytes. Indices are shorts.
+ * <p>What makes it read as blocks without a single block entity or a texture: every column keeps the colour of its surface block; the top is
+ * lit from above and the four walls from the north west (west and north bright, east and south dark); a wall shows the surface colour for its
+ * first block and the layer under it (dirt under grass, sandstone under sand) below, darkening toward the foot; the corners of a top that touch a
+ * taller column are shaded (ambient occlusion); every column differs from its neighbour by a few percent, like the grain of a block; trees are small
+ * cubes standing on the ground at the fine detail and raised columns at the coarse one; snow settles on high ground. Water is a flat translucent
+ * sheet over its bed, drawn after the land in the second index range ({@link Mesh#waterStart()}).
+ *
+ * <p>Vertex layout is the vanilla POSITION_COLOR format, 16 bytes: three floats (world x, height in blocks, world z: the picture moves the camera,
+ * so no per-tile transform is needed) and four colour bytes. Indices are ints (a dense forest tile has more than 65 535 vertices).
  */
 final class MapMesh {
   private MapMesh() {}
 
   static final int TILE_CHUNKS = 8, TILE_CELLS = TILE_CHUNKS * MapSample.PER_CHUNK, TILE_BLOCKS = TILE_CHUNKS * 16;
   static final int VERTEX_BYTES = 16;
-  /** The skirt drops this far below the edge. */
+  /** The wall at the edge of what is explored drops this far, so the explored land floats like a slab of earth. */
   static final int SKIRT = 24;
-  /** Canopy (leaves) rises this far above the ground, so a forest reads as a mass. */
+  /** Where two tiles meet, the wall reaches this far below the neighbour: tiles at different detail disagree by a block or two, and this hides the crack. */
+  static final int SEAM = 3;
+  /** Canopy rises this far above the ground in the flat map. */
   static final int CANOPY_LIFT = 1;
+  /** A raised canopy column of the coarse relief. At the fine detail (steps 1 and 2) a tree is a cube of 4 or 5 blocks on the ground instead. */
+  static final int TREE_COLUMN = 4;
   static final int FOG = 0xff15110e;
   /** How much the relief is stretched in the picture (and in the light). */
   static final float EXAGGERATION = 1.35f;
+  /** Shallow water shows its bed under a translucent sheet; from this depth it is one opaque sheet. */
+  static final int SHALLOW = 10;
 
-  /** A built mesh. {@code vb} holds {@code vertices} vertices of {@link #VERTEX_BYTES}; {@code ib} holds {@code indices} short indices; {@code minY}, {@code maxY} bound the heights. */
-  record Mesh(int step, int vertices, int indices, byte[] vb, short[] ib, int minY, int maxY, int known) {
+  /** Light of the faces in 1/256: the top, then the west, north, east and south walls. Light comes from the north west and above. */
+  static final int L_TOP = 266, L_W = 214, L_N = 196, L_E = 154, L_S = 134;
+  /** Faces: 0 west, 1 north, 2 east, 3 south. */
+  private static final int[] L_FACE = {L_W, L_N, L_E, L_S};
+
+  /**
+   * A built mesh. {@code vb} holds {@code vertices} vertices of {@link #VERTEX_BYTES}; {@code ib} holds {@code indices} int indices: the first {@code waterStart} are the opaque land,
+   * the rest the translucent water; {@code minY}, {@code maxY} bound the heights; {@code known} counts the explored columns.
+   */
+  record Mesh(int step, int vertices, int indices, int waterStart, byte[] vb, int[] ib, int minY, int maxY, int known) {
     int bytes() {
-      return vb.length + ib.length * 2;
+      return vb.length + ib.length * 4;
     }
   }
 
@@ -37,21 +57,9 @@ final class MapMesh {
     return TILE_CELLS / step;
   }
 
-  /** The exact vertex count of a mesh: the grid and the four skirts. */
-  static int vertexCount(int step) {
-    int n = cells(step);
-    return (n + 1) * (n + 1) + 4 * (n + 1);
-  }
-
-  /** The exact index count: two triangles a cell, and a quad per skirt cell. */
-  static int indexCount(int step) {
-    int n = cells(step);
-    return n * n * 6 + 4 * n * 6;
-  }
-
   /** The detail for a view: by how many map pixels one tile covers on screen (bigger is closer). 1 is two blocks a cell. */
   static int lodFor(double pixelsPerTile, AtlasConfig.Quality q) {
-    // a cell of the mesh should span about four screen pixels: 64 cells at step 1
+    // a column should span about four screen pixels at least: 64 columns at step 1
     int step = pixelsPerTile >= 280 ? 1 : pixelsPerTile >= 140 ? 2 : pixelsPerTile >= 70 ? 4 : 8;
     if (q == AtlasConfig.Quality.MEDIUM) step = Math.max(step, 2);
     return step;
@@ -72,9 +80,9 @@ final class MapMesh {
     return n == 0 ? 0 : 0xff000000 | r / n << 16 | g / n << 8 | b / n;
   }
 
-  /** Merges the lattice samples of a footprint: the mean height (water counts at its surface), the majority of water, the mean colour; a footprint with nothing known is 0. */
+  /** Merges the lattice samples of a footprint: the mean height (water counts at its surface), the majority of water, the majority colour; a footprint with nothing known is 0. */
   static int merge(int[] samples, int count) {
-    int known = 0, water = 0, canopy = 0, h = 0, depth = 0, r = 0, g = 0, b = 0;
+    int known = 0, water = 0, canopy = 0, h = 0, depth = 0;
     int bestColor = 0, bestVotes = -1;
     int[] votes = new int[64];
     for (int i = 0; i < count; i++) {
@@ -98,16 +106,107 @@ final class MapMesh {
     return MapSample.pack(Math.round((float) h / known), bestColor, w, w ? depth / water : 0, canopy * 2 > known);
   }
 
-  /** Builds the mesh of tile ({@code tx}, {@code tz}) from {@code at}, which gives the sample at lattice coordinates (0 for the unexplored). */
-  static Mesh build(IntBinaryOperator at, int tx, int tz, int step) {
-    int n = cells(step), side = n + 1, pad = side + 2;
+  /** Light of a slope, in 1/256: ambient plus a lambert term from the north west. A flat patch is about 250. (The flat map uses it.) */
+  static int light(float dx, float dz) {
+    float inv = 1f / (float) Math.sqrt(dx * dx + 1 + dz * dz);
+    float lambert = (dx * 0.55f + 0.65f + dz * 0.52f) * inv;
+    float v = 0.60f + 0.64f * Math.max(0f, lambert);
+    return Math.clamp(Math.round(v * 256f), 90, 340);
+  }
+
+  // ------------------------------------------------------------------ the builder
+
+  /** The layer shown on the side of a column under its surface: dirt under grass and plants, sandstone under sand, bare rock for the rest. */
+  static int under(int colorId, int top) {
+    return switch (colorId) {
+      case 1, 7 -> MapSample.PALETTE[10]; // grass and plants: dirt
+      case 2 -> MapSample.lit(top, 205); // sand: sandstone
+      case 8, 5 -> MapSample.mix(top, 0xff9fb4d0, 45); // snow and ice: blue shadow
+      case 10, 9, 11, 13, 14 -> MapSample.lit(top, 214);
+      default -> MapSample.mix(MapSample.lit(top, 200), 0xff6c655c, 35);
+    };
+  }
+
+  /** The grain of a column: a few percent of light, the same for the same place whatever the detail (-amp to amp, in 1/256). */
+  static int grain(int lx, int lz, int step) {
+    int h = lx * 73856093 ^ lz * 19349663;
+    h ^= h >>> 13;
+    h *= 0x5bd1e995;
+    h ^= h >>> 15;
+    int amp = step <= 1 ? 9 : step == 2 ? 8 : step == 4 ? 5 : 3;
+    return (h & 0xff) * (2 * amp + 1) / 256 - amp;
+  }
+
+  /** Index and vertex sinks of one build. */
+  private static final class Sink {
+    byte[] vb;
+    int vn;
+    int[] ib = new int[4096], wb = new int[1024];
+    int in, wn;
+    java.nio.ByteBuffer buf;
+
+    Sink(int estimate) {
+      vb = new byte[Math.max(4096, estimate) * VERTEX_BYTES];
+      buf = java.nio.ByteBuffer.wrap(vb).order(java.nio.ByteOrder.nativeOrder());
+    }
+
+    int v(float x, float y, float z, int argb) {
+      if ((vn + 1) * VERTEX_BYTES > vb.length) {
+        vb = java.util.Arrays.copyOf(vb, vb.length * 2);
+        buf = java.nio.ByteBuffer.wrap(vb).order(java.nio.ByteOrder.nativeOrder());
+      }
+      int o = vn * VERTEX_BYTES;
+      buf.putFloat(o, x).putFloat(o + 4, y).putFloat(o + 8, z);
+      vb[o + 12] = (byte) (argb >> 16);
+      vb[o + 13] = (byte) (argb >> 8);
+      vb[o + 14] = (byte) argb;
+      vb[o + 15] = (byte) (argb >>> 24);
+      return vn++;
+    }
+
+    void quad(int a, int b, int c, int d, boolean water) {
+      if (water) {
+        if (wn + 6 > wb.length) wb = java.util.Arrays.copyOf(wb, wb.length * 2);
+        wb[wn++] = a;
+        wb[wn++] = b;
+        wb[wn++] = c;
+        wb[wn++] = c;
+        wb[wn++] = b;
+        wb[wn++] = d;
+      } else {
+        if (in + 6 > ib.length) ib = java.util.Arrays.copyOf(ib, ib.length * 2);
+        ib[in++] = a;
+        ib[in++] = b;
+        ib[in++] = c;
+        ib[in++] = c;
+        ib[in++] = b;
+        ib[in++] = d;
+      }
+    }
+
+    /** The same quad with the other diagonal, for the top whose shading is not the same along both. */
+    void quadFlip(int a, int b, int c, int d) {
+      if (in + 6 > ib.length) ib = java.util.Arrays.copyOf(ib, ib.length * 2);
+      ib[in++] = a;
+      ib[in++] = b;
+      ib[in++] = d;
+      ib[in++] = a;
+      ib[in++] = d;
+      ib[in++] = c;
+    }
+  }
+
+  /**
+   * Builds the block relief of tile ({@code tx}, {@code tz}) from {@code at}, which gives the sample at lattice coordinates (0 for the unexplored).
+   * {@code snowLine} is the height from which bare ground turns white (the Overworld's peaks), or {@code Integer.MAX_VALUE} for none.
+   */
+  static Mesh build(IntBinaryOperator at, int tx, int tz, int step, int snowLine) {
+    int n = cells(step), pad = n + 2;
     int ox = tx * TILE_CELLS, oz = tz * TILE_CELLS;
-    // heights and colours of the grid with one ring around it (for the normals)
-    float[] h = new float[pad * pad];
-    int[] base = new int[pad * pad];
-    boolean[] known = new boolean[pad * pad], wet = new boolean[pad * pad];
+    // the columns of the tile and one ring around it: what is known, the top of the solid, the colour of the top
+    boolean[] known = new boolean[pad * pad], wet = new boolean[pad * pad], tree = new boolean[pad * pad];
+    int[] solid = new int[pad * pad], surf = new int[pad * pad], top = new int[pad * pad], cid = new int[pad * pad], dep = new int[pad * pad], lx0 = new int[pad * pad], lz0 = new int[pad * pad];
     var foot = new int[step * step];
-    int[] meanColor = {0};
     int knownCount = 0;
     for (int j = 0; j < pad; j++)
       for (int i = 0; i < pad; i++) {
@@ -118,245 +217,208 @@ final class MapMesh {
           int c = 0, half = step / 2;
           for (int dz = -half; dz < step - half; dz++) for (int dx = -half; dx < step - half; dx++) foot[c++] = at.applyAsInt(lx + dx, lz + dz);
           s = merge(foot, c);
-          meanColor[0] = mean(foot, c);
         }
         int k = j * pad + i;
-        if (MapSample.known(s)) {
-          known[k] = true;
-          wet[k] = MapSample.water(s);
-          h[k] = MapSample.height(s) + (MapSample.canopy(s) ? CANOPY_LIFT : 0);
-          base[k] = step == 1 || meanColor[0] == 0 ? MapSample.base(s) : meanColor[0];
-          if (i >= 1 && i <= side && j >= 1 && j <= side) knownCount++;
+        lx0[k] = lx;
+        lz0[k] = lz;
+        if (!MapSample.known(s)) continue;
+        known[k] = true;
+        if (i >= 1 && i <= n && j >= 1 && j <= n) knownCount++;
+        int h = MapSample.height(s);
+        cid[k] = MapSample.color(s);
+        boolean w = MapSample.water(s);
+        wet[k] = w;
+        if (w) {
+          int depth = Math.max(1, MapSample.depth(s));
+          dep[k] = depth;
+          surf[k] = h;
+          solid[k] = depth <= SHALLOW ? h - depth : h;
+          top[k] = depth <= SHALLOW ? MapSample.lit(MapSample.PALETTE[cid[k]], 256 - depth * 10) : MapSample.waterColor(depth);
         } else {
-          h[k] = Float.NaN;
-          base[k] = FOG;
+          boolean canopy = MapSample.canopy(s);
+          tree[k] = canopy && step <= 2;
+          int lift = canopy && step > 2 ? TREE_COLUMN : 0;
+          surf[k] = solid[k] = h + lift;
+          int c = MapSample.PALETTE[cid[k]];
+          if (tree[k]) c = MapSample.lit(c, 150); // the forest floor under the cubes
+          if (snowLine != Integer.MAX_VALUE && h >= snowLine) c = MapSample.mix(c, 0xfff0f3f8, Math.min(88, 18 + (h - snowLine) * 5));
+          top[k] = c;
         }
       }
-    fill(h, known, pad);
-    // the light is taken from a softened copy of the heights, so the grid does not glitter
-    float[] hb = new float[pad * pad];
-    for (int j = 0; j < pad; j++)
-      for (int i = 0; i < pad; i++) {
-        int i0 = Math.max(0, i - 1), i1 = Math.min(pad - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(pad - 1, j + 1);
-        hb[j * pad + i] = (h[j0 * pad + i0] + 2 * h[j0 * pad + i] + h[j0 * pad + i1] + 2 * h[j * pad + i0] + 4 * h[j * pad + i] + 2 * h[j * pad + i1] + h[j1 * pad + i0] + 2 * h[j1 * pad + i] + h[j1 * pad + i1]) / 16f;
-      }
-    // the relief itself is softened too (a map is a painting of the land, not a dump of every block): land takes the blurred height,
-    // water keeps its flat surface, and a steep cliff keeps most of its edge
-    float[] ph = new float[pad * pad];
-    for (int k = 0; k < ph.length; k++) {
-      if (wet[k] || !known[k]) {
-        ph[k] = h[k];
-        continue;
-      }
-      float d = Math.abs(h[k] - hb[k]);
-      float keep = Math.min(0.55f, d / 24f);
-      ph[k] = hb[k] + (h[k] - hb[k]) * keep;
-    }
-    var vb = new byte[vertexCount(step) * VERTEX_BYTES];
-    var buf = java.nio.ByteBuffer.wrap(vb).order(java.nio.ByteOrder.nativeOrder());
-    float stepBlocks = step * MapSample.STEP;
+    var sink = new Sink(n * n * 6);
+    float sb = step * MapSample.STEP;
     float bx0 = tx * (float) TILE_BLOCKS, bz0 = tz * (float) TILE_BLOCKS;
     int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
-    int[] edgeColor = new int[4 * side];
-    float[] edgeH = new float[4 * side];
-    for (int j = 0; j < side; j++)
-      for (int i = 0; i < side; i++) {
-        int k = (j + 1) * pad + (i + 1);
-        float dx = (hb[k + 1] - hb[k - 1]) / (2 * stepBlocks) * EXAGGERATION;
-        float dz = (hb[k + pad] - hb[k - pad]) / (2 * stepBlocks) * EXAGGERATION;
-        int light = light(dx, dz);
-        int color;
-        if (known[k]) {
-          color = MapSample.lit(base[k], light);
-          // a vertex next to the unexplored fades toward the fog, so the edge of what you know is soft
-          int unknown = 0;
-          if (!known[k - 1]) unknown++;
-          if (!known[k + 1]) unknown++;
-          if (!known[k - pad]) unknown++;
-          if (!known[k + pad]) unknown++;
-          if (unknown > 0) color = MapSample.mix(color, FOG, unknown * 18);
-        } else color = FOG;
-        float y = ph[k];
-        buf.putFloat(bx0 + i * stepBlocks).putFloat(y).putFloat(bz0 + j * stepBlocks);
-        putColor(buf, color);
-        int yi = Math.round(y);
-        if (known[k]) {
-          if (yi < minY) minY = yi;
-          if (yi > maxY) maxY = yi;
-        }
-        if (j == 0) {
-          edgeColor[i] = color;
-          edgeH[i] = y;
-        }
-        if (j == side - 1) {
-          edgeColor[side + i] = color;
-          edgeH[side + i] = y;
-        }
-        if (i == 0) {
-          edgeColor[2 * side + j] = color;
-          edgeH[2 * side + j] = y;
-        }
-        if (i == side - 1) {
-          edgeColor[3 * side + j] = color;
-          edgeH[3 * side + j] = y;
-        }
-      }
-    // the skirt: a lower copy of every edge vertex, darker
-    for (int e = 0; e < 4; e++)
-      for (int t = 0; t < side; t++) {
-        float x, z;
-        switch (e) {
-          case 0 -> {
-            x = t * stepBlocks;
-            z = 0;
-          }
-          case 1 -> {
-            x = t * stepBlocks;
-            z = n * stepBlocks;
-          }
-          case 2 -> {
-            x = 0;
-            z = t * stepBlocks;
-          }
-          default -> {
-            x = n * stepBlocks;
-            z = t * stepBlocks;
-          }
-        }
-        buf.putFloat(bx0 + x).putFloat(edgeH[e * side + t] - SKIRT).putFloat(bz0 + z);
-        putColor(buf, MapSample.lit(edgeColor[e * side + t], 110));
-      }
-    // indices
-    var ib = new short[indexCount(step)];
-    int p = 0;
+    int[] aoc = new int[4];
     for (int j = 0; j < n; j++)
       for (int i = 0; i < n; i++) {
-        short a = (short) (j * side + i), b = (short) (a + 1), c = (short) (a + side), d = (short) (c + 1);
-        // a cell with no explored corner is not drawn at all: the haze of the screen shows through, instead of a block of fog with cliffs
-        int k0 = (j + 1) * pad + i + 1;
-        if (!known[k0] && !known[k0 + 1] && !known[k0 + pad] && !known[k0 + pad + 1]) continue;
-        if (((i + j) & 1) == 0) {
-          ib[p++] = a;
-          ib[p++] = c;
-          ib[p++] = b;
-          ib[p++] = b;
-          ib[p++] = c;
-          ib[p++] = d;
+        int k = (j + 1) * pad + i + 1;
+        if (!known[k]) continue;
+        float x0 = bx0 + i * sb, x1 = x0 + sb, z0 = bz0 + j * sb, z1 = z0 + sb;
+        int y = solid[k];
+        minY = Math.min(minY, y);
+        maxY = Math.max(maxY, surf[k] + (tree[k] ? TREE_COLUMN + 1 : 0));
+        int grain = 256 + grain(lx0[k], lz0[k], step);
+        // ---- the top face
+        if (wet[k]) {
+          int ripple = 256 + grain(lx0[k] >> 1, lz0[k] >> 1, 4) * 2;
+          if (dep[k] <= SHALLOW) {
+            // the bed, then the translucent sheet over it
+            int bed = MapSample.lit(top[k], L_TOP * grain >> 8);
+            int a = sink.v(x0, y, z0, bed), b = sink.v(x1, y, z0, bed), c = sink.v(x0, y, z1, bed), d = sink.v(x1, y, z1, bed);
+            sink.quad(a, b, c, d, false);
+            int wc = MapSample.lit(MapSample.waterColor(dep[k]), ripple) & 0xffffff | Math.min(226, 150 + dep[k] * 8) << 24;
+            int sy = surf[k];
+            a = sink.v(x0, sy, z0, wc);
+            b = sink.v(x1, sy, z0, wc);
+            c = sink.v(x0, sy, z1, wc);
+            d = sink.v(x1, sy, z1, wc);
+            sink.quad(a, b, c, d, true);
+          } else {
+            int wc = MapSample.lit(top[k], L_TOP * ripple >> 8);
+            int a = sink.v(x0, y, z0, wc), b = sink.v(x1, y, z0, wc), c = sink.v(x0, y, z1, wc), d = sink.v(x1, y, z1, wc);
+            sink.quad(a, b, c, d, false);
+          }
         } else {
-          ib[p++] = a;
-          ib[p++] = c;
-          ib[p++] = d;
-          ib[p++] = a;
-          ib[p++] = d;
-          ib[p++] = b;
+          // ambient occlusion at the four corners: a corner that touches a taller column is darker
+          aoc[0] = ao(solid, known, pad, k, -1, -1);
+          aoc[1] = ao(solid, known, pad, k, 1, -1);
+          aoc[2] = ao(solid, known, pad, k, -1, 1);
+          aoc[3] = ao(solid, known, pad, k, 1, 1);
+          int base = MapSample.lit(top[k], 256 + (grain - 256) * 2);
+          int a = sink.v(x0, y, z0, MapSample.lit(base, L_TOP * (256 - aoc[0] * 24) >> 8));
+          int b = sink.v(x1, y, z0, MapSample.lit(base, L_TOP * (256 - aoc[1] * 24) >> 8));
+          int c = sink.v(x0, y, z1, MapSample.lit(base, L_TOP * (256 - aoc[2] * 24) >> 8));
+          int d = sink.v(x1, y, z1, MapSample.lit(base, L_TOP * (256 - aoc[3] * 24) >> 8));
+          if (aoc[0] + aoc[3] > aoc[1] + aoc[2]) sink.quadFlip(a, b, c, d);
+          else sink.quad(a, b, c, d, false);
+          if (tree[k]) cube(sink, x0, x1, z0, z1, y, step == 1 ? 4 : 5, MapSample.PALETTE[cid[k]], grain);
         }
-      }
-    int skirt = side * side;
-    for (int e = 0; e < 4; e++)
-      for (int t = 0; t < n; t++) {
-        short top0, top1;
-        switch (e) {
-          case 0 -> {
-            top0 = (short) t;
-            top1 = (short) (t + 1);
+        // ---- the walls: drawn by the higher column, toward the lower one
+        int lip = top[k];
+        int body = wet[k] ? MapSample.lit(lip, 210) : under(cid[k], top[k]);
+        for (int f = 0; f < 4; f++) {
+          int nk = k + (f == 0 ? -1 : f == 2 ? 1 : f == 1 ? -pad : pad);
+          boolean border = f == 0 && i == 0 || f == 1 && j == 0 || f == 2 && i == n - 1 || f == 3 && j == n - 1;
+          int low;
+          int shade = 256;
+          if (!known[nk]) {
+            low = y - SKIRT;
+            shade = 150;
+          } else if (solid[nk] < y) low = border ? solid[nk] - SEAM : solid[nk];
+          else if (border && solid[nk] == y && f >= 2) low = y - SEAM;
+          else continue;
+          if (y - low < 1) continue;
+          float ex0, ez0, ex1, ez1;
+          switch (f) {
+            case 0 -> {
+              ex0 = x0;
+              ez0 = z0;
+              ex1 = x0;
+              ez1 = z1;
+            }
+            case 1 -> {
+              ex0 = x0;
+              ez0 = z0;
+              ex1 = x1;
+              ez1 = z0;
+            }
+            case 2 -> {
+              ex0 = x1;
+              ez0 = z0;
+              ex1 = x1;
+              ez1 = z1;
+            }
+            default -> {
+              ex0 = x0;
+              ez0 = z1;
+              ex1 = x1;
+              ez1 = z1;
+            }
           }
-          case 1 -> {
-            top0 = (short) (n * side + t);
-            top1 = (short) (n * side + t + 1);
-          }
-          case 2 -> {
-            top0 = (short) (t * side);
-            top1 = (short) ((t + 1) * side);
-          }
-          default -> {
-            top0 = (short) (t * side + n);
-            top1 = (short) ((t + 1) * side + n);
-          }
+          wall(sink, ex0, ez0, ex1, ez1, y, low, lip, body, L_FACE[f] * shade >> 8, grain);
+          minY = Math.min(minY, low);
         }
-        short b0 = (short) (skirt + e * side + t), b1 = (short) (b0 + 1);
-        int ka = switch (e) {
-          case 0 -> (1) * pad + t + 1;
-          case 1 -> (n + 1) * pad + t + 1;
-          case 2 -> (t + 1) * pad + 1;
-          default -> (t + 1) * pad + n + 1;
-        };
-        int kb = ka + (e < 2 ? 1 : pad);
-        if (!known[ka] && !known[kb]) continue;
-        // wound so the face looks outward for the north and west edges and inward for the others; the map is drawn without culling, so either is seen
-        ib[p++] = top0;
-        ib[p++] = b0;
-        ib[p++] = top1;
-        ib[p++] = top1;
-        ib[p++] = b0;
-        ib[p++] = b1;
       }
     if (minY == Integer.MAX_VALUE) {
       minY = 0;
       maxY = 0;
     }
-    return new Mesh(step, vertexCount(step), p, vb, ib, minY - SKIRT, maxY, knownCount);
+    int waterStart = sink.in;
+    int[] ib = new int[sink.in + sink.wn];
+    System.arraycopy(sink.ib, 0, ib, 0, sink.in);
+    System.arraycopy(sink.wb, 0, ib, sink.in, sink.wn);
+    return new Mesh(step, sink.vn, ib.length, waterStart, java.util.Arrays.copyOf(sink.vb, sink.vn * VERTEX_BYTES), ib, minY, maxY, knownCount);
   }
 
-  private static void putColor(java.nio.ByteBuffer buf, int argb) {
-    buf.put((byte) (argb >> 16)).put((byte) (argb >> 8)).put((byte) argb).put((byte) (argb >>> 24));
+  /** Ambient occlusion of the corner of a column toward ({@code dx}, {@code dz}): 0 to 3 by how many of the three columns around that corner stand taller. */
+  private static int ao(int[] solid, boolean[] known, int pad, int k, int dx, int dz) {
+    int y = solid[k];
+    boolean s1 = known[k + dx] && solid[k + dx] > y, s2 = known[k + dz * pad] && solid[k + dz * pad] > y, c = known[k + dx + dz * pad] && solid[k + dx + dz * pad] > y;
+    if (s1 && s2) return 3;
+    return (s1 ? 1 : 0) + (s2 ? 1 : 0) + (c ? 1 : 0);
   }
 
-  /** Unexplored vertices take the mean height of the explored ones around them (several passes), and a flat default when nothing is near. */
-  private static void fill(float[] h, boolean[] known, int pad) {
-    boolean any = false;
-    for (boolean k : known) any |= k;
-    if (!any) {
-      java.util.Arrays.fill(h, 40f);
+  /** A wall from {@code yTop} down to {@code yLow}: the first block in the surface colour, the rest in the layer under it, darker toward the foot. */
+  private static void wall(Sink s, float x0, float z0, float x1, float z1, int yTop, int yLow, int lip, int body, int light, int grain) {
+    int lt = light * grain >> 8;
+    if (yTop - yLow <= SEAM) {
+      int a = s.v(x0, yTop, z0, MapSample.lit(lip, lt)), b = s.v(x1, yTop, z1, MapSample.lit(lip, lt));
+      int c = s.v(x0, yLow, z0, MapSample.lit(lip, lt * 205 >> 8)), d = s.v(x1, yLow, z1, MapSample.lit(lip, lt * 205 >> 8));
+      s.quad(a, b, c, d, false);
       return;
     }
-    boolean[] have = known.clone();
-    // what is too far from anything known takes the mean of what is known in this tile (a flat sea of fog, not a cliff to a fixed height)
-    float mean = 0;
-    int cnt = 0;
-    for (int k = 0; k < h.length; k++)
-      if (known[k]) {
-        mean += h[k];
-        cnt++;
-      }
-    mean /= cnt;
-    for (int pass = 0; pass < 8; pass++) {
-      boolean left = false;
-      float[] next = h.clone();
-      boolean[] nh = have.clone();
-      for (int j = 0; j < pad; j++)
-        for (int i = 0; i < pad; i++) {
-          int k = j * pad + i;
-          if (have[k]) continue;
-          float sum = 0;
-          int c = 0;
-          for (int dj = -1; dj <= 1; dj++)
-            for (int di = -1; di <= 1; di++) {
-              int x = i + di, y = j + dj;
-              if (x < 0 || y < 0 || x >= pad || y >= pad) continue;
-              int q = y * pad + x;
-              if (have[q]) {
-                sum += h[q];
-                c++;
-              }
-            }
-          if (c > 0) {
-            next[k] = sum / c;
-            nh[k] = true;
-          } else left = true;
-        }
-      System.arraycopy(next, 0, h, 0, h.length);
-      have = nh;
-      if (!left) break;
-    }
-    for (int k = 0; k < h.length; k++) if (!have[k]) h[k] = mean;
+    int ym = yTop - 1;
+    int a = s.v(x0, yTop, z0, MapSample.lit(lip, lt)), b = s.v(x1, yTop, z1, MapSample.lit(lip, lt));
+    int c = s.v(x0, ym, z0, MapSample.lit(lip, lt * 236 >> 8)), d = s.v(x1, ym, z1, MapSample.lit(lip, lt * 236 >> 8));
+    s.quad(a, b, c, d, false);
+    int e = s.v(x0, ym, z0, MapSample.lit(body, lt * 240 >> 8)), f = s.v(x1, ym, z1, MapSample.lit(body, lt * 240 >> 8));
+    int h = s.v(x0, yLow, z0, MapSample.lit(body, lt * 168 >> 8)), i = s.v(x1, yLow, z1, MapSample.lit(body, lt * 168 >> 8));
+    s.quad(e, f, h, i, false);
   }
 
-  /** Light of a slope, in 1/256: ambient plus a lambert term from the north west. A flat patch is about 250. */
-  static int light(float dx, float dz) {
-    float inv = 1f / (float) Math.sqrt(dx * dx + 1 + dz * dz);
-    // light comes from (-0.55, 0.65, -0.52): the north west and above; the normal is (-dx, 1, -dz) normalised
-    float lambert = (dx * 0.55f + 0.65f + dz * 0.52f) * inv;
-    float v = 0.60f + 0.64f * Math.max(0f, lambert);
-    return Math.clamp(Math.round(v * 256f), 90, 340);
+  /** A tree: a small cube on the ground of the column, inset from its edges, brighter on top. */
+  private static void cube(Sink s, float x0, float x1, float z0, float z1, int y, int h, int canopy, int grain) {
+    float m = (x1 - x0) * 0.17f;
+    float a0 = x0 + m, a1 = x1 - m, c0 = z0 + m, c1 = z1 - m;
+    float yt = y + h;
+    int g = 256 + (grain - 256) * 3;
+    int tc = MapSample.lit(canopy, L_TOP * g >> 8);
+    int t0 = s.v(a0, yt, c0, tc), t1 = s.v(a1, yt, c0, tc), t2 = s.v(a0, yt, c1, tc), t3 = s.v(a1, yt, c1, tc);
+    s.quad(t0, t1, t2, t3, false);
+    // west, north, east, south sides, each lit by its facing and darker at the foot
+    for (int f = 0; f < 4; f++) {
+      float px0, pz0, px1, pz1;
+      switch (f) {
+        case 0 -> {
+          px0 = a0;
+          pz0 = c0;
+          px1 = a0;
+          pz1 = c1;
+        }
+        case 1 -> {
+          px0 = a0;
+          pz0 = c0;
+          px1 = a1;
+          pz1 = c0;
+        }
+        case 2 -> {
+          px0 = a1;
+          pz0 = c0;
+          px1 = a1;
+          pz1 = c1;
+        }
+        default -> {
+          px0 = a0;
+          pz0 = c1;
+          px1 = a1;
+          pz1 = c1;
+        }
+      }
+      int lt = L_FACE[f] * g >> 8;
+      int a = s.v(px0, yt, pz0, MapSample.lit(canopy, lt)), b = s.v(px1, yt, pz1, MapSample.lit(canopy, lt));
+      int c = s.v(px0, y, pz0, MapSample.lit(canopy, lt * 150 >> 8)), d = s.v(px1, y, pz1, MapSample.lit(canopy, lt * 150 >> 8));
+      s.quad(a, b, c, d, false);
+    }
   }
 }

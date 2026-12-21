@@ -316,52 +316,93 @@ final class AtlasMapTest {
   static void mesh() {
     var all = terrain(-1000, -1000, 1000, 1000);
     for (int step : new int[] {1, 2, 4, 8}) {
-      var m = MapMesh.build(all, 0, 0, step);
+      var m = MapMesh.build(all, 0, 0, step, Integer.MAX_VALUE);
       int n = 64 / step;
-      check(m.vertices() == (n + 1) * (n + 1) + 4 * (n + 1) && m.vertices() == MapMesh.vertexCount(step), "Vertex count at step " + step + ": " + m.vertices());
-      check(m.indices() == n * n * 6 + 4 * n * 6 && m.indices() == MapMesh.indexCount(step), "Index count at step " + step + ": " + m.indices());
       check(m.vb().length == m.vertices() * 16, "Sixteen bytes a vertex at step " + step);
+      check(m.indices() % 3 == 0 && m.indices() == m.ib().length && m.waterStart() <= m.indices() && m.waterStart() % 3 == 0, "Whole triangles, the opaque ones first, at step " + step);
       boolean inRange = true;
-      for (short i : m.ib()) inRange &= (i & 0xffff) < m.vertices();
+      for (int i : m.ib()) inRange &= i >= 0 && i < m.vertices();
       check(inRange, "Every index points at a vertex at step " + step);
-      check(m.known() == (n + 1) * (n + 1) && m.minY() < m.maxY(), "A fully explored tile has all its grid known at step " + step);
+      check(m.known() == n * n && m.minY() < m.maxY(), "A fully explored tile has all its columns known at step " + step);
+      check(m.vertices() >= n * n * 4, "At least a top for every column at step " + step + ": " + m.vertices());
     }
-    check(MapMesh.vertexCount(1) < 65536, "The finest mesh fits short indices");
-    // the heights in the buffer are the terrain's, tile local
-    var m = MapMesh.build(all, 1, -1, 2);
-    var buf = java.nio.ByteBuffer.wrap(m.vb()).order(java.nio.ByteOrder.nativeOrder());
-    boolean heights = true;
-    int side = 33;
-    for (int j = 0; j < side && heights; j++)
-      for (int i = 0; i < side; i++) {
-        int v = (j * side + i) * 16;
-        float x = buf.getFloat(v), y = buf.getFloat(v + 4), z = buf.getFloat(v + 8);
-        int s = all.applyAsInt(64 + i * 2, -64 + j * 2);
-        float want = MapSample.height(MapMesh.merge(new int[] {all.applyAsInt(64 + i * 2 - 1, -64 + j * 2 - 1), all.applyAsInt(64 + i * 2, -64 + j * 2 - 1), all.applyAsInt(64 + i * 2 - 1, -64 + j * 2), s}, 4));
-        if (x != 128 + i * 4 || z != -128 + j * 4 || Math.abs(y - want) > 4.5f) {
-          heights = false;
-          break;
-        }
+    // blocks: every height in the buffer is a whole number of blocks, and on rolling land there are walls (more than one quad a column)
+    var m2 = MapMesh.build(all, 1, -1, 2, Integer.MAX_VALUE);
+    var buf = java.nio.ByteBuffer.wrap(m2.vb()).order(java.nio.ByteOrder.nativeOrder());
+    boolean whole = true, inTile = true;
+    for (int v = 0; v < m2.vertices(); v++) {
+      float x = buf.getFloat(v * 16), y = buf.getFloat(v * 16 + 4), z = buf.getFloat(v * 16 + 8);
+      whole &= y == Math.rint(y);
+      inTile &= x >= 128 - 0.01 && x <= 256 + 0.01 && z >= -128 - 0.01 && z <= 0.01;
+    }
+    check(whole, "The relief is made of whole blocks: every vertex height is an integer");
+    check(inTile, "Vertices are in world coordinates and inside the tile (no skirt outside it)");
+    check(m2.vertices() > 32 * 32 * 4 + 200, "Terraces have walls: " + m2.vertices() + " vertices for " + 32 * 32 + " columns");
+    // flat land is a top for every column and a short seam on the south and east edge only
+    IntBinaryOperator flatLand = (lx, lz) -> MapSample.pack(70, MapColor.GRASS.id, false, 0, false);
+    int n1 = 64;
+    var fm = MapMesh.build(flatLand, 0, 0, 1, Integer.MAX_VALUE);
+    check(fm.vertices() == n1 * n1 * 4 + 2 * n1 * 4 && fm.minY() == 67 && fm.maxY() == 70, "Flat land: a top a column and a seam of three blocks: " + fm.vertices() + " vertices, " + fm.minY() + ".." + fm.maxY());
+    check(fm.waterStart() == fm.indices(), "Dry land has no water to draw");
+    // two terraces: a wall of five blocks between them, drawn by the higher column, a lip and a body
+    IntBinaryOperator steps = (lx, lz) -> MapSample.pack(lx < 32 ? 70 : 75, MapColor.GRASS.id, false, 0, false);
+    var sm = MapMesh.build(steps, 0, 0, 1, Integer.MAX_VALUE);
+    var sb = java.nio.ByteBuffer.wrap(sm.vb()).order(java.nio.ByteOrder.nativeOrder());
+    int wallVerts = 0;
+    boolean wallOnTheEdge = true;
+    for (int v = 0; v < sm.vertices(); v++) {
+      float x = sb.getFloat(v * 16), y = sb.getFloat(v * 16 + 4);
+      if (y > 70 && y < 75) {
+        wallVerts++;
+        wallOnTheEdge &= x == 64f;
       }
-    check(heights, "Vertices stand within a few blocks of the merged height of their footprint (the relief is softened), in world coordinates");
-    // the softening: a jagged field comes out smoother than it went in, and a cliff keeps most of its edge
-    IntBinaryOperator jag = (lx, lz) -> MapSample.pack(70 + ((lx * 7 + lz * 13) % 5) * 2, MapColor.GRASS.id, false, 0, false);
-    var jm = MapMesh.build(jag, 0, 0, 1);
-    var jb = java.nio.ByteBuffer.wrap(jm.vb()).order(java.nio.ByteOrder.nativeOrder());
-    double rough = 0, rawRough = 0;
-    for (int j = 1; j < 64; j++)
-      for (int i = 1; i < 64; i++) {
-        float y0 = jb.getFloat(((j * 65) + i - 1) * 16 + 4), y1 = jb.getFloat(((j * 65) + i) * 16 + 4), y2 = jb.getFloat(((j * 65) + i + 1) * 16 + 4);
-        rough += Math.abs(y0 - 2 * y1 + y2);
-        int s0 = MapSample.height(jag.applyAsInt(i - 1, j)), s1 = MapSample.height(jag.applyAsInt(i, j)), s2 = MapSample.height(jag.applyAsInt(i + 1, j));
-        rawRough += Math.abs(s0 - 2 * s1 + s2);
-      }
-    check(rough < rawRough * 0.7, "The relief is smoother than the raw heights: " + rough + " against " + rawRough);
-    // a cell whose four corners are unexplored is not drawn, and a tile with nothing known draws nothing
-    var nothing = MapMesh.build(terrain(0, 0, 0, 0), 0, 0, 2);
-    check(nothing.indices() == 0, "A tile nobody explored has no triangles: " + nothing.indices());
-    var partial = MapMesh.build(terrain(-100, -100, 32, 64), 0, 0, 2);
-    check(partial.indices() > 0 && partial.indices() < MapMesh.indexCount(2), "A half explored tile draws only the cells it knows: " + partial.indices() + " of " + MapMesh.indexCount(2));
+    }
+    check(wallVerts == 64 * 2 + 64 * 2 && wallOnTheEdge, "The terrace step has a wall on its edge in two parts (lip and body): " + wallVerts + " vertices between the levels");
+    // the lip is the colour of the surface, the body the layer under it, the foot darker than the top of the body
+    int lipTop = 0, bodyFoot = Integer.MAX_VALUE;
+    for (int v = 0; v < sm.vertices(); v++) {
+      float y = sb.getFloat(v * 16 + 4), x = sb.getFloat(v * 16);
+      if (x == 64f && y == 75f) lipTop = Math.max(lipTop, brightness(colorAt(sm, v)));
+      if (x == 64f && y == 70f) bodyFoot = Math.min(bodyFoot, brightness(colorAt(sm, v)));
+    }
+    check(bodyFoot < lipTop * 3 / 4, "The wall darkens toward its foot: " + bodyFoot + " against " + lipTop);
+    // water: shallow water is a translucent flat sheet over its bed in the second range, deep water one opaque sheet
+    var shallow = MapMesh.build((lx, lz) -> MapSample.pack(63, MapColor.SAND.id, true, 4, false), 0, 0, 1, Integer.MAX_VALUE);
+    check(shallow.waterStart() > 0 && shallow.waterStart() < shallow.indices() && (shallow.indices() - shallow.waterStart()) / 6 == 64 * 64, "Shallow water: a sheet a column in the water range: " + (shallow.indices() - shallow.waterStart()) / 6);
+    var wb = java.nio.ByteBuffer.wrap(shallow.vb()).order(java.nio.ByteOrder.nativeOrder());
+    boolean sheetsFlat = true, translucent = true, bedBelow = true;
+    for (int q = shallow.waterStart(); q < shallow.indices(); q++) {
+      int v = shallow.ib()[q];
+      sheetsFlat &= wb.getFloat(v * 16 + 4) == 63f;
+      translucent &= (shallow.vb()[v * 16 + 15] & 255) < 255;
+    }
+    for (int q = 0; q < shallow.waterStart(); q++) bedBelow &= wb.getFloat(shallow.ib()[q] * 16 + 4) == 59f || wb.getFloat(shallow.ib()[q] * 16 + 4) == 56f;
+    check(sheetsFlat && translucent, "The water sheet is flat at the surface and translucent");
+    check(bedBelow, "The bed lies under the sheet, at the depth of the water");
+    var deep = MapMesh.build((lx, lz) -> MapSample.pack(63, MapColor.SAND.id, true, 30, false), 0, 0, 1, Integer.MAX_VALUE);
+    check(deep.waterStart() == deep.indices() && deep.vertices() == 64 * 64 * 4 + 2 * 64 * 4, "Deep water is one opaque sheet: " + deep.vertices() + " vertices");
+    // trees: a cube on the ground at the fine detail, a raised column at the coarse one
+    IntBinaryOperator forest = (lx, lz) -> MapSample.pack(70, MapColor.PLANT.id, false, 0, true);
+    var fine = MapMesh.build(forest, 0, 0, 1, Integer.MAX_VALUE);
+    check(fine.maxY() >= 74 && fine.vertices() >= 64 * 64 * 24, "At the fine detail every canopy column is a small cube on the ground: " + fine.vertices() + " vertices, top " + fine.maxY());
+    var coarse = MapMesh.build(forest, 0, 0, 4, Integer.MAX_VALUE);
+    check(coarse.maxY() == 70 + MapMesh.TREE_COLUMN && coarse.vertices() == 16 * 16 * 4 + 2 * 16 * 4, "At the coarse detail the canopy is a raised column: " + coarse.vertices());
+    // snow settles on high ground
+    var bare = MapMesh.build(steps, 0, 0, 2, Integer.MAX_VALUE);
+    var snowy = MapMesh.build(steps, 0, 0, 2, 72);
+    long whiteBare = 0, whiteSnow = 0;
+    for (int v = 0; v < bare.vertices(); v++) whiteBare += brightness(colorAt(bare, v));
+    for (int v = 0; v < snowy.vertices(); v++) whiteSnow += brightness(colorAt(snowy, v));
+    check(whiteSnow > whiteBare, "Snow whitens the high ground: " + whiteSnow + " against " + whiteBare);
+    // what is not explored is not drawn, and the edge of what is explored drops away like a slab
+    var nothing = MapMesh.build(terrain(0, 0, 0, 0), 0, 0, 2, Integer.MAX_VALUE);
+    check(nothing.indices() == 0 && nothing.vertices() == 0 && nothing.known() == 0, "A tile nobody explored has nothing to draw");
+    var partial = MapMesh.build(terrain(-100, -100, 32, 64), 0, 0, 2, Integer.MAX_VALUE);
+    check(partial.indices() > 0 && partial.known() > 0 && partial.known() < 32 * 32, "A half explored tile draws only what it knows: " + partial.known() + " of " + 32 * 32 + " columns");
+    var pb = java.nio.ByteBuffer.wrap(partial.vb()).order(java.nio.ByteOrder.nativeOrder());
+    boolean drop = false;
+    for (int v = 0; v < partial.vertices(); v++) drop |= pb.getFloat(v * 16 + 4) <= partial.minY() + 1;
+    check(drop && partial.minY() <= 50, "The edge of the explored land drops " + MapMesh.SKIRT + " blocks: lowest " + partial.minY());
     // LOD merge
     int a = MapSample.pack(60, 3, false, 0, false), b = MapSample.pack(64, 3, false, 0, false), w = MapSample.pack(62, 5, true, 10, false);
     int mg = MapMesh.merge(new int[] {a, b, a, b}, 4);
@@ -369,28 +410,20 @@ final class AtlasMapTest {
     check(MapSample.water(MapMesh.merge(new int[] {w, w, a, 0}, 4)) && !MapSample.water(MapMesh.merge(new int[] {w, a, a, b}, 4)), "Water is a majority of the known samples");
     check(MapMesh.merge(new int[] {0, 0, 0, 0}, 4) == 0, "A footprint with nothing known stays unexplored");
     check(MapSample.known(MapMesh.merge(new int[] {0, a, 0, 0}, 4)), "One known sample is enough to know a footprint");
-    // fog: an empty tile is all fog; a half explored tile shows both
-    var none = MapMesh.build(terrain(0, 0, 0, 0), 0, 0, 4);
-    boolean fog = true;
-    for (int v = 0; v < none.vertices(); v++) fog &= colorAt(none, v) == MapMesh.FOG || colorAt(none, v) == MapSample.lit(MapMesh.FOG, 110);
-    check(fog && none.known() == 0, "A tile nobody explored is fog all over");
-    var half = MapMesh.build(terrain(-100, -100, 32, 64), 0, 0, 2);
-    int fogged = 0, lit = 0;
-    for (int v = 0; v < 33 * 33; v++) if (colorAt(half, v) == MapMesh.FOG) fogged++;
-    else lit++;
-    check(fogged > 100 && lit > 400 && half.known() > 0 && half.known() < 33 * 33, "A half explored tile has both fog and land: " + fogged + " fog, " + lit + " land");
-    // water is flat: a lake's vertices share a height
-    var lakeMesh = MapMesh.build((lx, lz) -> MapSample.pack(63, 5, true, 12, false), 0, 0, 1);
-    var lb = java.nio.ByteBuffer.wrap(lakeMesh.vb()).order(java.nio.ByteOrder.nativeOrder());
-    boolean flat = true;
-    for (int v = 0; v < 65 * 65; v++) flat &= lb.getFloat(v * 16 + 4) == 63f;
-    check(flat, "Water is drawn flat at its surface");
+    // light: the faces are lit from the north west, the grain is small and stable
+    check(MapMesh.L_TOP > MapMesh.L_W && MapMesh.L_W > MapMesh.L_N && MapMesh.L_N > MapMesh.L_E && MapMesh.L_E > MapMesh.L_S, "Top, west, north, east and south walls get less and less light");
+    boolean grainOk = true;
+    for (int i = 0; i < 400; i++) grainOk &= Math.abs(MapMesh.grain(i * 7, i * 13, 1)) <= 9 && Math.abs(MapMesh.grain(i, -i, 8)) <= 3 && MapMesh.grain(i, i, 2) == MapMesh.grain(i, i, 2);
+    check(grainOk, "The grain of a column is a few percent");
     check(MapMesh.light(0, 0) > 240 && MapMesh.light(0, 0) < 280, "A flat patch is lit about as it is: " + MapMesh.light(0, 0));
     check(MapMesh.light(2f, 0) > MapMesh.light(-2f, 0), "A slope facing the north west is brighter than one facing away");
-    check(MapMesh.light(0, 2f) > MapMesh.light(0, -2f), "A slope facing north is brighter than one facing south");
     check(MapMesh.lodFor(2000, AtlasConfig.Quality.HIGH) == 1 && MapMesh.lodFor(30, AtlasConfig.Quality.HIGH) == 8 && MapMesh.lodFor(100, AtlasConfig.Quality.HIGH) == 4 && MapMesh.lodFor(2000, AtlasConfig.Quality.MEDIUM) == 2, "Detail follows the zoom and the quality");
-    var same = MapMesh.build(all, 0, 0, 2);
-    check(java.util.Arrays.equals(same.vb(), MapMesh.build(all, 0, 0, 2).vb()) && java.util.Arrays.equals(same.ib(), MapMesh.build(all, 0, 0, 2).ib()), "The builder is deterministic");
+    var same = MapMesh.build(all, 0, 0, 2, Integer.MAX_VALUE);
+    check(java.util.Arrays.equals(same.vb(), MapMesh.build(all, 0, 0, 2, Integer.MAX_VALUE).vb()) && java.util.Arrays.equals(same.ib(), MapMesh.build(all, 0, 0, 2, Integer.MAX_VALUE).ib()), "The builder is deterministic");
+  }
+
+  static int brightness(int argb) {
+    return (argb >> 16 & 255) + (argb >> 8 & 255) + (argb & 255);
   }
 
   static int colorAt(MapMesh.Mesh m, int v) {
@@ -409,11 +442,10 @@ final class AtlasMapTest {
     boolean fog = true;
     for (int p : none) fog &= p == 0;
     check(fog, "An unexplored flat tile is transparent, so the haze of the screen shows");
-    // flat ground has the same colour in both modes
+    // flat ground in the flat map is the colour of its block, lit about as it is
     IntBinaryOperator flatLand = (lx, lz) -> MapSample.pack(70, MapColor.GRASS.id, false, 0, false);
-    var m = MapMesh.build(flatLand, 0, 0, 1);
     var f = MapFlat.render(flatLand, 0, 0);
-    check(colorAt(m, 10 * 65 + 10) == f[10 * 64 + 10], "The relief and the flat map agree on flat ground");
+    check(Math.abs(brightness(f[10 * 64 + 10]) - brightness(MapSample.PALETTE[MapColor.GRASS.id])) < 60, "Flat ground is drawn in the colour of its block");
   }
 
   // ------------------------------------------------------------------ the benchmark
@@ -434,13 +466,13 @@ final class AtlasMapTest {
     };
     var sb = new StringBuilder("[AtlasBench] map build per tile (128x128 blocks, synthetic rough terrain):");
     for (int step : new int[] {1, 2, 4, 8}) {
-      for (int w = 0; w < 30; w++) sink += MapMesh.build(rough, w, -w, step).vertices();
+      for (int w = 0; w < 30; w++) sink += MapMesh.build(rough, w, -w, step, Integer.MAX_VALUE).vertices();
       int runs = step == 1 ? 120 : 300;
       long t0 = System.nanoTime();
       MapMesh.Mesh m = null;
-      for (int i = 0; i < runs; i++) m = MapMesh.build(rough, i % 7, i % 5, step);
+      for (int i = 0; i < runs; i++) m = MapMesh.build(rough, i % 7, i % 5, step, Integer.MAX_VALUE);
       double ms = (System.nanoTime() - t0) / 1e6 / runs;
-      sb.append(String.format(" step %d: %.2f ms, %d vertices, %d indices, %d KB;", step, ms, m.vertices(), m.indices() / 3, m.bytes() / 1024));
+      sb.append(String.format(" step %d: %.2f ms, %d vertices, %d triangles, %d KB;", step, ms, m.vertices(), m.indices() / 3, m.bytes() / 1024));
       check(ms < 40, "A tile builds in under 40 ms at step " + step + ": " + ms);
     }
     for (int w = 0; w < 30; w++) sink += MapFlat.render(rough, w, w).length;

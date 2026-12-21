@@ -24,6 +24,8 @@ final class AtlasClient {
   static volatile byte[] siteOwner = new byte[0];
   /** Bumped whenever the places or the state change, so the compass and the map rebuild what they derived from them. */
   static volatile int version;
+  /** The player's own waypoints, replaced whole whenever the server sends the list. */
+  static volatile java.util.List<Marks.Mark> marks = java.util.List.of();
   /** The last discovery announced: the line is drawn for a few seconds. */
   static volatile long foundKey;
   static volatile int foundOwner;
@@ -38,6 +40,10 @@ final class AtlasClient {
     });
     e.register(AtlasNet.Sites.TYPE, (msg, ctx) -> sites(msg));
     e.register(AtlasNet.Found.TYPE, (msg, ctx) -> found(msg));
+    e.register(AtlasNet.MarkList.TYPE, (msg, ctx) -> {
+      marks = msg.marks();
+      version++;
+    });
   }
 
   @SubscribeEvent
@@ -45,6 +51,7 @@ final class AtlasClient {
     state = AtlasNet.State.none();
     siteKeys = new long[0];
     siteOwner = new byte[0];
+    marks = java.util.List.of();
     foundAt = Long.MIN_VALUE;
     version++;
   }
@@ -110,6 +117,10 @@ final class AtlasClient {
   }
 
   static void ask(AtlasNet.Act act) {
+    ClientPacketDistributor.sendToServer(act);
+  }
+
+  static void ask(AtlasNet.MarkAct act) {
     ClientPacketDistributor.sendToServer(act);
   }
 }

@@ -11,17 +11,17 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The one question the compass and the map ask the server: which markers does this player have (docs/ATLAS.md). Quest objectives of
- * the followed quests, the Nemesis being tracked, the places discovered, the place of the last death, the bed and the custom
- * waypoint. Everything is computed from existing data, read only; nothing here changes a quest or a Nemesis.
+ * the live quests (the followed ones first), the Nemesis being tracked, the places discovered and the bed. The player's own waypoints, the death
+ * mark among them, are {@link Marks} and travel on their own. Everything is computed from existing data, read only; nothing here changes a quest or a Nemesis.
  */
 final class Waypoints {
   private Waypoints() {}
 
   enum Type {
-    QUEST, SITE, NEMESIS, DEATH, BED, CUSTOM;
+    QUEST, SITE, NEMESIS, BED, MARK;
 
     static Type of(int i) {
-      return i >= 0 && i < values().length ? values()[i] : CUSTOM;
+      return i >= 0 && i < values().length ? values()[i] : MARK;
     }
   }
 
@@ -37,36 +37,41 @@ final class Waypoints {
   record Target(int dim, int x, int y, int z, int radius) {}
 
   /** Every marker the player has. {@code sites} false leaves out the discovered places (the compass wants the rest at 1 Hz). */
+  /** Quests that are live but not followed still get a marker for the map (the compass draws only the followed ones), up to this many. */
+  static final int MORE = 12;
+
   static List<Point> of(ServerPlayer p, boolean sites) {
     var s = Quests.server(p);
     var out = new ArrayList<Point>();
     var data = AtlasData.of(s).get(p.getUUID());
     var book = Quests.peek(p);
     if (data != null && book != null) {
+      // the followed quests first, then the other live ones (the map can show them all), at most MORE of those
       for (var id : data.follow) {
         var q = book.find(NemesisData.uuid(id));
         if (q == null || !q.state.live()) continue;
         var pt = quest(s, p, q);
         if (pt != null) out.add(pt);
       }
+      int more = 0;
+      for (var q : book.quests) {
+        if (!q.state.live() || data.isFollowed(q.id.toString()) || more >= MORE) continue;
+        var pt = quest(s, p, q);
+        if (pt != null) {
+          out.add(pt);
+          more++;
+        }
+      }
     }
     if (data != null && !data.tracked.isEmpty()) {
       var n = AtlasNemesis.marker(s, p, data.tracked);
       if (n != null) out.add(n);
-    }
-    var death = p.getLastDeathLocation();
-    if (death.isPresent()) {
-      var g = death.get();
-      out.add(new Point(Type.DEATH, Atlas.I_DEATH, Atlas.dim(g.dimension()), g.pos().getX(), g.pos().getY(), g.pos().getZ(), 0, 0, 0, -1, 0, "", T.tr("Where you fell"), Component.empty()));
     }
     var respawn = p.getRespawnConfig();
     if (respawn != null) {
       var g = respawn.respawnData().globalPos();
       out.add(new Point(Type.BED, Atlas.I_BED, Atlas.dim(g.dimension()), g.pos().getX(), g.pos().getY(), g.pos().getZ(), 0, 0, 0, -1, 0, "", T.tr("Your respawn point"), Component.empty()));
     }
-    if (data != null)
-      for (var e : data.custom.entrySet())
-        out.add(new Point(Type.CUSTOM, Atlas.I_CUSTOM, e.getKey(), e.getValue()[0], -1, e.getValue()[1], 0, 0, 0, -1, 0, "", T.tr("Waypoint"), Component.empty()));
     if (sites && data != null) {
       for (long k : data.found) {
         var pt = site(s, k);

@@ -30,8 +30,10 @@ final class MapTiles {
     final int tx, tz;
     int step;
     GpuBuffer vb, ib;
-    int indexCount, vertices;
+    int indexCount, waterCount, vertices;
     float minY, maxY;
+    /** When the mesh first came to the card (nanoTime), for the rise animation; 0 when it has none. */
+    long bornAt;
     DynamicTexture tex;
     Identifier texId;
     long builtFor = Long.MIN_VALUE, requestedAt = Long.MIN_VALUE, used;
@@ -70,8 +72,10 @@ final class MapTiles {
     final boolean flat;
     final long version;
     final int prio;
+    final int snow;
 
-    Job(Tile tile, int[][] snap, int cx0, int cz0, int step, boolean flat, long version, int prio) {
+    Job(Tile tile, int[][] snap, int cx0, int cz0, int step, boolean flat, long version, int prio, int snow) {
+      this.snow = snow;
       this.tile = tile;
       this.snap = snap;
       this.cx0 = cx0;
@@ -94,7 +98,7 @@ final class MapTiles {
       try {
         long t0 = System.nanoTime();
         if (flat) done.add(new Done(tile, version, 1, null, MapFlat.render(this::at, tile.tx, tile.tz)));
-        else done.add(new Done(tile, version, step, MapMesh.build(this::at, tile.tx, tile.tz, step), null));
+        else done.add(new Done(tile, version, step, MapMesh.build(this::at, tile.tx, tile.tz, step, snow), null));
         buildNanos += System.nanoTime() - t0;
         builds++;
       } catch (RuntimeException e) {
@@ -126,11 +130,14 @@ final class MapTiles {
   volatile long buildNanos, builds, failed;
   long uploaded, uploadedBytes;
   int cap;
+  /** The height from which bare ground turns white in this dimension, or Integer.MAX_VALUE. */
+  final int snow;
 
-  MapTiles(MapStore store, boolean flat, int cap) {
+  MapTiles(MapStore store, boolean flat, int cap, int snow) {
     this.store = store;
     this.flat = flat;
     this.cap = cap;
+    this.snow = snow;
   }
 
   static long key(int tx, int tz) {
@@ -180,7 +187,7 @@ final class MapTiles {
     t.pending = true;
     t.requestedAt = frame;
     inFlight++;
-    worker.execute(new Job(t, snap, cx0, cz0, want, flat, v, prio));
+    worker.execute(new Job(t, snap, cx0, cz0, want, flat, v, prio, snow));
     return t;
   }
 
@@ -223,24 +230,26 @@ final class MapTiles {
 
   private void upload(Tile t, MapMesh.Mesh m) {
     var device = RenderSystem.getDevice();
-    var vbuf = MemoryUtil.memAlloc(m.vb().length);
-    var ibuf = MemoryUtil.memAlloc(Math.max(1, m.indices()) * 2);
+    var vbuf = MemoryUtil.memAlloc(Math.max(16, m.vb().length));
+    var ibuf = MemoryUtil.memAlloc(Math.max(1, m.indices()) * 4);
     try {
       vbuf.put(m.vb()).flip();
-      for (int i = 0; i < m.indices(); i++) ibuf.putShort(m.ib()[i]);
-      if (m.indices() == 0) ibuf.putShort((short) 0); // a tile whose cells are all unexplored draws nothing, but the buffer is never empty
+      for (int i = 0; i < m.indices(); i++) ibuf.putInt(m.ib()[i]);
+      if (m.indices() == 0) ibuf.putInt(0); // a tile whose cells are all unexplored draws nothing, but the buffer is never empty
       ibuf.flip();
       var vb = device.createBuffer(() -> "noctis atlas vertices", GpuBuffer.USAGE_VERTEX, vbuf);
       var ib = device.createBuffer(() -> "noctis atlas indices", GpuBuffer.USAGE_INDEX, ibuf);
       if (t.vb != null) t.vb.close();
       if (t.ib != null) t.ib.close();
+      if (t.vb == null) t.bornAt = System.nanoTime();
       t.vb = vb;
       t.ib = ib;
     } finally {
       MemoryUtil.memFree(vbuf);
       MemoryUtil.memFree(ibuf);
     }
-    t.indexCount = m.indices();
+    t.indexCount = m.waterStart();
+    t.waterCount = m.indices() - m.waterStart();
     t.vertices = m.vertices();
     t.minY = m.minY();
     t.maxY = m.maxY();

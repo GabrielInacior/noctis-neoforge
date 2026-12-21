@@ -18,6 +18,8 @@ final class Atlas {
   static final int OVERWORLD = 0, NETHER = 1, END = 2, LIMIAR = 3, GEHENA = 4, HALL = 5, OTHER = 6, DIMS = 7;
   static final String[] DIM_ID = {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end", "noctis:limiar", "noctis:gehena", "noctis:hall"};
   static final String[] DIM_NAME = {T.n("Overworld"), T.n("Nether"), T.n("The End"), T.n("The Threshold"), T.n("Gehena"), T.n("The Hall"), T.n("Elsewhere")};
+  /** The short names on the map's tabs. */
+  static final String[] DIM_SHORT = {T.n("Overworld"), T.n("Nether"), T.n("End"), T.n("Threshold"), T.n("Gehena"), T.n("Hall"), T.n("Elsewhere")};
   private static final Map<String, Integer> DIM_OF = new HashMap<>();
 
   static {
@@ -81,7 +83,8 @@ final class Atlas {
 
   /** Icon numbers of the atlas sheet (tools/atlas_icons.py draws them in this order). */
   static final int I_QUEST = 0, I_AREA = 1, I_TOWN = 2, I_CASTLE = 3, I_CRYPT = 4, I_LAIR = 5, I_DUNGEON = 6, I_PORTAL = 7, I_CAMP = 8, I_SHRINE = 9, I_RUIN = 10, I_NEMESIS = 11, I_DEATH = 12, I_BED = 13,
-      I_CUSTOM = 14, I_PLAYER = 15, I_ARROW = 16, I_RING = 17, I_COUNT = 18;
+      I_CUSTOM = 14, I_PLAYER = 15, I_ARROW = 16, I_RING = 17, I_STAR = 18, I_HOME = 19, I_PICK = 20, I_SWORD = 21, I_TREE = 22, I_GEM = 23, I_CHEST = 24, I_ANCHOR = 25, I_CROSS = 26,
+      I_DROP = 27, I_HEART = 28, I_COUNT = 29;
 
   static int icon(Kind k) {
     return I_TOWN + k.ordinal();
