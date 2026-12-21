@@ -373,7 +373,41 @@ final class NemesisBodyTest {
     p.getInventory().clearContent();
   }
 
+  /**
+   * A Nemesis is made from a fiend, and a fiend of a level-40 world can roll an Elite (about 4 percent) whose virtual health used to be
+   * read as the base of the Nemesis's own rise: it came out dozens of times too tough, a hard blow no longer put it on its knees, and
+   * the downed test failed about one run in twenty. Every second body here is made an Elite and dressed again, which is that same path.
+   */
+  static void kneelsEveryTime(GameTestHelper test) {
+    var l = test.getLevel();
+    var d = Nemesis.data(l.getServer());
+    var p = RaidTest.player(test, 40);
+    Noctis.put(p, "path", 1);
+    double expected = 30 * NemesisBody.HEALTH[3] * Might.zone(40, Might.NEMESIS_HP_EASE, Might.NEMESIS_DMG_EASE)[0];
+    for (int i = 0; i < 30; i++) {
+      d.reset();
+      var n = rec(d, 0, 3, 0);
+      Mob m = NemesisBody.spawn(l, n, test.absolutePos(new BlockPos(2, 2, 2)));
+      if (m == null) {
+        check(false, "no body to bring down in round " + i);
+        return;
+      }
+      if (i % 2 == 1) {
+        Might.elite(m, 40, 0);
+        m.getPersistentData().remove("noctisNemDressed");
+        NemesisBody.dress(m, n);
+      }
+      check(Math.abs(Might.fullHealth(m) - expected) < 2 && m.getPersistentData().getIntOr("mightElite", 0) == 0, "round " + i + ": the body has the health of its rank, " + Might.fullHealth(m) + " against " + expected);
+      m.invulnerableTime = 0;
+      m.hurtServer(l, l.damageSources().playerAttack(p), m.getMaxHealth() * 4);
+      check(m.isAlive() && NemesisVerbs.downed(m), "round " + i + ": a blow that would have killed it puts it on its knees");
+      NemesisBody.vanish(l, m);
+    }
+    d.reset();
+  }
+
   static void downed(GameTestHelper test) {
+    kneelsEveryTime(test);
     var l = test.getLevel();
     var d = Nemesis.data(l.getServer());
     d.reset();

@@ -1,5 +1,13 @@
 # Changelog
 
+## Nemesis flake: an Elite fiend made a Nemesis dozens of times too tough (21/12/2026, branch wt/flake)
+
+- **Observed.** `NemesisBodyTest.downed` failed about one run in twenty with four checks (on its knees, minions gone, victor known, nothing touches it) while "a blow that would have killed it does not" still passed. A 200-round loop of the same blow on a rank 3 vampire body at Blood Level 40 failed 10 times (5 percent), every time with `virtualHp` 88704 against 3360 on the good rounds: the blow reached the body as about 45 damage, not 1 200, so `NemesisVerbs.fall` correctly saw no reason to kneel it and the body simply survived.
+- **Root cause.** A bound Nemesis is a Fiend. `Fiends.finalizeSpawn` raises the fiend with the world and, for a veteran (above Blood Level 30), rolls an Elite (`Might.elite`, 4 percent at level 40: virtual health tag, x3 health). `NemesisBody.dress` then writes the Nemesis's own base health and calls `Might.rezone(..., rewritten = true)`, which read the stale `virtualHp` of the fiend through `Might.fullHealth` as the base of the Nemesis's rise: 26 times the intended health, and `Sovereigns.tough` cut every blow by the same ratio. Not a damage-event ordering or hit-immunity problem, and not the random crit. The same stale tag also corrupted a rank-up re-dress.
+- **Implemented, fix.** `Might.forgetRise` removes the rise tags (`virtualHp`, `mightZone`, `mightElite`, `mightHp`, `mightDmg`); `NemesisBody.dress` calls it before it writes health and damage.
+- **Implemented, test.** `NemesisBodyTest.kneelsEveryTime` (inside the required `pactos` run): 30 rounds, every second body made an Elite and dressed again, each asserting the health of its rank and that a blow of four times its health puts it on its knees. With the fix disabled it fails on every odd round (health 120960 against 3360).
+- **Verified.** The 200-round loop (temporary, not committed): 0 failures with the fix against 10 without.
+
 ## Optimization stage: the cost harness, the first measured fixes (21/12/2026, branch wt/opt)
 
 Method, machine and every number: [docs/PERFORMANCE.md](docs/PERFORMANCE.md). Measured first, fixed second, measured again.
