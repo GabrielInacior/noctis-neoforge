@@ -1,0 +1,204 @@
+"""Repair the hard defects tools/coherence_lint.py finds in finished templates: a lectern or a chair that looks into a wall, a wall rack with air behind it, a wall
+sign or banner on nothing. Each one is turned to a side where it works (its back to a wall, its front free) and removed when it has no such side.
+
+    python tools/coherence_fix.py                 every structure outside the towns
+    python tools/coherence_fix.py plague_asylum   only those
+    python tools/coherence_fix.py --dry           what would change
+
+It works on the stitched structure (a piece on a tile border looks at the neighbouring tile) and writes back into the tile that owns the block, so it cannot be
+folded into the per-file tools/structure_repair.py. Run it after tools/book_pass.py (the lecterns are placed there); tools/regen_structure.sh does. Idempotent.
+Block entities of a removed block go with it; a rack or a prop of two blocks loses both halves.
+"""
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import coherence_lint as CL  # noqa: E402
+import audit_structures as AS  # noqa: E402
+
+
+def apply(path, patches):
+    """patches: {(x, y, z): ('face', f) | ('remove', None)} in the piece's own coordinates. Returns the number of blocks changed."""
+    import nbtlib as nb
+    import gore_dressing as GD
+    path = Path(path)
+    f = nb.load(path)
+    pal = f['palette']
+    keys = []
+    for c in pal:
+        props = c.get('Properties')
+        keys.append(str(c['Name']) + ('|' + ','.join(f'{k}={v}' for k, v in props.items()) if props else ''))
+    index = {k: i for i, k in reversed(list(enumerate(keys)))}
+    if 'minecraft:air' not in index:
+        pal.append(nb.Compound(Name=nb.String('minecraft:air')))
+        index['minecraft:air'] = len(pal) - 1
+    n = 0
+    moves = {pos: pt for pos, pt in patches.items() if pt[0] == 'move'}
+    carried = {}
+    for b in f['blocks']:
+        pos = tuple(int(v) for v in b['pos'])
+        if pos in moves:
+            carried[pos] = (int(b['state']), b.get('nbt'))
+    placed = {}
+    for src, mv in moves.items():
+        dst = mv[1]
+        state, tag = carried[src]
+        if len(mv) > 2 and mv[2]:
+            c = pal[state]
+            new = {k: str(v) for k, v in dict(c.get('Properties') or {}).items()}
+            new['facing'] = mv[2]
+            key = str(c['Name']) + '|' + ','.join(f'{k}={v}' for k, v in new.items())
+            if key not in index:
+                nc = nb.Compound(Name=nb.String(str(c['Name'])))
+                nc['Properties'] = nb.Compound({k: nb.String(v) for k, v in new.items()})
+                pal.append(nc)
+                index[key] = len(pal) - 1
+            state = index[key]
+        placed[dst] = (state, tag)
+    places = {pos: pt for pos, pt in patches.items() if pt[0] == 'table'}
+    seen = set()
+    for b in f['blocks']:
+        pos = tuple(int(v) for v in b['pos'])
+        if pos in placed:
+            b['state'] = nb.Int(placed[pos][0])
+            if placed[pos][1] is not None:
+                b['nbt'] = placed[pos][1]
+            seen.add(pos)
+            n += 1
+            continue
+        patch = patches.get(pos)
+        if not patch:
+            continue
+        op, face = patch[0], patch[1]
+        if op == 'table':
+            continue
+        if op == 'move':
+            b['state'] = nb.Int(index['minecraft:air'])
+            if 'nbt' in b:
+                del b['nbt']
+            n += 1
+            continue
+        if op == 'remove-if':
+            if not str(pal[int(b['state'])]['Name']).endswith(':' + face):
+                continue
+            op = 'remove'
+        if op == 'remove':
+            b['state'] = nb.Int(index['minecraft:air'])
+            if 'nbt' in b:
+                del b['nbt']
+            n += 1
+            continue
+        c = pal[int(b['state'])]
+        name = str(c['Name'])
+        new = {k: str(v) for k, v in dict(c.get('Properties') or {}).items()}
+        new['facing'] = face
+        key = name + '|' + ','.join(f'{k}={v}' for k, v in new.items())
+        if key not in index:
+            nc = nb.Compound(Name=nb.String(name))
+            nc['Properties'] = nb.Compound({k: nb.String(v) for k, v in new.items()})
+            pal.append(nc)
+            index[key] = len(pal) - 1
+        b['state'] = nb.Int(index[key])
+        n += 1
+    for pos, (_, face) in places.items():
+        key = 'noctis:vesper_tea_table|facing=' + face
+        if key not in index:
+            nc = nb.Compound(Name=nb.String('noctis:vesper_tea_table'))
+            nc['Properties'] = nb.Compound({'facing': nb.String(face)})
+            pal.append(nc)
+            index[key] = len(pal) - 1
+        done = False
+        for b in f['blocks']:
+            if tuple(int(v) for v in b['pos']) == pos:
+                b['state'] = nb.Int(index[key])
+                done = True
+        if not done:
+            f['blocks'].append(nb.Compound(pos=nb.List[nb.Int]([nb.Int(v) for v in pos]), state=nb.Int(index[key])))
+        n += 1
+    for dst, (state, tag) in placed.items():
+        if dst in seen:
+            continue
+        e = nb.Compound(pos=nb.List[nb.Int]([nb.Int(v) for v in dst]), state=nb.Int(state))
+        if tag is not None:
+            e['nbt'] = tag
+        f['blocks'].append(e)
+        n += 1
+    GD.save(f, path)
+    return n
+
+
+def plan(sid):
+    res = CL.lint(sid)
+    by_file = defaultdict(dict)
+    for fx in res['fixes']:
+        gx, gy, gz = fx['pos']
+        for o, path, size in res['pieces']:
+            if all(o[i] <= fx['pos'][i] < o[i] + size[i] for i in range(3)):
+                local = (gx - o[0], gy - o[1], gz - o[2])
+                act = ('face', fx['facing']) if fx['op'] == 'face' else ('remove', None)
+                if fx['op'] == 'table':
+                    act = ('table', fx['facing'])
+                if fx['op'] == 'move':
+                    t = fx['to']
+                    if not all(o[i] <= t[i] < o[i] + size[i] for i in range(3)):
+                        if 'lectern' in fx['name']:
+                            break                      # a lectern is never taken away; one whose new place is in another tile stays
+                        act = ('remove', None)
+                    else:
+                        tl = (t[0] - o[0], t[1] - o[1], t[2] - o[2])
+                        act = ('move', tl, fx['facing'] if ('lectern' in fx['name'] or 'chest' in fx['name']) else None)
+                        if fx['two']:
+                            by_file[path][(local[0], local[1] + 1, local[2])] = ('move', (tl[0], tl[1] + 1, tl[2]))
+                by_file[path][local] = act
+                if fx['op'] == 'remove' and fx['kind'] == 'rack_open':
+                    by_file[path][(local[0], local[1] + 1, local[2])] = ('remove-if', fx['name'])
+                break
+    return sid, res['counts'], by_file
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    dry = '--dry' in sys.argv
+    singles, dun = AS.structure_ids()
+    ids = args or singles + dun
+    from multiprocessing import Pool
+    with Pool(min(6, len(ids))) as pool:
+        plans = pool.map(plan, ids, chunksize=1)
+    total = 0
+    def reach(sid):
+        iss = AS.audit(sid)['issues']
+        return len(iss.get('unreach_floor', [])) + len(iss.get('unreach_chest', []))
+    for sid, counts, by_file in plans:
+        faced = removed = 0
+        tables = [(path, pos) for path, patches in by_file.items() for pos, act in patches.items() if act[0] == 'table']
+        before = reach(sid) if tables and not dry else 0
+        for path, patches in by_file.items():
+            real = {}
+            for pos, act in patches.items():
+                if act[0] == 'remove-if':
+                    continue
+                real[pos] = act
+            # the upper half of a removed two-block rack goes with it
+            for pos, act in patches.items():
+                if act[0] == 'remove-if' and real.get((pos[0], pos[1] - 1, pos[2]), ('',))[0] == 'remove':
+                    real[pos] = act
+            faced += sum(1 for a in real.values() if a[0] in ('face', 'move', 'table'))
+            removed += sum(1 for a in real.values() if a[0] in ('remove', 'remove-if'))
+            if real and not dry:
+                apply(path, real)
+        if tables and not dry and reach(sid) > before:
+            # a small table closed a way the audit's flood fill needed (a room reachable through the cell): the tables of this structure come off again
+            for path, pos in tables:
+                apply(path, {pos: ('remove', None)})
+            print(f'{sid:26} tables taken back: they cut a room off ({len(tables)})')
+            faced -= len(tables)
+        if faced or removed:
+            print(f'{sid:26} turned {faced:3}  removed {removed:3}')
+        total += faced + removed
+    print(('would change ' if dry else 'changed ') + f'{total} blocks')
+
+
+if __name__ == '__main__':
+    main()

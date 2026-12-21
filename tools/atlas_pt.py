@@ -11,6 +11,7 @@ import json,sys
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'tools'))
 import i18n
+from atlas_pt_data import PT_OLD
 LANG=root/'src/main/resources/assets/noctis/lang'
 
 PT={
@@ -126,19 +127,23 @@ PT={
 'Zoom in (+)':'Aproximar (+)',
 'Zoom out (-)':'Afastar (-)',
 }
-# texts that start with a section sign: the sign is part of the key, not of the line (the game puts it back)
-SIGN={'You have %s waypoints. Delete one first.':'§6','There is a waypoint here already.':'§6'}
+
+PT.update({k:v for k,v in PT_OLD.items() if k not in PT})
+# lines that are the same word in both languages but must exist in the file
+RAW={'noctis.t.nether.b5ed296386':'Nether','noctis.ui.atlas.compass.n':'N','noctis.ui.atlas.compass.s':'S','noctis.ui.atlas.compass.e':'L','noctis.ui.atlas.compass.w':'O'}
 
 def main():
  en=json.load(open(LANG/'en_us.json',encoding='utf8'))
  pt=json.load(open(LANG/'pt_br.json',encoding='utf8'))
  by_key={}
  for text,tr in PT.items():
-  src=SIGN.get(text,'')+text
-  k=i18n.key(src)
-  if k not in en:
-   print('no English key for',repr(text));continue
-  by_key[k]=tr
+  found=False
+  # the same text with a colour code in front has its own key; the line never carries the code
+  for lead in ('','§6','§c','§e','§a','§7'):
+   k=i18n.key(lead+text)
+   if k in en:by_key[k]=tr;found=True
+  if not found:print('no English key for',repr(text))
+ by_key.update(RAW)
  n=0
  for k,v in by_key.items():
   if pt.get(k)!=v:pt[k]=v;n+=1

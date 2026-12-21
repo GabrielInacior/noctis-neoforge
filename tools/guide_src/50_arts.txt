@@ -2,7 +2,7 @@
 title: Casting Arts ¦ Lançando artes
 summary: Five wheel slots, one form slot and the rules every cast follows. ¦ Cinco espaços de roda, um espaço de forma e as regras que todo lançamento segue.
 img: art_library | The Art Library (`L`) with its five wheel slots. ¦ A Biblioteca de Artes (`L`) com seus cinco espaços de roda.
-An art is a power with an energy cost, a cooldown and a Blood Level. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. You learn an art by taking its node in the [[web_overview|Blood Web]], then equip it in the [[art_library|Art Library]]. ¦ Uma arte é um poder com custo de energia, recarga e Nível de Sangue. Seu pacto ensina doze artes compartilhadas e sua linhagem outras doze, que se abrem conforme seu Nível de Sangue sobe. Você aprende uma arte ao tomar o nó dela na [[web_overview|Teia de Sangue]] e depois a equipa na [[art_library|Biblioteca de Artes]].
+An art is a power with an energy cost, a cooldown and a Blood Level. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. You learn an art by taking its node in the [[web_overview|Blood Web]], then equip it in the [[art_library|Art Library]]. ¦ Uma arte é um poder com custo de energia, recarga e Nível de Sangue. Seu pacto ensina doze artes compartilhadas e sua linhagem outras doze, que se abrem conforme seu Nível de Sangue sobe. Você aprende uma arte ao tomar o nó dela na [[web_overview|Teia de Sangue]] e depois equipá-la na [[art_library|Biblioteca de Artes]].
 # How to cast ¦ Como lançar
 - `R` casts the selected art. `G` turns on scroll mode, where the mouse wheel picks the art. ¦ `R` lança a arte selecionada. `G` liga o modo de rolagem, em que a roda do mouse escolhe a arte.
 - `X` opens the quick wheel; keypad `1` to `5` cast a slot directly. All keys can be rebound. ¦ `X` abre a roda rápida; o teclado numérico `1` a `5` lança um espaço diretamente. Todas as teclas podem ser remapeadas.
@@ -10,7 +10,7 @@ An art is a power with an energy cost, a cooldown and a Blood Level. Your pact t
 # Rules ¦ Regras
 - The server checks the cost and the cooldown; a cast that fails tells you why. ¦ O servidor confere o custo e a recarga; um lançamento que falha diz o motivo.
 - Area arts look for up to 16 monsters with line of sight. They exclude friendly guards and do not target other players. ¦ Artes em área procuram até 16 monstros com linha de visão. Excluem guardas aliados e não atingem outros jogadores.
-- Without a bloodline you have no arts: swear an [[oaths|oath]] first. ¦ Sem uma linhagem você não tem artes: jure primeiro um [[oaths|juramento]].
+- Without a bloodline you have no arts: swear an [[oaths|oath]] first. ¦ Sem uma linhagem você não tem artes: faça primeiro um [[oaths|juramento]].
 - Each cast earns [[mastery|mastery]] experience for that art. ¦ Cada lançamento rende experiência de [[mastery|maestria]] para aquela arte.
 - A cost can be lowered by the Lilin passive, by mastery, by the Frugality talent of a form and by accessories. ¦ Um custo pode ser reduzido pela passiva Lilin, pela maestria, pelo talento Frugalidade de uma forma e por acessórios.
 check: signature
@@ -31,7 +31,7 @@ title: Arts of Another Bloodline ¦ Artes de outra linhagem
 summary: Buy Art Scrolls from the scholars of other houses and cast what their blood casts. ¦ Compre Pergaminhos de Arte dos eruditos de outras casas e lance o que o sangue deles lança.
 A bloodline does not keep every secret. The scholars of a house sell **Art Scrolls** of that house's bloodline arts to outsiders it has come to trust. A bloodline that no house is patron of is taught by the houses of its pact. ¦ Uma linhagem não guarda todos os segredos. Os eruditos de uma casa vendem **Pergaminhos de Arte** com as artes da linhagem dessa casa a quem é de fora e ganhou a confiança dela. Uma linhagem que não tem casa padroeira é ensinada pelas casas do pacto dela.
 # How to learn one ¦ Como aprender uma
-- Swear an [[oaths|oath]] first. Blood with no school cannot hold a foreign art. ¦ Jure primeiro um [[oaths|juramento]]. Sangue sem escola não retém uma arte alheia.
+- Swear an [[oaths|oath]] first. Blood with no school cannot hold a foreign art. ¦ Faça primeiro um [[oaths|juramento]]. Sangue sem escola não retém uma arte alheia.
 - Earn standing with the house, then find a scholar of that house and ask to see its wares. Scrolls you may buy are at the top. ¦ Ganhe prestígio com a casa, encontre um erudito dela e peça para ver as mercadorias. Os pergaminhos que você pode comprar ficam no alto.
 - If nothing is for sale yet, the scholar tells you what is missing: standing, Blood Level or a more senior teacher. ¦ Se ainda não houver nada à venda, o erudito diz o que falta: prestígio, Nível de Sangue ou um mestre mais graduado.
 - Right-click the scroll to read it. The art appears under Foreign arts in the [[art_library|Art Library]] (`L`), ready to bind. ¦ Clique com o botão direito no pergaminho para lê-lo. A arte aparece em Artes de fora na [[art_library|Biblioteca de Artes]] (`L`), pronta para equipar.

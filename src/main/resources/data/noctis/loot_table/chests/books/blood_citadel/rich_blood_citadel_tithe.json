@@ -22,102 +22,6 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Count of the Returners",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.1"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.2"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.3"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.4"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.5"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.6"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.blood_citadel.vol.returners.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.blood_citadel.vol.returners.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
-         "title": "The Hours of the Abbey",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bells.1"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bells.2"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bells.3"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bells.4"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bells.5"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bells.6"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.blood_citadel.vol.bells.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.blood_citadel.vol.bells.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
          "title": "The Tithe Wagon",
          "author": "",
          "generation": 1,
@@ -169,37 +73,127 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Baker's Honey",
+         "title": "The Laundry Book",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.blood_citadel.vol.bread.1"
+           "translate": "noctis.misc.blood_citadel.vol.linen.1"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.bread.2"
+           "translate": "noctis.misc.blood_citadel.vol.linen.2"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.bread.3"
+           "translate": "noctis.misc.blood_citadel.vol.linen.3"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.bread.4"
+           "translate": "noctis.misc.blood_citadel.vol.linen.4"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.bread.5"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.bread.6"
+           "translate": "noctis.misc.blood_citadel.vol.linen.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.blood_citadel.vol.bread.title",
+         "translate": "noctis.misc.blood_citadel.vol.linen.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.blood_citadel.vol.bread.by",
+          "translate": "noctis.misc.blood_citadel.vol.linen.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Choir in the Walls",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.choir.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.choir.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Assayer's Ledger",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.assay.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.assay.by",
           "italic": false,
           "color": "gray"
          }

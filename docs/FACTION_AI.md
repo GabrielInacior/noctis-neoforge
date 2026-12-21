@@ -387,3 +387,111 @@ The Nemesis layer (design in `docs/NEMESIS.md`) sits on top of the brain; phase 
 - **Cost**: one faction per once-a-second check, at most one day of catch-up per check, so no single big tick; 0.0001 ms per tick measured, the slowest check 0.05 to 0.08 ms.
 - **Config**: `nemesis` (also needs `worldBrain`), `nemesisPromotionSpeed`, `nemesisMaxPerFaction`. Commands: `/noctis nemesis list|inspect|promote|kill|spawn|reset|sim|cost`.
 - **Open**: the pace of promotion and the weight of raid xp are tuned against a model; the first client session decides them.
+
+## 14. The realm: economy, caravans, diplomacy, sieges, director, gossip, territory (Claude, 20/12/2026, branch wt/brain)
+
+The "Not built" lists of sections 10 to 12 (economy, diplomacy, territory effects, director, rumours) are built on top of the brain in a second `SavedData`, `noctis:realm` (`Realm.java`, codec, VERSION 1), so the old `noctis:world` stays small and its version only moved to 3 (a lasting `bias` layer on the relations, drift one point per 1200 ticks, which the realm pushes through `WorldBrain.setBias`). Everything is a pure function of the brain state and one splitmix64 stream saved in the realm (`rs`): the same seed gives the same history, and a save reloaded in the middle of a run continues exactly as an unbroken run does (checked in `RealmTest`).
+
+Status marks: **implemented** (code), **tested** (GameTest or the simulation), **observed** (seen in a run, a log or a screenshot), **not built**.
+
+### 14.1 Cadences and files
+
+| Cycle | Period @ offset | File | What it does |
+|---|---|---|---|
+| PARTY | 100 @ 61 | `Parties` | moves caravans, relief columns and war hosts; raids on the road; spawns and removes LOD bodies near players |
+| ECON | 1200 @ 733 | `Economy` | production, consumption, treasury, shortages, relief and trade caravans, recruits, prices and tolls |
+| DIPLO | 1200 @ 907 | `Diplomacy` | moods, treaties, incidents, wars, sieges, tribute, marriages, spies, leaders, packs, crusades |
+| DIRECTOR | 600 @ 397 | `Director` | events from world state, with a gap of 9000 to 30000 ticks between two |
+| TALK | 400 @ 151 | `Gossip` | rumours spread along social links, with a reliability that decays per hop |
+
+The offsets are co-prime with the brain cycles (FAST 20@3, INFLUENCE 100@17, SLOW 600@211, RELATIONS 1200@411) and the raid tick (20@9); `RealmTest` checks that no two cycles ever land on the same tick. Day = 24000 ticks.
+
+### 14.2 Economy and supply (implemented, tested, observed in the simulation)
+
+- Five goods: food, blood, steel, silver, relics. Each settlement kind (market, farm, fortress, shrine, forge, camp, outpost; from its structure id) makes a table of goods per tier per day (`Economy.PROD`); each bloc has a bent (`BENT`: the courts make 1.9 times the blood, the packs hunt for food and steel, the Order forges steel and silver) and eats what its people need (`CONS`; only courts drink blood). 45 percent of the food a settlement eats is raised by its own people (`SUBSISTENCE`); 18 percent of what is made goes up to the faction's treasury (`TITHE`). The Cinder Pact has `FOOD_BENT` 1.22, found with the simulation (it was starving on 46 percent of the days).
+- A labour controller per faction and good (`lab`, 0.6 to 1.9) shifts the effort toward what the faction lacks. State changes output (`STATE_OUT`: thriving 1.0, strained 0.85, starving 0.55, besieged 0.4, burning 0.15, fallen 0, occupied 0.6), damage and plague lower it.
+- A shortage is real: it sets `h.shortage` bits, lowers morale, raises unrest, makes the garrison desert, pushes the faction's tolls and the merchants' prices (`Economy.priceShift` is added to the price in `Ladder.reprice`), and, when it is the faction's whole need, feeds its war goal.
+- Supply lines: a **relief caravan** leaves the capital for a settlement that has less than 1.5 days of food, blood or steel (cooldown one day, at least 10 units); a **trade caravan** goes between two capitals that are not at war when the seller holds more than 1.2 times its reserve and the buyer lacks the good. Both are `Parties.Party` objects that walk the real road at cart speed, can be robbed, lost in the wilds or taken by an enemy party, and when they reach their town they deliver the cargo. `/noctis world parties` lists them.
+- Not built: per-item goods in the player's inventory (the player is paid in silver), a market the player can buy a share of, price memory per merchant.
+
+### 14.3 Parties and bodies (implemented, tested in a world with a mock player)
+
+- A party is a number on a road (position along a polyline, speed, men, cargo, goal); it has bodies only while a player is within `NEAR` 110 blocks: a Denizen caravaneer plus Clans guards (`noctisParty` and `noctisAnchor` tags, at most 28 bodies at once). Bodies are removed when the player leaves and respawned in place, so the party never costs entities far from anyone. `NpcBrain.think` returns early for party bodies, and `NpcBrain.threat` asks `Parties.enemyOf`.
+- The player's options: kill the guards and take the cart (`robbed`: the goods are the player's, the faction's anger and fear change through `Territory.deed`, and the faction hears of it); walk with a caravan to its end for silver and standing; leave a war host alone and watch the siege.
+- Not built: players escorting a party with an order (the escort is "stay near"), a party with its own pathfinding off the road, physical toll gates on the road.
+
+### 14.4 Diplomacy, war and sieges (implemented, tested, observed in the simulation)
+
+- Every faction has a mood (fear, anger, hope), a treasury need and surplus, spies, and a record of its last war, event and deed. Treaties: truce, accord, alliance, tribute, marriage (each with terms and an expiry); incidents (a caravan raided, a spy caught, a border party meeting) wear a treaty out and name who gave the last offence.
+- War has a goal (plunder, claim land, revenge, purge the unclean, drive them out, make them kneel), picked from the declarer's need, anger and bloc. The campaign is a staged siege: MUSTER (a day) then MARCH (along the road, as a party) then INVEST (the town starves, defenders thin) then ASSAULT; a relief column from an ally may break it; the outcome decides the goal's reward (plunder the stores, take the town, abandon it). Peace conditions: exhaustion, a faction down to its last two towns kneels (`Diplomacy.LAST_HOLDS`), tribute for ten days.
+- Court and pack and order variants (section 14.7) fire through the same ladders.
+- Not built: marriages with a named bride from the Nemesis roster, a treaty the player can broker (the player's peace system of 4.10 is separate), and sieges the player can join as a named mercenary.
+
+### 14.5 Territory effects (implemented; the visual part observed in captures)
+
+- `Territory` announces the land a player walks into (action bar: "Lands of X", tolls, at war, they watch you, they hunt you), warns on contested ground, and draws smoke over burning or besieged towns. A natural monster spawn in Order land is cancelled 45 percent of the time, and none spawns within 32 blocks of a caravan or a relief party. Deeds change hold unrest and morale and faction anger (`Territory.deed`). A war post is held by the holder's clan, or by none when the town fell (`garrisonClan`), and the night raiders of a war post come from the rival faction (`rival`).
+- The Clans screen has a **World** tab (`RealmNet.Snap`, a 23 by 23 map of owners with contested hatch, towns with state, caravans, war hosts; the nine factions with their strength, tolls and treaties; wars and sieges with the force on each side; the roads; the chronicle). Network registrar version 11.
+- Not built: physical border markers and banners in the world (the screen and the action bar are the only readouts), a damage state on the buildings (the garrison clan changes; the blocks do not), patrol bodies that hunt a hostile player on the road.
+
+### 14.6 Director and gossip (implemented, tested)
+
+- The director (`Director.KINDS`, 15: plague, festival, blight, harvest, defection, assassination, hunt, court, blood feast, coup, hunt moot, alpha challenge, muster, inquisition, scheme) weighs the kinds by the state of each faction (plague where there is hunger, festival where bread is, coup where fear and anger are, hunt moot where the packs are hungry, and so on), with a cooldown per kind and per faction, announces an omen to players near (`OMEN` templates), starts it, and ends it with a chronicle line. About 1.8 events per day.
+- Gossip: a whisper has an origin faction, a truth flag and a reliability that drops a step per hop. A resident asked for a rumour (`Ladder.rumourFor`, two thirds of the time when one is available) says it with the wording of the hops: first hand, "They whisper that", "I would not swear to it, but people say". Some whispers are false on purpose ("a false rumour pushed X toward war with Y") and the counter of false rumours is in `/noctis world whispers`.
+- The chronicle is a ring of lines (`Realm.Ch` kinds with `%1$s %2$s %3$s %4$s` templates, all through `T.tr`, 8 languages); `/noctis world chronicle [n]` and the World tab read it. It is deterministic for a seed (`chronicle_hash` in the simulation report).
+- Not built: a journal chapter that records the player's own part in the chronicle, rumours that the player can start, hearing a rumour in a tavern scene.
+
+### 14.7 Per-pact identity (implemented in the director, the economy and diplomacy)
+
+| | Courts (vampires) | Packs (werewolves) | Order (hunters) |
+|---|---|---|---|
+| Economy | bent: blood 1.9, food 0.95, steel 0.9; eat 4.5 blood per tier | bent: food 1.3, steel 1.3, no blood; eat 3.0 food | bent: steel 1.35, silver 1.25, relics 1.3; eat 1.3 steel, 1.5 silver |
+| Events only they have (`Director.PACTS`) | blood feast (a blood surplus), coup (anger 45 and fear 30), scheme | hunt moot (hungry, or every eighth day), alpha challenge (anger or hope) | muster (the unclean within reach), inquisition (hunger or need) |
+| Events shared | court (courts and Order), plague, festival, blight, harvest, defection, assassination, hunt | the same, except court, inquisition | the same, except coup, feast, moot |
+| War goals (`Diplomacy.goalFor`) | plunder when blood or food is lacking, claim land, revenge, make them kneel | drive them out (pack against pack: territorial, cells count double), plunder | purge the unclean against any other pact, with a crusade ready (+14 appetite); may fight two wars at once |
+| Treaties and borders | a marriage between two courts (1.2 percent a cycle at relation -5 to 44, 25 to 50 days) | border incidents between two packs are 1.8 times as likely as the base rate (between two courts 1.1) | incidents between two orders are the rarest (0.6) |
+| Fears | blood, losing the leader, spies | hunger, losing the alpha | desertion, plague |
+
+### 14.8 Commands (implemented, tested)
+
+`/noctis world economy [faction] | relations | treaties | wars | parties | director | chronicle [n] | whispers | cost | simulate <days>` (operator). `simulate` runs on a codec copy of the realm (or a synthetic world with the real structure sites when the real brain has fewer than 8 settlements), so it never changes the world; `cost` reads the real counters.
+
+### 14.9 Simulation (the headless harness, `tools/brain_sim.py`, `BrainSimTest`, `Sim.java`)
+
+The mod cannot run outside the game (the NeoForge loader), so the sim runs inside the GameTest server: `./gradlew.bat runGameTestServer -PnoctisSimOnly -PnoctisSimDays=365 -PnoctisSimSeed=7,11,23` or simply `python tools/brain_sim.py [--days N] [--seeds a,b,c] [--report]`. The world is synthetic (47 settlements over the nine factions, overlapped homes, radii 200 to 1300) and each run checks invariants (`Sim.judge`): no faction is extinct, none holds more than 60 percent of the settlements or reached 55 percent of the strength, at least 3 wars in 100 days and wars that end, never above `MAX_WARS`, no faction short of food on more than 45 percent of the days, no hoard above six reserves, events per day between 0.5 and 12, lists within their bounds, no negative or non-finite stock, parties and settlements in range, and the realm survives an NBT round trip. Wall time is about 10 seconds per 365-day seed.
+
+| Run (seeds 7, 11, 23) | Wars | Sieges | Falls | Incidents | Treaties | Trades | Events per day | Caravans home / lost / raided |
+|---|---|---|---|---|---|---|---|---|
+| 30 days | 1, 2, 4 | 4, 3, 9 | 2, 2, 5 | 38, 38, 34 | 7, 8, 11 | 14, 16, 20 | 1.77, 1.73, 1.80 | 141/2/20, 138/0/3, 143/1/5 |
+| 100 days | 5, 6, 9 | 13, 11, 16 | 5, 8, 10 | 100, 119, 90 | 21, 32, 41 | 22, 24, 24 | 1.79, 1.80, 1.82 | 516/10/60, 566/1/9, 660/14/17 |
+| 365 days | 13, 32, 12 | 32, 15, 16 | 13, 9, 10 | 322, 411, 296 | 80, 122, 109 | 34, 39, 31 | 1.81, 1.80, 1.79 | 2301/51/118, 2604/37/10, 3226/70/18 |
+
+Days short of food at 365 days: worst faction 9 percent (Cinder, seed 7), 12 percent (Penitent, seed 11), 3 percent (seed 23); every other faction at most 6 percent. Largest share of settlements ever held: 22.5 percent (Thorns, seed 7). Settlement counts at the end of seed 7: Vesper 7, Frostfang 6, Dawn 8, Thorns 7, Pale 2, Cinder 5, Ashen 6, Penitent 4, Bjorn 4 (the world drifts, no one is wiped out). The data is in `docs/data/brain_sim.json`. Tuning found with it: permanent famines (added subsistence, tithe, treasury seed, labour range, relief cooldown), zero sieges (the campaign was never called), faction extinction (last holds protected, a rest period after a war), a steel drain (recruit throttle, war upkeep one step in five), too many events (director gap). Open: the packs still run short of steel more often than other goods (a structural result of the pack bent).
+
+### 14.10 Cost (measured; for the optimization stage)
+
+Measured with the same method as `WorldBrainTest` (time inside the cycle divided by ticks), in `RealmTest.longRun` (120 days, 47 settlements, 9 factions) and in the 365-day sim:
+
+| System | Mean ms per tick | Slowest single call |
+|---|---|---|
+| Economy (ECON) | 0.00005 | 0.34 ms |
+| Parties (PARTY) | 0.00001 | 0.54 ms |
+| Diplomacy (DIPLO) | 0.00003 | 0.16 ms |
+| Director | 0.00001 | 0.32 ms |
+| Gossip (TALK) | 0.00001 | 0.15 ms |
+| Whole realm | 0.00011 (limit asserted: 0.05) | |
+
+With the brain it was already there: WorldBrainTest (64 settlements) 0.0067 ms per tick and 2.2 ms in its longest cycle; NpcBrainTest 0.0216; RaidTest 0.0084 for the raids. Territory (spawn ward, border announce) is per player tick and per spawn event and is not in the table; it does two hash lookups and was not measured separately. Spikes of 40 ms were seen once on a single diplomacy call in an early run (before the per-cycle `gap()` cache) and not since; unconfirmed whether JIT or GC. Not measured: the World tab (client) and the network payload size (23 by 23 bytes plus the lists, under 4 KB).
+
+### 14.11 Not built, honest list
+
+Physical toll gates and border markers; damage and banners on the structure blocks as the holder changes; patrol bodies for hostile players; a journal chapter for the realm; spawn "safe corridors" beyond the 32-block ward around a party; the marriages of Nemesis characters; the player brokering treaties; goods the player can buy and sell on the road; any language but English and pt_br beyond the fallback for the new strings. **Never played**: nobody has walked the world with the realm on in a client for a session; the captures and the GameTest world show the pieces only.
+
+### 14.12 Captures (observed in a client, preview scene `realm`)
+
+`./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=realm` (`RealmShowcase.java`, never in the jar) puts the synthetic world of the simulation into the flat preview world, runs 70 days, and photographs: the World tab in English, scrolled, and in Portuguese (`docs/gallery/realm-world-tab-0.3.png`, `realm-world-tab-scrolled-0.3.png`, `realm-world-tab-pt-0.3.png`), and a caravan with its guards, a war host of nine, and a burning town with its smoke (`docs/gallery/realm-scenes-0.3.png`, left to right).
+
+- **Seen working:** the map reads (nine colours, hatch on contested ground, towns, the player's cross); the side panel, treaties, wars with the leader named, the roads and the chronicle scroll and wrap; the Portuguese is complete after fixes (below); a caravan (a caravaneer and three guards) and a war host (nine bodies of the Cinder Pact) appear as bodies next to the player and walk; smoke and flames rise over a burning town.
+- **Found by looking and fixed:** a chronicle line "Ashen Pack broke its treaty with Ashen Pack" (the breaker and the other party were drawn with two independent coin flips; `Sim.judge` now fails a run if any line pits a faction against itself); two towns of one faction with the same site name read as "Pale Necropolis to Pale Necropolis" (party and siege lines now carry the coordinates); "(under way)" and "omen" were not translated and the names of caravan guards, relief soldiers and war hosts were not extracted (non-literal `T.tr` arguments, now `T.n` constants); "day -67" on a war (a preview artefact of the clock, the snapshot now clamps at zero).
+- **Seen weak:** a caravan is people on foot: no cart, no animals, no road; a war host is nine raiders standing in a field; the town in the burning scene is four plank boxes I placed by command (the preview world is flat grass; no structure of the mod stands where the realm's settlements are, because the synthetic world's coordinates are not those of real worldgen); the World tab shows "Nothing stirs" when the director is quiet; with 70 days and the seed used, steel was short on 40 to 76 percent of the days for five factions in the primed run (the 365-day sims pass the food invariant, nothing asserts steel), which is why wars in this world are slow to field.
+- **Not captured:** the border announce on the action bar and the contested notice (hideGui in the scene), a siege with a visible host before a real town of the mod, and any scene on a real worldgen seed.
+

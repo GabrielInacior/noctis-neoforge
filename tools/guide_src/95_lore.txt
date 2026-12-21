@@ -5,20 +5,20 @@ This chapter explains the story. It does not tell it: the in-world voices (lette
 # The story in five sentences ¦ A história em cinco frases
 - Long ago three curses (blood, moon, zeal) ran unchecked and ruined the world. ¦ Há muito tempo três maldições (sangue, lua, zelo) correram soltas e arruinaram o mundo.
 - Thirteen people who survived them without losing their minds built the Hall of Oaths and sealed the curses under rules, the **Pacts**. ¦ Treze pessoas que sobreviveram a elas sem perder a mente construíram o Salão dos Juramentos e selaram as maldições sob regras, os **Pactos**.
-- Each of the thirteen, the **Elders**, kept a piece of that seal, a **Tessera**. ¦ Cada um dos treze, os **Anciões**, guardou uma peça desse selo, uma **Tessera**.
-- The Elders are now old and breaking, so the seal is cracking. ¦ Os Anciões agora são velhos e estão se quebrando, então o selo está rachando.
+- Each of the thirteen, the **Elders**, kept a piece of that seal, a **Tessera**. ¦ Cada um dos treze, os **Anciãos**, guardou uma peça desse selo, uma **Tessera**.
+- The Elders are now old and breaking, so the seal is cracking. ¦ Os Anciãos agora estão velhos e se quebrando, e por isso o selo está rachando.
 - You bind a pact, become the heir of one Elder, and your job is to carry your pact's Tesserae back to the Hall. ¦ Você firma um pacto, torna-se herdeiro de um Ancião e sua tarefa é levar as Tesseras do seu pacto de volta ao Salão.
 # How the story maps onto what you do ¦ Como a história se liga ao que você faz
 T| Story element ¦ Elemento da história | What it is in play ¦ O que é no jogo | Page ¦ Página
 R| The Pacts ¦ Os Pactos | The three relics: vampire, werewolf, hunter ¦ As três relíquias: vampiro, lobisomem, caçador | [[lore_compact|The Compact]] ¦ [[lore_compact|O Pacto]]
 R| The Hall ¦ O Salão | The room where you choose your oath ¦ A sala onde você escolhe o juramento | [[lore_hall|The Hall]] ¦ [[lore_hall|O Salão]]
-R| The Elders ¦ Os Anciões | Thirteen characters and their lairs ¦ Treze personagens e suas tocas | [[lore_elders_vampire|Vampire]], [[lore_elders_werewolf|werewolf]], [[lore_elders_hunter|hunter]] ¦ [[lore_elders_vampire|Vampiros]], [[lore_elders_werewolf|lobisomens]], [[lore_elders_hunter|caçadores]]
+R| The Elders ¦ Os Anciãos | Thirteen characters and their lairs ¦ Treze personagens e suas tocas | [[lore_elders_vampire|Vampire]], [[lore_elders_werewolf|werewolf]], [[lore_elders_hunter|hunter]] ¦ [[lore_elders_vampire|Vampiros]], [[lore_elders_werewolf|lobisomens]], [[lore_elders_hunter|caçadores]]
 R| The Firsts ¦ Os Primeiros | The three Sovereigns at Blood Level 28 ¦ Os três Soberanos no Nível de Sangue 28 | [[lore_firsts|The Three Firsts]] ¦ [[lore_firsts|Os Três Primeiros]]
 R| The Exiles ¦ Os Exilados | The bosses of the Nether and the End ¦ Os chefes do Nether e do End | [[lore_exiles|The Exiles]] ¦ [[lore_exiles|Os Exilados]]
 R| The Mother Houses ¦ As Casas-Mãe | The three starting factions ¦ As três facções iniciais | [[lore_houses|The Mother Houses]] ¦ [[lore_houses|As Casas-Mãe]]
 R| Gehena ¦ Gehena | The late-game dimension and its courts ¦ A dimensão do fim do jogo e suas cortes | [[lore_gehena_courts|The Courts of Gehena]] ¦ [[lore_gehena_courts|As Cortes de Gehena]]
 R| The Nemeses ¦ Os Nêmesis | The named enemies between you and each Elder ¦ Os inimigos nomeados entre você e cada Ancião | [[lore_cracking|The Cracking]] ¦ [[lore_cracking|A Rachadura]]
-!tip Spoilers: this chapter names every Elder and what they ask for. It never reveals the secrets an Elder tells you in dialogue, and the last page unlocks at Blood Level 55. ¦ Spoilers: este capítulo cita todos os Anciões e o que pedem. Ele nunca revela os segredos que um Ancião conta no diálogo, e a última página abre no Nível de Sangue 55.
+!tip Spoilers: this chapter names every Elder and what they ask for. It never reveals the secrets an Elder tells you in dialogue, and the last page unlocks at Blood Level 55. ¦ Spoilers: este capítulo cita todos os Anciãos e o que pedem. Ele nunca revela os segredos que um Ancião conta no diálogo, e a última página abre no Nível de Sangue 55.
 index: lore
 
 @page lore_unbound_night | cat=lore | icon=blood_vial | see=gehena_world,lore_firsts,lore_worlds
@@ -77,7 +77,7 @@ link: lore_hall
 title: The Hall, the Corona and the Tesserae ¦ O Salão, a Corona e as Tesseras
 summary: How the Hall of Oaths works as the lock of the story, how its ring of light tracks your progress and what the three states of a Tessera mean. ¦ Como o Salão dos Juramentos funciona como a fechadura da história, como seu anel de luz acompanha seu progresso e o que significam os três estados de uma Tessera.
 # In short ¦ Em resumo
-The Hall is where you swear your oath and where the story's progress is shown. It has one arm per bloodline of your pact, and above its crossing hangs the **Corona**, a broken ring of light with one socket per arm. Putting a Tessera in a socket is how the Hall records that you won that Elder's piece of the seal. ¦ O Salão é onde você jura seu juramento e onde o progresso da história é mostrado. Ele tem um braço por linhagem do seu pacto, e sobre o cruzamento pende a **Corona**, um anel de luz quebrado com um encaixe por braço. Pôr uma Tessera num encaixe é como o Salão registra que você conquistou a peça do selo daquele Ancião.
+The Hall is where you swear your oath and where the story's progress is shown. It has one arm per bloodline of your pact, and above its crossing hangs the **Corona**, a broken ring of light with one socket per arm. Putting a Tessera in a socket is how the Hall records that you won that Elder's piece of the seal. ¦ No Salão você faz seu juramento, e é nele que o progresso da história aparece. Ele tem um braço por linhagem do seu pacto, e sobre o cruzamento pende a **Corona**, um anel de luz quebrado com um encaixe por braço. Pôr uma Tessera num encaixe é como o Salão registra que você conquistou a peça do selo daquele Ancião.
 T| Your pact ¦ Seu pacto | Arms and sockets ¦ Braços e encaixes
 R| Vampire ¦ Vampiro | 4 ¦ 4
 R| Werewolf ¦ Lobisomem | 5 ¦ 5
@@ -95,7 +95,7 @@ R| Given ¦ Dada | Handed over freely by an Elder you befriended ¦ Entregue de 
 link: lore_cracking
 
 @page lore_elders_vampire | cat=lore | icon=oath_vesper | see=elders,lore_elders_werewolf,lore_gehena_courts
-title: The Vampire Elders ¦ Os Anciões vampiros
+title: The Vampire Elders ¦ Os Anciãos vampiros
 summary: Maren, Rada, Naamah and Steinar: their bloodlines, where their Seats are, their state and what each one asks of an heir. ¦ Maren, Rada, Naamah e Steinar: suas linhagens, onde ficam suas Sedes, seu estado e o que cada um pede a um herdeiro.
 # In short ¦ Em resumo
 Four bloodlines swear the Quiet Rule. One Elder is awake and fights you in person; the other three are held by regents. What an Elder **asks for** is also the way to befriend them. ¦ Quatro linhagens juram a Regra Silenciosa. Um Ancião está desperto e luta com você pessoalmente; os outros três são mantidos por regentes. O que um Ancião **pede** é também o caminho para fazer amizade com ele.
@@ -114,10 +114,10 @@ link: maren
 link: kings
 
 @page lore_elders_werewolf | cat=lore | icon=oath_frost | see=elders,lore_elders_hunter,lore_cracking
-title: The Werewolf Elders ¦ Os Anciões lobisomens
+title: The Werewolf Elders ¦ Os Anciãos lobisomens
 summary: Hrodulf, Oona, Dagan, Hesper and Bjarnulf: bloodlines, Seats, who is awake and what each asks of an heir. ¦ Hrodulf, Oona, Dagan, Hesper e Bjarnulf: linhagens, Sedes, quem está desperto e o que cada um pede a um herdeiro.
 # In short ¦ Em resumo
-Five bloodlines swear the Law of the Hunt. Two Elders are awake bosses with a lair. The other three are **wanderers**: they have no clan of their own, so you reach them through a lodge, a rumour or a trail rather than through a chart. ¦ Cinco linhagens juram a Lei da Caçada. Dois Anciões são chefes despertos com uma toca. Os outros três são **errantes**: não têm clã próprio, então você chega a eles por um abrigo, um boato ou uma trilha, e não por um quadro.
+Five bloodlines swear the Law of the Hunt. Two Elders are awake bosses with a lair. The other three are **wanderers**: they have no clan of their own, so you reach them through a lodge, a rumour or a trail rather than through a chart. ¦ Cinco linhagens juram a Lei da Caçada. Dois Anciãos são chefes despertos com uma toca. Os outros três são **errantes**: não têm clã próprio, então você chega a eles por um abrigo, um boato ou uma trilha, e não por um quadro.
 T| Elder ¦ Ancião | Bloodline ¦ Linhagem | Kind ¦ Tipo | Seat ¦ Sede | What they ask ¦ O que pedem
 R| Hrodulf | Frost | Awake, boss ¦ Desperto, chefe | Frost Longhouse ¦ Casa Longa Gélida | One wolf who can be insulted on a Monday and still have his cousins on the Friday ¦ Um lobo que possa ser insultado numa segunda e ainda ter os primos na sexta
 R| Oona Who Answers ¦ Oona, a que Responde | Moonhowl | Wanderer ¦ Errante | Moonhowl Circle ¦ Círculo Moonhowl | Someone living to tell her she is wrong ¦ Alguém vivo que lhe diga que ela está errada
@@ -133,15 +133,15 @@ link: hrodulf
 link: bjarnulf
 
 @page lore_elders_hunter | cat=lore | icon=oath_dawn | see=elders,lore_elders_vampire,lore_trials
-title: The Hunter Elders ¦ Os Anciões caçadores
+title: The Hunter Elders ¦ Os Anciãos caçadores
 summary: Aldric, Dorcas, Quell and Lamb: bloodlines, Seats and what each asks of an heir. ¦ Aldric, Dorcas, Quell e Lamb: linhagens, Sedes e o que cada um pede a um herdeiro.
 # In short ¦ Em resumo
-Four bloodlines swear the Silver Rule. Hunters have no cursed land: their country is the day side of the Overworld, and their Elders disagree about almost everything except that the Silver Rule is what separates a hunter from the thing they hunt. Only Aldric is a standing boss; the other three are wanderers. ¦ Quatro linhagens juram a Regra de Prata. Os caçadores não têm terra amaldiçoada: seu país é o lado diurno do Mundo Superior, e seus Anciões discordam de quase tudo, menos de que a Regra de Prata é o que separa um caçador da coisa que ele caça. Só Aldric é um chefe fixo; os outros três são errantes.
+Four bloodlines swear the Silver Rule. Hunters have no cursed land: their country is the day side of the Overworld, and their Elders disagree about almost everything except that the Silver Rule is what separates a hunter from the thing they hunt. Only Aldric is a standing boss; the other three are wanderers. ¦ Quatro linhagens juram a Regra de Prata. Os caçadores não têm terra amaldiçoada: seu país é o lado diurno do Mundo Superior, e seus Anciãos discordam de quase tudo, menos de que a Regra de Prata é o que separa um caçador da coisa que ele caça. Só Aldric é um chefe fixo; os outros três são errantes.
 T| Elder ¦ Ancião | Bloodline ¦ Linhagem | Kind ¦ Tipo | Seat ¦ Sede | What they ask ¦ O que pedem
 R| Grandmaster Aldric ¦ Grão-Mestre Aldric | Dawn | Awake, boss ¦ Desperto, chefe | Dawn Chapel ¦ Capela da Aurora | Knights who read the sentence twice ¦ Cavaleiros que leem a sentença duas vezes
 R| Marshal Dorcas Reed ¦ Marechal Dorcas Reed | Gunwarden | Wanderer ¦ Errante | Gunwarden Watchtower ¦ Torre de Vigia Gunwarden | Hands that can wait: one shot, at the right thing ¦ Mãos que sabem esperar: um tiro, na coisa certa
-R| Magister Quell | Arcanum | Awake, clan ¦ Desperto, clã | Arcanum Observatory ¦ Observatório Arcanum | Students who notice the word that fits him, his own name ¦ Estudantes que notam a palavra que lhe cabe, o próprio nome
-R| Mister Lamb ¦ Senhor Lamb | Nightblade | Wanderer ¦ Errante | Nightblade Hideout ¦ Esconderijo Nightblade | People who can pass the potatoes to a man and decide whether the world is better with him in it ¦ Pessoas que podem passar as batatas a um homem e decidir se o mundo é melhor com ele nele
+R| Magister Quell | Arcanum | Awake, clan ¦ Desperto, clã | Arcanum Observatory ¦ Observatório Arcanum | Students who notice the word that fits him, his own name ¦ Estudantes que notam a palavra que cabe a Quell, o próprio nome
+R| Mister Lamb ¦ Senhor Lamb | Nightblade | Wanderer ¦ Errante | Nightblade Hideout ¦ Esconderijo Nightblade | People who can pass the potatoes to a man and decide whether the world is better with him in it ¦ Pessoas que podem passar as batatas a um homem e decidir se o mundo é melhor com ele aqui
 # Why it matters in play ¦ Por que importa no jogo
 - Aldric is fought at Blood Level 18: [[aldric|Grandmaster Aldric]]. ¦ Aldric é enfrentado no Nível de Sangue 18: [[aldric|Grão-Mestre Aldric]].
 - Hunters are at war with the other two pacts by default, so a hunter's story is about restraint as much as victory: [[factions_overview|factions]]. ¦ Os caçadores estão em guerra com os outros dois pactos por padrão, então a história de um caçador é tanto sobre contenção quanto sobre vitória: [[factions_overview|facções]].
@@ -158,7 +158,7 @@ R| Nyx | Stop gathering those the Compact left to fall ¦ Parar de acolher os qu
 # Why you need both ¦ Por que você precisa dos dois
 They were the first keepers of the Gate to Gehena. The Pilgrim Key can only be attuned with the Cinder Heart and the Void Eye, so reaching Gehena at Blood Level 55 means taking something from both Exiles. ¦ Eles foram os primeiros guardiões do Portão para Gehena. A Chave do Peregrino só pode ser sintonizada com o Coração de Cinzas e o Olho do Vazio, então chegar a Gehena no Nível de Sangue 55 significa tomar algo dos dois Exilados.
 # Why it matters in play ¦ Por que importa no jogo
-- The Exiles are not Elders and hold no Tessera. They are the toll collectors of the Cradle. ¦ Os Exilados não são Anciões e não guardam Tessera. São os cobradores de pedágio do Berço.
+- The Exiles are not Elders and hold no Tessera. They are the toll collectors of the Cradle. ¦ Os Exilados não são Anciãos e não guardam Tessera. São os cobradores de pedágio do Berço.
 - The Red Abbey, in the Nether, belongs to the story of the vampires' First, Lysenne: its keepers came to the Nether and the Exile who holds the road let them stay. ¦ A Abadia Vermelha, no Nether, pertence à história da Primeira dos vampiros, Lysenne: seus guardiões vieram ao Nether e o Exilado que guarda a estrada os deixou ficar.
 link: vharn
 link: nyx
@@ -196,7 +196,7 @@ link: veil_exposure
 
 @page lore_gehena_courts | cat=lore | icon=thorn_diadem | see=gehena_houses,kings,lore_elders_vampire
 title: The Courts of Gehena ¦ As Cortes de Gehena
-summary: The three vampire courts of Gehena, the regents who hold the sleeping Elders' seats and the two outsiders in the Cradle. ¦ As três cortes vampiras de Gehena, os regentes que ocupam as sedes dos Anciões adormecidos e os dois forasteiros no Berço.
+summary: The three vampire courts of Gehena, the regents who hold the sleeping Elders' seats and the two outsiders in the Cradle. ¦ As três cortes vampiras de Gehena, os regentes que ocupam as sedes dos Anciãos adormecidos e os dois forasteiros no Berço.
 # In short ¦ Em resumo
 Gehena is not one kingdom. It is three households, each keeping the seat of a vampire Elder who does not wake. The head of each household is a **Prince**, a regent who speaks in the Elder's name and stands between you and the Tessera behind them. ¦ Gehena não é um reino. São três famílias, cada uma guardando a sede de um Ancião vampiro que não acorda. O chefe de cada família é um **Príncipe**, um regente que fala em nome do Ancião e fica entre você e a Tessera atrás dele.
 T| Court ¦ Corte | Regent ¦ Regente | Elder they hold ¦ Ancião que guardam | Bloodline ¦ Linhagem
@@ -215,7 +215,7 @@ link: kings
 title: The Three Trials, Explained ¦ As Três Provações, explicadas
 summary: Why you fight the Gorged One, Fenrath or Kael first, and what each one shows about the curse you carry. ¦ Por que você enfrenta o Empanturrado, Fenrath ou Kael primeiro e o que cada um mostra sobre a maldição que você carrega.
 # In short ¦ Em resumo
-The three trials are people the Compact failed to save: each is what a pact's curse does when its law is dropped. Beating yours proves you can hold your curse, and it is the gate to the Elders. ¦ As três provações são pessoas que o Pacto não conseguiu salvar: cada uma é o que a maldição de um pacto faz quando a lei é abandonada. Vencer a sua prova que você consegue segurar sua maldição, e é o portão para os Anciões.
+The three trials are people the Compact failed to save: each is what a pact's curse does when its law is dropped. Beating yours proves you can hold your curse, and it is the gate to the Elders. ¦ As três provações são pessoas que o Pacto não conseguiu salvar: cada uma é o que a maldição de um pacto faz quando a lei é abandonada. Vencer a sua prova mostra que você consegue segurar sua maldição, e é o portão para os Anciãos.
 T| Trial ¦ Provação | Pact ¦ Pacto | The failure ¦ A falha | Page ¦ Página
 R| The Gorged One ¦ O Empanturrado | Vampire ¦ Vampiro | Lost to hunger ¦ Perdido para a fome | [[gorged_one|The Gorged One]] ¦ [[gorged_one|O Empanturrado]]
 R| Fenrath | Werewolf ¦ Lobisomem | Lost to the moon ¦ Perdido para a lua | [[fenrath|Fenrath]] ¦ [[fenrath|Fenrath]]
@@ -227,7 +227,7 @@ link: trials
 title: The Cracking: Your Road to Each Elder ¦ A Rachadura: sua estrada até cada Ancião
 summary: Why you were called, how a clan stands between you and an Elder, and the three ways to win a Tessera. ¦ Por que você foi chamado, como um clã fica entre você e um Ancião e as três maneiras de conquistar uma Tessera.
 # In short ¦ Em resumo
-The Elders are old and breaking in their own ways. Each Tessera dims a little every year and the Corona has cracked, so the Hall calls heirs: binding a pact sends you there at once. Your task is to bring your pact's Tesserae to the Hall. ¦ Os Anciões são velhos e estão se quebrando cada um à sua maneira. Cada Tessera escurece um pouco a cada ano e a Corona rachou, então o Salão chama herdeiros: firmar um pacto envia você para lá de imediato. Sua tarefa é levar ao Salão as Tesseras do seu pacto.
+The Elders are old and breaking in their own ways. Each Tessera dims a little every year and the Corona has cracked, so the Hall calls heirs: binding a pact sends you there at once. Your task is to bring your pact's Tesserae to the Hall. ¦ Os Anciãos estão velhos e se quebrando, cada um à sua maneira. Cada Tessera escurece um pouco a cada ano e a Corona rachou, então o Salão chama herdeiros: firmar um pacto leva você até lá de imediato. Sua tarefa é levar ao Salão as Tesseras do seu pacto.
 # The clan between you and the Elder ¦ O clã entre você e o Ancião
 Every Elder with a clan is guarded by that clan's chart of **Nemeses**: named enemies with ranks, traits and memories. The top of the chart is the **Prince**, and ranks 4 and 5 form the **Court**. They are the people who actually run the clan, and they stand between you and the Seat. ¦ Todo Ancião com clã é guardado pelo quadro de **Nêmesis** desse clã: inimigos nomeados com postos, traços e memória. O topo do quadro é o **Príncipe**, e os postos 4 e 5 formam a **Corte**. São eles que de fato governam o clã e ficam entre você e a Sede.
 - The Tessera lies at the Elder's **Seat**, their lair, and nowhere else. ¦ A Tessera fica na **Sede** do Ancião, a sua toca, e em nenhum outro lugar.
@@ -235,10 +235,10 @@ Every Elder with a clan is guarded by that clan's chart of **Nemeses**: named en
 # Three roads ¦ Três estradas
 T| Road ¦ Estrada | How ¦ Como | Result ¦ Resultado
 R| Slain ¦ Vencida | Weaken the clan's chart, then defeat the Court and the Elder at the Seat ¦ Enfraqueça o quadro do clã, depois derrote a Corte e o Ancião na Sede | The clan loses its leader and its blessing ¦ O clã perde seu líder e sua bênção
-R| Stolen ¦ Roubada | Turn a Nemesis into a Mole and help them climb the chart until they open the Seat for you ¦ Vire um Nêmesis em Toupeira e ajude-o a subir o quadro até que ele abra a Sede para você | The Elder hunts the thief afterwards ¦ O Ancião caça o ladrão depois
-R| Given ¦ Dada | Be what the Elder asked for (see the Elder pages) ¦ Seja o que o Ancião pediu (veja as páginas dos Anciões) | The Elder gives the Tessera freely ¦ O Ancião dá a Tessera de bom grado
+R| Stolen ¦ Roubada | Turn a Nemesis into a Mole and help them climb the chart until they open the Seat for you ¦ Transforme um Nêmesis em Toupeira e ajude-o a subir o quadro até que ele abra a Sede para você | The Elder hunts the thief afterwards ¦ Depois, o Ancião passa a caçar quem o roubou
+R| Given ¦ Dada | Be what the Elder asked for (see the Elder pages) ¦ Seja o que o Ancião pediu (veja as páginas dos Anciãos) | The Elder gives the Tessera freely ¦ O Ancião dá a Tessera de bom grado
 No road is the right one. The Hall and the clans remember how each Tessera was won. ¦ Nenhuma estrada é a certa. O Salão e os clãs lembram como cada Tessera foi conquistada.
-!tip Elders you can reach only through a lodge (the wanderers) have no chart to break, so they are won by talking, by deed or by a fight at their Seat. ¦ Anciões que só se alcança por um abrigo (os errantes) não têm quadro para quebrar, então são conquistados por conversa, por feito ou por uma luta na Sede.
+!tip Elders you can reach only through a lodge (the wanderers) have no chart to break, so they are won by talking, by deed or by a fight at their Seat. ¦ Anciãos que só se alcançam por um abrigo (os errantes) não têm quadro para quebrar, então são conquistados por conversa, por feito ou por uma luta na Sede.
 link: nemesis_overview
 link: lore_hall
 
@@ -246,7 +246,7 @@ link: lore_hall
 title: The Fourteenth Seat and the Hollow Seraph ¦ O Décimo Quarto Assento e o Serafim Oco
 summary: The empty seat of the Compact's judge and the steward who still guards it. ¦ O assento vazio do juiz do Pacto e o intendente que ainda o guarda.
 # In short ¦ Em resumo
-The Compact built fourteen seats, but only thirteen were ever sat in. The fourteenth belonged to a judge who would decide if the thirteen could not agree. The judge never came back. The **Hollow Seraph**, the judge's steward, still keeps the office, the road to it and the Seraph Gate in Gehena. ¦ O Pacto construiu catorze assentos, mas só treze foram ocupados. O décimo quarto era de um juiz que decidiria se os treze não chegassem a um acordo. O juiz nunca voltou. O **Serafim Oco**, intendente do juiz, ainda guarda o ofício, a estrada até ele e o Portão do Serafim em Gehena.
+The Compact built fourteen seats, but only thirteen were ever sat in. The fourteenth belonged to a judge who would decide if the thirteen could not agree. The judge never came back. The **Hollow Seraph**, the judge's steward, still keeps the office, the road to it and the Seraph Gate in Gehena. ¦ O Pacto construiu catorze assentos, mas só treze foram ocupados. O décimo quarto era de um juiz que decidiria caso os treze não chegassem a um acordo. O juiz nunca voltou. O **Serafim Oco**, intendente do juiz, ainda guarda o ofício, a estrada até ele e o Portão do Serafim em Gehena.
 # Why it matters in play ¦ Por que importa no jogo
 - The Seraph is the last boss of the progression at Blood Level 90: [[seraph|The Hollow Seraph]]. ¦ O Serafim é o último chefe da progressão no Nível de Sangue 90: [[seraph|O Serafim Oco]].
 - Its gate and the empty seat are why Gehena has an unfinished feel: the story has a place for an ending that has not been told yet. ¦ O portão e o assento vazio são o motivo de Gehena parecer inacabada: a história tem um lugar para um final que ainda não foi contado.
@@ -260,7 +260,7 @@ R| **Compact** ¦ **Pacto** | The bargain that sealed the three curses under rul
 R| **Pact** ¦ **Pacto (relíquia)** | One of the three paths: vampire, werewolf, hunter ¦ Um dos três caminhos: vampiro, lobisomem, caçador
 R| **First** ¦ **Primeiro** | The dead founder of a pact, bound at the Threshold: Lysenne, Skoll, Morrow ¦ O fundador morto de um pacto, preso no Limiar: Lysenne, Skoll, Morrow
 R| **Elder** ¦ **Ancião** | One of the thirteen who built the Hall; patriarch of a bloodline; keeper of its Tessera ¦ Um dos treze que construíram o Salão; patriarca de uma linhagem; guardião da sua Tessera
-R| **Heir** ¦ **Herdeiro** | Whoever has sworn an oath to an Elder: you ¦ Quem jurou um juramento a um Ancião: você
+R| **Heir** ¦ **Herdeiro** | Whoever has sworn an oath to an Elder: you ¦ Quem fez juramento a um Ancião: você
 R| **Prince** ¦ **Príncipe** | The top of a clan's chart and the Elder's hand in the world ¦ O topo do quadro de um clã e a mão do Ancião no mundo
 R| **Court** ¦ **Corte** | The Nemeses of rank 4 and 5, with the Prince ¦ Os Nêmesis de posto 4 e 5, com o Príncipe
 R| **Regent** ¦ **Regente** | A Prince who holds the seat of an Elder who does not wake ¦ Um Príncipe que ocupa a sede de um Ancião que não acorda

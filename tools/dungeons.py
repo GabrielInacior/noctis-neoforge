@@ -1370,16 +1370,16 @@ def sunken_catacombs():
     L1, L2, L3 = 48, 32, 16
     rooms = {
         'entry': (50, L1, 58, 86, L1 + 10, 86, 'hall|ritual|collapsed'),
-        'crypt_w': (12, L1, 60, 38, L1 + 8, 84, 'crypt|ossuary|library'),
+        'crypt_w': (12, L1, 60, 38, L1 + 8, 84, 'crypt|ossuary'),
         'library': (98, L1, 60, 124, L1 + 9, 84, 'library|lab|ritual'),
-        'ossuary': (52, L1, 98, 84, L1 + 9, 124, 'ossuary|crypt|kitchen'),
+        'ossuary': (52, L1, 98, 84, L1 + 9, 124, 'ossuary|crypt'),
         'gauntlet': (12, L1, 98, 40, L1 + 7, 112, 'trap'),
         'prison': (12, L1, 12, 44, L1 + 8, 40, 'prison|torture|barracks'),
         'chapel': (90, L1, 12, 124, L1 + 9, 40, 'chapel|ritual|library'),
-        'h_land': (98, L2, 66, 124, L2 + 8, 88, 'hall|collapsed|kitchen'),
+        'h_land': (98, L2, 66, 124, L2 + 8, 88, 'hall|collapsed'),
         'h_flood': (98, L2, 100, 124, L2 + 8, 126, 'flooded'),
         'h_crypt': (50, L2, 100, 86, L2 + 8, 126, 'crypt|treasury|puzzle'),
-        'h_barracks': (12, L2, 100, 40, L2 + 7, 126, 'barracks|kitchen|prison'),
+        'h_barracks': (12, L2, 100, 40, L2 + 7, 126, 'barracks|prison'),
         'h_torture': (12, L2, 52, 38, L2 + 8, 84, 'torture|lab|ritual'),
         'h_ossuary': (12, L2, 12, 40, L2 + 8, 38, 'ossuary|crypt|collapsed'),
         'd_prison': (58, L3, 8, 92, L3 + 8, 34, 'guard#6'),
@@ -2942,8 +2942,11 @@ def basalt_prison():
             a = i / 6 * math.tau + k
             x, z = cx + round(math.cos(a) * 10), cz + round(math.sin(a) * 10)
             t.put(x, y + 4 + 0, z, 'soul_lantern') if t.at(x, y + 4, z) == 'air' and False else None
-            if t.at(x, y + 1, z) in ('air', None) or 'fence' in (t.at(x, y + 1, z) or ''):
+            # the lantern stands on the fence rail, or on the floor where the rail is missing; never over an empty cell (six of them floated)
+            if 'fence' in (t.at(x, y + 1, z) or ''):
                 t.put(x, y + 2, z, 'soul_lantern')
+            elif t.at(x, y + 1, z) in ('air', None) and t.at(x, y, z) not in ('air', None, 'lava') and 'iron_bars' not in (t.at(x, y, z) or ''):
+                t.put(x, y + 1, z, 'soul_lantern')
     for k in range(7):
         y = G + k * STO
         d = chords[k % 4]

@@ -1,6 +1,6 @@
 """Offline simulation of the Nemesis ecosystem, used to tune the constants in docs/NEMESIS.md before they are coded in Java.
 
-    python tools/nemesis_sim.py [days] [seeds]
+    python tools/nemesis_sim.py [days] [seeds] [--nolife]
 
 It plays nine factions for N in-game days: daily xp, raids (with losses and scars), the player's three signature events
 (killed by a Nemesis, fled, won), weekly rival duels, fear and exile, and succession. It prints per rank: the share of
@@ -8,6 +8,13 @@ seats that are filled, the average tenure in days, deaths per 100 days; and the 
 Targets (what feels alive): rank 3 to 6 seats 85 to 100 percent filled, no faction ever without a rank 6 or two
 Elders at once, a rank 4+ Nemesis lives 40 to 150 days, a rank 2 or 3 lives 15 to 60, fewer than 12 percent of
 Nemeses die in any week with no player action.
+
+The life layer (NemesisLife.java, on by default, --nolife switches it off) adds mentoring, feuds to the death between the rivals of
+a close contest, plots and coups, vengeance, retirement of scarred old captains, defection of exiles to a house of the same bloc, and
+the recruits of the player (one at the start, two at Blood Level 20, three at 35) with their daily loyalty drift. It prints the rates
+of each and the distribution of recruit loyalty; targets: no rank 3+ seat empty for more than 3 days on average, fewer than
+12 percent weekly deaths, defections 0.05 to 0.6 per 100 days per faction, a recruit's loyalty stays above 20 for most of its first
+30 days when it is supplied every second day.
 """
 import random
 import statistics
@@ -16,18 +23,22 @@ from collections import defaultdict
 
 SEATS = {6: 1, 5: 2, 4: 4, 3: 6, 2: 8}
 XPCOST = {2: 60, 3: 160, 4: 320, 5: 560, 6: 900}      # xp needed to stand in a seat of that rank
+L = dict(mentor_day=.10, mentor_xp=6, feud_day=.20, feud_death=.65, plot_day=.004, coup_day=.08, retire_day=.02, retire_age=40,
+         defect_day=.06, defect_after=2, vengeance_day=.15, recruit_drift=1, supply_every=4, supply_gain=15)
 P = dict(daily_post=8, daily_settlement=20, raid_xp=60, raid_loss=20, raid_death=0.05, duel_week=0.35, fear_decay=2,
          player_events=0.4)                              # player_events: events per day for the whole world
 
 
 class N:
-    __slots__ = ('id', 'f', 'rank', 'xp', 'kills', 'scars', 'fear', 'alive', 'born', 'ranked', 'state', 'until', 'usurper')
+    __slots__ = ('id', 'f', 'rank', 'xp', 'kills', 'scars', 'fear', 'alive', 'born', 'ranked', 'state', 'until', 'usurper', 'mentor', 'rival', 'plot', 'retired', 'turned', 'loyalty', 'bloc')
     _id = 0
 
     def __init__(self, f, rank, day):
         N._id += 1
         self.id, self.f, self.rank, self.xp, self.kills, self.scars, self.fear = N._id, f, rank, XPCOST.get(rank, 0), 0, 0, 0
         self.alive, self.born, self.ranked, self.state, self.until, self.usurper = True, day, day, 'ok', 0, False
+        self.mentor = self.rival = self.plot = None
+        self.retired, self.turned, self.loyalty, self.bloc = False, False, 0, 0
 
     def power(self):
         return 40 * self.rank + self.xp / 20 + 4 * self.scars + 8 * self.kills - self.fear
@@ -62,7 +73,97 @@ def fill(world, f, day, rng, stats):
             seat.append(best)
 
 
-def run(days, seed):
+BLOC = {0: 0, 1: 1, 2: 2, 3: 0, 4: 0, 5: 0, 6: 1, 7: 2, 8: 1}
+
+
+def life(world, f, day, rng, stats, recruits):
+    """One day of NemesisLife for faction f (the same rules as the Java, with the same constants)."""
+    ros = [n for n in world[f] if n.alive]
+    # mentoring
+    for m in ros:
+        if m.rank >= 3 and m.state == 'ok' and not m.turned and sum(1 for o in ros if o.mentor == m.id) < 2 and rng.random() < L['mentor_day']:
+            pool = [o for o in ros if o.rank <= 2 and o.mentor is None and o.state == 'ok' and not o.turned]
+            if not pool:
+                break
+            max(pool, key=lambda o: o.power()).mentor = m.id
+            stats['life']['mentored'] += 1
+    for p in ros:
+        if p.mentor is not None and p.state == 'ok':
+            p.xp += L['mentor_xp']
+    # feuds: a close contest sets two of the same rank against each other
+    for a in ros:
+        if a.rival is None or a.state != 'ok':
+            continue
+        b = next((o for o in ros if o.id == a.rival and o.alive and o.rival == a.id), None)
+        if b is None:
+            a.rival = None
+            continue
+        if a.id > b.id or rng.random() >= L['feud_day']:
+            continue
+        w, l = (a, b) if a.power() + rng.gauss(0, 25) >= b.power() + rng.gauss(0, 25) else (b, a)
+        w.rival = l.rival = None
+        w.xp += 60
+        stats['life']['feuds'] += 1
+        if rng.random() < L['feud_death']:
+            l.alive = False
+            stats['life']['feud_deaths'] += 1
+        else:
+            l.state, l.until = 'wounded', day + rng.randint(3, 6)
+    # plots and coups
+    for b in ros:
+        if not b.alive or b.state != 'ok' or b.turned or b.rank < 2 or b.rank >= 6:
+            continue
+        sup = next((o for o in ros if o.id == b.plot and o.alive), None)
+        if sup is None:
+            b.plot = None
+            if rng.random() < L['plot_day']:
+                above = [o for o in ros if o.alive and o.rank == b.rank + 1 and o.state in ('ok', 'wounded')]
+                if above and b.xp >= XPCOST.get(b.rank + 1, 9999) * .6 and b.mentor != min(above, key=lambda o: o.power()).id:
+                    b.plot = min(above, key=lambda o: o.power()).id
+            continue
+        if rng.random() >= L['coup_day']:
+            continue
+        b.plot = None
+        stats['life']['coups'] += 1
+        if b.power() + 15 + rng.gauss(0, 25) > sup.power() + rng.gauss(0, 25):
+            b.xp += 50
+            sup.alive = False
+            b.usurper = True
+            stats['life']['coup_wins'] += 1
+        elif rng.random() < .5:
+            b.alive = False
+        else:
+            b.state, b.until = 'exiled', day
+    # retirement of scarred, old captains
+    for n in ros:
+        if n.alive and n.state == 'ok' and not n.turned and 4 <= n.rank < 6 and n.scars >= 2 and day - n.born >= L['retire_age'] and rng.random() < L['retire_day']:
+            n.alive = False
+            n.retired = True
+            stats['life']['retired'] += 1
+    # defections of exiles to a house of the same bloc
+    for n in ros:
+        if n.alive and n.state == 'exiled' and not n.turned and day - n.until >= L['defect_after'] and rng.random() < L['defect_day']:
+            homes = [g for g in range(9) if g != f and BLOC[g] == BLOC[f]]
+            g = rng.choice(homes)
+            n.alive = False
+            m = N(g, 1, day)
+            m.xp, m.scars, m.kills = n.xp // 2, n.scars, n.kills
+            world[g].append(m)
+            stats['life']['defected'] += 1
+    # recruits: the player's, loyalty drifting down by 1 + rank/3 a day, topped up by supply
+    for n in [o for o in world[f] if o.alive and o.turned]:
+        n.loyalty = max(0, n.loyalty - (1 + n.rank // 3) * L['recruit_drift'])
+        if n.id % 3 != 0 and day % L['supply_every'] == 0:   # one in three is never supplied (a neglected recruit)
+            n.loyalty = min(100, n.loyalty + L['supply_gain'])
+        stats['loyalty'].append(n.loyalty)
+        if n.id % 3 == 0:
+            stats['neglected'].append(n.loyalty)
+        if n.loyalty < 20:
+            n.alive = False
+            stats['life']['sold'] += 1
+
+
+def run(days, seed, with_life=True):
     rng = random.Random(seed)
     N._id = 0
     world = {f: [] for f in range(9)}
@@ -72,7 +173,8 @@ def run(days, seed):
                 world[f].append(N(f, r, 0))
         for _ in range(6):
             world[f].append(N(f, 1, 0))
-    stats = dict(deaths=defaultdict(int), tenure=defaultdict(list), vac=defaultdict(int), samples=0, rank6_gap_days=0, week_deaths=[])
+    stats = dict(deaths=defaultdict(int), tenure=defaultdict(list), vac=defaultdict(int), samples=0, rank6_gap_days=0, week_deaths=[],
+                 life=defaultdict(int), loyalty=[], neglected=[], empty3=0)
     week_dead = 0
     for day in range(1, days + 1):
         for f in range(9):
@@ -131,6 +233,17 @@ def run(days, seed):
                         else:
                             l.state, l.until = 'wounded', day + rng.randint(2, 5)
                             l.fear += 10
+            if with_life:
+                if day == 15 or day == 40 or day == 80:       # the player turns one more captain (cap 1, 2 at level 20, 3 at 35)
+                    pool = [n for n in ros if n.alive and n.rank in (2, 3) and not n.turned and n.state == 'ok']
+                    if pool and sum(1 for g in world for n in world[g] if n.alive and n.turned) < (1 if day < 40 else 2 if day < 80 else 3):
+                        r = rng.choice(pool)
+                        r.turned, r.loyalty = True, 60
+                        stats['life']['recruited'] += 1
+                life(world, f, day, rng, stats, 0)
+                for n in ros:
+                    if n.rank == 6 and n.state == 'exiled' and False:
+                        pass
             fill(world, f, day, rng, stats)
             # new fledglings join as the camp grows
             if sum(1 for n in ros if n.alive and n.rank == 1) < 6:
@@ -166,6 +279,10 @@ def run(days, seed):
         if day > 20:
             stats['samples'] += 1
             for f in range(9):
+                for r in (3, 4, 5):
+                    if sum(1 for n in world[f] if n.alive and n.rank == r and n.state != 'exiled') == 0:
+                        stats['empty3'] += 1
+            for f in range(9):
                 for r, c in SEATS.items():
                     stats['vac'][r] += c - sum(1 for n in world[f] if n.alive and n.rank == r and n.state != 'exiled')
                 if not any(n.alive and n.rank == 6 for n in world[f]):
@@ -178,11 +295,13 @@ def run(days, seed):
 
 
 def main():
-    days = int(sys.argv[1]) if len(sys.argv) > 1 else 300
-    seeds = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    with_life = '--nolife' not in sys.argv
+    days = int(args[0]) if len(args) > 0 else 300
+    seeds = int(args[1]) if len(args) > 1 else 5
     agg = defaultdict(list)
     for s in range(seeds):
-        world, st = run(days, s)
+        world, st = run(days, s, with_life)
         for r in SEATS:
             filled = 1 - st['vac'][r] / (st['samples'] * 9 * SEATS[r])
             agg['fill%d' % r].append(filled * 100)
@@ -193,12 +312,26 @@ def main():
         agg['weekdeath'].append(statistics.mean(st['week_deaths']) * 100)
         agg['exiles'].append(st['deaths']['exile'] / days * 100 / 9)
         al = [n for f in world for n in world[f] if n.alive and n.rank >= 2]
+        for k, v in st['life'].items():
+            agg['life_' + k].append(v / days * 100 / 9)
+        agg['loyalty'].extend(st['loyalty'])
+        agg['neglected'].extend(st['neglected'])
+        agg['empty3'].append(st['empty3'] / (st['samples'] * 9 * 3) * 100)
         agg['scarred'].append(100 * sum(1 for n in al if n.scars) / max(1, len(al)))
     print(f'{days} days, {seeds} seeds, nine factions; P={P}')
     for r in (6, 5, 4, 3, 2):
         t = statistics.mean(agg['tenure%d' % r]) if agg['tenure%d' % r] else float('nan')
         print(f'  rank {r}: seats filled {statistics.mean(agg["fill%d" % r]):5.1f}%  tenure {t:6.1f} d  deaths/100d/faction {statistics.mean(agg["deaths%d" % r]):5.2f}')
     print(f'  no Sovereign: {statistics.mean(agg["r6gap"]):.1f}% of faction-days; weekly deaths (rank 2+): {statistics.mean(agg["weekdeath"]):.1f}%; exiles/100d/faction {statistics.mean(agg["exiles"]):.2f}; scarred: {statistics.mean(agg["scarred"]):.0f}%')
+    if with_life:
+        print('  life, events per 100 days per faction: ' + ', '.join(f'{k[5:]} {statistics.mean(v):.2f}' for k, v in sorted(agg.items()) if k.startswith('life_')))
+        print(f'  rank 3-5 seats empty after the daily refill: {statistics.mean(agg["empty3"]):.2f}% of seat-days')
+        if agg['loyalty']:
+            q = sorted(agg['loyalty'])
+            print(f'  recruit loyalty over {len(q)} recruit-days: p10 {q[len(q) // 10]}, median {q[len(q) // 2]}, p90 {q[len(q) * 9 // 10]}, below 20: {100 * sum(1 for v in q if v < 20) / len(q):.1f}%')
+        if agg['neglected']:
+            q = sorted(agg['neglected'])
+            print(f'  neglected recruits (never supplied), {len(q)} recruit-days: median {q[len(q) // 2]}, below 20 (sells the player out): {100 * sum(1 for v in q if v < 20) / len(q):.1f}%')
 
 
 if __name__ == '__main__':

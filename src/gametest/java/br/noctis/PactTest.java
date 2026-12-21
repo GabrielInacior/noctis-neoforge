@@ -340,6 +340,16 @@ public final class PactTest {
   }
 
   static void run(GameTestHelper test) {
+    if (System.getProperty("noctis.simonly") != null) {
+      BrainSimTest.run(test);
+      test.succeed();
+      return;
+    }
+    if (System.getProperty("noctis.realmonly") != null) {
+      RealmTest.run(test, test.makeMockServerPlayerInLevel());
+      test.succeed();
+      return;
+    }
     var level = test.getLevel();
     test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_2"))==2,"Boss marker");
     test.assertTrue(Dread.lairKind(java.util.Set.of("noctis_lair_bad","noctis_lair_-1","noctis_lair_99"))==-1,"Malformed boss marker");
@@ -492,8 +502,10 @@ public final class PactTest {
     HunterSeatTest.run(test);
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
+    RealmTest.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
+    NemesisLifeTest.run(test, p);
     QuestTest.run(test, p);
     DialogueTest.run(test, p);
     BacklogTest.run(test);

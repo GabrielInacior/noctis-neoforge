@@ -94,6 +94,13 @@ final class Nemesis {
   static void scar(Rec n) {
     n.scars = Math.min(99, n.scars + 1);
     earn(n, Epithet.SCARRED, "");
+    // a scar nobody saw happen lands where the seed puts it
+    if (n.scarMask != 0xff) scar(n, Math.floorMod(n.seed >>> 3, 8) == 0 ? 0 : Math.floorMod(n.seed + n.scars * 5, NemesisPersona.SITES));
+  }
+
+  /** A scar that was seen to happen, at a site (NemesisPersona.FACE and the rest); a site that is marked already is not marked twice. */
+  static void scar(Rec n, int site) {
+    n.scarMask |= 1 << Math.floorMod(site, NemesisPersona.SITES);
   }
 
   /** An epithet is only changed to a Slayer's, or given when it has none. */
@@ -159,7 +166,7 @@ final class Nemesis {
     Rec best = null;
     for (var r : d.fac[f]) if (r.state == State.DEAD && (best == null || r.diedAt < best.diedAt)) best = r;
     if (best != null) return best;
-    for (var r : d.fac[f]) if (r.state == State.EXILED && (best == null || r.until < best.until)) best = r;
+    for (var r : d.fac[f]) if ((r.state == State.EXILED || r.state == State.RETIRED) && (best == null || Math.max(r.until, r.left) < Math.max(best.until, best.left))) best = r;
     if (best != null || !fledglings) return best;
     for (var r : d.fac[f]) if (r.rank == 1 && r.state == State.ALIVE && (best == null || power(r) < power(best))) best = r;
     return best;
@@ -178,10 +185,12 @@ final class Nemesis {
     r.rank = Math.clamp(rank, 1, MAX_RANK);
     r.xp = XP[r.rank];
     r.traits = NemesisTraits.draw(bloc, r.rank, rng);
-    r.name = NemesisTraits.name(bloc, rng, d::nameTaken);
+    r.name = NemesisPersona.name(f, rng, d::nameTaken);
     r.seed = rng.nextInt();
     r.born = r.ranked = now;
-    return d.add(r);
+    d.add(r);
+    NemesisLife.bond(d, r, rng);
+    return r;
   }
 
   /** The chart of a faction is drawn the first time anything needs it: every seat from rank 2 to the Prince is held. */
@@ -223,6 +232,8 @@ final class Nemesis {
     if (n.rank > old) {
       d.log(now, usurper ? Chron.USURPED : Chron.PROMOTED, n.faction, n.name, "", n.rank);
       NemesisBody.rose(n);
+      NemesisLife.hearth.effect(n, NemesisLife.Fate.ROSE);
+      if (n.turned == null) NemesisLife.contested(d, n, old, now);
       if (usurper) {
         earn(n, Epithet.USURPER, "");
         Rec rival = null;
@@ -307,6 +318,11 @@ final class Nemesis {
 
   /** A Nemesis dies: it keeps its record (the chronicle and the record remember) but not its seat. */
   static void kill(NemesisData d, Rec n, long now, int how, String by) {
+    kill(d, n, now, how, by, null);
+  }
+
+  /** As {@link #kill(NemesisData, Rec, long, int, String)}; {@code killer} is the player behind it, whose name the kin will remember. */
+  static void kill(NemesisData d, Rec n, long now, int how, String by, UUID killer) {
     if (n.state == State.DEAD) return;
     n.state = State.DEAD;
     n.how = how;
@@ -319,10 +335,13 @@ final class Nemesis {
       case 1 -> d.log(now, Chron.SLAIN, n.faction, n.name, by, n.rank);
       case 2 -> d.log(now, Chron.FELL_RAID, n.faction, n.name, by, n.rank);
       case 3 -> d.log(now, Chron.DUEL_DEAD, n.faction, by, n.name, n.rank);
+      case 5 -> d.log(now, Chron.COUP, n.faction, by, n.name, n.rank);
       default -> d.log(now, Chron.SLAIN_OTHER, n.faction, n.name, by, n.rank);
     }
     d.pend |= 1 << n.faction;
     d.setDirty();
+    NemesisLife.legacy(d, n, now, how, by, killer);
+    NemesisLife.hearth.effect(n, NemesisLife.Fate.FELL);
     Quests.nemesisDied(n.id, how, by);
   }
 
@@ -392,7 +411,7 @@ final class Nemesis {
     if (n.state == State.DEAD) return 0;
     seen(n, dim, pos, now);
     know(n, player, 2);
-    kill(d, n, now, 1, pname);
+    kill(d, n, now, 1, pname, player);
     int scared = 0;
     for (var o : d.fac[n.faction]) {
       if (o == n || o.rank < 3 || !o.state.seated()) continue;
@@ -452,7 +471,7 @@ final class Nemesis {
     var rng = d.rnd();
     var list = d.fac[f];
     for (var n : new ArrayList<>(list)) {
-      if (n.state == State.DEAD || n.state == State.EXILED) continue;
+      if (n.state == State.DEAD || n.state == State.EXILED || n.state == State.RETIRED) continue;
       if ((n.state == State.WOUNDED || n.state == State.HIDING) && now >= n.until) n.state = State.ALIVE;
       if (n.state == State.ALIVE) gain(n, XP_POST + (n.rank >= 3 && rng.nextBoolean() ? XP_COMMAND : 0));
       n.fear = NemesisQuirks.is(n, 1, 5) ? 0 : Math.max(0, n.fear - 2);
@@ -467,6 +486,7 @@ final class Nemesis {
     if (elder != null) Seat.succession(d, elder, now);
     if (skirmishes) skirmish(d, f, now, rng);
     if (Math.floorMod(day + f, 7) == 0) duels(d, f, now, rng);
+    NemesisLife.day(d, f, now, rng);
     fill(d, f, now);
     prune(d, f);
     d.pend &= ~(1 << f);
@@ -494,7 +514,7 @@ final class Nemesis {
     }
     // lesser units fall too
     var pool = new ArrayList<Rec>();
-    for (var n : list) if (n.state != State.DEAD && n.state != State.EXILED) pool.add(n);
+    for (var n : list) if (n.state != State.DEAD && n.state != State.EXILED && n.state != State.RETIRED) pool.add(n);
     for (int i = 0; i < 2 && !pool.isEmpty(); i++) {
       var n = pool.remove(rng.nextInt(pool.size()));
       if (n.rank <= 2 && rng.nextDouble() < LESSER_DEATH && n.state != State.DEAD) kill(d, n, now, 2, "");
@@ -699,6 +719,16 @@ final class Nemesis {
       case FRAMED -> T.tr("%s was condemned on a forged proof and fled the clan.", e.a);
       case ELDER_ROBBED -> T.tr("%s, Elder of the House, was robbed of the Tessera in sleep by %s.", e.a, e.b);
       case ELDER_ABDICATED -> T.tr("%s, Elder of the House, abdicated and named %s heir.", e.a, e.b);
+      case MENTORED -> T.tr("%s took %s under its wing.", e.a, e.b);
+      case FEUD_SWORN -> T.tr("%s and %s were set against each other for the seat.", e.a, e.b);
+      case COUP -> T.tr("%s struck down %s and took the place.", e.a, e.b);
+      case RETIRED -> T.tr("%s laid down arms and left the service.", e.a);
+      case LEGACY -> T.tr("%s took up the weapon of %s.", e.a, e.b);
+      case LOVERS -> T.tr("%s and %s were seen together.", e.a, e.b);
+      case DEFECTED -> T.tr("%s took service in the %s.", e.a, Denizens.FACTIONS[e.faction].title());
+      case CHALLENGED -> T.tr("%s challenged %s to single combat.", e.a, e.b);
+      case EXECUTED_BY_CLAN -> T.tr("%s was condemned by its own clan.", e.a);
+      case VENGEANCE -> T.tr("%s swore vengeance for %s.", e.a, e.b);
       case MOLE_FOUND -> e.b.isEmpty() ? T.tr("%s was found out as a traitor and fled the clan.", e.a) : T.tr("%s, a traitor, sold its master to the House and fled.", e.a);
     };
   }
@@ -794,6 +824,7 @@ final class Nemesis {
       boolean again = NemesisBody.stale(n, p.getUUID(), now);
       n = playerKilled(d, n, f, p.getUUID(), p.getPlainTextName(), now, m.blockPosition().asLong(), dim(l));
       if (n == null) return;
+      if (n.memory.peekLast() != null) n.memory.peekLast().note = NemesisScenes.noteOf(p);
       if (again) gain(n, -XP_KILL * 3 / 4);
       link(n, m);
       NemesisBody.slew(p, m);
@@ -817,6 +848,7 @@ final class Nemesis {
     else {
       kill(d, n, now, 4, "");
     }
+    if (n.state == State.DEAD && n.rank >= 3) NemesisLife.bury(l, n, m.blockPosition());
   }
 
   /** The player killed a Nemesis (a body in the world or the commander of a raid): the world takes notice. */
@@ -910,6 +942,7 @@ final class Nemesis {
     var n = bodyOf(d, body);
     if (n == null) return;
     playerFled(d, n, p.getUUID(), p.getPlainTextName(), clock(d, gt), body.blockPosition().asLong(), dim(l));
+    if (n.memory.peekLast() != null) n.memory.peekLast().note = NemesisScenes.noteOf(p);
     Noctis.say(p, T.tr("§7%s will remember that you ran.", plain(n)));
   }
 }

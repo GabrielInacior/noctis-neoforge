@@ -52,7 +52,7 @@ K| Where ¦ Onde | Overworld, Threshold, Hall of Oaths ¦ Mundo Superior, Limiar
 K| Gear ¦ Equipamento | Initiate (Blood Level 1) ¦ Iniciado (Nível de Sangue 1)
 K| Gate ¦ Porta | None: the first relic and the first night ¦ Nenhuma: a primeira relíquia e a primeira noite
 # Goals ¦ Objetivos
-- Bind a pact, swear an oath and learn the controls: [[first_night|Your first night]]. ¦ Firme um pacto, jure um juramento e aprenda os controles: [[first_night|Sua primeira noite]].
+- Bind a pact, swear an oath and learn the controls: [[first_night|Your first night]]. ¦ Firme um pacto, faça um juramento e aprenda os controles: [[first_night|Sua primeira noite]].
 - Mine Bloodstone, Moonsteel or Sunstone, and smelt Silver: [[ores_overworld|Overworld ores]]. ¦ Minere Pedra de Sangue, Aço-lunar ou Pedra-solar, e funda Prata: [[ores_overworld|Minérios do Mundo Superior]].
 - Craft Initiate gear (an iron piece, your pact mineral and a bloodline reagent). Details in [[gear_ladder|the gear ladder]]. ¦ Fabrique equipamento Iniciado (uma peça de ferro, o mineral do seu pacto e um reagente da linhagem). Detalhes em [[gear_ladder|a escada de equipamento]].
 - Hunt for Blood Vials (20% per monster kill) and bring a Blood Press online: [[estate|The Estate]]. ¦ Cace Frascos de Sangue (20% por monstro morto) e ligue uma Prensa de Sangue: [[estate|A Propriedade]].

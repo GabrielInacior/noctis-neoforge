@@ -22,133 +22,40 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Choir in the Walls",
+         "title": "A Sentry's Diary",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.blood_citadel.vol.choir.1"
+           "translate": "noctis.misc.blood_citadel.vol.doors.1"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.choir.2"
+           "translate": "noctis.misc.blood_citadel.vol.doors.2"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.choir.3"
+           "translate": "noctis.misc.blood_citadel.vol.doors.3"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.choir.4"
+           "translate": "noctis.misc.blood_citadel.vol.doors.4"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.choir.5"
+           "translate": "noctis.misc.blood_citadel.vol.doors.5"
           },
           {
-           "translate": "noctis.misc.blood_citadel.vol.choir.6"
+           "translate": "noctis.misc.blood_citadel.vol.doors.6"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.doors.7"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.blood_citadel.vol.choir.title",
+         "translate": "noctis.misc.blood_citadel.vol.doors.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.blood_citadel.vol.choir.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
-         "title": "Count of the Returners",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.1"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.2"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.3"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.4"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.5"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.returners.6"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.blood_citadel.vol.returners.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.blood_citadel.vol.returners.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
-         "title": "The Night Rounds",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.blood_citadel.vol.rounds.1"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.rounds.2"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.rounds.3"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.rounds.4"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.rounds.5"
-          },
-          {
-           "translate": "noctis.misc.blood_citadel.vol.rounds.6"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.blood_citadel.vol.rounds.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.blood_citadel.vol.rounds.by",
+          "translate": "noctis.misc.blood_citadel.vol.doors.by",
           "italic": false,
           "color": "gray"
          }
@@ -200,6 +107,99 @@
         "minecraft:lore": [
          {
           "translate": "noctis.misc.blood_citadel.vol.wagon.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Assayer's Ledger",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.assay.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.assay.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.assay.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Choir in the Walls",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.1"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.2"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.3"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.4"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.5"
+          },
+          {
+           "translate": "noctis.misc.blood_citadel.vol.choir.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.blood_citadel.vol.choir.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.blood_citadel.vol.choir.by",
           "italic": false,
           "color": "gray"
          }

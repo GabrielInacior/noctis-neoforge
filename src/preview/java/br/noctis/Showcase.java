@@ -38,8 +38,16 @@ final class Showcase {
       NemesisPlay.tick(mc, time);
       return;
     }
+    if (mode.equals("nemlife")) {
+      NemesisLifeShowcase.tick(mc, time);
+      return;
+    }
     if (mode.equals("nemesis")) {
       NemesisShowcase.tick(mc, time);
+      return;
+    }
+    if (mode.equals("realm")) {
+      RealmShowcase.tick(mc, time);
       return;
     }
     mc.options.hideGui = mode.equals("bosses");
@@ -63,6 +71,7 @@ final class Showcase {
     else if (mode.equals("benchwalk")) BenchWalk.tick(mc, time);
     else if (mode.equals("gehena")) gehena(mc, time);
     else if (mode.equals("lstructs")) limiarStructs(mc, time);
+    else if (mode.equals("mobs")) MobsShowcase.tick(mc, time);
     else if (mode.equals("fiends")) fiends(mc, time);
     else if (mode.equals("allies")) allies(mc, time);
     else if (mode.equals("bossprops")) bossprops(mc, time);

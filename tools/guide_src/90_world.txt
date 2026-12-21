@@ -48,7 +48,7 @@ R| Stone Circle ¦ Círculo de Pedras | The Lunar Seal is taken here ¦ O Selo L
 R| Sovereign Dais ¦ Estrado do Soberano | The altar where the Sovereigns are summoned ¦ O altar onde os Soberanos são invocados
 R| Ferry Landing, Mirror Shrine, Wraith Ruin ¦ Embarcadouro, Santuário do Espelho, Ruína Espectral | Ritual sites with a chest and a themed spawner ¦ Sítios rituais com um baú e um gerador temático
 R| Pack Camp, Moon Shrine, Wolf Den ¦ Acampamento da Matilha, Santuário da Lua, Covil de Lobos | Werewolf ground: tents and a palisade, a ring of standing stones, a mound with a low mouth; chests and wolf spawners ¦ Terreno de lobisomens: tendas e paliçada, um círculo de pedras eretas, um monte com uma boca baixa; baús e geradores de lobos
-R| Moonhowl Circle, Thornhide Grove, Ashen Warren, Ashen Warcamp ¦ Círculo Moonhowl, Bosque Thornhide, Toca Cinzenta, Acampamento de Guerra Cinzento | The holds of the werewolf Elders and the Ashen Pack: they are the hardest places of the Threshold ¦ As fortalezas dos Anciões lobisomens e da Matilha Cinzenta: são os lugares mais duros do Limiar
+R| Moonhowl Circle, Thornhide Grove, Ashen Warren, Ashen Warcamp ¦ Círculo Moonhowl, Bosque Thornhide, Toca Cinzenta, Acampamento de Guerra Cinzento | The holds of the werewolf Elders and the Ashen Pack: they are the hardest places of the Threshold ¦ As fortalezas dos Anciãos lobisomens e da Matilha Cinzenta: são os lugares mais duros do Limiar
 img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
 
 @page limiar_biomes | cat=world | icon=spirit_pearl | see=limiar_world

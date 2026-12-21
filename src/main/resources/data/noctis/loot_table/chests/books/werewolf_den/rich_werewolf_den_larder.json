@@ -1,0 +1,258 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/rich/werewolf_den/larder"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Cask Marks",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.casks.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.casks.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.casks.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Taken: Their Names",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.taken.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.taken.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.taken.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.taken.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.taken.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.taken.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.taken.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Rune Hide",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.runes.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.runes.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.runes.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Whelping Hall Rules",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.whelping.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.whelping.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.whelping.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.whelping.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.whelping.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.whelping.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.whelping.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.whelping.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "One Flower a Year",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.flower.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.flower.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.flower.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.flower.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.flower.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.flower.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.flower.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

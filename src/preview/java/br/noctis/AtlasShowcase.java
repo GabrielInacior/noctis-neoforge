@@ -65,19 +65,31 @@ final class AtlasShowcase {
 
   static void findLand(net.minecraft.server.level.ServerPlayer p) {
     var level = p.level();
-    for (int r = 0; r <= 12; r++)
+    int bestScore = -1, bx = 0, bz = 0;
+    for (int r = 0; r <= 14; r++)
       for (int k = 0; k < Math.max(1, r * 8); k++) {
         double a = k * Math.PI * 2 / Math.max(1, r * 8);
-        int x = (int) Math.round(Math.cos(a) * r * 128), z = (int) Math.round(Math.sin(a) * r * 128);
-        int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
-        var top = level.getBlockState(new net.minecraft.core.BlockPos(x, h - 1, z));
-        if (h >= 72 && h <= 140 && top.getFluidState().isEmpty()) {
-          CX = x;
-          CZ = z;
-          System.out.println("NOCTIS ATLAS LAND centre " + x + " " + z + " height " + h);
-          return;
+        int x = (int) Math.round(Math.cos(a) * r * 112), z = (int) Math.round(Math.sin(a) * r * 112);
+        int lo = 999, hi = -999;
+        boolean dry = true;
+        for (int[] d : new int[][] {{0, 0}, {90, 0}, {-90, 0}, {0, 90}, {0, -90}, {60, 60}, {-60, -60}}) {
+          int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x + d[0], z + d[1]);
+          if (!level.getBlockState(new net.minecraft.core.BlockPos(x + d[0], h - 1, z + d[1])).getFluidState().isEmpty()) dry = false;
+          lo = Math.min(lo, h);
+          hi = Math.max(hi, h);
+        }
+        // mostly dry land with some relief: the spread of heights counts, water counts against
+        int score = (hi - lo) * 2 + (dry ? 40 : 0) + (lo > 62 ? 20 : 0);
+        if (score > bestScore) {
+          bestScore = score;
+          bx = x;
+          bz = z;
         }
       }
+    CX = bx;
+    CZ = bz;
+    System.out.println("NOCTIS ATLAS LAND centre " + bx + " " + bz + " score " + bestScore);
+    if (bestScore >= 0) return;
     System.out.println("NOCTIS ATLAS LAND none found, using the spawn");
   }
 

@@ -114,7 +114,7 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
             s.outlineColor,
             null);
     var look = s.getRenderData(NemesisClient.LOOK);
-    if (look != null && look[2] > 0) {
+    if (NemesisClient.adorned(look)) {
       model.setupAnim(s);
       NemesisClient.scars(model, pose, e.getSubmitNodeCollector(), look);
     }

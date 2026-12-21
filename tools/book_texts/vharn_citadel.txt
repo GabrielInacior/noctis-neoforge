@@ -35,7 +35,7 @@ Dunna Brask. Aqueça-se. O fogo é a única cortesia. Não largue o fogo. Ele n�
 ---
 O FOGO. Foi aceso por Vharn no dia em que se recusou a pô-lo de lado, e não apagou desde então. Queima o carvão do Nether, alimenta-se da paciência do Ferreiro, e protege a Cidadela do frio que não é clima: o frio de ser um nome que um conselho riscou de uma página.
 ---
-Lareira fria é avisada ao guardião. Foi avisada uma vez.
+Lareira fria é avisada à guardiã. Foi avisada uma vez.
 
 A ORDEM DO CALOR. Os exilados bebem primeiro. Depois a estrada. Depois quem veio perguntar da estrada. Não perguntamos por quê; aquecemos.
 ---
@@ -103,7 +103,7 @@ O ROL É MANTIDO porque o guardião o mantém, e o guardião o mantém porque o 
 ---
 Toda noite o zumbido sobe a escada e toda noite escrevo: "Zumbiu. Não zumbimos de volta."
 
-As portas aqui abrem para fora, por causa do fogo. Acho que facilita as partidas e atrevi as chegadas.
+As portas aqui abrem para fora, por causa do fogo. Acho que facilita as partidas e torna as chegadas mais ousadas.
 
 === drill  [war]
 title: Drill of the Draugr | O Treino dos Draugr

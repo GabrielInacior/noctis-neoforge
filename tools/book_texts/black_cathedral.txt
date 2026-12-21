@@ -104,7 +104,7 @@ UMA NOTA para o novo Chantre. As cadeiras não são uma hierarquia de santidade.
 Se quer ser perdoado, pergunte ao segundo, que fica sempre perto da porta.
 
 === st2  [st]
-title: The One Who Hums | A que Cantarola
+title: The One Who Hums | O que Cantarola
 author: Sister Hale | Irmã Hale
 [en]
 THE ONE WHO HUMS
@@ -128,12 +128,12 @@ THE FOURTH STALL has no name on its brass.
 ---
 Hymns are copied clean in my scriptorium, and each night I find a mark beside the last line of Hymn Fourteen: a small, careful tick, in an ink I do not own. I have never seen who sits there. I have stopped asking, and begun to sing a little louder, for the sake of the room.
 [pt]
-A QUE CANTAROLA
+O QUE CANTAROLA
 Notas sobre as cadeiras baixas, por uma delas
 ---
-Irmã Hale, copista de hinos e péssima soprano. As quatro últimas cadeiras são as que ninguém planejou: a que cantarola, o virador de páginas, o desafinado, e uma quarta que fica vazia e às vezes é ocupada.
+Irmã Hale, copista de hinos e péssima soprano. As quatro últimas cadeiras são as que ninguém planejou: o que cantarola, o virador de páginas, o desafinado, e uma quarta que fica vazia e às vezes é ocupada.
 ---
-A QUE CANTAROLA é primo do Irmão Pell, um homem de setenta anos, que cantarola há cinquenta e não sabe. Não é uma melodia. É um som baixo, constante, contente, como uma chaleira em outro cômodo.
+O QUE CANTAROLA é primo do Irmão Pell, um homem de setenta anos, que cantarola há cinquenta e não sabe. Não é uma melodia. É um som baixo, constante, contente, como uma chaleira em outro cômodo.
 ---
 O coro descobre que se afina por ele. O Chantre pediu que parasse. Ele não notou.
 
@@ -385,7 +385,7 @@ A MONK, who had one already. He had been named in another house, in another coun
 ULLA. Her old name is in the drain. I will not say what it was. I looked at the grating, and the grating looked back, and a very faint voice said it, once, in a tone of enormous relief. I wrote down "Ulla" and nothing more, and I have not slept well in the cold weeks since.
 [pt]
 O LIVRO DA PIA SEM NOME
-Entradas que não coube no do Diácono
+Entradas que não couberam no livro do Diácono
 
 Irmão Quill. São os batismos que o Diácono achou difíceis de registrar, e que guardo num livro fino meu, com letra exata e teimosa.
 ---
@@ -561,7 +561,7 @@ Quando conta dez, senta-se.
 
 O VINHO. São trinta garrafas no começo da semana, e são para a Missa, que é duas vezes, então a aritmética não é complicada.
 ---
-O resto é que é. Conto às quintas e escrevo a cifra no Livro, e a cifra é sempre a mesma, e é sempre uma a menos do que esperava.
+O complicado é o resto. Conto às quintas e escrevo a cifra no Livro, e a cifra é sempre a mesma, e é sempre uma a menos do que esperava.
 ---
 O LIVRO é o Livro das Alimentações, e não é meu para ler, mas é meu para registrar, na hora quieta antes do amanhecer, a partir de papeletas deixadas na mesa. Escrevo o que está na papeleta. Não pergunto quem escreveu. A tinta está sempre seca. A letra está sempre firme.
 ---

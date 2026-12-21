@@ -554,15 +554,16 @@ def table_set(z, x, zz, axis, length, chairs=True, name=None, candles=True, clot
     return True
 
 
-def bed_pair(z, x, zz, head):
-    """A two-cell vanilla bed with its head against the wall in direction `head`."""
+def bed_pair(z, x, zz, head, side=None):
+    """A two-cell vanilla bed with its head against the wall in direction `head`. `side` = (dx, dz) puts the access cell beside the foot instead of beyond it
+    (the beds of a barracks have a trunk at the foot, so the bed is entered from the lane between two beds)."""
     fx, fz = z.ahead(x, zz, OPP[head])
     if not (z.free(x, zz) and z.free(fx, fz)):
         return False
     col = {'vesper': 'red', 'thorn': 'purple', 'pale': 'white', 'frost': 'light_blue', 'dawn': 'orange', 'cinder': 'gray', 'penitent': 'brown', 'ashen': 'black'}.get(z.style, 'red')
     z.put(x, zz, st(col + '_bed', facing=OPP[head], part='head', occupied=False), pid=('bed', x, zz))
     z.put(fx, fz, st(col + '_bed', facing=OPP[head], part='foot', occupied=False), pid=('bed', x, zz), access=None)
-    z.access.append((*z.ahead(fx, fz, OPP[head]), ('bed', x, zz)))
+    z.access.append(((fx + side[0], fz + side[1]) if side else z.ahead(fx, fz, OPP[head])) + (('bed', x, zz),))
     return True
 
 
@@ -859,40 +860,101 @@ def armory(z):
     return z
 
 
+# who sleeps in the barracks of each dungeon, and how they live: the same hall of beds, tables and chairs in every dungeon was the audit's clone
+# (bone_colosseum, glacial_catacombs, sunken_catacombs, witchfinder_spire and drowned_abbey all had 16-18 beds, 16 tables and 32-34 chairs in one hall)
+#   bed      the block of the bed: None = the style's own bed with the head to the wall; a Noctis prop = a bunk or a cot placed as a piece
+#   mess     tables and their length at one short end ('far' = away from the doors): None = no table at all (a dormitory)
+#   end      the wall of that end's opposite short side carries these props (a rack, a barrel, a desk ...)
+#   mid      what stands on the centre line of the sleeping part (a dummy, a brazier row), None = nothing
+BARRACKS = dict(
+    bone_colosseum=dict(bed=None, mess=(1, 6), end=['weapon_rack', 'dawn_armour_stand', 'weapon_rack', ('v', 'barrel|facing=up')], mid='dawn_training_dummy', trunk=True),
+    glacial_catacombs=dict(bed='frost_fur_pallet', mess=(1, 5), end=['frost_pelt_rack', 'frost_drying_rack', 'frost_pelt_rack'], hearth='frost_hearth', trunk=False),
+    sunken_catacombs=dict(bed=None, mess=None, end=['street_crate_stack', ('v', 'barrel|facing=up'), 'street_sack_pile', 'vesper_wardrobe'], mid='skull_candles', trunk=True),
+    witchfinder_spire=dict(bed='dawn_bunk_bed', mess=(2, 4), end=['dawn_rifle_rack', 'dawn_notice_board', 'weapon_rack', 'dawn_armour_stand'], trunk=False),
+    drowned_abbey=dict(bed='penitent_monk_cot', mess=None, end=['penitent_candle_rack', 'dawn_bookcase', 'penitent_candle_rack'], mid=None, trunk=False),
+    silver_mine=dict(bed=None, mess=(1, 5), end=['cinder_tool_wall', ('v', 'barrel|facing=up'), 'cinder_tool_wall'], trunk=True),
+    gallows_fort=dict(bed='dawn_bunk_bed', mess=None, end=['weapon_rack', 'dawn_armour_stand', ('v', 'barrel|facing=up')], trunk=False),
+)
+
+
 def barracks(z, beds=None):
-    """Bunks along the long walls (as many as fit, three cells apiece), one or two long mess tables with chairs between them, weapon racks and barrels
-    on a short wall, lanterns."""
+    """A dormitory: beds along the long walls, three cells apiece, the head to the wall and (where the dungeon keeps them) a trunk at the foot, with the way
+    through the hall kept free down the middle. What else the hall holds is BARRACKS[dungeon]: a mess (one or two tables with the chairs facing them) at one
+    short end only, weapon racks and barrels or a wall of the dungeon's own at the other, a dummy or a candle line on the centre line, hanging lanterns."""
+    V = BARRACKS.get(z.plan.sid, {})
     ax = z.long_axis()
     sides = ('north', 'south') if ax == 'x' else ('west', 'east')
     span = (z.x2 - z.x1) if ax == 'x' else (z.z2 - z.z1)
+    cross = (z.z2 - z.z1) if ax == 'x' else (z.x2 - z.x1)
+    # the mess takes the short end that is farthest from the openings
+    mess_n, mess_len = V.get('mess', (1, 6) if span >= 22 else None) or (0, 0)
+    ends = ('west', 'east') if ax == 'x' else ('north', 'south')
+    near = lambda e: sum(1 for ex, ez, d in z.entries if d == e)
+    mess_end = ends[0] if near(ends[0]) <= near(ends[1]) else ends[1]
+    other_end = OPP[mess_end]
+    depth = (mess_len + 3) if mess_n else 0
+    reserved = set()
+    if mess_n:
+        for x, zz in z.cells():
+            u = {'west': x - z.x1, 'east': z.x2 - x, 'north': zz - z.z1, 'south': z.z2 - zz}[mess_end]
+            if u < depth:
+                reserved.add((x, z.y, zz))
+    z.plan.occ |= reserved
+    bed_name = V.get('bed')
+    trunk_name = {'vesper': 'vesper_trunk', 'dawn': 'dawn_trunk', 'frost': 'frost_trunk'}.get(z.style, 'dawn_trunk')
     beds = beds or max(8, 2 * (span // 3))
     placed = 0
     for d in sides:
         e = z.edge(d, 0)
         i = 1
-        n_side = 0
         while i < len(e) - 2 and placed < beds:
             x, zz = e[i]
-            if z.style == 'dawn' and have('dawn_bunk_bed'):
+            if bed_name and have(bed_name):
+                ok = z.piece(x, zz, bed_name, OPP[d], access=z.ahead(x, zz, OPP[d]))
+            elif z.style == 'dawn' and have('dawn_bunk_bed'):
                 ok = z.piece(x, zz, 'dawn_bunk_bed', OPP[d], access=z.ahead(x, zz, OPP[d]))
             else:
-                ok = bed_pair(z, x, zz, d)
+                nx, nz = e[i + 1]
+                ok = bed_pair(z, x, zz, d, side=(nx - x, nz - zz) if V.get('trunk', True) and have(trunk_name) else None)
+                if ok and V.get('trunk', True) and have(trunk_name):
+                    tx, tz = z.ahead(x, zz, OPP[d], 2)
+                    z.piece(tx, tz, trunk_name, OPP[d], access=z.ahead(tx, tz, OPP[d]))
             if ok:
                 placed += 1
-                n_side += 1
                 i += 3
             else:
                 i += 1
+    z.plan.occ -= reserved
     cx, cz = z.center()
-    cross = (z.z2 - z.z1) if ax == 'x' else (z.x2 - z.x1)
-    offs = (-4, 4) if cross >= 17 else (0,)
-    for o in offs:
-        x0, z0 = (cx - 4, cz + o) if ax == 'x' else (cx + o, cz - 4)
-        table_set(z, x0, z0, ax, 8 if span >= 20 else 5, chairs=True)
-    bays(z, 'south' if ax == 'x' else 'east', [z.P['weapon_rack'], ('v', 'barrel|facing=up'), z.P['armour'] if have(z.P['armour']) else z.P['weapon_rack']], pitch=3, start=1)
+    # the mess: tables run along the long axis in the reserved end, side by side, with chairs on both long sides and a chair at each head
+    if mess_n:
+        for k in range(mess_n):
+            off = (k - (mess_n - 1) / 2) * 5
+            if ax == 'x':
+                x0 = z.x1 + 2 if mess_end == 'west' else z.x2 - 2 - (mess_len - 1)
+                table_set(z, x0, int(round((z.z1 + z.z2) / 2 + off)), 'x', mess_len, chairs=True)
+            else:
+                z0 = z.z1 + 2 if mess_end == 'north' else z.z2 - 2 - (mess_len - 1)
+                table_set(z, int(round((z.x1 + z.x2) / 2 + off)), z0, 'z', mess_len, chairs=True)
+        if V.get('hearth') and have(V['hearth']):
+            hx, hz = z.edge(mess_end, 0)[len(z.edge(mess_end, 0)) // 2]
+            z.piece(hx, hz, V['hearth'], OPP[mess_end], access=z.ahead(hx, hz, OPP[mess_end]))
+    elif V.get('hearth') and have(V['hearth']):
+        hx, hz = z.edge(other_end, 0)[len(z.edge(other_end, 0)) // 2]
+        z.piece(hx, hz, V['hearth'], OPP[other_end], access=z.ahead(hx, hz, OPP[other_end]))
+    # the short wall opposite the mess: the dungeon's own props (racks and barrels for soldiers, shelves and candles for monks)
+    end_seq = V.get('end') or [z.P['weapon_rack'], ('v', 'barrel|facing=up'), z.P['armour'] if have(z.P['armour']) else z.P['weapon_rack']]
+    bays(z, other_end, [x for x in end_seq if isinstance(x, tuple) or have(x)], pitch=3, start=1)
+    mid = V.get('mid')
+    if mid and have(mid):
+        n = 0
+        for k in range(6, span - depth - 4, 5):
+            x, zz = (z.x1 + k if mess_end == 'east' else z.x2 - k, cz) if ax == 'x' else (cx, z.z1 + k if mess_end == 'south' else z.z2 - k)
+            if z.piece(x, zz, mid, 'north', access=(x, zz + 1)):
+                n += 1
     for o in (-8, -3, 3, 8):
         hang_light(z, cx + o if ax == 'x' else cx, cz if ax == 'x' else cz + o)
-    z.asked += placed + 8
+    z.asked += placed + 6
     return z
 
 

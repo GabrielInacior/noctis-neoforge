@@ -11,6 +11,34 @@
 - **Implemented and passing:** `AtlasTest` inside the required `pactos` GameTest: place table (ids unique, every structure JSON has a place, key packing at the extremes), follow rules (cap 5, order, auto-follow, prune, save and load, damaged data), groups, the `Waypoints` query for area and Gehena objectives, toggle and cap through `AtlasServer`, death and custom markers, Nemesis tracking with age uncertainty, payload round trips.
 - **To test by a person:** Follow in the Journal with 6 quests (the message at the cap), relog keeps the followed set, `/noctis follow` suggestions, walking up to a village and a dungeon (discovery at 48 blocks, no discovery in the Hall).
 
+## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
+
+- **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.
+- **Correction (gender policy, review fixes):** same four checks re-run after the revert to natural role nouns (0 errors). **To test by a person (native pt_BR reader):** read the ten bylines changed most (Linnet Pryce, Ull, Roskel, Isaure Dunn, Mora Quince, Ilka Broom, Burr, Hesta, Ingrun, Hild) and decide `Orador dos Ossos`, `Fabricante de Velas` and `Sacristã`; the rest of the checklist: read the books of three buildings in game with the language set to Portuguese (Brasil): bylines now read `Name, role phrase` and a page must not overflow; read the Lore chapter of the Guide (H) page by page; check `Anciãos` is consistent in the Guide and still `Anciões` in the Elder dialogue tone lines (dialogue owner).
+## Texture round 17b: review fixes (20/12/2026, branch wt/tex17)
+
+- [x] Observed on the regenerated sheets (`docs/gallery/blocks17-bricks-a.png`, `-bricks-b.png`, `-woods.png`, `-metals.png`, `-edges.png`): 15 distinct bond layouts on sheet a and 15 on sheet b, decor_iron / decor_bronze / decor_gold / decor_brass beside iron_block, copper_block and gold_block, dunecypress horizontal, cinderwood and glasswillow redrawn.
+- [x] Measured: `tools/compare.py` blocks PASS 528 / FAIL 386 / strict 59 (items unchanged: PASS 409); of the 50 round 17 faces 38 PASS; `tools/tex_edges.py` 83 framed overall, none of the 50; `tools/check.py`, `tex17_*.py` twice (identical PNGs), i18n, i18n_check, guide_check, `./gradlew build` and the JAR check as in the CHANGELOG.
+- [x] Reproduced: the wired tail of `generate.py` (rounds 12 to 17) over the committed PNGs in a scratch copy gives 4180 of 4188 files unchanged, the 8 exceptions being `salon_*_books` (`tex14_books.py` is not idempotent: it reads the face on disk).
+- [ ] A full `python tools/generate.py <client jar>` end to end. At this commit it stops in `tools/twilight.py` (`KeyError: 'bone_warrens'`), so the claim "a full regeneration keeps these faces" holds only for the texture tail. Fix twilight.py (it has no sky colour for the bone_warrens biome) and re-run, then diff the block PNGs against the commit.
+- [ ] The three eye-weak faces on a built wall (frost_bricks, rimeslate_bricks, sun_tiles) and the nine plank faces that fail the plank pool (accent colour and hue): are the rime dashes and the sun glyph acceptable at a distance?
+- [ ] decor_iron (bright, about 190 luminance), decor_bronze (chevrons) and decor_gold / decor_brass (new highlight ramp) on the pieces that use them in torch light: too shiny?
+- [ ] Wall coherence in a city: bloodmaw (Flemish), gloom (basketweave), draugr and thornhide (crazy paving) next to their court ashlars.
+
+## Texture round 17: fine-grain bricks, woods and metals (20/12/2026, branch wt/tex17)
+
+- [x] Observed on sheets (`docs/gallery/blocks17-bricks-a.png`, `-bricks-b.png`, `-woods.png`, `-metals.png`: before | now | vanilla neighbour(s) at 8x, then 3 x 3 walls of ours and of vanilla at 3x; `blocks17-edges.png`: before | now walls of twelve faces): 50 faces redrawn (30 bricks and tiles, decor_marble, 13 woods, 6 metals). Verdicts in `docs/EYE_LEDGER.csv`. NOT seen in a client (no GameTest, no run): the placed-wall shots are contact sheets only.
+- [x] Reproducible: `python tools/tex17_stone.py`, `tex17_wood.py` and `tex17_metal.py` (each takes `--out DIR` and face names) run twice give identical PNGs; `cinderslate_bricks_s.png` and `veinrock_bricks_s.png` (glow maps) are written by `tex17_stone.py` from the accent pixels.
+- [x] Measured: `tools/tex_edges.py` 99 to 83 framed over the whole set (16 to 0 over the 50 faces); `tools/compare.py` blocks PASS 495 to 522, none lost; 7 faces score a little worse and stay FAIL or PASS as before (list in CHANGELOG).
+- [x] Checks run: `tools/check.py` (density warning harmless), `i18n.py`, `i18n_check.py` (pt_br 0 errors), `guide_check.py`, `check_books.py`, `check_dungeons.py`, `./gradlew build` and the JAR check (0 Showcase, Preview, CastleWalk or GenScan classes). GameTest not run: no Java or data that tests read changed.
+- [ ] Bricks on built walls at 1:1 in daylight and torch light: strigoi (blood drips repeat once per tile, the dark charcoal now reads olive-grey), dawn and arcanum (pale limestone: is the fleck or rune a dot lattice at a distance?), cinderslate and veinrock (the glow map follows the new ember and vein pixels; check that the emission matches).
+- [ ] The four weak faces (frost_bricks, rimeslate_bricks, gloamstone_bricks, decor_bronze) on a built wall; redraw if they stay weak.
+- [ ] Brick faces that share a bond (5/5/6 with 6/5/5 and the long and short bond cover 15 of 30) beside each other in one city: are they still told apart by colour, accent and grain? If not, give the repeats their own layout.
+- [ ] Woods on their furniture and floors (decor_oak and decor_oak_boards and crypt_wood are close in colour; salon_plank_rough, cinderwood ember gaps, thornwood spines, glasswillow glint stripes on a 3 x 3 wall).
+- [ ] decor_gold, decor_brass, decor_bronze, decor_iron, crypt_gold and vermilion_block on the pieces that use them (decor_gold and decor_brass are duller than vanilla's gold by design; is that too dull in torch light?).
+- [ ] The planks pool of `compare.py` has a band one tone wide (vanilla's 13 planks all count 7 tones and a cluster size of 1.97), so every plank with an accent colour fails `tones+`; round 17 left cinderwood, dunecypress and glasswillow at a higher score than before for that reason. Decide whether to widen the pool.
+- [ ] Re-run `python tools/compare.py` and `python tools/tex_edges.py` after any further face.
+
 ## Blood Web callings, respec and captures (20/12/2026, branch wt/rpg)
 
 - **Implemented and passing:** `WebTest` Callings and respec cases inside the required `pactos` GameTest.
@@ -22,6 +50,18 @@
 - **Implemented and passing (GameTest, required `pactos`):** `WebTest` (see CHANGELOG). All 4 required tests pass. `python tools/web_audit.py build/web_audit.json --check` is the audit after a change of the web.
 - **Observed:** audit numbers in docs/PROGRESSION.md; the layout picture `docs/gallery/web_layout.png` looks coherent (some long bridge links, a compact core wedge).
 - **To test by a person:** open the Web (J) at level 1, 10, 40, 90 for each pact; the fog, the tooltips (en_us and pt_br), `N`, `S`, `B`, the map click and drag, zoom and drag together with the map, a pact with no bloodline, window resize, GUI scale 1 to 4, a second player on a server (take, reset, relog, death). Check that nothing the tooltip calls takeable is refused and that the next-up ring never rests on a locked node.
+## Mobs 17: enemy skins (20/12/2026, branch wt/mobs)
+
+- Implemented: painter, marks and runner (`tools/mob17_*.py`), 19 boss skins at 512x512, 72 fiend skins, 66 townsfolk skins, 15 guard atlases; preview scene `mobs`. Observed: before and after sheets and in-game grids in `docs/gallery/mobs17-*.png` (same camera and light), numbers in `docs/MOBS17_METRICS.csv`; checks `check.py`, `i18n.py`, `i18n_check.py`, `guide_check.py`, build, jar check 0, `runGameTestServer`.
+- To test in play: stand within 3 blocks of each boss (the 512 atlases) in daylight and at night: no UV seam or smeared texel, face and marks read, glow marks (eyes, cracks, runes) light up and nothing flickers; fiends: glow eyes still glow (ghoul, mourner, charnel_crow, mirror_double, lantern_moth changed their glow texels); a clan raid: the three roles at 10 blocks (expected: hard to tell apart); F5 and third person on the player forms (untouched).
+- Known weak: guard roles, translucent creatures, lantern_moth wings, the auto marks on some limbs, no per-fiend look beside vanilla for all 72 (see the ledger).
+- Not touched: minions, player forms, traits, armour layers.
+## The living world (20/12/2026, branch wt/brain)
+
+- Implemented and run: `RealmTest` (42,811 checks, 0 failed), `BrainSimTest`, `python tools/brain_sim.py` (365 days, seeds 7, 11 and 23, every invariant held), WorldBrainTest, NpcBrainTest and RaidTest unchanged. Observed: sim tables and costs in [FACTION_AI](FACTION_AI.md) section 14.
+- To test in play (nobody has): `/noctis world simulate 30` then `chronicle 20`; walk into a faction's land and read the action bar; open the Clans screen (default key I), tab World, and compare it with `/noctis world relations`, `wars`, `parties`; find a caravan on a road (they pass near towns at day), kill the guards, take the cart, and watch `/noctis world economy` and the chronicle; let a war host reach a town and watch the smoke; check that natural monsters keep away from the caravan (32 blocks) and in Order land; reload the world in the middle of a siege and check it continues; dedicated server with two players: the World tab and the payload (registrar 11) on both.
+- Observed in a client (preview scene `realm`): World tab (en, pt_br), caravan, war host and burning town; gallery `docs/gallery/realm-*.png`. Not observed: the border announce, a siege before a real mod town, a real worldgen seed.
+- Known weak: the packs lack steel more often than other goods; Vesper snowballed to 12 towns in one 365-day seed (seed 11); the bodies were only tested with a mock player.
 
 ## Ingots, raw metal, nuggets (20/12/2026, branch wt/water)
 
@@ -1547,6 +1587,16 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] werewolf_den: six volumes (moot, tun2, pool, cask/misc, seat2) have no lectern; decide whether to add the rooms to `tools/rooms_log` or relax the room filter there.
 - [ ] A regeneration with `tools/regen_structure.sh` ends with the pass (new line): run it on one structure in a throw-away tree and check the sign count stays under 25.
 
+## Structures phase 8: furnishings that make sense (20/12/2026, branch wt/structures2)
+
+- [x] Observed: `python tools/coherence_lint.py --check` hard defects at the baseline (bed open 6, the rest 0); `python tools/coherence_fix.py` is idempotent (a second run changes 0 blocks apart from the thorn_court tables, which it places and takes back); `audit_structures.py` 14 findings (parent commit 14); `check_dungeons.py` 21 dungeons, 348 templates; `prop_lint`, `support_lint` 0; `./gradlew build`, `runGameTestServer` ("All 4 required tests passed"), jar without Preview classes.
+- [x] Observed (client, flat world, stitched copies): plague asylum ward (beds in rows, trunks at the foot), bone colosseum barracks (rows, refectory at one end), werewolf den hoard vault; `docs/gallery/struct-coh-*.png`.
+- [ ] Walk the plague asylum wards, the crimson castle cell hall and the torture chambers in a natural world: are they too empty? Decide whether they need middle pieces (a rack with a brazier and a table, a cage block).
+- [ ] Walk the 4 variant tiles of a regenerated dungeon (bone colosseum, silver mine, basalt prison): the lint reads only the base tiles.
+- [ ] Look for a lectern relocated by `coherence_fix` (cinder_palace, ivory_keep, lilin_spire, penitent_monastery, seraph_gate, thorn_court, thornhide_grove, gunwarden_watchtower): is the book readable from its new cell, and is its room still the right one for the book?
+- [ ] Count the small tea tables and bedside tables the repair added (about 40): do any block a door or a ladder in the game (the audit's flood fill says no)?
+- [ ] vesper_castle bastion: four identical 18-bed rooms, a settlement piece, not changed; thorn_court and vesper_city lone armchairs.
+- [ ] After any regeneration: `bash tools/regen_structure.sh <id>` runs the repair; for the single-file buildings run `python tools/coherence_fix.py <id>` yourself.
 ## Structures phase 7, part C: authored books, loot books, shelf books (20/12/2026)
 
 - [x] Observed (build): `./gradlew.bat build`; `runGameTestServer` "All 4 required tests passed :)" with `BookLootTest` (57 wrapper tables load, roll 12 times, hand out volume copies: three pages or more, generation 1, blank author, translatable name and page keys); jar check 0; `check.py`; `i18n.py`; `i18n_check.py` pt_br 0 errors; `guide_check.py`; `check_dungeons.py`; `audit_structures.py` 10 findings; `prop_lint.py` and `support_lint.py` 0; `tools/check_books.py` 246 volumes, 1,445 pages, 0 errors.
@@ -1567,3 +1617,15 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 ### Guide lore chapter (20/12/2026)
 
 - Implemented: chapter "Lore: The Compact" (16 pages) and 26 lore callouts. To test by hand: open the Guide (H), open the Lore chapter, follow the links between pages, read a boss page (e.g. Maren) and confirm the callout and its link; the Fourteenth Seat page is locked below Blood Level 55; switch the language to Brazilian Portuguese and confirm no English remains on these pages.
+
+## Nemesis persons (20/12/2026, branch wt/nemesis)
+
+- **Implemented, GameTest (in the required pactos test, `NemesisLifeTest` after `NemesisBodyTest`):** persona is stable and varied (6 styles, many weapons, some secrets), names are unique inside a faction and do not cross a House and a Pack, the line book has 200+ lines per pact and 800+ in all with every memory kind answered, no line back to back for 200 draws and a whole pool is told before a repeat, a greeting exists for every memory kind and `why` for each, bonds are mutual and inside the clan, an heir inherits the weapon and a lover swears vengeance (a memory and a bounty for a player's kill, a vow for a Nemesis's), retirement empties the seat and the seat is refilled, defection stays inside the bloc and humbles the rank, a sworn feud ends, the recruit cap is 1 / 2 at Blood Level 20 / 3 at 35, posts keep their bits, a spy learns, the new record fields survive NBT and dangling links are dropped, a faction life day costs about 0.001 ms and a line 7 us.
+- **Existing tests touched:** the memory ring is 16 (was 12); duel and promotion tests clear mentor and kin so the heir bonus does not move their arithmetic; the fear test turns `NemesisLife.enabled` off while it counts days.
+- **Not observed:** the draw layer (scars, eye patch, sash, trophies) on a live body; any line on screen; the barks in a real fight.
+- **Implemented, GameTest (20/12/2026, same test, `encounterPick`, `scenes`, `dossier`):** the picker honours cooldowns, never repeats the kind just played, needs a haunt or night for an ambush, a pet for a hostage and a condemned captain for an execution, keeps its history in eight entries, and over 2000 picks every kind it can pick appears; the duel scene (accept, decline, forfeit by leaving, spared and executed outcomes), the hostage (pay, and kill on leaving), the trap effects by pact, the silver memory once a day, the chase through a gate, the execution (spare exiles and humiliates), the betrayal (the deal and its payment), the recruit cap message and the dossier at each knowledge level (a stranger has nothing, a face gives style and weapon, a fight adds origin and where to find, a file adds the secret) and the wanted flag.
+- [ ] In a world with a Nemesis that has killed you: leave and come back after a day. The next meeting asks what you held, names the day, and is not a copy of the last one; ask again after a duel challenge was declined and the Nemesis mentions it.
+- [ ] Take a Nemesis as recruit; open its file; the Post button cycles four posts, the tooltip explains each; after a day a spy reports captains learned; Hunt names a rival.
+- [ ] Meet an ambush at a place you frequent (go back to the same house three days in a row at night): two escorts behind you.
+- [ ] Hold a tamed wolf in a hostage scene; pay with silver; or kill the holder and see the wolf free.
+- [ ] Open the Clans screen on a captain you know well and scroll: all five dossier headings read, English or Brazilian, with no mixed language and no clipped line at GUI scale 2, 3 and 4.

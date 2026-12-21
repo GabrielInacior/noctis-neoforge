@@ -1,0 +1,428 @@
+{
+ "arcanum_observatory": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "ashen_warren": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "astral_observatory": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "basalt_prison": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "bjorn_longship": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "bjornheim_mead_hall": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "black_cathedral": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "blood_cathedral": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "blood_citadel": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "blood_font": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "blood_ossuary": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "bloodmaw_camp": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "bone_basilica": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "bone_colosseum": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "capela": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "cinder_forge": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "cinder_palace": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "circulo": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "crimson_castle": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "dawn_chapel": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "draugr_barrow": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "drowned_abbey": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "ember_bastion": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "end_ossuary": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "fang_hold": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "ferry_landing": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "flesh_labyrinth": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "frost_longhouse": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "gallows_fort": {
+  "bed_open": 1,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "glacial_catacombs": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "gunwarden_watchtower": {
+  "bed_open": 2,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "hunter_village": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "hunters_last_stand": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "ivory_colossus": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "ivory_keep": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "lantern_hospice": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "lilin_spire": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "mirror_shrine": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "moon_circle": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "moon_shrine": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "moonhowl_circle": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "nightblade_hideout": {
+  "bed_open": 1,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "nyx_sanctum": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "pack_camp": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "penitent_monastery": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "plague_asylum": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "scarlet_belfry": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "seraph_gate": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "silver_mine": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "sovereign_dais": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "strigoi_crypt": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "sunken_catacombs": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "sunken_cathedral": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "thorn_court": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "thornhide_grove": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "vampire_graveyard": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "velvet_caravan": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "vesper_blood_shrine": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "vesper_city": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "vesper_manor": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "vharn_citadel": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "vigil_chapel": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "void_cathedral": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "void_observatory": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "werewolf_den": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "winter_lodge": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "winter_moot": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "witchfinder_pyre": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "witchfinder_spire": {
+  "bed_open": 2,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "wolf_den": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ },
+ "wraith_ruin": {
+  "bed_open": 0,
+  "mount_air": 0,
+  "faces_wall": 0,
+  "rack_open": 0
+ }
+}

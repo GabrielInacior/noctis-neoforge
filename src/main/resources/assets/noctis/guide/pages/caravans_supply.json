@@ -1,0 +1,55 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every settlement is a market, a farm, a fortress, a shrine, a forge, a camp or an outpost, and each kind makes different goods: food, blood, steel, silver and relics. The courts make and drink blood; the packs hunt; the Order forges steel and silver. Part of what a town eats it raises itself, whatever it is for."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Good",
+    "Who needs it",
+    "When it runs out"
+   ],
+   "rows": [
+    [
+     "Food",
+     "Everybody",
+     "The town starves: morale drops, the garrison deserts, output falls"
+    ],
+    [
+     "Blood",
+     "The Night Courts",
+     "Feasts stop; the court turns on mortals"
+    ],
+    [
+     "Steel",
+     "Garrisons and repairs",
+     "No new soldiers; walls stay broken"
+    ],
+    [
+     "Silver",
+     "Wages and trade",
+     "Trade caravans are not paid for"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Caravans"
+  },
+  {
+   "t": "p",
+   "text": "A **relief caravan** leaves the capital for a town that is running short. A **trade caravan** goes between the capitals of two factions that are not at war, when one has more than it keeps and the other lacks it. They walk the real road, at the speed of a cart, and when you are near you see them: a caravaneer with guards."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Far from you, a caravan is only a number on a road; the wilds, enemy land and enemy parties can cost it members or the whole load.",
+    "Kill the guards and take the cart and its goods are yours; that faction will hear of it.",
+    "Walk beside one to its end and it pays you silver, and its faction thinks better of you.",
+    "Prices and tolls rise with what a faction lacks. Natural monsters keep away from the road while a caravan is on it."
+   ]
+  }
+ ]
+}

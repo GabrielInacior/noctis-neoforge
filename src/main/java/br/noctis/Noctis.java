@@ -149,12 +149,15 @@ public class Noctis {
     NpcBrain.init();
     Ladder.init();
     Raids.init();
+    Parties.init();
+    Territory.init();
     Nemesis.init();
     QuestFamilies.init();
     SceneTalk.init();
     NemesisBody.init();
     NemesisVerbs.init();
     NemesisTalk.init();
+    NemesisLife.init();
     NemesisNet.init();
     Quests.init();
     Dialogue.init();

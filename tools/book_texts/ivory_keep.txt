@@ -109,7 +109,7 @@ AS PAREDES são de pedra pálida, grossas, sem janelas nos andares baixos. Os pi
 ---
 As portas são penduradas em couro, não em ferro. A fortaleza foi construída não para manter coisas fora, mas para manter o som dentro, e essa foi a tarefa mais difícil.
 ---
-A FORTALEZA É QUIETA para que as casas possam dormir. Não disse melhor, e não vou tentar. As casas não estão aqui, mas jazem sob a fortaleza como um dorminhoco sob um cobertor, e o cobertor deve ser pesado o bastante para ficar sem o acordar.
+A FORTALEZA É QUIETA para que as casas possam dormir. Não disse melhor, e não vou tentar. As casas não estão aqui, mas jazem sob a fortaleza como um dorminhoco sob um cobertor, e o cobertor deve ser pesado o bastante para ficar sem acordá-lo.
 ---
 AS JANELAS de cima estão fechadas. Por favor, mantenha-as assim. Uma vez abri uma por causa do ar e a ala oeste toda despertou numa pequena e terrível quietude, do tipo que segue uma pergunta. Fechei. O ar está ruim desde então, e acho que não me importo.
 ---
@@ -151,7 +151,7 @@ A REGRA do livro é que nada jamais é riscado. Uma casa que parte é registrada
 
 === candles  [holy store]
 title: A Candle for Each Door | Uma Vela para Cada Porta
-author: Chandler Isaure Dunn | Velista Isaure Dunn
+author: Chandler Isaure Dunn | Fabricante de Velas Isaure Dunn
 [en]
 A CANDLE FOR EACH DOOR
 The chandler's book
@@ -173,9 +173,9 @@ THE LAST CANDLE in the basket has no door. I light it nightly, in the chapel, by
 On the nights I am too tired, I find it burning anyway.
 [pt]
 UMA VELA PARA CADA PORTA
-O livro da velista
+O livro da fabricante de velas
 
-Isaure Dunn, velista. Pão, sal, velas, nessa ordem. Uma vela para cada porta que mantivemos fechada.
+Isaure Dunn, fabricante de velas. Pão, sal, velas, nessa ordem. Uma vela para cada porta que mantivemos fechada.
 ---
 QUANTAS. Quarenta portas abaixo, quarenta velas. São de sebo com um fio de cera branca, e só se acendem quando a porta é testada. Levo-as numa cesta do tamanho de um caixão de criança, e deposito no degrau mais baixo de cada escada, apagadas.
 ---

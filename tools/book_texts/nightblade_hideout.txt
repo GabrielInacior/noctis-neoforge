@@ -47,7 +47,7 @@ SEM NOMES à mesa, só ofícios.
 ---
 O alto é a Porta. O quieto é o Segundo Degrau. A mulher com a cicatriz na sobrancelha é a Despensa, o que acho um nome estranhíssimo, e ela acha estranhíssimo ser perguntada.
 ---
-Eu sou a Panela. Me serve. Sou quente, redonda e cheia do que as pessoas não dizem.
+Eu sou a Panela. Combina comigo. Sou quente, redonda e cheia do que as pessoas não dizem.
 
 A ÚLTIMA CEIA DO MÊS é batata, sempre, com bastante manteiga. Ninguém diz por quê.
 ---
@@ -202,7 +202,7 @@ SE É NOVATO. Bata. Espere. Bata uma vez. Não diga nada, mesmo que a porta abra
 É a única coisa simples nesta casa.
 
 === firstweek  [study hall]
-title: A New Hand's First Week | A Primeira Semana de um Novato
+title: A New Hand's First Week | A Primeira Semana de uma Novata
 author: Hand Ilka Broom | Novata Ilka Broom
 [en]
 A NEW HAND'S FIRST WEEK

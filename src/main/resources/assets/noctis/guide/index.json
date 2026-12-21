@@ -1480,7 +1480,42 @@
      "title": "How Factions Treat Each Other",
      "summary": "Wars, tensions, accords and alliances between the nine.",
      "see": [
-      "factions_overview"
+      "factions_overview",
+      "living_world",
+      "wars_treaties"
+     ]
+    },
+    {
+     "id": "living_world",
+     "icon": "hollow_eye",
+     "title": "The Living World",
+     "summary": "Food, blood and steel move between settlements, factions bargain and fight, and the world tells its own stories while you are away.",
+     "see": [
+      "faction_relations",
+      "caravans_supply",
+      "wars_treaties"
+     ]
+    },
+    {
+     "id": "caravans_supply",
+     "icon": "emerald",
+     "title": "Supply and Caravans",
+     "summary": "What each settlement makes and eats, how caravans carry it, and what happens when the road is cut.",
+     "see": [
+      "living_world",
+      "wars_treaties",
+      "standing"
+     ]
+    },
+    {
+     "id": "wars_treaties",
+     "icon": "silver_brand",
+     "title": "Wars, Treaties and Sieges",
+     "summary": "How factions declare war for a reason, march on a town, and make peace on terms.",
+     "see": [
+      "living_world",
+      "faction_relations",
+      "making_peace"
      ]
     },
     {

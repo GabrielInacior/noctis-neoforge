@@ -178,21 +178,21 @@ TILE2 = ('smooth_stone', 'white_terracotta', 4)
 
 # role -> spec
 ROLES = {
-    'admission': dict(floor=TILE, walls=(['street_prisoner_cage', 'library_scroll_rack', 'dawn_hutch', 'pale_wall_mirror'], None, 3), islands=(['bedroll', 'bench', 'crates'], 4, 3), chests=[T('ward')],
+    'admission': dict(floor=TILE, walls=(['dawn_hutch', 'library_scroll_rack', 'pale_wall_mirror', 'dawn_hutch'], None, 3), islands=(['desk', 'bench', 'crates'], 4, 3), chests=[T('ward')],
                       sign='admission', book=('The Admissions Register', 'Matron Hester Vane', 'admissions'), layers='service', density=.06, asked=12),
-    'hydro': dict(floor=TILE2, walls=(['pale_wall_mirror', 'weapon_rack', CAULDRON, 'torture_rack'], None, 3), islands=(['cauldron', 'cauldron', 'bench', 'cage'], 4, 3), chests=[T('ward')],
+    'hydro': dict(floor=TILE2, walls=(['pale_wall_mirror', 'holy_water_font', CAULDRON, 'dawn_hutch'], None, 3), islands=(['cauldron', 'bench'], 4, 3), chests=[T('ward')],
                   sign='hydro', book=('Notes on the Cold Cure', 'Dr Aldous Pym', 'hydro'), layers='crypt', density=.05, asked=10),
-    'surgery': dict(floor=TILE2, walls=(['library_alchemist_shelf', 'pale_mortuary_slab', 'library_scroll_rack', 'pale_wall_mirror'], None, 2), islands=(['prop:pale_mortuary_slab', 'cauldron', 'prop:pale_mortuary_slab', 'prop:pale_mortuary_slab'], 4, 3),
+    'surgery': dict(floor=TILE2, walls=(['library_alchemist_shelf', 'pale_mortuary_slab', 'library_scroll_rack', 'pale_wall_mirror'], None, 2), islands=(['prop:pale_mortuary_slab', 'cauldron'], 4, 3),
                     chests=[T('surgical'), T('surgical')], sign='surgery', book=('Operating Notes', 'Dr Aldous Pym', 'surgeon'), layers='crypt', density=.05, asked=12),
-    'observation': dict(floor=TILE, walls=(['street_prisoner_cage', 'dawn_hutch', 'library_scroll_rack'], None, 3), islands=(['bedroll', 'bedroll', 'bench'], 3, 2), chests=[T('ward')],
+    'observation': dict(floor=TILE, walls=(['dawn_hutch', 'library_scroll_rack', 'pale_wall_mirror'], None, 3), islands=(['bedroll', 'bench'], 3, 2), chests=[T('ward')],
                         sign='observation', book=('Ward B Chart', 'Nurse Odile Crane', 'observation'), layers='service', density=.05, asked=12),
     'beds': dict(floor=TILE, walls=(['dawn_hutch', 'pale_wall_mirror', 'library_scroll_rack', BARREL], None, 3), islands=(['bedroll', 'bedroll', 'bench'], 3, 2), chests=[T('ward')],
                  layers='service', density=.05, asked=12),
-    'isolation': dict(floor=TILE2, walls=(['street_prisoner_cage', 'iron_maiden', 'bone_pile', 'bone_pile'], None, 3), islands=(['cage', 'bench', 'crates'], 4, 3), chests=[T('matron')],
+    'isolation': dict(floor=TILE2, walls=(['street_prisoner_cage', 'dawn_hutch', 'street_prisoner_cage', 'library_scroll_rack'], None, 3), islands=(['cage', 'bench'], 4, 3), chests=[T('matron')],
                       layers='crypt', density=.06, asked=10),
-    'fever': dict(floor=TILE, walls=(['dawn_hutch', 'pale_wall_mirror', 'library_alchemist_shelf', BARREL], None, 3), islands=(['bedroll', 'bedroll', 'bedroll'], 3, 2), chests=[T('ward')],
+    'fever': dict(floor=TILE, walls=(['dawn_hutch', 'pale_wall_mirror', 'library_alchemist_shelf', BARREL], None, 3), islands=(['bedroll'], 3, 2), chests=[T('ward')],
                   sign='fever', book=('Fever Ward Log', 'Nurse Odile Crane', 'fever'), layers='service', density=.05, asked=14),
-    'treatment': dict(floor=TILE2, walls=(['torture_rack', 'pale_wall_mirror', 'weapon_rack', 'iron_maiden'], None, 3), islands=(['prop:pale_mortuary_slab', 'cage', 'anvil'], 4, 3), chests=[T('surgical')],
+    'treatment': dict(floor=TILE2, walls=(['torture_rack', 'pale_wall_mirror', 'library_alchemist_shelf', 'iron_maiden'], None, 3), islands=(['prop:pale_mortuary_slab', 'cage'], 4, 3), chests=[T('surgical')],
                       sign='treatment', layers='crypt', density=.06, asked=10),
     'records': dict(floor=('spruce_planks', 'dark_oak_planks', 4), beams=True, shelves=(['north', 'south'], 6), walls=(['pale_bookcase', 'library_scroll_rack', 'pale_reading_lectern', 'dawn_desk'], ('west', 'east'), 1),
                     islands=(['stacks', 'desk'], 3, 3), chests=[T('records')], sign='records', book=('Case Fourteen', 'Dr Aldous Pym', 'records'), layers='living', density=.05, asked=16),
@@ -202,17 +202,30 @@ ROLES = {
                     chests=[T('ward')], sign='dayroom', carpet=('white_carpet', 'full'), layers='living', density=.05, asked=14),
     'chapel': dict(walls=(['penitent_candle_rack', 'pale_angel_statue', 'pale_reliquary_niche', 'iron_crucifix'], ('west', 'east'), 3), islands=(['candelabra', 'brazier'], 5, 3), chests=[T('chapel')],
                    sign='chapel', book=("The Chaplain's Last Page", 'Father Ambrose', 'chaplain'), layers='holy', density=.04, asked=14),
-    'pharmacy': dict(floor=TILE2, walls=(['library_alchemist_shelf', 'dawn_hutch', 'library_alchemist_shelf', 'pale_wall_mirror'], None, 2), islands=(['cauldron', 'desk', 'crates'], 4, 3),
+    'pharmacy': dict(floor=TILE2, walls=(['library_alchemist_shelf', 'dawn_hutch', 'library_alchemist_shelf', 'pale_wall_mirror'], None, 2), islands=(['desk', 'cauldron', 'crates'], 4, 3),
                      chests=[T('pharmacy'), T('pharmacy')], sign='pharmacy', book=('Dispensing Book', 'Apothecary Lucan Moss', 'pharmacy'), layers='living', density=.05, asked=12),
     'library': dict(floor=('spruce_planks', 'dark_oak_planks', 4), beams=True, shelves=(['north', 'south'], 5), walls=(['pale_bookcase', 'library_globe', 'library_scroll_rack', 'pale_reading_lectern'], ('west', 'east'), 1),
                     islands=(['stacks', 'desk', 'sofa'], 3, 3), chests=[T('records')], sign='library', book=("Dr Pym's Letter", 'Dr Aldous Pym', 'pym'), carpet=('white_carpet', 'runner'), layers='living', density=.05, asked=16),
-    'restraint': dict(floor=TILE2, walls=(['torture_rack', 'iron_maiden', 'weapon_rack', 'bone_pile'], None, 3), islands=(['cage', 'cauldron', 'anvil'], 4, 3), chests=[T('surgical')],
+    'restraint': dict(floor=TILE2, walls=(['torture_rack', 'iron_maiden', 'torture_rack', 'chained_skeleton'], None, 3), islands=(['cage', 'cauldron'], 4, 3), chests=[T('surgical')],
                       sign='restraint', book=('Restraint Log', 'Orderly Brick', 'restraint'), layers='crypt', density=.06, asked=10),
     'morgue': dict(floor=('polished_blackstone_bricks', 'cracked_stone_bricks', 4), walls=(['pale_mortuary_slab', 'pale_ossuary_shelf', 'crypt_urn', 'pale_mortuary_slab', 'pale_reliquary_niche'], None, 2),
                    islands=(['ossuary', 'coffin', 'grave'], 3, 2), chests=[T('morgue')], sign='morgue', book=('The Morgue Book', 'Orderly Brick', 'morgue'), layers='crypt', density=.07, asked=14),
     'strongroom': dict(walls=(['dawn_trunk', 'dawn_armour_stand', 'dawn_hutch', 'library_scroll_rack'], None, 2), islands=(['plinth', 'crates'], 3, 2), chests=[(T('valuables'), dict(near=(0, 0))), T('valuables')],
                        sign='strongroom', layers='living', density=.05, asked=8),
 }
+
+# what each room is for (tools/castle_kit.FUNC_LAYERS: its litter, its item frames, the scatter it may hold)
+FUNCTION = dict(admission='hall', hydro='ward', surgery='surgery', observation='ward', beds='ward', isolation='prison', fever='ward', treatment='surgery', records='library',
+                reception='hall', dayroom='dining', chapel='chapel', pharmacy='lab', library='library', restraint='torture', morgue='crypt', strongroom='treasury')
+CLEAR_ROLES = {'admission', 'hydro', 'observation', 'beds', 'fever', 'treatment', 'restraint', 'pharmacy', 'dayroom'}   # the generator's first layer (cots in a day room, racks in a bath house) is wrong for these
+KIND = dict(admission='reception_ward', hydro='bathhouse', surgery='surgery', observation='ward', beds='ward', isolation='prison_block', fever='ward', treatment='treatment_room',
+            records='records', reception='watch_room', dayroom='dayroom', chapel='chapel', pharmacy='pharmacy', library='library', restraint='restraint_room', morgue='morgue',
+            strongroom='strongroom')
+for _role, _spec in ROLES.items():
+    _spec['function'] = FUNCTION[_role]
+    _spec['kind'] = KIND[_role]
+    if _role in CLEAR_ROLES:
+        _spec['clear'] = True
 
 BY_POS = {
     ('prison_block', 10, 14, 22): 'admission', ('torture_chamber', 10, 48, 22): 'hydro', ('prison_block', 10, 14, 29): 'observation', ('surgery', 10, 48, 29): 'surgery',

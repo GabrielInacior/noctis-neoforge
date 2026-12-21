@@ -705,12 +705,15 @@ def _first(n_frames, n_racks, items, chests):
 
 
 FIRST = [
-    _first(7, 3, None, [('moot', (1, -.5), False, 'moot')]),
-    _first(6, 1, ['minecraft:bone', 'minecraft:string', 'minecraft:rabbit_foot', 'minecraft:leather', 'minecraft:feather', 'minecraft:milk_bucket'], [('pups', (.5, -.5), False, 'pups')]),
-    _first(6, 2, ['minecraft:bone', 'minecraft:cooked_beef', 'minecraft:leather', 'minecraft:feather', 'minecraft:rabbit_foot', 'minecraft:bread'],
+    _first(7, 3, ['minecraft:name_tag', 'minecraft:paper', 'minecraft:feather', 'minecraft:bone', 'minecraft:leather', 'minecraft:arrow'], [('moot', (1, -.5), False, 'moot')]),
+    # the pups' stone: the things a pup is given to chew and to count with
+    _first(6, 1, ['minecraft:bone', 'minecraft:string', 'minecraft:rabbit_foot', 'minecraft:leather', 'minecraft:feather', 'minecraft:bone'], [('pups', (.5, -.5), False, 'pups')]),
+    # the larder's stones tell what hangs there; no rolled-hide shelves among the drying racks (the audit found bookshelves in a meat store)
+    _first(6, 0, ['minecraft:bone', 'minecraft:cooked_beef', 'minecraft:leather', 'minecraft:cooked_mutton', 'minecraft:bread', 'minecraft:cooked_porkchop'],
            [('larder', (-.5, -.5), True, 'larder'), ('larder', (.5, -.5), True, 'larder2')]),
-    _first(6, 2, ['minecraft:amethyst_shard', 'minecraft:glow_ink_sac', 'minecraft:feather', 'minecraft:clock', 'minecraft:ender_pearl', 'minecraft:spyglass'], [('pool', (-.5, -.5), False, 'pool')]),
-    _first(7, 3, ['minecraft:iron_sword', 'minecraft:arrow', 'minecraft:compass', 'minecraft:spyglass', 'minecraft:clock', 'minecraft:shield'],
+    _first(6, 2, ['minecraft:amethyst_shard', 'minecraft:glow_ink_sac', 'minecraft:feather', 'minecraft:clock', 'minecraft:glass_bottle', 'minecraft:amethyst_shard'], [('pool', (-.5, -.5), False, 'pool')]),
+    # the hoard keeps what was taken from hunters: their arms, their compasses and clocks, their shields
+    _first(7, 0, ['minecraft:iron_sword', 'minecraft:arrow', 'minecraft:compass', 'minecraft:spyglass', 'minecraft:clock', 'minecraft:shield'],
            [('taken', (-.5, .5), False, 'taken'), ('taken', (.5, .5), False, 'taken2')]),
 ]
 
@@ -727,18 +730,19 @@ def dress(t, P):
         RECIPES[i](kit, c, LORE)
         placards(kit, c, LORE, ['moot', 'whelping', 'larder', 'pool', 'hoard'][i], 16)
         z = kit.zone((cx - rx, cz - rz, cx + rx, cz + rz), fy, 'cave_' + CAVE_NAMES[i], h=max(5, int(ry)))
-        kit.layers(z, ['crypt', 'living', 'service', 'holy', 'crypt'][i], density=.05, webs=True, frames=0, seed=i)
+        kit.layers(z, ['crypt', 'living', 'service', 'holy', 'crypt'][i], density=.05, webs=True, frames=0, seed=i, function=['den', 'den', 'store', 'pool', 'hoard'][i])
         zones.append(z)
     # Hrodulf's own hoard room behind the throne cavern (a rectangle, not a blob): notices on its walls, a lectern, the heap's racks
     import dungeon_rich as DR
     TY = t.G - 46                      # the floor of the throne cavern and of the vault, 6 for G 52
     z = kit.zone((53, 113, 71, 121), TY, 'hoard_vault', h=6)
-    kit.scatter(z, ['weapon_rack', 'dawn_armour_stand', 'frost_pelt_rack', 'skull_pile', 'ribcage', 'bone_pile'], 8, seed=11)
+    # a hoard: trunks and hutches of what the pack took, a few racks of the hunters' arms, trophies on the floor; no pelt racks and no ribcage among the weapons
+    kit.scatter(z, ['frost_trunk', 'weapon_rack', 'frost_hutch', 'dawn_armour_stand', 'frost_trunk', 'frost_trunk'], 8, seed=11, function='hoard')
     DR.wall_notes(kit, z, LORE, 'hoard', 8, 'spruce', seed=5)
     DR.wall_notes(kit, z, LORE, 'vault', 8, 'spruce', seed=6)
     DR.floor_notes(kit, z, LORE, 'hoard', 3, 'spruce', seed=5)
     kit.lectern_in(z, 62, 119, 'south', 'The Heap', 'Hrodulf', LORE.book_keys('vault_ledger'))
-    kit.layers(z, 'crypt', density=.06, webs=True, frames=0, seed=9)
+    kit.layers(z, 'crypt', density=.06, webs=True, frames=0, seed=9, function='hoard')
     zones.append(z)
     tunnel_signs(kit, t, getattr(t, 'caves', []), TUNNEL_IDS)
     for z in zones:
