@@ -266,6 +266,13 @@ final class CastleWalk {
           if (!seen[k]) { seen[k] = true; q.add(new int[] {c[0], ny, c[2]}); }
         }
       }
+      if (c[1] - 1 >= y0 && (level.getBlockState(mp.set(c[0], c[1] - 1, c[2])).is(net.minecraft.tags.BlockTags.TRAPDOORS) || climb(level, mp.set(c[0], c[1] - 1, c[2])))) {      // a hatch in the floor over a ladder: open it and climb down
+        mp.set(c[0], c[1] - 1, c[2]);
+        if (standable(level, mp)) {
+          int k = ((c[0] - x0) * sy + (c[1] - 1 - y0)) * sz + (c[2] - z0);
+          if (!seen[k]) { seen[k] = true; q.add(new int[] {c[0], c[1] - 1, c[2]}); }
+        }
+      }
       for (int[] d : dirs) {
         int nx = c[0] + d[0], nz = c[2] + d[1];
         if (nx < x0 || nx > x1 || nz < z0 || nz > z1) continue;
@@ -323,7 +330,8 @@ final class CastleWalk {
     if (!pass(level, pos.set(x, y + 1, z))) return false;
     if (climb(level, pos.set(x, y, z))) return true;
     var below = level.getBlockState(pos.set(x, y - 1, z));
-    return below.blocksMotion() || below.is(net.minecraft.tags.BlockTags.SLABS) || below.is(net.minecraft.tags.BlockTags.STAIRS);
+    return below.blocksMotion() || below.is(net.minecraft.tags.BlockTags.SLABS) || below.is(net.minecraft.tags.BlockTags.STAIRS)
+        || below.is(net.minecraft.tags.BlockTags.CLIMBABLE) || below.getBlock().getDescriptionId().contains("ladder");     // the top of a ladder: a player steps in and climbs down (phase 9: the cellar of the bloodmaw camp and the spawner room of the monastery hang under a hatch)
   }
 
   static boolean pass(ServerLevel level, BlockPos pos) {

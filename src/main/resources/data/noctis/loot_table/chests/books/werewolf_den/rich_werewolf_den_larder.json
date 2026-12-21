@@ -22,6 +22,59 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
+         "title": "Rules of the Larder",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.werewolf_den.vol.larder.1"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.larder.2"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.larder.3"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.larder.4"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.larder.5"
+          },
+          {
+           "translate": "noctis.misc.werewolf_den.vol.larder.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.werewolf_den.vol.larder.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.werewolf_den.vol.larder.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
          "title": "Cask Marks",
          "author": "",
          "generation": 1,

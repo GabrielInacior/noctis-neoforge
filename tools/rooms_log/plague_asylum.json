@@ -92,9 +92,9 @@
    "z2": 81,
    "y1": 22,
    "y2": 29,
-   "pieces": 93,
-   "asked": 95,
-   "undone": 2
+   "pieces": 108,
+   "asked": 109,
+   "undone": 1
   },
   {
    "kind": "ward",
@@ -212,8 +212,8 @@
    "z2": 59,
    "y1": 36,
    "y2": 43,
-   "pieces": 52,
-   "asked": 53,
+   "pieces": 82,
+   "asked": 83,
    "undone": 1
   },
   {
@@ -253,7 +253,7 @@
    "undone": 1
   },
   {
-   "kind": "prison_block",
+   "kind": "reception_ward",
    "x1": 10,
    "z1": 14,
    "x2": 34,
@@ -265,7 +265,7 @@
    "undone": 0
   },
   {
-   "kind": "torture_chamber",
+   "kind": "bathhouse",
    "x1": 10,
    "z1": 48,
    "x2": 34,
@@ -277,7 +277,7 @@
    "undone": 0
   },
   {
-   "kind": "prison_block",
+   "kind": "ward",
    "x1": 10,
    "z1": 14,
    "x2": 34,
@@ -325,7 +325,7 @@
    "undone": 0
   },
   {
-   "kind": "prison_block",
+   "kind": "reception_ward",
    "x1": 86,
    "z1": 14,
    "x2": 110,
@@ -337,14 +337,14 @@
    "undone": 0
   },
   {
-   "kind": "torture_chamber",
+   "kind": "treatment_room",
    "x1": 86,
    "z1": 48,
    "x2": 110,
    "z2": 82,
    "y1": 22,
    "y2": 29,
-   "pieces": 25,
+   "pieces": 56,
    "asked": 0,
    "undone": 0
   },
@@ -373,7 +373,7 @@
    "undone": 0
   },
   {
-   "kind": "library",
+   "kind": "records",
    "x1": 86,
    "z1": 14,
    "x2": 110,
@@ -381,7 +381,7 @@
    "y1": 36,
    "y2": 43,
    "pieces": 143,
-   "asked": 30,
+   "asked": 0,
    "undone": 0
   },
   {
@@ -409,7 +409,7 @@
    "undone": 0
   },
   {
-   "kind": "ward",
+   "kind": "dayroom",
    "x1": 60,
    "z1": 36,
    "x2": 86,
@@ -429,11 +429,11 @@
    "y1": 29,
    "y2": 36,
    "pieces": 79,
-   "asked": 23,
+   "asked": 0,
    "undone": 0
   },
   {
-   "kind": "surgery",
+   "kind": "pharmacy",
    "x1": 60,
    "z1": 36,
    "x2": 86,
@@ -453,23 +453,23 @@
    "y1": 36,
    "y2": 43,
    "pieces": 110,
-   "asked": 23,
+   "asked": 0,
    "undone": 0
   },
   {
-   "kind": "torture_chamber",
+   "kind": "restraint_room",
    "x1": 60,
    "z1": 36,
    "x2": 86,
    "z2": 60,
    "y1": 36,
    "y2": 43,
-   "pieces": 25,
+   "pieces": 45,
    "asked": 0,
    "undone": 0
   },
   {
-   "kind": "antechamber",
+   "kind": "morgue",
    "x1": 40,
    "z1": 12,
    "x2": 80,
@@ -493,7 +493,7 @@
    "undone": 0
   },
   {
-   "kind": "treasury",
+   "kind": "strongroom",
    "x1": 88,
    "z1": 14,
    "x2": 110,

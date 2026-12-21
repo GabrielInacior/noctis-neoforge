@@ -22,6 +22,7 @@ All the lore is in written books on lecterns (every page is a translation key, n
 """
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -60,12 +61,12 @@ def disc(t, c, y, r, block):
 
 
 def lectern(t, x, y, z, facing, title, author, keys):
-    """A lectern with a written book on it; every page is a translation key (the title and the author are plain strings, a vanilla limit)."""
+    """A lectern with a written book on it, made like every other book of the mod (tools/book_items.py, phase 7b): every page is a translation key, the item name is a
+    translatable component and the byline is a lore line, so a Portuguese client reads a Portuguese title and byline (`author` is only the English source of the byline;
+    tools/check_books.py reads the cave pieces too)."""
+    import book_items as BI
     t.put(x, y, z, st('lectern', facing=facing))
-    pages = List[Compound]([Compound(raw=Compound(translate=String(k))) for k in keys])
-    book = Compound(id=String('minecraft:written_book'), count=Int(1), components=Compound(**{
-        'minecraft:written_book_content': Compound(title=Compound(raw=String(title)), author=String(author), pages=pages)}))
-    t.tiles[(x, y, z)] = Compound(id=String('minecraft:lectern'), Book=book, Page=Int(0))
+    t.tiles[(x, y, z)] = Compound(id=String('minecraft:lectern'), Book=BI.stack(title, keys), Page=Int(0))
 
 
 # ---------------------------------------------------------------- the words (English is the source, Brazilian Portuguese follows)
@@ -134,7 +135,13 @@ BOOKS = {
 
 
 def key(piece, i):
-    return f'noctis.cave.{piece}.{i}'
+    return f'noctis.cave.book.{piece}.{i}'
+
+
+# the Portuguese title and the byline names of the seven books (the English ones are in BOOKS)
+PT_TITLE = {'wolf_warren': 'A Contagem da Toca', 'spirit_spring': 'Bilhete de um Peregrino', 'stone_hollow': 'O Juramento da Cova', 'moon_shrine': 'O Rito da Lua',
+            'hunter_mine': 'O Livro do Capataz', 'spirit_hollow': 'O Guardião da Gruta', 'hunter_camp': 'Diário de um Caçador'}
+PT_AUTHOR = {'Hild': 'Hild', 'unsigned': None, 'the eldest': 'a anciã', 'the Keeper of Stones': 'a Guardiã das Pedras', 'Osric': 'Osric', 'Anselm': 'Anselm'}
 
 
 def book(piece):
@@ -142,14 +149,24 @@ def book(piece):
     return title, author, [key(piece, i + 1) for i in range(len(pages))]
 
 
+def by_line(author, col):
+    if author == 'unsigned':
+        return ('Unsigned', 'Sem assinatura')[col]
+    return ('By ' + author, 'Por ' + PT_AUTHOR[author])[col]
+
+
 def write_lang():
     for col, loc in enumerate(('en_us', 'pt_br')):
         p = A / (loc + '.json')
         d = json.loads(p.read_text(encoding='utf8'))
         before = dict(d)
-        for piece, (_, _, pages) in BOOKS.items():
+        for k in [k for k in d if re.match(r'noctis\.cave\.(?!book\.)[a-z_]+\.\d+$', k)]:      # the plain keys of the first version
+            del d[k]
+        for piece, (title, author, pages) in BOOKS.items():
             for i, pg in enumerate(pages):
                 d[key(piece, i + 1)] = pg[col]
+            d[f'noctis.cave.book.{piece}.title'] = (title, PT_TITLE[piece])[col]
+            d[f'noctis.cave.book.{piece}.by'] = by_line(author, col)
         if d != before:
             p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
 

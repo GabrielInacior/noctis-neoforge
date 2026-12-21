@@ -15,7 +15,7 @@
   "ground": {
     "max_fill": 14,
     "max_cut": 12,
-    "max_wet": 60,
+    "max_wet": 15,
     "pad": 6,
     "depth": 40,
     "quantile": 0.5,
