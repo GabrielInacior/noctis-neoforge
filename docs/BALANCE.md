@@ -16,9 +16,37 @@ Blood XP needed per level is `40 + 20L + 1.4 L²` (progression pass, 16/12/2026;
 | 90 | 418,175 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
 | 100 | 562,610 | **Maximum** |
 
+## Ores of the realms: drop tables (20/12/2026, branch wt/ores)
+
+Vanilla ore tables, the same shape, one step richer; the full block table (hardness, tier, light, XP, glow) is in [ORES.md](ORES.md). Rolls below are measured from the real loot tables by `OreTest` (160 rolls each with a diamond pickaxe, Fortune 0 and Fortune III; the first drop is the one Fortune multiplies). Extras never drop under Silk Touch.
+
+| Ore | Fortune 0 (first drop) | Fortune III | Extras seen in 160 rolls |
+|---|---|---|---|
+| Abyssal Coal | 2.4 coal | 5.3 | 25 saltpetre (nominal 12%) |
+| Abyssal Copper | 4.1 raw copper (3 to 5) | 9.3 | none |
+| Abyssal Iron | 1.6 raw iron | 3.5 | none |
+| Abyssal Gold | 1.0 raw gold | 2.1 | 3.5 gold nuggets per block, always |
+| Abyssal Redstone | 6.0 redstone | 7.6 | none |
+| Abyssal Lapis | 8.6 lapis | 10.2 | none |
+| Abyssal Diamond | 1.0 | 2.1 | 12 umbral quartz in 160 (10%) |
+| Abyssal Emerald | 1.5 | 3.2 | none |
+| Gloam Coal | 1.0 coal | 2.3 | 14 silver nuggets (10%) |
+| Gloam Copper | 3.5 raw copper (2 to 5) | 7.9 | none |
+| Spirit Iron | 1.0 raw iron | 2.2 | 21 moonsteel nuggets (12%) |
+| Frostgold | 1.0 raw gold | 2.3 | 1.5 gold nuggets always; 30 silver nuggets (18%) |
+| Moonlit Redstone | 5.1 redstone | 6.2 | 12 glowstone dust (10%) |
+| Silverroot Lapis | 7.1 lapis | 8.4 | 18 amethyst shards (12%) |
+| Silverroot Diamond | 1.0 | 2.3 | 29 spirit quartz (15%, one) |
+| Cliff Emerald | 1.0 | 2.1 | 21 mirror silver (10%) |
+| Gloam Bloodstone, Moonsteel, Sunstone | 1.0 (bloodstone, raw moonsteel, sunstone) | 2.2 to 2.3 | none |
+
+Reading: the Gehena ores pay more per block (copper 4.1 against vanilla 3.5 average, lapis 8.6 against 6.5, gold gives nuggets as well) and are harder (5.0 against deepslate ore 4.5) and one tier up (gold, redstone, emerald need a diamond pickaxe); that offsets the vanilla-sized veins. The Limiar ores keep the vanilla yields of the main drop and pay in the realm's own materials (silver and moonsteel nuggets, spirit quartz, amethyst, mirror silver, glowstone). Experience: Gehena diamond and emerald 5 to 9, lapis 3 to 7, coal 1 to 4; Limiar diamond 3 to 7, emerald 4 to 8, lapis 2 to 5. **Unverified:** nobody has played these numbers. The two risks the first review flagged were tuned on 20/12/2026 (review pass): Gehena copper paid 4 to 7 raw per block (best case 28 with Fortune III against vanilla's 20) and is now 3 to 5 (best case 20, measured average 4.1 and 9.3 with Fortune III); Gloam copper was 3 to 6 and is now the vanilla 2 to 5; the spirit quartz bonus on Limiar diamond was 25 percent of one or two (67 in 160 rolls, 0.42 a diamond) and is now 15 percent of one (29 in 160 rolls). Why that is enough: copper is not a progression material anywhere in the gear ladder (it feeds lightning rods, spyglasses and decoration), and spirit quartz is the early Bloodmaw Initiate pieces (one each) and the spirit lamp (four for two lamps): at the nominal 15 percent Limiar diamond gives about 3 quartz a chunk (18 diamond blocks a chunk in the probe), against 41 a chunk from the dedicated Spirit Quartz Ore (654 blocks in 16 chunks in the probe), so the diamond bonus is a supplement and not the route. Still unverified in play: the feel of Gehena gold (nuggets always plus 2 to 5) as a gold faucet for the economy; every number above comes from loot tests and a generation probe, not from a session.
+
 ## The realm economy (20/12/2026)
 
 Per tier per day, a settlement eats `CONS` (courts: food 2.2, blood 4.5, steel 0.7, silver 1.2; packs: food 3.0, steel 0.8, silver 0.8; Order: food 2.4, steel 1.3, silver 1.5) and makes `PROD[site kind] * BENT[bloc]` of each good, 45 percent of its food as subsistence; the faction keeps 18 percent of what is made. The Cinder Pact raises food by 1.22. Tuned with `tools/brain_sim.py` until no faction lacked food on more than 12 percent of 365 days over three seeds (it was 46); events about 1.8 a day; sieges 15 to 32 and falls 9 to 13 a year in the synthetic world. Full tables in [FACTION_AI](FACTION_AI.md) section 14.
+
+**Ores and the economy (audit, 20/12/2026, wt/ores review pass).** `Economy.java` never reads an item: steel, silver, relics, food and blood are numbers per faction. Goods become items in two places only: `Parties.robbed` (a robbed caravan drops iron ingots for steel, silver ingots for silver, the faction's gem for relics) and `Peace.good` (the Order trades iron ingots). The realm ores feed those same items (raw iron smelts to the vanilla iron ingot; silver nuggets from gloam coal and frostgold make silver ingots; see the table in [ORES.md](ORES.md)), so the economy, its tuning and `tools/brain_sim.py` are unchanged by the ores: `python tools/brain_sim.py --report` was run on the review branch (365 days, seeds 7, 11 and 23, JDK 25): every invariant held and the numbers are those already in FACTION_AI section 14 (wars 13, 32, 12; sieges 32, 15, 16; falls 13, 9, 10; incidents 322, 411, 296; treaties 80, 122, 109; caravans home, lost, raided 2301/51/118, 2604/37/10, 3226/70/18; worst days short of food 9, 12 and 3 percent; `chronicle_hash` of the three runs unchanged), only the timing fields of `docs/data/brain_sim.json` moved. The sim has no steel or silver counter of its own (it reports food shortage only), so "steel and silver numbers before and after" are identical by construction: the economy code and its inputs did not change. No recipe or smithing path was added: there is no realm ingot, and one would need a new gear tier. The ores add a way for a player to reach the same items, no more.
 
 ## Where the XP comes from
 

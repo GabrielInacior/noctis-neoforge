@@ -11,6 +11,18 @@
     "#c:ores/saltpetre",
     "#c:ores/garnet",
     "#c:ores/veil_silver",
-    "#c:ores/opal"
+    "#c:ores/opal",
+    "#c:ores/coal",
+    "#c:ores/copper",
+    "#c:ores/iron",
+    "#c:ores/gold",
+    "#c:ores/redstone",
+    "#c:ores/lapis",
+    "#c:ores/diamond",
+    "#c:ores/emerald",
+    "#c:ores/hemolite",
+    "#c:ores/umbral_quartz",
+    "#c:ores/spirit_quartz",
+    "#c:ores/mirror_silver"
   ]
 }

@@ -1,0 +1,198 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Neither realm holds a vanilla ore. Gehena and the Threshold each grow their own twin of every ordinary ore in their one rock (abyssal slate, gloamstone), drawn with its own veins and gems and worth more than the vanilla block. They drop like vanilla ores: Silk Touch keeps the block and Fortune multiplies the first drop. The extras never come with Silk Touch, and some grow with Fortune. Every ore also smelts and blasts."
+  },
+  {
+   "t": "h",
+   "text": "=Gehena"
+  },
+  {
+   "t": "p",
+   "text": "Harder than deepslate ores (hardness 5) and one tool tier above their vanilla twins for the precious ones. Several glow faintly: embers in the coal, wire in the gold, stars in the lapis, shards in the diamond, clots in the redstone."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ore",
+    "=Drops",
+    "Pick",
+    "Where"
+   ],
+   "rows": [
+    [
+     "Abyssal Coal",
+     "2 to 3 coal; 12% saltpetre",
+     "Stone",
+     "Everywhere, 20 veins of 17, heights 0 to 192"
+    ],
+    [
+     "Abyssal Copper",
+     "3 to 5 raw copper",
+     "Iron",
+     "Everywhere, 14 veins of 9, heights -16 to 112"
+    ],
+    [
+     "Abyssal Iron",
+     "1 to 2 raw iron",
+     "Iron",
+     "Everywhere, 10 veins of 9 and 10 of 4, a rare vein of 26 in 6 chunks"
+    ],
+    [
+     "Abyssal Gold",
+     "Raw gold and 2 to 5 gold nuggets",
+     "Diamond",
+     "Everywhere, 4 veins of 9 and 3 buried, heights -64 to 32"
+    ],
+    [
+     "Abyssal Redstone",
+     "5 to 7 redstone dust",
+     "Diamond",
+     "Deep: 8 veins of 8 near the bottom and 4 on the floor"
+    ],
+    [
+     "Abyssal Lapis",
+     "6 to 11 lapis lazuli",
+     "Iron",
+     "Everywhere, 3 veins of 7 and 4 buried, heights -64 to 64"
+    ],
+    [
+     "Abyssal Diamond",
+     "A diamond and 10% an Umbral Quartz",
+     "Diamond",
+     "Deep: 7 veins of 8 and large veins of 12, heights -64 to 16"
+    ],
+    [
+     "Abyssal Emerald",
+     "1 to 2 emeralds",
+     "Diamond",
+     "Only in the Obsidian Spires and the Glacier of Sorrow, just under the surface: two veins of 3 a chunk"
+    ]
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "abyssal_coal_ore",
+    "abyssal_copper_ore",
+    "abyssal_iron_ore",
+    "abyssal_gold_ore",
+    "abyssal_redstone_ore",
+    "abyssal_lapis_ore",
+    "abyssal_diamond_ore",
+    "abyssal_emerald_ore"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Threshold"
+  },
+  {
+   "t": "p",
+   "text": "Gloamstone ores are harder than the Overworld's (3.5) and keep the vanilla tool tiers. Each has a twist of the realm: silver flecks in the coal, moonsteel in the iron, frost nuggets with the gold, glowstone in the moonlit redstone, amethyst in the lapis, spirit quartz in the diamond, mirror silver in the emerald."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ore",
+    "=Drops",
+    "Pick",
+    "Where"
+   ],
+   "rows": [
+    [
+     "Gloam Coal",
+     "Coal; 10% a silver nugget",
+     "Any",
+     "Everywhere, 18 veins of 17, heights 0 to 160"
+    ],
+    [
+     "Gloam Copper",
+     "2 to 5 raw copper",
+     "Stone",
+     "Everywhere, 12 veins of 10, heights -16 to 112"
+    ],
+    [
+     "Spirit Iron",
+     "Raw iron; 12% a moonsteel nugget",
+     "Stone",
+     "Everywhere, 10 veins of 9 and 8 of 4, a rare vein of 26 in 6 chunks"
+    ],
+    [
+     "Frostgold",
+     "Raw gold, 1 to 2 gold nuggets, 18% a silver nugget",
+     "Iron",
+     "Everywhere, 4 veins of 9 and 3 buried, heights -64 to 32"
+    ],
+    [
+     "Moonlit Redstone",
+     "4 to 6 redstone dust; 10% glowstone dust",
+     "Iron",
+     "Deep: 8 veins of 8 near the bottom and 4 on the floor"
+    ],
+    [
+     "Silverroot Lapis",
+     "5 to 9 lapis lazuli; 12% an amethyst shard",
+     "Stone",
+     "Everywhere, 2 veins of 7 and 4 buried, heights -64 to 64"
+    ],
+    [
+     "Silverroot Diamond",
+     "A diamond; 15% a Spirit Quartz",
+     "Iron",
+     "Deep: 7 veins of 8 and large veins of 12, heights -64 to 16"
+    ],
+    [
+     "Cliff Emerald",
+     "An emerald; 10% Mirror Silver",
+     "Iron",
+     "Only in the Glass Cliffs and the Shrine Downs, just under the surface: two veins of 3 a chunk"
+    ],
+    [
+     "Gloam Bloodstone Ore",
+     "Bloodstone",
+     "Iron",
+     "Everywhere, 10 veins of 7, heights -54 to 48"
+    ],
+    [
+     "Gloam Moonsteel Ore",
+     "Raw Moonsteel",
+     "Stone",
+     "Everywhere, 10 veins of 7, heights -54 to 48"
+    ],
+    [
+     "Gloam Sunstone Ore",
+     "Sunstone",
+     "Iron",
+     "Everywhere, 10 veins of 7, heights -54 to 48"
+    ]
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "gloam_coal_ore",
+    "gloam_copper_ore",
+    "spirit_iron_ore",
+    "frostgold_ore",
+    "moonlit_redstone_ore",
+    "silverroot_lapis_ore",
+    "silverroot_diamond_ore",
+    "cliff_emerald_ore",
+    "gloam_bloodstone_ore",
+    "gloam_moonsteel_ore",
+    "gloam_sunstone_ore"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Nether gold and quartz are covered by the gold ores (nuggets) and by Umbral and Spirit Quartz; Gehenite is Gehena's ancient debris. Neither realm has a deepslate layer: each has one rock below the surface, so each ore has one face."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Silk Touch keeps any of them as a block, and the lit ones (redstone) glow when touched. Gehena's gold and diamond need a diamond pick: bring one before the Crimson Gate."
+  }
+ ]
+}

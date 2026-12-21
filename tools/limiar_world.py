@@ -25,8 +25,8 @@ A = RES / 'assets/noctis'
 JAR = ROOT / 'build/moddev/artifacts/minecraft-patched-26.1.2.130-merged.jar'
 L = 'noctis:limiar/'
 WRITTEN = []
-# Vanilla block states the Limiar may place: air, the sea and the springs, bedrock, and the ordinary ores in its stone.
-VANILLA_OK = {'air', 'cave_air', 'water', 'lava', 'bedrock', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore'}
+# Vanilla block states the Limiar may place: air, the sea and the springs, and bedrock. No vanilla ore: the ores are the realm's own (RealmOres).
+VANILLA_OK = {'air', 'cave_air', 'water', 'lava', 'bedrock'}
 
 
 def put(p, v):
@@ -332,8 +332,9 @@ put(W / 'noise_settings/limiar.json', ns)
 
 # ---------------------------------------------------------------- block tags
 GROUND = [*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'cobbled_gloamstone', 'polished_gloamstone', 'gloamstone_bricks',
-          'spirit_quartz_ore', 'mirror_silver_ore', 'coal_ore', 'iron_ore', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
-          'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', *LC.EXTRA_GROUND]
+          'spirit_quartz_ore', 'mirror_silver_ore', 'gloam_coal_ore', 'spirit_iron_ore', 'gloam_copper_ore', 'frostgold_ore', 'moonlit_redstone_ore',
+          'silverroot_lapis_ore', 'silverroot_diamond_ore', 'cliff_emerald_ore', 'gloam_bloodstone_ore', 'gloam_moonsteel_ore', 'gloam_sunstone_ore',
+          *LC.EXTRA_GROUND]
 CARVE = '#noctis:limiar_carver_replaceables'
 put(D / 'tags/block/limiar_carver_replaceables.json', {'replace': False, 'values': [mc(x) for x in GROUND]})
 put(D / 'tags/block/limiar_ground.json', {'replace': False, 'values': [{'id': 'noctis:' + x, 'required': False} for x in (*SODS, 'gloam_loam', 'pale_gravel', 'mirror_sand', 'gloamstone', 'polished_gloamstone', *LC.EXTRA_GROUND)]})
@@ -747,17 +748,28 @@ feature('spirit_quartz_rich', ore('spirit_quartz_ore', 9, discard=0.2), [count(3
 feature('mirror_silver_ore', ore('mirror_silver_ore', 6), [count(7), SQUARE, trapezoid({'absolute': -40}, {'absolute': 80}), BIOME])
 feature('pale_gravel_veins', ore('pale_gravel', 33), [count(8), SQUARE, hrange({'above_bottom': 0}, {'absolute': 120}), BIOME])
 feature('loam_veins', ore('gloam_loam', 33), [count(6), SQUARE, hrange({'above_bottom': 0}, {'absolute': 100}), BIOME])
-feature('coal_ore', ore('coal_ore', 17), [count(18), SQUARE, hrange({'absolute': 0}, {'absolute': 160}), BIOME])
-feature('iron_ore', ore('iron_ore', 9), [count(10), SQUARE, trapezoid({'absolute': -24}, {'absolute': 56}), BIOME])
-feature('iron_ore_small', ore('iron_ore', 4), [count(8), SQUARE, hrange({'above_bottom': 0}, {'absolute': 72}), BIOME])
-feature('copper_ore', ore('copper_ore', 10), [count(8), SQUARE, trapezoid({'absolute': -16}, {'absolute': 112}), BIOME])
-feature('gold_ore', ore('gold_ore', 9, discard=0.5), [count(4), SQUARE, trapezoid({'absolute': -64}, {'absolute': 32}), BIOME])
-feature('redstone_ore', ore('redstone_ore', 8), [count(4), SQUARE, trapezoid({'above_bottom': -32}, {'above_bottom': 32}), BIOME])
-feature('lapis_ore', ore('lapis_ore', 7), [count(2), SQUARE, trapezoid({'absolute': -32}, {'absolute': 32}), BIOME])
-feature('diamond_ore', ore('diamond_ore', 8, discard=0.5), [count(7), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
+# The ores of the Limiar (docs/ORES.md, br.noctis.RealmOres): one variant of every vanilla family in gloamstone, and the three pact minerals redrawn for its rock.
+# Counts, sizes and heights follow the vanilla tables; the rarer metals keep a buried twin (never touching air), iron and diamond a large vein.
+# Emerald is only under the high biomes, as in vanilla.
+feature('gloam_coal_ore', ore('gloam_coal_ore', 17), [count(18), SQUARE, hrange({'absolute': 0}, {'absolute': 160}), BIOME])
+feature('spirit_iron_ore', ore('spirit_iron_ore', 9), [count(10), SQUARE, trapezoid({'absolute': -24}, {'absolute': 56}), BIOME])
+feature('spirit_iron_ore_small', ore('spirit_iron_ore', 4), [count(8), SQUARE, hrange({'above_bottom': 0}, {'absolute': 72}), BIOME])
+feature('spirit_iron_ore_big', ore('spirit_iron_ore', 26, discard=0.1), [rarity(6), SQUARE, hrange({'absolute': -48}, {'absolute': 16}), BIOME])
+feature('gloam_copper_ore', ore('gloam_copper_ore', 10), [count(12), SQUARE, trapezoid({'absolute': -16}, {'absolute': 112}), BIOME])
+feature('frostgold_ore', ore('frostgold_ore', 9, discard=0.5), [count(4), SQUARE, trapezoid({'absolute': -64}, {'absolute': 32}), BIOME])
+feature('frostgold_ore_buried', ore('frostgold_ore', 9, discard=1.0), [count(3), SQUARE, trapezoid({'absolute': -64}, {'absolute': -8}), BIOME])
+feature('moonlit_redstone_ore', ore('moonlit_redstone_ore', 8), [count(8), SQUARE, trapezoid({'above_bottom': -32}, {'above_bottom': 32}), BIOME])
+feature('moonlit_redstone_ore_deep', ore('moonlit_redstone_ore', 8), [count(4), SQUARE, hrange({'above_bottom': 0}, {'above_bottom': 15}), BIOME])
+feature('silverroot_lapis_ore', ore('silverroot_lapis_ore', 7), [count(2), SQUARE, trapezoid({'absolute': -32}, {'absolute': 32}), BIOME])
+feature('silverroot_lapis_ore_buried', ore('silverroot_lapis_ore', 7, discard=1.0), [count(4), SQUARE, hrange({'above_bottom': 0}, {'absolute': 64}), BIOME])
+feature('silverroot_diamond_ore', ore('silverroot_diamond_ore', 8, discard=0.5), [count(7), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
+feature('silverroot_diamond_ore_large', ore('silverroot_diamond_ore', 12, discard=0.7), [rarity(9), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
+# Emerald hangs off the surface of the mountain biomes (2 to 10 blocks under it, two veins a chunk): the cave biomes own everything below the surface layer, so origins picked by
+# height (vanilla's -16 to 480) almost never fall in the mountain biome (a first probe found none in 16 chunks of the highest cliff).
+feature('cliff_emerald_ore', ore('cliff_emerald_ore', 3), [count(2), SQUARE, hmap('OCEAN_FLOOR_WG'), offset(0, UI(-10, -2)), BIOME])
 # the three clan minerals (Ores.MINERAL) are found here, in the rite stone of the borderland
 for _m in ('bloodstone', 'moonsteel', 'sunstone'):
-    feature(_m + '_ore', ore(_m + '_ore', 7), [count(10), SQUARE, hrange({'absolute': -54}, {'absolute': 48}), BIOME])
+    feature('gloam_' + _m + '_ore', ore('gloam_' + _m + '_ore', 7), [count(10), SQUARE, hrange({'absolute': -54}, {'absolute': 48}), BIOME])
 
 LC_STEPS = LC.features(M)   # the cave features join CF and PF before they are written
 for k, v in CF.items():
@@ -769,6 +781,9 @@ for kind, keep in (('configured_feature', CF), ('placed_feature', PF)):
         if p.stem not in keep:
             p.unlink()
 
+LIMIAR_ORES = ['gloam_coal_ore', 'spirit_iron_ore', 'spirit_iron_ore_small', 'spirit_iron_ore_big', 'gloam_copper_ore', 'frostgold_ore', 'frostgold_ore_buried',
+                'moonlit_redstone_ore', 'moonlit_redstone_ore_deep', 'silverroot_lapis_ore', 'silverroot_lapis_ore_buried', 'silverroot_diamond_ore',
+                'silverroot_diamond_ore_large', 'cliff_emerald_ore']
 g = lambda *n: [L + x for x in n]
 STEPS = [
     [],  # 0 raw_generation
@@ -778,8 +793,7 @@ STEPS = [
     g('standing_stones', 'lamp_posts', 'mirror_monoliths', 'glass_shards', 'heath_stones', 'shrine_arches', 'shrine_lamps', 'moor_cairns', 'fen_stalks', 'shallows_glass', 'shallows_stones',
       'wolf_totems', 'wolf_statues', 'rune_stones', 'kill_cairns', 'bone_litter', 'wild_hearths', 'tors', 'tors_few', 'pack_trails', 'pack_trails_few'),
     [],  # 5 strongholds
-    g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
-      'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore', 'glass_veins'),
+    g('pale_gravel_veins', 'loam_veins', *LIMIAR_ORES, 'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'gloam_bloodstone_ore', 'gloam_moonsteel_ore', 'gloam_sunstone_ore', 'glass_veins'),
     g('cave_moss', 'cave_caps', 'cave_lanterns', 'cave_reeds', 'cave_lamps'),
     [],  # 8 fluid springs
     g('heath_trees', 'silverwood_trees', 'silverwood_young', 'marsh_willows', 'fen_willows', 'moor_snags', 'downs_trees', 'saplings',
@@ -796,8 +810,8 @@ ALL_FEATURES = [f for s in STEPS for f in s]
 assert len(ALL_FEATURES) == len(set(ALL_FEATURES)), 'feature listed in two steps'
 assert {f[len(L):] for f in ALL_FEATURES} == set(PF), set(PF) ^ {f[len(L):] for f in ALL_FEATURES}
 
-BASE = g('pale_gravel_veins', 'loam_veins', 'coal_ore', 'iron_ore', 'iron_ore_small', 'copper_ore', 'gold_ore', 'redstone_ore', 'lapis_ore', 'diamond_ore',
-         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'bloodstone_ore', 'moonsteel_ore', 'sunstone_ore')
+BASE = g('pale_gravel_veins', 'loam_veins', *[x for x in LIMIAR_ORES if x != 'cliff_emerald_ore'],
+         'spirit_quartz_ore', 'spirit_quartz_rich', 'mirror_silver_ore', 'gloam_bloodstone_ore', 'gloam_moonsteel_ore', 'gloam_sunstone_ore')
 
 # ---------------------------------------------------------------- biomes
 BIOMES = {}
@@ -856,7 +870,7 @@ biome_def('pale_heath', temp=0.5, downfall=0.4, precip=False, sky='#161f58', fog
           parts=(('white_ash', 0.014), ('firefly', 0.002)), fog_start=36, fog_end=200, sound=WIND)
 biome_def('shrine_downs', temp=0.45, downfall=0.35, precip=False, sky='#1a2060', fog='#515a92', water='#3f58b0', water_fog='#18246c', grass='#74a0ae', foliage='#86aebb',
           feats=g('gloam_boulders', 'shrine_plinths', 'standing_stones', 'shrine_lamps', 'shrine_arches', 'mirror_monoliths', 'downs_trees', 'moor_pines', 'downs_flora',
-                  'lantern_flowers', 'shore_gravel', 'wolf_statues', 'rune_stones', 'kill_cairns', 'wild_hearths', 'tors_few', 'pack_trails_few', 'lone_elders', 'moonflower_fields', 'pines_few', 'elder_trees_some'),
+                  'lantern_flowers', 'shore_gravel', 'wolf_statues', 'rune_stones', 'kill_cairns', 'wild_hearths', 'tors_few', 'pack_trails_few', 'lone_elders', 'moonflower_fields', 'pines_few', 'elder_trees_some', 'cliff_emerald_ore'),
           parts=(('white_ash', 0.008), ('end_rod', 0.0008)), fog_start=34, fog_end=190, sound=WIND)
 # Each forest has its own air (docs/REALMS.md 2d): Elder Wood a warm smoke with golden fireflies, Moonlit Pinewood a cold silver with falling flakes, Rootfall Hollow a violet haze with
 # drifting portal motes, Fang Thicket a bruised red dusk with spores, Mist Grove a close pale fog.
@@ -893,7 +907,7 @@ biome_def('wraith_moors', temp=0.3, downfall=0.5, precip=True, sky='#1b1f52', fo
                   'bone_litter', 'wild_hearths', 'tors', 'pack_trails', 'lone_elders', 'moonflower_fields'),
           parts=(('white_ash', 0.022), ('soul', 0.0008)), fog_start=26, fog_end=160, sound=WIND)
 biome_def('glass_cliffs', temp=0.4, downfall=0.3, precip=False, sky='#161f58', fog='#33447e', water='#406ec8', water_fog='#1c3680', grass='#80a8b0', foliage='#90b6b8',
-          feats=g('cliff_boulders', 'glass_shards', 'glass_veins', 'cliff_flora', 'mirror_monoliths', 'shore_gravel', 'wolf_totems', 'rune_stones', 'kill_cairns', 'tors', 'pack_trails_few'),
+          feats=g('cliff_boulders', 'glass_shards', 'glass_veins', 'cliff_flora', 'mirror_monoliths', 'shore_gravel', 'wolf_totems', 'rune_stones', 'kill_cairns', 'tors', 'pack_trails_few', 'cliff_emerald_ore'),
           parts=(('white_ash', 0.012), ('end_rod', 0.001)), fog_start=40, fog_end=190, sound=WIND)
 biome_def('spirit_fen', temp=0.65, downfall=0.95, precip=True, sky='#16264a', fog='#2a5862', water='#2b7a80', water_fog='#0c3238', grass='#4f9a90', foliage='#5eb0a2',
           feats=g('marsh_pools', 'shore_loam', 'fen_willows', 'fen_flora', 'fen_stalks', 'lantern_flowers', 'glow_cap_rings'),

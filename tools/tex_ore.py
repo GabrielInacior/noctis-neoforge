@@ -39,10 +39,9 @@ PAL = json.loads(Path(__file__).with_name("tex_ore_pal.json").read_text())
 hexrgb = P.hexrgb
 
 KIND = {
-    "abyssal_coal_ore": "lumps", "hemolite_ore": "lumps",
-    "abyssal_diamond_ore": "shards", "umbral_quartz_ore": "shards", "spirit_quartz_ore": "shards",
-    "abyssal_gold_ore": "nuggets",
-    "abyssal_iron_ore": "pods", "silver_ore": "pods", "deepslate_silver_ore": "pods",
+    "hemolite_ore": "lumps",
+    "umbral_quartz_ore": "shards", "spirit_quartz_ore": "shards",
+    "silver_ore": "pods", "deepslate_silver_ore": "pods",
     "cinnabar_ore": "dots", "blackstone_cinnabar_ore": "dots",
     "bloodstone_ore": "teardrops", "deepslate_bloodstone_ore": "teardrops",
     "cinder_opal_ore": "sparkles", "sunstone_ore": "sparkles", "deepslate_sunstone_ore": "sparkles",
@@ -55,7 +54,7 @@ KIND = {
 LAYOUT_KEY = {"deepslate_silver_ore": "silver_ore", "deepslate_bloodstone_ore": "bloodstone_ore", "deepslate_sunstone_ore": "sunstone_ore",
               "deepslate_moonsteel_ore": "moonsteel_ore", "blackstone_cinnabar_ore": "cinnabar_ore"}
 # host luminance overrides (the near-black hosts are lifted) and their stone grain
-HOST_L = {"abyssal_coal_ore": 66, "abyssal_diamond_ore": 58, "abyssal_gold_ore": 54, "abyssal_iron_ore": 52, "cinder_opal_ore": 50,
+HOST_L = {"cinder_opal_ore": 50,
           "gehenite_ore": 64, "royal_garnet_ore": 64, "veil_silver_ore": 66, "umbral_quartz_ore": 68, "blackstone_cinnabar_ore": 52,
           "hemolite_ore": 68, "cinnabar_ore": 70}
 

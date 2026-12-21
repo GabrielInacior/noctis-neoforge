@@ -1071,7 +1071,8 @@
      "summary": "Cinnabar, Gehenite, Iolite, Saltpetre and the house gems.",
      "see": [
       "ores_overview",
-      "gear_smithing"
+      "gear_smithing",
+      "ores_realms"
      ]
     },
     {
@@ -1081,7 +1082,19 @@
      "summary": "Spirit Quartz, Mirror Silver, Gloamstone and Spirit Pearls.",
      "see": [
       "limiar_world",
-      "ores_overview"
+      "ores_overview",
+      "ores_realms"
+     ]
+    },
+    {
+     "id": "ores_realms",
+     "icon": "abyssal_diamond_ore",
+     "title": "Ores of the Realms",
+     "summary": "Coal, copper, iron, gold, redstone, lapis, diamond and emerald, each with a Gehena and a Threshold twin: look, drops, pick and depth.",
+     "see": [
+      "ores_overview",
+      "ores_nether_gehena",
+      "ores_limiar"
      ]
     }
    ]

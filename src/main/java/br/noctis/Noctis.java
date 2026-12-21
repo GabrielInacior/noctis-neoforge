@@ -147,6 +147,7 @@ public class Noctis {
     Veil.init();
     Rites.init();
     Ores.init();
+    RealmOres.init();
     WorldBrain.init();
     PlaceNames.init();
     NpcBrain.init();

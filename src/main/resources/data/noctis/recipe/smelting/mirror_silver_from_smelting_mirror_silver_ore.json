@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "mirror_silver",
+  "ingredient": "noctis:mirror_silver_ore",
+  "result": {
+    "id": "noctis:mirror_silver"
+  }
+}

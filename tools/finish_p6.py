@@ -199,7 +199,6 @@ def ore6(name, host, hi, mid, dk, want=5, step=6.0, strata_=True):
     return to_u8(img)
 
 
-reg("abyssal_gold_ore", lambda: ore6("abyssal_gold_ore", "#27242f", "#fff2a0", "#f4cc34", "#8a5a10", 5, 6.5))
 reg("deepslate_sunstone_ore", lambda: ore6("deepslate_sunstone_ore", "#3d3d43", "#ffe890", "#f0a020", "#8a4410", 6, 5.0))
 
 

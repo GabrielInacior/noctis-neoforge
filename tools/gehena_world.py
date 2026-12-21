@@ -374,7 +374,8 @@ CAVE_GROUND = '#noctis:gehena_cave_ground'
 put(D / 'tags/block/gehena_cave_ground.json', {'replace': False, 'values': [mc(x) for x in GROUND]})
 # Ores (abyssal, gem and Gehena) form inside every Gehena stone; springs leak from the same rock.
 ORE_HOST = '#noctis:gehena_ore_replaceables'
-put(D / 'tags/block/gehena_ore_replaceables.json', {'replace': False, 'values': [mc(x) for x in STONES]})
+# The flesh maw is about a quarter of the underground and its rock is flesh_block: it hosts ore like every other Gehena rock (a first probe without it found 5 to 10 times less coal and iron under the maw).
+put(D / 'tags/block/gehena_ore_replaceables.json', {'replace': False, 'values': [mc(x) for x in sorted(STONES + ['flesh_block'])]})
 # Single-rock hosts for the ores whose texture is drawn on that rock (tools/ores.py).
 for _tag, _rock in (('gehena_slate_ore_replaceables', 'abyssal_slate'), ('gehena_rime_ore_replaceables', 'rimeslate'),
                     ('gehena_salt_ore_replaceables', 'saltstone')):
@@ -946,12 +947,25 @@ feature('hemolite_ore_rich', ore('hemolite_ore', 8), [count(18), SQUARE, hrange(
 feature('umbral_quartz_ore', ore('umbral_quartz_ore', 7), [count(14), SQUARE, hrange({'absolute': -60}, {'absolute': 40}), BIOME])
 feature('umbral_quartz_spires', ore('umbral_quartz_ore', 5), [count(16), SQUARE, hrange({'absolute': 40}, {'absolute': 180}), BIOME])
 feature('veinrock_seams', ore('veinrock', 40), [count(5), SQUARE, hrange({'absolute': -60}, {'absolute': 56}), BIOME])
-# Vanilla resources in Gehena rock (br.noctis.Flora.DEEP_ORES): same sizes and heights as the overworld ores.
+# The ores of Gehena (docs/ORES.md, br.noctis.RealmOres): one variant of every vanilla family in abyssal slate. Veins per chunk, sizes and heights follow the
+# vanilla tables (a vein of 17 coal, 9 iron, 8 diamond ...); the rarer metals keep a buried twin (never touching air) and the rare stones a large vein. They are
+# richer per block (see the drop table) so the counts of copper and the diamonds are one step under vanilla. Emerald is only under the high biomes.
 feature('abyssal_coal_ore', ore('abyssal_coal_ore', 17), [count(20), SQUARE, hrange({'absolute': 0}, {'absolute': 192}), BIOME])
+feature('abyssal_copper_ore', ore('abyssal_copper_ore', 9), [count(14), SQUARE, trapezoid({'absolute': -16}, {'absolute': 112}), BIOME])
 feature('abyssal_iron_ore', ore('abyssal_iron_ore', 9), [count(10), SQUARE, trapezoid({'absolute': -24}, {'absolute': 56}), BIOME])
 feature('abyssal_iron_ore_small', ore('abyssal_iron_ore', 4), [count(10), SQUARE, hrange({'above_bottom': 0}, {'absolute': 72}), BIOME])
+feature('abyssal_iron_ore_big', ore('abyssal_iron_ore', 26, discard=0.1), [rarity(6), SQUARE, hrange({'absolute': -48}, {'absolute': 16}), BIOME])
 feature('abyssal_gold_ore', ore('abyssal_gold_ore', 9, discard=0.5), [count(4), SQUARE, trapezoid({'absolute': -64}, {'absolute': 32}), BIOME])
+feature('abyssal_gold_ore_buried', ore('abyssal_gold_ore', 9, discard=1.0), [count(3), SQUARE, trapezoid({'absolute': -64}, {'absolute': -8}), BIOME])
+feature('abyssal_redstone_ore', ore('abyssal_redstone_ore', 8), [count(8), SQUARE, trapezoid({'above_bottom': -32}, {'above_bottom': 32}), BIOME])
+feature('abyssal_redstone_ore_deep', ore('abyssal_redstone_ore', 8), [count(4), SQUARE, hrange({'above_bottom': 0}, {'above_bottom': 15}), BIOME])
+feature('abyssal_lapis_ore', ore('abyssal_lapis_ore', 7), [count(3), SQUARE, trapezoid({'absolute': -32}, {'absolute': 32}), BIOME])
+feature('abyssal_lapis_ore_buried', ore('abyssal_lapis_ore', 7, discard=1.0), [count(4), SQUARE, hrange({'above_bottom': 0}, {'absolute': 64}), BIOME])
 feature('abyssal_diamond_ore', ore('abyssal_diamond_ore', 8, discard=0.5), [count(7), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
+feature('abyssal_diamond_ore_large', ore('abyssal_diamond_ore', 12, discard=0.7), [rarity(9), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
+# Emerald hangs off the surface of the mountain biomes (2 to 10 blocks under it, two veins a chunk): vanilla's -16 to 480 range assumes a 1D biome map, but here the cave biomes own
+# everything below the surface layer, so origins picked by height almost never fall in the mountain biome (a first probe found 3 blocks in 16 chunks of the highest spire).
+feature('abyssal_emerald_ore', ore('abyssal_emerald_ore', 3), [count(2), SQUARE, hmap('OCEAN_FLOOR_WG'), offset(0, UI(-10, -2)), BIOME])
 feature('ore_ember_gravel', ore('ember_gravel', 33), [count(10), SQUARE, hrange({'above_bottom': 0}, {'below_top': 0}), BIOME])
 # Gear ladder ores (docs/PROGRESSION.md, blocks in br.noctis.Ores, art in tools/ores.py).
 # Gehenite: the Exalted metal, deep in the abyssal slate under every biome that has it, like ancient debris but kinder.
@@ -996,6 +1010,9 @@ for kind, keep in (('configured_feature', CF), ('placed_feature', PF)):
 # Global order per generation step: every biome list is a subsequence, so no feature order cycle.
 g = lambda *n: [G + x for x in n]
 GEM_ORES = ['noctis:royal_garnet_ore', 'noctis:veil_silver_ore', 'noctis:cinder_opal_ore']
+ABYSSAL = ['abyssal_coal_ore', 'abyssal_copper_ore', 'abyssal_iron_ore', 'abyssal_iron_ore_small', 'abyssal_iron_ore_big', 'abyssal_gold_ore', 'abyssal_gold_ore_buried',
+           'abyssal_redstone_ore', 'abyssal_redstone_ore_deep', 'abyssal_lapis_ore', 'abyssal_lapis_ore_buried', 'abyssal_diamond_ore',
+           'abyssal_diamond_ore_large', 'abyssal_emerald_ore']
 STEPS = [
     [],  # 0 raw_generation
     g('deep_lava_lake', 'blood_lake', 'maw_blood_lake', 'ice_lake', 'fen_lava_lake', 'blood_pools'),
@@ -1007,7 +1024,7 @@ STEPS = [
       'ashen_columns', 'blood_veins', 'blood_veins_few', 'gothic_arches', 'gothic_arches_rare', 'gallows_rare', 'dead_trees', 'dead_trees_few',
       'skull_heaps'),
     [],  # 5 strongholds
-    [*g('ore_ember_gravel', 'abyssal_coal_ore', 'abyssal_iron_ore', 'abyssal_iron_ore_small', 'abyssal_gold_ore', 'abyssal_diamond_ore'),
+    [*g('ore_ember_gravel', *ABYSSAL),
      *GEM_ORES, *g('veinrock_seams', 'bone_seams', 'flesh_seams', 'hemolite_ore', 'hemolite_ore_rich', 'umbral_quartz_ore', 'umbral_quartz_spires',
                    'gehenite_ore', 'iolite_ore', 'saltpetre_ore')],
     g('lumen_caps_cave', 'ice_columns', 'flesh_pillars', 'flesh_pillars_rare', 'vein_floor_patch', 'flesh_ceiling', 'maw_floor_patch',
@@ -1033,8 +1050,7 @@ STEPS[2] = g('blood_stream') + STEPS[2]
 ALL_FEATURES = [f for s in STEPS for f in s]
 assert len(ALL_FEATURES) == len(set(ALL_FEATURES)), 'feature listed in two steps'
 assert set(f[len(G):] for f in ALL_FEATURES if f.startswith(G)) == set(PF), set(PF) ^ set(f[len(G):] for f in ALL_FEATURES if f.startswith(G))
-BASE = g('deep_lava_lake', 'spring_blood', 'spring_lava', 'ore_ember_gravel', 'abyssal_coal_ore', 'abyssal_iron_ore', 'abyssal_iron_ore_small',
-         'abyssal_gold_ore', 'abyssal_diamond_ore', 'gehenite_ore')
+BASE = g('deep_lava_lake', 'spring_blood', 'spring_lava', 'ore_ember_gravel', *[x for x in ABYSSAL if x != 'abyssal_emerald_ore'], 'gehenite_ore')
 GEM = {0: 'noctis:royal_garnet_ore', 1: 'noctis:veil_silver_ore', 2: 'noctis:cinder_opal_ore', 3: 'noctis:veil_silver_ore', 4: 'noctis:cinder_opal_ore'}
 
 
@@ -1269,11 +1285,11 @@ biome_def('ember_fen', 2, temp=1.5, downfall=0.0, precip=True, sky='#3c0c14', fo
 biome_def('obsidian_spires', 2, temp=1.2, downfall=0.0, precip=True, sky='#14081e', fog='#2a1838', water='#2a1a3a', water_fog='#120a1e',
           grass='#3a2a4a', foliage='#4a2a5a', parts=[('falling_obsidian_tear', 0.004), ('flame', 0.0015)], sound=nether_ambience('nether_wastes'),
           feats=g('obsidian_spike', 'spire_shard', 'crystal_spires', 'floating_isles', 'spire_flora', 'void_orchids', 'obsidian_stalactites',
-                  'obsidian_stalagmites', 'void_crystals', 'void_crystals_hanging', 'ember_crystals', 'umbral_quartz_ore', 'umbral_quartz_spires', 'gothic_arches_rare', 'gallows_rare'))
+                  'obsidian_stalagmites', 'void_crystals', 'void_crystals_hanging', 'ember_crystals', 'umbral_quartz_ore', 'umbral_quartz_spires', 'abyssal_emerald_ore', 'gothic_arches_rare', 'gallows_rare'))
 biome_def('glacier_of_sorrow', 1, temp=0.2, downfall=0.6, precip=False, sky='#1a2a44', fog='#6a8ab0', water='#3a5a9a', water_fog='#102040',
           grass='#80a0b0', foliage='#90b0c0', parts=[('snowflake', 0.03), ('crimson_spore', 0.01)], sound=CAVE_MOOD,
           feats=g('ice_sheet', 'glacier_ice_patch', 'rime_spikes', 'crystal_spires', 'glacier_crystals',
-                  'bone_litter', 'iolite_ore', 'blood_veins', 'gothic_arches', 'gallows_rare',
+                  'bone_litter', 'iolite_ore', 'abyssal_emerald_ore', 'blood_veins', 'gothic_arches', 'gallows_rare',
                   'dead_trees', 'skull_heaps', 'crimson_flora', 'gore_litter'),
           extra={'minecraft:gameplay/snow_golem_melts': False})
 biome_def('frozen_catacombs', 1, temp=0.2, downfall=0.5, precip=False, sky='#0a1020', fog='#203048', water='#2a4a7a', water_fog='#0a1a30',
