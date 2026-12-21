@@ -42,7 +42,7 @@ First of five parts of the compass and world map ([docs/ATLAS.md](docs/ATLAS.md)
 - **To test:** the Journal in a client (not yet captured), multiplayer follow state after relog, discovery while flying fast.
 
 
-
+
 ## Spells anywhere: 15 innate powers rebuilt, no-target casting, one damage path with a power hook (20/12/2026, branch wt/spells; review fixes the same day)
 
 - **Implemented, the refusal is gone.** `Powers.cast` no longer searches for a target and no longer says "No monsters in sight". Every innate power and every art casts with nothing in view and still does its job where you aim (projectile that bursts on the first wall, ground area at the crosshair, dash, leap, ward, snare rune, summon). When a foe is near the crosshair, aim assist (`SpellKit.assist`) picks it. The close single-target arts (Riposte, Moon Fang, Gore, Smite, Backstab and five more) leave a visible rake (trail, crescent, sparks) when the lunge finds nothing: they were 3 to 6 particles before.
