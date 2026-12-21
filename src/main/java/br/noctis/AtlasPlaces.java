@@ -24,7 +24,7 @@ final class AtlasPlaces {
    * {@code hue} is the opaque colour of the culture of a named place (0 when it has no name); {@code name} is what to write on the map and {@code noun}
    * the line for the tooltip (empty for a place with no proper name); {@code atlasKey} and {@code placeKey} are 0 when that source does not know the place.
    */
-  record Site(int dim, int x, int y, int z, Atlas.Place place, int owner, int hue, Component name, Component noun, String culture, long atlasKey, long placeKey) {
+  record Site(int dim, int x, int y, int z, Atlas.Place place, int owner, int hue, Component name, Component noun, String culture, long atlasKey, long placeKey, int pose) {
     boolean named() {
       return placeKey != 0;
     }
@@ -68,6 +68,11 @@ final class AtlasPlaces {
    * within {@link #reach}); the named places left over are added as they are. Order: the atlas list as it is, then the unmatched named places oldest first.
    */
   static View merge(long[] keys, byte[] owners, List<PlaceNames.Place> named) {
+    return merge(keys, owners, new int[0], named);
+  }
+
+  /** As {@link #merge(long[], byte[], List)}; {@code poses} (parallel to the keys, may be shorter) say how each structure stands, for the models of the map. */
+  static View merge(long[] keys, byte[] owners, int[] poses, List<PlaceNames.Place> named) {
     if (keys.length == 0 && named.isEmpty()) return View.NONE;
     // the named places by dimension number and structure path
     Map<String, List<PlaceNames.Place>> by = new HashMap<>();
@@ -103,10 +108,11 @@ final class AtlasPlaces {
       var t = Atlas.place(Atlas.packType(k));
       if (t == null) continue;
       int owner = i < owners.length ? owners[i] : 0;
-      if (match[i] != null) out.add(site(match[i], t, owner, k));
-      else out.add(new Site(Atlas.packDim(k), Atlas.packX(k), -1, Atlas.packZ(k), t, owner, 0, T.tr(t.name()), Component.empty(), "", k, 0));
+      int pose = i < poses.length ? poses[i] : 0;
+      if (match[i] != null) out.add(site(match[i], t, owner, k, pose));
+      else out.add(new Site(Atlas.packDim(k), Atlas.packX(k), -1, Atlas.packZ(k), t, owner, 0, T.tr(t.name()), Component.empty(), "", k, 0, pose));
     }
-    for (var p : named) if (!used.containsKey(p)) out.add(site(p, placeOf(p.sid, p.kind), 0, 0));
+    for (var p : named) if (!used.containsKey(p)) out.add(site(p, placeOf(p.sid, p.kind), 0, 0, 0));
     var sites = out.toArray(new Site[0]);
     var pos = new long[sites.length];
     for (int i = 0; i < sites.length; i++) pos[i] = Atlas.pack(sites[i].dim(), 0, sites[i].x(), sites[i].z());
@@ -115,8 +121,8 @@ final class AtlasPlaces {
 
   private static final String[] NAMESPACES = {"noctis:", "minecraft:"};
 
-  private static Site site(PlaceNames.Place p, Atlas.Place t, int owner, long atlasKey) {
-    return new Site(Atlas.dim(p.dim), p.x, p.y, p.z, t, owner, 0xff000000 | p.hue(), p.full(), p.noun(), p.culture, atlasKey, p.hash());
+  private static Site site(PlaceNames.Place p, Atlas.Place t, int owner, long atlasKey, int pose) {
+    return new Site(Atlas.dim(p.dim), p.x, p.y, p.z, t, owner, 0xff000000 | p.hue(), p.full(), p.noun(), p.culture, atlasKey, p.hash(), pose);
   }
 
   /**

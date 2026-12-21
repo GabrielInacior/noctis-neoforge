@@ -135,6 +135,8 @@ final class MapTiles {
   private long evictFrame = Long.MIN_VALUE;
   /** Bumped whenever a tile is uploaded or freed: the picture of the map is stale then. */
   int version;
+  /** The meshes of the structure models on the map (see {@link MapMinis}); they live and die with the tiles. */
+  final MapMinis.Cache minis = new MapMinis.Cache();
   volatile long buildNanos, builds, failed;
   /** The last build or upload error, for the logs. */
   volatile String lastError = "";
@@ -325,6 +327,7 @@ final class MapTiles {
   /** Frees everything on the card and stops the worker. */
   void close() {
     worker.shutdownNow();
+    minis.close();
     for (var t : tiles.values()) t.free();
     tiles.clear();
     done.clear();

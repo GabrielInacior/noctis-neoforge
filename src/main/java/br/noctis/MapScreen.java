@@ -28,7 +28,7 @@ final class MapScreen extends Screen {
   static final int P_QUESTS = 0, P_FILTERS = 1, P_MARKS = 2, P_LEGEND = 3;
 
   /** A marker laid on the map, built when the data or the filters change, never per frame. {@code ref} is a place type or a waypoint id; {@code id} a quest or Nemesis id. */
-  private record Marker(Waypoints.Type type, int icon, boolean big, double x, double y, double z, int dim, int color, String label, String sub, int radius, int age, int ref, String id, boolean followed, boolean shown, int owner) {}
+  private record Marker(Waypoints.Type type, int icon, boolean big, double x, double y, double z, int dim, int color, String label, String sub, int radius, int age, int ref, String id, boolean followed, boolean shown, int owner, MiniPlace.Placed mini) {}
 
   /** A rectangle that answers clicks: the left action, the right action, and the line a tooltip shows when the mouse rests on it. */
   private record Hit(int x, int y, int w, int h, Runnable left, Runnable right, String tip) {
@@ -61,12 +61,15 @@ final class MapScreen extends Screen {
   private boolean flat;
   private long bits;
   private final List<Marker> markers = new ArrayList<>();
+  /** The structure models of the markers that are on the map, and the number of the list (the picture is drawn again when it changes). */
+  private MiniPlace.Layer minis = MiniPlace.Layer.EMPTY;
+  private int miniVersion;
   /** Every live quest that has a place, in any world and whatever the filters say: the quest list and its menu read it. */
   private final Map<String, Marker> questAt = new HashMap<>();
   private int markersFor = -1, markersDim = -1;
   private long markersBits;
   private String markersQuery = "";
-  private final float[] pt = new float[3];
+  private final float[] pt = new float[3], pt2 = new float[3];
   private final double[] hit = new double[3];
   private boolean hasHit;
   private double pressX, pressY;
@@ -144,6 +147,13 @@ final class MapScreen extends Screen {
     nameBox.setVisible(false);
     addRenderableWidget(nameBox);
     attach();
+  }
+
+  /** The structure models of the last render, for the logs and the benchmark: placed, drawn (whole and one block), skipped by size, culled by the screen, waiting for a mesh, triangles, and what the cache holds. */
+  String miniStats() {
+    var st = scene.minis;
+    var c = tiles.minis;
+    return String.format("models placed %d, drawn %d (whole %d, coarse %d, one block %d), too small %d, off screen %d, waiting %d, %d triangles, %d draw calls; cache %d meshes, %d KB on the card, %d built in %.1f ms", st.placed, st.drawn, st.full, st.coarse, st.block, st.skipped, st.culled, st.pending, st.triangles, st.draws, c.count(), c.gpuBytes() / 1024, c.builds, c.buildNanos / 1e6);
   }
 
   /** What the last render drew, for the logs: draw calls, triangles, tiles culled. */
@@ -249,6 +259,13 @@ final class MapScreen extends Screen {
     setBits(b);
   }
 
+  /** Sets the zoom at once and as the target (the capture scene: the smooth zoom would pull a distance written to the camera back). */
+  void zoom(float dist) {
+    distTarget = Math.clamp(dist, MapCamera.MIN_DIST, MapCamera.MAX_DIST);
+    cam.dist = distTarget;
+    cam.touch();
+  }
+
   void scrollTo(int tab, int y) {
     scroll[tab] = y;
   }
@@ -284,7 +301,7 @@ final class MapScreen extends Screen {
       boolean big = p.type() != Waypoints.Type.SITE;
       int color = p.color() != 0 ? p.color() : CompassHud.defaultColor(p.type());
       boolean followed = p.type() == Waypoints.Type.QUEST && st.follows().contains(p.id());
-      var m = new Marker(p.type(), p.type() == Waypoints.Type.QUEST && p.icon() == Atlas.I_QUEST && !followed ? Atlas.I_QUEST_OFF : p.icon(), big, p.x() + .5, y, p.z() + .5, p.dim(), color, p.label().getString(), p.sub().getString(), p.radius(), p.age(), 0, p.id(), followed, true, p.owner() + 1);
+      var m = new Marker(p.type(), p.type() == Waypoints.Type.QUEST && p.icon() == Atlas.I_QUEST && !followed ? Atlas.I_QUEST_OFF : p.icon(), big, p.x() + .5, y, p.z() + .5, p.dim(), color, p.label().getString(), p.sub().getString(), p.radius(), p.age(), 0, p.id(), followed, true, p.owner() + 1, null);
       if (p.type() == Waypoints.Type.QUEST) questAt.put(p.id(), m);
       if (p.dim() != dim) continue;
       if (p.type() == Waypoints.Type.QUEST) {
@@ -294,6 +311,9 @@ final class MapScreen extends Screen {
       } else if (p.type() == Waypoints.Type.BED && !AtlasFilter.personal(bits)) continue;
       if (keep(m, query)) markers.add(m);
     }
+    var lib = MapMinis.library();
+    boolean models = MiniPick.active(bits, flat, AtlasConfig.quality(), lib.size() > 0);
+    var placed = new ArrayList<MiniPlace.Placed>();
     for (var site : AtlasClient.places().sites()) {
       if (site.dim() != dim) continue;
       var place = site.place();
@@ -307,17 +327,23 @@ final class MapScreen extends Screen {
         if (line >= 0) color = 0xff000000 | Bloodline.LINES[line].hue();
         sub.insert(0, TC.s("Seat of an Elder") + (sub.isEmpty() ? "" : "  -  "));
       }
-      var m = new Marker(Waypoints.Type.SITE, Atlas.iconFor(place, AtlasFilter.realmOf(owner)), false, site.x() + .5, groundAt(site.x(), site.z()), site.z() + .5, dim, color, site.name().getString(), sub.toString(), 0, 0, AtlasPlaces.rank(place), "", false, true, owner);
-      if (keep(m, query)) markers.add(m);
+      var model = models ? MiniPlace.place(lib, site, store::sample) : null;
+      var m = new Marker(Waypoints.Type.SITE, Atlas.iconFor(place, AtlasFilter.realmOf(owner)), false, site.x() + .5, groundAt(site.x(), site.z()), site.z() + .5, dim, color, site.name().getString(), sub.toString(), 0, 0, AtlasPlaces.rank(place), "", false, true, owner, model);
+      if (keep(m, query)) {
+        markers.add(m);
+        if (model != null) placed.add(model);
+      }
     }
     for (var mk : AtlasClient.marks) {
       if (mk.dim() != dim) continue;
       boolean visible = AtlasFilter.mark(bits, mk) || mk.auto() && mk.shown() && AtlasFilter.personal(bits);
       if (!visible) continue;
       double y = mk.y() > -2048 ? mk.y() : groundAt(mk.x(), mk.z());
-      var m = new Marker(Waypoints.Type.MARK, mk.cell(), true, mk.x() + .5, y, mk.z() + .5, dim, mk.argb(), label(mk), "", 0, 0, mk.id(), "", false, mk.shown(), 0);
+      var m = new Marker(Waypoints.Type.MARK, mk.cell(), true, mk.x() + .5, y, mk.z() + .5, dim, mk.argb(), label(mk), "", 0, 0, mk.id(), "", false, mk.shown(), 0, null);
       if (keep(m, query)) markers.add(m);
     }
+    minis = placed.isEmpty() ? MiniPlace.Layer.EMPTY : new MiniPlace.Layer(placed, ++miniVersion);
+    scene.layer = minis;
     markersFor = AtlasClient.rev();
     markersDim = dim;
   }
@@ -396,6 +422,7 @@ final class MapScreen extends Screen {
       // no terrain: the haze alone, so the markers and the grid stand on their own
     } else if (flat) drawFlat(g);
     else {
+      selectMinis();
       long stamp = stamp();
       var area = new net.minecraft.client.gui.navigation.ScreenRectangle(0, 0, width, height);
       g.submitPictureInPictureRenderState(new MapRenderer.View(0, 0, width, height, area, scene, stamp));
@@ -435,6 +462,50 @@ final class MapScreen extends Screen {
     return false;
   }
 
+  /**
+   * Picks the structure models of this frame: each placed model gets its level of detail from its size on the screen, the nearest ones up to the cap of the quality
+   * are kept (see {@link MiniPick}). With the switch off, the flat map or the lowest quality this is one test. No allocation: the arrays belong to the layer.
+   */
+  private void selectMinis() {
+    var layer = minis;
+    scene.layer = layer;
+    layer.pickN = 0;
+    var st = scene.minis;
+    st.placed = layer.n;
+    if (layer.n == 0 || !MiniPick.active(bits, flat, AtlasConfig.quality(), true)) {
+      for (int i = 0; i < layer.n; i++) layer.items[i].lod = MiniPick.SKIP;
+      return;
+    }
+    var eye = cam.eye();
+    float ex = MapMesh.EXAGGERATION;
+    st.skipped = st.culled = 0;
+    for (int i = 0; i < layer.n; i++) {
+      var p = layer.items[i];
+      p.lod = MiniPick.SKIP;
+      double dx = p.x - eye.x, dy = (p.base + p.mini.maxHeight() * 0.3) * ex - eye.y, dz = p.z - eye.z;
+      float d2 = (float) (dx * dx + dy * dy + dz * dz);
+      layer.dist2[i] = d2;
+      layer.lod[i] = MiniPick.SKIP;
+      if (!cam.project(p.x, (p.base + p.mini.maxHeight() * 0.3) * ex, p.z, pt)) continue;
+      float reach = Math.max(40f, p.pixels);
+      if (pt[0] < -reach || pt[0] > width + reach || pt[1] < -reach || pt[1] > height + reach) {
+        st.culled++;
+        continue;
+      }
+      // the size on the screen: the longer of the two spans of the footprint, projected (so the view angle and the perspective count)
+      float half = p.mini.extent() * p.scale() * 0.5f;
+      double gy = (p.base + p.mini.maxHeight() * 0.1) * ex;
+      float span = 0;
+      if (cam.project(p.x - half, gy, p.z, pt) && cam.project(p.x + half, gy, p.z, pt2)) span = (float) Math.hypot(pt2[0] - pt[0], pt2[1] - pt[1]);
+      if (cam.project(p.x, gy, p.z - half, pt) && cam.project(p.x, gy, p.z + half, pt2)) span = Math.max(span, (float) Math.hypot(pt2[0] - pt[0], pt2[1] - pt[1]));
+      p.pixels = span;
+      layer.lod[i] = MiniPick.lod(p.pixels);
+      if (layer.lod[i] == MiniPick.SKIP) st.skipped++;
+    }
+    layer.pickN = MiniPick.select(layer.dist2, layer.lod, layer.n, MiniPick.cap(AtlasConfig.quality()), layer.keys, layer.pick);
+    for (int k = 0; k < layer.pickN; k++) layer.items[layer.pick[k]].lod = layer.lod[layer.pick[k]];
+  }
+
   /** What the relief picture depends on; when it is the same as the last frame the old picture is used again. */
   private long stamp() {
     long h = 17;
@@ -446,6 +517,7 @@ final class MapScreen extends Screen {
     h = h * 31 + Double.doubleToLongBits(cam.ground);
     h = h * 31 + width * 7919L + height;
     h = h * 31 + tiles.version;
+    h = h * 31 + minis.version * 131L + minis.pickN;
     h = h * 31 + (Minecraft.getInstance().getWindow().getGuiScale() * 13);
     if (scene.animating) h = h * 31 + frames;
     return h;
@@ -518,7 +590,13 @@ final class MapScreen extends Screen {
   }
 
   private boolean at(Marker m, float[] out) {
-    return cam.project(m.x, m.y * (flat ? 0 : MapMesh.EXAGGERATION) + (flat ? 0 : 2), m.z, out);
+    return cam.project(m.x, markerY(m) * (flat ? 0 : MapMesh.EXAGGERATION) + (flat ? 0 : 2), m.z, out);
+  }
+
+  /** The height a marker floats at: the ground, or above the model of the structure when one is drawn there. */
+  private static double markerY(Marker m) {
+    var p = m.mini();
+    return p == null || p.lod == MiniPick.SKIP ? m.y() : p.base + p.topNow() + 1.5;
   }
 
   /** The grid: lines on the ground plane every 16, 128 or 512 blocks by the zoom, dotted, with the coordinate of the heavy ones. */
@@ -574,12 +652,23 @@ final class MapScreen extends Screen {
         best = d2;
         hover = i;
       }
+      // a drawn model is a target too: the pointer on its body picks the place, as on its icon
+      var model = m.mini();
+      if (model != null && model.shown && model.lod >= MiniPick.COARSE && cam.project(model.x, (model.base + model.mini.maxHeight() * 0.4f * model.scale() * MiniPlace.VS) * MapMesh.EXAGGERATION, model.z, pt2)) {
+        float r = Math.max(12f, Math.min(60f, model.pixels * 0.3f)), mx2 = pt2[0] - mx, my2 = pt2[1] - my, dm = mx2 * mx2 + my2 * my2;
+        if (dm < r * r && 100f + dm / (r * r) < best && !overChrome(pt2[0], pt2[1])) {
+          best = 100f + dm / (r * r);
+          hover = i;
+        }
+      }
     }
     for (int i = 0; i < markers.size(); i++) {
       var m = markers.get(i);
       if (!at(m, pt) || !inMap(pt)) continue;
       int a = m.type() == Waypoints.Type.NEMESIS ? Math.max(90, 255 - m.age() * 12) : m.shown() ? 255 : 110;
       boolean lit = i == hover || m.followed();
+      var model = m.mini();
+      if (model != null && model.shown && model.lod >= MiniPick.COARSE && AtlasConfig.modelHidesIcon() && MiniPick.replacesIcon(model.pixels) && i != hover) continue;
       icon(g, m.big(), m.icon(), Math.round(pt[0]), Math.round(pt[1]), CompassMath.withAlpha(m.color(), i == hover ? 255 : a), lit, m.followed());
     }
     if (AtlasFilter.on(bits, AtlasFilter.LABELS)) labels(g);
@@ -1139,6 +1228,7 @@ final class MapScreen extends Screen {
     y += 4;
     y = head(g, TC.s("Layers"), x, y, top, bottom);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.TERRAIN, TC.s("Terrain"), -1, 0);
+    y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.MODELS, TC.s("Structure models"), -1, 0);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.MARKERS, TC.s("Markers"), -1, 0);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.LABELS, TC.s("Names"), -1, 0);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.GRID, TC.s("Grid"), -1, 0);

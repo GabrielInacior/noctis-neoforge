@@ -84,6 +84,9 @@ final class AtlasConfig {
   static final ModConfigSpec.EnumValue<AtlasOptions.Declutter> MAP_LABELS =
       B.comment("How many names the map writes: FEW, NORMAL or MANY. The name under the pointer is always written.").defineEnum("mapLabels", AtlasOptions.Declutter.NORMAL);
 
+  static final ModConfigSpec.BooleanValue MODEL_HIDES_ICON =
+      B.comment("When a structure model is drawn big on the map, hide its flat icon (the name stays). Off by default: the icon floats above the model.").define("mapModelHidesIcon", false);
+
   static final ModConfigSpec.BooleanValue MAP_HINTS =
       B.comment("Show the line of keyboard shortcuts at the bottom of the world map (the H key flips it).").define("mapHints", true);
 
@@ -165,7 +168,7 @@ final class AtlasConfig {
   static long filters() {
     if (filters == Long.MIN_VALUE) {
       try {
-        filters = FILTERS.get();
+        filters = AtlasFilter.upgrade(FILTERS.get());
       } catch (IllegalStateException | NullPointerException e) {
         return AtlasFilter.DEFAULT;
       }
@@ -226,6 +229,10 @@ final class AtlasConfig {
 
   static AtlasOptions.Declutter labels() {
     return get(MAP_LABELS, AtlasOptions.Declutter.NORMAL);
+  }
+
+  static boolean modelHidesIcon() {
+    return get(MODEL_HIDES_ICON, false);
   }
 
   static int worldMarksFade() {

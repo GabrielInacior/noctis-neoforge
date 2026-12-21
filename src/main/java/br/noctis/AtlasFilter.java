@@ -16,12 +16,14 @@ final class AtlasFilter {
   // ---- categories (bits 0 to 15)
   static final int VAMPIRE = 0, WEREWOLF = 1, HUNTER = 2, TOWNS = 3, BOSSES = 4, DUNGEONS = 5, RUINS = 6, WORLD = 7, QUESTS_ALL = 8, NEMESIS = 9, MARKS = 10, PERSONAL = 11, EXPLORED_ONLY = 12;
   // ---- layers (bits 16 to 23)
-  static final int TERRAIN = 16, MARKERS = 17, GRID = 18, FOG = 19, LABELS = 20;
+  static final int TERRAIN = 16, MARKERS = 17, GRID = 18, FOG = 19, LABELS = 20, MODELS = 21;
+  /** Set once the settings have seen the models layer: a filter word written before it existed has the bit clear and is brought up to date (the layer is on by default). */
+  static final int MODELS_SEEN = 22;
   // ---- waypoint colours (bits 24 to 35, one per colour of Marks.COLORS)
   static final int COLOR0 = 24;
 
   /** Everything on, except the grid, "all quests" (the followed ones only) and "only explored ground". */
-  static final long DEFAULT = bits(VAMPIRE, WEREWOLF, HUNTER, TOWNS, BOSSES, DUNGEONS, RUINS, WORLD, NEMESIS, MARKS, PERSONAL, TERRAIN, MARKERS, FOG, LABELS) | colors();
+  static final long DEFAULT = bits(VAMPIRE, WEREWOLF, HUNTER, TOWNS, BOSSES, DUNGEONS, RUINS, WORLD, NEMESIS, MARKS, PERSONAL, TERRAIN, MARKERS, FOG, LABELS, MODELS, MODELS_SEEN) | colors();
 
   private static long bits(int... n) {
     long b = 0;
@@ -33,6 +35,11 @@ final class AtlasFilter {
     long b = 0;
     for (int i = 0; i < Marks.COLORS.length; i++) b |= 1L << (COLOR0 + i);
     return b;
+  }
+
+  /** A word from an older settings file gets the models layer on, once. */
+  static long upgrade(long bits) {
+    return on(bits, MODELS_SEEN) ? bits : bits | 1L << MODELS | 1L << MODELS_SEEN;
   }
 
   static boolean on(long bits, int bit) {

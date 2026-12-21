@@ -230,3 +230,7 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 _r=subprocess.run([sys.executable,str(root/'tools/coherence_lint.py'),'--check'],capture_output=True,text=True,encoding='utf8')
 print((_r.stdout.strip().splitlines() or [''])[-1])
 assert _r.returncode==0,_r.stdout+_r.stderr
+# The structure miniatures of the world map: one for every structure, bounded in size, deterministic (tools/atlas_minis.py --check; docs/ATLAS.md section 13).
+_r=subprocess.run([sys.executable,'-I',str(root/'tools/atlas_minis.py'),'--check'],capture_output=True,text=True,encoding='utf8',timeout=600)
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr

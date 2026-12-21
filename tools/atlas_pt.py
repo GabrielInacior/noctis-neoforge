@@ -132,6 +132,8 @@ PT={
 'Zoom out (-)':'Afastar (-)',
 }
 
+# the structure models on the map (docs/ATLAS.md section 13)
+PT.update({'Structure models':'Modelos das estruturas','Hide the icon on a close model':'Ocultar o ícone num modelo próximo'})
 PT.update({k:v for k,v in PT_OLD.items() if k not in PT})
 # lines that are the same word in both languages but must exist in the file
 RAW={'noctis.t.nether.b5ed296386':'Nether','noctis.ui.atlas.compass.n':'N','noctis.ui.atlas.compass.s':'S','noctis.ui.atlas.compass.e':'L','noctis.ui.atlas.compass.w':'O'}

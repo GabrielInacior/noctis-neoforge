@@ -30,6 +30,8 @@ final class AtlasData extends SavedData {
     /** Quest ids already considered for the automatic follow: a quest the player unfollowed is not followed again. */
     final LinkedHashSet<String> seen = new LinkedHashSet<>();
     final LongLinkedOpenHashSet found = new LongLinkedOpenHashSet();
+    /** How each discovered structure stands (see {@link MiniPose}), by key, for the models of the map. A key with no entry has no pose. */
+    final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap poses = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
     /** The Nemesis being tracked, a UUID text, or empty. */
     String tracked = "";
     /** The player's own waypoints, at most {@link Marks#CAP}. */
@@ -116,6 +118,15 @@ final class AtlasData extends SavedData {
       for (var id : seen) s.add(StringTag.valueOf(id));
       t.put("seen", s);
       t.putLongArray("found", found.toLongArray());
+      long[] pk = new long[poses.size()];
+      int[] pv = new int[poses.size()];
+      int n = 0;
+      for (var en : poses.long2IntEntrySet()) {
+        pk[n] = en.getLongKey();
+        pv[n++] = en.getIntValue();
+      }
+      t.putLongArray("poseKeys", pk);
+      t.putIntArray("poseValues", pv);
       t.putString("track", tracked);
       var c = new ListTag();
       for (var m : marks) {
@@ -141,6 +152,9 @@ final class AtlasData extends SavedData {
       for (var x : t.getListOrEmpty("seen")) if (x instanceof StringTag s && e.seen.size() < SEEN) e.seen.add(Quest.clip(s.value()));
       long[] f = t.getLongArray("found").orElse(new long[0]);
       for (int i = 0; i < f.length && i < Atlas.MAX_FOUND; i++) e.found.add(f[i]);
+      long[] pk = t.getLongArray("poseKeys").orElse(new long[0]);
+      int[] pv = t.getIntArray("poseValues").orElse(new int[0]);
+      for (int i = 0; i < Math.min(pk.length, pv.length) && i < Atlas.MAX_FOUND; i++) if (e.found.contains(pk[i])) e.poses.put(pk[i], pv[i]);
       e.tracked = Quest.clip(t.getStringOr("track", ""));
       for (var x : t.getListOrEmpty("marks")) {
         if (!(x instanceof CompoundTag c) || e.marks.size() >= Marks.CAP) continue;
