@@ -38,6 +38,10 @@ final class Showcase {
       NemesisPlay.tick(mc, time);
       return;
     }
+    if (mode.equals("clientperf")) {
+      PerfShowcase.tick(mc, time);
+      return;
+    }
     if (mode.equals("nemlife")) {
       NemesisLifeShowcase.tick(mc, time);
       return;

@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Client optimization stage (21/12/2026, branch wt/optclient)
+
+- **Implemented and passing, GameTest:** `PerfBudget` (inside `pactos`) checks the translation helpers that every screen now leans on: `T.s` with arguments formats every call afresh, a bare `%` and a leading colour code survive, `T.format` reads `%2$s` and `%%` and leaves `%5d` as typed, `T.key` is stable, 400 000 repeated calls cost under 20 us each.
+- **Observed, preview client (`-PnoctisShowcase=clientperf`, three runs each, docs/PERFORMANCE.md "Client"):** Journal extraction 1 481 -> 61 us, Clans Land 870 -> 35, Arts 1 458 -> 188, Guide 779 -> 132, Web whole-web view 1 269 -> 274, atlas map 1 408 -> 311; render-thread CPU per frame down 15 to 65 percent on those screens. Before-and-after screenshots: Arts, Guide and Web level 90 pixel-identical; Clans, Web level 1, Journal and the map differ only in animated or random content.
+- **Not observed (needs a person at a real screen):** a different GUI scale (1, 2, 4) and a window resize with the Clans, Journal, Guide and Blood Web screens open (the panel texture is made for each size and the old ones go out after 16 MB); the panels after switching the resource pack or the language (the `panel_bake` listener drops them); a pt_br client (the text caches are per language); a panel that is bigger than 524 288 pixels (GUI scale 1 on a large window) falls back to tiles.
+- [ ] Open the Blood Web, Arts, Clans (all tabs), Journal (all tabs), the Guide and the map (M) in turn at GUI scale 2 and 3: borders, corners and the tiled interior of every panel look the same as before (no seam between tiles, no missing corner, buttons and tabs intact).
+- [ ] Resize the window and change the GUI scale with one of them open: no flash of the wrong panel, no missing texture (purple and black) and no stall.
+- [ ] Reload the resources (F3+T) and switch the language to Portuguese and back with the Guide open: texts and panels come back, the search still finds pages, the first key typed does not hitch.
+- [ ] Hold the Blood Web open at the whole-web zoom (F) with a level 90 character: the links, the nodes and the minimap draw in the same order as before (a lit link under its node, the next-up ring over the node).
+- [ ] In the map (M) with 50 or more waypoints: icons keep their plates, the hovered one stays on top, the tabs and the rail stay above the icons.
+- [ ] Run `./gradlew.bat build`, `runGameTestServer` and check `unzip -l build/libs/noctis-*.jar | grep -iE "Showcase|Preview|CastleWalk|GenScan"` prints nothing.
+
 ## Spell visuals, legacy arts, Might builds and Elites (21/12/2026, branch wt/spells)
 
 - **Implemented and passing, GameTest:** `SpellTest` 240 checks (section 10: the legacy arts are scaled exactly once, ratio against a hook of x2 is about 2, the production hook is not squared, the cap holds, the seven blunderbuss pellets land, no friendly fire); `MightTest` 1246 checks (`eliteChance` bounds and monotone, `elite` false at level 20, true at level 100 with the tag and the name, health above 3x a native, never twice; `artGear` 1 at level 1, 2.0 at 100, monotone; `spellMult` under 10).

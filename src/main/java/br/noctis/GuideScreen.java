@@ -135,10 +135,31 @@ final class GuideScreen extends Screen {
     return Guide.index().pages.get(pageId);
   }
 
+  private List<Guide.Header> ordered;
+  private Object orderedFor;
+  private java.util.Map<String, Integer> orderAt;
+
+  /** Every page in reading order. Built once per index: the footer and the page keys asked for it, and rebuilt the whole list, every frame. */
   List<Guide.Header> order() {
-    var list = new ArrayList<Guide.Header>();
-    for (var c : Guide.index().categories) list.addAll(c.pages());
-    return list;
+    var idx = Guide.index();
+    if (ordered == null || orderedFor != idx) {
+      var list = new ArrayList<Guide.Header>();
+      var at = new HashMap<String, Integer>();
+      for (var c : idx.categories) for (var p : c.pages()) {
+        at.put(p.id(), list.size());
+        list.add(p);
+      }
+      ordered = list;
+      orderAt = at;
+      orderedFor = idx;
+    }
+    return ordered;
+  }
+
+  /** Where a page is in reading order, or the size of the list when it is not there. */
+  int orderOf(String id) {
+    var list = order();
+    return orderAt.getOrDefault(id, list.size());
   }
 
   boolean unlocked(Guide.Header h) {
@@ -170,8 +191,7 @@ final class GuideScreen extends Screen {
 
   void step(int delta) {
     var list = order();
-    int i = 0;
-    for (; i < list.size(); i++) if (list.get(i).id().equals(pageId)) break;
+    int i = orderOf(pageId);
     int n = i + delta;
     if (n >= 0 && n < list.size()) go(list.get(n).id(), true);
   }
@@ -248,18 +268,38 @@ final class GuideScreen extends Screen {
 
   // -------------------------------------------------------------------------------------- search
 
+  private java.util.Iterator<Guide.Header> haystackNext;
+
+  /**
+   * The text of every page, lower-cased, for the search. Reading all 249 pages is some 15 ms and 14 MB, which was paid inside the frame of the
+   * first key typed. It is now read a little each frame while the book is open (about a millisecond a frame), and a search that comes before it
+   * is done reads the rest at once.
+   */
   void ensureHaystack() {
+    warmHaystack(Long.MAX_VALUE);
+  }
+
+  void warmHaystack(long budgetNanos) {
     String lang = Minecraft.getInstance().getLanguageManager().getSelected();
-    if (haystack != null && lang.equals(haystackLang)) return;
-    haystack = new HashMap<>();
-    haystackLang = lang;
-    for (var h : Guide.index().pages.values()) {
+    if (haystack == null || !lang.equals(haystackLang)) {
+      haystack = new HashMap<>();
+      haystackLang = lang;
+      haystackNext = Guide.index().pages.values().iterator();
+      results = null;
+    }
+    if (haystackNext == null) return;
+    long end = budgetNanos == Long.MAX_VALUE ? Long.MAX_VALUE : System.nanoTime() + budgetNanos;
+    while (haystackNext.hasNext()) {
+      var h = haystackNext.next();
       var sb = new StringBuilder(Guide.title(h)).append(' ').append(Guide.summary(h)).append(' ');
       var page = Guide.page(h.id());
       if (page != null)
         for (var b : page.blocks()) sb.append(GuideBlocks.searchText(h.id(), b)).append(' ');
       haystack.put(h.id(), sb.toString().toLowerCase(Locale.ROOT));
+      if (System.nanoTime() >= end) return;
     }
+    haystackNext = null;
+    results = null;
   }
 
   List<String> results() {
@@ -328,6 +368,7 @@ final class GuideScreen extends Screen {
   @Override
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     time = ticks + delta;
+    warmHaystack(1_000_000L);
     extractBackground(g, mx, my, delta);
     ctx.g = g;
     ctx.font = font;
@@ -513,8 +554,7 @@ final class GuideScreen extends Screen {
     // Footer: previous and next page.
     int fy = bottom - 20;
     var list = order();
-    int at = 0;
-    for (; at < list.size(); at++) if (list.get(at).id().equals(pageId)) break;
+    int at = orderOf(pageId);
     String prev = at > 0 ? Guide.title(list.get(at - 1)) : "", next = at + 1 < list.size() ? Guide.title(list.get(at + 1)) : "";
     int half = (cw - 24) / 2 - 24;
     g.fill(cx + 4, fy - 4, right - 4, fy - 3, 0x50694657);

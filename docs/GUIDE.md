@@ -70,7 +70,7 @@ Every text has the key `noctis.guide.<page>.<block index>` plus a sub path: `.ca
 
 - Pages are parsed on first use and cached (`Guide.page`). No JSON is read while drawing.
 - The layout of a page is cached by page id, width and language (`GuideScreen.Laid`); only the elements that cross the visible area are drawn. Entities are created when their block first becomes visible.
-- The search text of the whole book is built once per language.
+- The search text of the whole book is built once per language, read ahead at about a millisecond per frame while the book is open (a search typed before it is done reads the rest at once): it was 13 ms and 14 MB in the frame of the first key. The order of the pages, the titles per language and the compiled mark-stripping patterns are cached (docs/PERFORMANCE.md, "Client"). Laying out a page the first time takes 2.6 ms (up to 11); the laid-out page is dropped when another opens.
 
 ### Spoiler gating
 

@@ -109,7 +109,7 @@ final class NemesisShowcase {
   }
 
   /** Gives the first House a history with the player, so that every state of the screen is on one page. */
-  private static void history(ServerPlayer p) {
+  static void history(ServerPlayer p) {
     var s = p.level().getServer();
     var d = Nemesis.data(s);
     d.reset();

@@ -150,8 +150,7 @@ final class ClansScreen extends Screen {
     UiKit.panel(g, pact, 0, x0, y0, w, h);
     factions(g, mx, my);
     int f = pages.faction();
-    var faction = Denizens.FACTIONS[f];
-    String title = faction.title().getString();
+    String title = names()[f];
     g.text(font, UiKit.fit(font, title, cw), cx, y0 + 10, color(f), false);
     String standing = TC.s("Esteem %s  ·  Grudge %s", pages.esteem(), pages.grudge());
     int tw = font.width(title);
@@ -183,8 +182,8 @@ final class ClansScreen extends Screen {
       int c = color(f);
       g.fill(x, y, x + size, y + size, c);
       g.fill(x + 1, y + 1, x + size - 1, y + size - 1, 0xff160f1b);
-      String name = Denizens.FACTIONS[f].title().getString();
-      String initial = initial(name);
+      String name = names()[f];
+      String initial = initials[f];
       g.centeredText(font, Component.literal(initial), x + size / 2, y + (size - 8) / 2, c);
       if (wide) {
         g.text(font, UiKit.fit(font, name, rail - size - 12), x + size + 5, y + (size - 8) / 2, on ? 0xffffe5b4 : over ? TEXT : MUTED, false);
@@ -196,6 +195,25 @@ final class ClansScreen extends Screen {
       }));
       y += step;
     }
+  }
+
+  private String[] names, initials;
+  private net.minecraft.locale.Language namesIn;
+
+  /** The faction names in the language now spoken (and their initials), resolved when the language changes and not for every faction in every frame. */
+  private String[] names() {
+    var lang = net.minecraft.locale.Language.getInstance();
+    if (names == null || namesIn != lang) {
+      int n = Denizens.FACTIONS.length;
+      names = new String[n];
+      initials = new String[n];
+      for (int i = 0; i < n; i++) {
+        names[i] = Denizens.FACTIONS[i].title().getString();
+        initials[i] = initial(names[i]);
+      }
+      namesIn = lang;
+    }
+    return names;
   }
 
   /** The first letter of the word that tells a faction apart: "House Vesper" is V. */
