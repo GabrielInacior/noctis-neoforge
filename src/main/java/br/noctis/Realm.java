@@ -418,6 +418,17 @@ final class Realm extends SavedData {
     T.n("%1$s is seeking peace with %2$s.")
   };
 
+  /** The same tales when they name a place: %3$s is a settlement of the faction %1$s. The prepositions are those of {@link PlaceNames#in}. */
+  static final String[] WHISPER_AT = {
+    T.n("%1$s is readying for war with %2$s, and the roads out of %3$s are busy."),
+    T.n("%1$s is starving, and the storehouses of %3$s are the first to run dry."),
+    T.n("%1$s is weak, and the walls of %3$s are undermanned."),
+    T.n("%1$s has lost its leader. They say it happened at %3$s."),
+    T.n("%2$s has raided %1$s, and they say %3$s took the worst of it."),
+    T.n("%1$s is seeking peace with %2$s, and the envoys are to meet at %3$s.")
+  };
+  static final String[] WHISPER_AT_PREP = {"de", "de", "de", "em", "art", "em"};
+
   // ------------------------------------------------------------------ state
 
   long clock, seed, rs;
@@ -702,16 +713,39 @@ final class Realm extends SavedData {
   static Component line(Chron c) {
     Component fa = c.a >= 0 && c.a < F ? Denizens.FACTIONS[c.a].title() : T.tr("nobody");
     Component fb = c.b >= 0 && c.b < F ? Denizens.FACTIONS[c.b].title() : T.tr("nobody");
-    Component place = c.site.isEmpty() ? T.tr("the wilds") : PlaceNames.label(c.site, c.x, c.z);
+    String prep = prepOf(c.kind);
+    Component place = c.site.isEmpty() ? PlaceNames.inWilds(prep) : PlaceNames.in(prep, c.site, c.x, c.z);
     Component v = c.kind.arg4 == 4 ? T.tr(GOOD[Math.clamp(c.value, 0, G - 1)]) : c.kind.arg4 == 5 ? T.tr(GOAL_NAME[Math.clamp(c.value, 0, GOAL_NAME.length - 1)]) : Component.literal(Integer.toString(c.value));
     return T.tr(c.kind.template, fa, fb, place, v);
   }
 
+  /**
+   * The preposition a chronicle template puts before its place (%3$s), which the wrapper {@link PlaceNames#in} turns into the
+   * grammar of the language: the Portuguese template has no "de", "em" or "a" of its own in front of the place.
+   */
+  static String prepOf(Ch k) {
+    return switch (k) {
+      case CARAVAN_LOST, CARAVAN_RAIDED, CARAVAN_ROBBED, INCIDENT, SIEGE_BROKEN, SIEGE_RELIEVED, SPY_CAUGHT, HUNT, MASQUERADE, FLIP, DEED -> "de";
+      case MUSTER, DEFECTION, FEAST, MOOT, PLAGUE, PLAGUE_END, FESTIVAL, COURT -> "em";
+      case RELIEF -> "a";
+      case SHORTAGE, SHORTAGE_END, SIEGE_FELL -> "start";
+      default -> "art";
+    };
+  }
+
   /** A whisper in words: what is said, and how sure the teller sounds. */
   static Component line(Whisper w) {
+    return line(w, null);
+  }
+
+  /** A whisper in words. With the world brain at hand the tale names a place of the faction it is about ({@link Gossip#siteOf}). */
+  static Component line(Whisper w, WorldBrain b) {
     Component fa = Denizens.FACTIONS[w.a].title();
     Component fb = w.b >= 0 ? Denizens.FACTIONS[w.b].title() : T.tr("nobody");
-    return T.tr(WHISPER[Math.clamp(w.kind, 0, WHISPER.length - 1)], fa, fb);
+    int k = Math.clamp(w.kind, 0, WHISPER.length - 1);
+    var site = Gossip.siteOf(b, w);
+    if (site != null) return T.tr(WHISPER_AT[k], fa, fb, PlaceNames.in(WHISPER_AT_PREP[k], site));
+    return T.tr(WHISPER[k], fa, fb);
   }
 
   // ------------------------------------------------------------------ the tick

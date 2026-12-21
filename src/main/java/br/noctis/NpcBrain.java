@@ -491,15 +491,14 @@ final class NpcBrain {
       case 1 -> l.playSound(null, at, Sounds.get("art.howl"), SoundSource.NEUTRAL, 4f, 1f);
       default -> l.playSound(null, at, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 4f, .9f);
     }
-    var name = PlaceNames.shortLabel(s.id, s.site);
     for (var p : l.players())
       if (p.distanceToSqr(at.getX(), at.getY(), at.getZ()) < 96 * 96)
         Noctis.say(
             p,
             switch (bloc) {
-              case 0 -> T.tr("§7Whispers run through %s. Doors are being barred.", name);
-              case 1 -> T.tr("§7A howl rolls over %s. The pack is rising.", name);
-              default -> T.tr("§6The bell of %s tolls. Sentries are mustering.", name);
+              case 0 -> T.tr("§7Whispers run through %s. Doors are being barred.", PlaceNames.in("por", s.id, s.site));
+              case 1 -> T.tr("§7A howl rolls over %s. The pack is rising.", PlaceNames.in("art", s.id, s.site));
+              default -> T.tr("§6The bell of %s tolls. Sentries are mustering.", PlaceNames.in("de", s.id, s.site));
             });
   }
 

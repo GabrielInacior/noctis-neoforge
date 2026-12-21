@@ -33,7 +33,8 @@ final class PlaceGen {
 
   record Form(int weight, char kind, String[] parts) {}
 
-  record Pat(String en, char flag) {}
+  /** {@code art} is the Portuguese article the descriptor takes in a sentence (o, a, os, as, or empty for a bare proper noun). */
+  record Pat(String en, char flag, String art) {}
 
   record Kind(boolean title, Pat[] pats, String noun) {}
 
@@ -100,7 +101,7 @@ final class PlaceGen {
         for (int i = 0; i < pats.length; i++) {
           var row = pa.get(i).getAsJsonArray();
           String flag = row.get(1).getAsString();
-          pats[i] = new Pat(row.get(0).getAsString(), flag.isEmpty() ? 0 : flag.charAt(0));
+          pats[i] = new Pat(row.get(0).getAsString(), flag.isEmpty() ? 0 : flag.charAt(0), row.size() > 2 ? row.get(2).getAsString() : "");
         }
         l.kinds.put(k.getKey(), new Kind(o.get("t").getAsBoolean(), pats, nouns.get(k.getKey()).getAsString()));
       }
@@ -272,8 +273,41 @@ final class PlaceGen {
     int pat = pats.get(rng.below(pats.size()));
     int title = -1;
     var titles = l.titles.get(culture);
-    if (kind.title && titles != null && rng.below(100) < TITLE_PERCENT) title = rng.below(titles.length);
+    if (kind.title && titles != null && rng.below(100) < TITLE_PERCENT) {
+      title = rng.below(titles.length);
+      if (titleClash(titles[title], kind.pats[pat].en, proper)) title = -1;
+    }
     return new Gen(proper, pat, title, gender, rng.next(), culture, kindId, 0);
+  }
+
+  /**
+   * True when a title does not suit the name: the pattern is only the proper noun (no kind noun to hang it on), the pattern already
+   * says "of" (no "Citadel of X of the Y"), or the title repeats a word of the name ("Wenrose of the Waning Rose").
+   * The same rule as title_clash in tools/place_names.py.
+   */
+  static boolean titleClash(String title, String patEn, String proper) {
+    if (patEn.equals("%s")) return true;
+    for (var w : words(patEn)) if (w.equals("of")) return true;
+    String low = proper.toLowerCase(java.util.Locale.ROOT).replace(" ", "");
+    for (var w : words(title.toLowerCase(java.util.Locale.ROOT))) if (!w.equals("the") && !w.equals("of") && !w.equals("and") && w.length() >= 4 && low.contains(w)) return true;
+    return false;
+  }
+
+  /** The runs of letters a-z (any case) of a text. */
+  private static List<String> words(String s) {
+    var out = new ArrayList<String>();
+    int i = 0, n = s.length();
+    while (i < n) {
+      while (i < n && !letter(s.charAt(i))) i++;
+      int from = i;
+      while (i < n && letter(s.charAt(i))) i++;
+      if (i > from) out.add(s.substring(from, i).toLowerCase(java.util.Locale.ROOT));
+    }
+    return out;
+  }
+
+  private static boolean letter(char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
   }
 
   static String roman(int n) {
@@ -329,6 +363,17 @@ final class PlaceGen {
     return Component.translatableWithFallback("noctis.place." + kind + "." + pat, k.pats[Math.clamp(pat, 0, k.pats.length - 1)].en, Component.literal(proper));
   }
 
+  /**
+   * The descriptor as it reads inside a sentence: the same name with the article Portuguese needs ("o Castelo Vharndale", "a Capela de
+   * Santa Orsa"), so a sentence can contract it ("do", "na", "ao", "pelo"); in English only a leading "The" loses its capital.
+   * A name that is only the proper noun stays bare. The key is the name's own with ".t" (tools/place_names.py writes both).
+   */
+  static MutableComponent text(Lex l, String kind, int pat, String proper) {
+    var k = l.kinds.get(kind);
+    String en = k.pats[Math.clamp(pat, 0, k.pats.length - 1)].en;
+    return Component.translatableWithFallback("noctis.place." + kind + "." + pat + ".t", en.startsWith("The ") ? "the " + en.substring(4) : en, Component.literal(proper));
+  }
+
   static MutableComponent title(Lex l, String culture, int title) {
     return Component.translatableWithFallback("noctis.place.title." + culture + "." + title, l.titles.get(culture)[title]);
   }
@@ -341,7 +386,8 @@ final class PlaceGen {
     var b = blurb(l, culture, seed);
     String[] texts = l.found.get(culture);
     int t = Math.clamp(b.template, 0, texts.length - 1);
-    return Component.translatableWithFallback("noctis.place.found." + culture + "." + t, texts[t], name(l, kind, pat, proper), Component.literal(b.founder), Component.literal(Integer.toString(b.year)));
+    // %1$s the name with its article (after a verb), %4$s the proper noun alone (after de, em, a, por: grammatical with any descriptor)
+    return Component.translatableWithFallback("noctis.place.found." + culture + "." + t, texts[t], text(l, kind, pat, proper), Component.literal(b.founder), Component.literal(Integer.toString(b.year)), Component.literal(proper));
   }
 
   /** Every structure id the generator names. */

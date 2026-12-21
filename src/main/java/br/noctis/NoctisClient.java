@@ -99,6 +99,7 @@ public class NoctisClient {
             });
     BloodClient.init(bus);
     NeoForge.EVENT_BUS.addListener(PactShortcuts::attach);
+    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> PlaceNet.clear());
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
     SoundLoops.init();

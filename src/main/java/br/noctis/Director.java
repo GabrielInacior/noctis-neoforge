@@ -33,6 +33,9 @@ final class Director {
     T.n("Plague"), T.n("Festival"), T.n("Blight"), T.n("Harvest"), T.n("Defection"), T.n("Assassination"), T.n("Hunt"), T.n("Court"), T.n("Blood feast"), T.n("Coup"), T.n("Hunt moot"), T.n("Alpha challenge"), T.n("Muster"), T.n("Inquisition"), T.n("Scheme")
   };
   /** What the people near hear when the omen begins. Args: the faction, the place. */
+  /** The preposition each omen puts before the place (PlaceNames.in): the Portuguese template carries none of its own. */
+  static final String[] OMEN_PREP = {"de", "por", "de", "de", "em", "de", "em", "art", "de", "de", "de", "de", "de", "art", "de"};
+
   static final String[] OMEN = {
     T.n("%s: the sick are carried out of %s."),
     T.n("%s: lanterns are strung through %s."),
@@ -230,7 +233,7 @@ final class Director {
       var last = SHOWN.get(p.getUUID());
       if (last != null && now - last < 1800) continue;
       SHOWN.put(p.getUUID(), now);
-      p.sendOverlayMessage(T.tr(OMEN[e.kind], Denizens.FACTIONS[e.a].title(), PlaceNames.label(s.id, s.site)));
+      p.sendOverlayMessage(T.tr(OMEN[e.kind], Denizens.FACTIONS[e.a].title(), PlaceNames.in(OMEN_PREP[e.kind], s.id, s.site)));
     }
     if (SHOWN.size() > 64) SHOWN.clear();
   }
@@ -464,7 +467,7 @@ final class Director {
   /** What a world event is, for the readout. */
   static Component describe(Realm.Event e, WorldBrain b) {
     var s = b.settlements.get(e.place);
-    return T.tr("%s: %s at %s (%s)", Denizens.FACTIONS[e.a].title(), T.tr(NAME[e.kind]), s == null ? T.tr("the wilds") : PlaceNames.label(s.id, s.site), T.tr(e.phase == 0 ? OMEN_WORD : ACTIVE_WORD));
+    return T.tr("%s: %s at %s (%s)", Denizens.FACTIONS[e.a].title(), T.tr(NAME[e.kind]), s == null ? PlaceNames.inWilds("em") : PlaceNames.in("em", s.id, s.site), T.tr(e.phase == 0 ? OMEN_WORD : ACTIVE_WORD));
   }
 
   static List<Realm.Event> near(Realm r, WorldBrain b, int dim, int x, int z, int range) {

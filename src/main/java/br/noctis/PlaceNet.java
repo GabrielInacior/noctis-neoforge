@@ -23,8 +23,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 final class PlaceNet {
   private PlaceNet() {}
 
-  /** At most this many places are in one sync (the same bound as the per-player record). */
-  static final int MAX = PlaceNames.MAX_SEEN;
+  /** The most places a client keeps and one packet may carry (the world holds at most this many), and the batch a full sync is cut into so that no packet comes near the size limit. */
+  static final int MAX = PlaceNames.MAX_PLACES, BATCH = 256;
 
   /** The places this client knows, by key, in the order they were discovered. Client main thread only. */
   private static final Map<Long, PlaceNames.Place> CLIENT = new LinkedHashMap<>();
@@ -100,7 +100,7 @@ final class PlaceNet {
     return Collections.unmodifiableList(out);
   }
 
-  /** Forgets everything (the client has left the world). */
+  /** Forgets everything. Called when the client leaves a world (NoctisClient), so the next world, or a server without the mod, starts with an empty map. */
   static void clear() {
     CLIENT.clear();
   }
@@ -114,7 +114,8 @@ final class PlaceNet {
       var place = reg.byHash(h);
       if (place != null) list.add(place);
     }
-    PacketDistributor.sendToPlayer(p, new Sync(true, list));
+    // cut into batches so that a player who has found thousands of places does not make one huge packet: the first one replaces the cache, the rest add to it
+    for (int from = 0; from == 0 || from < list.size(); from += BATCH) PacketDistributor.sendToPlayer(p, new Sync(from == 0, list.subList(from, Math.min(list.size(), from + BATCH))));
   }
 
   static void add(ServerPlayer p, PlaceNames.Place place) {

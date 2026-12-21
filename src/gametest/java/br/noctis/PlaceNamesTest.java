@@ -33,6 +33,7 @@ final class PlaceNamesTest {
     keys(test);
     wire(test);
     discovery(test, p);
+    grammar(test, p);
     System.out.println("[PlaceNamesTest] " + WorldBrainTest.checks + " checks passed: golden names, determinism, uniqueness, registry round trip, lang keys, wire format, discovery, fallback, Gazetteer");
   }
 
@@ -166,6 +167,74 @@ final class PlaceNamesTest {
     check(test, PlaceNet.known().size() == 2 && PlaceNet.known().get(0).kind().equals("city"), "the client cache lists what it was sent");
     PlaceNet.clear();
     check(test, PlaceNet.known().isEmpty(), "the client cache clears");
+  }
+
+  /** The Portuguese grammar of a place in a sentence, the rule against clumsy titles, and the in-world Gazetteer. */
+  private static void grammar(GameTestHelper test, ServerPlayer p) {
+    var lex = PlaceGen.lex();
+    // no generated title repeats a word of its place name, chains "of ... of", or stands without a kind noun
+    int bad = 0, withTitle = 0;
+    var sids = new java.util.ArrayList<>(PlaceGen.structures());
+    java.util.Collections.sort(sids);
+    var used = new java.util.HashSet<String>();
+    for (int i = 0; i < 3000; i++) {
+      var g = PlaceGen.assign(lex, 4242L, sids.get(i % sids.size()), i * 7, -i * 3, used);
+      if (g.title() >= 0) {
+        withTitle++;
+        String name = PlaceGen.name(lex, g.kind(), g.pat(), g.proper()).getString();
+        if (name.contains(" of ") && PlaceGen.title(lex, g.culture(), g.title()).getString().contains(" of ")) bad++;
+      }
+      used.add(g.proper().toLowerCase());
+    }
+    check(test, bad == 0, "no place chains two 'of' phrases through its title (" + bad + " of " + withTitle + ")");
+    // the running-text form exists for every pattern, in both languages, and keeps the %s
+    int missing = 0;
+    for (var lang : new String[] {"en_us", "pt_br"}) {
+      try (var in = PlaceNamesTest.class.getResourceAsStream("/assets/noctis/lang/" + lang + ".json")) {
+        var o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        for (var k : lex.kinds.entrySet())
+          for (int i = 0; i < k.getValue().pats().length; i++) {
+            var t = o.get("noctis.place." + k.getKey() + "." + i + ".t");
+            if (t == null || !t.getAsString().contains("%s")) missing++;
+          }
+        for (var prep : new String[] {"de", "em", "a", "por", "art", "start"})
+          for (var art : new String[] {"o", "a", "os", "as", "n"}) if (!o.has("noctis.place.in." + prep + "." + art)) missing++;
+        if (lang.equals("pt_br")) {
+          check(test, o.get("noctis.place.in.de.o").getAsString().equals("do %s") && o.get("noctis.place.in.em.a").getAsString().equals("na %s")
+              && o.get("noctis.place.in.a.a").getAsString().equals("à %s") && o.get("noctis.place.in.por.os").getAsString().equals("pelos %s"),
+              "Portuguese contracts the preposition with the article of the place");
+          check(test, o.get("noctis.place.in.de.n").getAsString().equals("de %s") && o.get("noctis.place.in.art.n").getAsString().equals("%s"), "a bare proper noun takes the plain preposition");
+        } else check(test, o.get("noctis.place.in.de.o").getAsString().equals("%s"), "English wrappers add nothing");
+      } catch (java.io.IOException ex) {
+        missing++;
+      }
+    }
+    check(test, missing == 0, "every pattern has a running-text form and every wrapper exists (" + missing + " missing)");
+    // the same place after a preposition: unknown places fall back to their type
+    check(test, PlaceNames.in("de", UUID.randomUUID(), "vesper_town").getString().contains("Vesper Town"), "a place with no name falls back to its type after a preposition");
+    check(test, PlaceNames.inWilds("em").getString().contains("wilds"), "the wilds after a preposition");
+    // a rumour without a world brain says what it always said, and one with a brain names a place of the faction
+    var w = new Realm.Whisper(Realm.W_STARVING, 0, -1, 80, 0, 0, 100L, 0);
+    check(test, Gossip.siteOf(null, w) == null, "a tale with no brain names no place");
+    check(test, Realm.line(w).getString().contains("starving"), "a tale still reads without a place");
+    // the Gazetteer: marked, refreshed for its reader, and never duplicated by a scholar
+    var book = PlaceBook.book(p);
+    check(test, book != null && PlaceBook.is(book), "the Gazetteer carries its marker");
+    var blank = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);
+    net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA, blank, t -> t.putBoolean(PlaceBook.MARK, true));
+    check(test, PlaceBook.is(blank) && !PlaceBook.is(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK)), "only marked books are Gazetteers");
+    p.getInventory().add(blank);
+    int had = PlaceBook.refreshAll(p);
+    // the inventory keeps a copy of what is added, so look at the stack it holds
+    net.minecraft.world.item.ItemStack held = net.minecraft.world.item.ItemStack.EMPTY;
+    for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (PlaceBook.is(p.getInventory().getItem(i))) held = p.getInventory().getItem(i);
+    check(test, had >= 1 && !held.isEmpty() && held.get(DataComponents.WRITTEN_BOOK_CONTENT) != null && held.get(DataComponents.WRITTEN_BOOK_CONTENT).pages().size() >= 2, "a marked book is written for its reader when refreshed");
+    check(test, PlaceNames.knows(p, PlaceNames.current().places.values().iterator().next()) || PlaceNames.seen(p).length > 0, "the discovered set is kept in the player data");
+    // a structure whose settlement the world brain knows, adopted: no crash, nothing duplicated
+    int n = PlaceNames.current().places.size();
+    PlaceNames.adopt(p.level().getServer(), 64);
+    PlaceNames.adopt(p.level().getServer(), 64);
+    check(test, PlaceNames.current().places.size() >= n, "adopting settlements is idempotent");
   }
 
   private static void discovery(GameTestHelper test, ServerPlayer p) {

@@ -78,7 +78,7 @@
    "items": [
     "Quests, dialogue, omens, rumours and the Clans World tab use the proper name: \"Travel to Ravenmoor Hamlet\", not \"Travel to a village\".",
     "`/noctis places` lists the named places you have found near you.",
-    "`/noctis places gazetteer` writes a book of every place you have found, with its position and a founding line."
+    "The Gazetteer is a book of every place you have found, with its position and a founding line. A scholar will write one for you, library chests sometimes hold a blank one, and it fills itself when you open it. `/noctis places gazetteer` writes one too."
    ]
   },
   {

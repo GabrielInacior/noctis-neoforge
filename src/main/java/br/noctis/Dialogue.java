@@ -367,8 +367,8 @@ final class Dialogue {
     m.put("faction", T.tr(f.name()));
     var brain = WorldBrain.get(Quests.server(p));
     var home = brain.nearest(d.level().dimension().identifier(), d.getBlockX(), d.getBlockZ(), 256);
-    m.put("place", home == null ? T.tr("these parts") : PlaceNames.shortLabel(home.id, home.site));
-    var near = home == null ? null : PlaceNames.neighbour(d.level().dimension().identifier().toString(), home.x, home.z, home.id);
+    m.put("place", home == null ? T.tr("these parts") : PlaceNames.textLabel(home.id, home.site));
+    var near = home == null ? null : PlaceNames.neighbourText(d.level().dimension().identifier().toString(), home.x, home.z, home.id);
     m.put("near", near == null ? T.tr("the next settlement down the road") : near);
     var target = DialogueQuests.target(p, d);
     m.put("nemesis", target == null ? T.tr("the one they fear") : Component.literal(target.name));
@@ -456,6 +456,8 @@ final class Dialogue {
           else offerPage(p, d, s, q);
         }));
     }
+    if (open && d.role() == 3 && Config.placeNames())
+      acts.add(act(T.tr("Do you keep a record of the places hereabouts?"), T.tr("Gazetteer"), () -> gazetteer(p, d, s)));
     if (open && d.role() == 4)
       acts.add(act(T.tr("Is there a house contract?"), T.tr("Contract"), () -> {
         var out = new ArrayList<Component>();
@@ -469,6 +471,23 @@ final class Dialogue {
     if (open) SceneTalk.acts(p, d, acts);
     acts.add(act(T.tr("Farewell."), null, () -> close(p)));
     return new Page(null, false, line, note, slots, acts);
+  }
+
+  /** The scholar of a house writes the Gazetteer: a book of the named places the player has found, brought up to date on each visit. */
+  private static void gazetteer(ServerPlayer p, Denizen d, Session s) {
+    if (PlaceBook.foundBy(p).isEmpty()) {
+      reply(p, d, s, T.tr("A record needs something to record. Walk the roads until a place gives you its name, and come back."), Component.empty(), null);
+      return;
+    }
+    int had = PlaceBook.refreshAll(p);
+    Component note;
+    if (had > 0) note = T.tr("The scholar brings your Gazetteer up to date.");
+    else {
+      var book = PlaceBook.book(p);
+      Quests.give(p, book);
+      note = T.tr("You receive %s", book.getHoverName());
+    }
+    reply(p, d, s, T.tr("I keep a ledger of the roads, and the names that sit on them. Read it, and it will fill itself with every place you have walked to. Bring it back and I will ink the new ones."), note, null);
   }
 
   private static Component join(List<Component> lines) {

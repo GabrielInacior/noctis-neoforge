@@ -15,6 +15,19 @@ sys.path.insert(0, str(root / 'tools'))
 import i18n  # noqa: E402
 
 PT = {
+    '%1$s is readying for war with %2$s, and the roads out of %3$s are busy.': '%1$s se prepara para a guerra contra %2$s, e as estradas %3$s estão movimentadas.',
+    '%1$s is starving, and the storehouses of %3$s are the first to run dry.': '%1$s passa fome, e os armazéns %3$s são os primeiros a esvaziar.',
+    '%1$s is weak, and the walls of %3$s are undermanned.': '%1$s está fraca, e as muralhas %3$s têm poucos homens.',
+    '%1$s has lost its leader. They say it happened at %3$s.': '%1$s perdeu o seu líder. Dizem que foi %3$s.',
+    '%2$s has raided %1$s, and they say %3$s took the worst of it.': '%2$s saqueou %1$s, e dizem que %3$s sofreu o pior.',
+    '%1$s is seeking peace with %2$s, and the envoys are to meet at %3$s.': '%1$s busca a paz com %2$s, e os emissários vão se encontrar %3$s.',
+    'Do you keep a record of the places hereabouts?': 'Você guarda um registro dos lugares por aqui?',
+    'Gazetteer': 'Registro de Lugares',
+    'A record needs something to record. Walk the roads until a place gives you its name, and come back.': 'Um registro precisa de algo a registrar. Percorra as estradas até que um lugar lhe dê o seu nome, e volte.',
+    'I keep a ledger of the roads, and the names that sit on them. Read it, and it will fill itself with every place you have walked to. Bring it back and I will ink the new ones.': 'Eu guardo um livro-razão das estradas e dos nomes que se assentam nelas. Leia-o, e ele se enche com cada lugar a que você chegou. Traga-o de volta e eu tinjo os novos.',
+    'The scholar brings your Gazetteer up to date.': 'O erudito atualiza o seu Registro de Lugares.',
+    'Your Gazetteer is up to date.': '§6O seu Registro de Lugares está em dia.',
+    '§l§6Gazetteer§r\n\n§7Nothing is written yet.\n\nWalk to a named place, and its page will be here the next time you open this book.': '§l§6Registro de Lugares§r\n\n§7Nada foi escrito ainda.\n\nChegue a um lugar com nome, e a página estará aqui na próxima vez que você abrir este livro.',
     'Travel to %s (%s, %s)': 'Viaje até %s (%s, %s)',
     'the next settlement down the road': 'o próximo povoado na estrada',
     '§7You have not come to a named place in this dimension yet.': '§7Você ainda não chegou a nenhum lugar com nome nesta dimensão.',

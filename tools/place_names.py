@@ -32,6 +32,7 @@ M = (1 << 64) - 1
 GOLD = 0x9E3779B97F4A7C15
 TITLE_PERCENT = 30
 MAX_ATTEMPTS = 24
+FREQ_CAP = 0.30   # percent of all draws one word of five letters or more may appear in
 
 
 # ------------------------------------------------------------------------------------------------ the generator (mirrored in Java)
@@ -116,8 +117,8 @@ def kind_flags(lex, kind):
     return f
 
 
-def build_word(lex, culture, form, rng):
-    """Returns (proper, saint gender or '')."""
+def build_word(lex, culture, form, rng, used=None):
+    """Returns (proper, saint gender or ''). `used`, when given, collects (list, entry) for the frequency report."""
     words = []
     gender = ''
     cur = ''
@@ -125,6 +126,8 @@ def build_word(lex, culture, form, rng):
         fused = part.startswith('~')
         lst = lex['words'][culture][part.lstrip('~')]
         entry = lst[rng.below(len(lst))]
+        if used is not None:
+            used.append((part.lstrip('~'), entry.split(':')[0]))
         if ':' in entry:
             entry, gender = entry.split(':')
         if fused and cur:
@@ -139,7 +142,7 @@ def build_word(lex, culture, form, rng):
     return ' '.join(cap(x) for x in words), gender
 
 
-def generate(lex, world_seed, sid, cx, cz, attempt=0):
+def generate(lex, world_seed, sid, cx, cz, attempt=0, used=None):
     """One name for a structure start. Pure: no state, no clock."""
     culture, kind = lex['struct'][sid]
     rng = Rng(place_seed(world_seed, sid, cx, cz, attempt))
@@ -153,7 +156,9 @@ def generate(lex, world_seed, sid, cx, cz, attempt=0):
             roll -= form[0]
             if roll < 0:
                 break
-        proper, gender = build_word(lex, culture, form, rng)
+        if used is not None:
+            del used[:]
+        proper, gender = build_word(lex, culture, form, rng, used)
         words = proper.lower().split(' ')
         if len(proper) <= 26 and not any(ugly(x) for x in words) and not blocked(proper, lex):
             break
@@ -163,7 +168,24 @@ def generate(lex, world_seed, sid, cx, cz, attempt=0):
     title = -1
     if lex['kinds'][kind]['t'] and culture in lex['titles'] and rng.below(100) < TITLE_PERCENT:
         title = rng.below(len(lex['titles'][culture]))
+        if title_clash(lex, culture, title, lex['kinds'][kind]['pat'][pat][0], proper):
+            title = -1
     return {'proper': proper, 'pat': pat, 'title': title, 'gender': gender, 'seed': rng.next(), 'culture': culture, 'kind': kind}
+
+
+STOP = {'the', 'of', 'and'}
+
+
+def title_clash(lex, culture, tidx, pat_en, proper):
+    """A title is dropped when the name has no kind noun to hang it on (a bare proper noun), when the pattern already says 'of'
+    (no 'Citadel of X of the Y'), or when the title repeats a word of the name ('Wenrose of the Waning Rose')."""
+    if pat_en == '%s' or re.search(r'\bof\b', pat_en):
+        return True
+    low = proper.lower().replace(' ', '')
+    for w in re.findall(r'[a-z]+', lex['titles'][culture][tidx].lower()):
+        if w not in STOP and len(w) >= 4 and w in low:
+            return True
+    return False
 
 
 def roman(n):
@@ -222,7 +244,7 @@ def build_lexicon():
     for c in WD.CULTURES:
         words[c] = {k: list(dict.fromkeys(v)) for k, v in WD.LEX[c].items() if k != 'forms'}
     forms = {c: [[w, k, parts] for (w, k, parts) in WD.LEX[c]['forms']] for c in WD.CULTURES}
-    kinds = {k: {'t': 't' in v['flags'], 'pat': [[p[0], p[2] if len(p) > 2 else ''] for p in v['pat']]} for k, v in TX.KINDS.items()}
+    kinds = {k: {'t': 't' in v['flags'], 'pat': [[p[0], p[2] if len(p) > 2 else '', TX.article(p[1])] for p in v['pat']]} for k, v in TX.KINDS.items()}
     struct = {'noctis:' + k: list(v) for k, v in sorted(TX.STRUCT.items())}
     struct.update({k: list(v) for k, v in sorted(TX.VANILLA.items())})
     return {
@@ -244,6 +266,16 @@ def lang_entries():
         en['noctis.place.noun.' + k], pt['noctis.place.noun.' + k] = v['noun']
         for i, p in enumerate(v['pat']):
             en['noctis.place.%s.%d' % (k, i)], pt['noctis.place.%s.%d' % (k, i)] = p[0], p[1]
+            en['noctis.place.%s.%d.t' % (k, i)], pt['noctis.place.%s.%d.t' % (k, i)] = TX.text_form(p[0], p[1])
+    # the Gazetteer a chest of a library may hold (loot_table/injects/gazetteer.json): its pages are written when its reader opens it
+    en['noctis.gazetteer.name'], pt['noctis.gazetteer.name'] = 'Gazetteer', 'Registro de Lugares'
+    en['noctis.gazetteer.lore'], pt['noctis.gazetteer.lore'] = 'Its pages fill with the places you have found.', 'Suas p\u00e1ginas se enchem com os lugares que voc\u00ea encontrou.'
+    en['noctis.gazetteer.page'] = '\u00a7l\u00a76Gazetteer\u00a7r\n\n\u00a77Blank for now.\n\nOpen it again once you have walked to a named place, and the page will be written for you.'
+    pt['noctis.gazetteer.page'] = '\u00a7l\u00a76Gazetteiro\u00a7r\n\n\u00a77Em branco por enquanto.\n\nAbra-o de novo depois de chegar a um lugar com nome, e a p\u00e1gina ser\u00e1 escrita para voc\u00ea.'
+    for prep, forms in TX.IN.items():
+        for art, word in forms.items():
+            en['noctis.place.in.%s.%s' % (prep, art or 'n')] = '%s'
+            pt['noctis.place.in.%s.%s' % (prep, art or 'n')] = (word + ' %s').strip() if word else '%s'
     for c, v in TX.TITLES.items():
         for i, t in enumerate(v):
             en['noctis.place.title.%s.%d' % (c, i)], pt['noctis.place.title.%s.%d' % (c, i)] = t
@@ -348,9 +380,19 @@ def check():
         if c not in TX.FOUNDING or c not in TX.SUBTITLE or c not in TX.HUE:
             errs.append('culture %s lacks founding lines, subtitle or hue' % c)
     for c, v in TX.FOUNDING.items():
+        if len(v) < 14:
+            errs.append('%s has %d founding lines (14 wanted)' % (c, len(v)))
+        if len({e for e, _ in v}) != len(v):
+            errs.append('%s has a repeated founding line' % c)
         for e, p in v:
-            if sorted(re.findall(r'%\d\$s', e)) != sorted(re.findall(r'%\d\$s', p)):
-                errs.append('founding line placeholders differ: %r' % e)
+            for text in (e, p):
+                have = set(re.findall(r'%(\d)\$s', text))
+                if not {'2', '3'} <= have or not ({'1', '4'} & have) or not have <= {'1', '2', '3', '4'}:
+                    errs.append('founding line has the wrong placeholders: %r' % text)
+            if re.match(r'%1\$s', e) or re.match(r'%1\$s', p):
+                errs.append('founding line starts with %%1$s (its article is lower case): %r' % e)
+            if re.search(r'\b(de|em|a|por|do|da|no|na) %1\$s', p):
+                errs.append('Portuguese founding line puts %%1$s after a contracting preposition (use %%4$s): %r' % p)
     # no ugly or blocked draw
     sids = sorted(lex['struct'])
     bad = 0
@@ -380,6 +422,9 @@ def check():
         miss = [k for k, v in entries.items() if d.get(k) != v]
         if miss:
             errs.append('%s lacks or differs on %d noctis.place keys (python tools/place_names.py --build)' % (name, len(miss)))
+    top, _ = freq(600, 0, quiet=True)
+    if top > FREQ_CAP:
+        errs.append('one word of five letters or more is in %.2f%% of all draws (cap %.2f%%): python tools/place_names.py --freq' % (top, FREQ_CAP))
     raw = sum(raw_collisions(lex, s, 5000, sids) for s in (11, 12, 13)) / 3
     print('place_names: %d word parts, %d kinds, %d structures, longest name %d, raw collisions in 5000 draws %.0f, golden %d' % (
         sum(len(set(v)) for c in WD.CULTURES for k, v in WD.LEX[c].items() if k != 'forms'), len(TX.KINDS), len(lex['struct']), longest, raw, len(golden_rows(lex))))
@@ -402,6 +447,34 @@ def samples(n_per_culture):
             out.append(render(lex, g, 'en', True))
         for i in range(0, len(out), 4):
             print('   ' + ' | '.join(out[i:i + 4]))
+
+
+def freq(per_struct=600, top=25, quiet=False):
+    """How often each word part is drawn, as a share of all draws (every structure counts the same): the list that keeps one word
+    from turning up in a name of every tenth place."""
+    from collections import Counter
+    lex = build_lexicon()
+    sids = sorted(lex['struct'])
+    count, ends, total = Counter(), Counter(), 0
+    for sid in sids:
+        for i in range(per_struct):
+            used = []
+            generate(lex, 99, sid, i * 7 - 4000, i * 11 - 3000, 0, used)
+            total += 1
+            for w in {e for lst, e in used if lst not in ('suf', 'mid')}:
+                count[w] += 1
+            for w in {e for lst, e in used if lst in ('suf', 'mid')}:
+                ends[w] += 1
+    long_words = [(w, n) for w, n in count.most_common() if len(w) >= 5]
+    if quiet:
+        return 100.0 * long_words[0][1] / total, total
+    short = [(w, n) for w, n in count.most_common() if len(w) < 5]
+    print('names, halves and words of five letters or more (cap %.2f%%):' % FREQ_CAP)
+    for w, n in long_words[:top]:
+        print('  %-14s %.3f%%' % (w, 100.0 * n / total))
+    print('short words and halves of four letters or less:', ', '.join('%s %.2f%%' % (w, 100.0 * n / total) for w, n in short[:8]))
+    print('endings (suf, exempt: the closed class of -ford -wick -moor, like -ton in real names):', ', '.join('%s %.2f%%' % (w, 100.0 * n / total) for w, n in ends.most_common(8)))
+    return 100.0 * long_words[0][1] / total, total
 
 
 def sheet():
@@ -440,6 +513,8 @@ def main():
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)
         GOLDEN.write_text(json.dumps(golden_rows(lex), ensure_ascii=False, indent=1) + '\n', encoding='utf8')
         print('place_names: wrote lexicon.json (%d bytes), %d lang keys, golden file' % (len(lexicon_json(lex)), n))
+    elif a[0] == '--freq':
+        freq(int(a[1]) if len(a) > 1 else 600)
     elif a[0] == '--samples':
         samples(int(a[1]) if len(a) > 1 else 200)
     elif a[0] == '--golden':

@@ -7,6 +7,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,10 +52,13 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * to remember which attempt of the function won a collision.
  *
  * <p>Everything here is server-thread only except {@link #offer}, the queue, and the read-only client copy in {@link PlaceNet}.
- * Bounded: {@link #MAX_PLACES} places, {@link #MAX_SEEN} discoveries per player, {@link #QUEUE_MAX} queued starts.
+ * Bounded: {@link #MAX_PLACES} places (past that a new structure keeps the name of its type and one warning is logged), at most that many
+ * discoveries per player (a compact set of place hashes), {@link #QUEUE_MAX} queued starts.
  */
 final class PlaceNames extends SavedData {
-  static final int VERSION = 1, MAX_PLACES = 4096, MAX_SEEN = 1024, QUEUE_MAX = 512, CELL = 7;
+  static final int VERSION = 1, MAX_PLACES = 4096, QUEUE_MAX = 512, CELL = 7;
+  private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("noctis");
+  private static boolean fullWarned;
 
   // ------------------------------------------------------------------ one named place
 
@@ -108,6 +112,18 @@ final class PlaceNames extends SavedData {
     /** "Castle Vharndale". */
     Component name() {
       return PlaceGen.name(PlaceGen.lex(), kind, pat, proper);
+    }
+
+    /** The article class of the descriptor for the wrappers of {@link #in}: "o", "a", "os", "as", or "n" for a bare proper noun. */
+    String art() {
+      var k = PlaceGen.lex().kinds.get(kind);
+      String a = k.pats()[Math.clamp(pat, 0, k.pats().length - 1)].art();
+      return a.isEmpty() ? "n" : a;
+    }
+
+    /** The name as it reads inside a sentence: "o Castelo Vharndale" in Portuguese, so that the text can say "do", "no", "ao". */
+    Component text() {
+      return PlaceGen.text(PlaceGen.lex(), kind, pat, proper);
     }
 
     /** "Castle Vharndale of the Ashen Court" (the title only some great places have). */
@@ -224,7 +240,17 @@ final class PlaceNames extends SavedData {
   Place register(long worldSeed, String dim, String sid, int cx, int cz, int x, int y, int z, int r) {
     var have = places.get(dim + "|" + sid + "|" + cx + "|" + cz);
     if (have != null) return have;
-    if (places.size() >= MAX_PLACES || !PlaceGen.lex().struct.containsKey(sid)) return null;
+    // the same structure seen by another way (its centre) is one place: a settlement adopted from the world brain, then its chunk loading
+    have = byCentre.get(sid + "|" + x + "|" + z);
+    if (have != null) return have;
+    if (!PlaceGen.lex().struct.containsKey(sid)) return null;
+    if (places.size() >= MAX_PLACES) {
+      if (!fullWarned) {
+        fullWarned = true;
+        LOG.warn("[Places] the book of names is full ({} places): structures found from now on keep the name of their type", MAX_PLACES);
+      }
+      return null;
+    }
     var g = PlaceGen.assign(PlaceGen.lex(), worldSeed, sid, cx, cz, used);
     if (g == null) return null;
     var p = new Place(dim, sid, cx, cz, x, y, z, r, g.proper(), g.pat(), g.title(), g.gender(), g.seed(), 0);
@@ -349,6 +375,54 @@ final class PlaceNames extends SavedData {
     return p != null ? p.name() : T.tr(WorldBrain.siteName(type));
   }
 
+  /** The article-bearing form for the {place} slot of the dialogue (see {@link Place#text}). Falls back to the type name. */
+  static Component textLabel(UUID siteId, String type) {
+    var r = current();
+    var p = r == null || siteId == null ? null : r.byId(siteId);
+    return p != null ? p.text() : T.tr(WorldBrain.siteName(type));
+  }
+
+  // ------------------------------------------------------------------ a place after a preposition, in the grammar of the language
+
+  /**
+   * A place with the preposition that goes before it, for the texts that put a name in a %s: in English the wrapper is only the name
+   * (the template keeps its "of" and "at"), in Portuguese it brings the preposition fused with the article of the descriptor, so a
+   * template "perto %s" reads "perto do Castelo Vharndale" and "perto da Capela de Santa Orsa". {@code prep} is de, em, a, por (they
+   * contract with the article), art (only the article: com, até, contra, sobre) or start (the article with a capital, for a sentence
+   * that begins with the place). A template that uses a wrapper has no preposition of its own in front of the %s.
+   */
+  static Component in(String prep, UUID siteId, String type) {
+    var r = current();
+    var p = r == null || siteId == null ? null : r.byId(siteId);
+    return wrap(prep, p, type);
+  }
+
+  static Component in(String prep, WorldBrain.Settlement s) {
+    return in(prep, s.id, s.site);
+  }
+
+  /** A settlement known only by its type and centre, as the chronicle stores it. */
+  static Component in(String prep, String type, int x, int z) {
+    var r = current();
+    return wrap(prep, r == null ? null : r.byCentre("noctis:" + type, x, z), type);
+  }
+
+  /** "o ermo" after a preposition: the place of a record that has none. */
+  static Component inWilds(String prep) {
+    return Component.translatableWithFallback("noctis.place.in." + prep + ".o", "%s", T.tr("the wilds"));
+  }
+
+  private static Component wrap(String prep, Place p, String type) {
+    return Component.translatableWithFallback("noctis.place.in." + prep + "." + (p == null ? "n" : p.art()), "%s", p != null ? p.name() : T.tr(WorldBrain.siteName(type)));
+  }
+
+  /** The sentence form of a settlement known only by its type and centre (see {@link Place#text}). */
+  static Component textLabel(String type, int x, int z) {
+    var r = current();
+    var p = r == null ? null : r.byCentre("noctis:" + type, x, z);
+    return p != null ? p.text() : T.tr(WorldBrain.siteName(type));
+  }
+
   /** A settlement known only by its type and centre, as the chronicle stores it. */
   static Component label(String type, int x, int z) {
     var r = current();
@@ -362,6 +436,14 @@ final class PlaceNames extends SavedData {
     if (r == null) return null;
     var p = r.nearest(dim, x, z, 700, except == null ? null : r.byId(except));
     return p == null ? null : p.name();
+  }
+
+  /** Like {@link #neighbour} but in the form a sentence contracts (the {near} slot of the dialogue). */
+  static Component neighbourText(String dim, int x, int z, UUID except) {
+    var r = current();
+    if (r == null) return null;
+    var p = r.nearest(dim, x, z, 700, except == null ? null : r.byId(except));
+    return p == null ? null : p.text();
   }
 
   /** The places a player has discovered, newest last: what the atlas and the compass list. */
@@ -438,13 +520,24 @@ final class PlaceNames extends SavedData {
 
   private static final long[] NONE = new long[0];
 
+  /**
+   * The hashes of the places a player has discovered, oldest first (player data {@code places}): what the atlas lists and the book
+   * writes. Never forgotten: a world holds at most {@link #MAX_PLACES} places, so this is at most 32 KB, and only a hash of a place
+   * that no longer exists (a reset of the registry) is dropped to stay inside that bound.
+   */
   static long[] seen(ServerPlayer p) {
     return Noctis.data(p).getLongArray("places").orElse(NONE);
   }
 
-  private static boolean has(long[] seen, long h) {
-    for (long s : seen) if (s == h) return true;
-    return false;
+  /** The same as a set, for the 40-tick look around: built once per player and kept until the player leaves. Server thread. */
+  private static final Map<UUID, LongOpenHashSet> SEEN = new HashMap<>();
+
+  private static LongOpenHashSet seenSet(ServerPlayer p) {
+    return SEEN.computeIfAbsent(p.getUUID(), k -> new LongOpenHashSet(seen(p)));
+  }
+
+  static boolean knows(ServerPlayer p, Place place) {
+    return seenSet(p).contains(place.hash());
   }
 
   /** Looks around a player and tells them the name of a place they have just come to. Cheap: a few grid cells, no allocation unless something is found. */
@@ -458,7 +551,7 @@ final class PlaceNames extends SavedData {
     var g = reg.grid.get(dim);
     if (g == null) return;
     int px = p.getBlockX(), pz = p.getBlockZ();
-    long[] seen = null;
+    LongOpenHashSet seen = null;
     for (int dx = -2; dx <= 2; dx++)
       for (int dz = -2; dz <= 2; dz++) {
         var list = g.get(cell(px + dx * 128, pz + dz * 128));
@@ -466,19 +559,22 @@ final class PlaceNames extends SavedData {
         for (var place : list) {
           double lim = place.trigger();
           if (place.dist2(px, pz) > lim * lim) continue;
-          if (seen == null) seen = seen(p);
-          if (has(seen, place.hash())) continue;
-          found(p, reg, place, seen, server.overworld().getGameTime());
+          if (seen == null) seen = seenSet(p);
+          if (seen.contains(place.hash())) continue;
+          found(p, reg, place, server.overworld().getGameTime());
           return;
         }
       }
   }
 
-  private static void found(ServerPlayer p, PlaceNames reg, Place place, long[] seen, long now) {
-    var next = new long[Math.min(seen.length + 1, MAX_SEEN)];
-    int from = seen.length + 1 > MAX_SEEN ? seen.length + 1 - MAX_SEEN : 0;
-    System.arraycopy(seen, from, next, 0, seen.length - from);
-    next[next.length - 1] = place.hash();
+  private static void found(ServerPlayer p, PlaceNames reg, Place place, long now) {
+    var set = seenSet(p);
+    if (!set.add(place.hash())) return;
+    var seen = seen(p);
+    int keep = Math.min(seen.length, MAX_PLACES - 1);
+    var next = new long[keep + 1];
+    System.arraycopy(seen, seen.length - keep, next, 0, keep);
+    next[keep] = place.hash();
     Noctis.data(p).putLongArray("places", next);
     if (place.first == 0) {
       place.first = Math.max(1, now);
@@ -492,6 +588,52 @@ final class PlaceNames extends SavedData {
       p.connection.send(new ClientboundSetTitleTextPacket(shown.copy().withColor(place.hue())));
     }
     PlaceNet.add(p, place);
+    PlaceBook.refreshAll(p);
+  }
+
+  // ------------------------------------------------------------------ places the registry has not seen yet
+
+  /** Settlements of the world brain that may have no place yet. Set at server start, worked off 64 a pass. */
+  private static boolean adoptPending;
+
+  /**
+   * Names the settlements the world brain already knows (a world that existed before the registry, or starts the queue dropped), so
+   * that they have names without anybody walking their chunks again. The start chunk of such a place is taken from its centre (the
+   * real start chunk is not stored), so its name is the one the generator gives for that chunk: stable from now on, but not the one
+   * the same structure would have got at worldgen. Returns how many places were new.
+   */
+  static int adopt(MinecraftServer server, int max) {
+    var r = get(server);
+    var brain = WorldBrain.get(server);
+    long seed = server.overworld().getSeed();
+    int fresh = 0, looked = 0;
+    for (var s : brain.settlements.values()) {
+      String sid = "noctis:" + s.site;
+      if (r.byId.containsKey(s.id) || s.dim < 0 || s.dim >= brain.dims.size() || !PlaceGen.lex().struct.containsKey(sid)) continue;
+      if (looked++ >= max) return fresh;
+      int before = r.places.size();
+      r.register(seed, brain.dims.get(s.dim).toString(), sid, s.x >> 4, s.z >> 4, s.x, s.y, s.z, s.radius);
+      if (r.places.size() > before) fresh++;
+    }
+    adoptPending = false;
+    return fresh;
+  }
+
+  /**
+   * Looks at the chunks already loaded round a player (16 chunks each way), like {@link WorldBrain#rescan}: the starts that were
+   * dropped while the queue was full, or that loaded before a reset, get their names. Returns the number of chunks looked at.
+   */
+  static int rescan(ServerPlayer p) {
+    var level = p.level();
+    int cx = p.getBlockX() >> 4, cz = p.getBlockZ() >> 4, seen = 0;
+    for (int dz = -16; dz <= 16; dz++)
+      for (int dx = -16; dx <= 16; dx++) {
+        var chunk = level.getChunkSource().getChunkNow(cx + dx, cz + dz);
+        if (chunk == null) continue;
+        seen++;
+        collect((ServerLevel) level, chunk);
+      }
+    return seen;
   }
 
   // ------------------------------------------------------------------ hooks
@@ -501,23 +643,38 @@ final class PlaceNames extends SavedData {
     bus.addListener((ChunkEvent.Load e) -> {
       if (e.getLevel() instanceof ServerLevel level && Config.placeNames()) collect(level, e.getChunk());
     });
-    bus.addListener((ServerStartedEvent e) -> running = e.getServer());
+    bus.addListener((ServerStartedEvent e) -> {
+      running = e.getServer();
+      adoptPending = Config.placeNames();
+    });
     bus.addListener((ServerStoppedEvent e) -> {
       running = null;
+      adoptPending = false;
+      fullWarned = false;
+      SEEN.clear();
       clearQueue();
     });
     bus.addListener(
         (ServerTickEvent.Post e) -> {
           var server = e.getServer();
           int t = server.getTickCount();
-          if (t % 20 == 7 && Config.placeNames()) drain(server, 64);
+          if (t % 20 == 7 && Config.placeNames()) {
+            drain(server, 64);
+            if (adoptPending) adopt(server, 64);
+          }
           if (t % 20 == 13 && Config.placeNames())
             for (var p : server.getPlayerList().getPlayers()) if (((t / 20) & 1) == (p.getId() & 1) && !p.isSpectator()) discover(p);
         });
     bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
-      if (e.getEntity() instanceof ServerPlayer p) PlaceNet.sendAll(p);
+      if (e.getEntity() instanceof ServerPlayer p) {
+        PlaceNet.sendAll(p);
+        PlaceBook.refreshAll(p);
+        if (Config.placeNames()) rescan(p);
+      }
     });
+    bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SEEN.remove(e.getEntity().getUUID()));
     bus.addListener((RegisterCommandsEvent e) -> register(e.getDispatcher()));
+    PlaceBook.init();
   }
 
   // ------------------------------------------------------------------ the /noctis places command
@@ -571,7 +728,7 @@ final class PlaceNames extends SavedData {
     near.sort(Comparator.comparingDouble(pl -> pl.dist2(p.getBlockX(), p.getBlockZ())));
     int i = 0;
     for (var pl : near) {
-      if (reveal && !has(seen(p), pl.hash())) found(p, r, pl, seen(p), src.getServer().overworld().getGameTime());
+      if (reveal && !knows(p, pl)) found(p, r, pl, src.getServer().overworld().getGameTime());
       if (i++ < 12) src.sendSuccess(() -> T.tr("§6%s §7(%s, %s) %s", pl.full(), pl.x, pl.z, pl.first == 0 ? T.tr("not yet seen") : T.tr("seen")), false);
     }
     src.sendSuccess(() -> T.tr("%s places are named, %s in this dimension.", r.places.size(), near.size()), false);

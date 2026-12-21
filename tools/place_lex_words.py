@@ -244,3 +244,105 @@ for _c in LEX:
     for _k, _v in list(LEX[_c].items()):
         if _k != 'forms':
             LEX[_c][_k] = list(dict.fromkeys(_v))
+
+
+# ---------------------------------------------------------------------------------------------------- review pass (21/12/2026)
+# whole words that must never come out of a join: slurs are above, here the words that echo a known fiction or are a real town
+BLOCK_SUBSTR += w('cnut')
+BLOCK_WORD += w('''ravenholm dunwich dunharrow cambridge lambridge innsmouth arkham whiterun winterhold winterfell riverrun stormwind neverwinter
+  blackmoor ravenloft hogsmeade rivendell hobbiton mordor gondor rohan ravenscar silverymoon
+  oxford bedford stafford bradford hertford watford stamford ashford hereford chelmsford guildford salford romford wexford waterford
+  lichfield whitby grimsby derby selby ipswich norwich sandwich greenwich harwich warwick berwick alnwick hartlepool liverpool blackpool
+  poole southampton northampton brampton hampton wolverhampton kingston preston boston easton weston bolton clifton milton newton norton
+  taunton wellington warrington darlington huntington hamilton stockton brighton burton chorley burnley whitley bromley barnsley wembley
+  berkeley keighley shipley ripley henley bexley crawley dudley stanley hartley westbury salisbury canterbury shrewsbury glastonbury
+  aylesbury tewkesbury malmesbury newbury wednesbury amesbury avebury sudbury banbury doncaster lancaster tadcaster gloucester worcester
+  leicester exeter chester dorchester rochester colchester winchester manchester chichester lymington ludlow bakewell stratford
+  hartford hereford ashton ashbourne barnet bicester bideford dartford deptford ealing enfield epping fulham gillingham grantham halifax
+  harrogate hastings hexham horsham hounslow huddersfield hull ilkley kendal lewes lincoln luton maldon margate morpeth nantwich
+  newport oldham ormskirk oswestry penrith plymouth reading redditch rotherham rugby runcorn rye scunthorpe slough solihull stockport
+  stroud sunderland swindon tamworth telford thetford tiverton torquay totnes truro wakefield walsall wigan windsor woking wrexham yeovil york''')
+
+_PRUNE2 = {
+    # tool-shop and trade words that read as a shop sign once joined (Ironing, Underfoot, Toolmaker, Smithtown, Cinderplace, Rolled)
+    'forge': {'pre': w('awl pig rolled bar rasp'), 'suf': w('ing foot place town tail bolt'),
+              'surn': w('underfoot toolmaker bellowes nailer rivetter smelter furnace drossman furnaceman jackhammer nutting pitman jig ledger oilman ratchet tinker fitter gantry moulder grindle harrowgate underhill')},
+    # words that are not English place words (Chipby, Dangate, Cadey, Holing)
+    'folk': {'pre': w('chip dan cad hol bolt'), 'suf': w('ing ey')},
+    # one word in the names of too many places
+    'order': {'pre': w('raven white')},
+    'wild': {'pre': w('raven harrow')},
+    'dead': {'surn': w('harrow')},
+    'pack': {'given': w('cnut')},
+}
+for _c, _drop in _PRUNE2.items():
+    for _k, _words in _drop.items():
+        LEX[_c][_k] = [x for x in LEX[_c][_k] if x not in set(_words)]
+
+# second reading of 150 names per culture: what still read badly is dropped, and the forge, the dead and the wild get fresh stock
+_PRUNE3 = {
+    'pack': {'pre': w('rimr harr vigg yngv agn ake ulr magn gor orn'), 'suf': w('lokk mork'), 'given': w('loki mord ljot')},
+    'order': {'pre': w('sword judge sound creed tithe pew'), 'suf': w('sted chapel church lock post'), 'surn': w('parish sexton rector verger tudor nightwatch')},
+    'folk': {'pre': w('ayl eg hax hol kes lyn pad rad tad nun osg pip rip ull til dod bex ark aln ames bax chad dray ket lam nes orm rud tan urn wic yat ald kil lan ned pol sam ted fal gos jar mal sal vin yel cam brom chel hamp wal'),
+             'suf': w('sted wardine ey')},
+    'wild': {'pre': w('lamb sap bat bud pod stem sprig tuft twig husk hail rue oat lost'), 'suf': w('rise wash neuk knowe hame')},
+    'dead': {'pre': w('bha cha rha pha jhor jhul mhor dzor ekh khes xhul xer qua ghast ghul iir ludr ildr hyl gwyr nyl orv myr ryl'), 'suf': w('uun ruun iir zhul')},
+}
+for _c, _drop in _PRUNE3.items():
+    for _k, _words in _drop.items():
+        LEX[_c][_k] = [x for x in LEX[_c][_k] if x not in set(_words)]
+
+more('dead', 'pre', 'tarr sepul umbra mort lethe erev stygi thanat necr cyne moros umber velar ossi tenebr morn grav cairn barrow ashen hollow wraith pall bier shroud bone dirge')
+more('dead', 'suf', 'um us is ia on ae ion ara ene oth')
+
+LEX['forge']['pre'] = w('''ember cinder slag anvil coal iron brand ash flint tin brass bronze char hammer ingot kiln lode ore quench rivet scoria smelt soot
+  spark vent blast drift flare glow temper bloom hearth steel copper lead zinc cobalt nickel pewter solder anneal bellows smoke blaze
+  molten sear scorch tinder kindle clinker sinter fume steam cauldron red black dross pyre coke cupel ruddy ashen sulph gild forge
+  burnt scald tallow pitch tar oil crag cliff mount deep dark old grim gaunt''')
+LEX['forge']['suf'] = w('''hearth cross mouth works hall yard row gate moor drift hold shaft pit stack vent reach deep run lock bank field heap ridge mill
+  bridge wharf fall stone ham ton well hollow burn rock dale ness tun ford wick thorpe worth garth crag cliff mere shaw fell scar combe
+  brook cairn mount stoke bury holm wold wood heath pike furnace smithy''')
+LEX['forge']['surn'] = [x for x in LEX['forge']['surn'] if x not in set(w('furnace jig ledger'))]
+more('forge', 'pre', 'chimney lantern glimmer gleam haze mantle cask keg grate')
+for _c in LEX:
+    for _k, _v in list(LEX[_c].items()):
+        if _k != 'forms':
+            LEX[_c][_k] = list(dict.fromkeys(_v))
+
+# third reading: duplicates across cultures out, a few honest English and smithing words in
+LEX['dead']['pre'] = [x for x in LEX['dead']['pre'] if x not in set(w('hollow cairn ashen umber velar'))]
+LEX['forge']['pre'] = [x for x in LEX['forge']['pre'] if x not in set(w('forge gild grim gaunt dark old crag cliff mount deep ashen'))]
+more('forge', 'pre', 'rust alloy scale sheen glint carbon magnet slake anthracite graphite lampblack bloomery')
+more('folk', 'pre', 'beech birch bishop broad bush chalk cherry clay cotton crook deer drake dry duck eagle east hazel holly lime lower middle moss over pond reed salt sand sheep stock swan town wool abbot')
+for _c in LEX:
+    for _k, _v in list(LEX[_c].items()):
+        if _k != 'forms':
+            LEX[_c][_k] = list(dict.fromkeys(_v))
+
+# fourth reading (forge): hardware and duplicated trades out
+LEX['forge']['suf'] = [x for x in LEX['forge']['suf'] if x not in set(w('furnace smithy'))]
+LEX['forge']['pre'] = [x for x in LEX['forge']['pre'] if x not in set(w('keg cask mantle grate lantern chimney magnet oil'))]
+LEX['forge']['surn'] = [x for x in LEX['forge']['surn'] if x not in set(w('kilnman metcalf keystone ironsides forgeson'))]
+more('forge', 'pre', 'brick glass ochre salt lime clay rouge vermil cobble flag slab quarry')
+for _c in LEX:
+    for _k, _v in list(LEX[_c].items()):
+        if _k != 'forms':
+            LEX[_c][_k] = list(dict.fromkeys(_v))
+
+# fifth reading
+BLOCK_WORD += w('finland iceland poland holland scotland ireland england greenland thailand newfoundland')
+LEX['folk']['pre'] = [x for x in LEX['folk']['pre'] if x != 'fin']
+LEX['dead']['pre'] = [x for x in LEX['dead']['pre'] if x not in set(w('bone shroud bier pall dirge rhesh tarr'))]
+LEX['wild']['suf'] = [x for x in LEX['wild']['suf'] if x not in set(w('ey stank'))]
+more('forge', 'surn', 'ashby blaine coleman colliers dunstan garrow hartwell kettleby marlow nickell pardoe quarrell ravell sutcliffe thackwell varley wardell stoker bellman')
+more('forge', 'given', 'ansel birgit corbin dacre edric gareth hugh isolt rolf tobias uther wendel')
+for _c in LEX:
+    for _k, _v in list(LEX[_c].items()):
+        if _k != 'forms':
+            LEX[_c][_k] = list(dict.fromkeys(_v))
+
+# words that sat in three cultures at once
+for _c, _k, _drop in (('order', 'pre', 'brand cinder'), ('house', 'suf', 'brand'), ('wild', 'suf', 'thorn'), ('dead', 'pre', 'thorn wraith'), ('folk', 'pre', 'thorn'), ('wild', 'pre', 'cinder')):
+    LEX[_c][_k] = [x for x in LEX[_c][_k] if x not in set(w(_drop))]
+LEX['dead']['pre'] = [x for x in LEX['dead']['pre'] if x not in set(w('thanat'))]
+LEX['dead']['pre'] = [x for x in LEX['dead']['pre'] if x not in set(w('sepul'))]

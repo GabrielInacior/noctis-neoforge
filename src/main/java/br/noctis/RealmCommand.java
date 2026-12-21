@@ -168,7 +168,7 @@ final class RealmCommand {
     if (r.whispers.isEmpty()) say(src, T.tr("Nothing is whispered."));
     for (var it = r.whispers.descendingIterator(); it.hasNext(); ) {
       var w = it.next();
-      say(src, T.tr("%s §7truth %s, told %s times, heard by %s", Realm.line(w), w.truth(), w.hops(), Integer.bitCount(w.heard())));
+      say(src, T.tr("%s §7truth %s, told %s times, heard by %s", Realm.line(w, WorldBrain.get(src.getServer())), w.truth(), w.hops(), Integer.bitCount(w.heard())));
     }
     return r.whispers.size();
   }

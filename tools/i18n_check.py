@@ -110,6 +110,7 @@ def check_value(k,en,v,l,problems,warns):
         if plain_specs(en).count('%')!=plain_specs(v).count('%'):warns.append((k,'literal percent signs %d vs %d'%(plain_specs(v).count('%'),plain_specs(en).count('%'))))
         pe=[x for x in specs(en) if x[0]];pv=[x for x in specs(v) if x[0]]
         if pv and not pe:(problems if l=='pt_br' else warns).append((k,'positional specifier added where English has none'))
+        if k.startswith('noctis.place.found.'):pv=[('1',s) if n=='4' else (n,s) for n,s in pv]  # %4$s is the bare proper noun, English only needs %1$s (docs/PLACE_NAMES.md)
         if pe and sorted(pe)!=sorted(pv):problems.append((k,'positional specifiers %s vs %s'%(pv,pe)))
     if sorted(re.findall('§.',en))!=sorted(re.findall('§.',v)):problems.append((k,'section codes %s vs %s'%(sorted(re.findall('§.',v)),sorted(re.findall('§.',en)))))
     if en.count('\n')!=v.count('\n'):problems.append((k,'line breaks %d vs %d'%(v.count('\n'),en.count('\n'))))
