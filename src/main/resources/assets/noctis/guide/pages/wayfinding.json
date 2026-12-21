@@ -128,7 +128,8 @@
   {
    "t": "ul",
    "items": [
-    "The map is built of blocks, like the world it shows: every column is a coloured block with the colour of the ground, with cliffs and steps where the land rises, water as a flat pane and trees as little cubes. New ground rises out of the dark when you see it for the first time."
+    "The map is built of blocks, like the world it shows: every column is a coloured block with the colour of the ground, with cliffs and steps where the land rises, water as a flat pane and trees as little cubes. New ground rises out of the dark when you see it for the first time.",
+    "Places you have discovered stand on the relief as small models of themselves, made of blocks like the map: a castle shows its towers, a village its roofs, a colosseum its ring. A model is turned the way the real place is turned and is as big as the real place (a small shrine is drawn a little larger so you can read it). Far away it shrinks to one coloured block, and farther still it is only its icon; the nearest ones are drawn first, at most 24 at Medium quality and 64 at High, and none on the flat map or at Low. Underground places show their way in. Switch them with **Structure models** in the Filters panel (Layers) or in the options, where you can also hide the flat icon on a model that is close."
    ]
   },
   {

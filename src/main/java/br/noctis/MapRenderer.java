@@ -68,6 +68,9 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     final MapCamera camera;
     final MapTiles tiles;
     final AtlasConfig.Quality quality;
+    /** The models of the structures and how the frame picked them (set by the screen; null or empty draws none). */
+    MiniPlace.Layer layer = MiniPlace.Layer.EMPTY;
+    final MiniPlace.Stats minis = new MiniPlace.Stats();
     /** Counters of the last render of the picture. */
     int drawn, culled, considered, triangles;
     /** True when a tile was still rising at the last render: the picture must be drawn again next frame. */
@@ -161,6 +164,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     var depth = RenderSystem.outputDepthTextureOverride;
     if (color == null || depth == null) return;
     long now = System.nanoTime();
+    int modelCount = prepareModels(scene, now);
     // a tile that is new rises from its own floor: its transform is written before the pass opens (a uniform cannot be written inside one)
     for (int i = 0; i < n; i++) {
       var t = visible[i];
@@ -174,8 +178,23 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
       }
     }
     try (var pass = device.createCommandEncoder().createRenderPass(() -> "noctis atlas map", color, OptionalInt.empty(), depth, OptionalDouble.empty())) {
-      // the land first, then the water over it
+      // the land first, then the models of the structures, then the water over it
       for (int w = 0; w < 2; w++) {
+        if (w == 1 && modelCount > 0) {
+          pass.setPipeline(PIPELINE);
+          RenderSystem.bindDefaultUniforms(pass);
+          for (int i = 0; i < modelCount; i++) {
+            var e = modelEntry[i];
+            pass.setUniform("DynamicTransforms", modelSlice[i]);
+            pass.setVertexBuffer(0, e.vb);
+            pass.setIndexBuffer(e.ib, VertexFormat.IndexType.INT);
+            pass.drawIndexed(0, 0, e.indexCount, 1);
+            tris += e.indexCount / 3;
+            scene.minis.triangles += e.indexCount / 3;
+            scene.minis.draws++;
+            modelEntry[i] = null;
+          }
+        }
         pass.setPipeline(w == 0 ? PIPELINE : WATER);
         RenderSystem.bindDefaultUniforms(pass);
         pass.setUniform("DynamicTransforms", transforms);
@@ -193,12 +212,53 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
       }
     }
     for (int i = 0; i < n; i++) visible[i] = null;
-    scene.animating = rising;
+    scene.animating = rising || scene.minis.pending > 0;
     scene.drawn = n;
     scene.triangles = tris;
     scene.draws += n * 2;
     scene.renders++;
     scene.drawNanos += System.nanoTime() - t0;
+  }
+
+  /** The models of this render: the mesh and the transform of each, written before the pass opens (a uniform cannot be written inside one). */
+  private final MapMinis.Entry[] modelEntry = new MapMinis.Entry[96];
+  private final com.mojang.blaze3d.buffers.GpuBufferSlice[] modelSlice = new com.mojang.blaze3d.buffers.GpuBufferSlice[96];
+  private final Matrix4f placeModel = new Matrix4f();
+  /** How far a model is lifted off the plane it stands on, blocks: enough that its faces never share a plane with the relief columns of the real structure under it. */
+  static final float LIFT = 0.45f;
+
+  /** Looks up (and builds, a few a frame) the meshes of the models the screen picked and writes their transforms. Returns how many will be drawn. */
+  private int prepareModels(Scene scene, long now) {
+    var st = scene.minis;
+    st.pending = st.drawn = st.full = st.coarse = st.block = st.triangles = st.draws = 0;
+    var layer = scene.layer;
+    if (layer == null || layer.pickN == 0) return 0;
+    var cache = scene.tiles.minis;
+    cache.frame++;
+    cache.buildsLeft = MapMinis.Cache.BUILDS_PER_RENDER;
+    float ex = MapMesh.EXAGGERATION;
+    int m = 0;
+    for (int k = 0; k < layer.pickN && m < modelEntry.length; k++) {
+      var p = layer.items[layer.pick[k]];
+      var e = cache.get(p.mini, p.turn, p.mirror, p.lod);
+      p.shown = false;
+      if (e == null) {
+        st.pending++;
+        continue;
+      }
+      if (e.vb == null || e.indexCount == 0) continue;
+      float s = p.scale();
+      placeModel.set(modelView).translate((float) p.x, (p.base + LIFT) * ex, (float) p.z).scale(s, s * ex * MiniPlace.VS, s);
+      modelSlice[m] = RenderSystem.getDynamicUniforms().writeTransform(placeModel, white, zero, identity);
+      modelEntry[m++] = e;
+      p.shown = true;
+      st.drawn++;
+      if (p.lod == MiniPick.FULL) st.full++;
+      else if (p.lod == MiniPick.COARSE) st.coarse++;
+      else st.block++;
+    }
+    st.renders++;
+    return m;
   }
 
   /** Scratch list of the tiles of one render, so nothing is allocated for it. */

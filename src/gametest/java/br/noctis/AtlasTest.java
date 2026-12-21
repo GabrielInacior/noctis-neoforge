@@ -53,6 +53,7 @@ final class AtlasTest {
       AtlasMapTest.run(test);
       AtlasPlacesTest.run();
       AtlasOptionsTest.run();
+      MinisTest.run();
     } catch (RuntimeException e) {
       check(false, "The Atlas test threw " + e);
       LOG.error("[AtlasTest] exception", e);
@@ -319,7 +320,7 @@ final class AtlasTest {
     var b2 = buf(test);
     AtlasNet.Sites.CODEC.encode(b2, sites);
     check(AtlasNet.Sites.CODEC.decode(b2).equals(sites), "The places payload survives the wire");
-    check(b2.writerIndex() < 4 + 2 * 9 + 2, "Two places cost less than " + (4 + 2 * 9 + 2) + " bytes: " + b2.writerIndex());
+    check(b2.writerIndex() < 4 + 2 * 13 + 2, "Two places cost less than " + (4 + 2 * 13 + 2) + " bytes: " + b2.writerIndex());
     var b3 = buf(test);
     AtlasNet.Found.CODEC.encode(b3, new AtlasNet.Found(keys[1], 4));
     check(AtlasNet.Found.CODEC.decode(b3).equals(new AtlasNet.Found(keys[1], 4)), "The discovery payload survives the wire");

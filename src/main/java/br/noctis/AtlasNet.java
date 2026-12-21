@@ -116,7 +116,12 @@ final class AtlasNet {
    * The discovered places as the packed longs of {@link Atlas#pack} and, for each, the faction that holds the ground plus one (0 for
    * none). {@code full} replaces the client's list, otherwise the entries are added.
    */
-  record Sites(boolean full, long[] keys, byte[] owners) implements CustomPacketPayload {
+  record Sites(boolean full, long[] keys, byte[] owners, int[] poses) implements CustomPacketPayload {
+    /** A list with no poses (every model then stands on the relief, turned north). */
+    Sites(boolean full, long[] keys, byte[] owners) {
+      this(full, keys, owners, new int[keys.length]);
+    }
+
     static final Type<Sites> TYPE = tid("atlas_sites");
     static final StreamCodec<ByteBuf, Sites> CODEC =
         StreamCodec.of(
@@ -126,6 +131,7 @@ final class AtlasNet {
               for (int i = 0; i < s.keys.length; i++) {
                 b.writeLong(s.keys[i]);
                 b.writeByte(s.owners[i]);
+                b.writeInt(i < s.poses.length ? s.poses[i] : 0);
               }
             },
             b -> {
@@ -133,21 +139,23 @@ final class AtlasNet {
               int n = Math.min(Atlas.MAX_FOUND, ByteBufCodecs.VAR_INT.decode(b));
               long[] keys = new long[n];
               byte[] owners = new byte[n];
+              int[] poses = new int[n];
               for (int i = 0; i < n; i++) {
                 keys[i] = b.readLong();
                 owners[i] = b.readByte();
+                poses[i] = b.readInt();
               }
-              return new Sites(full, keys, owners);
+              return new Sites(full, keys, owners, poses);
             });
 
     @Override
     public boolean equals(Object o) {
-      return o instanceof Sites s && s.full == full && java.util.Arrays.equals(s.keys, keys) && java.util.Arrays.equals(s.owners, owners);
+      return o instanceof Sites s && s.full == full && java.util.Arrays.equals(s.keys, keys) && java.util.Arrays.equals(s.owners, owners) && java.util.Arrays.equals(s.poses, poses);
     }
 
     @Override
     public int hashCode() {
-      return java.util.Arrays.hashCode(keys) * 31 + java.util.Arrays.hashCode(owners);
+      return (java.util.Arrays.hashCode(keys) * 31 + java.util.Arrays.hashCode(owners)) * 31 + java.util.Arrays.hashCode(poses);
     }
 
     public Type<Sites> type() {

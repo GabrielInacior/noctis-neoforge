@@ -167,8 +167,12 @@ final class AtlasServer {
     var e = AtlasData.of(s).get(p.getUUID());
     long[] keys = e == null ? new long[0] : e.found.toLongArray();
     byte[] owners = new byte[keys.length];
-    for (int i = 0; i < keys.length; i++) owners[i] = owner(s, keys[i]);
-    AtlasNet.send(p, new AtlasNet.Sites(true, keys, owners));
+    int[] poses = new int[keys.length];
+    for (int i = 0; i < keys.length; i++) {
+      owners[i] = owner(s, keys[i]);
+      poses[i] = e.poses.get(keys[i]);
+    }
+    AtlasNet.send(p, new AtlasNet.Sites(true, keys, owners, poses));
   }
 
   private static byte owner(MinecraftServer s, long key) {
@@ -315,6 +319,7 @@ final class AtlasServer {
             long key = Atlas.pack(dim, type, c.getX(), c.getZ());
             if (e.discover(key)) {
               fresh.add(key);
+              e.poses.put(key, pose(st, c.getX(), c.getZ()));
               // the registry of names agrees: the place the atlas found is discovered there too, with its title and its page in the Gazetteer
               PlaceNames.discoverAt(p, id.getNamespace() + ":" + id.getPath(), c.getX(), c.getZ());
             }
@@ -326,7 +331,7 @@ final class AtlasServer {
       any = true;
       byte owner = owner(s, key);
       AtlasNet.send(p, new AtlasNet.Found(key, owner - 1));
-      AtlasNet.send(p, new AtlasNet.Sites(false, new long[] {key}, new byte[] {owner}));
+      AtlasNet.send(p, new AtlasNet.Sites(false, new long[] {key}, new byte[] {owner}, new int[] {e.poses.get(key)}));
     }
     return any;
   }
@@ -345,9 +350,48 @@ final class AtlasServer {
     var e = data.entry(p.getUUID(), s.overworld().getGameTime());
     long key = Atlas.pack(dim, type, place.x, place.z);
     if (!e.discover(key)) return;
+    int pose = p.level() instanceof ServerLevel level && Atlas.dim(level) == dim ? poseAt(level, place.sid, place.x, place.z) : MiniPose.NONE;
+    e.poses.put(key, pose);
     data.setDirty();
     byte owner = owner(s, key);
-    AtlasNet.send(p, new AtlasNet.Sites(false, new long[] {key}, new byte[] {owner}));
+    AtlasNet.send(p, new AtlasNet.Sites(false, new long[] {key}, new byte[] {owner}, new int[] {pose}));
+  }
+
+  /**
+   * How the structure of a start stands, for the model on the map: the turn of its first jigsaw piece, where that piece's centre is from the centre of the structure's
+   * box (the key of the place) and the world height of the piece's lowest layer. {@link MiniPose#NONE} for a start with no jigsaw piece (the model then stands on the relief).
+   */
+  static int pose(net.minecraft.world.level.levelgen.structure.StructureStart st, int keyX, int keyZ) {
+    for (var piece : st.getPieces()) {
+      if (!(piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe)) continue;
+      var box = pe.getBoundingBox();
+      var c = box.getCenter();
+      return MiniPose.pack(pe.getRotation().ordinal(), false, c.getX() - keyX, c.getZ() - keyZ, box.minY());
+    }
+    return MiniPose.NONE;
+  }
+
+  /** The pose of the structure with this id whose box holds the point, read from its chunk when that chunk is loaded; {@link MiniPose#NONE} when it is not. */
+  static int poseAt(ServerLevel level, String sid, int x, int z) {
+    var chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+    if (chunk == null) return MiniPose.NONE;
+    var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+    for (var en : chunk.getAllStarts().entrySet()) {
+      var id = registry.getKey(en.getKey());
+      var st = en.getValue();
+      if (id == null || !sid.equals(id.getNamespace() + ":" + id.getPath()) || st == null || !st.isValid()) continue;
+      var box = st.getBoundingBox();
+      if (x < box.minX() - 8 || x > box.maxX() + 8 || z < box.minZ() - 8 || z > box.maxZ() + 8) continue;
+      var c = box.getCenter();
+      int pose = pose(st, c.getX(), c.getZ());
+      return pose == MiniPose.NONE ? MiniPose.NONE : rebase(pose, c.getX() - x, c.getZ() - z);
+    }
+    return MiniPose.NONE;
+  }
+
+  /** The same pose measured from another reference point: the offset gains the shift between the two (the key of a named place is its settlement centre, not the box centre). */
+  static int rebase(int pose, int dx, int dz) {
+    return MiniPose.pack(MiniPose.turn(pose), MiniPose.mirror(pose), MiniPose.ox(pose) + dx, MiniPose.oz(pose) + dz, MiniPose.y0(pose));
   }
 
   /** Whether a point is inside a box grown by the discovery radius sideways and by 64 blocks up and down. */
