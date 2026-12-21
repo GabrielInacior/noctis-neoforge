@@ -1,5 +1,5 @@
 # Changelog
-
+
 
 
 ## Might: the power fantasy and the world rebalance (20/12/2026, branch wt/might)
