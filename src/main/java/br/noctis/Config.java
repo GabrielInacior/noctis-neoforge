@@ -102,8 +102,43 @@ final class Config {
   static final ModConfigSpec.BooleanValue MIGHT_THREAT =
       B.comment("A word under the crosshair telling how a creature compares with you (weaker, even, stronger, far stronger). The server skips the scan of the creature in sight when its copy of this switch is off.")
           .define("mightThreat", true);
+  static final ModConfigSpec.BooleanValue SPELL_SHAKE =
+      B.comment(
+              "Screen shake and a field-of-view kick when a big spell lands (client side only, docs/POWERS.md).",
+              "Set false for none at all.")
+          .define("spellShake", true);
+
+  static final ModConfigSpec.DoubleValue SPELL_SHAKE_SCALE =
+      B.comment("How strong the spell shake is, from 0 (none) to 1.5. 1.0 is the designed strength.")
+          .defineInRange("spellShakeScale", 1.0, 0.0, 1.5);
+
+  static final ModConfigSpec.BooleanValue SPELL_PVP =
+      B.comment(
+              "Whether spells may hurt other players (docs/POWERS.md 1.1). Off by default: spells never hurt another player.",
+              "When true, a spell hurts a player only if both players are flagged duellists (Spellcraft.duel) and vanilla PvP allows it.")
+          .define("spellPvp", false);
 
   static final ModConfigSpec SPEC = B.build();
+
+  /** Test seam for the GameTest: a non-null value replaces the config. */
+  static volatile Boolean spellPvpTest;
+
+  static boolean spellPvp() {
+    if (spellPvpTest != null) return spellPvpTest;
+    try {
+      return SPELL_PVP.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
+    }
+  }
+
+  static double spellShake() {
+    try {
+      return SPELL_SHAKE.get() ? SPELL_SHAKE_SCALE.get() : 0;
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
 
   static double spacing() {
     try {

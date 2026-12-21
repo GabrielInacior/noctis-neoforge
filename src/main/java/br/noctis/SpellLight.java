@@ -38,6 +38,10 @@ final class SpellLight {
   static void accept(SpellCue c) {
     var l = Minecraft.getInstance().level;
     if (l == null) return;
+    if (c.style() == SpellCue.Style.KICK) {
+      SpellShake.accept(c);
+      return;
+    }
     if (active.size() >= 40) active.removeFirst();
     active.addLast(new SpellLight(l, c));
   }

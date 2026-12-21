@@ -111,6 +111,7 @@ public class Noctis {
     Arts.init();
     Bloodline.init();
     Might.init();
+    Spellcraft.powerHook = Might::spellMult; // spells, arts and powers grow with the Power Level (docs/MIGHT.md, docs/POWERS.md)
     Armory.init();
     Spoils.init();
     Trinkets.init();

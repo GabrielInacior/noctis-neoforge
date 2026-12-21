@@ -93,6 +93,7 @@ final class Showcase {
     else if (mode.equals("hud")) hud(mc, time);
     else if (mode.equals("forms")) forms(mc, time);
     else if (mode.equals("formcheck")) FormShowcase.tick(mc, time);
+    else if (mode.equals("spells")) SpellShowcase.tick(mc, time);
     else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
     else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);

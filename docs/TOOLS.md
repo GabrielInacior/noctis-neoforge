@@ -1159,3 +1159,11 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 ### Blood Web layout (`tools/web_layout.py`, 20/12/2026)
 
 `python tools/web_layout.py` writes `src/main/resources/data/noctis/web/layout.json` (node kind, spoke, ring, position, theme stats, links) and `docs/gallery/web_layout.png`, and prints the faults it checks (overlap gap under 3, a link passing through a node, a node with no path to the Origin; expected 0). `Web.java` reads the JSON at start-up and gives each node its gate by ring and kind; `WebLayout.java` still limits the size of the screen. Edit the constants at the top of the script (`CORE`, `SPAN`, `HUB`, `TALENTS`, `POWERS`, `SEAL_GATE`), regenerate, run `python tools/web_audit.py` on a fresh GameTest dump. Keep the gate function in `Web.gateOf` and `gate_of` in the script identical.
+
+## Spells (`tools/spell_table.py`, `tools/i18n_spells_pt.py`, 20/12/2026)
+
+- `python tools/spell_table.py [--flags] [--write]` reads the 156 bloodline arts from the `Spellcraft` grammar and prints a table with damage per energy and flags (cheap area damage, very long cooldown, and so on). `--write` fills the block between `<!-- ARTS:BEGIN -->` and `<!-- ARTS:END -->` in [POWERS](POWERS.md).
+- `python tools/spell_table.py --innate` prints the damage table of the 15 innate powers at power 1.0, 1.5 and 3.0 (the numbers live in the tool and are checked against `Innate.java`; update both when a power changes).
+- `python tools/i18n_spells_pt.py` merges the pt_br text of the 15 innate power descriptions; run it after `tools/i18n.py`.
+- Preview capture of the spells: copy `run/options.txt` from the main tree, then `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=spells`. Shots land in `run/screenshots/showcase_spells_*.png` (night, husks in front, three frames per art: pick the visual peak by eye); `NOCTIS_SPELLS=arts` skips the fifteen powers. `python tools/spell_sheet.py run/screenshots docs/gallery/spells-arts-a.png "Blood Bolt=showcase_spells_art_blood_bolt_f6" ...` builds a labelled, quantised contact sheet (PNG under 600 KB). The scene is in `src/preview` and never enters the jar.
+- `./gradlew.bat runGameTestServer -PnoctisSpellOnly` runs only `SpellTest` (about 1.5 minutes instead of 5 to 11).

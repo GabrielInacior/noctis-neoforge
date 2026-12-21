@@ -36,7 +36,7 @@ An unprotected vampire in the bright Overworld ignites under open sky outside ra
 
 Every kill earns Blood XP in proportion to the victim's health, and Blood XP raises your Blood Level up to 100. Each level gives 1 point for the Blood Web and every second level gives one more. Each tree has 12 passive nodes and 8 art nodes. Select a node, check its prerequisites and press Learn. Respec needs two clicks, clears the build and preserves your Blood Level. Its cooldown is 60 seconds. Wait until form cooldown ends first.
 
-Open R and click a slot or press its number. The first art is innate. Learn slots 2 and 3 independently. Slots 4 and 5 branch from 2 and 3 respectively. Four mastery nodes shorten their individual cooldowns. Area arts look for up to 16 monsters with line of sight and exclude friendly guards. They do not target other players.
+Open R and click a slot or press its number. The first art is innate. Learn slots 2 and 3 independently. Slots 4 and 5 branch from 2 and 3 respectively. Four mastery nodes shorten their individual cooldowns. Every art and power casts with nothing in sight and still does its work where you aim. Area arts hit up to 24 foes, nearest first, and never hurt friendly guards, pets, your thralls, townsfolk or other players (see [POWERS](POWERS.md)).
 
 | Slot | Vampire | Werewolf | Hunter | Base cost | Cooldown |
 |---|---|---|---|---:|---:|

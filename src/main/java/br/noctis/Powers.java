@@ -7,7 +7,6 @@ import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
-import net.minecraft.world.entity.monster.Monster;
 
 final class Powers {
   static final String[][] NAMES = {
@@ -19,25 +18,25 @@ final class Powers {
   static final String[][] INFO = {
     {},
     {
-      T.n("Drain 4 HP from nearby monsters. Heal up to 6 HP."),
-      T.n("Surge ahead with slow falling and speed."),
-      T.n("Weaken and slow nearby monsters."),
-      T.n("Gain absorption and regeneration for 8s."),
-      T.n("Drain 10 HP from monsters in a wide circle. Heal up to 10 HP.")
+      T.n("A crest of blood sweeps 13 blocks, piercing everything for 9 damage and leaving it bleeding. Heal 1.5 per foe."),
+      T.n("Dash 9 blocks through shadow, cutting everything in your path for 8 damage. Untouchable for a moment."),
+      T.n("A pool of shadow where you aim for 7s: foes inside are weakened, slowed and shrouded. Blood and shadow hit the shrouded for 40% more."),
+      T.n("A shell of blood for 8s: absorption, regeneration and 15% lifesteal, and a pulse that throws back what touches you."),
+      T.n("Souls rise in a wide circle, then tear free for 12 damage each. Heal, gain absorption and 3 energy per kill.")
     },
     {
-      T.n("Howl for 6 damage and repel nearby monsters."),
-      T.n("Leap forward and gain Strength II for 4s."),
-      T.n("Freeze nearby monsters in place for 5s."),
-      T.n("Gain Resistance II and regeneration for 8s."),
-      T.n("Slam the ground for 14 damage and throw monsters skyward.")
+      T.n("A cone of sound for 7 damage that hurls monsters back, weakens them and makes them flee."),
+      T.n("Leap to where you aim and land in a shockwave for 9 damage. Strength II for 4s."),
+      T.n("A roar of winter within 8 blocks: 5 damage and a deep freeze. Frozen foes shatter under heavy blows."),
+      T.n("Fur like iron for 8s: Resistance II, a ward, thorns and no knockback."),
+      T.n("Mark the ground, then split it with three widening shocks, 10 to 14 damage by ring, that throw monsters skyward.")
     },
     {
-      T.n("Deal 5 damage and set nearby monsters ablaze."),
-      T.n("Bound forward with speed and brief resistance."),
-      T.n("Reveal and weaken nearby monsters for 12s."),
-      T.n("Gain regeneration II and resistance for 8s."),
-      T.n("Brand nearby monsters with light and deal 12 damage.")
+      T.n("Hurl a ball of sunlight that bursts in holy fire for 8 damage, doubled against the undead."),
+      T.n("Step through the air to where you aim, leaving a silver snare that bursts for 8 damage."),
+      T.n("A sweep of lantern light reveals, weakens and marks every monster within 14 blocks. Night vision for you."),
+      T.n("Hallow the ground for 8s: you and your allies mend inside it, and the unholy burn."),
+      T.n("Draw a seal where you aim: a pillar of light falls on it for 17 damage and leaves the ground burning.")
     }
   };
   static final int[] COST = {10, 12, 15, 20, 32}, CD = {5, 7, 13, 22, 30};
@@ -111,24 +110,7 @@ final class Powers {
       return;
     }
     var l = p.level();
-    double r = (i == 4 ? 9 : i == 2 ? 8 : 5) + (has(t, 14) ? 2 : 0) + Bloodline.artReach(p);
-    var targets =
-        l.getEntitiesOfClass(
-            Monster.class,
-            p.getBoundingBox().inflate(r),
-            m ->
-                (Sovereigns.boss(m) > 0
-                        || Clans.faction(m) == 0
-                        || !Clans.friendly(Clans.faction(m), p))
-                    && m.isAlive()
-                    && m.distanceToSqr(p) <= r * r
-                    && p.hasLineOfSight(m));
-    targets.sort(Comparator.comparingDouble(m -> m.distanceToSqr(p)));
-    if (targets.size() > 16) targets = targets.subList(0, 16);
-    if (i % 2 == 0 && targets.isEmpty()) {
-      say(p, T.tr("§7No monsters in sight."));
-      return;
-    }
+    // No target is needed: every power is a wave, dash, leap, ground spell or ward that works wherever it is cast.
     gain(p, -price);
     data(p).putLong("lock", now(p) + 10);
     data(p).putLong("cast" + i, now(p) + Math.round(20 * cooldown(t, i) * Web.cooldown(p)));
@@ -142,51 +124,7 @@ final class Powers {
         SoundSource.PLAYERS,
         .65f,
         1.3f - i * .11f);
-    if (i == 1) {
-      var v = p.getLookAngle();
-      p.push(v.x * 1.15, f == 2 ? .72 : .35, v.z * 1.15);
-      p.hurtMarked = true;
-      buff(p, SLOW_FALLING, 70, 0);
-      buff(p, SPEED, 80, 1);
-      if (f == 2) buff(p, STRENGTH, 80, 1);
-      if (f == 3) buff(p, RESISTANCE, 80, 0);
-    } else if (i == 3) {
-      buff(p, REGENERATION, 160, f == 3 ? 1 : 0);
-      buff(p, f == 1 ? ABSORPTION : RESISTANCE, 160, f == 3 ? 0 : 1);
-    } else {
-      int hits = 0;
-      for (var m : targets) {
-        if (i == 2) {
-          if (f == 3) buff(m, GLOWING, 240, 0);
-          if (f != 2) buff(m, WEAKNESS, f == 3 ? 240 : 120, 1);
-          if (f != 3) buff(m, SLOWNESS, 100, f == 2 ? 6 : 2);
-        } else if (m.hurtServer(
-            l,
-            p.damageSources().playerAttack(p),
-            i == 0 ? new int[] {0, 4, 6, 5}[f] : new int[] {0, 10, 14, 12}[f])) {
-          hits++;
-          if (f == 2) {
-            var v = m.position().subtract(p.position()).normalize();
-            m.push(v.x * .8, i == 0 ? .25 : .8, v.z * .8);
-          }
-          if (f == 3) {
-            m.igniteForSeconds(i == 0 ? 3 : 6);
-            if (i == 4) buff(m, GLOWING, 120, 0);
-          }
-        }
-        l.sendParticles(
-            f == 1 ? ParticleTypes.WITCH : f == 2 ? ParticleTypes.SNOWFLAKE : ParticleTypes.END_ROD,
-            m.getX(),
-            m.getEyeY(),
-            m.getZ(),
-            12,
-            .35,
-            .5,
-            .35,
-            .06);
-      }
-      if (f == 1 && hits > 0) p.heal(Math.min(i == 0 ? 6 : 10, hits * (i == 0 ? 2 : 4)));
-    }
+    var targets = Innate.cast(p, f, i, t);
     SpellCue.pact(p,f,i==4?SpellCue.Style.CROWN:SpellCue.Style.SIGIL);
     PactFx.power(p, f, i, targets);
     say(p, T.tr("§6✦ %s", T.tr(NAMES[f][i])));

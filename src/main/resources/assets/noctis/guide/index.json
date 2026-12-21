@@ -724,6 +724,17 @@
      ]
     },
     {
+     "id": "spell_craft",
+     "icon": "calice",
+     "title": "Spells Anywhere",
+     "summary": "Every art and power casts with nothing in sight; how they grow, combine and shake the screen.",
+     "see": [
+      "art_casting",
+      "art_library",
+      "mastery"
+     ]
+    },
+    {
      "id": "art_library",
      "icon": "grimorio",
      "title": "The Art Library",

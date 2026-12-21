@@ -47,6 +47,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Place names](docs/PLACE_NAMES.md): a proper name for every village, castle, camp, dungeon and ruin, fixed per world, in seven voices, with discovery titles, a Gazetteer book and the API the atlas reads.
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
+- [Powers and spells](docs/POWERS.md): the 15 innate powers, the 39 pact arts, the 156 bloodline arts, the damage method, combos and what happens with no target.
 - [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.
 - [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.
 - [Might: the power fantasy](docs/MIGHT.md): the turn jump, growth, the Power Level, the world rebalance and the spell hook.

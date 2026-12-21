@@ -20,7 +20,9 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
     GATE,
     SHARDS,
     SWEEP,
-    SIGIL
+    SIGIL,
+    /** Not a drawing: a camera kick. color = ticks, radius = strength, start = the centre. Appended last so the wire order of the others stays. */
+    KICK
   }
 
   static final Type<SpellCue> TYPE =
@@ -66,6 +68,7 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
   }
 
   static void send(ServerPlayer p, SpellCue c) {
+    if (!SpellKit.cue()) return; // the per-tick cue budget
     if (p.connection == null || !p.connection.hasChannel(TYPE)) return;
     for (var watcher : p.level().players()) {
       if (watcher.connection != null

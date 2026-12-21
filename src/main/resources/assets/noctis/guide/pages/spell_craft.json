@@ -1,0 +1,80 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "There is no \"no target\" any more. Cast whenever you like: the spell goes where you point and does something there."
+  },
+  {
+   "t": "h",
+   "text": "With nothing in sight"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A bolt or beam flies to the first wall or its full range and bursts there, hurting whatever stands close.",
+    "A close single-target art lunges forward and rakes what is in reach. A far one flies to the crosshair or leaves a rune on the ground that springs on the first foe to step in.",
+    "Waves, dashes, leaps, wards, circles and pillars never needed a target: they land where you aim.",
+    "If a creature is near the crosshair, the spell finds it: aim assist picks the foe closest to your line of sight, within about seven degrees."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Power and combos"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Spell damage grows with the Art Power of your [[web_overview|Blood Web]] and with the strength you gain as you rise. Mastery adds its own bonus. Armour blunts claws and silver by half; magic ignores it. Spells never hurt other players.",
+    "Holy hits the undead and vampires twice as hard; silver hits vampires and werewolves half again as hard."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Mark",
+    "Made by",
+    "Detonated by",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Bleeding",
+     "Blood Tide, Rend, blood arts",
+     "Fire or holy",
+     "+30% and a burn"
+    ],
+    [
+     "Frozen",
+     "Frost Roar, roots, nets",
+     "Heavy, storm, silver or arcane",
+     "+35%, the ice shatters"
+    ],
+    [
+     "Shrouded",
+     "Gloom",
+     "Blood or shadow",
+     "+40%, the shroud is spent"
+    ],
+    [
+     "Marked",
+     "Hunter's Mark, Inquest, Hex",
+     "Anything",
+     "=+30%"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Screen shake"
+  },
+  {
+   "t": "p",
+   "text": "Big spells shake the screen and kick the field of view for players near them. Turn it off or soften it with `spellShake` and `spellShakeScale` in `config/noctis-common.toml`."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Soul Harvest, Moonquake and Judgment wind up before they strike: a seal on the ground shows where and how far. Step out of one, or into it."
+  }
+ ]
+}
