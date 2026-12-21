@@ -1185,11 +1185,12 @@ def write_structure(sid, spec, G):
     # every piece must fit inside the reach: core centre 24, two rings of 49, the outer ring OUTER_D deep
     reach = (CELL * 2 + OUTER_D - 1 - C) if ring == 2 else (CELL * 2 - 1 - C)
     assert reach <= md, (sid, reach, md)
-    put_json(W / 'structure' / (sid + '.json'), {
+    import grounding as GR  # noqa: E402  (phase 10: a regenerated settlement keeps its grounding and its water setting; phase 9 lost vesper_castle's)
+    put_json(W / 'structure' / (sid + '.json'), GR.ground_json({
         'type': 'minecraft:jigsaw', 'biomes': '#noctis:has_structure/' + sid,
         'max_distance_from_center': md, 'size': 6, 'spawn_overrides': {}, 'start_pool': n(sid),
         'step': 'surface_structures', 'terrain_adaptation': spec.get('terrain', 'beard_box'), 'use_expansion_hack': False,
-        'start_height': {'absolute': -1 - G}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG'})
+        'start_height': {'absolute': -1 - G}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG'}, sid))
 
 
 # ================================================================ big buildings

@@ -756,11 +756,18 @@ class Kit:
         uniq = list(dict.fromkeys(kinds))
         placed = 0
         sts = [k[8:] for k in uniq if k.startswith('station:')]
-        uniq = [k for k in uniq if not k.startswith('station:')]
+        ats = [k[3:] for k in uniq if k.startswith('at:')]                # phase 10: 'at:<station>:<fx>:<fz>:<rot>' puts a station at a fraction of the room (0..1 across x and z)
+        uniq = [k for k in uniq if not k.startswith('station:') and not k.startswith('at:')]
         if s.open_air(z):
             return s._open_rows(z, uniq, pitch, inset, limit, rng)
         if sts:           # phase 9: composed work stations in the middle band of the room (tools/stations.py)
             placed += s.stations(z, sts, seed=seed)
+        if ats:
+            import stations as ST
+            for a in ats:
+                nm, fx, fz, rr = a.split(':')
+                if ST.place_at(z, nm, z.x1 + int(round(float(fx) * (z.x2 - z.x1))), z.z1 + int(round(float(fz) * (z.z2 - z.z1))), int(rr), search=2):
+                    placed += 1
         if 'bedroll' in uniq:
             placed += s.bed_rows(z, pitch=3, limit=limit)
         seats = [k for k in uniq if k in SEAT_KINDS]

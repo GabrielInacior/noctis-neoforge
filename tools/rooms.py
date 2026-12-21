@@ -873,8 +873,13 @@ def armory(z):
 #   mid      what stands on the centre line of the sleeping part (a dummy, a brazier row), None = nothing
 BARRACKS = dict(
     # phase 9: the 25-cell hall of the gladiators has a training ground down the middle (drill lines, a fire pit, a whetstone, a double rack) instead of a line of dummies
+    # phase 10: the hall has a plan of its own (`layout`: station, across, along from the far wall, extra quarter turns): two drill lines at the far end with their benches, a rack row on each
+    # side behind them, the fire pit the gladiators sit round in the middle, a whetstone and a wash line, and a rack or armour stand on the wall between each two beds (`gap`)
     bone_colosseum=dict(bed=None, mess=(1, 6), end=['weapon_rack', 'dawn_armour_stand', 'weapon_rack', ('v', 'barrel|facing=up')], mid=None, trunk=True,
-                        stations=['drill', 'whet', 'rack_row', 'arming', 'drill', 'fire_pit'], station_pitch=(7, 5)),
+                        gap=['weapon_rack', 'dawn_armour_stand'], yard=(-7, 7, 2, 8, 'sand'),
+                        layout=[('drill', -4, 3, 0), ('drill', 4, 3, 0), ('rack_row', -5, 10, 0), ('rack_row', 5, 10, 0), ('fire_pit', 0, 14, 0),
+                                ('whet', -7, 14, 0), ('wash', 5, 14, 0), ('arming', -5, 18, 0), ('arming', 5, 18, 0)],
+                        lights=[(-4, 5), (4, 5), (-5, 10), (5, 10), (0, 14), (-5, 18), (5, 18)]),
     glacial_catacombs=dict(bed='frost_fur_pallet', mess=(1, 5), end=['frost_pelt_rack', 'frost_drying_rack', 'frost_pelt_rack'], hearth='frost_hearth', trunk=False),
     sunken_catacombs=dict(bed=None, mess=None, end=['street_crate_stack', ('v', 'barrel|facing=up'), 'street_sack_pile', 'vesper_wardrobe'], mid='skull_candles', trunk=True),
     witchfinder_spire=dict(bed='dawn_bunk_bed', mess=(2, 4), end=['dawn_rifle_rack', 'dawn_notice_board', 'weapon_rack', 'dawn_armour_stand'], trunk=False),
@@ -911,6 +916,7 @@ def barracks(z, beds=None):
     trunk_name = {'vesper': 'vesper_trunk', 'dawn': 'dawn_trunk', 'frost': 'frost_trunk'}.get(z.style, 'dawn_trunk')
     beds = beds or max(8, 2 * (span // 3))
     placed = 0
+    bed_at = {d: [] for d in sides}
     for d in sides:
         e = z.edge(d, 0)
         i = 1
@@ -928,10 +934,21 @@ def barracks(z, beds=None):
                     z.piece(tx, tz, trunk_name, OPP[d], access=z.ahead(tx, tz, OPP[d]))
             if ok:
                 placed += 1
+                bed_at[d].append(i)
                 i += 3
             else:
                 i += 1
     z.plan.occ -= reserved
+    gap = [g for g in (V.get('gap') or []) if have(g)]
+    if gap:                                                  # phase 10: on the wall between two beds, what a soldier keeps at hand (a weapon rack, an armour stand)
+        k = 0
+        for d in sides:
+            e = z.edge(d, 0)
+            for i in bed_at[d]:
+                if i + 1 < len(e) - 1:
+                    gx, gz = e[i + 1]
+                    if z.piece(gx, gz, gap[k % len(gap)], OPP[d], access=z.ahead(gx, gz, OPP[d])):
+                        k += 1
     cx, cz = z.center()
     # the mess: tables run along the long axis in the reserved end, side by side, with chairs on both long sides and a chair at each head
     if mess_n:
@@ -952,7 +969,27 @@ def barracks(z, beds=None):
     # the short wall opposite the mess: the dungeon's own props (racks and barrels for soldiers, shelves and candles for monks)
     end_seq = V.get('end') or [z.P['weapon_rack'], ('v', 'barrel|facing=up'), z.P['armour'] if have(z.P['armour']) else z.P['weapon_rack']]
     bays(z, other_end, [x for x in end_seq if isinstance(x, tuple) or have(x)], pitch=3, start=1)
-    if V.get('stations'):
+    if V.get('layout'):
+        # a hall with a plan: every station named with its place, measured from the middle of the far wall (across, along)
+        import stations as ST
+        ex, ez = z.edge(other_end, 0)[len(z.edge(other_end, 0)) // 2]
+        base_rot = {'north': 0, 'south': 2, 'west': 3, 'east': 1}[other_end]
+        if V.get('yard'):
+            ua, ub, va, vb, blk = V['yard']
+            fr = ST.rot_xy
+            cells = []
+            for u in range(ua, ub + 1):
+                for v in range(va, vb + 1):
+                    du, dv = fr(u, v, base_rot)
+                    cells.append((ex + du, ez + dv))
+            floor_inlay(z, cells, blk)
+        for name, u, v, rr in V['layout']:
+            du, dv = ST.rot_xy(u, v, base_rot)
+            ST.place_at(z, name, ex + du, ez + dv, (base_rot + rr) % 4, search=1)
+        for u, v in V.get('lights', []):
+            du, dv = ST.rot_xy(u, v, base_rot)
+            hang_light(z, ex + du, ez + dv)
+    elif V.get('stations'):
         # the middle of a wide hall is its working floor (tools/stations.py): the strip between the beds' feet, clear of the mess end and of the end wall's bays
         lo0, hi0 = (z.x1, z.x2) if ax == 'x' else (z.z1, z.z2)
         at_start = mess_end in ('west', 'north')
@@ -1456,6 +1493,9 @@ def surgery(z):
     return z
 
 
+STATION_ROOMS = {'restraint_room'}      # phase 10: the restraint room of the asylum is laid out with composed stations, not with a line of lone racks
+
+
 def torture_chamber(z):
     """Racks and iron maidens in bays on the long walls with chained prisoners between them, a brazier with irons in the middle, an interrogator's
     table and chair by the door, blood pools beneath the racks."""
@@ -1468,7 +1508,7 @@ def torture_chamber(z):
     table_set(z, cx + 2, cz + 2, ax, 3, chairs=True)
     cross = (z.z2 - z.z1) if ax == 'x' else (z.x2 - z.x1)
     span = (z.x2 - z.x1) if ax == 'x' else (z.z2 - z.z1)
-    if cross >= 14:   # an inner line of instruments and blood stains between the bay rows and the middle
+    if cross >= 14 and z.kind not in STATION_ROOMS:   # an inner line of instruments and blood stains between the bay rows and the middle (rooms with a station plan have stations there instead)
         for off in (-5, 5):
             for j, k in enumerate(range(3, span - 3, 5)):
                 x, zz = (z.x1 + k, cz + off) if ax == 'x' else (cx + off, z.z1 + k)

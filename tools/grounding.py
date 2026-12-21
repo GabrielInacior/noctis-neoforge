@@ -45,6 +45,10 @@ LIMITS = {
 DRY = {'pack_camp', 'moon_shrine', 'wolf_den', 'moonhowl_circle', 'thornhide_grove', 'ashen_warren', 'ashen_warcamp', 'penitent_monastery',
        'blood_ossuary', 'blood_font', 'vampire_graveyard'}
 DEFAULT = dict(max_fill=14, max_cut=12, max_wet=60, pad=6, depth=40, quantile=0.5)
+# Surface structures that keep a vanilla beard on purpose (absolute height in the Nether, the End or the sea). `--check` fails on any other beard, so a generator
+# that writes a plain `minecraft:jigsaw` for a surface settlement (tools/towns.py did, and vesper_castle lost its grounding in phase 9) cannot pass unnoticed.
+BEARD_KEPT = {'basalt_prison', 'blood_citadel', 'bone_basilica', 'cinder_forge', 'hunters_last_stand', 'nyx_sanctum', 'sunken_cathedral',
+              'vesper_blood_shrine', 'vharn_citadel', 'void_observatory'}
 
 
 def convertible(d):
@@ -70,6 +74,15 @@ def convert(d, name):
     return out
 
 
+def ground_json(d, name):
+    """The JSON a generator should write for a surface jigsaw: grounded with the limits of `name` and the water setting of tools/waterproof.py.
+    Anything that is not a convertible surface jigsaw comes back unchanged (it only gets the waterproof field). tools/towns.py calls this when it writes a settlement."""
+    out = convert(d, name) if convertible(d) else dict(d)
+    if name not in {'bjorn_longship', 'ferry_landing', 'drowned_abbey', 'sunken_cathedral'}:
+        out['liquid_settings'] = 'ignore_waterlogging'
+    return out
+
+
 def main():
     dry = '--dry' in sys.argv
     check = '--check' in sys.argv
@@ -83,6 +96,8 @@ def main():
             if f.stem in DRY:
                 g['dry'] = True
             if d['ground'] != g or d.get('terrain_adaptation') != 'none':
+                if check:
+                    bad.append(f.stem + ' (ground limits differ from LIMITS)')
                 d['ground'] = g
                 d['terrain_adaptation'] = 'none'
                 if not dry and not check:
@@ -99,13 +114,15 @@ def main():
             g = nd['ground']
             rows.append((f.stem, 'converted', g['layer'], g['max_fill'], g['max_cut'], g['max_wet']))
         elif d.get('terrain_adaptation') in BEARDS:
+            if f.stem not in BEARD_KEPT:
+                bad.append(f.stem + ' (beard on a structure that is not in BEARD_KEPT)')
             rows.append((f.stem, 'beard kept (' + ('absolute height' if d.get('project_start_to_heightmap') is None else str(d.get('project_start_to_heightmap'))) + ')', 0, 0, 0, 0))
     for r in rows:
         print('%-24s %-34s layer %3d fill %2d cut %2d wet %2d' % r)
     print(len(rows), 'listed,', changed, 'changed')
     if check:
         if bad:
-            print('FAIL: surface structures still on a terrain beard:', ', '.join(bad))
+            print('FAIL: surface structures not grounded (run tools/grounding.py, or add the id to BEARD_KEPT):', ', '.join(bad))
             sys.exit(1)
         print('ok: no surface structure uses a terrain beard')
 
