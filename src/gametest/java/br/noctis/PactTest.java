@@ -519,6 +519,7 @@ public final class PactTest {
     GuideTest.run(test, p);
     TabsTest.run(test);
     FormStatsTest.run(test);
+    MightTest.run(test);
     LessonsTest.run(test);
     RichLootTest.run(test);
     BookLootTest.run(test);
@@ -1002,7 +1003,8 @@ public final class PactTest {
         fiend.setTarget(p);
         fiend.trickClock = 200;
         for (int t = 0; t < 40; t++) fiend.tick();
-        test.assertTrue(fiend.getMaxHealth() == Fiends.KINDS[k].maxHealth(), "Fiend health " + k);
+        // the attribute stops at 1024 (the rest is virtual health, Might.setHealth) and the natives rise with a bound player near (Might.zoneBody)
+        test.assertTrue(fiend.getMaxHealth() >= Math.min(1024, Fiends.KINDS[k].maxHealth()) - .01 && fiend.getMaxHealth() <= 1024, "Fiend health " + k + ": " + fiend.getMaxHealth());
         fiend.kill(realm);
       }
       // Every summoning art raises its own ally: bound to the caster, harmless to them, gone when the art ends.

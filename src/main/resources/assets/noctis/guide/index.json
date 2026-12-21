@@ -567,6 +567,17 @@
      ]
     },
     {
+     "id": "power_level",
+     "icon": "blood_vial",
+     "title": "Power Level and Might",
+     "summary": "Binding to a pact makes you much stronger than a mortal; every Blood Level and every Web point makes you stronger still. The Power Level is the number that reads it.",
+     "see": [
+      "blood_level",
+      "web_overview",
+      "hud"
+     ]
+    },
+    {
      "id": "stage_1",
      "icon": "initiate_vesper_helmet",
      "title": "Stage 1: The First Night",

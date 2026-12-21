@@ -62,6 +62,8 @@ public class NoctisClient {
     bus.addListener(this::hud);
     bus.addListener(DialogueClient::hud);
     bus.addListener(NemesisClient::hud);
+    bus.addListener(MightClient::hud);
+    MightClient.init();
     bus.addListener(NemesisClient::modifiers);
     NemesisClient.init();
     bus.addListener(Appearance::layers);
@@ -164,6 +166,7 @@ public class NoctisClient {
     e.register(Guide.Sync.TYPE, (msg, ctx) -> Guide.progress = msg);
     DialogueClient.register(e);
     NemesisClient.register(e);
+    MightClient.register(e);
   }
 
   static void receive(Ledger msg) {

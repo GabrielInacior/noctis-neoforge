@@ -49,6 +49,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
 - [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.
 - [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.
+- [Might: the power fantasy](docs/MIGHT.md): the turn jump, growth, the Power Level, the world rebalance and the spell hook.
 - [Polish pass](docs/POLISH.md) and the [gaps audit](docs/GAPS.md).
 - [Screenshot gallery](docs/GALLERY.md), which separates natural terrain generation from staged previews.
 - [Build and authoring tools](docs/TOOLS.md): Java, Python, Blockbench and preview runs.

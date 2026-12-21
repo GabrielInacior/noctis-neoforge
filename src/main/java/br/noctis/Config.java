@@ -91,6 +91,18 @@ final class Config {
   static final ModConfigSpec.BooleanValue MENU_MUSIC =
       B.comment("Play the Noctis theme on the title screen instead of the Minecraft menu music.").define("menuMusic", true);
 
+  static final ModConfigSpec.BooleanValue MIGHT_AURA =
+      B.comment("Power aura: a few soft particles around a bound player from the second Power Level tier (docs/MIGHT.md). Client side; at most 15 particles a second (tier 1: 2.5, tier 2: 3.3, tiers 3 and 4: 10, tier 5: 15 plus a glow every two seconds).")
+          .define("mightAura", true);
+
+  static final ModConfigSpec.BooleanValue MIGHT_HUD =
+      B.comment("A small Power Level readout under the hearts and the level-up flash. Client side.")
+          .define("mightHud", true);
+
+  static final ModConfigSpec.BooleanValue MIGHT_THREAT =
+      B.comment("A word under the crosshair telling how a creature compares with you (weaker, even, stronger, far stronger). The server skips the scan of the creature in sight when its copy of this switch is off.")
+          .define("mightThreat", true);
+
   static final ModConfigSpec SPEC = B.build();
 
   static double spacing() {
@@ -210,6 +222,30 @@ final class Config {
       return QUEST_XP.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 1.0;
+    }
+  }
+
+  static boolean mightAura() {
+    try {
+      return MIGHT_AURA.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean mightHud() {
+    try {
+      return MIGHT_HUD.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean mightThreat() {
+    try {
+      return MIGHT_THREAT.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
     }
   }
 }

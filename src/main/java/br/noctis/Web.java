@@ -521,7 +521,7 @@ final class Web {
    * cheap trial again and again is for the drops and never for levels.
    */
   static void kill(ServerPlayer p, LivingEntity victim) {
-    double xp = Math.max(3, victim.getMaxHealth() / 2);
+    double xp = Math.max(3, Might.xpHealth(victim) / 2);
     int key = bossKey(victim);
     if (key >= 0) {
       xp = need(level(p)) * BOSS_SHARE;
@@ -733,10 +733,10 @@ final class Web {
     boolean art = data(p).getLongOr("artcast", -1) == now(p);
     if (art) amount *= 1 + stat(p, Stat.ART_POWER) / 100;
     else if (ranged) amount *= 1 + stat(p, Stat.RANGED) / 100;
-    double chance = stat(p, Stat.CRIT_CHANCE) / 100;
+    double chance = stat(p, Stat.CRIT_CHANCE) / 100 + Might.critChance(p);
     boolean crit = p.getRandom().nextDouble() < chance || keystone(p, 2) && ranged && p.distanceTo(target) > 12;
     if (crit) {
-      amount *= 1.5f + stat(p, Stat.CRIT_DAMAGE) / 100;
+      amount *= 1.5f + (float) (stat(p, Stat.CRIT_DAMAGE) / 100 + Might.critDamage(p));
       p.level().sendParticles(ParticleTypes.CRIT, target.getX(), target.getEyeY(), target.getZ(), 10, .3, .3, .3, .3);
     }
     if (keystone(p, 1) && target.getHealth() < target.getMaxHealth() * .3f) amount *= 1.5f;
