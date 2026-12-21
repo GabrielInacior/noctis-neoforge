@@ -60,7 +60,7 @@ final class Gehena {
   };
 
   static void init() {
-    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Gehena::natives);
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Gehena.natives", Gehena::natives));
     Purity.init();
     for (String id : ORES) {
       var ore =

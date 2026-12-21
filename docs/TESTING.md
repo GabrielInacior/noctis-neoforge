@@ -1784,3 +1784,14 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Meet an ambush at a place you frequent (go back to the same house three days in a row at night): two escorts behind you.
 - [ ] Hold a tamed wolf in a hostage scene; pay with silver; or kill the holder and see the wolf free.
 - [ ] Open the Clans screen on a captain you know well and scroll: all five dossier headings read, English or Brazilian, with no mixed language and no clipped line at GUI scale 2, 3 and 4.
+
+## Optimization stage checks (21/12/2026, branch wt/opt)
+
+- **Implemented, automated:** `PerfBudget` (inside `pactos`): a full Nemesis book and the brain at 512 settlements stay within generous time budgets, an unchanged HUD `Ledger` update is held back until it changes or `REFRESH` passes, the dialogue scripts load after `preload()`. `GroundedTest`, `NpcBrainTest` (the coffin is found) and `DialogueTest` (relic, now with its chunk loaded first) pass.
+- **Implemented, harness (not required):** `./gradlew.bat runGameTestServer -PnoctisPerf=live|scale|gen|memory ...` and `python tools/perf_report.py ...` (docs/PERFORMANCE.md). `python tools/surface_balance.py --check` fails when a surface rule still holds an unbalanced strata sequence.
+- **Observed:** the numbers of docs/PERFORMANCE.md, one run each, one machine; the ten structures are found at the same blocks as before the `Grounded` changes.
+- **Inferred:** the item-frame log line is gone because `FrameFix` runs for the pools of `crimson_castle` and `plague_asylum` (no log line in a full GameTest run, but those structures do not generate there); the unprimed heightmap fix likewise.
+- [ ] In a client, in a new world, walk into `crimson_castle` and `plague_asylum` (or `/place structure`): item frames and paintings hang on their walls, the log has no "Block-attached entity at invalid position".
+- [ ] In a client, find a Limiar and a Gehena area by flying: the terrain, strata bands in the Glass Cliffs and the cavern floors look the same as before (the rewrite is proved equal block by block in `surface_balance.py`, not seen).
+- [ ] With two players near each other, one a vampire: the other sees the form at once on joining and after a dimension change; the HUD bars still move when energy changes; the Nemesis plate still appears, updates when the fight changes it, and clears when you walk away.
+- [ ] With the harness off, check the game log has no `[Perf]` lines.

@@ -37,8 +37,8 @@ final class Veil {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Veil::tick);
-    bus.addListener(Veil::thrall);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Veil.tick", Veil::tick));
+    bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Veil.thrall", Veil::thrall));
     bus.addListener(Veil::death);
   }
 

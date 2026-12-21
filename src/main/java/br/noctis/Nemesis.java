@@ -753,7 +753,7 @@ final class Nemesis {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Nemesis::onTick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("Nemesis.onTick", Nemesis::onTick));
     bus.addListener(Nemesis::onDeath);
     bus.addListener(Nemesis::onHurt);
     bus.addListener((RegisterCommandsEvent e) -> NemesisCommand.register(e.getDispatcher()));

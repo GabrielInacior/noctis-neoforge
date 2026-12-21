@@ -5,8 +5,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -91,6 +93,21 @@ final class Grounded extends Structure {
 
   static final List<String> REFUSED = java.util.Collections.synchronizedList(new ArrayList<>());
 
+  /** Cost counters of the start search (docs/PERFORMANCE.md): calls, sites dropped by the biome and by the water rule, assemblies, and nanoseconds of each stage. */
+  static final java.util.concurrent.atomic.LongAdder CALLS = new java.util.concurrent.atomic.LongAdder(),
+      BIOME_NO = new java.util.concurrent.atomic.LongAdder(),
+      PRE_NO = new java.util.concurrent.atomic.LongAdder(),
+      DRY_NO = new java.util.concurrent.atomic.LongAdder(),
+      ASSEMBLED = new java.util.concurrent.atomic.LongAdder(),
+      DRY_NS = new java.util.concurrent.atomic.LongAdder(),
+      ASSEMBLE_NS = new java.util.concurrent.atomic.LongAdder(),
+      SURVEY_NS = new java.util.concurrent.atomic.LongAdder(),
+      SAMPLES = new java.util.concurrent.atomic.LongAdder(),
+      JIGSAW_NS = new java.util.concurrent.atomic.LongAdder();
+
+  /** Where the sites that passed the biome check stood against the corner of their chunk (the cost harness only). */
+  static final List<int[]> OFFSETS = java.util.Collections.synchronizedList(new ArrayList<>());
+
   final JigsawStructure jigsaw;
   final Rules rules;
 
@@ -110,19 +127,41 @@ final class Grounded extends Structure {
 
   @Override
   public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-    if (rules.dry() && floodedAround(context)) {
-      OUTCOME.merge("flooded", 1, Integer::sum);
+    CALLS.increment();
+    // The start of the jigsaw projects its height from the noise (3 to 10 ms) before anyone asks for the biome, and most candidate chunks of a
+    // rare structure are in the wrong biome. Look at the biome round the chunk first, at several heights; the real check below still decides.
+    if (!NO_PRECHECK && !plausibleBiome(context)) {
+      PRE_NO.increment();
       return Optional.empty();
     }
+    long j0 = System.nanoTime();
     var stub = jigsaw.findGenerationPoint(context);
+    JIGSAW_NS.add(System.nanoTime() - j0);
     if (stub.isEmpty()) return stub;
     // Vanilla asks for the biome after findGenerationPoint. Ask first: a site in the wrong biome is dropped anyway, and surveying it would cost
     // two hundred height samples and count as a refusal in the statistics.
     BlockPos at = stub.get().position();
     if (!context.validBiome().test(context.chunkGenerator().getBiomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(at.getX()), net.minecraft.core.QuartPos.fromBlock(at.getY()), net.minecraft.core.QuartPos.fromBlock(at.getZ()), context.randomState().sampler())))
+    {
+      BIOME_NO.increment();
       return Optional.empty();
+    }
+    if (Perf.ON) OFFSETS.add(new int[] {at.getX() - context.chunkPos().getMinBlockX(), at.getY(), at.getZ() - context.chunkPos().getMinBlockZ()});
+    if (rules.dry()) {
+      long d0 = System.nanoTime();
+      boolean flooded = floodedAround(context);
+      DRY_NS.add(System.nanoTime() - d0);
+      if (flooded) {
+        DRY_NO.increment();
+        OUTCOME.merge("flooded", 1, Integer::sum);
+        return Optional.empty();
+      }
+    }
+    long a0 = System.nanoTime();
     StructurePiecesBuilder builder = stub.get().getPiecesBuilder();
     List<StructurePiece> pieces = new ArrayList<>(builder.build().pieces());
+    ASSEMBLE_NS.add(System.nanoTime() - a0);
+    ASSEMBLED.increment();
     if (pieces.isEmpty()) return Optional.empty();
     int floor0 = pieces.get(0).getBoundingBox().minY() + rules.layer() - 1; // the template's G layer, which replaces the top block of the ground
     List<int[]> rects = new ArrayList<>();
@@ -134,7 +173,15 @@ final class Grounded extends Structure {
     }
     ChunkGenerator gen = context.chunkGenerator();
     int sea = gen.getSeaLevel();
-    Survey s = survey(rects, floor0, rules, (x, z) -> gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()), sea);
+    long s0 = System.nanoTime();
+    // The height of a column costs a whole noise evaluation (3 to 10 ms, measured), and a site that cannot be built on is the common case: a
+    // coarse pass over a quarter of the columns throws out a hopeless site first, and the full pass reuses every column the coarse pass read.
+    Map<Long, Integer> memo = new HashMap<>();
+    Ground ground = (x, z) -> memo.computeIfAbsent(((long) x << 32) ^ (z & 0xffffffffL), k -> gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()));
+    Survey coarse = survey(rects, floor0, rules, ground, sea, 2);
+    Survey s = hopeless(coarse, rules) ? coarse : survey(rects, floor0, rules, ground, sea, 1);
+    SURVEY_NS.add(System.nanoTime() - s0);
+    SAMPLES.add(memo.size());
     var self = context.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(this);
     OUTCOME.merge((self == null ? "?" : self.getPath()) + (s.ok() ? " accepted" : " refused " + s.why().split(" ")[0]), 1, Integer::sum);
     if (!s.ok() && REFUSED.size() < 4000) REFUSED.add((self == null ? "?" : self.getPath()) + " " + s + " at " + context.chunkPos());
@@ -165,6 +212,26 @@ final class Grounded extends Structure {
     return Optional.of(new GenerationStub(stub.get().position().above(s.shift()), Either.right(out)));
   }
 
+  /** The cost harness can switch the biome precheck off to measure what it saves (-PnoctisNoPre). */
+  private static final boolean NO_PRECHECK = Boolean.getBoolean("noctis.nopre");
+
+  /** Heights at which a surface biome may be looked up: the site is not known yet, so the search asks at several (measured sites stand at 38 to 118). */
+  private static final int[] PROBE_Y = {40, 64, 90, 118};
+  /** Offsets from the chunk corner: the start piece sits up to 26 blocks from it (measured), so a 3 x 3 lattice 32 apart covers the ground it may stand on. */
+  private static final int[] PROBE_XZ = {-24, 8, 40};
+
+  /** False only when no point of that lattice, at none of the heights, is in a biome the structure accepts. */
+  private boolean plausibleBiome(GenerationContext c) {
+    var source = c.chunkGenerator().getBiomeSource();
+    var sampler = c.randomState().sampler();
+    int x0 = c.chunkPos().getMinBlockX(), z0 = c.chunkPos().getMinBlockZ();
+    for (int dx : PROBE_XZ)
+      for (int dz : PROBE_XZ)
+        for (int y : PROBE_Y)
+          if (c.validBiome().test(source.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(x0 + dx), net.minecraft.core.QuartPos.fromBlock(y), net.minecraft.core.QuartPos.fromBlock(z0 + dz), sampler))) return true;
+    return false;
+  }
+
   /** True when the middle of the chunk or one of four points round it has a liquid column over the ground. */
   private static boolean floodedAround(GenerationContext c) {
     int cx = c.chunkPos().getMiddleBlockX(), cz = c.chunkPos().getMiddleBlockZ();
@@ -186,13 +253,24 @@ final class Grounded extends Structure {
    * pieces; {@code floor0} is the world Y of the floor layer before the shift. Pure function of the heights, so it can be tested.
    */
   static Survey survey(List<int[]> rects, int floor0, Rules rules, Ground ground, int sea) {
+    return survey(rects, floor0, rules, ground, sea, 1);
+  }
+
+  /** True when a survey is so far outside the limits that a finer one cannot bring the site back (a coarse pass only: a quarter of the columns). */
+  static boolean hopeless(Survey s, Rules rules) {
+    if (s.ok() || s.samples() == 0) return false;
+    return s.fillP90() > rules.maxFill() * 1.6 + 4 || s.cutP90() > rules.maxCut() * 1.6 + 4 || s.wetPct() > rules.maxWet() + 25;
+  }
+
+  /** As above with the grid {@code stride} times coarser (1 is the grid of the real survey; 2 reads a quarter of its columns). */
+  static Survey survey(List<int[]> rects, int floor0, Rules rules, Ground ground, int sea, int stride) {
     List<Integer> tops = new ArrayList<>();
     List<Integer> bottoms = new ArrayList<>();
     int wet = 0;
     Set<Long> done = new HashSet<>();
     long area = 0;
     for (int[] r : rects) area += (long) (r[2] - r[0] + 1) * (r[3] - r[1] + 1);
-    int step = (int) Math.max(6, Math.ceil(Math.sqrt(Math.max(area, 1) / 220.0)));
+    int step = stride * (int) Math.max(6, Math.ceil(Math.sqrt(Math.max(area, 1) / 80.0)));
     int bottomShift = 0;
     for (int[] r : rects) {
       for (int x = r[0]; x <= r[2] + step - 1; x += step) {
@@ -307,6 +385,9 @@ final class Grounded extends Structure {
       var pos = new BlockPos.MutableBlockPos();
       BlockState fb = BuiltInRegistries.BLOCK.getValue(Identifier.parse(fallback)).defaultBlockState();
       int minY = level.getMinY();
+      // A chunk that is already a LevelChunk (a piece placed into a loaded world) may not have this map yet, and asking for it logs "Unprimed heightmap" in development.
+      if (!fill && level.getChunk(chunkPos.x(), chunkPos.z()) instanceof net.minecraft.world.level.chunk.ChunkAccess ca && !ca.hasPrimedHeightmap(Heightmap.Types.WORLD_SURFACE_WG))
+        Heightmap.primeHeightmaps(ca, java.util.EnumSet.of(Heightmap.Types.WORLD_SURFACE_WG));
       for (int x = x0; x <= x1; x++) {
         for (int z = z0; z <= z1; z++) {
           int d = distance(x, z);

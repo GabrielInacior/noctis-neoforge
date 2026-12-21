@@ -150,7 +150,7 @@ final class Hall {
     var stone = Foundry.BLOCKS.registerBlock("hall_return_stone", ReturnStone::new, p -> p.strength(-1, 3600000).sound(SoundType.STONE).lightLevel(s -> 10).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));
     Foundry.items.put("hall_return_stone", ITEMS.registerSimpleBlockItem("hall_return_stone", stone));
     var events = NeoForge.EVENT_BUS;
-    events.addListener(Hall::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Hall.tick", Hall::tick));
     events.addListener(Hall::breaking);
     events.addListener(Hall::placing);
     events.addListener(Hall::hurt);

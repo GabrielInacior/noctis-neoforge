@@ -18,7 +18,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The data side of the in-game encyclopedia (docs/GUIDE.md). Common code: no client imports, so the
@@ -363,7 +362,7 @@ final class Guide {
   }
 
   static void send(ServerPlayer p) {
-    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(p, snapshot(p));
+    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) Perf.send(p, snapshot(p));
   }
 
   /** Blood Levels still missing before a page opens (0 when it is open). */

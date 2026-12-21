@@ -7,7 +7,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "noctis:plague_asylum",
-        "processors": "minecraft:empty",
+        "processors": "noctis:frame_fix",
         "projection": "rigid"
       }
     },
@@ -16,7 +16,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "noctis:dungeons/plague_asylum/v/t1_0_0_v1",
-        "processors": "minecraft:empty",
+        "processors": "noctis:frame_fix",
         "projection": "rigid"
       }
     },
@@ -25,7 +25,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "noctis:dungeons/plague_asylum/v/t1_0_0_v2",
-        "processors": "minecraft:empty",
+        "processors": "noctis:frame_fix",
         "projection": "rigid"
       }
     }

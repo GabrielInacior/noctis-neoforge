@@ -21,7 +21,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
@@ -276,11 +275,15 @@ final class NemesisNet {
   }
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(NemesisNet::plates);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("NemesisNet.plates", NemesisNet::plates));
+    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
+      SHOWN.remove(e.getEntity().getUUID());
+      HELD.remove(e.getEntity().getUUID());
+    });
   }
 
   private static void send(ServerPlayer p, CustomPacketPayload payload) {
-    if (p.connection != null && p.connection.hasChannel(payload.type())) PacketDistributor.sendToPlayer(p, payload);
+    if (p.connection != null && p.connection.hasChannel(payload.type())) Perf.send(p, payload);
   }
 
   static void ask(ServerPlayer p, Ask msg) {
@@ -471,6 +474,11 @@ final class NemesisNet {
   // ------------------------------------------------------------------ the strip over the screen
 
   private static final java.util.Map<UUID, Integer> SHOWN = new java.util.HashMap<>();
+  /** The plate each player holds and when it was sent: an unchanged plate is not sent again for {@link #PLATE_REFRESH} ticks (it was sent twice a second, docs/PERFORMANCE.md). */
+  private static final java.util.Map<UUID, Sent> HELD = new java.util.HashMap<>();
+  static final int PLATE_REFRESH = 100;
+
+  private record Sent(Plate plate, int tick) {}
 
   static void plates(ServerTickEvent.Post e) {
     if (!Nemesis.enabled() || e.getServer().getTickCount() % 10 != 4) return;
@@ -492,6 +500,7 @@ final class NemesisNet {
       var n = best == null ? null : Nemesis.bodyOf(d, best);
       if (n == null) {
         if (SHOWN.remove(p.getUUID()) != null) send(p, Plate.none());
+        HELD.remove(p.getUUID());
         continue;
       }
       var card = card(d, n, p.getUUID(), Nemesis.clock(d, l.getGameTime()), -1);
@@ -500,6 +509,10 @@ final class NemesisNet {
       int color = n.bloc() == 0 ? 0xffc0283c : n.bloc() == 1 ? 0xff6f9fc8 : 0xffd9a93c;
       var plate = new Plate(best.getId(), Component.empty().append(card.rankName).append(" ").append(card.knowledge >= 1 ? card.name : Component.literal(n.name)), card.epithet, traits, card.hidden, n.rank, color, NemesisVerbs.downed(best), card.mine);
       SHOWN.put(p.getUUID(), best.getId());
+      int tick = s.getTickCount();
+      var held = HELD.get(p.getUUID());
+      if (held != null && tick - held.tick < PLATE_REFRESH && held.plate.equals(plate)) continue;
+      HELD.put(p.getUUID(), new Sent(plate, tick));
       send(p, plate);
     }
   }

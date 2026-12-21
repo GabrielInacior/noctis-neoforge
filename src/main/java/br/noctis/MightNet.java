@@ -14,7 +14,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
@@ -124,6 +123,6 @@ final class MightNet {
     long time = p.level().getGameTime();
     if (!force && old != null && old.pulse.sheet().equals(now.sheet()) && old.target == now.target() && time - old.at < 100) return;
     SENT.put(p.getUUID(), new Sent(now, now.target(), time));
-    PacketDistributor.sendToPlayer(p, now);
+    Perf.send(p, now);
   }
 }

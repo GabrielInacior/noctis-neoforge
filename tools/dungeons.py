@@ -4695,7 +4695,7 @@ def emit(t, meta, variants=None):
             files += 1
         put_json(W / 'template_pool' / (pid + '.json'), {'name': 'noctis:' + pid, 'fallback': 'minecraft:empty', 'elements': [
             {'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': 'noctis:' + loc,
-                                      'processors': 'minecraft:empty', 'projection': 'rigid'}} for loc in locs]})
+                                      'processors': 'noctis:frame_fix' if pid == 'plague_asylum' else 'minecraft:empty', 'projection': 'rigid'}} for loc in locs]})
         pieces += 1
     # structure, reach checks
     slo, shi = bounds(start)

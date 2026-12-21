@@ -33,7 +33,7 @@ final class Polish {
     Accessories.init(bus);
     Forge.init(bus);
     GearEnergy.init();
-    NeoForge.EVENT_BUS.addListener(Polish::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Polish.tick", Polish::tick));
   }
 
   static void tick(PlayerTickEvent.Post e) {

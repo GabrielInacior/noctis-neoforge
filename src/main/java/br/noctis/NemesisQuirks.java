@@ -65,7 +65,7 @@ final class NemesisQuirks {
     bus.addListener(NemesisQuirks::shield);
     bus.addListener(NemesisQuirks::died);
     bus.addListener(NemesisQuirks::joined);
-    bus.addListener(NemesisQuirks::veilTick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("NemesisQuirks.veilTick", NemesisQuirks::veilTick));
     bus.addListener((ServerStoppedEvent e) -> VEILS.clear());
   }
 

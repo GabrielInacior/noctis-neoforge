@@ -1342,7 +1342,7 @@ final class WorldBrain extends SavedData {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(WorldBrain::onTick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("WorldBrain.onTick", WorldBrain::onTick));
     bus.addListener(WorldBrain::onChunk);
     // Discoveries from the spawn chunks arrive while the world loads, so the queue is cleared when a server stops, not when it starts.
     bus.addListener((ServerStoppedEvent e) -> clearPending());
@@ -1376,16 +1376,33 @@ final class WorldBrain extends SavedData {
     int realm = Realm.cycleAt(now);
     if (!(fast | influence | slow | relations | raids) && realm < 0) return;
     long t0 = System.nanoTime();
+    long pt = Perf.t();
     if (fast) fastCycle(server, now);
+    pt = lap(">Brain.fast", pt);
     if (influence) influenceCycle(now);
+    pt = lap(">Brain.influence", pt);
     if (slow) slowCycle(now);
+    pt = lap(">Brain.slow", pt);
     if (relations) relationsCycle(now);
+    pt = lap(">Brain.relations", pt);
     if (raids) Raids.step(server, this, now);
+    pt = lap(">Brain.raids", pt);
     if (realm >= 0 && Config.brain()) realm(server).step(server, this, now);
+    if (Perf.ON && realm >= 0) lap(REALM_LAPS[realm], pt);
     long dt = System.nanoTime() - t0;
     statNanos += dt;
     statCycles++;
     if (dt > statMaxNanos) statMaxNanos = dt;
+  }
+
+  private static final String[] REALM_LAPS = {">Realm.economy", ">Realm.parties", ">Realm.diplomacy", ">Realm.director", ">Realm.gossip"};
+
+  /** The cost harness: the time since {@code t0} goes to the section {@code name}, and a new lap starts. Free when the harness is off. */
+  private static long lap(String name, long t0) {
+    if (!Perf.ON) return 0;
+    long now = System.nanoTime();
+    if (now - t0 > 1000) Perf.end(name, t0);
+    return now;
   }
 
   /** The realm book of this brain: the server's own when this is the server's brain, a private one for a synthetic brain of a test. Runtime only. */

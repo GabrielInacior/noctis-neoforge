@@ -257,7 +257,7 @@ final class Alchemy {
     events.addListener(Alchemy::brewing);
     events.addListener(Alchemy::station);
     events.addListener(Alchemy::grass);
-    events.addListener(Alchemy::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Alchemy.tick", Alchemy::tick));
     events.addListener(Alchemy::eaten);
     events.addListener(Alchemy::outgoing);
     events.addListener(Alchemy::tooltip);
@@ -498,8 +498,9 @@ final class Alchemy {
     if (get(p, "path") == 1 && !p.isCreative()) {
       var at = p.blockPosition();
       boolean braid = false;
+      var braidItem = Foundry.item("garlic_braid");
       for (var pos : BlockPos.betweenClosed(at.offset(-6, -3, -6), at.offset(6, 3, 6)))
-        if (p.level().getBlockState(pos).getBlock().asItem() == Foundry.item("garlic_braid")) {
+        if (p.level().getBlockState(pos).getBlock().asItem() == braidItem) {
           braid = true;
           break;
         }

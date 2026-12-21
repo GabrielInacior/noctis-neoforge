@@ -326,7 +326,8 @@ ns['ore_veins_enabled'] = False      # vanilla veins are raw ore, tuff and grani
 # No accidental water below the surface: with the floodedness of an aquifer at -1 its level is 'way below', so a cave is air wherever it is. Seas and lakes still flood the caves within
 # 12 blocks of their floor (that case does not read the noise); every pool in a cave is a designed one (CaveWorks.pool), see docs/LIMIAR.md.
 ns['noise_router']['fluid_level_floodedness'] = -1.0
-ns['surface_rule'] = surface_rule
+from surface_balance import balance  # noqa: E402  (long strata sequences become trees, docs/PERFORMANCE.md)
+ns['surface_rule'] = balance(surface_rule)
 ns['noise_router']['temperature']['xz_scale'] = TEMPERATURE_SCALE
 put(W / 'noise_settings/limiar.json', ns)
 

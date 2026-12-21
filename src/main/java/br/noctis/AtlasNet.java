@@ -12,7 +12,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The payloads of the Atlas, in their own class, registered from the shared Ledger registrar (docs/ATLAS.md
@@ -284,6 +283,6 @@ final class AtlasNet {
   }
 
   static void send(ServerPlayer p, CustomPacketPayload payload) {
-    if (p.connection != null && p.connection.hasChannel(payload.type())) PacketDistributor.sendToPlayer(p, payload);
+    if (p.connection != null && p.connection.hasChannel(payload.type())) Perf.send(p, payload);
   }
 }

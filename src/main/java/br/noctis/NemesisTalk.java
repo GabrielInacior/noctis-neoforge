@@ -64,14 +64,14 @@ final class NemesisTalk {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener((ServerTickEvent.Post e) -> {
+    bus.addListener(ServerTickEvent.Post.class, Perf.w("NemesisTalk.tick", (ServerTickEvent.Post e) -> {
       if (SESSIONS.isEmpty() || e.getServer().getTickCount() % 10 != 0) return;
       for (var s : new ArrayList<>(SESSIONS.values())) {
         var p = e.getServer().getPlayerList().getPlayer(s.player);
         if (p == null) SESSIONS.remove(s.player);
         else if (!valid(p, s)) end(p);
       }
-    });
+    }));
     bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SESSIONS.remove(e.getEntity().getUUID()));
     bus.addListener((ServerStoppedEvent e) -> SESSIONS.clear());
   }

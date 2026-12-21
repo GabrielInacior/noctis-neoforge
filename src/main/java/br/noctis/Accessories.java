@@ -270,7 +270,7 @@ final class Accessories {
       Exclusive.EXTRA.put(piece.id, piece.pact);
     }
     var events = NeoForge.EVENT_BUS;
-    events.addListener(Accessories::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Accessories.tick", Accessories::tick));
     events.addListener(Accessories::outgoing);
     events.addListener(Accessories::incoming);
     events.addListener(Accessories::dealt);

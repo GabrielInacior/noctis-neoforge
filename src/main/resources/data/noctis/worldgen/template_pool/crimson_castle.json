@@ -7,7 +7,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "noctis:crimson_castle",
-        "processors": "minecraft:empty",
+        "processors": "noctis:frame_fix",
         "projection": "rigid"
       }
     }

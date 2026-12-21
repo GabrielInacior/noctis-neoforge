@@ -28,7 +28,7 @@ final class Territory {
   static final int WARD_PCT = 45;
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(Territory::onPlayerTick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Territory.onPlayerTick", Territory::onPlayerTick));
     NeoForge.EVENT_BUS.addListener(Territory::onSpawn);
   }
 

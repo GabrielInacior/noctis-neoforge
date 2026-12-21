@@ -72,7 +72,7 @@ final class Kin {
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(Kin::incoming);
     bus.addListener(Kin::outgoing);
-    bus.addListener(Kin::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Kin.tick", Kin::tick));
   }
 
   /** Is this player the kin of the Elder of this line: was the Tessera given? */

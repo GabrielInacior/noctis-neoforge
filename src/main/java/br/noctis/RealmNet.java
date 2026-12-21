@@ -13,7 +13,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
@@ -204,7 +203,7 @@ final class RealmNet {
   static void send(ServerPlayer p) {
     if (p.connection == null || !p.connection.hasChannel(Snap.TYPE)) return;
     var s = snap(p);
-    if (s != null) PacketDistributor.sendToPlayer(p, s);
+    if (s != null) Perf.send(p, s);
   }
 
   /** The verdict on a store of one good: 0 empty, 1 thin, 2 enough, 3 full. */

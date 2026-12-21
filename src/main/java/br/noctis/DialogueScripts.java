@@ -41,6 +41,13 @@ final class DialogueScripts {
   private static Map<String, Map<String, List<String>>> tones;
   private static Map<String, Map<String, Map<String, List<String>>>> quests;
 
+  /** Reads the 386 dialogue files on a thread of their own while the server starts: the first line spoken used to stall a tick for about 150 ms (docs/PERFORMANCE.md). */
+  static void preload() {
+    var t = new Thread(DialogueScripts::load, "noctis-dialogue-load");
+    t.setDaemon(true);
+    t.start();
+  }
+
   static Map<String, Script> scripts() {
     load();
     return scripts;

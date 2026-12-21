@@ -219,13 +219,13 @@ final class Bloodline {
         "blunderbuss",
         ITEMS.registerItem("blunderbuss", p -> new Signature(p.stacksTo(1).durability(400), -2)));
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Bloodline::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Bloodline.tick", Bloodline::tick));
     bus.addListener(Bloodline::reach);
     bus.addListener(Bloodline::outgoing);
     bus.addListener(Bloodline::incoming);
     bus.addListener(Bloodline::dealt);
     bus.addListener(Bloodline::tooltip);
-    bus.addListener(Bloodline::spirits);
+    bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Bloodline.spirits", Bloodline::spirits));
   }
 
   // ------------------------------------------------------------------ gear identity

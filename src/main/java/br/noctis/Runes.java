@@ -179,7 +179,7 @@ final class Runes {
     events.addListener(Runes::strike);
     events.addListener(Runes::struck);
     events.addListener(Runes::incoming);
-    events.addListener(Runes::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Runes.tick", Runes::tick));
     events.addListener(Runes::tooltip);
   }
 

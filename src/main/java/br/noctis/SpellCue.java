@@ -6,7 +6,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** A server-confirmed visual event. No client input or gameplay mutation. */
 record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float radius)
@@ -89,7 +88,7 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
       if (watcher.connection != null
           && watcher.connection.hasChannel(TYPE)
           && Math.min(watcher.distanceToSqr(c.start), watcher.distanceToSqr(c.end)) <= 48 * 48)
-        PacketDistributor.sendToPlayer(watcher, c);
+        Perf.send(watcher, c);
     }
     return true;
   }

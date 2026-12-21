@@ -31,7 +31,7 @@ final class Innate {
   private Innate() {}
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(Innate::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Innate.tick", Innate::tick));
   }
 
   /** Casts power {@code slot} of pact {@code f}; returns the creatures struck at once (delayed ones are struck later). */

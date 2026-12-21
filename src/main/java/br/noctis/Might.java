@@ -562,7 +562,7 @@ final class Might {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Might::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Might.tick", Might::tick));
     bus.addListener(Might::incoming);
     bus.addListener(Might::outgoing);
     bus.addListener(Might::dealt);

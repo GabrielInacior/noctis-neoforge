@@ -76,8 +76,8 @@ final class SceneTalk {
   }
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(SceneTalk::onPlayerTick);
-    NeoForge.EVENT_BUS.addListener(SceneTalk::onEntityTick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("SceneTalk.onPlayerTick", SceneTalk::onPlayerTick));
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre.class, Perf.w("SceneTalk.onEntityTick", SceneTalk::onEntityTick));
     NeoForge.EVENT_BUS.addListener(SceneTalk::onDamage);
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, SceneTalk::onDeath);
     NeoForge.EVENT_BUS.addListener(SceneTalk::onLogout);

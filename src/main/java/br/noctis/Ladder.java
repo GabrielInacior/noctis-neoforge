@@ -94,7 +94,7 @@ final class Ladder {
     bus.addListener(Ladder::onDeath);
     bus.addListener(Ladder::onOpen);
     bus.addListener(Ladder::onClose);
-    bus.addListener(Ladder::onTick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Ladder.onTick", Ladder::onTick));
   }
 
   // ------------------------------------------------------------------ committing a deed
