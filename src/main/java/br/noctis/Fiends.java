@@ -790,7 +790,7 @@ final class Fiends {
       }
       // Summoned allies leave nothing behind, so a summoner is not a farm.
       if (getPersistentData().contains("noctisChoir")) return;
-      Spoils.drop(l, this, data().id(), source.getEntity() instanceof Player);
+      Spoils.drop(l, this, data().id(), source.getEntity() instanceof Player, Spoils.looting(l, source));
     }
   }
 }

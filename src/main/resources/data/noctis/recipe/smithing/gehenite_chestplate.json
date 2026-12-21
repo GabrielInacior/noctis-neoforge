@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "noctis:exalted_upgrade_template",
+  "base": "minecraft:netherite_chestplate",
+  "addition": "noctis:gehenite_ingot",
+  "result": {
+    "id": "noctis:gehenite_chestplate"
+  }
+}

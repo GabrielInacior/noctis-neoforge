@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "D D",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "noctis:werewolf_hide",
+    "B": "minecraft:leather"
+  },
+  "result": {
+    "id": "noctis:wolfhide_chestplate",
+    "count": 1
+  }
+}

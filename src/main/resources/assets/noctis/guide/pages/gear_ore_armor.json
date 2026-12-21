@@ -1,0 +1,92 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Metal armour is the plain layer under the bloodline armour: no pact wall, no runes, only protection, toughness and a small trait. Every set takes armour trims and can be repaired with its own metal on an anvil."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Set",
+    "Protection",
+    "Toughness",
+    "Trait"
+   ],
+   "rows": [
+    [
+     "Frostgold",
+     "=12",
+     "=0",
+     "Powder snow does not freeze you; piglins accept it."
+    ],
+    [
+     "Silver",
+     "=14",
+     "=0",
+     "Each piece takes 4% less damage from vampires and werewolves."
+    ],
+    [
+     "Spirit Iron",
+     "=17",
+     "=0.5",
+     "None: the plain iron of the Threshold."
+    ],
+    [
+     "Moonsteel",
+     "=19",
+     "=1.5",
+     "Sneaking is faster; full set: Speed I under the open night sky."
+    ],
+    [
+     "Sunstone",
+     "=20",
+     "=2",
+     "Burn time 20% shorter per piece; full set: undead that strike you catch fire."
+    ],
+    [
+     "Vermilion",
+     "=22",
+     "=2.5",
+     "Burn time 12% shorter per piece."
+    ],
+    [
+     "Gehenite",
+     "=26",
+     "=4",
+     "Fireproof; a little knockback resistance."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Protection is the sum of the four pieces. Gehenite is made at a smithing table from the matching netherite piece, an Exalted template and a Gehenite Ingot."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Bloodline armour is still stronger at its tier: this layer is for the road to it, and for those who walk without a pact."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "frostgold_helmet",
+    "silver_helmet",
+    "spirit_iron_helmet",
+    "moonsteel_helmet",
+    "sunstone_helmet",
+    "vermilion_helmet",
+    "gehenite_helmet"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "silver_chestplate",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "gehenite_chestplate",
+   "max": 1
+  }
+ ]
+}

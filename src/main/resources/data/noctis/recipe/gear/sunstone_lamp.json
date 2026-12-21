@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": "noctis:sunstone_shard",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "noctis:sunstone_lamp",
+    "count": 1
+  }
+}

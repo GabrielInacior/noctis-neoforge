@@ -18,6 +18,21 @@
     "noctis:gloam_copper_ore",
     "noctis:spirit_iron_ore",
     "noctis:silverroot_lapis_ore",
-    "noctis:gloam_moonsteel_ore"
+    "noctis:gloam_moonsteel_ore",
+    "noctis:spirit_iron_block",
+    "noctis:raw_spirit_iron_block",
+    "noctis:frostgold_block",
+    "noctis:raw_frostgold_block",
+    "noctis:silver_plating",
+    "noctis:moonsteel_tiles",
+    "noctis:chiselled_moonsteel",
+    "noctis:sunstone_bricks",
+    "noctis:chiselled_sunstone",
+    "noctis:frostgold_plating",
+    "noctis:spirit_iron_lattice",
+    "noctis:vermilion_tiles",
+    "noctis:gehenite_bricks",
+    "noctis:bone_plating",
+    "noctis:chitin_mosaic"
   ]
 }

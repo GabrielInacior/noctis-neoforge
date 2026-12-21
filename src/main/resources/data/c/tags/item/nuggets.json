@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "#c:nuggets/silver",
-    "#c:nuggets/moonsteel"
+    "#c:nuggets/moonsteel",
+    "#c:nuggets/spirit_iron",
+    "#c:nuggets/frostgold",
+    "#c:nuggets/vermilion",
+    "#c:nuggets/gehenite"
   ]
 }

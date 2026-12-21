@@ -37,8 +37,8 @@ There is no deepslate-style deeper variant: Gehena and the Limiar each have ONE 
 | Abyssal Emerald Ore (`abyssal_emerald_ore`) | gehena | 5.5 / 6.0 | diamond | 2 | 5-9 | 1-2 emerald | yes |
 | Gloam Coal Ore (`gloam_coal_ore`) | limiar | 3.5 / 5.0 | wood | 0 | 0-2 | coal; silver nugget 10% (Fortune III 19%) | no |
 | Gloam Copper Ore (`gloam_copper_ore`) | limiar | 3.5 / 5.0 | stone | 0 | 0-0 | 2-5 raw copper | no |
-| Spirit Iron Ore (`spirit_iron_ore`) | limiar | 3.5 / 5.0 | stone | 2 | 0-0 | raw iron; moonsteel nugget 12% (Fortune III 21%) | yes |
-| Frostgold Ore (`frostgold_ore`) | limiar | 3.5 / 5.0 | iron | 0 | 0-1 | raw gold; 1-2 gold nugget always; silver nugget 18% (Fortune III 30%) | no |
+| Spirit Iron Ore (`spirit_iron_ore`) | limiar | 3.5 / 5.0 | stone | 2 | 0-0 | raw spirit iron (item `raw_spirit_iron`); moonsteel nugget 12% (Fortune III 21%) | yes |
+| Frostgold Ore (`frostgold_ore`) | limiar | 3.5 / 5.0 | iron | 0 | 0-1 | raw frostgold (item `raw_frostgold`); 1-2 frostgold nugget always; silver nugget 18% (Fortune III 30%) | no |
 | Moonlit Redstone Ore (`moonlit_redstone_ore`) | limiar | 3.5 / 5.0 | iron | 2 (lit 9) | 1-5 | 4-6 redstone; glowstone dust 10% (Fortune III 22%) | yes |
 | Silverroot Lapis Ore (`silverroot_lapis_ore`) | limiar | 3.5 / 5.0 | stone | 1 | 2-5 | 5-9 lapis lazuli; amethyst shard 12% (Fortune III 24%) | yes |
 | Silverroot Diamond Ore (`silverroot_diamond_ore`) | limiar | 4.0 / 5.0 | iron | 3 | 3-7 | diamond; spirit quartz 15% (Fortune III 27%) | yes |
@@ -106,7 +106,9 @@ The realm brain (`Economy.java`, `Realm`, `Parties`) never reads an ore item: it
 
 | Realm ore | Item | Where the item goes (existing recipes, none added) |
 |---|---|---|
-| Abyssal Iron, Spirit Iron | raw iron, smelts to the vanilla iron ingot | the iron ingot every Noctis recipe, caravan and the Order's trade already use; vanilla tools and armour |
+| Abyssal Iron | raw iron, smelts to the vanilla iron ingot | the iron ingot every Noctis recipe, caravan and the Order's trade already use; vanilla tools and armour |
+| Spirit Iron | raw spirit iron, smelts to the spirit iron ingot (wt/gear, [GEAR.md](GEAR.md)) | spirit iron tools and armour, blocks, nuggets; the ingot blasts back to a vanilla iron ingot (`iron_ingot_from_*_spirit_iron_ingot`), so the iron route of the economy is unchanged |
+| Frostgold | raw frostgold, smelts to the frostgold ingot; 1 to 2 frostgold nuggets | frostgold tools and armour, blocks, nuggets; the ingot blasts back to a vanilla gold ingot |
 | Gloam Coal (10%), Frostgold (18%) | silver nugget | 9 nuggets make a Silver Ingot (`silver_ingot_from_nuggets`): Silver Brand, silver shot, silver rings. Far less than the Overworld silver ore (72 raw silver per chunk), so the realms are a supplement, not a shortcut |
 | Spirit Iron (12%), Gloam Moonsteel | moonsteel nugget, raw moonsteel | 9 nuggets make Moonsteel (`moonsteel_from_nuggets`): werewolf Initiate and Adept gear, the same tier as the Overworld ore |
 | Abyssal Diamond (10%) | umbral quartz | the older Gehena quartz: masonry, clasps, the Exalted template duplication (counts as one of the seven Gehena gems) |

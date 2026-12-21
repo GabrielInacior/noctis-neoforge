@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:spirit_iron_block"
+  ],
+  "result": {
+    "id": "noctis:spirit_iron_ingot",
+    "count": 9
+  }
+}

@@ -91,12 +91,13 @@ final class CreativeTabs {
       "blood_press", "runeforge", "sanguine_anvil", "cinder_forge_hearth", "alchemist_satchel", "garlic_braid");
   private static final Pattern HERB = Pattern.compile(".*(garlic|wolfsbane|nightshade|mandrake|moonpetal|feverfew|bloodrose|rosewater|holy_water).*");
   private static final Pattern BREW = Pattern.compile(
-      ".*(decoction|draught|oil$|_flask$|_vial$|salve|tincture|vintage_|elixir|calice|antivenom|_sachet$|silver_dust_bomb|_bomb$).*");
+      ".*(decoction|draught|_tonic$|oil$|_flask$|_vial$|salve|tincture|vintage_|elixir|calice|antivenom|_sachet$|silver_dust_bomb|_bomb$).*");
   private static final Pattern MATERIAL = Pattern.compile(
       ".*(_ingot$|_nugget$|^raw_|_dust$|_powder$|_shard$|^cinnabar$|^saltpetre$|^ichor$|^hemolite$|^iolite$|^sunstone$|^moonsteel$|^bloodstone$|^royal_garnet$"
           + "|^spirit_quartz$|^umbral_quartz$|^ectoplasm$|^spirit_pearl$|^beast_pelt$|^cursed_bone$|^vampire_fang$|^rootstone$|^moon_dust$|^grave_dust$"
           + "|^mirror_silver$|^veil_silver$|_heart$|^void_eye$|^nyx_tear$|^primordial_core$|^ember_core$|^eclipse_shard$|^moon_tooth$|_opal$|^seraph_feather$"
-          + "|_petal$|^moonsteel$|^pale_crystal$|^vein_crystal$|_gem$|template$).*");
+          + "|_petal$|^moonsteel$|^pale_crystal$|^vein_crystal$|_gem$|template$"
+          + "|^werewolf_hide$|^bat_membrane$|^wraith_shroud$|^ossified_plate$|^fiend_chitin$).*");
   private static final Set<String> AMMO = Set.of("silver_shot", "silver_dust_bomb");
 
   /** Which tab owns an item. Order of the rules matters: the most specific kind wins. */
@@ -112,7 +113,7 @@ final class CreativeTabs {
       if (eq != null && (eq.slot() == EquipmentSlot.HEAD || eq.slot() == EquipmentSlot.CHEST || eq.slot() == EquipmentSlot.LEGS
           || eq.slot() == EquipmentSlot.FEET) && !(item instanceof ShieldItem)) return Kind.ARMOR;
       if (Armory.BY_ID.containsKey(path) || item instanceof Bloodline.Signature || item instanceof ProjectileWeaponItem || item instanceof ShieldItem
-          || item instanceof Armory.Gun || stack.has(DataComponents.WEAPON) || AMMO.contains(path)) return Kind.ARSENAL;
+          || item instanceof Armory.Gun || stack.has(DataComponents.WEAPON) || AMMO.contains(path) || path.endsWith("_shears")) return Kind.ARSENAL;
       if (item instanceof Alchemy.Draught || item instanceof Alchemy.Oil || item instanceof Alchemy.Bomb || item instanceof Alchemy.Charm
           || item instanceof Brews.Cure || item instanceof Brews.Flask || item instanceof Brews.Elder || item instanceof Brews.Satchel
           || BREW.matcher(path).matches() || path.endsWith("_seeds")) return Kind.ALCHEMY;

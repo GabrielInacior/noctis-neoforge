@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DDD",
+    "DBD",
+    "D D"
+  ],
+  "key": {
+    "D": "noctis:ossified_plate",
+    "B": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "noctis:boneplate_leggings",
+    "count": 1
+  }
+}

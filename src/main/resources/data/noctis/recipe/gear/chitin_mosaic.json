@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": "noctis:fiend_chitin"
+  },
+  "result": {
+    "id": "noctis:chitin_mosaic",
+    "count": 4
+  }
+}

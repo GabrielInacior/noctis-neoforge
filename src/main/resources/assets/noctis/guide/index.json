@@ -1055,6 +1055,62 @@
       "blood_energy",
       "sanguine_anvil"
      ]
+    },
+    {
+     "id": "gear_tools",
+     "icon": "vermilion_pickaxe",
+     "title": "Tools of Noctis",
+     "summary": "Pickaxes, axes, shovels and hoes of eight metals and gems, from stone level to above netherite.",
+     "see": [
+      "gear_ladder",
+      "gear_ore_armor",
+      "gear_metals",
+      "ores_overview"
+     ]
+    },
+    {
+     "id": "gear_ore_armor",
+     "icon": "silver_chestplate",
+     "title": "Metal Armour",
+     "summary": "Seven plain sets of ore metal and gem, from frostgold to gehenite.",
+     "see": [
+      "gear_tools",
+      "gear_ladder",
+      "gear_mob_armor"
+     ]
+    },
+    {
+     "id": "gear_mob_armor",
+     "icon": "wolfhide_chestplate",
+     "title": "Armour from Monsters",
+     "summary": "Five sets made of what monsters leave behind.",
+     "see": [
+      "gear_ore_armor",
+      "gear_metals",
+      "gear_tools"
+     ]
+    },
+    {
+     "id": "gear_metals",
+     "icon": "frostgold_ingot",
+     "title": "Ingots, Nuggets and Blocks",
+     "summary": "Spirit iron and frostgold, plus the nuggets and blocks that were missing.",
+     "see": [
+      "gear_tools",
+      "ores_overview",
+      "ores_realms"
+     ]
+    },
+    {
+     "id": "gear_crafts",
+     "icon": "moonsilver_ingot",
+     "title": "Alloys, Tonics and Metalwork",
+     "summary": "Silver dust, two alloys, shears, six tonics brewed from monster drops and twelve metal blocks.",
+     "see": [
+      "gear_metals",
+      "gear_mob_armor",
+      "gear_tools"
+     ]
     }
    ]
   },

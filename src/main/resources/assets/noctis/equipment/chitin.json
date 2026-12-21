@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:chitin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:chitin"
+      }
+    ]
+  }
+}

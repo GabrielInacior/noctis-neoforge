@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "noctis:silver_ingot",
-    "noctis:gehenite_ingot"
+    "noctis:gehenite_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:frostgold_ingot"
   ]
 }

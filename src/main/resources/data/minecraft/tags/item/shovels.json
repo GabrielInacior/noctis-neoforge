@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:frostgold_shovel",
+    "noctis:silver_shovel",
+    "noctis:spirit_iron_shovel",
+    "noctis:vermilion_shovel",
+    "noctis:bloodstone_shovel",
+    "noctis:moonsteel_shovel",
+    "noctis:sunstone_shovel",
+    "noctis:gehenite_shovel"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:sunstone"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:sunstone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XX",
+    "XS",
+    " S"
+  ],
+  "key": {
+    "X": "noctis:sunstone",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "noctis:sunstone_axe",
+    "count": 1
+  }
+}

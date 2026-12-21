@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot"
+  ],
+  "result": {
+    "id": "noctis:frostgold_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": "noctis:moonsteel_nugget",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "noctis:moonsteel_lamp",
+    "count": 1
+  }
+}

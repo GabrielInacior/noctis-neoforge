@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget",
+    "noctis:frostgold_nugget"
+  ],
+  "result": {
+    "id": "noctis:frostgold_ingot",
+    "count": 1
+  }
+}

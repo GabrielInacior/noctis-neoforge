@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "vermilion_nugget",
+  "ingredient": "#noctis:recycle_vermilion",
+  "result": {
+    "id": "noctis:vermilion_nugget"
+  }
+}

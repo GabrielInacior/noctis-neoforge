@@ -353,6 +353,18 @@
 "bat_gargoyle": [
 "bat_gargoyle"
 ],
+"batskin_boots": [
+"gear/batskin_boots"
+],
+"batskin_chestplate": [
+"gear/batskin_chestplate"
+],
+"batskin_helmet": [
+"gear/batskin_helmet"
+],
+"batskin_leggings": [
+"gear/batskin_leggings"
+],
 "bjorn_armchair": [
 "bjorn_armchair"
 ],
@@ -659,8 +671,20 @@
 "smelting/bloodstone_from_smelting_deepslate_bloodstone_ore",
 "smelting/bloodstone_from_smelting_gloam_bloodstone_ore"
 ],
+"bloodstone_axe": [
+"gear/bloodstone_axe"
+],
 "bloodstone_block": [
 "bloodstone_block"
+],
+"bloodstone_hoe": [
+"gear/bloodstone_hoe"
+],
+"bloodstone_pickaxe": [
+"gear/bloodstone_pickaxe"
+],
+"bloodstone_shovel": [
+"gear/bloodstone_shovel"
 ],
 "blunderbuss": [
 "blunderbuss"
@@ -674,6 +698,9 @@
 "bone_pile": [
 "gore/bone_pile"
 ],
+"bone_plating": [
+"gear/bone_plating"
+],
 "bone_recurve": [
 "armory/bone_recurve"
 ],
@@ -685,6 +712,21 @@
 ],
 "bone_ward": [
 "bone_ward"
+],
+"bonebinder_salve": [
+"gear/bonebinder_salve"
+],
+"boneplate_boots": [
+"gear/boneplate_boots"
+],
+"boneplate_chestplate": [
+"gear/boneplate_chestplate"
+],
+"boneplate_helmet": [
+"gear/boneplate_helmet"
+],
+"boneplate_leggings": [
+"gear/boneplate_leggings"
 ],
 "bonewood_button": [
 "survival/bonewood_button"
@@ -725,6 +767,9 @@
 "calice": [
 "calice"
 ],
+"carapace_elixir": [
+"gear/carapace_elixir"
+],
 "carrion_sickle": [
 "carrion_sickle"
 ],
@@ -752,6 +797,27 @@
 "chiseled_gloamstone": [
 "limiar/chiseled_gloamstone",
 "limiar/chiseled_gloamstone_from_gloamstone_bricks_stonecutting"
+],
+"chiselled_moonsteel": [
+"gear/chiselled_moonsteel"
+],
+"chiselled_sunstone": [
+"gear/chiselled_sunstone"
+],
+"chitin_boots": [
+"gear/chitin_boots"
+],
+"chitin_chestplate": [
+"gear/chitin_chestplate"
+],
+"chitin_helmet": [
+"gear/chitin_helmet"
+],
+"chitin_leggings": [
+"gear/chitin_leggings"
+],
+"chitin_mosaic": [
+"gear/chitin_mosaic"
 ],
 "cinder_anvil_stand": [
 "salon/cinder_anvil_stand"
@@ -1125,6 +1191,9 @@
 ],
 "dawn_well": [
 "salon/dawn_well"
+],
+"dawngold_ingot": [
+"gear/dawngold_ingot"
 ],
 "dining_table": [
 "dining_table"
@@ -1703,6 +1772,9 @@
 "feverfew_tincture": [
 "feverfew_tincture"
 ],
+"fleetfoot_tonic": [
+"gear/fleetfoot_tonic"
+],
 "flesh_block": [
 "flesh_block"
 ],
@@ -1943,6 +2015,49 @@
 "frost_wolf_statue": [
 "salon/frost_wolf_statue"
 ],
+"frostgold_axe": [
+"gear/frostgold_axe"
+],
+"frostgold_block": [
+"gear/frostgold_block"
+],
+"frostgold_boots": [
+"gear/frostgold_boots"
+],
+"frostgold_chestplate": [
+"gear/frostgold_chestplate"
+],
+"frostgold_helmet": [
+"gear/frostgold_helmet"
+],
+"frostgold_hoe": [
+"gear/frostgold_hoe"
+],
+"frostgold_ingot": [
+"gear/frostgold_ingot_from_frostgold_block",
+"gear/frostgold_ingot_from_nuggets",
+"smelting/frostgold_ingot_from_blasting_frostgold_ore",
+"smelting/frostgold_ingot_from_blasting_raw_frostgold",
+"smelting/frostgold_ingot_from_smelting_frostgold_ore",
+"smelting/frostgold_ingot_from_smelting_raw_frostgold"
+],
+"frostgold_leggings": [
+"gear/frostgold_leggings"
+],
+"frostgold_nugget": [
+"gear/frostgold_nugget_from_frostgold_ingot",
+"smelting/frostgold_nugget_from_blasting_frostgold_gear",
+"smelting/frostgold_nugget_from_smelting_frostgold_gear"
+],
+"frostgold_pickaxe": [
+"gear/frostgold_pickaxe"
+],
+"frostgold_plating": [
+"gear/frostgold_plating"
+],
+"frostgold_shovel": [
+"gear/frostgold_shovel"
+],
 "frostpine_button": [
 "survival/frostpine_button"
 ],
@@ -1988,16 +2103,35 @@
 "gehenite_arbalest": [
 "armory/gehenite_arbalest"
 ],
+"gehenite_axe": [
+"smithing/gehenite_axe"
+],
 "gehenite_block": [
 "gehenite_block"
+],
+"gehenite_boots": [
+"smithing/gehenite_boots"
+],
+"gehenite_bricks": [
+"gear/gehenite_bricks"
 ],
 "gehenite_bulwark": [
 "armory/gehenite_bulwark"
 ],
+"gehenite_chestplate": [
+"smithing/gehenite_chestplate"
+],
 "gehenite_girdle": [
 "gehenite_girdle"
 ],
+"gehenite_helmet": [
+"smithing/gehenite_helmet"
+],
+"gehenite_hoe": [
+"smithing/gehenite_hoe"
+],
 "gehenite_ingot": [
+"gear/gehenite_ingot_from_nuggets",
 "gehenite_ingot",
 "gehenite_ingot_from_gehenite_block",
 "smelting/gehenite_ingot_from_blasting_gehenite_ore",
@@ -2005,8 +2139,20 @@
 "smelting/gehenite_ingot_from_smelting_gehenite_ore",
 "smelting/gehenite_ingot_from_smelting_raw_gehenite"
 ],
+"gehenite_leggings": [
+"smithing/gehenite_leggings"
+],
+"gehenite_nugget": [
+"gear/gehenite_nugget_from_gehenite_ingot"
+],
+"gehenite_pickaxe": [
+"smithing/gehenite_pickaxe"
+],
 "gehenite_reaper": [
 "armory/gehenite_reaper"
+],
+"gehenite_shovel": [
+"smithing/gehenite_shovel"
 ],
 "gehenite_warbow": [
 "armory/gehenite_warbow"
@@ -2241,6 +2387,9 @@
 ],
 "hide_drum": [
 "hide_drum"
+],
+"hide_patchwork": [
+"gear/hide_patchwork"
 ],
 "hollowstone_brick_slab": [
 "hollowstone_brick_slab"
@@ -2651,18 +2800,18 @@
 ],
 "minecraft:gold_ingot": [
 "smelting/gold_ingot_from_blasting_abyssal_gold_ore",
-"smelting/gold_ingot_from_blasting_frostgold_ore",
+"smelting/gold_ingot_from_blasting_frostgold_ingot",
 "smelting/gold_ingot_from_smelting_abyssal_gold_ore",
-"smelting/gold_ingot_from_smelting_frostgold_ore"
+"smelting/gold_ingot_from_smelting_frostgold_ingot"
 ],
 "minecraft:gunpowder": [
 "gunpowder_from_saltpetre"
 ],
 "minecraft:iron_ingot": [
 "smelting/iron_ingot_from_blasting_abyssal_iron_ore",
-"smelting/iron_ingot_from_blasting_spirit_iron_ore",
+"smelting/iron_ingot_from_blasting_spirit_iron_ingot",
 "smelting/iron_ingot_from_smelting_abyssal_iron_ore",
-"smelting/iron_ingot_from_smelting_spirit_iron_ore"
+"smelting/iron_ingot_from_smelting_spirit_iron_ingot"
 ],
 "minecraft:lapis_lazuli": [
 "smelting/lapis_lazuli_from_blasting_abyssal_lapis_ore",
@@ -2797,6 +2946,12 @@
 "moonhowl_weathervane": [
 "moonhowl_weathervane"
 ],
+"moonsilver_ingot": [
+"gear/moonsilver_ingot"
+],
+"moonsilver_shears": [
+"gear/moonsilver_shears"
+],
 "moonsteel": [
 "moonsteel_from_moonsteel_block",
 "moonsteel_from_nuggets",
@@ -2809,11 +2964,43 @@
 "smelting/moonsteel_from_smelting_moonsteel_ore",
 "smelting/moonsteel_from_smelting_raw_moonsteel"
 ],
+"moonsteel_axe": [
+"gear/moonsteel_axe"
+],
 "moonsteel_block": [
 "moonsteel_block"
 ],
+"moonsteel_boots": [
+"gear/moonsteel_boots"
+],
+"moonsteel_chestplate": [
+"gear/moonsteel_chestplate"
+],
+"moonsteel_helmet": [
+"gear/moonsteel_helmet"
+],
+"moonsteel_hoe": [
+"gear/moonsteel_hoe"
+],
+"moonsteel_lamp": [
+"gear/moonsteel_lamp"
+],
+"moonsteel_leggings": [
+"gear/moonsteel_leggings"
+],
 "moonsteel_nugget": [
-"moonsteel_nugget_from_moonsteel"
+"moonsteel_nugget_from_moonsteel",
+"smelting/moonsteel_nugget_from_blasting_moonsteel_gear",
+"smelting/moonsteel_nugget_from_smelting_moonsteel_gear"
+],
+"moonsteel_pickaxe": [
+"gear/moonsteel_pickaxe"
+],
+"moonsteel_shovel": [
+"gear/moonsteel_shovel"
+],
+"moonsteel_tiles": [
+"gear/moonsteel_tiles"
 ],
 "mournwood_button": [
 "survival/mournwood_button"
@@ -2925,6 +3112,9 @@
 ],
 "nightblade_weathervane": [
 "nightblade_weathervane"
+],
+"nightsight_tonic": [
+"gear/nightsight_tonic"
 ],
 "nyx_tear": [
 "nyx_tear"
@@ -3162,6 +3352,12 @@
 "pyre": [
 "gore/pyre"
 ],
+"raw_frostgold": [
+"gear/raw_frostgold_from_raw_frostgold_block"
+],
+"raw_frostgold_block": [
+"gear/raw_frostgold_block"
+],
 "raw_moonsteel": [
 "raw_moonsteel_from_raw_moonsteel_block"
 ],
@@ -3173,6 +3369,12 @@
 ],
 "raw_silver_block": [
 "raw_silver_block"
+],
+"raw_spirit_iron": [
+"gear/raw_spirit_iron_from_raw_spirit_iron_block"
+],
+"raw_spirit_iron_block": [
+"gear/raw_spirit_iron_block"
 ],
 "reaper_scythe": [
 "armory/reaper_scythe"
@@ -3383,18 +3585,48 @@
 "sharpened_stake": [
 "gore/sharpened_stake"
 ],
+"shroud_boots": [
+"gear/shroud_boots"
+],
+"shroud_chestplate": [
+"gear/shroud_chestplate"
+],
+"shroud_helmet": [
+"gear/shroud_helmet"
+],
+"shroud_leggings": [
+"gear/shroud_leggings"
+],
 "sigil_tome": [
 "sigil_tome"
 ],
+"silver_axe": [
+"gear/silver_axe"
+],
 "silver_block": [
 "silver_block"
+],
+"silver_boots": [
+"gear/silver_boots"
 ],
 "silver_brand": [
 "silver_brand",
 "silver_brand_from_silver"
 ],
+"silver_chestplate": [
+"gear/silver_chestplate"
+],
+"silver_dust": [
+"gear/silver_dust"
+],
 "silver_flintlock": [
 "silver_flintlock"
+],
+"silver_helmet": [
+"gear/silver_helmet"
+],
+"silver_hoe": [
+"gear/silver_hoe"
 ],
 "silver_ingot": [
 "silver_ingot_from_nuggets",
@@ -3406,15 +3638,32 @@
 "smelting/silver_ingot_from_smelting_raw_silver",
 "smelting/silver_ingot_from_smelting_silver_ore"
 ],
+"silver_leggings": [
+"gear/silver_leggings"
+],
 "silver_nugget": [
-"silver_nugget_from_silver_ingot"
+"silver_nugget_from_silver_ingot",
+"smelting/silver_nugget_from_blasting_silver_gear",
+"smelting/silver_nugget_from_smelting_silver_gear"
+],
+"silver_pickaxe": [
+"gear/silver_pickaxe"
+],
+"silver_plating": [
+"gear/silver_plating"
 ],
 "silver_seal_ring": [
 "silver_seal_ring"
 ],
+"silver_shears": [
+"gear/silver_shears"
+],
 "silver_shot": [
 "silver_shot",
 "silver_shot_from_silver"
+],
+"silver_shovel": [
+"gear/silver_shovel"
 ],
 "skald_roundshield": [
 "armory/skald_roundshield"
@@ -3449,6 +3698,49 @@
 "spirestone_bricks": [
 "spirestone_bricks",
 "spirestone_bricks_from_umbral_quartz"
+],
+"spirit_iron_axe": [
+"gear/spirit_iron_axe"
+],
+"spirit_iron_block": [
+"gear/spirit_iron_block"
+],
+"spirit_iron_boots": [
+"gear/spirit_iron_boots"
+],
+"spirit_iron_chestplate": [
+"gear/spirit_iron_chestplate"
+],
+"spirit_iron_helmet": [
+"gear/spirit_iron_helmet"
+],
+"spirit_iron_hoe": [
+"gear/spirit_iron_hoe"
+],
+"spirit_iron_ingot": [
+"gear/spirit_iron_ingot_from_nuggets",
+"gear/spirit_iron_ingot_from_spirit_iron_block",
+"smelting/spirit_iron_ingot_from_blasting_raw_spirit_iron",
+"smelting/spirit_iron_ingot_from_blasting_spirit_iron_ore",
+"smelting/spirit_iron_ingot_from_smelting_raw_spirit_iron",
+"smelting/spirit_iron_ingot_from_smelting_spirit_iron_ore"
+],
+"spirit_iron_lattice": [
+"gear/spirit_iron_lattice"
+],
+"spirit_iron_leggings": [
+"gear/spirit_iron_leggings"
+],
+"spirit_iron_nugget": [
+"gear/spirit_iron_nugget_from_spirit_iron_ingot",
+"smelting/spirit_iron_nugget_from_blasting_spirit_iron_gear",
+"smelting/spirit_iron_nugget_from_smelting_spirit_iron_gear"
+],
+"spirit_iron_pickaxe": [
+"gear/spirit_iron_pickaxe"
+],
+"spirit_iron_shovel": [
+"gear/spirit_iron_shovel"
 ],
 "spirit_lamp": [
 "limiar/spirit_lamp"
@@ -3596,7 +3888,11 @@
 "sunlance": [
 "sunlance"
 ],
+"sunlit_tonic": [
+"gear/sunlit_tonic"
+],
 "sunstone": [
+"gear/sunstone_from_shards",
 "smelting/sunstone_from_blasting_deepslate_sunstone_ore",
 "smelting/sunstone_from_blasting_gloam_sunstone_ore",
 "smelting/sunstone_from_blasting_sunstone_ore",
@@ -3605,8 +3901,43 @@
 "smelting/sunstone_from_smelting_sunstone_ore",
 "sunstone_from_sunstone_block"
 ],
+"sunstone_axe": [
+"gear/sunstone_axe"
+],
 "sunstone_block": [
 "sunstone_block"
+],
+"sunstone_boots": [
+"gear/sunstone_boots"
+],
+"sunstone_bricks": [
+"gear/sunstone_bricks"
+],
+"sunstone_chestplate": [
+"gear/sunstone_chestplate"
+],
+"sunstone_helmet": [
+"gear/sunstone_helmet"
+],
+"sunstone_hoe": [
+"gear/sunstone_hoe"
+],
+"sunstone_lamp": [
+"gear/sunstone_lamp"
+],
+"sunstone_leggings": [
+"gear/sunstone_leggings"
+],
+"sunstone_pickaxe": [
+"gear/sunstone_pickaxe"
+],
+"sunstone_shard": [
+"gear/sunstone_shard_from_sunstone",
+"smelting/sunstone_shard_from_blasting_sunstone_gear",
+"smelting/sunstone_shard_from_smelting_sunstone_gear"
+],
+"sunstone_shovel": [
+"gear/sunstone_shovel"
 ],
 "thorn_blood_fountain": [
 "salon/thorn_blood_fountain"
@@ -3836,15 +4167,48 @@
 "verdant_seal": [
 "verdant_seal"
 ],
+"vermilion_axe": [
+"gear/vermilion_axe"
+],
 "vermilion_band": [
 "vermilion_band"
 ],
 "vermilion_block": [
 "vermilion_block"
 ],
+"vermilion_boots": [
+"gear/vermilion_boots"
+],
+"vermilion_chestplate": [
+"gear/vermilion_chestplate"
+],
+"vermilion_helmet": [
+"gear/vermilion_helmet"
+],
+"vermilion_hoe": [
+"gear/vermilion_hoe"
+],
 "vermilion_ingot": [
+"gear/vermilion_ingot_from_nuggets",
 "vermilion_ingot",
 "vermilion_ingot_from_vermilion_block"
+],
+"vermilion_leggings": [
+"gear/vermilion_leggings"
+],
+"vermilion_nugget": [
+"gear/vermilion_nugget_from_vermilion_ingot",
+"smelting/vermilion_nugget_from_blasting_vermilion_gear",
+"smelting/vermilion_nugget_from_smelting_vermilion_gear"
+],
+"vermilion_pickaxe": [
+"gear/vermilion_pickaxe"
+],
+"vermilion_shovel": [
+"gear/vermilion_shovel"
+],
+"vermilion_tiles": [
+"gear/vermilion_tiles"
 ],
 "vesper_aegis": [
 "armory/vesper_aegis"
@@ -4126,14 +4490,29 @@
 "wolf_skull_trophy": [
 "wolf_skull_trophy"
 ],
+"wolfhide_boots": [
+"gear/wolfhide_boots"
+],
 "wolfhide_buckler": [
 "armory/wolfhide_buckler"
+],
+"wolfhide_chestplate": [
+"gear/wolfhide_chestplate"
+],
+"wolfhide_helmet": [
+"gear/wolfhide_helmet"
+],
+"wolfhide_leggings": [
+"gear/wolfhide_leggings"
 ],
 "wolfking_torc": [
 "wolfking_torc"
 ],
 "wolfsbane_sachet": [
 "wolfsbane_sachet"
+],
+"wraith_draught": [
+"gear/wraith_draught"
 ],
 "yew_longbow": [
 "armory/yew_longbow"
