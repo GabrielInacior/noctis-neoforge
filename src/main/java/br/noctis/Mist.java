@@ -43,7 +43,7 @@ final class Mist {
   static void init(IEventBus bus) {
     EFFECTS.register(bus);
     Foundry.items.put(LENS, Noctis.ITEMS.registerItem(LENS, p -> new Lens(p.stacksTo(1).rarity(Rarity.RARE).fireResistant())));
-    NeoForge.EVENT_BUS.addListener(Mist::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Mist.tick", Mist::tick));
   }
 
   /** True if the player carries anything that clears the mist. */

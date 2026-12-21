@@ -914,7 +914,7 @@ final class ArtFx {
   }
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(ArtFx::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("ArtFx.tick", ArtFx::tick));
     NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> {
       follows.clear();
       later.clear();

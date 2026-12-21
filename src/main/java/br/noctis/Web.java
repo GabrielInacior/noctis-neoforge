@@ -20,7 +20,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The Blood Web: a large passive constellation that works as the RPG attribute system. Blood
@@ -681,7 +680,7 @@ final class Web {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Web::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Web.tick", Web::tick));
     bus.addListener(Web::outgoing);
     bus.addListener(Web::incoming);
     bus.addListener(Web::dealt);
@@ -805,6 +804,6 @@ final class Web {
   static void sync(ServerPlayer p) {
     Arts.sync(p);
     if (p.connection != null && p.connection.hasChannel(Sync.TYPE))
-      PacketDistributor.sendToPlayer(p, new Sync(level(p), get(p, "bxp"), need(level(p)), bits(p)));
+      Perf.send(p, new Sync(level(p), get(p, "bxp"), need(level(p)), bits(p)));
   }
 }

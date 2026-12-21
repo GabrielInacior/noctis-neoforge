@@ -1,0 +1,81 @@
+package br.noctis;
+
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * The cost budgets of docs/PERFORMANCE.md that can be enforced without a live crowd: the Nemesis book, the world brain and the repeated payloads.
+ * The thresholds are about 40 times what a quiet machine measures, so only a real regression (a scan that became quadratic, a payload sent again every
+ * tick) breaks them; the live percentiles are checked by tools/perf_report.py budget.
+ */
+final class PerfBudget {
+  private PerfBudget() {}
+
+  static void run(GameTestHelper test, ServerPlayer p) {
+    // a full Nemesis book: 9 factions at the cap, 20 days
+    Nemesis.capOverride = 40;
+    try {
+      var d = new NemesisData();
+      var rng = new java.util.Random(4);
+      long day = 100, now = day * Nemesis.DAY + Nemesis.slot(8) + 5;
+      for (int f = 0; f < 9; f++) Nemesis.dailyTick(d, f, day, now);
+      for (int f = 0; f < 9; f++) for (int g = 0; g < 60; g++) if (Nemesis.create(d, f, 1 + g % Nemesis.MAX_RANK, now, rng) == null) break;
+      long worst = 0, total = 0;
+      int n = 0;
+      for (int dd = 1; dd <= 20; dd++)
+        for (int f = 0; f < 9; f++) {
+          long t0 = System.nanoTime();
+          Nemesis.dailyTick(d, f, day + dd, now + dd * Nemesis.DAY);
+          long dt = System.nanoTime() - t0;
+          worst = Math.max(worst, dt);
+          total += dt;
+          n++;
+        }
+      test.assertTrue(d.byId.size() >= 300, "Perf budget: the Nemesis book holds a full roster (" + d.byId.size() + ")");
+      test.assertTrue(worst < 400_000_000L, "Perf budget: one Nemesis daily tick of a full book stays under 400 ms (" + worst / 1_000_000 + " ms)");
+      test.assertTrue(total / n < 40_000_000L, "Perf budget: the Nemesis daily tick averages under 40 ms (" + total / n / 1000 + " us)");
+      long t0 = System.nanoTime();
+      for (int i = 0; i < 2000; i++) Nemesis.check(d, now + 30L * Nemesis.DAY + i);
+      test.assertTrue((System.nanoTime() - t0) / 2000 < 400_000L, "Perf budget: the per-tick Nemesis check averages under 0.4 ms");
+    } finally {
+      Nemesis.capOverride = null;
+    }
+    // the world brain at its cap: 512 settlements, two days of cycles, headless
+    var b = new WorldBrain();
+    var rng = new java.util.Random(3);
+    var sites = new java.util.ArrayList<>(WorldBrain.SITES.keySet());
+    java.util.Collections.sort(sites);
+    for (int i = 0; b.settlements.size() < WorldBrain.MAX_SETTLEMENTS && i < 20000; i++) {
+      var site = sites.get(rng.nextInt(sites.size()));
+      var info = WorldBrain.SITES.get(site);
+      b.settle(info.faction(), Sim.OVERWORLD, site, rng.nextInt(8000) - 4000, 64, rng.nextInt(8000) - 4000, 20 + info.tier() * 12, info.tier(), 0);
+    }
+    var r = Realm.fresh(0xC0FFEEL);
+    b.realm(r);
+    long worstCycle = 0, all = System.nanoTime();
+    long ticks = 2L * Realm.DAY;
+    for (long t = 1; t <= ticks; t++) {
+      long c0 = System.nanoTime();
+      if (t % WorldBrain.INFLUENCE == WorldBrain.INFLUENCE_AT) b.influenceCycle(t);
+      if (t % WorldBrain.SLOW == WorldBrain.SLOW_AT) b.slowCycle(t);
+      if (t % WorldBrain.RELATIONS == WorldBrain.RELATIONS_AT) b.relationsCycle(t);
+      r.step(null, b, t);
+      worstCycle = Math.max(worstCycle, System.nanoTime() - c0);
+    }
+    all = System.nanoTime() - all;
+    test.assertTrue(b.settlements.size() > 300, "Perf budget: the brain holds hundreds of settlements (" + b.settlements.size() + ")");
+    test.assertTrue(worstCycle < 400_000_000L, "Perf budget: no brain or realm cycle at 512 settlements takes 400 ms (" + worstCycle / 1_000_000 + " ms)");
+    test.assertTrue(all / ticks < 400_000L, "Perf budget: the brain averages under 0.4 ms per tick at 512 settlements (" + all / ticks + " ns)");
+    // a repeated payload is not sent again until it changes or its refresh comes
+    p.tickCount = 5000;
+    var same = new Ledger(-3, 1, 0, 0, 0, 0, 0, 0L, 0);
+    boolean first = Ledger.news(Ledger.HUD, p, same), again = Ledger.news(Ledger.HUD, p, same);
+    p.tickCount += Ledger.REFRESH;
+    boolean refreshed = Ledger.news(Ledger.HUD, p, same);
+    boolean changed = Ledger.news(Ledger.HUD, p, new Ledger(-3, 1, 0, 0, 7, 0, 0, 0L, 0));
+    test.assertTrue(first && !again && refreshed && changed, "Perf budget: an unchanged HUD update is held back until it changes or the refresh comes");
+    Ledger.HUD.remove(p.getUUID());
+    DialogueScripts.preload();
+    test.assertTrue(DialogueScripts.scripts().size() > 300, "Perf budget: the dialogue scripts load (" + DialogueScripts.scripts().size() + ")");
+  }
+}

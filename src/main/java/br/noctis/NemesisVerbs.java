@@ -59,7 +59,7 @@ final class NemesisVerbs {
     bus.addListener(EventPriority.HIGH, NemesisVerbs::guard);
     bus.addListener(EventPriority.HIGH, NemesisVerbs::friendly);
     bus.addListener(NemesisVerbs::interact);
-    bus.addListener(NemesisVerbs::daily);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("NemesisVerbs.daily", NemesisVerbs::daily));
     bus.addListener(EventPriority.HIGHEST, NemesisVerbs::beatenBack);
   }
 

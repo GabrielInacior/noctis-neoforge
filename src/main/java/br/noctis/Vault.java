@@ -86,7 +86,7 @@ final class Vault {
   static void init() {
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(Vault::click);
-    bus.addListener(Vault::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Vault.tick", Vault::tick));
     bus.addListener(Vault::hit);
   }
 

@@ -197,8 +197,8 @@ final class Dread {
                     .add(Attributes.STEP_HEIGHT, 1.1)
                     .add(Attributes.KNOCKBACK_RESISTANCE, .9)
                     .build()));
-    NeoForge.EVENT_BUS.addListener(Dread::hunt);
-    NeoForge.EVENT_BUS.addListener(Dread::lair);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Dread.hunt", Dread::hunt));
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Dread.lair", Dread::lair));
   }
 
   /** Permanent vitality taken from a fallen elder. Each player can absorb three. */

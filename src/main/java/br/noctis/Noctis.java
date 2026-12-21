@@ -127,6 +127,7 @@ public class Noctis {
     Fx.init(bus);
     Denizens.init(bus);
     Foundry.register(bus);
+    FrameFix.register(bus);
     Rooftop.init();
     Decor.init();
     Salon.init();
@@ -165,16 +166,17 @@ public class Noctis {
     NemesisNet.init();
     Quests.init();
     Dialogue.init();
+    Ledger.init();
     Lessons.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);
     registerTab(bus);
     var events = NeoForge.EVENT_BUS;
     events.addListener(this::commands);
-    events.addListener(Clans::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Clans.tick", Clans::tick));
     events.addListener(Clans::target);
     events.addListener(Clans::fallen);
-    events.addListener(this::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Noctis.tick", this::tick));
     events.addListener(this::kill);
     events.addListener(this::bite);
     events.addListener(this::login);

@@ -250,7 +250,7 @@ final class Enchants {
     bus.addListener(Enchants::dealt);
     bus.addListener(Enchants::struck);
     bus.addListener(Enchants::drops);
-    bus.addListener(Enchants::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Enchants.tick", Enchants::tick));
     bus.addListener(Enchants::tooltip);
   }
 }

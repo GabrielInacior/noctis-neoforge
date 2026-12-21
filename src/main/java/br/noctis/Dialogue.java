@@ -899,7 +899,8 @@ final class Dialogue {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener((ServerTickEvent.Post e) -> {
+    bus.addListener((net.neoforged.neoforge.event.server.ServerStartingEvent e) -> DialogueScripts.preload());
+    bus.addListener(ServerTickEvent.Post.class, Perf.w("Dialogue.tick", (ServerTickEvent.Post e) -> {
       var server = e.getServer();
       if (server.getTickCount() % 10 != 0) return;
       if (!SESSIONS.isEmpty())
@@ -909,7 +910,7 @@ final class Dialogue {
           else if (!holds(p, s)) close(p);
         }
       if (server.getTickCount() % 20 == 10) Journals.tick(server);
-    });
+    }));
     bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
       SESSIONS.remove(e.getEntity().getUUID());
       Journals.LAST.remove(e.getEntity().getUUID());

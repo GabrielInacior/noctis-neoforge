@@ -530,6 +530,7 @@ public final class PactTest {
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     RealmTest.run(test, p);
+    PerfBudget.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
     NemesisLifeTest.run(test, p);

@@ -29,7 +29,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The art library: twelve arts per pact beyond the five innate ones, unlocked by Blood Level and
@@ -204,10 +203,10 @@ final class Arts {
     SpellKit.init();
     Innate.init();
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Arts::tick);
-    bus.addListener(Arts::devices);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Arts.tick", Arts::tick));
+    bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Arts.devices", Arts::devices));
     bus.addListener(Arts::outgoing);
-    bus.addListener(Arts::creature);
+    bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Arts.creature", Arts::creature));
     bus.addListener(Arts::targets);
   }
 
@@ -865,6 +864,6 @@ final class Arts {
     for (int i = 0; i < 5; i++) slots[i] = slot(p, i);
     int[] mods = new int[ALL.size()];
     for (int i = 0; i < ALL.size(); i++) mods[i] = ALL.get(i).line < 0 ? -1 : data(p).getIntOr("mod." + ALL.get(i).id, -1);
-    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(p, new Sync(slots, Web.level(p), Bloodline.line(p), mods, Forms.slot(p), Mastery.snapshot(p), Lessons.indices(p)));
+    if (p.connection != null && p.connection.hasChannel(Sync.TYPE)) Perf.send(p, new Sync(slots, Web.level(p), Bloodline.line(p), mods, Forms.slot(p), Mastery.snapshot(p), Lessons.indices(p)));
   }
 }

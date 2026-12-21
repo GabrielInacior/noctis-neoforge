@@ -111,7 +111,7 @@ final class Denizens {
     TYPES.register(bus);
     bus.addListener((EntityAttributeCreationEvent e) -> e.put(DENIZEN.get(), net.minecraft.world.entity.Mob.createMobAttributes()
         .add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, .45).add(Attributes.FOLLOW_RANGE, 32).build()));
-    NeoForge.EVENT_BUS.addListener(Denizens::markers);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Denizens.markers", Denizens::markers));
     NeoForge.EVENT_BUS.addListener(Denizens::progress);
   }
 

@@ -24,7 +24,7 @@ final class LimiarAmbience {
   static int howls;
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(LimiarAmbience::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("LimiarAmbience.tick", LimiarAmbience::tick));
   }
 
   /** Ticks until the next howl for this player: shorter for a wolf-pact player. */

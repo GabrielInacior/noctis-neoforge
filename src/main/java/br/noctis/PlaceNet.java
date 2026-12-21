@@ -10,7 +10,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
@@ -124,11 +123,11 @@ final class PlaceNet {
       if (place != null) list.add(place);
     }
     // cut into batches so that a player who has found thousands of places does not make one huge packet: the first one replaces the cache, the rest add to it
-    for (int from = 0; from == 0 || from < list.size(); from += BATCH) PacketDistributor.sendToPlayer(p, new Sync(from == 0, list.subList(from, Math.min(list.size(), from + BATCH))));
+    for (int from = 0; from == 0 || from < list.size(); from += BATCH) Perf.send(p, new Sync(from == 0, list.subList(from, Math.min(list.size(), from + BATCH))));
   }
 
   static void add(ServerPlayer p, PlaceNames.Place place) {
     if (p.connection == null || !p.connection.hasChannel(Sync.TYPE)) return;
-    PacketDistributor.sendToPlayer(p, new Sync(false, List.of(place)));
+    Perf.send(p, new Sync(false, List.of(place)));
   }
 }

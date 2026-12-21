@@ -43,7 +43,9 @@ final class AtlasServer {
   static void tick(ServerTickEvent.Post ev) {
     var s = ev.getServer();
     int t = s.getTickCount();
+    long t0 = Perf.t();
     for (var p : s.getPlayerList().getPlayers()) if ((t + p.getId()) % 20 == 0) step(s, p);
+    Perf.end("AtlasServer.tick", t0);
   }
 
   @SubscribeEvent

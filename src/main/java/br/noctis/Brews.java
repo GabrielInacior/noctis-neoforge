@@ -558,7 +558,7 @@ final class Brews {
     events.addListener(Brews::brewing);
     events.addListener(Brews::gate);
     events.addListener(Brews::sip);
-    events.addListener(Brews::tick);
+    events.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Brews.tick", Brews::tick));
     events.addListener(Brews::heal);
     events.addListener(Brews::struck);
     events.addListener(Brews::tooltip);

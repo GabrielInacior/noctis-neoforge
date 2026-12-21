@@ -1336,7 +1336,7 @@ final class Quests {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Quests::onTick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("Quests.onTick", Quests::onTick));
     // last, so a death that another listener cancels (a revival) fails no quest
     bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, LivingDeathEvent.class, Quests::onDeath);
     bus.addListener((PlayerEvent.ItemCraftedEvent e) -> {

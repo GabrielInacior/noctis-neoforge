@@ -728,7 +728,8 @@ final class PlaceNames extends SavedData {
       clearQueue();
     });
     bus.addListener(
-        (ServerTickEvent.Post e) -> {
+        ServerTickEvent.Post.class,
+        Perf.w("PlaceNames.tick", (ServerTickEvent.Post e) -> {
           var server = e.getServer();
           int t = server.getTickCount();
           if (t % 20 == 7 && Config.placeNames()) {
@@ -737,7 +738,7 @@ final class PlaceNames extends SavedData {
           }
           if (t % 20 == 13 && Config.placeNames())
             for (var p : server.getPlayerList().getPlayers()) if (((t / 20) & 1) == (p.getId() & 1) && !p.isSpectator()) discover(p);
-        });
+        }));
     bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
       if (e.getEntity() instanceof ServerPlayer p) {
         PlaceNet.sendAll(p);

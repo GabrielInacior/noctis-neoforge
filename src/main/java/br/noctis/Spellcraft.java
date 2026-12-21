@@ -813,11 +813,11 @@ final class Spellcraft {
   static void init() {
     ArtFx.init();
     var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
-    bus.addListener(Spellcraft::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("Spellcraft.tick", Spellcraft::tick));
     bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e)->{
       waves.clear(); zones.clear(); traps.clear(); last.clear(); clearGates();
     });
-    bus.addListener(Spellcraft::player);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Spellcraft.player", Spellcraft::player));
     bus.addListener(Spellcraft::outgoing);
   }
 

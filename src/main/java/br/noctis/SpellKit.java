@@ -391,7 +391,7 @@ final class SpellKit {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(SpellKit::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("SpellKit.tick", SpellKit::tick));
     bus.addListener((ServerTickEvent.Pre e) -> newTick());
     bus.addListener((ServerStoppedEvent e) -> clear());
   }

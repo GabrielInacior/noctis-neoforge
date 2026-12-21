@@ -580,6 +580,8 @@ final class DialogueTest {
     Quests.accept(p, q);
     var b = book(test, p);
     int x = (int) Math.floor(p.getX()) + 2, z = (int) Math.floor(p.getZ()) + 2;
+    // DialogueQuests.ground() answers null for a chunk that is not loaded, and the neighbouring chunk loads asynchronously: under load the relic was not laid in time.
+    test.getLevel().getChunk(x >> 4, z >> 4);
     q.param("x", Integer.toString(x));
     q.param("z", Integer.toString(z));
     for (var o : q.objectives) o.at(o.dim, x, 0, z, o.radius);

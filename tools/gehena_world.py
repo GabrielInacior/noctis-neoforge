@@ -350,7 +350,8 @@ ns['default_fluid'] = state('blood', level=0)  # aquifers and the sea fill with 
 ns['sea_level'] = 63
 ns['aquifers_enabled'] = True
 ns['ore_veins_enabled'] = False
-ns['surface_rule'] = surface_rule
+from surface_balance import balance  # noqa: E402  (long strata sequences become trees, docs/PERFORMANCE.md)
+ns['surface_rule'] = balance(surface_rule)
 # Climate scale. Temperature has its first octave at -10, which at the Overworld's 0.25 means a wavelength of 4096 blocks:
 # one temperature band (and so two or three biomes) fills the whole neighbourhood of the spawn. Doubling the scale gives
 # bands of about 1000 blocks. Humidity is already at 512 to 1024 blocks; it keeps the Overworld scale.

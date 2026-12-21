@@ -53,7 +53,7 @@ final class LodgeSeats {
   private static final Set<Long> FAILED = new HashSet<>();
 
   static void init() {
-    NeoForge.EVENT_BUS.addListener(LodgeSeats::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("LodgeSeats.tick", LodgeSeats::tick));
   }
 
   static void tick(PlayerTickEvent.Post e) {

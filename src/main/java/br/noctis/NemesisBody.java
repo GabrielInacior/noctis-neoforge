@@ -107,7 +107,7 @@ final class NemesisBody {
   static void init() {
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(NemesisBody::onJoin);
-    bus.addListener(NemesisBody::onTick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("NemesisBody.onTick", NemesisBody::onTick));
     bus.addListener(NemesisBody::incoming);
     bus.addListener(EventPriority.LOW, NemesisBody::cap);
     bus.addListener(NemesisBody::landed);
@@ -534,17 +534,26 @@ final class NemesisBody {
     if (!Nemesis.enabled()) return;
     var s = e.getServer();
     long gt = s.overworld().getGameTime();
+    long pt = Perf.t();
     if (Math.floorMod(gt, 100) == 37) director(s, gt);
+    Perf.end(">NemesisBody.director", pt);
+    pt = Perf.t();
     if (Math.floorMod(gt, 20) == 3) announce(s, Nemesis.data(s));
+    Perf.end(">NemesisBody.announce", pt);
+    pt = Perf.t();
     if (Math.floorMod(gt, 1200) == 211) {
       for (var p : s.getPlayerList().getPlayers())
         if (p.isAlive() && !p.isSpectator() && Noctis.get(p, "path") != 0) NemesisEncounters.sample(Noctis.data(p), WorldBrain.get(s).dim(p.level().dimension().identifier()), p.blockPosition());
     }
+    Perf.end(">NemesisBody.sample", pt);
+    pt = Perf.t();
     if (Math.floorMod(gt, 40) == 9) {
       var dd = Nemesis.data(s);
       for (var p : s.getPlayerList().getPlayers()) if (p.isAlive()) NemesisScenes.chase((ServerLevel) p.level(), p, dd, gt);
     }
+    Perf.end(">NemesisBody.chase", pt);
     if (LIVE.isEmpty() || Math.floorMod(gt, 10) != 6) return;
+    pt = Perf.t();
     var d = Nemesis.data(s);
     for (var entry : new ArrayList<>(LIVE.entrySet())) {
       var lv = entry.getValue();
@@ -562,6 +571,7 @@ final class NemesisBody {
       }
       think(l, m, n, lv, gt);
     }
+    Perf.end(">NemesisBody.live", pt);
   }
 
   /** Twice a second for a loaded body: leaving, speaking first, and the traits that act on their own. */

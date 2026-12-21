@@ -34,7 +34,7 @@ final class Verdict {
   private static final Map<UUID, Integer> PENDING = new HashMap<>();
 
   static void init() {
-    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Verdict::tick);
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("Verdict.tick", Verdict::tick));
   }
 
   // ------------------------------------------------------------------ who may

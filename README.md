@@ -62,6 +62,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Compass and World Map (the Atlas)](docs/ATLAS.md): quest tracking, the compass, the 3D map, its cache and numbers, the Nemesis adapter.
 - [Enemy skins (mobs 17)](docs/MOBS17.md): why the enemies read smooth, the ranked list with numbers, the painter, before and after in the game and what is still weak.
 - [The Noctis Guide](docs/GUIDE.md): the in-game encyclopedia, its page format, pictures, translation and tests; [pictures still to capture](docs/GUIDE_SHOTS.md).
+- [Performance: method, numbers, budgets](docs/PERFORMANCE.md): the cost harness, before and after tables, what is still slow.
 - [Test evidence and remaining work](docs/TESTING.md) and the [release history](CHANGELOG.md).
 - [Translations](docs/i18n-report.md) and the shared [glossary](docs/GLOSSARY.md).
 - [Development handoff, in Portuguese](CLAUDE.md) and the [coordination log](docs/COORDENACAO.md).

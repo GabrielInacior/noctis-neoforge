@@ -9,7 +9,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Forms are skills of their own. A pact has one innate form (the bat, the wolf, the armour of
@@ -309,6 +308,6 @@ final class Forms {
       long left = data(p).getLongOr("formend", 0) - now(p);
       s = new State(total == FOREVER ? FOREVER : (int) Math.max(0, left), total, art, art < 0 ? 0 : Mastery.level(p, Arts.ALL.get(art)));
     }
-    PacketDistributor.sendToPlayer(p, s);
+    Perf.send(p, s);
   }
 }

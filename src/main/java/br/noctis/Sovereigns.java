@@ -26,7 +26,7 @@ final class Sovereigns {
 
   static void init() {
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Sovereigns::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Sovereigns.tick", Sovereigns::tick));
     bus.addListener(Sovereigns::tough);
     bus.addListener(Sovereigns::death);
     bus.addListener(Sovereigns::leave);

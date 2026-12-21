@@ -57,7 +57,7 @@ final class Trinkets {
     for (var a : ALL)
       Foundry.items.put(a.id, ITEMS.registerItem(a.id, p -> new Accessories.Wear(p.stacksTo(1).rarity(a.id.equals("seraph_feather") ? Rarity.EPIC : Rarity.UNCOMMON), a.id)));
     var bus = NeoForge.EVENT_BUS;
-    bus.addListener(Trinkets::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class, Perf.w("Trinkets.tick", Trinkets::tick));
     bus.addListener(Trinkets::incoming);
     bus.addListener(Trinkets::outgoing);
     bus.addListener(Trinkets::dealt);

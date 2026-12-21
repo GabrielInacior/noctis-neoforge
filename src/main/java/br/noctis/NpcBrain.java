@@ -622,7 +622,9 @@ final class NpcBrain {
       // a section that is not ready: the post stands in for a home until the next assignment
     }
     if (d.bloc() == 0) {
+      long pt = Perf.t();
       var c = findCoffin(l, m.post, 14, 4);
+      Perf.end(">NpcBrain.findCoffin", pt);
       if (c != null) {
         m.home = c;
         m.homeKind = 2;
@@ -634,10 +636,25 @@ final class NpcBrain {
     BlockPos best = null;
     double bd = Double.MAX_VALUE;
     var pos = new BlockPos.MutableBlockPos();
+    // The search looks at 29 x 29 x 9 cells; a section whose palette has no coffin is skipped whole, and a chunk that is not loaded is not loaded for it (docs/PERFORMANCE.md).
+    long lastKey = Long.MIN_VALUE;
+    boolean lastHas = false;
     for (int dy = -ry; dy <= ry; dy++)
       for (int dz = -rx; dz <= rx; dz++)
         for (int dx = -rx; dx <= rx; dx++) {
-          pos.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
+          int x = at.getX() + dx, y = at.getY() + dy, z = at.getZ() + dz;
+          long key = net.minecraft.core.SectionPos.asLong(x >> 4, y >> 4, z >> 4);
+          if (key != lastKey) {
+            lastKey = key;
+            lastHas = false;
+            var chunk = l.getChunkSource().getChunkNow(x >> 4, z >> 4);
+            if (chunk != null) {
+              int i = chunk.getSectionIndex(y);
+              lastHas = i >= 0 && i < chunk.getSectionsCount() && chunk.getSection(i).maybeHas(Coffin::is);
+            }
+          }
+          if (!lastHas) continue;
+          pos.set(x, y, z);
           if (!Coffin.is(l.getBlockState(pos))) continue;
           double dd = dx * dx + dy * dy + dz * dz;
           if (dd < bd) {
@@ -671,7 +688,11 @@ final class NpcBrain {
       m.fear = Math.max(0, m.fear - 4);
       return;
     }
-    if (m.post == null) assign(d, l, now);
+    if (m.post == null) {
+      long pt = Perf.t();
+      assign(d, l, now);
+      Perf.end(">NpcBrain.assign", pt);
+    }
     else if (m.settlement == null && now % 1200 < THINK) {
       link(d, l);
       if (m.settlement != null) {

@@ -156,7 +156,7 @@ final class Decor {
           };
       Foundry.items.put(p.id, ITEMS.registerSimpleBlockItem(p.id, holder));
     }
-    NeoForge.EVENT_BUS.addListener(Decor::seats);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, Perf.w("Decor.seats", Decor::seats));
   }
 
   /** Resolved while blocks register, so the base must be registered earlier in the same pass. */

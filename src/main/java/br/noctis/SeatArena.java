@@ -70,7 +70,7 @@ final class SeatArena {
   static void init() {
     var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
     bus.addListener(SeatArena::use);
-    bus.addListener(SeatArena::tick);
+    bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("SeatArena.tick", SeatArena::tick));
   }
 
   // ------------------------------------------------------------------ the key

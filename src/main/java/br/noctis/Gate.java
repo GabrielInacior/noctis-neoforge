@@ -49,7 +49,7 @@ final class Gate {
     var brazier = Foundry.BLOCKS.registerBlock("blood_brazier", Brazier::new, p -> p.strength(3, 6).lightLevel(s -> 15).noOcclusion().sound(SoundType.METAL));
     Foundry.items.put("blood_brazier", ITEMS.registerSimpleBlockItem("blood_brazier", brazier));
     Foundry.BLOCKS.registerBlock("gehena_portal", Portal::new, p -> p.noCollision().strength(-1, 3600000).lightLevel(s -> 12).noLootTable().sound(SoundType.GLASS).noOcclusion());
-    NeoForge.EVENT_BUS.addListener(Gate::tick);
+    NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("Gate.tick", Gate::tick));
   }
 
   static Block frame() {
