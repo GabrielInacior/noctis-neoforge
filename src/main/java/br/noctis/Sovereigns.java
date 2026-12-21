@@ -37,7 +37,7 @@ final class Sovereigns {
   }
 
   /** Damage multiplier of the slam: the Threshold's Sovereigns (level 28) and the kings of Gehena (level 70). */
-  static final float THRESHOLD_SLAM = 2.2f, KING_SLAM = 2.6f;
+  static final float THRESHOLD_SLAM = 1.3f, KING_SLAM = 1.35f;
 
   static Raider summon(ServerPlayer p, BlockPos pos, int f) {
     var l = p.level();
@@ -67,7 +67,7 @@ final class Sovereigns {
         Component.literal(Clans.COLORS[f] + (ancient ? Gehena.KINGS[f - 1] : TITLES[f])));
     // The Threshold's Sovereigns are the wall before Stage III (level 28); the kings of Gehena wait at level 70.
     // Health beyond the 1024 game limit is virtual: incoming damage shrinks by the same ratio.
-    int virtual = ancient ? 2600 + f * 200 : 700 + f * 120;
+    int virtual = ancient ? 40400 + f * 200 : 8750 + f * 50;
     m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.min(1024, virtual));
     m.getPersistentData().putInt("virtualHp", virtual);
     m.setHealth(m.getMaxHealth());

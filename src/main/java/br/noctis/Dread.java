@@ -100,47 +100,47 @@ final class Dread {
   };
   static final int[] LENGTH = {0, 50, 70, 60, 60, 40, 60, 40, 45, 40, 50, 50, 70, 50, 110, 56, 90, 90, 60, 70, 90, 80, 150, 90, 100, 90, 80, 90, 100, 80};
   static final Kind[] KINDS = {
-    new Kind(T.n("The Hollow Seraph"), "boss_seraph", 4200, 18, .3, 1.7, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
+    new Kind(T.n("The Hollow Seraph"), "boss_seraph", 58750, 18, .3, 1.7, true, 0x8f58e8, BossEvent.BossBarColor.PURPLE,
         new int[][] {{FEATHERS, LANCES}, {FEATHERS, LANCES, RING}, {FEATHERS, FEATHERS, LANCES, RING, DIVE}}),
-    new Kind(T.n("Countess Maren, Elder of Vesper"), "boss_maren", 950, 8, .30, 1.35, false, 0xe0354f, BossEvent.BossBarColor.RED,
+    new Kind(T.n("Countess Maren, Elder of Vesper"), "boss_maren", 5900, 8, .30, 1.35, false, 0xe0354f, BossEvent.BossBarColor.RED,
         new int[][] {{THORNS, DRAIN}, {THORNS, DRAIN, DIVE}, {THORNS, THORNS, DRAIN, DIVE, SUMMON}}),
-    new Kind(T.n("Hrodulf, Alpha of Frostfang"), "boss_hrodulf", 1050, 10, .34, 1.45, false, 0x7fd4ff, BossEvent.BossBarColor.BLUE,
+    new Kind(T.n("Hrodulf, Alpha of Frostfang"), "boss_hrodulf", 5800, 10, .34, 1.45, false, 0x7fd4ff, BossEvent.BossBarColor.BLUE,
         new int[][] {{ICE_RUN, HOWL}, {ICE_RUN, HOWL, LEAP}, {ICE_RUN, ICE_RUN, HOWL, LEAP, SUMMON}}),
-    new Kind(T.n("Grandmaster Aldric"), "boss_aldric", 900, 12, .28, 1.25, false, 0xffd84a, BossEvent.BossBarColor.YELLOW,
+    new Kind(T.n("Grandmaster Aldric"), "boss_aldric", 5700, 12, .28, 1.25, false, 0xffd84a, BossEvent.BossBarColor.YELLOW,
         new int[][] {{CONSECRATE, VOLLEY}, {CONSECRATE, VOLLEY, LANCES}, {CONSECRATE, CONSECRATE, VOLLEY, LANCES, RING}}),
-    new Kind(T.n("The Gorged One"), "boss_gorged", 480, 6, .22, 1.7, false, 0xa01a5c, BossEvent.BossBarColor.RED,
+    new Kind(T.n("The Gorged One"), "boss_gorged", 2450, 6, .22, 1.7, false, 0xa01a5c, BossEvent.BossBarColor.RED,
         new int[][] {{TENDRILS, DRAIN}, {TENDRILS, DRAIN, SUMMON}, {TENDRILS, TENDRILS, DRAIN, SUMMON, RING}}),
-    new Kind(T.n("Fenrath the Feral"), "boss_fenrath", 440, 4, .38, 1.35, false, 0x9adfff, BossEvent.BossBarColor.BLUE,
+    new Kind(T.n("Fenrath the Feral"), "boss_fenrath", 2500, 4, .38, 1.35, false, 0x9adfff, BossEvent.BossBarColor.BLUE,
         new int[][] {{REND, LEAP}, {REND, LEAP, DIVE}, {REND, REND, LEAP, DIVE, HOWL}}),
-    new Kind(T.n("Witchfinder Kael"), "boss_kael", 420, 8, .30, 1.15, false, 0xff8a1e, BossEvent.BossBarColor.YELLOW,
+    new Kind(T.n("Witchfinder Kael"), "boss_kael", 2400, 8, .30, 1.15, false, 0xff8a1e, BossEvent.BossBarColor.YELLOW,
         new int[][] {{PYRE, RAIN}, {PYRE, RAIN, SUMMON}, {PYRE, PYRE, RAIN, VOLLEY}}),
-    new Kind(T.n("Vharn, the Cinder Tyrant"), "boss_vharn", 2100, 14, .30, 1.6, false, 0xff6a1e, BossEvent.BossBarColor.RED,
+    new Kind(T.n("Vharn, the Cinder Tyrant"), "boss_vharn", 22050, 14, .30, 1.6, false, 0xff6a1e, BossEvent.BossBarColor.RED,
         new int[][] {{FISSURE, RAIN}, {FISSURE, RAIN, LEAP}, {FISSURE, FISSURE, RAIN, LEAP, RING}}),
-    new Kind(T.n("Nyx, Shepherd of the Void"), "boss_nyx", 2600, 14, .32, 1.4, true, 0x9b7bff, BossEvent.BossBarColor.PURPLE,
+    new Kind(T.n("Nyx, Shepherd of the Void"), "boss_nyx", 26950, 14, .32, 1.4, true, 0x9b7bff, BossEvent.BossBarColor.PURPLE,
         new int[][] {{RIFT, DIVE}, {RIFT, DIVE, DRAIN}, {RIFT, RIFT, DIVE, DRAIN, RAIN}}),
     // Kind 9: the Elder of the Bjornheim Hold, who wakes in the great mead hall (a lair boss; no hunt).
-    new Kind(T.n("Jarl Bjarnulf, Elder of Bjornheim"), "boss_bjarnulf", 1100, 12, .30, 1.45, false, 0x3f7fd0, BossEvent.BossBarColor.BLUE,
+    new Kind(T.n("Jarl Bjarnulf, Elder of Bjornheim"), "boss_bjarnulf", 5700, 12, .30, 1.45, false, 0x3f7fd0, BossEvent.BossBarColor.BLUE,
         new int[][] {{AXE_HURL, LEAP}, {AXE_HURL, LEAP, HOWL}, {AXE_HURL, AXE_HURL, LEAP, RING, RAIN}}),
     // Kinds 10 to 12: the Elders of Gehena (docs/PLAN_NEMESIS_CORE.md, Phase 4). Their Seats are rooms (SeatArena), their wards are SeatKit's.
-    new Kind(T.n("Baba Rada, Elder of the Strigoi"), "boss_rada", 1200, 10, .26, 1.3, false, 0x6b8a3a, BossEvent.BossBarColor.GREEN,
+    new Kind(T.n("Baba Rada, Elder of the Strigoi"), "boss_rada", 19650, 10, .26, 1.3, false, 0x6b8a3a, BossEvent.BossBarColor.GREEN,
         new int[][] {{ROOTS, DRAIN}, {ROOTS, DRAIN, SUMMON}, {ROOTS, ROOTS, DRAIN, SUMMON, RING}}),
-    new Kind(T.n("Mother Naamah, Elder of the Lilin"), "boss_naamah", 1100, 6, .30, 1.4, false, 0xb58cff, BossEvent.BossBarColor.PURPLE,
+    new Kind(T.n("Mother Naamah, Elder of the Lilin"), "boss_naamah", 22700, 6, .30, 1.4, false, 0xb58cff, BossEvent.BossBarColor.PURPLE,
         new int[][] {{SENTENCE, RAIN}, {SENTENCE, RAIN, VOLLEY}, {SENTENCE, SENTENCE, RAIN, VOLLEY, DIVE}}),
-    new Kind(T.n("Steinar Unpaid, Elder of the Draugr"), "boss_steinar", 1500, 16, .24, 1.5, false, 0x8a96a8, BossEvent.BossBarColor.WHITE,
+    new Kind(T.n("Steinar Unpaid, Elder of the Draugr"), "boss_steinar", 25150, 16, .24, 1.5, false, 0x8a96a8, BossEvent.BossBarColor.WHITE,
         new int[][] {{WRIT, LEAP}, {WRIT, LEAP, SUMMON}, {WRIT, WRIT, LEAP, SUMMON, RING}}),
     // Kinds 13 to 15: the three Elders of the wolves who have no clan on the chart or none with a hall of its own (docs/PLAN_NEMESIS_CORE.md, Phase 5).
-    new Kind(T.n("Oona Who Answers, Elder of the Moonhowl"), "boss_oona", 1000, 8, .30, 1.4, false, 0xbfd8ff, BossEvent.BossBarColor.BLUE,
+    new Kind(T.n("Oona Who Answers, Elder of the Moonhowl"), "boss_oona", 9700, 8, .30, 1.4, false, 0xbfd8ff, BossEvent.BossBarColor.BLUE,
         new int[][] {{MOONFALL, HOWL}, {MOONFALL, HOWL, LEAP}, {MOONFALL, MOONFALL, HOWL, LEAP, RING}}),
-    new Kind(T.n("Dagan the Lean, Elder of the Bloodmaw"), "boss_dagan", 1300, 12, .36, 1.5, false, 0xd05a2a, BossEvent.BossBarColor.RED,
+    new Kind(T.n("Dagan the Lean, Elder of the Bloodmaw"), "boss_dagan", 16550, 12, .36, 1.5, false, 0xd05a2a, BossEvent.BossBarColor.RED,
         new int[][] {{SCENT, LEAP}, {SCENT, LEAP, REND}, {SCENT, SCENT, LEAP, REND, HOWL}}),
-    new Kind(T.n("Hesper Rootbound, Elder of the Thornhide"), "boss_hesper", 1600, 14, .24, 1.7, false, 0x4a9a3a, BossEvent.BossBarColor.GREEN,
+    new Kind(T.n("Hesper Rootbound, Elder of the Thornhide"), "boss_hesper", 20750, 14, .24, 1.7, false, 0x4a9a3a, BossEvent.BossBarColor.GREEN,
         new int[][] {{BRIAR, DRAIN}, {BRIAR, DRAIN, SUMMON}, {BRIAR, BRIAR, DRAIN, SUMMON, RAIN}}),
     // Kinds 16 to 18: the three Elders of the hunters beyond Aldric (docs/PLAN_NEMESIS_CORE.md, Phase 6).
-    new Kind(T.n("Marshal Dorcas Reed, Elder of the Gunwardens"), "boss_dorcas", 1150, 10, .30, 1.3, false, 0xd9a441, BossEvent.BossBarColor.YELLOW,
+    new Kind(T.n("Marshal Dorcas Reed, Elder of the Gunwardens"), "boss_dorcas", 10600, 10, .30, 1.3, false, 0xd9a441, BossEvent.BossBarColor.YELLOW,
         new int[][] {{DEAD_EYE, VOLLEY}, {DEAD_EYE, VOLLEY, DIVE}, {DEAD_EYE, DEAD_EYE, VOLLEY, LEAP, RING}}),
-    new Kind(T.n("Magister Quell, Elder of the Arcanum"), "boss_quell", 1350, 8, .26, 1.4, false, 0x3fc7c0, BossEvent.BossBarColor.GREEN,
+    new Kind(T.n("Magister Quell, Elder of the Arcanum"), "boss_quell", 18950, 8, .26, 1.4, false, 0x3fc7c0, BossEvent.BossBarColor.GREEN,
         new int[][] {{ORRERY, RAIN}, {ORRERY, RAIN, LANCES}, {ORRERY, ORRERY, RAIN, LANCES, DRAIN}}),
-    new Kind(T.n("Mister Lamb, Elder of the Nightblades"), "boss_lamb", 1250, 6, .38, 1.25, false, 0x8a8a9a, BossEvent.BossBarColor.WHITE,
+    new Kind(T.n("Mister Lamb, Elder of the Nightblades"), "boss_lamb", 23350, 6, .38, 1.25, false, 0x8a8a9a, BossEvent.BossBarColor.WHITE,
         new int[][] {{WHISTLE, LEAP}, {WHISTLE, LEAP, REND}, {WHISTLE, WHISTLE, LEAP, REND, RAIN}}),
   };
   /** Damage multiplier of every attack, by kind. */
@@ -151,7 +151,9 @@ final class Dread {
   static final int[] LEVEL = {90, 18, 18, 18, 8, 8, 8, 40, 50, 18, 55, 62, 70, 32, 45, 60, 35, 50, 65};
   /** Largest share of the target's maximum health one boss blow may take. */
   static final float HIT_CAP = .4f;
-  static final float[] DAMAGE = {2.3f, 1.1f, 1.0f, 1.15f, .9f, .95f, .9f, 1.4f, 1.55f, 1.0f, 1.6f, 1.5f, 1.7f, 1.2f, 1.45f, 1.55f, 1.3f, 1.5f, 1.6f};
+  /** The most one blow can take off a boss before its virtual health scales it down: the Might curve reaches blows near 200 at the cap. */
+  static final float HURT_CAP = 600f;
+  static final float[] DAMAGE = {1.21f, 0.75f, 0.75f, 0.75f, 0.75f, 0.75f, 0.75f, 0.75f, 0.82f, 0.75f, 1.29f, 1.37f, 1.5f, 1f, 1.16f, 1.33f, 1.02f, 1.22f, 1.42f};
   static final DeferredRegister<EntityType<?>> TYPES =
       DeferredRegister.create(Registries.ENTITY_TYPE, "noctis");
   static final DeferredHolder<EntityType<?>, EntityType<Boss>> BOSS =
@@ -550,7 +552,7 @@ final class Dread {
       }
       boolean kill = source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL);
       float resolve = Math.min(1, 1024f / kindData().hp());
-      return super.hurtServer(level, source, kill ? damage : Seat.ward(this, source, Math.min(damage, 80) * resolve));
+      return super.hurtServer(level, source, kill ? damage : Seat.ward(this, source, Math.min(damage, HURT_CAP) * resolve));
     }
 
     /** A Seat boss that is waiting can be spoken to: use her. */

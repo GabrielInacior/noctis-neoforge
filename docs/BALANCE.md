@@ -35,23 +35,26 @@ Each dimension pays full while the player is inside its level window and fades t
 
 ## Monster strength
 
-`Fiends.java` lists Overworld values (made for levels 1-30). Gehena multiplies them by depth: outer lands x8 health and x4 damage, far lands x12 and x5, deepest caves and catacombs x16 and x6. A Gehena kill counts for 40 percent, so it is worth about 40 to 110 XP: 55 to 60 kills per level at level 55 and about 50 at level 90.
+Since the Might rebalance (20/12/2026, [MIGHT.md](MIGHT.md)) the numbers below are the new ones; the generated "Might model" block further down checks them against the player. `Fiends.java` lists Overworld values (made for levels 1-30); the Overworld and Limiar natives rise with the nearest bound player up to level 30 (`Might.ZONE_HP`, `ZONE_DMG`). Gehena multiplies the table by depth: outer lands x30 health and x5.5 damage, far lands x34 and x5.8, deepest caves and catacombs x44 and x8 (they were x8/x4, x12/x5, x16/x6). Health above the game limit of 1024 is virtual. A Gehena kill still pays Blood XP on the old health (`Fiends.Kind.xpHealth`), so it counts for 40 percent of 8x, 12x or 16x: the road is unchanged.
+
+Raiders, bounty hunters, garrisons, raid bodies and named enemies rise with the nearest bound player, eased by 0.6 (`Might.RAID_EASE`).
 
 ## Bosses
 
-Health above the game limit of 1024 is virtual: incoming damage shrinks by the same ratio (`Dread.hurtServer`, `Sovereigns.tough`). Damage multipliers rise with the level each boss is made for.
+Health above the game limit of 1024 is virtual: incoming damage shrinks by the same ratio (`Dread.hurtServer`, `Sovereigns.tough`). A single blow is capped at 600 before that scaling (it was 80). Damage multipliers and health were solved with `tools/might_sim.py --solve` for a fight of about 70 seconds (Trials), 100 (Elders, Sovereigns), 130 to 150 (Vharn, Nyx, Seraph, Kings) at a survival margin of 1.25, then checked on all three pacts.
 
-| Boss | Level | Health | Damage |
+| Boss | Level | Health (before / after) | Damage (before / after) |
 |---|---|---|---|
-| Trials (Gorged One, Fenrath, Kael) | 8 | 420-480 | x0.9-0.95 |
-| Elders (Maren, Hrodulf, Aldric, Bjarnulf) | 18 | 900-1100 | x1.0-1.15 |
-| Sovereigns of the Threshold | 28 | 820-1060 | slam x2.2 (magic) |
-| Vharn | 40 | 2100 | x1.4 |
-| Nyx | 50 | 2600 | x1.55 |
-| Kings of Gehena | 70 | 2800-3200 | slam x2.6 (magic) |
-| Hollow Seraph | 90 | 4200 | x2.3 |
+| Trials (Gorged One, Fenrath, Kael) | 8 | 420-480 / 2,250-2,500 | x0.9-0.95 / x0.75 |
+| Elders (Maren, Hrodulf, Aldric, Bjarnulf) | 18 | 900-1,100 / 5,400-5,900 | x1.0-1.15 / x0.75 |
+| Sovereigns of the Threshold | 28 | 820-1,060 / 8,800-8,900 | slam x2.2 / x1.3 |
+| Vharn | 40 | 2,100 / 22,050 | x1.4 / x0.75 |
+| Nyx | 50 | 2,600 / 26,950 | x1.55 / x0.82 |
+| Gehena Elders (Rada, Naamah, Steinar, Oona, Dagan, Hesper, Dorcas, Quell, Lamb) | 32-70 | 1,000-1,600 / 9,700-25,150 | x1.2-1.7 / x1.0-1.5 |
+| Kings of Gehena | 70 | 2,800-3,200 / 40,600-41,000 | slam x2.6 / x1.35 |
+| Hollow Seraph | 90 | 4,200 / 58,750 | x2.3 / x1.21 |
 
-No single boss blow takes more than 40 percent of the target's maximum health (`Dread.HIT_CAP`, also used by the Sovereign slam). Boss attacks are magic damage and ignore armour, so armour tiers matter against the mobs of each dimension and health, healing and dodging decide the boss fights. The fairness table in [PROGRESSION.md](PROGRESSION.md) gives the modelled margin of each boss at its own level.
+The damage multipliers fell because a bound player now has 60 to 180 health and a ward, and because one typical hit in eight seconds is what the pacing model measures; the fights are longer and the boss's attacks (areas, summons, phases) matter more. No single boss blow takes more than 40 percent of the target's maximum health (`Dread.HIT_CAP`, also used by the Sovereign slam). Boss attacks are magic damage and ignore armour, so armour tiers matter against the mobs of each dimension while health, ward, healing and dodging decide the boss fights. The fairness table in [PROGRESSION.md](PROGRESSION.md) gives the modelled margin of each boss at its own level.
 
 ## Armour
 
@@ -166,6 +169,111 @@ A person who leans on two spokes spends every point of a Blood Level on the chea
 Reading the table. **Pacing model** is the damage multiplier `tools/pacing_sim.py` assumes (1 + 0.04 x 35 percent of the points x the value scale), which the boss margins were set against. The old web gave a focused build far more than the model at levels 10 to 40 (x2.3 to x3.0 for the Bruiser, because deep notables were takeable at level 1 with enough points), so those margins were pessimistic in practice; the new web is close to the model at levels 5 and 10 and above it from 20, so the margins hold, and its offence at the cap is 10 to 25 percent under the old web (values x0.7 spread over 224 points) while its survival is slightly higher (the whole web is taken: x7.66 for every build). One thing to watch in play: at the cap every build owns the whole web, so the choice is made in the first 60 levels, not at the end (the Callings are what keeps two builds different late: they depend on what was taken first, but at 224 points all six reach tier III). The indices of the three builds are different measures and must not be compared with each other.
 
 <!-- RPGSIM:END -->
+
+<!-- MIGHTSIM:BEGIN (generated by tools/might_sim.py) -->
+### Might model (generated by `tools/might_sim.py`)
+
+Constants are read from `Might.java` (gift table, stage kicker, caps, rating), `Fiends.java` (depth multipliers), `Dread.java`, `Sovereigns.java` and the Web walk of `tools/rpg_sim.py`. Player: gear tier by level (Initiate to Eternal), 1.6 swings a second, Elder Hearts (+6 health) from level 18, the Bruiser Web (Might and Guard) unless stated. Pack fights are toe to toe against enemies that attack 0.75 times a second. Boss fights use the pacing model (60 percent uptime, x1.5 arts, x1.5 sustain, 50 percent of boss blows land).
+
+#### The jump: a fresh turned player (Blood Level 1, Initiate gear) against a mortal in vanilla iron
+
+| Who | Health | Hit | Swings/s | Damage/s | Armour | Ward | Power Level | Hits for a zombie | Four vanilla mobs: seconds, health lost |
+|---|---|---|---|---|---|---|---|---|---|
+| Mortal in iron | 20 | 7.0 | 1.60 | 11.2 | 15 | 0% | 1,000 | 2.9 | 7 s, 90% |
+| Vampire | 28 | 11.2 | 1.92 | 21.9 | 17.1 | 6% | 2,185 | 1.8 | 3 s, 14% |
+| Werewolf | 34 | 16.7 | 1.79 | 30.4 | 18.1 | 7% | 2,866 | 1.2 | 3 s, 10% |
+| Hunter | 28 | 10.9 | 1.87 | 21.9 | 19.6 | 14% | 2,496 | 1.8 | 3 s, 14% |
+
+#### Growth: Power Level, damage and health by Blood Level (Bruiser Web, gear of the level)
+
+| Blood Level | Stage | Tier | Vampire PL / hit / DPS / HP / ward | Werewolf PL / hit / DPS / HP / ward | Hunter PL / hit / DPS / HP / ward |
+|---|---|---|---|---|---|
+| 1 | 1 | Awakened | 2,185 / 11 / 22 / 28 / 6% | 2,866 / 17 / 30 / 34 / 7% | 2,496 / 11 / 22 / 28 / 14% |
+| 5 | 1 | Awakened | 2,922 / 13 / 26 / 30 / 6% | 3,924 / 19 / 36 / 36 / 7% | 3,665 / 13 / 26 / 30 / 15% |
+| 10 | 2 | Bloodbound | 4,741 / 18 / 39 / 38 / 7% | 5,817 / 26 / 51 / 45 / 8% | 4,710 / 18 / 40 / 38 / 15% |
+| 20 | 2 | Bloodbound | 7,163 / 32 / 77 / 51 / 8% | 8,645 / 44 / 97 / 59 / 9% | 7,117 / 31 / 78 / 51 / 17% |
+| 30 | 3 | Dread | 9,912 / 39 / 102 / 69 / 9% | 11,712 / 53 / 128 / 78 / 10% | 9,910 / 37 / 104 / 68 / 19% |
+| 40 | 3 | Dread | 13,294 / 52 / 170 / 78 / 11% | 15,649 / 70 / 208 / 87 / 11% | 13,396 / 50 / 175 / 76 / 20% |
+| 55 | 3 | Dread | 16,445 / 63 / 220 / 87 / 12% | 19,287 / 84 / 268 / 98 / 12% | 16,572 / 59 / 227 / 85 / 23% |
+| 70 | 3 | Calamity | 19,660 / 80 / 299 / 99 / 14% | 22,876 / 105 / 356 / 112 / 14% | 19,842 / 75 / 309 / 97 / 25% |
+| 90 | 3 | Calamity | 28,607 / 93 / 476 / 117 / 17% | 32,959 / 122 / 561 / 132 / 16% | 29,107 / 87 / 492 / 114 / 28% |
+| 100 | 3 | Mythic | 30,603 / 99 / 515 / 121 / 18% | 35,157 / 130 / 604 / 137 / 17% | 31,171 / 92 / 533 / 118 / 30% |
+
+Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x2.0 in damage and x1.4 in health. Spell power (`Might.spellMult`) goes from x1.30 at level 1 to x4.27 at level 100 (stage III).
+
+#### Packs at the intended level (Bruiser; seconds to kill them all, share of health lost)
+
+| Encounter | Level | Pack | Vampire | Werewolf | Hunter | Caster Web (vampire) | Player PL vs one native PL |
+|---|---|---|---|---|---|---|---|
+| Overworld horrors | 1 | 2 | 3 s, 22% | 3 s, 14% | 4 s, 20% | 4 s, 23% | 2,185 / 649 |
+| Overworld horrors | 5 | 3 | 9 s, 55% | 6 s, 34% | 9 s, 44% | 8 s, 69% | 2,922 / 972 |
+| Overworld horrors | 10 | 3 | 9 s, 20% | 7 s, 24% | 9 s, 41% | 9 s, 3% | 4,741 / 1,324 |
+| Overworld horrors | 20 | 4 | 10 s, 33% | 8 s, 36% | 9 s, 55% | 8 s, 0% | 7,163 / 1,908 |
+| Overworld horrors | 30 | 4 | 11 s, 47% | 8 s, 27% | 10 s, 40% | 10 s, 14% | 9,912 / 2,974 |
+| Raid warband (6 bodies) | 18 | 6 | 11 s, 38% | 9 s, 20% | 11 s, 37% | 11 s, 21% | 6,881 / 1,359 |
+| Raid warband (6 bodies) | 40 | 6 | 10 s, 60% | 8 s, 37% | 10 s, 46% | 10 s, 31% | 13,294 / 3,180 |
+| Raid warband (6 bodies) | 70 | 6 | 10 s, 56% | 8 s, 34% | 10 s, 39% | 11 s, 48% | 19,660 / 4,886 |
+| Outer lands of Gehena | 55 | 3 | 11 s, 28% | 9 s, 13% | 10 s, 17% | 11 s, 7% | 16,445 / 6,389 |
+| Outer lands of Gehena | 62 | 4 | 13 s, 49% | 10 s, 27% | 12 s, 32% | 14 s, 30% | 18,074 / 6,389 |
+| Far lands of Gehena | 70 | 3 | 13 s, 45% | 11 s, 25% | 13 s, 28% | 14 s, 35% | 19,660 / 10,485 |
+| Far lands of Gehena | 80 | 4 | 12 s, 33% | 10 s, 17% | 12 s, 12% | 18 s, 78% | 25,753 / 10,485 |
+| Deepest caves of Gehena | 90 | 3 | 10 s, 28% | 9 s, 14% | 10 s, 9% | 15 s, 73% | 28,607 / 14,663 |
+| Deepest caves of Gehena | 100 | 4 | 13 s, 59% | 11 s, 36% | 12 s, 31% | 19 s, 127% | 30,603 / 14,663 |
+
+#### Bosses at the level they are made for, and 20 levels over and 20 levels under
+
+| Boss | Level | Health | Dmg x | Path | Fight (s) | Survive (s) | Margin | Heaviest hit | +20 levels: s / margin | -20 levels: margin | Player PL / boss PL |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hollow Seraph | 90 | 58750 | 1.21 | Vampire | 160 | 174 | x1.09 | 17% | 148 / x1.2 | x0.56 | 28,607 / 25,421 |
+| Hollow Seraph | 90 | 58750 | 1.21 | Werewolf | 136 | 194 | x1.43 | 15% | 126 / x1.6 | x0.75 | 32,959 / 25,421 |
+| Countess Maren | 18 | 5900 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.27 | 6,881 / 4,590 |
+| Countess Maren | 18 | 5900 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 4,590 |
+| Hrodulf | 18 | 5800 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.27 | 6,881 / 4,785 |
+| Hrodulf | 18 | 5800 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 4,785 |
+| Grandmaster Aldric | 18 | 5700 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.25 | 6,881 / 5,015 |
+| Grandmaster Aldric | 18 | 5700 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 5,015 |
+| Gorged One | 8 | 2450 | 0.75 | Vampire | 77 | 80 | x1.04 | 36% | 30 / x5.0 | x0.56 | 4,555 / 2,827 |
+| Gorged One | 8 | 2450 | 0.75 | Werewolf | 59 | 95 | x1.62 | 30% | 24 / x7.1 | x0.91 | 5,592 / 2,827 |
+| Fenrath the Feral | 8 | 2500 | 0.75 | Vampire | 77 | 80 | x1.03 | 36% | 30 / x5.0 | x0.55 | 4,555 / 2,784 |
+| Fenrath the Feral | 8 | 2500 | 0.75 | Werewolf | 59 | 95 | x1.62 | 30% | 24 / x7.1 | x0.90 | 5,592 / 2,784 |
+| Witchfinder Kael | 8 | 2400 | 0.75 | Vampire | 77 | 80 | x1.04 | 36% | 30 / x5.1 | x0.56 | 4,555 / 2,928 |
+| Witchfinder Kael | 8 | 2400 | 0.75 | Werewolf | 58 | 95 | x1.63 | 30% | 24 / x7.2 | x0.91 | 5,592 / 2,928 |
+| Vharn | 40 | 22050 | 0.75 | Vampire | 162 | 174 | x1.07 | 17% | 114 / x1.8 | x0.36 | 13,294 / 10,500 |
+| Vharn | 40 | 22050 | 0.75 | Werewolf | 132 | 196 | x1.48 | 15% | 94 / x2.5 | x0.52 | 15,649 / 10,500 |
+| Nyx | 50 | 26950 | 0.82 | Vampire | 162 | 173 | x1.07 | 17% | 113 / x1.9 | x0.48 | 15,723 / 12,138 |
+| Nyx | 50 | 26950 | 0.82 | Werewolf | 133 | 196 | x1.48 | 15% | 95 / x2.5 | x0.67 | 18,481 / 12,138 |
+| Jarl Bjarnulf | 18 | 5700 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.25 | 6,881 / 5,015 |
+| Jarl Bjarnulf | 18 | 5700 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 5,015 |
+| Baba Rada | 55 | 19650 | 1.29 | Vampire | 108 | 116 | x1.07 | 25% | 73 / x1.9 | x0.52 | 16,445 / 11,550 |
+| Baba Rada | 55 | 19650 | 1.29 | Werewolf | 89 | 131 | x1.48 | 22% | 61 / x2.5 | x0.73 | 19,287 / 11,550 |
+| Mother Naamah | 62 | 22700 | 1.37 | Vampire | 108 | 116 | x1.07 | 25% | 59 / x2.5 | x0.64 | 18,074 / 11,628 |
+| Mother Naamah | 62 | 22700 | 1.37 | Werewolf | 89 | 131 | x1.47 | 22% | 50 / x3.3 | x0.89 | 21,139 / 11,628 |
+| Steinar Unpaid | 70 | 25150 | 1.50 | Vampire | 107 | 116 | x1.08 | 25% | 67 / x2.1 | x0.70 | 19,660 / 17,035 |
+| Steinar Unpaid | 70 | 25150 | 1.50 | Werewolf | 90 | 130 | x1.45 | 22% | 57 / x2.7 | x0.94 | 22,876 / 17,035 |
+| Oona Who Answers | 32 | 9700 | 1.00 | Vampire | 108 | 116 | x1.07 | 25% | 53 / x2.7 | x0.34 | 10,244 / 6,796 |
+| Oona Who Answers | 32 | 9700 | 1.00 | Werewolf | 87 | 132 | x1.52 | 22% | 43 / x3.8 | x0.51 | 12,098 / 6,796 |
+| Dagan the Lean | 45 | 16550 | 1.16 | Vampire | 108 | 116 | x1.08 | 25% | 80 / x1.8 | x0.41 | 14,378 / 10,627 |
+| Dagan the Lean | 45 | 16550 | 1.16 | Werewolf | 88 | 132 | x1.49 | 22% | 66 / x2.4 | x0.58 | 16,930 / 10,627 |
+| Hesper Rootbound | 60 | 20750 | 1.33 | Vampire | 108 | 116 | x1.08 | 25% | 62 / x2.4 | x0.64 | 17,653 / 13,564 |
+| Hesper Rootbound | 60 | 20750 | 1.33 | Werewolf | 89 | 131 | x1.48 | 22% | 52 / x3.2 | x0.89 | 20,679 / 13,564 |
+| Marshal Dorcas Reed | 35 | 10600 | 1.02 | Vampire | 109 | 116 | x1.07 | 25% | 58 / x2.5 | x0.35 | 10,986 / 7,544 |
+| Marshal Dorcas Reed | 35 | 10600 | 1.02 | Werewolf | 87 | 132 | x1.52 | 22% | 48 / x3.5 | x0.52 | 12,981 / 7,544 |
+| Magister Quell | 50 | 18950 | 1.22 | Vampire | 108 | 116 | x1.08 | 25% | 75 / x1.9 | x0.49 | 15,723 / 10,492 |
+| Magister Quell | 50 | 18950 | 1.22 | Werewolf | 89 | 132 | x1.49 | 22% | 63 / x2.5 | x0.68 | 18,481 / 10,492 |
+| Mister Lamb | 65 | 23350 | 1.42 | Vampire | 108 | 116 | x1.07 | 25% | 60 / x2.4 | x0.66 | 18,649 / 12,007 |
+| Mister Lamb | 65 | 23350 | 1.42 | Werewolf | 89 | 130 | x1.46 | 22% | 51 / x3.2 | x0.91 | 21,772 / 12,007 |
+| Threshold Sovereign 1 | 28 | 8800 | 1.30 | Vampire | 108 | 115 | x1.07 | 33% | 52 / x2.8 | x0.26 | 9,533 / 7,211 |
+| Threshold Sovereign 3 | 28 | 8900 | 1.30 | Vampire | 109 | 115 | x1.06 | 33% | 52 / x2.8 | x0.26 | 9,533 / 7,252 |
+| Gehena King 1 | 70 | 40600 | 1.35 | Vampire | 160 | 172 | x1.08 | 22% | 100 / x2.1 | x0.69 | 19,660 / 15,784 |
+| Gehena King 3 | 70 | 41000 | 1.35 | Vampire | 161 | 172 | x1.07 | 22% | 101 / x2.0 | x0.69 | 19,660 / 15,862 |
+
+Bands: fresh turned player kills a zombie in at most 2 hits and loses under 35% to four vanilla mobs while a mortal in iron loses more than twice that; an intended-level pack costs 10 to 80% of health; a boss at its level takes 60 to 150 s with margin x0.9 to x2.0; at +20 levels it takes under 78 percent of that time with a margin at least x1.25 the intended one; at -20 levels the margin is under x1.05.
+
+#### Rule checks
+
+All bands hold.
+
+<!-- MIGHTSIM:END -->
 
 ## Progression pass (16/12/2026): before and after
 

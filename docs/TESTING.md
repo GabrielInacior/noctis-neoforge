@@ -1,5 +1,10 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Might: the power fantasy (20/12/2026, branch wt/might)
+
+- **Implemented and passing:** `python -I tools/might_sim.py --check` (every band holds); `python -I tools/pacing_sim.py --check`; `MightTest` inside `runGameTestServer` (formulas monotonic and bounded, caps, path identity, rating golden values, jump on turning, no stacking on repeated `apply`, clean removal when the pact is erased, payload round trip); build, jar free of Preview and test classes; i18n pt_br 0 errors; guide check.
+- **Observed (model only):** a fresh turned player kills a zombie in 1.2 to 1.8 hits (a mortal in iron 2.9) and loses 10 to 14 percent against four vanilla mobs (a mortal 90 percent); boss fights 65 to 142 seconds with margin x1.1 to x1.9 at the intended level.
+- **To test in a client (nobody has):** turn on a fresh world and compare a zombie, a husk pack and a night in the Overworld with a mortal; check the Power Level readout, the tier aura budget (at most 15 particles a second), the flash and sound at a level-up and a tier-up, the threat word on a Fiend, a Dread boss and a raider; the four lines in the Build panel; the bars of Gehena fiends with virtual health above 1024; a kill's Blood XP in Gehena (should match the old table); a boss fight at its level and 20 levels under; multiplayer with two bound players (the world rises with the strongest near); relog and death (no stacked modifiers, health full after turning); a Caster and an Archer Web build, which the model does not cover; the config switches `mightHud`, `mightAura`, `mightThreat`.
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.

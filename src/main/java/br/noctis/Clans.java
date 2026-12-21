@@ -85,6 +85,8 @@ final class Clans {
           Component.literal(
               title + " • " + new String[] {"Vanguard", "Ember Shot", "Hexweaver"}[role]));
       m.setCustomNameVisible(true);
+      // The raiders, hunters and garrisons of a faction rise with the nearest bound player (docs/MIGHT.md), eased: they come in numbers.
+      Might.zoneBody(m, Might.nearestLevel(l, m.position()), Might.RAID_EASE);
     }
     return m;
   }

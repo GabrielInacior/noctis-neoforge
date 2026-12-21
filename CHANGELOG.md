@@ -1,5 +1,14 @@
 # Changelog
-
+
+
+
+## Might: the power fantasy and the world rebalance (20/12/2026, branch wt/might)
+
+- **Implemented:** `Might.java` gives every bound player (path 1, 2 or 3) an immediate jump on turning and steady growth with Blood Level and stage, as idempotent attribute modifiers (`might_*`, written through `Bloodline.modifier`): about twice a mortal's damage output at Blood Level 1, 8 to 14 more health, armour, speed, a damage ward, regeneration, half fall damage; vampire is speed, lifesteal (capped per hit) and night strength, werewolf is raw damage, health, claws and healing, hunter is reach, crits, ward and thick skin (and 15 percent less from vampire and werewolf kin). A mortal is untouched. The **Power Level** (`Might.rating`, a mortal in iron is about 1,000, a fresh turned player 2,200 to 2,900, level 100 about 30,000 to 35,000), six tiers with titles, a threat reading for any creature, and `Might.spellMult(ServerPlayer)` (x1.30 at level 1, x4.27 at the cap) for the spells branch. Client: HUD readout, level and tier flash and sound, tier aura with a particle budget (at most 15 a second), a threat word under the crosshair and four lines in the Build panel of the Blood Web (config `mightHud`, `mightAura`, `mightThreat`). Network registrar 14 (`MightNet.Pulse`).
+- **Rebalanced (retuned from `tools/might_sim.py --solve`):** Gehena fiend health by depth x8/x12/x16 became x30/x34/x44 and damage x4/x5/x6 became x5.5/x5.8/x8; every Dread boss has 4 to 14 times its old health with lower damage multipliers, the one-blow cap on a boss rose from 80 to 600; Sovereigns and Kings (8,800 and 40,600 virtual health, slam x1.3); raiders, bounty hunters, garrisons, raid bodies, Nemesis bodies and the Overworld and Limiar horrors rise with the nearest bound player (up to level 30 for the natives). Blood XP of a kill is still paid on the old health, so the road to level 100 is unchanged (28.7 hours at the pacing model's pace).
+- **Tools:** new `tools/might_sim.py` (`--check`, `--report` rewrites a block of docs/BALANCE.md, `--solve`); `tools/pacing_sim.py` now uses the same player model; `tools/i18n_might_pt.py`. New `MightTest` (formulas, caps, path identity, rating golden values, modifiers on a real mock player, clean removal, payload round trip), run inside `PactTest`.
+- **Docs:** `docs/MIGHT.md` (design, gift table, spell hook, tuning), `docs/BALANCE.md`, `docs/PROGRESSION.md`, a Guide page "Power Level and Might" (en and pt_br).
+- **Not seen in a client.** Every number is a model result; nobody has felt a fight. See `docs/MIGHT.md` section 7 for what the model does not cover.
 
 ## pt_BR editorial pass 1, correction: natural gender and fixes from review (20/12/2026, branch wt/ptbr)
 

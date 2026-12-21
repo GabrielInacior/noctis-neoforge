@@ -649,6 +649,13 @@ final class WebScreen extends Screen {
     }
     var head = new ArrayList<String>();
     head.add(TC.s("Your build"));
+    var mp = MightClient.pulse;
+    if (mp != null && pact() != 0) {
+      head.add(TC.s("Power Level %s  •  %s", String.format(java.util.Locale.ROOT, "%,d", mp.power()), TC.s(Might.TIER_NAME[Math.clamp(mp.tier(), 0, Might.TIER_NAME.length - 1)])));
+      head.add(TC.s("%s damage a hit  •  %s swings a second  •  %s health", number(mp.hit() / 10.0), number(mp.swings() / 100.0), mp.hp()));
+      head.add(TC.s("Speed %s%%  •  damage taken -%s%%  •  critical %s%%", mp.speed(), mp.reduction(), mp.crit()));
+      head.add(TC.s("Lifesteal %s%%  •  regeneration %s a second", mp.steal(), number(mp.regen() / 10.0)));
+    }
     head.add(TC.s("%s nodes  •  %s arts  •  %s keystones  •  %s boons", taken, arts, keys, boons));
     var callings = Callings.lines(tot.tier());
     if (callings.isEmpty()) head.add(TC.s("No calling yet: take %s nodes of one spoke", Callings.FROM[0]));

@@ -175,6 +175,8 @@ final class NemesisBody {
     set(m, Attributes.MAX_HEALTH, 30 * HEALTH[n.rank] * (avenger ? 1.2 : 1));
     set(m, Attributes.ATTACK_DAMAGE, (3.5 + n.rank) * (avenger ? 1.35 : 1));
     NemesisPersona.fight(m, n);
+    // A named enemy is as tall as the world of the player it hunts, eased like any raider (docs/MIGHT.md).
+    Might.rezone(m, Might.nearestLevel(m.level(), m.position()), Might.RAID_EASE, true);
     m.setHealth(m.getMaxHealth());
   }
 

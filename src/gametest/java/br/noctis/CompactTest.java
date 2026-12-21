@@ -104,7 +104,7 @@ final class CompactTest {
       put(p, "path", pact);
       test.assertTrue(Rites.perform(p, level, spot, writ.get(0)), "The Writ calls a Trial for pact " + pact);
       var boss = level.getEntitiesOfClass(Dread.Boss.class, p.getBoundingBox().inflate(96));
-      test.assertTrue(boss.size() == 1 && boss.get(0).kind() == 3 + pact, "The Trial is the pact's own: kind " + 3 + pact);
+      test.assertTrue(boss.size() == 1 && boss.get(0).kind() == 3 + pact, "The Trial is the pact's own: pact " + pact + " expects kind " + (3 + pact) + ", found " + boss.stream().map(b -> b.kind() + "@" + b.position() + (b.isAlive() ? "" : " dead")).toList());
       boss.forEach(b -> b.discard());
     }
   }
