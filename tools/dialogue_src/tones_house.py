@@ -21,6 +21,8 @@ TONES = {
         ],
         'town': [
             ("{place} keeps its hours and its secrets. Most of the secrets are mine.", "{place} tem seus horários e seus segredos. A maioria dos segredos é minha."),
+            ("{near} is a night's ride from {place}, and the candles there burn lower. Do not arrive hungry.", "{near} fica a uma noite de cavalgada de {place}, e as velas de lá ardem mais baixo. Não chegue com fome."),
+            ("They gossip about {near} in {place}, which is how you know it is thriving.", "Fofocam sobre {near} em {place}, e é assim que se sabe que lá tudo prospera."),
             ("Mind {place} after midnight. {fact}", "Cuidado com {place} depois da meia-noite. {fact}"),
             ("{fact} One learns not to be surprised in {place}. Only inconvenienced.", "{fact} Em {place} aprende-se a não se surpreender. Apenas a se incomodar."),
             ("Ask the stones of {place} what they have seen. They talk more than I do. {fact}", "Pergunte às pedras de {place} o que já viram. Falam mais do que eu. {fact}"),

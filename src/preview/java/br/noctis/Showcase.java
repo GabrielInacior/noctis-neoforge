@@ -50,6 +50,10 @@ final class Showcase {
       RealmShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("places")) {
+      PlacesShowcase.tick(mc, time);
+      return;
+    }
     mc.options.hideGui = mode.equals("bosses");
     if(mode.equals("review")){
       if(time<242)feeding(mc,time);
@@ -83,11 +87,13 @@ final class Showcase {
     else if (mode.equals("hall")) hall(mc, time);
     else if (mode.equals("webperf")) webperf(mc, time);
     else if (mode.equals("webrpg")) WebShowcase.tick(mc, time);
+    else if (mode.equals("might")) MightShowcase.tick(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);
     else if (mode.equals("forms")) forms(mc, time);
     else if (mode.equals("formcheck")) FormShowcase.tick(mc, time);
+    else if (mode.equals("spells")) SpellShowcase.tick(mc, time);
     else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
     else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);

@@ -268,15 +268,21 @@ final class QuestFamilies {
 
   private static Component destination(Quest q) {
     var site = q.param("destSite");
-    if (!site.isEmpty()) return T.tr(WorldBrain.siteName(site));
+    if (!site.isEmpty()) return PlaceNames.in("art", site, num(q.param("x")), num(q.param("z")));
     return T.k("noctis.quest.fam.ground", "the ground around %s, %s", q.param("x"), q.param("z"));
+  }
+
+  /** The destination as a slot of a dialogue line, with the article Portuguese contracts ("ao Castelo Vharndale"). */
+  private static Component destinationText(Quest q) {
+    var site = q.param("destSite");
+    return site.isEmpty() ? destination(q) : PlaceNames.textLabel(site, num(q.param("x")), num(q.param("z")));
   }
 
   /** Slot values that differ from what {@link DialogueQuests#slots} fills in by itself. */
   static void slots(Quest q, Map<String, Component> m) {
     if (!q.template.equals("escort")) return;
     m.put("npc", walker(q));
-    m.put("place", destination(q));
+    m.put("place", destinationText(q));
   }
 
   /** The line of one objective of these families, or null to let DialogueQuests write it. */

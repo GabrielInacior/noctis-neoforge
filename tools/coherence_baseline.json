@@ -168,7 +168,7 @@
   "rack_open": 0
  },
  "gallows_fort": {
-  "bed_open": 1,
+  "bed_open": 0,
   "mount_air": 0,
   "faces_wall": 0,
   "rack_open": 0
@@ -180,7 +180,7 @@
   "rack_open": 0
  },
  "gunwarden_watchtower": {
-  "bed_open": 2,
+  "bed_open": 0,
   "mount_air": 0,
   "faces_wall": 0,
   "rack_open": 0
@@ -246,7 +246,7 @@
   "rack_open": 0
  },
  "nightblade_hideout": {
-  "bed_open": 1,
+  "bed_open": 0,
   "mount_air": 0,
   "faces_wall": 0,
   "rack_open": 0
@@ -408,7 +408,7 @@
   "rack_open": 0
  },
  "witchfinder_spire": {
-  "bed_open": 2,
+  "bed_open": 0,
   "mount_air": 0,
   "faces_wall": 0,
   "rack_open": 0

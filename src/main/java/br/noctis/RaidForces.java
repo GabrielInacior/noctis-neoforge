@@ -383,10 +383,7 @@ final class RaidForces {
 
   static void boost(Mob m, double health, double damage) {
     var hp = m.getAttribute(Attributes.MAX_HEALTH);
-    if (hp != null) {
-      hp.setBaseValue(hp.getBaseValue() * health);
-      m.setHealth(m.getMaxHealth());
-    }
+    if (hp != null) Might.setHealth(m, Might.fullHealth(m) * health);
     var dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
     if (dmg != null && damage != 1) dmg.setBaseValue(dmg.getBaseValue() * damage);
   }
@@ -423,6 +420,8 @@ final class RaidForces {
       m.setCustomNameVisible(false);
       if (role == Role.RAM) boost(m, 1.4, 1.0);
     }
+    // Raid bodies rise with the player they march on, eased: they come in numbers (docs/MIGHT.md).
+    Might.rezone(m, Might.nearestLevel(l, m.position()), Might.RAID_EASE, false);
     return m;
   }
 

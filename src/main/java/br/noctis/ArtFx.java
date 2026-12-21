@@ -696,7 +696,7 @@ final class ArtFx {
         if (first) {
           first = false;
           if (d.sound != null) l.playSound(null, BlockPos.containing(s.at), Sounds.get(d.sound), SoundSource.PLAYERS, .45f, .85f + p.getRandom().nextFloat() * .3f);
-          l.sendParticles(sign(c.line()), s.at.x, s.at.y + .4, s.at.z, 2, .3, .2, .3, .01);
+          SpellKit.dust(l, sign(c.line()), s.at.x, s.at.y + .4, s.at.z, 2, .3, .2, .3, .01);
         }
         total++;
       }
@@ -811,7 +811,7 @@ final class ArtFx {
     var look = p.getLookAngle();
     Fx.spawnArt(l, DEFS.get("gunwarden_turret"), at, 1f + .04f * lvl, dur, yaw(look.x, look.z), 0, 0, 0);
     Fx.spawnArt(l, DEFS.get("gunwarden_smoke"), at.add(0, .2, 0), .6f, 24, 0, 0, 0, 0);
-    l.sendParticles(sign(9), at.x, at.y + .6, at.z, 6, .3, .2, .3, .03);
+    SpellKit.dust(l, sign(9), at.x, at.y + .6, at.z, 6, .3, .2, .3, .03);
     cues++;
   }
 

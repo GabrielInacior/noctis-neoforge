@@ -62,6 +62,8 @@ public class NoctisClient {
     bus.addListener(this::hud);
     bus.addListener(DialogueClient::hud);
     bus.addListener(NemesisClient::hud);
+    bus.addListener(MightClient::hud);
+    MightClient.init();
     bus.addListener(NemesisClient::modifiers);
     NemesisClient.init();
     bus.addListener(Appearance::layers);
@@ -99,10 +101,13 @@ public class NoctisClient {
             });
     BloodClient.init(bus);
     NeoForge.EVENT_BUS.addListener(PactShortcuts::attach);
+    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> PlaceNet.clear());
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
     SoundLoops.init();
     NeoForge.EVENT_BUS.addListener(this::fog);
+    NeoForge.EVENT_BUS.addListener(SpellShake::camera);
+    NeoForge.EVENT_BUS.addListener(SpellShake::fov);
     NeoForge.EVENT_BUS.addListener(this::tick);
     NeoForge.EVENT_BUS.addListener(Vitals::food);
     NeoForge.EVENT_BUS.addListener(PactModel::render);
@@ -163,6 +168,7 @@ public class NoctisClient {
     e.register(Guide.Sync.TYPE, (msg, ctx) -> Guide.progress = msg);
     DialogueClient.register(e);
     NemesisClient.register(e);
+    MightClient.register(e);
   }
 
   static void receive(Ledger msg) {
@@ -241,6 +247,7 @@ public class NoctisClient {
 
   void tick(ClientTickEvent.Post e) {
     SpellLight.tick(Minecraft.getInstance());
+    SpellShake.tick();
     var mc = Minecraft.getInstance();
     if (mc.player == null) {
       QuickCast.reset();

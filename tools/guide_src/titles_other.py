@@ -21,6 +21,7 @@ blood_energy=Energía: capacidad y fuentes|Énergie : capacité et sources|Energ
 veil_exposure=El Velo: exposición y mascarada|Le Voile : exposition et mascarade|Der Schleier: Enttarnung und Maskerade|Il Velo: esposizione e mascherata|Покров: разоблачение и маскарад|面纱：暴露与伪装|ヴェール：露見と偽装
 bloodlines_overview=Los trece linajes|Les treize lignées|Die dreizehn Blutlinien|Le tredici stirpi|Тринадцать родословных|十三条血脉|十三の血統
 progress_overview=El camino: etapas y niveles de sangre|La route : étapes et niveaux de sang|Der Weg: Stufen und Blutstufen|La via: stadi e livelli di sangue|Путь: стадии и уровни крови|旅途：阶段与血之等级|道のり：段階と血のレベル
+power_level=Nivel de poder y Poder|Niveau de puissance et Pouvoir|Kraftstufe und Macht|Livello di potere e Potenza|Уровень силы и Могущество|力量等级与威能|パワーレベルと力
 blood_level=XP de sangre y nivel de sangre|XP de sang et niveau de sang|Blut-EP und Blutstufe|XP di sangue e livello di sangue|Опыт крови и уровень крови|血之经验与血之等级|血の経験値と血のレベル
 stage_1=Etapa 1: la primera noche|Étape 1 : la première nuit|Stufe 1: Die erste Nacht|Stadio 1: la prima notte|Стадия 1: первая ночь|阶段 1：第一夜|第1段階：最初の夜
 stage_2=Etapa 2: juramento, sello y pruebas|Étape 2 : serment, sceau et épreuves|Stufe 2: Eid, Siegel und Prüfungen|Stadio 2: giuramento, sigillo e prove|Стадия 2: клятва, печать и испытания|阶段 2：誓约、封印与试炼|第2段階：誓い、封印、試練

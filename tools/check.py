@@ -211,6 +211,10 @@ assert r.returncode==0,r.stdout+r.stderr
 r=subprocess.run([sys.executable,str(root/'tools/guide_check.py')],capture_output=True,text=True,encoding='utf8')
 print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
 assert r.returncode==0,r.stdout+r.stderr
+# Place names: lexicon current, every structure has a culture and a kind, no ugly or blocked name, 5000 placements unique, golden file (tools/place_names.py; docs/PLACE_NAMES.md).
+r=subprocess.run([sys.executable,'-I',str(root/'tools/place_names.py'),'--check'],capture_output=True,text=True,encoding='utf8',timeout=300)
+print(r.stdout.strip().splitlines()[0] if r.stdout.strip() else '')
+assert r.returncode==0,r.stdout+r.stderr
 # Surface structures never use a vanilla beard: a rigid jigsaw under a beard leaves slabs of dirt in the air over valleys (docs/GENERATION.md).
 import subprocess
 _r=subprocess.run([sys.executable,str(root/'tools/grounding.py'),'--check'],capture_output=True,text=True)

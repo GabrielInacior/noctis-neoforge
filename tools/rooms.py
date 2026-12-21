@@ -163,6 +163,9 @@ class Plan:
         (LOG / (s.sid + '.json')).write_text(json.dumps({'rooms': rooms}, indent=1))
 
 
+_UNDO_DEBUG = bool(__import__('os').environ.get('NOCTIS_ST_DEBUG'))
+
+
 class Zone:
     def __init__(s, plan, x1, z1, x2, z2, y, kind, style=None, h=None, seed=0):
         s.plan, s.t = plan, plan.t
@@ -451,6 +454,8 @@ class Zone:
         return s.undone
 
     def undo(s, pid):
+        if _UNDO_DEBUG and isinstance(pid, tuple) and pid and pid[0] == 'st':
+            print('   undo station', pid, 'zone', s.kind, flush=True)
         for pos, old, tile in s.pieces.pop(pid, []):
             cur = s.t.tiles.get(pos)
             if cur is not None and str(cur.get('id')) in ('minecraft:chest', 'minecraft:barrel') and hasattr(s.t, 'stats'):
@@ -867,7 +872,9 @@ def armory(z):
 #   end      the wall of that end's opposite short side carries these props (a rack, a barrel, a desk ...)
 #   mid      what stands on the centre line of the sleeping part (a dummy, a brazier row), None = nothing
 BARRACKS = dict(
-    bone_colosseum=dict(bed=None, mess=(1, 6), end=['weapon_rack', 'dawn_armour_stand', 'weapon_rack', ('v', 'barrel|facing=up')], mid='dawn_training_dummy', trunk=True),
+    # phase 9: the 25-cell hall of the gladiators has a training ground down the middle (drill lines, a fire pit, a whetstone, a double rack) instead of a line of dummies
+    bone_colosseum=dict(bed=None, mess=(1, 6), end=['weapon_rack', 'dawn_armour_stand', 'weapon_rack', ('v', 'barrel|facing=up')], mid=None, trunk=True,
+                        stations=['drill', 'whet', 'rack_row', 'arming', 'drill', 'fire_pit'], station_pitch=(7, 5)),
     glacial_catacombs=dict(bed='frost_fur_pallet', mess=(1, 5), end=['frost_pelt_rack', 'frost_drying_rack', 'frost_pelt_rack'], hearth='frost_hearth', trunk=False),
     sunken_catacombs=dict(bed=None, mess=None, end=['street_crate_stack', ('v', 'barrel|facing=up'), 'street_sack_pile', 'vesper_wardrobe'], mid='skull_candles', trunk=True),
     witchfinder_spire=dict(bed='dawn_bunk_bed', mess=(2, 4), end=['dawn_rifle_rack', 'dawn_notice_board', 'weapon_rack', 'dawn_armour_stand'], trunk=False),
@@ -945,6 +952,18 @@ def barracks(z, beds=None):
     # the short wall opposite the mess: the dungeon's own props (racks and barrels for soldiers, shelves and candles for monks)
     end_seq = V.get('end') or [z.P['weapon_rack'], ('v', 'barrel|facing=up'), z.P['armour'] if have(z.P['armour']) else z.P['weapon_rack']]
     bays(z, other_end, [x for x in end_seq if isinstance(x, tuple) or have(x)], pitch=3, start=1)
+    if V.get('stations'):
+        # the middle of a wide hall is its working floor (tools/stations.py): the strip between the beds' feet, clear of the mess end and of the end wall's bays
+        lo0, hi0 = (z.x1, z.x2) if ax == 'x' else (z.z1, z.z2)
+        at_start = mess_end in ('west', 'north')
+        lo = lo0 + (depth if at_start else 2) + 3
+        hi = hi0 - (2 if at_start else depth) - 3
+        import stations as ST
+        pu, pv = V.get('station_pitch', (8, 6))         # pu across the hall, pv along it
+        if ax == 'x':
+            ST.place(z, V['stations'], pitch=(pv, pu), inset=4, seed=3, xband=(lo, hi))
+        else:
+            ST.place(z, V['stations'], pitch=(pu, pv), inset=4, seed=3, band=(lo, hi))
     mid = V.get('mid')
     if mid and have(mid):
         n = 0

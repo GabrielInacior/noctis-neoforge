@@ -388,6 +388,6 @@ final class PactFx {
     var feet = p.position();
     ArtFx.play(key, ArtFx.Phase.MAIN, ctx(p, pact, id.isEmpty() ? 0 : Mastery.level(p, id), 0, p.getEyePosition(), feet.add(p.getLookAngle().x * 2, 0, p.getLookAngle().z * 2), feet, 2.5f, List.of()));
     if (!arriving) sound(l, feet, pact == 1 ? "art.bat_swarm" : pact == 2 ? "art.howl" : "art.bomb", .5f);
-    l.sendParticles(sign(pact), p.getX(), p.getY() + 1, p.getZ(), 6, .5, .7, .5, .02);
+    SpellKit.dust(l, sign(pact), p.getX(), p.getY() + 1, p.getZ(), 6, .5, .7, .5, .02);
   }
 }

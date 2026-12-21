@@ -12,23 +12,17 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * The payloads of the Atlas, in their own class and their own registrar so the central Ledger registrar is not touched (docs/ATLAS.md
+ * The payloads of the Atlas, in their own class, registered from the shared Ledger registrar (docs/ATLAS.md
  * section 5). The server sends {@link State} (the markers that move and what is followed, about once a second and only when it changed),
  * {@link Sites} (the discovered places, compact) and {@link Found} (one discovery); the client answers with {@link Act}. The client
  * never sends a position the server would take as a fact: a waypoint is checked field by field ({@link Marks}), and a tracked Nemesis is checked against the
  * book of the player who asked.
  */
-@EventBusSubscriber(modid = "noctis")
 final class AtlasNet {
   private AtlasNet() {}
-
-  static final String VERSION = "2";
 
   private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> tid(String path) {
     return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("noctis", path));
@@ -268,9 +262,8 @@ final class AtlasNet {
     }
   }
 
-  @SubscribeEvent
-  static void register(RegisterPayloadHandlersEvent e) {
-    var r = e.registrar(VERSION);
+  /** Called by the Ledger registrar (network version "17"): one registrar for the whole mod. */
+  static void register(net.neoforged.neoforge.network.registration.PayloadRegistrar r) {
     r.playToClient(State.TYPE, State.CODEC).playToClient(Sites.TYPE, Sites.CODEC).playToClient(Found.TYPE, Found.CODEC).playToClient(MarkList.TYPE, MarkList.CODEC).playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> {
       if (ctx.player() instanceof ServerPlayer p) AtlasServer.act(p, msg);
     }).playToServer(MarkAct.TYPE, MarkAct.CODEC, (msg, ctx) -> {

@@ -108,8 +108,38 @@ final class Gossip {
     }
   }
 
+  /**
+   * The settlement a tale is about, so that a rumour names a place and not only a faction: one that the faction {@code a} holds, picked
+   * by what the tale says (the hungriest for starving, the weakest garrison for weak, the seat for a lost leader or for peace), and by
+   * the tale itself for the others, so it is the same place each time it is told. Null without a brain or a settlement.
+   */
+  static WorldBrain.Settlement siteOf(WorldBrain b, Whisper w) {
+    if (b == null) return null;
+    var list = b.settlementsOf(w.a());
+    if (list.isEmpty()) return null;
+    WorldBrain.Settlement best = null;
+    switch (w.kind()) {
+      case Realm.W_STARVING -> {
+        for (var s : list) if (best == null || s.supplies < best.supplies) best = s;
+      }
+      case Realm.W_WEAK -> {
+        for (var s : list) if (best == null || s.garrison < best.garrison) best = s;
+      }
+      case Realm.W_LEADER, Realm.W_PEACE -> {
+        for (var s : list) if (best == null || s.tier > best.tier) best = s;
+      }
+      default -> best = list.get((int) Math.floorMod(w.time() * 31 + w.kind() * 7L + w.b(), (long) list.size()));
+    }
+    return best;
+  }
+
   /** What a faction's people say if you ask: the most recent whisper the faction has heard, with the teller's confidence. Null when it has heard nothing. */
   static Component talk(Realm r, int faction, long now) {
+    return talk(r, null, faction, now);
+  }
+
+  /** The same, naming a place of the faction the tale is about when the world brain is given. */
+  static Component talk(Realm r, WorldBrain b, int faction, long now) {
     Whisper pick = null;
     for (var it = r.whispers.descendingIterator(); it.hasNext(); ) {
       var w = it.next();
@@ -119,7 +149,7 @@ final class Gossip {
       break;
     }
     if (pick == null) return null;
-    var line = Realm.line(pick);
+    var line = Realm.line(pick, b);
     // the teller does not know the truth, only how far the tale has come
     return pick.hops() <= 1 ? T.tr("§7“%s”", line) : pick.hops() <= 3 ? T.tr("§7“They whisper that %s”", line) : T.tr("§7“I would not swear to it, but people say: %s”", line);
   }

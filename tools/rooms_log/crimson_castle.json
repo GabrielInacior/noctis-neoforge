@@ -416,9 +416,9 @@
    "z2": 55,
    "y1": 12,
    "y2": 20,
-   "pieces": 48,
-   "asked": 54,
-   "undone": 6
+   "pieces": 80,
+   "asked": 87,
+   "undone": 7
   },
   {
    "kind": "crypt",
@@ -884,7 +884,7 @@
    "z2": 56,
    "y1": 12,
    "y2": 20,
-   "pieces": 30,
+   "pieces": 45,
    "asked": 0,
    "undone": 0
   },

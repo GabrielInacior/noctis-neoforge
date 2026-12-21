@@ -625,23 +625,59 @@ def moon_pool(kit, c, lore):
         post(c, x, z)
 
 
+def line(c, name, target, step, n, facing, tall=False):
+    """n props of one kind side by side from the free cell nearest `target`, one cell apart along `step` (a row of racks, a stack of trunks): the pieces that belong
+    to one kind of loot stand together. Returns the cells placed."""
+    x, z = c.near(int(round(target[0])), int(round(target[1])), h=2 if tall else 1, rad=6)
+    placed = []
+    miss = 0
+    for _ in range(n + 4):
+        if len(placed) >= n or miss > 1:
+            break
+        if c.free(x, z, 2 if tall else 1) and c.u(x, z) <= .97 and c.prop(name, x, z, facing):
+            placed.append((x, z))
+            miss = 0
+        else:
+            miss += 1
+        x, z = x + step[0], z + step[1]
+    return placed
+
+
 def hoard(kit, c, lore):
+    """The pack's hoard is a store with a keeper, not a heap: what was taken from hunters is sorted by kind and counted. The arms stand in a row of racks on the north
+    rim, the armour of the fallen on a row of stands in front of the pikes, the pelts hang in a wall on the east rim, the chests and trunks are stacked by kind on the
+    west rim (iron and silver, shot and powder, boots and gloves), and in the middle stands the counting table with the keeper's stool, a ledger and a lantern. No
+    skull piles, no ribcages, no fang clusters: the bones of this cave were never a trophy."""
     cx, cz, rx, rz = c.cx, c.cz, c.rx, c.rz
-    held = rim(c, 'weapon_rack', 6, min_gap=2)
-    held += rim(c, 'dawn_armour_stand', 5, min_gap=2)
-    held += rim(c, 'dawn_rifle_rack', 3, min_gap=3)
-    held += rim(c, 'dawn_ammunition_crates', 3, min_gap=3)
-    rim(c, 'hunter_head_pike', 2, min_gap=4)
-    rim(c, 'frost_pelt_rack', 3, min_gap=4)
-    ring(c, 'skull_pile', 4, rx * .75, .4, face_in=False, squash=rz / rx)
-    ring(c, 'ribcage', 3, rx * .55, 1.9, face_in=False, squash=rz / rx)
-    ring(c, 'fang_cluster', 4, rx * .45, 1.1, face_in=False, squash=rz / rx)
+    # the walls carry what hangs on a wall (a rack or a stand with air behind it is taken away by tools/coherence_fix.py): the arms along the north wall in a tight run,
+    # the armour of the fallen with the pikes of the heads along the south wall, the pelts of the east wall
+    north = lambda x, z: z < cz - rz * .25
+    arms = c.at_wall('weapon_rack', 7, min_gap=1, area=north)
+    arms += c.at_wall('dawn_rifle_rack', 3, min_gap=1, area=north)
+    c.at_wall('dawn_ammunition_crates', 2, min_gap=1, area=north)
+    stands = c.at_wall('dawn_armour_stand', 5, min_gap=1, area=lambda x, z: z > cz + rz * .25)
+    c.at_wall('hunter_head_pike', 3, min_gap=3, area=lambda x, z: z > cz + rz * .25)
+    c.at_wall('frost_pelt_rack', 5, min_gap=1, area=lambda x, z: x > cx + rx * .3)
+    # the west rim: chests, trunks and crates stacked by kind in three blocks of two columns
+    held = list(arms) + list(stands)
+    for k, (name, n) in enumerate((('frost_trunk', 3), ('dawn_trunk', 3), ('dawn_ammunition_crates', 2), ('frost_hutch', 2))):
+        z0 = cz - rz * .45 + k * 3
+        held += line(c, name, (cx - rx * .72, z0), (0, 1), n, 'east')
+        line(c, name, (cx - rx * .72 + 1, z0), (0, 1), n, 'east')
+    # the counting table: a desk, the keeper's stool facing it, a lit candle on it, the ledger on a lectern beside it
+    tx, tz = c.near(int(cx + 1), int(cz + rz * .35), h=1, rad=4)
+    if c.prop('dawn_desk', tx, tz, 'south'):
+        t = c.t
+        if R.isair(t.at(tx, c.fy + 2, tz)):
+            t.put(tx, c.fy + 2, tz, 'candle|candles=3,lit=true')
+        sx, sz = c.near(tx, tz + 1, h=1, rad=2)
+        c.prop('frost_settle', sx, sz, 'north')
     ring(c, 'moonfire_brazier', 5, rx * .68, .6, squash=rz / rx)
     sign(kit, c, 'taken', lore, (cx, cz - rz))
     sign(kit, c, 'tally', lore, (cx - rx, cz))
-    lectern(kit, c, 'The Taken', 'Old Marit', 'the_taken', lore, (cx + 2, cz - rz + 3))
-    lectern(kit, c, 'What the Kin Ask', 'Old Marit', 'kin_ledger', lore, (cx - 3, cz - rz + 3))
-    # a plaque on every rack: whose it was, what it was and where it was lost; then what the pack says about the wall
+    lectern(kit, c, 'The Taken', 'Old Marit', 'the_taken', lore, (cx + 3, cz + int(rz * .35)))
+    lectern(kit, c, 'What the Kin Ask', 'Old Marit', 'kin_ledger', lore, (cx - 3, cz + int(rz * .35)))
+    # a plaque on every rack and stand: whose it was, what it was and where it was lost; then what the pack says about the wall
     tags(kit, c, held, HUNTER_IDS)
     stakes(kit, c, HUNTER_IDS[len(held):] + KIN_IDS, u0=.5, u1=1.0, gap=3)
     for x, z in c.ring(.3, .9, 8)[:6]:

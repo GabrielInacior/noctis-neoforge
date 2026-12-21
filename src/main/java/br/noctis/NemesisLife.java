@@ -495,7 +495,7 @@ final class NemesisLife {
     @Override
     public Component place(Rec n) {
       var st = home(n);
-      return st == null ? null : T.tr(WorldBrain.siteName(st.site));
+      return st == null ? null : PlaceNames.shortLabel(st.id, st.site);
     }
 
     @Override

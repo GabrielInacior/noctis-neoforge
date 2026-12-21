@@ -36,6 +36,8 @@ LIMITS = {
     # giants with a baked crag or a deep foundation tolerate more fill under the template
     'crimson_castle': dict(max_fill=24, max_cut=24), 'black_cathedral': dict(max_fill=18, max_cut=14), 'plague_asylum': dict(max_fill=18, max_cut=14),
     'gallows_fort': dict(max_fill=22, max_cut=16), 'witchfinder_spire': dict(max_fill=22, max_cut=16), 'bone_colosseum': dict(max_fill=22, max_cut=16),
+    # phase 9: a Gehena court beside a blood lake had its west rooms open onto the liquid (seed 26012026: 11 of 22 chests not reachable on foot); at most 15% of the sampled columns may be lake
+    'thorn_court': dict(max_fill=14, max_cut=12, max_wet=15),
     'drowned_abbey': dict(max_fill=16, max_cut=12, max_wet=70), 'ivory_colossus': dict(max_fill=18, max_cut=14), 'flesh_labyrinth': dict(max_fill=18, max_cut=14),
 }
 # structures that must never start over a lake, a river or a blood pool: `ground.dry` refuses a start with a liquid column over the ground at the

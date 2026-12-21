@@ -99,6 +99,7 @@ final class Fx {
 
   /** Places a bloodline art prop (see {@link ArtFx}): its behaviour, a yaw, a travel speed and a start angle. */
   static Prop spawnArt(ServerLevel l, ArtFx.Def def, Vec3 at, float size, int life, float yaw, float vh, float vy, float ph) {
+    if (!SpellKit.prop()) return null; // the per-tick prop budget (docs/POWERS.md 3)
     var p = TYPE.get().create(l, EntitySpawnReason.TRIGGERED);
     if (p == null) return null;
     p.getEntityData().set(Prop.ART, ArtFx.LIST.indexOf(def));
